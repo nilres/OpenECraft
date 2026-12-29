@@ -159,6 +159,53 @@ fn plc_points_and_the_main_function_of_their_card_refer_to_each_other() {
     assert!(of_symbol(&alone, &idx, 1, &alone.symbol(&s.sym).unwrap(), s).is_empty());
 }
 
+/// Roadmap F07.5: a point of the schematic and the one on the overview page with the same card, definition and
+/// designation refer to each other; the address says nothing.
+#[test]
+fn plc_points_and_those_of_the_overview_refer_to_each_other() {
+    let mut prj = plc_card();
+    prj.pages[1].symbols[0].pins = vec!["1".into()];
+    prj.pages[1].symbols[1].pins = vec!["2".into()];
+    let mut db = crate::index::IndexDb::default();
+    db.build(&prj);
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "3", "", crate::model::PageKind::Overview));
+    // The input 2, an input 1 beside the output 1 of the schematic, one without a designation, one of another card.
+    for (id, tag, pin, x) in [(21, "-A1", "2", 60.), (22, "-A1", "1", 100.), (23, "-A1", "", 140.), (24, "-A2", "2", 180.)] {
+        prj.pages[2].symbols.push(SymbolInst { id, sym: "plc_in".into(), tag: tag.into(), label: "I9.9".into(), pins: vec![pin.into()], pos: p(x, 100.), ..Default::default() });
+    }
+    let refs = |prj: &Project, idx: &Index, id: u64| -> Vec<(Option<usize>, u64)> {
+        let (page, s) = prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.id == id)?))).unwrap();
+        of_symbol(prj, idx, page, &prj.symbol(&s.sym).unwrap(), s).iter().map(|r| (r.page, r.sym_id)).collect()
+    };
+    let idx = db.build(&prj);
+    assert_eq!(idx, Index::build(&prj));
+    assert_eq!(refs(&prj, &idx, 12), [(Some(0), 10), (Some(2), 21)], "its card, then its point on the overview");
+    assert_eq!(refs(&prj, &idx, 21), [(Some(1), 12)]);
+    // Without a counterpart a point refers to its card alone, as before.
+    assert_eq!(refs(&prj, &idx, 11), [(Some(0), 10)]);
+    assert_eq!((refs(&prj, &idx, 22), refs(&prj, &idx, 23)), (vec![(Some(0), 10)], vec![(Some(0), 10)]));
+    assert!(refs(&prj, &idx, 24).is_empty());
+    // The points of an overview are no functions of their card.
+    assert_eq!(idx.devices["-A1"].plc_points.len(), 2);
+    assert!(!idx.devices.contains_key("-A2"));
+    // Switched off between the two representation types.
+    prj.xref.unreferred = vec![("multi_line".into(), "overview".into())];
+    assert_eq!((refs(&prj, &idx, 12), refs(&prj, &idx, 21)), (vec![(Some(0), 10)], vec![(Some(1), 12)]));
+    prj.xref.unreferred.clear();
+    // The designation changes, then the point goes: the index of the changed page follows.
+    prj.pages[2].symbols[0].pins = vec!["7".into()];
+    assert_eq!(refs(&prj, &db.build(&prj), 12), [(Some(0), 10)]);
+    prj.pages[2].symbols[0].pins = vec!["2".into()];
+    prj.pages[2].symbols[3].tag = "-A1".into();
+    let idx = db.build(&prj);
+    assert_eq!(idx, Index::build(&prj));
+    assert_eq!(refs(&prj, &idx, 12), [(Some(0), 10), (Some(2), 21), (Some(2), 24)]);
+    prj.pages[2].symbols.clear();
+    let idx = db.build(&prj);
+    assert!(idx == Index::build(&prj) && idx.plc_overviews.is_empty());
+}
+
 /// Main function `-K1` on page 1, its contacts (symbol key, designations, x) on page 2.
 fn contactor(contacts: &[(&str, &[&str], f32)]) -> Project {
     // A page has private drawn fields: set the rest on a default one.

@@ -29,6 +29,7 @@ A numbering scheme needs segments, each with a key of its own and a step of 1 or
 A numbering scheme of the revision index needs a name	Revisioindeksin numerointikaava tarvitsee nimen
 A page type key is lower case letters, digits and _: {}	Sivutyypin avaimessa on pieniä kirjaimia, numeroita ja _: {}
 A page type that connects automatically must be analysed	Automaattisesti yhdistävä sivutyyppi on analysoitava
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Asetuksissa annettu salasana ei saa alkaa eikä päättyä välilyöntiin, eikä siinä saa olla pilkkua lopussa tai kahta peräkkäin
 A pipe run keeps its corners: remove it and add it anew	Putkireitti säilyttää kulmansa: poista se ja lisää se uudelleen
 A polygon needs at least three points	Monikulmio tarvitsee vähintään kolme pistettä
 A polyline needs at least two points	Murtoviiva tarvitsee vähintään kaksi pistettä
@@ -125,7 +126,6 @@ Air-termination rod: its name	Ukkosenjohdatintanko: sen nimi
 Alignment of the designation: left, center or right	Tunnuksen tasaus: left, center tai right
 Alignment: left, center or right	Tasaus: left, center tai right
 Aligns core labels only when the preview has no placement conflicts; replaces manual core label positions	Tasaa johdinmerkinnät vain, jos esikatselussa ei ole sijoitusristiriitoja; korvaa manuaaliset johdinmerkintöjen sijainnit
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Tasaa kohteet, jakaa ne tasaisesti, rivittää laitteet kiskolle tai kopioi kohteet kuvioksi
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Tasaa symbolit, tekstit ja grafiikan yhteiseen reunaan tai keskikohtaan; liitetyt johtojen päät seuraavat
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Kaikki keskilinjan pisteet rakennuksen pohjapiirroksessa (x, z mm:nä), alusta uloskäynnille
 Allow renaming onto an identifier in use: both become one	Salli uudelleennimeäminen käytössä olevaksi tunnukseksi: molemmista tulee yksi
@@ -691,7 +691,6 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	Sulakekatsaus
 Gap between devices side by side	Vierekkäisten laitteiden välinen rako
 Gap between docked texts in mm	Väli telakoitujen tekstien välillä millimetreinä
-Gap between the devices on the rail in mm	Laitteiden väli kiskolla millimetreinä
 General always comes last: {}	General on aina viimeisenä: {}
 Generate a default mounting plate when no explicit plate is placed	Luo oletusarvoinen asennuslevy, kun erillistä levyä ei ole sijoitettu
 Generates a report as table	Luo raportin taulukkona
@@ -747,7 +746,7 @@ Going of a step in mm (default 270)	Askelman etenemä millimetreinä (oletus 270
 Graphical terminal diagram: the numbers of the jumpers (shown by default)	Graafinen riviliitinkaavio: siltojen numerot (näytetään oletuksena)
 Greatest distance of the conductor holders, mm (default 1000)	Johdinpidikkeiden suurin väli, mm (oletus 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Kattokoukkujen suurin väli kiskoa pitkin (maa-asennus: paalujen pöytää pitkin) mm
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Sivun ruudukon koko millimetreinä, jokin editorin ruudukon koista (Näytä › Ruudukon koko), johon editori kohdistaa sivulla (vain piirikaavio-, yleiskatsaus- ja grafiikkasivut); 0: ei omaa, käyttäjän ruudukon koko on voimassa
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Sivun ruudukon koko millimetreinä, jokin editorin ruudukon koista (Näytä › Ruudukon koko), johon editori ja komennot kohdistavat sivulla (vain piirikaavio-, yleiskatsaus- ja grafiikkasivut); 0: ei omaa, editorissa on voimassa käyttäjän ruudukon koko, komennoissa 4 mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Ryhmittää kohteet kokoonpanoksi, joka valitaan ja siirretään yhdessä; ilman nimeä kohteet poistuvat kokoonpanoistaan
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Osan tartuntapiste: start (vasen tai yläreuna), center (oletus) tai end laitteen kiskokiinnikkeessä; top_left, top, top_right, left, middle, right, bottom_left, bottom tai bottom_right sen takapuolella; hole1, hole2 … sen tuotteen porausrei'ille
@@ -929,7 +928,7 @@ KNX line as area.line, e.g. 1.1	KNX-linja muodossa alue.linja, esim. 1.1
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Säilytä liitännät (oletus): liitetyt johdot venyvät, siirretyt johdot pysyvät liitäntäpisteissä ja johdoissa, joihin ne päättyvät; false irrottaa ne
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Säilytä kotelointiluokka: lämmönsiirrin tai jäähdytyslaite suodatinpuhaltimien sijaan
 Keep the instance mounting datum instead of refreshing it from its part	Säilytä ilmentymän asennuskohdepiste sen sijaan, että se päivitettäisiin osasta
-Keep the position as given instead of rounding it to 4 mm	Säilytä sijainti annettuna sen sijaan, että se pyöristetään 4 mm:iin
+Keep the position as given instead of rounding it to the grid of the page	Säilytä sijainti annettuna sen sijaan, että se pyöristetään sivun ruudukkoon
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Tallentaa koko projektin tarkistuspisteeksi: se luetellaan ja sitä verrataan revisioiden kanssa julkaisematta mitään, lukitsematta sivuja tai varaamatta revisioindeksiä; discard poistaa tämännimisen tarkistuspisteen. Luettelee tarkistuspisteet
 Key figures of the project and a list of its device tags	Projektin tunnusluvut ja luettelo sen laitetunnuksista
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektin tunnusluvut: sivut, symbolit, johdot, laitteet, osat, kaapelit ja tarkistusten tulokset
@@ -1670,6 +1669,7 @@ Part of the rod (empty: the one of its material and diameter)	Tangon osa (tyhjä
 Part quantity exceeds the supported range	Osamäärä ylittää tuetun alueen
 Part {} has no drilling pattern {}	Osalla {} ei ole porauskaaviota {}
 Part {} has no function with a symbol	Osalla {} ei ole symbolillista toimintoa
+Part {} has no symbol variant {} that can be used	Osalla {} ei ole käytettävää symbolivarianttia {}
 Part {} is discontinued	Osa {} on poistunut valikoimasta
 Part {} is discontinued, successor {}	Osa {} on poistunut valikoimasta, seuraaja {}
 Part {} is not a cable	Osa {} ei ole kaapeli
@@ -2774,7 +2774,6 @@ keepout (default), power, control, signal or fluid	keepout (oletus), power, cont
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal tai other
 left or right: the side the stair turns to on the way up	left tai right: puoli, johon portaat kääntyvät ylös noustessa
 left, center, right, top, middle or bottom	left, center, right, top, middle tai bottom
-left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail tai pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above tai below symbolin omassa suunnassa, tai auto
 left, right, above or below on the page, or auto (default)	left, right, above tai below sivulla, tai auto (oletus)
 limit must be at least 1 and offset at least 0	limit on oltava vähintään 1 ja offset vähintään 0

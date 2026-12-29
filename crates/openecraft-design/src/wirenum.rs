@@ -847,6 +847,23 @@ pub fn next_free(prj: &Project, open: &Netlist, after: &str) -> String {
     }
 }
 
+/// The connections that have the number `from` and would take `to` when it is carried over after a change by hand
+/// (roadmap F06.7), those of the wires `wires` only when given; and how many keep it because a wire of theirs is on a
+/// released page. Connections the numbering gives no number by the kind of their potential are left alone.
+pub fn carried(prj: &Project, open: &Netlist, bridged: &Netlist, from: &str, to: &str, wires: Option<&HashSet<u64>>) -> (Vec<Change>, usize) {
+    let points = crate::model::connection::Index::all(prj);
+    let skipped = |net: &Net| {
+        // A loose wire has no connection point and so no potential.
+        let potential = (!net.pins.is_empty()).then(|| potential_of(prj, net, bridged)).flatten();
+        let kind = potential.filter(|p| p.named).and_then(|p| prj.potential(&p.name)).map(|d| d.kind);
+        !net.fluid && kind.is_some_and(|k| prj.wire_numbering.skip_kinds.contains(&k))
+    };
+    let units = units(prj, open);
+    let found = units.iter().filter(|u| wires.is_none_or(|ids| u.wires.iter().any(|w| ids.contains(&w.1))) && number_in(prj, &points, u) == from && !skipped(u));
+    let (released, free): (Vec<_>, Vec<_>) = found.partition(|u| u.wires.iter().any(|w| prj.pages[w.0].locked));
+    (free.into_iter().map(|u| Change { wires: u.wires.clone(), old: from.to_string(), new: to.to_string() }).collect(), released.len())
+}
+
 /// Sets the number of a connection, by hand when `fixed`: on its definition points, placing
 /// one where it has none ([`crate::model::connection::set_number`]).
 pub fn set(prj: &mut Project, net: &Net, number: &str, fixed: bool) {

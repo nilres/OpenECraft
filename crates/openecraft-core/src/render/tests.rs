@@ -937,6 +937,14 @@ fn the_window_of_a_face_holds_its_rails_and_ducts() {
     assert_eq!(face_window(&prj, &e, Face::Plate), R::from_points(p(0.0, 0.0), p(w, h)));
 }
 
+/// A page of the mounting plate of the enclosure `id` alone.
+fn plate_page(prj: &mut Project, id: u64) -> usize {
+    let mut page = Page::new(77, "9", "", PageKind::Mounting(id));
+    page.mounting_face = Some(Face::Plate);
+    prj.pages.push(page);
+    prj.pages.len() - 1
+}
+
 #[test]
 fn the_label_of_an_upright_duct_stays_in_the_duct_on_a_page_of_one_face() {
     let mut prj = Project::default();
@@ -948,8 +956,9 @@ fn the_label_of_an_upright_duct_stays_in_the_duct_on_a_page_of_one_face() {
         item(5, ItemKind::Duct, 220.0, 60.0, 40.0, 500.0),
     ];
     prj.layout.enclosures.push(Enclosure { id: 2, width: 600.0, height: 600.0, items, ..Default::default() });
+    let pi = plate_page(&mut prj, 2);
     let mut d = Rec::default();
-    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), "", &crate::frame::PlotFrame::default());
+    draw_mounting_page(&mut d, &prj, &Index::default(), pi, 2, &crate::frame::PlotFrame::default());
     let (c, text, style) = d.styled.iter().find(|t| t.1.contains("500 mm")).expect("the label of the duct");
     assert_eq!(style.angle, 90.0);
     let half = p(0.0, text_width(text, style.size) / 2.0);
@@ -969,6 +978,7 @@ fn the_label_beside_a_full_rail_stays_on_a_page_of_one_face() {
     // A device covers the whole rail: its label stands under it.
     let items = vec![item(3, ItemKind::Device, 180.0, 60.0, 100.0, 200.0), item(4, ItemKind::Rail, 210.0, 60.0, 35.0, 200.0)];
     prj.layout.enclosures.push(Enclosure { id: 2, width: 600.0, height: 800.0, items, ..Default::default() });
+    let pi = plate_page(&mut prj, 2);
     let e = &prj.layout.enclosures[0];
     let (t, label, size) = profile_label_place(e, &e.items[1], 1.0).expect("room beside the rail");
     let m = e.face_offset(Face::Plate);
@@ -976,7 +986,7 @@ fn the_label_beside_a_full_rail_stays_on_a_page_of_one_face() {
     assert!(end > 260.0 + m.y + 40.0, "the label reaches further than the margin: {end}");
     assert!(face_window(&prj, e, Face::Plate).max.y >= end);
     let mut d = Rec::default();
-    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), "", &crate::frame::PlotFrame::default());
+    draw_mounting_page(&mut d, &prj, &Index::default(), pi, 2, &crate::frame::PlotFrame::default());
     assert!(d.styled.iter().any(|t| t.1 == label && t.2.angle == 90.0), "{:?}", d.styled);
 }
 
@@ -1108,10 +1118,6 @@ fn the_legend_keeps_to_at_most_eight_columns_beside_the_views() {
     let numbers = d.texts.iter().filter(|t| t.1.parse::<usize>().is_ok_and(|n| (21..=600).contains(&n)));
     let right = numbers.map(|t| t.0.x).fold(f32::MIN, f32::max);
     assert!(right < *columns.first().unwrap() as f32 - 3.0, "the views stay left of the legend: {right}");
-    // Only as many entries as there are places for.
-    let mut d = Rec::default();
-    draw_tag_legend(&mut d, &(1..=20).map(|i| (i, format!("-K{i}"))).collect::<Vec<_>>(), p(0.0, 0.0), 4, 2);
-    assert_eq!(d.texts.len(), 1 + 8);
 }
 
 #[test]

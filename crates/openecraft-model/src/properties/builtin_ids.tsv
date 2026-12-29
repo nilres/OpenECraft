@@ -573,3 +573,5 @@
 573	project.new_main_terminals
 574	cable.core_pairs
 575	function.manual_cross_reference
+576	plc.marked_for_deletion
+577	device.marked_for_deletion

@@ -1092,3 +1092,23 @@ fn a_cabinet_takes_over_from_the_most_similar_one() {
     assert!(run(&mut s, "take_over_enclosure", json!({ "enclosure": "+C1", "template": "+C1" })).is_err());
     assert!(run(&mut s, "take_over_enclosure", json!({ "enclosure": "+C1", "template": "+C7" })).is_err());
 }
+
+#[test]
+fn rails_are_fitted_and_items_packed_by_actions() {
+    let mut s = demo();
+    let e = &s.project().unwrap().layout.enclosures[0];
+    let (name, rail) = (e.name.clone(), e.items.iter().find(|i| i.kind == panel::ItemKind::Rail && i.horizontal()).unwrap().clone());
+    let act = |s: &mut Session, more: Value| {
+        let mut args = json!({ "enclosure": name, "ids": [rail.id] });
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        run(s, "arrange_panel_items", args)
+    };
+    for bad in [json!({ "action": "pack_up" }), json!({ "action": "fit_up" }), json!({ "action": "length" }), json!({ "action": "fit", "gap": -1 })] {
+        assert!(act(&mut s, bad.clone()).is_err(), "{bad}");
+    }
+    let short = act(&mut s, json!({ "action": "length", "length": 100 })).unwrap();
+    assert_eq!((short["items"][0]["w"].as_f64(), short["items"][0]["x"].as_f64()), (Some(100.0), Some(f64::from(rail.x))));
+    let fitted = act(&mut s, json!({ "action": "fit", "gap": 5 })).unwrap();
+    assert!(fitted["items"][0]["w"].as_f64().unwrap() > 100.0);
+    act(&mut s, json!({ "action": "pack_left", "gap": 3 })).unwrap();
+}

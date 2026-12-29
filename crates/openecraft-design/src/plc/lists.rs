@@ -52,6 +52,8 @@ pub struct Entry {
     pub key: String,
     /// The symbol of the point; none for a row without one.
     pub symbol: Option<u64>,
+    /// A drawn point of its own, no channel of a complete module symbol: it can be marked for deletion.
+    pub markable: bool,
     pub outcome: Outcome,
 }
 
@@ -209,7 +211,7 @@ pub fn plan(prj: &Project, nl: &Netlist, list: &List, by: MatchBy, station: Opti
         if says.is_empty() {
             continue;
         }
-        let refused = |symbol: Option<u64>, why: String| Entry { key: says.clone(), symbol, outcome: Outcome::Refused(why) };
+        let refused = |symbol: Option<u64>, why: String| Entry { key: says.clone(), symbol, markable: false, outcome: Outcome::Refused(why) };
         let i = match points.find(prj, row, by) {
             Ok(i) => i,
             Err(why) => {
@@ -239,10 +241,10 @@ pub fn plan(prj: &Project, nl: &Netlist, list: &List, by: MatchBy, station: Opti
         let was = [p.address.clone(), p.symbolic.clone(), p.function_text.clone()];
         let new = [address, name.clone(), text.to_string()];
         let outcome = if was == new { Outcome::Unchanged } else { Outcome::Change { before: was, after: new } };
-        out.entries.push(Entry { key: points.keys[i].clone(), symbol: Some(p.id), outcome });
+        out.entries.push(Entry { key: points.keys[i].clone(), symbol: Some(p.id), markable: p.channel_index.is_none(), outcome });
     }
     for (i, p) in points.list.iter().enumerate().filter(|(i, p)| !named[*i] && key(&standard(prj, p)).is_some()) {
-        out.entries.push(Entry { key: points.keys[i].clone(), symbol: Some(p.id), outcome: Outcome::Missing });
+        out.entries.push(Entry { key: points.keys[i].clone(), symbol: Some(p.id), markable: p.channel_index.is_none(), outcome: Outcome::Missing });
     }
     out.notes = twice(prj, &points, &after);
     out

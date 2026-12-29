@@ -604,6 +604,10 @@ pub enum Step {
     /// Removes a drawn variant of the symbol.
     RemoveVariant { key: String, letter: String },
     DefaultVariant { key: String, letter: String },
+    /// Makes a variant the default of all symbols of a library that have it.
+    LibraryVariant { library: String, letter: String },
+    /// Makes an arrangement (ID; empty: none) the default of the symbol or variant `key`.
+    Arrangement { key: String, scheme: String },
     /// Copies the built-in symbol `key` into the project, named `name`, and draws every placement of it with the copy,
     /// so that a change of the copy shows on all of them (`edit_builtin_symbol`, `ops::copy_symbol_for_all`).
     /// Placements on the pages `held` (ids: locked by other users of a shared project, or kept by working sections:
@@ -674,6 +678,12 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<(Op
         Step::Inputs { key, change } => super::edit_copy(session, "define_symbol_inputs", |prj| openecraft_core::symbol_inputs::define_symbol_inputs(prj, &key, &change))?,
         Step::MakeVariant { key, letter, from, rot, mirror } => super::edit_copy(session, "make_symbol_variant", |prj| openecraft_core::symbol_inputs::make_symbol_variant(prj, &key, letter.as_deref(), from.as_deref(), rot, mirror).map(|_| ()))?,
         Step::DefaultVariant { key, letter } => super::edit_copy(session, "set_default_symbol_variant", |prj| openecraft_core::symbol_inputs::set_default_symbol_variant(prj, &key, &letter))?,
+        Step::LibraryVariant { library, letter } => super::edit_copy(session, "set_default_library_variant", |prj| {
+            let done = openecraft_core::symbol_inputs::set_default_library_variant(prj, &library, &letter)?;
+            told = Some(tr_fmt!("Default variant {} in the library {}: {} changed, {} without this variant", letter, library, done.changed.len(), done.without.len()));
+            Ok(())
+        })?,
+        Step::Arrangement { key, scheme } => super::edit_copy(session, "set_default_property_scheme", |prj| openecraft_core::props::set_default(prj, &key, &scheme).map(|_| ()))?,
         Step::RemoveVariant { key, letter } => super::edit_copy(session, "remove_symbol_variant", |prj| openecraft_core::symbol_inputs::remove_symbol_variant(prj, &key, &letter))?,
         Step::EditBuiltin { key, name, held, outside } => super::edit_copy(session, "edit_builtin_symbol", |prj| {
             let done = openecraft_core::ops::copy_symbol_for_all(prj, &key, &name, &held)?;
@@ -793,6 +803,10 @@ pub enum Action {
     /// Delete the variant of the selected symbol.
     RemoveVariant(String),
     DefaultVariant(String),
+    /// Make the variant the default of the whole library (library, letter).
+    LibraryVariant(String, String),
+    /// Make an arrangement (ID; empty: none) the default of the symbol or the variant of this key.
+    Arrangement(String, String),
     /// Give the symbol (key) the item number (empty: take it back).
     Number(String, String),
 }
@@ -947,7 +961,7 @@ pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) -
 }
 
 /// The drawn variants of the symbol: the one the canvas shows, a new one from it and its removal.
-pub fn variant_properties(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &UserSymbol) -> Option<Action> {
+pub fn variant_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u: &UserSymbol) -> Option<Action> {
     let mut action = None;
     let shown = variants::letter_of(u, &se.preview).map(str::to_string);
     ui.horizontal_wrapped(|ui| {
@@ -987,7 +1001,7 @@ pub fn variant_properties(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &UserSymb
                 }
             });
         }
-        if let Some(letter) = shown.filter(|l| variants::default_letter(u) != Some(l.as_str())) {
+        if let Some(letter) = shown.clone().filter(|l| variants::default_letter(u) != Some(l.as_str())) {
             let image = letter == variants::CONTACT_IMAGE;
             let delete = if image { tr("Delete the contact image variant").to_string() } else { tr_fmt!("Delete variant {}", letter) };
             if !image && ui.button(tr("Make default")).on_hover_text(tr("New placements start with this variant; the symbols placed keep the one they have")).clicked() {
@@ -996,11 +1010,49 @@ pub fn variant_properties(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &UserSymb
                 action = Some(Action::RemoveVariant(letter));
             }
         }
+        let starts_otherwise = |o: &UserSymbol, letter: &str| o.key != u.key && o.library.trim() == u.library.trim() && variants::default_letter(o) != Some(letter) && variants::letters(o).iter().any(|l| l == letter);
+        if let Some(letter) = shown.filter(|l| l != variants::CONTACT_IMAGE && prj.symbols.iter().any(|o| starts_otherwise(o, l))) {
+            let hint = tr("New placements of every symbol of this library that has the variant shown start with it; the symbols placed keep the one they have");
+            if ui.button(tr("Make default in the library")).on_hover_text(hint).clicked() {
+                action = Some(Action::LibraryVariant(u.library.clone(), letter));
+            }
+        }
     });
     if let Some((missing, drawn)) = missing_variant(u, &se.preview) {
         let told = if missing == variants::CONTACT_IMAGE { tr_fmt!("The symbol has no contact image variant; {} is shown", drawn) } else { tr_fmt!("The symbol has no variant {}; {} is shown", missing, drawn) };
         ui.colored_label(openecraft_ui::style::warning(), told);
     }
+    action
+}
+
+/// The arrangement new placements of the variant shown get, or of a symbol with one drawing.
+pub fn arrangement_properties(ui: &mut egui::Ui, prj: &Project, se: &SymbolEditor, u: &UserSymbol) -> Option<Action> {
+    let shown = variants::letter_of(u, &se.preview);
+    if shown == Some(variants::CONTACT_IMAGE) {
+        return None;
+    }
+    let key = shown.map_or_else(|| u.key.clone(), |letter| variants::named_key(&u.key, letter));
+    let title = |key: &str| prj.property_db.symbol_schemes.get(key).and_then(|r| openecraft_core::props::scheme(prj, r)).map(|s| s.title());
+    let none = match shown {
+        Some(_) => tr_fmt!("As the symbol: {}", title(&u.key).unwrap_or_else(|| tr("None").to_string())),
+        None => tr("None").to_string(),
+    };
+    let now = title(&key);
+    let mut action = None;
+    ui.horizontal(|ui| {
+        ui.label(tr("Property arrangement")).on_hover_text(tr("New placements of the variant shown get the properties of this arrangement; one that has it and changes its variant gets that of the other"));
+        egui::ComboBox::from_id_salt("variant arrangement").width(150.0).truncate().selected_text(now.as_ref().unwrap_or(&none)).show_ui(ui, |ui| {
+            if ui.selectable_label(now.is_none(), &none).clicked() && now.is_some() {
+                action = Some(Action::Arrangement(key.clone(), String::new()));
+            }
+            for (id, name) in openecraft_core::props::choices(prj) {
+                let on = now.as_ref() == Some(&name);
+                if ui.selectable_label(on, name).clicked() && !on {
+                    action = Some(Action::Arrangement(key.clone(), id));
+                }
+            }
+        });
+    });
     action
 }
 
@@ -2218,7 +2270,10 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
                     if let Some(n) = ui_kit::card(ui, |ui| symbol_properties(ui, prj, u)) {
                         action = Some(Action::Number(u.key.clone(), n));
                     }
-                    if let Some(a) = ui_kit::card(ui, |ui| variant_properties(ui, se, u)) {
+                    if let Some(a) = ui_kit::card(ui, |ui| {
+                        let of_variant = variant_properties(ui, prj, se, u);
+                        of_variant.or(arrangement_properties(ui, prj, se, u))
+                    }) {
                         action = Some(a);
                     }
                     if let Some(a) = ui_kit::card(ui, |ui| input_properties(ui, se, u)) {
@@ -2461,6 +2516,8 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
             step = se.sel.clone().map(|key| Step::MakeVariant { key, letter: letter.map(str::to_string), from, rot, mirror });
         }
         Some(Action::DefaultVariant(letter)) => step = se.sel.clone().map(|key| Step::DefaultVariant { key, letter }),
+        Some(Action::LibraryVariant(library, letter)) => step = Some(Step::LibraryVariant { library, letter }),
+        Some(Action::Arrangement(key, scheme)) => step = Some(Step::Arrangement { key, scheme }),
         Some(Action::RemoveVariant(letter)) => step = se.sel.clone().map(|key| Step::RemoveVariant { key, letter }),
         None => {}
     }

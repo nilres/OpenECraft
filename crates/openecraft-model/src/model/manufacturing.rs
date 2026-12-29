@@ -198,6 +198,19 @@ pub struct Strategy {
     /// Lengths from which an edge of a cutout gets one, two and three tabs, mm.
     #[serde(skip_serializing_if = "is_tabs_from")]
     pub tabs_from: [f32; 3],
+    /// Each program that leaves holding tabs comes with a second one that mills what stays of them once the pieces are
+    /// broken out.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub rework: bool,
+    /// What the name of that second program ends with.
+    #[serde(skip_serializing_if = "is_rework_suffix")]
+    pub rework_suffix: String,
+}
+
+const REWORK_SUFFIX: &str = "_rework";
+
+fn is_rework_suffix(s: &str) -> bool {
+    s == REWORK_SUFFIX
 }
 
 /// The edge lengths for one, two and three tabs in a new project, mm.
@@ -358,6 +371,8 @@ pub struct Operation {
     pub kind: OpKind,
     /// Where the tool is lifted over a holding tab: from and to along its path, mm, in order.
     pub tabs: Vec<[f32; 2]>,
+    /// Only the holding tabs are cut, the rest was before.
+    pub rework: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -589,7 +604,7 @@ impl NcDxf {
 
 impl Default for Strategy {
     fn default() -> Self {
-        Strategy { cutouts: Method::Auto, tap: true, drill_max: 13.0, tolerance: 0.1, nibble_overlap: 0.2, optimize: true, next_tool: NextTool::None, next_limit: NEXT_LIMIT, tab_width: 0.0, tabs_from: TABS_FROM }
+        Strategy { cutouts: Method::Auto, tap: true, drill_max: 13.0, tolerance: 0.1, nibble_overlap: 0.2, optimize: true, next_tool: NextTool::None, next_limit: NEXT_LIMIT, tab_width: 0.0, tabs_from: TABS_FROM, rework: false, rework_suffix: REWORK_SUFFIX.into() }
     }
 }
 

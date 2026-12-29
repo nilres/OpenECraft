@@ -18,7 +18,9 @@ idioma, cada idioma con sus propios marcadores), si se desea con una página por
 (`device_pages`: sus propiedades, sus artículos y un enlace a cada lugar donde está dibujado; su función principal en el
 dibujo lleva allí; `device_filter` toma solo los dispositivos cuyo identificador coincide, p. ej. `*-K*, =A1*`),
 si se desea con enlaces por todos los lugares de un dispositivo (`jump_chain`: un clic en el tercio izquierdo de un símbolo
-lleva al lugar siguiente, en el derecho al anterior, en el centro a la función principal), **DXF** y **DWG**
+lleva al lugar siguiente, en el derecho al anterior, en el centro a la función principal), si se desea de solo lectura
+(`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
+(`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva), **DXF** y **DWG**
 (AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
 discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
@@ -72,6 +74,12 @@ las capas del proyecto de las que vienen. Los archivos DWG de AutoCAD R12 … 20
 (y se escriben) con el crate [acadrust](https://crates.io/crates/acadrust), escrito en
 Rust puro, también en el navegador. Los archivos EDZ del EPLAN Data Portal se leen como artículos (véase [gestión de artículos](parts.md)); sus macros de ventana 2D se convierten en símbolos y sus macros 3D en los modelos 3D
 de los artículos.
+
+**Perfiles de exportación**: la fila *Perfil de exportación* de la ventana de exportación guarda sus ajustes en el
+proyecto con un nombre (*Guardar*), los vuelve a tomar de la lista y los elimina. *Archivo › Exportación* muestra los
+perfiles en *Perfiles de exportación del proyecto* y la línea de comandos ejecuta uno con
+`export --profile Customer --path plan.pdf`. Un perfil solo nombra una página si se indica otra distinta de la abierta;
+una página vacía significa todas las páginas. Una contraseña nunca se guarda.
 
 **Un dibujo en la página abierta** (*Insertar › Gráficos › DXF / DWG…*): un archivo DXF o DWG
 se coloca como una imagen, con el siguiente clic. Un diálogo muestra primero su tamaño y toma

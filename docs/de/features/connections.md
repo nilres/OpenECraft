@@ -30,6 +30,9 @@ Schutzleitern und PE in anderen Farben, manuelle Werte, die von der Definition a
 und Potenziale ohne Definition. *Ansicht › Aderfarben* (mit dem Projekt gespeichert)
 zeichnet die Leitungen im Schaltplan und im PDF- / SVG-Export in ihrer Farbe;
 zweifarbige Leitungen wie GNYE werden gestrichelt in ihrer zweiten Farbe gezeichnet.
+Die Adern von Kabeln werden in der Farbe der Ader gezeichnet. *Farbe der Adern von Kabeln* in *Verbindungen › Leitungskreuzungen…*
+(`set_wire_colors --cores potential`) zeichnet sie stattdessen in der Farbe ihres Potentials; eine am Draht selbst gesetzte
+Farbe gewinnt, und Auswertungen behalten die Farbe der Ader.
 *Farbcodes des Projekts* (im selben Fenster oder `set_wire_color_code`) ergänzen die Codes
 der IEC 60757, jeder mit seinem Namen und der Farbe, in der er gezeichnet wird, etwa
 `LBU` hellblau für den Neutralleiter und `DBU` dunkelblau für DC-Steuerstromkreise; sie
@@ -77,6 +80,10 @@ Leitertyp, Artikel, Länge und Ebene lassen sich für mehrere Verbindungsdefinit
 gewählten Verbindungen im Bereich Verbindungen; *(mehrere)* steht, wo sie sich unterscheiden. Der Bereich zeigt den Leitertyp und den Artikel, mit
 denen eine Verbindung ausgeführt ist, auch die aus ihrer Klasse, ihrem Potenzial oder dem Projekt. Die *Beschreibung* dort ist eine Bemerkung zur Verbindung,
 die Auswertungsformate zeigen können.
+
+**Nur die Leitungsnummer** in den Eigenschaften eines Verbindungsdefinitionspunkts (`number_only` der Befehle der Definitionspunkte) macht ihn zu einem
+Punkt allein für die Nummer: Seine anderen Werte entfallen, die Befehle lehnen neue ab, und die Leiter behalten ihre, auch die Kabelader. Eine
+Farbe, die im Bereich Verbindungen für die Verbindung eingegeben wird, kommt an einen anderen ihrer Punkte oder an einen neuen.
 
 Ein **Potenzialdefinitionspunkt** (*Einfügen › Potenzialdefinitionspunkt*, Symbol `pot_def`) sitzt auf einer Leitung und benennt das Potenzial
 ihres Netzes, auch wo an keinem Ende ein Potenzialsymbol steht. Ein Klick setzt einen mit dem Namen, den das Netz schon hat, oder einem freien (`P1`);
@@ -672,6 +679,8 @@ die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppier
 Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt und Klasse über
 der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
 erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
+Nachdem dort, in den Eigenschaften eines Leiters oder in denen eines Definitionspunkts eine Leitungsnummer geändert wurde, bietet der Editor an, die neue auch den anderen Verbindungen zu geben, die noch die alte haben
+(Befehl `carry_over_wire_number`); Verbindungen auf freigegebenen Seiten und die einer Potenzialart, die die Leitungsnummerierung auslässt, behalten ihre.
 **Unplatzierte Verbindungen** verbinden zwei Anschlüsse ohne Zeichnung: *Neue unplatzierte Verbindung* im Bereich oder
 `add_unplaced_connection`. Der Bereich zeigt sie kursiv, und die Listen und Auswertungen enthalten sie. Die später zwischen den zwei Anschlüssen
 gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *Platzierung löschen* im Menü einer gezeichneten Verbindung entfernt ihre Leitungen und

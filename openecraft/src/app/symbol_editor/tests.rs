@@ -648,6 +648,12 @@ fn variants_are_made_shown_drawn_in_and_deleted() {
     one_step(&mut app, "set_default_symbol_variant", |app| app.symbol_step(&ctx, Step::DefaultVariant { key: key.clone(), letter: "B".into() }));
     assert_eq!(variants::default_letter(&app.session.prj.symbols[0]), Some("B"));
     app.session.undo();
+    let library = u.library.clone();
+    let told = app.messages.len();
+    app.symbol_step(&ctx, Step::LibraryVariant { library, letter: "B".into() });
+    assert_eq!(variants::default_letter(&app.session.prj.symbols[0]), Some("B"));
+    assert_eq!(app.messages.len(), told + 1, "how many were changed");
+    app.session.undo();
     one_step(&mut app, "remove_symbol_variant", |app| app.symbol_step(&ctx, Step::RemoveVariant { key: key.clone(), letter: "B".into() }));
     assert!(!app.symed.preview.contains_key(variants::INPUT));
     assert_eq!(app.session.prj.symbols[0], u);
@@ -733,4 +739,23 @@ fn the_contact_image_variant_is_made_shown_and_deleted() {
     assert!(app.symed.props.max.x <= 700.5, "{:?}", app.symed.props);
     one_step(&mut app, "remove_symbol_variant", |app| app.symbol_step(&ctx, Step::RemoveVariant { key: key.clone(), letter: "image".into() }));
     assert_eq!((app.session.prj.symbols[0] == u, app.symed.preview.contains_key(variants::INPUT)), (true, false));
+}
+
+#[test]
+fn the_default_arrangement_of_the_variant_shown_is_chosen() {
+    use openecraft_core::symlib::variants;
+    let (ctx, mut app) = app_with_inputs();
+    let key = app.session.prj.symbols[0].key.clone();
+    app.symbol_step(&ctx, Step::MakeVariant { key: key.clone(), letter: None, from: None, rot: 1, mirror: false });
+    let kept = variants::named_key(&key, "B");
+    one_step(&mut app, "set_default_property_scheme", |app| app.symbol_step(&ctx, Step::Arrangement { key: kept.clone(), scheme: "Part data".into() }));
+    assert!(app.session.prj.property_db.symbol_schemes.contains_key(&kept));
+    for width in [700.0, 1400.0] {
+        for _ in 0..3 {
+            ctx.run_ui(screen(width, 900.0), |ui| pane(&mut app, ui)).drop_without_applying_deltas();
+        }
+        assert!(app.symed.props.max.x <= width + 0.5, "{width}: {:?}", app.symed.props);
+    }
+    one_step(&mut app, "set_default_property_scheme", |app| app.symbol_step(&ctx, Step::Arrangement { key: kept.clone(), scheme: String::new() }));
+    assert!(app.session.prj.property_db.symbol_schemes.is_empty());
 }

@@ -25,6 +25,7 @@ A program has {} open: close it there first	Ein Programm hat {} geöffnet: Schli
 A route cannot follow itself	Eine Verlegung kann nicht sich selbst folgen	Un parcours ne peut pas se suivre lui-même	Un recorrido no puede seguirse a sí mismo
 A routing path needs {} points at least	Ein Verlegeweg braucht mindestens {} Punkte	Un chemin de routage nécessite au moins {} points	Una ruta de tendido necesita al menos {} puntos
 A scenario named {} already exists	Ein Szenario mit dem Namen {} existiert bereits	Un scénario nommé {} existe déjà	Ya existe un escenario llamado {}
+A second program for each one that leaves holding tabs: it mills what stays of them once the pieces are broken out	Ein zweites Programm zu jedem, das Haltestege lässt: Es fräst weg, was von ihnen bleibt, wenn die Teile herausgebrochen sind	Un second programme pour chacun qui laisse des attaches : il fraise ce qui en reste une fois les pièces détachées	Un segundo programa para cada uno que deja puentes: fresa lo que queda de ellos una vez sacadas las piezas
 A section cannot be moved into itself	Ein Abschnitt kann nicht in sich selbst verschoben werden	Une section ne peut pas être déplacée dans elle-même	Una sección no puede moverse dentro de sí misma
 Above	Oberhalb	Au-dessus	Arriba
 Above {} V: no SELV or PELV	Über {} V: keine SELV oder PELV	Au-delà de {} V : ni TBTS ni TBTP	Por encima de {} V: ni MBTS ni MBTP
@@ -93,6 +94,7 @@ Bundle	Bündel	Faisceau	Haz
 Bundles	Bündel	Faisceaux	Haces
 Bus coupler	Buskoppler	Coupleur de bus	Acoplador de bus
 Bus distributor	Busverteiler	Répartiteur de bus	Distribuidor de bus
+Bus ports at the superior device	Busanschlüsse am übergeordneten Gerät	Ports de bus à l'appareil supérieur	Puertos de bus en el dispositivo superior
 Busbar	Sammelschiene	Barre de cuivre	Pletina
 Busbar holder	Sammelschienenhalter	Support de jeu de barres	Soporte de barras
 CPU	CPU	CPU	CPU
@@ -216,6 +218,7 @@ Custom	Benutzerdefiniert	Personnalisé	Personalizado
 Cut threads on the machine	Gewinde auf der Maschine schneiden	Tarauder sur la machine	Roscar en la máquina
 Cutout	Ausschnitt	Découpe	Recorte
 Cutouts	Ausschnitte	Découpes	Recortes
+Cuts the holding tabs away: a piece that is still in the sheet comes loose, break it out or hold it first	Schneidet die Haltestege weg: Ein Teil, das noch im Blech ist, löst sich; brechen Sie es vorher heraus oder halten Sie es	Coupe les attaches : une pièce encore dans la tôle se libère, détachez-la ou tenez-la d'abord	Corta los puentes: una pieza que aún está en la chapa se suelta; sáquela o sujétela antes
 DCavg (%)	DCavg (%)	DCavg (%)	DCavg (%)
 DRAFT	ENTWURF	BROUILLON	BORRADOR
 DWG drawing	DWG-Zeichnung	Dessin DWG	Dibujo DWG
@@ -291,6 +294,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-Nummer	Numéro ERP	Número ERP
 Earth electrode resistance RA (Ω)	Erdungswiderstand RA (Ω)	Résistance de la prise de terre RA (Ω)	Resistencia del electrodo de tierra RA (Ω)
 Edit	Bearbeiten	Édition	Edición
+Edit symbol	Symbol bearbeiten	Modifier le symbole	Editar símbolo
 Editor	Bearbeiter	Éditeur	Editor
 Electrical engineering	Elektrotechnik	Électrotechnique	Electrotecnia
 Electrical separation	Schutztrennung	Séparation électrique	Separación eléctrica
@@ -460,6 +464,7 @@ Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstel
 Kind	Art	Type	Tipo
 Label	Beschriftung	Libellé	Etiqueta
 Language	Sprache	Langue	Idioma
+Language of the project the function texts are in where the file does not say it (default: the source language)	Projektsprache der Funktionstexte, wo die Datei keine nennt (Vorgabe: die Quellsprache)	Langue du projet des textes de fonction là où le fichier n'en nomme pas (par défaut la langue source)	Idioma del proyecto de los textos de función donde el archivo no lo indica (por defecto el idioma de origen)
 Languages	Sprachen	Langues	Idiomas
 Larger round holes are milled, mm	Größere runde Löcher werden gefräst, mm	Les trous ronds plus grands sont fraisés, mm	Los agujeros redondos mayores se fresan, mm
 Largest difference between hole and tool, mm	Größte Abweichung zwischen Loch und Werkzeug, mm	Plus grand écart entre trou et outil, mm	Mayor diferencia entre agujero y herramienta, mm
@@ -549,6 +554,7 @@ Manufacturers	Hersteller	Fabricants	Fabricantes
 Manufacturing	Fertigung	Fabrication	Fabricación
 Markers	Beschriftungen	Repères	Marcadores
 Marking	Beschriftung	Marquage	Marcado
+Marks the cards of the stations and their points the file does not have for deletion; nothing is deleted	Markiert die Karten der Stationen und ihre Punkte, die die Datei nicht hat, zum Löschen; gelöscht wird nichts	Marque pour suppression les cartes des stations et leurs points que le fichier n'a pas ; rien n'est supprimé	Marca para eliminar las tarjetas de las estaciones y sus puntos que el archivo no tiene; no se elimina nada
 Match case	Groß-/Kleinschreibung beachten	Respecter la casse	Distinguir mayúsculas
 Material	Material	Matériel	Material
 Material owner device tag	Betriebsmittelkennzeichen des Materialbesitzers	Repère de l’appareil propriétaire du matériel	Etiqueta del dispositivo propietario del material
@@ -1059,7 +1065,9 @@ Smallest illuminance	Kleinste Beleuchtungsstärke	Éclairement minimal	Iluminanc
 Solenoid not linked	Magnetspule nicht verknüpft	Bobine non liée	Bobina no vinculada
 Sort by	Sortieren nach	Trier par	Ordenar por
 Source	Quelle	Source	Origen
+Source discrepancies	Quellenabweichungen	Écarts entre sources	Discrepancias de fuentes
 Source of the star	Quelle des Sterns	Source de l'étoile	Origen de la estrella
+Sources	Quellen	Sources	Fuentes
 Spare	Reserve	Réserve	Reserva
 Stairs	Treppen	Escaliers	Escaleras
 Stand-offs	Abstandsbolzen	Entretoises	Separadores
@@ -1264,6 +1272,7 @@ Unknown table: {}	Unbekannte Tabelle: {}	Tableau inconnu : {}	Tabla desconocida:
 Unknown user symbol: {}	Unbekanntes Benutzersymbol: {}	Symbole utilisateur inconnu : {}	Símbolo de usuario desconocido: {}
 Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Unplaced	Nicht platziert	Non placés	No colocados
+Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non résolus ({})	Colocaciones sin resolver ({})
 Unused	Unbenutzt	Inutilisés	Sin usar
 Update	Aktualisieren	Mettre à jour	Actualizar
 Upload	Hochladen	Envoyer	Subir
@@ -1296,6 +1305,7 @@ Warning	Warnung	Avertissement	Advertencia
 Warnings	Warnungen	Avertissements	Advertencias
 Weather file (EPW)	Wetterdatei (EPW)	Fichier météo (EPW)	Archivo meteorológico (EPW)
 Weight	Gewicht	Poids	Peso
+What the name of that second program ends with, e.g. _rework	Womit der Name dieses zweiten Programms endet, z. B. _rework	Ce par quoi se termine le nom de ce second programme, p. ex. _rework	Con qué termina el nombre de ese segundo programa, p. ej. _rework
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Wann die Variante zu nehmen ist: ein Ausdruck der Formatsprache, am Gerät gelesen (z. B. device.location = \"A1\"); leer: nur wenn sie selbst gewählt wird	Quand la variante est celle à prendre : une expression du langage de format lue sur l'appareil (p. ex. device.location = \"A1\") ; vide : seulement si elle est choisie elle-même	Cuándo se toma la variante: una expresión del lenguaje de formato leída en el dispositivo (p. ej. device.location = \"A1\"); vacía: solo cuando se elige ella misma
 Whether it is the master of its logical network	Ob er der Master seines logischen Netzes ist	S'il est le maître de son réseau logique	Si es el maestro de su red lógica
 Why the message is accepted	Warum die Meldung akzeptiert ist	Pourquoi le message est accepté	Por qué se acepta el mensaje

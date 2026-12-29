@@ -698,4 +698,7 @@ pub(super) const ROWS: &[Row] = &[
     r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
     // A text typed before the automatic cross references of a function (F07.5, `references::manual`).
     r("function.manual_cross_reference", tr_const!("Manual cross reference"), Function, General, MultiLine, ""),
+    // What the last import of the PLC tool's data did not have any more (F10.7, `plc::marks`).
+    r("plc.marked_for_deletion", tr_const!("Marked for deletion"), PlcPoint, Plc, Bool, ""),
+    r("device.marked_for_deletion", tr_const!("Marked for deletion"), Device, Plc, Bool, ""),
 ];

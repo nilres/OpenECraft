@@ -307,7 +307,10 @@ un ajuste de usuario: el nombre de página de los proyectos creados con *Nuevo p
 Las entradas y salidas del PLC remiten a la función principal de su tarjeta, la caja PLC
 o caja negra con el mismo identificador (`/2.1`), y esa función principal las enumera,
 como una función principal enumera sus contactos; los puntos sin una caja así no
-remiten a nada.
+remiten a nada. Un punto de una página de vista general y el punto del esquema con el
+mismo identificador de tarjeta, la misma definición de función y la misma designación de
+conexión se remiten uno al otro; la dirección no cuenta. La tabla de los tipos de
+representación desactiva estas referencias (multifilar y vista general).
 
 Una función principal enumera sus contactos auxiliares, y su imagen de contactos los
 muestra, en el orden de la definición del dispositivo: primero los contactos que definen
@@ -328,6 +331,17 @@ propio toma el de su dispositivo (las propiedades `function.xref_display` y
 proyecto). *Nunca* omite también la imagen de contactos de una función principal y la
 referencia cruzada de un punto de interrupción. Comandos: `set_cross_references --first_only`,
 `set_properties`.
+
+*Las funciones principales remiten a sus dispositivos en el diseño del armario* añade a las referencias de una función
+principal la página y la columna del dispositivo en las páginas de distribución de montaje; desactivado en un proyecto
+nuevo. El prefijo de las páginas del diseño del armario (*Prefijo según el tipo de la página de destino*) marca estas
+referencias, por ejemplo `%8.3`. Ctrl + clic lleva a la página de distribución de montaje. Comando:
+`set_cross_references --panel_layout true`.
+
+*El diseño del armario remite a las funciones principales* es el sentido contrario: la leyenda de las páginas de
+distribución de montaje lista cada dispositivo con identificador, los que no tienen número tras los numerados, con la
+página y la columna de sus funciones principales. Las columnas de la leyenda son entonces más anchas y las vistas pueden
+quedar a una escala menor. Comando: `set_cross_references --panel_legend true`.
 
 *Referencia cruzada manual* (`function.manual_cross_reference`) en la pestaña *Propiedades* de una función es un texto
 de una o varias líneas escrito antes de las referencias automáticas, por ejemplo el lugar en un documento fuera del
@@ -627,6 +641,12 @@ Comandos: `copy_items` con `tags` `later`, `renumber_devices` con `only_open`.
 dispositivos que ya tiene: identificadores nuevos (predeterminado), conservar los identificadores o identificadores para
 numerar después. *Pegar con identificadores nuevos* y los dos comandos anteriores tienen prioridad. Comandos:
 `device_tags` con `paste`; `copy_items` e `insert_macro` sin `tags` lo siguen.
+
+Con *Preguntar en cada pegado, con esta opción primero*, *Pegar* y `Ctrl+V` preguntan qué identificadores reciben los
+dispositivos antes de pegar nada. *Pegar siempre así en este proyecto* toma la respuesta como opción del proyecto y pone
+fin a la pregunta. *Copia múltiple…* y las macros, también las del centro de inserción, preguntan
+igual, salvo que se elijan identificadores junto a la macro. Comando: `device_tags` con `paste_ask`; los comandos
+nunca preguntan.
 
 Las bornas numeradas siguen la misma elección: con identificadores nuevos toman los siguientes números libres de su
 regleta, o los del esquema de numeración elegido en *Bornas y pines pegados*, que numera también los pines de un conector
