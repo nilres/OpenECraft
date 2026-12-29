@@ -164,7 +164,7 @@ fn an_edit_of_a_core_row_end_a_potential_or_a_pre_planned_point_is_seen() {
     assert!(same_cores(&rowed, &[], far));
     assert!(!same_cores(&rowed, &[end], far));
     // A pre-planned point added.
-    let ends = [prj.pages[0].symbols[0].id, prj.pages[0].symbols[2].id].map(|id| Some((id, 0)));
+    let ends = [prj.pages[0].symbols[0].id, prj.pages[0].symbols[2].id].map(|id| Some(crate::model::connection::PinKey(id, 0)));
     assert!(!same_cores(&prj, &[], |now| {
         let id = now.new_id();
         now.pages[0].conn_defs.push(ConnDef { id, from: ends[0], to: ends[1], ..Default::default() });
