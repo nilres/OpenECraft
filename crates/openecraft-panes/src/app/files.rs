@@ -57,14 +57,15 @@ pub fn enclosures_combo(ui: &mut egui::Ui, prj: &openecraft_core::model::Project
         for (i, e) in all.iter().enumerate().filter(|(_, e)| !e.name.trim().is_empty()) {
             let mut on = chosen.contains(&i);
             if ui.checkbox(&mut on, &e.name).changed() {
-                *names = toggled(all, &chosen, i, on);
+                *names = toggled(prj, &chosen, i, on);
             }
         }
     });
 }
 
 /// The names of the enclosures `chosen` with the one at `i` switched `on` or off; those of the same name go with it.
-fn toggled(all: &[openecraft_core::panel::Enclosure], chosen: &[usize], i: usize, on: bool) -> String {
+fn toggled(prj: &openecraft_core::model::Project, chosen: &[usize], i: usize, on: bool) -> String {
+    let all = &prj.layout.enclosures;
     let mut names: Vec<&str> = Vec::new();
     for (k, e) in all.iter().enumerate() {
         let name = e.name.trim();

@@ -14,12 +14,11 @@ fn project(names: &[&str]) -> Project {
 #[test]
 fn enclosures_are_switched_on_and_off_in_the_order_of_the_project() {
     let prj = project(&["+CAB1", "+CAB2", "+CAB3", "+CAB2"]);
-    let all = &prj.layout.enclosures;
-    assert_eq!(toggled(all, &[], 2, true), "+CAB3");
-    assert_eq!(toggled(all, &[2], 0, true), "+CAB1, +CAB3");
-    assert_eq!(toggled(all, &[0], 3, true), "+CAB1, +CAB2", "both of one name, named once");
-    assert_eq!(toggled(all, &[0, 1, 3], 1, false), "+CAB1");
-    assert_eq!(toggled(all, &[0], 0, false), "", "none chosen: all of them");
+    assert_eq!(toggled(&prj, &[], 2, true), "+CAB3");
+    assert_eq!(toggled(&prj, &[2], 0, true), "+CAB1, +CAB3");
+    assert_eq!(toggled(&prj, &[0], 3, true), "+CAB1, +CAB2", "both of one name, named once");
+    assert_eq!(toggled(&prj, &[0, 1, 3], 1, false), "+CAB1");
+    assert_eq!(toggled(&prj, &[0], 0, false), "", "none chosen: all of them");
 }
 
 /// The middles of the texts `text` drawn in `shape`.
