@@ -7,7 +7,8 @@ use crate::page_files;
 use crate::page_image::{self, Format, Style, DEFAULT_WIDTH, QUALITIES, WIDTHS};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::translation::{language_name, with_language};
-use openecraft_core::exporters::{languages, marked, output, page_index, pages, selected_pages, text, with_harnesses, with_layout, HARNESSES, LANGUAGES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM, WORKING_SECTION};
+use crate::export3d::Format as Layout3d;
+use openecraft_core::exporters::{chosen_enclosures, languages, marked, output, page_index, pages, selected_pages, text, with_harnesses, with_layout, HARNESSES, LANGUAGES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM, WORKING_SECTION};
 use openecraft_core::collected_files;
 use openecraft_core::model::Project;
 use openecraft_core::charset::{Changed, Charset};
@@ -57,7 +58,8 @@ const DEVICES: Param = optional("device_pages", Kind::Bool, tr_const!("A page fo
 const DEVICE_FILTER: Param = optional("device_filter", Kind::Str, tr_const!("Only the devices whose tag matches, with device_pages: * and ? as placeholders, several separated by commas, e.g. *-K*, =A1* (default: all)"));
 const JUMP_CHAIN: Param = optional("jump_chain", Kind::Bool, tr_const!("Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)"));
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
-
+const ENCLOSURES: Param = optional("enclosures", Kind::Str, tr_const!("Enclosures to export, separated by commas, e.g. +CAB1, +CAB2 (default: all); they keep their places to each other"));
+const MODEL_TYPE: Param = optional_values("type", tr_const!("File type of the 3D files: step (default), gltf, iges, ifc, jt, parasolid or solidcraft"), &Layout3d::KEYS);
 
 /// What writes a wire machine list with the names and markings in the characters given.
 type WireMachine = fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, Wires, Option<&Charset>, Texts) -> Result<(String, Vec<Changed>), String>;
@@ -175,6 +177,16 @@ fn file_name<'a>(a: &'a Args, default: &'a str) -> &'a str {
     a.str("file").filter(|f| !f.trim().is_empty()).unwrap_or(default)
 }
 
+/// The export of the panel layout in 3D as one file of a type.
+fn layout_3d(format: Layout3d) -> impl Fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, &Args) -> Result<Export, String> + Send + Sync + 'static {
+    move |prj, _, a| {
+        with_layout(prj)?;
+        let only = chosen_enclosures(prj, a.str("enclosures").unwrap_or_default())?;
+        let file = crate::export3d::layout(prj, format, only.as_deref(), file_name(a, &format!("panel.{}", format.extension())));
+        if format.is_text() { String::from_utf8(file).map(Export::Text).map_err(|e| e.to_string()) } else { Ok(Export::Binary(file)) }
+    }
+}
+
 /// The pictures of a type the arguments ask for.
 fn picture_style(a: &Args, format: Format) -> Result<Style, String> {
     Style::new(format, a.int("width").unwrap_or(DEFAULT_WIDTH), output(a)?, a.int("depth"), a.int("quality"))
@@ -263,7 +275,8 @@ const PLACES: &[(&str, &str)] = &[
     ("jt", "ifc"),
     ("parasolid", "jt"),
     ("solidcraft", "parasolid"),
-    ("kicad_netlist", "solidcraft"),
+    ("layout_3d_zip", "solidcraft"),
+    ("kicad_netlist", "layout_3d_zip"),
     ("kicad_symbols", "kicad_netlist"),
     ("freecad", "kicad_symbols"),
 ];
@@ -393,33 +406,19 @@ fn entries() -> Vec<Exporter> {
         with_harnesses(prj)?;
         crate::export3d::harness_solidcraft(prj, an, a.str("harness")).map(Export::Binary)
     })
-    .exporter_with("gltf", tr_const!("Panel layout in 3D (glTF)"), "gltf", false, vec![], text(|prj, _, _| {
+    .exporter_with("gltf", tr_const!("Panel layout in 3D (glTF)"), "gltf", false, vec![ENCLOSURES], layout_3d(Layout3d::Gltf))
+    .exporter_with("step", tr_const!("Panel layout in 3D (STEP)"), "stp", false, vec![ENCLOSURES, FILE], layout_3d(Layout3d::Step))
+    .exporter_with("iges", tr_const!("Panel layout in 3D (IGES)"), "igs", false, vec![ENCLOSURES, FILE], layout_3d(Layout3d::Iges))
+    .exporter_with("ifc", tr_const!("Panel layout in 3D (IFC)"), "ifc", false, vec![ENCLOSURES, FILE], layout_3d(Layout3d::Ifc))
+    .exporter_with("jt", tr_const!("Panel layout in 3D (JT)"), "jt", true, vec![ENCLOSURES], layout_3d(Layout3d::Jt))
+    .exporter_with("parasolid", tr_const!("Panel layout in 3D (Parasolid XT)"), "x_t", false, vec![ENCLOSURES], layout_3d(Layout3d::Parasolid))
+    .exporter_with("solidcraft", tr_const!("Panel layout in 3D (SolidCraft)"), "sc", true, vec![ENCLOSURES], layout_3d(Layout3d::SolidCraft))
+    .exporter_with("layout_3d_zip", tr_const!("Panel layout in 3D, a file per enclosure (ZIP)"), "zip", true, vec![MODEL_TYPE, ENCLOSURES], |prj, _, a| {
         with_layout(prj)?;
-        Ok(crate::export3d::gltf(prj))
-    }))
-    .exporter_with("step", tr_const!("Panel layout in 3D (STEP)"), "stp", false, vec![FILE], text(|prj, _, a| {
-        with_layout(prj)?;
-        Ok(crate::export3d::step(prj, file_name(a, "panel.stp")))
-    }))
-    .exporter_with("iges", tr_const!("Panel layout in 3D (IGES)"), "igs", false, vec![FILE], text(|prj, _, a| {
-        with_layout(prj)?;
-        Ok(crate::export3d::iges(prj, file_name(a, "panel.igs")))
-    }))
-    .exporter_with("ifc", tr_const!("Panel layout in 3D (IFC)"), "ifc", false, vec![FILE], text(|prj, _, a| {
-        with_layout(prj)?;
-        Ok(crate::export3d::ifc(prj, file_name(a, "panel.ifc")))
-    }))
-    .exporter_with("jt", tr_const!("Panel layout in 3D (JT)"), "jt", true, vec![], |prj, _, _| {
-        with_layout(prj)?;
-        Ok(Export::Binary(crate::export3d::jt(prj)))
-    })
-    .exporter_with("parasolid", tr_const!("Panel layout in 3D (Parasolid XT)"), "x_t", false, vec![], text(|prj, _, _| {
-        with_layout(prj)?;
-        Ok(crate::export3d::parasolid(prj))
-    }))
-    .exporter_with("solidcraft", tr_const!("Panel layout in 3D (SolidCraft)"), "sc", true, vec![], |prj, _, _| {
-        with_layout(prj)?;
-        Ok(Export::Binary(crate::export3d::solidcraft(prj)))
+        let key = a.str("type").filter(|t| !t.trim().is_empty()).unwrap_or("step");
+        let format = Layout3d::from_key(key).ok_or_else(|| tr_fmt!("Unknown type of 3D file {}, use {}", key, Layout3d::KEYS.join(", ")))?;
+        let only = chosen_enclosures(prj, a.str("enclosures").unwrap_or_default())?;
+        Ok(Export::Binary(page_files::archive(crate::export3d::files(prj, format, only.as_deref()))))
     })
     .exporter_with("kicad_netlist", tr_const!("KiCad netlist of the devices and potentials (.net)"), "net", false, vec![], text(|prj, an, _| Ok(openecraft_kicad::kicad::net::export(prj, an))))
     .exporter_with("kicad_symbols", tr_const!("KiCad symbol library (.kicad_sym)"), "kicad_sym", false, vec![ALL_SYMBOLS], text(|prj, _, a| Ok(openecraft_kicad::kicad::sym::export_project(prj, a.flag("all")))))

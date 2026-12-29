@@ -32,7 +32,7 @@ pub const SYMBOLS: [(&str, &str); 6] = [("no", "no"), ("nc", "nc"), ("coil", "co
 pub const EXPORT_GROUPS: [(&str, &[&str]); 9] = [
     (tr_const!("Documents"), &["html", "pdf", "pdf_zip", "pdf_documents", "dictionary", "missing_words", "missing_words_xlsx", "device_tags", "device_list", "table", "table_csv", "lighting_report", "lighting_report_pdf"]),
     (tr_const!("Drawings"), &["png_zip", "svg_zip", "dxf", "dxf_zip", "dwg", "dwg_zip", "vsdx", "kicad_symbols"]),
-    (tr_const!("3D models"), &["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft", "freecad"]),
+    (tr_const!("3D models"), &["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft", "layout_3d_zip", "freecad"]),
     (tr_const!("PLC and automation"), &["plc_table", "plc_variables", "plc_tia", "plc_rockwell", "plc_step7", "plc_twincat", "plc_mitsubishi", "plc_schneider", "plc_plcnext", "aml"]),
     (tr_const!("Wiring and harnesses"), &["wire_list", "kicad_netlist", "pinouts", "kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "wire_removals", "harness_gltf", "harness_jt", "harness_solidcraft"]),
     (tr_const!("Manufacturing"), &["marking", "marking_xlsx", "labeling", "manufacturing_package", "cnc_machine", "copper_bar_program", "copper_bar_dxf", "copper_bar_dxf_zip", "nc_dxf", "nc_dwg", "nc_csv", "nc_zip"]),

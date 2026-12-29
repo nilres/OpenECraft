@@ -1116,6 +1116,7 @@ Enclosure light	Schaltschrankleuchte	Éclairage d'armoire	Luz de armario
 Enclosure not found - choose another one in the page properties	Gehäuse nicht gefunden – wählen Sie in den Seiteneigenschaften ein anderes	Enveloppe introuvable - choisissez-en une autre dans les propriétés de la page	Envolvente no encontrada - elige otra en las propiedades de la página
 Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Gehäuse, dessen Einzeladern aufgeführt werden, z. B. +CAB1 (Vorgabe: alle)	Armoire dont les fils simples sont listés, p. ex. +CAB1 (par défaut : toutes)	Armario cuyos hilos sueltos se enumeran, p. ej. +CAB1 (por defecto: todos)
 Enclosures and panel items bound to the device of their tag	Gehäuse und Aufbauelemente an das Betriebsmittel ihres Kennzeichens gebunden	Enveloppes et éléments d'implantation liés à l'appareil de leur repère	Envolventes y elementos de montaje vinculados al aparato de su designación
+Enclosures to export, separated by commas, e.g. +CAB1, +CAB2 (default: all); they keep their places to each other	Zu exportierende Gehäuse, durch Kommas getrennt, z. B. +CAB1, +CAB2 (Standard: alle); sie behalten ihre Lage zueinander	Armoires à exporter, séparées par des virgules, p. ex. +CAB1, +CAB2 (par défaut : toutes) ; elles gardent leur position l'une par rapport à l'autre	Envolventes que se exportan, separadas por comas, p. ej. +CAB1, +CAB2 (por defecto: todas); conservan su posición entre sí
 Encoder	Geber	Codeur	Encoder
 Encrypted PDF files cannot be read	Verschlüsselte PDF-Dateien können nicht gelesen werden	Les fichiers PDF chiffrés ne peuvent pas être lus	No se pueden leer archivos PDF cifrados
 End bracket	Endhalter	Butée d'arrêt	Soporte final
@@ -1206,6 +1207,7 @@ Field segment {} refers to the missing node {}	Trassenabschnitt {} verweist auf 
 Fieldbus	Feldbus	Bus de terrain	Bus de campo
 Fifth last counter of the address	Fünftletzter Zähler der Adresse	Cinquième compteur de l'adresse à partir de la fin	Quinto contador de la dirección desde el final
 File name written into the file header	Dateiname, der in den Dateikopf geschrieben wird	Nom de fichier écrit dans l'en-tête du fichier	Nombre de archivo escrito en la cabecera del archivo
+File type of the 3D files: step (default), gltf, iges, ifc, jt, parasolid or solidcraft	Dateityp der 3D-Dateien: step (Standard), gltf, iges, ifc, jt, parasolid oder solidcraft	Type des fichiers 3D : step (par défaut), gltf, iges, ifc, jt, parasolid ou solidcraft	Tipo de los archivos 3D: step (por defecto), gltf, iges, ifc, jt, parasolid o solidcraft
 File type of the pictures: png (default), jpg, bmp, gif or tiff	Dateityp der Bilder: png (Standard), jpg, bmp, gif oder tiff	Type de fichier des images : png (par défaut), jpg, bmp, gif ou tiff	Tipo de archivo de las imágenes: png (por defecto), jpg, bmp, gif o tiff
 Files changed since the merge stopped, and taking it back would lose that: finish the merge with git, or take it back with git merge --abort	Seit dem Halt des Merge haben sich Dateien geändert, und das ginge beim Zurücknehmen verloren: Schließen Sie den Merge mit git ab, oder nehmen Sie ihn mit git merge --abort zurück	Des fichiers ont changé depuis l'arrêt de la fusion, et l'annuler les perdrait : terminez la fusion avec git, ou annulez-la avec git merge --abort	Hay archivos cambiados desde que se detuvo la fusión y se perderían al deshacerla: termine la fusión con git o deshágala con git merge --abort
 Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}	Dateien einer bestätigten Speicherung wurden von einem anderen Programm geändert, bevor sie ihren Platz einnahmen: Dessen Fassung bleibt, die der Speicherung steht nicht in den Dateien: {}	Des fichiers d'un enregistrement confirmé ont été modifiés par un autre programme avant de prendre leur place : sa version est conservée, celle de l'enregistrement n'est pas dans les fichiers : {}	Otro programa cambió archivos de un guardado confirmado antes de que ocuparan su lugar: se conserva su versión, la del guardado no está en los archivos: {}
@@ -2535,6 +2537,7 @@ Panel layout in 3D (STEP)	Schaltschrankaufbau in 3D (STEP)	Implantation d'armoir
 Panel layout in 3D (SolidCraft)	Schaltschrankaufbau in 3D (SolidCraft)	Implantation d'armoire en 3D (SolidCraft)	Diseño de armario en 3D (SolidCraft)
 Panel layout in 3D (glTF)	Schaltschrankaufbau in 3D (glTF)	Implantation d'armoire en 3D (glTF)	Diseño de armario en 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Schaltschrankaufbau in 3D für FreeCAD (Makro)	Implantation d'armoire en 3D pour FreeCAD (macro)	Diseño de armario en 3D para FreeCAD (macro)
+Panel layout in 3D, a file per enclosure (ZIP)	Schaltschrankaufbau in 3D, eine Datei je Gehäuse (ZIP)	Implantation d'armoire en 3D, un fichier par armoire (ZIP)	Diseño del armario en 3D, un archivo por envolvente (ZIP)
 Panel layout or model view page	Seite mit Schaltschrankaufbau oder Modellansicht	Page d'implantation d'armoire ou de vue de modèle	Página de montaje de armario o de vista de modelo
 Panel layout settings	Einstellungen Schaltschrankaufbau	Paramètres d'implantation d'armoire	Ajustes del montaje del armario
 Panel legend	Schaltschranklegende	Légende de l'armoire	Leyenda del armario
@@ -4405,6 +4408,7 @@ Unknown source {}, use panel, harness or all	Unbekannte Quelle {}, panel, harnes
 Unknown symbol	Unbekanntes Symbol	Symbole inconnu	Símbolo desconocido
 Unknown symbol '{}'	Unbekanntes Symbol '{}'	Symbole inconnu '{}'	Símbolo desconocido '{}'
 Unknown tool {}	Unbekanntes Werkzeug {}	Outil inconnu {}	Herramienta desconocida {}
+Unknown type of 3D file {}, use {}	Unbekannter Typ einer 3D-Datei {}, verwenden Sie {}	Type de fichier 3D inconnu {}, utilisez {}	Tipo de archivo 3D desconocido {}, use {}
 Unknown type {}	Unbekannter Typ {}	Type inconnu {}	Tipo desconocido {}
 Unknown unit group: {}	Unbekannte Einheitengruppe: {}	Groupe d'unités inconnu : {}	Grupo de unidades desconocido: {}
 Unknown use of a room: {}	Unbekannte Nutzung eines Raums: {}	Usage de salle inconnu : {}	Uso de sala desconocido: {}

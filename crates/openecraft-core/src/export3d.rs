@@ -289,14 +289,25 @@ pub fn scene_items(prj: &Project) -> Vec<(EnclosureScene, Vec<Option<u64>>)> {
 
 /// The scene with, for every solid of an enclosure, what it shows.
 pub fn scene_sources(prj: &Project) -> Vec<(EnclosureScene, Vec<Source>)> {
+    chosen_sources(prj, None).into_iter().map(|(_, es, from)| (es, from)).collect()
+}
+
+/// [`scene_sources`] of the enclosures at the indices `only` (`None`: all), each with its index, in the order of the
+/// project. The chosen ones keep their places to each other, the first from the left at x 0.
+pub fn chosen_sources(prj: &Project, only: Option<&[usize]>) -> Vec<(usize, EnclosureScene, Vec<Source>)> {
     let pos = panel::positions(&prj.layout);
+    let chosen = |i: usize| only.is_none_or(|o| o.contains(&i));
+    let left = pos.iter().enumerate().filter(|(i, _)| chosen(*i)).map(|(_, p)| p[0]).fold(f32::INFINITY, f32::min);
+    let left = if only.is_some() && left.is_finite() { left } else { 0.0 };
     prj.layout
         .enclosures
         .iter()
         .zip(pos)
-        .map(|(e, o)| {
+        .enumerate()
+        .filter(|(i, _)| chosen(*i))
+        .map(|(i, (e, o))| {
             let (from, solids) = enclosure_sources(prj, e).into_iter().unzip();
-            (EnclosureScene { name: e.name.clone(), offset: [o[0], e.build.plinth, o[2]], solids }, from)
+            (i, EnclosureScene { name: e.name.clone(), offset: [o[0] - left, e.build.plinth, o[2]], solids }, from)
         })
         .collect()
 }

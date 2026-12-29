@@ -59,7 +59,11 @@ abiertas un cuerpo de superficie) y **SolidCraft** (`.sc`, los diseños del CAD
 paramétrico SolidCraft; un componente por envolvente con un cuerpo de malla por
 elemento, colores, milímetros, z hacia arriba) –
 paredes, puerta, placa de montaje, carriles, canaletas, barras y dispositivos con los
-modelos 3D de sus artículos.
+modelos 3D de sus artículos. En un proyecto con varias envolventes, la exportación pregunta cuáles se escriben (*Envolventes*,
+`enclosures`: sus nombres, separados por comas; sin indicación todas): las elegidas conservan su posición entre sí
+y empiezan en el origen, y el archivo lleva dentro su nombre en lugar del nombre del proyecto (no en IFC). *Diseño del armario en 3D, un
+archivo por envolvente (ZIP)* (`layout_3d_zip`) escribe cada envolvente en un archivo propio, en el origen y con su
+nombre, del tipo de archivo `type` (`step`, por defecto, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **Importación DXF / DWG** (*Archivo › Importación › Importar DXF / DWG como página…*): dibujos antiguos como gráficos
 en una nueva página de esquema – líneas, polilíneas, círculos, arcos, elipses, splines,
 textos, MTEXT, referencias de bloque y cotas, en sus unidades, reducidos a escala hasta

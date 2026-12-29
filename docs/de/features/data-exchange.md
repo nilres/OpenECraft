@@ -57,7 +57,11 @@ Netze ein Flächenkörper) und **SolidCraft** (`.sc`, die Konstruktionen des par
 CAD SolidCraft; eine Komponente je Gehäuse mit einem Netzkörper je Element, Farben,
 Millimeter, z nach oben) –
 Wände, Tür, Montageplatte, Schienen, Kanäle, Sammelschienen und Betriebsmittel mit den
-3D-Modellen ihrer Artikel.
+3D-Modellen ihrer Artikel. In einem Projekt mit mehreren Gehäusen fragt der Export, welche davon geschrieben werden (*Gehäuse*,
+`enclosures`: ihre Namen, durch Kommas getrennt; ohne Angabe alle): Die gewählten behalten ihre Lage zueinander
+und beginnen im Ursprung, und die Datei nennt innen sie statt des Projekts (nicht bei IFC). *Schaltschrankaufbau in 3D, eine
+Datei je Gehäuse (ZIP)* (`layout_3d_zip`) schreibt jedes Gehäuse in eine eigene, nach ihm benannte Datei, im Ursprung und
+im Dateityp `type` (`step`, der Standard, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **DXF- / DWG-Import** (*Datei › Import › DXF / DWG als Seite importieren…*): alte Zeichnungen als Grafik
 auf einer neuen Schaltplanseite – Linien, Polylinien, Kreise, Bögen, Ellipsen, Splines,
 Texte, MTEXT, Blockreferenzen und Bemaßungen, in ihren Einheiten, auf die

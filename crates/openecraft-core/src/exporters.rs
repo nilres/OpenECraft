@@ -133,6 +133,29 @@ pub fn with_layout(prj: &Project) -> Result<(), String> {
     Ok(())
 }
 
+/// The enclosures a list of names separated by commas chooses, by index in the order of the project; `None` for an empty
+/// list: all. A name may hold a comma itself; enclosures of the same name are chosen together.
+pub fn chosen_enclosures(prj: &Project, names: &str) -> Result<Option<Vec<usize>>, String> {
+    let all = &prj.layout.enclosures;
+    let mut chosen = vec![false; all.len()];
+    let mut rest = names.trim_matches(|c: char| c == ',' || c.is_whitespace());
+    if rest.is_empty() {
+        return Ok(None);
+    }
+    while !rest.is_empty() {
+        // The longest name the list goes on with, up to a comma or the end.
+        let named = |name: &str| !name.is_empty() && rest.strip_prefix(name).is_some_and(|r| r.is_empty() || r.trim_start().starts_with(','));
+        let Some(name) = all.iter().map(|e| e.name.trim()).filter(|n| named(n)).max_by_key(|n| n.len()) else {
+            return Err(tr_fmt!("No enclosure named {}", rest.split(',').next().unwrap_or(rest).trim()));
+        };
+        for (e, on) in all.iter().zip(&mut chosen) {
+            *on |= e.name.trim() == name;
+        }
+        rest = rest[name.len()..].trim_start_matches(|c: char| c == ',' || c.is_whitespace());
+    }
+    Ok(Some(chosen.iter().enumerate().filter(|(_, on)| **on).map(|(i, _)| i).collect()))
+}
+
 /// The harness exports have nothing to write without harnesses (like `kbl`).
 pub fn with_harnesses(prj: &Project) -> Result<(), String> {
     if prj.harnesses.is_empty() {

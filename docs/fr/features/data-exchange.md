@@ -63,7 +63,11 @@ ouverts un corps surfacique) et **SolidCraft** (`.sc`, les conceptions de la CAO
 paramétrique SolidCraft ; un composant par armoire avec un corps maillé par élément,
 couleurs, millimètres, z vers le haut) –
 parois, porte, plaque de montage, rails, goulottes, jeux de barres et appareils avec
-les modèles 3D de leurs articles.
+les modèles 3D de leurs articles. Dans un projet à plusieurs armoires, l'export demande lesquelles écrire (*Enveloppes*,
+`enclosures` : leurs noms, séparés par des virgules ; sans indication toutes) : les armoires choisies gardent leur position
+l'une par rapport à l'autre et commencent à l'origine, et le fichier porte à l'intérieur leur nom au lieu de celui du projet (pas en IFC).
+*Implantation d'armoire en 3D, un fichier par armoire (ZIP)* (`layout_3d_zip`) écrit chaque armoire dans un fichier à elle, à
+l'origine et à son nom, du type de fichier `type` (`step`, par défaut, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **Import DXF / DWG** (*Fichier › Import › Importer un DXF / DWG comme page…*) : les anciens dessins comme graphiques
 sur une nouvelle page de schéma – lignes, polylignes, cercles, arcs, ellipses,
 splines, textes, MTEXT, références de blocs et cotes, dans leurs unités, réduits à la

@@ -51,7 +51,11 @@ triangles are merged into planar faces, open meshes a sheet body) and **SolidCra
 (`.sc`, the designs of the parametric CAD SolidCraft; a component per enclosure with
 a mesh body per item, colours, millimetres, z up) –
 walls, door, mounting plate, rails, ducts, busbars and devices with the 3D models of
-their parts.
+their parts. In a project with several enclosures the export asks which of them to write (*Enclosures*,
+`enclosures`: their names, separated by commas; without it all): the chosen ones keep their places to each
+other and start at the origin, and the file is named after them inside instead of after the project (not in IFC). *Panel layout in 3D, a
+file per enclosure (ZIP)* (`layout_3d_zip`) writes each enclosure into a file of its own, at the origin and
+named after it, in the file type `type` (`step`, the default, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **DXF / DWG import** (*File › Import › Import DXF / DWG as page…*): old drawings as graphics
 on a new schematic page – lines, polylines, circles, arcs, ellipses, splines, texts,
 MTEXT, block references and dimensions, in their units, scaled down to the drawing
