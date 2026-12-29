@@ -603,9 +603,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   conflicts in `replay_conflicts`, the tool `replay_conflicts` lists them per object and
   property with both values, and `take_replayed --take 0,2` takes the journal's values of
   the ones named as one step (without `--take` all keep the files' values); the editor asks
-  the same in *File › Project information › Conflicts of the operation journal*. The conflicts wait only while
-  the project is open: once the files are written (the editor writes them soon after opening),
-  the files' values stay. A second editor that opens the folder joins the first in the same way
+  the same in *File › Project information › Conflicts of the operation journal*. The conflicts wait in
+  `journal/undecided.json` of the folder until they are decided, also after a crash. A change
+  made again on files another program changed is judged by what they say then: a step that would
+  change a page released meanwhile, or something protected meanwhile, is left out whole. The step
+  of a person waits among the conflicts with the reason; it can be taken once the next revision
+  is started, and waits on when others are taken. The step of an agent or of another program is
+  refused and named in a warning. A second editor that opens the folder joins the first in the same way
   and shows its changes; when the first closes, the second takes over the folder and its
   journal. `fold_journal` is for the pre-commit hook of git: it asks the editor to
   write its journal into the files and fails while changes of the journal are not in the

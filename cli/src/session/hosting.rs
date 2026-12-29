@@ -20,7 +20,7 @@ use openecraft_core::fsys::{self, Native};
 use openecraft_core::model::Project;
 use openecraft_core::store::journal::{self, Journal};
 use openecraft_core::store::share::{self, peer::{JoinRequest, Role}};
-use openecraft_core::store::{fold, layout, local, replay, FolderStore, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{fold, layout, local, redo, replay, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_i18n::{tr, tr_fmt};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -330,19 +330,29 @@ impl Session {
         if h.unfolded_since.is_none() {
             return journal::folded_seq(&Native, &h.dir).map_err(|e| openecraft_i18n::io_error(&e));
         }
-        for _ in 0..FOREIGN_TRIES {
-            let seq = self.fold()?;
-            if self.hosting.as_ref().is_none_or(|h| h.unfolded_since.is_none()) {
-                return Ok(seq);
-            }
-        }
-        Err(tr("The changes could not be written to the files of the project").to_string())
+        self.fold()
     }
 
     /// Writes the files of what changed since the last fold with the last folded number of
     /// the journal, then drops the folded segments (their lines go to the history of the
-    /// folder) and those replayed on opening. A failure is tried again after a wait.
+    /// folder) and those replayed on opening. A failure is tried again after a wait. Files another program changed are
+    /// read, and the fold is made again at once; one that goes on changing them is waited for.
     pub(super) fn fold(&mut self) -> Result<u64, String> {
+        let waited = self.hosting.as_ref().and_then(|h| h.retry);
+        for _ in 0..FOREIGN_TRIES {
+            let seq = self.fold_once()?;
+            if self.hosting.as_ref().is_none_or(|h| h.unfolded_since.is_none()) {
+                return Ok(seq);
+            }
+        }
+        if let Some(h) = &mut self.hosting {
+            h.retry = waited;
+        }
+        self.retry_fold();
+        Err(tr("Another program keeps changing the files of the project: the changes made here are in the operation journal and go into the files once it stops").to_string())
+    }
+
+    fn fold_once(&mut self) -> Result<u64, String> {
         self.journal_steps();
         let Some(h) = &mut self.hosting else { return Ok(0) };
         // Every line of the steps folded is in the journal before its number is.
@@ -353,7 +363,8 @@ impl Session {
         let floor = journal::live_floor(&Native, &dir, Some((client, &session)));
         let seq = floor.map_or(h.journal.seq(), |first| h.journal.seq().min(first - 1));
         let before = self.saved.clone();
-        let done = self.write_folded(seq);
+        // Before the lines they came from count as folded.
+        let done = self.keep_undecided().and_then(|()| self.write_folded(seq));
         let Some(h) = &mut self.hosting else { return done.map(|_| seq) };
         match done {
             // The folded number stayed and no line goes: a kill, or files that cannot be read, lose nothing.
@@ -377,6 +388,9 @@ impl Session {
                 // The folded lines are the history of the folder: the run keeps none of its own for them.
                 self.historied = self.last_step();
                 self.forget_parts_index();
+                if let Err(e) = self.settle_undecided() {
+                    self.warnings.push(e);
+                }
                 Ok(seq)
             }
             Err(e) => {
@@ -406,44 +420,55 @@ impl Session {
         let path = self.path.clone().ok_or_else(super::no_project)?;
         let loaded = ProjectFolderStore::open(&path)?.load()?;
         let mine = before.cloned().zip(self.project.clone());
+        // The steps that made it, each judged by what the files say now.
+        let steps = self.history.as_ref().map(|h| h.log().entries().to_vec()).unwrap_or_default();
         // The conflicts `take_replayed` has not decided yet wait on.
         let waiting = std::mem::take(&mut self.replay_conflicts);
         // The folder stays hosted: the project is replaced under it.
-        let (hosting, replayed, raise) = (self.hosting.take(), self.replayed.take(), self.raise);
+        let (hosting, replayed, raise, kept) = (self.hosting.take(), self.replayed.take(), self.raise, std::mem::take(&mut self.kept));
         // The lines in the journal are the history of the steps so far.
         self.historied = self.last_step();
         self.replace_tracked(loaded.project, Some(path), None);
         self.changed = loaded.changed;
         // The consent to the newest file format is for the folder, not for this reading of it.
-        (self.hosting, self.replayed, self.raise) = (hosting, replayed, raise);
+        (self.hosting, self.replayed, self.raise, self.kept) = (hosting, replayed, raise, kept);
         let last = self.last_step();
         if let Some(h) = &mut self.hosting {
             // The project read is no step of the journal: the files hold it.
             h.journaled = last;
-            h.host.reset(h.journal.seq());
             (h.retry, h.urgent) = (None, false);
         }
         let seq = self.hosting.as_ref().map_or(0, |h| h.journal.seq());
-        let mut found = 0;
+        let (mut found, mut left, mut told) = (0, Vec::new(), Vec::new());
         if let (Some(h), Some(prj), Some((before, now))) = (&mut self.history, &mut self.project, mine) {
-            let (next, report) = replay::redo(prj, &before, &now, seq);
+            let (next, report, out) = redo::redo(prj, &before, &now, seq, &steps, &|before, after, line| super::gate(self.plugins.rights(), before, after, line));
             let changed = report.changed();
-            found = report.conflicts.len();
+            found = report.conflicts.iter().filter(|c| c.step.is_none()).count();
+            left = redo::notes(&report.conflicts.iter().filter(|c| c.step.is_some()).cloned().collect::<Vec<_>>(), &out.refused);
+            told = out.told;
             self.replay_conflicts = openecraft_session::conflicts::join(waiting, report.conflicts, &now, &next);
             h.told_only = true;
-            let tracked = changed && with_origin(h, self.origin, |h| h.track_ops(&next, engine::diff(prj, &next).into_iter().map(Op::Typed).collect(), "foreign_files"));
+            let ops: Vec<Op> = if changed { engine::diff(prj, &next).into_iter().map(Op::Typed).collect() } else { Vec::new() };
+            let tracked = if ops.is_empty() { None } else { Some(with_origin(h, self.origin, |h| h.track_told(&next, ops, "foreign_files"))) };
             h.told_only = false;
-            if tracked {
-                *prj = next;
+            match tracked {
+                None => {}
+                Some(Ok(())) => *prj = next,
+                Some(Err(why)) => left.push(tr_fmt!("The changes made here could not be made again on the files another program changed and were left out: {}", why)),
             }
         } else {
             self.replay_conflicts = waiting;
         }
+        // The guests read the files again, without what was left out.
+        if let Some(h) = &self.hosting {
+            h.host.teller().reset_without(h.journal.seq(), told);
+        }
         self.journal_steps();
-        self.warnings.push(replay::redone_note(foreign));
+        self.warnings.push(replay::redone_note(foreign.max(self.changed.len())));
         if found > 0 {
             self.warnings.push(tr_fmt!("{} changes made here were left out: the other program changed the same values", found));
         }
+        self.warnings.extend(left);
         Ok(())
     }
 
@@ -468,7 +493,7 @@ impl Session {
             base.clients.0.retain(|c| c.number != prj.client);
         }
         let checked = self.rows_checked;
-        let mut store = ProjectFolderStore::open(&path)?;
+        let store = ProjectFolderStore::open(&path)?;
         let stale = !checked && store.pages_stale(&base)?;
         let changes = store.changes(Some(&base), prj, stale)?;
         // The line names the last step that changed library items.
@@ -476,7 +501,14 @@ impl Session {
             self.writer.follow(history.log(), self.origin);
         }
         self.writer.client = prj.client;
-        let saved = store.commit_folded(&changes, Some(seq), &fold::Retry::default(), Some(&mut self.writer)).map_err(|stopped| stopped.error)?;
+        // Nothing of a step goes to the files before it is known that another program changed none: what the files say then
+        // decides whether the step may go in, all of it or nothing ([`Session::read_foreign`]).
+        let mut store = store.as_read();
+        let saved = match store.commit_folded(&changes, Some(seq), &fold::Retry::default(), Some(&mut self.writer)) {
+            Ok(saved) => saved,
+            Err(stopped) if !stopped.journaled && super::is_changed_elsewhere(&stopped.error) && path.is_file() => return Ok(1),
+            Err(stopped) => return Err(stopped.error),
+        };
         self.saved = self.project.clone();
         self.rows_checked = true;
         if let Some((_, registered)) = &mut self.working {
@@ -528,6 +560,11 @@ impl Session {
         if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::collab::held::refused(h.committed(), &next, command)) {
             return local::Answer::Refused(reason);
         }
+        // Its program may not have read a release yet.
+        if let Some(why) = openecraft_session::conflicts::released_by_ops(h.committed(), &txn.ops) {
+            return local::Answer::Refused(why);
+        }
+        h.author = author.to_string();
         // The handlers of the program that made it answer it.
         (h.told_only, h.cause, h.operation, h.sent) = (true, txn.cause.clone(), txn.operation.clone(), txn.sent.clone());
         let done = with_origin(h, txn.origin, |h| {
@@ -535,6 +572,7 @@ impl Session {
             h.track_told(&next, txn.ops.clone(), command)
         });
         (h.told_only, h.cause, h.operation, h.sent) = (false, None, None, String::new());
+        h.author.clear();
         if let Err(e) = done {
             return local::Answer::Refused(e);
         }

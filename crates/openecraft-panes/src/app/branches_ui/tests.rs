@@ -36,6 +36,24 @@ fn questions_about_the_branches_of_a_project_do_not_go_to_another() {
     assert!(st.discard.is_some() && st.conflicts.is_some(), "the same project");
     st.follow(Some("b/b.oecproj".into()));
     assert!(st.open && st.discard.is_none() && st.conflicts.is_none());
+    st.again = Some("other".into());
+    st.follow(Some("a/a.oecproj".into()));
+    assert!(st.open && st.discard.is_some() && st.conflicts.is_some() && st.again.is_none(), "kept for its project");
+    st.keep_only(|of| of != Path::new("b/b.oecproj"));
+    st.follow(Some("b/b.oecproj".into()));
+    assert!(!st.asks(), "closed since");
+}
+
+/// The pane shows another project by the time a new branch is made.
+#[test]
+fn a_new_branch_has_the_name_it_was_asked_for_with() {
+    let mut s = folder("named");
+    let mut st = BranchesUi { new_name: "typed since".into(), ..Default::default() };
+    st.follow(s.branches_manifest());
+    st.new_name = "next".into();
+    let out = go_on(&mut s, &mut st, Act::Create("asked".into(), None));
+    assert!(out.errors.is_empty(), "{:?}", out.errors);
+    assert_eq!((s.branch_names(), st.new_name.as_str()), (vec!["asked".to_string()], "next"));
 }
 
 #[test]

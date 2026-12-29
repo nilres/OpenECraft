@@ -9,7 +9,7 @@
 
 use openecraft_core::engine::Txn;
 use openecraft_core::store::journal::Flushing;
-use openecraft_core::store::local::{Answer, Reply, Teller};
+use openecraft_core::store::local::{Answer, LeftOutStep, Reply, Teller};
 use openecraft_jobs::Runner;
 use std::collections::VecDeque;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -20,8 +20,8 @@ pub(super) enum Word {
     /// The transactions of these lines, the last line of the journal being `seq`: the guests read the files again where
     /// they could not be flushed or the lease not be checked.
     Lines { lines: Vec<(u64, Txn)>, flush: Flushing, seq: u64 },
-    /// The guests read the files again for what the host has up to this line.
-    Reset(u64),
+    /// The guests read the files again for what the host has up to this line, without these steps.
+    Reset(u64, Vec<LeftOutStep>),
     /// The answer to a request. One that says a step was applied waits for its flush, and is not given where the lease
     /// cannot be checked then: the guest sends the step again, to this host or the next one. A journal that cannot write
     /// keeps the line in memory and the folds write the change: applied all the same.
@@ -39,7 +39,7 @@ impl Word {
                     teller.publish(*seq, txn);
                 }
             }
-            Word::Reset(seq) => teller.reset(seq),
+            Word::Reset(seq, left_out) => teller.reset_without(seq, left_out),
             Word::Answer { reply, answer, flush } => {
                 if let Some(flush) = flush {
                     flush.wait();

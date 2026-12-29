@@ -4,6 +4,7 @@
 //! project: it is no undo step and the steps before stay; the copy of the folder is the way back.
 //! The files links name are listed and taken into the project in `collected_files_ui`.
 
+use super::after_files::Need;
 use super::App;
 use crate::jobs::Job;
 use egui::RichText;
@@ -153,11 +154,11 @@ impl App {
         if self.session.raised_from().is_some() {
             self.session.agree_raise();
         }
-        // Its last changes are written beside the window first ([`App::go_on_leaving`]).
-        if !self.session.files_held() && !self.folders_settled() {
-            self.reorganizing = Some(self.current);
-            return ctx.request_repaint();
-        }
+        // Its last changes are written beside the window first.
+        self.after_files(ctx, Need::Reorganize, |app, ctx| app.reorganize(ctx));
+    }
+
+    fn reorganize(&mut self, ctx: &egui::Context) {
         let hold = match self.session.hold_files() {
             Ok(hold) => hold,
             Err(e) => return self.notify_error(ctx, e),
@@ -194,7 +195,7 @@ impl App {
             m.library = None;
             m.state = state;
         }
-        let held = self.session.files_held() || self.reorganizing == Some(self.current);
+        let held = self.session.files_held() || self.waits_for_files(Need::Reorganize);
         let (project, refused) = (self.project_key(), self.may_not_collect());
         let folder = self.session.saves_per_operation() && !self.session.on_own_file_system();
         let Some(m) = &mut self.maintenance else { return };

@@ -1050,7 +1050,7 @@ fn a_host_on_a_share_that_lost_the_lease_takes_in_no_files_of_others() {
     let before = stored_page_name(&manifest);
     let (mut first, mut third, _) = taken_over_in_the_sleep(&manifest);
     let held = first.stored.clone().unwrap();
-    first.foreign = Some(super::super::Foreign { held, files: 1, unread: false });
+    first.foreign = Some(super::super::Foreign { held, files: 1, unread: false, met: false });
     first.leave_lost_host(ANNOUNCE_TRIES);
     assert!(first.follows_host() && first.foreign.is_none() && first.reading.is_none());
     assert_eq!(stored_page_name(&manifest), before);
@@ -1727,7 +1727,7 @@ fn the_user_is_told_which_segment_keeps_the_project_on_the_share_from_being_host
     assert!(s.replay_notes.iter().any(|n| n.contains("9-2026-12-03-a1b2.jsonl")), "{:?}", s.replay_notes);
     drop(held);
     s.unhosted.as_mut().unwrap().at = 0;
-    assert!(s.retry_hosting() && s.is_host());
+    assert!(s.retry_hosting(true) && s.is_host());
 }
 
 /// The first two pages renamed by the guest `second` in one step, the first then by the host's user Ann.
@@ -1852,6 +1852,55 @@ fn a_collected_file_of_the_guest_reaches_the_host_with_its_link() {
     second.undo();
     serve_until(&mut [&mut first, &mut second], |s| s[0].prj.collected_files.is_empty() && !s[1].dirty());
     assert_eq!(link(&first), "docs/a.pdf");
+}
+
+/// Another program releases the first page in the files.
+fn released_in_the_files(manifest: &Path) {
+    let mut theirs = ProjectFolder::open(manifest).unwrap().peek().unwrap().project;
+    theirs.pages[0].locked = true;
+    let name = format!("pages/{}.json", theirs.pages[0].id);
+    std::fs::write(manifest.parent().unwrap().join(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+}
+
+#[test]
+fn a_guest_hears_why_its_step_was_left_out_and_the_host_keeps_it_with_its_name() {
+    let (_dir, manifest) = project_folder("guest-left-out");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    second.writer.author = "Ben".into();
+    // The guest has read the files once: the fold it asks for then is over, so its step waits for the next one.
+    first.edit(Origin::Editor, "rename", |p| p.info.name = "First".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.info.name == "First");
+    first.fold_now();
+    let before = first.prj.pages[0].name.clone();
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the second".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == "From the second" && !s[1].dirty());
+    released_in_the_files(&manifest);
+    first.fold_now();
+    first.settle_foreign();
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].locked && s[1].prj.pages[0].locked);
+    assert_eq!((first.prj.pages[0].name.as_str(), second.prj.pages[0].name.as_str()), (before.as_str(), before.as_str()));
+    let waiting = first.replay_conflicts()[0].step.as_ref().unwrap();
+    assert_eq!(waiting.command, "rename");
+    assert!(second.refused.iter().any(|r| r.starts_with("rename was left out") && r.contains(&before)), "{:?}", second.refused);
+    assert!(second.replay_conflicts().is_empty(), "the host asks for it");
+    assert!(!first.refused.iter().any(|r| r.contains("left out")));
+}
+
+#[test]
+fn a_step_of_another_program_on_a_released_page_is_refused_and_one_that_unlocks_it_is_not() {
+    let (_dir, manifest) = project_folder("client-released");
+    let mut s = open_folder(&manifest);
+    let name = s.prj.pages[0].name.clone();
+    s.edit(Origin::Editor, "release_revision", |p| p.pages[0].locked = true);
+    let txn = rename_page(&s.prj, &name, "Late");
+    let Answer::Refused(why) = ask(&mut s, Request::Apply(txn)) else { panic!("refused") };
+    assert!(why.contains("released"), "{why}");
+    assert_eq!(s.prj.pages[0].name, name);
+    let op = TypedOp::set(&s.prj, s.prj.pages[0].id, PropRef::PageLocked, Value::Flag(false)).unwrap();
+    let txn = Txn::new(ClientId(u64::from(s.prj.client)), Origin::Editor, "start_revision", 0, vec![Op::Typed(op)]);
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn)) else { panic!("applied") };
+    assert!(!s.prj.pages[0].locked);
 }
 
 /// Serves `sessions` and does the jobs of `jobs` until `done` holds.
@@ -2068,4 +2117,329 @@ fn the_save_of_a_guest_waits_for_the_turn_of_the_folder_in_the_job_of_its_host()
     serve_until(&mut [&mut first, &mut second], |s| !s[1].is_saving());
     assert_eq!((second.take_saved(), stored_names(&manifest)), (Some(true), ["Late".to_string(), "Of the host".into()]));
     first.set_runner(None);
+}
+
+/// A guest with jobs that wait, whose host went: its takeover is asked for and not run yet.
+fn takeover_asked_for(tag: &str, share: bool) -> (PathBuf, Session, Held) {
+    let (_dir, manifest) = project_folder(tag);
+    let open = |manifest: &Path| if share { open_on_share(manifest) } else { open_folder(manifest) };
+    let mut first = open(&manifest);
+    let mut second = open(&manifest);
+    follow_first(&mut first, &mut second);
+    first.edit(Origin::Editor, "rename", |p| p.pages[1].name = "Of the host".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.pages[1].name == "Of the host");
+    let (runner, jobs) = held();
+    second.set_runner(Some(runner));
+    drop(first);
+    serve_until(&mut [&mut second], |_| !jobs.lock().unwrap().is_empty());
+    assert!(second.follows_host() && second.is_taking() && !second.is_settled());
+    (manifest, second, jobs)
+}
+
+#[test]
+fn the_steps_made_while_a_guest_takes_the_folder_over_beside_the_window_go_along() {
+    for share in [false, true] {
+        let (manifest, mut second, jobs) = takeover_asked_for(&format!("take-beside-{share}"), share);
+        second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Kept".into());
+        second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Taken back".into());
+        second.undo();
+        second.serve_clients(true);
+        assert_eq!((second.follows_host(), jobs.lock().unwrap().len()), (true, 1), "asked for once");
+        assert!(!second.has_requests(), "no frame after frame for it");
+        run(&jobs);
+        second.serve_clients(false);
+        assert!(second.follows_host() && second.has_requests(), "it waits for the end of an edit");
+        second.serve_clients(true);
+        assert!(second.is_host() && !second.follows_host() && !second.is_taking());
+        assert_eq!(second.lease.is_some(), share);
+        second.fold_now();
+        assert_eq!(stored_names(&manifest), ["Kept", "Of the host"]);
+        second.undo();
+        assert_ne!(second.prj.pages[0].name, "Kept");
+        assert_eq!(second.prj.pages[1].name, "Of the host");
+        second.set_runner(None);
+    }
+}
+
+/// A page released between the end of the host and the read of the takeover: the step made meanwhile is left out and waits.
+#[test]
+fn a_step_on_a_page_released_before_the_takeover_read_the_files_waits_for_the_user() {
+    let (manifest, mut second, jobs) = takeover_asked_for("take-released", false);
+    let before = second.prj.pages[0].name.clone();
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Late".into());
+    released_in_the_files(&manifest);
+    run(&jobs);
+    second.serve_clients(true);
+    assert!(second.is_host() && second.prj.pages[0].locked);
+    assert_eq!((second.prj.pages[0].name.as_str(), second.replay_conflicts().len()), (before.as_str(), 1));
+    assert!(second.replay_conflicts()[0].step.is_some());
+    second.fold_now();
+    assert_eq!(stored_names(&manifest), [before, "Of the host".to_string()]);
+    second.set_runner(None);
+}
+
+/// Its step waits in the listener of the new host until the window took the folder, and gets a number after all it saw.
+#[test]
+fn a_program_that_asks_the_new_host_before_the_window_took_the_folder_is_answered_once() {
+    let (manifest, mut second, jobs) = takeover_asked_for("take-asked", false);
+    let seen = second.guest.as_ref().unwrap().seen;
+    run(&jobs);
+    let txn = rename_page(&second.prj, &second.prj.pages[0].name.clone(), "Of a third");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let asking = std::thread::spawn(move || {
+        let Ok(Join::Joined(client)) = Client::join(&openecraft_core::fsys::Native, &dir) else { panic!("joins the new host") };
+        let seq = client.apply(&txn).unwrap();
+        (seq, client.fold().unwrap())
+    });
+    std::thread::sleep(std::time::Duration::from_millis(200));
+    assert!(second.follows_host() && !asking.is_finished() && second.prj.pages[0].name != "Of a third");
+    serve_with_jobs(&mut [&mut second], &jobs, |_| asking.is_finished());
+    let (seq, folded) = asking.join().unwrap();
+    assert!(seq > seen && folded >= seq, "{seq} after {seen}, folded up to {folded}");
+    assert_eq!(stored_names(&manifest), ["Of a third", "Of the host"]);
+    second.set_runner(None);
+}
+
+#[test]
+fn a_guest_whose_takeover_another_guest_was_faster_with_follows_that_one() {
+    let (_dir, manifest) = project_folder("take-second");
+    let mut first = open_folder(&manifest);
+    let (mut second, mut third) = (open_folder(&manifest), open_folder(&manifest));
+    first.edit(Origin::Editor, "rename", |p| p.pages[2].name = "Followed".into());
+    serve_until(&mut [&mut first, &mut second, &mut third], |s| s.iter().all(|s| s.prj.pages[2].name == "Followed"));
+    let (runner, jobs) = held();
+    second.set_runner(Some(runner));
+    drop(first);
+    serve_until(&mut [&mut second], |_| !jobs.lock().unwrap().is_empty());
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Of the second".into());
+    serve_until(&mut [&mut third], |s| s[0].is_host());
+    run(&jobs);
+    serve_until(&mut [&mut second, &mut third], |s| s[1].prj.pages[0].name == "Of the second" && !s[0].dirty());
+    assert!(second.follows_host() && !second.is_taking());
+    third.fold_now();
+    let session = third.journal.as_ref().unwrap().session().to_string();
+    assert_eq!(journal_sessions(&manifest).iter().filter(|s| **s == session).count(), 1, "taken once");
+    assert_eq!(stored_page_name(&manifest), "Of the second");
+    second.set_runner(None);
+}
+
+/// A program holds the folder and does not say where it listens: nothing is written, and it is asked again after a while.
+#[test]
+fn a_takeover_beside_the_window_that_fails_is_tried_again_later() {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let (manifest, mut second, jobs) = takeover_asked_for("take-again", false);
+    let time = Arc::new(AtomicU64::new(1_000));
+    let clock = Arc::clone(&time);
+    second.set_clock(move || clock.load(Ordering::SeqCst));
+    let lock = openecraft_core::fsys::native().try_hold(&manifest.parent().unwrap().join(local::LOCK_FILE)).unwrap().unwrap();
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Meanwhile".into());
+    run(&jobs);
+    for _ in 0..3 {
+        second.serve_clients(true);
+    }
+    assert!(second.follows_host() && second.journal.is_none() && second.dirty());
+    assert!(jobs.lock().unwrap().is_empty() && !second.is_taking() && !second.has_requests(), "not in every frame");
+    assert_eq!(second.fold_due_in(), Some(std::time::Duration::from_millis(crate::session::taking::RETAKE)));
+    assert_ne!(stored_page_name(&manifest), "Meanwhile", "the files are the other program's");
+    drop(lock);
+    time.fetch_add(crate::session::taking::RETAKE, Ordering::SeqCst);
+    serve_with_jobs(&mut [&mut second], &jobs, |s| s[0].is_host());
+    second.fold_now();
+    assert_eq!(stored_page_name(&manifest), "Meanwhile", "nothing is lost");
+    second.set_runner(None);
+}
+
+/// A Save as asked for during the takeover: what waits for the folds on the window's thread ends the takeover too, whose job is
+/// over or not, and a Save that waited for the old host is made. Storing the state of the app waits for neither: its copy has
+/// the steps.
+#[test]
+fn a_save_as_during_a_takeover_holds_up_nobody_who_waits_for_the_folds() {
+    type Wait = fn(&mut Session);
+    let waits: [(&str, Wait); 3] = [("fold", Session::finish_fold), ("keep", Session::keep_committed), ("save-as", |s| _ = s.finish_save_as())];
+    for (name, wait) in waits {
+        for over in [true, false] {
+            let (manifest, mut second, jobs) = takeover_asked_for(&format!("take-save-as-{name}-{over}"), false);
+            let copy = manifest.parent().unwrap().parent().unwrap().join("copy").join("copy.oecproj");
+            second.set_runner(Some(crate::session::folding::threads()));
+            second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Kept".into());
+            assert!(second.save_beside() && second.save_as_beside(copy.to_str().unwrap()));
+            assert!(second.is_taking() && second.saving_to().is_some());
+            let taking = if over {
+                run(&jobs);
+                None
+            } else {
+                let jobs = jobs.clone();
+                Some(std::thread::spawn(move || {
+                    std::thread::sleep(std::time::Duration::from_millis(100));
+                    run(&jobs);
+                }))
+            };
+            wait(&mut second);
+            let waited = name != "keep";
+            assert_eq!((second.taking.is_none(), second.save_as_due.is_none()), (waited, waited), "{name}");
+            assert!(waited || second.needs_copy() && second.prj.pages[0].name == "Kept" && second.follows_host());
+            taking.into_iter().for_each(|job| job.join().unwrap());
+            let start = std::time::Instant::now();
+            while second.saving_to().is_some() {
+                assert!(start.elapsed() < std::time::Duration::from_secs(30), "{name}: the copy is not written");
+                second.serve_clients(true);
+                second.flush_store();
+                std::thread::sleep(std::time::Duration::from_millis(5));
+            }
+            // What came of the Save was of the folder it left: only the Save as is told.
+            assert_eq!((second.take_saved(), second.take_saved_as()), (None, Some(Ok(copy.display().to_string()))), "{name}");
+            assert!(!second.is_saving(), "{name}");
+            second.fold_now();
+            for file in [&copy, &manifest] {
+                assert_eq!(stored_names(file), ["Kept", "Of the host"], "{name}");
+            }
+            second.set_runner(None);
+        }
+    }
+}
+
+/// The time to ask again is one of the clock before: it is due at once, not once that time comes again.
+#[test]
+fn a_clock_set_back_does_not_put_off_the_next_try_for_the_folder() {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let time = Arc::new(AtomicU64::new(openecraft_core::uuid::now_ms()));
+    let clock = |time: &Arc<AtomicU64>| {
+        let time = Arc::clone(time);
+        move || time.load(Ordering::SeqCst)
+    };
+    let soon = Some(std::time::Duration::from_millis(100));
+    // A guest whose takeover failed.
+    let (manifest, mut second, jobs) = takeover_asked_for("take-clock", false);
+    second.set_clock(clock(&time));
+    let lock = openecraft_core::fsys::native().try_hold(&manifest.parent().unwrap().join(local::LOCK_FILE)).unwrap().unwrap();
+    run(&jobs);
+    second.serve_clients(true);
+    second.serve_clients(true);
+    assert!(second.follows_host() && jobs.lock().unwrap().is_empty());
+    drop(lock);
+    time.fetch_sub(600_000, Ordering::SeqCst);
+    assert_eq!(second.fold_due_in(), soon);
+    second.serve_clients(true);
+    run(&jobs);
+    second.serve_clients(true);
+    assert!(second.is_host());
+    second.set_runner(None);
+    // A session that could neither host nor join a share, with jobs and without.
+    for beside in [true, false] {
+        let (_dir, manifest) = project_folder(&format!("take-clock-share-{beside}"));
+        let sessions = manifest.parent().unwrap().join(local::SESSION_DIR);
+        _ = std::fs::remove_dir_all(&sessions);
+        std::fs::write(&sessions, b"").unwrap();
+        let mut s = open_on_share_with(&manifest, clock(&time));
+        let (runner, jobs) = held();
+        s.set_runner(beside.then_some(runner));
+        std::fs::remove_file(&sessions).unwrap();
+        s.serve_clients(true);
+        assert!(!s.is_host() && jobs.lock().unwrap().is_empty(), "not due yet");
+        time.fetch_sub(600_000, Ordering::SeqCst);
+        s.serve_clients(true);
+        run(&jobs);
+        s.serve_clients(true);
+        assert!(s.is_host() && s.unhosted.is_none(), "beside: {beside}");
+        s.set_runner(None);
+    }
+}
+
+/// The host was a window of this program: it answers what was sent before it closed, not a step made after.
+#[test]
+fn a_step_made_after_the_host_of_this_program_closed_is_kept_when_the_guest_closes_too() {
+    let (manifest, mut second, jobs) = takeover_asked_for("take-in-process", false);
+    second.set_clock(|| 1);
+    assert!(second.guest.as_ref().unwrap().guest.is_in_process());
+    let lock = openecraft_core::fsys::native().try_hold(&manifest.parent().unwrap().join(local::LOCK_FILE)).unwrap().unwrap();
+    run(&jobs);
+    second.serve_clients(true);
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "After it closed".into());
+    assert!(second.follows_host() && !second.is_taking() && second.dirty());
+    second.set_runner(None);
+    drop(lock);
+    drop(second);
+    assert_eq!(stored_names(&manifest), ["After it closed", "Of the host"]);
+}
+
+#[test]
+fn a_share_that_fails_is_asked_again_beside_the_window() {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let (_dir, manifest) = project_folder("take-unhosted");
+    let sessions = manifest.parent().unwrap().join(local::SESSION_DIR);
+    _ = std::fs::remove_dir_all(&sessions);
+    std::fs::write(&sessions, b"").unwrap();
+    let time = Arc::new(AtomicU64::new(openecraft_core::uuid::now_ms()));
+    let clock = Arc::clone(&time);
+    let mut s = open_on_share_with(&manifest, move || clock.load(Ordering::SeqCst));
+    let (runner, jobs) = held();
+    s.set_runner(Some(runner));
+    s.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Held back".into());
+    time.fetch_add(60_000, Ordering::SeqCst);
+    s.serve_clients(false);
+    assert!(jobs.lock().unwrap().is_empty(), "not during an edit");
+    s.serve_clients(true);
+    assert_eq!((s.is_host(), jobs.lock().unwrap().len()), (false, 1));
+    run(&jobs);
+    s.serve_clients(true);
+    assert!(!s.is_host() && s.unhosted.is_some() && s.journal.is_none(), "it fails still");
+    std::fs::remove_file(&sessions).unwrap();
+    time.fetch_add(60_000, Ordering::SeqCst);
+    s.serve_clients(true);
+    s.edit(Origin::Editor, "rename", |p| p.pages[1].name = "During the read".into());
+    run(&jobs);
+    s.serve_clients(true);
+    assert!(s.is_host() && s.lease.is_some() && s.unhosted.is_none());
+    s.fold_now();
+    assert_eq!(stored_names(&manifest), ["Held back", "During the read"]);
+    s.set_runner(None);
+}
+
+#[test]
+fn a_guest_closed_while_it_takes_the_folder_over_leaves_its_steps_in_the_files() {
+    let (_dir, manifest) = project_folder("take-closed");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    second.set_runner(Some(crate::session::folding::threads()));
+    drop(first);
+    serve_until(&mut [&mut second], |s| s[0].taking.is_some() || s[0].is_host());
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Before closing".into());
+    drop(second);
+    assert_eq!(stored_page_name(&manifest), "Before closing");
+    assert!(open_folder(&manifest).is_host(), "the folder is free");
+}
+
+/// The program ends before the read, after it, and once the window took the folder: the next open has every step a host confirmed.
+#[test]
+fn a_program_killed_during_a_takeover_leaves_every_confirmed_step() {
+    for at in 0..3 {
+        let (_dir, manifest) = project_folder(&format!("take-killed-{at}"));
+        let mut first = open_folder(&manifest);
+        let mut second = open_folder(&manifest);
+        follow_first(&mut first, &mut second);
+        second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Confirmed".into());
+        serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == "Confirmed" && s[1].guest.as_ref().unwrap().unconfirmed.is_empty());
+        first.journal.as_mut().unwrap().flush().unwrap();
+        let (runner, jobs) = held();
+        second.set_runner(Some(runner));
+        kill(first);
+        serve_until(&mut [&mut second], |_| !jobs.lock().unwrap().is_empty());
+        assert_ne!(stored_page_name(&manifest), "Confirmed", "in the journal only");
+        if at > 0 {
+            run(&jobs);
+        }
+        if at == 2 {
+            second.serve_clients(true);
+            assert!(second.is_host());
+        }
+        // Neither its job nor its guest ends in order.
+        (second.taking, second.guest) = (None, None);
+        kill(second);
+        drop(jobs);
+        let mut next = open_folder(&manifest);
+        assert_eq!((next.is_host(), next.prj.pages[0].name.as_str(), next.prj.pages[2].name.as_str()), (true, "Confirmed", "Followed"), "at {at}");
+        next.fold_now();
+        assert_eq!(stored_page_name(&manifest), "Confirmed", "at {at}");
+    }
 }

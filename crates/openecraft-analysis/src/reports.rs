@@ -175,7 +175,14 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             }),
         )),
         // The property columns read the project information when a format shows it (`project.name`).
-        ReportKind::DeviceList => Some((vec![Pages, Rest, Info, Index], Arc::new(move |rd: &Reader| Ok(device_list(&rd.view(&[Pages, Rest, Info]), rd.index(), &openecraft_core::tables::ViewUnits::new()))))),
+        // The locations of the devices count the columns: a scope of its own, as for the connection list.
+        ReportKind::DeviceList => Some((
+            vec![Pages, Rest, Info, Index],
+            Arc::new(move |rd: &Reader| {
+                let prj = rd.view(&[Pages, Rest, Info]);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || device_list(&prj, rd.index(), &openecraft_core::tables::ViewUnits::new())))
+            }),
+        )),
         ReportKind::StructureOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(structure_overview::structure_overview(&rd.view(&project)))))),
         ReportKind::TableOfContents => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(toc(&rd.view(&project)))))),
         ReportKind::CableTotals => Some((vec![Rest], Arc::new(|rd: &Reader| Ok(totals::cable_totals(&rd.view(&[Rest])))))),
@@ -641,8 +648,13 @@ fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::View
         (tr_const!("Aux. functions"), 1.6),
         (tr_const!("Part number"), 1.6),
     ];
-    let listed = || idx.sorted_tags().into_iter().filter_map(|tag| prj.devices.get(tag)).flat_map(|d| &d.parts).filter_map(|r| openecraft_core::parts::find_part(prj, None, &r.number));
-    let part_cols: Vec<_> = PART_COLUMNS.iter().filter(|c| listed().any(|p| !(c.2)(&p).trim().is_empty())).collect();
+    let tags = idx.sorted_tags();
+    // The parts of the listed devices by number, each looked up once.
+    let mut parts: std::collections::HashMap<&str, Option<std::borrow::Cow<Part>>> = std::collections::HashMap::new();
+    for r in tags.iter().filter_map(|tag| prj.devices.get(*tag)).flat_map(|d| &d.parts) {
+        parts.entry(r.number.as_str()).or_insert_with(|| openecraft_core::parts::find_part(prj, None, &r.number));
+    }
+    let part_cols: Vec<_> = PART_COLUMNS.iter().filter(|c| parts.values().flatten().any(|p| !(c.2)(p).trim().is_empty())).collect();
     cols.extend(part_cols.iter().map(|c| (c.0, c.1)));
     if typed {
         cols.push((tr_const!("Type designation (%)"), 1.6));
@@ -660,7 +672,7 @@ fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::View
         t.widths.push(1.2);
     }
     let _kept = (!props.is_empty()).then(|| openecraft_core::properties::keep_device_symbols(prj));
-    for tag in idx.sorted_tags() {
+    for tag in tags {
         let dev = &idx.devices[tag];
         let first = dev.mains.first().or(dev.others.first()).or(dev.auxs.first()).or(dev.overviews.first()).copied();
         let Some(loc) = first else { continue };
@@ -673,15 +685,15 @@ fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::View
         // (forms leave it blank in the further rows with `blank_repeats`).
         let refs: Vec<Option<&openecraft_core::model::PartRef>> = if data.parts.is_empty() { vec![None] } else { data.parts.iter().map(Some).collect() };
         for (i, r) in refs.into_iter().enumerate() {
-            let part = r.and_then(|r| openecraft_core::parts::find_part(prj, None, &r.number));
+            let part = r.and_then(|r| parts.get(r.number.as_str())).and_then(Option::as_deref);
             let number = r.map(|r| if r.pieces() > 1 { format!("{}× {}", r.pieces(), r.number) } else { r.number.clone() }).unwrap_or_default();
-            let part_desc = part.as_ref().map(|p| p.description_in(&prj.languages.source).to_string()).unwrap_or_default();
+            let part_desc = part.map(|p| p.description_in(&prj.languages.source).to_string()).unwrap_or_default();
             let mut row = if i == 0 {
                 vec![tag.clone(), name.clone(), ftext.replace('\n', " "), loc_str(prj, loc.page, loc.pos), dev.auxs.len().to_string(), number]
             } else {
                 vec![tag.clone(), String::new(), String::new(), String::new(), String::new(), number]
             };
-            row.extend(part_cols.iter().map(|c| part.as_deref().map(|p| (c.2)(p).to_string()).unwrap_or_default()));
+            row.extend(part_cols.iter().map(|c| part.map(|p| (c.2)(p).to_string()).unwrap_or_default()));
             if typed {
                 row.push(if i == 0 { openecraft_core::structure::type_designation(prj, tag).unwrap_or_default() } else { String::new() });
             }
@@ -690,7 +702,9 @@ fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::View
             }
             row.push(if i == 0 && !data.description.is_empty() { data.description.clone() } else { part_desc });
             if i == 0 {
-                let obj = openecraft_core::tables::object_of(prj, openecraft_core::tables::TableKind::Devices, tag);
+                // Only for the property columns: without them the symbols are not kept, and a device without data would be
+                // looked for on all pages.
+                let obj = (!props.is_empty()).then(|| openecraft_core::tables::object_of(prj, openecraft_core::tables::TableKind::Devices, tag)).flatten();
                 row.extend(props.iter().map(|c| obj.as_ref().map(|o| openecraft_core::tables::property_cell(prj, o, c)).unwrap_or_default()));
             } else {
                 row.resize(row.len() + props.len(), String::new());
@@ -740,7 +754,8 @@ pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], conn
             None => {
                 let g = groups.entry(r.part).or_default();
                 g.qty += r.quantity;
-                if !g.used.contains(&r.tag) {
+                // The rows of a device follow each other.
+                if g.used.last() != Some(&r.tag) {
                     g.used.push(r.tag);
                 }
             }
