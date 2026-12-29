@@ -1239,6 +1239,7 @@ fn with_data(out: &mut Project, src: &Project) {
         address_schemes,
         member_numberings,
         plc_numbering_schemes,
+        macro_update_schemes,
         collected_files,
         component_classes,
         bill_numbers,
@@ -1325,6 +1326,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.address_schemes = address_schemes.clone();
     out.member_numberings = member_numberings.clone();
     out.plc_numbering_schemes = plc_numbering_schemes.clone();
+    out.macro_update_schemes = macro_update_schemes.clone();
     out.collected_files = collected_files.clone();
     out.component_classes = component_classes.clone();
     out.bill_numbers = bill_numbers.clone();
@@ -1407,7 +1409,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         comparison_schemes,
         panel_label_schemes,
         address_schemes,
-        member_numberings, plc_numbering_schemes,
+        member_numberings, plc_numbering_schemes, macro_update_schemes,
         collected_files,
         component_classes,
         bill_numbers,
@@ -1488,7 +1490,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *page_types == b.page_types
         && *scripts == b.scripts
         && (numbering_schemes, comparison_schemes) == (&b.numbering_schemes, &b.comparison_schemes)
-        && (panel_label_schemes, address_schemes, member_numberings, plc_numbering_schemes) == (&b.panel_label_schemes, &b.address_schemes, &b.member_numberings, &b.plc_numbering_schemes)
+        && (panel_label_schemes, address_schemes, member_numberings, plc_numbering_schemes, macro_update_schemes) == (&b.panel_label_schemes, &b.address_schemes, &b.member_numberings, &b.plc_numbering_schemes, &b.macro_update_schemes)
         && (collected_files, component_classes) == (&b.collected_files, &b.component_classes)
         && (bill_numbers, monitored_parts) == (&b.bill_numbers, &b.monitored_parts)
         && (record_kinds, records) == (&b.record_kinds, &b.records)

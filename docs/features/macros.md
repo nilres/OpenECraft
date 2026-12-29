@@ -60,6 +60,13 @@ box holds them with the description of its macro, so that they are known without
 to its macro. An update of a placed macro writes those of its macro over them. Commands: `set_macro_box_data` (`macro_box`, `version`,
 `source_project`, `reference`, `description`), and the same parameters of `define_macro_box`, `make_macro`, `define_macro` and `save_macro`.
 
+**Update schemes**: a scheme keeps which macro boxes an update takes: the names of macros and of pages, one per line, with `*` for any
+characters and `?` for one, and *Only macros with another version*. *New scheme…* and *Edit scheme…* in the list **Macro boxes (n)** open
+it; the scheme chosen there decides what *Update changed macros* takes, and *All macro boxes* updates every changed one. What a scheme
+leaves out stays as it is and keeps its state. The schemes belong to the project and can come from a standard. Commands:
+`list_macro_update_schemes`, `set_macro_update_scheme` (`name`, `macros`, `pages`, `new_version`, `new_name`, `remove`), and `scheme` of
+`update_macro` and `update_macro_boxes`.
+
 **Devices the project has already**: with *New tags* the devices of a macro get the next free tags; with *Keep the tags*
 its functions join the device of the same tag, a further main function of it as an auxiliary one, and the device keeps its
 parts and data. Cables get tags of their own either way. With *Tags to be numbered later* they get tags

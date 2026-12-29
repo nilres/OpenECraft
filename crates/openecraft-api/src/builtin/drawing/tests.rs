@@ -5060,3 +5060,34 @@ fn the_data_of_a_macro_box_reach_the_macro_generated_from_it() {
     let changed = run(&mut s, "define_macro", json!({"macro": made.to_string(), "version": "4", "reference": "D-18"})).unwrap();
     assert_eq!(changed["macro"]["data"], json!({"version": "4", "reference": "D-18"}));
 }
+
+#[test]
+fn an_update_scheme_of_macros_is_kept_and_chooses_the_boxes_of_an_update() {
+    let mut s = demo_session();
+    let set = |s: &mut Session, args: Value| run(s, "set_macro_update_scheme", args);
+    let list = set(&mut s, json!({"name": "Drives", "macros": ["Drive*", " "], "new_version": true})).unwrap();
+    assert_eq!(list["schemes"], json!([{ "name": "Drives", "macros": ["Drive*"], "pages": [], "new_version": true, "boxes": 0, "standard": "general" }]));
+    // What is not given stays; a new name moves the scheme.
+    let list = set(&mut s, json!({"name": "Drives", "new_name": "Motors", "pages": ["1"]})).unwrap();
+    assert_eq!((&list["schemes"][0]["name"], &list["schemes"][0]["macros"], &list["schemes"][0]["pages"]), (&json!("Motors"), &json!(["Drive*"]), &json!(["1"])));
+    set(&mut s, json!({"name": "Pumps"})).unwrap();
+    assert!(set(&mut s, json!({"name": "Pumps", "new_name": "Motors"})).unwrap_err().contains("Motors"));
+    assert!(set(&mut s, json!({"name": " "})).is_err());
+    assert!(set(&mut s, json!({"name": "Pumps", "macros": "Drive"})).is_err());
+    assert_eq!(run(&mut s, "list_macro_update_schemes", json!({})).unwrap()["schemes"].as_array().unwrap().len(), 2);
+    set(&mut s, json!({"name": "Pumps", "remove": true})).unwrap();
+    assert!(set(&mut s, json!({"name": "Pumps", "remove": true})).is_err());
+    assert_eq!(s.project().unwrap().macro_update_schemes.len(), 1);
+    // The update of one macro takes the boxes of the scheme alone.
+    let page = s.project().unwrap().pages[1].clone();
+    let made = |text: &str| json!({ "name": "Motor", "kind": "Window", "clip": { "texts": [{ "id": 1, "pos": { "x": 0.0, "y": 0.0 }, "text": text, "size": 3.0 }] } });
+    for x in [10, 60] {
+        run(&mut s, "insert_macro", json!({"page": page.name, "macro": made("old").to_string(), "x": x, "y": 10})).unwrap();
+    }
+    set(&mut s, json!({"name": "None", "pages": ["no such page"]})).unwrap();
+    let update = |s: &mut Session, scheme: &str| run(s, "update_macro", json!({"macro": made("new").to_string(), "scheme": scheme}));
+    assert!(update(&mut s, "Unknown").is_err());
+    assert_eq!(update(&mut s, "None").unwrap()["updated"], json!(0));
+    set(&mut s, json!({"name": "None", "pages": [page.name]})).unwrap();
+    assert_eq!(update(&mut s, "None").unwrap()["updated"], json!(2));
+}

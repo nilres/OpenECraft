@@ -248,7 +248,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// builds before cannot read, and exceptions, names of its programs, the strategy a next tool, holding tabs and their rework, a cutout a shape
 /// ([`panel::CutoutForm`]), which they would drop on a save.
 /// A macro can have a version and a source, and a macro box holds them with the description of its macro
-/// ([`macros::MacroData`], roadmap F12.4), which the builds before would drop on a save.
+/// ([`macros::MacroData`], roadmap F12.4), and the project has update schemes of macros
+/// ([`macro_box::MacroUpdateScheme`], roadmap F12.5), which the builds before would drop on a save.
 /// The rules of the panel layout checks have a limit for the difference of the power loss between the halves of an
 /// enclosure ([`panel::PanelRules::loss_difference`], roadmap F16.18), which the builds before would drop on a save.
 ///
@@ -418,6 +419,9 @@ pub struct Project {
     /// The schemes of the numbering with the data of PLC points (roadmap F10.11).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub plc_numbering_schemes: Vec<plc_hw::numbering::PointNumbering>,
+    /// Which placed macros an update takes, kept by a name (roadmap F12.5).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub macro_update_schemes: Vec<macro_box::MacroUpdateScheme>,
     /// The files collected from the links of the project (roadmap 3.23), each name once: a link `document:<name>`
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -555,7 +559,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, panel_label_schemes, address_schemes, member_numberings, plc_numbering_schemes, collected_files, monitored_parts, bill_numbers, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, panel_label_schemes, address_schemes, member_numberings, plc_numbering_schemes, macro_update_schemes, collected_files, monitored_parts, bill_numbers, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -603,6 +607,7 @@ impl Project {
             address_schemes: address_schemes.clone(),
             member_numberings: member_numberings.clone(),
             plc_numbering_schemes: plc_numbering_schemes.clone(),
+            macro_update_schemes: macro_update_schemes.clone(),
             collected_files: collected_files.clone(),
             component_classes: component_classes.clone(),
             bill_numbers: bill_numbers.clone(),
@@ -695,6 +700,7 @@ impl Default for Project {
             address_schemes: Vec::new(),
             member_numberings: Vec::new(),
             plc_numbering_schemes: Vec::new(),
+            macro_update_schemes: Vec::new(),
             collected_files: Vec::new(),
             component_classes: Vec::new(),
             bill_numbers: Default::default(),
