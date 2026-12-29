@@ -541,6 +541,16 @@ fn opened(s: &mut Session, plugins: &Plugins) {
     }
 }
 
+/// Waits for the 3D routing of the opened project: it comes from a thread of its own, and the analysis is built again with it.
+fn routed(s: &mut Session, plugins: &Plugins) {
+    let start = std::time::Instant::now();
+    while s.routing() || s.analysis.routes_pending {
+        assert!(start.elapsed().as_secs() < 120, "the routing is not ready");
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        s.refresh(plugins, false);
+    }
+}
+
 #[test]
 fn an_opened_project_is_analysed_in_the_background() {
     let plugins = Plugins::new(Vec::<String>::new());
@@ -3180,6 +3190,7 @@ fn a_report_block_gets_its_pages_after_the_tables_in_the_step_of_the_change() {
     s.commit(true);
     let of_block = |s: &Session| s.prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).count();
     let pages = of_block(&s);
+    routed(&mut s, &plugins);
     let (runner, queue) = queued();
     s.set_runner(Some(runner));
     s.threaded = false;
@@ -3224,6 +3235,7 @@ fn a_report_block_whose_tables_were_stopped_for_a_build_nobody_takes_gets_its_pa
     s.refresh(&plugins, false);
     s.commit(true);
     let of_block = |s: &Session| s.prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).count();
+    routed(&mut s, &plugins);
     let (runner, queue) = queued();
     s.set_runner(Some(runner));
     s.threaded = false;
