@@ -186,6 +186,7 @@ All aspects (with product)	Kaikki aspektit (tuotteen kanssa)
 All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ovat jo piirikaaviossa
 All harnesses as KBL files (ZIP)	Kaikki johtosarjat KBL-tiedostoina (ZIP)
 All symbols of the library instead of those the project uses	Kaikki kirjaston symbolit projektin käyttämien sijaan
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Myös kun linkitettyjä tiedostoja ei ole koottu projektiin: ne jätetään pois (oletus: vienti hylätään)
 Ammeter	Virtamittari
 Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
@@ -1391,6 +1392,7 @@ Lines left by a move	Siirrosta jääneet viivat
 Lines of the type {} are drawn dashed.	Tyypin {} viivat piirretään katkoviivoina.
 Link {} joins two building entries of the same room	Yhteys {} yhdistää saman tilan kaksi läpivientiä
 Link {}: a building entry it joins no longer exists	Yhteys {}: yhdistettyä rakennuksen läpivientiä ei enää ole
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Linkitetyt tiedostot, joita ei ole koottu projektiin: {}. Kokoa ne ensin tai vie ilman niitä (skip_missing)
 Liquid level	Pinnankorkeus
 List of values	Arvoluettelo
 Lists of devices outside the pages bound to the device of their tag	Sivujen ulkopuoliset laiteluettelot sidottu tunnuksensa laitteeseen
@@ -1886,6 +1888,7 @@ PCT loop {}: devices not in the schematic yet: {}	Instrumentointipiiri {}: laitt
 PCT loops	Instrumentointipiirit
 PDF document	PDF-dokumentti
 PDF document (bookmarks, linked cross references)	PDF-asiakirja (kirjanmerkit, linkitetyt ristiviittaukset)
+PDF document with its linked documents (ZIP)	PDF-asiakirja ja siihen linkitetyt asiakirjat (ZIP)
 PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)	PDF/A-3b arkistointiin (fontit upotettuina, XMP-metatiedot, sRGB-tulostusprofiili)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-asiakirjat ja metatiedot (JSON)
@@ -2893,6 +2896,7 @@ The edit would change the released pages {}: start the next revision to change t
 The embedded copy of the reference drawing is damaged	Viitepiirustuksen upotettu kopio on vioittunut
 The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
 The export holds no schematic pages	Vienti ei sisällä piirikaaviosivuja
+The export lacks the linked file {}: it is not collected in the project	Viennistä puuttuu linkitetty tiedosto {}: sitä ei ole koottu projektiin
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Vientiprofiili {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Tarkkailijan silmät ovat vähintään 300 mm lattian yläpuolella ja katon alapuolella korkeudella {} mm
 The file has no column {}	Tiedostossa ei ole saraketta {}
@@ -3026,6 +3030,7 @@ The project file {} is missing	Projektitiedosto {} puuttuu
 The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio päivältä {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektikansio on liian suuri päivittäiseen varmuuskopioon (yli {} Mt)
 The project has no harnesses	Projektissa ei ole johtosarjoja
+The project has no linked files collected in it	Projektiin ei ole koottu linkitettyjä tiedostoja
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project has no report blocks	Projektissa ei ole raporttilohkoja
 The project has several harnesses: {}	Projektissa on useita johtosarjoja: {}

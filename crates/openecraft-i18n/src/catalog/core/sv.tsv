@@ -121,6 +121,7 @@ Align top	Justera överkant
 All aspects (with product)	Alla aspekter (med produkt)
 All devices of page {} are in the schematic already	Alla apparater på sidan {} finns redan i kretsschemat
 All symbols of the library instead of those the project uses	Alla symboler i biblioteket i stället för dem som projektet använder
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Även när länkade filer inte är insamlade i projektet: de utelämnas (standard: exporten nekas)
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv ström
 Ampere	Ampere
@@ -1128,6 +1129,7 @@ Limit switch NO (NFPA)	Gränslägesbrytare slutande (NFPA)
 Line reactor	Nätreaktor
 Linear motor 3-phase	Linjärmotor 3-fas
 Lines of the type {} are drawn dashed.	Linjer av typen {} ritas streckade.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Länkade filer som inte är insamlade i projektet: {}. Samla in dem först eller exportera utan dem (skip_missing)
 List of values	Lista med värden
 Lists of devices outside the pages bound to the device of their tag	Listor över apparater utanför sidorna bundna till apparaten för sin beteckning
 Literal braces	Klammerparenteser (bokstavliga)
@@ -1536,6 +1538,7 @@ PCT loop {}: devices not in the schematic yet: {}	Instrumentslinga {}: apparater
 PCT loops	Instrumentslingor
 PDF document	PDF-dokument
 PDF document (bookmarks, linked cross references)	PDF-dokument (bokmärken, länkade korsreferenser)
+PDF document with its linked documents (ZIP)	PDF-dokument med sina länkade dokument (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-dokument och metadata (JSON)
 PE	PE
@@ -2354,6 +2357,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The drawing refers to the block {}, which it does not define	Ritningen hänvisar till blocket {}, som den inte definierar
 The embedded copy of the reference drawing is damaged	Referensritningens inbäddade kopia är skadad
 The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
+The export lacks the linked file {}: it is not collected in the project	Exporten saknar den länkade filen {}: den är inte insamlad i projektet
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Exportprofilen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	En observatörs ögon är minst 300 mm över golvet och under taket på {} mm
 The file is damaged or not a project of Elektroplanung	Filen är skadad eller inget projekt från Elektroplanung
@@ -2444,6 +2448,7 @@ The project does not open: {}	Projektet går inte att öppna: {}
 The project file {} is missing	Projektfilen {} saknas
 The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerhetskopia från {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen är för stor för den dagliga säkerhetskopian (mer än {} MB)
+The project has no linked files collected in it	Projektet har inga insamlade länkade filer
 The project has no panel layout	Projektet har ingen skåplayout
 The project has no report blocks	Projektet har inga rapportblock
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrivet av en nyare version av OpenECraft; den här versionen ({}) öppnar filformat upp till {}. Uppdatera OpenECraft för att öppna det.

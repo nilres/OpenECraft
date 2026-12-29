@@ -121,6 +121,7 @@ Align top	Boven uitlijnen
 All aspects (with product)	Alle aspecten (met product)
 All devices of page {} are in the schematic already	Alle apparaten van pagina {} staan al in het schema
 All symbols of the library instead of those the project uses	Alle symbolen van de bibliotheek in plaats van de symbolen die het project gebruikt
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Ook als gekoppelde bestanden niet in het project zijn verzameld: ze worden weggelaten (standaard: de export wordt geweigerd)
 Ammeter	Ampèremeter
 Ammeter, reactive current	Stroommeter, blindstroom
 Ampere	Ampère
@@ -1128,6 +1129,7 @@ Limit switch NO (NFPA)	Eindschakelaar maakcontact (NFPA)
 Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Gekoppelde bestanden die niet in het project zijn verzameld: {}. Verzamel ze eerst of exporteer zonder ze (skip_missing)
 List of values	Lijst met waarden
 Lists of devices outside the pages bound to the device of their tag	Lijsten met apparaten buiten de pagina's gekoppeld aan het apparaat van hun code
 Literal braces	Accolades (letterlijk)
@@ -1537,6 +1539,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT-lus {}: apparaten nog niet
 PCT loops	PCT-lussen
 PDF document	PDF-document
 PDF document (bookmarks, linked cross references)	PDF-document (bladwijzers, gekoppelde kruisverwijzingen)
+PDF document with its linked documents (ZIP)	PDF-document met de gekoppelde documenten (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-documenten en metagegevens (JSON)
 PE	PE
@@ -2358,6 +2361,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The drawing refers to the block {}, which it does not define	De tekening verwijst naar het blok {}, dat zij niet definieert
 The embedded copy of the reference drawing is damaged	De ingesloten kopie van de referentietekening is beschadigd
 The embedded document {} is damaged	Het ingesloten document {} is beschadigd
+The export lacks the linked file {}: it is not collected in the project	In de export ontbreekt het gekoppelde bestand {}: het is niet in het project verzameld
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het exportprofiel {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	De ogen van een waarnemer zijn minstens 300 mm boven de vloer en onder het plafond op {} mm
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
@@ -2448,6 +2452,7 @@ The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
+The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no panel layout	Het project heeft geen kastlay-out
 The project has no report blocks	Het project heeft geen rapportblokken
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
