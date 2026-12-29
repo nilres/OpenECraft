@@ -24,8 +24,9 @@ use openecraft_core::geom::P;
 use openecraft_core::history::History;
 use openecraft_core::model::prop_value::PropValue;
 use openecraft_core::interchange;
-use openecraft_core::model::{DeviceData, Project, ReportId, ReportKind, Shape, SymbolInst};
+use openecraft_core::model::{DeviceData, Page, Project, ReportId, ReportKind, Shape, SymbolInst};
 use openecraft_core::phases;
+use openecraft_core::{frame, ops};
 use openecraft_core::render::{draw_page, Draw, Ink, Opts, VAnchor};
 use openecraft_core::symbols::Anchor;
 use openecraft_jobs::Runner;
@@ -38,6 +39,7 @@ use openecraft_core::store::layout::with_open_cache;
 use openecraft_core::fsys::{self, Entry, FileSystem, Fs, Stat};
 use openecraft_core::storage::{graphics, stamps};
 use openecraft_core::store::{ProjectFolderStore, ProjectStore};
+use std::collections::BTreeSet;
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::io;
 use std::path::{Path, PathBuf};
@@ -86,15 +88,19 @@ const EDIT_FRAME_WORKER: Budget = Budget { name: "edit frame, analysis on worker
 const REPORT_FRAME_WORKER: Budget = Budget { name: "report run frame, on worker", target_ms: Some(100.0), limit_ms: [120.0, 200_000.0, 200_000.0] };
 const REPORT_FRAME_INLINE: Budget = Budget { name: "report run frame, inline", target_ms: None, limit_ms: [20_000.0, 400_000.0, 400_000.0] };
 const REPORTS: [ReportKind; 4] = [ReportKind::DeviceList, ReportKind::BillOfMaterials, ReportKind::TerminalDiagram, ReportKind::ConnectionList];
-/// The goal of phase 2 of the roadmap: from an edit (one symbol moved, one device retagged) until the visible page is
+/// The goal of phase 2 of the roadmap: from an edit ([`GOAL_EDITS`]) until the visible page is
 /// drawn from the analysis of the edited project, and until the tables of [`REPORTS`], open in panes, are of it too
 /// ([`goal_ms`]). The limits are the times of 2026-12-28 on a desktop with all changes of issue #2342, and half as much
-/// again; 5,000 pages are not timed and keep a wide margin.
-const GOAL: [[Budget; 2]; 2] = [
+/// again; 5,000 pages and the wired symbol are not timed yet and keep a wide margin.
+const GOAL: [[Budget; 2]; 3] = [
     [GOAL_PAGE, Budget { name: "  and the open reports", ..GOAL_PAGE }],
+    [GOAL_WIRED, Budget { name: "  and the open reports, wired", ..GOAL_WIRED }],
     [GOAL_RETAGGED, Budget { name: "  and the open reports, retagged", ..GOAL_RETAGGED }],
 ];
-const GOAL_PAGE: Budget = Budget { name: "symbol moved, page drawn", target_ms: Some(100.0), limit_ms: [255.0, 1_900.0, 100_000.0] };
+/// What the edits of [`GOAL`] are, in its order.
+const GOAL_EDITS: [&str; 3] = ["symbol without wires moved (not the usual case)", "symbol moved with its wires (the usual case)", "device retagged (its symbol without wires)"];
+const GOAL_PAGE: Budget = Budget { name: "free symbol moved, page drawn", target_ms: Some(100.0), limit_ms: [255.0, 1_900.0, 100_000.0] };
+const GOAL_WIRED: Budget = Budget { name: "wired symbol moved, page drawn", limit_ms: [2_000.0, 20_000.0, 100_000.0], ..GOAL_PAGE };
 const GOAL_RETAGGED: Budget = Budget { name: "device retagged, page drawn", limit_ms: [305.0, 2_215.0, 100_000.0], ..GOAL_PAGE };
 /// How often each edit of [`GOAL`] is timed; the median counts.
 const GOAL_ROUNDS: usize = 7;
@@ -577,47 +583,58 @@ fn longest_report_frame(s: &mut Session, plugins: &Plugins, edits: usize, on_wor
 
 /// The times of [`GOAL`] on the benchmark project of `pages` pages, as the editor works: a session with a runner and every
 /// check, the four reports asked for in every frame as their panes do. Each edit comes when the page and the reports of the
-/// one before are there; it cancels the checks that still run then, which are no part of the goal.
-fn goal_ms(pages: usize) -> [[f64; 2]; 2] {
+/// one before are there; it cancels the checks that still run then, which are no part of the goal. With the times what the
+/// session did in them: the phases of its frames and of its job.
+fn goal_ms(pages: usize) -> [([f64; 2], Steps); 3] {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut s = Session::new(scale_project(pages), None);
     s.wait_opened(&plugins);
-    let (page, sym) = goal_symbol(&s.prj, &s.index);
-    s.page = page;
-    s.set_runner(Some(Runner::new(|work| drop(std::thread::spawn(work)), || {})));
-    let mut times: [[Vec<f64>; 2]; 2] = Default::default();
-    // The first round warms up: it makes the tables for the first time.
+    let at = GoalSymbols::of(&s.prj, &s.index);
+    s.page = at.page;
+    let (done, jobs) = std::sync::mpsc::channel::<phases::Phases>();
+    let done = Mutex::new(done);
+    let spawn = move |work: openecraft_jobs::Work| {
+        let done = done.lock().expect("jobs").clone();
+        // The last jobs end after the benchmark took its times.
+        drop(std::thread::spawn(move || drop(done.send(phases::measure(work).1))));
+    };
+    s.set_runner(Some(Runner::new(spawn, || {})));
+    let mut times: [([Vec<f64>; 2], Steps); 3] = Default::default();
+    // The first round warms up: it makes the tables for the first time and takes the free symbol off its wires.
     for round in 0..=GOAL_ROUNDS {
-        let tag = goal_tag(round);
-        for (times, (prop, value)) in times.iter_mut().zip(goal_edits(round)) {
-            let op = Op::Typed(TypedOp::set(&s.prj, sym, prop, value).expect("symbol"));
-            let ms = page_and_reports_ms(&mut s, &plugins, page, op);
+        for (edit, (times, steps)) in times.iter_mut().enumerate() {
+            let ops = at.ops(&s.prj, edit, round);
+            jobs.try_iter().for_each(drop);
+            let (ms, frames) = phases::measure(|| page_and_reports_ms(&mut s, &plugins, at.page, ops));
+            // The job tells its phases after it handed the analysis over; the checks have none.
+            let job = jobs.iter().find(|p| p.get("analysis").is_some()).expect("the job of the analysis");
             if round > 0 {
                 times.iter_mut().zip(ms).for_each(|(all, ms)| all.push(ms));
+                steps.add_phases(ms[1], &frames, &job);
             }
         }
-        let devices = s.report(ReportKind::DeviceList).expect("the device list");
+        let (devices, tag) = (s.report(ReportKind::DeviceList).expect("the device list"), goal_tag(round));
         assert!(devices.rows.iter().flatten().any(|cell| cell.contains(&tag)), "the device list shows {tag}");
     }
-    times.map(|edit| edit.map(median))
+    times.map(|(ms, steps)| (ms.map(median), steps))
 }
 
-/// The milliseconds from the edit `op` until `page` is drawn from the analysis of the edited project, and until the tables of
+/// The milliseconds from the edit `ops` until `page` is drawn from the analysis of the edited project, and until the tables of
 /// [`REPORTS`] are of it as well, polled frame by frame.
-fn page_and_reports_ms(s: &mut Session, plugins: &Plugins, page: usize, op: Op) -> [f64; 2] {
+fn page_and_reports_ms(s: &mut Session, plugins: &Plugins, page: usize, ops: Vec<Op>) -> [f64; 2] {
     let at = Instant::now();
-    s.edit_ops(openecraft_core::engine::Origin::Editor, "edit", vec![op]).expect("op");
+    phases::time("edit committed", || s.edit_ops(openecraft_core::engine::Origin::Editor, "edit", ops)).expect("ops");
     let mut drawn = None;
     loop {
         s.refresh(plugins, false);
         if drawn.is_none() && s.analysis_current() {
             let mut d = Count::default();
-            draw_page(&mut d, &s.prj, &s.index, &s.analysis, page, &Opts::default());
+            phases::time("page drawn", || draw_page(&mut d, &s.prj, &s.index, &s.analysis, page, &Opts::default()));
             assert!(d.0 > 0, "the page draws something");
             drawn = Some(at.elapsed().as_secs_f64() * 1000.0);
         }
         // Every report is asked for in every frame, also when one before it is not there yet: asking starts its job.
-        let current = REPORTS.iter().filter(|kind| s.report(**kind).is_some() && s.report_current(**kind)).count();
+        let current = phases::time("reports asked for", || REPORTS.iter().filter(|kind| s.report(**kind).is_some() && s.report_current(**kind)).count());
         if let (Some(drawn), true) = (drawn, current == REPORTS.len()) {
             return [drawn, at.elapsed().as_secs_f64() * 1000.0];
         }
@@ -626,32 +643,72 @@ fn page_and_reports_ms(s: &mut Session, plugins: &Plugins, page: usize, op: Op) 
     }
 }
 
-/// The symbol the edits of [`GOAL`] change, with its page: in the middle, the main function of a device, so that its tag
-/// stands in the device list.
-fn goal_symbol(prj: &Project, idx: &Index) -> (usize, u64) {
-    let main = |x: &&SymbolInst| idx.devices.get(&x.tag).is_some_and(|d| d.mains.iter().any(|l| l.sym_id == x.id));
-    let middle = prj.pages.len() / 2;
-    prj.pages.iter().enumerate().skip(middle).find_map(|(page, pg)| pg.symbols.iter().find(main).map(|x| (page, x.id))).expect("a page with a device")
+/// The symbols the edits of [`GOAL`] change: main functions of two devices on a page in the middle, so that their tags stand
+/// in the device list.
+struct GoalSymbols {
+    page: usize,
+    /// Moved alone: from the first round on it stands without wires.
+    free: u64,
+    /// Moved with its wires.
+    wired: u64,
+    /// The way of the wired one, there and back: it stays at its page reference.
+    step: P,
+}
+
+impl GoalSymbols {
+    fn of(prj: &Project, idx: &Index) -> GoalSymbols {
+        let main = |x: &&SymbolInst| idx.devices.get(&x.tag).is_some_and(|d| d.mains.iter().any(|l| l.sym_id == x.id));
+        let table = prj.symbol_table();
+        let on = |(page, pg): (usize, &Page)| {
+            let free = pg.symbols.iter().find(main)?;
+            let wires = |x: &SymbolInst| ops::attached_wire_ends(&table, pg, &BTreeSet::from([x.id]));
+            let shared = |x: &SymbolInst| {
+                let of_free = wires(free);
+                wires(x).iter().any(|w| of_free.iter().any(|f| f.0 == w.0))
+            };
+            let steps = [P { x: 0.0, y: 2.0 }, P { x: 0.0, y: -2.0 }, P { x: 2.0, y: 0.0 }, P { x: -2.0, y: 0.0 }];
+            pg.symbols.iter().filter(main).filter(|x| x.id != free.id && x.tag != free.tag && !wires(x).is_empty() && !shared(x)).find_map(|x| {
+                let step = steps.into_iter().find(|d| frame::reference(prj, page, x.pos + *d) == frame::reference(prj, page, x.pos))?;
+                Some(GoalSymbols { page, free: free.id, wired: x.id, step })
+            })
+        };
+        prj.pages.iter().enumerate().skip(prj.pages.len() / 2).find_map(on).expect("a page with two devices, one with wires of its own")
+    }
+
+    /// The edit number `edit` of [`GOAL_EDITS`], other values in each round.
+    fn ops(&self, prj: &Project, edit: usize, round: usize) -> Vec<Op> {
+        let set = |prop, value| vec![Op::Typed(TypedOp::set(prj, self.free, prop, value).expect("symbol"))];
+        match edit {
+            0 => set(PropRef::SymbolPos, Value::Pos(P { x: 50.0 + 2.0 * round as f32, y: 7.0 })),
+            1 => {
+                let sel = BTreeSet::from([self.wired]);
+                let ends = ops::attached_wire_ends(&prj.symbol_table(), &prj.pages[self.page], &sel);
+                assert!(!ends.is_empty(), "the wires follow the symbol");
+                let way = if round.is_multiple_of(2) { self.step } else { P { x: -self.step.x, y: -self.step.y } };
+                ops::emit::move_ops(prj, self.page, &sel, &ends, way).expect("a move")
+            }
+            _ => set(PropRef::SymbolTag, Value::Text(goal_tag(round))),
+        }
+    }
 }
 
 fn goal_tag(round: usize) -> String {
     format!("-K9{round:04}")
 }
 
-/// The two edits of [`GOAL`], other values in each round.
-fn goal_edits(round: usize) -> [(PropRef, Value); 2] {
-    [(PropRef::SymbolPos, Value::Pos(P { x: 50.0 + 2.0 * round as f32, y: 7.0 })), (PropRef::SymbolTag, Value::Text(goal_tag(round)))]
-}
-
 /// Named times in milliseconds, one per round, in the order the steps first ran.
 #[derive(Default)]
-struct Steps(Vec<(String, Vec<f64>)>);
+struct Steps {
+    times: Vec<(String, Vec<f64>)>,
+    /// How many of [`REPORTS`] were made again in each round.
+    made: Vec<usize>,
+}
 
 impl Steps {
     fn add(&mut self, name: &str, ms: f64) {
-        match self.0.iter_mut().find(|(n, _)| n == name) {
+        match self.times.iter_mut().find(|(n, _)| n == name) {
             Some((_, all)) => all.push(ms),
-            None => self.0.push((name.to_string(), vec![ms])),
+            None => self.times.push((name.to_string(), vec![ms])),
         }
     }
 
@@ -661,12 +718,35 @@ impl Steps {
         self.add(name, at.elapsed().as_secs_f64() * 1000.0);
         out
     }
+
+    /// The phases of the frames and of the job of one edit that took `all` milliseconds, and what is left.
+    fn add_phases(&mut self, all: f64, frames: &phases::Phases, job: &phases::Phases) {
+        let mut left = all;
+        for (place, phases) in [("window", frames), ("job", job)] {
+            for (name, time) in phases.iter() {
+                let ms = time.as_secs_f64() * 1000.0;
+                // One inside another is named `outer/inner` and is part of it.
+                left -= if name.contains('/') { 0.0 } else { ms };
+                self.add(&format!("{place}: {name}"), ms);
+            }
+        }
+        self.add("not in these lines", left);
+    }
+
+    fn print(self) {
+        for (name, ms) in self.times {
+            println!("{:>13}{name:<44} {:>9.2} ms", "", median(ms));
+        }
+        if let (Some(least), Some(most)) = (self.made.iter().min(), self.made.iter().max()) {
+            println!("{:>13}reports made again: {least} to {most} of {}", "", REPORTS.len());
+        }
+    }
 }
 
 /// Where the time of each edit of [`GOAL`] goes: the analysis with its own steps, each report and the drawing of the page, one
 /// after the other on this thread with nothing beside them. The session makes the same calls in its job; what it adds (copies
-/// of the project and the queries, handing the results over, waiting for a frame) is not in them.
-fn goal_steps(pages: usize) -> [Steps; 2] {
+/// of the project and the queries, handing the results over, waiting for a frame) tells [`goal_ms`].
+fn goal_steps(pages: usize) -> [Steps; 3] {
     // It commits the edits only: never refreshed, it analyses nothing itself.
     let mut s = Session::new(scale_project(pages), None);
     let (reports, mut cache) = (openecraft_analysis::reports::builtin(), QueryDb::default());
@@ -675,12 +755,14 @@ fn goal_steps(pages: usize) -> [Steps; 2] {
     for kind in REPORTS {
         assert!(!an.report(&s.prj, kind).expect("report").rows.is_empty(), "{kind:?} has rows");
     }
-    let (page, sym) = goal_symbol(&s.prj, &an.index);
-    let mut steps: [Steps; 2] = Default::default();
-    for round in 0..GOAL_STEP_ROUNDS {
-        for (steps, (prop, value)) in steps.iter_mut().zip(goal_edits(round)) {
-            let (op, rev) = (Op::Typed(TypedOp::set(&s.prj, sym, prop, value).expect("symbol")), s.history.rev);
-            s.edit_ops(openecraft_core::engine::Origin::Editor, "edit", vec![op]).expect("op");
+    let at = GoalSymbols::of(&s.prj, &an.index);
+    let (mut warm, mut all): ([Steps; 3], [Steps; 3]) = Default::default();
+    // The first round warms up: it takes the free symbol off its wires, which is another edit.
+    for round in 0..=GOAL_STEP_ROUNDS {
+        let of_round = if round == 0 { &mut warm } else { &mut all };
+        for (edit, steps) in of_round.iter_mut().enumerate() {
+            let (ops, rev) = (at.ops(&s.prj, edit, round), s.history.rev);
+            s.edit_ops(openecraft_core::engine::Origin::Editor, "edit", ops).expect("ops");
             cache.set_changes(s.history.changes_since(rev));
             let (before, begun) = (an.routing.clone(), Mutex::new(Vec::<(Step, Instant)>::new()));
             // Each step tells once that it begins; the 3D routing tells its routes too.
@@ -696,14 +778,16 @@ fn goal_steps(pages: usize) -> [Steps; 2] {
                 steps.add(&format!("  of it {step:?}"), (until - *at).as_secs_f64() * 1000.0);
             }
             an.set_reports(reports.iter().cloned());
+            let made = an.reports_computed();
             for kind in REPORTS {
                 let table = steps.time(&format!("{kind:?}"), || an.report(&s.prj, kind).expect("report"));
                 assert!(!table.rows.is_empty(), "{kind:?} has rows");
             }
-            steps.time("page drawn", || draw_page(&mut Count::default(), &s.prj, &an.index, &an, page, &Opts::default()));
+            steps.made.push(an.reports_computed() - made);
+            steps.time("page drawn", || draw_page(&mut Count::default(), &s.prj, &an.index, &an, at.page, &Opts::default()));
         }
     }
-    steps
+    all
 }
 
 /// The goal of phase 2 on 500 and on 2,000 pages, the typical size.
@@ -711,15 +795,15 @@ fn goal_budgets() -> bool {
     let mut ok = true;
     // The steps first, on both sizes: the checks a session started may still run after it.
     for pages in SIZES.into_iter().take(2) {
-        for (budgets, steps) in GOAL.iter().zip(goal_steps(pages)) {
-            println!("{pages:>5} pages  {}, step by step:", budgets[0].name);
-            for (name, ms) in steps.0 {
-                println!("{:>13}{name:<34} {:>9.2} ms", "", median(ms));
-            }
+        for (edit, steps) in GOAL_EDITS.iter().zip(goal_steps(pages)) {
+            println!("{pages:>5} pages  {edit}, step by step on one thread:");
+            steps.print();
         }
     }
     for (size, pages) in SIZES.into_iter().enumerate().take(2) {
-        for (budgets, ms) in GOAL.iter().zip(goal_ms(pages)) {
+        for ((edit, budgets), (ms, steps)) in GOAL_EDITS.iter().zip(&GOAL).zip(goal_ms(pages)) {
+            println!("{pages:>5} pages  {edit}, in the session:");
+            steps.print();
             for (budget, ms) in budgets.iter().zip(ms) {
                 ok &= report(pages, size, budget, ms);
             }

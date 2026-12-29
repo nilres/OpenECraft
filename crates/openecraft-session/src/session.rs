@@ -15,6 +15,7 @@ use openecraft_core::engine::{EngineError, FieldValue, Object, Op, Others, Typed
 use openecraft_core::id_use::IdUse;
 use openecraft_core::history::History;
 use openecraft_core::model::page_graphics::GraphicsSource;
+use openecraft_core::phases;
 use openecraft_core::index::Index;
 use openecraft_core::report_queries::Area;
 use openecraft_core::ext::CheckQueries;
@@ -2931,7 +2932,7 @@ impl Session {
         let changes = (self.index_writes.is_some() && writes == self.committed_writes && self.prj.open.is_empty()).then(|| self.history.changes_since(self.index_rev));
         // Given up first: what changed is written into the index kept, not into a copy of it (every frame of a drag).
         self.index = Default::default();
-        self.index = self.index_db.build_changed(&self.prj, changes.as_ref());
+        self.index = phases::time("device index", || self.index_db.build_changed(&self.prj, changes.as_ref()));
         self.views.index_changed(self.index_db.changed_tags());
         self.index_rev = self.history.rev;
         self.index_writes = Some(writes);
@@ -3118,7 +3119,7 @@ impl Session {
         self.prevent_checks = openecraft_api::prevent::guarding(plugins.checks(), &self.prj).into_iter().cloned().collect();
         self.take_opened();
         self.take_routed();
-        self.take_rebuilt(plugins);
+        phases::time("hand-over", || self.take_rebuilt(plugins));
         self.take_checked(plugins);
         self.take_reports();
         self.follow_former_keys();
@@ -3525,11 +3526,11 @@ impl Session {
                 st.jobs.cancel(&id);
             }
         }
-        let mut queries = self.cache.clone();
+        let mut queries = phases::time("copy of the queries", || self.cache.clone());
         if let Some(from) = self.cache_rev {
             queries.set_changes(self.history.changes_since(from));
         }
-        let (prj, reports) = (self.prj.clone(), plugins.report_list());
+        let (prj, reports) = (phases::time("copy of the project", || self.prj.clone()), plugins.report_list());
         let wanted: Vec<ReportId> = self.reports.lock().map(|r| r.wanted.iter().copied().collect()).unwrap_or_default();
         let drawn = reports_drawn(&self.prj, self.page, &wanted);
         // The issues shown until the checks of this build end: the tables that read them are made with them.
@@ -3550,16 +3551,16 @@ impl Session {
                     if ctx.cancelled() {
                         return None;
                     }
-                    let mut analysis = analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress);
+                    let mut analysis = phases::time("analysis", || analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress));
                     analysis.issues = issues;
                     make_tables(&mut analysis, &prj, &drawn, || ctx.cancelled());
-                    let shape = shape::of(&prj);
+                    let shape = phases::time("shape of the project", || shape::of(&prj));
                     // For the checks, which start from the queries as built.
-                    let mut for_checks = queries.clone();
+                    let mut for_checks = phases::time("copy of the queries for the checks", || queries.clone());
                     for_checks.set_changes(openecraft_core::changes::ChangeSet::default());
-                    let routing = Some(analysis.routing.clone());
+                    let routing = phases::time("copy of the routing", || Some(analysis.routing.clone()));
                     // The tables the views show are made here, so that they find them when the analysis is shown.
-                    let tables = wanted.into_iter().take_while(|_| !ctx.cancelled()).filter_map(|id| analysis.report(&prj, id).map(|t| (id, t))).collect();
+                    let tables = phases::time("open reports", || wanted.into_iter().take_while(|_| !ctx.cancelled()).filter_map(|id| analysis.report(&prj, id).map(|t| (id, t))).collect());
                     Some(Rebuilt { analysis, cache: queries, rev, lang, shape, snapshot: (prj, for_checks, routing), committed, tables })
                 })
             }));
@@ -3613,7 +3614,7 @@ impl Session {
                         self.analysis_lang = r.lang;
                         self.shown_shape = Some(r.shape);
                         self.kept_routing = None;
-                        self.follow_report_blocks();
+                        phases::time("report blocks", || self.follow_report_blocks());
                         if self.analysis.routes_pending && self.routing.is_none() && self.threaded {
                             self.route_in_background();
                         }

@@ -15,6 +15,8 @@ pub mod landing;
 pub use landing::landings;
 mod page_edit;
 mod page_ends;
+mod read_alike;
+pub use read_alike::pages_read_alike;
 mod supply;
 pub use supply::supply_connections;
 pub(crate) use page_edit::{same_connections, same_cored};
