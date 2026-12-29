@@ -1591,18 +1591,24 @@ fn authored_targets(prj: &Project, page: &Page) -> bool {
 /// point with a designation of its own adds it (`-X1:3:a`).
 pub fn pin_designation(prj: &Project, pin: PinRef) -> String {
     let s = &prj.pages[pin.page].symbols[pin.sym];
-    let Some(def) = prj.symbol(&s.sym) else { return "?".into() };
+    pin_text(prj.symbol(&s.sym).as_deref(), s, pin.pin, || prj.terminal_key(s))
+}
+
+/// [`pin_designation`] of connection point `pin` of the symbol `s`, drawn as `def`; `key` gives the key of a terminal
+/// ([`Project::terminal_key`], which goes through all symbols for one on the block of another).
+pub fn pin_text(def: Option<&SymbolDef>, s: &SymbolInst, pin: usize, key: impl FnOnce() -> String) -> String {
+    let Some(def) = def else { return "?".into() };
     match def.func {
         Func::Potential => format!("={}", s.label),
         Func::Interruption => format!("»{}", s.label),
-        Func::Terminal => match s.pins.get(pin.pin).filter(|d| !d.is_empty()) {
-            Some(d) => format!("{}:{}:{}", s.tag, prj.terminal_key(s), d),
-            None => format!("{}:{}", s.tag, prj.terminal_key(s)),
+        Func::Terminal => match s.pins.get(pin).filter(|d| !d.is_empty()) {
+            Some(d) => format!("{}:{}:{}", s.tag, key(), d),
+            None => format!("{}:{}", s.tag, key()),
         },
         Func::Plug(_) => format!("{}:{}", s.tag, s.label),
         Func::Plc if def.plc_channel.is_none() && def.plc_channels.is_empty() => format!("{}:{}", s.tag, s.label),
         _ => {
-            let pl = s.pins.get(pin.pin).map(String::as_str).unwrap_or("");
+            let pl = s.pins.get(pin).map(String::as_str).unwrap_or("");
             if pl.is_empty() {
                 s.tag.clone()
             } else {

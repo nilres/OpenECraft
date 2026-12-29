@@ -44,8 +44,8 @@ pub struct Analysis {
     pub issues: Vec<Issue>,
     /// Virtual wiring of the panel layout.
     pub wiring: Vec<RoutedWire>,
-    /// Connections the panel layout could not route.
-    pub open_wires: Vec<OpenWire>,
+    /// Connections the panel layout could not route: the same `Arc` while they stay equal, as the connections.
+    pub open_wires: Arc<Vec<OpenWire>>,
     /// Changes since the last revision (revision marks).
     pub changes: Vec<crate::revision::PageChanges>,
     /// Point-to-point connections: the same `Arc` from analysis to analysis of one [`QueryDb`] while they stay

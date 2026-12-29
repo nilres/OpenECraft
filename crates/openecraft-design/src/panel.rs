@@ -1162,6 +1162,25 @@ impl<'a> DeviceItems<'a> {
     }
 }
 
+/// [`DeviceItems`] that borrow nothing, to be kept beside the project they are of.
+#[derive(Clone,Debug,Default,PartialEq)]
+pub struct ItemPlaces(HashMap<String,Vec<(usize,usize)>>);
+
+impl ItemPlaces {
+    pub fn new(layout:&Layout)->Self {
+        let mut by_tag:HashMap<String,Vec<(usize,usize)>>=HashMap::new();
+        for (ei,e) in layout.enclosures.iter().enumerate() {
+            for (i,it) in e.items.iter().enumerate().filter(|(_,it)|it.kind==ItemKind::Device) {by_tag.entry(it.tag.clone()).or_default().push((ei,i));}
+        }
+        Self(by_tag)
+    }
+
+    /// [`locate_symbol`] in the layout of `prj`, the one these are the items of.
+    pub fn locate<'a>(&self,prj:&'a Project,s:&crate::model::SymbolInst)->Option<(usize,&'a PanelItem)> {
+        locate_symbol_by(prj,s,&|tag| self.0.get(tag).into_iter().flatten().map(|&(ei,i)|(ei,&prj.layout.enclosures[ei].items[i])).collect())
+    }
+}
+
 fn locate_symbol_by<'a>(prj:&'a Project,s:&crate::model::SymbolInst,items:&dyn Fn(&str)->Vec<(usize,&'a PanelItem)>)->Option<(usize,&'a PanelItem)> {
     let s = prj.function_of(s);
     let all=items(&s.tag);
@@ -2289,6 +2308,34 @@ pub struct OpenWire {
     pub reason: &'static str,
 }
 
+/// The reason of an [`OpenWire`] with an end that stands in no enclosure.
+pub const NOT_PLACED: &str = "device not placed";
+
+/// Whether a connection takes a wire of its own.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Links {
+    Always,
+    /// It links two points of one device (contacts of a contactor): once for these two points, a schematic may run
+    /// through the device twice.
+    Once,
+    /// Both ends are the same connection point, or two bridged inside the symbol.
+    Never,
+}
+
+/// Whether the connection `c` between the symbols `sa` and `sb` takes a wire; `same`: its ends have one designation.
+pub fn links(table: &crate::symlib::Symbols, c: &Connection, sa: &crate::model::SymbolInst, sb: &crate::model::SymbolInst, same: bool) -> Links {
+    if sa.tag != sb.tag {
+        return Links::Always;
+    }
+    let bridged = c.a.page == c.b.page && c.a.sym == c.b.sym
+        && table.get(&sa.sym).is_some_and(|d| d.bridges.iter().any(|&(x, y)| (x, y) == (c.a.pin, c.b.pin) || (y, x) == (c.a.pin, c.b.pin)));
+    if same || bridged {
+        return Links::Never;
+    }
+    let terminal = |s: &crate::model::SymbolInst| table.get(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
+    if terminal(sa) && terminal(sb) { Links::Always } else { Links::Once }
+}
+
 /// Virtual wiring: routes the point-to-point connections of the schematic (see
 /// [`connections`]) between placed devices through the cable ducts. Devices mounted
 /// on the same busbar system are connected by its bars, not by a wire.
@@ -2336,6 +2383,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
     let rules = WireRules::new(&prj.layout);
     let items = DeviceItems::new(&prj.layout);
     let by_hand = prj.layout.lays_by_hand();
+    let table = prj.symbol_table();
     // The links of one device made already (a schematic may run through one twice).
     let mut linked: HashSet<(String, String)> = HashSet::new();
     // Terminals joined by a jumper or the mounting rail take no wire.
@@ -2344,18 +2392,14 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let sb = &prj.pages[c.b.page].symbols[c.b.sym];
         let from = crate::netlist::pin_designation(prj, c.a);
         let to = crate::netlist::pin_designation(prj, c.b);
-        let terminal = |s: &crate::model::SymbolInst| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
-        let terminals = terminal(sa) && terminal(sb);
-        // The same connection point, or two bridged inside the symbol: no wire. Two
-        // points of one device (contacts of a contactor) are linked by a wire, once.
-        let bridged = c.a.page == c.b.page && c.a.sym == c.b.sym
-            && prj.symbol(&sa.sym).is_some_and(|d| d.bridges.iter().any(|&(x, y)| (x, y) == (c.a.pin, c.b.pin) || (y, x) == (c.a.pin, c.b.pin)));
         let pair = || if from < to { (from.clone(), to.clone()) } else { (to.clone(), from.clone()) };
-        if sa.tag == sb.tag && (from == to || bridged || (!terminals && !linked.insert(pair()))) {
-            continue;
+        match links(&table, c, sa, sb, from == to) {
+            Links::Never => continue,
+            Links::Once if !linked.insert(pair()) => continue,
+            _ => {}
         }
         let (Some((ea, ia)), Some((eb, ib))) = (items.locate(prj, sa), items.locate(prj, sb)) else {
-            open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason: "device not placed" });
+            open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason: NOT_PLACED });
             open_at.push(n);
             continue;
         };

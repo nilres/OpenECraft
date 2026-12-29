@@ -33,7 +33,7 @@ fn assert_changed(q: &mut PanelQueries, prj: &Project, changes: Option<&ChangeSe
     let (wiring, open) = panel::virtual_wiring(prj, &conns);
     let (qw, qo) = q.wiring(prj, &conns);
     assert!(qw == wiring, "{what}: wiring");
-    assert!(qo == open, "{what}: open wires");
+    assert!(*qo == open, "{what}: open wires");
     assert!(*q.ends(prj, &conns) == Ends::new(prj, &conns), "{what}: ends");
     assert!(q.field(prj, &conns) == field::plan(prj, &conns), "{what}: field plan");
     assert!(q.changes(prj) == crate::revision::pending(prj), "{what}: revision changes");
@@ -610,7 +610,48 @@ fn a_rule_for_a_net_that_nothing_named_before_reaches_its_wires() {
     assert_queries(&mut q, &prj, "potential");
 }
 
-/// Rows, strips, cables, items, enclosures, pages, symbols and wires changed at random, some steps taken back.
+/// The designation of a terminal on the block of another reads the pages of its strip: no search of all symbols for each,
+/// and the terminal at the bottom, on another page, is followed.
+#[test]
+fn a_terminal_on_a_block_is_named_without_a_search_of_the_whole_project() {
+    let mut prj = crate::sample::scale_project(70);
+    let conns = conns_of(&prj);
+    let terminal = |p: PinRef| {
+        let s = &prj.pages[p.page].symbols[p.sym];
+        s.tag.starts_with("=C") && prj.symbol(&s.sym).is_some_and(|d| d.func == crate::symbols::Func::Terminal)
+    };
+    let at = conns.iter().filter(|c| c.joint.is_empty()).flat_map(|c| [c.a, c.b]).find(|p| terminal(*p)).expect("a wired terminal of a copy");
+    // The bottom of the block on the last page, in another chunk.
+    let mut bottom = prj.pages[at.page].symbols[at.sym].clone();
+    (bottom.id, bottom.label) = (prj.new_id(), "B".into());
+    bottom.pos.x -= 1000.0;
+    let (id, last) = (bottom.id, prj.pages.len() - 1);
+    assert!(last / CHUNK > at.page / CHUNK, "the last page is in another chunk");
+    prj.pages[last].symbols.push(bottom);
+    let s = &mut prj.pages[at.page].symbols[at.sym];
+    (s.block, s.level) = (id, Some(2));
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "on a block");
+
+    let conns = Arc::new(conns_of(&prj));
+    let mut q = PanelQueries::default();
+    q.sync_changed(&prj, &conns, None);
+    let walks = crate::properties::walks();
+    let (ends, _) = (q.ends(&prj, &conns), q.wiring(&prj, &conns));
+    assert_eq!(crate::properties::walks(), walks, "no search of all symbols");
+    let named = |ends: &Ends, prj: &Project| ends.points().any(|p| p == crate::netlist::pin_designation(prj, at));
+    assert!(named(&ends, &prj));
+
+    let before = crate::netlist::pin_designation(&prj, at);
+    let label = prj.pages[at.page].symbols[at.sym].label.clone();
+    let mut after = prj.clone();
+    after.pages[last].symbols.last_mut().unwrap().label = label;
+    assert_becomes(&mut q, &mut prj, after, "the bottom called like the terminal on it");
+    assert!(crate::netlist::pin_designation(&prj, at) != before && named(&q.ends(&prj, &conns), &prj));
+}
+
+/// Rows, strips, cables, items, enclosures, pages, symbols (their place, tag, block and function) and wires changed at random,
+/// some steps taken back.
 #[test]
 fn random_edits_give_what_the_legacy_functions_give() {
     for key in ["cabinet_lineup", "building_services", "electrical_room"] {
@@ -626,9 +667,9 @@ fn random_edits_give_what_the_legacy_functions_give() {
             (seed >> 33) as usize % n.max(1)
         };
         let mut undo = prj.clone();
-        for step in 0..24 {
+        for step in 0..32 {
             let mut after = prj.clone();
-            let kind = next(12);
+            let kind = next(15);
             match kind {
                 0 | 1 if !after.devices.is_empty() => {
                     let tag = if kind == 0 { tag.clone() } else { after.devices.keys().nth(next(after.devices.len())).unwrap().clone() };
@@ -669,6 +710,30 @@ fn random_edits_give_what_the_legacy_functions_give() {
                     let pi = next(after.pages.len());
                     if !after.pages[pi].wires.is_empty() {
                         after.pages[pi].wires.remove(next(prj.pages[pi].wires.len()));
+                    }
+                }
+                // A symbol of another device, of a new one or of none.
+                11 => {
+                    let tags: Vec<String> = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.tag.clone()).collect();
+                    let pi = next(after.pages.len());
+                    let i = next(after.pages[pi].symbols.len());
+                    if let Some(s) = after.pages[pi].symbols.get_mut(i) {
+                        s.tag = if next(3) == 0 { format!("-Z{step}") } else { tags[next(tags.len())].clone() };
+                    }
+                }
+                // A terminal on the block of another of its strip, or a symbol that is a further placement of another of its device.
+                12 | 13 => {
+                    let terminal = |s: &SymbolInst| prj.symbol(&s.sym).is_some_and(|d| d.func == crate::symbols::Func::Terminal);
+                    let all: Vec<&SymbolInst> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !s.tag.is_empty() && (kind == 13 || terminal(s))).collect();
+                    let Some(to) = all.get(next(all.len())) else { continue };
+                    let same: Vec<u64> = all.iter().filter(|s| s.tag == to.tag && s.id != to.id).map(|s| s.id).collect();
+                    let id = same.get(next(same.len())).copied();
+                    for s in after.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| Some(s.id) == id) {
+                        if kind == 13 {
+                            s.function = to.id;
+                        } else {
+                            (s.block, s.level) = (to.id, Some(2));
+                        }
                     }
                 }
                 _ => {
