@@ -13,6 +13,7 @@ fn a_project_is_written_as_the_text_of_its_export() {
     // The pages in the order of their numbers, on the sheet of the settings; a record without a page is named.
     assert!(at("<O4 A1=\"4/9\"") < at("<O4 A1=\"4/8\""));
     at("<P11 P11011=\"First &amp; &lt;last&gt;\" P11016=\"F1\"/>");
+    at("<P150 P1100=\"A\" P1101=\"F1\"/>");
     at("<O6 A1=\"6/1\"/>");
     at("<O117 A1=\"117/1\"><P11 P22001=\"ACME.1\" P22007=\"ACME\"/></O117>");
     // In a page the drawing comes before the functions.

@@ -401,7 +401,7 @@ fn a_cable_keeps_the_structure_texts_of_the_box_its_line_lies_in() {
     let line = r#"<S31x5 A531="60/180" A532="240/180"/>"#;
     // A structure box of every page (the export does not link the page identifier to the
     // structure texts) sets the function and the mounting location of the page.
-    let box_of = |function: &str, location: &str| format!("  <O88 A1=\"88/1\" A1261=\"0\" A1262=\"2\" A1631=\"40/250\" A1632=\"380/60\"><P150 P1200=\"{function}\" P1400=\"{location}\"/></O88>\n");
+    let box_of = |function: &str, location: &str| format!("  <O88 A1=\"88/1\" A1261=\"0\" A1262=\"2\" A1631=\"40/250\" A1632=\"380/60\"><P150 P1100=\"{function}\" P1200=\"{location}\"/></O88>\n");
     let pages = format!(
         "{}{}",
         cable_page(1, "1 1:1", &format!("{}{}", box_of("A1", "CAB1"), cable_lamps("H", &[100., 200.], line))),
@@ -442,4 +442,22 @@ fn a_segment_touches_a_point_on_it_only() {
     assert!(touches(q(0., 0.), q(0., 10.), q(0.3, 5.)));
     assert!(!touches(q(0., 0.), q(0., 10.), q(2., 5.)));
     assert!(!touches(q(0., 0.), q(0., 10.), q(0., 11.)));
+}
+
+/// A function names its complete structure and a page its own: pages with the same number and devices with the same
+/// designation under different structures keep both, however the identifiers of the pages look.
+#[test]
+fn pages_and_devices_have_the_structure_the_file_names() {
+    let lamp = |n: u32, structure: &str| format!("  <O17 A1=\"17/{n}\" A1261=\"1\" A1262=\"20\" A1263=\"0\" A185=\"1;2\"><P150 {structure} P20013=\"H\" P20014=\"1\"/><S40x1201 A762=\"100/200\"/></O17>\n");
+    let page = |n: u32, own: &str, structure: &str| cable_page(n, &format!("{n} {n}:1"), &format!("<P150 {own}/>{}", lamp(n, structure)));
+    let pages = format!(
+        "{}{}",
+        page(1, r#"P1100="A1" P1200="CAB1" P1500="EFS""#, r#"P1100="A1" P1200="CAB1" P1201="X1""#),
+        page(2, r#"P1100="B2" P1300="PLANT""#, r#"P1100="B2""#));
+    let imported = import(cable_export(&pages).as_bytes()).unwrap();
+    let project = &imported.project;
+    assert_eq!(project.pages.iter().map(|p| (p.name.clone(), crate::structure::page_designation(p))).collect::<Vec<_>>(), [("1".into(), "=A1+CAB1&EFS".to_string()), ("1".into(), "==PLANT=B2".to_string())]);
+    let tags: Vec<&str> = project.pages.iter().flat_map(|p| &p.symbols).map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
+    assert_eq!(tags, ["=A1+CAB1.X1-H1", "=B2-H1"]);
+    assert!(!imported.left_out.iter().any(|s| s.contains("structure numbers") || s.contains("number of another page")), "{:?}", imported.left_out);
 }

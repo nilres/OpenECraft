@@ -4,9 +4,9 @@ use crate::schema::{DIRECTORY, FIRST_FIELD};
 use crate::Files;
 
 /// The fields a test database knows: number behind [`FIRST_FIELD`] and type.
-pub const FIELDS: [(u16, u8); 51] = [(1, 14), (2, 15), (3, 1), (4, 2), (5, 3), (6, 4), (7, 6), (8, 7), (9, 19), (10, 9), (11, 12), (12, 18), (13, 24), (14, 20), (15, 10), (16, 8), (17, 13), (18, 25), (19, 5),
+pub const FIELDS: [(u16, u8); 54] = [(1, 14), (2, 15), (3, 1), (4, 2), (5, 3), (6, 4), (7, 6), (8, 7), (9, 19), (10, 9), (11, 12), (12, 18), (13, 24), (14, 20), (15, 10), (16, 8), (17, 13), (18, 25), (19, 5),
     // Those of a project, with their numbers and types there.
-    (47, 2), (83, 6), (133, 9), (150, 12), (185, 9), (241, 9), (242, 3), (401, 15), (531, 7), (532, 7), (761, 13), (762, 7), (821, 15), (822, 2), (823, 13), (861, 3), (862, 7),
+    (47, 2), (81, 3), (82, 9), (83, 6), (84, 15), (133, 9), (150, 12), (185, 9), (241, 9), (242, 3), (401, 15), (531, 7), (532, 7), (761, 13), (762, 7), (821, 15), (822, 2), (823, 13), (861, 3), (862, 7),
     (863, 2), (902, 9), (982, 15), (984, 15), (986, 15), (1101, 10), (1102, 10), (1201, 13), (1261, 3), (1262, 3), (1263, 2), (1381, 3), (1671, 9), (5503, 9), (5522, 9)];
 /// The number of fields the directory describes.
 const DESCRIBED: u16 = 5600;
@@ -178,7 +178,7 @@ pub fn project() -> Vec<(String, Vec<u8>)> {
         "",
         900,
         &[
-            ("Location", vec![Row::new(6, 1, field(83, &1f64.to_le_bytes()))]),
+            ("Location", vec![Row::new(6, 1, [number(81, 1101), named(82, "F1"), field(83, &1f64.to_le_bytes()), field(84, &object(6, 2))].concat()), Row::new(6, 2, [number(81, 1100), named(82, "A")].concat())]),
             ("Function", vec![placed(1, 20, "P", 100.0, 200.0, two()), placed(2, 20, "Q", 100.0, 150.0, two()), placed(3, 20, "X", 200.0, 100.0, terminal), placed(4, 21, "R", 300.0, 100.0, two())]),
             ("Page", vec![page(8, "2", "Second"), page(9, "1", "First & <last>")]),
             ("Instance", vec![Row::new(31, 1, [field(401, &object(4, 9)), point(531, 10.0, 20.0), point(532, 30.0, 20.0)].concat())]),

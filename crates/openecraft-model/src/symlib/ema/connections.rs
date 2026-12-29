@@ -8,7 +8,7 @@
 //! first and the second target.
 use super::{xy, Frame, Variant};
 use crate::geom::{p, P};
-use crate::model::structure::{Dt, StructureBox};
+use crate::model::structure::StructureBox;
 use crate::model::{ConnDef, Junction, JunctionKind, SymbolInst, TeeDir};
 use crate::symlib::UserSymbol;
 use openecraft_parts::xml::Element;
@@ -169,31 +169,10 @@ pub fn junction(def: &UserSymbol, f: Frame) -> Option<Junction> {
 /// An interruption point at the origin of `f`, named by its identifier and counter;
 /// [`orient`] turns it.
 pub(super) fn interruption(el: &Element, f: Frame) -> SymbolInst {
-    let props = el.child("P144").or_else(|| el.child("P150"));
-    let label: String = ["P20013", "P20014"].into_iter().filter_map(|k| props.and_then(|p| p.attribute(k))).collect();
-    SymbolInst { sym: "intr".into(), pos: f.origin, label, pins: vec![String::new()], ..Default::default() }
-}
-
-/// A connection definition point without graphic: its place; the connection properties
-/// it carries are not read.
-pub(super) fn conn_def(f: Frame) -> ConnDef {
-    ConnDef { pos: f.origin, ..Default::default() }
-}
-
-/// A structure box: its rectangle (`A1631`, `A1632`) and the aspects it sets (functional
-/// assignment, higher-level function, installation site and mounting location).
-pub(super) fn structure_box(el: &Element, f: Frame) -> Option<StructureBox> {
-    let corner = |key| match el.attribute(key) {
-        Some(s) => xy(s).map(|q| f.at(q)),
-        None => Some(f.origin),
-    };
-    let (a, b) = (corner("A1631")?, corner("A1632")?);
-    let props = el.child("P144").or_else(|| el.child("P150"));
-    let aspect = |key| props.and_then(|p| p.attribute(key)).unwrap_or_default().to_string();
     Some(StructureBox {
         a: p(a.x.min(b.x), a.y.min(b.y)),
         b: p(a.x.max(b.x), a.y.max(b.y)),
-        structure: Dt { assignment: aspect("P1100"), function: aspect("P1200"), installation: aspect("P1300"), location: aspect("P1400"), ..Default::default() },
+        structure: el.child("P144").or_else(|| el.child("P150")).map(super::structure_in).unwrap_or_default(),
         ..Default::default()
     })
 }

@@ -348,11 +348,10 @@ ne lit pas (par son numéro, avec sa fréquence et sa première valeur, si bien 
 perdu se remarque) et les enregistrements hors des pages par leur nom. Une ligne mène à son objet ou à
 sa page. Les attributs des enregistrements eux-mêmes ne sont pas listés.
 
-Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne sont pas des textes de
-structure, et l'export ne les relie pas aux textes ; la structure des pages n'est donc pas
-importée : les pages gardent leurs numéros et les appareils leurs repères simples. Seul un appareil
-ou un câble dans un cadre de structure de la page prend les textes `=` et `+` du cadre. Un repère sous deux
-numéros de structure différents ne peut pas être distingué : le premier le garde, les suivants
+Un appareil ou un câble a la structure que sa fonction nomme (`=A1+CAB1.X1-K1`), sinon les textes `=` et `+` du cadre de
+structure de la page où se trouve son emplacement. Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne
+sont pas des textes de structure, et l'export ne les relie pas aux textes ; ses pages gardent donc seulement leurs numéros. Un
+repère sans structure sous deux numéros de structure différents ne peut pas être distingué : le premier le garde, les suivants
 restent sans repère, et l'import les compte. Un câble parmi eux n'est pas importé du tout. Aucun fil n'est tracé à travers un point
 d'interruption de connexion automatique de l'export.
 
@@ -363,6 +362,8 @@ d'un autre programme…*, ou `import_project --path plant.zw1` en ligne de comma
 qu'elle contient et en fait un projet à part comme à la section ci-dessus, avec le même tableau et le même rapport
 *Rapport d'importation*. Le projet EPLAN est seulement lu, jamais modifié. Par rapport à un export s'ajoutent :
 
+- **La structure des pages :** fonction, emplacement et type de document (`=A1+CAB1&EFS`). Les numéros de page comptent dans
+  celle-ci ; deux pages 1 sous des structures différentes gardent donc toutes deux leur numéro.
 - **Les symboles.** Les appareils sont dessinés avec les bibliothèques de symboles enregistrées dans le projet, même là où un
   export a été enregistré sans ses données de base. Seuls les symboles utilisés par ses pages sont repris ; ils restent dans
   le projet ouvert.

@@ -120,6 +120,7 @@ pub fn export(files: &Files) -> Result<String, String> {
     for page in pages {
         let page = with_sheet(page, settings.sheet.as_deref());
         element(&mut out, "O4", &page.fields, &mut |out| {
+            designation(out, &tree, &page);
             for (path, data) in pictures(&tree, page.id, files) {
                 let _ = write!(out, "<ExternalFile Path=\"{}\" Coding=\"Hex\">", escaped(path));
                 data.iter().for_each(|b| {
@@ -155,6 +156,31 @@ fn place(tree: &Tree, page: &Record) -> (Vec<Sorted>, i64, String) {
     let digits = number.find(|c: char| !c.is_ascii_digit()).unwrap_or(number.len());
     let behind = format!("{}.{}", &number[digits..], text(&page.fields, 1102).unwrap_or_default());
     ([982, 984, 986].map(order).to_vec(), number[..digits].parse().unwrap_or(i64::MAX), behind)
+}
+
+/// Writes the function, location … and document type of a page as the export writes them of a function (`P150`); of a page
+/// it has only numbers. The fields name records of type 6: their level (1100 the function, 1101 the level below it), their
+/// text and the one above them.
+fn designation(out: &mut String, tree: &Tree, page: &Record) {
+    let mut texts: BTreeMap<i64, &str> = BTreeMap::new();
+    for number in 982..=988 {
+        let mut next = reference(&page.fields, number);
+        // Ten levels at most.
+        for _ in 0..10 {
+            let Some(name) = next.and_then(|id| tree.records.get(&id)) else { break };
+            if let (Some(level), Some(t)) = (whole_number(&name.fields, 81), text(&name.fields, 82)) {
+                texts.entry(level).or_insert(t);
+            }
+            next = reference(&name.fields, 84);
+        }
+    }
+    if !texts.is_empty() {
+        out.push_str("<P150");
+        for (level, t) in texts {
+            let _ = write!(out, " P{level}=\"{}\"", escaped(t));
+        }
+        out.push_str("/>");
+    }
 }
 
 /// A real number to sort by.

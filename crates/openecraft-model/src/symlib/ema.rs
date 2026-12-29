@@ -79,6 +79,9 @@ pub struct CableLine {
     pub a: P,
     pub b: P,
     pub cable: String,
+    /// The structure of the cable ([`structure_of`]), as a text such as `=A1+CAB1`.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub structure: String,
     /// The parts the cable names ([`part_refs`]).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub parts: Vec<PartRef>,
@@ -126,6 +129,9 @@ pub struct Device {
     /// The object ID of the function, for a page of a project export.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub object: String,
+    /// The structure of the device ([`structure_of`]) on a page of a project, as a text such as `=A1+CAB1`.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub structure: String,
     /// The parts the device's functions name ([`part_refs`]), each part once.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub parts: Vec<PartRef>,
@@ -177,6 +183,26 @@ pub fn designation_of(el: &Element) -> String {
         }
     }
     String::new()
+}
+
+/// The structure texts of a set of properties (`P150` the complete ones, `P144` those entered): 1100 the function,
+/// 1200 the location, 1300 the functional assignment, 1400 the installation site, 1600 the user-defined identifier;
+/// 1101 to 1109 and so on hold the levels below them.
+pub fn structure_in(props: &Element) -> crate::structure::Dt {
+    let of = |first: u32| {
+        let levels: Vec<String> = (first..first + 10)
+            .filter_map(|n| props.attribute(&format!("P{n}")))
+            .map(crate::structure::clean_aspect)
+            .filter(|t| !t.is_empty())
+            .collect();
+        levels.join(".")
+    };
+    crate::structure::Dt { function: of(1100), location: of(1200), assignment: of(1300), installation: of(1400), other: of(1600), ..Default::default() }
+}
+
+/// The complete structure of an object of a project page, from its `P150`.
+pub fn structure_of(el: &Element) -> crate::structure::Dt {
+    el.child("P150").map(structure_in).unwrap_or_default()
 }
 
 /// A function of the terminal category (`A1381` 100) is a terminal: its designation on
@@ -521,7 +547,7 @@ impl Reader<'_> {
             return;
         }
         let cross_section = el.child("P11").and_then(|p| p.attribute("P20043")).unwrap_or("").trim().to_string();
-        self.result.cable_lines.push(CableLine { object: el.attribute("A1").unwrap_or("").into(), a, b, cable: designation_of(el), parts: part_refs(el), cross_section });
+        self.result.cable_lines.push(CableLine { object: el.attribute("A1").unwrap_or("").into(), a, b, cable: designation_of(el), structure: structure_of(el).structure(), parts: part_refs(el), cross_section });
     }
 
     fn marker(&mut self, el: &Element, f: Frame, kind: &str) {
@@ -671,7 +697,8 @@ impl Reader<'_> {
                             ..Default::default()
                         };
                         let object = if self.per_function { el.attribute("A1").unwrap_or_default().to_string() } else { String::new() };
-                        Device { tag, position: frame.local(el).unwrap_or(frame).origin, symbol, object, parts: Vec::new() }
+                        let structure = if self.per_function { structure_of(el).structure() } else { String::new() };
+                        Device { tag, position: frame.local(el).unwrap_or(frame).origin, symbol, object, structure, parts: Vec::new() }
                     }
                 };
                 for part in part_refs(el) {
