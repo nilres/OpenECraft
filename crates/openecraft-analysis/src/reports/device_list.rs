@@ -139,7 +139,9 @@ fn changed(last: &Kept, prj: &Project, idx: &Index, rest: &Arc<Project>) -> Opti
 
 /// The page without what is drawn on it.
 fn without_content(page: &Page) -> Page {
-    Page { symbols: Vec::new(), wires: Vec::new(), texts: Vec::new(), ..page.clone() }
+    let mut p = page.clone();
+    (p.symbols, p.wires, p.texts) = (Vec::new(), Vec::new(), Vec::new());
+    p
 }
 
 /// Adds the keys whose values differ between `a` and `b`, both in the order of their keys.
