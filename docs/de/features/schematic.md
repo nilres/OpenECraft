@@ -330,8 +330,13 @@ Querverweis eines Unterbrechungspunkts weg. Befehle: `set_cross_references --fir
 
 *Hauptfunktionen verweisen auf ihre Geräte im Schaltschrankaufbau* ergänzt die Querverweise einer Hauptfunktion um
 Seite und Spalte des Geräts auf den Montageplan-Seiten; in einem neuen Projekt aus. Das Präfix für Seiten des
-Schaltschrankaufbaus (*Präfix nach der Art der Zielseite*) kennzeichnet diese Querverweise, etwa `%8.3`. Ein Klick führt
-zur Montageplan-Seite. Befehl: `set_cross_references --panel_layout true`.
+Schaltschrankaufbaus (*Präfix nach der Art der Zielseite*) kennzeichnet diese Querverweise, etwa `%8.3`. Strg + Klick
+führt zur Montageplan-Seite. Befehl: `set_cross_references --panel_layout true`.
+
+*Der Schaltschrankaufbau verweist auf die Hauptfunktionen* ist die Gegenrichtung: Die Legende der Montageplan-Seiten
+führt jedes Gerät mit Kennzeichen auf, die ohne Nummer nach den nummerierten, jeweils mit Seite und Spalte seiner
+Hauptfunktionen. Die Spalten der Legende sind dann breiter, die Ansichten können also einen kleineren Maßstab bekommen.
+Befehl: `set_cross_references --panel_legend true`.
 
 *Manueller Querverweis* (`function.manual_cross_reference`) im Reiter *Eigenschaften* einer Funktion ist ein Text aus
 einer oder mehreren Zeilen vor den automatischen Querverweisen, etwa die Stelle in einem Dokument außerhalb des

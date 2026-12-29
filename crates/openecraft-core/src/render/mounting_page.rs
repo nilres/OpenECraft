@@ -3,6 +3,44 @@
 //! that the page editor finds the item under the pointer (roadmap 4.8).
 
 use super::*;
+use crate::references::Reference;
+
+/// Width of a column of the legend, without and with cross references, and the height of a row, mm.
+const COLUMN: f32 = 32.0;
+const REFERENCE_COLUMN: f32 = 56.0;
+const ROW: f32 = 3.4;
+/// Text height of the legend, and the least one of its cross references.
+const LEGEND_SIZE: f32 = 2.2;
+const REFERENCE_MIN: f32 = 1.4;
+
+/// A row of the legend: what it says and the tags of its devices, where it names their cross references.
+struct LegendRow {
+    text: String,
+    tags: Vec<String>,
+}
+
+/// The rows of the numbered tags; where the page names cross references (roadmap F07.5) with the tags of their devices,
+/// and the devices without a number after them.
+fn legend(prj: &Project, e: &Enclosure, faces: &[Face], numbers: &BTreeMap<u64, TagNumber>, list: Vec<(usize, String)>, tags: &PageTags) -> Vec<LegendRow> {
+    let mut rows: Vec<LegendRow> = list.into_iter().map(|(n, text)| LegendRow { text: format!("{n}  {text}"), tags: Vec::new() }).collect();
+    if !prj.xref.panel_mains {
+        return rows;
+    }
+    for it in faces.iter().flat_map(|f| tagged_devices(e, *f)) {
+        let text = match numbers.get(&it.id) {
+            Some(n) => format!("{}  {}", n.number, tags.label(prj, e, it).lines().collect::<Vec<_>>().join(" ")),
+            None => tags.text(prj, e, it),
+        };
+        let row = rows.iter().position(|r| r.text == text).unwrap_or_else(|| {
+            rows.push(LegendRow { text, tags: Vec::new() });
+            rows.len() - 1
+        });
+        if !rows[row].tags.contains(&it.tag) {
+            rows[row].tags.push(it.tag.clone());
+        }
+    }
+    rows
+}
 
 /// How a mounting layout page is laid out.
 struct Sheet<'a> {
@@ -18,10 +56,11 @@ struct Sheet<'a> {
     numbers: BTreeMap<u64, TagNumber>,
     /// The labelling scheme of the page.
     scheme: Option<label_schemes::SchemeLabels<'a>>,
-    /// Numbers and tags.
-    legend: Vec<(usize, String)>,
+    legend: Vec<LegendRow>,
     legend_rows: usize,
     columns: usize,
+    /// Width of a column of the legend.
+    column: f32,
     /// The right end of the views on the page; the legend stands beyond it.
     views_x1: f32,
     /// Top left corner of the first face on the page.
@@ -57,24 +96,27 @@ fn lay_out<'a>(prj: &'a Project, e: &Enclosure, only: Option<Face>, labels: &str
     let total_h = sizes.iter().map(|s| s.1).fold(0.0, f32::max);
     // The tags that do not fit their devices are numbered and listed in a legend at the
     // right; the legend takes room from the views, which can make more tags too wide.
+    // Its width does not depend on the cross references, which need the device index.
+    let column = if prj.xref.panel_mains { REFERENCE_COLUMN } else { COLUMN };
     // At most 8 columns, and the views keep 50 mm.
-    let legend_rows = (((y1 - y0 - 8.0) / TAG_LEGEND_ROW) as usize).max(1);
-    let most_columns = (((x1 - x0 - 50.0) / TAG_LEGEND_COLUMN).max(0.0) as usize).min(8);
+    let legend_rows = (((y1 - y0 - 8.0) / ROW) as usize).max(1);
+    let most_columns = (((x1 - x0 - 50.0) / column).max(0.0) as usize).min(8);
     let mut columns = 0;
     let (n, numbers, legend) = loop {
-        let width = (x1 - x0) - columns as f32 * TAG_LEGEND_COLUMN;
+        let width = (x1 - x0) - columns as f32 * column;
         let n = drawing_scale((total_w, total_h), (width, y1 - y0));
-        let (numbers, legend) = numbered_tags(prj, e, &faces, 1.0 / n, &tags);
+        let (numbers, list) = numbered_tags(prj, e, &faces, 1.0 / n, &tags);
+        let legend = legend(prj, e, &faces, &numbers, list, &tags);
         let needed = legend.len().div_ceil(legend_rows).min(most_columns);
         if needed <= columns {
             break (n, numbers, legend);
         }
         columns = needed;
     };
-    let views_x1 = x1 - columns as f32 * TAG_LEGEND_COLUMN;
+    let views_x1 = x1 - columns as f32 * column;
     let k = 1.0 / n;
     let origin = p(x0 + ((views_x1 - x0) - total_w * k) / 2.0, y0 + ((y1 - y0) - total_h * k) / 2.0);
-    Sheet { faces, window, sizes, gap, n, numbers, scheme, legend, legend_rows, columns, views_x1, origin }
+    Sheet { faces, window, sizes, gap, n, numbers, scheme, legend, legend_rows, columns, column, views_x1, origin }
 }
 
 impl Sheet<'_> {
@@ -87,6 +129,45 @@ impl Sheet<'_> {
             x += (size.0 + self.gap) * k;
             (*f, o, *size)
         })
+    }
+
+    /// The rows of the legend there is room for, each with its place; `top`: the upper edge of the drawing area.
+    fn legend_places(&self, top: f32) -> impl Iterator<Item = (P, &LegendRow)> {
+        self.legend.iter().take(self.legend_rows * self.columns).enumerate().map(move |(i, r)| {
+            let (col, row) = (i / self.legend_rows, i % self.legend_rows);
+            (p(self.views_x1 + 4.0 + col as f32 * self.column, top + 2.0 + (row as f32 + 1.0) * ROW), r)
+        })
+    }
+
+    fn draw_legend(&self, d: &mut dyn Draw, top: f32) {
+        if self.legend.is_empty() || self.columns == 0 {
+            return;
+        }
+        let at = p(self.views_x1 + 4.0, top);
+        d.text(at, tr("Tag"), 2.5, Anchor::Left, VAnchor::Middle, Ink::Text);
+        d.line(at + p(0.0, 2.0), at + p(self.column - 4.0, 2.0), 0.15, Ink::Frame, false);
+        for (c, r) in self.legend_places(top) {
+            d.text(c, &r.text, LEGEND_SIZE, Anchor::Left, VAnchor::Middle, Ink::Text);
+        }
+    }
+
+    /// The cross references of the legend with their places and text heights: behind the text of their row, smaller where
+    /// they would not fit the column.
+    fn references(&self, prj: &Project, idx: &Index, page_i: usize, top: f32) -> Vec<(P, f32, Reference)> {
+        let mut out = Vec::new();
+        for (c, r) in self.legend_places(top) {
+            let refs: Vec<Reference> = r.tags.iter().flat_map(|t| crate::references::of_mounted(prj, idx, page_i, t)).collect();
+            let from = text_width(&r.text, LEGEND_SIZE) + 2.0;
+            let wide: f32 = refs.iter().map(|r| text_width(&r.text, LEGEND_SIZE) + 1.5).sum();
+            let size = (LEGEND_SIZE * (self.column - 2.5 - from) / wide.max(0.1)).clamp(REFERENCE_MIN, LEGEND_SIZE);
+            let mut x = c.x + from;
+            for r in refs {
+                let next = x + text_width(&r.text, size) + 1.5;
+                out.push((p(x, c.y), size, r));
+                x = next;
+            }
+        }
+        out
     }
 }
 
@@ -140,16 +221,39 @@ fn device_places(prj: &Project) -> std::collections::HashMap<String, Vec<crate::
     let mut out: std::collections::HashMap<String, Vec<crate::index::Loc>> = Default::default();
     for page in 0..prj.pages.len() {
         let Some((ei, views)) = views(prj, page) else { continue };
-        for it in prj.layout.enclosures[ei].items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()) {
-            let r = it.rect();
-            let Some(v) = views.iter().find(|v| v.face == it.face) else { continue };
-            let pos = v.at((r.min + r.max) * 0.5);
-            if v.area.contains(pos) {
-                out.entry(it.tag.clone()).or_default().push(crate::index::Loc { page, sym_id: it.id, pos });
-            }
+        for (it, pos) in devices_shown(&prj.layout.enclosures[ei], &views) {
+            out.entry(it.tag.clone()).or_default().push(crate::index::Loc { page, sym_id: it.id, pos });
         }
     }
     out
+}
+
+/// The devices with a tag whose middle a page shows, and where.
+fn devices_shown<'a>(e: &'a Enclosure, views: &'a [FaceView]) -> impl Iterator<Item = (&'a PanelItem, P)> {
+    e.items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()).filter_map(|it| {
+        let r = it.rect();
+        let v = views.iter().find(|v| v.face == it.face)?;
+        let pos = v.at((r.min + r.max) * 0.5);
+        v.area.contains(pos).then_some((it, pos))
+    })
+}
+
+/// The devices a mounting layout page shows with their cross references to the main functions; nothing where the project
+/// does not want them ([`crate::model::CrossRefs::panel_mains`]).
+pub fn references(prj: &Project, idx: &Index, page_i: usize) -> Vec<(u64, String, Vec<Reference>)> {
+    let Some((ei, views)) = views(prj, page_i).filter(|_| prj.xref.panel_mains) else { return Vec::new() };
+    let whole = devices_shown(&prj.layout.enclosures[ei], &views).filter(|(it, _)| it.terminal.is_empty());
+    whole.map(|(it, _)| (it.id, it.tag.clone(), crate::references::of_mounted(prj, idx, page_i, &it.tag))).collect()
+}
+
+/// The cross references in the legend of a mounting layout page: where each is drawn, the page and the function it leads to.
+pub fn reference_targets(prj: &Project, idx: &Index, page_i: usize) -> Vec<(R, usize, u64)> {
+    let page = &prj.pages[page_i];
+    let PageKind::Mounting(id) = page.kind else { return Vec::new() };
+    let Some(e) = prj.layout.enclosures.iter().find(|e| e.id == id).filter(|_| prj.xref.panel_mains) else { return Vec::new() };
+    let frame = crate::frame::of_page(prj, page_i);
+    let refs = lay_out(prj, e, page.mounting_face, &page.label_scheme, &frame).references(prj, idx, page_i, drawing_area(&frame).min.y);
+    refs.into_iter().filter_map(|(q, size, r)| Some((R { min: q - p(0.0, size * 0.7), max: q + p(text_width(&r.text, size), size * 0.7) }, r.page?, r.sym_id))).collect()
 }
 
 /// Lets the cross references of main functions find these places.
@@ -157,20 +261,26 @@ pub fn install() {
     crate::references::set_panel_places(device_places);
 }
 
-pub(super) fn draw(d: &mut dyn Draw, prj: &Project, id: u64, only: Option<Face>, labels: &str, frame: &crate::frame::PlotFrame) {
+pub(super) fn draw(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize, id: u64, frame: &crate::frame::PlotFrame) {
     let Some(e) = prj.layout.enclosures.iter().find(|e| e.id == id) else {
         let msg = tr("Enclosure not found - choose another one in the page properties");
         d.text(frame.area().min + p(15.0, 25.0), msg, 4.0, Anchor::Left, VAnchor::Middle, Ink::Error);
         return;
     };
     let P { x: x0, y: y0 } = drawing_area(frame).min;
-    let s = lay_out(prj, e, only, labels, frame);
+    let page = &prj.pages[page_i];
+    let s = lay_out(prj, e, page.mounting_face, &page.label_scheme, frame);
     let (n, window, origin) = (s.n, s.window, s.origin);
     let k = 1.0 / n;
     let (w, h) = window.map_or((e.width * k, e.height * k), |r| (r.width() * k, r.height() * k));
     let tags = PageTags { scheme: s.scheme.as_ref(), ..PageTags::page(Some(&s.numbers)) };
-    if !s.legend.is_empty() && s.columns > 0 {
-        draw_tag_legend(d, &s.legend, p(s.views_x1 + 4.0, y0), s.legend_rows, s.columns);
+    s.draw_legend(d, y0);
+    for (q, size, r) in s.references(prj, idx, page_i, y0) {
+        d.text(q, &r.text, size, Anchor::Left, VAnchor::Middle, Ink::CrossRef);
+        if let Some(to) = r.page {
+            d.link_symbol(r.sym_id);
+            link_text(d, q, &r.text, size, Anchor::Left, to);
+        }
     }
     for (f, o, (fw, _)) in s.places() {
         if s.faces.len() > 1 || window.is_some() {

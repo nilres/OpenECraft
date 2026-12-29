@@ -294,8 +294,13 @@ function and the cross reference of an interruption point. Commands:
 
 *Main functions refer to their devices in the panel layout* adds the page and column of the device on the mounting
 layout pages to the cross references of a main function; off in a new project. The prefix for pages of the panel layout
-(*Prefix by the kind of the target page*) marks these references, for example `%8.3`. A click leads to the mounting
-layout page. Command: `set_cross_references --panel_layout true`.
+(*Prefix by the kind of the target page*) marks these references, for example `%8.3`. Ctrl + click leads to the
+mounting layout page. Command: `set_cross_references --panel_layout true`.
+
+*The panel layout refers to the main functions* is the other direction: the legend of the mounting layout pages lists
+every device with a tag, those without a number after the numbered ones, each with page and column of its main
+functions. The columns of the legend are wider then, so the views can get a smaller scale. Command:
+`set_cross_references --panel_legend true`.
 
 *Manual cross reference* (`function.manual_cross_reference`) in the *Properties* tab of a function is a text of one or
 several lines written before the automatic cross references, for example the place in a document outside the project.

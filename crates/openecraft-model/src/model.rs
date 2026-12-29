@@ -3379,6 +3379,9 @@ pub struct CrossRefs {
     /// Main functions refer to the places of their device on the mounting layout pages (roadmap F07.5).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub panel_places: bool,
+    /// The mounting layout pages list their devices with the places of the main functions (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub panel_mains: bool,
     /// Further settings of how a reference is written (roadmap F07.4).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub format: ReferenceFormat,
@@ -3403,6 +3406,7 @@ impl Default for CrossRefs {
             first_only: false,
             unreferred: Vec::new(),
             panel_places: false,
+            panel_mains: false,
             format: ReferenceFormat::default(),
         }
     }

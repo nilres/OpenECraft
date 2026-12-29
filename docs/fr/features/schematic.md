@@ -333,7 +333,12 @@ Commandes : `set_cross_references --first_only`, `set_properties`.
 *Les fonctions principales renvoient à leurs appareils dans l'implantation d'armoire* ajoute aux renvois d'une fonction
 principale la page et la colonne de l'appareil sur les pages d'implantation ; désactivé dans un nouveau projet. Le
 préfixe des pages d'implantation d'armoire (*Préfixe selon le type de la page cible*) marque ces renvois, par exemple
-`%8.3`. Un clic mène à la page d'implantation. Commande : `set_cross_references --panel_layout true`.
+`%8.3`. Ctrl + clic mène à la page d'implantation. Commande : `set_cross_references --panel_layout true`.
+
+*L'implantation d'armoire renvoie aux fonctions principales* est le sens inverse : la légende des pages d'implantation
+liste chaque appareil repéré, ceux sans numéro après les numérotés, avec la page et la colonne de ses fonctions
+principales. Les colonnes de la légende sont alors plus larges et les vues peuvent prendre une échelle plus petite.
+Commande : `set_cross_references --panel_legend true`.
 
 *Renvoi manuel* (`function.manual_cross_reference`) dans l'onglet *Propriétés* d'une fonction est un texte d'une ou de
 plusieurs lignes écrit avant les renvois automatiques, par exemple l'endroit dans un document hors du projet. Il

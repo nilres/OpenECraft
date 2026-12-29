@@ -225,7 +225,7 @@ fn draw_page_texts(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
             }
             None => draw_missing_report(d, kind, &frame, an.behind && an.reports().iter().any(|r| r.name == kind.as_str())),
         },
-        PageKind::Mounting(id) => mounting_page::draw(d, prj, id, page.mounting_face, &page.label_scheme, &frame),
+        PageKind::Mounting(id) => mounting_page::draw(d, prj, idx, page_i, id, &frame),
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
         PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
@@ -3100,9 +3100,6 @@ pub fn draw_enclosure(
 
 /// The smallest height of the tag of a device on a mounting page, mm on paper.
 const PAGE_TAG_MIN: f32 = 2.0;
-/// Width of a column of the legend of numbered tags and the height of a row, mm.
-const TAG_LEGEND_COLUMN: f32 = 32.0;
-const TAG_LEGEND_ROW: f32 = 3.4;
 
 /// How the tags of the devices are printed in a layout view. The editor prints them in
 /// full and as large as the device allows; a mounting page leaves out the location of
@@ -3196,6 +3193,11 @@ fn reading_order(mut items: Vec<&PanelItem>) -> Vec<&PanelItem> {
         .collect()
 }
 
+/// The devices of a face that have a tag, in reading order; not those on a strip without a place of their own.
+fn tagged_devices(e: &Enclosure, face: Face) -> Vec<&PanelItem> {
+    reading_order(e.items.iter().filter(|i| i.face == face && i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).collect())
+}
+
 /// Whether a tag of height `size` fits the width of its device.
 fn tag_fits(it: &PanelItem, text: &str, size: f32, k: f32) -> bool {
     label_schemes::widest(text, size) + size * 0.4 <= it.w * k
@@ -3214,8 +3216,7 @@ fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32, tags: &Pa
     let given = panel::legend::given(e);
     let (mut numbers, mut list) = (BTreeMap::new(), Vec::<(usize, String)>::new());
     for face in faces {
-        let items: Vec<&PanelItem> = e.items.iter().filter(|i| i.face == *face && i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).collect();
-        for it in reading_order(items) {
+        for it in tagged_devices(e, *face) {
             let text = tags.label(prj, e, it);
             if text.is_empty() || label_schemes::on_device(it, &text, rule, tag_size(it, k, tag_labelled(prj, it)), k).2 {
                 continue;
@@ -3251,18 +3252,6 @@ fn number_lift(it: &PanelItem, rank: usize, text: &str, size: f32, k: f32) -> f3
         0.0
     } else {
         lift
-    }
-}
-
-/// The legend of the numbered tags from `at`, `rows` rows to a column in at most
-/// `columns` columns; the tags beyond them are left out.
-fn draw_tag_legend(d: &mut dyn Draw, list: &[(usize, String)], at: P, rows: usize, columns: usize) {
-    d.text(at, tr("Tag"), 2.5, Anchor::Left, VAnchor::Middle, Ink::Text);
-    d.line(at + p(0.0, 2.0), at + p(TAG_LEGEND_COLUMN - 4.0, 2.0), 0.15, Ink::Frame, false);
-    for (i, (n, text)) in list.iter().enumerate().take(rows * columns) {
-        let (col, row) = (i / rows, i % rows);
-        let c = at + p(col as f32 * TAG_LEGEND_COLUMN, 2.0 + (row as f32 + 1.0) * TAG_LEGEND_ROW);
-        d.text(c, &format!("{n}  {text}"), 2.2, Anchor::Left, VAnchor::Middle, Ink::Text);
     }
 }
 

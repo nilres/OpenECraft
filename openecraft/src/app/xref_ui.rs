@@ -36,6 +36,8 @@ impl App {
                     .on_hover_text(tr("The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed"));
                 ui.checkbox(&mut x.panel_places, tr("Main functions refer to their devices in the panel layout"))
                     .on_hover_text(tr("Page and column of the device on the mounting layout pages; the prefix for pages of the panel layout marks these references"));
+                ui.checkbox(&mut x.panel_mains, tr("The panel layout refers to the main functions"))
+                    .on_hover_text(tr("The legend of the mounting layout pages lists every device with page and column of its main functions"));
             });
             openecraft_ui::ui_kit::card(ui, |ui| {
                 openecraft_ui::ui_kit::card_header(ui, tr("Structure of the target page"));

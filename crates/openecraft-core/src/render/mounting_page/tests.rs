@@ -109,3 +109,111 @@ fn a_moved_device_is_referred_to_at_its_new_place() {
     prj.layout.enclosures[0].items[i].x += 10.0;
     assert!(place(&prj, &mut db).x > before.x);
 }
+
+/// What a page draws as text, the pages its links lead to.
+#[derive(Default)]
+struct Texts {
+    texts: Vec<(P, String, Ink)>,
+    links: Vec<(P, P, usize)>,
+}
+
+impl Draw for Texts {
+    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, pos: P, text: &str, _: f32, _: Anchor, _: VAnchor, ink: Ink) {
+        self.texts.push((pos, text.into(), ink));
+    }
+    fn link(&mut self, a: P, b: P, page: usize) {
+        self.links.push((a, b, page));
+    }
+}
+
+/// Roadmap F07.5, the other direction: the legend lists every device with the places of its main functions.
+#[test]
+fn the_legend_refers_to_the_main_functions() {
+    let mut prj = demo_project();
+    let pi = mounting(&prj);
+    let drawn = |prj: &Project| {
+        let an = Analysis::build(prj);
+        let mut d = Texts::default();
+        draw_page(&mut d, prj, &an.index, &an, pi, &Opts::default());
+        (d, an)
+    };
+    let (before, an) = drawn(&prj);
+    assert!(references(&prj, &an.index, pi).is_empty() && reference_targets(&prj, &an.index, pi).is_empty(), "off in a new project");
+    assert!(!before.texts.iter().any(|t| t.2 == Ink::CrossRef));
+    let scale = views(&prj, pi).unwrap().1[0].scale();
+
+    prj.xref.panel_mains = true;
+    let (after, an) = drawn(&prj);
+    let listed = references(&prj, &an.index, pi);
+    let devices = prj.layout.enclosures[0].items.iter().filter(|i| i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).count();
+    assert_eq!(listed.len(), devices);
+    // Every one with a main function names its page, in the legend and as a link.
+    let targets = reference_targets(&prj, &an.index, pi);
+    let mut found = 0;
+    for (_, tag, refs) in &listed {
+        let mains = an.index.devices.get(tag).map_or(&[][..], |d| &d.mains[..]);
+        assert_eq!(refs.is_empty(), mains.is_empty(), "{tag}");
+        for r in refs {
+            let main = mains.iter().find(|l| l.sym_id == r.sym_id).unwrap();
+            assert_eq!(r.page, Some(main.page));
+            let (area, ..) = targets.iter().find(|t| t.1 == main.page && t.2 == r.sym_id).unwrap();
+            assert!(after.texts.iter().any(|t| t.2 == Ink::CrossRef && t.1 == r.text && area.contains(t.0)), "{r:?}");
+            assert!(after.links.iter().any(|l| l.2 == main.page && area.expand(0.1).contains(l.0) && area.expand(0.1).contains(l.1)), "{r:?}");
+            found += 1;
+        }
+    }
+    assert!(found > 5, "{found}");
+    // The views the editor works with are those of the page drawn, with the wider legend.
+    assert!(views(&prj, pi).unwrap().1[0].scale() >= scale);
+}
+
+/// A device without a main function of its own is found at its device box.
+#[test]
+fn a_device_drawn_as_a_box_is_referred_to_at_its_box() {
+    let mut prj = demo_project();
+    let pi = mounting(&prj);
+    prj.xref.panel_mains = true;
+    let mut idx = crate::index::Index::build(&prj);
+    let all = references(&prj, &idx, pi);
+    let (_, tag, refs) = all.iter().find(|r| !r.2.is_empty()).unwrap();
+    let d = idx.devices.get_mut(tag).unwrap();
+    d.boxes = std::mem::take(&mut d.mains);
+    assert_eq!(&crate::references::of_mounted(&prj, &idx, pi, tag), refs);
+}
+
+/// A device whose tag fits it has no number: it stands in the legend by its tag, and the legend stays on the page.
+#[test]
+fn the_legend_with_references_lists_devices_without_a_number() {
+    let mut prj = demo_project();
+    let pi = mounting(&prj);
+    prj.xref.panel_mains = true;
+    let e = &mut prj.layout.enclosures[0];
+    let i = e.items.iter().position(|i| i.kind == ItemKind::Device && i.tag.ends_with("-K1")).unwrap();
+    e.items[i].w = 400.0;
+    let e = prj.layout.enclosures[0].clone();
+    let tag = &e.items[i].tag;
+    let frame = crate::frame::of_page(&prj, pi);
+    let s = lay_out(&prj, &e, None, "", &frame);
+    assert!(!s.numbers.contains_key(&e.items[i].id));
+    let row = s.legend.iter().find(|r| r.tags.iter().any(|t| t == tag)).unwrap();
+    assert!(row.text.ends_with("-K1") && !row.text.contains("  "), "{}", row.text);
+    let an = Analysis::build(&prj);
+    let right = drawing_area(&frame).max.x;
+    assert!(reference_targets(&prj, &an.index, pi).iter().all(|(r, ..)| r.max.x <= right));
+}
+
+/// Only as many rows of the legend are drawn as there are places for.
+#[test]
+fn the_legend_leaves_out_the_rows_without_a_place() {
+    let prj = demo_project();
+    let pi = mounting(&prj);
+    let mut s = lay_out(&prj, &prj.layout.enclosures[0], None, "", &crate::frame::of_page(&prj, pi));
+    s.legend = (1..=20).map(|i| LegendRow { text: format!("{i}  -K{i}"), tags: Vec::new() }).collect();
+    (s.legend_rows, s.columns) = (4, 2);
+    let mut d = Texts::default();
+    s.draw_legend(&mut d, 0.0);
+    assert_eq!(d.texts.len(), 1 + 8);
+}

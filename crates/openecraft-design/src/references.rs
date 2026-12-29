@@ -149,6 +149,27 @@ pub fn panel_places(prj: &Project, idx: &Index, tag: &str) -> Vec<Loc> {
     kept.entry(()).or_insert_with(|| find(prj)).get(tag).cloned().unwrap_or_default()
 }
 
+/// The places of the main functions of the device `tag`, which a mounting layout page (`page_i`) refers to; none while the
+/// project does not want them ([`crate::model::CrossRefs::panel_mains`]).
+pub fn of_mounted(prj: &Project, idx: &Index, page_i: usize, tag: &str) -> Vec<Reference> {
+    let Some(device) = idx.devices.get(tag).filter(|_| prj.xref.panel_mains && !tag.is_empty()) else { return Vec::new() };
+    // A device drawn as a box alone, such as a PLC card, is found at its box.
+    let places = if device.mains.is_empty() { &device.boxes } else { &device.mains };
+    once(prj, page_i, &per_type(prj, places.iter()))
+}
+
+/// The references to `places`; places beside each other read the same and are named once.
+fn once(prj: &Project, page_i: usize, places: &[&Loc]) -> Vec<Reference> {
+    let mut shown: Vec<Reference> = Vec::new();
+    for loc in places {
+        let text = loc.reference_from(prj, page_i);
+        if !shown.iter().any(|r| r.text == text) {
+            shown.push(Reference { text, page: Some(loc.page), sym_id: loc.sym_id });
+        }
+    }
+    shown
+}
+
 /// Whether a function shows its cross references: `Automatic`, `Never` or `Always`
 /// (see [`Display`]); a function without a value takes its device's
 /// ([`DEVICE_DISPLAY_PROPERTY`]).
@@ -529,15 +550,7 @@ fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
     }
     if matches!(symbol.func(def), Func::Main { .. }) && !symbol.is_placement() {
         let places = panel_places(prj, idx, &symbol.tag);
-        let mut shown: Vec<Reference> = Vec::new();
-        for loc in per_type(prj, places.iter()) {
-            let text = loc.reference_from(prj, page_i);
-            // Parts of a device beside each other read the same.
-            if !shown.iter().any(|r| r.text == text) {
-                shown.push(Reference { text, page: Some(loc.page), sym_id: loc.sym_id });
-            }
-        }
-        refs.extend(shown);
+        refs.extend(once(prj, page_i, &per_type(prj, places.iter())));
     }
     if let Some(device) = device.filter(|_| !symbol.is_placement()) {
         let placed = placed(prj, device, symbol.id);

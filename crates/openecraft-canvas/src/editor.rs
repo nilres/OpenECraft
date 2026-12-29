@@ -1943,6 +1943,9 @@ impl Editor {
             }).or_else(|| {
                 let links = page.cable_defs.iter().flat_map(|c| render::cable_reference_targets(prj, idx, page_i, c));
                 links.into_iter().find(|(r, ..)| r.expand(tol).contains(q)).map(|(_, to, id)| (to, id))
+            }).or_else(|| {
+                let links = render::mounting_page::reference_targets(prj, idx, page_i);
+                links.into_iter().find(|(r, ..)| r.expand(tol).contains(q)).map(|(_, to, id)| (to, id))
             })
         });
         Some(counterpart.unwrap_or((target, 0)))

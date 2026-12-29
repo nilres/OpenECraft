@@ -302,7 +302,7 @@ pub(super) fn frame(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, pag
 }
 
 /// A frame with the modifier keys `modifiers` held.
-fn frame_with(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, events: Vec<Event>, modifiers: Modifiers) -> CanvasOutput {
+pub(super) fn frame_with(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, events: Vec<Event>, modifiers: Modifiers) -> CanvasOutput {
     let idx = Index::build(prj);
     let an = Analysis::build(prj);
     let input = RawInput {
