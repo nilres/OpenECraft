@@ -1148,7 +1148,7 @@ fn an_edit_of_what_the_connections_do_not_read_computes_no_connections() {
     prj.strips.entry("-X1".into()).or_default();
     let mut q = NetQueries::default();
     assert_same(&prj, &mut q, "before");
-    let names = ["conn_project", "places", "assigned", "joints", "page_conns", "connections"];
+    let names = ["conn_project", "undrawn_project", "places", "assigned", "joints", "page_conns", "connections"];
     let ran = names.map(|n| q.recomputed(n));
     let edits: [Edit; 7] = [
         ("cable length", |p| p.cables[0].length += 5.0),
@@ -1170,7 +1170,7 @@ fn an_edit_of_what_the_connections_do_not_read_computes_no_connections() {
     let mut after = prj.clone();
     after.cables[0].cross_section = "50".into();
     becomes_same(&mut prj, after, &mut q, "cross section");
-    assert!(q.recomputed("page_conns") > ran[4], "cross section");
+    assert!(q.recomputed("page_conns") > ran[5], "cross section");
     let ran = q.recomputed("page_conns");
     let mut after = prj.clone();
     link_terminals(&mut after, "-X1");
@@ -1199,4 +1199,140 @@ fn a_device_placed_part_by_part_later_has_its_parts_read() {
     after.layout = whole;
     becomes_same(&mut prj, after, &mut q, "placed whole again");
     assert_eq!(q.entries(), fresh_entries(&prj));
+}
+
+/// `prj` with the symbol `si` of page `at` moved by `d`, the ends of the wires at it with it.
+fn moved_with_wires(prj: &Project, at: usize, si: usize, d: P) -> Project {
+    let mut after = prj.clone();
+    let sel = std::collections::BTreeSet::from([after.pages[at].symbols[si].id]);
+    let ends = openecraft_core::ops::attached_wire_ends(&after.symbol_table(), &after.pages[at], &sel);
+    openecraft_core::ops::translate(&mut after.pages[at], &sel, &ends, d);
+    after
+}
+
+/// A symbol moved with its wires joins what it joined before: nothing about the whole project runs again, and of the nets
+/// on its page only those with a wire that has a cable or values of its own are gone through again, not a potential
+/// over every page.
+#[test]
+fn a_symbol_moved_with_its_wires_computes_no_connections_of_other_pages() {
+    let prj = openecraft_core::sample::scale_project(30);
+    let mut held = NetQueries::default();
+    assert_same(&prj, &mut held, "before");
+    let before = legacy(&prj);
+    let entries = held.entries();
+    let whole = ["conn_project", "undrawn_project", "traced", "planned_points", "places", "joints", "scan_paths", "page_nets", "page_paths", "page_joints", "page_cables", "connections"];
+    let (mut moves, mut of_potentials) = (0, 0);
+    // The pages of the last copy of the demo.
+    let schematics: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].kind == PageKind::Schematic).collect();
+    for &at in schematics.iter().rev().take(3) {
+        let on_page = owners_where(&prj, |n| n.wires.iter().any(|w| w.0 == at) || n.pins.iter().any(|p| p.page == at));
+        let special: HashSet<u64> = prj.pages.iter().flat_map(|p| &p.wires).filter(|w| !w.cable.is_empty() || w.sets_values()).map(|w| w.id).collect();
+        let read = owners_where(&prj, |n| n.wires.iter().any(|w| w.0 == at) && n.wires.iter().any(|w| special.contains(&w.1)));
+        for si in 0..prj.pages[at].symbols.len() {
+            let after = moved_with_wires(&prj, at, si, if si % 2 == 0 { p(0.0, 2.0) } else { p(2.0, 0.0) });
+            // Moved onto another wire, or past another connection point of a net: other connections.
+            if after.pages[at].wires == prj.pages[at].wires || legacy(&after) != before {
+                continue;
+            }
+            let mut q = held.clone();
+            let ran = whole.map(|n| q.recomputed(n));
+            let owned = q.recomputed("page_conns");
+            assert_same(&after, &mut q, "moved");
+            assert_eq!(whole.map(|n| q.recomputed(n)), ran, "symbol {si} on page {at}: {whole:?}");
+            let again = q.recomputed("page_conns") - owned;
+            assert!(again <= read.len(), "symbol {si} on page {at}: {again} pages, wires with values are on {read:?}");
+            assert_eq!(q.entries(), entries, "symbol {si} on page {at}");
+            moves += 1;
+            let id = prj.pages[at].symbols[si].id;
+            let far = before.1.nets.iter().any(|n| !n.fluid && owner(n) != at && n.pins.iter().any(|p| prj.pages[p.page].symbols[p.sym].id == id));
+            of_potentials += usize::from(far && read.len() < on_page.len());
+        }
+    }
+    assert!(moves > 5 && of_potentials > 0, "{moves} moves, {of_potentials} of them on a net of another page");
+}
+
+/// Symbols moved with their wires at random, between edits of all that makes the connections read more of the drawing than
+/// the order of the connection points: the connections stay those of the whole build.
+#[test]
+fn random_moves_with_wires_give_what_the_legacy_build_gives() {
+    use openecraft_core::model::{ConnDef, Junction, NumberPer};
+    let samples = openecraft_core::sample::EXAMPLES.iter().take(3).map(|e| (e.build)());
+    for (n, mut prj) in [openecraft_core::sample::demo_project(), openecraft_core::sample::bench_project(8, 2)].into_iter().chain(samples).enumerate() {
+        let mut q = NetQueries::default();
+        assert_same(&prj, &mut q, "before");
+        let mut seed: u64 = 41 + n as u64;
+        let mut next = |n: usize| {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            (seed >> 33) as usize % n.max(1)
+        };
+        let wired: Vec<usize> = (0..prj.pages.len()).filter(|&i| !prj.pages[i].wires.is_empty() && !prj.pages[i].symbols.is_empty()).collect();
+        for step in 0..60 {
+            let pi = wired[next(wired.len())];
+            let mut after = prj.clone();
+            let id = after.new_id();
+            let wi = next(after.pages[pi].wires.len());
+            let kind = next(16);
+            match kind {
+                0 => after.pages[pi].wires[wi].color = ["BU", ""][next(2)].into(),
+                1 => after.pages[pi].wires[wi].cross_section = ["4", ""][next(2)].into(),
+                2 => {
+                    let tag = after.cables.first().map(|c| c.tag.clone()).unwrap_or_default();
+                    let w = &mut after.pages[pi].wires[wi];
+                    (w.cable, w.core) = if w.cable.is_empty() { (tag, "1".into()) } else { Default::default() };
+                }
+                3 | 4 => {
+                    // On its wire or beside it.
+                    let w = &after.pages[pi].wires[wi];
+                    let (line, pos) = (w.id, (w.a + w.b) * 0.5 + p(0.0, [0.0, 0.0, 5.0][next(3)]));
+                    let number = format!("P{step}");
+                    after.pages[pi].conn_defs.push(ConnDef { id, line, pos, t: 0.5, number, hidden: next(4) == 0, ..Default::default() });
+                }
+                5 => {
+                    let w = &after.pages[pi].wires[wi];
+                    let pos = [w.a, w.b][next(2)];
+                    after.pages[pi].junctions.push(Junction { id, pos, ..Default::default() });
+                }
+                6 => {
+                    let w = &mut after.pages[pi].wires[wi];
+                    w.explicit_junctions = if w.explicit_junctions.is_none() { Some(next(2) == 0) } else { None };
+                }
+                7 => {
+                    let flag = ["page.cable_per_connection", "page.use_drawn_wire_targets", "page.explicit_wire_junctions"][next(3)];
+                    let on = after.pages[pi].values.get(flag).is_some_and(|v| v == "true");
+                    after.pages[pi].values.insert(flag.into(), if on { "false" } else { "true" }.into());
+                }
+                8 => after.wire_numbering.per = if after.wire_numbering.per == NumberPer::Wire { NumberPer::Connection } else { NumberPer::Wire },
+                _ => {
+                    let si = next(after.pages[pi].symbols.len());
+                    after = moved_with_wires(&after, pi, si, [p(2.0, 0.0), p(0.0, 2.0), p(-10.0, 0.0), p(0.0, 30.0)][next(4)]);
+                }
+            }
+            if after != prj {
+                becomes_same(&mut prj, after, &mut q, &format!("sample {n}, step {step}, kind {kind}, page {pi}"));
+            }
+        }
+        assert_eq!(q.entries(), fresh_entries(&prj), "sample {n}");
+    }
+}
+
+/// A page whose nets need all pages as drawn, then none again: the database holds what a new one does each time.
+#[test]
+fn the_pages_as_drawn_are_held_only_while_a_net_needs_them() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let at = schematic(&prj);
+    let si = (0..prj.pages[at].symbols.len()).find(|&si| moved_with_wires(&prj, at, si, p(0.0, 2.0)).pages[at].wires != prj.pages[at].wires).expect("a symbol with wires");
+    for flag in ["page.use_drawn_wire_targets", "page.cable_per_connection"] {
+        for (on, dy) in [("true", 2.0), ("false", -2.0)] {
+            let mut after = prj.clone();
+            after.pages[at].values.insert(flag.into(), on.into());
+            becomes_same(&mut prj, after, &mut q, &format!("{flag} {on}"));
+            assert_eq!(q.entries(), fresh_entries(&prj), "{flag} {on}");
+            let ran = q.recomputed("conn_project");
+            let after = moved_with_wires(&prj, at, si, p(0.0, dy));
+            becomes_same(&mut prj, after, &mut q, &format!("{flag} {on}, moved"));
+            assert_eq!(q.recomputed("conn_project") - ran, usize::from(on == "true"), "{flag} {on}: the pages as drawn");
+        }
+    }
 }
