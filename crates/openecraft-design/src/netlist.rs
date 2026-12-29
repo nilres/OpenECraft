@@ -1093,7 +1093,7 @@ impl<'a> Reader<'a> {
     fn connections(&self, keep: impl Fn(usize) -> bool) -> Vec<Connection> {
         let (prj, nl, open) = (self.prj, self.nl, self.open);
         let rows = if self.read { &self.paths.rows } else { &self.unread };
-        let place = |p: PinRef| place_of(prj, &self.pos, &self.items, &prj.pages[p.page].symbols[p.sym]);
+        let place = |p: PinRef| place_of(prj, &self.pos, self.items.locate(prj, &prj.pages[p.page].symbols[p.sym]));
         let cx = Ctx { prj, nl, open, assigned: &self.assigned, tees: &self.tees, paths: &self.paths, points: &self.points, joints: &self.joints, place: &place, rows };
         let (mut out, mut passed) = (Vec::new(), HashMap::new());
         for (_, net) in open.nets.iter().enumerate().filter(|(i, n)| !n.fluid && keep(*i)) {
@@ -1124,9 +1124,10 @@ fn wires_by_page<'a>(wires: &[&'a crate::model::Wire], inside: &HashSet<(usize, 
 /// system) and its busbar system; `usize::MAX` where it is not placed.
 type Place = (usize, Option<u64>);
 
-/// The [`Place`] of symbol `s`: the only reader of the device table in [`connections`] (the part its symbols select).
-fn place_of<'a>(prj: &'a Project, pos: &[[f32; 3]], items: &crate::panel::DeviceItems<'a>, s: &crate::model::SymbolInst) -> Place {
-    match items.locate(prj, s) {
+/// The [`Place`] of a symbol whose device is `found` in the panel layout ([`crate::panel::locate_symbol`], the only reader of
+/// the device table in [`connections`]: the part its symbols select).
+fn place_of(prj: &Project, pos: &[[f32; 3]], found: Option<(usize, &crate::model::panel::PanelItem)>) -> Place {
+    match found {
         Some((e, it)) => match crate::panel::busbar_system(&prj.layout, pos, e, it) {
             Some((first, bar)) => (first, Some(bar)),
             None => (e, None),

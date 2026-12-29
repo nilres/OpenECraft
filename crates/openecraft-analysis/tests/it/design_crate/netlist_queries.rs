@@ -564,11 +564,11 @@ fn a_device_edit_the_connections_do_not_read_computes_no_connections() {
     assert_eq!(q.recomputed("device_reads"), reads + 1, "the row is read again");
     assert_eq!(q.recomputed("connections"), conns, "the connections are not computed again");
     // The parts of a device placed whole beside it.
-    let places = q.recomputed("places");
+    let places = q.recomputed("page_places");
     let other = prj.layout.enclosures.iter().flat_map(|e| &e.items).find(|i| !i.single_part && prj.devices.get(&i.tag).is_some_and(|d| !d.parts.is_empty())).unwrap().tag.clone();
     let op = device_op(&prj, &other, |d| d.parts[0].count += 1);
     apply_same(&mut prj, &mut q, vec![op], "parts of another device");
-    assert_eq!((q.recomputed("places"), q.recomputed("connections")), (places, conns), "no place is looked up again");
+    assert_eq!((q.recomputed("page_places"), q.recomputed("connections")), (places, conns), "no place is looked up again");
     assert_eq!(q.scanned(), 0);
 }
 
@@ -579,14 +579,14 @@ fn a_parts_edit_that_places_no_device_computes_no_connections() {
     let tag = placed_device(&prj);
     let mut q = NetQueries::default();
     assert_same(&prj, &mut q, "before");
-    let (places, owned, conns) = (q.recomputed("places"), q.recomputed("page_conns"), q.recomputed("connections"));
+    let (places, owned, conns) = (q.recomputed("page_places"), q.recomputed("page_conns"), q.recomputed("connections"));
     let op = device_op(&prj, &tag, |d| {
         let mut extra = d.parts[0].clone();
         extra.number = "END-BRACKET-1".into();
         d.parts.push(extra);
     });
     apply_same(&mut prj, &mut q, vec![op], "accessory");
-    assert_eq!(q.recomputed("places"), places, "no place is looked up again");
+    assert_eq!(q.recomputed("page_places"), places, "no place is looked up again");
     assert_eq!((q.recomputed("page_conns"), q.recomputed("connections")), (owned, conns));
     assert_eq!(q.scanned(), 0);
 }
@@ -726,11 +726,11 @@ fn a_new_or_deleted_device_row_that_places_no_device_computes_no_connections() {
     let row = prj.devices.remove(tag.as_str()).unwrap();
     let mut q = NetQueries::default();
     assert_same(&prj, &mut q, "before");
-    let (places, owned, conns) = (q.recomputed("places"), q.recomputed("page_conns"), q.recomputed("connections"));
+    let (places, owned, conns) = (q.recomputed("page_places"), q.recomputed("page_conns"), q.recomputed("connections"));
     let create = openecraft_core::engine::TypedOp::Device { tag, id: None, before: None, after: Some(Box::new(row)) };
     let delete = create.inverse();
     apply_same(&mut prj, &mut q, vec![create], "row created");
-    assert_eq!(q.recomputed("places"), places, "no place is looked up again");
+    assert_eq!(q.recomputed("page_places"), places, "no place is looked up again");
     assert_eq!((q.recomputed("page_conns"), q.recomputed("connections")), (owned, conns));
     assert_eq!(q.entries(), fresh_entries(&prj));
     apply_same(&mut prj, &mut q, vec![delete], "row deleted");
@@ -796,7 +796,7 @@ fn a_symbol_off_its_wires_computes_the_connections_of_its_nets_again() {
 }
 
 /// Another tag of a symbol changes its page only: what the connections read of the nets is taken again for the pages owning
-/// a net on it, not for every page.
+/// a net on it whose wires have a cable or values of their own, not for every page, and the nets themselves for none.
 #[test]
 fn a_retagged_symbol_reads_the_nets_of_the_owners_on_its_page_again_only() {
     let mut prj = openecraft_core::sample::bench_project(40, 3);
@@ -806,16 +806,142 @@ fn a_retagged_symbol_reads_the_nets_of_the_owners_on_its_page_again_only() {
     let si = prj.pages[at].symbols.iter().position(|s| s.tag.starts_with("-P")).unwrap();
     let owners = owners_where(&prj, |n| n.pins.iter().any(|p| p.page == at) || n.wires.iter().any(|w| w.0 == at));
     assert!(owners.contains(&at) && owners.len() < 5, "{owners:?}");
-    let names = ["page_nets", "page_paths", "page_joints", "page_cables", "page_conns"];
-    let ran = names.map(|n| q.recomputed(n));
+    let names = ["page_nets", "page_paths", "page_joints"];
+    let (ran, owned) = (names.map(|n| q.recomputed(n)), q.recomputed("page_conns"));
     prj.pages[at].symbols[si].set_tag("-P987".to_string());
     assert_same(&prj, &mut q, "retagged");
+    assert_eq!(names.map(|n| q.recomputed(n)), ran, "the connections do not read this tag: {names:?}");
+    let again = q.recomputed("page_conns") - owned;
+    assert!(again <= owners.len(), "{again} pages, the nets are on {owners:?}");
+    // The source of a connection by the order of the tags: every tag is read.
+    prj.wire_settings.source_by = openecraft_core::model::SourceBy::TagOrder;
+    assert_same(&prj, &mut q, "by tag order");
+    let ran = names.map(|n| q.recomputed(n));
+    prj.pages[at].symbols[si].set_tag("-A1".to_string());
+    assert_same(&prj, &mut q, "retagged, by tag order");
     for (name, ran) in names.into_iter().zip(ran) {
         let again = q.recomputed(name) - ran;
         assert!(again <= owners.len(), "{name}: {again} pages, the nets are on {owners:?}");
     }
     assert!(q.recomputed("page_nets") > ran[0], "the owners are read again");
     assert_eq!(q.entries(), fresh_entries(&prj));
+}
+
+/// `after`, a state edited from `prj` on page `at` alone, with what a step of the editor adds at its end: the ids of new
+/// devices, and what follows the wires, cores and terminals.
+fn step_ended(prj: &Project, mut after: Project, at: usize) -> Project {
+    let pages = [prj.pages[at].id];
+    after.sync_device_ids();
+    openecraft_core::conndef::follow(&mut after, prj, Some(&pages));
+    openecraft_core::line::follow(&mut after, prj, Some(&pages));
+    openecraft_core::model::jumper_links::follow(&mut after, prj, Some(&pages));
+    after.sync_device_ids();
+    after
+}
+
+/// Another tag of a device whose tag the connections do not read costs what a move costs: nothing about the whole project
+/// runs again, the places of the devices are looked up on its page only, and a potential over every page is not gone through.
+#[test]
+fn a_retagged_device_computes_no_connections_of_other_pages() {
+    use openecraft_core::engine::{PropRef, TypedOp, Value};
+    let mut prj = openecraft_core::sample::scale_project(30);
+    let schematics: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].kind == PageKind::Schematic).collect();
+    let last = *schematics.last().unwrap();
+    // A symbol without wires, the one the benchmark tags.
+    let free = SymbolInst { id: prj.new_id(), sym: "coil".into(), pos: p(500.0, 300.0), tag: "-K9".into(), ..Default::default() };
+    prj.pages[last].symbols.push(free);
+    prj.sync_device_ids();
+    let mut held = NetQueries::default();
+    assert_same(&prj, &mut held, "before");
+    let entries = held.entries();
+    let whole = ["conn_project", "undrawn_project", "traced", "planned_points", "read_tags", "place_host", "joints", "scan_paths", "page_nets", "page_paths", "page_joints", "connections"];
+    let special: HashSet<u64> = prj.pages.iter().flat_map(|p| &p.wires).filter(|w| !w.cable.is_empty() || w.sets_values()).map(|w| w.id).collect();
+    let read_on = |at: usize| owners_where(&prj, |n| n.wires.iter().any(|w| w.0 == at) && n.wires.iter().any(|w| special.contains(&w.1)));
+    // The symbol of a cable gives its tag to the cable.
+    let tagged = |s: &SymbolInst| !s.tag.is_empty() && !s.is_cable_symbol() && prj.cable(&s.tag).is_none() && prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag());
+    let strips: HashSet<&str> = prj.strips.iter().filter(|(_, d)| d.pe_rail || !d.links.is_empty()).map(|(t, _)| t.as_str()).collect();
+    let mut retagged = 0;
+    for &at in schematics.iter().rev().take(3) {
+        let read = read_on(at);
+        for si in (0..prj.pages[at].symbols.len()).filter(|&si| tagged(&prj.pages[at].symbols[si]) && !strips.contains(prj.pages[at].symbols[si].tag.as_str())) {
+            let mut after = prj.clone();
+            let op = TypedOp::set(&prj, prj.pages[at].symbols[si].id, PropRef::SymbolTag, Value::Text(format!("-K9{si:04}"))).expect("symbol");
+            op.apply(&mut after).unwrap();
+            let after = step_ended(&prj, after, at);
+            let changes = ChangeSet::of_patch(&openecraft_core::engine::Patch::between(&prj, &after).unwrap());
+            let mut q = held.clone();
+            let (ran, owned, placed) = (whole.map(|n| q.recomputed(n)), q.recomputed("page_conns"), ["page_places", "owner_places"].map(|n| q.recomputed(n)));
+            q.sync_changed(&after, Some(&changes));
+            let (nl, open) = q.netlists(&after);
+            let conns = q.connections(&after, &nl, &open);
+            assert_eq!(whole.map(|n| q.recomputed(n)), ran, "symbol {si} on page {at}: {whole:?}");
+            assert_eq!(q.recomputed("page_places") - placed[0], 1, "symbol {si} on page {at}: the places on its page");
+            assert_eq!(q.recomputed("owner_places"), placed[1], "symbol {si} on page {at}: no device of a copy is placed");
+            let again = q.recomputed("page_conns") - owned;
+            assert!(again <= read.len(), "symbol {si} on page {at}: {again} pages, wires with values are on {read:?}");
+            let b = legacy(&after);
+            assert!(*nl == b.0 && *open == b.1 && *conns == b.2, "symbol {si} on page {at}");
+            assert_eq!(q.entries(), entries, "symbol {si} on page {at}");
+            retagged += 1;
+        }
+    }
+    assert!(retagged > 10, "{retagged}");
+}
+
+/// The tags the connections do read: of a strip with a jumper, of an end of an exchanged connection, of a placed device and,
+/// with sources by tag order, all. Tags given at random between edits of what makes them read give what the whole build gives.
+#[test]
+fn random_tags_give_what_the_legacy_build_gives() {
+    use openecraft_core::model::{panel::ConnectionSource, SourceBy};
+    let samples = openecraft_core::sample::EXAMPLES.iter().take(3).map(|e| (e.build)());
+    let mut exchanged = 0;
+    for (n, mut prj) in [openecraft_core::sample::demo_project(), k1_of_two_parts()].into_iter().chain(samples).enumerate() {
+        let mut q = NetQueries::default();
+        assert_same(&prj, &mut q, "before");
+        let mut seed: u64 = 97 + n as u64;
+        let mut next = |n: usize| {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            (seed >> 33) as usize % n.max(1)
+        };
+        let drawn: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].symbols.iter().any(|s| !s.tag.is_empty())).collect();
+        let tags: Vec<String> = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.tag.clone()).filter(|t| !t.is_empty()).collect::<std::collections::BTreeSet<_>>().into_iter().collect();
+        for step in 0..60 {
+            let at = drawn[next(drawn.len())];
+            let kind = next(10);
+            let mut after = prj.clone();
+            match kind {
+                0 => after.wire_settings.source_by = if after.wire_settings.source_by == SourceBy::TagOrder { SourceBy::Placement } else { SourceBy::TagOrder },
+                1 => {
+                    let conns = legacy(&prj).2;
+                    if let Some(c) = (!conns.is_empty()).then(|| &conns[next(conns.len())]) {
+                        let (source, target) = (pin_designation(&prj, c.b), pin_designation(&prj, c.a));
+                        after.layout.connection_sources.push(ConnectionSource { source: source.into(), target: target.into() });
+                        exchanged += 1;
+                    }
+                }
+                2 => drop(after.layout.connection_sources.pop()),
+                3 => {
+                    let strip = tags.iter().find(|t| openecraft_core::strips::terminals(&prj, t).len() > 1);
+                    if let Some(strip) = strip {
+                        link_terminals(&mut after, strip);
+                    }
+                }
+                4 => after.strips.values_mut().for_each(|s| s.links.clear()),
+                5 => after.strips.values_mut().for_each(|s| s.pe_rail = !s.pe_rail),
+                _ => {
+                    // Another device of the project, a new one, or the tag it had.
+                    let with: Vec<usize> = (0..prj.pages[at].symbols.len()).filter(|&i| !prj.pages[at].symbols[i].tag.is_empty()).collect();
+                    let Some(&si) = with.get(next(with.len())) else { continue };
+                    let tag = if next(3) == 0 { format!("-N{step}") } else { tags[next(tags.len())].clone() };
+                    after.pages[at].symbols[si].set_tag(tag);
+                    after = step_ended(&prj, after, at);
+                }
+            }
+            becomes_same(&mut prj, after, &mut q, &format!("project {n}, step {step}, edit {kind}"));
+        }
+        assert_eq!(q.entries(), fresh_entries(&prj), "project {n}");
+    }
+    assert!(exchanged > 5, "{exchanged}");
 }
 
 #[test]
@@ -1148,7 +1274,7 @@ fn an_edit_of_what_the_connections_do_not_read_computes_no_connections() {
     prj.strips.entry("-X1".into()).or_default();
     let mut q = NetQueries::default();
     assert_same(&prj, &mut q, "before");
-    let names = ["conn_project", "undrawn_project", "places", "assigned", "joints", "page_conns", "connections"];
+    let names = ["conn_project", "undrawn_project", "page_places", "assigned", "joints", "page_conns", "connections"];
     let ran = names.map(|n| q.recomputed(n));
     let edits: [Edit; 7] = [
         ("cable length", |p| p.cables[0].length += 5.0),
@@ -1220,7 +1346,7 @@ fn a_symbol_moved_with_its_wires_computes_no_connections_of_other_pages() {
     assert_same(&prj, &mut held, "before");
     let before = legacy(&prj);
     let entries = held.entries();
-    let whole = ["conn_project", "undrawn_project", "traced", "planned_points", "places", "joints", "scan_paths", "page_nets", "page_paths", "page_joints", "page_cables", "connections"];
+    let whole = ["conn_project", "undrawn_project", "traced", "planned_points", "place_host", "owner_places", "joints", "scan_paths", "page_nets", "page_paths", "page_joints", "connections"];
     let (mut moves, mut of_potentials) = (0, 0);
     // The pages of the last copy of the demo.
     let schematics: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].kind == PageKind::Schematic).collect();
