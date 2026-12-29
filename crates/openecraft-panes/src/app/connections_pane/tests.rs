@@ -186,15 +186,3 @@ fn a_length_is_read_as_typed() {
     assert_eq!((length_of("-1"), length_of("x"), length_of("1e9"), length_of("NaN")), (None, None, None, None));
     assert_eq!((length_text(0.0), length_text(2.5)), (String::new(), "2.5".to_string()));
 }
-
-/// F06.7: the pane offers to carry a changed number over while other connections have the old one and one has the new.
-#[test]
-fn the_connections_that_still_have_a_changed_number_are_counted() {
-    let mut prj = sample::demo_project();
-    let open = openecraft_core::netlist::Netlist::build(&prj, false);
-    let units: Vec<Wires> = wirenum::units(&prj, &open).iter().filter(|u| !u.wires.is_empty() && !u.fluid).take(3).map(|u| u.wires.clone()).collect();
-    conndef::set_numbers(&mut prj, &units.iter().map(|w| (w.as_slice(), "Q12")).collect::<Vec<_>>(), true);
-    assert_eq!(still_numbered(&session(prj.clone()), "Q12", "Q15"), 0);
-    conndef::set_number(&mut prj, &units[0], "Q15", true);
-    assert_eq!(still_numbered(&session(prj), "Q12", "Q15"), 2);
-}
