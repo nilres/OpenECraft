@@ -630,6 +630,8 @@ impl ReportDb {
         if let Some(table) = held() {
             return (table, false);
         }
+        // What a report that failed on this thread before left behind is not of this one.
+        UNDECLARED.take();
         let table = reads(&Reader::apart(prj, an, &r.areas)).unwrap_or_else(|_| Table { failed: true, ..Default::default() });
         let undeclared = UNDECLARED.take();
         let every = !undeclared.is_empty();
