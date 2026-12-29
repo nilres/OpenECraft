@@ -82,6 +82,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("prefixes", Kind::Object, tr_const!("Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix")),
             optional("no_references", Kind::Str, tr_const!("Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)")),
             optional("first_only", Kind::Bool, tr_const!("Show only the first cross reference to each representation type: the first main function, device box (default false)")),
+            optional("panel_layout", Kind::Bool, tr_const!("A main function refers to the places of its device on the mounting layout pages too (default false; their prefix: prefixes, panel)")),
         ],
         run: set_cross_references,
     },
@@ -847,6 +848,9 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.value("first_only").and_then(Value::as_bool) {
             x.first_only = v;
         }
+        if let Some(v) = a.value("panel_layout").and_then(Value::as_bool) {
+            x.panel_places = v;
+        }
         for (name, field) in ReferenceFormat::FLAGS {
             if let Some(on) = a.value(name).and_then(Value::as_bool) {
                 *field(&mut x.format) = on;
@@ -922,13 +926,14 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             InterruptionMode::Chain => "chain",
         };
         let f = &x.format;
-        Ok(json!({ "parentheses": f.parentheses, "row_first": f.row_first, "omit_same_page": f.omit_same_page, "differing_aspects": f.differing_aspects, "prefixes": f.prefixes, "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "no_references": x.unreferred.iter().map(|(a, b)| format!("{a}>{b}")).collect::<Vec<_>>().join(","), "first_only": x.first_only }))
+        Ok(json!({ "parentheses": f.parentheses, "row_first": f.row_first, "omit_same_page": f.omit_same_page, "differing_aspects": f.differing_aspects, "prefixes": f.prefixes, "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "no_references": x.unreferred.iter().map(|(a, b)| format!("{a}>{b}")).collect::<Vec<_>>().join(","), "first_only": x.first_only, "panel_layout": x.panel_places }))
     })
 }
 
 fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {
     let selected_page = a.str("page").map(|name| page_index(prj, name)).transpose()?;
     let selected_id = a.int("id").map(|id| u64::try_from(id).map_err(|_| tr_fmt!("Not a symbol id: {}", id))).transpose()?;
+    openecraft_core::render::mounting_page::install();
     let idx = openecraft_core::index::Index::build(prj);
     let row = |id: u64, page: &str, tag: &str, refs: &[openecraft_core::references::Reference]| json!({"id":id,"page":page,"tag":tag,
         "text":openecraft_core::references::text(refs),

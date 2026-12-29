@@ -55,3 +55,57 @@ fn only_a_mounting_layout_page_has_views() {
     prj.layout.enclosures.clear();
     assert!(views(&prj, pi).is_none());
 }
+
+/// Roadmap F07.5: a main function names page and column of its device on the mounting layout page.
+#[test]
+fn a_main_function_refers_to_its_device_in_the_panel_layout() {
+    use crate::references::{shown, Reference};
+    install();
+    let mut prj = demo_project();
+    let pi = mounting(&prj);
+    let all = |prj: &Project, main: bool| -> Vec<Reference> {
+        let an = Analysis::build(prj);
+        let e = &prj.layout.enclosures[0];
+        let found = prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).find_map(|(i, s)| {
+            let def = prj.symbol(&s.sym)?;
+            let placed = e.items.iter().any(|it| it.kind == ItemKind::Device && it.tag == s.tag);
+            let wanted = if main { matches!(s.func(&def), Func::Main { mirror: true }) } else { matches!(s.func(&def), Func::Aux(_)) };
+            (placed && wanted).then(|| shown(prj, &an.index, i, &def, s))
+        });
+        found.unwrap()
+    };
+    let refs = |prj: &Project, main: bool| -> Vec<Reference> { all(prj, main).into_iter().filter(|r| r.page == Some(pi)).collect() };
+    assert!(refs(&prj, true).is_empty(), "off in a new project");
+    prj.xref.panel_places = true;
+    prj.xref.format.prefixes.insert("panel".into(), "%".into());
+    let at = refs(&prj, true);
+    let [r] = &at[..] else { panic!("one place: {at:?}") };
+    assert!(r.text.starts_with(&format!("%{}.", prj.pages[pi].name)), "{r:?}");
+    assert!(prj.layout.enclosures[0].items.iter().any(|i| i.id == r.sym_id));
+    assert!(refs(&prj, false).is_empty(), "a contact refers to its main function alone");
+    // Another page of the same enclosure is a second place; where only the first reference is wanted, it is left out.
+    let id = prj.new_id();
+    let kind = prj.pages[pi].kind;
+    prj.pages.push(Page::new(id, "99", "", kind));
+    let second = |prj: &Project| all(prj, true).iter().filter(|r| r.text.starts_with("%99.")).count();
+    assert_eq!((refs(&prj, true).len(), second(&prj)), (1, 1));
+    prj.xref.first_only = true;
+    assert_eq!((refs(&prj, true).len(), second(&prj)), (1, 0));
+    prj.pages.remove(pi);
+    assert_eq!(second(&prj), 1);
+}
+
+/// The places are kept with the index: the one built after a device moved gives the new place.
+#[test]
+fn a_moved_device_is_referred_to_at_its_new_place() {
+    install();
+    let mut prj = demo_project();
+    prj.xref.panel_places = true;
+    let i = prj.layout.enclosures[0].items.iter().position(|i| i.kind == ItemKind::Device && i.face == Face::Plate).unwrap();
+    let tag = prj.layout.enclosures[0].items[i].tag.clone();
+    let mut db = crate::index::IndexDb::default();
+    let place = |prj: &Project, db: &mut crate::index::IndexDb| crate::references::panel_places(prj, &db.build(prj), &tag)[0].pos;
+    let before = place(&prj, &mut db);
+    prj.layout.enclosures[0].items[i].x += 10.0;
+    assert!(place(&prj, &mut db).x > before.x);
+}

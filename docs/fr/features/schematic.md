@@ -330,6 +330,11 @@ valeur de la définition de fonction ou du projet). *Jamais* omet aussi l'image 
 contacts d'une fonction principale et le renvoi d'un point d'interruption.
 Commandes : `set_cross_references --first_only`, `set_properties`.
 
+*Les fonctions principales renvoient à leurs appareils dans l'implantation d'armoire* ajoute aux renvois d'une fonction
+principale la page et la colonne de l'appareil sur les pages d'implantation ; désactivé dans un nouveau projet. Le
+préfixe des pages d'implantation d'armoire (*Préfixe selon le type de la page cible*) marque ces renvois, par exemple
+`%8.3`. Un clic mène à la page d'implantation. Commande : `set_cross_references --panel_layout true`.
+
 *Renvoi manuel* (`function.manual_cross_reference`) dans l'onglet *Propriétés* d'une fonction est un texte d'une ou de
 plusieurs lignes écrit avant les renvois automatiques, par exemple l'endroit dans un document hors du projet. Il
 s'affiche aussi là où ceux-ci sont désactivés par *Jamais* ; un point d'interruption a son propre texte à la place.

@@ -3376,6 +3376,9 @@ pub struct CrossRefs {
     /// cross references (roadmap F07.1); empty: all that count for cross references do.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub unreferred: Vec<(String, String)>,
+    /// Main functions refer to the places of their device on the mounting layout pages (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub panel_places: bool,
     /// Further settings of how a reference is written (roadmap F07.4).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub format: ReferenceFormat,
@@ -3399,6 +3402,7 @@ impl Default for CrossRefs {
             contact_image_options: ContactImageOptions::default(),
             first_only: false,
             unreferred: Vec::new(),
+            panel_places: false,
             format: ReferenceFormat::default(),
         }
     }

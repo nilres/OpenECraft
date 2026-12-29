@@ -213,6 +213,9 @@ pub struct Index {
     pub(crate) landings: Cache<usize, Landings>,
     /// The pins of the plugs a counterpart refers to, by the tag of the plug (see [`crate::references`]).
     pub(crate) plug_pins: Cache<String, PlugPins>,
+    /// Where the mounting layout pages show each device, worked out when a cross reference asks for it
+    /// ([`crate::references::panel_places`]).
+    pub(crate) panel_places: Cache<(), HashMap<String, Vec<Loc>>>,
     /// The pages of each tag, read when a contact image asks for them ([`Index::pages_of`]).
     tag_pages: TagPages,
 }

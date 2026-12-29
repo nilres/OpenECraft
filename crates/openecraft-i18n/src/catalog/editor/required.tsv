@@ -2795,6 +2795,7 @@ Macros placed on the pages (not printed)	Auf den Seiten platzierte Makros (nicht
 Macro…	Makro…	Macro…	Macro…
 Made the pull request #{}	Pull Request #{} erstellt	Pull request n° {} créée	Pull request n.º {} creado
 Main earthing busbar	Haupterdungsschiene	Borne principale de terre	Barra principal de tierra
+Main functions refer to their devices in the panel layout	Hauptfunktionen verweisen auf ihre Geräte im Schaltschrankaufbau	Les fonctions principales renvoient à leurs appareils dans l'implantation d'armoire	Las funciones principales remiten a sus dispositivos en el diseño del armario
 Main part of the device	Hauptartikel des Betriebsmittels	Article principal du matériel	Artículo principal del equipo
 Main part: {} stays, {} becomes a further part	Hauptartikel: {} bleibt, {} wird ein weiterer Artikel	Article principal : {} reste, {} devient un article supplémentaire	Artículo principal: {} se mantiene, {} pasa a ser un artículo adicional
 Main working window	Hauptarbeitsfenster	Fenêtre de travail principale	Ventana de trabajo principal
@@ -3659,6 +3660,7 @@ PV array {} of building {}: {} modules	PV-Anlage {} von Gebäude {}: {} Module	C
 PV array {} of building {}: {} modules, {} kWp	PV-Anlage {} von Gebäude {}: {} Module, {} kWp	Champ photovoltaïque {} du bâtiment {} : {} modules, {} kWc	Campo fotovoltaico {} del edificio {}: {} módulos, {} kWp
 PV arrays	PV-Anlagen	Champs photovoltaïques	Campos fotovoltaicos
 Page 47 and an offset of 10 give 60 for 10; 0: any number	Seite 47 und ein Versatz von 10 ergeben bei 10 die 60; 0: jede Nummer	La page 47 et un décalage de 10 donnent 60 pour 10 ; 0 : n'importe quel numéro	La página 47 y un desplazamiento de 10 dan 60 para 10; 0: cualquier número
+Page and column of the device on the mounting layout pages; the prefix for pages of the panel layout marks these references	Seite und Spalte des Geräts auf den Montageplan-Seiten; das Präfix für Seiten des Schaltschrankaufbaus kennzeichnet diese Querverweise	Page et colonne de l'appareil sur les pages d'implantation ; le préfixe des pages d'implantation d'armoire marque ces renvois	Página y columna del dispositivo en las páginas de distribución de montaje; el prefijo de las páginas del diseño del armario marca estas referencias
 Page back to main window	Seite zurück ins Hauptfenster	Remettre la page dans la fenêtre principale	Devolver la página a la ventana principal
 Page beside the 3D view	Seite neben der 3D-Ansicht	Page à côté de la vue 3D	Página junto a la vista 3D
 Page conditions	Seitenbedingungen	Conditions de page	Condiciones de página

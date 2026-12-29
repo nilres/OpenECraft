@@ -292,6 +292,11 @@ function definition or the project). *Never* also leaves out the contact image o
 function and the cross reference of an interruption point. Commands:
 `set_cross_references --first_only`, `set_properties`.
 
+*Main functions refer to their devices in the panel layout* adds the page and column of the device on the mounting
+layout pages to the cross references of a main function; off in a new project. The prefix for pages of the panel layout
+(*Prefix by the kind of the target page*) marks these references, for example `%8.3`. A click leads to the mounting
+layout page. Command: `set_cross_references --panel_layout true`.
+
 *Manual cross reference* (`function.manual_cross_reference`) in the *Properties* tab of a function is a text of one or
 several lines written before the automatic cross references, for example the place in a document outside the project.
 It also shows where these are switched off with *Never*; an interruption point has its own text instead. Command:

@@ -886,6 +886,7 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
     } else {
         s.tag.clone()
     };
+    mounting_page::install();
     let reference_lines = if xrefs && references::has_field(def, s) { references::shown(prj, idx, page_i, def, s) } else { Vec::new() };
     // What a list counts is found once for all its texts at the symbol.
     let _lists = crate::block_format::lists::keep(prj);

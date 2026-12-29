@@ -130,6 +130,25 @@ pub fn direction_value(outgoing: bool) -> &'static str {
 /// A text typed as a cross reference of a function, in one or several lines before the automatic ones ([`manual`]).
 pub const MANUAL_PROPERTY: &str = "function.manual_cross_reference";
 
+/// Gives where the mounting layout pages of a project show each device, by its tag and in the order of the pages; `sym_id`
+/// is the item of the layout. Only the crate that draws these pages knows it.
+pub type PanelPlaces = fn(&Project) -> std::collections::HashMap<String, Vec<Loc>>;
+
+static PANEL_PLACES: std::sync::OnceLock<PanelPlaces> = std::sync::OnceLock::new();
+
+/// Lets the cross references find the places on mounting layout pages; the first one set stays.
+pub fn set_panel_places(f: PanelPlaces) {
+    let _ = PANEL_PLACES.set(f);
+}
+
+/// Where the mounting layout pages show the device `tag`; none while the project does not refer to them
+/// ([`crate::model::CrossRefs::panel_places`]).
+pub fn panel_places(prj: &Project, idx: &Index, tag: &str) -> Vec<Loc> {
+    let Some(find) = PANEL_PLACES.get().filter(|_| prj.xref.panel_places && !tag.is_empty()) else { return Vec::new() };
+    let mut kept = idx.panel_places.0.lock().unwrap_or_else(|e| e.into_inner());
+    kept.entry(()).or_insert_with(|| find(prj)).get(tag).cloned().unwrap_or_default()
+}
+
 /// Whether a function shows its cross references: `Automatic`, `Never` or `Always`
 /// (see [`Display`]); a function without a value takes its device's
 /// ([`DEVICE_DISPLAY_PROPERTY`]).
@@ -507,6 +526,18 @@ fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
     }
     if matches!(symbol.func(def), Func::Main { .. }) && !symbol.tag.is_empty() {
         refs.extend(fluid(prj, idx, page_i, &symbol.tag).into_iter().map(|(text, page)| Reference { text, page, sym_id: 0 }));
+    }
+    if matches!(symbol.func(def), Func::Main { .. }) && !symbol.is_placement() {
+        let places = panel_places(prj, idx, &symbol.tag);
+        let mut shown: Vec<Reference> = Vec::new();
+        for loc in per_type(prj, places.iter()) {
+            let text = loc.reference_from(prj, page_i);
+            // Parts of a device beside each other read the same.
+            if !shown.iter().any(|r| r.text == text) {
+                shown.push(Reference { text, page: Some(loc.page), sym_id: loc.sym_id });
+            }
+        }
+        refs.extend(shown);
     }
     if let Some(device) = device.filter(|_| !symbol.is_placement()) {
         let placed = placed(prj, device, symbol.id);

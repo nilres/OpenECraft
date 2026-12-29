@@ -328,6 +328,11 @@ Geräts (die Eigenschaften `function.xref_display` und
 Querverweis eines Unterbrechungspunkts weg. Befehle: `set_cross_references --first_only`,
 `set_properties`.
 
+*Hauptfunktionen verweisen auf ihre Geräte im Schaltschrankaufbau* ergänzt die Querverweise einer Hauptfunktion um
+Seite und Spalte des Geräts auf den Montageplan-Seiten; in einem neuen Projekt aus. Das Präfix für Seiten des
+Schaltschrankaufbaus (*Präfix nach der Art der Zielseite*) kennzeichnet diese Querverweise, etwa `%8.3`. Ein Klick führt
+zur Montageplan-Seite. Befehl: `set_cross_references --panel_layout true`.
+
 *Manueller Querverweis* (`function.manual_cross_reference`) im Reiter *Eigenschaften* einer Funktion ist ein Text aus
 einer oder mehreren Zeilen vor den automatischen Querverweisen, etwa die Stelle in einem Dokument außerhalb des
 Projekts. Er erscheint auch, wo diese mit *Nie* abgeschaltet sind; ein Unterbrechungspunkt hat stattdessen seinen

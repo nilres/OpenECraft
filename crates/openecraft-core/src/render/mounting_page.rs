@@ -134,6 +134,29 @@ pub fn views(prj: &Project, page_i: usize) -> Option<(usize, Vec<FaceView>)> {
     Some((ei, views.collect()))
 }
 
+/// Where the mounting layout pages show the devices, by their tags: the middle of each item inside the part of its face
+/// the page draws ([`crate::references::panel_places`]).
+fn device_places(prj: &Project) -> std::collections::HashMap<String, Vec<crate::index::Loc>> {
+    let mut out: std::collections::HashMap<String, Vec<crate::index::Loc>> = Default::default();
+    for page in 0..prj.pages.len() {
+        let Some((ei, views)) = views(prj, page) else { continue };
+        for it in prj.layout.enclosures[ei].items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()) {
+            let r = it.rect();
+            let Some(v) = views.iter().find(|v| v.face == it.face) else { continue };
+            let pos = v.at((r.min + r.max) * 0.5);
+            if v.area.contains(pos) {
+                out.entry(it.tag.clone()).or_default().push(crate::index::Loc { page, sym_id: it.id, pos });
+            }
+        }
+    }
+    out
+}
+
+/// Lets the cross references of main functions find these places.
+pub fn install() {
+    crate::references::set_panel_places(device_places);
+}
+
 pub(super) fn draw(d: &mut dyn Draw, prj: &Project, id: u64, only: Option<Face>, labels: &str, frame: &crate::frame::PlotFrame) {
     let Some(e) = prj.layout.enclosures.iter().find(|e| e.id == id) else {
         let msg = tr("Enclosure not found - choose another one in the page properties");

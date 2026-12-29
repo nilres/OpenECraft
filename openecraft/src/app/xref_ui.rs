@@ -34,6 +34,8 @@ impl App {
                 ui.label(RichText::new(tr_fmt!("Example: {}", sample)).monospace());
                 ui.checkbox(&mut x.first_only, tr("Show only the first cross reference to each representation type"))
                     .on_hover_text(tr("The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed"));
+                ui.checkbox(&mut x.panel_places, tr("Main functions refer to their devices in the panel layout"))
+                    .on_hover_text(tr("Page and column of the device on the mounting layout pages; the prefix for pages of the panel layout marks these references"));
             });
             openecraft_ui::ui_kit::card(ui, |ui| {
                 openecraft_ui::ui_kit::card_header(ui, tr("Structure of the target page"));

@@ -329,6 +329,12 @@ proyecto). *Nunca* omite también la imagen de contactos de una función princip
 referencia cruzada de un punto de interrupción. Comandos: `set_cross_references --first_only`,
 `set_properties`.
 
+*Las funciones principales remiten a sus dispositivos en el diseño del armario* añade a las referencias de una función
+principal la página y la columna del dispositivo en las páginas de distribución de montaje; desactivado en un proyecto
+nuevo. El prefijo de las páginas del diseño del armario (*Prefijo según el tipo de la página de destino*) marca estas
+referencias, por ejemplo `%8.3`. Un clic lleva a la página de distribución de montaje. Comando:
+`set_cross_references --panel_layout true`.
+
 *Referencia cruzada manual* (`function.manual_cross_reference`) en la pestaña *Propiedades* de una función es un texto
 de una o varias líneas escrito antes de las referencias automáticas, por ejemplo el lugar en un documento fuera del
 proyecto. También se muestra donde estas están desactivadas con *Nunca*; un punto de interrupción tiene en su lugar su
