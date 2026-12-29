@@ -8,7 +8,7 @@ Leiterdimensionierung, Kurzschluss und Schutzkoordination, Lastberechnung, EMV, 
 Schutzeinrichtung – von ihrer Lastseite über Hauptkontakte und Überlastrelais – müssen
 ihren Bemessungsstrom führen können (Artikel `Current`, der obere Wert eines
 Einstellbereichs; Strombelastbarkeit nach Tabelle 6, Verlegeart B2); Kabel erhalten
-ihren Spannungsfall bis zur Last mit dem höchsten Bemessungsstrom an ihren Enden (√3
+ihren Spannungsfall bis zu den Lasten dahinter (√3
 bei drei Adern, Kupfer bei Betriebstemperatur), Auswertung *Kabeldimensionierung*; die
 Prüfung meldet zu dünne Leitungen und Kabel (Fehler) und Spannungsfälle über 5 %. Die
 Belastbarkeit wird für Umgebungstemperatur, Häufung von Stromkreisen
@@ -24,10 +24,12 @@ die ihre Funktionsdefinition angibt (*Strom fließt durch*,
 `1:2 3:4 5:6 N:N'`); ein Wandlerzähler gibt keine an. Die Netzseite
 eines Geräts ist die der Einspeisung zugewandte: die ungeraden Bezeichnungen (1, 3, 5),
 die geraden (2, 4, 6) eines Geräts, das an ihnen eingespeist wird, etwa eines umgedreht
-eingebauten Sicherungslasttrennschalters. Eine Leitung, die
+eingebauten Sicherungslasttrennschalters; `L1` / `T1` und `1/L1` / `2/T1` gelten als 1 und 2.
+Ein Gerät, dessen Bezeichnungen keine Seite zeigen, ist *Nicht nachgewiesen*. Eine Leitung, die
 an einer kleineren Schutzeinrichtung endet – ein Abzweig von einer Sammelschiene zu
 einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
-(IEC 60364-4-43, 433.2.2), es sei denn, sie speist auch einen Kontakt oder Schalter.
+(IEC 60364-4-43, 433.2.2), es sei denn, sie speist auch einen Kontakt oder Schalter, dem
+kein Überlastrelais folgt.
 
 **Am Gerät gesetzte Bemessungswerte**: *Bemessungsstrom* und *Bemessungsleistung* in den
 Eigenschaften eines Geräts gehen den Daten seines Artikels vor – in der elektrischen
@@ -40,13 +42,84 @@ nicht der Leuchte darin). Die Prüfung meldet einen Wert, der keine Zahl über 0
 Berechnungen nehmen dann den des Artikels. Haben die Artikel eines Geräts keine
 Funktionsvorlagen, schützt sein Hauptartikel; die Prüfung meldet ein als Schutzorgan
 gezeichnetes Gerät, von dem kein Artikel eines mit einem Bemessungsstrom ist.
-Eine Sicherung und ein Leitungsschutzschalter der Charakteristik B, C, D, K oder Z lassen
-sich nicht einstellen: Sie behalten den Bemessungsstrom ihres Artikels, und die Prüfung
-meldet einen anderen, der am Gerät gesetzt ist.
-Sagt der Artikel nicht, ob er sich einstellen lässt (keine Charakteristik, kein
-Einstellbereich), zählt der größere der beiden Ströme, mit einer Meldung.
+
+**Eine Schutzeinrichtung oder ein Überlastrelais zählt mit dem, worauf sich der Artikel
+einstellen lässt**, was auch immer am Gerät als *Stromeinstellung* oder *Bemessungsstrom*
+eingetragen ist: Eine Sicherung und ein Leitungsschutzschalter der Charakteristik B, C, D,
+K oder Z behalten den Strom des Artikels, ein Einstellbereich begrenzt den Wert auf seine
+Enden, und die Prüfung sagt es. Sagt der Artikel nicht, ob er sich einstellen lässt
+(keine Charakteristik, kein Bereich), zählt der größere der beiden Ströme. Nennt der Artikel nur einen Strom, der das obere Ende eines
+Bereichs sein kann (ein elektronischer Auslöser, ein Relais), und ist weniger eingetragen,
+ist das Ergebnis *Nicht nachgewiesen*: Den Einstellbereich am Artikel eintragen, zum
+Beispiel `100 - 250 A`. Ein Relais, dessen Bereich unter dem Strom seines Motors endet, ist
+eine Warnung. Ergebnisse mit den Beispielwerten eines erfundenen Artikels (`GEN.…`) nennen
+den Artikel.
+Ein Strom des Artikels wird als `63 A`, `3 x 63 A` oder Bereich wie `10 - 16 A`,
+`10...16 A` oder `10 to 16 A` gelesen; ein anderer Text wird gemeldet.
+
+**Die Lasten hinter einem Kabel werden addiert**, je Leiter und als gleichzeitig in Betrieb
+angenommen, über Klemmen, weitere Kabel, Kontakte und Schütze; eine Information nennt sie,
+ein Gleichzeitigkeitsfaktor wird nicht angewandt. Ein zweimal erreichter Motor (Wendeschütz,
+Stern-Dreieck) zählt einmal. Gegeneinander verriegelte Schütze werden nicht erkannt: ihre
+Motoren werden addiert. Von Steckdosen zählt die größte, höchstens mit dem, was das
+Schutzorgan davor neben den anderen Lasten übrig lässt. Jedes erreichte Gerät wird beurteilt:
+Es zählt mit, leitet den Strom weiter, nimmt bekanntermaßen nichts auf (Überspannungsableiter,
+SPS-Eingang, Spannungsmesser) oder wird als *Nicht nachgewiesen* genannt. Ein Strom, der nur
+eine Obergrenze ist – was Kontakte führen, was ein Netzgerät liefert –, wird ebenfalls
+addiert. Ein Gerät, das nur angibt, was seine
+Kontakte führen, oder eine Last ohne Angabe ihrer Stromaufnahme lässt kein Kabel
+durchfallen: Das Ergebnis ist *Nicht nachgewiesen*, ebenso wo die Zeichnung nicht zeigt, von
+welcher Seite ein Kabel gespeist wird. Was eine SPS-Karte oder ein anderes Gerät an seinen
+übrigen Anschlüssen speist, wird zu seiner eigenen Stromaufnahme addiert; hat die Karte eine zweite
+Versorgung auf anderem Weg, ist das Kabel *Nicht nachgewiesen*. Netzgerät, Transformator und
+Umrichter zählen allein mit ihren Bemessungsdaten. Die Spannung einer Last ist die
+zwischen ihren eigenen Anschlüssen, über Schutzorgane und Kontakte: Außenleiter und Neutralleiter, wie der
+Neutralleiter sie angibt, zwei Außenleiter, Plus und Minus oder die Sekundärseite eines Transformators. Zusammen mit
+der Spannung ihrer Daten zählt die niedrigere; eine Last an mehr als ihrer Bemessungsspannung ist *Nicht
+nachgewiesen*, ebenso eine Leistung ohne jede Spannung. Sanftanlaufgeräte zählen mit dem Strom des Motors dahinter.
+
+**Ein Überlastrelais in den Wicklungen eines Stern-Dreieck-Motors**, zwischen Netzschütz und
+Motor, führt den Bemessungsstrom geteilt durch 1,73 und wird damit verglichen; eines vor den
+Schützen führt den ganzen Strom.
 
 ## Elektrische Berechnungen und Nachweise
+
+Die Prüfungen des Kurzschlusses, der Dimensionierung von Drähten und Kabeln, des
+Überlastschutzes der Motoren und der funktionalen Sicherheit haben eines von drei
+Ergebnissen: *OK*, *Nicht OK* oder *Nicht nachgewiesen*. *Nicht nachgewiesen* nennt das
+Betriebsmittel und was fehlt (`-Q3: nicht nachgewiesen, Ausschaltvermögen fehlt`). Es ist
+ein Fehler bei der funktionalen Sicherheit und beim Kurzschluss (Ausschaltvermögen,
+Durchlassenergie, Kurzschlussfestigkeit der Sammelschienen, Länge und Querschnitt der Kabel)
+und eine Warnung bei der Dimensionierung. Die Lastberechnung, die Lastbilanz der Netzgeräte
+und die Bemessungswerte der Schaltgerätekombinationen haben es noch nicht: Sie lassen aus,
+wozu Daten fehlen, etwa einen Motor ohne Leistung und Strom.
+
+Voreinstellungen, auf denen ein Ergebnis beruht, werden als Annahmen aufgeführt (Meldung der
+Stufe Information): Charakteristik C, ein Bemessungsdifferenzstrom von 30 mA, ein aus dem
+Ausschaltvermögen abgeleitetes Einschaltvermögen, die voreingestellten 10 kA und das R/X am
+Einspeisepunkt, ein aus dem größten abgeleiteter kleinster Fehlerstrom, Schutzleiter so dick
+wie die Außenleiter, 40 °C und ein Stromkreis allein.
+
+Jeder Draht zählt mit seinem eigenen Querschnitt, die Ader eines Kabels mit dem, den ihre
+Zeile im Kabel angibt, sonst mit dem des Kabels; ein Querschnitt über 120 mm² zählt mit dem
+Strom von 120 mm² und ist nicht nachgewiesen, wo dieser nicht genügt. Parallele Leiter
+zwischen denselben zwei Anschlusspunkten zählen zusammen, wenn sie gleich sind, sonst sind
+sie nicht nachgewiesen. Kabel in Reihe hinter einer Schutzeinrichtung werden addiert, und
+jedes muss der Energie standhalten, die an seinem Anfang durchgelassen wird; wo die
+Zeichnung die Reihenfolge nicht zeigt (parallel, im Ring), sind sie nicht nachgewiesen.
+Hinter einem Überlastrelais zählt dessen Einstellung; auch die Drähte davor dürfen nach der
+Einstellung bemessen sein, müssen aber der Energie standhalten, die die Schutzeinrichtung
+vor ihnen durchlässt. Ein Relais oder Motorschutzschalter, der sich nur auf mehr als das
+1,2-Fache des Stroms seiner Motoren einstellen lässt, ist ein Fehler (eine Grenze von
+OpenECraft, nicht einer Norm), ab dem 1,05-Fachen eine Warnung. Der Strom eines
+Motors ist der seines Artikels oder der am Betriebsmittel eingetragene *Bemessungsstrom*. Der Befehl `size_wires`
+ersetzt einen zu kleinen Querschnitt, auch einen von Hand eingegebenen, und nennt die Drähte
+nicht, die es nicht dimensionieren kann.
+
+Ein redundantes Teilsystem (Kategorie 3 oder 4) nennt die Betriebsmittel seines zweiten
+Kanals oder gibt mit *Identisch* an, dass seine Betriebsmittel doppelt eingebaut sind; ein
+neues Teilsystem beginnt ohne Kategorie, ohne DCavg und ohne Maßnahmen gegen Ausfälle
+gemeinsamer Ursache. Die Testeinrichtung der Kategorie 2 wird nicht geprüft.
 
 **Elektrische Berechnungen und Nachweise** (*Werkzeuge › Elektrische Berechnungen…*):
 - *Versorgung*: Spannung, Netzform (TN-S, TN-C, TN-C-S, TT, IT), größter und kleinster
@@ -88,7 +161,7 @@ Einstellbereich), zählt der größere der beiden Ströme, mit einer Meldung.
   Einspeisung) mit seinem `Rated short-time withstand current: 25 kA 1 s` (`Icw`;
   darüber zählt die Energie, die das vorgelagerte Schutzorgan durchlässt) und `Rated
   peak withstand current: 52.5 kA` (`Ipk`), und die Bemessungsströme der gespeisten
-  Betriebsmittel mit dem Belastungsfaktor gegen seinen `Rated current`;
+  Betriebsmittel mit dem Gleichzeitigkeitsfaktor gegen seinen `Rated current`;
 - *Bemessungswerte der Schaltgerätekombination (IEC 61439)* (IEC 61439-1, -2): jede
   Schaltgerätekombination des Schaltschrankaufbaus (eine Anreihung oder ein einzelner
   Schrank) mit den in ihren Eigenschaften angegebenen Bemessungswerten
@@ -141,7 +214,7 @@ Einstellbereich), zählt der größere der beiden Ströme, mit einer Meldung.
   Netzes mit Wirk- / Scheinleistung und Strom (`Power`, `Current`, `Power factor`,
   `Efficiency`; ein Netzgerät mit einer Bemessung in VA als Scheinleistung),
   die Last jeder Schutzeinrichtung (ihr am stärksten belasteter Außenleiter,
-  jeder mit dem Belastungsfaktor seiner eigenen Lasten; eine Last zwischen
+  jeder mit dem Gleichzeitigkeitsfaktor seiner eigenen Lasten; eine Last zwischen
   zwei Außenleitern zählt auf beiden, mit der Außenleiterspannung, auch in
   den Außenleiterströmen und der Unsymmetrie), Bedarf mit dem
   Bemessungsbelastungsfaktor der IEC 61439-1 (Tabelle 101) oder einem eingestellten

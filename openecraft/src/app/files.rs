@@ -1208,6 +1208,7 @@ impl App {
                 PartsAction::ImportMacros(text) => self.import_macros(ctx, &text),
                 PartsAction::ImportForms(text) => self.import_forms(ctx, &text),
                 PartsAction::Message(m) => self.notify(ctx, m),
+                PartsAction::EditSymbol(key) => self.edit_symbol(key),
                 PartsAction::ResetDatabase => self.reset_parts_database(ctx),
             }
         }

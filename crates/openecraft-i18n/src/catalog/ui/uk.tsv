@@ -65,6 +65,7 @@ Fits these parts	Підходить до цих виробів
 Floor mounting	Монтаж на підлогу
 Front cutout	Фронтальний виріз
 Front cutouts	Фронтальні вирізи
+Function type {}	Тип функції {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Функції, які надає виріб. Використовуються для вибору пристрою, зображення контактів (резервні контакти), перевірки проєкту та призначення позначень підключень. Позначення перелічуються в порядку підключень символу, розділені пробілами.
 Further prices	Інші ціни
 Generate from function template	Створити із шаблону функцій
@@ -92,6 +93,7 @@ Loading favorites…	Завантаження вибраного…
 Loading the history…	Завантаження журналу…
 Loading users…	Завантаження користувачів…
 Loading {}…	Завантаження {}…
+Makes it the main function, which is placed when no variant is chosen	Робить його головною функцією, яка розміщується, коли варіант не вибрано
 Mark for adding to the parts database	Позначити для додавання до бази даних виробів
 Max. mm²	Макс. мм²
 Min. mm²	Мін. мм²
@@ -109,6 +111,7 @@ Open GitHub issue form	Відкрити форму issue на GitHub
 Open datasheet	Відкрити технічний паспорт
 Open in the browser	Відкрити в браузері
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft не використовує відстеження та аналітику. Ваші проєкти залишаються там, де ви їх зберігаєте; розробникам OpenECraft нічого не надсилається.
+Opens it in the symbol editor; a change shows on every placement in the project	Відкриває його в редакторі символів; зміну видно на кожному розміщенні в проєкті
 Opens your browser and copies the report for you to paste into the GitHub issue form.	Відкриває браузер і копіює звіт, щоб ви вставили його у форму issue на GitHub.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Відкриває браузер із заповненим звітом і копіює його. Перевірте й надішліть його на GitHub.
 Other languages	Інші мови
@@ -153,6 +156,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	Знімок е�
 Select a part to see its details.	Виберіть виріб, щоб переглянути відомості про нього.
 Select a row, then click into the view to place it.	Виберіть рядок, потім клацніть у вигляді, щоб розмістити точку підключення.
 Server revision	Ревізія сервера
+Set as default	Зробити типовим
 Show everything (Home)	Показати все (Home)
 Signing out…	Вихід…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Виконує вхід через Cloudflare Access у веббраузері й зберігає вхід для цього користувача Windows; його використовують OpenECraft, командний рядок і MCP. Вихід видаляє його.
@@ -161,6 +165,8 @@ Stands on the floor of a room	Стоїть на підлозі приміщен�
 Stands on the floor of a room, like pumps, tanks and compressors	Стоїть на підлозі приміщення, як насоси, баки та компресори
 Steps to reproduce (optional)	Кроки для відтворення (необов'язково)
 Successor {}	Наступник {}
+Symbol variants	Варіанти символу
+Symbols already placed stay as they are; another import of the part does not bring the variant back	Уже розміщені символи лишаються як є; повторний імпорт виробу не повертає варіант
 Take {} values from the technical data	Перенести значення з технічних даних ({})
 Technical details	Технічні дані
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D-фронтальний вигляд використовується у фронтальному вигляді шафи та на сторінках плану монтажу, 3D-модель – у 3D-вигляді шафи. Обидва підганяються під дані монтажу (ширина × висота × глибина).
@@ -172,9 +178,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Керування виробами не встановлює файли cookie. Адреса сервера та ваші параметри зберігаються у сховищі вашого браузера; очищення даних сайту в браузері видаляє їх. Токен доступу та ваш пароль не зберігаються.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Керування виробами не використовує відстеження та аналітику; розробникам OpenECraft нічого не надсилається.
 The parts server has no library {} yet	На сервері виробів ще немає бібліотеки {}
+The project does not have this symbol yet: place the variant first	У проєкті ще немає цього символу: спершу розмістіть варіант
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	Звіт містить версію, систему й кількість елементів відкритого проєкту, але не вміст проєкту. Перевірте дані, перш ніж ділитися ними.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Знімок екрана не додається сам: скопіюйте або збережіть його, а потім додайте у форму issue на GitHub.
 The successor is not in this parts list	Наступника немає в цьому списку виробів
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	Символи макросу EPLAN виробу. Те, що тут задано або вилучено, зберігається під час повторного імпорту виробу.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Вебредактор не встановлює файли cookie. Він зберігає ваші параметри та дані для відновлення вашої роботи у сховищі вашого браузера; очищення даних сайту в браузері видаляє їх.
 This part is an accessory	Цей виріб — приладдя
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	Щоб знайти оновлення, OpenECraft під час запуску запитує в GitHub останній випуск, якщо ви не вимкнете це в параметрах; при цьому GitHub отримує IP-адресу вашого комп’ютера.

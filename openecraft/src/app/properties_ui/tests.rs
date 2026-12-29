@@ -518,3 +518,40 @@ fn a_click_for_the_window_is_given_back_and_a_change_is_a_step_of_the_pane() {
     assert!(matches!(out.action, Some(Action::Export)));
     assert_eq!(project(&session), before);
 }
+
+#[test]
+fn the_item_number_of_a_definition_is_one_step_and_one_of_a_built_in_definition_is_refused() {
+    let mut session = session();
+    let mut st = PropertiesUi::default();
+    let number = |s: &Session| functions::get(&s.prj, "user.relay").unwrap().number.clone();
+    let shipped = functions::builtin().iter().find_map(|d| functions::number(&d.key)).unwrap();
+    let step = |n: &str| Step::Number("user.relay".into(), n.into());
+    refused(&mut session, &plugins(), &mut st, step(shipped));
+    refused(&mut session, &plugins(), &mut st, step("1"));
+    let own = format!("{}.990", shipped.rsplit_once('.').unwrap().0);
+    one_step(&mut session, &mut st, "set_item_number", step(&own));
+    assert_eq!(number(&session), own);
+    one_step(&mut session, &mut st, "set_item_number", step(""));
+    assert!(number(&session).is_empty());
+}
+
+#[test]
+fn an_item_number_is_given_when_its_field_is_left() {
+    let session = session();
+    let ctx = egui::Context::default();
+    let (mut field, mut given) = (None, Vec::new());
+    let key = |key| egui::Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    for events in [vec![], vec![], vec![egui::Event::Text("1.2".into())], vec![key(egui::Key::Enter)], vec![]] {
+        if let Some(id) = field.take() {
+            ctx.memory_mut(|m| m.request_focus(id));
+        }
+        ctx.run_ui(egui::RawInput { events, ..Default::default() }, |ui| {
+            if given.is_empty() {
+                field = Some(ui.scope_id().with(("item_number", "symbol", "k")).with("field"));
+            }
+            given.push(number_row(ui, &session.prj, "symbol", "k", ""));
+        })
+        .drop_without_applying_deltas();
+    }
+    assert_eq!(given.into_iter().flatten().collect::<Vec<_>>(), ["1.2"]);
+}

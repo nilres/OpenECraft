@@ -848,7 +848,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Apparaten gaan terug naar de te plaatsen apparaten
 Devices in the box: {}	Apparaten in het kader: {}
 Devices of a channel	Apparaten van een kanaal
-Devices of the second channel; empty = like the first	Apparaten van het tweede kanaal; leeg = zoals het eerste
 Devices of {}	Apparaten van {}
 Devices placed on the page get its structure; their tags are shown without it.	Apparaten die op de pagina worden geplaatst, krijgen de structuur ervan; hun aanduidingen worden zonder die structuur getoond.
 Devices to place	Te plaatsen apparaten
@@ -1450,6 +1449,7 @@ Inverter or charge controller (devices with PV input data)	Omvormer of laadregel
 Isolines	Isolijnen
 It stands through the working plane: the points in it are no part of the plane	Het staat dwars door het werkvlak: de punten erin maken geen deel uit van het vlak
 It takes the place of the bundled template of this name.	Deze vervangt de meegeleverde sjabloon met deze naam.
+Item number	Itemnummer
 Items copied: {}	Gekopieerde elementen: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Gekopieerde elementen: {} (weggelaten apparaten: {}, een apparaat wordt maar één keer geplaatst)
 Items cut: {}	Geknipte elementen: {}

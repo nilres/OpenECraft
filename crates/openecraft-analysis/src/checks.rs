@@ -1428,7 +1428,7 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
 }
 
 /// Jumper links that are loose, run in a circle or have a kind their terminal does not take,
-/// terminal parts of a strip no terminal uses, PLC addresses and symbolic addresses used more than once.
+/// terminal parts of a strip no terminal uses, PLC addresses and symbolic addresses used more than once, safety channel pairs without one active point.
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     use openecraft_core::strips::LinkProblem;
     let mut v = Vec::new();
@@ -1465,6 +1465,17 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     for (symbol, points) in openecraft_core::plc::duplicate_symbols(prj, nl) {
         let addresses: Vec<&str> = points.iter().map(|p| p.address.as_str()).collect();
         v.push(openecraft_core::issue!(Severity::Error, Some((points[1].page, points[1].id)), "Symbolic address {} used by {} points: {}", symbol, points.len(), addresses.join(", ")).discriminated(format!("symbol|{symbol}")));
+    }
+    let points = openecraft_core::plc::points(prj, nl);
+    for ((card, channel), pair) in openecraft_core::plc::safety_pairs(&points) {
+        let active = pair.iter().filter(|p| p.active).count();
+        let at = Some((pair[0].page, pair[0].id));
+        let ids = pair.iter().map(|p| p.id);
+        if active == 0 {
+            v.push(openecraft_core::issue!(Severity::Warning, at, "Safety channel pair {} of card {} has no active point", channel, card).about(ids).discriminated(format!("safety|{card}|{channel}")));
+        } else if active > 1 {
+            v.push(openecraft_core::issue!(Severity::Warning, at, "Safety channel pair {} of card {} has {} active points", channel, card, active).about(ids).discriminated(format!("safety|{card}|{channel}|{active}")));
+        }
     }
     v
 }

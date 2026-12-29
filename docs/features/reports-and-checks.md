@@ -95,7 +95,10 @@ tags (*Tags shown as*: full tag, location and device …), the tree of a report 
 one (*As a tree*) and the graphical form or the table; these settings are the page's own, also on the pages
 of a report block. *Form* comes first: with the graphic only the columns it can leave
 out are offered (in the terminal diagram the potential, the function text and the
-location), and hidden ones are left out of the graphic too. Texts too long for their column are wrapped (up to three lines).
+location), and hidden ones are left out of the graphic too. The aspects chosen hold for every
+device tag in the columns of the report and in the graphic, also with a connection point
+(`-X1:3` for `=A1+CAB1-X1:3`); groups, filters and links go by the full tag, and function texts
+and the texts of markers stay as they are. A report without device tags refuses `tag_parts`. Texts too long for their column are wrapped (up to three lines).
 *Continue on following pages* (`continue_report_page`) adds pages after the page for
 the rows that do not fit and removes them again when the rows shrink (the page becomes
 a report block that follows the project); *Every group on pages of its own* gives

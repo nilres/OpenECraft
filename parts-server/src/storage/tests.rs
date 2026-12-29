@@ -813,3 +813,15 @@ fn the_macro_of_a_part_is_stored() {
     let plain = Part { eplan_variants: vec![serde_json::json!({ "symbol": "S" }).into()], ..part("PLAIN.1") };
     assert!(!serde_json::to_string(&split_models(&plain).1).unwrap().contains("native_macro"));
 }
+
+#[test]
+fn the_choices_among_the_symbol_variants_are_stored() {
+    let variant = |key: &str| serde_json::json!({ "symbol": { "key": key, "pins": [{ "label": "1" }] } }).into();
+    let mut full = Part { eplan_variants: vec![variant("a"), variant("b")], ..part("CHOICE.1") };
+    assert!(full.set_default_eplan_variant("b") && full.remove_eplan_variant("a"));
+    for mut store in stores() {
+        store.put_parts("u", vec![full.clone()]).unwrap();
+        let read = store.get("CHOICE.1").unwrap().unwrap();
+        assert_eq!((read.eplan_variants, read.eplan_choices), (full.eplan_variants.clone(), full.eplan_choices.clone()));
+    }
+}

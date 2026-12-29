@@ -101,7 +101,14 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   servidor: ninguna lista, página o petición las muestra, solo llega a ellas quien puede
   leer el directorio de datos. Al eliminar un proyecto se eliminan también sus copias. Un
   administrador puede eliminar una copia que ya nadie necesite.
-- **Restaurar una copia así:** detenga el servidor, saque `<name>` y `<name>.state.json` del
+- **Archivos que otro programa cambió:** antes de que un guardado reemplace archivos así, el servidor los conserva tal como
+  están, con sus rutas, en `.backups/<name>/changed-<revision>/` en el directorio de datos (`<revision>` es la del guardado;
+  `changed-<revision>.1` cuando ese nombre contiene otros archivos). La *Vista general* indica el lugar y el tamaño. Si no se
+  puede hacer la copia, el guardado falla y no se reemplaza nada. Solo una versión escrita en el instante en que los archivos
+  ocupan su lugar se reemplaza sin copia. La copia solo contiene los archivos reemplazados, no es un
+  proyecto: para recuperar algo, compárelos con los del proyecto. El servidor no elimina ninguna de estas copias mientras
+  exista el proyecto: un administrador elimina las que nadie necesite.
+- **Restaurar una copia anterior a un nuevo formato de archivo:** detenga el servidor, saque `<name>` y `<name>.state.json` del
   directorio de datos, copie la carpeta `<name>` y el archivo `<name>.state.json` (si
   existe) de `.backups/<name>/format<N>/` al directorio de datos e inicie la versión del
   servidor que usaba antes. Faltarán entonces todos los cambios hechos desde la copia. La

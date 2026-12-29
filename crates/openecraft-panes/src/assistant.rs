@@ -354,8 +354,12 @@ impl Assistant {
         let tag = std::process::id().to_string();
         let setup = program::Setup { url: &url, token: &self.program_token, model: &p.model, session: session.as_deref(), tag: &tag, prompt: &input };
         let Some(launch) = program::launch(p.kind, &setup) else { return };
+        let Some(folder) = openecraft_client::places::agent_dir() else {
+            self.agent.fail(openecraft_i18n::tr("The agent programs need a home folder for their files.").to_string());
+            return;
+        };
         let c = ctx.clone();
-        let started = program::find(&p.program, name).and_then(|path| Run::start(&path, &launch, &program::folder(), Arc::new(move || c.request_repaint())));
+        let started = program::find(&p.program, name).and_then(|path| Run::start(&path, &launch, &folder, Arc::new(move || c.request_repaint())));
         match started {
             Ok(run) => self.run = Some(run),
             Err(e) => self.agent.fail(e),

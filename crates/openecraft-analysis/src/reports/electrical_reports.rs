@@ -18,10 +18,6 @@ pub(crate) fn num(v: f32, digits: usize) -> String {
     }
 }
 
-pub(crate) fn ok(good: bool) -> String {
-    if good { tr("OK") } else { tr("Not OK") }.to_string()
-}
-
 pub(super) fn short_circuit(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Device"), 0.8),
@@ -34,9 +30,13 @@ pub(super) fn short_circuit(prj: &Project, nl: &Netlist, conns: &[Connection]) -
         (tr_const!("Ik1 min (A)"), 0.7),
         (tr_const!("Disconnection (s)"), 0.8),
         (tr_const!("Permitted (s)"), 0.7),
-        (tr_const!("Result"), 0.6),
+        (tr_const!("Result"), 0.7),
+        (tr_const!("Missing data and assumptions"), 2.0),
     ]);
-    for f in openecraft_core::shortcircuit::faults(prj, nl, conns) {
+    t.other_tag_columns = vec![0, 3, 6, 11];
+    let texts = |list: Vec<openecraft_core::issue::IssueText>| list.iter().map(|t| t.text()).collect::<Vec<_>>().join("; ");
+    let (faults, unknown) = openecraft_core::shortcircuit::calculate(prj, nl, conns);
+    for f in faults {
         let p = &f.protection;
         let disconnection = if f.residual.is_some() {
             tr_fmt!("RCD {} mA", f.residual.unwrap_or(0.0))
@@ -64,10 +64,18 @@ pub(super) fn short_circuit(prj: &Project, nl: &Netlist, conns: &[Connection]) -
                 num(f.ik_min_end, 0),
                 disconnection,
                 f.limit.map(|l| num(l, 2)).unwrap_or_else(|| "–".into()),
-                ok(f.is_ok()),
+                f.verdict().title().into(),
+                texts([f.missing(), f.assumptions()].concat()),
             ],
             Some(f.target),
         );
+    }
+    for f in unknown {
+        let mut row = vec!["–".to_string(); 12];
+        row[0] = f.device.clone();
+        row[10] = openecraft_core::issue::Verdict::NotVerified.title().into();
+        row[11] = tr_fmt!("{}: not verified, rated current missing", f.device);
+        t.push(row, Some((f.page, f.symbol)));
     }
     t
 }
@@ -81,6 +89,7 @@ pub(super) fn selectivity(prj: &Project, nl: &Netlist, conns: &[Connection]) -> 
         (tr_const!("Selectivity"), 0.8),
         (tr_const!("Basis"), 1.0),
     ]);
+    t.other_tag_columns = vec![0, 1];
     for s in openecraft_core::shortcircuit::selectivity(prj, nl, conns) {
         let grade = if s.is_total() { tr("Total") } else { tr("Partial") };
         t.push(vec![s.upstream.clone(), s.downstream.clone(), num(s.limit, 0), num(s.ik, 0), grade.into(), s.basis.title().into()], Some(s.target));
@@ -117,7 +126,7 @@ fn board_name(prj: &Project, tag: &str) -> String {
 /// with type or cross-section, in schematic order; those of its circuit that leave the
 /// board (start at no device of the circuit's rooms, e.g. at its terminals) when it
 /// has any, the cross-section of its wires otherwise.
-pub(super) fn outgoing_cables(prj: &Project, conns: &[Connection], turned: &std::collections::BTreeSet<u64>, tag: &str, circuit: Option<&openecraft_core::installation::Circuit>) -> Vec<String> {
+pub(super) fn outgoing_cables(prj: &Project, conns: &[Connection], turned: &openecraft_core::sizing::FeedSides, tag: &str, circuit: Option<&openecraft_core::installation::Circuit>) -> Vec<String> {
     let of_circuit: Vec<String> = circuit
         .map(|c| c.legs.iter().filter(|l| !l.cable.is_empty() && c.device(&l.from).is_none()).map(|l| format!("{} {}", l.cable, l.cable_type).trim().to_string()).collect())
         .unwrap_or_default();
@@ -260,7 +269,7 @@ struct Item<'a> {
 /// The nets of the line side (odd designations; every pin without designations) and of
 /// the load side (even designations) of the schematic symbols of `tag`; the other way
 /// round for a device fed at its even designations (`turned`).
-fn sides_of(prj: &Project, nl: &Netlist, turned: &std::collections::BTreeSet<u64>, tag: &str) -> (std::collections::BTreeSet<usize>, std::collections::BTreeSet<usize>) {
+fn sides_of(prj: &Project, nl: &Netlist, turned: &openecraft_core::sizing::FeedSides, tag: &str) -> (std::collections::BTreeSet<usize>, std::collections::BTreeSet<usize>) {
     let (mut line, mut load) = (std::collections::BTreeSet::new(), std::collections::BTreeSet::new());
     for s in prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == tag) {
         for pin in 0..s.pins.len() {
@@ -417,6 +426,7 @@ pub(super) fn board_overview(prj: &Project, nl: &Netlist, conns: &[Connection]) 
         (tr_const!("Location"), 0.6),
     ]);
     t.tag_columns = vec![1, 5];
+    t.other_tag_columns = vec![8];
     t.tree_column = Some(1);
     let feeds = openecraft_core::electrical::feeds(prj, nl);
     let turned = openecraft_core::sizing::fed_at_even(prj, nl);

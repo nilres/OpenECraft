@@ -90,9 +90,11 @@ tested.
 - **Slice 2, part 3 (built):** `Registry::numbering_schemes` (`numbering_schemes` of `describe`): schemes of plugins,
   data only, listed by `list_numbering_schemes` under `offered` and copied into the project by `set_numbering_scheme`
   with `scheme`, so that no project depends on a plugin for its numbers.
-- **Slice 2, part 4:** numbers of macros (their library is the user's, not
-  the project's); the project feature `item_numbers`; setting the number in the symbol editor and the function
-  definition dialog; editing a scheme in the generic editor of the scheme kinds (#1126).
+- **Slice 2, part 4 (built):** the item number in the properties of the Symbol editor and of a project function
+  definition, set with `set_item_number`.
+- **Slice 2, part 5:** numbers of macros (their library is the user's, not
+  the project's); the project feature `item_numbers`; editing a scheme in the generic editor of the scheme kinds
+  (#1126).
 - **Slice 3:** the device list by product group; the Forms pane by frame and form numbers.
 - **Slice 4:** sort keys for drag-to-reorder in the tree; the item number as the key 3.6 resolves by.
 - **Slice 5:** the website's symbol pages by segment, with redirects from the old addresses.
