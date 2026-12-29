@@ -245,7 +245,7 @@ fn both_netlists_and_the_wire_ends_stay_the_same_arcs_while_they_are_equal() {
     assert!(!first.netlist.nets.is_empty() && !first.open.nets.is_empty() && first.ends.points().next().is_some());
     let same = |an: &Analysis| [Arc::ptr_eq(&first.netlist, &an.netlist), Arc::ptr_eq(&first.open, &an.open), Arc::ptr_eq(&first.ends, &an.ends)];
 
-    // An edit of a page that changes no net: both netlists are put together again, come out equal and stay the same `Arc`s.
+    // An edit of a page that changes no net: no netlist is put together again, and both stay the same `Arc`s.
     let runs = cache.recomputed("netlist");
     let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && p.wires.len() > 1).unwrap();
     prj.pages[page].description.push('x');
@@ -253,7 +253,7 @@ fn both_netlists_and_the_wire_ends_stay_the_same_arcs_while_they_are_equal() {
     let mut beside = cache.clone();
     for cache in [&mut cache, &mut beside] {
         let an = analysed(&prj, cache, &report);
-        assert_eq!(cache.recomputed("netlist"), runs + 2, "the edit makes the query run, for each netlist");
+        assert_eq!(cache.recomputed("netlist"), runs, "the scans of the page came out equal");
         assert_eq!(same(&an), [true; 3]);
         assert!(Arc::ptr_eq(&table, &an.report(&prj, ReportId::new("nets")).unwrap()));
         assert_eq!(an.reports_computed(), 1);

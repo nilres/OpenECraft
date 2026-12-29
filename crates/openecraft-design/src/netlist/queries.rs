@@ -10,9 +10,11 @@
 //! - `page_scan(page, bridge)`: what [`PageScan::new`] finds on one schematic page; reads the
 //!   page, the symbol library and, for a page with terminals on the block of another, the
 //!   bottom terminals of those blocks (`block_bases` of the page, [`BlockBases`]) only.
-//! - `netlist(bridge)`: the scans joined ([`Netlist::assemble`]). A page edit that leaves its
-//!   scan equal (a symbol moved without touching anything) recomputes the scan and the
-//!   netlist, and stops there when the netlist is equal too.
+//! - `page_scans(bridge)`: the scans of all pages, equal while a netlist joins them alike ([`PageScan::joins_alike`]):
+//!   another device tag leaves them equal. `pin_views(bridge)`: what the pin views join, by the tags and designations
+//!   of devices ([`Views`]); without a view it reads no more than `page_scans`.
+//! - `netlist(bridge)`: the scans joined ([`Netlist::assemble`]). It reads no page: an edit that leaves the scan of its
+//!   page equal (a symbol moved, with its wires or without touching anything) scans that page again and joins nothing.
 //! - `page_connections(page)`: the page as the connections read it, the placement of the
 //!   symbols none of which connects to anything set aside, so that moving one does not
 //!   change it.
@@ -74,6 +76,8 @@ impl PartialEq for Host {
 
 const HOST: Query<(), Host> = Query { name: "scan_host", run: host };
 const SCAN: Query<(u64, u64), PageScan> = Query { name: "page_scan", run: page_scan };
+const SCANS: Query<u64, Scans> = Query { name: "page_scans", run: page_scans };
+const VIEWS: Query<u64, Views> = Query { name: "pin_views", run: pin_views };
 const NETLIST: Query<u64, Netlist> = Query { name: "netlist", run: netlist };
 const PAGE_CONNECTIONS: Query<(u64, u64), Page> = Query { name: "page_connections", run: page_connections };
 const PAGE_UNDRAWN: Query<u64, Page> = Query { name: "page_undrawn", run: page_undrawn };
@@ -168,20 +172,58 @@ fn page_scan(db: &Db, (key, bridge): (u64, u64)) -> Result<PageScan, Error> {
     Ok(PageScan::new(&host.0, &page, bridge == 1, &bases))
 }
 
-fn netlist(db: &Db, bridge: u64) -> Result<Netlist, Error> {
-    let pages = db.input::<(), Pages>("pages", &())?;
-    let mut scans = Vec::new();
-    let mut held: Vec<Option<Arc<Arc<Page>>>> = vec![None; pages.len()];
-    for (pi, &(key, schematic)) in pages.iter().enumerate() {
-        if schematic {
-            scans.push((pi, db.get(&SCAN, (key, bridge))?));
-            held[pi] = Some(page(db, key)?);
-        }
+/// The scans of the schematic pages (page index, scan), equal while a netlist joins them alike: one kept for an equal one
+/// may have other tags and designations of devices.
+struct Scans {
+    bridge: bool,
+    pages: Vec<(usize, Arc<PageScan>)>,
+}
+
+impl PartialEq for Scans {
+    fn eq(&self, other: &Self) -> bool {
+        let alike = |a: &Arc<PageScan>, b: &Arc<PageScan>| Arc::ptr_eq(a, b) || a.joins_alike(b, self.bridge);
+        self.bridge == other.bridge && self.pages.len() == other.pages.len() && self.pages.iter().zip(&other.pages).all(|(a, b)| a.0 == b.0 && alike(&a.1, &b.1))
     }
+}
+
+fn page_scans(db: &Db, bridge: u64) -> Result<Scans, Error> {
+    let list = db.input::<(), Pages>("pages", &())?;
+    let mut pages = Vec::with_capacity(list.len());
+    for (pi, &(key, _)) in list.iter().enumerate().filter(|(_, (_, schematic))| *schematic) {
+        pages.push((pi, db.get(&SCAN, (key, bridge))?));
+    }
+    Ok(Scans { bridge: bridge == 1, pages })
+}
+
+fn pin_views(db: &Db, bridge: u64) -> Result<Views, Error> {
+    if db.get(&SCANS, bridge)?.pages.iter().all(|(_, scan)| scan.shown.is_empty()) {
+        return Ok(Views::default());
+    }
+    // The tags and designations of now, which the scans kept in `page_scans` may not have.
+    let scans = page_scans(db, bridge)?;
+    let list = db.input::<(), Pages>("pages", &())?;
+    Ok(Views::new(&scans.pages, &|pi| page(db, list[pi].0).ok().map(|p| Arc::clone(&*p))))
+}
+
+fn netlist(db: &Db, bridge: u64) -> Result<Netlist, Error> {
+    let (scans, views) = (db.get(&SCANS, bridge)?, db.get(&VIEWS, bridge)?);
     let jumpers = if bridge == 1 { (*db.input::<(), Jumpers>("jumpers", &())?).clone() } else { Vec::new() };
     let rails = if bridge == 1 { (*db.input::<(), Rails>("rails", &())?).clone() } else { Vec::new() };
     let mates = if bridge == 1 { (*db.input::<(), Mates>("plug_mates", &())?).clone() } else { Vec::new() };
-    Ok(Netlist::assemble(bridge == 1, &scans, &|pi| &***held[pi].as_ref().expect("page of a scan"), &jumpers, &rails, &mates))
+    Ok(Netlist::assemble(bridge == 1, &scans.pages, &views, &jumpers, &rails, &mates))
+}
+
+/// Whether the terminals the jumpers and the PE rails of the strips of `prj` join ([`crate::strips::jumper_groups`],
+/// [`crate::strips::rail_groups`]) are those of before, when its pages `changed` (as they were, as they are) are all that
+/// changed: these pages have the symbols of such strips they had, wherever they are drawn.
+fn groups_stay<'a>(prj: &Project, mut changed: impl Iterator<Item = (&'a Page, &'a Page)>) -> bool {
+    let strips: HashSet<&str> = prj.strips.iter().filter(|(_, d)| d.pe_rail || !d.links.is_empty()).map(|(tag, _)| tag.as_str()).collect();
+    strips.is_empty()
+        || changed.all(|(was, now)| {
+            let on = |page: &'a Page| page.symbols.iter().filter(|s| strips.contains(s.tag.as_str())).collect::<Vec<&SymbolInst>>();
+            let (a, b) = (on(was), on(now));
+            prj.analysed(was) == prj.analysed(now) && a.len() == b.len() && a.iter().zip(&b).all(|(a, b)| page_edit::moved_only(a, b))
+        })
 }
 
 /// Symbols whose pins touch nothing and are alone on their nets in both netlists.
@@ -662,6 +704,7 @@ impl NetQueries {
     pub fn sync_changed(&mut self, prj: &Project, changes: Option<&ChangeSet>) {
         self.mark = self.db.recomputed(SCAN.name);
         self.compared = 0;
+        let synced = self.devices.is_some();
         let standards = prj.standards.of_symbols();
         if self.symbols.as_ref().is_none_or(|(symbols, by)| !symbols.same_snapshot(&prj.symbols) || *by != standards) {
             let drawn = (prj.symbols.clone(), standards);
@@ -683,10 +726,6 @@ impl NetQueries {
         if changes.is_none_or(ChangeSet::beyond_pages) {
             self.db.set_input("plug_mates", &(), crate::model::plugs::coupled(prj), Durability::High);
         }
-        // The terminals of a PE rail and the keys of jumpered terminals are on the pages: looked at after every change
-        // (equal: no new revision).
-        self.db.set_input("jumpers", &(), crate::strips::jumper_groups(prj), Durability::High);
-        self.db.set_input("rails", &(), crate::strips::rail_groups(prj), Durability::High);
         let mut list: Pages = Vec::with_capacity(prj.pages.len());
         let mut seen = HashSet::new();
         // The pages that changed or came, and those that changed or left as they were before.
@@ -710,6 +749,14 @@ impl NetQueries {
                 }
             }
             list.push((key, prj.analysed(p)));
+        }
+        // The terminals of a PE rail and the keys of jumpered terminals are on the pages: looked for on all of them unless
+        // the change left those of its pages as they were.
+        let same_list = self.order.len() == list.len() && self.order.iter().zip(&list).all(|(had, (key, _))| had == key);
+        let pages_only = synced && same_list && changes.is_some_and(|c| !c.beyond_pages());
+        if !pages_only || !groups_stay(prj, left.iter().map(|(key, was)| (&**was, &*self.pages[key]))) {
+            self.db.set_input("jumpers", &(), crate::strips::jumper_groups(prj), Durability::High);
+            self.db.set_input("rails", &(), crate::strips::rail_groups(prj), Durability::High);
         }
         // A removed page takes its input and the results read from it along.
         let gone: Vec<u64> = self.pages.keys().filter(|key| !seen.contains(*key)).copied().collect();

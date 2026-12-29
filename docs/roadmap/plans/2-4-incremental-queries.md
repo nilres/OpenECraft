@@ -229,6 +229,10 @@ of each edit is the 3D routing.
 Since #2342 the nets of a page read the pages they run over instead of all pages, so an edit that leaves the netlists
 equal (another tag) cuts the nets of the pages owning a net on the edited page only; and the 3D routing is kept without
 listing its routes while the connections and the devices of the symbols are the same. Not timed yet.
+A netlist reads the scans of the pages and no page (`page_scans`, `pin_views`), so a symbol moved with its wires, or without
+any, scans its page again and joins neither netlist; another device tag joins them only in a project with pin views. The
+terminals of the jumpers and PE rails are looked for on all pages only when a symbol of such a strip, the list of the
+pages or something beside the pages changed. Not timed yet.
 Left: an edit that changes a netlist cuts the nets of all pages again; the places in the panel layout and the drawn
 routes are looked up for all pages when a page changes; a potential over every page is read whole for an edit of any of
 them; a net with a terminal on another block, a page with a cable per connection or an ID used twice still reads the
