@@ -465,7 +465,8 @@ fn rules_of(db: &Db, k: u64) -> Result<Vec<RouteRule>, Error> {
     let wires = db.get(&WIRE_CONNS, k)?;
     let sub = &wires.0;
     let prj = project(db, &*db.get(&WIRE_PAGES, k)?, None)?;
-    let end = |p| crate::netlist::pin_designation(&prj, p);
+    let keys = crate::model::terminal_blocks::Keys::new(&prj);
+    let end = |p| crate::netlist::pin_designation_by(&prj, &keys, p);
     let wires: Vec<(String, String)> = sub.iter().map(|c| (end(c.a), end(c.b))).collect();
     let layout = crate::model::Layout { route_rules: (*rules).clone(), ..Default::default() };
     let by = WireRules::new(&layout);

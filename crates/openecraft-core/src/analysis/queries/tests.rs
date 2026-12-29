@@ -610,8 +610,8 @@ fn a_rule_for_a_net_that_nothing_named_before_reaches_its_wires() {
     assert_queries(&mut q, &prj, "potential");
 }
 
-/// The designation of a terminal on the block of another reads the pages of its strip: no search of all symbols for each,
-/// and the terminal at the bottom, on another page, is followed.
+/// The designation of a terminal on the block of another reads the pages of its strip, and the terminal at the bottom, on
+/// another page, is followed. Only the wiring of the line-up goes through its symbols, once.
 #[test]
 fn a_terminal_on_a_block_is_named_without_a_search_of_the_whole_project() {
     let mut prj = crate::sample::scale_project(70);
@@ -638,7 +638,7 @@ fn a_terminal_on_a_block_is_named_without_a_search_of_the_whole_project() {
     q.sync_changed(&prj, &conns, None);
     let walks = crate::properties::walks();
     let (ends, _) = (q.ends(&prj, &conns), q.wiring(&prj, &conns));
-    assert_eq!(crate::properties::walks(), walks, "no search of all symbols");
+    assert_eq!(crate::properties::walks(), walks + 1, "the symbols are gone through once, by the wiring");
     let named = |ends: &Ends, prj: &Project| ends.points().any(|p| p == crate::netlist::pin_designation(prj, at));
     assert!(named(&ends, &prj));
 
@@ -648,6 +648,42 @@ fn a_terminal_on_a_block_is_named_without_a_search_of_the_whole_project() {
     after.pages[last].symbols.last_mut().unwrap().label = label;
     assert_becomes(&mut q, &mut prj, after, "the bottom called like the terminal on it");
     assert!(crate::netlist::pin_designation(&prj, at) != before && named(&q.ends(&prj, &conns), &prj));
+}
+
+/// However many terminals of a strip stand on blocks, the wiring of a line-up goes through the symbols as often as for one.
+#[test]
+fn many_terminals_on_blocks_are_named_with_as_few_searches_as_one() {
+    let walks = |on_blocks: usize| {
+        let mut prj = crate::sample::demo_project();
+        let terminal = |p: &PinRef| {
+            let s = &prj.pages[p.page].symbols[p.sym];
+            s.tag == "-X1" && prj.symbol(&s.sym).is_some_and(|d| d.func == crate::symbols::Func::Terminal)
+        };
+        let wired: BTreeSet<(usize, usize)> = conns_of(&prj).iter().filter(|c| c.joint.is_empty()).flat_map(|c| [c.a, c.b]).filter(terminal).map(|p| (p.page, p.sym)).collect();
+        assert!(wired.len() > 2, "a strip with several wired terminals");
+        let (page, sym) = *wired.first().unwrap();
+        let mut bottom = prj.pages[page].symbols[sym].clone();
+        (bottom.id, bottom.label) = (prj.new_id(), "B".into());
+        bottom.pos.x -= 1000.0;
+        let id = bottom.id;
+        prj.pages[page].symbols.push(bottom);
+        for &(page, sym) in wired.iter().take(on_blocks) {
+            let s = &mut prj.pages[page].symbols[sym];
+            (s.block, s.level) = (id, Some(2));
+        }
+        let conns = Arc::new(conns_of(&prj));
+        let mut q = PanelQueries::default();
+        q.sync_changed(&prj, &conns, None);
+        let before = crate::properties::walks();
+        let (ends, (routed, open)) = (q.ends(&prj, &conns), q.wiring(&prj, &conns));
+        let walks = crate::properties::walks() - before;
+        let legacy = panel::virtual_wiring(&prj, &conns);
+        assert!(*ends == Ends::new(&prj, &conns) && routed == legacy.0 && *open == legacy.1, "as the legacy functions");
+        walks
+    };
+    let one = walks(1);
+    assert!(one > 0, "the wiring names the terminal on the block");
+    assert_eq!(walks(usize::MAX), one, "no search for each terminal");
 }
 
 /// A file can hold an ID twice: the first symbol of the project with it counts, here one of another device before the bottom
