@@ -4,7 +4,7 @@ use crate::params::{optional, optional_values, param, param_values, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::drawing::{given_values, input_text};
 use super::{add_ctx_commands, common, info, CtxSpec};
-use openecraft_core::config::instances::{self as pages, convert, Made, Pages, Run};
+use openecraft_core::config::instances::{self as pages, convert, Detached, Lost, Made, Object, Pages, Replaced, Run};
 use openecraft_core::config::{self, ConfigOption, Rule};
 use openecraft_core::macro_boxes::{live_items, MacroBox};
 use openecraft_core::macro_class::components::{component_tree, Node, State};
@@ -16,6 +16,7 @@ use openecraft_core::model::macro_class::Values;
 use openecraft_core::model::{Page, Project};
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
+use std::collections::BTreeSet;
 
 pub struct Configurator;
 
@@ -155,9 +156,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "generate_configuration",
-        help: tr_const!("Makes the pages of a configuration follow it, one for each component whose macro is a page: inserts what is missing, changes in place what no longer fits and deletes the pages whose component is gone, with the devices only they had. What was changed by hand, is released or switched off stays and is listed in conflicts with the reason: a symbol, a text or the description of a page that follows, or a whole page. Lists inserted, changed and deleted pages, kept_devices (changed by hand) and the components that fail"),
-        params: &[param("instance", Kind::Str, INSTANCE), optional("dry_run", Kind::Bool, tr_const!("Only list what a run would do, change nothing"))],
+        help: tr_const!("Makes the pages of a configuration follow it, one for each component whose macro is a page: inserts what is missing, changes in place what no longer fits and deletes the pages whose component is gone, with the devices only they had. What was changed by hand, is released or switched off stays and is listed in conflicts with the reason: a symbol, a text or the description of a page that follows, or a whole page; replace gives what it names the generated state. Lists inserted, changed and deleted pages, what was replaced, kept_devices (changed by hand) and the components that fail"),
+        params: &[
+            param("instance", Kind::Str, INSTANCE),
+            optional("replace", Kind::List, tr_const!("What was changed by hand and is to be as generated: ids of pages, symbols and texts, or entries of conflicts as they are listed ({\"id\": page, \"child\": key}; without child the page as a whole, with all that was changed on it)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list what a run would do, change nothing")),
+        ],
         run: |c, a| if a.flag("dry_run") { plan_configuration(c.project(), a) } else { c.edit(|p| generate_configuration(p, a)) },
+    },
+    CtxSpec {
+        name: "detach_generated",
+        help: tr_const!("Takes pages, or symbols, texts and descriptions on them, out of what a configuration generates: they are yours from then on, and no run lists, changes or draws them again. The component of a page is pinned as detached"),
+        params: &[param("objects", Kind::List, tr_const!("Ids of pages, symbols and texts, or entries of conflicts as generate_configuration lists them ({\"id\": page, \"child\": key}; an empty child: the description; without child the page as a whole)"))],
+        run: |c, a| c.edit(|p| detach_generated(p, a)),
     },
     CtxSpec {
         name: "delete_config_instance",
@@ -299,7 +310,7 @@ fn made_by(prj: &Project, a: &Args) -> Result<Value, String> {
         }
         (None, None, Some(tag), None) => {
             let tag = tag.trim();
-            let on = |p: &Page, b: Option<&MacroBox>| p.symbols.iter().any(|s| s.tag == tag && b.is_none_or(|b| b.items.contains(&s.id)));
+            let on = |p: &Page, b: Option<&MacroBox>| p.symbols.iter().any(|s| s.tag == tag && b.is_none_or(|b| b.generated_items().contains(&s.id)));
             if !prj.pages.iter().any(|p| on(p, None)) && !prj.unplaced_tags().any(|t| t == tag) {
                 return Err(not_found(tr_fmt!("No device {}", tag)));
             }
@@ -314,7 +325,7 @@ fn made_by(prj: &Project, a: &Args) -> Result<Value, String> {
             if found.is_empty() && number.is_none() {
                 return Err(not_found(tr_fmt!("No rule {}", key)));
             }
-            let mut devices: Vec<&str> = found.iter().flat_map(|(p, b)| p.symbols.iter().filter(|s| !s.tag.is_empty() && b.items.contains(&s.id))).map(|s| s.tag.as_str()).collect();
+            let mut devices: Vec<&str> = found.iter().flat_map(|(p, b)| p.symbols.iter().filter(|s| !s.tag.is_empty() && b.generated_items().contains(&s.id))).map(|s| s.tag.as_str()).collect();
             devices.sort_by(|a, b| openecraft_core::model::natural_cmp(a, b));
             devices.dedup();
             let pages: Vec<Value> = found.iter().map(|(p, b)| json!({ "page": p.name, "id": p.id, "macro": b.name, "variant": b.variant, "values": b.values, "items": live_items(p, b) })).collect();
@@ -391,12 +402,51 @@ fn pin_component(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn generate_configuration(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = instance_id(prj, a)?;
-    pages::generate(prj, id).map(|run| run_json(id, &run, false))
+    let replace = objects(prj, a, "replace")?;
+    pages::generate_replacing(prj, id, &Default::default(), &replace).map(|run| run_json(id, &run, false))
 }
 
 fn plan_configuration(prj: &Project, a: &Args) -> Result<Value, String> {
     let id = instance_id(prj, a)?;
-    pages::plan(prj, id, &Default::default()).map(|run| run_json(id, &run, true))
+    let replace = objects(prj, a, "replace")?;
+    pages::plan(prj, id, &Default::default(), &replace).map(|run| run_json(id, &run, true))
+}
+
+/// The objects the list `name` gives: ids, or entries of `conflicts`.
+fn objects(prj: &Project, a: &Args, name: &str) -> Result<BTreeSet<Object>, String> {
+    let list = a.value(name).and_then(Value::as_array);
+    list.into_iter()
+        .flatten()
+        .map(|v| {
+            let child = v.get("child").filter(|child| !child.is_null());
+            match (v.as_u64().or_else(|| v.get("id")?.as_u64()), child) {
+                (Some(id), None) => pages::object(prj, id),
+                (Some(page), Some(Value::String(child))) => Ok(Object { page, child: Some(child.clone()) }),
+                _ => Err(tr_fmt!("{} is no id and no entry of conflicts", v)),
+            }
+        })
+        .collect()
+}
+
+fn detach_generated(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let objects = objects(prj, a, "objects")?;
+    if objects.is_empty() {
+        return Err(tr_fmt!("Missing parameter: {}", "objects"));
+    }
+    let out = pages::detach(prj, &objects, &Default::default())?;
+    let shown = |(m, keys): &Detached| json!({ "path": m.path, "page": m.page, "id": m.id, "children": keys });
+    Ok(json!({ "detached": out.iter().map(shown).collect::<Vec<_>>() }))
+}
+
+/// Something that was replaced, with what it was.
+fn replaced_json(r: &Replaced) -> Value {
+    let (kind, child, item) = match &r.lost {
+        Lost::Page => ("page", None, None),
+        Lost::Child(key, item) => ("child", Some(key), *item),
+        Lost::Item(id) => ("item", None, Some(*id)),
+        Lost::Data => ("data", None, None),
+    };
+    json!({ "path": r.made.path, "page": r.made.page, "id": r.made.id, "kind": kind, "child": child, "item": item, "name": r.name, "was": r.was })
 }
 
 fn made_json(made: &[Made]) -> Vec<Value> {
@@ -409,7 +459,7 @@ fn run_json(id: u64, run: &Run, dry: bool) -> Value {
     let errors: Vec<Value> = run.errors.iter().map(|(path, e)| json!({ "path": path, "error": e })).collect();
     json!({
         "instance": id, "inserted": made_json(&run.inserted), "changed": made_json(&run.changed), "deleted": made_json(&run.deleted),
-        "conflicts": conflicts, "kept_devices": run.kept_devices, "errors": errors, "dry_run": dry
+        "conflicts": conflicts, "replaced": run.replaced.iter().map(replaced_json).collect::<Vec<_>>(), "kept_devices": run.kept_devices, "errors": errors, "dry_run": dry
     })
 }
 

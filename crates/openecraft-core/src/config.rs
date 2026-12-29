@@ -202,7 +202,7 @@ fn is_page_of(page: &Page, record: &MacroBox) -> bool {
 pub fn made_by(prj: &Project, id: u64) -> Option<Option<(&Page, &MacroBox)>> {
     let page = prj.pages.iter().find(|p| p.id == id || crate::ops::all_ids(p).contains(&id) || p.conn_defs.iter().any(|c| c.id == id))?;
     let item = page.conn_defs.iter().find(|c| c.id == id && c.hidden && c.line != 0).map_or(id, |c| c.line);
-    Some(page.generated_box().filter(|b| page.id == id || b.items.contains(&item)).map(|b| (page, b)))
+    Some(page.generated_box().filter(|b| page.id == id || b.generated_items().contains(&item)).map(|b| (page, b)))
 }
 
 #[cfg(test)]

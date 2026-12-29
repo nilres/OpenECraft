@@ -45,7 +45,7 @@ fn converts(prj: &Project, lib: &MacroLibrary) -> (Project, Converted) {
     assert!((&next.devices, &next.cables, &next.names) == (&prj.devices, &prj.cables, &prj.names));
     assert!(next.configuration.rules.is_empty() && next.whole_pages().all(|p| !p.is_of_rules()));
     if done.outdated.is_empty() {
-        assert_eq!(plan(&next, done.instance, &BTreeSet::new()).unwrap(), Run::default());
+        assert_eq!(plan(&next, done.instance, &BTreeSet::new(), &BTreeSet::new()).unwrap(), Run::default());
     }
     (next, done)
 }

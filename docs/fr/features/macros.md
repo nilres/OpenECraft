@@ -264,7 +264,22 @@ graphique ou l'appareil auquel appartient un symbole, quand le nouveau dessin n'
 ou un texte que vous avez modifié ou le raccorderait autrement, quand elle est validée ou
 désactivée par une option de projet, quand un point de connexion câblé disparaîtrait, ou quand
 elle serait supprimée et contient quelque chose que vous avez dessiné ou modifié. Avec `dry_run`,
-la commande liste seulement ce qu'une exécution ferait. Le contrôle *Pages des configurations*
+la commande liste seulement ce qu'une exécution ferait.
+
+Vous décidez pour chaque entrée de la liste. `replace` de `generate_configuration` nomme ce qui
+doit redevenir tel que généré : les ID de pages, de symboles et de textes, ou les entrées telles
+que listées. L'exécution écrase alors vos modifications et liste dans `replaced` ce qu'il y
+avait ; une page nommée entière retrouve tout ce qui y a été modifié, fils et graphiques compris,
+et une page dont le composant n'existe plus est supprimée avec ce que vous y avez dessiné,
+sauf si elle a aussi des commentaires, des dessins de référence ou quelque chose que vous avez
+retiré de l'ensemble généré. Une
+page validée, et une page où un fil que vous avez dessiné perdrait son point de connexion,
+restent quand même et sont listées avec la raison. `detach_generated` (`objects`, nommés de la
+même façon) fait l'inverse : un symbole, un texte, une description ou une page est à vous
+désormais, et aucune exécution ne le liste, ne le modifie ni ne le redessine. Le composant d'une
+telle page est fixé à `detached`.
+
+Le contrôle *Pages des configurations*
 trouve les configurations dont les pages sont obsolètes et les règles en erreur. Numéroter n'est pas une telle modification, et
 les identifiants de structure que vous avez changés restent tandis que le reste suit. Les
 données d'un appareil ou d'un câble que vous avez modifiées restent aussi. Un composant en erreur est listé et les autres sont générés. Une page que vous supprimez

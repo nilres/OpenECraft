@@ -1343,16 +1343,29 @@ has it and those it contains, optional when the project keeps them, `values`, `s
 component. These commands and `list_config_instances` answer with `id`, `name`, `macro`,
 `values`, `structure`, `section`, `pins`, `components` (how many are on) and `errors` (`path` and
 `error`); `show_component_tree` with `instance` in place of the macro gives the whole tree.
-`generate_configuration` (`instance`, `dry_run`) makes the pages follow the configuration and answers with
+`generate_configuration` (`instance`, `replace`, `dry_run`) makes the pages follow the configuration and answers with
 `inserted`, `changed` and `deleted` (`path`, `page` and `id`), `conflicts` (the same with the
 `reason`: pages that stay as they are, and symbols, texts and page descriptions changed by hand
 on pages that follow, with `child`, the key in the macro, `item`, its id, and `name`),
+`replaced` (what `replace` wrote over, see below),
 `kept_devices` (tags of devices and cables of deleted pages whose data was changed by hand and
 stays) and `errors`. With `dry_run` the answer is the same and nothing is changed; `batch` with
 `dry_run` lists the changes of every object. `made_by` answers for such a page
 with `instance`, `configuration` (its name) and `path` in place of `rule` and `number`.
 `delete_config_instance` (`instance`, `pages`: `keep` or `delete`, needed when there are generated
 pages) deletes the configuration and answers with their names. Each is one step.
+
+`replace` is a list of what is to be as generated although it was changed by hand: ids of pages,
+symbols and texts, or entries of `conflicts` as they are (`id`, the page, and `child`; an empty
+`child` is the description, none the page as a whole). Each entry of `replaced` has `path`,
+`page`, `id`, `kind` (`page`: deleted with what was on it; `child`: a symbol, a text or the
+description; `item`: another item; `data`: the data of a device or cable), `child`, `item`, `name`
+and `was`, the former values of the fields and properties that were others (empty for what had
+been deleted). What cannot be
+replaced stays in `conflicts` with the reason. `detach_generated` (`objects`: such a list) takes
+them out of the generated set in one step and answers with `detached`: `path`, `page`, `id` and
+`children`, the keys that were taken out, or null for the page, whose component is then pinned as
+`detached`.
 
 `convert_configurator` (`library`: the macro library with the macros of the rules, optional
 when the project has them, `name`) makes one macro and one configuration of the options and

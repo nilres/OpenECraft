@@ -9,8 +9,9 @@ use super::{hash, MacroBox};
 use crate::model::macro_box::{Print, Prints};
 use crate::model::properties::ValueMap;
 use crate::model::connection::ConnectionKey;
-use crate::model::{Cable, Page, Project, SymbolInst};
+use crate::model::{Cable, ConnDef, Page, Project, SymbolInst};
 use crate::structure::tag_fields::{self, Kind};
+use crate::structure::Dt;
 use crate::{ops, placements, properties};
 use serde::Serialize;
 use serde_json::{json, Map, Value};
@@ -46,6 +47,22 @@ impl Edits {
     pub fn items(&self, b: &MacroBox) -> BTreeSet<u64> {
         self.children.iter().filter_map(|key| b.children.get(key)).map(|c| c.item).collect()
     }
+
+    pub fn is_empty(&self) -> bool {
+        !self.page && !self.description && self.children.is_empty()
+    }
+
+    /// Whether the child `key` was changed; empty: the description.
+    pub fn has(&self, key: &str) -> bool {
+        if key.is_empty() { self.description } else { self.children.contains(key) }
+    }
+
+    /// Without the children `keys` (empty: the description).
+    pub fn without(mut self, keys: &BTreeSet<String>) -> Edits {
+        self.description &= !keys.contains("");
+        self.children.retain(|key| !keys.contains(key));
+        self
+    }
 }
 
 /// Notes in the box of the generated page `page_i` what it has now as generated. The devices and cables `by_hand`
@@ -55,7 +72,7 @@ pub fn note_generated(prj: &mut Project, page_i: usize, by_hand: &BTreeSet<u64>,
     let Some(mut b) = prj.pages[page_i].generated_box().cloned() else { return };
     let page = &prj.pages[page_i];
     b.prints = prints(prj, page, &b);
-    for (key, child) in &b.children {
+    for (key, child) in b.children.iter().filter(|(key, _)| !b.detached.contains_key(*key)) {
         let print = b.prints.children.entry(key.clone()).or_default();
         if items.contains(&child.item) {
             print.own = 0;
@@ -70,6 +87,28 @@ pub fn note_generated(prj: &mut Project, page_i: usize, by_hand: &BTreeSet<u64>,
     b.rows = named_rows(prj, page, &b).into_iter().map(|r| if by_hand.contains(&r.id) { 0 } else { r.print }).collect();
     if let Some(x) = prj.pages[page_i].macro_boxes.iter_mut().find(|x| x.id == b.id) {
         (x.drawn, x.rows, x.prints) = (b.drawn, b.rows, b.prints);
+    }
+}
+
+/// Gives what was changed by hand (`edits`) on the page `page_i`, whose drawing is that of the box `was`, the fingerprints
+/// it had there: it is found again as before.
+pub fn keep_prints(prj: &mut Project, page_i: usize, was: &MacroBox, edits: &Edits) {
+    let Some(b) = prj.pages[page_i].macro_boxes.iter_mut().find(|b| b.id == was.id) else { return };
+    if edits.description {
+        b.prints.description = was.prints.description;
+    }
+    for key in &edits.children {
+        if let (Some(print), Some(old)) = (b.prints.children.get_mut(key), was.prints.children.get(key)) {
+            print.clone_from(old);
+        }
+    }
+}
+
+/// Takes the children `keys` (empty: the description) of the box of `page` out of the generated set. What else was
+/// changed by hand is told as before. Nothing but the mark is written: a run in another branch writes the rest.
+pub fn detach(page: &mut Page, keys: &BTreeSet<String>) {
+    if let Some(b) = page.generated_box_mut() {
+        b.detached.extend(keys.iter().map(|key| (key.clone(), true)));
     }
 }
 
@@ -101,23 +140,23 @@ pub fn edits(prj: &Project, page: &Page) -> Edits {
     }
     let Some(b) = page.generated_box().filter(|b| !b.prints.is_empty()) else { return Edits { page: true, ..Default::default() } };
     // What a project option switches off is not deleted.
-    if page.switched_off_items().iter().any(|s| b.items.contains(&s.item.id())) {
+    if page.switched_off_items().iter().any(|s| b.generated_items().contains(&s.item.id())) {
         return Edits { page: true, ..Default::default() };
     }
     let now = prints(prj, page, b);
     let is = |was: u64, now: Option<u64>| was != 0 && Some(was) == now;
-    let children = b.prints.children.iter().filter(|(key, was)| !is(was.own, now.children.get(*key).map(|p| p.own))).map(|(key, _)| key.clone()).collect();
-    let mut edits = Edits { page: !is(b.prints.others, Some(now.others)) || places(page, b).is_none(), description: !is(b.prints.description, Some(now.description)), children };
-    // Changed, but nothing says where.
-    edits.page |= !edits.description && edits.children.is_empty();
+    let children = b.prints.children.iter().filter(|(key, _)| !b.is_detached(key)).filter(|(key, was)| !is(was.own, now.children.get(*key).map(|p| p.own))).map(|(key, _)| key.clone()).collect();
+    let mut edits = Edits { page: !is(b.prints.others, Some(now.others)) || places(page, b).is_none(), description: !b.is_detached("") && !is(b.prints.description, Some(now.description)), children };
+    // Changed, but nothing says where; what was taken out since is no change.
+    edits.page |= b.drawn != 0 && b.detached.is_empty() && !edits.description && edits.children.is_empty();
     edits
 }
 
 /// What was changed by hand and stayed when the page followed: whether its description did, and the keys of its symbols
 /// and texts.
 pub fn kept(page: &Page) -> (bool, Vec<&str>) {
-    let Some(p) = page.generated_box().map(|b| &b.prints).filter(|p| !p.is_empty()) else { return (false, Vec::new()) };
-    (p.description == 0, p.children.iter().filter(|(_, p)| p.own == 0).map(|(key, _)| key.as_str()).collect())
+    let Some((b, p)) = page.generated_box().map(|b| (b, &b.prints)).filter(|(_, p)| !p.is_empty()) else { return (false, Vec::new()) };
+    (p.description == 0 && !b.is_detached(""), p.children.iter().filter(|(key, p)| p.own == 0 && !b.is_detached(key)).map(|(key, _)| key.as_str()).collect())
 }
 
 /// Whether the item `id` is gone from `page`; one that a project option switches off is not.
@@ -128,8 +167,14 @@ pub fn is_deleted(page: &Page, id: u64) -> bool {
 /// Whether the user put something on the generated `page`: an item, a reference drawing, a property of the page, or a
 /// comment or markup of a review.
 pub fn has_own(prj: &Project, page: &Page) -> bool {
-    let generated: BTreeSet<u64> = page.generated_box().map(|b| b.items.iter().copied().collect()).unwrap_or_default();
-    ops::all_ids(page).iter().any(|id| !generated.contains(id))
+    !own_items(page).is_empty() || has_more(prj, page)
+}
+
+/// Whether the generated `page` has something of the user that is no item drawn on it ([`own_items`]), or something that
+/// was taken out of the generated set.
+pub fn has_more(prj: &Project, page: &Page) -> bool {
+    let ids = ops::all_ids(page);
+    page.generated_box().is_some_and(|b| b.detached.keys().any(|key| if key.is_empty() { !page.description.is_empty() } else { b.children.get(key).is_some_and(|c| ids.contains(&c.item)) }))
         || page.conn_defs.iter().any(|c| c.planned().is_some())
         || !page.switched_off_items().is_empty()
         || !page.graphics().ref_drawings().is_empty()
@@ -138,19 +183,133 @@ pub fn has_own(prj: &Project, page: &Page) -> bool {
         || prj.review.markups.iter().any(|m| m.page == page.id && !m.deleted)
 }
 
+/// The items of the generated `page` the generator does not have: drawn by hand, or taken out of the generated set.
+pub fn own_items(page: &Page) -> Vec<u64> {
+    let generated = page.generated_box().map(MacroBox::generated_items).unwrap_or_default();
+    ops::all_ids(page).into_iter().filter(|id| !generated.contains(id)).collect()
+}
+
+/// The tag of a device that symbols of `page` have in another way than they were generated: two devices are one now, or
+/// one is two. Which was which nothing tells.
+pub fn mixed_device(page: &Page) -> Option<&str> {
+    let b = page.generated_box()?;
+    let (mut tags, mut names) = (BTreeMap::new(), BTreeMap::new());
+    b.prints.children.iter().filter(|(key, p)| (p.own != 0 || !p.device.is_empty()) && !b.is_detached(key)).find_map(|(key, p)| {
+        let s = page.symbols.iter().find(|s| b.children.get(key).is_some_and(|c| c.item == s.id))?;
+        let (name, tag) = (p.device.as_str(), device_of(s));
+        let same = name.is_empty() == tag.is_empty() && (name.is_empty() || (*tags.entry(tag).or_insert(name) == name && *names.entry(name).or_insert(tag) == tag));
+        (!same).then_some(if tag.is_empty() { s.label.as_str() } else { tag })
+    })
+}
+
+/// What stands on the generated `page`, by the ids of its items: their fields without what numbering writes, those of a
+/// symbol with its values, and the cables by their tags.
+pub fn contents(prj: &Project, page: &Page) -> BTreeMap<u64, BTreeMap<String, String>> {
+    let Some(b) = page.generated_box() else { return BTreeMap::new() };
+    let items = Items::named(page, b);
+    let text = |v: &Value| v.as_str().map_or_else(|| v.to_string(), String::from);
+    let flat = |v: Value| {
+        let mut out = BTreeMap::new();
+        for (key, v) in v.as_object().into_iter().flatten().filter(|(key, _)| !["device", "function", "block"].contains(&key.as_str())) {
+            match v {
+                Value::Object(values) if key == "values" => out.extend(values.iter().map(|(k, v)| (k.clone(), text(v)))),
+                Value::Number(n) if key == "cable" => {
+                    let at = n.as_u64().and_then(|n| usize::try_from(n).ok()?.checked_sub(1));
+                    out.extend(at.and_then(|n| items.cables.get(n)).map(|tag| (key.clone(), tag.to_string())));
+                }
+                _ => drop(out.insert(key.clone(), text(v))),
+            }
+        }
+        out
+    };
+    drawing(prj, page, &items).into_iter().map(|(id, v)| (id, flat(v))).collect()
+}
+
+/// Whether the children `keys` of the generated `page` (empty: the description), and with `whole` its other items, are as on
+/// `made`, the first page of `other`, where the same drawing was just generated.
+pub fn is_as_made(prj: &Project, page: &Page, other: &Project, keys: &BTreeSet<String>, whole: bool) -> bool {
+    let (Some(b), Some(made)) = (page.generated_box(), other.pages.first()) else { return false };
+    let Some(c) = made.generated_box() else { return false };
+    let (mine, theirs) = (prints(prj, page, b), prints(other, made, c));
+    let own = |p: &Prints, key: &str| p.children.get(key).map(|p| p.own);
+    let same = |key: &String| if key.is_empty() { page.description == made.description } else { own(&mine, key) == own(&theirs, key) && own(&mine, key).is_some() };
+    let sorted = |prj, page, b| {
+        let mut all: Vec<String> = others_of(prj, page, b).into_iter().map(|(text, _)| text).collect();
+        all.sort();
+        all
+    };
+    keys.iter().all(same) && (!whole || sorted(prj, page, b) == sorted(other, made, c))
+}
+
+/// The devices and cables of `page` (ids as [`Row::id`]) whose data is that of the ones on the first page of `other`,
+/// where the same drawing was just generated.
+pub fn data_as_made(prj: &Project, page: &Page, other: &Project) -> BTreeSet<u64> {
+    let (Some(b), Some(made)) = (page.generated_box(), other.pages.first()) else { return BTreeSet::new() };
+    let Some(c) = made.generated_box() else { return BTreeSet::new() };
+    let find = |page: &'_ Page, id: u64| page.symbols.iter().position(|s| s.id == id);
+    let mut twins: BTreeMap<(bool, String), String> = BTreeMap::new();
+    let mut twin = |cable: bool, tag: &str, other: &str| {
+        if !tag.is_empty() && !other.is_empty() {
+            twins.entry((cable, tag.into())).or_insert_with(|| other.into());
+        }
+    };
+    for (key, child) in b.children.iter().filter(|(key, _)| !b.is_detached(key)) {
+        if let (Some(s), Some(o)) = (find(page, child.item), c.children.get(key).and_then(|c| find(made, c.item))) {
+            let (s, o) = (&page.symbols[s], &made.symbols[o]);
+            twin(false, device_of(s), device_of(o));
+            twin(true, cable_of(s), cable_of(o));
+        }
+    }
+    let theirs = others_of(other, made, c);
+    for (text, cable) in others_of(prj, page, b) {
+        if let Some((_, o)) = theirs.iter().find(|(t, _)| *t == text) {
+            twin(true, &cable, o);
+        }
+    }
+    let (mine, theirs) = (Items::named(page, b), Items::named(made, c));
+    let same = |(cable, tag): &(bool, String), o: &String| data(prj, tag, *cable, Some(&mine)) == data(other, o, *cable, Some(&theirs));
+    twins.iter().filter(|(row, o)| same(row, o)).filter_map(|((cable, tag), _)| if *cable { prj.cable(tag).map(|c| c.id) } else { prj.device_id(tag) }).collect()
+}
+
+/// The generated items of `page` without a key, as they are drawn, each with the tag of its cable.
+fn others_of(prj: &Project, page: &Page, b: &MacroBox) -> Vec<(String, String)> {
+    let items = Items::others(page, b);
+    let drawn = drawing(prj, page, &items).into_iter();
+    drawn
+        .map(|(_, mut v)| {
+            let cable = v.as_object_mut().and_then(|v| v.remove("cable")).and_then(|n| n.as_u64()).unwrap_or(0);
+            let tag = usize::try_from(cable).ok().and_then(|n| items.cables.get(n.checked_sub(1)?));
+            (v.to_string(), tag.map_or(String::new(), |t| t.to_string()))
+        })
+        .collect()
+}
+
+/// Takes the numbers and data away that were typed for the generated lines of the page `page_i` and that no item of the
+/// drawing has.
+pub fn drop_typed(prj: &mut Project, page_i: usize) {
+    let page = &mut prj.pages[page_i];
+    let own = page.generated_box().map(MacroBox::generated_items).unwrap_or_default();
+    for c in page.conn_defs.iter_mut().filter(|c| c.hidden && own.contains(&c.line) && !own.contains(&c.id)) {
+        // Numbering needs no more of it.
+        *c = ConnDef { id: c.id, pos: c.pos, line: c.line, t: c.t, hidden: true, number: std::mem::take(&mut c.number), ..Default::default() };
+    }
+}
+
 /// The devices and cables the generated items of `page` name, in the order of the items. Which of them were changed can
 /// only be told while the page tells which one is which ([`Edits::page`]); otherwise all of them count as changed.
 pub fn rows(prj: &Project, page: &Page) -> Vec<Row> {
     let Some(b) = page.generated_box() else { return Vec::new() };
     if !b.prints.is_empty() {
-        return named_rows(prj, page, b);
+        // A device all symbols of which were taken out is the user's.
+        let own = Items::of(page, b);
+        return named_rows(prj, page, b).into_iter().filter(|r| if r.cable { &own.cables } else { &own.devices }.contains(&r.tag.as_str())).collect();
     }
     let items = Items::of(page, b);
     let known = b.drawn != 0 && b.drawn == fingerprint(prj, page, b);
     rows_of(prj, b, &items, |n, _| known.then_some(n))
 }
 
-/// [`rows`] of a box with the fingerprints of its parts.
+/// [`rows`] of a box with the fingerprints of its parts, also of what was taken out: the others keep their places.
 fn named_rows(prj: &Project, page: &Page, b: &MacroBox) -> Vec<Row> {
     let places = places(page, b).unwrap_or_default();
     rows_of(prj, b, &Items::named(page, b), |_, row| places.get(&row).copied())
@@ -170,6 +329,31 @@ fn rows_of(prj: &Project, b: &MacroBox, items: &Items, place: impl Fn(usize, (bo
     out
 }
 
+/// The device or cable of the box `b` that is still in the project although nothing draws it: told by its data, which is
+/// as it was generated, so that one the user planned under the same tag is not taken. `tag` is the one the macro gives
+/// it; it can have got another number, which is only clear when none of the `others` that are missing too is of its kind.
+pub(super) fn left_over(prj: &Project, page: &Page, b: &MacroBox, cable: bool, tag: &str, others: &BTreeSet<String>) -> Option<String> {
+    let items = Items::named(page, b);
+    let drawn: BTreeSet<&str> = prj.whole_pages().flat_map(|p| &p.symbols).map(|s| s.tag.as_str()).collect();
+    let is = |t: &str| {
+        let free = if cable { !crate::ops::cable_in_use(prj, t) } else { !drawn.contains(t) };
+        free && b.rows.contains(&hash(&data(prj, t, cable, Some(&items)).to_string()))
+    };
+    let kind = |t: &str| {
+        let dt = Dt::parse(t);
+        (dt.structure(), crate::structure::letters_of(&dt.name))
+    };
+    let all: BTreeSet<&str> = if cable { prj.cables.iter().map(|c| c.tag.as_str()).collect() } else { prj.unplaced_tags().collect() };
+    if all.contains(tag) && is(tag) {
+        return Some(tag.into());
+    }
+    if others.iter().any(|t| t != tag && kind(t) == kind(tag)) {
+        return None;
+    }
+    let mut like = all.into_iter().filter(|t| kind(t) == kind(tag) && is(t));
+    like.next().filter(|_| like.next().is_none()).map(String::from)
+}
+
 /// The places in the box `b` of the devices and cables of `page`, by whether it is a cable and the tag; `None` if an
 /// item belongs to another one than it did, or one has no place.
 fn places<'a>(page: &'a Page, b: &'a MacroBox) -> Option<BTreeMap<(bool, &'a str), usize>> {
@@ -181,7 +365,7 @@ fn places<'a>(page: &'a Page, b: &'a MacroBox) -> Option<BTreeMap<(bool, &'a str
         }
         *tags.entry((cable, tag)).or_insert(name) == name && *names.entry(name).or_insert((cable, tag)) == (cable, tag)
     };
-    for (key, print) in &b.prints.children {
+    for (key, print) in b.prints.children.iter().filter(|(key, _)| !b.is_detached(key)) {
         if let Some(s) = b.children.get(key).and_then(|c| page.symbols.iter().find(|s| s.id == c.item)) {
             if !same(&print.device, false, device_of(s)) || !same(&print.cable, true, cable_of(s)) {
                 return None;
@@ -324,18 +508,20 @@ struct Items<'a> {
 
 impl<'a> Items<'a> {
     fn of(page: &'a Page, b: &MacroBox) -> Items<'a> {
-        Items::among(page, &b.items.iter().copied().collect())
+        Items::among(page, &b.generated_items())
     }
 
-    /// [`Items::of`] with the keys.
+    /// [`Items::of`] with the keys, and with what was taken out.
     fn named(page: &'a Page, b: &'a MacroBox) -> Items<'a> {
-        Items { keys: b.children.iter().map(|(key, c)| (c.item, key.as_str())).collect(), ..Items::of(page, b) }
+        let mut own = b.generated_items();
+        own.extend(b.detached.keys().filter_map(|key| b.children.get(key)).map(|c| c.item));
+        Items { keys: b.children.iter().map(|(key, c)| (c.item, key.as_str())).collect(), ..Items::among(page, &own) }
     }
 
     /// Those without a key alone.
     fn others(page: &'a Page, b: &MacroBox) -> Items<'a> {
         let keyed: BTreeSet<u64> = b.children.values().map(|c| c.item).collect();
-        Items::among(page, &b.items.iter().copied().filter(|id| !keyed.contains(id)).collect())
+        Items::among(page, &b.generated_items().into_iter().filter(|id| !keyed.contains(id)).collect())
     }
 
     fn among(page: &'a Page, own: &BTreeSet<u64>) -> Items<'a> {
@@ -375,7 +561,8 @@ fn nth(tags: &[&str], tag: &str) -> Value {
 /// The generated items of `page` without what numbering writes, and the description of the page.
 fn fingerprint(prj: &Project, page: &Page, b: &MacroBox) -> u64 {
     let drawing = drawing(prj, page, &Items::of(page, b)).into_iter().map(|(_, v)| v);
-    hash(&Value::from_iter(std::iter::once(json!(page.description)).chain(drawing)).to_string())
+    let description = (!b.is_detached("")).then_some(&page.description);
+    hash(&Value::from_iter(std::iter::once(json!(description)).chain(drawing)).to_string())
 }
 
 /// The fingerprints of the parts of `page`: of the generated symbols and texts that are there, of the other items and of

@@ -259,7 +259,7 @@ fn quoted(text: &str) -> String {
 }
 
 /// The project without pages and devices, in which a macro is placed as if nothing else were there.
-fn bare(prj: &Project) -> Project {
+pub(super) fn bare(prj: &Project) -> Project {
     let mut base = prj.without_pages();
     base.drop_switched_off_pages();
     base.model_options = Default::default();

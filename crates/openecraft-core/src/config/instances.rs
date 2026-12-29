@@ -16,7 +16,10 @@ use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub mod convert;
+mod decide;
 mod follow;
+
+pub use decide::{detach, object, Detached, Lost, Object, Replaced};
 
 /// A page with the path of its component.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -37,11 +40,15 @@ pub struct Edited {
     /// The tag of the symbol, the text, or the description.
     pub name: String,
     pub deleted: bool,
+    /// Why it was not replaced although it was named.
+    pub refused: Option<String>,
 }
 
 impl Edited {
-    pub fn reason(&self) -> &'static str {
-        if self.deleted {
+    pub fn reason(&self) -> &str {
+        if let Some(reason) = &self.refused {
+            reason
+        } else if self.deleted {
             tr("Deleted by hand and not drawn again")
         } else if self.child.is_empty() {
             tr("The description of the page was changed by hand and stays")
@@ -63,6 +70,8 @@ pub struct Run {
     pub conflicts: Vec<(Made, String)>,
     /// What was changed by hand on the pages that follow and stays; every run lists it until somebody decides.
     pub edits: Vec<Edited>,
+    /// What was changed by hand and was named to be replaced, as it was before.
+    pub replaced: Vec<Replaced>,
     /// Devices and cables only a deleted page had, whose data was changed by hand and stays.
     pub kept_devices: Vec<String>,
     /// Components that fail, by path with the reason; their pages stay as they are.
@@ -95,30 +104,41 @@ pub fn generate(prj: &mut Project, id: u64) -> Result<Run, String> {
 
 /// [`generate`] that also leaves the pages `held` (ids: locked by another user of a shared project) as they are.
 pub fn generate_except(prj: &mut Project, id: u64, held: &BTreeSet<u64>) -> Result<Run, String> {
-    let (next, run) = attempt_run(prj, id, held)?;
+    generate_replacing(prj, id, held, &BTreeSet::new())
+}
+
+/// [`generate_except`] that gives what `replace` names the generated state, whatever was changed there by hand. What
+/// cannot have it, as on a released page or where a wire drawn by hand would lose its connection point, stays and is
+/// listed with the reason. Refused for something that is not on a page of the configuration.
+pub fn generate_replacing(prj: &mut Project, id: u64, held: &BTreeSet<u64>, replace: &BTreeSet<Object>) -> Result<Run, String> {
+    let (next, run) = attempt_run(prj, id, held, replace)?;
     if run.wrote() {
         *prj = next;
     }
     Ok(run)
 }
 
-/// What [`generate_except`] would do: the same run, with the project left as it is.
-pub fn plan(prj: &Project, id: u64, held: &BTreeSet<u64>) -> Result<Run, String> {
-    attempt_run(prj, id, held).map(|(_, run)| run)
+/// What [`generate_replacing`] would do: the same run, with the project left as it is.
+pub fn plan(prj: &Project, id: u64, held: &BTreeSet<u64>, replace: &BTreeSet<Object>) -> Result<Run, String> {
+    attempt_run(prj, id, held, replace).map(|(_, run)| run)
 }
 
 /// A run on a copy of the project, with the copy.
-fn attempt_run(prj: &Project, id: u64, held: &BTreeSet<u64>) -> Result<(Project, Run), String> {
+fn attempt_run(prj: &Project, id: u64, held: &BTreeSet<u64>, replace: &BTreeSet<Object>) -> Result<(Project, Run), String> {
+    decide::check(prj, replace, Some(id))?;
     // The macros have the cores on the wires, the pages have them on the rows of the cables.
     let mut was = prj.clone();
     let shown = crate::line::show_cores(&mut was);
-    let mut stays = BTreeMap::new();
+    let (mut stays, mut refused) = (BTreeMap::new(), BTreeMap::new());
     loop {
         let mut next = was.clone();
-        match follow::attempt(&mut next, &follow::Rules { id, was: &was, shown: &shown, held, stays: &stays })? {
+        match follow::attempt(&mut next, &follow::Rules { id, was: &was, shown: &shown, held, stays: &stays, replace, refused: &refused })? {
             follow::Attempt::Done(run) => return Ok((next, run)),
             follow::Attempt::Stays(page, reason) => {
                 stays.insert(page, reason);
+            }
+            follow::Attempt::Refused(page, reason) => {
+                refused.insert(page, reason);
             }
         }
     }
@@ -255,7 +275,7 @@ fn outdated<'t>(prj: &Project, i: &ConfigInstance, tree: &'t [Node]) -> Vec<(Mad
     let fits = |p: &Page, n: &Node| {
         drawing(prj, n).is_ok_and(|m| {
             let now = record(n, &m, id);
-            p.generated_box().is_some_and(|b| *b == MacroBox { id: b.id, items: b.items.clone(), children: b.children.clone(), drawn: b.drawn, rows: b.rows.clone(), prints: b.prints.clone(), ..now })
+            p.generated_box().is_some_and(|b| *b == MacroBox { id: b.id, items: b.items.clone(), children: b.children.clone(), drawn: b.drawn, rows: b.rows.clone(), prints: b.prints.clone(), detached: b.detached.clone(), ..now })
         })
     };
     let mut seen = BTreeSet::new();

@@ -260,7 +260,20 @@ dispositivo al que pertenece un símbolo, cuando el nuevo dibujo no tiene un sí
 usted cambió o lo conectaría de otra manera, cuando está liberada o desactivada por una opción
 del proyecto, cuando desaparecería un punto de conexión cableado, o cuando se eliminaría y
 contiene algo que usted dibujó o cambió. Con `dry_run` el comando solo lista lo que haría una
-ejecución. La comprobación *Páginas de las configuraciones* encuentra configuraciones con páginas
+ejecución.
+
+Usted decide sobre cada entrada de la lista. `replace` de `generate_configuration` nombra lo que
+debe quedar como se generó: los ID de páginas, símbolos y textos, o las entradas tal como se
+listan. La ejecución sobrescribe entonces sus cambios y lista en `replaced` lo que había; una
+página nombrada entera recupera todo lo que se cambió en ella, también hilos y gráficos, y una
+cuyo componente ya no existe se elimina con lo que usted dibujó en ella, salvo que tenga
+también comentarios, dibujos de referencia o algo que usted sacó de lo generado. Una página liberada, y
+una en la que un hilo dibujado por usted perdería su punto de conexión, se quedan de todos modos
+y se listan con el motivo. `detach_generated` (`objects`, nombrados igual) hace lo contrario: un
+símbolo, un texto, una descripción o una página es suyo desde entonces, y ninguna ejecución lo
+lista, cambia ni dibuja de nuevo. El componente de una página así se fija en `detached`.
+
+La comprobación *Páginas de las configuraciones* encuentra configuraciones con páginas
 desactualizadas y reglas con error. Numerar no es un cambio así, y los identificadores de
 estructura que usted cambió se quedan mientras el resto sigue. También se quedan los datos de
 un dispositivo o cable que usted cambió. Un componente con error se lista y los demás se generan. Una página que usted elimina vuelve

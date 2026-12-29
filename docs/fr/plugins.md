@@ -1422,17 +1422,28 @@ sont pas nommées restent. `pin_component` (`instance`, `path`, `pin` : `on`, `o
 `none`) décide pour un composant. Ces commandes et `list_config_instances` répondent avec `id`,
 `name`, `macro`, `values`, `structure`, `section`, `pins`, `components` (combien sont actifs) et
 `errors` (`path` et `error`) ; `show_component_tree` avec `instance` à la place de la macro donne
-l'arbre entier. `generate_configuration` (`instance`, `dry_run`) fait suivre les pages de la configuration et
+l'arbre entier. `generate_configuration` (`instance`, `replace`, `dry_run`) fait suivre les pages de la configuration et
 répond avec `inserted`, `changed` et `deleted` (`path`, `page` et `id`), `conflicts` (de même avec
 `reason`, la raison : les pages qui restent telles quelles, et les symboles, textes et
 descriptions modifiés à la main sur les pages qui suivent, avec `child`, la clé dans la macro,
-`item`, l'ID, et `name`), `kept_devices` (les repères des
+`item`, l'ID, et `name`), `replaced` (ce que `replace` a écrasé, voir plus bas), `kept_devices` (les repères des
 appareils et câbles de pages supprimées dont les données ont été modifiées à la main et restent)
 et `errors`. Avec `dry_run`, la réponse est la même et rien n'est modifié ; `batch` avec `dry_run`
 liste les modifications de chaque objet. `made_by` répond pour une telle page
 avec `instance`, `configuration` (son nom) et `path` à la place de `rule` et `number`.
 `delete_config_instance` (`instance`, `pages` : `keep` ou `delete`, nécessaire quand il y a des
 pages générées) supprime la configuration et répond avec leurs noms. Chacune est une étape.
+
+`replace` est une liste de ce qui doit redevenir tel que généré bien que modifié à la main : ID de
+pages, de symboles et de textes, ou entrées de `conflicts` telles quelles (`id`, la page, et
+`child` ; un `child` vide est la description, aucun la page entière). Chaque entrée de `replaced` a
+`path`, `page`, `id`, `kind` (`page` : supprimée avec ce qu'elle contenait ; `child` : un symbole,
+un texte ou la description ; `item` : un autre élément ; `data` : les données d'un appareil ou d'un
+câble), `child`, `item`, `name` et `was`, les anciennes valeurs des champs et propriétés qui
+étaient autres (vide pour ce qui avait été supprimé). Ce qui ne peut pas être remplacé reste dans `conflicts` avec la raison.
+`detach_generated` (`objects` : une telle liste) le retire de l'ensemble généré en une étape et
+répond avec `detached` : `path`, `page`, `id` et `children`, les clés retirées, ou null pour la
+page, dont le composant est alors fixé à `detached`.
 
 `convert_configurator` (`library` : la bibliothèque de macros avec les macros des règles,
 facultative quand le projet les conserve, `name`) fait des options et des règles du

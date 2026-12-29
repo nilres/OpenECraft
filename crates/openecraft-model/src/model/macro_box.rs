@@ -2,7 +2,7 @@
 
 use super::{macro_class::Children, options::Item, Page};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// What generated a page: the rule of a configuration.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -60,6 +60,29 @@ pub struct MacroBox {
     /// whole.
     #[serde(skip_serializing_if = "Prints::is_empty")]
     pub prints: Prints,
+    /// What somebody took out of the generated set (`detach_generated`): the keys of [`Self::children`], and an empty
+    /// one for the description of the page. It is the user's: never listed, changed or drawn again. A map, so that what
+    /// two branches took out merges.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub detached: BTreeMap<String, bool>,
+}
+
+impl MacroBox {
+    /// Whether the child `key` (empty: the description of the page) was taken out of the generated set.
+    pub fn is_detached(&self, key: &str) -> bool {
+        self.detached.contains_key(key)
+    }
+
+    /// Whether the item `id` was.
+    pub fn is_detached_item(&self, id: u64) -> bool {
+        self.detached.keys().filter_map(|key| self.children.get(key)).any(|c| c.item == id)
+    }
+
+    /// The items the generator goes on changing: those of the box without the ones that were taken out.
+    pub fn generated_items(&self) -> BTreeSet<u64> {
+        let out: BTreeSet<u64> = self.detached.keys().filter_map(|key| self.children.get(key)).map(|c| c.item).collect();
+        self.items.iter().copied().filter(|id| !out.contains(id)).collect()
+    }
 }
 
 /// The fingerprints of the parts of a generated page (`macro_boxes::by_hand`). 0 stands for what was changed by hand and

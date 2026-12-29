@@ -143,7 +143,7 @@ fn a_configuration_is_generated_in_one_step_and_its_objects_name_their_component
     }
     // A second run makes no step.
     let (answer, after, steps) = attempt(&p, &prj, "generate_configuration", north.clone());
-    assert_eq!(answer.unwrap(), json!({ "instance": id, "inserted": [], "changed": [], "deleted": [], "conflicts": [], "kept_devices": [], "errors": [], "dry_run": false }));
+    assert_eq!(answer.unwrap(), json!({ "instance": id, "inserted": [], "changed": [], "deleted": [], "conflicts": [], "replaced": [], "kept_devices": [], "errors": [], "dry_run": false }));
     assert!(steps == 0 && after == prj);
     let less = step(&p, &prj, "set_config_values", json!({ "instance": "North", "values": { "pumps": 1 } }), true, &[]);
     let listed = json!([{ "path": "pump[2]", "page": second.name, "id": second.id }]);
@@ -188,6 +188,63 @@ fn a_configuration_is_generated_in_one_step_and_its_objects_name_their_component
     assert!(kept.pages.len() == prj.pages.len() && kept.pages.iter().all(|p| p.made_by.is_none()));
     let gone = step(&p, &prj, "delete_config_instance", json!({ "instance": "North", "pages": "delete" }), true, &[]);
     assert_eq!(gone.pages, made.pages);
+}
+
+/// The done-when of deciding conflicts: an edited text is replaced by one run, or kept for good, and is not listed again.
+#[test]
+fn an_edited_text_is_replaced_by_a_run_or_taken_out_for_good() {
+    use crate::builtin::step_testing::{attempt, refused, setup, step};
+    let (p, prj) = setup();
+    let page = json!({ "name": "Pump", "kind": "Page", "clip": { "symbols": [{ "id": 1, "sym": "no_contact", "tag": "-K1" }], "texts": [{ "id": 2, "text": "{number} {power}", "size": 2.5 }] } });
+    let station = json!({
+        "name": "Station",
+        "parameters": [{ "name": "power", "kind": "text", "default": "4" }],
+        "components": [{ "key": "pump", "macro": "Pump", "count": "2", "values": { "number": "index", "power": "power" } }]
+    });
+    let lib = json!({ "macros": [station, page] }).to_string();
+    let made = step(&p, &prj, "create_config_instance", json!({ "name": "North", "macro": "Station", "library": lib }), true, &[]);
+    let mut prj = step(&p, &made, "generate_configuration", json!({ "instance": "North" }), true, &[]);
+    let at = prj.pages.len() - 2;
+    let (page, text) = (prj.pages[at].id, prj.pages[at].texts[0].id);
+    prj.pages[at].texts[0].text = "Mine".into();
+    let valued = |prj: &Project, power: &str| step(&p, prj, "set_config_values", json!({ "instance": "North", "values": { "power": power } }), true, &[]);
+    let prj = valued(&prj, "5");
+    let run = |prj: &Project, args: Value| {
+        let mut args = args;
+        args["instance"] = json!("North");
+        let (answer, after, steps) = attempt(&p, prj, "generate_configuration", args);
+        (answer.unwrap(), after, steps)
+    };
+    let (listed, followed, _) = run(&prj, json!({}));
+    assert_eq!((listed["conflicts"].as_array().unwrap().len(), followed.pages[at].texts[0].text.as_str()), (1, "Mine"));
+    // By its id, or with the entry of the list as it is.
+    let entry = listed["conflicts"][0].clone();
+    for (prj, names) in [(&prj, json!([text])), (&followed, json!([text])), (&followed, json!([entry])), (&followed, json!([page]))] {
+        let (mut plan, same, steps) = run(prj, json!({ "replace": names, "dry_run": true }));
+        assert!(steps == 0 && same == *prj);
+        let (answer, after, steps) = run(prj, json!({ "replace": names }));
+        plan["dry_run"] = json!(false);
+        assert_eq!((&plan, steps), (&answer, 1));
+        assert_eq!((&answer["conflicts"], after.pages[at].texts[0].text.as_str()), (&json!([]), "1 5"));
+        assert_eq!(answer["replaced"], json!([{ "path": "pump[1]", "page": prj.pages[at].name, "id": page, "kind": "child", "child": "text_2", "item": text, "name": "Mine", "was": { "text": "Mine" } }]));
+        assert_eq!(run(&valued(&after, "6"), json!({})).0["conflicts"], json!([]));
+    }
+    for (names, detached) in [(json!([entry]), json!(["text_2"])), (json!([text]), json!(["text_2"])), (json!([page]), json!(null)), (json!([entry, { "id": page, "child": "" }]), json!(["", "text_2"]))] {
+        let (answer, _, steps) = attempt(&p, &followed, "detach_generated", json!({ "objects": names }));
+        assert_eq!((answer.unwrap(), steps), (json!({ "detached": [{ "path": "pump[1]", "page": followed.pages[at].name, "id": page, "children": detached }] }), 1));
+        // The page and its pin go and come back in one step.
+        let out = step(&p, &followed, "detach_generated", json!({ "objects": names }), true, &[]);
+        assert_eq!(out.configuration.instances[0].pins.contains_key("pump[1]"), detached.is_null());
+        for power in ["6", "7"] {
+            let (answer, after, _) = run(&valued(&out, power), json!({}));
+            assert_eq!((&answer["conflicts"], after.pages[at].texts[0].text.as_str(), after.pages.len()), (&json!([]), "Mine", prj.pages.len()));
+        }
+        assert!(refused(&p, &out, "generate_configuration", json!({ "instance": "North", "replace": names })).contains(&followed.pages[at].name));
+    }
+    for names in [json!(["text_2"]), json!([{ "child": "text_2" }]), json!([{ "id": page, "child": 2 }]), json!([-1])] {
+        assert!(refused(&p, &prj, "generate_configuration", json!({ "instance": "North", "replace": names })).contains("conflicts"), "{names}");
+    }
+    assert!(refused(&p, &prj, "detach_generated", json!({ "objects": [] })).contains("objects"));
 }
 
 /// What the engine does with a page after a command, numbering and a file are no change by hand, whatever the page has.

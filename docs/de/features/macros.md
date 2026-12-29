@@ -266,7 +266,21 @@ seinem Betriebsmittel geändert haben, wenn die neue Zeichnung ein geändertes S
 geänderten Text nicht hat oder anders verbinden würde, wenn sie freigegeben oder durch eine
 Projektoption ausgeschaltet ist, wenn ein verdrahteter Anschluss wegfiele oder wenn sie gelöscht
 würde und etwas enthält, das Sie gezeichnet oder geändert haben. Mit `dry_run` listet der Befehl
-nur auf, was ein Lauf tun würde. Der Prüflauf *Seiten der Konfigurationen* findet Konfigurationen
+nur auf, was ein Lauf tun würde.
+
+Über jeden Eintrag der Liste entscheiden Sie. `replace` von `generate_configuration` nennt, was
+wieder wie erzeugt sein soll: IDs von Seiten, Symbolen und Texten oder die Einträge, wie sie
+aufgelistet sind. Der Lauf überschreibt dann Ihre Änderungen und listet in `replaced` auf, was
+da war; eine als Ganzes genannte Seite bekommt alles zurück, was auf ihr geändert wurde, auch
+Drähte und Grafiken, und eine, deren Komponente weg ist, wird mit dem gelöscht, was Sie darauf
+gezeichnet haben, außer sie hat auch Kommentare, Referenzzeichnungen oder etwas, das Sie aus dem
+Erzeugten herausgenommen haben. Eine freigegebene Seite und eine, auf der ein von Ihnen gezeichneter Draht
+seinen Anschluss verlöre, bleiben trotzdem und werden mit dem Grund aufgelistet.
+`detach_generated` (`objects`, ebenso genannt) tut das Gegenteil: Ein Symbol, ein Text, eine
+Beschreibung oder eine Seite gehört von da an Ihnen, und kein Lauf listet, ändert oder zeichnet
+sie wieder. Die Komponente einer solchen Seite wird auf `detached` festgelegt.
+
+Der Prüflauf *Seiten der Konfigurationen* findet Konfigurationen
 mit veralteten Seiten und fehlerhafte Regeln.
 Nummerieren ist keine solche Änderung, und von Ihnen geänderte Strukturkennzeichen bleiben,
 während der Rest folgt. Auch Daten eines Betriebsmittels oder Kabels, die Sie geändert haben,

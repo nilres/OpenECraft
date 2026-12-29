@@ -143,7 +143,7 @@ pub fn children_of_page(page: &Page, items: &[u64], placed: &Placed) -> Children
 /// Items of a box that still exist.
 pub fn live_items(page: &Page, b: &MacroBox) -> BTreeSet<u64> {
     let all: BTreeSet<u64> = ops::all_ids(page).into_iter().collect();
-    b.items.iter().copied().filter(|i| all.contains(i)).collect()
+    b.generated_items().into_iter().filter(|i| all.contains(i)).collect()
 }
 
 /// The area of a box on its page (its items' bounds); `None` once all items are gone.

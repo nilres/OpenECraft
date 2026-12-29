@@ -2082,6 +2082,8 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-core/src/compare.rs", "a page taken over keeps its switched-off content"),
         ("crates/openecraft-core/src/config/instances.rs", "a generated page that is switched off is not generated again"),
         ("crates/openecraft-core/src/config/instances/convert.rs", "a generated page that is switched off goes over to the configuration too"),
+        ("crates/openecraft-core/src/config/instances/decide.rs", "a generated page that is switched off can become the user's"),
+        ("crates/openecraft-core/src/config/instances/follow.rs", "a page named to be replaced that is switched off is told with the reason"),
         ("crates/openecraft-core/src/cross_select.rs", "the data of a device with a switched-off function stays"),
         ("crates/openecraft-core/src/forms.rs", "a form in use on a switched-off page is in use"),
         ("crates/openecraft-core/src/merge_check/values.rs", "the tags and numbers a merge brought onto switched-off content"),

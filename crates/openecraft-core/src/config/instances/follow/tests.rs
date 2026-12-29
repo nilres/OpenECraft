@@ -313,7 +313,7 @@ fn a_page_follows_around_what_was_changed_by_hand() {
         // There and back, twice, also through a file.
         for power in ["7.5", "4", "9", "3"] {
             set(&mut prj, north, &[("power", power)]);
-            let planned = plan(&prj, north, &BTreeSet::new()).unwrap();
+            let planned = plan(&prj, north, &BTreeSet::new(), &BTreeSet::new()).unwrap();
             let run = generate(&mut prj, north).unwrap();
             assert_eq!(planned, run, "{n}");
             assert_eq!((paths(&run.changed), run.conflicts.len(), run.errors.len(), run.edits.len()), (vec!["pump[1]", "pump[2]"], 0, 0, 1), "{n} {power}: {run:?}");
@@ -636,7 +636,7 @@ fn what_is_behind_is_what_a_run_does() {
     set(&mut prj, north, &[("power", "7.5"), ("pumps", "1"), ("heater", "true")]);
     let behind = super::super::behind(&prj);
     assert_eq!(behind, [super::super::Behind { name: "North".into(), missing: 1, outdated: 1, gone: 1, errors: Vec::new() }]);
-    let run = plan(&prj, north, &BTreeSet::new()).unwrap();
+    let run = plan(&prj, north, &BTreeSet::new(), &BTreeSet::new()).unwrap();
     assert_eq!((run.inserted.len(), run.changed.len(), run.deleted.len()), (1, 1, 1));
     generate(&mut prj, north).unwrap();
     assert_eq!(super::super::behind(&prj), []);

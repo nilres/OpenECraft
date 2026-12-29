@@ -240,7 +240,20 @@ as a whole and is listed with the reason when you changed a wire, a graphic or t
 symbol belongs to, when the new drawing does not have a symbol or text you changed or would
 connect it otherwise, when it is released or switched off by a project option, when a wired
 connection point would go, or when it would be deleted and has something you drew or changed.
-With `dry_run` the command only lists what a run would do. The check *Pages of the
+With `dry_run` the command only lists what a run would do.
+
+You decide about each entry of the list. `replace` of `generate_configuration` names what is
+to be as generated: ids of pages, symbols and texts, or the entries as they are listed. The
+run then writes over your changes and lists in `replaced` what was there; a page named as a
+whole gets everything back that was changed on it, wires and graphics included, and one
+whose component is gone is deleted with what you drew on it, unless it also has comments,
+reference drawings or something you took out of the generated set. A released page, and one where
+a wire you drew would lose its connection point, still stay and are listed with the reason.
+`detach_generated` (`objects`, named in the same way) does the opposite: a symbol, a text, a
+description or a page is yours from then on, and no run lists, changes or draws it again.
+The component of such a page is pinned as `detached`.
+
+The check *Pages of the
 configurations* finds configurations whose pages are outdated and rules that fail. Numbering is no such change, and structure identifiers you changed stay
 while the rest follows. Data of a device or cable that you changed stays too. A component
 that fails is listed and the others are generated. A page you delete comes back with the next run; pin its component `off`
