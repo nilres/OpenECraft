@@ -215,7 +215,7 @@ fn a_downloaded_part_is_placed_once_its_accessories_were_asked_for() {
     let mut main = app.parts_db.get(&number).unwrap().clone();
     (main.number, main.required_accessories) = ("T.MAIN".into(), vec!["T.GONE".into()]);
     app.parts_db.upsert(main);
-    let pending = PendingDrop { number: "T.MAIN".into(), page: page(&app).1, at: p(120.0, 80.0), asked: Vec::new() };
+    let pending = PendingDrop { number: "T.MAIN".into(), to: Some((page(&app).1, p(120.0, 80.0))), asked: Vec::new() };
     let ctx = egui::Context::default();
     // The server answered and has no such accessory: the part is placed, the check reports what it lacks.
     app.pending_drop = Some(PendingDrop { asked: vec!["T.GONE".into()], ..pending.clone() });
@@ -224,4 +224,24 @@ fn a_downloaded_part_is_placed_once_its_accessories_were_asked_for() {
     app.pending_drop = Some(pending.clone());
     no_step(&mut app, |app| app.finish_part_drop(&ctx));
     assert_eq!(app.pending_drop, Some(PendingDrop { asked: vec!["T.GONE".into()], ..pending }));
+}
+
+/// Roadmap F04.13: a part of the list of monitored parts hangs at the pointer, one of the parts server once it is there.
+#[test]
+fn a_part_picked_up_in_a_list_hangs_at_the_pointer() {
+    let (mut app, number) = app();
+    let ctx = egui::Context::default();
+    no_step(&mut app, |app| app.pick_up_part(&ctx, number.clone()));
+    assert!(matches!(app.editor.tool, Tool::Place(_)) && app.editor.place_part.as_deref() == Some(number.as_str()));
+
+    app.set_tool(Tool::Select);
+    app.editor.place_part = None;
+    app.pending_drop = Some(PendingDrop { number: number.clone(), to: None, asked: Vec::new() });
+    no_step(&mut app, |app| app.finish_part_drop(&ctx));
+    assert!(app.pending_drop.is_none() && app.editor.place_part.as_deref() == Some(number.as_str()));
+
+    // Without a symbol nothing hangs at the pointer, and what was there before does not either.
+    app.parts_db.upsert(parts::Part { number: "T.BARE".into(), ..Default::default() });
+    app.pick_up_part(&ctx, "T.BARE".into());
+    assert!(matches!(app.editor.tool, Tool::Select));
 }

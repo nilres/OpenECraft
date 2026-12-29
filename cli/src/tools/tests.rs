@@ -78,8 +78,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 171: `title_block_to_file` writes a title block and its pictures as drawing files (#1754).
     // 172: `publish_library` writes library items into the folder of a master library (roadmap 3.8);
     // 173: `generate_macro_files` writes the generated macros of a macro project into a folder (roadmap 4.3);
-    // 174: `rescue_project` reads the files of a project that cannot be opened and writes a copy (#2375).
-    assert!(all().count() <= 174, "the project commands are plugin commands: {}", all().count());
+    // 174: `rescue_project` reads the files of a project that cannot be opened and writes a copy (#2375);
+    // 175: `import_monitored_parts` reads the list of monitored parts from a file of this computer (roadmap 4.13).
+    assert!(all().count() <= 175, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
@@ -402,7 +403,7 @@ fn the_skill_has_the_schema_of_every_kind_of_file() {
 #[test]
 fn every_writing_tool_is_known_to_the_sign_offs() {
     const GROUPS: &[(&str, &[&str])] = &[
-        ("changes the open project in a step, for which `Session::edit_typed` and the host ask the gate; a branch or values taken over too", &["add_document_page", "add_page", "add_reference_drawing", "add_title_block_image", "apply_library_files", "apply_structure_template", "assign_part", "batch", "branch_merge", "collect_referenced_files", "copy_pages_from_project", "extract_subproject", "generate_from_specification_file", "generate_pages", "generate_preplanning_pages", "import_aml", "import_check_scheme", "import_device_descriptions", "import_dictionary", "import_dwg", "import_dxf", "import_eplan_symbols", "import_floor_plan", "import_into", "import_kicad", "import_pdf_comments", "import_photometry", "import_plot_styles", "import_preplanning", "import_property_library", "import_settings", "import_weather", "insert_library_macro", "insert_subproject", "integration_import", "letter_schemes", "reload_reference_drawings", "run_code", "set_project_info", "sync_library", "table_import", "take_replayed", "title_block_from_file", "update_macro_boxes", "vault_sync_items"]),
+        ("changes the open project in a step, for which `Session::edit_typed` and the host ask the gate; a branch or values taken over too", &["add_document_page", "add_page", "add_reference_drawing", "add_title_block_image", "apply_library_files", "apply_structure_template", "assign_part", "batch", "branch_merge", "collect_referenced_files", "copy_pages_from_project", "extract_subproject", "generate_from_specification_file", "generate_pages", "generate_preplanning_pages", "import_aml", "import_check_scheme", "import_device_descriptions", "import_dictionary", "import_dwg", "import_dxf", "import_eplan_symbols", "import_floor_plan", "import_into", "import_kicad", "import_pdf_comments", "import_photometry", "import_plot_styles", "import_monitored_parts", "import_preplanning", "import_property_library", "import_settings", "import_weather", "insert_library_macro", "insert_subproject", "integration_import", "letter_schemes", "reload_reference_drawings", "run_code", "set_project_info", "sync_library", "table_import", "take_replayed", "title_block_from_file", "update_macro_boxes", "vault_sync_items"]),
         ("undoes or does again a step, asked by `signoff::moved`", &["undo", "redo"]),
         ("changes project files without a session: the project before and after goes to `signoff::settle_file`", &["batch_project_properties", "output_reports", "rescue_project"]),
         ("refused to AI agents, or for the name a person signs with", &["merge_project_file", "set_setting_level"]),

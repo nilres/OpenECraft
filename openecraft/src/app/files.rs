@@ -1924,6 +1924,10 @@ impl App {
                 }
             }
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
+            Purpose::MonitoredParts(replace) => match openecraft_panes::app::monitored_ui::import(&mut self.session, &loaded.bytes, replace) {
+                Ok(read) => self.notify_ok(ctx, tr_fmt!("{} entries read into the list of monitored parts", read)),
+                Err(e) => self.notify_error(ctx, e),
+            },
             Purpose::SettingsScheme => {
                 let left_out = openecraft_core::settings_scheme::left_out(&self.session.prj, &loaded.text());
                 match step(&mut self.session, "import_settings", |prj| openecraft_core::settings_scheme::apply(prj, &loaded.text())) {
