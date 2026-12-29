@@ -91,7 +91,7 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     assert_eq!((at("lighting_stf"), at("lighting_ifc")), (at("lighting_report") + 2, at("lighting_report") + 3));
     assert_eq!(at("harness_solidcraft"), at("harness_jt") + 1);
     assert_eq!(&names[at("marking_xlsx") + 1..at("marking_xlsx") + 7], ["gltf", "step", "iges", "ifc", "jt", "parasolid"]);
-    assert_eq!(&names[at("parasolid") + 1..at("parasolid") + 3], ["solidcraft", "kicad_netlist"]);
+    assert_eq!(&names[at("parasolid") + 1..at("parasolid") + 3], ["solidcraft", "layout_3d_zip"]);
 }
 
 /// The page with -K1 of the demo project.
@@ -452,4 +452,81 @@ fn every_archive_of_pages_takes_the_names_of_its_files() {
         assert!(*pdf == run("pdf", json!({ "pages": (i + 1).to_string(), "paper": "A4" })).unwrap(), "{name}");
         assert_eq!(String::from_utf8_lossy(pdf).matches("/Type /Page ").count(), 1);
     }
+}
+
+/// The demo project with two enclosures, `+CAB1` and `+CAB 2`.
+fn two_enclosures() -> Project {
+    let mut prj = demo_project();
+    prj.layout.enclosures.truncate(1);
+    prj.layout.enclosures[0].name = "+CAB1".into();
+    let e = openecraft_core::panel::new_enclosure(&mut prj, "", "+CAB 2");
+    prj.layout.enclosures.push(e);
+    prj
+}
+
+#[test]
+fn the_3d_exports_take_the_enclosures_to_export() {
+    let prj = two_enclosures();
+    let an = Analysis::build(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        openecraft_core::params::check(&e.params, &args(a.clone())).unwrap();
+        (e.run)(&prj, &an, &Args(&args(a))).map(|x| x.content.into_bytes())
+    };
+    for key in Layout3d::KEYS {
+        let whole = run(key, json!({})).unwrap();
+        assert_eq!(run(key, json!({ "enclosures": " " })).unwrap(), whole, "{key}");
+        let (one, other) = (run(key, json!({ "enclosures": "+CAB1" })).unwrap(), run(key, json!({ "enclosures": "+CAB 2" })).unwrap());
+        assert!(one != whole && other != whole && one != other, "{key}");
+        assert!(one.len() < whole.len() && other.len() < whole.len(), "{key}");
+        assert_eq!(run(key, json!({ "enclosures": "+CAB9" })).unwrap_err(), "No enclosure named +CAB9", "{key}");
+    }
+    let text = |a: Value| String::from_utf8(run("step", a).unwrap()).unwrap();
+    let both = text(json!({}));
+    let (one, other) = (text(json!({ "enclosures": "+CAB1" })), text(json!({ "enclosures": "+CAB 2" })));
+    let solids = |t: &str| t.matches("=FACETED_BREP(").count();
+    assert_eq!(solids(&one) + solids(&other), solids(&both), "every solid is in one of the files");
+    assert!(one.contains("PRODUCT('+CAB1','+CAB1'") && other.contains("PRODUCT('+CAB 2'"), "each names its product");
+    let ifc = String::from_utf8(run("ifc", json!({ "enclosures": "+CAB 2" })).unwrap()).unwrap();
+    assert_eq!(ifc.matches("=IFCELECTRICDISTRIBUTIONBOARD(").count(), 1);
+    assert!(ifc.contains("'+CAB 2'") && !ifc.contains("'+CAB1'"));
+}
+
+/// An object has the same GlobalId in a file of its enclosure alone as in the file of all of them.
+#[test]
+fn an_ifc_file_of_one_enclosure_names_its_objects_as_the_whole_one() {
+    let mut prj = two_enclosures();
+    prj.info.id = "6f0f2c0e-3f0b-4b0e-9f0a-2f6d3f1c5a77".into();
+    let ids = |only: Option<&[usize]>| -> std::collections::HashSet<String> {
+        let Export::Text(t) = crate::export3d::layout(&prj, Layout3d::Ifc, only, "panel.ifc") else { panic!("IFC is text") };
+        t.lines().filter(|l| l.contains("=IFCBUILDINGELEMENTPROXY(") || l.contains("=IFCELECTRICDISTRIBUTIONBOARD(")).filter_map(|l| l.split('\'').nth(1)).map(String::from).collect()
+    };
+    let (all, one, other) = (ids(None), ids(Some(&[0])), ids(Some(&[1])));
+    assert!(!one.is_empty() && !other.is_empty() && one.is_disjoint(&other));
+    assert_eq!(all, one.union(&other).cloned().collect());
+}
+
+#[test]
+fn the_panel_layout_is_exported_as_a_file_per_enclosure() {
+    let mut prj = two_enclosures();
+    // The names of the files differ, also where those of the enclosures do not in a file name.
+    let e = openecraft_core::panel::new_enclosure(&mut prj, "", "+cab_2");
+    prj.layout.enclosures.push(e);
+    let an = Analysis::build(&prj);
+    let zip = builtin().into_iter().find(|e| e.name == "layout_3d_zip").unwrap();
+    let run = |a: Value| (zip.run)(&prj, &an, &Args(&args(a))).map(|x| x.content.into_bytes());
+    let names = |a: Value| openecraft_core::zip::read_zip(&run(a).unwrap()).unwrap().into_iter().map(|f| f.0).collect::<Vec<_>>();
+    assert_eq!(names(json!({})), ["CAB1.stp", "CAB_2.stp", "cab_2_2.stp"]);
+    assert_eq!(names(json!({ "enclosures": "+CAB 2", "type": "ifc" })), ["CAB_2.ifc"]);
+    for (key, format) in Layout3d::KEYS.into_iter().zip(Layout3d::ALL) {
+        let files = openecraft_core::zip::read_zip(&run(json!({ "type": key })).unwrap()).unwrap();
+        for (i, (name, bytes)) in files.iter().enumerate() {
+            assert!(name.ends_with(&format!(".{}", format.extension())), "{name}");
+            assert_eq!(*bytes, crate::export3d::layout(&prj, format, Some(&[i]), name).into_bytes(), "{name} is what the export of that enclosure writes");
+        }
+    }
+    assert!(run(json!({ "type": "obj" })).unwrap_err().contains("obj"));
+    assert!(run(json!({ "enclosures": "+CAB9" })).is_err());
+    prj.layout.enclosures.clear();
+    assert!((zip.run)(&prj, &an, &Args(&Map::new())).is_err(), "no layout");
 }

@@ -80,15 +80,14 @@ pub(super) fn timestamp(date: &str) -> String {
 }
 
 /// The scene as IGES 5.3 (millimetres, z up).
-pub fn iges(prj: &Project, file_name: &str) -> String {
-    let name = if prj.info.name.is_empty() { "Panel layout" } else { &prj.info.name };
+pub(super) fn iges(prj: &Project, name: &str, scenes: &[EnclosureScene], file_name: &str) -> String {
     let mut g = Iges { directory: Vec::new(), parameters: Vec::new() };
     let mut colors: HashMap<[u8; 3], usize> = HashMap::new();
     let mut max_coord: f32 = 0.0;
-    for es in scene(prj) {
+    for es in scenes {
         let mut members = Vec::new();
         for solid in es.solids.iter().filter(|s| !s.triangles.is_empty()) {
-            let tris: Vec<(Tri, [f32; 3])> = z_up(&es, solid).into_iter().filter_map(|t| normal(&t).map(|n| (t, n))).collect();
+            let tris: Vec<(Tri, [f32; 3])> = z_up(es, solid).into_iter().filter_map(|t| normal(&t).map(|n| (t, n))).collect();
             let mut index: HashMap<[i64; 3], usize> = HashMap::new();
             let mut vertices: Vec<[f32; 3]> = Vec::new();
             let mut faces: Vec<([usize; 3], [f32; 3], [f32; 3])> = Vec::new();

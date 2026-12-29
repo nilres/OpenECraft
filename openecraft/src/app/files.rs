@@ -1236,9 +1236,9 @@ impl App {
     /// Runs an export; exports with parameters beyond the page and the file name ask
     /// for them first.
     pub(super) fn run_exporter(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>) {
-        // A list of one PLC station is only a choice where there are several.
-        let stations = self.session.prj.plc.stations.len() > 1;
-        if e.params.iter().any(|p| p.name != "page" && p.name != "file" && (p.name != "station" || stations)) {
+        // A list of one PLC station or one enclosure is only a choice where there are several.
+        let (stations, enclosures) = (self.session.prj.plc.stations.len() > 1, self.session.prj.layout.enclosures.len() > 1);
+        if e.params.iter().any(|p| p.name != "page" && p.name != "file" && (p.name != "station" || stations) && (p.name != "enclosures" || enclosures)) {
             let page = self.session.prj.pages[self.session.page].name.clone();
             let harness = self.harness_ui.sel.clone().or_else(|| self.session.prj.harnesses.first().map(|h| h.tag.clone())).unwrap_or_default();
             let texts = e
@@ -1279,6 +1279,12 @@ impl App {
                         let before = t.clone();
                         section_combo(ui, &self.session.prj, t);
                         section_chosen |= *t != before && !t.is_empty();
+                        ui.end_row();
+                        continue;
+                    }
+                    if p.name == "enclosures" {
+                        ui.label(tr("Enclosures")).on_hover_text(text(&p.help));
+                        enclosures_combo(ui, &self.session.prj, t);
                         ui.end_row();
                         continue;
                     }

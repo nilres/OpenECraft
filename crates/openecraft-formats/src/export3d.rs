@@ -8,11 +8,10 @@ mod ifc;
 mod ifc_rooms;
 mod iges;
 
-pub use ifc::ifc;
 pub use ifc_rooms::rooms_ifc;
-pub use iges::iges;
 
-use openecraft_core::export3d::{scene, EnclosureScene, Solid};
+use openecraft_core::export3d::{chosen_sources, scene, EnclosureScene, Solid};
+use openecraft_core::ext::Export;
 use openecraft_core::analysis::Analysis;
 use openecraft_harness_formats::harness_export::scenes as harness_scenes;
 use openecraft_core::model::Project;
@@ -38,9 +37,104 @@ fn normal(t: &Tri) -> Option<[f32; 3]> {
     (!n.iter().all(|c| c.abs() < 1e-9) && !n.iter().any(|c| c.is_nan())).then_some(n)
 }
 
+/// The file types of the panel layout in 3D.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Format {
+    Gltf,
+    Step,
+    Iges,
+    Ifc,
+    Jt,
+    Parasolid,
+    SolidCraft,
+}
+
+impl Format {
+    pub const ALL: [Format; 7] = [Format::Gltf, Format::Step, Format::Iges, Format::Ifc, Format::Jt, Format::Parasolid, Format::SolidCraft];
+    /// The names of the exports, in the order of [`Format::ALL`].
+    pub const KEYS: [&'static str; 7] = ["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft"];
+
+    pub fn from_key(key: &str) -> Option<Format> {
+        Format::KEYS.iter().position(|k| *k == key.trim()).map(|i| Format::ALL[i])
+    }
+
+    pub fn extension(self) -> &'static str {
+        match self {
+            Format::Gltf => "gltf",
+            Format::Step => "stp",
+            Format::Iges => "igs",
+            Format::Ifc => "ifc",
+            Format::Jt => "jt",
+            Format::Parasolid => "x_t",
+            Format::SolidCraft => "sc",
+        }
+    }
+}
+
+/// The panel layout in 3D in one file: the enclosures at the indices `only` (`None`: all). `file_name` goes into the
+/// header of the types that have one.
+pub fn layout(prj: &Project, format: Format, only: Option<&[usize]>, file_name: &str) -> Export {
+    if format == Format::Ifc {
+        return Export::Text(ifc::ifc(prj, only, file_name));
+    }
+    let scenes: Vec<EnclosureScene> = chosen_sources(prj, only).into_iter().map(|(_, es, _)| es).collect();
+    let project = if prj.info.name.is_empty() && format != Format::Gltf { "Panel layout" } else { &prj.info.name };
+    // Parts of a project are told apart by their enclosures in the program that takes them in.
+    let title = match only {
+        Some(_) => scenes.iter().map(|es| es.name.as_str()).collect::<Vec<_>>().join(", "),
+        None => project.to_string(),
+    };
+    match format {
+        Format::Gltf => Export::Text(gltf_of(&title, &scenes)),
+        Format::Step => Export::Text(step_of(prj, &title, &scenes, file_name)),
+        Format::Iges => Export::Text(iges::iges(prj, &title, &scenes, file_name)),
+        Format::Jt => Export::Binary(jt_of(&title, &scenes)),
+        Format::Parasolid => Export::Text(parasolid_of(&scenes)),
+        Format::SolidCraft => Export::Binary(solidcraft_of(&title, &scenes)),
+        Format::Ifc => unreachable!("written above"),
+    }
+}
+
+/// The enclosures (at the indices `only`, else all) as a file each in a ZIP archive, named after them.
+pub fn zip(prj: &Project, format: Format, only: Option<&[usize]>) -> Vec<u8> {
+    // Without a date: the same enclosures give the same file.
+    let mut archive = openecraft_core::zip::ZipWriter::new("");
+    let mut names = std::collections::HashSet::new();
+    for (i, e) in prj.layout.enclosures.iter().enumerate().filter(|(i, _)| only.is_none_or(|o| o.contains(i))) {
+        let stem = openecraft_core::manufacturing::file_stem(&e.name);
+        let stem = if stem.is_empty() { "enclosure".to_string() } else { stem };
+        let mut name = stem.clone();
+        let mut n = 1;
+        while !names.insert(name.to_lowercase()) {
+            n += 1;
+            name = format!("{stem}_{n}");
+        }
+        let name = format!("{name}.{}", format.extension());
+        archive.add(&name, &layout(prj, format, Some(&[i]), &name).into_bytes());
+    }
+    archive.finish()
+}
+
+fn text_of(e: Export) -> String {
+    match e {
+        Export::Text(t) => t,
+        Export::Binary(_) => String::new(),
+    }
+}
+
+/// All enclosures as IGES 5.3 ([`layout`]).
+pub fn iges(prj: &Project, file_name: &str) -> String {
+    text_of(layout(prj, Format::Iges, None, file_name))
+}
+
+/// All enclosures as IFC4 ([`layout`]).
+pub fn ifc(prj: &Project, file_name: &str) -> String {
+    ifc::ifc(prj, None, file_name)
+}
+
 /// The scene as JT: a group per enclosure with a tri-strip set shape per solid.
 pub fn jt(prj: &Project) -> Vec<u8> {
-    jt_of(if prj.info.name.is_empty() { "Panel layout" } else { &prj.info.name }, &scene(prj))
+    layout(prj, Format::Jt, None, "").into_bytes()
 }
 
 /// Scenes as JT: a group per scene with a tri-strip set shape per solid.
@@ -60,7 +154,10 @@ pub fn jt_of(title: &str, scenes: &[EnclosureScene]) -> Vec<u8> {
 /// The scene as Parasolid XT text (`.x_t`): every closed part of a solid a faceted
 /// solid body, in metres, z up (see `openecraft_xt`).
 pub fn parasolid(prj: &Project) -> String {
-    let scenes = scene(prj);
+    parasolid_of(&scene(prj))
+}
+
+fn parasolid_of(scenes: &[EnclosureScene]) -> String {
     let tris: Vec<Vec<Tri>> = scenes.iter().flat_map(|es| es.solids.iter().map(|s| z_up(es, s))).collect();
     let meshes: Vec<&[Tri]> = tris.iter().map(Vec::as_slice).collect();
     openecraft_xt::write_xt(&meshes)
@@ -168,7 +265,11 @@ impl Step {
 /// The scene as STEP AP214: one product with a faceted solid per item (planar
 /// triangles), coloured; millimetres, x right, y into the enclosure, z up.
 pub fn step(prj: &Project, file_name: &str) -> String {
-    let name = step_text(if prj.info.name.is_empty() { "Panel layout" } else { &prj.info.name });
+    text_of(layout(prj, Format::Step, None, file_name))
+}
+
+fn step_of(prj: &Project, title: &str, scenes: &[EnclosureScene], file_name: &str) -> String {
+    let name = step_text(title);
     let mut s = Step { out: String::new(), next: 1 };
     let ctx = s.add("APPLICATION_CONTEXT('automotive design')");
     s.add(&format!("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,#{ctx})"));
@@ -193,11 +294,11 @@ pub fn step(prj: &Project, file_name: &str) -> String {
     let mut items = vec![placement];
     let mut styled = Vec::new();
     let mut styles: HashMap<[u8; 3], usize> = HashMap::new();
-    for es in scene(prj) {
+    for es in scenes {
         for solid in es.solids.iter().filter(|x| !x.triangles.is_empty()) {
             let mut points: HashMap<[i64; 3], usize> = HashMap::new();
             let mut faces = Vec::with_capacity(solid.triangles.len());
-            for t in z_up(&es, solid) {
+            for t in z_up(es, solid) {
                 let Some(n) = normal(&t) else {
                     continue;
                 };
@@ -285,7 +386,7 @@ pub fn harness_solidcraft(prj: &Project, an: &Analysis, tag: Option<&str>) -> Re
 /// The scene as a SolidCraft design (`.sc`): a component per enclosure with a mesh
 /// body per solid (per colour of a painted solid), z up.
 pub fn solidcraft(prj: &Project) -> Vec<u8> {
-    solidcraft_of(if prj.info.name.is_empty() { "Panel layout" } else { &prj.info.name }, &scene(prj))
+    layout(prj, Format::SolidCraft, None, "").into_bytes()
 }
 
 /// Scenes as a SolidCraft design: a component per scene with a mesh body per solid.
