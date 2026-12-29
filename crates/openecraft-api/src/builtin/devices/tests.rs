@@ -1724,7 +1724,7 @@ fn a_module_gives_its_devices_their_parts() {
     s.project_mut().unwrap().devices.entry("-A1-Q1".into()).or_default().description = "Breaker".into();
     let done = run(&mut s, "distribute_module", json!({ "tag": "-A1" })).unwrap();
     assert_eq!((&done["assigned"], &done["open"]), (&json!([{ "tag": "-A1-Q1", "part": "T.Q", "count": 2 }]), &json!([])));
-    run(&mut s, "replace_device_part", json!({ "tag": "-A1-K1", "part": "T.K", "new_part": "T.O" })).unwrap();
+    run(&mut s, "replace_part", json!({ "tag": "-A1-K1", "old": "T.K", "part": "T.O" })).unwrap();
     let kept = run(&mut s, "distribute_module", json!({ "tag": "-A1" })).unwrap();
     assert_eq!((&kept["assigned"], &kept["open"][0]["reason"]), (&json!([]), &json!("other_part")));
     run(&mut s, "distribute_module", json!({ "tag": "-A1", "replace": true })).unwrap();

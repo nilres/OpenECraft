@@ -780,6 +780,7 @@ fn odd_demo() -> Project {
     // Two phases exchanged at a motor.
     odd.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.tag == "-M1").expect("the motor -M1").pins.swap(0, 1);
     with_a_missing_required_accessory(&mut odd);
+    with_a_module_not_distributed(&mut odd);
     with_a_strict_rule_set(&mut odd);
     with_a_clamp_for_thick_wires(&mut odd);
     odd
