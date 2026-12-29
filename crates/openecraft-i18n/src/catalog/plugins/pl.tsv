@@ -28,7 +28,6 @@ A {} has no {}; it takes {}	{} nie ma {}; przyjmuje {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid lub custom
 Accepts a message as checked, so that it is no longer counted until it changes	Akceptuje komunikat jako sprawdzony, dzięki czemu nie jest on liczony, dopóki się nie zmieni
 Accessory part number, e.g. GEN.GLAND-M25	Numer artykułu akcesorium, np. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Aktywuje (pokazuje) lub dezaktywuje (ukrywa) zawartość opcji projektu
 Additional power loss in W	Dodatkowe straty mocy w W
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Dodaje pole PV do dachu: rzędy modułów na szynach i hakach dachowych równolegle do połaci albo na dachu płaskim pochylone lub wschód-zachód na balastowanych podstawach montażowych; bez x i z na środku przedniej lub prawej połaci. Bez budynku i dachu naziemne pole na działce: rzędy pochylonych stołów na wbijanych słupach, bez x i z przed tym, co stoi w instalacji. Moduły i materiał montażowy trafiają do zestawienia materiałów
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	Dodaje giętą i wierconą szynę miedzianą (lub zastępuje szynę o tej samej nazwie w obudowie)
@@ -40,7 +39,6 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Dodaje węzeł sieci tras (rozgałęzienie, przepust, miejsce dojścia do obudowy lub urządzenia)
 Adds a page	Dodaje stronę
 Adds a planned device to a segment or changes it	Dodaje zaplanowane urządzenie do segmentu lub je zmienia
-Adds a project option or changes its description and condition	Dodaje opcję projektu lub zmienia jej opis i warunek
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Dodaje nad płytą montażową ścieżkę prowadzenia (koryto kablowe, prowadnica węży), którą preferują trasy
 Adds a segment below another one (or at the top)	Dodaje segment pod innym segmentem (lub na najwyższym poziomie)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Dodaje odcinek sieci tras między dwoma węzłami: korytko kablowe, drabinka, kanał kablowy, rura, prowadnik kablowy, w ziemi lub ułożenie swobodne

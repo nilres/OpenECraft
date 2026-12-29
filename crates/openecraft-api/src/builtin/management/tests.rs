@@ -707,3 +707,25 @@ fn deleted_pages_are_explained_and_revisions_merged_by_commands() {
     assert_eq!(list(&one)[0]["revision"], "1");
     assert!(run(&two, "merge_revisions", json!({ "from": "B", "to": "A" })).is_err());
 }
+
+#[test]
+fn one_option_of_a_group_is_active() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, mut prj) = setup();
+    let active = |prj: &Project| prj.model_options.options.iter().filter(|o| o.active).map(|o| o.name.clone()).collect::<Vec<_>>();
+    // The first of the group stays on, those that join it are switched off.
+    for (name, page) in [("230 V", "2"), ("400 V", "3"), ("690 V", "4")] {
+        prj = step(&p, &prj, "define_model_option", json!({ "name": name }), true, &[]);
+        prj = step(&p, &prj, "assign_model_option", json!({ "name": name, "pages": page }), true, &[]);
+        prj = step(&p, &prj, "define_model_option", json!({ "name": name, "group": "Voltage" }), true, &[]);
+    }
+    assert_eq!(active(&prj), ["230 V"]);
+    let pages = prj.pages.len();
+    prj = step(&p, &prj, "set_model_option", json!({ "name": "690 V", "active": true }), true, &[]);
+    assert_eq!((active(&prj), prj.pages.len()), (vec!["690 V".to_string()], pages));
+    // What is not given stays; none needs to be active.
+    prj = step(&p, &prj, "define_model_option", json!({ "name": "690 V", "description": "Three-phase" }), true, &[]);
+    assert_eq!(prj.model_options.get("690 V").unwrap().group, "Voltage");
+    prj = step(&p, &prj, "set_model_option", json!({ "name": "690 V", "active": false }), true, &[]);
+    assert!(active(&prj).is_empty());
+}

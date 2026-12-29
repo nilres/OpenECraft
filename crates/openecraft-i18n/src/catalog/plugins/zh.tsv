@@ -28,7 +28,6 @@ A {} has no {}; it takes {}	{}没有 {}；可用：{}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0、A1、A2、A3、A4、Letter、Legal、Tabloid 或 custom
 Accepts a message as checked, so that it is no longer counted until it changes	将消息接受为已检查，使其在发生变化之前不再计数
 Accessory part number, e.g. GEN.GLAND-M25	附件部件编号，例如 GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	激活（显示）或停用（隐藏）项目选项的内容
 Additional power loss in W	附加功率损耗 (W)
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	向屋顶添加光伏阵列：组件行安装在导轨和屋面挂钩上并与坡面平行，或在平屋顶上倾斜或东西向安装在配重式安装底座上；未给出 x 和 z 时位于前坡面或右坡面的中间。未给出建筑物和屋顶时为场地上的地面阵列：打入式立柱上的倾斜支架排，未给出 x 和 z 时位于设施中已有对象的前方。组件和安装材料计入物料清单
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	添加折弯并钻孔的铜排（或替换机柜中同名的铜排）
@@ -38,7 +37,6 @@ Adds a configurator rule: insert a macro when the condition holds	添加配置�
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	添加布线网络的节点（分支点、穿墙点、到达机柜或设备的点）
 Adds a page	添加页
 Adds a planned device to a segment or changes it	向规划段添加或更改已规划设备
-Adds a project option or changes its description and condition	添加项目选项或更改其描述和条件
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	在安装板上方添加布线优先采用的布线路径（电缆桥架、管子导向）
 Adds a segment below another one (or at the top)	在另一个规划段下方（或顶层）添加规划段
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	在两个节点之间添加布线网络的布线段：电缆托盘、梯架、线槽、导管、拖链、直埋或自由敷设

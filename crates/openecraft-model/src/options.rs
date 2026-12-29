@@ -15,7 +15,7 @@ pub use crate::model::options::{Item, ModelOption, ModelOptions, Parked, Switche
 
 impl Default for ModelOption {
     fn default() -> Self {
-        ModelOption { name: String::new(), description: String::new(), condition: String::new(), active: true, members: BTreeSet::new() }
+        ModelOption { name: String::new(), group: String::new(), description: String::new(), condition: String::new(), active: true, members: BTreeSet::new() }
     }
 }
 
@@ -550,6 +550,29 @@ pub fn define(prj: &mut Project, name: &str, description: &str, condition: &str)
     Ok(())
 }
 
+/// Puts the option `name` into the group `group`, or out of its group (empty).
+pub fn set_group(prj: &mut Project, name: &str, group: &str) -> Result<(), String> {
+    option_mut(prj, name)?.group = group.trim().into();
+    Ok(())
+}
+
+/// The other active options of the group of the option `name`: those that are switched off when it is switched on.
+pub fn rivals(prj: &Project, name: &str) -> Vec<String> {
+    let all = &prj.model_options.options;
+    let group = all.iter().find(|o| o.name == name).map_or("", |o| &o.group);
+    all.iter().filter(|o| !group.is_empty() && o.group == group && o.active && o.name != name).map(|o| o.name.clone()).collect()
+}
+
+/// The groups with several active options, each with their names: an earlier version, a merge or a copy from another
+/// project can leave them so.
+pub fn crowded_groups(prj: &Project) -> Vec<(&str, Vec<&str>)> {
+    let mut groups: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+    for o in prj.model_options.options.iter().filter(|o| o.active && !o.group.is_empty()) {
+        groups.entry(&o.group).or_default().push(&o.name);
+    }
+    groups.into_iter().filter(|(_, names)| names.len() > 1).collect()
+}
+
 /// Removes an option; its content is put back and stays in the project.
 pub fn remove(prj: &mut Project, name: &str) -> Result<(), String> {
     set_active(prj, name, true)?;
@@ -687,7 +710,9 @@ pub fn there_and_back(prj: &Project, name: &str) -> Result<(usize, Project), Str
     Ok((n, out))
 }
 
-/// The options whose condition on the configurator options says otherwise than they are, with the state it gives.
+/// The options whose condition on the configurator options says otherwise than they are, with the state it gives; an
+/// option whose condition holds also switches the others of its group off, those switched by hand too. Those to switch on
+/// come first, so that a page stays. Refused when the conditions of several options of a group hold.
 pub fn by_conditions(prj: &Project) -> Result<Vec<(String, bool)>, String> {
     let wanted: Vec<(String, bool)> = prj
         .model_options
@@ -696,7 +721,22 @@ pub fn by_conditions(prj: &Project) -> Result<Vec<(String, bool)>, String> {
         .filter(|o| !o.condition.trim().is_empty())
         .map(|o| Ok((o.name.clone(), prj.configuration.holds(&o.condition)?)))
         .collect::<Result<_, String>>()?;
-    Ok(wanted.into_iter().filter(|(name, active)| prj.model_options.get(name).is_some_and(|o| o.active != *active)).collect())
+    let mut wanted: BTreeMap<String, bool> = wanted.into_iter().collect();
+    let options = &prj.model_options.options;
+    let mut chosen: BTreeMap<&str, &str> = BTreeMap::new();
+    for o in options.iter().filter(|o| !o.group.is_empty() && wanted.get(&o.name) == Some(&true)) {
+        if let Some(other) = chosen.insert(&o.group, &o.name) {
+            return Err(tr_fmt!("The conditions of the options {} and {} both hold, but only one option of the group {} can be active", other, o.name, o.group));
+        }
+    }
+    for o in options {
+        if chosen.get(o.group.as_str()).is_some_and(|name| *name != o.name) {
+            wanted.insert(o.name.clone(), false);
+        }
+    }
+    let mut out: Vec<(String, bool)> = options.iter().filter_map(|o| wanted.get(&o.name).filter(|w| **w != o.active).map(|w| (o.name.clone(), *w))).collect();
+    out.sort_by_key(|(_, active)| !active);
+    Ok(out)
 }
 
 /// The id is a page or an item on a page.

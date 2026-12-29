@@ -29,7 +29,6 @@ A {} has no {}; it takes {}	{} için {} yok; şunları alır: {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid veya custom
 Accepts a message as checked, so that it is no longer counted until it changes	Bir mesajı kontrol edildi olarak kabul eder, böylece değişene kadar artık sayılmaz
 Accessory part number, e.g. GEN.GLAND-M25	Aksesuar parça numarası, ör. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Bir proje seçeneğinin içeriğini etkinleştirir (gösterir) veya devre dışı bırakır (gizler)
 Additional power loss in W	W cinsinden ek güç kaybı
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Bir çatıya PV dizisi ekler: bir çatı yüzeyine paralel olarak raylar ve çatı kancaları üzerinde modül sıraları ya da düz çatıda balastlı montaj ayakları üzerinde eğimli veya doğu-batı; x ve z olmadan ön veya sağ çatı yüzeyinin ortasında. Bina ve çatı olmadan arsada arazi tipi bir dizi: çakma direkler üzerinde eğimli masa sıraları, x ve z olmadan tesiste duranların önünde. Modüller ve montaj malzemesi malzeme listesine girer
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	Bükülmüş ve delinmiş bir bakır bara ekler (veya panodaki aynı adlı barayı değiştirir)
@@ -41,7 +40,6 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Saha güzergâh ağına bir düğüm ekler (kavşak, geçiş, bir panoya veya cihaza ulaşılan nokta)
 Adds a page	Bir sayfa ekler
 Adds a planned device to a segment or changes it	Bir segmente planlanmış bir cihaz ekler veya değiştirir
-Adds a project option or changes its description and condition	Bir proje seçeneği ekler veya açıklamasını ve koşulunu değiştirir
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Montaj plakasının üzerine, güzergâhların tercih ettiği bir yönlendirme yolu (kablo tavası, tüp kılavuzu) ekler
 Adds a segment below another one (or at the top)	Başka bir segmentin altına (veya en üste) bir segment ekler
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	İki düğüm arasında saha güzergâh ağının bir segmentini ekler: kablo tavası, merdiven, kanal, boru, enerji zinciri, gömülü veya serbest döşeme

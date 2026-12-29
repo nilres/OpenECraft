@@ -54,7 +54,6 @@ Above or left of the definition line (default: true)	Määritysviivan ylä- tai 
 Accepted messages come back when their text changes (default true)	Hyväksytyt ilmoitukset palaavat, kun niiden teksti muuttuu (oletus true)
 Accepts a message as checked, so that it is no longer counted until it changes	Hyväksyy ilmoituksen tarkistetuksi, jolloin sitä ei enää lasketa ennen kuin se muuttuu
 Accessory part number, e.g. GEN.GLAND-M25	Tarvikkeen osanumero, esim. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Aktivoi (näyttää) tai poistaa käytöstä (piilottaa) projektivaihtoehdon sisällön
 Additional power loss in W	Lisähäviöteho W:na
 Address areas as I0:16, Q4:8 (inputs or outputs, start byte, size in bits); they set the start bytes; empty: from the start bytes and the description	Osoitealueet muodossa I0:16, Q4:8 (tulot tai lähdöt, aloitustavu, koko bitteinä); ne asettavat aloitustavut; tyhjä: aloitustavuista ja kuvauksesta
 Address of the web editor (default: the public one, https://editor.openecraft.org/)	Verkkoeditorin osoite (oletus: julkinen osoite, https://editor.openecraft.org/)
@@ -78,7 +77,6 @@ Adds a page	Lisää sivun
 Adds a page section with the next free number	Lisää sivuosion seuraavalla vapaalla numerolla
 Adds a pipe run on a wall, the ceiling or the floor of a room: a path through its corners along which the hoses, tubes and pipes of the schematic are routed	Lisää putkireitin huoneen seinälle, kattoon tai lattiaan: kulmapisteiden kautta kulkeva reitti, jota pitkin piirikaavion letkut, putket ja putkilinjat reititetään
 Adds a planned device to a segment or changes it	Lisää suunnitellun laitteen segmenttiin tai muuttaa sitä
-Adds a project option or changes its description and condition	Lisää projektivaihtoehdon tai muuttaa sen kuvausta ja ehtoa
 Adds a roof to a building: flat, shed, gable, hip or pyramid; without a rectangle it covers the rooms of the building with its eaves on top of the highest level. A roof lower than the ceilings of the rooms below it slopes their ceilings	Lisää rakennukselle katon: tasa-, pulpetti-, harja-, auma- tai telttakatto; ilman suorakulmiota se peittää rakennuksen huoneet räystäs ylimmän kerroksen tasolla. Alla olevien huoneiden kattoja matalampi katto tekee niiden sisäkatoista viistot
 Adds a roof window to a slope of a roof; without x and z halfway up its front or right slope	Lisää kattoikkunan katon lappeelle; ilman x- ja z-koordinaatteja etu- tai oikean lappeen puoliväliin
 Adds a room in which cabinets stand; its walls and ceiling carry rails, cable ducts and wall-mounted devices	Lisää huoneen, jossa keskuskaapit sijaitsevat; sen seinät ja katto kantavat asennuskiskoja, johtokouruja ja seinäasennettavia laitteita

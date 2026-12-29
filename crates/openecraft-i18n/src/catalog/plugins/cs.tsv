@@ -28,7 +28,6 @@ A {} has no {}; it takes {}	{} nemá {}; přijímá {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid nebo custom
 Accepts a message as checked, so that it is no longer counted until it changes	Přijme hlášení jako zkontrolované, takže se již nezapočítává, dokud se nezmění
 Accessory part number, e.g. GEN.GLAND-M25	Číslo artiklu příslušenství, např. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Aktivuje (zobrazí) nebo deaktivuje (skryje) obsah projektové volby
 Additional power loss in W	Dodatečný ztrátový výkon ve W
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Přidá FV pole na střechu: řady modulů na lištách a střešních hácích rovnoběžně se střešní plochou, nebo na ploché střeše skloněně nebo východ-západ na zatížených montážních podstavcích; bez x a z uprostřed přední nebo pravé střešní plochy. Bez budovy a střechy pozemní pole na pozemku: řady skloněných stolů na beraněných sloupcích, bez x a z před tím, co stojí v zařízení. Moduly a montážní materiál jdou do kusovníku
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	Přidá ohnutou a vrtanou měděnou přípojnici (nebo nahradí stejnojmennou ve skříni)
@@ -40,7 +39,6 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Přidá uzel sítě tras v poli (odbočení, průchodka, místo, kde trasa dosáhne skříně nebo přístroje)
 Adds a page	Přidá stránku
 Adds a planned device to a segment or changes it	Přidá plánovaný přístroj do segmentu nebo jej změní
-Adds a project option or changes its description and condition	Přidá projektovou volbu nebo změní její popis a podmínku
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Přidá nad montážní deskou trasu vedení (kabelový žlab, vedení trubek), kterou trasy upřednostňují
 Adds a segment below another one (or at the top)	Přidá segment pod jiný segment (nebo na nejvyšší úroveň)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Přidá úsek sítě tras v poli mezi dvěma uzly: kabelový žlab, žebřík, elektroinstalační kanál, trubka, energetický řetěz, uložení v zemi nebo volné uložení

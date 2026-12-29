@@ -28,7 +28,6 @@ A {} has no {}; it takes {}	{} nu are {}; acceptă {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid sau custom
 Accepts a message as checked, so that it is no longer counted until it changes	Acceptă un mesaj ca verificat, astfel încât să nu mai fie numărat până când se modifică
 Accessory part number, e.g. GEN.GLAND-M25	Numărul de articol al accesoriului, de ex. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Activează (afișează) sau dezactivează (ascunde) conținutul unei opțiuni de proiect
 Additional power loss in W	Putere disipată suplimentară în W
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Adaugă un câmp PV pe un acoperiș: rânduri de module pe șine și cârlige de acoperiș paralele cu o pantă, sau pe un acoperiș plat înclinate sau est-vest pe suporturi de montaj lestate; fără x și z în mijlocul pantei din față sau din dreapta. Fără clădire și acoperiș, un câmp la sol pe teren: rânduri de mese înclinate pe stâlpi bătuți, fără x și z în fața a ceea ce se află în instalație. Modulele și materialul de montaj intră în lista de materiale
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	Adaugă o bară de cupru îndoită și găurită (sau o înlocuiește pe cea cu același nume din carcasă)
@@ -40,7 +39,6 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Adaugă un nod al rețelei de trasee (ramificație, trecere, punctul în care se ajunge la o carcasă sau un dispozitiv)
 Adds a page	Adaugă o pagină
 Adds a planned device to a segment or changes it	Adaugă un dispozitiv planificat într-un segment sau îl modifică
-Adds a project option or changes its description and condition	Adaugă o opțiune de proiect sau îi modifică descrierea și condiția
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Adaugă deasupra plăcii de montaj o cale de pozare (jgheab de cabluri, ghidaj de tuburi) pe care traseele o preferă
 Adds a segment below another one (or at the top)	Adaugă un segment sub altul (sau la nivelul superior)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Adaugă un segment al rețelei de trasee între două noduri: jgheab de cabluri, scară, canal de cablu, tub de protecție, lanț portcablu, îngropat sau pozare liberă
