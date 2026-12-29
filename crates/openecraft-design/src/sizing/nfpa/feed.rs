@@ -452,11 +452,15 @@ fn ends(kind: FnKind) -> bool {
     }
 }
 
+/// The instruments known to be connected between two conductors, not in one.
+const ACROSS: [&str; 4] = ["voltmeter", "voltmeter_diff", "freqmeter", "hour_meter"];
+
 /// What leads on to further nets where the walk of a [`Feed`] stops.
 struct Onward {
     /// The nets that lead back: neutral, minus and protective conductors.
     returns: HashSet<usize>,
-    /// The nets with a feed of their own: what lies between two of them is a load, no way from one to the other.
+    /// The nets a potential names as fed or a feed reaches. Only an instrument that lies [`ACROSS`] two of them leads
+    /// nowhere: whatever else is between them may pass the current on.
     fed: HashSet<usize>,
     /// The symbols of each device whose function is not known or that is a PLC output: it may give at one what it
     /// takes at another.
@@ -555,7 +559,7 @@ impl Onward {
         }
         let further = |s: &SymbolInst, pin: usize| net(s, pin).filter(|m| !returning(s, pin) && !self.returns.contains(m));
         if crate::ratings::is_contact(prj, s) || kind == Some(FnKind::Meter) {
-            let measures = kind == Some(FnKind::Meter);
+            let measures = ACROSS.contains(&crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym));
             return draws::beyond(prj, s, p).into_iter().filter_map(|q| further(s, q.pin)).filter(|m| !measures || !self.fed.contains(m)).collect();
         }
         // Its parts may say that it is a load.
@@ -565,8 +569,7 @@ impl Onward {
         }
         let own = [(p.page, p.sym)];
         let symbols = self.places.get(&s.tag).filter(|on| on.contains(&own[0])).map_or(&own[..], Vec::as_slice);
-        let points = symbols.iter().map(|&(page, sym)| &prj.pages[page].symbols[sym]).flat_map(|s| (0..s.pins.len()).filter_map(move |pin| further(s, pin)));
-        points.filter(|m| !self.fed.contains(m)).collect()
+        symbols.iter().map(|&(page, sym)| &prj.pages[page].symbols[sym]).flat_map(|s| (0..s.pins.len()).filter_map(move |pin| further(s, pin))).collect()
     }
 }
 

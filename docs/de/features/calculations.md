@@ -142,8 +142,8 @@ verglichen.
 - Ein Motor zählt mit der Spannung seines Stromkreises, sonst mit der seines Artikels. Ohne
   Strom auf dem Typenschild ist sein Überlastrelais *nicht nachgewiesen*, ohne Relais der Motor.
   Von mehreren Strömen (`28/14 A` bei `230/460 V`) zählt der an der Stelle der Spannung seines
-  Stromkreises; wo das nicht klar ist oder eine Spannung nicht lesbar ist, ist er *nicht
-  nachgewiesen*.
+  Stromkreises; wo das nicht klar ist, eine Spannung nicht lesbar ist oder ein Strom für
+  mehrere Spannungen steht, ist er *nicht nachgewiesen*.
 - Hinter Kontakten, Sensoren, Messgeräten und Betriebsmitteln unbekannter Funktion werden die
   Lasten nicht verfolgt: Eine Leitung, die dort die nächste Schutzeinrichtung davor nicht
   trägt, ist *nicht nachgewiesen*. Das Bemessen der Leitungen macht keine Leitung dünner.

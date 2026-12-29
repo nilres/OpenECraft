@@ -145,7 +145,8 @@ personne ne les a comparées aux normes.
 - Un moteur compte avec la tension de son circuit, sinon celle de son article. Sans courant sur
   sa plaque, son relais de surcharge est *non vérifié* ; sans relais, c'est le moteur.
   De plusieurs courants (`28/14 A` pour `230/460 V`), celui à la place de la tension de son
-  circuit compte ; si ce n'est pas clair ou si une tension est illisible, il est *non vérifié*.
+  circuit compte ; si ce n'est pas clair, si une tension est illisible ou si un seul courant
+  vaut pour plusieurs tensions, il est *non vérifié*.
 - Derrière les contacts, les capteurs, les appareils de mesure et les appareils de fonction
   inconnue, les charges ne sont pas suivies : un fil qui n'y supporte pas le dispositif de
   protection le plus proche en amont est *non vérifié*. Le dimensionnement n'amincit jamais un

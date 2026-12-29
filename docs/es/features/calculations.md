@@ -144,7 +144,8 @@ con las normas.
 - Un motor cuenta con la tensión de su circuito o, si falta, con la de su artículo. Sin corriente
   en la placa su relé de sobrecarga queda *no verificado*; sin relé, el motor.
   De varias corrientes (`28/14 A` para `230/460 V`) cuenta la que está en el lugar de la tensión
-  de su circuito; si no está claro o una tensión no se puede leer, queda *no verificado*.
+  de su circuito; si no está claro, una tensión no se puede leer o una sola corriente vale para
+  varias tensiones, queda *no verificado*.
 - Detrás de contactos, sensores, instrumentos y dispositivos de función desconocida no se siguen
   las cargas: un hilo que allí no soporta el dispositivo de protección más cercano aguas arriba
   queda *no verificado*. El dimensionado nunca hace un hilo más fino.

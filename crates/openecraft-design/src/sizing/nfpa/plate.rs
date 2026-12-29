@@ -118,8 +118,8 @@ pub(super) enum Currents {
 }
 
 pub(super) fn currents(text: &str) -> Currents {
-    /// Before a number that is no value: `AC-3`, `S1`, `IP 55`.
-    const CODES: [&str; 7] = ["ac", "dc", "s", "ie", "ip", "cl", "class"];
+    /// Before a number that is no value: `AC-3`, `S1`, `IP 55`, `SF 1.15`.
+    const CODES: [&str; 8] = ["ac", "dc", "s", "ie", "ip", "cl", "class", "sf"];
     const OTHER: [&str; 9] = ["hz", "kw", "w", "hp", "c", "f", "rpm", "min", "ph"];
     let all = tokens(text);
     // The unit of a number, over the others in a row with it: `28/14 A`.

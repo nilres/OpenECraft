@@ -67,6 +67,11 @@ fn within((low, high): (f32, f32), t: f32) -> bool {
     t >= low * 0.9 && t <= high * 1.1
 }
 
+/// A range of voltages one current cannot hold for: 208-230 V is none, 100-240 V is one.
+fn wide(text: &str) -> bool {
+    plate::volts(text).is_some_and(|v| v.iter().any(|(low, high)| *high > low * 1.15))
+}
+
 /// The voltages `text` states as the walk to the sources takes them.
 fn stated(text: &str) -> Option<Stated> {
     let volts = plate::volts(text)?;
@@ -108,11 +113,21 @@ pub(in crate::sizing) fn nameplate(prj: &Project, tag: &str, kind: FnKind, sourc
     let mut out: Option<f32> = None;
     for p in device_parts(prj, tag) {
         let current = match plate::currents(&p.current) {
-            Currents::One => crate::ratings::stated_current(&p),
+            Currents::One if p.current.trim().is_empty() || p.voltage.trim().is_empty() => crate::ratings::stated_current(&p),
+            // One current for several voltages: for which of them is not told.
+            Currents::One => match plate::volts(&p.voltage).as_deref() {
+                Some([] | [_]) if !wide(&p.voltage) => crate::ratings::stated_current(&p),
+                _ => return Err(p.current.trim().into()),
+            },
             Currents::Unclear => return Err(p.current.trim().into()),
             Currents::Several(all) => {
                 let volts = plate::volts(&p.voltage).filter(|v| v.len() == all.len());
                 let Some((volts, Traced::Volts(t))) = volts.map(|v| (v, sources(stated(&p.voltage)))) else { return Err(p.current.trim().into()) };
+                // The same power takes less current at a higher voltage.
+                let pairs = || volts.iter().zip(&all);
+                if pairs().any(|(v, i)| pairs().any(|(w, j)| v.0 < w.0 && i < j)) {
+                    return Err(p.current.trim().into());
+                }
                 let mut at = volts.iter().zip(&all).filter(|(v, _)| within(**v, t)).map(|x| *x.1);
                 match (at.next(), at.next()) {
                     (Some(i), None) => Some(i),

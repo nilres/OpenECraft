@@ -21,14 +21,14 @@ fn every_voltage_of_a_text_is_read() {
 
 #[test]
 fn several_currents_are_told_from_one() {
-    for text in ["", "14 A", "9 A (AC-3)", "14 A, 60 Hz", "17,5 A", "14 A S1 40 °C", "14/14 A", "x"] {
+    for text in ["", "14 A", "9 A (AC-3)", "14 A, 60 Hz", "17,5 A", "14 A S1 40 °C", "14/14 A", "x", "14 A, SF 1.15", "14 A SF1.15"] {
         assert_eq!(currents(text), Currents::One, "{text}");
     }
     for text in ["28/14 A", "28 A / 14 A", "28A/14A", "28 A, 14 A", "28 A or 14 A", "28 A (14 A)"] {
         assert_eq!(currents(text), Currents::Several(vec![28.0, 14.0]), "{text}");
     }
     assert_eq!(currents("35/17,5 A"), Currents::Several(vec![35.0, 17.5]));
-    for text in ["28 A (230 V), 14 A (460 V)", "14 A at 460 V, 28 A at 230 V", "28 - 14 A", "28 (230 V) 14 A", "14 A / 28", "28/14 A AC-3", "1.2 A / 900 mA"] {
+    for text in ["28 A (230 V), 14 A (460 V)", "14 A at 460 V, 28 A at 230 V", "28 - 14 A", "28 (230 V) 14 A", "14 A / 28", "28/14 A AC-3", "1.2 A / 900 mA", "14 A, SFA 16 A", "14 A, 1.15"] {
         assert_eq!(currents(text), Currents::Unclear, "{text}");
     }
 }

@@ -128,7 +128,8 @@ standards; no person has checked them against the standards.
 - A motor counts with the voltage of its circuit, else the one its part states. Without a
   current on its nameplate its overload relay is *not verified*, without a relay the motor is.
   Of several currents (`28/14 A` for `230/460 V`) the one at the place of the voltage of its
-  circuit counts; where that is not clear, or a voltage cannot be read, it is *not verified*.
+  circuit counts; where that is not clear, a voltage cannot be read or one current stands for
+  several voltages, it is *not verified*.
 - Behind contacts, sensors, instruments and devices of an unknown function the loads are not
   followed: a wire there that does not carry the nearest protective device in front is *not
   verified*. *Size wires* never makes a wire thinner.

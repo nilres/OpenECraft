@@ -1236,7 +1236,7 @@ fn a_motor_takes_the_voltage_of_its_circuit() {
     k.prj.parts.iter_mut().filter(|p| p.number == number).for_each(|p| p.voltage = "208-230/460 V".into());
     size_all(&mut k, "14 AWG");
     let all: Vec<String> = found(&k).into_iter().map(|i| i.1).collect();
-    assert!(needs(&all, "38.5") && !all.iter().any(|t| t.contains("voltage of its circuit")), "{pins:?} {all:?}");
+    assert!(needs(&all, "38.5") && !all.iter().any(|t| t.starts_with("-M1: not verified, the voltage of its circuit")), "{pins:?} {all:?}");
     let wrong = drawn(208.0, "208 V", "460 V");
     assert!(wrong.iter().any(|t| t == "-M1: not verified, its part is made for 460 V, but its circuit has 208 V"), "{wrong:?}");
 }
@@ -1339,15 +1339,17 @@ fn on_mains(volts: f32, part: (&str, &str), relay: &str) -> Kit {
 #[test]
 fn every_voltage_of_a_motor_counts() {
     for text in ["230/460 V", "230 V / 460 V", "230V/460V", "230 V, 460 V", "230 VAC / 460 VAC", "230 V or 460 V", "460 V / 230 V"] {
-        assert_eq!(found(&on_mains(480.0, (text, "14 A"), "9 - 16 A")), [], "{text}");
-        let low = found(&on_mains(240.0, (text, "28 A"), "23 - 32 A"));
+        let current = if text.starts_with('2') { "28/14 A" } else { "14/28 A" };
+        assert_eq!(found(&on_mains(480.0, (text, current), "9 - 16 A")), [], "{text}");
+        let low = found(&on_mains(240.0, (text, current), "23 - 32 A"));
         assert!(!low.is_empty() && low.iter().all(|i| i.0 == Severity::Error && i.1.contains("needs 35 A")), "{text}: {low:?}");
         // Without a supply in the drawing it is not known which of them holds.
         let open = found(&one_motor("4 AWG", ("10 hp", text, "14 A"), &[], "9 - 16 A"));
         assert!(open.iter().any(|i| i.1.starts_with("-M1: not verified, the voltage of its circuit is not known")), "{text}: {open:?}");
     }
     let open = found(&on_mains(480.0, ("460 V, 230 low", "14 A"), "9 - 16 A"));
-    assert_eq!(open, [(Severity::Warning, "-M1: not verified, the voltage of its part cannot be read completely (460 V, 230 low): calculated for 480 V".into())]);
+    let told = |start: &str| open.iter().any(|i| i.1.starts_with(start));
+    assert!(open.len() == 2 && told("-M1: not verified, the voltage of its part cannot be read completely (460 V, 230 low): calculated for 480 V") && told("-F1: not verified, which current"), "{open:?}");
 }
 
 /// Of two currents on the nameplate the one of the voltage of the circuit counts, by their places.
@@ -1370,13 +1372,17 @@ fn the_nameplate_current_follows_the_voltage() {
         assert!(all.iter().all(|i| i.0 == Severity::Warning) && all.iter().any(|i| i.1 == relay), "{current}: {all:?}");
         all
     };
-    for (volts, current) in [("460 V", "28/14 A"), ("230/460 V", "28 A (230 V), 14 A (460 V)"), ("230/460 V", "30/28/14 A"), ("230/460 V", "14 - 28 A"), ("440/460 V", "15/14 A")] {
+    for (volts, current) in [("460 V", "28/14 A"), ("230/460 V", "28 A (230 V), 14 A (460 V)"), ("230/460 V", "30/28/14 A"), ("230/460 V", "14 - 28 A"), ("440/460 V", "15/14 A"), ("230/460 V", "14/28 A"), ("230/460 V", "14 A"), ("230/460 V", "28,14 A"), ("100-240 V / 460 V", "14 A")] {
         for setting in ["9 - 16 A", "23 - 32 A"] {
             let all = unclear(&on_mains(480.0, (volts, current), setting), current);
             assert!(all.iter().any(|i| i.1 == format!("-M1: not verified, which of the currents of its part holds for the voltage of its circuit is not known ({current})")), "{all:?}");
         }
     }
     unclear(&one_motor("4 AWG", ("10 hp", "230/460 V", "28/14 A"), &[], "23 - 32 A"), "without a supply");
+    // One voltage, or a narrow range of it, needs one current; the service factor is none.
+    for (volts, current) in [("460 V", "14 A"), ("440-480 V", "14 A"), ("460 V", "14 A, SF 1.15")] {
+        assert_eq!(found(&on_mains(480.0, (volts, current), "9 - 16 A")), [], "{volts} {current}");
+    }
     // The one set for the device goes before them.
     let mut k = on_mains(480.0, ("460 V", "28/14 A"), "9 - 16 A");
     openecraft_core::properties::set(&mut k.prj, &openecraft_core::properties::Object::Device("-M1".into()), "device.rated_current", "14").unwrap();
@@ -1449,8 +1455,8 @@ fn a_device_drawn_in_parts_hides_nothing() {
         k.prj.pages[0].wires[0].cross_section = "6 AWG".into();
         found(&k).into_iter().filter(|i| i.1.starts_with("-F1") && i.1.contains("14 AWG")).count()
     };
-    // A load by its part, and a side with a fuse of its own.
-    assert_eq!((about(None, false), about(Some(FnKind::Generic), false), about(Some(FnKind::Heater), false), about(None, true)), (1, 1, 0, 0));
+    // A load by its part; a fuse of its own on the other side takes nothing away.
+    assert_eq!((about(None, false), about(Some(FnKind::Generic), false), about(Some(FnKind::Heater), false), about(None, true)), (1, 1, 0, 1));
 }
 
 /// A voltmeter and a sensor lead to the neutral and the minus: nothing is behind them there.
@@ -1609,4 +1615,100 @@ fn a_cancelled_check_ends_in_a_us_project_too() {
     assert!(iec > 10 && us >= iec && !told, "{iec} {us}");
     let (after, told) = asked(Some("nfpa79"), us / 2);
     assert!(told && after < us / 2 + 10, "{after} of {us}");
+}
+
+/// The two-pole device `key` as -X1 behind -F1 of `rated`, on 6 AWG or 14 AWG to it.
+fn behind_a_device(key: &str, rated: &str, size: &str) -> (Kit, u64, String) {
+    let mut k = us();
+    let (f, x) = (k.sym("cb1", 100.0, 20.0, "-F1", ""), k.sym(key, 100.0, 60.0, "-X1", ""));
+    k.wire((f, "2"), (x, &k_pin(&k, x, 0)));
+    k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = rated.into());
+    size_all(&mut k, size);
+    let out = k_pin(&k, x, 1);
+    (k, x, out)
+}
+
+fn sized(k: &mut Kit, a: (u64, &str), b: (u64, &str), size: &str) {
+    k.wire(a, b);
+    k.prj.pages[0].wires.last_mut().unwrap().cross_section = size.into();
+}
+
+fn tells(k: &Kit, size: &str) -> bool {
+    found(k).iter().any(|i| i.1.starts_with("-F1: not verified") && i.1.contains(size))
+}
+
+/// The potential `name` of the kind.
+fn potential(k: &mut Kit, name: &str, kind: openecraft_core::model::potentials::PotentialKind) {
+    let mut of = k.prj.potentials.iter().find(|d| d.kind == kind).unwrap().clone();
+    of.name = name.into();
+    k.prj.potentials.push(of);
+    assert_eq!(openecraft_core::potentials::net_kind(&k.prj, name), kind);
+}
+
+/// The name of a potential on the bus behind a device is no feed: only the device feeds it.
+#[test]
+fn a_named_bus_behind_a_device_is_not_fed() {
+    use openecraft_core::model::potentials::PotentialKind;
+    for key in ["ammeter", "box1", "inductor"] {
+        let (mut k, x, out) = behind_a_device(key, "50 A", "6 AWG");
+        potential(&mut k, "1L1", PotentialKind::L);
+        let (l, e) = (k.sym("pot_l1", 100.0, 100.0, "", "1L1"), k.sym("heater", 160.0, 140.0, "-E1", ""));
+        k.part("-E1", FnKind::Heater, "1 2", |p| p.current = "38 A".into());
+        sized(&mut k, (x, &out), (l, ""), "6 AWG");
+        sized(&mut k, (l, ""), (e, "1"), "14 AWG");
+        assert!(tells(&k, "14 AWG"), "{key}: {:?}", found(&k));
+    }
+    // A safety relay drawn as a box.
+    let (mut k, x, _) = behind_a_device("box2", "10 A", "14 AWG");
+    potential(&mut k, "24VS", PotentialKind::DcPlus);
+    let (l, e) = (k.sym("pot_24", 160.0, 100.0, "", "24VS"), k.sym("lamp", 160.0, 140.0, "-P1", ""));
+    let out = k_pin(&k, x, 3);
+    let lamp = k_pin(&k, e, 0);
+    sized(&mut k, (x, &out), (l, ""), "22 AWG");
+    sized(&mut k, (l, ""), (e, &lamp), "22 AWG");
+    assert!(tells(&k, "22 AWG"), "{:?}", found(&k));
+}
+
+/// A second feed behind a device takes nothing away of what its own circuit asks for.
+#[test]
+fn a_second_feed_hides_no_wire_behind_a_device() {
+    // An output with a hand switch from 2 A beside it.
+    for (key, input, output) in [("plcbox_do8", "L+", "0"), ("ammeter", "1", "2"), ("box1", "1", "2"), ("inductor", "1", "2")] {
+        let mut k = us();
+        let (f, x, e) = (k.sym("cb1", 100.0, 20.0, "-F1", ""), k.sym(key, 100.0, 60.0, "-X1", ""), k.sym("lamp", 160.0, 160.0, "-P1", ""));
+        let (g, h) = (k.sym("cb1", 260.0, 20.0, "-F2", ""), k.sym("no", 260.0, 60.0, "-S1", ""));
+        let (lamp, line, load) = (k_pin(&k, e, 0), k_pin(&k, h, 0), k_pin(&k, h, 1));
+        sized(&mut k, (f, "2"), (x, input), "14 AWG");
+        sized(&mut k, (x, output), (e, &lamp), "22 AWG");
+        sized(&mut k, (g, "2"), (h, &line), "14 AWG");
+        sized(&mut k, (h, &load), (e, &lamp), "14 AWG");
+        k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "10 A".into());
+        k.part("-F2", FnKind::Breaker1, "1 2", |p| p.current = "2 A".into());
+        assert!(tells(&k, "22 AWG"), "{key}: {:?}", found(&k));
+    }
+    // A changeover of two contactors in front of one heater.
+    for key in ["ammeter", "box1", "inductor"] {
+        let (mut k, x, out) = behind_a_device(key, "50 A", "6 AWG");
+        let (c, d, g, e) = (k.sym("no", 100.0, 100.0, "-K1", ""), k.sym("no", 260.0, 100.0, "-K2", ""), k.sym("cb1", 260.0, 20.0, "-F2", ""), k.sym("heater", 160.0, 160.0, "-E1", ""));
+        let (line, load) = (k_pin(&k, c, 0), k_pin(&k, c, 1));
+        sized(&mut k, (x, &out), (c, &line), "14 AWG");
+        sized(&mut k, (c, &load), (e, "1"), "14 AWG");
+        sized(&mut k, (g, "2"), (d, &line), "14 AWG");
+        sized(&mut k, (d, &load), (e, "1"), "14 AWG");
+        k.part("-F2", FnKind::Breaker1, "1 2", |p| p.current = "15 A".into());
+        k.part("-E1", FnKind::Heater, "1 2", |p| p.current = "38 A".into());
+        assert!(tells(&k, "14 AWG"), "{key}: {:?}", found(&k));
+    }
+}
+
+/// A voltmeter between two phases with a fuse each lies across them: nothing goes on through it.
+#[test]
+fn a_voltmeter_between_two_fuses_leads_nowhere() {
+    let (mut k, x, out) = behind_a_device("voltmeter", "50 A", "6 AWG");
+    let (g, e) = (k.sym("cb1", 200.0, 20.0, "-F2", ""), k.sym("heater", 200.0, 100.0, "-E1", ""));
+    sized(&mut k, (g, "2"), (x, &out), "14 AWG");
+    sized(&mut k, (g, "2"), (e, "1"), "14 AWG");
+    k.part("-F2", FnKind::Breaker1, "1 2", |p| p.current = "15 A".into());
+    k.part("-E1", FnKind::Heater, "1 2", |p| p.current = "8 A".into());
+    assert_eq!(found(&k), []);
 }
