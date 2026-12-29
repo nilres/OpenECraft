@@ -548,7 +548,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("symbols", &["geom", "symlib"]),
     ("symlib", &["geom", "model", "symbols", "text"]),
     // 3 the project file format (data only)
-    ("model", &["geom", "graphics", "item_number", "objectid", "options", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "table", "units", "uuid"]),
+    ("model", &["finite", "geom", "graphics", "item_number", "objectid", "options", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "table", "units", "uuid"]),
     // 4 evaluation of the model
     ("index", &["changes", "frame", "geom", "model", "properties", "references", "sections", "structure", "symbols", "symlib"]),
     ("netlist", &["changes", "device_boxes", "frame", "geom", "harness", "issue", "model", "panel", "parallel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
@@ -719,6 +719,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("preplanning", &["index", "issue", "macro_class", "macros", "model", "planning", "structure"]),
     ("dxf", &["analysis", "dxf_geometry", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text", "text_height"]),
     ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
+    ("dxf_views", &["dxf_geometry", "geom", "parts", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["draw", "dxf_header", "geom", "graphics", "model", "symbols", "symlib"]),
     ("epj", &["cabledef", "frame", "geom", "line", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
@@ -741,14 +742,17 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // the terminal strips, plugs, PLC cards, connections and macro boxes a working section keeps (roadmap 2.39 PR 8)
     ("collab", &["checks", "engine", "error_kind", "inspection", "macro_boxes", "macro_class", "macros", "model", "netlist", "ops", "options", "panel", "placements", "plc", "properties", "report_blocks", "review", "routing3d", "sort_key", "strips", "structure", "symlib", "tables", "wirenum", "working_sections"]),
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "error_kind", "format_lang", "fsys", "model", "objectid", "options", "parallel", "phases", "properties", "schema"]),
-    ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
+    ("storage", &["archive", "document", "error_kind", "finite", "format_lang", "fsys", "model", "objectid", "options", "parallel", "phases", "properties", "schema"]),
+    ("store", &["archive", "changes", "engine", "error_kind", "finite", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
     ("object_history", &["compare", "engine", "fsys", "model", "revision", "store"]),
     ("merge_check", &["allocation", "engine", "model", "netlist", "ops", "placements", "storage", "store", "structure", "wirenum"]),
     ("seen_file", &["archive", "engine", "error_kind", "fsys"]),
     // a batch over a project folder is a step of its history, made by a registered working copy
     ("projects", &["archive", "engine", "error_kind", "fsys", "index", "issue", "model", "properties", "revision", "signoff", "storage", "store", "uuid", "verify", "working_copy"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
+    // a copy made by a program is judged by the gate of the sign-offs, and takes the journal along
+    ("rescue", &["archive", "engine", "error_kind", "fsys", "model", "projects", "signoff", "storage", "store"]),
+    ("numbers", &["issue", "model"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
     ("design_spec", &["geom", "model", "ops", "parts", "potentials", "project_templates", "sample", "structure", "symbols", "transfer", "xlsx"]),

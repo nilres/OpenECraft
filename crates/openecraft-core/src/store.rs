@@ -222,7 +222,7 @@ impl Changeset {
     pub fn between_in(old: Option<&Project>, new: &Project, upgrade: bool, present: storage::Present) -> Result<Changeset, String> {
         let (changed, kept) = storage::split_since_in(new, old, upgrade, present)?;
         // shortcut: removed found by splitting all of old, O(project); `Changeset::touched_in` splits only what changed
-        let before = old.map(|old| storage::split_in(old, present)).transpose()?.unwrap_or_default();
+        let before = old.map(|old| storage::split_held(old, present)).transpose()?.unwrap_or_default();
         Ok(Changeset::assemble(old, new, changed, &kept, before, present))
     }
 

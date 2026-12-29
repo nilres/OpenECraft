@@ -37,6 +37,7 @@ openecraft-dxf = { path = "../openecraft-dxf" }
 openecraft-remote = { path = "../openecraft-remote" }
 
 [dev-dependencies]
+image = { workspace = true, features = ["png", "jpeg"] }
 # HTTPS servers with certificates of their own (`tls::self_signed_test_server`).
 openecraft-auth = { path = "../openecraft-auth", features = ["test-support"] }
 axum = { workspace = true }

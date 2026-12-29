@@ -320,6 +320,7 @@ Identifying letter	Kendebogstav
 Illuminance of the ceiling	Loftets belysningsstyrke
 Illuminance of the walls	Væggenes belysningsstyrke
 Image	Billede
+Images (PNG, JPEG)	Billeder (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerer en PLC-hardwarekonfiguration fra AutomationML (f.eks. eksporteret fra TIA Portal): stationer, moduler, adresser, undernet, portforbindelser og variabelkommentarer
 Inch	Tomme
@@ -1051,6 +1052,7 @@ strip {} mm, {}	afisoler {} mm, {}
 the disk is full	disken er fuld
 the file exists already	filen findes allerede
 this is a folder	dette er en mappe
+unknown	ukendt
 yes	ja
 {} %	{} %
 {} (spare)	{} (reserve)

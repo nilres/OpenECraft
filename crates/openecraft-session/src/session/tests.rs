@@ -7536,6 +7536,125 @@ fn an_edit_that_is_stale_for_the_committed_project_is_taken_back_and_told() {
     assert!(s.commit(true) && s.take_notes().is_empty() && s.history.undo_steps() == steps + 1);
 }
 
+/// A project folder with a number too large for its field, as versions before wrote it: what does not hold it is saved; a
+/// change of the part that holds it is not, for as long as it lasts, with the reason; the user is asked before it is left
+/// and a recovery copy has the change. Corrected, everything is saved.
+#[test]
+fn a_folder_with_a_number_too_large_says_what_is_not_saved_until_it_is_corrected() {
+    let (dir, _) = project_folder("too-large");
+    std::fs::remove_dir_all(dir.join("plant")).unwrap();
+    let mut prj = demo_project();
+    let line = openecraft_core::parts::Prim2d::Line { a: [0.0; 2], b: [1.0, 77.125] };
+    prj.parts[0].model_2d = Some(openecraft_core::parts::Shared::new(openecraft_core::parts::Model2d { prims: vec![line], ..Default::default() }));
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let odd = walk(&dir.join("plant")).into_iter().find(|p| p.extension().is_some_and(|e| e == "json") && std::fs::read_to_string(p).is_ok_and(|t| t.contains("77.125"))).unwrap();
+    std::fs::write(&odd, std::fs::read_to_string(&odd).unwrap().replace("77.125", "1e39")).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut s = open_folder(&manifest);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Beside".into());
+    assert!(s.not_saved().is_none() && !s.dirty(), "{:?}", s.not_saved());
+    assert_eq!(stored_name(&manifest), "Beside");
+    let before = std::fs::read(&odd).unwrap();
+    s.edit(openecraft_core::engine::Origin::Editor, "width", |p| p.parts[0].width = 99.0);
+    // It stays: nothing else changes in between.
+    for _ in 0..3 {
+        s.fold_when_due();
+        let why = s.not_saved().expect("the reason is shown for as long as it lasts").to_string();
+        assert!(why.contains("model_2d.prims[0].b[1]") && why.contains(&s.prj.parts[0].number), "{why}");
+        assert!(s.dirty() && s.leaves_unsaved() && s.needs_copy(), "leaving asks");
+    }
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Later".into());
+    assert!(s.not_saved().is_some() && std::fs::read(&odd).unwrap() == before && ProjectFolder::open(&manifest).unwrap().peek().is_ok());
+    let copy = openecraft_core::archive::unpack(&openecraft_core::archive::pack(&s.prj)).unwrap();
+    assert_eq!((copy.parts[0].width, copy.info.name.as_str()), (99.0, "Later"));
+    s.edit(openecraft_core::engine::Origin::Editor, "correct", |p| p.parts[0].model_2d = None);
+    s.fold_when_due();
+    assert!(s.not_saved().is_none() && !s.dirty(), "{:?}", s.not_saved());
+    let stored = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!((stored.parts[0].width, stored.info.name.as_str()), (99.0, "Later"));
+}
+
+fn walk(dir: &std::path::Path) -> Vec<std::path::PathBuf> {
+    std::fs::read_dir(dir).unwrap().flatten().flat_map(|e| if e.path().is_dir() { walk(&e.path()) } else { vec![e.path()] }).collect()
+}
+
+/// The change of an object that holds a number too large from its file is in the journal: a kill loses nothing, and the
+/// session opened again goes on with it as not saved.
+#[test]
+fn a_kill_loses_no_change_beside_a_number_too_large() {
+    let (_dir, manifest) = project_folder("too-large-kill");
+    let part = {
+        let mut s = open_folder(&manifest);
+        s.edit(openecraft_core::engine::Origin::Editor, "draw", |p| {
+            let line = openecraft_core::parts::Prim2d::Line { a: [0.0; 2], b: [1.0, 77.125] };
+            p.parts[0].model_2d = Some(openecraft_core::parts::Shared::new(openecraft_core::parts::Model2d { prims: vec![line], ..Default::default() }));
+        });
+        s.fold_now();
+        s.prj.parts[0].number.clone()
+    };
+    let odd = walk(manifest.parent().unwrap()).into_iter().find(|p| p.extension().is_some_and(|e| e == "json") && !p.to_string_lossy().contains("history") && std::fs::read_to_string(p).is_ok_and(|t| t.contains("77.125"))).unwrap();
+    std::fs::write(&odd, std::fs::read_to_string(&odd).unwrap().replace("77.125", "1e39")).unwrap();
+    let mut width = 0.0;
+    for round in 0..3 {
+        let mut s = open_folder_timed(&manifest);
+        assert_eq!(s.prj.parts[0].number, part);
+        assert!(round == 0 || s.prj.parts[0].width == width, "round {round}: {} instead of {width}", s.prj.parts[0].width);
+        width = 90.0 + round as f32;
+        s.edit(openecraft_core::engine::Origin::Editor, "width", |p| p.parts[0].width = width);
+        assert!(s.journal_error().is_none(), "{:?}", s.journal_error());
+        s.journal.as_mut().unwrap().flush().unwrap();
+        kill(s);
+    }
+    let mut s = open_folder(&manifest);
+    assert_eq!(s.prj.parts[0].width, width);
+    s.edit(openecraft_core::engine::Origin::Editor, "correct", |p| p.parts[0].model_2d = None);
+    s.fold_now();
+    assert!(s.not_saved().is_none() && !s.dirty(), "{:?}", s.not_saved());
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project.parts[0].width, width);
+}
+
+/// The same with files another program changed meanwhile: the change waits for the user over two opens, and is taken.
+#[test]
+fn a_conflict_of_an_object_with_a_number_too_large_waits_and_is_taken() {
+    let (_dir, manifest) = project_folder("too-large-conflict");
+    let mut s = open_folder(&manifest);
+    s.edit(openecraft_core::engine::Origin::Editor, "draw", |p| {
+        let line = openecraft_core::parts::Prim2d::Line { a: [0.0; 2], b: [1.0, 77.125] };
+        p.parts[0].model_2d = Some(openecraft_core::parts::Shared::new(openecraft_core::parts::Model2d { prims: vec![line], ..Default::default() }));
+        p.parts[0].width = 61.25;
+    });
+    s.fold_now();
+    drop(s);
+    let part = walk(manifest.parent().unwrap()).into_iter().find(|p| p.extension().is_some_and(|e| e == "json") && !p.to_string_lossy().contains("history") && std::fs::read_to_string(p).is_ok_and(|t| t.contains("77.125"))).unwrap();
+    let replace = |from: &str, to: &str| {
+        let text = std::fs::read_to_string(&part).unwrap();
+        assert!(text.contains(from));
+        std::fs::write(&part, text.replace(from, to)).unwrap();
+    };
+    replace("77.125", "1e39");
+    let mut s = open_folder_timed(&manifest);
+    s.edit(openecraft_core::engine::Origin::Editor, "width", |p| p.parts[0].width = 90.0);
+    assert!(s.journal_error().is_none(), "{:?}", s.journal_error());
+    kill(s);
+    replace("61.25", "62.5");
+    let undecided = || openecraft_core::store::undecided::read(&openecraft_core::fsys::Native, manifest.parent().unwrap()).unwrap().len();
+    for round in 0..2 {
+        let mut s = open_folder(&manifest);
+        assert_eq!((s.prj.parts[0].width, s.replay_conflicts().len()), (62.5, 1), "round {round}");
+        rename_page(&mut s, 0, &format!("Beside {round}"));
+        s.fold_now();
+        assert_eq!((undecided(), stored_page_name(&manifest, 0)), (1, format!("Beside {round}")));
+        kill(s);
+    }
+    let mut s = open_folder(&manifest);
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!((s.prj.parts[0].width, s.replay_conflicts().len()), (90.0, 0));
+    s.edit(openecraft_core::engine::Origin::Editor, "correct", |p| p.parts[0].model_2d = None);
+    s.fold_now();
+    assert!(s.not_saved().is_none() && !s.dirty(), "{:?}", s.not_saved());
+    assert_eq!((undecided(), ProjectFolder::open(&manifest).unwrap().load().unwrap().project.parts[0].width), (0, 90.0));
+}
+
 /// A person releases page `index` in the files, by another program.
 fn released_elsewhere(manifest: &std::path::Path, index: usize) {
     elsewhere(manifest, |p| p.pages[index].locked = true);

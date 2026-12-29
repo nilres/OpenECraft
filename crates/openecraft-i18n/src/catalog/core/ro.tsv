@@ -1080,6 +1080,7 @@ Last inspection	Ultima inspecție
 Last revision	Ultima revizie
 Latching	Cu reținere
 Latitude is within ±90° and longitude within ±180°	Latitudinea este în ±90°, iar longitudinea în ±180°
+Layout {}	Aspect {}
 Lead time (days)	Timp de livrare (zile)
 Leakage current	Curent de scurgere
 Leakage line	Conductă de scurgeri
@@ -2271,6 +2272,7 @@ Texts of further placements dropped, as their functions have others: {}	Textele 
 Texts of symbols that show a parameter of the placed symbol	Texte ale simbolurilor care arată un parametru al simbolului plasat
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Macro 3D {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
 The DXF file contains nothing that can be imported	Fișierul DXF nu conține nimic ce poate fi importat
+The DXF file is incomplete: its end is missing	Fișierul DXF este incomplet: îi lipsește sfârșitul
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Documentul FreeCAD nu conține dispozitive din OpenECraft (obiecte cu proprietatea OEC_Tag)
 The ID {} ({}) is used more than once	ID-ul {} ({}) este folosit de mai multe ori
 The KiCad symbol library has no symbols	Biblioteca de simboluri KiCad nu conține simboluri
@@ -2308,6 +2310,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	Desenul are mai mult de un simbol (blocul OEC_SYMBOL)
 The drawing has more than {} MB	Desenul are mai mult de {} MB
 The drawing has more than {} objects	Desenul are mai mult de {} obiecte
+The drawing has more than {} points	Desenul are mai mult de {} puncte
 The drawing of page {} cannot be read: {}	Desenul paginii {} nu poate fi citit: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Desenul a {} foi este mai mare decât zona de desen a paginii: opțiunea de potrivire îl micșorează
 The drawing refers to the block {}, which it does not define	Desenul face referire la blocul {}, pe care nu îl definește
@@ -2659,6 +2662,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Ce
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Unde continuă {} conductoare care se termină pe o trimitere: nicio trimitere de pe cealaltă foaie nu indică înapoi
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Ce trimitere continuă un conductor pe cealaltă foaie: {} perechi de trimiteri au fost unite în ordinea lor
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Cine a aprobat ultima revizie (verificare); {rev.2.approved_by}: pe cea dinainte
+Whole drawing	Desenul întreg
 Width (mm)	Lățime (mm)
 Winding connection	Conexiunea înfășurării
 Wire assigned to unknown cable {}	Conductor atribuit unui cablu necunoscut {}

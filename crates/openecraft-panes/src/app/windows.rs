@@ -511,7 +511,16 @@ pub fn open_info(session: &mut Session, after: ProjectInfo) -> Result<(), String
     fits(session)?;
     // Made from the project's own field: the op fits.
     let op = TypedOp::set_field(FieldValue::info(session.prj.info.clone()), FieldValue::info(after));
-    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+    apply_open(session, op)
+}
+
+/// Applies `op` to the edit that stays open. A number that is not finite is refused here: at its commit it would take back
+/// the whole edit.
+fn apply_open(session: &mut Session, op: TypedOp) -> Result<(), String> {
+    match openecraft_core::engine::brings_not_finite(&session.prj, std::slice::from_ref(&op)) {
+        Some(why) => Err(why),
+        None => session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string()),
+    }
 }
 
 /// The grid connection as the fields leave it `after` (site, reserve), as an edit that stays open like [`open_info`].
@@ -521,7 +530,7 @@ pub fn open_grid(session: &mut Session, after: Grid) -> Result<(), String> {
     }
     fits(session)?;
     let op = TypedOp::set_field(FieldValue::grid(session.prj.grid.clone()), FieldValue::grid(after));
-    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+    apply_open(session, op)
 }
 
 /// A click or a choice of the project properties, run by [`project_step`] as one undo step named by its command.

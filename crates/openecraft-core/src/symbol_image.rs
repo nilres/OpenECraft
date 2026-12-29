@@ -69,7 +69,11 @@ pub fn symbol(symbols: &[UserSymbol], name: &str, file: &str, bytes: &[u8], widt
         }
         _ => {
             let text = std::str::from_utf8(bytes).map_err(|_| not_a_picture())?;
-            let parts = symbol_svg::symbol_parts(text.trim_start_matches('\u{feff}')).map_err(|_| not_a_picture())?;
+            let (parts, unmeasured) = symbol_svg::measured_parts(text.trim_start_matches('\u{feff}')).map_err(|_| not_a_picture())?;
+            // Left out without a word the symbol would lack a part of its drawing.
+            if unmeasured > 0 {
+                return Err(tr_fmt!("The change gives {} a value that is not a finite number", format!("symbols ({file})")));
+            }
             // The drawing of a symbol has its size and connection points.
             if !parts.settings.is_empty() {
                 let mut u = UserSymbol::default();

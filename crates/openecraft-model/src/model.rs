@@ -109,6 +109,7 @@ pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
 pub mod page_graphics;
+pub mod unreadable;
 pub mod file_format;
 pub use file_format::FileFormat;
 pub use jumper_links::{JumperEnd, JumperLink};
@@ -2074,6 +2075,8 @@ impl SymbolInst {
 /// ([`SymbolInst::own_level`]); the check reports it. A whole number up to 255 is kept and
 /// saved as it was; one that does not fit (negative, larger, not a whole number) is held
 /// as 255 and left out when the project is saved.
+///
+/// Counted in [`BAD_LEVELS`], for the user.
 fn terminal_level<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<u8>, D::Error> {
     #[derive(serde::Deserialize)]
     #[serde(untagged)]
@@ -2083,17 +2086,26 @@ fn terminal_level<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<u8>, 
         Other(serde::de::IgnoredAny),
     }
     let raw: Option<Raw> = serde::Deserialize::deserialize(d)?;
+    let bad = || {
+        BAD_LEVELS.set(BAD_LEVELS.get() + 1);
+        Some(u8::MAX)
+    };
     let whole = |v: i64| match v {
         0 | 1 => None,
         2..=255 => Some(v as u8),
-        _ => Some(u8::MAX),
+        _ => bad(),
     };
     Ok(match raw {
         None => None,
         Some(Raw::Whole(v)) => whole(v),
         Some(Raw::Number(v)) if v.fract() == 0.0 && v.abs() < 1e15 => whole(v as i64),
-        Some(Raw::Number(_) | Raw::Other(_)) => Some(u8::MAX),
+        Some(Raw::Number(_) | Raw::Other(_)) => bad(),
     })
+}
+
+thread_local! {
+    /// The levels of terminals of the text being read that are none ([`terminal_level`]).
+    static BAD_LEVELS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
 /// Whether the level of a terminal symbol is left out of the project file: none, or one
@@ -4374,29 +4386,92 @@ impl Project {
 
     /// Reads a project file and prepares it for editing ([`Project::normalize`]).
     pub fn from_json(text: &str) -> Result<Project, String> {
-        let mut prj = Project::read_json(text)?;
+        Project::from_json_told(text).map(|(prj, _)| prj)
+    }
+
+    /// [`Project::from_json`], and what the user is to know of numbers the file holds that no project can
+    /// ([`Project::read_json_told`]).
+    pub fn from_json_told(text: &str) -> Result<(Project, Vec<String>), String> {
+        let (mut prj, notes) = Project::read_json_told(text)?;
         prj.normalize();
-        Ok(prj)
+        Ok((prj, notes))
     }
 
     /// The project of a file as it is written there, for a project handed on by the
     /// program itself. Read here, so that a crate reading projects does not get its
     /// own copy of the code for it.
     ///
-    /// An error names the place in the file (`pages[2].kind: …`): read a second time
+    /// An error names the place in the file (`pages[2].kind: …`) and the object there: read a second time
     /// with the path tracked, so that reading a valid file costs nothing more.
     pub fn read_json(text: &str) -> Result<Project, String> {
+        Project::read_json_told(text).map(|(prj, _)| prj)
+    }
+
+    /// [`Project::read_json`], and what the user is to know: the places read as "unknown" because the file holds no number
+    /// there ([`unreadable`]), and the first number too large for its field, which keeps the project from being saved.
+    pub fn read_json_told(text: &str) -> Result<(Project, Vec<String>), String> {
+        let mut notes = Vec::new();
+        let prj = match Project::parse_told(text) {
+            Ok((prj, told)) => {
+                notes = told;
+                prj
+            }
+            Err(error) => {
+                let Ok(mut project) = serde_json::from_str::<serde_json::Value>(text) else { return Err(error.message(None)) };
+                let set = unreadable::set_unknown(&mut project);
+                if set.is_empty() {
+                    return Err(error.message(Some(&project)));
+                }
+                notes.extend(set.iter().map(|place| tr_fmt!("The file holds no number for {}: read as 0 (unknown).", place)));
+                let (prj, told) = Project::parse_told(&project.to_string()).map_err(|e| e.message(Some(&project)))?;
+                notes.extend(told);
+                prj
+            }
+        };
+        if !unreadable::may_be_too_large(text) {
+            return Ok((prj, notes));
+        }
+        let prj = unreadable::written(&prj).into_owned();
+        if let Some(path) = crate::finite::first_not_finite(&prj) {
+            notes.push(unreadable::too_large(&prj, &path));
+        }
+        Ok((prj, notes))
+    }
+
+    /// [`Project::parse`], and what the file holds no value for: a limit is refused like a missing number, as a check would
+    /// pass without it; other optional values are read as not set and told.
+    fn parse_told(text: &str) -> Result<(Project, Vec<String>), unreadable::NotRead> {
+        BAD_LEVELS.set(0);
+        let prj = Project::parse(text)?;
+        let mut told = Vec::new();
+        let levels = BAD_LEVELS.take();
+        if levels > 0 {
+            told.push(tr_fmt!("The file holds {} terminal levels that are no level: they are left out when the project is saved.", levels));
+        }
+        if crate::finite::holds_null(text) {
+            if let Ok(project) = serde_json::from_str::<serde_json::Value>(text) {
+                let unset = unreadable::unset(&project, &prj);
+                if let Some(path) = unset.iter().find(|path| unreadable::is_limit(path)) {
+                    return Err(unreadable::NotRead { path: Some(path.clone()), error: "invalid type: null, expected a number".into() });
+                }
+                told.extend(unset.iter().map(|path| tr_fmt!("The file holds no value for {}: read as not set.", unreadable::place(&project, path))));
+            }
+        }
+        Ok((prj, told))
+    }
+
+    fn parse(text: &str) -> Result<Project, unreadable::NotRead> {
         device_ref::take_read_ids();
         // The pages of a file name their structure identifiers by row: resolved when the whole project is read.
         structure_refs::reading(
             || {
                 crate::phases::time("parse", || serde_json::from_str(text)).map_err(|e| {
                     let mut de = serde_json::Deserializer::from_str(text);
-                    let error = match serde_path_to_error::deserialize::<_, Project>(&mut de) {
-                        Err(at) if at.path().iter().next().is_some() => format!("{}: {}", at.path(), e),
-                        _ => e.to_string(),
+                    let path = match serde_path_to_error::deserialize::<_, Project>(&mut de) {
+                        Err(at) if at.path().iter().next().is_some() => Some(at.path().to_string()),
+                        _ => None,
                     };
-                    tr_fmt!("Not a valid project file: {}", error)
+                    unreadable::NotRead { path, error: e.to_string() }
                 })
             },
             |prj: &mut Project| crate::phases::time("resolve", || prj.resolve_references()),
@@ -4417,12 +4492,38 @@ impl Project {
     /// ([`structure_refs`]). Empty when the drawing of a page on disk cannot be read: a writer of
     /// a file takes [`Project::checked_json`].
     pub fn to_json(&self) -> String {
-        self.checked_json().unwrap_or_default()
+        self.json().unwrap_or_default()
     }
 
     /// [`Project::to_json`] for whoever writes it to a file, a server or a vault: an error naming
-    /// the page whose drawing cannot be read (`Page::graphics_checked`), never an empty text.
+    /// the page whose drawing cannot be read (`Page::graphics_checked`) or the number no file can hold
+    /// ([`unreadable`]), never an empty text or one that cannot be opened again.
     pub fn checked_json(&self) -> Result<String, String> {
+        let prj = unreadable::written(self);
+        let text = prj.json()?;
+        // The text is looked through first: a number that is not finite is written as `null`.
+        match crate::finite::holds_null(&text).then(|| unreadable::refused(&prj)).flatten() {
+            Some(why) => Err(why),
+            None => Ok(text),
+        }
+    }
+
+    /// The text of a project with numbers no file can hold, which only [`Project::from_json_with_odd`] reads; none when its
+    /// text cannot be made.
+    pub fn json_with_odd(&self) -> Option<String> {
+        unreadable::text_with_odd(self, &self.json().ok()?)
+    }
+
+    /// The project of [`Project::json_with_odd`]: those numbers are infinite.
+    pub fn from_json_with_odd(text: &str) -> Result<Project, String> {
+        let value: serde_json::Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
+        device_ref::take_read_ids();
+        let mut prj: Project = structure_refs::reading(|| serde_json::from_value(value).map_err(|e| e.to_string()), |prj: &mut Project| prj.resolve_references())?;
+        prj.normalize();
+        Ok(prj)
+    }
+
+    fn json(&self) -> Result<String, String> {
         let prj = self.complete();
         let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj)).map_err(|e| e.to_string())?;
         let (stored, written) = (format!("\"format\": {},", prj.format.number()), format!("\"format\": {},", prj.file_format().number()));
