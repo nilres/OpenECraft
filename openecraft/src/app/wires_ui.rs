@@ -1,6 +1,6 @@
 use openecraft_i18n::tr;
 use super::App;
-use openecraft_core::model::{CableLengthUnit, CoreColors, CoreOrder, JumpStyle, JumpWire, SourceBy, TeeStyle};
+use openecraft_core::model::{CableLengthUnit, CoreColors, CoreOrder, JumpStyle, JumpWire, PointMark, SourceBy, TeeStyle};
 pub(crate) use openecraft_panes::app::wires_ui::*;
 
 impl App {
@@ -28,6 +28,14 @@ impl App {
                 }
             });
             ui.weak(tr("Connections of four or more wires always have a dot."));
+            openecraft_ui::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::card_header(ui, tr("Mark of connection definition points"));
+            ui.horizontal_wrapped(|ui| {
+                for v in PointMark::ALL {
+                    ui.radio_value(&mut s.point_mark, *v, point_mark_title(*v));
+                }
+            });
+            ui.weak(tr("A point that shows no value always has a mark."));
             openecraft_ui::ui_kit::hairline(ui);
             openecraft_ui::ui_kit::card_header(ui, tr("Preview"));
             preview(ui, s);

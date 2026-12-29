@@ -1,0 +1,1 @@
+- **Mark of the connection definition points:** *Connections › Wire crossings…* sets whether the points are drawn as a diamond, a short stroke, a dot or without a mark, on screen, in print and in the exports alike. A point that shows no value always has a mark. Command: `point_mark` of `wire_settings`.
