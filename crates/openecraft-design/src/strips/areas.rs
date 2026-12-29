@@ -4,7 +4,6 @@
 //! terminal takes the parts of the strip, as a strip without main terminals does.
 
 use super::{all_terminals, base_of, is_terminal_part, part_by_number, part_levels, symbol_of, symbol_of_mut, Terminal};
-use crate::member_order::{move_terminals, Move};
 use crate::model::{Project, SymbolInst};
 use crate::parts::{FnKind, Part};
 use openecraft_i18n::tr_fmt;
@@ -154,30 +153,30 @@ pub fn set_main(prj: &mut Project, strip: &str, ids: &[u64], main: bool) -> Resu
     Ok(())
 }
 
-/// Makes terminal `id` of `strip` the main terminal of the area it stands in, in place of the one the area has, which
-/// becomes an ordinary terminal. The area keeps its terminals and its part; the new main terminal goes to its start, with
-/// its whole block. Refused, and nothing changes, outside an area with a main terminal and for an upper terminal of a
-/// block: the main terminal does not go from one level to another.
-pub fn assign_main(prj: &mut Project, strip: &str, id: u64) -> Result<(), String> {
+/// The main terminal whose place terminal `id` of `strip` can take: that of the area it stands in, `id` itself where it
+/// is the one. Refused outside an area with a main terminal and for an upper terminal of a block: the main terminal does
+/// not go from one level to another.
+pub(crate) fn main_before(prj: &Project, strip: &str, id: u64) -> Result<u64, String> {
     if prj.strips.get(strip).is_some_and(|d| d.no_main_terminals) {
         return Err(tr_fmt!("Strip {} does not use main terminals: its parts are those of the whole strip", strip));
     }
     let list = all_terminals(prj, strip);
-    let new = found(&list, strip, id)?;
-    let area = areas_of(prj, strip, list.clone()).into_iter().find(|a| a.terminals.iter().any(|t| t.id == id));
-    let Some(main) = area.and_then(|a| a.main) else {
-        return Err(tr_fmt!("{}: terminal {} stands before the first main terminal, no area has it", strip, new.key));
-    };
-    if main == id {
-        return Ok(());
+    let key = &found(&list, strip, id)?.key;
+    let area = areas(prj, strip).into_iter().find(|a| a.terminals.iter().any(|t| t.id == id));
+    let main = area.and_then(|a| a.main).ok_or_else(|| tr_fmt!("{}: terminal {} stands before the first main terminal, no area has it", strip, key))?;
+    match no_start(prj, strip, &list, id) {
+        Some(why) if main != id => Err(why),
+        _ => Ok(main),
     }
-    if let Some(why) = no_start(prj, strip, &list, id) {
-        return Err(why);
-    }
-    move_terminals(prj, strip, &[id], Move::Before(Some(main)))?;
-    let old = symbol_of_mut(prj, found(&list, strip, main)?);
-    old.area_start = false;
-    let part = std::mem::take(&mut old.area_part);
+}
+
+/// Makes terminal `new` the main terminal in place of `old`, with the part of its area. The order is up to the caller.
+pub(crate) fn hand_over(prj: &mut Project, strip: &str, old: u64, new: u64) -> Result<(), String> {
+    let list = all_terminals(prj, strip);
+    let (old, new) = (found(&list, strip, old)?, found(&list, strip, new)?);
+    let s = symbol_of_mut(prj, old);
+    s.area_start = false;
+    let part = std::mem::take(&mut s.area_part);
     let s = symbol_of_mut(prj, new);
     (s.area_start, s.area_part) = (true, part);
     Ok(())

@@ -746,7 +746,7 @@ fn assign_main_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         let id = a.int("id").unwrap_or_default() as u64;
-        panel::refitting(prj, &strip, |prj| strips::areas::assign_main(prj, &strip, id))?;
+        panel::refitting(prj, &strip, |prj| member_order::assign_main(prj, &strip, id))?;
         get_strip(prj, a)
     })
 }

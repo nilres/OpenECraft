@@ -152,6 +152,19 @@ pub fn move_terminals(prj: &mut Project, strip: &str, ids: &[u64], target: Move)
     move_members(prj, &members, ids, target, |id| tr_fmt!("No terminal {} on strip {}", id, strip))
 }
 
+/// Makes terminal `id` of `strip` the main terminal of the area it stands in, in place of the one the area has, which
+/// becomes an ordinary terminal (roadmap F08.5). The area keeps its terminals and its part; the new main terminal goes to
+/// its start, with its whole block. Refused, and nothing changes, where no main terminal can be replaced
+/// ([`strips::areas::main_before`]).
+pub fn assign_main(prj: &mut Project, strip: &str, id: u64) -> Result<(), String> {
+    let main = strips::areas::main_before(prj, strip, id)?;
+    if main == id {
+        return Ok(());
+    }
+    move_terminals(prj, strip, &[id], Move::Before(Some(main)))?;
+    strips::areas::hand_over(prj, strip, main, id)
+}
+
 /// Moves the pins of `plug` that the symbols `ids` are, each with all its symbols.
 pub fn move_pins(prj: &mut Project, plug: &str, ids: &[u64], target: Move) -> Result<(), String> {
     let members = Members::pins(&plugs::pins(prj, plug));

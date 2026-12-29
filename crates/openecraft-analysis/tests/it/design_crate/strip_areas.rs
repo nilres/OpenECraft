@@ -1,5 +1,6 @@
 //! The areas of a terminal strip (roadmap F08.5).
 
+use openecraft_core::member_order::assign_main;
 use openecraft_core::model::Project;
 use openecraft_core::strips::areas::*;
 use openecraft_core::strips::*;
