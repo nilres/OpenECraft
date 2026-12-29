@@ -1156,11 +1156,12 @@ fn no_output_is_written_over_a_project() {
     std::fs::write(&single, openecraft_core::sample::demo_project().checked_json().unwrap()).unwrap();
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true, "path": manifest })).unwrap();
+    run(&mut s, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "relays", "filter": "ilike(device.tag, \"-K*\")" })).unwrap();
     let plant = manifest.parent().unwrap();
     let read = |p: &std::path::Path| std::fs::read(p).ok();
     for path in [manifest.clone(), plant.join("project.json"), plant.join("pages").join("x.json"), plant.join("data/../project.json"), single] {
         let before = read(&path);
-        for (name, a) in [("export", json!({ "format": "wire_list", "path": path })), ("export_settings", json!({ "path": path })), ("export_check_scheme", json!({ "path": path }))] {
+        for (name, a) in [("export", json!({ "format": "wire_list", "path": path })), ("export_settings", json!({ "path": path })), ("export_check_scheme", json!({ "path": path })), ("view_filter_scheme", json!({ "view": "relays", "path": path }))] {
             let e = run(&mut s, name, a).unwrap_err();
             assert_eq!(openecraft_api::kind_of(&e), openecraft_api::ErrorKind::Refused, "{name} {}: {e}", path.display());
             assert!(read(&path) == before, "{name} {}", path.display());

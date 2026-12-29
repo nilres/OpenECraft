@@ -24,7 +24,7 @@ struct File {
 }
 
 /// The text of a file with these schemes.
-pub fn write(schemes: &[FilterScheme]) -> String {
+pub fn to_json(schemes: &[FilterScheme]) -> String {
     serde_json::to_string_pretty(&File { filter_schemes: schemes.to_vec() }).unwrap_or_default()
 }
 

@@ -29,7 +29,7 @@ fn an_import_replaces_nothing() {
     let mut s = FilterSchemes::default();
     let (mine, other) = (scheme("Relays", ReportRoot::Device, "ilike(device.tag, \"-K*\")"), scheme("Relays", ReportRoot::Device, "ilike(device.tag, \"-R*\")"));
     s.save(mine.clone()).unwrap();
-    let file = write(&[mine.clone(), other.clone()]);
+    let file = to_json(&[mine.clone(), other.clone()]);
     assert_eq!(read(&file).unwrap(), [mine.clone(), other.clone()]);
     assert_eq!(s.import(&file).unwrap(), ["Relays (2)"]);
     assert_eq!(s.find(&ReportRoot::Device, "Relays"), Some(&mine));
@@ -41,7 +41,7 @@ fn an_import_replaces_nothing() {
 fn a_file_with_a_scheme_that_cannot_be_used_is_refused_whole() {
     let good = scheme("a", ReportRoot::Device, "true");
     let mut s = FilterSchemes::default();
-    for text in ["", "{}", r#"{ "filter_schemes": [] }"#, r#"{ "checks_off": [] }"#, r#"{ "filter_schemes": [{ "name": "a", "filter": "true" }] }"#, &write(&[good, scheme("b", ReportRoot::Device, "ilike(")])] {
+    for text in ["", "{}", r#"{ "filter_schemes": [] }"#, r#"{ "checks_off": [] }"#, r#"{ "filter_schemes": [{ "name": "a", "filter": "true" }] }"#, &to_json(&[good, scheme("b", ReportRoot::Device, "ilike(")])] {
         assert!(s.import(text).is_err(), "{text}");
     }
     assert_eq!(s, FilterSchemes::default());

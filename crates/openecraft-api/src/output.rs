@@ -807,14 +807,14 @@ fn list_view_values(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &
 }
 
 fn view_filter_scheme(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
-    use openecraft_view::filter_schemes::{write, FilterScheme};
+    use openecraft_view::filter_schemes::{to_json, FilterScheme};
     let def = known_view(plugins, need(prj)?, a.req("view").trim())?;
     if def.filter.trim().is_empty() {
         return Err(tr_fmt!("The view {} has no filter", def.name));
     }
     let title = if def.title.is_empty() { def.name.clone() } else { text(&def.title).to_string() };
     let name = a.str("name").map(str::trim).filter(|n| !n.is_empty()).map_or(title, str::to_string);
-    let content = write(&[FilterScheme { name: name.clone(), root: def.root, filter: def.filter }]);
+    let content = to_json(&[FilterScheme { name: name.clone(), root: def.root, filter: def.filter }]);
     match a.str("path").map(str::trim).filter(|p| !p.is_empty()) {
         Some(path) => {
             files.write(path, content.as_bytes())?;

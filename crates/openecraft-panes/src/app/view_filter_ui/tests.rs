@@ -110,7 +110,7 @@ fn a_filter_is_kept_as_a_scheme_and_chosen_again_for_another_view() {
     press(&mut st, &mut schemes, "Save scheme");
     let kept = schemes.find(&ReportRoot::Device, "Relays").cloned().unwrap();
     assert_eq!((kept.filter.as_str(), &st.error), ("ilike(device.tag, \"-K*\")", &None));
-    assert_eq!(press(&mut st, &mut schemes, "Export…"), Some(Ask::Export { name: "Relays".into(), content: write(&[kept]) }));
+    assert_eq!(press(&mut st, &mut schemes, "Export…"), Some(Ask::Export { name: "Relays".into(), content: to_json(&[kept]) }));
     assert_eq!(press(&mut st, &mut schemes, "Import…"), Some(Ask::Import));
     // Another view of devices without a filter takes it; one of pages is not offered it.
     let mut other = ViewFilter::new(&session.prj, &def("y", ReportRoot::Device, ""));
