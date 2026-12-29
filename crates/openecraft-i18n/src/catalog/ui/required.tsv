@@ -290,6 +290,7 @@ to the front	nach vorn	vers l'avant	hacia delante
 up	nach oben	vers le haut	hacia arriba
 up to {} mm²	bis {} mm²	jusqu'à {} mm²	hasta {} mm²
 {} (changed {})	{} (geändert {})	{} (modifié le {})	{} (modificado {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} kann sein Fenster nicht zeichnen: {}\n\nDas Programm braucht OpenGL 2.0 oder neuer. Installieren oder aktualisieren Sie den Treiber der Grafikkarte. Schalten Sie in einer virtuellen Maschine die 3D-Beschleunigung ein oder verwenden Sie ein Software-OpenGL wie Mesa.	{} ne peut pas dessiner sa fenêtre : {}\n\nLe programme nécessite OpenGL 2.0 ou plus récent. Installez ou mettez à jour le pilote de la carte graphique. Dans une machine virtuelle, activez l'accélération 3D ou utilisez un OpenGL logiciel tel que Mesa.	{} no puede dibujar su ventana: {}\n\nEl programa necesita OpenGL 2.0 o posterior. Instale o actualice el controlador de la tarjeta gráfica. En una máquina virtual, active la aceleración 3D o utilice un OpenGL por software como Mesa.
 {} catalogs	{} Kataloge	{} catalogues	{} catálogos
 {} changes of part {}	{} Änderungen von Artikel {}	{} modifications de l'article {}	{} cambios del artículo {}
 {} connection points	{} Anschlüsse	{} points de connexion	{} puntos de conexión

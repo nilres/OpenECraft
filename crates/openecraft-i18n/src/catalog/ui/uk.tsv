@@ -241,6 +241,7 @@ to the front	уперед
 up	угору
 up to {} mm²	до {} мм²
 {} (changed {})	{} (змінено {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} не може відобразити своє вікно: {}\n\nПрограмі потрібен OpenGL 2.0 або новіший. Установіть або оновіть драйвер відеокарти. У віртуальній машині ввімкніть 3D-прискорення або використайте програмний OpenGL, наприклад Mesa.
 {} catalogs	Каталогів: {}
 {} changes of part {}	Змін виробу {1}: {0}
 {} connection points	Точок підключення: {}

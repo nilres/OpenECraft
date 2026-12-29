@@ -101,6 +101,64 @@ pub fn dialogs_over(window: &(impl raw_window_handle::HasWindowHandle + raw_wind
     }
 }
 
+/// Runs the window of the program `app` (`run`: `eframe::run_native`). When it fails, as without a
+/// usable OpenGL, a message box of the system says why and what to do: a Windows release build has no
+/// console, so the program closed silently (#2553). `storage` is the folder eframe stores the settings
+/// in: a window that fails at the start has not set the chosen language yet.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn run_window<E: std::fmt::Display>(app: &str, storage: Option<PathBuf>, run: impl FnOnce() -> Result<(), E>) -> Result<(), E> {
+    run_or_tell(run, |error| {
+        if OWNER.get().is_none() {
+            openecraft_i18n::init(storage.and_then(|folder| stored_language(&folder)).as_deref());
+        }
+        if has_display() {
+            rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title(app).set_description(window_failure(app, error)).show();
+        }
+    })
+}
+
+/// Hands the error of `run` to `tell` before returning it. Panics go on; `tell` gets those before the
+/// window is there ([`dialogs_over`]) too: eframe and glow panic for some OpenGL drivers instead of
+/// returning an error.
+#[cfg(not(target_arch = "wasm32"))]
+fn run_or_tell<E: std::fmt::Display>(run: impl FnOnce() -> Result<(), E>, tell: impl FnOnce(&str)) -> Result<(), E> {
+    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(run)) {
+        Ok(result) => result.inspect_err(|e| tell(&e.to_string())),
+        Err(panic) => {
+            if OWNER.get().is_none() {
+                let text = panic.downcast_ref::<&str>().copied().or_else(|| panic.downcast_ref::<String>().map(String::as_str));
+                tell(text.unwrap_or("panic"));
+            }
+            std::panic::resume_unwind(panic)
+        }
+    }
+}
+
+/// The text of the message box of [`run_window`].
+#[cfg(not(target_arch = "wasm32"))]
+fn window_failure(app: &str, error: &str) -> String {
+    openecraft_i18n::tr_fmt!(
+        "{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.",
+        app,
+        error
+    )
+}
+
+/// The language code in the settings eframe stored in `folder` (its `app.ron`).
+#[cfg(not(target_arch = "wasm32"))]
+fn stored_language(folder: &Path) -> Option<String> {
+    let text = std::fs::read_to_string(folder.join("app.ron")).ok()?;
+    let values: std::collections::HashMap<String, String> = ron::from_str(&text).ok()?;
+    stored(values.get(crate::language::STORAGE_KEY)?)
+}
+
+/// Whether a message box can be seen: on Linux without a display (a server, a CI job) there is none.
+#[cfg(not(target_arch = "wasm32"))]
+fn has_display() -> bool {
+    cfg!(any(target_os = "windows", target_os = "macos"))
+        || ["DISPLAY", "WAYLAND_DISPLAY", "WAYLAND_SOCKET"].iter().any(|name| std::env::var_os(name).is_some_and(|v| !v.is_empty()))
+}
+
 /// A file dialog of the system over the window of the program that starts in `folder` when it is there.
 #[cfg(not(target_arch = "wasm32"))]
 fn dialog(folder: Option<&str>) -> rfd::FileDialog {

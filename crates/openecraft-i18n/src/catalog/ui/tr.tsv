@@ -241,6 +241,7 @@ to the front	öne
 up	yukarı
 up to {} mm²	en fazla {} mm²
 {} (changed {})	{} ({} değiştirildi)
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} penceresini çizemiyor: {}\n\nProgram OpenGL 2.0 veya daha yenisini gerektirir. Ekran kartı sürücüsünü yükleyin veya güncelleyin. Sanal makinede 3D hızlandırmayı açın veya Mesa gibi bir yazılım OpenGL'i kullanın.
 {} catalogs	{} katalog
 {} changes of part {}	{1} parçasında {0} değişiklik
 {} connection points	{} bağlantı noktası
