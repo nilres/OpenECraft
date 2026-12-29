@@ -313,6 +313,7 @@ Identifying letter	标识字母
 Illuminance of the ceiling	天花板照度
 Illuminance of the walls	墙照度
 Image	图像
+Images (PNG, JPEG)	图像（PNG、JPEG）
 Import	导入
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
 Inch	英寸

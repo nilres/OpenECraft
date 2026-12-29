@@ -1028,6 +1028,7 @@ Last inspection	前回の点検
 Last revision	最終リビジョン
 Latching	保持形
 Latitude is within ±90° and longitude within ±180°	緯度は ±90°、経度は ±180° の範囲です
+Layout {}	レイアウト {}
 Lead time (days)	リードタイム (日)
 Leakage current	漏れ電流
 Leakage line	ドレンライン
@@ -2194,6 +2195,7 @@ Texts of further placements dropped, as their functions have others: {}	機能�
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
+The DXF file is incomplete: its end is missing	DXF ファイルが不完全です: 終わりがありません
 The ID {} ({}) is used more than once	ID {} ({}) が複数回使われています
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The PLC has no input or output {}	PLC に入力または出力 {} がありません
@@ -2220,6 +2222,7 @@ The coordinates of the reference point {} are not valid	基準点 {} の座標�
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
+The drawing has more than {} points	図面の点が {} 個を超えています
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
 The embedded copy of the reference drawing is damaged	参照図面の埋め込みコピーが破損しています
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
@@ -2553,6 +2556,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	�
 Where {} wires that end on a reference continue: no reference of the other sheet points back	参照で終わる {} 本の電線の続き: 他のシートに戻る参照がありません
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	他のシートでどの参照が電線を続けるか: {} 組の参照を順番に接続しました
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最終リビジョンの承認者（レビュー）。{rev.2.approved_by}: その前
+Whole drawing	図面全体
 Width (mm)	幅 (mm)
 Winding connection	巻線結線
 Wire assigned to unknown cable {}	電線が不明なケーブル {} に割り当てられています

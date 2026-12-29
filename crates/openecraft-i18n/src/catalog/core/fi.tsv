@@ -1341,6 +1341,7 @@ Last revision	Viimeisin revisio
 Latching	Lukittuva
 Latitude is within ±90° and longitude within ±180°	Leveysaste on välillä ±90° ja pituusaste välillä ±180°
 Layers a viewer can switch (one per drawing layer or kind of line)	Tasot, joita katseluohjelma voi kytkeä (yksi piirustustasoa tai viivalajia kohden)
+Layout {}	Asettelu {}
 Lead time (days)	Toimitusaika (päivää)
 Leakage current	Vuotovirta
 Leakage line	Vuotolinja
@@ -1713,7 +1714,6 @@ Not a comparison: {}	Ei ole vertailu: {}
 Not a connection point: {}	Ei ole liitäntäpiste: {}
 Not a current in A: {}	Ei ole virta ampeereina (A): {}
 Not a git revision: {}	Ei git-revisio: {}
-Not a number	Ei ole luku
 Not a number: {}	Ei luku: {}
 Not a packed project	Ei pakattu projekti
 Not a plot style table	Ei ole piirtotyylitaulukko
@@ -2777,6 +2777,7 @@ Texts of further placements dropped, as their functions have others: {}	Lisäsij
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The DXF file contains nothing that can be imported	DXF-tiedosto ei sisällä mitään tuotavaa
+The DXF file is incomplete: its end is missing	DXF-tiedosto on vajaa: sen loppu puuttuu
 The EPLAN project export lists {} symbol libraries but has {} library blocks	EPLAN-projektivienti luettelee {} symbolikirjastoa, mutta sisältää {} kirjastolohkoa
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentissa ei ole OpenECraftin laitteita (objekteja, joilla on ominaisuus OEC_Tag)
 The ID {} ({}) is used more than once	Tunnusta {} ({}) käytetään useammin kuin kerran
@@ -2848,6 +2849,7 @@ The distribution cabinet of an apartment building with an 88 kWp PV system, buil
 The drawing has more than one symbol (block OEC_SYMBOL)	Piirustuksessa on useampi kuin yksi symboli (lohko OEC_SYMBOL)
 The drawing has more than {} MB	Piirustus on suurempi kuin {} Mt
 The drawing has more than {} objects	Piirustuksessa on yli {} objektia
+The drawing has more than {} points	Piirustuksessa on yli {} pistettä
 The drawing has no block named {}	Piirustuksessa ei ole lohkoa nimeltä {}
 The drawing has nothing in the area of the title block	Piirustuksessa ei ole mitään nimiön alueella
 The drawing of page {} cannot be read: {}	Sivun {} piirustusta ei voi lukea: {}
@@ -3320,6 +3322,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Se
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Missä {} viittaukseen päättyvää johtoa jatkuu: mikään toisen lehden viittaus ei osoita takaisin
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Mikä viittaus jatkaa johtoa toisella lehdellä: {} viittausparia yhdistettiin järjestyksessään
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kuka hyväksyi viimeisimmän revision (tarkastus); {rev.2.approved_by}: sitä edellisen
+Whole drawing	Koko piirustus
 Width (mm)	Leveys (mm)
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Kuvan leveys pikseleinä, 100–10000 (oletus: 2000)
 Winding connection	Käämityksen kytkentä

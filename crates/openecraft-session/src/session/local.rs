@@ -139,7 +139,7 @@ impl Joined {
                     self.held.push_back((seq, txn));
                 }
                 Event::Reload { seq, .. } => self.seen = self.seen.max(seq),
-                Event::Folded(_) | Event::LeftOut(_) | Event::Gone(_) | Event::Waiting { .. } | Event::HostKey(_) | Event::Denied(_) => {}
+                Event::Folded(_) | Event::LeftOut(_) | Event::Gone(_) | Event::Waiting { .. } | Event::HostKey(_) | Event::Denied(_) | Event::Behind(_) => {}
             }
         }
     }
@@ -594,6 +594,7 @@ impl Session {
                 Event::Waiting { code: _, host, why } => self.refused.push(waiting_note(host.as_ref(), why)),
                 Event::HostKey(seen) => self.refused.push(waiting_note(Some(&seen), String::new())),
                 Event::Denied(why) => self.refused.push(why),
+                Event::Behind(why) => self.refused.push(tr_fmt!("{}. This window may lack changes made there until it can read them", why)),
                 Event::Folded(result) => {
                     joined.folds = joined.folds.saturating_sub(1);
                     joined.not_folded = result.err().or(joined.not_folded.take());
@@ -1090,6 +1091,11 @@ impl Session {
                 local::Request::Fold => {
                     self.folds_asked.push(FoldAsked { reply, since: None });
                     continue;
+                }
+                local::Request::Project => {
+                    self.feed_journal();
+                    let seq = self.journal.as_ref().map_or(0, journal::Journal::seq);
+                    Some(local::project_for_guest(&self.prj, seq))
                 }
                 // As a host that lost the lease: not known for a moment.
                 local::Request::Apply(_) if lease == Some(false) => None,
@@ -1634,7 +1640,7 @@ fn confirm_journaled(unconfirmed: &mut Vec<(u64, Txn)>, mut lines: Vec<Line>, af
 
 /// Whether `line`, read from the disk, is the line of the transaction `txn`: compared as it reads back.
 fn is_line_of(line: &Line, txn: &Txn) -> bool {
-    let sent = Line::at(line.seq, 0, "", txn, 0).encode().ok().and_then(|json| serde_json::from_str::<Line>(&json).ok());
+    let sent = Line::at(line.seq, 0, "", txn, 0).encode().ok().and_then(|json| Line::read(json.as_bytes()).ok());
     sent.is_some_and(|sent| sent.command == line.command && sent.ops == line.ops)
 }
 

@@ -15,7 +15,7 @@ fn base64_goes_there_and_back() {
 #[test]
 fn a_link_holds_the_project() {
     let prj = (crate::sample::EXAMPLES[1].build)();
-    let link = link("https://editor.example.com/app/#wiring", &prj);
+    let link = link("https://editor.example.com/app/#wiring", &prj).unwrap();
     assert!(link.starts_with("https://editor.example.com/app/#project="), "{}", &link[..60]);
     let back = project(code_of(&link).unwrap()).unwrap();
     assert_eq!(back.pages.len(), prj.pages.len());
@@ -23,13 +23,13 @@ fn a_link_holds_the_project() {
     // A small example fits where addresses are cut: its parts are those of the library.
     assert!(link.len() < LONG, "{} characters", link.len());
     let own = Project { parts: vec![crate::model::Part { number: "OWN-1".into(), ..Default::default() }], ..prj.clone() };
-    assert_eq!(project(&code(&own)).unwrap().parts[0].number, "OWN-1", "a part of its own comes whole");
+    assert_eq!(project(&code(&own).unwrap()).unwrap().parts[0].number, "OWN-1", "a part of its own comes whole");
 }
 
 #[test]
 fn a_bigger_project_comes_back_whole() {
     let prj = crate::sample::demo_project();
-    assert_eq!(project(&code(&prj)).unwrap().to_json(), prj.to_json());
+    assert_eq!(project(&code(&prj).unwrap()).unwrap().to_json(), prj.to_json());
 }
 
 #[test]
@@ -93,4 +93,11 @@ fn the_server_of_a_link_is_an_address() {
     // Without a page (the desktop) a path has no site.
     assert!(server_address("/projects", "").is_err());
     assert!(server_address("/projects", "null").is_err());
+}
+
+#[test]
+fn a_project_whose_link_could_not_be_opened_gets_none() {
+    let mut prj = crate::sample::demo_project();
+    prj.cables[0].length = f32::INFINITY;
+    assert!(link("https://editor.example.com", &prj).unwrap_err().contains("cables[0].length"));
 }

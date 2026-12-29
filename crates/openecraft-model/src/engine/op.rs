@@ -110,7 +110,7 @@ macro_rules! project_fields {
                     (FieldValue::review(a), FieldValue::review(b)) => a.same(b),
                     (FieldValue::property_db(a), FieldValue::property_db(b)) => a.same(b),
                     (FieldValue::field(a), FieldValue::field(b)) => a.same(b),
-                    _ => self == other,
+                    _ => shared_list::same(self, other),
                 }
             }
 
@@ -141,7 +141,7 @@ macro_rules! project_fields {
                 if let FieldValue::pages(v) = self {
                     return p.pages.len() == v.len() && p.pages.iter().zip(v).all(|(a, b)| std::ptr::eq(a, b) || shared_list::same(a, b));
                 }
-                match self { $(FieldValue::$f(v) => p.$f == *v),* }
+                match self { $(FieldValue::$f(v) => shared_list::same(&p.$f, v)),* }
             }
 
             pub(super) fn put(&self, p: &mut Project) {
@@ -153,7 +153,7 @@ macro_rules! project_fields {
         fn changed(a: &Project, b: &Project) -> Vec<Change> {
             let Project { $($f: _,)* id_floor: _, symbol_cache: _, function_places: _, stored_names: _ } = a;
             let mut out = Vec::new();
-            $(if a.$f != b.$f && !same_floats(stringify!($f), a, b) {
+            $(if a.$f != b.$f && !same_floats(stringify!($f), a, b) && !shared_list::same(&a.$f, &b.$f) {
                 out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
             })*
             out
@@ -163,7 +163,7 @@ macro_rules! project_fields {
         /// their values are not cloned.
         pub fn changed_beside_objects(a: &Project, b: &Project) -> Vec<Change> {
             let mut out = Vec::new();
-            $(if !matches!(stringify!($f), "pages" | "devices" | "names" | "parts") && (a.$f != b.$f || given(stringify!($f), a, b)) && !same_floats(stringify!($f), a, b) {
+            $(if !matches!(stringify!($f), "pages" | "devices" | "names" | "parts") && (given(stringify!($f), a, b) || a.$f != b.$f && !same_floats(stringify!($f), a, b) && !shared_list::same(&a.$f, &b.$f)) {
                 out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
             })*
             out

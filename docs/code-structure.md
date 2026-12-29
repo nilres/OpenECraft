@@ -82,6 +82,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-formats/src/pdf.rs` / `crates/openecraft-core/src/dxf.rs` | PDF and DXF export (through the `render::Draw` trait) |
 | `crates/openecraft-formats/src/simulation.rs` | The pages of a running simulation with their live state as PDF (as SVG in `openecraft_core::simulation::snapshot`) |
 | `crates/openecraft-dxf/src/dxf_import.rs` | DXF import as a schematic page; `dxf_import/propose.rs`: what it would add, shown before it is imported |
+| `crates/openecraft-dxf/src/dxf_views.rs` | The views of a DXF drawing (model space, layouts, blocks) as 2D front views of a part |
 | `crates/openecraft-formats/src/dwg.rs` | DWG export and import (converted from / to DXF with `acadrust`) |
 | `crates/openecraft-core/src/export3d.rs` | 3D scene of the panel layout |
 | `crates/openecraft-formats/src/export3d.rs` | glTF, STEP, IGES, IFC, JT, Parasolid and SolidCraft export of the scene |
