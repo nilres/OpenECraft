@@ -219,6 +219,18 @@ fn plugin_programs_that_hang_are_stopped() {
     assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(20)));
 }
 
+/// The command line a plugin runs takes its language from the environment: without this its messages came in
+/// the language of the system instead of the one of the editor.
+#[test]
+fn a_plugin_program_is_told_the_language_of_the_editor() {
+    let told = |lang| {
+        let c = openecraft_i18n::with_lang(lang, || command(Path::new("."), Path::new("plugin"), &[]));
+        c.get_envs().find(|(k, _)| *k == "LC_MESSAGES").and_then(|(_, v)| v).map(|v| v.to_string_lossy().into_owned())
+    };
+    assert_eq!(told(openecraft_i18n::Lang::De).as_deref(), Some("de"));
+    assert_eq!(told(openecraft_i18n::Lang::Fr).as_deref(), Some("fr"));
+}
+
 #[test]
 fn external_plugins_import_project_files() {
     let log = Arc::new(Mutex::new(Vec::new()));
