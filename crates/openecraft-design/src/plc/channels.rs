@@ -54,6 +54,7 @@ fn connected(prj:&Project,nl:&Netlist,pi:usize,si:usize,pins:&[usize],cache:&mut
     let mut text=targets.join(", ");if extra>0 {text.push_str(&format!(", … (+{extra})"));}text
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn points(prj:&Project,nl:&Netlist,pi:usize,si:usize,def:&SymbolDef,symbols:&crate::symlib::Symbols,cache:&mut HashMap<usize,Vec<(String,PinAt)>>,templates:&mut Templates,tracking:bool)->Vec<Point> {
     let s=&prj.pages[pi].symbols[si];
     def.plc_channels.iter().enumerate().map(|(index,c)| {

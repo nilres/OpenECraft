@@ -8485,7 +8485,6 @@
           "description": "EMC environment",
           "title": "project.emc"
         },
-
         "0.543": {
           "anyOf": [
             {
@@ -8506,6 +8505,27 @@
           ],
           "description": "Active channel of a safety pair",
           "title": "plc.active_channel"
+        },
+        "0.544": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Without sensor / actuator search",
+          "title": "plc.no_target_search"
         },
         "0.76": {
           "anyOf": [
