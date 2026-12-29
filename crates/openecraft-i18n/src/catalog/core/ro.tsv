@@ -98,6 +98,7 @@ Accuracy	Precizie
 Accuracy class	Clasă de precizie
 Activate option {} first: it hides content of these pages	Activați mai întâi opțiunea {}: aceasta ascunde conținut al acestor pagini
 Activate option {} in the target project first	Activați mai întâi opțiunea {} în proiectul țintă
+Active channel of a safety pair	Canal activ al unei perechi de siguranță
 Active representation types	Tipuri de reprezentare active
 Actuated by	Acționat de
 Actuation	Acționare
@@ -224,7 +225,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Clădire (niveluri și încăperi ca locuri de montare)
 Building 1	Clădirea 1
 Buildings, levels and shafts	Clădiri, niveluri și puțuri
-Bundle	Mănunchi
 Bundle list	Listă de mănunchiuri
 Bundle {}	Fascicul {}
 Bundle Ø {} mm	Fascicul Ø {} mm
@@ -1983,6 +1983,8 @@ Safe torque off (STO)	Cuplu oprit în siguranță (STO)
 Safety	Siguranță
 Safety and security	Siguranță și securitate
 Safety category	Categorie de siguranță
+Safety channel pair {} of card {} has no active point	Perechea de canale de siguranță {} a cartelei {} nu are niciun punct activ
+Safety channel pair {} of card {} has {} active points	Perechea de canale de siguranță {} a cartelei {} are {} puncte active
 Safety function {} has no subsystems	Funcția de securitate {} nu are subsisteme
 Safety function {} reaches PL {}, PL {} is required	Funcția de securitate {} atinge PL {}, este necesar PL {}
 Safety function {}: {}	Funcția de securitate {}: {}
@@ -2524,7 +2526,6 @@ Through-beam sensor, 3-wire	Senzor barieră unidirecțională, 3 fire
 Through-beam sensor, 4-wire	Senzor barieră unidirecțională, 4 fire
 Through-beam transmitter	Emițător barieră unidirecțională
 Thyristor	Tiristor
-Tightening torque	Cuplu de strângere
 Tilted on a flat roof	Înclinat pe acoperiș plat
 Time a key point stays marked after the pointer left it	Timpul cât un punct cheie rămâne marcat după ce cursorul l-a părăsit
 Time function	Funcție de temporizare

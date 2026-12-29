@@ -679,7 +679,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("shortcircuit", &["beyond", "electrical", "issue", "loads", "model", "netlist", "panel", "parts", "production", "protection", "ratings", "rules", "sizing"]),
     ("loads", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "ratings", "rules", "sizing", "symbols"]),
     ("emc", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "routing3d", "rules"]),
-    ("safety", &["issue", "model", "sizing"]),
+    ("safety", &["issue", "model", "parts", "sizing"]),
     ("rules", &["climate", "conductors", "electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "production", "routing3d", "sizing", "symbols"]),
     ("singleline", &["fluid", "geom", "index", "issue", "model", "netlist", "ops", "structure", "symbols"]),
     ("simulation", &["analysis", "electrical", "electrofluid", "fluid", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "potentials", "production", "properties", "protection", "ratings", "render", "sizing", "svg", "symbols", "table", "wirenum"]),
@@ -690,7 +690,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // cable_numbering: the devices the connections of a cable join (F09.8)
     ("cable_numbering", &["cable_ends", "geom", "letter_codes", "model", "netlist", "ops", "structure"]),
     // cable_selection: what the connections of a cable need of its part (F09.9)
-    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "sizing"]),
+    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "sizing", "units"]),
+    // cable_voltage: the rated voltage of a cable beside the potentials of its connections (F09.10)
+    ("cable_voltage", &["issue", "model", "netlist", "potentials", "units"]),
     // core_order: the order of the strips and plugs at the ends of a cable (F09.10)
     ("core_order", &["cable_ends", "model", "netlist", "plugs", "strips"]),
     // core_rules: what a connection asks of its cable core (F09.4)
@@ -773,7 +775,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("wire_machines", &["analysis", "charset", "harness_export", "model", "wire_record", "xml"]),
     // wire_record: which wires of the processing list the machines got (F26.8)
     ("wire_record", &["analysis", "harness", "harness_export", "model"]),
-    ("aml", &["devdesc", "interchange", "issue", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
+    ("aml", &["devdesc", "interchange", "issue", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "translation", "xml"]),
     ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("symbol_svg", &["dxf", "dxf_geometry", "geom", "graphics", "model", "render", "symbols", "symlib", "text", "text_height"]),
     ("title_block_svg", &["dxf_geometry", "forms", "frame", "geom", "graphics", "model", "render", "symbol_svg", "symbols", "text"]),

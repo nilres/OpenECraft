@@ -157,6 +157,7 @@ Accuracy	Tarkkuus
 Accuracy class	Tarkkuusluokka
 Activate option {} first: it hides content of these pages	Aktivoi ensin vaihtoehto {}: se piilottaa näiden sivujen sisältöä
 Activate option {} in the target project first	Aktivoi ensin vaihtoehto {} kohdeprojektissa
+Active channel of a safety pair	Turvaparin aktiivinen kanava
 Active representation types	Käytössä olevat esitystyypit
 Actuated by	Ohjaa
 Actuation	Käyttötapa
@@ -319,7 +320,6 @@ Building entries go into the outer walls of a room	Rakennuksen läpiviennit sijo
 Building the netlists	Luodaan kytkentälistoja
 Building {} is defined more than once	Rakennus {} on määritetty useammin kuin kerran
 Buildings, levels and shafts	Rakennukset, kerrokset ja kuilut
-Bundle	Nippu
 Bundle list	Nippuluettelo
 Bundle {}	Nippu {}
 Bundle Ø {} mm	Nipun Ø {} mm
@@ -1746,7 +1746,6 @@ Not a valid KiCad file (line {})	Ei kelvollinen KiCad-tiedosto (rivi {})
 Not a valid grid operator profile file: {}	Ei ole kelvollinen verkkoyhtiön profiilitiedosto: {}
 Not a valid project file: {}	Ei kelvollinen projektitiedosto: {}
 Not a valid property library: {}	Ei kelvollinen ominaisuuskirjasto: {}
-Not a voltage in V: {}	Ei ole jännite voltteina (V): {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Ei johtimen värikoodi: {} (yhdestä kuuteen kirjainta, esim. LBU)
 Not actuated	Ei aktivoitu
 Not an EPLAN project export (the root of the file is not of the type Project)	Ei ole EPLAN-projektivienti (tiedoston juurielementti ei ole tyyppiä Project)
@@ -2436,6 +2435,8 @@ Safe torque off (STO)	Turvallinen vääntömomentin poisto (STO)
 Safety	Turvallisuus
 Safety and security	Turvallisuus ja turvajärjestelmät
 Safety category	Turvallisuusluokka
+Safety channel pair {} of card {} has no active point	Kortin {1} turvakanavaparilla {0} ei ole aktiivista pistettä
+Safety channel pair {} of card {} has {} active points	Kortin {1} turvakanavaparilla {0} on {2} aktiivista pistettä
 Safety function {} has no subsystems	Turvatoiminnolla {} ei ole osajärjestelmiä
 Safety function {} reaches PL {}, PL {} is required	Turvatoiminto {} saavuttaa PL {}, vaaditaan PL {}
 Safety function {}: {}	Turvatoiminto {}: {}
@@ -3150,7 +3151,6 @@ Through-beam sensor, 3-wire	Läpisäteilyvalokenno, 3-johtiminen
 Through-beam sensor, 4-wire	Läpisäteilyvalokenno, 4-johtiminen
 Through-beam transmitter	Läpisäteilyvalokennon lähetin
 Thyristor	Tyristori
-Tightening torque	Kiristysmomentti
 Tilted on a flat roof	Kallistettuna tasakatolla
 Time a key point stays marked after the pointer left it	Aika, jonka avainpiste pysyy merkittynä osoittimen poistuttua
 Time function	Aikatoiminto

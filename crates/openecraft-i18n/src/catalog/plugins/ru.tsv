@@ -347,7 +347,6 @@ Draw wires in their colour	Рисовать провода их цветом
 Draw wires to the connection points facing its free arms	Провести провода к точкам подключения напротив его свободных плеч
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Масштаб чертежа: реальная длина на миллиметр листа, например 50 для 1 : 50 (размеры фигур, новые размерные линии)
 Draws a circuit from a description on a new page	Рисует цепь по описанию на новом листе
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Чертит функцию устройства ещё раз, например однолинейно или на листе обзора: новый символ показывает её данные. Функция, начерченная только однолинейно, получает так свой многолинейный символ. Тип представления определяется листом и символом. С enclosure вместо page и symbol размещает устройство главной функции в компоновке шкафа
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Рисует страницу в SVG так, как её показывает предварительный просмотр; параметры: в чёрно-белом виде, с центром на элементах, с элементами непечатаемых слоёв, без перекрёстных ссылок (каждый по умолчанию выключен)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Рисует область с контуром любой формы: устройства, главная функция которых лежит в ней, получают её обозначения структуры вместо обозначений листа
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Рисует провод между двумя точками подключения, например от -K1:A1 к -S1:14 (#id:pin для неоднозначных, имя для потенциалов, 1, 2… для точек без обозначения)
@@ -1498,6 +1497,7 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	У участка нет года погоды (set_weather)
 The plugin program did not answer within {} s and was stopped	Программа плагина не ответила за {} с и была остановлена
 The plugin program failed: {}	Сбой программы плагина: {}
+The point is the active one of its safety channel pair	Точка является активной в своей паре каналов безопасности
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки его осевой линии в плане помещения (x, z в mm), от начала до выхода; без указания: от середины помещения до его двери
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенциал проходит через полюсы (1 к 2, 3 к 4, N к N'): провода после них получают его цвет и сечение; если не указано, как в шаблоне функции
 The program as Structured Text	Программа в виде структурированного текста
@@ -1514,6 +1514,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	Таблицу замен {} использует формат {}: после этого изменения её не будет ни в одном стандарте проекта
 The report definition {} is used by {}: after this change no standard of the project would have it	Определение отчёта {} используют {}: после этого изменения его не будет ни в одном стандарте проекта
 The report scheme {} is used by {}: after this change no standard of the project would have it	Схему отчёта {} используют {}: после этого изменения её не будет ни в одном стандарте проекта
+The report {} has no column with device tags	В отчёте {} нет столбца с обозначениями устройств
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
 The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменты по порядку: объекты с ключом key (сегмент points сравнивается с точками подключения элемента), отображаемым именем name (по умолчанию имя поставляемого сегмента с этим ключом) и шагом step новых номеров (по умолчанию 1)

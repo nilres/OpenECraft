@@ -3534,6 +3534,74 @@ fn one_macro_holds_four_representation_types_and_each_page_kind_draws_its_own() 
     assert!(run(&mut s, "insert_macro", json!({"macro": m})).is_err());
 }
 
+/// A macro project generates its macros (roadmap 4.3): two variants and a single-line type of a
+/// window macro from macro boxes and a page macro from a page with a macro name; the files equal
+/// the reference set of `generated_macros/`, and generating again gives the same files.
+#[test]
+fn a_macro_project_generates_its_macros_equal_to_the_reference_set() {
+    use crate::builtin::testing::{run, with_project};
+    let mut prj = Project::new_default();
+    for (name, description, kind) in [("2", "Single-line", PageKind::Overview), ("3", "Heater", PageKind::Schematic)] {
+        let id = prj.new_id();
+        let at = prj.pages.len();
+        ops::insert_page(&mut prj, at, Page::new(id, name, description, kind));
+    }
+    let pages: Vec<String> = prj.pages.iter().map(|p| p.name.clone()).collect();
+    let mut s = with_project(prj);
+    let place = |s: &mut crate::builtin::testing::Session, page: &str, symbol: &str, x: i32, tag: &str| {
+        run(s, "place_symbol", json!({"page": page, "symbol": symbol, "x": x, "y": 100, "tag": tag})).unwrap();
+        s.project().unwrap().pages.iter().find(|p| p.name == page).unwrap().symbols.last().unwrap().id
+    };
+    let a = place(&mut s, &pages[0], "motor3", 100, "-M1");
+    let b = place(&mut s, &pages[0], "lamp", 200, "-H1");
+    let c = place(&mut s, &pages[1], "motor3", 100, "-M1");
+    place(&mut s, &pages[2], "heater", 100, "-E1");
+    let generate = |s: &mut crate::builtin::testing::Session| run(s, "generate_macros", json!({}));
+    assert!(generate(&mut s).is_err(), "not a macro project yet");
+    run(&mut s, "set_properties", json!({"object": "project", "values": {"project.macro_project": "true"}})).unwrap();
+    run(&mut s, "set_properties", json!({"object": format!("page:{}", pages[2]), "values": {"page.macro_name": "Heater circuit"}})).unwrap();
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [b], "name": "Motor", "variant": "B"})).unwrap();
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [a], "name": "Motor"})).unwrap();
+    run(&mut s, "define_macro_box", json!({"page": pages[1], "ids": [c], "name": "Motor"})).unwrap();
+    assert!(run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [a], "name": "Motor", "representation": "pid"})).is_err());
+    let out = generate(&mut s).unwrap();
+    assert_eq!(out["macros"], json!(["Heater circuit", "Motor"]));
+    let lib: MacroLibrary = serde_json::from_value(out["library"].clone()).unwrap();
+    let motor = lib.get("Motor").unwrap();
+    assert_eq!(motor.variant_names(), ["A", "B"]);
+    assert_eq!(motor.representation_keys(), ["multi_line", "single_line"]);
+    assert_eq!(lib.get("Heater circuit").unwrap().kind, MacroKind::Page);
+    let files = macro_boxes::macro_files(&lib);
+    let reference = [("Heater circuit.json", include_str!("generated_macros/Heater circuit.json")), ("Motor.json", include_str!("generated_macros/Motor.json"))];
+    if std::env::var_os("OPENECRAFT_WRITE_REFERENCE").is_some() {
+        for (name, text) in &files {
+            std::fs::write(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/builtin/drawing/generated_macros").join(name), text).unwrap();
+        }
+    }
+    assert_eq!(files.len(), reference.len());
+    for ((name, text), (want, wanted)) in files.iter().zip(reference) {
+        assert_eq!(name, want);
+        assert_eq!(text.replace("\r\n", "\n"), wanted.replace("\r\n", "\n"), "{name} differs from the reference set (OPENECRAFT_WRITE_REFERENCE=1 writes it anew)");
+    }
+    assert_eq!(generate(&mut s).unwrap(), out);
+    // A second box of the same variant is refused.
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [b], "name": "Motor"})).unwrap();
+    assert!(generate(&mut s).is_err());
+    // Nor is a box named as a page macro.
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [b], "name": "Heater circuit"})).unwrap();
+    assert!(generate(&mut s).unwrap_err().contains("as a page macro and as a window macro"));
+}
+
+#[test]
+fn macros_whose_names_make_one_file_name_get_files_of_their_own() {
+    let mut lib = MacroLibrary::default();
+    for name in ["A/B", "A:B", "a_b"] {
+        lib.upsert(macros::Macro { name: name.into(), ..Default::default() });
+    }
+    let files: std::collections::BTreeSet<String> = macro_boxes::macro_files(&lib).into_iter().map(|(name, _)| name.to_lowercase()).collect();
+    assert_eq!(files.into_iter().collect::<Vec<_>>(), ["a_b.json", "a_b_2.json", "a_b_3.json"]);
+}
+
 #[test]
 fn copy_symbol_for_all_and_update_macro_leave_out_what_a_working_section_keeps() {
     use openecraft_core::macros::{self, MacroLibrary};
@@ -4514,6 +4582,60 @@ fn the_points_of_a_busbar_placed_one_after_another_need_no_designations() {
         run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "splice", "x": x, "y": 60, "tag": "-X9" })).unwrap();
     }
     assert_eq!(twice(s.project().unwrap()), ["1", "2", "3"].map(|n| format!("-X9: designation '{n}' used more than once")));
+}
+
+/// The wires of a bundle go in under a number and leave it under the same one (roadmap F06.10).
+#[test]
+fn the_wires_of_a_bundle_are_connected_by_their_numbers() {
+    let mut s = new_session();
+    let id = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(id, "ZZ2", "", openecraft_core::model::PageKind::Schematic));
+    s.project_mut().unwrap().pages[0].wires.clear();
+    let row = |s: &mut Session, args: Value| run(s, "place_symbol", args).unwrap()["symbols"].as_array().unwrap().iter().map(|x| x["id"].as_u64().unwrap()).collect::<Vec<_>>();
+    let entry = row(&mut s, json!({ "page": "1", "symbol": "bundle_point", "x": 60, "y": 60, "count": 3, "pitch": 20 }));
+    let point = |s: &Session, id: u64| {
+        let x = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).unwrap().clone();
+        (x.bundle().unwrap().to_string(), x.label)
+    };
+    assert_eq!(entry.iter().map(|id| point(&s, *id)).collect::<Vec<_>>(), ["1", "2", "3"].map(|n| ("B1".to_string(), n.to_string())));
+    let other = row(&mut s, json!({ "page": "1", "symbol": "bundle_point", "bundle": "B7", "x": 60, "y": 200, "count": 1 }));
+    assert_eq!(point(&s, other[0]), ("B7".into(), "1".into()));
+    assert!(run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "bundle": "B1", "x": 200, "y": 200 })).is_err());
+    // A copy is the other end, on another page too.
+    run(&mut s, "copy_items", json!({ "page": "1", "ids": entry, "dx": 0, "dy": 60, "to_page": "ZZ2" })).unwrap();
+    let exit: Vec<u64> = s.project().unwrap().pages.iter().find(|p| p.name == "ZZ2").unwrap().symbols.iter().map(|x| x.id).collect();
+    assert_eq!(exit.iter().map(|id| point(&s, *id)).collect::<Vec<_>>(), entry.iter().map(|id| point(&s, *id)).collect::<Vec<_>>());
+    let mut coil = |page: &str, tag: &str, point: u64| {
+        let made = run(&mut s, "place_symbol", json!({ "page": page, "symbol": "coil", "x": 200, "y": 100, "tag": tag })).unwrap()["id"].as_u64().unwrap();
+        let prj = s.project().unwrap();
+        let at = |id: u64| {
+            let x = prj.pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).unwrap();
+            let q = prj.symbol(&x.sym).unwrap().pin_world(0, x.pos, x.rot, x.mirror);
+            [q.x, q.y]
+        };
+        let points = json!([at(made), [at(made)[0], at(point)[1]], at(point)]);
+        run(&mut s, "add_wire", json!({ "page": page, "points": points })).unwrap();
+        made
+    };
+    let (a, b) = (coil("1", "-K71", entry[1]), coil("ZZ2", "-K72", exit[1]));
+    let ends: Vec<[u64; 2]> = run(&mut s, "list_connections", json!({})).unwrap().as_array().unwrap().iter().map(|c| [&c["from"], &c["to"]].map(|e| e["symbol"].as_u64().unwrap())).filter(|e| e.contains(&a) || e.contains(&b)).collect();
+    assert_eq!(ends.len(), 1, "one connection through the bundle: {ends:?}");
+    assert!(ends[0].contains(&a) && ends[0].contains(&b), "{ends:?}");
+    let nl = openecraft_core::netlist::Netlist::build(s.project().unwrap(), true);
+    let net = |id: u64| nl.connection_point_net.get(&(id, 0));
+    assert!(net(entry[1]) == net(exit[1]) && net(entry[0]) != net(entry[1]));
+    let found = |s: &Session| {
+        let an = openecraft_analysis::builtin_analysis(s.project().unwrap());
+        let check = openecraft_analysis::checks::builtin().into_iter().find(|c| c.name == "bundle_points").unwrap();
+        (check.run)(s.project().unwrap(), &an).unwrap().iter().map(|i| i.message()).collect::<Vec<_>>()
+    };
+    assert!(found(&s).is_empty(), "{:?}", found(&s));
+    // A third point of a number, and one in no bundle.
+    run(&mut s, "copy_items", json!({ "page": "1", "ids": [entry[0]], "dx": 0, "dy": 80 })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": format!("function:{}", other[0]), "values": { "function.connection_scope": "" } })).unwrap();
+    let messages = found(&s);
+    assert_eq!(messages.len(), 2, "{messages:?}");
+    assert!(messages.iter().any(|m| m.contains("B1: 3 connection points have the number 1")) && messages.iter().any(|m| m.contains("is in no bundle")), "{messages:?}");
 }
 
 /// The first point of a bar names the other pages of the bar once each, and their points name the first.

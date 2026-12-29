@@ -61,13 +61,14 @@ pub(super) fn points(prj:&Project,nl:&Netlist,pi:usize,si:usize,def:&SymbolDef,c
         let own=ChannelData {data_type:value(s,"data_type",index),..Default::default()};
         let data=match templates.of(prj,&s.tag,s.id,Some(index)) {Some(t)=>own.or(ChannelData::of_template(t)),None=>own};
         let data_type=if data.data_type.is_empty() {c.data_type.clone()} else {data.data_type};
+        let fail_safe=safety_signal(&data.signal_type);
         let position=pins.first().and_then(|p|def.pins.get(*p).map(|_|def.pin_world(*p,s.pos,s.rot,s.mirror))).unwrap_or(s.pos);
         Point {page:pi,sym:si,id:s.id,card:s.tag.clone(),address:value(s,"address",index),input:c.input.unwrap_or(false),
             analog_type:c.analog.then_some(data_type.clone()),data_type,signal_type:data.signal_type,signal_range:data.signal_range,
             channel:Some(data.channel).filter(|c|!c.is_empty()).unwrap_or_else(||c.designation.clone()),terminal,
             function_text:value(s,"comment",index).replace('\n'," "),connected:connected(prj,nl,pi,si,&pins,cache),
             location:crate::frame::reference(prj,pi,position),channel_index:Some(index),symbolic:value(s,"symbol",index),direction:c.input,
-            group:Default::default(),subdevice:0}
+            group:Default::default(),subdevice:0,fail_safe,active:false}
     }).collect()
 }
 

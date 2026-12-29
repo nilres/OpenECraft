@@ -28,6 +28,24 @@ pub(super) fn unchecked(tag: &str, kind: Option<FnKind>) -> Option<IssueText> {
     }
 }
 
+/// What a cable has to carry for the loads `counted` on the conductor that carries most ([`draws::Found::highest`]): all of
+/// them and 25 % more of the largest motor or drive (NFPA 70, 430.24), with where the currents are from.
+pub(super) fn cable_need(tables: &Tables, found: &draws::Found, counted: &[(&Draw, f32)]) -> (Option<f32>, String) {
+    let more = tables.motor_conductor.as_ref().map_or(1.0, |m| m.percent / 100.0);
+    let motor = |d: &Draw| matches!(d.kind, FnKind::Motor3 | FnKind::Motor1 | FnKind::MotorDc | FnKind::FrequencyConverter | FnKind::SoftStarter);
+    let with = |largest: Option<&str>| found.highest(|d, i| if Some(d.tag) == largest { i * more } else { i }).1;
+    let need = found.draws.iter().filter(|d| motor(d)).map(|d| with(Some(d.tag))).fold(with(None), f32::max);
+    let of = |d: &Draw| {
+        let source = tr_fmt!("current of {}: {}", d.tag, d.from);
+        match tables.duty().filter(|_| matches!(d.kind, FnKind::Motor3 | FnKind::Motor1)) {
+            Some(duty) => tr_fmt!("{}, starting duty {} assumed", source, duty),
+            None => source,
+        }
+    };
+    let source = counted.iter().map(|x| x.0).filter(|d| !d.from.is_empty()).map(of).collect::<Vec<_>>().join("; ");
+    ((!counted.is_empty()).then_some(need), source)
+}
+
 /// Power supplies whose output leads to something without a protective device in between, with the
 /// text about them.
 pub(super) fn bare_supply(prj: &Project, nl: &Netlist, at: (usize, usize)) -> Option<IssueText> {
@@ -45,7 +63,7 @@ pub(super) fn bare_supply(prj: &Project, nl: &Netlist, at: (usize, usize)) -> Op
     });
     let bare = plus.filter(|n| !fed(n)).flat_map(|&n| &nl.nets[n].pins).any(|p| {
         let other = &prj.pages[p.page].symbols[p.sym];
-        let consumer = prj.symbol(&other.sym).is_none_or(|d| other.func(&d).has_tag() && !other.func(&d).is_feedthrough());
+        let consumer = prj.symbol(&other.sym).is_none_or(|d| other.func(&d).has_tag() && !other.passes_on(&d));
         other.id != s.id && consumer && !is_protective(prj, other)
     });
     bare.then(|| IssueText::new(tr_const!("{}: not verified, wires on its output without a protective device are not checked"), &[&s.tag]))
@@ -426,7 +444,7 @@ fn capacity_of(prj: &Project, tables: &Tables, tag: &str, cs: &str, cores: Optio
 pub(super) struct Wiring<'a> {
     pub nl: &'a Netlist,
     pub open: &'a Netlist,
-    pub turned: &'a BTreeSet<u64>,
+    pub turned: &'a FeedSides,
     /// The cable each wire is a core of.
     pub cores: &'a crate::netlist::WireCores<'a>,
     /// The cores of the cables that may carry current.

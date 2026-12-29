@@ -89,6 +89,7 @@ Building installation	Gebäudeinstallation	Installation du bâtiment	Instalació
 Buildings	Gebäude	Bâtiments	Edificios
 Built-in	Eingebaut	Intégré	Integrado
 Built-in scheme: copy it to change it.	Mitgeliefertes Schema: zum Ändern kopieren.	Schéma intégré : copiez-le pour le modifier.	Esquema integrado: cópielo para cambiarlo.
+Bundle	Bündel	Faisceau	Haz
 Bundles	Bündel	Faisceaux	Haces
 Bus coupler	Buskoppler	Coupleur de bus	Acoplador de bus
 Bus distributor	Busverteiler	Répartiteur de bus	Distribuidor de bus
@@ -700,6 +701,7 @@ Not a title block file: {}	Keine Schriftfelddatei: {}	Ce n'est pas un fichier de
 Not a valid design specification: {}	Keine gültige Entwurfsspezifikation: {}	Spécification de conception non valide : {}	No es una especificación de diseño válida: {}
 Not a valid part: {}	Kein gültiger Artikel: {}	Article non valide : {}	No es un artículo válido: {}
 Not a valid rule set file: {}	Keine gültige Regelwerksdatei: {}	Fichier de règles non valide : {}	Archivo de reglas no válido: {}
+Not a voltage in V: {}	Keine Spannung in V: {}	Pas une tension en V : {}	No es una tensión en V: {}
 Not applicable	Entfällt	Sans objet	No aplicable
 Not imported	Nicht importiert	Non importé	No importado
 Not in the file	Nicht in der Datei	Absent du fichier	No está en el archivo
@@ -902,6 +904,7 @@ Rated current	Bemessungsstrom	Courant assigné	Corriente nominal
 Rated diversity factor	Bemessungsbelastungsfaktor	Facteur de diversité assigné	Factor de simultaneidad nominal
 Rated power	Bemessungsleistung	Puissance assignée	Potencia nominal
 Rated voltage	Bemessungsspannung	Tension assignée	Tensión nominal
+Rated voltage of the cable where it is not that of its part, e.g. 300/500 V; empty: that of the part	Bemessungsspannung des Kabels, wo sie nicht die seines Artikels ist, z. B. 300/500 V; leer: die des Artikels	Tension assignée du câble si elle n'est pas celle de son article, p. ex. 300/500 V ; vide : celle de l'article	Tensión nominal del cable si no es la de su artículo, p. ej. 300/500 V; vacío: la del artículo
 Read only	Nur lesen	Lecture seule	Solo lectura
 Rear	Hinten	Arrière	Atrás
 Rear wall	Rückwand	Paroi arrière	Pared trasera
@@ -1073,6 +1076,7 @@ Stop	Aus	Arrêt	Paro
 Stored scripts	Gespeicherte Skripte	Scripts enregistrés	Scripts guardados
 String	String	Chaîne	String
 Strip	Klemmenleiste	Bornier	Regleta
+Stripping length	Abisolierlänge	Longueur de dénudage	Longitud de pelado
 Stripping length of the wire ends in mm where nothing is chosen at them (0: that of the termination)	Abisolierlänge der Verbindungsenden in mm, an denen nichts gewählt ist (0: die der Endenbehandlung)	Longueur de dénudage en mm des extrémités où rien n'est choisi (0 : celle de la terminaison)	Longitud de pelado en mm de los extremos en los que no se ha elegido nada (0: la de la terminación)
 Structure	Struktur	Structure	Estructura
 Subcounter	Unterzähler	Sous-compteur	Subcontador
@@ -1194,6 +1198,7 @@ Thickest sheet or bar, mm	Dickstes Blech oder dickste Schiene, mm	Tôle ou barre
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Diese Seite setzt keine Cookies, verwendet kein Tracking und lädt nichts von anderen Servern.	Cette page ne dépose aucun cookie, n'utilise aucun traçage et ne charge rien depuis d'autres serveurs.	Esta página no usa cookies ni seguimiento y no carga nada de otros servidores.
 This text cannot be typed into	In diesen Text kann nicht geschrieben werden	Ce texte ne peut pas être saisi	En este texto no se puede escribir
 Thyristor, triac, transistor	Thyristor, Triac, Transistor	Thyristor, triac, transistor	Tiristor, triac, transistor
+Tightening torque	Anzugsdrehmoment	Couple de serrage	Par de apriete
 Time	Zeit	Temps	Tiempo
 Title	Titel	Titre	Título
 Title block	Schriftfeld	Cartouche	Cajetín

@@ -88,6 +88,7 @@ conducteur, article et calque, pour tout le potentiel.
 terminaison (nue, embout, cosse), la longueur de l'embout et la longueur de dénudage, comme l'implantation d'armoire ; la liste de câblage, les
 fichiers des machines à fils et la nomenclature les reprennent. Une longueur de dénudage fixée à la main, en millimètres entiers, reste jusqu'à
 *Réinitialiser* ou une autre terminaison. Commandes : `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Sans elle, une extrémité nue est dénudée comme l'article de son appareil le dit pour le point de connexion ([articles](parts.md)), avant toute valeur par défaut ci-dessous.
 
 Où rien n'est choisi à une extrémité, à son point de connexion ni à son appareil, les **valeurs par défaut** comptent : *Extrémités du fil* de la classe
 de liaison, puis du potentiel (un signal prend celles de son potentiel), puis du projet, avec une terminaison et une longueur de dénudage. Un niveau qui
@@ -228,6 +229,18 @@ de la fenêtre *Câbles*, de la vue d'ensemble des câbles, du plan de raccordem
 tourets et du dimensionnement des câbles en pieds au lieu de mètres. Les câbles gardent leurs longueurs, enregistrées en
 mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La nomenclature, les tableaux,
 vos propres définitions de rapport et les commandes restent en mètres.
+
+Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
+marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui
+manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.
+`list_cable_cores` répond de même avec `in_part` à chaque conducteur et `missing`.
+
+La *Tension assignée* d'un câble est celle de son article, ou celle saisie dans la fenêtre *Câbles* (`set_cable --voltage "300/500 V"`) ;
+de deux valeurs, celle entre les conducteurs compte. Choisir un autre article qui indique une tension efface la saisie. La vérification
+*Tension assignée des câbles* et le navigateur de câbles la comparent aux tensions des potentiels que porte le câble : une tension
+supérieure est une erreur. Des données manquantes ne valent jamais accord : sans tension assignée, avec une liaison dont le potentiel
+n'en indique aucune, ou avec plusieurs phases de 230 V entre lesquelles il peut y avoir 400 V, la réponse est non vérifié.
+`list_cable_voltages` liste la comparaison.
 
 **Placer les conducteurs un par un** dans le même menu met les conducteurs libres d'un câble, l'un après
 l'autre, sur les fils que vous cliquez. Le conducteur au curseur est le suivant, la touche de la variante suivante
@@ -541,6 +554,12 @@ désignation ; un point placé après un autre prend le repère de la barre.
 Une copie de quelques points d'une barre y reste. Une copie de toute la barre, ou une barre d'une macro ou d'un autre projet, est une barre à part avec le
 prochain repère libre si le sien est pris, pour ne jamais rejoindre l'autre sans demande ; une macro insérée avec *Garder les repères* la rejoint. Le premier point d'une barre montre des références croisées vers les autres pages de la
 barre, et les points de ces pages renvoient au premier.
+
+**Les faisceaux** dessinent plusieurs fils comme une seule ligne : chaque fil entre dans le faisceau à un *Raccordement de faisceau* et en sort à un autre du même
+numéro. Les deux forment une seule liaison, sur une page ou sur plusieurs. Un nouveau raccordement prend le dernier faisceau placé et son numéro suivant ; le nom du
+faisceau et le numéro sont dans les propriétés. Copier les raccordements d'une extrémité donne l'autre : les copies gardent le faisceau et les numéros. Les deux
+extrémités copiées ensemble, et un faisceau d'une macro, reçoivent leur propre nom de faisceau si le leur est pris. La ligne du faisceau est dessinée comme un graphique
+et ne relie rien. La vérification *Raccordements de faisceau* (`bundle_points`) signale un raccordement hors faisceau et un numéro que plus de deux raccordements ont.
 
 ## Couper une section
 

@@ -21,6 +21,7 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 mod addressing;
+mod moving;
 mod numbering;
 mod schemes;
 
@@ -60,6 +61,7 @@ pub struct PlcUi {
     /// The address scheme shown.
     schemes: schemes::Form,
     numbering: numbering::Form,
+    moving: moving::Form,
     /// Start and step of the numbering of the slots of the rack table.
     pub number_start: u32,
     pub number_step: u32,
@@ -103,6 +105,8 @@ pub enum Action {
     NumberingScheme(Value),
     /// The arguments of `number_with_plc_data`; with `dry_run` its answer is shown as the preview.
     NumberPoints(Value),
+    /// The arguments of `move_plc_points`; with `dry_run` its answer is shown as the preview.
+    MovePoints(Value),
 }
 
 /// A choice of the racks of the station `st` for a card: its rack's ID in `rack` (0: none).
@@ -294,7 +298,10 @@ pub fn plc_hw_pane(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, 
                     plc_descriptions(&session.prj, ui, &mut actions);
                 }
                 Tab::Drives => plc_drives(&session.prj, ui),
-                Tab::Points => plc_kept_points(&session.prj, ui),
+                Tab::Points => {
+                    moving::show(session, &mut state.moving, ui, &mut actions);
+                    plc_kept_points(&session.prj, ui);
+                }
                 Tab::Numbering => numbering::show(session, &mut state.numbering, ui, &mut actions),
             });
         });
@@ -1007,6 +1014,7 @@ pub fn plc_action(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, a
         Action::AddressScheme(args) => schemes::run(session, plugins, &mut state.schemes, args, out),
         Action::NumberingScheme(args) => numbering::save(session, plugins, &mut state.numbering, args, out),
         Action::NumberPoints(args) => numbering::run(session, plugins, &mut state.numbering, args, out),
+        Action::MovePoints(args) => moving::run(session, plugins, &mut state.moving, args, out),
         Action::AddressStation(args) => addressing::run(session, plugins, &mut state.addressing, args, out),
         Action::AddStation => {
             let name = (1..).map(|i| format!("PLC{i}")).find(|n| session.prj.plc.station(n).is_none()).unwrap();

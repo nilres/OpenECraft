@@ -680,6 +680,7 @@ Waiting	Wartet	En attente	En espera
 Waiting accounts cannot sign in; approve or reject them in Users.	Wartende Konten können sich nicht anmelden; geben Sie sie unter Benutzer frei oder lehnen Sie sie ab.	Les comptes en attente ne peuvent pas se connecter ; approuvez-les ou refusez-les dans Utilisateurs.	Las cuentas pendientes no pueden iniciar sesión; apruébelas o rechácelas en Usuarios.
 Washer	Unterlegscheibe	Rondelle	Arandela
 Water traps	Wasserabscheider	Séparateurs d'eau	Colectores de agua
+What the other program had written is kept in {} in the data directory of the server ({})	Was das andere Programm geschrieben hatte, liegt in {} im Datenverzeichnis des Servers ({})	Ce que l'autre programme avait écrit est conservé dans {} dans le répertoire de données du serveur ({})	Lo que había escrito el otro programa se conserva en {} en el directorio de datos del servidor ({})
 Where the data comes from and under which terms, e.g. manufacturer's datasheet, CC BY 4.0	Woher die Daten stammen und zu welchen Bedingungen, z. B. Datenblatt des Herstellers, CC BY 4.0	D'où viennent les données et à quelles conditions, p. ex. fiche technique du fabricant, CC BY 4.0	De dónde proceden los datos y en qué condiciones, p. ej. hoja de datos del fabricante, CC BY 4.0
 Wind deflector	Windleitblech	Déflecteur de vent	Deflector de viento
 Wiring material	Verdrahtungsmaterial	Matériel de câblage	Material de cableado
@@ -709,6 +710,7 @@ read-only server	schreibgeschützter Server	serveur en lecture seule	servidor de
 saved	gespeichert	enregistré	guardado
 separated by commas	durch Kommas getrennt	séparés par des virgules	separados por comas
 the address is not a valid URL (e.g. http://server:8090)	die Adresse ist keine gültige URL (z. B. http://server:8090)	l'adresse n'est pas une URL valide (p. ex. http://server:8090)	la dirección no es una URL válida (p. ej. http://server:8090)
+the server could not keep a copy of the files another program changed: {}	der Server konnte keine Kopie der Dateien anlegen, die ein anderes Programm geändert hat: {}	le serveur n'a pas pu conserver une copie des fichiers qu'un autre programme a modifiés : {}	el servidor no pudo conservar una copia de los archivos que cambió otro programa: {}
 the server does not answer in time	der Server antwortet nicht rechtzeitig	le serveur ne répond pas à temps	el servidor no responde a tiempo
 the server name is unknown	der Servername ist unbekannt	le nom du serveur est inconnu	el nombre del servidor es desconocido
 the server refuses the connection (not started, or another port)	der Server lehnt die Verbindung ab (nicht gestartet oder ein anderer Port)	le serveur refuse la connexion (non démarré ou autre port)	el servidor rechaza la conexión (no iniciado u otro puerto)

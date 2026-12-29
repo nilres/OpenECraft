@@ -8505,10 +8505,73 @@
               "$ref": "#/$defs/value"
             }
           ],
+          "description": "Macro project",
+          "title": "project.macro_project"
+        },
+        "0.544": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Macro: name",
+          "title": "page.macro_name"
+        },
+        "0.545": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Active channel of a safety pair",
+          "title": "plc.active_channel"
+        },
+        "0.546": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
           "description": "The motors behind it run together",
           "title": "device.motors_together"
         },
-        "0.544": {
+        "0.547": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8529,7 +8592,7 @@
           "description": "The motors behind a protective device run together",
           "title": "project.motors_together"
         },
-        "0.545": {
+        "0.548": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8550,7 +8613,7 @@
           "description": "Source of the star",
           "title": "function.interruption_star"
         },
-        "0.546": {
+        "0.549": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8571,7 +8634,7 @@
           "description": "Report scheme",
           "title": "device.report_scheme"
         },
-        "0.547": {
+        "0.550": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8592,7 +8655,7 @@
           "description": "Report scheme",
           "title": "cable.report_scheme"
         },
-        "0.550": {
+        "0.553": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8616,7 +8679,7 @@
           "description": "Search direction of tag adoption",
           "title": "function.tag_search_direction"
         },
-        "0.556": {
+        "0.559": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8637,7 +8700,7 @@
           "description": "Sheet number supplement",
           "title": "page.sheet_supplement"
         },
-        "0.557": {
+        "0.560": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8658,7 +8721,7 @@
           "description": "Property that counts pages with the same value",
           "title": "project.pages_alike_by"
         },
-        "0.561": {
+        "0.564": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8679,7 +8742,7 @@
           "description": "Leave out of addressing",
           "title": "plc.not_addressed"
         },
-        "0.563": {
+        "0.566": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8700,7 +8763,7 @@
           "description": "New PLC points and cards take free addresses between the others",
           "title": "project.plc_reuse_addresses"
         },
-        "0.564": {
+        "0.567": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8721,7 +8784,7 @@
           "description": "PLC points are placed without an address",
           "title": "project.plc_manual_addresses"
         },
-        "0.567": {
+        "0.570": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8742,7 +8805,7 @@
           "description": "Numbered with PLC data",
           "title": "function.plc_numbered"
         },
-        "0.568": {
+        "0.571": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8763,7 +8826,7 @@
           "description": "Number with PLC data beyond this function",
           "title": "function.plc_numbering_beyond"
         },
-        "0.569": {
+        "0.572": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8784,7 +8847,7 @@
           "description": "Number nothing with the data of this point",
           "title": "plc.no_numbering"
         },
-        "0.572": {
+        "0.575": {
           "anyOf": [
             {
               "additionalProperties": false,

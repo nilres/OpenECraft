@@ -303,10 +303,52 @@ pub fn prompt(instructions: &str, earlier: &[(bool, String)], context: &str, req
     parts.join("\n\n")
 }
 
-/// The working folder of the programs: the same for every request, as the programs
-/// keep their sessions per folder.
-pub fn folder() -> PathBuf {
-    std::env::temp_dir().join("openecraft-agent")
+/// Makes `folder` with the folders above it that are missing, open to its owner alone
+/// where the system keeps that per folder (Unix; on Windows the user's local application
+/// data is its own).
+fn private_folder(folder: &Path) -> std::io::Result<()> {
+    let mut new = std::fs::DirBuilder::new();
+    new.recursive(true);
+    #[cfg(unix)]
+    std::os::unix::fs::DirBuilderExt::mode(&mut new, 0o700);
+    new.create(folder)?;
+    #[cfg(unix)]
+    std::fs::set_permissions(folder, std::os::unix::fs::PermissionsExt::from_mode(0o700))?;
+    Ok(())
+}
+
+/// Files removed when this is dropped.
+#[derive(Default)]
+struct Temporary(Vec<PathBuf>);
+
+impl Drop for Temporary {
+    fn drop(&mut self) {
+        for f in &self.0 {
+            let _ = std::fs::remove_file(f);
+        }
+    }
+}
+
+/// Writes the files of a program into its working folder; the temporary ones, which hold
+/// the token, readable by their owner alone.
+fn write_files(files: &[File], folder: &Path) -> std::io::Result<Temporary> {
+    private_folder(folder)?;
+    let mut temporary = Temporary::default();
+    for f in files {
+        let path = folder.join(&f.path);
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        if f.temporary {
+            // One an editor that crashed left behind.
+            let _ = std::fs::remove_file(&path);
+            temporary.0.push(path.clone());
+            openecraft_core::fsys::create_private(&path, f.content.as_bytes())?;
+        } else {
+            std::fs::write(&path, &f.content)?;
+        }
+    }
+    Ok(temporary)
 }
 
 /// Folders where the programs are installed besides the search path (an app started
@@ -395,24 +437,16 @@ pub enum Output {
 pub struct Run {
     child: Arc<Mutex<Child>>,
     output: Receiver<Output>,
-    temporary: Vec<PathBuf>,
+    /// Dropped after the program was stopped.
+    _temporary: Temporary,
 }
 
 impl Run {
     /// Starts `program` in `folder` as `launch` says; `wake` is called for every output.
+    /// The folder is one of the user's own and the same for every request, as the programs
+    /// keep their sessions per folder.
     pub fn start(program: &Path, launch: &Launch, folder: &Path, wake: Wake) -> Result<Run, String> {
-        let mut temporary = Vec::new();
-        for f in &launch.files {
-            let path = folder.join(&f.path);
-            if let Some(dir) = path.parent() {
-                std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-            }
-            std::fs::write(&path, &f.content).map_err(|e| e.to_string())?;
-            if f.temporary {
-                temporary.push(path);
-            }
-        }
-        std::fs::create_dir_all(folder).map_err(|e| e.to_string())?;
+        let temporary = write_files(&launch.files, folder).map_err(|e| openecraft_i18n::tr_fmt!("Cannot write {}: {}", folder.display(), openecraft_i18n::io_error(&e)))?;
         let mut c = command(program);
         c.args(&launch.args).current_dir(folder);
         for (k, v) in &launch.env {
@@ -464,7 +498,7 @@ impl Run {
             let _ = tx.send(Output::Exit { ok: status, errors });
             wake();
         });
-        Ok(Run { child, output, temporary })
+        Ok(Run { child, output, _temporary: temporary })
     }
 
     /// What the program delivered since the last call.
@@ -477,9 +511,6 @@ impl Drop for Run {
     /// Stops the program if it still runs.
     fn drop(&mut self) {
         let _ = self.child.lock().unwrap().kill();
-        for f in &self.temporary {
-            let _ = std::fs::remove_file(f);
-        }
     }
 }
 

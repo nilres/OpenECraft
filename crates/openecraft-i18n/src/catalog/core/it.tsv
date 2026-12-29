@@ -98,6 +98,7 @@ Accuracy	Precisione
 Accuracy class	Classe di precisione
 Activate option {} first: it hides content of these pages	Attiva prima l'opzione {}: nasconde il contenuto di queste pagine
 Activate option {} in the target project first	Attiva prima l'opzione {} nel progetto di destinazione
+Active channel of a safety pair	Canale attivo di una coppia di sicurezza
 Active representation types	Tipi di rappresentazione attivi
 Actuated by	Azionato da
 Actuation	Attuazione
@@ -225,7 +226,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Edificio (piani e locali come luoghi)
 Building 1	Edificio 1
 Buildings, levels and shafts	Edifici, piani e cavedi
-Bundle	Fascio
 Bundle list	Lista fasci
 Bundle {}	Fascio {}
 Bundle Ø {} mm	Ø fascio {} mm
@@ -1987,6 +1987,8 @@ Safe torque off (STO)	Safe Torque Off (STO)
 Safety	Sicurezza
 Safety and security	Sicurezza e protezione
 Safety category	Categoria di sicurezza
+Safety channel pair {} of card {} has no active point	La coppia di canali di sicurezza {} della scheda {} non ha alcun punto attivo
+Safety channel pair {} of card {} has {} active points	La coppia di canali di sicurezza {} della scheda {} ha {} punti attivi
 Safety function {} has no subsystems	La funzione di sicurezza {} non ha sottosistemi
 Safety function {} reaches PL {}, PL {} is required	La funzione di sicurezza {} raggiunge PL {}, è richiesto PL {}
 Safety function {}: {}	Funzione di sicurezza {}: {}
@@ -2531,7 +2533,6 @@ Through-beam sensor, 3-wire	Barriera a sbarramento, 3 fili
 Through-beam sensor, 4-wire	Barriera a sbarramento, 4 fili
 Through-beam transmitter	Emettitore barriera a sbarramento
 Thyristor	Tiristore
-Tightening torque	Coppia di serraggio
 Tilted on a flat roof	Inclinato su tetto piano
 Time a key point stays marked after the pointer left it	Tempo per cui un punto chiave resta segnato dopo che il puntatore lo ha lasciato
 Time function	Funzione temporale

@@ -98,6 +98,7 @@ Accuracy	Точность
 Accuracy class	Класс точности
 Activate option {} first: it hides content of these pages	Сначала активируйте опцию {}: она скрывает содержимое этих листов
 Activate option {} in the target project first	Сначала активируйте опцию {} в целевом проекте
+Active channel of a safety pair	Активный канал пары безопасности
 Active representation types	Активные типы представления
 Actuated by	Приводится в действие
 Actuation	Привод
@@ -223,7 +224,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Здание (этажи и помещения как места установки)
 Building 1	Здание 1
 Buildings, levels and shafts	Здания, уровни и шахты
-Bundle	Пучок
 Bundle list	Список пучков
 Bundle {}	Жгут {}
 Bundle Ø {} mm	Ø пучка {} мм
@@ -1982,6 +1982,8 @@ Safe torque off (STO)	Безопасное отключение крутящег
 Safety	Безопасность
 Safety and security	Безопасность и охрана
 Safety category	Категория безопасности
+Safety channel pair {} of card {} has no active point	Пара каналов безопасности {} карты {} не имеет активной точки
+Safety channel pair {} of card {} has {} active points	Пара каналов безопасности {} карты {} имеет активных точек: {}
 Safety function {} has no subsystems	У функции безопасности {} нет подсистем
 Safety function {} reaches PL {}, PL {} is required	Функция безопасности {} достигает PL {}, требуется PL {}
 Safety function {}: {}	Функция безопасности {}: {}
@@ -2523,7 +2525,6 @@ Through-beam sensor, 3-wire	Оптический датчик на просве�
 Through-beam sensor, 4-wire	Оптический датчик на просвет, 4-проводный
 Through-beam transmitter	Излучатель оптического датчика на просвет
 Thyristor	Тиристор
-Tightening torque	Момент затяжки
 Tilted on a flat roof	С наклоном на плоской крыше
 Time a key point stays marked after the pointer left it	Время, в течение которого ключевая точка остаётся отмеченной после ухода указателя
 Time function	Временная функция

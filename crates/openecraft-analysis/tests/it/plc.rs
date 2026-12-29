@@ -42,3 +42,72 @@ fn symbolic_addresses_used_twice_are_reported() {
     let msgs: Vec<String> = openecraft_analysis::checked_analysis(&prj).issues.into_iter().map(|i| i.message()).collect();
     assert!(msgs.iter().any(|m| m == "Symbolic address Start used by 2 points: I0.0, I0.2"), "{msgs:#?}");
 }
+
+/// F10.2 PR 2 (E-10-020): the fail-safe points of a card that share a channel designation are a pair, one of
+/// them active; the pair shares its symbolic address, two pairs on one are reported.
+#[test]
+fn a_safety_channel_pair_is_marked_and_checked() {
+    let mut prj = Project::default();
+    let card = place(&mut prj, "plc_in", None).tag;
+    for _ in 0..3 {
+        place(&mut prj, "plc_in", Some(&card));
+    }
+    let ids: Vec<u64> = prj.pages[0].symbols.iter().map(|s| s.id).collect();
+    for (i, id) in ids.iter().enumerate() {
+        prj.put_function_value(*id, "plc.signal_type", "F-DI");
+        prj.put_function_value(*id, "plc.channel_designation", if i < 2 { "F0" } else { "F1" });
+    }
+    let msgs = |prj: &Project| openecraft_analysis::checked_analysis(prj).issues.into_iter().map(|i| i.message()).filter(|m| m.starts_with("Safety channel pair")).collect::<Vec<String>>();
+    let all = points(&prj, &nl(&prj));
+    let pairs = safety_pairs(&all);
+    assert_eq!(pairs.keys().cloned().collect::<Vec<_>>(), [(card.clone(), "F0".to_string()), (card.clone(), "F1".to_string())]);
+    assert!(all.iter().all(|p| p.fail_safe && !p.active));
+    assert_eq!(msgs(&prj), [format!("Safety channel pair F0 of card {card} has no active point"), format!("Safety channel pair F1 of card {card} has no active point")]);
+    for id in [ids[0], ids[2]] {
+        prj.put_function_value(id, "plc.active_channel", "true");
+    }
+    assert!(msgs(&prj).is_empty());
+    prj.put_function_value(ids[1], "plc.active_channel", "true");
+    assert_eq!(msgs(&prj), [format!("Safety channel pair F0 of card {card} has 2 active points")]);
+    prj.put_function_value(ids[1], "plc.active_channel", "");
+
+    // The two points of a pair share their symbolic address; a second pair on it is reported.
+    for id in &ids[..2] {
+        prj.put_function_value(*id, "plc.symbolic", "EStop");
+    }
+    assert!(duplicate_symbols(&prj, &nl(&prj)).is_empty());
+    prj.put_function_value(ids[2], "plc.symbolic", "estop");
+    assert_eq!(duplicate_symbols(&prj, &nl(&prj)).len(), 1);
+
+    // Points that are not fail-safe are no pair.
+    for id in &ids {
+        prj.put_function_value(*id, "plc.signal_type", "DI");
+    }
+    assert!(safety_pairs(&points(&prj, &nl(&prj))).is_empty());
+    prj.put_function_value(ids[0], "plc.fail_safe", "true");
+    prj.put_function_value(ids[1], "plc.fail_safe", "true");
+    assert_eq!(safety_pairs(&points(&prj, &nl(&prj))).len(), 1, "marked fail-safe");
+}
+
+/// F10.2 PR 2 (E-10-076, E-10-155): a supply point feeds the channel typed on it, else that of the nearest I/O
+/// point of its card above it on the page.
+#[test]
+fn a_supply_point_lists_with_the_channel_it_feeds() {
+    let mut prj = Project::default();
+    let input = place(&mut prj, "plc_in", None);
+    let far = place(&mut prj, "plc_in", Some(&input.tag));
+    let supply = place(&mut prj, "plc_in", Some(&input.tag));
+    prj.pages[0].symbols[0].pos = openecraft_core::geom::p(40.0, 100.0);
+    prj.pages[0].symbols[1].pos = openecraft_core::geom::p(200.0, 60.0);
+    prj.pages[0].symbols[2].pos = openecraft_core::geom::p(40.0, 140.0);
+    prj.put_function_value(input.id, "plc.channel_designation", "CH0");
+    prj.put_function_value(far.id, "plc.channel_designation", "CH1");
+    prj.put_function_value(supply.id, "plc.function_group", "Power supply");
+    let of = |prj: &Project| points(prj, &nl(prj)).into_iter().find(|p| p.id == supply.id).unwrap();
+    assert_eq!((of(&prj).io_kind(), of(&prj).channel.as_str()), ("PS", "CH0"));
+    prj.put_function_value(supply.id, "plc.channel_designation", "CH7");
+    assert_eq!(of(&prj).channel, "CH7", "the channel typed on it wins");
+    prj.put_function_value(supply.id, "plc.channel_designation", "");
+    prj.pages[0].symbols[2].pos = openecraft_core::geom::p(40.0, 20.0);
+    assert_eq!(of(&prj).channel, "", "no I/O point above it");
+}

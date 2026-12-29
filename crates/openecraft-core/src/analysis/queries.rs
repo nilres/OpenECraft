@@ -392,8 +392,8 @@ fn wiring(db: &Db, (): ()) -> Result<(Vec<RoutedWire>, Vec<OpenWire>), Error> {
 fn ends(db: &Db, (): ()) -> Result<Ends, Error> {
     let conns = db.input::<(), Conns>("conns", &())?;
     let mut prj = project(db, &device_pages(db, &conns)?, None)?;
-    // The openings are those of the connection points of the parts of the devices (`panel::opening_depths`).
-    if panel::has_openings(&prj) {
+    // The clamps are those of the connection points of the parts of the devices (`panel::clamps`).
+    if panel::has_clamps(&prj) {
         all_rows(db, &mut prj)?;
     }
     Ok(Ends::new(&prj, &conns))

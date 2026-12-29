@@ -354,7 +354,7 @@ fn page_nets(db: &Db, owner: u64) -> Result<Nets, Error> {
     let mut bridged: HashMap<usize, usize> = HashMap::new();
     for (at, &ni) in owned.iter().enumerate() {
         let net = &open.nets[ni];
-        let far = net.pins.iter().chain(&net.view_pins).any(|p| on_block(symbol(p)));
+        let far = net.pins.iter().chain(&net.view_pins).any(|p| on_block(symbol(p)) || symbol(p).is_piece());
         let repeated = net.wires.iter().any(|(_, id)| open.wire_net.get(id) != Some(&ni)) || net.pins.iter().any(|p| open.pin_net.get(&(symbol(p).id, p.pin)) != Some(&ni));
         if far || repeated || net.wires.iter().any(|(pi, _)| pages[pi].values.cable_per_connection()) {
             return Ok(Nets { whole: true, ..Nets::default() });

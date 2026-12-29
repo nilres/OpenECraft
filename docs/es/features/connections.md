@@ -88,6 +88,7 @@ capa, para todo el potencial.
 terminación (desnudo, puntera, terminal), la longitud de la puntera y la longitud de pelado, como la disposición del armario; la lista de
 cableado, los archivos de las máquinas de hilos y la lista de materiales las toman. Una longitud de pelado fijada a mano, en milímetros enteros,
 queda hasta *Restablecer* u otra terminación. Comandos: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Sin ella, un extremo desnudo se pela lo que dice el artículo de su aparato para el punto de conexión ([artículos](parts.md)), antes que cualquier valor predeterminado de abajo.
 
 Donde no se ha elegido nada en un extremo, su punto de conexión ni su aparato, cuentan los **valores predeterminados**: *Extremos del cable* de la clase
 de conexión, luego del potencial (una señal toma los de su potencial), luego del proyecto, con una terminación y una longitud de pelado. Un nivel que
@@ -228,6 +229,18 @@ la ventana *Cables*, del resumen de cables, del esquema de conexión de cables, 
 bobinas y del dimensionado de cables en pies en lugar de metros. Los cables conservan sus longitudes, guardadas en metros;
 un formulario de informe encuentra la columna de longitudes en ambas unidades. La lista de materiales, las tablas, las
 definiciones de informe propias y los comandos siguen en metros.
+
+En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
+marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
+que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
+`list_cable_cores` responde lo mismo con `in_part` en cada conductor y `missing`.
+
+La *Tensión nominal* de un cable es la de su artículo o la introducida en la ventana *Cables* (`set_cable --voltage "300/500 V"`);
+de dos valores cuenta la que hay entre los conductores. Elegir otro artículo que indica una tensión borra la entrada. La comprobación
+*Tensión nominal de los cables* y el navegador de cables la comparan con las tensiones de los potenciales que lleva el cable: una
+mayor es un error. La falta de datos nunca se da por buena: sin tensión nominal, con una conexión cuyo potencial no indica
+ninguna, o con varias fases de 230 V entre las que puede haber 400 V, la respuesta es no verificado.
+`list_cable_voltages` lista la comparación.
 
 **Colocar los conductores uno a uno** en el mismo menú lleva los conductores libres de un cable, uno tras
 otro, a los hilos en los que hace clic. El conductor junto al cursor es el siguiente; la tecla de la variante
@@ -535,6 +548,12 @@ Una copia de algunos puntos de una barra sigue en ella. Una copia de toda la bar
 siguiente identificador libre si el suyo está ocupado, para que nunca se una a la otra sin pedirlo; una macro insertada con *Conservar los identificadores* la une.
 El primer punto de una barra muestra referencias cruzadas a las demás páginas de la barra, y los puntos de esas páginas remiten al
 primero.
+
+**Los haces** dibujan muchos hilos como una sola línea: cada hilo entra en el haz en una *Conexión de haz* y sale de él en otra con el mismo número. Las dos son una
+sola conexión, en una página o en varias. Una conexión nueva toma el último haz colocado y su número siguiente; el nombre del haz y el número están en las
+propiedades. Copie las conexiones de un extremo para obtener el otro: las copias conservan el haz y los números. Los dos extremos copiados juntos, y un haz de una
+macro, reciben un nombre de haz propio si el suyo está ocupado. La línea del haz se dibuja como gráfico y no conecta nada. La comprobación *Conexiones de haz*
+(`bundle_points`) notifica una conexión sin haz y un número que tienen más de dos conexiones.
 
 ## Cortar una sección
 

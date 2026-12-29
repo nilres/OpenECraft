@@ -64,6 +64,7 @@ Building installation	Gebouwinstallatie
 Buildings	Gebouwen
 Built-in	Ingebouwd
 Built-in scheme: copy it to change it.	Ingebouwd schema: kopieer het om het te wijzigen.
+Bundle	Bundel
 Bundles	Bundels
 Bus coupler	Buskoppelaar
 Busbar	Stroomrail
@@ -571,6 +572,7 @@ Not a symbol id: {}	Geen symbool-ID: {}
 Not a title block file: {}	Geen titelblokbestand: {}
 Not a valid part: {}	Geen geldig artikel: {}
 Not a valid rule set file: {}	Geen geldig regelsetbestand: {}
+Not a voltage in V: {}	Geen spanning in V: {}
 Not applicable	Niet van toepassing
 Not imported	Niet geïmporteerd
 Not in the schematic	Niet in het schema
@@ -985,6 +987,7 @@ There is a connection symbol at this point already	Op dit punt is al een verbind
 Thermal	Thermisch
 Thickest sheet or bar, mm	Dikste plaat of rail, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
+Tightening torque	Aanhaalmoment
 Time	Tijd
 Title	Titel
 Title block	Titelblok

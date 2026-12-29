@@ -229,7 +229,8 @@ pub fn awg_mm2(awg: f32) -> f32 {
 
 /// Connection points of a `<terminal>` definition in EPLAN coordinates (y up from the
 /// lower edge) with the direction of their wires; the points carry their name and the
-/// wires the clamp takes (cross-sections in mm², otherwise converted from AWG).
+/// wires the clamp takes (cross-sections in mm², otherwise converted from AWG), how far they are stripped (mm) and how
+/// its screw is tightened (Nm).
 fn terminal_points(el: &Element) -> Vec<([f32; 3], [f32; 3], ConnectionPoint)> {
     el.all("terminalPosition")
         .filter_map(|t| {
@@ -245,6 +246,9 @@ fn terminal_points(el: &Element) -> Vec<([f32; 3], [f32; 3], ConnectionPoint)> {
                 min_cross_section: mm2("mincrosssection", "mincrosssectionawg"),
                 max_cross_section: mm2("maxcrosssection", "maxcrosssectionawg"),
                 max_wires: v("maxwirecount").max(0.0) as u32,
+                strip: v("strippinglength").max(0.0),
+                min_torque: v("mintighteningtorque").max(0.0),
+                max_torque: v("maxtighteningtorque").max(0.0),
                 ..Default::default()
             };
             Some(([v("xpos"), v("ypos"), v("zpos")], [v("xdir"), v("ydir"), v("zdir")], point))

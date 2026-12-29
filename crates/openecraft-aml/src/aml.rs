@@ -8,6 +8,7 @@ use crate::model::*;
 use crate::netlist::Netlist;
 use crate::plc_hw::{self, BusKind, BusPort, BusSystem, DescPort, DeviceDescription, ModuleKind, PortNet, PortRef, Scheme, Station, StationKind};
 use crate::xml::{self, Element, Writer};
+use crate::translation::{normalize_code, Languages};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::interchange::{Action, FieldChange, Kind, Matched, Proposal, Row};
 use openecraft_i18n::tr_fmt;
@@ -46,7 +47,32 @@ fn role(w: &mut Writer, class: &str) {
     w.empty("RoleRequirements", &[("RefBaseRoleClassPath", &format!("{ROLES}/{class}"))]);
 }
 
-fn export_tag(w: &mut Writer, station: &str, name: &str, point: &crate::plc::Point) {
+/// The name of the child attribute with a text in one language is this and the code (AutomationML best practice
+/// "Multilingual expressions").
+const LANGUAGE: &str = "aml-lang=";
+
+/// A language code as a file has it: the region in upper case (`de-DE`).
+fn language_tag(code: &str) -> String {
+    let part = |(i, p): (usize, &str)| if i > 0 && p.len() == 2 { p.to_ascii_uppercase() } else { p.to_string() };
+    code.split('-').enumerate().map(part).collect::<Vec<_>>().join("-")
+}
+
+/// A text of the project as an attribute: in the language `main`, and in each language there is a translation for as
+/// a child attribute. `prefix` stands before it in all of them.
+fn text_attribute(w: &mut Writer, name: &str, languages: &Languages, main: &str, prefix: &str, text: &str) {
+    let full = |t: &str| format!("{prefix} {t}").trim().to_string();
+    let translated: Vec<(&String, String)> = languages.targets.iter().map(|l| (l, languages.translate(text, l))).filter(|(_, t)| t != text).collect();
+    w.open("Attribute", &[("Name", name), ("AttributeDataType", "xs:string")]);
+    w.text("Value", &[], &full(&languages.translate(text, main)));
+    if !translated.is_empty() {
+        for (code, t) in std::iter::once((&languages.source, text.to_string())).chain(translated) {
+            attribute(w, &format!("{LANGUAGE}{}", language_tag(code)), "xs:string", &full(&t));
+        }
+    }
+    w.close("Attribute");
+}
+
+fn export_tag(w: &mut Writer, station: &str, name: &str, point: &crate::plc::Point, languages: &Languages, main: &str) {
     w.open("InternalElement", &[("ID", &guid(&format!("{station}/tag/{name}"))), ("Name", name)]);
     let ty = point.analog_type.as_deref().unwrap_or("Bool");
     if !ty.is_empty() {
@@ -57,7 +83,7 @@ fn export_tag(w: &mut Writer, station: &str, name: &str, point: &crate::plc::Poi
     } else {
         attribute(w, "LogicalAddress", "xs:string", &format!("%{}", point.address.trim_start_matches('%')));
     }
-    attribute(w, "Comment", "xs:string", &crate::plc::tag_comment(point));
+    text_attribute(w, "Comment", languages, main, &point.card, &point.function_text);
     role(w, "Tag");
     w.close("InternalElement");
 }
@@ -162,11 +188,14 @@ pub struct Options {
     pub version: &'static str,
     /// The connections from port to port, not only which devices are on a bus system.
     pub port_links: bool,
+    /// The language of the project the values of the function texts are in, beside those in all languages; empty: the
+    /// source language.
+    pub language: String,
 }
 
 impl Default for Options {
     fn default() -> Options {
-        Options { configuration: String::new(), version: "1.2.0", port_links: true }
+        Options { configuration: String::new(), version: "1.2.0", port_links: true, language: String::new() }
     }
 }
 
@@ -191,6 +220,26 @@ impl Options {
         }
         Ok(hw)
     }
+}
+
+/// The language `code` of the project; empty: its source language.
+fn project_language<'a>(languages: &'a Languages, code: &str) -> Result<&'a str, String> {
+    if code.trim().is_empty() {
+        return Ok(&languages.source);
+    }
+    same_language(languages, code).ok_or_else(|| tr_fmt!("The project has no language {}", code))
+}
+
+/// The language of the project `code` stands for: the same one, else the only one that differs in the region.
+fn same_language<'a>(languages: &'a Languages, code: &str) -> Option<&'a str> {
+    let code = normalize_code(code)?;
+    let all = || std::iter::once(&languages.source).chain(&languages.targets);
+    if let Some(l) = all().find(|l| **l == code) {
+        return Some(l);
+    }
+    let primary = |c: &str| c.split('-').next().unwrap_or(c).to_string();
+    let mut near = all().filter(|l| primary(l) == primary(&code));
+    near.next().filter(|_| near.next().is_none()).map(String::as_str)
 }
 
 /// The names of the modules of a station in the file, by card: the card name, else the tag. The names on a rack have
@@ -263,6 +312,7 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
 /// Exports stations, modules, bus systems, the bus ports of other devices and the PLC tags.
 pub fn export_with(prj: &Project, nl: &Netlist, options: &Options) -> Result<String, String> {
     let hw = &options.hardware(prj)?;
+    let main = project_language(&prj.languages, &options.language)?;
     let mut w = Writer::new();
     let file = format!("{}.aml", prj.info.name);
     w.open(
@@ -370,7 +420,7 @@ pub fn export_with(prj: &Project, nl: &Netlist, options: &Options) -> Result<Str
             w.open("InternalElement", &[("ID", &guid(&format!("{}/tags", st.name))), ("Name", "PLC tags")]);
             for (name, p) in own {
                 let p = crate::plc::Point { address: crate::plc::standard(prj, p).into_owned(), ..p.clone() };
-                export_tag(&mut w, &st.name, name, &p);
+                export_tag(&mut w, &st.name, name, &p, &prj.languages, main);
             }
             role(&mut w, "TagTable");
             w.close("InternalElement");
@@ -413,6 +463,17 @@ pub struct ImportResult {
     pub texts: usize,
     /// Cards found by the ID of their element although their device tag changed.
     pub recognized: usize,
+    /// Type designations of the file no part has, each once.
+    pub missing_parts: Vec<String>,
+    /// Cards on the stations of the file that it does not have; they stay as they are.
+    pub not_in_file: Vec<String>,
+    /// Translations of function texts taken into the dictionary.
+    pub translations: usize,
+    /// Texts of the file in a translation that were not taken: the project has another one (`text (language)`), or
+    /// their lines do not match those of the function text.
+    pub translations_kept: Vec<String>,
+    /// Languages of the file the project does not have.
+    pub other_languages: Vec<String>,
 }
 
 fn role_of(el: &Element) -> String {
@@ -465,6 +526,124 @@ fn elements(el: &Element) -> impl Iterator<Item = &Element> {
     el.children("InternalElement")
 }
 
+/// A text of the file.
+struct FileText {
+    value: String,
+    /// The same in single languages, with their codes as the file has them.
+    languages: Vec<(String, String)>,
+}
+
+impl FileText {
+    /// The comment of a tag, without one its name.
+    fn of_tag(tag: &Element) -> FileText {
+        let comment = tag.children("Attribute").find(|a| a.attr("Name") == Some("Comment"));
+        let languages = comment.into_iter().flat_map(|c| c.children("Attribute")).filter_map(|a| {
+            let code = a.attr("Name")?.strip_prefix(LANGUAGE)?;
+            Some((code.to_string(), a.child("Value")?.text.trim().to_string()))
+        });
+        let languages: Vec<_> = languages.filter(|(_, t)| !t.is_empty()).collect();
+        let name = || if languages.is_empty() { tag.attr("Name").unwrap_or("").to_string() } else { String::new() };
+        FileText { value: value(tag, "Comment").unwrap_or_else(name), languages }
+    }
+
+    /// The text per language of the project; the value is in `main` where the file does not say otherwise.
+    fn in_languages<'a>(&'a self, languages: &'a Languages, main: &'a str, other: &mut Vec<String>) -> BTreeMap<&'a str, &'a str> {
+        let mut out = BTreeMap::new();
+        for (code, text) in &self.languages {
+            match same_language(languages, code) {
+                Some(l) => {
+                    out.entry(l).or_insert(text.as_str());
+                }
+                None if !other.contains(code) => other.push(code.clone()),
+                None => {}
+            }
+        }
+        if !self.value.is_empty() {
+            out.entry(main).or_insert(&self.value);
+        }
+        out
+    }
+}
+
+/// The text without the tag of the card before it, as an export writes it.
+fn without_card<'a>(text: &'a str, cards: &BTreeSet<String>) -> &'a str {
+    let rest = |c: &String| text.strip_prefix(c.as_str()).filter(|r| r.is_empty() || r.starts_with(char::is_whitespace));
+    cards.iter().filter_map(rest).min_by_key(|r| r.len()).unwrap_or(text).trim()
+}
+
+/// Takes the function texts of the file and their translations. The dictionary serves every text of the project, so
+/// a translation it has stays.
+fn take_texts(prj: &mut Project, p: &Parsed, main: &str, res: &mut ImportResult) {
+    let languages = prj.languages.clone();
+    let cards: BTreeSet<String> = prj.plc_cards.keys().map(|t| t.to_string()).chain(p.modules.iter().map(|m| m.tag.clone())).collect();
+    // Station, address and its text per language.
+    let mut translated = Vec::new();
+    for st in &p.stations {
+        let Some(texts) = p.texts.get(&st.name) else { continue };
+        let Some(st) = prj.plc.station(&st.name).cloned() else { continue };
+        let dom = plc_hw::domain(prj, &st);
+        let mut source = Vec::new();
+        for (address, text) in texts {
+            let mut all = text.in_languages(&languages, main, &mut res.other_languages);
+            if let Some(own) = all.remove(languages.source.as_str()) {
+                source.push((address.clone(), own.to_string()));
+            }
+            translated.extend(all.into_iter().map(|(l, t)| (st.name.clone(), address_key(address), l, t)));
+        }
+        res.texts += crate::plc::apply_texts(prj, Some(&dom), &source);
+    }
+    if translated.is_empty() {
+        return;
+    }
+    // The texts the points have now, by station and address; channels of several cards share a local one.
+    let mut points: HashMap<(String, String), Vec<(String, String)>> = HashMap::new();
+    for (_, p) in crate::plc::tags(prj, &Netlist::build(prj, true)) {
+        let Some(st) = plc_hw::station_of(prj, &p.card) else { continue };
+        let address = address_key(&crate::plc::standard(prj, &p));
+        points.entry((st.name.clone(), address)).or_default().push((p.card, p.function_text));
+    }
+    for (station, address, code, text) in translated {
+        let Some(here) = points.get(&(station, address)) else { continue };
+        let of_card = |card: &str| text.strip_prefix(card).is_some_and(|r| r.is_empty() || r.starts_with(char::is_whitespace));
+        let Some((_, own)) = here.iter().find(|(c, _)| of_card(c)).or_else(|| here.first().filter(|_| here.len() == 1)) else { continue };
+        let text = without_card(text, &cards);
+        if !take_translation(&mut prj.languages, own.trim(), code, text, &mut res.translations) {
+            let name = format!("{text} ({code})");
+            if !res.translations_kept.contains(&name) {
+                res.translations_kept.push(name);
+            }
+        }
+    }
+}
+
+/// Takes the translation `text` of `own` line by line; false if one of them has another already, or the lines do not match.
+fn take_translation(languages: &mut Languages, own: &str, code: &str, text: &str, taken: &mut usize) -> bool {
+    // A text that was not translated is written as it is.
+    if text.is_empty() || own == text || languages.translate(own, code) == text {
+        return true;
+    }
+    if own.is_empty() || own.lines().count() != text.lines().count() {
+        return false;
+    }
+    let mut all = true;
+    for (line, new) in own.lines().zip(text.lines()).map(|(l, n)| (l.trim(), n.trim())) {
+        match languages.lookup(line, code).map(|old| old == new) {
+            Some(same) => all &= same,
+            None if line == new || line.is_empty() || new.is_empty() => {}
+            None => {
+                languages.set(line, code, new);
+                *taken += 1;
+            }
+        }
+    }
+    all
+}
+
+/// An address as the keys of the points have it.
+fn address_key(address: &str) -> String {
+    address.trim().trim_start_matches('%').to_ascii_uppercase()
+}
+
 /// What an interface reference points to.
 #[derive(Clone, Debug, PartialEq)]
 enum End {
@@ -504,7 +683,9 @@ struct Parsed {
     ends: HashMap<String, End>,
     links: Vec<(String, String, String)>,
     /// station -> address key -> text
-    texts: HashMap<String, Vec<(String, String)>>,
+    texts: HashMap<String, Vec<(String, FileText)>>,
+    /// Stations whose address scheme is given in the file.
+    schemes: BTreeSet<String>,
     /// Stations whose kind is given in the file.
     explicit: BTreeSet<String>,
 }
@@ -578,8 +759,7 @@ impl Parsed {
                 let texts = self.texts.entry(st.name.clone()).or_default();
                 for tag in elements(item) {
                     let Some(addr) = value(tag, "LocalChannel").or_else(|| value(tag, "LogicalAddress")) else { continue };
-                    let text = value(tag, "Comment").unwrap_or_else(|| tag.attr("Name").unwrap_or("").to_string());
-                    texts.push((addr, text));
+                    texts.push((addr, FileText::of_tag(tag)));
                 }
                 continue;
             }
@@ -629,6 +809,9 @@ impl Parsed {
                         comment: value(item, "Comment").unwrap_or_default(),
                         ..Default::default()
                     };
+                    if value(item, "AddressScheme").is_some() {
+                        self.schemes.insert(name.clone());
+                    }
                     if value(item, "StationKind").is_some() {
                         self.explicit.insert(name.clone());
                     }
@@ -680,6 +863,24 @@ impl Parsed {
     }
 }
 
+/// The station `file` with what the file leaves empty taken from `own`, the station of the project: it overwrites
+/// nothing with nothing.
+fn with_own(own: &Station, file: Station, scheme: bool) -> Station {
+    let text = |file: &String, own: &String| if file.is_empty() { own.clone() } else { file.clone() };
+    let (controller, controller_name) = if file.controller_name.is_empty() { (own.controller, own.controller_name.clone()) } else { (file.controller, file.controller_name.clone()) };
+    Station {
+        tag: if file.tag.is_empty() { own.tag.clone() } else { file.tag.clone() },
+        address: text(&file.address, &own.address),
+        comment: text(&file.comment, &own.comment),
+        device: text(&file.device, &own.device),
+        device_number: if file.device_number == 0 { own.device_number } else { file.device_number },
+        scheme: if scheme { file.scheme } else { own.scheme },
+        controller,
+        controller_name,
+        ..file
+    }
+}
+
 /// The network data of a station after an import: what the file gives, otherwise what the station has.
 fn kept_net(own: &PortNet, file: &PortNet, master: Option<bool>) -> PortNet {
     let text = |file: &String, own: &String| if file.is_empty() { own.clone() } else { file.clone() };
@@ -691,14 +892,38 @@ fn kept_net(own: &PortNet, file: &PortNet, master: Option<bool>) -> PortNet {
     }
 }
 
-/// Description for an order number: a known one, otherwise a new one from the data
-/// of the file.
-fn description_for(prj: &Project, order: &str, make: impl FnOnce() -> DeviceDescription) -> (DeviceDescription, bool) {
-    let known = plc_hw::descriptions(prj).into_iter().find(|d| d.order_number == order || d.id == order).or_else(|| {
-        crate::parts::catalog().iter().find(|p| p.order_number == order || p.number == order).and_then(crate::devdesc::from_part)
-    });
-    match known {
-        Some(d) => (d, false),
+/// The `source` of a description made from the data of a file, for want of a part.
+const FROM_FILE: &str = "AutomationML";
+
+/// Whether two type designations name the same device by the placeholders `*` and `?` in one of them.
+fn alike(a: &str, b: &str) -> bool {
+    let placeholders = |s: &str| s.contains(['*', '?']);
+    (placeholders(a) && crate::parts::wildcard(a, b)) || (placeholders(b) && crate::parts::wildcard(b, a))
+}
+
+/// The description of the first part (of the project, then of the built-in catalog) or known device of the type
+/// designation `order`: the same one, else one with placeholders it fits, else one that differs in blanks only.
+fn known_device(prj: &Project, order: &str) -> Option<DeviceDescription> {
+    let blankless = |s: &str| s.split_whitespace().collect::<String>();
+    let rules: [&dyn Fn(&str) -> bool; 3] = [&|d| d == order, &|d| alike(d, order), &|d| blankless(d) == blankless(order)];
+    let project = plc_hw::descriptions(prj);
+    rules.iter().find_map(|fits| {
+        let own = project.iter().find(|d| d.source != FROM_FILE && !d.order_number.is_empty() && (fits(&d.order_number) || fits(&d.id))).cloned();
+        own.or_else(|| crate::parts::catalog().iter().find(|p| (!p.order_number.is_empty() && fits(&p.order_number)) || fits(&p.number)).and_then(crate::devdesc::from_part))
+    })
+}
+
+/// Description for a type designation: of a part or known device, otherwise the one an earlier import made or a new
+/// one from the data of the file, and whether that has to be added. The designation goes to `missing` then.
+fn description_for(prj: &Project, order: &str, missing: &mut Vec<String>, make: impl FnOnce() -> DeviceDescription) -> (DeviceDescription, bool) {
+    if let Some(d) = known_device(prj, order) {
+        return (d, false);
+    }
+    if !missing.iter().any(|m| m == order) {
+        missing.push(order.to_string());
+    }
+    match prj.plc.descriptions.iter().find(|d| d.order_number == order || d.id == order) {
+        Some(d) => (d.clone(), false),
         None => (make(), true),
     }
 }
@@ -708,6 +933,13 @@ fn description_for(prj: &Project, order: &str, make: impl FnOnce() -> DeviceDesc
 /// with the same name are replaced; cards are matched by their device tag (or the
 /// module name). The points of the imported cards are readdressed.
 pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
+    import_in(prj, text, "")
+}
+
+/// [`import`] of a file whose function texts are in the language `language` of the project where it names none; empty:
+/// the source language.
+pub fn import_in(prj: &mut Project, text: &str, language: &str) -> Result<ImportResult, String> {
+    let main = project_language(&prj.languages, language)?.to_string();
     let root = xml::parse(text)?;
     if root.name != "CAEXFile" {
         return Err(format!("not an AutomationML file (root element {})", root.name));
@@ -747,14 +979,14 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         let (order, ports) = p.heads.get(&st.name).cloned().unwrap_or_default();
         let Some(order) = order else { continue };
         let bus = p.networks.iter().find(|n| n.name == st.network_name).map(|n| n.kind).unwrap_or_default();
-        let (d, new) = description_for(prj, &order, || DeviceDescription {
+        let (d, new) = description_for(prj, &order, &mut res.missing_parts, || DeviceDescription {
             id: order.clone(),
             name: order.clone(),
             order_number: order.clone(),
             kind: if st.kind == StationKind::Controller { ModuleKind::Cpu } else { ModuleKind::Coupler },
             slots: 32,
             ports: ports.iter().map(|n| DescPort { name: n.clone(), bus }).collect(),
-            source: "AutomationML".into(),
+            source: FROM_FILE.into(),
             ..Default::default()
         });
         if new {
@@ -770,7 +1002,10 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         match prj.plc.stations.iter_mut().find(|s| s.name == st.name) {
             // The file has no rack rows and no address scheme of the library, and may lack network data: the
             // station keeps its own.
-            Some(s) => *s = Station { id: s.id, address_scheme: std::mem::take(&mut s.address_scheme), net: kept_net(&s.net, &st.net, p.masters.get(&st.name).copied()), racks: std::mem::take(&mut s.racks), configuration: s.configuration, configuration_name: std::mem::take(&mut s.configuration_name), ..st },
+            Some(s) => {
+                let st = with_own(s, st, p.schemes.contains(&s.name));
+                *s = Station { id: s.id, address_scheme: std::mem::take(&mut s.address_scheme), net: kept_net(&s.net, &st.net, p.masters.get(&st.name).copied()), racks: std::mem::take(&mut s.racks), configuration: s.configuration, configuration_name: std::mem::take(&mut s.configuration_name), ..st };
+            }
             None => {
                 let id = prj.new_id();
                 prj.plc.stations.push(Station { id, ..st });
@@ -849,7 +1084,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         let range = |input: bool| ranges.iter().find(|r| r.0 == input).copied();
         let (ri, ro) = (range(true), range(false));
         let device = order.as_ref().map(|order| {
-            let (d, new) = description_for(prj, order, || {
+            let (d, new) = description_for(prj, order, &mut res.missing_parts, || {
                 let (ib, ob) = (ri.map(|r| r.2).unwrap_or(0), ro.map(|r| r.2).unwrap_or(0));
                 DeviceDescription {
                     id: order.clone(),
@@ -864,7 +1099,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
                     outputs: ob * 8,
                     input_bytes: ib,
                     output_bytes: ob,
-                    source: "AutomationML".into(),
+                    source: FROM_FILE.into(),
                     ..Default::default()
                 }
             });
@@ -873,7 +1108,8 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
             }
             d
         });
-        let from_parts = plc_hw::description_of(prj, tag).map(|d| d.order_number);
+        // One an earlier import made of the file gives way to a part.
+        let from_parts = plc_hw::description_of(prj, tag).filter(|d| d.source != FROM_FILE).map(|d| d.order_number);
         let station = prj.plc.station_id(station);
         let c = prj.plc_cards.entry(tag.clone()).or_default();
         let old = c.clone();
@@ -910,6 +1146,8 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
     for m in &p.modules {
         res.addresses += crate::plc::readdress(prj, &m.tag);
     }
+    let stations: BTreeSet<u64> = p.stations.iter().map(|s| prj.plc.station_id(&s.name)).filter(|id| *id != 0).collect();
+    res.not_in_file = prj.plc_cards.iter().filter(|(tag, c)| stations.contains(&c.station) && !p.modules.iter().any(|m| m.tag == tag.as_str())).map(|(tag, _)| tag.to_string()).collect();
     // Every card remembers the ID of its element, so that a later import finds it renamed.
     prj.sync_device_ids();
     // The GUIDs of this project's own export name the card already.
@@ -921,19 +1159,20 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         }
         prj.foreign_keys.put(SYSTEM, &m.id, Some(object));
     }
-    for (station, texts) in &p.texts {
-        let Some(st) = prj.plc.station(station).cloned() else { continue };
-        let dom = plc_hw::domain(prj, &st);
-        res.texts += crate::plc::apply_texts(prj, Some(&dom), texts);
-    }
+    take_texts(prj, &p, &main, &mut res);
     Ok(res)
 }
 
 /// What [`import`] would change, row by row: the stations, bus systems and cards it adds or
 /// changes, with the fields and their old and new value. The import is applied as a whole.
 pub fn propose(prj: &Project, text: &str) -> Result<Proposal, String> {
+    propose_in(prj, text, "")
+}
+
+/// [`propose`] of what [`import_in`] would change.
+pub fn propose_in(prj: &Project, text: &str, language: &str) -> Result<Proposal, String> {
     let mut after = prj.clone();
-    let res = import(&mut after, text)?;
+    let res = import_in(&mut after, text, language)?;
     let mut out = Proposal { system: SYSTEM.to_string(), whole: true, ..Default::default() };
     // The rows name stations and bus systems: their hidden IDs mean nothing to the reader.
     for st in &after.plc.stations {
@@ -967,6 +1206,21 @@ pub fn propose(prj: &Project, text: &str) -> Result<Proposal, String> {
         out.rows.push(r);
     }
     out.rows.retain(|r| r.action != Action::Unchanged || r.records_key);
+    if !res.missing_parts.is_empty() {
+        out.notes.push(tr_fmt!("No part has these type designations: {}. Their devices are taken as the file describes them", res.missing_parts.join(", ")));
+    }
+    if !res.not_in_file.is_empty() {
+        out.notes.push(tr_fmt!("The file does not have these cards of its stations, they stay: {}", res.not_in_file.join(", ")));
+    }
+    if res.translations > 0 {
+        out.notes.push(tr_fmt!("{} translations of function texts come into the dictionary", res.translations));
+    }
+    if !res.translations_kept.is_empty() {
+        out.notes.push(tr_fmt!("These translations of the file are not taken, the project has others or their lines do not match: {}", res.translations_kept.join(", ")));
+    }
+    if !res.other_languages.is_empty() {
+        out.notes.push(tr_fmt!("The project does not have these languages of the file: {}", res.other_languages.join(", ")));
+    }
     if res.recognized > 0 {
         out.notes.push(openecraft_i18n::tr_fmt!("{} cards were found by their ID although their device tag changed", res.recognized));
     }
