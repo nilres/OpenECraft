@@ -819,6 +819,10 @@ pub(super) fn other_relays(prj: &Project, tables: &Tables, sources: &Sources, ov
     let mut others: Vec<&MotorOverload> = overloads.values().filter(|o| !out.relays.contains(&o.device)).collect();
     others.sort_by(|a, b| a.device.cmp(&b.device));
     for o in others {
+        // Each goes through the symbols of the project.
+        if crate::cancel::cancelled() {
+            break;
+        }
         let Some(relay) = prj.pages[o.target.0].symbols.iter().find(|s| s.id == o.target.1) else { continue };
         for (tag, _) in &o.motors {
             let symbols = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).filter(|s| s.tag == *tag);

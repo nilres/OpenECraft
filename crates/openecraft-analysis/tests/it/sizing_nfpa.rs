@@ -1525,3 +1525,88 @@ fn a_motor_protection_switch_of_a_group_names_the_listing() {
     };
     assert_eq!((about(1), about(2)), (vec![false], vec![true]));
 }
+
+/// The devices of the symbol `key` drawn with a copy of it in the project; `told`: the copy says what it is a copy of.
+fn own_symbol(k: &mut Kit, key: &str, told: bool) {
+    let mut own = openecraft_core::symlib::from_def(&k.prj.symbol(key).unwrap(), &k.prj.symbols);
+    if !told {
+        own.based_on.clear();
+        own.function_kind = None;
+    }
+    k.prj.pages[0].symbols.iter_mut().filter(|s| s.sym == key).for_each(|s| s.sym.clone_from(&own.key));
+    k.prj.symbols.push(own);
+}
+
+/// Breaker, contactor, relay and motor drawn with symbols of the project count as the shipped ones do.
+#[test]
+fn symbols_of_the_project_count_alike() {
+    for (size, relay) in [("12 AWG", "9 - 16 A"), ("14 AWG", "9 - 16 A"), ("12 AWG", "23 - 32 A")] {
+        let mut k = on_mains(480.0, ("230/460 V", "28/14 A"), relay);
+        size_all(&mut k, size);
+        let shipped = found(&k);
+        ["cb3", "main3", "ol3", "motor3"].iter().for_each(|key| own_symbol(&mut k, key, true));
+        assert_eq!(found(&k), shipped, "{size} {relay}");
+    }
+}
+
+/// 20 A - 12 AWG - contact - 14 AWG - heater: with a copy of the contact that says what it is the wires behind it are
+/// told, with one that does not the device is, and nothing twice.
+#[test]
+fn a_device_of_an_unknown_kind_is_told_once() {
+    let about = |told: Option<bool>, fed: bool| {
+        let mut k = us();
+        let (f, c, e) = (k.sym("cb1", 100.0, 20.0, "-F1", ""), k.sym("box1", 100.0, 60.0, "-K1", ""), k.sym("heater", 100.0, 100.0, "-E1", ""));
+        k.wire((f, "2"), (c, "1"));
+        k.wire((c, "2"), (e, "1"));
+        k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "20 A".into());
+        k.part("-E1", FnKind::Heater, "1 2", |p| p.current = "8 A".into());
+        size_all(&mut k, "12 AWG");
+        k.prj.pages[0].wires[1].cross_section = "14 AWG".into();
+        if fed {
+            let l = k.sym("pot_l1", 100.0, 2.0, "", "L1");
+            k.wire((l, ""), (f, "1"));
+        }
+        if let Some(told) = told {
+            own_symbol(&mut k, "box1", told);
+        }
+        found(&k).into_iter().map(|i| i.1).collect::<Vec<_>>()
+    };
+    let (kind, wires) = ("-K1: not verified, neither its symbol", "-F1: not verified, cross-section 14 AWG behind -K1");
+    for (told, fed, text) in [(None, true, wires), (Some(true), true, wires), (Some(false), true, kind), (Some(false), false, wires)] {
+        let all = about(told, fed);
+        assert!(matches!(&all[..], [t] if t.starts_with(text)), "{told:?} {fed}: {all:?}");
+    }
+    // A contact is one in a copy too.
+    let mut k = us();
+    let (f, c, e) = (k.sym("cb1", 100.0, 20.0, "-F1", ""), k.sym("no", 100.0, 60.0, "-K1", ""), k.sym("heater", 100.0, 100.0, "-E1", ""));
+    k.wire((f, "2"), (c, &k_pin(&k, c, 0)));
+    k.wire((c, &k_pin(&k, c, 1)), (e, "1"));
+    k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "20 A".into());
+    k.part("-E1", FnKind::Heater, "1 2", |p| p.current = "8 A".into());
+    size_all(&mut k, "14 AWG");
+    k.prj.pages[0].wires[0].cross_section = "12 AWG".into();
+    let shipped = found(&k);
+    assert!(matches!(&shipped[..], [(_, t)] if t.starts_with(wires)), "{shipped:?}");
+    ["cb1", "no", "heater"].iter().for_each(|key| own_symbol(&mut k, key, true));
+    assert_eq!(found(&k), shipped);
+}
+
+/// The walks of a US project ask for the cancel at least as often as those of an IEC one, and end there.
+#[test]
+fn a_cancelled_check_ends_in_a_us_project_too() {
+    use openecraft_base::cancel::until;
+    use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
+    let asked = |standard: Option<&str>, limit: usize| {
+        let mut prj = openecraft_core::sample::scale_project(24);
+        prj.electrical.standards.extend(standard.map(String::from));
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let conns = connections(&prj, &nl, &open);
+        let times = AtomicUsize::new(0);
+        let (_, told) = until(&|| times.fetch_add(1, SeqCst) >= limit, || problems(&prj, &nl, &open, &conns));
+        (times.into_inner(), told)
+    };
+    let ((iec, _), (us, told)) = (asked(None, usize::MAX), asked(Some("nfpa79"), usize::MAX));
+    assert!(iec > 10 && us >= iec && !told, "{iec} {us}");
+    let (after, told) = asked(Some("nfpa79"), us / 2);
+    assert!(told && after < us / 2 + 10, "{after} of {us}");
+}

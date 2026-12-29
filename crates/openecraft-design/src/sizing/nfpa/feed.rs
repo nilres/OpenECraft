@@ -252,9 +252,9 @@ impl Feed {
                 let line = side == Some(true);
                 let through = if protective {
                     // The supply reaches a protective device at its line side; its load side is another feed.
-                    line.then(|| partner_pin(other, p.pin)).flatten()
+                    line.then(|| partner_pin(prj, other, p.pin)).flatten()
                 } else {
-                    conductor_partner(prj, other, p.pin).or_else(|| passes_current(prj, other).then(|| partner_pin(other, p.pin)).flatten())
+                    conductor_partner(prj, other, p.pin).or_else(|| passes_current(prj, other).then(|| partner_pin(prj, other, p.pin)).flatten())
                 };
                 let here = (p.page, p.sym);
                 let way = Way { relay: matches!(kind, Some(FnKind::Overload | FnKind::MotorProtection)).then_some(here), device: protective.then_some(here), switches: if switching(kind) { BTreeSet::from([other.tag.clone()]) } else { BTreeSet::new() } };
@@ -461,6 +461,8 @@ struct Onward {
     /// The symbols of each device whose function is not known or that is a PLC output: it may give at one what it
     /// takes at another.
     places: HashMap<String, Vec<At>>,
+    /// The devices told to be of an unknown kind ([`unknown_kinds`]): that says already that nothing is followed there.
+    unknown: HashSet<String>,
     /// The nets each net leads to, with the device in between.
     links: HashMap<usize, Rc<Vec<(usize, At)>>>,
 }
@@ -490,7 +492,8 @@ impl Onward {
         }
         let returns = Self::reached(wiring, back, false, &feeding.iter().copied().collect());
         let fed = Self::reached(wiring, feeding, true, &returns);
-        Onward { returns, fed, places, links: HashMap::new() }
+        let unknown = unknown_kinds(prj, nl).into_iter().map(|x| x.0).collect();
+        Onward { returns, fed, places, unknown, links: HashMap::new() }
     }
 
     /// The nets reached from those of `todo` over what passes the current, `contacts` too, up to those of `not`.
@@ -547,7 +550,7 @@ impl Onward {
         let of_device = prj.symbol(&s.sym).map(|d| s.func(&d)).is_some_and(|f| f.has_tag() && !f.is_feedthrough());
         // The return of a device with more than two connection points says so.
         let returning = |s: &SymbolInst, pin: usize| s.pins.len() > 2 && (draws::neutral_pin(s, pin) || ["PE", "BU"].iter().any(|x| s.pins[pin].trim().eq_ignore_ascii_case(x)));
-        if !of_device || kind.is_some_and(ends) || self.returns.contains(&n) || returning(s, p.pin) {
+        if !of_device || kind.is_some_and(ends) || self.unknown.contains(&s.tag) || self.returns.contains(&n) || returning(s, p.pin) {
             return Vec::new();
         }
         let further = |s: &SymbolInst, pin: usize| net(s, pin).filter(|m| !returning(s, pin) && !self.returns.contains(m));

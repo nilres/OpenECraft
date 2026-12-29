@@ -364,7 +364,7 @@ pub(crate) fn untold(prj: &Project, nl: &Netlist, s: &SymbolInst, turned: &FeedS
 /// stands for whose kind nothing tells: no walk knows whether they protect, pass the current on or draw it. A function
 /// definition assigned settles it, a generic one too (the user says it is none of the kinds), and so does a stated
 /// consumption: that is a load.
-fn unknown_kinds(prj: &Project, nl: &Netlist) -> Vec<(IssueText, (usize, u64))> {
+fn unknown_kinds(prj: &Project, nl: &Netlist) -> Vec<(String, (usize, u64))> {
     let own = |s: &SymbolInst| {
         !s.tag.is_empty()
             && !s.is_placement()
@@ -384,10 +384,7 @@ fn unknown_kinds(prj: &Project, nl: &Netlist) -> Vec<(IssueText, (usize, u64))> 
     candidates
         .into_iter()
         .filter(|(_, s)| (0..s.pins.len()).any(|i| nl.pin_net.get(&(s.id, i)).is_some_and(|n| live.contains_key(n))) && told.insert(s.tag.as_str()))
-        .map(|(pi, s)| {
-            let text = tr_const!("{}: not verified, neither its symbol nor a function definition tells what kind of device it is: the calculations do not know whether it protects, switches or draws a current");
-            (IssueText::new(text, &[&s.tag]), (pi, s.id))
-        })
+        .map(|(pi, s)| (s.tag.clone(), (pi, s.id)))
         .collect()
 }
 
@@ -779,6 +776,9 @@ fn loading(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], en
         }
         // Once for each drive and transformer, whatever protects it.
         for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+            if crate::cancel::cancelled() {
+                break;
+            }
             for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
                 if let Some(text) = nfpa::unchecked(&s.tag, kind_of(prj, s)) {
                     out.not_verified(text, (pi, s.id));
@@ -1303,7 +1303,10 @@ pub fn problems(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
         v.push(IssueText::new(tr_const!("{}: its socket outlets count once, with the largest, and at most with what the protective device in front leaves beside the other loads"), &[&d.cable]).issue(Severity::Info, None));
     }
     v.extend(assumed_feed(prj, nl, &cables, &turned).map(|text| text.issue(Severity::Info, None)));
-    v.extend(unknown_kinds(prj, nl).into_iter().map(|(text, target)| text.issue(Severity::Warning, Some(target))));
+    v.extend(unknown_kinds(prj, nl).into_iter().map(|(tag, target)| {
+        let text = tr_const!("{}: not verified, neither its symbol nor a function definition tells what kind of device it is: the calculations do not know whether it protects, switches or draws a current");
+        IssueText::new(text, &[&tag]).issue(Severity::Warning, Some(target))
+    }));
     v.extend(motors::problems(prj, nl, tables.is_ok_and(|t| t.is_some())).into_iter().map(|(severity, text, target)| text.issue(severity, Some(target))));
     let used = || prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).any(|s| is_protective(prj, s)) || cables.iter().any(|d| d.current.is_some());
     if tables.is_ok_and(|t| t.is_none() || prj.electrical.conditions.nfpa.conductors.is_none()) && used() {
