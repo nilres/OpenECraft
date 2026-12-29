@@ -3465,10 +3465,7 @@ impl Editor {
         // Near a pipe it snaps as it will lie in it.
         let rot = flow::rotation(&prj.symbol_table(), page, &def, &SymbolInst { pos: w, ..inst.clone() }, self.grid);
         let inst = SymbolInst { rot: rot.unwrap_or(inst.rot), ..inst };
-        match snap_lines::pins_at_origin(&def, &inst) {
-            pins if pins.is_empty() => lines.snap(w, self.grid),
-            pins => lines.snap_from(w, &pins, self.grid),
-        }
+        lines.snap_symbol(w, &def, &inst, self.grid)
     }
 
     /// With Auto-connect on, the wires the symbols placed as `row` would get.
