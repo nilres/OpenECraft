@@ -100,19 +100,33 @@ add up to the first two rows.
 The target of 100 ms is still missed at both sizes. The device list is now the largest step at 2,000 pages; it takes 14
 times as long for 4 times the pages. It looked for every device without data on the pages up to its first symbol, for
 property columns the project did not have, and sorted the tags four times. Since these times it does neither, and the
-natural order of texts (`natural_cmp`), by which the bill of materials sorts too, copies nothing; not timed again yet.
+natural order of texts (`natural_cmp`), by which the bill of materials sorts too, copies nothing. On 2026-12-29 they took
+14 and 69 ms at 2,000 pages after a retag, in the later state of the program described below.
 
 A move is mostly not shown by these four reports: they name the page, the column and the row of a symbol. They declare the
 areas `PagesRead` and `IndexRead` instead of `Pages` and `Index` (`report_queries.rs`). A symbol moved with its wires, or one
 without wires, leaves these areas as they are while it stays at its page reference, in the same boxes and regions, and
 everything on the page touches what it touched before. Then none of the four is made again. A property of devices with a
-format counts every move, as a format can read more. The symbol moved in the table above had no wires. Not timed yet.
+format counts every move, as a format can read more. The symbol moved in the table above had no wires. On 2026-12-29 at
+2,000 pages none of the four was made again for a symbol moved with its wires, and asking for them took 0.8 ms together.
 
 The page does not wait for the four reports: their tables are made after the analysis is shown (`session/tables.rs`), and the
 checks start after the last of them, as they read everything and took the threads and the memory from the tables. They wait for 2 seconds at most (`TABLES_FIRST`),
 since a report of an external program may hang for minutes. Where no
 table changes, as after most moves, the tables come with the analysis: it is not copied for them, and the checks start at once.
-Not timed yet.
+
+This was timed on 2026-12-29 at 2,000 pages (`-- goal`), together with four more branches of issue #2342 (netlists,
+connections, wiring and ducts, copy of the queries) and a newer master. "Before" is a joint state of the evening before
+without the five. No branch was timed alone, so the difference belongs to all of them, to master and to the state of the
+computer: the four reports, whose computing none of the five changes, took 0 to 11 % less time in the second run.
+
+| 2,000 pages | before: page and reports | after: page | after: reports too |
+| --- | --- | --- | --- |
+| Symbol without wires moved | 169 ms | 33 ms | 36 ms |
+| Symbol moved with its wires | 131 ms | 47 ms | 47 ms |
+| Device retagged | 637 ms | 42 ms | 248 ms |
+
+The page meets the target of 100 ms, the four reports after a retag do not: making them takes 151 ms on several threads.
 
 How the canvas meets them, as in a CAD program:
 
