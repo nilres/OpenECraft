@@ -734,7 +734,7 @@ fn optimize_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     };
     let told = |done: &Optimized, out: &mut Value| {
         out["optimized"] = done.made.iter().map(|m| json!({ "id": m.id, "key": m.key, "was": m.was, "drawings": m.drawings, "points": m.points, "part": m.part, "changed": m.changed })).collect();
-        out["jumpers_made"] = json!(done.jumpers);
+        out["jumpers_made"] = json!(done.new_jumpers);
         out["order_changed"] = json!(done.sorted);
         out["left_out"] = done.left.iter().map(|l| json!({ "id": l.id, "key": l.key, "reason": l.why })).collect();
     };

@@ -7,7 +7,7 @@ use crate::member_numbers;
 use crate::model::{jumper_links, strip_accessories};
 use crate::model::member_numbering::Numbering;
 use crate::model::*;
-use crate::netlist::{Connection, Netlist};
+use crate::netlist::{left_free, Connection, Netlist};
 use crate::parts::{self, PartsDb};
 use crate::strips::{self, distributed, Terminal, OFF_PAGE};
 use crate::{placement_ops, placements};
@@ -80,7 +80,7 @@ pub struct Optimized {
     /// Whether the order of the terminals on the strip changed.
     pub sorted: bool,
     /// The jumpers made where a terminal was taken apart.
-    pub jumpers: usize,
+    pub new_jumpers: usize,
     pub left: Vec<Left>,
 }
 
@@ -141,9 +141,8 @@ fn symbol_mut(prj: &mut Project, (page, id): Drawing) -> &mut SymbolInst {
 /// The connection points of a drawing something is connected to.
 fn wired_pins(prj: &Project, loose: &Loose, at: Drawing) -> Vec<usize> {
     let s = symbol(prj, at);
-    let unused = |pin: usize| s.pins.get(pin).is_some_and(|d| s.values.unused_pins().split_whitespace().any(|u| u == d));
     let count = prj.symbol(&s.sym).map_or(0, |d| d.pins.len());
-    (0..count).filter(|&pin| !loose.contains(&(s.id, pin)) && !unused(pin)).collect()
+    (0..count).filter(|&pin| !loose.contains(&(s.id, pin)) && !left_free(s, pin)).collect()
 }
 
 /// The channels of the safety functions the devices are in, to keep the terminals of different ones apart.
@@ -285,7 +284,7 @@ pub fn optimize(prj: &mut Project, db: &PartsDb, (nl, conns): (&Netlist, &[Conne
     for ((key, _), ids) in groups.iter().zip(&heads) {
         nets.entry(key.net).or_default().extend(ids);
     }
-    out.jumpers = rejoin(prj, strip, nets.values());
+    out.new_jumpers = rejoin(prj, strip, nets.values());
     same_nets(strip, nl, &Netlist::build(prj, true))?;
     (out.made, out.sorted) = before.compared(prj, strip, &all);
     Ok(out)
@@ -489,17 +488,15 @@ fn regroup(prj: &mut Project, made: &[Vec<Drawings>], order: &mut Vec<u64>) -> R
     }
     for (i, id) in order.iter().enumerate() {
         let Some(&head) = gone.get(id) else { continue };
-        let (starts, text) = placed(prj, *id).map(|(_, s)| (s.area_start, s.function_text.clone())).unwrap_or_default();
+        let (starts, text) = placed(prj, *id).map(|(_, s)| (s.area_start, prj.function_of(s).function_text.clone())).unwrap_or_default();
         // The area it began goes on with the terminal after it.
         if let Some(&next) = order[i + 1..].iter().find(|n| !gone.contains_key(n)).filter(|_| starts) {
             change(prj, next, |s| s.area_start = true);
         }
         // What the terminal that stays does not say.
-        change(prj, head, |s| {
-            if s.function_text.is_empty() {
-                s.function_text = text;
-            }
-        });
+        if placed(prj, head).is_some_and(|(_, s)| prj.function_of(s).function_text.is_empty()) {
+            change(prj, head, |s| s.function_text = text);
+        }
         placements::into_piece(prj, *id, head);
     }
     order.retain(|id| !gone.contains_key(id));

@@ -86,7 +86,7 @@ impl OptimizeUi {
                 ui.end_row();
             }
             ui.label(tr("Connection points"));
-            ui.add(egui::DragValue::new(&mut self.points).range(0..=100)).on_hover_text(tr("Of a terminal whose part names none; 0: not given"));
+            ui.add(egui::DragValue::new(&mut self.points).range(0..=100).clamp_existing_to_range(false)).on_hover_text(tr("Of a terminal whose part names none; 0: not given"));
             ui.end_row();
         });
         ui.checkbox(&mut self.keep_designations, tr("Keep the terminal designations")).on_hover_text(tr("Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered"));
@@ -122,7 +122,7 @@ fn changes(answer: &Value) -> Vec<String> {
     let list = |v: &Value| v.as_array().into_iter().flatten().filter_map(Value::as_str).collect::<Vec<_>>().join(", ");
     let made = answer["optimized"].as_array().into_iter().flatten().filter(|m| m["changed"] == true);
     let mut out: Vec<String> = made
-        .map(|m| tr_fmt!("{} → {}: drawings {}, connection points {}, part {}", list(&m["was"]), m["key"].as_str().unwrap_or_default(), m["drawings"], list(&m["points"]), m["part"].as_str().filter(|p| !p.is_empty()).unwrap_or("–")))
+        .map(|m| tr_fmt!("{} › {}: drawings {}, connection points {}, part {}", list(&m["was"]), m["key"].as_str().unwrap_or_default(), m["drawings"], list(&m["points"]), m["part"].as_str().filter(|p| !p.is_empty()).unwrap_or("–")))
         .collect();
     if let Some(n) = answer["jumpers_made"].as_u64().filter(|n| *n > 0) {
         out.push(tr_fmt!("New jumpers: {}", n));

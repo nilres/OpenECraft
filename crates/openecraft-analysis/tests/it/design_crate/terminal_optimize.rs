@@ -91,7 +91,7 @@ fn eight_connected_drawings_become_three_terminals_of_three_points() {
     let o = Options { parts: [(Class::Normal, "ACME.3".to_string())].into(), ..anew() };
     assert!(one_net(&prj, &coils));
     let done = run(&mut prj, &[], &o).unwrap();
-    assert_eq!((done.made.len(), done.jumpers, done.left.len()), (3, 2, 0));
+    assert_eq!((done.made.len(), done.new_jumpers, done.left.len()), (3, 2, 0));
     let three = texts(&[("1", &["a", "b", "c"]), ("2", &["a", "b", "c"]), ("3", &["a", "b"])]);
     assert_eq!(shown(&prj), three);
     assert!(one_net(&prj, &coils), "the potential is whole");
@@ -103,7 +103,7 @@ fn eight_connected_drawings_become_three_terminals_of_three_points() {
     // A second time nothing is left to do.
     let before = serde_json::to_value(&prj.pages).unwrap();
     let again = run(&mut prj, &[], &o).unwrap();
-    assert_eq!((ids_of(&again), again.jumpers), (ids_of(&done), 0));
+    assert_eq!((ids_of(&again), again.new_jumpers), (ids_of(&done), 0));
     assert!(again.made.iter().all(|m| !m.changed) && !again.sorted, "{again:?}");
     assert!(done.made.iter().all(|m| m.changed && m.was == ["1"] && m.part == "ACME.3"), "{done:?}");
     assert_eq!(serde_json::to_value(&prj.pages).unwrap(), before);
@@ -148,7 +148,7 @@ fn only_connected_terminals_are_put_together() {
     }
     prj.sync_device_ids();
     let done = run(&mut prj, &ids, &Options { points: Some(4), ..anew() }).unwrap();
-    assert_eq!((ids_of(&done), done.jumpers), (ids, 0));
+    assert_eq!((ids_of(&done), done.new_jumpers), (ids, 0));
     assert_eq!(shown(&prj).iter().map(|t| t.0.as_str()).collect::<Vec<_>>(), ["1", "2"]);
 }
 
@@ -262,7 +262,7 @@ fn terminals_of_different_safety_circuits_are_not_put_together() {
     let done = run(&mut prj, &[], &Options { points: Some(9), ..anew() }).unwrap();
     let mut drawings: Vec<usize> = done.made.iter().map(|m| m.drawings).collect();
     drawings.sort_unstable();
-    assert_eq!((drawings, done.jumpers), (vec![1, 1, 2], 2));
+    assert_eq!((drawings, done.new_jumpers), (vec![1, 1, 2], 2));
     assert!(one_net(&prj, &coils));
 }
 

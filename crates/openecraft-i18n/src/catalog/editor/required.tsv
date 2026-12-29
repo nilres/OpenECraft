@@ -6935,7 +6935,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} – {} ({} pages)	{} – {} ({} Seiten)	{} – {} ({} pages)	{} – {} ({} páginas)
 {} – {} ({} pages, {} frozen)	{} – {} ({} Seiten, {} eingefroren)	{} – {} ({} pages, {} figées)	{} – {} ({} páginas, {} congeladas)
 {} – {} here (Esc cancels)	{} – hier {} (Esc bricht ab)	{} – {} ici (Échap annule)	{} – {} aquí (Esc cancela)
-{} → {}: drawings {}, connection points {}, part {}	{} → {}: Darstellungen {}, Anschlüsse {}, Artikel {}	{} → {} : représentations {}, points de raccordement {}, article {}	{} → {}: representaciones {}, puntos de conexión {}, artículo {}
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: Darstellungen {}, Anschlüsse {}, Artikel {}	{} › {} : représentations {}, points de raccordement {}, article {}	{} › {}: representaciones {}, puntos de conexión {}, artículo {}
 {}, freestanding	{}, Freifläche	{}, au sol	{}, sobre suelo
 {}, met {} to {}	{}, gesehen {} bis {}	{}, vu du {} au {}	{}, visto del {} al {}
 {}, {} (copy of {}, revision {})	{}, {} (Kopie von {}, Revision {})	{}, {} (copie de {}, révision {})	{}, {} (copia de {}, revisión {})
