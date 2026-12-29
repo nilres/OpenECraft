@@ -246,3 +246,44 @@ fn a_piece_has_the_connection_points_of_its_terminal() {
     let at = |id: u64| point_of(&prj, &points, prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap(), 1).map(|p| p.clamp);
     assert_eq!([at(x1), at(piece)], [Some(clamp); 2]);
 }
+
+/// The strip of [`distributed`] with a part of `points` connection points a, b, c …, and the terminal shows a and b.
+fn with_points(points: &str) -> (Project, u64, u64) {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let (mut prj, x1, piece) = distributed();
+    prj.parts.push(Part { number: "ACME.POT".into(), functions: vec![FunctionTemplate::new(FnKind::Terminal, points)], ..Default::default() });
+    strips::areas::set_part(&mut prj, "-X1", x1, "ACME.POT").unwrap();
+    prj.pages[0].symbols.iter_mut().find(|s| s.id == x1).unwrap().pins = vec!["a".into(), "b".into()];
+    prj.pages.last_mut().unwrap().symbols.retain(|s| s.id != piece);
+    (prj, x1, piece)
+}
+
+/// A new piece shows the next connection points of the part, none where all are shown or none are named.
+#[test]
+fn a_new_piece_takes_the_free_connection_points_of_the_part() {
+    let (mut prj, x1, _) = with_points("a b c d e");
+    let mut place = |x: f32| {
+        let id = placement_ops::place(&mut prj, x1, 0, "term", p(x, 200.0), 0, false).unwrap().id;
+        prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins.clone()
+    };
+    assert_eq!([place(20.0), place(60.0), place(100.0)], [["c", "d"], ["e", ""], ["", ""]]);
+    assert!(strips::distributed::findings(&prj, "-X1").is_empty());
+    let (plain, _, piece) = distributed();
+    let s = plain.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == piece).unwrap();
+    assert!(s.pins.iter().all(String::is_empty), "{:?}", s.pins);
+}
+
+#[test]
+fn a_point_drawn_twice_and_one_the_part_lacks_are_named() {
+    let (mut prj, x1, _) = with_points("a b c d");
+    let piece = placement_ops::place(&mut prj, x1, 0, "term", p(20.0, 200.0), 0, false).unwrap().id;
+    let mut found = |pins: [&str; 2]| {
+        prj.pages[0].symbols.iter_mut().find(|s| s.id == piece).unwrap().pins = pins.map(String::from).to_vec();
+        strips::distributed::findings(&prj, "-X1")
+    };
+    assert!(found(["c", "d"]).is_empty());
+    let twice = found(["b", "c"]);
+    assert!(twice.len() == 1 && twice[0].1 == [x1, piece], "{twice:?}");
+    let unknown = found(["c", "z"]);
+    assert!(unknown.len() == 1 && unknown[0].1 == [piece] && unknown[0].0.contains("ACME.POT"), "{unknown:?}");
+}

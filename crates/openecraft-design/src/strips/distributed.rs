@@ -1,0 +1,80 @@
+//! The connection points of a distributed terminal (roadmap F08.9): the function template of its part names them, and the
+//! terminal and its pieces ([`pieces`]) show each of them once.
+
+use super::{all_terminals, areas, is_pe_symbol, part_levels, part_of, pieces, symbol_of, Terminal, OFF_PAGE};
+use crate::model::{Project, SymbolInst};
+use crate::parts::{FnKind, Part};
+use openecraft_i18n::tr_fmt;
+
+/// The number of the part of terminal `t` and the connection points of the function template the terminal fills. None where
+/// the part names none, or not which are those of one terminal: a part of several levels as one function.
+fn template(prj: &Project, t: &Terminal) -> Option<(String, Vec<String>)> {
+    let s = symbol_of(prj, t);
+    let own = |part: &Part, place: usize| {
+        let functions: Vec<_> = part.functions.iter().filter(|f| f.kind == FnKind::Terminal).collect();
+        let f = match functions.as_slice() {
+            [one] if part_levels(part) == 1 => one,
+            [_, _, ..] => functions.get(place)?,
+            _ => return None,
+        };
+        Some((part.number.clone(), f.pin_list())).filter(|(_, pins)| !pins.is_empty())
+    };
+    let area = areas::areas(prj, &s.tag).into_iter().find(|a| !a.part.is_empty() && a.terminals.iter().any(|x| x.id == t.id));
+    let place = area.as_ref().and_then(|a| a.terminals.iter().position(|x| x.id == t.id));
+    let part = part_of(prj, s, is_pe_symbol(&s.sym))?;
+    // Outside an area nothing says which of several functions the terminal is.
+    if place.is_none() && part.functions.iter().filter(|f| f.kind == FnKind::Terminal).count() > 1 {
+        return None;
+    }
+    own(&part, place.unwrap_or_default())
+}
+
+/// The symbols of terminal `t`: its own, then those of its pieces.
+fn drawings<'a>(prj: &'a Project, t: &Terminal, of: &std::collections::HashMap<u64, Vec<(usize, usize)>>) -> Vec<&'a SymbolInst> {
+    let further = of.get(&t.id).into_iter().flatten().map(|&(page, sym)| &prj.pages[page].symbols[sym]);
+    std::iter::once(symbol_of(prj, t)).chain(further).collect()
+}
+
+/// The designations of the `count` connection points of a new piece of terminal `id`: the next ones of its part that
+/// nothing shows yet, empty where there are no more or the part names none.
+pub fn free_points(prj: &Project, id: u64, count: usize) -> Vec<String> {
+    let tag = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
+    let terminal = all_terminals(prj, &tag).into_iter().find(|t| t.id == id);
+    let free = terminal.and_then(|t| {
+        let shown: Vec<&str> = drawings(prj, &t, &pieces(prj)).into_iter().flat_map(|s| &s.pins).map(String::as_str).collect();
+        // A terminal without designations of its own names no point, and neither do its pieces.
+        let named = shown.iter().any(|p| !p.is_empty());
+        template(prj, &t).filter(|_| named).map(|(_, points)| points.into_iter().filter(|p| !shown.contains(&p.as_str())).collect::<Vec<_>>())
+    });
+    free.unwrap_or_default().into_iter().chain(std::iter::repeat(String::new())).take(count).collect()
+}
+
+/// What is wrong with the distributed terminals of `strip`, with the ids of their symbols: a connection point that two
+/// drawings show, and one the part does not have.
+pub fn findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
+    let of = pieces(prj);
+    let mut out = Vec::new();
+    if of.is_empty() {
+        return out;
+    }
+    for t in all_terminals(prj, strip).iter().filter(|t| t.page != OFF_PAGE && of.contains_key(&t.id)) {
+        let drawn = drawings(prj, t, &of);
+        let mut points: Vec<&str> = drawn.iter().flat_map(|s| &s.pins).map(String::as_str).filter(|p| !p.is_empty()).collect();
+        points.sort_by(|a, b| crate::model::natural_cmp(a, b));
+        points.dedup();
+        let shows = |p: &str| drawn.iter().filter(|s| s.pins.iter().any(|x| x == p)).map(|s| s.id).collect::<Vec<_>>();
+        for p in &points {
+            let ids = shows(p);
+            if ids.len() > 1 {
+                out.push((tr_fmt!("{}: connection point {} of terminal {} is drawn {} times", strip, p, t.key, ids.len()), ids));
+            }
+        }
+        let Some((part, has)) = template(prj, t) else { continue };
+        let other: Vec<&str> = points.into_iter().filter(|p| !has.iter().any(|h| h == p)).collect();
+        if !other.is_empty() {
+            let ids = other.iter().flat_map(|p| shows(p)).collect::<std::collections::BTreeSet<_>>().into_iter().collect();
+            out.push((tr_fmt!("{}: terminal {} shows connection points {}, which part {} does not have", strip, t.key, other.join(", "), part), ids));
+        }
+    }
+    out
+}
