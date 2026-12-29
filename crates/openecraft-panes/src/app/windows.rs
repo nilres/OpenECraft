@@ -11,6 +11,7 @@ use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::grid::Grid;
 use openecraft_core::ops;
 use openecraft_core::model::report_blocks::ReportPart;
+use openecraft_core::strips;
 use openecraft_core::structure::{self, PageAspectKind};
 use openecraft_api::params::text;
 
