@@ -522,7 +522,6 @@ Click an element in the drawing to edit it.	Faceți clic pe un element din desen
 Click both ends of the diameter, then the side of the semicircle	Faceți clic pe ambele capete ale diametrului, apoi pe partea semicercului
 Click centre, then a point on the circle	Faceți clic pe centru, apoi pe un punct al cercului
 Click in a room to place {}	Faceți clic într-o încăpere pentru a plasa {}
-Click in the panel layout: a single item of an assembly	Clic în amplasarea în tablou: un singur element al unui ansamblu
 Click into the page to place the image	Faceți clic în pagină pentru a plasa imaginea
 Click into the page to place {}	Faceți clic în pagină pentru a plasa {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Faceți clic pe o față a tabloului: plasează aparatul · A: următorul punct de prindere · Esc: oprire · glisare: orbitare · rotiță: zoom
@@ -577,6 +576,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	Faceți clic unde două fire se întâlnesc în unghi drept, sau unde puncte de conexiune se află față în față peste colț: cu conectarea automată activă se desenează fire către el · {} îl rotește · Esc sau clic dreapta pentru a termina
 Click while moving	Clic în timpul mutării
 Click, or drag it into the page	Faceți clic sau trageți în pagină
+Click: a single item of a group or an assembly	Clic: un singur element al unui grup sau ansamblu
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Clic la x {} mm, z {} mm în planul clădirii: acolo vine o nouă fereastră de mansardă sau un nou câmp PV.
 Clipboard	Clipboard
 Clockwise on the plan: 0 looks along x	În sens orar pe plan: 0 privește de-a lungul lui x

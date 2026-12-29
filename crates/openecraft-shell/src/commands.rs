@@ -90,6 +90,8 @@ pub enum Cmd {
     SendToBack,
     Align,
     Distribute,
+    GroupItems,
+    UngroupItems,
     AlignCoreLabels,
     MoveBy,
     Find,
@@ -145,6 +147,7 @@ pub enum Cmd {
     // Edit
     AutoConnect,
     KeepConnections,
+    Grouping,
     Route,
     SnapEndpoint,
     SnapMidpoint,
@@ -560,6 +563,8 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::MultipleCopy
             | Cmd::Align
             | Cmd::Distribute
+            | Cmd::GroupItems
+            | Cmd::UngroupItems
             | Cmd::AlignCoreLabels
             | Cmd::AutoConnectSelection
             | Cmd::JoinCollinear
@@ -809,6 +814,9 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes under the others of their kind")),
     d(C::Align, "align", tr_const!("Align"), I::Align).menu(),
     d(C::Distribute, "distribute", tr_const!("Distribute"), I::Distribute).menu(),
+    d(C::GroupItems, "group_items", tr_const!("Group objects"), I::Group)
+        .tip(tr_const!("The selected objects are moved, copied and deleted together from now on; groups among them stay inside the new one")),
+    d(C::UngroupItems, "ungroup_items", tr_const!("Ungroup"), I::Ungroup).tip(tr_const!("Breaks up the outer groups of the selection; the groups inside them stay")),
     d(C::AlignCoreLabels, "align_core_labels", tr_const!("Align core labels…"), I::Align),
     d(C::MoveBy, "move_by", tr_const!("Move selection by…"), I::Move),
     d(C::Find, "find", tr_const!("Find…"), I::Find).keys("Ctrl+F").tip(tr_const!("Find and replace in the whole project")),
@@ -888,6 +896,9 @@ pub static ALL: &[Def] = &[
     d(C::KeepConnections, "keep_connections", tr_const!("Keep connections"), I::KeepConnections)
         .toggle()
         .tip(tr_const!("Moved symbols pull their wires along and moved wires stay on the connection points they end at. Alt held while dragging reverses it; drag an end of a selected wire to disconnect it")),
+    d(C::Grouping, "grouping", tr_const!("Grouping"), I::Grouping)
+        .toggle()
+        .tip(tr_const!("On: a click on an object selects its whole group, while its properties are those of one object. Off: every object is on its own. Alt held at the click picks one object alone")),
     d(C::Route, "route", tr_const!("Route"), I::Route).toggle().tip(tr_const!("The wire tool routes around symbols and other wires")),
     d(C::SnapEndpoint, "snap_endpoint", tr_const!("Endpoint"), I::SnapEndpoint).toggle().tip(tr_const!("Snap to the ends of wires, lines and arcs and to connection points")),
     d(C::SnapMidpoint, "snap_midpoint", tr_const!("Midpoint"), I::SnapMidpoint).toggle().tip(tr_const!("Snap to the middle of wires, lines and arcs")),

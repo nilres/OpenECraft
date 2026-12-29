@@ -522,7 +522,6 @@ Click an element in the drawing to edit it.	Клацніть елемент на
 Click both ends of the diameter, then the side of the semicircle	Клацніть обидва кінці діаметра, потім бік півкола
 Click centre, then a point on the circle	Клацніть центр, потім точку на колі
 Click in a room to place {}	Клацніть у приміщенні, щоб розмістити {}
-Click in the panel layout: a single item of an assembly	Клацання в компонуванні шафи: окремий елемент збірки
 Click into the page to place the image	Клацніть на сторінці, щоб розмістити зображення
 Click into the page to place {}	Клацніть на сторінці, щоб розмістити {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Клацніть по поверхні шафи: розмістити пристрій · A: наступна точка захоплення · Esc: завершити · перетягування: обертання · колесо: масштаб
@@ -577,6 +576,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	Клацніть, де два проводи сходяться під прямим кутом, або де точки підключення розташовані навпроти через кут: за ввімкненого автоз'єднання до нього проводяться проводи · {} повертає його · Esc або права кнопка завершує
 Click while moving	Клацання під час переміщення
 Click, or drag it into the page	Клацніть або перетягніть на сторінку
+Click: a single item of a group or an assembly	Клацання: окремий елемент групи або збірки
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Клацання в точці x {} мм, z {} мм на плані будівлі: туди потрапляє нове мансардне вікно або нове фотоелектричне поле.
 Clipboard	Буфер обміну
 Clockwise on the plan: 0 looks along x	За годинниковою стрілкою на плані: 0 дивиться уздовж x

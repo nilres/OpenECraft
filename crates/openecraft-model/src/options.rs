@@ -1078,6 +1078,7 @@ fn renew(prj: &mut Project, item: &mut Item) {
             });
             let new = |id: u64| new.get(&id).copied().unwrap_or(id);
             pg.moved_lines.iter_mut().for_each(|l| (l.wire, l.symbol) = (new(l.wire), new(l.symbol)));
+            pg.groups = crate::model::page_groups::remapped(&pg.groups, |id| Some(new(id)));
             settle_page(pg, &off_now);
         }
         Item::Symbol(x) => x.id = prj.new_id(),

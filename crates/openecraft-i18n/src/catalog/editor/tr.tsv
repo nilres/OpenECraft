@@ -528,7 +528,6 @@ Click an element in the drawing to edit it.	Düzenlemek için çizimdeki bir ö�
 Click both ends of the diameter, then the side of the semicircle	Çapın iki ucuna, ardından yarım dairenin tarafına tıklayın
 Click centre, then a point on the circle	Merkeze, ardından dairenin üzerindeki bir noktaya tıklayın
 Click in a room to place {}	{} yerleştirmek için bir odaya tıklayın
-Click in the panel layout: a single item of an assembly	Pano yerleşiminde tıklama: bir montajın tek öğesi
 Click into the page to place the image	Görüntüyü yerleştirmek için sayfaya tıklayın
 Click into the page to place {}	{} öğesini yerleştirmek için sayfaya tıklayın
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Panonun bir yüzeyine tıklayın: cihazı yerleştir · A: sonraki tutma noktası · Esc: bitir · sürükle: yörünge · tekerlek: yakınlaştır
@@ -583,6 +582,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	İki telin dik açıyla birleştiği veya bağlantı noktalarının köşe üzerinden birbirine baktığı yere tıklayın: otomatik bağlama açıkken ona teller çizilir · {} döndürür · Bitirmek için Esc veya sağ tık
 Click while moving	Taşırken tıklama
 Click, or drag it into the page	Tıklayın veya sayfaya sürükleyin
+Click: a single item of a group or an assembly	Tıklama: bir grubun veya montajın tek öğesi
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Bina planında x {} mm, z {} mm konumuna tıklandı: yeni bir çatı penceresi veya PV dizisi oraya gelir.
 Clipboard	Pano
 Clockwise on the plan: 0 looks along x	Planda saat yönünde: 0, x boyunca bakar

@@ -522,7 +522,6 @@ Click an element in the drawing to edit it.	Fai clic su un elemento del disegno 
 Click both ends of the diameter, then the side of the semicircle	Fare clic sulle due estremità del diametro, poi sul lato del semicerchio
 Click centre, then a point on the circle	Fai clic sul centro, poi su un punto del cerchio
 Click in a room to place {}	Fare clic in un locale per posizionare {}
-Click in the panel layout: a single item of an assembly	Clic nel layout del quadro: un singolo elemento di un gruppo
 Click into the page to place the image	Fai clic nella pagina per posizionare l'immagine
 Click into the page to place {}	Fai clic nella pagina per posizionare {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Fare clic su una faccia del quadro: posiziona il dispositivo · A: punto di presa successivo · Esc: termina · trascina: orbita · rotellina: zoom
@@ -577,6 +576,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	Fai clic dove due conduttori si incontrano ad angolo retto, o dove punti di collegamento si fronteggiano attraverso l'angolo: con la connessione automatica attiva vi vengono disegnati conduttori · {} lo ruota · Esc o clic destro per terminare
 Click while moving	Clic durante lo spostamento
 Click, or drag it into the page	Fai clic o trascinalo nella pagina
+Click: a single item of a group or an assembly	Clic: un singolo elemento di un gruppo o assieme
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Clic in x {} mm, z {} mm nella pianta dell'edificio: lì va una nuova finestra da tetto o un nuovo campo FV.
 Clipboard	Appunti
 Clockwise on the plan: 0 looks along x	In senso orario sulla pianta: 0 guarda lungo x

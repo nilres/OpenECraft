@@ -494,6 +494,12 @@ shapes over or under the others of their kind (commands `bring_to_front`, `send_
 forward* and *Send backward* pass only the next one that overlaps them (`bring_forward`,
 `send_backward`). The context menu of the page has all four under *Order*.
 
+**Groups** (*Home › Group objects*, *Ungroup*): the grouped objects of a page are selected by a click on one of them
+and moved, copied and deleted together; groups nest, and *Ungroup* breaks up the outer one only. Properties and
+functions of one object stay those of the object clicked; for a text or graphic they are those of the function of the
+group, multi-line before single-line. Alt held at the click picks one object alone; it stays in its group when it is moved. With
+*Grouping* off every object is on its own, and copies are in no group. Commands: `group_items`, `ungroup_items`.
+
 **Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (F8) opens a small
 window while a placing or drawing tool, or *Set base point*, waits for a point on the page
 worked in: `x y` and `length<angle` start from the base point, `@dx dy` and

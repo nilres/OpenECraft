@@ -8,7 +8,7 @@ pub(crate) use openecraft_panes::app::replace_symbol::*;
 impl App {
     /// The selected symbols of the page Replace symbol exchanges.
     pub(super) fn replace_targets(&self) -> Vec<u64> {
-        targets(&self.session.prj, self.session.page, &self.editor.selection)
+        targets(&self.session.prj, self.session.page, &self.selected_object())
     }
 
     /// The built-in symbol all the selected symbols are drawn with: Copy symbol into project copies it.

@@ -248,7 +248,16 @@ pub fn pin_column_widths(texts: &[f32], padding: f32, cap: f32) -> Vec<f32> {
 /// open edits and named steps (`steps::apply`).
 pub fn properties_pane(mut st: PropertiesState<'_>, idx: &Index, ui: &mut egui::Ui) -> PropertiesOut {
     let mut edits = Edits::default();
+    // Of a selected group the properties of one object are shown; the group stays selected.
+    let object = st.editor.object(&st.session.prj, st.session.page);
+    let group = (object != st.editor.selection).then(|| std::mem::replace(&mut st.editor.selection, object.clone()));
+    if let Some(group) = &group {
+        ui.weak(tr_fmt!("One object of the selected group of {} objects", group.len()));
+    }
     st.properties_draw(ui, idx, &mut edits);
+    if let Some(group) = group.filter(|_| st.editor.selection == object) {
+        st.editor.selection = group;
+    }
     let changed_macro = edits.steps.iter().find_map(|s| if let Step::MacroValues { macro_box, .. } = s { Some(*macro_box) } else { None });
     let done = steps::apply(st.session, st.plugins, st.parts_db, edits);
     if let Some(id) = changed_macro.filter(|_| !st.editor.selection.is_empty()) {

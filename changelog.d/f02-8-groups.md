@@ -1,0 +1,1 @@
+- **Groups on pages:** *Group objects* joins the selected objects of a page: a click on one selects all, and they are moved, copied and deleted together, while properties stay those of one object. Groups nest, Alt picks one object alone, and the switch *Grouping* turns it off (`group_items`, `ungroup_items`, [#2629](https://github.com/nilres/OpenECraft/issues/2629)).

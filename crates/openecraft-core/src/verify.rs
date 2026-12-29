@@ -298,6 +298,7 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         let kept: BTreeSet<u64> = crate::options::item_ids(pg).into_iter().collect();
         let own = |id: u64| own.get(&id).copied().filter(|_| !kept.contains(&id)).unwrap_or(id);
         pg.moved_lines.iter_mut().for_each(|l| (l.wire, l.symbol) = (own(l.wire), own(l.symbol)));
+        pg.groups = crate::model::page_groups::remapped(&pg.groups, |id| Some(own(id)));
         for (old, s) in old.into_iter().zip(&pg.symbols).filter(|(old, s)| *old != s.id) {
             new.entry(old).or_insert(s.id);
         }

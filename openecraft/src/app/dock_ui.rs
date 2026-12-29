@@ -660,7 +660,8 @@ impl App {
                 }
             }
             T::History => {
-                let selected = (self.editor.selection.len() == 1).then(|| self.editor.selection.first().copied()).flatten();
+                let object = self.selected_object();
+                let selected = object.first().copied().filter(|_| object.len() == 1);
                 let out = super::history_ui::history_pane(&mut self.session, &mut self.history_ui, selected, ui);
                 if let Some((pg, id)) = out.jump {
                     self.goto(pg, id);
@@ -1383,6 +1384,9 @@ impl App {
                     }
                 });
                 icons::before_text(ui, &menu.response, Icon::ToFront, false);
+            }
+            for c in [Cmd::GroupItems, Cmd::UngroupItems] {
+                if self.cmd_enabled(c) { self.cmd_button(ui, c); }
             }
             for c in [Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);

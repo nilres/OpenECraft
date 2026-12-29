@@ -87,6 +87,9 @@ pub struct Clip {
     pub structure_boxes: Vec<super::structure::StructureBox>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub regions: Vec<super::region::Region>,
+    /// The groups copied as a whole.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub groups: Vec<super::page_groups::Group>,
 }
 
 impl Clip {

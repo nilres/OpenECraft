@@ -24,7 +24,7 @@ use openecraft_core::potentials;
 use openecraft_core::review::{Hit, MarkupKind, Pen};
 use openecraft_core::symlib::{inputs, variants, Symbols};
 use openecraft_core::symbols::{Anchor, Func};
-use openecraft_core::device_boxes;
+use openecraft_core::{device_boxes, item_groups};
 use openecraft_core::netlist::junctions;
 use openecraft_core::structure::StructureBox;
 use openecraft_core::model::region;
@@ -870,6 +870,10 @@ pub struct Editor {
     /// Moving keeps the connections: attached wires stretch, moved wires stay on the
     /// connection points they end at. Alt held at the start of a drag reverses it.
     pub keep_connections: bool,
+    /// A pick of an item takes its group ([`openecraft_core::item_groups`]).
+    pub grouping: bool,
+    /// The item clicked last, which its group came along with.
+    picked: Option<u64>,
     /// The wire tool routes around symbols and other wires.
     pub autoroute: bool,
     /// Cable of new cable definition lines; empty = a new cable.
@@ -1115,6 +1119,8 @@ impl Default for Editor {
             active_layer: String::new(),
             autoconnect: true,
             keep_connections: true,
+            grouping: true,
+            picked: None,
             autoroute: false,
             shortcuts: Default::default(),
             gestures: Default::default(),
@@ -1739,6 +1745,24 @@ impl Editor {
         device_boxes::with_points(prj, page_i, &self.selection)
     }
 
+    /// The items a pick of `ids` selects: with [`Self::grouping`] their whole groups, without what is on a hidden or
+    /// locked layer.
+    fn picks(&self, prj: &Project, page_i: usize, ids: BTreeSet<u64>) -> BTreeSet<u64> {
+        let page = &prj.pages[page_i];
+        if !self.grouping || page.groups.is_empty() {
+            return ids;
+        }
+        let usable = |id: &u64| ids.contains(id) || graphics::item_layer(page, *id).is_none_or(|l| graphics::shown(prj, l, false) && !graphics::locked(prj, l));
+        item_groups::whole(page, &ids).into_iter().filter(usable).collect()
+    }
+
+    /// What the properties and the functions of one object are about: of a selected group one object
+    /// ([`item_groups::object`]), else the selection.
+    pub fn object(&self, prj: &Project, page_i: usize) -> BTreeSet<u64> {
+        let one = self.grouping.then(|| item_groups::object(prj, page_i, &self.selection, self.picked)).flatten();
+        one.map_or_else(|| self.selection.clone(), |id| BTreeSet::from([id]))
+    }
+
     /// The end of a selected wire under `q` (world): wire id, is end `a`, its place.
     fn wire_end_hit(&self, prj: &Project, page_i: usize, q: P) -> Option<(u64, bool, P)> {
         if self.tool != Tool::Select {
@@ -1852,6 +1876,7 @@ impl Editor {
         self.snap_kinds = from.snap_kinds;
         self.autoconnect = from.autoconnect;
         self.keep_connections = from.keep_connections;
+        self.grouping = from.grouping;
         self.autoroute = from.autoroute;
         self.show_macro_boxes = from.show_macro_boxes;
         self.show_revision_marks = from.show_revision_marks;
@@ -2433,8 +2458,9 @@ impl Editor {
             if resp.secondary_clicked() {
                 if let Some(id) = world.and_then(|w| self.hit_for_action(prj, page_i, w)) {
                     if !self.selection.contains(&id) {
-                        self.selection = BTreeSet::from([id]);
+                        self.selection = self.picks(prj, page_i, BTreeSet::from([id]));
                     }
+                    self.picked = Some(id);
                 }
             }
             // An open menu must remain drawn during its command's press/release.
@@ -2470,7 +2496,7 @@ impl Editor {
         } else if self.tool == Tool::Select {
             // Read only: select and inspect, no moves.
             if let Some(q) = self.typed.take() {
-                self.select_at(prj, page_i, q, false);
+                self.select_at(prj, page_i, q, false, false);
             }
             self.select_mouse(ui, &resp, prj, idx, page_i, rect, world, false, &mut out);
         } else if self.typed.take().is_some() {
@@ -4038,7 +4064,7 @@ impl Editor {
         match self.tool.clone() {
             Tool::Select => {
                 if let Some(q) = click.filter(|_| !resp.clicked_by(PointerButton::Primary)) {
-                    self.select_at(prj, page_i, q, shift);
+                    self.select_at(prj, page_i, q, shift, false);
                 }
                 self.select_mouse(ui, resp, prj, idx, page_i, rect, world, true, out);
             }
@@ -4351,7 +4377,10 @@ impl Editor {
                     if !shift {
                         self.selection.clear();
                     }
-                    self.selection.insert(id);
+                    let single = self.gestures.held(Role::SingleItem, mods);
+                    let picks = if single { BTreeSet::from([id]) } else { self.picks(prj, page_i, BTreeSet::from([id])) };
+                    self.selection.extend(picks);
+                    self.picked = Some(id);
                 }
                 let items = self.items(prj, page_i);
                 let keep = self.keep_connections != self.gestures.held(Role::ReverseKeepConnections, mods);
@@ -4415,7 +4444,7 @@ impl Editor {
                 if self.follow_link(prj, idx, page_i, w, mods, out) {
                     return;
                 }
-                self.select_at(prj, page_i, w, shift);
+                self.select_at(prj, page_i, w, shift, self.gestures.held(Role::SingleItem, mods));
             }
         }
         if self.gestures.double_clicked(MouseAction::OpenProperties, resp, mods) {
@@ -4478,14 +4507,16 @@ impl Editor {
         }
         let symbols = prj.symbol_table();
         let page = &prj.pages[page_i];
+        let mut picked = BTreeSet::new();
         for id in ops::all_ids(page) {
             let usable = graphics::item_layer(page, id).is_none_or(|l| graphics::shown(prj, l, false) && !graphics::locked(prj, l));
             // A crossing window inside a structure box or region touches its devices, not it.
             let within_box = structure_boxes::window_passes_over(page, id, sel, crossing);
             if usable && !within_box && ops::item_bounds(&symbols, page, id).is_some_and(|bb| box_selects(sel, crossing, bb)) {
-                self.selection.insert(id);
+                picked.insert(id);
             }
         }
+        self.selection.extend(self.picks(prj, page_i, picked));
     }
 
     /// Pointer shape over the page: move or point over an item, grab over the texts
@@ -4534,18 +4565,21 @@ impl Editor {
         ui.ctx().set_cursor_icon(icon);
     }
 
-    /// A click of the select tool at `q`: selects the item there (Shift or Ctrl toggles it).
-    fn select_at(&mut self, prj: &Project, page_i: usize, q: P, shift: bool) -> Option<u64> {
+    /// A click of the select tool at `q`: selects the item there with its group, or `single` alone (Shift or Ctrl
+    /// toggles it).
+    fn select_at(&mut self, prj: &Project, page_i: usize, q: P, shift: bool, single: bool) -> Option<u64> {
         let hit = self.hit_for_action(prj, page_i, q);
         match hit {
             Some(id) => {
-                if shift {
-                    if !self.selection.remove(&id) {
-                        self.selection.insert(id);
-                    }
+                let picks = if single { BTreeSet::from([id]) } else { self.picks(prj, page_i, BTreeSet::from([id])) };
+                if shift && self.selection.contains(&id) {
+                    self.selection.retain(|x| !picks.contains(x));
                 } else {
-                    self.selection.clear();
-                    self.selection.insert(id);
+                    if !shift {
+                        self.selection.clear();
+                    }
+                    self.selection.extend(picks);
+                    self.picked = Some(id);
                 }
                 if let Some(s) = prj.pages[page_i].symbols.iter().find(|s| s.id == id) {
                     self.place_ctx.remember(prj, s);

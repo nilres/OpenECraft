@@ -83,6 +83,9 @@ pub enum Icon {
     Markup,
     AutoConnect,
     KeepConnections,
+    Group,
+    Ungroup,
+    Grouping,
     Route,
     SnapEndpoint,
     SnapMidpoint,
@@ -220,14 +223,14 @@ pub enum Icon {
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 202] = [
+    pub const ALL: [Icon; 205] = [
         Icon::File, Icon::FileNew, Icon::SchematicPage, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
         Icon::SelectAll, Icon::PageProperties, Icon::Renumber, Icon::Previous, Icon::Next, Icon::Report, Icon::Table, Icon::Symbol,
         Icon::Device, Icon::InsertCenter, Icon::Wire, Icon::ConnDef, Icon::Junction, Icon::Corner, Icon::Crossing, Icon::Bridge, Icon::BreakPoint, Icon::Diagonal, Icon::CableDef, Icon::Interruption, Icon::Potential, Icon::Macro,
         Icon::Text, Icon::PathText, Icon::SpecialText, Icon::Line, Icon::Rect, Icon::Circle, Icon::Ellipse, Icon::Arc, Icon::Sector, Icon::Spline, Icon::Polyline,
-        Icon::Polygon, Icon::Image, Icon::Dimension, Icon::Comment, Icon::Markup, Icon::AutoConnect, Icon::KeepConnections, Icon::Route, Icon::SnapEndpoint, Icon::SnapMidpoint, Icon::SnapIntersection, Icon::SnapPerpendicular, Icon::SnapTangent, Icon::SnapCentre, Icon::Join, Icon::Layer,
+        Icon::Polygon, Icon::Image, Icon::Dimension, Icon::Comment, Icon::Markup, Icon::AutoConnect, Icon::KeepConnections, Icon::Group, Icon::Ungroup, Icon::Grouping, Icon::Route, Icon::SnapEndpoint, Icon::SnapMidpoint, Icon::SnapIntersection, Icon::SnapPerpendicular, Icon::SnapTangent, Icon::SnapCentre, Icon::Join, Icon::Layer,
         Icon::Properties, Icon::Fit, Icon::Grid, Icon::Pins, Icon::RevisionMarks, Icon::MacroBoxes, Icon::SwitchedOffOptions, Icon::WireColours, Icon::Panes,
         Icon::Workspace, Icon::Theme, Icon::Scale, Icon::Language, Icon::Numbering, Icon::Terminal, Icon::Plug, Icon::Plc, Icon::Parts,
         Icon::Database, Icon::Server, Icon::Vault, Icon::Structure, Icon::Preplanning, Icon::SingleLine, Icon::Cable, Icon::Harness,
@@ -363,6 +366,9 @@ impl Icon {
             Icon::Markup => "P 2.5 13.5 3.5 10.5 11.5 2.5 13.5 4.5 5.5 12.5 ; M 10 4 12 6",
             Icon::AutoConnect => "C 3 8 1.5 ; C 13 8 1.5 ; M 4.5 8 11.5 8 ; M 8 2 8 5 ; M 8 11 8 14",
             Icon::KeepConnections => "C 3.5 12.5 1.5 ; M 3.5 11 3.5 4 14 4 ; M 6 8 14 8 ; M 11.5 6 14 8 11.5 10",
+            Icon::Group => "R 1.5 1.5 13 13 ; R 4 4 5 4 ; C 10.5 10.5 2",
+            Icon::Ungroup => "M 1.5 5 1.5 1.5 5 1.5 ; M 11 1.5 14.5 1.5 14.5 5 ; M 14.5 11 14.5 14.5 11 14.5 ; M 5 14.5 1.5 14.5 1.5 11 ; R 4 4 5 4 ; C 10.5 10.5 2",
+            Icon::Grouping => "R 1.5 1.5 13 13 ; M 5 8 7.5 10.5 11.5 5",
             Icon::Route => "M 2 14 2 3 7 3 7 13 14 13 14 2",
             Icon::SnapEndpoint => "R 4 4 8 8",
             Icon::SnapMidpoint => "P 8 3 13 12 3 12",
