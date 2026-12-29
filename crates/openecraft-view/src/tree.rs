@@ -9,7 +9,7 @@ use crate::project::{device_title, sort_groups, structure_tree, Node};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::block_format::{self, compare, describe, evaluate_text, Dep, ERROR_TEXT};
 use openecraft_core::format_lang::{parse, paths, print, Expr, Kind, Span, Value};
-use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
+use openecraft_core::forms::{LevelKey, ReportColumn, ReportRoot, ViewDef};
 use openecraft_core::index::Index;
 use openecraft_core::model::{natural_cmp, ConnDef, Project, Wire};
 use openecraft_core::parts::PartsDb;
@@ -826,6 +826,35 @@ pub fn object_title(prj: &Project, def: &ViewDef, object: &Object, structured: b
 /// The texts of a row in the columns of the view.
 pub fn cells(prj: &Project, def: &ViewDef, row: &Row) -> Vec<String> {
     def.columns.iter().map(|c| if c.format.trim().is_empty() { String::new() } else { shown(value_of(prj, row, &c.format)) }).collect()
+}
+
+/// The values the format `property` has at the objects of a view without its filter, each with the number of
+/// objects that have it, in natural order: what a line of its filter can ask for.
+pub fn values(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &HashMap<String, String>, def: &ViewDef, property: &str) -> Result<Vec<(String, usize)>, String> {
+    if property.trim().is_empty() {
+        return Ok(Vec::new());
+    }
+    let all = ViewDef { name: def.name.clone(), root: def.root.clone(), columns: vec![ReportColumn { format: property.into(), ..Default::default() }], ..Default::default() };
+    let found = rows_with(prj, idx, an, checks, None, &all)?;
+    let _kept = keep_device_symbols(prj);
+    let (mut counts, mut error) = (HashMap::<String, usize>::new(), None);
+    for row in &found.rows {
+        match value_of(prj, row, property) {
+            Value::Error(e) => error = error.or(Some(e)),
+            v => {
+                let text = v.text();
+                if !text.trim().is_empty() {
+                    *counts.entry(text.trim().to_string()).or_default() += 1;
+                }
+            }
+        }
+    }
+    if let (true, Some(e)) = (counts.is_empty(), error) {
+        return Err(e);
+    }
+    let mut out: Vec<(String, usize)> = counts.into_iter().collect();
+    out.sort_by(|a, b| natural_cmp(&a.0, &b.0).then_with(|| a.0.cmp(&b.0)));
+    Ok(out)
 }
 
 /// The value of a format at a row: the names of a numbering unit, a message, a comment or a place

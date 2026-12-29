@@ -47,6 +47,23 @@ pub fn setback(r: f32, s: f32, deg: f32) -> f32 {
     (r + s) * (deg.abs().min(179.0).to_radians() / 2.0).tan()
 }
 
+/// The volume of one bar, mm³: its section along the line through the middle of its bends, without the holes; 0 for a bar
+/// without a section or a length.
+pub fn volume(bar: &CopperBar, rules: &BarRules) -> f32 {
+    let n = bar.bends.len().min(bar.segments.len().saturating_sub(1));
+    // A bend takes its setback off both segments and adds its arc.
+    let bent = bar.bends[..n].iter().map(|b| {
+        let (s, r) = bend_shape(bar, b, rules);
+        b.angle.abs().min(179.0).to_radians() * (r + s / 2.0) - 2.0 * setback(r, s, b.angle)
+    });
+    let length = bar.segments.iter().sum::<f32>() + bent.sum::<f32>();
+    let round = |d: f32| std::f32::consts::PI * d * d / 4.0;
+    // A slot is a round hole with a rectangle between its halves.
+    let holes = bar.holes.iter().filter(|h| h.segment < bar.segments.len()).map(|h| round(h.diameter) + (h.slot - h.diameter).max(0.0) * h.diameter);
+    let area = length * bar.width - holes.sum::<f32>() - 2.0 * round(bar.end_holes);
+    (area * bar.thickness).max(0.0)
+}
+
 /// A cross-section of a bar: its centre and its directions.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Section {

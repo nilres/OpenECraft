@@ -173,3 +173,54 @@ fn wires_in_ducts_form_bundles_with_branches() {
     assert_eq!(report.rows.len(), an.routing.items.len());
     assert_eq!(an.report(&prj, ReportKind::BundleList).unwrap().rows.len(), an.routing.bundles.len());
 }
+
+#[test]
+fn routed_wires_and_cables_weigh_what_their_parts_do_and_nothing_is_estimated() {
+    use openecraft_core::parts::Part;
+    let mut prj = demo_project();
+    // The cable by its part, in kg per metre; the wires of the demo name none.
+    let kg = openecraft_core::panel::part_by_number(&prj, "GEN.CBL-4G1.5").unwrap().weight;
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let metres = an.routing.item("-W1").unwrap().length / 1000.0;
+    assert!(kg > 0.0 && (an.weights[0].connections - kg * metres).abs() < 1e-3, "{:?}", an.weights[0]);
+    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().part.clear();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let wires = an.wiring.iter().filter(|w| w.cable.is_empty() && w.length > 0.0).count();
+    let cables = an.routing.items.iter().filter(|i| i.kind == RouteKind::Cable && i.routed()).count();
+    let bare = an.weights[0].clone();
+    assert!(wires > 0 && cables > 0);
+    assert_eq!(bare.unweighed.0, wires + cables, "without a weight each is counted as missing");
+    assert_eq!(bare.connections, 0.0);
+
+    // The cable by its property, 500 kg/km.
+    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().values.insert("cable.weight".into(), "500".into());
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let metres = an.routing.item("-W1").unwrap().length / 1000.0;
+    let w = &an.weights[0];
+    assert!((w.connections - 0.5 * metres).abs() < 1e-3, "{w:?}");
+    assert_eq!(w.unweighed.0, bare.unweighed.0 - 1);
+    assert!((bare.unweighed.1 - w.unweighed.1 - metres).abs() < 1e-2);
+    assert!((w.total() - bare.total() - w.connections).abs() < 1e-3);
+
+    // A wire by the part its definition point names, at the length the point says, else as routed.
+    prj.parts.push(Part { number: "WIRE".into(), quantity_unit: "m".into(), weight: 0.02, ..Default::default() });
+    let laid = an.wiring.iter().find(|w| w.cable.is_empty() && w.length > 0.0).unwrap();
+    let pin = |p| openecraft_core::netlist::pin_designation(&prj, p);
+    let mut conns = (*an.connections).clone();
+    let n = conns.iter().position(|c| c.cable.is_empty() && c.joint.is_empty() && (pin(c.a), pin(c.b)) == (laid.from.clone(), laid.to.clone())).unwrap();
+    let weigh = |conns: &[openecraft_core::netlist::Connection]| {
+        let mut all = vec![openecraft_core::panel::Weight::default(); prj.layout.enclosures.len()];
+        openecraft_core::routing3d::weight::add(&prj, conns, &an.wiring, &an.routing, &mut all);
+        all.swap_remove(0)
+    };
+    let before = weigh(&conns);
+    conns[n].part = "WIRE".into();
+    let routed = weigh(&conns);
+    assert!((routed.connections - before.connections - 0.02 * laid.length / 1000.0).abs() < 1e-4);
+    assert_eq!(routed.unweighed.0, before.unweighed.0 - 1);
+    conns[n].length = 2.5;
+    assert!((weigh(&conns).connections - before.connections - 0.05).abs() < 1e-4);
+    conns[n].part = "UNKNOWN".into();
+    let unknown = weigh(&conns);
+    assert_eq!((unknown.unweighed.0, unknown.without_weight), (before.unweighed.0, vec!["UNKNOWN".to_string()]));
+}

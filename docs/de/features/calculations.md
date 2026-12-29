@@ -25,7 +25,10 @@ die ihre Funktionsdefinition angibt (*Strom fließt durch*,
 eines Geräts ist die der Einspeisung zugewandte: die ungeraden Bezeichnungen (1, 3, 5),
 die geraden (2, 4, 6) eines Geräts, das an ihnen eingespeist wird, etwa eines umgedreht
 eingebauten Sicherungslasttrennschalters; `L1` / `T1` und `1/L1` / `2/T1` gelten als 1 und 2.
-Ein Gerät, dessen Bezeichnungen keine Seite zeigen, ist *Nicht nachgewiesen*. Eine Leitung, die
+Ein Gerät, dessen Bezeichnungen keine Seite zeigen, ist *Nicht nachgewiesen*. Ebenso ein
+Betriebsmittel an einer Phase oder einem Pluspotential, das mit einem Symbol des Projekts gezeichnet ist und von dem weder
+das Symbol noch eine Funktionsdefinition sagt, was für eines es ist: in seinen Eigenschaften eine
+Funktionsdefinition zuweisen. Eine Leitung, die
 an einer kleineren Schutzeinrichtung endet – ein Abzweig von einer Sammelschiene zu
 einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
 (IEC 60364-4-43, 433.2.2), es sei denn, sie speist auch einen Kontakt oder Schalter, dem

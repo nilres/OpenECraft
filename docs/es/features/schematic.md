@@ -343,6 +343,13 @@ distribución de montaje lista cada dispositivo con identificador, los que no ti
 página y la columna de sus funciones principales. Las columnas de la leyenda son entonces más anchas y las vistas pueden
 quedar a una escala menor. Comando: `set_cross_references --panel_legend true`.
 
+*Las funciones principales remiten a sus dispositivos en la lista de dispositivos* añade a las referencias cruzadas de una
+función principal la página y la columna de la fila del dispositivo en las páginas de informe con la lista de
+dispositivos, con *También las funciones auxiliares* también a las de una función auxiliar; desactivado en un proyecto
+nuevo. Un dispositivo se nombra una vez por lista, en su primera fila. El prefijo de las páginas de informe marca estas
+referencias, por ejemplo `>7.1`. La lista muestra el camino de vuelta en su columna *Ubicación*. Comando:
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
 *Referencia cruzada manual* (`function.manual_cross_reference`) en la pestaña *Propiedades* de una función es un texto
 de una o varias líneas escrito antes de las referencias automáticas, por ejemplo el lugar en un documento fuera del
 proyecto. También se muestra donde estas están desactivadas con *Nunca*; un punto de interrupción tiene en su lugar su
@@ -1158,6 +1165,13 @@ cualquier carácter; un archivo nombrado según él recibe `_` en lugar de los c
 rechazan los sistemas de archivos y de `;` (`\ / : * ? " < > | ;`), y la línea de
 comandos rechaza un nombre dado al archivo de una copia que contenga alguno, con la lista
 de esos caracteres. No se sobrescribe nada.
+*Archivo › Copia de rescate…* guarda una copia de un proyecto que no se puede guardar o
+abrir porque contiene números que ningún archivo puede contener (NaN, infinito,
+demasiado grande para el campo): el proyecto abierto o, si no, un archivo que elija; un
+proyecto que no se abre por este motivo la ofrece por sí mismo. Lo dibujado recibe el
+valor predeterminado de su campo, un valor que puede quedar «sin definir» queda sin
+definir y cualquier otro valor se pide. La copia enumera lo sustituido en su propiedad de
+proyecto `Replaced values`; línea de comandos: `rescue_project`.
 
 ## Almacenamiento
 

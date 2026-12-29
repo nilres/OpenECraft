@@ -6,23 +6,74 @@ use std::fmt::{self, Display, Write};
 
 /// The path of the first number in `value` that is not finite (`pages[1].symbols[0].pos.x`), as the fields are written.
 pub fn first_not_finite<T: Serialize + ?Sized>(value: &T) -> Option<String> {
-    let mut look = Look { path: Vec::new(), found: Vec::new(), all: false };
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: false, skip: &[], places: None };
     _ = value.serialize(&mut look);
     look.found.pop()
 }
+
+/// The paths of all numbers in `value` that are not finite.
+pub fn all_not_finite<T: Serialize + ?Sized>(value: &T) -> Vec<String> {
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: None };
+    _ = value.serialize(&mut look);
+    look.found
+}
+
+/// [`all_not_finite`], each with whether it is negative.
+pub fn all_not_finite_signed<T: Serialize + ?Sized>(value: &T) -> Vec<(String, bool)> {
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: Some(Vec::new()) };
+    _ = value.serialize(&mut look);
+    look.found.into_iter().zip(look.places.unwrap_or_default().into_iter().map(|(_, negative)| negative)).collect()
+}
+
+/// [`all_not_finite`] without looking into the fields named `skip`, at whatever depth they stand.
+pub fn all_not_finite_beside<T: Serialize + ?Sized>(value: &T, skip: &'static [&'static str]) -> Vec<String> {
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip, places: None };
+    _ = value.serialize(&mut look);
+    look.found
+}
+
+/// `value` as JSON with a number too large for its field where one is not finite, which reads back as infinite through
+/// [`serde_json::Value`] with its sign; none when it has no such number or cannot be written.
+pub fn json_with_odd<T: Serialize + ?Sized>(value: &T) -> Option<serde_json::Value> {
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: Some(Vec::new()) };
+    value.serialize(&mut look).ok()?;
+    let places = look.places.filter(|places| !places.is_empty())?;
+    let mut json = serde_json::to_value(value).ok()?;
+    for (steps, negative) in &places {
+        let at = steps.iter().try_fold(&mut json, |v, step| match step {
+            Step::Field(name) => v.get_mut(*name),
+            Step::Key(name) => v.get_mut(name.as_str()),
+            Step::Index(i) => v.get_mut(*i),
+        })?;
+        *at = serde_json::Value::from(if *negative { -TOO_LARGE } else { TOO_LARGE });
+    }
+    Some(json)
+}
+
+/// Reads JSON that may hold numbers too large for their fields ([`json_with_odd`]).
+pub fn read_with_odd<T: serde::de::DeserializeOwned>(text: &[u8]) -> Result<T, serde_json::Error> {
+    serde_json::from_slice(text).or_else(|e| {
+        let odd = std::str::from_utf8(text).is_ok_and(|text| text.contains("1e300") || text.contains("1e+300"));
+        if odd { serde_json::from_value(serde_json::from_slice(text)?).map_err(|_| e) } else { Err(e) }
+    })
+}
+
+/// Whether the JSON `text` may hold the value `null`, which is how a number that is not finite is written; the word in a text
+/// (German for zero) is none.
+pub fn holds_null(text: &str) -> bool {
+    text.match_indices("null").any(|(at, _)| text[..at].trim_end().ends_with([':', ',', '[']) || at == 0)
+}
+
+/// What stands for a number that is not finite in the JSON of [`json_with_odd`].
+pub const TOO_LARGE: f64 = 1e300;
 
 /// The path of a number that is not finite in `after` and was not in `before`: `None` when each of them stood in such a
 /// field before, at whatever place of its lists, so that what holds one already can still be changed.
 pub fn first_brought<T: Serialize + ?Sized>(before: Option<&T>, after: &T) -> Option<String> {
     let first = first_not_finite(after)?;
     let Some(before) = before else { return Some(first) };
-    let all = |value: &T| {
-        let mut look = Look { path: Vec::new(), found: Vec::new(), all: true };
-        _ = value.serialize(&mut look);
-        look.found
-    };
-    let mut had = all(before).iter().map(|path| field_of(path)).collect::<Vec<_>>();
-    all(after).into_iter().find(|path| {
+    let mut had = all_not_finite(before).iter().map(|path| field_of(path)).collect::<Vec<_>>();
+    all_not_finite(after).into_iter().find(|path| {
         let field = field_of(path);
         had.iter().position(|had| *had == field).map(|i| had.swap_remove(i)).is_none()
     })
@@ -37,6 +88,7 @@ fn field_of(path: &str) -> String {
     }).collect()
 }
 
+#[derive(Clone)]
 enum Step {
     Field(&'static str),
     Key(String),
@@ -48,12 +100,19 @@ struct Look {
     path: Vec<Step>,
     found: Vec<String>,
     all: bool,
+    /// Names of fields it does not look into.
+    skip: &'static [&'static str],
+    /// The places found and whether the number is negative, where they are asked for.
+    places: Option<Vec<(Vec<Step>, bool)>>,
 }
 
 impl Look {
-    fn number(&mut self, finite: bool) -> Result<(), Stop> {
-        if finite {
+    fn number(&mut self, v: f64) -> Result<(), Stop> {
+        if v.is_finite() {
             return Ok(());
+        }
+        if let Some(places) = &mut self.places {
+            places.push((self.path.clone(), v < 0.0));
         }
         self.found.push(self.text());
         if self.all { Ok(()) } else { Err(Stop::Found) }
@@ -73,6 +132,14 @@ impl Look {
     }
 
     fn at<T: Serialize + ?Sized>(&mut self, step: Step, value: &T) -> Result<(), Stop> {
+        let name = match &step {
+            Step::Field(name) => name,
+            Step::Key(name) => name.as_str(),
+            Step::Index(_) => "",
+        };
+        if self.skip.contains(&name) {
+            return Ok(());
+        }
         self.path.push(step);
         value.serialize(&mut *self)?;
         self.path.pop();
@@ -124,11 +191,11 @@ impl<'a> ser::Serializer for &'a mut Look {
         serialize_unit_struct: &'static str);
 
     fn serialize_f32(self, v: f32) -> Result<(), Stop> {
-        self.number(v.is_finite())
+        self.number(f64::from(v))
     }
 
     fn serialize_f64(self, v: f64) -> Result<(), Stop> {
-        self.number(v.is_finite())
+        self.number(v)
     }
 
     fn serialize_none(self) -> Result<(), Stop> {

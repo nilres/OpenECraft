@@ -881,9 +881,14 @@ impl App {
                     d.take_part(&self.session.prj, &self.parts_db, &c.number);
                     return self.small_windows(ctx);
                 }
-                let done = match &c.replace {
-                    Some(old) => replace_part(&mut self.session, &self.parts_db, &c.tag, old, &c.number),
-                    None => assign_part(&mut self.session, &self.parts_db, &c.tag, &c.number, &c.accessories),
+                let done = match (&c.terminals, &c.replace) {
+                    (Some(t), _) => set_terminal_part(&mut self.session, &self.parts_db, &c.tag, t.ids.as_deref(), Some(&c.number)).map(|note| {
+                        if let Some(note) = note {
+                            self.notify_warning(ctx, note);
+                        }
+                    }),
+                    (None, Some(old)) => replace_part(&mut self.session, &self.parts_db, &c.tag, old, &c.number),
+                    (None, None) => assign_part(&mut self.session, &self.parts_db, &c.tag, &c.number, &c.accessories),
                 };
                 if let Err(e) = done {
                     self.notify_error(ctx, e);
@@ -920,10 +925,12 @@ impl App {
         self.arrange_windows(ctx);
         self.copied_folder_window(ctx);
         self.copy_project_window(ctx);
+        self.rescue_window(ctx);
         self.git_clone_window(ctx);
         self.save_macro_dialog(ctx);
         self.new_strip_dialog(ctx);
         self.generate_terminals_dialog(ctx);
+        self.optimize_terminals_dialog(ctx);
         self.generate_functions_dialog(ctx);
         self.macro_properties_dialog(ctx);
         self.save_template_window(ctx);

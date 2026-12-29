@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Symbolen in bulk vervangen
 Bundle Ø	Bundel-Ø
 Bus	Bus
-Bus system	Bussysteem
 Bus systems	Bussystemen
 Bus topology	Bustopologie
 Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van goten en rails
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Leeg: de titel van het rapport
 Enclosure system	Behuizingssysteem
 Enclosure {} added	Behuizing {} toegevoegd
 Enclosure {} added in room {}	Behuizing {} toegevoegd in ruimte {}
-Enclosure {} kg, mounted parts {} kg	Behuizing {} kg, ingebouwde onderdelen {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Behuizingen (+CAB1), apparaten (-M1) en machineplaatsen (+M1) bij de knooppunten
 Enclosures and rooms	Behuizingen en ruimten
 Enclosures, devices to place and placed devices	Kasten, te plaatsen en geplaatste apparaten
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Aanduidingen van het structuurbeheer
 Identifying letters	Kenletters
 Illuminance outside	Verlichtingssterkte buiten
 Image drawn when the part has no picture	Afbeelding die getekend wordt als het artikel geen afbeelding heeft
-Images (PNG, JPEG)	Afbeeldingen (PNG, JPEG)
 Image…	Afbeelding…
 Import AutomationML…	AutomationML importeren…
 Import CSV / Excel…	CSV / Excel importeren…
@@ -3831,7 +3828,6 @@ taken over	overgenomen
 the device before it	het apparaat ervoor
 the project data (page list, devices, settings)	de projectgegevens (paginalijst, apparaten, instellingen)
 then	dan
-unknown	onbekend
 unsaved	niet opgeslagen
 used {} times	{} keer gebruikt
 value set…	waardenset…
