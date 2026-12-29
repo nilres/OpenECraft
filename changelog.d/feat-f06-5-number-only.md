@@ -1,0 +1,2 @@
+- **Definition points for the wire number only:** *Only the wire number* in the properties of a connection definition point (`number_only` of its commands) lets it give nothing but the number: it refuses other values, and the connection keeps its colour, cross-section and cable core.
+- **Cable cores and the Connections pane:** a colour or another value typed for a connection of a cable that had no connection definition point no longer takes its cable core away.

@@ -1,5 +1,5 @@
 //! The filter of a view as lines to fill in (F23.5): a property, an operator and a value each, all of
-//! them or any of them. They are written as an expression of the format language and read back from it,
+//! them or any of them, with brackets of further lines and lines switched off. They are written as an expression of the format language and read back from it,
 //! so that a view has one filter however it was made; one that is no such lines stays an expression.
 
 use openecraft_core::format_lang::{parse, print, Bin, Expr, Kind, Un};
@@ -43,14 +43,41 @@ pub struct Criterion {
     pub value: String,
     /// The line holds where the comparison does not.
     pub not: bool,
+    /// Kept in the filter without a say in it.
+    pub off: bool,
 }
 
-/// The lines of a filter.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+/// A line of a filter, or a bracket of lines in its place.
+#[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
+#[serde(try_from = "serde_json::Value")]
+pub enum Line {
+    One(Criterion),
+    Bracket(Criteria),
+}
+
+impl TryFrom<serde_json::Value> for Line {
+    type Error = serde_json::Error;
+
+    /// What has `criteria` is a bracket.
+    fn try_from(v: serde_json::Value) -> Result<Line, serde_json::Error> {
+        if v.get("criteria").is_some() {
+            serde_json::from_value(v).map(Line::Bracket)
+        } else {
+            serde_json::from_value(v).map(Line::One)
+        }
+    }
+}
+
+/// The lines of a filter or of a bracket in it.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
 pub struct Criteria {
-    pub lines: Vec<Criterion>,
+    #[serde(rename = "criteria")]
+    pub lines: Vec<Line>,
     /// One line is enough; else all of them have to hold.
     pub any: bool,
+    /// A bracket kept in the filter without a say in it.
+    pub off: bool,
 }
 
 /// A text as the format language writes it.
@@ -86,7 +113,7 @@ impl Criterion {
         if let Kind::Unary(Un::Not, inner) = &e.kind {
             return Some(Criterion { not: true, ..Criterion::read(inner)? });
         }
-        let line = |property: &Expr, operator, value: String| Some(Criterion { property: path(property)?, operator, value, not: false });
+        let line = |property: &Expr, operator, value: String| Some(Criterion { property: path(property)?, operator, value, ..Default::default() });
         match &e.kind {
             Kind::Call(name, args) if name == "contains" => match (&args.first()?.value.kind, &args.get(1)?.value.kind) {
                 (Kind::Call(lower, of), Kind::Text(v)) if lower == "lower" => line(&of.first()?.value, Operator::Contains, v.clone()),
@@ -129,11 +156,71 @@ fn path(e: &Expr) -> Option<String> {
     matches!(e.kind, Kind::Path(_)).then(|| print(e))
 }
 
+/// The line a `true or …` or `false and …` switches off.
+fn switched_off(e: &Expr) -> Option<&Expr> {
+    match &e.kind {
+        Kind::Binary(Bin::Or, x, line) if matches!(x.kind, Kind::Bool(true)) => Some(line),
+        Kind::Binary(Bin::And, x, line) if matches!(x.kind, Kind::Bool(false)) => Some(line),
+        _ => None,
+    }
+}
+
+impl Line {
+    /// The line as an expression, and whether it has a say; `None` while it says nothing.
+    fn write(&self) -> Option<(String, bool)> {
+        match self {
+            Line::One(c) => Some((c.expression()?, !c.off)),
+            Line::Bracket(c) => c.write().map(|(e, on)| (format!("({e})"), on && !c.off)),
+        }
+    }
+
+    fn read(e: &Expr) -> Option<Line> {
+        if let Some(line) = switched_off(e) {
+            return match Line::read(line)? {
+                Line::One(c) if !c.off => Some(Line::One(Criterion { off: true, ..c })),
+                // A bracket whose lines are all off is so without being switched off itself.
+                Line::Bracket(c) if !c.off => Some(Line::Bracket(Criteria { off: c.has_a_say(), ..c })),
+                _ => None,
+            };
+        }
+        if let Some(c) = Criterion::read(e) {
+            return Some(Line::One(c));
+        }
+        let Kind::Binary(op @ (Bin::And | Bin::Or), ..) = e.kind else { return None };
+        let mut parts = Vec::new();
+        split(e, op, &mut parts);
+        if parts.len() < 2 {
+            return None;
+        }
+        let lines: Option<Vec<Line>> = parts.into_iter().map(Line::read).collect();
+        Some(Line::Bracket(Criteria { lines: lines?, any: op == Bin::Or, off: false }))
+    }
+
+    fn has_a_say(&self) -> bool {
+        match self {
+            Line::One(c) => !c.off,
+            Line::Bracket(c) => !c.off && c.has_a_say(),
+        }
+    }
+}
+
 impl Criteria {
     /// The filter of a view; empty without a line that says something.
     pub fn expression(&self) -> String {
-        let lines: Vec<String> = self.lines.iter().filter_map(Criterion::expression).collect();
-        lines.join(if self.any { " or " } else { " and " })
+        self.write().map(|(e, _)| e).unwrap_or_default()
+    }
+
+    fn has_a_say(&self) -> bool {
+        self.lines.iter().any(Line::has_a_say)
+    }
+
+    fn write(&self) -> Option<(String, bool)> {
+        let lines: Vec<(String, bool)> = self.lines.iter().filter_map(Line::write).collect();
+        let on = lines.iter().any(|(_, on)| *on);
+        // A line switched off leaves the others as they are; with all of them off everything is listed.
+        let off = if self.any && on { "false and" } else { "true or" };
+        let lines: Vec<String> = lines.into_iter().map(|(e, on)| if on { e } else { format!("({off} {e})") }).collect();
+        (!lines.is_empty()).then(|| (lines.join(if self.any { " or " } else { " and " }), on))
     }
 
     /// The lines of a filter; `None` when it is an expression they cannot say.
@@ -142,24 +229,21 @@ impl Criteria {
             return Some(Criteria::default());
         }
         let whole = parse(filter).ok()?;
-        let same = |c: &Criteria| parse(&c.expression()).is_ok_and(|e| print(&e) == print(&whole));
-        [Bin::And, Bin::Or].into_iter().find_map(|joined| {
-            let mut parts = Vec::new();
-            split(&whole, joined, &mut parts);
-            let lines: Option<Vec<Criterion>> = parts.into_iter().map(Criterion::read).collect();
-            // Alternatives of one property are one line, also beside others.
-            Some(Criteria { lines: lines?, any: joined == Bin::Or }).filter(same)
-        })
+        let read = match Line::read(&whole)? {
+            Line::Bracket(c) if !c.off => c,
+            line => Criteria { lines: vec![line], ..Default::default() },
+        };
+        parse(&read.expression()).is_ok_and(|e| print(&e) == print(&whole)).then_some(read)
     }
 }
 
-/// The operands of a chain of `op`, but for the pair of a comparison and its guard and the alternatives
-/// of one property, which are one line.
+/// The operands of a chain of `op`, but for the pair of a comparison and its guard, the alternatives of
+/// one property and a line switched off, which are one line. A chain in brackets behind another stays one.
 fn split<'a>(e: &'a Expr, op: Bin, out: &mut Vec<&'a Expr>) {
     match &e.kind {
-        Kind::Binary(b, x, y) if *b == op && !guarded(x, y) && !(op == Bin::Or && Criterion::read(e).is_some()) => {
+        Kind::Binary(b, x, y) if *b == op && !guarded(x, y) && switched_off(e).is_none() && !(op == Bin::Or && Criterion::read(e).is_some()) => {
             split(x, op, out);
-            split(y, op, out);
+            out.push(y);
         }
         _ => out.push(e),
     }

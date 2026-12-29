@@ -1,5 +1,5 @@
 use super::*;
-use crate::editor::tests::{button, drag, frame, key, SCREEN};
+use crate::editor::tests::{button, drag, frame, frame_with, key, SCREEN};
 use openecraft_core::panel::{Face, ItemKind};
 
 /// The demo with its mounting layout page, a device on a rail there and the rail.
@@ -108,4 +108,27 @@ fn a_locked_page_and_a_viewer_change_nothing() {
         assert_eq!(prj.layout.enclosures[ei].items, before);
         assert!(ed.mounted_selection(&prj, page).is_empty());
     }
+}
+
+/// Roadmap F07.5: Ctrl + click on a reference of the legend opens the page of the main function.
+#[test]
+fn ctrl_click_on_a_reference_of_the_legend_leads_to_the_main_function() {
+    let (mut prj, page, ..) = demo();
+    prj.xref.panel_mains = true;
+    let (ctx, mut ed) = ready(&mut prj, page);
+    let idx = Index::build(&prj);
+    let targets = mounting_page::reference_targets(&prj, &idx, page);
+    assert!(targets.len() > 5);
+    for (r, to, id) in &targets {
+        assert_eq!(ed.link_at(&prj, &idx, page, r.center()), Some((*to, *id)));
+        assert!(prj.pages[*to].symbols.iter().any(|s| s.id == *id));
+    }
+    let (r, to, id) = targets[0];
+    let s = ed.w2s(SCREEN, r.center());
+    let ctrl = egui::Modifiers::COMMAND | egui::Modifiers::CTRL;
+    let press = |pressed| egui::Event::PointerButton { pos: s, button: PointerButton::Primary, pressed, modifiers: ctrl };
+    frame_with(&mut ed, &ctx, &mut prj, page, vec![egui::Event::PointerMoved(s)], ctrl);
+    frame_with(&mut ed, &ctx, &mut prj, page, vec![press(true)], ctrl);
+    let out = frame_with(&mut ed, &ctx, &mut prj, page, vec![press(false)], ctrl);
+    assert_eq!(out.goto, Some((to, id)));
 }

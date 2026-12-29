@@ -9,7 +9,7 @@ fn a_filtered_copy_of_a_built_in_view_is_one_step_and_the_pane_can_show_it() {
     let shown = views.shown(&plugins, &session.prj, ReportRoot::Device);
     let mut st = ViewFilter::new(&session.prj, &shown);
     assert!(st.copy && st.text.is_none() && st.lines.lines.len() == 1);
-    st.lines.lines[0] = Criterion { property: "device.tag".into(), operator: Operator::Is, value: "-K*".into(), not: false };
+    st.lines.lines[0] = Line::One(Criterion { property: "device.tag".into(), operator: Operator::Is, value: "-K*".into(), ..Default::default() });
     let rev = session.history.rev;
     let name = st.save(&mut session, &plugins).unwrap();
     assert_eq!(session.history.rev, rev + 1);
@@ -35,4 +35,24 @@ fn an_expression_the_lines_cannot_say_is_edited_as_text() {
     assert!(!click(&ctx, "As an expression", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &prj)));
     assert!(st.text.is_some() && st.error.is_some());
     assert!(click(&ctx, "Save", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &prj)));
+}
+
+#[test]
+fn a_bracket_and_a_line_switched_off_are_kept_with_the_view() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let shown = pane_views::PaneViews::default().shown(&plugins, &session.prj, ReportRoot::Device);
+    let mut st = ViewFilter::new(&session.prj, &shown);
+    let is = |v: &str| Line::One(Criterion { property: "device.tag".into(), operator: Operator::Is, value: v.into(), ..Default::default() });
+    st.lines.lines[0] = is("-K*");
+    let ctx = egui::Context::default();
+    click(&ctx, "Add bracket", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session.prj));
+    let Line::Bracket(b) = &mut st.lines.lines[1] else { panic!("no bracket") };
+    assert!(b.any && b.lines.len() == 1, "joined the other way, with a line to fill in");
+    b.lines = vec![is("*1"), Line::One(Criterion { property: "device.location".into(), operator: Operator::Empty, ..Default::default() })];
+    let Line::One(c) = &mut st.lines.lines[0] else { unreachable!() };
+    c.off = true;
+    let name = st.save(&mut session, &plugins).unwrap();
+    let def = session.prj.forms.view_defs.iter().find(|d| d.name == name).unwrap();
+    assert_eq!(ViewFilter::new(&session.prj, def).lines, st.lines);
 }

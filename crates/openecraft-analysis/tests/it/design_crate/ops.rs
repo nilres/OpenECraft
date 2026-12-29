@@ -1388,6 +1388,10 @@ fn a_pasted_bundle_never_joins_another_one_silently() {
     assert_eq!(pasted(&both, &m.resolve(&BTreeMap::new()), PasteTags::New), "B2");
     assert_eq!(pasted(&Project::default(), &m.resolve(&BTreeMap::new()), PasteTags::New), "B1", "the name is free");
     assert_eq!(pasted(&bundle(&[(11, "1")]), &one_end, PasteTags::New), "B2", "the bundle of another project");
+    // Asked for only where the answer makes a difference.
+    let mut asking = both.clone();
+    asking.device_tags.paste_ask = true;
+    assert_eq!([&both, &asking].map(|prj| [&one_end, &all].map(|clip| asks_for_tags(prj, clip))), [[false, false], [false, true]]);
     // Cut, an end comes back to the other one, and the whole bundle is the same.
     for cut in [vec![1], vec![1, 2]] {
         let mut prj = both.clone();

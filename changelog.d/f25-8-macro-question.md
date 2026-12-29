@@ -1,0 +1,1 @@
+- **Question at macros and Multiple copy:** with *Ask at each paste* in *Device tags…*, inserting a macro (from the Macros pane or the insert center) and *Multiple copy…* ask for the tags of the devices too. Tags chosen beside a macro go before the question.

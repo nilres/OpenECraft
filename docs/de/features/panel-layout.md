@@ -305,6 +305,17 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 
+## Anordnen, zusammenschieben und einpassen
+
+Die Layouteigenschaften mehrerer gewählter Elemente richten sie aus, verteilen sie gleichmäßig und
+**schieben sie zusammen**: aneinander nach links, rechts, oben oder unten, mit einem Abstand. Das äußerste
+Element an diesem Ende bleibt, und Elemente verschiedener Reihen werden Reihe für Reihe zusammengeschoben.
+*Einpassen zwischen* verlängert oder kürzt die gewählten Schienen, Kabelkanäle und Sammelschienen an
+beiden Enden bis zum nächsten Kabelkanal in ihrem Weg, sonst bis zum Rand, mit einem Abstand; was auf ihnen
+montiert ist, bleibt, wo es ist. *Länge* gibt allen eine Länge. Der Befehl ist `arrange_panel_items` mit
+den Aktionen `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`,
+`fit_top`, `fit_bottom` (nur ein Ende) und `length`.
+
 ## Kollisions- und Grenzprüfungen
 
 Überlappungen, außerhalb der Platte, zu tief für das Gehäuse einschließlich eines
@@ -486,6 +497,14 @@ Längen, ab denen eine Kante einen, zwei oder drei erhält (`machining_strategy 
 Das Werkzeug wird über jedem Steg abgehoben, er ist also so dick wie das Blech. Ein Viertel eines
 Kreises zählt als Kante. Hielten nur ein oder zwei Stege ein Teil, erhält jede ihrer Kanten einen mehr, damit es nicht kippt. Der Plan und das Fenster zählen die Stege (`tabs`), die von Hand entfernt
 werden, und nennen einen Ausschnitt, der keinen Platz für einen hat. Genibbelte Ausschnitte erhalten keine.
+
+*Nacharbeitsprogramm* macht zu jedem Programm, das Haltestege lässt, ein zweites (`machining_strategy
+rework=true`, `cnc_program rework=true`). Es fräst nur dort, wo die Stege waren, sodass kein Rest von
+ihnen abzufeilen ist. **Es schneidet die Stege, sodass ein Teil, das noch im Blech ist, sich löst:
+Brechen Sie es vorher heraus oder halten Sie es.** Das Programm hält dafür an, bevor es beginnt, und das
+Fenster sagt es. Sein Name endet auf `_rework` oder wie Sie es festlegen. Eine Vorlage braucht einen Abschnitt
+`[rework]` mit dem Halt, und der Plan sagt, wenn sie keinen hat. Stanzmaschinen und CSV-Listen haben keine
+Nacharbeit.
 
 Eine Maschine, deren Steuerung etwas anderes verlangt, erhält ein eigenes Programmformat: *Eigene
 Vorlage* als Format (`set_cnc_machine dialect=template template="…"`), das mit dem ISO-Format als

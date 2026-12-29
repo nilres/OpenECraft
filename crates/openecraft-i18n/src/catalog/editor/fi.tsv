@@ -1342,7 +1342,6 @@ Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
 Edit scheme…	Muokkaa mallia…
-Edit symbol	Muokkaa symbolia
 Edit template	Muokkaa mallia
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Muokkaa kaapelin johdinluetteloa tai valitse toinen kaapeli ja kohdista sitten ylitetyt johtimet. Aiemmat kohdistukset on muutettava erikseen johtimen ominaisuuksissa.
 Editable copy of this plot frame	Tämän piirustuskehyksen muokattava kopio
@@ -1444,6 +1443,10 @@ Export library…	Vie kirjasto…
 Export macros (JSON)…	Vie makrot (JSON)…
 Export marking (CSV)…	Vie merkinnät (CSV)…
 Export marking (Excel)…	Vie merkinnät (Excel)…
+Export profile	Vientiprofiili
+Export profile {} deleted	Vientiprofiili {} poistettu
+Export profile {} saved	Vientiprofiili {} tallennettu
+Export profile {} saved, without the password	Vientiprofiili {} tallennettu ilman salasanaa
 Export profiles of the project	Projektin vientiprofiilit
 Export settings…	Vie asetukset…
 Export symbol table (CSV)…	Vie symbolitaulukko (CSV)…
@@ -1954,6 +1957,7 @@ Keep the values	Säilytä arvot
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Tallentaa asetukset tällä nimellä samannimisen profiilin asetusten tilalle; salasanaa ei koskaan tallenneta
 Kept as	Säilytetty muodossa
 Kept changes	Säilytetyt muutokset
 Kept in the file and written back, but this version cannot show them	Säilytetään tiedostossa ja kirjoitetaan takaisin, mutta tämä versio ei voi näyttää niitä
@@ -4079,6 +4083,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kotelon vasen puoli on valitun kotelon oikeaa puolta vasten; johdot kulkevat niiden välillä kaapelin läpivientiaukkojen kautta
 The enclosures bayed with this one beside it, as they stand in the line-up	Tähän koteloon liitetyt kotelot sen vieressä, kuten ne seisovat rivissä
 The endpoint cannot start: {}	Päätepiste ei voi käynnistyä: {}
+The export profile {} belongs to another export: choose another name	Vientiprofiili {} kuuluu toiseen vientiin: valitse toinen nimi
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Kaapin pinta, jonka kanssa levy on yhdensuuntainen: sen paikka ja etäisyys mitataan sillä pinnalla ja siitä
 The file changes nothing	Tiedosto ei muuta mitään
 The file could not be imported as parts.	Tiedostoa ei voitu tuoda osina.
@@ -4313,6 +4318,7 @@ The service answered with an error: {}	Palvelu vastasi virheellä: {}
 The service cannot be reached: {}	Palveluun ei saada yhteyttä: {}
 The service is busy or the limit of the account is reached ({}): {}	Palvelu on varattu tai tilin raja on saavutettu ({}): {}
 The service refused the key ({}): {}	Palvelu hylkäsi avaimen ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Tämän ikkunan asetukset tallennettuina projektiin nimellä; Tiedosto › Vienti ja komentorivi tekevät viennin niillä
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Osuus päivänvalosta, jonka lika jättää ikkunoiden lasille: 0,9 puhdistetuille ikkunoille, 1 puhtaalle lasille
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Kankaan aukkojen osuus: siellä valo menee suoraan läpi, ja aurinko sen mukana
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Käyttötuntien osuus, jolloin pelkkä päivänvalo saavuttaa vaaditun valaistusvoimakkuuden, keskimäärin työtasolla
@@ -4490,7 +4496,6 @@ Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
 Unplaced ({})	Sijoittamattomat ({})
 Unreadable property values	Lukukelvottomat ominaisuusarvot
-Unresolved placements ({})	Selvittämättömät sijoitukset ({})
 Unused schemes: {}	Käyttämättömät mallit: {}
 Up	Ylös
 Update all	Päivitä kaikki

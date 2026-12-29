@@ -187,7 +187,7 @@ fn wavy_outlines_of_every_kind_are_followed() {
 }
 
 fn milled(kind: OpKind) -> Operation {
-    Operation { seq: 1, item: 1, tool: Some(1), pos: p(500.0, 500.0), kind, tabs: Vec::new() }
+    Operation { seq: 1, item: 1, tool: Some(1), pos: p(500.0, 500.0), kind, tabs: Vec::new(), rework: false }
 }
 
 const FROM: [f32; 3] = [100.0, 400.0, 800.0];
@@ -251,4 +251,22 @@ fn a_tab_keeps_its_width_and_the_rest_is_cut() {
 fn a_path_without_tabs_stays_one_piece() {
     let path = path(&opening(80.0, 40.0, 30.0, 10.0), 6.0).unwrap();
     assert_eq!(pieces(&path, &[]), [path]);
+}
+
+#[test]
+fn a_rework_cuts_the_tabs_and_nothing_else() {
+    let o = Opening { shape: Default::default(), ..opening(400.0, 300.0, 20.0, 15.0) };
+    let path = path(&o, 6.0).unwrap();
+    let tabs = tabs(&path, 6.0, 2.0, [100.0, 250.0, 500.0]).unwrap();
+    assert!(tabs.len() >= 4);
+    let (cut, rework) = (pieces(&path, &tabs), tab_pieces(&path, &tabs));
+    assert_eq!(rework.len(), tabs.len());
+    for (piece, [from, to]) in rework.iter().zip(&tabs) {
+        assert!((length(piece) - (to - from)).abs() < 1e-2);
+        // It goes in where the first cut ended and ends where that went on: the tool plunges into the open slot.
+        assert!(cut.iter().any(|c| c.last().unwrap().to.dist(piece[0].to) < 1e-2));
+        assert!(cut.iter().any(|c| c[0].to.dist(piece.last().unwrap().to) < 1e-2));
+    }
+    let all: f32 = cut.iter().chain(&rework).map(|p| length(p)).sum();
+    assert!((all - length(&path)).abs() < 0.05);
 }

@@ -188,8 +188,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, the rules for the wiring order of nets
 /// ([`wiring_rules`]), the order a release keeps ([`revision::Revision::wiring`]) and what cables show as their ends
 /// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]), the standard cable
-/// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]) and the unit of cable lengths
-/// ([`WireSettings::cable_length_unit`]), which it would drop on a save, as it would the earth resistance of the supply
+/// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]), the unit of cable lengths
+/// ([`WireSettings::cable_length_unit`]) and the colour of cable cores ([`WireSettings::core_colors`]), which it would drop on a save, as it would the earth resistance of the supply
 /// ([`electrical::Supply::earth_resistance`]). A safety subsystem can be without a category and state an identical second
 /// channel ([`safety::Subsystem`]), both left out where they say nothing: 0.1.8 would read a missing category as category 3. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
@@ -235,12 +235,13 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// The bus systems have further kinds ([`devdesc::BusKind`], roadmap F10.3), which the builds before cannot read, and a
-/// station and a bus port network data ([`plc_hw::PortNet`]), which they would drop on a save. The
+/// station and a bus port network data ([`plc_hw::PortNet`]), and a card plugged into its head station bus ports managed
+/// there ([`PlcCard::ports_at_head`]), which they would drop on a save. The
 /// project has schemes of the numbering with PLC data ([`plc_hw::numbering`], F10.11) and a format of its own for the wire numbers at PLC points
 /// ([`WireNumbering::plc_format`]), which they would drop too.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
 /// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), which the
-/// builds before cannot read, and exceptions, names of its programs, the strategy a next tool and holding tabs, a cutout a shape
+/// builds before cannot read, and exceptions, names of its programs, the strategy a next tool, holding tabs and their rework, a cutout a shape
 /// ([`panel::CutoutForm`]), which they would drop on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
@@ -3237,6 +3238,9 @@ pub struct PlcCard {
     /// Placed on or integrated in the head station of its rack, not beside it.
     #[serde(skip_serializing_if = "is_zero")]
     pub on_head: bool,
+    /// The bus ports of a card plugged into its head station are managed there, with those of the head (F10.3).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub ports_at_head: bool,
     /// Key of the card in the manual order of its rack (`sort_key`); empty: after the keyed ones, by slot.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
@@ -3376,6 +3380,12 @@ pub struct CrossRefs {
     /// cross references (roadmap F07.1); empty: all that count for cross references do.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub unreferred: Vec<(String, String)>,
+    /// Main functions refer to the places of their device on the mounting layout pages (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub panel_places: bool,
+    /// The mounting layout pages list their devices with the places of the main functions (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub panel_mains: bool,
     /// Further settings of how a reference is written (roadmap F07.4).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub format: ReferenceFormat,
@@ -3399,6 +3409,8 @@ impl Default for CrossRefs {
             contact_image_options: ContactImageOptions::default(),
             first_only: false,
             unreferred: Vec::new(),
+            panel_places: false,
+            panel_mains: false,
             format: ReferenceFormat::default(),
         }
     }
@@ -3577,6 +3589,9 @@ pub struct WireSettings {
     /// The unit the lengths of cables are entered and reported in; they are stored in metres.
     #[serde(skip_serializing_if = "is_zero")]
     pub cable_length_unit: CableLengthUnit,
+    /// The colour the cores of cables are drawn in while wires are drawn in their colour ([`Project::wire_colors`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub core_colors: CoreColors,
     /// How nets without drawn targets are wired when the software works out their order: the first rule for a net counts.
     #[serde(skip_serializing_if = "wiring_rules::WiringRules::is_empty")]
     pub wiring_rules: wiring_rules::WiringRules,
@@ -3603,6 +3618,16 @@ pub enum CoreOrder {
     Source,
     /// As [`CoreOrder::Source`], but in the order of the plug at the target where the source is none.
     PlugPins,
+}
+
+/// The colour the lines of cable cores are drawn in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CoreColors {
+    /// That of the core.
+    #[default]
+    Cable,
+    /// That of the connection, as at a wire of no cable: by its potential.
+    Potential,
 }
 
 /// The unit the lengths of cables are shown in.
@@ -3675,6 +3700,7 @@ keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
+keyed!(CoreColors { Cable => "cable", Potential => "potential" });
 keyed!(CableLengthUnit { Metre => "m", Foot => "ft" });
 keyed!(CoreOrder { Drawing => "drawing", Source => "source", PlugPins => "plug_pins" });
 keyed!(ConnectionEnd { Source => "source", Target => "target" });
@@ -4249,6 +4275,9 @@ pub struct ConnDef {
     /// With `order`: the software worked it out ([`wiring_rules`]) and may do so again; one set by hand it leaves alone.
     #[serde(skip_serializing_if = "is_zero")]
     pub worked_out: bool,
+    /// It gives the number of its connection only and holds no other value ([`ConnDef::keep_number_only`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub number_only: bool,
     /// The number is set by hand: automatic numbering keeps it.
     #[serde(skip_serializing_if = "is_zero")]
     pub fixed: bool,
@@ -4608,6 +4637,17 @@ impl ConnDef {
         self.cable_ref = Default::default();
     }
 
+    /// Makes it a point for the number only: every other value of its connection goes (a wiring order stays: it is of the net).
+    pub fn keep_number_only(&mut self) {
+        let c = std::mem::take(self);
+        *self = ConnDef {
+            id: c.id, pos: c.pos, line: c.line, t: c.t, targets: c.targets, from: c.from, to: c.to,
+            order: c.order, star: c.star, worked_out: c.worked_out,
+            number: c.number, fixed: c.fixed, hidden: c.hidden, number_only: true,
+            ..Default::default()
+        };
+    }
+
     /// Binds the point to the wire of `wires` under its place: its own line while it lies
     /// on it, else the first wire there. A point on no wire keeps its line (an orphan); a
     /// wire of no length holds none.
@@ -4772,6 +4812,10 @@ impl Project {
     /// A symbol this project can place: a built-in one, drawn as the project's standards
     /// for symbols draw it, or one of its user symbols.
     pub fn symbol(&self, key: &str) -> Option<SymbolRef> {
+        // A placeholder that only keeps its place in a list, of which a page may have thousands.
+        if key.is_empty() {
+            return None;
+        }
         self.symbol_table().get(key)
     }
 

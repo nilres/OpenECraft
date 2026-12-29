@@ -16,7 +16,7 @@ use openecraft_core::macros::{self, Macro, MacroKind, MacroLibrary};
 use openecraft_core::store::library_sync;
 use openecraft_core::properties::PropDef;
 use openecraft_core::model::*;
-use openecraft_core::ops::{Clip, PasteTags};
+use openecraft_core::ops::{Clip, PasteRule, PasteTags};
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::marking::{self, Category, Column, Scheme};
 use openecraft_core::member_order::{Move, SortBy};
@@ -44,7 +44,7 @@ pub struct EngineeringUi {
     /// Macro waiting for its name (save dialog) and the variant to save it as.
     pub saving: Option<Macro>,
     /// Macro to insert once the question about its missing property definitions is answered.
-    pub accepting: Option<(Macro, Vec<PropDef>)>,
+    pub accepting: Option<(Macro, Vec<PropDef>, PasteRule)>,
     pub saving_variant: String,
     /// Variant of the selected macro.
     pub macro_variant: String,
