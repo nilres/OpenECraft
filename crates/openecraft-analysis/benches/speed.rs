@@ -607,9 +607,14 @@ fn goal_ms(pages: usize) -> [([f64; 2], Steps); 3] {
             jobs.try_iter().for_each(drop);
             let (ms, frames) = phases::measure(|| page_and_reports_ms(&mut s, &plugins, at.page, ops));
             // The jobs of the analysis and of the tables after it tell their phases once they are over; the checks have none.
+            // An edit that changes no report has no job of the tables.
             let mut job = phases::Phases::default();
             while ["analysis", "tables"].iter().any(|name| job.get(name).is_none()) {
-                jobs.recv().expect("the jobs").iter().for_each(|(name, time)| job.add(name, time));
+                match jobs.recv_timeout(std::time::Duration::from_millis(200)) {
+                    Ok(phases) => phases.iter().for_each(|(name, time)| job.add(name, time)),
+                    Err(_) if job.get("analysis").is_some() => break,
+                    Err(e) => assert!(e == std::sync::mpsc::RecvTimeoutError::Timeout, "the jobs"),
+                }
             }
             if round > 0 {
                 times.iter_mut().zip(ms).for_each(|(all, ms)| all.push(ms));
