@@ -242,6 +242,13 @@ marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les
 manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.
 `list_cable_cores` répond de même avec `in_part` à chaque conducteur et `missing`.
 
+*Section alternative* dans les propriétés d'un câble contient une seconde valeur dans une autre unité, par exemple `16 AWG` à côté
+de `1.5 mm²`. Elle est saisie à la main ; ni le dimensionnement ni le choix des articles ne la lit. Vos propres définitions de rapport
+et les vues la lisent sous `cable.alternative_cross_section`. Le câble en bref vient de ses données : `cable.size`
+(`4G1.5 mm²` avec un conducteur de protection, sinon `4x1.5 mm²`), `cable.type_size` précédé du type sauf si celui-ci nomme déjà la
+taille, et `cable.size_length` et `cable.type_size_length` avec la longueur dans l'unité des longueurs de câbles. Sans conducteurs
+ou sans section, la taille reste vide.
+
 La *Tension assignée* d'un câble est celle de son article, ou celle saisie dans la fenêtre *Câbles* (`set_cable --voltage "300/500 V"`) ;
 de deux valeurs, celle entre les conducteurs compte. Choisir un autre article qui indique une tension efface la saisie. La vérification
 *Tension assignée des câbles* et le navigateur de câbles la comparent aux tensions des potentiels que porte le câble : une tension

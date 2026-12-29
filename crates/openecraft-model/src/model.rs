@@ -47,6 +47,7 @@ pub mod potentials;
 pub mod cable_ends;
 pub mod wiring_rules;
 pub mod cable_selection;
+pub mod cable_size;
 pub mod checks;
 pub mod mounting;
 pub mod preplanning;

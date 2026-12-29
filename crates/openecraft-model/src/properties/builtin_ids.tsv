@@ -581,3 +581,8 @@
 581	function.bus_subnet_mask
 582	function.bus_interface
 583	function.bus_logical_network
+584	cable.alternative_cross_section
+585	cable.size
+586	cable.type_size
+587	cable.size_length
+588	cable.type_size_length

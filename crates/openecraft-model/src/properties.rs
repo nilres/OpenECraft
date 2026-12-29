@@ -2897,6 +2897,10 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "cable.length" => if c.length == 0.0 { String::new() } else { num(c.length as f64) },
                 "cable.part" => c.part.clone(),
                 "cable.diameter" => if c.diameter == 0.0 { String::new() } else { num(c.diameter as f64) },
+                "cable.size" => cable_size::size(c),
+                "cable.type_size" => cable_size::type_and_size(c),
+                "cable.size_length" => cable_size::with_length(&cable_size::size(c), c, prj.wire_settings.cable_length_unit),
+                "cable.type_size_length" => cable_size::with_length(&cable_size::type_and_size(c), c, prj.wire_settings.cable_length_unit),
                 _ => return None,
             })
         }

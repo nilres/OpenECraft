@@ -225,6 +225,12 @@ is one the part does not have, and a line below the cores names those of the par
 unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
 each core and `missing`.
 
+*Alternative cross-section* in the properties of a cable holds a second value in another unit, such as `16 AWG` beside
+`1.5 mm²`. It is typed in, and neither the sizing nor the choice of parts reads it. Report definitions of your own and views read it as
+`cable.alternative_cross_section`. The cable in short comes from its data: `cable.size` (`4G1.5 mm²` with a protective core, else
+`4x1.5 mm²`), `cable.type_size` with the type before it unless the type names the size already, and `cable.size_length` and
+`cable.type_size_length` with the length in the unit of cable lengths. Without cores or a cross-section the size stays empty.
+
 The *Rated voltage* of a cable is that of its part, or the one entered in the window *Cables* (`set_cable --voltage "300/500 V"`);
 of two values the one between the conductors counts. Choosing another part that states a voltage clears the entry. The check
 *Rated voltage of cables* and the cable navigator compare it with the voltages of the potentials the cable carries: one
