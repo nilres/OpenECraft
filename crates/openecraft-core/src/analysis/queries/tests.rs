@@ -650,6 +650,79 @@ fn a_terminal_on_a_block_is_named_without_a_search_of_the_whole_project() {
     assert!(crate::netlist::pin_designation(&prj, at) != before && named(&q.ends(&prj, &conns), &prj));
 }
 
+/// A file can hold an ID twice: the first symbol of the project with it counts, here one of another device before the bottom
+/// terminal, for a terminal of a copy and for one of a strip in an enclosure.
+#[test]
+fn an_id_held_twice_names_the_first_symbol_of_the_project() {
+    for placed in [false, true] {
+        let mut prj = crate::sample::scale_project(70);
+        let terminal = |p: PinRef| {
+            let s = &prj.pages[p.page].symbols[p.sym];
+            let stands = panel::locate_symbol(&prj, s).is_some();
+            p.page > 0 && stands == placed && !s.tag.is_empty() && prj.symbol(&s.sym).is_some_and(|d| d.func == crate::symbols::Func::Terminal)
+        };
+        let at = conns_of(&prj).iter().filter(|c| c.joint.is_empty()).flat_map(|c| [c.a, c.b]).find(|p| terminal(*p)).expect("a wired terminal past the first page");
+        let id = prj.new_id();
+        let mut bottom = prj.pages[at.page].symbols[at.sym].clone();
+        (bottom.id, bottom.label) = (id, "B".into());
+        bottom.pos.x -= 1000.0;
+        let other = SymbolInst { tag: "-Q99".into(), ..bottom.clone() };
+        prj.pages.last_mut().unwrap().symbols.push(bottom);
+        let s = &mut prj.pages[at.page].symbols[at.sym];
+        (s.block, s.level) = (id, Some(2));
+        let mut q = PanelQueries::default();
+        assert_queries(&mut q, &prj, "the ID once");
+        let found = |q: &PanelQueries, prj: &Project| of_device(&q.db, &prj.pages[at.page].symbols[at.sym], id).unwrap().map(|s| s.label);
+        assert_eq!(found(&q, &prj).as_deref(), Some("B"));
+        let once = crate::netlist::pin_designation(&prj, at);
+
+        let mut after = prj.clone();
+        after.pages[0].symbols.push(other);
+        assert_becomes(&mut q, &mut prj, after, "the ID twice");
+        assert_eq!(found(&q, &prj), None, "the first one is of another device");
+        let twice = crate::netlist::pin_designation(&prj, at);
+        assert!(twice != once && q.ends(&prj, &[]).points().any(|p| p == twice), "{once}, then {twice}");
+
+        let mut after = prj.clone();
+        after.pages[0].symbols.pop();
+        assert_becomes(&mut q, &mut prj, after, "the ID once again");
+        assert_eq!(found(&q, &prj).as_deref(), Some("B"));
+    }
+}
+
+/// Two points of one device placed part by part, one placed and one not, drawn there and back: the two connections are in
+/// different groups and still make one open wire.
+#[test]
+fn two_points_of_a_device_linked_there_and_back_leave_one_wire_open() {
+    let mut prj = crate::sample::demo_project();
+    let (ei, base) = prj.layout.find_device("-K1").map(|(ei, it)| (ei, it.clone())).unwrap();
+    let items = &mut prj.layout.enclosures[ei].items;
+    items.retain(|i| i.id != base.id);
+    items.push(PanelItem { single_part: true, ..base.clone() });
+    let id = prj.new_id();
+    prj.layout.enclosures[ei].items.push(PanelItem { id, single_part: true, x: base.x + 100.0, part: "SECOND.PART".into(), ..base.clone() });
+    let mut row = prj.devices["-K1"].clone();
+    row.parts.extend(["SECOND.PART", "THIRD.PART"].map(|n| crate::parts::PartRef { number: n.into(), count: 1, ..Default::default() }));
+    prj.devices.insert("-K1".into(), row);
+    let of_k1 = |page: usize| prj.pages[page].symbols.iter().enumerate().filter(|(_, s)| s.tag == "-K1" && !s.pins.is_empty()).map(move |(sym, _)| PinRef { page, sym, pin: 0 });
+    let points: Vec<PinRef> = (0..prj.pages.len()).flat_map(of_k1).take(2).collect();
+    let (one, two) = (points[0], points[1]);
+    for (p, part) in [(one, base.part.as_str()), (two, "THIRD.PART")] {
+        prj.pages[p.page].symbols[p.sym].values.insert("function.part_number".into(), part.into());
+    }
+    let stands = |p: PinRef| panel::locate_symbol(&prj, &prj.pages[p.page].symbols[p.sym]).is_some();
+    assert!(stands(one) && !stands(two), "one point is placed, the other not");
+    let drawn = Connection { joint: Default::default(), ..conns_of(&prj)[0].clone() };
+    for (a, b) in [(one, two), (two, one)] {
+        let conns = Arc::new(vec![Connection { a, b, ..drawn.clone() }, Connection { a: b, b: a, ..drawn.clone() }]);
+        let mut q = PanelQueries::default();
+        q.sync_changed(&prj, &conns, None);
+        let ((routed, open), legacy) = (q.wiring(&prj, &conns), panel::virtual_wiring(&prj, &conns));
+        assert!(routed == legacy.0 && *open == legacy.1, "as the legacy function");
+        assert_eq!(open.len(), 1);
+    }
+}
+
 /// Rows, strips, cables, items, enclosures, pages, symbols (their place, tag, block and function) and wires changed at random,
 /// some steps taken back.
 #[test]
