@@ -14,8 +14,7 @@ fn page(id: u64, name: &str, function: &str, location: &str, tags: &[&str]) -> P
 
 /// Two pages of =A1+C1 and one of =B1+C1; -K1 lies on the first page alone, -K2 on the first two, -K3 on the last two.
 fn project() -> Project {
-    let mut prj = Project::default();
-    prj.pages = vec![page(1, "1", "A1", "C1", &["=A1+C1-K1", "=A1+C1-K2"]), page(2, "2", "A1", "C1", &["=A1+C1-K2", "=A1+C1-K3"]), page(3, "3", "B1", "C1", &["=A1+C1-K3", "=B1+C1-K9"])].into();
+    let mut prj = Project { pages: vec![page(1, "1", "A1", "C1", &["=A1+C1-K1", "=A1+C1-K2"]), page(2, "2", "A1", "C1", &["=A1+C1-K2", "=A1+C1-K3"]), page(3, "3", "B1", "C1", &["=A1+C1-K3", "=B1+C1-K9"])].into(), ..Default::default() };
     prj.sync_structure_ids();
     prj
 }

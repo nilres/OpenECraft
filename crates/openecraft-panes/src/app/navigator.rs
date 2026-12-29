@@ -17,7 +17,7 @@ pub enum PageAction {
     Table,
     Section(sections_ui::SectionAction),
     /// Another identifier for the pages below a node of the page tree.
-    Rename(page_rename_ui::Draft),
+    Rename(Box<page_rename_ui::Draft>),
     /// A page command on this page (new page after it, delete, renumber).
     Run(usize, crate::commands::Cmd),
     /// Copies the page into another open project.
@@ -341,7 +341,7 @@ impl PageTree<'_> {
                     }
                 });
                 if let Some(draft) = asked.then(draft).flatten() {
-                    action = PageAction::Rename(draft);
+                    action = PageAction::Rename(Box::new(draft));
                 }
                 action
             }
