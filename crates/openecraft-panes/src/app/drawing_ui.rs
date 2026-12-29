@@ -1611,6 +1611,11 @@ impl PropertiesState<'_> {
                 });
                 ui.end_row();
             }
+            ui.label(tr("Core pair"));
+            let r = ui.add(egui::TextEdit::singleline(&mut cd.pair).hint_text(tr("any")).desired_width(90.0));
+            r.on_hover_text(tr("Pair index of the cable cores the connection may be on: Reassign cores keeps to it, and the check reports a core of another pair"));
+            cd.pair.retain(|c| !c.is_whitespace() && c != '-');
+            ui.end_row();
         });
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));

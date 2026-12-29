@@ -255,6 +255,10 @@ orden de los conductores, sin el conductor de protección. Escribir los conducto
 artículo de cable cuyos datos los nombran (`Core pairs: 1 1 2 2`). La propiedad *Pares de conductores* del cable admite cualquier otra
 división. Cada conductor muestra su par en el navegador, y la comprobación `cable_cores` notifica un par de un solo conductor.
 
+*Par de conductores* en las propiedades de un punto de definición de conexión (`pair` de sus comandos) indica el par al que pertenece su conexión:
+Reasignar conductores, Recopilar conexiones y una línea de definición solo la ponen en un conductor de ese par, y `cable_cores` notifica un conductor
+de otro par. Si el campo queda vacío, sirve cualquier conductor.
+
 **Recopilar conexiones** en el mismo menú encuentra los hilos junto a un cable: conexiones que no están en ningún
 cable ni mazo, que no son puentes y que unen los mismos dos aparatos que una conexión dibujada del cable. Cada
 una recibe un conductor libre que sirva según las reglas anteriores; las conexiones del cable siguen en sus
