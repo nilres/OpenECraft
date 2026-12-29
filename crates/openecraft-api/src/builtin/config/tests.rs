@@ -143,14 +143,75 @@ fn a_configuration_is_generated_in_one_step_and_its_objects_name_their_component
     }
     // A second run makes no step.
     let (answer, after, steps) = attempt(&p, &prj, "generate_configuration", north.clone());
-    assert_eq!(answer.unwrap(), json!({ "instance": id, "inserted": [], "outdated": [], "errors": [] }));
+    assert_eq!(answer.unwrap(), json!({ "instance": id, "inserted": [], "changed": [], "deleted": [], "conflicts": [], "kept_devices": [], "errors": [] }));
     assert!(steps == 0 && after == prj);
     let less = step(&p, &prj, "set_config_values", json!({ "instance": "North", "values": { "pumps": 1 } }), true, &[]);
+    let listed = json!([{ "path": "pump[2]", "page": second.name, "id": second.id }]);
+    // Fewer pumps and other identifiers: one step, which undo takes back whole.
     let (answer, _, steps) = attempt(&p, &less, "generate_configuration", north.clone());
-    assert_eq!((&answer.unwrap()["outdated"], steps), (&json!([{ "path": "pump[2]", "page": second.name, "id": second.id }]), 0));
+    assert_eq!((&answer.unwrap()["deleted"], steps), (&listed, 1));
+    let fewer = step(&p, &less, "generate_configuration", north.clone(), true, &[]);
+    assert!(fewer.pages.len() == made.pages.len() + 1 && fewer.device_id("=PU1+P2-K1").is_none());
+    let moved = step(&p, &less, "set_config_values", json!({ "instance": "North", "structure": { "function": "PU9" } }), true, &[]);
+    let (answer, _, steps) = attempt(&p, &moved, "generate_configuration", north.clone());
+    let answer = answer.unwrap();
+    assert_eq!((&answer["changed"][0]["path"], &answer["deleted"], steps), (&json!("pump[1]"), &listed, 1));
+    let moved = step(&p, &moved, "generate_configuration", north.clone(), true, &[]);
+    assert_eq!(moved.pages.last().unwrap().symbols[0].tag, "=PU9+P1-K1");
+    // What was changed by hand is listed with the reason, without a step.
+    let mut edited = less.clone();
+    edited.pages.last_mut().unwrap().texts[0].text = "Mine".into();
+    let (answer, after, steps) = attempt(&p, &edited, "generate_configuration", north.clone());
+    let answer = answer.unwrap();
+    assert_eq!((&answer["conflicts"][0]["path"], &answer["conflicts"][0]["reason"], &answer["deleted"]), (&json!("pump[2]"), &json!("The page was changed by hand"), &json!([])));
+    assert!(steps == 0 && after == edited);
     assert!(refused(&p, &prj, "delete_config_instance", north).contains("North"));
     let kept = step(&p, &prj, "delete_config_instance", json!({ "instance": "North", "pages": "keep" }), true, &[second.id]);
     assert!(kept.pages.len() == prj.pages.len() && kept.pages.iter().all(|p| p.made_by.is_none()));
     let gone = step(&p, &prj, "delete_config_instance", json!({ "instance": "North", "pages": "delete" }), true, &[]);
     assert_eq!(gone.pages, made.pages);
+}
+
+/// What the engine does with a page after a command, numbering and a file are no change by hand, whatever the page has.
+#[test]
+fn generated_copies_of_the_demo_pages_count_as_unchanged() {
+    use crate::builtin::step_testing::{attempt, setup, step};
+    use openecraft_core::macro_boxes::by_hand;
+    use openecraft_core::{macros, netlist::Netlist, strips, wirenum};
+    let (p, demo) = setup();
+    let drawn: Vec<usize> = (0..demo.pages.len()).filter(|i| !openecraft_core::ops::all_ids(&demo.pages[*i]).is_empty() && !demo.pages[*i].generated).collect();
+    let mut lib: Vec<Value> = drawn.iter().map(|i| serde_json::to_value(macros::capture(&demo, *i, None, &format!("Page {i}")).unwrap()).unwrap()).collect();
+    let components: Vec<Value> = drawn.iter().map(|i| json!({ "key": format!("p{i}"), "macro": format!("Page {i}"), "structure": { "location": format!("\"L{i}\"") } })).collect();
+    lib.push(json!({ "name": "All", "components": components }));
+    let made = step(&p, &Project::new_default(), "create_config_instance", json!({ "name": "All", "macro": "All", "library": json!({ "macros": lib }).to_string() }), true, &[]);
+    let args = json!({ "instance": "All" });
+    let first = step(&p, &made, "generate_configuration", args.clone(), true, &[]);
+    assert_eq!(first.pages.iter().filter(|p| p.generated).count(), drawn.len());
+    let unchanged = |prj: &Project, after: &str| {
+        // As a run reads the project.
+        let mut prj = prj.clone();
+        openecraft_core::line::show_cores(&mut prj);
+        let prj = &prj;
+        for page in prj.pages.iter().filter(|p| p.generated) {
+            let rows: Vec<String> = by_hand::rows(prj, page).into_iter().filter(|r| r.by_hand).map(|r| r.tag).collect();
+            assert!(!by_hand::is_changed(prj, page) && !by_hand::has_own(prj, page) && rows.is_empty(), "{after}: page {} {rows:?}", page.description);
+        }
+    };
+    unchanged(&first, "generated");
+    let mut prj = Project::from_json(&first.to_json()).unwrap();
+    unchanged(&prj, "read");
+    let (open, nl) = (Netlist::build(&prj, false), Netlist::build(&prj, true));
+    wirenum::renumber(&mut prj, &open, &nl, false);
+    for strip in prj.strips.keys().cloned().collect::<Vec<_>>() {
+        strips::renumber(&mut prj, &strip);
+    }
+    openecraft_core::numbering::renumber_devices(&mut prj, &Default::default());
+    prj.sync_device_ids();
+    unchanged(&prj, "numbered");
+    // Other identifiers for all of them: nothing in the way, and unchanged again.
+    let moved = step(&p, &first, "set_config_values", json!({ "instance": "All", "structure": { "function": "NEW" } }), true, &[]);
+    let (answer, after, steps) = attempt(&p, &moved, "generate_configuration", args);
+    let answer = answer.unwrap();
+    assert_eq!((answer["changed"].as_array().unwrap().len(), &answer["conflicts"], steps), (drawn.len(), &json!([]), 1));
+    unchanged(&after, "followed");
 }

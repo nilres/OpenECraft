@@ -1424,8 +1424,11 @@ genannte bleiben. `pin_component` (`instance`, `path`, `pin`: `on`, `off`, `deta
 entscheidet für eine Komponente. Diese Befehle und `list_config_instances` antworten mit `id`,
 `name`, `macro`, `values`, `structure`, `section`, `pins`, `components` (wie viele eingeschaltet
 sind) und `errors` (`path` und `error`); `show_component_tree` mit `instance` anstelle des Makros
-gibt den ganzen Baum. `generate_configuration` (`instance`) fügt die fehlenden Seiten ein und
-antwortet mit `inserted` und `outdated` (`path`, `page` und `id`) und `errors`. `made_by`
+gibt den ganzen Baum. `generate_configuration` (`instance`) lässt die Seiten der Konfiguration
+folgen und antwortet mit `inserted`, `changed` und `deleted` (`path`, `page` und `id`),
+`conflicts` (dasselbe mit `reason`, dem Grund: Seiten, die bleiben, wie sie sind), `kept_devices`
+(Kennzeichen der Betriebsmittel und Kabel gelöschter Seiten, deren Daten von Hand geändert wurden
+und bleiben) und `errors`. `made_by`
 antwortet für eine solche Seite mit `instance`, `configuration` (ihrem Namen) und `path` anstelle
 von `rule` und `number`. `delete_config_instance` (`instance`, `pages`: `keep` oder `delete`,
 nötig, wenn es erzeugte Seiten gibt) löscht die Konfiguration und antwortet mit deren Namen. Jeder

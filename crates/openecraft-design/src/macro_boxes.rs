@@ -19,6 +19,7 @@ pub use change::{Changed, Overwritten};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 
+pub mod by_hand;
 mod change;
 
 /// FNV-1a fingerprint of a macro's content (its clip as JSON).
@@ -133,10 +134,10 @@ pub fn of_page(m: &Macro, values: &BTreeMap<String, String>, by: MadeBy) -> Macr
     MacroBox { source: hash(&format!("{} {}", b.source, m.page_description)), made_by: Some(by), ..b }
 }
 
-/// The children of the box of a page that was just filled with `placed`, the drawing of `m`, which gave it `items`; none
-/// for a macro without parameters.
-pub fn children_of_page(page: &Page, m: &Macro, items: &[u64], placed: &Placed) -> Children {
-    if m.is_class() { children_on(page, &items.iter().copied().collect(), &placed.clip, &placed.children) } else { Children::new() }
+/// The children of the box of a page that was just filled with `placed`, which gave it `items`: also those of a macro
+/// without parameters, so that a newer one of it finds its symbols again.
+pub fn children_of_page(page: &Page, items: &[u64], placed: &Placed) -> Children {
+    children_on(page, &items.iter().copied().collect(), &placed.clip, &placed.children)
 }
 
 /// Items of a box that still exist.
@@ -386,7 +387,7 @@ fn replace(prj: &mut Project, pi: usize, b: &MacroBox, m: &Macro) {
 }
 
 /// The macros the project has under `name`, in its standards and in General: the one the name stands for now first.
-fn versions<'a>(prj: &'a Project, name: &str) -> Vec<&'a Macro> {
+pub fn versions<'a>(prj: &'a Project, name: &str) -> Vec<&'a Macro> {
     let standards = prj.standards.libraries.values().flat_map(|l| &l.component_class);
     let all = prj.component_classes.iter().chain(standards).map(|m| &**m).filter(|m| m.name == name);
     crate::macros::of_project(prj, name).into_iter().chain(all).collect()

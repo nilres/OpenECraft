@@ -1,7 +1,7 @@
 //! The pages of a configuration (roadmap 2.24): a macro with components and its values
 //! ([`crate::macro_class::instances`]). Each component whose macro is a page gives one, which names the
-//! configuration and the path of the component. Generating inserts the pages that are missing and lists those
-//! that no longer fit; pages that are there are not touched.
+//! configuration and the path of the component. Generating inserts the pages that are missing and changes or
+//! deletes those that no longer fit ([`follow`]); the others are not touched.
 
 use super::leave_a_page;
 use crate::macro_boxes::{self, MacroBox, MadeBy};
@@ -10,10 +10,12 @@ use crate::macro_class::{instances, MacroClassExt, Placed, VARIANT};
 use crate::macros::{self, Macro};
 use crate::model::config::{ConfigInstance, Pin};
 use crate::model::structure::{Aspect, Dt};
-use crate::model::{released::Refusal, Page, Project};
+use crate::model::{released::Refusal, Page, PageKind, Project};
 use crate::{ops, sections};
-use openecraft_i18n::tr_fmt;
-use std::collections::BTreeSet;
+use openecraft_i18n::{tr, tr_fmt};
+use std::collections::{BTreeMap, BTreeSet};
+
+mod follow;
 
 /// A page with the path of its component.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -27,10 +29,23 @@ pub struct Made {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Run {
     pub inserted: Vec<Made>,
-    /// Pages left as they are that are not what their component gives now, or whose component is gone or switched off.
-    pub outdated: Vec<Made>,
+    /// Pages changed in place, with their name before the run.
+    pub changed: Vec<Made>,
+    /// Pages whose component is gone or switched off.
+    pub deleted: Vec<Made>,
+    /// Pages that no longer fit and stay as they are, with the reason; the next run lists them again.
+    pub conflicts: Vec<(Made, String)>,
+    /// Devices and cables only a deleted page had, whose data was changed by hand and stays.
+    pub kept_devices: Vec<String>,
     /// Components that fail, by path with the reason; their pages stay as they are.
     pub errors: Vec<(String, String)>,
+}
+
+impl Run {
+    /// Whether it changed the project.
+    fn wrote(&self) -> bool {
+        !(self.inserted.is_empty() && self.changed.is_empty() && self.deleted.is_empty())
+    }
 }
 
 /// What becomes of the generated pages of a configuration that is deleted.
@@ -41,14 +56,40 @@ pub enum Pages {
     Delete,
 }
 
-/// Inserts the pages of the configuration `id` that are missing, in the order of its components: each after the page
-/// before it, in the section of the configuration if it has one. A page a project option switches off is not missing. A
-/// component that fails is listed, the others are generated; refused when the tree fails as a whole.
+/// Makes the pages of the configuration `id` follow it: inserts those that are missing, changes those that no longer fit
+/// in place and deletes those whose component is gone or switched off. A page that was changed by hand, is released or
+/// belongs to a project option that is switched off stays as it is and is listed. A component that fails is listed, its
+/// pages stay and the others are generated; refused when the tree fails as a whole.
 pub fn generate(prj: &mut Project, id: u64) -> Result<Run, String> {
-    let i = prj.configuration.instance(id).cloned().unwrap_or_default();
-    let tree = instances::tree(prj, &i)?;
-    let mut run = Run { errors: tree.iter().filter_map(|n| if let State::Failed(e) = &n.state { Some((n.path.clone(), e.clone())) } else { None }).collect(), ..Default::default() };
-    run.outdated = outdated(prj, &i, &tree);
+    generate_except(prj, id, &BTreeSet::new())
+}
+
+/// [`generate`] that also leaves the pages `held` (ids: locked by another user of a shared project) as they are.
+pub fn generate_except(prj: &mut Project, id: u64, held: &BTreeSet<u64>) -> Result<Run, String> {
+    // The macros have the cores on the wires, the pages have them on the rows of the cables.
+    let mut was = prj.clone();
+    let shown = crate::line::show_cores(&mut was);
+    let mut stays = BTreeMap::new();
+    loop {
+        let mut next = was.clone();
+        match follow::attempt(&mut next, &follow::Rules { id, was: &was, shown: &shown, held, stays: &stays })? {
+            follow::Attempt::Done(run) => {
+                if run.wrote() {
+                    *prj = next;
+                }
+                return Ok(run);
+            }
+            follow::Attempt::Stays(page, reason) => {
+                stays.insert(page, reason);
+            }
+        }
+    }
+}
+
+/// Inserts the pages of the components of `tree` that have none, in their order: each after the page before it, in the
+/// section of the configuration `i` if it has one. A page a project option switches off is not missing.
+fn insert_missing(prj: &mut Project, i: &ConfigInstance, tree: &[Node], run: &mut Run) {
+    let id = i.id;
     let section = sections::get(prj, i.section).map_or(0, |s| s.id);
     let there: BTreeSet<String> = prj.whole_pages().filter_map(|p| p.component_of(id)).map(str::to_string).collect();
     for (n, node) in tree.iter().enumerate().filter(|(_, node)| gives_page(node) && !there.contains(&node.path)) {
@@ -59,12 +100,11 @@ pub fn generate(prj: &mut Project, id: u64) -> Result<Run, String> {
             Ok((structure, placed, m)) => {
                 macros::import_properties(prj, &m, false);
                 let at = place(prj, id, section, tree[..n].iter().rev(), tree[n + 1..].iter());
-                run.inserted.push(insert(prj, at, &placed, &structure, record(node, &m, id), &m));
+                run.inserted.push(insert(prj, at, &placed, &structure, record(node, &m, id), macros::page_kind(&m)));
             }
             Err(e) => run.errors.push((node.path.clone(), e)),
         }
     }
-    Ok(run)
 }
 
 /// Whether the component has a page the configuration generates.
@@ -84,9 +124,14 @@ fn drawing(prj: &Project, node: &Node) -> Result<Macro, String> {
 
 /// The structure of the page of `node`: that of its drawing with the identifiers of the component.
 fn structure(prj: &Project, node: &Node, placed: &Placed) -> Result<Dt, String> {
+    structure_of(prj, &node.structure, placed)
+}
+
+/// The structure of a page with the drawing `placed` whose component gives the identifiers `given`.
+fn structure_of(prj: &Project, given: &BTreeMap<String, String>, placed: &Placed) -> Result<Dt, String> {
     let mut dt = placed.clip.structure();
     for aspect in Aspect::ALL {
-        if let Some(text) = node.structure.get(aspect.key()) {
+        if let Some(text) = given.get(aspect.key()) {
             *dt.get_mut(aspect) = crate::structure::check_identifier_in(&prj.structures.notation, aspect, text)?;
         }
     }
@@ -98,9 +143,10 @@ fn record(node: &Node, m: &Macro, instance: u64) -> MacroBox {
     MacroBox { structure: node.structure.clone(), ..macro_boxes::of_page(m, &node.given, MadeBy { instance, path: node.path.clone() }) }
 }
 
-/// The pages of the configuration `i` that are not what `tree` gives. A page of a component that fails, or is below
-/// one, is not among them, nor is one whose component is detached.
-fn outdated(prj: &Project, i: &ConfigInstance, tree: &[Node]) -> Vec<Made> {
+/// The pages of the configuration `i` that are not what `tree` gives, with their component; none for one that is gone,
+/// is switched off or has its page already. A page of a component that fails, or is below one, is not among them, nor is
+/// one whose component is detached.
+fn outdated<'t>(prj: &Project, i: &ConfigInstance, tree: &'t [Node]) -> Vec<(Made, Option<&'t Node>)> {
     let id = i.id;
     let fails = |path: &str| {
         tree.iter().filter(|n| matches!(n.state, State::Failed(_))).any(|n| match path.strip_prefix(n.path.as_str()) {
@@ -109,21 +155,21 @@ fn outdated(prj: &Project, i: &ConfigInstance, tree: &[Node]) -> Vec<Made> {
             None => false,
         })
     };
-    let fits = |p: &Page, path: &str| match tree.iter().find(|n| n.path == path) {
-        Some(n) if n.page && n.state == State::On => {
-            drawing(prj, n).is_ok_and(|m| {
-                let now = record(n, &m, id);
-                p.generated_box().is_some_and(|b| *b == MacroBox { id: b.id, items: b.items.clone(), children: b.children.clone(), ..now })
-            })
-        }
-        _ => false,
+    let node = |path: &str| tree.iter().find(|n| n.path == path && n.page && n.state == State::On);
+    let fits = |p: &Page, n: &Node| {
+        drawing(prj, n).is_ok_and(|m| {
+            let now = record(n, &m, id);
+            p.generated_box().is_some_and(|b| *b == MacroBox { id: b.id, items: b.items.clone(), children: b.children.clone(), drawn: b.drawn, rows: b.rows.clone(), ..now })
+        })
     };
     let mut seen = BTreeSet::new();
     prj.whole_pages()
         .filter_map(|p| Some((p, p.component_of(id)?)))
+        .filter(|(_, path)| i.pins.get(*path) != Some(&Pin::Detached) && !fails(path))
         // Two branches that each generated it give a page twice when they are merged.
-        .filter(|(p, path)| i.pins.get(*path) != Some(&Pin::Detached) && !fails(path) && (!seen.insert(*path) || !fits(p, path)))
-        .map(|(p, path)| Made { path: path.into(), id: p.id, page: p.name.clone() })
+        .map(|(p, path)| (p, path, node(path).filter(|_| seen.insert(path))))
+        .filter(|(p, _, node)| node.is_none_or(|n| !fits(p, n)))
+        .map(|(p, path, node)| (Made { path: path.into(), id: p.id, page: p.name.clone() }, node))
         .collect()
 }
 
@@ -141,9 +187,9 @@ fn place<'n>(prj: &Project, id: u64, section: u64, mut before: impl Iterator<Ite
     (last.map_or(0, |i| i + 1), section)
 }
 
-/// Inserts the page of a component at `at` in `section`: `placed`, the drawing of `m`, with the box `record`.
-fn insert(prj: &mut Project, (at, section): (usize, u64), placed: &Placed, structure: &Dt, record: MacroBox, m: &Macro) -> Made {
-    let mut page = Page::new(prj.new_id(), "", "", macros::page_kind(m));
+/// Inserts the page of a component at `at` in `section`: the drawing `placed` with the box `record`.
+fn insert(prj: &mut Project, (at, section): (usize, u64), placed: &Placed, structure: &Dt, record: MacroBox, kind: PageKind) -> Made {
+    let mut page = Page::new(prj.new_id(), "", "", kind);
     page.section = section;
     structure.apply_to(&mut page);
     prj.pages.insert(at, page);
@@ -153,7 +199,7 @@ fn insert(prj: &mut Project, (at, section): (usize, u64), placed: &Placed, struc
     let id = prj.new_id();
     let page = &mut prj.pages[at];
     let items = ops::all_ids(page);
-    let children = macro_boxes::children_of_page(page, m, &items, placed);
+    let children = macro_boxes::children_of_page(page, &items, placed);
     let record = MacroBox { id, items, children, ..record };
     page.generated = true;
     page.made_by.clone_from(&record.made_by);
@@ -181,10 +227,8 @@ pub fn delete(prj: &mut Project, id: u64, pages: Option<Pages>) -> Result<Vec<St
             if let Some(p) = prj.whole_pages().skip(prj.pages.len()).find(|p| deleted(p)) {
                 return Err(tr_fmt!("A project option switches page {} off: switch it on, or keep the pages", p.name));
             }
-            for p in prj.pages.iter().filter(|p| deleted(p)) {
-                prj.integration.page_links.remove(&p.id);
-            }
-            prj.pages.retain(|p| !deleted(p));
+            let ids = prj.pages.iter().filter(|p| deleted(p)).map(|p| p.id).collect();
+            follow::take_pages(prj, &ids);
             prj.whole_pages_mut().filter(|p| of(p)).for_each(Page::drop_provenance);
             leave_a_page(prj);
         }

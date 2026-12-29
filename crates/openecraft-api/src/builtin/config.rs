@@ -146,7 +146,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "generate_configuration",
-        help: tr_const!("Inserts the pages of a configuration that are missing, one for each component whose macro is a page; pages that are there stay as they are. Lists what was inserted, the pages that no longer fit (outdated) and the components that fail"),
+        help: tr_const!("Makes the pages of a configuration follow it, one for each component whose macro is a page: inserts what is missing, changes in place what no longer fits and deletes the pages whose component is gone, with the devices only they had. What was changed by hand, is released or switched off stays and is listed in conflicts with the reason. Lists inserted, changed and deleted pages, kept_devices (changed by hand) and the components that fail"),
         params: &[param("instance", Kind::Str, INSTANCE)],
         run: |c, a| c.edit(|p| generate_configuration(p, a)),
     },
@@ -376,8 +376,12 @@ fn generate_configuration(prj: &mut Project, a: &Args) -> Result<Value, String> 
     let id = instance_id(prj, a)?;
     let run = pages::generate(prj, id)?;
     let list = |made: &[Made]| made.iter().map(|m| json!({ "path": m.path, "page": m.page, "id": m.id })).collect::<Vec<_>>();
+    let conflicts: Vec<Value> = run.conflicts.iter().map(|(m, reason)| json!({ "path": m.path, "page": m.page, "id": m.id, "reason": reason })).collect();
     let errors: Vec<Value> = run.errors.iter().map(|(path, e)| json!({ "path": path, "error": e })).collect();
-    Ok(json!({ "instance": id, "inserted": list(&run.inserted), "outdated": list(&run.outdated), "errors": errors }))
+    Ok(json!({
+        "instance": id, "inserted": list(&run.inserted), "changed": list(&run.changed), "deleted": list(&run.deleted),
+        "conflicts": conflicts, "kept_devices": run.kept_devices, "errors": errors
+    }))
 }
 
 fn show_component_tree(prj: &Project, a: &Args) -> Result<Value, String> {

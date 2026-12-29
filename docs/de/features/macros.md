@@ -253,10 +253,18 @@ nicht mehr gibt, und eine Seite, deren Konfiguration nicht mehr existiert.
 
 `generate_configuration` (`instance`) fügt für jede Komponente, deren Makro eine Seite ist,
 eine Seite ein, in ihrer Reihenfolge, mit ihren Strukturkennzeichen und im Abschnitt der
-Konfiguration. Ein Lauf fügt nur ein, was fehlt. Eine vorhandene Seite bleibt, wie sie ist,
-und eine, die nicht mehr passt, wird als veraltet aufgelistet: Ihre Werte, ihr Makro oder
-ihre Strukturkennzeichen haben sich geändert, oder ihre Komponente ist weg oder
-ausgeschaltet. Eine fehlerhafte Komponente wird aufgelistet, die anderen werden erzeugt.
+Konfiguration. Nach einer Änderung lässt ein weiterer Lauf die Seiten folgen, als ein
+Rückgängig-Schritt: Er fügt ein, was fehlt, ändert eine Seite, deren Werte, Makro oder
+Strukturkennzeichen sich geändert haben, an Ort und Stelle, mit ihren Kennzeichen und den
+Drähten, die woandershin führen, und löscht eine Seite, deren Komponente weg oder
+ausgeschaltet ist, mit den Betriebsmitteln und Kabeln, die nur sie hatte. Was Sie auf eine
+Seite gezeichnet haben, bleibt bei einer Änderung. Eine Seite bleibt, wie sie ist, und wird
+mit dem Grund aufgelistet, wenn Sie etwas Erzeugtes darauf geändert oder gelöscht haben, wenn
+sie freigegeben oder durch eine Projektoption ausgeschaltet ist, wenn ein verdrahteter
+Anschluss wegfiele oder wenn sie gelöscht würde und etwas enthält, das Sie gezeichnet haben.
+Nummerieren ist keine solche Änderung, und von Ihnen geänderte Strukturkennzeichen bleiben,
+während der Rest folgt. Auch Daten eines Betriebsmittels oder Kabels, die Sie geändert haben,
+bleiben. Eine fehlerhafte Komponente wird aufgelistet, die anderen werden erzeugt.
 Eine gelöschte Seite kommt mit dem nächsten Lauf wieder; legen Sie ihre Komponente auf `off`
 fest, um sie wegzulassen. `made_by` gibt die Konfiguration und den Pfad der Komponente einer
 solchen Seite, ihrer Elemente und ihrer Betriebsmittel an. `delete_config_instance` braucht

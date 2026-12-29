@@ -230,10 +230,16 @@ a pinned component that is gone, and a page whose configuration no longer exists
 
 `generate_configuration` (`instance`) inserts a page for each component whose macro is a
 page, in their order, with their structure identifiers and in the section of the
-configuration. A run only inserts what is missing. A page that is there stays as it is, and
-one that no longer fits is listed as outdated: its values, macro or structure identifiers
-changed, or its component is gone or switched off. A component that fails is listed and the
-others are generated. A page you delete comes back with the next run; pin its component `off`
+configuration. After a change, another run makes the pages follow, as one undo step: it
+inserts what is missing, changes a page whose values, macro or structure identifiers changed
+in place, with its tags and the wires that lead elsewhere, and deletes a page whose component
+is gone or switched off, with the devices and cables only it had. What you drew on a page
+stays when it changes. A page stays as it is and is listed with the reason when you changed
+or deleted something that was generated on it, when it is released or switched off by a
+project option, when a wired connection point would go, or when it would be deleted and has
+something you drew. Numbering is no such change, and structure identifiers you changed stay
+while the rest follows. Data of a device or cable that you changed stays too. A component
+that fails is listed and the others are generated. A page you delete comes back with the next run; pin its component `off`
 to leave it out. `made_by` gives the configuration and the path of the component of such a
 page, its items and its devices. `delete_config_instance` needs `pages` when there are
 generated pages: `keep` makes them pages of your own, `delete` deletes them except those of

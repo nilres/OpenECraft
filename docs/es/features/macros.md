@@ -248,10 +248,17 @@ que ya no existe y una página cuya configuración ya no existe.
 
 `generate_configuration` (`instance`) inserta una página por cada componente cuya macro es una
 página, en su orden, con sus identificadores de estructura y en la sección de la
-configuración. Cada ejecución solo inserta lo que falta. Una página que ya está se queda como
-está, y una que ya no corresponde se lista como desactualizada: cambiaron sus valores, su
-macro o sus identificadores de estructura, o su componente ya no existe o está desactivado.
-Un componente con error se lista y los demás se generan. Una página que usted elimina vuelve
+configuración. Tras un cambio, otra ejecución hace que las páginas lo sigan, en un solo paso
+de deshacer: inserta lo que falta, cambia en su sitio una página cuyos valores, macro o
+identificadores de estructura cambiaron, con sus designaciones y los hilos que llevan a otra
+parte, y elimina una página cuyo componente ya no existe o está desactivado, con los
+dispositivos y cables que solo ella tenía. Lo que usted dibujó en una página se queda cuando
+esta cambia. Una página se queda como está y se lista con el motivo cuando usted cambió o
+eliminó algo generado en ella, cuando está liberada o desactivada por una opción del
+proyecto, cuando desaparecería un punto de conexión cableado, o cuando se eliminaría y
+contiene algo que usted dibujó. Numerar no es un cambio así, y los identificadores de
+estructura que usted cambió se quedan mientras el resto sigue. También se quedan los datos de
+un dispositivo o cable que usted cambió. Un componente con error se lista y los demás se generan. Una página que usted elimina vuelve
 en la siguiente ejecución; fije su componente en `off` para omitirla. `made_by` da la
 configuración y la ruta del componente de una página así, de sus elementos y de sus
 dispositivos. `delete_config_instance` necesita `pages` cuando hay páginas generadas: `keep`

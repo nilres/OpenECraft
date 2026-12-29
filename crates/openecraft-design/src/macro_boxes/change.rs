@@ -83,7 +83,8 @@ pub(super) fn apply(prj: &mut Project, (page_i, held): (usize, &BTreeSet<u64>), 
     // Of the same drawing the items without a key are told by their ids.
     let same_drawing = known && was.variant == is.variant && had.is_some_and(|h| source(h) == source(m));
     let undo = (prj.pages[page_i].clone(), prj.symbols.clone());
-    let cores = (!prj.cables.is_empty()).then(|| {
+    // A run of a configuration does this for all its pages at once.
+    let cores = (b.made_by.is_none() && !prj.cables.is_empty()).then(|| {
         let shown = crate::line::show_cores(prj);
         (prj.clone(), shown)
     });
@@ -98,7 +99,7 @@ pub(super) fn apply(prj: &mut Project, (page_i, held): (usize, &BTreeSet<u64>), 
                     true => m.wanted.clone(),
                     false => m.variant.clone(),
                 };
-                x.children = if m.is_class() { children } else { Children::new() };
+                x.children = if m.is_class() || b.made_by.is_some() { children } else { Children::new() };
                 (x.items, x.values, x.source) = (items, values, source(m));
             }
             if let Some((was, shown)) = &cores {
@@ -946,7 +947,7 @@ enum Label {
 
 /// Whether an insertion exchanges the designation `label` of `s` for the next free number or address. An address of a PLC
 /// is any designation with a digit here.
-fn numbered(s: &SymbolInst, def: &SymbolDef, label: &str) -> bool {
+pub(super) fn numbered(s: &SymbolInst, def: &SymbolDef, label: &str) -> bool {
     match s.func(def) {
         Func::Terminal | Func::Plug(_) => label.chars().all(|c| c.is_ascii_digit()),
         Func::Plc => def.plc_channel.is_none() && def.plc_channels.is_empty() && label.contains(|c: char| c.is_ascii_digit()),

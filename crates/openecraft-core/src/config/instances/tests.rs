@@ -5,7 +5,7 @@ use crate::model::Section;
 use serde_json::{from_value, json};
 
 /// The pump station of the plan: a supply, a feeder for each pump, star-delta above 5.5 kW, and a switched heater.
-fn library() -> MacroLibrary {
+pub(super) fn library() -> MacroLibrary {
     let page = |name: &str, tag: &str| {
         json!({
             "name": name, "kind": "Page", "page_description": format!("{name} {{number}}"),
@@ -40,38 +40,38 @@ fn library() -> MacroLibrary {
     from_value(json!({"macros": [station, page("Supply", "-Q1"), feeder, page("Heater", "-E1")]})).unwrap()
 }
 
-fn given(list: &[(&str, &str)]) -> Given {
+pub(super) fn given(list: &[(&str, &str)]) -> Given {
     list.iter().map(|(k, v)| (k.to_string(), Some(v.to_string()))).collect()
 }
 
-fn set(prj: &mut Project, id: u64, list: &[(&str, &str)]) {
+pub(super) fn set(prj: &mut Project, id: u64, list: &[(&str, &str)]) {
     set_values(prj, id, &given(list), &Given::new()).unwrap();
 }
 
-fn station(prj: &mut Project, name: &str, function: &str) -> u64 {
+pub(super) fn station(prj: &mut Project, name: &str, function: &str) -> u64 {
     let id = create(prj, &library(), name, "Pump station").unwrap();
     set_values(prj, id, &Given::new(), &given(&[("function", function)])).unwrap();
     id
 }
 
 /// An empty project with the station generated.
-fn generated() -> (Project, u64) {
+pub(super) fn generated() -> (Project, u64) {
     let mut prj = Project::new_default();
     let id = station(&mut prj, "North", "PU1");
     generate(&mut prj, id).unwrap();
     (prj, id)
 }
 
-fn paths(made: &[Made]) -> Vec<&str> {
+pub(super) fn paths(made: &[Made]) -> Vec<&str> {
     made.iter().map(|m| m.path.as_str()).collect()
 }
 
 /// The components of the pages in their order, `-` for one of the user.
-fn order(prj: &Project) -> Vec<&str> {
+pub(super) fn order(prj: &Project) -> Vec<&str> {
     prj.pages.iter().map(|p| p.made_by.as_ref().map_or("-", |by| by.path.as_str())).collect()
 }
 
-fn page<'a>(prj: &'a Project, path: &str) -> &'a Page {
+pub(super) fn page<'a>(prj: &'a Project, path: &str) -> &'a Page {
     prj.pages.iter().find(|p| p.made_by.as_ref().is_some_and(|by| by.path == path)).unwrap()
 }
 
@@ -81,7 +81,7 @@ fn a_station_gives_its_pages_and_a_second_run_nothing() {
     let id = station(&mut prj, "North", "PU1");
     set(&mut prj, id, &[("pumps", "3")]);
     let run = generate(&mut prj, id).unwrap();
-    assert_eq!((paths(&run.inserted), run.outdated.len(), run.errors.len()), (vec!["supply", "pump[1]", "pump[2]", "pump[3]"], 0, 0));
+    assert_eq!((paths(&run.inserted), run.changed.len(), run.errors.len()), (vec!["supply", "pump[1]", "pump[2]", "pump[3]"], 0, 0));
     assert_eq!(order(&prj), ["-", "supply", "pump[1]", "pump[2]", "pump[3]"]);
     let names: Vec<&str> = prj.pages.iter().map(|p| p.name.as_str()).collect();
     assert_eq!(names, ["1", "2", "3", "4", "5"]);
@@ -105,36 +105,39 @@ fn a_station_gives_its_pages_and_a_second_run_nothing() {
 }
 
 #[test]
-fn a_run_inserts_what_is_missing_where_it_belongs_and_lists_what_no_longer_fits() {
+fn a_run_inserts_changes_and_deletes_what_no_longer_fits_and_nothing_else() {
     let (mut prj, id) = generated();
-    let old = prj.pages.clone();
-    // Star-delta, one pump more and the heater: only the new pages come.
+    let (first, second) = (page(&prj, "pump[1]").clone(), page(&prj, "pump[2]").clone());
+    let others = (prj.pages[0].clone(), page(&prj, "supply").clone());
+    // Star-delta, one pump more and the heater.
     set(&mut prj, id, &[("power", "7.5"), ("pumps", "3"), ("heater", "true")]);
     let run = generate(&mut prj, id).unwrap();
-    assert_eq!((paths(&run.inserted), paths(&run.outdated)), (vec!["pump[3]", "heater"], vec!["pump[1]", "pump[2]"]));
-    assert_eq!(prj.pages[..old.len()], old[..old.len()]);
+    assert_eq!((paths(&run.inserted), paths(&run.changed), run.deleted.len(), run.conflicts.len()), (vec!["pump[3]", "heater"], vec!["pump[1]", "pump[2]"], 0, 0));
+    assert!((&prj.pages[0], page(&prj, "supply")) == (&others.0, &others.1));
+    for (was, path, number) in [(first, "pump[1]", 1), (second, "pump[2]", 2)] {
+        let now = page(&prj, path);
+        assert_eq!((now.id, &now.name, now.description.as_str(), now.symbols.len()), (was.id, &was.name, format!("Star-delta {number}").as_str(), 2));
+        assert_eq!((now.symbols[0].id, &now.symbols[0].tag, now.generated_box().unwrap().variant.as_str()), (was.symbols[0].id, &was.symbols[0].tag, "SD"));
+    }
     let third = page(&prj, "pump[3]");
     assert_eq!((third.symbols.len(), third.description.as_str(), third.generated_box().unwrap().variant.as_str()), (2, "Star-delta 3", "SD"));
-    // A page that was deleted comes back between its neighbours, also those that are not generated; one of a component that is switched off is listed.
+    assert_eq!(generate(&mut prj, id).unwrap(), Run::default());
+    // A page that was deleted comes back between its neighbours, also those that are not generated; one of a component that is switched off goes.
     prj.pages.retain(|p| p.component_of(id) != Some("pump[3]") && p.component_of(id) != Some("supply"));
     pin(&mut prj, id, "pump[2]", Some(Pin::Off)).unwrap();
     pin(&mut prj, id, "pump[1]", Some(Pin::Detached)).unwrap();
     let run = generate(&mut prj, id).unwrap();
-    assert_eq!((paths(&run.inserted), paths(&run.outdated)), (vec!["supply", "pump[3]"], vec!["pump[2]"]));
-    assert_eq!(order(&prj), ["-", "supply", "pump[1]", "pump[2]", "pump[3]", "heater"]);
-    // Other structure identifiers, but not those the user gave the page.
-    let (mut prj, id) = generated();
-    prj.pages[1].location = "CAB".into();
-    assert!(generate(&mut prj, id).unwrap().outdated.is_empty());
-    set_values(&mut prj, id, &Given::new(), &given(&[("function", "PU2")])).unwrap();
-    assert_eq!(paths(&generate(&mut prj, id).unwrap().outdated), ["supply", "pump[1]", "pump[2]"]);
+    assert_eq!((paths(&run.inserted), paths(&run.deleted), run.changed.len()), (vec!["supply", "pump[3]"], vec!["pump[2]"], 0));
+    assert_eq!(order(&prj), ["-", "supply", "pump[1]", "pump[3]", "heater"]);
     // A newer macro, and one pump less.
     let (mut prj, id) = generated();
     set(&mut prj, id, &[("pumps", "1")]);
     let mut lib = library();
     lib.macros[1].clip.texts[0].text = "New".into();
     macro_boxes::update_macro(&mut prj, &lib, Some("Supply"));
-    assert_eq!(paths(&generate(&mut prj, id).unwrap().outdated), ["supply", "pump[2]"]);
+    let run = generate(&mut prj, id).unwrap();
+    assert_eq!((paths(&run.changed), paths(&run.deleted)), (vec!["supply"], vec!["pump[2]"]));
+    assert_eq!(page(&prj, "supply").texts[0].text, "New");
 }
 
 #[test]
@@ -145,18 +148,18 @@ fn a_component_that_fails_stops_itself_only() {
     generate(&mut prj, id).unwrap();
     let mut m = macros::kept(&prj, "Pump station").unwrap().clone();
     let put = |prj: &mut Project, m: &Macro| *prj.component_classes.iter_mut().find(|k| k.name == m.name).unwrap() = m.clone().into();
-    // The number of pumps fails: their pages stay and are not outdated.
+    // The number of pumps fails: their pages stay.
     m.components[1].count = "pumps / 0".into();
     put(&mut prj, &m);
     prj.pages.retain(|p| p.component_of(id) != Some("heater"));
     let run = generate(&mut prj, id).unwrap();
-    assert_eq!((paths(&run.inserted), run.outdated.len(), run.errors.len(), run.errors[0].0.as_str()), (vec!["heater"], 0, 1, "pump"));
+    assert_eq!((paths(&run.inserted), run.deleted.len(), run.errors.len(), run.errors[0].0.as_str()), (vec!["heater"], 0, 1, "pump"));
     // A structure identifier no page can have.
     m.components[1].count = "3".into();
     m.components[1].structure.insert("location".into(), "if(index = 3, \"P 3\", join(\"\", \"P\", index))".into());
     put(&mut prj, &m);
     let run = generate(&mut prj, id).unwrap();
-    assert_eq!((run.inserted.len(), run.outdated.len(), run.errors.len(), run.errors[0].0.as_str()), (0, 0, 1, "pump[3]"));
+    assert_eq!((run.inserted.len(), run.changed.len(), run.errors.len(), run.errors[0].0.as_str()), (0, 0, 1, "pump[3]"));
 }
 
 #[test]
@@ -386,6 +389,25 @@ fn a_configuration_that_comes_back_has_its_pages_again() {
     take(&mut prj, &base, &part);
     assert_eq!(prj.configuration.instances[0].id, id);
     assert!(generate(&mut prj, id).unwrap().inserted.is_empty());
+}
+
+#[test]
+fn a_taken_page_whose_items_got_other_ids_still_follows() {
+    use crate::compare::{diff, take_all};
+    let base = Project::new_default();
+    let mut from = base.clone();
+    let north = station(&mut from, "North", "PU1");
+    generate(&mut from, north).unwrap();
+    // The project gave none of these ids yet: the items get others.
+    let mut to = base;
+    let items: Vec<_> = diff(&to, &from).into_iter().filter(|d| d.kind != crate::revision::ChangeKind::Added).map(|d| d.item).collect();
+    take_all(&mut to, &from, &items);
+    let id = to.configuration.instances[0].id;
+    let ids = |prj: &Project| page(prj, "pump[2]").symbols.iter().map(|s| s.id).collect::<Vec<_>>();
+    assert_ne!(ids(&to), ids(&from));
+    set(&mut to, id, &[("pumps", "1"), ("power", "7.5")]);
+    let run = generate(&mut to, id).unwrap();
+    assert_eq!((paths(&run.changed), paths(&run.deleted), run.conflicts.len()), (vec!["pump[1]"], vec!["pump[2]"], 0), "{run:?}");
 }
 
 #[test]

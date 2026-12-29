@@ -1423,8 +1423,10 @@ se conservan. `pin_component` (`instance`, `path`, `pin`: `on`, `off`, `detached
 para un componente. Estos comandos y `list_config_instances` responden con `id`, `name`, `macro`,
 `values`, `structure`, `section`, `pins`, `components` (cuántos están activos) y `errors` (`path` y
 `error`); `show_component_tree` con `instance` en lugar de la macro da el árbol entero.
-`generate_configuration` (`instance`) inserta las páginas que faltan y responde con `inserted` y
-`outdated` (`path`, `page` e `id`) y `errors`. `made_by` responde para una página así con
+`generate_configuration` (`instance`) hace que las páginas sigan la configuración y responde con
+`inserted`, `changed` y `deleted` (`path`, `page` e `id`), `conflicts` (lo mismo con `reason`, el
+motivo: las páginas que se quedan como están), `kept_devices` (las designaciones de dispositivos y
+cables de páginas eliminadas cuyos datos se cambiaron a mano y se quedan) y `errors`. `made_by` responde para una página así con
 `instance`, `configuration` (su nombre) y `path` en lugar de `rule` y `number`.
 `delete_config_instance` (`instance`, `pages`: `keep` o `delete`, necesario cuando hay páginas
 generadas) elimina la configuración y responde con sus nombres. Cada uno es un paso.
