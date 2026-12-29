@@ -1162,6 +1162,25 @@ impl<'a> DeviceItems<'a> {
     }
 }
 
+/// [`DeviceItems`] that borrow nothing, to be kept beside the project they are of.
+#[derive(Clone,Debug,Default,PartialEq)]
+pub struct ItemPlaces(HashMap<String,Vec<(usize,usize)>>);
+
+impl ItemPlaces {
+    pub fn new(layout:&Layout)->Self {
+        let mut by_tag:HashMap<String,Vec<(usize,usize)>>=HashMap::new();
+        for (ei,e) in layout.enclosures.iter().enumerate() {
+            for (i,it) in e.items.iter().enumerate().filter(|(_,it)|it.kind==ItemKind::Device) {by_tag.entry(it.tag.clone()).or_default().push((ei,i));}
+        }
+        Self(by_tag)
+    }
+
+    /// [`locate_symbol`] in the layout of `prj`, the one these are the items of.
+    pub fn locate<'a>(&self,prj:&'a Project,s:&crate::model::SymbolInst)->Option<(usize,&'a PanelItem)> {
+        locate_symbol_by(prj,s,&|tag| self.0.get(tag).into_iter().flatten().map(|&(ei,i)|(ei,&prj.layout.enclosures[ei].items[i])).collect())
+    }
+}
+
 fn locate_symbol_by<'a>(prj:&'a Project,s:&crate::model::SymbolInst,items:&dyn Fn(&str)->Vec<(usize,&'a PanelItem)>)->Option<(usize,&'a PanelItem)> {
     let s = prj.function_of(s);
     let all=items(&s.tag);
