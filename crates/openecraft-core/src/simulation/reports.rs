@@ -7,7 +7,7 @@ use super::circuit::{Circuit, Kind};
 use super::models::Model;
 use super::run::Run;
 use super::scenario::{self, rounded};
-use crate::ext::cancel::cancelled;
+use crate::cancel::cancelled;
 use crate::issue::{Issue, Severity};
 use crate::model::simulation::Step;
 use crate::model::Project;

@@ -4,7 +4,7 @@
 use super::circuit::{Circuit, Kind, CLOSED, EARTH};
 use super::short::{self, Short};
 use super::trip::{self, Trip};
-use crate::ext::cancel::cancelled;
+use crate::cancel::cancelled;
 use crate::model::simulation::Fault;
 use crate::parts::FnKind;
 use super::devices::{Drive, Follow};
