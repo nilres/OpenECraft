@@ -1,7 +1,7 @@
 //! The connection points of a distributed terminal (roadmap F08.9): the function template of its part names them, and the
-//! terminal and its pieces ([`pieces`]) show each of them once.
+//! terminal and its pieces ([`Project::pieces`]) show each of them once.
 
-use super::{all_terminals, areas, is_pe_symbol, part_levels, part_of, pieces, symbol_of, Terminal, OFF_PAGE};
+use super::{all_terminals, areas, is_pe_symbol, part_levels, part_of, symbol_of, Terminal, OFF_PAGE};
 use crate::model::{Project, SymbolInst};
 use crate::parts::{FnKind, Part};
 use openecraft_i18n::tr_fmt;
@@ -46,7 +46,7 @@ pub fn open_points(prj: &Project, id: u64) -> Vec<String> {
     let tag = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
     let terminal = all_terminals(prj, &tag).into_iter().find(|t| t.id == id);
     let free = terminal.and_then(|t| {
-        let shown: Vec<&str> = drawings(prj, &t, &pieces(prj)).into_iter().flat_map(|s| &s.pins).map(String::as_str).collect();
+        let shown: Vec<&str> = drawings(prj, &t, &prj.pieces()).into_iter().flat_map(|s| &s.pins).map(String::as_str).collect();
         // A terminal without designations of its own names no point, and neither do its pieces.
         let named = shown.iter().any(|p| !p.is_empty());
         template(prj, &t).filter(|_| named).map(|(_, points)| points.into_iter().filter(|p| !shown.contains(&p.as_str())).collect::<Vec<_>>())
@@ -57,7 +57,7 @@ pub fn open_points(prj: &Project, id: u64) -> Vec<String> {
 /// What is wrong with the distributed terminals of `strip`, with the ids of their symbols: a connection point that two
 /// drawings show, and one the part does not have.
 pub fn findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
-    let of = pieces(prj);
+    let of = prj.pieces();
     let mut out = Vec::new();
     if of.is_empty() {
         return out;
