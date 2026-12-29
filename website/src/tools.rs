@@ -283,7 +283,7 @@ fn parts(bytes: &[u8]) -> Result<Value, String> {
         true => format!("{} × {} × {}", decimal(part.width as f64, 1), decimal(part.height as f64, 1), decimal(part.depth as f64, 1)),
         false => String::new(),
     };
-    let rows: Vec<Value> = parts.iter().take(PART_ROWS).map(|p| json!([p.number, p.manufacturer, p.type_number, p.order_number, p.description, p.group, size(p), p.functions.len()])).collect();
+    let rows: Vec<Value> = parts.iter().take(PART_ROWS).map(|p| json!([p.number, p.manufacturer, p.type_number, p.order_number, p.description, openecraft_ui::portal::group_text(&p.group), size(p), p.functions.len()])).collect();
     Ok(json!({
         "summary": if parts.len() > PART_ROWS { tr_fmt!("The first {} of {} parts", PART_ROWS, parts.len()) } else { tr_fmt!("{} parts", parts.len()) },
         "headers": [tr("Part number"), tr("Manufacturer"), tr("Type number"), tr("Order number"), tr("Description"), tr("Product group"), tr("Width × height × depth (mm)"), tr("Functions")],

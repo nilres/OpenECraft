@@ -1,5 +1,4 @@
 use super::*;
-use openecraft_i18n::translate;
 use openecraft_parts::access::Right;
 
 #[test]
@@ -35,7 +34,7 @@ fn names_and_titles_are_in_the_catalog() {
     use openecraft_parts::portal::UpdateKind;
     let known: std::collections::HashSet<&str> = openecraft_i18n::catalog_entries().iter().map(|e| e[0]).collect();
     let mut names: Vec<&str> = productgroups::TOP_GROUPS.iter().chain(productgroups::GROUPS).chain(productgroups::SUBGROUPS).map(|(_, n)| *n).collect();
-    names.extend(PRODUCT_GROUPS.iter().flat_map(|(g, subs)| std::iter::once(*g).chain(subs.iter().copied())));
+    names.extend(productgroups::known_groups().chain(productgroups::known_subgroups("")));
     names.extend(TopGroup::ALL.map(|t| t.title()));
     names.extend(Lifecycle::ALL.map(|l| l.title()));
     names.extend(AttachmentKind::ALL.map(|k| k.title()));
@@ -49,6 +48,27 @@ fn names_and_titles_are_in_the_catalog() {
     names.extend(openecraft_parts::portal::SubmissionKind::ALL.map(|k| k.title()));
     let missing: Vec<&str> = names.into_iter().filter(|n| !known.contains(n)).collect();
     assert!(missing.is_empty(), "add to crates/openecraft-i18n/src/catalog/parts/required.tsv: {missing:?}");
+}
+
+/// The part form shows a group in the language of the page and stores its English name: the
+/// first one of two names with the same translation, those of OpenECraft before EPLAN's.
+#[test]
+fn typed_groups_are_stored_in_english() {
+    let de = web_texts(Lang::De);
+    assert_eq!(de.keys["stored_group:klemmen"], "Terminals");
+    assert_eq!(de.keys["stored_group:schutzeinrichtungen"], "Safety devices");
+    assert_eq!(de.keys["stored_subgroup:motorschutzschalter"], "Motor protection switch");
+    assert!(!de.keys.contains_key("stored_group:suche"), "only names of groups");
+    for lang in Lang::ALL {
+        let texts = web_texts(lang);
+        for (kind, name) in productgroups::known_groups().map(|n| ("group", n)).chain(productgroups::known_subgroups("").map(|n| ("subgroup", n))) {
+            let shown = translate(name, lang);
+            let stored = &texts.keys[&format!("stored_{kind}:{}", shown.to_lowercase())];
+            assert_eq!(translate(productgroups::known_groups().chain(productgroups::known_subgroups("")).find(|n| n == stored).unwrap(), lang).to_lowercase(), shown.to_lowercase());
+        }
+    }
+    assert!(EDIT_SCRIPT.contains("storedGroup(kind, v.trim(), part[f]") && SUBMIT_SCRIPT.contains("storedGroup(kind, v.trim()"));
+    assert!(EDIT_SCRIPT.contains(r#"s" value="' + esc(t(v))"#));
 }
 
 /// Every text the page shows through `t("…")` / `tf("…")` / `data-t` is in [`TEXTS`]

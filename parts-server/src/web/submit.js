@@ -39,7 +39,7 @@ async function submissionForm() {
   html += field("Part number", '<input id="rf-number" required autocomplete="off"' + (submitNumber ? ' value="' + esc(submitNumber) + '"' : "") + ">");
   html += field("Reason", '<textarea id="rf-reason" rows="3" required></textarea>');
   html += '</div><div class="buttons"><button class="primary">' + esc(t("Request removal")) + '</button><span id="rf-msg"></span></div></form>';
-  html += datalist("pf-makers", values.manufacturer.concat(Object.values(catalogManufacturers))) + datalist("pf-groups", values.group) + datalist("pf-subgroups", values.subgroup);
+  html += datalist("pf-makers", values.manufacturer.concat(Object.values(catalogManufacturers))) + datalist("pf-groups", values.group.map(t)) + datalist("pf-subgroups", values.subgroup.map(t));
   content(html);
   const el = id => document.getElementById(id);
   // The address of this view leads back to it, so Back and Cancel go to the results.
@@ -57,7 +57,7 @@ async function submissionForm() {
     for (const [, fields] of PART_FIELDS) {
       for (const [f, , kind] of fields) {
         const v = el("pf-" + f).value;
-        next[f] = kind === "number" ? (parseFloat(String(v).replace(",", ".")) || 0) : kind === "int" ? Math.max(1, parseInt(v, 10) || 1) : v.trim();
+        next[f] = kind === "number" ? (parseFloat(String(v).replace(",", ".")) || 0) : kind === "int" ? Math.max(1, parseInt(v, 10) || 1) : kind === "group" || kind === "subgroup" ? storedGroup(kind, v.trim(), "") : v.trim();
       }
     }
     const button = e.target.querySelector("button.primary");
