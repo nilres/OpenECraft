@@ -4,7 +4,7 @@ use crate::params::{optional, optional_values, param, param_values, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::drawing::{given_values, input_text};
 use super::{add_ctx_commands, common, info, CtxSpec};
-use openecraft_core::config::instances::{self as pages, Made, Pages};
+use openecraft_core::config::instances::{self as pages, Made, Pages, Run};
 use openecraft_core::config::{self, ConfigOption, Rule};
 use openecraft_core::macro_boxes::{live_items, MacroBox};
 use openecraft_core::macro_class::components::{component_tree, Node, State};
@@ -146,9 +146,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "generate_configuration",
-        help: tr_const!("Makes the pages of a configuration follow it, one for each component whose macro is a page: inserts what is missing, changes in place what no longer fits and deletes the pages whose component is gone, with the devices only they had. What was changed by hand, is released or switched off stays and is listed in conflicts with the reason. Lists inserted, changed and deleted pages, kept_devices (changed by hand) and the components that fail"),
-        params: &[param("instance", Kind::Str, INSTANCE)],
-        run: |c, a| c.edit(|p| generate_configuration(p, a)),
+        help: tr_const!("Makes the pages of a configuration follow it, one for each component whose macro is a page: inserts what is missing, changes in place what no longer fits and deletes the pages whose component is gone, with the devices only they had. What was changed by hand, is released or switched off stays and is listed in conflicts with the reason: a symbol, a text or the description of a page that follows, or a whole page. Lists inserted, changed and deleted pages, kept_devices (changed by hand) and the components that fail"),
+        params: &[param("instance", Kind::Str, INSTANCE), optional("dry_run", Kind::Bool, tr_const!("Only list what a run would do, change nothing"))],
+        run: |c, a| if a.flag("dry_run") { plan_configuration(c.project(), a) } else { c.edit(|p| generate_configuration(p, a)) },
     },
     CtxSpec {
         name: "delete_config_instance",
@@ -374,14 +374,23 @@ fn pin_component(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn generate_configuration(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = instance_id(prj, a)?;
-    let run = pages::generate(prj, id)?;
+    pages::generate(prj, id).map(|run| run_json(id, &run, false))
+}
+
+fn plan_configuration(prj: &Project, a: &Args) -> Result<Value, String> {
+    let id = instance_id(prj, a)?;
+    pages::plan(prj, id, &Default::default()).map(|run| run_json(id, &run, true))
+}
+
+fn run_json(id: u64, run: &Run, dry: bool) -> Value {
     let list = |made: &[Made]| made.iter().map(|m| json!({ "path": m.path, "page": m.page, "id": m.id })).collect::<Vec<_>>();
-    let conflicts: Vec<Value> = run.conflicts.iter().map(|(m, reason)| json!({ "path": m.path, "page": m.page, "id": m.id, "reason": reason })).collect();
+    let mut conflicts: Vec<Value> = run.conflicts.iter().map(|(m, reason)| json!({ "path": m.path, "page": m.page, "id": m.id, "reason": reason })).collect();
+    conflicts.extend(run.edits.iter().map(|e| json!({ "path": e.made.path, "page": e.made.page, "id": e.made.id, "child": e.child, "item": e.item, "name": e.name, "reason": e.reason() })));
     let errors: Vec<Value> = run.errors.iter().map(|(path, e)| json!({ "path": path, "error": e })).collect();
-    Ok(json!({
+    json!({
         "instance": id, "inserted": list(&run.inserted), "changed": list(&run.changed), "deleted": list(&run.deleted),
-        "conflicts": conflicts, "kept_devices": run.kept_devices, "errors": errors
-    }))
+        "conflicts": conflicts, "kept_devices": run.kept_devices, "errors": errors, "dry_run": dry
+    })
 }
 
 fn show_component_tree(prj: &Project, a: &Args) -> Result<Value, String> {

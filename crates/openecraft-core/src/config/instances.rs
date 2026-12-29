@@ -25,6 +25,31 @@ pub struct Made {
     pub page: String,
 }
 
+/// Something generated that was changed by hand and stayed when its page followed.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Edited {
+    pub made: Made,
+    /// The key of the symbol or text in the macro; empty: the description of the page.
+    pub child: String,
+    /// Its id; none for the description and for an item that was deleted.
+    pub item: Option<u64>,
+    /// The tag of the symbol, the text, or the description.
+    pub name: String,
+    pub deleted: bool,
+}
+
+impl Edited {
+    pub fn reason(&self) -> &'static str {
+        if self.deleted {
+            tr("Deleted by hand and not drawn again")
+        } else if self.child.is_empty() {
+            tr("The description of the page was changed by hand and stays")
+        } else {
+            tr("Changed by hand and stays")
+        }
+    }
+}
+
 /// Result of a run.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Run {
@@ -35,6 +60,8 @@ pub struct Run {
     pub deleted: Vec<Made>,
     /// Pages that no longer fit and stay as they are, with the reason; the next run lists them again.
     pub conflicts: Vec<(Made, String)>,
+    /// What was changed by hand on the pages that follow and stays; every run lists it until somebody decides.
+    pub edits: Vec<Edited>,
     /// Devices and cables only a deleted page had, whose data was changed by hand and stays.
     pub kept_devices: Vec<String>,
     /// Components that fail, by path with the reason; their pages stay as they are.
@@ -57,8 +84,9 @@ pub enum Pages {
 }
 
 /// Makes the pages of the configuration `id` follow it: inserts those that are missing, changes those that no longer fit
-/// in place and deletes those whose component is gone or switched off. A page that was changed by hand, is released or
-/// belongs to a project option that is switched off stays as it is and is listed. A component that fails is listed, its
+/// in place and deletes those whose component is gone or switched off. A symbol, a text or a description that was changed by
+/// hand stays and is listed; so does a page as a whole that was changed otherwise, is released or belongs to a project
+/// option that is switched off. A component that fails is listed, its
 /// pages stay and the others are generated; refused when the tree fails as a whole.
 pub fn generate(prj: &mut Project, id: u64) -> Result<Run, String> {
     generate_except(prj, id, &BTreeSet::new())
@@ -66,6 +94,20 @@ pub fn generate(prj: &mut Project, id: u64) -> Result<Run, String> {
 
 /// [`generate`] that also leaves the pages `held` (ids: locked by another user of a shared project) as they are.
 pub fn generate_except(prj: &mut Project, id: u64, held: &BTreeSet<u64>) -> Result<Run, String> {
+    let (next, run) = attempt_run(prj, id, held)?;
+    if run.wrote() {
+        *prj = next;
+    }
+    Ok(run)
+}
+
+/// What [`generate_except`] would do: the same run, with the project left as it is.
+pub fn plan(prj: &Project, id: u64, held: &BTreeSet<u64>) -> Result<Run, String> {
+    attempt_run(prj, id, held).map(|(_, run)| run)
+}
+
+/// A run on a copy of the project, with the copy.
+fn attempt_run(prj: &Project, id: u64, held: &BTreeSet<u64>) -> Result<(Project, Run), String> {
     // The macros have the cores on the wires, the pages have them on the rows of the cables.
     let mut was = prj.clone();
     let shown = crate::line::show_cores(&mut was);
@@ -73,12 +115,7 @@ pub fn generate_except(prj: &mut Project, id: u64, held: &BTreeSet<u64>) -> Resu
     loop {
         let mut next = was.clone();
         match follow::attempt(&mut next, &follow::Rules { id, was: &was, shown: &shown, held, stays: &stays })? {
-            follow::Attempt::Done(run) => {
-                if run.wrote() {
-                    *prj = next;
-                }
-                return Ok(run);
-            }
+            follow::Attempt::Done(run) => return Ok((next, run)),
             follow::Attempt::Stays(page, reason) => {
                 stays.insert(page, reason);
             }
@@ -86,13 +123,71 @@ pub fn generate_except(prj: &mut Project, id: u64, held: &BTreeSet<u64>) -> Resu
     }
 }
 
+/// How far the pages of a configuration are behind it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Behind {
+    /// The name of the configuration.
+    pub name: String,
+    /// How many pages are missing, no longer fit, and have no component any more.
+    pub missing: usize,
+    pub outdated: usize,
+    pub gone: usize,
+    /// Components that fail, by path with the reason; one with an empty path: the configuration as a whole.
+    pub errors: Vec<(String, String)>,
+}
+
+impl Behind {
+    pub fn is_outdated(&self) -> bool {
+        self.missing + self.outdated + self.gone > 0
+    }
+}
+
+/// The configurations whose pages a run would look at, and those with rules that fail: what a run starts from, without
+/// the run.
+pub fn behind(prj: &Project) -> Vec<Behind> {
+    let of = |i: &ConfigInstance| {
+        let name = i.name.clone();
+        let tree = match instances::tree(prj, i) {
+            Ok(tree) => tree,
+            Err(e) => return Behind { name, errors: vec![(String::new(), e)], ..Default::default() },
+        };
+        let mut b = Behind { name, errors: failing(&tree), ..Default::default() };
+        for (made, node) in outdated(prj, i, &tree) {
+            match node.map(|n| drawing(prj, n)) {
+                None => b.gone += 1,
+                Some(Ok(_)) => b.outdated += 1,
+                Some(Err(e)) => b.errors.push((made.path, e)),
+            }
+        }
+        for (_, node) in missing(prj, i.id, &tree) {
+            match drawing(prj, node) {
+                Ok(_) => b.missing += 1,
+                Err(e) => b.errors.push((node.path.clone(), e)),
+            }
+        }
+        b
+    };
+    prj.configuration.instances.iter().map(of).filter(|b| b.is_outdated() || !b.errors.is_empty()).collect()
+}
+
+/// The components of `tree` that fail, by path with the reason.
+fn failing(tree: &[Node]) -> Vec<(String, String)> {
+    tree.iter().filter_map(|n| if let State::Failed(e) = &n.state { Some((n.path.clone(), e.clone())) } else { None }).collect()
+}
+
+/// The components of `tree` that have no page of the configuration `id`, with their places in it. A page a project
+/// option switches off is not missing.
+fn missing<'t>(prj: &Project, id: u64, tree: &'t [Node]) -> Vec<(usize, &'t Node)> {
+    let there: BTreeSet<&str> = prj.whole_pages().filter_map(|p| p.component_of(id)).collect();
+    tree.iter().enumerate().filter(|(_, node)| gives_page(node) && !there.contains(node.path.as_str())).collect()
+}
+
 /// Inserts the pages of the components of `tree` that have none, in their order: each after the page before it, in the
-/// section of the configuration `i` if it has one. A page a project option switches off is not missing.
+/// section of the configuration `i` if it has one.
 fn insert_missing(prj: &mut Project, i: &ConfigInstance, tree: &[Node], run: &mut Run) {
     let id = i.id;
     let section = sections::get(prj, i.section).map_or(0, |s| s.id);
-    let there: BTreeSet<String> = prj.whole_pages().filter_map(|p| p.component_of(id)).map(str::to_string).collect();
-    for (n, node) in tree.iter().enumerate().filter(|(_, node)| gives_page(node) && !there.contains(&node.path)) {
+    for (n, node) in missing(prj, id, tree) {
         match drawing(prj, node).and_then(|m| {
             let placed = m.placed(prj, &node.given)?;
             Ok((structure(prj, node, &placed)?, placed, m))
@@ -159,7 +254,7 @@ fn outdated<'t>(prj: &Project, i: &ConfigInstance, tree: &'t [Node]) -> Vec<(Mad
     let fits = |p: &Page, n: &Node| {
         drawing(prj, n).is_ok_and(|m| {
             let now = record(n, &m, id);
-            p.generated_box().is_some_and(|b| *b == MacroBox { id: b.id, items: b.items.clone(), children: b.children.clone(), drawn: b.drawn, rows: b.rows.clone(), ..now })
+            p.generated_box().is_some_and(|b| *b == MacroBox { id: b.id, items: b.items.clone(), children: b.children.clone(), drawn: b.drawn, rows: b.rows.clone(), prints: b.prints.clone(), ..now })
         })
     };
     let mut seen = BTreeSet::new();

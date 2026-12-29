@@ -1422,11 +1422,14 @@ sont pas nommées restent. `pin_component` (`instance`, `path`, `pin` : `on`, `o
 `none`) décide pour un composant. Ces commandes et `list_config_instances` répondent avec `id`,
 `name`, `macro`, `values`, `structure`, `section`, `pins`, `components` (combien sont actifs) et
 `errors` (`path` et `error`) ; `show_component_tree` avec `instance` à la place de la macro donne
-l'arbre entier. `generate_configuration` (`instance`) fait suivre les pages de la configuration et
+l'arbre entier. `generate_configuration` (`instance`, `dry_run`) fait suivre les pages de la configuration et
 répond avec `inserted`, `changed` et `deleted` (`path`, `page` et `id`), `conflicts` (de même avec
-`reason`, la raison : les pages qui restent telles quelles), `kept_devices` (les repères des
+`reason`, la raison : les pages qui restent telles quelles, et les symboles, textes et
+descriptions modifiés à la main sur les pages qui suivent, avec `child`, la clé dans la macro,
+`item`, l'ID, et `name`), `kept_devices` (les repères des
 appareils et câbles de pages supprimées dont les données ont été modifiées à la main et restent)
-et `errors`. `made_by` répond pour une telle page
+et `errors`. Avec `dry_run`, la réponse est la même et rien n'est modifié ; `batch` avec `dry_run`
+liste les modifications de chaque objet. `made_by` répond pour une telle page
 avec `instance`, `configuration` (son nom) et `path` à la place de `rule` et `number`.
 `delete_config_instance` (`instance`, `pages` : `keep` ou `delete`, nécessaire quand il y a des
 pages générées) supprime la configuration et répond avec leurs noms. Chacune est une étape.

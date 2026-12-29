@@ -253,10 +253,15 @@ de deshacer: inserta lo que falta, cambia en su sitio una página cuyos valores,
 identificadores de estructura cambiaron, con sus designaciones y los hilos que llevan a otra
 parte, y elimina una página cuyo componente ya no existe o está desactivado, con los
 dispositivos y cables que solo ella tenía. Lo que usted dibujó en una página se queda cuando
-esta cambia. Una página se queda como está y se lista con el motivo cuando usted cambió o
-eliminó algo generado en ella, cuando está liberada o desactivada por una opción del
-proyecto, cuando desaparecería un punto de conexión cableado, o cuando se eliminaría y
-contiene algo que usted dibujó. Numerar no es un cambio así, y los identificadores de
+esta cambia. Un símbolo, un texto o la descripción de la página que usted cambió o eliminó se
+queda así mientras el resto de la página sigue, y cada ejecución lo lista. Una página se queda
+entera como está y se lista con el motivo cuando usted cambió un hilo, un gráfico o el
+dispositivo al que pertenece un símbolo, cuando el nuevo dibujo no tiene un símbolo o texto que
+usted cambió o lo conectaría de otra manera, cuando está liberada o desactivada por una opción
+del proyecto, cuando desaparecería un punto de conexión cableado, o cuando se eliminaría y
+contiene algo que usted dibujó o cambió. Con `dry_run` el comando solo lista lo que haría una
+ejecución. La comprobación *Páginas de las configuraciones* encuentra configuraciones con páginas
+desactualizadas y reglas con error. Numerar no es un cambio así, y los identificadores de
 estructura que usted cambió se quedan mientras el resto sigue. También se quedan los datos de
 un dispositivo o cable que usted cambió. Un componente con error se lista y los demás se generan. Una página que usted elimina vuelve
 en la siguiente ejecución; fije su componente en `off` para omitirla. `made_by` da la

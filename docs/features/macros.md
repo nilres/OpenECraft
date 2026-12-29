@@ -234,10 +234,14 @@ configuration. After a change, another run makes the pages follow, as one undo s
 inserts what is missing, changes a page whose values, macro or structure identifiers changed
 in place, with its tags and the wires that lead elsewhere, and deletes a page whose component
 is gone or switched off, with the devices and cables only it had. What you drew on a page
-stays when it changes. A page stays as it is and is listed with the reason when you changed
-or deleted something that was generated on it, when it is released or switched off by a
-project option, when a wired connection point would go, or when it would be deleted and has
-something you drew. Numbering is no such change, and structure identifiers you changed stay
+stays when it changes. A symbol, a text or the page description that you changed or deleted
+stays so while the rest of the page follows, and every run lists it. A page stays as it is
+as a whole and is listed with the reason when you changed a wire, a graphic or the device a
+symbol belongs to, when the new drawing does not have a symbol or text you changed or would
+connect it otherwise, when it is released or switched off by a project option, when a wired
+connection point would go, or when it would be deleted and has something you drew or changed.
+With `dry_run` the command only lists what a run would do. The check *Pages of the
+configurations* finds configurations whose pages are outdated and rules that fail. Numbering is no such change, and structure identifiers you changed stay
 while the rest follows. Data of a device or cable that you changed stays too. A component
 that fails is listed and the others are generated. A page you delete comes back with the next run; pin its component `off`
 to leave it out. `made_by` gives the configuration and the path of the component of such a

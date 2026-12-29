@@ -56,6 +56,46 @@ pub struct MacroBox {
     /// changed by hand before.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub rows: Vec<u64>,
+    /// The fingerprints of its parts, to tell what was changed by hand; blank in a box that has only the one of the
+    /// whole.
+    #[serde(skip_serializing_if = "Prints::is_empty")]
+    pub prints: Prints,
+}
+
+/// The fingerprints of the parts of a generated page (`macro_boxes::by_hand`). 0 stands for what was changed by hand and
+/// stayed when the page followed its configuration: it is the user's until somebody decides.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Prints {
+    /// Of the description of the page.
+    pub description: u64,
+    /// Of the items without a key: wires, graphics and the like.
+    pub others: u64,
+    /// The cables of these items, in the order they name them, as [`Print::cable`].
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub cables: Vec<String>,
+    /// By the keys of [`MacroBox::children`].
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub children: BTreeMap<String, Print>,
+}
+
+impl Prints {
+    pub fn is_empty(&self) -> bool {
+        *self == Prints::default()
+    }
+}
+
+/// The fingerprint of a symbol or a text of a generated page.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Print {
+    pub own: u64,
+    /// The place of its device in [`MacroBox::rows`], from 1; a text, since a number could be taken for an id.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub device: String,
+    /// The same of its cable.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub cable: String,
 }
 
 impl Page {

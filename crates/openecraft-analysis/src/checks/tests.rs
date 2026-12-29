@@ -2123,3 +2123,34 @@ fn a_value_left_unknown_in_a_rescue_copy_is_a_finding() {
         assert!(found(&copy).is_empty(), "{path} entered");
     }
 }
+
+#[test]
+fn a_configuration_whose_pages_are_outdated_or_whose_rules_fail_is_found() {
+    use openecraft_core::config::instances::generate;
+    use openecraft_core::macro_class::instances::{create, set_values};
+    let mut prj = Project::new_default();
+    let lib = serde_json::from_value(serde_json::json!({ "macros": [
+        { "name": "Station", "parameters": [{ "name": "pumps", "kind": "number", "default": "2" }], "components": [{ "key": "pump", "macro": "Pump", "count": "12 / pumps", "values": { "number": "index" } }] },
+        { "name": "Pump", "kind": "Page", "clip": { "texts": [{ "id": 1, "text": "{number}", "size": 2.5 }] } }
+    ] }));
+    let id = create(&mut prj, &lib.unwrap(), "North", "Station").unwrap();
+    let check = builtin().into_iter().find(|c| c.name == "configurations").unwrap();
+    let found = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap();
+    let give = |prj: &mut Project, pumps: &str| set_values(prj, id, &[("pumps".to_string(), Some(pumps.to_string()))].into(), &Default::default()).unwrap();
+    assert_eq!(found(&prj)[0].message(), "Configuration North: its pages are outdated (missing: 6, to change: 0, without a component: 0)");
+    generate(&mut prj, id).unwrap();
+    assert!(found(&prj).is_empty());
+    give(&mut prj, "3");
+    let issues = found(&prj);
+    assert_eq!((issues.len(), issues[0].severity, issues[0].message().as_str()), (1, Severity::Warning, "Configuration North: its pages are outdated (missing: 0, to change: 0, without a component: 2)"));
+    generate(&mut prj, id).unwrap();
+    give(&mut prj, "0");
+    let issues = found(&prj);
+    assert_eq!((issues.len(), issues[0].severity), (1, Severity::Error));
+    assert!(issues[0].message().starts_with("Configuration North: component pump fails: "), "{}", issues[0].message());
+    // A kept macro is part of what the check reads.
+    give(&mut prj, "3");
+    assert!(found(&prj).is_empty());
+    prj.component_classes.retain(|m| m.name != "Pump");
+    assert!(found(&prj).iter().all(|i| i.severity == Severity::Error) && !found(&prj).is_empty());
+}

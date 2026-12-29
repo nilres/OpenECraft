@@ -215,15 +215,25 @@ type Change = (&'static str, fn(&mut Project, usize));
 fn a_page_changed_by_hand_stays_whole() {
     let (base, north, _) = two_stations();
     let at = index(&base, north, "pump[1]");
-    let changes: [Change; 10] = [
-        ("a text", |prj, at| prj.pages[at].texts[0].text = "By hand".into()),
-        ("the description", |prj, at| prj.pages[at].description = "Mine".into()),
-        ("a symbol moved", |prj, at| prj.pages[at].symbols[1].pos.x += 5.0),
-        ("another symbol", |prj, at| prj.pages[at].symbols[1].sym = "lamp".into()),
-        ("a designation", |prj, at| prj.pages[at].symbols[0].pins[0] = "U".into()),
+    let changes: [Change; 9] = [
         ("a line deleted", |prj, at| prj.pages[at].wires.clear()),
-        ("a symbol deleted", |prj, at| {
-            prj.pages[at].symbols.remove(1);
+        ("a line moved", |prj, at| prj.pages[at].wires[0].b.x += 5.0),
+        ("a symbol of another device", |prj, at| {
+            let tag = prj.pages[at].symbols[0].tag.clone();
+            prj.pages[at].symbols[1].set_tag(tag);
+        }),
+        ("a symbol of a cable", |prj, at| {
+            let id = prj.pages[at].symbols[0].id;
+            prj.put_function_value(id, "function.cable", "-W77");
+        }),
+        ("a text and a line", |prj, at| {
+            prj.pages[at].texts[0].text = "By hand".into();
+            prj.pages[at].wires.clear();
+        }),
+        ("a symbol moved to the points of a new one", |prj, at| prj.pages[at].symbols[1].pos = p(200.0, 20.0)),
+        ("a symbol the new drawing does not have", |prj, at| {
+            let id = prj.pages[at].symbols[2].id;
+            crate::properties::put(prj, &crate::properties::Object::Function(id), "function.text", "Mine");
         }),
         ("a wire number", |prj, at| {
             let line = prj.pages[at].wires[0].clone();
@@ -235,26 +245,405 @@ fn a_page_changed_by_hand_stays_whole() {
             let id = prj.new_id();
             prj.pages[at].conn_defs.push(crate::model::ConnDef { id, pos: line.at_share(0.5), line: line.id, t: 0.5, color: "RD".into(), hidden: true, ..Default::default() });
         }),
-        ("a property", |prj, at| {
-            let id = prj.pages[at].symbols[0].id;
-            crate::properties::put(prj, &crate::properties::Object::Function(id), "function.text", "Mine");
-        }),
     ];
     for (what, change) in changes {
         let mut prj = base.clone();
         change(&mut prj, at);
+        prj.sync_device_ids();
         assert!(by_hand::is_changed(&prj, &prj.pages[at]), "{what}");
         // Nothing to do: nothing to say.
         assert_eq!(generate(&mut prj, north).unwrap(), Run::default(), "{what}");
         let (mut less, mut structure) = (prj.clone(), prj.clone());
         set(&mut prj, north, &[("power", "7.5")]);
         assert_eq!(paths(&stays(&mut prj, north, "pump[1]", "by hand").changed), ["pump[2]"], "{what}");
-        // Neither is it moved nor deleted.
+        // Nor is it moved, unless only the new drawing is why it stays.
+        rules(&mut structure, |m| m.components[1].structure.insert("location".into(), "if(index = 1, \"Q1\", \"P2\")".into()));
+        if by_hand::edits(&structure, &structure.pages[at]).page {
+            stays(&mut structure, north, "pump[1]", "by hand");
+        } else {
+            let run = generate(&mut structure, north).unwrap();
+            assert_eq!((paths(&run.changed), run.conflicts.len(), run.edits.len()), (vec!["pump[1]"], 0, 1), "{what}");
+        }
+        // Neither is it deleted.
         pin(&mut less, north, "pump[1]", Some(Pin::Off)).unwrap();
         stays(&mut less, north, "pump[1]", "by hand");
-        rules(&mut structure, |m| m.components[1].structure.insert("location".into(), "if(index = 1, \"Q1\", \"P2\")".into()));
-        stays(&mut structure, north, "pump[1]", "by hand");
     }
+}
+
+type Edit = (&'static str, bool, fn(&mut Project, usize));
+
+/// Changes of a symbol, a text or the description by hand: the keys of what was changed, and whether it was deleted.
+const EDITS: [Edit; 10] = [
+    ("text_3", false, |prj, at| prj.pages[at].texts[0].text = "By hand".into()),
+    ("text_3", true, |prj, at| prj.pages[at].texts.clear()),
+    ("", false, |prj, at| prj.pages[at].description = "Mine".into()),
+    ("k1", false, |prj, at| prj.pages[at].symbols[1].pos.x += 5.0),
+    ("k1", false, |prj, at| prj.pages[at].symbols[1].sym = "lamp".into()),
+    ("m1", false, |prj, at| prj.pages[at].symbols[0].pins[0] = "U".into()),
+    ("k1", true, |prj, at| drop(prj.pages[at].symbols.remove(1))),
+    // Star-delta has no terminal.
+    ("x1", true, |prj, at| drop(prj.pages[at].symbols.remove(2))),
+    ("m1", false, |prj, at| prj.pages[at].symbols[0].function_text = "Mine".into()),
+    ("m1", false, |prj, at| {
+        let id = prj.pages[at].symbols[0].id;
+        crate::properties::put(prj, &crate::properties::Object::Function(id), "function.text", "Mine");
+    }),
+];
+
+/// What the user sees of a symbol, a text and the description of the page.
+fn shown(prj: &Project, at: usize) -> BTreeMap<u64, String> {
+    let page = &prj.pages[at];
+    let symbols = page.symbols.iter().map(|s| (s.id, format!("{} {:?} {} {:?} {:?} {} {:?}", s.sym, s.pos, s.tag, s.pins, s.label, s.function_text, s.values.to_map())));
+    symbols.chain(page.texts.iter().map(|t| (t.id, format!("{t:?}")))).chain([(0, page.description.clone())]).collect()
+}
+
+#[test]
+fn a_page_follows_around_what_was_changed_by_hand() {
+    let (base, north, _) = two_stations();
+    let at = index(&base, north, "pump[1]");
+    for (n, (key, deleted, change)) in EDITS.into_iter().enumerate() {
+        let mut prj = base.clone();
+        let children = base.pages[at].generated_box().unwrap().children.clone();
+        change(&mut prj, at);
+        prj.sync_device_ids();
+        assert_eq!(generate(&mut prj, north).unwrap(), Run::default(), "{n}: nothing to do");
+        let mine = shown(&prj, at);
+        let id = children.get(key).map_or(0, |c| c.item);
+        assert_eq!(mine.contains_key(&id), !deleted, "{n}: {key} of {children:?}");
+        // There and back, twice, also through a file.
+        for power in ["7.5", "4", "9", "3"] {
+            set(&mut prj, north, &[("power", power)]);
+            let planned = plan(&prj, north, &BTreeSet::new()).unwrap();
+            let run = generate(&mut prj, north).unwrap();
+            assert_eq!(planned, run, "{n}");
+            assert_eq!((paths(&run.changed), run.conflicts.len(), run.errors.len(), run.edits.len()), (vec!["pump[1]", "pump[2]"], 0, 0, 1), "{n} {power}: {run:?}");
+            let edit = &run.edits[0];
+            assert_eq!((edit.made.path.as_str(), edit.child.as_str(), edit.deleted, edit.item), ("pump[1]", key, deleted, Some(id).filter(|id| *id != 0 && !deleted)), "{n}");
+            assert_eq!(shown(&prj, at).get(&id), mine.get(&id), "{n} {power}");
+            // The rest is what the other page has.
+            let star = power != "4" && power != "3";
+            let has = |name: &str| prj.pages[at].symbols.iter().filter(|s| s.tag.ends_with(name)).count();
+            assert_eq!((has("-K2"), has("-X1")), (usize::from(star), usize::from(!star && key != "x1")), "{n} {power}");
+            assert_eq!((has("-K1"), has("-M1")), (usize::from(!(deleted && key == "k1")), 1), "{n} {power}");
+            assert_eq!(prj.pages[at].texts.len(), usize::from(!(deleted && key == "text_3")), "{n} {power}");
+            assert_eq!(prj.devices[&prj.pages[at].symbols[0].tag].parts[0].number, if star { "M7" } else { "M4" }, "the data of the device follows");
+            if !key.is_empty() {
+                assert_eq!(prj.pages[at].description, if star { "Star-delta 1" } else { "Pump feeder 1" });
+            }
+            prj = Project::from_json(&prj.to_json()).unwrap();
+            let before = prj.clone();
+            assert_eq!(generate(&mut prj, north).unwrap(), Run { edits: run.edits, ..Default::default() }, "{n}: listed again");
+            assert!(prj == before && prj.next_id == before.next_id);
+        }
+        // Other identifiers.
+        let mut moved = prj.clone();
+        set_values(&mut moved, north, &Given::new(), &given(&[("function", "PU9")])).unwrap();
+        let run = generate(&mut moved, north).unwrap();
+        assert_eq!((run.changed.len(), run.conflicts.len(), run.edits.len()), (3, 0, 1), "{n}: {run:?}");
+        assert!(moved.pages[at].symbols.iter().all(|s| s.tag.starts_with("=PU9+P1")));
+        // The page is not deleted with it.
+        pin(&mut prj, north, "pump[1]", Some(Pin::Off)).unwrap();
+        stays(&mut prj, north, "pump[1]", "by hand");
+    }
+}
+
+#[test]
+fn two_changes_by_hand_on_one_page_are_told_apart_from_a_third_one_later() {
+    let (mut prj, north, _) = two_stations();
+    let at = index(&prj, north, "pump[1]");
+    prj.pages[at].texts[0].text = "By hand".into();
+    prj.pages[at].description = "Mine".into();
+    set(&mut prj, north, &[("power", "7.5")]);
+    let keys = |run: &Run| run.edits.iter().map(|e| e.child.clone()).collect::<Vec<_>>();
+    assert_eq!(keys(&generate(&mut prj, north).unwrap()), ["", "text_3"]);
+    // Changed since: not listed before the page follows again.
+    prj.pages[at].symbols[0].pins[0] = "U".into();
+    assert_eq!(keys(&generate(&mut prj, north).unwrap()), ["", "text_3"]);
+    set(&mut prj, north, &[("power", "4")]);
+    assert_eq!(keys(&generate(&mut prj, north).unwrap()), ["", "m1", "text_3"]);
+    assert_eq!((prj.pages[at].texts[0].text.as_str(), prj.pages[at].description.as_str(), prj.pages[at].symbols[0].pins[0].as_str()), ("By hand", "Mine", "U"));
+    // A detached page is the user's: nothing to list.
+    pin(&mut prj, north, "pump[1]", Some(Pin::Detached)).unwrap();
+    assert_eq!(generate(&mut prj, north).unwrap(), Run::default());
+}
+
+#[test]
+fn a_box_with_the_fingerprint_of_the_page_alone_keeps_a_changed_page_whole() {
+    let (mut prj, north, _) = two_stations();
+    let named = prj.clone();
+    for (n, page) in prj.pages.iter_mut().enumerate() {
+        for b in &mut page.macro_boxes {
+            b.prints = Default::default();
+            // The fingerprints as they were before there were some of the parts.
+            assert!(b.drawn != 0 && b.drawn == named.pages[n].macro_boxes[0].drawn);
+        }
+    }
+    let at = index(&prj, north, "pump[1]");
+    for (_, _, change) in EDITS {
+        let mut prj = prj.clone();
+        change(&mut prj, at);
+        prj.sync_device_ids();
+        set(&mut prj, north, &[("power", "7.5")]);
+        assert_eq!(paths(&stays(&mut prj, north, "pump[1]", "The page was changed by hand").changed), ["pump[2]"]);
+    }
+    // One that was not changed follows and has them from then on.
+    set(&mut prj, north, &[("power", "7.5")]);
+    let run = generate(&mut prj, north).unwrap();
+    assert_eq!((run.changed.len(), run.conflicts.len(), run.edits.len()), (2, 0, 0), "{run:?}");
+    prj.pages[at].texts[0].text = "By hand".into();
+    set(&mut prj, north, &[("power", "4")]);
+    let run = generate(&mut prj, north).unwrap();
+    assert_eq!((run.changed.len(), run.conflicts.len(), run.edits.len(), prj.pages[at].texts[0].text.as_str()), (2, 0, 1, "By hand"));
+}
+
+#[test]
+fn a_newer_macro_goes_around_what_was_changed_by_hand() {
+    let (base, north, _) = two_stations();
+    let at = index(&base, north, "pump[1]");
+    let mut lib = drives();
+    lib.macros[2].clip.symbols[0].pins[1] = "9".into();
+    lib.macros[2].clip.texts[0].text = "New {number}".into();
+    lib.macros[2].page_description = "New".into();
+    for (n, (key, deleted, change)) in EDITS.into_iter().enumerate() {
+        let mut prj = base.clone();
+        let id = base.pages[at].generated_box().unwrap().children.get(key).map_or(0, |c| c.item);
+        change(&mut prj, at);
+        prj.sync_device_ids();
+        let mine = shown(&prj, at);
+        macro_boxes::update_macro(&mut prj, &lib, Some("Pump feeder"));
+        // The former drawing is not known: a symbol that was moved or exchanged has no place that is sure.
+        if n == 3 || n == 4 {
+            stays(&mut prj, north, "pump[1]", "connects it otherwise");
+            continue;
+        }
+        let run = generate(&mut prj, north).unwrap();
+        assert_eq!((run.changed.len(), run.conflicts.len(), run.edits.len()), (2, 0, 1), "{n}: {run:?}");
+        assert_eq!((shown(&prj, at).get(&id), run.edits[0].deleted), (mine.get(&id), deleted), "{n}");
+        let page = &prj.pages[at];
+        assert_eq!(page.symbols.len(), 3 - usize::from(deleted && key != "text_3"), "{n}");
+        assert_eq!(page.description, if key.is_empty() { "Mine" } else { "New" });
+        assert!(key == "text_3" || page.texts[0].text == "New 1", "{n}");
+        assert!(key == "m1" || page.symbols[0].pins[1] == "9", "{n}");
+        assert_eq!(generate(&mut prj, north).unwrap(), Run { edits: run.edits, ..Default::default() });
+    }
+}
+
+#[test]
+fn a_symbol_goes_along_to_another_place_unless_it_was_moved_by_hand() {
+    let mut lib = drives();
+    // The contactor of star-delta is higher, with its line.
+    let clip = &mut lib.macros[2].variants[0].clip;
+    clip.symbols[1].pos.y -= 10.0;
+    clip.wires[0].a.y -= 10.0;
+    let mut prj = Project::new_default();
+    let id = create(&mut prj, &lib, "North", "Pump station").unwrap();
+    generate(&mut prj, id).unwrap();
+    let at = index(&prj, id, "pump[1]");
+    let mut moved = prj.clone();
+    let k1 = symbol(&mut prj, at, "-K1").clone();
+    symbol(&mut prj, at, "-K1").function_text = "Mine".into();
+    set(&mut prj, id, &[("power", "7.5")]);
+    let run = generate(&mut prj, id).unwrap();
+    assert_eq!((run.changed.len(), run.conflicts.len(), run.edits.len()), (2, 0, 1), "{run:?}");
+    let now = symbol(&mut prj, at, "-K1").clone();
+    assert_eq!((now.id, now.pos, now.function_text.as_str()), (k1.id, k1.pos - p(0.0, 10.0), "Mine"));
+    let end = prj.symbol("fuse").unwrap().pin_world(1, now.pos, now.rot, now.mirror);
+    assert!(prj.pages[at].wires[0].a.same(end), "still connected");
+    // Its line would leave it behind.
+    symbol(&mut moved, at, "-K1").pos.x += 5.0;
+    set(&mut moved, id, &[("power", "7.5")]);
+    stays(&mut moved, id, "pump[1]", "connects it otherwise");
+}
+
+#[test]
+fn a_moved_symbol_that_would_get_a_line_at_its_former_place_keeps_the_page() {
+    let mut lib = drives();
+    let feeder = &mut lib.macros[2];
+    // Star-delta has the terminal too, with a line.
+    let term = feeder.clip.symbols.iter().find(|s| s.tag == "-X1").unwrap().clone();
+    let at = Project::default().symbol("term").unwrap().pin_world(0, term.pos, term.rot, term.mirror);
+    let star = &mut feeder.variants[0].clip;
+    star.symbols.push(SymbolInst { id: 8, ..term });
+    star.wires.push(Wire { id: 9, a: at, b: at - p(0.0, 20.0), ..Default::default() });
+    let mut prj = Project::new_default();
+    let id = create(&mut prj, &lib, "North", "Pump station").unwrap();
+    generate(&mut prj, id).unwrap();
+    let page = index(&prj, id, "pump[1]");
+    symbol(&mut prj, page, "-X1").pos.x += 15.0;
+    set(&mut prj, id, &[("power", "7.5")]);
+    stays(&mut prj, id, "pump[1]", "connects it otherwise");
+}
+
+#[test]
+fn a_page_filled_after_an_empty_drawing_is_as_it_was_generated() {
+    let mut lib = drives();
+    lib.macros[2].variants[0].clip = Default::default();
+    let mut prj = Project::new_default();
+    let id = create(&mut prj, &lib, "North", "Pump station").unwrap();
+    set(&mut prj, id, &[("power", "7.5")]);
+    generate(&mut prj, id).unwrap();
+    let at = index(&prj, id, "pump[1]");
+    assert!(prj.pages[at].symbols.is_empty());
+    set(&mut prj, id, &[("power", "4")]);
+    assert_eq!(generate(&mut prj, id).unwrap().changed.len(), 2);
+    let rows = by_hand::rows(&prj, &prj.pages[at]);
+    assert!(!rows.is_empty() && rows.iter().all(|r| !r.by_hand), "{rows:?}");
+    pin(&mut prj, id, "pump[1]", Some(Pin::Off)).unwrap();
+    let run = generate(&mut prj, id).unwrap();
+    assert_eq!((run.deleted.len(), run.kept_devices.len()), (1, 0));
+}
+
+#[test]
+fn an_item_deleted_before_its_page_was_taken_marks_no_other_as_changed() {
+    let mut prj = Project::new_default();
+    let id = create(&mut prj, &drives(), "North", "Pump station").unwrap();
+    generate(&mut prj, id).unwrap();
+    let page = index(&prj, id, "pump[1]");
+    let page = &mut prj.pages[page];
+    let gone = std::mem::take(&mut page.texts)[0].id;
+    // As a take-over leaves it where another item got the id.
+    page.renumber_macro_items(|item| if item == gone { 0 } else { item });
+    set(&mut prj, id, &[("power", "7.5")]);
+    let run = generate(&mut prj, id).unwrap();
+    assert_eq!((run.changed.len(), run.conflicts.len(), run.edits.len()), (2, 0, 1), "{run:?}");
+}
+
+#[test]
+fn a_drawing_with_an_anchor_follows_where_it_was_put() {
+    let mut lib = drives();
+    lib.macros[2].clip.anchor = Some(p(0.0, 0.0));
+    lib.macros[2].variants[0].clip.anchor = Some(p(0.0, 0.0));
+    let mut prj = Project::new_default();
+    let id = create(&mut prj, &lib, "North", "Pump station").unwrap();
+    generate(&mut prj, id).unwrap();
+    let at = index(&prj, id, "pump[1]");
+    // As a new page has it.
+    let mut new = Project::new_default();
+    let other = create(&mut new, &lib, "North", "Pump station").unwrap();
+    set(&mut new, other, &[("power", "7.5")]);
+    generate(&mut new, other).unwrap();
+    let new = &new.pages[index(&new, other, "pump[1]")];
+    let lines = |p: &Page| p.wires.iter().map(|w| (w.a.key(), w.b.key())).collect::<Vec<_>>();
+    let places = |p: &Page| p.symbols.iter().filter(|s| !s.tag.ends_with("-K1")).map(|s| (s.tag.clone(), s.pos.key())).collect::<BTreeSet<_>>();
+    for x in [0.0, 5.0] {
+        let mut prj = prj.clone();
+        symbol(&mut prj, at, "-K1").pos.x += x;
+        symbol(&mut prj, at, "-K1").function_text = "Mine".into();
+        let was = symbol(&mut prj, at, "-K1").pos;
+        set(&mut prj, id, &[("power", "7.5")]);
+        let run = generate(&mut prj, id).unwrap();
+        assert_eq!((run.changed.len(), run.conflicts.len(), run.edits.len()), (2, 0, 1), "{x}: {run:?}");
+        assert_eq!(symbol(&mut prj, at, "-K1").pos, was);
+        assert_eq!((lines(&prj.pages[at]), places(&prj.pages[at])), (lines(new), places(new)), "{x}");
+    }
+}
+
+#[test]
+fn a_deleted_symbol_is_not_drawn_again_after_an_empty_drawing() {
+    let mut lib = drives();
+    let feeder = &mut lib.macros[2];
+    for clip in [&mut feeder.clip, &mut feeder.variants[0].clip] {
+        clip.symbols.retain(|s| s.tag != "-X1");
+        clip.texts.clear();
+    }
+    let star = &mut feeder.variants[0].clip;
+    star.symbols.clear();
+    star.wires.clear();
+    star.devices.clear();
+    let mut prj = Project::new_default();
+    let id = create(&mut prj, &lib, "North", "Pump station").unwrap();
+    generate(&mut prj, id).unwrap();
+    let at = index(&prj, id, "pump[1]");
+    prj.pages[at].symbols.retain(|s| !s.tag.ends_with("-K1"));
+    for power in ["7.5", "4"] {
+        set(&mut prj, id, &[("power", power)]);
+        let run = generate(&mut prj, id).unwrap();
+        assert!(run.edits.len() + run.conflicts.iter().filter(|(m, _)| m.path == "pump[1]").count() == 1, "{power}: {run:?}");
+        assert!(prj.pages[at].symbols.iter().all(|s| !s.tag.ends_with("-K1")), "{power}");
+    }
+}
+
+#[test]
+fn a_changed_symbol_whose_definition_is_newer_keeps_the_page() {
+    // The symbol at the place of the contactor, with its second point at `x`.
+    let library = |key: &str, x: f32| {
+        let mut lib = drives();
+        let tap: crate::symlib::UserSymbol = from_value(json!({
+            "key": "user:tap", "name": "Tap", "letter": "K", "func": {"Main": {"mirror": false}},
+            "inputs": [{"name": "outlets", "kind": "number", "default": "1"}],
+            "pins": [{"label": "1", "pos": {"x": 0, "y": 0}}, {"label": "2", "pos": {"x": x, "y": 0}}]
+        }))
+        .unwrap();
+        let feeder = &mut lib.macros[2];
+        for clip in [&mut feeder.clip, &mut feeder.variants[0].clip] {
+            clip.symbols[1].sym = key.into();
+            clip.symbol_defs.push(tap.clone());
+        }
+        lib
+    };
+    let mut prj = Project::new_default();
+    let id = create(&mut prj, &library("user:tap", 10.0), "North", "Pump station").unwrap();
+    generate(&mut prj, id).unwrap();
+    let at = index(&prj, id, "pump[1]");
+    symbol(&mut prj, at, "-K1").function_text = "Mine".into();
+    let other = crate::symlib::inputs::with_values("user:tap", &[("outlets".to_string(), "2".to_string())].into());
+    for (key, x, stay) in [("user:tap", 10.0, false), ("user:tap", 20.0, true), (other.as_str(), 10.0, true)] {
+        let mut prj = prj.clone();
+        let mut lib = library(key, x);
+        lib.macros[2].page_description = "New".into();
+        macro_boxes::update_macro(&mut prj, &lib, Some("Pump feeder"));
+        if stay {
+            stays(&mut prj, id, "pump[1]", "connects it otherwise");
+        } else {
+            let run = generate(&mut prj, id).unwrap();
+            assert_eq!((run.changed.len(), run.conflicts.len(), run.edits.len()), (2, 0, 1), "{run:?}");
+        }
+    }
+}
+
+#[test]
+fn a_symbol_an_option_switches_off_was_not_deleted_by_hand() {
+    let (mut prj, north, _) = two_stations();
+    let at = index(&prj, north, "pump[1]");
+    let members = [symbol(&mut prj, at, "-K1").id].into();
+    prj.model_options.options.push(crate::options::ModelOption { name: "One".into(), active: false, members, ..Default::default() });
+    crate::options::settle(&mut prj);
+    assert_eq!(prj.pages[at].symbols.len(), 2);
+    set_values(&mut prj, north, &Given::new(), &given(&[("function", "PU9")])).unwrap();
+    let run = stays(&mut prj, north, "pump[1]", "by hand");
+    assert!(run.edits.is_empty());
+}
+
+#[test]
+fn a_page_whose_items_were_all_deleted_is_not_filled_again() {
+    let mut lib = library();
+    lib.macros[1].clip.symbols.clear();
+    lib.macros[1].clip.wires.clear();
+    let mut prj = Project::new_default();
+    let id = create(&mut prj, &lib, "North", "Pump station").unwrap();
+    generate(&mut prj, id).unwrap();
+    let at = index(&prj, id, "supply");
+    prj.pages[at].texts.clear();
+    lib.macros[1].clip.texts[0].text = "New".into();
+    macro_boxes::update_macro(&mut prj, &lib, Some("Supply"));
+    stays(&mut prj, id, "supply", "no items left");
+}
+
+#[test]
+fn what_is_behind_is_what_a_run_does() {
+    let (mut prj, north, _) = two_stations();
+    assert_eq!(super::super::behind(&prj), []);
+    set(&mut prj, north, &[("power", "7.5"), ("pumps", "1"), ("heater", "true")]);
+    let behind = super::super::behind(&prj);
+    assert_eq!(behind, [super::super::Behind { name: "North".into(), missing: 1, outdated: 1, gone: 1, errors: Vec::new() }]);
+    let run = plan(&prj, north, &BTreeSet::new()).unwrap();
+    assert_eq!((run.inserted.len(), run.changed.len(), run.deleted.len()), (1, 1, 1));
+    generate(&mut prj, north).unwrap();
+    assert_eq!(super::super::behind(&prj), []);
+    // A rule that fails.
+    rules(&mut prj, |m| m.components[1].count = "pumps / 0".into());
+    let behind = super::super::behind(&prj);
+    assert!(behind.len() == 2 && behind.iter().all(|b| !b.is_outdated() && b.errors[0].0 == "pump"), "{behind:?}");
 }
 
 #[test]

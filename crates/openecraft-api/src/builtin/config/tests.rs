@@ -143,7 +143,7 @@ fn a_configuration_is_generated_in_one_step_and_its_objects_name_their_component
     }
     // A second run makes no step.
     let (answer, after, steps) = attempt(&p, &prj, "generate_configuration", north.clone());
-    assert_eq!(answer.unwrap(), json!({ "instance": id, "inserted": [], "changed": [], "deleted": [], "conflicts": [], "kept_devices": [], "errors": [] }));
+    assert_eq!(answer.unwrap(), json!({ "instance": id, "inserted": [], "changed": [], "deleted": [], "conflicts": [], "kept_devices": [], "errors": [], "dry_run": false }));
     assert!(steps == 0 && after == prj);
     let less = step(&p, &prj, "set_config_values", json!({ "instance": "North", "values": { "pumps": 1 } }), true, &[]);
     let listed = json!([{ "path": "pump[2]", "page": second.name, "id": second.id }]);
@@ -158,6 +158,24 @@ fn a_configuration_is_generated_in_one_step_and_its_objects_name_their_component
     assert_eq!((&answer["changed"][0]["path"], &answer["deleted"], steps), (&json!("pump[1]"), &listed, 1));
     let moved = step(&p, &moved, "generate_configuration", north.clone(), true, &[]);
     assert_eq!(moved.pages.last().unwrap().symbols[0].tag, "=PU9+P1-K1");
+    // The plan is the answer of the run, and changes nothing.
+    let mut text = moved.clone();
+    let (at, item) = (text.pages.len() - 1, text.pages.last().unwrap().texts[0].id);
+    text.pages[at].texts[0].text = "Mine".into();
+    let text = step(&p, &text, "set_config_values", json!({ "instance": "North", "values": { "pumps": 2 }, "structure": { "function": "PU7" } }), true, &[]);
+    let mut dry = json!({ "instance": "North", "dry_run": true });
+    let (planned, after, steps) = attempt(&p, &text, "generate_configuration", dry.clone());
+    assert!(steps == 0 && after == text && after.next_id == text.next_id);
+    let (answer, after, steps) = attempt(&p, &text, "generate_configuration", north.clone());
+    let (mut planned, answer) = (planned.unwrap(), answer.unwrap());
+    assert_eq!((planned["dry_run"].take(), steps), (json!(true), 1));
+    planned["dry_run"] = json!(false);
+    assert_eq!(planned, answer);
+    assert_eq!((answer["changed"].as_array().unwrap().len(), answer["inserted"].as_array().unwrap().len()), (1, 1));
+    let kept = json!([{ "path": "pump[1]", "page": text.pages[at].name, "id": text.pages[at].id, "child": "text_2", "item": item, "name": "Mine", "reason": "Changed by hand and stays" }]);
+    assert_eq!((&answer["conflicts"], after.pages[at].texts[0].text.as_str()), (&kept, "Mine"));
+    dry["instance"] = json!("South");
+    assert!(refused(&p, &text, "generate_configuration", dry).contains("South"));
     // What was changed by hand is listed with the reason, without a step.
     let mut edited = less.clone();
     edited.pages.last_mut().unwrap().texts[0].text = "Mine".into();
@@ -195,6 +213,11 @@ fn generated_copies_of_the_demo_pages_count_as_unchanged() {
         for page in prj.pages.iter().filter(|p| p.generated) {
             let rows: Vec<String> = by_hand::rows(prj, page).into_iter().filter(|r| r.by_hand).map(|r| r.tag).collect();
             assert!(!by_hand::is_changed(prj, page) && !by_hand::has_own(prj, page) && rows.is_empty(), "{after}: page {} {rows:?}", page.description);
+            // Nor does a part of it when another one was changed.
+            let mut edited = page.clone();
+            edited.macro_boxes.iter_mut().filter(|b| b.made_by.is_some()).for_each(|b| (b.drawn, b.prints.description) = (0, 0));
+            assert_eq!(by_hand::edits(prj, &edited), by_hand::Edits { description: true, ..Default::default() }, "{after}: page {}", page.description);
+            assert!(by_hand::rows(prj, &edited).iter().all(|r| !r.by_hand), "{after}: page {}", page.description);
         }
     };
     unchanged(&first, "generated");

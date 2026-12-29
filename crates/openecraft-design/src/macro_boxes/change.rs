@@ -19,7 +19,7 @@ use crate::model::{Cable, CableDef, ConnDef, DeviceData, Dimension, ImageItem, J
 use crate::netlist::{pin_designation, PinRef};
 use crate::ops::{self, Clip};
 use crate::symbols::{Func, SymbolDef};
-use crate::symlib::{inputs, library_key, library_symbol, scale_of, scaled_key, Symbols};
+use crate::symlib::{inputs, library_key, library_symbol, scale_of, scaled_key, Symbols, UserSymbol};
 use crate::{placements, properties, routing, symbol_inputs};
 use openecraft_i18n::{tr, tr_fmt};
 use serde::{de::DeserializeOwned, Serialize};
@@ -52,6 +52,16 @@ pub struct Changed {
     pub removed_devices: Vec<String>,
 }
 
+/// What a change leaves alone because it was changed by hand.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Keep {
+    /// Symbols and texts of the box. A symbol goes along to another place unless it was moved; the data of its device
+    /// follows the macro.
+    pub items: BTreeSet<u64>,
+    /// The description of the page.
+    pub description: bool,
+}
+
 /// A value set by hand that the macro wrote over.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Overwritten {
@@ -65,9 +75,9 @@ pub struct Overwritten {
 
 /// Gives the box `b` of page `page_i` the macro `m` with the values `values`. `had` is the macro it was placed from, if
 /// it is still known: without it all that the macro draws is written anew, and what it leaves blank stays. Refused, with nothing changed, for
-/// values the macro does not take and when a wire that is not the macro's would lose its connection point. The pages
-/// `held` by another user stay as they are, as released ones do.
-pub(super) fn apply(prj: &mut Project, (page_i, held): (usize, &BTreeSet<u64>), b: &MacroBox, had: Option<&Macro>, m: &Macro, values: &Values) -> Result<Changed, String> {
+/// values the macro does not take, when a wire that is not the macro's would lose its connection point, and when an item
+/// of `keep` cannot stay as it is. The pages `held` by another user stay as they are, as released ones do.
+pub(super) fn apply(prj: &mut Project, (page_i, held): (usize, &BTreeSet<u64>), b: &MacroBox, had: Option<&Macro>, m: &Macro, values: &Values, keep: &Keep) -> Result<Changed, String> {
     let is = m.placed(prj, values)?;
     let was = had.and_then(|h| h.placed(prj, &b.values).ok());
     let page = &prj.pages[page_i];
@@ -88,7 +98,7 @@ pub(super) fn apply(prj: &mut Project, (page_i, held): (usize, &BTreeSet<u64>), 
         let shown = crate::line::show_cores(prj);
         (prj.clone(), shown)
     });
-    let done = Change::plan(prj, page_i, b, live, was, is, How { known, same_drawing, held }).and_then(|c| c.run(prj, m));
+    let done = Change::plan(prj, page_i, b, live, (was, is), How { known, same_drawing, held }, keep).and_then(|c| c.run(prj, m));
     match done {
         Ok((children, items, changed)) => {
             let values = given(m, values);
@@ -141,6 +151,9 @@ struct Change<'a> {
     was: Clip,
     is: Clip,
     how: How<'a>,
+    keep: &'a Keep,
+    /// The children of a generated page that were deleted by hand, by their keys in the new drawing, where it has them.
+    gone: Children,
     /// The keys of the new drawing.
     children: Children,
     symbols: Vec<Pair>,
@@ -158,7 +171,7 @@ struct Change<'a> {
 
 impl<'a> Change<'a> {
     /// Finds the items of the page and of the two drawings that are the same child.
-    fn plan(prj: &Project, page_i: usize, b: &'a MacroBox, live: BTreeSet<u64>, mut was: Placed, mut is: Placed, how: How<'a>) -> Result<Self, String> {
+    fn plan(prj: &Project, page_i: usize, b: &'a MacroBox, live: BTreeSet<u64>, (mut was, mut is): (Placed, Placed), how: How<'a>, keep: &'a Keep) -> Result<Self, String> {
         // An older macro names the symbols of a DXF import by keys the project has no more; a paste repairs them as well.
         for clip in [&mut was.clip, &mut is.clip].into_iter().filter(|c| c.has_old_dxf_keys()) {
             clip.repair_dxf_keys(prj);
@@ -173,14 +186,22 @@ impl<'a> Change<'a> {
             at = macro_class::rematch(&was.clip, &was.children, &ops::copy(page, &live));
         }
         let (mut old, mut new) = (was.clip, is.clip);
-        into_place(page, &at, &was.children, &mut old, &mut new);
+        if b.made_by.is_none() {
+            into_place(page, &at, &was.children, &mut old, &mut new);
+        } else {
+            // The drawing of a generated page is where it was put, whatever was moved by hand.
+            for clip in [&mut old, &mut new].into_iter().filter(|c| c.anchor.is_some() && c.bounds().is_valid()) {
+                let d = ops::paste_offset(clip, clip.bounds().min);
+                shift(clip, d);
+            }
+        }
         // Jumpers by number of an older macro: a paste turns them into links as well.
         for clip in [&mut old, &mut new].into_iter().filter(|c| c.has_legacy_order()) {
             clip.upgrade_terminal_order(prj);
         }
         let there = at.iter().filter(|(_, c)| c.kind == ChildKind::Symbol).filter_map(|(key, c)| Some((was.children.get(key)?.item, c.item))).collect();
         let mut c = Change {
-            page: page_i, b, live, was: old, is: new, how, symbols: Vec::new(), texts: Vec::new(), there, going: BTreeSet::new(), fresh: Vec::new(),
+            page: page_i, b, live, was: old, is: new, how, keep, gone: Children::new(), symbols: Vec::new(), texts: Vec::new(), there, going: BTreeSet::new(), fresh: Vec::new(),
             description: (was.page_description, is.page_description),
             children: is.children, out: Changed { variant: is.variant, ..Default::default() },
         };
@@ -201,7 +222,12 @@ impl<'a> Change<'a> {
         let left = page.symbols.iter().map(|s| s.id).chain(page.texts.iter().map(|t| t.id)).filter(|id| c.live.contains(id) && !paired.contains(id));
         c.going = left.filter(|_| !how.same_drawing).collect();
         let taken: BTreeSet<Child2> = was.children.iter().filter_map(|(key, x)| Some((x.kind == ChildKind::Text, *partners.get(key)?))).collect();
-        c.fresh.extend(c.children.values().filter(|x| !taken.contains(&(x.kind == ChildKind::Text, x.item))));
+        for (key, gone) in b.children.iter().filter(|(_, x)| b.made_by.is_some() && !c.live.contains(&x.item)) {
+            let is = partners.get(key).and_then(|is| c.children.iter().find(|(_, x)| x.kind == gone.kind && x.item == *is));
+            c.gone.insert(is.map_or(key, |(key, _)| key).clone(), *gone);
+        }
+        let fresh = c.children.iter().filter(|(key, x)| !taken.contains(&(x.kind == ChildKind::Text, x.item)) && !c.gone.contains_key(*key));
+        c.fresh.extend(fresh.map(|(_, x)| x));
         Ok(c)
     }
 
@@ -241,7 +267,8 @@ impl<'a> Change<'a> {
     fn run(mut self, prj: &mut Project, m: &Macro) -> Result<(Children, Vec<u64>, Changed), String> {
         let others = Others::find(&self, prj);
         self.out.left = others.left.clone();
-        let mut refused = self.cut_off(prj, &others);
+        let mut refused = self.no_place(prj);
+        refused.extend(self.cut_off(prj, &others));
         let mut cables = self.cables_of(prj, &others);
         let page = &prj.pages[self.page];
         let before = (page.wires.clone(), points(&prj.symbol_table(), page, |_| true));
@@ -287,7 +314,7 @@ impl<'a> Change<'a> {
         let page = &mut prj.pages[self.page];
         let (was, is) = &self.description;
         let new = if self.how.known { was != is } else { !is.is_empty() };
-        if m.kind == MacroKind::Page && new && page.description != *is {
+        if m.kind == MacroKind::Page && new && page.description != *is && !self.keep.description {
             if !self.how.known || page.description != *was {
                 self.out.overwritten.push(Overwritten { property: "page.description".into(), value: page.description.clone(), ..Default::default() });
             }
@@ -307,7 +334,56 @@ impl<'a> Change<'a> {
                 }
             }
         }
+        // Also when the drawing does not have it now: a later one can.
+        for (key, gone) in &self.gone {
+            children.entry(key.clone()).or_insert(*gone);
+        }
         Ok((children, items.into_iter().collect(), self.out))
+    }
+
+    /// The symbols and texts that stay and are not left alone.
+    fn follows(&self, pair: &Pair) -> bool {
+        !self.keep.items.contains(&pair.id)
+    }
+
+    /// Why items that are left alone cannot stay: the new drawing does not have them, or it would connect them otherwise.
+    fn no_place(&self, prj: &Project) -> Vec<String> {
+        let page = &prj.pages[self.page];
+        let place = |s: &SymbolInst| (s.pos.key(), s.rot, s.mirror);
+        let ends = |s: &SymbolInst, d: &SymbolDef| (0..d.pins.len()).map(|i| d.pin_world(i, s.pos, s.rot, s.mirror)).collect::<Vec<P>>();
+        let reached = |clip: &Clip, but: u64, q: P| {
+            let on = |s: &SymbolInst| clip.symbol(prj, &s.sym).is_some_and(|d| ends(s, &d).iter().any(|x| x.same(q)));
+            clip.wires.iter().any(|w| dist_to_segment(q, w.a, w.b) < TOUCH) || clip.symbols.iter().any(|s| s.id != but && on(s))
+        };
+        let mut out = Vec::new();
+        for id in self.keep.items.iter().filter(|id| self.live.contains(id)) {
+            let mine = page.symbols.iter().find(|s| s.id == *id);
+            let name = || mine.map(|s| s.tag.clone()).or_else(|| page.texts.iter().find(|t| t.id == *id).map(|t| t.text.clone())).unwrap_or_default();
+            let Some(pair) = self.symbols.iter().chain(&self.texts).find(|p| p.id == *id) else {
+                out.push(tr_fmt!("{} was changed by hand, and the new drawing does not have it", name()));
+                continue;
+            };
+            let (Some(mine), Some(was), Some(is)) = (mine, Self::symbol(&self.was, pair.was), Self::symbol(&self.is, pair.is)) else { continue };
+            let stays = if !self.how.known {
+                // Drawn as the project has it: another definition can have other connection points.
+                let same = |u: &UserSymbol| library_symbol(prj, &mine.sym).is_some_and(|x| UserSymbol { sort_key: x.sort_key.clone(), ..u.clone() } == *x);
+                place(mine) == place(is) && mine.sym == is.sym && definition(&self.is, &is.sym).is_none_or(same)
+            } else if was.sym != is.sym || definition(&self.was, &was.sym) != definition(&self.is, &is.sym) {
+                false
+            } else if mine.sym == was.sym && place(mine) == place(was) {
+                true
+            } else {
+                let new = |q: P| reached(&self.is, pair.is, q) && !reached(&self.was, pair.was, q);
+                // Neither gets a line where it is now, nor where the drawing has a point that it has not.
+                let gets = |now: Vec<P>, d: &SymbolDef| ends(is, d).into_iter().any(|q| new(q) && !now.iter().any(|x| x.same(q))) || now.into_iter().any(new);
+                let drawn = self.is.symbol(prj, &is.sym);
+                place(was) == place(is) && prj.symbol(&mine.sym).zip(drawn).is_some_and(|(d, drawn)| !gets(ends(mine, &d), &drawn))
+            };
+            if !stays {
+                out.push(tr_fmt!("{} was changed by hand, and the new drawing connects it otherwise", name()));
+            }
+        }
+        out
     }
 
     fn symbol(clip: &Clip, id: u64) -> Option<&SymbolInst> {
@@ -318,15 +394,12 @@ impl<'a> Change<'a> {
     /// another library symbol.
     fn new_keys(&self, prj: &mut Project) -> (Keys, Keys) {
         let (mut values, mut exchanged) = (Vec::new(), Vec::new());
-        for pair in &self.symbols {
+        for pair in self.symbols.iter().filter(|p| self.follows(p)) {
             let (Some(was), Some(is)) = (Self::symbol(&self.was, pair.was), Self::symbol(&self.is, pair.is)) else { continue };
             let Some(sym) = prj.pages[self.page].symbols.iter().find(|s| s.id == pair.id).map(|s| s.sym.clone()) else { continue };
-            fn def<'c>(clip: &'c Clip, key: &str) -> Option<&'c crate::symlib::UserSymbol> {
-                clip.symbol_defs.iter().find(|u| u.key == library_key(key))
-            }
             let mut library = library_key(&sym).to_string();
-            if !self.how.known || library_key(&was.sym) != library_key(&is.sym) || def(&self.was, &was.sym) != def(&self.is, &is.sym) {
-                library = match def(&self.is, &is.sym) {
+            if !self.how.known || library_key(&was.sym) != library_key(&is.sym) || definition(&self.was, &was.sym) != definition(&self.is, &is.sym) {
+                library = match definition(&self.is, &is.sym) {
                     Some(u) => ops::merge_symbol_definitions(prj, std::slice::from_ref(u)).remove(0),
                     None => library_key(&is.sym).to_string(),
                 };
@@ -484,7 +557,7 @@ impl<'a> Change<'a> {
         let page = &mut prj.pages[self.page];
         others.write(page);
         self.out.overwritten.extend(others.overwritten.iter().cloned());
-        for pair in &self.texts {
+        for pair in self.texts.iter().filter(|p| !self.keep.items.contains(&p.id)) {
             let find = |clip: &Clip, id: u64| clip.texts.iter().find(|t| t.id == id).cloned();
             let (Some(was), Some(is)) = (find(&self.was, pair.was), find(&self.is, pair.is)) else { continue };
             let Some(t) = page.texts.iter_mut().find(|t| t.id == pair.id) else { continue };
@@ -496,7 +569,7 @@ impl<'a> Change<'a> {
             }
         }
         let labels = self.new_labels(prj);
-        for pair in &self.symbols {
+        for pair in self.symbols.iter().filter(|p| !self.keep.items.contains(&p.id)) {
             let (Some(was), Some(is)) = (Self::symbol(&self.was, pair.was), Self::symbol(&self.is, pair.is)) else { continue };
             let points = self.former_points(prj, was, is);
             let label = labels.get(&pair.id).copied();
@@ -550,7 +623,7 @@ impl<'a> Change<'a> {
         let known = self.how.known;
         let mut out = HashMap::new();
         let mut open: Vec<(&SymbolInst, Func, &str)> = Vec::new();
-        for pair in &self.symbols {
+        for pair in self.symbols.iter().filter(|p| self.follows(p)) {
             let (Some(was), Some(is)) = (Self::symbol(&self.was, pair.was), Self::symbol(&self.is, pair.is)) else { continue };
             let Some(s) = prj.pages[self.page].symbols.iter().find(|s| s.id == pair.id) else { continue };
             if s.label == is.label || if known { was.label == is.label } else { is.label.is_empty() } {
@@ -1034,6 +1107,11 @@ fn into_place(page: &Page, at: &Children, keys: &Children, was: &mut Clip, is: &
     shift(is, d);
 }
 
+/// The definition `clip` brings for the symbol `key`.
+fn definition<'c>(clip: &'c Clip, key: &str) -> Option<&'c UserSymbol> {
+    clip.symbol_defs.iter().find(|u| u.key == library_key(key))
+}
+
 fn shift(clip: &mut Clip, d: P) {
     clip.symbols.iter_mut().for_each(|x| x.pos = x.pos + d);
     clip.texts.iter_mut().for_each(|x| x.pos = x.pos + d);
@@ -1274,7 +1352,7 @@ impl Others {
                 self.seen.push((was.values.cable().into(), prj.function_of(s).values.cable().into()));
             }
         }
-        for pair in &c.symbols {
+        for pair in c.symbols.iter().filter(|p| c.follows(p)) {
             // The symbol of a cable is told by its key.
             if let (Some(was), Some(is)) = (Change::symbol(&c.was, pair.was), Change::symbol(&c.is, pair.is)) {
                 if !was.is_cable_symbol() && !is.is_cable_symbol() {

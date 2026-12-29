@@ -1343,10 +1343,13 @@ has it and those it contains, optional when the project keeps them, `values`, `s
 component. These commands and `list_config_instances` answer with `id`, `name`, `macro`,
 `values`, `structure`, `section`, `pins`, `components` (how many are on) and `errors` (`path` and
 `error`); `show_component_tree` with `instance` in place of the macro gives the whole tree.
-`generate_configuration` (`instance`) makes the pages follow the configuration and answers with
+`generate_configuration` (`instance`, `dry_run`) makes the pages follow the configuration and answers with
 `inserted`, `changed` and `deleted` (`path`, `page` and `id`), `conflicts` (the same with the
-`reason`: pages that stay as they are), `kept_devices` (tags of devices and cables of deleted
-pages whose data was changed by hand and stays) and `errors`. `made_by` answers for such a page
+`reason`: pages that stay as they are, and symbols, texts and page descriptions changed by hand
+on pages that follow, with `child`, the key in the macro, `item`, its id, and `name`),
+`kept_devices` (tags of devices and cables of deleted pages whose data was changed by hand and
+stays) and `errors`. With `dry_run` the answer is the same and nothing is changed; `batch` with
+`dry_run` lists the changes of every object. `made_by` answers for such a page
 with `instance`, `configuration` (its name) and `path` in place of `rule` and `number`.
 `delete_config_instance` (`instance`, `pages`: `keep` or `delete`, needed when there are generated
 pages) deletes the configuration and answers with their names. Each is one step.

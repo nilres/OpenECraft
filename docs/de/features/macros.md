@@ -258,10 +258,16 @@ Rückgängig-Schritt: Er fügt ein, was fehlt, ändert eine Seite, deren Werte, 
 Strukturkennzeichen sich geändert haben, an Ort und Stelle, mit ihren Kennzeichen und den
 Drähten, die woandershin führen, und löscht eine Seite, deren Komponente weg oder
 ausgeschaltet ist, mit den Betriebsmitteln und Kabeln, die nur sie hatte. Was Sie auf eine
-Seite gezeichnet haben, bleibt bei einer Änderung. Eine Seite bleibt, wie sie ist, und wird
-mit dem Grund aufgelistet, wenn Sie etwas Erzeugtes darauf geändert oder gelöscht haben, wenn
-sie freigegeben oder durch eine Projektoption ausgeschaltet ist, wenn ein verdrahteter
-Anschluss wegfiele oder wenn sie gelöscht würde und etwas enthält, das Sie gezeichnet haben.
+Seite gezeichnet haben, bleibt bei einer Änderung. Ein Symbol, ein Text oder die
+Seitenbeschreibung, die Sie geändert oder gelöscht haben, bleibt so, während der Rest der Seite
+folgt, und jeder Lauf listet es auf. Eine Seite bleibt als Ganzes, wie sie ist, und wird mit dem
+Grund aufgelistet, wenn Sie einen Draht, eine Grafik oder die Zugehörigkeit eines Symbols zu
+seinem Betriebsmittel geändert haben, wenn die neue Zeichnung ein geändertes Symbol oder einen
+geänderten Text nicht hat oder anders verbinden würde, wenn sie freigegeben oder durch eine
+Projektoption ausgeschaltet ist, wenn ein verdrahteter Anschluss wegfiele oder wenn sie gelöscht
+würde und etwas enthält, das Sie gezeichnet oder geändert haben. Mit `dry_run` listet der Befehl
+nur auf, was ein Lauf tun würde. Der Prüflauf *Seiten der Konfigurationen* findet Konfigurationen
+mit veralteten Seiten und fehlerhafte Regeln.
 Nummerieren ist keine solche Änderung, und von Ihnen geänderte Strukturkennzeichen bleiben,
 während der Rest folgt. Auch Daten eines Betriebsmittels oder Kabels, die Sie geändert haben,
 bleiben. Eine fehlerhafte Komponente wird aufgelistet, die anderen werden erzeugt.

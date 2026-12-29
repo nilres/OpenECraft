@@ -257,10 +257,15 @@ seule étape d'annulation : elle insère ce qui manque, modifie sur place une pa
 valeurs, la macro ou les identifiants de structure ont changé, avec ses repères et les fils
 qui mènent ailleurs, et supprime une page dont le composant n'existe plus ou est désactivé,
 avec les appareils et câbles qu'elle seule avait. Ce que vous avez dessiné sur une page reste
-quand elle change. Une page reste telle quelle et est listée avec la raison quand vous y avez
-modifié ou supprimé un élément généré, quand elle est validée ou désactivée par une option de
-projet, quand un point de connexion câblé disparaîtrait, ou quand elle serait supprimée et
-contient quelque chose que vous avez dessiné. Numéroter n'est pas une telle modification, et
+quand elle change. Un symbole, un texte ou la description de la page que vous avez modifié ou
+supprimé reste ainsi tandis que le reste de la page suit, et chaque exécution le liste. Une page
+reste entièrement telle quelle et est listée avec la raison quand vous avez modifié un fil, un
+graphique ou l'appareil auquel appartient un symbole, quand le nouveau dessin n'a pas un symbole
+ou un texte que vous avez modifié ou le raccorderait autrement, quand elle est validée ou
+désactivée par une option de projet, quand un point de connexion câblé disparaîtrait, ou quand
+elle serait supprimée et contient quelque chose que vous avez dessiné ou modifié. Avec `dry_run`,
+la commande liste seulement ce qu'une exécution ferait. Le contrôle *Pages des configurations*
+trouve les configurations dont les pages sont obsolètes et les règles en erreur. Numéroter n'est pas une telle modification, et
 les identifiants de structure que vous avez changés restent tandis que le reste suit. Les
 données d'un appareil ou d'un câble que vous avez modifiées restent aussi. Un composant en erreur est listé et les autres sont générés. Une page que vous supprimez
 revient à l'exécution suivante ; fixez son composant à `off` pour l'omettre. `made_by` donne
