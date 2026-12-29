@@ -75,7 +75,8 @@ places of their links are measured in one pass over the text instead of from its
 on 2026-12-28 (release, no other build running) the page of the 2,000-page project took 14.9 to 16.4 ms to draw after
 an edit, 53.9 to 55.1 ms without the parts of #2342; 5,000 pages were not timed again. The first page drawn after an
 edit read the cable cores of all wires out of all connections; since then they stay with the connections, which most
-edits leave as they are (not timed yet). The
+edits leave as they are: 13.1 to 13.4 ms before and 4.3 to 4.9 ms on 2026-12-29, timed together with other branches of
+#2342 and a newer master. The
 terminal diagram and terminal strip overview reports and the inspection reports grow about with the square of the
 pages too (12 s, 9 s and 4 s at 2,000 pages). The nightly run skips no case: by these times both sizes should fit
 a runner of CI (4 cores, 16 GB), which no run has confirmed yet.
