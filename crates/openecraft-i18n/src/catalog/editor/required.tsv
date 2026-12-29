@@ -2751,6 +2751,7 @@ No program: the outputs are what is set by hand.	Kein Programm: Die Ausgänge si
 No project is open	Kein Projekt geöffnet	Aucun projet n'est ouvert	No hay ningún proyecto abierto
 No projects. Add a folder with project files.	Keine Projekte. Fügen Sie einen Ordner mit Projektdateien hinzu.	Aucun projet. Ajoutez un dossier contenant des fichiers de projet.	No hay proyectos. Añada una carpeta con archivos de proyecto.
 No protective devices of final circuits in the schematic yet: draw them in the schematic of the distribution board first.	Noch keine Schutzorgane von Endstromkreisen im Schaltplan: zeichnen Sie sie zuerst im Schaltplan der Verteilung.	Pas encore d'appareils de protection de circuits terminaux dans le schéma : dessinez-les d'abord dans le schéma du tableau de distribution.	Todavía no hay dispositivos de protección de circuitos finales en el esquema: dibújelos primero en el esquema del cuadro de distribución.
+No rack	Kein Baugruppenträger	Aucun châssis	Sin bastidor
 No report pages to output	Keine Auswertungsseiten zum Ausgeben	Aucune page de rapport à sortir	No hay páginas de informe para emitir
 No revision yet. Changes are tracked from the first revision on.	Noch keine Revision. Änderungen werden ab der ersten Revision verfolgt.	Aucune révision pour l'instant. Les modifications sont suivies à partir de la première révision.	Aún no hay revisión. Los cambios se registran a partir de la primera revisión.
 No revisions: the item was not changed since the history of the folder began.	Keine Revisionen: Das Element wurde seit Beginn des Verlaufs des Ordners nicht geändert.	Aucune révision : l'élément n'a pas été modifié depuis le début de l'historique du dossier.	Sin revisiones: el elemento no se ha cambiado desde que comenzó el historial de la carpeta.
@@ -2770,6 +2771,7 @@ No signature	Keine Signatur	Aucune signature	Sin firma
 No single-line symbols and no power devices in the schematic.	Keine einpoligen Symbole und keine Leistungsgeräte im Stromlaufplan.	Aucun symbole unifilaire et aucun appareil de puissance dans le schéma développé.	No hay símbolos unifilares ni equipos de potencia en el esquema desarrollado.
 No socket outlets, switches, lights or heating elements behind the protective devices of the schematic yet.	Noch keine Steckdosen, Schalter, Leuchten oder Heizelemente hinter den Schutzorganen des Schaltplans.	Pas encore de prises, interrupteurs, luminaires ou éléments chauffants derrière les appareils de protection du schéma.	Todavía no hay tomas de corriente, interruptores, luminarias ni elementos calefactores detrás de los dispositivos de protección del esquema.
 No stair yet: stairs lead from the floor of one level up to the floor of another.	Noch keine Treppe: Treppen führen vom Boden einer Ebene hinauf zum Boden einer anderen.	Pas encore d'escalier : les escaliers mènent du sol d'un niveau au sol d'un autre.	Aún no hay escalera: las escaleras llevan del suelo de un nivel al suelo de otro.
+No station	Keine Station	Aucune station	Sin estación
 No stations: add one or use the automatic configuration.	Keine Stationen: Legen Sie eine an oder verwenden Sie die automatische Konfiguration.	Aucune station : ajoutez-en une ou utilisez la configuration automatique.	No hay estaciones: añada una o use la configuración automática.
 No string yet: the modules are not connected.	Noch kein String: die Module sind nicht verschaltet.	Pas encore de chaîne : les modules ne sont pas raccordés.	Aún no hay ningún string: los módulos no están conectados.
 No subprojects were taken out of this project.	Aus diesem Projekt wurden keine Teilprojekte ausgelagert.	Aucun sous-projet n'a été extrait de ce projet.	No se ha extraído ningún subproyecto de este proyecto.
@@ -3435,6 +3437,7 @@ Quick guide, tutorial and shortcuts; F1 opens the help of the pane in use	Kurzan
 Quit	Beenden	Quitter	Salir
 R/X of the supply	R/X der Einspeisung	R/X de l'alimentation	R/X de la alimentación
 Rack table	Baugruppenträgertabelle	Tableau du châssis	Tabla del bastidor
+Rack {}	Baugruppenträger {}	Châssis {}	Bastidor {}
 Radius	Radius	Rayon	Radio
 Rail clip, left or top edge	Schienenrastung, linke oder obere Kante	Clip de rail, bord gauche ou supérieur	Clip de carril, borde izquierdo o superior
 Rail clip, middle	Schienenrastung, Mitte	Clip de rail, milieu	Clip de carril, centro

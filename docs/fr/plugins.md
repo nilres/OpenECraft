@@ -264,8 +264,8 @@ leur contrôle, chacun l'objet `issue:<key>` de son constat ; noms `issue.severi
 (racine `comment` : les commentaires de la revue, `comment:<id>` ; noms `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) sont ce que montrent le volet
 Messages et la liste du volet Révision. Les vues `plc` (racine `plc_point` : les canaux des cartes API, aussi ceux
-sans symbole ; noms `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`,
-`channel.text`, `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (racine
+sans symbole, par station et châssis, et une ligne pour une carte sans canaux ; noms `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`,
+`channel.text`, `channel.connected`, `channel.location`, `channel.placed`, `channel.symbolic`, `channel.station`, `channel.rack`, `channel.type` ; `plc_by_type` les groupe par type de carte), `terminal_strips` (racine
 `strip_terminal` : bornes et bornes de réserve ; `strip.tag`, `strip.terminal`, `strip.spare`) et `plugs` (racine
 `plug_contact` : broches et broches inutilisées des articles de connecteur ; `plug.tag`, `plug.pin`,
 `plug.connected`, `plug.placed`) sont celles des volets API et Borniers / connecteurs, `plug_sides` (racine `plug_side` : une ligne par côté d'une broche ; `plug.tag`, `plug.pin`, `plug.side`, `plug.housing`, `plug.contacts`, `plug.connected`,

@@ -263,8 +263,8 @@ Kategorie ihrer Prüfung, jede das Objekt `issue:<key>` ihres Befunds; Namen `is
 (Wurzel `comment`: die Kommentare des Reviews, `comment:<id>`; Namen `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) zeigen der Bereich Meldungen
 und die Liste des Bereichs Kommentare. Die Ansichten `plc` (Wurzel `plc_point`: die Kanäle der SPS-Karten, auch
-die ohne Symbol; Namen `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`,
-`channel.text`, `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (Wurzel
+die ohne Symbol, nach Station und Baugruppenträger, und eine Zeile für eine Karte ohne Kanäle; Namen `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`,
+`channel.text`, `channel.connected`, `channel.location`, `channel.placed`, `channel.symbolic`, `channel.station`, `channel.rack`, `channel.type`; `plc_by_type` ordnet sie nach dem Typ der Karte), `terminal_strips` (Wurzel
 `strip_terminal`: Klemmen und Reserveklemmen; `strip.tag`, `strip.terminal`, `strip.spare`) und `plugs` (Wurzel
 `plug_contact`: Stifte und unbenutzte Stifte der Steckerartikel; `plug.tag`, `plug.pin`, `plug.connected`,
 `plug.placed`) sind die der Bereiche SPS und Klemmleisten / Stecker, `plug_sides` (Wurzel `plug_side`: eine Zeile je Seite eines Stifts; `plug.tag`, `plug.pin`, `plug.side`, `plug.housing`, `plug.contacts`, `plug.connected`,

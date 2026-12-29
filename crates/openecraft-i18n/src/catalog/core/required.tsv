@@ -1827,6 +1827,7 @@ New layers: {}	Neue Ebenen: {}	Nouveaux calques : {}	Capas nuevas: {}
 New own item of the visual inspection	Neuer eigener Punkt der Besichtigung	Nouveau point propre de l'examen visuel	Nuevo punto propio de la inspección visual
 Next page number in section	Nächste Seitennummer im Abschnitt	Numéro de page suivant dans la section	Número de página siguiente en la sección
 No blind is \"{}\": {}	Kein Sonnenschutz ist \"{}\": {}	Aucun store n'est \"{}\" : {}	Ninguna persiana es \"{}\": {}
+No channels	Keine Kanäle	Aucun canal	Sin canales
 No client number is left for this working copy	Für diese Arbeitskopie ist keine Clientnummer mehr frei	Aucun numéro de client ne reste libre pour cette copie de travail	No queda ningún número de cliente para esta copia de trabajo
 No combination has {}. Possible: {}	Keine Kombination hat {}. Möglich: {}	Aucune combinaison n'a {}. Possible : {}	Ninguna combinación tiene {}. Posible: {}
 No connection between {} and {}	Keine Verbindung zwischen {} und {}	Aucune liaison entre {} et {}	Ninguna conexión entre {} y {}
@@ -2134,6 +2135,7 @@ PLC card {}: subdevice index {} is not between 1 and 12	SPS-Karte {}: Untergerä
 PLC card {}: subdevice index {} is used twice	SPS-Karte {}: Untergeräteindex {} wird doppelt verwendet	Carte API {} : l'index de sous-appareil {} est utilisé deux fois	Tarjeta PLC {}: el índice de subdispositivo {} se usa dos veces
 PLC card {}: subdevice {} needs a name and a position	SPS-Karte {}: Untergerät {} braucht einen Namen und eine Position	Carte API {} : le sous-appareil {} nécessite un nom et une position	Tarjeta PLC {}: el subdispositivo {} necesita un nombre y una posición
 PLC card {}: subdevices {} and {} have the position {}	SPS-Karte {}: Untergeräte {} und {} haben die Position {}	Carte API {} : les sous-appareils {} et {} ont la position {}	Tarjeta PLC {}: los subdispositivos {} y {} tienen la posición {}
+PLC cards by type	SPS-Karten nach Typ	Cartes API par type	Tarjetas PLC por tipo
 PLC channel address	SPS-Kanaladresse	Adresse du canal API	Dirección del canal PLC
 PLC channel comment	SPS-Kanalkommentar	Commentaire du canal API	Comentario del canal PLC
 PLC channel data type	SPS-Kanaldatentyp	Type de données du canal API	Tipo de datos del canal PLC

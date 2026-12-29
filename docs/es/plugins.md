@@ -261,8 +261,8 @@ comprobación, cada uno el objeto `issue:<key>` de su hallazgo; nombres `issue.s
 (raíz `comment`: los comentarios de la revisión, `comment:<id>`; nombres `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) son lo que muestran el panel
 Mensajes y la lista del panel Comentarios. Las vistas `plc` (raíz `plc_point`: los canales de las tarjetas PLC,
-también los que no tienen símbolo; nombres `channel.card`, `channel.address`, `channel.name`, `channel.terminal`,
-`channel.kind`, `channel.text`, `channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (raíz
+también los que no tienen símbolo, por estación y bastidor, y una fila para una tarjeta sin canales; nombres `channel.card`, `channel.address`, `channel.name`, `channel.terminal`,
+`channel.kind`, `channel.text`, `channel.connected`, `channel.location`, `channel.placed`, `channel.symbolic`, `channel.station`, `channel.rack`, `channel.type`; `plc_by_type` las agrupa por el tipo de tarjeta), `terminal_strips` (raíz
 `strip_terminal`: bornes y bornes de reserva; `strip.tag`, `strip.terminal`, `strip.spare`) y `plugs` (raíz
 `plug_contact`: pines y pines sin usar de los artículos de conector; `plug.tag`, `plug.pin`, `plug.connected`,
 `plug.placed`) son las de los paneles PLC y Regletas / conectores, `plug_sides` (raíz `plug_side`: una fila por cada lado de un pin; `plug.tag`, `plug.pin`, `plug.side`, `plug.housing`, `plug.contacts`, `plug.connected`,
