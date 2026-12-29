@@ -1769,14 +1769,15 @@ mod tracked_changes {
         let moved = stats::counts();
         assert_ne!(s.prj.pages[page].conn_defs, before.pages[page].conn_defs, "a number went with its wire");
         let after: Project = (*s.prj).clone();
+        // The next move, from the project the redo brings back. Built before the count: `move_ops` looks at every page.
+        let next = dragged(&s, page, button, p(0.0, 2.0)).unwrap();
         stats::reset();
         s.undo();
         assert!(s.prj == before);
         s.redo();
         assert!(s.prj == after);
         // The next move after them walks nothing either.
-        let ops = dragged(&s, page, button, p(0.0, 2.0)).unwrap();
-        s.edit_ops(Origin::Editor, "move", ops).unwrap();
+        s.edit_ops(Origin::Editor, "move", next).unwrap();
         let back = stats::counts();
         assert_eq!(openecraft_core::netlist::built(), built, "no netlist of the project");
         [moved, back]
@@ -1788,7 +1789,7 @@ mod tracked_changes {
         assert_eq!([moved, back], large, "the step follows the change, not the project");
         assert_eq!((moved.ids_synced, moved.ids_counted, moved.refs_settled), (0, 0, 0), "{moved:?}");
         assert_eq!((moved.steps_searched, moved.cores_searched, moved.projects_cloned), (0, 0, 0), "{moved:?}");
-        assert!(moved.pages_compared <= 2, "{moved:?}");
+        assert!(moved.pages_compared <= 2 && back.pages_compared <= 2, "{moved:?}, {back:?}");
         assert_eq!((back.steps_searched, back.refs_settled, back.ids_synced, back.ids_counted, back.cores_searched), (0, 0, 0, 0, 0), "{back:?}");
     }
 
