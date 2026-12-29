@@ -320,6 +320,22 @@ structure numbers cannot be told apart: the first keeps it, the later ones are l
 a tag, and the import counts them. A cable among them is not imported at all. Wires are not drawn across an autoconnect break point of
 the export.
 
+## EPLAN projects opened directly
+
+A backup of an EPLAN project (`.zw1`) is opened without an export: *File › Open*, *File › Import › Import project of
+another program…*, or `import_project --path plant.zw1` on the command line. OpenECraft reads the database of the project
+in it and makes a project of its own as in the section above, with the same table and the same report *Import report*. The
+EPLAN project is only read, never changed. Beyond an export it brings:
+
+- **The symbols.** The devices are drawn with the symbol libraries stored in the project, also where an export was saved
+  without its master data. Only the symbols its pages use are taken, and they stay in the opened project.
+- **The sheets.** A page has the size of its form; one that names no form has the one the settings of the project name.
+- **The pictures** of the pages, up to 1 MB each.
+
+The database describes its own tables and fields, so no version of EPLAN is asked for; it was tried with EPLAN 2026. A
+project that does not fit its own description, or that is protected by a password, is refused with a message, never read in
+part. A backup may have up to 2 GB unpacked. A symbol with fewer connection points than its function shows the first ones.
+
 ## Autodesk Vault
 
 OpenECraft connects to Autodesk Vault Professional 2025.2 or newer through the Vault

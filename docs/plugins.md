@@ -21,7 +21,7 @@ editor asks for them before the import, the command line takes them as `--option
 importer can also say what to know about a file before it is imported
 (`Registry::notes`): the editor shows these sentences above the parameters, the command
 line with `import_project --inspect`. The built-in plugin `project_imports` reads the
-projects of Elektroplanung (`.epr`), the project exports of EPLAN (`.epj`) and Visio drawings
+projects of Elektroplanung (`.epr`), the project exports (`.epj`) and backups (`.zw1`) of EPLAN and Visio drawings
 (`.vsdx`, `.vdx`); for `.epr` it
 also names the sheets that do not fit their page.
 

@@ -336,3 +336,26 @@ fn only_project_exports_are_read() {
     assert!(import_export(&macro_file).is_err());
     assert!(import_export("not xml").is_err());
 }
+
+/// A backup of an EPLAN project opens as a project: its pages in their order on their sheet, the devices drawn with the
+/// symbols the project itself has, the wire between them, and the terminal although its symbol draws two of its four points.
+#[test]
+fn an_eplan_backup_opens_with_its_own_symbols() {
+    use openecraft_core::symbols::Func;
+    use openecraft_eplan_db::testing;
+    let all = builtin();
+    let zw1 = all.iter().find(|i| i.reads("Plant.ZW1")).unwrap();
+    let got = (zw1.run)(&testing::backup(&testing::project()), &Args(&Map::new())).unwrap();
+    let prj = &got.project;
+    assert_eq!((prj.info.name.as_str(), prj.pages.len(), prj.parts.len()), ("Plant", 2, 1));
+    assert_eq!(prj.pages.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["1", "2"]);
+    let page = &prj.pages[0];
+    let tags: BTreeSet<&str> = page.symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
+    assert_eq!(tags, BTreeSet::from(["-P1", "-Q1", "-X1"]), "-R1 has no symbol in the library: {:?}", got.left_out);
+    assert_eq!(page.wires.len(), 1, "the lamps above each other are connected");
+    let terminal = page.symbols.iter().find(|s| s.tag == "-X1").unwrap();
+    let symbol = prj.symbols.iter().find(|d| d.key == terminal.sym).unwrap();
+    assert_eq!((symbol.func, symbol.pins.len(), terminal.label.as_str()), (Func::Terminal, 2, "7"));
+    assert!(got.left_out.iter().any(|s| s.starts_with("1 placements")), "{:?}", got.left_out);
+    assert!((zw1.run)(b"no backup", &Args(&Map::new())).is_err());
+}

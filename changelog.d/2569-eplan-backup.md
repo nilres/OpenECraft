@@ -1,0 +1,1 @@
+- **EPLAN projects opened directly:** a backup of an EPLAN project (`.zw1`) opens without an export (*File › Open*, `import_project`): its schematic pages with their devices, terminals, cables, parts and pictures, drawn with the symbols stored in that project. The EPLAN project is only read.

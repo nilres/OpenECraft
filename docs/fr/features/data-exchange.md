@@ -356,6 +356,24 @@ numéros de structure différents ne peut pas être distingué : le premier le g
 restent sans repère, et l'import les compte. Un câble parmi eux n'est pas importé du tout. Aucun fil n'est tracé à travers un point
 d'interruption de connexion automatique de l'export.
 
+## Projets EPLAN ouverts directement
+
+Une sauvegarde d'un projet EPLAN (`.zw1`) s'ouvre sans export : *Fichier › Ouvrir*, *Fichier › Importer › Importer le projet
+d'un autre programme…*, ou `import_project --path plant.zw1` en ligne de commande. OpenECraft lit la base de données du projet
+qu'elle contient et en fait un projet à part comme à la section ci-dessus, avec le même tableau et le même rapport
+*Rapport d'importation*. Le projet EPLAN est seulement lu, jamais modifié. Par rapport à un export s'ajoutent :
+
+- **Les symboles.** Les appareils sont dessinés avec les bibliothèques de symboles enregistrées dans le projet, même là où un
+  export a été enregistré sans ses données de base. Seuls les symboles utilisés par ses pages sont repris ; ils restent dans
+  le projet ouvert.
+- **Les feuilles.** Une page a la taille de son formulaire ; une page sans formulaire a celui que nomment les paramètres du projet.
+- **Les images** des pages, jusqu'à 1 Mo chacune.
+
+La base de données décrit elle-même ses tables et ses champs, aucune version d'EPLAN n'est donc demandée ; l'essai a été fait
+avec EPLAN 2026. Un projet qui ne correspond pas à sa propre description, ou protégé par un mot de passe, est refusé avec un
+message, jamais lu en partie. Une sauvegarde peut avoir jusqu'à 2 Go décompressée. Un symbole avec moins de points de
+connexion que sa fonction montre les premiers.
+
 ## Autodesk Vault
 
 OpenECraft se connecte à Autodesk Vault Professional 2025.2 ou plus récent par la

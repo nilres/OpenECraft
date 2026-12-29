@@ -603,7 +603,15 @@ impl Reader<'_> {
             };
             target.prims.push(transformed);
         }
-        let labels: Vec<_> = el.attribute("A185").map(|s| s.split(';').collect()).unwrap_or_else(|| vec![""; symbol.pins.len()]);
+        let mut labels: Vec<_> = el.attribute("A185").map(|s| s.split(';').collect()).unwrap_or_else(|| vec![""; symbol.pins.len()]);
+        // On a project page a function can have more connection points than its symbol draws (a terminal of four
+        // points drawn with two): the symbol shows the first ones.
+        if self.per_function && !symbol.pins.is_empty() && labels.len() > symbol.pins.len() {
+            if labels[symbol.pins.len()..].iter().any(|s| !s.trim().is_empty()) {
+                self.result.warnings.insert(format!("connection points not drawn {}", symbol.key));
+            }
+            labels.truncate(symbol.pins.len());
+        }
         if symbol.pins.is_empty()
             && (labels.iter().any(|s| !s.trim().is_empty()) || el.child("S61x183").is_some_and(|r| r.child("S16x1062").is_some()))
         {

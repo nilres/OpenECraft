@@ -4485,6 +4485,7 @@ dependencies = [
  "openecraft-core",
  "openecraft-dwg",
  "openecraft-epj",
+ "openecraft-eplan-db",
  "openecraft-epr",
  "openecraft-fonts",
  "openecraft-freecad",
