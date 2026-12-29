@@ -271,7 +271,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    symbol for a placed symbol, the conversion, the rooms and doors in the drawing of a
    floor plan and their building in the layout; `docs/epr-format.md`), `epj` (the pages of an EPLAN
    project export read as a project: schematic pages with their devices, drawn with the symbols
-   the export defines), `visio` (pages written as a Visio drawing `.vsdx` through `render::Draw`, Visio
+   the export defines), `eplan-db` (the database of an EPLAN backup `.zw1` read and written as the text of its
+   export for `epj`), `visio` (pages written as a Visio drawing `.vsdx` through `render::Draw`, Visio
    drawings `.vsdx` and `.vdx` read as schematic pages).
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
    files: the split format for version control; `storage::canonical` is the one writer of

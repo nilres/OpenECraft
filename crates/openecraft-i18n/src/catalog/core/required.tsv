@@ -1062,6 +1062,7 @@ ECLASS class	ECLASS-Klasse	Classe ECLASS	Clase ECLASS
 EMC	EMV	CEM	CEM
 EMC cable gland	EMV-Kabelverschraubung	Presse-étoupe CEM	Prensaestopas CEM
 EMC environment	EMV-Umgebung	Environnement CEM	Entorno CEM
+EPLAN project backup (.zw1)	EPLAN-Projektsicherung (.zw1)	Sauvegarde de projet EPLAN (.zw1)	Copia de seguridad de proyecto EPLAN (.zw1)
 EPLAN project export (.epj)	EPLAN-Projektexport (.epj)	Export de projet EPLAN (.epj)	Exportación de proyecto EPLAN (.epj)
 ERP	ERP	ERP	ERP
 ERP and PDM numbers of several parts	ERP- und PDM-Nummern mehrerer Artikel	Numéros ERP et PDM de plusieurs articles	Números ERP y PDM de varios artículos
@@ -3545,6 +3546,7 @@ The DXF file is incomplete: its end is missing	Die DXF-Datei ist unvollständig:
 The EPLAN backup is protected by a password: it is not opened	Die EPLAN-Sicherung ist mit einem Passwort geschützt: Sie wird nicht geöffnet	La sauvegarde EPLAN est protégée par un mot de passe : elle n'est pas ouverte	La copia de seguridad de EPLAN está protegida con contraseña: no se abre
 The EPLAN project export lists {} symbol libraries but has {} library blocks	Der EPLAN-Projektexport führt {} Symbolbibliotheken auf, enthält aber {} Bibliotheksblöcke	L'export de projet EPLAN liste {} bibliothèques de symboles mais contient {} blocs de bibliothèque	La exportación de proyecto de EPLAN enumera {} bibliotecas de símbolos pero contiene {} bloques de biblioteca
 The EPLAN project has more than {} MB or too many files: it is not opened	Das EPLAN-Projekt hat mehr als {} MB oder zu viele Dateien: Es wird nicht geöffnet	Le projet EPLAN a plus de {} Mo ou trop de fichiers : il n'est pas ouvert	El proyecto EPLAN tiene más de {} MB o demasiados archivos: no se abre
+The EPLAN project holds records this program cannot read to their end: nothing was read	Das EPLAN-Projekt enthält Datensätze, die dieses Programm nicht bis zum Ende lesen kann: Es wurde nichts gelesen	Le projet EPLAN contient des enregistrements que ce programme ne peut pas lire jusqu'au bout : rien n'a été lu	El proyecto de EPLAN contiene registros que este programa no puede leer hasta el final: no se leyó nada
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Das FreeCAD-Dokument enthält keine Geräte aus OpenECraft (Objekte mit der Eigenschaft OEC_Tag)	Le document FreeCAD ne contient aucun appareil d'OpenECraft (objets avec la propriété OEC_Tag)	El documento de FreeCAD no contiene dispositivos de OpenECraft (objetos con la propiedad OEC_Tag)
 The ID {} ({}) is used more than once	Die ID {} ({}) wird mehrmals verwendet	L'ID {} ({}) est utilisé plusieurs fois	El ID {} ({}) se usa más de una vez
 The ID {} belongs to the device {} in the project	Die ID {} gehört im Projekt zum Betriebsmittel {}	L'ID {} appartient à l'appareil {} dans le projet	El ID {} pertenece al dispositivo {} en el proyecto

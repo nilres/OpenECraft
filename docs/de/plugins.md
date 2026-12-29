@@ -21,7 +21,7 @@ kann: Der Editor fragt vor dem Import nach ihnen, die Kommandozeile nimmt sie al
 `--options`. Ein Importer kann außerdem sagen, was über eine Datei zu wissen ist, bevor
 sie importiert wird (`Registry::notes`): Der Editor zeigt diese Sätze über den
 Parametern, die Kommandozeile mit `import_project --inspect`. Das eingebaute Plugin
-`project_imports` liest die Projekte von Elektroplanung (`.epr`), die Projektexporte von EPLAN (`.epj`) und
+`project_imports` liest die Projekte von Elektroplanung (`.epr`), die Projektexporte (`.epj`) und Sicherungen (`.zw1`) von EPLAN und
 Visio-Zeichnungen (`.vsdx`, `.vdx`); bei
 `.epr` nennt es auch die Blätter, die nicht auf ihre Seite passen.
 

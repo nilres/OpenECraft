@@ -355,13 +355,32 @@ nicht liest (mit ihrer Nummer, ihrer Häufigkeit und ihrem ersten Wert, sodass e
 auffällt), und die Datensätze neben den Seiten mit ihrem Namen. Eine Zeile springt zu ihrem Objekt oder
 ihrer Seite. Die Attribute der Datensätze selbst werden nicht aufgeführt.
 
-Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine Strukturtexte, und der
-Export verknüpft sie nicht mit den Texten; die Struktur der Seiten wird deshalb nicht importiert:
-Seiten behalten ihre Nummern, Geräte ihre einfachen Kennzeichen. Nur ein Gerät oder Kabel in einem
-Strukturkasten der Seite erhält dessen `=`- und `+`-Texte. Ein Kennzeichen unter zwei verschiedenen
-Strukturnummern lässt sich nicht unterscheiden: das erste behält es, die späteren bleiben ohne
+Ein Gerät oder Kabel hat die Struktur, die seine Funktion nennt (`=A1+CAB1.X1-K1`), sonst die `=`- und `+`-Texte des
+Strukturkastens der Seite, in dem sein Platz liegt. Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine
+Strukturtexte, und der Export verknüpft sie nicht mit den Texten; seine Seiten behalten daher nur ihre Nummern. Ein
+Kennzeichen ohne Struktur unter zwei verschiedenen Strukturnummern lässt sich nicht unterscheiden: das erste behält es, die späteren bleiben ohne
 Kennzeichen, und der Import zählt sie. Ein Kabel darunter wird gar nicht importiert. Über einen Unterbrechungspunkt der automatischen Verbindung
 des Exports werden keine Leitungen gezogen.
+
+## EPLAN-Projekte direkt öffnen
+
+Eine Sicherung eines EPLAN-Projekts (`.zw1`) wird ohne Export geöffnet: *Datei › Öffnen*, *Datei › Import › Projekt eines
+anderen Programms importieren…* oder `import_project --path plant.zw1` auf der Kommandozeile. OpenECraft liest die Datenbank
+des Projekts darin und macht daraus ein eigenes Projekt wie im Abschnitt oben, mit derselben Tabelle und demselben Bericht
+*Importbericht*. Das EPLAN-Projekt wird nur gelesen, nie geändert. Gegenüber einem Export kommen hinzu:
+
+- **Die Struktur der Seiten:** Funktion, Ort und Dokumentart (`=A1+CAB1&EFS`). Seitennummern zählen innerhalb davon; zwei
+  Seiten 1 unter verschiedenen Strukturen behalten also beide ihre Nummer.
+- **Die Symbole.** Die Geräte sind mit den Symbolbibliotheken gezeichnet, die im Projekt gespeichert sind, auch wo ein
+  Export ohne seine Stammdaten gespeichert wurde. Übernommen werden nur die Symbole, die seine Seiten verwenden; sie bleiben
+  im geöffneten Projekt.
+- **Die Blätter.** Eine Seite hat die Größe ihres Formulars; eine ohne Formular hat das, das die Einstellungen des Projekts nennen.
+- **Die Bilder** der Seiten, bis je 1 MB.
+
+Die Datenbank beschreibt ihre Tabellen und Felder selbst, daher wird nach keiner EPLAN-Version gefragt; erprobt ist EPLAN
+2026. Ein Projekt, das nicht zu seiner eigenen Beschreibung passt oder mit einem Passwort geschützt ist, wird mit einer
+Meldung abgelehnt, nie teilweise gelesen. Eine Sicherung darf entpackt bis zu 2 GB haben. Ein Symbol mit weniger
+Anschlusspunkten als seine Funktion zeigt die ersten.
 
 ## Autodesk Vault
 

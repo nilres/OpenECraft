@@ -167,6 +167,14 @@ impl Dt {
         }
     }
 
+    /// Every aspect cleaned ([`clean_aspect`]).
+    pub fn cleaned(mut self) -> Dt {
+        for a in Aspect::ALL {
+            *self.get_mut(a) = clean_aspect(self.get(a));
+        }
+        self
+    }
+
     pub fn get(&self, a: Aspect) -> &str {
         match a {
             Aspect::Assignment => &self.assignment,

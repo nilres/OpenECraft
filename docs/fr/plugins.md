@@ -22,7 +22,7 @@ avant l'import, la ligne de commande les prend comme `--options`. Un importateur
 aussi dire ce qu'il faut savoir d'un fichier avant de l'importer (`Registry::notes`) :
 l'éditeur affiche ces phrases au-dessus des paramètres, la ligne de commande avec
 `import_project --inspect`. Le plugin intégré `project_imports` lit les projets
-d'Elektroplanung (`.epr`), les exports de projet d'EPLAN (`.epj`) et les dessins Visio (`.vsdx`,
+d'Elektroplanung (`.epr`), les exports (`.epj`) et sauvegardes (`.zw1`) de projets d'EPLAN et les dessins Visio (`.vsdx`,
 `.vdx`) ; pour `.epr`, il nomme
 aussi les feuilles qui ne tiennent pas sur leur page.
 

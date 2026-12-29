@@ -1,0 +1,1 @@
+- **Structure of EPLAN projects:** a project opened from an EPLAN backup has the function, location and document type of its pages, and devices and cables keep their complete structure. In imports of EPLAN projects and window macros a structure box now gives `=A1+CAB1`, no longer `==A1=CAB1`.

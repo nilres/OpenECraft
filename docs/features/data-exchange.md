@@ -329,13 +329,30 @@ its number, with how often it occurs and its first value, so a lost function tex
 beside the pages by their name. A row jumps to its object or its page. The attributes of the records
 themselves are not listed.
 
-The numbers in front of the page number of a page identifier (`1 2:5`) are not structure
-texts, and the export holds no link from them to the texts, so the structure of the pages
-is not imported: pages keep their numbers and devices their plain tags. Only a device or a
-cable in a structure box of the page takes the box's `=` and `+` texts. A tag under two different
-structure numbers cannot be told apart: the first keeps it, the later ones are left without
+A device or cable has the structure its function names (`=A1+CAB1.X1-K1`), else the `=` and `+` texts of the structure
+box of the page its place lies in. The numbers in front of the page number of a page identifier (`1 2:5`) are not structure
+texts, and the export holds no link from them to the texts, so its pages keep their numbers only. A tag without a structure
+under two different structure numbers cannot be told apart: the first keeps it, the later ones are left without
 a tag, and the import counts them. A cable among them is not imported at all. Wires are not drawn across an autoconnect break point of
 the export.
+
+## EPLAN projects opened directly
+
+A backup of an EPLAN project (`.zw1`) is opened without an export: *File › Open*, *File › Import › Import project of
+another program…*, or `import_project --path plant.zw1` on the command line. OpenECraft reads the database of the project
+in it and makes a project of its own as in the section above, with the same table and the same report *Import report*. The
+EPLAN project is only read, never changed. Beyond an export it brings:
+
+- **The structure of the pages:** function, location and document type (`=A1+CAB1&EFS`). Page numbers count within them, so
+  two pages 1 under different structures both keep their number.
+- **The symbols.** The devices are drawn with the symbol libraries stored in the project, also where an export was saved
+  without its master data. Only the symbols its pages use are taken, and they stay in the opened project.
+- **The sheets.** A page has the size of its form; one that names no form has the one the settings of the project name.
+- **The pictures** of the pages, up to 1 MB each.
+
+The database describes its own tables and fields, so no version of EPLAN is asked for; it was tried with EPLAN 2026. A
+project that does not fit its own description, or that is protected by a password, is refused with a message, never read in
+part. A backup may have up to 2 GB unpacked. A symbol with fewer connection points than its function shows the first ones.
 
 ## Autodesk Vault
 
