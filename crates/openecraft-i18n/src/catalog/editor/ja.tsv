@@ -1006,7 +1006,6 @@ Empty: the title of the report	空: レポートのタイトル
 Enclosure system	エンクロージャーシステム
 Enclosure {} added	エンクロージャー {} を追加しました
 Enclosure {} added in room {}	部屋 {1} にエンクロージャー {0} を追加しました
-Enclosure {} kg, mounted parts {} kg	エンクロージャー {} kg、取り付けた部品 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	ノードのエンクロージャー (+CAB1)、デバイス (-M1)、機械の取付場所 (+M1)
 Enclosures and rooms	筐体と部屋
 Enclosures, devices to place and placed devices	筐体、配置するデバイスと配置済みのデバイス

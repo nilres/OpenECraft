@@ -1004,7 +1004,6 @@ Empty: the title of the report	空：报表标题
 Enclosure system	机柜系统
 Enclosure {} added	已添加机柜 {}
 Enclosure {} added in room {}	已在房间 {1} 中添加机柜 {0}
-Enclosure {} kg, mounted parts {} kg	机柜 {} kg，安装的部件 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	节点上的机柜 (+CAB1)、设备 (-M1) 和机器位置 (+M1)
 Enclosures and rooms	机柜和房间
 Enclosures, devices to place and placed devices	机柜、待放置和已放置的设备

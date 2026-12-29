@@ -1261,6 +1261,7 @@ Count the number in front of the letters (-3M1 becomes -4M1)	Zahl vor den Kennbu
 Count them from 1 for every page	Für jede Seite ab 1 zählen	Les compter à partir de 1 pour chaque page	Contarlas desde 1 en cada página
 Counted as 0 kg, no part: {}	Mit 0 kg gezählt, ohne Artikel: {}	Comptés pour 0 kg, sans article : {}	Contados como 0 kg, sin artículo: {}
 Counted as 0 kg, no weight: {}	Mit 0 kg gezählt, ohne Gewicht: {}	Comptées pour 0 kg, sans poids : {}	Contadas como 0 kg, sin peso: {}
+Counted as 0 kg, wires and cables without a weight: {} ({} m)	Mit 0 kg gezählt, Drähte und Kabel ohne Gewicht: {} ({} m)	Comptés pour 0 kg, fils et câbles sans poids : {} ({} m)	Contados como 0 kg, hilos y cables sin peso: {} ({} m)
 Counted from the terminal strip	Aus der Klemmenleiste gezählt	Compté d'après le bornier	Contado a partir de la regleta
 Counted once per terminal of the strip	Einmal je Klemme der Leiste gezählt	Compté une fois par borne du bornier	Contado una vez por borne de la regleta
 Counter potentials	Gegenpotenziale	Contre-potentiels	Contrapotenciales
@@ -1795,7 +1796,7 @@ Enabled	Aktiviert	Activé	Activado
 Enclosure system	Gehäusesystem	Système d'armoire	Sistema de armario
 Enclosure {} added	Gehäuse {} angelegt	Enveloppe {} ajoutée	Envolvente {} añadida
 Enclosure {} added in room {}	Gehäuse {} in Raum {} angelegt	Enveloppe {} ajoutée dans la pièce {}	Envolvente {} añadida en la sala {}
-Enclosure {} kg, mounted parts {} kg	Gehäuse {} kg, eingebaute Teile {} kg	Enveloppe {} kg, pièces montées {} kg	Envolvente {} kg, piezas montadas {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, wires and cables {} kg	Gehäuse {} kg, eingebaute Teile {} kg, Kupferschienen {} kg, Drähte und Kabel {} kg	Enveloppe {} kg, pièces montées {} kg, barres de cuivre {} kg, fils et câbles {} kg	Envolvente {} kg, piezas montadas {} kg, barras de cobre {} kg, hilos y cables {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Schaltschränke (+CAB1), Geräte (-M1) und Maschinenorte (+M1) an den Knoten	Armoires (+CAB1), appareils (-M1) et emplacements de machine (+M1) sur les nœuds	Armarios (+CAB1), aparatos (-M1) y ubicaciones de máquina (+M1) en los nodos
 Enclosures and rooms	Gehäuse und Räume	Enveloppes et salles	Envolventes y salas
 Enclosures, devices to place and placed devices	Gehäuse, zu platzierende und platzierte Betriebsmittel	Armoires, appareils à placer et appareils placés	Envolventes, dispositivos por colocar y colocados

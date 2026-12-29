@@ -4339,3 +4339,77 @@ fn a_held_view_stays_from_item_to_item() {
     ui.focus_item(&prj, 0, 2);
     assert_ne!(seen(&ui).3, held.3);
 }
+
+/// Pack, one length and Fit in of the layout properties, each used with the pointer.
+#[test]
+fn rails_are_packed_lengthened_and_fitted_in_from_their_properties() {
+    fn text_at(shapes: &[egui::epaint::ClippedShape], text: &str) -> Option<egui::Rect> {
+        fn find(s: &egui::Shape, text: &str) -> Option<egui::Rect> {
+            match s {
+                egui::Shape::Text(t) if t.galley.text() == text => Some(t.galley.rect.translate(t.pos.to_vec2())),
+                egui::Shape::Vec(v) => v.iter().find_map(|s| find(s, text)),
+                _ => None,
+            }
+        }
+        shapes.iter().find_map(|c| find(&c.shape, text))
+    }
+    let mut prj = Project::default();
+    let item = |id, kind, x, y, w, h| PanelItem { id, kind, x, y, w, h, d: 10.0, ..Default::default() };
+    let items = vec![item(1, ItemKind::Duct, 0.0, 0.0, 40.0, 600.0), item(2, ItemKind::Rail, 200.0, 300.0, 100.0, 35.0), item(3, ItemKind::Rail, 500.0, 300.0, 120.0, 35.0)];
+    prj.layout.enclosures.push(Enclosure { id: 1, name: "+CAB1".into(), width: 800.0, height: 1000.0, depth: 300.0, items, ..Default::default() });
+    let an = Analysis::build(&prj);
+    let ctx = egui::Context::default();
+    ctx.all_styles_mut(|s| s.animation_time = 0.0);
+    let mut time = 0.0;
+    let mut frame = |ui: &mut PanelUi, prj: &mut Project, events: Vec<egui::Event>| {
+        time += 0.2;
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 3000.0))), time: Some(time), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |x| ui.properties(x, prj, &an, &PartsDb::default()));
+        out.textures_delta.clear();
+        out.shapes
+    };
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    let place = |prj: &Project, id| prj.layout.enclosures[0].item(id).map(|i| (i.x, i.w)).unwrap();
+
+    let mut ui = PanelUi { selection: [2, 3].into(), ..Default::default() };
+    let before = prj.clone();
+    frame(&mut ui, &mut prj, Vec::new());
+    let shapes = frame(&mut ui, &mut prj, Vec::new());
+    assert_eq!(prj, before, "drawing changes nothing");
+
+    // The first button behind the word packs to the left.
+    let at = text_at(&shapes, tr("Pack")).expect("packing is offered").right_center() + egui::vec2(18.0, 0.0);
+    for events in [vec![egui::Event::PointerMoved(at)], vec![button(at, true)], vec![button(at, false)]] {
+        frame(&mut ui, &mut prj, events);
+    }
+    assert_eq!([place(&prj, 2), place(&prj, 3)], [(200.0, 100.0), (300.0, 120.0)]);
+
+    // One length for both, from the longest on.
+    let shapes = frame(&mut ui, &mut prj, Vec::new());
+    let at = text_at(&shapes, "120").expect("the longest length is shown").center();
+    for events in [vec![egui::Event::PointerMoved(at)], vec![button(at, true)], vec![egui::Event::PointerMoved(at + egui::vec2(30.0, 0.0))], vec![button(at + egui::vec2(30.0, 0.0), false)]] {
+        frame(&mut ui, &mut prj, events);
+    }
+    let (a, b) = (place(&prj, 2).1, place(&prj, 3).1);
+    assert!(a == b && a > 120.0, "{a} {b}");
+
+    // One rail between the duct and the edge of the plate; a second time there is nothing to do.
+    ui.selection = [2].into();
+    let mut fit = |ui: &mut PanelUi, prj: &mut Project| {
+        let at = text_at(&frame(ui, prj, Vec::new()), tr("Fit in")).expect("fitting in is offered").center();
+        for events in [vec![egui::Event::PointerMoved(at)], vec![button(at, true)], vec![button(at, false)]] {
+            frame(ui, prj, events);
+        }
+    };
+    fit(&mut ui, &mut prj);
+    let wide = prj.layout.enclosures[0].plate_size().0;
+    assert_eq!(place(&prj, 2), (40.0, wide - 40.0));
+    assert!(ui.status.is_empty());
+    let fitted = prj.clone();
+    fit(&mut ui, &mut prj);
+    assert!(prj == fitted && !ui.status.is_empty());
+    // A device has no length to fit in.
+    prj.layout.enclosures[0].items.push(item(4, ItemKind::Device, 400.0, 500.0, 50.0, 80.0));
+    ui.selection = [4].into();
+    assert!(text_at(&frame(&mut ui, &mut prj, Vec::new()), tr("Fit in")).is_none());
+}
