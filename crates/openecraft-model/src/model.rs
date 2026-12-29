@@ -191,8 +191,9 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`wiring_rules`]), the order a release keeps ([`revision::Revision::wiring`]) and what cables show as their ends
 /// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]), the standard cable
 /// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]), the unit of cable lengths
-/// ([`WireSettings::cable_length_unit`]), the colour of cable cores ([`WireSettings::core_colors`]) and the mark of the connection
-/// definition points ([`WireSettings::point_mark`]), which it would drop on a save, as it would the earth resistance of the supply
+/// ([`WireSettings::cable_length_unit`]), the colour of cable cores ([`WireSettings::core_colors`]), the mark of the connection
+/// definition points ([`WireSettings::point_mark`]) and the names of drawn shields ([`CableDef::shield_name`]), which it would
+/// drop on a save, as it would the earth resistance of the supply
 /// ([`electrical::Supply::earth_resistance`]). A safety subsystem can be without a category and state an identical second
 /// channel ([`safety::Subsystem`]), both left out where they say nothing: 0.1.8 would read a missing category as category 3. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
@@ -4669,6 +4670,9 @@ pub struct CableDef {
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+    /// The shield of the cable the drawn one stands for, by its name ([`line::Shield::name`]); empty: none in particular.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub shield_name: String,
     /// Drawn by the automatic cable generation, whose next run may replace it.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub generated: bool,

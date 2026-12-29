@@ -815,9 +815,20 @@ fn draw_cable_def(d: &mut dyn Draw, prj: &Project, page: &Page, cd: &CableDef, i
         d.poly(&pts, true, SYMBOL_W * 0.7, ink, false);
     }
     let text_ink = if ink == Ink::Line { Ink::CrossRef } else { ink };
-    for (t, q, size, anchor) in cable_def_texts(prj, page, cd) {
+    for (t, q, size, anchor) in cable_def_texts(prj, page, cd).into_iter().chain(shield_name_text(cd)) {
         d.text(q, &t, size, anchor, VAnchor::Middle, text_ink);
     }
+}
+
+/// The name of the shield drawn at the line `cd`, before its start: the label of the cable is at its end.
+fn shield_name_text(cd: &CableDef) -> Option<(String, P, f32, Anchor)> {
+    let v = cd.b - cd.a;
+    if !cd.shield || cd.shield_name.is_empty() || v.len() < 0.1 {
+        return None;
+    }
+    let u = v * (1.0 / v.len());
+    let (gap, anchor) = if u.x.abs() < u.y.abs() { (2.0, Anchor::Center) } else { (1.2, if u.x >= 0.0 { Anchor::Right } else { Anchor::Left }) };
+    Some((cd.shield_name.clone(), cd.a - u * gap, SMALL_SIZE, anchor))
 }
 
 fn cable_def_texts(prj: &Project, page: &Page, cd: &CableDef) -> Vec<(String, P, f32, Anchor)> {
@@ -873,7 +884,7 @@ pub fn cable_reference_targets(prj: &Project, idx: &Index, page_i: usize, cd: &C
 
 /// The same label positions used by the canvas and exports, for picking a cable.
 pub fn cable_def_text_bounds(prj: &Project, page: &Page, cd: &CableDef) -> Vec<R> {
-    cable_def_texts(prj, page, cd).into_iter().map(|(text, q, size, anchor)| {
+    cable_def_texts(prj, page, cd).into_iter().chain(shield_name_text(cd)).map(|(text, q, size, anchor)| {
         let width = text_width(&text, size).max(size);
         let x = match anchor { Anchor::Left => q.x, Anchor::Center => q.x - width / 2.0, Anchor::Right => q.x - width };
         R::from_points(p(x, q.y - size * 0.6), p(x + width, q.y + size * 0.6))

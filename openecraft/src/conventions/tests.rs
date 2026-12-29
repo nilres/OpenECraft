@@ -698,6 +698,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("core_order", &["cable_ends", "model", "netlist", "plugs", "strips"]),
     // core_rules: what a connection asks of its cable core (F09.4)
     ("core_rules", &["cabledef", "cablegen", "core_order", "geom", "model", "netlist", "ops", "parts", "potentials", "production", "structure"]),
+    // shield_symbol: the shields drawn at cable definition lines (F09.2)
+    ("shield_symbol", &["cabledef", "issue", "model", "netlist"]),
     // spare_ends: spare terminals at both ends of the free cores of a cable (F09.3)
     ("spare_ends", &["cable_ends", "core_rules", "line", "model", "netlist", "panel", "strips", "terminal_gen"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "structure"]),
