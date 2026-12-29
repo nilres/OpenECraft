@@ -178,6 +178,53 @@ fn devices_drawn_with_symbols_of_the_project_are_calculated_alike() {
     }
 }
 
+/// The [`starter`] with a gap between contactor and relay: on the one side ends `ends.0`, on the other `ends.1`.
+fn starter_over(with: (&str, &str, &str, &str), ends: impl Fn(&mut Kit) -> [(u64, &'static str); 2]) -> Kit {
+    let mut k = starter(with.0, with.1, with.2, with.3);
+    let id = |k: &Kit, tag: &str| k.prj.pages[0].symbols.iter().find(|s| s.tag == tag).unwrap().id;
+    let (k1, f2) = (id(&k, "-K1"), id(&k, "-F2"));
+    k.prj.pages[0].wires.remove(2);
+    let [from, to] = ends(&mut k);
+    for (a, b) in [((k1, "2"), from), (to, (f2, "1"))] {
+        k.wire(a, b);
+        k.prj.pages[0].wires.last_mut().unwrap().cross_section = with.3.into();
+    }
+    k
+}
+
+/// Roadmap F08.9 and F06.10 beside symbols of the project: a motor, a breaker and an overload relay count behind a terminal
+/// drawn in two pieces and behind a bundle, whether shipped symbols or copies of them are drawn.
+#[test]
+fn copied_symbols_count_behind_pieces_and_bundles() {
+    let pieces = |k: &mut Kit| {
+        let x1 = k.sym("term", 160.0, 60.0, "-X1", "1");
+        let piece = openecraft_core::placement_ops::place(&mut k.prj, x1, 0, "term", p(160.0, 100.0), 0, false).unwrap().id;
+        k.prj.pages[0].symbols.iter_mut().find(|s| s.id == piece).unwrap().pins = vec!["1".into(), "2".into()];
+        [(x1, "1"), (piece, "2")]
+    };
+    let bundle = |k: &mut Kit| {
+        [60.0, 100.0].map(|y| {
+            let id = k.sym("bundle_point", 160.0, y, "", "1");
+            let s = k.prj.pages[0].symbols.iter_mut().find(|s| s.id == id).unwrap();
+            s.set_bundle("B1".into());
+            s.pins = vec!["1".into()];
+            (id, "1")
+        })
+    };
+    let own = |k: Kit, keys: &[&str]| keys.iter().fold(k, |k, key| copied(k, key, true));
+    for with in [("63 A", "25 - 40 A", "4.8 A", "10 mm²"), ("35 A", "2.8 - 4 A", "3.5 A", "0.75 mm²"), ("35 A", "16 - 24 A", "20 A", "1.5 mm²")] {
+        let plain = errors(&starter(with.0, with.1, with.2, with.3));
+        assert!(!plain.is_empty(), "{with:?}");
+        for k in [starter_over(with, pieces), own(starter_over(with, pieces), &["cb1", "ol3", "motor3", "term"]), starter_over(with, bundle), own(starter_over(with, bundle), &["cb1", "ol3", "motor3"])] {
+            assert_eq!(errors(&k), plain, "{with:?}");
+            assert_eq!(motor_overloads(&k.prj, &Netlist::build(&k.prj, true)).len(), 1);
+            assert_eq!(of_unknown_kind(&k), Vec::<String>::new());
+        }
+        // One nothing tells the kind of is named there too.
+        assert_eq!(of_unknown_kind(&copied(starter_over(with, pieces), "ol3", false)), ["-F2"]);
+    }
+}
+
 #[test]
 fn wires_that_rely_on_a_relay_have_to_withstand_the_short_circuit() {
     // k²S² of 0.75 mm²: 7439 A²s, below what the breaker lets through at 10 kA.

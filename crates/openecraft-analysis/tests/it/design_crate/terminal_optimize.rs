@@ -284,3 +284,44 @@ fn released_pages_and_wiring_orders_stay() {
     assert_eq!((done.made.len(), done.left[0].id), (0, x1));
     assert_eq!(serde_json::to_value(&prj.pages).unwrap(), before);
 }
+
+/// The wires by their ends (symbol, point), each once, and what the checks say of the clamps of -X1.
+fn at_clamps(prj: &Project) -> (Vec<[(u64, usize); 2]>, Vec<String>) {
+    let an = openecraft_analysis::checked_analysis(prj);
+    let id = |at: openecraft_core::netlist::PinRef| (prj.pages[at.page].symbols[at.sym].id, at.pin);
+    let mut wires: Vec<_> = an.connections.iter().filter(|c| c.joint.is_empty()).map(|c| { let mut ends = [id(c.a), id(c.b)]; ends.sort_unstable(); ends }).collect();
+    wires.sort_unstable();
+    let said = an.issues.iter().filter(|i| i.check == "terminal_clamps" || i.check == "clamp_wires").map(|i| i.message()).collect();
+    (wires, said)
+}
+
+/// Optimising moves no wire, and each connection point of the part is a clamp of its own afterwards: the wires at it are
+/// counted once, those of the others not with them. The same with a copy of the symbol in the project.
+#[test]
+fn the_wires_at_the_clamps_are_the_same_before_and_after() {
+    for own in [false, true] {
+        let (mut prj, x1, coils) = drawn(8);
+        if own {
+            let copy = openecraft_core::symlib::from_def(&prj.symbol("term").unwrap(), &prj.symbols);
+            prj.pages[0].symbols.iter_mut().filter(|s| s.sym == "term").for_each(|s| s.sym.clone_from(&copy.key));
+            prj.symbols.push(copy);
+        }
+        part(&mut prj, "ACME.3", "a b c");
+        // Eight wires at drawings that name no point: all at one clamp.
+        let (wires, said) = at_clamps(&prj);
+        assert_eq!((wires.len(), said.len()), (8, 1), "{said:?}");
+        assert!(said[0].starts_with("-X1:1 (2): 8 wires at one clamp"), "{said:?}");
+        let o = Options { parts: [(Class::Normal, "ACME.3".to_string())].into(), ..anew() };
+        run(&mut prj, &[], &o).unwrap();
+        assert_eq!(at_clamps(&prj), (wires.clone(), Vec::new()), "a clamp for each");
+        // A second wire at the point c, drawn once more at a piece of its own.
+        let piece = placement_ops::place(&mut prj, x1, 0, "term", p(20.0, 140.0), 0, false).unwrap().id;
+        prj.pages[0].symbols.iter_mut().find(|s| s.id == piece).unwrap().pins = vec![String::new(), "c".into()];
+        load(&mut prj, piece, 20);
+        prj.sync_device_ids();
+        let (now, said) = at_clamps(&prj);
+        assert_eq!((now.len(), said.len()), (9, 1), "{said:?}");
+        assert!(said[0].starts_with("-X1:1 (c): 2 wires at one clamp"), "{said:?}");
+        assert!(one_net(&prj, &coils));
+    }
+}
