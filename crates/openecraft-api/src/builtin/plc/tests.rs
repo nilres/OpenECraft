@@ -865,6 +865,14 @@ fn a_scheme_numbers_what_is_connected_to_the_plc_points() {
     assert_eq!((v["moved"][0]["to_address"].as_str(), &v["outdated"]), (Some("I10.5"), &json!(["-S10.4", "-X1:I10.4"])), "{v}");
     assert_eq!(v["parted_pairs"], json!([]));
     assert!(*m.project().unwrap() == before, "a dry run changes nothing");
+    // A fail-safe input does not go to an ordinary point, neither in the preview nor when moved.
+    run(&mut m, "set_plc_point", json!({ "symbol": 30, "signal_type": "F-DI" })).unwrap();
+    for dry in [true, false] {
+        let why = run(&mut m, "move_plc_points", json!({ "from": "I10.4", "to": "-A1:5", "dry_run": dry })).unwrap_err();
+        assert!(why.contains("fail-safe"), "{why}");
+    }
+    let v = run(&mut m, "list_plc_places", json!({ "card": "-A1" })).unwrap();
+    assert_eq!((&v[0]["fail_safe"], &v[1]["fail_safe"]), (&json!(true), &json!(false)), "{v}");
     let v = run(&mut m, "list_plc_places", json!({ "card": "-A1", "free": true })).unwrap();
     assert_eq!((v.as_array().map(Vec::len), v[0]["point"].as_str()), (Some(1), Some("-A1:5")), "{v}");
     let v = run(&mut s, "set_plc_numbering", json!({ "name": "GOST", "remove": true })).unwrap();

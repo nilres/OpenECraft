@@ -447,6 +447,14 @@ fn edits_of_the_strip_window_refit_the_placed_strip() {
     openecraft_core::panel::refitting(&mut prj, "-X1", |prj| set_level(prj, "-X1", &two, 2)).unwrap();
     let w = prj.layout.enclosures[ei].item(id).unwrap().w;
     assert!((length - w - TERMINAL_WIDTH).abs() < 0.01, "{w} {length}");
+    // Terminal 3 with a wider part of its own: the strip is longer, also by an end plate between unlike terminals.
+    let mut part = terminal_part(&prj, "-X1", false).unwrap().into_owned();
+    (part.number, part.width) = ("WIDE.TB".into(), part.width + 5.0);
+    prj.parts.push(part);
+    let three = terminals(&prj, "-X1").into_iter().find(|t| t.key == "3").unwrap().id;
+    openecraft_core::panel::set_terminal_part(&mut prj, &Default::default(), "-X1", Some(&[three]), Some("WIDE.TB")).unwrap();
+    let wider = prj.layout.enclosures[ei].item(id).unwrap().w;
+    assert!(wider >= w + 5.0 && (wider - strip_length(&prj, "-X1")).abs() < 0.01, "{w} {wider}");
 }
 
 #[test]

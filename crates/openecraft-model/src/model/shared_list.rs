@@ -23,7 +23,7 @@ pub(crate) fn same<T: PartialEq + std::fmt::Debug + ?Sized>(a: &T, b: &T) -> boo
 }
 
 /// The debug text `text` without what `==` leaves out; what stands in quotes, the texts of the user, stays as it is.
-fn compared(text: &str) -> String {
+pub(crate) fn compared(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(c) = rest.chars().next() {

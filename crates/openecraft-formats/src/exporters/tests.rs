@@ -382,6 +382,21 @@ fn a_pdf_is_protected_and_so_is_each_of_an_archive() {
     }
 }
 
+/// F21.7: the password and the read-only mark are of the PDF; the documents beside it are as they were collected.
+#[test]
+fn a_protected_pdf_lies_beside_its_documents_as_they_are() {
+    let mut prj = demo_project();
+    prj.pages[0].texts.push(openecraft_core::model::TextItem { id: 90_000, text: "See".into(), link: "document:plan.pdf".into(), ..Default::default() });
+    prj.collected_files.push(openecraft_core::document::Document::new("plan.pdf", b"%PDF-1.4 plan"));
+    let an = Analysis::build(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "pdf_documents").unwrap();
+    for arguments in [json!({ "pages": "1", "read_only": true }), json!({ "pages": "1", "password": "a" })] {
+        let files = openecraft_core::zip::read_zip(&(e.run)(&prj, &an, &Args(&args(arguments))).unwrap().into_bytes()).unwrap();
+        assert!(files.len() == 2 && String::from_utf8_lossy(&files[0].1).contains("/Encrypt "));
+        assert_eq!((files[1].0.as_str(), files[1].1.as_slice()), ("documents/plan.pdf", &b"%PDF-1.4 plan"[..]));
+    }
+}
+
 #[test]
 fn the_dxf_export_takes_the_style_of_the_file() {
     let demo = demo_project();

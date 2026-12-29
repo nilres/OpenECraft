@@ -19,6 +19,7 @@ use openecraft_core::{frame, interchange, ops, page_templates, sections, structu
 use openecraft_core::translation;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
+use std::collections::HashMap;
 
 /// Where the tools write files.
 pub trait Files {
@@ -125,6 +126,19 @@ pub static TOOLS: &[Tool] = &[
         needs_project: true,
         effect: Effect::Read,
         run: run_view,
+    },
+    Tool {
+        name: "list_view_values",
+        help: tr_const!("Lists the values a property has at the objects of a view, whatever its filter, each with the number of objects: what a line of set_view_filter can ask for"),
+        params: &[
+            param("view", Kind::Str, tr_const!("View name as shown by list_views")),
+            param("property", Kind::Str, tr_const!("The property as in a line of the filter, e.g. device.location")),
+            optional("offset", Kind::Int, tr_const!("Number of values to skip (default 0)")),
+            optional("limit", Kind::Int, tr_const!("Most values to show (default 200)")),
+        ],
+        needs_project: true,
+        effect: Effect::Read,
+        run: list_view_values,
     },
     Tool {
         name: "report",
@@ -734,14 +748,52 @@ fn list_views(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut dy
     Ok(Value::Array(plugins.views_of(prj).iter().map(view).collect()))
 }
 
+/// The parameters `offset` and `limit` of a list.
+fn part_of(a: &Args) -> Result<(usize, usize), String> {
+    match (usize::try_from(a.int("offset").unwrap_or(0)), usize::try_from(a.int("limit").unwrap_or(200))) {
+        (Ok(offset), Ok(limit @ 1..)) => Ok((offset, limit)),
+        _ => Err(tr("limit must be at least 1 and offset at least 0").to_string()),
+    }
+}
+
+fn known_view(plugins: &Plugins, prj: &Project, name: &str) -> Result<ViewDef, String> {
+    plugins.view_of(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown view: {}", name)))
+}
+
+/// The analysis a view reads, with the messages of the checks for a view of them.
+fn analysis_of(plugins: &Plugins, prj: &Project, def: &ViewDef) -> Option<Analysis> {
+    openecraft_view::needs_analysis(def).then(|| {
+        let mut an = Analysis::build(prj);
+        if def.root == ReportRoot::Issue {
+            // As the editor lists them: by severity.
+            an.issues = plugins.check(prj, &an);
+            an.issues.sort_by_key(|i| i.severity);
+        }
+        an
+    })
+}
+
+/// The titles of the checks by their names.
+fn check_titles(plugins: &Plugins) -> HashMap<String, String> {
+    plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect()
+}
+
+fn list_view_values(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
+    let prj = &*need(prj)?;
+    let (offset, limit) = part_of(a)?;
+    let def = known_view(plugins, prj, a.req("view").trim())?;
+    let an = analysis_of(plugins, prj, &def);
+    let found = openecraft_view::values(prj, &openecraft_core::index::Index::build(prj), an.as_ref(), &check_titles(plugins), &def, a.req("property"))?;
+    let values: Vec<Value> = found.iter().skip(offset).take(limit).map(|(value, count)| json!({ "value": value, "count": count })).collect();
+    Ok(json!({ "values": values, "total": found.len() }))
+}
+
 fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let prj = &*need(prj)?;
-    let (Ok(offset), Ok(limit @ 1..)) = (usize::try_from(a.int("offset").unwrap_or(0)), usize::try_from(a.int("limit").unwrap_or(200))) else {
-        return Err(tr("limit must be at least 1 and offset at least 0").to_string());
-    };
+    let (offset, limit) = part_of(a)?;
     let given = |name: &str| a.str(name).map(str::trim).filter(|v| !v.is_empty());
     let def = match (given("view"), given("definition")) {
-        (Some(name), None) => plugins.view_of(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown view: {}", name)))?,
+        (Some(name), None) => known_view(plugins, prj, name)?,
         (None, Some(json)) => crate::builtin::views::definition(json)?,
         _ => return Err(tr("Give either view or definition").to_string()),
     };
@@ -752,16 +804,8 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         params.inputs.insert(name.clone(), typed.to_string());
     }
     let idx = openecraft_core::index::Index::build(prj);
-    let an = openecraft_view::needs_analysis(&def).then(|| {
-        let mut an = Analysis::build(prj);
-        if def.root == ReportRoot::Issue {
-            // As the editor lists them: by severity.
-            an.issues = plugins.check(prj, &an);
-            an.issues.sort_by_key(|i| i.severity);
-        }
-        an
-    });
-    let checks = plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+    let an = analysis_of(plugins, prj, &def);
+    let checks = check_titles(plugins);
     let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, None, &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();

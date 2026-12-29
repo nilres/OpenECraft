@@ -559,6 +559,7 @@ fn with_misfits(mut text: String, prj: &Project, connections: &[Connection], ans
         let ends = connection_label(prj, connections, key).unwrap_or_else(|| key.to_string());
         Some(match n["reason"].as_str()? {
             "kind" => tr_fmt!("{}: the cable has no core for its kind of conductor", ends),
+            "pair" => tr_fmt!("{}: no core belongs to its pair", ends),
             "color" => tr_fmt!("{}: no core has its colour", ends),
             "cross_section" => tr_fmt!("{}: no core states a sufficient cross-section", ends),
             _ => tr_fmt!("{}: the cores that fit are in use", ends),

@@ -38,6 +38,9 @@ impl App {
                     .on_hover_text(tr("Page and column of the device on the mounting layout pages; the prefix for pages of the panel layout marks these references"));
                 ui.checkbox(&mut x.panel_mains, tr("The panel layout refers to the main functions"))
                     .on_hover_text(tr("The legend of the mounting layout pages lists every device with page and column of its main functions"));
+                ui.checkbox(&mut x.device_lists, tr("Main functions refer to their devices in the device list"))
+                    .on_hover_text(tr("Page and column of the device on the report pages with the device list; the prefix for report pages marks these references"));
+                ui.add_enabled(x.device_lists, egui::Checkbox::new(&mut x.device_lists_auxs, tr("Auxiliary functions too")));
             });
             openecraft_ui::ui_kit::card(ui, |ui| {
                 openecraft_ui::ui_kit::card_header(ui, tr("Structure of the target page"));
