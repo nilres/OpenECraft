@@ -263,7 +263,7 @@ fn drawn_read(db: &Db, (): ()) -> Result<bool, Error> {
 }
 
 fn page_undrawn(db: &Db, key: u64) -> Result<Page, Error> {
-    Ok(page_ends::undrawn(&page(db, key)?))
+    Ok(page_ends::undrawn(&**page(db, key)?))
 }
 
 /// [`conn_project`] with the pages undrawn, always there.
