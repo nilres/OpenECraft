@@ -238,6 +238,26 @@ fn wires_a_clamp_does_not_take_are_reported() {
     assert!(check_clamp_wires(&prj, &[wire("1.5")]).is_empty());
 }
 
+/// #2413: the limits of the part of the strip were checked at a terminal with a part of its own.
+#[test]
+fn the_clamps_of_a_terminal_are_those_of_its_own_part() {
+    use openecraft_core::strips::{own_parts, terminals};
+    let mut prj = demo_project();
+    let mut part = openecraft_core::strips::terminal_part(&prj, "-X1", false).unwrap().into_owned();
+    part.number = "OWN.TB".into();
+    part.connection_points = ["1", "2"].map(|pin| openecraft_parts::ConnectionPoint { pin: pin.into(), max_wires: 1, ..Default::default() }).into();
+    prj.parts.push(part);
+    let list = terminals(&prj, "-X1");
+    own_parts::set_part(&mut prj, &Default::default(), "-X1", Some(&[list[1].id]), Some("OWN.TB")).unwrap();
+    let limited = |t: &openecraft_core::strips::Terminal| clamp_at(&prj, PinRef { page: t.page, sym: t.sym, pin: 0 }).is_some();
+    assert_eq!(list.iter().map(limited).collect::<Vec<_>>(), [false, true, false, false]);
+    // Terminal 3 on the block of terminal 2 has the part of that block.
+    let upper = &mut prj.pages[list[2].page].symbols[list[2].sym];
+    (upper.level, upper.block) = (Some(2), list[1].id);
+    let limited = |t: &openecraft_core::strips::Terminal| clamp_at(&prj, PinRef { page: t.page, sym: t.sym, pin: 0 }).is_some();
+    assert_eq!(list.iter().map(limited).collect::<Vec<_>>(), [false, true, true, false]);
+}
+
 #[test]
 fn wire_ends_without_a_fitting_ferrule_are_reported() {
     let mut prj = openecraft_core::sample::demo_project();

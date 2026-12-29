@@ -564,6 +564,38 @@ fn a_part_chosen_to_replace_another_is_the_step_replace_part() {
     assert!(e.contains(&old.number), "{e}");
 }
 
+/// #2413: the part of one terminal changed those of all.
+#[test]
+fn a_part_chosen_for_a_terminal_is_one_step_and_leaves_the_others() {
+    use openecraft_core::strips::{own_parts, terminals};
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let db = openecraft_core::parts::PartsDb::new(openecraft_core::parts::default_catalog());
+    let parts = |s: &Session| own_parts::blocks(&s.prj, "-X1").into_iter().map(|b| b.part).collect::<Vec<_>>();
+    let ids: Vec<u64> = terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
+    let mut expected = parts(&session);
+    let old = expected.clone();
+    for (scope, changed) in [(Some(&ids[3..]), 3..4), (Some(&ids[1..3]), 1..3), (None, 0..4)] {
+        one_step(&mut session, "set_terminal_part", |s| set_terminal_part(s, &db, "-X1", scope, Some("GEN.TB-35")).map(|note| assert_eq!(note, None)));
+        expected[changed].fill("GEN.TB-35".into());
+        assert_eq!(parts(&session), expected);
+    }
+    for _ in 0..3 {
+        session.undo();
+    }
+    assert_eq!(parts(&session), old);
+}
+
+#[test]
+fn the_part_selection_of_a_selected_terminal_is_for_it_alone() {
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    let t = openecraft_core::strips::terminals(&app.session.prj, "-X1").remove(1);
+    app.session.page = t.page;
+    app.editor.selection = [t.id].into();
+    app.run(&ctx, Cmd::PartSelection);
+    assert!(app.parts_ui.selector_open() && app.parts_ui.replacing().is_none(), "not in place of the part of the strip");
+    assert_eq!(app.parts_ui.terminals().and_then(|s| s.ids.clone()), Some(vec![t.id]));
+}
+
 #[test]
 fn drawing_the_part_selection_and_the_parts_pane_writes_nothing() {
     let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());

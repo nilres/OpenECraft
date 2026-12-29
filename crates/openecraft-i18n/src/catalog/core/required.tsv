@@ -2139,6 +2139,7 @@ No symbol {} in the project	Kein Symbol {} im Projekt	Aucun symbole {} dans le p
 No template of the user is named {}	Keine Vorlage des Benutzers heißt {}	Aucun modèle de l'utilisateur ne s'appelle {}	Ninguna plantilla del usuario se llama {}
 No template {}	Keine Vorlage {}	Aucun modèle {}	No hay plantilla {}
 No terminal {}	Keine Klemme {}	Aucune borne {}	No hay borne {}
+No terminals on strip {}	Keine Klemmen auf Leiste {}	Aucune borne sur le bornier {}	Ningún borne en la regleta {}
 No text of the project reads like this; it was changed or deleted since the export	Kein Text des Projekts lautet so; er wurde seit dem Export geändert oder gelöscht	Aucun texte du projet n'est écrit ainsi ; il a été modifié ou supprimé depuis l'export	Ningún texto del proyecto dice esto; se cambió o se eliminó desde la exportación
 No twin ferrule for {} at {} (wire to {})	Keine Zwillingsaderendhülse für {} an {} (Leitung nach {})	Aucun embout double pour {} en {} (fil vers {})	Ninguna puntera doble para {} en {} (cable hacia {})
 No wall near the point	Keine Wand in der Nähe des Punkts	Aucun mur près du point	No hay ninguna pared cerca del punto
@@ -5671,3 +5672,4 @@ yellow	gelb	jaune	amarillo
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows	… {} weitere Zeilen	… {} autres lignes	… {} filas más
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} der Leiste {} hat den Artikel {} ihres Bereichs: den Artikel des Bereichs an seiner Hauptklemme ändern	La borne {} du bornier {} a l'article {} de sa zone : modifiez l'article de la zone à sa borne principale	El borne {} del bornero {} tiene el artículo {} de su área: cambie el artículo del área en su borne principal
