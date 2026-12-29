@@ -57,6 +57,13 @@ Makrokasten mit eigenen Betriebsmittelkennzeichen und einem eigenen Rückgängig
 Tastenkürzel*) wechselt die Vorschau zur nächsten Variante, deren Name im Hinweis steht; Varianten, die die angegebenen Werte
 nicht annehmen, werden übergangen. Esc oder ein Rechtsklick beendet und wählt das zuletzt platzierte Makro aus.
 
+**Objekte eines Makrokastens**: Ist auf der offenen Seite etwas ausgewählt, nimmt *Auswahl aufnehmen* in der Liste **Makrokästen (n)**
+es in einen Kasten auf, und *Auswahl herausnehmen* gibt es frei; auf der Seite bewegt sich nichts. Ein Objekt ist in höchstens einem
+Kasten, und ein Kasten wird nie leer. Was ein Kasten enthält, wählt *Anzeigen* aus, übernimmt das Zurückspeichern und ersetzt eine
+Aktualisierung. Das Feld über der Liste filtert sie nach Makro, Seite oder Zustand. Befehle: `set_macro_box_items` (`macro_box`,
+`add`, `release`) und `remove_macro_boxes` (`macro_box`, `name` oder `all`), das Kästen entfernt und ihre Elemente lässt, für ein
+Projekt, das ohne sie weitergegeben werden soll.
+
 **Betriebsmittel, die das Projekt schon hat**: Mit *Neue Kennzeichen* erhalten die Betriebsmittel eines Makros die nächsten
 freien Kennzeichen; mit *Kennzeichen behalten* kommen seine Funktionen zum Betriebsmittel mit demselben Kennzeichen, eine
 weitere Hauptfunktion als Hilfsfunktion, und das Betriebsmittel behält seine Artikel und Daten. Kabel erhalten in beiden

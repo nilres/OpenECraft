@@ -55,6 +55,13 @@ macro avec ses propres repères et sa propre étape d'annulation. Tab (*Paramèt
 suivante, dont le nom figure dans l'indication ; les variantes qui n'acceptent pas les valeurs données sont passées. Échap ou
 un clic droit termine et sélectionne la macro placée en dernier.
 
+**Objets d'une boîte de macro** : quand quelque chose est sélectionné sur la page ouverte, *Ajouter la sélection* dans la liste
+**Boîtes de macro (n)** le prend dans une boîte, et *Retirer la sélection* l'en libère ; rien ne bouge sur la page. Un objet est dans
+une boîte au plus, et une boîte n'est jamais laissée vide. Ce qu'une boîte contient est ce que *Afficher* sélectionne, ce que son
+enregistrement dans la bibliothèque prend et ce qu'une mise à jour remplace. Le champ au-dessus de la liste la filtre par macro, page
+ou état. Commandes : `set_macro_box_items` (`macro_box`, `add`, `release`) et `remove_macro_boxes` (`macro_box`, `name` ou `all`),
+qui supprime des boîtes et laisse leurs éléments, pour un projet à remettre sans elles.
+
 **Appareils que le projet a déjà** : avec *Nouveaux repères*, les appareils d'une macro reçoivent les prochains repères
 libres ; avec *Garder les repères*, ses fonctions rejoignent l'appareil du même repère, une fonction principale de plus comme
 fonction auxiliaire, et l'appareil garde ses articles et ses données. Les câbles reçoivent dans les deux cas leurs propres
