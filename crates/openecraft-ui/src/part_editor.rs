@@ -1063,7 +1063,7 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                     let known = all_numbers.contains(&c.number);
                     ui.label(RichText::new(&c.number).monospace().color(if known { ui.visuals().text_color() } else { Color32::from_rgb(220, 60, 60) }));
                     ui.add(egui::DragValue::new(&mut c.quantity).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false).prefix("× "));
-                    let tag = ui.add(crate::ui_kit::text_field(ui, &mut c.tag, 90.0).hint_text("-K1")).on_hover_text(tr("Device of the module that has the part, with its tag in the macro of the module (-K1); empty: a part of the assembly alone"));
+                    let tag = ui.add(crate::ui_kit::text_field(ui, &mut c.tag, 90.0).min_size(vec2(90.0, 0.0)).hint_text("-K1")).on_hover_text(tr("Device of the module that has the part, with its tag in the macro of the module (-K1); empty: a part of the assembly alone"));
                     if tag.lost_focus() {
                         c.tag = module_tag(&c.tag);
                     }
