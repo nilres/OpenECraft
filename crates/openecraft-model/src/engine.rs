@@ -24,7 +24,7 @@ use std::collections::BTreeMap;
 use crate::model::Project;
 
 pub use cow::CopyOnWrite;
-pub use ctx::{diff, diff_pages, project_ops, Ctx};
+pub use ctx::{brings_not_finite, diff, diff_pages, project_ops, Ctx};
 pub use tables::table_ops;
 pub use object::{copy_objects, find, id_count, kind_on, objects_on, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
 pub use log::{Entry, Kind, Log};

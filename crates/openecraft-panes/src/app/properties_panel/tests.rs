@@ -195,3 +195,51 @@ fn the_page_asks_for_its_properties_and_a_locked_page_is_not_edited() {
     click(&ctx, "Mirror", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
     assert_eq!((kit.session.history.rev, kit.session.has_open_ops()), (rev, false));
 }
+
+/// The demo project with the terminals of -X1 called `labels` selected, on the Parts tab; their ids.
+fn terminals(labels: &[&str]) -> (PropertiesKit, Vec<u64>) {
+    let prj = openecraft_core::sample::demo_project();
+    let list = openecraft_core::strips::terminals(&prj, "-X1");
+    let found: Vec<_> = labels.iter().map(|l| list.iter().find(|t| t.label == *l).unwrap()).collect();
+    let (page, ids) = (found[0].page, found.iter().map(|t| t.id).collect::<Vec<_>>());
+    let mut kit = PropertiesKit::new(prj, page);
+    kit.editor.selection = ids.iter().copied().collect();
+    kit.tab = PropTab::Parts;
+    (kit, ids)
+}
+
+/// Bug #2413: the part list of the whole strip was shown for one terminal, so a change of its part changed all.
+#[test]
+fn the_part_of_a_terminal_is_chosen_for_it_alone_unless_the_strip_is_chosen() {
+    let (mut kit, ids) = terminals(&["2"]);
+    let ctx = egui::Context::default();
+    let (_, texts) = frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert!(!texts.iter().any(|(t, _)| t.contains("Parts of")), "the list of the strip is not shown as that of the terminal");
+    let out = click(&ctx, "Choose part…", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    let Some(PartAsk::Terminals(strip, scope)) = out.part else { panic!("{:?}", out.part) };
+    assert_eq!((strip.as_str(), scope.name.as_str(), scope.ids.as_ref(), scope.count), ("-X1", "-X1:2", Some(&ids), 1));
+    click(&ctx, "Whole strip (4 terminals)", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    let (_, texts) = frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert!(texts.iter().any(|(t, _)| t.contains("Parts of the whole strip -X1")));
+    let out = click(&ctx, "Choose part…", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    assert!(matches!(out.part, Some(PartAsk::Terminals(_, s)) if s.ids.is_none()));
+}
+
+#[test]
+fn selected_terminals_go_back_to_the_part_of_the_strip_in_one_step() {
+    let (mut kit, ids) = terminals(&["2", "3"]);
+    let db = PartsDb::default();
+    let before = Project::clone(&kit.session.prj);
+    let set = super::super::windows::set_terminal_part;
+    assert_eq!(set(&mut kit.session, &db, "-X1", Some(&ids), Some("GEN.TB-35")).unwrap(), None);
+    let own = |kit: &PropertiesKit| openecraft_core::strips::own_parts::blocks(&kit.session.prj, "-X1").iter().filter(|b| b.own).count();
+    assert_eq!(own(&kit), 2);
+    kit.session.undo();
+    assert_eq!(*kit.session.prj, before, "one undo step");
+    kit.session.redo();
+    let rev = kit.session.history.rev;
+    let ctx = egui::Context::default();
+    let out = click(&ctx, "Back to the part of the strip", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    assert!(out.messages.is_empty());
+    assert_eq!((own(&kit), kit.session.history.rev), (0, rev + 1));
+}

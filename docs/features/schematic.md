@@ -846,6 +846,12 @@ project name may hold any character; a file named after it gets `_` in place of 
 characters file systems refuse and of `;` (`\ / : * ? " < > | ;`), and the command line
 refuses a name given to a copy's file that holds one, with a list of them. Nothing is
 written over.
+*File › Rescue copy…* saves a copy of a project that cannot be saved or opened
+because it holds numbers no file can hold (NaN, infinity, too large for the field): the
+open project, otherwise a file you choose; a project that does not open for this reason
+offers it by itself. What is drawn gets the default of its field, a value that can be
+"not set" is not set, and any other value is asked for. The copy lists what was replaced
+in its project property `Replaced values`; command line: `rescue_project`.
 
 ## Storage
 

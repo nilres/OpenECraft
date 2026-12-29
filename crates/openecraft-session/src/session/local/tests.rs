@@ -1406,6 +1406,15 @@ fn a_step_on_a_device_the_host_journaled_reads_as_the_step_sent() {
     assert!(is_line_of(&read(&txn), &txn));
     let other = Txn { ops: txn.ops[1..].to_vec(), ..txn.clone() };
     assert!(!is_line_of(&read(&other), &txn));
+    // Of an object with a number too large from its file too.
+    let mut before = demo_project();
+    let line = openecraft_core::parts::Prim2d::Line { a: [0.0; 2], b: [1.0, f32::INFINITY] };
+    before.parts[0].model_2d = Some(openecraft_core::parts::Shared::new(openecraft_core::parts::Model2d { prims: vec![line], ..Default::default() }));
+    let mut after = before.clone();
+    after.parts[0].width = 99.0;
+    let txn = Txn::new(ClientId(1), Origin::Editor, "set_part", 5, engine::diff(&before, &after).into_iter().map(Op::Typed).collect());
+    let journaled = Line::read(Line::at(7, 1, "a1b2", &txn, 9).encode().unwrap().as_bytes()).unwrap();
+    assert!(is_line_of(&journaled, &txn));
 }
 
 #[test]
@@ -2117,6 +2126,125 @@ fn the_save_of_a_guest_waits_for_the_turn_of_the_folder_in_the_job_of_its_host()
     serve_until(&mut [&mut first, &mut second], |s| !s[1].is_saving());
     assert_eq!((second.take_saved(), stored_names(&manifest)), (Some(true), ["Late".to_string(), "Of the host".into()]));
     first.set_runner(None);
+}
+
+/// The project folder of [`project_folder`] with a number too large for its field in the 2D view of its first part.
+fn folder_with_a_number_too_large(tag: &str) -> PathBuf {
+    let (_dir, manifest) = project_folder(tag);
+    let mut first = open_folder(&manifest);
+    first.edit(Origin::Editor, "draw", |p| {
+        let line = openecraft_core::parts::Prim2d::Line { a: [0.0; 2], b: [1.0, 77.125] };
+        p.parts[0].model_2d = Some(openecraft_core::parts::Shared::new(openecraft_core::parts::Model2d { prims: vec![line], ..Default::default() }));
+    });
+    first.fold_now();
+    drop(first);
+    let mut dirs = vec![manifest.parent().unwrap().to_path_buf()];
+    let mut damaged = 0;
+    while let Some(dir) = dirs.pop() {
+        for path in std::fs::read_dir(dir).unwrap().map(|e| e.unwrap().path()) {
+            if path.is_dir() {
+                // The past changes are no files of the project.
+                dirs.extend((path.file_name() != Some("history".as_ref())).then_some(path));
+            } else if let Some(text) = path.extension().filter(|e| *e == "json").and_then(|_| std::fs::read_to_string(&path).ok()).filter(|t| t.contains("77.125")) {
+                std::fs::write(&path, text.replace("77.125", "1e39")).unwrap();
+                damaged += 1;
+            }
+        }
+    }
+    assert_eq!(damaged, 1);
+    manifest
+}
+
+/// A step on a part that holds a number no file can: between host and guest it goes both ways as one on any other part, and
+/// so do those after it. A guest that takes over has its own and those of the host.
+#[test]
+fn steps_on_a_part_with_a_number_too_large_go_both_ways_and_outlive_the_host() {
+    let manifest = folder_with_a_number_too_large("odd-steps");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    let (damaged, other) = (0, 1);
+    assert!(openecraft_core::finite::first_not_finite(&second.prj.parts[damaged]).is_some() && openecraft_core::finite::first_not_finite(&second.prj.parts[other]).is_none());
+    for (part, width) in [(damaged, 61.0), (other, 62.0)] {
+        first.edit(Origin::Editor, "width", |p| p.parts[part].width = width);
+        first.edit(Origin::Editor, "rename", |p| p.pages[0].name = format!("After {width}"));
+        serve_until(&mut [&mut first, &mut second], |s| s[1].prj.parts[part].width == width && s[1].prj.pages[0].name == format!("After {width}"));
+        second.edit(Origin::Editor, "depth", |p| p.parts[part].depth = width);
+        second.edit(Origin::Editor, "rename", |p| p.pages[1].name = format!("Of the guest {width}"));
+        serve_until(&mut [&mut first, &mut second], |s| s[0].prj.parts[part].depth == width && s[0].prj.pages[1].name == format!("Of the guest {width}") && s[1].guest.as_ref().is_some_and(|g| g.unconfirmed.is_empty()));
+    }
+    assert!(first.refused.is_empty() && second.refused.is_empty(), "{:?} {:?}", first.refused, second.refused);
+    // The host goes before it takes the last steps of the guest.
+    for (part, height) in [(damaged, 71.0), (other, 72.0)] {
+        second.edit(Origin::Editor, "height", |p| p.parts[part].height = height);
+    }
+    second.edit(Origin::Editor, "rename", |p| p.pages[1].name = "Never taken".into());
+    kill(first);
+    serve_until(&mut [&mut second], |s| s[0].is_host());
+    let sizes = |s: &Session| [damaged, other].map(|i| (s.prj.parts[i].width, s.prj.parts[i].height, s.prj.parts[i].depth));
+    assert_eq!(sizes(&second), [(61.0, 71.0, 61.0), (62.0, 72.0, 62.0)]);
+    assert_eq!((second.prj.pages[0].name.as_str(), second.prj.pages[1].name.as_str()), ("After 62", "Never taken"));
+    // One that joins now, while the file of the part cannot be written, gets the project from the host, and follows it.
+    let mut third = open_folder(&manifest);
+    // Its own steps from before it got the project stay, and none the host makes meanwhile is missed or made twice.
+    third.edit(Origin::Editor, "describe", |p| p.parts[2].description = "Of the third".into());
+    third.edit(Origin::Editor, "rename", |p| p.pages[2].name = "Made before".into());
+    for step in 0..40 {
+        second.edit(Origin::Editor, "rename", |p| p.pages[0].name = format!("Step {step}"));
+        second.edit(Origin::Editor, "width", |p| p.parts[other].width = 100.0 + step as f32);
+        second.serve_clients(true);
+        third.serve_clients(true);
+        assert_eq!((third.prj.parts[2].description.as_str(), third.prj.pages[2].name.as_str()), ("Of the third", "Made before"), "step {step}, {:?}", third.refused);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    serve_until(&mut [&mut second, &mut third], |s| s[1].prj.pages[0].name == "Step 39" && s[1].prj.parts[other].width == 139.0 && s[0].prj.pages[2].name == "Made before" && s[1].guest.as_ref().is_some_and(|g| g.unconfirmed.is_empty()));
+    assert!(third.refused.is_empty() && second.refused.is_empty(), "{:?} {:?}", third.refused, second.refused);
+    assert_eq!((second.prj.parts[2].description.as_str(), sizes(&third)[damaged]), ("Of the third", (61.0, 71.0, 61.0)));
+    assert!(third.prj.parts == second.prj.parts && third.prj.pages == second.prj.pages, "the same project");
+    // The number of the host: what the guest has is what the host journaled last.
+    assert_eq!(third.guest.as_ref().map(|g| g.received), second.journal.as_ref().map(openecraft_core::store::journal::Journal::seq));
+    assert!(openecraft_core::finite::first_not_finite(&third.prj.parts[damaged]).is_some());
+    assert_eq!(third.prj.pages[1].name, "Never taken");
+    third.edit(Origin::Editor, "width", |p| p.parts[damaged].width = 81.0);
+    serve_until(&mut [&mut second, &mut third], |s| s[0].prj.parts[damaged].width == 81.0);
+    // A step the host refuses, as it changed the value meanwhile: the guest shows the host's and goes on.
+    third.edit(Origin::Editor, "width", |p| p.parts[damaged].width = 82.0);
+    second.edit(Origin::Editor, "width", |p| p.parts[damaged].width = 83.0);
+    serve_until(&mut [&mut second, &mut third], |s| !s[1].refused.is_empty() && s[1].prj.parts[damaged].width == 83.0);
+    assert!(third.refused.iter().all(|why| !why.contains("may lack changes")), "{:?}", third.refused);
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "After the refusal".into());
+    serve_until(&mut [&mut second, &mut third], |s| s[1].prj.pages[0].name == "After the refusal");
+    assert_eq!((second.prj.parts[damaged].width, sizes(&third)), (83.0, sizes(&second)));
+    // One that changes at once the part its files show as it was before: the host refuses that, and it is told and goes on.
+    let mut fourth = open_folder(&manifest);
+    assert_ne!(fourth.prj.parts[damaged].width, 83.0);
+    fourth.edit(Origin::Editor, "depth", |p| p.parts[damaged].depth = 64.0);
+    serve_until(&mut [&mut second, &mut third, &mut fourth], |s| !s[2].refused.is_empty() && s[2].prj.parts[damaged].depth == 61.0);
+    fourth.edit(Origin::Editor, "depth", |p| p.parts[damaged].depth = 65.0);
+    serve_until(&mut [&mut second, &mut third, &mut fourth], |s| s[0].prj.parts[damaged].depth == 65.0 && s[1].prj.parts[damaged].depth == 65.0);
+    second.edit(Origin::Editor, "correct", |p| p.parts[0].model_2d = None);
+    serve_until(&mut [&mut second, &mut third], |s| s[1].prj.parts[0].height == 71.0 && s[1].prj.parts[0].model_2d.is_none());
+}
+
+/// Two windows or programs on a folder with a number too large for its field: the changes of both beside it reach the other
+/// and the journal, and once the host corrects the number everything is in the files.
+#[test]
+fn a_host_and_a_guest_work_beside_a_number_too_large() {
+    let manifest = folder_with_a_number_too_large("too-large");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    assert!(first.is_host() && second.follows_host());
+    follow_first(&mut first, &mut second);
+    second.edit(Origin::Editor, "rename", |p| p.pages[1].name = "Of the guest".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[1].name == "Of the guest");
+    first.edit(Origin::Editor, "width", |p| p.parts[0].width = 99.0);
+    assert_eq!(first.prj.parts[0].width, 99.0);
+    first.edit(Origin::Editor, "correct", |p| p.parts[0].model_2d = None);
+    first.fold_now();
+    assert!(first.not_saved().is_none(), "{:?}", first.not_saved());
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.parts[0].width == 99.0 && s[1].prj.parts[0].model_2d.is_none());
+    let stored = openecraft_core::projects::peek_path(&manifest).unwrap().0;
+    assert_eq!((stored.parts[0].width, stored.pages[1].name.as_str()), (99.0, "Of the guest"));
 }
 
 /// A guest with jobs that wait, whose host went: its takeover is asked for and not run yet.

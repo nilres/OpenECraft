@@ -78,8 +78,10 @@ filaire), sur une barre ou sur le rail de montage sont déjà reliées ; une lig
 d'entre elles figure donc dans la liste des connexions comme ce pont et n'est ni câblée,
 ni coupée, ni repérée, et une chaîne d'appareils ne reçoit pas de second fil vers elles ;
 un conducteur de câble reste un conducteur. Un fil entre deux bornes d'un même bornier (un pont filaire, ou une ligne sans pont) est câblé : il figure avec sa longueur dans la liste de contrôle du câblage, comme liaison interne au bornier qui ne passe pas par les goulottes. Commandes :
-`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
+
+**Article d'une borne** : une borne peut avoir un article propre au lieu de celui du bornier. Dans l'onglet *Articles* d'une borne, *S'applique à* indique si un article choisi vaut pour cette borne, les bornes sélectionnées ou le bornier entier, et *Revenir à l'article du bornier* retire à la borne son article propre ; plusieurs bornes sélectionnées affichent la même carte. Les autres bornes gardent leur article ; seules les bornes sans aucun article prennent le premier que reçoit le bornier, ce qu'un message indique. Commande : `set_terminal_part`, avec `terminals`, `ids` ou `whole_strip`, et `part` (sans lui : de nouveau l'article du bornier).
 
 **Plan de bornes : câblage, barres, couleurs.** À côté de tous les appareils de son
 potentiel, le plan de bornes nomme les appareils câblés directement à chaque côté avec

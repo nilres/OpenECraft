@@ -75,7 +75,7 @@ pub const DIR: &str = ".cache";
 pub(super) const IGNORE_ALL: &[u8] = b"*\n";
 const MAGIC: &[u8; 8] = b"OECOPEN\0";
 /// Version of the layout of the cache file: a cache of another one is a miss.
-pub const FORMAT: u32 = 3;
+pub const FORMAT: u32 = 4;
 /// The codec this build writes.
 pub const CODEC: Codec = Codec::Json;
 /// The context of the key derived from the user's secret (BLAKE3 `derive_key`).

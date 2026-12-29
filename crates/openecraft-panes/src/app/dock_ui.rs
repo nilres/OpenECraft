@@ -73,6 +73,10 @@ fn follow_placing(session: &mut Session, f: impl FnOnce(&mut Project)) -> Result
     if ops.is_empty() {
         return Ok(());
     }
+    // Refused at the commit it would take the symbol with it.
+    if let Some(why) = openecraft_core::engine::brings_not_finite(&session.prj, &ops) {
+        return Err(why);
+    }
     session.apply_ops(ops.into_iter().map(openecraft_core::engine::Op::Typed).collect()).map_err(|e| e.to_string())
 }
 

@@ -328,6 +328,9 @@ fn a_user_symbol_switches_as_the_function_definition_says() {
     let mut k = Kit::new();
     let mut fuse = crate::symlib::from_def(&k.prj.symbol("cb1").unwrap(), &k.prj.symbols);
     fuse.key = "user:my_fuse".into();
+    let copy = fuse.clone();
+    fuse.based_on.clear();
+    fuse.function_kind = None;
     k.prj.symbols.push(fuse);
     let plus = k.sym("pot_24", 20.0, 20.0, "", "");
     let minus = k.sym("pot_0v", 20.0, 160.0, "", "");
@@ -336,9 +339,13 @@ fn a_user_symbol_switches_as_the_function_definition_says() {
     k.wire((plus, ""), (f1, "1"));
     k.wire((f1, "2"), (p1, "X1"));
     k.wire((p1, "X2"), (minus, ""));
-    // Without a function definition the simulation does not know what it is.
+    // Without a function definition the simulation does not know what it is, unless it is a copy of a symbol it knows.
     let run = run_of(&k.prj);
     assert!(run.circuit().devices.iter().find(|d| d.tag.ends_with("-F1")).is_none_or(|d| d.drive != Drive::Protection));
+    let mut copied = k.prj.clone();
+    *copied.symbols.iter_mut().find(|u| u.key == copy.key).unwrap() = copy.clone();
+    let run = run_of(&copied);
+    assert_eq!(run.circuit().devices[dev(&run, "-F1")].drive, Drive::Protection);
 
     crate::functions::assign(&mut k.prj, f1, "fn.fuse").unwrap();
     let mut run = run_of(&k.prj);
