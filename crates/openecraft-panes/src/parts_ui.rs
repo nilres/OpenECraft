@@ -41,6 +41,8 @@ pub enum PartsAction {
     /// A macro library (JSON) downloaded from the data portal.
     ImportMacros(String),
     Message(String),
+    /// Open the symbol (key) of the project in the symbol editor.
+    EditSymbol(String),
     /// Reset the parts database: a new empty parts folder, or the example catalog where no
     /// parts folder keeps it.
     ResetDatabase,
@@ -230,7 +232,7 @@ impl Default for PartsUi {
             checked_parts: Default::default(),
             checked_source: Source::Database,
             confirm: None,
-            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), ..Default::default() },
+            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), variant_view: Some(openecraft_core::symlib::variant_views(pe::VARIANT_SIZE)), ..Default::default() },
             select: None,
             sel_filter: PartFilter::default(),
             sel_matching: true,
@@ -576,6 +578,8 @@ impl PartsUi {
                     let selected = self.selected.clone().unwrap_or_default();
                     let duplicate = listed(source, db, prj).iter().filter(|p| p.number == selected).count() > 1;
                     let before = (source == Source::Database && db.has_variants(&selected)).then(|| db.get(&selected).cloned()).flatten();
+                    self.editor.symbols = (!self.no_project && self.editor.tab == PartTab::Graphics)
+                        .then(|| prj.symbols.iter().filter(|s| s.key.starts_with("user:ema:")).map(|s| s.key.clone()).collect());
                     // Only the part shown in the editor is read.
                     let part = match source {
                         Source::Database => db.get_mut(&selected),
@@ -594,6 +598,7 @@ impl PartsUi {
                                 self.model_target = Some((source, part.number.clone()));
                                 actions.push(PartsAction::ImportModel(kind));
                             }
+                            actions.extend(self.editor.edit_symbol.take().map(PartsAction::EditSymbol));
                             if part.number != selected {
                                 self.selected = Some(part.number.clone());
                             }

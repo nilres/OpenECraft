@@ -1201,6 +1201,13 @@ alors la macro de fenêtre, et la réponse a ses `ids`, `macro_box` et le `tag` 
 l'élément placé, et les listent dans `macro_items` ; un appareil placé de nouveau est seulement déplacé,
 sur la même face avec ce qui est monté dessus.
 
+`list_part_variants` donne les variantes de symbole qu'un import EPLAN a données à un article du projet
+(`eplan_variants` des données de l'article) : `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
+`placeable`, `warnings`, `unresolved` et l'`error` d'une macro qui n'a pas pu être lue. `set_part_variant_default` fait
+de la `variant` de cette clé celle que `place_part` place sans `variant`, `remove_part_variant` la retire ; les deux
+répondent avec la liste. Les données de l'article gardent ces choix dans `eplan_choices` (`default`, `removed`), afin
+qu'un nouvel import ne les annule pas. Les types de fonction des variantes restent tels qu'importés.
+
 `place_part` et `assign_part` ajoutent les accessoires obligatoires d'un article que l'appareil
 n'avait pas, et listent ceux ajoutés dans `accessories` et ceux encore à choisir dans
 `offered_accessories` (`select_part` aussi). Une liste d'accessoires partagée est un enregistrement

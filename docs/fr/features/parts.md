@@ -110,6 +110,17 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   les documents BMEcat avec une adresse web
   et les documents externes d'EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) sont lus et
   écrits comme liens.
+- **Écarts entre sources** : fabricants et distributeurs publient parfois des
+  spécifications contradictoires pour le même article. L'article conserve la valeur
+  retenue dans son champ habituel (`description`, `tech_data`,
+  `mounting_data.hole_thread`, …) et peut aussi lister des `discrepancies` : chacune
+  nomme le champ, pourquoi cette valeur est conservée (`reason`) et ce que dit
+  chaque source (`sources` : `value`, `source`, `url`, `archive_url` facultatif,
+  `retrieved` au format `YYYY-MM-DD`). Les détails de l'article, le portail de
+  données et la page web du serveur d'articles les montrent sous les liens. Les
+  fichiers d'article JSON les portent ; la colonne CSV `Discrepancies` les tient
+  comme un tableau JSON. Les anciens fichiers de catalogue et les fichiers CSV
+  sans `discrepancies` restent lisibles.
 - **Ensembles** : un article peut se composer d'articles composants avec des quantités
   (onglet *Accessoires*, colonne CSV `Components` : `NUM:2|NUM2`) ; la nomenclature les
   liste sous l'ensemble (ensembles imbriqués résolus à toute profondeur, prix considéré
@@ -190,6 +201,17 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   l'article sur une page dessine la macro, comme nouvel appareil avec l'article et ses accessoires obligatoires. Si
   la macro a une implantation, ses éléments sont la macro 3D de l'article : placé dans une armoire, l'article en
   apporte les autres éléments dans un groupe (commande `set_part_macro`).
+- **Variantes de symbole** (onglet *Graphiques*) : les symboles qu'un import EPLAN (EDZ, XML d'articles) a donnés à
+  l'article, chacun avec son dessin, sa clé, son type de fonction, son canal API, ses avertissements et ses placements
+  non résolus. **Définir par défaut** fait d'une variante la fonction principale, placée quand aucune variante n'est
+  choisie (une macro du fabricant passe avant). **Retirer** en enlève une ; les symboles déjà placés gardent leur
+  dessin. **Modifier le symbole** ouvre le symbole dans l'éditeur de symboles dès que le projet l'a, donc après le
+  placement de la variante ; la modification se voit sur chaque placement du projet, l'article lui-même garde le dessin
+  importé. Le choix par défaut et les retraits restent quand l'article est importé de nouveau ou mis à jour depuis le
+  serveur d'articles. Pour récupérer une variante retirée, supprimer l'article de la base d'articles et l'importer de
+  nouveau, puis synchroniser les articles du projet depuis la base (menu *Extras*), ce qui remplace les copies de tous
+  les articles du projet par celles de la base. Commandes : `list_part_variants`, `set_part_variant_default`,
+  `remove_part_variant`.
 - **Points de connexion** par article (désignation, position dans la vue de face, la
   direction par laquelle le fil part) ; les articles qui n'en ont pas en propre les
   reçoivent des modèles de fonction selon la convention IEC (désignations impaires en
@@ -394,6 +416,14 @@ pièce.
   L'implantation d'armoire les dessine et les vérifie (voir
   [implantation d'armoire](panel-layout.md#zones-interdites)). La macro, le projet EPLAN
   (`.zw1`), le fichier STEP et les documents PDF sont enregistrés comme pièces jointes.
+- **Archives ZIP** telles que les fabricants les proposent au téléchargement : sans
+  nomenclature, une archive est lue d'après les fichiers qu'elle contient. Tous ses fichiers
+  EDZ, XML d'articles EPLAN (pour un seul article avec les macros et images à côté), BMEcat,
+  CSV et JSON sont importés en une fois, leurs articles fusionnés avec ceux déjà connus
+  comme ci-dessous ; d'un article présent dans plusieurs fichiers, le premier est pris,
+  dans cet ordre. Une archive avec seulement des macros EPLAN n'est pas un article : le
+  message les nomme. Elle peut avoir 10 000 fichiers et 1 Go une fois décompressée, fichiers
+  EDZ compris ; les archives ZIP qu'elle contient ne sont pas ouvertes.
 - **Un article déjà connu :** un fichier EDZ, un XML d'articles EPLAN ou un paquet
   d'enveloppe dont l'article est déjà dans la base d'articles, sur le serveur
   d'articles ou dans un catalogue livré avec OpenECraft est fusionné avec cet article au
@@ -422,7 +452,7 @@ L'importateur lit les références locales d'emplacement de broche et les réfé
 
 Dépliez **Placements non résolus** pour une variante d'article afin de voir le maître, l'objet source et les désignations de connecteur et de borne. Pour un fichier ou tout un dossier de fabricant, `cargo run -p openecraft-edz --example inspect -- PATH --references` produit en flux des lignes JSON avec les broches natives, les références en attente, les contrôles de liaison et l'état de transfert par représentation. Les coordonnées des placements non résolus sont des points d'insertion. Une définition native vérifiée de clé `user:eplan-lib:LIBRARY:NUMBER:VARIANT` fournit des ancrages de broche explicites. Un placement unifilaire portant une désignation par pôle sur chaque point de la définition (`1;2;3;4;5;6` pour trois pôles sur deux points) reçoit une broche par pôle sur chaque point, dans l'ordre de ses désignations : `1` sur le premier point, `2` sur le second, `3` de nouveau sur le premier ; les désignations d'un même point s'écrivent `1/3/5`. Un tel symbole est la représentation unifilaire de son appareil : une liaison unifilaire entre deux de ces points représente un conducteur par pôle, de la première désignation d'un point à la première de l'autre (`2`–`1`, `4`–`3`, `6`–`5`), et la vérification **Unifilaire / multifilaire** signale un conducteur que le schéma ne relie pas. Les dessins PDF non enregistrés peuvent être conservés sous `user:pdf-review:LIBRARY:NUMBER` pour comparaison et ne participent pas à la mise en correspondance.
 
-Les variantes partielles peuvent être inspectées et placées. Les symboles maîtres manquants, les propriétés non prises en charge, les états d'espace réservé et les autres objets non traités sont signalés. Les réglages de calque incorporés ainsi que les épaisseurs de plume explicites et les couleurs prédéfinies sont repris. Les palettes personnalisées, les motifs de tirets exacts et les remplissages peuvent différer d'EPLAN. La reconstruction automatique du câblage d'un projet EPLAN complet et la conversion de modèles 3D sont hors du champ du décodeur 2D. La réimportation actualise les graphiques non modifiés dont les extrémités sont compatibles. Les modifications locales et les géométries de broche existantes priment sur une révision en conflit.
+Les variantes partielles peuvent être inspectées et placées. Les symboles maîtres manquants, les propriétés non prises en charge, les états d'espace réservé et les autres objets non traités sont signalés. Les réglages de calque incorporés ainsi que les épaisseurs de plume explicites et les couleurs prédéfinies sont repris. Les palettes personnalisées, les motifs de tirets exacts et les remplissages peuvent différer d'EPLAN. La reconstruction automatique du câblage d'un projet EPLAN complet et la conversion de modèles 3D sont hors du champ du décodeur 2D. La réimportation actualise les graphiques non modifiés dont les extrémités sont compatibles. Les modifications locales et les géométries de broche existantes priment sur une révision en conflit. Le choix par défaut et les variantes retirées d'un article restent tels quels (*Variantes de symbole* dans l'éditeur d'articles).
 
 Les définitions `user:eplan-lib:LIBRARY:NUMBER:VARIANT` n'ont pas à être dessinées à la main : `import_eplan_symbols --path <export.epj>` les lit dans un export de projet (PXF) d'EPLAN (reconnu à son contenu, quelle que soit l'extension du fichier), qui contient les bibliothèques de symboles des données de base du projet : les points de connexion (avec leurs directions) et le graphisme de chaque variante. Il lit aussi l'export d'une seule bibliothèque de symboles (`.esl`, *Données de base › Symboles › Exporter* dans EPLAN), nommée par sa racine ; un export de projet enregistré sans ses données de base liste les bibliothèques sans leurs symboles. `--symbols` nomme les symboles à lire (`IEC_symbol/20/0`, ou `IEC_symbol/20` pour toutes les variantes) ; sans cela, l'outil lit les maîtres que les macros de ses articles n'ont pas pu associer et dont le projet n'a pas de définition, si bien que les définitions dessinées ou corrigées à la main restent ; `--refresh` relit aussi les définitions du projet. Une définition de même clé est remplacée, de sorte qu'un symbole de bibliothèque modifié est actualisé, et le résultat liste les clés remplacées. La même importation est la commande `import_eplan_symbol_definitions` du plugin de dessin, qui prend le texte de l'export (`xml`). Seuls les symboles demandés sont analysés, si bien qu'un gros export est lu en quelques secondes. Les macros de fenêtre et les articles importés auparavant gardent leurs placements non résolus : importez-les de nouveau pour les associer aux nouvelles définitions.
 

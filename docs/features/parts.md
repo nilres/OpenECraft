@@ -93,6 +93,15 @@ used, so a large database opens quickly.
   them) and CSV column `Archive links` (`address archive`, ` | ` between them, only
   links that have an archived copy); BMEcat documents with a web address and the EPLAN external documents
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) are read and written as links.
+- **Source discrepancies**: manufacturers and distributors sometimes publish
+  contradictory specs for the same part. The part keeps the canonical value in its
+  usual field (`description`, `tech_data`, `mounting_data.hole_thread`, …) and may
+  also list `discrepancies`: each names the field, why that value is kept (`reason`)
+  and what each source says (`sources`: `value`, `source`, `url`, optional
+  `archive_url`, `retrieved` as `YYYY-MM-DD`). The part details, the data portal and
+  the parts server's web page show them under the links. JSON part files carry them;
+  CSV column `Discrepancies` holds them as a JSON array. Older catalog files and CSV
+  files without `discrepancies` stay readable.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
   them under the assembly (nested assemblies resolved at any depth, priced as included).
@@ -161,6 +170,15 @@ used, so a large database opens quickly.
   page draws the macro, as a new device with the part and its required accessories. When the macro has a panel
   layout, its items are the 3D macro of the part: placed in an enclosure, the part brings the other items of it in one
   group (command `set_part_macro`).
+- **Symbol variants** (tab *Graphics*): the symbols an EPLAN import (EDZ, article XML) put on the part, each with its
+  drawing, key, function type, PLC channel, warnings and unresolved placements. **Set as default** makes one the main
+  function, which is placed when no variant is chosen (a macro of the manufacturer goes before it). **Remove** takes
+  one away; symbols already placed keep their drawing. **Edit symbol** opens the symbol in the symbol editor once the
+  project has it, that is after the variant was placed; the change shows on every placement in the project, the part
+  itself keeps the imported drawing. The default and the removals stay when the part is imported again or updated from
+  the parts server. To get a removed variant back, delete the part from the parts database and import it again, then
+  synchronize the project parts from the database (menu *Extras*), which replaces the project's copies of all parts
+  with the database's. Commands: `list_part_variants`, `set_part_variant_default`, `remove_part_variant`.
 - **Connection points** per part (designation, position in the front view, the
   direction the wire leaves); parts without their own get them from the function
   templates by the IEC convention (odd designations at the top, even at the bottom, door
@@ -338,6 +356,13 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   the frame around the door are left out. The panel layout draws and checks them (see
   [panel layout](panel-layout.md#restricted-areas)). The macro, the EPLAN project
   (`.zw1`), the STEP file and the PDF documents are stored as attachments.
+- **ZIP archives** as manufacturers offer them for download: without a bill of materials
+  an archive is read by the files in it. All its EDZ files, EPLAN parts XML (of a single
+  part with the macros and pictures beside it), BMEcat, CSV and JSON files are imported at
+  once, their parts merged into the known ones as below; of a part in several of the files
+  the first is taken, in this order. An archive with only EPLAN macros is no part: the
+  message names them. It may have 10,000 files and unpack to 1 GB, the EDZ files in it
+  included; ZIP archives inside it are not opened.
 - **A part already known:** an EDZ file, an EPLAN parts XML or an enclosure package
   whose part is already in the parts database, on the parts server or in a catalog
   shipped with OpenECraft is merged into that part instead of replacing it (the editor,
@@ -365,7 +390,7 @@ The importer reads local pin-slot and quoted plug/designation potential-transfer
 
 Expand **Unresolved placements** for a part variant to view the master, source object, plug and terminal designations. For a file or a whole vendor folder, `cargo run -p openecraft-edz --example inspect -- PATH --references` streams JSON lines with native pins, outstanding references, connection controls and transfer status per representation. Coordinates on unresolved placements are insertion points. A verified native definition with key `user:eplan-lib:LIBRARY:NUMBER:VARIANT` supplies explicit pin anchors. A single-line placement with one designation per pole on each point of the definition (`1;2;3;4;5;6` for three poles on two points) gets one pin per pole on every point, in the order of its designations: `1` on the first point, `2` on the second, `3` on the first again; the designations on one point are written as `1/3/5`. Such a symbol is the single-line representation of its device: a single-line wire between two of these points stands for one conductor per pole, from the first designation of one point to the first of the other (`2`–`1`, `4`–`3`, `6`–`5`), and the check **Single-line / multi-line** reports a conductor that the schematic does not connect. Unregistered PDF artwork can be kept under `user:pdf-review:LIBRARY:NUMBER` for comparison and does not participate in mapping.
 
-Partial variants can be inspected and placed. Missing master symbols, unsupported properties, placeholder states and other unhandled objects are reported. Embedded layer settings and explicit pen widths and predefined colors carry over. Custom palettes, exact dash patterns and fills can differ from EPLAN. Automatic reconstruction of a complete EPLAN project's wiring and 3D model conversion are outside the 2D decoder. Reimport refreshes unedited graphics with compatible endpoints. Local edits and existing pin geometries take precedence over a conflicting revision.
+Partial variants can be inspected and placed. Missing master symbols, unsupported properties, placeholder states and other unhandled objects are reported. Embedded layer settings and explicit pen widths and predefined colors carry over. Custom palettes, exact dash patterns and fills can differ from EPLAN. Automatic reconstruction of a complete EPLAN project's wiring and 3D model conversion are outside the 2D decoder. Reimport refreshes unedited graphics with compatible endpoints. Local edits and existing pin geometries take precedence over a conflicting revision. The default and the removed variants of a part stay as chosen (*Symbol variants* in the part editor).
 
 The definitions `user:eplan-lib:LIBRARY:NUMBER:VARIANT` need not be drawn by hand: `import_eplan_symbols --path <export.epj>` reads them from a project export (PXF) of EPLAN (known by its content, whatever the extension of the file), which carries the symbol libraries of the project's master data: the connection points (with their directions) and graphics of each variant. It also reads the export of a single symbol library (`.esl`, *Master data › Symbols › Export* in EPLAN), named by its root; a project export saved without its master data lists the libraries without their symbols. `--symbols` names the symbols to read (`IEC_symbol/20/0`, or `IEC_symbol/20` for all variants); without it the tool reads the masters its parts' macros could not map that the project has no definition of, so definitions drawn or corrected by hand stay; `--refresh` reads the project's definitions again too. A definition of the same key is replaced, so a changed library symbol is refreshed, and the result lists the replaced keys. The same import is the command `import_eplan_symbol_definitions` of the drawing plugin, which takes the text of the export (`xml`). Only the symbols asked for are parsed, so a large export is read in seconds. Window macros and parts imported before keep their unresolved placements: import them again to map them with the new definitions.
 

@@ -735,7 +735,7 @@ tessellated meshes) and the rebuilds of the font atlas. It draws the page from t
 editor does, whose bytes, draw calls and texts laid out it takes from `SceneStats`; `OEC_GPU_PAGES=0` measures the
 painter. A fifth scenario turns through 120 pages and back and prints the memory of the pages kept. The target is 16 ms per frame (60 fps) and no geometry
 uploaded while panning; the limits are a few times what a desktop measured with the retained scene, for the slower
-runners of CI, except those of the drag, which records the page in every frame. A page is recorded in about one look at its items: what a
+runners of CI, except those of the drag on the two projects, which records the page in every frame. A page is recorded in about one look at its items: what a
 symbol or wire needs of those around it comes from the lookup of the page (`openecraft-model` `model/lookup.rs`: by place, ID and
 tag), kept until the page or the symbol definitions change.
 The time of the graphics card is not measured: runners have none; the frame statistics of
@@ -779,6 +779,16 @@ language, the settings of the computer, and `render::Opts` (selection, highlight
 zoom, the pointer and the theme record nothing. **Whatever else `render` comes to read has to join `State`**, or a page
 stays as it was: debug builds record a kept page all the same and panic when it is another one, and
 `editor/tests.rs` compares the pictures after each kind of change with the painter's.
+A move of up to 500 items on a page of 5,000 symbols, wires and texts or more is not written before the drop
+(`editor/preview.rs`): writing, comparing and recording such a page takes about a second. Until then a small page
+holds what lies around the start of the move and around where it is now, `routing::Moving` moves the items on it, and
+its drawing before and after the move is compared (`scene2d/change.rs`). What differs is left out of the kept scene
+(`Scene::leave_out`) and drawn over it. The drop makes the whole move on the page in one step (`Editor::settle`),
+which gives what the single steps gave, as a move depends on where the items are and not on their way. A key
+settles the move first, and the rest of the drag is written step by step. When something else changes the project
+during the drag (another user of a shared project), the move goes on from the project as it is now
+(`Editor::follow_project`, by the numbers of `Editor::shown_state`); it ends without a write when another page is
+shown or the page cannot be changed any more.
 
     cargo bench -p openecraft-canvas --bench view3d            # the panel layout of 500 pages
     cargo bench -p openecraft-canvas --bench view3d -- 2000    # of another number of pages

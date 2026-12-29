@@ -292,6 +292,15 @@ fn enclosure_packages_are_imported_with_their_files() {
     assert_eq!(s.pending_files.iter().map(|f| (f.part.as_str(), f.name.as_str())).collect::<Vec<_>>(), [("1360000", "Product_Description.pdf")]);
 }
 
+/// Regression: every ZIP archive was taken for an enclosure package (#2379).
+#[test]
+fn a_parts_xml_in_a_zip_is_imported() {
+    let mut zip = openecraft_core::zip::ZipWriter::new("2026-12-28");
+    zip.add("part.xml", br#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.K1"/></partsmanagement>"#);
+    let parts = Session::default().import_package("part_xml.zip", &zip.finish()).unwrap();
+    assert_eq!(parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["ACME.K1"]);
+}
+
 #[test]
 fn an_imported_part_is_merged_into_the_part_of_a_shipped_catalog() {
     // A package whose part is the Striebel & John distribution panel by its order number.

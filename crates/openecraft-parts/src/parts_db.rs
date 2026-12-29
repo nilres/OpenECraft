@@ -287,14 +287,18 @@ impl PartsDb {
     }
 
     /// Adds / replaces parts (e.g. downloaded from a parts server). A variant of a replaced part
-    /// that is not among `parts` follows it. Returns (added, updated).
+    /// that is not among `parts` follows it; the symbol variants chosen and removed stay so. Returns
+    /// (added, updated).
     pub fn merge(&mut self, parts: Vec<Part>) -> (usize, usize) {
         let (mut added, mut updated) = (0, 0);
         let bases: std::collections::HashSet<String> = self.parts.iter().filter(|p| p.is_variant()).map(|p| p.variant_of.clone()).collect();
         let given: std::collections::HashSet<String> = if bases.is_empty() { Default::default() } else { parts.iter().map(|p| p.number.clone()).collect() };
         let mut replaced = Vec::new();
         let mut at: HashMap<String, usize> = self.parts.iter().enumerate().map(|(i, p)| (p.number.clone(), i)).collect();
-        for part in parts {
+        for mut part in parts {
+            if let Some(&i) = at.get(&part.number) {
+                part.keep_eplan_choices(self.whole(&self.parts[i]));
+            }
             match at.get(&part.number) {
                 Some(&i) if self.whole(&self.parts[i]) != &part => {
                     if bases.contains(&part.number) {

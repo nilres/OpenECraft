@@ -149,6 +149,11 @@ pub fn eplan_window_of(value: &serde_json::Value) -> Option<(crate::symlib::ema:
     Some((v, m))
 }
 
+/// The window macro of the variant the user made the default of the part, when it is one of several devices.
+pub fn chosen_window(part: &Part) -> Option<(crate::symlib::ema::Variant, Macro)> {
+    part.chosen_eplan_variant().and_then(eplan_window_of)
+}
+
 /// The macro library (stored with the application, like the parts database).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]

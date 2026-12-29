@@ -1,6 +1,6 @@
 //! Drawing commands: symbols, wires, texts, shapes; moving and deleting items. Positions are in
-//! mm on the A3 page (420 x 297, y downwards) and snap to the 4 mm grid like in the
-//! editor.
+//! mm on the A3 page (420 x 297, y downwards) and snap to the grid of the page like in
+//! the editor (4 mm on a page without a grid size of its own).
 
 use crate::builtin::common::*;
 use crate::params::{optional, param, Args, Kind, Param};
@@ -15,6 +15,7 @@ use openecraft_core::panel::{self, PanelItem};
 use openecraft_core::parts;
 use openecraft_core::settings;
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
+use openecraft_core::snap_lines::{self, SnapLines};
 use openecraft_core::symlib::{Order, Symbols};
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
@@ -288,7 +289,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
             ROTATION,
             MIRROR,
-            optional("exact", Kind::Bool, tr_const!("Keep the position as given instead of rounding it to 4 mm")),
+            optional("exact", Kind::Bool, tr_const!("Keep the position as given instead of rounding it to the grid of the page")),
             optional("enclosure", Kind::Str, super::panel::ENCLOSURE),
             optional("face", Kind::Str, super::panel::FACE),
         ],
@@ -1174,10 +1175,6 @@ fn rotation(a: &Args) -> Result<Option<u8>, String> {
     }
 }
 
-fn snapped(x: f32, y: f32) -> P {
-    p(x, y).snap(GRID)
-}
-
 /// A coordinate for messages: huge values in exponent form.
 fn mm(v: f64) -> String {
     if v.is_finite() && v.abs() < 1e6 {
@@ -1187,9 +1184,35 @@ fn mm(v: f64) -> String {
     }
 }
 
-/// The position `x` / `y` as given (mm) on the paper of the page, snapped to the grid.
+/// The position `x` / `y` as given (mm) on the paper of the page, snapped as the editor does: to
+/// the grid size the page keeps and its invisible grid lines; to 4 mm where it keeps none.
 fn on_page(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
-    on_paper(prj, page, x, y).map(|q| q.snap(GRID))
+    let q = on_paper(prj, page, x, y)?;
+    let pg = &prj.pages[page];
+    Ok(pg.own_grid().map_or_else(|| q.snap(GRID), |grid| SnapLines::of_page(prj, pg, grid).snap(q, grid)))
+}
+
+/// [`on_page`] for the symbol `inst` (new, or one that moves): it snaps from its connection points.
+fn symbol_on_page(prj: &Project, page: usize, inst: &SymbolInst, x: f64, y: f64) -> Result<P, String> {
+    let pg = &prj.pages[page];
+    let (Some(grid), Some(def)) = (pg.own_grid(), prj.symbol(&inst.sym)) else { return on_page(prj, page, x, y) };
+    let own = snap_lines::points_of(prj, pg, &BTreeSet::from([inst.id]));
+    Ok(SnapLines::without(prj, pg, grid, &own).snap_symbol(on_paper(prj, page, x, y)?, &def, inst, grid))
+}
+
+/// The distance `d` the items `sel` move by, snapped as in a drag of the editor.
+pub(super) fn snapped_move(prj: &Project, page: usize, sel: &BTreeSet<u64>, d: P) -> P {
+    let pg = &prj.pages[page];
+    let Some(grid) = pg.own_grid() else { return d.snap(GRID) };
+    let points = snap_lines::points_of(prj, pg, sel);
+    SnapLines::without(prj, pg, grid, &points).snap_from(d, &points, grid)
+}
+
+/// `to` for an item at `old`, which may stand off the grid: a coordinate the arguments do not give
+/// stays.
+fn given_only(a: &Args, old: P, to: P) -> P {
+    let keep = |name: &str| num(a, name).is_none();
+    p(if keep("x") { old.x } else { to.x }, if keep("y") { old.y } else { to.y })
 }
 
 /// The position `x` / `y` as given (mm) on the paper of the page.
@@ -1448,7 +1471,7 @@ fn place_symbols(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let page = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
-    let first = placed_as(prj, page, &def, a, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let first = placed_as(prj, page, &def, a, new_symbol_pos(prj, page, &def, a)?)?;
     let down = a.flag("down");
     let pitch = match num(a, "pitch") {
         Some(v) if v >= f64::from(GRID) && (v / f64::from(GRID)).fract() == 0.0 => v,
@@ -1456,11 +1479,13 @@ fn place_symbols(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => f64::from(placing::pitch(&def, &first, down)),
     };
     let mut row = Vec::new();
-    // The page ends a row that is too long: `placed_as` refuses the first point outside it.
+    // The page ends a row that is too long: `on_paper` refuses the first point outside it. Only the
+    // first symbol is snapped: the pitch need not be a multiple of the grid size of the page.
     for i in 0..count {
         let (x, y) = (f64::from(first.pos.x), f64::from(first.pos.y));
         let d = i as f64 * pitch;
-        row.push(placed_as(prj, page, &def, a, if down { x } else { x + d }, if down { y + d } else { y })?);
+        let at = on_paper(prj, page, if down { x } else { x + d }, if down { y + d } else { y })?;
+        row.push(placed_as(prj, page, &def, a, at)?);
     }
     if let Some(why) = placing::overlap(prj, page, &row) {
         return Err(why);
@@ -1468,13 +1493,13 @@ fn place_symbols(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let (mut key, mut symbols) = (def.key, Vec::<Value>::new());
     for inst in &row {
         let mut args = a.0.clone();
-        args.extend([("symbol", json!(key)), ("x", json!(inst.pos.x)), ("y", json!(inst.pos.y))].map(|(k, v)| (k.to_string(), v)));
+        args.insert("symbol".into(), json!(key));
         if let Some(first) = symbols.first().filter(|_| !a.flag("untagged")) {
             let given = a.str("tag").is_some_and(|t| !t.trim().is_empty());
             let tag = placing::next_tag(prj, page, &def, inst.pos, first["tag"].as_str().unwrap_or_default(), given);
             args.insert("tag".into(), json!(tag));
         }
-        symbols.push(place_symbol(prj, &Args(&args))?);
+        symbols.push(place_symbol_at(prj, &Args(&args), inst.pos)?);
         if def.plc_channel.is_some() {
             key = prj.next_picker_symbol(key).unwrap_or(key);
         }
@@ -1482,10 +1507,20 @@ fn place_symbols(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "symbols": symbols }))
 }
 
-/// The symbol `def` as `place_symbol` lays it at `x` / `y`: a pump or valve without a rotation
+/// Where `place_symbol` puts the symbol `def`: near a pipe it snaps as it will lie in it.
+fn new_symbol_pos(prj: &Project, page: usize, def: &symbols::SymbolDef, a: &Args) -> Result<P, String> {
+    let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
+    let mut s = placed_as(prj, page, def, a, on_paper(prj, page, x, y)?)?;
+    if let (Some(grid), None) = (prj.pages[page].own_grid(), rotation(a)?) {
+        s.rot = flow::rotation(&prj.symbol_table(), &prj.pages[page], def, &s, grid).unwrap_or(0);
+    }
+    symbol_on_page(prj, page, &s, x, y)
+}
+
+/// The symbol `def` as `place_symbol` lays it at `pos`: a pump or valve without a rotation
 /// given follows the pipe there.
-fn placed_as(prj: &Project, page: usize, def: &symbols::SymbolDef, a: &Args, x: f64, y: f64) -> Result<SymbolInst, String> {
-    let mut s = SymbolInst { pos: on_page(prj, page, x, y)?, mirror: a.flag("mirror"), ..ops::symbol_preview(prj, def) };
+fn placed_as(prj: &Project, page: usize, def: &symbols::SymbolDef, a: &Args, pos: P) -> Result<SymbolInst, String> {
+    let mut s = SymbolInst { pos, mirror: a.flag("mirror"), ..ops::symbol_preview(prj, def) };
     s.rot = match rotation(a)? {
         Some(rot) => rot,
         None => flow::rotation(&prj.symbol_table(), &prj.pages[page], def, &s, 0.01).unwrap_or(0),
@@ -1494,11 +1529,18 @@ fn placed_as(prj: &Project, page: usize, def: &symbols::SymbolDef, a: &Args, x: 
 }
 
 pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let def = symbol_def(prj, a.req("symbol"))?;
+    let pos = new_symbol_pos(prj, i, &def, a)?;
+    place_symbol_at(prj, a, pos)
+}
+
+/// `place_symbol` at `pos`, which is snapped already.
+fn place_symbol_at(prj: &mut Project, a: &Args, pos: P) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
-    let new = placed_as(prj, i, &def, a, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
-    let pos = new.pos;
+    let new = placed_as(prj, i, &def, a, pos)?;
     // An empty tag means the next free one, as without the parameter.
     let tag = entered_tag(prj, i, pos, a)?;
     let untagged = a.flag("untagged");
@@ -1606,8 +1648,9 @@ fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let page = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
     let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
-    let pos = if a.flag("exact") { on_paper(prj, page, x, y)? } else { on_page(prj, page, x, y)? };
-    let placed = placement_ops::place(prj, id, page, def.key, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"))?;
+    let new = SymbolInst { rot: rotation(a)?.unwrap_or(0), mirror: a.flag("mirror"), ..ops::symbol_preview(prj, &def) };
+    let pos = if a.flag("exact") { on_paper(prj, page, x, y)? } else { symbol_on_page(prj, page, &new, x, y)? };
+    let placed = placement_ops::place(prj, id, page, def.key, pos, new.rot, new.mirror)?;
     let mut out = placement_json(prj, placed.id)?;
     if placed.wires_cut > 0 {
         out["wires_cut"] = placed.wires_cut.into();
@@ -1624,7 +1667,8 @@ fn move_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(name) => editable(prj, name)?,
         None => from,
     };
-    let pos = on_page(prj, page, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let (_, s, _) = placement_ops::drawn(prj, id)?;
+    let pos = symbol_on_page(prj, page, s, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     let cut = placement_ops::move_to(prj, id, page, pos)?;
     let mut out = placement_json(prj, id)?;
     if cut > 0 {
@@ -2269,11 +2313,13 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         return Ok(out);
     }
-    let selected = part.eplan_variants.iter().find(|v| match key {
-        Some(key) => v["symbol"]["key"].as_str() == Some(key),
-        None => v["function_type"].as_u64() == Some(1),
+    let selected = part.chosen_eplan_variant().filter(|_| key.is_none()).or_else(|| {
+        part.eplan_variants.iter().map(|v| v.as_ref()).find(|v| match key {
+            Some(key) => v["symbol"]["key"].as_str() == Some(key),
+            None => v["function_type"].as_u64() == Some(1),
+        })
     });
-    if let Some((variant, mut m)) = selected.and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref())) {
+    if let Some((variant, mut m)) = selected.and_then(openecraft_core::macros::eplan_window_of) {
         if tag.is_some() {
             return Err(tr("A multi-device window carries its own device tags").into());
         }
@@ -2337,8 +2383,12 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
     let id = a.int("id").unwrap_or_default() as u64;
-    let old = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?.pos;
-    let to = on_page(prj, i, num(a, "x").unwrap_or(old.x.into()), num(a, "y").unwrap_or(old.y.into()))?;
+    let placed = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
+    let old = placed.pos;
+    let to = match (num(a, "x"), num(a, "y")) {
+        (None, None) => old,
+        (x, y) => given_only(a, old, symbol_on_page(prj, i, placed, x.unwrap_or(old.x.into()), y.unwrap_or(old.y.into()))?),
+    };
     // A tag typed like in the editor: the structure in effect where the symbol ends up completes it.
     let tag = match a.str("tag") {
         Some(t) => {
@@ -2828,7 +2878,7 @@ fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let old = prj.pages[i].texts.iter().find(|t| t.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No text with id {}", id)))?.pos;
     let pos = match (num(a, "x"), num(a, "y")) {
         (None, None) => old,
-        (x, y) => on_page(prj, i, x.unwrap_or(old.x.into()), y.unwrap_or(old.y.into()))?,
+        (x, y) => given_only(a, old, on_page(prj, i, x.unwrap_or(old.x.into()), y.unwrap_or(old.y.into()))?),
     };
     let t = prj.pages[i].texts.iter_mut().find(|t| t.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No text with id {}", id)))?;
     if let Some(s) = a.str("text") {
@@ -3219,7 +3269,7 @@ fn move_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = editable(prj, a.req("page"))?;
     let before = prj.pages[i].clone();
     let sel = openecraft_core::device_boxes::with_points(prj, i, &selection(&prj.pages[i], a)?);
-    let d = snapped(a.num("dx").unwrap_or_default(), a.num("dy").unwrap_or_default());
+    let d = snapped_move(prj, i, &sel, p(a.num("dx").unwrap_or_default(), a.num("dy").unwrap_or_default()));
     let keep = a.value("keep_connections").and_then(Value::as_bool).unwrap_or(true);
     routing::move_selection_keeping(prj, i, &sel, d, keep);
     if !inside_page(prj, i) {
@@ -3238,7 +3288,7 @@ fn move_wire_end(prj: &mut Project, a: &Args) -> Result<Value, String> {
         other => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown wire end: {} (from or to)", other))),
     };
     let (x, y) = (a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
-    on_page(prj, i, x.into(), y.into())?;
+    on_paper(prj, i, x.into(), y.into())?;
     if !routing::move_wire_end(prj, i, id, is_a, p(x, y)) {
         return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", id)));
     }

@@ -1143,6 +1143,13 @@ the part has none. `place_part` without `variant` and `tag` then draws the windo
 macro, in one group with the item placed, and list them in `macro_items`; a device that is placed again only
 moves, on the same face with what is mounted on it.
 
+`list_part_variants` gives the symbol variants an EPLAN import put on a part of the project (`eplan_variants` of the
+part data): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`, `placeable`, `warnings`,
+`unresolved` and the `error` of a macro that could not be read. `set_part_variant_default` makes the `variant` with
+that key the one `place_part` places without `variant`, `remove_part_variant` takes it away; both answer with the list.
+The part data keeps the choices as `eplan_choices` (`default`, `removed`), so that another import does not undo them.
+The function types of the variants stay as imported.
+
 `place_part` and `assign_part` add the required accessories of a part the device did not have, and
 list the ones added in `accessories` and those still to choose in `offered_accessories` (so does
 `select_part`). A shared accessory list is a part record with `accessory_list` (`choice`: one of its

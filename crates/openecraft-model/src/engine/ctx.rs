@@ -467,7 +467,7 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
     let target: Vec<u64> = b.iter().copied().filter(|id| in_a.contains(id)).collect();
     let mut reorders = Vec::new();
     for (to, &id) in target.iter().enumerate() {
-        let from = order.iter().position(|&x| x == id)?;
+        let from = to + order[to..].iter().position(|&x| x == id)?;
         if from != to {
             reorders.push(TypedOp::Reorder { object: id, parent: PROJECT, from, to });
             order.remove(from);

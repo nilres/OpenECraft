@@ -3,6 +3,7 @@
 use super::{UserPin, UserSymbol};
 use crate::geom::{p, P};
 use crate::symbols::{Anchor, Prim};
+use openecraft_parts::eplan_variants::first_placed;
 use openecraft_parts::xml::{self, Element};
 use openecraft_parts::PartRef;
 use serde::{Deserialize, Serialize};
@@ -1543,9 +1544,9 @@ fn symbol_of(project: &crate::model::Project, key: &str) -> Option<(&'static str
     Some((def.key, def.pins.iter().map(|p| p.label.to_owned()).collect()))
 }
 
-/// The symbol the project holds for the part's own symbol key.
+/// The symbol the project holds for the part's own symbol key; a chosen variant goes before it.
 fn project_symbol(project: &crate::model::Project, part: &openecraft_parts::Part, key: Option<&str>) -> Option<(&'static str, Vec<String>)> {
-    if part.symbol.is_empty() {
+    if part.symbol.is_empty() || (key.is_none() && part.chosen_eplan_variant().is_some()) {
         return None;
     }
     symbol_of(project, key.unwrap_or(&part.symbol))
@@ -1557,23 +1558,13 @@ fn installed(project: &crate::model::Project, value: &serde_json::Value) -> bool
     project.symbols.iter().any(|s| Some(s.key.as_str()) == sym["key"].as_str() && s.ema_revision.as_deref() == sym["ema_revision"].as_str())
 }
 
-/// The representation the part places: the one of `key`, otherwise the main function; of a PLC family the first channel
+/// The representation the part places: the one of `key`, otherwise its default ([`openecraft_parts::Part::default_eplan_variant`]); of a PLC family the first channel
 /// of the card that is not placed yet.
 fn pick_variant<'a>(project: &crate::model::Project, part: &'a openecraft_parts::Part, key: Option<&str>, card: Option<&str>) -> Option<&'a serde_json::Value> {
-    let mut candidates = part
-        .eplan_variants
-        .iter()
-        .map(|v| v.as_ref())
-        .filter(|v| match key {
-            Some(k) => v["symbol"]["key"].as_str() == Some(k),
-            None => v["function_type"].as_u64() == Some(1),
-        })
-        .filter(|v| v["devices"].as_array().is_none_or(Vec::is_empty));
-    let first = candidates
-        .clone()
-        .find(|v| !v["symbol"]["plc_channel"].is_null())
-        .or_else(|| candidates.clone().find(|v| v["symbol"]["pins"].as_array().is_some_and(|pins| !pins.is_empty())))
-        .or_else(|| candidates.find(|v| v["symbol"]["prims"].as_array().is_some_and(|g| !g.is_empty())))?;
+    let first = match key {
+        Some(k) => first_placed(part.eplan_variants.iter().map(|v| v.as_ref()).filter(|v| v["symbol"]["key"].as_str() == Some(k)))?,
+        None => first_placed(part.default_eplan_variant().into_iter())?,
+    };
     let Some(family) = first["symbol"]["plc_channel"]["family"].as_str() else { return Some(first) };
     if key.is_some() {
         return Some(first);
@@ -1583,6 +1574,8 @@ fn pick_variant<'a>(project: &crate::model::Project, part: &'a openecraft_parts:
     for value in part.eplan_variants.iter().map(|v| v.as_ref()).filter(|v| v["symbol"]["plc_channel"]["family"].as_str() == Some(family)) {
         channels.push((value, crate::symbols::PlcChannel::deserialize(&value["symbol"]["plc_channel"]).ok()?));
     }
-    channels.sort_by_key(|(_, c)| c.index);
+    // A channel made the default comes first.
+    let chosen = part.eplan_choices.default.as_str();
+    channels.sort_by_key(|(v, c)| (v["symbol"]["key"].as_str() != Some(chosen), c.index));
     channels.iter().find(|(_, c)| card.is_none_or(|tag| !project.channel_placed(tag, family, c.input, c.index))).or_else(|| channels.first()).map(|(v, _)| *v)
 }
