@@ -271,6 +271,69 @@ fn the_routing_is_kept_while_what_is_routed_stays_the_same() {
     assert!(spared > 0, "kept without a list {spared}, after listing {listed}, not kept {other}");
 }
 
+/// A device with a new tag has a new name in the project too. The routing is kept when the router reads nothing of the
+/// device, and what is kept is always what a full routing gives.
+#[test]
+fn the_routing_is_kept_when_a_device_it_does_not_read_gets_another_tag() {
+    use openecraft_core::routing3d::{analyse_cached, kept, Cache};
+    use std::sync::Arc;
+    for key in ["pneumatic_press", "conveyor"] {
+        let mut start = openecraft_core::sample::example(key).unwrap();
+        let id = start.new_id();
+        let mut free = openecraft_core::model::SymbolInst { id, sym: "coil".into(), pos: openecraft_core::geom::p(900.0, 900.0), ..Default::default() };
+        free.set_tag("-Q901");
+        start.pages[0].symbols.push(free);
+        start.devices.entry("-Q901".into()).or_default().description = "Free".into();
+        start.sync_device_ids();
+        let of = |prj: &Project| {
+            let (wiring, conns, open) = inputs(prj);
+            (wiring, Arc::new(conns), Arc::new(open))
+        };
+        let (mut wiring, conns, open) = of(&start);
+        let mut cache = Cache::default();
+        let routing = analyse_cached(&start, &mut wiring, &conns, &open, &mut cache, &|_, _| {});
+
+        let mut prj = start.clone();
+        prj.pages[0].symbols.last_mut().unwrap().set_tag("-Q902");
+        let data = prj.devices.remove("-Q901").unwrap();
+        prj.devices.insert("-Q902".into(), data);
+        prj.new_id();
+        prj.sync_device_ids();
+        assert!(prj.names != start.names && prj.devices != start.devices);
+        let (mut wiring, conns, open) = of(&prj);
+        let (listed, routed) = (cache.recomputed("route_jobs"), cache.recomputed("routing_component"));
+        assert!(kept(&prj, &mut wiring, &conns, &open, &mut cache) == Some(routing.clone()), "{key}: another tag");
+        assert_eq!(cache.recomputed("route_jobs") - listed, 1, "{key}: the jobs read more devices, so they are listed");
+        assert!(kept(&prj, &mut of(&prj).0, &conns, &open, &mut cache).is_some(), "{key}: again");
+        assert_eq!(cache.recomputed("route_jobs") - listed, 1, "{key}: the next analysis is compared with this project");
+        assert_eq!(cache.recomputed("routing_component"), routed, "{key}: nothing is routed again");
+
+        // The row of a device in the panel layout is read.
+        let placed = prj.layout.enclosures.iter().flat_map(|e| &e.items).map(|i| i.tag.clone()).find(|t| prj.devices.contains_key(t.as_str())).expect("a placed device");
+        let mut other = prj.clone();
+        other.devices.entry(placed).or_default().description.push('x');
+        assert!(kept(&other, &mut of(&other).0, &conns, &open, &mut cache).is_none(), "{key}: a placed device");
+
+        // Any symbol: where the routing is kept, it is the one found anew.
+        let symbols: Vec<(usize, usize)> = start.pages.iter().enumerate().flat_map(|(pi, pg)| (0..pg.symbols.len()).map(move |si| (pi, si))).collect();
+        for (pi, si) in symbols.iter().copied().step_by((symbols.len() / 8).max(1)) {
+            let mut prj = start.clone();
+            let old = prj.pages[pi].symbols[si].tag.clone();
+            prj.pages[pi].symbols[si].set_tag("-Q903");
+            if let Some(data) = prj.devices.remove(old.as_str()) {
+                prj.devices.insert("-Q903".into(), data);
+            }
+            prj.sync_device_ids();
+            let (wiring, conns, open) = of(&prj);
+            let (mut held, mut anew) = (wiring.clone(), wiring);
+            if let Some(routing) = kept(&prj, &mut held, &conns, &open, &mut cache.clone()) {
+                assert!(routing == analyse_cached(&prj, &mut anew, &conns, &open, &mut Cache::default(), &|_, _| {}), "{key}: {old}");
+                assert!(held == anew, "{key}: the wires with {old}");
+            }
+        }
+    }
+}
+
 #[test]
 fn the_routing_is_the_same_on_every_build() {
     let prj = split(&openecraft_core::sample::example("industrial_main_distribution").unwrap());

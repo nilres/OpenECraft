@@ -388,7 +388,6 @@ thread_local! {
 
 /// A report that declares its reads, computed outside the queries.
 #[derive(Default)]
-#[allow(clippy::large_enum_variant)]
 enum Apart {
     /// The query computes the table.
     #[default]
@@ -396,17 +395,18 @@ enum Apart {
     /// Only a table the queries hold is asked for: the query ends with an error, which keeps what they hold.
     Probe,
     /// The table was computed; with `true` it read an area it did not declare, so it depends on every analysis.
-    Ready(Table, bool),
+    Ready(Arc<Table>, bool),
 }
 
-static REPORT: Query<String, Table> = Query { name: "report", run: report };
+/// The table in an `Arc` of its own: one made outside the queries is handed over without a copy of its rows.
+static REPORT: Query<String, Arc<Table>> = Query { name: "report", run: report };
 
-fn report(db: &Db, name: String) -> Result<Table, Error> {
+fn report(db: &Db, name: String) -> Result<Arc<Table>, Error> {
     db.input::<_, String>("language", &())?;
     let (prj, an) = CONTEXT.with(Cell::get).expect("a report query runs inside ReportDb::table");
     // SAFETY: `ReportDb::table` sets the context from references that outlive the call and clears it before returning.
     let (prj, an) = unsafe { (&*prj, &*an) };
-    let Some(r) = an.reports().iter().find(|r| r.name == name) else { return Ok(Table::default()) };
+    let Some(r) = an.reports().iter().find(|r| r.name == name) else { return Ok(Arc::default()) };
     let apart = APART.take();
     if matches!(apart, Apart::Probe) {
         return Err(Error::Cancelled);
@@ -430,13 +430,13 @@ fn report(db: &Db, name: String) -> Result<Table, Error> {
                     }
                     Ok(table)
                 }
-                Apart::No | Apart::Probe => reads(&rd),
+                Apart::No | Apart::Probe => reads(&rd).map(Arc::new),
             }
         }
         None => {
             // Wrapped: reads everything, so every analysis is a change.
             db.input::<_, u64>("analysis", &())?;
-            (r.run)(prj, an)
+            (r.run)(prj, an).map(Arc::new)
         }
     };
     // A failure may pass (a plugin that did not answer in time): the next analysis asks again.
@@ -771,12 +771,12 @@ impl ReportDb {
         }
         // What a report that failed on this thread before left behind is not of this one.
         UNDECLARED.take();
-        let table = reads(&Reader::apart(prj, an, &r.areas)).unwrap_or_else(|_| Table { failed: true, ..Default::default() });
+        let table = Arc::new(reads(&Reader::apart(prj, an, &r.areas)).unwrap_or_else(|_| Table { failed: true, ..Default::default() }));
         let undeclared = UNDECLARED.take();
         let every = !undeclared.is_empty();
         let ready = Apart::Ready(table.clone(), every);
         UNDECLARED.set(undeclared);
-        (self.0.lock().ok().and_then(|mut s| Self::ask(&mut s, prj, an, r, ready)).unwrap_or_else(|| Arc::new(table)), every)
+        (self.0.lock().ok().and_then(|mut s| Self::ask(&mut s, prj, an, r, ready)).unwrap_or(table), every)
     }
 
     /// The tables of `reports`, if the queries hold them all for `an`: see [`Analysis::kept_reports`].
@@ -816,7 +816,7 @@ impl ReportDb {
         for a in UNDECLARED.take() {
             s.undeclared.record(&r.name, a);
         }
-        table.ok()
+        table.ok().map(|t| Arc::clone(&t))
     }
 
     /// Runs `f` while the queries serve nobody else.
