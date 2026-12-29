@@ -64,6 +64,12 @@ const DRAWINGS_PAUSE_MS: u64 = 60_000;
 /// The last [`Prj::generation`] given out: every state of every open project has its own.
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
+/// The next number of a project or branch shown ([`Session::shown_number`]).
+fn next_shown() -> u64 {
+    static SHOWN: AtomicU64 = AtomicU64::new(1);
+    SHOWN.fetch_add(1, Ordering::Relaxed)
+}
+
 /// The next number of a list of replay conflicts ([`Session::replay_list`]).
 fn next_list() -> u64 {
     static LISTS: AtomicU64 = AtomicU64::new(1);
@@ -423,6 +429,8 @@ pub struct Session {
     store_writes: u64,
     /// Whether the folder may be written in the newest file format.
     raise: Raise,
+    /// The number of the project or branch shown ([`Session::shown_number`]).
+    shown_number: u64,
     save_error: Option<String>,
     /// Why the last fold failed, until one is written.
     fold_error: Option<String>,
@@ -952,6 +960,7 @@ impl Session {
             raise: Raise::default(),
             arrivals_due: None,
             stored_checked: false,
+            shown_number: next_shown(),
             save_error: None,
             fold_error: None,
             folding: None,
@@ -1075,6 +1084,7 @@ impl Session {
         self.prj = Prj::new(prj, self.prj.writes + 1);
         self.copies.check(file_name.as_deref().filter(|_| self.fs.is_none()).map(std::path::Path::new));
         self.file_name = file_name;
+        self.shown_number = next_shown();
         // Another project: a writer of its own (the lines of the one before are written as it goes).
         let mut writer = editor_writer();
         if self.fs.is_some() {
@@ -2034,7 +2044,7 @@ impl Session {
         }
         if !self.files_held() {
             self.commit(true);
-            self.fold_now();
+            self.fold_settled();
             if self.file_name.is_none() || self.dirty() || self.unfolded_since.is_some() || self.foreign.is_some() {
                 return Err(self.why_unsaved());
             }
@@ -2348,6 +2358,12 @@ impl Session {
     /// until then.
     pub fn needs_copy(&self) -> bool {
         self.dirty() && !(self.in_journal() && self.journal_status().is_some_and(|status| status.error.is_none())) && !self.is_writing_branch()
+    }
+
+    /// Another one when another project or branch takes the place of the one shown, not when that is saved as another file.
+    /// No two sessions of the program have the same.
+    pub fn shown_number(&self) -> u64 {
+        self.shown_number
     }
 
     /// Whether leaving the project loses changes unless they are saved or discarded first: not while a merge of git waits
@@ -4463,6 +4479,7 @@ pub mod branches;
 mod library_files;
 mod switching;
 pub use library_files::{LibraryFiles, LIBRARY_FILES};
+pub use reading::KeptRead;
 pub use saving_as::{Known, LastLook, WriteFile};
 
 #[cfg(any(test, feature = "test-support"))]

@@ -864,7 +864,6 @@ Digits	Dígitos
 Dimension	Cota
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Peça em T direcionada: onde três fios se encontram, indica o dispositivo de onde partem os dois fios da conexão e a ordem dos seus destinos
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Cruzamento direcionado: liga os dois fios que ali se cruzam; cada extremidade da sua linha é cablada primeiro em linha reta e depois transversalmente
-Direction in a chain	Direção na cadeia
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Direção do norte da quadrícula, no sentido anti-horário visto de cima a partir do fundo da instalação (-z)
 Direction of view	Direção do olhar
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Direção para a qual os módulos estão voltados, no sentido anti-horário visto de cima (0: para a frente)
@@ -954,6 +953,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Desenha
 Drawing (DXF, DWG)	Desenho (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Área de desenho {} x {} mm, largura da coluna {} mm
 Drawing as new page	Desenho como nova página
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Desenho ou imagem (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Desenhos e imagens (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Desenhada como ponto de conexão; o encaminhamento permanece
 Drawn form	Formulário desenhado
@@ -1191,7 +1191,6 @@ Freeze route	Congelar rota
 From / to	De / para
 From a region that contains it	De uma região que o contém
 From a template file…	A partir de um arquivo de modelo…
-From drawing or image…	De desenho ou imagem…
 From row to row; 0: free of shade in winter	De fileira a fileira; 0: sem sombra no inverno
 From the 3D routing	Do roteamento 3D
 From the arrow	Pela seta
@@ -1406,7 +1405,6 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	No projeto
 In the structure of the current page	Na estrutura da página atual
 Include manually set numbers	Incluir números definidos manualmente
-Incoming point	Ponto de entrada
 Increment	Incremento
 Index	Índice
 Indices	Índices
@@ -1621,6 +1619,7 @@ Luminance of the background	Luminância do fundo
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Fluxo luminoso que esta luminária fornece em operação de emergência com uma unidade de emergência própria, seja qual for o que sua peça indica; 0: como sua peça indica
 Macro boxes	Caixas de macro
 Macro boxes ({})	Caixas de macro ({})
+Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro salva apenas no projeto: está fixada em General, e a biblioteca de macros tem outra com este nome
 Macro saved to the library	Macro salva na biblioteca
 Macro {} inserted as page {}	Macro {} inserida como página {}
 Macro {} saved	Macro {} salva
@@ -2089,7 +2088,6 @@ Otherwise from the plant layout, or next to the other line-ups	Caso contrário, 
 Out since {} (pages locked)	Retirado desde {} (páginas bloqueadas)
 Outer diameter (e.g. 8 mm) or DN	Diâmetro externo (por exemplo, 8 mm) ou DN
 Outer walls	Paredes externas
-Outgoing point	Ponto de saída
 Outlets	Tomadas
 Outlets, switches, heating	Tomadas, interruptores, aquecimento
 Outlines	Contornos
@@ -3188,6 +3186,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	A macro sobrescreveu valores alterados manualmente: {}
 The macro {} does not hold a whole page	A macro {} não contém uma página inteira
 The main project is closed: nothing can be copied into it.	O projeto principal está fechado: nada pode ser copiado para ele.
+The merge or update of a branch of {} needs your answer in the Project branches pane	A mesclagem ou atualização de uma ramificação de {} precisa da sua resposta no painel Project branches
 The messages are those of an earlier state: check the project again before exporting them	As mensagens são de um estado anterior: verifique o projeto novamente antes de exportá-las
 The messages of the project check go along with the request	As mensagens da verificação do projeto acompanham a solicitação
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	O centro da vista na página em mm a partir do canto superior esquerdo da área de desenho; caso contrário, ao lado das outras vistas
@@ -3320,6 +3319,7 @@ The share of the light the slats reflect	A parcela da luz que as lamelas reflete
 The share of the opening its frame and bars take	A parcela da abertura que seu caixilho e suas barras ocupam
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	A parcela do plano de trabalho em que apenas a luz do dia é suficiente em pelo menos metade das horas de uso
 The side of {} is open	O lado de {} está aberto
+The standard {} has a macro of this name: that one is inserted.	A norma {} tem uma macro com este nome: é essa que é inserida.
 The standard {} has a template of this name: choose another name	A norma {} tem um modelo com este nome: escolha outro nome
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	O estado do salvamento aparece na barra de status e no painel Servidor de projetos: salvo, ainda não salvo, salvando, aguardando o servidor, com falha ou salvo em parte. A cópia de recuperação local é mantida à parte; ela não é um salvamento no servidor de projetos.
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação
@@ -3392,7 +3392,7 @@ Timing diagram (SVG)	Diagrama de tempo (SVG)
 Title	Título
 Title block by page type	Selo por tipo de página
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Selo das páginas com esta moldura que não escolhem nenhum, p. ex. um mais estreito para A4 retrato
-Title blocks and report schemes (JSON, DXF, DWG)	Legendas e esquemas de relatório (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Legendas e esquemas de relatório (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Selos, molduras de plotagem e modelos de página
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Selos, esquemas de relatório e molduras compartilhados por todos os projetos no servidor de peças (Peças › Servidor de peças)
 Title or standard, e.g. VDE 0100-600	Título ou norma, p. ex. VDE 0100-600
@@ -3545,6 +3545,8 @@ What it may do	O que ele pode fazer
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Para que servem os seus dispositivos (IEC 81346-2): dá-lhes as letras do esquema do projeto e permite que a verificação compare os seus identificadores
 What should be checked or changed?	O que deve ser verificado ou alterado?
 What the copy holds	O que a cópia contém
+What waited for the files of the project was not done: another project or branch is shown there now	O que aguardava os arquivos do projeto não foi feito: outro projeto ou outra ramificação é exibido ali agora
+What waited for the files of the project was not done: the window closes	O que aguardava os arquivos do projeto não foi feito: a janela está sendo fechada
 What's new in OpenECraft {}	Novidades do OpenECraft {}
 Wheel and touch	Roda e toque
 Wheel: zoom · drag: move · click on a room: its floor plan	Roda: zoom · arrastar: mover · clique num ambiente: a sua planta

@@ -2,7 +2,7 @@ use super::*;
 use openecraft_core::macro_class::MacroClassExt;
 use openecraft_core::macros::MacroExt;
 use crate::insert_center::Entry;
-use openecraft_core::macros::Macro;
+use openecraft_core::macros::{Macro, MacroLibrary};
 use openecraft_core::part_macros;
 use std::collections::BTreeMap;
 pub(crate) use openecraft_panes::app::insert_center_ui::*;
@@ -31,11 +31,6 @@ impl App {
         }
     }
 
-    /// The values of a preset of the macro library.
-    fn preset(&self, name: &str, preset: &str) -> Option<&BTreeMap<String, String>> {
-        self.macro_lib.get(name)?.value_sets.iter().find(|v| v.name == preset).map(|v| &v.values)
-    }
-
     /// Starts placing an entry.
     fn insert_entry(&mut self, ctx: &egui::Context, e: Entry) {
         match &e {
@@ -47,10 +42,10 @@ impl App {
                 self.editor.place_mirror = false;
             }
             Entry::Macro(n) | Entry::Preset(n, _) => {
-                let Some(mut m) = self.macro_lib.get(n).cloned() else { return };
+                let Some(mut m) = openecraft_core::macros::find(&self.session.prj, &self.macro_lib, n).cloned() else { return };
                 let mut values = match &e {
-                    Entry::Preset(_, preset) => match self.preset(n, preset) {
-                        Some(values) => values.clone(),
+                    Entry::Preset(_, preset) => match m.value_sets.iter().find(|v| v.name == *preset) {
+                        Some(v) => v.values.clone(),
                         None => return,
                     },
                     _ => BTreeMap::new(),
@@ -58,7 +53,7 @@ impl App {
                 // The choice of the variant, the only parameter of a macro that has none of its own.
                 if !m.is_class() && m.parameter_list().iter().any(|p| p.name == "variant") {
                     if let Some(variant) = values.remove("variant") {
-                        m = match self.macro_lib.pick(Some(n), &variant) {
+                        m = match (MacroLibrary { macros: vec![m] }).pick(None, &variant) {
                             Ok(m) => m,
                             Err(e) => {
                                 self.notify_warning(ctx, e);
@@ -130,7 +125,11 @@ impl App {
     pub(super) fn arm_part(&mut self, ctx: &egui::Context, number: &str, key: Option<&str>) {
         let own = if key.is_none() { part_macros::schematic(&self.session.prj, &self.parts_db, number) } else { None };
         if let Some(m) = own {
-            self.arm_macro(ctx, m, BTreeMap::new());
+            let note = openecraft_core::macro_boxes::other_in_standard(&self.session.prj, &m);
+            let armed = self.arm_macro(ctx, m, BTreeMap::new());
+            if let Some(note) = note.filter(|_| armed) {
+                self.notify_warning(ctx, note);
+            }
             return;
         }
         let Some(p) = parts::lookup(&self.session.prj, Some(&self.parts_db), number).cloned() else { return };

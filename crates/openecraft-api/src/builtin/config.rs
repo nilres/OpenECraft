@@ -363,7 +363,15 @@ fn show_component_tree(prj: &Project, a: &Args) -> Result<Value, String> {
         return Ok(tree_json(&i.macro_name, &instances::tree(prj, &i)?));
     }
     let lib = MacroLibrary::from_json(a.str("macro").ok_or_else(|| tr_fmt!("Missing parameter: {}", "macro"))?)?;
-    let root = lib.get(&lib.pick(a.str("name"), "")?.name).cloned().unwrap_or_default();
+    // As a configuration finds them, the macro itself too.
+    let find = |name: &str| macros::find(prj, &lib, name);
+    let root = match a.str("name").and_then(|name| find(name.trim())) {
+        Some(m) => m,
+        None => {
+            let name = lib.pick(a.str("name"), "")?.name;
+            find(&name).ok_or_else(|| tr_fmt!("No macro named {}", name))?
+        }
+    };
     let mut values = Values::new();
     for (name, value) in a.value("values").and_then(Value::as_object).into_iter().flatten() {
         if !root.takes(name) {
@@ -371,7 +379,7 @@ fn show_component_tree(prj: &Project, a: &Args) -> Result<Value, String> {
         }
         values.insert(name.clone(), input_text(value)?.unwrap_or_default());
     }
-    let tree = component_tree(&|name| lib.get(name).or_else(|| macros::kept(prj, name)), &root, &values)?;
+    let tree = component_tree(&find, root, &values)?;
     Ok(tree_json(&root.name, &tree))
 }
 

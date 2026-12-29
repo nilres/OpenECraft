@@ -5,6 +5,7 @@
 2D front view: {} elements	Vista frontal 2D: {} elementos
 3D model: {} triangles, {} × {} × {} mm	Modelo 3D: {} triângulos, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Um identificador de catálogo não pode estar vazio nem conter espaços
+A confirmed save is not in the files yet, the server keeps trying: {}	Uma gravação confirmada ainda não está nos ficheiros, o servidor continua a tentar: {}
 A directory id must not be empty or contain blanks or ':'	O id de um serviço de diretório não pode estar vazio nem conter espaços ou ':'
 A grant needs a user or a group	Uma concessão precisa de um usuário ou de um grupo
 A group name must not be empty or contain ':'	O nome de um grupo não pode estar vazio nem conter ':'
@@ -13,6 +14,7 @@ A part number must not be empty or start or end with blanks	O número da peça n
 A project names who changed it last.	Um projeto indica quem o alterou por último.
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Uma função é um conjunto de direitos. As concessões dão a um usuário ou grupo uma função sobre projetos (* e ? como curingas, * para todos); uma concessão de negação retira os direitos da função, independentemente do que outras concessões concedam.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Uma função é um conjunto de direitos. As concessões dão a um usuário ou grupo uma função sobre as peças de um fabricante (* e ? como curingas, * para todos); uma concessão de negação retira os direitos da função, independentemente do que outras concessões concedam.
+A save failed, the stored project is unchanged: {}	Uma gravação falhou, o projeto guardado não foi alterado: {}
 A user name must not be empty or contain blanks	Um nome de usuário não pode estar vazio nem conter espaços
 A workspace named {} exists already	Já existe um espaço de trabalho chamado {}
 A workspace needs a name	Um espaço de trabalho precisa de um nome
@@ -196,6 +198,8 @@ Feed-through terminal	Borne de passagem
 Female insert	Inserto fêmea
 Field distribution device	Distribuidor de campo
 Files and history ({} files)	Arquivos e histórico ({} arquivos)
+Files another program changed and a save changed too are to be replaced by the project of the server: {}	Os ficheiros alterados por outro programa e também por uma gravação serão substituídos pelo projeto do servidor: {}
+Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}	Os ficheiros alterados por outro programa e também por uma gravação foram substituídos pelo projeto do servidor, mesmo onde uma nota anterior diz que a versão dele é mantida: {}
 Files larger than {} MB are not stored: {}	Arquivos maiores que {} MB não são armazenados: {}
 Filter fan	Ventilador com filtro
 Filter sessions…	Filtrar sessões…

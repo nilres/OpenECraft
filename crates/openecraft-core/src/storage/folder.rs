@@ -178,6 +178,9 @@ pub struct Tracked {
     /// The files another program had changed at the last save.
     #[serde(skip)]
     foreign: BTreeSet<String>,
+    /// The files both had changed that the last save replaced ([`Tracked::replaced`]).
+    #[serde(skip)]
+    replaced: BTreeSet<String>,
     /// Why the last save is recorded in its journal but not finished ([`Tracked::pending`]).
     #[serde(skip)]
     pending: Option<String>,
@@ -244,6 +247,16 @@ impl Tracked {
     /// what [`super::take_over`] takes from the project read again.
     pub fn foreign(&self) -> &BTreeSet<String> {
         &self.foreign
+    }
+
+    /// The files changed by both that the last save replaced ([`save_replacing_in`]).
+    pub fn replaced(&self) -> &BTreeSet<String> {
+        &self.replaced
+    }
+
+    /// A save that was [`Tracked::pending`] ended without some of its files: another program changed them before.
+    pub fn lacks_files(&self) -> bool {
+        !self.unplaced.is_empty()
     }
 
     /// The last save is recorded and on the disk, but a file did not take its place (another program holds it): why.
@@ -463,6 +476,16 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
 
 /// [`save_tracked`] on the file system `fs`.
 pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>) -> Result<Saved, String> {
+    save_changes(fs, index, prj, tracked, false)
+}
+
+/// [`save_tracked_in`] for a project that counts before its files (the one of a project server): a file changed by both is
+/// replaced and named ([`Tracked::replaced`]); one only another program changed stays as it is.
+pub(crate) fn save_replacing_in(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>) -> Result<Saved, String> {
+    save_changes(fs, index, prj, tracked, true)
+}
+
+fn save_changes(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>, replace: bool) -> Result<Saved, String> {
     let mut notes = recover(fs, index)?;
     settled(fs, index, tracked, &notes)?;
     super::refuse_newer_index(fs.read(index).ok().as_deref())?;
@@ -511,7 +534,9 @@ pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, 
         Some(content) => content.as_deref(),
         None => before.as_ref().map(|before| before.get(name).map(Vec::as_slice).unwrap_or_default()),
     };
+    let whole: Files;
     let mut merged: Vec<(String, Vec<u8>)> = Vec::new();
+    let mut partners: Vec<(String, Option<&Vec<u8>>)> = Vec::new();
     // What to write (content) or remove (none), files of others, files of both.
     let (mut ours, mut foreign, mut both) = (Vec::new(), BTreeSet::new(), Vec::new());
     let mut files = BTreeMap::new();
@@ -537,7 +562,7 @@ pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, 
             // Another program's record file of an older layout: it goes if its group file holds
             // the same record, and is changed by both if that holds other values.
             (_, true) if old_record == Some(super::Ungrouped::Same) => ours.push((name, None, None)),
-            (_, true) if old_record == Some(super::Ungrouped::Other) => both.push(&name[..]),
+            (_, true) if old_record == Some(super::Ungrouped::Other) => both.push((name, None, None)),
             (true, false) => ours.push((name, content, wanted.clone())),
             (false, true) => {
                 foreign.insert(name.clone());
@@ -557,10 +582,10 @@ pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, 
                         merged.push((name.clone(), m.content));
                         foreign.insert(name.clone());
                     }
-                    _ => both.push(&name[..]),
+                    _ => both.push((name, content, wanted.clone())),
                 }
             }
-            (true, true) => both.push(&name[..]),
+            (true, true) => both.push((name, content, wanted.clone())),
             (false, false) => {}
         }
         // Files of others stay unknown, so that the next save leaves them again.
@@ -569,8 +594,29 @@ pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, 
             files.insert(name.clone(), stamp.clone());
         }
     }
+    let mut replaced = BTreeSet::new();
     if !both.is_empty() {
-        return Err(changed_by_both(&both));
+        if !replace {
+            return Err(changed_by_both(&both.iter().map(|(name, ..)| name.as_str()).collect::<Vec<_>>()));
+        }
+        // A page and its graphics are of one side: what is drawn of the other's page does not fit.
+        let page = |name: &str| graphics::page_file(name).unwrap_or_else(|| name.to_string());
+        let pages: BTreeSet<String> = both.iter().map(|(name, ..)| page(name)).filter(|name| name.starts_with("pages/")).collect();
+        let others: Vec<String> = foreign.iter().filter(|name| pages.contains(&page(name))).cloned().collect();
+        if !others.is_empty() {
+            whole = split_in(prj, &present)?;
+            for name in &others {
+                let name = foreign.take(name).unwrap_or_default();
+                let content = whole.get(&name).or_else(|| (graphics::page_file(&name).is_some_and(|page| whole.contains_key(&page))).then_some(&empty));
+                partners.push((name, content));
+            }
+        }
+        replaced.extend(both.iter().map(|(name, ..)| name.to_string()));
+        ours.append(&mut both);
+        for (name, content) in &partners {
+            replaced.insert(name.clone());
+            ours.push((name, *content, content.map(|content| hash(name, content))));
+        }
     }
     check_folder(fs, dir, index)?;
     let (mut writes, mut removes) = (Vec::new(), Vec::new());
@@ -606,7 +652,7 @@ pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, 
     notes.extend(write_attributes(fs, dir));
     let changed = writes.len() + removes.len();
     let saved = Saved { changed, foreign: foreign.len() };
-    *tracked = Some(Tracked { index: index.to_path_buf(), files, last: Some(prj.clone()), foreign, pending, notes, unfinished, ..Default::default() });
+    *tracked = Some(Tracked { index: index.to_path_buf(), files, last: Some(prj.clone()), foreign, replaced, pending, notes, unfinished, ..Default::default() });
     Ok(saved)
 }
 
@@ -614,9 +660,15 @@ pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, 
 /// ([`Tracked::settle`]), and the `notes` of its end, which are told when the save fails too.
 fn settled(fs: &dyn FileSystem, index: &Path, tracked: &mut Option<Tracked>, notes: &[String]) -> Result<(), String> {
     let Some(seen) = tracked.as_mut().filter(|t| t.index == index) else { return Ok(()) };
-    seen.settle(fs)?;
+    // Before anything that can fail: the save that ended is not found again.
     seen.notes = notes.to_vec();
-    Ok(())
+    seen.settle(fs)
+}
+
+/// Finishes a save that is [`Tracked::pending`], without a new one. After an error it still is.
+pub(crate) fn finish_in(fs: &dyn FileSystem, index: &Path, tracked: &mut Option<Tracked>) -> Result<(), String> {
+    let notes = recover(fs, index)?;
+    settled(fs, index, tracked, &notes)
 }
 
 /// [`write`] with the stamps of the files written.
@@ -1174,7 +1226,7 @@ fn left_to_do<'a>(fs: &dyn FileSystem, dir: &Path, index: &Path, journal: &'a Jo
         return Ok((Vec::new(), Vec::new()));
     }
     if !theirs.is_empty() {
-        notes.push(tr_fmt!("Files of a recorded save were changed by another program before they took their place, its version is kept: {}", theirs.iter().copied().collect::<Vec<_>>().join(", ")));
+        notes.push(tr_fmt!("Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}", theirs.iter().copied().collect::<Vec<_>>().join(", ")));
     }
     // The page and its graphics stay together.
     let page = |name: &str| graphics::page_file(name).unwrap_or_else(|| name.to_string());

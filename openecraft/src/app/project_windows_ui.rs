@@ -1,4 +1,5 @@
 use super::*;
+use super::after_files::Need;
 use super::pane_windows_ui::viewport_id;
 use crate::projects::MAIN;
 pub(crate) use openecraft_panes::app::project_windows_ui::*;
@@ -87,6 +88,7 @@ impl App {
     /// The window with the focus puts its project in front, and its state in `session`
     /// for the frame: ribbon, keys and commands act on the project in front.
     pub(super) fn follow_front_window(&mut self, ctx: &egui::Context) {
+        let before = self.projects.front;
         if self.projects.ids().len() > 1 {
             let focused = ctx.input(|i| i.raw.viewports.iter().find(|(_, v)| v.focused == Some(true)).map(|(id, _)| *id));
             match focused {
@@ -100,15 +102,23 @@ impl App {
             }
         }
         self.close_orphans(ctx);
+        if self.projects.front != before {
+            // A pane without a project of its own shows the one in front.
+            openecraft_ui::row_menu::close_all();
+        }
         self.activate(self.projects.front);
     }
 
     /// A project whose window was closed is closed; with unsaved changes its window
     /// comes back instead, with a note.
-    fn close_orphans(&mut self, ctx: &egui::Context) {
+    pub(super) fn close_orphans(&mut self, ctx: &egui::Context) {
         let orphans = self.projects.orphans(&self.shell.windows);
         // Its folder is written beside the other windows first, which go on as ever: it is closed in a later frame.
         let goes = |project: u32| orphans.contains(&project);
+        if !orphans.is_empty() && self.drop_for_closing(ctx, goes) {
+            // Its saves and copies come first ([`App::go_on_leaving`]).
+            return ctx.request_repaint();
+        }
         if !orphans.is_empty() && !self.settle_folders(ctx, goes, goes) {
             return;
         }
@@ -204,8 +214,10 @@ impl App {
     pub(super) fn project_in_new_window(&mut self, ctx: &egui::Context, open: bool) {
         if open {
             // The folder chosen may be open here: it is read with the last edits.
-            self.fold_projects();
-            self.io.open(ctx, Purpose::ProjectInWindow);
+            self.after_files(ctx, Need::Read, |app, ctx| {
+                app.fold_projects();
+                app.io.open(ctx, Purpose::ProjectInWindow);
+            });
         } else {
             self.open_project_window(self.signed(Project::new_with_id()), None);
         }

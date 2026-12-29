@@ -864,7 +864,6 @@ Digits	Cifre
 Dimension	Målsætning
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Rettet T-stykke: hvor tre ledere mødes, angiver det den enhed, forbindelsens to ledere udgår fra, og rækkefølgen af deres mål
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Rettet krydsning: forbinder de to ledere, der krydser hinanden der; hver ende af dens linje forbindes først ligeud og derefter på tværs
-Direction in a chain	Retning i kæden
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Gitternords retning, mod uret set ovenfra fra anlæggets bagside (-z)
 Direction of view	Synsretning
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Retning, modulerne vender mod, mod uret set ovenfra (0: fremad)
@@ -954,6 +953,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Tegn le
 Drawing (DXF, DWG)	Tegning (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Tegneområde {} x {} mm, kolonnebredde {} mm
 Drawing as new page	Tegning som ny side
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Tegning eller billede (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Tegninger og billeder (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Tegnes som et forbindelsespunkt; føringen bevares
 Drawn form	Tegnet formular
@@ -1191,7 +1191,6 @@ Freeze route	Fastlås føring
 From / to	Fra / til
 From a region that contains it	Fra et område, der indeholder det
 From a template file…	Fra en skabelonfil…
-From drawing or image…	Fra tegning eller billede…
 From row to row; 0: free of shade in winter	Fra række til række; 0: skyggefrit om vinteren
 From the 3D routing	Fra 3D-føringen
 From the arrow	Efter pilen
@@ -1406,7 +1405,6 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	I projektet
 In the structure of the current page	I den aktuelle sides struktur
 Include manually set numbers	Medtag manuelt angivne numre
-Incoming point	Indgående punkt
 Increment	Trinstørrelse
 Index	Indeks
 Indices	Indekser
@@ -1621,6 +1619,7 @@ Luminance of the background	Baggrundens luminans
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Lysstrøm, som denne armatur giver i nøddrift med et eget nødlysmodul, uanset hvad dens artikel siger; 0: som dens artikel siger
 Macro boxes	Makrobokse
 Macro boxes ({})	Makrobokse ({})
+Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makroen er kun gemt i projektet: den er fastgjort til General, og makrobiblioteket har en anden med dette navn
 Macro saved to the library	Makro gemt i biblioteket
 Macro {} inserted as page {}	Makroen {} er indsat som side {}
 Macro {} saved	Makroen {} er gemt
@@ -2089,7 +2088,6 @@ Otherwise from the plant layout, or next to the other line-ups	Ellers fra anlæg
 Out since {} (pages locked)	Udtaget siden {} (sider låst)
 Outer diameter (e.g. 8 mm) or DN	Udvendig diameter (f.eks. 8 mm) eller DN
 Outer walls	Ydervægge
-Outgoing point	Udgående punkt
 Outlets	Stikkontakter
 Outlets, switches, heating	Udtag, afbrydere, varme
 Outlines	Omrids
@@ -3188,6 +3186,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makroen har overskrevet værdier, der var ændret i hånden: {}
 The macro {} does not hold a whole page	Makroen {} indeholder ikke en hel side
 The main project is closed: nothing can be copied into it.	Hovedprojektet er lukket: intet kan kopieres ind i det.
+The merge or update of a branch of {} needs your answer in the Project branches pane	Fletningen eller opdateringen af en gren i {} kræver dit svar i panelet Project branches
 The messages are those of an earlier state: check the project again before exporting them	Meddelelserne er fra en tidligere tilstand: kontrollér projektet igen, før du eksporterer dem
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Visningens midte på siden i mm fra tegneområdets øverste venstre hjørne; ellers ved siden af de andre visninger
@@ -3320,6 +3319,7 @@ The share of the light the slats reflect	Den andel af lyset, lamellerne reflekte
 The share of the opening its frame and bars take	Den andel af åbningen, dets ramme og sprosser optager
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Den andel af arbejdsplanet, hvor dagslyset alene rækker i mindst halvdelen af brugstimerne
 The side of {} is open	Siden af {} er åben
+The standard {} has a macro of this name: that one is inserted.	Standarden {} har en makro med dette navn: det er den, der indsættes.
 The standard {} has a template of this name: choose another name	Standarden {} har en skabelon med dette navn: vælg et andet navn
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lagringens tilstand vises i statuslinjen og i ruden Projektserver: gemt, ikke gemt endnu, gemmer, venter på serveren, mislykkedes eller delvist gemt. Den lokale gendannelseskopi føres ved siden af; den er ikke en lagring på projektserveren.
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
@@ -3392,7 +3392,7 @@ Timing diagram (SVG)	Tidsdiagram (SVG)
 Title	Titel
 Title block by page type	Tegningshoved pr. sidetype
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tegningshoved for sider med denne ramme, der ikke vælger et, f.eks. et smallere til A4 stående
-Title blocks and report schemes (JSON, DXF, DWG)	Tegningshoveder og rapportskemaer (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Tegningshoveder og rapportskemaer (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Tegningshoveder, plotrammer og sideskabeloner
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Tegningshoveder, rapportskemaer og tegningsrammer, som alle projekter deler på komponentserveren (Komponenter › Komponentserver)
 Title or standard, e.g. VDE 0100-600	Titel eller standard, f.eks. VDE 0100-600
@@ -3545,6 +3545,8 @@ What it may do	Hvad det må
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Hvad dets enheder er til (IEC 81346-2): giver dem bogstaverne fra projektets skema og lader kontrollen sammenligne deres mærkninger
 What should be checked or changed?	Hvad skal kontrolleres eller ændres?
 What the copy holds	Hvad kopien indeholder
+What waited for the files of the project was not done: another project or branch is shown there now	Det, der ventede på projektets filer, blev ikke udført: et andet projekt eller en anden gren vises der nu
+What waited for the files of the project was not done: the window closes	Det, der ventede på projektets filer, blev ikke udført: vinduet lukkes
 What's new in OpenECraft {}	Nyt i OpenECraft {}
 Wheel and touch	Hjul og berøring
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · træk: flyt · klik på et rum: dets plantegning

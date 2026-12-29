@@ -1808,6 +1808,20 @@ fn the_standards_name_a_symbol_once_for_all_values_it_is_placed_with() {
     assert_eq!(symbols, ["inst_socket_outlet"]);
 }
 
+#[test]
+fn the_standards_name_a_macro_of_a_box_from_further_down_the_list() {
+    use openecraft_core::model::{macro_box::MacroBox, macros::Macro};
+    let mut prj = Project::default();
+    for (standard, name) in [("acme", "Lamp"), ("iec", "Motor"), ("iec", "Pump")] {
+        prj.standards.order.push(standard.into());
+        prj.standards.libraries.entry(standard.into()).or_default().component_class.push(Macro { name: name.into(), ..Default::default() }.into());
+    }
+    prj.standards.order.dedup();
+    prj.pages[0].macro_boxes = ["Lamp", "Motor", "Unknown"].map(|name| MacroBox { name: name.into(), ..Default::default() }).into();
+    let told: Vec<String> = check_standards(&prj, &used_library_keys(&prj)).iter().map(|i| i.message()).collect();
+    assert_eq!(told, ["Macro Motor comes from standard iec, further down the list than acme"]);
+}
+
 /// Plan 2.29, PR 3b: a wire of a cable takes the core of the row that carries its connection.
 #[test]
 fn a_wire_whose_connection_a_core_row_carries_has_a_core() {

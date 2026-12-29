@@ -67,7 +67,7 @@ struct Skipped {
 type Listing = BTreeMap<PathBuf, (u64, Option<SystemTime>)>;
 
 /// The first and the longest wait before a skipped project is tried again.
-const RETRY: (Duration, Duration) = (Duration::from_secs(10), Duration::from_secs(600));
+pub const RETRY: (Duration, Duration) = (Duration::from_secs(10), Duration::from_secs(600));
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Entry {
@@ -99,6 +99,8 @@ pub struct Store {
     skipped: BTreeMap<String, Skipped>,
     /// What was out of order in the files of a project and dealt with since the start (`Tracked::notes`).
     notes: BTreeMap<String, Vec<String>>,
+    /// Projects whose last save is recorded but not in all files yet, to be finished ([`Store::due_unfinished`]).
+    unfinished: BTreeMap<String, Unfinished>,
     /// Projects whose files hold their last save but whose state file could not be written.
     state_due: BTreeSet<String>,
     /// The folders and the folder of each project.
@@ -114,7 +116,7 @@ impl Store {
     /// A store that is not persisted (tests).
     #[cfg(test)]
     pub fn in_memory() -> Store {
-        Store { dir: None, projects: BTreeMap::new(), past: BTreeMap::new(), tracked: BTreeMap::new(), skipped: BTreeMap::new(), state_due: BTreeSet::new(), notes: BTreeMap::new(), folders: Folders::default(), folders_unread: false, gate: None }
+        Store { dir: None, projects: BTreeMap::new(), past: BTreeMap::new(), tracked: BTreeMap::new(), skipped: BTreeMap::new(), state_due: BTreeSet::new(), notes: BTreeMap::new(), unfinished: BTreeMap::new(), folders: Folders::default(), folders_unread: false, gate: None }
     }
 
     /// Opens (and creates) the data directory and loads its projects. Project files
@@ -154,8 +156,8 @@ impl Store {
         let mut state_due = BTreeSet::new();
         for (name, old) in found {
             match load(dir, &name, old) {
-                Ok((entry, files, due)) => {
-                    note(&mut notes, &name, files.as_ref());
+                Ok((entry, mut files, due)) => {
+                    note(&mut notes, &name, taken_notes(&mut files));
                     if due {
                         state_due.insert(name.clone());
                     }
@@ -184,7 +186,7 @@ impl Store {
         let folders = read.unwrap_or_default();
         // A skipped project keeps its place for the version that reads it.
         let folders = folders.tidy(|name| projects.contains_key(name) || skipped.contains_key(name));
-        Ok(Store { dir: Some(dir.to_path_buf()), projects, past: BTreeMap::new(), tracked, skipped, state_due, notes, folders, folders_unread, #[cfg(test)] gate: None })
+        Ok(Store { dir: Some(dir.to_path_buf()), projects, past: BTreeMap::new(), tracked, skipped, state_due, notes, unfinished: BTreeMap::new(), folders, folders_unread, #[cfg(test)] gate: None })
     }
 
     /// The projects found at start that could not be read, with the reason: their files are left as they are.
@@ -198,6 +200,16 @@ impl Store {
         for due in self.due_skipped(now) {
             let found = due.look();
             self.looked(&due.name, now, Some(found));
+        }
+    }
+
+    /// Finishes the saves that are due at `now`, all steps at once.
+    #[cfg(test)]
+    pub fn retry_unfinished(&mut self, now: Instant) {
+        for name in self.due_unfinished(now) {
+            if let Some(write) = self.finishing(&name) {
+                self.finish(write.run()).unwrap();
+            }
         }
     }
 
@@ -271,6 +283,7 @@ impl Store {
         self.tracked.remove(name);
         self.state_due.remove(name);
         self.notes.remove(name);
+        self.unfinished.remove(name);
         let mut folders = self.folders.clone();
         if folders.forget(name) {
             // The project is gone either way: a folder file that keeps it is tidied at the next start.
@@ -371,23 +384,47 @@ fn load(dir: &Path, name: &str, old: bool) -> Result<(Entry, Option<Tracked>, bo
 /// The most notes kept of a project.
 const KEPT_NOTES: usize = 20;
 
-/// Logs the notes of `files` of the project `name` and keeps them for the administrators.
-fn note(notes: &mut BTreeMap<String, Vec<String>>, name: &str, files: Option<&Tracked>) {
-    let new = files.map(Tracked::notes).unwrap_or_default();
+/// The notes of `files`, each taken once.
+fn taken_notes(files: &mut Option<Tracked>) -> Vec<String> {
+    files.as_mut().map(Tracked::take_notes).unwrap_or_default()
+}
+
+/// A save that is recorded but not in all files yet.
+struct Unfinished {
+    /// Why, and the note that says so until it is finished.
+    why: String,
+    note: String,
+    next: Instant,
+    wait: Duration,
+    /// It is being finished ([`Store::due_unfinished`]).
+    trying: bool,
+}
+
+/// The note `text` with the date: the same file on another day is told again.
+fn dated(text: &str) -> String {
+    let days = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).map_or(0, |t| t.as_secs() / 86_400);
+    format!("{}: {text}", openecraft_core::format_lang::date_text(days as i32))
+}
+
+/// Logs the notes `new` on the files of the project `name` and keeps them with their date for the administrators. Returns
+/// them as they are kept.
+fn note(notes: &mut BTreeMap<String, Vec<String>>, name: &str, new: Vec<String>) -> Vec<String> {
     if new.is_empty() {
-        return;
+        return new;
     }
-    for text in new {
+    for text in &new {
         log::warn!("{name}: {text}");
     }
     let kept = notes.entry(name.to_string()).or_default();
     // One told already would push out the others.
-    for text in new {
+    let new: Vec<String> = new.iter().map(|text| dated(text)).collect();
+    for text in &new {
         if !kept.contains(text) {
             kept.push(text.clone());
         }
     }
     kept.drain(..kept.len().saturating_sub(KEPT_NOTES));
+    new
 }
 
 /// The files of the project `name` as they are now: its folder, its state file and its file of an earlier version.

@@ -646,6 +646,8 @@ fn a_project_folder_open_in_one_window_is_not_opened_in_a_second_one() {
     let (mut app, ctx) = app();
     let other = second(&mut app, "Second");
     app.bring_to_front(MAIN);
+    // A frame made the edits a step: one still open is asked about before another project takes the place.
+    app.session.commit(true);
     app.file_loaded(&ctx, load(Purpose::Project));
     app.finish_reading(&ctx);
     assert!(app.session.is_host());

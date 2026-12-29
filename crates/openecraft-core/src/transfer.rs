@@ -131,12 +131,14 @@ fn copy_classes<'a>(from: &Project, to: &mut Project, used: impl Iterator<Item =
     }
 }
 
-/// Copies the macros with parameters of `from` placed on `page` that `to` lacks.
+/// Copies the macros with parameters of `from` placed on `page` that `to` lacks, each as the standards of `from` give
+/// it. One a standard of `to` has is that of `to`.
 fn copy_macros(from: &Project, to: &mut Project, page: &Page, copied: &mut Copied) {
     for b in &page.macro_boxes {
-        if !to.component_classes.iter().any(|m| m.name == b.name) {
-            if let Some(m) = from.component_classes.iter().find(|m| m.name == b.name) {
-                to.component_classes.push(m.clone());
+        if to.library_component_class(&b.name).is_none() {
+            // One without parameters is only kept for a configuration, which does not come along.
+            if let Some(m) = from.library_component_class(&b.name).filter(|m| m.is_class()) {
+                to.component_classes.push(m.clone().into());
                 copied.macros.push(b.name.clone());
             }
         }

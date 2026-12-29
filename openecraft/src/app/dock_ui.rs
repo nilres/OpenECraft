@@ -1,4 +1,5 @@
 use super::*;
+use super::after_files::Need;
 use crate::dock::{self, Pane, ToolPane};
 use crate::page_views::Place;
 use openecraft_core::engine::Origin;
@@ -624,31 +625,11 @@ impl App {
                 }
             }
             T::Branches => {
+                let open: Vec<_> = self.parked.iter().map(|p| &p.session).chain([&self.session]).filter_map(|s| s.branches_manifest()).collect();
+                self.branches_ui.keep_only(|of| open.iter().any(|open| open == of));
+                self.branches_ui.waits = self.waits_for_files(Need::Branches);
                 let out = super::branches_ui::branches_pane(&mut self.session, &mut self.branches_ui, ui);
-                let ctx = ui.ctx().clone();
-                for e in out.errors {
-                    self.notify_error(&ctx, e);
-                }
-                for n in out.notes {
-                    self.notify_ok(&ctx, n);
-                }
-                if let Some(target) = out.switch {
-                    self.session.keep_discarded();
-                    if let Err(e) = self.switch_branch(&ctx, target.as_deref()) {
-                        self.notify_error(&ctx, e);
-                    }
-                }
-                // The review compares the branch shown with its start.
-                if let Some(name) = out.review {
-                    let shown = if self.session.branch_name() == Some(name.as_str()) { Ok(()) } else { self.switch_branch(&ctx, Some(&name)) };
-                    match shown.and_then(|()| self.session.read_branch(&name)) {
-                        Ok(b) => {
-                            self.compare_ui.set_kept(openecraft_i18n::tr_fmt!("Start of the branch {}", name), b.base);
-                            self.show_pane(Pane::Tool(T::Compare));
-                        }
-                        Err(e) => self.notify_error(&ctx, e),
-                    }
-                }
+                self.branches_asked(ui.ctx(), out);
             }
             T::Git => {
                 if self.git_ui.runner.is_none() {
@@ -657,10 +638,14 @@ impl App {
                     self.git_ui.gh = Some(super::git_ui::Gh::on_path());
                 }
                 self.git_ui.beside = self.parked.iter().filter_map(|p| p.session.file_name.as_ref()).map(std::path::PathBuf::from).collect();
+                self.git_ui.waits = self.waits_for_files(Need::Git);
                 let selection = &self.editor.selection;
                 self.git_ui.shown = (self.session.page, selection.first().copied().filter(|_| selection.len() == 1));
                 let out = super::git_ui::git_pane(&mut self.session, &self.plugins, &mut self.git_ui, ui);
                 let ctx = ui.ctx().clone();
+                if let Some(wish) = out.wish {
+                    self.after_files(&ctx, Need::Git, |app, ctx| app.git_wish(ctx, wish));
+                }
                 if let Some(e) = out.error {
                     self.notify_error(&ctx, e);
                 }
@@ -1255,8 +1240,16 @@ impl App {
                 self.cmd_button(ui, c);
             }
             if editable {
-                ui.menu_button(tr("Align"), |ui| self.cmd_menu(ui, Cmd::Align));
-                ui.menu_button(tr("Distribute"), |ui| self.cmd_menu(ui, Cmd::Distribute));
+                for (cmd, title) in [(Cmd::Align, tr("Align")), (Cmd::Distribute, tr("Distribute"))] {
+                    let menu = ui.menu_button((icons::room(ui), title), |ui| self.cmd_menu(ui, cmd));
+                    icons::before_text(ui, &menu.response, crate::commands::def(cmd).icon, false);
+                }
+                let menu = ui.menu_button((icons::room(ui), tr("Order")), |ui| {
+                    for c in [Cmd::BringToFront, Cmd::BringForward, Cmd::SendBackward, Cmd::SendToBack] {
+                        self.cmd_button(ui, c);
+                    }
+                });
+                icons::before_text(ui, &menu.response, Icon::ToFront, false);
             }
             for c in [Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);

@@ -729,6 +729,7 @@ Field segment {} is filled to {} % (allowed {} %)	Føringsafsnit {} er fyldt til
 Field segment {} refers to the missing node {}	Føringsafsnit {} henviser til den manglende knude {}
 Fieldbus	Feltbus
 File name written into the file header	Filnavn, der skrives i filhovedet
+Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}	Filer fra en bekræftet lagring blev ændret af et andet program, før de kom på plads: dets version beholdes, lagringens version er ikke i filerne: {}
 Fill level (%)	Fyldningsgrad (%)
 Filled area	Udfyldt flade
 Filter fan with outlet filter	Filterventilator med udgangsfilter
@@ -1141,7 +1142,10 @@ MTTFd	MTTFd
 Machine (example identifiers)	Maskine (eksempelbetegnelser)
 Machine frame	Maskinramme
 Machine number	Maskinnummer
+Macro {} comes from standard {}, further down the list than {}	Makroen {} kommer fra standarden {}, længere nede i listen end {}
 Macro {} has no variant {}	Makroen {} har ingen variant {}
+Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. Opdater boksen først
+Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
 Magnetic sensor	Magnetsensor
 Magnetic trip current	Magnetisk udløsestrøm
 Main bonding	Hovedudligning
@@ -1451,7 +1455,6 @@ Only revisions that are not released can be submitted	Kun revisioner, der ikke e
 Only symbols of the symbol library can be scaled	Kun symboler i symbolbiblioteket kan skaleres
 Only {}	Kun {}
 Only {} of {} items were sent: {} cannot be written ({})	Kun {} af {} elementer blev sendt: {} kan ikke skrives ({})
-Open	Åben
 Open area	Antipanikområde
 Open connection point {} ({})	Åbent tilslutningspunkt {} ({})
 Open connection points of terminals on a jumper	Åbne tilslutningspunkter på klemmer med lus
@@ -2055,6 +2058,7 @@ Signal name	Signalnavn
 Signed by	Underskrevet af
 Signed on	Underskrevet den
 Silencer	Lyddæmper
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	Simulering {}, trin {}: stoppet i {}, kredsløbet og PLC-programmet har for meget at beregne; trinnene derefter afspilles ikke
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulering {}, trin {}: strømmen for {} er {} A, forventet mindre end {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulering {}, trin {}: strømmen for {} er {} A, forventet mere end {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulering {}, trin {}: effekten for {} er {} W, forventet mindre end {} W
@@ -2065,6 +2069,7 @@ Simulation {}, step {}: {} cannot be operated by hand	Simulering {}, trin {}: {}
 Simulation {}, step {}: {} does not turn forward	Simulering {}, trin {}: {} drejer ikke forlæns
 Simulation {}, step {}: {} does not turn in reverse	Simulering {}, trin {}: {} drejer ikke baglæns
 Simulation {}, step {}: {} does not work, expected to work	Simulering {}, trin {}: {} er ikke i drift, forventet i drift
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	Simulering {}, trin {}: {} går ud over de {} s, som et scenarie må tage; trinnene herfra afspilles ikke
 Simulation {}, step {}: {} is not a device of the circuit	Simulering {}, trin {}: {} er ikke en enhed i kredsløbet
 Simulation {}, step {}: {} is off, expected on	Simulering {}, trin {}: {} er fra, forventet til
 Simulation {}, step {}: {} is on, expected off	Simulering {}, trin {}: {} er til, forventet fra
@@ -2351,6 +2356,8 @@ The lock {} was left by a program that stopped and was taken over	Låsen {} blev
 The loop does not end within a cycle	Løkken slutter ikke inden for en cyklus
 The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hænge 0 til {} mm under loftet
 The macro box has no items left	Makroboksen har ikke flere elementer
+The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Artiklens makro {} har samme navn som en anden i standarden {}: en opdatering af makroboksene ville erstatte dens tegning
 The maintenance factor is above 0 and at most 1	Vedligeholdelsesfaktoren er over 0 og højst 1
 The matching key {} cannot be computed for {}: {}	Tilordningsnøglen {} kan ikke beregnes for {}: {}
 The median illuminance outside is 0 or above	Medianen af belysningsstyrken udenfor er 0 eller derover
@@ -2362,6 +2369,7 @@ The missing history of {} library items was added to the master library	Den mang
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
 The next free id is already in use	Det næste ledige id er allerede i brug
+The number of the simulation step is too large: {}	Tallet i simuleringstrinnet er for stort: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Det nummereringsskema, der er valgt til revisionsindekset, findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Nummereringsskemaet for typen {} kommer fra standarden {}, længere nede i listen end {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nummereringsskemaet for typen {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
@@ -2425,6 +2433,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Målestokken skal være større end 0
 The scheme needs a name	Skemaet skal have et navn
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
 The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
 The subproject needs a name	Delprojektet skal have et navn
 The symbol has no connection points.	Symbolet har ingen tilslutningspunkter.
@@ -2670,6 +2679,7 @@ Wiring machine job list (CSV)	Ordreliste til ledningsbearbejdningsmaskine (CSV)
 Wiring marks	Ledningsmarkeringer
 Wiring problem {} – {}: {}	Problem med ledningsføring {} – {}: {}
 With the reference drawings themselves (with reference)	Med selve referencetegningerne (med reference)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	Med trinnet {} bliver den simulerede tid længere end de {} s, som ét kald eller scenarie må tage
 Within a suite, free-standing	Inde i en række, fritstående
 Within a suite, wall mounted	Inde i en række, vægmonteret
 Within a suite, wall mounted, roof covered	Inde i en række, vægmonteret, tag tildækket

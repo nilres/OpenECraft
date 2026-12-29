@@ -149,13 +149,35 @@ die Unterschiede, ebenso `update_macro` mit `dry_run` (`differences`), das nicht
 Aktualisierung übernimmt die neue Fassung in das Projekt.
 Das Projekt behält auch jedes Makro, das eine Konfiguration (unten) enthalten kann.
 
+**Makros einer Norm**: Eine Norm des Projekts kann Fenster- und Seitenmakros enthalten, die
+über ihren Namen gefunden werden, z. B. `motors/direct_on_line/3_kw`. Die erste Norm der
+Liste, die den Namen hat, liefert das Makro, was auch immer die Makrobibliothek enthält; ohne
+eine solche ist es das Makro der Bibliothek, dann die Kopie, die das Projekt behält. Der
+Bereich Makros, das Einfügezentrum, der Konfigurator, die Vorplanung und die Befehle fügen es
+alle so ein, und `insert_macro` mit `name` allein braucht keine Bibliothek. Nach einer
+Änderung der Liste gelten die Kästen als in der Bibliothek geändert, und die Aktualisierung
+gibt ihnen das Makro der Norm. Ein Kasten eines solchen Makros wird nicht in die Bibliothek
+zurückgespeichert. `copy_library_item` (`kind` `component_class`) kopiert ein Makro mit
+Parametern, das das Projekt behält, in eine Norm; der Abgleich mit der Stammbibliothek der
+Norm bringt deren Makros. Kopiert wird die Kopie des Projekts, nicht das Makro der Makrobibliothek:
+Ist dieses neuer, aktualisieren Sie zuerst die Kästen, sonst fallen sie auf das ältere zurück.
+Ein Makro ohne Parameter behält ein Projekt nur für eine Konfiguration
+(unten); jedes andere kommt nur als Datei in `library/<Norm>/component_class/` in eine Norm.
+Die Makros, die eine Konfiguration enthält, werden in derselben Reihenfolge gefunden, und eines
+aus einer Norm wird nicht daneben kopiert.
+
 Ein platzierter Makrokasten behält die angegebenen Werte, und `set_macro_values` ändert sie an
 Ort und Stelle, auch die Variante: Aus einer einfachen Steckdose wird eine dreifache mit USB,
 die ihr Betriebsmittelkennzeichen, ihre Drähte und die von Hand geänderten Texte behält. Auch
 eine aus einem Makro mit Parametern eingefügte Seite hat einen Makrokasten. Geschrieben
 wird nur, was die Werte ändern, auch über eine Änderung von Hand, die die Antwort dann nennt.
 Die Änderung wird abgelehnt, wenn ein Draht, der nicht zum Makro gehört, seinen Anschluss
-verlöre; die Meldung nennt den Draht. *Geänderte Makros aktualisieren* geht ebenso vor, wenn
+verlöre; die Meldung nennt den Draht. Die Werte ändern sich nach dem Makro, aus dem der Kasten
+platziert wurde, auch wenn eine Norm inzwischen ein anderes dieses Namens hat; hat das Projekt
+dieses Makro nicht mehr, wird die Änderung abgelehnt, bis der Kasten aktualisiert ist. Auch die
+Aktualisierung kann abgelehnt werden, wegen eines Drahts oder eines abgeschalteten Elements, und nennt
+den Grund: Beheben Sie erst diesen, aktualisieren Sie dann und ändern Sie danach die Werte.
+*Geänderte Makros aktualisieren* geht ebenso vor, wenn
 sich das Makro ändert; ein Kasten, dessen Werte das Makro nicht mehr annimmt oder dessen
 Drähte im Weg sind, bleibt unverändert und wird genannt. Eine Eingabe, die das Makro einem
 Symbol vorgibt, wird am Makro geändert, nicht am Symbol. Die Prüfung *Werte platzierter Makros*

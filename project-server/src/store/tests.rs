@@ -101,6 +101,161 @@ fn the_project_of_the_server_replaces_files_changed_by_another_program() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The project `p` with the page `i` changed by another program in its file; the path and the content of that.
+fn changed_page(dir: &Path, store: &Store, i: usize) -> (PathBuf, String) {
+    let id = store.get("p").unwrap().project.pages[i].id;
+    let page = dir.join("p").join("pages").join(format!("{id}.json"));
+    let mut text = std::fs::read_to_string(&page).unwrap();
+    text.insert(text.len() - 1, ' ');
+    std::fs::write(&page, &text).unwrap();
+    (page, text)
+}
+
+#[test]
+fn a_save_replaces_only_the_files_it_changed_too_and_tells_the_administrators_which() {
+    let dir = temp_dir("foreign-both");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("p", openecraft_core::sample::demo_project(), "anna", 100, None).unwrap();
+    let (both, _) = changed_page(&dir, &store, 0);
+    let (theirs, content) = changed_page(&dir, &store, 1);
+    let stem = |path: &Path| path.file_name().unwrap().to_str().unwrap().to_string();
+    // A save was stopped before the page took its place: the note on it says that the version of the other program is kept.
+    let journal = serde_json::json!({ "index": "p.oecp", "new": false, "write": [format!("pages/{}", stem(&both))], "remove": [], "blake3": ["new"], "before": ["before"], "removed": [] });
+    std::fs::write(dir.join("p").join(".oecp-save"), journal.to_string()).unwrap();
+    let mut prj = store.get("p").unwrap().project.clone();
+    prj.pages[0].description = "Server".into();
+    assert_eq!(store.save("p", prj, "ben", 200).unwrap(), 2);
+    assert!(std::fs::read_to_string(&both).unwrap().contains("Server"));
+    assert_eq!(std::fs::read_to_string(&theirs).unwrap(), content, "a page only the other program changed stays");
+    let notes = &store.notes()["p"];
+    assert_eq!(notes.len(), 2, "{notes:?}");
+    assert!(notes[0].contains("its version is kept") && notes[1].contains("were replaced"), "{notes:?}");
+    assert!(notes.iter().all(|note| note.contains(&stem(&both)) && !note.contains(&stem(&theirs))), "{notes:?}");
+    // The next save has nothing to replace.
+    let mut prj = store.get("p").unwrap().project.clone();
+    prj.pages[0].description = "Again".into();
+    store.save("p", prj, "ben", 300).unwrap();
+    assert_eq!((store.notes()["p"].len(), std::fs::read_to_string(&theirs).unwrap()), (2, content));
+    assert_eq!(Store::open(&dir).unwrap().get("p").unwrap().project.pages[0].description, "Again");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_note_is_told_once_a_day() {
+    let mut notes = BTreeMap::new();
+    note(&mut notes, "p", vec!["a".into()]);
+    assert_eq!(note(&mut notes, "p", vec!["a".into()]), notes["p"], "the text as it is kept");
+    assert!(notes["p"].len() == 1 && notes["p"][0].starts_with("20") && notes["p"][0].ends_with(": a"), "{notes:?}");
+    notes.get_mut("p").unwrap()[0] = "2026-01-02: a".into();
+    note(&mut notes, "p", vec!["a".into()]);
+    assert_eq!(notes["p"].len(), 2);
+}
+
+/// Another program holds a page while it is saved: readable, but not to be replaced.
+#[cfg(windows)]
+#[test]
+fn a_recorded_save_is_told_until_the_server_finished_it() {
+    use std::os::windows::fs::OpenOptionsExt;
+    let dir = temp_dir("unfinished");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("p", openecraft_core::sample::demo_project(), "anna", 100, None).unwrap();
+    let id = store.get("p").unwrap().project.pages[0].id;
+    let page = dir.join("p").join("pages").join(format!("{id}.json"));
+    let hold = || std::fs::OpenOptions::new().read(true).share_mode(1).open(&page).unwrap();
+    // Two pages: a save of one file has no record, it is made or not.
+    let save = |store: &mut Store, text: &str| {
+        let mut prj = store.get("p").unwrap().project.clone();
+        prj.pages[0].description = text.into();
+        prj.pages[1].description = text.into();
+        store.save("p", prj, "ben", 200).unwrap()
+    };
+    let on_disk = || std::fs::read_to_string(&page).unwrap();
+
+    let held = hold();
+    assert_eq!(save(&mut store, "First"), 2);
+    assert!(!on_disk().contains("First"));
+    assert!(store.notes()["p"].len() == 1 && store.notes()["p"][0].contains("not in the files yet"), "{:?}", store.notes());
+    assert!(store.due_unfinished(Instant::now()).is_empty(), "not at once");
+    store.retry_unfinished(Instant::now() + RETRY.0);
+    assert!(!on_disk().contains("First") && store.notes()["p"].len() == 1, "{:?}", store.notes());
+    assert!(store.due_unfinished(Instant::now() + RETRY.0).is_empty(), "the wait grows");
+    drop(held);
+    store.retry_unfinished(Instant::now() + RETRY.0 * 2);
+    assert!(on_disk().contains("First") && store.notes().is_empty(), "{:?}", store.notes());
+    assert!(store.unfinished.is_empty() && store.get("p").unwrap().revision == 2);
+
+    // Another program changes the page before the save took its place: the confirmed save counts as at every save, and is in
+    // the files before a restart could take the other version.
+    let held = hold();
+    save(&mut store, "Second");
+    drop(held);
+    let theirs = on_disk().replacen("First", "Theirs", 1);
+    std::fs::write(&page, &theirs).unwrap();
+    store.retry_unfinished(Instant::now() + RETRY.0);
+    assert!(on_disk().contains("Second") && !on_disk().contains("Theirs"));
+    let notes = &store.notes()["p"];
+    assert!(notes.len() == 2 && notes[0].contains("the one of the save is not in the files") && notes[1].contains("were replaced"), "{notes:?}");
+    assert!(store.unfinished.is_empty());
+    let again = Store::open(&dir).unwrap();
+    assert_eq!((again.get("p").unwrap().project.pages[0].description.as_str(), again.get("p").unwrap().revision), ("Second", 3));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A save of one file has no record: while another program holds that file it is not made, and says so.
+#[cfg(windows)]
+#[test]
+fn a_save_whose_only_file_is_held_is_not_made() {
+    use std::os::windows::fs::OpenOptionsExt;
+    let dir = temp_dir("held-only");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("p", openecraft_core::sample::demo_project(), "anna", 100, None).unwrap();
+    let mut prj = store.get("p").unwrap().project.clone();
+    let page = dir.join("p").join("pages").join(format!("{}.json", prj.pages[0].id));
+    prj.pages[0].description = "Server".into();
+    let before = all_files(&dir);
+    let held = std::fs::OpenOptions::new().read(true).share_mode(1).open(&page).unwrap();
+    let e = store.save("p", prj.clone(), "ben", 200).unwrap_err().to_string();
+    assert!(e.contains("was not saved") && e.contains("save it again"), "{e}");
+    assert!(all_files(&dir) == before, "nothing is left beside the files");
+    assert!(store.get("p").unwrap().revision == 1 && store.unfinished.is_empty());
+    assert!(store.notes()["p"].len() == 1 && store.notes()["p"][0].contains("A save failed"), "{:?}", store.notes());
+    drop(held);
+    assert_eq!(store.save("p", prj, "ben", 300).unwrap(), 2);
+    assert!(std::fs::read_to_string(&page).unwrap().contains("Server"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_file_that_cannot_be_read_for_a_moment_replaces_nothing() {
+    let dir = temp_dir("foreign-held");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("p", openecraft_core::sample::demo_project(), "anna", 100, None).unwrap();
+    let (theirs, content) = changed_page(&dir, &store, 1);
+    let mut prj = store.get("p").unwrap().project.clone();
+    prj.pages[0].description = "Server".into();
+    // The record of a stopped save cannot be read: a folder has its name.
+    let held = dir.join("p").join(".oecp-save");
+    std::fs::create_dir(&held).unwrap();
+    let before = all_files(&dir);
+    let e = store.save("p", prj.clone(), "ben", 200).unwrap_err().to_string();
+    assert!(e.contains("was not saved") && e.contains("save it again"), "{e}");
+    assert!(all_files(&dir) == before && store.get("p").unwrap().revision == 1, "nothing is written, the project is as it was");
+    assert!(store.notes()["p"][0].contains("A save failed"), "a file nobody can read is told to the administrators");
+    // It can be read a moment later: the same save goes on.
+    let freed = std::thread::spawn({
+        let held = held.clone();
+        move || {
+            std::thread::sleep(Duration::from_millis(50));
+            std::fs::remove_dir(held).unwrap();
+        }
+    });
+    assert_eq!(store.save("p", prj, "ben", 210).unwrap(), 2);
+    freed.join().unwrap();
+    assert_eq!(std::fs::read_to_string(&theirs).unwrap(), content, "what only the other program changed stays");
+    assert_eq!(Store::open(&dir).unwrap().get("p").unwrap().project.pages[0].description, "Server");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn project_files_of_earlier_versions_are_converted() {
     let dir = temp_dir("convert");
@@ -457,7 +612,7 @@ fn a_note_told_again_and_again_pushes_no_other_out() {
     let dir = temp_dir("notes");
     let mut store = Store::open(&dir).unwrap();
     store.create("Plant", Project::default(), "anna", 100, None).unwrap();
-    store.notes.insert("Plant".into(), vec!["a save was lost".into()]);
+    store.notes.insert("Plant".into(), vec![dated("a save was lost")]);
     for name in [".gitattributes", ".gitignore"] {
         std::fs::remove_file(dir.join("Plant").join(name)).unwrap();
         std::fs::create_dir_all(dir.join("Plant").join(format!("{name}.tmp/x"))).unwrap();
@@ -466,7 +621,7 @@ fn a_note_told_again_and_again_pushes_no_other_out() {
         let changed = Project { info: openecraft_core::model::ProjectInfo { name: i.to_string(), ..Default::default() }, ..Default::default() };
         store.save("Plant", changed, "anna", 200 + i).unwrap();
     }
-    assert_eq!((store.notes()["Plant"].len(), store.notes()["Plant"][0].as_str()), (3, "a save was lost"));
+    assert_eq!((store.notes()["Plant"].len(), store.notes()["Plant"][0].ends_with(": a save was lost")), (3, true));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

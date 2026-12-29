@@ -132,12 +132,32 @@ resting the pointer on that text lists the differences, and so does `update_macr
 `dry_run` (`differences`), which changes nothing. The update puts the new version into the project.
 The project also keeps every macro a configuration (below) can contain.
 
+**Macros of a standard**: a standard of the project can hold window and page macros, found by
+their names, e.g. `motors/direct_on_line/3_kw`. The first standard of the list that has the
+name gives the macro, whatever the macro library holds; without one it is the macro of the
+library, then the copy the project keeps. The Macros pane, the Insert center, the
+configurator, pre-planning and the commands all insert it that way, and `insert_macro` with
+`name` alone needs no library. After a change of the list the boxes are *changed in the
+library*, and *Update changed macros* gives them the macro of the standard. A box of such a
+macro is not saved back into the library. `copy_library_item` (`kind` `component_class`)
+copies a macro with parameters the project keeps into a standard, *Synchronize library*
+brings those of the master library of the standard. It copies the project's copy, not the macro of
+the macro library: when that is newer, update the boxes first, or they go back to the older one. A
+macro without parameters is kept in a
+project only for a configuration (below); any other gets into a standard only as a file in
+`library/<standard>/component_class/`.
+The macros a configuration contains are found in the same order, and one of a standard is not
+copied beside it.
+
 A placed macro box keeps the values that were given, and `set_macro_values` changes them in
 place, also the variant: a single socket outlet becomes a triple one with USB and keeps its
 device tag, its wires and the texts edited by hand. A page inserted from a macro with
 parameters has a macro box too. Only what the values change is written, over a change made
 by hand as well, which the answer lists. The change is refused when a wire that is not the
-macro's would lose its connection point, and the message names the wire. *Update changed macros*
+macro's would lose its connection point, and the message names the wire. The values change by the
+macro the box was placed from, also when a standard has another one of its name by now; when the
+project no longer has that macro, the change is refused until the box is updated. The update can be refused as well, for a wire or an item
+switched off, and names the reason: end that first, then update and change the values. *Update changed macros*
 works the same way when the macro changes; a box whose values the macro no longer takes, or
 whose wires stand in the way, is left as it is and named. An input that the macro gives a
 symbol is changed at the macro, not at the symbol. The check *Values of placed macros*

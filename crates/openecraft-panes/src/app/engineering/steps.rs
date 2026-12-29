@@ -244,16 +244,20 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         // The library takes the macro once the box was read; a page that may not change (protected) keeps its box as
         // it was, the reason shown with the message, as the commit always took that part back.
         Step::SaveBox(at) => {
-            let mut next = None;
+            let (mut next, mut only_here) = (None, false);
             let step = edit_copy(session, "save_macro_box", |prj| {
                 box_page(prj, at)?;
                 let mut saved = lib.clone();
-                macro_boxes::save_to_library(prj, at.page, at.id, &mut saved)?;
-                next = Some(saved);
+                if macro_boxes::save_to_library(prj, at.page, at.id, &mut saved)? {
+                    next = Some(saved);
+                } else {
+                    only_here = true;
+                }
                 Ok(())
             });
             let Some(saved) = next else {
-                return step.map(|()| None);
+                let text = tr("Macro saved in the project only: it is pinned to General, and the macro library has another one of this name");
+                return step.map(|()| only_here.then(|| text.to_string()));
             };
             *lib = saved;
             let msg = tr("Macro saved to the library").to_string();

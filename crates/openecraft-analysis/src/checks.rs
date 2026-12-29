@@ -323,9 +323,9 @@ pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
 /// The library items a standard can hold that the project uses, by kind and key, as far as the
 /// check can tell one taken from further down: the plot frames and the title blocks of its pages, the forms, schemes
 /// and definitions of its report pages and report blocks, the replacement tables its formats name, the labeling scheme
-/// chosen, the numbering schemes of the kinds whose items keep a number. An import scheme or export profile is named by
+/// chosen, the numbering schemes of the kinds whose items keep a number, the macros of its macro boxes and configurations. An import scheme or export profile is named by
 /// whoever imports or exports, not by the project.
-/// Macros and page templates are copied where they are used; the plot style table has one key, so the first
+/// 3D macros and page templates are copied where they are used; the plot style table has one key, so the first
 /// standard holding it is the one it comes from.
 fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str, String)> {
     // Pages of one frame, page type and choice take one title block.
@@ -347,11 +347,13 @@ fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str,
     let tables = openecraft_core::block_format::tables::used_global(prj).into_iter().map(|table| ("table", table));
     let labeling = openecraft_core::marking::scheme(prj, None).map(|s| ("labeling_scheme", s.name));
     let numbering = openecraft_core::item_numbers::stored(prj).into_iter().map(|i| ("numbering_scheme", i.kind.to_string()));
+    let contained = prj.configuration.instances.iter().flat_map(|i| openecraft_core::macro_class::instances::contained(prj, i)).map(|m| m.name.clone());
+    let macros = prj.pages.iter().flat_map(|p| &p.macro_boxes).map(|b| b.name.clone()).chain(contained).map(|name| ("component_class", name));
     let arrangements = prj.scheme_usage().into_keys().map(|name| ("property_scheme", name));
     let marking = &prj.revision_marking;
     let chosen = [("check_scheme", &prj.check_settings.scheme_id), ("revision_style", &marking.style), ("revision_index_scheme", &marking.index_scheme)];
     let chosen = chosen.into_iter().filter_map(|(kind, id)| prj.key_of_id(kind, id).map(|key| (kind, key)));
-    frames.chain(title_blocks).chain(symbols).chain(reports).chain(tables).chain(labeling).chain(numbering).chain(arrangements).chain(chosen).collect()
+    frames.chain(title_blocks).chain(symbols).chain(reports).chain(tables).chain(labeling).chain(numbering).chain(arrangements).chain(chosen).chain(macros).collect()
 }
 
 /// Texts that cannot be read on the pages of the items (schematics, overviews, graphics), one
@@ -542,6 +544,7 @@ fn check_standards(prj: &Project, used: &std::collections::BTreeSet<(&'static st
             "numbering_scheme" => issue!(Severity::Warning, None, "The numbering scheme of the kind {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             "property_scheme" => issue!(Severity::Warning, None, "Property arrangement {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             "check_scheme" => issue!(Severity::Warning, None, "Check scheme {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+            "component_class" => issue!(Severity::Warning, None, "Macro {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             "revision_style" => issue!(Severity::Warning, None, "Revision style {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             "revision_index_scheme" => issue!(Severity::Warning, None, "The numbering scheme of the revision index {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             _ => issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),

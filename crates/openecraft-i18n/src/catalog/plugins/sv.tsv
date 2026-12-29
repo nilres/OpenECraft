@@ -457,6 +457,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genererar sidorna för rapportblocken på och under en strukturnivå på nytt; de andra blocken och fasta sidor förblir som de är
 Generates the program of the busbar machine: cuts, punched holes and bends	Genererar programmet för skenbearbetningsmaskinen: kapningar, stansade hål och bockningar
 Give a device tag or a part number	Ange en enhetsbeteckning eller ett artikelnummer
+Give a macro or the name of one the project has	Ange ett makro eller namnet på ett av projektets makron
 Give either a page or a building and a level	Ange antingen en sida eller en byggnad och en våning
 Give either view or definition	Ange antingen view eller definition
 Give only one of {}	Ange endast en av {}
@@ -745,6 +746,7 @@ Machine of that face (empty: the sheet machine)	Maskin för den ytan (tomt: plå
 Machine of the copper bars	Maskin för kopparskenorna
 Machine of the sheet metal faces	Maskin för plåtytorna
 Machine {} is in use	Maskinen {} används
+Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Bibliotekets makro (standard: dess enda makro) eller projektets; ett makro som projektets standarder har under detta namn går först
 Macro that generates its schematic	Makro som genererar dess kretsschema
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Underhållsfaktor: den andel av ljuset som återstår med åldrade lampor och smutsiga ytor, över 0 upp till 1 (standard 0,8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Gör en funktion till huvudfunktion för sin apparat: apparatens andra symboler för en huvudfunktion blir hjälpfunktioner
@@ -842,6 +844,7 @@ Name, e.g. the location +M1	Namn, t.ex. placeringen +M1
 Name, parameters, formulas and page conditions of a project template	Namn, parametrar, formler och sidvillkor för en projektmall
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Namn: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
 Native macro JSON, or a macro library (JSON) with the macro given by name	Nativt makro i JSON, eller ett makrobibliotek (JSON) med makrot angivet med namn
+Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Nativt makro i JSON, eller ett makrobibliotek (JSON) med makrot angivet med namn; utan det makrot som projektet har under det namnet
 Navigators and lists of objects as definitions	Navigatorer och listor över objekt som definitioner
 New corners of the outline in mm	Konturens nya hörn i mm
 New device tag	Ny apparatbeteckning
@@ -1383,7 +1386,7 @@ Step {} of the batch ({}): {}	Steg {} i batchen ({}): {}
 Step {} of the batch names no command	Steg {} i batchen anger inget kommando
 Step {} of the batch: its args must be a JSON object	Steg {} i batchen: dess args måste vara ett JSON-objekt
 Step {} of the batch: unknown command {}	Steg {} i batchen: okänt kommando {}
-Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Steg åtskilda med ; eller radbrytningar: press <beteckning>, release <beteckning>, set <beteckning> on|off, wait <sekunder>, expect <beteckning> on|off|works|idle, expect <beteckning> voltage|current|power >|< <värde>; för en variabel i PLC:n (namn eller adress) även set <variabel> on|off|<tal>, free <variabel>, expect <variabel> on|off, expect <variabel> =|>|< <tal>; fault <beteckning> short|open|earth, repair <beteckning>, expect <beteckning> forward|reverse; för en rörelse (dess namn) set <rörelse> on|off|<procent>, expect <rörelse> on|off|forward|reverse, expect <rörelse> =|>|< <procent>
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>. The waits of one call or scenario together take at most 3600 s	Steg åtskilda med ; eller radbrytningar: press <beteckning>, release <beteckning>, set <beteckning> on|off, wait <sekunder>, expect <beteckning> on|off|works|idle, expect <beteckning> voltage|current|power >|< <värde>; för en variabel i PLC:n (namn eller adress) även set <variabel> on|off|<tal>, free <variabel>, expect <variabel> on|off, expect <variabel> =|>|< <tal>; fault <beteckning> short|open|earth, repair <beteckning>, expect <beteckning> forward|reverse; för en rörelse (dess namn) set <rörelse> on|off|<procent>, expect <rörelse> on|off|forward|reverse, expect <rörelse> =|>|< <procent>. Väntetiderna i ett anrop eller scenario är tillsammans högst 3600 s
 Stock bar	Lagerstång
 Stock length of rails, ducts and busbars	Lagerlängd för skenor, kanaler och samlingsskenor
 Stock length of the bars	Skenornas lagerlängd

@@ -51,10 +51,20 @@ pub(super) struct Reading {
     redone: u32,
 }
 
-/// The read of the files a Save of a split project kept ([`Session::read_kept_beside`]), so many.
+/// The read of the files a Save of a split project kept ([`Session::read_kept_beside`]).
 pub(super) enum Kept {
-    Due(usize),
-    Over(usize, Result<(), String>),
+    Due { files: usize, save: bool },
+    Over(KeptRead),
+}
+
+/// What came of [`Session::read_kept_beside`].
+pub struct KeptRead {
+    /// How many files the save kept.
+    pub files: usize,
+    /// Why they could not be read.
+    pub read: Result<(), String>,
+    /// A Save asked for meanwhile ([`Session::save_after_read`]) is to be made now.
+    pub save: bool,
 }
 
 /// What a job needs of the session to make its changes again.
@@ -202,15 +212,24 @@ impl Session {
         if self.has_open_ops() {
             self.commit(true);
         }
-        self.kept = Some(Kept::Due(files));
+        self.kept = Some(Kept::Due { files, save: false });
         self.settle_beside();
         true
     }
 
-    /// What came of [`Session::read_kept_beside`], once: how many files the save kept, and why they could not be read.
-    pub fn take_kept_read(&mut self) -> Option<(usize, Result<(), String>)> {
+    /// A Save while the files are read that the last one kept waits for them: [`KeptRead::save`] tells when to make it. False
+    /// where none are read.
+    pub fn save_after_read(&mut self) -> bool {
+        let Some(Kept::Due { save, .. }) = &mut self.kept else { return false };
+        *save = true;
+        self.commit(true);
+        true
+    }
+
+    /// What came of [`Session::read_kept_beside`], once.
+    pub fn take_kept_read(&mut self) -> Option<KeptRead> {
         match self.kept.take() {
-            Some(Kept::Over(files, read)) => Some((files, read)),
+            Some(Kept::Over(read)) => Some(read),
             due => {
                 self.kept = due;
                 None
@@ -220,19 +239,21 @@ impl Session {
 
     /// Waits for the read of [`Session::read_kept_beside`]. Call it only where the project may change under the front end.
     pub fn finish_kept(&mut self) {
-        if matches!(self.kept, Some(Kept::Due(_))) {
+        if matches!(self.kept, Some(Kept::Due { .. })) {
             let read = self.take_in_kept();
             self.kept_over(read);
         }
     }
 
     pub(super) fn kept_over(&mut self, read: Result<(), String>) {
-        if let Some(Kept::Due(files)) = self.kept {
+        if let Some(Kept::Due { files, save }) = self.kept {
             if read.is_err() {
                 // Told with it, not as an error of a fold.
                 self.save_error = None;
             }
-            self.kept = Some(Kept::Over(files, read));
+            // Not over files that could not be read.
+            let save = save && read.is_ok();
+            self.kept = Some(Kept::Over(KeptRead { files, read, save }));
         }
     }
 
