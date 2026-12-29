@@ -44,6 +44,7 @@ mod project_wizard;
 mod props;
 mod rack;
 mod render;
+mod report_areas;
 mod report_blocks;
 mod report_queries;
 mod routing3d;
