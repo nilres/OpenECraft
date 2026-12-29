@@ -416,10 +416,13 @@ before the first `.`. A number without a `.` has no prefix, and its file sits in
 and holds at most 16 ASCII characters, so `sie.x` and `SIE.y` share the folder `SIE`.
 Readers take the number from the file, never from its name.
 
-The manufacturer field of a part read from an EPLAN parts file is written as the EPLAN
-manufacturer code (`SIE` for Siemens). `MANUFACTURERS` and `ALIASES` in
-`crates/openecraft-parts/src/tidy.rs` hold those codes, the names the search finds, and
-other spellings that become the code (`Moeller` and `Eaton` become `MOE`). A BMEcat import
+EPLAN files give the manufacturer and the supplier of a part as a code (`SIE`). The import
+writes the name of a known code (`Siemens`), as the bundled catalogs have it; an unknown one
+stays as it is. The export to EPLAN writes the code again. Parts stored with a code by an
+earlier version keep it: filters, sorting and the parts server treat the code and the name
+as one manufacturer and show the name, and the search finds a part by both. `MANUFACTURERS`
+and `ALIASES` in `crates/openecraft-parts/src/tidy.rs` hold the codes, the names and other
+spellings an import recognizes (`Moeller` and `Eaton` are `MOE`). A BMEcat import
 builds a new number from the first word of the manufacturer or supplier name, ASCII
 letters and digits only, in upper case (`Phoenix Contact GmbH` gives `PHOENIX.2904600`).
 A catalog contributed to the repository uses the claimed prefix of the manufacturer.
@@ -447,7 +450,7 @@ A catalog contributed to the repository uses the claimed prefix of the manufactu
 | `GE` | General Electric |
 | `HELU` | Helukabel |
 | `ISK` | Iskra |
-| `JAN` | Janitza electronics |
+| `JAN` | Janitza |
 | `JFC` | Jinfeng Cable |
 | `KLM` | Klemsan |
 | `LAPP` | Lapp Kabel |
@@ -498,6 +501,7 @@ A catalog contributed to the repository uses the claimed prefix of the manufactu
 | Stahl | `STA` |
 | Lapp | `LAPP` |
 | Iskra MIS | `ISK` |
+| Janitza electronics | `JAN` |
 
 The bundled catalogs (`crates/openecraft-parts/catalogs/`) use these prefixes in their
 part numbers: `ABB`, `BECK`, `COSMO`, `DEH`, `GIRA`, `HAG`, `JAN`, `JINKO`, `JUNG`,

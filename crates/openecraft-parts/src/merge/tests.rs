@@ -139,3 +139,12 @@ fn imported_discrepancies_replace_the_known_list_unless_empty() {
     assert_eq!(merged.discrepancies, known.discrepancies);
     assert_eq!(merged.description, "kept");
 }
+
+#[test]
+fn a_known_part_with_the_code_is_of_the_manufacturer_of_the_import() {
+    let of = |number: &str, maker: &str| Part { number: number.into(), order_number: "3RT20151BB41".into(), manufacturer: maker.into(), ..Default::default() };
+    let (other, code) = (of("OTHER.1", "Other"), of("OWN.1", "PXC"));
+    assert_eq!(find_known(&of("PXC.1", "Phoenix Contact"), &[&other, &code]).unwrap().number, "OWN.1");
+    let name = of("OWN.2", "Phoenix Contact");
+    assert_eq!(find_known(&of("PXC.1", "PXC"), &[&other, &name]).unwrap().number, "OWN.2");
+}

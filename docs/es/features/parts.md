@@ -475,10 +475,14 @@ artículos (`crates/openecraft-parts/src/part_file.rs`). La carpeta del prefijo 
 en mayúsculas y admite como máximo 16 caracteres ASCII, de modo que `sie.x` y `SIE.y`
 comparten la carpeta `SIE`. El número se lee del archivo, nunca de su nombre.
 
-El campo de fabricante de un artículo leído de un archivo de artículos de EPLAN se escribe
-como el código de fabricante de EPLAN (`SIE` para Siemens). `MANUFACTURERS` y `ALIASES` en
-`crates/openecraft-parts/src/tidy.rs` guardan esos códigos, los nombres que encuentra la
-búsqueda y otras grafías que pasan a ser el código (`Moeller` y `Eaton` pasan a ser
+Los archivos de EPLAN dan el fabricante y el proveedor de un artículo como código (`SIE`).
+La importación escribe el nombre de un código conocido (`Siemens`), tal como lo tienen los
+catálogos incluidos; uno desconocido queda como está. La exportación a EPLAN vuelve a
+escribir el código. Los artículos guardados con un código por una versión anterior lo
+conservan: los filtros, la ordenación y el servidor de artículos tratan el código y el
+nombre como un solo fabricante y muestran el nombre, y la búsqueda encuentra un artículo
+por ambos. `MANUFACTURERS` y `ALIASES` en `crates/openecraft-parts/src/tidy.rs` guardan los
+códigos, los nombres y otras grafías que reconoce una importación (`Moeller` y `Eaton` son
 `MOE`). Una importación BMEcat construye un número nuevo a partir de la primera palabra
 del nombre del fabricante o del proveedor, solo letras y dígitos ASCII, en mayúsculas
 (`Phoenix Contact GmbH` da `PHOENIX.2904600`). Un catálogo aportado al repositorio usa el
@@ -507,7 +511,7 @@ prefijo reclamado del fabricante.
 | `GE` | General Electric |
 | `HELU` | Helukabel |
 | `ISK` | Iskra |
-| `JAN` | Janitza electronics |
+| `JAN` | Janitza |
 | `JFC` | Jinfeng Cable |
 | `KLM` | Klemsan |
 | `LAPP` | Lapp Kabel |
@@ -558,6 +562,7 @@ prefijo reclamado del fabricante.
 | Stahl | `STA` |
 | Lapp | `LAPP` |
 | Iskra MIS | `ISK` |
+| Janitza electronics | `JAN` |
 
 Los catálogos incluidos (`crates/openecraft-parts/catalogs/`) usan estos prefijos en sus
 números de artículo: `ABB`, `BECK`, `COSMO`, `DEH`, `GIRA`, `HAG`, `JAN`, `JINKO`,

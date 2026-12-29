@@ -1,7 +1,7 @@
 //! Part filter of the part trees: free text plus manufacturer, supplier and product
 //! group, and the criterion the tree is grouped by.
 
-use crate::{natural_cmp, Part, TopGroup};
+use crate::{natural_cmp, tidy::shown_manufacturer, Part, TopGroup};
 
 /// Criterion of the first tree level.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -43,9 +43,10 @@ pub struct PartFilter {
 impl PartFilter {
     pub fn matches(&self, p: &Part) -> bool {
         let eq = |want: &Option<String>, have: &str| want.as_deref().is_none_or(|w| w == have);
+        let maker = |want: &Option<String>, have: &str| want.as_deref().is_none_or(|w| shown_manufacturer(w) == shown_manufacturer(have));
         p.matches_text(&self.text)
-            && eq(&self.manufacturer, &p.manufacturer)
-            && eq(&self.supplier, &p.supplier)
+            && maker(&self.manufacturer, &p.manufacturer)
+            && maker(&self.supplier, &p.supplier)
             && self.top_group.is_none_or(|t| t == p.top_group)
             && eq(&self.group, &p.group)
             && (!self.wall_mount || p.wall_mountable())
@@ -338,7 +339,7 @@ impl EnclosureFilter {
         is_enclosure(p)
             && p.matches_text(&self.text)
             && (self.system.is_empty() || self.system == system)
-            && (self.manufacturer.is_empty() || self.manufacturer == p.manufacturer)
+            && (self.manufacturer.is_empty() || shown_manufacturer(&self.manufacturer) == shown_manufacturer(&p.manufacturer))
             && match self.mounting {
                 EnclosureMounting::Any => true,
                 EnclosureMounting::Wall => !enclosure_on_floor(p),
@@ -370,7 +371,7 @@ impl EnclosureFilter {
                 found.push(p);
             }
         }
-        let by_number = |a: &&Part, b: &&Part| a.manufacturer.cmp(&b.manufacturer).then(natural_cmp(&a.number, &b.number));
+        let by_number = |a: &&Part, b: &&Part| shown_manufacturer(&a.manufacturer).cmp(shown_manufacturer(&b.manufacturer)).then(natural_cmp(&a.number, &b.number));
         let by = |f: fn(&Part) -> f32| move |a: &&Part, b: &&Part| f(a).total_cmp(&f(b)).then(by_number(a, b));
         match self.sort {
             EnclosureSort::Number => found.sort_by(by_number),

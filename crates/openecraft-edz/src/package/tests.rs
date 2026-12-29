@@ -232,3 +232,9 @@ fn a_quantity_that_is_no_finite_number_counts_as_one() {
         assert_eq!(edz.parts[0].components, vec![Component { number: "RIT.2500100".into(), quantity: 1.0 }], "{bad}");
     }
 }
+
+#[test]
+fn a_package_that_names_only_the_code_gets_the_name_of_the_manufacturer() {
+    let edz = read(&package_with(&ema().replace("P20468=\"Rittal", "P20468=\"$(MD_MACROS)")), None).unwrap();
+    assert_eq!((edz.parts[0].number.as_str(), edz.parts[0].manufacturer.as_str()), ("RIT.1360000", "Rittal"));
+}

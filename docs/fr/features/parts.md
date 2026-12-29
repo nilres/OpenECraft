@@ -478,11 +478,14 @@ dossier d'articles (`crates/openecraft-parts/src/part_file.rs`). Le dossier du p
 est écrit en majuscules et contient au plus 16 caractères ASCII, de sorte que `sie.x` et
 `SIE.y` partagent le dossier `SIE`. Le numéro est lu dans le fichier, jamais dans son nom.
 
-Le champ fabricant d'un article lu dans un fichier d'articles EPLAN est écrit comme le
-code fabricant EPLAN (`SIE` pour Siemens). `MANUFACTURERS` et `ALIASES` dans
-`crates/openecraft-parts/src/tidy.rs` tiennent ces codes, les noms que la recherche
-trouve, et les autres graphies qui deviennent le code (`Moeller` et `Eaton` deviennent
-`MOE`). Un import BMEcat construit un nouveau numéro à partir du premier mot du nom du
+Les fichiers EPLAN donnent le fabricant et le fournisseur d'un article sous forme de code
+(`SIE`). L'import écrit le nom d'un code connu (`Siemens`), tel que l'ont les catalogues
+fournis ; un code inconnu reste tel quel. L'export vers EPLAN écrit de nouveau le code. Les
+articles enregistrés avec un code par une version antérieure le gardent : les filtres, le
+tri et le serveur d'articles traitent le code et le nom comme un seul fabricant et
+affichent le nom, et la recherche trouve un article par les deux. `MANUFACTURERS` et
+`ALIASES` dans `crates/openecraft-parts/src/tidy.rs` tiennent les codes, les noms et les
+autres graphies qu'un import reconnaît (`Moeller` et `Eaton` sont `MOE`). Un import BMEcat construit un nouveau numéro à partir du premier mot du nom du
 fabricant ou du fournisseur, lettres et chiffres ASCII seulement, en majuscules
 (`Phoenix Contact GmbH` donne `PHOENIX.2904600`). Un catalogue contribué au dépôt utilise
 le préfixe revendiqué du fabricant.
@@ -510,7 +513,7 @@ le préfixe revendiqué du fabricant.
 | `GE` | General Electric |
 | `HELU` | Helukabel |
 | `ISK` | Iskra |
-| `JAN` | Janitza electronics |
+| `JAN` | Janitza |
 | `JFC` | Jinfeng Cable |
 | `KLM` | Klemsan |
 | `LAPP` | Lapp Kabel |
@@ -561,6 +564,7 @@ le préfixe revendiqué du fabricant.
 | Stahl | `STA` |
 | Lapp | `LAPP` |
 | Iskra MIS | `ISK` |
+| Janitza electronics | `JAN` |
 
 Les catalogues fournis (`crates/openecraft-parts/catalogs/`) utilisent ces préfixes dans
 leurs numéros d'article : `ABB`, `BECK`, `COSMO`, `DEH`, `GIRA`, `HAG`, `JAN`, `JINKO`,

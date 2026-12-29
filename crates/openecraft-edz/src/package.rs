@@ -12,6 +12,7 @@
 use crate::archive::{text, Edz, EdzFile};
 use openecraft_i18n::tr;
 use openecraft_parts::portal::AttachmentKind;
+use openecraft_parts::tidy::known_manufacturer;
 use openecraft_parts::{Component, Mesh3d, Part, RestrictedArea, Restriction, TopGroup};
 use serde_json::json;
 
@@ -262,6 +263,7 @@ pub(crate) fn read(bytes: &[u8], step: Option<StepReader>) -> Result<Edz, String
     }
     let ema = files.iter().find(|(p, _)| lower(p).ends_with(".ema")).map(|(_, d)| text(d));
     let (prefix, maker) = ema.as_deref().map(manufacturer).unwrap_or_default();
+    let maker = maker.or_else(|| prefix.clone()).map(|m| known_manufacturer(&m).map_or(m, str::to_string)).unwrap_or_default();
     let number = |n: &str| prefix.as_ref().map_or_else(|| n.to_string(), |p| format!("{p}.{n}"));
     let configuration = files.iter().find(|(p, _)| lower(p) == "configurationid.txt").map(|(_, d)| text(d).trim().to_string()).filter(|c| !c.is_empty());
     let part = |row: &Row| {
@@ -269,7 +271,7 @@ pub(crate) fn read(bytes: &[u8], step: Option<StepReader>) -> Result<Edz, String
             number: number(&row.number),
             type_number: row.number.clone(),
             order_number: row.number.clone(),
-            manufacturer: maker.clone().or_else(|| prefix.clone()).unwrap_or_default(),
+            manufacturer: maker.clone(),
             description: row.description.clone(),
             top_group: TopGroup::Mechanics,
             ..Part::default()

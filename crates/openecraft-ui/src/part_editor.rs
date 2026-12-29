@@ -15,6 +15,7 @@ use openecraft_parts::{
 };
 use crate::portal::{group_text, stored_group};
 use openecraft_parts::portal::{Attachment, Lifecycle};
+use openecraft_parts::tidy::{other_manufacturer, shown_manufacturer};
 use openecraft_parts::{date_from_unix, eplan_variants, productgroups};
 use openecraft_dxf::dxf_views::{self, DxfViews, ViewName};
 use openecraft_step::Missing;
@@ -221,8 +222,8 @@ fn filter_controls(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
     });
     egui::CollapsingHeader::new(tr("Filter criteria")).id_salt((id, "criteria")).show(ui, |ui| {
         egui::Grid::new((id, "filter")).num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
-            choice_row(ui, (id, "manufacturer"), tr("Manufacturer"), &mut f.manufacturer, &distinct_values(parts.iter().copied(), |p| &p.manufacturer), str::to_string);
-            choice_row(ui, (id, "supplier"), tr("Supplier"), &mut f.supplier, &distinct_values(parts.iter().copied(), |p| &p.supplier), str::to_string);
+            choice_row(ui, (id, "manufacturer"), tr("Manufacturer"), &mut f.manufacturer, &distinct_values(parts.iter().copied(), |p| shown_manufacturer(&p.manufacturer)), str::to_string);
+            choice_row(ui, (id, "supplier"), tr("Supplier"), &mut f.supplier, &distinct_values(parts.iter().copied(), |p| shown_manufacturer(&p.supplier)), str::to_string);
             ui.label(tr("Top group"));
             let title = f.top_group.map_or(tr("(all)"), |t| tr(t.title()));
             egui::ComboBox::from_id_salt((id, "top")).selected_text(title).width(180.0).show_ui(ui, |ui| {
@@ -263,6 +264,11 @@ pub type PartGroups<'a> = Vec<(String, Vec<(String, Vec<(&'a str, Vec<&'a Part>)
 pub fn part_groups<'a>(parts: &[&'a Part], filter: &PartFilter, order: &CategoryOrder) -> PartGroups<'a> {
     let (no_group, no_manufacturer, no_supplier) = (tr("(no product group)"), tr("(no manufacturer)"), tr("(no supplier)"));
     let or = |s: &str, empty: &str| if s.is_empty() { empty } else { s }.to_string();
+    // Shown by the name, ranked by the name or the code.
+    let maker = |m: &'a str, empty: &str| {
+        let name = shown_manufacturer(m);
+        ((0, or(name, empty)), other_manufacturer(name).unwrap_or(name), "")
+    };
     type Subs<'a> = BTreeMap<(usize, &'a str), Vec<&'a Part>>;
     type Groups<'a> = BTreeMap<(usize, String), Subs<'a>>;
     let mut tree: BTreeMap<(usize, usize, String), Groups> = BTreeMap::new();
@@ -272,8 +278,8 @@ pub fn part_groups<'a>(parts: &[&'a Part], filter: &PartFilter, order: &Category
         let group = group_text(&raw_group);
         let (first, raw_first, sub) = match filter.grouping {
             Grouping::ProductGroup => ((p.top_group as usize, tr(p.top_group.title()).to_string()), p.top_group.title(), p.subgroup.as_str()),
-            Grouping::Manufacturer => ((0, or(&p.manufacturer, no_manufacturer)), p.manufacturer.as_str(), ""),
-            Grouping::Supplier => ((0, or(&p.supplier, no_supplier)), p.supplier.as_str(), ""),
+            Grouping::Manufacturer => maker(&p.manufacturer, no_manufacturer),
+            Grouping::Supplier => maker(&p.supplier, no_supplier),
         };
         let first = (order.rank(&[raw_first, &first.1]), first.0, first.1);
         let group_key = (order.rank(&[&raw_group, &group]), group);

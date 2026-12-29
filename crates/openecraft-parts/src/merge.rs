@@ -7,7 +7,7 @@
 //! merged line by line (`Key: value`, the import's value for the same key), accessories
 //! and the parts an accessory fits are united.
 
-use crate::{Component, Part};
+use crate::{tidy::shown_manufacturer, Component, Part};
 use serde_json::Value;
 
 /// Fields of the known part that stay whatever the import says: OpenECraft's
@@ -50,9 +50,9 @@ pub fn find_known<'a>(part: &Part, known: &[&'a Part]) -> Option<&'a Part> {
         return None;
     }
     let same: Vec<&'a Part> = known.iter().copied().filter(|k| !k.is_variant() && normal(&k.order_number) == order).collect();
-    let maker = normal(&part.manufacturer);
+    let maker = normal(shown_manufacturer(&part.manufacturer));
     let related = |k: &Part| {
-        let other = normal(&k.manufacturer);
+        let other = normal(shown_manufacturer(&k.manufacturer));
         !maker.is_empty() && !other.is_empty() && (other.contains(&maker) || maker.contains(&other))
     };
     if let Some(k) = same.iter().find(|k| related(k)) {

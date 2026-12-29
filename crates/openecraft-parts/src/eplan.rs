@@ -931,12 +931,13 @@ fn attributes(p: &Part) -> Vec<(String, String)> {
         first + &more.iter().map(|(l, t)| format!("{l}@{t};")).collect::<String>()
     };
     let n = |v: f32| if v == 0.0 { String::new() } else { format!("{v}") };
+    let maker = |t: &str| crate::tidy::manufacturer_code(t).unwrap_or(t).to_string();
     let attrs = [
         ("P_ARTICLE_PARTNR", p.number.clone()),
         ("P_ARTICLE_TYPENR", p.type_number.clone()),
         ("P_ARTICLE_ORDERNR", p.order_number.clone()),
-        ("P_ARTICLE_MANUFACTURER", p.manufacturer.clone()),
-        ("P_ARTICLE_SUPPLIER", p.supplier.clone()),
+        ("P_ARTICLE_MANUFACTURER", maker(&p.manufacturer)),
+        ("P_ARTICLE_SUPPLIER", maker(&p.supplier)),
         ("P_ARTICLE_DESCR1", texts(&p.description, &p.descriptions)),
         ("P_ARTICLE_NOTE", texts(&p.note, &p.notes)),
         ("P_ARTICLE_ERPNR", if p.erp_number.is_empty() { p.identifier.clone() } else { p.erp_number.clone() }),

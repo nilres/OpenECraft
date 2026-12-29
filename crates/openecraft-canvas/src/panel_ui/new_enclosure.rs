@@ -285,7 +285,7 @@ fn filters(ui: &mut egui::Ui, f: &mut EnclosureFilter, all: &[&Part], found: usi
             }
         });
         ui.label(tr("Manufacturer"));
-        let makers = parts::distinct_values(all.iter().copied(), |p| p.manufacturer.as_str());
+        let makers = parts::distinct_values(all.iter().copied(), |p| parts::tidy::shown_manufacturer(&p.manufacturer));
         let title = if f.manufacturer.is_empty() { tr("(all)").to_string() } else { f.manufacturer.clone() };
         egui::ComboBox::from_id_salt("newencmaker").selected_text(title).width(160.0).show_ui(ui, |ui| {
             ui.selectable_value(&mut f.manufacturer, String::new(), tr("(all)"));

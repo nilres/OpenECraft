@@ -471,10 +471,14 @@ im Ordner `_`. Die Datei des Artikels ist `<prefix>/<rest>.json` unter dem Artik
 geschrieben und fasst höchstens 16 ASCII-Zeichen, sodass `sie.x` und `SIE.y` den Ordner
 `SIE` teilen. Gelesen wird die Nummer aus der Datei, nie aus ihrem Namen.
 
-Das Herstellerfeld eines Artikels aus einer EPLAN-Artikeldatei wird als EPLAN-Herstellercode
-geschrieben (`SIE` für Siemens). `MANUFACTURERS` und `ALIASES` in
-`crates/openecraft-parts/src/tidy.rs` halten diese Codes, die Namen, die die Suche findet,
-und andere Schreibweisen, die zum Code werden (`Moeller` und `Eaton` werden `MOE`). Ein
+EPLAN-Dateien geben Hersteller und Lieferant eines Artikels als Code an (`SIE`). Der Import
+schreibt den Namen eines bekannten Codes (`Siemens`), wie ihn die mitgelieferten Kataloge
+haben; ein unbekannter bleibt, wie er ist. Der Export nach EPLAN schreibt wieder den Code.
+Artikel, die eine frühere Version mit einem Code gespeichert hat, behalten ihn: Filter,
+Sortierung und der Artikelserver behandeln Code und Namen als einen Hersteller und zeigen
+den Namen, und die Suche findet einen Artikel über beide. `MANUFACTURERS` und `ALIASES` in
+`crates/openecraft-parts/src/tidy.rs` halten die Codes, die Namen und andere Schreibweisen,
+die ein Import erkennt (`Moeller` und `Eaton` sind `MOE`). Ein
 BMEcat-Import baut eine neue Nummer aus dem ersten Wort des Hersteller- oder
 Lieferantennamens, nur ASCII-Buchstaben und Ziffern, in Großbuchstaben
 (`Phoenix Contact GmbH` ergibt `PHOENIX.2904600`). Ein Katalog, der zum Repository
@@ -503,7 +507,7 @@ beigetragen wird, verwendet das beanspruchte Präfix des Herstellers.
 | `GE` | General Electric |
 | `HELU` | Helukabel |
 | `ISK` | Iskra |
-| `JAN` | Janitza electronics |
+| `JAN` | Janitza |
 | `JFC` | Jinfeng Cable |
 | `KLM` | Klemsan |
 | `LAPP` | Lapp Kabel |
@@ -554,6 +558,7 @@ beigetragen wird, verwendet das beanspruchte Präfix des Herstellers.
 | Stahl | `STA` |
 | Lapp | `LAPP` |
 | Iskra MIS | `ISK` |
+| Janitza electronics | `JAN` |
 
 Die mitgelieferten Kataloge (`crates/openecraft-parts/catalogs/`) verwenden diese Präfixe
 in ihren Artikelnummern: `ABB`, `BECK`, `COSMO`, `DEH`, `GIRA`, `HAG`, `JAN`, `JINKO`,
