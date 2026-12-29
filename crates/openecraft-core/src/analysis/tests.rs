@@ -447,6 +447,71 @@ fn a_failed_table_without_a_key_made_from_a_copy_is_not_made_again_for_the_analy
     }
 }
 
+/// A report that lists the descriptions of the pages, and how often it was made.
+fn descriptions() -> (Report, Arc<std::sync::atomic::AtomicUsize>) {
+    use crate::report_queries::Area;
+    let made = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let tally = made.clone();
+    let report = Report {
+        reads: Some(Arc::new(move |rd| {
+            tally.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            Ok(Table { rows: rd.view(&[Area::Pages]).pages.iter().map(|p| vec![p.description.clone()]).collect(), ..Default::default() })
+        })),
+        ..counting_pages(1)
+    };
+    (report, made)
+}
+
+#[test]
+fn the_tables_the_queries_hold_are_given_together_and_none_is_made_for_the_question() {
+    use std::sync::atomic::Ordering;
+    let mut prj = crate::sample::demo_project();
+    let (pages, made) = descriptions();
+    let connections = counting_connections();
+    let ids = [ReportId::new("pages"), ReportId::new("counting")];
+    let mut cache = QueryDb::default();
+    let mut analysed = |prj: &Project| {
+        let mut an = cache.analyse(prj);
+        an.set_reports([pages.clone(), connections.clone()]);
+        an
+    };
+    let mut first = analysed(&prj);
+    assert!(first.kept_reports(&prj, &ids).is_none() && made.load(Ordering::Relaxed) == 0, "nothing was made before");
+    let tables = ids.map(|id| first.report(&prj, id).unwrap());
+    let computed = first.reports_computed();
+    // What neither of them reads.
+    prj.info.name = "Renamed".into();
+    let mut next = analysed(&prj);
+    let kept = next.kept_reports(&prj, &ids).expect("both are held");
+    assert!(kept.iter().zip(&ids).zip(&tables).all(|((kept, id), table)| kept.id() == *id && Arc::ptr_eq(kept.table(), table)));
+    assert_eq!(next.reports_computed(), computed, "a question is not a table made");
+    assert!(next.kept_reports(&prj, &[ids[0], ReportId::new("not_there")]).is_none(), "one that is not registered");
+    // One of them changes: all or none.
+    prj.pages[0].description.push('x');
+    let mut last = analysed(&prj);
+    assert!(last.kept_reports(&prj, &ids).is_none());
+    assert!(last.kept_reports(&prj, &ids[1..]).is_some(), "the other one is still held");
+    assert_eq!((last.reports_computed(), made.load(Ordering::Relaxed)), (computed, 1));
+}
+
+/// A window that draws a report from a project with a text still being typed after the queries were asked for the tables they
+/// hold: the table with the text is not kept for the project without it.
+#[test]
+fn a_table_of_an_open_edit_asked_for_after_the_question_is_not_the_one_of_the_project() {
+    let prj = crate::sample::demo_project();
+    let (report, _) = descriptions();
+    let id = ReportId::new("pages");
+    let mut cache = QueryDb::default();
+    let table = analysed(&prj, &mut cache, &report).report(&prj, id).unwrap();
+    let mut shown = analysed(&prj, &mut cache, &report);
+    assert!(shown.kept_reports(&prj, &[id]).is_some());
+    let mut typed = prj.clone();
+    typed.pages[0].description = "Typed".into();
+    assert_eq!(shown.report(&typed, id).unwrap().rows[0], ["Typed"]);
+    // The text was given up.
+    assert!(*analysed(&prj, &mut cache, &report).report(&prj, id).unwrap() == *table);
+}
+
 #[test]
 fn a_report_with_a_key_is_kept_although_its_functions_are_made_again() {
     let mut prj = crate::sample::demo_project();

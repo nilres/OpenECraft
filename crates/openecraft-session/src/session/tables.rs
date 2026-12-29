@@ -4,22 +4,32 @@
 //! ([`Making`]), several at the same time on the threads of the machine. Each is put into the analysis shown once it is
 //! ready; until then the window draws the last one ([`Session::draw_analysis`]) and nothing takes that for the table of
 //! the project as it is now ([`Session::report_current`], [`Session::reports_ready`]). What belongs to the end of a build
-//! and reads the tables, the pages of the report blocks that follow the project, waits for the last of them. A newer
-//! revision cancels the job; the build of that revision brings its own.
+//! and reads the tables, the pages of the report blocks that follow the project, waits for the last of them, and so do the
+//! checks ([`ToCheck`]), which would take the threads and the memory from them. A newer revision cancels the job and drops the
+//! checks that wait; the build of that revision brings its own. Where no table changes there is no job ([`Drawn::Kept`]).
 
-use super::Session;
+use super::{Session, Snapshot3};
+use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{par_map, Analysis, Issue, MadeReport};
 use openecraft_core::model::{Project, ReportId};
 use openecraft_core::phases;
-use openecraft_jobs::{Ctx, Slots};
+use openecraft_jobs::{Ctx, Runner, Slots};
 use std::collections::HashSet;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 /// A table made, none for a report the registry does not have, or an error where making it failed.
 type Table = (ReportId, Result<Option<MadeReport>, ()>);
 
-/// The reports `ids` ([`super::reports_drawn`]) with the project and a copy of its analysis to make their tables from.
-pub(super) struct Drawn {
+/// The tables of the reports the window asks for ([`super::reports_drawn`]), as the build of their analysis hands them over.
+pub(super) enum Drawn {
+    /// None changed: those the report queries hold.
+    Kept(Vec<MadeReport>),
+    /// They are to be made.
+    ToMake(Box<ToMake>),
+}
+
+/// The reports `ids` with the project and a copy of its analysis to make their tables from.
+pub(super) struct ToMake {
     prj: Project,
     analysis: Analysis,
     ids: Vec<ReportId>,
@@ -27,15 +37,36 @@ pub(super) struct Drawn {
 }
 
 impl Drawn {
-    /// What the tables of `ids` are made from; none without any. `issues`: those the tables that read them are to show.
-    pub(super) fn of(prj: &Project, analysis: &Analysis, issues: Vec<Issue>, ids: Vec<ReportId>, lang: openecraft_i18n::Lang) -> Option<Box<Drawn>> {
+    /// The tables of `ids` or what they are made from; none without any. `issues`: those the tables that read them are to
+    /// show. The analysis is copied only where a table has to be made.
+    pub(super) fn of(prj: &Project, analysis: &mut Analysis, issues: Vec<Issue>, ids: &[ReportId], lang: openecraft_i18n::Lang) -> Option<Drawn> {
         if ids.is_empty() {
             return None;
         }
+        let ids = once(ids);
+        let own = std::mem::replace(&mut analysis.issues, issues);
+        let kept = phases::time("tables kept", || analysis.kept_reports(prj, &ids));
+        let issues = std::mem::replace(&mut analysis.issues, own);
+        if let Some(kept) = kept {
+            return Some(Drawn::Kept(kept));
+        }
         let mut analysis = phases::time("copy of the analysis", || analysis.copy());
         analysis.issues = issues;
-        Some(Box::new(Drawn { prj: prj.clone(), analysis, ids: once(&ids), lang }))
+        Some(Drawn::ToMake(Box::new(ToMake { prj: prj.clone(), analysis, ids, lang })))
     }
+}
+
+/// The checks of an analysis built beside the window: they start once its tables are over ([`Session::start_checks`]).
+pub(super) struct ToCheck {
+    /// The project, the queries and the routing as the analysis took them.
+    pub(super) snapshot: Snapshot3,
+    pub(super) checks: Vec<Check>,
+    /// Those of the project, as they were before tables were put into the analysis.
+    pub(super) reports: Vec<Report>,
+    pub(super) rev: u64,
+    pub(super) lang: openecraft_i18n::Lang,
+    /// The project was the committed one ([`Session::all_committed`]).
+    pub(super) committed: bool,
 }
 
 /// The tables of the analysis shown that are being made beside the window.
@@ -96,8 +127,8 @@ pub(super) fn make_tables(analysis: &mut Analysis, prj: &Project, kinds: &[Repor
 
 impl Session {
     /// The analysis just built is the one shown: the tables made for the one before are not of it, and those of `drawn` are
-    /// made beside the window.
-    pub(super) fn adopt_tables(&mut self, drawn: Option<Box<Drawn>>) {
+    /// put into it, or made beside the window.
+    pub(super) fn adopt_tables(&mut self, drawn: Option<Drawn>) {
         let an = self.analysis.id;
         self.making.cancel();
         let Ok(st) = self.reports.get_mut() else { return };
@@ -109,12 +140,17 @@ impl Session {
         }
         st.failed.clear();
         st.absent.clear();
-        let (Some(drawn), Some(runner)) = (drawn, self.runner.clone()) else { return };
+        let drawn = match drawn {
+            Some(Drawn::ToMake(drawn)) => drawn,
+            Some(Drawn::Kept(kept)) => return kept.into_iter().for_each(|made| self.take_table(made.id(), Ok(Some(made)))),
+            None => return,
+        };
+        let Some(runner) = self.runner.clone() else { return };
         st.running.extend(drawn.ids.iter().map(|id| (*id, an)));
         (self.making.of, self.making.left) = (an, drawn.ids.clone());
         let job = move |ctx: &Ctx<Table>| {
             openecraft_i18n::with_lang(drawn.lang, || {
-                let Drawn { prj, analysis, ids, .. } = &*drawn;
+                let ToMake { prj, analysis, ids, .. } = &*drawn;
                 let make = |id: &ReportId| {
                     if ctx.cancelled() {
                         return;
@@ -155,6 +191,41 @@ impl Session {
         self.making.cancel();
         if follow && self.analysis_current() {
             self.follow_report_blocks();
+        } else {
+            // Owed until an analysis is adopted, as after `stop_tables`.
+            self.making.follow = follow;
+        }
+    }
+
+    /// What the checks of the analysis shown run on, taken before its tables are put into it.
+    pub(super) fn to_check(&self, plugins: &Plugins, snapshot: Snapshot3, committed: bool, lang: openecraft_i18n::Lang) -> ToCheck {
+        ToCheck { snapshot, checks: plugins.checks().cloned().collect(), reports: self.analysis.reports().to_vec(), rev: self.analysis_rev, lang, committed }
+    }
+
+    /// Starts the checks that wait for the tables of the analysis shown, once none is being made any more: the last was
+    /// taken, or their job failed or was stopped. While the analysis is not that of the project as it is now they go on
+    /// waiting: the build that is due drops them ([`Session::cancel_checking`]).
+    pub(super) fn start_checks(&mut self) {
+        if !self.making.is_over() || !self.analysis_current() {
+            return;
+        }
+        let Some(waiting) = self.checks_waiting.take() else { return };
+        // The front end took its runner back meanwhile: they run here.
+        let runner = self.runner.clone().unwrap_or_else(Runner::inline);
+        self.check_beside(&runner, *waiting);
+    }
+
+    /// The checks of the analysis before end, or do not start: they read a state that is gone.
+    pub(super) fn cancel_checking(&mut self) {
+        self.checking.cancel(&());
+        self.drop_waiting_checks();
+    }
+
+    /// The checks that wait do not start.
+    pub(super) fn drop_waiting_checks(&mut self) {
+        if let Some(waiting) = self.checks_waiting.take() {
+            // The queries of a large project are not freed in a frame.
+            self.discard(waiting);
         }
     }
 

@@ -100,6 +100,11 @@ pub struct MadeReport {
 }
 
 impl MadeReport {
+    /// The report it is of.
+    pub fn id(&self) -> ReportId {
+        self.id
+    }
+
     pub fn table(&self) -> &Arc<Table> {
         &self.table
     }
@@ -470,6 +475,26 @@ impl Analysis {
         let r = self.reports.iter().find(|r| r.name == id.as_str())?;
         let (table, every) = crate::frame::with_column_offsets(prj, || self.report_db.table_apart(prj, self, r));
         Some(MadeReport { id, table, every, with: (openecraft_i18n::lang(), r.stamp.as_ref().map(|s| s())) })
+    }
+
+    /// The tables of all reports `ids`, in their order, when the report queries still hold every one from an analysis
+    /// before; `None` when one has to be made. Nothing is made here, and where the netlists, the connections or their ends
+    /// are others than those a report was last compared with, it says no without comparing anything: cheap enough for the
+    /// time before an edit is shown. Asked with the project this analysis was built from, before the analysis is shown: it
+    /// gets another `id`, as a window may ask with a project that holds an edit still open ([`Analysis::copy`]).
+    pub fn kept_reports(&mut self, prj: &Project, ids: &[ReportId]) -> Option<Vec<MadeReport>> {
+        let kept = self.held_by_queries(prj, ids);
+        if self.id != 0 {
+            self.id = NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        }
+        kept
+    }
+
+    fn held_by_queries(&self, prj: &Project, ids: &[ReportId]) -> Option<Vec<MadeReport>> {
+        let reports: Vec<&Report> = ids.iter().map(|id| self.reports.iter().find(|r| r.name == id.as_str())).collect::<Option<_>>()?;
+        let tables = self.report_db.kept(prj, self, &reports)?;
+        let made = |((id, r), table): ((&ReportId, &&Report), Arc<Table>)| MadeReport { id: *id, table, every: false, with: (openecraft_i18n::lang(), r.stamp.as_ref().map(|s| s())) };
+        Some(ids.iter().zip(&reports).zip(tables).map(made).collect())
     }
 
     /// Takes a table made by [`Analysis::compute_report`] of this analysis or a copy of it.

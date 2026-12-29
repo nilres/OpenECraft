@@ -108,6 +108,11 @@ without wires, leaves these areas as they are while it stays at its page referen
 everything on the page touches what it touched before. Then none of the four is made again. A property of devices with a
 format counts every move, as a format can read more. The symbol moved in the table above had no wires. Not timed yet.
 
+The page does not wait for the four reports: their tables are made after the analysis is shown (`session/tables.rs`), and the
+checks start after the last of them, as they read everything and took the threads and the memory from the tables. Where no
+table changes, as after most moves, the tables come with the analysis: it is not copied for them, and the checks start at once.
+Not timed yet.
+
 How the canvas meets them, as in a CAD program:
 
 - A retained GPU scene with instanced symbols and a glyph atlas, so a frame redraws only what changed.

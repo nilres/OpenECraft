@@ -544,16 +544,22 @@ fn longest_report_frame(s: &mut Session, plugins: &Plugins, edits: usize, on_wor
     let ids: Vec<ReportId> = REPORTS.iter().map(|k| (*k).into()).collect();
     let (page, mut longest) = (s.prj.pages.len() / 2, 0.0f64);
     let sym = s.prj.pages[page].symbols[3].id;
-    let mut x = 200.0;
-    let mut edit = |s: &mut Session| {
+    let (mut x, mut tag) = (200.0, 0);
+    // A new tag as well where a second edit is to come while the tables are made: a move alone may change none, and then
+    // none is made.
+    let mut edit = |s: &mut Session, retag: bool| {
         x += 2.0;
-        let op = Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolPos, Value::Pos(P { x, y: 7.0 })).expect("symbol"));
-        s.edit_ops(openecraft_core::engine::Origin::default(), "move", vec![op]).expect("op");
+        let mut ops = vec![Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolPos, Value::Pos(P { x, y: 7.0 })).expect("symbol"))];
+        if retag {
+            tag += 1;
+            ops.push(Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolTag, Value::Text(format!("-K8{tag:04}"))).expect("symbol")));
+        }
+        s.edit_ops(openecraft_core::engine::Origin::default(), "move", ops).expect("op");
     };
     for k in 0..edits {
         let (mut waited, mut again) = (0, on_worker && k % 2 == 1);
         let mut at = Instant::now();
-        edit(s);
+        edit(s, again);
         loop {
             s.refresh(plugins, false);
             if s.reports_ready(&ids) {
@@ -564,7 +570,7 @@ fn longest_report_frame(s: &mut Session, plugins: &Plugins, edits: usize, on_wor
             let interrupt = again && s.analysis_current();
             if interrupt {
                 again = false;
-                edit(s);
+                edit(s, true);
             }
             longest = longest.max(at.elapsed().as_secs_f64() * 1000.0);
             std::thread::sleep(std::time::Duration::from_millis(2));
