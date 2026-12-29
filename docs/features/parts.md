@@ -176,6 +176,10 @@ used, so a large database opens quickly.
   door too. *Opening* is how deep the conductor goes in: the length of the ferrules
   follows it. In the CSV column they stand behind the wire limits:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  The *Stripping length* is how far a conductor is stripped for the clamp: a bare end is stripped
+  so, and where the opening is not known a ferrule is as long as it at most. The least and
+  greatest *Tightening torque* of its screw, in Nm, is shown in the wiring assistant. Both come with
+  the parts of EPLAN; in the CSV column they stand last: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Graphics and 3D models
 
@@ -236,6 +240,7 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 - Function templates drive **reserve contacts** in the contact image, "Apply
   designations" (connection point numbers from the part) and the project check (more
   functions placed than the parts provide, parts missing in the project).
+  A symbol of the project counts as the built-in one it is a copy of, a contact drawn by hand as a contact of its kind.
 - **Device selection on the command line / MCP:** `select_part` makes a part the main
   part of a device and pairs its function templates with the placed functions: a
   function keeps the template of its connection point designations, the others take

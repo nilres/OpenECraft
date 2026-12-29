@@ -1359,6 +1359,7 @@ impl DerivedKind {
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
                 "harness", "route_traced", "kind", "administration", "part", "length", "signal", "signal_potential", "color_name",
                 "net", "net_index", "from_termination", "to_termination", "from_termination_code", "to_termination_code", "from_strip", "to_strip", "from_end_part", "to_end_part", "description", "feedthroughs", "pair",
+                "from_torque", "to_torque",
             ],
             DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address", "listed", "type"],
             DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
@@ -1627,12 +1628,17 @@ fn kept_symbols<T>(prj: &Project, read: impl FnOnce(&DeviceSymbols) -> T) -> Opt
     })
 }
 
+/// The symbols of the devices of `prj` are kept ([`keep_device_symbols`]).
+pub fn device_symbols_kept(prj: &Project) -> bool {
+    kept_symbols(prj, |_| ()).is_some()
+}
+
 /// For a list that reads properties of every device or function of `prj`: until the result is dropped, they find
 /// the symbols of a device, a symbol by its id and a part by its number (on this thread) without going through all
 /// pages or parts for each.
 /// Already kept for `prj`, it keeps them as they are.
 pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
-    if kept_symbols(prj, |_| ()).is_some() {
+    if device_symbols_kept(prj) {
         return KeptDeviceSymbols { before: None, again: true, _lists: crate::block_format::lists::keep(prj) };
     }
     let table = prj.symbol_table();
@@ -3161,6 +3167,10 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                 "cable.cores" => {
                     let old = c.core_list();
                     c.cores = v.clone();
+                    // As typed in the editor (`enter_cores`): renamed cores keep their pairs, by their places.
+                    if c.core_list().len() != old.len() {
+                        c.core_pairs.clear();
+                    }
                     c.rename_core_rows(&old);
                 }
                 "cable.core_pairs" => c.set_pairs(v.split_whitespace()),

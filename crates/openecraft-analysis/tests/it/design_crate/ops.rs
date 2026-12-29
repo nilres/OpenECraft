@@ -1358,6 +1358,46 @@ fn a_pasted_busbar_never_joins_another_bar_silently() {
     assert_eq!(last(&other), "-W2");
 }
 
+/// One end of a bundle copied or cut stays in it; both ends together, and a bundle of a macro, are a bundle of their own where
+/// the name is taken, so that no wires are connected unasked (roadmap F06.10).
+#[test]
+fn a_pasted_bundle_never_joins_another_one_silently() {
+    use openecraft_core::macros::MacroExt;
+    let bundle = |points: &[(u64, &str)]| {
+        let mut prj = Project::default();
+        for (i, (id, number)) in points.iter().enumerate() {
+            let mut s = SymbolInst { id: *id, sym: "bundle_point".into(), label: number.to_string(), pins: vec![String::new()], pos: p(40.0 + 8.0 * i as f32, 40.0), ..Default::default() };
+            s.values.insert(openecraft_core::functions::CONNECTION_SCOPE.into(), "B1".into());
+            prj.pages[0].symbols.push(s);
+        }
+        prj
+    };
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().bundle().unwrap().to_string();
+    let both = bundle(&[(1, "1"), (2, "1")]);
+    let one_end = copy_with_data(&both, 0, &BTreeSet::from([1]));
+    let all = copy_with_data(&both, 0, &BTreeSet::from([1, 2]));
+    let pasted = |target: &Project, clip: &Clip, tags: PasteTags| {
+        let mut prj = target.clone();
+        paste_as(&mut prj, 0, clip, p(80.0, 80.0), tags);
+        last(&prj)
+    };
+    assert_eq!(pasted(&both, &one_end, PasteTags::New), "B1");
+    assert_eq!(pasted(&both, &all, PasteTags::New), "B2");
+    assert_eq!(pasted(&both, &all, PasteTags::Keep), "B1");
+    let m = openecraft_core::macros::Macro { name: "End".into(), clip: one_end.clone(), ..Default::default() };
+    assert_eq!(pasted(&both, &m.resolve(&BTreeMap::new()), PasteTags::New), "B2");
+    assert_eq!(pasted(&Project::default(), &m.resolve(&BTreeMap::new()), PasteTags::New), "B1", "the name is free");
+    assert_eq!(pasted(&bundle(&[(11, "1")]), &one_end, PasteTags::New), "B2", "the bundle of another project");
+    // Cut, an end comes back to the other one, and the whole bundle is the same.
+    for cut in [vec![1], vec![1, 2]] {
+        let mut prj = both.clone();
+        let sel: BTreeSet<u64> = cut.into_iter().collect();
+        let clip = cut_with_data(&prj, 0, &sel);
+        prj.pages[0].symbols.retain(|s| !sel.contains(&s.id));
+        assert_eq!(pasted(&prj, &clip, PasteTags::New), "B1");
+    }
+}
+
 /// Cut and pasted, a splice is the same device; one copied from another project keeps its tag where that is free.
 #[test]
 fn a_cut_splice_and_one_with_a_free_tag_keep_it() {
@@ -2248,4 +2288,30 @@ fn a_paste_is_numbered_by_the_scheme_of_the_project() {
     };
     assert_eq!(numbered(None), ["1", "2", "PE", "3", "4", "PE"]);
     assert_eq!(numbered(Some(Numbering { designations: vec!["U1".into()], ..Default::default() })), ["1", "2", "PE", "3", "4", "PE"]);
+}
+
+/// F10.2 PR 2 (E-10-024): a PLC point takes the card of the box it sits in, then of the PLC symbol in the search
+/// direction, then the card placed last.
+#[test]
+fn a_plc_point_adopts_the_card_of_its_box_or_in_the_search_direction() {
+    let mut prj = Project::default();
+    let input = prj.symbol("plc_in").unwrap();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "plc_in".into(), tag: "-A7".into(), label: "I0.0".into(), pos: p(40.0, 80.0), ..Default::default() });
+    let ctx = PlaceCtx { last_plc: HashMap::from([("plc_in".to_string(), "-A1".to_string())]), ..Default::default() };
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &input, p(100.0, 80.0), 0, false).tag, "-A1", "no search direction");
+    prj.pages[0].values.insert(PAGE_SEARCH_DIRECTION.into(), "Left".into());
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &input, p(100.0, 80.0), 0, false).tag, "-A7");
+    assert_eq!(preview_tag(&prj, 0, &input, p(100.0, 80.0)).as_deref(), Some("-A7"));
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &input, p(100.0, 200.0), 0, false).tag, "-A1", "nothing that way");
+    assert_eq!(preview_tag(&prj, 0, &input, p(100.0, 200.0)), None);
+    let b = openecraft_core::device_boxes::add_box(&mut prj, 0, p(120.0, 120.0), p(200.0, 160.0), "", "").unwrap();
+    let tag = prj.pages[0].symbols.iter().find(|s| s.id == b).unwrap().tag.clone();
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &input, p(140.0, 140.0), 0, false).tag, tag);
+    assert_eq!(preview_tag(&prj, 0, &input, p(140.0, 140.0)), Some(tag));
+    // A row of points that runs into the box takes the card of the box there.
+    let next = |x: f32| openecraft_core::placing::next_tag(&prj, 0, &input, p(x, 140.0), "-A1", false);
+    assert_eq!((next(20.0).as_deref(), next(140.0)), (Some("-A1"), None));
+    let given = PlaceCtx { tag_given: true, ..ctx };
+    assert_eq!(new_symbol(&mut prj, 0, &given, &input, p(100.0, 80.0), 0, false).tag, "-A1", "a card given wins");
 }

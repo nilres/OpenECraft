@@ -423,6 +423,7 @@ fn drilling_pattern(prj: &Project) -> Table {
         (tr_const!("Operation"), 1.3),
         (tr_const!("Item"), 0.9),
     ]);
+    t.other_tag_columns = vec![8];
     for e in &prj.layout.enclosures {
         // Jumps go to the drilling pattern page of the enclosure, else to its layout.
         let page = prj.pages.iter().position(|pg| pg.kind == PageKind::Drilling(e.id)).or_else(|| prj.pages.iter().position(|pg| pg.kind == PageKind::Mounting(e.id)));
@@ -453,6 +454,7 @@ fn hose_list(prj: &Project, open: &Netlist) -> Table {
         (tr_const!("Length (m)"), 0.7),
         (tr_const!("Page"), 0.6),
     ]);
+    t.other_tag_columns = vec![1, 2];
     let mut total = 0.0;
     for h in openecraft_core::fluid::hoses(prj, open) {
         total += h.effective_length();
@@ -488,6 +490,7 @@ fn field_routing(prj: &Project, plan: &openecraft_core::field::Plan) -> Table {
         (tr_const!("Cut length (m)"), 0.7),
         (tr_const!("Status"), 1.4),
     ]);
+    t.other_tag_columns = vec![0, 1, 2];
     for c in &plan.cables {
         let route: Vec<String> = c.segments.iter().map(|&s| f.segment_name(s)).collect();
         let m = |v: f32| if c.routed() { format!("{v:.1}") } else { "–".into() };
@@ -509,6 +512,7 @@ fn rack_elevation(prj: &Project) -> Table {
         (tr_const!("Description"), 2.2),
         (tr_const!("Depth (mm)"), 0.6),
     ]);
+    t.other_tag_columns = vec![2];
     for e in prj.layout.enclosures.iter().filter(|e| panel::is_rack(e)) {
         // The front of the rack, then what is mounted from its rear (if anything).
         for face in panel::RACK_FACES {
@@ -553,6 +557,7 @@ fn installation_circuits(prj: &Project, nl: &Netlist, conns: &[Connection], rout
         (tr_const!("Voltage drop (%)"), 0.6),
         (tr_const!("From the supply (%)"), 0.6),
     ]);
+    t.other_tag_columns = vec![1, 3];
     let mut total = 0.0;
     let list = openecraft_core::installation::circuits(prj, nl, conns, Some(&|k: &str| routing.routed_length(k)));
     let supply = openecraft_core::installation::Supply::of(prj, nl, conns);
@@ -604,6 +609,7 @@ fn knx_devices(prj: &Project) -> Table {
         (tr_const!("Bus current (mA)"), 0.6),
         (tr_const!("Power supply (mA)"), 0.6),
     ]);
+    t.other_tag_columns = vec![2];
     let devices = knx::devices(prj);
     for (line, mut members) in knx::lines(&devices) {
         members.sort_by(|a, b| a.address.cmp(&b.address).then_with(|| natural_cmp(&a.tag, &b.tag)));
@@ -638,6 +644,7 @@ fn pv_strings(prj: &Project) -> Table {
         (tr_const!("I sc max (A)"), 0.6),
         (tr_const!("Power (kWp)"), 0.6),
     ]);
+    t.other_tag_columns = vec![5];
     let mut total = 0.0;
     for row in strings::all_strings(prj) {
         let s = row.string;
@@ -746,6 +753,7 @@ fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::View
     }
     cols.push((tr_const!("Description"), 3.0));
     let mut t = Table::with_widths(&cols);
+    t.other_tag_columns = vec![0];
     t.device_link_columns = vec![0];
     // A column per property defined for devices, a quantity in the unit asked for.
     let props = openecraft_core::tables::property_columns(prj, openecraft_core::tables::TableKind::Devices, units);
@@ -928,6 +936,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         (tr_const!("Unit price"), 0.9),
         (tr_const!("Total"), 0.9),
     ]);
+    t.other_tag_columns = vec![7];
     t.device_link_columns = vec![7];
     let extra = bom_part_columns(prj, &t.headers);
     for d in &extra {
@@ -1058,6 +1067,7 @@ fn marking_report(markers: &[openecraft_core::marking::Marker]) -> Table {
         (tr_const!("Enclosure"), 0.8),
         (tr_const!("Belongs to"), 1.6),
     ]);
+    t.other_tag_columns = vec![5];
     for m in markers {
         t.push(marking_cells(m).into(), None);
     }
@@ -1124,6 +1134,7 @@ fn panel_wiring(prj: &Project, wiring: &[RoutedWire], open: &[OpenWire]) -> Tabl
         (tr_const!("Length (mm)"), 0.9),
         (tr_const!("Routing"), 1.2),
     ]);
+    t.other_tag_columns = vec![2, 3];
     let mut total = 0.0;
     for w in wiring {
         total += w.length;
@@ -1177,6 +1188,7 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connec
         (tr_const!("PLC address"), 0.8),
         (tr_const!("Terminal type"), 0.8),
     ]);
+    t.other_tag_columns = vec![0, 4, 5, 11, 12];
     let columns = t.headers.len();
     let addresses = addresses_by_net(prj, nl);
     let shown = Shown::new(prj, conns);
@@ -1274,6 +1286,7 @@ fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
         (tr_const!("Function text"), 1.6),
         (tr_const!("PLC address"), 0.8),
     ]);
+    t.other_tag_columns = vec![0, 2, 3];
     let shown = Shown::new(prj, conns);
     let addresses = addresses_by_net(prj, nl);
     for plug in openecraft_core::plugs::plug_tags(prj) {
@@ -1305,6 +1318,7 @@ fn connection_list(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connect
         (tr_const!("Core"), 0.6),
         (tr_const!("Wire type"), 1.0),
     ]);
+    t.other_tag_columns = vec![2, 3, 7];
     for c in conns {
         t.push(connection_cells(prj, c).into(), connection_target(prj, c));
     }
@@ -1335,6 +1349,7 @@ fn connection_tracking(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Tab
         (tr_const!("Core"), 0.5),
         (tr_const!("Page"), 0.6),
     ]);
+    t.other_tag_columns = vec![0, 2, 3, 6];
     let mut names: HashMap<String, usize> = HashMap::new();
     for track in openecraft_core::tracking::tracks(prj, nl, conns) {
         let (Some(first), Some(last)) = (track.first(), track.last()) else { continue };
@@ -1431,6 +1446,7 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Part number"), 1.4),
         (tr_const!("Description"), 2.0),
     ]);
+    t.other_tag_columns = vec![0, 5, 6];
     let shown = Shown::new(prj, conns);
     let unplaced = openecraft_core::line::unplaced(prj);
     for cable in sorted_cables(prj) {
@@ -1482,6 +1498,7 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Wire no."), 0.8),
         ("Cross-section", 0.9),
     ]);
+    t.other_tag_columns = vec![0, 2, 3];
     let shown = Shown::new(prj, conns);
     let unplaced = openecraft_core::line::unplaced(prj);
     for cable in sorted_cables(prj) {
@@ -1573,6 +1590,7 @@ fn harness_data(prj: &Project, an: &dyn openecraft_core::harness::Wired, ends: &
         (tr_const!("Length (mm)"), 0.8),
         (tr_const!("End treatment"), 1.6),
     ]);
+    t.other_tag_columns = vec![0, 2, 3];
     for h in &prj.harnesses {
         let ws = an.harness_wires(prj, h);
         for w in ws.iter() {
@@ -1605,6 +1623,7 @@ fn potential_list(prj: &Project, nl: &Netlist) -> Table {
         (tr_const!("Connection points"), 4.0),
         (tr_const!("Pages"), 1.5),
     ]);
+    t.other_tag_columns = vec![5];
     let mut nets: Vec<_> = nl.nets.iter().filter(|n| n.named).collect();
     nets.sort_by(|a, b| natural_cmp(&a.name, &b.name));
     for net in nets {
@@ -1663,6 +1682,7 @@ fn cable_sizing(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Missing data"), 1.6),
         (tr_const!("Basis"), 1.8),
     ]);
+    t.other_tag_columns = vec![0, 3, 10];
     let (limit, _) = openecraft_core::sizing::drop_limits(prj);
     let num = |v: Option<f32>, digits: usize| v.map(|x| format!("{x:.digits$}")).unwrap_or_else(|| "–".into());
     for d in openecraft_core::sizing::cable_drops(prj, conns) {
@@ -1674,7 +1694,7 @@ fn cable_sizing(prj: &Project, conns: &[Connection]) -> Table {
                 d.cable,
                 format!("{:.1}", unit.from_metres(d.length)),
                 d.cross_section,
-                d.load,
+                d.idle.map_or(d.load, |i| i.title().to_string()),
                 num(d.current, 1),
                 num(d.voltage, 0),
                 num(d.drop.map(|x| x.0), 2),
@@ -1702,6 +1722,7 @@ fn climate_report(prj: &Project) -> Table {
         (tr_const!("Dew point (°C)"), 0.7),
         (tr_const!("Devices without power loss"), 2.0),
     ]);
+    t.other_tag_columns = vec![8];
     for e in prj.layout.enclosures.iter().filter(|e| !e.is_room()) {
         let r = openecraft_core::climate::calculate(prj, e);
         t.push(

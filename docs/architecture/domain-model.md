@@ -178,7 +178,7 @@ A terminal function has `level` (1 to n), `block` (the function its block stands
 
 **Multi-level terminals.** A block of terminal functions of the strip, one per level, joined by `block`. Each has its own connection points with their own `potential_type`. A level is part of the block, not a separate device.
 
-**Distributed terminals.** One function with several placements in a `repeatable` type and a `piece` index per placement ([Functions, placements and representations](#functions-placements-and-representations)), for example one piece per page. The pieces share the function's connection points; a check compares the pieces' points with the definition ([E-18-024](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/18-preplanning.md) allows several placements of one function).
+**Distributed terminals.** One function with several placements in a `repeatable` type and a `piece` index per placement ([Functions, placements and representations](#functions-placements-and-representations)), for example one piece per page. Built (F08.9, first slice): a piece is a placement with `SymbolInst::piece`, wired where it stands and joined to its terminal in the closed nets as a jumper joins terminals; the index is not stored. The pieces share the function's connection points; a check compares the pieces' points with the definition ([E-18-024](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/18-preplanning.md) allows several placements of one function).
 
 **Accessory terminals.** A terminal function with `role = accessory` and a link `accessory_of` to the terminal it belongs to (end covers, partitions, bridges built in). It is ordered with the strip's terminals by `sort_key`.
 

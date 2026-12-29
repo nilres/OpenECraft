@@ -198,6 +198,10 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   *Öffnung* ist, wie tief der Leiter hineingeht: Danach richtet sich die Länge der
   Aderendhülsen. In der CSV-Spalte stehen sie hinter den Grenzen der Drähte:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  Die *Abisolierlänge* ist, wie weit ein Leiter für die Klemmstelle abisoliert wird: Ein blankes Ende
+  wird so abisoliert, und wo die Öffnung nicht bekannt ist, ist eine Aderendhülse höchstens so lang. Das
+  kleinste und größte *Anzugsdrehmoment* der Schraube, in Nm, zeigt der Verdrahtungsassistent. Beide kommen
+  mit den Artikeln von EPLAN; in der CSV-Spalte stehen sie zuletzt: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Grafik und 3D-Modelle
 
@@ -265,6 +269,7 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - Funktionsvorlagen steuern **Reservekontakte** im Kontaktspiegel, „Bezeichnungen
   übernehmen“ (Anschlussnummern aus dem Artikel) und die Projektprüfung (mehr
   Funktionen platziert, als die Artikel bereitstellen, im Projekt fehlende Artikel).
+  Ein Symbol des Projekts zählt als das eingebaute, von dem es eine Kopie ist, ein selbst gezeichneter Kontakt als Kontakt seiner Art.
 - **Gerätewahl auf der Kommandozeile / MCP:** `select_part` macht einen Artikel zum
   Hauptartikel eines Betriebsmittels und ordnet seine Funktionsvorlagen den platzierten
   Funktionen zu: eine Funktion behält die Vorlage ihrer Anschlussbezeichnungen, die

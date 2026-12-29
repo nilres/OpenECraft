@@ -97,6 +97,7 @@ Accuracy	Pontosság
 Accuracy class	Pontossági osztály
 Activate option {} first: it hides content of these pages	Először aktiválja a(z) {} opciót: az elrejti ezeknek az oldalaknak a tartalmát
 Activate option {} in the target project first	Először aktiválja a(z) {} opciót a célprojektben
+Active channel of a safety pair	Biztonsági pár aktív csatornája
 Active representation types	Aktív ábrázolástípusok
 Actuated by	Működteti
 Actuation	Működtetés
@@ -220,7 +221,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Épület (szintek és helyiségek mint szerelési helyek)
 Building 1	1. épület
 Buildings, levels and shafts	Épületek, szintek és aknák
-Bundle	Köteg
 Bundle list	Kötegek listája
 Bundle {}	Köteg {}
 Bundle Ø {} mm	Köteg-Ø {} mm
@@ -1975,6 +1975,8 @@ Safe torque off (STO)	Biztonságos nyomatékkikapcsolás (STO)
 Safety	Biztonság
 Safety and security	Biztonság és vagyonvédelem
 Safety category	Biztonsági kategória
+Safety channel pair {} of card {} has no active point	A(z) {1} kártya {0} biztonsági csatornapárjának nincs aktív pontja
+Safety channel pair {} of card {} has {} active points	A(z) {1} kártya {0} biztonsági csatornapárjának {2} aktív pontja van
 Safety function {} has no subsystems	A(z) {} biztonsági funkciónak nincsenek alrendszerei
 Safety function {} reaches PL {}, PL {} is required	A(z) {} biztonsági funkció PL {} szintet ér el, PL {} szükséges
 Safety function {}: {}	{} biztonsági funkció: {}
@@ -2290,6 +2292,7 @@ Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
 Tessellation quality of imported 3D models	Importált 3D-modellek tesszellációs minősége
 Text file	Szövegfájl
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Minden oldal könyvjelzőjének szövege a szövegmezők helyőrzőivel, pl. {sheet} {page.description}; {prop:…} az oldal vagy a projekt bármely tulajdonságához (alapértelmezés: az oldal teljes neve és a leírás)
 Text sizes are heights of the capitals (ISO 3098)	A szövegméretek a nagybetűk magasságai (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	További elhelyezések szövegei elvetve, mert a funkcióiknak más szövegük van: {}
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
@@ -2511,7 +2514,6 @@ Through-beam sensor, 3-wire	Egyutas fénysorompó, 3 vezetékes
 Through-beam sensor, 4-wire	Egyutas fénysorompó, 4 vezetékes
 Through-beam transmitter	Egyutas fénysorompó adója
 Thyristor	Tirisztor
-Tightening torque	Meghúzási nyomaték
 Tilted on a flat roof	Döntve lapostetőn
 Time a key point stays marked after the pointer left it	Az idő, ameddig egy kulcspont jelölve marad, miután a mutató elhagyta
 Time function	Időfunkció
@@ -2619,6 +2621,7 @@ Unknown mounting point: {}	Ismeretlen szerelési pont: {}
 Unknown object: {}	Ismeretlen objektum: {}
 Unknown order of the bookmarks: {}	A könyvjelzők ismeretlen elrendezése: {}
 Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
+Unknown placeholder {} in the text of the bookmarks	Ismeretlen helyőrző a könyvjelzők szövegében: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'

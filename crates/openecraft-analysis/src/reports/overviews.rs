@@ -72,6 +72,7 @@ pub(super) fn parts_list(prj: &Project, idx: &Index, wiring: &[RoutedWire], conn
         (tr_const!("Description"), 2.8),
         (tr_const!("Assembly"), 1.4),
     ]);
+    t.other_tag_columns = vec![0];
     t.device_link_columns = vec![0];
     let missing = missing_part();
     for u in used_parts(prj, idx, wiring, conns) {
@@ -121,6 +122,7 @@ pub(super) fn plug_overview(prj: &Project, nl: &Netlist, open: &Netlist) -> Tabl
         (tr_const!("Parts"), 1.6),
         (tr_const!("Pages"), 1.0),
     ]);
+    t.other_tag_columns = vec![0, 5];
     for (plug, rows) in plugs::all_rows(prj, &openecraft_core::netlist::as_drawn(prj, nl), open) {
         let connected = rows.iter().filter(|r| !r.socket.is_empty() || !r.pin.is_empty()).count();
         let unused = rows.iter().filter(|r| r.pins.is_empty()).count();
@@ -167,6 +169,7 @@ pub(super) fn assembly_overview(prj: &Project, idx: &Index, wiring: &[RoutedWire
         (tr_const!("Order number"), 1.4),
         (tr_const!("Devices"), 1.8),
     ]);
+    t.other_tag_columns = vec![8];
     let missing = missing_part();
     let mut used: BTreeMap<String, Whole> = BTreeMap::new();
     for u in used_parts(prj, idx, wiring, conns).into_iter().filter(|u| u.within.is_empty()) {
@@ -212,6 +215,7 @@ pub(super) fn plc_card_overview(prj: &Project, idx: &Index) -> Table {
         (tr_const!("Output bytes"), 0.8),
         (tr_const!("Page"), 1.0),
     ]);
+    t.other_tag_columns = vec![0];
     let mut rows: Vec<(String, plc_hw::Module)> = plc::cards(prj).iter().map(|card| (plc_hw::station_of(prj, card).map(|s| s.name.clone()).unwrap_or_default(), plc_hw::card_module(prj, card))).collect();
     // Cards of no station last.
     rows.sort_by(|(a, m), (b, n)| a.is_empty().cmp(&b.is_empty()).then_with(|| natural_cmp(a, b)).then_with(|| (m.rack, m.slot).cmp(&(n.rack, n.slot))).then_with(|| natural_cmp(&m.card, &n.card)));

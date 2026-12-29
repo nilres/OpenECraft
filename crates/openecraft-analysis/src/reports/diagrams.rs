@@ -141,6 +141,7 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
         (tr_const!("Function text"), 1.6),
         (tr_const!("Location"), 0.8),
     ]);
+    t.other_tag_columns = vec![0, 4, 5, 8, 9];
     let addresses = super::addresses_by_net(prj, nl);
     let shown = Shown::new(prj, conns);
     let mut at: std::collections::HashMap<PinRef, Vec<(PinRef, &Connection)>> = Default::default();
@@ -204,6 +205,7 @@ pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
     cols.extend(part_cols.iter().map(|c| (c.0, c.1)));
     cols.extend([(tr_const!("Mounting"), 0.8), (tr_const!("Position (mm)"), 0.9), (tr_const!("Size (mm)"), 0.9), (tr_const!("Length (mm)"), 0.7)]);
     let mut t = Table::with_widths(&cols);
+    t.other_tag_columns = vec![2];
     for e in &prj.layout.enclosures {
         // The devices, then the rails, ducts and busbars to cut to length with their
         // cross-section (width × height) and cut length; in the order of their numbers.

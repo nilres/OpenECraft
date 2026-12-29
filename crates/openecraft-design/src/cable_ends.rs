@@ -40,7 +40,7 @@ fn found(prj: &Project, rule: &EndRule, [a, b]: [&SymbolInst; 2]) -> Option<usiz
         Ordering::Greater => Some(1),
     };
     match rule.by {
-        EndBy::Terminal => one(&|s| prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Terminal | Func::Plug(_)))),
+        EndBy::Terminal => one(&|s| s.is_piece() || prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Terminal | Func::Plug(_)))),
         EndBy::Letters => one(&|s| letters_of(&Dt::parse(&s.tag).name).is_some_and(|l| rule.letters.split_whitespace().any(|r| r.eq_ignore_ascii_case(&l)))),
         // A device without a tag has no place among the others.
         EndBy::Structure | EndBy::Tag if a.tag.is_empty() || b.tag.is_empty() => None,

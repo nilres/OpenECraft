@@ -318,3 +318,114 @@ fn what_another_program_may_miss_is_listed() {
     assert_eq!(found.len(), 4, "{text:?}");
     assert!(text[0].contains("PLC1") && text[1].contains("-A1") && text[2].contains("1 points") && text[3].contains("Start"), "{text:?}");
 }
+
+/// Roadmap F10.8: the parts of an import are found by their type designation, also with placeholders or other blanks.
+#[test]
+fn parts_are_found_by_placeholders_and_whatever_their_blanks() {
+    let part = |number: &str, order: &str| crate::parts::Part { number: number.into(), order_number: order.into(), group: "PLC".into(), ..Default::default() };
+    let with = |parts: Vec<crate::parts::Part>| {
+        let mut prj = Project { parts, ..Default::default() };
+        let res = import(&mut prj, TIA_EXPORT).unwrap();
+        (prj.plc_cards["DI 32x24VDC HF_1"].device.clone(), res.missing_parts)
+    };
+    let (device, missing) = with(Vec::new());
+    assert_eq!((device.as_str(), missing.len()), ("6ES7 521-1BL00-0AB0", 2), "each missing part once: {missing:?}");
+    let (device, missing) = with(vec![part("ANY", "6ES7 521-1B?00-*"), part("OTHER", "6ES7 5*")]);
+    assert_eq!((device.as_str(), missing.is_empty()), ("ANY", true), "the first that fits");
+    assert_eq!(with(vec![part("ANY", "6ES7 521-*"), part("DI32", "6ES7 521-1BL00-0AB0")]).0, "DI32", "the same designation before a placeholder");
+    assert_eq!(with(vec![part("BLANKS", "6ES7521-1BL00-0AB0")]).0, "BLANKS");
+    assert_eq!(with(vec![part("CASE", "6es7 521-1BL00-0AB0")]).0, "6ES7 521-1BL00-0AB0", "upper and lower case count");
+}
+
+#[test]
+fn a_part_added_later_takes_the_place_of_the_device_made_from_the_file() {
+    let mut prj = Project::default();
+    assert_eq!(import(&mut prj, TIA_EXPORT).unwrap().missing_parts.len(), 2);
+    assert_eq!(import(&mut prj, TIA_EXPORT).unwrap().missing_parts.len(), 2, "still missing the second time");
+    prj.parts.push(crate::parts::Part { number: "DI32".into(), order_number: "6ES7 521-1BL00-0AB0".into(), group: "PLC".into(), ..Default::default() });
+    assert_eq!(import(&mut prj, TIA_EXPORT).unwrap().missing_parts, ["6ES7 515-2AM02-0AB0"]);
+    assert_eq!(prj.plc_cards["DI 32x24VDC HF_1"].device, "DI32");
+}
+
+#[test]
+fn an_import_overwrites_nothing_with_nothing_and_names_what_the_file_lacks() {
+    let mut prj = Project::default();
+    import(&mut prj, TIA_EXPORT).unwrap();
+    let id = prj.plc.stations[0].id;
+    (prj.plc.stations[0].comment, prj.plc.stations[0].scheme, prj.plc.stations[0].device_number) = ("Hall 3".into(), Scheme::Iec, 7);
+    prj.plc.stations[0].tag = "-A0".into();
+    prj.plc_cards.insert("-A9".into(), PlcCard { station: id, slot: "9".into(), ..Default::default() });
+    let res = import(&mut prj, TIA_EXPORT).unwrap();
+    let st = &prj.plc.stations[0];
+    assert_eq!((st.comment.as_str(), st.scheme, st.device_number, st.tag.as_str(), st.address.as_str()), ("Hall 3", Scheme::Iec, 7, "-A0", "192.168.0.10"));
+    assert_eq!(res.not_in_file, ["-A9"]);
+    assert!(prj.plc_cards.contains_key("-A9"));
+    assert!(propose(&prj, TIA_EXPORT).unwrap().notes.iter().any(|n| n.contains("-A9")));
+}
+
+/// A project in English with German and French, one function text of which is translated.
+fn translated() -> (Project, String) {
+    let mut prj = configured();
+    prj.languages.targets = vec!["de-de".into(), "fr".into()];
+    let text = crate::plc::tags(&prj, &Netlist::build(&prj, true)).into_iter().map(|(_, p)| p.function_text).find(|t| !t.is_empty() && !t.contains('\n')).unwrap();
+    prj.languages.set(&text, "de-de", "Übersetzt");
+    (prj, text)
+}
+
+/// Roadmap F10.8: a function text is in the file in all languages it has, its value in the one that is asked for.
+#[test]
+fn function_texts_go_out_in_all_languages_and_come_back() {
+    let (prj, text) = translated();
+    let nl = Netlist::build(&prj, true);
+    let comments = |file: &str| {
+        let root = xml::parse(file).unwrap();
+        let tags = root.descendants("InternalElement").into_iter().filter(|e| role_of(e) == "Tag").map(FileText::of_tag).collect::<Vec<_>>();
+        tags.into_iter().map(|t| (t.value, t.languages)).collect::<Vec<_>>()
+    };
+    let plain = export(&prj, &nl);
+    let (value, languages) = comments(&plain).into_iter().find(|(_, l)| !l.is_empty()).unwrap();
+    assert!(value.ends_with(&text));
+    assert_eq!(languages.iter().map(|(l, _)| l.as_str()).collect::<Vec<_>>(), ["en", "de-DE"], "French has no translation");
+    assert!(languages[1].1.ends_with(" Übersetzt"), "with the card before it");
+    let german = export_with(&prj, &nl, &Options { language: "de".into(), ..Default::default() }).unwrap();
+    assert!(comments(&german).iter().any(|(v, _)| v.ends_with(" Übersetzt")));
+    assert!(export_with(&prj, &nl, &Options { language: "it".into(), ..Default::default() }).is_err());
+
+    for file in [&plain, &german] {
+        let mut back = prj.clone();
+        back.languages.dictionary.clear();
+        let res = import(&mut back, file).unwrap();
+        assert_eq!((res.texts, res.translations), (0, 1), "the English texts are found whatever the value is in");
+        assert_eq!(back.languages.dictionary, prj.languages.dictionary);
+        let again = import(&mut back, file).unwrap();
+        assert_eq!((again.translations, again.translations_kept.len()), (0, 0));
+    }
+}
+
+#[test]
+fn an_import_keeps_translations_and_names_what_it_does_not_take() {
+    let (prj, text) = translated();
+    let file = export(&prj, &Netlist::build(&prj, true));
+    let mut other = prj.clone();
+    other.languages.set(&text, "de-de", "Anders");
+    let res = import(&mut other, &file).unwrap();
+    assert_eq!((res.translations, res.translations_kept), (0, vec!["Übersetzt (de-de)".to_string()]));
+    assert_eq!(other.languages.translate(&text, "de-de"), "Anders");
+    let notes = propose(&other, &file).unwrap().notes;
+    assert!(notes.iter().any(|n| n.contains("Übersetzt (de-de)")), "{notes:?}");
+    other.languages.targets = vec!["fr".into()];
+    assert_eq!(import(&mut other, &file).unwrap().other_languages, ["de-DE"]);
+}
+
+/// A file of one language that is not the source language translates the texts the points have.
+#[test]
+fn a_file_in_another_language_brings_translations() {
+    let (prj, text) = translated();
+    let plain = Project { languages: Languages { targets: Vec::new(), ..prj.languages.clone() }, ..prj.clone() };
+    let file = export(&plain, &Netlist::build(&plain, true)).replace(&text, "Auf Deutsch");
+    let mut back = prj.clone();
+    back.languages.dictionary.clear();
+    let res = import_in(&mut back, &file, "de").unwrap();
+    assert_eq!((res.texts, back.languages.translate(&text, "de-de")), (0, "Auf Deutsch".to_string()));
+    assert!(import_in(&mut back, &file, "it").is_err());
+}

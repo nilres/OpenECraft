@@ -245,3 +245,33 @@ fn wired_wires_are_checked_under_the_name_of_the_user() {
     assert!(crate::test_steps::texts_seen(&ctx, |ui| _ = st.workbench(ui, &session.prj, &session.analysis, &mut panel)).iter().all(|t| t != "Correct"));
     assert!(CheckFilter::ToCheck.shows(Check::ToCheck) && !CheckFilter::All.shows(Check::NotWired) && CheckFilter::Wrong.shows(Check::Wrong) && !CheckFilter::Checked.shows(Check::ToCheck));
 }
+
+#[test]
+fn a_code_selects_its_wire_and_the_next_one_when_it_comes_again() {
+    let session = demo(openecraft_core::sample::demo_project());
+    let (prj, an) = (&session.prj, &session.analysis);
+    let (mut st, mut panel) = (WiringUi::default(), PanelUi::default());
+    let count = |code: &str| openecraft_harness_formats::workshop_code::wires(prj, an, code).len();
+    let devices = an.wiring.iter().map(|w| w.from.rsplit_once(':').unwrap().0);
+    let device = devices.max_by_key(|d| count(d)).unwrap();
+    let hits = count(device);
+    assert!(hits > 1);
+    let mut seen = std::collections::BTreeSet::new();
+    for _ in 0..hits {
+        st.find(prj, an, &mut panel, device);
+        st.sync(prj, an, &mut panel);
+        seen.insert(st.current.clone().unwrap());
+    }
+    assert_eq!(seen.len(), hits);
+    // Nothing has the code: the current wire stays.
+    let current = st.current.clone();
+    st.find(prj, an, &mut panel, "no such code");
+    assert_eq!(st.current, current);
+    // The wires of another enclosure than the one shown are found too.
+    if prj.layout.enclosures.len() > 1 {
+        let w = an.wiring.last().unwrap();
+        st.enclosure = (0..prj.layout.enclosures.len()).find(|e| !w.in_enclosure(*e));
+        st.find(prj, an, &mut panel, &w.from);
+        assert!(st.current.as_ref().is_some_and(|(a, b)| *a == w.from || *b == w.from));
+    }
+}

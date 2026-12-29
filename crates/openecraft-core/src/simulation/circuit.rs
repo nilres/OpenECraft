@@ -565,9 +565,10 @@ impl Builder<'_> {
             let protection = match d.drive {
                 Drive::Protection => crate::protection::of_device(self.prj, &d.tag),
                 Drive::Overload => {
-                    let own = crate::ratings::OwnRatings::of(self.prj, &d.tag, FnKind::Overload);
-                    let parts = crate::sizing::device_parts(self.prj, &d.tag).into_iter().map(Some).chain([None]);
-                    parts.filter_map(|p| own.on(p)).find_map(|p| crate::protection::Protection::of_part(&p, FnKind::MotorProtection))
+                    // At the highest current it can be set to, or the one it is set to.
+                    let current = crate::sizing::overload_setting(self.prj, &d.tag).map(|x| format!("{} A", x.1));
+                    let parts = crate::sizing::device_parts(self.prj, &d.tag).into_iter().map(|p| p.into_owned()).chain([Default::default()]);
+                    current.and_then(|current| parts.map(|p| crate::parts::Part { current: current.clone(), ..p }).find_map(|p| crate::protection::Protection::of_part(&p, FnKind::MotorProtection)))
                 }
                 _ => None,
             };

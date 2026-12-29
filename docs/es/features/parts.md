@@ -204,6 +204,10 @@ rápido.
   la puerta. *Abertura* es la profundidad a la que entra el conductor: la longitud de las
   punteras la sigue. En la columna CSV están detrás de los límites de los hilos:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  La *Longitud de pelado* es la del conductor para el borne: un extremo desnudo se pela así, y donde
+  no se conoce la abertura una puntera es como mucho igual de larga. El *Par de apriete* mínimo y máximo de su
+  tornillo, en Nm, se muestra en el asistente de cableado. Ambos vienen con los artículos de EPLAN; en la
+  columna CSV están al final: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Gráficos y modelos 3D
 
@@ -272,6 +276,7 @@ una sala.
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que
   proporcionan los artículos, artículos que faltan en el proyecto).
+  Un símbolo del proyecto cuenta como el integrado del que es copia, un contacto dibujado por uno mismo como un contacto de su tipo.
 - **Selección de dispositivo en la línea de comandos / MCP:** `select_part` hace de un
   artículo el artículo principal de un dispositivo y asigna sus plantillas de función a
   las funciones colocadas: una función conserva la plantilla de sus designaciones de

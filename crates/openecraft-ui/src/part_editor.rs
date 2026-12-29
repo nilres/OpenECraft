@@ -1321,7 +1321,7 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
     if own {
         let mut remove = None;
         egui::ScrollArea::horizontal().id_salt("pcp_h").auto_shrink([false, true]).show(ui, |ui| {
-            egui::Grid::new("pcp").num_columns(14).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+            egui::Grid::new("pcp").num_columns(16).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
                 ui.label("");
                 for h in [tr("Designation"), "X", "Y", "Z", tr("Wire leaves")] {
                     ui.label(RichText::new(h).strong());
@@ -1332,6 +1332,8 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
                 ui.label(RichText::new(tr("Max. mm²")).strong()).on_hover_text(tr("Largest conductor the clamp takes (0: not known)"));
                 ui.label(RichText::new(tr("Wires")).strong()).on_hover_text(tr("Most wires the clamp takes (0: not known)"));
                 ui.label(RichText::new(tr("Opening")).strong()).on_hover_text(tr("How deep the opening for the conductor is from the connection point: a longer ferrule looks out of it (0: not known, taken as 8 mm)"));
+                ui.label(RichText::new(tr("Stripping length")).strong()).on_hover_text(tr("How far a conductor is stripped for the clamp (0: not known)"));
+                ui.label(RichText::new(tr("Tightening torque")).strong()).on_hover_text(tr("Least and greatest tightening torque of the screw of the clamp (0: not known)"));
                 ui.label("");
                 ui.end_row();
                 for (i, c) in part.connection_points.iter_mut().enumerate() {
@@ -1353,7 +1355,14 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
                     ui.add(egui::DragValue::new(&mut c.min_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
                     ui.add(egui::DragValue::new(&mut c.max_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
                     ui.add(egui::DragValue::new(&mut c.max_wires).range(0..=99).clamp_existing_to_range(false));
-                    ui.add(egui::DragValue::new(&mut c.depth).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false).max_decimals(1).suffix(" mm"));
+                    for length in [&mut c.depth, &mut c.strip] {
+                        ui.add(egui::DragValue::new(length).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false).max_decimals(1).suffix(" mm"));
+                    }
+                    ui.horizontal(|ui| {
+                        for torque in [&mut c.min_torque, &mut c.max_torque] {
+                            ui.add(egui::DragValue::new(torque).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2).suffix(" Nm"));
+                        }
+                    });
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }

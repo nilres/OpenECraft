@@ -97,6 +97,7 @@ Accuracy	Přesnost
 Accuracy class	Třída přesnosti
 Activate option {} first: it hides content of these pages	Nejprve aktivujte volbu {}: skrývá obsah těchto stránek
 Activate option {} in the target project first	Nejprve aktivujte volbu {} v cílovém projektu
+Active channel of a safety pair	Aktivní kanál bezpečnostního páru
 Active representation types	Aktivní typy zobrazení
 Actuated by	Ovládáno
 Actuation	Ovládání
@@ -222,7 +223,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Budova (podlaží a místnosti jako umístění)
 Building 1	Budova 1
 Buildings, levels and shafts	Budovy, podlaží a šachty
-Bundle	Svazek
 Bundle list	Seznam svazků
 Bundle {}	Svazek {}
 Bundle Ø {} mm	Ø svazku {} mm
@@ -1979,6 +1979,8 @@ Safe torque off (STO)	Bezpečně vypnutý moment (STO)
 Safety	Bezpečnost
 Safety and security	Bezpečnost a ochrana
 Safety category	Bezpečnostní kategorie
+Safety channel pair {} of card {} has no active point	Pár bezpečnostních kanálů {} karty {} nemá žádný aktivní bod
+Safety channel pair {} of card {} has {} active points	Pár bezpečnostních kanálů {} karty {} má {} aktivní body
 Safety function {} has no subsystems	Bezpečnostní funkce {} nemá žádné subsystémy
 Safety function {} reaches PL {}, PL {} is required	Bezpečnostní funkce {} dosahuje PL {}, požadováno je PL {}
 Safety function {}: {}	Bezpečnostní funkce {}: {}
@@ -2294,6 +2296,7 @@ Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
 Tessellation quality of imported 3D models	Kvalita teselace importovaných 3D modelů
 Text file	Textový soubor
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text záložky každé stránky se zástupnými symboly rohových razítek, např. {sheet} {page.description}; {prop:…} pro libovolnou vlastnost stránky nebo projektu (výchozí: úplný název stránky a popis)
 Text sizes are heights of the capitals (ISO 3098)	Velikosti textů jsou výšky velkých písmen (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texty dalších umístění zahozeny, protože jejich funkce mají jiné: {}
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
@@ -2515,7 +2518,6 @@ Through-beam sensor, 3-wire	Jednocestná závora, 3vodičová
 Through-beam sensor, 4-wire	Jednocestná závora, 4vodičová
 Through-beam transmitter	Vysílač jednocestné závory
 Thyristor	Tyristor
-Tightening torque	Utahovací moment
 Tilted on a flat roof	Skloněně na ploché střeše
 Time a key point stays marked after the pointer left it	Doba, po kterou zůstane klíčový bod označen poté, co jej ukazatel opustil
 Time function	Časová funkce
@@ -2623,6 +2625,7 @@ Unknown mounting point: {}	Neznámý montážní bod: {}
 Unknown object: {}	Neznámý objekt: {}
 Unknown order of the bookmarks: {}	Neznámé uspořádání záložek: {}
 Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
+Unknown placeholder {} in the text of the bookmarks	Neznámý zástupný symbol {} v textu záložek
 Unknown revision	Neznámá revize
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown symbol '{}'	Neznámý symbol '{}'
