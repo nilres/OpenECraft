@@ -645,10 +645,13 @@ fn rename_page_structure_changes_the_pages_given_and_their_functions() {
     }
     prj.sync_structure_ids();
     let args = json!({ "aspect": "function", "id": "A1", "new_id": "A3", "pages": "1,3" });
-    let run = |args: Value| {
-        let (mut h, mut work) = (openecraft_core::history::History::new(&prj), prj.clone());
-        p.run_txn(p.command("rename_page_structure").unwrap(), &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).map(|answer| (answer, work, h.log().entries().len()))
+    let run_on = |prj: &Project, name: &str, args: Value| {
+        let (mut h, mut work) = (openecraft_core::history::History::new(prj), prj.clone());
+        p.run_txn(p.command(name).unwrap(), &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).map(|answer| (answer, work, h.log().entries().len()))
     };
+    // A command that only reads settles the ids of the new project: what changes from here on is the rename's.
+    let prj = run_on(&prj, "list_structure", json!({})).unwrap().1;
+    let run = |args: Value| run_on(&prj, "rename_page_structure", args);
     let (answer, after, _) = run(args.clone()).unwrap();
     let answer = serde_json::to_value(answer).unwrap().to_string();
     assert!(answer.contains(r#""from":"=A1-K1""#) && answer.contains(r#""to":"=A3-K1""#), "{answer}");
@@ -656,7 +659,6 @@ fn rename_page_structure_changes_the_pages_given_and_their_functions() {
     let mut dry = args;
     dry["dry_run"] = json!(true);
     let (_, after, steps) = run(dry).unwrap();
-    let tags = |prj: &Project| prj.pages.iter().map(|p| (p.function.clone(), p.symbols[0].tag.to_string())).collect::<Vec<_>>();
-    assert_eq!((tags(&after), steps), (tags(&prj), 0), "a dry run makes no step");
+    assert_eq!((after, steps), (prj.clone(), 0), "a dry run changes nothing");
     assert!(run(json!({ "aspect": "function", "id": "A1", "new_id": "A3", "pages": "3" })).unwrap_err().contains("=A1"));
 }
