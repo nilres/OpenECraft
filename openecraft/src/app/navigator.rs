@@ -208,7 +208,7 @@ impl App {
         let (window, esc) = self.dialogs.window(ctx, tr("Filter of the navigator"), "view_filter", None);
         let mut open = !esc;
         let mut save = false;
-        window.open(&mut open).resizable(true).default_width(520.0).show(ctx, |ui| save = st.ui(ui, &self.session.prj));
+        window.open(&mut open).resizable(true).default_width(520.0).show(ctx, |ui| save = st.ui(ui, &self.session, &self.plugins));
         if save {
             match st.save(&mut self.session, &self.plugins) {
                 Ok(name) => {

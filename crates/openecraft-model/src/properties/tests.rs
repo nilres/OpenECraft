@@ -115,3 +115,26 @@ fn another_number_of_cores_has_no_pairs() {
     set(&mut prj, &cable, "cable.cores", "1 2 3").unwrap();
     assert_eq!((prj.cables[0].cores.as_str(), prj.cables[0].core_pairs.as_str()), ("1 2 3", ""));
 }
+
+/// The data of the bus ports a function shows can be written beside it (F10.3).
+#[test]
+fn a_function_has_the_data_of_the_bus_ports_it_shows() {
+    use crate::model::devdesc::BusKind;
+    use crate::model::plc_hw::{BusPort, BusSystem, PortNet, Station};
+    use crate::model::{Page, SymbolInst};
+    let mut prj = Project { pages: vec![Page::default()].into(), ..Default::default() };
+    for (id, sym, tag, pin) in [(11, "coil", "-T1", "A1"), (12, "no", "-T1", "X1 P2"), (13, "no", "-T1", "13"), (14, "coil", "-A0", "A1")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), pins: vec![pin.into()], ..Default::default() });
+    }
+    prj.plc.networks.push(BusSystem { id: 1, name: "PN".into(), kind: BusKind::Profinet, ..Default::default() });
+    let port = |id: u64, name: &str, address: &str| BusPort { id, device: "-T1".into(), name: name.into(), kind: BusKind::Profinet, bus: 1, address: address.into(), net: PortNet { subnet_mask: "255.255.255.0".into(), ..Default::default() }, ..Default::default() };
+    prj.plc.ports = vec![port(2, "X1 P1", "10.0.0.1"), port(3, "X1 P2", "10.0.0.2")];
+    prj.plc.stations.push(Station { id: 4, name: "CPU".into(), tag: "-A0".into(), bus: 1, address: "10.0.0.9".into(), ..Default::default() });
+    let of = |id: u64, key: &str| get(&prj, &Object::Function(id), key);
+    assert_eq!(of(11, "function.bus_address"), "10.0.0.1; 10.0.0.2", "a main function that names no port shows all");
+    assert_eq!((of(11, "function.bus_network").as_str(), of(11, "function.bus_subnet_mask").as_str()), ("PN", "255.255.255.0"), "each value once");
+    assert_eq!(of(12, "function.bus_address"), "10.0.0.2");
+    assert_eq!(of(12, "function.bus_system"), BusKind::Profinet.title());
+    assert_eq!(of(13, "function.bus_address"), "", "a contact that is no port shows none");
+    assert_eq!((of(14, "function.bus_address").as_str(), of(14, "function.bus_network").as_str()), ("10.0.0.9", "PN"));
+}

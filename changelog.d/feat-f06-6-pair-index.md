@@ -1,0 +1,1 @@
+- **Pair index of a connection:** a connection definition point can name the core pair its connection belongs to (`pair` of its commands). Assigning and reassigning the cores of a cable keep to it, and the check of the cable cores reports a connection on a core of another pair.

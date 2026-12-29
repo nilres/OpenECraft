@@ -181,6 +181,31 @@ fn a_chain_runs_on_from_the_first_page_and_back_from_the_last_whatever_the_arrow
     assert_eq!(ids(last), [first]);
 }
 
+/// Issue #2564: the last page of a chain has a point that comes in and one that goes on to a page not drawn yet.
+#[test]
+fn a_last_page_with_points_of_both_directions_keeps_them_apart() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Schematic));
+    let mut put = |page: usize, x: f32, rot: u8| {
+        let id = prj.new_id();
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(x, 100.0), rot, label: "L1".into(), ..Default::default() });
+        id
+    };
+    // rot 3: the arrow points right (outgoing), rot 1: left (incoming).
+    let (from, out1, in2, out2) = (put(0, 20.0, 1), put(0, 380.0, 3), put(1, 20.0, 1), put(1, 380.0, 3));
+    prj.xref.interruptions = InterruptionMode::Chain;
+    let idx = Index::build(&prj);
+    let ids = |me: u64| idx.interruption_targets(&prj, "L1", me).iter().map(|l| l.sym_id).collect::<Vec<_>>();
+    assert_eq!(ids(out1), [in2], "not the point that goes on");
+    assert_eq!(ids(in2), [out1], "not the point that comes in on the first page");
+    assert!(ids(out2).is_empty() && ids(from).is_empty());
+    let issues = openecraft_analysis::checked_analysis(&prj).issues;
+    let mut open: Vec<u64> = issues.iter().filter(|i| i.message().contains("no counterpart")).filter_map(|i| Some(i.target?.1)).collect();
+    open.sort_unstable();
+    assert_eq!(open, [from, out2]);
+}
+
 /// A coil on a schematic page (0), and on a schematic page of a type that is not analysed (1) and an overview page of one
 /// that is (2): its contact, another coil, an interruption point and a single-line breaker.
 fn typed_pages() -> Project {

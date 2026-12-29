@@ -225,6 +225,12 @@ is one the part does not have, and a line below the cores names those of the par
 unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
 each core and `missing`.
 
+*Alternative cross-section* in the properties of a cable holds a second value in another unit, such as `16 AWG` beside
+`1.5 mm²`. It is typed in, and neither the sizing nor the choice of parts reads it. Report definitions of your own and views read it as
+`cable.alternative_cross_section`. The cable in short comes from its data: `cable.size` (`4G1.5 mm²` with a protective core, else
+`4x1.5 mm²`), `cable.type_size` with the type before it unless the type names the size already, and `cable.size_length` and
+`cable.type_size_length` with the length in the unit of cable lengths. Without cores or a cross-section the size stays empty.
+
 The *Rated voltage* of a cable is that of its part, or the one entered in the window *Cables* (`set_cable --voltage "300/500 V"`);
 of two values the one between the conductors counts. Choosing another part that states a voltage clears the entry. The check
 *Rated voltage of cables* and the cable navigator compare it with the voltages of the potentials the cable carries: one
@@ -252,6 +258,10 @@ is one of that cable and gives its free cores to the other connections.
 cores, without the protective conductor. Entering the cores as `2x2x0.5` does it too, and so does a cable part whose data names them
 (`Core pairs: 1 1 2 2`). The property *Core pairs* of the cable takes any other division. Each core shows its pair in the
 navigator, and the check `cable_cores` reports a pair with a single core.
+
+*Core pair* in the properties of a connection definition point (`pair` of its commands) names the pair its connection belongs to: Reassign cores,
+Collect connections and a definition line put it on a core of that pair only, and `cable_cores` reports a core of another pair. Left empty,
+any core will do.
 
 **Collect connections** in the same menu finds the wires beside a cable: connections on no cable, in no
 harness and no jumper, that run between the same two devices as a drawn connection of the cable. Each gets

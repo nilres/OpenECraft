@@ -17,6 +17,7 @@ use serde_json::Value;
 
 /// Fields that look like a tag by their name and are none (or are text on purpose).
 const NOT_VISITED: &[(&str, &str)] = &[
+    ("UnknownValue.at", "the way to a value by ids, part numbers and pins, no device tag"),
     ("ObjectName.name", "the own part of a tag in the store form only: rows made when a project is written, never in memory"),
     ("ObjectName.verbatim", "a tag in the store form only: rows made when a project is written, never in memory"),
     ("Rowless.devices", "tags of ids without a row, made while a file is read and never kept"),
