@@ -600,7 +600,8 @@ schwächen sie ab.
 Die Aufbauprüfungen vergleichen auch die Verlustleistung der oberen und der unteren
 Hälfte des Gehäuses, gleich auf welcher Seite die Betriebsmittel sitzen; ein Betriebsmittel über der
 Mitte zählt nach seiner Höhe in beiden. Ein Unterschied ab 25 % ihrer Summe wird als
-*Ungleich* gemeldet, mit den Betriebsmitteln der Hälfte, die mehr abgibt. Der Grenzwert steht
+*Ungleich* gemeldet, mit den Betriebsmitteln der Hälfte, die mehr abgibt, außer die Verlustleistung erwärmt das
+Gehäuse um weniger als 1 K. Der Grenzwert steht
 unter *Aufbauprüfungen* als *Hälften auseinander um weniger als*
 (`panel_rules --loss_difference 30`, 0: nicht geprüft). Ohne Verlustleistung, mit Betriebsmitteln
 ohne Daten oder mit einer zusätzlichen Verlustleistung, die keinen Platz hat, ist das

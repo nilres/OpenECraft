@@ -196,6 +196,7 @@ fn balance_json(b: &thermal::Balance, limit: f32) -> Value {
         "lower_w": round(b.lower),
         "difference_percent": b.difference().map(round),
         "limit_percent": limit,
+        "rise_k": round(b.rise),
         "devices_without_data": b.without_data,
         "power_loss_without_place_w": round(b.without_place),
     })

@@ -500,6 +500,7 @@ fn balance_line(ui: &mut egui::Ui, b: &panel::thermal::Balance, limit: f32) {
         match b.state(limit) {
             BalanceState::Even => ui.label(tr("Even")),
             BalanceState::Unequal => ui.colored_label(crate::style::lock(), tr("Unequal")),
+            BalanceState::Negligible => ui.weak(tr("Unequal, but too little to matter")),
             BalanceState::NotVerified => ui.weak(tr("Not verified")),
             BalanceState::NotChecked => ui.weak(tr("Not checked")),
         }

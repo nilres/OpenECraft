@@ -263,6 +263,9 @@ pub fn device_temperatures(prj: &Project, e: &Enclosure, map: &HeatMap) -> Vec<D
         .collect()
 }
 
+/// Least warming of the enclosure by its devices from which unequal halves matter, K.
+pub const BALANCE_RISE: f32 = 1.0;
+
 /// Power loss of the upper and the lower half of an enclosure. A half that gives off much more than the other makes a
 /// hot spot.
 #[derive(Clone, Debug, PartialEq)]
@@ -274,6 +277,8 @@ pub struct Balance {
     pub without_data: Vec<String>,
     /// Extra loss of the climate settings, which has no place, W.
     pub without_place: f32,
+    /// How much the loss of both halves warms the enclosure without cooling, K.
+    pub rise: f32,
     /// Items with at least half their loss in the half that has more.
     pub items: Vec<u64>,
 }
@@ -283,6 +288,8 @@ pub struct Balance {
 pub enum BalanceState {
     Even,
     Unequal,
+    /// Unequal, but the loss is too small to warm the enclosure ([`BALANCE_RISE`]).
+    Negligible,
     /// Even as far as known, but some of the power loss is unknown or has no place, or there is none at all.
     NotVerified,
     /// The limit is 0.
@@ -294,6 +301,7 @@ impl BalanceState {
         match self {
             BalanceState::Even => "even",
             BalanceState::Unequal => "unequal",
+            BalanceState::Negligible => "negligible",
             BalanceState::NotVerified => "not_verified",
             BalanceState::NotChecked => "not_checked",
         }
@@ -309,10 +317,11 @@ impl Balance {
 
     /// The state against a limit in % ([`super::PanelRules::loss_difference`]).
     pub fn state(&self, limit: f32) -> BalanceState {
+        let known = self.without_data.is_empty() && self.without_place <= 0.0;
         match self.difference() {
             _ if limit <= 0.0 => BalanceState::NotChecked,
-            Some(d) if d >= limit => BalanceState::Unequal,
-            Some(_) if self.without_data.is_empty() && self.without_place <= 0.0 => BalanceState::Even,
+            Some(d) if d >= limit && self.rise >= BALANCE_RISE => BalanceState::Unequal,
+            Some(d) if known => if d >= limit { BalanceState::Negligible } else { BalanceState::Even },
             _ => BalanceState::NotVerified,
         }
     }
@@ -324,7 +333,7 @@ pub fn balance(prj: &Project, e: &Enclosure) -> Option<Balance> {
     if e.is_room() || e.is_assembly() || e.height <= 0.0 {
         return None;
     }
-    let mut out = Balance { upper: 0.0, lower: 0.0, without_data: Vec::new(), without_place: e.climate.extra_loss.max(0.0), items: Vec::new() };
+    let mut out = Balance { upper: 0.0, lower: 0.0, without_data: Vec::new(), without_place: e.climate.extra_loss.max(0.0), rise: 0.0, items: Vec::new() };
     let mut losses = std::collections::BTreeMap::new();
     for d in climate::placed_losses(prj, e) {
         match d.loss {
@@ -344,6 +353,7 @@ pub fn balance(prj: &Project, e: &Enclosure) -> Option<Balance> {
         out.lower += loss * (1.0 - above);
         placed.push((i.id, above));
     }
+    out.rise = climate::rise_without_cooling(e, out.upper + out.lower);
     let up = out.upper > out.lower;
     out.items = placed.into_iter().filter(|(_, above)| if up { *above >= 0.5 } else { *above <= 0.5 }).map(|(id, _)| id).collect();
     Some(out)

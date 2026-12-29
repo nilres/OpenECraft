@@ -124,7 +124,7 @@ fn halves(a: f32, b: f32) -> Project {
     prj.devices.insert("-T2".into(), second);
     prj.devices.remove("-A1");
     let items = [device(1, "-T1", "PS", 100.0, a), device(2, "-T2", "PS", 300.0, b)];
-    prj.layout.enclosures[0].items = items.into_iter().map(|i| PanelItem { face: Face::Door, ..i }).collect::<Vec<_>>().into();
+    prj.layout.enclosures[0].items = items.into_iter().map(|i| PanelItem { face: Face::Door, ..i }).collect();
     prj
 }
 
@@ -146,6 +146,18 @@ fn the_halves_of_an_enclosure_are_compared() {
     assert!((b.upper - 50.0).abs() < 1e-3 && (b.lower - 30.0).abs() < 1e-3, "{b:?}");
     assert_eq!((b.state(25.0), b.state(26.0), b.state(0.0)), (BalanceState::Unequal, BalanceState::Even, BalanceState::NotChecked));
     assert_eq!(b.items, vec![1], "the one in the half that has more");
+}
+
+#[test]
+fn a_loss_too_small_to_warm_the_enclosure_is_not_reported() {
+    let mut prj = halves(100.0, 200.0);
+    prj.parts.iter_mut().find(|p| p.number == "PS").unwrap().tech_data = "Power loss: 2 W".into();
+    let b = balance_of(&prj);
+    assert!(b.rise > 0.0 && b.rise < BALANCE_RISE, "{b:?}");
+    assert_eq!((b.difference(), b.state(25.0)), (Some(100.0), BalanceState::Negligible));
+    assert!(!crate::panel::validate(&prj, &prj.layout.enclosures[0]).iter().any(|f| f.message.contains("unequal power loss")));
+    prj.layout.enclosures[0].climate.extra_loss = 5.0;
+    assert_eq!(balance_of(&prj).state(25.0), BalanceState::NotVerified);
 }
 
 #[test]
