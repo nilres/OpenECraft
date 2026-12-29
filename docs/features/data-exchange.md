@@ -11,12 +11,13 @@ references and report rows (links to pages left out are dropped); texts beyond L
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
 and copyable, on request scaled to a paper format with a margin (export options `paper` and `margin`, e.g. an A3
 project on A4; comments made on it are read back at their place), links that open with a zoom of your choice
-(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`), in several languages of the project in one file
+(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`) with a text of your choice (`bookmark_text`, e.g. `{sheet} {page.description}`), in several languages of the project in one file
 (`languages`, e.g. `de, en`: all pages once per language, each language with its own bookmarks), on request with a page
 for every device after the drawings (`device_pages`: its properties, its parts and a link to every place it is drawn at; its
 main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`),
 on request with links through all places of a device (`jump_chain`: a click on the left third of a symbol leads to the next place,
-on the right third to the one before, in the middle to the main function), **DXF** and **DWG** (AutoCAD 2004 in
+on the right third to the one before, in the middle to the main function), on request read-only (`read_only`: readers refuse changes and comments, a rule and no lock) or with a password
+to open it (`password`: encrypted with AES-256; a saved export profile never keeps it), **DXF** and **DWG** (AutoCAD 2004 in
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
@@ -64,6 +65,11 @@ OpenECraft brings its elements back to the layers of the project they came from.
 with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in the
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.
+
+**Export profiles**: the row *Export profile* of the export window keeps its settings in the project under a name
+(*Save*), takes them back from the list and deletes them. *File › Export* lists the profiles under *Export profiles of
+the project* and the command line runs one with `export --profile Customer --path plan.pdf`. A profile names a page only
+when another one than the page open is entered; a page left empty means all pages. A password is never kept.
 
 **A drawing on the open page** (*Insert › Graphics › DXF / DWG…*): a DXF or DWG file is
 placed like a picture, at the next click. A dialog shows its size first and takes the scale,

@@ -1570,10 +1570,24 @@ impl PropertiesState<'_> {
         egui::Grid::new("cdprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Wire number"));
             ui.horizontal(|ui| {
-                ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
+                let r = ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
                 super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
+                super::carry_over::follow(ui, id, &before.number, &cd.number, &r);
             });
             ui.end_row();
+            ui.label("");
+            let hint = tr("The point gives the wire number only: its other values are taken off it, the wires keep theirs");
+            if ui.checkbox(&mut cd.number_only, tr("Only the wire number")).on_hover_text(hint).changed() {
+                if cd.number_only {
+                    cd.keep_number_only();
+                } else {
+                    conndef::adopt_core(&self.session.prj, &self.session.analysis.open, pi, &mut cd);
+                }
+            }
+            ui.end_row();
+            if cd.number_only {
+                return;
+            }
             ui.label(tr("Cable"));
             let shown = if cd.cable.is_empty() { "(none)".to_string() } else { cd.cable.clone() };
             egui::ComboBox::from_id_salt("cdcable").selected_text(shown).show_ui(ui, |ui| {
@@ -1599,6 +1613,7 @@ impl PropertiesState<'_> {
                 ui.end_row();
             }
         });
+        let carry = super::carry_over::offer(ui, self.session, id, &before.number);
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));
         let ends = on_wire.map_or_else(Vec::new, |w| wire_ends(ui, self.session, w));
@@ -1609,7 +1624,7 @@ impl PropertiesState<'_> {
         if let Some((connection, line)) = taken {
             steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
         }
-        steps.extend(order.map(|(name, args)| Step::Run(name, args)));
+        steps.extend(order.into_iter().chain(carry).map(|(name, args)| Step::Run(name, args)));
         steps.extend(merge.map(|w| Step::Run("merge_definition_points", serde_json::json!({ "wires": [w] }))));
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
@@ -1996,7 +2011,7 @@ impl PropertiesState<'_> {
                 }
             }
             let (apply_scheme, save_scheme) = scheme_row(ui, self.plugins, s, &current, &schemes);
-            let make_default = default_button(ui, self.plugins, s);
+            let make_default = default_button(ui, self.plugins, &self.session.prj, s);
             let mut drop_scheme = None;
             if !unused.is_empty() {
                 egui::CollapsingHeader::new(tr_fmt!("Unused schemes: {}", unused.len())).id_salt("unused schemes").show(ui, |ui| {
@@ -2011,8 +2026,8 @@ impl PropertiesState<'_> {
                 });
             }
             // The schemes come after the symbol: they take it as drawn.
-            if make_default {
-                steps.push(Step::DefaultScheme(s.library_key().to_string(), s.scheme.clone()));
+            if let Some(key) = make_default {
+                steps.push(Step::DefaultScheme(key, s.scheme.clone()));
             }
             if let Some(name) = drop_scheme {
                 steps.push(Step::DropScheme(name));
@@ -2081,12 +2096,23 @@ fn scheme_row(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &SymbolIn
     (apply, save)
 }
 
-/// The button that makes the scheme of a symbol the default of its kind; whether it was clicked.
-fn default_button(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &SymbolInst) -> bool {
+/// The buttons that make the scheme of a symbol the default of its kind or of its drawn variant alone; the key of what was clicked.
+fn default_button(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, prj: &Project, s: &SymbolInst) -> Option<String> {
     let can = plugins.command("set_default_property_scheme").is_some();
-    ui.horizontal(|ui| {
+    ui.vertical(|ui| {
+        let mut clicked = None;
         let button = ui.add_enabled(!s.scheme.is_empty() && can, egui::Button::new(tr("Default for this symbol kind"))).on_hover_text(tr("New symbols of this kind get the properties of this scheme"));
-        command_hint(button, can).clicked()
+        if command_hint(button, can).clicked() {
+            clicked = Some(s.library_key().to_string());
+        }
+        if let Some(key) = prj.variant_key(&s.sym) {
+            let letter = openecraft_core::symlib::inputs::values_of(&key).remove(openecraft_core::symlib::variants::INPUT).unwrap_or_default();
+            let button = ui.add_enabled(!s.scheme.is_empty() && can, egui::Button::new(tr_fmt!("Default for variant {}", letter))).on_hover_text(tr("New symbols in this variant get the properties of this scheme, whatever the default of the symbol is"));
+            if command_hint(button, can).clicked() {
+                clicked = Some(key);
+            }
+        }
+        clicked
     })
     .inner
 }

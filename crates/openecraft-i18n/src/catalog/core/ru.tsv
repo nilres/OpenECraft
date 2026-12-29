@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Документ PDF/A не допускает ни пароля, ни вывода только для чтения
 A blind is lowered by 0 to 1 of its window	Жалюзи опущены на долю от 0 до 1 высоты окна
 A checkpoint needs a name	Контрольной точке нужно имя
 A column of a view has only a header, a format and a width	У столбца представления есть только заголовок, формат и ширина
@@ -97,6 +98,7 @@ Accuracy	Точность
 Accuracy class	Класс точности
 Activate option {} first: it hides content of these pages	Сначала активируйте опцию {}: она скрывает содержимое этих листов
 Activate option {} in the target project first	Сначала активируйте опцию {} в целевом проекте
+Active channel of a safety pair	Активный канал пары безопасности
 Active representation types	Активные типы представления
 Actuated by	Приводится в действие
 Actuation	Привод
@@ -129,6 +131,7 @@ An address expected instead of {}	Вместо {} ожидается адрес
 An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An escape route has at least two points	У эвакуационного пути должно быть не менее двух точек
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Ширина эвакуационного пути от {} до {} mm; более широкий путь — это открытая зона или несколько путей
+An export profile cannot keep a password: everyone who opens the project could read it	Профиль экспорта не может хранить пароль: его мог бы прочитать каждый, кто откроет проект
 An observer has to stand in the floor plan of {}	Наблюдатель должен стоять в плане {}
 An option cannot hide all pages	Опция не может скрыть все листы
 Analog input module	Модуль аналоговых входов
@@ -220,7 +223,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Здание (этажи и помещения как места установки)
 Building 1	Здание 1
 Buildings, levels and shafts	Здания, уровни и шахты
-Bundle	Пучок
 Bundle list	Список пучков
 Bundle {}	Жгут {}
 Bundle Ø {} mm	Ø пучка {} мм
@@ -1623,6 +1625,7 @@ Passing NO contact, both directions	Кратковременно замыкаю�
 Passing NO contact, on actuation	Кратковременно замыкающий контакт, при срабатывании
 Passing NO contact, on release	Кратковременно замыкающий контакт, при возврате
 Passive components	Пассивные компоненты
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Пароль, который программа чтения запрашивает перед открытием PDF, из букв, цифр и знаков английской клавиатуры; файл шифруется AES-256 (не с pdfa)
 Performance level (PL)	Уровень эффективности защиты (PL)
 Permitted (s)	Допустимо (s)
 Phase (L)	Фазный проводник (L)
@@ -1976,6 +1979,8 @@ Safe torque off (STO)	Безопасное отключение крутящег
 Safety	Безопасность
 Safety and security	Безопасность и охрана
 Safety category	Категория безопасности
+Safety channel pair {} of card {} has no active point	Пара каналов безопасности {} карты {} не имеет активной точки
+Safety channel pair {} of card {} has {} active points	Пара каналов безопасности {} карты {} имеет активных точек: {}
 Safety function {} has no subsystems	У функции безопасности {} нет подсистем
 Safety function {} reaches PL {}, PL {} is required	Функция безопасности {} достигает PL {}, требуется PL {}
 Safety function {}: {}	Функция безопасности {}: {}
@@ -2291,6 +2296,7 @@ Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
 Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Текст закладки каждой страницы с заполнителями основных надписей, напр. {sheet} {page.description}; {prop:…} для любого свойства страницы или проекта (по умолчанию: полное имя страницы и описание)
 Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
@@ -2299,6 +2305,7 @@ The DXF file contains nothing that can be imported	Файл DXF не содер�
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	В документе FreeCAD нет устройств OpenECraft (объектов со свойством OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) используется более одного раза
 The KiCad symbol library has no symbols	В библиотеке символов KiCad нет символов
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF можно читать, печатать и копировать, но не изменять и не комментировать; программы чтения соблюдают это правило, это не замок (не с pdfa)
 The PDF has no pages that can be read	В PDF нет листов, которые можно прочитать
 The PLC has no input or output {}	У ПЛК нет входа или выхода {}
 The SolidCraft design has no bodies	В проекте SolidCraft нет тел
@@ -2418,6 +2425,7 @@ The pages were changed after the submission; submit the revision again	Лист�
 The pairs the current passes through name connection point {}, which the definition does not have	Пары, через которые проходит ток, называют точку подключения {}, которой нет в определении
 The part numbers {} differ only in case	Номера изделий {} различаются только регистром
 The part {} belongs in {}	Изделие {} должно быть в {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Пароль PDF содержит до 127 букв, цифр и знаков английской клавиатуры
 The plot boundary crosses itself	Граница участка пересекает сама себя
 The plot boundary encloses no area	Граница участка не охватывает площади
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
@@ -2512,7 +2520,6 @@ Through-beam sensor, 3-wire	Оптический датчик на просве�
 Through-beam sensor, 4-wire	Оптический датчик на просвет, 4-проводный
 Through-beam transmitter	Излучатель оптического датчика на просвет
 Thyristor	Тиристор
-Tightening torque	Момент затяжки
 Tilted on a flat roof	С наклоном на плоской крыше
 Time a key point stays marked after the pointer left it	Время, в течение которого ключевая точка остаётся отмеченной после ухода указателя
 Time function	Временная функция
@@ -2620,6 +2627,7 @@ Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
 Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
+Unknown placeholder {} in the text of the bookmarks	Неизвестный заполнитель {} в тексте закладок
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown symbol '{}'	Неизвестный символ '{}'

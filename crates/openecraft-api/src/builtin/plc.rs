@@ -43,6 +43,7 @@ const MAX_BYTE: i64 = 1_000_000;
 /// The cards of every rack in the order of its table (E-10-083).
 fn rack_report(prj: &Project) -> Table {
     let mut table = Table::new([tr_const!("Station"), tr_const!("Rack"), tr_const!("Slot"), tr_const!("Card"), tr_const!("Type designation"), tr_const!("Card name"), tr_const!("Roles")]);
+    table.other_tag_columns = vec![3];
     for st in &prj.plc.stations {
         for r in &st.racks {
             for row in plc_hw::rack_rows(prj, r.id) {
@@ -241,6 +242,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("signal_range", Kind::Str, tr_const!("Signal range, e.g. 0-10 V or 4-20 mA")),
             optional("data_type", Kind::Str, tr_const!("Data type, which sets the data length: BOOL, BYTE, WORD, DWORD, INT, DINT, REAL")),
             optional("not_addressed", Kind::Bool, tr_const!("Leaves the point out of addressing: it keeps its address")),
+            optional("active", Kind::Bool, tr_const!("The point is the active one of its safety channel pair")),
             optional("readdress", Kind::Bool, tr_const!("Rebuild channel addresses from the card configuration")),
         ],
         run: set_plc_point,
@@ -325,7 +327,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "move_plc_points",
-        help: tr_const!("Moves PLC inputs and outputs to other points of their card or of another one: the drawn point keeps its place, its wires, its symbolic address and its function text and takes the designation, the address and the channel data of the target. The point it leaves stays free on its card. Names given with PLC data are not changed; those that no longer fit are listed"),
+        help: tr_const!("Moves PLC inputs and outputs to other points of their card or of another one: the drawn point keeps its place, its wires, its symbolic address and its function text and takes the designation, the address and the channel data of the target. The point it leaves stays free on its card. Names given with PLC data are not changed; those that no longer fit are listed, and so are the safety channel pairs the move takes apart"),
         params: &[
             param("from", Kind::Str, tr_const!("The points to move, separated by commas: card and designation, e.g. -A1:3, or an address only one point has")),
             param("to", Kind::Str, tr_const!("As many targets in the same order, points of the same kind")),
@@ -604,7 +606,7 @@ fn get_plc_points(prj:&Project,a:&Args)->Result<Value,String> {
         let pins=p.channel_index.and_then(|i|channels.get(i)).map(|c|c.pins.clone()).unwrap_or_default();
         json!({"symbol":p.id,"channel":p.channel_index,"card":p.card,"address":p.address,"input":p.direction,
                "kind":p.io_kind(),"designation":p.channel,"terminal":p.terminal,"pins":pins,"comment":p.function_text,
-               "symbolic":p.symbolic,"data_type":p.data_type,"signal_type":p.signal_type,"signal_range":p.signal_range,"placed":true,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
+               "symbolic":p.symbolic,"data_type":p.data_type,"signal_type":p.signal_type,"signal_range":p.signal_range,"fail_safe":p.fail_safe,"active":p.active,"placed":true,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
                "binding":p.channel_index.and_then(|index|prj.pages[p.page].symbols[p.sym].plc_bindings.get(&index)),
                "hardware_index":p.channel_index.and_then(|index|openecraft_core::model::plc_hw::bindings::index(prj,p.id,index))})
     }).chain(openecraft_core::plc::unplaced_points(prj).into_iter().map(|(card,p)| card_point_json(card,p))).collect::<Vec<_>>()))
@@ -999,6 +1001,9 @@ fn set_plc_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if let Some(v) = a.str(param) {
                 prj.put_function_value(id, key, v.trim());
             }
+        }
+        if let Some(on) = a.value("active").and_then(Value::as_bool) {
+            prj.put_function_value(id, "plc.active_channel", if on { "true" } else { "" });
         }
         openecraft_core::plc::clear_supply_address(prj, pi, si);
         let changed = if a.flag("readdress") { openecraft_core::plc::readdress(prj, &card) } else { 0 };

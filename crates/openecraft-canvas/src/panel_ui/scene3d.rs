@@ -10,7 +10,7 @@
 use openecraft_core::panel::EnclosureExt;
 use super::open_ways::{from_ducts, joined, pieces, Part};
 use super::routing_ui::RouteRef;
-use super::{door_swing, door_swing_dir, PanelUi, DOOR_OPEN_ANGLE, OUTER_WALLS, wire_highlight};
+use super::{door_swing, door_swing_dir, Others, PanelUi, DOOR_OPEN_ANGLE, OUTER_WALLS, wire_highlight};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::Project;
 use openecraft_core::panel::roofs::{self, Ceiling, Lin, RoofFaceKind};
@@ -2097,7 +2097,36 @@ impl PanelUi {
         (self.hide_pv_modules, self.see_through_pv, self.selected_object).hash(&mut h);
         unordered(self.done_items.iter()).hash(&mut h);
         unordered(self.done_wires.iter()).hash(&mut h);
+        // Which equipment stays solid is part of the scene.
+        let others = self.others_drawn();
+        others.hash(&mut h);
+        if others != Others::Solid {
+            unordered(self.selection.iter()).hash(&mut h);
+            self.highlight_3d(an, shown).ends.hash(&mut h);
+        }
         h.finish()
+    }
+
+    /// How the equipment but the current one is drawn: solid outside of the assistants.
+    fn others_drawn(&self) -> Others {
+        if self.look_only { self.others } else { Others::Solid }
+    }
+
+    /// Makes the equipment glass or leaves it out, but the items selected and those at the ends of the wire selected.
+    /// What is part of a wall (a cutout, a door) stays.
+    fn clear_others(&self, s: &mut Scene3d, ei: usize, ends: Option<(u64, u64)>) {
+        let stays = |f: &SceneFace| {
+            f.side().is_some() || f.obj().is_none() && f.item().is_none() || f.item().is_some_and(|(k, id)| k == ei && self.selection.contains(&id) || ends.is_some_and(|(a, b)| id == a || id == b))
+        };
+        match self.others_drawn() {
+            Others::Solid => {}
+            Others::SeeThrough => {
+                s.sides.push(SceneSide { normal: [0.0, 0.0, 1.0], at: [0.0; 3], inside: 0, hideable: false, decal: false, glass: true });
+                let glass = Some(s.sides.len() - 1);
+                s.faces.iter_mut().filter(|f| !stays(f)).for_each(|f| *f = f.with_side(glass));
+            }
+            Others::Hidden => s.faces.retain(stays),
+        }
     }
 
     #[allow(clippy::too_many_lines)]
@@ -3173,6 +3202,7 @@ impl PanelUi {
                 keep[i - 1]
             });
         }
+        self.clear_others(&mut s, ei, self.highlight_3d(an, shown).ends);
         // (Without a copy of the millions of corners of a large layout.)
         let mut pts = s.faces.iter().flat_map(|f| f.pts).chain(s.wires.iter().flat_map(|w| [w.line.a, w.line.b])).chain(s.lines.iter().flat_map(|l| [l.a, l.b])).peekable();
         s.bounds = match pts.peek() {
@@ -3182,7 +3212,8 @@ impl PanelUi {
         s.reach = reach(&s.objects, &s.faces);
         s.bvh = openecraft_core::parts::bvh::Bvh::build(&s.reach);
         s.index_picks();
-        s.instances = instancer.finish();
+        // An instance has no look of its own: without them every face is drawn as it is.
+        s.instances = if self.others_drawn() == Others::Solid { instancer.finish() } else { Default::default() };
         s
     }
 }

@@ -30,6 +30,9 @@ en otros colores, valores manuales que difieren de la definición y potenciales 
 definición. *Ver › Colores de los hilos* (se guarda con el proyecto) dibuja los hilos en
 su color en el esquema y en la exportación PDF / SVG; los hilos bicolores como GNYE se
 dibujan discontinuos en su segundo color.
+Los conductores de los cables se dibujan en el color del conductor. *Color de los conductores de los cables* en *Conexiones ›
+Cruces de cables…* (`set_wire_colors --cores potential`) los dibuja en el color de su potencial; un color puesto en el
+propio hilo prevalece, y los informes mantienen el color del conductor.
 Los *códigos de color del proyecto* (en la misma ventana, o `set_wire_color_code`)
 completan los de IEC 60757, cada uno con su nombre y el color con el que se dibuja, por
 ejemplo `LBU` azul claro para el neutro y `DBU` azul oscuro para los circuitos de mando
@@ -78,6 +81,10 @@ las conexiones elegidas en el panel Conexiones; *(varios)* figura donde difieren
 realiza una conexión, también los de su clase, su potencial o el proyecto. La *Descripción* allí es una observación sobre la conexión, que los
 formatos de informe pueden mostrar.
 
+**Solo el número de hilo** en las propiedades de un punto de definición de conexión (`number_only` de los comandos de los puntos de definición) lo convierte
+en un punto para el número y nada más: sus otros valores desaparecen, los comandos rechazan otros nuevos y los hilos conservan los suyos, también el conductor
+del cable. Un color introducido para la conexión en el panel Conexiones va a otro de sus puntos, o a uno nuevo.
+
 Un **punto de definición de potencial** (*Insertar › Punto de definición de potencial*, símbolo `pot_def`) está sobre un hilo y nombra el
 potencial de su red, también donde no hay ningún símbolo de potencial en un extremo. Un clic coloca uno con el nombre que la red ya tiene, o uno libre
 (`P1`); arrastrar sobre varios hilos coloca uno en cada uno. La conexión entre los aparatos sigue siendo una. Las propiedades del punto, y de todo
@@ -88,6 +95,7 @@ capa, para todo el potencial.
 terminación (desnudo, puntera, terminal), la longitud de la puntera y la longitud de pelado, como la disposición del armario; la lista de
 cableado, los archivos de las máquinas de hilos y la lista de materiales las toman. Una longitud de pelado fijada a mano, en milímetros enteros,
 queda hasta *Restablecer* u otra terminación. Comandos: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Sin ella, un extremo desnudo se pela lo que dice el artículo de su aparato para el punto de conexión ([artículos](parts.md)), antes que cualquier valor predeterminado de abajo.
 
 Donde no se ha elegido nada en un extremo, su punto de conexión ni su aparato, cuentan los **valores predeterminados**: *Extremos del cable* de la clase
 de conexión, luego del potencial (una señal toma los de su potencial), luego del proyecto, con una terminación y una longitud de pelado. Un nivel que
@@ -228,6 +236,18 @@ la ventana *Cables*, del resumen de cables, del esquema de conexión de cables, 
 bobinas y del dimensionado de cables en pies en lugar de metros. Los cables conservan sus longitudes, guardadas en metros;
 un formulario de informe encuentra la columna de longitudes en ambas unidades. La lista de materiales, las tablas, las
 definiciones de informe propias y los comandos siguen en metros.
+
+En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
+marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
+que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
+`list_cable_cores` responde lo mismo con `in_part` en cada conductor y `missing`.
+
+La *Tensión nominal* de un cable es la de su artículo o la introducida en la ventana *Cables* (`set_cable --voltage "300/500 V"`);
+de dos valores cuenta la que hay entre los conductores. Elegir otro artículo que indica una tensión borra la entrada. La comprobación
+*Tensión nominal de los cables* y el navegador de cables la comparan con las tensiones de los potenciales que lleva el cable: una
+mayor es un error. La falta de datos nunca se da por buena: sin tensión nominal, con una conexión cuyo potencial no indica
+ninguna, o con varias fases de 230 V entre las que puede haber 400 V, la respuesta es no verificado.
+`list_cable_voltages` lista la comparación.
 
 **Colocar los conductores uno a uno** en el mismo menú lleva los conductores libres de un cable, uno tras
 otro, a los hilos en los que hace clic. El conductor junto al cursor es el siguiente; la tecla de la variante
@@ -536,6 +556,12 @@ siguiente identificador libre si el suyo está ocupado, para que nunca se una a 
 El primer punto de una barra muestra referencias cruzadas a las demás páginas de la barra, y los puntos de esas páginas remiten al
 primero.
 
+**Los haces** dibujan muchos hilos como una sola línea: cada hilo entra en el haz en una *Conexión de haz* y sale de él en otra con el mismo número. Las dos son una
+sola conexión, en una página o en varias. Una conexión nueva toma el último haz colocado y su número siguiente; el nombre del haz y el número están en las
+propiedades. Copie las conexiones de un extremo para obtener el otro: las copias conservan el haz y los números. Los dos extremos copiados juntos, y un haz de una
+macro, reciben un nombre de haz propio si el suyo está ocupado. La línea del haz se dibuja como gráfico y no conecta nada. La comprobación *Conexiones de haz*
+(`bundle_points`) notifica una conexión sin haz y un número que tienen más de dos conexiones.
+
 ## Cortar una sección
 
 *Inicio › Cortar sección* corta la selección conservando sus conexiones: cada hilo que sale de la sección termina en un
@@ -624,6 +650,8 @@ conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen
 Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección y clase sobre la
 lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
 recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
+Después de cambiar un número de hilo ahí, en las propiedades de un hilo o en las de un punto de definición, el editor ofrece dar el nuevo a las demás conexiones que aún tienen el antiguo (comando
+`carry_over_wire_number`); las conexiones en páginas liberadas y las de un tipo de potencial que la numeración de hilos omite conservan el suyo.
 Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva conexión sin colocar* en el panel, o
 `add_unplaced_connection`. El panel las muestra en cursiva, y las listas y los informes las contienen. La conexión dibujada después entre los dos
 puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y

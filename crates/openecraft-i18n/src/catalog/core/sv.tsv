@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Apparatskåp i rad
 9 · Electrical room	9 · Elrum
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Ett PDF/A-dokument tillåter varken lösenord eller skrivskyddad utmatning
 A blind is lowered by 0 to 1 of its window	Ett solskydd är neddraget 0 till 1 av sitt fönster
 A checkpoint needs a name	En kontrollpunkt behöver ett namn
 A column of a view has only a header, a format and a width	En kolumn i en vy har bara en rubrik, ett format och en bredd
@@ -97,6 +98,7 @@ Accuracy	Noggrannhet
 Accuracy class	Noggrannhetsklass
 Activate option {} first: it hides content of these pages	Aktivera alternativet {} först: det döljer innehåll på de här sidorna
 Activate option {} in the target project first	Aktivera alternativet {} i målprojektet först
+Active channel of a safety pair	Aktiv kanal i ett säkerhetspar
 Active representation types	Aktiva representationstyper
 Actuated by	Manövreras av
 Actuation	Manövrering
@@ -129,6 +131,7 @@ An address expected instead of {}	En adress förväntas i stället för {}
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller ett layoutobjekt visar en annan beteckning än namnet på sin apparat
 An escape route has at least two points	En utrymningsväg har minst två punkter
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	En utrymningsväg är {} till {} mm bred; en bredare är en öppen yta eller flera vägar
+An export profile cannot keep a password: everyone who opens the project could read it	En exportprofil kan inte spara ett lösenord: alla som öppnar projektet skulle kunna läsa det
 An observer has to stand in the floor plan of {}	En observatör måste stå i planritningen för {}
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
 Analog input module	Analog ingångsmodul
@@ -222,7 +225,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Byggnad (våningar och rum som placeringar)
 Building 1	Byggnad 1
 Buildings, levels and shafts	Byggnader, våningar och schakt
-Bundle	Knippe
 Bundle list	Knippelista
 Bundle {}	Knippe {}
 Bundle Ø {} mm	Knippe Ø {} mm
@@ -1627,6 +1629,7 @@ Passing NO contact, both directions	Impulskontakt slutande, i båda riktningarna
 Passing NO contact, on actuation	Impulskontakt slutande, vid manövrering
 Passing NO contact, on release	Impulskontakt slutande, vid återgång
 Passive components	Passiva komponenter
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Lösenord som läsprogrammet frågar efter innan PDF-filen öppnas, med bokstäver, siffror och tecken från det engelska tangentbordet; filen krypteras med AES-256 (inte med pdfa)
 Performance level (PL)	Prestandanivå (PL)
 Permitted (s)	Tillåten (s)
 Phase (L)	Fasledare (L)
@@ -1980,6 +1983,8 @@ Safe torque off (STO)	Säker momentfrånkoppling (STO)
 Safety	Säkerhet
 Safety and security	Säkerhet och skydd
 Safety category	Säkerhetskategori
+Safety channel pair {} of card {} has no active point	Säkerhetskanalparet {} på kort {} har ingen aktiv punkt
+Safety channel pair {} of card {} has {} active points	Säkerhetskanalparet {} på kort {} har {} aktiva punkter
 Safety function {} has no subsystems	Säkerhetsfunktion {} har inga delsystem
 Safety function {} reaches PL {}, PL {} is required	Säkerhetsfunktion {} når PL {}, PL {} krävs
 Safety function {}: {}	Säkerhetsfunktion {}: {}
@@ -2295,6 +2300,7 @@ Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)
 Tessellation quality of imported 3D models	Tessellationskvalitet för importerade 3D-modeller
 Text file	Textfil
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text på varje sidas bokmärke med ritningshuvudenas platshållare, t.ex. {sheet} {page.description}; {prop:…} för valfri egenskap hos sidan eller projektet (standard: sidans fullständiga namn och beskrivningen)
 Text sizes are heights of the capitals (ISO 3098)	Textstorlekar är versalhöjder (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texter från ytterligare placeringar togs bort, eftersom deras funktioner har andra: {}
 Texts of symbols that show a parameter of the placed symbol	Texter i symboler som visar en parameter för den placerade symbolen
@@ -2303,6 +2309,7 @@ The DXF file contains nothing that can be imported	DXF-filen innehåller inget s
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet innehåller inga apparater från OpenECraft (objekt med egenskapen OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) används mer än en gång
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket innehåller inga symboler
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF-filen kan läsas, skrivas ut och kopieras men inte ändras eller kommenteras; läsprogrammen följer regeln, den är inget lås (inte med pdfa)
 The PDF has no pages that can be read	PDF-filen har inga sidor som kan läsas
 The PLC has no input or output {}	PLC:n har ingen ingång eller utgång {}
 The SolidCraft design has no bodies	SolidCraft-designen har inga kroppar
@@ -2422,6 +2429,7 @@ The pages were changed after the submission; submit the revision again	Sidorna �
 The pairs the current passes through name connection point {}, which the definition does not have	Paren som strömmen passerar nämner anslutningspunkten {}, som definitionen inte har
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Lösenordet till en PDF har upp till 127 bokstäver, siffror och tecken från det engelska tangentbordet
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
@@ -2516,7 +2524,6 @@ Through-beam sensor, 3-wire	Envägsfotocell, 3-tråds
 Through-beam sensor, 4-wire	Envägsfotocell, 4-tråds
 Through-beam transmitter	Envägsfotocell, sändare
 Thyristor	Tyristor
-Tightening torque	Åtdragningsmoment
 Tilted on a flat roof	Lutat på platt tak
 Time a key point stays marked after the pointer left it	Tid som en nyckelpunkt förblir markerad efter att pekaren lämnat den
 Time function	Tidsfunktion
@@ -2624,6 +2631,7 @@ Unknown mounting point: {}	Okänd monteringspunkt: {}
 Unknown object: {}	Okänt objekt: {}
 Unknown order of the bookmarks: {}	Okänd ordning för bokmärkena: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
+Unknown placeholder {} in the text of the bookmarks	Okänd platshållare {} i bokmärkenas text
 Unknown revision	Okänd revision
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown symbol '{}'	Okänd symbol '{}'

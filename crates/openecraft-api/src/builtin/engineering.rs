@@ -307,6 +307,7 @@ fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
                 "length_m": d.length,
                 "cross_section": d.cross_section,
                 "load": d.load,
+                "loads": d.loads.iter().map(|(device, current)| json!({ "device": device, "current_a": current })).collect::<Vec<_>>(),
                 "current_a": d.current,
                 "voltage_v": d.voltage,
                 "three_phase": d.three_phase,
@@ -315,6 +316,7 @@ fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
                 "capacity_a": d.ampacity,
                 "needed_a": d.need,
                 "basis": d.basis,
+                "no_load": d.idle.map(|i| i.key()),
                 "result": d.verdict(limit).map(|v| v.key()),
                 "missing": d.missing().iter().map(|t| t.text()).collect::<Vec<_>>(),
             })

@@ -515,3 +515,50 @@ fn an_exported_library_names_its_arrangements_so_that_another_project_keeps_a_re
     assert_eq!(id_of(&prj, &relay).as_deref(), Some(relay.as_str()));
     assert_eq!(id_of(&prj, "Missing"), None);
 }
+
+#[test]
+fn a_drawn_variant_has_a_default_arrangement_of_its_own() {
+    use openecraft_core::symbol_inputs::{make_symbol_variant, remove_symbol_variant, set_symbol_inputs};
+    let mut prj = project();
+    for name in ["Wide", "Narrow"] {
+        define_scheme(&mut prj, arrangement(name)).unwrap();
+    }
+    prj.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:x".into(), ..Default::default() });
+    for letter in ["B", "C", "image"] {
+        make_symbol_variant(&mut prj, "user:x", Some(letter), None, 0, false).unwrap();
+    }
+    assert_eq!(set_default(&mut prj, "user:x", "Wide").unwrap(), "user:x");
+    assert_eq!(set_default(&mut prj, "user:x?variant=b@0.5", "Narrow").unwrap(), "user:x?variant=B");
+    let name = |prj: &Project, key: &str| properties::default_scheme(prj, key).map(|s| s.name.clone()).unwrap_or_default();
+    assert_eq!(["user:x", "user:x?variant=B@0.5", "user:x?variant=C"].map(|key| name(&prj, key)), ["Wide", "Narrow", "Wide"]);
+    for key in ["user:x?variant=D", "user:x?variant=image", "coil?variant=B"] {
+        assert!(set_default(&mut prj, key, "Wide").is_err(), "{key}");
+    }
+
+    // A symbol placed by the default follows its variant and keeps the text changed at it; one arranged otherwise stays.
+    let mut placed = SymbolInst { id: 901, sym: "user:x".into(), ..Default::default() };
+    assert!(properties::apply_default_scheme(&prj, &mut placed));
+    placed.props[0].size = 7.0;
+    placed.props[0].local = true;
+    let mut other = SymbolInst { id: 902, sym: "user:x".into(), ..Default::default() };
+    let own = scheme(&prj, "Part data").unwrap().clone();
+    apply_scheme(&prj.symbol_table(), &mut other, &own, &scheme_id(&prj, &own));
+    prj.pages[0].symbols.extend([placed, other]);
+    for id in [901, 902] {
+        set_symbol_inputs(&mut prj, 0, id, &[("variant".to_string(), Some("B".to_string()))].into()).unwrap();
+    }
+    let at = |prj: &Project, id: u64| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().clone();
+    assert_eq!((at(&prj, 901).scheme, at(&prj, 901).props[0].size), (id(&prj, "Narrow"), 7.0));
+    assert_eq!(at(&prj, 902).scheme, scheme_id(&prj, &own));
+
+    // The variant goes with its arrangement: the symbol has the one of the default drawing again.
+    remove_symbol_variant(&mut prj, "user:x", "B").unwrap();
+    assert_eq!((at(&prj, 901).sym.as_str(), at(&prj, 901).scheme), ("user:x", id(&prj, "Wide")));
+    assert_eq!(prj.property_db.symbol_schemes.keys().collect::<Vec<_>>(), ["user:x"]);
+    // With the last one the arrangement of the drawing left is that of the symbol.
+    set_default(&mut prj, "user:x?variant=A", "Narrow").unwrap();
+    remove_symbol_variant(&mut prj, "user:x", "image").unwrap();
+    remove_symbol_variant(&mut prj, "user:x", "C").unwrap();
+    assert_eq!(prj.property_db.symbol_schemes.keys().collect::<Vec<_>>(), ["user:x"]);
+    assert_eq!(name(&prj, "user:x"), "Narrow");
+}

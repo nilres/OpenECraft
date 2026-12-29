@@ -33,7 +33,7 @@ pub(super) struct Order {
 pub(super) struct Orders<'a> {
     prj: &'a Project,
     nl: &'a Netlist,
-    turned: BTreeSet<u64>,
+    turned: crate::sizing::FeedSides,
     joints: Joints,
     /// The cables with a core at each connection point.
     touching: HashMap<PinRef, BTreeSet<usize>>,

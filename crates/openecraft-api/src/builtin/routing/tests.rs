@@ -1969,6 +1969,23 @@ fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
     assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
 }
 
+/// F09.10: which cores the part has, and those of the part the cable lacks; `null` where the part says nothing.
+#[test]
+fn the_cores_of_a_cable_are_listed_beside_those_of_its_part() {
+    let mut s = demo();
+    let list = |s: &mut Session| run(s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    let listed = list(&mut s);
+    assert!(listed["cores"].as_array().unwrap().iter().all(|c| c["in_part"] == true) && listed["missing"] == json!([]), "{listed}");
+    run(&mut s, "set_cable", json!({ "cable": "-W1", "cores": "BN BK GY VT" })).unwrap();
+    let listed = list(&mut s);
+    let vt = listed["cores"].as_array().unwrap().iter().find(|c| c["core"] == "VT").unwrap();
+    assert_eq!((&vt["in_part"], &listed["missing"]), (&json!(false), &json!(["GNYE"])));
+    let mut prj = s.project().unwrap().clone();
+    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().part.clear();
+    let listed = list(&mut crate::builtin::testing::with_project(prj));
+    assert!(listed["missing"].is_null() && listed["cores"][0]["in_part"].is_null(), "{listed}");
+}
+
 /// F09.10: the unit is one of how lengths are shown: the cables keep their metres.
 #[test]
 fn the_unit_of_cable_lengths_changes_no_cable() {
@@ -1990,4 +2007,23 @@ fn the_order_of_the_cores_is_set_with_the_ends_of_cables() {
     let set = run(&mut s, "cable_end_rules", json!({ "core_order": "plug_pins" })).unwrap();
     assert_eq!((&set["core_order"], s.project().unwrap().wire_settings.core_order.key()), (&json!("plug_pins"), "plug_pins"));
     assert_eq!(run(&mut s, "cable_end_rules", json!({ "superior_devices": true })).unwrap()["core_order"], "plug_pins");
+}
+
+/// F09.10: the rated voltage of a cable is entered, read back and compared; empty text gives that of the part again.
+#[test]
+fn the_rated_voltage_of_a_cable_is_set_and_compared() {
+    let mut s = demo();
+    let of = |s: &mut Session| run(s, "list_cable_voltages", json!({ "cable": "-W1" })).unwrap()[0].clone();
+    let before = of(&mut s);
+    assert!(before["connections"].as_u64().unwrap() > 0, "{before}");
+    let set = run(&mut s, "set_cable", json!({ "cable": "-W1", "voltage": "12 V" })).unwrap();
+    assert_eq!(set["rated_voltage"], "12 V");
+    let low = of(&mut s);
+    assert_eq!((&low["rated_v"], &low["of_part"], &low["status"]), (&json!(12.0), &json!(false), &json!("fail")), "{low}");
+    assert!(run(&mut s, "set_cable", json!({ "cable": "-W1", "voltage": "much" })).unwrap_err().contains("much"));
+    run(&mut s, "set_cable", json!({ "cable": "-W1", "voltage": "" })).unwrap();
+    assert_eq!(of(&mut s), before);
+    let all = run(&mut s, "list_cable_voltages", json!({})).unwrap().as_array().unwrap().len();
+    assert_eq!(all, s.project().unwrap().cables.iter().filter(|c| c.media.is_cable()).count());
+    assert!(run(&mut s, "list_cable_voltages", json!({ "cable": "-W99" })).is_err());
 }

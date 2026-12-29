@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Quadri elettrici affiancati
 9 · Electrical room	9 · Locale elettrico
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Un documento PDF/A non ammette né password né uscita in sola lettura
 A blind is lowered by 0 to 1 of its window	Una schermatura solare è abbassata da 0 a 1 della sua finestra
 A checkpoint needs a name	Un punto di controllo richiede un nome
 A column of a view has only a header, a format and a width	Una colonna di una vista ha solo un'intestazione, un formato e una larghezza
@@ -97,6 +98,7 @@ Accuracy	Precisione
 Accuracy class	Classe di precisione
 Activate option {} first: it hides content of these pages	Attiva prima l'opzione {}: nasconde il contenuto di queste pagine
 Activate option {} in the target project first	Attiva prima l'opzione {} nel progetto di destinazione
+Active channel of a safety pair	Canale attivo di una coppia di sicurezza
 Active representation types	Tipi di rappresentazione attivi
 Actuated by	Azionato da
 Actuation	Attuazione
@@ -129,6 +131,7 @@ An address expected instead of {}	È atteso un indirizzo al posto di {}
 An enclosure or panel item shows a tag other than the name of its device	Un armadio o elemento del layout mostra una sigla diversa dal nome del suo dispositivo
 An escape route has at least two points	Una via di fuga ha almeno due punti
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Una via di fuga è larga da {} a {} mm; una più larga è un'area antipanico o più vie
+An export profile cannot keep a password: everyone who opens the project could read it	Un profilo di esportazione non può conservare una password: chiunque apra il progetto potrebbe leggerla
 An observer has to stand in the floor plan of {}	Un osservatore deve trovarsi nella pianta di {}
 An option cannot hide all pages	Un'opzione non può nascondere tutte le pagine
 Analog input module	Modulo di ingressi analogici
@@ -222,7 +225,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Edificio (piani e locali come luoghi)
 Building 1	Edificio 1
 Buildings, levels and shafts	Edifici, piani e cavedi
-Bundle	Fascio
 Bundle list	Lista fasci
 Bundle {}	Fascio {}
 Bundle Ø {} mm	Ø fascio {} mm
@@ -1628,6 +1630,7 @@ Passing NO contact, both directions	Contatto NA a impulso, in entrambe le direzi
 Passing NO contact, on actuation	Contatto NA a impulso, all'azionamento
 Passing NO contact, on release	Contatto NA a impulso, al rilascio
 Passive components	Componenti passivi
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Password che il lettore chiede prima di aprire il PDF, con lettere, cifre e segni della tastiera inglese; il file è cifrato con AES-256 (non con pdfa)
 Performance level (PL)	Performance Level (PL)
 Permitted (s)	Ammesso (s)
 Phase (L)	Fase (L)
@@ -1981,6 +1984,8 @@ Safe torque off (STO)	Safe Torque Off (STO)
 Safety	Sicurezza
 Safety and security	Sicurezza e protezione
 Safety category	Categoria di sicurezza
+Safety channel pair {} of card {} has no active point	La coppia di canali di sicurezza {} della scheda {} non ha alcun punto attivo
+Safety channel pair {} of card {} has {} active points	La coppia di canali di sicurezza {} della scheda {} ha {} punti attivi
 Safety function {} has no subsystems	La funzione di sicurezza {} non ha sottosistemi
 Safety function {} reaches PL {}, PL {} is required	La funzione di sicurezza {} raggiunge PL {}, è richiesto PL {}
 Safety function {}: {}	Funzione di sicurezza {}: {}
@@ -2296,6 +2301,7 @@ Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
 Tessellation quality of imported 3D models	Qualità di tassellazione dei modelli 3D importati
 Text file	File di testo
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Testo del segnalibro di ogni pagina con i segnaposto dei cartigli, ad es. {sheet} {page.description}; {prop:…} per qualsiasi proprietà della pagina o del progetto (predefinito: il nome completo della pagina e la descrizione)
 Text sizes are heights of the capitals (ISO 3098)	Le dimensioni dei testi sono altezze delle maiuscole (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Testi di ulteriori posizionamenti eliminati, perché le loro funzioni ne hanno altri: {}
 Texts of symbols that show a parameter of the placed symbol	Testi di simboli che mostrano un parametro del simbolo posizionato
@@ -2304,6 +2310,7 @@ The DXF file contains nothing that can be imported	Il file DXF non contiene null
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Il documento FreeCAD non contiene dispositivi di OpenECraft (oggetti con la proprietà OEC_Tag)
 The ID {} ({}) is used more than once	L'ID {} ({}) è usato più di una volta
 The KiCad symbol library has no symbols	La libreria di simboli KiCad non contiene simboli
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	Il PDF si può leggere, stampare e copiare ma non modificare o commentare; i lettori rispettano questa regola, non è un lucchetto (non con pdfa)
 The PDF has no pages that can be read	Il PDF non ha pagine leggibili
 The PLC has no input or output {}	Il PLC non ha alcun ingresso o uscita {}
 The SolidCraft design has no bodies	Il progetto SolidCraft non contiene corpi
@@ -2426,6 +2433,7 @@ The pages were changed after the submission; submit the revision again	Le pagine
 The pairs the current passes through name connection point {}, which the definition does not have	Le coppie attraversate dalla corrente nominano il punto di connessione {}, che la definizione non ha
 The part numbers {} differ only in case	I codici articolo {} differiscono solo per maiuscole e minuscole
 The part {} belongs in {}	L'articolo {} va in {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	La password di un PDF ha fino a 127 lettere, cifre e segni della tastiera inglese
 The plot boundary crosses itself	Il confine del lotto si interseca
 The plot boundary encloses no area	Il confine del lotto non racchiude alcuna superficie
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Il confine del lotto non è un poligono: si interseca o ha meno di tre vertici
@@ -2520,7 +2528,6 @@ Through-beam sensor, 3-wire	Barriera a sbarramento, 3 fili
 Through-beam sensor, 4-wire	Barriera a sbarramento, 4 fili
 Through-beam transmitter	Emettitore barriera a sbarramento
 Thyristor	Tiristore
-Tightening torque	Coppia di serraggio
 Tilted on a flat roof	Inclinato su tetto piano
 Time a key point stays marked after the pointer left it	Tempo per cui un punto chiave resta segnato dopo che il puntatore lo ha lasciato
 Time function	Funzione temporale
@@ -2628,6 +2635,7 @@ Unknown mounting point: {}	Punto di montaggio sconosciuto: {}
 Unknown object: {}	Oggetto sconosciuto: {}
 Unknown order of the bookmarks: {}	Ordine dei segnalibri sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
+Unknown placeholder {} in the text of the bookmarks	Segnaposto {} sconosciuto nel testo dei segnalibri
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown symbol '{}'	Simbolo sconosciuto '{}'

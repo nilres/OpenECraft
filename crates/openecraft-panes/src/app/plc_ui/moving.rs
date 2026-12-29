@@ -107,6 +107,12 @@ fn outdated(answer: &Value) -> Option<String> {
     (!names.is_empty()).then(|| tr_fmt!("Numbered with the data of these points, now outdated: {}", names.join(", ")))
 }
 
+/// The safety channel pairs a move takes apart, in one line.
+fn parted(answer: &Value) -> Option<String> {
+    let pairs: Vec<&str> = answer["parted_pairs"].as_array()?.iter().filter_map(Value::as_str).collect();
+    (!pairs.is_empty()).then(|| tr_fmt!("Safety channel pairs no longer on one channel: {}", pairs.join(", ")))
+}
+
 fn preview(answer: &Value, ui: &mut egui::Ui) {
     egui::Grid::new("plcmoving").striped(true).num_columns(4).show(ui, |ui| {
         for h in [tr("Symbolic address"), tr("Function text"), tr("Point"), tr("Address")] {
@@ -122,7 +128,7 @@ fn preview(answer: &Value, ui: &mut egui::Ui) {
             ui.end_row();
         }
     });
-    if let Some(text) = outdated(answer) {
+    for text in parted(answer).into_iter().chain(outdated(answer)) {
         ui.colored_label(ui.visuals().warn_fg_color, text);
     }
 }
@@ -142,7 +148,7 @@ pub(super) fn run(session: &mut Session, plugins: &Plugins, form: &mut Form, mut
     }
     (form.from, form.to) = Default::default();
     out.told.push(Ok(tr_fmt!("{} inputs and outputs moved", answer["moved"].as_array().map_or(0, Vec::len))));
-    out.told.extend(outdated(&answer).map(Err));
+    out.told.extend(parted(&answer).into_iter().chain(outdated(&answer)).map(Err));
 }
 
 #[cfg(test)]

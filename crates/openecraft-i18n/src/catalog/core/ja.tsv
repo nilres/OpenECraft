@@ -24,6 +24,7 @@
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A 文書にはパスワードも読み取り専用の出力も使えません
 A blind is lowered by 0 to 1 of its window	ブラインドは窓の0～1だけ下ろされます
 A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
@@ -119,6 +120,7 @@ An address expected instead of {}	{} ではなくアドレスが必要です
 An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An escape route has at least two points	避難経路には2点以上が必要です
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	避難経路の幅は {} ～ {} mm です。これより広いものは開放領域または複数の経路です
+An export profile cannot keep a password: everyone who opens the project could read it	エクスポートプロファイルにパスワードは保存できません。プロジェクトを開く人は誰でも読めてしまいます
 An observer has to stand in the floor plan of {}	観測者は {} の平面図内に立つ必要があります
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
 Analog input module	アナログ入力モジュール
@@ -205,7 +207,6 @@ Brought forward	前ページより繰越
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	シートの平面図を、レイアウト空間にレベルと部屋を持つ建物として、ドアと機器とともに作成します。そのシートはそのレベルの設置図ページになります
 Building (levels and rooms as locations)	建物 (階と部屋を取付場所として)
 Building 1	建物 1
-Bundle	束
 Bundle list	束リスト
 Bundle {}	束 {}
 Bundle Ø {} mm	束径 Ø {} mm
@@ -1551,6 +1552,7 @@ Passing NO contact, both directions	パッシング a接点 (両方向)
 Passing NO contact, on actuation	パッシング a接点 (動作時)
 Passing NO contact, on release	パッシング a接点 (復帰時)
 Passive components	受動部品
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	PDF を開く前に閲覧ソフトが求めるパスワード。英語キーボードの文字、数字、記号を使用。ファイルは AES-256 で暗号化されます（pdfa とは同時に使用不可）
 Performance level (PL)	パフォーマンスレベル (PL)
 Permitted (s)	許容 (s)
 Phase (L)	相導体 (L)
@@ -2208,12 +2210,14 @@ Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	各ページのしおりの文字列。表題欄のプレースホルダーを使用、例: {sheet} {page.description}；{prop:…} はページまたはプロジェクトの任意のプロパティ（既定: 完全なページ名と説明）
 Text sizes are heights of the capitals (ISO 3098)	テキストサイズは大文字の高さです (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	機能に別のテキストがあるため、追加の配置のテキストを削除しました: {}
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
 The ID {} ({}) is used more than once	ID {} ({}) が複数回使われています
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF の閲覧、印刷、コピーはできますが、変更や注釈の追加はできません。閲覧ソフトが守る規則であり、錠ではありません（pdfa とは同時に使用不可）
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The PLC has no input or output {}	PLC に入力または出力 {} がありません
 The answer is OK, Not OK or Not applicable, not {}	回答は OK、不合格、該当なしのいずれかです（{} ではありません）
@@ -2315,6 +2319,7 @@ The pages were changed after the submission; submit the revision again	提出後
 The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF のパスワードは英語キーボードの文字、数字、記号で 127 文字までです
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
@@ -2401,7 +2406,6 @@ Through-beam sensor, 3-wire	透過形光電センサー (3 線式)
 Through-beam sensor, 4-wire	透過形光電センサー (4 線式)
 Through-beam transmitter	透過形投光器
 Thyristor	サイリスター
-Tightening torque	締付トルク
 Tilted on a flat roof	陸屋根に傾斜設置
 Time a key point stays marked after the pointer left it	ポインターが離れた後もキーポイントがマークされたままの時間
 Time function	時間機能
@@ -2507,6 +2511,7 @@ Unknown mounting point: {}	不明な取付点: {}
 Unknown object: {}	不明なオブジェクト: {}
 Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
+Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'

@@ -35,6 +35,7 @@
 8 · Control cabinets in a line-up	8 · Ohjauskeskukset rivissä
 9 · Electrical room	9 · Sähkötila
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A-asiakirja ei salli salasanaa eikä vain luku -tulostetta
 A blind is lowered by 0 to 1 of its window	Kaihdin lasketaan 0–1 ikkunansa korkeudesta
 A building keeps at least one level	Rakennuksessa on oltava vähintään yksi kerros
 A building needs a name	Rakennuksella on oltava nimi
@@ -156,6 +157,7 @@ Accuracy	Tarkkuus
 Accuracy class	Tarkkuusluokka
 Activate option {} first: it hides content of these pages	Aktivoi ensin vaihtoehto {}: se piilottaa näiden sivujen sisältöä
 Activate option {} in the target project first	Aktivoi ensin vaihtoehto {} kohdeprojektissa
+Active channel of a safety pair	Turvaparin aktiivinen kanava
 Active representation types	Käytössä olevat esitystyypit
 Actuated by	Ohjaa
 Actuation	Käyttötapa
@@ -194,6 +196,7 @@ An address expected instead of {}	Odotetaan osoitetta eikä {}
 An enclosure or panel item shows a tag other than the name of its device	Kotelo tai asennusosa näyttää muun tunnuksen kuin laitteensa nimen
 An escape route has at least two points	Poistumisreitillä on vähintään kaksi pistettä
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Poistumisreitin leveys on {}–{} mm; leveämpi on avoin alue tai useita reittejä
+An export profile cannot keep a password: everyone who opens the project could read it	Vientiprofiili ei voi säilyttää salasanaa: jokainen projektin avaava voisi lukea sen
 An export profile needs an export	Vientiprofiilissa on oltava vienti
 An image of the PDF file cannot be read: {}	PDF-tiedoston kuvaa ei voi lukea: {}
 An image of the PDF file has no size or is too large	PDF-tiedoston kuvalla ei ole kokoa tai se on liian suuri
@@ -316,7 +319,6 @@ Building entries go into the outer walls of a room	Rakennuksen läpiviennit sijo
 Building the netlists	Luodaan kytkentälistoja
 Building {} is defined more than once	Rakennus {} on määritetty useammin kuin kerran
 Buildings, levels and shafts	Rakennukset, kerrokset ja kuilut
-Bundle	Nippu
 Bundle list	Nippuluettelo
 Bundle {}	Nippu {}
 Bundle Ø {} mm	Nipun Ø {} mm
@@ -1742,7 +1744,6 @@ Not a valid KiCad file (line {})	Ei kelvollinen KiCad-tiedosto (rivi {})
 Not a valid grid operator profile file: {}	Ei ole kelvollinen verkkoyhtiön profiilitiedosto: {}
 Not a valid project file: {}	Ei kelvollinen projektitiedosto: {}
 Not a valid property library: {}	Ei kelvollinen ominaisuuskirjasto: {}
-Not a voltage in V: {}	Ei ole jännite voltteina (V): {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Ei johtimen värikoodi: {} (yhdestä kuuteen kirjainta, esim. LBU)
 Not actuated	Ei aktivoitu
 Not an EPLAN project export (the root of the file is not of the type Project)	Ei ole EPLAN-projektivienti (tiedoston juurielementti ei ole tyyppiä Project)
@@ -2026,6 +2027,7 @@ Passing NO contact, both directions	Pyyhkäisevä sulkeutuva kosketin, molempiin
 Passing NO contact, on actuation	Pyyhkäisevä sulkeutuva kosketin, ohjattaessa
 Passing NO contact, on release	Pyyhkäisevä sulkeutuva kosketin, palautuessa
 Passive components	Passiiviset komponentit
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Salasana, jota lukuohjelma kysyy ennen PDF-tiedoston avaamista, englantilaisen näppäimistön kirjaimin, numeroin ja merkein; tiedosto salataan AES-256:lla (ei pdfa:n kanssa)
 Path areas of the plot frames	Piirustuskehysten virtatiealueet
 Pattern and length must be numbers, the length from 0 to 1000 mm	Kuvion ja pituuden on oltava lukuja, pituus 0–1000 mm
 Performance level (PL)	Suorituskykytaso (PL)
@@ -2430,6 +2432,8 @@ Safe torque off (STO)	Turvallinen vääntömomentin poisto (STO)
 Safety	Turvallisuus
 Safety and security	Turvallisuus ja turvajärjestelmät
 Safety category	Turvallisuusluokka
+Safety channel pair {} of card {} has no active point	Kortin {1} turvakanavaparilla {0} ei ole aktiivista pistettä
+Safety channel pair {} of card {} has {} active points	Kortin {1} turvakanavaparilla {0} on {2} aktiivista pistettä
 Safety function {} has no subsystems	Turvatoiminnolla {} ei ole osajärjestelmiä
 Safety function {} reaches PL {}, PL {} is required	Turvatoiminto {} saavuttaa PL {}, vaaditaan PL {}
 Safety function {}: {}	Turvatoiminto {}: {}
@@ -2797,6 +2801,7 @@ Termination (to)	Pääte (mihin)
 Tessellation quality of imported 3D models	Tuotujen 3D-mallien tessellaatiolaatu
 Test or derivation (10.10.2, 10.10.3)	Testaus tai johtaminen (10.10.2, 10.10.3)
 Text file	Tekstitiedosto
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Jokaisen sivun kirjanmerkin teksti otsikkotaulujen paikkamerkeillä, esim. {sheet} {page.description}; {prop:…} mille tahansa sivun tai projektin ominaisuudelle (oletus: sivun koko nimi ja kuvaus)
 Text sizes are heights of the capitals (ISO 3098)	Tekstikoot ovat versaalikorkeuksia (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Lisäsijoitusten tekstejä hylätty, koska niiden toiminnoilla on muut: {}
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
@@ -2807,6 +2812,7 @@ The FreeCAD document has no devices of OpenECraft (objects with the property OEC
 The ID {} ({}) is used more than once	Tunnusta {} ({}) käytetään useammin kuin kerran
 The ID {} belongs to the device {} in the project	ID {} kuuluu projektissa laitteelle {}
 The KiCad symbol library has no symbols	KiCad-symbolikirjastossa ei ole symboleja
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF-tiedoston voi lukea, tulostaa ja kopioida, mutta sitä ei voi muuttaa eikä kommentoida; lukuohjelmat noudattavat sääntöä, se ei ole lukko (ei pdfa:n kanssa)
 The PDF file has no pages	PDF-tiedostossa ei ole sivuja
 The PDF file has nothing to show	PDF-tiedostossa ei ole näytettävää sisältöä
 The PDF has no pages that can be read	PDF-tiedostossa ei ole luettavia sivuja
@@ -2998,6 +3004,7 @@ The pairs the current passes through name connection point {}, which the definit
 The parent of a planning object must be a segment or a container	Suunnitteluobjektin pääobjektin on oltava segmentti tai säilö
 The part numbers {} differ only in case	Osanumerot {} eroavat vain kirjainkoolta
 The part {} belongs in {}	Osa {} kuuluu tiedostoon {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF-tiedoston salasanassa on enintään 127 englantilaisen näppäimistön kirjainta, numeroa ja merkkiä
 The path areas of a plot frame say where its columns and rows are. An area that overlaps another gives a position two designations, one outside the border lies where no path is, and one without width or height holds no position. Fix: correct the edges and sizes of the areas in the plot frame tab, or set the frame back to even columns and rows.	Piirustuskehyksen virtatiealueet määrittävät, missä sen sarakkeet ja rivit sijaitsevat. Toisen alueen kanssa päällekkäinen alue antaa sijainnille kaksi tunnusta, kehyksen ulkopuolella oleva alue sijaitsee paikassa, jossa ei ole virtatietä, ja leveyttä tai korkeutta vailla olevalla alueella ei ole sijaintia. Korjaus: korjaa alueiden reunat ja koot piirustuskehyksen välilehdellä tai palauta kehys tasakokoisiin sarakkeisiin ja riveihin.
 The pattern of a property cannot use the flag x: {}	Ominaisuuden mallissa ei voi käyttää valitsinta x: {}
 The pattern {} is not valid	Malli {} ei ole kelvollinen
@@ -3139,7 +3146,6 @@ Through-beam sensor, 3-wire	Läpisäteilyvalokenno, 3-johtiminen
 Through-beam sensor, 4-wire	Läpisäteilyvalokenno, 4-johtiminen
 Through-beam transmitter	Läpisäteilyvalokennon lähetin
 Thyristor	Tyristori
-Tightening torque	Kiristysmomentti
 Tilted on a flat roof	Kallistettuna tasakatolla
 Time a key point stays marked after the pointer left it	Aika, jonka avainpiste pysyy merkittynä osoittimen poistuttua
 Time function	Aikatoiminto
@@ -3266,6 +3272,7 @@ Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käyt
 Unknown override level: {}	Tuntematon ohitustaso: {}
 Unknown picture type {}, use {}	Tuntematon kuvatyyppi {}, käytä: {}
 Unknown placeholder {} in the file name	Tuntematon paikkamerkki {} tiedoston nimessä
+Unknown placeholder {} in the text of the bookmarks	Tuntematon paikkamerkki {} kirjanmerkkien tekstissä
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown revision	Tuntematon revisio

@@ -336,6 +336,8 @@ fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
     assert!(top(&run(json!({ "bookmarks": "page_type" })).unwrap()) < top(&run(json!({})).unwrap()));
     assert!(run(json!({ "zoom": "huge" })).is_err());
     assert!(run(json!({ "bookmarks": "colour" })).is_err());
+    assert!(run(json!({ "bookmark_text": "Sheet {sheet}" })).unwrap().contains("/Title (Sheet 2)"));
+    assert!(run(json!({ "bookmark_text": "{nothing}" })).unwrap_err().contains("{nothing}"));
     // The filter chooses among the pages of the devices; alone it makes none.
     let count = |a: Value| run(a).unwrap().matches("/Type /Page ").count();
     let (all, chosen) = (count(json!({ "device_pages": true })), count(json!({ "device_pages": true, "device_filter": "-K1, -M*" })));
@@ -344,6 +346,28 @@ fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
     assert!(run(json!({ "device_pages": true, "device_filter": "-NONE*" })).unwrap_err().contains("-NONE*"));
     let links = |a: Value| run(a).unwrap().matches("/Subtype /Link").count();
     assert!(links(json!({ "jump_chain": true })) > links(json!({})));
+}
+
+#[test]
+fn a_pdf_is_protected_and_so_is_each_of_an_archive() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.content.into_bytes())
+    };
+    let encrypted = |pdf: &[u8]| pdf.starts_with(b"%PDF-") && String::from_utf8_lossy(pdf).contains("/Encrypt ");
+    for arguments in [json!({ "pages": "1", "read_only": true }), json!({ "pages": "1", "password": "a" })] {
+        assert!(encrypted(&run("pdf", arguments.clone()).unwrap()));
+        let files = openecraft_core::zip::read_zip(&run("pdf_zip", arguments).unwrap()).unwrap();
+        assert!(files.len() == 1 && files.iter().all(|(_, pdf)| encrypted(pdf)));
+    }
+    assert!(!encrypted(&run("pdf", json!({ "pages": "1", "read_only": false, "password": "" })).unwrap()));
+    for refused in [json!({ "pdfa": true, "read_only": true }), json!({ "password": "ü" })] {
+        assert!(run("pdf", refused.clone()).is_err() && run("pdf_zip", refused).is_err());
+    }
 }
 
 #[test]
@@ -404,6 +428,8 @@ fn a_pdf_holds_the_pages_once_per_language_with_bookmarks_for_each() {
         (e.run)(prj, &an, &Args(&args(json!({})))).unwrap().text().unwrap()
     });
     assert_eq!(run(json!({ "languages": "de" })).unwrap(), german);
+    let texts = run(json!({ "languages": "de, en", "bookmark_text": "No. {sheet} {page.description}" })).unwrap();
+    assert!(texts.contains("/Title (No. 1 Pumpwerk)") && texts.contains("/Title (No. 1 Pump station)"), "the text in both languages");
     assert_eq!(run(json!({ "languages": "" })).unwrap(), plain);
     assert_eq!(run(json!({ "languages": "de, es" })).unwrap_err(), "es is not a language of the project");
     // Together with other options.

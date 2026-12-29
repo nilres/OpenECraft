@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Dulapuri de comandă alăturate
 9 · Electrical room	9 · Cameră electrică
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Un document PDF/A nu permite nici parolă, nici ieșire doar pentru citire
 A blind is lowered by 0 to 1 of its window	O jaluzea este coborâtă cu 0 până la 1 din fereastra sa
 A checkpoint needs a name	Un punct de control are nevoie de un nume
 A column of a view has only a header, a format and a width	O coloană a unei vizualizări are doar un antet, un format și o lățime
@@ -97,6 +98,7 @@ Accuracy	Precizie
 Accuracy class	Clasă de precizie
 Activate option {} first: it hides content of these pages	Activați mai întâi opțiunea {}: aceasta ascunde conținut al acestor pagini
 Activate option {} in the target project first	Activați mai întâi opțiunea {} în proiectul țintă
+Active channel of a safety pair	Canal activ al unei perechi de siguranță
 Active representation types	Tipuri de reprezentare active
 Actuated by	Acționat de
 Actuation	Acționare
@@ -129,6 +131,7 @@ An address expected instead of {}	Se așteaptă o adresă în loc de {}
 An enclosure or panel item shows a tag other than the name of its device	O carcasă sau un element de tablou afișează un identificator diferit de numele dispozitivului său
 An escape route has at least two points	O cale de evacuare are cel puțin două puncte
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	O cale de evacuare are între {} și {} mm lățime; una mai lată este o zonă anti-panică sau mai multe căi
+An export profile cannot keep a password: everyone who opens the project could read it	Un profil de export nu poate păstra o parolă: oricine deschide proiectul ar putea să o citească
 An observer has to stand in the floor plan of {}	Un observator trebuie să se afle în planul lui {}
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
 Analog input module	Modul de intrări analogice
@@ -221,7 +224,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Clădire (niveluri și încăperi ca locuri de montare)
 Building 1	Clădirea 1
 Buildings, levels and shafts	Clădiri, niveluri și puțuri
-Bundle	Mănunchi
 Bundle list	Listă de mănunchiuri
 Bundle {}	Fascicul {}
 Bundle Ø {} mm	Fascicul Ø {} mm
@@ -1624,6 +1626,7 @@ Passing NO contact, both directions	Contact ND de trecere, în ambele sensuri
 Passing NO contact, on actuation	Contact ND de trecere, la acționare
 Passing NO contact, on release	Contact ND de trecere, la revenire
 Passive components	Componente pasive
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Parola cerută de cititor înainte de a deschide PDF-ul, cu litere, cifre și semne de pe tastatura engleză; fișierul este criptat cu AES-256 (nu cu pdfa)
 Performance level (PL)	Nivel de performanță (PL)
 Permitted (s)	Permis (s)
 Phase (L)	Fază (L)
@@ -1977,6 +1980,8 @@ Safe torque off (STO)	Cuplu oprit în siguranță (STO)
 Safety	Siguranță
 Safety and security	Siguranță și securitate
 Safety category	Categorie de siguranță
+Safety channel pair {} of card {} has no active point	Perechea de canale de siguranță {} a cartelei {} nu are niciun punct activ
+Safety channel pair {} of card {} has {} active points	Perechea de canale de siguranță {} a cartelei {} are {} puncte active
 Safety function {} has no subsystems	Funcția de securitate {} nu are subsisteme
 Safety function {} reaches PL {}, PL {} is required	Funcția de securitate {} atinge PL {}, este necesar PL {}
 Safety function {}: {}	Funcția de securitate {}: {}
@@ -2292,6 +2297,7 @@ Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
 Tessellation quality of imported 3D models	Calitatea teselării modelelor 3D importate
 Text file	Fișier text
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Textul marcajului fiecărei pagini cu substituenții indicatoarelor, de ex. {sheet} {page.description}; {prop:…} pentru orice proprietate a paginii sau a proiectului (implicit: numele complet al paginii și descrierea)
 Text sizes are heights of the capitals (ISO 3098)	Dimensiunile textelor sunt înălțimi ale majusculelor (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Textele unor plasări suplimentare au fost eliminate, deoarece funcțiile lor au altele: {}
 Texts of symbols that show a parameter of the placed symbol	Texte ale simbolurilor care arată un parametru al simbolului plasat
@@ -2300,6 +2306,7 @@ The DXF file contains nothing that can be imported	Fișierul DXF nu conține nim
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Documentul FreeCAD nu conține dispozitive din OpenECraft (obiecte cu proprietatea OEC_Tag)
 The ID {} ({}) is used more than once	ID-ul {} ({}) este folosit de mai multe ori
 The KiCad symbol library has no symbols	Biblioteca de simboluri KiCad nu conține simboluri
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF-ul poate fi citit, tipărit și copiat, dar nu modificat sau comentat; cititoarele respectă această regulă, nu este un lacăt (nu cu pdfa)
 The PDF has no pages that can be read	PDF-ul nu are pagini care pot fi citite
 The PLC has no input or output {}	PLC-ul nu are nicio intrare sau ieșire {}
 The SolidCraft design has no bodies	Proiectul SolidCraft nu are corpuri
@@ -2419,6 +2426,7 @@ The pages were changed after the submission; submit the revision again	Paginile 
 The pairs the current passes through name connection point {}, which the definition does not have	Perechile prin care trece curentul numesc punctul de conexiune {}, pe care definiția nu îl are
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
 The part {} belongs in {}	Articolul {} trebuie să fie în {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Parola unui PDF are cel mult 127 de litere, cifre și semne de pe tastatura engleză
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
 The plot boundary encloses no area	Limita terenului nu înconjoară nicio suprafață
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Limita terenului nu este un poligon: se intersectează sau are mai puțin de trei colțuri
@@ -2513,7 +2521,6 @@ Through-beam sensor, 3-wire	Senzor barieră unidirecțională, 3 fire
 Through-beam sensor, 4-wire	Senzor barieră unidirecțională, 4 fire
 Through-beam transmitter	Emițător barieră unidirecțională
 Thyristor	Tiristor
-Tightening torque	Cuplu de strângere
 Tilted on a flat roof	Înclinat pe acoperiș plat
 Time a key point stays marked after the pointer left it	Timpul cât un punct cheie rămâne marcat după ce cursorul l-a părăsit
 Time function	Funcție de temporizare
@@ -2621,6 +2628,7 @@ Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
 Unknown order of the bookmarks: {}	Ordine necunoscută a marcajelor: {}
 Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
+Unknown placeholder {} in the text of the bookmarks	Substituent necunoscut {} în textul marcajelor
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown symbol '{}'	Simbol necunoscut '{}'

@@ -2,8 +2,8 @@
 //! devices (IEC 60204-1, table 6, installation method B2, copper, PVC, 40 °C,
 //! corrected for the installation conditions of the project) and the voltage drop of
 //! cables to their loads. Rated currents come from the parts (`Current` field, e.g.
-//! "16 A" or the setting range "2.5 - 4 A") unless one is set for the device ([`crate::ratings`]); fuse bases and fuse switch disconnectors
-//! protect at the rated current of the fuse links put into them ([`FUSE_LINK`]). Every wire
+//! "16 A" or the setting range "2.5 - 4 A") unless one is set for the device ([`crate::ratings`]); fuse bases and
+//! fuse switch disconnectors protect at the rated current of the fuse links put into them ([`FUSE_LINK`]). Every wire
 //! counts with its own cross-section; what cannot be checked (no cross-section, one the table
 //! does not have, no rated current, no length) is not verified, which is a warning.
 //! A project of a US standard is sized with the tables and rules of NFPA 79 and NFPA 70 instead
@@ -13,23 +13,40 @@ use std::borrow::Cow;
 use crate::electrical::{Conditions, ConditionsExt};
 use openecraft_i18n::{tr_const, tr_fmt};
 use crate::model::*;
-pub use crate::units::{check_rating, parse_current, parse_voltage};
+pub use crate::units::{check_rating, output_voltage, parse_current, parse_voltage};
 use crate::netlist::{Connection, Net, Netlist, PinRef};
 use crate::functions::kind_of;
 use crate::parts::{FnKind, Part};
 use crate::potentials::{joined_net, short_between, Source};
-use crate::ratings::{keep_symbols, main_part, settable, OwnRatings};
+use crate::ratings::{hand_set, keep_device_symbols, keep_symbols, main_part, settle, settled, OwnRatings};
 pub use crate::functions::{declared_partner, primary_partner};
 use crate::issue::{Issue, IssueText, Severity, Verdict};
 use crate::symbols::{ContactKind, Func};
 use crate::conductors::{self, Gap, Size, Tables};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 pub use motors::{motor_overloads, overload_setting, relay_wires, MotorOverload};
+use draws::{Draw, Open, Search};
+pub use draws::Idle;
 use parallel::{Parallel, Share};
 
+#[cfg(test)]
+thread_local! {
+    /// How many connection points, connections and symbols the walks looked at on this thread.
+    static STEPS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Counts them, for the tests.
+#[cfg(test)]
+fn step(n: usize) {
+    STEPS.with(|s| s.set(s.get() + n));
+}
+
+mod draws;
 mod joined;
 mod motors;
+mod nfpa;
 mod parallel;
+mod voltage;
 
 /// Current-carrying capacity (A) per cross-section (mm²), IEC 60204-1 table 6, B2.
 fn table() -> &'static [(f32, f32)] {
@@ -39,8 +56,6 @@ fn table() -> &'static [(f32, f32)] {
         iec.ampacity[0].rows.iter().filter_map(|r| Some((r.key.mm2(), r.values[0]?))).collect()
     })
 }
-
-mod nfpa;
 
 pub use crate::model::rules::VOLTAGE_DROP_LIMIT;
 
@@ -148,26 +163,17 @@ pub fn isolates_only(prj: &Project, tag: &str) -> bool {
 /// for the device counts only where the link states none.
 pub fn fuse_link<'a>(prj: &'a Project, tag: &str) -> Option<Cow<'a, Part>> {
     let link = link_of(prj, tag)?;
-    settable(OwnRatings::of(prj, tag, FnKind::Fuse), link, FnKind::Fuse).filter(|p| parse_current(&p.current).is_some())
+    Some(settled(link, FnKind::Fuse, hand_set(prj, tag))).filter(|p| parse_current(&p.current).is_some())
 }
 
 /// [`fuse_link`] as its part states it.
 fn link_of<'a>(prj: &'a Project, tag: &str) -> Option<Cow<'a, Part>> {
-    let current = |p: &Part| parse_current(&p.current).unwrap_or(0.0);
+    let current = |p: &Part| crate::ratings::stated_current(p).unwrap_or(0.0);
     device_parts(prj, tag).into_iter().filter(|p| p.subgroup == FUSE_LINK).max_by(|a, b| current(a).total_cmp(&current(b)))
 }
 
-/// The parts of the device `tag` that protect, as they state themselves: its fuse link, otherwise those of
-/// [`protective_parts`].
-pub(crate) fn protecting_parts<'a>(prj: &'a Project, tag: &str) -> Vec<(Cow<'a, Part>, FnKind)> {
-    match link_of(prj, tag) {
-        Some(link) => vec![(link, FnKind::Fuse)],
-        None => named_parts(prj, tag, None, &OwnRatings::of(prj, tag, FnKind::Breaker1)).into_iter().filter_map(|(p, k)| Some((p?, k))).collect(),
-    }
-}
-
 /// Rated current of a protective device: that of its fuse links, otherwise the largest
-/// rated current of its protective parts ([`protective_parts`]).
+/// rated current of its protective parts ([`named_parts`]).
 pub fn protective_current(prj: &Project, tag: &str) -> Option<f32> {
     rated_current(prj, tag, None)
 }
@@ -177,10 +183,36 @@ fn rated_current(prj: &Project, tag: &str, symbol: Option<&SymbolInst>) -> Optio
     if isolates_only(prj, tag) {
         return None;
     }
+    leading_part(prj, tag, symbol).and_then(|(p, _)| parse_current(&p.current))
+}
+
+/// The protective part a device counts with, its current the one that counts ([`crate::ratings::settle`]): the fuse
+/// link, otherwise the part with the highest rated current. None where the current of one of them is not known for
+/// the value set for the device, or none has one.
+pub(crate) fn leading_part<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>) -> Option<(Cow<'a, Part>, FnKind)> {
+    let set = hand_set(prj, tag);
+    let parts = named_parts(prj, tag, symbol, set);
     if let Some(link) = fuse_link(prj, tag) {
-        return parse_current(&link.current);
+        return Some((link, parts.first().map_or(FnKind::Fuse, |x| x.1)));
     }
-    protective_parts(prj, tag, symbol).into_iter().filter_map(|(p, _)| parse_current(&p.current)).reduce(f32::max)
+    // The current of its base says nothing about a link whose own cannot be read.
+    if link_of(prj, tag).is_some_and(|link| settle(&link, FnKind::Fuse, set).1.is_some_and(|c| c.is_open())) {
+        return None;
+    }
+    if parts.iter().any(|(p, k)| settle(p, *k, set).1.is_some_and(|c| c.is_open())) {
+        return None;
+    }
+    let current = |p: &Part| parse_current(&p.current);
+    parts.into_iter().map(|(p, k)| (settled(p, k, set), k)).filter(|(p, _)| current(p).is_some()).reduce(|a, b| if current(&b.0) > current(&a.0) { b } else { a })
+}
+
+/// The parts a current set for the device `tag` has to fit, as they state it: its fuse link, otherwise the
+/// [`named_parts`].
+pub(crate) fn protecting_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>) -> Vec<(Cow<'a, Part>, FnKind)> {
+    match link_of(prj, tag) {
+        Some(link) => vec![(link, FnKind::Fuse)],
+        None => named_parts(prj, tag, symbol, hand_set(prj, tag)),
+    }
 }
 
 /// The parts of the device `tag` that protect, with their protective function, chosen
@@ -191,28 +223,19 @@ fn rated_current(prj: &Project, tag: &str, symbol: Option<&SymbolInst>) -> Optio
 /// (`symbol`, else looked up by the tag). Accessories never protect this way, and fuse
 /// bases are left out of it: without templates their links cannot be told from the base.
 /// A rated current set for the device is that of these parts, and enough for a device
-/// that has none.
-pub(crate) fn protective_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>) -> Vec<(Cow<'a, Part>, FnKind)> {
-    let own = OwnRatings::of(prj, tag, FnKind::Breaker1);
-    let with = |(p, k): (Option<Cow<'a, Part>>, FnKind)| Some((match p {
-        Some(p) => settable(own, p, k)?,
-        None => own.on(None)?,
-    }, k));
-    named_parts(prj, tag, symbol, &own).into_iter().filter_map(with).collect()
-}
-
-/// The parts of [`protective_parts`] as they state themselves; none for a device whose set current is all there is.
-fn named_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>, own: &OwnRatings) -> Vec<(Option<Cow<'a, Part>>, FnKind)> {
+/// that has none. As the parts state themselves; what counts of `set`,
+/// the one set by hand, [`crate::ratings::settle`] tells.
+fn named_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>, set: Option<f32>) -> Vec<(Cow<'a, Part>, FnKind)> {
     if tag.is_empty() {
         return Vec::new();
     }
-    let templated: Vec<(Option<Cow<Part>>, FnKind)> =
-        device_parts(prj, tag).into_iter().filter_map(|p| p.functions.iter().find(|f| PROTECTIVE.contains(&f.kind)).map(|f| f.kind).map(|k| (Some(p), k))).collect();
+    let templated: Vec<(Cow<Part>, FnKind)> =
+        device_parts(prj, tag).into_iter().filter_map(|p| p.functions.iter().find(|f| PROTECTIVE.contains(&f.kind)).map(|f| f.kind).map(|k| (p, k))).collect();
     if !templated.is_empty() {
         return templated;
     }
     let main = main_part(prj, tag).filter(|p| p.functions.is_empty());
-    if main.is_none() && own.current.is_none() {
+    if main.is_none() && set.is_none() {
         return Vec::new();
     }
     let fuse = |k: &FnKind| matches!(k, FnKind::Fuse | FnKind::Fuse3);
@@ -221,8 +244,8 @@ fn named_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>, own
         None => prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag).filter_map(|s| kind_of(prj, s)).collect(),
     };
     let protective = || kinds.iter().copied().filter(|k| PROTECTIVE.contains(k));
-    let kind = protective().find(|k| !fuse(k) && main.is_some()).or_else(|| protective().next().filter(|_| own.current.is_some()));
-    kind.map(|k| (main, k)).into_iter().collect()
+    let kind = protective().find(|k| !fuse(k) && main.is_some()).or_else(|| protective().next().filter(|_| set.is_some()));
+    kind.map(|k| (main.unwrap_or_default(), k)).into_iter().collect()
 }
 
 /// Smallest cross-section of the table that carries `current` under the installation
@@ -272,8 +295,67 @@ pub fn size_wires(prj: &mut Project) -> usize {
     changed
 }
 
+/// The number of the connection point of a pole as IEC 60947-1 counts them, odd on one side and the even one
+/// after it on the other: written as the number (`1`), as the conductor (`L1` / `T1`, `L1` / `L1'`) or as both (`1/L1`).
+/// The one place that reads it, for every walk.
 pub fn designation_number(s: &SymbolInst, pin: usize) -> Option<u32> {
-    s.pins.get(pin)?.trim().parse().ok()
+    pole_number(s.pins.get(pin)?)
+}
+
+/// [`designation_number`] by the label of the symbol in the library, for designations that say nothing (`IN`, `A`).
+/// A pole that is named the neutral one is not one of a phase.
+fn label_number(s: &SymbolInst, pin: usize) -> Option<u32> {
+    if joined::neutral_pole(s, pin) {
+        return None;
+    }
+    pole_number(crate::symbols::builtin(&s.sym)?.pins.get(pin)?.label)
+}
+
+/// The designation is that of a pole.
+fn designated(text: &str) -> bool {
+    pole_number(text).is_some()
+}
+
+fn pole_number(text: &str) -> Option<u32> {
+    let one = |t: &str| {
+        let t = t.trim();
+        if let Ok(n) = t.parse::<u32>() {
+            return Some(n).filter(|n| *n > 0);
+        }
+        // `1L1`, `2T1`: both numberings, where they agree.
+        if let Some((n, pole)) = t.split_at_checked(1).and_then(|(n, pole)| Some((n.parse::<u32>().ok()?, pole))) {
+            let (side, pole) = pole.split_at_checked(1)?;
+            let pole = pole.parse::<u32>().ok().filter(|p| (1..=4).contains(p))?;
+            return Some(n).filter(|n| (side == "L" && *n == 2 * pole - 1) || (side == "T" && *n == 2 * pole));
+        }
+        let (t, out) = t.strip_suffix('\'').map_or((t, false), |t| (t, true));
+        let (outgoing, pole) = match t.split_at_checked(1)? {
+            ("L", "") => (out, 1),
+            ("L", n) => (out, n.parse().ok()?),
+            ("T", n) if !out => (true, n.parse().ok()?),
+            _ => return None,
+        };
+        (1..=9).contains(&pole).then(|| 2 * pole - u32::from(!outgoing))
+    };
+    text.split('/').find_map(one)
+}
+
+/// What connection points that do not tell the sides of a device mean for the checks.
+pub(crate) const UNTOLD: &str = tr_const!("{}: not verified, its connection points do not tell its line side from its load side: what is behind it is not checked");
+
+/// A protective or pass-through device with a connected pole whose designation tells no side or no other end: every
+/// walk stops there. Not for the neutral, the protective conductor and the connection points of a coil or a release.
+pub(crate) fn untold(prj: &Project, nl: &Netlist, s: &SymbolInst, turned: &FeedSides) -> bool {
+    let protective = is_protective(prj, s) && !isolates_only(prj, &s.tag);
+    if !protective && !passes_current(prj, s) {
+        return false;
+    }
+    let beside = |t: &str| t.eq_ignore_ascii_case("PE") || ["A1", "A2", "C1", "C2", "D1", "D2", "S1", "S2"].contains(&t);
+    (0..s.pins.len()).any(|i| {
+        let connected = nl.pin_net.get(&(s.id, i)).map(|&n| &nl.nets[n]).is_some_and(|n| (n.pins.len() > 1 || !n.wires.is_empty()) && !crate::potentials::is_protective(prj, &n.name));
+        let silent = through_partner(prj, s, i).is_none() || (protective && on_line_side(s, i, turned).is_none());
+        connected && silent && !joined::neutral_pole(s, i) && !beside(s.pins[i].trim())
+    })
 }
 
 /// The function definition of the symbol passes the current and has pairs of its own that
@@ -300,32 +382,104 @@ pub fn partner_pin(s: &SymbolInst, pin: usize) -> Option<usize> {
     if let Some(j) = primary_partner(s, pin) {
         return Some(j);
     }
-    let d = designation_number(s, pin)?;
-    let partner = if d % 2 == 1 { d + 1 } else { d - 1 };
-    (0..s.pins.len()).find(|&j| designation_number(s, j) == Some(partner))
+    [designation_number, label_number].iter().find_map(|number| {
+        let d = number(s, pin)?;
+        let partner = if d % 2 == 1 { d + 1 } else { d - 1 };
+        (0..s.pins.len()).find(|&j| number(s, j) == Some(partner))
+    })
 }
 
-/// Ids of the symbols of the mains fed at their even connection points (drawn with
+/// The side each device is fed at, which every walk that asks for it takes from here ([`on_line_side`]): made by
+/// [`fed_at_even`] alone, so that none assumes the odd side.
+#[derive(Clone, Debug, PartialEq)]
+pub struct FeedSides {
+    even: BTreeSet<u64>,
+    /// The symbols a potential feeds: of the others the side is only taken to be the odd one.
+    fed: BTreeSet<u64>,
+    /// The connection points (symbol, point) the potential reaches first and those behind them, whatever they are named.
+    entered: BTreeSet<(u64, usize)>,
+    left: BTreeSet<(u64, usize)>,
+}
+
+impl FeedSides {
+    /// Ids of the symbols fed at their even connection points.
+    pub fn at_even(&self) -> &BTreeSet<u64> {
+        &self.even
+    }
+
+    /// The drawing tells the side this symbol is fed at.
+    pub(crate) fn knows(&self, s: &SymbolInst) -> bool {
+        self.fed.contains(&s.id)
+    }
+
+    /// The point faces the potential that feeds the device (`None`: the drawing does not tell).
+    pub(crate) fn faces_supply(&self, s: &SymbolInst, pin: usize) -> Option<bool> {
+        let at = (s.id, pin);
+        on_line_side(s, pin, self).filter(|_| self.knows(s)).or_else(|| self.entered.contains(&at).then_some(true)).or_else(|| self.left.contains(&at).then_some(false))
+    }
+}
+
+/// The connection point is the live output of a power supply: the plus where the symbol has one only, the second one
+/// of a DC converter (`L+'`), the phase of an inverter; or that of a converter or a soft starter to its motor. A supply that works both ways (`psu_bidir`) does not tell.
+pub(crate) fn supply_output(prj: &Project, s: &SymbolInst, pin: usize) -> bool {
+    let name = |i: usize| s.pins[i].trim();
+    let plus = |i: usize| matches!(name(i), "L+" | "+" | "V+" | "24V" | "+24V");
+    let named = pin < s.pins.len() && (plus(pin) || matches!(name(pin), "L+'" | "L" | "U" | "V" | "W" | "T1" | "T2" | "T3" | "2T1" | "4T2" | "6T3"));
+    if !named {
+        return false;
+    }
+    match kind_of(prj, s) {
+        Some(FnKind::FrequencyConverter) => return matches!(name(pin), "U" | "V" | "W"),
+        Some(FnKind::SoftStarter) => return name(pin).contains('T'),
+        Some(FnKind::PowerSupply) => {}
+        _ => return false,
+    }
+    let second = (0..s.pins.len()).any(|i| name(i) == "L+'");
+    match crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym) {
+        "psu_bidir" => false,
+        "psu_dcac" => name(pin) == "L",
+        _ => name(pin) == "L+'" || (plus(pin) && !second && (0..s.pins.len()).filter(|&i| plus(i)).count() == 1),
+    }
+}
+
+/// The connection point is the minus of a power supply: the return of what it feeds.
+pub(crate) fn supply_minus(prj: &Project, s: &SymbolInst, pin: usize) -> bool {
+    s.pins.get(pin).is_some_and(|p| matches!(p.trim(), "M" | "M'" | "-")) && kind_of(prj, s) == Some(FnKind::PowerSupply)
+}
+
+/// Which symbols are fed at their even connection points (drawn with
 /// the supply at 2, 4, 6, as a switch through which the power flows upwards): walking
-/// breadth first from the phase potentials through protective and pass-through
+/// breadth first from the phase and plus potentials through protective and pass-through
 /// devices and the primaries of current transformers, each device is reached first
 /// at the side that faces the supply.
-pub fn fed_at_even(prj: &Project, nl: &Netlist) -> BTreeSet<u64> {
-    let phase = |name: &str| crate::potentials::net_kind(prj, name) == crate::model::potentials::PotentialKind::L;
+pub fn fed_at_even(prj: &Project, nl: &Netlist) -> FeedSides {
+    use crate::model::potentials::PotentialKind::{DcPlus, L};
+    let phase = |name: &str| matches!(crate::potentials::net_kind(prj, name), L | DcPlus);
     let mut queue: VecDeque<usize> = nl.nets.iter().enumerate().filter(|(_, n)| n.named && phase(crate::potentials::common_name(prj, n).unwrap_or(&n.name))).map(|(i, _)| i).collect();
-    let mut seen: BTreeSet<usize> = queue.iter().copied().collect();
-    let (mut entered, mut out) = (BTreeSet::new(), BTreeSet::new());
+    // A power supply feeds what is behind it, also where no plus is drawn.
+    let supplies = prj.pages.iter().flat_map(|p| &p.symbols).flat_map(|s| (0..s.pins.len()).filter(|&i| supply_output(prj, s, i)).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()));
+    queue.extend(supplies.collect::<Vec<_>>());
+    // Many supplies feed one net: each net once.
+    let mut seen: BTreeSet<usize> = BTreeSet::new();
+    queue.retain(|&n| seen.insert(n));
+    let mut out = FeedSides { even: BTreeSet::new(), fed: BTreeSet::new(), entered: BTreeSet::new(), left: BTreeSet::new() };
     while let Some(n) = queue.pop_front() {
+        #[cfg(test)]
+        step(nl.nets[n].pins.len());
         for p in &nl.nets[n].pins {
             let s = &prj.pages[p.page].symbols[p.sym];
             if !passes_current(prj, s) && !is_protective(prj, s) && conductor_partner(prj, s, p.pin).is_none() {
                 continue;
             }
             let Some(j) = through_partner(prj, s, p.pin) else { continue };
-            if let Some(d) = designation_number(s, p.pin) {
-                if entered.insert(s.id) && d % 2 == 0 {
-                    out.insert(s.id);
+            if let Some(d) = designation_number(s, p.pin).or_else(|| label_number(s, p.pin)) {
+                if out.fed.insert(s.id) && d % 2 == 0 {
+                    out.even.insert(s.id);
                 }
+            }
+            if !out.left.contains(&(s.id, p.pin)) {
+                out.entered.insert((s.id, p.pin));
+                out.left.insert((s.id, j));
             }
             if let Some(&m) = nl.pin_net.get(&(s.id, j)) {
                 if seen.insert(m) {
@@ -337,16 +491,16 @@ pub fn fed_at_even(prj: &Project, nl: &Netlist) -> BTreeSet<u64> {
     out
 }
 
-/// The connection point `pin` is on the line side of its device (`None`: it has no
-/// designation number): the odd designations, the even ones of a device fed at them
-/// (`turned`, [`fed_at_even`]).
-pub fn on_line_side(s: &SymbolInst, pin: usize, turned: &BTreeSet<u64>) -> Option<bool> {
-    designation_number(s, pin).map(|d| (d % 2 == 1) != turned.contains(&s.id))
+/// The connection point `pin` is on the line side of its device (`None`: its designation does
+/// not tell): the odd designations, the even ones of a device fed at them
+/// (`turned`, [`fed_at_even`]). Without a number the label of the symbol tells it where a potential feeds the device.
+pub fn on_line_side(s: &SymbolInst, pin: usize, turned: &FeedSides) -> Option<bool> {
+    designation_number(s, pin).or_else(|| label_number(s, pin).filter(|_| turned.knows(s))).map(|d| (d % 2 == 1) != turned.even.contains(&s.id))
 }
 
 /// Nets (of the netlist with bridged terminals) behind a protective device symbol:
 /// from its load side ([`on_line_side`]) through main contacts and overload relays.
-pub fn protected_nets(prj: &Project, nl: &Netlist, page: usize, sym: usize, turned: &BTreeSet<u64>) -> BTreeSet<usize> {
+pub fn protected_nets(prj: &Project, nl: &Netlist, page: usize, sym: usize, turned: &FeedSides) -> BTreeSet<usize> {
     let s = &prj.pages[page].symbols[sym];
     let mut todo: Vec<usize> =
         (0..s.pins.len()).filter(|&i| on_line_side(s, i, turned) == Some(false)).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()).collect();
@@ -437,7 +591,7 @@ fn wire_sections(prj: &Project, nl: &Netlist, net: &Net, cores: &crate::netlist:
 /// of a protective device without a rated current (a fuse switch with solid links,
 /// which may be fed from either side, is neither). An overload relay counts with its setting, also
 /// behind a contactor ([`motors::relay_ahead`]).
-fn protected_at_end(prj: &Project, nl: &Netlist, pins: &[PinRef], tag: &str, turned: &BTreeSet<u64>) -> Option<f32> {
+fn protected_at_end(prj: &Project, nl: &Netlist, pins: &[PinRef], tag: &str, turned: &FeedSides) -> Option<f32> {
     let mut rated: Option<f32> = None;
     for p in pins {
         let s = &prj.pages[p.page].symbols[p.sym];
@@ -461,7 +615,7 @@ fn protected_at_end(prj: &Project, nl: &Netlist, pins: &[PinRef], tag: &str, tur
 /// protective devices alone, which draw no load current (a tap straight from a busbar to them). The
 /// connection is cut at the wire, so that a tap is not taken as protected by a device another
 /// branch leads to; where the drawing does not tell the sides, the whole connection counts.
-fn protected_ahead(prj: &Project, nl: &Netlist, net: &Net, tag: &str, turned: &BTreeSet<u64>, wire: (usize, u64), iz: f32) -> bool {
+fn protected_ahead(prj: &Project, nl: &Netlist, net: &Net, tag: &str, turned: &FeedSides, wire: (usize, u64), iz: f32) -> bool {
     let within = |pins: &[PinRef]| protected_at_end(prj, nl, pins, tag, turned).is_some_and(|r| r <= iz + 0.01);
     let surge = |p: &PinRef| kind_of(prj, &prj.pages[p.page].symbols[p.sym]) == Some(FnKind::SurgeProtection);
     // Most connections end at no smaller device at all.
@@ -478,7 +632,7 @@ fn protected_ahead(prj: &Project, nl: &Netlist, net: &Net, tag: &str, turned: &B
     };
     let known = net.pins.iter().any(feeds);
     // ... else over a terminal or from another page.
-    let source = |p: &PinRef| if known { feeds(p) } else { prj.symbol(&symbol(p).sym).is_none_or(|d| symbol(p).func(&d).is_feedthrough() || !symbol(p).func(&d).has_tag()) };
+    let source = |p: &PinRef| if known { feeds(p) } else { prj.symbol(&symbol(p).sym).is_none_or(|d| symbol(p).passes_on(&d) || !symbol(p).func(&d).has_tag()) };
     sides.iter().all(|(a, b)| [a, b].into_iter().any(|side| !side.iter().any(source) && (within(side) || (!side.is_empty() && side.iter().all(surge)))))
 }
 
@@ -597,6 +751,10 @@ fn loading(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) ->
     let counts: HashMap<&str, u32> = prj.cables.iter().filter_map(|c| Some((c.tag.as_str(), count_cores(c)?))).collect();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for (si, s) in pg.symbols.iter().enumerate() {
+            if !s.tag.is_empty() && untold(prj, nl, s, &turned) && told.insert((s.tag.clone(), UNTOLD.into())) {
+                let wire = (0..s.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i))).flat_map(|&n| &nl.nets[n].wires).next();
+                out.unknown.extend(wire.map(|w| (IssueText::new(UNTOLD, &[&s.tag]), *w)));
+            }
             if !is_protective(prj, s) || s.tag.is_empty() || isolates_only(prj, &s.tag) {
                 continue;
             }
@@ -610,7 +768,14 @@ fn loading(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) ->
             let nets = protected_nets(prj, nl, pi, si, &turned);
             let Some(rated) = rated_current(prj, &s.tag, Some(s)) else {
                 if let Some(&wire) = nets.iter().flat_map(|&n| &nl.nets[n].wires).next() {
-                    not_verified(&mut out, tr_const!("{}: not verified, rated current missing: the wires behind it are not checked"), "", wire);
+                    match crate::ratings::unsettled(prj, &s.tag) {
+                        Some(text) => {
+                            if told.insert((s.tag.clone(), String::new())) {
+                                out.unknown.push((text, wire));
+                            }
+                        }
+                        None => not_verified(&mut out, tr_const!("{}: not verified, rated current missing: the wires behind it are not checked"), "", wire),
+                    }
                 }
                 continue;
             };
@@ -685,13 +850,41 @@ pub struct CableDrop {
     pub cable: String,
     pub length: f32,
     pub cross_section: String,
-    /// The load at the cable's ends with the highest rated current; empty: none has one.
+    /// The loads behind it that count on the conductor that carries most; empty: none has a rated current.
     pub load: String,
+    /// The same with their currents, A.
+    pub loads: Vec<(String, f32)>,
+    /// The socket outlets behind it, of which the largest counts, at most with what the protective device in front
+    /// leaves beside the other loads.
+    pub outlets: usize,
+    /// Why nothing flows over it, for a cable without a load.
+    pub idle: Option<Idle>,
+    /// Only return conductors: what comes back over them is not added.
+    pub returning: bool,
     /// A load at the cable's ends whose parts state no rated current.
     pub unrated: Option<String>,
-    /// Without a load at its ends: a protective device or a load that may be fed over it, which is not
-    /// followed.
+    /// A load that does not state what it draws; one that states what its contacts carry only where that is more than
+    /// the cable allows.
+    pub unstated: Option<String>,
+    /// The source of the cable, which gives more than the cable allows, where nothing else is known of its loads.
+    pub source: Option<String>,
+    /// Loads on both sides, more than the cable allows, and the drawing does not tell which of them it feeds.
+    pub undirected: bool,
+    /// No potential feeds it: the side it is fed at is taken from the designations of what it is connected to.
+    pub assumed: bool,
+    /// A protective device fed over it, or without a load at its ends a load that may be: what flows there is
+    /// not known, also beside a load that is.
     pub behind: Option<String>,
+    /// Loads of a stated coil power without the voltage of the coil or its circuit.
+    pub no_voltage: Option<String>,
+    /// Loads at a higher voltage than their rated one: name, rated and connected voltage, V.
+    pub above: Vec<(String, u16, u16)>,
+    /// Loads on phases whose voltage, V, does not fit the supply of the project ([`Self::supply`]).
+    pub against_supply: Vec<(String, u16)>,
+    /// The voltage of the supply of the project, V.
+    pub supply: f32,
+    /// Terminals drawn several times and fed apart: with the loads at their other drawings it would be too much.
+    pub apart: Option<String>,
     /// The drawing does not tell what it connects ([`joined::Joined::untraced`]).
     pub untraced: bool,
     pub current: Option<f32>,
@@ -704,20 +897,25 @@ pub struct CableDrop {
     /// It is in parallel with cables of another cross-section or length, or with some cores only: how the
     /// current divides is not known.
     pub uneven: bool,
-    /// The cable carries what the load needs ([`carries`]).
+    /// The cable carries what the loads need ([`carries`]).
     pub carries: Option<bool>,
-    /// The current its conductors have to carry: that of the load, 125 % of it for a motor or a
+    /// The current its conductors have to carry: that of the loads, 125 % of the largest motor or
     /// drive after the NFPA.
     pub need: Option<f32>,
     /// The table, the column and the factors of the capacity.
     pub basis: String,
     /// Why the capacity is not known, after the NFPA tables.
     gap: Option<Gap>,
-    /// The load is a drive or a transformer, whose rules after the NFPA are not checked yet.
-    unchecked: Option<IssueText>,
+    /// Drives and transformers among the loads, whose rules after the NFPA are not checked yet.
+    unchecked: Vec<IssueText>,
 }
 
 impl CableDrop {
+    /// Only its length is missing for the voltage drop.
+    fn lacks_length(&self) -> bool {
+        self.current.is_some() && !self.uneven && self.length <= 0.0
+    }
+
     /// The data the checks need and nobody gave; nothing for a cable without a load.
     pub fn missing(&self) -> Vec<IssueText> {
         let mut out = Vec::new();
@@ -725,11 +923,37 @@ impl CableDrop {
             out.push(IssueText::new(tr_const!("{}: not verified, the drawing does not tell which connections it has"), &[&self.cable]));
             return out;
         }
-        if let Some(load) = &self.unrated {
+        if self.unrated.as_deref() == Some("") {
+            out.push(IssueText::new(tr_const!("{}: not verified, a load behind it has no designation, its rated current is not known"), &[&self.cable]));
+        } else if let Some(load) = &self.unrated {
             out.push(IssueText::new(tr_const!("{}: not verified, rated current of the load {} missing"), &[&self.cable, load]));
         }
         if let Some(behind) = &self.behind {
             out.push(IssueText::new(tr_const!("{}: voltage drop not verified, {} may be fed over it, the current is not known"), &[&self.cable, behind]));
+        }
+        if let Some(load) = &self.unstated {
+            out.push(IssueText::new(tr_const!("{}: not verified, what {} draws is not stated"), &[&self.cable, load]));
+        }
+        if self.returning {
+            out.push(IssueText::new(tr_const!("{}: not verified, only return conductors run in it: the currents that come back over them are not added"), &[&self.cable]));
+        }
+        if let Some(coil) = &self.no_voltage {
+            out.push(IssueText::new(tr_const!("{}: not verified, the voltage of {} is missing: its power alone gives no current"), &[&self.cable, coil]));
+        }
+        for (tag, rated, at) in &self.above {
+            out.push(IssueText::new(tr_const!("{}: not verified, {} is rated for {} V, but connected to {} V"), &[&self.cable, tag, rated, at]));
+        }
+        for (tag, stated) in &self.against_supply {
+            out.push(IssueText::new(tr_const!("{}: not verified, the voltage of {} is not known: its phases state {} V, the supply of the project is set to {} V"), &[&self.cable, tag, stated, &self.supply]));
+        }
+        if let Some(terminal) = &self.apart {
+            out.push(IssueText::new(tr_const!("{}: not verified, {} has a terminal drawn several times, each fed by itself: if they are one, the loads at the others count too"), &[&self.cable, terminal]));
+        }
+        if let Some(source) = &self.source {
+            out.push(IssueText::new(tr_const!("{}: not verified, what {} feeds over it is not known"), &[&self.cable, source]));
+        }
+        if self.undirected {
+            out.push(IssueText::new(tr_const!("{}: not verified, the drawing does not tell from which side it is fed"), &[&self.cable]));
         }
         if self.current.is_none() {
             return out;
@@ -745,9 +969,9 @@ impl CableDrop {
         } else if self.carries.is_none() {
             out.push(IssueText::new(tr_const!("{}: not verified, no current-carrying capacity known for its cross-section {}"), &[&self.cable, &self.cross_section]));
         }
-        out.extend(self.unchecked.clone());
-        if self.length <= 0.0 {
-            out.push(IssueText::new(tr_const!("{}: voltage drop not verified, length missing"), &[&self.cable]));
+        out.extend(self.unchecked.iter().cloned());
+        if self.lacks_length() {
+            out.push(IssueText::new(NO_LENGTH, &[&self.cable]));
         }
         if self.voltage.is_none_or(|u| u <= 0.0) {
             out.push(IssueText::new(tr_const!("{}: voltage drop not verified, voltage of the load {} missing"), &[&self.cable, &self.load]));
@@ -763,7 +987,7 @@ impl CableDrop {
 
     /// The result with the voltage drop limit `limit` (%); `None` without a load.
     pub fn verdict(&self, limit: f32) -> Option<Verdict> {
-        if self.current.is_none() && self.unrated.is_none() && self.behind.is_none() && !self.untraced {
+        if self.current.is_none() && self.unrated.is_none() && self.unstated.is_none() && self.source.is_none() && !self.undirected && self.behind.is_none() && self.no_voltage.is_none() && self.above.is_empty() && self.against_supply.is_empty() && self.apart.is_none() && !self.returning && !self.untraced {
             return None;
         }
         let failed = self.carries == Some(false) || self.drop.is_some_and(|d| d.1 > limit);
@@ -773,13 +997,12 @@ impl CableDrop {
 
 /// Of a cable: Ω per metre of a conductor (NFPA), its capacity, the current it has to carry, the basis of the capacity and
 /// why it is not known.
-fn judged(prj: &Project, tables: Result<Option<&Tables>, Gap>, cable: &Cable, current: Option<f32>, motor: bool, source: String) -> (Option<f32>, Option<f32>, Option<f32>, String, Option<Gap>) {
+fn judged(prj: &Project, tables: Result<Option<&Tables>, Gap>, cable: &Cable, current: Option<f32>, need: Option<f32>, source: String) -> (Option<f32>, Option<f32>, Option<f32>, String, Option<Gap>) {
     let mm2 = crate::production::cross_section_mm2(&cable.cross_section);
     match tables {
         Ok(None) => (None, mm2.and_then(|a| capacity(prj, a)), current, conductors::iec_basis(prj, mm2), None),
         Ok(Some(t)) => {
             let size = Size::parse(&cable.cross_section);
-            let need = current.map(|i| if motor { i * t.motor_conductor.as_ref().map_or(1.0, |m| m.percent / 100.0) } else { i });
             let z = size.and_then(|s| t.impedance(prj.electrical.conditions.material, s));
             let per_m = z.map(|z| z.0 / 1000.0);
             let cores = count_cores(cable);
@@ -796,172 +1019,160 @@ fn judged(prj: &Project, tables: Result<Option<&Tables>, Gap>, cable: &Cable, cu
     }
 }
 
-/// Voltage drop and current-carrying capacity of every cable.
+const NO_LENGTH: &str = tr_const!("{}: voltage drop not verified, length missing");
+
+/// Devices by name, the first few of many.
+fn shortened(tags: &[&str]) -> String {
+    let shown = tags.iter().take(if tags.len() > 6 { 5 } else { 6 }).copied().collect::<Vec<_>>().join(", ");
+    if tags.len() > 6 { format!("{shown}, … ({})", tags.len()) } else { shown }
+}
+
+/// Voltage drop and current-carrying capacity of every cable. The loads behind it are added per conductor, all
+/// running at once; the diversity factor of the project is not applied.
 pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
-    let _kept = keep_symbols(prj);
+    let nl = Netlist::build(prj, true);
+    drops_on(prj, &nl, &Netlist::build(prj, false), conns, &fed_at_even(prj, &nl))
+}
+
+/// [`cable_drops`] with the netlists there already, with bridged terminals and without.
+fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], turned: &FeedSides) -> Vec<CableDrop> {
+    // Every load asks for the symbols of its device.
+    let _kept = keep_device_symbols(prj);
     let mut out = Vec::new();
     let parallel = Parallel::new(prj, conns);
     let joined = joined::Joined::new(prj, conns);
+    let limit = drop_limits(prj).0;
     let tables = nfpa_tables(prj);
+    let search = Search::new(prj, conns, &joined, turned, nl, open);
     for cable in &prj.cables {
-        let on: Vec<&Connection> = conns.iter().filter(|c| c.cable == cable.tag).collect();
-        // The load: the device at the cable's ends with the highest rated current
-        // (terminals, plugs, protective devices, meters and current transformers are no
-        // loads). A junction box is none either (its rating is that of its terminals): a
-        // cable ending at it carries the loads of the cables starting there, as far as the
-        // cables know their source and target (`place_installation`; a cable drawn in
-        // the schematic passes on none). The load and the cable it was found at.
-        let mut load: Option<(String, f32, Option<f32>, &str)> = None;
-        // A load whose parts state no rated current.
-        let mut silent: Option<&str> = None;
-        // A protective device it feeds: the loads behind it are not followed.
-        let mut device: Option<&str> = None;
-        let mut passed: HashSet<PinRef> = HashSet::new();
-        // After the NFPA: the load is a motor or a drive.
-        let mut motor = false;
-        let mut source = String::new();
-        let mut unchecked = None;
-        let mut tags: Vec<&str> = Vec::new();
-        let end = |tag: &str, key: &str| prj.cables.iter().find(|c| c.tag == tag).and_then(|c| c.own(prj, key)).map(|v| v.into_owned());
-        // What only the protective conductor reaches (a residual current device on the PE rail) draws no current.
-        let mut queue: Vec<(PinRef, &str)> = on.iter().filter(|c| !crate::potentials::is_protective(prj, &c.net)).flat_map(|c| [(c.a, cable.tag.as_str()), (c.b, cable.tag.as_str())]).collect();
-        let mut cables: Vec<&str> = vec![cable.tag.as_str()];
-        let mut boxes: Vec<&str> = Vec::new();
-        let mut k = 0;
-        while k < queue.len() {
-            let (p, by) = queue[k];
-            k += 1;
-            let s = &prj.pages[p.page].symbols[p.sym];
-            if matches!(s.sym.as_str(), "jbox" | "jbox3" | "inst_junction") {
-                if s.tag.is_empty() || end(by, "cable.target").as_deref() != Some(s.tag.as_str()) || boxes.contains(&s.tag.as_str()) {
-                    continue;
-                }
-                boxes.push(&s.tag);
-                let at_box = |c: &&Connection| [c.a, c.b].iter().any(|q| prj.pages[q.page].symbols[q.sym].tag == s.tag);
-                let leaving: Vec<&str> = conns.iter().filter(at_box).map(|c| c.cable.as_str()).filter(|t| !t.is_empty()).collect();
-                for t in leaving {
-                    if cables.contains(&t) || end(t, "cable.source").as_deref() != Some(s.tag.as_str()) {
-                        continue;
-                    }
-                    cables.push(t);
-                    queue.extend(conns.iter().filter(|c| c.cable == t).flat_map(|c| [(c.a, t), (c.b, t)]));
-                }
-                continue;
-            }
-            // The current passes a contactor, an overload relay or a switch to the load behind it.
-            let line = on_line_side(s, p.pin, &BTreeSet::new());
-            if passes_current(prj, s) || conductor_partner(prj, s, p.pin).is_some() {
-                if let Some(pin) = through_partner(prj, s, p.pin).filter(|_| line != Some(false) && !joined::neutral_pole(s, p.pin)) {
-                    queue.extend(joined.reach(PinRef { pin, ..p }, &mut passed).into_iter().map(|q| (q, by)));
-                }
-                continue;
-            }
-            if line == Some(true) && is_protective(prj, s) {
-                device.get_or_insert(&s.tag);
-            }
-            let func = prj.symbol(&s.sym).map(|d| s.func(&d));
-            let measuring = matches!(kind_of(prj, s), Some(FnKind::Meter | FnKind::CurrentTransformer));
-            if func.is_some_and(|f| f.is_feedthrough()) || is_protective(prj, s) || measuring || tags.contains(&s.tag.as_str()) {
-                continue;
-            }
-            tags.push(&s.tag);
-            // The parts providing the function at the cable (the motor operator on a
-            // circuit breaker, not the breaker), all parts if none does.
-            let parts = device_parts(prj, &s.tag);
-            let kind = kind_of(prj, s);
-            let provides = |p: &Part| kind.is_some_and(|k| p.functions.iter().any(|f| f.kind == k));
-            let any = parts.iter().any(|p| provides(p));
-            let mains = kind.is_some_and(|k| crate::loads::MAINS_LOADS.contains(&k));
-            if let Ok(Some(t)) = tables {
-                let voltage = parts.iter().filter(|p| provides(p)).chain(&parts).find_map(|p| parse_voltage(&p.voltage));
-                let rated = nfpa::load_current(prj, t, &s.tag, kind);
-                if silent.is_none() && rated.is_none() && mains {
-                    silent = Some(&s.tag);
-                }
-                if let Some((i, from)) = rated.filter(|c| load.as_ref().is_none_or(|l| c.0 > l.1)) {
-                    load = Some((s.tag.clone(), i, voltage, by));
-                    source = tr_fmt!("current of {}: {}", s.tag, from);
-                    if let Some(duty) = t.duty().filter(|_| matches!(kind, Some(FnKind::Motor3 | FnKind::Motor1))) {
-                        source = tr_fmt!("{}, starting duty {} assumed", source, duty);
-                    }
-                    unchecked = nfpa::unchecked(&s.tag, kind);
-                    motor = matches!(kind, Some(FnKind::Motor3 | FnKind::Motor1 | FnKind::MotorDc | FnKind::FrequencyConverter | FnKind::SoftStarter));
-                }
-                continue;
-            }
-            let own = OwnRatings::of(prj, &s.tag, kind.unwrap_or(FnKind::Generic));
-            // A device without parts by the ratings set for it.
-            let bare = own.on(None).filter(|_| parts.is_empty());
-            let potential = || on.iter().find_map(|c| prj.potential(&c.net).and_then(|d| parse_voltage(&d.voltage)));
-            let by_power = |p: &Part| kind.filter(|_| own.power.is_some()).and_then(|k| crate::ratings::current_of(prj, p, k, potential()));
-            // A heater draws its power at its voltage; on three phases it is less.
-            let heater = |p: &Part| Some(crate::loads::parse_power(&p.power)? / parse_voltage(&p.voltage).filter(|u| *u > 0.0)?);
-            let rated = |p: &Part| parse_current(&p.current).or_else(|| by_power(p)).or_else(|| heater(p).filter(|_| kind == Some(FnKind::Heater)));
-            let chosen: Vec<Cow<Part>> = parts.into_iter().filter(|p| !any || provides(p)).filter_map(|p| own.on(Some(p))).chain(bare).collect();
-            if silent.is_none() && mains && chosen.iter().all(|p| rated(p).is_none()) {
-                silent = Some(&s.tag);
-            }
-            for part in chosen {
-                if let Some(i) = rated(&part) {
-                    if load.as_ref().is_none_or(|l| i > l.1) {
-                        load = Some((s.tag.clone(), i, parse_voltage(&part.voltage), by));
-                    }
-                }
-            }
-        }
-        // Three-phase where the cable and the cable at its load are (a single-phase load
-        // behind a junction box on a five-core feeder draws on one phase).
-        let phases = |t: &str| conns.iter().filter(|c| c.cable == t && !crate::potentials::is_protective(prj, &c.net)).map(|c| c.core.as_str()).collect::<BTreeSet<&str>>().len();
-        let three_phase = phases(&cable.tag) >= 3 && load.as_ref().is_none_or(|l| phases(l.3) >= 3);
-        let voltage = load.as_ref().and_then(|l| l.2).or_else(|| on.iter().find_map(|c| prj.potential(&c.net).and_then(|d| parse_voltage(&d.voltage))));
+        let on = search.conns(&cable.tag);
+        let untraced = joined.untraced(cable, on);
+        // Which loads are behind it is not told: what a search along the common potential finds means nothing.
+        let mut found = if untraced { draws::Found::default() } else { search.behind(&cable.tag, on) };
+        let of_cable = search.live_cores(&cable.tag) >= 3;
+        let potential = search.potential(&cable.tag);
         let mm2 = crate::production::cross_section_mm2(&cable.cross_section);
-        let current = load.as_ref().map(|l| l.1);
         // Cables in parallel share the current after the IEC. The NFPA tables judge each of them with all of it.
-        let (alike, uneven) = match parallel.cable(&cable.tag) {
+        let (alike, uneven) = match parallel.cable(on) {
             Some(Share::Alike(n)) if matches!(tables, Ok(None)) => (n as f32, false),
             Some(Share::Uneven) => (1.0, true),
             _ => (1.0, false),
         };
-        let untraced = joined.untraced(&cable.tag, &on);
         let uneven = uneven || untraced;
-        let ways = if three_phase { 3f32.sqrt() } else { 2.0 };
-        let (per_m, ampacity, need, basis, gap) = judged(prj, tables, cable, current, motor, source);
-        let ampacity = ampacity.map(|iz| iz * alike);
-        let drop = match (current, voltage) {
-            (Some(i), Some(u)) if cable.length > 0.0 && u > 0.0 && !uneven => match tables {
-                Ok(None) => mm2.map(|a| ways * i / alike * cable.length * prj.electrical.conditions.rho_hot() / a),
-                _ => per_m.map(|r| ways * i * cable.length * r),
-            }
-            .map(|du| (du, du / u * 100.0)),
-            _ => None,
+        let evaluate = |found: &draws::Found| {
+            let (counted, sum) = found.highest(|_, i| i);
+            // Three-phase where the cable and the cable at its load are (a single-phase load
+            // behind a junction box on a five-core feeder draws on one phase).
+            let on_three = |d: &Draw| of_cable && if d.by == cable.tag { d.cores.len() >= 3 } else { search.live_cores(d.by) >= 3 };
+            let voltage_of = |d: &Draw| d.voltage;
+            let largest = counted.iter().copied().reduce(|a, b| if b.1 > a.1 { b } else { a }).map(|x| x.0);
+            let voltage = if counted.iter().all(|(d, _)| voltage_of(d).is_some()) { largest.map_or(potential, voltage_of) } else { None };
+            let current = (!counted.is_empty()).then_some(sum);
+            let (need, source) = match tables {
+                Ok(Some(t)) => nfpa::cable_need(t, found, &counted),
+                _ => (current, String::new()),
+            };
+            let (per_m, ampacity, need, basis, gap) = judged(prj, tables, cable, current, need, source);
+            let ampacity = ampacity.map(|iz| iz * alike);
+            // Ω per metre of a conductor.
+            let per_m = if matches!(tables, Ok(None)) { mm2.map(|a| prj.electrical.conditions.rho_hot() / a) } else { per_m };
+            let drop = match (current, voltage, per_m) {
+                (Some(_), Some(u), Some(r)) if cable.length > 0.0 && !uneven => {
+                    // The part of each load, of its own voltage, added on the conductor that carries most.
+                    let part = |d: &Draw, i: f32| if on_three(d) { 3f32.sqrt() } else { 2.0 } * i / alike * cable.length * r / voltage_of(d).unwrap_or(u);
+                    let share = found.highest(part).1;
+                    Some((share * u, share * 100.0))
+                }
+                _ => None,
+            };
+            let found = CableDrop {
+                cable: cable.tag.clone(),
+                length: cable.length,
+                cross_section: cable.cross_section.clone(),
+                load: shortened(&counted.iter().map(|x| x.0.tag).collect::<Vec<_>>()),
+                loads: counted.iter().map(|(d, i)| (d.tag.to_string(), *i)).collect(),
+                outlets: found.draws.iter().filter(|d| d.outlet).count(),
+                idle: None,
+                returning: false,
+                unrated: found.named(Open::Unrated),
+                unstated: None,
+                source: None,
+                undirected: false,
+                assumed: found.assumed && !counted.is_empty(),
+                behind: found.named(Open::Behind),
+                no_voltage: found.named(Open::Voltage),
+                above: found.above(),
+                against_supply: found.against_supply(),
+                apart: None,
+                supply: prj.electrical.supply.voltage,
+                current,
+                voltage,
+                three_phase: of_cable && counted.iter().all(|(d, _)| on_three(d)),
+                drop,
+                ampacity,
+                uneven,
+                untraced,
+                carries: match tables {
+                    _ if uneven => None,
+                    Ok(None) => mm2.zip(current).and_then(|(a, i)| carries(prj, a, i / alike)),
+                    _ if gap.is_some() => None,
+                    _ => ampacity.zip(need).map(|(iz, i)| iz + 0.01 >= i),
+                },
+                need,
+                basis,
+                gap,
+                unchecked: if matches!(tables, Ok(Some(_))) { counted.iter().filter_map(|(d, _)| nfpa::unchecked(d.tag, Some(d.kind))).collect() } else { Vec::new() },
+            };
+            let bound: Vec<(String, bool)> = counted.iter().filter(|(d, _)| d.bound).map(|(d, _)| (d.tag.to_string(), d.source)).collect();
+            (found, bound)
         };
-        out.push(CableDrop {
-            cable: cable.tag.clone(),
-            length: cable.length,
-            cross_section: cable.cross_section.clone(),
-            load: load.as_ref().map(|l| l.0.clone()).unwrap_or_default(),
-            unrated: silent.map(String::from),
-            behind: if load.is_none() && silent.is_none() { device.map(String::from).or_else(|| joined.load_of(&on)) } else { None },
-            current,
-            voltage,
-            three_phase,
-            drop,
-            ampacity,
-            uneven,
-            untraced,
-            carries: match tables {
-                _ if uneven => None,
-                Ok(None) => mm2.zip(current).and_then(|(a, i)| carries(prj, a, i / alike)),
-                _ if gap.is_some() => None,
-                _ => ampacity.zip(need).map(|(iz, i)| iz + 0.01 >= i),
-            },
-            need,
-            basis,
-            gap,
-            unchecked,
-        });
+        let fails = |d: &CableDrop| d.carries == Some(false) || d.drop.is_some_and(|d| d.1 > limit);
+        let idle = found.idle().filter(|_| !on.is_empty() && !untraced);
+        // What a load can draw at most is enough to pass, not to fail: there it is left out and named.
+        let (mut unstated, mut source): (BTreeSet<String>, BTreeSet<String>) = (found.open.iter().filter(|o| o.0 == Open::Unstated).map(|o| o.1.to_string()).collect(), BTreeSet::new());
+        // The side it is fed at is only taken from the designations: enough for the loads of the other one too?
+        let against = draws::Found { draws: std::mem::take(&mut found.against), ahead: found.ahead.clone(), ..Default::default() };
+        let mut undirected = !against.draws.is_empty() && fails(&evaluate(&against).0);
+        let checked = loop {
+            let (d, bound) = evaluate(&found);
+            let failed = fails(&d);
+            if failed && found.undirected {
+                // The loads of the wrong side may be the ones that fail.
+                undirected = true;
+                found.draws.clear();
+                found.undirected = false;
+                continue;
+            }
+            if !failed || bound.is_empty() {
+                break d;
+            }
+            // Where its voltages contradict each other, that is the message.
+            let told: Vec<String> = found.above().into_iter().map(|x| x.0).chain(found.against_supply().into_iter().map(|x| x.0)).collect();
+            bound.into_iter().filter(|(tag, _)| !told.contains(tag)).for_each(|(tag, feeds)| _ = if feeds { &mut source } else { &mut unstated }.insert(tag));
+            found.draws.retain(|d| !d.bound);
+        };
+        // A terminal drawn several times and fed apart: enough for the loads at its other drawings too?
+        let mut both = found.draws.clone();
+        both.extend(found.elsewhere.iter().filter(|d| !found.draws.iter().any(|x| x.tag == d.tag)).cloned());
+        let all = draws::Found { draws: both, ahead: found.ahead.clone(), ..Default::default() };
+        let too_much = !found.apart.is_empty() && !fails(&checked) && (found.unclear || fails(&evaluate(&all).0));
+        let apart = too_much.then(|| shortened(&found.apart.iter().copied().collect::<Vec<_>>()));
+        let named = |tags: BTreeSet<String>| (!tags.is_empty()).then(|| shortened(&tags.iter().map(String::as_str).collect::<Vec<_>>()));
+        let (unstated, source) = (named(unstated), named(source));
+        out.push(CableDrop { unstated, source, undirected, apart, idle, returning: found.returning, ..checked });
     }
     out
+}
+
+/// The cables with a load and the protective devices no potential feeds, in one message: the side they are fed at is
+/// assumed.
+fn assumed_feed(prj: &Project, nl: &Netlist, cables: &[CableDrop], turned: &FeedSides) -> Option<IssueText> {
+    let connected = |s: &SymbolInst| (0..s.pins.len()).any(|i| nl.pin_net.get(&(s.id, i)).is_some_and(|&n| nl.nets[n].pins.len() > 1));
+    let symbols = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols);
+    let devices = symbols.filter(|s| !s.tag.is_empty() && is_protective(prj, s) && !turned.knows(s) && !isolates_only(prj, &s.tag) && connected(s)).map(|s| s.tag.as_str());
+    let tags: BTreeSet<&str> = cables.iter().filter(|d| d.assumed).map(|d| d.cable.as_str()).chain(devices).collect();
+    let text = tr_const!("No potential is drawn that feeds {}: the feed side is assumed, for a protective device the odd connection points");
+    (!tags.is_empty()).then(|| IssueText::new(text, &[&shortened(&tags.into_iter().collect::<Vec<_>>())]))
 }
 
 /// The installation conditions the current-carrying capacities rest on while they are still the ones a
@@ -986,7 +1197,8 @@ pub fn problems(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
     let (limit, recommended) = drop_limits(prj);
     let mut v = Vec::new();
     let mut found = loading(prj, nl, open, conns);
-    let cables = cable_drops(prj, conns);
+    let turned = fed_at_even(prj, nl);
+    let cables = drops_on(prj, nl, open, conns, &turned);
     // The settings missing are told once for the wires and the cables.
     let undecided = |d: &CableDrop| !d.uneven && d.carries.is_none() && d.gap.is_some_and(Gap::setting);
     for d in cables.iter().filter(|d| d.current.is_some() && undecided(d)) {
@@ -1014,7 +1226,11 @@ pub fn problems(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
                 let message = tr_fmt!("{}: {} carries {} A, the load {} of {} A needs {} A ({})", d.cable, d.cross_section, nfpa::amps(iz), d.load, nfpa::amps(i), nfpa::amps(need), d.basis);
                 issue(true, message, None);
             } else if iz + 0.01 < need && recommended.is_none() {
-                issue(true, tr_fmt!("{}: {} carries {} A, the load {} needs {} A", d.cable, d.cross_section, format!("{iz:.1}"), d.load, format!("{i}")), None);
+                issue(true, if d.loads.len() > 1 {
+                    tr_fmt!("{}: {} carries {} A, the loads {} taken as running together need {} A", d.cable, d.cross_section, format!("{iz:.1}"), d.load, format!("{i:.1}"))
+                } else {
+                    tr_fmt!("{}: {} carries {} A, the load {} needs {} A", d.cable, d.cross_section, format!("{iz:.1}"), d.load, format!("{i}"))
+                }, None);
             }
         }
         let Some((du, pct)) = d.drop else { continue };
@@ -1027,11 +1243,25 @@ pub fn problems(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
     }
     let known: Vec<IssueText> = unknown.iter().map(|u| u.0.clone()).collect();
     v.extend(unknown.into_iter().map(|(text, wire)| text.issue(Severity::Warning, Some(wire).filter(|w| w.1 != 0))));
+    // Early in a project no cable has a length: one message for all of them.
+    let short: Vec<&str> = cables.iter().filter(|d| d.lacks_length()).map(|d| d.cable.as_str()).collect();
+    let told = |text: &IssueText| short.len() < 2 || !matches!(text, IssueText::Template { key, .. } if *key == NO_LENGTH);
     for d in &cables {
         // The setting is told already, what else is missing is not.
-        let told = d.gap_text().filter(|_| undecided(d));
-        v.extend(d.missing().into_iter().filter(|text| !known.contains(text) && told.as_ref() != Some(text)).map(|text| text.issue(Severity::Warning, None)));
+        let setting = d.gap_text().filter(|_| undecided(d));
+        v.extend(d.missing().into_iter().filter(|text| told(text) && !known.contains(text) && setting.as_ref() != Some(text)).map(|text| text.issue(Severity::Warning, None)));
     }
+    if short.len() > 1 {
+        v.push(IssueText::new(tr_const!("Voltage drop not verified for {} cables, length missing: {}"), &[&short.len(), &shortened(&short)]).issue(Severity::Warning, None));
+    }
+    for d in cables.iter().filter(|d| d.loads.len() > 1) {
+        let sum = format!("{:.1}", d.current.unwrap_or(0.0));
+        v.push(IssueText::new(tr_const!("{}: {} A, the loads {} are added, taken as running together; no diversity factor is applied"), &[&d.cable, &sum, &d.load]).issue(Severity::Info, None));
+    }
+    for d in cables.iter().filter(|d| d.outlets > 1 || (d.outlets == 1 && d.loads.len() > 1)) {
+        v.push(IssueText::new(tr_const!("{}: its socket outlets count once, with the largest, and at most with what the protective device in front leaves beside the other loads"), &[&d.cable]).issue(Severity::Info, None));
+    }
+    v.extend(assumed_feed(prj, nl, &cables, &turned).map(|text| text.issue(Severity::Info, None)));
     v.extend(motors::problems(prj, nl, &overloads).into_iter().map(|(severity, text, target)| text.issue(severity, Some(target))));
     if prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).any(|s| is_protective(prj, s)) || cables.iter().any(|d| d.current.is_some()) {
         v.extend(assumed_conditions(prj).map(|text| text.issue(Severity::Info, None)));

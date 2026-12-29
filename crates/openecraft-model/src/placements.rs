@@ -28,6 +28,22 @@ impl SymbolInst {
         self.function != 0
     }
 
+    /// Whether the symbol is a piece of a distributed terminal (roadmap F08.9): a further placement whose connection
+    /// points are wired and joined to those of its terminal. All else counts it as a placement.
+    pub fn is_piece(&self) -> bool {
+        self.piece && self.is_placement()
+    }
+
+    /// Whether nothing on a page is connected to the symbol: a graphic, an overview or a further placement but a piece.
+    pub fn unwired(&self, def: &SymbolDef) -> bool {
+        !self.is_piece() && matches!(self.func(def), Func::Overview | Func::Graphic)
+    }
+
+    /// Whether the potential passes through the symbol ([`Func::is_feedthrough`]), through a piece as through its terminal.
+    pub fn passes_on(&self, def: &SymbolDef) -> bool {
+        self.is_piece() || self.func(def).is_feedthrough()
+    }
+
     /// What the symbol is in the evaluation: the function of its definition, an overview
     /// for a further placement, or an auxiliary function where the symbol of a main function is
     /// not the main function of its device ([`SymbolInst::auxiliary`]).
@@ -45,6 +61,17 @@ impl SymbolInst {
     pub fn conductor_passes(&self) -> bool {
         let transformer = || crate::symbols::iec_kind(crate::symbols::iec_equivalent(&self.sym).unwrap_or(&self.sym)) == Some(openecraft_parts::FnKind::CurrentTransformer);
         !self.is_placement() && self.values.conductor_passes() == "true" && self.pins.len() > 1 && transformer()
+    }
+
+    /// The bundle of a bundle connection point, "" while it is in none: the scope of its name, which joins it with the point
+    /// of the same number (roadmap F06.10). `None` for another symbol.
+    pub fn bundle(&self) -> Option<&str> {
+        (self.sym == crate::symbols::BUNDLE_POINT).then(|| self.values.connection_scope())
+    }
+
+    /// Puts a bundle connection point in the bundle `name`.
+    pub fn set_bundle(&mut self, name: String) {
+        self.values.insert("function.connection_scope".into(), name);
     }
 
     /// Whether [`SymbolInst::passages`] can have pairs, told without the definition of the symbol.
@@ -109,6 +136,18 @@ impl Project {
     /// shows. A link that leads nowhere (see [`Self::function_place`]) gives `s`.
     pub fn function_of<'a>(&'a self, s: &'a SymbolInst) -> &'a SymbolInst {
         self.function_place(s).map_or(s, |(_, f)| f)
+    }
+
+    /// The pieces of the distributed terminals on the analysed pages (page, symbol index), by the id of the terminal
+    /// (roadmap F08.9).
+    pub fn pieces(&self) -> HashMap<u64, Vec<(usize, usize)>> {
+        let mut out: HashMap<u64, Vec<(usize, usize)>> = HashMap::new();
+        for (pi, pg) in self.pages.iter().enumerate().filter(|(_, pg)| pg.symbols.iter().any(SymbolInst::is_piece) && self.analysed(pg)) {
+            for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.is_piece()) {
+                out.entry(s.function).or_default().push((pi, si));
+            }
+        }
+        out
     }
 
     /// The function of a further placement and its page. None for a function itself and for a
@@ -357,7 +396,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         }
         let Some(from) = prj.function_place(s).map(|(_, f)| f.clone()) else {
             if let Some(s) = symbol_mut(prj, placement) {
-                s.function = 0;
+                (s.function, s.piece) = (0, false);
             }
             return Ok(());
         };
@@ -367,6 +406,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         if let Some(s) = symbol_mut(prj, placement) {
             take_data(s, &from);
             s.function = 0;
+            s.piece = false;
         }
         return Ok(());
     }
@@ -542,6 +582,7 @@ impl Follow {
                 take_data(s, from);
                 s.auxiliary |= led.contains(&s.tag);
                 s.function = 0;
+                s.piece = false;
             } else {
                 s.function = heir;
             }
@@ -650,7 +691,7 @@ pub fn detach_lone(symbols: &mut [&mut SymbolInst], from: &Project, row_texts: f
                 s.values.insert_missing(key, text);
             }
         }
-        s.function = 0;
+        (s.function, s.piece) = (0, false);
     }
 }
 

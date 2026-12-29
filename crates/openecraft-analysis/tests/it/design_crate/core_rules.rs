@@ -440,3 +440,25 @@ fn a_cable_with_several_sources_goes_device_by_device() {
     apply_new(&mut prj, &conns, CABLE, &places);
     assert_eq!(left_to_right(&prj), "1 3 2");
 }
+
+/// F09.10: the cores of a cable beside those of its part; without data of the part there is no answer, not a good one.
+#[test]
+fn the_cores_are_compared_with_those_of_the_part() {
+    let mut prj = motor("BN BK GY VT BK", "1.5", ["BN", "BK", "GY", "VT"]);
+    let of = |prj: &Project| openecraft_core::core_rules::against_part(prj, &prj.cables[0]);
+    assert_eq!(of(&prj), None, "no part");
+    for (number, data) in [("FOUR", "Cores: BN BK GY GNYE"), ("BARE", "Cross-section: 1.5 mm²"), ("SAME", "Cores: VT BK GY BK BN")] {
+        prj.parts.push(openecraft_core::parts::Part { number: number.into(), group: "Cables".into(), tech_data: data.into(), ..Default::default() });
+    }
+    prj.cables[0].part = "FOUR".into();
+    let found = of(&prj).unwrap();
+    assert_eq!(found.in_part, [true, true, true, false, false], "the second BK is one too many");
+    assert_eq!(found.missing, ["GNYE"]);
+    prj.cables[0].part = "SAME".into();
+    let found = of(&prj).unwrap();
+    assert!(found.in_part.iter().all(|x| *x) && found.missing.is_empty(), "in any order");
+    for part in ["BARE", "UNKNOWN"] {
+        prj.cables[0].part = part.into();
+        assert_eq!(of(&prj), None, "{part}");
+    }
+}

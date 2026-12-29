@@ -19,9 +19,12 @@ pub(super) fn list(prj: &Project, a: &Args) -> Result<Value, String> {
 pub(super) fn run(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let moves = moving::moves(a.req("from"), a.req("to"))?;
     let channels = a.value("channels").is_none() || a.flag("channels");
+    let before = ctx.project().clone();
     let run = |prj: &mut Project| {
         let moved = moving::move_points(prj, &moves, channels, a.flag("swap"))?;
-        Ok(answer(prj, &moved))
+        let mut answer = answer(prj, &moved);
+        answer["parted_pairs"] = json!(moving::parted(&before, prj));
+        Ok(answer)
     };
     if a.flag("dry_run") {
         return run(&mut ctx.project().clone());

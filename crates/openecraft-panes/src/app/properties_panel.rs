@@ -857,6 +857,7 @@ impl PropertiesState<'_> {
                         Func::Plug(_) => Some(tr("Pin")),
                         Func::Plc => Some(tr("Address")),
                         Func::Potential => Some(tr("Potential name")),
+                        Func::Interruption if s.bundle().is_some() => Some(tr("Number in the bundle")),
                         Func::Interruption => Some(tr("Name")),
                         _ => None,
                     };
@@ -916,6 +917,9 @@ impl PropertiesState<'_> {
                             out.steps.push(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) });
                         }
                         ui.end_row();
+                    }
+                    if let Some(step) = bundle_field(ui, &s, held.is_none()) {
+                        out.steps.push(step);
                     }
                     if let Some(step) = continuous_points(ui, &self.session.prj, &s, &def, can_assign) {
                         out.steps.push(step);
@@ -1381,9 +1385,10 @@ impl PropertiesState<'_> {
             egui::Grid::new("wprops1").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 ui.label(tr("Wire number"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
+                    let r = ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
                         .on_hover_text(tr("Applies to all wires of this connection; automatic numbering keeps manual numbers"));
                     next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut number);
+                    super::carry_over::follow(ui, id, &number_now, &number, &r);
                     if manual {
                         ui.weak(tr("manual"));
                     }
@@ -1468,6 +1473,9 @@ impl PropertiesState<'_> {
         let w_after = WireFields::of(w);
         if !w_after.same(&w_before) {
             out.opens.push(Open::Wire { page: page_id, wire: id, before: Box::new(w_before), after: Box::new(w_after) });
+        }
+        if let Some((name, args)) = super::carry_over::offer(ui, self.session, id, &number_now) {
+            out.steps.push(Step::Command { name, args });
         }
         if number != number_now {
             if let Some(net) = &numbered {
@@ -1613,6 +1621,16 @@ fn function_name(prj: &Project, s: &SymbolInst) -> String {
     let f = prj.function_of(s);
     let pins = if s.pins.iter().all(String::is_empty) { &f.pins } else { &s.pins };
     if f.label.is_empty() { pins.join("-") } else { f.label.clone() }
+}
+
+/// The name of the bundle of a bundle connection point, taken on Enter.
+fn bundle_field(ui: &mut egui::Ui, s: &SymbolInst, can_change: bool) -> Option<Step> {
+    let bundle = s.bundle()?;
+    ui.label(tr("Bundle")).on_hover_text(tr("The point is connected with the one of the same number in this bundle, on any page"));
+    let typed = ui.add_enabled_ui(can_change, |ui| super::engineering::number_field(ui, egui::Id::unique("bundle_name"), s.id, bundle, 120.0)).inner;
+    ui.end_row();
+    let values = serde_json::json!({ openecraft_core::functions::CONNECTION_SCOPE: typed?.trim() });
+    Some(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) })
 }
 
 /// The choice which connection points of the splice `s` a conductor runs through uncut: none, one pair, or two of a splice of

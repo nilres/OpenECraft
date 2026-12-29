@@ -295,8 +295,13 @@ impl Fault {
     /// Disconnects in time (`None`: a cable lacks data; the impedance it adds only lowers the current).
     pub fn disconnection(&self) -> Option<bool> {
         let earth = self.earth.is_none_or(|e| e.0.is_some());
-        let known = earth && (self.residual.is_some() || (self.cables_without_data.is_empty() && self.unknown_upstream.is_empty() && self.unordered.is_empty()));
+        let known = earth && (self.residual.is_some() || self.current_known());
         if self.disconnects() { known.then_some(true) } else { Some(false) }
+    }
+
+    /// No cable or device on the way of the fault current lacks data: the lowest one is not lower than calculated.
+    fn current_known(&self) -> bool {
+        self.cables_without_data.is_empty() && self.unknown_upstream.is_empty() && self.unordered.is_empty()
     }
 
     /// Every cable withstands the energy let through (`None`: no data, or no cable).
@@ -358,6 +363,9 @@ impl Fault {
         }
         if let (None, None, Some(b), Some(m)) = (&self.backup, self.protection.making, self.protection.breaking, self.making()) {
             out.push(IssueText::new(tr_const!("{}: making capacity {} kA assumed from its breaking capacity {} kA with the factor {} of IEC 60947-2"), &[&self.device, &format!("{m:.1}"), &b, &making_factor(b)]));
+        }
+        if crate::parts::is_invented(&self.protection.part) {
+            out.push(IssueText::new(tr_const!("{}: calculated with the example values of the invented part {}"), &[&self.device, &self.protection.part]));
         }
         if let Some(rcd) = &self.assumed_rcd {
             out.push(IssueText::new(tr_const!("{}: rated residual current 30 mA assumed, its data states none"), &[rcd]));
@@ -558,7 +566,7 @@ fn locked_rotor(prj: &Project, tag: &str, rated: f32) -> f32 {
         .iter()
         .find_map(|p| {
             let v = p.tech_value("Locked rotor current")?;
-            let of_part = crate::sizing::parse_current(&p.current).filter(|i| *i > 0.0).unwrap_or(rated);
+            let of_part = crate::protection::stated_current(p).unwrap_or(rated);
             crate::electrical::value_with_unit(v, "A").filter(|a| *a > of_part).map(|a| a * rated / of_part).or_else(|| first_value(v).map(|m| m * rated))
         })
         .unwrap_or(MOTOR_ILR * rated)
@@ -878,7 +886,7 @@ impl BarRatings {
     pub fn of(part: &crate::parts::Part) -> BarRatings {
         let text = |keys: &[&str]| keys.iter().find_map(|k| part.tech_value(k));
         let ka = |v: &str| crate::electrical::value_with_unit(v, "kA").map(|k| k * 1000.0);
-        let current = text(&["Rated current"]).and_then(|v| crate::electrical::value_with_unit(v, "A")).or_else(|| crate::sizing::parse_current(&part.current));
+        let current = text(&["Rated current"]).and_then(|v| crate::electrical::value_with_unit(v, "A")).or_else(|| crate::protection::stated_current(part));
         let icw = text(&["Rated short-time withstand current", "Icw"]).and_then(|v| Some((ka(v)?, crate::electrical::value_with_unit(v, "s").filter(|t| *t > 0.0).unwrap_or(1.0))));
         let ipk = text(&["Rated peak withstand current", "Ipk"]).and_then(ka);
         BarRatings { current: current.filter(|c| *c > 0.0), icw: icw.filter(|i| i.0 > 0.0), ipk: ipk.filter(|i| *i > 0.0) }
@@ -1006,14 +1014,14 @@ pub fn busbar_problems(prj: &Project, nl: &Netlist, conns: &[Connection], bars: 
 }
 
 /// Devices drawn as a protective device that have parts, but no protection data: the
-/// calculations leave them out.
-fn left_out(prj: &Project) -> Vec<Issue> {
+/// calculations leave them out. Not those `named` already.
+fn left_out(prj: &Project, named: &BTreeSet<&str>) -> Vec<Issue> {
     let _kept = crate::ratings::keep_symbols(prj);
     let mut seen = BTreeSet::new();
     let mut out = Vec::new();
     for (pi, page) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for s in page.symbols.iter().filter(|s| !s.tag.is_empty() && crate::sizing::is_protective(prj, s)) {
-            if !seen.insert(s.tag.as_str()) || crate::sizing::device_parts(prj, &s.tag).is_empty() || crate::sizing::isolates_only(prj, &s.tag) {
+            if named.contains(s.tag.as_str()) || !seen.insert(s.tag.as_str()) || crate::sizing::device_parts(prj, &s.tag).is_empty() || crate::sizing::isolates_only(prj, &s.tag) {
                 continue;
             }
             if crate::protection::of_device(prj, &s.tag).is_none() {
@@ -1024,10 +1032,36 @@ fn left_out(prj: &Project) -> Vec<Issue> {
     out
 }
 
+/// The protective devices fed by a short circuit between potentials, by its name, with the symbol of the
+/// first: they are on no phase, so nothing is calculated for them. Not those `calculated`.
+fn behind_shorts(prj: &Project, nl: &Netlist, calculated: &BTreeSet<&str>) -> BTreeMap<String, (Vec<String>, (usize, u64))> {
+    let mut out: BTreeMap<String, (Vec<String>, (usize, u64))> = BTreeMap::new();
+    let shorted = crate::electrical::shorted(prj, nl);
+    if shorted.is_empty() {
+        return out;
+    }
+    let turned = crate::sizing::fed_at_even(prj, nl);
+    for (pi, page) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+        for s in page.symbols.iter().filter(|s| !s.tag.is_empty() && !calculated.contains(s.tag.as_str()) && crate::sizing::is_protective(prj, s)) {
+            if crate::sizing::isolates_only(prj, &s.tag) {
+                continue;
+            }
+            let line = (0..s.pins.len()).filter(|&i| crate::sizing::on_line_side(s, i, &turned) == Some(true));
+            let Some(name) = line.filter_map(|i| shorted.get(nl.pin_net.get(&(s.id, i))?)).next() else { continue };
+            let found = out.entry(name.clone()).or_insert_with(|| (Vec::new(), (pi, s.id)));
+            if !found.0.contains(&s.tag) {
+                found.0.push(s.tag.clone());
+            }
+        }
+    }
+    out
+}
+
 /// What would let the device disconnect the fault in time: a more sensitive characteristic at its rated current, else
-/// a lower rated current. The load and its inrush current are not looked at.
+/// a lower rated current. The load and its inrush current are not looked at. Nothing where the fault current is not
+/// known for want of data.
 fn disconnects_with(f: &Fault) -> Option<Issue> {
-    let limit = f.limit?;
+    let limit = f.limit.filter(|_| f.current_known())?;
     let p = &f.protection;
     let seconds = format!("{limit}");
     if let Some(c) = p.more_sensitive(f.ik_min_end, limit) {
@@ -1042,8 +1076,23 @@ fn disconnects_with(f: &Fault) -> Option<Issue> {
 /// that take no part in the calculation.
 pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue> {
     let limits = crate::rules::limits(prj);
-    let mut out = left_out(prj);
     let (faults, unknown) = calculate(prj, nl, conns);
+    // A device on the mains without a rated current is named as not verified below.
+    let mut out = left_out(prj, &unknown.iter().map(|f| f.device.as_str()).collect());
+    let calculated: BTreeSet<&str> = faults.iter().map(|f| f.device.as_str()).chain(unknown.iter().map(|f| f.device.as_str())).collect();
+    for (name, (devices, target)) in behind_shorts(prj, nl, &calculated) {
+        out.push(crate::issue!(Severity::Error, Some(target), "{}: not verified, fed by the short circuit {}", devices.join(", "), name));
+    }
+    // On the mains: elsewhere the sizing names it alone.
+    let (mains, turned, mut untold) = (crate::electrical::mains(prj, nl), crate::sizing::fed_at_even(prj, nl), BTreeSet::new());
+    for (pi, page) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+        for s in page.symbols.iter().filter(|s| !s.tag.is_empty() && !calculated.contains(s.tag.as_str())) {
+            let on_mains = || (0..s.pins.len()).any(|i| nl.pin_net.get(&(s.id, i)).is_some_and(|n| mains.contains_key(n)));
+            if crate::sizing::untold(prj, nl, s, &turned) && on_mains() && untold.insert(s.tag.as_str()) {
+                out.push(crate::issue::IssueText::new(crate::sizing::UNTOLD, &[&s.tag]).issue(Severity::Error, Some((pi, s.id))));
+            }
+        }
+    }
     // Pairs that do not fit the definition are not followed (`functions::fitting_pairs`).
     for (pi, page) in prj.pages.iter().enumerate() {
         for s in &page.symbols {
@@ -1085,7 +1134,11 @@ pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue>
         out.extend(f.missing().into_iter().map(|t| t.issue(Severity::Error, Some(f.target))));
     }
     for f in &unknown {
-        out.push(crate::issue!(Severity::Error, Some((f.page, f.symbol)), "{}: not verified, rated current missing", f.device));
+        let target = Some((f.page, f.symbol));
+        out.push(match crate::ratings::unsettled(prj, &f.device) {
+            Some(text) => text.issue(Severity::Error, target),
+            None => crate::issue!(Severity::Error, target, "{}: not verified, rated current missing", f.device),
+        });
     }
     // The defaults the results rest on, each once.
     let mut assumed: Vec<Issue> = Vec::new();

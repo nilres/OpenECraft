@@ -29,6 +29,7 @@ A numbering scheme needs segments, each with a key of its own and a step of 1 or
 A numbering scheme of the revision index needs a name	Revisioindeksin numerointikaava tarvitsee nimen
 A page type key is lower case letters, digits and _: {}	Sivutyypin avaimessa on pieniä kirjaimia, numeroita ja _: {}
 A page type that connects automatically must be analysed	Automaattisesti yhdistävä sivutyyppi on analysoitava
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Asetuksissa annettu salasana ei saa alkaa eikä päättyä välilyöntiin, eikä siinä saa olla pilkkua lopussa tai kahta peräkkäin
 A pipe run keeps its corners: remove it and add it anew	Putkireitti säilyttää kulmansa: poista se ja lisää se uudelleen
 A polygon needs at least three points	Monikulmio tarvitsee vähintään kolme pistettä
 A polyline needs at least two points	Murtoviiva tarvitsee vähintään kaksi pistettä
@@ -125,7 +126,6 @@ Air-termination rod: its name	Ukkosenjohdatintanko: sen nimi
 Alignment of the designation: left, center or right	Tunnuksen tasaus: left, center tai right
 Alignment: left, center or right	Tasaus: left, center tai right
 Aligns core labels only when the preview has no placement conflicts; replaces manual core label positions	Tasaa johdinmerkinnät vain, jos esikatselussa ei ole sijoitusristiriitoja; korvaa manuaaliset johdinmerkintöjen sijainnit
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Tasaa kohteet, jakaa ne tasaisesti, rivittää laitteet kiskolle tai kopioi kohteet kuvioksi
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Tasaa symbolit, tekstit ja grafiikan yhteiseen reunaan tai keskikohtaan; liitetyt johtojen päät seuraavat
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Kaikki keskilinjan pisteet rakennuksen pohjapiirroksessa (x, z mm:nä), alusta uloskäynnille
 Allow renaming onto an identifier in use: both become one	Salli uudelleennimeäminen käytössä olevaksi tunnukseksi: molemmista tulee yksi
@@ -548,7 +548,6 @@ Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes
 Draws a cable definition line; the wires it crosses become cores of the cable (a new cable when none is given or the tag is not one of a cable yet)	Piirtää kaapelimääritysviivan; sen risteämistä johtimista tulee kaapelin johtimia (uusi kaapeli, jos tunnusta ei anneta tai se ei vielä kuulu kaapelille)
 Draws a circuit from a description on a new page	Piirtää virtapiirin kuvauksen perusteella uudelle sivulle
 Draws a device box of any size as a new device; device connection points placed on it belong to its device	Piirtää minkä tahansa kokoisen laitelaatikon uutena laitteena; siihen sijoitetut laitteen liitäntäpisteet kuuluvat sen laitteelle
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Piirtää laitteen toiminnon vielä kerran, esim. yksinapaisena tai yleiskuvasivulle: uusi symboli näyttää sen tiedot. Vain yksinapaisena piirretty toiminto saa näin moninapaisen symbolinsa. Esitystyyppi määräytyy sivun ja symbolin mukaan. Kun annetaan enclosure eikä page ja symbol, se sijoittaa päätoiminnon laitteen kaappiasennukseen
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Piirtää sivun SVG:nä niin kuin sen esikatselu sen näyttää; valinnat: mustavalkoisena, keskitettynä kohteisiin, tulostumattomien tasojen kohteiden kanssa, ilman ristiviittauksia (kukin oletuksena pois päältä)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Piirtää alueen, jonka ääriviiva voi olla minkä muotoinen tahansa: laitteet, joiden päätoiminto on sen sisällä, saavat sen rakennetunnukset sivun tunnusten sijaan
 Draws a shape on a page: a line, rectangle, circle, ellipse, arc, sector, polyline or polygon; returns the shape with its id	Piirtää muodon sivulle: viiva, suorakulmio, ympyrä, ellipsi, kaari, sektori, murtoviiva tai monikulmio; palauttaa muodon ID:nsä kanssa
@@ -692,7 +691,6 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	Sulakekatsaus
 Gap between devices side by side	Vierekkäisten laitteiden välinen rako
 Gap between docked texts in mm	Väli telakoitujen tekstien välillä millimetreinä
-Gap between the devices on the rail in mm	Laitteiden väli kiskolla millimetreinä
 General always comes last: {}	General on aina viimeisenä: {}
 Generate a default mounting plate when no explicit plate is placed	Luo oletusarvoinen asennuslevy, kun erillistä levyä ei ole sijoitettu
 Generates a report as table	Luo raportin taulukkona
@@ -748,7 +746,7 @@ Going of a step in mm (default 270)	Askelman etenemä millimetreinä (oletus 270
 Graphical terminal diagram: the numbers of the jumpers (shown by default)	Graafinen riviliitinkaavio: siltojen numerot (näytetään oletuksena)
 Greatest distance of the conductor holders, mm (default 1000)	Johdinpidikkeiden suurin väli, mm (oletus 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Kattokoukkujen suurin väli kiskoa pitkin (maa-asennus: paalujen pöytää pitkin) mm
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Sivun ruudukon koko millimetreinä, jokin editorin ruudukon koista (Näytä › Ruudukon koko), johon editori kohdistaa sivulla (vain piirikaavio-, yleiskatsaus- ja grafiikkasivut); 0: ei omaa, käyttäjän ruudukon koko on voimassa
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Sivun ruudukon koko millimetreinä, jokin editorin ruudukon koista (Näytä › Ruudukon koko), johon editori ja komennot kohdistavat sivulla (vain piirikaavio-, yleiskatsaus- ja grafiikkasivut); 0: ei omaa, editorissa on voimassa käyttäjän ruudukon koko, komennoissa 4 mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Ryhmittää kohteet kokoonpanoksi, joka valitaan ja siirretään yhdessä; ilman nimeä kohteet poistuvat kokoonpanoistaan
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Osan tartuntapiste: start (vasen tai yläreuna), center (oletus) tai end laitteen kiskokiinnikkeessä; top_left, top, top_right, left, middle, right, bottom_left, bottom tai bottom_right sen takapuolella; hole1, hole2 … sen tuotteen porausrei'ille
@@ -930,7 +928,7 @@ KNX line as area.line, e.g. 1.1	KNX-linja muodossa alue.linja, esim. 1.1
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Säilytä liitännät (oletus): liitetyt johdot venyvät, siirretyt johdot pysyvät liitäntäpisteissä ja johdoissa, joihin ne päättyvät; false irrottaa ne
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Säilytä kotelointiluokka: lämmönsiirrin tai jäähdytyslaite suodatinpuhaltimien sijaan
 Keep the instance mounting datum instead of refreshing it from its part	Säilytä ilmentymän asennuskohdepiste sen sijaan, että se päivitettäisiin osasta
-Keep the position as given instead of rounding it to 4 mm	Säilytä sijainti annettuna sen sijaan, että se pyöristetään 4 mm:iin
+Keep the position as given instead of rounding it to the grid of the page	Säilytä sijainti annettuna sen sijaan, että se pyöristetään sivun ruudukkoon
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Tallentaa koko projektin tarkistuspisteeksi: se luetellaan ja sitä verrataan revisioiden kanssa julkaisematta mitään, lukitsematta sivuja tai varaamatta revisioindeksiä; discard poistaa tämännimisen tarkistuspisteen. Luettelee tarkistuspisteet
 Key figures of the project and a list of its device tags	Projektin tunnusluvut ja luettelo sen laitetunnuksista
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektin tunnusluvut: sivut, symbolit, johdot, laitteet, osat, kaapelit ja tarkistusten tulokset
@@ -1054,7 +1052,6 @@ Lists the compartments the partitions and barriers divide a cabinet into, with t
 Lists the connection classes with the number of wires that refer to each	Luettelee yhteysluokat ja kuhunkin viittaavien johtojen määrän
 Lists the connection points of a symbol's function with their stable ids and logic attributes (designation, description, type, signal and potential type, direction, termination, max_targets, jumper_kinds, potential_transfer, fluid_port_type)	Luettelee symbolin toiminnon liitäntäpisteet pysyvine ID:ineen ja logiikka-attribuutteineen (tunnus, kuvaus, tyyppi, signaali- ja potentiaalityyppi, suunta, liitäntätapa, max_targets, jumper_kinds, potential_transfer, fluid_port_type)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Luettelee kuparikiskot oikaistuina: pituus, taivutukset järjestyksessä, reiät, ongelmat sekä leikkaus varastopituuksista
-Lists the cores of a cable with their ids, the connections they carry, spare marks and shields	Luettelee kaapelin johtimet ID:ineen, niiden kuljettamat yhteydet, varamerkinnät ja suojat
 Lists the countries with national rules and the grid operators of a country; with a postcode or a town those that serve it	Luettelee maat kansallisine sääntöineen ja maan verkkoyhtiöt; postinumeron tai paikkakunnan kanssa sitä palvelevat yhtiöt
 Lists the device boxes of a page with their outline and their device connection points	Luettelee sivun laitelaatikot ääriviivoineen ja laitteen liitäntäpisteineen
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Luettelee PLC-laitteiston laitekuvaukset: tuodut, projektin osista saadut ja sisäiset yleiset
@@ -1672,6 +1669,7 @@ Part of the rod (empty: the one of its material and diameter)	Tangon osa (tyhjä
 Part quantity exceeds the supported range	Osamäärä ylittää tuetun alueen
 Part {} has no drilling pattern {}	Osalla {} ei ole porauskaaviota {}
 Part {} has no function with a symbol	Osalla {} ei ole symbolillista toimintoa
+Part {} has no symbol variant {} that can be used	Osalla {} ei ole käytettävää symbolivarianttia {}
 Part {} is discontinued	Osa {} on poistunut valikoimasta
 Part {} is discontinued, successor {}	Osa {} on poistunut valikoimasta, seuraaja {}
 Part {} is not a cable	Osa {} ei ole kaapeli
@@ -2389,6 +2387,7 @@ The plugin program did not answer within {} s and was stopped	Laajennusohjelma e
 The plugin program failed: {}	Laajennusohjelma epäonnistui: {}
 The plugins could not be read	Laajennuksia ei voitu lukea
 The point cannot be moved there	Pistettä ei voi siirtää sinne
+The point is the active one of its safety channel pair	Piste on turvakanavaparinsa aktiivinen piste
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Sen keskilinjan pisteet tilan pohjapiirroksessa (x, z mm:nä), alusta uloskäynnille; ilman: tilan keskeltä sen ovelle
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentiaali jatkuu napojen läpi (1 ja 2, 3 ja 4, N ja N'): niiden jälkeiset johdot saavat sen värin ja poikkipinta-alan; ilman arvoa kuten toimintomallissa
 The profile as JSON: name, exporter (list_exports), language, options (parameter names and values as text), charset (extra, replacement, unicode, max_len, no_leading_digit, collapse)	Profiili JSON-muodossa: name, exporter (list_exports), language, options (parametrien nimet ja arvot tekstinä), charset (extra, replacement, unicode, max_len, no_leading_digit, collapse)
@@ -2415,6 +2414,7 @@ The replacement table {} is used by the format of {}: after this change no stand
 The report definition {} is used by {}: after this change no standard of the project would have it	Raporttimääritystä {} käyttävät {}: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
 The report has no column {}	Raportissa ei ole saraketta {}
 The report scheme {} is used by {}: after this change no standard of the project would have it	Raporttimallia {} käyttävät {}: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
+The report {} has no column with device tags	Raportissa {} ei ole laitetunnusten saraketta
 The report {} has no graphical form	Raportilla {} ei ole graafista muotoa
 The report's tree (e.g. the devices below the residual current device they are fed from) instead of a plain table	Raportin puurakenne (esim. laitteet niitä syöttävän vikavirtasuojan alla) tavallisen taulukon sijaan
 The results are an object of fields and values	Tulokset ovat kenttien ja arvojen objekti
@@ -2774,7 +2774,6 @@ keepout (default), power, control, signal or fluid	keepout (oletus), power, cont
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal tai other
 left or right: the side the stair turns to on the way up	left tai right: puoli, johon portaat kääntyvät ylös noustessa
 left, center, right, top, middle or bottom	left, center, right, top, middle tai bottom
-left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail tai pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above tai below symbolin omassa suunnassa, tai auto
 left, right, above or below on the page, or auto (default)	left, right, above tai below sivulla, tai auto (oletus)
 limit must be at least 1 and offset at least 0	limit on oltava vähintään 1 ja offset vähintään 0

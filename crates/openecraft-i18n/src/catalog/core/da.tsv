@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Tavler på række
 9 · Electrical room	9 · Elrum
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Et PDF/A-dokument tillader hverken adgangskode eller skrivebeskyttet udlæsning
 A blind is lowered by 0 to 1 of its window	En solafskærmning er sænket 0 til 1 af sit vindue
 A checkpoint needs a name	Et kontrolpunkt skal have et navn
 A column of a view has only a header, a format and a width	En kolonne i en visning har kun en overskrift, et format og en bredde
@@ -97,6 +98,7 @@ Accuracy	Nøjagtighed
 Accuracy class	Nøjagtighedsklasse
 Activate option {} first: it hides content of these pages	Aktivér først option {}: den skjuler indhold på disse sider
 Activate option {} in the target project first	Aktivér først option {} i målprojektet
+Active channel of a safety pair	Aktiv kanal i et sikkerhedspar
 Active representation types	Aktive repræsentationstyper
 Actuated by	Aktiveret af
 Actuation	Aktivering
@@ -129,6 +131,7 @@ An address expected instead of {}	Der forventes en adresse i stedet for {}
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller et layoutelement viser en anden betegnelse end navnet på sin enhed
 An escape route has at least two points	En flugtvej har mindst to punkter
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	En flugtvej er {} til {} mm bred; en bredere er et antipanikområde eller flere veje
+An export profile cannot keep a password: everyone who opens the project could read it	En eksportprofil kan ikke gemme en adgangskode: alle, der åbner projektet, kunne læse den
 An observer has to stand in the floor plan of {}	En observatør skal stå i plantegningen for {}
 An option cannot hide all pages	En option kan ikke skjule alle sider
 Analog input module	Analogt indgangsmodul
@@ -222,7 +225,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Bygning (etager og rum som placeringer)
 Building 1	Bygning 1
 Buildings, levels and shafts	Bygninger, etager og skakte
-Bundle	Bundt
 Bundle list	Bundtliste
 Bundle {}	Bundt {}
 Bundle Ø {} mm	Bundt-Ø {} mm
@@ -1627,6 +1629,7 @@ Passing NO contact, both directions	Impulssluttekontakt, begge retninger
 Passing NO contact, on actuation	Impulssluttekontakt, ved aktivering
 Passing NO contact, on release	Impulssluttekontakt, ved frigivelse
 Passive components	Passive komponenter
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Adgangskode, som læseprogrammet spørger om, før det åbner PDF'en, med bogstaver, cifre og tegn fra det engelske tastatur; filen krypteres med AES-256 (ikke med pdfa)
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Tilladt (s)
 Phase (L)	Faseleder (L)
@@ -1980,6 +1983,8 @@ Safe torque off (STO)	Sikker momentfrakobling (STO)
 Safety	Sikkerhed
 Safety and security	Sikkerhed og sikring
 Safety category	Sikkerhedskategori
+Safety channel pair {} of card {} has no active point	Sikkerhedskanalparret {} på kort {} har intet aktivt punkt
+Safety channel pair {} of card {} has {} active points	Sikkerhedskanalparret {} på kort {} har {} aktive punkter
 Safety function {} has no subsystems	Sikkerhedsfunktionen {} har ingen delsystemer
 Safety function {} reaches PL {}, PL {} is required	Sikkerhedsfunktionen {} når PL {}, PL {} er påkrævet
 Safety function {}: {}	Sikkerhedsfunktion {}: {}
@@ -2295,6 +2300,7 @@ Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
 Tessellation quality of imported 3D models	Tesselleringskvalitet for importerede 3D-modeller
 Text file	Tekstfil
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Tekst på bogmærket for hver side med tegningshovedernes pladsholdere, f.eks. {sheet} {page.description}; {prop:…} for enhver egenskab ved siden eller projektet (standard: sidens fulde navn og beskrivelsen)
 Text sizes are heights of the capitals (ISO 3098)	Tekststørrelser er versalhøjder (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Tekster fra yderligere placeringer kasseret, da deres funktioner har andre: {}
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
@@ -2303,6 +2309,7 @@ The DXF file contains nothing that can be imported	DXF-filen indeholder intet, d
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) bruges mere end én gang
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF'en kan læses, udskrives og kopieres, men ikke ændres eller kommenteres; læseprogrammerne overholder reglen, den er ingen lås (ikke med pdfa)
 The PDF has no pages that can be read	PDF'en har ingen sider, der kan læses
 The PLC has no input or output {}	PLC'en har ingen indgang eller udgang {}
 The SolidCraft design has no bodies	SolidCraft-designet har ingen legemer
@@ -2422,6 +2429,7 @@ The pages were changed after the submission; submit the revision again	Siderne b
 The pairs the current passes through name connection point {}, which the definition does not have	Parrene, som strømmen løber igennem, nævner tilslutningspunktet {}, som definitionen ikke har
 The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The part {} belongs in {}	Artiklen {} hører til i {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Adgangskoden til en PDF har op til 127 bogstaver, cifre og tegn fra det engelske tastatur
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
 The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
@@ -2516,7 +2524,6 @@ Through-beam sensor, 3-wire	Gennemstrålingssensor, 3-leder
 Through-beam sensor, 4-wire	Gennemstrålingssensor, 4-leder
 Through-beam transmitter	Gennemstrålingssender
 Thyristor	Thyristor
-Tightening torque	Tilspændingsmoment
 Tilted on a flat roof	Skråt på fladt tag
 Time a key point stays marked after the pointer left it	Tid, et nøglepunkt forbliver markeret, efter markøren har forladt det
 Time function	Tidsfunktion
@@ -2623,6 +2630,7 @@ Unknown mounting point: {}	Ukendt monteringspunkt: {}
 Unknown object: {}	Ukendt objekt: {}
 Unknown order of the bookmarks: {}	Ukendt rækkefølge af bogmærkerne: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
+Unknown placeholder {} in the text of the bookmarks	Ukendt pladsholder {} i bogmærkernes tekst
 Unknown revision	Ukendt revision
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown symbol '{}'	Ukendt symbol '{}'

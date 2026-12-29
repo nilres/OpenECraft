@@ -863,6 +863,7 @@ fn a_scheme_numbers_what_is_connected_to_the_plc_points() {
     let before = m.project().unwrap().clone();
     let v = run(&mut m, "move_plc_points", json!({ "from": "I10.4", "to": "-A1:5", "dry_run": true })).unwrap();
     assert_eq!((v["moved"][0]["to_address"].as_str(), &v["outdated"]), (Some("I10.5"), &json!(["-S10.4", "-X1:I10.4"])), "{v}");
+    assert_eq!(v["parted_pairs"], json!([]));
     assert!(*m.project().unwrap() == before, "a dry run changes nothing");
     let v = run(&mut m, "list_plc_places", json!({ "card": "-A1", "free": true })).unwrap();
     assert_eq!((v.as_array().map(Vec::len), v[0]["point"].as_str()), (Some(1), Some("-A1:5")), "{v}");
@@ -902,6 +903,19 @@ fn the_export_of_the_hardware_is_checked_before() {
     let v = run(&mut s, "check_plc_export", json!({})).unwrap();
     assert!(v["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("-A1")), "{v}");
     assert!(run(&mut s, "check_plc_export", json!({ "configuration": "none" })).is_err());
+}
+
+#[test]
+fn the_active_point_of_a_safety_pair_is_set_and_listed() {
+    let mut s = card_with_templates();
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "signal_type": "F-DI" })).unwrap();
+    let p = point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31);
+    assert_eq!((p["fail_safe"].as_bool(), p["active"].as_bool()), (Some(true), Some(false)));
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "active": true })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], true);
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "active": false })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], false);
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 30)["fail_safe"], false);
 }
 
 /// The ports of a card plugged into its head station are managed there (F10.3).

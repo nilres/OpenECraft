@@ -29,6 +29,9 @@ conductors and PE in other colours, manual values that differ from the definitio
 and potentials without definition. *View › Wire colours* (saved with the project)
 draws the wires in their colour on the schematic and in PDF / SVG export; two-colour
 wires such as GNYE are drawn dashed in their second colour.
+The cores of cables are drawn in the colour of the core. *Colour of the cores of cables* in *Connections › Wire crossings…*
+(`set_wire_colors --cores potential`) draws them in the colour of their potential instead; a colour set on the wire itself
+wins, and reports keep the colour of the core.
 *Colour codes of the project* (in the same window, or `set_wire_color_code`) add codes
 beside those of IEC 60757, each with its name and the colour it is drawn in, such as
 `LBU` light blue for the neutral and `DBU` dark blue for DC control circuits; they are
@@ -75,6 +78,10 @@ Wire type, part, length and layer are set for several connection definition poin
 the Connections pane; *(several)* stands where they differ. The pane shows the wire type and the part a connection is made with, also those it
 takes from its class, its potential or the project. The *Description* there is a remark on the connection, which report formats can show.
 
+**Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
+the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
+colour typed for the connection in the Connections pane goes to another of its points, or to a new one.
+
 A **potential definition point** (*Insert › Potential definition point*, symbol `pot_def`) sits on a wire and names the potential of its net,
 also where no potential symbol stands at an end. A click places one with the name the net has already, or a free one (`P1`); a drag across several
 wires places one on each. The connection between the devices stays one. The properties of the point, and of every potential symbol, define
@@ -84,6 +91,7 @@ the potential: signal, type, voltage, frequency, counter potentials, colour, cro
 ferrule, crimped terminal), the length of the ferrule and the stripping length, as the panel layout does; the wiring list, the wire machine
 files and the bill of materials take them. A stripping length set by hand, in whole millimetres, stays until *Reset* or another termination.
 Commands: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Without one, a bare end is stripped as far as the part of its device says for the connection point ([parts](parts.md)), before any default below.
 
 Where nothing is chosen at an end, its connection point or its device, the **defaults** count: *Wire ends* of the connection class, then of the
 potential (a signal takes those of its potential), then of the project, with a termination and a stripping length. A level that names a termination ends
@@ -211,6 +219,18 @@ where only the target of the cable is one. Cable definition lines without a stan
 *Cables*, the cable overview, the cable connection diagram, the cable totals with their drums and the cable sizing in feet
 instead of metres. The cables keep their lengths, stored in metres; a report form finds the length column in either
 unit. The bill of materials, the tables, a report definition of your own and the commands stay in metres.
+
+For a cable with a part, the cable navigator compares the cores with those the part states: a core marked *not in the part*
+is one the part does not have, and a line below the cores names those of the part the cable lacks. When the part is
+unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
+each core and `missing`.
+
+The *Rated voltage* of a cable is that of its part, or the one entered in the window *Cables* (`set_cable --voltage "300/500 V"`);
+of two values the one between the conductors counts. Choosing another part that states a voltage clears the entry. The check
+*Rated voltage of cables* and the cable navigator compare it with the voltages of the potentials the cable carries: one
+above it is an error. Nothing is taken as good for want of data: without a rated voltage, with a connection whose potential
+states none, or with several phases of 230 V that may have 400 V between them, the answer is not verified.
+`list_cable_voltages` lists the comparison.
 
 **Place cores one by one** in the same menu takes the free cores of a cable to the wires you click, one
 after the other. The core at the cursor is the next one, the key for the next variant goes on to the one after it.
@@ -491,6 +511,12 @@ A copy of some points of a bar stays on it. A copy of the whole bar, and a bar f
 where its tag is taken, so that it never joins the other one unasked; a macro inserted with *Keep the tags* joins it.
 The first point of a bar shows cross references to the other pages the bar is on, and the points there refer to the first.
 
+**Bundles** draw many wires as one line: each wire goes into the bundle at a *Bundle connection point* and leaves it at another one with the same number. The two
+are one connection, on one page or over several. A new point takes the bundle placed last and its next number; the name of the bundle and the number are in the
+properties. Copy the points of one end to get the other end: the copies keep the bundle and the numbers. Both ends copied together, and a bundle from a macro,
+get a bundle name of their own where theirs is taken. The line of the bundle itself is drawn as a graphic and connects nothing. The check *Bundle connection
+points* (`bundle_points`) reports a point in no bundle and a number that more than two points have.
+
 ## Cutting a section
 
 *Home › Cut section* cuts the selection out and keeps its connections: every wire that leaves the section ends at an
@@ -574,6 +600,8 @@ connections by number; *Choose view* in its menu (`⋯`) groups them by source a
 A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section and class above
 the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
 gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
+After a wire number changed there, in the properties of a wire or in those of a definition point, the editor offers to give the new one to the other connections that still have the old one (command
+`carry_over_wire_number`); connections on released pages and those of a potential kind the wire numbering leaves out keep theirs.
 **Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
 `add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
 points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and

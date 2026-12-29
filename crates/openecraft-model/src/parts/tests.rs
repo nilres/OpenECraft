@@ -102,6 +102,55 @@ fn reserve_contacts_are_the_templates_no_function_takes() {
 }
 
 #[test]
+fn symbols_of_the_project_fill_the_functions_of_a_part() {
+    use crate::symbols::ContactKind;
+    use crate::symlib::{UserPin, UserSymbol};
+    let mut prj = Project::default();
+    let user = |key: &str, func: Func, based_on: &str, points: usize| UserSymbol { key: key.into(), func, based_on: based_on.into(), pins: vec![UserPin::default(); points], ..Default::default() };
+    let coil = prj.symbol("coil").unwrap().func;
+    prj.symbols.extend([
+        user("user:coil", coil, "coil", 2),
+        user("user:coil2", coil, "user:coil", 2),
+        user("user:no", Func::Aux(ContactKind::No), "", 2),
+        user("user:poles", Func::Aux(ContactKind::MainNo), "", 6),
+        // Changed into another function, a copy of itself, and one that names its kind.
+        user("user:nc", Func::Aux(ContactKind::Nc), "no", 2),
+        user("user:loop", Func::Main { mirror: false }, "user:loop", 2),
+        UserSymbol { function_kind: Some(FnKind::Heater), ..user("user:heater", Func::Main { mirror: false }, "", 2) },
+    ]);
+    let kinds = ["coil", "user:coil2@2", "user:no", "user:poles", "user:nc", "user:loop", "user:heater", "user:gone"].map(|key| prj.symbol_kind(key));
+    assert_eq!(kinds, [Some(FnKind::Coil), Some(FnKind::Coil), Some(FnKind::No), Some(FnKind::MainContacts3), Some(FnKind::Nc), None, Some(FnKind::Heater), None]);
+
+    let functions = [(FnKind::Coil, "A1 A2"), (FnKind::No, "13 14"), (FnKind::No, "33 34"), (FnKind::Nc, "21 22")].map(|(kind, pins)| FunctionTemplate::new(kind, pins));
+    prj.parts.push(Part { number: "T.K1".into(), functions: functions.to_vec(), ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false, ..Default::default() });
+    let placed = |id: u64, sym: &str| SymbolInst { id, sym: sym.into(), tag: "-K1".into(), pos: crate::geom::p(id as f32, 0.0), pins: vec!["x".into(), "y".into()], ..Default::default() };
+    prj.pages[0].symbols.extend([placed(1, "user:coil"), placed(2, "user:no")]);
+    assert_eq!(main_kind(&prj, "-K1"), Some(FnKind::Coil));
+    assert_eq!(reserve_functions(&prj, None, "-K1"), functions[2..], "what is placed is no reserve");
+    assert_eq!(apply_designations(&mut prj, None, "-K1"), 2);
+    assert_eq!(prj.pages[0].symbols.iter().map(|s| s.pins.join(" ")).collect::<Vec<_>>(), ["A1 A2", "13 14"]);
+}
+
+#[test]
+fn a_copy_of_a_plc_input_counts_by_the_point_it_was_made() {
+    use crate::symbols::PlcPoint;
+    use crate::symlib::{UserPin, UserSymbol};
+    let mut prj = Project::default();
+    let kinds = [
+        (PlcPoint::DigitalInput, FnKind::PlcInput),
+        (PlcPoint::DigitalOutput, FnKind::PlcOutput),
+        (PlcPoint::AnalogInput, FnKind::PlcAnalogInput),
+        (PlcPoint::AnalogOutput, FnKind::PlcAnalogOutput),
+    ];
+    for (i, (point, kind)) in kinds.into_iter().enumerate() {
+        let key = format!("user:point{i}");
+        prj.symbols.push(UserSymbol { key: key.clone(), func: Func::Plc, based_on: "plc_in".into(), plc_point: Some(point), pins: vec![UserPin::default()], ..Default::default() });
+        assert_eq!(prj.symbol_kind(&key), Some(kind));
+    }
+}
+
+#[test]
 fn the_channels_of_a_plc_card_pair_by_their_index() {
     let mut prj = Project::default();
     let ch = |index: u16| crate::symbols::PlcChannelDef { key: format!("ch{index}"), index, input: Some(true), data_type: "Bool".into(), ..Default::default() };

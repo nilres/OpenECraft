@@ -1,0 +1,1 @@
+- **Panel layout refers to the schematic:** the legend of the mounting layout pages can list every device with page and column of its main functions (*Settings › Cross references*, `set_cross_references` with `panel_legend`); Ctrl + click on one leads there ([#2445](https://github.com/nilres/OpenECraft/issues/2445)).

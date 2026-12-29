@@ -6,8 +6,9 @@
 //! decoded 2D macro representations alongside their original EMA attachments and a
 //! small copy of their picture ([`picture`]). Enclosure packages of configurators (ZIP
 //! archives with a bill of materials, an EPLAN macro and a STEP model) are read by
-//! [`package`]. What an import made of a file, for the dialog after it and for a bug
-//! report, is told by [`report`].
+//! [`package`]; what any other ZIP archive holds is decided by [`zipped`], which the
+//! front ends call for every ZIP archive that is no EDZ file. What an import made
+//! of a file, for the dialog after it and for a bug report, is told by [`report`].
 
 mod archive;
 pub mod folder;
@@ -16,5 +17,6 @@ pub mod master_data;
 pub mod package;
 pub mod picture;
 pub mod report;
+pub mod zipped;
 
 pub use archive::{import, is_edz, is_macro, read, text as decode_text, unpack_to, Edz, EdzFile, IN_MEMORY, MACRO_EXTENSIONS};

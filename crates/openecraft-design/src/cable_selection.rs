@@ -98,12 +98,12 @@ pub fn find(prj: &Project, need: &Need, list: &[CableChoice]) -> Option<Found> {
             parts.retain(|p| section(p).is_some());
             parts.sort_by(|p, q| section(p).unwrap_or_default().total_cmp(&section(q).unwrap_or_default()));
         }
-        parts.into_iter().map(|part| Candidate { voltage: crate::sizing::parse_voltage(&part.voltage).unwrap_or(0.0), part }).collect()
+        parts.into_iter().map(|part| Candidate { voltage: crate::units::cable_rating(&part.voltage).unwrap_or(0.0), part }).collect()
     } else {
         let part = |n: &str| prj.parts.iter().chain(catalog.iter()).find(|p| p.number == n && p.group == "Cables").cloned();
         list.iter().filter_map(|c| {
             let part = part(&c.part)?;
-            let voltage = if c.max_voltage > 0.0 { c.max_voltage } else { crate::sizing::parse_voltage(&part.voltage).unwrap_or(0.0) };
+            let voltage = if c.max_voltage > 0.0 { c.max_voltage } else { crate::units::cable_rating(&part.voltage).unwrap_or(0.0) };
             Some(Candidate { part, voltage })
         }).collect()
     };

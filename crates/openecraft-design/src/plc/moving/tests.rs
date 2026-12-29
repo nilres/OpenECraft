@@ -96,3 +96,24 @@ fn a_channel_moves_as_a_whole() {
     run(&mut prj, "-A2:8", "-A1:3", false, false).unwrap();
     assert_eq!(at(&prj, 12)[2], "I0.2");
 }
+
+/// Two fail-safe points on one channel are a pair (E-10-020): a point that leaves it alone, or changes with one of another
+/// pair, is told.
+#[test]
+fn a_move_that_parts_a_safety_pair_is_told() {
+    let mut prj = project();
+    let kept = |designation: &str, channel: &str| CardPoint { designation: designation.into(), channel: channel.into(), signal_type: "F-DI".into(), ..Default::default() };
+    prj.plc_cards.get_mut("-A1").unwrap().points = vec![kept("3", "F1"), kept("4", "F1")];
+    for id in [11, 12] {
+        prj.put_function_value(id, "plc.signal_type", "F-DI");
+        prj.put_function_value(id, "plc.channel_designation", "F0");
+    }
+    let after = |from: &str, to: &str, channels: bool| {
+        let mut moved = prj.clone();
+        run(&mut moved, from, to, channels, true).unwrap();
+        parted(&prj, &moved)
+    };
+    assert_eq!(after("-A1:1", "-A1:3", true), [""; 0], "the pair moves as a whole");
+    assert_eq!(after("-A1:1", "-A1:2", false), [""; 0], "the two change places");
+    assert_eq!(after("-A1:1", "-A1:3", false), ["-A1:F0"]);
+}

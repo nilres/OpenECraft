@@ -2,7 +2,7 @@
 //! drawing with the wires, symbolic address and function text) stays together and becomes another point of a card, with
 //! the designation, the address and the channel data of that point.
 
-use super::{kept_point, not_addressed, points, unplaced_points, Point};
+use super::{kept_point, not_addressed, points, safety_pairs, unplaced_points, Point};
 use crate::model::plc_hw::{signal_functions, CardPoint, PointGroup};
 use crate::model::released::Refusal;
 use crate::model::{natural_cmp, Project};
@@ -262,6 +262,15 @@ pub fn move_points(prj: &mut Project, moves: &[(String, String)], channels: bool
         }
     }
     Ok(out)
+}
+
+/// The safety channel pairs of `before` whose points are no longer together on one channel in `after`, `-A1:F0`: a point
+/// moved alone leaves the other one behind.
+pub fn parted(before: &Project, after: &Project) -> Vec<String> {
+    let [old, new] = [before, after].map(|prj| points(prj, &Netlist::default()));
+    let kept: Vec<BTreeSet<u64>> = safety_pairs(&new).into_values().map(|v| v.iter().map(|p| p.id).collect()).collect();
+    let apart = safety_pairs(&old).into_iter().filter(|(_, v)| !kept.iter().any(|k| v.iter().all(|p| k.contains(&p.id))));
+    apart.map(|((card, channel), _)| format!("{card}:{channel}")).collect()
 }
 
 /// The connection points of a drawn point and its values of [`OF_THE_POINT`].

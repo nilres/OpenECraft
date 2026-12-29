@@ -64,6 +64,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| mounting_list(c.project(), a),
     },
     CtxSpec {
+        name: "find_by_code",
+        help: tr_const!("Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number"),
+        params: &[param("code", Kind::Str, tr_const!("The scanned or typed code"))],
+        run: |c, a| Ok(find_by_code(c.project(), a.req("code"))),
+    },
+    CtxSpec {
         name: "terminations",
         help: tr_const!("Lists the terminations chosen for wire ends and the kinds there are"),
         params: &[],
@@ -91,6 +97,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             let open = openecraft_core::netlist::Netlist::build(c.project(), false);
             Ok(json!({ "number": openecraft_core::wirenum::next_free(c.project(), &open, a.str("after").unwrap_or_default()) }))
         },
+    },
+    CtxSpec {
+        name: "carry_over_wire_number",
+        help: tr_const!("Gives the connections that still have a wire number the new one, set by hand, after the number of one of them was changed; connections on released pages keep theirs, as do those of a potential kind the wire numbering leaves out"),
+        params: &[
+            param("from", Kind::Str, tr_const!("The old wire number")),
+            param("to", Kind::Str, tr_const!("The new wire number")),
+            RUN_PAGES,
+            RUN_WIRES,
+            optional("dry_run", Kind::Bool, tr_const!("Only list the old and new numbers, change nothing")),
+        ],
+        run: carry_over_wire_number,
     },
     CtxSpec {
         name: "remove_wire_numbers",
@@ -303,6 +321,29 @@ fn renumber_wires(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let n = wirenum::plan(prj, &an.open, &an.netlist, &run).apply(prj);
         Ok(json!({ "renumbered": n }))
     })
+}
+
+fn carry_over_wire_number(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let (from, to) = (a.req("from").trim(), a.req("to").trim());
+    if from.is_empty() || to.is_empty() {
+        return Err(tr("The old and the new wire number are needed").to_string());
+    }
+    if from == to {
+        return Err(tr("The old and the new wire number are the same").to_string());
+    }
+    let prj = ctx.project();
+    let wires = run_wires(prj, a)?;
+    let an = Analysis::build(prj);
+    let (changes, released) = wirenum::carried(prj, &an.open, &an.netlist, from, to, wires.as_ref());
+    let answer = json!({ "dry_run": a.flag("dry_run"), "changes": number_changes(prj, &changes), "released": released });
+    if !a.flag("dry_run") && !changes.is_empty() {
+        ctx.edit(|prj| {
+            let numbers: Vec<(&[(usize, u64)], &str)> = changes.iter().map(|c| (c.wires.as_slice(), c.new.as_str())).collect();
+            openecraft_core::model::connection::set_numbers(prj, &numbers, true);
+            Ok(())
+        })?;
+    }
+    Ok(answer)
 }
 
 fn remove_wire_numbers(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -545,12 +586,6 @@ fn mounting_list(prj: &Project, a: &Args) -> Result<Value, String> {
         Some(name) => Some(prj.layout.enclosures.iter().position(|e| e.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?),
         None => None,
     };
-    let code = |s: mounting::Status| match s {
-        mounting::Status::Open => "open",
-        mounting::Status::Done => "mounted",
-        mounting::Status::Changed => "changed",
-        mounting::Status::Problem => "problem",
-    };
     let steps: Vec<Value> = mounting::steps(prj, enclosure)
         .into_iter()
         .map(|s| {
@@ -558,7 +593,7 @@ fn mounting_list(prj: &Project, a: &Args) -> Result<Value, String> {
             let it = &e.items[s.item];
             json!({
                 "enclosure": e.name, "item": it.id, "title": mounting::item_title(it), "phase": s.phase.title(), "part": it.part,
-                "face": format!("{:?}", it.face).to_lowercase(), "x": it.x, "y": it.y, "width": it.w, "height": it.h, "state": code(s.status), "note": s.note
+                "face": format!("{:?}", it.face).to_lowercase(), "x": it.x, "y": it.y, "width": it.w, "height": it.h, "state": mounted_code(s.status), "note": s.note
             })
         })
         .collect();
@@ -586,6 +621,32 @@ fn remove_old_mounting_marks(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     ctx.edit(|prj| Ok(json!({ "removed": openecraft_core::mounting::remove_stale(prj) })))
 }
 
+fn find_by_code(prj: &Project, code: &str) -> Value {
+    use openecraft_core::mounting;
+    use openecraft_harness_formats::workshop_code;
+    let an = Analysis::build(prj);
+    let wires = workshop_code::wires(prj, &an, code).into_iter().map(|i| {
+        let w = &an.wiring[i];
+        json!({ "enclosure": w.enclosure_names(&prj.layout), "from": w.from, "to": w.to, "number": w.number, "status": wiring::status(prj, w).code(), "check": wiring::check(prj, w).code() })
+    });
+    let items = workshop_code::items(prj, code).into_iter().filter_map(|(e, id)| {
+        let e = &prj.layout.enclosures[e];
+        let it = e.item(id)?;
+        Some(json!({ "enclosure": e.name, "item": id, "title": mounting::item_title(it), "part": it.part, "state": mounted_code(mounting::status(prj, it)) }))
+    });
+    json!({ "wires": wires.collect::<Vec<_>>(), "items": items.collect::<Vec<_>>() })
+}
+
+fn mounted_code(s: openecraft_core::mounting::Status) -> &'static str {
+    use openecraft_core::mounting::Status;
+    match s {
+        Status::Open => "open",
+        Status::Done => "mounted",
+        Status::Changed => "changed",
+        Status::Problem => "problem",
+    }
+}
+
 fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
     let enclosure = match a.str("enclosure") {
@@ -603,7 +664,11 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
         .filter(|st| a.str("check").is_none_or(|c| wiring::check(prj, &an.wiring[st.wire]).code() == c.trim()))
         .map(|st| {
             let w = &an.wiring[st.wire];
-            let ends = [end_json(&w.from, st.ends[0], st.twins[0].as_ref()), end_json(&w.to, st.ends[1], st.twins[1].as_ref())];
+            let mut ends = [end_json(&w.from, st.ends[0], st.twins[0].as_ref()), end_json(&w.to, st.ends[1], st.twins[1].as_ref())];
+            for (end, at) in ends.iter_mut().zip([&w.from, &w.to]) {
+                let [min, max] = an.ends.clamp(at).torque.map(super::panel::known);
+                (end["min_torque_nm"], end["max_torque_nm"]) = (json!(min), json!(max));
+            }
             json!({
                 "enclosure": w.enclosure_names(&prj.layout),
                 "from": w.from,

@@ -43,6 +43,13 @@ pub fn machine_data_dir(app: &str) -> Option<PathBuf> {
     Some(base.join(app).join("data"))
 }
 
+/// Working folder of the agent programs of the AI assistant (`openecraft_assistant::program`),
+/// in the data folder of this computer: their files hold a token, so never a folder that
+/// other users share.
+pub fn agent_dir() -> Option<PathBuf> {
+    machine_data_dir("OpenECraft").map(|d| d.join("agent"))
+}
+
 /// Folder of the project templates: [`TEMPLATES_VAR`], otherwise `templates` in the
 /// data folder of the editor.
 pub fn templates_dir() -> Option<PathBuf> {

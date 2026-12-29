@@ -257,6 +257,27 @@ pub fn apply(prj: &mut Project, tag: &str, plan: &[Place]) {
     }
 }
 
+/// The cores of a cable beside those its part states ([`against_part`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct AgainstPart {
+    /// For each core of the cable in its order, whether the part has it.
+    pub in_part: Vec<bool>,
+    /// The cores of the part the cable does not have.
+    pub missing: Vec<String>,
+}
+
+/// The cores of `c` beside those of its part, a designation the part has twice counted twice. `None`: there is no
+/// part or it states no cores, so that nothing can be said about them.
+pub fn against_part(prj: &Project, c: &Cable) -> Option<AgainstPart> {
+    let part = crate::parts::find_part(prj, None, &c.part).filter(|_| !c.part.is_empty())?;
+    let mut left: Vec<String> = part.tech_value("Cores")?.split_whitespace().map(String::from).collect();
+    if left.is_empty() {
+        return None;
+    }
+    let in_part = c.core_list().iter().map(|core| left.iter().position(|l| l == core).map(|i| left.remove(i)).is_some()).collect();
+    Some(AgainstPart { in_part, missing: left })
+}
+
 /// The cores of the cable `tag` that carry no connection and are no spares, in their order.
 pub fn free_cores(prj: &Project, conns: &[Connection], tag: &str) -> Vec<String> {
     let Some(c) = prj.cable(tag) else { return Vec::new() };
