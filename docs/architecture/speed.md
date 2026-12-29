@@ -141,7 +141,8 @@ The page meets the target of 100 ms, the four reports after a retag do not: maki
 The kept 3D routing was refused after a retag, because the project has a new device name: the routes were searched again
 beside the window, and then the analysis and the reports were made a second time. Now only the names and the data of devices
 the router looks up count (`reads_alike` in `routing3d.rs`): those of the panel layout, of the fluid groups and links, and
-at the ends of the routes. The device list keeps its rows by device and makes those of the devices an edit can have changed
+at the ends of the routes. The terminals of a strip across busbars are solids for the router, so they are compared too
+(`strips_on_bars`). The device list keeps its rows by device and makes those of the devices an edit can have changed
 (`reports/device_list.rs`); a project with property columns for devices has it made in full. The bill of materials takes the
 wire ends of the analysis and counts the marker material without making the markers. It is still made as a whole. Not timed yet.
 

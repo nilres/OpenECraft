@@ -1133,6 +1133,8 @@ impl Seen {
 struct Last {
     lang: openecraft_i18n::Lang,
     jobs: Vec<Job>,
+    /// The solids the routes keep clear of that come from the pages ([`strips_on_bars`]).
+    strips: StripsOnBars,
     /// The wiring before and after the routing.
     wiring: Vec<RoutedWire>,
     routed: Vec<RoutedWire>,
@@ -1159,7 +1161,7 @@ pub fn analyse_cached(prj: &Project, wiring: &mut [RoutedWire], conns: &Arc<Vec<
                 None => cache.queries.routing(prj, wiring, jobs.clone(), progress),
             };
             cache.project = Some(Arc::new(without_drawn(prj)));
-            cache.last = Some(Arc::new(Last { lang, jobs, wiring: before, routed: wiring.to_vec(), routing: routing.clone() }));
+            cache.last = Some(Arc::new(Last { lang, jobs, strips: strips_on_bars(prj), wiring: before, routed: wiring.to_vec(), routing: routing.clone() }));
             cache.seen = Some(Seen::new(prj, conns, open));
             routing
         }
@@ -1172,8 +1174,17 @@ pub fn kept(prj: &Project, wiring: &mut [RoutedWire], conns: &Arc<Vec<Connection
     lookup(prj, wiring, conns, open, cache).ok()
 }
 
-/// The project as [`Cache`] holds it: without its pages, which the routing takes only through the jobs, and its harnesses,
-/// which it does not read.
+/// The terminals of the strips across busbars by enclosure and item, each a solid of its own.
+type StripsOnBars = Vec<HashMap<u64, Vec<PanelItem>>>;
+
+/// What the router reads from the pages beside its jobs ([`grid::item_parts`]): a terminal stands on a bar whether or not
+/// anything is connected to it.
+fn strips_on_bars(prj: &Project) -> StripsOnBars {
+    prj.layout.enclosures.iter().map(|e| grid::item_parts(prj, e)).collect()
+}
+
+/// The project as [`Cache`] holds it: without its pages, which the routing takes only through the jobs and the
+/// [`strips_on_bars`], and its harnesses, which it does not read.
 fn without_drawn(prj: &Project) -> Project {
     Project { pages: Default::default(), harnesses: Vec::new(), ..prj.clone() }
 }
@@ -1219,8 +1230,12 @@ fn lookup(prj: &Project, wiring: &mut [RoutedWire], conns: &Arc<Vec<Connection>>
     if reads == Reads::Other {
         return Err(None);
     }
-    // The jobs read more devices than the router does.
+    // The jobs and the strips on busbars read more devices than the router looks up, and the pages. Pages that hold the same
+    // devices ([`Seen::holds`]) have the same terminals.
     if reads == Reads::Alike || !cache.seen.as_ref().is_some_and(|s| s.holds(prj, conns, open)) {
+        if last.strips != strips_on_bars(prj) {
+            return Err(None);
+        }
         cache.listed += 1;
         let listed = jobs(prj, wiring, conns, open);
         if listed != last.jobs {
