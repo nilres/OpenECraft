@@ -240,7 +240,20 @@ rápido.
 
 ## Gráficos y modelos 3D
 
-Vista frontal 2D (SVG) y modelo 3D por artículo:
+Pestaña *Gráficos* de un artículo. **Imagen del producto**: un archivo PNG o JPEG, guardado como JPEG
+pequeño de 192 px como máximo, igual que la imagen de un archivo EDZ.
+
+**Vista frontal 2D** (SVG o DXF): un dibujo DXF en su unidad (`$INSUNITS`), con sus líneas, arcos,
+círculos, polilíneas, splines, referencias a bloques, rellenos sólidos y textos; lo que está en una
+capa oculta se omite. Si el archivo contiene varias vistas (el dibujo, sus presentaciones, sus
+bloques), *Vista del dibujo* elige una tras la importación. *Girar 90°* gira la vista frontal. Un
+dibujo de otro tamaño que los datos de montaje se estira hasta ellos; *Escalar al ancho del artículo*
+sirve para un dibujo en otra unidad. Para un artículo con modelo 3D y sin vista frontal propia,
+*Crear a partir del modelo 3D* dibuja la vista frontal: las aristas, contornos y límites de color del
+modelo visibles desde el frente, sin las líneas entre las facetas de una superficie redonda. Un modelo
+3D girado después necesita una nueva: quitar la vista frontal y crearla otra vez.
+
+**Modelo 3D**:
 
 - **STL**, **OBJ**;
 - **STEP**: sólidos y modelos de superficies de archivos AP203 / AP214 / AP242,

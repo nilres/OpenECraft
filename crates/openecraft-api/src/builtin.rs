@@ -137,7 +137,7 @@ pub fn right(name: &str) -> Option<FunctionRight> {
         "generate_pages" | "generate_preplanning_pages" | "generate_from_specification_file" => Generate,
         "export_enclosure_configuration" | "export_grid_profiles" | "share_link" | "cnc_program" | "copper_bar_program" => Export,
         "export_settings" | "export_check_scheme" | "export_symbol_file" | "export_property_library" | "export_structure_template" | "export_document" | "export_collected_file" | "title_block_to_file" | "output_reports" | "integration_export" => Export,
-        "save_macro" | "generate_macro_files" | "copy_project" | "archive_project" | "extract_subproject" | "save_project_template" | "vault_upload" => Export,
+        "save_macro" | "generate_macro_files" | "copy_project" | "rescue_project" | "archive_project" | "extract_subproject" | "save_project_template" | "vault_upload" => Export,
         _ => return None,
     })
 }
@@ -383,7 +383,7 @@ pub const TYPED: &[&str] = &[
     // regions
     "list_regions", "get_regions_at", "add_region", "update_region", "delete_region",
     // terminals
-    "list_strips", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers",
+    "list_strips", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_terminal_part", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
     "list_macro_boxes", "get_configuration", "made_by", "show_component_tree", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
     "set_option", "delete_option", "add_rule", "delete_rule", "list_config_instances", "create_config_instance", "set_config_values", "pin_component", "delete_config_instance", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",

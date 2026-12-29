@@ -233,7 +233,21 @@ wird, so öffnet sich auch eine große Datenbank schnell.
 
 ## Grafik und 3D-Modelle
 
-2D-Frontansicht (SVG) und 3D-Modell je Artikel:
+Register *Grafik* eines Artikels. **Produktbild**: eine PNG- oder JPEG-Datei, als kleines JPEG
+von höchstens 192 px gespeichert, wie das Bild einer EDZ-Datei.
+
+**2D-Frontansicht** (SVG oder DXF): eine DXF-Zeichnung in ihrer Einheit (`$INSUNITS`), mit ihren
+Linien, Bögen, Kreisen, Polylinien, Splines, Blockreferenzen, gefüllten Flächen und Texten; was auf
+einem ausgeblendeten Layer liegt, entfällt. Enthält die Datei mehrere Ansichten (die Zeichnung, ihre
+Layouts, ihre Blöcke), wählt *Ansicht der Zeichnung* nach dem Import eine davon. *Um 90° drehen* dreht die
+Frontansicht. Eine Zeichnung mit anderer Größe als die Montagedaten wird auf diese gestreckt;
+*Auf die Breite des Artikels skalieren* ist für eine Zeichnung in einer anderen Einheit. Für einen
+Artikel mit 3D-Modell und ohne eigene Frontansicht zeichnet *Aus dem 3D-Modell erzeugen* die
+Frontansicht: die von vorn sichtbaren Kanten, Umrisse und Farbgrenzen des Modells, ohne die Linien
+zwischen den Facetten einer runden Fläche. Ein später gedrehtes 3D-Modell braucht eine neue: die
+Frontansicht entfernen und erneut erzeugen.
+
+**3D-Modell**:
 
 - **STL**, **OBJ**;
 - **STEP**: Volumen- und Flächenmodelle aus AP203- / AP214- / AP242-Dateien,

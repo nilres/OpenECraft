@@ -76,8 +76,10 @@ donde hay un puente**: los bornes en un puente (que no sea de cable), en una bar
 carril de montaje ya están unidos; una línea entre dos de ellos figura por eso en la lista
 de conexiones como ese puente y no se cablea, corta ni marca, y una cadena de dispositivos
 no recibe un segundo cable hacia ellos; un conductor de cable sigue siendo un conductor. Un cable entre dos bornas de una misma regleta (un puente de cable, o una línea sin puente) se cablea: figura con su longitud en la lista de control del cableado, como unión dentro de la regleta que no se tiende por los canales. Comandos:
-`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
+
+**Artículo de un borne**: un borne puede tener un artículo propio en lugar del de la regleta. En la pestaña *Artículos* de un borne, *Se aplica a* indica si un artículo elegido es para este borne, los bornes seleccionados o la regleta completa, y *Volver al artículo de la regleta* quita al borne su artículo propio; varios bornes seleccionados muestran la misma ficha. Los demás bornes conservan su artículo; solo los bornes sin ningún artículo toman el primero que recibe la regleta, lo que indica un mensaje. Comando: `set_terminal_part`, con `terminals`, `ids` o `whole_strip`, y `part` (sin él: de nuevo el artículo de la regleta).
 
 **Plano de bornes: cableado, barras, colores.** Junto a todos los dispositivos de su
 potencial, el plano de bornes nombra los dispositivos cableados directamente a cada

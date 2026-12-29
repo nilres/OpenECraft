@@ -1768,7 +1768,6 @@ Identifying letter: {}	Tunnuskirjain: {}
 Identifying letters	Tunnuskirjaimet
 Illuminance outside	Ulkoinen valaistusvoimakkuus
 Image drawn when the part has no picture	Kuva, joka piirretään, kun osalla ei ole kuvaa
-Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Image…	Kuva…
 Implicit junctions	Implisiittiset haaroitukset
 Import AutomationML…	Tuo AutomationML…
@@ -4060,6 +4059,7 @@ The level whose rooms the lighting view shows, or all levels beside each other	K
 The levels at which a value may be set: for the project, in a function definition, for a single object	Tasot, joilla arvo voidaan asettaa: projektille, toimintomäärityksessä tai yksittäiselle objektille
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Rakenteen mukaan ryhmiteltyjen sivujen tasot: navigaattori, PDF-kirjanmerkit, sisällysluettelo ja lajittelu. Ilman tasoja sivut ryhmitellään koko tunnuksensa mukaan.
 The library files cannot be checked now: the project is not in a project folder, or an edit is open	Kirjastotiedostoja ei voi tarkistaa nyt: projekti ei ole projektikansiossa tai muokkaus on kesken
+The library in {} was read. It is shown once the open dialog is closed	Kirjasto kansiossa {} on luettu. Se näytetään, kun avoin valintaikkuna on suljettu
 The library items of the project with their hashes, changed dates and revisions	Projektin kirjastokohteet tiivisteineen, muokkauspäivineen ja revisioineen
 The light distribution of its part	Sen osan valonjako
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Tilojen valo lasketaan taustalla; siihen asti valaistusnäkymä näyttää niiden aiemmat tulokset.
@@ -4797,7 +4797,6 @@ the device before it	edellinen laite
 the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, laitteet, asetukset)
 then	niin
 transformer-rated	virtamuuntajamittaus
-unknown	tuntematon
 unsaved	tallentamaton
 used {} times	käytetty {} kertaa
 value set…	arvojoukko…

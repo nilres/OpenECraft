@@ -70,7 +70,8 @@ fn faces_a_model_lacks_are_told() {
 
 #[test]
 fn model_file_filters() {
-    assert_eq!(ModelKind::Front2d.filter().1, &["svg"]);
+    assert_eq!(ModelKind::Front2d.filter().1, &["svg", "dxf"]);
+    assert_eq!(ModelKind::Picture.filter().1, &["png", "jpg", "jpeg"]);
     assert_eq!(ModelKind::Mesh3d.filter().1, &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt", "sc"]);
 }
 
@@ -576,4 +577,103 @@ fn the_functions_tab_sets_the_symbol_and_the_default_unless_the_part_is_only_loo
     let open = frame(&ctx, &mut part, &mut state, Some(at(&shown, "(by its kind)", 0).center()));
     frame(&ctx, &mut part, &mut state, Some(at(&open, "Coil of the library", 0).center()));
     assert_eq!((part.functions[0].symbol.as_str(), part.functions[1].symbol.as_str()), ("coil", ""));
+}
+
+/// A drawing with two blocks of the size 10 × 20 and 20 × 20 side by side.
+const TWO_VIEWS: &str = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nFRONT\n10\n0\n20\n0\n0\nLINE\n10\n0\n20\n0\n11\n10\n21\n20\n0\nENDBLK\n0\nBLOCK\n2\nLEFT\n10\n0\n20\n0\n0\nLINE\n10\n0\n20\n0\n11\n20\n21\n20\n0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\nFRONT\n10\n0\n20\n0\n0\nINSERT\n2\nLEFT\n10\n30\n20\n0\n0\nENDSEC\n0\nEOF\n";
+
+#[test]
+fn a_dxf_front_view_offers_its_views() {
+    let mut part = Part { number: "WAGO.1".into(), ..Default::default() };
+    let model = read_model(ModelKind::Front2d, "C:/wago/Views.DXF", TWO_VIEWS.as_bytes()).unwrap();
+    let mut state = EditorState::default();
+    state.offer_views("WAGO.1", &model);
+    let msg = with_lang(Lang::En, || assign_model(&mut part, "C:/wago/Views.DXF", model));
+    assert_eq!(msg, "Views.DXF: 2D front view with 2 elements assigned to WAGO.1");
+    let size = |m: &Model2d| (m.width, m.height);
+    assert_eq!(size(part.model_2d.as_ref().unwrap()), (50.0, 20.0));
+    let offered = state.views.as_ref().unwrap();
+    let views: Vec<_> = offered.views.iter().map(|(name, m)| (name.clone(), size(m))).collect();
+    let block = |name: &str| ViewName::Block(name.into());
+    assert_eq!(views, [(ViewName::Drawing, (50.0, 20.0)), (block("FRONT"), (10.0, 20.0)), (block("LEFT"), (20.0, 20.0))]);
+
+    // A damaged file changes nothing; the one view of an SVG file leaves no choice.
+    let before = part.clone();
+    assert!(apply_model(&mut part, ModelKind::Front2d, "views.dxf", &TWO_VIEWS.as_bytes()[..200]).is_err());
+    assert!(apply_model(&mut part, ModelKind::Front2d, "views.dxf", b"").is_err());
+    assert!(part == before);
+    state.offer_views("WAGO.1", &read_model(ModelKind::Front2d, "a.svg", br#"<svg><line x1="0" y1="0" x2="5" y2="5"/></svg>"#).unwrap());
+    assert!(state.views.is_none());
+}
+
+/// Clicks the button `text` of the Graphics tab.
+fn click_on_graphics(part: &mut Part, state: &mut EditorState, text: &str) -> Option<ModelKind> {
+    fn find(s: &Shape, text: &str) -> Option<Pos2> {
+        match s {
+            Shape::Text(t) if t.galley.text() == text => Some(t.pos + t.galley.size() / 2.0),
+            Shape::Vec(v) => v.iter().find_map(|s| find(s, text)),
+            _ => None,
+        }
+    }
+    let ctx = egui::Context::default();
+    let (mut at, mut asked) = (None, None);
+    for step in 0..4 {
+        let button = |pressed| egui::Event::PointerButton { pos: at.unwrap(), button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+        let events = match step {
+            2 => vec![egui::Event::PointerMoved(at.unwrap()), button(true)],
+            3 => vec![button(false)],
+            _ => vec![],
+        };
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(Pos2::ZERO, vec2(900.0, 1400.0))), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| asked = graphics_tab(ui, part, state).or(asked));
+        out.textures_delta.clear();
+        if step == 1 {
+            at = out.shapes.iter().find_map(|s| find(&s.shape, text));
+            assert!(at.is_some(), "no button {text}");
+        }
+    }
+    asked
+}
+
+#[test]
+fn the_graphics_tab_turns_and_scales_the_front_view() {
+    with_lang(Lang::En, || {
+        let mut part = Part { number: "WAGO.1".into(), width: 5.0, height: 2.0, ..Default::default() };
+        let mut state = EditorState::default();
+        apply_model(&mut part, ModelKind::Front2d, "views.dxf", TWO_VIEWS.as_bytes()).unwrap();
+        let size = |p: &Part| p.model_2d.as_ref().map(|m| [m.width, m.height]).unwrap();
+        click_on_graphics(&mut part, &mut state, "Scale to the width of the part");
+        assert_eq!(size(&part), [5.0, 2.0]);
+        click_on_graphics(&mut part, &mut state, "Rotate 90°");
+        assert_eq!(size(&part), [2.0, 5.0]);
+        click_on_graphics(&mut part, &mut state, "Use drawing size as mounting data");
+        assert_eq!((part.width, part.height), (2.0, 5.0));
+        assert_eq!(click_on_graphics(&mut part, &mut state, "Import PNG / JPG…"), Some(ModelKind::Picture));
+    });
+}
+
+#[test]
+fn the_front_view_is_drawn_from_the_3d_model() {
+    with_lang(Lang::En, || {
+        let mut mesh = Mesh3d::default();
+        mesh.add_box([0.0; 3], [40.0, 80.0, 30.0]);
+        let mut part = Part { number: "WAGO.1".into(), width: 40.0, height: 80.0, depth: 30.0, model_3d: Some(mesh.into()), ..Default::default() };
+        let mut state = EditorState::default();
+        // The views of a drawing that was removed are not those of the model.
+        state.offer_views("WAGO.1", &read_model(ModelKind::Front2d, "views.dxf", TWO_VIEWS.as_bytes()).unwrap());
+        click_on_graphics(&mut part, &mut state, "Create from the 3D model");
+        let front = part.model_2d.clone().unwrap();
+        assert_eq!((front.width, front.height, front.prims.len()), (40.0, 80.0, 1));
+        assert!(state.views.is_none());
+
+        // A model without a surface says why there is no front view, until another file is read.
+        part.model_2d = None;
+        part.model_3d = Some(Mesh3d::default().into());
+        click_on_graphics(&mut part, &mut state, "Create from the 3D model");
+        assert!(part.model_2d.is_none());
+        assert_eq!(state.no_front, Some(("WAGO.1".to_string(), NoFrontView::Empty)));
+        click_on_graphics(&mut part, &mut state, "The 3D model has no surface that is visible from the front.");
+        state.offer_views("WAGO.1", &read_model(ModelKind::Front2d, "views.dxf", TWO_VIEWS.as_bytes()).unwrap());
+        assert_eq!(state.no_front, None);
+    });
 }

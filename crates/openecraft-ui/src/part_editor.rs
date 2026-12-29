@@ -11,11 +11,12 @@ use crate::view_cube::{Action, ViewCube};
 use openecraft_parts::vec3::{cross, dot, norm, quarter_turn, sub, view_from, Orbit};
 use openecraft_parts::{
     AccessoryList, default_connection_points, distinct_values, parse_mesh, parse_photometry, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionSymbol, FunctionTemplate, Grouping,
-    CategoryOrder, Component, Cutout, Discrepancy, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
+    CategoryOrder, Component, Cutout, Discrepancy, LinkKind, Mesh3d, Model2d, MountingData, NoFrontView, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
 };
 use crate::portal::{group_text, stored_group};
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, eplan_variants, productgroups};
+use openecraft_dxf::dxf_views::{self, DxfViews, ViewName};
 use openecraft_step::Missing;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -45,7 +46,7 @@ pub fn drag_row(ui: &mut egui::Ui, drag: bool, number: &str, add: impl FnOnce(&m
 /// Graphics file of a part.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ModelKind {
-    /// 2D front view (SVG).
+    /// 2D front view (SVG, DXF).
     Front2d,
     /// 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft).
     Mesh3d,
@@ -55,15 +56,18 @@ pub enum ModelKind {
     Photometry,
     /// The maker's macro of the part (a macro file of this program).
     Macro,
+    /// Product picture (PNG, JPEG).
+    Picture,
 }
 
 impl FileKind for ModelKind {
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            ModelKind::Front2d => (tr("2D front view (SVG)"), &["svg"]),
+            ModelKind::Front2d => (tr("2D front view (SVG, DXF)"), &["svg", "dxf"]),
             ModelKind::Mesh3d | ModelKind::MountingPlate => (tr("3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)"), &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt", "sc"]),
             ModelKind::Photometry => (tr("Light distribution (LDT, IES)"), &["ldt", "ies"]),
             ModelKind::Macro => (tr("Macro (JSON)"), &["json"]),
+            ModelKind::Picture => (tr("Images (PNG, JPEG)"), &["png", "jpg", "jpeg"]),
         }
     }
 }
@@ -123,6 +127,14 @@ pub fn front_view_of(part: &Part, front_view: Option<&FrontView>) -> Option<Shar
     part.model_2d.clone().or_else(|| front_view.and_then(|find| find(part)))
 }
 
+/// The views of the drawing imported last as a front view, to choose from.
+pub struct OfferedViews {
+    /// Number of the part it was imported for.
+    part: String,
+    views: Vec<(ViewName, Shared<Model2d>)>,
+    chosen: usize,
+}
+
 /// Editor settings kept between frames.
 pub struct EditorState {
     pub tab: PartTab,
@@ -142,9 +154,21 @@ pub struct EditorState {
     pub function_symbols: Vec<FunctionSymbol>,
     /// The key of the symbol to open in the symbol editor, taken by the application.
     pub edit_symbol: Option<String>,
+    /// The views of the front view file read last ([`EditorState::offer_views`]).
+    pub views: Option<OfferedViews>,
+    /// The part whose 3D model gave no front view, and why.
+    pub no_front: Option<(String, NoFrontView)>,
 }
 
 impl EditorState {
+    /// Offers the views of `model`, which is assigned to the part `number`, on its Graphics tab.
+    pub fn offer_views(&mut self, number: &str, model: &Model) {
+        self.no_front = None;
+        if let Model::Front2d(read) = model {
+            self.views = (read.views.len() > 1).then(|| OfferedViews { part: number.to_string(), views: read.views.clone(), chosen: 0 });
+        }
+    }
+
     /// The tab to draw in `ui`, off for a part only looked at.
     fn tab_in(&self, ui: &mut egui::Ui) -> PartTab {
         if self.read_only {
@@ -156,7 +180,7 @@ impl EditorState {
 
 impl Default for EditorState {
     fn default() -> Self {
-        EditorState { tab: PartTab::General, model_scale: 25.4, point: None, front_view: None, read_only: false, variant_view: None, symbols: None, function_symbols: Vec::new(), edit_symbol: None }
+        EditorState { tab: PartTab::General, model_scale: 25.4, point: None, front_view: None, read_only: false, variant_view: None, symbols: None, function_symbols: Vec::new(), edit_symbol: None, views: None, no_front: None }
     }
 }
 
@@ -1482,15 +1506,100 @@ fn connection_preview(ui: &mut egui::Ui, part: &Part, front: Option<&Model2d>, p
     Some([round(q.x, w), round(q.y, h)])
 }
 
+/// Product picture of a part.
+fn picture_section(ui: &mut egui::Ui, part: &mut Part) -> Option<ModelKind> {
+    let mut request = None;
+    ui.label(RichText::new(tr("Product picture")).strong());
+    ui.horizontal(|ui| {
+        part_picture(ui, part, 140.0);
+        ui.vertical(|ui| {
+            if ui.button(tr("Import PNG / JPG…")).clicked() {
+                request = Some(ModelKind::Picture);
+            }
+            if !part.picture.is_empty() && icons::text_button(ui, Icon::Delete, tr("Remove")).clicked() {
+                part.picture.clear();
+            }
+        });
+    });
+    request
+}
+
+/// View and turn of the 2D front view a part has of its own, and its size against the mounting data.
+fn front_view_controls(ui: &mut egui::Ui, part: &mut Part, offered: Option<&mut OfferedViews>) {
+    let Some(m) = &mut part.model_2d else { return };
+    ui.horizontal_wrapped(|ui| {
+        if let Some(offered) = offered.filter(|o| o.part == part.number) {
+            let before = offered.chosen;
+            ui.label(tr("View of the drawing:"));
+            egui::ComboBox::from_id_salt("front_view_of_drawing").selected_text(offered.views[before].0.title()).show_ui(ui, |ui| {
+                for (i, (name, _)) in offered.views.iter().enumerate() {
+                    ui.selectable_value(&mut offered.chosen, i, name.title());
+                }
+            });
+            if offered.chosen != before {
+                *m = offered.views[offered.chosen].1.clone();
+            }
+        }
+        if ui.button(tr("Rotate 90°")).on_hover_text(tr("Turns the front view clockwise")).clicked() {
+            m.make_mut().rotate90();
+        }
+    });
+    let differs = |a: f32, b: f32| (a - b).abs() > 0.5;
+    if !differs(m.width, part.width) && !differs(m.height, part.height) {
+        return;
+    }
+    ui.colored_label(
+        Color32::from_rgb(220, 140, 0),
+        tr_fmt!(
+            "The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.",
+            format!("{:.1}", m.width),
+            format!("{:.1}", m.height),
+            format!("{:.1}", part.width),
+            format!("{:.1}", part.height)
+        ),
+    );
+    ui.horizontal_wrapped(|ui| {
+        // A drawing in another unit would be repeated along the part, as that of one terminal is along a strip.
+        if part.width > 0.0 && m.width > 0.0 && differs(m.width, part.width) && ui.button(tr("Scale to the width of the part")).on_hover_text(tr("e.g. for a drawing in inch that names no unit")).clicked() {
+            let factor = part.width / m.width;
+            m.make_mut().scale(factor);
+        }
+        if ui.button(tr("Use drawing size as mounting data")).clicked() {
+            part.width = (m.width * 10.0).round() / 10.0;
+            part.height = (m.height * 10.0).round() / 10.0;
+        }
+    });
+}
+
+/// Draws the 2D front view of a part without one from its 3D model.
+fn front_view_from_model(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) {
+    let (None, Some(mesh)) = (&part.model_2d, &part.model_3d) else { return };
+    if ui.button(tr("Create from the 3D model")).on_hover_text(tr("Draws the edges of the 3D model that are visible from the front")).clicked() {
+        state.views = None;
+        state.no_front = None;
+        match openecraft_parts::front_view(mesh) {
+            Ok(front) => part.model_2d = Some(front.into()),
+            Err(why) => state.no_front = Some((part.number.clone(), why)),
+        }
+    }
+    if let Some((_, why)) = state.no_front.as_ref().filter(|(number, _)| *number == part.number) {
+        let text = match why {
+            NoFrontView::Empty => tr("The 3D model has no surface that is visible from the front."),
+            NoFrontView::TooFine => tr("The 3D model has too many edges for a drawing."),
+        };
+        ui.colored_label(Color32::from_rgb(220, 140, 0), text);
+    }
+}
+
 /// 2D front view and 3D model of a part.
 fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) -> Option<ModelKind> {
-    let (model_scale, front_view) = (&mut state.model_scale, state.front_view.as_ref());
-    let mut request = None;
+    let mut request = picture_section(ui, part);
+    ui.separator();
     ui.weak(tr("The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth)."));
     ui.add_space(4.0);
     ui.label(RichText::new(tr("2D front view")).strong());
     ui.horizontal(|ui| {
-        let front = front_view_of(part, front_view);
+        let front = front_view_of(part, state.front_view.as_ref());
         model_2d_preview(ui, front.as_deref(), vec2(180.0, 140.0));
         ui.vertical(|ui| {
             match (&part.model_2d, &front) {
@@ -1498,14 +1607,16 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) -> 
                 (None, Some(m)) => ui.label(tr_fmt!("{} × {} mm, {} elements, from the EPLAN macro of the part", format!("{:.1}", m.width), format!("{:.1}", m.height), m.prims.len())),
                 (None, None) => ui.weak(tr("none – a plain rectangle is drawn")),
             };
-            if ui.button(tr("Import SVG…")).clicked() {
+            if ui.button(tr("Import SVG / DXF…")).clicked() {
                 request = Some(ModelKind::Front2d);
             }
+            front_view_from_model(ui, part, state);
             if part.model_2d.is_some() && icons::text_button(ui, Icon::Delete, tr("Remove")).clicked() {
                 part.model_2d = None;
             }
         });
     });
+    front_view_controls(ui, part, state.views.as_mut());
     ui.separator();
     ui.label(RichText::new(tr("3D model")).strong());
     ui.horizontal(|ui| {
@@ -1543,9 +1654,9 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) -> 
             }
             ui.separator();
             ui.label(tr("Scale ×"));
-            ui.add(egui::DragValue::new(model_scale).speed(0.01).range(0.001..=10000.0).clamp_existing_to_range(false));
+            ui.add(egui::DragValue::new(&mut state.model_scale).speed(0.01).range(0.001..=10000.0).clamp_existing_to_range(false));
             if ui.button(tr("Apply")).on_hover_text(tr("e.g. 25.4 for models in inch, 1000 for models in metres")).clicked() {
-                m.make_mut().scale(*model_scale);
+                m.make_mut().scale(state.model_scale);
             }
         });
         let s = m.size();
@@ -1705,13 +1816,14 @@ pub fn apply_model(part: &mut Part, kind: ModelKind, name: &str, bytes: &[u8]) -
 }
 
 /// A model read from a file: a 2D front view, a 3D model, that of a mounting plate,
-/// a light distribution or a macro.
+/// a light distribution, a macro or a product picture ([`Part::picture`]).
 pub enum Model {
-    Front2d(Model2d),
+    Front2d(DxfViews),
     Mesh3d(Mesh3d, Missing),
     MountingPlate(Mesh3d, Missing),
     Photometry(Photometry),
     Macro(serde_json::Value),
+    Picture(String),
 }
 
 /// The one window macro of a macro file, without the macros of the parts it brings.
@@ -1743,11 +1855,16 @@ fn parse_macro(bytes: &[u8]) -> Result<serde_json::Value, String> {
 /// can take long: the editor does it on another thread).
 pub fn read_model(kind: ModelKind, name: &str, bytes: &[u8]) -> Result<Model, String> {
     match kind {
-        ModelKind::Front2d => Ok(Model::Front2d(parse_svg(&String::from_utf8_lossy(bytes))?)),
+        ModelKind::Front2d if name.to_ascii_lowercase().ends_with(".dxf") => dxf_views::read(&openecraft_edz::decode_text(bytes)).map(Model::Front2d),
+        ModelKind::Front2d => {
+            let view = parse_svg(&String::from_utf8_lossy(bytes))?;
+            Ok(Model::Front2d(DxfViews { views: vec![(ViewName::Drawing, view.into())], skipped: Vec::new() }))
+        }
         ModelKind::Mesh3d => parse_model_3d(short_name(name), bytes).map(|(mesh, missing)| Model::Mesh3d(mesh, missing)),
         ModelKind::MountingPlate => parse_model_3d(short_name(name), bytes).map(|(mesh, missing)| Model::MountingPlate(mesh, missing)),
         ModelKind::Photometry => Ok(Model::Photometry(parse_photometry(short_name(name), bytes)?)),
         ModelKind::Macro => parse_macro(bytes).map(Model::Macro),
+        ModelKind::Picture => openecraft_edz::picture::thumbnail(bytes).map(Model::Picture).ok_or_else(|| tr_fmt!("{} is not a PNG or JPEG image", short_name(name))),
     }
 }
 
@@ -1774,10 +1891,11 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
         _ => None,
     };
     let msg = match model {
-        Model::Front2d(m) => {
-            let msg = tr_fmt!("{}: 2D front view with {} elements assigned to {}", file, m.prims.len(), number);
-            part.model_2d = Some(m.into());
-            msg
+        Model::Front2d(read) => {
+            let front = read.views.into_iter().next().map(|(_, m)| m);
+            let msg = tr_fmt!("{}: 2D front view with {} elements assigned to {}", file, front.as_ref().map_or(0, |m| m.prims.len()), number);
+            part.model_2d = front;
+            if read.skipped.is_empty() { msg } else { tr_fmt!("{} – not imported: {}", msg, read.skipped.join(", ")) }
         }
         Model::Mesh3d(m, _) => {
             let s = m.size();
@@ -1807,6 +1925,10 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
             let msg = tr_fmt!("{}: macro {} assigned to {}", file, m["name"].as_str().unwrap_or_default(), number);
             part.native_macro = Some(m.into());
             msg
+        }
+        Model::Picture(picture) => {
+            part.picture = picture;
+            tr_fmt!("{}: product picture assigned to {}", file, number)
         }
     };
     match left_out {

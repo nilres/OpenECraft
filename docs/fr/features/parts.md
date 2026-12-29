@@ -242,7 +242,21 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
 
 ## Graphiques et modèles 3D
 
-Vue de face 2D (SVG) et modèle 3D par article :
+Onglet *Graphiques* d'un article. **Image du produit** : un fichier PNG ou JPEG, conservé en petit
+JPEG de 192 px au plus, comme l'image d'un fichier EDZ.
+
+**Vue de face 2D** (SVG ou DXF) : un dessin DXF dans son unité (`$INSUNITS`), avec ses lignes, arcs,
+cercles, polylignes, splines, références de bloc, surfaces pleines et textes ; ce qui se trouve sur un
+calque masqué est omis. Si le fichier contient plusieurs vues (le dessin, ses présentations, ses
+blocs), *Vue du dessin* en choisit une après l'import. *Pivoter de 90°* tourne la vue de face. Un
+dessin d'une autre taille que les données de montage est étiré à celles-ci ; *Mettre à l'échelle de la
+largeur de l'article* sert pour un dessin dans une autre unité. Pour un article avec un modèle 3D et
+sans vue de face propre, *Créer à partir du modèle 3D* dessine la vue de face : les arêtes, contours
+et limites de couleur du modèle visibles de face, sans les lignes entre les facettes d'une surface
+ronde. Un modèle 3D tourné ensuite en demande une nouvelle : supprimer la vue de face et la créer à
+nouveau.
+
+**Modèle 3D** :
 
 - **STL**, **OBJ** ;
 - **STEP** : solides et modèles surfaciques des fichiers AP203 / AP214 / AP242, y

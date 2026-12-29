@@ -432,6 +432,10 @@ impl Run {
 /// Cables with a core on one of the nets, sorted by their tag: also those only a wire names, where the
 /// drawing does not tell which connection it belongs to.
 fn all_cables_at<'a>(prj: &'a Project, nl: &Netlist, conns: &[Connection], nets: &BTreeSet<usize>) -> Vec<&'a Cable> {
+    // Goes through all connections, for each circuit: none once the check that asks is cancelled.
+    if crate::cancel::cancelled() {
+        return Vec::new();
+    }
     let mut tags: Vec<&str> = conns
         .iter()
         .filter(|k| !k.cable.is_empty())

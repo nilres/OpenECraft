@@ -22,7 +22,10 @@ use std::sync::Arc;
 
 /// The checks whose findings only a person accepts: functional safety, and short circuit with what has to withstand it.
 /// The check of the short-circuit current rating (SCCR) goes here when there is one.
-pub const SAFETY_CHECKS: &[&str] = &["safety", "short_circuit", "busbar_ratings", "assembly_ratings"];
+pub const SAFETY_CHECKS: &[&str] = &["safety", "short_circuit", "busbar_ratings", "assembly_ratings", NUMBERS];
+
+/// The check of numbers that are not finite or were lost: what is calculated from them is not verified.
+pub const NUMBERS: &str = "numbers_not_finite";
 
 /// The trade of the [`SAFETY_CHECKS`]: a scheme limited to others does not run them.
 pub const SAFETY_TRADE: &str = "electrical";
@@ -386,6 +389,7 @@ fn sign_as(before: &Project, after: &mut Project, ops: &mut Vec<Op>, maker: &Mak
 fn signs(before: &Project, after: &Project, touched: &Touched, own: bool, way: Way) -> Vec<Sign> {
     let mut out: Vec<Sign> = Vec::new();
     out.extend(policy(before, after));
+    out.extend(forgotten(before, after));
     if ["revisions", "workflow", "review", "info"].iter().any(|f| touched.has(f)) {
         out.extend(revisions(before, after));
     }
@@ -417,6 +421,13 @@ fn approved_texts(before: &Project, after: &Project, touched: &Touched) -> Optio
     }
     let reason = tr("Who approved a page or the project, and when, is entered by a person: in the properties in the editor");
     sign(reason, on.iter().map(|name| tr_fmt!("Approval in the title block: {}", name)).collect())
+}
+
+/// Values of a rescue copy nobody entered yet that the step drops from the record: their finding would be gone.
+fn forgotten(before: &Project, after: &Project) -> Option<Sign> {
+    let (was, is) = (&before.check_settings.unknown_values, &after.check_settings.unknown_values);
+    let what: Vec<String> = was.iter().filter(|v| !is.contains(v) && crate::model::unreadable::unknown::is_unknown(after, v)).map(|v| v.place.clone()).collect();
+    if what.is_empty() { None } else { sign(tr("A value lost in a rescue copy stays a finding until it is entered"), what) }
 }
 
 fn policy(before: &Project, after: &Project) -> Option<Sign> {
@@ -514,7 +525,7 @@ fn revisions(before: &Project, after: &Project) -> Vec<Sign> {
     // Shared as long as nobody wrote them: the pages are compared only where a step wrote those of a revision.
     let same_pages = |a: &Revision, b: &Revision| Arc::ptr_eq(&a.pages.0, &b.pages.0) || a.pages == b.pages;
     let same_data = |a: &Revision, b: &Revision| {
-        (&a.name, &a.date, &a.author, &a.description, a.round) == (&b.name, &b.date, &b.author, &b.description, b.round) && (Arc::ptr_eq(&a.project.0, &b.project.0) || a.project == b.project)
+        (&a.name, &a.date, &a.author, &a.description, a.round, &a.repaired) == (&b.name, &b.date, &b.author, &b.description, b.round, &b.repaired) && (Arc::ptr_eq(&a.project.0, &b.project.0) || a.project == b.project)
     };
     // The next revision keeps a locked page the release does not hold yet as it is, in the release (`revision::start_next`).
     let grown = |a: &Revision, b: &Revision| {
@@ -1050,7 +1061,8 @@ impl Weak {
 /// The safety checks the settings of `prj` switch off or lower, without their findings: known at once.
 pub fn weakened_checks(prj: &Project) -> Vec<Weak> {
     let s = prj.checks();
-    let runs = |check: &str| s.is_enabled(check) && s.keeps_trade(SAFETY_TRADE);
+    // The numbers are of no trade, which every scheme runs.
+    let runs = |check: &str| s.is_enabled(check) && (check == NUMBERS || s.keeps_trade(SAFETY_TRADE));
     let lowers = |check: &str| s.scheme.is_some_and(|a| a.checks.get(check).is_some_and(|e| e.severity.is_some())) || s.message_levels().keys().any(|k| check_of(k) == check);
     SAFETY_CHECKS.iter().map(|check| Weak { check, off: !runs(check), findings: None, uncounted: false }).filter(|w| w.off || lowers(w.check)).collect()
 }
@@ -1101,6 +1113,7 @@ pub fn changed_outside(scheme: &str) -> String {
 /// What the safety check `check` finds, whatever the check settings say.
 fn findings(check: &str, prj: &Project, nl: &crate::netlist::Netlist, conns: &[crate::netlist::Connection]) -> Vec<crate::issue::Issue> {
     match check {
+        NUMBERS => crate::numbers::problems(prj),
         "safety" => crate::safety::problems(prj),
         "short_circuit" => crate::shortcircuit::problems(prj, nl, conns),
         "busbar_ratings" => crate::shortcircuit::busbar_problems(prj, nl, conns, &crate::shortcircuit::busbar_systems(prj, nl)),
