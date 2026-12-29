@@ -415,6 +415,11 @@ impl Analysis {
         cores.get(&page).into_iter().flatten().map(|(wire, cable, core)| ((page, *wire), (cable.as_str(), core.as_str()))).collect()
     }
 
+    /// What the reports keep for their next tables ([`Reader::keep`]).
+    pub(crate) fn report_parts(&self) -> &crate::report_queries::Parts {
+        self.report_db.parts()
+    }
+
     /// The reports the tables come from.
     pub fn reports(&self) -> &[Report] {
         &self.reports
