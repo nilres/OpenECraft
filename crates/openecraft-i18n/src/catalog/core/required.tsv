@@ -2176,6 +2176,7 @@ Not a change request file: {}	Keine Änderungsantragsdatei: {}	Pas un fichier de
 Not a comparison: {}	Kein Vergleich: {}	Pas une comparaison : {}	No es una comparación: {}
 Not a connection point: {}	Kein Anschlusspunkt: {}	Pas un point de connexion : {}	No es un punto de conexión: {}
 Not a current in A: {}	Kein Strom in A: {}	Pas un courant en A : {}	No es una corriente en A: {}
+Not a file of filter schemes: {}	Keine Datei mit Filterschemata: {}	Pas un fichier de schémas de filtre : {}	No es un archivo de esquemas de filtro: {}
 Not a git revision: {}	Keine git-Revision: {}	Pas une révision git : {}	No es una revisión de git: {}
 Not a name of a branch: {}	Kein Name eines Zweigs: {}	Pas un nom de branche : {}	No es un nombre de rama: {}
 Not a number: {}	Keine Zahl: {}	Pas un nombre : {}	No es un número: {}
@@ -3724,6 +3725,7 @@ The eyes of an observer are at least 300 mm above the floor and below the ceilin
 The file does not have these cards of its stations, they stay: {}	Die Datei hat diese Karten ihrer Stationen nicht, sie bleiben: {}	Le fichier n'a pas ces cartes de ses stations, elles restent : {}	El archivo no tiene estas tarjetas de sus estaciones, se quedan: {}
 The file has more than one column {}	Die Datei hat mehr als eine Spalte {}	Le fichier a plus d'une colonne {}	El archivo tiene más de una columna {}
 The file has no column {}	Die Datei hat keine Spalte {}	Le fichier n'a pas de colonne {}	El archivo no tiene la columna {}
+The file has no filter scheme	Die Datei enthält kein Filterschema	Le fichier ne contient aucun schéma de filtre	El archivo no contiene ningún esquema de filtro
 The file has this text more than once; the first row counts	Die Datei hat diesen Text mehr als einmal; die erste Zeile zählt	Le fichier contient ce texte plus d'une fois ; la première ligne compte	El archivo tiene este texto más de una vez; cuenta la primera fila
 The file has {} records; none of them changes the project	Die Datei hat {} Datensätze; keiner davon ändert das Projekt	Le fichier contient {} enregistrements ; aucun ne modifie le projet	El archivo tiene {} registros; ninguno de ellos cambia el proyecto
 The file holds a number that is too large for {}. Correct the value: until then what holds it cannot be saved.	Die Datei enthält eine Zahl, die für {} zu groß ist. Korrigieren Sie den Wert: Bis dahin lässt sich nicht speichern, was sie enthält.	Le fichier contient un nombre trop grand pour {}. Corrigez la valeur : d'ici là, ce qui la contient ne peut pas être enregistré.	El archivo contiene un número demasiado grande para {}. Corrija el valor: hasta entonces no se puede guardar lo que lo contiene.

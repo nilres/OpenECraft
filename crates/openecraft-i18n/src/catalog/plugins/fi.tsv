@@ -1320,7 +1320,6 @@ Name of the revision the changes are marked since; empty: the last released one	
 Name of the revision; the last released one when left out	Revision nimi; ilman arvoa viimeisin julkaistu
 Name of the safety function to remove	Poistettavan turvatoiminnon nimi
 Name of the scenario	Skenaarion nimi
-Name of the scheme	Mallin nimi
 Name of the scheme (empty: the selected one)	Mallin nimi (tyhjä: valittu)
 Name of the segment	Segmentin nimi
 Name of the shield	Suojan nimi

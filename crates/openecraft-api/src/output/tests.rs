@@ -599,3 +599,18 @@ fn the_values_of_a_property_are_listed_for_the_objects_of_a_view() {
     assert_eq!(german("de").unwrap()["values"].as_array().unwrap().iter().filter(|v| v["value"] == "Speisepumpe").count(), 1);
     assert!(german("fr").unwrap_err().contains("fr"), "no language of the project");
 }
+
+#[test]
+fn the_filter_of_a_view_goes_into_another_project_as_a_scheme() {
+    let (p, mut prj) = (Plugins::new(Vec::<String>::new()), demo_project());
+    assert!(run("view_filter_scheme", Some(&mut prj), json!({ "view": "devices_by_type" }), &mut NoFiles).is_err(), "no filter, no scheme");
+    let command = |prj: &mut openecraft_core::model::Project, args: serde_json::Value| (p.command("set_view_filter").unwrap().run)(prj, &Args(args.as_object().unwrap()));
+    command(&mut prj, json!({ "name": "devices_by_type", "save_as": "relays", "title": "Relays", "filter": "ilike(device.tag, \"-K*\")" })).unwrap();
+    let given = run("view_filter_scheme", Some(&mut prj), json!({ "view": "relays" }), &mut NoFiles).unwrap();
+    assert_eq!(given["name"], "Relays");
+    let mut other = demo_project();
+    command(&mut other, json!({ "name": "devices_by_structure", "save_as": "mine", "scheme": given["content"] })).unwrap();
+    assert_eq!(other.forms.view_defs[0].filter, prj.forms.view_defs[0].filter);
+    assert!(command(&mut other, json!({ "name": "pages", "save_as": "no", "scheme": given["content"] })).is_err(), "a scheme of devices");
+    assert!(command(&mut other, json!({ "name": "devices_by_type", "save_as": "no", "scheme": given["content"], "filter": "true" })).is_err());
+}

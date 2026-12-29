@@ -442,7 +442,10 @@ destino, una línea puede buscar en uno de ellos: lee las traducciones del dicci
 encuentra entonces los textos sin traducción. La casilla delante de una línea o de un paréntesis la
 desactiva; permanece en el filtro sin efecto. Una
 vista integrada se guarda como copia filtrada en el proyecto. Un filtro que las líneas no pueden
-expresar se edita como expresión. Comandos: `set_view_filter`, `list_view_values`.
+expresar se edita como expresión. *Guardar esquema* conserva un filtro con un
+nombre para todos sus proyectos; *Elegir un esquema* lo recupera, *Exportar…* e *Importar…* lo
+transmiten como archivo, y una importación no sustituye ninguno de sus esquemas. Comandos:
+`set_view_filter`, `list_view_values`, `view_filter_scheme`.
 
 ![La forma gráfica del diagrama de bornes con soportes finales, tapas finales y los destinos de cada borne](../../images/terminal-diagram.png)
 

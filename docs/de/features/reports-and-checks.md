@@ -465,8 +465,10 @@ einem Projekt mit Zielsprachen kann eine Zeile in einer davon suchen: Sie liest 
 Wörterbuchs, und *ist leer* findet dann die Texte ohne Übersetzung. Das
 Kontrollkästchen vor einer Zeile oder Klammer schaltet sie aus; sie bleibt ohne Wirkung im
 Filter. Eine eingebaute Ansicht wird als gefilterte Kopie im Projekt gespeichert. Ein
-Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. Befehle:
-`set_view_filter`, `list_view_values`.
+Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. *Schema speichern* behält
+einen Filter unter einem Namen für alle Ihre Projekte; *Schema wählen* holt ihn zurück, *Exportieren…*
+und *Importieren…* geben ihn als Datei weiter, und ein Import ersetzt keines Ihrer Schemata. Befehle:
+`set_view_filter`, `list_view_values`, `view_filter_scheme`.
 
 ![Die grafische Form des Klemmenplans mit Endhaltern, Abschlussdeckeln und den Zielen jeder Klemme](../../images/terminal-diagram.png)
 

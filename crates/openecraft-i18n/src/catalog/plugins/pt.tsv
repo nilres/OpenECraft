@@ -825,7 +825,6 @@ Name of the revision style; empty: the built-in style	Nome do estilo de revisão
 Name of the revision the changes are marked since; empty: the last released one	Nome da revisão desde a qual as alterações são marcadas; vazio: a última liberada
 Name of the safety function to remove	Nome da função de segurança a remover
 Name of the scenario	Nome do cenário
-Name of the scheme	Nome do esquema
 Name of the scheme (empty: the selected one)	Nome do esquema (vazio: o selecionado)
 Name of the segment	Nome do segmento
 Name of the title block (with page_type: empty removes the choice)	Nome do selo (com page_type: vazio remove a escolha)
