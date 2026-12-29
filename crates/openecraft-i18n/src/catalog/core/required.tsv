@@ -2681,7 +2681,6 @@ Potential transfer in a device	Potenzialweitergabe in einem Betriebsmittel	Trans
 Potential {} defined {} times	Potenzial {} ist {}-mal definiert	Potentiel {} défini {} fois	Potencial {} definido {} veces
 Potential {} has no definition (Connections › Potentials)	Potenzial {} hat keine Definition (Verbindungen › Potenziale)	Le potentiel {} n'a pas de définition (Liaisons › Potentiels)	El potencial {} no tiene definición (Conexiones › Potenciales)
 Potentials / Connectors	Potenziale / Stecker	Potentiels / connecteurs	Potenciales / conectores
-Potentials and the panel layout of the export were not imported yet	Die Potenziale und der Schaltschrankaufbau des Exports wurden noch nicht importiert	Les potentiels et l'implantation de l'armoire de l'export ne sont pas encore importés	Los potenciales y la disposición del armario de la exportación aún no se importan
 Potentials, interruption points	Potenziale, Unterbrechungsstellen	Potentiels, points d'interruption	Potenciales, puntos de interrupción
 Potentials, interruption points, junctions and graphics are only exchanged with symbols of their own kind	Potenziale, Unterbrechungsstellen, Verbindungsknoten und Grafiken werden nur mit Symbolen ihrer eigenen Art getauscht	Les potentiels, points d'interruption, jonctions et graphiques ne sont échangés qu'avec des symboles de leur propre type	Los potenciales, puntos de interrupción, nodos de conexión y gráficos solo se intercambian con símbolos de su propio tipo
 Potentiometer	Potentiometer	Potentiomètre	Potenciómetro
@@ -5610,3 +5609,5 @@ yellow	gelb	jaune	amarillo
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows	… {} weitere Zeilen	… {} autres lignes	… {} filas más
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
+The panel layout of the export was not imported yet	Der Schaltschrankaufbau des Exports wurde noch nicht importiert	L'implantation de l'armoire de l'export n'est pas encore importée	La disposición del armario de la exportación aún no se importa
+{} potential definition points were imported; {} potentials are defined	{} Potenzialdefinitionspunkte wurden importiert; {} Potenziale sind definiert	{} points de définition de potentiel ont été importés ; {} potentiels sont définis	Se importaron {} puntos de definición de potencial; {} potenciales están definidos

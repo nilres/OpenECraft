@@ -44,7 +44,12 @@ impl super::Reader<'_> {
         let c = &mut self.result.connections;
         match number {
             "8" => {
-                c.interruptions.push(interruption(el, f));
+                let mut point = interruption(el, f);
+                if self.per_function {
+                    // Two points of one name under two functions are two; the import drops the scope where it tells nothing apart.
+                    point.values.insert(crate::functions::CONNECTION_SCOPE.into(), super::structure_of(el).structure());
+                }
+                c.interruptions.push(point);
                 self.interruption_directions.push(def.and_then(|d| directions(&d, f)).unwrap_or_default());
             }
             "45" => c.conn_defs.push(conn_def(f)),
@@ -166,11 +171,15 @@ pub fn junction(def: &UserSymbol, f: Frame) -> Option<Junction> {
     }
 }
 
-/// An interruption point at the origin of `f`, named by its identifier and counter;
-/// [`orient`] turns it.
+/// An interruption point at the origin of `f`, named by its prefix, identifier and counter, and behind a point its
+/// subcounter (`2L1`, `L1.2`); [`orient`] turns it.
 pub(super) fn interruption(el: &Element, f: Frame) -> SymbolInst {
     let props = el.child("P144").or_else(|| el.child("P150"));
-    let label: String = ["P20013", "P20014"].into_iter().filter_map(|k| props.and_then(|p| p.attribute(k))).collect();
+    let part = |k: &str| props.and_then(|p| p.attribute(k)).map(str::trim).filter(|t| !t.is_empty());
+    let mut label: String = ["P20012", "P20013", "P20014"].into_iter().filter_map(part).collect();
+    if let Some(sub) = part("P20015") {
+        label = format!("{label}.{sub}");
+    }
     SymbolInst { sym: "intr".into(), pos: f.origin, label, pins: vec![String::new()], ..Default::default() }
 }
 

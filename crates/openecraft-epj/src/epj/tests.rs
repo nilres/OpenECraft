@@ -488,6 +488,49 @@ fn a_connection_definition_point_gives_its_wire_its_values() {
     assert_eq!(imported.project.foreign_keys.object(SYSTEM, "59/1"), Some(c.id));
 }
 
+/// A potential definition point names the net of its wire and defines the potential; a further point of the name adds what
+/// the first left out. A point on no wire or without a name stays in the import report.
+#[test]
+fn a_potential_definition_point_names_and_defines_its_potential() {
+    use crate::potentials::PotentialKind;
+    let point = |n: u32, at: &str, values: &str| format!("  <O93 A1=\"93/{n}\" A1261=\"0\" A1262=\"309\" A1263=\"0\"><S40x1201 A762=\"{at}\"/><P11 {values}/></O93>\n");
+    let body = cable_lamps("H", &[100., 200., 300.], "")
+        + &point(1, "100/180", r#"P33000="PE" P33003="PE" P31006="3" P31004="GNYE" P31002="6" P31059="0""#)
+        + &point(2, "200/180", r#"P33000="U1" P33003="24 V DC" P31006="4" P33001="U0" P20045="en_US@Supply;""#)
+        + &point(3, "300/180", r#"P33000="PE" P33004="50" P31004="BU""#)
+        + &point(4, "350/180", r#"P33000="X9""#)
+        + &point(5, "100/170", r#"P31006="1""#);
+    let imported = import(cable_export(&cable_page(1, "1 1:1", &body)).as_bytes()).unwrap();
+    let project = &imported.project;
+    let page = &project.pages[0];
+    let placed: Vec<&str> = page.symbols.iter().filter(|s| s.sym == crate::symbols::POTENTIAL_POINT).map(|s| s.label.as_str()).collect();
+    assert_eq!(placed, ["PE", "U1", "PE"]);
+    assert_eq!(project.potentials.len(), 2);
+    let (pe, u1) = (&project.potentials[0], &project.potentials[1]);
+    assert_eq!((pe.kind, pe.voltage.as_str(), pe.color.as_str(), pe.cross_section.as_str(), pe.frequency), (PotentialKind::Pe, "", "GNYE", "6 mm²", 50.));
+    assert_eq!((u1.kind, u1.voltage.as_str(), u1.signal_of.as_str(), u1.description.as_str()), (PotentialKind::DcPlus, "24 V DC", "U0", "Supply"));
+    let nets = openecraft_core::netlist::Netlist::build(project, false);
+    let of = |x: f32| page.wires.iter().find(|w| w.a.x == x).and_then(|w| nets.net_of_wire(w.id)).map(|n| n.name.clone());
+    assert_eq!((of(100.), of(200.), of(300.)), (Some("PE".into()), Some("U1".into()), Some("PE".into())));
+    assert!(imported.left_out.iter().any(|s| s.starts_with("3 potential definition points")), "{:?}", imported.left_out);
+    assert!(project.foreign_keys.object(SYSTEM, "93/1").is_some() && project.foreign_keys.object(SYSTEM, "93/4").is_none());
+}
+
+/// The prefix and the subcounter belong to the name of an interruption point; its function only where another one has a
+/// point of the same name.
+#[test]
+fn interruption_points_keep_their_complete_name() {
+    let point = |n: u32, x: u32, name: &str, function: &str| format!("  <O70 A1=\"70/{n}\" A1261=\"0\" A1262=\"8\" A1263=\"0\"><P144 {name}/><P150 P1100=\"{function}\" {name}/><S40x1201 A762=\"{x}/250\"/></O70>\n");
+    let l1 = |prefix: u32| format!("P20012=\"{prefix}\" P20013=\"L\" P20014=\"1\"");
+    let sub = r#"P20013="T" P20014="1" P20015="9""#;
+    let page = |n: u32, function: &str| cable_page(n, &format!("{n} {n}:1"), &(point(n * 10, 50, &l1(1), "A1") + &point(n * 10 + 1, 60, &l1(2), "A1") + &point(n * 10 + 2, 70, sub, function)));
+    let project = import(cable_export(&(page(1, "B1") + &page(2, "B2"))).as_bytes()).unwrap().project;
+    let names = |at: usize| project.pages[at].symbols.iter().filter(|s| s.sym == "intr").map(|s| (s.label.clone(), s.values.connection_scope().to_string())).collect::<Vec<_>>();
+    assert_eq!(names(0), [("1L1".into(), String::new()), ("2L1".into(), String::new()), ("T1.9".into(), "=B1".to_string())]);
+    assert_eq!(names(1)[2], ("T1.9".to_string(), "=B2".to_string()));
+    assert_eq!(project.xref.interruptions, crate::model::InterruptionMode::Chain);
+}
+
 #[test]
 fn a_symbol_the_file_has_is_drawn_instead_of_a_ring() {
     let ring = STRIP_EXPORT.replace(r#"A1262="21" A1263="0" A185="1;2">"#, r#"A1262="22" A1263="0" A185="3" A1381="300"><S61x183 A1061="1"/>"#).replace("Name=\"LIB\"", "Name=\"IEC_symbol\"");

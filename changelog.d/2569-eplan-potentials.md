@@ -1,0 +1,1 @@
+- **Potentials of EPLAN projects:** potential definition points name and define their potentials. Interruption points keep their complete name, so `1L1` and `2L1` are no longer one net, and refer from page to page.

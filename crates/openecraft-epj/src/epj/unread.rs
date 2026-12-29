@@ -32,9 +32,11 @@ fn is_read(owner: &Element, block: &str, name: &str) -> bool {
         },
         // The designation: P150, or P144 where there is none.
         (_, "P150" | "P144") if matches!(number, "P20013" | "P20014") => true,
+        ("O70", "P150" | "P144") => matches!(number, "P20012" | "P20015") || number.starts_with("P1"),
         ("O88", "P150" | "P144") | ("O17" | "O4", "P150") => number.strip_prefix('P').and_then(|n| n.parse::<u32>().ok()).is_some_and(|n| matches!(n, 1100..=1109 | 1200..=1209 | 1300..=1309 | 1400..=1409 | 1600..=1609) || (owner.name == "O4" && n == 1500)),
         // What a connection definition point on a wire gives it; one without a wire has an entry of its own.
         ("O59", "P11") => matches!(number, "P31000" | "P31002" | "P31004" | "P31009" | "P31011" | "P31048" | "P31059" | "P20100"),
+        ("O93", "P11") if owner.attribute("A1262") == Some("309") => matches!(number, "P33000" | "P33001" | "P33003" | "P33004" | "P20045" | "P31002" | "P31004" | "P31006" | "P31048" | "P31059" | "P20100"),
         // Other points and placeholders have an entry of their own with their properties.
         ("O93" | "O42" | "O106", "P11") => true,
         _ => false,
@@ -184,7 +186,7 @@ pub(super) fn missing(project: &Project, pages: &[ExportPage], naming: &BTreeSet
         }
         for (_, m) in v.connection_markers.iter().enumerate().filter(|(i, m)| m.kind != ema::BREAK_POINT && !naming.contains(&(at, *i))) {
             let kind = match m.kind.as_str() {
-                "potential connection point" => Kind::PotentialPoint,
+                "potential connection point" | ema::POTENTIAL_POINT => Kind::PotentialPoint,
                 "shield connection point" => Kind::ShieldPoint,
                 "cable definition line" => Kind::Cable,
                 _ => Kind::ConnectionPoint,
