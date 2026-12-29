@@ -287,3 +287,21 @@ fn a_point_drawn_twice_and_one_the_part_lacks_are_named() {
     let unknown = found(["c", "z"]);
     assert!(unknown.len() == 1 && unknown[0].1 == [piece] && unknown[0].0.contains("ACME.POT"), "{unknown:?}");
 }
+
+/// A piece that looks closed while its terminal is open would mislead: the cross of an open terminal is at every piece, on
+/// the page and in a drawing.
+#[test]
+fn every_piece_of_an_open_terminal_is_drawn_open() {
+    let (mut prj, x1, _) = distributed();
+    let second = prj.pages.len() - 1;
+    let lines = |prj: &Project| [0, second].map(|page| openecraft_analysis::page_svg(prj, page).matches("<line").count());
+    let drawing = |prj: &Project| openecraft_analysis::pages_dxf(prj, &[second]);
+    let (closed, plain) = (lines(&prj), drawing(&prj));
+    let sym = prj.pages[0].symbols.iter().position(|s| s.id == x1).unwrap();
+    prj.pages[0].symbols[sym].opened = true;
+    let open = lines(&prj);
+    assert_eq!([open[0] - closed[0], open[1] - closed[1]], [2, 2]);
+    assert_ne!(drawing(&prj), plain);
+    prj.pages[0].symbols[sym].opened = false;
+    assert_eq!(lines(&prj), closed);
+}
