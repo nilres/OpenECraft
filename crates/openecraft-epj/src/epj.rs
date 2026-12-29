@@ -322,7 +322,7 @@ fn give_designation(project: &mut Project, at: usize, page: &ExportPage) {
         project.pages[at].designation.insert(crate::structure::PAGE_ASPECTS[0].key.to_string(), page.document.clone());
     }
     if !crate::structure::page_designation(&project.pages[at]).is_empty() {
-        project.structures.page_numbers = crate::model::PageNumbers::PerDesignation;
+        project.structures.page_numbers = crate::model::structure::PageNumbers::PerDesignation;
     }
 }
 
