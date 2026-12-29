@@ -535,8 +535,10 @@ pub struct Session {
     reports: Mutex<Reports>,
     /// The tables of the analysis shown being made after it.
     making: tables::Making,
-    /// The 3D routing is searched elsewhere ([`Session::await_routing`]).
-    awaiting: bool,
+    /// The state of the project ([`Prj::generation`]) whose 3D routing is searched elsewhere ([`Session::await_routing`]).
+    awaiting: Option<u64>,
+    /// The routing found elsewhere with the state of the project it is of, until the next analysis takes it.
+    found: Option<(u64, String)>,
     /// The search elsewhere for the project opened ended: its analysis is built here.
     searched: bool,
     /// The 3D routing of an edited project being searched on another thread: the
@@ -1034,7 +1036,8 @@ impl Session {
             build_here: false,
             reports: Mutex::default(),
             making: tables::Making::default(),
-            awaiting: false,
+            awaiting: None,
+            found: None,
             searched: false,
             routing: None,
             route_here: false,
