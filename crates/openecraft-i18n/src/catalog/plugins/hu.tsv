@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Egy új oldaltípusho
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Egy számozási sémához szegmensek kellenek, mindegyik saját kulccsal és legalább 1 lépésközzel
 A page type key is lower case letters, digits and _: {}	Az oldaltípus kulcsa kisbetűkből, számjegyekből és _ jelből áll: {}
 A page type that connects automatically must be analysed	Az automatikusan kapcsoló oldaltípust ki kell értékelni
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	A beállításokban megadott jelszó nem kezdődhet és nem végződhet szóközzel, és nem lehet vessző a végén vagy kettő egymás után
 A pipe run keeps its corners: remove it and add it anew	A csővezeték-nyomvonal megtartja sarkait: távolítsa el, és adja hozzá újra
 A report definition named {} exists already	Már létezik {} nevű kimutatásdefiníció
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	A nyomvonalvezetési szabályhoz kell egy kábelcsatorna, fektetési út vagy ajtóátvezetés, amelyen áthalad vagy amelyet elkerül
@@ -63,7 +64,6 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Profilt ad hozzá, cserél le vagy távolít el: egy összekötő a másik rendszer által használt oszlopnevekkel
 After it instead of before	Mögé, nem elé
 Air-termination rod: its name	Felfogórúd: a neve
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Elemeket igazít, egyenletesen eloszt, készülékeket sorakoztat fel egy sínen, vagy elemeket másol mintában
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Szimbólumokat, szövegeket és grafikákat igazít egy közös élhez vagy középvonalhoz; a csatlakoztatott vezetékvégek követik őket
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Középvonalának összes pontja az épület alaprajzán (x, z mm-ben), a kezdettől a kijáratig
 Allow renaming onto an identifier in use: both become one	Átnevezés engedélyezése egy használt azonosítóra: a kettő eggyé válik
@@ -445,7 +445,6 @@ Further device tags of the loop, separated by commas or blanks	A kör további k
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Az export további paraméterei név=érték formában, vesszővel elválasztva (lásd list_exports), pl. harness=-WH1
 Fuse overview	Biztosítékáttekintés
 Gap between devices side by side	Egymás melletti készülékek közötti távolság
-Gap between the devices on the rail in mm	A készülékek közötti hézag a sínen, mm-ben
 General always comes last: {}	A General mindig az utolsó: {}
 Generates a report as table	Kimutatást készít táblázatként
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generálja a kapcsolási rajz azon erősáramú készülékeinek egyvonalas rajzát, amelyeknek még nincs, egy adott oldal utáni új áttekintő oldalon
@@ -476,7 +475,7 @@ Gives the item numbers of the project's symbols or function definitions a number
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Egy időjárási évet ad a teleknek a helyiségek egy évnyi nappali fényéhez (calculate_daylight_year): egy időjárási fájl (EPW) szövegét a nap és az ég sugárzásával az év 8760 órájának mindegyikében, vagy, ha nincs kéznél a helyre vonatkozó fájl, egy évet derült, részben felhős és borult napokból egy szélességen és hosszúságon, amely egyetlen hely időjárása sem. A megvilágítás, amelyet az év nappali óráinak fele elér, a telek értéke lesz (set_daylight). Megadja a telek nappali fényét az év helyével, napsütéses óráival és azzal, amit a talajon lévő síkra küld
 Greatest distance of the conductor holders, mm (default 1000)	A vezetőtartók legnagyobb távolsága, mm (alapértelmezés 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	A tetőkampók legnagyobb távolsága egy sín mentén (szabadföldi: az oszlopoké egy asztal mentén) mm-ben
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Az oldal rácsmérete mm-ben, a szerkesztő egyik rácsmérete (Nézet › Rácsméret), amelyhez a szerkesztő ezen az oldalon igazít (csak kapcsolási rajz-, áttekintő és grafikus oldalak); 0: nincs saját, a felhasználó rácsmérete érvényes
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Az oldal rácsmérete mm-ben, a szerkesztő egyik rácsmérete (Nézet › Rácsméret), amelyhez a szerkesztő és a parancsok ezen az oldalon igazítanak (csak kapcsolási rajz-, áttekintő és grafikus oldalak); 0: nincs saját, a szerkesztőben a felhasználó rácsmérete, a parancsokban 4 mm érvényes
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Elemeket csoportosít egy együtt kijelölt és mozgatott szerelvénybe; név nélkül az elemek kilépnek a szerelvényeikből
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Generálandó csoportok, helyettesítő karakterek megengedettek (-X*, -W1); üres: az összes
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Az elem fogópontja: start (bal vagy felső él), center (alapértelmezett) vagy end egy készülék sínrögzítőjén; top_left, top, top_right, left, middle, right, bottom_left, bottom vagy bottom_right a hátoldalán; hole1, hole2 … a cikke furataihoz
@@ -582,7 +581,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Áthidalásszám
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	A védettségi fokozat megtartása: hőcserélő vagy hűtőkészülék szűrős ventilátorok helyett
-Keep the position as given instead of rounding it to 4 mm	A pozíció megtartása a megadott értéken a 4 mm-re kerekítés helyett
+Keep the position as given instead of rounding it to the grid of the page	A pozíció megtartása a megadott értéken az oldal rácsára kerekítés helyett
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	A teljes projektet ellenőrzőpontként őrzi meg: a revíziókkal együtt listázva és összehasonlítva, anélkül hogy kiadna egyet, oldalakat zárolna vagy revízióindexet foglalna; a discard az adott nevű ellenőrzőpontot eltávolítja. Listázza az ellenőrzőpontokat
 Key figures of the project and a list of its device tags	A projekt mutatói és készülékazonosítóinak listája
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	A projekt mutatói: oldalak, szimbólumok, vezetékek, készülékek, alkatrészek, kábelek és ellenőrzési eredmények
@@ -1035,6 +1034,7 @@ Part of the conductors (round wire; empty: generic)	A vezetők alkatrésze (kör
 Part of the key or name	A kulcs vagy a név része
 Part of the rod (empty: the one of its material and diameter)	A rúd alkatrésze (üres: az anyagának és átmérőjének megfelelő)
 Part {} has no function with a symbol	A(z) {} alkatrésznek nincs szimbólummal rendelkező funkciója
+Part {} has no symbol variant {} that can be used	A(z) {} alkatrésznek nincs használható {} szimbólumváltozata
 Parts phased out or discontinued	Kifutó vagy megszűnt alkatrészek
 Pass ids or pages	Adjon meg azonosítókat vagy oldalakat
 Path function text: function text of the functions in its column that have none	Áramút-funkciószöveg: az oszlopában lévő, saját funkciószöveggel nem rendelkező funkciók funkciószövege

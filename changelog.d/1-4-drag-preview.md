@@ -1,0 +1,1 @@
+- **Smooth dragging on very large pages:** moving a few items on a page with tens of thousands of wires and symbols follows the mouse instead of taking about a second per step; the page is changed when the mouse button is let go. A drag ended with Escape no longer goes on with the next press of the mouse.

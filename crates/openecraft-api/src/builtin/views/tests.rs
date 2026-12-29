@@ -120,5 +120,13 @@ fn a_filter_of_lines_is_stored_with_a_view_and_keeps_what_it_says() {
     assert!(again.forms.view_defs.iter().any(|d| d.name == "relays" && d.filter.is_empty()));
     assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "filter": "" })).contains("devices_by_type"), "a built-in view stays");
     assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "nope", "filter": "" })).contains("nope"));
-    assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "x", "criteria": [{ "propertie": "a" }] })).contains("Invalid criteria"));
+    for wrong in [json!({ "propertie": "a" }), json!({ "criteria": [{ "propertie": "a" }] }), json!({ "criteria": [], "or": true })] {
+        assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "x", "criteria": [wrong] })).contains("Invalid criteria"));
+    }
+    // A bracket, and a line without effect.
+    let is = |v: &str| json!({ "property": "device.tag", "operator": "is", "value": v });
+    let lines = json!([is("-K1"), { "any": true, "criteria": [is("-K*"), { "property": "device.location", "operator": "empty" }] }, { "property": "device.tag", "value": "nope", "off": true }]);
+    let after = step(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "relay", "criteria": lines }), true, &[]);
+    let def = after.forms.view_defs.iter().find(|d| d.name == "relay").unwrap();
+    assert_eq!(openecraft_view::rows(&after, &Index::build(&after), def).unwrap().rows.len(), 1);
 }

@@ -80,7 +80,8 @@ bleiben. Befehle: `make_symbol_variant` und `remove_symbol_variant`.
 
 Bei gedrückter Strg-Taste bleibt das zu platzierende Symbol stehen, und der Zeiger um es herum wählt die Variante: die erste
 über ihm, die anderen im Uhrzeigersinn. *Als Standard* im Symboleditor bestimmt, mit welcher Variante eine neue Platzierung
-beginnt; die platzierten Symbole behalten die, mit der sie gezeichnet sind. Befehl: `set_default_symbol_variant`. Ein Rechtsklick
+beginnt; die platzierten Symbole behalten die, mit der sie gezeichnet sind. Befehl: `set_default_symbol_variant`. *Als Standard
+in der Bibliothek* tut es für alle Symbole der Bibliothek mit dieser Variante (`set_default_library_variant`). Ein Rechtsklick
 auf das Symbol im Einfügezentrum zeigt seine Varianten, und ein Klick auf eine platziert das Symbol darin. Der Symboleditor zeigt
 das nächste Symbol in derselben Variante oder meldet, dass es sie nicht hat.
 
@@ -89,6 +90,11 @@ Spule oder einer anderen Hauptfunktion zeichnet den Kontakt damit statt mit dem 
 ist (der erste Anschlusspunkt links: *Um 270° gedreht* für einen stehenden Kontakt), die Mitte zwischen ihren Anschlusspunkten in der Zeile, verkleinert, wo sie zu groß ist. Auch eine Hilfsfunktion, die kein Kontakt ist,
 übernimmt sie. Sie zählt nicht zu den acht, wird nie platziert, und ihre Texte entfallen: Die Bezeichnungen kommen vom Kontakt. Ein nicht
 platzierter Kontakt eines Artikels behält das übliche Zeichen. Befehle: `make_symbol_variant` und `remove_symbol_variant` mit `image` als Variante.
+
+Jede Variante kann eine eigene **Eigenschaftsanordnung** haben (Symboleditor, *Eigenschaftsanordnung*; in den Eigenschaften eines
+platzierten Symbols *Standard für Variante*), ohne eigene hat sie die des Symbols. Eine neue Platzierung erhält sie. Ein platziertes
+Symbol mit der Standardanordnung seiner Variante übernimmt beim Wechsel der Variante die der anderen und behält die an ihm geänderten Texte;
+ein anders angeordnetes bleibt, wie es ist. Befehl: `set_default_property_scheme` mit der Variante im Schlüssel (`user:lamp?variant=B`).
 
 Die Liste der Normen des Projekts entscheidet, wie die mitgelieferten Symbole gezeichnet
 werden (Befehl `set_standards`, mit `--kind symbol` auch nur für Symbole): mit `ch` vorn

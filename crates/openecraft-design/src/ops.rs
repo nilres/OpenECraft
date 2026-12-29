@@ -1862,6 +1862,12 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     paste_as(prj, page_i, clip, at, PasteTags::New)
 }
 
+/// Whether the user is asked for the tags before `clip` is pasted: the project says so and the clip has devices or a bundle
+/// that gets a new name unless the tags are kept.
+pub fn asks_for_tags(prj: &Project, clip: &Clip) -> bool {
+    prj.device_tags.paste_ask && (clip.symbols.iter().any(|s| !s.tag.is_empty()) || !pasted_bundles(prj, clip, PasteTags::New).is_empty())
+}
+
 /// [`paste_mapped`] with the tags of the devices the target has already as `rule` says.
 #[allow(clippy::too_many_lines)]
 pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl Into<PasteRule>) -> Pasted {

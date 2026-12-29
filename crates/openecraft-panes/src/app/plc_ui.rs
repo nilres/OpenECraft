@@ -822,9 +822,13 @@ fn plc_device_ports(session: &mut Session, state: &mut PlcUi, ui: &mut egui::Ui,
                     ui.label(RichText::new(h).strong());
                 }
                 ui.end_row();
-                for p in &mut hw.ports {
+                for i in ports_by_device(&session.prj) {
+                    let p = &mut hw.ports[i];
                     let menu = row_menu::begin(ui, ("port", p.id));
-                    ui.label(p.device.as_str());
+                    match plc_hw::superior(&session.prj, p.device.as_str()) {
+                        Some(head) => ui.label(format!("{head} / {}", p.device.as_str())).on_hover_text(tr("Managed at the superior device")),
+                        None => ui.label(p.device.as_str()),
+                    };
                     ui.label(&p.name);
                     egui::ComboBox::from_id_salt(("plcportkind", p.id)).selected_text(p.kind.title()).show_ui(ui, |ui| {
                         for k in BusKind::ALL {
@@ -864,6 +868,29 @@ fn plc_device_ports(session: &mut Session, state: &mut PlcUi, ui: &mut egui::Ui,
             plc_open_edit(session, hw);
         }
     });
+}
+
+/// The bus ports of devices in the order they are shown: those managed at a superior device follow its own.
+fn ports_by_device(prj: &Project) -> Vec<usize> {
+    let key = |i: &usize| {
+        let device = prj.plc.ports[*i].device.as_str();
+        let head = plc_hw::superior(prj, device);
+        (head.unwrap_or(device).to_string(), head.is_some())
+    };
+    // A device keeps its place, at that of its first port.
+    let mut order: Vec<String> = Vec::new();
+    for i in 0..prj.plc.ports.len() {
+        let (device, _) = key(&i);
+        if !order.contains(&device) {
+            order.push(device);
+        }
+    }
+    let mut out: Vec<usize> = (0..prj.plc.ports.len()).collect();
+    out.sort_by_cached_key(|i| {
+        let (device, plugged) = key(i);
+        (order.iter().position(|d| *d == device), plugged)
+    });
+    out
 }
 
 /// Stations and devices of each bus system side by side with their ports and cables.
@@ -1198,6 +1225,7 @@ pub fn plc_properties(prj: &Project, ui: &mut egui::Ui, tag: &str, out: &mut Edi
                 ("power_supply", card.power_supply, tr("Power supply")),
                 ("bus_distributor", card.bus_distributor, tr("Bus distributor")),
                 ("on_head", card.on_head, tr("On the head station")),
+                ("ports_at_head", card.ports_at_head, tr("Bus ports at the superior device")),
             ] {
                 ui.label(title);
                 let mut v = on;

@@ -226,6 +226,32 @@ fn an_automationml_file_is_shown_first_and_imported_as_one_step() {
     assert!(session.prj.plc.stations.is_empty());
 }
 
+/// The window offers what the command does: a file that changes nothing else can mark what it lacks.
+#[test]
+fn an_automationml_file_marks_on_request_what_it_lacks() {
+    use openecraft_core::plc::marks;
+    use openecraft_core::{model::PlcCard, plc_hw};
+    let mut prj = openecraft_core::sample::demo_project();
+    plc_hw::auto_configure(&mut prj, false);
+    let file = |prj: &Project| openecraft_aml::aml::export(prj, &openecraft_core::netlist::Netlist::build(prj, true));
+    let aml = file(&prj);
+    openecraft_aml::aml::import(&mut prj, &aml).unwrap();
+    prj.plc_cards.insert("-A9".into(), PlcCard { station: prj.plc.stations[0].id, ..Default::default() });
+    let mut session = Session::new(prj, None);
+    let mut st = ImportPreviewUi::default();
+    st.set_automationml("plc.aml", aml.into_bytes());
+    st.refresh(&session);
+    assert!(st.apply(&mut session).is_err(), "without the option nothing changes");
+    let at = st.source.as_ref().unwrap().params().iter().position(|p| p.name == "mark_missing").unwrap();
+    st.texts[at] = "true".into();
+    st.dirty = true;
+    st.refresh(&session);
+    st.apply(&mut session).unwrap();
+    assert!(marks::is_card_marked(&session.prj, "-A9"));
+    session.undo();
+    assert!(!marks::is_card_marked(&session.prj, "-A9"));
+}
+
 /// A drawing with a block whose references have the device tags -M1 and -M2; -M1 has a part.
 fn drawing() -> String {
     let insert = |x: i32, tag: &str, more: &str| format!("0\nINSERT\n8\n0\n66\n1\n2\nMOTOR\n10\n{x}\n20\n50\n0\nATTRIB\n8\n0\n10\n60\n20\n50\n40\n2.5\n1\n{tag}\n2\nTAG\n{more}0\nSEQEND\n8\n0\n");

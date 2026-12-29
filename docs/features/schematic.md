@@ -272,7 +272,10 @@ created with *New project* (a project template carries its own).
 
 PLC inputs and outputs refer to the main function of their card, the PLC box or black
 box with the same tag (`/2.1`), and that main function lists them, as a main function
-lists its contacts; points without such a box refer to nothing.
+lists its contacts; points without such a box refer to nothing. A point on an overview page
+and the point of the schematic with the same card tag, function definition and connection
+point designation refer to each other; the address does not count. The table of the
+representation types switches these references off (multi-line and overview).
 
 A main function lists its auxiliary contacts, and its contact image shows them, in the
 order of the device definition: first the contacts the function templates of its parts
@@ -291,6 +294,16 @@ without a value of its own takes its device's (the properties
 function definition or the project). *Never* also leaves out the contact image of a main
 function and the cross reference of an interruption point. Commands:
 `set_cross_references --first_only`, `set_properties`.
+
+*Main functions refer to their devices in the panel layout* adds the page and column of the device on the mounting
+layout pages to the cross references of a main function; off in a new project. The prefix for pages of the panel layout
+(*Prefix by the kind of the target page*) marks these references, for example `%8.3`. Ctrl + click leads to the
+mounting layout page. Command: `set_cross_references --panel_layout true`.
+
+*The panel layout refers to the main functions* is the other direction: the legend of the mounting layout pages lists
+every device with a tag, those without a number after the numbered ones, each with page and column of its main
+functions. The columns of the legend are wider then, so the views can get a smaller scale. Command:
+`set_cross_references --panel_legend true`.
 
 *Manual cross reference* (`function.manual_cross_reference`) in the *Properties* tab of a function is a text of one or
 several lines written before the automatic cross references, for example the place in a document outside the project.
@@ -565,6 +578,11 @@ Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
 *Device tags…* sets for the project what *Paste*, *Multiple copy…* and macros do with devices it already has: new tags
 (the default), keep the tags, or tags to be numbered later. *Paste with new tags* and the two commands above go before
 it. Commands: `device_tags` with `paste`; `copy_items` and `insert_macro` without `tags` follow it.
+
+With *Ask at each paste, with this choice first* there, *Paste* and `Ctrl+V` ask which tags the devices get before
+anything is pasted. *Always paste this way in this project* takes the answer as the project's choice and ends the
+question. *Multiple copy…* and macros, those of the insert center too, ask in the same way, unless tags are chosen
+beside the macro. Command: `device_tags` with `paste_ask`; commands never ask.
 
 Terminals numbered with digits follow the same choice: with new tags they take the next free numbers of their strip, or
 those of the numbering scheme chosen under *Pasted terminals and pins*, which numbers the pins of a new plug too; with

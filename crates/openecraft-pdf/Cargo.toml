@@ -9,6 +9,8 @@ license = "MIT OR Apache-2.0"
 openecraft-core = { path = "../openecraft-core" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-fonts = { path = "../openecraft-fonts" }
+lopdf = { version = "0.48", default-features = false }
+getrandom = { workspace = true }
 miniz_oxide = { workspace = true }
 png = { workspace = true }
 epaint_default_fonts = { workspace = true }

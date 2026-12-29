@@ -917,3 +917,27 @@ fn the_active_point_of_a_safety_pair_is_set_and_listed() {
     assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], false);
     assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 30)["fail_safe"], false);
 }
+
+/// The ports of a card plugged into its head station are managed there (F10.3).
+#[test]
+fn bus_ports_of_a_plugged_card_are_managed_at_the_superior_device() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "set_station", json!({ "name": "PLC1" }), true, &[]);
+    let prj = step(&p, &prj, "set_plc_card", json!({ "card": "-A1", "station": "PLC1", "rack": 0, "slot": 0, "bus_coupler": true }), true, &[]);
+    let prj = step(&p, &prj, "set_bus_port", json!({ "device": "-A2", "port": "X1 P1" }), true, &[]);
+    let prj = step(&p, &prj, "set_bus_port", json!({ "device": "-A2", "port": "X1 P2" }), true, &[]);
+    let about = |s: &mut Session| run(s, "get_plc_hardware", json!({})).unwrap();
+    let refused = |v: &Value| v["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("managed at the superior device"));
+    let loose = step(&p, &prj, "set_plc_card", json!({ "card": "-A2", "station": "PLC1", "rack": 0, "slot": 1, "ports_at_head": true }), true, &[]);
+    let v = about(&mut with_project(loose.clone()));
+    assert!(refused(&v) && v["bus_ports"][0]["managed_at"].is_null(), "it is plugged into nothing: {v}");
+    let prj = step(&p, &loose, "set_plc_card", json!({ "card": "-A2", "on_head": true }), true, &[]);
+    let mut s = with_project(prj);
+    let v = about(&mut s);
+    assert_eq!((refused(&v), &v["bus_ports"][0]["device"], &v["bus_ports"][0]["managed_at"]), (false, &json!("-A2"), &json!("-A1")), "{v}");
+    // Such a port also goes by the tag of the superior device.
+    let v = run(&mut s, "connect_ports", json!({ "a": "-A1:X1 P1", "b": "PLC1:X1 P1" })).unwrap();
+    assert_eq!(v["connections"][0]["a"], "-A2:X1 P1", "{v}");
+    assert!(run(&mut s, "connect_ports", json!({ "a": "-A1:X9", "b": "-A2:X1 P2" })).is_err());
+}

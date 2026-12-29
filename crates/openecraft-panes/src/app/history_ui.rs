@@ -227,7 +227,8 @@ pub fn history_pane(session: &mut Session, st: &mut HistoryUi, selected: Option<
                 let menu = row_menu::begin(ui, (&r.time, &r.command));
                 let time = time_text(&r.time);
                 if *shown {
-                    if ui.link(time).on_hover_text(tr("Show the object of the change")).offered(tr("Show")).clicked() {
+                    let link = ui.link(time).on_hover_text(tr("Show the object of the change"));
+                    if link.offered(tr("Show")).clicked() {
                         out.jump = target(&session.prj, &r.objects);
                     }
                 } else {

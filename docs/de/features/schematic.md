@@ -307,7 +307,10 @@ bringt ihre eigene mit).
 SPS-Ein- und -Ausgänge verweisen auf die Hauptfunktion ihrer Karte, die SPS-Box oder
 Black Box mit demselben Kennzeichen (`/2.1`), und diese Hauptfunktion listet sie auf,
 wie eine Hauptfunktion ihre Kontakte; Punkte ohne eine solche Box verweisen auf
-nichts.
+nichts. Ein Punkt auf einer Übersichtsseite und der Punkt des Schaltplans mit demselben
+Kartenkennzeichen, derselben Funktionsdefinition und derselben Anschlussbezeichnung
+verweisen aufeinander; die Adresse zählt nicht. Die Tabelle der Darstellungsarten
+schaltet diese Querverweise ab (mehrpolig und Übersicht).
 
 Eine Hauptfunktion führt ihre Hilfskontakte, und ihr Kontaktspiegel zeigt sie, in der
 Reihenfolge der Gerätedefinition auf: zuerst die Kontakte, die die Funktionsschablonen
@@ -327,6 +330,16 @@ Geräts (die Eigenschaften `function.xref_display` und
 übernehmen). *Nie* lässt auch den Kontaktspiegel einer Hauptfunktion und den
 Querverweis eines Unterbrechungspunkts weg. Befehle: `set_cross_references --first_only`,
 `set_properties`.
+
+*Hauptfunktionen verweisen auf ihre Geräte im Schaltschrankaufbau* ergänzt die Querverweise einer Hauptfunktion um
+Seite und Spalte des Geräts auf den Montageplan-Seiten; in einem neuen Projekt aus. Das Präfix für Seiten des
+Schaltschrankaufbaus (*Präfix nach der Art der Zielseite*) kennzeichnet diese Querverweise, etwa `%8.3`. Strg + Klick
+führt zur Montageplan-Seite. Befehl: `set_cross_references --panel_layout true`.
+
+*Der Schaltschrankaufbau verweist auf die Hauptfunktionen* ist die Gegenrichtung: Die Legende der Montageplan-Seiten
+führt jedes Gerät mit Kennzeichen auf, die ohne Nummer nach den nummerierten, jeweils mit Seite und Spalte seiner
+Hauptfunktionen. Die Spalten der Legende sind dann breiter, die Ansichten können also einen kleineren Maßstab bekommen.
+Befehl: `set_cross_references --panel_legend true`.
 
 *Manueller Querverweis* (`function.manual_cross_reference`) im Reiter *Eigenschaften* einer Funktion ist ein Text aus
 einer oder mehreren Zeilen vor den automatischen Querverweisen, etwa die Stelle in einem Dokument außerhalb des
@@ -635,6 +648,12 @@ mit `tags` `later`, `renumber_devices` mit `only_open`.
 Betriebsmitteln tun, die es schon hat: neue Kennzeichen (Standard), Kennzeichen behalten oder später zu nummerierende
 Kennzeichen. *Einfügen mit neuen Kennzeichen* und die beiden Befehle oben gehen dem vor. Befehle: `device_tags` mit
 `paste`; `copy_items` und `insert_macro` ohne `tags` folgen der Einstellung.
+
+Mit *Bei jedem Einfügen fragen, mit dieser Auswahl zuerst* fragen *Einfügen* und `Strg+V`, welche Kennzeichen die
+Betriebsmittel bekommen, bevor etwas eingefügt wird. *In diesem Projekt immer so einfügen* übernimmt die Antwort als
+Auswahl des Projekts und beendet die Frage. *Mehrfach kopieren…* und Makros, auch die
+des Einfügezentrums, fragen ebenso, wenn neben dem Makro keine Kennzeichen gewählt sind. Befehl: `device_tags` mit
+`paste_ask`; Befehle fragen nie.
 
 Klemmen mit Nummern folgen derselben Wahl: Bei neuen Kennzeichen bekommen sie die nächsten freien Nummern ihrer Leiste
 oder die des unter *Eingefügte Klemmen und Pins* gewählten Nummerierungsschemas, das auch die Pins eines neuen Steckers

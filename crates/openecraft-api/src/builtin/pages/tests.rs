@@ -222,6 +222,22 @@ fn set_cross_references_is_a_typed_field_op() {
 }
 
 #[test]
+fn list_cross_references_names_the_devices_of_the_panel_layout() {
+    let (p, _) = setup();
+    let prj = openecraft_core::sample::demo_project();
+    let on = step(&p, &prj, "set_cross_references", json!({ "panel_legend": true }), true, &[]);
+    assert!(on.xref.panel_mains && !on.xref.panel_places);
+    let page = &prj.pages.iter().find(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap().name;
+    let rows = |prj: &Project| p.run(p.command("list_cross_references").unwrap(), &mut prj.clone(), json!({ "page": page }).as_object().unwrap()).unwrap();
+    assert_eq!(rows(&prj), json!([]));
+    let rows = rows(&on);
+    let row = rows.as_array().unwrap().iter().find(|r| r["tag"].as_str().unwrap().ends_with("-K1")).unwrap();
+    let main = row["references"][0]["id"].as_u64().unwrap();
+    let on = prj.pages.iter().find(|p| p.symbols.iter().any(|s| s.id == main)).unwrap();
+    assert_eq!((row["references"][0]["page"].as_str(), row["references"].as_array().unwrap().len()), (Some(on.name.as_str()), 1), "{row}");
+}
+
+#[test]
 fn a_failing_section_command_changes_nothing() {
     let (p, prj) = setup();
     let mut work = prj.clone();

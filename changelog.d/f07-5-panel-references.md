@@ -1,0 +1,1 @@
+- **References to the panel layout:** main functions can name the page and column of their device on the mounting layout pages (*Settings › Cross references*, `set_cross_references` with `panel_layout`), marked by the prefix for pages of the panel layout ([#2445](https://github.com/nilres/OpenECraft/issues/2445)).

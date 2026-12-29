@@ -20,6 +20,8 @@ après les dessins (`device_pages` : ses propriétés, ses articles et un lien v
 fonction principale dans le dessin y mène ; `device_filter` ne prend que les appareils dont le repère correspond, p. ex.
 `*-K*, =A1*`), sur demande avec des liens à travers tous les endroits d'un appareil (`jump_chain` : un clic sur le tiers
 gauche d'un symbole mène à l'endroit suivant, sur le tiers droit au précédent, au milieu à la fonction principale),
+sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
+verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais),
 **DXF** et **DWG** (AutoCAD 2004 en millimètres, le même dessin : calques par type,
 types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
@@ -77,6 +79,12 @@ projet dont ils viennent. Les fichiers DWG d'AutoCAD R12 … 2018 sont
 lus (et écrits) avec la crate en pur Rust [acadrust](https://crates.io/crates/acadrust),
 également dans le navigateur. Les fichiers EDZ de l'EPLAN Data Portal sont lus comme articles (voir [gestion des articles](parts.md)) ; leurs macros de fenêtre 2D deviennent des symboles et leurs macros 3D les
 modèles 3D des articles.
+
+**Profils d'exportation** : la ligne *Profil d'exportation* de la fenêtre d'export conserve ses réglages dans le projet
+sous un nom (*Enregistrer*), les reprend depuis la liste et les supprime. *Fichier › Export* énumère les profils sous
+*Profils d'exportation du projet* et la ligne de commande en exécute un avec `export --profile Customer --path plan.pdf`.
+Un profil ne nomme une page que si une autre que la page ouverte est saisie ; une page laissée vide signifie toutes les
+pages. Un mot de passe n'est jamais conservé.
 
 **Un dessin sur la page ouverte** (*Insertion › Graphiques › DXF / DWG…*) : un fichier DXF ou
 DWG se place comme une image, au clic suivant. Une boîte de dialogue montre d'abord sa taille

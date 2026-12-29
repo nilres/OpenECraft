@@ -6,7 +6,7 @@
 crates/openecraft-analysis/src/checks.rs 1
 crates/openecraft-analysis/src/reports.rs 3
 crates/openecraft-analysis/src/reports/diagrams.rs 2
-crates/openecraft-aml/src/aml.rs 2
+crates/openecraft-aml/src/aml.rs 4
 crates/openecraft-api/src/builtin/common.rs 1
 crates/openecraft-api/src/builtin/device_boxes.rs 2
 crates/openecraft-api/src/builtin/drawing.rs 1

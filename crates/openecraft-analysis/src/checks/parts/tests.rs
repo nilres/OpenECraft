@@ -71,6 +71,21 @@ fn parts_without_a_number_do_not_share_one() {
 }
 
 #[test]
+fn a_faulty_discrepancy_is_a_finding_of_its_part() {
+    use openecraft_core::parts::{Discrepancy, PartSource};
+    let faulty = Part {
+        discrepancies: vec![Discrepancy {
+            field: "not_a_field".into(),
+            reason: "The specs table is kept.".into(),
+            sources: vec![PartSource { value: "A".into(), source: "Specs".into(), url: "https://example.com/p".into(), retrieved: "2026-12-01".into(), ..Default::default() }],
+        }],
+        ..part("ACME.4")
+    };
+    let found = check_properties(&project(vec![faulty]));
+    assert_eq!(found.iter().map(Issue::message).collect::<Vec<_>>(), ["Part ACME.4: the discrepancy field 'not_a_field' is no field of a part"]);
+}
+
+#[test]
 fn two_faults_of_one_kind_of_a_part_have_keys_of_their_own() {
     use openecraft_core::parts::ListPrice;
     let prices = [("EUR", -1.0), ("USD", -2.0)].map(|(currency, price)| (currency.to_string(), ListPrice { price, ..Default::default() }));

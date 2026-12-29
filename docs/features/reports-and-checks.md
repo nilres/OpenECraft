@@ -392,7 +392,10 @@ texts are added and dragged.
 
 *Choose view › Filter…* lists only the objects whose properties fit: lines of property,
 operator (*contains*, *is* with `*`, `?` and alternatives such as `K*; Q?`, *less than*,
-*greater than*, *is empty*) and value, each also negated, of which all or one have to hold. A
+*greater than*, *is empty*) and value, each also negated, of which all or one have to hold. *Add
+bracket* puts further lines in the place of one, with a choice of all or one of their own, so
+that `A and (B or C)` can be said. The check box before a line or a bracket switches it off; it
+stays in the filter without effect. A
 built-in view is stored as a filtered copy in the project. A filter the lines cannot say is
 edited as an expression. Command: `set_view_filter`.
 

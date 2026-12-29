@@ -84,7 +84,8 @@ conservan. Comandos: `make_symbol_variant` y `remove_symbol_variant`.
 
 Con Ctrl pulsado, el símbolo por colocar se queda en su sitio y el puntero alrededor elige la variante: la primera encima, las
 demás en sentido horario. *Predeterminar* en el editor de símbolos indica con qué variante empieza una nueva colocación; los
-símbolos colocados conservan aquella con la que están dibujados. Comando: `set_default_symbol_variant`. Un clic derecho en el
+símbolos colocados conservan aquella con la que están dibujados. Comando: `set_default_symbol_variant`. *Predeterminar
+en la biblioteca* lo hace para todos los símbolos de la biblioteca que tienen la variante (`set_default_library_variant`). Un clic derecho en el
 símbolo en el Centro de inserción muestra sus variantes, y un clic en una coloca el símbolo con ella. El editor de símbolos muestra el
 siguiente símbolo en la misma variante o avisa de que no la tiene.
 
@@ -93,6 +94,11 @@ de una bobina u otra función principal dibuja el contacto con ella en lugar del
 centro entre sus puntos de conexión en la fila y reducida donde es demasiado grande. Una función auxiliar que no es un contacto también la toma.
 No cuenta entre las ocho, nunca se coloca y sus textos se omiten: las designaciones vienen del contacto. Un contacto no colocado de un
 artículo conserva el signo habitual. Comandos: `make_symbol_variant` y `remove_symbol_variant` con `image` como variante.
+
+Cada variante puede tener su propia **disposición de propiedades** (editor de símbolos, *Disposición de propiedades*; en las propiedades de un
+símbolo colocado *Predeterminado para la variante*); sin una propia tiene la del símbolo. Una colocación nueva la recibe. Un símbolo colocado
+con la disposición predeterminada de su variante toma la de la otra al cambiar de variante y conserva los textos modificados en él; uno dispuesto
+de otro modo queda como está. Comando: `set_default_property_scheme` con la variante en la clave (`user:lamp?variant=B`).
 
 La lista de normas del proyecto decide cómo se dibujan los símbolos que se entregan
 (comando `set_standards`, también solo para los símbolos con `--kind symbol`): con `ch`

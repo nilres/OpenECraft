@@ -274,3 +274,104 @@ fn the_wires_at_a_terminal_and_its_piece_are_counted_together() {
     assert_eq!(found(&prj, "terminal_clamps"), []);
     assert_eq!(found(&prj, "clamp_wires"), [(Some((0, x1)), "-X1:1 (1): 2 wires end there, the connection point takes 1".to_string())]);
 }
+
+/// The strip of [`distributed`] with a part of `points` connection points a, b, c …, and the terminal shows a and b.
+fn with_points(points: &str) -> (Project, u64, u64) {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let (mut prj, x1, piece) = distributed();
+    prj.parts.push(Part { number: "ACME.POT".into(), functions: vec![FunctionTemplate::new(FnKind::Terminal, points)], ..Default::default() });
+    strips::areas::set_part(&mut prj, "-X1", x1, "ACME.POT").unwrap();
+    prj.pages[0].symbols.iter_mut().find(|s| s.id == x1).unwrap().pins = vec!["a".into(), "b".into()];
+    prj.pages.last_mut().unwrap().symbols.retain(|s| s.id != piece);
+    (prj, x1, piece)
+}
+
+/// A new piece shows the next connection points of the part, none where all are shown or none are named.
+#[test]
+fn a_new_piece_takes_the_free_connection_points_of_the_part() {
+    let (mut prj, x1, _) = with_points("a b c d e");
+    let mut place = |x: f32| {
+        let id = placement_ops::place(&mut prj, x1, 0, "term", p(x, 200.0), 0, false).unwrap().id;
+        prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins.clone()
+    };
+    assert_eq!([place(20.0), place(60.0), place(100.0)], [["c", "d"], ["e", ""], ["", ""]]);
+    assert!(strips::distributed::findings(&prj, "-X1").is_empty());
+    let (plain, _, piece) = distributed();
+    let s = plain.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == piece).unwrap();
+    assert!(s.pins.iter().all(String::is_empty), "{:?}", s.pins);
+}
+
+#[test]
+fn a_point_drawn_twice_and_one_the_part_lacks_are_named() {
+    let (mut prj, x1, _) = with_points("a b c d");
+    let piece = placement_ops::place(&mut prj, x1, 0, "term", p(20.0, 200.0), 0, false).unwrap().id;
+    let mut found = |pins: [&str; 2]| {
+        prj.pages[0].symbols.iter_mut().find(|s| s.id == piece).unwrap().pins = pins.map(String::from).to_vec();
+        strips::distributed::findings(&prj, "-X1")
+    };
+    assert!(found(["c", "d"]).is_empty());
+    let twice = found(["b", "c"]);
+    assert!(twice.len() == 1 && twice[0].1 == [x1, piece], "{twice:?}");
+    let unknown = found(["c", "z"]);
+    assert!(unknown.len() == 1 && unknown[0].1 == [piece] && unknown[0].0.contains("ACME.POT"), "{unknown:?}");
+}
+
+/// A piece that looks closed while its terminal is open would mislead: the cross of an open terminal is at every piece, on
+/// the page and in a drawing.
+#[test]
+fn every_piece_of_an_open_terminal_is_drawn_open() {
+    let (mut prj, x1, _) = distributed();
+    let second = prj.pages.len() - 1;
+    let lines = |prj: &Project| [0, second].map(|page| openecraft_analysis::page_svg(prj, page).matches("<line").count());
+    let drawing = |prj: &Project| openecraft_analysis::pages_dxf(prj, &[second]);
+    let (closed, plain) = (lines(&prj), drawing(&prj));
+    let sym = prj.pages[0].symbols.iter().position(|s| s.id == x1).unwrap();
+    prj.pages[0].symbols[sym].opened = true;
+    let open = lines(&prj);
+    assert_eq!([open[0] - closed[0], open[1] - closed[1]], [2, 2]);
+    assert_ne!(drawing(&prj), plain);
+    prj.pages[0].symbols[sym].opened = false;
+    assert_eq!(lines(&prj), closed);
+}
+
+/// As many pieces as the connection points of the part take, or as many as are asked for.
+#[test]
+fn a_terminal_is_distributed_until_all_its_points_are_drawn() {
+    let (mut prj, x1, _) = with_points("a b c d e f g");
+    let row = |i: usize| Ok(p(20.0 + 20.0 * i as f32, 200.0));
+    let made = placement_ops::distribute(&mut prj, x1, 0, None, row).unwrap();
+    let pins: Vec<Vec<String>> = made.iter().map(|m| prj.pages[0].symbols.iter().find(|s| s.id == m.id).unwrap().pins.clone()).collect();
+    assert_eq!(pins, [["c", "d"], ["e", "f"], ["g", ""]]);
+    assert!(strips::distributed::open_points(&prj, x1).is_empty() && strips::distributed::findings(&prj, "-X1").is_empty());
+    assert!(placement_ops::distribute(&mut prj, x1, 0, None, row).is_err(), "nothing is left");
+    // A piece stands for its terminal; a number asks for more than the part names.
+    assert_eq!(placement_ops::distribute(&mut prj, made[0].id, 0, Some(2), |i| Ok(p(20.0 + 20.0 * i as f32, 240.0))).unwrap().len(), 2);
+    assert_eq!(strips::terminals(&prj, "-X1").len(), 1);
+    let k1 = prj.pages[0].symbols.iter().find(|s| s.tag == "-K1").unwrap().id;
+    assert!(placement_ops::distribute(&mut prj, k1, 0, Some(1), row).is_err());
+}
+
+/// A piece that shows further connection points of the part has clamps of its own; wires at one point drawn twice are at one.
+#[test]
+fn a_piece_with_points_of_its_own_has_clamps_of_its_own() {
+    let found = |prj: &Project, check: &str| -> Vec<String> { openecraft_analysis::checked_analysis(prj).issues.iter().filter(|i| i.check == check).map(|i| i.message()).collect() };
+    let (mut prj, x1, _) = with_points("a b c d");
+    let page = prj.pages.len() - 1;
+    let piece = placement_ops::place(&mut prj, x1, page, "term", p(160.0, 40.0), 0, false).unwrap().id;
+    let k3 = add(&mut prj, page, "coil", "-K3", "", 10.0);
+    wire(&mut prj, page, (k3, 1), (piece, 0));
+    prj.sync_device_ids();
+    assert_eq!(found(&prj, "terminal_clamps"), [""; 0], "a at the terminal, c at the piece");
+    let k4 = add(&mut prj, page, "coil", "-K4", "", 200.0);
+    wire(&mut prj, page, (k4, 0), (piece, 0));
+    prj.sync_device_ids();
+    let hints = found(&prj, "terminal_clamps");
+    assert!(hints.len() == 1 && hints[0].starts_with("-X1:1 (c): 2 wires at one clamp"), "{hints:?}");
+    let part = prj.parts.iter_mut().find(|p| p.number == "ACME.POT").unwrap();
+    part.connection_points = vec![openecraft_core::parts::ConnectionPoint { pin: "c".into(), max_wires: 1, ..Default::default() }];
+    assert_eq!((found(&prj, "terminal_clamps").len(), found(&prj, "clamp_wires")), (0, vec!["-X1:1 (c): 2 wires end there, the connection point takes 1".to_string()]));
+    // The piece shows a, as the terminal does: with the wire there it is one of three.
+    prj.pages[page].symbols.iter_mut().find(|s| s.id == piece).unwrap().pins = vec!["a".into(), "".into()];
+    let hints = found(&prj, "terminal_clamps");
+    assert!(hints.len() == 1 && hints[0].starts_with("-X1:1 (1): 3 wires at one clamp"), "{hints:?}");
+}

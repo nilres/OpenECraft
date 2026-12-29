@@ -309,7 +309,10 @@ avec *Nouveau projet* (un modèle de projet apporte le sien).
 Les entrées et sorties API renvoient à la fonction principale de leur carte, le boîtier
 API ou la boîte noire portant le même repère (`/2.1`), et cette fonction principale les
 liste, comme une fonction principale liste ses contacts ; les points sans un tel boîtier
-ne renvoient à rien.
+ne renvoient à rien. Un point sur une page de vue d'ensemble et le point du schéma ayant
+le même repère de carte, la même définition de fonction et la même désignation de
+connexion renvoient l'un à l'autre ; l'adresse ne compte pas. Le tableau des types de
+représentation désactive ces renvois (multifilaire et vue d'ensemble).
 
 Une fonction principale liste ses contacts auxiliaires, et son image de contacts les
 montre, dans l'ordre de la définition d'appareil : d'abord les contacts que définissent
@@ -329,6 +332,16 @@ propriétés `function.xref_display` et `device.xref_display`, qui prennent auss
 valeur de la définition de fonction ou du projet). *Jamais* omet aussi l'image de
 contacts d'une fonction principale et le renvoi d'un point d'interruption.
 Commandes : `set_cross_references --first_only`, `set_properties`.
+
+*Les fonctions principales renvoient à leurs appareils dans l'implantation d'armoire* ajoute aux renvois d'une fonction
+principale la page et la colonne de l'appareil sur les pages d'implantation ; désactivé dans un nouveau projet. Le
+préfixe des pages d'implantation d'armoire (*Préfixe selon le type de la page cible*) marque ces renvois, par exemple
+`%8.3`. Ctrl + clic mène à la page d'implantation. Commande : `set_cross_references --panel_layout true`.
+
+*L'implantation d'armoire renvoie aux fonctions principales* est le sens inverse : la légende des pages d'implantation
+liste chaque appareil repéré, ceux sans numéro après les numérotés, avec la page et la colonne de ses fonctions
+principales. Les colonnes de la légende sont alors plus larges et les vues peuvent prendre une échelle plus petite.
+Commande : `set_cross_references --panel_legend true`.
 
 *Renvoi manuel* (`function.manual_cross_reference`) dans l'onglet *Propriétés* d'une fonction est un texte d'une ou de
 plusieurs lignes écrit avant les renvois automatiques, par exemple l'endroit dans un document hors du projet. Il
@@ -633,6 +646,12 @@ repère. Commandes : `copy_items` avec `tags` `later`, `renumber_devices` avec `
 déjà : de nouveaux repères (par défaut), garder les repères, ou des repères à numéroter plus tard. *Coller avec de
 nouveaux repères* et les deux commandes ci-dessus passent avant ce réglage. Commandes : `device_tags` avec `paste` ;
 `copy_items` et `insert_macro` sans `tags` le suivent.
+
+Avec *Demander à chaque collage, avec ce choix en premier*, *Coller* et `Ctrl+V` demandent quels repères les appareils
+reçoivent avant de coller quoi que ce soit. *Toujours coller ainsi dans ce projet* reprend la réponse comme choix du
+projet et met fin à la question. *Copie multiple…* et les macros, aussi celles du centre
+d'insertion, demandent de même, sauf si des repères sont choisis à côté de la macro. Commande : `device_tags` avec
+`paste_ask` ; les commandes ne demandent jamais.
 
 Les bornes numérotées suivent le même choix : avec de nouveaux repères, elles prennent les prochains numéros libres de
 leur bornier, ou ceux du schéma de numérotation choisi sous *Bornes et broches collées*, qui numérote aussi les broches

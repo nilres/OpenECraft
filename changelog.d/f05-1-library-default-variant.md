@@ -1,0 +1,1 @@
+- **Default variant of a symbol library:** *Make default in the library* in the symbol editor makes the variant shown the default of every symbol of the library that has it. The symbols placed stay as they are drawn. For scripts: `set_default_library_variant`.
