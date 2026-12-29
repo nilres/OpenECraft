@@ -10,16 +10,19 @@ use openecraft_core::model::standards::GENERAL;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_jobs::{Handle, Outcome, Runner};
 pub(crate) use openecraft_panes::app::library_sync_ui::*;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Seconds between two looks at the library files of the project folder.
 const LIBRARY_POLL: f64 = 2.0;
 
 /// The folders read beside the window for syncs. No action waits for them, and nobody waits for the threads: the program
-/// closes while a share hangs.
+/// closes while a share hangs. One thread at most reads a folder: a read asked for while another goes on there begins once
+/// that is over, also when nobody wants that one any more, and so never shows a state from before it was asked for.
 #[derive(Default)]
 pub(crate) struct LibraryReads {
     list: Vec<LibraryRead>,
+    /// The jobs still on their way whose result nobody wants any more, with the place they read ([`place`]).
+    left: Vec<(PathBuf, Handle<Result<Source, String>>)>,
     /// The number of the last one.
     last: u64,
     /// Starts the jobs; none: on threads of their own.
@@ -35,6 +38,8 @@ struct LibraryRead {
     standard: String,
     folder: String,
     what: What,
+    /// The number of the click that asked for it: the dialogs of one come together.
+    click: u64,
     /// None: not begun yet.
     job: Option<Handle<Result<Source, String>>>,
     /// Its next step waits for the files of the projects.
@@ -50,6 +55,8 @@ enum What {
     Master,
     /// A folder the user picked, for the dialog.
     Folder,
+    /// The folder of the dialog shown, whose plan is stale.
+    Again,
     /// The folder of the dialog shown, for what can be sent back.
     Send,
 }
@@ -62,26 +69,56 @@ impl LibraryRead {
 
 impl LibraryReads {
     /// The read of `project` that can go on. The masters of a project just opened go one after the other: what is taken
-    /// from one is in the files before the next is read. What the user asked for waits for none of them, and its dialogs
-    /// come together, in the order asked for.
+    /// from one is in the files before the next is read. What the user asked for waits for none of them, and only the
+    /// dialogs of one click come together, in the order asked for.
     fn next(&self, project: u32) -> Option<u64> {
         let of = |opened: bool| self.list.iter().filter(move |r| r.project == project && (r.what == What::Opened) == opened);
-        let asked = of(false).find(|r| r.job.is_none()).or_else(|| of(false).next().filter(|_| of(false).all(LibraryRead::is_over)));
-        asked.or_else(|| of(true).next().filter(|r| r.job.is_none() || r.is_over())).map(|r| r.id)
+        let can_start = |r: &LibraryRead| r.job.is_none() && !self.is_busy(&r.folder);
+        let come = |r: &LibraryRead| of(false).filter(|other| other.click == r.click).all(LibraryRead::is_over);
+        let asked = of(false).find(|r| can_start(r)).or_else(|| of(false).find(|r| come(r)));
+        asked.or_else(|| of(true).next().filter(|r| can_start(r) || r.is_over())).map(|r| r.id)
     }
 
-    fn has(&self, project: u32) -> bool {
-        self.list.iter().any(|r| r.project == project)
+    /// Whether a thread reads `folder`, wanted or not.
+    fn is_busy(&self, folder: &str) -> bool {
+        let at = place(folder);
+        self.left.iter().any(|(left, job)| *left == at && !job.is_over()) || self.list.iter().any(|r| r.job.as_ref().is_some_and(|job| !job.is_over()) && place(&r.folder) == at)
+    }
+
+    /// Whether masters of `project`, just opened, are still to be read.
+    fn opens(&self, project: u32) -> bool {
+        self.list.iter().any(|r| r.project == project && r.what == What::Opened)
+    }
+
+    /// Nobody wants the reads any more that `drop` names: they stop before their next file.
+    fn drop_reads(&mut self, drop: impl Fn(&LibraryRead) -> bool) {
+        for read in std::mem::take(&mut self.list) {
+            if !drop(&read) {
+                self.list.push(read);
+            } else if let Some(job) = read.job.filter(|job| !job.is_over()) {
+                job.cancel();
+                self.left.push((place(&read.folder), job));
+            }
+        }
     }
 
     pub(super) fn forget(&mut self, project: u32) {
-        self.list.retain(|r| r.project != project);
+        self.drop_reads(|r| r.project == project);
     }
 
     /// The user took back what waits for the files of the projects.
     pub(super) fn take_back(&mut self) {
-        self.list.retain(|r| !r.waits);
+        self.drop_reads(|r| r.waits);
     }
+}
+
+/// What tells whether two names are of one folder, without asking the share: a manifest stands for its folder, and
+/// Windows knows no case. Two shares or drives that lead to one folder are not seen.
+fn place(folder: &str) -> PathBuf {
+    let path = Path::new(folder);
+    let dir = if openecraft_core::store::layout::is_manifest(path) { path.parent().unwrap_or(path) } else { path };
+    let dir: PathBuf = dir.components().collect();
+    if cfg!(windows) { dir.to_string_lossy().to_lowercase().into() } else { dir }
 }
 
 impl App {
@@ -174,32 +211,42 @@ impl App {
         named.push(GENERAL.to_string());
         for standard in named {
             let Some(master) = self.library_masters.may_read(&standard, self.session.prj.standards.master(&standard)) else { continue };
-            self.read_library_folder(&standard, master, What::Opened);
+            self.read_library_folder(&standard, master, What::Opened, None);
         }
     }
 
     /// Has `folder` read beside the window for the items of `standard` of the project in front, from the next frame on, in
-    /// the place of a read for the same standard: that one may hang.
-    fn read_library_folder(&mut self, standard: &str, folder: String, what: What) {
+    /// the place of a read for the same standard: that one may hang. `click`: the number of the click, when it asks for more
+    /// than this one.
+    fn read_library_folder(&mut self, standard: &str, folder: String, what: What, click: Option<u64>) {
         let (project, shown) = (self.current, self.session.shown_number());
         let reads = &mut self.library_reads;
-        reads.list.retain(|r| r.project != project || r.standard != standard);
+        reads.drop_reads(|r| r.project == project && r.standard == standard);
         reads.last += 1;
-        reads.list.push(LibraryRead { id: reads.last, project, shown, standard: standard.to_string(), folder, what, job: None, waits: false });
+        let (id, standard) = (reads.last, standard.to_string());
+        reads.list.push(LibraryRead { id, project, shown, standard, folder, what, click: click.unwrap_or(id), job: None, waits: false });
+    }
+
+    /// Has the folder of the dialog shown read again.
+    fn read_dialog_folder(&mut self, ctx: &egui::Context, what: What) {
+        let Some((standard, folder)) = self.library_sync.dialog.as_ref().map(|d| (d.standard().to_string(), d.source.display().to_string())) else { return };
+        self.read_library_folder(&standard, folder, what, None);
+        ctx.request_repaint();
     }
 
     /// Goes on with the reads of library folders, each for the project it was asked for, whichever is in front: starts
     /// them, and takes the results once the files have the last edits. Between two edits. One for a project or branch that
     /// is shown no more is dropped.
     fn go_on_library_reads(&mut self, ctx: &egui::Context) {
+        self.library_reads.left.retain(|(_, job)| !job.is_over());
         // A project that is left waits for none, and takes nothing more.
         if self.library_reads.list.is_empty() || self.leaving.is_some() {
             return;
         }
-        let mut reads = std::mem::take(&mut self.library_reads.list);
-        reads.retain(|r| self.session_of(r.project).is_some_and(|session| session.shown_number() == r.shown));
-        let projects: std::collections::BTreeSet<u32> = reads.iter().map(|r| r.project).collect();
-        self.library_reads.list = reads;
+        let mut reads = std::mem::take(&mut self.library_reads);
+        reads.drop_reads(|r| self.session_of(r.project).is_none_or(|session| session.shown_number() != r.shown));
+        let projects: std::collections::BTreeSet<u32> = reads.list.iter().map(|r| r.project).collect();
+        self.library_reads = reads;
         for project in projects {
             while !self.after_files.iter().any(|a| a.is_for(project, Need::Library)) {
                 let Some(id) = self.library_reads.next(project) else { break };
@@ -229,6 +276,11 @@ impl App {
             return;
         }
         if self.library_reads.list[at].job.is_none() {
+            // Another project may have begun to read it since this one waits for the files.
+            if self.library_reads.is_busy(&self.library_reads.list[at].folder) {
+                self.library_reads.list[at].waits = false;
+                return;
+            }
             let own = folder_of(&self.session);
             let runner = self.library_reads.runner.clone().unwrap_or_else(|| crate::jobs::runner(ctx));
             let read = &mut self.library_reads.list[at];
@@ -249,11 +301,15 @@ impl App {
                 let read = source.and_then(|source| SyncDialog::of(source, &mut self.session));
                 self.show_library_sync(ctx, &standard, read);
             }
-            What::Send => {
+            What::Send | What::Again => {
                 self.library_sync_of(self.current);
                 // The dialog it was asked in may be closed, or be another one.
                 if self.library_sync.dialog.as_ref().is_some_and(|d| d.standard() == standard && d.source.display().to_string() == folder) {
-                    self.library_sync.open_send_to(source, &mut self.session);
+                    if what == What::Send {
+                        self.library_sync.open_send_to(source, &mut self.session);
+                    } else {
+                        self.library_sync.show_again(source, &mut self.session);
+                    }
                 }
             }
         }
@@ -262,7 +318,8 @@ impl App {
     /// The folders being read, in the status bar: one on a share that does not answer can be given up.
     pub(super) fn library_read_status(&mut self, ui: &mut egui::Ui) {
         let mut cancelled = None;
-        for read in self.library_reads.list.iter().filter(|r| r.job.is_some()) {
+        // Also one that waits for a thread nobody wants any more to leave its folder.
+        for read in self.library_reads.list.iter().filter(|r| r.job.is_some() || self.library_reads.is_busy(&r.folder)) {
             ui.label(RichText::new(format!("{}: {}", tr("Synchronize library"), read.folder)).small());
             ui.add(egui::Spinner::new().size(12.0));
             if ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).clicked() {
@@ -271,7 +328,7 @@ impl App {
             ui.separator();
         }
         if let Some(id) = cancelled {
-            self.library_reads.list.retain(|r| r.id != id);
+            self.library_reads.drop_reads(|r| r.id == id);
         }
     }
 
@@ -316,6 +373,11 @@ impl App {
     /// else from a folder the user picks (also with Other folder… of the dialog: `pick`), once the folder is read.
     /// A master this user has not trusted yet is asked for first.
     pub(super) fn start_library_sync(&mut self, ctx: &egui::Context, standard: &str, pick: bool) {
+        self.ask_library_sync(ctx, standard, pick, None);
+    }
+
+    /// [`App::start_library_sync`] as one of several of the click `click`.
+    fn ask_library_sync(&mut self, ctx: &egui::Context, standard: &str, pick: bool, click: Option<u64>) {
         self.library_sync_of(self.current);
         let named = self.session.prj.standards.master(standard).filter(|_| !pick);
         let master = self.library_masters.may_read(standard, named);
@@ -324,7 +386,7 @@ impl App {
         }
         let what = if master.is_some() { What::Master } else { What::Folder };
         let Some(folder) = master.or_else(openecraft_ui::io::pick_folder) else { return };
-        self.read_library_folder(standard, folder, what);
+        self.read_library_folder(standard, folder, what, click);
         ctx.request_repaint();
     }
 
@@ -392,8 +454,10 @@ impl App {
             // The folder may be that of several standards: all of them are read now.
             let standards: Vec<String> = self.library_masters.asking.iter().filter(|(_, f)| *f == folder).map(|(s, _)| s.clone()).collect();
             self.library_masters.trust(&folder);
+            self.library_reads.last += 1;
+            let click = self.library_reads.last;
             for standard in standards.iter().rev() {
-                self.start_library_sync(ctx, standard, false);
+                self.ask_library_sync(ctx, standard, false, Some(click));
             }
         } else if !open {
             self.library_masters.asking.remove(0);
@@ -404,7 +468,7 @@ impl App {
     /// which a click there brings to the front.
     pub(super) fn library_sync_window(&mut self, ctx: &egui::Context) {
         // What waits until all masters of its project are read keeps no dialog of another project back.
-        let has_to_wait = |ui: &LibrarySyncUi, asking: bool| ui.dialog.is_none() && !asking && self.library_reads.has(ui.project);
+        let has_to_wait = |ui: &LibrarySyncUi, asking: bool| ui.dialog.is_none() && !asking && self.library_reads.opens(ui.project);
         if !self.library_sync_asks() || has_to_wait(&self.library_sync, !self.library_masters.asking.is_empty()) {
             let next = self.library_syncs.values().find(|ui| !has_to_wait(ui, !ui.asking.is_empty())).map(|ui| ui.project);
             let Some(next) = next else { return };
@@ -422,7 +486,7 @@ impl App {
         self.library_master_window(ctx);
         if self.library_sync.dialog.is_none() {
             // All masters of the project are read first.
-            if !self.library_sync.waiting.is_empty() && !self.waits_for_files(Need::Library) && !self.library_reads.has(self.current) {
+            if !self.library_sync.waiting.is_empty() && !self.waits_for_files(Need::Library) && !self.library_reads.opens(self.current) {
                 self.close_library_sync(ctx);
             }
             return;
@@ -449,12 +513,7 @@ impl App {
         match action {
             Some(Action::Apply) => self.after_files(ctx, Need::Library, App::take_library_sync),
             Some(Action::Choose) => self.start_library_sync(ctx, &standard, true),
-            Some(Action::OpenSend) => {
-                if let Some(folder) = self.library_sync.dialog.as_ref().map(|d| d.source.display().to_string()) {
-                    self.read_library_folder(&standard, folder, What::Send);
-                    ctx.request_repaint();
-                }
-            }
+            Some(Action::OpenSend) => self.read_dialog_folder(ctx, What::Send),
             Some(Action::Send) => self.after_files(ctx, Need::Library, App::send_library_items),
             Some(Action::Close) => open = false,
             None => {}
@@ -462,15 +521,19 @@ impl App {
         if !open {
             // Nothing of what is still read for this dialog is shown later.
             let project = self.current;
-            self.library_reads.list.retain(|r| r.project != project || r.what == What::Opened || r.standard != standard);
+            self.library_reads.drop_reads(|r| r.project == project && r.what != What::Opened && r.standard == standard);
             self.close_library_sync(ctx);
         }
     }
 
-    /// Apply of the dialog of the sync.
+    /// Apply of the dialog of the sync. When the project changed since the plan was made nothing is taken: the folder is read
+    /// again first, as others may have changed it too.
     fn take_library_sync(&mut self, ctx: &egui::Context) {
         self.library_sync_of(self.current);
         let Some(dialog) = self.library_sync.dialog.as_mut() else { return };
+        if dialog.is_stale(&self.session) {
+            return self.read_dialog_folder(ctx, What::Again);
+        }
         match dialog.apply(&mut self.session) {
             Ok(n) => {
                 self.session.refresh_analysis(&self.plugins);
@@ -496,12 +559,12 @@ impl App {
 /// Starts the job that reads the folder of `read`; `own`: the folder of the project.
 fn start_read(runner: &Runner, read: &LibraryRead, own: Option<PathBuf>) -> Handle<Result<Source, String>> {
     let (folder, standard, what, lang) = (PathBuf::from(&read.folder), read.standard.clone(), read.what, openecraft_i18n::lang());
-    runner.start("", move |_| {
+    runner.start("", move |ctx: &openecraft_jobs::Ctx| {
         openecraft_i18n::with_lang(lang, || {
             let fs = openecraft_core::fsys::native();
             match what {
-                What::Send => Source::read_target(fs, own.as_deref(), &folder, &standard),
-                _ => Source::read(fs, &folder, &standard),
+                What::Send => Source::read_target(fs, own.as_deref(), &folder, &standard, &|| ctx.cancelled()),
+                _ => Source::read_until(fs, &folder, &standard, &|| ctx.cancelled()),
             }
         })
     })

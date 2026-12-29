@@ -37,7 +37,7 @@ impl SendDialog {
     /// the project itself.
     pub fn read(dialog: &SyncDialog, session: &mut Session) -> Result<SendDialog, String> {
         let own = folder_of(session);
-        SendDialog::of(Source::read_target(dialog.fs().clone(), own.as_deref(), &dialog.source, dialog.standard())?, session)
+        SendDialog::of(Source::read_target(dialog.fs().clone(), own.as_deref(), &dialog.source, dialog.standard(), &|| false)?, session)
     }
 
     /// [`SendDialog::read`] with the target read already ([`Source::read_target`]).

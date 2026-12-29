@@ -60,21 +60,26 @@ fn folders(tag: &str) -> PathBuf {
     }
     prj.standards.followed.insert(ACME.into());
     ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
-    for standard in [ACME, GENERAL] {
+    for (standard, text) in [(ACME, "new"), (GENERAL, "X 2")] {
         copy_tree(&dir.join("plant"), &dir.join(standard));
-        let mut master = Session::new(Project::default(), None);
-        master.replace(read(&dir.join(standard)), Some(manifest(&dir.join(standard)).display().to_string()), None);
-        edit_copy(&mut master, "edit_library", |p| {
-            match standard {
-                ACME => p.standards.libraries.get_mut(ACME).unwrap().title_block = vec![block("new")],
-                _ => p.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = "X 2".into(),
-            }
-            Ok(())
-        })
-        .unwrap();
-        master.fold_now();
+        change_master(&dir, standard, text);
     }
     dir
+}
+
+/// Somebody gives the item of the master of `standard` that [`folders`] changed the state `text`.
+fn change_master(dir: &Path, standard: &str, text: &str) {
+    let mut master = Session::new(Project::default(), None);
+    master.replace(read(&dir.join(standard)), Some(manifest(&dir.join(standard)).display().to_string()), None);
+    edit_copy(&mut master, "edit_library", |p| {
+        match standard {
+            ACME => p.standards.libraries.get_mut(ACME).unwrap().title_block = vec![block(text)],
+            _ => p.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = text.into(),
+        }
+        Ok(())
+    })
+    .unwrap();
+    master.fold_now();
 }
 
 /// The app with the project of [`folders`] just opened, its masters trusted.
@@ -125,6 +130,38 @@ fn started(held: &Held) -> usize {
 
 fn told(app: &App, text: &str) -> usize {
     app.messages.iter().filter(|m| m.text == text).count()
+}
+
+fn shown(app: &App) -> Option<&str> {
+    app.library_sync.dialog.as_ref().map(SyncDialog::standard)
+}
+
+/// Both masters of the project just opened are read, and the dialog that brought is closed.
+fn opened(app: &mut App, ctx: &egui::Context, held: &Held) {
+    frames(app, ctx);
+    for _ in 0..2 {
+        answer(held);
+        frames(app, ctx);
+    }
+    app.close_library_sync(ctx);
+    frames(app, ctx);
+    assert!(shown(app).is_none() && app.library_reads.list.is_empty() && started(held) == 0);
+}
+
+/// The user clicks the cross of the dialog: the only thing in it that can be clicked while its folder is read.
+fn click_cross(app: &mut App, ctx: &egui::Context) {
+    let id = crate::app::dialog::dialog_id("library_sync");
+    let layer = egui::LayerId::new(egui::Order::Middle, id);
+    let clicked: Vec<egui::Rect> = ctx.viewport(|v| v.prev_pass.widgets.get_layer(layer).filter(|w| w.enabled && w.sense.senses_click() && w.id != id.with("__title_click")).map(|w| w.rect).collect());
+    let pos = clicked.iter().min_by(|a, b| a.area().total_cmp(&b.area())).expect("the cross").center();
+    let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    for events in [vec![egui::Event::PointerMoved(pos)], vec![button(true)], vec![button(false)]] {
+        ctx.run_ui(egui::RawInput { events, ..Default::default() }, |ui| {
+            app.dialogs.begin(false, &[]);
+            app.library_sync_window(ui.ctx());
+        })
+        .drop_without_applying_deltas();
+    }
 }
 
 fn end(app: App, dir: &Path) {
@@ -275,15 +312,14 @@ fn a_sync_asked_for_waits_for_no_other_read() {
     frames(&mut app, &ctx);
     assert_eq!(app.library_sync.dialog.as_ref().map(SyncDialog::standard), Some(GENERAL));
 
-    let source = app.library_sync.dialog.as_ref().unwrap().source.display().to_string();
-    app.read_library_folder(GENERAL, source.clone(), What::Send);
+    app.read_dialog_folder(&ctx, What::Send);
     frames(&mut app, &ctx);
     assert!(app.library_sync.send.is_none());
     answer(&held);
     frames(&mut app, &ctx);
     assert!(app.library_sync.send.is_some() && app.library_sync.error.is_none(), "{:?}", app.library_sync.error);
     // Asked in a dialog that is closed by then: nothing is shown.
-    app.read_library_folder(GENERAL, source, What::Send);
+    app.read_dialog_folder(&ctx, What::Send);
     frames(&mut app, &ctx);
     (app.library_sync.dialog, app.library_sync.send) = (None, None);
     answer(&held);
@@ -292,5 +328,180 @@ fn a_sync_asked_for_waits_for_no_other_read() {
     hangs();
     frames(&mut app, &ctx);
     assert!(has_block(&app.session.prj, "new"), "the share answered after all");
+    end(app, &dir);
+}
+
+/// The project changed since the plan was made: the folder is read again before anything is taken, so that what was withdrawn
+/// there meanwhile does not come.
+#[test]
+fn a_stale_plan_is_made_again_from_the_folder_as_it_is_now() {
+    let (mut app, ctx, dir, held) = app("stale");
+    opened(&mut app, &ctx, &held);
+    app.start_library_sync(&ctx, GENERAL, false);
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    let edit = |app: &mut App, n: u32| {
+        edit_copy(&mut app.session, "edit_library", |p| {
+            p.symbols.push(UserSymbol { key: format!("user:own{n}"), name: "Own".into(), ..Default::default() });
+            Ok(())
+        })
+        .unwrap();
+    };
+    let row = |app: &App| app.library_sync.dialog.as_ref().unwrap().rows().find(|r| r.name() == "symbol:user:x").map(|r| app.library_sync.dialog.as_ref().unwrap().is_chosen(r));
+    assert_eq!(row(&app), Some(true));
+    app.library_sync.dialog.as_mut().unwrap().choose("symbol:user:x", false);
+
+    // The master is as it was: the choice is kept.
+    edit(&mut app, 1);
+    app.take_library_sync(&ctx);
+    assert!(app.library_reads.list.iter().any(|r| r.what == What::Again) && app.library_sync.error.is_none());
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert_eq!((row(&app), app.library_sync.error.as_deref()), (Some(false), Some(openecraft_panes::app::stale_list())));
+
+    // The master withdraws the item while the dialog is open.
+    app.library_sync.dialog.as_mut().unwrap().choose("symbol:user:x", true);
+    change_master(&dir, GENERAL, "X");
+    edit(&mut app, 2);
+    app.take_library_sync(&ctx);
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert_eq!(app.library_sync.error.as_deref(), Some(openecraft_panes::app::stale_list()));
+    app.take_library_sync(&ctx);
+    frames(&mut app, &ctx);
+    assert_eq!((symbol(&app.session.prj), started(&held)), ("X", 0), "the item withdrawn is not taken");
+    end(app, &dir);
+}
+
+/// Of two syncs asked for one after the other each comes once its folder is read; those of one click come together.
+#[test]
+fn a_folder_that_hangs_keeps_no_other_dialog_back() {
+    let (mut app, ctx, dir, held) = app("hangs");
+    opened(&mut app, &ctx, &held);
+    app.start_library_sync(&ctx, ACME, false);
+    app.start_library_sync(&ctx, GENERAL, false);
+    frames(&mut app, &ctx);
+    assert_eq!(started(&held), 2);
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert_eq!((shown(&app), app.library_reads.list.len()), (Some(GENERAL), 1));
+    app.read_dialog_folder(&ctx, What::Send);
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert!(app.library_sync.send.is_some());
+    answer(&held);
+    app.close_library_sync(&ctx);
+    frames(&mut app, &ctx);
+    assert_eq!((shown(&app), started(&held)), (Some(ACME), 0));
+    app.close_library_sync(&ctx);
+    frames(&mut app, &ctx);
+
+    for standard in [ACME, GENERAL] {
+        app.ask_library_sync(&ctx, standard, false, Some(u64::MAX));
+    }
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert_eq!((shown(&app), app.library_reads.list.len()), (None, 2));
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert_eq!((shown(&app), app.library_sync.waiting.len(), app.library_reads.list.len()), (Some(GENERAL), 1, 0));
+    end(app, &dir);
+}
+
+/// A share that does not answer holds one thread, however often its folder is asked for, and what is shown in the end was read
+/// after the last time.
+#[test]
+fn one_thread_at_most_reads_a_folder() {
+    let (mut app, ctx, dir, held) = app("threads");
+    frames(&mut app, &ctx);
+    let plant = (read(&dir.join("plant")), manifest(&dir.join("plant")).display().to_string());
+    for _ in 0..3 {
+        app.replace_project(plant.0.clone(), Some(plant.1.clone()));
+        frames(&mut app, &ctx);
+        assert_eq!((started(&held), app.library_reads.left.len(), app.library_reads.list.len()), (1, 1, 2));
+    }
+    app.start_library_sync(&ctx, ACME, false);
+    app.start_library_sync(&ctx, ACME, false);
+    frames(&mut app, &ctx);
+    assert_eq!(started(&held), 2, "the other master, and still one for this folder");
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert_eq!((shown(&app), started(&held)), (Some(GENERAL), 1));
+
+    change_master(&dir, ACME, "newest");
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert!(has_block(&app.session.prj, "old"), "nothing comes from the read nobody wants any more");
+    assert_eq!((started(&held), app.library_reads.left.len()), (1, 0), "read now");
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert!(has_block(&app.session.prj, "newest"));
+    end(app, &dir);
+}
+
+#[test]
+fn names_of_one_folder_are_one_place() {
+    let dir = std::env::temp_dir().join("Master");
+    let name = |p: &Path| p.display().to_string();
+    let manifest = dir.join(format!("plant.{}", layout::EXT));
+    assert_eq!(place(&name(&manifest)), place(&name(&dir)));
+    assert_eq!(place(&format!("{}{}", name(&dir), std::path::MAIN_SEPARATOR)), place(&name(&dir)));
+    assert_eq!(place(&name(&dir).to_uppercase()) == place(&name(&dir)), cfg!(windows));
+    assert_ne!(place(&name(&dir.join("other"))), place(&name(&dir)));
+}
+
+/// Cancel in the status bar gives up a read: the next master is read, and the thread is told to stop.
+#[test]
+fn cancel_in_the_status_bar_gives_a_read_up() {
+    let (mut app, ctx, dir, held) = app("cancel");
+    frames(&mut app, &ctx);
+    openecraft_panes::test_steps::click(&egui::Context::default(), tr("Cancel"), |ui| app.library_read_status(ui));
+    assert!(app.library_reads.left.iter().all(|(_, job)| job.is_cancelled()) && app.library_reads.left.len() == 1);
+    frames(&mut app, &ctx);
+    assert_eq!((started(&held), app.library_reads.list.len()), (2, 1));
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert_eq!(shown(&app), Some(GENERAL));
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert!(has_block(&app.session.prj, "old") && app.library_reads.left.is_empty(), "nothing comes from what was given up");
+    end(app, &dir);
+}
+
+#[test]
+fn the_dialog_can_be_closed_while_its_folder_is_read() {
+    let (mut app, ctx, dir, held) = app("cross");
+    opened(&mut app, &ctx, &held);
+    app.start_library_sync(&ctx, GENERAL, false);
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    app.read_dialog_folder(&ctx, What::Send);
+    frames(&mut app, &ctx);
+    assert_eq!((shown(&app), started(&held)), (Some(GENERAL), 1));
+    click_cross(&mut app, &ctx);
+    frames(&mut app, &ctx);
+    assert!(shown(&app).is_none() && app.library_reads.list.is_empty());
+    assert!(app.library_reads.left.iter().all(|(_, job)| job.is_cancelled()) && app.library_reads.left.len() == 1);
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert!(shown(&app).is_none() && app.library_sync.send.is_none());
+    end(app, &dir);
+}
+
+#[test]
+fn a_master_not_trusted_is_asked_for_and_not_read() {
+    let (mut app, ctx, dir, held) = app("untrusted");
+    app.library_masters = MasterTrust::default();
+    frames(&mut app, &ctx);
+    assert_eq!((started(&held), app.library_reads.list.len(), app.library_masters.asking.len()), (0, 0, 2));
+    app.start_library_sync(&ctx, GENERAL, false);
+    frames(&mut app, &ctx);
+    assert_eq!((started(&held), app.library_reads.list.len(), app.library_masters.asking.len()), (0, 0, 2));
     end(app, &dir);
 }

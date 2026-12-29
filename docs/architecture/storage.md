@@ -1713,9 +1713,12 @@ it runs at once on the calling thread; the command line and the servers do not u
   picks, may be on a slow share: a job reads it, for the sync and for what can be sent back (`Source::read`). The
   window compares it with the project once the files have the last edits, between two edits. The masters of a project just
   opened are read one after the other: what is taken from one is in the files before the next is read. A sync the user
-  asks for waits for none of them. The result is of the project it was read for: with another project or branch shown there, or
-  another master named, it is dropped. The status bar names the folder, with Cancel. Nothing waits for these jobs, closing the
-  program neither.
+  asks for waits for none of them, and its dialog comes once its folder is read. When the project changed since the plan was
+  made, *Synchronize* has the folder read again too. The result is of the project it was read for: with another project or
+  branch shown there, or another master named, it is dropped. The status bar names the folder, with Cancel. A read given up
+  stops before its next file. While its thread still runs no other one reads that folder: the next read of it begins after it,
+  so a share that does not answer holds one thread, and no result is older than the click that asked for it. Nothing waits
+  for these jobs, closing the program neither.
 - **Who waits** (`Session::finish_fold`, `Session::wait_folded`): closing or replacing the project, the start of a Save as, the
   switch to a branch, an archive, a copy, a new project ID, the project database, a project read to compare or insert,
   the library sync, the assistant's reads of the folder, a fold another program asks for
