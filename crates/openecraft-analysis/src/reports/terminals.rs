@@ -12,10 +12,13 @@ use openecraft_core::symbols::Func;
 use openecraft_i18n::{tr, tr_const};
 use std::collections::{BTreeSet, HashSet};
 
+/// A row and where it leads.
+type Row = (Vec<String>, Option<(usize, u64)>);
+
 /// The rows of a strip with where each leads, and what they show beside the strip itself.
 struct StripRows {
     strip: String,
-    rows: Vec<(Vec<String>, Option<(usize, u64)>)>,
+    rows: Vec<Row>,
     /// The nets with the terminal sides apart whose connection points are named.
     nets: HashSet<usize>,
     /// The nets whose phase is the conductor of a terminal.
