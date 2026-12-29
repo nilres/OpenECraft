@@ -341,6 +341,12 @@ führt jedes Gerät mit Kennzeichen auf, die ohne Nummer nach den nummerierten, 
 Hauptfunktionen. Die Spalten der Legende sind dann breiter, die Ansichten können also einen kleineren Maßstab bekommen.
 Befehl: `set_cross_references --panel_legend true`.
 
+*Hauptfunktionen verweisen auf ihre Geräte in der Betriebsmittelliste* ergänzt die Querverweise einer Hauptfunktion um
+Seite und Spalte der Zeile des Geräts auf den Auswertungsseiten mit der Betriebsmittelliste, mit *Auch Hilfsfunktionen*
+auch die einer Hilfsfunktion; in einem neuen Projekt aus. Ein Gerät wird je Liste einmal genannt, an seiner ersten Zeile.
+Das Präfix für Auswertungsseiten kennzeichnet diese Querverweise, etwa `>7.1`. Den Rückweg zeigt die Liste in ihrer
+Spalte *Ort*. Befehl: `set_cross_references --device_list true --device_list_auxiliaries true`.
+
 *Manueller Querverweis* (`function.manual_cross_reference`) im Reiter *Eigenschaften* einer Funktion ist ein Text aus
 einer oder mehreren Zeilen vor den automatischen Querverweisen, etwa die Stelle in einem Dokument außerhalb des
 Projekts. Er erscheint auch, wo diese mit *Nie* abgeschaltet sind; ein Unterbrechungspunkt hat stattdessen seinen
@@ -356,6 +362,14 @@ Weitere Schalter schreiben Querverweise *In Klammern* (`(/3.4)`), mit der *Zeile
 Seite von `=A1+CAB1` ist ein Ziel in `=A1+CAB2` dann `+CAB2/3.4`. *Präfix nach der Art der Zielseite* gibt
 Querverweisen auf Übersichten, Auswertungen oder den Schaltschrankaufbau ein eigenes Zeichen. Alle ändern jeden
 Querverweis des Projekts auf einmal.
+
+**Teilprojekte.** In einem Teilprojekt nennen die Funktionen und Unterbrechungspunkte weiter ihre Gegenstücke auf den
+Seiten, die im Hauptprojekt geblieben sind, so wie dort: ein Kontakt seine Spule, eine Spule ihre Kontakte in ihrem
+Kontaktspiegel, ein Unterbrechungspunkt die Punkte, zu denen er gehört. Diese Querverweise sind Texte, denn die Seiten, zu
+denen sie führen, sind nicht in der Datei; das Präfix *Hauptprojekt eines Teilprojekts* kennzeichnet sie, und die
+Prüfung meldet ein solches Gegenstück nicht als fehlend. Sie zeigen den Stand beim Auslagern der Seiten und sind weg,
+sobald das Teilprojekt eingefügt ist. Die zur Betriebsmittelliste fehlen. `list_cross_references` nennt sie als
+`external`; Präfix: `set_cross_references --prefixes '{"external":"^"}'`.
 
 Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
 seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
@@ -792,9 +806,13 @@ mehr Leitungen behält ihren Punkt immer, damit sie nie wie eine Kreuzung aussie
 Einstellung wird mit dem Projekt und in Einstellungsschemata gespeichert und gilt für die
 Zeichenfläche und den PDF-, SVG- und DXF-Export gleichermaßen. Befehlszeile / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). Derselbe
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). Derselbe
 Dialog legt fest, welches Ende einer Verbindung ihre Quelle ist ([Quelle und
 Ziel](connections.md#quelle-und-ziel)).
+
+Derselbe Dialog legt die **Markierung der Verbindungsdefinitionspunkte** fest: eine Raute, ein kurzer Strich, ein Punkt oder keine
+Markierung, nur die Werte neben der Leitung. Ein Punkt, der keinen Wert zeigt, ist immer markiert, ebenso ein ausgewählter,
+damit man ihn findet.
 
 Eine Leitung, die am Anschluss eines Betriebsmittels endet, gehört zu diesem Anschluss:
 Eine Leitung, die über den Anschluss hinwegläuft, ist dort nicht verbunden (keine
@@ -1173,6 +1191,14 @@ enthalten; eine nach ihm benannte Datei erhält `_` anstelle der Zeichen, die
 Dateisysteme ablehnen, und anstelle von `;` (`\ / : * ? " < > | ;`), und die
 Kommandozeile lehnt einen Namen für die Datei einer Kopie, der eines enthält, mit einer
 Liste dieser Zeichen ab. Nichts wird überschrieben.
+*Datei › Rettungskopie…* speichert eine Kopie eines Projekts, das sich nicht speichern
+oder öffnen lässt, weil es Zahlen enthält, die keine Datei aufnehmen kann (NaN,
+unendlich, zu groß für das Feld): das offene Projekt, sonst eine Datei, die Sie wählen;
+ein Projekt, das aus diesem Grund nicht geöffnet wird, bietet sie von selbst an.
+Gezeichnetes erhält den Vorgabewert seines Feldes, ein Wert, der „nicht gesetzt“ sein
+kann, wird nicht gesetzt, und nach jedem anderen Wert wird gefragt. Die Kopie listet das
+Ersetzte in ihrer Projekteigenschaft `Replaced values` auf; Kommandozeile:
+`rescue_project`.
 
 ## Speicherung
 

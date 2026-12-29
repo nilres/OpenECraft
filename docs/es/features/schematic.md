@@ -343,6 +343,13 @@ distribución de montaje lista cada dispositivo con identificador, los que no ti
 página y la columna de sus funciones principales. Las columnas de la leyenda son entonces más anchas y las vistas pueden
 quedar a una escala menor. Comando: `set_cross_references --panel_legend true`.
 
+*Las funciones principales remiten a sus dispositivos en la lista de dispositivos* añade a las referencias cruzadas de una
+función principal la página y la columna de la fila del dispositivo en las páginas de informe con la lista de
+dispositivos, con *También las funciones auxiliares* también a las de una función auxiliar; desactivado en un proyecto
+nuevo. Un dispositivo se nombra una vez por lista, en su primera fila. El prefijo de las páginas de informe marca estas
+referencias, por ejemplo `>7.1`. La lista muestra el camino de vuelta en su columna *Ubicación*. Comando:
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
 *Referencia cruzada manual* (`function.manual_cross_reference`) en la pestaña *Propiedades* de una función es un texto
 de una o varias líneas escrito antes de las referencias automáticas, por ejemplo el lugar en un documento fuera del
 proyecto. También se muestra donde estas están desactivadas con *Nunca*; un punto de interrupción tiene en su lugar su
@@ -358,6 +365,14 @@ Otras opciones escriben las referencias *Entre paréntesis* (`(/3.4)`), con la *
 `=A1+CAB1`, un destino en `=A1+CAB2` es entonces `+CAB2/3.4`. *Prefijo según el tipo de la página de destino* da a
 las referencias a vistas generales, informes o al diseño del armario una marca propia. Todas cambian a la vez
 cada referencia del proyecto.
+
+**Subproyectos.** En un subproyecto las funciones y los puntos de interrupción siguen nombrando sus contrapartes en las
+páginas que quedaron en el proyecto principal, como lo hacían allí: un contacto su bobina, una bobina sus contactos en
+su imagen de contactos, un punto de interrupción los puntos a los que pertenece. Estas referencias son textos, porque las
+páginas a las que llevan no están en el archivo; el prefijo *Proyecto principal de un subproyecto* las marca, y la
+comprobación no avisa de que falte una contraparte así. Muestran el estado en el momento de extraer las páginas y
+desaparecen en cuanto se inserta el subproyecto. Las de la lista de dispositivos no se incluyen.
+`list_cross_references` las nombra `external`; prefijo: `set_cross_references --prefixes '{"external":"^"}'`.
 
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
@@ -780,9 +795,13 @@ cruce. *Conexiones › Cruces de cables…* fija ambos con una vista previa; el 
 guarda con el proyecto y en los esquemas de ajustes y se aplica por igual al lienzo y a
 la exportación PDF, SVG y DXF. Línea de comandos / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
 diálogo fija qué extremo de una conexión es su origen ([Origen y
 destino](connections.md#origen-y-destino)).
+
+El mismo diálogo fija la **marca de los puntos de definición de conexión**: un rombo, un trazo corto, un punto o ninguna marca,
+solo los valores junto al hilo. Un punto que no muestra ningún valor siempre tiene marca, y también uno seleccionado, para que
+se pueda encontrar.
 
 Un hilo que termina en el punto de conexión de un dispositivo pertenece a ese punto: un
 hilo que pasa por encima del punto no está conectado allí (ninguna conexión en T, ningún
@@ -1154,6 +1173,13 @@ cualquier carácter; un archivo nombrado según él recibe `_` en lugar de los c
 rechazan los sistemas de archivos y de `;` (`\ / : * ? " < > | ;`), y la línea de
 comandos rechaza un nombre dado al archivo de una copia que contenga alguno, con la lista
 de esos caracteres. No se sobrescribe nada.
+*Archivo › Copia de rescate…* guarda una copia de un proyecto que no se puede guardar o
+abrir porque contiene números que ningún archivo puede contener (NaN, infinito,
+demasiado grande para el campo): el proyecto abierto o, si no, un archivo que elija; un
+proyecto que no se abre por este motivo la ofrece por sí mismo. Lo dibujado recibe el
+valor predeterminado de su campo, un valor que puede quedar «sin definir» queda sin
+definir y cualquier otro valor se pide. La copia enumera lo sustituido en su propiedad de
+proyecto `Replaced values`; línea de comandos: `rescue_project`.
 
 ## Almacenamiento
 

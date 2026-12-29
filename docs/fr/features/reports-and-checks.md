@@ -437,11 +437,16 @@ lignes, des rectangles et des textes sont ajoutés et glissés.
 lignes de propriété, d'opérateur (*contient*, *est* avec `*`, `?` et des alternatives comme
 `K*; Q?`, *inférieur à*, *supérieur à*, *est vide*) et de valeur, chacune aussi niée, dont
 toutes ou une seule doivent être vraies. *Ajouter une parenthèse* met d'autres lignes à la place d'une
-seule, avec leur propre choix de toutes ou d'une, ce qui permet de dire `A and (B or C)`. La
+seule, avec leur propre choix de toutes ou d'une, ce qui permet de dire `A and (B or C)`. *…* après la valeur propose les valeurs que la propriété
+a dans le projet, avec le nombre d'objets ; *est* en prend plusieurs. Dans un
+projet avec des langues cibles, une ligne peut chercher dans l'une d'elles : elle lit les traductions du
+dictionnaire, et *est vide* trouve alors les textes sans traduction. La
 case devant une ligne ou une parenthèse la désactive ; elle reste dans le filtre sans effet.
 Une vue intégrée est enregistrée comme copie filtrée
 dans le projet. Un filtre que les lignes ne peuvent pas exprimer se modifie comme expression.
-Commande : `set_view_filter`.
+*Enregistrer le schéma* garde un filtre sous un nom pour tous vos projets ; *Choisir un schéma* le
+reprend, *Exporter…* et *Importer…* le transmettent comme fichier, et une importation ne remplace
+aucun de vos schémas. Commandes : `set_view_filter`, `list_view_values`, `view_filter_scheme`.
 
 ![La forme graphique du plan de bornes avec les butées d'arrêt, les flasques d'extrémité et les cibles de chaque borne](../../images/terminal-diagram.png)
 
@@ -549,7 +554,8 @@ quand les points d'interruption vont de page en page, d'un point défini comme e
 première page de son nom ou comme sortant sur la dernière, et d'un point dont la page
 suivante (ou précédente) du nom n'a aucun point qui y entre (en sort) ; les points de la
 première page comptent comme sortants et ceux de la dernière comme entrants, quelles que
-soient leurs flèches. Les points
+soient leurs flèches, sauf si cette page a des points des deux sens : un point qui continue
+après la dernière page n'a alors pas encore de correspondant. Les points
 d'interruption sans correspondant et les symboles non définis sont signalés par la
 vérification *Appareils et points de connexion*.
 

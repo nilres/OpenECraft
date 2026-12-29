@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Sostituisci simboli in blocco
 Bundle Ø	Ø fascio
 Bus	Bus
-Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
 Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Vuoto: il titolo del report
 Enclosure system	Sistema di armadi
 Enclosure {} added	Armadio {} aggiunto
 Enclosure {} added in room {}	Armadio {} aggiunto nel locale {}
-Enclosure {} kg, mounted parts {} kg	Armadio {} kg, parti montate {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Armadi (+CAB1), dispositivi (-M1) e luoghi macchina (+M1) sui nodi
 Enclosures and rooms	Armadi e locali
 Enclosures, devices to place and placed devices	Armadi, dispositivi da posizionare e posizionati
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Identificatori della gestione strutture
 Identifying letters	Lettere identificative
 Illuminance outside	Illuminamento esterno
 Image drawn when the part has no picture	Immagine disegnata quando l'articolo non ha un'immagine
-Images (PNG, JPEG)	Immagini (PNG, JPEG)
 Image…	Immagine…
 Import AutomationML…	Importa AutomationML…
 Import CSV / Excel…	Importa CSV / Excel…
@@ -3237,6 +3234,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Lo schema d
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	L'ultimo salvataggio non è riuscito: {}. Le modifiche non sono salvate sul server di progetto; il salvataggio automatico riprova.
 The level whose rooms the lighting view shows, or all levels beside each other	Il livello i cui locali sono mostrati nella vista illuminazione, oppure tutti i livelli affiancati
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	I livelli delle pagine raggruppate per struttura: navigatore, segnalibri PDF, sommario e ordinamento. Senza livelli le pagine sono raggruppate per la loro designazione completa.
+The library in {} was read. It is shown once the open dialog is closed	La libreria in {} è stata letta. Verrà mostrata alla chiusura della finestra di dialogo aperta
 The light distribution of its part	La distribuzione luminosa del suo articolo
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	La luce dei locali viene calcolata in background; fino ad allora la vista illuminazione mostra i risultati precedenti.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	La luce dei locali viene calcolata ogni volta che cambiano; mentre è in corso, questo la interrompe e la riavvia per i locali esclusi
@@ -3831,7 +3829,6 @@ taken over	acquisito
 the device before it	l'apparecchio precedente
 the project data (page list, devices, settings)	i dati del progetto (elenco pagine, dispositivi, impostazioni)
 then	allora
-unknown	sconosciuta
 unsaved	non salvato
 used {} times	usato {} volte
 value set…	set di valori…

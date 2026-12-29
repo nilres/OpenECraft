@@ -400,7 +400,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Sembolleri toplu değiştir
 Bundle Ø	Demet Ø
 Bus	Bus
-Bus system	Bus sistemi
 Bus systems	Bus sistemleri
 Bus topology	Bus topolojisi
 Busbar systems in the duct and rail totals	Kanal ve ray toplamlarında bara sistemleri
@@ -1048,7 +1047,6 @@ Empty: the title of the report	Boş: raporun başlığı
 Enclosure system	Pano sistemi
 Enclosure {} added	Pano {} eklendi
 Enclosure {} added in room {}	Pano {} {} odasına eklendi
-Enclosure {} kg, mounted parts {} kg	Pano {} kg, monte edilen parçalar {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Düğümlerdeki panolar (+CAB1), cihazlar (-M1) ve makine konumları (+M1)
 Enclosures and rooms	Muhafazalar ve odalar
 Enclosures, devices to place and placed devices	Kabinler, yerleştirilecek ve yerleştirilmiş cihazlar
@@ -1389,7 +1387,6 @@ Identifiers of the structure management	Yapı yönetiminin tanımlayıcıları
 Identifying letters	Tanıtıcı harfler
 Illuminance outside	Dış aydınlık şiddeti
 Image drawn when the part has no picture	Parçanın resmi yoksa çizilen görüntü
-Images (PNG, JPEG)	Görüntüler (PNG, JPEG)
 Image…	Görüntü…
 Import AutomationML…	AutomationML içe aktar…
 Import CSV / Excel…	CSV / Excel içe aktar…
@@ -3261,6 +3258,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Etiketleme 
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Son kayıt başarısız oldu: {}. Değişiklikleriniz proje sunucusuna kaydedilmedi; otomatik kayıt yeniden dener.
 The level whose rooms the lighting view shows, or all levels beside each other	Aydınlatma görünümünün odalarını gösterdiği seviye veya tüm seviyeler yan yana
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Yapıya göre gruplanmış sayfaların seviyeleri: gezgin, PDF yer işaretleri, içindekiler ve sıralama. Seviye yoksa sayfalar tam tanımlarına göre gruplanır.
+The library in {} was read. It is shown once the open dialog is closed	{} içindeki kitaplık okundu. Açık iletişim kutusu kapatılınca gösterilir
 The light distribution of its part	Parçasının ışık dağılımı
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Odaların ışığı arka planda hesaplanır; o zamana kadar aydınlatma görünümü önceki sonuçlarını gösterir.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Odaların ışığı değiştikçe hesaplanır; hesaplanırken bu onu durdurur ve dışarıda bırakılan odalar için yeniden başlatır
@@ -3865,7 +3863,6 @@ taken over	aktarıldı
 the device before it	önceki cihaz
 the project data (page list, devices, settings)	proje verileri (sayfa listesi, cihazlar, ayarlar)
 then	ise
-unknown	bilinmiyor
 unsaved	kaydedilmedi
 used {} times	{} kez kullanıldı
 value set…	değer kümesi…

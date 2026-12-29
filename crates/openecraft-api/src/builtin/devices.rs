@@ -2,8 +2,9 @@
 
 use crate::builtin::common::{int_in, num_in, page_index};
 use crate::params::{optional, optional_values, param, Args, Kind, Param};
-use crate::{Ctx, Info, Plugin, Registry};
+use crate::{Ctx, Export, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
+use openecraft_analysis::monitored;
 use openecraft_core::allocation::{upgrade, DeviceGroup, DeviceTags, Insertion, PasteTags, Reuse, TagFormat};
 use openecraft_core::geom::p;
 use openecraft_core::index::Index;
@@ -25,6 +26,11 @@ impl Plugin for Devices {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        let sheet = |prj: &Project, an: &openecraft_core::analysis::Analysis| monitored::sheet(prj, &monitored::compare(prj, &an.index, &an.wiring, &an.connections));
+        reg.exporter_with("monitored_parts_csv", tr_const!("Monitored parts (CSV)"), "csv", false, vec![], move |prj, an, _| Ok(Export::Text(openecraft_core::tables::csv(&sheet(prj, an)))))
+            .exporter_with("monitored_parts_xlsx", tr_const!("Monitored parts (Excel)"), "xlsx", true, vec![], move |prj, an, _| {
+                Ok(Export::Binary(openecraft_core::xlsx::write(&[("Monitored parts".into(), sheet(prj, an))])))
+            });
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -736,7 +742,7 @@ fn number_bill_of_materials(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn list_monitored_parts(prj: &Project) -> Result<Value, String> {
     let an = openecraft_core::analysis::Analysis::build(prj);
-    let found = openecraft_analysis::monitored::compare(prj, &an.index, &an.wiring, &an.connections);
+    let found = monitored::compare(prj, &an.index, &an.wiring, &an.connections);
     let entry = |(i, e): (usize, &openecraft_core::model::monitored::MonitoredPart)| {
         let sum = found.of(&e.part);
         json!({ "index": i + 1, "part": e.part, "allowed": e.allowed, "section": e.section, "description": e.description, "total_allowed": sum.map(|b| b.allowed), "used": sum.map(|b| b.used), "spare": sum.map(|b| b.spare()) })
@@ -753,7 +759,7 @@ fn monitored_index(prj: &Project, a: &Args) -> Result<Option<usize>, String> {
 
 fn set_monitored_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let at = monitored_index(ctx.project(), a)?;
-    let allowed = int_in(a, "allowed", 0, 1_000_000)?.map(|n| n as u32);
+    let allowed = int_in(a, "allowed", 0, monitored::MAX_ALLOWED.into())?.map(|n| n as u32);
     let part = a.str("part").map(str::trim);
     if part.map_or(at.is_none(), str::is_empty) {
         return Err(tr("A monitored part needs a part number").to_string());
@@ -1318,6 +1324,7 @@ fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         None => {
             prj.parts.push(part);
+            openecraft_core::model::unreadable::unknown::carry_to_copy(prj, &number);
             false
         }
     };

@@ -78,6 +78,7 @@ Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi 
 Bundle	Nippu
 Bundles	Niput
 Bus coupler	Väyläliitin
+Bus system	Väyläjärjestelmä
 Busbar	Kokoojakisko
 Busbar holder	Kokoojakiskon pidike
 CPU	CPU
@@ -377,6 +378,7 @@ Illuminance of the ceiling	Katon valaistusvoimakkuus
 Illuminance of the walls	Seinien valaistusvoimakkuus
 Image	Kuva
 Images	Kuvat
+Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Import	Tuonti
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Inch	Tuuma
@@ -538,6 +540,7 @@ Name (default: the name of the file)	Nimi (oletus: tiedoston nimi)
 Name of the copy	Kopion nimi
 Name of the plot, e.g. the cadastral parcel	Tontin nimi, esim. kiinteistötunnus
 Name of the point, e.g. a survey point	Pisteen nimi, esim. mittapiste
+Name of the scheme	Mallin nimi
 Name of the template	Mallin nimi
 Name of the title block	Nimiön nimi
 Name of the title block (one of the project's own is replaced)	Nimiön nimi (projektin oma vastaava korvataan)
@@ -634,6 +637,7 @@ Not a check scheme: {}	Ei tarkistusskeema: {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Ei poikkipinta-ala: {} (esim. 1.5 mm²)
 Not a language code: {}	Ei kielikoodi: {}
 Not a macro file: {}	Ei makrotiedosto: {}
+Not a number	Ei ole luku
 Not a settings file: {}	Ei asetustiedosto: {}
 Not a symbol id: {}	Ei symbolin tunnus: {}
 Not a title block file: {}	Ei nimiötiedosto: {}
@@ -1232,6 +1236,7 @@ strip {} mm, {}	kuori {} mm, {}
 the disk is full	levy on täynnä
 the file exists already	tiedosto on jo olemassa
 this is a folder	tämä on kansio
+unknown	tuntematon
 yes	kyllä
 {} %	{} %
 {} (spare)	{} (vara)

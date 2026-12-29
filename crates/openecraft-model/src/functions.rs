@@ -479,9 +479,14 @@ pub fn fitting_pairs(prj: &Project, d: &FunctionDef) -> bool {
 }
 
 /// The other end of the primary of a current transformer (P1 ↔ P2): the conductor
-/// passes through it.
-pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
-    (pin < 2 && s.pins.len() >= 2 && crate::parts::kind_of_symbol(&s.sym) == Some(FnKind::CurrentTransformer)).then(|| 1 - pin)
+/// passes through it. A symbol of the project may show the secondary alone or first (S1 S2, k l): no conductor.
+pub fn primary_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    if pin >= 2 || s.pins.len() < 2 || prj.symbol_kind(&s.sym) != Some(FnKind::CurrentTransformer) {
+        return None;
+    }
+    let def = prj.symbol(&s.sym)?;
+    let secondary = def.pins.iter().take(2).any(|p| p.label.starts_with(['S', 's', 'k', 'l']));
+    (!secondary).then(|| 1 - pin)
 }
 
 /// Property of a function: the conductor runs through the device in one piece ([`SymbolInst::conductor_passes`]).
@@ -659,11 +664,12 @@ pub fn of_symbol<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a FunctionDef
 
 /// The kind of function of a placed symbol, which says what the device is in calculations,
 /// checks and reports: that of the definition assigned to it (to its function, for a further
-/// placement), else that of its symbol; a generic definition says nothing about it.
+/// placement), else that of its symbol, also of one of the project ([`Project::symbol_kind`]); a generic definition says
+/// nothing about it.
 pub fn kind_of(prj: &Project, s: &SymbolInst) -> Option<FnKind> {
     let key = &prj.function_of(s).function_def;
     let assigned = if key.is_empty() { None } else { get(prj, key).map(|d| if d.kind == FnKind::Disconnector3 { d.settled_kind(&prj.symbol_table()) } else { d.kind }).filter(|k| *k != FnKind::Generic) };
-    assigned.or_else(|| crate::parts::kind_of_symbol(&s.sym))
+    assigned.or_else(|| prj.symbol_kind(&s.sym))
 }
 
 /// Whether a placed symbol has a residual current release by its function definition: a

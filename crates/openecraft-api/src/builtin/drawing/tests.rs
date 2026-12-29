@@ -1252,13 +1252,14 @@ fn cable_core_texts_are_placed_and_reset() {
 fn wire_settings_are_shown_and_changed() {
     let mut s = new_session();
     let shown = run(&mut s, "wire_settings", json!({})).unwrap();
-    assert_eq!(shown, json!({ "jump": "none", "jump_wire": "vertical", "tee": "dot", "reroute": false, "warn_moved": false, "source_by": "placement" }));
-    let changed = run(&mut s, "wire_settings", json!({ "jump": "Arc", "jump_wire": "horizontal", "tee": "large_dot", "reroute": true, "warn_moved": true })).unwrap();
-    assert_eq!(changed, json!({ "jump": "arc", "jump_wire": "horizontal", "tee": "large_dot", "reroute": true, "warn_moved": true, "source_by": "placement" }));
+    assert_eq!(shown, json!({ "jump": "none", "jump_wire": "vertical", "tee": "dot", "point_mark": "diamond", "reroute": false, "warn_moved": false, "source_by": "placement" }));
+    let changed = run(&mut s, "wire_settings", json!({ "jump": "Arc", "jump_wire": "horizontal", "tee": "large_dot", "point_mark": "stroke", "reroute": true, "warn_moved": true })).unwrap();
+    assert_eq!(changed, json!({ "jump": "arc", "jump_wire": "horizontal", "tee": "large_dot", "point_mark": "stroke", "reroute": true, "warn_moved": true, "source_by": "placement" }));
     let w = &s.project().unwrap().wire_settings;
     assert_eq!((w.jump, w.jump_wire, w.tee, w.reroute), (JumpStyle::Arc, JumpWire::Horizontal, TeeStyle::LargeDot, true));
     assert!(run(&mut s, "wire_settings", json!({ "jump": "loop" })).is_err());
     assert!(run(&mut s, "wire_settings", json!({ "tee": "ring" })).is_err());
+    assert!(run(&mut s, "wire_settings", json!({ "point_mark": "ring" })).is_err());
     assert_eq!(s.project().unwrap().wire_settings.jump, JumpStyle::Arc);
 }
 
@@ -4489,6 +4490,28 @@ fn a_value_typed_for_a_connection_keeps_its_cable_core() {
     assert_eq!(shown(&prj), ["RD", "-W1", "1"]);
 }
 
+/// F06.6: the commands of the definition points set the pair a connection asks for, and the list gives it.
+#[test]
+fn a_definition_point_names_the_pair_of_its_connection() {
+    let mut s = new_session();
+    for (symbol, tag, y) in [("no", "-S1", 40), ("coil", "-K1", 80)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap();
+    }
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 44], [100, 76]] })).unwrap()["ids"][0].clone();
+    let asked = |s: &mut Session| run(s, "list_connections", json!({})).unwrap()[0]["pair_asked"].clone();
+    assert_eq!(asked(&mut s), "");
+    let id = run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.5, "pair": "2" })).unwrap()["id"].clone();
+    assert_eq!(asked(&mut s), "2");
+    run(&mut s, "update_connections", json!({ "wires": [wire], "pair": "3" })).unwrap();
+    assert_eq!(asked(&mut s), "3");
+    for wrong in ["1 2", "-"] {
+        assert!(run(&mut s, "update_definition_points", json!({ "page": "1", "ids": [id], "pair": wrong })).unwrap_err().contains("one word"));
+    }
+    run(&mut s, "update_definition_points", json!({ "page": "1", "ids": [id], "pair": "" })).unwrap();
+    assert_eq!(asked(&mut s), "");
+    assert!(run(&mut s, "update_definition_points", json!({ "page": "1", "ids": [id], "number_only": true, "pair": "2" })).is_err());
+}
+
 /// F06.5: a definition point for the number only gives its connection nothing else and refuses other values; those of
 /// the connection, its cable core too, stay as they are, and a list writes them to another point.
 #[test]
@@ -4936,4 +4959,80 @@ fn a_coarse_page_grid_keeps_connections_rows_and_places() {
     let row = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "term", "x": 193, "y": 207, "count": 3, "pitch": 12})).unwrap();
     let xs: Vec<f64> = row["symbols"].as_array().unwrap().iter().map(|v| v["x"].as_f64().unwrap()).collect();
     assert_eq!((xs[1] - xs[0], xs[2] - xs[1]), (12.0, 12.0));
+}
+
+/// F12.3: a value set for a placed macro, also for one with placeholders alone, whose macro the project does not keep.
+#[test]
+fn a_placed_macro_takes_a_value_set_by_command() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].name.clone();
+    let m = json!({
+        "name": "Pump",
+        "clip": {
+            "symbols": [{"id": 1, "sym": "lamp", "tag": "-P90", "pins": ["1", "2"], "pos": {"x": 10, "y": 10}}],
+            "texts": [{"id": 2, "pos": {"x": 20, "y": 10}, "text": "{NAME} {POWER}", "size": 2.5}]
+        },
+        "value_sets": [{"name": "Large", "values": {"POWER": "5.5 kW"}}]
+    })
+    .to_string();
+    let placed = run(&mut s, "insert_macro", json!({"page": page, "macro": m, "x": 40, "y": 40, "values": {"NAME": "Feed", "POWER": "1 kW"}})).unwrap();
+    let id = placed["macro_box"].clone();
+    let texts = |s: &Session| s.project().unwrap().pages[1].texts.iter().map(|t| t.text.clone()).collect::<Vec<_>>();
+    let before = s.project().unwrap().clone();
+    assert!(run(&mut s, "set_macro_values", json!({"macro_box": id, "preset": "Large"})).is_err(), "without the macro");
+    assert!(run(&mut s, "set_macro_values", json!({"macro_box": id, "preset": "Small", "macro": m})).unwrap_err().contains("Small"));
+    assert!(run(&mut s, "set_macro_values", json!({"macro_box": id, "macro": m})).is_err(), "nothing to set");
+    assert_eq!(*s.project().unwrap(), before);
+    let done = run(&mut s, "set_macro_values", json!({"macro_box": id, "preset": "Large", "macro": m})).unwrap();
+    assert_eq!(done["values"], json!({"NAME": "Feed", "POWER": "5.5 kW"}));
+    assert!(texts(&s).contains(&"Feed 5.5 kW".to_string()));
+    // Values given too come first.
+    run(&mut s, "set_macro_values", json!({"macro_box": id, "preset": "Large", "values": {"NAME": "Drain", "POWER": "7.5 kW"}, "macro": m})).unwrap();
+    assert!(texts(&s).contains(&"Drain 7.5 kW".to_string()));
+    let (p, _) = crate::builtin::step_testing::setup();
+    crate::builtin::step_testing::step(&p, &before, "set_macro_values", json!({"macro_box": id, "preset": "Large", "macro": m}), true, &[before.pages[1].id]);
+}
+
+/// F12.4: items go into a macro box and out of it by command, and boxes are removed without their items.
+#[test]
+fn the_items_of_a_macro_box_are_set_by_command() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].name.clone();
+    let macro_of = |name: &str| json!({"name": name, "clip": {"symbols": [{"id": 1, "sym": "lamp", "tag": "-P90", "pins": ["1", "2"], "pos": {"x": 10, "y": 10}}, {"id": 2, "sym": "lamp", "tag": "-P91", "pins": ["1", "2"], "pos": {"x": 30, "y": 10}}]}}).to_string();
+    let place = |s: &mut Session, name: &str, y: i32| {
+        let placed = run(s, "insert_macro", json!({"page": page, "macro": macro_of(name), "x": 40, "y": y})).unwrap();
+        (placed["macro_box"].clone(), serde_json::from_value::<Vec<u64>>(placed["ids"].clone()).unwrap())
+    };
+    let ((a, in_a), (b, in_b)) = (place(&mut s, "A", 40), place(&mut s, "B", 200));
+    let ids = |s: &mut Session, of: &Value| -> BTreeSet<u64> {
+        let listed = run(s, "list_macro_boxes", json!({})).unwrap();
+        let found = listed.as_array().unwrap().iter().find(|x| x["id"] == *of).unwrap()["ids"].clone();
+        serde_json::from_value(found).unwrap()
+    };
+    let before = s.project().unwrap().clone();
+    let (p, _) = crate::builtin::step_testing::setup();
+    // An item is in one box: it leaves the other.
+    crate::builtin::step_testing::step(&p, &before, "set_macro_box_items", json!({"macro_box": a, "add": [in_b[0]]}), true, &[before.pages[1].id]);
+    assert_eq!(run(&mut s, "set_macro_box_items", json!({"macro_box": a, "add": [in_b[0]]})).unwrap()["changed"], 1);
+    assert_eq!((ids(&mut s, &a), ids(&mut s, &b)), ([in_a[0], in_a[1], in_b[0]].into(), [in_b[1]].into()));
+    run(&mut s, "set_macro_box_items", json!({"macro_box": a, "release": [in_a[0]]})).unwrap();
+    assert_eq!(ids(&mut s, &a), [in_a[1], in_b[0]].into());
+    let now = s.project().unwrap().clone();
+    assert_eq!(now.pages[1].symbols, before.pages[1].symbols, "nothing moves");
+    // Nothing left, an item that is not there, nothing asked.
+    for refused in [json!({"macro_box": b, "release": [in_b[1]]}), json!({"macro_box": a, "add": [in_b[1]]}), json!({"macro_box": a, "add": [999_999]}), json!({"macro_box": a})] {
+        assert!(run(&mut s, "set_macro_box_items", refused).is_err());
+    }
+    assert_eq!(*s.project().unwrap(), now);
+
+    assert!(run(&mut s, "remove_macro_boxes", json!({})).is_err());
+    assert_eq!(run(&mut s, "remove_macro_boxes", json!({"name": "B"})).unwrap(), json!({"removed": [b], "locked": 0}));
+    crate::builtin::step_testing::step(&p, &now, "remove_macro_boxes", json!({"macro_box": a}), true, &[now.pages[1].id]);
+    s.project_mut().unwrap().pages[1].locked = true;
+    assert_eq!(run(&mut s, "remove_macro_boxes", json!({"all": true})).unwrap(), json!({"removed": [], "locked": 1}));
+    assert!(run(&mut s, "remove_macro_boxes", json!({"macro_box": a})).is_err());
+    s.project_mut().unwrap().pages[1].locked = false;
+    run(&mut s, "remove_macro_boxes", json!({"all": true})).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!((prj.pages[1].macro_boxes.len(), prj.pages[1].symbols.len()), (0, before.pages[1].symbols.len()));
 }

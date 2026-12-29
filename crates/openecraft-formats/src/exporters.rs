@@ -7,7 +7,10 @@ use crate::page_files;
 use crate::page_image::{self, Format, Style, DEFAULT_WIDTH, QUALITIES, WIDTHS};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::translation::{language_name, with_language};
-use openecraft_core::exporters::{languages, marked, output, page_index, pages, selected_pages, text, with_harnesses, with_layout, HARNESSES, LANGUAGES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM, WORKING_SECTION};
+use crate::export3d::Format as Layout3d;
+use openecraft_core::exporters::{chosen_enclosures, languages, marked, output, page_index, pages, selected_pages, text, with_harnesses, with_layout, HARNESSES, LANGUAGES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM, WORKING_SECTION};
+use openecraft_core::collected_files;
+use openecraft_core::model::Project;
 use openecraft_core::charset::{Changed, Charset};
 use openecraft_core::frame::Paper;
 use openecraft_core::ext::{Export, Exported, Exporter, Registry};
@@ -17,7 +20,8 @@ use openecraft_harness_formats::harness_export::{processing_text, Source};
 use openecraft_harness_formats::wire_machines::{self, Texts};
 use openecraft_harness_formats::wire_record::{self, Wires};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_pdf::protect::{protect, Protection};
+use openecraft_pdf::linear::fast_web_view;
+use openecraft_pdf::protect::{protect, protect_for_web, Protection};
 
 const FILE: Param = optional("file", Kind::Str, tr_const!("File name written into the file header"));
 const PDFA: Param = optional("pdfa", Kind::Bool, tr_const!("PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)"));
@@ -50,11 +54,14 @@ const BOOKMARKS: Param = optional_values("bookmarks", tr_const!("Bookmarks by th
 const BOOKMARK_TEXT: Param = optional("bookmark_text", Kind::Str, tr_const!("Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)"));
 const READ_ONLY: Param = optional("read_only", Kind::Bool, tr_const!("The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)"));
 const PASSWORD: Param = optional("password", Kind::Str, tr_const!("Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)"));
+const FAST_WEB_VIEW: Param = optional("fast_web_view", Kind::Bool, tr_const!("Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first"));
+const SKIP_MISSING: Param = optional("skip_missing", Kind::Bool, tr_const!("Also when linked files are not collected in the project: they are left out (default: the export is refused)"));
 const DEVICES: Param = optional("device_pages", Kind::Bool, tr_const!("A page for every device on the exported pages, after them: its properties, its parts and a link to every place it is drawn at"));
 const DEVICE_FILTER: Param = optional("device_filter", Kind::Str, tr_const!("Only the devices whose tag matches, with device_pages: * and ? as placeholders, several separated by commas, e.g. *-K*, =A1* (default: all)"));
 const JUMP_CHAIN: Param = optional("jump_chain", Kind::Bool, tr_const!("Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)"));
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
-
+const ENCLOSURES: Param = optional("enclosures", Kind::Str, tr_const!("Enclosures to export, separated by commas, e.g. +CAB1, +CAB2 (default: all); they keep their places to each other"));
+const MODEL_TYPE: Param = optional_values("type", tr_const!("File type of the 3D files: step (default), gltf, iges, ifc, jt, parasolid or solidcraft"), &Layout3d::KEYS);
 
 /// What writes a wire machine list with the names and markings in the characters given.
 type WireMachine = fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, Wires, Option<&Charset>, Texts) -> Result<(String, Vec<Changed>), String>;
@@ -64,17 +71,43 @@ fn naming<'a>(a: &'a Args) -> page_files::Naming<'a> {
     page_files::Naming { folders: a.flag("folders"), pattern: a.str("file_name").unwrap_or_default().trim() }
 }
 
-/// The document `pdf` makes, protected as the arguments `read_only` and `password` say.
-fn protected(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Export, String> {
+/// The document `pdf` makes, protected and in the order the arguments `read_only`, `password` and `fast_web_view` say.
+fn finished(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Export, String> {
     let protection = Protection { read_only: a.flag("read_only"), password: a.str("password").unwrap_or_default() };
+    let web = a.flag("fast_web_view");
     if protection.is_none() {
-        return pdf().map(Export::Text);
+        let pdf = pdf()?;
+        return if web { fast_web_view(&pdf).map(Export::Binary) } else { Ok(Export::Text(pdf)) };
     }
     if a.flag("pdfa") {
         return Err(tr("A PDF/A document takes neither a password nor read-only output").into());
     }
     protection.check()?;
-    protect(&pdf()?, protection).map(Export::Binary)
+    let write = if web { protect_for_web } else { protect };
+    write(&pdf()?, protection).map(Export::Binary)
+}
+
+/// The PDF document of the arguments `a`, with links to the collected files `documents` beside it.
+fn pdf_document(prj: &Project, an: &Analysis, a: &Args, documents: &[(String, String)]) -> Result<String, String> {
+    let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim(), devices: a.flag("device_pages").then(|| a.str("device_filter").unwrap_or_default().trim()), jump_chain: a.flag("jump_chain"), documents };
+    let (pages, languages) = (selected_pages(prj, a)?, languages(prj, a)?);
+    if let Some(name) = page_files::unknown_placeholder(prj, options.bookmark_text) {
+        return Err(tr_fmt!("Unknown placeholder {} in the text of the bookmarks", name));
+    }
+    if let Some(filter) = options.devices.filter(|f| !f.is_empty() && device_pages::devices(an, &pages, f).next().is_none()) {
+        return Err(tr_fmt!("No device on the exported pages matches {}", filter));
+    }
+    if languages.is_empty() {
+        return marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)));
+    }
+    let parts: Result<Vec<_>, String> = languages.iter().map(|lang| {
+        with_language(prj, lang, |prj| {
+            let mut translated = Analysis::build(prj);
+            translated.set_reports(an.reports().iter().cloned());
+            marked(prj, &translated, a, |prj, an| Ok(crate::pdf::part(prj, an, &pages, options, language_name(lang))))
+        })
+    }).collect();
+    Ok(crate::pdf::document_of_parts(prj, parts?, options))
 }
 
 /// A wire machine list with the names and markings in the characters of the argument `charset`
@@ -86,7 +119,7 @@ fn wire_machine(accepts: fn() -> Charset, f: WireMachine) -> impl Fn(&openecraft
         let printed = |name: &str| a.str(name).unwrap_or_default().trim();
         let texts = Texts::new(printed("text_from"), printed("text_to"), printed("text_middle"))?;
         let (text, changed) = f(prj, an, wires, charset.as_ref(), texts)?;
-        Ok(Exported { content: Export::Text(text), changed })
+        Ok(Exported { content: Export::Text(text), changed, left_out: Vec::new() })
     }
 }
 
@@ -147,6 +180,16 @@ fn in_reference(prj: &openecraft_core::model::Project, a: &Args) -> Result<Optio
 
 fn file_name<'a>(a: &'a Args, default: &'a str) -> &'a str {
     a.str("file").filter(|f| !f.trim().is_empty()).unwrap_or(default)
+}
+
+/// The export of the panel layout in 3D as one file of a type.
+fn layout_3d(format: Layout3d) -> impl Fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, &Args) -> Result<Export, String> + Send + Sync + 'static {
+    move |prj, _, a| {
+        with_layout(prj)?;
+        let only = chosen_enclosures(prj, a.str("enclosures").unwrap_or_default())?;
+        let file = crate::export3d::layout(prj, format, only.as_deref(), file_name(a, &format!("panel.{}", format.extension())));
+        if format.is_text() { String::from_utf8(file).map(Export::Text).map_err(|e| e.to_string()) } else { Ok(Export::Binary(file)) }
+    }
 }
 
 /// The pictures of a type the arguments ask for.
@@ -219,7 +262,8 @@ const PLACES: &[(&str, &str)] = &[
     ("svg_zip", "png_zip"),
     ("pdf", "html"),
     ("pdf_zip", "pdf"),
-    ("dxf", "pdf_zip"),
+    ("pdf_documents", "pdf_zip"),
+    ("dxf", "pdf_documents"),
     ("dxf_zip", "dxf"),
     ("dwg", "dxf_zip"),
     ("dwg_zip", "dwg"),
@@ -236,7 +280,8 @@ const PLACES: &[(&str, &str)] = &[
     ("jt", "ifc"),
     ("parasolid", "jt"),
     ("solidcraft", "parasolid"),
-    ("kicad_netlist", "solidcraft"),
+    ("layout_3d_zip", "solidcraft"),
+    ("kicad_netlist", "layout_3d_zip"),
     ("kicad_symbols", "kicad_netlist"),
     ("freecad", "kicad_symbols"),
 ];
@@ -292,33 +337,27 @@ fn entries() -> Vec<Exporter> {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", naming(a), |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| protected(a, || {
-        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim(), devices: a.flag("device_pages").then(|| a.str("device_filter").unwrap_or_default().trim()), jump_chain: a.flag("jump_chain") };
-        let (pages, languages) = (selected_pages(prj, a)?, languages(prj, a)?);
-        if let Some(name) = page_files::unknown_placeholder(prj, options.bookmark_text) {
-            return Err(tr_fmt!("Unknown placeholder {} in the text of the bookmarks", name));
-        }
-        if let Some(filter) = options.devices.filter(|f| !f.is_empty() && device_pages::devices(an, &pages, f).next().is_none()) {
-            return Err(tr_fmt!("No device on the exported pages matches {}", filter));
-        }
-        if languages.is_empty() {
-            return marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)));
-        }
-        let parts: Result<Vec<_>, String> = languages.iter().map(|lang| {
-            with_language(prj, lang, |prj| {
-                let mut translated = Analysis::build(prj);
-                translated.set_reports(an.reports().iter().cloned());
-                marked(prj, &translated, a, |prj, an| Ok(crate::pdf::part(prj, an, &pages, options, language_name(lang))))
-            })
-        }).collect();
-        Ok(crate::pdf::document_of_parts(prj, parts?, options))
-    }))
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || pdf_document(prj, an, a, &[])))
     .own_languages()
     .exporter_with("pdf_zip", tr_const!("Pages as PDF documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, ..Default::default() };
         let pages = selected_pages(prj, a)?;
-        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| protected(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
+        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| finished(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
     })
+    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
+        let documents = page_files::documents(prj);
+        let missing = collected_files::missing(prj);
+        if !missing.is_empty() && !a.flag("skip_missing") {
+            return Err(tr_fmt!("Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)", missing.join(", ")));
+        }
+        let pdf = finished(a, || pdf_document(prj, an, a, &documents))?.into_bytes();
+        let mut left_out: Vec<String> = missing.iter().map(|link| tr_fmt!("The export lacks the linked file {}: it is not collected in the project", link)).collect();
+        if documents.is_empty() && missing.is_empty() {
+            left_out.push(tr("The project has no linked files collected in it").into());
+        }
+        Ok(Exported { content: Export::Binary(page_files::with_documents(prj, &pdf, &documents)?), changed: Vec::new(), left_out })
+    })
+    .own_languages()
     .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, with_dxf_style(vec![PAGE_OPT, WORKING_SECTION, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE]), text(|prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));
         let reference = in_reference(prj, a)?;
@@ -372,33 +411,19 @@ fn entries() -> Vec<Exporter> {
         with_harnesses(prj)?;
         crate::export3d::harness_solidcraft(prj, an, a.str("harness")).map(Export::Binary)
     })
-    .exporter_with("gltf", tr_const!("Panel layout in 3D (glTF)"), "gltf", false, vec![], text(|prj, _, _| {
+    .exporter_with("gltf", tr_const!("Panel layout in 3D (glTF)"), "gltf", false, vec![ENCLOSURES], layout_3d(Layout3d::Gltf))
+    .exporter_with("step", tr_const!("Panel layout in 3D (STEP)"), "stp", false, vec![ENCLOSURES, FILE], layout_3d(Layout3d::Step))
+    .exporter_with("iges", tr_const!("Panel layout in 3D (IGES)"), "igs", false, vec![ENCLOSURES, FILE], layout_3d(Layout3d::Iges))
+    .exporter_with("ifc", tr_const!("Panel layout in 3D (IFC)"), "ifc", false, vec![ENCLOSURES, FILE], layout_3d(Layout3d::Ifc))
+    .exporter_with("jt", tr_const!("Panel layout in 3D (JT)"), "jt", true, vec![ENCLOSURES], layout_3d(Layout3d::Jt))
+    .exporter_with("parasolid", tr_const!("Panel layout in 3D (Parasolid XT)"), "x_t", false, vec![ENCLOSURES], layout_3d(Layout3d::Parasolid))
+    .exporter_with("solidcraft", tr_const!("Panel layout in 3D (SolidCraft)"), "sc", true, vec![ENCLOSURES], layout_3d(Layout3d::SolidCraft))
+    .exporter_with("layout_3d_zip", tr_const!("Panel layout in 3D, a file per enclosure (ZIP)"), "zip", true, vec![MODEL_TYPE, ENCLOSURES], |prj, _, a| {
         with_layout(prj)?;
-        Ok(crate::export3d::gltf(prj))
-    }))
-    .exporter_with("step", tr_const!("Panel layout in 3D (STEP)"), "stp", false, vec![FILE], text(|prj, _, a| {
-        with_layout(prj)?;
-        Ok(crate::export3d::step(prj, file_name(a, "panel.stp")))
-    }))
-    .exporter_with("iges", tr_const!("Panel layout in 3D (IGES)"), "igs", false, vec![FILE], text(|prj, _, a| {
-        with_layout(prj)?;
-        Ok(crate::export3d::iges(prj, file_name(a, "panel.igs")))
-    }))
-    .exporter_with("ifc", tr_const!("Panel layout in 3D (IFC)"), "ifc", false, vec![FILE], text(|prj, _, a| {
-        with_layout(prj)?;
-        Ok(crate::export3d::ifc(prj, file_name(a, "panel.ifc")))
-    }))
-    .exporter_with("jt", tr_const!("Panel layout in 3D (JT)"), "jt", true, vec![], |prj, _, _| {
-        with_layout(prj)?;
-        Ok(Export::Binary(crate::export3d::jt(prj)))
-    })
-    .exporter_with("parasolid", tr_const!("Panel layout in 3D (Parasolid XT)"), "x_t", false, vec![], text(|prj, _, _| {
-        with_layout(prj)?;
-        Ok(crate::export3d::parasolid(prj))
-    }))
-    .exporter_with("solidcraft", tr_const!("Panel layout in 3D (SolidCraft)"), "sc", true, vec![], |prj, _, _| {
-        with_layout(prj)?;
-        Ok(Export::Binary(crate::export3d::solidcraft(prj)))
+        let key = a.str("type").filter(|t| !t.trim().is_empty()).unwrap_or("step");
+        let format = Layout3d::from_key(key).ok_or_else(|| tr_fmt!("Unknown type of 3D file {}, use {}", key, Layout3d::KEYS.join(", ")))?;
+        let only = chosen_enclosures(prj, a.str("enclosures").unwrap_or_default())?;
+        Ok(Export::Binary(page_files::archive(crate::export3d::files(prj, format, only.as_deref()))))
     })
     .exporter_with("kicad_netlist", tr_const!("KiCad netlist of the devices and potentials (.net)"), "net", false, vec![], text(|prj, an, _| Ok(openecraft_kicad::kicad::net::export(prj, an))))
     .exporter_with("kicad_symbols", tr_const!("KiCad symbol library (.kicad_sym)"), "kicad_sym", false, vec![ALL_SYMBOLS], text(|prj, _, a| Ok(openecraft_kicad::kicad::sym::export_project(prj, a.flag("all")))))

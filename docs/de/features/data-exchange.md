@@ -19,7 +19,9 @@ Hauptfunktion in der Zeichnung führt dorthin; `device_filter` nimmt nur die Bet
 `*-K*, =A1*`), auf Wunsch mit Links durch alle Stellen eines Betriebsmittels (`jump_chain`: ein Klick auf das linke Drittel
 eines Symbols führt zur nächsten Stelle, auf das rechte zur vorherigen, in der Mitte zur Hauptfunktion), auf Wunsch schreibgeschützt
 (`read_only`: Leseprogramme lehnen Änderungen und Kommentare ab, eine Regel und kein Schloss) oder mit einem Passwort zum
-Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf), **DXF** und **DWG**
+Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf) oder für die
+schnelle Webanzeige (`fast_web_view`: ein Leseprogramm zeigt die Seiten einer Datei auf einem Webserver, bevor es sie ganz
+geladen hat), **DXF** und **DWG**
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
@@ -57,7 +59,11 @@ Netze ein Flächenkörper) und **SolidCraft** (`.sc`, die Konstruktionen des par
 CAD SolidCraft; eine Komponente je Gehäuse mit einem Netzkörper je Element, Farben,
 Millimeter, z nach oben) –
 Wände, Tür, Montageplatte, Schienen, Kanäle, Sammelschienen und Betriebsmittel mit den
-3D-Modellen ihrer Artikel.
+3D-Modellen ihrer Artikel. In einem Projekt mit mehreren Gehäusen fragt der Export, welche davon geschrieben werden (*Gehäuse*,
+`enclosures`: ihre Namen, durch Kommas getrennt; ohne Angabe alle): Die gewählten behalten ihre Lage zueinander
+und beginnen im Ursprung, und die Datei nennt innen sie statt des Projekts (nicht bei IFC). *Schaltschrankaufbau in 3D, eine
+Datei je Gehäuse (ZIP)* (`layout_3d_zip`) schreibt jedes Gehäuse in eine eigene, nach ihm benannte Datei, im Ursprung und
+im Dateityp `type` (`step`, der Standard, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **DXF- / DWG-Import** (*Datei › Import › DXF / DWG als Seite importieren…*): alte Zeichnungen als Grafik
 auf einer neuen Schaltplanseite – Linien, Polylinien, Kreise, Bögen, Ellipsen, Splines,
 Texte, MTEXT, Blockreferenzen und Bemaßungen, in ihren Einheiten, auf die
@@ -78,6 +84,12 @@ auf (*Speichern*), übernimmt sie wieder aus der Liste und löscht sie. *Datei �
 *Exportprofile des Projekts* auf, und die Kommandozeile führt eines mit `export --profile Customer --path plan.pdf` aus.
 Ein Profil nennt eine Seite nur, wenn eine andere als die geöffnete eingetragen ist; eine leer gelassene Seite bedeutet
 alle Seiten. Ein Passwort wird nie aufbewahrt.
+
+Die Dateien, die die Links des Projekts nennen, gehen mit dem Export *PDF-Dokument mit seinen verlinkten Dokumenten (ZIP)*
+(`pdf_documents`) mit: das PDF und daneben ein Ordner `documents` mit den ins Projekt gesammelten Dateien
+(`collect_referenced_files`), zu denen die Links der Texte führen; die Dateien auf dem Datenträger werden nicht gelesen. Sind
+verlinkte Dateien nicht gesammelt, nennt der Export sie und erzeugt keine Datei; mit `skip_missing` lässt er sie weg und sagt,
+welche. Ein Passwort schützt das PDF, nicht die Dokumente daneben.
 
 **Eine Zeichnung auf der offenen Seite** (*Einfügen › Grafik › DXF / DWG…*): Eine DXF- oder
 DWG-Datei wird wie ein Bild mit dem nächsten Klick platziert. Ein Dialog zeigt zuerst ihre
@@ -343,13 +355,32 @@ nicht liest (mit ihrer Nummer, ihrer Häufigkeit und ihrem ersten Wert, sodass e
 auffällt), und die Datensätze neben den Seiten mit ihrem Namen. Eine Zeile springt zu ihrem Objekt oder
 ihrer Seite. Die Attribute der Datensätze selbst werden nicht aufgeführt.
 
-Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine Strukturtexte, und der
-Export verknüpft sie nicht mit den Texten; die Struktur der Seiten wird deshalb nicht importiert:
-Seiten behalten ihre Nummern, Geräte ihre einfachen Kennzeichen. Nur ein Gerät oder Kabel in einem
-Strukturkasten der Seite erhält dessen `=`- und `+`-Texte. Ein Kennzeichen unter zwei verschiedenen
-Strukturnummern lässt sich nicht unterscheiden: das erste behält es, die späteren bleiben ohne
+Ein Gerät oder Kabel hat die Struktur, die seine Funktion nennt (`=A1+CAB1.X1-K1`), sonst die `=`- und `+`-Texte des
+Strukturkastens der Seite, in dem sein Platz liegt. Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine
+Strukturtexte, und der Export verknüpft sie nicht mit den Texten; seine Seiten behalten daher nur ihre Nummern. Ein
+Kennzeichen ohne Struktur unter zwei verschiedenen Strukturnummern lässt sich nicht unterscheiden: das erste behält es, die späteren bleiben ohne
 Kennzeichen, und der Import zählt sie. Ein Kabel darunter wird gar nicht importiert. Über einen Unterbrechungspunkt der automatischen Verbindung
 des Exports werden keine Leitungen gezogen.
+
+## EPLAN-Projekte direkt öffnen
+
+Eine Sicherung eines EPLAN-Projekts (`.zw1`) wird ohne Export geöffnet: *Datei › Öffnen*, *Datei › Import › Projekt eines
+anderen Programms importieren…* oder `import_project --path plant.zw1` auf der Kommandozeile. OpenECraft liest die Datenbank
+des Projekts darin und macht daraus ein eigenes Projekt wie im Abschnitt oben, mit derselben Tabelle und demselben Bericht
+*Importbericht*. Das EPLAN-Projekt wird nur gelesen, nie geändert. Gegenüber einem Export kommen hinzu:
+
+- **Die Struktur der Seiten:** Funktion, Ort und Dokumentart (`=A1+CAB1&EFS`). Seitennummern zählen innerhalb davon; zwei
+  Seiten 1 unter verschiedenen Strukturen behalten also beide ihre Nummer.
+- **Die Symbole.** Die Geräte sind mit den Symbolbibliotheken gezeichnet, die im Projekt gespeichert sind, auch wo ein
+  Export ohne seine Stammdaten gespeichert wurde. Übernommen werden nur die Symbole, die seine Seiten verwenden; sie bleiben
+  im geöffneten Projekt.
+- **Die Blätter.** Eine Seite hat die Größe ihres Formulars; eine ohne Formular hat das, das die Einstellungen des Projekts nennen.
+- **Die Bilder** der Seiten, bis je 1 MB.
+
+Die Datenbank beschreibt ihre Tabellen und Felder selbst, daher wird nach keiner EPLAN-Version gefragt; erprobt ist EPLAN
+2026. Ein Projekt, das nicht zu seiner eigenen Beschreibung passt oder mit einem Passwort geschützt ist, wird mit einer
+Meldung abgelehnt, nie teilweise gelesen. Eine Sicherung darf entpackt bis zu 2 GB haben. Ein Symbol mit weniger
+Anschlusspunkten als seine Funktion zeigt die ersten.
 
 ## Autodesk Vault
 

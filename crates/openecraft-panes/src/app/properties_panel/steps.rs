@@ -248,8 +248,8 @@ pub enum Step {
     /// drawing plugin.
     SymbolInput { symbol: u64, name: String, value: Option<String> },
     /// Changes the values of a placed macro in place (none: not given any more) by the command `set_macro_values` of
-    /// the drawing plugin.
-    MacroValues { macro_box: u64, values: BTreeMap<String, Option<String>> },
+    /// the drawing plugin; `library` (JSON) has the macro when the project does not keep it.
+    MacroValues { macro_box: u64, values: BTreeMap<String, Option<String>>, library: Option<String> },
     /// Moves the function to the device with the complete tag.
     MoveToDevice { page: PageRef, symbol: u64, tag: String },
     RenumberContact { page: PageRef, symbol: u64 },
@@ -257,6 +257,8 @@ pub enum Step {
     /// Removes the part reference `id` with its accessories (roadmap 2.22).
     RemovePart { tag: String, id: u64 },
     AddAccessory { tag: String, number: String },
+    /// The terminals `ids` of the strip (none: all) take the part of the strip again, not one of their own.
+    StripPart { strip: String, ids: Option<Vec<u64>> },
     ApplyDesignations { tag: String },
     /// Runs the command `rename_symbol_device` of the devices plugin.
     RenameDevice { symbol: u64, tag: String },
@@ -530,14 +532,15 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         })
         .map(|()| None),
         Step::AddAccessory { tag, number } => edit_copy(session, "add_device_accessory", |prj| parts::add_accessory(prj, parts_db, &tag, &number, 1).map(|_| ())).map(|()| None),
+        Step::StripPart { strip, ids } => super::super::windows::set_terminal_part(session, parts_db, &strip, ids.as_deref(), None),
         Step::ApplyDesignations { tag } => edit_copy(session, "apply_part_designations", |prj| {
             parts::apply_designations(prj, Some(parts_db), &tag);
             Ok(())
         })
         .map(|()| None),
         Step::SymbolInput { symbol, name, value } => run_named(session, plugins, "set_symbol_inputs", serde_json::json!({ "id": symbol, "values": { name: value } })).map(|_| None),
-        Step::MacroValues { macro_box, values } => {
-            let done = run_named(session, plugins, "set_macro_values", serde_json::json!({ "macro_box": macro_box, "values": values }))?;
+        Step::MacroValues { macro_box, values, library } => {
+            let done = run_named(session, plugins, "set_macro_values", serde_json::json!({ "macro_box": macro_box, "values": values, "macro": library.unwrap_or_default() }))?;
             let title = |key: &str| properties::valid_key(&session.prj, key).map_or(key.to_string(), |d| d.title().to_string());
             let text = |o: &serde_json::Value, key: &str| o[key].as_str().unwrap_or_default().to_string();
             let lost: Vec<String> = done["overwritten"].as_array().into_iter().flatten().map(|o| format!("{} {}: {}", text(o, "device"), title(&text(o, "property")), text(o, "value")).trim().to_string()).collect();

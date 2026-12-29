@@ -186,6 +186,7 @@ All aspects (with product)	Kaikki aspektit (tuotteen kanssa)
 All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ovat jo piirikaaviossa
 All harnesses as KBL files (ZIP)	Kaikki johtosarjat KBL-tiedostoina (ZIP)
 All symbols of the library instead of those the project uses	Kaikki kirjaston symbolit projektin käyttämien sijaan
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Myös kun linkitettyjä tiedostoja ei ole koottu projektiin: ne jätetään pois (oletus: vienti hylätään)
 Ammeter	Virtamittari
 Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
@@ -901,6 +902,7 @@ Fan 1-phase	Puhallin, 1-vaiheinen
 Fan 3-phase	Puhallin, 3-vaiheinen
 Fan 3-phase, 6 terminals	Puhallin, 3-vaiheinen, 6 liitintä
 Fan\n5.5 kW	Puhallin\n5,5 kW
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Nopea verkkonäyttö: katseluohjelma näyttää verkkopalvelimella olevan PDF:n sivut lataamatta ensin koko tiedostoa
 Feeder 1	Lähtö 1
 Feeder 2	Lähtö 2
 Ferrule	Pääteholkki
@@ -1354,6 +1356,7 @@ Last page number in section	Osion viimeinen sivunumero
 Latching	Lukittuva
 Latitude is within ±90° and longitude within ±180°	Leveysaste on välillä ±90° ja pituusaste välillä ±180°
 Layers a viewer can switch (one per drawing layer or kind of line)	Tasot, joita katseluohjelma voi kytkeä (yksi piirustustasoa tai viivalajia kohden)
+Layout {}	Asettelu {}
 Lead time (days)	Toimitusaika (päivää)
 Leakage current	Vuotovirta
 Leakage line	Vuotolinja
@@ -1390,6 +1393,7 @@ Lines left by a move	Siirrosta jääneet viivat
 Lines of the type {} are drawn dashed.	Tyypin {} viivat piirretään katkoviivoina.
 Link {} joins two building entries of the same room	Yhteys {} yhdistää saman tilan kaksi läpivientiä
 Link {}: a building entry it joins no longer exists	Yhteys {}: yhdistettyä rakennuksen läpivientiä ei enää ole
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Linkitetyt tiedostot, joita ei ole koottu projektiin: {}. Kokoa ne ensin tai vie ilman niitä (skip_missing)
 Liquid level	Pinnankorkeus
 List of values	Arvoluettelo
 Lists of devices outside the pages bound to the device of their tag	Sivujen ulkopuoliset laiteluettelot sidottu tunnuksensa laitteeseen
@@ -1728,7 +1732,6 @@ Not a comparison: {}	Ei ole vertailu: {}
 Not a connection point: {}	Ei ole liitäntäpiste: {}
 Not a current in A: {}	Ei ole virta ampeereina (A): {}
 Not a git revision: {}	Ei git-revisio: {}
-Not a number	Ei ole luku
 Not a number: {}	Ei luku: {}
 Not a packed project	Ei pakattu projekti
 Not a plot style table	Ei ole piirtotyylitaulukko
@@ -1886,6 +1889,7 @@ PCT loop {}: devices not in the schematic yet: {}	Instrumentointipiiri {}: laitt
 PCT loops	Instrumentointipiirit
 PDF document	PDF-dokumentti
 PDF document (bookmarks, linked cross references)	PDF-asiakirja (kirjanmerkit, linkitetyt ristiviittaukset)
+PDF document with its linked documents (ZIP)	PDF-asiakirja ja siihen linkitetyt asiakirjat (ZIP)
 PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)	PDF/A-3b arkistointiin (fontit upotettuina, XMP-metatiedot, sRGB-tulostusprofiili)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-asiakirjat ja metatiedot (JSON)
@@ -2807,6 +2811,7 @@ Texts of further placements dropped, as their functions have others: {}	Lisäsij
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The DXF file contains nothing that can be imported	DXF-tiedosto ei sisällä mitään tuotavaa
+The DXF file is incomplete: its end is missing	DXF-tiedosto on vajaa: sen loppu puuttuu
 The EPLAN project export lists {} symbol libraries but has {} library blocks	EPLAN-projektivienti luettelee {} symbolikirjastoa, mutta sisältää {} kirjastolohkoa
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentissa ei ole OpenECraftin laitteita (objekteja, joilla on ominaisuus OEC_Tag)
 The ID {} ({}) is used more than once	Tunnusta {} ({}) käytetään useammin kuin kerran
@@ -2881,6 +2886,7 @@ The distribution cabinet of an apartment building with an 88 kWp PV system, buil
 The drawing has more than one symbol (block OEC_SYMBOL)	Piirustuksessa on useampi kuin yksi symboli (lohko OEC_SYMBOL)
 The drawing has more than {} MB	Piirustus on suurempi kuin {} Mt
 The drawing has more than {} objects	Piirustuksessa on yli {} objektia
+The drawing has more than {} points	Piirustuksessa on yli {} pistettä
 The drawing has no block named {}	Piirustuksessa ei ole lohkoa nimeltä {}
 The drawing has nothing in the area of the title block	Piirustuksessa ei ole mitään nimiön alueella
 The drawing of page {} cannot be read: {}	Sivun {} piirustusta ei voi lukea: {}
@@ -2891,6 +2897,7 @@ The edit would change the released pages {}: start the next revision to change t
 The embedded copy of the reference drawing is damaged	Viitepiirustuksen upotettu kopio on vioittunut
 The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
 The export holds no schematic pages	Vienti ei sisällä piirikaaviosivuja
+The export lacks the linked file {}: it is not collected in the project	Viennistä puuttuu linkitetty tiedosto {}: sitä ei ole koottu projektiin
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Vientiprofiili {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Tarkkailijan silmät ovat vähintään 300 mm lattian yläpuolella ja katon alapuolella korkeudella {} mm
 The file has no column {}	Tiedostossa ei ole saraketta {}
@@ -3024,6 +3031,7 @@ The project file {} is missing	Projektitiedosto {} puuttuu
 The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio päivältä {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektikansio on liian suuri päivittäiseen varmuuskopioon (yli {} Mt)
 The project has no harnesses	Projektissa ei ole johtosarjoja
+The project has no linked files collected in it	Projektiin ei ole koottu linkitettyjä tiedostoja
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project has no report blocks	Projektissa ei ole raporttilohkoja
 The project has several harnesses: {}	Projektissa on useita johtosarjoja: {}
@@ -3368,6 +3376,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Se
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Missä {} viittaukseen päättyvää johtoa jatkuu: mikään toisen lehden viittaus ei osoita takaisin
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Mikä viittaus jatkaa johtoa toisella lehdellä: {} viittausparia yhdistettiin järjestyksessään
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kuka hyväksyi viimeisimmän revision (tarkastus); {rev.2.approved_by}: sitä edellisen
+Whole drawing	Koko piirustus
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Kuvan leveys pikseleinä, 100–10000 (oletus: 2000)
 Winding connection	Käämityksen kytkentä
 Window or door contact	Ikkuna- tai ovikosketin

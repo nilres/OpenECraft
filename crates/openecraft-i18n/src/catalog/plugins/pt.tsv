@@ -825,7 +825,6 @@ Name of the revision style; empty: the built-in style	Nome do estilo de revisão
 Name of the revision the changes are marked since; empty: the last released one	Nome da revisão desde a qual as alterações são marcadas; vazio: a última liberada
 Name of the safety function to remove	Nome da função de segurança a remover
 Name of the scenario	Nome do cenário
-Name of the scheme	Nome do esquema
 Name of the scheme (empty: the selected one)	Nome do esquema (vazio: o selecionado)
 Name of the segment	Nome do segmento
 Name of the title block (with page_type: empty removes the choice)	Nome do selo (com page_type: vazio remove a escolha)
@@ -1119,7 +1118,7 @@ Project reports	Relatórios do projeto
 Project statistics	Estatísticas do projeto
 Project templates	Modelos de projeto
 Project views	Vistas do projeto
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projetos de outros programas abertos como projeto: Elektroplanung (.epr), exportações de projeto EPLAN (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Projetos de outros programas abertos como projeto: Elektroplanung (.epr), exportações de projeto EPLAN (.epj) e backups (.zw1)
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Definições de propriedade e de função, valores de propriedade e esquemas de posicionamento
 Property key	Chave da propriedade
@@ -1568,7 +1567,6 @@ Top edge in mm from the top of the title block area	Borda superior em mm a parti
 Top edge in the coordinates of the face it is parallel to, mm	Borda superior nas coordenadas da face à qual é paralelo, mm
 Top edge on the face in mm	Borda superior na face em mm
 Top edge on the mounting plate in mm	Borda superior na placa de montagem em mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Peso total dos gabinetes em kg: as suas próprias peças (corpo, paredes, base) e os dispositivos, trilhos, canaletas, barramentos e acessórios montados neles; peças sem peso e itens sem peça contam como 0 kg e são listados
 Translated line	Linha traduzida
 Turn about the origin in degrees, counter-clockwise	Rotação em torno da origem em graus, no sentido anti-horário
 Turn about the vertical in degrees, clockwise on the plan	Giro em torno da vertical em graus, no sentido horário na planta

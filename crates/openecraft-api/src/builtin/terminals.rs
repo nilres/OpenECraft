@@ -13,10 +13,12 @@ use openecraft_core::member_order::{self, Move, SortBy};
 use openecraft_core::model::member_numbering;
 use openecraft_core::model::{JumperKind, Project, StripReport};
 use openecraft_core::panel;
+use openecraft_core::parts::PartsDb;
 use openecraft_core::strip_accessories::{self, Place};
-use openecraft_core::strips::{self, ElementKind};
+use openecraft_core::strips::{self, area_parts, ElementKind};
 use openecraft_core::terminal_gen::{self, Pattern};
 use openecraft_core::terminal_join;
+use openecraft_core::terminal_optimize::{self, Class, Optimized, Options};
 use openecraft_core::terminal_sides;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -196,6 +198,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_terminal,
     },
     CtxSpec {
+        name: "set_terminal_part",
+        help: tr_const!("Gives terminals of a strip a part of their own, or the whole strip one part for all terminals; without a part they take the part of the strip again. The other terminals keep theirs"),
+        params: &[
+            STRIP,
+            optional("terminals", Kind::Str, tr_const!("Terminal designations separated by commas, or the keys of terminals on a level set on their symbols (3@2)")),
+            optional("ids", Kind::Ids, tr_const!("Ids of the terminal symbols (see get_strip), in place of or beside their designations")),
+            optional("whole_strip", Kind::Bool, tr_const!("For all terminals of the strip, in place of terminals or ids")),
+            optional("part", Kind::Str, tr_const!("Part number of the project or the built-in catalog; without it: the part of the strip again")),
+        ],
+        run: set_terminal_part,
+    },
+    CtxSpec {
         name: "set_jumper_kind",
         help: tr_const!("Sets how the terminals of a jumper are bridged"),
         params: &[STRIP, param("jumper", Kind::Int, tr_const!("Jumper number")).range(0, u32::MAX as i64), param_values("kind", tr_const!("plug_in, saddle, wire or busbar"), &JumperKind::KEYS)],
@@ -263,6 +277,26 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: split_terminals,
     },
     CtxSpec {
+        name: "optimize_terminals",
+        help: tr_const!("Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason"),
+        params: &[
+            STRIP,
+            optional("ids", Kind::Ids, tr_const!("Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces")),
+            optional("part", Kind::Str, tr_const!("Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs")),
+            optional("part_n", Kind::Str, tr_const!("Terminal part for the N terminals")),
+            optional("part_pe", Kind::Str, tr_const!("Terminal part for the PE terminals")),
+            optional("part_shield", Kind::Str, tr_const!("Terminal part for the shield terminals")),
+            optional("points", Kind::Int, tr_const!("Number of connection points of a terminal whose part names none")).range(1, MAX_POINTS),
+            optional("keep_designations", Kind::Bool, tr_const!("Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given")),
+            optional("keep_point_designations", Kind::Bool, tr_const!("Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared")),
+            optional("sort_connected", Kind::Bool, tr_const!("Puts the terminals that are connected with one another side by side on the strip (default); not on a strip whose areas have parts")),
+            optional("sort_pe", Kind::Bool, tr_const!("Also the PE terminals (default: they stay where they are)")),
+            NUMBER_SCHEME,
+            optional("dry_run", Kind::Bool, tr_const!("Only lists what would change, nothing is changed")),
+        ],
+        run: optimize_terminals,
+    },
+    CtxSpec {
         name: "add_strip_accessory",
         help: tr_const!("Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip"),
         params: &[STRIP, param("part", Kind::Str, tr_const!("Part number of the accessory, a part of the project or the built-in catalog")), ACCESSORY_TERMINAL, ACCESSORY_BEFORE],
@@ -289,8 +323,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_area_part",
         help: tr_const!("Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one"),
-        params: &[STRIP, param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX), param("part", Kind::Str, tr_const!("Part number of a terminal part; empty: the area has the parts of the strip"))],
+        params: &[
+            STRIP,
+            param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX),
+            param("part", Kind::Str, tr_const!("Part number of a terminal part; empty: the area has the parts of the strip")),
+            optional("designations", Kind::Bool, tr_const!("Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)")),
+        ],
         run: set_area_part,
+    },
+    CtxSpec {
+        name: "list_area_parts",
+        help: tr_const!("Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part"),
+        params: &[STRIP, param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX), optional("all", Kind::Bool, tr_const!("Also the terminal parts that do not fit, with the reason"))],
+        run: |c, a| list_area_parts(c.project(), a),
     },
     CtxSpec {
         name: "set_terminals_open",
@@ -480,6 +525,8 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let layout = strips::strip_layout(prj, strip);
     // The blocks on the rail by the keys of their terminals, bottom level first.
     let blocks: Vec<Vec<&str>> = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_))).map(|e| e.designations()).collect();
+    // The terminals stand on the rail in the order of the blocks.
+    let mut own = strips::own_parts::blocks(prj, strip).into_iter().map(|b| b.own);
     let rail: Vec<Value> = layout
         .iter()
         .map(|e| {
@@ -491,7 +538,7 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
                 ElementKind::Accessory(_) => "accessory",
             };
             let block = matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)).then(|| e.kind.title());
-            json!({ "kind": kind, "block": block, "terminals": e.designations(), "part": e.part, "width_mm": e.width })
+            json!({ "kind": kind, "block": block, "terminals": e.designations(), "part": e.part, "own_part": matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && own.next().unwrap_or_default(), "width_mm": e.width })
         })
         .collect();
     let jumpers: Vec<Value> = strips::strip_jumpers(prj, strip)
@@ -559,6 +606,36 @@ fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             Ok::<(), String>(())
         })?;
         get_strip(prj, a)
+    })
+}
+
+fn set_terminal_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let list = strips::terminals(prj, &strip);
+        let mut ids = a.ids("ids");
+        for name in a.str("terminals").unwrap_or_default().split(',').map(str::trim).filter(|n| !n.is_empty()) {
+            let before = ids.len();
+            ids.extend(list.iter().filter(|t| t.key == name).map(|t| t.id));
+            if ids.len() == before {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No terminal {} on strip {}", name, strip)));
+            }
+        }
+        let whole = a.flag("whole_strip");
+        if whole != ids.is_empty() {
+            return Err(tr("Name the terminals (terminals or ids) or set whole_strip, not both").into());
+        }
+        let db = super::devices::accessory_db();
+        let part = a.str("part").map(str::trim).filter(|p| !p.is_empty());
+        if let Some(number) = part.filter(|n| openecraft_core::parts::find_part(prj, Some(&db), n).is_none()) {
+            return Err(super::devices::unknown_part(Some(prj), number, None));
+        }
+        let others = panel::set_terminal_part(prj, &db, &strip, (!whole).then_some(&ids[..]), part)?;
+        let mut out = get_strip(prj, a)?;
+        // Terminals without a part of their own that took the new one as that of the strip.
+        out["also_changed"] = json!(others);
+        Ok(out)
     })
 }
 
@@ -699,6 +776,52 @@ fn split_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The most connection points a terminal can be given by hand.
+const MAX_POINTS: i64 = 100;
+
+fn optimize_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let options = optimize_options(ctx.project(), a)?;
+    let run = |prj: &mut Project| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let an = Analysis::build(prj);
+        panel::refitting(prj, &strip, |prj| terminal_optimize::optimize(prj, &PartsDb::default(), (&an.netlist, &an.connections), &strip, &a.ids("ids"), &options))
+    };
+    let told = |done: &Optimized, out: &mut Value| {
+        out["optimized"] = done.made.iter().map(|m| json!({ "id": m.id, "key": m.key, "was": m.was, "drawings": m.drawings, "points": m.points, "part": m.part, "changed": m.changed })).collect();
+        out["jumpers_made"] = json!(done.new_jumpers);
+        out["order_changed"] = json!(done.sorted);
+        out["left_out"] = done.left.iter().map(|l| json!({ "id": l.id, "key": l.key, "reason": l.why })).collect();
+    };
+    if a.flag("dry_run") {
+        let mut copy = ctx.project().clone();
+        let mut out = json!({ "strip": strip_tag(&copy, a) });
+        told(&run(&mut copy)?, &mut out);
+        return Ok(out);
+    }
+    ctx.edit(|prj| {
+        let done = run(prj)?;
+        let mut out = get_strip(prj, a)?;
+        told(&done, &mut out);
+        Ok(out)
+    })
+}
+
+fn optimize_options(prj: &Project, a: &Args) -> Result<Options, String> {
+    let given = |name: &str| a.value(name).and_then(Value::as_bool);
+    let parts = [("part", Class::Normal), ("part_n", Class::N), ("part_pe", Class::Pe), ("part_shield", Class::Shield)];
+    let standard = Options::default();
+    Ok(Options {
+        parts: parts.into_iter().filter_map(|(name, class)| Some((class, a.str(name)?.trim().to_string()))).filter(|(_, n)| !n.is_empty()).collect(),
+        points: int_in(a, "points", 1, MAX_POINTS)?.map(|n| n as usize),
+        keep_designations: given("keep_designations").unwrap_or(standard.keep_designations),
+        keep_points: given("keep_point_designations").unwrap_or(standard.keep_points),
+        unite: given("sort_connected").unwrap_or(standard.unite),
+        unite_pe: given("sort_pe").unwrap_or(standard.unite_pe),
+        rule: numbering(prj, a)?,
+    })
+}
+
 fn accessory_index(a: &Args) -> usize {
     a.int("accessory").and_then(|n| usize::try_from(n).ok()).unwrap_or_default().wrapping_sub(1)
 }
@@ -730,8 +853,33 @@ fn set_area_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         existing(prj, &strip)?;
         let id = a.int("id").unwrap_or_default() as u64;
         panel::refitting(prj, &strip, |prj| strips::areas::set_part(prj, &strip, id, a.req("part")))?;
-        get_strip(prj, a)
+        let had = if a.flag("designations") { area_parts::take_points(prj, &strip, id)? } else { Vec::new() };
+        let mut out = get_strip(prj, a)?;
+        if a.flag("designations") {
+            out["replaced"] = had.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
+        }
+        Ok(out)
     })
+}
+
+fn list_area_parts(prj: &Project, a: &Args) -> Result<Value, String> {
+    let strip = strip_tag(prj, a);
+    existing(prj, &strip)?;
+    let area = area_parts::area_from(prj, &strip, a.int("id").unwrap_or_default() as u64)?;
+    let wanted = area_parts::wanted(prj, &area);
+    let (mut fitting, mut others) = (Vec::new(), Vec::new());
+    for p in openecraft_core::parts::group_choices(&prj.parts, None, "Terminals").into_iter().filter(|p| strips::is_terminal_part(p)) {
+        match wanted.fits(p) {
+            Ok(open) => fitting.push(json!({ "part": p.number, "description": p.description, "open": open })),
+            Err(why) => others.push(json!({ "part": p.number, "description": p.description, "reason": why })),
+        }
+    }
+    let keys: Vec<&str> = area.terminals.iter().map(|t| t.key.as_str()).collect();
+    let mut out = json!({ "strip": strip, "terminals": keys, "part": area.part, "parts": fitting });
+    if a.flag("all") {
+        out["not_fitting"] = json!(others);
+    }
+    Ok(out)
 }
 
 fn set_terminals_open(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

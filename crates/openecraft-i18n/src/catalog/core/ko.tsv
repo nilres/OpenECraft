@@ -111,6 +111,7 @@ Align right	오른쪽 맞춤
 Align top	위쪽 맞춤
 All aspects (with product)	모든 측면(제품 포함)
 All devices of page {} are in the schematic already	{} 페이지의 모든 장치가 이미 회로도에 있습니다
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	연결된 파일이 프로젝트에 수집되지 않은 경우에도: 해당 파일은 제외됩니다 (기본값: 내보내기를 하지 않음)
 Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
 Ampere	암페어
@@ -690,6 +691,7 @@ Fail-safe	페일 세이프
 Fan 1-phase	단상 팬
 Fan 3-phase	3상 팬
 Fan 3-phase, 6 terminals	3상 팬, 단자 6개
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	빠른 웹 보기: 전체 파일을 먼저 불러오지 않고 웹 서버에 있는 PDF의 페이지를 표시합니다
 Feeder 1	피더 1
 Feeder 2	피더 2
 Ferrule	페룰
@@ -1025,6 +1027,7 @@ Last edited by	마지막 편집자
 Last inspection	최종 점검
 Latching	래칭
 Latitude is within ±90° and longitude within ±180°	위도는 ±90°, 경도는 ±180° 이내입니다
+Layout {}	레이아웃 {}
 Lead time (days)	리드 타임(일)
 Leakage current	누설 전류
 Leakage line	누유 라인
@@ -1055,6 +1058,7 @@ Limit switch NO (NFPA)	리밋 스위치 a접점(NFPA)
 Line reactor	라인 리액터
 Linear motor 3-phase	3상 리니어 모터
 Lines of the type {} are drawn dashed.	{} 유형의 선은 파선으로 그려집니다.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	프로젝트에 수집되지 않은 연결된 파일: {}. 먼저 수집하거나 해당 파일 없이 내보내세요 (skip_missing)
 List of values	값 목록
 Lists of devices outside the pages bound to the device of their tag	페이지 밖의 장치 목록을 태그의 장치에 연결했습니다
 Literal braces	중괄호(리터럴)
@@ -1446,6 +1450,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT 루프 {}: 아직 회로�
 PCT loops	PCT 루프
 PDF document	PDF 문서
 PDF document (bookmarks, linked cross references)	PDF 문서(책갈피, 링크된 상호 참조)
+PDF document with its linked documents (ZIP)	PDF 문서와 연결된 문서 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM 문서 및 메타데이터(JSON)
 PE	PE
@@ -2197,6 +2202,7 @@ Texts of further placements dropped, as their functions have others: {}	기능�
 Texts of symbols that show a parameter of the placed symbol	배치된 심볼의 매개 변수를 표시하는 심볼 텍스트
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 매크로 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The DXF file contains nothing that can be imported	DXF 파일에 가져올 수 있는 내용이 없습니다
+The DXF file is incomplete: its end is missing	DXF 파일이 완전하지 않습니다: 끝이 없습니다
 The ID {} ({}) is used more than once	ID {} ({})이(가) 두 번 이상 사용되었습니다
 The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF를 읽고 인쇄하고 복사할 수 있지만 변경하거나 주석을 달 수 없음. 읽기 프로그램이 지키는 규칙이며 잠금은 아님 (pdfa와 함께 사용 불가)
 The PDF has no pages that can be read	PDF에 읽을 수 있는 페이지가 없습니다
@@ -2226,9 +2232,11 @@ The coordinates of the reference point {} are not valid	기준점 {}의 좌표�
 The corners of the plot boundary must be numbers	부지 경계의 꼭짓점은 숫자여야 합니다
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	부지의 주광이 한 시점으로 설정되었지만 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	데모 프로젝트: PLC 입력 및 출력, 레일, 덕트, 도어 장치가 있는 외함 배치도, 도어 하네스 및 모터 케이블.
+The drawing has more than {} points	도면의 점이 {}개를 넘습니다
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	시트 {}개의 도면이 페이지의 도면 영역보다 큽니다: 맞춤 옵션이 도면을 축소합니다
 The embedded copy of the reference drawing is damaged	참조 도면의 포함된 사본이 손상되었습니다
 The embedded document {} is damaged	포함된 문서 {}이(가) 손상되었습니다
+The export lacks the linked file {}: it is not collected in the project	내보내기에 연결된 파일 {}이(가) 없습니다. 프로젝트에 수집되지 않았습니다
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	내보내기 프로필 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	관찰자의 눈은 바닥에서 300 mm 이상, 천장 아래 {} mm에 있어야 합니다
 The file is damaged or not a project of Elektroplanung	파일이 손상되었거나 Elektroplanung 프로젝트가 아닙니다
@@ -2310,6 +2318,7 @@ The project cannot send its library items to its own folder	프로젝트는 자�
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
 The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)
+The project has no linked files collected in it	프로젝트에 수집된 연결된 파일이 없습니다
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
 The project has no report blocks	프로젝트에 보고서 블록이 없습니다
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	이 프로젝트는 파일 형식 {}이며 더 새로운 버전의 OpenECraft로 작성되었습니다. 이 버전({})은 파일 형식 {}까지 열 수 있습니다. 열려면 OpenECraft를 업데이트하세요.
@@ -2573,6 +2582,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	�
 Where {} wires that end on a reference continue: no reference of the other sheet points back	참조에서 끝나는 전선 {}개가 이어지는 곳: 다른 시트에 되돌아오는 참조가 없습니다
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	다른 시트에서 어느 참조가 전선을 계속하는지: 참조 {}쌍을 순서대로 연결했습니다
 Who approved the last revision (review); {rev.2.approved_by}: the one before	마지막 개정 승인자(검토). {rev.2.approved_by}: 그 이전
+Whole drawing	전체 도면
 Winding connection	권선 결선
 Wire assigned to unknown cable {}	알 수 없는 케이블 {}에 지정된 전선
 Wire colour GNYE is reserved for protective conductors ({})	전선 색상 GNYE는 보호 도체 전용입니다({})

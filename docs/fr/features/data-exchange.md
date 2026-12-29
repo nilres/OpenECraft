@@ -21,7 +21,9 @@ fonction principale dans le dessin y mène ; `device_filter` ne prend que les ap
 `*-K*, =A1*`), sur demande avec des liens à travers tous les endroits d'un appareil (`jump_chain` : un clic sur le tiers
 gauche d'un symbole mène à l'endroit suivant, sur le tiers droit au précédent, au milieu à la fonction principale),
 sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
-verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais),
+verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais)
+ou pour l'affichage web rapide (`fast_web_view` : un lecteur montre les pages d'un fichier sur un serveur web avant de l'avoir
+chargé en entier),
 **DXF** et **DWG** (AutoCAD 2004 en millimètres, le même dessin : calques par type,
 types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
@@ -63,7 +65,11 @@ ouverts un corps surfacique) et **SolidCraft** (`.sc`, les conceptions de la CAO
 paramétrique SolidCraft ; un composant par armoire avec un corps maillé par élément,
 couleurs, millimètres, z vers le haut) –
 parois, porte, plaque de montage, rails, goulottes, jeux de barres et appareils avec
-les modèles 3D de leurs articles.
+les modèles 3D de leurs articles. Dans un projet à plusieurs armoires, l'export demande lesquelles écrire (*Enveloppes*,
+`enclosures` : leurs noms, séparés par des virgules ; sans indication toutes) : les armoires choisies gardent leur position
+l'une par rapport à l'autre et commencent à l'origine, et le fichier porte à l'intérieur leur nom au lieu de celui du projet (pas en IFC).
+*Implantation d'armoire en 3D, un fichier par armoire (ZIP)* (`layout_3d_zip`) écrit chaque armoire dans un fichier à elle, à
+l'origine et à son nom, du type de fichier `type` (`step`, par défaut, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **Import DXF / DWG** (*Fichier › Import › Importer un DXF / DWG comme page…*) : les anciens dessins comme graphiques
 sur une nouvelle page de schéma – lignes, polylignes, cercles, arcs, ellipses,
 splines, textes, MTEXT, références de blocs et cotes, dans leurs unités, réduits à la
@@ -85,6 +91,12 @@ sous un nom (*Enregistrer*), les reprend depuis la liste et les supprime. *Fichi
 *Profils d'exportation du projet* et la ligne de commande en exécute un avec `export --profile Customer --path plan.pdf`.
 Un profil ne nomme une page que si une autre que la page ouverte est saisie ; une page laissée vide signifie toutes les
 pages. Un mot de passe n'est jamais conservé.
+
+Les fichiers que nomment les liens du projet accompagnent l'export *Document PDF avec ses documents liés (ZIP)*
+(`pdf_documents`) : le PDF et à côté un dossier `documents` avec les fichiers collectés dans le projet
+(`collect_referenced_files`), auxquels mènent les liens des textes ; les fichiers du disque ne sont pas lus. Si des fichiers
+liés ne sont pas collectés, l'export les nomme et ne crée aucun fichier ; avec `skip_missing`, il les laisse de côté et dit
+lesquels. Un mot de passe protège le PDF, pas les documents à côté.
 
 **Un dessin sur la page ouverte** (*Insertion › Graphiques › DXF / DWG…*) : un fichier DXF ou
 DWG se place comme une image, au clic suivant. Une boîte de dialogue montre d'abord sa taille
@@ -356,13 +368,32 @@ ne lit pas (par son numéro, avec sa fréquence et sa première valeur, si bien 
 perdu se remarque) et les enregistrements hors des pages par leur nom. Une ligne mène à son objet ou à
 sa page. Les attributs des enregistrements eux-mêmes ne sont pas listés.
 
-Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne sont pas des textes de
-structure, et l'export ne les relie pas aux textes ; la structure des pages n'est donc pas
-importée : les pages gardent leurs numéros et les appareils leurs repères simples. Seul un appareil
-ou un câble dans un cadre de structure de la page prend les textes `=` et `+` du cadre. Un repère sous deux
-numéros de structure différents ne peut pas être distingué : le premier le garde, les suivants
+Un appareil ou un câble a la structure que sa fonction nomme (`=A1+CAB1.X1-K1`), sinon les textes `=` et `+` du cadre de
+structure de la page où se trouve son emplacement. Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne
+sont pas des textes de structure, et l'export ne les relie pas aux textes ; ses pages gardent donc seulement leurs numéros. Un
+repère sans structure sous deux numéros de structure différents ne peut pas être distingué : le premier le garde, les suivants
 restent sans repère, et l'import les compte. Un câble parmi eux n'est pas importé du tout. Aucun fil n'est tracé à travers un point
 d'interruption de connexion automatique de l'export.
+
+## Projets EPLAN ouverts directement
+
+Une sauvegarde d'un projet EPLAN (`.zw1`) s'ouvre sans export : *Fichier › Ouvrir*, *Fichier › Importer › Importer le projet
+d'un autre programme…*, ou `import_project --path plant.zw1` en ligne de commande. OpenECraft lit la base de données du projet
+qu'elle contient et en fait un projet à part comme à la section ci-dessus, avec le même tableau et le même rapport
+*Rapport d'importation*. Le projet EPLAN est seulement lu, jamais modifié. Par rapport à un export s'ajoutent :
+
+- **La structure des pages :** fonction, emplacement et type de document (`=A1+CAB1&EFS`). Les numéros de page comptent dans
+  celle-ci ; deux pages 1 sous des structures différentes gardent donc toutes deux leur numéro.
+- **Les symboles.** Les appareils sont dessinés avec les bibliothèques de symboles enregistrées dans le projet, même là où un
+  export a été enregistré sans ses données de base. Seuls les symboles utilisés par ses pages sont repris ; ils restent dans
+  le projet ouvert.
+- **Les feuilles.** Une page a la taille de son formulaire ; une page sans formulaire a celui que nomment les paramètres du projet.
+- **Les images** des pages, jusqu'à 1 Mo chacune.
+
+La base de données décrit elle-même ses tables et ses champs, aucune version d'EPLAN n'est donc demandée ; l'essai a été fait
+avec EPLAN 2026. Un projet qui ne correspond pas à sa propre description, ou protégé par un mot de passe, est refusé avec un
+message, jamais lu en partie. Une sauvegarde peut avoir jusqu'à 2 Go décompressée. Un symbole avec moins de points de
+connexion que sa fonction montre les premiers.
 
 ## Autodesk Vault
 

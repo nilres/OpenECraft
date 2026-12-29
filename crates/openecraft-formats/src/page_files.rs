@@ -3,7 +3,7 @@
 
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Group, Level};
-use openecraft_core::{forms, projects, properties, zip};
+use openecraft_core::{collected_files, forms, projects, properties, zip};
 use openecraft_i18n::tr_fmt;
 use std::collections::{HashMap, HashSet};
 
@@ -47,6 +47,47 @@ pub fn zip(prj: &Project, pages: &[usize], ext: &str, naming: Naming, content: i
         archive.add(name, &content(page)?);
     }
     Ok(archive.finish())
+}
+
+/// The collected files a link of the project names: name and path in an archive beside a document (`documents/plan.pdf`).
+/// None twice, and none outside the folder, whatever the project calls them.
+pub fn documents(prj: &Project) -> Vec<(String, String)> {
+    let mut taken = HashSet::new();
+    let mut out = Vec::new();
+    let linked = collected_files::linked(prj);
+    for doc in prj.collected_files.iter().filter(|d| linked.contains(d.name.as_str())) {
+        let (stem, ext) = doc.name.rsplit_once('.').filter(|(stem, _)| !stem.is_empty()).unwrap_or((&doc.name, ""));
+        let ext: String = ext.chars().filter(|c| c.is_ascii_alphanumeric()).collect();
+        let named = |stem: &str| if ext.is_empty() { projects::file_stem(stem) } else { projects::file_name(stem, &ext) };
+        let mut name = named(stem);
+        let mut n = 2;
+        while !taken.insert(name.to_lowercase()) {
+            name = named(&format!("{stem} ({n})"));
+            n += 1;
+        }
+        out.push((doc.name.clone(), format!("documents/{name}")));
+    }
+    out
+}
+
+/// The document `pdf` of the project with the collected files `documents` beside it.
+pub fn with_documents(prj: &Project, pdf: &[u8], documents: &[(String, String)]) -> Result<Vec<u8>, String> {
+    let mut archive = zip::ZipWriter::new(&prj.info.date);
+    archive.add(&projects::file_name(&prj.info.name, "pdf"), pdf);
+    for (name, path) in documents {
+        let doc = prj.collected_files.iter().find(|d| &d.name == name).ok_or_else(|| tr_fmt!("The project has no collected file {}", name))?;
+        archive.add(path, &doc.bytes()?);
+    }
+    Ok(archive.finish())
+}
+
+/// Files by name in a ZIP archive without a date: the same files give the same archive.
+pub fn archive(files: impl Iterator<Item = (String, Vec<u8>)>) -> Vec<u8> {
+    let mut archive = zip::ZipWriter::new("");
+    for (name, content) in files {
+        archive.add(&name, &content);
+    }
+    archive.finish()
 }
 
 /// A file name per page from its full name (`=A1+CAB1/3` → `=A1+CAB1_3.dxf`) or the pattern, with folders below the

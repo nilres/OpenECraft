@@ -394,10 +394,16 @@ texts are added and dragged.
 operator (*contains*, *is* with `*`, `?` and alternatives such as `K*; Q?`, *less than*,
 *greater than*, *is empty*) and value, each also negated, of which all or one have to hold. *Add
 bracket* puts further lines in the place of one, with a choice of all or one of their own, so
-that `A and (B or C)` can be said. The check box before a line or a bracket switches it off; it
+that `A and (B or C)` can be said. *…* after the value offers the values the property has in the
+project, with the number of objects; *is* takes several of them. In a project with target languages a
+line can ask in one of them: it reads the translations of the dictionary, and *is empty* then finds
+the texts without one. The check box before a line or a bracket switches it off; it
 stays in the filter without effect. A
 built-in view is stored as a filtered copy in the project. A filter the lines cannot say is
-edited as an expression. Command: `set_view_filter`.
+edited as an expression. *Save scheme* keeps a filter under a name for every project of yours;
+*Choose a scheme* brings it back, *Export…* and *Import…* pass it on as a file, and an import
+replaces no scheme of yours. Commands: `set_view_filter`, `list_view_values`,
+`view_filter_scheme`.
 
 ![The graphical form of the terminal diagram with end brackets, end plates and the targets of every terminal](../images/terminal-diagram.png)
 
@@ -500,7 +506,8 @@ may share a number (`&EFS/1`, `&EMA/1`). The check
 points run from page to page, about a point set to incoming on the first page of its name
 or to outgoing on the last, and about one whose next (or previous) page of the name has no
 point that comes in (goes out) there; the points of the first page count as going out and
-those of the last as coming in, whatever their arrows. Interruption points without a counterpart and
+those of the last as coming in, whatever their arrows, unless that page has points of both
+directions: then one that goes on from the last page has no counterpart yet. Interruption points without a counterpart and
 symbols that are not defined are reported by the check *Devices and connection points*.
 
 **Syntax of the device tags** (`tag_syntax`). Settings say which characters the structure

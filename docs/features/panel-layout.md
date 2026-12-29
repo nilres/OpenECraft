@@ -380,7 +380,9 @@ of every face with its letter, its dimensions from the bottom left corner of the
 (`Mounting holes: Ø6: …`) where the plate takes tapped holes is a *Through hole*. A page *Drilling pattern* of an enclosure
 (*New drilling pattern page*, `add_page kind=drilling enclosure=+CAB1`) draws its faces
 with their holes and cutouts at one scale, dimensioned from that corner, with the kinds
-of holes and cutouts and their counts beside them.
+of holes and cutouts and their counts beside them. The report *Cutout legend* (`cutout_legend`)
+lists the cutouts alone, each with its letter on that page, its shape, its middle from the bottom left corner of the face,
+its width and height before it is turned, corner radius, turn and the item it is for; a free outline has the size of its bounding box.
 
 A double door (see [Enclosure door](#enclosure-door)) is drilled leaf by leaf: the
 report, the page and the *NC data* take each leaf as a sheet of its own, dimensioned
@@ -535,8 +537,15 @@ length (by the metre for a part sold by the metre, otherwise in pieces of the pa
 length). Parts without a weight and items without a part count as 0 kg and are listed
 below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
 enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
-hardware, rail standoffs, busbar holders and the wires and cables inside are not
-counted, and a device placed in several enclosures counts in full in each.
+hardware, rail standoffs, busbar holders and tubes are not counted, and a device placed
+in several enclosures counts in full in each.
+
+Copper bars made for the enclosure count with their volume, less the holes.
+Routed wires and cables count with their length in the enclosure: a wire with the weight
+of the part its definition point names, a cable with its property *Cable weight* (kg/km),
+otherwise with its part. The weight of a part sold by the metre is that of one metre.
+Nothing is estimated: wires and cables without a weight count as 0 kg, and their number
+and length are shown below the figure. What is not routed is not counted.
 
 ## Line-ups
 

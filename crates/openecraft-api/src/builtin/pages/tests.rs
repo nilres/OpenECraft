@@ -238,6 +238,21 @@ fn list_cross_references_names_the_devices_of_the_panel_layout() {
 }
 
 #[test]
+fn list_cross_references_tells_those_of_a_subproject_to_its_main_project() {
+    let (p, _) = setup();
+    let mut prj = openecraft_core::sample::demo_project();
+    // The main contacts of the contactor, whose coil is on another page.
+    let contact = |p: &Page| p.symbols.iter().find(|s| s.sym == "main3" && s.tag.ends_with("-K1")).map(|s| s.id);
+    let (page, id) = prj.pages.iter().find_map(|p| Some((p.id, contact(p)?))).unwrap();
+    let sub = openecraft_core::subproject::extract(&mut prj, "Part", "", &[page], "").unwrap();
+    let sub = step(&p, &sub, "set_cross_references", json!({ "prefixes": { "external": "^" } }), true, &[]);
+    let rows = p.run(p.command("list_cross_references").unwrap(), &mut sub.clone(), json!({ "id": id }).as_object().unwrap()).unwrap();
+    let text = rows[0]["external"][0].as_str().unwrap();
+    assert!(text.contains('^'), "{rows}");
+    assert_eq!(rows[0]["references"], json!([{ "text": text, "page": null, "id": null }]));
+}
+
+#[test]
 fn a_failing_section_command_changes_nothing() {
     let (p, prj) = setup();
     let mut work = prj.clone();

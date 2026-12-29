@@ -2277,3 +2277,18 @@ link("a", "javascript:alert(1)")
 ## a link takes no named values
 link("a", target: "www.example.com")
 => error: link takes no named values
+
+## a text in another language comes from the dictionary of the model
+table: de = Pump -> Pumpe
+translation("Pump", "de")
+=> Pumpe
+
+## a text without a translation gives a blank
+type: empty
+table: de = Pump -> Pumpe
+coalesce(translation("Fan", "de"), translation("Pump", "fr"))
+=> 
+
+## a text that has its languages itself needs no dictionary
+translation("de_DE@Pumpe;en_US@pump;", "de")
+=> Pumpe

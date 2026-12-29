@@ -3754,3 +3754,31 @@ fn a_contact_with_a_symbol_of_the_project_is_no_reserve_as_well() {
     prj.pages[0].symbols[1].sym = "user:contact".into();
     assert_eq!(rows(&prj), expected);
 }
+
+/// F06.5: the project chooses the mark of the definition points; one without a value or a chosen one is always marked.
+#[test]
+fn definition_points_have_the_mark_of_the_project() {
+    use crate::model::PointMark;
+    let mut prj = Project::default();
+    let at = p(150.0, 100.0);
+    prj.pages[0].wires.push(Wire { id: 1, a: p(100.0, 100.0), b: p(200.0, 100.0), ..Default::default() });
+    prj.pages[0].conn_defs.push(ConnDef { id: 3, pos: at, line: 1, t: 0.5, number: "W7".into(), ..Default::default() });
+    // Diamonds, strokes and dots at the point, and whether its number is written.
+    let drawn = |prj: &Project, chosen: bool| {
+        let an = Analysis::build(prj);
+        let mut d = Rec::default();
+        draw_page(&mut d, prj, &an.index, &an, 0, &Opts { selected: chosen.then_some(3).into_iter().collect(), ..Default::default() });
+        let near = |q: &P| q.dist(at) < 1.5;
+        let diamonds = d.polys.iter().filter(|q| q.0.len() == 4 && q.0.iter().all(near)).count();
+        let strokes = d.line_positions.iter().filter(|l| near(&l.0) && near(&l.1)).count();
+        (diamonds, strokes, d.circles.iter().filter(|c| near(&c.0)).count(), d.texts.iter().any(|t| t.1 == "W7"))
+    };
+    assert_eq!(drawn(&prj, false), (1, 0, 0, true));
+    for (mark, want) in [(PointMark::Stroke, (0, 1, 0, true)), (PointMark::Dot, (0, 0, 1, true)), (PointMark::None, (0, 0, 0, true))] {
+        prj.wire_settings.point_mark = mark;
+        assert_eq!(drawn(&prj, false), want, "{mark:?}");
+    }
+    assert_eq!(drawn(&prj, true), (1, 0, 0, true), "a chosen point");
+    prj.pages[0].conn_defs[0].number.clear();
+    assert_eq!(drawn(&prj, false), (1, 0, 0, false), "a point without a value");
+}

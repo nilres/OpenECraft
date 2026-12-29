@@ -381,7 +381,6 @@ Built-in style	内置样式
 Built-in title blocks are read only – use “Copy as new” to make your own.	内置标题栏为只读 – 使用“复制为新项”创建自己的标题栏。
 Bundle Ø	线束 Ø
 Bus	总线
-Bus system	总线系统
 Bus systems	总线系统
 Bus topology	总线拓扑
 Busbar systems in the duct and rail totals	在线槽和导轨汇总中包含母线系统
@@ -1005,7 +1004,6 @@ Empty: the title of the report	空：报表标题
 Enclosure system	机柜系统
 Enclosure {} added	已添加机柜 {}
 Enclosure {} added in room {}	已在房间 {1} 中添加机柜 {0}
-Enclosure {} kg, mounted parts {} kg	机柜 {} kg，安装的部件 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	节点上的机柜 (+CAB1)、设备 (-M1) 和机器位置 (+M1)
 Enclosures and rooms	机柜和房间
 Enclosures, devices to place and placed devices	机柜、待放置和已放置的设备
@@ -1334,7 +1332,6 @@ Identifiers of the structure management	结构标识符管理的标识符
 Identifying letters	标识字母
 Illuminance outside	室外照度
 Image drawn when the part has no picture	部件没有图片时绘制的图像
-Images (PNG, JPEG)	图像（PNG、JPEG）
 Image…	图像…
 Import AutomationML…	导入 AutomationML…
 Import CSV / Excel…	导入 CSV / Excel…
@@ -3121,6 +3118,7 @@ The labeling scheme comes from the standard {}: copy it to change it	标记方�
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	上次保存失败：{}。您的更改未保存到项目服务器；自动保存将重试。
 The level whose rooms the lighting view shows, or all levels beside each other	照明视图显示其房间的楼层，或并排显示所有楼层
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	按结构分组的页的层级：导航器、PDF 书签、目录和排序。没有层级时，页按其完整标识分组。
+The library in {} was read. It is shown once the open dialog is closed	已读取 {} 中的库。关闭当前打开的对话框后将显示它
 The light distribution of its part	其部件的配光
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	房间的光线在后台计算；在此之前照明视图显示其较早的结果。
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	房间的光线在其更改时计算；计算期间此项会停止计算，并为被遗漏的房间重新开始

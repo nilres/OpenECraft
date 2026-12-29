@@ -44,7 +44,7 @@ pub fn names_of(session: &Session) -> Vec<Name> {
         let points = all.iter().map(|l| Point {
             at: *l,
             reference: l.reference(prj),
-            targets: idx.interruption_targets(prj, key, l.sym_id).iter().map(|t| t.reference(prj)).collect(),
+            targets: idx.interruption_targets(prj, key, l.sym_id).iter().map(|t| t.reference(prj)).chain(symbol(l).map(|s| references::external::shown(prj, s)).into_iter().flatten().map(|r| r.text)).collect(),
             source: sources.iter().any(|s| s.sym_id == l.sym_id),
         });
         Some(Name {

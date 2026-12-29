@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Ersätt symboler i grupp
 Bundle Ø	Knippe-Ø
 Bus	Buss
-Bus system	Bussystem
 Bus systems	Bussystem
 Bus topology	Busstopologi
 Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Tomt: rapportens titel
 Enclosure system	Kapslingssystem
 Enclosure {} added	Kapsling {} tillagd
 Enclosure {} added in room {}	Kapsling {} tillagd i rum {}
-Enclosure {} kg, mounted parts {} kg	Kapsling {} kg, monterade delar {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kapslingar (+CAB1), apparater (-M1) och maskinplaceringar (+M1) vid noderna
 Enclosures and rooms	Kapslingar och rum
 Enclosures, devices to place and placed devices	Skåp, apparater att placera och placerade apparater
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Strukturhanteringens beteckningar
 Identifying letters	Kodbokstäver
 Illuminance outside	Belysningsstyrka utomhus
 Image drawn when the part has no picture	Bild som ritas när artikeln saknar bild
-Images (PNG, JPEG)	Bilder (PNG, JPEG)
 Image…	Bild…
 Import AutomationML…	Importera AutomationML…
 Import CSV / Excel…	Importera CSV / Excel…
@@ -3237,6 +3234,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Märkningss
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den senaste sparningen misslyckades: {}. Dina ändringar är inte sparade på projektservern; den automatiska sparningen försöker igen.
 The level whose rooms the lighting view shows, or all levels beside each other	Nivån vars rum belysningsvyn visar, eller alla nivåer bredvid varandra
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivåerna för sidorna grupperade efter struktur: navigator, PDF-bokmärken, innehållsförteckning och sortering. Utan nivåer grupperas sidorna efter hela sin beteckning.
+The library in {} was read. It is shown once the open dialog is closed	Biblioteket i {} har lästs. Det visas när den öppna dialogrutan har stängts
 The light distribution of its part	Ljusfördelningen för dess artikel
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Rummens ljus beräknas i bakgrunden; tills dess visar belysningsvyn deras tidigare resultat.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Rummens ljus beräknas så fort de ändras; medan det beräknas stoppar detta beräkningen, och startar den igen för de rum som utelämnats
@@ -3831,7 +3829,6 @@ taken over	överförd
 the device before it	apparaten före
 the project data (page list, devices, settings)	projektdata (sidlista, apparater, inställningar)
 then	så
-unknown	okänd
 unsaved	inte sparat
 used {} times	används {} gånger
 value set…	värdeuppsättning…

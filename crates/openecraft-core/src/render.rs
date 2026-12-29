@@ -82,6 +82,7 @@ mod wire_labels;
 pub use wire_labels::{all_wire_labels, placed_wire_labels, PlacedWireLabel};
 mod item_labels;
 mod label_schemes;
+pub mod list_places;
 pub use item_labels::{item_labels, ItemLabelKind, PlacedItemLabel};
 
 mod contact_cross;
@@ -191,6 +192,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
 /// drawn fields `g` of the page (none while they load).
 #[allow(clippy::too_many_arguments)]
 fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, core_text: CoreTexts<'_>, g: Option<PageGraphics<'_>>) {
+    list_places::keep(prj, idx, an);
     // In the language its pages were generated in, whose groups they name, and which the panes ask the report in.
     let table = crate::report_blocks::page_table(prj, an, page_i);
     prj.languages.in_first(|| draw_page_texts(d, prj, idx, an, page_i, opts, core_text, g, table));
@@ -383,7 +385,7 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
     for cd in page.conn_defs.iter().filter(|c| !c.hidden && c.planned().is_none()) {
         d.item(Some(cd.id));
         let ink = if opts.selected.contains(&cd.id) { Ink::Selected } else { Ink::Line };
-        draw_conn_def(d, page, cd, ink);
+        draw_conn_def(d, prj, page, cd, ink);
     }
     for t in page.texts.iter().filter(|t| t.table.is_none() && shown(&t.layer)) {
         d.layer(Some(&t.layer));
@@ -431,6 +433,9 @@ pub fn draw_text_item(d: &mut dyn Draw, prj: &Project, page_i: usize, t: &TextIt
     if openecraft_parts::api::is_web_link(&t.link) {
         let b = text::bounds(t, &shown);
         d.link_url(b.min, b.max, &t.link);
+    } else if let Some(name) = openecraft_parts::collected_name(&t.link) {
+        let b = text::bounds(t, &shown);
+        d.link_document(b.min, b.max, name);
     }
 }
 
@@ -764,12 +769,19 @@ fn symbol_with(d: &mut dyn Draw, j: &Junction, ink: Ink, symbol: bool, ring: boo
 /// Reach of the diagonal of a T-junction (mm).
 pub const JUNCTION_R: f32 = 2.0;
 
-/// Diamond on the wire and the defined values beside it.
-fn draw_conn_def(d: &mut dyn Draw, page: &Page, cd: &ConnDef, ink: Ink) {
+/// The mark on the wire ([`crate::model::WireSettings::point_mark`]) and the defined values beside it.
+fn draw_conn_def(d: &mut dyn Draw, prj: &Project, page: &Page, cd: &ConnDef, ink: Ink) {
+    use crate::model::PointMark;
     let q = cd.pos;
     let r = 0.9;
-    d.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, SYMBOL_W, ink, ink != Ink::Line);
     let text = crate::conndef::label(cd);
+    match prj.wire_settings.point_mark {
+        PointMark::Stroke => d.line(q + p(-r, r), q + p(r, -r), SYMBOL_W, ink, false),
+        PointMark::Dot => d.circle(q, r * 0.6, 0.0, ink, true),
+        // One without a value would not be seen, a chosen one not be found.
+        PointMark::None if !text.is_empty() && ink == Ink::Line => {}
+        PointMark::Diamond | PointMark::None => d.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, SYMBOL_W, ink, ink != Ink::Line),
+    }
     if text.is_empty() {
         return;
     }
@@ -2278,7 +2290,7 @@ pub struct ContactRow {
     pub drawn: Option<String>,
     pub left: String,
     pub right: String,
-    /// Its cross reference: text, page and symbol.
+    /// Its cross reference: text, page and symbol (0 for one in the main project of a subproject, which has no link).
     pub reference: Option<(String, usize, u64)>,
 }
 
@@ -2380,8 +2392,8 @@ fn pins_right(def: &SymbolDef, s: &SymbolInst) -> f32 {
 }
 
 /// The rows of the contact image of the main function `main`: its placed contacts and other auxiliary
-/// functions (`auxs`), these with their own symbol, then the unused contacts of its parts
-/// as reserve.
+/// functions (`auxs`), these with their own symbol, those in the main project of a subproject, then the unused
+/// contacts of its parts as reserve.
 fn contact_rows(prj: &Project, idx: &Index, page_i: usize, main: &SymbolInst, auxs: &[Loc], contacts_only: bool) -> Vec<ContactRow> {
     let mut rows = Vec::new();
     for loc in auxs {
@@ -2392,6 +2404,19 @@ fn contact_rows(prj: &Project, idx: &Index, page_i: usize, main: &SymbolInst, au
             Some(kind) => rows.push(ContactRow { drawn, ..contact_row(kind, &inst.pins, reference) }),
             None if contacts_only || !references::in_contact_image(prj, main, &def, inst) => {}
             None => rows.push(ContactRow { symbol: Some(inst.sym.clone()), drawn, ..contact_row(ContactKind::No, &inst.pins, reference) }),
+        }
+    }
+    // In a subproject those in the main project, which are no reserve.
+    let mut outside = references::external::contacts(prj, main);
+    for (contact, text) in &outside {
+        let Some(def) = prj.symbol(&contact.symbol) else { continue };
+        // It leads to no symbol.
+        let reference = Some((text.clone(), page_i, 0));
+        let drawn = crate::symlib::variants::contact_image_key(prj, &contact.symbol);
+        match def.contact_kind() {
+            Some(kind) => rows.push(ContactRow { drawn, ..contact_row(kind, &contact.pins, reference) }),
+            None if contacts_only => {}
+            None => rows.push(ContactRow { symbol: Some(contact.symbol.clone()), drawn, ..contact_row(ContactKind::No, &contact.pins, reference) }),
         }
     }
     // Unused contacts of the assigned parts (function templates) are shown as reserve.
@@ -2407,7 +2432,12 @@ fn contact_rows(prj: &Project, idx: &Index, page_i: usize, main: &SymbolInst, au
             FnKind::MainContacts3 | FnKind::MainContacts4 | FnKind::MainContact => ContactKind::MainNo,
             _ => continue,
         };
-        rows.push(contact_row(kind, &f.pin_list(), None));
+        let pins = f.pin_list();
+        if let Some(i) = outside.iter().position(|(c, _)| c.pins == pins) {
+            outside.swap_remove(i);
+            continue;
+        }
+        rows.push(contact_row(kind, &pins, None));
     }
     rows
 }
@@ -2716,16 +2746,28 @@ fn title_height(title: &str) -> f32 {
     (10.0 + 4.5 * title.lines().count() as f32).max(19.0)
 }
 
-fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) {
+/// A drawing nobody looks at: a page is laid out by drawing it.
+struct Unseen;
+
+impl Draw for Unseen {
+    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+    fn image(&mut self, _: &ImageItem) {}
+}
+
+/// Draws the table of a report page and says where the device tag of each row is.
+fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) -> Vec<P> {
     let area = frame.area();
     let table_top = area.min.y + title_height(&t.title) + if t.lineup.is_empty() { 0.0 } else { LINEUP_H };
     // Rows get lower (and their text smaller) when more of them must fit.
     let row_h = (5.0f32).min((area.max.y - table_top - 17.0) / t.per_page.max(1) as f32).max(2.0);
-    draw_table(d, t, &TableArea { min: p(area.min.x + 7.0, area.min.y), max: p(area.max.x - 10.0, area.max.y), row_h, placed: false });
+    draw_table(d, t, &TableArea { min: p(area.min.x + 7.0, area.min.y), max: p(area.max.x - 10.0, area.max.y), row_h, placed: false })
 }
 
 #[allow(clippy::too_many_lines)]
-fn draw_table(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, area: &TableArea) {
+fn draw_table(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, area: &TableArea) -> Vec<P> {
     let (x0, x1) = (area.min.x, area.max.x);
     let top = area.min.y;
     // The title in the further display languages below it, smaller; on a drawing page there is room for one line.
@@ -2919,6 +2961,8 @@ fn draw_table(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, area: &Tabl
     if !t.source.is_empty() {
         d.text(p(x1, top + 9.0), &tr_fmt!("Output from project {}", t.source), 2.5, Anchor::Right, VAnchor::Middle, Ink::FrameText);
     }
+    let tags = xs[t.device_links.first().copied().or(t.link_column).unwrap_or(0)] + 1.2;
+    tops.iter().map(|(y, h)| p(tags, y + h / 2.0)).collect()
 }
 
 /// The longest start of `word` up to a syllable break that fits in `room` characters

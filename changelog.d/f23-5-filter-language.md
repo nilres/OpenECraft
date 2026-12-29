@@ -1,0 +1,1 @@
+- **Language in the filters of the navigators:** in a project with target languages, a line of *Choose view › Filter…* can ask in one of them: it compares the translation of the text, and *is empty* finds the texts without one. Formats have the function `translation(text, "de")`.

@@ -233,6 +233,10 @@ impl App {
                 }
             }
             Some(MacroAction::SaveBox(at)) => self.engineering_step(ctx, Step::SaveBox(at)),
+            Some(MacroAction::BoxItems { id, release }) => {
+                let ids: Vec<u64> = self.editor.selection.iter().copied().collect();
+                self.named_step(ctx, "set_macro_box_items", serde_json::json!({ "macro_box": id, if release { "release" } else { "add" }: ids }));
+            }
             Some(MacroAction::RemoveBox(at)) => self.engineering_step(ctx, Step::RemoveBox(at)),
             Some(MacroAction::Export) => {
                 let json = serde_json::to_string_pretty(&self.macro_lib).unwrap_or_default();
@@ -308,6 +312,24 @@ impl App {
         let made = args.and_then(|args| self.named_step(ctx, "generate_terminals", args)).is_some();
         if !(made || cancel || esc) {
             self.eng.generate = Some(dialog);
+        }
+    }
+
+    /// Optimize terminals drawn in pieces: the parts and what is kept.
+    pub(super) fn optimize_terminals_dialog(&mut self, ctx: &egui::Context) {
+        let Some(mut dialog) = self.eng.optimize.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Optimize terminals drawn in pieces"), "optimize_terminals", None);
+        let (mut args, mut cancel) = (None, false);
+        window.resizable(false).show(ctx, |ui| {
+            args = dialog.ui(ui, &self.session.prj, self.session.prj.generation(), &self.plugins);
+            cancel = ui.button(tr("Cancel")).clicked();
+        });
+        let done = args.and_then(|args| self.named_step(ctx, "optimize_terminals", args));
+        if let Some(left) = done.as_ref().and_then(openecraft_panes::app::terminal_optimize_ui::left_out) {
+            self.notify(ctx, left);
+        }
+        if !(done.is_some() || cancel || esc) {
+            self.eng.optimize = Some(dialog);
         }
     }
 

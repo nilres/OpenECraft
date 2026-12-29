@@ -824,7 +824,6 @@ Name of the revision style; empty: the built-in style	Numele stilului de revizie
 Name of the revision the changes are marked since; empty: the last released one	Numele reviziei de la care sunt marcate modificările; gol: ultima eliberată
 Name of the safety function to remove	Numele funcției de securitate de eliminat
 Name of the scenario	Numele scenariului
-Name of the scheme	Numele schemei
 Name of the scheme (empty: the selected one)	Numele schemei (gol: cea selectată)
 Name of the segment	Numele segmentului
 Name of the title block (with page_type: empty removes the choice)	Numele cartușului (cu page_type: gol elimină alegerea)
@@ -1118,7 +1117,7 @@ Project reports	Rapoarte de proiect
 Project statistics	Statistici proiect
 Project templates	Șabloane de proiect
 Project views	Vizualizările proiectului
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Proiecte ale altor programe deschise ca proiect: Elektroplanung (.epr), exporturi de proiect EPLAN (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Proiecte ale altor programe deschise ca proiect: Elektroplanung (.epr), exporturi de proiect EPLAN (.epj) și copii de rezervă (.zw1)
 Prompts	Prompturi
 Property and function definitions, property values and placement schemes	Definiții de proprietăți și de funcții, valori de proprietăți și scheme de plasare
 Property key	Cheie de proprietate
@@ -1567,7 +1566,6 @@ Top edge in mm from the top of the title block area	Marginea de sus în mm de la
 Top edge in the coordinates of the face it is parallel to, mm	Marginea de sus în coordonatele feței cu care este paralel, mm
 Top edge on the face in mm	Marginea de sus pe față în mm
 Top edge on the mounting plate in mm	Marginea de sus pe placa de montaj în mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Greutatea totală a carcaselor în kg: piesele proprii (corp, pereți, soclu) și aparatele, șinele, canalele de cablu, barele colectoare și accesoriile montate în ele; piesele fără greutate și elementele fără piesă contează cu 0 kg și sunt listate
 Translated line	Rând tradus
 Turn about the origin in degrees, counter-clockwise	Rotire în jurul originii în grade, în sens antiorar
 Turn about the vertical in degrees, clockwise on the plan	Rotire în jurul verticalei în grade, în sens orar pe plan

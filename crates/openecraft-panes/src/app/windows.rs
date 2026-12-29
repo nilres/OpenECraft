@@ -11,6 +11,7 @@ use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::grid::Grid;
 use openecraft_core::ops;
 use openecraft_core::model::report_blocks::ReportPart;
+use openecraft_core::strips;
 use openecraft_core::structure::{self, PageAspectKind};
 use openecraft_api::params::text;
 
@@ -612,6 +613,29 @@ pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, 
     })
 }
 
+/// Gives the area of `strip` that begins at main terminal `id` the part `number` chosen in the part selection, as the step
+/// `set_area_part` of the command line; the part comes into the project from the parts database. With `designations` the
+/// terminals of the area take the connection point designations of the function templates.
+pub fn set_area_part(session: &mut Session, db: &PartsDb, strip: &str, id: u64, number: &str, designations: bool) -> Result<(), String> {
+    edit_copy(session, "set_area_part", |prj| {
+        let number = &openecraft_core::variant_rules::by_rule(prj, Some(db), strip, number)?;
+        parts::ensure_in_project(prj, db, number);
+        openecraft_core::panel::refitting(prj, strip, |prj| strips::areas::set_part(prj, strip, id, number))?;
+        if designations {
+            strips::area_parts::take_points(prj, strip, id)?;
+        }
+        Ok(())
+    })
+}
+
+/// Gives the terminals `ids` of `strip` (none: the whole strip) the part `number` chosen in the part selection, or
+/// without one that of the strip again, as the step `set_terminal_part` of the command line. Gives a message when
+/// others take the part too.
+pub fn set_terminal_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, strip: &str, ids: Option<&[u64]>, number: Option<&str>) -> Result<Option<String>, String> {
+    let others = super::edit_step(session, "set_terminal_part", |prj| openecraft_core::panel::set_terminal_part(prj, db, strip, ids, number))?;
+    Ok((!others.is_empty()).then(|| tr_fmt!("It is the part of the strip now: these terminals without a part of their own take it too: {}", others.join(", "))))
+}
+
 /// Puts the part `number` chosen in the part selection in place of the part `old` of the device `tag`, as the step
 /// `replace_part` of the command line.
 pub fn replace_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, tag: &str, old: &str, number: &str) -> Result<(), String> {
@@ -631,7 +655,16 @@ pub fn open_info(session: &mut Session, after: ProjectInfo) -> Result<(), String
     fits(session)?;
     // Made from the project's own field: the op fits.
     let op = TypedOp::set_field(FieldValue::info(session.prj.info.clone()), FieldValue::info(after));
-    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+    apply_open(session, op)
+}
+
+/// Applies `op` to the edit that stays open. A number that is not finite is refused here: at its commit it would take back
+/// the whole edit.
+fn apply_open(session: &mut Session, op: TypedOp) -> Result<(), String> {
+    match openecraft_core::engine::brings_not_finite(&session.prj, std::slice::from_ref(&op)) {
+        Some(why) => Err(why),
+        None => session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string()),
+    }
 }
 
 /// The grid connection as the fields leave it `after` (site, reserve), as an edit that stays open like [`open_info`].
@@ -641,7 +674,7 @@ pub fn open_grid(session: &mut Session, after: Grid) -> Result<(), String> {
     }
     fits(session)?;
     let op = TypedOp::set_field(FieldValue::grid(session.prj.grid.clone()), FieldValue::grid(after));
-    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+    apply_open(session, op)
 }
 
 /// A click or a choice of the project properties, run by [`project_step`] as one undo step named by its command.

@@ -825,7 +825,6 @@ Name of the revision style; empty: the built-in style	Revisionsstilens namn; tom
 Name of the revision the changes are marked since; empty: the last released one	Namn på revisionen som ändringarna markeras sedan; tomt: den senast frisläppta
 Name of the safety function to remove	Namn på säkerhetsfunktionen som ska tas bort
 Name of the scenario	Scenariots namn
-Name of the scheme	Schemats namn
 Name of the scheme (empty: the selected one)	Schemats namn (tomt: det valda)
 Name of the segment	Segmentets namn
 Name of the title block (with page_type: empty removes the choice)	Namnrutans namn (med page_type: tomt tar bort valet)
@@ -1119,7 +1118,7 @@ Project reports	Projektrapporter
 Project statistics	Projektstatistik
 Project templates	Projektmallar
 Project views	Projektvyer
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr), EPLAN-projektexporter (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr), EPLAN-projektexporter (.epj) och säkerhetskopior (.zw1)
 Prompts	Prompter
 Property and function definitions, property values and placement schemes	Egenskaps- och funktionsdefinitioner, egenskapsvärden och placeringsscheman
 Property key	Egenskapsnyckel
@@ -1568,7 +1567,6 @@ Top edge in mm from the top of the title block area	Överkant i mm från namnrut
 Top edge in the coordinates of the face it is parallel to, mm	Överkant i koordinaterna för ytan det är parallellt med, mm
 Top edge on the face in mm	Överkant på ytan i mm
 Top edge on the mounting plate in mm	Överkant på monteringsplåten i mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Kapslingarnas totala vikt i kg: deras egna delar (stomme, väggar, sockel) och apparater, skenor, kabelkanaler, samlingsskenor och tillbehör monterade i dem; delar utan vikt och element utan del räknas som 0 kg och listas
 Translated line	Översatt rad
 Turn about the origin in degrees, counter-clockwise	Vridning kring ursprunget i grader, moturs
 Turn about the vertical in degrees, clockwise on the plan	Vridning runt lodlinjen i grader, medurs i planen

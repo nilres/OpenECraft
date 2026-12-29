@@ -55,7 +55,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "enclosure_weight",
-        help: tr_const!("Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed"),
+        help: tr_const!("Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the routed wires and cables in them; parts without a weight and items, wires and cables without a part count as 0 kg and are listed or counted"),
         params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
         run: |c, a| enclosure_weight(c.project(), a),
     },
@@ -1482,17 +1482,21 @@ fn named_or_all(prj: &Project, a: &Args) -> Result<Vec<usize>, String> {
 
 fn enclosure_weight(prj: &Project, a: &Args) -> Result<Value, String> {
     let kg = |v: f32| (v as f64 * 1000.0).round() / 1000.0;
-    let out: Vec<Value> = named_or_all(prj, a)?
+    let named = named_or_all(prj, a)?;
+    let weights = openecraft_core::analysis::Analysis::build(prj).weights;
+    let out: Vec<Value> = named
         .into_iter()
         .map(|ei| {
-            let e = &prj.layout.enclosures[ei];
-            let w = panel::enclosure_weight(prj, e);
+            let (e, w) = (&prj.layout.enclosures[ei], &weights[ei]);
             json!({
                 "enclosure": e.name,
                 "unit": "kg",
                 "total": kg(w.total()),
                 "own": kg(w.own),
                 "mounted": kg(w.mounted),
+                "copper_bars": kg(w.bars),
+                "wires_and_cables": kg(w.connections),
+                "wires_and_cables_without_weight": { "count": w.unweighed.0, "metres": kg(w.unweighed.1) },
                 "parts_without_weight": w.without_weight,
                 "without_part": w.without_part,
             })

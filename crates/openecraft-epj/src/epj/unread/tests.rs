@@ -75,9 +75,10 @@ fn a_property_is_read_only_where_the_import_uses_it() {
     assert!(!read(r#"<O17 A1381="200"/>"#, "P11", "P20030"));
     assert!(read("<O17><S31x5/></O17>", "P11", "P20043"));
     assert!(!read("<O17/>", "P11", "P20043"));
-    // The structure texts are read of a structure box only.
-    assert!(read("<O88/>", "P150", "P1200"));
-    assert!(!read("<O17/>", "P150", "P1200"));
+    // The structure texts of a function are its complete ones, the document type is one of pages.
+    assert!(read("<O88/>", "P144", "P1200") && read("<O17/>", "P150", "P1201"));
+    assert!(!read("<O17/>", "P144", "P1200"));
+    assert!(read("<O4/>", "P150", "P1500") && !read("<O17/>", "P150", "P1500"));
 }
 
 #[test]

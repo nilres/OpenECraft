@@ -47,6 +47,12 @@ with device tags and an undo step of its own. Tab (*Settings › Keyboard shortc
 name of the variant in the hint; variants that do not take the values given are passed over. Esc or a right click finishes
 and selects the macro placed last.
 
+**Objects of a macro box**: with something selected on the open page, *Add selection* in the list **Macro boxes (n)** takes it into a
+box, and *Take selection out* releases it; nothing moves on the page. An object is in one box at most, and a box is never left empty.
+What a box holds is what *Show* selects, what saving it back takes, and what an update replaces. The field above the list
+filters it by macro, page or state. Commands: `set_macro_box_items` (`macro_box`, `add`, `release`), and `remove_macro_boxes`
+(`macro_box`, `name` or `all`), which removes boxes and leaves their items, for a project that is to be handed over without them.
+
 **Devices the project has already**: with *New tags* the devices of a macro get the next free tags; with *Keep the tags*
 its functions join the device of the same tag, a further main function of it as an auxiliary one, and the device keeps its
 parts and data. Cables get tags of their own either way. With *Tags to be numbered later* they get tags
@@ -184,6 +190,12 @@ works the same way when the macro changes; a box whose values the macro no longe
 whose wires stand in the way, is left as it is and named. An input that the macro gives a
 symbol is changed at the macro, not at the symbol. The check *Values of placed macros*
 (`macro_values`) lists macros whose values no longer fit and whose symbols were deleted.
+
+This works for macros with placeholders alone too. The project does not keep such a macro, so its values are changed by the
+macro of the macro library (`macro` of the command), as long as that is the one the box was placed from; one *changed in the
+library* is updated first. A **value set** can be chosen as well (`preset`): it takes the place of the parameters given, and a
+placeholder it does not name stays. Offered are only the value sets that fit the variant and the combinations, here and
+at *Insert with*; resting the pointer on *do not fit* names the others with the reason.
 
 *Properties* shows these values as fields when something of a placed macro is selected, or
 nothing on a page made from one. Only values that have a combination are offered. A value

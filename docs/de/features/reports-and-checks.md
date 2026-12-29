@@ -459,11 +459,16 @@ Texte hinzugefügt und gezogen werden.
 Eigenschaft, Operator (*enthält*, *ist* mit `*`, `?` und Alternativen wie `K*; Q?`, *kleiner
 als*, *größer als*, *ist leer*) und Wert, jede auch verneint, von denen alle oder eine
 zutreffen müssen. *Klammer hinzufügen* setzt weitere Zeilen an die Stelle einer Zeile, mit einer
-eigenen Wahl von allen oder einer, sodass sich `A and (B or C)` ausdrücken lässt. Das
+eigenen Wahl von allen oder einer, sodass sich `A and (B or C)` ausdrücken lässt. *…* hinter dem Wert bietet die Werte an, die die
+Eigenschaft im Projekt hat, mit der Anzahl der Objekte; *ist* nimmt mehrere davon. In
+einem Projekt mit Zielsprachen kann eine Zeile in einer davon suchen: Sie liest die Übersetzungen des
+Wörterbuchs, und *ist leer* findet dann die Texte ohne Übersetzung. Das
 Kontrollkästchen vor einer Zeile oder Klammer schaltet sie aus; sie bleibt ohne Wirkung im
 Filter. Eine eingebaute Ansicht wird als gefilterte Kopie im Projekt gespeichert. Ein
-Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. Befehl:
-`set_view_filter`.
+Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. *Schema speichern* behält
+einen Filter unter einem Namen für alle Ihre Projekte; *Schema wählen* holt ihn zurück, *Exportieren…*
+und *Importieren…* geben ihn als Datei weiter, und ein Import ersetzt keines Ihrer Schemata. Befehle:
+`set_view_filter`, `list_view_values`, `view_filter_scheme`.
 
 ![Die grafische Form des Klemmenplans mit Endhaltern, Abschlussdeckeln und den Zielen jeder Klemme](../../images/terminal-diagram.png)
 
@@ -576,7 +581,8 @@ Unterbrechungspunkte von Seite zu Seite laufen, vor einem Punkt, der auf der ers
 seines Namens als eingehend oder auf der letzten als ausgehend gesetzt ist, und vor einem,
 dessen nächste (oder vorige) Seite des Namens keinen Punkt hat, der dort eingeht (ausgeht);
 die Punkte der ersten Seite gelten als ausgehend und die der letzten als eingehend, wie auch
-immer ihre Pfeile zeigen.
+immer ihre Pfeile zeigen, außer wenn diese Seite Punkte beider Richtungen hat: Dann hat
+ein Punkt, der von der letzten Seite weitergeht, noch keine Gegenstelle.
 Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
 *Geräte und Anschlüsse*.
 

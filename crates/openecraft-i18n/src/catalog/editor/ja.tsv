@@ -383,7 +383,6 @@ Built-in style	組み込みスタイル
 Built-in title blocks are read only – use “Copy as new” to make your own.	組み込みの表題欄は読み取り専用です。独自の表題欄を作成するには「新規としてコピー」を使用してください。
 Bundle Ø	束径
 Bus	バス
-Bus system	バスシステム
 Bus systems	バスシステム
 Bus topology	バストポロジー
 Busbar systems in the duct and rail totals	ダクトとレールの合計にブスバーシステムを含める
@@ -1007,7 +1006,6 @@ Empty: the title of the report	空: レポートのタイトル
 Enclosure system	エンクロージャーシステム
 Enclosure {} added	エンクロージャー {} を追加しました
 Enclosure {} added in room {}	部屋 {1} にエンクロージャー {0} を追加しました
-Enclosure {} kg, mounted parts {} kg	エンクロージャー {} kg、取り付けた部品 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	ノードのエンクロージャー (+CAB1)、デバイス (-M1)、機械の取付場所 (+M1)
 Enclosures and rooms	筐体と部屋
 Enclosures, devices to place and placed devices	筐体、配置するデバイスと配置済みのデバイス
@@ -1337,7 +1335,6 @@ Identifiers of the structure management	構造管理の識別子
 Identifying letters	識別文字
 Illuminance outside	屋外照度
 Image drawn when the part has no picture	部品に画像がないときに描く画像
-Images (PNG, JPEG)	画像 (PNG、JPEG)
 Image…	画像…
 Import AutomationML…	AutomationML をインポート…
 Import CSV / Excel…	CSV / Excel のインポート…
@@ -3127,6 +3124,7 @@ The labeling scheme comes from the standard {}: copy it to change it	ラベリ�
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	最後の保存に失敗しました: {}。変更はプロジェクトサーバーに保存されていません。自動保存が再試行します。
 The level whose rooms the lighting view shows, or all levels beside each other	照明ビューが部屋を表示するレベル、または全レベルを並べて
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	構造でグループ化したページのレベル: ナビゲーター、PDF ブックマーク、目次、並べ替え。レベルがない場合、ページは識別子全体でグループ化されます。
+The library in {} was read. It is shown once the open dialog is closed	{} のライブラリを読み込みました。開いているダイアログを閉じると表示されます
 The light distribution of its part	その部品の配光
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	部屋の光はバックグラウンドで計算されます。それまで照明ビューには以前の結果が表示されます。
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	部屋が変更されるたびに光が計算されます。計算中にこれを押すと停止し、省かれた部屋について再開します

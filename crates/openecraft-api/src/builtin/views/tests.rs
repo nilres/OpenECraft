@@ -123,6 +123,13 @@ fn a_filter_of_lines_is_stored_with_a_view_and_keeps_what_it_says() {
     for wrong in [json!({ "propertie": "a" }), json!({ "criteria": [{ "propertie": "a" }] }), json!({ "criteria": [], "or": true })] {
         assert!(refused(&p, &prj, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "x", "criteria": [wrong] })).contains("Invalid criteria"));
     }
+    // A line in a language of the project; another language is refused, in a bracket too.
+    let mut german = prj.clone();
+    german.languages.targets = vec!["de".into()];
+    let lines = |code: &str| json!({ "name": "devices_by_type", "save_as": "german", "criteria": [{ "criteria": [{ "property": "device.description", "language": code, "value": "pumpe" }] }] });
+    let after = step(&p, &german, "set_view_filter", lines("de"), true, &[]);
+    assert!(after.forms.view_defs.iter().any(|d| d.filter.contains("translation(device.description, \"de\")")));
+    assert!(refused(&p, &german, "set_view_filter", lines("fr")).contains("fr"));
     // A bracket, and a line without effect.
     let is = |v: &str| json!({ "property": "device.tag", "operator": "is", "value": v });
     let lines = json!([is("-K1"), { "any": true, "criteria": [is("-K*"), { "property": "device.location", "operator": "empty" }] }, { "property": "device.tag", "value": "nope", "off": true }]);

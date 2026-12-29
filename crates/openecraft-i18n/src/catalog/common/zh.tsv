@@ -64,6 +64,7 @@ Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
 Bundle	线缆束
 Bundles	线缆束
 Bus coupler	总线耦合器
+Bus system	总线系统
 Busbar	母线
 Busbar holder	母线支架
 CPU	CPU
@@ -334,6 +335,7 @@ Identifying letter	标识字母
 Illuminance of the ceiling	天花板照度
 Illuminance of the walls	墙照度
 Image	图像
+Images (PNG, JPEG)	图像（PNG、JPEG）
 Import	导入
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
 Inch	英寸
@@ -478,6 +480,7 @@ Name (default: the name of the file)	名称（默认：文件名）
 Name of the copy	副本名称
 Name of the plot, e.g. the cadastral parcel	场地名称，例如地籍宗地
 Name of the point, e.g. a survey point	点的名称，例如测量点
+Name of the scheme	方案名称
 Name of the template	模板名称
 Name of the title block	标题栏名称
 Net	网络

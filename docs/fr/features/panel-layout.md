@@ -434,7 +434,9 @@ opération ; un trou d'un diamètre lisse (`Mounting holes: Ø6: …`) là où l
 reçoit des trous taraudés est un *Trou de passage*. Une page *Plan de perçage* d'une armoire (*Nouvelle page de plan de
 perçage*, `add_page kind=drilling enclosure=+CAB1`) dessine ses faces avec leurs trous
 et découpes à une même échelle, cotées depuis ce coin, avec à côté les types de trous et
-de découpes et leur nombre.
+de découpes et leur nombre. Le rapport *Légende des découpes* (`cutout_legend`)
+ne liste que les découpes, chacune avec sa lettre sur cette page, sa forme, son milieu depuis le coin inférieur gauche de la
+face, sa largeur et sa hauteur avant la rotation, le rayon d'angle, la rotation et l'élément auquel elle sert ; un contour libre a la taille de son rectangle englobant.
 
 Une porte double (voir [Porte de l'armoire](#porte-de-larmoire)) est percée vantail par
 vantail : le rapport, la page et les *Données CN* prennent chaque vantail comme une tôle
@@ -602,8 +604,15 @@ poids et les éléments sans article comptent pour 0 kg et sont listés sous la 
 de même qu'une armoire sans article. Le
 poids est recalculé quand un article d'un appareil de l'armoire change. La commande
 `enclosure_weight` donne la même valeur. La visserie, les entretoises des rails, les
-supports de jeux de barres ainsi que les fils et câbles à l'intérieur ne sont pas comptés, et un appareil placé dans plusieurs
+supports de jeux de barres et les tuyaux ne sont pas comptés, et un appareil placé dans plusieurs
 armoires compte entièrement dans chacune.
+
+Les barres de cuivre fabriquées pour l'armoire comptent avec leur volume, sans
+leurs trous. Les fils et câbles routés comptent avec leur longueur dans l'armoire :
+un fil avec le poids de l'article que nomme son point de définition, un câble avec sa
+propriété *Poids du câble* (kg/km), sinon avec son article. Le poids d'un article vendu au mètre est
+celui d'un mètre. Rien n'est estimé : les fils et câbles sans poids comptent pour 0 kg, leur
+nombre et leur longueur figurent sous la valeur. Ce qui n'est pas routé n'est pas compté.
 
 ## Armoires juxtaposées
 

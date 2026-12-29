@@ -343,6 +343,13 @@ liste chaque appareil repéré, ceux sans numéro après les numérotés, avec l
 principales. Les colonnes de la légende sont alors plus larges et les vues peuvent prendre une échelle plus petite.
 Commande : `set_cross_references --panel_legend true`.
 
+*Les fonctions principales renvoient à leurs appareils dans la liste des appareils* ajoute aux renvois d'une fonction
+principale la page et la colonne de la ligne de l'appareil sur les pages de rapport de la liste des appareils, avec
+*Aussi les fonctions auxiliaires* également à ceux d'une fonction auxiliaire ; désactivé dans un nouveau projet. Un
+appareil est nommé une fois par liste, à sa première ligne. Le préfixe des pages de rapport marque ces renvois, par
+exemple `>7.1`. La liste montre le chemin inverse dans sa colonne *Emplacement*. Commande :
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
 *Renvoi manuel* (`function.manual_cross_reference`) dans l'onglet *Propriétés* d'une fonction est un texte d'une ou de
 plusieurs lignes écrit avant les renvois automatiques, par exemple l'endroit dans un document hors du projet. Il
 s'affiche aussi là où ceux-ci sont désactivés par *Jamais* ; un point d'interruption a son propre texte à la place.
@@ -358,6 +365,14 @@ D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la 
 `=A1+CAB1`, une cible dans `=A1+CAB2` est alors `+CAB2/3.4`. *Préfixe selon le type de la page cible* donne aux
 renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Toutes changent
 chaque renvoi du projet d'un coup.
+
+**Sous-projets.** Dans un sous-projet, les fonctions et les points d'interruption continuent de nommer leurs
+correspondants sur les pages restées dans le projet principal, comme ils le faisaient là-bas : un contact sa bobine, une
+bobine ses contacts dans son image de contacts, un point d'interruption les points dont il fait partie. Ces renvois sont des
+textes, car les pages auxquelles ils mènent ne sont pas dans le fichier ; le préfixe *Projet principal d'un sous-projet*
+les marque, et la vérification ne signale pas un tel correspondant comme manquant. Ils montrent l'état au moment de
+l'extraction des pages et disparaissent dès que le sous-projet est inséré. Ceux vers la liste des appareils sont
+omis. `list_cross_references` les nomme `external` ; préfixe : `set_cross_references --prefixes '{"external":"^"}'`.
 
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
@@ -789,9 +804,13 @@ un croisement. *Liaisons › Croisements de fils…* règle les deux avec un ape
 réglage est enregistré avec le projet et dans les schémas de paramètres et s'applique de
 la même façon à la zone de dessin et à l'export PDF, SVG et DXF. Ligne de commande / MCP :
 `wire_settings` (`jump` : none, arc, bridge, gap ; `jump_wire` : vertical, horizontal ;
-`tee` : dot, large_dot, none ; `reroute` ; `source_by` : placement, tag_order). La même
+`tee` : dot, large_dot, none ; `point_mark` : diamond, stroke, dot, none ; `reroute` ; `source_by` : placement, tag_order). La même
 boîte de dialogue fixe l'extrémité d'une liaison qui en est la source ([Source et
 cible](connections.md#source-et-cible)).
+
+La même boîte de dialogue règle la **marque des points de définition de liaison** : un losange, un trait court, un point ou
+aucune marque, seulement les valeurs à côté du fil. Un point qui n'affiche aucune valeur a toujours une marque, un point
+sélectionné aussi, afin qu'on le trouve.
 
 Un fil qui se termine sur le point de raccordement d'un appareil appartient à ce point :
 un fil qui passe sur ce point n'y est pas connecté (pas de connexion en T, pas de point),
@@ -1160,6 +1179,14 @@ contenir n'importe quel caractère ; un fichier nommé d'après lui reçoit `_` 
 des caractères que les systèmes de fichiers refusent et de `;` (`\ / : * ? " < > | ;`),
 et la ligne de commande refuse un nom donné au fichier d'une copie qui en contient un,
 avec la liste de ces caractères. Rien n'est écrasé.
+*Fichier › Copie de secours…* enregistre une copie d'un projet qui ne peut pas être
+enregistré ou ouvert parce qu'il contient des nombres qu'aucun fichier ne peut contenir
+(NaN, infini, trop grand pour le champ) : le projet ouvert, sinon un fichier que vous
+choisissez ; un projet qui ne s'ouvre pas pour cette raison la propose de lui-même. Ce qui
+est dessiné reçoit la valeur par défaut de son champ, une valeur qui peut être « non
+définie » n'est pas définie, et toute autre valeur est demandée. La copie énumère ce qui a
+été remplacé dans sa propriété de projet `Replaced values` ; ligne de commande :
+`rescue_project`.
 
 ## Enregistrement
 

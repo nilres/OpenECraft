@@ -825,7 +825,6 @@ Name of the revision style; empty: the built-in style	Revisionsstilens navn; tom
 Name of the revision the changes are marked since; empty: the last released one	Navn på revisionen, som ændringerne markeres siden; tom: den senest frigivne
 Name of the safety function to remove	Navn på den sikkerhedsfunktion, der skal fjernes
 Name of the scenario	Scenariets navn
-Name of the scheme	Skemaets navn
 Name of the scheme (empty: the selected one)	Skemaets navn (tomt: det valgte)
 Name of the segment	Segmentets navn
 Name of the title block (with page_type: empty removes the choice)	Tegningshovedets navn (med page_type: tom fjerner valget)
@@ -1119,7 +1118,7 @@ Project reports	Projektrapporter
 Project statistics	Projektstatistik
 Project templates	Projektskabeloner
 Project views	Projektvisninger
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projekter fra andre programmer åbnet som projekt: Elektroplanung (.epr), EPLAN-projekteksporter (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Projekter fra andre programmer åbnet som projekt: Elektroplanung (.epr), EPLAN-projekteksporter (.epj) og sikkerhedskopier (.zw1)
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Egenskabs- og funktionsdefinitioner, egenskabsværdier og placeringsskemaer
 Property key	Egenskabsnøgle
@@ -1568,7 +1567,6 @@ Top edge in mm from the top of the title block area	Øverste kant i mm fra tegni
 Top edge in the coordinates of the face it is parallel to, mm	Øverste kant i koordinaterne for den flade, det er parallelt med, mm
 Top edge on the face in mm	Øverste kant på fladen i mm
 Top edge on the mounting plate in mm	Øverste kant på monteringspladen i mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Kapslingernes samlede vægt i kg: deres egne dele (korpus, vægge, sokkel) og de apparater, skinner, kabelkanaler, samleskinner og tilbehør, der er monteret i dem; dele uden vægt og elementer uden del tælles som 0 kg og vises
 Translated line	Oversat linje
 Turn about the origin in degrees, counter-clockwise	Drejning om oprindelsen i grader, mod uret
 Turn about the vertical in degrees, clockwise on the plan	Drejning om lodret i grader, med uret på planen

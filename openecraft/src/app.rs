@@ -60,6 +60,7 @@ mod maintenance_ui;
 mod collected_files_ui;
 mod repair_ui;
 mod new_page_ui;
+mod rescue_ui;
 mod numbering_ui;
 mod properties_panel;
 mod ribbon_ui;
@@ -443,6 +444,8 @@ pub struct App {
     library_sync: library_sync_ui::LibrarySyncUi,
     /// Those of the other open projects with something to answer, by their numbers.
     library_syncs: std::collections::BTreeMap<u32, library_sync_ui::LibrarySyncUi>,
+    /// The folders read beside the window for the syncs of all open projects.
+    library_reads: library_sync_ui::LibraryReads,
     /// The time of the input at the last look at the library files of the project folder.
     library_polled: f64,
     /// The projects just opened whose master library is to be looked at (roadmap 3.5 PR 2).
@@ -488,6 +491,8 @@ pub struct App {
     recent: Vec<crate::recent::Recent>,
     /// File › Copy project: the number of the project it copies and the dialog.
     copy_project: Option<(u32, files::CopyProject)>,
+    /// File › Rescue copy: the project that is read or asked about.
+    rescue: Option<self::rescue_ui::Rescuing>,
     /// Files dropped onto a window of panes (none: the main window), opened after the frame
     /// (`App::open_dropped`), or once the project folder being read is read.
     window_drops: Vec<(Option<u32>, Vec<egui::DroppedFileHandle>)>,
@@ -939,6 +944,7 @@ impl App {
             standards_ui: Default::default(),
             library_sync: Default::default(),
             library_syncs: Default::default(),
+            library_reads: Default::default(),
             library_polled: 0.0,
             library_master_due: BTreeSet::new(),
             library_masters: library_sync_ui::MasterTrust { trusted: trusted_masters, asking: Vec::new() },
@@ -964,6 +970,7 @@ impl App {
             tab_step: None,
             recent,
             copy_project: None,
+            rescue: None,
             window_drops: Vec::new(),
             settings: Default::default(),
             search: Default::default(),

@@ -101,11 +101,13 @@ impl Export {
 pub struct Exported {
     pub content: Export,
     pub changed: Vec<Changed>,
+    /// What the file lacks of what it was to hold, in sentences: shown by the front ends too.
+    pub left_out: Vec<String>,
 }
 
 impl From<Export> for Exported {
     fn from(content: Export) -> Exported {
-        Exported { content, changed: Vec::new() }
+        Exported { content, changed: Vec::new(), left_out: Vec::new() }
     }
 }
 
@@ -1368,7 +1370,7 @@ impl Registry {
     }
 }
 
-pub mod cancel;
+pub use openecraft_base::cancel;
 mod queries;
 pub use queries::{CheckQueries, Findings};
 

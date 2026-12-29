@@ -26,6 +26,7 @@ pub mod attrs;
 pub mod backstage;
 pub mod function_gen_ui;
 pub mod terminal_gen_ui;
+pub mod terminal_optimize_ui;
 pub mod cable_numbering_ui;
 pub mod cable_selection_ui;
 pub mod cablegen_ui;
@@ -142,6 +143,7 @@ mod testkit;
 pub mod branches_ui;
 pub mod git_ui;
 pub mod requests_ui;
+pub mod rescue_ui;
 pub mod review_ui;
 pub mod history_ui;
 pub mod revisions_ui;
@@ -211,6 +213,8 @@ pub struct ShellState {
     pub windows: crate::pane_windows::PaneWindows,
     /// The views chosen for the navigator panes.
     pub pane_views: pane_views::PaneViews,
+    /// The filters of navigators the user keeps for every project.
+    pub filter_schemes: openecraft_view::filter_schemes::FilterSchemes,
     /// Panes hidden to an edge of the dock (current workspace).
     pub hidden: crate::dock::Hidden,
     /// The wiring and mounting assistants hide the details of the current step.
@@ -309,6 +313,7 @@ impl Default for ShellState {
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
             pane_views: Default::default(),
+            filter_schemes: Default::default(),
             hidden: crate::dock::Hidden::default(),
             workbench_details_hidden: false,
             checklist_follows: true,

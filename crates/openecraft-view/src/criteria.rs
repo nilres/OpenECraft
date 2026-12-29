@@ -39,6 +39,8 @@ impl Operator {
 pub struct Criterion {
     /// The property or field of the object as the format language names it (`device.location`).
     pub property: String,
+    /// The language the property is asked for in, a code of the project (`de`); empty: the text as it is entered.
+    pub language: String,
     pub operator: Operator,
     pub value: String,
     /// The line holds where the comparison does not.
@@ -86,16 +88,47 @@ fn quoted(text: &str) -> String {
 }
 
 impl Criterion {
+    /// What the line asks for as a format: the property, in the language of the line.
+    pub fn asked(&self) -> String {
+        match (self.property.trim(), self.language.trim()) {
+            ("", _) => String::new(),
+            (p, "") => p.to_string(),
+            (p, language) => format!("translation({p}, {})", quoted(language)),
+        }
+    }
+
+    /// The alternatives of the operator *is*.
+    fn alternatives(&self) -> Vec<&str> {
+        self.value.split(';').map(str::trim).filter(|v| !v.is_empty()).collect()
+    }
+
+    /// Whether the line asks for `value`, one of the project ([`crate::values`]).
+    pub fn asks_for(&self, value: &str) -> bool {
+        if self.operator == Operator::Is { self.alternatives().contains(&pattern(value).as_str()) } else { self.value.trim() == value }
+    }
+
+    /// Asks for `value`, one of the project; *is* takes it as a further alternative, or gives it up.
+    pub fn take(&mut self, value: &str) {
+        self.value = if self.operator == Operator::Is {
+            let (new, had) = (pattern(value), self.asks_for(value));
+            let mut of = self.alternatives();
+            if had { of.retain(|v| *v != new) } else { of.push(&new) }
+            of.join("; ")
+        } else {
+            value.to_string()
+        };
+    }
+
     /// The line as an expression; `None` while it says nothing (no property, no value).
     fn expression(&self) -> Option<String> {
-        let (p, v) = (self.property.trim(), self.value.trim());
+        let (p, v) = (self.asked(), self.value.trim());
         if p.is_empty() || (v.is_empty() && self.operator != Operator::Empty) {
             return None;
         }
         let bare = match self.operator {
             Operator::Contains => format!("contains(lower({p}), {})", quoted(&v.to_lowercase())),
             Operator::Is => {
-                let of: Vec<String> = v.split(';').map(str::trim).filter(|v| !v.is_empty()).map(|v| format!("ilike({p}, {})", quoted(v))).collect();
+                let of: Vec<String> = self.alternatives().into_iter().map(|v| format!("ilike({p}, {})", quoted(v))).collect();
                 match of.as_slice() {
                     [] => return None,
                     [one] => one.clone(),
@@ -113,7 +146,10 @@ impl Criterion {
         if let Kind::Unary(Un::Not, inner) = &e.kind {
             return Some(Criterion { not: true, ..Criterion::read(inner)? });
         }
-        let line = |property: &Expr, operator, value: String| Some(Criterion { property: path(property)?, operator, value, ..Default::default() });
+        let line = |property: &Expr, operator, value: String| {
+            let (property, language) = asked(property)?;
+            Some(Criterion { property, language, operator, value, ..Default::default() })
+        };
         match &e.kind {
             Kind::Call(name, args) if name == "contains" => match (&args.first()?.value.kind, &args.get(1)?.value.kind) {
                 (Kind::Call(lower, of), Kind::Text(v)) if lower == "lower" => line(&of.first()?.value, Operator::Contains, v.clone()),
@@ -126,7 +162,7 @@ impl Criterion {
             Kind::Call(name, args) if name == "is_empty" => line(&args.first()?.value, Operator::Empty, String::new()),
             Kind::Binary(Bin::Or, a, b) => {
                 let (a, b) = (Criterion::read(a)?, Criterion::read(b)?);
-                let alike = a.operator == Operator::Is && b.operator == Operator::Is && a.property == b.property && !a.not && !b.not;
+                let alike = a.operator == Operator::Is && b.operator == Operator::Is && a.property == b.property && a.language == b.language && !a.not && !b.not;
                 alike.then(|| Criterion { value: format!("{}; {}", a.value, b.value), ..a })
             }
             Kind::Binary(Bin::And, _, compared) => match &compared.kind {
@@ -144,6 +180,11 @@ impl Criterion {
     }
 }
 
+/// A value as a pattern of *is*: a semicolon separates patterns, `?` stands for it.
+fn pattern(value: &str) -> String {
+    value.trim().replace(';', "?")
+}
+
 /// A value to compare with: a number or a quantity as written (`2 kW`), else a text.
 fn amount(v: &str) -> String {
     match parse(v).map(|e| e.kind) {
@@ -154,6 +195,17 @@ fn amount(v: &str) -> String {
 
 fn path(e: &Expr) -> Option<String> {
     matches!(e.kind, Kind::Path(_)).then(|| print(e))
+}
+
+/// The property and the language a line asks for ([`Criterion::asked`]).
+fn asked(e: &Expr) -> Option<(String, String)> {
+    match &e.kind {
+        Kind::Call(name, args) if name == "translation" => match &args.get(1)?.value.kind {
+            Kind::Text(language) => Some((path(&args.first()?.value)?, language.clone())),
+            _ => None,
+        },
+        _ => Some((path(e)?, String::new())),
+    }
 }
 
 /// The line a `true or …` or `false and …` switches off.
@@ -210,6 +262,19 @@ impl Criteria {
         self.write().map(|(e, _)| e).unwrap_or_default()
     }
 
+    /// The languages the lines ask in, those of brackets included.
+    pub fn languages(&self) -> Vec<&str> {
+        let mut out = Vec::new();
+        for l in &self.lines {
+            match l {
+                Line::One(c) if c.language.trim().is_empty() => {}
+                Line::One(c) => out.push(c.language.trim()),
+                Line::Bracket(c) => out.extend(c.languages()),
+            }
+        }
+        out
+    }
+
     fn has_a_say(&self) -> bool {
         self.lines.iter().any(Line::has_a_say)
     }
@@ -253,12 +318,12 @@ fn split<'a>(e: &'a Expr, op: Bin, out: &mut Vec<&'a Expr>) {
 fn guarded(x: &Expr, y: &Expr) -> bool {
     let of = match &x.kind {
         Kind::Unary(Un::Not, inner) => match &inner.kind {
-            Kind::Call(name, args) if name == "is_empty" => args.first().and_then(|a| path(&a.value)),
+            Kind::Call(name, args) if name == "is_empty" => args.first().and_then(|a| asked(&a.value)),
             _ => None,
         },
         _ => None,
     };
-    matches!(&y.kind, Kind::Binary(Bin::Lt | Bin::Gt, p, _) if of.is_some() && path(p) == of)
+    matches!(&y.kind, Kind::Binary(Bin::Lt | Bin::Gt, p, _) if of.is_some() && asked(p) == of)
 }
 
 #[cfg(test)]

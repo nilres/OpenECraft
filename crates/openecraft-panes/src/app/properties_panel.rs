@@ -18,6 +18,7 @@ use super::remote_ui::PageLimits;
 use steps::{BoxEdit, Edits, Open, PageRef, Step, SymbolFields, WireFields};
 
 pub mod steps;
+pub mod terminal_part;
 
 /// Why what is shown is read only, with the lock.
 pub fn lock_note(ui: &mut egui::Ui, why: &str) {
@@ -33,6 +34,8 @@ pub struct PropertiesState<'a> {
     pub session: &'a mut Session,
     pub plugins: &'a Plugins,
     pub parts_db: &'a PartsDb,
+    /// Has the macros of the boxes the project does not keep.
+    pub macro_lib: &'a openecraft_core::macros::MacroLibrary,
     pub editor: &'a mut Editor,
     /// The tab of a symbol's properties shown.
     pub tab: &'a mut PropTab,
@@ -99,6 +102,8 @@ pub enum PartAsk {
     Select(String),
     /// A part is chosen for the device in place of its part with the number.
     Replace(String, String),
+    /// A part is chosen for terminals of the strip.
+    Terminals(String, crate::parts_ui::TerminalScope),
 }
 
 pub fn wire_labels_ui(ui: &mut egui::Ui, labels: &mut Vec<openecraft_core::model::wiring::WireLabel>) {
@@ -332,11 +337,10 @@ impl PropertiesState<'_> {
                 ui.disable();
             }
         }
-        if let Some((b, m)) = super::macro_values_ui::placed_macro(&self.session.prj, pi, &self.editor.selection) {
-            if let Some(values) = super::macro_values_ui::values_card(ui, &self.session.prj, b, m) {
-                out.steps.push(Step::MacroValues { macro_box: b.id, values });
+        if let Some((b, m)) = super::macro_values_ui::placed_macro(&self.session.prj, self.macro_lib, pi, &self.editor.selection) {
+            if let Some(values) = super::macro_values_ui::values_card(ui, &self.session.prj, self.session.prj.generation(), b, m) {
+                out.steps.push(Step::MacroValues { macro_box: b.id, values, library: super::macro_values_ui::to_hand(&self.session.prj, b, m) });
             }
-            ui.add_space(6.0);
         }
         if sel.is_empty() {
             let pg = &self.session.prj.pages[pi];
@@ -399,6 +403,12 @@ impl PropertiesState<'_> {
             });
             ui.add_space(6.0);
             let shown = self.several_properties(ui, pi, out);
+            if let Some((strip, ids)) = terminal_part::terminals_of(&self.session.prj, pi, &shown).filter(|(_, ids)| ids.len() == shown.len()) {
+                let prj = &self.session.prj;
+                let held = prj.pages[pi].symbols.iter().filter(|s| shown.contains(&s.id)).find_map(|s| function_held(prj, &self.limits, pi, s));
+                ui.add_space(6.0);
+                self.terminal_part_card(ui, &strip, &ids, held.as_deref(), out);
+            }
             let prj = &self.session.prj;
             let is_interruption = |s: &SymbolInst| prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Interruption);
             let interruptions: Vec<usize> = prj.pages[pi].symbols.iter().enumerate().filter(|(_, s)| shown.contains(&s.id) && is_interruption(s)).map(|(i, _)| i).collect();
@@ -908,7 +918,7 @@ impl PropertiesState<'_> {
                         out.steps.push(Step::FunctionDefinition { symbol: s.id, key });
                     }
                     ui.end_row();
-                    if openecraft_core::functions::primary_partner(&s, 0).is_some() {
+                    if openecraft_core::functions::primary_partner(&self.session.prj, &s, 0).is_some() {
                         ui.label(tr("Primary"));
                         let mut passes = self.session.prj.function_of(&s).conductor_passes();
                         let hint = tr("The conductor runs through the current transformer in one piece: the connection goes from the device before it to the device behind it, and no wire ends at P1 and P2");
@@ -1126,8 +1136,14 @@ impl PropertiesState<'_> {
             if tab == PropTab::Plc {
                 super::plc_ui::plc_properties(&self.session.prj, ui, &edited.tag, out);
             }
+            // A terminal of a strip first asks for which terminals; the list below is of the whole strip.
+            let terminals = if tab == PropTab::Parts { terminal_part::terminals_of(&self.session.prj, pi, &[s.id].into()) } else { None };
+            let listed = match &terminals {
+                Some((strip, ids)) => self.terminal_part_card(ui, strip, ids, held.as_deref(), out),
+                None => true,
+            };
             // Part assignment (several parts per device, e.g. contactor + auxiliary block)
-            if tab == PropTab::Parts {
+            if tab == PropTab::Parts && listed {
                 let mut remove = None;
                 let mut replace = None;
                 let mut show_part = None;
@@ -1135,7 +1151,8 @@ impl PropertiesState<'_> {
                 let mut select_part = false;
                 let usage = parts::usage(&self.session.prj, None, &edited.tag);
                 ui_kit::card(ui, |ui| {
-                    ui_kit::card_header(ui, &tr_fmt!("Parts of {}", edited.tag));
+                    let title = if terminals.is_some() { tr_fmt!("Parts of the whole strip {}", edited.tag) } else { tr_fmt!("Parts of {}", edited.tag) };
+                    ui_kit::card_header(ui, &title);
                     egui::Grid::new("devparts").num_columns(2).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
                         for (i, r) in data.parts.iter_mut().enumerate() {
                             let menu = row_menu::begin(ui, ("part", &edited.tag, row_menu::content(r)));

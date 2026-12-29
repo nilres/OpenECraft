@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Erstat symboler samlet
 Bundle Ø	Bundt-Ø
 Bus	Bus
-Bus system	Bussystem
 Bus systems	Bussystemer
 Bus topology	Bustopologi
 Busbar systems in the duct and rail totals	Samleskinnesystemer i summerne for kanaler og skinner
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Tom: rapportens titel
 Enclosure system	Kapslingssystem
 Enclosure {} added	Kapsling {} tilføjet
 Enclosure {} added in room {}	Kapsling {} tilføjet i rum {}
-Enclosure {} kg, mounted parts {} kg	Kapsling {} kg, monterede dele {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kapslinger (+CAB1), enheder (-M1) og maskinplaceringer (+M1) ved knuderne
 Enclosures and rooms	Kabinetter og rum
 Enclosures, devices to place and placed devices	Skabe, enheder der skal placeres og placerede enheder
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Betegnelser i strukturstyringen
 Identifying letters	Kendebogstaver
 Illuminance outside	Belysningsstyrke udenfor
 Image drawn when the part has no picture	Billede, der tegnes, når artiklen ikke har et billede
-Images (PNG, JPEG)	Billeder (PNG, JPEG)
 Image…	Billede…
 Import AutomationML…	Importér AutomationML…
 Import CSV / Excel…	Importér CSV / Excel…
@@ -3237,6 +3234,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Mærkningss
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den seneste lagring mislykkedes: {}. Dine ændringer er ikke gemt på projektserveren; den automatiske lagring prøver igen.
 The level whose rooms the lighting view shows, or all levels beside each other	Det niveau, hvis rum belysningsvisningen viser, eller alle niveauer ved siden af hinanden
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Niveauerne for siderne grupperet efter struktur: navigator, PDF-bogmærker, indholdsfortegnelse og sortering. Uden niveauer grupperes siderne efter hele deres betegnelse.
+The library in {} was read. It is shown once the open dialog is closed	Biblioteket i {} er læst. Det vises, når den åbne dialog er lukket
 The light distribution of its part	Lysfordelingen for dens artikel
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Rummenes lys beregnes i baggrunden; indtil da viser belysningsvisningen deres tidligere resultater.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Rummenes lys beregnes, hver gang de ændres; mens det beregnes, stopper dette det og starter det igen for de udeladte rum
@@ -3831,7 +3829,6 @@ taken over	overtaget
 the device before it	enheden før
 the project data (page list, devices, settings)	projektdataene (sideliste, enheder, indstillinger)
 then	så
-unknown	ukendt
 unsaved	ikke gemt
 used {} times	brugt {} gange
 value set…	værdisæt…

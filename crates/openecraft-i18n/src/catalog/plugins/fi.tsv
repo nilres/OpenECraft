@@ -1320,7 +1320,6 @@ Name of the revision the changes are marked since; empty: the last released one	
 Name of the revision; the last released one when left out	Revision nimi; ilman arvoa viimeisin julkaistu
 Name of the safety function to remove	Poistettavan turvatoiminnon nimi
 Name of the scenario	Skenaarion nimi
-Name of the scheme	Mallin nimi
 Name of the scheme (empty: the selected one)	Mallin nimi (tyhjä: valittu)
 Name of the segment	Segmentin nimi
 Name of the shield	Suojan nimi
@@ -1790,7 +1789,7 @@ Project reports	Projektin raportit
 Project statistics	Projektin tilastot
 Project templates	Projektimallit
 Project views	Projektin näkymät
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj) ja varmuuskopiot (.zw1)
 Prompts	Kehotteet
 Property and function definitions, property values and placement schemes	Ominaisuus- ja toimintomäärittelyt, ominaisuusarvot ja sijoitteluskeemat
 Property arrangements nothing uses (default: true)	Ominaisuusasettelut, joita mikään ei käytä (oletus: true)
@@ -2495,7 +2494,6 @@ Top edge on the face in mm	Yläreuna pinnalla millimetreinä
 Top edge on the mounting plate in mm	Yläreuna asennuslevyllä millimetreinä
 Top left corner of the picture in the floor plan of the building, x in mm	Kuvan vasen yläkulma rakennuksen pohjapiirroksessa, x millimetreinä
 Top left corner of the picture in the floor plan of the building, z in mm	Kuvan vasen yläkulma rakennuksen pohjapiirroksessa, z millimetreinä
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Koteloiden kokonaispaino kg: omat osat (runko, seinät, sokkeli) ja niihin asennetut laitteet, kiskot, johtokanavat, kiskostot ja tarvikkeet; osat ilman painoa ja elementit ilman osaa lasketaan 0 kg:ksi ja luetellaan
 Town of the site	Kohteen paikkakunta
 Traces local drawn routes between exact connection points, including interruption points	Jäljittää paikalliset piirretyt reitit tarkkojen liitäntäpisteiden välillä mukaan lukien keskeytyspisteet
 Trades separated by commas (electrical, fluid, process, installation, mechanical); empty: every trade	Suunnittelualat pilkuilla erotettuina (electrical, fluid, process, installation, mechanical); tyhjä: kaikki alat

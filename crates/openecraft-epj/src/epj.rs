@@ -119,6 +119,9 @@ struct ExportPage {
     number: String,
     /// The structure of the page ([`structure_key`]).
     structure: String,
+    /// The function, location … of the page, and its document type, where the file links them ([`ema::structure_in`]).
+    designation: crate::structure::Dt,
+    document_type: String,
     variant: ema::Variant,
     sheet: (f32, f32),
     /// The export names no form with a size for the page.
@@ -168,6 +171,8 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
                 object: page.attribute("A1").unwrap_or_default().to_string(),
                 number: page_number(page),
                 structure: structure_key(page),
+                designation: ema::structure_of(page),
+                document_type: page.child("P150").and_then(|p| p.attribute("P1500")).map(crate::structure::clean_aspect).unwrap_or_default(),
                 variant,
                 sheet: size,
                 guessed: form.is_none(),
@@ -230,7 +235,7 @@ fn apply(export: Export) -> Import {
     project.info.name = name;
     project.parts = parts;
     let parts_added = project.parts.len();
-    let mut used = BTreeSet::new();
+    let mut used: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let (mut renamed, mut scaled, mut guessed, mut structured, mut wires) = (0, 0, 0, 0, 0);
     // The cables of the export by their tags (one cable can be drawn on several pages).
     let mut cables: BTreeSet<String> = BTreeSet::new();
@@ -250,10 +255,11 @@ fn apply(export: Export) -> Import {
         (markers, placeholders, transfers, unresolved) = (markers + v.connection_markers.iter().filter(|m| m.kind != ema::BREAK_POINT).count(), placeholders + v.placeholders.len(), transfers + v.transfers.len(), unresolved + v.unresolved.len());
         scaled += usize::from(d.scaled);
         guessed += usize::from(d.guessed);
-        structured += usize::from(!key.is_empty());
+        structured += usize::from(!key.is_empty() && v.devices.iter().all(|d| d.structure.is_empty()));
         let after = project.pages.len().saturating_sub(1);
         let at = insert_page(&mut project, after, v, key, &mut owners, &mut clashes, &mut undrawn);
-        let (page_name, taken) = page_name(&d.number, &mut used);
+        give_designation(&mut project, at, d);
+        let (page_name, taken) = page_name(&d.number, used.entry(crate::structure::page_designation(&project.pages[at])).or_default());
         renamed += usize::from(taken);
         project.pages[at].name = page_name;
         project.pages[at].frame = frame_of(&mut project, d.sheet);
@@ -309,6 +315,26 @@ fn apply(export: Export) -> Import {
     Import { project, left_out }
 }
 
+/// Gives a page the structure and the document type the file names for it; page numbers then count within them.
+fn give_designation(project: &mut Project, at: usize, page: &ExportPage) {
+    page.designation.apply_to(&mut project.pages[at]);
+    if !page.document_type.is_empty() {
+        project.pages[at].designation.insert(crate::structure::PAGE_ASPECTS[0].key.to_string(), page.document_type.clone());
+    }
+    if !crate::structure::page_designation(&project.pages[at]).is_empty() {
+        project.structures.page_numbers = crate::model::structure::PageNumbers::PerDesignation;
+    }
+}
+
+/// The complete tag of a device or cable at `q` of a page: with its own structure where the file names it, else with the
+/// texts of the structure box there. The key tells tags of different structures apart that have none in the text.
+fn complete<'a>(page: &crate::model::Page, q: crate::geom::P, structure: &str, tag: &str, key: &'a str) -> (String, &'a str) {
+    match structure {
+        "" => (crate::structure::complete_at(page, q, tag), key),
+        own => (format!("{own}{tag}"), ""),
+    }
+}
+
 /// Keeps the object ID a record has in EPLAN as the foreign key of what it became.
 fn keep_object_id(project: &mut Project, foreign: &str, object: u64) {
     if !foreign.is_empty() {
@@ -334,7 +360,7 @@ fn add_cable_line(project: &mut Project, at: usize, line: &ema::CableLine, key: 
     // The cable has the structure texts of the box its line lies in, as a device has; the
     // same designation under another structure is another cable.
     let mid = (line.a + line.b) * 0.5;
-    let tag = if line.cable.is_empty() { String::new() } else { crate::structure::complete_at(&project.pages[at], mid, &line.cable) };
+    let (tag, key) = if line.cable.is_empty() { (String::new(), key) } else { complete(&project.pages[at], mid, &line.structure, &line.cable, key) };
     // A cable the export names twice under another structure is a second cable the import
     // cannot tell apart: the first keeps the tag, this line is left out.
     if !tag.is_empty() && *owners.entry(tag.clone()).or_insert_with(|| key.to_string()) != key {
@@ -477,7 +503,7 @@ fn insert_page(project: &mut Project, after: usize, variant: &ema::Variant, key:
         let device = devices.get(symbol.sym.as_str());
         // A terminal keeps the designation it has on its strip as its label.
         let label = device.filter(|d| d.symbol.func == crate::symbols::Func::Terminal).map_or("", |d| d.symbol.default_label.as_str()).to_string();
-        placed.push((symbol.tag.clone(), label, device.map(|d| d.parts.clone()).unwrap_or_default()));
+        placed.push((symbol.tag.clone(), label, device.map(|d| d.parts.clone()).unwrap_or_default(), device.map_or("", |d| d.structure.as_str())));
         objects.push(device.map_or("", |d| d.object.as_str()));
         symbol.set_tag("");
     }
@@ -487,14 +513,14 @@ fn insert_page(project: &mut Project, after: usize, variant: &ema::Variant, key:
     let page = &mut project.pages[at];
     let first = page.symbols.len().saturating_sub(placed.len());
     let objects: Vec<(&str, u64)> = objects.into_iter().zip(page.symbols[first..].iter().map(|s| s.id)).collect();
-    let full: Vec<(usize, String, String, Vec<PartRef>)> = placed
+    let full: Vec<_> = placed
         .into_iter()
         .enumerate()
-        .filter(|(_, (tag, _, _))| !tag.is_empty())
-        .map(|(i, (tag, label, parts))| (first + i, crate::structure::complete_at(page, page.symbols[first + i].pos, &tag), label, parts))
+        .filter(|(_, (tag, ..))| !tag.is_empty())
+        .map(|(i, (tag, label, parts, structure))| (first + i, complete(page, page.symbols[first + i].pos, structure, &tag, key), label, parts))
         .collect();
     let mut linked = Vec::new();
-    for (i, tag, label, parts) in full {
+    for (i, (tag, key), label, parts) in full {
         // The same tag under another structure key is another device the import cannot
         // tell apart: the first keeps the tag, the later ones are left without.
         if owners.entry(tag.clone()).or_insert_with(|| key.to_string()) == key {
@@ -510,7 +536,8 @@ fn insert_page(project: &mut Project, after: usize, variant: &ema::Variant, key:
         }
     }
     for d in variant.devices.iter().filter(|d| !d.tag.is_empty() && !d.parts.is_empty() && d.symbol.prims.is_empty() && d.symbol.pins.is_empty()) {
-        undrawn.push((crate::structure::complete_at(page, d.position, &d.tag), key.to_string(), d.parts.clone()));
+        let (tag, key) = complete(page, d.position, &d.structure, &d.tag, key);
+        undrawn.push((tag, key.to_string(), d.parts.clone()));
     }
     for (tag, parts) in linked {
         add_parts(project, &tag, &parts);

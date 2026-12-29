@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Symbolen in bulk vervangen
 Bundle Ø	Bundel-Ø
 Bus	Bus
-Bus system	Bussysteem
 Bus systems	Bussystemen
 Bus topology	Bustopologie
 Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van goten en rails
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Leeg: de titel van het rapport
 Enclosure system	Behuizingssysteem
 Enclosure {} added	Behuizing {} toegevoegd
 Enclosure {} added in room {}	Behuizing {} toegevoegd in ruimte {}
-Enclosure {} kg, mounted parts {} kg	Behuizing {} kg, ingebouwde onderdelen {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Behuizingen (+CAB1), apparaten (-M1) en machineplaatsen (+M1) bij de knooppunten
 Enclosures and rooms	Behuizingen en ruimten
 Enclosures, devices to place and placed devices	Kasten, te plaatsen en geplaatste apparaten
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Aanduidingen van het structuurbeheer
 Identifying letters	Kenletters
 Illuminance outside	Verlichtingssterkte buiten
 Image drawn when the part has no picture	Afbeelding die getekend wordt als het artikel geen afbeelding heeft
-Images (PNG, JPEG)	Afbeeldingen (PNG, JPEG)
 Image…	Afbeelding…
 Import AutomationML…	AutomationML importeren…
 Import CSV / Excel…	CSV / Excel importeren…
@@ -3237,6 +3234,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Het markeri
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	De laatste opslag is mislukt: {}. Uw wijzigingen zijn niet op de projectserver opgeslagen; de automatische opslag probeert het opnieuw.
 The level whose rooms the lighting view shows, or all levels beside each other	Het niveau waarvan de ruimtes de verlichtingsweergave toont, of alle niveaus naast elkaar
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	De niveaus van de pagina's gegroepeerd per structuur: navigator, PDF-bladwijzers, inhoudsopgave en sortering. Zonder niveaus worden de pagina's gegroepeerd op hun volledige aanduiding.
+The library in {} was read. It is shown once the open dialog is closed	De bibliotheek in {} is gelezen. Ze wordt getoond zodra het open dialoogvenster is gesloten
 The light distribution of its part	De lichtverdeling van zijn artikel
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Het licht van de ruimtes wordt op de achtergrond berekend; tot dan toont de verlichtingsweergave hun eerdere resultaten.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Het licht van de ruimtes wordt berekend zodra ze veranderen; terwijl het wordt berekend stopt dit het, en start het opnieuw voor de ruimtes die zijn overgeslagen
@@ -3831,7 +3829,6 @@ taken over	overgenomen
 the device before it	het apparaat ervoor
 the project data (page list, devices, settings)	de projectgegevens (paginalijst, apparaten, instellingen)
 then	dan
-unknown	onbekend
 unsaved	niet opgeslagen
 used {} times	{} keer gebruikt
 value set…	waardenset…
