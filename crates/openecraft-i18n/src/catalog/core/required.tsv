@@ -681,6 +681,7 @@ Column of the PLC point	Spalte des SPS-Punkts	Colonne du point API	Columna del p
 Column of the device	Spalte des Betriebsmittels	Colonne de l'appareil	Columna del dispositivo
 Column of the main function	Spalte der Hauptfunktion	Colonne de la fonction principale	Columna de la función principal
 Column {} cannot be changed	Spalte {} kann nicht geändert werden	La colonne {} ne peut pas être modifiée	La columna {} no se puede cambiar
+Column {} is missing	Spalte {} fehlt	La colonne {} manque	Falta la columna {}
 Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Spalten in ihrer Reihenfolge, durch ; getrennt, nach Name oder Eigenschaftsschlüssel, jede mit eigener Überschrift nach = (Standard: alle Spalten)	Colonnes dans leur ordre, séparées par ;, par nom ou clé de propriété, chacune avec son propre titre après = (par défaut : toutes les colonnes)	Columnas en su orden, separadas por ;, por nombre o clave de propiedad, cada una con su propio encabezado después de = (predeterminado: todas las columnas)
 Columns that only inform, separated by ;: a change of them in the file is not applied	Spalten nur zur Information, durch ; getrennt: eine Änderung in der Datei wird nicht übernommen	Colonnes purement informatives, séparées par ; : leur modification dans le fichier n'est pas appliquée	Columnas solo informativas, separadas por ;: un cambio en el archivo no se aplica
 Comment {}	Kommentar {}	Commentaire {}	Comentario {}
@@ -3010,10 +3011,12 @@ Routing rule {}: {} is no longer in the panel layout, its control points are kep
 Row by row	Reihe für Reihe	Rangée par rangée	Fila por fila
 Row of the PLC point	Zeile des SPS-Punkts	Ligne du point API	Fila del punto PLC
 Row of the device	Zeile des Betriebsmittels	Ligne de l'appareil	Fila del dispositivo
+Row {} has no part number	Zeile {} hat keine Artikelnummer	La ligne {} n'a pas de numéro d'article	La fila {} no tiene número de artículo
 Row {} not found	Zeile {} nicht gefunden	Ligne {} introuvable	Fila {} no encontrada
 Row {}: no job	Zeile {}: kein Auftrag	Ligne {} : pas d'ordre	Fila {}: sin orden
 Row {}: unknown status {}	Zeile {}: unbekannter Status {}	Ligne {} : état inconnu {}	Fila {}: estado desconocido {}
 Row {}: {}	Zeile {}: {}	Ligne {} : {}	Fila {}: {}
+Row {}: {} is no number of parts	Zeile {}: {} ist keine Anzahl von Artikeln	Ligne {} : {} n'est pas un nombre d'articles	Fila {}: {} no es una cantidad de artículos
 Rows of the device tables are not kept under the ids of their device names	Zeilen der Betriebsmitteltabellen liegen nicht unter den IDs ihrer Betriebsmittelnamen	Des lignes des tables d'appareils ne sont pas rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos no están bajo los ids de sus nombres de aparato
 Rows of the device tables moved under the ids of their device names	Zeilen der Betriebsmitteltabellen unter die IDs ihrer Betriebsmittelnamen verschoben	Lignes des tables d'appareils rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos movidas bajo los ids de sus nombres de aparato
 Rows {} and {} have the same identifier {}	Die Zeilen {} und {} haben dasselbe Kennzeichen {}	Les lignes {} et {} ont le même identificateur {}	Las filas {} y {} tienen el mismo identificador {}
@@ -3666,6 +3669,7 @@ The file is from an earlier extraction of subproject {}	Die Datei stammt aus ein
 The file is named after client {}, which has no file {}	Die Datei ist nach dem Client {} benannt, der keine Datei {} hat	Le fichier porte le nom du client {}, qui n'a pas de fichier {}	El archivo lleva el nombre del cliente {}, que no tiene archivo {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Die Datei ist keine Wetterdatei (EPW): Ihre erste Zeile beginnt nicht mit LOCATION	Le fichier n'est pas un fichier météo (EPW) : sa première ligne ne commence pas par LOCATION	El archivo no es un archivo meteorológico (EPW): su primera línea no empieza por LOCATION
 The file is not an SVG drawing	Die Datei ist keine SVG-Zeichnung	Le fichier n’est pas un dessin SVG	El archivo no es un dibujo SVG
+The file names no part	Die Datei nennt keinen Artikel	Le fichier ne nomme aucun article	El archivo no nombra ningún artículo
 The file names the ID {} more than once	Die Datei nennt die ID {} mehr als einmal	Le fichier nomme l'ID {} plus d'une fois	El archivo nombra el ID {} más de una vez
 The file names the device {} more than once	Die Datei nennt das Betriebsmittel {} mehr als einmal	Le fichier nomme l'appareil {} plus d'une fois	El archivo nombra el dispositivo {} más de una vez
 The file {} is outside the folder that may be used	Die Datei {} liegt außerhalb des Ordners, der verwendet werden darf	Le fichier {} se trouve hors du dossier autorisé	El archivo {} está fuera de la carpeta permitida

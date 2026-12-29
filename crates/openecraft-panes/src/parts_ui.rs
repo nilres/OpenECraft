@@ -114,12 +114,12 @@ pub fn drop_source(prj: &Project, db: &PartsDb, number: &str) -> DropSource {
 }
 
 /// A part dropped onto a page that is downloaded from the parts server first: the page
-/// (its id) and the place, both kept until the part has arrived.
+/// (its id) and the place, both kept until the part has arrived. Without them the part was picked up in a list and
+/// follows the pointer once it is there.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PendingDrop {
     pub number: String,
-    pub page: u64,
-    pub at: openecraft_core::geom::P,
+    pub to: Option<(u64, openecraft_core::geom::P)>,
     /// The accessories asked for last ([`parts::unknown_accessories`]): not asked again when the server lacks them.
     pub asked: Vec<String>,
 }
