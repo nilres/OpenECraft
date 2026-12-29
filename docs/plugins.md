@@ -1354,6 +1354,13 @@ with `instance`, `configuration` (its name) and `path` in place of `rule` and `n
 `delete_config_instance` (`instance`, `pages`: `keep` or `delete`, needed when there are generated
 pages) deletes the configuration and answers with their names. Each is one step.
 
+`convert_configurator` (`library`: the macro library with the macros of the rules, optional
+when the project has them, `name`) makes one macro and one configuration of the options and
+rules of the configurator and answers with `instance`, `name`, `renamed` (`option` and
+`parameter`: options that got another name), `kept_options` (those the condition of a project
+option reads), `pages` and `outdated` (`path`, `page` and `id`; the latter are changed or
+deleted by the next run). It is refused with the reasons, one per line.
+
 The `parallel_cable_cores` host feature confirms that physical connection consumers
 retain distinct authored parallel core routes. Importers must check the running
 host as well as any separate verification CLI before accepting circuits containing

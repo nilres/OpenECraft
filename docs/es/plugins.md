@@ -1433,6 +1433,13 @@ la misma y no se cambia nada; `batch` con `dry_run` lista los cambios de cada ob
 `delete_config_instance` (`instance`, `pages`: `keep` o `delete`, necesario cuando hay páginas
 generadas) elimina la configuración y responde con sus nombres. Cada uno es un paso.
 
+`convert_configurator` (`library`: la biblioteca de macros con las macros de las reglas,
+opcional cuando el proyecto las conserva, `name`) hace de las opciones y reglas del
+configurador una macro y una configuración y responde con `instance`, `name`, `renamed`
+(`option` y `parameter`: opciones que recibieron otro nombre), `kept_options` (las que lee la
+condición de una opción de proyecto), `pages` y `outdated` (`path`, `page` e `id`; la próxima
+ejecución cambia o elimina estas últimas). Un rechazo nombra los motivos, uno por línea.
+
 La característica de anfitrión `parallel_cable_cores` confirma que los consumidores de
 conexiones físicas conservan los caminos distintos de núcleos paralelos dibujados. Los
 importadores deben comprobar el anfitrión en ejecución además de cualquier CLI de

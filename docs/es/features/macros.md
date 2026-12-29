@@ -298,6 +298,18 @@ otras reglas. Una página generada y sus elementos nombran su regla: el comando 
 la regla de una página (`page`), de un elemento (`id`) o de un dispositivo (`device`), o todo
 lo que generó una regla (`rule`). La copia de una página así es una página propia.
 
+`convert_configurator` (`library`, `name`) convierte el configurador en una configuración
+(arriba), en un solo paso de deshacer: una opción pasa a ser un parámetro, una regla un
+componente con la clave de la regla, su condición el `enable` de ese componente. Las páginas
+generadas quedan como están, con todo lo que se dibujó o cambió en ellas, y pertenecen a la
+configuración; `generate_configuration` no tiene después nada que hacer, salvo que *Generar
+páginas* lo hubiera tenido. Una opción cuyo nombre no es una palabra del lenguaje de formato
+recibe uno nuevo (`STARTER` pasa a ser `starter`), que la respuesta lista. Las opciones que lee
+la condición de una opción de proyecto quedan junto a los parámetros; ya no cambian las
+páginas. No se convierte nada, y se nombran los motivos, cuando falta una macro, cuando
+una página generada está liberada o no nombra su regla, o cuando una regla o una opción
+significaría otra cosa en una configuración (por ejemplo, un valor con llaves).
+
 ## Edición en tablas
 
 **Edición en tablas** (*Datos de proyecto › Editar en tabla…*): dispositivos

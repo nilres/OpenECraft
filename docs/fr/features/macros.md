@@ -302,6 +302,18 @@ supprimées. Une page générée et ses éléments nomment leur règle : la comm
 la règle d'une page (`page`), d'un élément (`id`) ou d'un appareil (`device`), ou tout ce
 qu'une règle a généré (`rule`). La copie d'une telle page est une page à vous.
 
+`convert_configurator` (`library`, `name`) fait du configurateur une configuration (ci-dessus),
+en une seule étape d'annulation : une option devient un paramètre, une règle un composant avec
+la clé de la règle, sa condition le `enable` de ce composant. Les pages générées restent telles
+quelles, avec tout ce qui y a été dessiné ou modifié, et appartiennent à la configuration ;
+`generate_configuration` n'a ensuite rien à faire, sauf si *Générer les pages* avait eu quelque
+chose à faire. Une option dont le nom n'est pas un mot du langage de format en reçoit un
+nouveau (`STARTER` devient `starter`), que la réponse liste. Les options que lit la condition
+d'une option de projet restent à côté des paramètres ; elles ne modifient plus les pages. Rien
+n'est converti, et les raisons sont nommées, quand une macro manque, quand une page
+générée est validée ou ne nomme pas sa règle, ou quand une règle ou une option signifierait
+autre chose dans une configuration (par exemple une valeur avec des accolades).
+
 ## Édition en tableaux
 
 **Édition en tableaux** (*Données de projet › Modifier dans un tableau…*) : appareils

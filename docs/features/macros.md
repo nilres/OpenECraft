@@ -275,6 +275,17 @@ A generated page and its items name their rule: the command `made_by` gives the 
 page (`page`), an item (`id`) or a device (`device`), or everything a rule generated
 (`rule`). A copy of such a page is a page of your own.
 
+`convert_configurator` (`library`, `name`) turns the configurator into a configuration (above),
+as one undo step: an option becomes a parameter, a rule a component with the key of the rule,
+its condition the `enable` of that component. The generated pages stay as they are, with
+everything drawn or changed on them, and belong to the configuration; `generate_configuration`
+then has nothing to do unless *Generate pages* would have had. An option whose name is no word
+of the format language gets a new one (`STARTER` becomes `starter`), which the answer lists.
+Options that the condition of a project option reads stay beside the parameters; they no longer
+change the pages. Nothing is converted, and the reasons are named, when a macro is missing, a
+generated page is released or does not name its rule, or a rule or an option would mean
+something else in a configuration (for example a value with braces).
+
 ## Editing in tables
 
 **Editing in tables** (*Project data › Edit in table…*): devices (tag, function text,

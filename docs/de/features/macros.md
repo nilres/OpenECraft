@@ -306,6 +306,18 @@ Der Befehl `made_by` gibt die Regel einer Seite (`page`), eines Elements (`id`) 
 Betriebsmittels (`device`) an oder alles, was eine Regel erzeugt hat (`rule`). Eine Kopie
 einer solchen Seite ist eine eigene Seite.
 
+`convert_configurator` (`library`, `name`) macht aus dem Konfigurator eine Konfiguration
+(oben), als ein Rückgängig-Schritt: Eine Option wird ein Parameter, eine Regel eine Komponente
+mit dem Schlüssel der Regel, ihre Bedingung das `enable` dieser Komponente. Die erzeugten
+Seiten bleiben, wie sie sind, mit allem, was darauf gezeichnet oder geändert wurde, und gehören
+zur Konfiguration; `generate_configuration` hat danach nur dann etwas zu tun, wenn auch *Seiten
+erzeugen* etwas zu tun gehabt hätte. Eine Option, deren Name kein Wort der Formatsprache ist,
+bekommt einen neuen (`STARTER` wird `starter`), den die Antwort auflistet. Optionen, die die
+Bedingung einer Projektoption liest, bleiben neben den Parametern; die Seiten ändern sie nicht
+mehr. Nichts wird umgewandelt, und die Gründe werden genannt, wenn ein Makro fehlt, eine
+erzeugte Seite freigegeben ist oder ihre Regel nicht nennt oder eine Regel oder Option in einer
+Konfiguration etwas anderes bedeuten würde (zum Beispiel ein Wert mit geschweiften Klammern).
+
 ## Bearbeiten in Tabellen
 
 **Bearbeiten in Tabellen** (*Projektdaten › In Tabelle bearbeiten…*): Betriebsmittel

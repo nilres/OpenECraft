@@ -79,18 +79,22 @@ fn wanted(prj: &Project, lib: &MacroLibrary) -> Result<Vec<Wanted>, String> {
     let options = cfg.values();
     let mut out = Vec::new();
     for r in &cfg.rules {
-        if !cfg.holds(&r.condition)? {
-            continue;
+        if cfg.holds(&r.condition)? {
+            out.push(page_of(prj, lib, r, &options)?);
         }
-        let m = find(prj, lib, &r.macro_name).and_then(|m| m.with_variant(&r.variant)).ok_or_else(|| tr("Unknown macro").to_string())?;
-        let mut values = options.clone();
-        for (k, v) in parse_values(&r.values) {
-            values.insert(k, fill(&v, &options));
-        }
-        let record = macro_boxes::of_page(&m, &values, MadeBy { instance: 0, path: r.key.clone() });
-        out.push(Wanted { m, values, record });
     }
     Ok(out)
+}
+
+/// The page of the rule `r`, whatever its condition says.
+fn page_of(prj: &Project, lib: &MacroLibrary, r: &Rule, options: &BTreeMap<String, String>) -> Result<Wanted, String> {
+    let m = find(prj, lib, &r.macro_name).and_then(|m| m.with_variant(&r.variant)).ok_or_else(|| tr("Unknown macro").to_string())?;
+    let mut values = options.clone();
+    for (k, v) in parse_values(&r.values) {
+        values.insert(k, fill(&v, options));
+    }
+    let record = macro_boxes::of_page(&m, &values, MadeBy { instance: 0, path: r.key.clone() });
+    Ok(Wanted { m, values, record })
 }
 
 /// Follows the options: the pages of the rules whose condition holds are there, each with a box

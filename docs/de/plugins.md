@@ -1437,6 +1437,13 @@ von `rule` und `number`. `delete_config_instance` (`instance`, `pages`: `keep` o
 nötig, wenn es erzeugte Seiten gibt) löscht die Konfiguration und antwortet mit deren Namen. Jeder
 ist ein Schritt.
 
+`convert_configurator` (`library`: die Makrobibliothek mit den Makros der Regeln, entbehrlich,
+wenn das Projekt sie behält, `name`) macht aus den Optionen und Regeln des Konfigurators ein
+Makro und eine Konfiguration und antwortet mit `instance`, `name`, `renamed` (`option` und
+`parameter`: Optionen mit neuem Namen), `kept_options` (jene, die die Bedingung einer
+Projektoption liest), `pages` und `outdated` (`path`, `page` und `id`; Letztere ändert oder
+löscht der nächste Lauf). Eine Ablehnung nennt die Gründe, einen je Zeile.
+
 Das Host-Merkmal `parallel_cable_cores` bestätigt, dass Verbraucher physischer
 Verbindungen getrennte gestaltete parallele Aderwege behalten. Importer müssen den
 laufenden Host ebenso prüfen wie eine getrennte Prüf-CLI, bevor sie Stromkreise mit

@@ -1434,6 +1434,14 @@ avec `instance`, `configuration` (son nom) et `path` à la place de `rule` et `n
 `delete_config_instance` (`instance`, `pages` : `keep` ou `delete`, nécessaire quand il y a des
 pages générées) supprime la configuration et répond avec leurs noms. Chacune est une étape.
 
+`convert_configurator` (`library` : la bibliothèque de macros avec les macros des règles,
+facultative quand le projet les conserve, `name`) fait des options et des règles du
+configurateur une macro et une configuration et répond avec `instance`, `name`, `renamed`
+(`option` et `parameter` : les options qui ont reçu un autre nom), `kept_options` (celles que
+lit la condition d'une option de projet), `pages` et `outdated` (`path`, `page` et `id` ; la
+prochaine exécution modifie ou supprime ces dernières). Un refus nomme les raisons, une
+par ligne.
+
 La fonctionnalité d'hôte `parallel_cable_cores` confirme que les consommateurs de
 connexions physiques conservent des chemins d'âmes parallèles distincts tels qu'ils ont été
 dessinés. Les importateurs doivent vérifier l'hôte en cours d'exécution ainsi que toute CLI

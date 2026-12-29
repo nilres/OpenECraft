@@ -115,6 +115,11 @@ impl Page {
         self.macro_boxes.iter().chain(off).find(|b| b.made_by.is_some())
     }
 
+    /// [`Self::generated_box`] to change it.
+    pub fn generated_box_mut(&mut self) -> Option<&mut MacroBox> {
+        self.boxes_mut().find(|b| b.made_by.is_some())
+    }
+
     /// The macro boxes of the page, also those an option switches off.
     fn boxes_mut(&mut self) -> impl Iterator<Item = &mut MacroBox> {
         let off = self.switched_off.iter_mut().filter_map(|s| if let Item::MacroBox(b) = &mut s.item { Some(b) } else { None });

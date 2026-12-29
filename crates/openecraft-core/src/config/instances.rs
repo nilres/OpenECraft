@@ -15,6 +15,7 @@ use crate::{ops, sections};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 
+pub mod convert;
 mod follow;
 
 /// A page with the path of its component.

@@ -317,7 +317,7 @@ fn redraw(prj: &mut Project, at: usize, (b, edits): (&MacroBox, &Edits), had: Op
 
 /// The macro the box `b` was generated from, if the project still has it as it was, in whatever standard: also when its
 /// standards give another one of the name by now.
-fn former(prj: &Project, b: &MacroBox) -> Option<Macro> {
+pub(super) fn former(prj: &Project, b: &MacroBox) -> Option<Macro> {
     let same = |m: &Macro| macro_boxes::of_page(m, &b.values, MadeBy::default()).source == b.source;
     macro_boxes::versions(prj, &b.name).into_iter().filter_map(|m| m.with_variant(&b.variant)).find(same)
 }
@@ -338,6 +338,12 @@ fn tags_block(prj: &Project, rules: &Rules, at: usize, dt: &Dt) -> Option<String
         let held = || prj.pages.iter().any(|p| rules.held.contains(&p.id) && p.symbols.iter().any(|s| s.tag == tag));
         ops::rename_problem(prj, tag, &moved).or_else(|| held().then(|| tr("Another user has locked a page it would change too").into()))
     })
+}
+
+/// Gives the wires of `prj` the cores they show once the cores drawn are on the rows.
+pub(super) fn show_all_cores(prj: &mut Project) {
+    line::sync(prj);
+    line::show_cores(prj);
 }
 
 #[cfg(test)]

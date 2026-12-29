@@ -4,7 +4,7 @@ use crate::params::{optional, optional_values, param, param_values, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::drawing::{given_values, input_text};
 use super::{add_ctx_commands, common, info, CtxSpec};
-use openecraft_core::config::instances::{self as pages, Made, Pages, Run};
+use openecraft_core::config::instances::{self as pages, convert, Made, Pages, Run};
 use openecraft_core::config::{self, ConfigOption, Rule};
 use openecraft_core::macro_boxes::{live_items, MacroBox};
 use openecraft_core::macro_class::components::{component_tree, Node, State};
@@ -98,6 +98,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Deletes a configurator rule"),
         params: &[param("number", Kind::Int, tr_const!("Rule number, from 1"))],
         run: delete_rule,
+    },
+    CtxSpec {
+        name: "convert_configurator",
+        help: tr_const!("Makes a macro with components and a configuration of the configurator: options become parameters, rules components, and their generated pages stay as they are and belong to the configuration. Refused with the reasons when a macro is missing or a rule would give something else. Lists the options with a new name (renamed), those that stay for the conditions of project options (kept_options), the pages and those the next run changes or deletes (outdated)"),
+        params: &[
+            optional("library", Kind::Str, tr_const!("Macro library (JSON) with the macros of the rules (default: the macros the project keeps)")),
+            optional("name", Kind::Str, tr_const!("Name of the macro and the configuration (default: Configurator)")),
+        ],
+        run: |c, a| c.edit(|p| convert_configurator(p, a)),
     },
     CtxSpec {
         name: "list_config_instances",
@@ -339,12 +348,20 @@ fn instance_json(prj: &Project, i: &ConfigInstance) -> Value {
     json!({ "id": i.id, "name": i.name, "macro": i.macro_name, "values": i.values, "structure": i.structure, "section": section, "pins": i.pins, "components": on, "errors": errors })
 }
 
+/// The macro library of the parameter `library`; an empty one without it.
+fn library(a: &Args) -> Result<MacroLibrary, String> {
+    a.str("library").filter(|l| !l.trim().is_empty()).map_or_else(|| Ok(MacroLibrary::default()), MacroLibrary::from_json)
+}
+
+fn convert_configurator(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let done = convert::convert(prj, &library(a)?, a.str("name"))?;
+    let name = prj.configuration.instance(done.instance).map(|i| &i.name);
+    let renamed: Vec<Value> = done.renamed.iter().map(|(option, parameter)| json!({ "option": option, "parameter": parameter })).collect();
+    Ok(json!({ "instance": done.instance, "name": name, "renamed": renamed, "kept_options": done.kept_options, "pages": made_json(&done.pages), "outdated": made_json(&done.outdated) }))
+}
+
 fn create_config_instance(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let lib = match a.str("library").filter(|l| !l.trim().is_empty()) {
-        Some(text) => MacroLibrary::from_json(text)?,
-        None => MacroLibrary::default(),
-    };
-    let id = instances::create(prj, &lib, a.req("name"), a.req("macro"))?;
+    let id = instances::create(prj, &library(a)?, a.req("name"), a.req("macro"))?;
     set_given(prj, id, a)
 }
 
@@ -382,13 +399,16 @@ fn plan_configuration(prj: &Project, a: &Args) -> Result<Value, String> {
     pages::plan(prj, id, &Default::default()).map(|run| run_json(id, &run, true))
 }
 
+fn made_json(made: &[Made]) -> Vec<Value> {
+    made.iter().map(|m| json!({ "path": m.path, "page": m.page, "id": m.id })).collect()
+}
+
 fn run_json(id: u64, run: &Run, dry: bool) -> Value {
-    let list = |made: &[Made]| made.iter().map(|m| json!({ "path": m.path, "page": m.page, "id": m.id })).collect::<Vec<_>>();
     let mut conflicts: Vec<Value> = run.conflicts.iter().map(|(m, reason)| json!({ "path": m.path, "page": m.page, "id": m.id, "reason": reason })).collect();
     conflicts.extend(run.edits.iter().map(|e| json!({ "path": e.made.path, "page": e.made.page, "id": e.made.id, "child": e.child, "item": e.item, "name": e.name, "reason": e.reason() })));
     let errors: Vec<Value> = run.errors.iter().map(|(path, e)| json!({ "path": path, "error": e })).collect();
     json!({
-        "instance": id, "inserted": list(&run.inserted), "changed": list(&run.changed), "deleted": list(&run.deleted),
+        "instance": id, "inserted": made_json(&run.inserted), "changed": made_json(&run.changed), "deleted": made_json(&run.deleted),
         "conflicts": conflicts, "kept_devices": run.kept_devices, "errors": errors, "dry_run": dry
     })
 }
