@@ -714,6 +714,13 @@ impl ReportDb {
         table.ok()
     }
 
+    /// Runs `f` while the queries serve nobody else.
+    #[cfg(test)]
+    pub(crate) fn while_busy<R>(&self, f: impl FnOnce() -> R) -> R {
+        let _busy = self.0.lock();
+        f()
+    }
+
     /// How often a report was computed (not counting kept ones), for tests.
     pub fn recomputed(&self) -> usize {
         self.0.lock().map_or(0, |s| s.db.recomputed("report") - s.probed)

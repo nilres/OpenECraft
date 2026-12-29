@@ -614,6 +614,9 @@ fn loading(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) ->
     let parallel = Parallel::new(prj, conns);
     let mut told: HashSet<(String, String)> = HashSet::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+        if crate::cancel::cancelled() {
+            break;
+        }
         for (si, s) in pg.symbols.iter().enumerate() {
             if !s.tag.is_empty() && untold(prj, nl, s, &turned) && told.insert((s.tag.clone(), UNTOLD.into())) {
                 let wire = (0..s.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i))).flat_map(|&n| &nl.nets[n].wires).next();
@@ -851,6 +854,10 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
     let limit = crate::rules::limits(prj).voltage_drop;
     let search = Search::new(prj, conns, &joined, turned, nl, open);
     for cable in &prj.cables {
+        // The loads of every cable are searched.
+        if crate::cancel::cancelled() {
+            break;
+        }
         let on = search.conns(&cable.tag);
         let untraced = joined.untraced(cable, on);
         // Which loads are behind it is not told: what a search along the common potential finds means nothing.
