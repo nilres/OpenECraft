@@ -455,3 +455,37 @@ fn the_cores_of_a_page_are_those_its_connections_read() {
     }
     assert!(cores > 0, "an example with cable cores");
 }
+
+/// A check of a cancelled run asks for the table of a report whose loop asks for the cancel: the table is kept for the
+/// analyses after it, so it has all its rows. Through the queries, from the function of the report where they cannot serve
+/// it, and made for the window.
+#[test]
+fn a_report_asked_for_in_a_cancelled_run_has_all_its_rows() {
+    use crate::ext::cancel::{cancelled, until};
+    let rows = |pages: usize| Table { rows: (0..pages).take_while(|_| !cancelled()).map(|i| vec![i.to_string()]).collect(), ..Default::default() };
+    let declared = Report {
+        run: Arc::new(move |prj, _| Ok(rows(prj.pages.len()))),
+        reads: Some(Arc::new(move |rd| Ok(rows(rd.view(&[crate::report_queries::Area::Pages]).pages.len())))),
+        ..counting_pages(1)
+    };
+    let wrapped = Report { reads: None, areas: Vec::new(), ..declared.clone() };
+    let (prj, id) = (crate::sample::demo_project(), ReportId::new("pages"));
+    let all = prj.pages.len();
+    assert_eq!(until(&|| true, || rows(all).rows.len()), (0, true), "its loop does ask");
+    for (case, report) in [("declared", &declared), ("wrapped", &wrapped)] {
+        let mut cache = QueryDb::default();
+        let an = analysed(&prj, &mut cache, report);
+        let (table, told) = until(&|| true, || an.report(&prj, id).unwrap());
+        assert_eq!((table.rows.len(), told), (all, false), "{case}");
+        assert!(Arc::ptr_eq(&table, &an.report(&prj, id).unwrap()), "{case}: the table that was kept");
+        assert_eq!(analysed(&prj, &mut cache, report).report(&prj, id).unwrap().rows.len(), all, "{case}: the next analysis");
+    }
+    // The queries are busy: the report runs without them.
+    let an = analysed(&prj, &mut QueryDb::default(), &declared);
+    let direct = an.report_db.while_busy(|| until(&|| true, || an.report(&prj, id).unwrap()).0);
+    assert_eq!(direct.rows.len(), all, "without the queries");
+    assert_eq!(an.report_db.last(id).unwrap().rows.len(), all, "the last table");
+    let mut an = analysed(&prj, &mut QueryDb::default(), &declared);
+    until(&|| true, || an.make_report(&prj, id));
+    assert_eq!(an.report(&prj, id).unwrap().rows.len(), all, "made for the window");
+}

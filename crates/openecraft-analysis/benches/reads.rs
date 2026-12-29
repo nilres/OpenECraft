@@ -4,6 +4,7 @@
 //!
 //!     cargo bench -p openecraft-analysis --bench reads               # 2,000 pages
 //!     cargo bench -p openecraft-analysis --bench reads -- 1000       # another size
+//!     cargo bench -p openecraft-analysis --bench reads -- 2000 longest-checks   # only the checks that take longest, each alone
 //!
 //! No benchmark crate and no limits.
 
@@ -19,11 +20,32 @@ const SEED: u64 = 2026;
 
 fn main() {
     let pages: usize = std::env::args().skip(1).find_map(|a| a.parse().ok()).unwrap_or(2000);
-    let prj = bench_project(pages, SEED);
     let plugins = Plugins::new(Vec::<String>::new());
+    if std::env::args().any(|a| a == "longest-checks") {
+        return longest_checks(&plugins, pages);
+    }
+    let prj = bench_project(pages, SEED);
     areas(&prj, pages);
     declared_checks(&plugins, &prj, pages);
     declared(&plugins, prj, pages);
+}
+
+/// The checks that take longest on the project of the speed budgets, each run alone: which of them have to ask for the
+/// cancel of their run in their loops (`openecraft_core::ext::cancel`), so that an edit does not wait for them.
+fn longest_checks(plugins: &Plugins, pages: usize) {
+    let prj = openecraft_core::sample::scale_project(pages);
+    let an = QueryDb::default().analyse(&prj);
+    let mut times: Vec<(f64, &str)> = Vec::new();
+    for check in plugins.checks() {
+        let at = Instant::now();
+        openecraft_api::run_checks([check], &prj, &an);
+        times.push((at.elapsed().as_secs_f64() * 1000.0, check.name.as_str()));
+    }
+    times.sort_by(|a, b| b.0.total_cmp(&a.0));
+    println!("# {} checks on {pages} pages, each alone: {:.0} ms", times.len(), times.iter().map(|t| t.0).sum::<f64>());
+    for (ms, name) in times.iter().take(20) {
+        println!("{name:<32} {ms:>10.1} ms");
+    }
 }
 
 /// Each area of the analysis a declared check can read, alone: its copy taken by the first analysis, then compared

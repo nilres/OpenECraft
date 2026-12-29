@@ -4,6 +4,7 @@
 //! list, [`run_builtin`] the issues of all of them.
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::ext::cancel::cancelled;
 use openecraft_core::ext::Check;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
@@ -392,15 +393,21 @@ fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str,
 /// graphics of another symbol, in the title block or outside the drawing area, or smaller than
 /// the project asks for ([`openecraft_core::render::readability`]). Warnings, one per item and
 /// the item it runs into; an error for a text below the least height.
+///
+/// The longest of the built-in checks in a large project (it draws every page): it ends at the next page once its run is
+/// cancelled.
 fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist) -> Vec<Issue> {
     let limits = readability_limits(prj);
     // The contact image of a coil reads the functions of its device.
     let _kept = openecraft_core::properties::keep_device_symbols(prj);
     // A potential runs over every page: its number is found once, not on each of them.
     let numbers = openecraft_core::wirenum::wire_numbers_by_page(prj, open);
+    if cancelled() {
+        return Vec::new();
+    }
     let drawn = openecraft_core::wirenum::numbers_drawn_by_page(prj, open);
     let cored = openecraft_core::netlist::CoredPages::new(prj, nets, open);
-    drawn.into_iter().enumerate().flat_map(|(page_i, drawn)| readability_on(prj, idx, nets, open, &cored, page_i, limits, Some((&numbers[page_i], drawn.into())))).collect()
+    drawn.into_iter().enumerate().take_while(|_| !cancelled()).flat_map(|(page_i, drawn)| readability_on(prj, idx, nets, open, &cored, page_i, limits, Some((&numbers[page_i], drawn.into())))).collect()
 }
 
 /// The height of the capitals below which a text is warned of and the least one, and the
