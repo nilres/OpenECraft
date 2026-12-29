@@ -12,7 +12,8 @@ fn the_parts_of_a_map_hold_what_one_map_holds_and_a_copy_goes_its_own_way() {
         assert_eq!(parts.len(), plain.len());
         assert_eq!(parts.iter().map(|(k, v)| (k, *v)).collect::<HashMap<_, _>>(), *plain);
     };
-    assert_eq!((parts.get(key(1)), parts.remove(key(1))), (None, None));
+    assert_eq!(parts.get(key(1)), None);
+    assert_eq!(parts.remove(key(1)), None);
     for step in 0..4_000u64 {
         n = n.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
         let k = key((n >> 33) % 500);
