@@ -97,6 +97,67 @@ fn a_channel_moves_as_a_whole() {
     assert_eq!(at(&prj, 12)[2], "I0.2");
 }
 
+/// -A1:1 is fail-safe by its mark, -A2:1 by its signal type, all others are ordinary; -A2 keeps the fail-safe points 7 and 8.
+fn with_safety() -> Project {
+    let mut prj = project();
+    prj.put_function_value(11, "plc.fail_safe", "true");
+    prj.put_function_value(21, "plc.signal_type", "F-DI");
+    let kept = |designation: &str| CardPoint { designation: designation.into(), signal_type: "F-DI".into(), ..Default::default() };
+    prj.plc_cards.get_mut("-A2").unwrap().points = vec![kept("7"), kept("8")];
+    prj
+}
+
+/// The symbols that are fail-safe, by their mark or their signal type.
+fn fail_safe(prj: &Project) -> Vec<u64> {
+    let mut ids: Vec<u64> = points(prj, &Netlist::default()).iter().filter(|p| p.fail_safe).map(|p| p.id).collect();
+    ids.sort_unstable();
+    ids
+}
+
+/// A fail-safe input or output never becomes an ordinary point, nor the other way round, and the refusal says why.
+#[test]
+fn a_fail_safe_point_goes_only_to_a_point_of_a_safety_card() {
+    let prj = with_safety();
+    for (from, to, swap) in [
+        ("-A1:1", "-A1:3", false),                // alone to a free ordinary point
+        ("-A1:1", "-A1:2", true),                 // exchanged with an ordinary one
+        ("-A1:2", "-A1:1", true),                 // the ordinary one to it
+        ("-A1:2", "-A2:7", false),                // an ordinary one to a free fail-safe point
+        ("-A1:1,-A1:2", "-A2:7,-A2:8", false),    // a block with an ordinary point
+        ("-A1:1,-A1:2", "-A1:2,-A1:3", false),    // a block moving up by one
+        ("-A1:1,-A2:1", "-A2:1,-A1:3", false),
+    ] {
+        let mut moved = prj.clone();
+        let why = run(&mut moved, from, to, false, swap).unwrap_err();
+        assert!(why.contains("is fail-safe and"), "{from} to {to}: {why}");
+    }
+    let mut channel = prj.clone();
+    for id in [11, 12] {
+        channel.put_function_value(id, "plc.channel_designation", "CH0");
+    }
+    let kept = |designation: &str| CardPoint { designation: designation.into(), channel: "CH1".into(), ..Default::default() };
+    channel.plc_cards.get_mut("-A2").unwrap().points = vec![kept("5"), kept("6")];
+    assert!(run(&mut channel, "-A1:1", "-A2:5", true, false).unwrap_err().contains("is fail-safe and"), "a whole channel");
+}
+
+#[test]
+fn fail_safe_points_stay_fail_safe_wherever_they_move() {
+    let prj = with_safety();
+    assert_eq!(fail_safe(&prj), [11, 21]);
+    let mut moved = prj.clone();
+    run(&mut moved, "-A1:1", "-A2:7", false, false).unwrap();
+    assert_eq!((fail_safe(&moved), at(&moved, 11)[1].as_str()), (vec![11, 21], "7"));
+    run(&mut moved, "-A2:7", "-A1:1", false, false).expect("the point it left is known as fail-safe");
+    let mut swapped = prj.clone();
+    run(&mut swapped, "-A1:1", "-A2:1", false, true).unwrap();
+    assert_eq!(fail_safe(&swapped), [11, 21], "the partner of an exchange does not lose it");
+    run(&mut swapped, "-A2:1", "-A1:1", false, true).unwrap();
+    assert_eq!((fail_safe(&swapped), at(&swapped, 21)), (vec![11, 21], at(&prj, 21)));
+    let mut block = prj.clone();
+    run(&mut block, "-A1:1,-A2:1", "-A2:7,-A2:8", false, false).unwrap();
+    assert_eq!(fail_safe(&block), [11, 21]);
+}
+
 /// Two fail-safe points on one channel are a pair (E-10-020): a point that leaves it alone, or changes with one of another
 /// pair, is told.
 #[test]

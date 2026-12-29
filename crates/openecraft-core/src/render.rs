@@ -82,6 +82,7 @@ mod wire_labels;
 pub use wire_labels::{all_wire_labels, placed_wire_labels, PlacedWireLabel};
 mod item_labels;
 mod label_schemes;
+pub mod list_places;
 pub use item_labels::{item_labels, ItemLabelKind, PlacedItemLabel};
 
 mod contact_cross;
@@ -191,6 +192,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
 /// drawn fields `g` of the page (none while they load).
 #[allow(clippy::too_many_arguments)]
 fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, core_text: CoreTexts<'_>, g: Option<PageGraphics<'_>>) {
+    list_places::keep(prj, idx, an);
     // In the language its pages were generated in, whose groups they name, and which the panes ask the report in.
     let table = crate::report_blocks::page_table(prj, an, page_i);
     prj.languages.in_first(|| draw_page_texts(d, prj, idx, an, page_i, opts, core_text, g, table));
@@ -431,6 +433,9 @@ pub fn draw_text_item(d: &mut dyn Draw, prj: &Project, page_i: usize, t: &TextIt
     if openecraft_parts::api::is_web_link(&t.link) {
         let b = text::bounds(t, &shown);
         d.link_url(b.min, b.max, &t.link);
+    } else if let Some(name) = openecraft_parts::collected_name(&t.link) {
+        let b = text::bounds(t, &shown);
+        d.link_document(b.min, b.max, name);
     }
 }
 
@@ -2716,16 +2721,28 @@ fn title_height(title: &str) -> f32 {
     (10.0 + 4.5 * title.lines().count() as f32).max(19.0)
 }
 
-fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) {
+/// A drawing nobody looks at: a page is laid out by drawing it.
+struct Unseen;
+
+impl Draw for Unseen {
+    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+    fn image(&mut self, _: &ImageItem) {}
+}
+
+/// Draws the table of a report page and says where the device tag of each row is.
+fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) -> Vec<P> {
     let area = frame.area();
     let table_top = area.min.y + title_height(&t.title) + if t.lineup.is_empty() { 0.0 } else { LINEUP_H };
     // Rows get lower (and their text smaller) when more of them must fit.
     let row_h = (5.0f32).min((area.max.y - table_top - 17.0) / t.per_page.max(1) as f32).max(2.0);
-    draw_table(d, t, &TableArea { min: p(area.min.x + 7.0, area.min.y), max: p(area.max.x - 10.0, area.max.y), row_h, placed: false });
+    draw_table(d, t, &TableArea { min: p(area.min.x + 7.0, area.min.y), max: p(area.max.x - 10.0, area.max.y), row_h, placed: false })
 }
 
 #[allow(clippy::too_many_lines)]
-fn draw_table(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, area: &TableArea) {
+fn draw_table(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, area: &TableArea) -> Vec<P> {
     let (x0, x1) = (area.min.x, area.max.x);
     let top = area.min.y;
     // The title in the further display languages below it, smaller; on a drawing page there is room for one line.
@@ -2919,6 +2936,8 @@ fn draw_table(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, area: &Tabl
     if !t.source.is_empty() {
         d.text(p(x1, top + 9.0), &tr_fmt!("Output from project {}", t.source), 2.5, Anchor::Right, VAnchor::Middle, Ink::FrameText);
     }
+    let tags = xs[t.device_links.first().copied().or(t.link_column).unwrap_or(0)] + 1.2;
+    tops.iter().map(|(y, h)| p(tags, y + h / 2.0)).collect()
 }
 
 /// The longest start of `word` up to a syllable break that fits in `room` characters

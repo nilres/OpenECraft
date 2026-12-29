@@ -923,3 +923,59 @@ fn a_change_whose_admission_went_while_it_came_is_not_passed_on() {
     drop(first);
     _ = std::fs::remove_dir_all(dir);
 }
+
+/// An answer the guest cannot read is told, and the guest goes on with the files: the host is there, so it neither takes the
+/// folder over nor waits in silence. So is a host that cannot write its files for a while.
+#[test]
+fn an_answer_that_cannot_be_read_and_folds_that_fail_are_told() {
+    let dir = folder("unread");
+    let manifest = crate::store::ProjectFolder::create(&dir.join("plant"), &crate::sample::demo_project()).map(|_| std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| crate::store::layout::is_manifest(p)).unwrap()).unwrap();
+    for fails in [false, true] {
+        let (unread, folds) = (AtomicUsize::new(0), AtomicUsize::new(0));
+        let (file, _) = fake_host(device_of("ann"), wire::Secret::random().unwrap(), move |sealed| {
+            _ = sealed.receive();
+            say(sealed, &Word::Go).unwrap();
+            let Ok(Some(request)) = sealed.receive() else { return true };
+            let answer = match serde_json::from_slice::<Request>(&request).unwrap() {
+                Request::Fold if fails && folds.fetch_add(1, Ordering::SeqCst) < 4 => serde_json::to_vec(&Answer::Refused("the disk is full".into())),
+                Request::Fold => serde_json::to_vec(&Answer::Folded { seq: 5 }),
+                // As an older host answers a request it does not know.
+                Request::Project => serde_json::to_vec(&Answer::Refused("unknown variant".into())),
+                Request::Since { epoch: 0, .. } => serde_json::to_vec(&Answer::Gap { epoch: 1, floor: 5, left_out: Vec::new() }),
+                _ if !fails && unread.fetch_add(1, Ordering::SeqCst) == 0 => Ok(b"{\"of\":\"another version\"}".to_vec()),
+                Request::Since { after, epoch } => {
+                    std::thread::sleep(Duration::from_millis(20));
+                    let txns = if after < 6 { vec![(6, Txn::new(ClientId(3), Origin::Cli, "next", 7, Vec::new()))] } else { Vec::new() };
+                    serde_json::to_vec(&Answer::Since { epoch, txns })
+                }
+                _ => return true,
+            };
+            sealed.send(&answer.unwrap()).unwrap();
+            true
+        });
+        let client = Client::on_share_at(&file, "", None).unwrap().with_device(device_of("bob"));
+        let guest = guest::Guest::start(client, &manifest, Vec::new(), Arc::new(|| {})).unwrap();
+        let (start, mut seen) = (Instant::now(), Vec::new());
+        while !seen.iter().any(|e| matches!(e, guest::Event::Txn { seq: 6, .. })) {
+            assert!(start.elapsed() < Duration::from_secs(30), "waited in vain, saw {seen:?}");
+            seen.extend(guest.events());
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        let told: Vec<&String> = seen.iter().filter_map(|e| if let guest::Event::Behind(why) = e { Some(why) } else { None }).collect();
+        assert!(told.len() == 1 && told[0].contains(if fails { "the disk is full" } else { "cannot be read" }), "{told:?}");
+        assert!(!seen.iter().any(|e| matches!(e, guest::Event::Gone(_))), "{seen:?}");
+        assert_eq!(seen.iter().filter(|e| matches!(e, guest::Event::Reload { .. })).count(), if fails { 1 } else { 2 });
+    }
+    _ = std::fs::remove_dir_all(dir);
+}
+
+/// The host gives the project itself only while a number no file can hold keeps it from writing the files.
+#[test]
+fn the_project_goes_to_a_guest_beside_a_number_no_file_can_hold_only() {
+    let mut prj = crate::sample::demo_project();
+    assert_eq!(project_for_guest(&prj, 7), Answer::Refused(String::new()));
+    prj.cables[0].length = f32::NEG_INFINITY;
+    prj.pages[0].name = "Edited".into();
+    let Answer::Project { seq: 7, packed } = project_for_guest(&prj, 7) else { panic!("given") };
+    assert!(crate::archive::unpack(&packed).unwrap() == prj);
+}

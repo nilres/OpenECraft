@@ -162,7 +162,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                                 let menu = row_menu::begin(ui, ("revision", &r.name, &r.date, &r.author, &r.description));
                                 let s = revision::status(&session.prj, i);
                                 ui.label(&r.name);
-                                ui.label(RichText::new(s.title()).color(status_color(s)));
+                                ui.label(RichText::new(revision::status_text(&session.prj, i)).color(status_color(s)));
                                 ui.label(&r.date);
                                 ui.label(&r.author);
                                 ui.label(&r.description);
@@ -224,7 +224,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                         let s = revision::status(&session.prj, i);
                         ui.horizontal_wrapped(|ui| {
                             ui.label(RichText::new(tr_fmt!("Revision {}", rev.name)).strong());
-                            ui.label(RichText::new(s.title()).color(status_color(s)).strong());
+                            ui.label(RichText::new(revision::status_text(&session.prj, i)).color(status_color(s)).strong());
                             if rev.round > 0 {
                                 ui.weak(tr_fmt!("review round {}", rev.round));
                             }
