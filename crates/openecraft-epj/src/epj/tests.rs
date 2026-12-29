@@ -520,7 +520,7 @@ fn texts_stand_where_the_symbol_or_the_function_puts_them() {
     .concat();
     let text = STRIP_EXPORT
         .replace("A863=\"2\"/>\n   </O45>", &format!("A863=\"2\"/>{places}\n   </O45>"))
-        .replace("<P11 P20030=\"1\"/>", "<P11 P20030=\"1\" P20027=\"4 A\" P20011=\"Pump\"/>")
+        .replace("<P11 P20030=\"1\"/>", "<P11 P20030=\"1\" P20027=\"4 A\" P20011=\"Pump\"/><P144 P20013=\"X\" P20014=\"1\"/>")
         .replace("<P11 P20030=\"2\"/>", &format!("<P11 P20030=\"2\" P20027=\"4 A\"/>{}", place(1, "20027", "5/5", "")));
     let project = import(text.as_bytes()).unwrap().project;
     let symbol = |n: usize| {
@@ -544,4 +544,6 @@ fn texts_stand_where_the_symbol_or_the_function_puts_them() {
     assert!(!symbol(0).show_tag && !symbol(0).show_pin_labels);
     assert_eq!(drawn(1), [("4 A".into(), 5.0, -5.0 + middle)]);
     assert!(symbol(1).show_tag, "the function places no tag");
+    // The tag of the relay was not entered there: its place stays empty.
+    assert!(drawn(2).iter().all(|t| t.0 != format!("{:?}", FieldKind::Tag)) && symbol(2).show_tag);
 }

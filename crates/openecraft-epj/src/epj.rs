@@ -39,6 +39,7 @@
 //! | `O59/P11` | `P31000`, `P31002`, `P31004`, `P31009`, `P31011`, `P31048`, `P31059`, `P20100_1` | a connection definition point on another wire: length, cross-section, colour, description, designation, type, unit of the cross-section and part of the wire |
 //! | `O4`, `O17` | `A1` | the object ID in EPLAN: a page, a placement and a cable definition line keep it as a foreign key of the system `eplan` |
 //! | `O17/P11` | `P20100_1`, `P20101_1` … | the parts the function names: the part number and the count of each (`_2`, `_3` … the further ones); a device gets the parts of all its functions |
+//! | `O17/S53x5`, `O45/S53x5` | `A771`, `A501`, … | the places of the texts of a function, of its own or of its symbol (`symlib::ema`, module `texts`) |
 //! | root | `Name` | project name |
 
 use crate::cabledef;

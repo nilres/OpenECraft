@@ -10,7 +10,8 @@
 //! | `A952` | another arrangement than the usual one, by its number |
 //! | `A953` | 2: the place for the other direction of the text, not shown |
 //!
-//! A text without content takes no room: the next one moves up.
+//! A text without content takes no room: the next one moves up. The tag (20010) stands only at a function it was entered
+//! at, not at the further poles beside it.
 use super::{fields, justification, number, plug, xy, Frame, Reader};
 use crate::geom::{p, P};
 use crate::symbols::{FieldKind, Func, Prim};
@@ -89,7 +90,15 @@ impl Reader<'_> {
         };
         let terminal = self.result.symbol.func == Func::Terminal || el.attribute("A1381").is_some_and(|c| c.trim() == "100");
         let kind = match id {
-            "20010" => Some(FieldKind::Tag),
+            // EPLAN writes the tag where it was entered (`P144`), not at a function that has it from the one before.
+            "20010" => {
+                self.result.symbol.show_tag = false;
+                let entered = el.child("P144").is_some_and(|d| ["P20013", "P20014"].iter().any(|n| d.attribute(n).is_some_and(|t| !t.trim().is_empty())));
+                if !entered {
+                    return;
+                }
+                Some(FieldKind::Tag)
+            }
             "20030" if terminal => Some(FieldKind::Label),
             "20028" => {
                 let named = point.filter(|_| fields(el, "A185").get(index.wrapping_sub(1)).is_some_and(|n| !n.is_empty()));
@@ -112,9 +121,6 @@ impl Reader<'_> {
         let (anchor, below) = justification(style);
         let pos = f.at(pos) + p(-axis.y, axis.x) * (below * size / axis.len().max(f32::EPSILON));
         let degrees = (-axis.y).atan2(axis.x).to_degrees();
-        if kind == FieldKind::Tag {
-            self.result.symbol.show_tag = false;
-        }
         self.result.symbol.prims.push(Prim::Field { kind, pos, size, anchor, angle: (degrees.abs() > 0.01).then_some(degrees) });
     }
 }
