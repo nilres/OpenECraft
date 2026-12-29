@@ -42,7 +42,7 @@ const SHARED_COST: f32 = 60.0;
 const INSIDE_MOST: f32 = 20.0;
 const WAY_OUT_COST: f32 = 8.0;
 /// What a bend costs that has no room for its radius: no more than this is gone round.
-const TIGHT_COST: f32 = 400.0;
+pub(super) const TIGHT_COST: f32 = 400.0;
 /// A way that crosses itself at a control point.
 const CROSS_COST: f32 = 60.0;
 /// What it costs to run back over the way it came to a control point: that looks like a loop there.
@@ -1847,6 +1847,13 @@ impl Laying<'_> {
         aslant(points, SLOPE) + self.askew(points) + self.crooked(points)
     }
 
+    /// How well a way lies, less is better: its length, outside of the cable ducts as many times that as the automatic
+    /// routing counts it there, what runs aslant or in a loop, and bends without room for their radius.
+    fn lies(&self, points: &[V3]) -> f32 {
+        let tight = if self.bends_fit(points, [None; 2]) { 0.0 } else { TIGHT_COST };
+        grid::length(points) + (self.automatic.free_factor - 1.0) * self.bare(points) + self.untidy(points) + tight
+    }
+
     /// How much (mm) of it leans over gently, but far, where no cable duct shows why: not by the hinge of a door.
     fn askew(&self, points: &[V3]) -> f32 {
         let leans = |s: &&[V3]| {
@@ -2462,10 +2469,8 @@ impl Laying<'_> {
         if let Some(k) = on.filter(|_| asked || far && self.ducts.is_some()) {
             let (_, more, _, lane) = lanes.swap_remove(k);
             let anew = self.on_lane((a, b), ends, &Lane { open, neat: true, ..lane }).map(|(cost, points)| (cost + more, points));
-            // (Not asked for: only what the automatic routing would go farther for, and no long way round, which would be bent tighter.)
-            let weighed = |w: &(f32, Vec<V3>)| grid::length(&w.1) + (self.automatic.free_factor - 1.0) * self.bare(&w.1);
-            let better = |w: &(f32, Vec<V3>)| best.as_ref().is_none_or(|b| weighed(w) < weighed(b) && grid::length(&w.1) < DETOUR * grid::length(&b.1));
-            best = anew.filter(|w| asked || better(w)).or(best);
+            // (Not asked for: the one of both that lies better.)
+            best = anew.filter(|w| asked || best.as_ref().is_none_or(|b| self.lies(&w.1) < self.lies(&b.1))).or(best);
         }
         // In a cable duct with no lane left: with the others in it.
         let best = best.or_else(|| self.lane((nearest_on(&line, from), nearest_on(&line, to)), &line, [0.0; 3]).and_then(|l| self.on_lane((a, b), ends, &l)));
@@ -2678,8 +2683,15 @@ impl Laying<'_> {
         let on = (1..JOINS).map(|k| least + step * k as f32).take_while(|cut| *cut <= room);
         let way = fit.into_iter().map(|w| w.0).min_by(cheaper);
         let way = way.or_else(|| on.filter_map(onto).find(|w| w.1).map(|w| w.0));
-        // Back the way it came: it turns round on another lane of the cable duct.
-        let way = way.or_else(|| self.turned_round(i, q, lane).filter(|_| end).map(|way| (way.cost, way.points, 0.0)));
+        // Back the way it came: it turns round on another lane of the cable duct, rather than a long way back in front of the devices.
+        let way = if end && way.as_ref().is_none_or(|w| self.bare(&w.1) > FAR_OUTSIDE) {
+            // (A little before the place asked for where there is no room for it.)
+            let mut cuts = (0..if auto { JOINS } else { 1 }).map(|k| step * k as f32).take_while(|cut| *cut <= room.max(0.0));
+            let turned = cuts.find_map(|cut| self.turned_round(i, q, &between(lane, cut, beside)).map(|way| (way.cost, way.points, cut)));
+            way.into_iter().chain(turned).min_by(|a, b| weighed(a).total_cmp(&weighed(b)))
+        } else {
+            way
+        };
         let way = way.or_else(|| tight.into_iter().map(|w| w.0).filter(|w| best.is_none() || !turns_back(w)).min_by(cheaper));
         let way = way.filter(as_short).map(|(cost, points, cut)| (cost + if best.is_none() { TIGHT_COST } else { 0.0 } + if auto && end && self.ducts.is_some() { ASLANT_COST } else { 0.0 }, points, cut));
         // (Straight across the enclosure only where no lane is reached through the ducts.)
@@ -2690,11 +2702,13 @@ impl Laying<'_> {
     /// that comes back along the duct there: straight on from the lane, and over to another lane of the duct.
     fn turned_round(&self, i: usize, q: V3, lane: &[V3]) -> Option<Stretch> {
         let (at, on) = (*lane.first()?, norm(sub(*lane.first()?, *lane.get(1)?)));
+        // (Level, where the lane climbs a little on its way along the duct.)
+        let on = if on[2].abs() < 0.2 { norm([on[0], on[1], 0.0]) } else { return None };
         let least = 2.0 * self.tangent(std::f32::consts::FRAC_PI_2) + 0.5;
         let out = add(at, scale(on, least));
         // (Behind or in front of itself only where there is no room at a side.)
         let aside = [[on[1], on[0], 0.0], [-on[1], -on[0], 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, -1.0]];
-        let ways = aside.into_iter().filter(|e| on[2].abs() < 0.02 && dot(*e, on).abs() < 0.02).filter_map(|e| {
+        let ways = aside.into_iter().filter(|e| dot(*e, on).abs() < 0.02).filter_map(|e| {
             let over = add(out, scale(e, least));
             let clear = [out, over].into_iter().all(|p| self.space.in_channel(p, self.req)) && self.space.line_clear(&[at, out, over], [false; 2], self.req);
             let back = scale(on, -1.0);

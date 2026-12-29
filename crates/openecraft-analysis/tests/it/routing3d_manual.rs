@@ -663,6 +663,34 @@ fn a_wire_that_follows_too_far_turns_round_in_the_cable_duct() {
     assert_eq!(it.points[left..].windows(2).filter(aslant).count(), 0, "{:?}", it.points);
 }
 
+/// Up to a place in the cable duct beside one that climbs a little there: back from it, too, it stays in the duct.
+#[test]
+fn a_wire_that_follows_up_to_a_place_comes_back_in_the_cable_duct() {
+    let key = "-Q1:2|-K1:1";
+    let mut prj = demo_project();
+    for lead in ["-Q1:4|-K1:3", "-Q1:6|-K1:5"] {
+        led_through(&mut prj, lead, &[(530.0, 200.0)]);
+    }
+    for to in [400.0, 450.0, 490.0] {
+        let mut prj = prj.clone();
+        let an = Analysis::build(&prj);
+        manual::follow(&mut prj, &an.routing, &an.wiring, key, "-Q1:4|-K1:3").unwrap();
+        let place = |prj: &Project, x: f32, z: f32, auto: bool| { let p = plate(prj, x, 260.0); ControlPoint { at: [p.at[0], p.at[1], z], auto, ..p } };
+        for (joint, at) in [(Joint::From, place(&prj, 185.0, 38.0, true)), (Joint::To, place(&prj, to, 28.0, false))] {
+            let an = Analysis::build(&prj);
+            manual::join(&mut prj, &an.routing, key, joint, Some(at), 0).unwrap();
+        }
+        prj.edit_control(key, |c| c.auto_end = true);
+        let an = Analysis::build(&prj);
+        let it = an.routing.item(key).unwrap();
+        assert!(it.follows.is_some() && it.control_error.is_none() && it.free < 150.0, "{to}: {} mm outside of the ducts {:?}: {:?}", it.free, it.control_error, it.points);
+        // With room for both bends where it turns round.
+        let far = it.points.iter().map(|q| q[0]).fold(0.0, f32::max);
+        let turn: Vec<&V3> = it.points.iter().filter(|q| q[0] > far - 1.0).collect();
+        assert!(turn.len() > 1 && dist(*turn[0], *turn[turn.len() - 1]) > 20.0, "{to}: {:?}", it.points);
+    }
+}
+
 /// The wires of the demo and their lengths (mm) before routes could be laid by hand.
 const DEMO_BEFORE: [(&str, f32); 26] = [
     ("-Q1:1|-F1:1", 768.8),

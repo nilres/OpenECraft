@@ -533,7 +533,7 @@ pub(super) fn on_free_lanes(p: &[V3], before: &[V3], radii: &[f32], half: f32, l
         (add(p[j], scale(add(q, r), 0.5)), 3.0 * dist(q, r))
     };
     // The lanes of each stretch: how far aside, and what they cost.
-    let lanes: Vec<Vec<(V3, f32)>> = (0..n)
+    let mut lanes: Vec<Vec<(V3, f32)>> = (0..n)
         .map(|j| {
             let lain = &lain[j];
             let stays = vec![([0.0; 3], 10.0 * run_inside(p[j], p[j + 1], half, lain))];
@@ -573,25 +573,45 @@ pub(super) fn on_free_lanes(p: &[V3], before: &[V3], radii: &[f32], half: f32, l
         .collect();
     // The cheapest lanes one after the other: how they meet, and that none runs into the others at the corner.
     let reach = 12.0 * half;
-    let mut steps: Vec<Vec<(f32, usize)>> = vec![lanes[0].iter().map(|l| (l.1, 0)).collect()];
-    for j in 1..n {
-        let short = |q: V3, to: V3| add(q, scale(norm(sub(to, q)), reach.min(dist(q, to))));
-        let step = |b: &(V3, f32)| {
-            let from = lanes[j - 1].iter().zip(&steps[j - 1]).enumerate().map(|(k, (a, before))| {
-                let (q, missed) = corner(j, a.0, b.0);
-                let meets = run_inside(q, short(q, add(p[j - 1], a.0)), half, &lain[j - 1]) + run_inside(q, short(q, add(p[j + 1], b.0)), half, &lain[j]);
-                (before.0 + b.1 + missed + 10.0 * meets, k)
-            });
-            from.min_by(|a, b| a.0.total_cmp(&b.0)).unwrap_or_default()
-        };
-        let next = lanes[j].iter().map(step).collect();
-        steps.push(next);
-    }
-    let mut k = (0..lanes[n - 1].len()).min_by(|a, b| steps[n - 1][*a].0.total_cmp(&steps[n - 1][*b].0))?;
-    let mut to = vec![[0.0; 3]; n];
-    for j in (0..n).rev() {
-        to[j] = lanes[j][k].0;
-        k = steps[j][k].1;
+    let cheapest = |lanes: &[Vec<(V3, f32)>]| -> Option<(f32, Vec<V3>)> {
+        let mut steps: Vec<Vec<(f32, usize)>> = vec![lanes[0].iter().map(|l| (l.1, 0)).collect()];
+        for j in 1..n {
+            let short = |q: V3, to: V3| add(q, scale(norm(sub(to, q)), reach.min(dist(q, to))));
+            let step = |b: &(V3, f32)| {
+                let from = lanes[j - 1].iter().zip(&steps[j - 1]).enumerate().map(|(k, (a, before))| {
+                    let (q, missed) = corner(j, a.0, b.0);
+                    let meets = run_inside(q, short(q, add(p[j - 1], a.0)), half, &lain[j - 1]) + run_inside(q, short(q, add(p[j + 1], b.0)), half, &lain[j]);
+                    (before.0 + b.1 + missed + 10.0 * meets, k)
+                });
+                from.min_by(|a, b| a.0.total_cmp(&b.0)).unwrap_or_default()
+            };
+            let next = lanes[j].iter().map(step).collect();
+            steps.push(next);
+        }
+        let mut k = (0..lanes[n - 1].len()).min_by(|a, b| steps[n - 1][*a].0.total_cmp(&steps[n - 1][*b].0))?;
+        let cost = steps[n - 1][k].0;
+        let mut to = vec![[0.0; 3]; n];
+        for j in (0..n).rev() {
+            to[j] = lanes[j][k].0;
+            k = steps[j][k].1;
+        }
+        Some((cost, to))
+    };
+    let (cost, mut to) = cheapest(&lanes)?;
+    // What a stretch between two others that run beside each other has left behind the bends at its ends.
+    let spare = |j: usize| dist(p[j], p[j + 1]) - radii.get(j).zip(radii.get(j + 1)).map_or(0.0, |(a, b)| a + b);
+    let nearer = |j: usize, before: V3, after: V3| dot(sub(before, after), along(j)) - spare(j).max(0.0) > 0.1;
+    let tight: Vec<usize> = (1..n - 1).filter(|j| dot(along(j - 1), along(j + 1)).abs() > 0.9 && !one_way(*j) && nearer(*j, to[j - 1], to[j + 1])).collect();
+    // Where they came too near to each other for these: each only half as far, unless that is worse than a tight bend.
+    if !tight.is_empty() {
+        for j in tight {
+            let (d, most) = (along(j), spare(j).max(0.0) / 2.0 + 0.1);
+            lanes[j - 1].retain(|l| dot(l.0, d) <= most);
+            lanes[j + 1].retain(|l| -dot(l.0, d) <= most);
+        }
+        if let Some(wider) = cheapest(&lanes).filter(|_| !lanes.iter().any(Vec::is_empty)).filter(|w| w.0 < cost + super::manual::TIGHT_COST) {
+            to = wider.1;
+        }
     }
     if to.iter().all(|t| *t == [0.0; 3]) {
         return None;
