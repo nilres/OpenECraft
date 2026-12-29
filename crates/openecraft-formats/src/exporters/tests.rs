@@ -85,7 +85,7 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     let names: Vec<String> = builtin().into_iter().map(|e| e.name).collect();
     let at = |n: &str| names.iter().position(|x| x == n).unwrap_or_else(|| panic!("{n}"));
     assert_eq!(names.len(), openecraft_core::exporters::builtin().len() + PLACES.len());
-    assert_eq!(&names[..15], ["svg", "png", "jpg", "bmp", "gif", "tiff", "png_zip", "svg_zip", "html", "pdf", "pdf_zip", "dxf", "dxf_zip", "dwg", "dwg_zip"]);
+    assert_eq!(&names[..16], ["svg", "png", "jpg", "bmp", "gif", "tiff", "png_zip", "svg_zip", "html", "pdf", "pdf_zip", "pdf_documents", "dxf", "dxf_zip", "dwg", "dwg_zip"]);
     assert_eq!(at("harness_jt"), at("harness_gltf") + 1);
     assert_eq!(at("lighting_report_pdf"), at("lighting_report") + 1);
     assert_eq!((at("lighting_stf"), at("lighting_ifc")), (at("lighting_report") + 2, at("lighting_report") + 3));
@@ -478,4 +478,50 @@ fn every_archive_of_pages_takes_the_names_of_its_files() {
         assert!(*pdf == run("pdf", json!({ "pages": (i + 1).to_string(), "paper": "A4" })).unwrap(), "{name}");
         assert_eq!(String::from_utf8_lossy(pdf).matches("/Type /Page ").count(), 1);
     }
+}
+
+#[test]
+fn the_linked_documents_lie_beside_the_pdf_and_its_links_lead_to_them() {
+    use openecraft_core::document::Document;
+    let mut prj = demo_project();
+    prj.info.name = "Plant".into();
+    let links = ["document:plan ü.pdf", "Document:list(1).xlsx", "document:../../evil.pdf", "document:a.PDF", "document:A.pdf"];
+    for (i, link) in links.iter().enumerate() {
+        let text = openecraft_core::model::TextItem { id: 90_000 + i as u64, text: "See".into(), link: link.to_string(), ..Default::default() };
+        prj.pages[0].texts.push(text);
+    }
+    for name in ["plan ü.pdf", "list(1).xlsx", "../../evil.pdf", "a.PDF", "A.pdf", "unused.pdf"] {
+        prj.collected_files.push(Document::new(name, name.as_bytes()));
+    }
+    let run = |prj: &Project, a: Value| {
+        let an = Analysis::build(prj);
+        let e = builtin().into_iter().find(|e| e.name == "pdf_documents").unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(prj, &an, &Args(&a))
+    };
+    let out = run(&prj, json!({ "pages": "1" })).unwrap();
+    assert!(out.left_out.is_empty());
+    let files = openecraft_core::zip::read_zip(&out.into_bytes()).unwrap();
+    let names: Vec<&str> = files.iter().map(|f| f.0.as_str()).collect();
+    assert_eq!((names.len(), names[0], names[1], names[2]), (6, "Plant.pdf", "documents/plan ü.pdf", "documents/list(1).xlsx"));
+    assert!(names[1..].iter().all(|n| n.matches('/').count() == 1 && !n.contains("/.")), "none leaves the folder: {names:?}");
+    assert_eq!(names.iter().map(|n| n.to_lowercase()).collect::<std::collections::HashSet<_>>().len(), 6, "none takes the place of another: {names:?}");
+    assert_eq!(files[1].1, "plan ü.pdf".as_bytes());
+    let pdf = String::from_utf8_lossy(&files[0].1).into_owned();
+    assert_eq!(pdf.matches("/S /GoToR").count(), 4);
+    assert!(pdf.contains("/S /URI /URI (documents/list%281%29.xlsx)") && !pdf.contains("/Launch"));
+    // The document alone has no such links: the files are not beside it.
+    let alone = builtin().into_iter().find(|e| e.name == "pdf").unwrap();
+    let alone = (alone.run)(&prj, &Analysis::build(&prj), &Args(&args(json!({ "pages": "1" })))).unwrap().text().unwrap();
+    assert!(!alone.contains("/GoToR") && !alone.contains("documents/"));
+    // What the project does not hold is named: refused, or told with the file.
+    prj.parts[0].datasheet = "sheets/motor.pdf".into();
+    prj.pages[0].texts[0].link = "document:lost.pdf".into();
+    let refused = run(&prj, json!({})).unwrap_err();
+    assert!(refused.contains("sheets/motor.pdf") && refused.contains("document:lost.pdf"), "{refused}");
+    let told = run(&prj, json!({ "pages": "1", "skip_missing": true })).unwrap().left_out;
+    assert!(told.len() == 2 && told.iter().any(|t| t.contains("sheets/motor.pdf")), "{told:?}");
+    prj.collected_files.clear();
+    assert!(run(&prj, json!({ "skip_missing": true })).is_err(), "no linked file at all");
 }

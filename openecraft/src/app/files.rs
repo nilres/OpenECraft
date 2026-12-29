@@ -1373,23 +1373,24 @@ impl App {
         self.jobs.push(Job::start_with(label, ctx, move |job| {
             // Cancelling takes effect at the steps; one step itself is not interrupted.
             job.progress(0.0, analysing);
-            let out = match lang.as_deref() {
+            let mut out = match lang.as_deref() {
                 Some(l) => {
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new(), lacks: Vec::new() };
                     }
                     export_in(&snapshot.prj, snapshot.reports.of(&snapshot.prj), &e, l, &args)
                 }
                 None => {
                     let an = snapshot.analyse();
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new(), lacks: Vec::new() };
                     }
                     job.progress(0.5, writing);
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
-            Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new() }
+            let lacks = out.as_mut().map(|o| std::mem::take(&mut o.left_out)).unwrap_or_default();
+            Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new(), lacks }
         }));
     }
 
@@ -1402,6 +1403,14 @@ impl App {
         let detail = changed.iter().map(|c| format!("{} -> {}", c.from, c.to)).collect::<Vec<_>>().join("\n");
         let text = tr_fmt!("Names changed because the target does not accept them: {}", changed.len());
         self.post(ctx, Message { text, detail, level: crate::style::Level::Warning });
+    }
+
+    /// Says what an export left out of its file, after the message of the saved file; listed on hover.
+    fn notify_lacks(&mut self, ctx: &egui::Context, lacks: &[String]) {
+        if let [first, more @ ..] = lacks {
+            let text = if more.is_empty() { first.clone() } else { tr_fmt!("{} (and {} more)", first, more.len()) };
+            self.post(ctx, Message { text, detail: lacks.join("\n"), level: crate::style::Level::Warning });
+        }
     }
 
     /// Says which links of the project folder an archive or a copy lacks, after the message of
@@ -1446,10 +1455,11 @@ impl App {
                 Outcome::Failed(err) => Err(err),
             };
             match done {
-                Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out }) => {
+                Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out, lacks }) => {
                     self.export_bytes(ctx, name, (&title, &extension), &out);
                     self.notify_changed_names(ctx, &changed);
                     self.notify_left_out(ctx, &left_out);
+                    self.notify_lacks(ctx, &lacks);
                 }
                 Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => self.model_read(ctx, &name, model),

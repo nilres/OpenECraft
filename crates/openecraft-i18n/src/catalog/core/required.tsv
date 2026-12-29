@@ -292,6 +292,7 @@ All devices of page {} are in the schematic already	Alle Geräte der Seite {} si
 All harnesses as KBL files (ZIP)	Alle Kabelbäume als KBL-Dateien (ZIP)	Tous les faisceaux en fichiers KBL (ZIP)	Todos los mazos como archivos KBL (ZIP)
 All symbols of the library instead of those the project uses	Alle Symbole der Bibliothek statt der im Projekt verwendeten	Tous les symboles de la bibliothèque au lieu de ceux utilisés par le projet	Todos los símbolos de la biblioteca en lugar de los que usa el proyecto
 Alphanumerically (10 before 2)	Alphanumerisch (10 vor 2)	Alphanumériquement (10 avant 2)	Alfanuméricamente (10 antes de 2)
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Auch wenn verlinkte Dateien nicht im Projekt gesammelt sind: sie werden weggelassen (Vorgabe: der Export wird abgelehnt)	Même si des fichiers liés ne sont pas collectés dans le projet : ils sont laissés de côté (par défaut : l'exportation est refusée)	También si hay archivos enlazados sin recopilar en el proyecto: se omiten (por defecto: la exportación se rechaza)
 Alternative	Alternativ	Autre sens	Alternativa
 Ammeter	Strommesser	Ampèremètre	Amperímetro
 Ammeter, reactive current	Strommesser, Blindstrom	Ampèremètre, courant réactif	Amperímetro, corriente reactiva
@@ -1735,6 +1736,7 @@ Lines left by a move	Durch Verschieben zurückgelassene Linien	Lignes laissées 
 Lines of the type {} are drawn dashed.	Linien vom Typ {} werden gestrichelt gezeichnet.	Les lignes de type {} sont dessinées en tirets.	Las líneas del tipo {} se dibujan discontinuas.
 Link {} joins two building entries of the same room	Verbindung {} verbindet zwei Gebäudeeinführungen desselben Raums	La liaison {} relie deux entrées de bâtiment de la même pièce	El enlace {} une dos entradas de edificio de la misma sala
 Link {}: a building entry it joins no longer exists	Verbindung {}: eine verbundene Gebäudeeinführung existiert nicht mehr	Liaison {} : une entrée de bâtiment qu'elle relie n'existe plus	Enlace {}: una entrada de edificio que une ya no existe
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Verlinkte Dateien, die nicht im Projekt gesammelt sind: {}. Zuerst sammeln oder ohne sie exportieren (skip_missing)	Fichiers liés qui ne sont pas collectés dans le projet : {}. Collectez-les d'abord ou exportez sans eux (skip_missing)	Archivos enlazados que no están recopilados en el proyecto: {}. Recópilelos primero o exporte sin ellos (skip_missing)
 Liquid level	Füllstand	Niveau	Nivel
 List of values	Liste der Werte	Liste des valeurs	Lista de valores
 Lists of devices outside the pages bound to the device of their tag	Listen von Betriebsmitteln außerhalb der Seiten an das Betriebsmittel ihres Kennzeichens gebunden	Listes d'appareils hors des pages liées à l'appareil de leur repère	Listas de aparatos fuera de las páginas vinculadas al aparato de su designación
@@ -2349,6 +2351,7 @@ PCT loop {}: devices not in the schematic yet: {}	PLT-Stelle {}: Betriebsmittel 
 PCT loops	PLT-Stellen	Boucles CCP	Lazos PCT
 PDF document	PDF-Dokument	Document PDF	Documento PDF
 PDF document (bookmarks, linked cross references)	PDF-Dokument (Lesezeichen, verlinkte Querverweise)	Document PDF (signets, renvois liés)	Documento PDF (marcadores, referencias cruzadas enlazadas)
+PDF document with its linked documents (ZIP)	PDF-Dokument mit seinen verlinkten Dokumenten (ZIP)	Document PDF avec ses documents liés (ZIP)	Documento PDF con sus documentos enlazados (ZIP)
 PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)	PDF/A-3b zur Archivierung (Schriften eingebettet, XMP-Metadaten, sRGB-Ausgabebedingung)	PDF/A-3b pour l'archivage (polices incorporées, métadonnées XMP, condition de sortie sRGB)	PDF/A-3b para archivar (fuentes incrustadas, metadatos XMP, intención de salida sRGB)
 PDM	PDM	PDM	PDM
 PDM documents and metadata (JSON)	PDM-Dokumente und Metadaten (JSON)	Documents et métadonnées PDM (JSON)	Documentos y metadatos PDM (JSON)
@@ -3630,6 +3633,7 @@ The emergency stop ends the run, and its release does not start the motor again	
 The enclosure has this part already	Das Gehäuse hat diesen Artikel bereits	L'enveloppe a déjà cet article	La envolvente ya tiene este artículo
 The exception for Ø{} needs a drill or a round punch, T{} is none	Die Ausnahme für Ø{} braucht einen Bohrer oder runden Stempel, T{} ist keiner	L'exception pour Ø{} demande un foret ou un poinçon rond, T{} n'en est pas un	La excepción para Ø{} necesita una broca o un punzón redondo, T{} no lo es
 The export holds no schematic pages	Der Export enthält keine Stromlaufplanseiten	L'export ne contient aucune page de schéma	La exportación no contiene páginas de esquema
+The export lacks the linked file {}: it is not collected in the project	Dem Export fehlt die verlinkte Datei {}: sie ist nicht im Projekt gesammelt	Il manque à l'exportation le fichier lié {} : il n'est pas collecté dans le projet	A la exportación le falta el archivo enlazado {}: no está recopilado en el proyecto
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Das Exportprofil {} kommt aus der Norm {}: Um das des Projekts zu ändern, entfernen Sie es aus der Norm oder nehmen Sie die Norm aus der Liste	Le profil d'exportation {} vient de la norme {} : pour modifier celui du projet, retirez-le de la norme ou retirez la norme de la liste	El perfil de exportación {} viene de la norma {}: para cambiar el del proyecto, quítelo de la norma o quite la norma de la lista
 The export profile {} is no scheme of this table	Das Exportprofil {} ist kein Schema dieser Tabelle	Le profil d'exportation {} n'est pas un schéma de ce tableau	El perfil de exportación {} no es un esquema de esta tabla
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Die Augen eines Beobachters liegen mindestens 300 mm über dem Boden und unter der Decke bei {} mm	Les yeux d'un observateur sont à au moins 300 mm au-dessus du sol et sous le plafond à {} mm	Los ojos de un observador están al menos a 300 mm sobre el suelo y por debajo del techo a {} mm
@@ -3896,6 +3900,7 @@ The project has no address scheme {}	Das Projekt hat kein Adressschema {}	Le pro
 The project has no copper bars	Das Projekt hat keine Kupferschienen	Le projet n'a pas de barres de cuivre	El proyecto no tiene pletinas de cobre
 The project has no device of this tag	Das Projekt hat kein Betriebsmittel mit diesem Kennzeichen	Le projet n'a aucun appareil avec ce repère	El proyecto no tiene ningún dispositivo con este identificador
 The project has no harnesses	Das Projekt hat keine Kabelbäume	Le projet n'a aucun faisceau	El proyecto no tiene mazos
+The project has no linked files collected in it	Im Projekt sind keine verlinkten Dateien gesammelt	Le projet ne contient aucun fichier lié collecté	El proyecto no tiene archivos enlazados recopilados
 The project has no panel layout	Das Projekt hat keinen Schaltschrankaufbau	Le projet n'a pas d'implantation d'armoire	El proyecto no tiene diseño de armario
 The project has no report blocks	Das Projekt hat keine Auswertungsblöcke	Le projet n'a aucun bloc de rapports	El proyecto no tiene bloques de informes
 The project has no sub-pages: change the setting in the structure management first	Das Projekt hat keine Unterseiten: Ändern Sie zuerst die Einstellung in der Strukturkennzeichenverwaltung	Le projet n'a pas de sous-pages : changez d'abord le réglage dans la gestion de structure	El proyecto no tiene subpáginas: cambie antes el ajuste en la gestión de estructura

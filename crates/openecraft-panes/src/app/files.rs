@@ -7,8 +7,8 @@ use openecraft_ui::part_editor as pe;
 /// What an export or import on another thread brings back.
 pub enum Done {
     /// The file name, the file type (title and extension), the content and the links of the
-    /// project folder an archive lacks.
-    Export { name: String, title: String, extension: String, out: Result<(Vec<u8>, Vec<openecraft_api::Changed>), String>, left_out: Vec<String> },
+    /// project folder an archive lacks; `lacks`: what the export says the file lacks.
+    Export { name: String, title: String, extension: String, out: Result<(Vec<u8>, Vec<openecraft_api::Changed>), String>, left_out: Vec<String>, lacks: Vec<String> },
     /// A model file read for the part it was chosen for.
     Model { name: String, model: Result<pe::Model, String> },
     /// Parts read from a parts file; `merge`: EPLAN data (EDZ, parts XML, enclosure
