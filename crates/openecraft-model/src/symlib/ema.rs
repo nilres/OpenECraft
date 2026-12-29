@@ -2,6 +2,7 @@
 //! Embedded O5 drawings are definitions; O144/S144x5 objects instantiate them.
 use super::{UserPin, UserSymbol};
 use crate::geom::{p, P};
+use crate::model::structure::Dt;
 use crate::symbols::{Anchor, Prim};
 use openecraft_parts::xml::{self, Element};
 use openecraft_parts::PartRef;
@@ -188,20 +189,20 @@ pub fn designation_of(el: &Element) -> String {
 /// The structure texts of a set of properties (`P150` the complete ones, `P144` those entered): 1100 the function,
 /// 1200 the location, 1300 the functional assignment, 1400 the installation site, 1600 the user-defined identifier;
 /// 1101 to 1109 and so on hold the levels below them.
-pub fn structure_in(props: &Element) -> crate::structure::Dt {
+pub fn structure_in(props: &Element) -> Dt {
     let of = |first: u32| {
-        let levels: Vec<String> = (first..first + 10)
+        let levels: Vec<&str> = (first..first + 10)
             .filter_map(|n| props.attribute(&format!("P{n}")))
-            .map(crate::structure::clean_aspect)
+            .map(str::trim)
             .filter(|t| !t.is_empty())
             .collect();
         levels.join(".")
     };
-    crate::structure::Dt { function: of(1100), location: of(1200), assignment: of(1300), installation: of(1400), other: of(1600), ..Default::default() }
+    Dt { function: of(1100), location: of(1200), assignment: of(1300), installation: of(1400), other: of(1600), ..Default::default() }.cleaned()
 }
 
 /// The complete structure of an object of a project page, from its `P150`.
-pub fn structure_of(el: &Element) -> crate::structure::Dt {
+pub fn structure_of(el: &Element) -> Dt {
     el.child("P150").map(structure_in).unwrap_or_default()
 }
 

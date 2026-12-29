@@ -121,7 +121,7 @@ struct ExportPage {
     structure: String,
     /// The function, location … of the page, and its document type, where the file links them ([`ema::structure_in`]).
     designation: crate::structure::Dt,
-    document: String,
+    document_type: String,
     variant: ema::Variant,
     sheet: (f32, f32),
     /// The export names no form with a size for the page.
@@ -172,7 +172,7 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
                 number: page_number(page),
                 structure: structure_key(page),
                 designation: ema::structure_of(page),
-                document: page.child("P150").and_then(|p| p.attribute("P1500")).map(crate::structure::clean_aspect).unwrap_or_default(),
+                document_type: page.child("P150").and_then(|p| p.attribute("P1500")).map(crate::structure::clean_aspect).unwrap_or_default(),
                 variant,
                 sheet: size,
                 guessed: form.is_none(),
@@ -318,8 +318,8 @@ fn apply(export: Export) -> Import {
 /// Gives a page the structure and the document type the file names for it; page numbers then count within them.
 fn give_designation(project: &mut Project, at: usize, page: &ExportPage) {
     page.designation.apply_to(&mut project.pages[at]);
-    if !page.document.is_empty() {
-        project.pages[at].designation.insert(crate::structure::PAGE_ASPECTS[0].key.to_string(), page.document.clone());
+    if !page.document_type.is_empty() {
+        project.pages[at].designation.insert(crate::structure::PAGE_ASPECTS[0].key.to_string(), page.document_type.clone());
     }
     if !crate::structure::page_designation(&project.pages[at]).is_empty() {
         project.structures.page_numbers = crate::model::structure::PageNumbers::PerDesignation;
