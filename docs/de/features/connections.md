@@ -243,6 +243,13 @@ Vermerk *nicht im Artikel* hat der Artikel nicht, und eine Zeile unter den Adern
 fehlen. Ist der Artikel unbekannt oder nennt er keine Adern, sagt die Zeile, dass nichts geprüft wurde. `list_cable_cores`
 antwortet dasselbe mit `in_part` an jeder Ader und `missing`.
 
+*Alternativer Querschnitt* in den Eigenschaften eines Kabels enthält einen zweiten Wert in einer anderen Einheit, etwa `16 AWG`
+neben `1.5 mm²`. Er wird eingetippt; weder die Bemessung noch die Auswahl der Artikel liest ihn. Eigene Auswertungsdefinitionen und
+Ansichten lesen ihn als `cable.alternative_cross_section`. Das Kabel in Kurzform ergibt sich aus seinen Daten: `cable.size`
+(`4G1.5 mm²` mit einem Schutzleiter, sonst `4x1.5 mm²`), `cable.type_size` mit dem Typ davor, sofern der Typ die Größe nicht schon
+nennt, sowie `cable.size_length` und `cable.type_size_length` mit der Länge in der Einheit der Kabellängen. Ohne Adern oder ohne
+Querschnitt bleibt die Größe leer.
+
 Die *Bemessungsspannung* eines Kabels ist die seines Artikels oder die im Fenster *Kabel* eingetragene (`set_cable --voltage "300/500 V"`);
 von zwei Werten zählt der zwischen den Leitern. Die Wahl eines anderen Artikels, der eine Spannung nennt, löscht den Eintrag. Die Prüfung
 *Bemessungsspannung der Kabel* und der Kabelnavigator vergleichen sie mit den Spannungen der Potenziale, die das Kabel führt: eine
@@ -272,6 +279,10 @@ Verbindungen.
 der Adern, ohne den Schutzleiter. Die Eingabe der Adern als `2x2x0.5` tut es auch, ebenso ein Kabelartikel, dessen Daten sie nennen
 (`Core pairs: 1 1 2 2`). Die Eigenschaft *Aderpaare* des Kabels nimmt jede andere Aufteilung an. Jede Ader zeigt ihr Paar im
 Navigator, und die Prüfung `cable_cores` meldet ein Paar mit nur einer Ader.
+
+*Aderpaar* in den Eigenschaften eines Verbindungsdefinitionspunkts (`pair` seiner Befehle) nennt das Paar, zu dem seine Verbindung gehört: Adern neu
+zuordnen, Verbindungen einsammeln und eine Definitionslinie legen sie nur auf eine Ader dieses Paars, und `cable_cores` meldet eine Ader eines
+anderen Paars. Bleibt das Feld leer, passt jede Ader.
 
 **Verbindungen einsammeln** im selben Menü findet die Drähte neben einem Kabel: Verbindungen, die auf keinem
 Kabel, in keinem Kabelbaum und keine Brücke sind und zwischen denselben zwei Geräten verlaufen wie eine

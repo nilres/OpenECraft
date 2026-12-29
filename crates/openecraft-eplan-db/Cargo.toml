@@ -1,0 +1,18 @@
+[package]
+name = "openecraft-eplan-db"
+version.workspace = true
+edition = "2021"
+description = "Reads the database of an EPLAN project (.zw1, .edb): its tables, records and fields, without EPLAN and without changing anything"
+license = "MIT OR Apache-2.0"
+
+[features]
+# Builds small databases for tests, also those of the crates above.
+test-support = ["sevenz-rust2/compress"]
+
+[dependencies]
+openecraft-i18n = { path = "../openecraft-i18n" }
+miniz_oxide = { workspace = true }
+sevenz-rust2 = { workspace = true }
+
+[dev-dependencies]
+sevenz-rust2 = { workspace = true, features = ["compress"] }

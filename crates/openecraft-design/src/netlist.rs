@@ -292,7 +292,7 @@ fn passed(passages: &[(usize, usize)], pin: usize) -> bool {
 
 /// Whether the connection point `pin` is left free on purpose (`function.unused_pins`, the spare traveller of a two-way
 /// switch): it is not open.
-fn left_free(s: &crate::model::SymbolInst, pin: usize) -> bool {
+pub(crate) fn left_free(s: &crate::model::SymbolInst, pin: usize) -> bool {
     s.pins.get(pin).is_some_and(|d| s.values.unused_pins().split_whitespace().any(|u| u == d))
 }
 

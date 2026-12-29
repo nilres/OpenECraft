@@ -68,6 +68,28 @@ fn a_revision_without_workflow_is_released_in_one_step() {
     }
 }
 
+/// A release copies the project: with a number no file can hold it is refused, for a person too, and names what to correct.
+/// No acceptance of the message of a check gets past it.
+#[test]
+fn nothing_is_released_over_a_number_that_is_not_finite() {
+    let set: [fn(&mut openecraft_core::model::Project); 3] = [|p| p.electrical.supply.voltage = f32::INFINITY, |p| p.parts[0].width = f32::INFINITY, |p| p.pages[1].symbols[0].pos.x = f32::NAN];
+    for set in set {
+        let mut prj = openecraft_core::sample::demo_project();
+        set(&mut prj);
+        let mut session = Session::new(prj, None);
+        session.commit(true);
+        let _ = session.take_notes();
+        let (revisions, steps) = (session.prj.revisions.len(), session.history.undo_steps());
+        let mut st = RevisionsUi { name: "Z".into(), date: "2026-01-02".into(), author: "me".into(), lock: true, ..Default::default() };
+        let told = revisions_step(&mut session, &mut st, "tester", Step::Create);
+        session.commit(true);
+        let told = format!("{told:?}{:?}", session.take_notes());
+        assert!(told.contains("finite number"), "{told}");
+        assert_eq!((session.prj.revisions.len(), session.history.undo_steps()), (revisions, steps));
+        assert!(session.prj.pages.iter().all(|p| !p.locked));
+    }
+}
+
 #[test]
 fn the_approval_workflow_takes_one_step_per_action() {
     for prj in projects() {

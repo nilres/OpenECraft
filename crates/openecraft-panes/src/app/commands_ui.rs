@@ -12,7 +12,7 @@ use openecraft_ui::icons;
 fn function(cmd: Cmd) -> Option<FunctionRight> {
     use Cmd as C;
     Some(match cmd {
-        C::SaveAs | C::SaveAsSplit | C::SaveAsProjectTemplate | C::CopyProject | C::ShareLink | C::CheckInVault | C::ExportSettings | C::PrintAll | C::PrintPage | C::PdfInLanguage | C::LayoutNcData | C::WiringExport | C::SimulationExport => FunctionRight::Export,
+        C::SaveAs | C::SaveAsSplit | C::SaveAsProjectTemplate | C::CopyProject | C::RescueCopy | C::ShareLink | C::CheckInVault | C::ExportSettings | C::PrintAll | C::PrintPage | C::PdfInLanguage | C::LayoutNcData | C::WiringExport | C::SimulationExport => FunctionRight::Export,
         C::EditSymbol | C::CopySymbolToProject | C::SyncLibrary | C::AddPluginSymbols | C::SavePageAsTemplate | C::ImportSymbols | C::ImportPageTemplates | C::ImportPlotStyles => FunctionRight::EditLibrary,
         C::ImportParts => FunctionRight::EditParts,
         C::UpdateReportBlocks => FunctionRight::Generate,

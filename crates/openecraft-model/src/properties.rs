@@ -470,7 +470,7 @@ impl Library {
     /// build until it is compared here.
     pub fn same(&self, other: &Library) -> bool {
         fn one<T: PartialEq + std::fmt::Debug>(a: &T, b: &T) -> bool {
-            a == b || format!("{a:?}") == format!("{b:?}")
+            crate::model::shared_list::same(a, b)
         }
         fn list<T: PartialEq + std::fmt::Debug>(a: &[T], b: &[T]) -> bool {
             a.len() == b.len() && a.iter().zip(b).all(|(x, y)| one(x, y))
@@ -2875,6 +2875,12 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "function.category" => functions::of_symbol(prj, s).map(|f| f.category.title().to_string()).unwrap_or_default(),
                 "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| f.func(&d)), Some(Func::Main { .. }))),
                 "terminal.strip" | "plc.card" => s.tag.clone(),
+                "function.bus_system" => bus_data(prj, s, |p| p.kind.title().to_string()),
+                "function.bus_network" => bus_data(prj, s, |p| if p.network_name.is_empty() { prj.plc.bus_name(p.bus).to_string() } else { p.network_name.clone() }),
+                "function.bus_address" => bus_data(prj, s, |p| p.address.clone()),
+                "function.bus_subnet_mask" => bus_data(prj, s, |p| p.net.subnet_mask.clone()),
+                "function.bus_interface" => bus_data(prj, s, |p| p.net.interface.clone()),
+                "function.bus_logical_network" => bus_data(prj, s, |p| p.net.logical_network.clone()),
                 _ => return None,
             })
         }
@@ -2891,11 +2897,26 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "cable.length" => if c.length == 0.0 { String::new() } else { num(c.length as f64) },
                 "cable.part" => c.part.clone(),
                 "cable.diameter" => if c.diameter == 0.0 { String::new() } else { num(c.diameter as f64) },
+                "cable.size" => cable_size::size(c),
+                "cable.type_size" => cable_size::type_and_size(c),
+                "cable.size_length" => cable_size::with_length(&cable_size::size(c), c, prj.wire_settings.cable_length_unit),
+                "cable.type_size_length" => cable_size::with_length(&cable_size::type_and_size(c), c, prj.wire_settings.cable_length_unit),
                 _ => return None,
             })
         }
         Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Place(_) | Object::Derived(..) => None,
     }
+}
+
+/// What `of` gives for the bus ports the symbol shows, each value once.
+fn bus_data(prj: &Project, s: &SymbolInst, of: impl Fn(&crate::model::plc_hw::BusPort) -> String) -> String {
+    let mut out: Vec<String> = Vec::new();
+    for value in crate::model::plc_hw::ports_shown(prj, s).iter().map(|p| of(p)).filter(|v| !v.is_empty()) {
+        if !out.contains(&value) {
+            out.push(value);
+        }
+    }
+    out.join("; ")
 }
 
 /// What a placed symbol is to its device in the project index, the device list and the cross references.

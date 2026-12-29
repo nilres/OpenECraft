@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Масова заміна символів
 Bundle Ø	Ø пучка
 Bus	Шина
-Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
 Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
@@ -1036,7 +1035,6 @@ Empty: the title of the report	Порожньо: назва звіту
 Enclosure system	Система корпусів
 Enclosure {} added	Корпус {} додано
 Enclosure {} added in room {}	Корпус {} додано до приміщення {}
-Enclosure {} kg, mounted parts {} kg	Корпус {} кг, встановлені вироби {} кг
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Шафи (+CAB1), пристрої (-M1) і місця на машині (+M1) у вузлах
 Enclosures and rooms	Шафи та приміщення
 Enclosures, devices to place and placed devices	Шафи, пристрої для розміщення та розміщені пристрої
@@ -1374,7 +1372,6 @@ Identifiers of the structure management	Позначення керування 
 Identifying letters	Літерні коди
 Illuminance outside	Зовнішня освітленість
 Image drawn when the part has no picture	Зображення, що малюється, якщо виріб не має зображення
-Images (PNG, JPEG)	Зображення (PNG, JPEG)
 Image…	Зображення…
 Import AutomationML…	Імпортувати AutomationML…
 Import CSV / Excel…	Імпортувати CSV / Excel…
@@ -3830,7 +3827,6 @@ taken over	перенесено
 the device before it	попередній пристрій
 the project data (page list, devices, settings)	дані проєкту (список сторінок, пристрої, параметри)
 then	то
-unknown	невідома
 unsaved	не збережено
 used {} times	використано {} разів
 value set…	набір значень…

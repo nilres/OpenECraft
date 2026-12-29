@@ -598,9 +598,16 @@ para un artículo que se vende por metros, si no en piezas de la longitud del ar
 Los artículos sin peso y los elementos sin artículo cuentan como 0 kg y se enumeran bajo
 el valor, igual que una envolvente sin artículo. El peso se vuelve a calcular cuando cambia un artículo de un dispositivo de la
 envolvente. El comando `enclosure_weight` da el mismo valor. La tornillería, los
-separadores de los carriles, los soportes de las barras colectoras y los hilos y cables
-de su interior no se cuentan, y un
+separadores de los carriles, los soportes de las barras colectoras y los tubos
+no se cuentan, y un
 dispositivo colocado en varias envolventes cuenta entero en cada una.
+
+Las barras de cobre fabricadas para la envolvente cuentan con su volumen, sin sus
+taladros. Los hilos y cables tendidos cuentan con su longitud en la envolvente:
+un hilo con el peso del artículo que nombra su punto de definición, un cable con su propiedad
+*Peso del cable* (kg/km), si no con su artículo. El peso de un artículo que se vende por metros es el de
+un metro. Nada se estima: los hilos y cables sin peso cuentan como 0 kg, y su número y su
+longitud se muestran bajo el valor. Lo que no está tendido no se cuenta.
 
 ## Alineaciones
 

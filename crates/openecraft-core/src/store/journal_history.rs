@@ -303,7 +303,7 @@ pub(crate) fn parse(client: &str, name: &str, bytes: &[u8]) -> Segment {
                 None => segment.error = Some((1, "no header".to_string())),
             }
         } else if !text.iter().all(u8::is_ascii_whitespace) {
-            match serde_json::from_slice::<Line>(text) {
+            match Line::read(text) {
                 Ok(line) => {
                     segment.lines.push(line);
                     segment.ends.push(end as u64);

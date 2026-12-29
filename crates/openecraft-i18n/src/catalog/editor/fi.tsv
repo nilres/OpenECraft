@@ -528,7 +528,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Korvaa symbolit kerralla
 Bundle Ø	Nipun Ø
 Bus	Väylä
-Bus system	Väyläjärjestelmä
 Bus systems	Väyläjärjestelmät
 Bus topology	Väylätopologia
 Busbar systems in the duct and rail totals	Kokoojakiskojärjestelmät kourujen ja kiskojen summiin
@@ -1368,7 +1367,6 @@ Enabled	Käytössä
 Enclosure system	Kotelojärjestelmä
 Enclosure {} added	Kotelo {} lisätty
 Enclosure {} added in room {}	Kotelo {} lisätty tilaan {}
-Enclosure {} kg, mounted parts {} kg	Kotelo {} kg, asennetut osat {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kotelot (+CAB1), laitteet (-M1) ja koneiden sijainnit (+M1) solmuissa
 Enclosures and rooms	Kotelot ja tilat
 Enclosures, devices to place and placed devices	Kaapit, sijoitettavat ja sijoitetut laitteet
@@ -1797,7 +1795,6 @@ Identifying letter: {}	Tunnuskirjain: {}
 Identifying letters	Tunnuskirjaimet
 Illuminance outside	Ulkoinen valaistusvoimakkuus
 Image drawn when the part has no picture	Kuva, joka piirretään, kun osalla ei ole kuvaa
-Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Image…	Kuva…
 Implicit junctions	Implisiittiset haaroitukset
 Import AutomationML…	Tuo AutomationML…
@@ -4868,7 +4865,6 @@ the device before it	edellinen laite
 the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, laitteet, asetukset)
 then	niin
 transformer-rated	virtamuuntajamittaus
-unknown	tuntematon
 unsaved	tallentamaton
 used {} times	käytetty {} kertaa
 value set…	arvojoukko…

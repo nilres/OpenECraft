@@ -395,7 +395,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Szimbólumok tömeges cseréje
 Bundle Ø	Köteg-Ø
 Bus	Busz
-Bus system	Buszrendszer
 Bus systems	Buszrendszerek
 Bus topology	Busztopológia
 Busbar systems in the duct and rail totals	Gyűjtősínrendszerek a csatornák és sínek összesítőjében
@@ -1040,7 +1039,6 @@ Empty: the title of the report	Üres: a kimutatás címe
 Enclosure system	Szekrényrendszer
 Enclosure {} added	{} szekrény hozzáadva
 Enclosure {} added in room {}	{} szekrény hozzáadva a(z) {} helyiségben
-Enclosure {} kg, mounted parts {} kg	Szekrény {} kg, beépített alkatrészek {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Szekrények (+CAB1), készülékek (-M1) és géphelyek (+M1) a csomópontokon
 Enclosures and rooms	Szekrények és helyiségek
 Enclosures, devices to place and placed devices	Szekrények, elhelyezendő és elhelyezett készülékek
@@ -1378,7 +1376,6 @@ Identifiers of the structure management	A struktúrakezelés azonosítói
 Identifying letters	Kódbetűk
 Illuminance outside	Megvilágítás kint
 Image drawn when the part has no picture	Kép, amely akkor jelenik meg, ha az alkatrésznek nincs képe
-Images (PNG, JPEG)	Képek (PNG, JPEG)
 Image…	Kép…
 Import AutomationML…	AutomationML importálása…
 Import CSV / Excel…	CSV / Excel importálása…
@@ -3836,7 +3833,6 @@ taken over	átvéve
 the device before it	az előző készülék
 the project data (page list, devices, settings)	a projektadatok (oldallista, készülékek, beállítások)
 then	akkor
-unknown	ismeretlen
 unsaved	nincs mentve
 used {} times	{} alkalommal használt
 value set…	értékkészlet…
