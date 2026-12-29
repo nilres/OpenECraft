@@ -1529,6 +1529,12 @@ pub fn pin_designation(prj: &Project, pin: PinRef) -> String {
     pin_text(prj.symbol(&s.sym).as_deref(), s, pin.pin, || prj.terminal_key(s))
 }
 
+/// [`pin_designation`] for many connection points of `prj`, with the `keys` of its terminals.
+pub fn pin_designation_by(prj: &Project, keys: &crate::model::terminal_blocks::Keys<'_'>, pin: PinRef) -> String {
+    let s = &prj.pages[pin.page].symbols[pin.sym];
+    pin_text(prj.symbol(&s.sym).as_deref(), s, pin.pin, || keys.key(s))
+}
+
 /// [`pin_designation`] of connection point `pin` of the symbol `s`, drawn as `def`; `key` gives the key of a terminal
 /// ([`Project::terminal_key`], which goes through all symbols for one on the block of another).
 pub fn pin_text(def: Option<&SymbolDef>, s: &SymbolInst, pin: usize, key: impl FnOnce() -> String) -> String {
