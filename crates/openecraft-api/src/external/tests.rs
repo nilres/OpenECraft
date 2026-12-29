@@ -1989,3 +1989,37 @@ fn the_analysis_is_sent_to_reports_steps_and_runs_outside_the_queries_and_only_w
     (p.report("wiring_seen").unwrap().run)(&prj, &an).unwrap();
     assert!(last().get("analysis").is_none(), "a plugin that names neither gets the request as before");
 }
+
+/// One element the program cannot read costs that element, named to the user, and not the whole import.
+#[test]
+fn an_import_leaves_out_what_does_not_read_and_takes_the_rest() {
+    let answer = |edit: &dyn Fn(&mut Value)| {
+        let mut project: Value = serde_json::from_str(&demo_project().to_json()).unwrap();
+        edit(&mut project);
+        let mut left_out = vec!["the rest".to_string()];
+        readable_project(project, &mut left_out).map(|p| (p, left_out))
+    };
+    let (whole, told) = answer(&|_| ()).unwrap();
+    assert_eq!(told, ["the rest"]);
+    let at = whole.pages.iter().position(|p| p.symbols.len() > 1).unwrap();
+    let bad_symbol = |project: &mut Value| project["pages"][at]["symbols"][1]["sym"] = json!(5);
+    let (prj, told) = answer(&bad_symbol).unwrap();
+    assert_eq!(prj.pages.len(), whole.pages.len());
+    let ids = |p: &Project| p.pages[at].symbols.iter().map(|s| s.id).collect::<Vec<_>>();
+    let mut rest = ids(&whole);
+    rest.remove(1);
+    assert_eq!(ids(&prj), rest, "only the symbol that does not read is left out");
+    assert_eq!(prj.pages[at].wires.len(), whole.pages[at].wires.len());
+    assert_eq!((told.len(), told[0].as_str()), (2, "the rest"));
+    assert!(told[1].contains(&format!("pages[{at}]")) && told[1].contains("symbols[1]") && told[1].contains("invalid type"), "{told:?}");
+
+    let (prj, told) = answer(&|project| project["pages"][0]["name"] = json!([])).unwrap();
+    assert_eq!(prj.pages.len(), whole.pages.len() - 1);
+    assert!(told.len() == 2 && told[1].contains("pages[0]"), "{told:?}");
+
+    let refused = answer(&|project| {
+        bad_symbol(project);
+        project["info"] = json!(5);
+    });
+    assert!(refused.unwrap_err().starts_with("Invalid answer of the plugin: "));
+}
