@@ -1239,9 +1239,16 @@ pub fn propose_with(prj: &Project, text: &str, options: ImportOptions) -> Result
         out.rows.push(row(Kind::PlcBusPort, &q.text(), "", old, port_json(&after.plc, q)));
     }
     for (tag, card) in after.plc_cards.iter() {
-        let old = prj.plc_cards.get(tag.as_str()).map(|c| json(&prj.plc.card_named(c)));
+        let card_json = |prj: &Project, c: &PlcCard| {
+            let mut v = json(&prj.plc.card_named(c));
+            if marks::is_card_marked(prj, tag.as_str()) {
+                v[marks::CARD] = true.into();
+            }
+            v
+        };
+        let old = prj.plc_cards.get(tag.as_str()).map(|c| card_json(prj, c));
         let foreign = after.device_id(tag).and_then(|id| after.foreign_keys.foreign(SYSTEM, id)).unwrap_or("").to_string();
-        let mut r = row(Kind::PlcModule, tag, &foreign, old, json(&after.plc.card_named(card)));
+        let mut r = row(Kind::PlcModule, tag, &foreign, old, card_json(&after, card));
         r.object = prj.device_id(tag);
         // Recorded unless the project has this key on this card already.
         r.records_key = !foreign.is_empty() && (r.object.is_none() || prj.foreign_keys.object(SYSTEM, &foreign) != r.object);
@@ -1250,6 +1257,7 @@ pub fn propose_with(prj: &Project, text: &str, options: ImportOptions) -> Result
         }
         out.rows.push(r);
     }
+    out.rows.extend(point_rows(prj, &after));
     out.rows.retain(|r| r.action != Action::Unchanged || r.records_key);
     if !res.missing_parts.is_empty() {
         out.notes.push(tr_fmt!("No part has these type designations: {}. Their devices are taken as the file describes them", res.missing_parts.join(", ")));
@@ -1276,6 +1284,43 @@ pub fn propose_with(prj: &Project, text: &str, options: ImportOptions) -> Result
         out.notes.push(openecraft_i18n::tr_fmt!("{} cards were found by their ID although their device tag changed", res.recognized));
     }
     Ok(out)
+}
+
+/// The points whose function text, its translations or mark for deletion an import changes. Their addresses follow from
+/// the cards.
+fn point_rows(prj: &Project, after: &Project) -> Vec<Row> {
+    // What is connected to the points is not asked for.
+    let points = |prj: &Project| crate::plc::points(prj, &Netlist::default());
+    let before: HashMap<(u64, Option<usize>), String> = points(prj).into_iter().map(|p| ((p.id, p.channel_index), p.function_text)).collect();
+    let marked = |prj: &Project| prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| marks::is_marked(prj, s)).map(|s| s.id).collect::<BTreeSet<u64>>();
+    let (marked_before, marked_after) = (marked(prj), marked(after));
+    let mut out = Vec::new();
+    for p in points(after) {
+        let Some(text) = before.get(&(p.id, p.channel_index)) else { continue };
+        let now = &p.function_text;
+        let (mut old, mut new) = (serde_json::Map::new(), serde_json::Map::new());
+        old.insert("function.function_text".into(), text.as_str().into());
+        new.insert("function.function_text".into(), now.as_str().into());
+        for lang in &after.languages.targets {
+            let (a, b) = (prj.languages.translate(now, lang), after.languages.translate(now, lang));
+            if a != b {
+                let field = format!("function.function_text ({lang})");
+                old.insert(field.clone(), if a == *now { String::new() } else { a }.into());
+                new.insert(field, b.into());
+            }
+        }
+        for (set, values) in [(&marked_before, &mut old), (&marked_after, &mut new)] {
+            if p.channel_index.is_none() && set.contains(&p.id) {
+                values.insert(marks::POINT.into(), true.into());
+            }
+        }
+        if old != new {
+            let mut r = row(Kind::PlcPoint, &format!("{} {}", p.card, p.address), "", Some(old.into()), new.into());
+            r.object = Some(p.id);
+            out.push(r);
+        }
+    }
+    out
 }
 
 /// A row of `kind` and `key`: added without an old value, changed in the fields whose value differs.

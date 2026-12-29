@@ -462,6 +462,7 @@ Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstel
 Kind	Art	Type	Tipo
 Label	Beschriftung	Libellé	Etiqueta
 Language	Sprache	Langue	Idioma
+Language of the project the function texts are in where the file does not say it (default: the source language)	Projektsprache der Funktionstexte, wo die Datei keine nennt (Vorgabe: die Quellsprache)	Langue du projet des textes de fonction là où le fichier n'en nomme pas (par défaut la langue source)	Idioma del proyecto de los textos de función donde el archivo no lo indica (por defecto el idioma de origen)
 Languages	Sprachen	Langues	Idiomas
 Larger round holes are milled, mm	Größere runde Löcher werden gefräst, mm	Les trous ronds plus grands sont fraisés, mm	Los agujeros redondos mayores se fresan, mm
 Largest difference between hole and tool, mm	Größte Abweichung zwischen Loch und Werkzeug, mm	Plus grand écart entre trou et outil, mm	Mayor diferencia entre agujero y herramienta, mm
@@ -551,6 +552,7 @@ Manufacturers	Hersteller	Fabricants	Fabricantes
 Manufacturing	Fertigung	Fabrication	Fabricación
 Markers	Beschriftungen	Repères	Marcadores
 Marking	Beschriftung	Marquage	Marcado
+Marks the cards of the stations and their points the file does not have for deletion; nothing is deleted	Markiert die Karten der Stationen und ihre Punkte, die die Datei nicht hat, zum Löschen; gelöscht wird nichts	Marque pour suppression les cartes des stations et leurs points que le fichier n'a pas ; rien n'est supprimé	Marca para eliminar las tarjetas de las estaciones y sus puntos que el archivo no tiene; no se elimina nada
 Match case	Groß-/Kleinschreibung beachten	Respecter la casse	Distinguir mayúsculas
 Material	Material	Matériel	Material
 Material owner device tag	Betriebsmittelkennzeichen des Materialbesitzers	Repère de l’appareil propriétaire du matériel	Etiqueta del dispositivo propietario del material

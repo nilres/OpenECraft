@@ -451,3 +451,23 @@ fn cards_and_points_the_file_lacks_are_marked_for_deletion_on_request() {
     assert_eq!(import(&mut prj, &whole).unwrap().unmarked, 1);
     assert!(marked(&prj).is_empty() && marks::is_card_marked(&prj, "-A9"), "the file still lacks the card");
 }
+
+/// A file that changes only texts, translations or marks has rows for them: else the import window would refuse it.
+#[test]
+fn the_preview_has_rows_for_texts_translations_and_marks() {
+    let (prj, text) = translated();
+    let file = export(&prj, &Netlist::build(&prj, true));
+    let fields = |p: &Proposal| p.rows.iter().filter(|r| r.kind == Kind::PlcPoint).flat_map(|r| &r.changes).map(|c| (c.field.clone(), c.new.clone())).collect::<Vec<_>>();
+    let mut here = prj.clone();
+    import(&mut here, &file).unwrap();
+    assert!(fields(&propose(&here, &file).unwrap()).is_empty());
+    let mut other = here.clone();
+    other.languages.dictionary.clear();
+    assert_eq!(fields(&propose(&other, &file).unwrap()), [("function.function_text (de-de)".to_string(), "Übersetzt".to_string())]);
+    let changed = propose(&here, &file.replace(&text, "Other text")).unwrap();
+    assert!(fields(&changed).contains(&("function.function_text".to_string(), "Other text".to_string())), "{changed:?}");
+    let mut more = here.clone();
+    more.plc_cards.insert("-A9".into(), PlcCard { station: more.plc.stations[0].id, ..Default::default() });
+    let p = propose_with(&more, &file, ImportOptions { mark_missing: true, ..Default::default() }).unwrap();
+    assert!(p.changes_anything() && p.rows.iter().any(|r| r.key == "-A9" && r.changes.iter().any(|c| c.field == marks::CARD)), "{p:?}");
+}
