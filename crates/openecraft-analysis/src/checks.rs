@@ -1755,6 +1755,19 @@ fn clamp_name(def: &openecraft_core::symbols::SymbolDef, pin: usize) -> String {
     }
 }
 
+/// The connection point of the terminal itself where `end` is one of a piece of it (roadmap F08.9), else `end`: a clamp
+/// is one, on however many pages wires are drawn to it.
+fn at_terminal(prj: &Project, end: PinRef) -> PinRef {
+    let s = &prj.pages[end.page].symbols[end.sym];
+    let own = || {
+        let (page, f) = prj.function_place(s)?;
+        let sym = prj.pages[page].symbols.iter().position(|x| x.id == f.id)?;
+        // As the netlist joins them ([`openecraft_core::model::Project::pieces`]).
+        Some(PinRef { page, sym, pin: end.pin.min(f.pins.len().checked_sub(1)?) })
+    };
+    if s.is_piece() { own().unwrap_or(end) } else { end }
+}
+
 /// The connection point of a part at end `end` of a connection, if the part tells the
 /// wires its clamp takes: where it is (`-A1:X80.1`, `X1:5 (2)` for the second side of
 /// terminal 5) and the point.
@@ -1789,7 +1802,7 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
     type Clamp = (openecraft_parts::ConnectionPoint, (usize, u64), Vec<String>);
     let mut points: BTreeMap<String, Clamp> = BTreeMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
-        for end in [c.a, c.b] {
+        for end in [c.a, c.b].map(|end| at_terminal(prj, end)) {
             if let Some((at, point)) = clamp_at(prj, end) {
                 let target = (end.page, prj.pages[end.page].symbols[end.sym].id);
                 points.entry(at).or_insert_with(|| (point, target, Vec::new())).2.push(c.cross_section.clone());
@@ -1830,6 +1843,7 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
     let mut wires: BTreeMap<(usize, usize, usize), Vec<String>> = BTreeMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
         for (end, far) in [(c.a, c.b), (c.b, c.a)] {
+            let end = at_terminal(prj, end);
             let s = &prj.pages[end.page].symbols[end.sym];
             if s.tag.is_empty() || prj.symbol(&s.sym).map(|d| s.func(&d)) != Some(Func::Terminal) || clamp_at(prj, end).is_some() {
                 continue;

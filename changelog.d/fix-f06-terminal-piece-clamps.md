@@ -1,0 +1,1 @@
+- **Wires at a terminal drawn in pieces:** the check of the terminal clamps counts the wires drawn at a terminal and at its pieces together, so two conductors in a clamp for one are reported wherever they are drawn.
