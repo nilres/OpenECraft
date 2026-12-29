@@ -61,6 +61,11 @@ pub(crate) fn file_of(pg: &Page) -> Result<Option<Vec<u8>>, String> {
     pg.try_with_graphics(|g| crate::model::structure_refs::pages_scope(|| super::canonical(&Graphics::from(g))))?.map(Some)
 }
 
+/// The place of the first number of the drawing of `pg` no file can hold.
+pub(crate) fn not_finite(pg: &Page) -> Result<Option<String>, String> {
+    pg.try_with_graphics(|g| crate::finite::first_not_finite(&Graphics::from(g)))
+}
+
 /// Whether `pg` holds the drawing `was` held (the last save of the store), each read for the
 /// call: false when `was` stays on disk or cannot be read; an error when `pg` cannot be read.
 pub(crate) fn same_drawing(pg: &Page, was: &Page) -> Result<bool, String> {

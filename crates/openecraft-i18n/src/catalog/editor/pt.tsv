@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Substituir símbolos em massa
 Bundle Ø	Ø do feixe
 Bus	Barramento
-Bus system	Sistema de barramento
 Bus systems	Sistemas de barramento
 Bus topology	Topologia de barramento
 Busbar systems in the duct and rail totals	Sistemas de barramentos nos totais de canaletas e trilhos
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Vazio: o título do relatório
 Enclosure system	Sistema de gabinete
 Enclosure {} added	Gabinete {} adicionado
 Enclosure {} added in room {}	Gabinete {} adicionado na sala {}
-Enclosure {} kg, mounted parts {} kg	Gabinete {} kg, peças montadas {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Gabinetes (+CAB1), dispositivos (-M1) e localizações de máquina (+M1) nos nós
 Enclosures and rooms	Gabinetes e salas
 Enclosures, devices to place and placed devices	Invólucros, dispositivos a posicionar e dispositivos posicionados
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Identificadores do gerenciamento de estr
 Identifying letters	Letras de identificação
 Illuminance outside	Iluminância externa
 Image drawn when the part has no picture	Imagem desenhada quando a peça não tem imagem
-Images (PNG, JPEG)	Imagens (PNG, JPEG)
 Image…	Imagem…
 Import AutomationML…	Importar AutomationML…
 Import CSV / Excel…	Importar CSV / Excel…
@@ -3831,7 +3828,6 @@ taken over	aplicado
 the device before it	o equipamento anterior
 the project data (page list, devices, settings)	os dados do projeto (lista de páginas, dispositivos, configurações)
 then	então
-unknown	desconhecido
 unsaved	não salvo
 used {} times	usado {} vezes
 value set…	conjunto de valores…

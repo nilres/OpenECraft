@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Массовая замена символов
 Bundle Ø	Ø пучка
 Bus	Шина
-Bus system	Шинная система
 Bus systems	Шинные системы
 Bus topology	Топология шины
 Busbar systems in the duct and rail totals	Системы сборных шин в итогах по каналам и рейкам
@@ -1036,7 +1035,6 @@ Empty: the title of the report	Пусто: заголовок отчёта
 Enclosure system	Система корпусов
 Enclosure {} added	Корпус {} добавлен
 Enclosure {} added in room {}	Корпус {} добавлен в помещение {}
-Enclosure {} kg, mounted parts {} kg	Корпус {} кг, установленные изделия {} кг
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Корпуса (+CAB1), устройства (-M1) и места на машине (+M1) в узлах
 Enclosures and rooms	Шкафы и помещения
 Enclosures, devices to place and placed devices	Шкафы, устройства для размещения и размещённые устройства
@@ -1374,7 +1372,6 @@ Identifiers of the structure management	Идентификаторы управ�
 Identifying letters	Буквенные коды
 Illuminance outside	Освещённость снаружи
 Image drawn when the part has no picture	Изображение, рисуемое, если у изделия нет изображения
-Images (PNG, JPEG)	Изображения (PNG, JPEG)
 Image…	Изображение…
 Import AutomationML…	Импортировать AutomationML…
 Import CSV / Excel…	Импортировать CSV / Excel…
@@ -3830,7 +3827,6 @@ taken over	перенесено
 the device before it	предыдущее устройство
 the project data (page list, devices, settings)	данные проекта (список листов, устройства, настройки)
 then	то
-unknown	неизвестна
 unsaved	не сохранён
 used {} times	используется {} раз
 value set…	набор значений…

@@ -393,7 +393,7 @@ fn sheets_table(ui: &mut egui::Ui, rows: &[SheetRow], all: &[Machine], out: &mut
                 }
                 ui.horizontal(|ui| {
                     for ((file, content), tip) in r.program.iter().map(|p| (p, tr("Save this program"))).chain(r.rework.iter().map(|p| (p, tr("Save the program that mills the holding tabs away once the pieces are broken out")))) {
-                        if ui.link(file).on_hover_text(tip).offered(tr("Save this program")).clicked() {
+                        if ui.link(file).on_hover_text(tip).offered(tip).clicked() {
                             let ext = file.rsplit('.').next().unwrap_or_default();
                             out.save = Some((file.clone(), ext.into(), content.clone().into_bytes()));
                         }
