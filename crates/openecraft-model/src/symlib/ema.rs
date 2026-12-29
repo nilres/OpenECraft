@@ -364,8 +364,12 @@ impl Reader<'_> {
             }
             "S89x5" | "O89" => {
                 let a = local_point("A1651")?;
-                let b = local_point("A1652")?;
-                Some(Prim::Poly { pts: [a, p(b.x, a.y), b, p(a.x, b.y)].map(|q| f.at(q)).to_vec(), closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() })
+                let side = local_point("A1652")? - a;
+                // The corners are those before the rectangle is turned around the first one.
+                let (sin, cos) = number(el.attribute("A1653").unwrap_or("0"))?.sin_cos();
+                let turned = |q: P| f.at(a + p(q.x * cos - q.y * sin, q.x * sin + q.y * cos));
+                let pts = [P::default(), p(side.x, 0.), side, p(0., side.y)].map(turned).to_vec();
+                Some(Prim::Poly { pts, closed: true, fill: el.attribute("A1656") == Some("1"), color: None, width: 0.0, dashed: Default::default(), paint: Default::default() })
             }
             "S34x5" | "O34" => {
                 let pts = el

@@ -36,6 +36,7 @@
 //! | `O117/S99x5` | `A1381` 4; `P11` `P21000_1` | a core of a cable part: its number or colour; a cable gets the cores of its part that no wire uses as spare ones |
 //! | `O17/P11` | `P20043` | cross-section of the cores of a cable definition line; its first part (`P20100_1`) is the part of the cable |
 //! | `O59/P11` | `P31004` | connection definition point where a cable definition line crosses a wire: the number or colour of the core |
+//! | `O59/P11` | `P31000`, `P31002`, `P31004`, `P31009`, `P31011`, `P31048`, `P31059`, `P20100_1` | a connection definition point on another wire: length, cross-section, colour, description, designation, type, unit of the cross-section and part of the wire |
 //! | `O4`, `O17` | `A1` | the object ID in EPLAN: a page, a placement and a cable definition line keep it as a foreign key of the system `eplan` |
 //! | `O17/P11` | `P20100_1`, `P20101_1` … | the parts the function names: the part number and the count of each (`_2`, `_3` … the further ones); a device gets the parts of all its functions |
 //! | root | `Name` | project name |
