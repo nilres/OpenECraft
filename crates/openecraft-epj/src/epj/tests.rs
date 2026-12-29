@@ -531,6 +531,22 @@ fn interruption_points_keep_their_complete_name() {
     assert_eq!(project.xref.interruptions, crate::model::InterruptionMode::Chain);
 }
 
+/// Two supply lines run across the page close below each other: their points join sideways, not to the nearer one below.
+/// An odd variant connects upright.
+#[test]
+fn interruption_points_connect_in_the_directions_of_their_variant() {
+    let mut n = 0;
+    let mut point = |at: &str, name: &str, variant: u32| {
+        n += 1;
+        format!("  <O70 A1=\"70/{n}\" A1261=\"0\" A1262=\"8\" A1263=\"{variant}\"><P144 P20013=\"L\" P20014=\"{name}\"/><S40x1201 A762=\"{at}\"/></O70>\n")
+    };
+    let body = [("50/250", "1", 0), ("300/250", "1", 0), ("50/246", "2", 0), ("300/246", "2", 0), ("350/250", "3", 1), ("350/200", "3", 1), ("354/250", "4", 1), ("354/200", "4", 1)].map(|(at, name, variant)| point(at, name, variant)).concat();
+    let project = import(cable_export(&cable_page(1, "1 1:1", &body)).as_bytes()).unwrap().project;
+    let mut wires: Vec<_> = project.pages[0].wires.iter().map(|w| (w.a.x.min(w.b.x), w.a.x.max(w.b.x), w.a.y.min(w.b.y), w.a.y.max(w.b.y))).collect();
+    wires.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    assert_eq!(wires, [(50., 300., 47., 47.), (50., 300., 51., 51.), (350., 350., 47., 97.), (354., 354., 47., 97.)]);
+}
+
 #[test]
 fn a_symbol_the_file_has_is_drawn_instead_of_a_ring() {
     let ring = STRIP_EXPORT.replace(r#"A1262="21" A1263="0" A185="1;2">"#, r#"A1262="22" A1263="0" A185="3" A1381="300"><S61x183 A1061="1"/>"#).replace("Name=\"LIB\"", "Name=\"IEC_symbol\"");

@@ -47,10 +47,13 @@ impl super::Reader<'_> {
                 let mut point = interruption(el, f);
                 if self.per_function {
                     // Two points of one name under two functions are two; the import drops the scope where it tells nothing apart.
-                    point.values.insert(crate::functions::CONNECTION_SCOPE.into(), super::structure_of(el).structure());
+                    point.values.insert("function.connection_scope".into(), super::structure_of(el).structure());
                 }
                 c.interruptions.push(point);
-                self.interruption_directions.push(def.and_then(|d| directions(&d, f)).unwrap_or_default());
+                // Without the definition: the even variants connect sideways, the odd ones up and down.
+                let upright = el.attribute("A1263").and_then(|v| v.parse::<u32>().ok()).unwrap_or(0) % 2 == 1;
+                let usual = || if self.per_function { [if upright { 1 } else { 2 }, if upright { 4 } else { 8 }].into_iter().filter_map(|bit| direction(bit, f)).collect() } else { Vec::new() };
+                self.interruption_directions.push(def.and_then(|d| directions(&d, f)).unwrap_or_else(usual));
             }
             "45" => c.conn_defs.push(conn_def(f)),
             "2" => match structure_box(el, f) {

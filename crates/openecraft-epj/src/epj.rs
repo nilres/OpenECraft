@@ -236,8 +236,12 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
 
 /// Makes a project of an [`Export`].
 fn apply(export: Export) -> Import {
-    let Export { name, parts, cores: part_cores, pages, left_out: not_read, notes: mut left_out, unread } = export;
+    let Export { name, parts, cores: part_cores, mut pages, left_out: not_read, notes: mut left_out, unread } = export;
     let mut project = Project::default();
+    if scope_interruptions(&mut pages) {
+        // As EPLAN shows them: from page to page.
+        project.xref.interruptions = crate::model::InterruptionMode::Chain;
+    }
     project.pages.clear();
     project.info.name = name;
     project.parts = parts;
@@ -295,7 +299,6 @@ fn apply(export: Export) -> Import {
     let points = place_points(&mut project, &pages, &naming);
     let given = points.len();
     naming.extend(points);
-    interruptions(&mut project);
     let potentials = place_potentials(&mut project, &pages);
     let named = potentials.len();
     naming.extend(potentials);
@@ -384,24 +387,19 @@ fn place_points(project: &mut Project, pages: &[ExportPage], naming: &BTreeSet<(
     placed
 }
 
-/// Interruption points refer from page to page, as EPLAN shows them. The structure a point is in belongs to its name only
-/// where another function has points of the same name.
-fn interruptions(project: &mut Project) {
-    let key = crate::functions::CONNECTION_SCOPE;
+/// The structure an interruption point is in belongs to its name only where another function has points of the same name.
+/// Returns whether there are any.
+fn scope_interruptions(pages: &mut [ExportPage]) -> bool {
     let mut scopes: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-    let points = |s: &crate::model::SymbolInst| s.sym == "intr";
-    for s in project.pages.iter().flat_map(|p| &p.symbols).filter(|s| points(s)) {
-        scopes.entry(s.label.clone()).or_default().insert(s.values.connection_scope().to_string());
+    for point in pages.iter().flat_map(|d| &d.variant.connections.interruptions) {
+        scopes.entry(point.label.clone()).or_default().insert(point.values.connection_scope().to_string());
     }
-    if scopes.is_empty() {
-        return;
-    }
-    for s in project.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| points(s)) {
-        if s.values.connection_scope().is_empty() || scopes.get(&s.label).is_some_and(|all| all.len() < 2) {
-            s.values.remove(key);
+    for point in pages.iter_mut().flat_map(|d| &mut d.variant.connections.interruptions) {
+        if point.values.connection_scope().is_empty() || scopes.get(&point.label).is_some_and(|all| all.len() < 2) {
+            point.values.remove(crate::functions::CONNECTION_SCOPE);
         }
     }
-    project.xref.interruptions = crate::model::InterruptionMode::Chain;
+    !scopes.is_empty()
 }
 
 /// Puts the potential definition points of the export that name a potential and lie on a wire on their pages, and defines
