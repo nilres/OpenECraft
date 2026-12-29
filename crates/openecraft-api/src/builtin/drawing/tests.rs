@@ -3871,3 +3871,69 @@ fn the_variants_and_value_sets_of_an_eplan_macro_are_inserted_by_value() {
     let placed = &prj.pages[0].symbols[0];
     assert_eq!((placed.sym.as_str(), prj.devices[&placed.tag].parts[0].number.as_str()), ("user:ema:Motor:1:2", "P.1"));
 }
+
+/// Issue #2432: the commands snap to the grid size the page keeps, as the editor does.
+#[test]
+fn commands_place_and_move_on_the_grid_of_the_page() {
+    let mut s = new_session();
+    let at = |v: &Value| (v["x"].as_f64().unwrap(), v["y"].as_f64().unwrap());
+    let place = |s: &mut Session, tag: &str| at(&run(s, "place_symbol", json!({"page": "1", "symbol": "cb1", "x": 61.3, "y": 33.7, "tag": tag})).unwrap());
+    let delete = |s: &mut Session| {
+        let id = s.project().unwrap().pages[0].symbols.last().unwrap().id;
+        run(s, "delete_items", json!({"page": "1", "ids": [id]})).unwrap();
+    };
+    // Without a grid size of its own 4 mm; 0 takes the page's away again.
+    assert_eq!(place(&mut s, "-G1"), (60.0, 32.0));
+    delete(&mut s);
+    run(&mut s, "set_page", json!({"page": "1", "grid": 1})).unwrap();
+    assert_eq!(place(&mut s, "-G1"), (61.0, 34.0));
+    delete(&mut s);
+    run(&mut s, "set_page", json!({"page": "1", "grid": 0})).unwrap();
+    assert_eq!(place(&mut s, "-G1"), (60.0, 32.0));
+    delete(&mut s);
+    assert_eq!(at(&run(&mut s, "add_text", json!({"page": "1", "x": 61.3, "y": 33.7, "text": "T"})).unwrap()), (60.0, 32.0));
+
+    run(&mut s, "set_page", json!({"page": "1", "grid": 1})).unwrap();
+    let text = run(&mut s, "add_text", json!({"page": "1", "x": 61.3, "y": 33.7, "text": "T"})).unwrap();
+    assert_eq!(at(&text), (61.0, 34.0));
+    assert_eq!(at(&run(&mut s, "update_text", json!({"page": "1", "id": text["id"], "x": 70.8})).unwrap()), (71.0, 34.0));
+    let symbol = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "coil", "x": 101.2, "y": 99.4})).unwrap();
+    assert_eq!(at(&symbol), (101.0, 99.0));
+    assert_eq!(at(&run(&mut s, "update_symbol", json!({"page": "1", "id": symbol["id"], "x": 105.1, "y": 98.0})).unwrap()), (105.0, 98.0));
+    assert_eq!(at(&run(&mut s, "move_placement", json!({"id": symbol["id"], "x": 107.3, "y": 97.0})).unwrap()), (107.0, 97.0));
+    let moved = run(&mut s, "move_items", json!({"page": "1", "ids": [symbol["id"]], "dx": 2.2, "dy": -1})).unwrap();
+    assert_eq!((&moved["dx"], &moved["dy"]), (&json!(2.0), &json!(-1.0)));
+    let wire = run(&mut s, "add_wire", json!({"page": "1", "points": [[201.1, 50.9], [221.4, 50.9]]})).unwrap()["ids"][0].as_u64();
+    let shape = run(&mut s, "add_shape", json!({"page": "1", "kind": "line", "points": [[21.4, 200.6], [61.3, 200.6]]})).unwrap()["id"].as_u64();
+    let corner = run(&mut s, "add_corner", json!({"page": "1", "x": 250.6, "y": 61.3})).unwrap()["id"].as_u64();
+    let boxed = run(&mut s, "add_device_box", json!({"page": "1", "x": 300, "y": 100, "width": 40, "height": 40, "tag": "-A9"})).unwrap()["id"].clone();
+    run(&mut s, "update_device_box", json!({"page": "1", "id": boxed, "x": 301, "y": 102})).unwrap();
+    let page = &s.project().unwrap().pages[0];
+    let w = page.wires.iter().find(|w| Some(w.id) == wire).unwrap();
+    assert_eq!((w.a, w.b), (p(201.0, 51.0), p(221.0, 51.0)));
+    let line = page.graphics().shapes().iter().find(|x| Some(x.id) == shape).unwrap();
+    assert_eq!((line.a, line.b), (p(21.0, 201.0), p(61.0, 201.0)));
+    assert_eq!(page.junctions.iter().find(|j| Some(j.id) == corner).unwrap().pos, p(251.0, 61.0));
+    assert_eq!(page.symbols.iter().find(|x| Some(x.id) == boxed.as_u64()).unwrap().pos, p(301.0, 102.0));
+}
+
+/// On a grid coarser than 4 mm wires still reach the connection points between its points, a row
+/// keeps its pitch and a change without a position moves nothing.
+#[test]
+fn a_coarse_page_grid_keeps_connections_rows_and_places() {
+    let mut s = new_session();
+    let coil = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "coil", "x": 100, "y": 100})).unwrap();
+    let pin = &coil["pins"][0];
+    run(&mut s, "set_page", json!({"page": "1", "grid": 16})).unwrap();
+    let (x, y) = (pin["x"].as_f64().unwrap(), pin["y"].as_f64().unwrap());
+    assert_ne!((x % 16.0, y % 16.0), (0.0, 0.0));
+    let wire = run(&mut s, "add_wire", json!({"page": "1", "points": [[x, y], [x, 16]]})).unwrap()["ids"][0].as_u64();
+    let page = &s.project().unwrap().pages[0];
+    let w = page.wires.iter().find(|w| Some(w.id) == wire).unwrap();
+    assert!([w.a, w.b].contains(&p(x as f32, y as f32)), "{w:?}");
+    let same = run(&mut s, "update_symbol", json!({"page": "1", "id": coil["id"], "function_text": "Pump"})).unwrap();
+    assert_eq!((&same["x"], &same["y"]), (&coil["x"], &coil["y"]));
+    let row = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "term", "x": 193, "y": 207, "count": 3, "pitch": 12})).unwrap();
+    let xs: Vec<f64> = row["symbols"].as_array().unwrap().iter().map(|v| v["x"].as_f64().unwrap()).collect();
+    assert_eq!((xs[1] - xs[0], xs[2] - xs[1]), (12.0, 12.0));
+}

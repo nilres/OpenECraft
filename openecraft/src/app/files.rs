@@ -2338,8 +2338,8 @@ impl App {
         }
     }
 
-    /// Imports a parts file (CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an
-    /// enclosure configurator) into the database; it is read on another thread.
+    /// Imports a parts file (CSV, JSON, BMEcat, EPLAN XML, EDZ or a ZIP archive with
+    /// such files or an enclosure package) into the database; it is read on another thread.
     pub(super) fn import_parts(&mut self, ctx: &egui::Context, name: &str, data: &[u8]) {
         let bytes = data.to_vec();
         let path = name.to_owned();
@@ -2350,16 +2350,18 @@ impl App {
             let source = openecraft_edz::report::Source::read(&path, &bytes);
             // A reader that stops on a file is a failed import its dialog reports.
             let package = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                if openecraft_edz::package::is_zip(&bytes) {
-                    openecraft_edz::package::read(&bytes, Some(openecraft_step::parse_step_without))
-                } else {
-                    let mut guard = master.as_ref().and_then(|m| m.lock().ok());
-                    let read = |mappings: &[openecraft_core::symlib::UserSymbol]| openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, mappings);
-                    openecraft_edz::master_data::read_with(&mappings, guard.as_deref_mut(), read).map(|(package, f)| {
-                        found = f;
-                        package
-                    })
-                }
+                let mut guard = master.as_ref().and_then(|m| m.lock().ok());
+                let read = |mappings: &[openecraft_core::symlib::UserSymbol]| {
+                    if openecraft_edz::package::is_zip(&bytes) {
+                        openecraft_edz::zipped::read(&bytes, Some(openecraft_step::parse_step_without), mappings)
+                    } else {
+                        openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, mappings)
+                    }
+                };
+                openecraft_edz::master_data::read_with(&mappings, guard.as_deref_mut(), read).map(|(package, f)| {
+                    found = f;
+                    package
+                })
             }))
             .unwrap_or_else(|panic| {
                 let text = panic.downcast_ref::<String>().cloned().or_else(|| panic.downcast_ref::<&str>().map(|s| s.to_string())).unwrap_or_default();

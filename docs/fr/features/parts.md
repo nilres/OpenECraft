@@ -416,6 +416,14 @@ pièce.
   L'implantation d'armoire les dessine et les vérifie (voir
   [implantation d'armoire](panel-layout.md#zones-interdites)). La macro, le projet EPLAN
   (`.zw1`), le fichier STEP et les documents PDF sont enregistrés comme pièces jointes.
+- **Archives ZIP** telles que les fabricants les proposent au téléchargement : sans
+  nomenclature, une archive est lue d'après les fichiers qu'elle contient. Tous ses fichiers
+  EDZ, XML d'articles EPLAN (pour un seul article avec les macros et images à côté), BMEcat,
+  CSV et JSON sont importés en une fois, leurs articles fusionnés avec ceux déjà connus
+  comme ci-dessous ; d'un article présent dans plusieurs fichiers, le premier est pris,
+  dans cet ordre. Une archive avec seulement des macros EPLAN n'est pas un article : le
+  message les nomme. Elle peut avoir 10 000 fichiers et 1 Go une fois décompressée, fichiers
+  EDZ compris ; les archives ZIP qu'elle contient ne sont pas ouvertes.
 - **Un article déjà connu :** un fichier EDZ, un XML d'articles EPLAN ou un paquet
   d'enveloppe dont l'article est déjà dans la base d'articles, sur le serveur
   d'articles ou dans un catalogue livré avec OpenECraft est fusionné avec cet article au
