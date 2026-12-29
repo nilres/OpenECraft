@@ -1050,7 +1050,7 @@ fn a_host_on_a_share_that_lost_the_lease_takes_in_no_files_of_others() {
     let before = stored_page_name(&manifest);
     let (mut first, mut third, _) = taken_over_in_the_sleep(&manifest);
     let held = first.stored.clone().unwrap();
-    first.foreign = Some(super::super::Foreign { held, files: 1, unread: false });
+    first.foreign = Some(super::super::Foreign { held, files: 1, unread: false, met: false });
     first.leave_lost_host(ANNOUNCE_TRIES);
     assert!(first.follows_host() && first.foreign.is_none() && first.reading.is_none());
     assert_eq!(stored_page_name(&manifest), before);
@@ -1854,6 +1854,55 @@ fn a_collected_file_of_the_guest_reaches_the_host_with_its_link() {
     assert_eq!(link(&first), "docs/a.pdf");
 }
 
+/// Another program releases the first page in the files.
+fn released_in_the_files(manifest: &Path) {
+    let mut theirs = ProjectFolder::open(manifest).unwrap().peek().unwrap().project;
+    theirs.pages[0].locked = true;
+    let name = format!("pages/{}.json", theirs.pages[0].id);
+    std::fs::write(manifest.parent().unwrap().join(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+}
+
+#[test]
+fn a_guest_hears_why_its_step_was_left_out_and_the_host_keeps_it_with_its_name() {
+    let (_dir, manifest) = project_folder("guest-left-out");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    second.writer.author = "Ben".into();
+    // The guest has read the files once: the fold it asks for then is over, so its step waits for the next one.
+    first.edit(Origin::Editor, "rename", |p| p.info.name = "First".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.info.name == "First");
+    first.fold_now();
+    let before = first.prj.pages[0].name.clone();
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the second".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == "From the second" && !s[1].dirty());
+    released_in_the_files(&manifest);
+    first.fold_now();
+    first.settle_foreign();
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].locked && s[1].prj.pages[0].locked);
+    assert_eq!((first.prj.pages[0].name.as_str(), second.prj.pages[0].name.as_str()), (before.as_str(), before.as_str()));
+    let waiting = first.replay_conflicts()[0].step.as_ref().unwrap();
+    assert_eq!(waiting.command, "rename");
+    assert!(second.refused.iter().any(|r| r.starts_with("rename was left out") && r.contains(&before)), "{:?}", second.refused);
+    assert!(second.replay_conflicts().is_empty(), "the host asks for it");
+    assert!(!first.refused.iter().any(|r| r.contains("left out")));
+}
+
+#[test]
+fn a_step_of_another_program_on_a_released_page_is_refused_and_one_that_unlocks_it_is_not() {
+    let (_dir, manifest) = project_folder("client-released");
+    let mut s = open_folder(&manifest);
+    let name = s.prj.pages[0].name.clone();
+    s.edit(Origin::Editor, "release_revision", |p| p.pages[0].locked = true);
+    let txn = rename_page(&s.prj, &name, "Late");
+    let Answer::Refused(why) = ask(&mut s, Request::Apply(txn)) else { panic!("refused") };
+    assert!(why.contains("released"), "{why}");
+    assert_eq!(s.prj.pages[0].name, name);
+    let op = TypedOp::set(&s.prj, s.prj.pages[0].id, PropRef::PageLocked, Value::Flag(false)).unwrap();
+    let txn = Txn::new(ClientId(u64::from(s.prj.client)), Origin::Editor, "start_revision", 0, vec![Op::Typed(op)]);
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn)) else { panic!("applied") };
+    assert!(!s.prj.pages[0].locked);
+}
+
 /// Serves `sessions` and does the jobs of `jobs` until `done` holds.
 fn serve_with_jobs(sessions: &mut [&mut Session], jobs: &Held, done: impl Fn(&[&mut Session]) -> bool) {
     let start = std::time::Instant::now();
@@ -2110,6 +2159,23 @@ fn the_steps_made_while_a_guest_takes_the_folder_over_beside_the_window_go_along
         assert_eq!(second.prj.pages[1].name, "Of the host");
         second.set_runner(None);
     }
+}
+
+/// A page released between the end of the host and the read of the takeover: the step made meanwhile is left out and waits.
+#[test]
+fn a_step_on_a_page_released_before_the_takeover_read_the_files_waits_for_the_user() {
+    let (manifest, mut second, jobs) = takeover_asked_for("take-released", false);
+    let before = second.prj.pages[0].name.clone();
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Late".into());
+    released_in_the_files(&manifest);
+    run(&jobs);
+    second.serve_clients(true);
+    assert!(second.is_host() && second.prj.pages[0].locked);
+    assert_eq!((second.prj.pages[0].name.as_str(), second.replay_conflicts().len()), (before.as_str(), 1));
+    assert!(second.replay_conflicts()[0].step.is_some());
+    second.fold_now();
+    assert_eq!(stored_names(&manifest), [before, "Of the host".to_string()]);
+    second.set_runner(None);
 }
 
 /// Its step waits in the listener of the new host until the window took the folder, and gets a number after all it saw.

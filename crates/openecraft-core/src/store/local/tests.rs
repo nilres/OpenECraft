@@ -786,7 +786,7 @@ fn an_editor_that_left_is_asked_for_again_but_not_for_a_new_connection_of_one_ru
 fn a_host_that_did_not_take_the_request_gives_no_answer_to_it_and_is_not_met() {
     use share::peer::MAX_NUMBERS;
     let txn = Txn::new(ClientId(3), Origin::Cli, "edit", 7, Vec::new());
-    let false_ones = || [Answer::Folded { seq: 5 }, Answer::Applied { seq: 6 }, Answer::Since { epoch: 1, txns: vec![(7, Txn::new(ClientId(3), Origin::Cli, "forged", 7, Vec::new()))] }, Answer::Gap { epoch: 1, floor: 0 }];
+    let false_ones = || [Answer::Folded { seq: 5 }, Answer::Applied { seq: 6 }, Answer::Since { epoch: 1, txns: vec![(7, Txn::new(ClientId(3), Origin::Cli, "forged", 7, Vec::new()))] }, Answer::Gap { epoch: 1, floor: 0, left_out: Vec::new() }];
     // At once, or in the place of the host's number.
     for begins in [false, true] {
         let answers = Mutex::new(false_ones().to_vec());

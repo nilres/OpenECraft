@@ -11,7 +11,7 @@
 use super::local::{Joined, Left, Unhosted};
 use super::*;
 use openecraft_core::engine::journal::Line;
-use openecraft_core::store::{journal_history, local, share};
+use openecraft_core::store::{journal_history, local, share, undecided};
 use openecraft_i18n::io_error;
 use openecraft_jobs::Handle;
 use std::io;
@@ -58,6 +58,10 @@ pub(super) struct Old {
     pub(super) pending: Option<replay::Pending>,
     pub(super) kept: Vec<Line>,
     pub(super) folded: u64,
+    /// Whether another program changed files since the last fold, or that is not known: the lines are judged then.
+    pub(super) changed: bool,
+    /// The conflicts that wait in the folder.
+    pub(super) waiting: Result<Vec<Conflict>, String>,
 }
 
 /// What a job of [`Session::start_taking`] brings.
@@ -188,7 +192,8 @@ impl Ask {
         };
         // The journal before the history: a fold of a host between moved the lines from one to the other.
         let kept = if asks { journal_history::kept_after(fs, &self.dir, self.client, 0) } else { Vec::new() };
-        Ok(Old { disk, pending, kept, folded: journal::folded_seq(fs, &self.dir).unwrap_or(0) })
+        let changed = changed_elsewhere(&openecraft_core::fsys::native(), &self.manifest);
+        Ok(Old { disk, pending, kept, folded: journal::folded_seq(fs, &self.dir).unwrap_or(0), changed, waiting: undecided::read(fs, &self.dir) })
     }
 }
 

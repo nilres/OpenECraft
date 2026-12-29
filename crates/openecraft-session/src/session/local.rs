@@ -19,7 +19,7 @@ use openecraft_core::engine::journal::{Line, LineOp};
 use openecraft_core::engine::{self, log, replay as engine_replay, Op, Txn};
 use openecraft_core::model::Project;
 use openecraft_core::store::local::guest::{Event, Guest};
-use openecraft_core::store::{journal, journal_history, layout, local, replay, share};
+use openecraft_core::store::{journal, journal_history, layout, local, redo, replay, share, undecided};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_jobs::{Outcome, Runner};
 use std::collections::{BTreeMap, VecDeque};
@@ -62,6 +62,8 @@ pub(crate) struct Joined {
     not_admitted: bool,
     /// The transactions the host refused, until the files read again take them back.
     refused: Vec<Txn>,
+    /// The names and commands of the last steps sent, to tell which of them the host left out later.
+    names: VecDeque<(String, String)>,
     /// The folds asked of the host for a Save that it did not answer yet ([`Session::save_beside`]).
     pub(super) folds: usize,
     /// Why one of them was not done.
@@ -137,7 +139,7 @@ impl Joined {
                     self.held.push_back((seq, txn));
                 }
                 Event::Reload { seq, .. } => self.seen = self.seen.max(seq),
-                Event::Folded(_) | Event::Gone(_) | Event::Waiting { .. } | Event::HostKey(_) | Event::Denied(_) => {}
+                Event::Folded(_) | Event::LeftOut(_) | Event::Gone(_) | Event::Waiting { .. } | Event::HostKey(_) | Event::Denied(_) => {}
             }
         }
     }
@@ -354,11 +356,12 @@ impl Session {
     /// Follows the host `client` joined, sending it `resend` first; the files hold the lines up to the number `after`.
     pub(super) fn follow_client(&mut self, mut client: local::Client, manifest: &Path, dir: &Path, after: u64, resend: Vec<(u64, Txn)>) -> std::io::Result<Box<Joined>> {
         client.author.clone_from(&self.writer.author);
+        let names = resend.iter().map(|(_, txn)| (txn.sent.clone(), txn.command.clone())).collect();
         let guest = Guest::start(client.asking_to_confirm(), manifest, resend.clone(), self.wake_fn())?;
         // The same stay while the hosts of the folder change: this program is asked for once.
         self.stay.take_if(|stay| !stay.is_in(dir));
         self.stay.get_or_insert_with(|| share::Stay::new(dir)).keep_file = guest.is_in_process();
-        Ok(Box::new(Joined { guest, unconfirmed: resend, received: 0, seen: 0, after, own: 0, mine: BTreeMap::new(), held: VecDeque::new(), recent: VecDeque::new(), waiting: Vec::new(), not_admitted: false, refused: Vec::new(), folds: 0, not_folded: None }))
+        Ok(Box::new(Joined { guest, unconfirmed: resend, received: 0, seen: 0, after, own: 0, mine: BTreeMap::new(), held: VecDeque::new(), recent: VecDeque::new(), waiting: Vec::new(), not_admitted: false, refused: Vec::new(), folds: 0, not_folded: None, names }))
     }
 
     /// This session could neither host its folder on a share nor join its host, for `why`: it
@@ -461,6 +464,10 @@ impl Session {
                 joined.after = joined.after.max(joined.received);
             }
             let txn = named(txn.clone());
+            joined.names.push_back((txn.sent.clone(), txn.command.clone()));
+            if joined.names.len() > RECENT {
+                joined.names.pop_front();
+            }
             joined.guest.send(*step, txn.clone());
             joined.unconfirmed.push((*step, txn));
         }
@@ -477,7 +484,7 @@ impl Session {
         let (Some(host), Some(journal)) = (&self.host, &mut self.journal) else { return };
         if refused {
             let seq = journal.seq();
-            return self.tell(Word::Reset(seq));
+            return self.tell(Word::Reset(seq, Vec::new()));
         }
         // Nobody follows and nobody waits for an answer: the next guest reads them from the disk.
         if !host.has_guests() && self.to_guests.is_over() {
@@ -531,6 +538,13 @@ impl Session {
                         joined.mine.insert(seq, txn.unwrap_or_default());
                     }
                     joined.sort_published(&mut lines);
+                }
+                Event::LeftOut(steps) => {
+                    for step in steps {
+                        if let Some((_, command)) = joined.names.iter().find(|(sent, _)| *sent == step.sent) {
+                            self.refused.push(tr_fmt!("{} was left out by the program that has the project open: {}", command, step.reason));
+                        }
+                    }
                 }
                 Event::Refused { ids, why } => {
                     joined.refuse(&ids);
@@ -805,7 +819,7 @@ impl Session {
     /// the journal, what the old host told and has no line of, and the transactions it never took, which are journaled. Its
     /// lines are numbered after every number it saw, so that no number is given twice.
     pub(super) fn take_over_from(&mut self, mut left: Left, old: Old) {
-        let Old { disk, pending, kept, folded } = old;
+        let Old { disk, mut pending, kept, folded, changed, waiting } = old;
         self.unhosted = None;
         if let Some(pending) = &pending {
             // Not by a line without its values: the project does not get them by its replay.
@@ -826,8 +840,13 @@ impl Session {
         // With the values of what they set whole, which a line only names.
         let whole = |txn: &Txn| txn.ops.iter().map(|op| if let Op::Typed(op) = op { LineOp::Typed(op.clone()) } else { LineOp::of(op) }).collect();
         let own = left.unconfirmed.iter().map(|(_, txn)| Line { ops: whole(txn), ..Line::at(0, 0, "", txn, txn.time_ms) });
-        for line in lines.into_values().chain(own) {
-            engine_replay::replay(&mut project, &line, &mut engine_replay::Report::default());
+        let mut lines: Vec<Line> = lines.into_values().filter(|l| l.command != replay::UNDECIDED).chain(own).collect();
+        let mut out = redo::Left::default();
+        if changed {
+            out = redo::judged(&project, &mut lines, &|before, after, line| super::gate(&self.rights, before, after, line));
+        }
+        for line in &lines {
+            engine_replay::replay(&mut project, line, &mut engine_replay::Report::default());
         }
         let mut report = engine_replay::Report::default();
         if let Some(pending) = &pending {
@@ -835,6 +854,7 @@ impl Session {
             self.replayed = pending.segments().to_vec();
             self.confirmed.extend(pending.seqs());
         }
+        out.conflicts.extend(pending.as_mut().map(|p| p.take_left().conflicts).unwrap_or_default());
         self.rebase_onto(project, false);
         let on_share = self.host.as_ref().is_some_and(local::Host::on_share);
         if let Some(journal) = &mut self.journal {
@@ -855,6 +875,9 @@ impl Session {
         if report.changed() {
             self.replay_notes.push(tr_fmt!("{} changes of the operation journal were not in the files yet: they were replayed", report.applied + report.merged));
         }
+        self.put_undecided(waiting);
+        self.replay_notes.extend(out.refused);
+        self.wait_for_user(out.conflicts);
     }
 
     /// Replays the lines of `pending` over the project and every undo state; their segments go
@@ -883,11 +906,18 @@ impl Session {
     pub(super) fn replay_taken_over(&mut self) {
         let Some(dir) = self.stored_at.as_deref().and_then(Path::parent).map(Path::to_path_buf) else { return };
         let Some(host) = self.host.as_ref().filter(|h| h.on_share() && !h.taken_over().is_empty()) else { return };
-        let pending = match share::taken_over_lines(&openecraft_core::fsys::Native, &dir, host) {
+        let mut pending = match share::taken_over_lines(&openecraft_core::fsys::Native, &dir, host) {
             Ok(pending) => pending,
             Err(e) => return self.give_up_share(Vec::new(), 0, openecraft_i18n::io_error(&e)),
         };
+        let changed = self.stored_at.as_deref().is_some_and(|manifest| super::changed_elsewhere(&openecraft_core::fsys::native(), manifest));
+        if changed {
+            pending.judge(&self.prj.project, &|before, after, line| super::gate(&self.rights, before, after, line));
+        }
+        let left = pending.take_left();
         let report = self.replay_pending(&pending);
+        self.replay_notes.extend(left.refused);
+        self.wait_for_user(left.conflicts);
         if let Some(journal) = &mut self.journal {
             journal.go_on_after(pending.max_seq());
             journal.know(pending.lines());
@@ -1271,24 +1301,26 @@ impl Session {
                 self.take_read(read);
                 true
             }
-            Some(Err(e)) => {
+            // A step that touches none of the files another program changed goes in all the same: it may bring a file back.
+            Some(Err(e)) => self.fold_beside_unreadable() || {
                 self.retry_fold(e);
                 false
-            }
+            },
             None => false,
         }
     }
 
     /// Puts what was read of the files, with the changes made here on it, in place of the project.
     pub(super) fn take_read(&mut self, read: Read) {
-        let Read { files, project, report, .. } = read;
+        let Read { files, project, report, left, .. } = read;
         if self.stored.is_none() {
-            return self.take_split(files, project, report);
+            return self.take_split(files, project, report, left);
         }
         let changed = self.foreign.as_ref().map_or(0, |foreign| foreign.files);
         if changed > 0 {
-            self.replay_notes.push(replay::redone_note(changed));
+            self.replay_notes.push(replay::redone_note(changed.max(files.changed)));
         }
+        let notes = redo::notes(&report.conflicts, &left.refused);
         let (found, waiting) = (report.conflicts.len(), std::mem::take(&mut self.replay_conflicts));
         let listed = waiting.len();
         let list = crate::conflicts::join(waiting, report.conflicts, &self.prj.project, &project);
@@ -1303,24 +1335,44 @@ impl Session {
         self.lined &= self.unfolded_since != Some(0);
         (self.unfolded_since, self.last_edit) = (Some(now), now);
         if let Some(seq) = self.journal.as_ref().map(journal::Journal::seq) {
-            self.tell(Word::Reset(seq));
+            self.tell(Word::Reset(seq, left.told));
         }
         if found > 0 || list.len() != listed {
             self.replay_list = super::next_list();
         }
         self.replay_conflicts = list;
-        if found > 0 {
-            self.replay_notes.push(replay::conflicts_note(found));
-            self.undecided = true;
+        self.replay_notes.extend(notes);
+    }
+
+    /// Folds although the files another program changed cannot be read: what touches none of them, all of it or nothing.
+    /// Whether it was written; they are read again then.
+    pub(super) fn fold_beside_unreadable(&mut self) -> bool {
+        let new = self.folded_rev != Some(self.history.rev);
+        let Some(foreign) = self.foreign.as_mut().filter(|foreign| foreign.met && new) else { return false };
+        foreign.unread = false;
+        // A Save that waits for the files goes on waiting: this fold is not the one it asked for.
+        let due = std::mem::take(&mut self.save_due);
+        let (waited, error, met, writes) = (self.fold_retry, self.save_error.clone(), self.met, self.store_writes);
+        self.unreadable = true;
+        self.fold();
+        self.unreadable = false;
+        self.save_due |= due;
+        let written = self.store_writes != writes;
+        if let Some(foreign) = &mut self.foreign {
+            foreign.unread = true;
         }
+        if !written {
+            (self.fold_retry, self.save_error, self.met) = (waited, error, met);
+        }
+        written
     }
 
     /// [`Session::take_read`] of a split project: a Save writes the changes made here.
-    fn take_split(&mut self, files: Files, project: Project, report: engine_replay::Report) {
+    fn take_split(&mut self, files: Files, project: Project, report: engine_replay::Report, left: redo::Left) {
         let same = project == *files.project;
         (self.foreign, self.fold_retry, self.fold_error, self.tracked) = (None, None, None, files.tracked);
+        self.replay_notes.extend(redo::notes(&report.conflicts, &left.refused));
         if !report.conflicts.is_empty() {
-            self.replay_notes.push(replay::conflicts_note(report.conflicts.len()));
             self.replay_conflicts = crate::conflicts::join(std::mem::take(&mut self.replay_conflicts), report.conflicts, &self.prj.project, &project);
             self.replay_list = super::next_list();
         }
@@ -1329,19 +1381,63 @@ impl Session {
         self.kept_over(Ok(()));
     }
 
-    /// Before the session leaves its folder: the conflicts with files another program changed
-    /// while it was open that the user has not decided go into the journal as lines no fold
-    /// holds, so that the next open asks for them. A line each: one the journal refuses loses no other.
-    pub(super) fn keep_undecided(&mut self) {
-        if !std::mem::take(&mut self.undecided) || self.discarded || self.unfolded_since.is_some() {
+    /// The folder whose conflicts this session keeps ([`undecided`]): only the program that writes the folder does.
+    fn undecided_in(&self) -> Option<std::path::PathBuf> {
+        let writes = self.guest.is_none() && self.stored.is_some();
+        self.stored_at.as_deref().filter(|_| writes).and_then(Path::parent).map(Path::to_path_buf)
+    }
+
+    /// Writes the conflicts found beside the journal ([`undecided`]): before the fold that counts their lines as done, so
+    /// that neither the end of the session nor a crash loses them.
+    pub(super) fn keep_undecided(&mut self) -> Result<(), String> {
+        let new: Vec<_> = self.replay_conflicts.iter().filter(|c| !self.known.iter().any(|k| k.is(c))).cloned().collect();
+        let Some(dir) = self.undecided_in().filter(|_| !new.is_empty()) else { return Ok(()) };
+        undecided::add(&*self.file_system(), &dir, &new)?;
+        self.known.extend(new);
+        Ok(())
+    }
+
+    /// Takes those that were decided out of the file: once the files hold what was taken.
+    pub(super) fn settle_undecided(&mut self) -> Result<(), String> {
+        self.keep_undecided()?;
+        let decided = self.known.iter().any(|k| !self.replay_conflicts.iter().any(|c| k.is(c)));
+        let Some(dir) = self.undecided_in().filter(|_| decided) else { return Ok(()) };
+        undecided::settle(&*self.file_system(), &dir, &self.known, &self.replay_conflicts)?;
+        self.known.clone_from(&self.replay_conflicts);
+        Ok(())
+    }
+
+    /// The conflicts that wait in the folder this session writes wait here, with those its journal gave on opening.
+    pub(super) fn read_undecided(&mut self) {
+        let Some(dir) = self.undecided_in() else { return };
+        self.put_undecided(undecided::read(&*self.file_system(), &dir));
+    }
+
+    /// [`Session::read_undecided`] with what was `read` of the file.
+    fn put_undecided(&mut self, read: Result<Vec<engine_replay::Conflict>, String>) {
+        if self.undecided_in().is_none() {
             return;
         }
-        if let Some(journal) = &mut self.journal {
-            for c in &self.replay_conflicts {
-                _ = journal.record(&Txn::new(self.history.client, engine::Origin::Editor, replay::UNDECIDED, 0, vec![engine::Op::Typed(c.line.clone())]));
-            }
-            _ = journal.flush();
+        let kept = match read {
+            Ok(kept) if kept.is_empty() => return,
+            Ok(kept) => kept,
+            Err(e) => return self.replay_notes.push(e),
+        };
+        self.known.clone_from(&kept);
+        self.replay_conflicts = crate::conflicts::with_kept(kept, std::mem::take(&mut self.replay_conflicts), &self.prj.project);
+        self.replay_list = super::next_list();
+    }
+
+    /// Adds the conflicts `found` over the project as it is now to those that wait.
+    fn wait_for_user(&mut self, found: Vec<engine_replay::Conflict>) {
+        if found.is_empty() {
+            return;
         }
+        let mut report = engine_replay::Report { conflicts: found, ..Default::default() };
+        report.settle(&self.prj.project);
+        self.replay_notes.extend(redo::notes(&report.conflicts, &[]));
+        self.replay_conflicts = crate::conflicts::join(std::mem::take(&mut self.replay_conflicts), report.conflicts, &self.prj.project, &self.prj.project);
+        self.replay_list = super::next_list();
     }
 
     /// Before a host closes: answers what guests of this program sent it that it has not
@@ -1465,7 +1561,14 @@ impl Session {
             }
             // The handlers of the program that made it answer it.
             (s.history.told_only, s.history.cause, s.history.operation, s.history.sent) = (true, txn.cause, txn.operation, txn.sent);
-            let applied = s.edit_ops(txn.origin, command, txn.ops);
+            // Its program may not have read a release yet.
+            let released = crate::conflicts::released_by_ops(s.history.committed(), &txn.ops);
+            s.history.author = author.to_string();
+            let applied = match released {
+                Some(why) => Err(openecraft_core::engine::EngineError::Invalid(why)),
+                None => s.edit_ops(txn.origin, command, txn.ops),
+            };
+            s.history.author.clear();
             (s.history.told_only, s.history.cause, s.history.operation, s.history.sent) = (false, None, None, String::new());
             if let Some(j) = &mut s.journal {
                 j.set_author(&s.writer.author);

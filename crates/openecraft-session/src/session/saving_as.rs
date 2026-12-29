@@ -326,7 +326,7 @@ impl Session {
         let job = runner.start("", move |_| {
             let (result, mut placed) = openecraft_i18n::with_lang(lang, || work(&mut writer));
             placed.kind = result.as_ref().err().map(|why| kind_of(why));
-            Folded { result: result.map(|_| None).map_err(Into::into), seq: None, writer, saved: false, kept: 0, held: None, failed: None, placed }
+            Folded { result: result.map(|_| None).map_err(Into::into), seq: None, writer, saved: false, kept: 0, held: None, failed: None, placed, stopped: false }
         });
         self.folding = Some(Folding::of_place(job, committed, self.history.rev, place));
         self.take_folded();
@@ -537,7 +537,7 @@ impl Session {
     /// again and the changes made here since are made on it, as after a merge of git ([`Session::take_in_kept`]).
     fn keep_foreign(&mut self, written: Arc<Project>, wrote: &Written) {
         if wrote.foreign > 0 {
-            self.foreign = Some(Foreign { held: written, files: wrote.foreign, unread: true });
+            self.foreign = Some(Foreign { held: written, files: wrote.foreign, unread: true, met: false });
         }
     }
 
@@ -616,6 +616,11 @@ impl Session {
         }
         self.seen_file = None;
         self.attach(from, Some(base), resend);
+        // The conflicts that wait are asked for in the new folder too.
+        self.known.clear();
+        if let Err(e) = self.keep_undecided() {
+            self.replay_notes.push(e);
+        }
         // A folder this session wrote first is no older project.
         self.agree_raise();
         if touched && self.unhosted.is_none() {
@@ -646,7 +651,7 @@ impl Session {
     fn read_again(&mut self, files: usize) {
         let (Some(held), Some(manifest)) = (self.stored.clone(), self.stored_at.clone()) else { return };
         if self.guest.is_none() {
-            self.foreign = Some(Foreign { held, files, unread: true });
+            self.foreign = Some(Foreign { held, files, unread: true, met: false });
             return;
         }
         let dir = manifest.parent().unwrap_or(Path::new(""));

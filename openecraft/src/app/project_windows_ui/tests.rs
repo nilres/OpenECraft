@@ -820,3 +820,47 @@ fn a_project_opened_beside_draws_with_the_graphics_card_from_its_first_frame() {
     app.bring_to_front(n);
     assert!(app.editor.gpu_pages);
 }
+
+/// Another program releases a page while a window of its own has the project open, in front or behind the main window: the
+/// step made there on this page is left out whole, the other one goes into the files.
+#[test]
+fn a_step_in_a_window_on_a_page_released_meanwhile_is_left_out() {
+    for behind in [false, true] {
+        let (mut app, ctx) = app();
+        let (dir, file) = demo_folder(&format!("window-released-{behind}"));
+        let stored = || openecraft_core::projects::peek_path(&file).unwrap().0;
+        let was = stored().pages[0].name.clone();
+        let n = in_window(&mut app, &ctx, &file);
+        app.session.set_clock(|| 1);
+        let mut theirs = stored();
+        theirs.pages[0].locked = true;
+        let name = format!("pages/{}.json", theirs.pages[0].id);
+        std::fs::write(file.with_file_name(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+        for (page, name) in [(0, "Ours"), (1, "Free")] {
+            app.session.prj.test_edit().pages[page].name = name.into();
+            app.session.commit(true);
+        }
+        app.session.set_clock(|| 60_000);
+        app.session.commit(true);
+        if behind {
+            app.bring_to_front(MAIN);
+        }
+        let start = std::time::Instant::now();
+        while app.session_of(n).is_some_and(|s| s.dirty() || !s.prj.pages[0].locked) {
+            assert!(start.elapsed() < std::time::Duration::from_secs(30), "waited in vain");
+            app.serve_other_programs(&ctx);
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        let session = app.session_of(n).unwrap();
+        let shown: &Project = &session.prj;
+        for prj in [&stored(), shown] {
+            assert_eq!((prj.pages[0].name.as_str(), prj.pages[0].locked, prj.pages[1].name.as_str()), (was.as_str(), true, "Free"), "{behind}");
+        }
+        let waiting = session.replay_conflicts();
+        assert!(waiting.len() == 1 && waiting[0].step.is_some(), "{behind}: it waits for the user");
+        close_window(&mut app, &ctx, n);
+        assert_eq!(app.session.replay_conflicts().len(), 0, "the main project has none of it");
+        drop(app);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

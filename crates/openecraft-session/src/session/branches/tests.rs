@@ -782,3 +782,22 @@ fn a_kill_at_any_change_of_a_branch_write_leaves_the_old_or_the_new_branch() {
         }
     }
 }
+
+#[test]
+fn a_step_left_out_waits_once_after_a_branch_and_a_change_of_another_program() {
+    use openecraft_core::engine::replay::{Conflict, LeftOut};
+    use openecraft_core::engine::{PropRef, TypedOp, Value};
+    let mut s = folder("left-out-once");
+    let manifest = s.branches_manifest().unwrap();
+    let op = TypedOp::set(&s.prj, s.prj.pages[0].id, PropRef::PageName, Value::Text("Waits".into())).unwrap();
+    let step = LeftOut { command: "rename_page".into(), author: String::new(), reason: "Released".into(), ops: vec![op.clone()] };
+    s.replay_conflicts = vec![Conflict::left_out(1, 0, op, step)];
+    s.create_branch("a").unwrap();
+    s.enter_branch("a").unwrap();
+    let mut theirs = ProjectFolder::open(&manifest).unwrap().peek().unwrap().project;
+    theirs.pages[1].description = "Theirs".into();
+    let name = format!("pages/{}.json", theirs.pages[1].id);
+    std::fs::write(manifest.parent().unwrap().join(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+    s.leave_branch().unwrap();
+    assert_eq!((s.prj.pages[1].description.as_str(), s.replay_conflicts().len()), ("Theirs", 1));
+}

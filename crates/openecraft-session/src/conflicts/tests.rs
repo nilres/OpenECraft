@@ -126,7 +126,7 @@ fn take_ops_takes_a_conflict_that_needs_one_taken_before_it() {
     let page = Object::Page(Box::new(named_page(200, "4")));
     let create = TypedOp::Create { at: Place { parent: PROJECT, index: 1 }, object: page };
     let moved = TypedOp::Move { object: 17, from: Place { parent: 100, index: 0 }, to: Place { parent: 200, index: 0 } };
-    let conflict = |target: &str, property: &str, op: &TypedOp| Conflict { seq: 1, target: target.into(), property: property.into(), ours: Some(op.clone()), line: op.clone() };
+    let conflict = |target: &str, property: &str, op: &TypedOp| Conflict { seq: 1, target: target.into(), property: property.into(), ours: Some(op.clone()), line: op.clone(), step: None, program: false };
     let found = vec![conflict("200", "", &create), conflict("17", "place", &moved)];
     let ops = en(|| take_ops(&p, &found, &[0, 1])).unwrap();
     let mut next = p.clone();
@@ -192,4 +192,21 @@ fn a_switch_of_an_option_the_files_do_not_have_names_the_option_and_cannot_be_ta
     assert_eq!(rows.len(), 1);
     assert_eq!((rows[0].subject.as_str(), rows[0].property.as_str()), ("Option Heating", "Active"));
     assert_eq!((rows[0].files.as_deref(), rows[0].journal.as_deref(), rows[0].takes), (None, Some("false"), false));
+}
+
+#[test]
+fn a_step_that_no_longer_fits_cannot_be_taken() {
+    let mut p = project();
+    let rename = TypedOp::SetProp { object: 100, page: PROJECT, prop: PropRef::PageName, before: Value::Text("3".into()), after: Value::Text("Ours".into()) };
+    let tag = TypedOp::SetProp { object: 11, page: 100, prop: PropRef::SymbolTag, before: Value::Text("-K1".into()), after: Value::Text("-K2".into()) };
+    let step = replay::LeftOut { command: "rename".into(), author: "anna".into(), reason: "Released".into(), ops: vec![rename.clone(), tag] };
+    let found = vec![Conflict::left_out(1, 0, rename, step)];
+    assert!(en(|| rows(&p, &found))[0].takes);
+    assert_eq!(en(|| rows(&p, &found))[0].property, "Step rename by anna");
+    assert_eq!(en(|| rows(&p, &found))[0].files.as_deref(), Some("Released"));
+    p.pages[0].symbols.clear();
+    let row = en(|| rows(&p, &found)).remove(0);
+    assert!(!row.takes && row.held.is_none(), "half of it would fit");
+    assert!(row.files.unwrap().contains("no longer fits"), "not the reason of then");
+    assert!(take_ops(&p, &found, &[0]).is_err());
 }

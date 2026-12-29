@@ -189,12 +189,17 @@ pub fn wires_of<'a>(prj: &'a Project, net: &Net) -> Vec<&'a Wire> {
 /// The wire segments `wires` of a net in its order. That is mostly the order on the pages, so that each is
 /// looked for after the one before: a potential has wires on every page and is read in every frame.
 pub(crate) fn found<'a, 'n>(prj: &'a Project, wires: &'n [(usize, u64)]) -> impl Iterator<Item = &'a Wire> + use<'a, 'n> {
-    let (mut page, mut next) = (usize::MAX, 0);
+    found_on(move |pi| &prj.pages[pi], wires)
+}
+
+/// [`found`] on the pages `page` gives by their index.
+pub(crate) fn found_on<'a, 'n, F: Fn(usize) -> &'a Page>(page: F, wires: &'n [(usize, u64)]) -> impl Iterator<Item = &'a Wire> + use<'a, 'n, F> {
+    let (mut on, mut next) = (usize::MAX, 0);
     wires.iter().filter_map(move |&(pi, id): &(usize, u64)| {
-        if pi != page {
-            (page, next) = (pi, 0);
+        if pi != on {
+            (on, next) = (pi, 0);
         }
-        let wires = &prj.pages[pi].wires;
+        let wires = &page(pi).wires;
         let at = (next.min(wires.len())..wires.len()).chain(0..next.min(wires.len())).find(|&i| wires[i].id == id)?;
         next = at + 1;
         Some(&wires[at])

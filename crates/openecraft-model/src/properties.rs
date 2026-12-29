@@ -1557,7 +1557,6 @@ fn data_object<'a>(prj: &Project, obj: &'a Object, key: &str) -> std::borrow::Co
     }
 }
 
-#[cfg(test)]
 thread_local! {
     /// How often a read went through all symbols of a project on this thread.
     static WALKS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
@@ -1565,8 +1564,13 @@ thread_local! {
 
 /// Counts a read that goes through all symbols of a project, for the tests.
 fn walked() {
-    #[cfg(test)]
     WALKS.with(|n| n.set(n.get() + 1));
+}
+
+/// How often reads of properties and objects went through all symbols of a project on this thread, for tests that count
+/// the work of a report.
+pub fn walks() -> usize {
+    WALKS.with(std::cell::Cell::get)
 }
 
 /// The symbols of one project (page, position on it): of every device by tag (an empty list for a

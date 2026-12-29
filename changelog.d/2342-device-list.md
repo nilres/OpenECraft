@@ -1,0 +1,1 @@
+- **Less work for the device list and the bill of materials in large projects:** the device list no longer looks for every device without data on all pages, and both reports look up and sort less. The tables are the same.
