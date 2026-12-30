@@ -114,6 +114,7 @@ fn with_every_kind() -> Project {
     prj.address_schemes.push(address_scheme());
     prj.member_numberings.push(member_numbering());
     prj.plc_numbering_schemes.push(plc_numbering_scheme());
+    prj.macro_update_schemes.push(crate::model::macro_box::MacroUpdateScheme { name: "Drives of the line".into(), macros: vec!["Drive*".into()], ..Default::default() });
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -1088,6 +1089,7 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     without.library_ids.remove("address_scheme");
     without.library_ids.remove("member_numbering");
     without.library_ids.remove("plc_numbering_scheme");
+    without.library_ids.remove("macro_update_scheme");
     assert!(read == without);
     // The next save moves them into files of their own, with the IDs derived from their names.
     let mut new = storage::split(&read).unwrap();
@@ -1216,6 +1218,7 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("address_scheme");
     without.library_ids.remove("member_numbering");
     without.library_ids.remove("plc_numbering_scheme");
+    without.library_ids.remove("macro_update_scheme");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();
@@ -1912,12 +1915,25 @@ fn a_scheme_of_the_numbering_with_plc_data_is_a_file_of_its_own() {
     assert_eq!(storage::join(&back).unwrap().0.plc_numbering_schemes, prj.plc_numbering_schemes);
 }
 
+#[test]
+fn an_update_scheme_of_macros_is_a_file_of_its_own() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&files[&item_path("macro_update_scheme", "Drives of the line")]).unwrap();
+    assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("macro_update_scheme", "Drives of the line"));
+    assert!(!String::from_utf8_lossy(&files[INDEX]).contains("Drives of the line"));
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    assert_eq!(storage::join(&back).unwrap().0.macro_update_schemes, prj.macro_update_schemes);
+}
+
 /// A project without a scheme names its kind nowhere in its files.
 #[test]
 fn a_project_without_a_numbering_or_comparison_scheme_writes_none() {
     let mut files = storage::split(&crate::sample::demo_project()).unwrap();
     extract(&mut files).unwrap();
-    for kind in ["numbering_scheme", "comparison_scheme", "panel_label_scheme", "address_scheme", "member_numbering", "plc_numbering_scheme"] {
+    for kind in ["numbering_scheme", "comparison_scheme", "panel_label_scheme", "address_scheme", "member_numbering", "plc_numbering_scheme", "macro_update_scheme"] {
         assert!(files.iter().all(|(path, content)| !path.contains(kind) && !String::from_utf8_lossy(content).contains(&format!("{kind}s"))), "{kind}");
     }
 }

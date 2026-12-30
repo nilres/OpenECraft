@@ -719,6 +719,23 @@ fn omitted_zero_coordinates_are_drawn_inside_embedded_blocks() {
     assert!(matches!(&v[0].symbol.prims[1], Prim::Poly { pts, closed: false, .. } if pts[0] == p(4., 2.)));
 }
 
+/// A rectangle is turned around its first corner; its corners are those before that. `A1656` fills it.
+#[test]
+fn a_turned_rectangle_lies_where_eplan_draws_it() {
+    let corners = |attributes: &str| {
+        let v = decode(&MACRO.replace("<S31x5", &format!("<S89x5 {attributes}/><S31x5"))).unwrap();
+        let Prim::Poly { pts, fill, .. } = v[0].symbol.prims[0].clone() else { panic!("{:?}", v[0].symbol.prims) };
+        let x = pts.iter().map(|q| q.x);
+        let y = pts.iter().map(|q| q.y);
+        let round = |v: f32| (v * 100.).round() / 100.;
+        ([x.clone().fold(f32::MAX, f32::min), y.clone().fold(f32::MAX, f32::min), x.fold(f32::MIN, f32::max), y.fold(f32::MIN, f32::max)].map(round), fill)
+    };
+    // The drawing of the macro is placed at 2, 2 and has Y up.
+    assert_eq!(corners(r#"A1651="32/12" A1652="72/16""#), ([34., -14., 74., -10.], false));
+    assert_eq!(corners(r#"A1651="32/12" A1652="72/16" A1653="3.14159265358979" A1656="1""#), ([-6., -10., 34., -6.], true));
+    assert_eq!(corners(r#"A1651="46/8" A1652="50/48" A1653="1.5707963267949""#), ([8., -10., 48., -6.], false));
+}
+
 #[test]
 fn texts_keep_their_justification() {
     let text = |justification: &str, text: &str| {

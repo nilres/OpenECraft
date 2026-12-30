@@ -83,12 +83,43 @@ pub fn page_representation(page: &Page) -> &'static str {
     }
 }
 
+/// Which release of a macro it is and where it comes from, as entered; a macro box holds that of the macro it was placed from.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct MacroData {
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub version: String,
+    /// The project the macro was made in.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub source_project: String,
+    /// Where its content comes from, such as a drawing number or a data sheet.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub reference: String,
+}
+
+impl MacroData {
+    pub fn is_empty(&self) -> bool {
+        *self == MacroData::default()
+    }
+
+    /// Takes from `other` what is not stated here.
+    pub fn fill(&mut self, other: &MacroData) {
+        for (to, from) in [(&mut self.version, &other.version), (&mut self.source_project, &other.source_project), (&mut self.reference, &other.reference)] {
+            if to.is_empty() {
+                to.clone_from(from);
+            }
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct Macro {
     pub name: String,
     pub category: String,
     pub description: String,
+    #[serde(skip_serializing_if = "MacroData::is_empty")]
+    pub data: MacroData,
     pub kind: MacroKind,
     pub clip: Clip,
     /// Page macros: description of the inserted page.

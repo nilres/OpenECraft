@@ -193,13 +193,16 @@ fn the_placed_macros_come_with_their_values_and_their_value_set() {
     let symbol = prj.pages[i].symbols[0].id;
     let placed = |id: u64, name: &str, variant: &str, v: &[(&str, &str)]| openecraft_core::model::macro_box::MacroBox { id, name: name.into(), variant: variant.into(), values: values(v), items: vec![symbol], ..Default::default() };
     prj.pages[i].macro_boxes = vec![placed(900_001, "Pump", "B", &[("KW", "1.5")]), placed(900_002, "Fan", "", &[("KW", "2"), ("U", "400")]), placed(900_003, "Pump", "", &[("KW", "7")])];
+    // A box holds the version and the description of its macro.
+    prj.pages[i].macro_boxes[1].data.version = "1.2".into();
+    prj.pages[i].macro_boxes[1].description = "Axial fan".into();
     // The project keeps the macros with parameters, no others.
     let sets = vec![openecraft_core::macros::ValueSet { name: "Small".into(), values: values(&[("KW", "1.5")]) }];
     prj.component_classes.push(openecraft_core::macros::Macro { name: "Pump".into(), description: "Pump drive".into(), value_sets: sets, ..Default::default() }.into());
     let t = report(&prj, ReportKind::PlacedMacros);
     let page = prj.pages[i].name.as_str();
-    assert_eq!(t.header_texts(), ["Macro", "Description", "Variant", "Value set", "Values", "Page"]);
-    assert_eq!(t.rows, [["Fan", "", "", "", "KW=2; U=400", page], ["Pump", "Pump drive", "B", "Small", "KW=1.5", page], ["Pump", "Pump drive", "", "", "KW=7", page]]);
+    assert_eq!(t.header_texts(), ["Macro", "Description", "Variant", "Version", "Value set", "Values", "Page"]);
+    assert_eq!(t.rows, [["Fan", "Axial fan", "", "1.2", "", "KW=2; U=400", page], ["Pump", "Pump drive", "B", "", "Small", "KW=1.5", page], ["Pump", "Pump drive", "", "", "", "KW=7", page]]);
     assert!(t.targets.iter().all(|t| *t == Some((i, symbol))));
 }
 
