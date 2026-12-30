@@ -708,6 +708,22 @@ impl Part {
         num.replace(',', ".").parse().ok()
     }
 
+    /// The length the part is sold in, mm: its data `Stock length` (`3 m`, `2000 mm`, `500 ft`), a number without
+    /// a unit in units of `bare` mm. `None` where it is missing or not a length.
+    pub fn stock_length_mm(&self, bare: f32) -> Option<f32> {
+        let text = self.data_value("Stock length")?.replace(',', ".");
+        let end = text.find(|c: char| !(c.is_ascii_digit() || c == '.')).unwrap_or(text.len());
+        let factor = match text[end..].trim().to_ascii_lowercase().as_str() {
+            "" => bare,
+            "mm" => 1.0,
+            "m" => 1000.0,
+            "km" => 1e6,
+            "ft" => 304.8,
+            _ => return None,
+        };
+        text[..end].parse::<f32>().ok().map(|v| v * factor).filter(|v| v.is_finite() && *v > 0.0)
+    }
+
     /// Finite dimension from typed data or a technical-data line, with an optional
     /// mm suffix and a decimal point or comma.
     pub fn dimension_mm(&self, key: &str) -> Option<f32> {
