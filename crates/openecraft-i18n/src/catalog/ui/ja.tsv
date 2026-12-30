@@ -36,6 +36,7 @@ Connected: {} {} – {} parts, revision {}, {}	接続済み: {} {} – 部品 {}
 Connection designations	接続名称
 Copy report	報告をコピー
 Copy screenshot	スクリーンショットをコピー
+Copy symbols into the part	シンボルを部品にコピー
 Corner radius	角の半径
 Could not save the screenshot: {}	スクリーンショットを保存できませんでした: {}
 Create from the 3D model	3D モデルから作成
@@ -124,6 +125,7 @@ Parts server: {}	部品サーバー: {}
 Parts this part is assembled from; the bill of materials lists them under it	この部品を構成する部品。部品表ではその下に表示されます
 Personal access token	個人用アクセストークン
 Place by clicking into the view	ビュー内をクリックして配置
+Place the part with	部品の配置に使うシンボル
 Placing	配置
 Prices / other	価格 / その他
 Product picture	製品画像
@@ -171,12 +173,15 @@ Steps to reproduce (optional)	再現手順（任意）
 Successor {}	後継品 {}
 Symbol variants	シンボルバリアント
 Symbols already placed stay as they are; another import of the part does not bring the variant back	配置済みのシンボルはそのまま残ります。部品を再度インポートしてもバリアントは戻りません
+Symbols in the part	部品内のシンボル
 Take {} values from the technical data	技術データから {} 個の値を取り込む
 Technical details	技術情報
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D 正面図は盤の正面図と取付図ページで、3D モデルは盤の 3D ビューで使用されます。どちらも取付データ (幅 × 高さ × 奥行き) に合わせられます。
 The 3D model has no surface that is visible from the front.	3D モデルには正面から見える面がありません。
 The 3D model has too many edges for a drawing.	3D モデルのエッジが多すぎて図面にできません。
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	サーバーのアドレスと設定は、このコンピューターのユーザーフォルダーに保存されます。アクセストークンとパスワードは保存されません。
+The copy, as a further symbol	コピーを別のシンボルとして追加
+The copy, in place of the symbol of the project	プロジェクトのシンボルをコピーで置換
 The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	図面 ({} × {} mm) が取付データ ({} × {} mm) と異なります。取付データに合わせて伸縮されます。
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	エディターは、ご自身が設定したサーバーにのみ接続します。部品サーバー、プロジェクトサーバー、EPLAN Data Portal および Autodesk Vault は、リクエスト、サインイン情報、およびそこに保存した内容を受け取ります。これらの運営者には、それぞれ独自のプライバシーに関する通知があります。
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	照明器具があらゆる方向に出す光を含むメーカーのファイル。照明計算がそれを使います
@@ -184,6 +189,7 @@ The long name is missing.	正式名称がありません。
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	モデル ({} × {} × {}) が取付データ ({} × {} × {}) と異なります。モデルは取付データに合わせて伸縮されます。
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	例外は、あらかじめ設定された部品サーバーだけです。プログラムが OpenECraft プロジェクトの公開部品サーバー https://parts-server.openecraft.org に接続すると、そのサーバーはリクエストとデバイスの IP アドレスを受け取ります。別の部品サーバーを使うには、そのアドレスを入力してください。
 The part is placed with this function. Without a mark it is placed with its default symbol variant or its first function. Click again to take the mark away.	部品はこの機能で配置されます。マークがない場合は、既定のシンボルバリアントまたは最初の機能で配置されます。もう一度クリックするとマークを解除します。
+The part takes the project symbols its functions name along into other projects. A later change of the project symbol does not change the copy.	部品は、機能が使うプロジェクトのシンボルを他のプロジェクトに持っていきます。後でプロジェクトのシンボルを変更しても、コピーは変わりません。
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	部品マネージャーは Cookie を設定しません。サーバーのアドレスと設定はブラウザーのストレージに保持され、ブラウザーのサイトデータを消去すると削除されます。アクセストークンとパスワードは保存されません。
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	部品マネージャーはトラッキングもアクセス解析も使用しません。OpenECraft の開発者には何も送信されません。
 The parts server has no library {} yet	部品サーバーにはまだライブラリ {} がありません
@@ -192,6 +198,7 @@ The report includes the version, the system and counts of what the open project 
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	スクリーンショットは自動では添付されません。コピーまたは保存してから、GitHub の Issue フォームに追加してください。
 The short name is missing.	略称がありません。
 The successor is not in this parts list	後継品がこの部品リストにありません
+The symbol of the project	プロジェクトのシンボル
 The symbol the function is placed with; by its kind: the built-in one	機能の配置に使うシンボル。種類による場合は内蔵のシンボルです
 The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	部品の EPLAN マクロのシンボルです。ここで設定または削除した内容は、部品を再度インポートしても保持されます。
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Web エディターは Cookie を設定しません。設定と作業を復元するためのデータはブラウザーのストレージに保持され、ブラウザーのサイトデータを消去すると削除されます。
@@ -218,6 +225,7 @@ Wall mounting	壁取付
 What did you do just before the problem? A short list is enough	問題の直前に何をしましたか？短い箇条書きで十分です
 What did you expect to see?	何が表示されると思っていましたか？
 What happened?	何が起きましたか？
+When the project has another drawing of the symbol than the part	プロジェクトのシンボルの図面が部品のものと異なる場合
 Where the accessory sits on the part it fits, in the panel layout and the 3D view	適合する部品上でのアクセサリの位置（盤レイアウトと 3D ビュー）
 Where the cutouts are: the centre from the middle of the front view (x to the right, y down), the turn counter-clockwise.	切り欠きの位置：正面図の中心からの中心点（x は右、y は下）、回転は反時計回り。
 Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template.	盤レイアウトで電線が接続される場所: 機能テンプレートと同じ名称、正面図での位置 (x は左から、y は上から、z は取付面からの高さ)、電線が出る方向。独自の接続ポイントを持たない部品は、機能テンプレートから接続ポイントを取得します。
@@ -269,6 +277,8 @@ up to {} mm²	{} mm² まで
 {}, {} wires per connection point	{}、接続ポイントあたり {} 本の電線
 {}: 2D front view with {} elements assigned to {}	{0}: {1} 個の要素を持つ 2D 正面図を {2} に割り当てました
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{0}: {1} 個の三角形 ({2} × {3} × {4} mm) を持つ 3D モデルを {5} に割り当てました
+{}: copied from project symbol {}	{}: プロジェクトのシンボル {} からコピー
+{}: copied from project symbol {} on {}	{}: プロジェクトのシンボル {} からコピー、日付: {}
 {}: light distribution with {} lm assigned to {}	{}: {} lm の配光が {} に割り当てられています
 {}: mounting plate of {} × {} mm for {}	{0}: {3} の取付板 {1} × {2} mm
 {}: product picture assigned to {}	{}: 製品画像を {} に割り当てました

@@ -324,6 +324,8 @@ fn send(link: &Link, todo: &Receiver<Job>, stop: &AtomicBool) {
             }
             // Nothing was sent to a program with another key: the transaction waits for the host that is.
             Err(Failed::Unanswered(why) | Failed::OtherKey(why)) => return link.tell(Event::Gone(why)),
+            // The guest goes before it was let in: nothing was sent, so nothing was refused.
+            Err(Failed::Waiting(code, why)) => return link.tell(Event::Waiting { code, host: link.client.host_seen(), why }),
             Err(failed) => failed,
         };
         // Those sent after it were made on what the host did not take.

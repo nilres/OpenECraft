@@ -1208,6 +1208,14 @@ verschoben, auf derselben Fläche mit dem, was darauf montiert ist.
 Anschlüssen; leer für das eingebaute ihrer Art), und mit `default` die Funktion, die `place_part` platziert; die Antwort
 ist die Liste. `open_templates` zeigt das `symbol` einer Vorlage, die eines nennt, und `place_open_template` platziert es.
 
+`copy_part_symbols` legt Kopien der Projektsymbole, die ein Artikel nennt, mit dem angegebenen `date` in die Artikeldaten
+(`symbols`); `list_part_functions` führt sie als `symbols` auf (`key`, `name`, `from_key`, `from_name`, `date`).
+`save_project_part` bringt die Kopien seines Artikels ins Projekt. Wo das Projekt unter dem Schlüssel eine andere Zeichnung
+hat, entscheidet `clash`: `rename` (die Kopie kommt unter einem neuen Schlüssel dazu, den der Artikel dann nennt; die
+Vorgabe, außer für einen Artikel, den das Projekt schon mit seinem eigenen Symbol hat), `keep` oder `replace`.
+`use_part_symbols` ändert diese Antwort später. `parts_save` speichert die Artikeldaten, wie sie sind: Rufen Sie vorher
+`copy_part_symbols` auf, wenn ein Artikel des Projekts so auf den Artikelserver kommt.
+
 `list_part_variants` gibt die Symbolvarianten aus, die ein EPLAN-Import einem Artikel des Projekts gegeben hat
 (`eplan_variants` der Artikeldaten): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
 `placeable`, `warnings`, `unresolved` und den `error` eines Makros, das nicht gelesen werden konnte.

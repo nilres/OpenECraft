@@ -118,6 +118,7 @@ A row per element of	En række pr. element i
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Et scenarie betjener enheder, lader tiden gå og angiver, hvad der forventes; projektkontrollen afspiller hvert scenarie.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	En diagramside 3.1, 3.2, … efter den aktuelle side, som bevares som underside ved omnummerering
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	En diagramside pr. planlagt enhed med en makro, der endnu ikke er i diagrammet (valgt segment, ellers alle)
+A search also finds the entries of hidden sections.	En søgning finder også posterne i skjulte afsnit.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Et sæt af hvert objekt, f.eks. connection_points eller device_parts; tomt: en række pr. objekt
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Plade, der deler skabet: klik på en væg, taget eller bunden i 3D-visningen (eller på den viste flade) for at placere den parallelt med den, og træk derefter i håndtagene for at flytte den
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Et opdelt projekt (.oecp) er en mappe med en lille fil pr. side, komponent, artikel og indlejret fil, til versionsstyring som git: Filer › Gem som opdelt projekt.
@@ -235,6 +236,7 @@ Allow until the editor closes	Tillad, indtil editoren lukkes
 Along:	Med:
 Also copy revisions, checkpoints and review records	Kopiér også revisioner, kontrolpunkter og reviewposter
 Also for other devices with auxiliary contacts	Også for andre enheder med hjælpekontakter
+Also taken back, as they were made after it: {}	Også taget tilbage, fordi de blev lavet derefter: {}
 Also the groups that do not fit the function definition	Også de grupper, der ikke passer til funktionsdefinitionen
 Alt+click follows this value in the timing diagram	Alt+klik følger denne værdi i tidsdiagrammet
 Altitude	Opstillingshøjde
@@ -444,6 +446,7 @@ Changes	Ændringer
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Ændringerne er endnu ikke gemt på projektserveren: afsluttede ændringer gemmes automatisk inden for {} s
 Changes not saved on the project server: save them when the server answers again.	Ændringerne er ikke gemt på projektserveren: gem dem, når serveren svarer igen.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Ændringerne er ikke gemt på projektserveren: de gemmes, så snart serveren svarer igen.
+Changes not sent	Ændringer ikke sendt
 Changes not written	Ændringer ikke skrevet
 Changes of agents run without asking	Udfør agenters ændringer uden at spørge
 Changes since revision {}	Ændringer siden revision {}
@@ -1635,6 +1638,7 @@ Macro {} inserted as page {}	Makroen {} er indsat som side {}
 Macro {} saved	Makroen {} er gemt
 Macros ({})	Makroer ({})
 Macros inserted from now on are recorded as macro boxes.	Makroer, der indsættes fra nu af, registreres som makrobokse.
+Macros not read ({})	Ikke læste makroer ({})
 Macros placed on the pages (not printed)	Makroer placeret på siderne (udskrives ikke)
 Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
@@ -1968,10 +1972,12 @@ Nothing left in this list.	Der er intet tilbage i denne liste.
 Nothing to send: the target has every library item of the project as it is.	Intet at sende: målet har hvert bibliotekselement i projektet, som det er.
 Nothing to show	Intet at vise
 Nothing to show.	Intet at vise.
+Nothing to show: the other sections are hidden.	Intet at vise: de andre afsnit er skjult.
 Number contacts automatically (13/14, 21/22 …)	Nummerér kontakter automatisk (13/14, 21/22 …)
 Number cores	Nummerér ledere
 Number devices	Nummerér enheder
 Number of points	Antal punkter
+Number of recently used entries	Antal senest brugte poster
 Number prefix	Nummerpræfiks
 Number wires	Nummerér ledninger
 Number within the section if the target is in the same section	Nummer i afsnittet, hvis målet er i samme afsnit
@@ -2528,6 +2534,7 @@ Report designer	Rapportdesigner
 Report name (page heading)	Rapportnavn (sideoverskrift)
 Report with all harness wires	Rapport med alle ledninger i ledningsnettet
 Representation	Fremstilling
+Representation type {}	Repræsentationstype {}
 Representation {} added to macro {}	Repræsentation {} tilføjet til makro {}
 Representation {} of macro {} replaced	Repræsentation {} af makro {} erstattet
 Requester	Anmoder
@@ -2724,6 +2731,7 @@ Section properties	Afsnitsegenskaber
 Section properties…	Afsnitsegenskaber…
 Section {} is now section {}	Afsnit {} er nu afsnit {}
 Section, exploded view and dimensions below belong to view 1.	Snit, sprængt visning og mål nedenfor hører til visning 1.
+Sections and favorites	Afsnit og favoritter
 Sector	Cirkeludsnit
 See-through PV modules	Gennemsigtige solcellemoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Set mod stiksiderne; farverne er ledernes og kabellederes ved benene.
@@ -2808,6 +2816,7 @@ Shortest profile	Korteste profil
 Show	Vis
 Show a row of buttons for the view settings at the top of the 3D view	Vis en række knapper til visningsindstillingerne øverst i 3D-visningen
 Show all enclosures side by side at their places in the room	Vis alle kapslinger side om side på deres pladser i rummet
+Show all sections	Vis alle afsnit
 Show as list	Vis som liste
 Show as tiles	Vis som felter
 Show connection point designations	Vis tilslutningsbetegnelser
@@ -3024,6 +3033,7 @@ Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Symbolbibliote
 Symbol table import failed: {}	Importen af symboltabellen mislykkedes: {}
 Symbol to replace	Symbol, der erstattes
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symboler og ledninger på denne side tegnes, men evalueres ikke (ingen enheder, forbindelser eller rapporter).
+Symbols in the JSON export	Symboler i JSON-eksporten
 Symbols placed next get this device tag (contacts are numbered on)	Symboler, der placeres som de næste, får denne enhedsmærkning (kontakter nummereres videre)
 Symbols using it go back to their built-in definition	Symboler, der bruger den, får igen deres indbyggede definition
 Symbols using it keep their placed properties	Symboler, der bruger det, beholder deres placerede egenskaber
@@ -3067,6 +3077,7 @@ Target folder	Målmappe
 Target languages	Målsprog
 Target: {}	Mål: {}
 Task area on it	Synsopgaveområde på det
+Technical notes of the import	Tekniske noter fra importen
 Tell me of new releases, install them when I say so	Fortæl mig om nye versioner, installer dem, når jeg siger til
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperaturstigning ved taget i forhold til midten (IEC/TR 60890)
 Template	Skabelon
@@ -3240,6 +3251,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Artiklen for det placerede symbol kunne ikke tildeles.
 The part picture is no longer in the symbol	Artikelbilledet er ikke længere i symbolet
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen deles af alle projekter. Artikler kopieres til et projekt, når de tildeles en enhed.
+The parts take the project symbols their functions name along, for projects that lack them	Artiklerne tager de projektsymboler, som deres funktioner angiver, med til projekter, der mangler dem
 The plane C0 of its light distribution turns with it	Planet C0 i dens lysfordeling drejer med
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Feltets plastafdækning; uden den ses rammen, skinnerne og ledningsføringen bag den
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling
@@ -3267,6 +3279,7 @@ The point's coordinates in the coordinate reference system	Punktets koordinater 
 The post; its accessories are the table beams, rails and clamps	Stolpen; dens tilbehør er bordbjælker, skinner og klemmer
 The pre-planning plugin is switched off	Forprojekterings-pluginet er slået fra
 The profile is not there any more	Profilen findes ikke længere
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Programmet, der har projektet åbent, har endnu ikke lukket denne computer ind: dine ændringer findes kun i dette vindue og er ikke sendt. Hold det åbent, indtil denne computer lukkes ind, eller gem ændringerne et andet sted med Gem som.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet, som PLC'en kører i simuleringen (struktureret tekst), og dens indgange, udgange og variabler til at iagttage og sætte manuelt
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektet kan ikke længere gemmes i browserens filsystem; fra nu af gemmes det i browserens database.
 The project changed since the search.	Projektet er ændret siden søgningen.
@@ -3395,6 +3408,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Denne pro
 This project has changed since the check	Dette projekt er ændret siden kontrollen
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dette projekt er delprojekt {} af {} (udtaget {}). Gem det, og indsæt det i hovedprojektet, når arbejdet er færdigt.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Dette projekt blev lavet, før tekststørrelser var versalhøjder (ISO 3098): dets tekster udskrives nu ca. 11 % større. Hvad skal der ske med dets tekststørrelser?
+This representation has no drawing to place	Denne repræsentation har ingen tegning at placere
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dette vindue viser paneler fra flere projekter: slip projektet på hovedvinduet eller på et projekts vindue
@@ -3509,6 +3523,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabel
 Variable of the program	Variabel i programmet
 Variables	Variabler
+Variant {}	Variant {}
 Variant {} of macro {} replaced	Variant {} af makroen {} er erstattet
 Variant {} of macro {} saved	Variant {} af makroen {} er gemt
 Vault	Vault

@@ -1185,7 +1185,10 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   so before it leaves; while a program holds the folder and does not say where it listens, the guest writes
   no file and asks again, and one that closes then leaves its steps in a journal of its own for the next
   open; a run of the command line whose host was killed replays those lines too before
-  it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
+  it writes alone. What of its own steps does not fit the
+  files then waits for the user, as on opening (`Session::replay_conflicts`). A guest the host's user has not let in
+  keeps its steps to itself (`Session::not_sent`: the status bar shows it, a Save is refused), and one that closes then
+  leaves none in the folder. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
   exclusive create, heartbeat, the fences `.save/<n>/`).
   Built (3.26 PR 5c, staged saves): a folder written under a lease (`ProjectFolderStore::stage_under`,
   `Session::host_under_lease`, `lease::Held`: the lease shared by the saves and the heartbeat) stages every commit
@@ -1610,7 +1613,8 @@ it runs at once on the calling thread; the command line and the servers do not u
   after the steps sent to it before (`Guest::fold`, the request `Fold` of the protocol, so an older host answers it too),
   and the status bar shows "Saving…" until the answer. An edit made meanwhile is sent after it and is no part of the
   Save. The host's reason is told once when it could not write; it has the steps in its journal and tries again itself.
-  When the host goes first, the guest saves as the next host, or asks that one. Before, the guest wrote the whole project
+  When the host goes first, the guest saves as the next host, or asks that one. A guest not let in yet does not ask:
+  its Save is refused with the reason. Before, the guest wrote the whole project
   over the files of its host and attached the folder anew.
 - **The fold a guest asks for** (`Session::answer_folds`) is written beside the window of the host too, and answered once
   it is over. One asked for while a fold is written gets the next one, which has what the guest sent before.

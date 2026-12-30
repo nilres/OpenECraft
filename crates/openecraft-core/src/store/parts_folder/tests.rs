@@ -587,7 +587,7 @@ fn full() -> Part {
     });
     let rest = serde_json::json!({
         "functions": [{ "kind": "Coil", "pins": "A1 A2", "description": "d", "channel": "0", "signal_type": "DI", "signal_range": "24 V", "data_type": "BOOL", "symbol": "coil", "default": true }],
-        "symbol": "coil", "plan_symbol": "inst_socket", "source_data": { "a": [1.0, 2, "x", null, { "b": 0.1 }] }, "eplan_macro": "m.ema",
+        "symbol": "coil", "symbols": [{ "x": 1.0 }], "plan_symbol": "inst_socket", "source_data": { "a": [1.0, 2, "x", null, { "b": 0.1 }] }, "eplan_macro": "m.ema",
         "eplan_variants": [{ "symbol": { "key": "user:ema:a:0", "pins": [{ "pos": { "x": 4.0, "y": -0.5 } }] }, "function_type": 1 }],
         "eplan_choices": { "default": "k", "removed": ["r"] }, "native_macro": { "name": "m", "x": 60.0 }, "picture": base64::encode(b"\xff\xd8 picture"),
         "accessories": ["ACME.A"], "required_accessories": ["ACME.R"], "accessory_list": AccessoryList::Choice, "accessory": true, "accessory_mount": AccessoryMount::Left,
@@ -692,4 +692,24 @@ fn a_variant_with_whole_numbers_in_its_symbols_stays_in_the_file_of_its_base() {
     let (fs, dir) = folder(&[base, variant]);
     assert!(!fs.exists(&dir.join("parts/ACME/K1-V2.json")));
     assert_eq!(read(&fs, dir).len(), 2);
+
+#[test]
+fn the_copies_of_symbols_go_with_the_part_into_the_folder_and_from_there_into_another_project() {
+    use crate::model::Project;
+    use crate::symlib::{UserPin, UserSymbol};
+    use openecraft_parts::{FnKind, FunctionTemplate};
+    let mut prj = Project::default();
+    let pins = ["1", "2"].map(|l| UserPin { label: l.into(), ..Default::default() }).to_vec();
+    prj.symbols.push(UserSymbol { key: "user:valve".into(), name: "Valve".into(), pins, ..Default::default() });
+    prj.parts.push(Part { functions: vec![FunctionTemplate { symbol: "user:valve".into(), ..FunctionTemplate::new(FnKind::Coil, "1 2") }], ..part("ACME.V1") });
+    let mut db = openecraft_parts::PartsDb::new(Vec::new());
+    assert_eq!(crate::parts::transfer_project_to_db(&prj, &mut db, "2026-12-29"), 1);
+
+    let (fs, dir) = folder(&db.to_vec());
+    let read = read(&fs, dir);
+    assert_eq!(openecraft_parts::symbol_copies::list(&read[0]), openecraft_parts::symbol_copies::list(db.get("ACME.V1").unwrap()));
+    assert_eq!(check(&fs, dir, true), Vec::new());
+    let mut other = Project::default();
+    crate::parts::ensure_in_project(&mut other, &openecraft_parts::PartsDb::new(read), "ACME.V1");
+    assert_eq!((&other.symbols[..], other.parts[0].functions[0].symbol.as_str()), (&prj.symbols[..], "user:valve"));
 }

@@ -1153,6 +1153,13 @@ built-in symbol, of one of the project or of a symbol variant of the part, with 
 the built-in one of its kind) and with `default` the function `place_part` places; it answers with the list.
 `open_templates` shows the `symbol` of a template that names one, and `place_open_template` places it.
 
+`copy_part_symbols` puts copies of the project symbols a part names into the part data (`symbols`), with the `date` given;
+`list_part_functions` lists them as `symbols` (`key`, `name`, `from_key`, `from_name`, `date`). `save_project_part` brings
+the copies of its part into the project. Where the project has another drawing under the key, `clash` decides: `rename`
+(the copy comes under a new key, which the part then names; the default, but for a part the project already has with its
+own symbol), `keep` or `replace`. `use_part_symbols` changes that answer later. `parts_save` stores the part data as given:
+call `copy_part_symbols` before a part of the project goes to the parts server that way.
+
 `list_part_variants` gives the symbol variants an EPLAN import put on a part of the project (`eplan_variants` of the
 part data): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`, `placeable`, `warnings`,
 `unresolved` and the `error` of a macro that could not be read. `set_part_variant_default` makes the `variant` with

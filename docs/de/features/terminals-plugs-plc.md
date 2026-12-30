@@ -271,7 +271,7 @@ Symbol), freie Kanäle von Karten mit einer Gerätebeschreibung zum Ziehen in di
 
 ## SPS-Übersicht
 
-Die importierte Karte einmal unter **Einfügezentrum → Betriebsmittel** auswählen, dann für jeden weiteren Kanal auf das Blatt klicken. Bei einer EL1008 teilen sich die Klicks eins bis acht ein Kartenkennzeichen. Klick neun beginnt Kanal 1 auf einer weiteren Karte. Esc beendet das Platzieren. **Darstellungsarten** aufklappen, wenn eine bestimmte Verdrahtungsvariante gebraucht wird.
+Die importierte Karte einmal unter **Einfügezentrum → Betriebsmittel** auswählen, dann für jeden weiteren Kanal auf das Blatt klicken. Bei einer EL1008 teilen sich die Klicks eins bis acht ein Kartenkennzeichen. Klick neun beginnt Kanal 1 auf einer weiteren Karte. Esc beendet das Platzieren. **Darstellungsarten** aufklappen, wenn eine bestimmte Verdrahtungsvariante gebraucht wird: Die Varianten sind nach Darstellungsart gruppiert, die zur geöffneten Seite passenden zuerst, und heißen wie ihre Beschreibung im Makro; eine größere Vorschau erscheint, solange der Zeiger auf einer steht, und das Warnsymbol listet auf, was der Import nicht zuordnen konnte.
 
 Ein loses EMA mit erkannten Kanaldefinitionen hat einen Eintrag unter **Symbole** und verwendet dieselbe Platzierungsfolge. Für einen Katalogartikel, die Stücklistenzuordnung und die Schaltschrankmaße dessen Artikel-XML importieren.
 
