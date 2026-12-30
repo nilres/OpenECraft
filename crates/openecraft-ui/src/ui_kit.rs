@@ -216,6 +216,20 @@ pub fn toolbar<R>(ui: &mut Ui, body: impl FnOnce(&mut Ui) -> R) -> R {
     r
 }
 
+/// A button with a menu that is grey while not `enabled`. In a wrapped row it goes to the next line where it does not
+/// fit; a menu button within `add_enabled_ui` is squeezed into what is left of the line.
+pub fn menu_button_if(ui: &mut Ui, enabled: bool, text: &str, menu: impl FnOnce(&mut Ui)) -> egui::Response {
+    if enabled { ui.menu_button(text, menu).response } else { ui.add_enabled(false, egui::Button::new(text)) }
+}
+
+/// Begins the next line of a wrapped row unless `width` is left of this one: for a combo box, which does not wrap by
+/// itself.
+pub fn wrap_before(ui: &mut Ui, width: f32) {
+    if ui.available_size_before_wrap().x < width {
+        ui.end_row();
+    }
+}
+
 /// A row of one line filled from the right: the buttons at its end first, then what takes the
 /// rest of the width. A right-to-left layout of its own would be as high as the space left.
 pub fn row_from_right<R>(ui: &mut Ui, body: impl FnOnce(&mut Ui) -> R) -> R {
@@ -327,10 +341,11 @@ pub fn field_width(ui: &Ui, text: &str, min: f32) -> f32 {
     wanted.clamp(min, max)
 }
 
-/// A single-line text field at least `min` wide that grows with its text ([`field_width`]).
+/// A single-line text field at least `min` wide that grows with its text ([`field_width`]), also in a column of a grid,
+/// which gives a field only the width the column had before.
 pub fn text_field<'t>(ui: &Ui, text: &'t mut String, min: f32) -> egui::TextEdit<'t> {
     let width = field_width(ui, text, min);
-    egui::TextEdit::singleline(text).desired_width(width)
+    egui::TextEdit::singleline(text).desired_width(width).min_size(Vec2::new(width, 0.0))
 }
 
 /// The colours the menu of [`color_button`] offers: greys, then strong colours.

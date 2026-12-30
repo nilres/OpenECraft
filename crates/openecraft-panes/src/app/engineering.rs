@@ -2,6 +2,7 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
+use openecraft_ui::ui_kit::menu_button_if;
 use openecraft_i18n::{tr, tr_fmt};
 use crate::editor::{EguiDraw, Palette};
 use crate::session::Session;
@@ -1023,26 +1024,22 @@ pub struct StripsOut {
 
 /// The menu of the reports that show `strip`. `can`: whether the commands are there, else why not.
 fn strip_reports(ui: &mut egui::Ui, strip: &str, data: &StripData, can: (bool, &str), steps: &mut Vec<Step>) {
-    let menu = ui.add_enabled_ui(can.0, |ui| {
-        let shown = StripReport::ALL.len() - data.left_out.len();
-        ui.menu_button(tr_fmt!("Reports: {} of {}", shown, StripReport::ALL.len()), |ui| {
-            for report in StripReport::ALL {
-                let mut on = !data.left_out.contains(&report);
-                if ui.checkbox(&mut on, report.report().title()).changed() {
-                    let mut reports = data.left_out.clone();
-                    if on {
-                        reports.remove(&report);
-                    } else {
-                        reports.insert(report);
-                    }
-                    steps.push(Step::LeftOut { strip: strip.to_string(), reports });
+    let shown = StripReport::ALL.len() - data.left_out.len();
+    let menu = menu_button_if(ui, can.0, &tr_fmt!("Reports: {} of {}", shown, StripReport::ALL.len()), |ui| {
+        for report in StripReport::ALL {
+            let mut on = !data.left_out.contains(&report);
+            if ui.checkbox(&mut on, report.report().title()).changed() {
+                let mut reports = data.left_out.clone();
+                if on {
+                    reports.remove(&report);
+                } else {
+                    reports.insert(report);
                 }
+                steps.push(Step::LeftOut { strip: strip.to_string(), reports });
             }
-        })
-        .response
-        .on_hover_text(tr("The reports that show this strip"));
+        }
     });
-    menu.response.on_disabled_hover_text(can.1);
+    menu.on_hover_text(tr("The reports that show this strip")).on_disabled_hover_text(can.1);
 }
 
 /// Why the strip shown may not be changed, by what each control writes; nothing without working sections.
@@ -1161,19 +1158,17 @@ fn strip_areas(ui: &mut egui::Ui, session: &Session, strip: &str, can: (bool, &s
             ui.label(if first.id == last.id { tr_fmt!("Area {}", first.key) } else { tr_fmt!("Area {} to {}", first.key, last.key) });
             let shut = kept(sections, |l| l.opening(prj, first));
             let shown = if a.part.is_empty() { tr("Part of the strip") } else { &a.part };
-            let menu = ui.add_enabled_ui(can.0 && shut.is_none(), |ui| {
-                ui.menu_button(shown, |ui| {
-                    if ui.button(tr("Choose a part…")).on_hover_text(tr("The terminal parts that fit the terminals of the area")).clicked() {
-                        asked = Some(id);
-                        ui.close();
-                    }
-                    if ui.add_enabled(!a.part.is_empty(), egui::Button::new(tr("Part of the strip"))).clicked() {
-                        steps.push(Step::AreaPart { strip: strip.to_string(), id, part: String::new() });
-                        ui.close();
-                    }
-                });
+            let menu = menu_button_if(ui, can.0 && shut.is_none(), shown, |ui| {
+                if ui.button(tr("Choose a part…")).on_hover_text(tr("The terminal parts that fit the terminals of the area")).clicked() {
+                    asked = Some(id);
+                    ui.close();
+                }
+                if ui.add_enabled(!a.part.is_empty(), egui::Button::new(tr("Part of the strip"))).clicked() {
+                    steps.push(Step::AreaPart { strip: strip.to_string(), id, part: String::new() });
+                    ui.close();
+                }
             });
-            menu.response.on_disabled_hover_text(shut.unwrap_or(can.1));
+            menu.on_disabled_hover_text(shut.unwrap_or(can.1));
             if a.open() > 0 {
                 ui.weak(tr_fmt!("{} open templates", a.open()));
             }
@@ -1244,12 +1239,10 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     out.steps.push(Step::Renumber(strip.clone()));
                 }
                 ui.toggle_value(&mut st.numbering.open, tr("Number by rule…")).on_hover_text(tr("Start, step, prefix, sequence and what becomes of letters, levels, N and PE"));
-                ui.add_enabled_ui(commands, |ui| {
-                    let kept = |by: SortBy| if by == SortBy::Designation { shut.sort.as_deref() } else { shut.order() };
-                    if let Some(by) = super::member_numbers_ui::sort_menu(ui, &SortBy::ALL, kept) {
-                        out.steps.push(Step::Sort { strip: strip.clone(), by });
-                    }
-                });
+                let no_sort = |by: SortBy| if by == SortBy::Designation { shut.sort.as_deref() } else { shut.order() };
+                if let Some(by) = super::member_numbers_ui::sort_menu(ui, &SortBy::ALL, commands, no_sort) {
+                    out.steps.push(Step::Sort { strip: strip.clone(), by });
+                }
                 let no_optimize = marked.map(str::to_string).or_else(|| shut.renumber.clone());
                 let optimize = ui.add_enabled(commands && no_optimize.is_none(), egui::Button::new(tr("Optimize pieces…")));
                 if optimize.on_hover_text(tr("Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip")).on_disabled_hover_text(why(&no_optimize)).clicked() {
@@ -1259,26 +1252,24 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     out.steps.push(Step::MoveMarked { strip: strip.clone(), ids: st.numbering.ids(), to });
                 }
                 if !st.numbering.marked.is_empty() {
-                    let levels = ui.add_enabled_ui(commands && marked.is_none(), |ui| {
-                        ui.menu_button(tr("Levels"), |ui| {
-                            ui.checkbox(&mut st.falling, tr("First terminal on the top level"));
-                            let mut join = |ui: &mut egui::Ui, levels: Option<u8>, text: &str| {
-                                if ui.button(text).clicked() {
-                                    out.steps.push(Step::Join { strip: strip.clone(), ids: st.numbering.ids(), levels, falling: st.falling });
-                                    ui.close();
-                                }
-                            };
-                            join(ui, None, tr("Join the marked rows into one terminal"));
-                            for n in 2..=4 {
-                                join(ui, Some(n), &tr_fmt!("Join the marked rows in groups of {}", n));
-                            }
-                            if ui.button(tr("Split into single terminals")).clicked() {
-                                out.steps.push(Step::Split { strip: strip.clone(), ids: st.numbering.ids() });
+                    let levels = menu_button_if(ui, commands && marked.is_none(), tr("Levels"), |ui| {
+                        ui.checkbox(&mut st.falling, tr("First terminal on the top level"));
+                        let mut join = |ui: &mut egui::Ui, levels: Option<u8>, text: &str| {
+                            if ui.button(text).clicked() {
+                                out.steps.push(Step::Join { strip: strip.clone(), ids: st.numbering.ids(), levels, falling: st.falling });
                                 ui.close();
                             }
-                        });
+                        };
+                        join(ui, None, tr("Join the marked rows into one terminal"));
+                        for n in 2..=4 {
+                            join(ui, Some(n), &tr_fmt!("Join the marked rows in groups of {}", n));
+                        }
+                        if ui.button(tr("Split into single terminals")).clicked() {
+                            out.steps.push(Step::Split { strip: strip.clone(), ids: st.numbering.ids() });
+                            ui.close();
+                        }
                     });
-                    levels.response.on_disabled_hover_text(marked.unwrap_or(&off));
+                    levels.on_disabled_hover_text(marked.unwrap_or(&off));
                     let chosen: Vec<&strips::Terminal> = rows.iter().filter_map(|r| r.terminal.as_ref()).filter(|t| st.numbering.marked.contains(&t.id)).collect();
                     let kept_state = chosen.iter().find_map(|t| kept(sections, |l| l.opening(&session.prj, t)));
                     if !data.no_main_terminals {

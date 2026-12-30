@@ -606,6 +606,7 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
             ui.toggle_value(&mut st.accepted, tr_fmt!("Accepted ({})", accepted)).on_hover_text(tr("Show the messages accepted as checked"));
             ui.toggle_value(&mut st.current_page, tr("This page")).on_hover_text(tr("Only messages of the current page"));
             ui.toggle_value(&mut st.selection, tr("Selection")).on_hover_text(tr("Only messages about what is selected on the page and its devices"));
+            openecraft_ui::ui_kit::wrap_before(ui, 110.0);
             trade_choice(ui, plugins, &mut st.trade);
             for (icon, forward, hint) in [(Icon::ChevronUp, false, tr("Previous message")), (Icon::ChevronDown, true, tr("Next message"))] {
                 if icons::button(ui, icon, hint).clicked() {
@@ -632,6 +633,7 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                     scoped = Some(run(openecraft_api::RunScope::Project));
                 }
             });
+            openecraft_ui::ui_kit::wrap_before(ui, 150.0);
             ui.add_enabled_ui(commands, |ui| {
                 let shown = if in_use.is_empty() { tr("No check scheme").to_string() } else { in_use.clone() };
                 egui::ComboBox::from_id_salt("check_scheme").selected_text(shown).show_ui(ui, |ui| {

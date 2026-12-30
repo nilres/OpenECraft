@@ -110,9 +110,9 @@ pub fn move_marked_args(of: &str, tag: &str, ids: &[u64], to: Move) -> Value {
 }
 
 /// The menu of the criteria to sort by; the one chosen. `kept`: why the order by one of them may not be made.
-pub fn sort_menu<'a>(ui: &mut egui::Ui, all: &[SortBy], kept: impl Fn(SortBy) -> Option<&'a str>) -> Option<SortBy> {
+pub fn sort_menu<'a>(ui: &mut egui::Ui, all: &[SortBy], enabled: bool, kept: impl Fn(SortBy) -> Option<&'a str>) -> Option<SortBy> {
     let mut by = None;
-    ui.menu_button(tr("Sort"), |ui| {
+    openecraft_ui::ui_kit::menu_button_if(ui, enabled, tr("Sort"), |ui| {
         for b in all {
             let why = kept(*b);
             if ui.add_enabled(why.is_none(), egui::Button::new(b.title())).on_disabled_hover_text(why.unwrap_or_default()).clicked() {

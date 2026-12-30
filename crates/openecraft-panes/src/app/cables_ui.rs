@@ -446,15 +446,13 @@ impl WireRun {
                     step = Some(does);
                 }
             }
-            ui.add_enabled_ui(why.is_empty(), |ui| {
-                ui.menu_button(tr("Remove numbers"), |ui| {
-                    for (title, which) in [(tr("Automatic numbers"), Remove::Automatic), (tr("Numbers set by hand"), Remove::Manual), (tr("All numbers"), Remove::All)] {
-                        if ui.button(title).clicked() {
-                            step = Some(RunStep::Remove(which));
-                            ui.close();
-                        }
+            openecraft_ui::ui_kit::menu_button_if(ui, why.is_empty(), tr("Remove numbers"), |ui| {
+                for (title, which) in [(tr("Automatic numbers"), Remove::Automatic), (tr("Numbers set by hand"), Remove::Manual), (tr("All numbers"), Remove::All)] {
+                    if ui.button(title).clicked() {
+                        step = Some(RunStep::Remove(which));
+                        ui.close();
                     }
-                });
+                }
             });
         });
         if let Some(lines) = self.preview(session, selected) {
