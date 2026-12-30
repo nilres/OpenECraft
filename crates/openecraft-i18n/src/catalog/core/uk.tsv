@@ -2454,6 +2454,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	Робо
 The year of weather does not hold the 8760 hours of a year	Рік погоди не містить 8760 годин року
 There is no element at place {}	На позиції {} немає елемента
 There is no mounting rail on the face of the device	На поверхні пристрою немає монтажної рейки
+There is no write access to the folder {}	Немає доступу на запис до папки {}
 Thermal overload relay	Теплове реле перевантаження
 Thermal overload relay 1-pole	Теплове реле перевантаження, 1-полюсне
 Thermal overload relay 2-pole	Теплове реле перевантаження, 2-полюсне

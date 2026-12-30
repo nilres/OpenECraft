@@ -2019,6 +2019,7 @@ Open a specific project	Een bepaald project openen
 Open and save shared projects, lock pages	Gedeelde projecten openen en opslaan, pagina's vergrendelen
 Open archive…	Archief openen…
 Open arrow	Open pijl
+Open as copy	Openen als kopie
 Open as project	Openen als project
 Open cable ducts	Kabelgoten openen
 Open demo project	Demoproject openen
@@ -2066,6 +2067,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} wordt overgeslagen
 OpenECraft {} is up to date	OpenECraft {} is up-to-date
 Opened {}	{} geopend
+Opened {} as a copy: Save asks where to put the project	{} geopend als kopie: Opslaan vraagt waar het project moet komen
 Opened {} from Vault (version {})	{} geopend vanuit Vault (versie {})
 Opened {} from the project server	{} geopend vanaf de projectserver
 Opening angle of the door in the 3D view	Openingshoek van de deur in de 3D-weergave
@@ -3663,6 +3665,7 @@ Y axis	Y-as
 YYYY-MM-DD	JJJJ-MM-DD
 Year	Jaar
 Year of weather of {} read	Weerjaar van {} gelezen
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	U kunt het als kopie openen: het origineel blijft ongewijzigd en Opslaan vraagt waar het project moet komen.
 You may only view this project.	Je mag dit project alleen bekijken.
 You may only view {}: nothing can be copied into it.	Je mag {} alleen bekijken: er kan niets naartoe worden gekopieerd.
 You may review this project: comments, markup and approvals, no other changes.	Je mag dit project reviewen: opmerkingen, markeringen en goedkeuringen, geen andere wijzigingen.
@@ -3851,6 +3854,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} kabels
 {} cables, {} %	{} kabels, {} %
 {} cannot be repaired from its backup.	{} kan niet worden gerepareerd vanuit de back-up.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan niet ter plaatse worden geconverteerd, omdat het origineel er niet naast kan worden bewaard: {}.
 {} catalog parts added	{} catalogusartikelen toegevoegd
 {} cells changed	{} cellen gewijzigd
 {} cells changed, {} problems: {}	{} cellen gewijzigd, {} problemen: {}
@@ -3929,6 +3933,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} staat niet in de schijfkopie
 {} is not in the parts database yet: import it, then drag it here	{} staat nog niet in de artikeldatabase: importeer het en sleep het dan hierheen
 {} is not made for wall mounting: place it on a mounting rail	{} is niet bedoeld voor wandmontage: plaats het op een rail
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} wordt niet overschreven, omdat het origineel er niet naast kan worden bewaard: {}. Sla het project op een andere plaats op met Opslaan als
 {} is set off by hand; the next click lets it go	{} is handmatig uitgezet; de volgende klik geeft het weer vrij
 {} is set on by hand; the next click lets it go	{} is handmatig aangezet; de volgende klik geeft het weer vrij
 {} items copied	{} elementen gekopieerd
@@ -4036,7 +4041,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} waarschuwingen
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} is intussen op de projectserver gewijzigd. Je invoer blijft behouden; maak de kopie opnieuw aan om de nu opgeslagen toestand te kopiëren.
 {} was imported into the parts database; its page no longer exists	{} is in de artikeldatabase geïmporteerd; de pagina bestaat niet meer
-{} was not opened: the original could not be kept.	{} is niet geopend: het origineel kon niet worden bewaard.
 {} was repaired. The files as they were: {}	{} is gerepareerd. De bestanden zoals ze waren: {}
 {} was taken there and is now {}.	{} was daar al in gebruik en is nu {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} is geschreven zonder wat een ander programma heeft gewijzigd, en het project blijft waar het was: {}

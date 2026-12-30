@@ -2034,6 +2034,7 @@ Open a specific project	Belirli bir proje aç
 Open and save shared projects, lock pages	Paylaşılan projeleri aç ve kaydet, sayfaları kilitle
 Open archive…	Arşiv aç…
 Open arrow	Açık ok
+Open as copy	Kopya olarak aç
 Open as project	Proje olarak aç
 Open cable ducts	Kablo kanallarını aç
 Open demo project	Demo projeyi aç
@@ -2081,6 +2082,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} atlandı
 OpenECraft {} is up to date	OpenECraft {} güncel
 Opened {}	{} açıldı
+Opened {} as a copy: Save asks where to put the project	{} kopya olarak açıldı: Kaydet, projenin nereye konacağını sorar
 Opened {} from Vault (version {})	{} Vault'tan açıldı (sürüm {})
 Opened {} from the project server	{} proje sunucusundan açıldı
 Opening angle of the door in the 3D view	3B görünümde kapının açılma açısı
@@ -3696,6 +3698,7 @@ Y axis	Y ekseni
 YYYY-MM-DD	YYYY-AA-GG
 Year	Yıl
 Year of weather of {} read	{} hava durumu yılı okundu
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Kopya olarak açabilirsiniz: orijinal olduğu gibi kalır ve Kaydet, projenin nereye konacağını sorar.
 You may only view this project.	Bu projeyi yalnızca görüntüleyebilirsiniz.
 You may only view {}: nothing can be copied into it.	{} projesini yalnızca görüntüleyebilirsiniz: içine hiçbir şey kopyalanamaz.
 You may review this project: comments, markup and approvals, no other changes.	Bu projeyi inceleyebilirsiniz: yorumlar, işaretlemeler ve onaylar, başka değişiklik yok.
@@ -3886,6 +3889,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} kablo
 {} cables, {} %	{} kablo, %{}
 {} cannot be repaired from its backup.	{} yedeğinden onarılamıyor.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	Orijinali yanında tutulamadığı için {} bulunduğu yerde dönüştürülemez: {}.
 {} catalog parts added	{} katalog parçası eklendi
 {} cells changed	{} hücre değiştirildi
 {} cells changed, {} problems: {}	{} hücre değiştirildi, {} sorun: {}
@@ -3964,6 +3968,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} disk görüntüsünde yok
 {} is not in the parts database yet: import it, then drag it here	{} henüz parça veritabanında değil: içe aktarın, sonra buraya sürükleyin
 {} is not made for wall mounting: place it on a mounting rail	{} duvara montaj için uygun değil: bir montaj rayına yerleştirin
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	Orijinali yanında tutulamadığı için {} üzerine yazılmaz: {}. Projeyi Farklı kaydet ile başka bir yere kaydedin
 {} is set off by hand; the next click lets it go	{} elle kapatıldı; sonraki tıklama onu serbest bırakır
 {} is set on by hand; the next click lets it go	{} elle açıldı; sonraki tıklama onu serbest bırakır
 {} items copied	{} öğe kopyalandı
@@ -4071,7 +4076,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} uyarı
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} bu arada proje sunucusunda değiştirildi. Girdikleriniz korunur; geçerli kayıtlı durumu kopyalamak için kopyayı yeniden oluşturun.
 {} was imported into the parts database; its page no longer exists	{} parça veritabanına aktarıldı; sayfası artık yok
-{} was not opened: the original could not be kept.	{} açılmadı: orijinal saklanamadı.
 {} was repaired. The files as they were: {}	{} onarıldı. Dosyaların önceki hâli: {}
 {} was taken there and is now {}.	{} orada zaten kullanılıyordu, artık {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} başka bir programın yaptığı değişiklikler olmadan yazıldı ve proje olduğu yerde kalıyor: {}

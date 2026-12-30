@@ -653,6 +653,7 @@ user, workstation or company	user, workstation tai company
 {} is no script of steps as JSON: {}	{} ei ole JSON-muotoinen vaiheskripti: {}
 {} is not a device of the circuit	{} ei ole virtapiirin laite
 {} is not the key of a host: 64 hexadecimal digits, as the host's program shows it	{} ei ole isännän avain: 64 heksadesimaalinumeroa sellaisena kuin isännän ohjelma sen näyttää
+{} is not written, as its original cannot be kept beside it: {}. Write the project to another folder: give save_project a path or convert_project an output there	Kohdetta {} ei kirjoiteta, koska alkuperäistä ei voi säilyttää sen vieressä: {}. Kirjoita projekti toiseen kansioon: anna sieltä path komennolle save_project tai output komennolle convert_project
 {} is the project folder open here: change it with the tools, or open another project first	{} on täällä avoinna oleva projektikansio: muuta sitä työkaluilla tai avaa ensin toinen projekti
 {} more	{} lisää
 {} more, listed by: {}	{} lisää, luettelee: {}

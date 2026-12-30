@@ -2019,6 +2019,7 @@ Open a specific project	Otevřít určitý projekt
 Open and save shared projects, lock pages	Otevírat a ukládat sdílené projekty, zamykat stránky
 Open archive…	Otevřít archiv…
 Open arrow	Otevřená šipka
+Open as copy	Otevřít jako kopii
 Open as project	Otevřít jako projekt
 Open cable ducts	Otevřít kabelové kanály
 Open demo project	Otevřít ukázkový projekt
@@ -2066,6 +2067,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} je přeskočen
 OpenECraft {} is up to date	OpenECraft {} je aktuální
 Opened {}	Otevřeno: {}
+Opened {} as a copy: Save asks where to put the project	{} otevřeno jako kopie: Uložit se zeptá, kam projekt umístit
 Opened {} from Vault (version {})	{} otevřeno z Vault (verze {})
 Opened {} from the project server	{} otevřen z projektového serveru
 Opening angle of the door in the 3D view	Úhel otevření dveří ve 3D pohledu
@@ -3663,6 +3665,7 @@ Y axis	Osa Y
 YYYY-MM-DD	RRRR-MM-DD
 Year	Rok
 Year of weather of {} read	Meteorologický rok {} načten
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Můžete jej otevřít jako kopii: originál zůstane beze změny a Uložit se zeptá, kam projekt umístit.
 You may only view this project.	Tento projekt si můžete pouze prohlížet.
 You may only view {}: nothing can be copied into it.	{} si můžete pouze prohlížet: nelze do něj nic kopírovat.
 You may review this project: comments, markup and approvals, no other changes.	Tento projekt můžete kontrolovat: komentáře, značky a schválení, žádné jiné změny.
@@ -3851,6 +3854,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} kabelů
 {} cables, {} %	{} kabelů, {} %
 {} cannot be repaired from its backup.	{} nelze opravit ze zálohy.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nelze převést na místě, protože jeho originál nelze zachovat vedle: {}.
 {} catalog parts added	Přidáno artiklů katalogu: {}
 {} cells changed	Změněno buněk: {}
 {} cells changed, {} problems: {}	Změněno buněk: {}, problémy ({}): {}
@@ -3929,6 +3933,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} není v obrazu disku
 {} is not in the parts database yet: import it, then drag it here	{} ještě není v databázi dílů: importujte jej a pak jej sem přetáhněte
 {} is not made for wall mounting: place it on a mounting rail	{} není určen pro montáž na stěnu: umístěte jej na lištu
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} se nepřepíše, protože jeho originál nelze zachovat vedle: {}. Uložte projekt na jiné místo pomocí Uložit jako
 {} is set off by hand; the next click lets it go	{}: ručně nastaveno na vypnuto; dalším kliknutím se uvolní
 {} is set on by hand; the next click lets it go	{}: ručně nastaveno na zapnuto; dalším kliknutím se uvolní
 {} items copied	Zkopírováno {} prvků
@@ -4036,7 +4041,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	Varování: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} byl mezitím na projektovém serveru změněn. Vaše zadání zůstávají; vytvořte kopii znovu, aby se zkopíroval aktuálně uložený stav.
 {} was imported into the parts database; its page no longer exists	{} byl importován do databáze artiklů; jeho stránka už neexistuje
-{} was not opened: the original could not be kept.	{} nebyl otevřen: originál nebylo možné uchovat.
 {} was repaired. The files as they were: {}	{}: opraveno. Původní soubory: {}
 {} was taken there and is now {}.	{} tam již bylo použito a nyní je {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} bylo zapsáno bez změn jiného programu a projekt zůstává tam, kde byl: {}

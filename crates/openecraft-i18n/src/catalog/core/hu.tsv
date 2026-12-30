@@ -2454,6 +2454,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	A munkas
 The year of weather does not hold the 8760 hours of a year	Az időjárási év nem tartalmazza az év 8760 óráját
 There is no element at place {}	A(z) {}. helyen nincs elem
 There is no mounting rail on the face of the device	A készülék felületén nincs szerelősín
+There is no write access to the folder {}	Nincs írási hozzáférés a következő mappához: {}
 Thermal overload relay	Hőkioldós túlterhelésrelé
 Thermal overload relay 1-pole	Termikus túlterhelésrelé, 1 pólusú
 Thermal overload relay 2-pole	Termikus túlterhelésrelé, 2 pólusú
