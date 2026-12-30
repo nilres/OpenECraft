@@ -790,6 +790,19 @@ antihoraire à partir de 0 vers la droite. Ligne de commande / MCP : `get_shape_
 `set_shape_point`, `set_shape_segment`, `set_arc_angles`, `insert_shape_point` et
 `remove_shape_point`.
 
+**Outils d'ajustement** (*Édition › Graphiques*) : ils modifient les lignes et les contours d'une page. *Supprimer
+une section* enlève la section cliquée jusqu'au croisement avec une autre forme, au coin ou à l'extrémité la plus proche
+des deux côtés : un cercle devient un arc, un rectangle une polyligne, et une forme que rien ne croise disparaît.
+*Modifier la longueur* déplace une extrémité d'une ligne, d'un arc ou d'une polyligne ouverte dans son prolongement,
+jusqu'à un clic, jusqu'à un croisement sous le pointeur ou d'une longueur tapée (moins de 0 : raccourcir). *Arrondir les
+coins* et *Chanfreiner les coins* agissent sur les coins des rectangles, polylignes et polygones et sur deux lignes dont
+les extrémités se touchent, qui reçoivent un arc ou une ligne entre elles ; le rayon ou la largeur, cliqué ou tapé,
+reste pour les coins suivants jusqu'à la fin de l'outil. Une forme d'un groupe est ajustée seule, et ce qui s'ajoute
+rejoint son groupe. Les splines sont exclues. Les segments des polylignes et des polygones peuvent être des arcs (*Arc*
+dans le tableau des segments, en degrés dans le sens antihoraire) ; les versions plus anciennes les dessinent droits.
+Commandes : `cut_off_shape`, `change_shape_length`, `fillet_corner`, `chamfer_corner` et `sweep` de
+`set_shape_segment`.
+
 Un élément sélectionné montre des **poignées** qui changent sa taille ou sa forme quand on
 les fait glisser, sur la grille : les coins et milieux des bords des rectangles, ellipses,
 cadres de structure et boîtes d'appareil, les coins des images (le rapport d'aspect est

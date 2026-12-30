@@ -143,6 +143,9 @@ impl Clip {
             if mirror && s.kind == ShapeKind::Arc {
                 s.sweep = -s.sweep;
             }
+            if mirror {
+                s.arcs.iter_mut().for_each(|a| *a = -*a);
+            }
         }
         for d in &mut self.dimensions {
             d.a = f(d.a);

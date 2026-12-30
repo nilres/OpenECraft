@@ -84,6 +84,7 @@ pub mod terminal_join;
 pub mod terminal_optimize;
 pub mod terminal_sides;
 pub mod tracking;
+pub mod trim;
 pub mod function_gen;
 pub mod terminal_gen;
 pub mod wirenum;

@@ -632,9 +632,44 @@ fn flat_outline(s: &Shape) -> (Vec<P>, bool) {
             }
             (v, closed)
         }
+        ShapeKind::Polyline | ShapeKind::Polygon if has_arcs(s) => (bent_points(s), s.kind == ShapeKind::Polygon),
         ShapeKind::Polyline | ShapeKind::Other(_) => (s.pts.clone(), false),
         ShapeKind::Polygon => (s.pts.clone(), true),
     }
+}
+
+/// Whether a segment of a polyline or polygon is an arc ([`Shape::arcs`]).
+pub fn has_arcs(s: &Shape) -> bool {
+    matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon) && !s.spline && s.arcs.iter().any(|a| *a != 0.0)
+}
+
+/// The middle of the circle on which the way from `a` to `b` bends by `sweep` degrees, counter-clockwise; none for a
+/// straight way.
+pub fn arc_centre(a: P, b: P, sweep: f32) -> Option<P> {
+    let d = b - a;
+    if !sweep.is_finite() || sweep.abs() < 1e-3 || sweep.abs() >= 360.0 || a.dist(b) < 1e-6 {
+        return None;
+    }
+    let half = 0.5 / (sweep / 2.0).to_radians().tan();
+    Some((a + b) * 0.5 + p(d.y, -d.x) * half)
+}
+
+/// The points of a polyline or polygon with those along its arcs.
+fn bent_points(s: &Shape) -> Vec<P> {
+    let n = s.pts.len();
+    let mut v = Vec::with_capacity(n);
+    for (i, a) in s.pts.iter().enumerate() {
+        v.push(*a);
+        let sweep = s.arcs.get(i).copied().unwrap_or_default();
+        if i + 1 == n && s.kind == ShapeKind::Polyline {
+            break;
+        }
+        if let Some(c) = arc_centre(*a, s.pts[(i + 1) % n], sweep) {
+            let steps = ((sweep.abs() / 5.0).ceil() as usize).max(2);
+            v.extend((1..steps).map(|k| turn_about(c, *a, sweep * k as f32 / steps as f32)));
+        }
+    }
+    v
 }
 
 /// A spline: the smooth curve through the points of a polyline (open) or a polygon

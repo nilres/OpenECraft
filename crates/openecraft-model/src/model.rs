@@ -4183,6 +4183,10 @@ pub struct Shape {
     /// Corner points of polylines and polygons.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub pts: Vec<P>,
+    /// Polylines and polygons: by how many degrees the segment from point `i` to the next bends, counter-clockwise
+    /// (negative: clockwise); 0 or none: straight. Versions before this field show its chord.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub arcs: Vec<f32>,
     /// Arc angle in degrees.
     #[serde(skip_serializing_if = "is_zero")]
     pub sweep: f32,

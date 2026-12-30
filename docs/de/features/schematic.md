@@ -793,6 +793,18 @@ zählen gegen den Uhrzeigersinn ab 0 nach rechts. Kommandozeile / MCP:
 `get_shape_segments`, `set_shape_point`, `set_shape_segment`, `set_arc_angles`,
 `insert_shape_point` und `remove_shape_point`.
 
+**Trimmen** (*Bearbeiten › Grafik*) ändert Linien und Umrisse auf einer Seite. *Abschnitt entfernen* entfernt den
+angeklickten Abschnitt bis zur nächsten Kreuzung mit einer anderen Form, Ecke oder zum Ende auf beiden Seiten: Aus
+einem Kreis wird ein Bogen, aus einem Rechteck eine Polylinie, und eine Form, die nichts kreuzt, ist weg. *Länge
+ändern* verschiebt ein Ende einer Linie, eines Bogens oder einer offenen Polylinie in ihrem Verlauf, bis zu einem Klick,
+bis zu einer Kreuzung unter dem Zeiger oder um eine eingetippte Länge (unter 0: kürzer). *Ecken runden* und *Ecken
+fasen* wirken auf die Ecken von Rechtecken, Polylinien und Polygonen und auf zwei Linien, deren Enden sich treffen;
+diese bekommen einen Bogen oder eine Linie dazwischen. Der Radius oder die Breite, geklickt oder eingetippt, bleibt für
+die nächsten Ecken, bis das Werkzeug endet. Eine Form einer Gruppe wird allein getrimmt, und was dazukommt, gehört zu
+ihrer Gruppe. Splines sind ausgenommen. Abschnitte von Polylinien und Polygonen können Bögen sein (*Bogen* in der
+Segmenttabelle, Grad gegen den Uhrzeigersinn); ältere Versionen zeichnen sie gerade. Befehle: `cut_off_shape`,
+`change_shape_length`, `fillet_corner`, `chamfer_corner` und `sweep` von `set_shape_segment`.
+
 Ein ausgewähltes Element zeigt **Griffe**, die beim Ziehen seine Größe oder Form ändern,
 im Raster: die Ecken und Kantenmitten von Rechtecken, Ellipsen, Strukturkästen und
 Geräteboxen, die Ecken von Bildern (das Seitenverhältnis bleibt), die Enden und Eckpunkte

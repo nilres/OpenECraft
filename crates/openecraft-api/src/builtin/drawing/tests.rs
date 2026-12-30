@@ -4965,6 +4965,34 @@ fn a_coarse_page_grid_keeps_connections_rows_and_places() {
     assert_eq!((xs[1] - xs[0], xs[2] - xs[1]), (12.0, 12.0));
 }
 
+#[test]
+fn shapes_are_trimmed_stretched_and_rounded() {
+    let mut s = new_session();
+    let line = |id: u64, a: P, b: P| Shape { id, a, b, ..Default::default() };
+    let rect = Shape { id: 9003, kind: ShapeKind::Rect, a: p(200.0, 100.0), b: p(240.0, 120.0), ..Default::default() };
+    s.project_mut().unwrap().pages[0].graphics_mut().shapes_mut().extend([line(9001, p(20.0, 50.0), p(120.0, 50.0)), line(9002, p(80.0, 50.0), p(80.0, 90.0)), rect]);
+    s.project_mut().unwrap().fix_next_id();
+    let shape = |s: &Session, id: u64| s.project().unwrap().pages[0].graphics().shapes().iter().find(|x| x.id == id).cloned();
+    let ids = |v: Value| v["ids"].as_array().unwrap().iter().map(|v| v.as_u64().unwrap()).collect::<Vec<_>>();
+    assert_eq!(ids(run(&mut s, "cut_off_shape", json!({ "page": "1", "id": 9001, "x": 100, "y": 50 })).unwrap()), [9001]);
+    assert_eq!(shape(&s, 9001).unwrap().b, p(80.0, 50.0));
+    let t = run(&mut s, "change_shape_length", json!({ "page": "1", "id": 9001, "end": "start", "by": -10 })).unwrap();
+    assert_eq!(t["segments"][0]["length"].as_f64(), Some(50.0));
+    assert_eq!(run(&mut s, "change_shape_length", json!({ "page": "1", "id": 9001, "by": 1000 })).unwrap_err(), "The shape would leave the page");
+    assert!(run(&mut s, "change_shape_length", json!({ "page": "1", "id": 9003, "by": 10 })).is_err());
+    let made = ids(run(&mut s, "fillet_corner", json!({ "page": "1", "x": 80, "y": 50, "radius": 5 })).unwrap());
+    assert_eq!((made.len(), shape(&s, *made.iter().max().unwrap()).unwrap().kind), (3, ShapeKind::Arc));
+    assert_eq!(ids(run(&mut s, "chamfer_corner", json!({ "page": "1", "x": 240, "y": 100, "width": 4, "id": 9003 })).unwrap()), [9003]);
+    assert_eq!(shape(&s, 9003).unwrap().pts.len(), 5);
+    assert!(run(&mut s, "fillet_corner", json!({ "page": "1", "x": 220, "y": 110, "radius": 5 })).is_err());
+    // A straight side of the outline becomes an arc.
+    let t = run(&mut s, "set_shape_segment", json!({ "page": "1", "id": 9003, "segment": 2, "sweep": -90 })).unwrap();
+    assert_eq!(t["segments"][1]["sweep"].as_f64(), Some(-90.0));
+    assert!(run(&mut s, "set_shape_segment", json!({ "page": "1", "id": 9001, "segment": 1, "sweep": 45 })).is_err());
+    run(&mut s, "cut_off_shape", json!({ "page": "1", "id": 9002, "x": 80, "y": 70 })).unwrap();
+    assert!(shape(&s, 9002).is_none(), "nothing crosses it");
+}
+
 /// F12.3: a value set for a placed macro, also for one with placeholders alone, whose macro the project does not keep.
 #[test]
 fn a_placed_macro_takes_a_value_set_by_command() {

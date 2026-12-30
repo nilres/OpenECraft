@@ -48,6 +48,9 @@ mod message_texts;
 mod mounting;
 mod text_frame;
 mod text_mode;
+mod trim;
+
+pub use trim::Trim;
 pub use mounting::LayoutItems;
 pub use text_frame::TextFrame;
 
@@ -93,6 +96,8 @@ pub enum Tool {
     DeviceBox,
     /// Device box: the corners of an outline of any shape.
     DeviceBoxOutline,
+    /// Trim the lines and outlines of the graphics.
+    Trim(Trim),
 }
 
 impl Tool {
@@ -874,6 +879,7 @@ pub struct Editor {
     pub grouping: bool,
     /// The item clicked last, which its group came along with.
     picked: Option<u64>,
+    trimming: trim::Trimming,
     /// The wire tool routes around symbols and other wires.
     pub autoroute: bool,
     /// Cable of new cable definition lines; empty = a new cable.
@@ -1121,6 +1127,7 @@ impl Default for Editor {
             keep_connections: true,
             grouping: true,
             picked: None,
+            trimming: Default::default(),
             autoroute: false,
             shortcuts: Default::default(),
             gestures: Default::default(),
@@ -1445,6 +1452,7 @@ impl Editor {
         self.place_part = None;
         self.cable_part = None;
         self.pts.clear();
+        self.trimming = Default::default();
         self.coords.picking_base = false;
         self.dynamic.typing = None;
         if self.tool != Tool::Insert {
@@ -1530,6 +1538,15 @@ impl Editor {
             Tool::Sector => tr("Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish").to_string(),
             Tool::Polyline | Tool::Polygon => tr_fmt!("Click the corner points · double click, {} or right click ends the shape · Esc to finish", self.key(finish)),
             Tool::Spline => tr_fmt!("Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish", self.key(finish)),
+            Tool::Trim(Trim::CutOff) => tr("Click the section to remove: it ends at the next crossing, corner or end on both sides · Esc or right click to finish").to_string(),
+            Tool::Trim(Trim::Length) if self.pts.is_empty() => tr("Click a line or an arc near the end to move · Esc or right click to finish").to_string(),
+            Tool::Trim(Trim::Length) => tr("Click where the end goes, or type by how many mm it gets longer (below 0: shorter) · Esc or right click to cancel").to_string(),
+            Tool::Trim(Trim::Fillet | Trim::Chamfer) if self.pts.is_empty() => match self.trimming.size {
+                None => tr("Click a corner · Esc or right click to finish").to_string(),
+                Some(size) => tr_fmt!("Click the next corner for {} mm · Esc or right click to finish", (size * 1000.0).round() / 1000.0),
+            },
+            Tool::Trim(Trim::Fillet) => tr("Click at the distance of the radius, or type the radius in mm · Esc or right click to cancel").to_string(),
+            Tool::Trim(Trim::Chamfer) => tr("Click at the distance of the width, or type the width in mm · Esc or right click to cancel").to_string(),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
             Tool::ConnDef if !self.connection_queue.is_empty() => tr_fmt!("Click on the wire that takes the data of the connection, or drag across several · to place: {} · Esc or right click to finish", self.connection_queue.len()),
             Tool::ConnDef => tr("Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish").to_string(),
@@ -3045,6 +3062,7 @@ impl Editor {
                     }
                 }
             }
+            Tool::Trim(tool) => self.trim_preview(g, prj, page_i, tool, (world, sn)),
             Tool::Select | Tool::Text => {}
         }
     }
@@ -4157,6 +4175,12 @@ impl Editor {
                 }
                 if finish {
                     self.finish_poly(prj, page_i, out);
+                }
+            }
+            Tool::Trim(tool) => {
+                if let Some(sn) = click {
+                    let at = world.filter(|_| resp.clicked_by(PointerButton::Primary)).unwrap_or(sn);
+                    self.trim_click(prj, page_i, tool, (at, sn), out);
                 }
             }
             Tool::Junction(kind) => {

@@ -431,6 +431,13 @@ fn shape_prims(s: &crate::model::Shape, geo: &mut Vec<Prim>) {
             }
         }
         ShapeKind::Ellipse => geo.push(Prim::Centre(R::from_points(s.a, s.b).center())),
+        _ if graphics::has_arcs(s) => geo.extend(graphics::segments::segments(s).iter().map(|g| {
+            let (a, b) = (s.pts[g.from], s.pts[g.to]);
+            match graphics::arc_centre(a, b, g.sweep) {
+                Some(c) => Prim::Arc { c, r: c.dist(a), start: angle_of(c, a), sweep: g.sweep },
+                None => Prim::Seg(a, b),
+            }
+        })),
         _ if graphics::is_spline(s) => geo.extend(s.pts.iter().map(|q| Prim::Point(*q))),
         _ => {
             let (pts, closed) = graphics::outline(s);

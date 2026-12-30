@@ -1,0 +1,1 @@
+- **Trim tools for graphics:** *Edit › Graphics* cuts a section off lines, arcs and outlines, changes the length of a line or arc, and rounds or chamfers corners, also between two lines that meet. Segments of polylines and polygons can be arcs (`cut_off_shape`, `change_shape_length`, `fillet_corner`, `chamfer_corner`, [#2629](https://github.com/nilres/OpenECraft/issues/2629)).

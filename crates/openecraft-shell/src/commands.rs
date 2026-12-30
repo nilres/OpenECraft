@@ -92,6 +92,10 @@ pub enum Cmd {
     Distribute,
     GroupItems,
     UngroupItems,
+    CutOffTool,
+    LengthTool,
+    FilletTool,
+    ChamferTool,
     AlignCoreLabels,
     MoveBy,
     Find,
@@ -565,6 +569,10 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::Distribute
             | Cmd::GroupItems
             | Cmd::UngroupItems
+            | Cmd::CutOffTool
+            | Cmd::LengthTool
+            | Cmd::FilletTool
+            | Cmd::ChamferTool
             | Cmd::AlignCoreLabels
             | Cmd::AutoConnectSelection
             | Cmd::JoinCollinear
@@ -817,6 +825,13 @@ pub static ALL: &[Def] = &[
     d(C::GroupItems, "group_items", tr_const!("Group objects"), I::Group)
         .tip(tr_const!("The selected objects are moved, copied and deleted together from now on; groups among them stay inside the new one")),
     d(C::UngroupItems, "ungroup_items", tr_const!("Ungroup"), I::Ungroup).tip(tr_const!("Breaks up the outer groups of the selection; the groups inside them stay")),
+    d(C::CutOffTool, "cut_off_tool", tr_const!("Cut off section"), I::CutOff)
+        .tip(tr_const!("Removes a section of a line, arc or outline up to the next crossing, corner or end on both sides")),
+    d(C::LengthTool, "length_tool", tr_const!("Change length"), I::ChangeLength).tip(tr_const!("Moves an end of a line or an arc along it: to a crossing, a point or by a typed length")),
+    d(C::FilletTool, "fillet_tool", tr_const!("Round corners"), I::Fillet)
+        .tip(tr_const!("Rounds the corner of a rectangle, polyline or polygon, or of two lines whose ends meet; the radius stays for the next corners")),
+    d(C::ChamferTool, "chamfer_tool", tr_const!("Chamfer corners"), I::Chamfer)
+        .tip(tr_const!("Bevels the corner of a rectangle, polyline or polygon, or of two lines whose ends meet; the width stays for the next corners")),
     d(C::AlignCoreLabels, "align_core_labels", tr_const!("Align core labels…"), I::Align),
     d(C::MoveBy, "move_by", tr_const!("Move selection by…"), I::Move),
     d(C::Find, "find", tr_const!("Find…"), I::Find).keys("Ctrl+F").tip(tr_const!("Find and replace in the whole project")),

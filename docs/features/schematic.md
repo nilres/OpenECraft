@@ -709,6 +709,17 @@ sectors take a typed *Start angle* and *End angle*; angles count counter-clockwi
 pointing right. Command line / MCP: `get_shape_segments`, `set_shape_point`,
 `set_shape_segment`, `set_arc_angles`, `insert_shape_point` and `remove_shape_point`.
 
+**Trim tools** (*Edit › Graphics*) change the lines and outlines on a page. *Cut off section* removes the
+section clicked, up to the next crossing with another shape, corner or end on both sides: a circle becomes an arc, a
+rectangle a polyline, and a shape nothing crosses is gone. *Change length* moves an end of a line, arc or open
+polyline along it, to a click, to a crossing under the pointer or by a typed length (below 0: shorter). *Round
+corners* and *Chamfer corners* work on the corners of rectangles, polylines and polygons and on two lines whose ends
+meet, which get an arc or a line between them; the radius or width, clicked or typed, stays for the next corners until
+the tool ends. A shape of a group is trimmed alone, and what is added joins its group. Splines are left out. Segments of
+polylines and polygons can be arcs (*Arc* in the segment table, degrees counter-clockwise); older versions draw them
+straight. Commands: `cut_off_shape`, `change_shape_length`, `fillet_corner`, `chamfer_corner`, and `sweep` of
+`set_shape_segment`.
+
 A selected item shows **grips** that change its size or shape while dragged, on the
 grid: the corners and edge middles of rectangles, ellipses, structure boxes and device
 boxes, the corners of images (the aspect ratio is kept), the ends and corner points of

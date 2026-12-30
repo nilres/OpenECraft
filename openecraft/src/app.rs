@@ -1,6 +1,6 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::commands::Cmd;
-use crate::editor::{Editor, Tool};
+use crate::editor::{Editor, Tool, Trim};
 use crate::session::Session;
 use crate::stored;
 use crate::workspaces::Workspace;

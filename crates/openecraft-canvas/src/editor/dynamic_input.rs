@@ -5,11 +5,13 @@
 //! rectangle its size, towards the cursor). `@…` and `!…` are those of the coordinate window
 //! ([`Coords::parse`]), as is everything where nothing is drawn yet.
 
+use super::trim::corner_size;
 use super::{canvas_note, sweep, CanvasOutput, Editor, Palette, Tool};
 use crate::coords::Coords;
 use egui::{pos2, vec2, Align2, Event, Key, Modifiers, Pos2, Rect};
 use openecraft_core::arrange;
 use openecraft_core::geom::{p, P};
+use openecraft_core::trim::Stretch;
 use openecraft_core::us::INCH;
 use openecraft_i18n::tr;
 
@@ -47,6 +49,10 @@ pub(super) enum Measure {
     Radius(P),
     /// The angle an arc runs over: its centre and its start.
     Sweep(P, P),
+    /// By how much the end of a line gets longer.
+    Stretch(Stretch),
+    /// The radius or width of a corner.
+    Corner(P),
 }
 
 /// Text that begins an entry over the page.
@@ -67,6 +73,8 @@ impl Measure {
         let from = match self {
             Measure::Place => return coords.parse(page, t, last),
             _ if t.starts_with(['@', '!']) => return coords.parse(page, t, last),
+            Measure::Stretch(way) => return way.at(t.parse::<f32>().ok()? * if coords.inches { INCH } else { 1.0 }),
+            Measure::Corner(a) => return t.parse::<f32>().ok().filter(|n| *n > 0.0 && n.is_finite()).map(|n| a + p(n * if coords.inches { INCH } else { 1.0 }, 0.0)),
             Measure::Line(a) | Measure::Wire(a) | Measure::Size(a) | Measure::Radius(a) | Measure::Sweep(a, _) => a,
         };
         let unit = if coords.inches { INCH } else { 1.0 };
@@ -119,6 +127,11 @@ impl Measure {
             }
             Measure::Size(a) => (a, size(at - a)),
             Measure::Radius(a) => (a, format!("R {}", len((at - a).x.hypot((at - a).y)))),
+            Measure::Stretch(way) => {
+                let by = way.by(at);
+                (way.end(), format!("{}{}", if by < 0.0 { "-" } else { "+" }, len(by)))
+            }
+            Measure::Corner(a) => (a, len(corner_size(a, at))),
             Measure::Sweep(c, s) => (c, format!("{:.1}°", sweep(c, s, at))),
         };
         (!at.same(from)).then_some(shown)
@@ -141,6 +154,7 @@ impl Editor {
             (Tool::Rect | Tool::Ellipse | Tool::DeviceBox | Tool::StructureBox, [a]) => Measure::Size(*a),
             (Tool::Circle, [a]) => Measure::Radius(*a),
             (Tool::Arc | Tool::Sector, [c, s]) => Measure::Sweep(*c, *s),
+            (Tool::Trim(tool), [_]) => self.trim_measure(*tool).unwrap_or(Measure::Place),
             // Where the dimension line goes.
             (Tool::Dimension(_), [_, _]) => Measure::Place,
             (_, [.., a]) => Measure::Line(*a),
