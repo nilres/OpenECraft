@@ -3986,6 +3986,23 @@ fn a_line_places_definition_points_on_several_wires() {
     assert!(run(&mut s, "update_definition_points", json!({"page": "1", "ids": ids, "color": "XX"})).is_err());
 }
 
+/// The values reach the wires of the connection on another page, in the step that undo takes back.
+#[test]
+fn a_line_of_definition_points_changes_the_connection_on_its_other_page_too() {
+    let mut prj = new_session().project().unwrap().clone();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Schematic));
+    let mut s = with_project(prj);
+    for page in ["1", "2"] {
+        run(&mut s, "place_symbol", json!({ "page": page, "symbol": "intr", "x": 40, "y": 40, "rotation": 270, "label": "L1_OUT" })).unwrap();
+        run(&mut s, "add_wire", json!({ "page": page, "points": [[40, 40], [80, 40]] })).unwrap();
+    }
+    let (p, _) = setup();
+    let prj = s.project().unwrap().clone();
+    let after = step(&p, &prj, "place_definition_points", json!({ "page": "1", "points": [[60, 30], [60, 50]], "cross_section": "1.5 mm²" }), true, &[prj.pages[0].id, prj.pages[1].id]);
+    assert_eq!(after.pages[..2].iter().map(|pg| (pg.conn_defs.len(), pg.wires[0].cross_section.as_str())).collect::<Vec<_>>(), [(1, "1.5 mm²"), (0, "1.5 mm²")]);
+}
+
 /// F06.7: values given to connections by one of their wires, as the Connections pane does.
 #[test]
 fn connections_take_values_on_their_points_or_a_new_one() {

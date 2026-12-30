@@ -1362,7 +1362,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
-        run: |c, a| on_its_page!(c, a, place_definition_points),
+        // A connection goes on on other pages: its wires there take the values too.
+        run: |c, a| c.edit(|p| place_definition_points(p, a)),
     },
     CtxSpec {
         name: "update_connections",
