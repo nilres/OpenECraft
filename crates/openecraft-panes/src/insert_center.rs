@@ -4,6 +4,7 @@
 //! with favorites and the recently used entries first. No UI
 //! code: `app/insert_center_ui.rs` draws it and places what is chosen.
 
+use openecraft_i18n::tr_const;
 use openecraft_core::{
     item_number::ItemNumber,
     item_schemes::Node,
@@ -13,6 +14,7 @@ use openecraft_core::{
     symbols::SymbolRef,
 };
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeSet;
 use std::sync::Arc;
 
 /// Storage key of the favorites and recently used entries.
@@ -20,6 +22,16 @@ pub const STORAGE_KEY: &str = "insert_center";
 
 /// At most this many recently used entries are kept.
 pub const RECENT: usize = 20;
+
+/// The sections of the pane from top to bottom: the key stored when one is hidden and its title.
+pub const SECTIONS: [(&str, &str); 6] = [
+    ("favorites", tr_const!("Favorites")),
+    ("recent", tr_const!("Recently used")),
+    ("symbols", tr_const!("Symbols")),
+    ("macros", tr_const!("Macros")),
+    ("devices", tr_const!("Devices")),
+    ("unplaced", tr_const!("Unplaced")),
+];
 
 /// A node of the symbol and macro trees: built-in symbols by the segments of their item
 /// numbers (`openecraft_core::item_schemes`), user symbols by their library.
@@ -59,14 +71,14 @@ struct CatalogKey {
 
 /// The texts of the macros the macro tree is made of, the search and the language.
 struct MacroKey {
-    macros: Vec<(String, String, String, Vec<String>)>,
+    macros: Vec<([String; 4], Vec<String>)>,
     query: String,
     lang: openecraft_i18n::Lang,
 }
 
 impl MacroKey {
     fn of(macros: &[&Macro], center: &InsertCenter) -> MacroKey {
-        MacroKey { macros: macros.iter().map(|m| (m.name.clone(), m.category.clone(), m.description.clone(), m.value_sets.iter().map(|v| v.name.clone()).collect())).collect(), query: center.query.clone(), lang: openecraft_i18n::lang() }
+        MacroKey { macros: macros.iter().map(|m| ([&m.name, &m.category, &m.description, &m.number].map(Clone::clone), m.value_sets.iter().map(|v| v.name.clone()).collect())).collect(), query: center.query.clone(), lang: openecraft_i18n::lang() }
     }
 
     /// Compared without copies, so a frame that changes nothing allocates nothing.
@@ -74,7 +86,7 @@ impl MacroKey {
         self.query == center.query
             && self.lang == openecraft_i18n::lang()
             && self.macros.len() == macros.len()
-            && self.macros.iter().zip(macros).all(|((name, category, description, presets), m)| *name == m.name && *category == m.category && *description == m.description && presets.iter().eq(m.value_sets.iter().map(|v| &v.name)))
+            && self.macros.iter().zip(macros).all(|((texts, presets), m)| texts.iter().eq([&m.name, &m.category, &m.description, &m.number]) && presets.iter().eq(m.value_sets.iter().map(|v| &v.name)))
     }
 }
 
@@ -99,7 +111,7 @@ impl CatalogCache {
         self.groups.clone()
     }
 
-    /// The tree of `macros`, built again when a macro's name, category, description or presets,
+    /// The tree of `macros`, built again when a macro's name, category, description, number or presets,
     /// the search or the language changes.
     pub fn macros(&mut self, macros: &[&Macro], center: &InsertCenter) -> Arc<CatalogNode> {
         if let (Some(key), Some(tree)) = (&self.macro_key, &self.macros) {
@@ -222,21 +234,26 @@ pub fn builtin_symbol_tree(center: &InsertCenter, copies: &[openecraft_core::sym
 /// stays at the top. The presets of a macro follow it: those the search finds, all of them when it finds the macro
 /// without them. They are not counted.
 pub fn macro_tree(macros: &[&Macro], center: &InsertCenter) -> CatalogNode {
-    use openecraft_core::item_numbers::macro_number;
+    use openecraft_core::item_numbers::{macro_number, number_of_macro};
     let searching = !center.query.trim().is_empty();
     let mut numbered = Vec::new();
     let mut loose = Vec::new();
     let mut presets = std::collections::HashMap::new();
+    let mut own = std::collections::HashMap::new();
     for m in macros {
         let number = macro_number(&m.category, &m.name);
-        let found = !searching || center.matches_entry(&[&m.name, &m.category, &m.description], number.as_ref());
+        let shown_number = number_of_macro(m);
+        let found = !searching || center.matches_entry(&[&m.name, &m.category, &m.description], shown_number.as_ref());
         let named = m.value_sets.iter().map(|v| v.name.as_str()).filter(|v| !v.trim().is_empty());
-        let shown: Vec<&str> = named.filter(|v| found || center.matches_entry(&[&m.name, &m.category, &m.description, v], number.as_ref())).collect();
+        let shown: Vec<&str> = named.filter(|v| found || center.matches_entry(&[&m.name, &m.category, &m.description, v], shown_number.as_ref())).collect();
         if !found && shown.is_empty() {
             continue;
         }
         if !shown.is_empty() {
             presets.insert(m.name.as_str(), shown);
+        }
+        if shown_number != number {
+            own.insert(m.name.as_str(), shown_number);
         }
         let entry = Entry::Macro(m.name.clone());
         match number {
@@ -251,10 +268,25 @@ pub fn macro_tree(macros: &[&Macro], center: &InsertCenter) -> CatalogNode {
     let mut items = root.items;
     items.extend(loose);
     let mut root = CatalogNode::new(root.prefix, root.title, root.children, items, true);
+    if !own.is_empty() {
+        show_own_numbers(&mut root, &own);
+    }
     if !presets.is_empty() {
         add_presets(&mut root, &presets);
     }
     root
+}
+
+/// Shows the macros below `node` with the numbers they keep of their own; their places stay those of their categories.
+fn show_own_numbers(node: &mut CatalogNode, own: &std::collections::HashMap<&str, Option<ItemNumber>>) {
+    node.children.iter_mut().for_each(|c| show_own_numbers(c, own));
+    for (number, entry) in &mut node.items {
+        if let Entry::Macro(name) = entry {
+            if let Some(n) = own.get(name.as_str()) {
+                number.clone_from(n);
+            }
+        }
+    }
 }
 
 /// Puts the presets of the macros below `node` behind their macros.
@@ -319,6 +351,10 @@ pub struct InsertCenter {
     pub recent: Vec<String>,
     /// Tiles instead of a list.
     pub tiles: bool,
+    /// The keys of the [`SECTIONS`] not shown.
+    pub hidden: BTreeSet<String>,
+    /// How many recently used entries are shown (`None`: all [`RECENT`]).
+    pub recent_shown: Option<usize>,
     #[serde(skip)]
     pub query: String,
     #[serde(skip)]
@@ -326,6 +362,16 @@ pub struct InsertCenter {
 }
 
 impl InsertCenter {
+    /// Whether the section with the key is shown while nothing is searched.
+    pub fn shows(&self, section: &str) -> bool {
+        !self.hidden.contains(section)
+    }
+
+    /// How many recently used entries are shown.
+    pub fn recent_shown(&self) -> usize {
+        self.recent_shown.unwrap_or(RECENT).clamp(1, RECENT)
+    }
+
     /// An entry was inserted: it moves to the front of the recent list.
     pub fn used(&mut self, e: &Entry) {
         let k = e.key();

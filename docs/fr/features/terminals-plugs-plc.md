@@ -263,7 +263,7 @@ d'appareil à glisser dans la page.
 
 ## Vue d'ensemble API
 
-Sélectionnez une fois la carte importée sous **Centre d'insertion › Appareils**, puis cliquez sur la feuille pour chaque canal successif. Pour une EL1008, les clics un à huit partagent un repère de carte. Le neuvième clic commence le canal 1 sur une autre carte. Échap termine le placement. Dépliez **Représentations** quand une variante de câblage particulière est requise.
+Sélectionnez une fois la carte importée sous **Centre d'insertion › Appareils**, puis cliquez sur la feuille pour chaque canal successif. Pour une EL1008, les clics un à huit partagent un repère de carte. Le neuvième clic commence le canal 1 sur une autre carte. Échap termine le placement. Dépliez **Représentations** quand une variante de câblage particulière est requise : les variantes sont groupées par type de représentation, celles qui conviennent à la page ouverte en premier, et portent le nom de leur description dans la macro ; un aperçu plus grand s'affiche tant que le pointeur est sur l'une d'elles, et l'icône d'avertissement énumère ce que l'importation n'a pas pu associer.
 
 Un EMA isolé avec des définitions de canaux reconnues a une entrée sous **Symboles** et utilise la même séquence de placement. Importez son XML d'article pour obtenir un article de catalogue, l'affectation à la nomenclature et les dimensions pour l'armoire.
 

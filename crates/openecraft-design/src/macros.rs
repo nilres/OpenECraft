@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 mod eplan;
-pub use eplan::eplan_macros;
+pub use eplan::{eplan_macros, letter as variant_letter};
 
 /// A PXF window with several identified devices, or with connection symbols,
 /// interruption points, connection definition points or structure boxes, becomes a
@@ -766,7 +766,7 @@ pub fn insert_clip_page(prj: &mut Project, after: usize, clip: &Clip, page_descr
     let page = Page::new(id, &ops::next_page_name(prj, at), "", kind);
     ops::insert_page(prj, at, page);
     prj.page_number_given(at);
-    fill_page(prj, at, clip, page_description);
+    fill_page(prj, at, clip, &clip.structure(), page_description);
     at
 }
 
@@ -775,11 +775,12 @@ pub fn page_kind(m: &Macro) -> PageKind {
     if m.representation_key() == SINGLE_LINE { PageKind::Overview } else { PageKind::Schematic }
 }
 
-/// Puts the items `clip` of a page macro on the empty page `at` and gives it their structure.
-pub fn fill_page(prj: &mut Project, at: usize, clip: &Clip, page_description: &str) {
+/// Puts the items `clip` of a page macro on the empty page `at`, which gets the structure `structure`: the tags
+/// move into it from that of `clip`.
+pub fn fill_page(prj: &mut Project, at: usize, clip: &Clip, structure: &structure::Dt, page_description: &str) {
     let page = &mut prj.pages[at];
     page.description = page_description.into();
-    clip.structure().apply_to(page);
+    structure.apply_to(page);
     // Items keep their position on the page.
     let origin = clip.bounds().min;
     ops::paste(prj, at, clip, origin);

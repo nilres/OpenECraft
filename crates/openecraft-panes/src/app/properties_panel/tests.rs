@@ -138,18 +138,7 @@ fn a_further_placement_is_listed_with_the_name_of_its_function() {
 
 /// Clicks the icon button whose name begins with `label`.
 fn click_icon(ctx: &egui::Context, label: &str, kit: &mut PropertiesKit) -> PropertiesOut {
-    ctx.enable_accesskit();
-    frame(ctx, Vec::new(), &mut |ui| pane(kit, ui));
-    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 900.0))), ..Default::default() };
-    let mut out = ctx.run_ui(input, |ui| _ = pane(kit, ui));
-    out.textures_delta.clear();
-    let nodes = out.platform_output.accesskit_update.iter().flat_map(|u| u.nodes.iter());
-    let at = nodes.filter(|(_, n)| n.label().is_some_and(|l| l.starts_with(label))).find_map(|(_, n)| n.bounds()).unwrap_or_else(|| panic!("no button {label}"));
-    let pos = egui::pos2(((at.x0 + at.x1) / 2.0) as f32, ((at.y0 + at.y1) / 2.0) as f32);
-    let event = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
-    frame(ctx, vec![egui::Event::PointerMoved(pos)], &mut |ui| pane(kit, ui));
-    frame(ctx, vec![event(true)], &mut |ui| pane(kit, ui));
-    frame(ctx, vec![event(false)], &mut |ui| pane(kit, ui)).0
+    super::super::testkit::click_icon(ctx, label, &mut |ui| pane(kit, ui))
 }
 
 #[test]
@@ -242,4 +231,55 @@ fn selected_terminals_go_back_to_the_part_of_the_strip_in_one_step() {
     let out = click(&ctx, "Back to the part of the strip", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
     assert!(out.messages.is_empty());
     assert_eq!((own(&kit), kit.session.history.rev), (0, rev + 1));
+}
+
+/// A page with two interruption points (901, 902) and a contact (903), `selection` of them selected.
+fn points(selection: &[u64]) -> PropertiesKit {
+    let mut prj = Project::default();
+    let symbol = |id, sym: &str, x| SymbolInst { id, sym: sym.into(), pos: openecraft_core::geom::p(x, 60.0), ..Default::default() };
+    prj.pages[0].symbols = vec![symbol(901, "intr", 40.0), symbol(902, "intr", 80.0), symbol(903, "no", 120.0)];
+    let mut kit = PropertiesKit::new(prj, 0);
+    kit.editor.selection = selection.iter().copied().collect();
+    kit
+}
+
+const HINT: &str = "The direction only counts with Chain";
+
+fn texts(kit: &mut PropertiesKit) -> Vec<String> {
+    frame(&egui::Context::default(), Vec::new(), &mut |ui| pane(kit, ui)).1.into_iter().map(|(t, _)| t).collect()
+}
+
+#[test]
+fn what_interruption_points_refer_to_is_changed_in_their_properties_in_one_step() {
+    for selection in [&[901][..], &[901, 902]] {
+        let mut kit = points(selection);
+        let shown = texts(&mut kit);
+        assert!(shown.iter().any(|t| t == "Interruption points refer to") && shown.iter().any(|t| t == HINT), "{shown:?}");
+        let (rev, before) = (kit.session.history.rev, Project::clone(&kit.session.prj));
+        let ctx = egui::Context::default();
+        click(&ctx, "All other points of the name", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+        click(&ctx, "Chain: outgoing", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+        assert_eq!((kit.session.prj.xref.interruptions, kit.session.history.rev), (InterruptionMode::Chain, rev + 1));
+        assert!(!texts(&mut kit).iter().any(|t| t == HINT));
+        kit.session.undo();
+        assert_eq!(*kit.session.prj, before);
+    }
+}
+
+#[test]
+fn what_interruption_points_refer_to_is_shown_for_them_alone() {
+    for selection in [&[903][..], &[901, 903], &[]] {
+        let shown = texts(&mut points(selection));
+        assert!(!shown.iter().any(|t| t == "Interruption points refer to" || t == HINT), "{selection:?}: {shown:?}");
+    }
+}
+
+#[test]
+fn what_interruption_points_refer_to_stays_on_a_released_page() {
+    let mut kit = points(&[901]);
+    kit.session.prj.test_edit().pages[0].locked = true;
+    let ctx = egui::Context::default();
+    click(&ctx, "All other points of the name", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    let (_, shown) = frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert!(!shown.iter().any(|(t, _)| t.starts_with("Chain:")), "the list stays closed");
 }
