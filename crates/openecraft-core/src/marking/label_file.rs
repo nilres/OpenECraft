@@ -16,24 +16,24 @@ const MAX_BYTES: usize = 256 << 20;
 /// The values of a label by the names of their columns.
 type Label = Vec<(Text, String)>;
 
-/// The labels of the scheme in the order they are written, each as often as its marker is needed.
-fn labels(prj: &Project, an: &Analysis, scheme: &Scheme) -> Result<Vec<Label>, String> {
+/// The names of the columns, those of the scheme first, and the labels in the order they are written, each as often as its marker is needed.
+fn labels(prj: &Project, an: &Analysis, scheme: &Scheme) -> Result<(Vec<Text>, Vec<Label>), String> {
     let f = &scheme.file;
     if f.report.is_empty() {
         let markers = markers(prj, &an.index, &an.connections);
         let chosen = by_material(&markers).into_iter().filter(|m| scheme.categories.is_empty() || scheme.categories.contains(&m.category));
+        // Those of the scheme first, in its order; a label can name the others too.
+        let rest = super::Column::ALL.into_iter().filter(|c| !scheme.columns.contains(c));
+        let columns: Vec<super::Column> = scheme.columns.iter().copied().chain(rest).collect();
         let mut out: Vec<Label> = Vec::new();
         for m in chosen {
             let (repeat, count) = if scheme.one_row_per_label || !f.label.is_empty() { (m.count, 1) } else { (1, m.count) };
             for _ in 0..repeat {
                 let n = out.len() + 1;
-                let of = |c: super::Column| (Text::Borrowed(c.code()), super::cell(m, c, count, n));
-                // Those of the scheme first, in its order; a label can name the others too.
-                let rest = super::Column::ALL.into_iter().filter(|c| !scheme.columns.contains(c));
-                out.push(scheme.columns.iter().copied().chain(rest).map(of).collect());
+                out.push(columns.iter().map(|&c| (Text::Borrowed(c.code()), super::cell(m, c, count, n))).collect());
             }
         }
-        return Ok(out);
+        return Ok((columns.iter().map(|c| Text::Borrowed(c.code())).collect(), out));
     }
     let id = ReportId::new(&f.report);
     let report = an.report(prj, id).ok_or_else(|| tr_fmt!("Unknown report: {}", f.report))?;
@@ -49,18 +49,19 @@ fn labels(prj: &Project, an: &Analysis, scheme: &Scheme) -> Result<Vec<Label>, S
     let rows = if form.is_some() { table.rows.len() } else { table.rows.len() - table.sum_rows.min(table.rows.len()) };
     let cols = forms::report_columns(form, &table);
     let rest: Vec<usize> = (0..table.headers.len()).filter(|c| !cols.contains(c)).collect();
-    let of = |row: &Vec<String>| cols.iter().chain(&rest).map(|&c| (table.headers[c].clone(), row.get(c).cloned().unwrap_or_default())).collect();
-    Ok(table.rows[..rows].iter().map(of).collect())
+    let cols: Vec<usize> = cols.into_iter().chain(rest).collect();
+    let of = |row: &Vec<String>| cols.iter().map(|&c| (table.headers[c].clone(), row.get(c).cloned().unwrap_or_default())).collect();
+    Ok((cols.iter().map(|&c| table.headers[c].clone()).collect(), table.rows[..rows].iter().map(of).collect()))
 }
 
 /// How many values of a label a file without a label text writes: those of the columns chosen.
-fn shown(prj: &Project, scheme: &Scheme, label: &Label) -> usize {
+fn shown(prj: &Project, scheme: &Scheme, all: usize) -> usize {
     let f = &scheme.file;
     if f.report.is_empty() {
         return scheme.columns.len();
     }
     let form = prj.library_report_scheme(ReportId::new(&f.report), &f.report_scheme).map(|s| &s.form);
-    form.map(|f| f.columns.len()).filter(|n| *n > 0).unwrap_or(label.len()).min(label.len())
+    form.map(|f| f.columns.len()).filter(|n| *n > 0).unwrap_or(all).min(all)
 }
 
 /// The text with its placeholders replaced: first by `own`, then as in a title block; a name that is neither stays.
@@ -99,12 +100,13 @@ fn side_by_side(labels: &[String], between: &str) -> String {
 pub fn label_file(prj: &Project, an: &Analysis, scheme: &Scheme, repeat: Option<u32>) -> Result<String, String> {
     let f = &scheme.file;
     let xml = f.format == FileFormat::Xml;
-    let labels = labels(prj, an, scheme)?;
+    let (names, labels) = labels(prj, an, scheme)?;
+    let shown = shown(prj, scheme, names.len());
     let repeat = repeat.unwrap_or(f.repeat).max(1) as usize;
     let separator = if scheme.separator.is_empty() { ";" } else { scheme.separator.as_str() };
     let quoted = |s: &str| if s.contains(separator) || s.contains(['"', '\n']) { format!("\"{}\"", s.replace('"', "\"\"")) } else { s.to_string() };
     let text = |label: &Label| {
-        let values = &label[..shown(prj, scheme, label)];
+        let values = &label[..shown];
         match (f.label.is_empty(), xml) {
             (true, true) => format!("  <label>\n{}  </label>", values.iter().map(|(name, value)| format!("    <value name=\"{}\">{}</value>\n", esc(name), esc(value))).collect::<String>()),
             (true, false) => values.iter().map(|(_, value)| quoted(value)).collect::<Vec<_>>().join(separator),
@@ -125,6 +127,13 @@ pub fn label_file(prj: &Project, an: &Analysis, scheme: &Scheme, repeat: Option<
         n => rows.chunks(n).collect(),
     };
     let mut out = String::new();
+    // The first row with the column names; a header area stands in its place.
+    if scheme.header && !xml && f.label.is_empty() && f.header.is_empty() {
+        let row = names[..shown].iter().map(|name| quoted(name)).collect::<Vec<_>>().join(separator);
+        // Over the labels there are, however many may stand side by side.
+        let beside = (f.across as usize).min(texts.len()).max(1);
+        out.push_str(&side_by_side(&vec![row; beside], between));
+    }
     // An XML file without a header of its own is a whole document.
     let own_frame = xml && f.header.is_empty() && f.footer.is_empty();
     if own_frame {

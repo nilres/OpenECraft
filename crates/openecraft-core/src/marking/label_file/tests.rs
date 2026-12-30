@@ -46,8 +46,28 @@ fn texts_with_several_lines_stand_side_by_side() {
     // Without a text of the label: the columns with the separator, the count in its column.
     *s.file = LabelFile::default();
     s.columns = vec![crate::marking::Column::Text, crate::marking::Column::Count];
-    s.separator = ",".into();
+    (s.separator, s.header) = (",".into(), false);
     assert_eq!(label_file(&prj, &an, &s, None).unwrap().lines().next(), Some(format!("{},2", prj.cables[0].tag).as_str()));
+}
+
+/// The setting "First row with the column names" counts for the file as for the marking export.
+#[test]
+fn a_file_without_texts_of_its_own_starts_with_the_column_names() {
+    let (prj, an) = demo();
+    let all = markers(&prj, &an.index, &an.connections);
+    for s in builtin_schemes().into_iter().filter(|s| *s.file == LabelFile::default()) {
+        assert_eq!(label_file(&prj, &an, &s, None).unwrap(), crate::marking::text(&all, &Scheme { bom: false, ..s.clone() }), "{}", s.name);
+    }
+    // Beside each other as often as the labels are, once and not on every page; a header area stands in its place.
+    let columns = vec![crate::marking::Column::Text, crate::marking::Column::Count];
+    let mut s = Scheme { columns, file: Box::new(LabelFile { across: 2, between: "|".into(), rows_per_page: 1, ..Default::default() }), ..Default::default() };
+    let file = |s: &Scheme| label_file(&prj, &an, s, None).unwrap();
+    assert!(file(&s).starts_with("Text;Count|Text;Count\n"));
+    assert_eq!(file(&s).matches("Text;Count").count(), 2);
+    s.file.across = u32::MAX;
+    assert_eq!(file(&s).lines().map(|l| l.split('|').count()).collect::<Vec<_>>(), [all.len(); 2], "no wider than the labels");
+    s.file.header = "Labels".into();
+    assert!(file(&s).starts_with("Labels\n") && !file(&s).contains("Text;Count"));
 }
 
 #[test]

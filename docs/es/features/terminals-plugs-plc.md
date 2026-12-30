@@ -378,7 +378,8 @@ etiquetas (`{labels}`) y la página del archivo (`{file.page}`, `{file.pages}`).
 son los rótulos o las filas de cualquier informe, filtradas y ordenadas por un esquema de
 informe (`{Device tag}`, `{Function text}` …); van una debajo de otra o una junto a otra, en
 páginas con un límite de filas, cada una tantas veces como se quiera (`repeat` de la
-exportación tiene prioridad). El archivo es texto o XML, en UTF-8, UTF-16 o Windows-1252; un
-carácter que el juego no tiene detiene la exportación y se nombra. El idioma es el de la
-exportación (`language`). Los esquemas integrados *XML* y *Text, 4 x 10* son ejemplos para
-copiar.
+exportación tiene prioridad). Sin texto de etiqueta, un archivo de texto tiene las columnas
+del esquema y, sin encabezado, su primera fila son los nombres de las columnas si el esquema
+los pide. El archivo es texto o XML, en UTF-8, UTF-16 o Windows-1252; un carácter que el
+juego no tiene detiene la exportación y se nombra. El idioma es el de la exportación
+(`language`). Los esquemas integrados *XML* y *Text, 4 x 10* son ejemplos para copiar.
