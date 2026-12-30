@@ -62,6 +62,22 @@ enregistrement dans la bibliothèque prend et ce qu'une mise à jour remplace. L
 ou état. Commandes : `set_macro_box_items` (`macro_box`, `add`, `release`) et `remove_macro_boxes` (`macro_box`, `name` ou `all`),
 qui supprime des boîtes et laisse leurs éléments, pour un projet à remettre sans elles.
 
+**Données d'une macro** : la carte d'une macro a sa **Version**, son **Projet source** et sa **Source** (un numéro de plan, une fiche technique).
+Chaque boîte de macro les contient avec la description de sa macro, de sorte qu'elles sont connues aussi sans la bibliothèque. Une macro
+d'une autre version est *modifiée dans la bibliothèque* : la mise à jour écrit les nouvelles données et laisse les éléments quand le contenu est
+le même. *Données* dans la liste **Boîtes de macro (n)** modifie celles d'une boîte : dans un projet de macros, la macro générée à partir d'elle
+les reçoit, et enregistrer une boîte dans la bibliothèque les donne à sa macro. La mise à jour d'une macro placée les remplace par celles de sa
+macro. Commandes : `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) et les mêmes paramètres de
+`define_macro_box`, `make_macro`, `define_macro` et `save_macro`.
+
+**Schémas de mise à jour** : un schéma retient quelles boîtes de macro une mise à jour prend : les noms de macros et de pages, un par ligne,
+avec `*` pour des caractères quelconques et `?` pour un seul, et *Seulement les macros d'une autre version*. *Nouveau schéma…* et
+*Modifier le schéma…* dans la liste **Boîtes de macro (n)** l'ouvrent ; le schéma choisi là décide de ce que la mise à jour des macros
+modifiées prend, et *Toutes les boîtes de macro* met à jour chaque boîte modifiée. Ce qu'un schéma laisse de côté reste tel quel et garde
+son état. Les schémas appartiennent au projet et peuvent venir d'une norme. Commandes : `list_macro_update_schemes`,
+`set_macro_update_scheme` (`name`, `macros`, `pages`, `new_version`, `new_name`, `remove`) et `scheme` de `update_macro` et
+`update_macro_boxes`.
+
 **Appareils que le projet a déjà** : avec *Nouveaux repères*, les appareils d'une macro reçoivent les prochains repères
 libres ; avec *Garder les repères*, ses fonctions rejoignent l'appareil du même repère, une fonction principale de plus comme
 fonction auxiliaire, et l'appareil garde ses articles et ses données. Les câbles reçoivent dans les deux cas leurs propres

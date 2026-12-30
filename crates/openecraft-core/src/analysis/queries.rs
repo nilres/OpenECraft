@@ -32,7 +32,9 @@
 //!   route network that hang together, with their cables; `field_part(node)`: one of them,
 //!   by its smallest node; `field_routes(node)`: the routes and the fill in it. An edit of a
 //!   part lays the cables of that part only.
-//! - `field_plan`: those parts joined, with the problems ([`field::plan`]).
+//! - `field_plan`: those parts joined, with the problems ([`field::plan`]) and the lengths marked as known
+//!   (`known_lengths`) and the extra lengths of the devices (`extra_lengths`); the length of any other cable
+//!   and the other values of a device are no input.
 //! - `ends`, `pending(revision)`: [`Ends::new`] and [`revision::pending_since`]. `field_plan`
 //!   and `pending` read nothing else without a field network or
 //!   a released revision.
@@ -442,6 +444,13 @@ fn field_plan(db: &Db, (): ()) -> Result<Plan, Error> {
     // The problems read no page.
     let mut prj = project(db, &BTreeSet::new(), Some(&|_| true))?;
     add_cables(db, &mut prj)?;
+    let known = db.input::<(), BTreeMap<String, f32>>("known_lengths", &())?;
+    for c in &mut prj.cables {
+        c.length = known.get(&c.tag).copied().unwrap_or_default();
+    }
+    for (tag, length) in &*db.input::<(), BTreeMap<String, String>>("extra_lengths", &())? {
+        prj.put_device_value(tag, field::EXTRA_LENGTH, length);
+    }
     prj.field = (*f).clone();
     Ok(field::joined(&prj, &jobs, &split, &laid))
 }
@@ -527,6 +536,10 @@ impl PanelQueries {
             // The parts are all these queries read of a device (`panel::device_points`, `strips::device_parts`).
             let parts = |(tag, row): (&String, &DeviceData)| (tag.clone(), DeviceData { parts: row.parts.clone(), ..Default::default() });
             self.db.set_input("devices", &(), prj.devices.iter().map(parts).collect::<ByDevice<_>>(), low);
+            // Beside the parts: an edit of a device value names no more than the device.
+            let tags = prj.names.keys().chain(prj.devices.keys()).filter(|_| !prj.field.is_empty());
+            let extra = tags.filter_map(|t| Some((t.to_string(), prj.device_own(t, field::EXTRA_LENGTH)?.into_owned())));
+            self.db.set_input("extra_lengths", &(), extra.collect::<BTreeMap<_, _>>(), low);
         }
         if changes.is_none_or(ChangeSet::beyond_devices) {
             self.db.set_input("strips", &(), prj.strips.clone(), low);
@@ -535,6 +548,8 @@ impl PanelQueries {
             self.db.set_input("rest", &(), rest, low);
             self.db.set_input("route_rules", &(), prj.layout.route_rules.clone(), low);
             self.db.set_input("field", &(), prj.field.clone(), low);
+            let known = prj.cables.iter().filter(|c| !prj.field.is_empty() && c.length_known(prj)).map(|c| (c.tag.clone(), c.length));
+            self.db.set_input("known_lengths", &(), known.collect::<BTreeMap<_, _>>(), low);
             self.db.set_input("revisions", &(), prj.revisions.clone(), low);
         }
         self.db.set_input("pages", &(), prj.pages.len(), low);

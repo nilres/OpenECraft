@@ -11,7 +11,9 @@ use super::replace_symbol::Outside;
 use openecraft_api::Plugins;
 use openecraft_core::collab::{kept_boxes, ReadOnly};
 use crate::insert_center::{CatalogNode, Entry};
+use openecraft_core::macro_boxes::Choice;
 use openecraft_core::macro_class::{MacroClassExt, VARIANT};
+use openecraft_core::model::macro_box::MacroUpdateScheme;
 use openecraft_core::macros::{self, Macro, MacroKind, MacroLibrary};
 use openecraft_core::store::library_sync;
 use openecraft_core::properties::PropDef;
@@ -76,19 +78,54 @@ pub struct EngineeringUi {
     pub boxes_kept: super::remote_ui::Answers,
     /// The text the list of the macro boxes is filtered by.
     pub boxes_filter: String,
+    /// The macro box whose data are open in the list, as typed so far: its id, version and source, and the description.
+    pub box_data: Option<(u64, macros::MacroData, String)>,
+    /// The update scheme chosen above the list of the macro boxes; empty: every box.
+    pub update_scheme: String,
+    /// The update scheme open to be changed, as typed so far.
+    pub scheme_form: Option<SchemeForm>,
+}
+
+/// An update scheme of macros as typed: one name per line.
+#[derive(Default)]
+pub struct SchemeForm {
+    /// The name it is kept by; empty: a new one.
+    pub of: String,
+    pub name: String,
+    pub macros: String,
+    pub pages: String,
+    pub new_version: bool,
+}
+
+impl SchemeForm {
+    fn new(s: &MacroUpdateScheme) -> SchemeForm {
+        SchemeForm { of: s.name.clone(), name: s.name.clone(), macros: s.macros.join("\n"), pages: s.pages.join("\n"), new_version: s.new_version }
+    }
+
+    /// The parameters of `set_macro_update_scheme`.
+    pub fn args(&self) -> serde_json::Value {
+        let lines = |text: &str| text.lines().map(str::trim).filter(|l| !l.is_empty()).map(String::from).collect::<Vec<_>>();
+        let of = if self.of.is_empty() { &self.name } else { &self.of };
+        serde_json::json!({ "name": of.trim(), "new_name": self.name.trim(), "macros": lines(&self.macros), "pages": lines(&self.pages), "new_version": self.new_version })
+    }
 }
 
 pub enum MacroAction {
     Insert(usize),
     Export,
     Import,
-    /// The outdated boxes of the macro given, of every macro without one.
-    UpdateBoxes(Option<String>),
+    /// The outdated boxes of the macro given, of every macro without one, and of the update scheme given.
+    UpdateBoxes { name: Option<String>, scheme: Option<MacroUpdateScheme> },
+    /// The update scheme as typed is kept in the project, or removed from it.
+    SetScheme { name: String, args: serde_json::Value },
+    RemoveScheme(String),
     GotoBox(usize, u64),
     SaveBox(steps::BoxAt),
     RemoveBox(steps::BoxAt),
     /// The selection of the open page goes into the box, or out of it (`true`).
     BoxItems { id: u64, release: bool },
+    /// The box gets this version, source and description.
+    BoxData { id: u64, data: macros::MacroData, description: String },
 }
 
 /// What the window does after the Macros pane.
@@ -125,6 +162,72 @@ fn macro_row(ui: &mut egui::Ui, lib: &MacroLibrary, selected: Option<&str>, name
     if ui.selectable_label(sel, format!("{icon} {}", m.name)).on_hover_text(&m.description).opens("macros", name, sel).clicked() {
         *pick = Some(m.name.clone());
     }
+}
+
+/// The choice of the update scheme `chosen` above the list of the macro boxes, and the form of the one being changed.
+fn scheme_row(ui: &mut egui::Ui, schemes: &[&MacroUpdateScheme], chosen: &mut String, form: &mut Option<SchemeForm>, action: &mut Option<MacroAction>) {
+    if !schemes.iter().any(|s| s.name == *chosen) {
+        chosen.clear();
+    }
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Update scheme"));
+        // Buttons, as a list that opens would close the menu it is in.
+        ui.selectable_value(chosen, String::new(), tr("All macro boxes"));
+        for s in schemes {
+            ui.selectable_value(chosen, s.name.clone(), &s.name);
+        }
+        if ui.small_button(tr("New scheme…")).clicked() {
+            *form = Some(SchemeForm::default());
+        }
+        if let Some(s) = schemes.iter().find(|s| s.name == *chosen) {
+            if ui.small_button(tr("Edit scheme…")).clicked() {
+                *form = Some(SchemeForm::new(s));
+            }
+        }
+    });
+    let Some(f) = form else { return };
+    let mut close = false;
+    egui::Grid::new("macroscheme").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
+        ui.label(tr("Name"));
+        ui.text_edit_singleline(&mut f.name);
+        ui.end_row();
+        let hint = tr("One name per line; * stands for any characters, ? for one. Empty: all");
+        for (label, text) in [(tr("Macros"), &mut f.macros), (tr("Pages"), &mut f.pages)] {
+            ui.label(label);
+            ui.add(egui::TextEdit::multiline(text).desired_rows(2)).on_hover_text(hint);
+            ui.end_row();
+        }
+    });
+    ui.checkbox(&mut f.new_version, tr("Only macros with another version"));
+    ui.horizontal(|ui| {
+        // The name of another scheme would write over that one.
+        let taken = f.name.trim() != f.of && schemes.iter().any(|s| s.name == f.name.trim());
+        let save = ui.add_enabled(!f.name.trim().is_empty() && !taken, egui::Button::new(tr("Save scheme")));
+        let save = if taken { save.on_disabled_hover_text(tr_fmt!("Update scheme {} exists already", f.name.trim())) } else { save };
+        if save.clicked() {
+            *action = Some(MacroAction::SetScheme { name: f.name.trim().into(), args: f.args() });
+        }
+        if !f.of.is_empty() && ui.button(tr("Remove scheme")).clicked() {
+            *action = Some(MacroAction::RemoveScheme(f.of.clone()));
+        }
+        close |= ui.button(tr("Cancel")).clicked();
+    });
+    if close {
+        *form = None;
+    }
+}
+
+/// The rows of a grid for the version and the source of a macro.
+fn data_fields(ui: &mut egui::Ui, data: &mut macros::MacroData) {
+    ui.label(tr("Version"));
+    ui.text_edit_singleline(&mut data.version);
+    ui.end_row();
+    ui.label(tr("Source project"));
+    ui.text_edit_singleline(&mut data.source_project).on_hover_text(tr("Project the macro was made in"));
+    ui.end_row();
+    ui.label(tr("Source"));
+    ui.text_edit_singleline(&mut data.reference).on_hover_text(tr("Source of the macro, e.g. a drawing number"));
+    ui.end_row();
 }
 
 /// The name of a choice for the tags the project has already, in the macro list and the settings.
@@ -173,13 +276,13 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     .collect();
                 let at = |pi: usize, id: u64| steps::BoxAt { page: pi, page_id: session.prj.pages[pi].id, id };
                 // Counted only while the text is shown.
-                let left = |lib: &MacroLibrary, name: Option<&str>| vec![kept_boxes(&session.prj, lib, name, sections).1.map(|(count, why)| Outside { count, why }.label())];
-                let mut told = |button: egui::Response, lib: &MacroLibrary, name: Option<&str>| {
+                let left = |lib: &MacroLibrary, choice: Choice| vec![kept_boxes(&session.prj, lib, choice, sections).1.map(|(count, why)| Outside { count, why }.label())];
+                let mut told = |button: egui::Response, lib: &MacroLibrary, choice: Choice| {
                     if sections.is_empty() || !button.hovered() {
                         return button;
                     }
                     asked = true;
-                    match &answers.of(session, sections, &format!("boxes {name:?}"), || left(lib, name))[0] {
+                    match &answers.of(session, sections, &format!("boxes {choice:?}"), || left(lib, choice))[0] {
                         Some(left) => button.on_hover_text(left),
                         None => button,
                     }
@@ -190,9 +293,17 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     // Also those that are current while the project has another macro of the name; looked up only while the list is open.
                     let offered: std::collections::BTreeSet<u64> =
                         macro_boxes::all(&session.prj).into_iter().filter(|(_, b)| macro_boxes::to_update(&session.prj, lib, b)).map(|(_, b)| b.id).collect();
-                    let update = ui.add_enabled(!offered.is_empty(), egui::Button::new(tr_fmt!("Update {} changed macros", offered.len()))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library"));
-                    if told(update, lib, None).clicked() {
-                        out.action = Some(MacroAction::UpdateBoxes(None));
+                    let schemes = macro_boxes::schemes::schemes(&session.prj);
+                    scheme_row(ui, &schemes, &mut st.update_scheme, &mut st.scheme_form, &mut out.action);
+                    let scheme = schemes.iter().find(|s| s.name == st.update_scheme).copied();
+                    let choice = Choice { name: None, scheme };
+                    let chosen = match scheme {
+                        Some(_) => macro_boxes::all(&session.prj).into_iter().filter(|(pi, b)| offered.contains(&b.id) && choice.takes(&session.prj, lib, &session.prj.pages[*pi], b)).count(),
+                        None => offered.len(),
+                    };
+                    let update = ui.add_enabled(chosen > 0, egui::Button::new(tr_fmt!("Update {} changed macros", chosen))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library"));
+                    if told(update, lib, choice).clicked() {
+                        out.action = Some(MacroAction::UpdateBoxes { name: None, scheme: scheme.cloned() });
                         ui.close();
                     }
                     ui.separator();
@@ -202,8 +313,10 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     if boxes.len() > 1 {
                         ui.add(egui::TextEdit::singleline(&mut st.boxes_filter).hint_text(tr("Filter…")).desired_width(200.0)).on_hover_text(tr("Macro, page or state"));
                     }
+                    let box_data = &mut st.box_data;
                     let wanted = if boxes.len() > 1 { st.boxes_filter.trim().to_lowercase() } else { String::new() };
-                    egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+                    // As high as an open form needs it: a menu would keep it at the height of the rows.
+                    egui::ScrollArea::vertical().max_height(320.0).min_scrolled_height(320.0).show(ui, |ui| {
                         for (pi, id, name, st) in &boxes {
                             let page = &session.prj.pages[*pi].name;
                             let (state, color) = match st {
@@ -231,8 +344,8 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                     });
                                 }
                                 let update = offered.contains(id).then(|| icons::button(ui, Icon::Download, tr("Update every placement of this macro")));
-                                if update.is_some_and(|b| told(b, lib, Some(name)).clicked()) {
-                                    out.action = Some(MacroAction::UpdateBoxes(Some(name.clone())));
+                                if update.is_some_and(|b| told(b, lib, Some(name.as_str()).into()).clicked()) {
+                                    out.action = Some(MacroAction::UpdateBoxes { name: Some(name.clone()), scheme: None });
                                 }
                                 if icons::button(ui, Icon::Save, tr("Save the box content as the macro in the library")).clicked() {
                                     out.action = Some(MacroAction::SaveBox(at(*pi, *id)));
@@ -248,10 +361,26 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                 if icons::button(ui, Icon::Close, tr("Remove the macro box (its items stay)")).clicked() {
                                     out.action = Some(MacroAction::RemoveBox(at(*pi, *id)));
                                 }
+                                let b = session.prj.pages[*pi].macro_boxes.iter().find(|b| b.id == *id);
+                                let open = box_data.as_ref().is_some_and(|(of, ..)| of == id);
+                                if let Some(b) = b.filter(|_| ui.selectable_label(open, tr("Data")).on_hover_text(tr("Version, source and description of the macro")).clicked()) {
+                                    *box_data = (!open).then(|| (*id, b.data.clone(), b.description.clone()));
+                                }
                             });
+                            if let Some((_, data, description)) = box_data.as_mut().filter(|(of, ..)| of == id) {
+                                egui::Grid::new(("boxdata", *id)).num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
+                                    data_fields(ui, data);
+                                    ui.label(tr("Description"));
+                                    ui.text_edit_multiline(description);
+                                    ui.end_row();
+                                });
+                                if ui.button(tr("Apply")).clicked() {
+                                    out.action = Some(MacroAction::BoxData { id: *id, data: data.clone(), description: description.clone() });
+                                }
+                            }
                         }
                     });
-                    if out.action.is_some() {
+                    if out.action.as_ref().is_some_and(|a| !matches!(a, MacroAction::SetScheme { .. } | MacroAction::RemoveScheme(_))) {
                         ui.close();
                     }
                 });
@@ -316,6 +445,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         ui.label(tr("Description"));
                         ui.text_edit_multiline(&mut m.description);
                         ui.end_row();
+                        data_fields(ui, &mut m.data);
                         if m.kind == MacroKind::Page {
                             ui.label(tr("Page description"));
                             ui.text_edit_singleline(&mut m.page_description);

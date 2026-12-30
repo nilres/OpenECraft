@@ -237,6 +237,11 @@ tourets et du dimensionnement des câbles en pieds au lieu de mètres. Les câbl
 mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La nomenclature, les tableaux,
 vos propres définitions de rapport et les commandes restent en mètres.
 
+*Longueur connue* dans le menu contextuel d'un câble du navigateur de câbles (`set_cable --cable -W1 --length 12 --fixed_length true`)
+garde la longueur saisie, p. ex. celle d'un câble préconfectionné : *Reprendre les longueurs de coupe* du *Câblage de terrain*
+(`field_plan --apply true`) et *Écrire les longueurs de câble* de l'installation du bâtiment n'y touchent pas. Le contrôle *Câblage de terrain* signale une
+longueur connue inférieure au cheminement planifié avec ses descentes et ses réserves, et un câble ainsi marqué sans longueur.
+
 Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
 marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui
 manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.
@@ -248,6 +253,8 @@ et les vues la lisent sous `cable.alternative_cross_section`. Le câble en bref 
 (`4G1.5 mm²` avec un conducteur de protection, sinon `4x1.5 mm²`), `cable.type_size` précédé du type sauf si celui-ci nomme déjà la
 taille, et `cable.size_length` et `cable.type_size_length` avec la longueur dans l'unité des longueurs de câbles. Sans conducteurs
 ou sans section, la taille reste vide.
+La vérification *Section alternative des câbles* nomme une paire écartée de plus d'une taille AWG, par exemple `16 AWG` à côté de
+`2.5 mm²` ; une valeur qui n'est pas une taille unique est signalée comme non vérifiée.
 
 *Longueur supplémentaire des câbles de terrain* dans les propriétés d'un appareil s'ajoute à chaque câble de terrain qui se termine à
 cet appareil, une fois par extrémité, p. ex. pour le trajet dans une machine du dernier nœud au moteur. Elle vient en plus de la réserve et de la
@@ -278,6 +285,14 @@ Une ligne tracée à la main sans article numérote les conducteurs de son nouve
 qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteurs et ne reprend ni l'article ni son type.
 Une liaison à laquelle aucun conducteur ne convient n'en reçoit pas, et la vérification de la ligne de définition la
 nomme. Tracée sur des fils d'un câble, la ligne appartient à ce câble et donne ses conducteurs libres aux autres liaisons.
+
+Une ligne de définition de câble peut dessiner un *blindage*. Avec un nom dans ses propriétés, il est le blindage de ce nom
+du câble (`show_shield --page 1 --id 42 --name S1`) : un nouveau couvre les conducteurs que la ligne croise, et une autre
+ligne du même nom, aussi sur une autre page, montre le même blindage et ajoute les conducteurs qu'elle croise. Un autre nom
+est un autre blindage ; saisi à la seule ligne qui montre un blindage, il le renomme. Le nom se trouve avant le début de la
+ligne. Une ligne raccourcie n'enlève aucun conducteur au blindage. La vérification des conducteurs de câble signale un nom
+dont le câble n'a pas de blindage et un conducteur croisé que le blindage ne couvre pas ; `show_shield` avec le même nom
+ajoute le conducteur.
 
 **Paires de conducteurs** dans le même menu dit quels conducteurs sont torsadés entre eux : par paires ou en quartes étoile, dans
 l'ordre des conducteurs, sans le conducteur de protection. Saisir les conducteurs comme `2x2x0.5` le fait aussi, de même qu'un article

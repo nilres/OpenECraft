@@ -220,6 +220,11 @@ where only the target of the cable is one. Cable definition lines without a stan
 instead of metres. The cables keep their lengths, stored in metres; a report form finds the length column in either
 unit. The bill of materials, the tables, a report definition of your own and the commands stay in metres.
 
+*Length known* in the context menu of a cable in the cable navigator (`set_cable --cable -W1 --length 12 --fixed_length true`) keeps
+the length you entered, e.g. that of a ready-made cable: *Take over cut lengths* of the *Field wiring* (`field_plan --apply true`)
+and *Write cable lengths* of the building installation leave it alone. The check *Field wiring* reports a known length that is
+shorter than the planned route with its drops and reserves, and a cable marked this way without a length.
+
 For a cable with a part, the cable navigator compares the cores with those the part states: a core marked *not in the part*
 is one the part does not have, and a line below the cores names those of the part the cable lacks. When the part is
 unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
@@ -230,6 +235,8 @@ each core and `missing`.
 `cable.alternative_cross_section`. The cable in short comes from its data: `cable.size` (`4G1.5 mm²` with a protective core, else
 `4x1.5 mm²`), `cable.type_size` with the type before it unless the type names the size already, and `cable.size_length` and
 `cable.type_size_length` with the length in the unit of cable lengths. Without cores or a cross-section the size stays empty.
+The check *Alternative cross-section of cables* names a pair more than one AWG size apart, such as `16 AWG` beside `2.5 mm²`;
+a value that is no single size is reported as not verified.
 
 *Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
 end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
@@ -258,6 +265,13 @@ Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it cr
 fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
 connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
 is one of that cable and gives its free cores to the other connections.
+
+A cable definition line can draw a *Shield*. With a name in its properties it is the shield of that name of the cable
+(`show_shield --page 1 --id 42 --name S1`): a new one covers the cores the line crosses, and another line with the
+same name, on another page too, shows the same shield and adds the cores it crosses. Another name is another shield; typed
+at the only line that shows a shield, it renames it. The name stands before the start of the line. A line made shorter
+takes no core off the shield. The check of cable cores reports a name the cable has no shield of and a crossed core the
+shield does not cover; `show_shield` with the same name adds the core.
 
 **Core pairs** in the same menu says which cores are twisted with each other: in pairs or in star quads, in the order of the
 cores, without the protective conductor. Entering the cores as `2x2x0.5` does it too, and so does a cable part whose data names them

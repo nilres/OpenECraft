@@ -90,6 +90,23 @@ fn a_field_network_is_planned_as_the_legacy_function_does() {
     prj.put_device_value("-M1", field::EXTRA_LENGTH, "1.5");
     assert_queries(&mut q, &prj, "extra length");
     assert_eq!(q.field(&prj, &conns).cable("-W1").unwrap().extra.iter().sum::<f32>(), 1.5);
+    // The extra length of a device, a property row that is no part of the rows of the device table.
+    let length = |prj: &mut Project, m: f32| prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().length = m;
+    let before = q.recomputed("field_plan");
+    length(&mut prj, 30.0);
+    assert_queries(&mut q, &prj, "length");
+    assert_eq!(q.recomputed("field_plan"), before, "a length nobody marked is not read");
+    // The mark is a property row: the plan follows it and the length it keeps.
+    prj.put_cable_value("-W1", crate::model::Cable::FIXED_LENGTH, "true");
+    for m in [30.0, 40.0] {
+        length(&mut prj, m);
+        assert_queries(&mut q, &prj, "known length");
+        assert_eq!(q.field(&prj, &conns).cable("-W1").unwrap().known, Some(m));
+    }
+    let before = q.recomputed("field_plan");
+    prj.put_device_value("-M1", "device.function_text", "Pump");
+    assert_queries(&mut q, &prj, "other value");
+    assert_eq!(q.recomputed("field_plan"), before, "no other value of a device is read");
 }
 
 #[test]

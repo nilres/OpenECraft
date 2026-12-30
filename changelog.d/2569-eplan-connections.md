@@ -1,0 +1,1 @@
+- **Wires of EPLAN projects:** connection definition points give their wires colour, cross-section, type, length and part. PLC connection points are drawn with the symbol the project has, and turned rectangles lie where EPLAN draws them, also in window macros.

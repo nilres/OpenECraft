@@ -185,6 +185,23 @@ pub struct Finding {
     pub message: String,
 }
 
+/// The power loss of one half of the enclosure against the other ([`super::thermal::balance`]).
+fn balance_check(prj: &Project, e: &Enclosure, rules: &PanelRules, push: &mut dyn FnMut(CheckKind, Severity, Vec<u64>, String)) {
+    use super::thermal::{balance, BalanceState};
+    let limit = rules.loss_difference;
+    let Some(b) = balance(prj, e).filter(|b| b.state(limit) == BalanceState::Unequal) else { return };
+    let [upper, lower, apart] = [b.upper, b.lower, b.difference().unwrap_or(0.0)].map(|v| format!("{v:.0}"));
+    let mut text = if b.upper > b.lower {
+        tr_fmt!("{}: unequal power loss, {} W in the upper half and {} W in the lower half ({} % apart, limit {} %): move devices down", e.name, upper, lower, apart, limit)
+    } else {
+        tr_fmt!("{}: unequal power loss, {} W in the upper half and {} W in the lower half ({} % apart, limit {} %): move devices up", e.name, upper, lower, apart, limit)
+    };
+    if !b.without_data.is_empty() {
+        text = format!("{text}. {}", tr_fmt!("Not counted, no power loss data: {}", b.without_data.join(", ")));
+    }
+    push(CheckKind::Thermal, Severity::Info, b.items, text);
+}
+
 /// Device tag or what the item is (of the id of a mounting plane: its name).
 pub fn item_name(e: &Enclosure, id: u64) -> String {
     e.item(id)
@@ -472,6 +489,7 @@ pub fn validate(prj: &Project, e: &Enclosure) -> Vec<Finding> {
             ),
         );
     }
+    balance_check(prj, e, rules, &mut push);
     super::manufacturing::check(prj, e, &mut push);
     super::manufacturing::missing_patterns(prj, e, &mut push);
     // Pairs that need a mounting clearance from each other are reported once.
