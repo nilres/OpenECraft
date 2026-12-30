@@ -594,7 +594,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "cable_cores" => check_cable_cores(prj, &an.open, &an.connections),
         "core_count_mismatch" => check_core_count(prj),
         "conflicting_definition_points" => [openecraft_core::conndef::conflicts(prj, &an.open), openecraft_core::conndef::drawn_plans(prj, &an.connections)].concat(),
-        "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open),
+        "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open, &an.routing),
         "structure" => {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
@@ -1194,7 +1194,7 @@ fn the_declared_fluid_and_process_check_gives_the_issues_of_the_full_project() {
         prj.fluid.links.insert("-QM999".into(), vec!["-MB999".into()]);
         let mut cache = QueryDb::default();
         let an = cache.analyse(&prj);
-        let full = check_fluid_and_process(&prj, &an.index, &an.open);
+        let full = check_fluid_and_process(&prj, &an.index, &an.open, &an.routing);
         assert_eq!(cache.checks_mut().issues(&check, &prj, &an).unwrap(), full, "{}", prj.info.name);
         assert!(cache.checks_mut().undeclared().is_empty(), "{:?}", cache.checks_mut().undeclared());
         found += full.len();
