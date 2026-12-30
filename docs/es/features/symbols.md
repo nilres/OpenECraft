@@ -224,6 +224,11 @@ sigue mostrando. Las páginas que lo contienen quedan como están y se copian y 
 coloca, igual que los artículos y macros que lo usan. `list_symbols` lo nombra solo al buscar su clave o nombre exacto, con
 `retired`. Un símbolo retirado en la biblioteca maestra queda retirado en el proyecto con la siguiente sincronización; una
 copia de él (*Duplicar*) no.
+**Eliminar** en el editor de símbolos quita un símbolo que no está colocado (comando `delete_symbol_definition`). Si hay
+artículos del proyecto que lo nombran, en una función, como símbolo propio o en planos de instalación, el editor los lista
+antes y pregunta; el comando los lista en su respuesta (`parts`). Los artículos conservan la clave y lo sustituye el símbolo
+integrado del tipo. Un nombre nuevo (`rename_symbol_definition`) no cambia nada en los artículos, que nombran el símbolo por
+su clave.
 **Reemplazar los N símbolos de este tipo** en ese selector reemplaza todas las
 colocaciones de ese tipo de símbolo en el proyecto (se ignora el factor de escala),
 cada una conserva su escala, en un solo paso de deshacer (`replace_symbol_for_all`); las colocaciones en páginas

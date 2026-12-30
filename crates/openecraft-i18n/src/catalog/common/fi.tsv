@@ -60,6 +60,7 @@ Average illuminance	Keskimääräinen valaistusvoimakkuus
 Barrier	Suojus
 Below	Alapuolella
 Bill of materials	Osaluettelo
+Black	Musta
 Block of the drawing that holds the title block (default: the drawing itself)	Piirustuksen lohko, joka sisältää nimiön (oletus: itse piirustus)
 Bold	Lihavointi
 Bottom	Pohja
@@ -764,6 +765,7 @@ Placed	Sijoitettu
 Placed wire labels	Sijoitetut johdinmerkinnät
 Placement	Sijoittelu
 Placement scheme	Sijoitteluskeema
+Plan symbol	Tasopiirrossymboli
 Plate on stand-offs	Levy välitapeilla
 Plate standoff	Levyn välitappi
 Plinth	Sokkeli
@@ -890,6 +892,7 @@ Resistor	Vastus
 Resolution	Erottelukyky
 Resolution of the scan in dots per inch	Skannauksen tarkkuus pisteinä tuumaa kohden (DPI)
 Responsible for the content	Sisällöstä vastaa
+Restore	Palauta
 Result	Tulos
 Reviewer	Tarkastaja
 Revision	Revisio
@@ -1089,6 +1092,7 @@ The template has no parameter {}	Mallissa ei ole parametria {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli
 Thermal	Lämpö
 Thickest sheet or bar, mm	Paksuin levy tai kisko, mm
+This cannot be undone.	Tätä ei voi kumota.
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tämä sivu ei aseta evästeitä, ei käytä seurantaa eikä lataa mitään muilta palvelimilta.
 This text cannot be typed into	Tähän tekstiin ei voi kirjoittaa
 Thyristor, triac, transistor	Tyristori, triac, transistori
@@ -1187,6 +1191,7 @@ Warning	Varoitus
 Warnings	Varoitukset
 Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
+White	Valkoinen
 Why the message is accepted	Miksi ilmoitus on hyväksytty
 Width	Leveys
 Width (mm)	Leveys (mm)
@@ -1214,6 +1219,7 @@ Zoom in	Lähennä
 Zoom out	Loitonna
 Zs max (Ω)	Zs maks. (Ω)
 access denied	pääsy estetty
+and {} more parts	ja {} osaa lisää
 approved	hyväksytty
 bonded	liitetty
 female	naaras

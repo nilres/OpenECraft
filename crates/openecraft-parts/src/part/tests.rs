@@ -160,3 +160,14 @@ fn a_component_of_a_module_keeps_the_tag_of_its_device() {
     // A part of an assembly alone is written as before.
     assert_eq!(serde_json::to_string(&read[2]).unwrap(), r#"{"number":"A@B","quantity":3.0}"#);
 }
+
+#[test]
+fn a_function_keeps_its_symbol_and_mark_and_one_without_is_written_as_before() {
+    let t = FunctionTemplate { symbol: "user:coil".into(), default: true, ..FunctionTemplate::new(FnKind::Coil, "A1 A2") };
+    assert_eq!(serde_json::from_str::<FunctionTemplate>(&serde_json::to_string(&t).unwrap()).unwrap(), t);
+    // As every version before wrote it.
+    let old = r#"{"kind":"Coil","pins":"A1 A2","description":""}"#;
+    let read: FunctionTemplate = serde_json::from_str(old).unwrap();
+    assert_eq!(read, FunctionTemplate::new(FnKind::Coil, "A1 A2"));
+    assert_eq!(serde_json::to_string(&read).unwrap(), old);
+}

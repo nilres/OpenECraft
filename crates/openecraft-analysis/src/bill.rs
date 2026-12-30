@@ -118,7 +118,7 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
         uses.entry(r.part).or_default().push(Use { tag: r.tag, index, quantity: r.quantity, count });
     }
     let mut out: BTreeMap<String, Vec<Line>> = BTreeMap::new();
-    for (part, g) in bom_groups(prj, &an.index, &an.wiring, &an.connections) {
+    for (part, g) in bom_groups(prj, &an.index, &an.wiring, &an.ends, &an.connections) {
         let data = shown_part(prj, &part);
         let mut line = Line { known: data.is_some(), quantity: g.qty, uses: uses.remove(&part).unwrap_or_default(), components: g.components, ..Default::default() };
         if let Some(p) = data {

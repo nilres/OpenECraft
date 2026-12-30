@@ -5,8 +5,8 @@ use openecraft_core::sample::demo_project;
 
 fn found(prj: &Project) -> (Monitor, Vec<(Severity, String)>) {
     let an = builtin_analysis(prj);
-    let issues = problems(prj, &an.index, &an.wiring, &an.connections);
-    (compare(prj, &an.index, &an.wiring, &an.connections), issues.iter().map(|i| (i.severity, i.message())).collect())
+    let issues = problems(prj, &an.index, &an.wiring, &an.ends, &an.connections);
+    (compare(prj, &an.index, &an.wiring, &an.ends, &an.connections), issues.iter().map(|i| (i.severity, i.message())).collect())
 }
 
 #[test]

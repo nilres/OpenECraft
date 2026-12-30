@@ -1572,7 +1572,7 @@ thread_local! {
 }
 
 /// Counts a read that goes through all symbols of a project, for the tests.
-fn walked() {
+pub(crate) fn walked() {
     WALKS.with(|n| n.set(n.get() + 1));
 }
 

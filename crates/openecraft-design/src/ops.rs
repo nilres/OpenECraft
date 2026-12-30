@@ -1760,7 +1760,8 @@ pub fn renumber_nested(prj: &mut Project, tags: &BTreeSet<String>, numbered: imp
     use crate::device_boxes::nested_in;
     // The tag of a device comes before those nested in it.
     for outer in tags {
-        let nested: Vec<&String> = tags.iter().filter(|t| nested_in(t, outer) && !rename.contains_key(*t)).collect();
+        // Sorted: the tags that begin with this one follow it.
+        let nested: Vec<&String> = tags.range(outer.clone()..).take_while(|t| t.starts_with(outer.as_str())).filter(|t| nested_in(t, outer) && !rename.contains_key(*t)).collect();
         if nested.is_empty() || (!rename.contains_key(outer) && !numbered(outer)) {
             continue;
         }
@@ -1926,7 +1927,9 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
     for part in &clip.parts {
         if !prj.parts.iter().any(|p| p.number == part.number) {
             let mut part = part.clone();
-            if let Some(key) = library_keys.get(part.symbol.as_str()) { part.symbol = key.clone(); }
+            for symbol in [&mut part.symbol, &mut part.plan_symbol].into_iter().chain(part.functions.iter_mut().map(|f| &mut f.symbol)) {
+                if let Some(key) = library_keys.get(symbol.as_str()) { symbol.clone_from(key); }
+            }
             prj.parts.push(part);
         }
     }

@@ -1593,13 +1593,22 @@ impl Ends {
     /// The ends of the connections of a project, cable cores included.
     pub fn new(prj: &Project, conns: &[crate::netlist::Connection]) -> Ends {
         let ends = Ends::of(conns.iter().filter(|c| c.joint.is_empty()).map(|c| (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b), c.cross_section.clone())));
-        let mut given: HashMap<String, Vec<(String, WireEnds)>> = HashMap::new();
-        for c in conns.iter().filter(|c| c.joint.is_empty() && !c.ends.given.is_unset()) {
-            let [a, b] = [c.a, c.b].map(|p| crate::netlist::pin_designation(prj, p));
-            given.entry(a.clone()).or_default().push((b.clone(), c.ends.clone()));
-            given.entry(b).or_default().push((a, c.ends.clone()));
+        let given = conns.iter().filter(|c| c.joint.is_empty() && !c.ends.given.is_unset());
+        ends.with_clamps(crate::panel::clamps(prj, conns)).with_given(given.map(|c| (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b), c.ends.clone())))
+    }
+
+    /// These ends with the clamps of their connection points ([`crate::panel::clamps`]).
+    pub fn with_clamps(self, clamps: HashMap<String, crate::panel::Clamp>) -> Ends {
+        Ends { clamps, ..self }
+    }
+
+    /// These ends with what the class, the potential or the project says about those of the wires (from, to, defaults).
+    pub fn with_given(mut self, wires: impl IntoIterator<Item = (String, String, WireEnds)>) -> Ends {
+        for (from, to, ends) in wires {
+            self.given.entry(from.clone()).or_default().push((to.clone(), ends.clone()));
+            self.given.entry(to).or_default().push((from, ends));
         }
-        Ends { clamps: crate::panel::clamps(prj, conns), given, ..ends }
+        self
     }
 
     /// What the class, the potential or the project says about the end `at` of the wire to `to`.

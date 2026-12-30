@@ -52,6 +52,7 @@ Average illuminance	Iluminância média
 Barrier	Barreira
 Below	Abaixo
 Bill of materials	Lista de materiais
+Black	Preto
 Bold	Negrito
 Bottom	Fundo
 Bottom with removable gland plate	Fundo com placa de entrada de cabos removível
@@ -804,6 +805,7 @@ Reset filter	Redefinir filtro
 Resistor	Resistor
 Resolution	Resolução
 Responsible for the content	Responsável pelo conteúdo
+Restore	Restaurar
 Result	Resultado
 Reviewer	Revisor
 Revision	Revisão
@@ -1074,6 +1076,7 @@ Warning	Aviso
 Warnings	Avisos
 Weather file (EPW)	Arquivo de clima (EPW)
 Weight	Peso
+White	Branco
 Why the message is accepted	Por que a mensagem foi aceita
 Width	Largura
 Width (mm)	Largura (mm)
@@ -1096,6 +1099,7 @@ Yes	Sim
 Yes / no	Sim / não
 Zs max (Ω)	Zs máx (Ω)
 access denied	acesso negado
+and {} more parts	e mais {} peças
 approved	aprovado
 bonded	equipotencializado
 female	fêmea

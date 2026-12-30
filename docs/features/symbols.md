@@ -200,6 +200,10 @@ center, its favorites and Replace symbol leave it out, also when its exact name 
 lists it. The pages that place it stay as they are and are copied and pasted, a command that names its key places it, and
 so do the parts and macros that use it. `list_symbols` names it only when asked for its exact key or name, with `retired`. A symbol retired in the
 master library is retired in a project with the next sync; its own copy of it (*Duplicate*) is not retired.
+**Delete** in the symbol editor removes a symbol that is not placed (command `delete_symbol_definition`). When parts of the
+project name it, by a function, as their own symbol or on installation plans, the editor lists them first and asks; the
+command lists them in its answer (`parts`). The parts keep the key, and the built-in symbol of the kind stands in. A new name
+(`rename_symbol_definition`) changes nothing on the parts, which name the symbol by its key.
 **Replace all N symbols of this type** in that picker replaces every placement of
 that symbol type in the project instead (a scale factor is passed over), each
 keeping its scale, in one undo step (`replace_symbol_for_all`); placements on released pages, on pages

@@ -134,6 +134,45 @@ pub fn strip_tags(prj: &Project) -> Vec<String> {
     v
 }
 
+/// How many designations of terminals and spare terminals each strip of the project ([`strip_tags`]) has to be marked with:
+/// the elements of its [`strip_layout`] that are terminals, counted without looking up their parts.
+pub fn marked_terminals(prj: &Project) -> std::collections::HashMap<String, usize> {
+    let table = prj.symbol_table();
+    let terminal = |s: &&SymbolInst| !s.tag.is_empty() && table.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal);
+    let mut out: std::collections::HashMap<String, usize> = prj.strips.keys().map(|tag| (tag.clone(), 0)).collect();
+    for s in prj.pages.iter().flat_map(|p| &p.symbols).filter(terminal) {
+        if !out.contains_key(s.tag.as_str()) {
+            out.insert(s.tag.clone(), 0);
+        }
+    }
+    let mut lists = terminals_where(prj, |tag| out.contains_key(tag));
+    // Those on no page yet, as in `all_terminals`.
+    let off: std::collections::BTreeSet<&str> = prj.unplaced_functions().map(|s| s.tag.as_str()).collect();
+    for strip in off.into_iter().filter(|tag| out.contains_key(*tag)) {
+        let list = lists.entry(strip.to_string()).or_default();
+        list.extend(unplaced_terminals(prj, strip));
+        sort_terminals(prj, list);
+    }
+    for (strip, count) in &mut out {
+        let list = lists.get(strip).map_or(&[][..], Vec::as_slice);
+        let on: Vec<Option<u64>> = (0..list.len()).map(|i| base_of(prj, list, i)).collect();
+        // As in `terminal_blocks`: the bottom terminals, then those on a block that is not there.
+        let mut bases = std::collections::HashSet::new();
+        for (t, _) in list.iter().zip(&on).filter(|(_, b)| b.is_none()) {
+            bases.insert(t.id);
+            *count += usize::from(!(if t.level > 1 { &t.label } else { &t.key }).is_empty());
+        }
+        for (t, b) in list.iter().zip(&on) {
+            if b.is_some_and(|b| !bases.contains(&b)) {
+                bases.insert(t.id);
+                *count += usize::from(!t.label.is_empty());
+            }
+        }
+        *count += prj.strips.get(strip).map_or(0, |d| d.spares as usize);
+    }
+    out
+}
+
 /// The terminal a symbol is, on any page; none for another symbol.
 pub fn terminal_at(prj: &Project, page: usize, sym: usize) -> Option<Terminal> {
     let s = prj.pages.get(page)?.symbols.get(sym).filter(|s| is_terminal(prj, s))?;

@@ -1789,4 +1789,7 @@ fn a_voltmeter_between_two_fuses_leads_nowhere() {
     k.part("-F2", FnKind::Breaker1, "1 2", |p| p.current = "15 A".into());
     k.part("-E1", FnKind::Heater, "1 2", |p| p.current = "8 A".into());
     assert_eq!(found(&k), []);
+    // A copy of the symbol in the project measures too.
+    own_symbol(&mut k, "voltmeter", true);
+    assert_eq!(found(&k), []);
 }

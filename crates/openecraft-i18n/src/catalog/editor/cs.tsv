@@ -269,6 +269,7 @@ Appearance	Vzhled
 Append to the open symbol	Připojit k otevřenému symbolu
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Platí pro všechny vodiče tohoto spojení; automatické číslování zachová ruční čísla
 Applies to report pages, the PDF and the print export.	Platí pro stránky výkazů, PDF a export pro tisk.
+Applies to the whole project, as in Connections › Cross references	Platí pro celý projekt, jako ve Spojení › Křížové odkazy
 Apply conditions	Použít podmínky
 Apply connection definitions	Použít definice spojení
 Apply designations	Převzít označení
@@ -569,6 +570,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Klikněte na jeho místo v situačním plánu
 Click where the air-termination rods go on the roofs in the site plan	Klikněte v situačním plánu, kde stojí jímací tyče na střechách
 Click where the earth rods go in the site plan	Klikněte v situačním plánu, kde jsou tyčové zemniče
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Klikněte na místo první kopie: další následují ve stejné vzdálenosti · Esc nebo pravé tlačítko zruší
 Click where the macro {} goes	Klikněte, kam patří makro {}
 Click where the middle of a freestanding PV array goes in the site plan	Klikněte v situačním plánu, kde je střed pozemního FV pole
 Click where the middle of a freestanding PV array goes · Esc: stop	Klikněte, kde je střed pozemního FV pole · Esc: konec
@@ -757,6 +759,8 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Import DXF se nezdařil: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importováno jako stránka {}: prvky výkresu: {}, texty: {}
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importováno jako stránka {}: prvky výkresu: {}, texty: {} (neimportováno: {})
+Dark grey	Tmavě šedá
+Dark grid	Tmavý rastr
 Dash-dot	Čerchovaná
 Dashed	Čárkovaná
 Data of the project: {}	Data projektu: {}
@@ -809,6 +813,7 @@ Delete template	Odstranit šablonu
 Delete the group	Odstranit skupinu
 Delete the layer; its items move to the default layer	Odstranit vrstvu; její objekty se přesunou do výchozí vrstvy
 Delete the property and all its values	Odstranit vlastnost se všemi hodnotami
+Delete the symbol {}?	Smazat symbol {}?
 Delete this workspace	Odstranit tento pracovní prostor
 Delete variant	Odstranit variantu
 Delete zone	Smazat zónu
@@ -885,6 +890,7 @@ Distance	Vzdálenost
 Distance from devices, rails and busbars	Vzdálenost od přístrojů, lišt a přípojnic
 Distance from the edge	Vzdálenost od okraje
 Distance from the last page before the block; 1: the next number	Odstup od poslední stránky před blokem; 1: další číslo
+Distance in mm	Vzdálenost v mm
 Distance of signals and fluids from power	Vzdálenost signálů a tekutin od silových obvodů
 Distance of the opening from the left end of the wall, seen from inside the room	Vzdálenost otvoru od levého konce stěny při pohledu z místnosti
 Distance of the points	Vzdálenost bodů
@@ -1230,6 +1236,7 @@ Fullest stretch	Nejplnější úsek
 Function properties	Vlastnosti funkce
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Text funkce pro funkce v tomto sloupci, které nemají vlastní (seznam přístrojů, schémata svorek, konektorů a PLC)
 Function texts	Texty funkcí
+Function {}	Funkce {}
 Functions of the parts	Funkce artiklů
 Functions of the project data not placed yet	Funkce dat projektu, které ještě nejsou umístěny
 Furniture	Nábytek
@@ -1429,6 +1436,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Ve filtrovaných řádcích
 In the middle of the first wire	Uprostřed prvního vodiče
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Uprostřed přední nebo pravé střešní plochy, na ploché střeše skloněné dopředu; přesuňte jej na místo
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	V editoru stránek, editoru symbolů, půdorysu a pohledu na pole; nikdy se netiskne ani neexportuje
 In the project	V projektu
 In the structure of the current page	Ve struktuře aktuální stránky
 Include manually set numbers	Zahrnout ručně zadaná čísla
@@ -1539,6 +1547,7 @@ Labeling scheme	Schéma popisování
 Labels side by side	Štítky vedle sebe
 Landscape	Na šířku
 Large dot	Velká tečka
+Large points	Velké body
 Larger texts and buttons for a touch screen at the workbench	Větší texty a tlačítka pro dotykovou obrazovku u pracovního stolu
 Larger than the drawing area of the page ({} x {} mm)	Větší než kreslicí plocha stránky ({} x {} mm)
 Largest	Největší
@@ -1592,6 +1601,8 @@ Level {} added to building {}; new rooms go onto it	Podlaží {} přidáno do bu
 Level {} of building {}	Podlaží {} budovy {}
 Levels	Podlaží
 Library files changed by another program were applied ({}): {}	Byly použity soubory knihovny změněné jiným programem ({}): {}
+Light grey	Světle šedá
+Light grid	Světlý rastr
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Výpočet osvětlení: místnosti podlaží s jejich svítidly a vypočtená osvětlenost jako mapa
 Lighting data	Data osvětlení
 Lighting results	Výsledky osvětlení
@@ -1703,6 +1714,8 @@ Measured	Naměřeno
 Measures against common cause failure (at least 65 points)	Opatření proti poruchám se společnou příčinou (alespoň 65 bodů)
 Mechanics	Mechanika
 Median illuminance outside	Medián venkovní osvětlenosti
+Medium grid	Střední rastr
+Medium points	Střední body
 Merge a symbol library file	Sloučit soubor knihovny symbolů
 Merge devices	Sloučit přístroje
 Merged with the parts already known: {}	Sloučeno s již známými díly: {}
@@ -2283,6 +2296,7 @@ Place in the site plan	Umístit v situačním plánu
 Place text	Umístit text
 Place the georeferenced point everything is measured from	Umístit georeferencovaný bod, od kterého se vše měří
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umístěte georeferencovaný bod zařízení do situačního plánu; jeho souřadnice se zadávají v panelu Budovy, každý bod se pak měří od něj
+Place with the mouse	Umístit myší
 Place {} devices in a row	Umístit {} přístrojů v řadě
 Placed by hand	Umístěno ručně
 Placed by hand; choosing a side places them anew.	Umístěno ručně; volba strany je umístí znovu.
@@ -2594,7 +2608,6 @@ Reset to automatic placement	Obnovit automatické umístění
 Reset to level above	Obnovit z vyšší úrovně
 Reset to standard	Obnovit standardní nastavení
 Restart and update	Restartovat a aktualizovat
-Restore	Obnovit
 Restore down	Obnovit
 Restored as it was last saved	Obnoveno v naposledy uloženém stavu
 Restored without the changes of the other side of the merge: the copy has both sides	Obnoveno bez změn druhé strany sloučení: kopie obsahuje obě strany
@@ -2953,6 +2966,7 @@ Slat distance	Vzdálenost lamel
 Slat width	Šířka lamel
 Slot depth	Hloubka drážky
 Slots	Sloty
+Small points	Malé body
 Smallest	Nejmenší
 Smallest cross-section of control circuits	Nejmenší průřez řídicích obvodů
 Smallest cross-section of power circuits	Nejmenší průřez silových obvodů
@@ -3194,6 +3208,7 @@ The devices do not fit onto the rail	Přístroje se na lištu nevejdou
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Přístroje simulace s jejich stavem, napětím a proudem a scénáře projektu
 The dictionary is empty: collect the texts from the project.	Slovník je prázdný: shromážděte texty z projektu.
 The differences changed meanwhile	Rozdíly se mezitím změnily
+The direction only counts with Chain	Směr platí jen s volbou Řetěz
 The disk image could not be opened	Obraz disku se nepodařilo otevřít
 The distance must be a finite number	Vzdálenost musí být konečné číslo
 The door seen from the front: door devices and cutouts	Dveře zepředu: přístroje ve dveřích a výřezy
@@ -3292,6 +3307,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	Stránky jsou již v pořadí svého označení
 The pages it generated stay	Stránky, které vytvořil, zůstanou
 The pages, page templates, plot frames and page types that chose it get the default	Stránky, šablony stránek, rámečky výkresů a typy stránek, které ho zvolily, dostanou výchozí
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	Papír stránek, formulářů a rozložení rozváděče na obrazovce, ve světlém i tmavém motivu; tmavé listy mají světlé čáry. Tisk a exporty zůstávají na bílém papíře
 The part of the placed symbol could not be assigned.	Artikl umístěného symbolu nelze přiřadit.
 The part picture is no longer in the symbol	Obrázek artiklu už není v symbolu
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Databázi artiklů sdílejí všechny projekty. Artikly se zkopírují do projektu, když jsou přiřazeny k přístroji.
@@ -3390,6 +3406,7 @@ The share of the light the glass lets through (light transmittance)	Podíl svět
 The share of the light the slats reflect	Podíl světla, který lamely odrážejí
 The share of the opening its frame and bars take	Podíl otvoru, který zabírá jeho rám a příčky
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Podíl pracovní roviny, kde samotné denní světlo stačí alespoň v polovině hodin využití
+The short and long names of the manufacturers and suppliers	Krátké a dlouhé názvy výrobců a dodavatelů
 The side of {} is open	Strana {} je otevřená
 The standard {} has a macro of this name: that one is inserted.	Norma {} má makro tohoto názvu: vloží se to z normy.
 The standard {} has a template of this name: choose another name	Norma {} má šablonu tohoto názvu: zvolte jiný název
@@ -3432,10 +3449,12 @@ Theme	Motiv
 There are several planned devices {} in the segment: change the tag of one of them	V segmentu je několik plánovaných přístrojů {}: změňte označení jednoho z nich
 There are several segments {}: rename one of them	Existuje několik segmentů {}: jeden z nich přejmenujte
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Tyto volby byly zkopírovány bez podmínky konfigurátoru, kterou cíl nemá nebo nesplňuje: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Tyto artikly projektu uvádějí tento symbol. Bez něj ho nahradí vestavěný symbol daného druhu:
 These settings are edited in their panes:	Tato nastavení se upravují v jejich panelech:
 They stay and shine with the field; otherwise the field takes their place	Zůstávají a svítí spolu s polem; jinak pole zaujme jejich místo
 They stay kept and are tried again at the next start.	Zůstanou uložené a při příštím spuštění se zkusí načíst znovu.
 Thickness	Tloušťka
+Thin lines	Tenké čáry
 Thinner air needs more air flow	Řidší vzduch vyžaduje větší průtok vzduchu
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Tento výkres není exportované razítko. Nejprve některé exportujte jako DXF nebo DWG, vložte do něj v programu CAD své vlastní a tento soubor importujte.
 This editor has the project open: close it, then try again	Tento editor má projekt otevřený: zavřete jej a zkuste to znovu

@@ -52,6 +52,7 @@ Average illuminance	Medelbelysningsstyrka
 Barrier	Skydd
 Below	Nedanför
 Bill of materials	Stycklista
+Black	Svart
 Bold	Fet
 Bottom	Botten
 Bottom with removable gland plate	Botten med avtagbar genomföringsplåt
@@ -804,6 +805,7 @@ Reset filter	Återställ filter
 Resistor	Motstånd
 Resolution	Upplösning
 Responsible for the content	Ansvarig för innehållet
+Restore	Återställ
 Result	Resultat
 Reviewer	Granskare
 Revision	Revision
@@ -1074,6 +1076,7 @@ Warning	Varning
 Warnings	Varningar
 Weather file (EPW)	Väderfil (EPW)
 Weight	Vikt
+White	Vit
 Why the message is accepted	Varför meddelandet godkänns
 Width	Bredd
 Width (mm)	Bredd (mm)
@@ -1096,6 +1099,7 @@ Yes	Ja
 Yes / no	Ja / nej
 Zs max (Ω)	Zs max (Ω)
 access denied	åtkomst nekad
+and {} more parts	och {} artiklar till
 approved	godkänd
 bonded	ansluten
 female	hona

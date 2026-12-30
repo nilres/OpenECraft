@@ -52,6 +52,7 @@ Average illuminance	Ortalama aydınlık şiddeti
 Barrier	Bariyer
 Below	Altta
 Bill of materials	Malzeme listesi
+Black	Siyah
 Bold	Kalın
 Bottom	Taban
 Bottom with removable gland plate	Sökülebilir rakor plakalı taban
@@ -804,6 +805,7 @@ Reset filter	Filtreyi sıfırla
 Resistor	Direnç
 Resolution	Çözünürlük
 Responsible for the content	İçerikten sorumlu
+Restore	Geri yükle
 Result	Sonuç
 Reviewer	İncelemeci
 Revision	Revizyon
@@ -1075,6 +1077,7 @@ Warning	Uyarı
 Warnings	Uyarılar
 Weather file (EPW)	Hava durumu dosyası (EPW)
 Weight	Ağırlık
+White	Beyaz
 Why the message is accepted	Mesajın neden kabul edildiği
 Width	Genişlik
 Width (mm)	Genişlik (mm)
@@ -1097,6 +1100,7 @@ Yes	Evet
 Yes / no	Evet / hayır
 Zs max (Ω)	Zs maks. (Ω)
 access denied	erişim reddedildi
+and {} more parts	ve {} parça daha
 approved	onaylandı
 bonded	kuşaklandı
 female	dişi

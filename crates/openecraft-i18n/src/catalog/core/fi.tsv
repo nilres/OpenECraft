@@ -1441,6 +1441,7 @@ Macro {} comes from standard {}, further down the list than {}	Makro {} tulee st
 Macro {} has no variant {}	Makrolla {} ei ole muunnelmaa {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Päivitä kehys ensin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Kehyksen päivitys piirtää sen sijaan standardin {} makron
+Macros {} and {} have the same item number {}	Makroilla {} ja {} on sama nimikenumero {}
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
 Main bonding	Suojapotentiaalintasaus
@@ -3432,7 +3433,6 @@ a part file with variants belongs in a parts folder, not in a project	osatiedost
 above	ylhäällä
 accepted	hyväksytty
 added	lisätty
-and {} more parts	ja {} osaa lisää
 and {} more task areas	ja {} tehtäväaluetta lisää
 another sender took over the lock	toinen lähettäjä otti lukon haltuunsa
 auto: {} (cable {})	auto: {} (kaapeli {})

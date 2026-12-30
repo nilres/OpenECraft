@@ -95,13 +95,6 @@ pub fn data_number(part: &Part, name: &str) -> Option<f32> {
     crate::parts::length_mm(&part.data_value(name)?)
 }
 
-/// First number of a part data value that is no length ("60 kg" → 60), without its unit.
-pub fn plain_number(part: &Part, name: &str) -> Option<f32> {
-    let v = part.data_value(name)?;
-    let num: String = v.chars().take_while(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '-' | '+')).collect();
-    num.replace(',', ".").parse().ok()
-}
-
 /// Free space an item needs around it, from its part data, mm.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Clearances {
