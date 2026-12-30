@@ -271,12 +271,12 @@ pub fn designation_number(s: &SymbolInst, pin: usize) -> Option<u32> {
 }
 
 /// [`designation_number`] by the label of the symbol in the library, for designations that say nothing (`IN`, `A`).
-/// A pole that is named the neutral one is not one of a phase.
-fn label_number(s: &SymbolInst, pin: usize) -> Option<u32> {
+/// A pole that is named the neutral one is not one of a phase. `key`: the shipped symbol it is or is a copy of.
+fn label_number(key: &str, s: &SymbolInst, pin: usize) -> Option<u32> {
     if joined::neutral_pole(s, pin) {
         return None;
     }
-    pole_number(crate::symbols::builtin(&s.sym)?.pins.get(pin)?.label)
+    pole_number(crate::symbols::builtin(key)?.pins.get(pin)?.label)
 }
 
 /// The designation is that of a pole.
@@ -360,7 +360,7 @@ fn unknown_kinds(prj: &Project, nl: &Netlist) -> Vec<(IssueText, (usize, u64))> 
 /// The function definition of the symbol passes the current and has pairs of its own that
 /// do not fit it ([`crate::functions::fitting_pairs`]): they are not used.
 pub fn unfitting_pairs(prj: &Project, s: &SymbolInst) -> bool {
-    crate::functions::of_symbol(prj, s).is_some_and(|d| crate::functions::passes_through(d.kind) && !crate::functions::fitting_pairs(prj, d))
+    crate::functions::meant_by(prj, s).is_some_and(|d| crate::functions::passes_through(d.kind) && !crate::functions::fitting_pairs(prj, d))
 }
 
 /// The conductor passes through from `pin` to this one, whatever the kind of the device:
@@ -381,10 +381,12 @@ pub fn partner_pin(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
     if let Some(j) = primary_partner(prj, s, pin) {
         return Some(j);
     }
-    [designation_number, label_number].iter().find_map(|number| {
-        let d = number(s, pin)?;
+    let origin = prj.origin_symbol(&s.sym);
+    [false, true].into_iter().find_map(|by_label| {
+        let number = |pin: usize| if by_label { label_number(origin, s, pin) } else { designation_number(s, pin) };
+        let d = number(pin)?;
         let partner = if d % 2 == 1 { d + 1 } else { d - 1 };
-        (0..s.pins.len()).find(|&j| number(s, j) == Some(partner))
+        (0..s.pins.len()).find(|&j| number(j) == Some(partner))
     })
 }
 
@@ -398,12 +400,19 @@ pub struct FeedSides {
     /// The connection points (symbol, point) the potential reaches first and those behind them, whatever they are named.
     entered: BTreeSet<(u64, usize)>,
     left: BTreeSet<(u64, usize)>,
+    /// The project's own symbols that are copies, with the keys of what they are copies of.
+    copies: BTreeMap<String, String>,
 }
 
 impl FeedSides {
     /// Ids of the symbols fed at their even connection points.
     pub fn at_even(&self) -> &BTreeSet<u64> {
         &self.even
+    }
+
+    /// The symbol `key` is or is a copy of ([`Project::origin_symbol`]).
+    fn origin<'a>(&'a self, key: &'a str) -> &'a str {
+        self.copies.get(key).map_or(key, String::as_str)
     }
 
     /// The drawing tells the side this symbol is fed at.
@@ -434,7 +443,7 @@ pub(crate) fn supply_output(prj: &Project, s: &SymbolInst, pin: usize) -> bool {
         _ => return false,
     }
     let second = (0..s.pins.len()).any(|i| name(i) == "L+'");
-    match crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym) {
+    match prj.origin_symbol(&s.sym) {
         "psu_bidir" => false,
         "psu_dcac" => name(pin) == "L",
         _ => name(pin) == "L+'" || (plus(pin) && !second && (0..s.pins.len()).filter(|&i| plus(i)).count() == 1),
@@ -444,6 +453,11 @@ pub(crate) fn supply_output(prj: &Project, s: &SymbolInst, pin: usize) -> bool {
 /// The connection point is the minus of a power supply: the return of what it feeds.
 pub(crate) fn supply_minus(prj: &Project, s: &SymbolInst, pin: usize) -> bool {
     s.pins.get(pin).is_some_and(|p| matches!(p.trim(), "M" | "M'" | "-")) && kind_of(prj, s) == Some(FnKind::PowerSupply)
+}
+
+/// The keys of the project's own symbols with those of the symbols they are copies of.
+fn copies_of(prj: &Project) -> BTreeMap<String, String> {
+    prj.own_symbols().into_iter().map(|u| (u.key.clone(), prj.origin_symbol(&u.key).to_string())).filter(|(key, origin)| key != origin).collect()
 }
 
 /// Which symbols are fed at their even connection points (drawn with
@@ -461,7 +475,7 @@ pub fn fed_at_even(prj: &Project, nl: &Netlist) -> FeedSides {
     // Many supplies feed one net: each net once.
     let mut seen: BTreeSet<usize> = BTreeSet::new();
     queue.retain(|&n| seen.insert(n));
-    let mut out = FeedSides { even: BTreeSet::new(), fed: BTreeSet::new(), entered: BTreeSet::new(), left: BTreeSet::new() };
+    let mut out = FeedSides { even: BTreeSet::new(), fed: BTreeSet::new(), entered: BTreeSet::new(), left: BTreeSet::new(), copies: copies_of(prj) };
     while let Some(n) = queue.pop_front() {
         #[cfg(test)]
         step(nl.nets[n].pins.len());
@@ -471,7 +485,7 @@ pub fn fed_at_even(prj: &Project, nl: &Netlist) -> FeedSides {
                 continue;
             }
             let Some(j) = through_partner(prj, s, p.pin) else { continue };
-            if let Some(d) = designation_number(s, p.pin).or_else(|| label_number(s, p.pin)) {
+            if let Some(d) = designation_number(s, p.pin).or_else(|| label_number(prj.origin_symbol(&s.sym), s, p.pin)) {
                 if out.fed.insert(s.id) && d % 2 == 0 {
                     out.even.insert(s.id);
                 }
@@ -494,7 +508,7 @@ pub fn fed_at_even(prj: &Project, nl: &Netlist) -> FeedSides {
 /// not tell): the odd designations, the even ones of a device fed at them
 /// (`turned`, [`fed_at_even`]). Without a number the label of the symbol tells it where a potential feeds the device.
 pub fn on_line_side(s: &SymbolInst, pin: usize, turned: &FeedSides) -> Option<bool> {
-    designation_number(s, pin).or_else(|| label_number(s, pin).filter(|_| turned.knows(s))).map(|d| (d % 2 == 1) != turned.even.contains(&s.id))
+    designation_number(s, pin).or_else(|| label_number(turned.origin(&s.sym), s, pin).filter(|_| turned.knows(s))).map(|d| (d % 2 == 1) != turned.even.contains(&s.id))
 }
 
 /// Nets (of the netlist with bridged terminals) behind a protective device symbol:

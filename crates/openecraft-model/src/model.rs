@@ -196,6 +196,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
+/// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
+/// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own

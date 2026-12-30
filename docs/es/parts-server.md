@@ -504,7 +504,7 @@ servidor de artículos compartido. OpenECraft no está afiliado a EPLAN.
   artículos marcados y la comprobación de actualizaciones los cargan en una sola petición.
   La comprobación de actualizaciones compara solo los artículos que proceden del portal; un
   número de artículo aislado se encuentra con una búsqueda exacta.
-- Los fabricantes se filtran por su nombre corto, los grupos de productos por el
+- Los fabricantes se filtran por su nombre corto (`SIE`; uno conocido se muestra como `Siemens`), los grupos de productos por el
   identificador de la entrada del catálogo de EPLAN: (grupo de productos genérico + 1) ·
   10⁸ + (grupo de productos + 1) · 10⁴ + (subgrupo + 1), p. ej. `200050000` para
   electrotecnia / conectores.

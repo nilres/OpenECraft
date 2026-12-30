@@ -130,7 +130,7 @@ pub fn right(name: &str) -> Option<FunctionRight> {
         "pin_library_revision" | "set_library_follow" | "set_library_master" | "copy_symbol_for_all" | "update_macro" | "update_panel_macro" | "rename_property_scheme" | "delete_property_scheme" | "save_page_template" | "copy_page_template" | "delete_page_template" | "set_revision_index_scheme" | "set_numbering_scheme" | "set_comparison_scheme" => EditLibrary,
         "set_title_block" | "title_block_from_dxf" | "rename_title_block" | "delete_title_block" | "set_default_title_block" => EditLibrary,
         "select_part" | "set_part_mounting" | "set_part_macro" | "set_part_function" | "set_part_variant_default" | "remove_part_variant" | "select_variants" | "set_part_data" | "apply_cable_part" | "select_line" | "set_harness_part" | "set_part_photometry" | "add_device_part" | "set_device_part_quantity" | "add_accessory" | "add_accessories" | "set_accessory_list" | "set_part_accessory" | "remove_part_accessory" | "replace_part" | "save_project_part" | "delete_project_part" | "replace_device_part" | "remove_device_part" | "assign_part" | "define_plug" | "set_plug_contacts" => EditParts,
-        "generate_meter_cabinet" | "generate_lines" | "generate_from_specification" | "run_report_definition" | "continue_report_page" => Generate,
+        "generate_meter_cabinet" | "generate_configuration" | "generate_lines" | "generate_from_specification" | "run_report_definition" | "continue_report_page" => Generate,
         "set_revision_marking" | "edit_revision" | "delete_revision" | "lock_page" | "lock_pages" | openecraft_core::model::protection::SET_PROTECTION => Release,
         "import_symbols" | "edit_builtin_symbol" | "import_forms" | "import_page_templates" | "import_plot_styles" | "import_check_scheme" | "import_eplan_symbols" | "import_property_library" | "title_block_from_file" | "add_title_block_image" => EditLibrary,
         "import_parts" | "import_photometry" => EditParts,
@@ -374,7 +374,7 @@ pub const TYPED: &[&str] = &[
     "set_pct_loop", "delete_pct_loop",
     "add_room", "set_room", "set_room_outline", "set_room_wall", "add_inner_wall", "set_inner_wall", "place_in_room", "add_wall_profile", "add_wall_opening",
     "set_wall_opening", "mount_on_wall", "add_pipe_run",
-    "list_harnesses", "create_harness", "edit_harness", "delete_harness", "assign_harness", "harness_data", "harness_topology", "store_harness_topology", "clear_harness_topology", "set_harness_node", "set_harness_segment", "set_harness_protection", "set_harness_fixing",
+    "list_harnesses", "create_harness", "edit_harness", "delete_harness", "assign_harness", "harness_data", "harness_topology", "store_harness_topology", "clear_harness_topology", "place_harness", "release_harness", "set_harness_node", "set_harness_segment", "set_harness_protection", "set_harness_fixing",
     "set_harness_end", "set_harness_part", "set_harness_line",
     "set_frame", "delete_frame", "set_reference_drawing", "delete_reference_drawing", "insert_reference_drawing", "update_reference_drawing", "set_default_frame", "set_title_block", "rename_title_block", "delete_title_block", "set_default_title_block", "set_cover_logo", "set_stamp",
     "save_page_template", "delete_page_template", "copy_page_template", "edit_cover_layout",
@@ -386,7 +386,7 @@ pub const TYPED: &[&str] = &[
     "list_strips", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_terminal_part", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
     "list_macro_boxes", "get_configuration", "made_by", "show_component_tree", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
-    "set_option", "delete_option", "add_rule", "delete_rule", "list_config_instances", "create_config_instance", "set_config_values", "pin_component", "delete_config_instance", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
+    "set_option", "delete_option", "add_rule", "delete_rule", "convert_configurator", "list_config_instances", "create_config_instance", "set_config_values", "pin_component", "generate_configuration", "detach_generated", "delete_config_instance", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
     "rename_device", "delete_device", "rename_symbol_device", "renumber_devices", "device_tags", "next_device_tag",
     "open_templates", "unpaired_functions", "place_open_template",
     // electrical, field, grid, installation

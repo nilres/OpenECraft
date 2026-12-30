@@ -1067,6 +1067,8 @@ mit ihrer ganzen Leitung in einen Kabelbaum. `create_harness` (`tag`, sonst das 
 `edit_harness` (`tag`, `description`, `part`, `length`) und `delete_harness` legen einen Kabelbaum an, ändern und löschen
 ihn; `assign_harness` (`harness`, `connections`) nimmt Verbindungen in ihn auf, jede mit ihren beiden Enden
 (`-S1:13|-K1:A1`) oder ihrem Schlüssel und durch Semikolon getrennt, und nimmt sie mit leerem `harness` heraus.
+`place_harness` (`harness`, `enclosure`) legt einen Kabelbaum in ein Gehäuse, sodass seine gespeicherte Topologie sich
+mit ihm bewegt und die Knoten seiner Steckverbinder auf ihren Geräten stehen, und `release_harness` nimmt ihn wieder heraus.
 Die Nummer einer Verbindung steht auf ihren Definitionspunkten (gesetzte Punkte zuerst: auf
 einer Verbindung zwischen zwei Anschlüssen der entlang der Leiter näher an ihrer Quelle,
 sonst die kleinste ID); die Prüfung `conflicting_definition_points` meldet eine Verbindung,
@@ -1430,7 +1432,37 @@ genannte bleiben. `pin_component` (`instance`, `path`, `pin`: `on`, `off`, `deta
 entscheidet für eine Komponente. Diese Befehle und `list_config_instances` antworten mit `id`,
 `name`, `macro`, `values`, `structure`, `section`, `pins`, `components` (wie viele eingeschaltet
 sind) und `errors` (`path` und `error`); `show_component_tree` mit `instance` anstelle des Makros
-gibt den ganzen Baum. `delete_config_instance` löscht die Konfiguration. Jeder ist ein Schritt.
+gibt den ganzen Baum. `generate_configuration` (`instance`, `replace`, `dry_run`) lässt die Seiten der Konfiguration
+folgen und antwortet mit `inserted`, `changed` und `deleted` (`path`, `page` und `id`),
+`conflicts` (dasselbe mit `reason`, dem Grund: Seiten, die bleiben, wie sie sind, und von Hand
+geänderte Symbole, Texte und Seitenbeschreibungen auf Seiten, die folgen, mit `child`, dem
+Schlüssel im Makro, `item`, der ID, und `name`), `replaced` (was `replace` überschrieben hat, siehe unten), `kept_devices`
+(Kennzeichen der Betriebsmittel und Kabel gelöschter Seiten, deren Daten von Hand geändert wurden
+und bleiben) und `errors`. Mit `dry_run` ist die Antwort dieselbe, und nichts wird geändert;
+`batch` mit `dry_run` listet die Änderungen jedes Objekts auf. `made_by`
+antwortet für eine solche Seite mit `instance`, `configuration` (ihrem Namen) und `path` anstelle
+von `rule` und `number`. `delete_config_instance` (`instance`, `pages`: `keep` oder `delete`,
+nötig, wenn es erzeugte Seiten gibt) löscht die Konfiguration und antwortet mit deren Namen. Jeder
+ist ein Schritt.
+
+`replace` ist eine Liste dessen, was wieder wie erzeugt sein soll, obwohl es von Hand geändert
+wurde: IDs von Seiten, Symbolen und Texten oder Einträge aus `conflicts`, wie sie sind (`id`, die
+Seite, und `child`; ein leeres `child` ist die Beschreibung, keines die Seite als Ganzes). Jeder
+Eintrag von `replaced` hat `path`, `page`, `id`, `kind` (`page`: gelöscht mit dem, was darauf war;
+`child`: ein Symbol, ein Text oder die Beschreibung; `item`: ein anderes Element; `data`: die Daten
+eines Betriebsmittels oder Kabels), `child`, `item`, `name` und `was`, die früheren Werte der
+Felder und Eigenschaften, die anders waren (leer bei Gelöschtem). Was sich nicht ersetzen lässt, bleibt mit dem Grund in
+`conflicts`. `detach_generated` (`objects`: eine solche Liste) nimmt es in einem Schritt aus dem
+Erzeugten heraus und antwortet mit `detached`: `path`, `page`, `id` und `children`, die
+herausgenommenen Schlüssel, oder null für die Seite, deren Komponente dann auf `detached`
+festgelegt ist.
+
+`convert_configurator` (`library`: die Makrobibliothek mit den Makros der Regeln, entbehrlich,
+wenn das Projekt sie behält, `name`) macht aus den Optionen und Regeln des Konfigurators ein
+Makro und eine Konfiguration und antwortet mit `instance`, `name`, `renamed` (`option` und
+`parameter`: Optionen mit neuem Namen), `kept_options` (jene, die die Bedingung einer
+Projektoption liest), `pages` und `outdated` (`path`, `page` und `id`; Letztere ändert oder
+löscht der nächste Lauf). Eine Ablehnung nennt die Gründe, einen je Zeile.
 
 Das Host-Merkmal `parallel_cable_cores` bestätigt, dass Verbraucher physischer
 Verbindungen getrennte gestaltete parallele Aderwege behalten. Importer müssen den
@@ -1792,7 +1824,7 @@ Der Befehl `edit_routing_path` (Plugin `routing`; `enclosure`, `id` und wahlweis
 
 `preferred` von `edit_routing_path` sowie `closed` und `preferred` von `set_panel_item` (nur Kabelkanäle) legen fest, welche Wege die Verlegung meidet oder für welche sie einen Umweg nimmt; `add_routing_path` und `edit_routing_path` nehmen eine `face` (etwa `door`, `left` oder `plane1a`), auf der `points` und `height` angegeben sind, sonst die Montageplatte. Die drei Felder `RoutingPath::preferred`, `PanelItem::closed` und `PanelItem::preferred` fehlen in der Projektdatei, wenn sie falsch sind (Format 2026.12.27).
 
-Die Befehle `add_route_rule` (Plugin `routing`; `wire` als `from|to`, `through` und `avoid` mit IDs von Kabelkanälen, Verlegewegen und Türübergängen, wahlweise `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) und `remove_route_rule` (`id`) ändern die geordnete Liste der Verlegeregeln, je ein Rückgängig-Schritt; `list_route_rules` gibt die Regeln mit ihren Schritten und Problemen (Roadmap 2.27). Die erste Regel hat den höchsten Vorrang. Die Prüfung `route_rules` meldet jeden übersprungenen Schritt. `route_rules` ist ein neues Feld des Layouts in der Projektdatei, weggelassen, wenn es leer ist (es braucht das Format 2026.12.27, in dem jedes Projekt geschrieben wird): `{"id": 7, "applies_to": {"Route": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Statt `wire` hat eine allgemeine Regel `potential` (ein Name), `class` (`power`, `control` oder `signal`) oder `all` (`cables` oder `wires`), genau eines davon; `list_route_rules` gibt denselben Schlüssel zurück, und in der Projektdatei steht `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` oder `"Wires"` in `applies_to`. Seit dem Format 2026.12.27 steht in der Liste auch, wie ein Weg von Hand verlegt ist: eine Regel mit dem Ziel `{"Route": "<route>"}` (als das `{"Wire": …}` weiterhin gelesen wird), deren Schritte `{"point": {…}}` und `{"beside": {"route": …, "from": {…}, "to": {…}}}` sind. Das Feld `controls` des Layouts behält nur die Lage und die abgesetzten Enden eines Wegs; seine älteren `points`, `slant_end` und `follow` werden gelesen und zu solchen Regeln. Die Befehle für Wege behalten Namen, Parameter und Antworten; `list_route_rules` gibt diese Regeln unter dem Schlüssel `route`, und `edit_route_rule` lehnt sie ab. Eine solche Regel kann mehrere Schritte `beside` haben, in ihrer Reihenfolge: Die Verlegung verläuft neben jeder zwischen deren `from` und `to`, und die automatische Verlegung legt den Weg zwischen zweien; `follow_route` nimmt `stretch` (ab 1) für einen weiteren und gibt die Verlegungen, denen sie weiter folgt, unter `further` zurück. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+Die Befehle `add_route_rule` (Plugin `routing`; `wire` als `from|to`, `through` und `avoid` mit IDs von Kabelkanälen, Verlegewegen und Türübergängen, wahlweise `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) und `remove_route_rule` (`id`) ändern die geordnete Liste der Verlegeregeln, je ein Rückgängig-Schritt; `list_route_rules` gibt die Regeln mit ihren Schritten und Problemen (Roadmap 2.27). Die erste Regel hat den höchsten Vorrang. Die Prüfung `route_rules` meldet jeden übersprungenen Schritt. `route_rules` ist ein neues Feld des Layouts in der Projektdatei, weggelassen, wenn es leer ist (es braucht das Format 2026.12.27, in dem jedes Projekt geschrieben wird): `{"id": 7, "applies_to": {"Route": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Statt `wire` hat eine allgemeine Regel `potential` (ein Name), `class` (`power`, `control` oder `signal`) oder `all` (`cables` oder `wires`), genau eines davon; `list_route_rules` gibt denselben Schlüssel zurück, und in der Projektdatei steht `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` oder `"Wires"` in `applies_to`. Seit dem Format 2026.12.27 steht in der Liste auch, wie ein Weg von Hand verlegt ist: eine Regel mit dem Ziel `{"Route": "<route>"}` (als das `{"Wire": …}` weiterhin gelesen wird), deren Schritte `{"point": {…}}` und `{"beside": {"route": …, "from": {…}, "to": {…}}}` sind. Das Feld `controls` des Layouts behält nur die Lage und die abgesetzten Enden eines Wegs; seine älteren `points`, `slant_end` und `follow` werden gelesen und zu solchen Regeln. Die Befehle für Wege behalten Namen, Parameter und Antworten; `list_route_rules` gibt diese Regeln unter dem Schlüssel `route`, und `edit_route_rule` lehnt sie ab. Eine solche Regel kann mehrere Schritte `beside` haben, in ihrer Reihenfolge: Die Verlegung verläuft neben jeder zwischen deren `from` und `to`, und die automatische Verlegung legt den Weg zwischen zweien; `follow_route` nimmt `stretch` (ab 1) für einen weiteren und gibt die Verlegungen, denen sie weiter folgt, unter `further` zurück. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert. `through` und `avoid` nehmen auch Segmente eines Kabelbaums mit gespeicherter Topologie, als `-WH1:S1` (Roadmap 2.42): Der Schritt ist `{"take": "Through", "segment": 31}` und führt die Drähte, die im Kabelbaum laufen; `closed` von `set_harness_segment` hält alle Drähte aus einem Segment heraus (Format 2026.12.28).
 
 Die Befehle `add_door_crossing` (Plugin `routing`; `enclosure`, `y` und wahlweise `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` und was sich ändert) und `remove_door_crossing` (`enclosure`, `id`) ändern die Übergänge der Türflügel, je ein Rückgängig-Schritt; `list_door_crossings` gibt sie mit ihren Problemen, die auch die Prüfung `door_crossings` meldet (Roadmap 2.27). Drähte, Kabel und die berechnete Länge der Schläuche gehen durch sie: zuerst durch einen für ihre Art oder Klasse, dann durch den nächsten. `leaf` zählt in den Befehlen ab 1. `door_crossings` ist ein neues Feld eines Schranks in der Projektdatei, weggelassen, wenn es leer ist (es braucht das Format 2026.12.27, in dem jedes Projekt geschrieben wird); dort zählt `leaf` ab 0: `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
