@@ -187,9 +187,12 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The newest file format this version reads and writes. 2026.12.30 holds negated and switched-off filters of report
 /// forms ([`forms::RowFilter::negated`], roadmap F14.4), which the builds of 2026.12.28 would apply the plain way round,
-/// the groups of page items ([`Page::groups`], roadmap F02.8), the group a project option is a choice of
-/// ([`options::ModelOption::group`], roadmap F12.6) and the simultaneity factor of the climate settings
-/// ([`climate::Climate::simultaneity`], roadmap F16.18), which they would drop on a save.
+/// arc segments of polylines ([`Shape::arcs`], roadmap F02.8), which they would draw straight, the groups of page items
+/// ([`Page::groups`], roadmap F02.8), the group a project option is a choice of and its sections
+/// ([`options::ModelOption::group`], [`options::ModelOption::sections`], roadmap F12.6), the columns of a report form that
+/// start a new page ([`forms::ReportForm::new_page`], roadmap F14.4), the device a component of a module belongs to
+/// ([`crate::parts::Component::tag`], roadmap F04.13) and the simultaneity factor of the climate settings
+/// ([`climate::Climate::simultaneity`], roadmap F16.18), all of which they would drop on a save.
 ///
 /// 2026.12.28 holds what came after 0.1.8, which writes
 /// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
@@ -224,8 +227,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A report block can keep a page for an empty result ([`report_blocks::ReportBlock::empty_page`], roadmap 2.33).
 /// The parts can have position numbers of the bill of materials ([`Project::bill_numbers`], roadmap F13.13), which the
 /// builds before would drop on a save.
-/// It can have a list of monitored parts ([`Project::monitored_parts`], roadmap F04.13), which they would drop too, as
-/// they would the device a component of a module belongs to ([`crate::parts::Component::tag`]).
+/// It can have a list of monitored parts ([`Project::monitored_parts`], roadmap F04.13), which they would drop too.
 /// Functions can be kept unplaced ([`Project::unplaced_functions`], roadmap F04.12), which the builds before would drop on
 /// a save.
 /// A terminal strip can be left out of reports ([`StripData::left_out`], roadmap F08.1), which the builds before would

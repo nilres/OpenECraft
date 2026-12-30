@@ -274,6 +274,53 @@ fn a_cable_core_follows_the_symbols_of_an_updated_box() {
     assert_eq!(prj.cable(&tag).unwrap().core_row(&core).unwrap().connection, Some(ConnectionKey::new((new, 0), (other, 1))));
 }
 
+/// The items of an updated box stay in the group and in the section of the option the box was in, new ones with them.
+#[test]
+fn an_updated_box_stays_in_its_group_and_its_option() {
+    use openecraft_core::{item_groups, options};
+    use openecraft_core::model::TextItem;
+    let (prj, lib) = setup();
+    let m = lib.get("Unit").unwrap().clone();
+    let newer = |grouped: bool| {
+        let mut m = m.clone();
+        m.clip.texts.push(TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+        if grouped {
+            m.clip.groups = vec![openecraft_core::model::page_groups::Group { items: [1, m.clip.symbols[0].id].into(), groups: Vec::new() }];
+        }
+        MacroLibrary { macros: vec![m] }
+    };
+    for (outside, grouped) in [(true, false), (true, true), (false, false), (false, true)] {
+        let (mut prj, pi) = (prj.clone(), prj.pages.len() - 1);
+        let ids = place(&mut prj, pi, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
+        let text = prj.new_id();
+        prj.pages[pi].texts.push(TextItem { id: text, text: "beside".into(), ..Default::default() });
+        let mut sel = ids.clone();
+        if outside {
+            sel.insert(text);
+        }
+        item_groups::group(&mut prj.pages[pi], &sel).unwrap();
+        options::define(&mut prj, "Heater", "", "").unwrap();
+        options::assign_to_section(&mut prj, "Heater", "Power", &ids.iter().copied().collect::<Vec<_>>()).unwrap();
+        assert_eq!(update(&mut prj, &newer(grouped)).updated, 1);
+        let pg = &prj.pages[pi];
+        let items: BTreeSet<u64> = pg.macro_boxes[0].items.iter().copied().collect();
+        assert_eq!(items.len(), 3);
+        assert_eq!(pg.groups.len(), 1, "{outside} {grouped}: {:?}", pg.groups);
+        let all = pg.groups[0].all();
+        assert_eq!(all.contains(&text), outside);
+        assert!(all.iter().all(|id| *id == text || items.contains(id)), "{all:?}");
+        if outside || !grouped {
+            assert!(all.is_superset(&items), "{outside} {grouped}: {all:?} of {items:?}");
+        }
+        assert_eq!(pg.groups[0].groups.len(), usize::from(outside && grouped));
+        let o = prj.model_options.get("Heater").unwrap();
+        assert_eq!((&o.members, &o.sections["Power"]), (&items, &items));
+        let mut off = prj.clone();
+        options::set_active(&mut off, "Heater", false).unwrap();
+        assert!(off.pages[pi].symbols.is_empty() && off.pages[pi].texts.len() == 1);
+    }
+}
+
 /// Regression: the devices of a box keep their ids and the properties set for them when the tags of the macro are free, and
 /// what names them by id (loops, groups, a cable core, a terminal strip) still names them.
 #[test]

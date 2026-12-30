@@ -712,9 +712,9 @@ Busbar systems in the duct and rail totals	Sammelschienensysteme in den Summen d
 Busbars	Sammelschienen	Barres de bus	Barras de distribución
 By cable: the colour of the core	Nach Kabel: die Farbe der Ader	Par câble : la couleur du conducteur	Por cable: el color del conductor
 By enclosure	Je Gehäuse	Par armoire	Por armario
+By how many degrees the segment bends, counter-clockwise; 0: straight	Um wie viele Grad sich der Abschnitt gegen den Uhrzeigersinn krümmt; 0: gerade	De combien de degrés le segment se courbe, dans le sens antihoraire ; 0 : droit	Cuántos grados se curva el segmento, en sentido antihorario; 0: recto
 By macro	Nach Makro	Par macro	Por macro
 By page	Nach Seite	Par page	Por página
-By how many degrees the segment bends, counter-clockwise; 0: straight	Um wie viele Grad sich der Abschnitt gegen den Uhrzeigersinn krümmt; 0: gerade	De combien de degrés le segment se courbe, dans le sens antihoraire ; 0 : droit	Cuántos grados se curva el segmento, en sentido antihorario; 0: recto
 By placement: the end placed first	Nach Platzierung: das zuerst platzierte Ende	Par placement : l'extrémité placée en premier	Por colocación: el extremo colocado primero
 By potential: as wires of no cable	Nach Potential: wie Drähte ohne Kabel	Par potentiel : comme les fils sans câble	Por potencial: como los hilos sin cable
 By tag order: the end whose device tag comes first	Nach BMK-Reihenfolge: das Ende, dessen BMK zuerst kommt	Par ordre des repères : l'extrémité dont le repère vient en premier	Por orden de identificación: el extremo cuya identificación va primero

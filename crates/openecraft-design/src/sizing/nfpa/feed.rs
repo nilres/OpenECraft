@@ -559,7 +559,7 @@ impl Onward {
         }
         let further = |s: &SymbolInst, pin: usize| net(s, pin).filter(|m| !returning(s, pin) && !self.returns.contains(m));
         if crate::ratings::is_contact(prj, s) || kind == Some(FnKind::Meter) {
-            let measures = ACROSS.contains(&crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym));
+            let measures = ACROSS.contains(&prj.origin_symbol(&s.sym));
             return draws::beyond(prj, s, p).into_iter().filter_map(|q| further(s, q.pin)).filter(|m| !measures || !self.fed.contains(m)).collect();
         }
         // Its parts may say that it is a load.

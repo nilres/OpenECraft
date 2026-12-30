@@ -21,6 +21,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 
 mod change;
+mod members;
 pub mod schemes;
 
 /// FNV-1a fingerprint of a macro's content (its clip as JSON).
@@ -337,6 +338,7 @@ fn replace(prj: &mut Project, pi: usize, b: &MacroBox, m: &Macro) {
         .iter()
         .filter_map(|(_, _, tag, _)| prj.device_id(tag).map(|id| (tag.clone(), (id, prj.property_rows.of_object(id).map(|(prop, index, v)| (prop, index, v.clone())).collect()))))
         .collect();
+    let members = members::Members::of(&prj.pages[pi], &old);
     ops::delete(&mut prj.pages[pi], &old);
     let numbering = prj.numbering.clone();
     let known: BTreeSet<String> = prj.unplaced_tags().map(String::from).collect();
@@ -406,8 +408,10 @@ fn replace(prj: &mut Project, pi: usize, b: &MacroBox, m: &Macro) {
         h.remap_wires(|id| Some(new.get(&id).copied().unwrap_or(id)));
     }
     let wires = if m.autoconnect { routing::apply_autoconnect_to(prj, pi, &ids, Some(&ids)) } else { Vec::new() };
+    let items: Vec<u64> = ids.into_iter().chain(wires).collect();
+    members.follow(prj, pi, &new, &items.iter().copied().collect());
     if let Some(x) = prj.pages[pi].macro_boxes.iter_mut().find(|x| x.id == b.id) {
-        x.items = ids.into_iter().chain(wires).collect();
+        x.items = items;
         x.source = source(m);
         // Those of a macro with parameters it had before.
         x.children = Children::new();

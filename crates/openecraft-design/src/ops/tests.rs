@@ -267,9 +267,16 @@ fn a_copied_device_takes_the_devices_nested_in_it_along() {
     let mut prj = nested_devices();
     // Data of the nested device comes to its copy.
     prj.devices.entry("-A1-K1".into()).or_default().description = "Pump".into();
+    prj.sync_device_ids();
+    crate::properties::set(&mut prj, &crate::properties::Object::Device("-A1-K1".into()), "device.rated_power", "5.5 kW").unwrap();
+    let (power, id) = (prj.device_own("-A1-K1", "device.rated_power").map(|v| v.into_owned()), prj.device_id("-A1-K1"));
+    assert!(power.is_some() && id.is_some());
     let first = prj.pages[0].symbols.clone();
     assert_eq!(tags_of_copy(&mut prj, &[]), ["-A2", "-A2-K1", "-A2-K1", "-A2-X1"]);
     assert_eq!(prj.devices["-A2-K1"].description, "Pump");
+    assert_eq!(prj.device_own("-A2-K1", "device.rated_power"), prj.device_own("-A1-K1", "device.rated_power"));
+    assert_eq!((prj.device_own("-A1-K1", "device.rated_power").as_deref(), prj.device_id("-A1-K1")), (power.as_deref(), id));
+    assert!(prj.device_id("-A2-K1").is_some_and(|new| Some(new) != id));
     assert_eq!(prj.pages[0].symbols[..4], first[..], "the copied ones stay as they are");
 
     // A number whose nested devices are there already is left out.

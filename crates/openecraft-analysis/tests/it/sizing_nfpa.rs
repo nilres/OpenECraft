@@ -719,6 +719,42 @@ fn the_cores_of_a_cable_count() {
     assert!(open(&found(&k)), "{:?}", found(&k));
 }
 
+/// An ammeter in the circuit, a voltmeter across it and motor branches: copies of their symbols in the project change no
+/// finding under either standard. What lies behind the ammeter is not followed under NFPA 79, which is said.
+#[test]
+fn copied_symbols_are_judged_like_the_ones_they_are_copies_of() {
+    for standards in [vec!["nfpa79".to_string()], Vec::new()] {
+        let mut k = us();
+        k.prj.electrical.standards = standards.clone();
+        let l = k.sym("pot_l1", 100.0, 10.0, "", "L1");
+        let f = k.sym("cb1", 100.0, 40.0, "-F1", "");
+        let a = k.sym("ammeter", 100.0, 80.0, "-P1", "");
+        let e = k.sym("heater", 100.0, 120.0, "-E1", "");
+        let v = k.sym("voltmeter", 140.0, 120.0, "-P2", "");
+        let n = k.sym("pot_n", 100.0, 160.0, "", "N");
+        k.wire((l, ""), (f, "1"));
+        k.wire((f, "2"), (a, "1"));
+        k.wire((a, "2"), (e, "1"));
+        k.wire((e, "1"), (v, "1"));
+        k.wire((e, "2"), (n, ""));
+        k.wire((v, "2"), (n, ""));
+        k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "25 A".into());
+        k.part("-E1", FnKind::Heater, "1 2", |p| p.current = "24 A".into());
+        size_all(&mut k, "14 AWG");
+        let shipped = all_found(&k);
+        if !standards.is_empty() {
+            assert!(shipped.iter().any(|i| i.1.contains("behind -P1 carries 15 A, less than its 25 A")), "{shipped:?}");
+        }
+        k.prj = crate::cable_table::drawn_with_copies(&k.prj);
+        assert_eq!(all_found(&k), shipped, "{standards:?}");
+    }
+    let mut k = feeder(3);
+    size_all(&mut k, "14 AWG");
+    let shipped = all_found(&k);
+    k.prj = crate::cable_table::drawn_with_copies(&k.prj);
+    assert_eq!(all_found(&k), shipped);
+}
+
 /// 200 heaters along one wire: the loads beyond each piece in one pass of the net.
 #[test]
 fn many_branches_are_sized_fast() {

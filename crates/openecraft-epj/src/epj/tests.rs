@@ -576,6 +576,39 @@ fn the_wire_defaults_of_the_project_stay_behind_an_imported_point() {
     assert_eq!(given, [("H05V-K".to_string(), "ACME.1".to_string()), ("H07V-K".to_string(), "OWN.1".to_string())]);
 }
 
+/// Two supplies `1L1` and `2L1` over two pages are two nets, each with the data of its own points and the defaults of the
+/// project for what they leave open.
+#[test]
+fn two_supplies_told_apart_by_their_prefix_keep_their_wire_data() {
+    use openecraft_core::{netlist::Netlist, potentials::data_of_wire};
+    let mut n = 0;
+    let mut supply = |prefix: u32, y: u32| {
+        [50, 300].map(|x| {
+            n += 1;
+            format!("  <O70 A1=\"70/{n}\" A1261=\"0\" A1262=\"8\" A1263=\"0\"><P144 P20012=\"{prefix}\" P20013=\"L\" P20014=\"1\"/><S40x1201 A762=\"{x}/{y}\"/></O70>\n")
+        }).concat()
+    };
+    let potential = |n: u32, y: u32, values: &str| format!("  <O93 A1=\"93/{n}\" A1261=\"0\" A1262=\"309\" A1263=\"0\"><S40x1201 A762=\"100/{y}\"/><P11 {values}/></O93>\n");
+    let point = r#"  <O59 A1="59/1" A1261="0" A1262="308" A1263="0"><S40x1201 A762="150/246"/><P11 P31048="H05V-K"/></O59>"#.to_string() + "\n";
+    let first = supply(1, 250) + &supply(2, 246) + &potential(1, 250, r#"P33000="1L1" P31006="1" P31004="BK""#) + &potential(2, 246, r#"P33000="2L1" P31006="1" P31004="BN""#) + &point;
+    let second = supply(1, 250) + &supply(2, 246);
+    let mut prj = import(cable_export(&(cable_page(1, "1 1:1", &first) + &cable_page(2, "1 1:2", &second))).as_bytes()).unwrap().project;
+    // Without it the defaults stay off the wires of defined potentials.
+    (prj.wire_defaults.wire_type, prj.wire_defaults.through_potentials) = ("H07V-K".into(), true);
+    openecraft_core::conndef::apply_all(&mut prj);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let colors = openecraft_core::potentials::wire_colors(&prj, &nl, &open, None);
+    let of = |page: usize, y: f32| {
+        let w = prj.pages[page].wires.iter().find(|w| w.a.y == y).unwrap().id;
+        let d = data_of_wire(&prj, &nl, &open, w);
+        (nl.net_of_wire(w).unwrap().name.clone(), colors.get(&w).cloned().unwrap_or_default(), d.wire_type)
+    };
+    let data = |name: &str, color: &str, ty: &str| (name.to_string(), color.to_string(), ty.to_string());
+    assert_eq!([of(0, 47.0), of(1, 47.0)], [data("1L1", "BK", "H07V-K"), data("1L1", "BK", "H07V-K")]);
+    assert_eq!(of(0, 51.0), data("2L1", "BN", "H05V-K"));
+    assert_eq!((of(1, 51.0).0, of(1, 51.0).1), ("2L1".to_string(), "BN".to_string()));
+}
+
 #[test]
 fn a_symbol_the_file_has_is_drawn_instead_of_a_ring() {
     let ring = STRIP_EXPORT.replace(r#"A1262="21" A1263="0" A185="1;2">"#, r#"A1262="22" A1263="0" A185="3" A1381="300"><S61x183 A1061="1"/>"#).replace("Name=\"LIB\"", "Name=\"IEC_symbol\"");
