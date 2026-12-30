@@ -921,6 +921,8 @@ fn placed_harness() -> Project {
 #[test]
 fn an_edit_of_a_harness_in_an_enclosure_wires_its_line_ups_only() {
     let mut prj = placed_harness();
+    // A line-up the harness is not in: the demo has one only.
+    prj.layout.enclosures.push(crate::model::panel::Enclosure { name: "+OTHER".into(), ..Default::default() });
     let mut q = PanelQueries::default();
     assert_same(&mut q, &prj, "placed");
     let bundled = |prj: &Project| panel::virtual_wiring(prj, &conns_of(prj)).0.into_iter().filter(|w| w.bundled.is_some()).count();
