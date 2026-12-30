@@ -5257,3 +5257,99 @@ fn the_grid_of_a_page_zoomed_out_is_coarser_and_stays_on_the_page() {
         assert!(dots.iter().all(|q| page.contains(*q)), "zoom {zoom}: only on the page");
     }
 }
+
+/// The outlines of the copies the frame with the pointer at `at` draws, and how many shapes it draws in all.
+fn copies_shown(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, at: Pos2) -> (usize, usize) {
+    let (idx, an) = (Index::build(prj), Analysis::build(prj));
+    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), events: vec![Event::PointerMoved(at)], ..Default::default() };
+    let mut out = ctx.run_ui(input, |ui| {
+        ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), 0, &idx, &an);
+    });
+    out.textures_delta.clear();
+    let stroke = |c: Color32| [true, false].map(|dark| Palette::on_ui(dark).ghost.gamma_multiply(0.5)).contains(&c);
+    (out.shapes.iter().filter(|s| matches!(&s.shape, egui::Shape::Rect(r) if stroke(r.stroke.color))).count(), out.shapes.len())
+}
+
+fn hang_copies(ed: &mut Editor, prj: &Project, items: BTreeSet<u64>, count: usize) {
+    ed.set_tool(Tool::Insert);
+    ed.insert = Some(ops::copy(&prj.pages[0], &items));
+    ed.insert_copies = Some((items, count));
+}
+
+#[test]
+fn copies_hang_on_the_pointer_until_a_click_gives_their_distance() {
+    let (mut prj, _) = coil_with_wire();
+    let before = prj.clone();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    let items = BTreeSet::from([7, 9]);
+    hang_copies(&mut ed, &prj, items.clone(), 3);
+    assert!(ed.hint().contains("first copy"));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let at = |ed: &Editor, q: P| ed.w2s(SCREEN, q);
+    // The top left corner of the items is at 100 / 40: 21 / 9 further snaps to 20 / 8.
+    let to = at(&ed, p(121.0, 49.0));
+    assert_eq!(copies_shown(&mut ed, &ctx, &mut prj, to).0, 3, "every copy is previewed");
+    // On the items themselves there is no distance: the copies go on hanging.
+    let own = at(&ed, p(100.0, 40.0));
+    let click = |ed: &mut Editor, prj: &mut Project, at: Pos2| {
+        frame(ed, &ctx, prj, 0, vec![Event::PointerMoved(at), button(at, true)]);
+        frame(ed, &ctx, prj, 0, vec![button(at, false)])
+    };
+    assert_eq!(click(&mut ed, &mut prj, own).place_copies, None);
+    assert!(ed.insert_copies.is_some());
+    let asked = click(&mut ed, &mut prj, to).place_copies;
+    assert_eq!(asked, Some(PlaceCopies { items, count: 3, by: p(20.0, 8.0) }));
+    assert_eq!((ed.tool.clone(), ed.insert.is_none(), ed.insert_copies.is_none()), (Tool::Select, true, true));
+    assert_eq!(prj, before, "the application makes the copies");
+}
+
+#[test]
+fn escape_a_right_click_undo_and_another_page_end_the_hanging_copies() {
+    let (mut prj, _) = coil_with_wire();
+    let before = prj.clone();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    let at = pos2(600.0, 400.0);
+    for way in 0..5 {
+        hang_copies(&mut ed, &prj, BTreeSet::from([7]), 2);
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+        assert_eq!(ed.tool, Tool::Insert);
+        match way {
+            0 => drop(frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Key { key: Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE }])),
+            1 => {
+                frame(&mut ed, &ctx, &mut prj, 0, vec![secondary_button(at, true, Modifiers::NONE)]);
+                frame(&mut ed, &ctx, &mut prj, 0, vec![secondary_button(at, false, Modifiers::NONE)]);
+            }
+            2 => ed.cancel(),
+            3 => ed.leave_page(),
+            _ => {
+                let mut second = ed.for_second_page();
+                ed.hand_over(&mut second);
+                assert_eq!((second.tool.clone(), second.insert_copies.is_none()), (Tool::Select, true));
+            }
+        }
+        assert_eq!((ed.tool.clone(), ed.insert_copies.is_none()), (Tool::Select, true), "way {way}");
+    }
+    assert_eq!(prj, before);
+}
+
+#[test]
+fn many_copies_of_a_large_selection_show_as_outlines() {
+    let mut prj = Project::default();
+    for i in 0..2_000 {
+        let x = 40.0 + (i % 50) as f32;
+        let y = 40.0 + (i / 50) as f32;
+        prj.pages[0].wires.push(Wire { id: 100 + i, a: p(x, y), b: p(x, y + 0.5), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    hang_copies(&mut ed, &prj, (100..2_100).collect(), 100);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let near = ed.w2s(SCREEN, p(48.0, 40.0));
+    let (boxes, shapes) = copies_shown(&mut ed, &ctx, &mut prj, near);
+    // The copies beyond the right edge of the canvas are not drawn.
+    assert!((40..60).contains(&boxes), "{boxes}");
+    assert!((4_000..12_000).contains(&shapes), "two copies with their wires, the rest as outlines: {shapes}");
+}

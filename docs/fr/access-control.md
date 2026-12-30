@@ -319,6 +319,11 @@ Serveur d'articles (la portée d'une attribution est un fabricant, ou un catalog
 Rôles intégrés : `reader` (read), `manufacturer` et `editor` (read, edit_parts,
 delete_parts, edit_catalogs), `admin` (tout). Le rôle propre d'un compte fonctionne toujours
 comme auparavant : un utilisateur fabricant n'a le rôle de fabricant que sur son fabricant.
+Le code EPLAN et le nom d'un fabricant (`SIE` et `Siemens`,
+[codes utilisés](features/parts.md#codes-utilisés)) sont la même portée, pour les comptes et
+pour les attributions. Une attribution avec des caractères génériques ne donne des droits que
+sur ce qui y correspond tel qu'il est écrit ; une attribution de refus avec des caractères
+génériques s'applique quand elle correspond au code ou au nom.
 
 Les droits sur un article ou un catalogue sont ceux sur son fabricant réunis à ceux sur son
 catalogue (`catalog:siemens`) : une attribution sur un catalogue permet à des utilisateurs

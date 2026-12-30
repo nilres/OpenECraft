@@ -543,3 +543,6 @@
 543	project.macro_project
 544	page.macro_name
 545	plc.active_channel
+546	plc.no_target_search
+547	project.plc_symbolic_automatic
+548	project.plc_symbolic_fallback

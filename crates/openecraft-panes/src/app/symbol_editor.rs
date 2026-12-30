@@ -10,6 +10,7 @@ use openecraft_core::dxf::DxfStyle;
 use openecraft_core::geom::{p, P, R, GRID};
 use openecraft_core::grips::symbol as symbol_grips;
 use openecraft_core::letter_codes;
+use openecraft_core::parts;
 use openecraft_core::model::SymbolInst;
 use openecraft_core::model::Project;
 use openecraft_core::properties::{self, ObjectClass};
@@ -133,6 +134,8 @@ pub struct SymbolEditor {
     pub export_ask: Option<String>,
     /// The symbol (key) to export as an SVG drawing, asked whether with the grid.
     pub svg_ask: Option<String>,
+    /// The symbol (row and key) parts of the project name, asked whether to delete it.
+    pub delete_ask: Option<(usize, String)>,
     /// Pixels per millimetre.
     pub zoom: f32,
     /// Where the symbol origin lies from the middle of the canvas, in pixels.
@@ -375,7 +378,7 @@ pub fn list_groups(prj: &Project, counts: &std::collections::HashMap<String, usi
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, pen: Default::default(), start: None, points: Vec::new(), hit: None, group: Vec::new(), window: None, clip: None, snap: true, drag: None, grip: None, turning: None, texts: Default::default(), text: "Text".into(), picture_target: None, drawing_ask: None, export_ask: None, svg_ask: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None, filter: UsageFilter::All, list_query: String::new(), shown_frame: None, usage: None, ship: ShipForm::default(), preview: Default::default(), io_repeat: Default::default() }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, pen: Default::default(), start: None, points: Vec::new(), hit: None, group: Vec::new(), window: None, clip: None, snap: true, drag: None, grip: None, turning: None, texts: Default::default(), text: "Text".into(), picture_target: None, drawing_ask: None, export_ask: None, svg_ask: None, delete_ask: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None, filter: UsageFilter::All, list_query: String::new(), shown_frame: None, usage: None, ship: ShipForm::default(), preview: Default::default(), io_repeat: Default::default() }
     }
 }
 
@@ -2080,6 +2083,9 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
     if se.export_ask.is_some() {
         out.export_dxf = symbol_export_ask(&session.prj, se, drawing, ui.ctx());
     }
+    if let Some(step) = delete_ask(&session.prj, se, ui.ctx()) {
+        out.told.extend(symbol_step(session, se, step));
+    }
     let mut action = None;
     let prj: &Project = &session.prj;
     se.shown(ui.ctx(), ui.ctx().cumulative_frame_nr());
@@ -2339,6 +2345,7 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
             }
         }
         Some(Action::Duplicate(index, key)) => step = Some(Step::Copy { index, key }),
+        Some(Action::Delete(index, key)) if !parts::symbol_users(&session.prj, &key).is_empty() => se.delete_ask = Some((index, key)),
         Some(Action::Delete(index, key)) => step = Some(Step::Remove { index, key }),
         Some(Action::Add(command, symbol)) => step = Some(Step::Add { command, symbol }),
         Some(Action::EditBuiltin(key, name)) => out.edit_builtin = Some((key, name)),
@@ -2367,6 +2374,41 @@ fn symbol_export_ask(prj: &Project, se: &mut SymbolEditor, choice: &mut DrawingE
     let title = if pictures { tr("Pictures of the symbol") } else { tr("Symbol") };
     let export = drawing_ask(ctx, title, pictures, false, true, choice)?;
     se.export_ask.take().filter(|_| export)
+}
+
+/// Asks whether to delete a symbol parts of the project name, and lists them. Gives the step once it is confirmed.
+fn delete_ask(prj: &Project, se: &mut SymbolEditor, ctx: &egui::Context) -> Option<Step> {
+    const SHOWN: usize = 10;
+    let (index, key) = se.delete_ask.clone()?;
+    let users = parts::symbol_users(prj, &key);
+    let name = prj.symbols.get(index).map_or(key.as_str(), |u| u.name.as_str());
+    let mut answer = None;
+    egui::Modal::new(egui::Id::unique("confirm_symbol_delete")).show(ctx, |ui| {
+        ui.set_width(420.0);
+        ui.label(RichText::new(tr_fmt!("Delete the symbol {}?", name)).strong());
+        ui.label(tr("These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:"));
+        for u in users.iter().take(SHOWN) {
+            let mut uses: Vec<String> = u.functions.iter().map(|n| tr_fmt!("Function {}", n)).collect();
+            uses.extend(u.symbol.then(|| tr("Symbol").to_string()));
+            uses.extend(u.plan_symbol.then(|| tr("Plan symbol").to_string()));
+            ui.label(tr_fmt!("{}: {}", u.part, uses.join(", ")));
+        }
+        if users.len() > SHOWN {
+            ui.label(tr_fmt!("and {} more parts", users.len() - SHOWN));
+        }
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            if ui.button(tr("Delete")).clicked() {
+                answer = Some(true);
+            }
+            if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                answer = Some(false);
+            }
+        });
+    });
+    let delete = answer?;
+    se.delete_ask = None;
+    delete.then_some(Step::Remove { index, key })
 }
 
 /// Runs a step of the symbol library as one undo step and selects what it shows; a refused step changes nothing. Gives
