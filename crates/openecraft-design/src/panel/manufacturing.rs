@@ -4,7 +4,7 @@
 //! rail, and the load on the mounting plate and the door.
 
 use crate::panel::EnclosureExt;
-use super::checks::{item_name, plain_number, CheckKind};
+use super::checks::{item_name, CheckKind};
 use super::{part_by_number, Enclosure, Face, ItemKind};
 use crate::geom::R;
 use crate::model::Project;
@@ -238,7 +238,17 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
     // Load on the mounting plate and the door (enclosure part data `Plate load: 60 kg`).
     let enclosure = part_by_number(prj, &e.part);
     for (face, key) in [(Face::Plate, "Plate load"), (Face::Door, "Door load")] {
-        let Some(limit) = enclosure.as_deref().and_then(|p| plain_number(p, key)).filter(|v| *v > 0.0) else { continue };
+        let Some(text) = enclosure.as_deref().and_then(|p| p.data_value(key)) else { continue };
+        let Some(limit) = crate::parts::kilograms(&text) else {
+            if !text.contains(|c: char| c.is_ascii_digit()) {
+                continue;
+            }
+            push(m, Severity::Warning, Vec::new(), tr_fmt!("{}: load not checked ({}): \"{}\" is not a load in kg, t, lb or N", e.name, face.title(), text));
+            continue;
+        };
+        if limit <= 0.0 {
+            continue;
+        }
         let load: f32 = e
             .items
             .iter()

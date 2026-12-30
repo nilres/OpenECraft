@@ -189,6 +189,9 @@ rápido.
   tipificados, y el editor de artículos lo ofrece para los artículos existentes. Las distancias
   que contienen y la `Stock length` de canales, carriles y barras colectoras pueden darse en mm, cm, m, km, in o ft
   (`Stock length: 2 m`); un número sin unidad está en mm.
+  La potencia disipada se lee en W, kW o mW, `Plate load` y `Door load` de una envolvente en kg, g, t, lb, N o kN, y
+  `Max temperature` y `Operating temperature` de un aparato en °C, °F o K (sin unidad: W, kg y °C). Un valor en otra
+  unidad cuenta como ausente; las comprobaciones del montaje indican una carga que no pueden leer.
 - **Puntos de montaje y superficies de colocación** del fabricante (pestaña *Montaje*, *Puntos de montaje*;
   columna CSV `Mounting points`): `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Un `handle` es un punto de
   agarre por el que se sujeta el artículo, un `receiver` un punto de montaje que recibe el punto de agarre de otro

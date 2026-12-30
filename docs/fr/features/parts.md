@@ -192,6 +192,9 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   les champs typés, l'éditeur d'articles le propose pour les articles existants. Les distances
   qui s'y trouvent et la `Stock length` des goulottes, rails et jeux de barres peuvent être données en mm, cm, m, km,
   in ou ft (`Stock length: 2 m`) ; un nombre sans unité est en mm.
+  La puissance dissipée est lue en W, kW ou mW, les `Plate load` et `Door load` d'une enveloppe en kg, g, t, lb, N ou
+  kN, les `Max temperature` et `Operating temperature` d'un appareil en °C, °F ou K (sans unité : W, kg et °C). Une
+  valeur dans une autre unité compte comme absente ; les contrôles de l'implantation signalent une charge illisible.
 - **Points de montage et surfaces de placement** du fabricant (onglet *Montage*, *Points de montage* ;
   colonne CSV `Mounting points`) : `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Un `handle` est un point
   d'accroche par lequel l'article est tenu, un `receiver` un point de montage qui reçoit le point d'accroche d'un

@@ -394,6 +394,52 @@ pub fn length_mm(v: &str) -> Option<f32> {
     Some(number * factor)
 }
 
+/// The unit after a number, empty without one: `W` of `W (at 40 °C)`, nothing of `(typical)`.
+fn unit(rest: &str) -> &str {
+    rest.split(|c: char| c.is_whitespace() || "(,;".contains(c)).next().unwrap_or_default().trim_end_matches('.')
+}
+
+/// The leading power of a value in W (`1.2 kW` → 1200); without a unit it is in W, `None` for
+/// a unit that is none of power.
+pub fn watts(v: &str) -> Option<f32> {
+    let (number, rest) = split_number(v)?;
+    let factor = match unit(rest) {
+        "" | "W" | "w" | "Watt" | "watt" | "Watts" | "watts" => 1.0,
+        "kW" | "KW" | "kw" => 1000.0,
+        "mW" => 0.001,
+        _ => return None,
+    };
+    Some(number * factor)
+}
+
+/// The leading load of a value in kg (`0.1 t` → 100, `1500 N` → 153); without a unit it is in
+/// kg, `None` for a unit that is none of load.
+pub fn kilograms(v: &str) -> Option<f32> {
+    let (number, rest) = split_number(v)?;
+    let factor = match unit(rest).to_ascii_lowercase().as_str() {
+        "" | "kg" => 1.0,
+        "g" => 0.001,
+        "t" => 1000.0,
+        "lb" | "lbs" => 0.453_592_37,
+        "n" => 1.0 / 9.80665,
+        "kn" => 1000.0 / 9.80665,
+        _ => return None,
+    };
+    Some(number * factor)
+}
+
+/// The leading temperature of a value in °C (`131 °F` → 55); without a unit it is in °C, `None`
+/// for a unit that is none of temperature.
+pub fn celsius(v: &str) -> Option<f32> {
+    let (number, rest) = split_number(v)?;
+    match unit(rest.trim_start_matches(['°', 'º']).trim_start()) {
+        "" | "C" | "c" | "℃" => Some(number),
+        "F" | "f" | "℉" => Some((number - 32.0) / 1.8),
+        "K" => Some(number - 273.15),
+        _ => None,
+    }
+}
+
 fn is_zero(v: &f32) -> bool {
     *v == 0.0
 }
@@ -591,7 +637,7 @@ impl MountingData {
                 return true;
             }
             // All of them but the power loss are lengths.
-            let number = if key == "power loss" { split_number(value).map(|(n, _)| n) } else { length_mm(value) };
+            let number = if key == "power loss" { watts(value) } else { length_mm(value) };
             return match number {
                 Some(n) if n >= 0.0 => {
                     *v = n;
@@ -724,9 +770,7 @@ impl Part {
 
     /// Power loss (W): the typed mounting value, otherwise the technical data (`Power loss: 7.5 W`).
     pub fn power_loss(&self) -> Option<f32> {
-        let v = self.data_value("Power loss")?;
-        let num: String = v.chars().take_while(|c| c.is_ascii_digit() || *c == '.' || *c == ',').collect();
-        num.replace(',', ".").parse().ok()
+        watts(&self.data_value("Power loss")?).filter(|w| *w >= 0.0)
     }
 
     /// Finite dimension from typed data or a technical-data line, with an optional

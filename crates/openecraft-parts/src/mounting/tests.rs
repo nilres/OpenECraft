@@ -238,6 +238,34 @@ fn power_loss_from_the_mounting_data_or_the_tech_data() {
 }
 
 #[test]
+fn power_loss_is_read_with_its_unit() {
+    for (text, w) in [("1.2 kW", 1200.0), ("1,2kW (at 40 °C)", 1200.0), ("500 mW", 0.5), ("7.5 W", 7.5), ("7.5 Watt", 7.5), ("7.5", 7.5), ("7.5 (typical)", 7.5)] {
+        let mut p = Part { tech_data: format!("Power loss: {text}"), ..Default::default() };
+        assert_eq!(p.power_loss(), Some(w), "{text}");
+        assert_eq!((p.migrate_tech_data(), p.mounting_data.power_loss), (1, w), "{text}");
+        assert_eq!(p.power_loss(), Some(w), "{text}");
+    }
+    // A unit that is none of power is no power loss in W; the line stays as it is.
+    for text in ["40 VA", "100 BTU/h", "3 W/m"] {
+        let mut p = Part { tech_data: format!("Power loss: {text}"), ..Default::default() };
+        assert_eq!((p.power_loss(), p.migrate_tech_data(), p.power_loss()), (None, 0, None), "{text}");
+        assert_eq!(p.tech_data, format!("Power loss: {text}"));
+    }
+}
+
+#[test]
+fn loads_and_temperatures_are_read_with_their_unit() {
+    let near = |v: Option<f32>, want: f32| v.is_some_and(|v| (v - want).abs() < 0.01);
+    for (text, kg) in [("60 kg", 60.0), ("60", 60.0), ("0.1 t", 100.0), ("100 lb", 45.36), ("100 lbs.", 45.36), ("1500 N", 152.96), ("1.5 kN", 152.96), ("500 g", 0.5)] {
+        assert!(near(kilograms(text), kg), "{text}: {:?}", kilograms(text));
+    }
+    for (text, c) in [("55 °C", 55.0), ("55", 55.0), ("55 °", 55.0), ("55 C (derating above)", 55.0), ("131 °F", 55.0), ("131F", 55.0), ("328.15 K", 55.0)] {
+        assert!(near(celsius(text), c), "{text}: {:?}", celsius(text));
+    }
+    assert_eq!((kilograms("13 daN"), kilograms("heavy"), celsius("55 °R"), celsius("hot")), (None, None, None, None));
+}
+
+#[test]
 fn mounting_points_round_trip_through_text_json_and_csv() {
     let text = "handle rail foot 10/95/-2; receiver front 0/0/60 45 x 90";
     let mut m = MountingData::default();

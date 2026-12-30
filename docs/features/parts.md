@@ -161,6 +161,9 @@ used, so a large database opens quickly.
   imports and the built-in catalog move such lines into the typed fields, the part
   editor offers it for existing parts. Clearances there and the `Stock length` of ducts, rails and
   busbars may be given in mm, cm, m, km, in or ft (`Stock length: 2 m`); a number without a unit is in mm.
+  The power loss is read in W, kW or mW, the `Plate load` and `Door load` of an enclosure in kg, g, t, lb, N or kN
+  and the `Max temperature` and `Operating temperature` of a device in °C, °F or K (without a unit W, kg and °C). A
+  value in another unit counts as missing; the panel checks name a load they cannot read.
 - **Mounting points and placement areas** of the manufacturer (tab *Mounting*, *Mounting points*;
   CSV column `Mounting points`): `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. A `handle` is a point the
   part is held by, a `receiver` one that takes the handle of another part, each with a name and its place from the

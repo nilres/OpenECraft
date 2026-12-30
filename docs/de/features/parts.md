@@ -182,6 +182,9 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Zeilen in die typisierten Felder, der Artikeleditor bietet es für vorhandene Artikel
   an. Abstände darin und die `Stock length` von Kanälen, Schienen und Sammelschienen können in mm, cm, m, km, in
   oder ft angegeben werden (`Stock length: 2 m`); eine Zahl ohne Einheit gilt in mm.
+  Die Verlustleistung wird in W, kW oder mW gelesen, `Plate load` und `Door load` eines Gehäuses in kg, g, t, lb, N
+  oder kN, `Max temperature` und `Operating temperature` eines Geräts in °C, °F oder K (ohne Einheit W, kg und °C).
+  Ein Wert in einer anderen Einheit gilt als fehlend; die Aufbauprüfungen nennen eine Last, die sie nicht lesen können.
 - **Montagepunkte und Platzierungsflächen** des Herstellers (Registerkarte *Montage*, *Montagepunkte*;
   CSV-Spalte `Mounting points`): `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Ein `handle` ist ein
   Anfasspunkt, an dem der Artikel gehalten wird, ein `receiver` ein Montagepunkt, der den Anfasspunkt eines anderen
