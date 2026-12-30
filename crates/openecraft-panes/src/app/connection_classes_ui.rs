@@ -73,7 +73,7 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
                 ui.horizontal(|ui| color_field(ui, palette, &mut c.color, "", "", 60.0));
                 ui.horizontal(|ui| super::potentials_ui::cross_section_field(ui, &session.prj, i, &mut c.cross_section, tr("e.g. 1.5 mm²"), 80.0));
                 ui.add(egui::TextEdit::singleline(&mut c.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
-                ui.add(egui::TextEdit::singleline(&mut c.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
+                ui.add(egui::TextEdit::singleline(&mut c.part).desired_width(100.0).min_size(egui::vec2(100.0, 0.0))).on_hover_text(tr("Part number of the wire"));
                 ui.horizontal(|ui| super::potentials_ui::end_default_field(ui, ("class", i), &mut c.ends));
                 ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.description, 180.0));
                 ui.label(wires.get(c.name.as_str()).copied().unwrap_or(0).to_string());

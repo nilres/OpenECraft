@@ -300,24 +300,22 @@ impl CablesPane {
 /// The steps on all cables of the view, `tags`, in one run.
 fn run_menu<'a>(ui: &mut egui::Ui, tags: impl Iterator<Item = &'a String>, enabled: bool, out: &mut CablesOut) {
     let mut tags = tags.peekable();
-    ui.add_enabled_ui(enabled && tags.peek().is_some(), |ui| {
-        ui.menu_button(tr("All cables shown"), |ui| {
-            for (step, text) in [
-                ("reassign", tr("Reassign cores")),
-                ("reassign_all", tr("Reassign all cores")),
-                ("collect", tr("Collect connections")),
-                ("spare_terminals", tr("Connect free cores to spare terminals")),
-                ("free_terminals", tr("Connect free cores to free terminals")),
-            ] {
-                if ui.button(text).clicked() {
-                    out.command = Some(("run_on_cables", json!({ "step": step, "cables": tags.by_ref().map(String::as_str).collect::<Vec<_>>().join(" ") })));
-                    ui.close();
-                }
+    let any = tags.peek().is_some();
+    let menu = openecraft_ui::ui_kit::menu_button_if(ui, enabled && any, tr("All cables shown"), |ui| {
+        for (step, text) in [
+            ("reassign", tr("Reassign cores")),
+            ("reassign_all", tr("Reassign all cores")),
+            ("collect", tr("Collect connections")),
+            ("spare_terminals", tr("Connect free cores to spare terminals")),
+            ("free_terminals", tr("Connect free cores to free terminals")),
+        ] {
+            if ui.button(text).clicked() {
+                out.command = Some(("run_on_cables", json!({ "step": step, "cables": tags.by_ref().map(String::as_str).collect::<Vec<_>>().join(" ") })));
+                ui.close();
             }
-        })
-        .response
-        .on_hover_text(tr("One step on every cable of the list below, as filtered; one undo step"));
+        }
     });
+    menu.on_hover_text(tr("One step on every cable of the list below, as filtered; one undo step"));
 }
 
 /// What `run_on_cables` answered, as the editor tells it.
