@@ -26,6 +26,9 @@ pub(super) struct Sheet<'a> {
     pub page: String,
 }
 
+/// The most sheets a schematic is read with.
+const MAX_SHEETS: usize = 5_000;
+
 #[derive(Default)]
 pub(super) struct Sheets<'a> {
     /// Each before those it uses.
@@ -33,6 +36,8 @@ pub(super) struct Sheets<'a> {
     /// Path and file of those without a file.
     pub missing: Vec<(String, String)>,
     pub recursive: Vec<String>,
+    /// Uses of sheets above [`MAX_SHEETS`].
+    pub too_many: Vec<String>,
 }
 
 pub(super) struct Reference {
@@ -144,6 +149,11 @@ impl Files {
         }
         out.all.push(sheet);
         for sheet in next {
+            // Sheets used several times by sheets used several times grow beyond all bounds.
+            if out.all.len() >= MAX_SHEETS {
+                out.too_many.push(sheet.path);
+                break;
+            }
             self.below(sheet, above, out);
         }
         above.pop();

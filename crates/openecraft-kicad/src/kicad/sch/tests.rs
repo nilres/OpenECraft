@@ -204,3 +204,13 @@ fn the_pin_of_a_sheet_without_its_label_is_not_at_a_local_label() {
     let sub = sheet(&(part("D:R", "R2", 1, 50.0, 50.0) + &label("label", "X", 50.0, 50.0)));
     assert!(nets(&read(&[("a.kicad_sch", top), ("s.kicad_sch", sub)])).is_empty());
 }
+
+#[test]
+fn sheets_that_multiply_are_read_up_to_a_limit() {
+    // Each file has ten sheets of the next one: a million in the sixth.
+    let name = |i: usize| format!("s{i}.kicad_sch");
+    let files: Vec<(String, String)> = (0..7).map(|i| (name(i), sheet(&(0..10).map(|k| below(&format!("S{k}"), &name(i + 1), "")).collect::<String>()))).chain([(name(7), sheet(""))]).collect();
+    let files: Vec<(&str, String)> = files.iter().map(|(n, t)| (n.as_str(), t.clone())).collect();
+    let s = read(&files);
+    assert!(s.pages.len() <= 5_000 && found(&s, "sheets beyond the most a schematic is read with"));
+}

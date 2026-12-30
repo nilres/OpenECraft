@@ -1,7 +1,7 @@
 //! Reads the tables of an SQLite database (<https://www.sqlite.org/fileformat2.html>), also in the browser, where the
 //! library itself does not run. Tables with row ids in UTF-8, with the write-ahead log beside the file; no indexes.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub enum Value {
@@ -102,6 +102,12 @@ fn log(wal: &[u8], page: usize) -> HashMap<usize, &[u8]> {
     out
 }
 
+/// What a table can still hold: a page belongs to it once, and its rows are no longer than the file.
+struct Unread {
+    pages: HashSet<usize>,
+    bytes: usize,
+}
+
 impl<'a> Database<'a> {
     pub fn open(file: &'a [u8], wal: Option<&'a [u8]>) -> Result<Self, String> {
         if !file.starts_with(b"SQLite format 3\0") || file.len() < 100 {
@@ -120,7 +126,7 @@ impl<'a> Database<'a> {
             return Err("the database is not in UTF-8".into());
         }
         let mut rows = Vec::new();
-        db.walk(1, 0, &mut rows)?;
+        db.walk(1, 0, &mut db.whole(), &mut rows)?;
         for (_, r) in rows {
             if let [Value::Text(kind), Value::Text(name), _, Value::Integer(root), Value::Text(sql)] = &r[..] {
                 if kind == b"table" && *root > 0 {
@@ -140,7 +146,7 @@ impl<'a> Database<'a> {
         let Some((_, root, sql)) = self.tables.iter().find(|t| t.0.eq_ignore_ascii_case(name)) else { return Ok(None) };
         let (columns, row_id) = columns(sql);
         let mut rows = Vec::new();
-        self.walk(*root, 0, &mut rows)?;
+        self.walk(*root, 0, &mut self.whole(), &mut rows)?;
         let rows = rows.into_iter().map(|(id, mut r)| {
             // Columns added later are missing in older rows.
             r.resize(columns.len(), Value::Null);
@@ -160,8 +166,12 @@ impl<'a> Database<'a> {
         self.file.get(at..at + self.page).ok_or_else(damaged)
     }
 
-    fn walk(&self, n: usize, depth: usize, rows: &mut Vec<(i64, Vec<Value>)>) -> Result<(), String> {
-        if depth > MAX_DEPTH {
+    fn whole(&self) -> Unread {
+        Unread { pages: HashSet::new(), bytes: self.file.len().saturating_add(self.newer.len() * self.page) }
+    }
+
+    fn walk(&self, n: usize, depth: usize, unread: &mut Unread, rows: &mut Vec<(i64, Vec<Value>)>) -> Result<(), String> {
+        if depth > MAX_DEPTH || !unread.pages.insert(n) {
             return Err(damaged());
         }
         let p = self.page(n)?;
@@ -175,15 +185,17 @@ impl<'a> Database<'a> {
         for i in 0..cells {
             let mut at = be(p, head + if inner { 12 } else { 8 } + 2 * i, 2)?;
             if inner {
-                self.walk(be(p, at, 4)?, depth + 1, rows)?;
+                self.walk(be(p, at, 4)?, depth + 1, unread, rows)?;
                 continue;
             }
             let size = length(p, &mut at)?;
             let id = varint(p, &mut at)?;
+            // Rows that lie over each other or lead in circles would hold more than the file.
+            unread.bytes = unread.bytes.checked_sub(size.max(1)).ok_or_else(damaged)?;
             rows.push((id, record(&self.payload(p, at, size)?)?));
         }
         if inner {
-            self.walk(be(p, head + 8, 4)?, depth + 1, rows)?;
+            self.walk(be(p, head + 8, 4)?, depth + 1, unread, rows)?;
         }
         Ok(())
     }
@@ -192,9 +204,6 @@ impl<'a> Database<'a> {
         let most = self.usable - 35;
         if size <= most {
             return Ok(p.get(at..at + size).ok_or_else(damaged)?.to_vec());
-        }
-        if size > self.file.len().saturating_add(self.newer.len() * self.page) {
-            return Err(damaged());
         }
         let least = (self.usable - 12) * 32 / 255 - 23;
         let here = least + (size - least) % (self.usable - 4);

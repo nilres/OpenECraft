@@ -6,7 +6,7 @@ mod tests;
 
 use crate::archive::Files;
 use crate::eod::{Kind, Kinds, Prop, Reader, Record, Table, Value};
-use crate::project::{Props, SymbolRef};
+use crate::project::{in_language, Props, SymbolRef};
 use crate::symbols::{self, drawing_kinds, Libraries, Shape};
 use std::f64::consts::FRAC_PI_2;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -324,7 +324,7 @@ impl<'a> Graphics<'a> {
         if TEXTS.contains(&class) && p.int(0xEBF6) == Some(1) {
             return None;
         }
-        let mut text = shown(p.text(if class == LINK { 0xF281 } else { 0xEC5F })?, self.language.as_deref());
+        let mut text = in_language(p.text(if class == LINK { 0xF281 } else { 0xEC5F })?, self.language.as_deref());
         if text.trim().is_empty() {
             return None;
         }
@@ -574,39 +574,6 @@ pub(crate) fn place(p: &[Prop]) -> Option<(f64, f64)> {
         return point(p, 0xED5A);
     }
     objects.rev().find_map(|o| point(o, 0xED5A))
-}
-
-/// The text shown of one in several languages (`de_DE@Text;en_US@…;`, `??_??@…` in any); `;;` and `@@` are `;` and `@`.
-fn shown(text: &str, language: Option<&str>) -> String {
-    let until_end = |from: usize| {
-        let (mut out, mut rest) = (String::new(), text[from..].chars().peekable());
-        while let Some(c) = rest.next() {
-            if c == ';' && rest.next_if_eq(&';').is_none() {
-                break;
-            }
-            out.push(c);
-        }
-        out.replace("@@", "@")
-    };
-    let of_project = language.and_then(|l| {
-        let mark = format!("{l}@");
-        let at = text.match_indices(&mark).map(|m| m.0).find(|&at| at == 0 || text.as_bytes()[at - 1] == b';')?;
-        Some(until_end(at + mark.len())).filter(|t| !t.trim().is_empty())
-    });
-    let marked = || ["de_DE@", "??_??@", "##_##@"].into_iter().find_map(|m| Some(until_end(text.find(m)? + m.len())));
-    let first = || match text.as_bytes() {
-        [a, b, b'_', c, d, b'@', ..] if [a, b].iter().all(|x| x.is_ascii_lowercase()) && [c, d].iter().all(|x| x.is_ascii_uppercase()) => Some(until_end(6)),
-        _ => None,
-    };
-    let text = of_project.or_else(marked).or_else(first).unwrap_or_else(|| text.to_string());
-    // `{{…}}` marks what is not translated.
-    let (mut out, mut rest) = (String::new(), text.as_str());
-    while let Some((before, (inner, after))) = rest.split_once("{{").and_then(|(before, behind)| Some((before, behind.split_once("}}")?))) {
-        out.push_str(before);
-        out.push_str(inner);
-        rest = after;
-    }
-    out + rest
 }
 
 /// Breaks lines at spaces and behind `;` so that they fit; letters are taken to be 0.6 of their height wide.

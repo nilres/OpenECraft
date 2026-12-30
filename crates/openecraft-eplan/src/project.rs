@@ -722,25 +722,21 @@ fn decoded(data: &[u8]) -> String {
     }
 }
 
-/// See [`Project::text`]; `{{…}}` marks what is not translated.
+/// The text shown of one in several languages (`de_DE@Text;en_US@…;`, `??_??@…` in any): that of the language, else the
+/// German one, that for all or the first. `;;` and `@@` are `;` and `@`, `{{…}}` marks what is not translated.
 pub fn in_language(text: &str, language: Option<&str>) -> String {
-    let parts: Vec<(&str, &str)> = text.split(';').filter_map(|p| p.split_once('@')).collect();
-    let of = |l: &str| parts.iter().find(|p| p.0 == l).map(|p| p.1);
-    let shown = language.and_then(|l| parts.iter().find(|p| p.0 == l && !p.1.trim().is_empty()).map(|p| p.1));
-    let text = shown.or_else(|| of("de_DE")).or(parts.first().map(|p| p.1)).unwrap_or(text);
-    let (mut out, mut rest) = (String::new(), text);
-    while let Some((before, behind)) = rest.split_once("{{") {
+    // `##_##` stands for any language too.
+    let any = text.replace("##_##@", "??_??@");
+    let parts = openecraft_parts::written_entries(&any);
+    let of = |l: &str| parts.iter().find(|p| p.0 == l).map(|p| p.1.as_str());
+    let shown = language.and_then(of).filter(|t| !t.trim().is_empty());
+    let shown = shown.or_else(|| of("de_DE")).or_else(|| of("??_??")).or(parts.first().map(|p| p.1.as_str()));
+    let text = shown.map_or_else(|| text.to_string(), |t| t.replace(";;", ";").replace("@@", "@"));
+    let (mut out, mut rest) = (String::new(), text.as_str());
+    while let Some((before, (inner, after))) = rest.split_once("{{").and_then(|(before, behind)| Some((before, behind.split_once("}}")?))) {
         out.push_str(before);
-        match behind.split_once("}}").filter(|(inner, _)| !inner.contains('\n')) {
-            Some((inner, after)) => {
-                out.push_str(inner);
-                rest = after;
-            }
-            None => {
-                out.push_str("{{");
-                rest = behind;
-            }
-        }
+        out.push_str(inner);
+        rest = after;
     }
     out + rest
 }

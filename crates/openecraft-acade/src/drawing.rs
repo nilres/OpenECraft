@@ -182,6 +182,8 @@ fn unformatted(text: &str) -> String {
 /// Points of an ellipse with its half axes `u` and `v`, a circle too.
 fn ellipse(center: Point, u: Point, v: Point, from: f64, to: f64) -> Vec<Point> {
     let to = if to < from { to + TAU } else { to };
+    // A damaged drawing may state any angle: once around is all of it.
+    let to = from + (to - from).clamp(0.0, TAU);
     let n = (((to - from) / (PI / 16.0)) as usize).max(8);
     (0..=n).map(|k| {
         let (s, c) = (from + (to - from) * k as f64 / n as f64).sin_cos();

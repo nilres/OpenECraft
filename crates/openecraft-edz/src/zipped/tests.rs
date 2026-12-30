@@ -134,3 +134,10 @@ fn the_manufacturers_of_the_database_name_the_parts_of_every_file() {
     assert_eq!(maker(read(&zip(&[("a.edz", &edz)]), None, &[], &makers)), "Sample Cables");
     assert_eq!(maker(load(&zip(&[("part.xml", &xml)]))), "Schneider Electric");
 }
+
+#[test]
+fn a_model_beside_several_edz_files_does_not_replace_their_parts() {
+    let step: StepReader = |_, _| Err("not read".to_string());
+    let both = zip(&[("a.edz", &edz("A", 0)), ("b.edz", &edz("B", 0)), ("model.stp", b"ISO-10303-21;")]);
+    assert_eq!(numbers(&read(&both, Some(step), &[], &openecraft_parts::BUILT_IN).unwrap()), ["A", "B"]);
+}

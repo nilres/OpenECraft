@@ -67,3 +67,17 @@ fn an_archive_without_a_manifest_is_refused() {
     let files: Files = [("a.svg".to_string(), Vec::new())].into_iter().collect();
     assert!(Manifest::read(&files).unwrap_err().contains("manifest.db is missing"));
 }
+
+#[test]
+fn a_part_without_an_order_number_does_not_get_that_of_the_next() {
+    let mut p = Properties::default();
+    p.numbered.insert(id::OBJECT, vec![(None, "17/5".into())]);
+    p.numbered.insert(id::PART, vec![(Some(1), "A".into()), (Some(2), "B".into())]);
+    p.numbered.insert(id::ORDER_NUMBER, vec![(Some(2), "B-1".into())]);
+    p.numbered.insert(id::PART_NAME, vec![(Some(2), "Relay".into())]);
+    let files = Files::default();
+    let rows = Rows { files: &files, objects: BTreeMap::from([(1, ("function".into(), "f".into(), p))]), items: HashMap::new(), ambiguous: BTreeSet::new() };
+    let parts: Vec<_> = rows.functions()[0].parts.iter().map(|p| (p.number.clone(), p.order_number.clone(), p.name.clone())).collect();
+    let part = |a: &str, b: &str, c: &str| (a.to_string(), b.to_string(), c.to_string());
+    assert_eq!(parts, [part("A", "", ""), part("B", "B-1", "Relay")]);
+}

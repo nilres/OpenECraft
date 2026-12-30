@@ -369,14 +369,14 @@ impl Rows<'_> {
             .map(|(interruption, row, p)| {
                 let (class, number) = object(p.get(id::OBJECT)).unwrap_or((0, row as u64));
                 let numbers = p.all(id::PART).map(|n| n.trim().to_string());
-                let mut names = p.all(id::PART_NAME);
-                let mut orders = p.all(id::ORDER_NUMBER);
+                let mut names = p.beside(id::PART_NAME, id::PART).into_iter();
+                let mut orders = p.beside(id::ORDER_NUMBER, id::PART).into_iter();
                 let mut counts = p.beside(id::PART_COUNT, id::PART).into_iter();
                 let mut variants = p.beside(id::PART_VARIANT, id::PART).into_iter();
                 let mut next = |number| PlacedPart {
                     number,
-                    order_number: orders.next().unwrap_or_default().trim().into(),
-                    name: names.next().unwrap_or_default().trim().into(),
+                    order_number: orders.next().unwrap_or_default(),
+                    name: names.next().unwrap_or_default(),
                     count: counts.next().unwrap_or_default(),
                     variant: variants.next().unwrap_or_default(),
                 };

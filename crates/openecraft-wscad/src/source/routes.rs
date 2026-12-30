@@ -148,6 +148,8 @@ impl Writer {
             } else if a != b {
                 let way = self.p.wiring.get(&c.page).and_then(|w| w.way(a, b));
                 waiting.push((page, way.is_none(), (a.0 - b.0).hypot(a.1 - b.1), i, a, b, way));
+            } else {
+                self.joined.insert(c.id);
             }
         }
         // The names of their nets are given in the order of the connections, those between pages first.
@@ -162,6 +164,7 @@ impl Writer {
             let ends = [a, b].map(|q| (page, key(q).0, key(q).1));
             // Between points that are joined already, one way is enough.
             if joined.find(ends[0]) == joined.find(ends[1]) {
+                self.joined.insert(self.p.connections[i].id);
                 continue;
             }
             joined.join(ends[0], ends[1]);

@@ -228,8 +228,13 @@ impl Parser {
                         if self.names.insert(name.clone(), slot).is_some() {
                             return self.fail(tr_fmt!("{} is declared twice", name));
                         }
-                        if self.vars[slot].name.starts_with('%') {
-                            self.vars[slot].name = written;
+                        // The first name of a marker says its type; a bit stays one.
+                        let var = &mut self.vars[slot];
+                        if var.name.starts_with('%') {
+                            var.name = written;
+                            if var.address.as_ref().is_some_and(|a| address_key(a).starts_with('M')) && var.ty != Type::Bool && ty != Type::Bool {
+                                (var.ty, var.init) = (ty, init);
+                            }
                         }
                     }
                     _ => {

@@ -75,7 +75,7 @@ impl Files {
 }
 
 /// The role of a symbol in its device.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
 pub enum Duty {
     Main,
     Auxiliary,
@@ -88,6 +88,7 @@ pub enum Duty {
     Shield,
     Panel,
     /// Not decided yet: the first of its device becomes the main function.
+    #[default]
     Standard,
     Graphic,
 }
@@ -99,8 +100,9 @@ pub enum Contact {
     Changeover,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
 pub enum PageKind {
+    #[default]
     Diagram,
     Panel,
     Graphic,
@@ -125,7 +127,7 @@ pub struct Revision {
     pub by: String,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 pub struct Page {
     pub id: i64,
     pub file: String,
@@ -171,7 +173,7 @@ pub struct Window {
 }
 
 /// A placed symbol.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 pub struct Function {
     pub id: i64,
     pub page: i64,
@@ -357,7 +359,7 @@ pub struct Functions {
 }
 
 impl Functions {
-    fn put(&mut self, f: Function) {
+    pub(crate) fn put(&mut self, f: Function) {
         match self.index.get(&f.id) {
             Some(&i) => self.list[i] = f,
             None => {

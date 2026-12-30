@@ -156,6 +156,9 @@ fn texts_and_numbers() {
     assert_eq!(in_language("de_DE@Motor;es_ES@ ;", Some("es_ES")), "Motor");
     assert_eq!(in_language("en_US@Pump;fr_FR@Pompe", None), "Pump");
     assert_eq!(in_language("a {{b}} {{c", None), "a b {{c");
+    // Only a language code before the sign makes it a text of a language.
+    assert_eq!(in_language("Motor @ 50 Hz", None), "Motor @ 50 Hz");
+    assert_eq!(in_language("de_DE@Motor @ 50 Hz; 400 V;en_US@Pump;", None), "Motor @ 50 Hz; 400 V");
     assert_eq!(["", "3", "5,0", "0", "2,5", "2,5 m", "-1"].map(count), [
         (1, Count::Missing),
         (3, Count::Whole),

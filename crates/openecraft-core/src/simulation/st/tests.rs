@@ -247,3 +247,15 @@ fn values_are_written_and_read_as_text() {
     assert_eq!(Value::Real(2.6).cast(Type::Int).cast(Type::Bool).cast(Type::Real), Value::Real(1.0));
     assert_eq!(Value::zero(Type::Time).ty(), Type::Time);
 }
+
+#[test]
+fn a_marker_has_the_type_it_is_declared_with() {
+    let mut plc = Plc::new("VAR
+  Filled AT %MD20 : REAL := 0.5;
+  Count AT %MW4 : INT;
+END_VAR
+Filled := Filled + 1.25;
+Count := 2;");
+    plc.scan(0.01);
+    assert_eq!((plc.get("Filled"), plc.get("%MD20"), plc.get("Count")), (Value::Real(1.75), Value::Real(1.75), Value::Int(2)));
+}

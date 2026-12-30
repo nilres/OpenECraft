@@ -95,18 +95,23 @@ impl Writer {
         }
     }
 
-    fn connections(&mut self) {
+    pub(super) fn connections(&mut self) {
         let core_ids: HashMap<(&str, &str), i64> = self.p.cables.values().flat_map(|c| c.cores.iter().map(|a| ((c.tag.as_str(), a.name.as_str()), a.id))).collect();
         let undrawn: HashMap<i64, &String> = self.undrawn.iter().map(|(id, name)| (*id, name)).collect();
-        let mut lost = Vec::new();
+        let (mut lost, mut parallel) = (Vec::new(), Vec::new());
+        let has_data = |c: &crate::project::Connection| [&c.color, &c.cross_section, &c.kind, &c.number, &c.cable, &c.core, &c.potential].iter().any(|v| !v.is_empty());
         for c in &self.p.connections {
             if self.p.functions.get(c.a.0).is_none() && self.p.functions.get(c.b.0).is_none() {
-                if [&c.color, &c.cross_section, &c.kind, &c.number, &c.cable, &c.core, &c.potential].iter().any(|v| !v.is_empty()) {
+                if has_data(c) {
                     lost.push(c.id.to_string());
                 }
                 continue;
             }
+            if self.joined.contains(&c.id) && has_data(c) {
+                parallel.push(c.id.to_string());
+            }
             let node = |n: Node| (format!("F{}", n.0), n.1);
+            let placed = self.points.contains_key(&c.a) && self.points.contains_key(&c.b);
             let mut source = Values::new();
             if c.jumper || c.jumper_at_arrow {
                 source.insert("kind".into(), "jumper".into());
@@ -132,13 +137,16 @@ impl Writer {
                 wire_type: c.kind.clone(),
                 number: c.number.clone(),
                 draw: true,
-                drawn: !undrawn.contains_key(&c.id),
+                drawn: placed && !undrawn.contains_key(&c.id),
                 source,
                 ..Default::default()
             });
         }
         if !lost.is_empty() {
             self.p.findings.insert("data of a connection between no devices", lost);
+        }
+        if !parallel.is_empty() {
+            self.p.findings.insert("data of a connection between points others join already", parallel);
         }
         let mut nets: Vec<Vec<model::Node>> = Vec::new();
         let mut at: HashMap<usize, usize> = HashMap::new();
@@ -228,7 +236,7 @@ impl Writer {
         }
     }
 
-    fn plc(&mut self) {
+    pub(super) fn plc(&mut self) {
         let mut cards: Vec<&Function> = self.p.functions.iter().filter(|f| f.duty == Duty::PlcCard && !f.tag.is_empty()).collect();
         cards.sort_by_key(|f| f.id);
         for f in cards {
@@ -248,7 +256,7 @@ impl Writer {
             }
             self.out.plc_cards.insert(f.tag.clone(), card.into());
             if f.plc_cpu {
-                self.out.stations.push(json!({ "id": format!("wscad-{}", f.id), "name": f.tag, "kind": "Controller", "device": f.tag }));
+                self.out.stations.push(json!({ "name": f.tag, "kind": "Controller", "tag": f.tag }));
             }
         }
     }

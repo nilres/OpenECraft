@@ -28,3 +28,17 @@ fn a_damaged_file_is_an_error() {
     file[111] = 1;
     assert!(Database::open(&file, None).is_err());
 }
+
+#[test]
+fn pages_that_lead_to_each_other_end_the_reading() {
+    let mut file = b"SQLite format 3\0".to_vec();
+    file.resize(1024, 0);
+    file[16] = 2;
+    // An inner page whose hundred cells all lead to itself.
+    (file[100], file[104], file[111]) = (5, 100, 1);
+    for cell in 0..100 {
+        file[112 + 2 * cell..114 + 2 * cell].copy_from_slice(&400u16.to_be_bytes());
+    }
+    file[403] = 1;
+    assert!(Database::open(&file, None).is_err());
+}

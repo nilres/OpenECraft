@@ -45,6 +45,16 @@ pub fn builtin() -> Vec<Importer> {
     reg.importers
 }
 
+/// Whether an importer above reads the file as a project of its own. The endings of some also belong to files for the
+/// open project: the hardware of a PLC (`.aml`) and lists of words (`.xlsx`).
+pub fn is_project(name: &str, bytes: &[u8]) -> bool {
+    match name.to_lowercase().rsplit_once('.').map(|n| n.1) {
+        Some("aml") => openecraft_eplan::automation::is_export(bytes),
+        Some("xlsx") => openecraft_tia::source::is_export(bytes),
+        _ => true,
+    }
+}
+
 const SYSTEM: Param = optional("system", Kind::Str, tr_const!("Name of the system the IDs of the file belong to, e.g. erp (default: csv)"));
 
 /// The built-in imports into the open project.

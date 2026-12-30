@@ -41,3 +41,10 @@ fn pins_of_groups_belong_to_the_symbol_and_those_of_symbols_inside_do_not() {
     let pins = pins(&e);
     assert_eq!(pins.iter().map(|p| (p.at, p.direction, p.number.as_str(), p.name.as_str())).collect::<Vec<_>>(), [((0.0, 5.0), 4, "1", ""), ((1.0, 2.0), 0, "", "A")]);
 }
+
+#[test]
+fn an_arc_goes_around_once_at_most() {
+    let e = openecraft_base::xml::parse(r#"<e x="0" y="0" wd="10" hg="10" as="0" ag="1e12"/>"#).unwrap();
+    let Shape::Path { points, .. } = ellipse(&e, (0.0, 0.0), &mut Counts::default()) else { panic!("no path") };
+    assert_eq!(points.len(), 37);
+}

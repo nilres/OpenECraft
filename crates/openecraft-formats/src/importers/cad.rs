@@ -88,15 +88,20 @@ pub(super) fn folder(bytes: &[u8]) -> Result<Imported, String> {
     if has(&["function.eod", ".zw1"]) {
         return eplan(bytes);
     }
+    // One project for each import: the others are named.
+    let others = |end: &str| -> Vec<String> {
+        let names = files.iter().map(|(name, _)| name).filter(|name| name.to_lowercase().ends_with(end));
+        names.skip(1).map(|name| tr_fmt!("Another project in the archive is not read, import it by itself: {}", name)).collect()
+    };
     if let Some((_, data)) = files.iter().find(|(name, _)| name.to_lowercase().ends_with(".epj")) {
         // Only the symbol libraries say where the connection points are.
         if has(&[".sdb/variant.eod"]) {
             return eplan(bytes);
         }
-        return crate::epj::import(data).map(|i| Imported { project: i.project, left_out: i.left_out });
+        return crate::epj::import(data).map(|i| Imported { project: i.project, left_out: [others(".epj"), i.left_out].concat() });
     }
     if let Some((_, data)) = files.iter().find(|(name, _)| name.to_lowercase().ends_with(".epdz")) {
-        return epdz(data);
+        return epdz(data).map(|i| Imported { left_out: [others(".epdz"), i.left_out].concat(), ..i });
     }
     if has(&["wscad6.db"]) {
         let files = openecraft_wscad::project::Files::of_project(files)?;

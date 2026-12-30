@@ -125,6 +125,8 @@ struct Writer {
     undrawn: Vec<(i64, String)>,
     /// Connections whose way lies on wires of another one.
     shared: HashMap<i64, i64>,
+    /// Those no wire is drawn for, as others join their points already.
+    joined: BTreeSet<i64>,
     connected: HashSet<Node>,
 }
 
@@ -181,6 +183,7 @@ impl Writer {
             given: HashMap::new(),
             undrawn: Vec::new(),
             shared: HashMap::new(),
+            joined: BTreeSet::new(),
             connected: p.connections.iter().flat_map(|c| [c.a, c.b]).collect(),
             p,
         }

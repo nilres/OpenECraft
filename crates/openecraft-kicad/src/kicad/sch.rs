@@ -465,6 +465,9 @@ impl Writer<'_> {
         for path in &sheets.recursive {
             self.find(LossKind::Missing, "sheet that contains itself", path.clone());
         }
+        for path in &sheets.too_many {
+            self.find(LossKind::Missing, "sheets beyond the most a schematic is read with", path.clone());
+        }
         for pin in std::mem::take(&mut self.nets.open) {
             self.find(LossKind::Different, "pin without a connection inside, passed by a line, at no net", pin);
         }

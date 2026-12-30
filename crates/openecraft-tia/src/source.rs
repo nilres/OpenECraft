@@ -363,6 +363,11 @@ fn block_page(label: &str, lines: &[String], pages: &mut Vec<Page>) {
 }
 
 /// The content of an export: a workbook, a SimaticML file or a ZIP file of them.
+/// Whether the file has PLC tags or blocks: a workbook can hold anything.
+pub fn is_export(bytes: &[u8]) -> bool {
+    read(bytes).is_ok()
+}
+
 pub fn source(bytes: &[u8], name: &str) -> Result<Source, String> {
     let files = read(bytes)?;
     let all: Vec<Block> = files.roots.iter().flat_map(blocks::read).collect();

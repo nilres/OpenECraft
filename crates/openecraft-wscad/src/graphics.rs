@@ -247,7 +247,7 @@ fn ellipse(e: &Element, (ox, oy): Point, counts: &mut Counts) -> Shape {
     if whole && (rx - ry).abs() < 1e-9 {
         return Shape::Circle { center: (cx, cy), radius: rx, filled };
     }
-    let (start, span) = if whole { (0.0, 360.0) } else { (of(e, "as"), of(e, "ag")) };
+    let (start, span) = if whole { (0.0, 360.0) } else { (of(e, "as"), of(e, "ag").clamp(-360.0, 360.0)) };
     if !whole && filled {
         count(counts, "filled arc of an ellipse, drawn without its filling");
     }

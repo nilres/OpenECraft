@@ -210,7 +210,12 @@ struct Outer {
     outer: usize,
     /// Where the object starts.
     at: usize,
+    /// How many objects are around its content.
+    depth: usize,
 }
+
+/// The most objects in objects: reading them calls itself for each.
+const DEEPEST: usize = 128;
 
 #[derive(Clone, Copy)]
 struct State {
@@ -439,7 +444,7 @@ impl Search<'_> {
         let (new, end) = match way {
             Way::Done => return None,
             Way::Close => {
-                let Outer { term, last, id, level, outer, at } = self.outer[s.outer];
+                let Outer { term, last, id, level, outer, at, .. } = self.outer[s.outer];
                 let row = if id == ROW_COUNT { Some(2) } else { self.row_of(last) };
                 self.nodes.push(Node { id, kind: Kind::Object, at, end: at, before: last, inner: s.last, row });
                 return Some(State { pos: s.pos + 2, term, last: self.nodes.len() - 1, outer, level });
@@ -450,9 +455,13 @@ impl Search<'_> {
                 if at + 2 > length || at + 4 <= length && !self.goes_on(at + 2, false) {
                     return None;
                 }
+                let depth = self.outer.get(s.outer).map_or(1, |o| o.depth + 1);
+                if depth > DEEPEST {
+                    return None;
+                }
                 let next = levels.len() + 1;
                 let level = *levels.entry((s.term, self.row_of(s.last), s.level)).or_insert(next);
-                self.outer.push(Outer { term: s.term, last: s.last, id, level: s.level, outer: s.outer, at });
+                self.outer.push(Outer { term: s.term, last: s.last, id, level: s.level, outer: s.outer, at, depth });
                 return Some(State { pos: at + 2, term: END, last: NONE, outer: self.outer.len() - 1, level });
             }
             Way::Row(n) => {

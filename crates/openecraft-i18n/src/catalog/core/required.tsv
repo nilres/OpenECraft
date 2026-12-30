@@ -4303,6 +4303,7 @@ cut from {} to {} poles	von {} auf {} Pole gekürzt	coupé de {} à {} pôles	co
 data for the fluid simulation of an element	Daten der Fluidsimulation eines Elements	données de la simulation fluidique d'un élément	datos de la simulación fluídica de un elemento
 data for the simulation at elements	Simulationsdaten an Elementen	données de simulation sur des éléments	datos de simulación en elementos
 data of a connection between no devices	Daten einer Verbindung zwischen keinen Betriebsmitteln	données d'une connexion entre aucun appareil	datos de una conexión entre ningún dispositivo
+data of a connection between points others join already	Daten einer Verbindung zwischen Punkten, die schon andere verbinden	données d'une connexion entre des points que d'autres relient déjà	datos de una conexión entre puntos que otras ya unen
 data of a part, the project has its number only	Daten eines Artikels, das Projekt hat nur seine Nummer	données d'un article, le projet n'a que sa référence	datos de un artículo, el proyecto solo tiene su número
 database not readable	Datenbank nicht lesbar	base de données illisible	base de datos no legible
 definition point that is not clearly at one connection, its data left out	Definitionspunkt, der nicht eindeutig an einer Verbindung liegt, seine Daten weggelassen	point de définition qui n'est pas clairement sur une connexion, ses données omises	punto de definición que no está claramente en una conexión, sus datos omitidos
@@ -4672,6 +4673,8 @@ shape of a linked drawing that is partly outside of its window	Form einer verkn�
 shape of an unknown kind	Form unbekannter Art	forme de type inconnu	forma de tipo desconocido
 sheet file that is not readable, with all sheets in it	nicht lesbare Blattdatei mit allen Blättern darin	fichier de feuille illisible, avec toutes les feuilles qu'il contient	archivo de hoja no legible, con todas las hojas que contiene
 sheet that contains itself	Blatt, das sich selbst enthält	feuille qui se contient elle-même	hoja que se contiene a sí misma
+Another project in the archive is not read, import it by itself: {}	Ein weiteres Projekt im Archiv wird nicht gelesen, bitte einzeln importieren: {}	Un autre projet dans l'archive n'est pas lu, importez-le séparément : {}	Otro proyecto del archivo no se lee, impórtelo por separado: {}
+sheets beyond the most a schematic is read with	Blätter über der Höchstzahl, bis zu der ein Schaltplan gelesen wird	feuilles au-delà du nombre maximal lu pour un schéma	hojas por encima del máximo que se lee de un esquema
 sheet that is not readable	nicht lesbares Blatt	feuille illisible	hoja no legible
 sheet that was not read	Blatt nicht gelesen	feuille non lue	hoja no leída
 sheet whose drawing is not readable	Blatt, dessen Zeichnung nicht lesbar ist	feuille dont le dessin est illisible	hoja cuyo dibujo no es legible

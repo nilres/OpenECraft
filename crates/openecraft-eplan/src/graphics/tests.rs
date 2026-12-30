@@ -96,11 +96,11 @@ fn the_size_of_a_frame_is_that_of_its_edge() {
 
 #[test]
 fn texts_in_languages_and_their_line_breaks() {
-    assert_eq!(shown("de_DE@Ein;;Aus;en_US@On;", Some("en_US")), "On");
-    assert_eq!(shown("de_DE@Ein;;Aus;en_US@;", Some("en_US")), "Ein;Aus");
-    assert_eq!(shown("??_??@a@@b;", None), "a@b");
-    assert_eq!(shown("fr_FR@x;", None), "x");
-    assert_eq!(shown("{{M12}} {{offen", None), "M12 {{offen");
+    assert_eq!(in_language("de_DE@Ein;;Aus;en_US@On;", Some("en_US")), "On");
+    assert_eq!(in_language("de_DE@Ein;;Aus;en_US@;", Some("en_US")), "Ein;Aus");
+    assert_eq!(in_language("??_??@a@@b;", None), "a@b");
+    assert_eq!(in_language("fr_FR@x;", None), "x");
+    assert_eq!(in_language("{{M12}} {{offen", None), "M12 {{offen");
     assert_eq!(wrapped("one two three", 4.8, 1.0), "one two\nthree");
     assert_eq!(wrapped("a;b\u{a0}c", 1.2, 1.0), "a;\nb\u{a0}c");
     assert_eq!(wrapped("unbroken", 1.0, 1.0), "unbroken");

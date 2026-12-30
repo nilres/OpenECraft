@@ -29,7 +29,11 @@ impl Files {
         if bytes.starts_with(b"PK\x03\x04") {
             let files = openecraft_core::zip::read_zip(bytes).map_err(|e| format!("not a readable archive: {e}"))?;
             let files: Vec<_> = files.into_iter().filter(|(name, _)| !name.ends_with(['/', '\\'])).collect();
-            return match parts(&files)? {
+            let whole = match parts(&files)? {
+                Some(whole) => Some(whole),
+                None => backup(&files)?,
+            };
+            return match whole {
                 Some(whole) => Files::read_with_limit(&whole, limit),
                 None => files.into_iter().collect::<Files>().with_export(),
             };
@@ -143,6 +147,19 @@ fn part(path: &str) -> Option<(String, usize)> {
     let (name, number) = name.strip_suffix(".zw1")?.rsplit_once('.')?;
     let number = number.parse().ok().filter(|_| number.len() == 3 && number.bytes().all(|b| b.is_ascii_digit()))?;
     Some((name.to_string(), number)).filter(|p| !p.0.is_empty())
+}
+
+/// The whole backup (`name.zw1`) in an archive without the tables of a project.
+fn backup(files: &[(String, Vec<u8>)]) -> Result<Option<Vec<u8>>, String> {
+    if files.iter().any(|(path, _)| path.to_lowercase().ends_with("function.eod")) {
+        return Ok(None);
+    }
+    let backups: Vec<_> = files.iter().filter(|(path, data)| path.to_lowercase().ends_with(".zw1") && part(path).is_none() && data.starts_with(b"7z")).collect();
+    match backups[..] {
+        [] => Ok(None),
+        [(_, data)] => Ok(Some(data.clone())),
+        _ => Err(format!("several project backups in the archive ({}): one for each file", backups.iter().map(|(path, _)| path.as_str()).collect::<Vec<_>>().join(", "))),
+    }
 }
 
 /// The backup whose parts all these files are, one behind the other.

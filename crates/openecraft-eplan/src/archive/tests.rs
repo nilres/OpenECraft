@@ -34,6 +34,11 @@ fn a_backup_in_parts_is_put_together() {
     assert_eq!(stated_length(&whole), Some(whole.len() as u64));
     let (a, b) = whole.split_at(40);
     let (b, c) = b.split_at(20);
+    // A whole one beside other files too, but not two of them.
+    let read = Files::read(&backup()).unwrap();
+    let paths = |files: &Files| files.paths().map(String::from).collect::<Vec<_>>();
+    assert_eq!(paths(&Files::read(&zip(&[("p/Plant.zw1", &backup()), ("p/readme.txt", b"")])).unwrap()), paths(&read));
+    assert!(Files::read(&zip(&[("A.zw1", &backup()), ("B.zw1", &backup())])).unwrap_err().contains("several project backups"));
     let all = zip(&[("P.002.zw1", c), ("P.000.zw1", a), ("P.001.ZW1", b)]);
     assert_eq!(Files::read(&all).unwrap().get("page.eod"), Some(&b"content"[..]));
     assert!(Files::read(&zip(&[("P.000.zw1", a), ("P.002.zw1", c)])).unwrap_err().contains("p.001.zw1 is missing"));

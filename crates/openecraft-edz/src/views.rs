@@ -145,6 +145,8 @@ pub(crate) fn read(files: &[(String, Vec<u8>)], step: Option<StepReader>, mappin
     let mut out = match &edz[..] {
         // The EDZ file knows the part better than the drawings.
         [(_, data)] => crate::archive::read_with_library(data, mappings, makers)?,
+        // Those of several EDZ files are parts of their own: whose the model is is not said.
+        [_, _, ..] => return Err(tr("The package holds several models or views: which one is the part is not clear").to_string()),
         _ => {
             let number = body.map(number_of).or_else(|| model.map(|(n, _)| number_of(&stem(n)))).filter(|n| !n.is_empty()).ok_or_else(|| tr("The package holds several models or views: which one is the part is not clear").to_string())?;
             let mut part = Part { type_number: number.clone(), order_number: number.clone(), number, top_group: TopGroup::Mechanics, ..Part::default() };
