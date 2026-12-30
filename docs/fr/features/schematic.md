@@ -436,7 +436,8 @@ un champ de coordonnées dans la barre d'état (`x y` depuis le point de base ou
 dernier point, `@longueur<angle` en degrés, Entrée agit comme un clic de l'outil courant, dans le champ vide elle termine la forme) ; *Accueil › Aligner* (bords
 ou centres), *Répartir* (régulièrement, horizontalement ou verticalement), *Déplacer la
 sélection de…* et *Copie multiple…* (n copies à une distance fixe, nouveaux repères et
-numéros de bornes) ;
+numéros de bornes ; la distance est saisie en mm ou, avec *Placer avec la souris*, donnée par le clic qui place la
+première copie, avec un aperçu de toutes les copies jusque-là) ;
 les extrémités de fil attachées suivent. Commandes : `align_items`, `distribute_items`,
 `copy_items`. *Accueil › Mettre au premier plan* et *Mettre à l'arrière-plan* dessinent
 les symboles, textes, images et formes sélectionnés au-dessus ou en dessous des autres de
@@ -554,13 +555,17 @@ fermée ou pleine.
 
 **Types de trait :** outre les traits intégrés continu, pointillé, trait mixte, pointé et
 trait double point, un projet a une **table des types de trait** (volet Calques, *Types de
-trait* ; ligne de commande / MCP : `list_line_types`, `set_line_type`, `remove_line_type`).
-Une entrée a un motif en mm (au-dessus de 0 un trait, en dessous de 0 un espace, 0 un
-point, p. ex. `6 -1.2 0.4 -1.2`), une longueur de motif qui l'étire, un indice de couleur
-(couleur AutoCAD 1 à 255) pour les traits sans couleur propre et une projection : à nouveau
-à chaque coin ou en continu sur tout le contour (les courbes continuent toujours). Une
-forme prend un type de trait et sa propre longueur de motif dans ses propriétés (*Type de
-trait*, *Longueur du motif* ; `set_shape_line_type`), un calque dans le volet Calques
+trait* ; ligne de commande / MCP : `list_line_types`, `set_line_type`, `rename_line_type`,
+`remove_line_type`). Une entrée a un nom, saisi dans la table (p. ex. *Fourni par le
+client*) : les formes, les calques, les modèles de page, les macros du projet et les styles de
+révision qui utilisent le type de trait le gardent quand il est renommé ; le nom ne peut pas
+être vide, ni celui d'un autre type de trait (majuscules et minuscules confondues) ou d'un
+type intégré. Elle a aussi un motif en mm (au-dessus de 0 un trait, en dessous de 0 un espace,
+0 un point, p. ex. `6 -1.2 0.4 -1.2`), une longueur de motif qui l'étire, un indice de couleur
+(couleur AutoCAD 1 à 255) pour les traits sans couleur propre et une projection : à nouveau à
+chaque coin ou en continu sur tout le contour (les courbes continuent toujours). Une forme
+prend un type de trait et sa propre longueur de motif dans ses propriétés (*Type de trait*,
+*Longueur du motif* ; `set_shape_line_type`), un calque dans le volet Calques
 (`set_layer_line_type`). Les motifs sont dessinés en traits, de la même façon à l'écran et
 dans l'export PDF, SVG et DXF / DWG. Les projets sans la table s'écrivent comme avant ; les
 versions antérieures dessinent un tel trait en pointillé.
