@@ -4,7 +4,7 @@
 //!
 //! Inputs: the connections, the project without pages, enclosures and what only one query
 //! or none reads (`rest`), the parts of the device table (`devices`), the terminal strips
-//! (`strips`), the cables (`cables`), the symbols of each page without their geometry
+//! (`strips`), the cables (`cables`), the harnesses laid out in an enclosure (`harness`, their tags and IDs `designed`), the symbols of each page without their geometry
 //! (`symbols`) and each enclosure (`enclosure`). On them:
 //!
 //! - `stub(enclosure)`: what the other queries need of an enclosure they do not wire
@@ -33,6 +33,8 @@
 //!   ID; `first_page(id)`: that of one ID.
 //! - `cable_classes(k)`: the classes of the cables with a core in line-up `k`, by which their cores choose a door
 //!   crossing; an edit of a net or a cable wires the line-up again for it only where a class changes.
+//! - `harness_routes(id)`: the ways of the wires of a harness laid out in an enclosure ([`crate::harness::routes`]), which
+//!   the line-ups its wires start in read; an edit of the harness runs it and wires those line-ups only.
 //! - `rules_of(k)`: the routing rules for the wires of line-up `k`, so that a rule wires its
 //!   line-up only.
 //! - `wiring`: the line-ups joined in the order of the connections, with the names of their nets ([`virtual_wiring`]);
@@ -56,6 +58,8 @@
 use crate::changes::{ChangeSet, Input};
 use crate::field::routes::{self, Job, Laid, Part, Split};
 use crate::field::{self, Field, Place, Plan};
+use crate::harness::routes::{self as bundles, Routes};
+use crate::harness::Harness;
 use crate::model::by_device::ByDevice;
 use crate::model::panel::{Enclosure, ItemKind, PanelItem};
 use crate::model::{Cable, DeviceData, Page, Project, StripData, SymbolInst};
@@ -105,6 +109,8 @@ const FIRST_PAGE: Query<u64, Option<usize>> = Query { name: "first_page", run: f
 const WIRE_PAGES: Query<u64, BTreeSet<usize>> = Query { name: "wire_pages", run: wire_pages };
 const RULES_OF: Query<u64, Vec<RouteRule>> = Query { name: "rules_of", run: rules_of };
 const CABLE_CLASSES: Query<u64, CableClasses> = Query { name: "cable_classes", run: cable_classes };
+/// Keyed by the ID of the harness.
+const HARNESS_ROUTES: Query<u64, Routes> = Query { name: "harness_routes", run: harness_routes };
 const WIRING_OF: Query<u64, Raw> = Query { name: "wiring_of", run: wiring_of };
 const REROUTED: Query<u64, Vec<RoutedWire>> = Query { name: "rerouted", run: rerouted };
 const WIRING: Query<(), Vec<RoutedWire>> = Query { name: "wiring", run: wiring };
@@ -433,6 +439,7 @@ fn wire_conns(db: &Db, k: u64) -> Result<Wires, Error> {
     let ruled = rules.iter().filter_map(|r| if let RuleTarget::Potential(p) = &r.applies_to { Some(p.as_str()) } else { None });
     let known: BTreeSet<&str> = rest.potentials.iter().map(|p| p.name.as_str()).chain(ruled).collect();
     let read = |name: &String| if known.contains(name.as_str()) || known.contains("") { name.clone() } else { String::new() };
+    let designed = db.input::<(), Designed>("designed", &())?;
     let at = groups.get(k as usize).map_or(&[][..], Vec::as_slice);
     let sub = at.iter().map(|&n| {
         let c = &conns[n];
@@ -448,7 +455,7 @@ fn wire_conns(db: &Db, k: u64) -> Result<Wires, Error> {
             number: c.number.clone(),
             cable: c.cable.clone(),
             core: String::new(),
-            harness: String::new(),
+            harness: if designed.contains_key(&c.harness) { c.harness.clone() } else { String::new() },
             joint: c.joint,
             wires: Arc::new([]),
             route_traced: false,
@@ -514,6 +521,31 @@ fn lineup_host(db: &Db, k: u64) -> Result<Option<Project>, Error> {
     Ok(Some(prj))
 }
 
+/// The harnesses laid out in an enclosure, by their tags.
+type Designed = BTreeMap<String, u64>;
+
+fn harness_routes(db: &Db, id: u64) -> Result<Routes, Error> {
+    let (h, conns) = (db.input::<u64, Harness>("harness", &id)?, db.input::<(), Conns>("conns", &())?);
+    let own: Vec<Connection> = conns.iter().filter(|c| c.harness == h.tag).cloned().collect();
+    let mut prj = project(db, &device_pages(db, &own)?, Some(&|_| true))?;
+    for ei in 0..prj.layout.enclosures.len() {
+        add_rows(&mut prj, &*db.get(&ROWS_AT, ei as u64)?);
+    }
+    prj.layout.route_rules = Vec::clone(&*db.input::<(), Vec<RouteRule>>("route_rules", &())?);
+    Ok(bundles::of(&prj, &own, &h))
+}
+
+/// The ways along the bundles for the connections `sub`.
+fn routes_in(db: &Db, sub: &[Connection]) -> Result<Routes, Error> {
+    let designed = db.input::<(), Designed>("designed", &())?;
+    let ids: BTreeSet<u64> = sub.iter().filter_map(|c| designed.get(&c.harness).copied()).collect();
+    let mut out = Routes::new();
+    for id in ids {
+        out.extend(db.get(&HARNESS_ROUTES, id)?.iter().map(|(k, w)| (*k, w.clone())));
+    }
+    Ok(out)
+}
+
 fn wiring_of(db: &Db, k: u64) -> Result<Raw, Error> {
     let wires = db.get(&WIRE_CONNS, k)?;
     let sub = &wires.0;
@@ -522,7 +554,7 @@ fn wiring_of(db: &Db, k: u64) -> Result<Raw, Error> {
     };
     let crosses = prj.layout.enclosures.iter().any(|e| !e.door_crossings.is_empty());
     let cables = if crosses { CableClasses::clone(&*db.get(&CABLE_CLASSES, k)?) } else { CableClasses::default() };
-    let mut wired = panel::wire_connections_of(&prj, sub, &cables);
+    let mut wired = panel::wire_connections_of(&prj, sub, &cables, &routes_in(db, sub)?);
     crate::routing3d::manual::follow_doors(&prj, sub, &cables, &mut wired);
     let overfull = panel::overfull(&prj, &wired.routed);
     if !overfull {
@@ -701,6 +733,8 @@ pub struct PanelQueries {
     pages: Vec<Arc<Page>>,
     /// The input `devices`: the parts of each row.
     devices: ByDevice<DeviceData>,
+    /// The IDs of the harnesses laid out in an enclosure.
+    harnesses: BTreeSet<u64>,
     /// The numbers of pages and enclosures of the last sync; none before it.
     shape: Option<(usize, usize)>,
     /// Pages and enclosures the last sync read again or compared.
@@ -747,6 +781,17 @@ impl PanelQueries {
             self.db.set_input("rest", &(), rest, low);
             self.db.set_input("route_rules", &(), prj.layout.route_rules.clone(), low);
             self.db.set_input("field", &(), prj.field.clone(), low);
+            // Of two with the same ID or tag (an older file) the last one counts here.
+            let designed: Designed = prj.harnesses.iter().filter(|h| bundles::designed(h)).map(|h| (h.tag.clone(), h.id)).collect();
+            let gone: Vec<u64> = self.harnesses.difference(&designed.values().copied().collect()).copied().collect();
+            self.db.remove_inputs("harness", &gone);
+            self.harnesses = designed.values().copied().collect();
+            for h in prj.harnesses.iter().filter(|h| bundles::designed(h)) {
+                // What its ways depend on.
+                let read = Harness { id: h.id, tag: h.tag.clone(), space: h.space, nodes: h.nodes.clone(), segments: h.segments.clone(), ..Default::default() };
+                self.db.set_input("harness", &h.id, read, low);
+            }
+            self.db.set_input("designed", &(), designed, low);
             self.db.set_input("revisions", &(), prj.revisions.clone(), low);
         }
         self.db.set_input("pages", &(), prj.pages.len(), low);
