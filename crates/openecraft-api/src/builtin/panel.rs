@@ -20,6 +20,7 @@ use serde_json::{json, Value};
 
 mod constraints;
 mod groups;
+mod items;
 mod surfaces;
 
 const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them");
@@ -52,6 +53,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the enclosures with their system, components (assembly), items per face and assemblies"),
         params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
         run: |c, a| list_enclosures(c.project(), a),
+    },
+    CtxSpec {
+        name: "list_panel_items",
+        help: tr_const!("Lists the items mounted in the enclosures and rooms (devices, rails, ducts, busbars, cutouts, accessories, mounting plates) that satisfy every filter given: id, kind, tag, part, face, place, size and what carries them"),
+        params: items::PARAMS,
+        run: |c, a| items::list(c.project(), a),
     },
     CtxSpec {
         name: "enclosure_weight",

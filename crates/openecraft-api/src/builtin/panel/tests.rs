@@ -510,6 +510,7 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     let reads = [
         ("get_panel_points", json!({ "enclosure": "+CAB1" })),
         ("list_enclosures", json!({})),
+        ("list_panel_items", json!({ "kind": "rail", "details": true })),
         ("enclosure_weight", json!({})),
         ("list_compartments", json!({ "enclosure": "+CAB1" })),
         ("fitting_places", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25" })),
@@ -1111,4 +1112,41 @@ fn rails_are_fitted_and_items_packed_by_actions() {
     let fitted = act(&mut s, json!({ "action": "fit", "gap": 5 })).unwrap();
     assert!(fitted["items"][0]["w"].as_f64().unwrap() > 100.0);
     act(&mut s, json!({ "action": "pack_left", "gap": 3 })).unwrap();
+}
+
+#[test]
+fn panel_items_are_listed_by_filters() {
+    let mut s = demo();
+    let all = run(&mut s, "list_panel_items", json!({})).unwrap();
+    let count: usize = s.project().unwrap().layout.enclosures.iter().map(|e| e.items.len()).sum();
+    assert_eq!(all.as_array().unwrap().len(), count);
+    let rails = run(&mut s, "list_panel_items", json!({ "enclosure": "+CAB1", "kind": "rail" })).unwrap();
+    let rails = rails.as_array().unwrap();
+    assert!(!rails.is_empty() && rails.iter().all(|r| r["kind"] == "rail" && r["enclosure"] == "+CAB1" && r.get("fastening").is_none()));
+    // What a rail carries names it as its support, and the details are those of list_enclosures.
+    let (rail, on_rail) = rails
+        .iter()
+        .map(|r| (r["id"].clone(), run(&mut s, "list_panel_items", json!({ "mounted_on": r["id"], "details": true })).unwrap()))
+        .find(|(_, on)| !on.as_array().unwrap().is_empty())
+        .unwrap();
+    assert!(on_rail.as_array().unwrap().iter().all(|i| i["support"] == rail && i["enclosure"] == "+CAB1" && i["fastening"].is_string()));
+    let tag = on_rail[0]["tag"].as_str().unwrap().to_string();
+    let one = run(&mut s, "list_panel_items", json!({ "tag": tag.to_lowercase(), "face": "plate" })).unwrap();
+    assert!(one.as_array().unwrap().iter().any(|i| i["id"] == on_rail[0]["id"]));
+    let heavy = run(&mut s, "list_panel_items", json!({ "property": "part.width > 1 m" })).unwrap();
+    assert!(heavy.as_array().unwrap().len() < count);
+    // A face only one cabinet has is no error for the others.
+    run(&mut s, "add_mounting_plane", json!({ "enclosure": "+CAB1", "name": "Sheet" })).unwrap();
+    assert_eq!(run(&mut s, "list_panel_items", json!({ "face": "plane1a" })).unwrap(), json!([]));
+    for (args, named) in [
+        (json!({ "enclosure": "+NONE" }), "+NONE"),
+        (json!({ "kind": "shelf" }), "shelf"),
+        (json!({ "face": "lid" }), "lid"),
+        (json!({ "mounted_on": 987654321 }), "987654321"),
+        (json!({ "property": "no_such_property > 1" }), "no_such_property"),
+        (json!({ "nested": true }), "mounted_on"),
+        (json!({ "mounted_on": -1 }), "-1"),
+    ] {
+        assert!(run(&mut s, "list_panel_items", args).unwrap_err().contains(named), "{named}");
+    }
 }

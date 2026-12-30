@@ -633,6 +633,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // climate: the power loss of a device is its property `device.power_loss` (#1473)
     ("climate", &["issue", "model", "panel", "parts", "properties", "ratings", "sizing", "strips", "table"]),
     ("panel_labels", &["block_format", "model", "properties"]),
+    ("panel_items", &["model", "panel", "properties", "schema"]),
     ("manufacturing", &["dxf_header", "geom", "model", "panel", "parts", "production", "zip"]),
     // a pump put on a pipe is cut in at both ports (roadmap F05.2)
     ("flow", &["fluid", "geom", "model", "symbols", "symlib"]),

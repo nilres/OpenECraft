@@ -635,6 +635,26 @@ propriété *Poids du câble* (kg/km), sinon avec son article. Le poids d'un art
 celui d'un mètre. Rien n'est estimé : les fils et câbles sans poids comptent pour 0 kg, leur
 nombre et leur longueur figurent sous la valeur. Ce qui n'est pas routé n'est pas compté.
 
+## Trouver des éléments par filtres
+
+La commande `list_panel_items` liste ce qui est monté dans les enveloppes et les salles, pour les scripts et
+les agents IA. Tous les filtres donnés doivent être satisfaits ; sans filtre, elle liste tout :
+
+- `enclosure`, `face` et `kind` (`rail,duct`) ; `group` : les éléments d'un ensemble.
+- `tag` et `part` avec `*` et `?`, sans tenir compte de la casse ; un `part` vide trouve les éléments sans article.
+- `mounted_on` : ce qui est monté sur un élément, par exemple les appareils d'un rail, avec `nested` aussi
+  ce qui est monté sur ceux-ci ; 0 trouve ce qui est monté sur la face elle-même.
+- `property` : une comparaison avec une propriété de l'article (`part.weight > 5 kg`) ou de l'appareil
+  (`rated_power > 2 kW`). Un élément sans cette valeur est omis.
+
+La réponse indique pour chaque élément son enveloppe, sa position, sa taille et l'élément qui le porte
+(`support`). Avec `details`, elle contient toutes les données des éléments, comme les donne `list_enclosures`.
+
+```bash
+openecraft-cli -p plant.oecproj list_panel_items --kind device --mounted_on 14 --nested
+openecraft-cli -p plant.oecproj list_panel_items --enclosure +CAB1 --property "part.weight > 5 kg"
+```
+
 ## Armoires juxtaposées
 
 Des armoires juxtaposées côte à côte avec des passages de câbles entre elles (découpes

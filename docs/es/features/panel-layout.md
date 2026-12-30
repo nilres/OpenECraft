@@ -631,6 +631,26 @@ un hilo con el peso del artículo que nombra su punto de definición, un cable c
 un metro. Nada se estima: los hilos y cables sin peso cuentan como 0 kg, y su número y su
 longitud se muestran bajo el valor. Lo que no está tendido no se cuenta.
 
+## Encontrar elementos con filtros
+
+El comando `list_panel_items` enumera lo que está montado en las envolventes y salas, para scripts y agentes
+de IA. Deben cumplirse todos los filtros indicados; sin filtros lo enumera todo:
+
+- `enclosure`, `face` y `kind` (`rail,duct`); `group`: los elementos de un conjunto.
+- `tag` y `part` con `*` y `?`, sin distinguir mayúsculas; un `part` vacío encuentra los elementos sin artículo.
+- `mounted_on`: lo montado sobre un elemento, como los dispositivos de un carril, con `nested` también lo
+  montado sobre estos; 0 encuentra lo montado sobre la propia cara.
+- `property`: una comparación con una propiedad del artículo (`part.weight > 5 kg`) o del dispositivo
+  (`rated_power > 2 kW`). Un elemento sin el valor se omite.
+
+La respuesta indica de cada elemento su envolvente, su posición, su tamaño y el elemento que lo lleva
+(`support`). Con `details` contiene todos los datos de los elementos, como los da `list_enclosures`.
+
+```bash
+openecraft-cli -p plant.oecproj list_panel_items --kind device --mounted_on 14 --nested
+openecraft-cli -p plant.oecproj list_panel_items --enclosure +CAB1 --property "part.weight > 5 kg"
+```
+
 ## Alineaciones
 
 Envolventes acopladas una junto a otra con pasos de cables entre ellas (recortes en las

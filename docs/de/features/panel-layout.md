@@ -642,6 +642,26 @@ der nach Metern verkauft wird, ist das eines Meters. Nichts wird geschätzt: Dr�
 ohne Gewicht zählen mit 0 kg, ihre Anzahl und Länge stehen unter dem Wert. Was nicht verlegt
 ist, wird nicht gezählt.
 
+## Elemente über Filter finden
+
+Der Befehl `list_panel_items` listet für Skripte und KI-Agenten auf, was in den Gehäusen und Räumen
+montiert ist. Alle angegebenen Filter müssen zutreffen; ohne Filter listet er alles auf:
+
+- `enclosure`, `face` und `kind` (`rail,duct`); `group`: die Elemente einer Baugruppe.
+- `tag` und `part` mit `*` und `?`, Groß- und Kleinschreibung ist gleich; ein leeres `part` findet die Elemente ohne Artikel.
+- `mounted_on`: was auf einem Element montiert ist, etwa die Betriebsmittel einer Tragschiene, mit `nested`
+  auch, was auf diesen montiert ist; 0 findet, was direkt auf der Fläche montiert ist.
+- `property`: ein Vergleich mit einer Eigenschaft des Artikels (`part.weight > 5 kg`) oder des
+  Betriebsmittels (`rated_power > 2 kW`). Ein Element ohne den Wert entfällt.
+
+Die Antwort nennt zu jedem Element das Gehäuse, die Lage, die Größe und das Element, das es trägt
+(`support`). Mit `details` enthält sie alle Daten der Elemente, wie `list_enclosures` sie ausgibt.
+
+```bash
+openecraft-cli -p plant.oecproj list_panel_items --kind device --mounted_on 14 --nested
+openecraft-cli -p plant.oecproj list_panel_items --enclosure +CAB1 --property "part.weight > 5 kg"
+```
+
 ## Anreihungen
 
 Gehäuse, nebeneinander angereiht, mit Kabeldurchführungen dazwischen (Ausschnitte in den
