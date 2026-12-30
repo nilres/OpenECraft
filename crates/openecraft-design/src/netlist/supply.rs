@@ -6,7 +6,7 @@ use crate::symbols::Func;
 use std::collections::{HashMap, HashSet};
 
 /// Whether `p` is the connection point of a potential symbol.
-pub(crate) fn on_potential_symbol(prj: &Project, p: PinRef) -> bool {
+fn on_potential_symbol(prj: &Project, p: PinRef) -> bool {
     // Gone when the symbol was deleted since the netlist was built.
     let s = prj.pages.get(p.page).and_then(|page| page.symbols.get(p.sym));
     s.is_some_and(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Potential))

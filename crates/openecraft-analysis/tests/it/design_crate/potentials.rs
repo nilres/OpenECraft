@@ -1109,6 +1109,26 @@ fn the_nets_are_listed_under_their_signal_and_potential() {
     assert_eq!(found(&prj), [("L1".to_string(), vec![supply]), ("1L1".to_string(), vec![fused])]);
 }
 
+/// An interruption point `L1` is a potential without a definition too (#2679): tracking and the tree say what the wire
+/// says. Another name (`3L1`) is none.
+#[test]
+fn an_interruption_point_named_as_a_potential_is_one_for_tracking_and_the_tree() {
+    use openecraft_core::potentials::{potential_at, tree};
+    for (label, potential) in [("L1", "L1"), ("PE", "PE"), ("3L1", "")] {
+        let mut prj = Project::new_default();
+        prj.potentials.clear();
+        let pin = prj.symbol("intr").unwrap().pin_world(0, p(0.0, 0.0), 0, false);
+        let id = wire(&mut prj, 40.0, 100.0, 40.0, 116.0);
+        sym(&mut prj, "intr", 40.0 - pin.x, 116.0 - pin.y, "", label);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        assert_eq!(potential_at(&prj, &nl, nl.wire_net[&id]).as_deref(), Some(label));
+        assert_eq!(track(&prj, &nl, &open, id, Extent::Potential).unwrap().potential, potential);
+        let all = tree(&prj, &nl, &open);
+        let names: Vec<&str> = all.iter().filter(|p| p.signals.iter().any(|s| !s.nets.is_empty() && !s.at.symbols.is_empty())).map(|p| p.name.as_str()).collect();
+        assert_eq!(names, if potential.is_empty() { vec![] } else { vec![potential] });
+    }
+}
+
 /// F06.12: the layer of a type of potential comes after that of the potential and of the point, also for a potential
 /// without a definition, and follows a renamed and a removed layer.
 #[test]
