@@ -390,6 +390,29 @@ pub struct BusPort {
     pub net: PortNet,
 }
 
+/// Whether the connection point `designation` belongs to port `name`: it is the port, or one of its pins (`X1:3`).
+pub fn names_port(designation: &str, name: &str) -> bool {
+    !name.is_empty() && designation.strip_prefix(name).is_some_and(|rest| rest.is_empty() || rest.starts_with(':'))
+}
+
+/// The bus ports the symbol shows: those its connection points name, on a main function that names none all of its device.
+/// The ports of a station share the data of the station, which is the one port given for it.
+pub fn ports_shown<'a>(prj: &'a super::Project, s: &super::SymbolInst) -> Vec<std::borrow::Cow<'a, BusPort>> {
+    use std::borrow::Cow;
+    if s.tag.is_empty() {
+        return Vec::new();
+    }
+    let main = || prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), crate::symbols::Func::Main { .. }));
+    if let Some(st) = prj.plc.stations.iter().find(|st| st.tag == s.tag) {
+        let Some(bus) = prj.plc.bus(st.bus).filter(|_| main()) else { return Vec::new() };
+        return vec![Cow::Owned(BusPort { kind: bus.kind, bus: st.bus, address: st.address.clone(), net: st.net.clone(), ..Default::default() })];
+    }
+    let own: Vec<&BusPort> = prj.plc.ports.iter().filter(|p| p.device == s.tag).collect();
+    let named: Vec<&BusPort> = own.iter().filter(|p| s.pins.iter().chain([&s.label]).any(|d| names_port(d, &p.name))).copied().collect();
+    let shown = if named.is_empty() && main() { own } else { named };
+    shown.into_iter().map(Cow::Borrowed).collect()
+}
+
 /// How a port, or a station with its ports, takes part in the traffic of its bus system (roadmap F10.3).
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]

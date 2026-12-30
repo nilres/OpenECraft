@@ -74,6 +74,17 @@ fn options_keep_the_commas_of_page_lists() {
 }
 
 #[test]
+fn options_never_shorten_a_password() {
+    let password = |text: &str| split_options(text).map(|o| o.into_iter().find(|(k, _)| k == "password").unwrap().1);
+    assert_eq!(password("password=a, b=1,pages=1").as_deref(), Ok("a"));
+    assert_eq!(password("pages=1,password=a b,c").as_deref(), Ok("a b,c"));
+    assert_eq!(password("password=,pages=1").as_deref(), Ok(""));
+    for text in ["password=a,", "password=a,,b", "password= a", "password=a ,pages=1", "password= "] {
+        assert!(password(text).is_err(), "{text}");
+    }
+}
+
+#[test]
 fn pages_of_report_kinds_are_added() {
     let mut prj = demo_project();
     let pages = prj.pages.len();
@@ -567,4 +578,39 @@ fn a_check_of_one_strip_names_its_jumpers_and_levels() {
         assert!(found.iter().any(|(m, placed)| m.contains("uses 3 levels") && *placed), "{found:?}");
         assert!(found.iter().all(|(m, _)| !m.starts_with(&format!("{other}:"))), "{found:?}");
     }
+}
+
+#[test]
+fn the_values_of_a_property_are_listed_for_the_objects_of_a_view() {
+    let mut prj = demo_project();
+    let all = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.tag" }), &mut NoFiles).unwrap();
+    let values = all["values"].as_array().unwrap().clone();
+    assert!(values.contains(&json!({ "value": "-Q1", "count": 1 })) && all["total"] == values.len(), "{all}");
+    let some = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.tag", "offset": 1, "limit": 2 }), &mut NoFiles).unwrap();
+    assert_eq!((some["values"].as_array().unwrap().as_slice(), &some["total"]), (&values[1..3], &all["total"]));
+    let unknown = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.nope" }), &mut NoFiles);
+    assert!(unknown.is_err());
+    assert!(run("list_view_values", Some(&mut prj), json!({ "view": "nope", "property": "device.tag" }), &mut NoFiles).unwrap_err().contains("nope"));
+    // In a language of the project, from its dictionary.
+    openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Device("-Q1".into()), "device.description", "Feed pump").unwrap();
+    prj.languages.targets = vec!["de".into()];
+    prj.languages.set("Feed pump", "de", "Speisepumpe");
+    let mut german = |language: &str| run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.description", "language": language }), &mut NoFiles);
+    assert_eq!(german("de").unwrap()["values"].as_array().unwrap().iter().filter(|v| v["value"] == "Speisepumpe").count(), 1);
+    assert!(german("fr").unwrap_err().contains("fr"), "no language of the project");
+}
+
+#[test]
+fn the_filter_of_a_view_goes_into_another_project_as_a_scheme() {
+    let (p, mut prj) = (Plugins::new(Vec::<String>::new()), demo_project());
+    assert!(run("view_filter_scheme", Some(&mut prj), json!({ "view": "devices_by_type" }), &mut NoFiles).is_err(), "no filter, no scheme");
+    let command = |prj: &mut openecraft_core::model::Project, args: serde_json::Value| (p.command("set_view_filter").unwrap().run)(prj, &Args(args.as_object().unwrap()));
+    command(&mut prj, json!({ "name": "devices_by_type", "save_as": "relays", "title": "Relays", "filter": "ilike(device.tag, \"-K*\")" })).unwrap();
+    let given = run("view_filter_scheme", Some(&mut prj), json!({ "view": "relays" }), &mut NoFiles).unwrap();
+    assert_eq!(given["name"], "Relays");
+    let mut other = demo_project();
+    command(&mut other, json!({ "name": "devices_by_structure", "save_as": "mine", "scheme": given["content"] })).unwrap();
+    assert_eq!(other.forms.view_defs[0].filter, prj.forms.view_defs[0].filter);
+    assert!(command(&mut other, json!({ "name": "pages", "save_as": "no", "scheme": given["content"] })).is_err(), "a scheme of devices");
+    assert!(command(&mut other, json!({ "name": "devices_by_type", "save_as": "no", "scheme": given["content"], "filter": "true" })).is_err());
 }

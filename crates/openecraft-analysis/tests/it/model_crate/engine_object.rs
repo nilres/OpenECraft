@@ -238,6 +238,37 @@ fn page_ops_turn_a_page_into_another_and_reorder() {
     assert!(page_ops(&prj.pages[0], &twins).is_none());
 }
 
+/// The reorders of a list as found by a search from its start, whatever moved, came and went.
+#[test]
+fn reorders_are_those_of_a_plain_search() {
+    let mut rng = Rng(77);
+    let text = |id: u64| TextItem { id, ..Default::default() };
+    let mut reorders = 0;
+    for _ in 0..200 {
+        let (mut before, mut after) = (Page::new(1, "1", "", PageKind::Schematic), Page::new(1, "1", "", PageKind::Schematic));
+        before.texts = (10..20 + rng.below(20) as u64).map(text).collect();
+        after.texts.clone_from(&before.texts);
+        for _ in 0..rng.below(6) {
+            let taken = after.texts.remove(rng.below(after.texts.len()));
+            after.texts.insert(rng.below(after.texts.len() + 1), if rng.below(4) == 0 { text(taken.id + 100) } else { taken });
+        }
+        let ids = |a: &Page, b: &Page| a.texts.iter().map(|t| t.id).filter(|id| b.texts.iter().any(|t| t.id == *id)).collect::<Vec<u64>>();
+        let (mut order, mut plain) = (ids(&before, &after), Vec::new());
+        for (to, id) in ids(&after, &before).into_iter().enumerate() {
+            let from = order.iter().position(|x| *x == id).unwrap();
+            if from != to {
+                plain.push(TypedOp::Reorder { object: id, parent: 1, from, to });
+                order.remove(from);
+                order.insert(to, id);
+            }
+        }
+        reorders += plain.len();
+        let found: Vec<TypedOp> = page_ops(&before, &after).unwrap().into_iter().filter(|o| matches!(o, TypedOp::Reorder { .. })).collect();
+        assert_eq!(found, plain);
+    }
+    assert!(reorders > 200, "{reorders}");
+}
+
 #[test]
 fn ops_serialise_by_name_and_read_back() {
     // Pins the names: a log written by this version has to be read by later ones.

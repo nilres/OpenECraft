@@ -33,6 +33,7 @@ mod cable_selection_ui;
 mod cablegen_ui;
 mod cables_ui;
 mod cable_rename;
+mod page_rename_ui;
 mod replace_symbol;
 mod format_ui;
 mod released_ui;
@@ -60,6 +61,7 @@ mod maintenance_ui;
 mod collected_files_ui;
 mod repair_ui;
 mod new_page_ui;
+mod rescue_ui;
 mod numbering_ui;
 mod properties_panel;
 mod ribbon_ui;
@@ -208,6 +210,7 @@ pub struct App {
     /// The dialog for new devices without a symbol.
     new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     rename_cable: Option<cable_rename::Draft>,
+    rename_pages: Option<openecraft_panes::app::page_rename_ui::Draft>,
     /// The dialog with the function texts of a device.
     function_texts: Option<function_texts_ui::Draft>,
     /// The dialog with the parts of a tag.
@@ -351,8 +354,8 @@ pub struct App {
     stopped_reopen: Option<(String, bool)>,
     /// Frame time and frames per second for the title bar.
     frame_stats: crate::frame_stats::FrameStats,
-    /// Export whose parameters are being entered: exporter, language, text per parameter.
-    export_form: Option<(openecraft_api::Exporter, Option<String>, Vec<String>)>,
+    /// Export whose parameters are being entered.
+    export_form: Option<openecraft_panes::app::export_profile_ui::ExportForm>,
     /// The file of another program whose import is being set up.
     import_form: Option<ImportForm>,
     /// Binding whose new shortcut is being recorded.
@@ -443,6 +446,8 @@ pub struct App {
     library_sync: library_sync_ui::LibrarySyncUi,
     /// Those of the other open projects with something to answer, by their numbers.
     library_syncs: std::collections::BTreeMap<u32, library_sync_ui::LibrarySyncUi>,
+    /// The folders read beside the window for the syncs of all open projects.
+    library_reads: library_sync_ui::LibraryReads,
     /// The time of the input at the last look at the library files of the project folder.
     library_polled: f64,
     /// The projects just opened whose master library is to be looked at (roadmap 3.5 PR 2).
@@ -488,6 +493,8 @@ pub struct App {
     recent: Vec<crate::recent::Recent>,
     /// File › Copy project: the number of the project it copies and the dialog.
     copy_project: Option<(u32, files::CopyProject)>,
+    /// File › Rescue copy: the project that is read or asked about.
+    rescue: Option<self::rescue_ui::Rescuing>,
     /// Files dropped onto a window of panes (none: the main window), opened after the frame
     /// (`App::open_dropped`), or once the project folder being read is read.
     window_drops: Vec<(Option<u32>, Vec<egui::DroppedFileHandle>)>,
@@ -795,6 +802,7 @@ impl App {
             device_merge: Default::default(),
             new_device: None,
             rename_cable: None,
+            rename_pages: None,
             function_texts: None,
             tag_parts: None,
             cable_gen: Default::default(),
@@ -939,6 +947,7 @@ impl App {
             standards_ui: Default::default(),
             library_sync: Default::default(),
             library_syncs: Default::default(),
+            library_reads: Default::default(),
             library_polled: 0.0,
             library_master_due: BTreeSet::new(),
             library_masters: library_sync_ui::MasterTrust { trusted: trusted_masters, asking: Vec::new() },
@@ -964,6 +973,7 @@ impl App {
             tab_step: None,
             recent,
             copy_project: None,
+            rescue: None,
             window_drops: Vec::new(),
             settings: Default::default(),
             search: Default::default(),
@@ -1453,7 +1463,9 @@ impl App {
         self.tell_notes(ctx);
         // An opening that replayed the journal with conflicts asks which values win.
         if self.replay_ui.notice(&self.session) {
-            self.show_pane(Pane::Tool(ToolPane::ReplayConflicts));
+            let pane = Pane::Tool(ToolPane::ReplayConflicts);
+            self.projects.open_for(pane, self.current);
+            self.show_pane(pane);
         }
         let (journal, save) = (self.session.take_journal_error(), self.session.take_save_error());
         let outage = status_bar::Outage::of(&self.session);
@@ -1771,6 +1783,7 @@ impl App {
         self.function_texts = None;
         self.tag_parts = None;
         self.replace_symbol = None;
+        self.numbering_ui.paste = None;
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
@@ -1810,6 +1823,9 @@ impl App {
         }
         // The files of the project shown, read again.
         let same = file_name.is_some() && self.session.file_name == file_name && self.session.prj.info.id == prj.info.id;
+        if !same {
+            self.projects.replaced(self.current);
+        }
         self.take_project(fs, read_only, prj, file_name);
         self.compare_ui.project_replaced(same);
         if !own && self.current == crate::projects::MAIN {
@@ -2306,6 +2322,9 @@ impl App {
     /// Tool windows asked for by a flag of the tools (`open = true`) become panes; a
     /// flag follows whether its pane is shown.
     fn open_requests(&mut self, before: bool) {
+        if std::mem::take(&mut self.replay_ui.close) {
+            self.close_pane(Pane::Tool(ToolPane::ReplayConflicts));
+        }
         let shown: Vec<Pane> = crate::dock::panes(&self.dock).into_iter().chain(self.floating.iter().copied()).chain(self.shell.windows.panes()).chain(self.shell.hidden.panes()).collect();
         let mut show = Vec::new();
         for (flag, pane) in self.request_flags() {
@@ -2352,6 +2371,14 @@ impl App {
         self.panel_ui.status.clear();
         self.vault.status.clear();
         self.message = None;
+    }
+
+    /// Closes `pane` wherever it is shown.
+    pub(super) fn close_pane(&mut self, pane: Pane) {
+        self.floating.retain(|p| *p != pane);
+        self.shell.windows.remove(pane);
+        self.shell.hidden.remove(pane);
+        crate::dock::close(&mut self.dock, pane);
     }
 
     /// Clears the flag that asks for `pane` (the pane was closed).

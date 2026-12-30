@@ -24,6 +24,7 @@
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A 文書にはパスワードも読み取り専用の出力も使えません
 A blind is lowered by 0 to 1 of its window	ブラインドは窓の0～1だけ下ろされます
 A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
@@ -110,6 +111,7 @@ Align right	右揃え
 Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	リンクされたファイルがプロジェクトに取り込まれていない場合も、それらを除いて出力します（既定: エクスポートしません）
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
@@ -119,6 +121,7 @@ An address expected instead of {}	{} ではなくアドレスが必要です
 An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An escape route has at least two points	避難経路には2点以上が必要です
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	避難経路の幅は {} ～ {} mm です。これより広いものは開放領域または複数の経路です
+An export profile cannot keep a password: everyone who opens the project could read it	エクスポートプロファイルにパスワードは保存できません。プロジェクトを開く人は誰でも読めてしまいます
 An observer has to stand in the floor plan of {}	観測者は {} の平面図内に立つ必要があります
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
 Analog input module	アナログ入力モジュール
@@ -691,6 +694,7 @@ Fail-safe	フェールセーフ
 Fan 1-phase	単相ファン
 Fan 3-phase	三相ファン
 Fan 3-phase, 6 terminals	三相ファン (端子 6 個)
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	高速ウェブ表示：ファイル全体を読み込む前に、ウェブサーバー上の PDF のページを表示します
 Feeder 1	フィーダー 1
 Feeder 2	フィーダー 2
 Ferrule	フェルール
@@ -1037,6 +1041,7 @@ Last edited by	最終編集者
 Last inspection	前回の点検
 Latching	保持形
 Latitude is within ±90° and longitude within ±180°	緯度は ±90°、経度は ±180° の範囲です
+Layout {}	レイアウト {}
 Lead time (days)	リードタイム (日)
 Leakage current	漏れ電流
 Leakage line	ドレンライン
@@ -1067,6 +1072,7 @@ Limit switch NO (NFPA)	リミットスイッチ a接点 (NFPA)
 Line reactor	入力リアクトル
 Linear motor 3-phase	三相リニアモーター
 Lines of the type {} are drawn dashed.	種類 {} の線は破線で描かれます。
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	プロジェクトに取り込まれていないリンク先ファイル: {}。先に取り込むか、それらを除いてエクスポートしてください (skip_missing)
 List of values	値のリスト
 Lists of devices outside the pages bound to the device of their tag	ページ外のデバイス一覧をタグのデバイスに結び付けました
 Literal braces	波かっこ (リテラル)
@@ -1458,6 +1464,7 @@ PCT loop {}: devices not in the schematic yet: {}	計装ループ {}: まだ回�
 PCT loops	計装ループ
 PDF document	PDF ドキュメント
 PDF document (bookmarks, linked cross references)	PDF ドキュメント (ブックマーク、リンク付き相互参照)
+PDF document with its linked documents (ZIP)	PDF 文書とリンクされた文書 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM ドキュメントとメタデータ (JSON)
 PE	PE
@@ -1550,6 +1557,7 @@ Passing NO contact, both directions	パッシング a接点 (両方向)
 Passing NO contact, on actuation	パッシング a接点 (動作時)
 Passing NO contact, on release	パッシング a接点 (復帰時)
 Passive components	受動部品
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	PDF を開く前に閲覧ソフトが求めるパスワード。英語キーボードの文字、数字、記号を使用。ファイルは AES-256 で暗号化されます（pdfa とは同時に使用不可）
 Performance level (PL)	パフォーマンスレベル (PL)
 Permitted (s)	許容 (s)
 Phase (L)	相導体 (L)
@@ -1692,6 +1700,8 @@ Project property of the property database (by key)	プロパティデータベ�
 Project revision	プロジェクトリビジョン
 Project symbols	プロジェクトシンボル
 Proof test interval	プルーフテスト間隔
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	機器のページに示すプロパティ。順序どおりに ; で区切り、名前またはプロパティキーで指定、= の後に独自の名前、例: device.description=用途（既定: 機器に設定されたもの）
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	機器のページに示す各部品のプロパティ（device_properties と同様）、例: part.manufacturer; part.price（既定: 技術データ、価格と仕入先は除く）
 Prospective short-circuit current	推定短絡電流
 Protection against electric shock: the measures and their components	感電保護：保護方式とその構成要素
 Protection class	保護クラス
@@ -1926,6 +1936,7 @@ Screen fabric, 5 % open	スクリーン生地、開口率 5 %
 Second	秒
 Second end only	第 2 端のみ
 Secondary voltage	二次電圧
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	機器のページの項目を順序どおりにコンマで区切って指定：properties, parts, placements（既定: すべて）
 Segment definitions	セグメント定義
 Segregation: {} run together with power conductors over {} mm	離隔: {} が動力導体と {} mm にわたって並走しています
 Selective up to (A)	選択遮断の上限 (A)
@@ -2213,7 +2224,9 @@ Texts of further placements dropped, as their functions have others: {}	機能�
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
+The DXF file is incomplete: its end is missing	DXF ファイルが不完全です: 終わりがありません
 The ID {} ({}) is used more than once	ID {} ({}) が複数回使われています
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF の閲覧、印刷、コピーはできますが、変更や注釈の追加はできません。閲覧ソフトが守る規則であり、錠ではありません（pdfa とは同時に使用不可）
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The PLC has no input or output {}	PLC に入力または出力 {} がありません
 The answer is OK, Not OK or Not applicable, not {}	回答は OK、不合格、該当なしのいずれかです（{} ではありません）
@@ -2241,9 +2254,12 @@ The coordinates of the reference point {} are not valid	基準点 {} の座標�
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
+The device pages have the property {} twice	機器のページにプロパティ {} が 2 回あります
+The drawing has more than {} points	図面の点が {} 個を超えています
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
 The embedded copy of the reference drawing is damaged	参照図面の埋め込みコピーが破損しています
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
+The export lacks the linked file {}: it is not collected in the project	エクスポートにリンク先ファイル {} がありません。プロジェクトに取り込まれていません
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	エクスポートプロファイル {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	観測者の目は床から300 mm以上、天井より下の {} mm にあります
 The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
@@ -2315,6 +2331,7 @@ The pages were changed after the submission; submit the revision again	提出後
 The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF のパスワードは英語キーボードの文字、数字、記号で 127 文字までです
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
@@ -2324,6 +2341,7 @@ The project cannot send its library items to its own folder	プロジェクト�
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
+The project has no linked files collected in it	プロジェクトに取り込まれたリンク先ファイルがありません
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project has no report blocks	プロジェクトにレポートブロックがありません
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	このプロジェクトはファイル形式 {} で、より新しいバージョンの OpenECraft で書き込まれています。このバージョン（{}）が開けるのはファイル形式 {} までです。開くには OpenECraft を更新してください。
@@ -2508,6 +2526,7 @@ Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
 Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
+Unknown section of the device pages: {}, use properties, parts or placements	機器のページの不明な項目: {}、properties、parts、placements のいずれかを使用してください
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'
 Unknown tool {}	不明な工具 {}
@@ -2587,6 +2606,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	�
 Where {} wires that end on a reference continue: no reference of the other sheet points back	参照で終わる {} 本の電線の続き: 他のシートに戻る参照がありません
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	他のシートでどの参照が電線を続けるか: {} 組の参照を順番に接続しました
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最終リビジョンの承認者（レビュー）。{rev.2.approved_by}: その前
+Whole drawing	図面全体
 Winding connection	巻線結線
 Wire assigned to unknown cable {}	電線が不明なケーブル {} に割り当てられています
 Wire colour GNYE is reserved for protective conductors ({})	電線色 GNYE は保護導体用に予約されています ({})

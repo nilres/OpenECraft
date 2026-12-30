@@ -101,11 +101,13 @@ impl Export {
 pub struct Exported {
     pub content: Export,
     pub changed: Vec<Changed>,
+    /// What the file lacks of what it was to hold, in sentences: shown by the front ends too.
+    pub left_out: Vec<String>,
 }
 
 impl From<Export> for Exported {
     fn from(content: Export) -> Exported {
-        Exported { content, changed: Vec::new() }
+        Exported { content, changed: Vec::new(), left_out: Vec::new() }
     }
 }
 
@@ -524,7 +526,7 @@ pub struct Exporter {
     pub title: Text,
     /// File extension without the dot.
     pub extension: String,
-    /// The export is binary (it can only be written to a file).
+    /// The export is binary (it can only be written to a file). One of text may be so too with some arguments (a PDF with a password).
     pub binary: bool,
     pub params: Vec<Param>,
     /// The characters the target accepts in the names the export writes (PLC tags,
@@ -1368,7 +1370,7 @@ impl Registry {
     }
 }
 
-pub mod cancel;
+pub use openecraft_base::cancel;
 mod queries;
 pub use queries::{CheckQueries, Findings};
 

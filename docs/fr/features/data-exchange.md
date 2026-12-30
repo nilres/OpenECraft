@@ -18,8 +18,13 @@ pages ou par type de page (`bookmarks`) avec un texte de votre choix (`bookmark_
 toutes les pages une fois par langue, chaque langue avec ses propres signets), sur demande avec une page par appareil
 après les dessins (`device_pages` : ses propriétés, ses articles et un lien vers chaque endroit où il est dessiné ; sa
 fonction principale dans le dessin y mène ; `device_filter` ne prend que les appareils dont le repère correspond, p. ex.
-`*-K*, =A1*`), sur demande avec des liens à travers tous les endroits d'un appareil (`jump_chain` : un clic sur le tiers
+`*-K*, =A1*` ; `device_areas` choisit ses sections et leur ordre, `device_properties` et `part_properties` les propriétés
+qu'elles contiennent, chacune sous un nom de votre choix si demandé, p. ex. `device.description=Usage; device.width`), sur demande avec des liens à travers tous les endroits d'un appareil (`jump_chain` : un clic sur le tiers
 gauche d'un symbole mène à l'endroit suivant, sur le tiers droit au précédent, au milieu à la fonction principale),
+sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
+verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais)
+ou pour l'affichage web rapide (`fast_web_view` : un lecteur montre les pages d'un fichier sur un serveur web avant de l'avoir
+chargé en entier),
 **DXF** et **DWG** (AutoCAD 2004 en millimètres, le même dessin : calques par type,
 types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
@@ -61,7 +66,11 @@ ouverts un corps surfacique) et **SolidCraft** (`.sc`, les conceptions de la CAO
 paramétrique SolidCraft ; un composant par armoire avec un corps maillé par élément,
 couleurs, millimètres, z vers le haut) –
 parois, porte, plaque de montage, rails, goulottes, jeux de barres et appareils avec
-les modèles 3D de leurs articles.
+les modèles 3D de leurs articles. Dans un projet à plusieurs armoires, l'export demande lesquelles écrire (*Enveloppes*,
+`enclosures` : leurs noms, séparés par des virgules ; sans indication toutes) : les armoires choisies gardent leur position
+l'une par rapport à l'autre et commencent à l'origine, et le fichier porte à l'intérieur leur nom au lieu de celui du projet (pas en IFC).
+*Implantation d'armoire en 3D, un fichier par armoire (ZIP)* (`layout_3d_zip`) écrit chaque armoire dans un fichier à elle, à
+l'origine et à son nom, du type de fichier `type` (`step`, par défaut, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **Import DXF / DWG** (*Fichier › Import › Importer un DXF / DWG comme page…*) : les anciens dessins comme graphiques
 sur une nouvelle page de schéma – lignes, polylignes, cercles, arcs, ellipses,
 splines, textes, MTEXT, références de blocs et cotes, dans leurs unités, réduits à la
@@ -77,6 +86,18 @@ projet dont ils viennent. Les fichiers DWG d'AutoCAD R12 … 2018 sont
 lus (et écrits) avec la crate en pur Rust [acadrust](https://crates.io/crates/acadrust),
 également dans le navigateur. Les fichiers EDZ de l'EPLAN Data Portal sont lus comme articles (voir [gestion des articles](parts.md)) ; leurs macros de fenêtre 2D deviennent des symboles et leurs macros 3D les
 modèles 3D des articles.
+
+**Profils d'exportation** : la ligne *Profil d'exportation* de la fenêtre d'export conserve ses réglages dans le projet
+sous un nom (*Enregistrer*), les reprend depuis la liste et les supprime. *Fichier › Export* énumère les profils sous
+*Profils d'exportation du projet* et la ligne de commande en exécute un avec `export --profile Customer --path plan.pdf`.
+Un profil ne nomme une page que si une autre que la page ouverte est saisie ; une page laissée vide signifie toutes les
+pages. Un mot de passe n'est jamais conservé.
+
+Les fichiers que nomment les liens du projet accompagnent l'export *Document PDF avec ses documents liés (ZIP)*
+(`pdf_documents`) : le PDF et à côté un dossier `documents` avec les fichiers collectés dans le projet
+(`collect_referenced_files`), auxquels mènent les liens des textes ; les fichiers du disque ne sont pas lus. Si des fichiers
+liés ne sont pas collectés, l'export les nomme et ne crée aucun fichier ; avec `skip_missing`, il les laisse de côté et dit
+lesquels. Un mot de passe protège le PDF, pas les documents à côté.
 
 **Un dessin sur la page ouverte** (*Insertion › Graphiques › DXF / DWG…*) : un fichier DXF ou
 DWG se place comme une image, au clic suivant. Une boîte de dialogue montre d'abord sa taille

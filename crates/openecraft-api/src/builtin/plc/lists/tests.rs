@@ -42,6 +42,23 @@ fn a_changed_list_becomes_rows_with_old_and_new_values_and_only_their_points_cha
 }
 
 #[test]
+fn a_point_the_list_lacks_is_marked_on_request_until_a_list_has_it() {
+    let prj = demo_project();
+    let marked = |prj: &Project, address: &str| {
+        let p = point(prj, address);
+        marks::is_marked(prj, &prj.pages[p.page].symbols[p.sym])
+    };
+    let list = "Name;Logical Address\n;%I0.0\n";
+    let (p, after) = import(&prj, list, json!({ "mark_missing": true })).unwrap();
+    assert!(marked(&after, "I0.1") && marked(&after, "Q0.0") && !marked(&after, "I0.0"));
+    let row = p.rows.iter().find(|r| r.key == "-A1 I0.1").unwrap();
+    assert_eq!((row.action, row.changes[0].field.as_str(), row.changes[0].new.as_str()), (Action::Change, marks::POINT, "true"));
+    assert_eq!(import(&after, list, json!({ "mark_missing": true })).unwrap().0.count(Action::Change), 0, "marked already");
+    let (_, again) = import(&after, "Name;Logical Address\n;%I0.1\n", json!({})).unwrap();
+    assert!(!marked(&again, "I0.1") && marked(&again, "Q0.0"), "only what the list has loses its mark");
+}
+
+#[test]
 fn a_wrong_parameter_is_refused() {
     let prj = demo_project();
     for args in [json!({ "match": "comment" }), json!({ "station": "PLC9" })] {

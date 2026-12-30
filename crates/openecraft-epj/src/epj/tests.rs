@@ -561,6 +561,21 @@ fn interruption_points_connect_in_the_directions_of_their_variant() {
     assert_eq!(wires, [(50., 300., 47., 47.), (50., 300., 51., 51.), (350., 350., 57., 97.), (354., 354., 57., 97.)]);
 }
 
+/// The defaults of the project fill what a point leaves open, and nothing it names.
+#[test]
+fn the_wire_defaults_of_the_project_stay_behind_an_imported_point() {
+    use openecraft_core::{netlist::Netlist, potentials::data_of_wire};
+    let point = |n: u32, x: u32, values: &str| format!("  <O59 A1=\"59/{n}\" A1261=\"0\" A1262=\"308\" A1263=\"0\"><S40x1201 A762=\"{x}/180\"/><P11 {values}/></O59>\n");
+    let body = cable_lamps("H", &[100., 200.], "") + &point(1, 100, r#"P31048="H05V-K" P20100_1="ACME.1""#) + &point(2, 200, r#"P31004="BK""#);
+    let mut prj = import(cable_export(&cable_page(1, "1 1:1", &body)).as_bytes()).unwrap().project;
+    (prj.wire_defaults.wire_type, prj.wire_defaults.part) = ("H07V-K".into(), "OWN.1".into());
+    openecraft_core::conndef::apply_all(&mut prj);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let data = |i: usize| data_of_wire(&prj, &nl, &open, prj.pages[0].conn_defs[i].line);
+    let given = [0, 1].map(data).map(|d| (d.wire_type, d.part));
+    assert_eq!(given, [("H05V-K".to_string(), "ACME.1".to_string()), ("H07V-K".to_string(), "OWN.1".to_string())]);
+}
+
 #[test]
 fn a_symbol_the_file_has_is_drawn_instead_of_a_ring() {
     let ring = STRIP_EXPORT.replace(r#"A1262="21" A1263="0" A185="1;2">"#, r#"A1262="22" A1263="0" A185="3" A1381="300"><S61x183 A1061="1"/>"#).replace("Name=\"LIB\"", "Name=\"IEC_symbol\"");

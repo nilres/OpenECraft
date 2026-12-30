@@ -67,6 +67,7 @@ Built-in scheme: copy it to change it.	Schemat wbudowany: skopiuj go, aby go zmi
 Bundle	Wiązka
 Bundles	Wiązki
 Bus coupler	Sprzęgło magistrali
+Bus system	System magistrali
 Busbar	Szyna zbiorcza
 Busbar holder	Uchwyt szyn zbiorczych
 CPU	CPU
@@ -345,6 +346,7 @@ Identifying letter	Litera kodu
 Illuminance of the ceiling	Natężenie oświetlenia sufitu
 Illuminance of the walls	Natężenie oświetlenia ścian
 Image	Obraz
+Images (PNG, JPEG)	Obrazy (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje konfigurację sprzętową PLC z AutomationML (np. wyeksportowaną z TIA Portal): stacje, moduły, adresy, podsieci, połączenia portów i komentarze zmiennych
 Inch	Cal
@@ -490,6 +492,7 @@ Name (default: the name of the file)	Nazwa (domyślnie: nazwa pliku)
 Name of the copy	Nazwa kopii
 Name of the plot, e.g. the cadastral parcel	Nazwa działki, np. działka ewidencyjna
 Name of the point, e.g. a survey point	Nazwa punktu, np. punkt osnowy
+Name of the scheme	Nazwa wzorca
 Name of the template	Nazwa szablonu
 Name of the title block	Nazwa tabliczki rysunkowej
 Net	Sieć
@@ -1122,6 +1125,7 @@ strip {} mm, {}	odizolować {} mm, {}
 the disk is full	dysk jest pełny
 the file exists already	plik już istnieje
 this is a folder	to jest folder
+unknown	nieznana
 yes	tak
 {} %	{} %
 {} (spare)	{} (rezerwa)

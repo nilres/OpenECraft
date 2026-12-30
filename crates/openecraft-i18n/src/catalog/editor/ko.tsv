@@ -383,7 +383,6 @@ Built-in style	기본 제공 스타일
 Built-in title blocks are read only – use “Copy as new” to make your own.	기본 제공 표제란은 읽기 전용입니다. 고유 표제란을 만들려면 “새로 복사”를 사용하세요.
 Bundle Ø	번들 Ø
 Bus	버스
-Bus system	버스 시스템
 Bus systems	버스 시스템
 Bus topology	버스 토폴로지
 Busbar systems in the duct and rail totals	덕트 및 레일 합계에 부스바 시스템 포함
@@ -1005,7 +1004,6 @@ Empty: the title of the report	비어 있음: 보고서 제목
 Enclosure system	외함 시스템
 Enclosure {} added	외함 {} 추가됨
 Enclosure {} added in room {}	방 {1}에 외함 {0} 추가됨
-Enclosure {} kg, mounted parts {} kg	외함 {} kg, 장착된 부품 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	노드의 외함(+CAB1), 장치(-M1) 및 기계 위치(+M1)
 Enclosures and rooms	외함 및 실
 Enclosures, devices to place and placed devices	외함, 배치할 장치와 배치된 장치
@@ -1063,6 +1061,10 @@ Export library…	라이브러리 내보내기…
 Export macros (JSON)…	매크로 내보내기(JSON)…
 Export marking (CSV)…	마킹 내보내기(CSV)…
 Export marking (Excel)…	마킹 내보내기(Excel)…
+Export profile	내보내기 프로필
+Export profile {} deleted	내보내기 프로필 {}을(를) 삭제했습니다
+Export profile {} saved	내보내기 프로필 {}을(를) 저장했습니다
+Export profile {} saved, without the password	내보내기 프로필 {}을(를) 암호 없이 저장했습니다
 Export settings…	설정 내보내기…
 Export symbol table (CSV)…	심볼 테이블 내보내기(CSV)…
 Export the messages as CSV	메시지를 CSV로 내보내기
@@ -1331,7 +1333,6 @@ Identifiers of the structure management	구조 관리의 식별자
 Identifying letters	식별 문자
 Illuminance outside	바깥 조도
 Image drawn when the part has no picture	부품에 이미지가 없을 때 그리는 이미지
-Images (PNG, JPEG)	이미지(PNG, JPEG)
 Image…	이미지…
 Import AutomationML…	AutomationML 가져오기…
 Import CSV / Excel…	CSV / Excel 가져오기…
@@ -1460,6 +1461,7 @@ Keep the luminaires on the ceiling	천장의 조명기구를 유지
 Keep the values	값 유지
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	이 이름으로 설정을 저장하고 같은 이름의 프로필 설정을 대체합니다. 암호는 저장되지 않습니다
 Kept changes	보관된 변경 내용
 Kept in the settings file of the user and used by every project.	사용자의 설정 파일에 저장되며 모든 프로젝트에서 사용됩니다.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	사용자의 설정 파일에 저장됩니다. 프로젝트는 자체 실행 취소 단계 수를 설정할 수 있습니다. 이름과 최근 프로젝트는 이 컴퓨터의 설정입니다.
@@ -3089,6 +3091,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	외함의 왼쪽 측면이 선택한 외함의 오른쪽 측면에 붙어 있으며, 전선은 케이블 통로를 통해 그 사이를 지나갑니다
 The enclosures bayed with this one beside it, as they stand in the line-up	이 외함에 연결된 외함을 열에 서 있는 그대로 옆에 표시
 The endpoint cannot start: {}	엔드포인트를 시작할 수 없습니다: {}
+The export profile {} belongs to another export: choose another name	내보내기 프로필 {}은(는) 다른 내보내기에 속합니다. 다른 이름을 선택하세요
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	판이 평행한 외함의 면: 위치와 거리는 그 면 위에서, 그 면으로부터 측정합니다
 The file could not be imported as parts.	파일을 부품으로 가져올 수 없습니다.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	이 파일은 부품을 읽을 수 있는 형식(CSV, JSON, BMEcat, EPLAN XML, EDZ, 외함 구성기의 ZIP 패키지)이 아닙니다.
@@ -3118,6 +3121,7 @@ The labeling scheme comes from the standard {}: copy it to change it	라벨링 �
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	마지막 저장 실패: {}. 변경 내용이 프로젝트 서버에 저장되지 않았습니다. 자동 저장이 다시 시도합니다.
 The level whose rooms the lighting view shows, or all levels beside each other	조명 보기가 방을 표시하는 레벨, 또는 모든 레벨을 나란히
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	구조별로 그룹화된 페이지의 레벨: 탐색기, PDF 책갈피, 목차 및 정렬. 레벨이 없으면 페이지는 전체 식별자별로 그룹화됩니다.
+The library in {} was read. It is shown once the open dialog is closed	{}의 라이브러리를 읽었습니다. 열려 있는 대화 상자를 닫으면 표시됩니다
 The light distribution of its part	부품의 배광
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	방의 빛은 백그라운드에서 계산됩니다. 그때까지 조명 보기는 이전 결과를 표시합니다.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	방의 빛은 방이 바뀔 때마다 계산됩니다. 계산 중에는 이 버튼이 계산을 중지하고, 제외된 방에 대해 다시 시작합니다
@@ -3248,6 +3252,7 @@ The service answered with an error: {}	서비스가 오류로 응답했습니다
 The service cannot be reached: {}	서비스에 연결할 수 없습니다: {}
 The service is busy or the limit of the account is reached ({}): {}	서비스가 사용 중이거나 계정 한도에 도달했습니다({}): {}
 The service refused the key ({}): {}	서비스가 키를 거부했습니다({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	이 창의 설정을 이름을 붙여 프로젝트에 저장한 것; 파일 › 내보내기와 명령줄은 이 설정으로 내보내기를 실행합니다
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	창문 유리에 오염이 남기는 주광의 비율: 청소하는 창문은 0.9, 깨끗한 유리는 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	개구부인 직물의 비율: 그곳으로 빛이 그대로 통과하며 햇빛도 함께 통과합니다
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	주광만으로 필요 조도에 도달하는 사용 시간의 비율, 작업면 평균

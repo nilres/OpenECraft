@@ -284,6 +284,13 @@ refusé et les nomme. Commandes : `replace_in_structure`, `upper_case_structure`
 Le tableau montre à côté d'un identificateur renommé son nom d'origine, celui que le tableau
 a montré en premier. Une description peut avoir plusieurs lignes (Entrée).
 
+**Un autre identificateur pour les pages d'un nœud.** Dans le volet Pages, classé par structure, un double-clic sur
+un nœud ou *Renommer…* dans son menu donne aux pages en dessous un autre identificateur, avec les fonctions qui s'y
+trouvent ; le reste du projet garde l'ancien. Un appareil qui a aussi des fonctions sur d'autres pages est séparé :
+celles-ci gardent leur repère. Avec *Aussi les fonctions sur d'autres pages*, il suit en entier. Le dialogue montre
+d'abord ce qui change et ne réunit les appareils dont le nouveau repère existe déjà que sur demande. Commande :
+`rename_page_structure`.
+
 **Descriptions en plusieurs langues.** Les descriptions des identificateurs et des codes du type de document sont
 des textes du projet : le dictionnaire (*Données de projet › Langues du projet…*) les liste et les traduit, et un
 export dans une autre langue les écrit dans celle-ci, dans les cartouches et les rapports.
@@ -309,7 +316,10 @@ avec *Nouveau projet* (un modèle de projet apporte le sien).
 Les entrées et sorties API renvoient à la fonction principale de leur carte, le boîtier
 API ou la boîte noire portant le même repère (`/2.1`), et cette fonction principale les
 liste, comme une fonction principale liste ses contacts ; les points sans un tel boîtier
-ne renvoient à rien.
+ne renvoient à rien. Un point sur une page de vue d'ensemble et le point du schéma ayant
+le même repère de carte, la même définition de fonction et la même désignation de
+connexion renvoient l'un à l'autre ; l'adresse ne compte pas. Le tableau des types de
+représentation désactive ces renvois (multifilaire et vue d'ensemble).
 
 Une fonction principale liste ses contacts auxiliaires, et son image de contacts les
 montre, dans l'ordre de la définition d'appareil : d'abord les contacts que définissent
@@ -330,6 +340,23 @@ valeur de la définition de fonction ou du projet). *Jamais* omet aussi l'image 
 contacts d'une fonction principale et le renvoi d'un point d'interruption.
 Commandes : `set_cross_references --first_only`, `set_properties`.
 
+*Les fonctions principales renvoient à leurs appareils dans l'implantation d'armoire* ajoute aux renvois d'une fonction
+principale la page et la colonne de l'appareil sur les pages d'implantation ; désactivé dans un nouveau projet. Le
+préfixe des pages d'implantation d'armoire (*Préfixe selon le type de la page cible*) marque ces renvois, par exemple
+`%8.3`. Ctrl + clic mène à la page d'implantation. Commande : `set_cross_references --panel_layout true`.
+
+*L'implantation d'armoire renvoie aux fonctions principales* est le sens inverse : la légende des pages d'implantation
+liste chaque appareil repéré, ceux sans numéro après les numérotés, avec la page et la colonne de ses fonctions
+principales. Les colonnes de la légende sont alors plus larges et les vues peuvent prendre une échelle plus petite.
+Commande : `set_cross_references --panel_legend true`.
+
+*Les fonctions principales renvoient à leurs appareils dans la liste des appareils* ajoute aux renvois d'une fonction
+principale la page et la colonne de la ligne de l'appareil sur les pages de rapport de la liste des appareils, avec
+*Aussi les fonctions auxiliaires* également à ceux d'une fonction auxiliaire ; désactivé dans un nouveau projet. Un
+appareil est nommé une fois par liste, à sa première ligne. Le préfixe des pages de rapport marque ces renvois, par
+exemple `>7.1`. La liste montre le chemin inverse dans sa colonne *Emplacement*. Commande :
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
 *Renvoi manuel* (`function.manual_cross_reference`) dans l'onglet *Propriétés* d'une fonction est un texte d'une ou de
 plusieurs lignes écrit avant les renvois automatiques, par exemple l'endroit dans un document hors du projet. Il
 s'affiche aussi là où ceux-ci sont désactivés par *Jamais* ; un point d'interruption a son propre texte à la place.
@@ -345,6 +372,14 @@ D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la 
 `=A1+CAB1`, une cible dans `=A1+CAB2` est alors `+CAB2/3.4`. *Préfixe selon le type de la page cible* donne aux
 renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Toutes changent
 chaque renvoi du projet d'un coup.
+
+**Sous-projets.** Dans un sous-projet, les fonctions et les points d'interruption continuent de nommer leurs
+correspondants sur les pages restées dans le projet principal, comme ils le faisaient là-bas : un contact sa bobine, une
+bobine ses contacts dans son image de contacts, un point d'interruption les points dont il fait partie. Ces renvois sont des
+textes, car les pages auxquelles ils mènent ne sont pas dans le fichier ; le préfixe *Projet principal d'un sous-projet*
+les marque, et la vérification ne signale pas un tel correspondant comme manquant. Ils montrent l'état au moment de
+l'extraction des pages et disparaissent dès que le sous-projet est inséré. Ceux vers la liste des appareils sont
+omis. `list_cross_references` les nomme `external` ; préfixe : `set_cross_references --prefixes '{"external":"^"}'`.
 
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
@@ -634,6 +669,12 @@ déjà : de nouveaux repères (par défaut), garder les repères, ou des repère
 nouveaux repères* et les deux commandes ci-dessus passent avant ce réglage. Commandes : `device_tags` avec `paste` ;
 `copy_items` et `insert_macro` sans `tags` le suivent.
 
+Avec *Demander à chaque collage, avec ce choix en premier*, *Coller* et `Ctrl+V` demandent quels repères les appareils
+reçoivent avant de coller quoi que ce soit. *Toujours coller ainsi dans ce projet* reprend la réponse comme choix du
+projet et met fin à la question. *Copie multiple…* et les macros, aussi celles du centre
+d'insertion, demandent de même, sauf si des repères sont choisis à côté de la macro. Commande : `device_tags` avec
+`paste_ask` ; les commandes ne demandent jamais.
+
 Les bornes numérotées suivent le même choix : avec de nouveaux repères, elles prennent les prochains numéros libres de
 leur bornier, ou ceux du schéma de numérotation choisi sous *Bornes et broches collées*, qui numérote aussi les broches
 d'un nouveau connecteur ; si les repères sont gardés, elles gardent leurs désignations ; à numéroter plus tard, elles
@@ -770,9 +811,13 @@ un croisement. *Liaisons › Croisements de fils…* règle les deux avec un ape
 réglage est enregistré avec le projet et dans les schémas de paramètres et s'applique de
 la même façon à la zone de dessin et à l'export PDF, SVG et DXF. Ligne de commande / MCP :
 `wire_settings` (`jump` : none, arc, bridge, gap ; `jump_wire` : vertical, horizontal ;
-`tee` : dot, large_dot, none ; `reroute` ; `source_by` : placement, tag_order). La même
+`tee` : dot, large_dot, none ; `point_mark` : diamond, stroke, dot, none ; `reroute` ; `source_by` : placement, tag_order). La même
 boîte de dialogue fixe l'extrémité d'une liaison qui en est la source ([Source et
 cible](connections.md#source-et-cible)).
+
+La même boîte de dialogue règle la **marque des points de définition de liaison** : un losange, un trait court, un point ou
+aucune marque, seulement les valeurs à côté du fil. Un point qui n'affiche aucune valeur a toujours une marque, un point
+sélectionné aussi, afin qu'on le trouve.
 
 Un fil qui se termine sur le point de raccordement d'un appareil appartient à ce point :
 un fil qui passe sur ce point n'y est pas connecté (pas de connexion en T, pas de point),
@@ -1141,6 +1186,14 @@ contenir n'importe quel caractère ; un fichier nommé d'après lui reçoit `_` 
 des caractères que les systèmes de fichiers refusent et de `;` (`\ / : * ? " < > | ;`),
 et la ligne de commande refuse un nom donné au fichier d'une copie qui en contient un,
 avec la liste de ces caractères. Rien n'est écrasé.
+*Fichier › Copie de secours…* enregistre une copie d'un projet qui ne peut pas être
+enregistré ou ouvert parce qu'il contient des nombres qu'aucun fichier ne peut contenir
+(NaN, infini, trop grand pour le champ) : le projet ouvert, sinon un fichier que vous
+choisissez ; un projet qui ne s'ouvre pas pour cette raison la propose de lui-même. Ce qui
+est dessiné reçoit la valeur par défaut de son champ, une valeur qui peut être « non
+définie » n'est pas définie, et toute autre valeur est demandée. La copie énumère ce qui a
+été remplacé dans sa propriété de projet `Replaced values` ; ligne de commande :
+`rescue_project`.
 
 ## Enregistrement
 

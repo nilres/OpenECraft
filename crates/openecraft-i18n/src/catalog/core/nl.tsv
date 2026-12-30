@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Schakelkasten in een rij
 9 · Electrical room	9 · Elektrische ruimte
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Een PDF/A-document staat geen wachtwoord en geen alleen-lezen uitvoer toe
 A blind is lowered by 0 to 1 of its window	Een zonwering wordt 0 tot 1 van zijn raam neergelaten
 A checkpoint needs a name	Een controlepunt heeft een naam nodig
 A column of a view has only a header, a format and a width	Een kolom van een weergave heeft alleen een kop, een formaat en een breedte
@@ -120,6 +121,7 @@ Align top	Boven uitlijnen
 All aspects (with product)	Alle aspecten (met product)
 All devices of page {} are in the schematic already	Alle apparaten van pagina {} staan al in het schema
 All symbols of the library instead of those the project uses	Alle symbolen van de bibliotheek in plaats van de symbolen die het project gebruikt
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Ook als gekoppelde bestanden niet in het project zijn verzameld: ze worden weggelaten (standaard: de export wordt geweigerd)
 Ammeter	Ampèremeter
 Ammeter, reactive current	Stroommeter, blindstroom
 Ampere	Ampère
@@ -130,6 +132,7 @@ An address expected instead of {}	In plaats van {} wordt een adres verwacht
 An enclosure or panel item shows a tag other than the name of its device	Een behuizing of element toont een andere aanduiding dan de naam van zijn apparaat
 An escape route has at least two points	Een vluchtroute heeft minstens twee punten
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Een vluchtroute is {} tot {} mm breed; een bredere is een open ruimte of meerdere routes
+An export profile cannot keep a password: everyone who opens the project could read it	Een exportprofiel kan geen wachtwoord bewaren: iedereen die het project opent zou het kunnen lezen
 An observer has to stand in the floor plan of {}	Een waarnemer moet in de plattegrond van {} staan
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
 Analog input module	Analoge ingangsmodule
@@ -724,6 +727,7 @@ Fail-safe	Fail-safe
 Fan 1-phase	Ventilator 1-fasig
 Fan 3-phase	Ventilator 3-fasig
 Fan 3-phase, 6 terminals	Ventilator 3-fasig, 6 aansluitingen
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Snelle webweergave: een lezer toont de pagina's van een PDF op een webserver zonder eerst het hele bestand te laden
 Feeder 1	Uitgaand veld 1
 Feeder 2	Uitgaand veld 2
 Ferrule	Adereindhuls
@@ -1094,6 +1098,7 @@ Last edited by	Laatst bewerkt door
 Last inspection	Laatste keuring
 Latching	Vergrendelend
 Latitude is within ±90° and longitude within ±180°	De breedtegraad ligt binnen ±90° en de lengtegraad binnen ±180°
+Layout {}	Layout {}
 Lead time (days)	Levertijd (dagen)
 Leakage current	Lekstroom
 Leakage line	Lekolieleiding
@@ -1125,6 +1130,7 @@ Limit switch NO (NFPA)	Eindschakelaar maakcontact (NFPA)
 Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Gekoppelde bestanden die niet in het project zijn verzameld: {}. Verzamel ze eerst of exporteer zonder ze (skip_missing)
 List of values	Lijst met waarden
 Lists of devices outside the pages bound to the device of their tag	Lijsten met apparaten buiten de pagina's gekoppeld aan het apparaat van hun code
 Literal braces	Accolades (letterlijk)
@@ -1534,6 +1540,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT-lus {}: apparaten nog niet
 PCT loops	PCT-lussen
 PDF document	PDF-document
 PDF document (bookmarks, linked cross references)	PDF-document (bladwijzers, gekoppelde kruisverwijzingen)
+PDF document with its linked documents (ZIP)	PDF-document met de gekoppelde documenten (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-documenten en metagegevens (JSON)
 PE	PE
@@ -1628,6 +1635,7 @@ Passing NO contact, both directions	Impulsmaakcontact, in beide richtingen
 Passing NO contact, on actuation	Impulsmaakcontact, bij bediening
 Passing NO contact, on release	Impulsmaakcontact, bij terugvallen
 Passive components	Passieve componenten
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Wachtwoord waar een leesprogramma om vraagt voordat het de PDF opent, met letters, cijfers en tekens van het Engelse toetsenbord; het bestand wordt met AES-256 versleuteld (niet met pdfa)
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Toegestaan (s)
 Phase (L)	Fasegeleider (L)
@@ -1773,6 +1781,8 @@ Project property of the property database (by key)	Projecteigenschap van de eige
 Project revision	Projectrevisie
 Project symbols	Projectsymbolen
 Proof test interval	Interval proeftest
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Eigenschappen van een apparaat op zijn pagina in hun volgorde, gescheiden door ;, op naam of eigenschapssleutel, elk met een eigen naam na =, bijv. device.description=Doel (standaard: die bij het apparaat zijn ingesteld)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Eigenschappen van elk artikel op de pagina van een apparaat (zoals device_properties), bijv. part.manufacturer; part.price (standaard: de technische gegevens, zonder prijzen en leveranciers)
 Prospective short-circuit current	Prospectieve kortsluitstroom
 Protection against electric shock: the measures and their components	Bescherming tegen elektrische schok: de maatregelen en hun onderdelen
 Protection class	Beschermingsklasse
@@ -2012,6 +2022,7 @@ Screen fabric, 5 % open	Screendoek, 5 % open
 Second	Seconde
 Second end only	Alleen tweede uiteinde
 Secondary voltage	Secundaire spanning
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Secties van de pagina's van de apparaten in hun volgorde, gescheiden door komma's: properties, parts, placements (standaard: alle)
 Segment definitions	Segmentdefinities
 Segregation: {} run together with power conductors over {} mm	Scheiding: {} lopen over {} mm samen met vermogensgeleiders
 Selective up to (A)	Selectief tot (A)
@@ -2304,9 +2315,11 @@ Texts of further placements dropped, as their functions have others: {}	Teksten 
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets wat kan worden geïmporteerd
+The DXF file is incomplete: its end is missing	Het DXF-bestand is onvolledig: het einde ontbreekt
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
 The ID {} ({}) is used more than once	Het ID {} ({}) wordt meer dan eens gebruikt
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	De PDF kan worden gelezen, afgedrukt en gekopieerd, maar niet gewijzigd of van opmerkingen voorzien; leesprogramma's houden zich aan deze regel, het is geen slot (niet met pdfa)
 The PDF has no pages that can be read	De PDF heeft geen leesbare pagina's
 The PLC has no input or output {}	De PLC heeft geen ingang of uitgang {}
 The SolidCraft design has no bodies	Het SolidCraft-ontwerp bevat geen lichamen
@@ -2343,14 +2356,17 @@ The coordinates of the reference point {} are not valid	De coördinaten van het 
 The corners of the plot boundary must be numbers	De hoeken van de perceelgrens moeten getallen zijn
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Het daglicht van het perceel is op een moment ingesteld en zijn referentiepunt heeft geen breedtegraad en lengtegraad: de zon kan niet worden geplaatst
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Het demoproject: PLC-in- en uitgangen, opbouwtekening van de kast met rails, kabelgoten en deurapparaten, deurkabelboom en motorkabel.
+The device pages have the property {} twice	De pagina's van de apparaten hebben de eigenschap {} twee keer
 The drawing has more than one symbol (block OEC_SYMBOL)	De tekening heeft meer dan één symbool (blok OEC_SYMBOL)
 The drawing has more than {} MB	De tekening is groter dan {} MB
 The drawing has more than {} objects	De tekening heeft meer dan {} objecten
+The drawing has more than {} points	De tekening heeft meer dan {} punten
 The drawing of page {} cannot be read: {}	De tekening van pagina {} kan niet worden gelezen: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	De tekening van {} bladen is groter dan het tekengebied van de pagina: de optie om in te passen verkleint ze
 The drawing refers to the block {}, which it does not define	De tekening verwijst naar het blok {}, dat zij niet definieert
 The embedded copy of the reference drawing is damaged	De ingesloten kopie van de referentietekening is beschadigd
 The embedded document {} is damaged	Het ingesloten document {} is beschadigd
+The export lacks the linked file {}: it is not collected in the project	In de export ontbreekt het gekoppelde bestand {}: het is niet in het project verzameld
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het exportprofiel {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	De ogen van een waarnemer zijn minstens 300 mm boven de vloer en onder het plafond op {} mm
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
@@ -2429,6 +2445,7 @@ The pages were changed after the submission; submit the revision again	De pagina
 The pairs the current passes through name connection point {}, which the definition does not have	De paren waar de stroom doorheen gaat noemen aansluitpunt {}, dat de definitie niet heeft
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Het wachtwoord van een PDF heeft maximaal 127 letters, cijfers en tekens van het Engelse toetsenbord
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
@@ -2440,6 +2457,7 @@ The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
+The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no panel layout	Het project heeft geen kastlay-out
 The project has no report blocks	Het project heeft geen rapportblokken
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
@@ -2632,6 +2650,7 @@ Unknown order of the bookmarks: {}	Onbekende volgorde van de bladwijzers: {}
 Unknown placeholder {} in the file name	Onbekende plaatshouder {} in de bestandsnaam
 Unknown placeholder {} in the text of the bookmarks	Onbekende plaatshouder {} in de tekst van de bladwijzers
 Unknown revision	Onbekende revisie
+Unknown section of the device pages: {}, use properties, parts or placements	Onbekende sectie van de pagina's van de apparaten: {}, gebruik properties, parts of placements
 Unknown settings level: {}	Onbekend instellingenniveau: {}
 Unknown symbol '{}'	Onbekend symbool '{}'
 Unknown tool {}	Onbekend gereedschap {}
@@ -2711,6 +2730,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Wa
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Waar {} draden die op een verwijzing eindigen verdergaan: geen verwijzing van het andere blad wijst terug
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Welke verwijzing een draad op het andere blad voortzet: {} paren verwijzingen zijn in hun volgorde verbonden
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Wie de laatste revisie goedkeurde (beoordeling); {rev.2.approved_by}: die daarvoor
+Whole drawing	Hele tekening
 Winding connection	Wikkelingschakeling
 Wire assigned to unknown cable {}	Draad toegewezen aan onbekende kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	De draadkleur GNYE is voorbehouden aan beschermingsleidingen ({})

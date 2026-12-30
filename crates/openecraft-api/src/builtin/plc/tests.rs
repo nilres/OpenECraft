@@ -865,6 +865,14 @@ fn a_scheme_numbers_what_is_connected_to_the_plc_points() {
     assert_eq!((v["moved"][0]["to_address"].as_str(), &v["outdated"]), (Some("I10.5"), &json!(["-S10.4", "-X1:I10.4"])), "{v}");
     assert_eq!(v["parted_pairs"], json!([]));
     assert!(*m.project().unwrap() == before, "a dry run changes nothing");
+    // A fail-safe input does not go to an ordinary point, neither in the preview nor when moved.
+    run(&mut m, "set_plc_point", json!({ "symbol": 30, "signal_type": "F-DI" })).unwrap();
+    for dry in [true, false] {
+        let why = run(&mut m, "move_plc_points", json!({ "from": "I10.4", "to": "-A1:5", "dry_run": dry })).unwrap_err();
+        assert!(why.contains("fail-safe"), "{why}");
+    }
+    let v = run(&mut m, "list_plc_places", json!({ "card": "-A1" })).unwrap();
+    assert_eq!((&v[0]["fail_safe"], &v[1]["fail_safe"]), (&json!(true), &json!(false)), "{v}");
     let v = run(&mut m, "list_plc_places", json!({ "card": "-A1", "free": true })).unwrap();
     assert_eq!((v.as_array().map(Vec::len), v[0]["point"].as_str()), (Some(1), Some("-A1:5")), "{v}");
     let v = run(&mut s, "set_plc_numbering", json!({ "name": "GOST", "remove": true })).unwrap();
@@ -916,4 +924,28 @@ fn the_active_point_of_a_safety_pair_is_set_and_listed() {
     run(&mut s, "set_plc_point", json!({ "symbol": 31, "active": false })).unwrap();
     assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], false);
     assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 30)["fail_safe"], false);
+}
+
+/// The ports of a card plugged into its head station are managed there (F10.3).
+#[test]
+fn bus_ports_of_a_plugged_card_are_managed_at_the_superior_device() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "set_station", json!({ "name": "PLC1" }), true, &[]);
+    let prj = step(&p, &prj, "set_plc_card", json!({ "card": "-A1", "station": "PLC1", "rack": 0, "slot": 0, "bus_coupler": true }), true, &[]);
+    let prj = step(&p, &prj, "set_bus_port", json!({ "device": "-A2", "port": "X1 P1" }), true, &[]);
+    let prj = step(&p, &prj, "set_bus_port", json!({ "device": "-A2", "port": "X1 P2" }), true, &[]);
+    let about = |s: &mut Session| run(s, "get_plc_hardware", json!({})).unwrap();
+    let refused = |v: &Value| v["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("managed at the superior device"));
+    let loose = step(&p, &prj, "set_plc_card", json!({ "card": "-A2", "station": "PLC1", "rack": 0, "slot": 1, "ports_at_head": true }), true, &[]);
+    let v = about(&mut with_project(loose.clone()));
+    assert!(refused(&v) && v["bus_ports"][0]["managed_at"].is_null(), "it is plugged into nothing: {v}");
+    let prj = step(&p, &loose, "set_plc_card", json!({ "card": "-A2", "on_head": true }), true, &[]);
+    let mut s = with_project(prj);
+    let v = about(&mut s);
+    assert_eq!((refused(&v), &v["bus_ports"][0]["device"], &v["bus_ports"][0]["managed_at"]), (false, &json!("-A2"), &json!("-A1")), "{v}");
+    // Such a port also goes by the tag of the superior device.
+    let v = run(&mut s, "connect_ports", json!({ "a": "-A1:X1 P1", "b": "PLC1:X1 P1" })).unwrap();
+    assert_eq!(v["connections"][0]["a"], "-A2:X1 P1", "{v}");
+    assert!(run(&mut s, "connect_ports", json!({ "a": "-A1:X9", "b": "-A2:X1 P2" })).is_err());
 }

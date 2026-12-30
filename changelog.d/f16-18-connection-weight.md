@@ -1,0 +1,1 @@
+- **Weight of an enclosure with its wiring:** the total weight in the enclosure properties and of the command `enclosure_weight` now includes the copper bars and the routed wires and cables in the enclosure. Wires and cables without a weight count as 0 kg, and their number and length are shown (roadmap F16.18, #2544).

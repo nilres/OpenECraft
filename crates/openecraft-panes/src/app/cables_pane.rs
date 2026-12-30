@@ -275,7 +275,7 @@ impl CablesPane {
                             if !c.media.is_fluid() {
                                 core_steps(ui, c, &drawn.strips, can.device, can.cores, &mut out);
                             }
-                            switches(ui, c, can.cores, &mut out.command);
+                            switches(ui, prj, c, can.cores, &mut out.command);
                             if c.generated && ui.add_enabled(can.cores, egui::Button::new(tr("Keep as manual cable"))).on_hover_text(tr("Later runs of Generate cables leave it alone")).clicked() {
                                 out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
                                 ui.close();
@@ -344,9 +344,10 @@ pub fn ran_on_cables(answer: &Value) -> String {
 }
 
 /// What `set_cable` switches on and off for the cable `c`, as check boxes of its context menu.
-fn switches(ui: &mut egui::Ui, c: &Cable, enabled: bool, command: &mut Option<(&'static str, Value)>) {
+fn switches(ui: &mut egui::Ui, prj: &Project, c: &Cable, enabled: bool, command: &mut Option<(&'static str, Value)>) {
     let list = [
         ("manual_part", c.manual_part, tr("Choose the part by hand only"), tr("Select cable parts leaves this cable alone")),
+        ("fixed_length", c.length_known(prj), tr("Length known"), tr("The length entered stays: planning the routes does not write over it")),
         ("exchange_ends", c.exchange_ends, tr("Exchange source and target"), tr("The other way round than the rules for cables say; the reports of the cable follow")),
         ("connected_devices", c.connected_devices, tr("Show connected devices instead of plug pins"), tr("The reports of the cable name the devices behind the plugs at its ends")),
     ];
@@ -559,6 +560,7 @@ fn with_misfits(mut text: String, prj: &Project, connections: &[Connection], ans
         let ends = connection_label(prj, connections, key).unwrap_or_else(|| key.to_string());
         Some(match n["reason"].as_str()? {
             "kind" => tr_fmt!("{}: the cable has no core for its kind of conductor", ends),
+            "pair" => tr_fmt!("{}: no core belongs to its pair", ends),
             "color" => tr_fmt!("{}: no core has its colour", ends),
             "cross_section" => tr_fmt!("{}: no core states a sufficient cross-section", ends),
             _ => tr_fmt!("{}: the cores that fit are in use", ends),

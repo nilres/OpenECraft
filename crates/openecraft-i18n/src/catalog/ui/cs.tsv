@@ -3,7 +3,7 @@
 (no product group)	(bez skupiny produktů)
 (no supplier)	(bez dodavatele)
 2D front view	2D čelní pohled
-2D front view (SVG)	2D čelní pohled (SVG)
+2D front view (SVG, DXF)	2D čelní pohled (SVG, DXF)
 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	Samostatný model montážní desky (např. soubor CAD_MPL v CAD modelech Rittal): jeho šířka a výška se stanou velikostí desky, vystředěné ve skříni
 A short title for the problem (optional)	Krátký název problému (volitelné)
@@ -40,6 +40,7 @@ Connection designations	Označení přípojů
 Copy report	Kopírovat hlášení
 Copy screenshot	Kopírovat snímek obrazovky
 Could not save the screenshot: {}	Snímek obrazovky nelze uložit: {}
+Create from the 3D model	Vytvořit z 3D modelu
 Cut-out	Výřez
 Datasheet (URL)	Katalogový list (URL)
 Deleted catalog {}	Katalog {} odstraněn
@@ -53,6 +54,7 @@ Door cutouts	Výřezy ve dveřích
 Downloaded {} ({} bytes)	Staženo {} ({} bajtů)
 Downloading parts…	Stahování artiklů…
 Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	Přetažením na stránku schématu jej umístíte, skříň také do Rozvaděčové skříně a místnosti
+Draws the edges of the 3D model that are visible from the front	Nakreslí hrany 3D modelu viditelné zepředu
 EPLAN numbers	Čísla EPLAN
 EPLAN product groups	Skupiny produktů EPLAN
 Expected result (optional)	Očekávaný výsledek (volitelné)
@@ -64,14 +66,16 @@ Fits these parts	Hodí se k těmto dílům
 Floor mounting	Montáž na podlahu
 Front cutout	Čelní výřez
 Front cutouts	Čelní výřezy
+Function type {}	Typ funkce {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funkce, které artikl poskytuje. Používají se pro výběr přístroje, zrcadlo kontaktů (rezervní kontakty), kontrolu projektu a přidělování označení přípojů. Označení se uvádějí v pořadí přípojů symbolu, oddělená mezerami.
 Further prices	Další ceny
 Generate from function template	Vytvořit ze šablony funkce
 Hides this form and takes a screenshot of the window as it is now	Skryje tento formulář a pořídí snímek okna v jeho nynějším stavu
 Identifying letter of devices using this part (K, Q, S …)	Kódové písmeno přístrojů s tímto artiklem (K, Q, S …)
 Import LDT / IES…	Importovat LDT / IES…
+Import PNG / JPG…	Importovat PNG / JPG…
 Import STL / OBJ / STEP / IGES / IFC / JT…	Importovat STL / OBJ / STEP / IGES / IFC / JT…
-Import SVG…	Importovat SVG…
+Import SVG / DXF…	Importovat SVG / DXF…
 Import its model…	Importovat její model…
 In the door in front of the part when it is mounted on the mounting plate	Ve dveřích před dílem, když je namontován na montážní desce
 In the door, when they differ from the cutouts	Ve dveřích, pokud se liší od výřezů
@@ -90,6 +94,7 @@ Loading favorites…	Načítání oblíbených…
 Loading the history…	Načítání historie…
 Loading users…	Načítání uživatelů…
 Loading {}…	Načítání {}…
+Makes it the main function, which is placed when no variant is chosen	Udělá z ní hlavní funkci, která se umístí, když není zvolena žádná varianta
 Mark for adding to the parts database	Označit k přidání do databáze artiklů
 Max. mm²	Max. mm²
 Min. mm²	Min. mm²
@@ -107,6 +112,7 @@ Open GitHub issue form	Otevřít formulář issue na GitHubu
 Open datasheet	Otevřít katalogový list
 Open in the browser	Otevřít v prohlížeči
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft nepoužívá žádné sledování ani analytiku. Vaše projekty zůstávají tam, kam je uložíte; tvůrcům OpenECraft se nic neodesílá.
+Opens it in the symbol editor; a change shows on every placement in the project	Otevře jej v editoru symbolů; změna se projeví na každém umístění v projektu
 Opens your browser and copies the report for you to paste into the GitHub issue form.	Otevře prohlížeč a zkopíruje hlášení, abyste ho vložili do formuláře issue na GitHubu.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Otevře prohlížeč s vyplněným hlášením a zkopíruje ho. Zkontrolujte ho a odešlete na GitHubu.
 Other languages	Další jazyky
@@ -120,6 +126,7 @@ Personal access token	Osobní přístupový token
 Place by clicking into the view	Umístit kliknutím do pohledu
 Placing	Umístění
 Prices / other	Ceny / ostatní
+Product picture	Obrázek výrobku
 Remember sign-in	Zapamatovat přihlášení
 Remove all	Odebrat vše
 Remove picture	Odebrat obrázek
@@ -135,6 +142,7 @@ Reports are public. A GitHub account is needed to submit them.	Hlášení jsou v
 Restricted areas: {}	Zakázané oblasti: {}
 Retake screenshot	Pořídit snímek obrazovky znovu
 Review your report on GitHub and submit it there.	Zkontrolujte hlášení na GitHubu a odešlete ho tam.
+Rotate 90°	Otočit o 90°
 Rotate 90°:	Otočit o 90°:
 Save screenshot…	Uložit snímek obrazovky…
 Save the file	Uložit soubor
@@ -143,6 +151,7 @@ Saved the library {}	Knihovna {} uložena
 Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Bezpečně uloží přihlášení pro tohoto uživatele Windows; používají ho OpenECraft, příkazový řádek a MCP. Odhlášení ho odstraní.
 Saving favorites…	Ukládání oblíbených…
 Saving {}…	Ukládání {}…
+Scale to the width of the part	Přizpůsobit šířce artiklu
 Scale ×	Měřítko ×
 Screenshot (optional)	Snímek obrazovky (volitelné)
 Screenshot copied. Paste it into the GitHub issue form.	Snímek obrazovky zkopírován. Vložte ho do formuláře issue na GitHubu.
@@ -151,6 +160,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	Snímek obrazovk
 Select a part to see its details.	Vyberte artikl a zobrazte jeho podrobnosti.
 Select a row, then click into the view to place it.	Vyberte řádek a pak jej kliknutím do pohledu umístěte.
 Server revision	Revize serveru
+Set as default	Nastavit jako výchozí
 Show everything (Home)	Zobrazit vše (Home)
 Signing out…	Odhlašování…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Přihlásí se přes Cloudflare Access ve webovém prohlížeči a uloží přihlášení pro tohoto uživatele Windows; OpenECraft, příkazový řádek a MCP ho používají. Odhlášení ho odstraní.
@@ -159,10 +169,15 @@ Stands on the floor of a room	Stojí na podlaze místnosti
 Stands on the floor of a room, like pumps, tanks and compressors	Stojí na podlaze místnosti, jako čerpadla, nádrže a kompresory
 Steps to reproduce (optional)	Kroky k reprodukci (volitelné)
 Successor {}	Nástupce {}
+Symbol variants	Varianty symbolu
+Symbols already placed stay as they are; another import of the part does not bring the variant back	Již umístěné symboly zůstanou, jak jsou; další import artiklu variantu nevrátí
 Take {} values from the technical data	Převzít {} hodnot z technických údajů
 Technical details	Technické údaje
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D čelní pohled se používá v čelním pohledu rozváděče a na stránkách montážního plánu, 3D model ve 3D pohledu rozváděče. Oba se přizpůsobí montážním datům (šířka × výška × hloubka).
+The 3D model has no surface that is visible from the front.	3D model nemá žádnou plochu viditelnou zepředu.
+The 3D model has too many edges for a drawing.	3D model má pro výkres příliš mnoho hran.
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	Adresa serveru a vaše nastavení jsou uloženy ve vaší uživatelské složce v tomto počítači; přístupový token a vaše heslo se neukládají.
+The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	Výkres ({} × {} mm) se liší od montážních dat ({} × {} mm); bude roztažen podle montážních dat.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	Editor se připojuje pouze k serverům, které nastavíte: servery artiklů, projektové servery, EPLAN Data Portal a Autodesk Vault obdrží vaše požadavky, vaše přihlášení a to, co na ně uložíte. Jejich provozovatelé mají vlastní zásady ochrany osobních údajů.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Soubor výrobce se světlem, které svítidlo vyzařuje do každého směru; používá jej výpočet osvětlení
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Model ({} × {} × {}) se liší od montážních dat ({} × {} × {}); bude roztažen podle montážních dat.
@@ -170,9 +185,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Správce artiklů neukládá žádné soubory cookie. Adresu serveru a vaše nastavení uchovává v úložišti vašeho prohlížeče; vymazáním dat webu v prohlížeči je odstraníte. Přístupový token a vaše heslo se neukládají.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Správce artiklů nepoužívá žádné sledování ani analytiku; tvůrcům OpenECraft se nic neodesílá.
 The parts server has no library {} yet	Server dílů zatím nemá knihovnu {}
+The project does not have this symbol yet: place the variant first	Projekt tento symbol ještě nemá: nejprve umístěte variantu
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	Hlášení obsahuje verzi, systém a počty toho, co otevřený projekt obsahuje, ale žádný obsah projektu. Před sdílením údaje zkontrolujte.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Snímek obrazovky se nepřipojí sám: zkopírujte ho nebo uložte a pak ho přidejte do formuláře issue na GitHubu.
 The successor is not in this parts list	Nástupce není v tomto seznamu artiklů
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	Symboly makra EPLAN artiklu. Co se zde nastaví nebo odebere, zůstane i po novém importu artiklu.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Webový editor neukládá žádné soubory cookie. Vaše nastavení a data pro obnovení vaší práce uchovává v úložišti vašeho prohlížeče; vymazáním dat webu v prohlížeči je odstraníte.
 This part is an accessory	Tento díl je příslušenství
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	Aby OpenECraft našel aktualizace, dotazuje se při spuštění služby GitHub na nejnovější vydání, pokud to v nastavení nevypnete; GitHub přitom obdrží IP adresu vašeho počítače.
@@ -181,13 +198,16 @@ Top group {}, product group {}, subgroup {}	Hlavní skupina {}, skupina produkt�
 Turn the model so that its front faces the viewer (+Z) and its top is +Y	Otočte model tak, aby jeho přední strana směřovala k pozorovateli (+Z) a horní strana byla +Y
 Turn the view 90° to the left	Otočit pohled o 90° doleva
 Turn the view 90° to the right	Otočit pohled o 90° doprava
+Turns the front view clockwise	Otočí čelní pohled po směru hodinových ručiček
 Uploaded {} parts, server revision {}	Nahráno artiklů: {}, revize serveru {}
 Uploading parts file…	Nahrávání souboru artiklů…
 Uploading {} parts…	Nahrávání artiklů ({})…
+Use drawing size as mounting data	Převzít velikost výkresu jako montážní data
 Use generated connection points again	Znovu použít vygenerované přípojné body
 Use macros	Použít makra
 Use model size as mounting data	Převzít velikost modelu jako montážní data
 Variant rule	Pravidlo varianty
+View of the drawing:	Pohled výkresu:
 Voltage / current	Napětí / proud
 WALL	STĚNA
 Wall mounting	Montáž na stěnu
@@ -207,6 +227,7 @@ changes with token	změny s tokenem
 created in your EPLAN account (ePulse)	vytvořený ve vašem účtu EPLAN (ePulse)
 down	dolů
 e.g. 25.4 for models in inch, 1000 for models in metres	např. 25,4 pro modely v palcích, 1000 pro modely v metrech
+e.g. for a drawing in inch that names no unit	např. pro výkres v palcích, který neuvádí jednotku
 from {} mm²	od {} mm²
 no 2D model	žádný 2D model
 no mounting data	žádná montážní data
@@ -222,6 +243,7 @@ to the front	dopředu
 up	nahoru
 up to {} mm²	do {} mm²
 {} (changed {})	{} (změněno {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} nemůže vykreslit své okno: {}\n\nProgram potřebuje OpenGL 2.0 nebo novější. Nainstalujte nebo aktualizujte ovladač grafické karty. Ve virtuálním počítači zapněte 3D akceleraci nebo použijte softwarové OpenGL, například Mesa.
 {} catalogs	Katalogy: {}
 {} changes of part {}	Změny artiklu {1}: {0}
 {} connection points	Přípojné body: {}
@@ -238,12 +260,14 @@ up to {} mm²	do {} mm²
 {} × {} mm, {} elements	{} × {} mm, prvky: {}
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, prvky: {}, z makra EPLAN artiklu
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, trojúhelníky: {}
+{} – not imported: {}	{} – neimportováno: {}
 {} – unreadable faces left out: {}	{} – vynechané nečitelné plochy: {}
 {}, {} wires per connection point	{}, {} vodičů na přípojný bod
 {}: 2D front view with {} elements assigned to {}	{}: 2D čelní pohled s prvky ({}) přiřazen k {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D model s trojúhelníky ({}, {} × {} × {} mm) přiřazen k {}
 {}: light distribution with {} lm assigned to {}	{}: rozložení svítivosti s {} lm přiřazeno k {}
 {}: mounting plate of {} × {} mm for {}	{}: montážní deska {} × {} mm pro {}
+{}: product picture assigned to {}	{}: obrázek výrobku přiřazen k {}
 {}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{}: model ({} × {} × {} mm) se nevejde do {} jako jeho montážní deska
 ★ Favorites	★ Oblíbené
 ★ Remove from favorites	★ Odebrat z oblíbených

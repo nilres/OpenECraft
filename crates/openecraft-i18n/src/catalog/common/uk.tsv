@@ -67,6 +67,7 @@ Built-in scheme: copy it to change it.	Вбудована схема: скопі
 Bundle	Пучок
 Bundles	Пучки
 Bus coupler	Шинний з’єднувач
+Bus system	Шинна система
 Busbar	Збірна шина
 Busbar holder	Тримач збірних шин
 CPU	CPU
@@ -341,6 +342,7 @@ Identifying letter	Літерний код
 Illuminance of the ceiling	Освітленість стелі
 Illuminance of the walls	Освітленість стін
 Image	Зображення
+Images (PNG, JPEG)	Зображення (PNG, JPEG)
 Import	Імпорт
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Імпортує апаратну конфігурацію ПЛК з AutomationML (напр. експортовану з TIA Portal): станції, модулі, адреси, підмережі, з’єднання портів і коментарі змінних
 Inch	Дюйм
@@ -486,6 +488,7 @@ Name (default: the name of the file)	Назва (типово: назва фай
 Name of the copy	Назва копії
 Name of the plot, e.g. the cadastral parcel	Назва ділянки, напр. кадастрова ділянка
 Name of the point, e.g. a survey point	Назва точки, напр. геодезичний пункт
+Name of the scheme	Назва схеми
 Name of the template	Назва шаблону
 Name of the title block	Назва основного напису
 Net	Мережа
@@ -1118,6 +1121,7 @@ strip {} mm, {}	зачистити {} мм, {}
 the disk is full	диск заповнено
 the file exists already	файл уже існує
 this is a folder	це папка
+unknown	невідома
 yes	так
 {} %	{} %
 {} (spare)	{} (резерв)

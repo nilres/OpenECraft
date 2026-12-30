@@ -447,9 +447,23 @@ impl App {
                 if let Some(n) = v["wires_cut"].as_u64().filter(|n| *n > 0) {
                     self.notify(ctx, tr_fmt!("The new symbol cuts {} wires", n));
                 }
+                self.place_next_piece(ctx, &req);
             }
             Err(e) => self.notify_error(ctx, e),
         }
+    }
+
+    /// Keeps the tool after a piece of a terminal while its part has connection points that nothing shows yet, so that each
+    /// further click draws the next piece; Esc ends it.
+    fn place_next_piece(&mut self, ctx: &egui::Context, req: &crate::editor::PlaceFunction) {
+        let prj = &self.session.prj;
+        let piece = prj.pages[req.page].symbols.iter().rev().find(|s| self.editor.selection.contains(&s.id)).filter(|s| s.is_piece());
+        let Some(terminal) = piece.map(|s| s.function) else { return };
+        let left = openecraft_core::strips::distributed::open_points(prj, terminal);
+        let Some(key) = prj.symbol(&req.symbol).map(|d| d.key).filter(|_| !left.is_empty()) else { return };
+        self.set_tool(Tool::Place(key));
+        self.editor.place_function = Some(terminal);
+        self.notify(ctx, tr_fmt!("Click to draw the next piece · connection points not drawn yet: {} · Esc to finish", left.join(", ")));
     }
 
     /// Places an unplaced function with its data as the canvas asks, through the command `place_unplaced_function`.
@@ -603,6 +617,7 @@ impl App {
             if matches!(pane, Pane::LayoutSpaces | Pane::LayoutView | Pane::LayoutProperties) && self.workspace.is_workshop() {
                 self.set_workspace(Workspace::Panel);
             }
+            self.projects.open_for(pane, self.current);
             self.show_pane(pane);
             if cmd == Cmd::ImportInto && self.import_preview.source.is_none() {
                 self.io.open(ctx, Purpose::ImportInto);
@@ -671,6 +686,7 @@ impl App {
             Cmd::SaveAsSplit => self.save_split(ctx),
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
             Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
+            Cmd::RescueCopy => self.rescue_copy(ctx),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
             Cmd::KnownComputers => {
@@ -779,10 +795,11 @@ impl App {
                         Cmd::PasteNumberLater => ops::PasteTags::Later.into(),
                         _ => self.session.prj.device_tags.paste_rule(),
                     };
-                    self.editor.selection = self.paste_items(page, &clip, at, tags);
-                    self.editor.set_tool(Tool::Select);
-                    let n = self.editor.selection.len();
-                    self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
+                    if cmd == Cmd::Paste && ops::asks_for_tags(&self.session.prj, &clip) {
+                        self.numbering_ui.paste = Some(super::numbering_ui::PasteQuestion::new(&self.session.prj, page, super::numbering_ui::Asked::Clip { clip: Box::new(clip), at }));
+                        return;
+                    }
+                    self.paste_clip(ctx, page, &clip, at, tags);
                 }
             }
             Cmd::MultipleCopy => self.arrange_ui.show_copy = true,
@@ -1056,9 +1073,14 @@ impl App {
                     self.rename_device = Some((tag.clone(), tag));
                 }
             }
-            // On a device with a main part the selection replaces it; the dialog can add the part instead.
+            // On a device with a main part the selection replaces it; the dialog can add the part instead. For terminals
+            // of a strip it is their part, not that of the whole strip.
             Cmd::PartSelection => {
-                if let Some(tag) = self.selected_tag() {
+                let terminals = openecraft_panes::app::properties_panel::terminal_part::terminals_of(&self.session.prj, self.session.page, &self.editor.selection);
+                if let Some((strip, ids)) = terminals {
+                    let scope = openecraft_panes::app::properties_panel::terminal_part::scope_of(&self.session.prj, &strip, ids);
+                    self.parts_ui.terminals_for(&strip, scope);
+                } else if let Some(tag) = self.selected_tag() {
                     match openecraft_core::parts::main_part(&self.session.prj, Some(&self.parts_db), &tag) {
                         Some(main) => self.parts_ui.replace_for(&tag, main),
                         None => self.parts_ui.select_for(&tag),
@@ -1401,6 +1423,14 @@ impl App {
         self.editor.selection.clear();
     }
 
+    /// Pastes `clip`, selects what came and says how much it was.
+    pub(super) fn paste_clip(&mut self, ctx: &egui::Context, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteRule) {
+        self.editor.selection = self.paste_items(page, clip, at, tags);
+        self.editor.set_tool(Tool::Select);
+        let n = self.editor.selection.len();
+        self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
+    }
+
     /// Pastes `clip` into page `page` as one undo step of typed ops; the ids of the new items.
     fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteRule) -> std::collections::BTreeSet<u64> {
         let Some((ids, ops)) = ops::paste_ops_as(&self.session.prj, page, clip, at, tags) else { return Default::default() };
@@ -1659,12 +1689,10 @@ impl App {
                             let r = if tip.is_empty() { r } else { r.on_hover_text(tip) };
                             if r.changed() {
                                 if shown {
+                                    self.projects.open_for(pane, self.current);
                                     self.show_pane(pane);
                                 } else {
-                                    self.floating.retain(|p| *p != pane);
-                                    self.shell.windows.remove(pane);
-                                    self.shell.hidden.remove(pane);
-                                    crate::dock::close(&mut self.dock, pane);
+                                    self.close_pane(pane);
                                 }
                             }
                         }

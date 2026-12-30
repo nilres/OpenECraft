@@ -99,6 +99,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         },
     },
     CtxSpec {
+        name: "carry_over_wire_number",
+        help: tr_const!("Gives the connections that still have a wire number the new one, set by hand, after the number of one of them was changed; connections on released pages keep theirs, as do those of a potential kind the wire numbering leaves out"),
+        params: &[
+            param("from", Kind::Str, tr_const!("The old wire number")),
+            param("to", Kind::Str, tr_const!("The new wire number")),
+            RUN_PAGES,
+            RUN_WIRES,
+            optional("dry_run", Kind::Bool, tr_const!("Only list the old and new numbers, change nothing")),
+        ],
+        run: carry_over_wire_number,
+    },
+    CtxSpec {
         name: "remove_wire_numbers",
         help: tr_const!("Removes the numbers of wires; connections on released pages keep theirs"),
         params: &[
@@ -309,6 +321,29 @@ fn renumber_wires(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let n = wirenum::plan(prj, &an.open, &an.netlist, &run).apply(prj);
         Ok(json!({ "renumbered": n }))
     })
+}
+
+fn carry_over_wire_number(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let (from, to) = (a.req("from").trim(), a.req("to").trim());
+    if from.is_empty() || to.is_empty() {
+        return Err(tr("The old and the new wire number are needed").to_string());
+    }
+    if from == to {
+        return Err(tr("The old and the new wire number are the same").to_string());
+    }
+    let prj = ctx.project();
+    let wires = run_wires(prj, a)?;
+    let an = Analysis::build(prj);
+    let (changes, released) = wirenum::carried(prj, &an.open, &an.netlist, from, to, wires.as_ref());
+    let answer = json!({ "dry_run": a.flag("dry_run"), "changes": number_changes(prj, &changes), "released": released });
+    if !a.flag("dry_run") && !changes.is_empty() {
+        ctx.edit(|prj| {
+            let numbers: Vec<(&[(usize, u64)], &str)> = changes.iter().map(|c| (c.wires.as_slice(), c.new.as_str())).collect();
+            openecraft_core::model::connection::set_numbers(prj, &numbers, true);
+            Ok(())
+        })?;
+    }
+    Ok(answer)
 }
 
 fn remove_wire_numbers(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

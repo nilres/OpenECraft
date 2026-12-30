@@ -30,6 +30,9 @@ en otros colores, valores manuales que difieren de la definición y potenciales 
 definición. *Ver › Colores de los hilos* (se guarda con el proyecto) dibuja los hilos en
 su color en el esquema y en la exportación PDF / SVG; los hilos bicolores como GNYE se
 dibujan discontinuos en su segundo color.
+Los conductores de los cables se dibujan en el color del conductor. *Color de los conductores de los cables* en *Conexiones ›
+Cruces de cables…* (`set_wire_colors --cores potential`) los dibuja en el color de su potencial; un color puesto en el
+propio hilo prevalece, y los informes mantienen el color del conductor.
 Los *códigos de color del proyecto* (en la misma ventana, o `set_wire_color_code`)
 completan los de IEC 60757, cada uno con su nombre y el color con el que se dibuja, por
 ejemplo `LBU` azul claro para el neutro y `DBU` azul oscuro para los circuitos de mando
@@ -77,6 +80,10 @@ El tipo de conductor, el artículo, la longitud y la capa se definen para varios
 las conexiones elegidas en el panel Conexiones; *(varios)* figura donde difieren. El panel muestra el tipo de conductor y el artículo con los que se
 realiza una conexión, también los de su clase, su potencial o el proyecto. La *Descripción* allí es una observación sobre la conexión, que los
 formatos de informe pueden mostrar.
+
+**Solo el número de hilo** en las propiedades de un punto de definición de conexión (`number_only` de los comandos de los puntos de definición) lo convierte
+en un punto para el número y nada más: sus otros valores desaparecen, los comandos rechazan otros nuevos y los hilos conservan los suyos, también el conductor
+del cable. Un color introducido para la conexión en el panel Conexiones va a otro de sus puntos, o a uno nuevo.
 
 Un **punto de definición de potencial** (*Insertar › Punto de definición de potencial*, símbolo `pot_def`) está sobre un hilo y nombra el
 potencial de su red, también donde no hay ningún símbolo de potencial en un extremo. Un clic coloca uno con el nombre que la red ya tiene, o uno libre
@@ -230,10 +237,24 @@ bobinas y del dimensionado de cables en pies en lugar de metros. Los cables cons
 un formulario de informe encuentra la columna de longitudes en ambas unidades. La lista de materiales, las tablas, las
 definiciones de informe propias y los comandos siguen en metros.
 
+*Longitud conocida* en el menú contextual de un cable del navegador de cables (`set_cable --cable -W1 --length 12 --fixed_length true`)
+conserva la longitud introducida, p. ej. la de un cable prefabricado: *Adoptar longitudes de corte* del *Cableado de campo*
+(`field_plan --apply true`) y *Escribir longitudes de cable* de la instalación del edificio no la tocan. La comprobación *Cableado de campo* señala una
+longitud conocida menor que el recorrido planificado con sus bajadas y reservas, y un cable marcado así sin longitud.
+
 En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
 marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
 que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
 `list_cable_cores` responde lo mismo con `in_part` en cada conductor y `missing`.
+
+*Sección alternativa* en las propiedades de un cable contiene un segundo valor en otra unidad, por ejemplo `16 AWG` junto a
+`1.5 mm²`. Se escribe a mano; ni el dimensionado ni la elección de artículos la lee. Las definiciones de informe propias y las
+vistas la leen como `cable.alternative_cross_section`. El cable en breve sale de sus datos: `cable.size` (`4G1.5 mm²` con un
+conductor de protección, si no `4x1.5 mm²`), `cable.type_size` con el tipo delante salvo que este ya nombre el tamaño, y
+`cable.size_length` y `cable.type_size_length` con la longitud en la unidad de las longitudes de cables. Sin conductores o sin
+sección el tamaño queda vacío.
+La comprobación *Sección alternativa de los cables* nombra una pareja separada por más de un tamaño AWG, por ejemplo `16 AWG` junto a
+`2.5 mm²`; un valor que no es un tamaño único se indica como no verificado.
 
 La *Tensión nominal* de un cable es la de su artículo o la introducida en la ventana *Cables* (`set_cable --voltage "300/500 V"`);
 de dos valores cuenta la que hay entre los conductores. Elegir otro artículo que indica una tensión borra la entrada. La comprobación
@@ -259,10 +280,22 @@ que les corresponden, con su sección; el cable nuevo solo tiene esos conductore
 conexión a la que no corresponde ningún conductor no recibe ninguno, y la comprobación de la línea de definición la
 nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus conductores libres a las demás conexiones.
 
+Una línea de definición de cable puede dibujar una *pantalla*. Con un nombre en sus propiedades es la pantalla de ese nombre
+del cable (`show_shield --page 1 --id 42 --name S1`): una nueva cubre los conductores que cruza la línea, y otra línea
+con el mismo nombre, también en otra página, muestra la misma pantalla y añade los conductores que cruza. Otro nombre es otra
+pantalla; escrito en la única línea que muestra una pantalla, la renombra. El nombre está antes del comienzo de la línea. Una
+línea acortada no quita ningún conductor a la pantalla. La comprobación de los conductores de cable avisa de un nombre del
+que el cable no tiene pantalla y de un conductor cruzado que la pantalla no cubre; `show_shield` con el mismo nombre
+añade el conductor.
+
 **Pares de conductores** en el mismo menú dice qué conductores están trenzados entre sí: por pares o en cuadretes en estrella, en el
 orden de los conductores, sin el conductor de protección. Escribir los conductores como `2x2x0.5` también lo hace, igual que un
 artículo de cable cuyos datos los nombran (`Core pairs: 1 1 2 2`). La propiedad *Pares de conductores* del cable admite cualquier otra
 división. Cada conductor muestra su par en el navegador, y la comprobación `cable_cores` notifica un par de un solo conductor.
+
+*Par de conductores* en las propiedades de un punto de definición de conexión (`pair` de sus comandos) indica el par al que pertenece su conexión:
+Reasignar conductores, Recopilar conexiones y una línea de definición solo la ponen en un conductor de ese par, y `cable_cores` notifica un conductor
+de otro par. Si el campo queda vacío, sirve cualquier conductor.
 
 **Recopilar conexiones** en el mismo menú encuentra los hilos junto a un cable: conexiones que no están en ningún
 cable ni mazo, que no son puentes y que unen los mismos dos aparatos que una conexión dibujada del cable. Cada
@@ -643,6 +676,8 @@ conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen
 Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección y clase sobre la
 lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
 recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
+Después de cambiar un número de hilo ahí, en las propiedades de un hilo o en las de un punto de definición, el editor ofrece dar el nuevo a las demás conexiones que aún tienen el antiguo (comando
+`carry_over_wire_number`); las conexiones en páginas liberadas y las de un tipo de potencial que la numeración de hilos omite conservan el suyo.
 Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva conexión sin colocar* en el panel, o
 `add_unplaced_connection`. El panel las muestra en cursiva, y las listas y los informes las contienen. La conexión dibujada después entre los dos
 puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y

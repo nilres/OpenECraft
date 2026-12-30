@@ -29,6 +29,9 @@ conductors and PE in other colours, manual values that differ from the definitio
 and potentials without definition. *View › Wire colours* (saved with the project)
 draws the wires in their colour on the schematic and in PDF / SVG export; two-colour
 wires such as GNYE are drawn dashed in their second colour.
+The cores of cables are drawn in the colour of the core. *Colour of the cores of cables* in *Connections › Wire crossings…*
+(`set_wire_colors --cores potential`) draws them in the colour of their potential instead; a colour set on the wire itself
+wins, and reports keep the colour of the core.
 *Colour codes of the project* (in the same window, or `set_wire_color_code`) add codes
 beside those of IEC 60757, each with its name and the colour it is drawn in, such as
 `LBU` light blue for the neutral and `DBU` dark blue for DC control circuits; they are
@@ -74,6 +77,10 @@ without counter potentials. `set_potential` takes `frequency` and `counter_poten
 Wire type, part, length and layer are set for several connection definition points at once in their properties, and for the connections chosen in
 the Connections pane; *(several)* stands where they differ. The pane shows the wire type and the part a connection is made with, also those it
 takes from its class, its potential or the project. The *Description* there is a remark on the connection, which report formats can show.
+
+**Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
+the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
+colour typed for the connection in the Connections pane goes to another of its points, or to a new one.
 
 A **potential definition point** (*Insert › Potential definition point*, symbol `pot_def`) sits on a wire and names the potential of its net,
 also where no potential symbol stands at an end. A click places one with the name the net has already, or a free one (`P1`); a drag across several
@@ -213,10 +220,23 @@ where only the target of the cable is one. Cable definition lines without a stan
 instead of metres. The cables keep their lengths, stored in metres; a report form finds the length column in either
 unit. The bill of materials, the tables, a report definition of your own and the commands stay in metres.
 
+*Length known* in the context menu of a cable in the cable navigator (`set_cable --cable -W1 --length 12 --fixed_length true`) keeps
+the length you entered, e.g. that of a ready-made cable: *Take over cut lengths* of the *Field wiring* (`field_plan --apply true`)
+and *Write cable lengths* of the building installation leave it alone. The check *Field wiring* reports a known length that is
+shorter than the planned route with its drops and reserves, and a cable marked this way without a length.
+
 For a cable with a part, the cable navigator compares the cores with those the part states: a core marked *not in the part*
 is one the part does not have, and a line below the cores names those of the part the cable lacks. When the part is
 unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
 each core and `missing`.
+
+*Alternative cross-section* in the properties of a cable holds a second value in another unit, such as `16 AWG` beside
+`1.5 mm²`. It is typed in, and neither the sizing nor the choice of parts reads it. Report definitions of your own and views read it as
+`cable.alternative_cross_section`. The cable in short comes from its data: `cable.size` (`4G1.5 mm²` with a protective core, else
+`4x1.5 mm²`), `cable.type_size` with the type before it unless the type names the size already, and `cable.size_length` and
+`cable.type_size_length` with the length in the unit of cable lengths. Without cores or a cross-section the size stays empty.
+The check *Alternative cross-section of cables* names a pair more than one AWG size apart, such as `16 AWG` beside `2.5 mm²`;
+a value that is no single size is reported as not verified.
 
 The *Rated voltage* of a cable is that of its part, or the one entered in the window *Cables* (`set_cable --voltage "300/500 V"`);
 of two values the one between the conductors counts. Choosing another part that states a voltage clears the entry. The check
@@ -241,10 +261,21 @@ fit them, with its cross-section; the new cable has only these cores and takes n
 connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
 is one of that cable and gives its free cores to the other connections.
 
+A cable definition line can draw a *Shield*. With a name in its properties it is the shield of that name of the cable
+(`show_shield --page 1 --id 42 --name S1`): a new one covers the cores the line crosses, and another line with the
+same name, on another page too, shows the same shield and adds the cores it crosses. Another name is another shield; typed
+at the only line that shows a shield, it renames it. The name stands before the start of the line. A line made shorter
+takes no core off the shield. The check of cable cores reports a name the cable has no shield of and a crossed core the
+shield does not cover; `show_shield` with the same name adds the core.
+
 **Core pairs** in the same menu says which cores are twisted with each other: in pairs or in star quads, in the order of the
 cores, without the protective conductor. Entering the cores as `2x2x0.5` does it too, and so does a cable part whose data names them
 (`Core pairs: 1 1 2 2`). The property *Core pairs* of the cable takes any other division. Each core shows its pair in the
 navigator, and the check `cable_cores` reports a pair with a single core.
+
+*Core pair* in the properties of a connection definition point (`pair` of its commands) names the pair its connection belongs to: Reassign cores,
+Collect connections and a definition line put it on a core of that pair only, and `cable_cores` reports a core of another pair. Left empty,
+any core will do.
 
 **Collect connections** in the same menu finds the wires beside a cable: connections on no cable, in no
 harness and no jumper, that run between the same two devices as a drawn connection of the cable. Each gets
@@ -593,6 +624,8 @@ connections by number; *Choose view* in its menu (`⋯`) groups them by source a
 A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section and class above
 the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
 gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
+After a wire number changed there, in the properties of a wire or in those of a definition point, the editor offers to give the new one to the other connections that still have the old one (command
+`carry_over_wire_number`); connections on released pages and those of a potential kind the wire numbering leaves out keep theirs.
 **Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
 `add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
 points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and

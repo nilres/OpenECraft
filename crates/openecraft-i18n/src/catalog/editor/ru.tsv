@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Массовая замена символов
 Bundle Ø	Ø пучка
 Bus	Шина
-Bus system	Шинная система
 Bus systems	Шинные системы
 Bus topology	Топология шины
 Busbar systems in the duct and rail totals	Системы сборных шин в итогах по каналам и рейкам
@@ -1036,7 +1035,6 @@ Empty: the title of the report	Пусто: заголовок отчёта
 Enclosure system	Система корпусов
 Enclosure {} added	Корпус {} добавлен
 Enclosure {} added in room {}	Корпус {} добавлен в помещение {}
-Enclosure {} kg, mounted parts {} kg	Корпус {} кг, установленные изделия {} кг
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Корпуса (+CAB1), устройства (-M1) и места на машине (+M1) в узлах
 Enclosures and rooms	Шкафы и помещения
 Enclosures, devices to place and placed devices	Шкафы, устройства для размещения и размещённые устройства
@@ -1097,6 +1095,10 @@ Export library…	Экспортировать библиотеку…
 Export macros (JSON)…	Экспортировать макросы (JSON)…
 Export marking (CSV)…	Экспортировать маркировку (CSV)…
 Export marking (Excel)…	Экспортировать маркировку (Excel)…
+Export profile	Профиль экспорта
+Export profile {} deleted	Профиль экспорта {} удалён
+Export profile {} saved	Профиль экспорта {} сохранён
+Export profile {} saved, without the password	Профиль экспорта {} сохранён, без пароля
 Export settings…	Экспортировать настройки…
 Export symbol table (CSV)…	Экспортировать таблицу символов (CSV)…
 Export the messages as CSV	Экспортировать сообщения в CSV
@@ -1370,7 +1372,6 @@ Identifiers of the structure management	Идентификаторы управ�
 Identifying letters	Буквенные коды
 Illuminance outside	Освещённость снаружи
 Image drawn when the part has no picture	Изображение, рисуемое, если у изделия нет изображения
-Images (PNG, JPEG)	Изображения (PNG, JPEG)
 Image…	Изображение…
 Import AutomationML…	Импортировать AutomationML…
 Import CSV / Excel…	Импортировать CSV / Excel…
@@ -1505,6 +1506,7 @@ Keep the luminaires on the ceiling	Оставить светильники на 
 Keep the values	Оставить значения
 Keep this route when recalculating, as long as it is still possible	Сохранять эту трассу при пересчёте, пока это возможно
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Оставляет лист на месте: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Сохраняет настройки под этим именем вместо настроек профиля с этим именем; пароль никогда не сохраняется
 Kept changes	Сохранённые изменения
 Kept in the settings file of the user and used by every project.	Хранится в файле настроек пользователя и используется всеми проектами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Хранятся в файле настроек пользователя. Проект может задать собственное число шагов отмены; имя и последние проекты являются настройками этого компьютера.
@@ -3199,6 +3201,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Шкаф стоит левой стороной к правой стороне выбранного; провода проходят между ними через кабельные проходы
 The enclosures bayed with this one beside it, as they stand in the line-up	Шкафы, пристыкованные к этому, рядом с ним, как они стоят в ряду
 The endpoint cannot start: {}	Конечная точка не может запуститься: {}
+The export profile {} belongs to another export: choose another name	Профиль экспорта {} относится к другому экспорту: выберите другое имя
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхность шкафа, которой параллелен лист: его положение и расстояние измеряются на этой поверхности и от неё
 The file could not be imported as parts.	Не удалось импортировать файл как изделия.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не относится ни к одному из форматов, из которых читаются изделия: CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP-пакет конфигуратора корпусов.
@@ -3230,6 +3233,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Схема 
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Последнее сохранение не удалось: {}. Ваши изменения не сохранены на сервере проектов; автоматическое сохранение повторит попытку.
 The level whose rooms the lighting view shows, or all levels beside each other	Уровень, помещения которого показывает вид освещения, или все уровни рядом
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Уровни листов, сгруппированных по структуре: навигатор, закладки PDF, содержание и сортировка. Без уровней листы группируются по полному обозначению.
+The library in {} was read. It is shown once the open dialog is closed	Библиотека в {} прочитана. Она появится после закрытия открытого диалога
 The light distribution of its part	Светораспределение его изделия
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Свет помещений рассчитывается в фоне; до тех пор вид освещения показывает их прежние результаты.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Свет помещений рассчитывается при каждом их изменении; пока он рассчитывается, это останавливает расчёт и снова запускает его для пропущенных помещений
@@ -3368,6 +3372,7 @@ The service answered with an error: {}	Служба ответила ошибк�
 The service cannot be reached: {}	Служба недоступна: {}
 The service is busy or the limit of the account is reached ({}): {}	Служба занята или достигнут лимит учётной записи ({}): {}
 The service refused the key ({}): {}	Служба отклонила ключ ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Настройки этого окна, сохранённые в проекте под именем; Файл › Экспорт и командная строка выполняют экспорт с ними
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Доля дневного света, которую загрязнение оставляет на стекле окон: 0.9 для окон, которые моют, 1 для чистого стекла
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Доля ткани, занятая отверстиями: там свет идёт прямо, а с ним и солнце
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Доля часов использования, в которые один дневной свет достигает требуемой освещённости, в среднем по рабочей плоскости
@@ -3823,7 +3828,6 @@ taken over	перенесено
 the device before it	предыдущее устройство
 the project data (page list, devices, settings)	данные проекта (список листов, устройства, настройки)
 then	то
-unknown	неизвестна
 unsaved	не сохранён
 used {} times	используется {} раз
 value set…	набор значений…

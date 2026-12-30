@@ -16,8 +16,13 @@ einem gewählten Zoom öffnen (`zoom`: `page` oder ein Prozentwert), und Lesezei
 Sprache, jede Sprache mit eigenen Lesezeichen), auf Wunsch mit einer Seite je Betriebsmittel hinter den Zeichnungen
 (`device_pages`: seine Eigenschaften, seine Artikel und ein Link zu jeder Stelle, an der es gezeichnet ist; seine
 Hauptfunktion in der Zeichnung führt dorthin; `device_filter` nimmt nur die Betriebsmittel mit passendem Kennzeichen, z. B.
-`*-K*, =A1*`), auf Wunsch mit Links durch alle Stellen eines Betriebsmittels (`jump_chain`: ein Klick auf das linke Drittel
-eines Symbols führt zur nächsten Stelle, auf das rechte zur vorherigen, in der Mitte zur Hauptfunktion), **DXF** und **DWG**
+`*-K*, =A1*`; `device_areas` wählt ihre Abschnitte und deren Reihenfolge, `device_properties` und `part_properties` die
+Eigenschaften darin, auf Wunsch jede unter eigenem Namen, z. B. `device.description=Zweck; device.width`), auf Wunsch mit Links durch alle Stellen eines Betriebsmittels (`jump_chain`: ein Klick auf das linke Drittel
+eines Symbols führt zur nächsten Stelle, auf das rechte zur vorherigen, in der Mitte zur Hauptfunktion), auf Wunsch schreibgeschützt
+(`read_only`: Leseprogramme lehnen Änderungen und Kommentare ab, eine Regel und kein Schloss) oder mit einem Passwort zum
+Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf) oder für die
+schnelle Webanzeige (`fast_web_view`: ein Leseprogramm zeigt die Seiten einer Datei auf einem Webserver, bevor es sie ganz
+geladen hat), **DXF** und **DWG**
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
@@ -55,7 +60,11 @@ Netze ein Flächenkörper) und **SolidCraft** (`.sc`, die Konstruktionen des par
 CAD SolidCraft; eine Komponente je Gehäuse mit einem Netzkörper je Element, Farben,
 Millimeter, z nach oben) –
 Wände, Tür, Montageplatte, Schienen, Kanäle, Sammelschienen und Betriebsmittel mit den
-3D-Modellen ihrer Artikel.
+3D-Modellen ihrer Artikel. In einem Projekt mit mehreren Gehäusen fragt der Export, welche davon geschrieben werden (*Gehäuse*,
+`enclosures`: ihre Namen, durch Kommas getrennt; ohne Angabe alle): Die gewählten behalten ihre Lage zueinander
+und beginnen im Ursprung, und die Datei nennt innen sie statt des Projekts (nicht bei IFC). *Schaltschrankaufbau in 3D, eine
+Datei je Gehäuse (ZIP)* (`layout_3d_zip`) schreibt jedes Gehäuse in eine eigene, nach ihm benannte Datei, im Ursprung und
+im Dateityp `type` (`step`, der Standard, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **DXF- / DWG-Import** (*Datei › Import › DXF / DWG als Seite importieren…*): alte Zeichnungen als Grafik
 auf einer neuen Schaltplanseite – Linien, Polylinien, Kreise, Bögen, Ellipsen, Splines,
 Texte, MTEXT, Blockreferenzen und Bemaßungen, in ihren Einheiten, auf die
@@ -70,6 +79,18 @@ Zeichnung bringt ihre Elemente auf die Layer des Projekts zurück, von denen sie
 werden mit dem reinen Rust-Crate [acadrust](https://crates.io/crates/acadrust) gelesen
 (und geschrieben), auch im Browser. EDZ-Dateien des EPLAN Data Portal werden als Artikel gelesen (siehe [Artikelverwaltung](parts.md)); ihre 2D-Fenstermakros werden zu Symbolen und ihre 3D-Makros zu den
 3D-Modellen der Artikel.
+
+**Exportprofile**: Die Zeile *Exportprofil* des Exportfensters bewahrt dessen Einstellungen unter einem Namen im Projekt
+auf (*Speichern*), übernimmt sie wieder aus der Liste und löscht sie. *Datei › Export* listet die Profile unter
+*Exportprofile des Projekts* auf, und die Kommandozeile führt eines mit `export --profile Customer --path plan.pdf` aus.
+Ein Profil nennt eine Seite nur, wenn eine andere als die geöffnete eingetragen ist; eine leer gelassene Seite bedeutet
+alle Seiten. Ein Passwort wird nie aufbewahrt.
+
+Die Dateien, die die Links des Projekts nennen, gehen mit dem Export *PDF-Dokument mit seinen verlinkten Dokumenten (ZIP)*
+(`pdf_documents`) mit: das PDF und daneben ein Ordner `documents` mit den ins Projekt gesammelten Dateien
+(`collect_referenced_files`), zu denen die Links der Texte führen; die Dateien auf dem Datenträger werden nicht gelesen. Sind
+verlinkte Dateien nicht gesammelt, nennt der Export sie und erzeugt keine Datei; mit `skip_missing` lässt er sie weg und sagt,
+welche. Ein Passwort schützt das PDF, nicht die Dokumente daneben.
 
 **Eine Zeichnung auf der offenen Seite** (*Einfügen › Grafik › DXF / DWG…*): Eine DXF- oder
 DWG-Datei wird wie ein Bild mit dem nächsten Klick platziert. Ein Dialog zeigt zuerst ihre

@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Tavler på række
 9 · Electrical room	9 · Elrum
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Et PDF/A-dokument tillader hverken adgangskode eller skrivebeskyttet udlæsning
 A blind is lowered by 0 to 1 of its window	En solafskærmning er sænket 0 til 1 af sit vindue
 A checkpoint needs a name	Et kontrolpunkt skal have et navn
 A column of a view has only a header, a format and a width	En kolonne i en visning har kun en overskrift, et format og en bredde
@@ -120,6 +121,7 @@ Align top	Juster øverst
 All aspects (with product)	Alle aspekter (med produkt)
 All devices of page {} are in the schematic already	Alle enheder på side {} er allerede i diagrammet
 All symbols of the library instead of those the project uses	Alle bibliotekets symboler i stedet for dem, projektet bruger
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Også når linkede filer ikke er indsamlet i projektet: de udelades (standard: eksporten afvises)
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv strøm
 Ampere	Ampere
@@ -130,6 +132,7 @@ An address expected instead of {}	Der forventes en adresse i stedet for {}
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller et layoutelement viser en anden betegnelse end navnet på sin enhed
 An escape route has at least two points	En flugtvej har mindst to punkter
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	En flugtvej er {} til {} mm bred; en bredere er et antipanikområde eller flere veje
+An export profile cannot keep a password: everyone who opens the project could read it	En eksportprofil kan ikke gemme en adgangskode: alle, der åbner projektet, kunne læse den
 An observer has to stand in the floor plan of {}	En observatør skal stå i plantegningen for {}
 An option cannot hide all pages	En option kan ikke skjule alle sider
 Analog input module	Analogt indgangsmodul
@@ -724,6 +727,7 @@ Fail-safe	Fejlsikker
 Fan 1-phase	Ventilator 1-faset
 Fan 3-phase	Ventilator 3-faset
 Fan 3-phase, 6 terminals	Ventilator 3-faset, 6 tilslutninger
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Hurtig webvisning: et visningsprogram viser siderne i en PDF på en webserver uden først at indlæse hele filen
 Feeder 1	Afgang 1
 Feeder 2	Afgang 2
 Ferrule	Terminalrør
@@ -1094,6 +1098,7 @@ Last edited by	Senest redigeret af
 Last inspection	Seneste inspektion
 Latching	Låsende
 Latitude is within ±90° and longitude within ±180°	Breddegraden ligger inden for ±90° og længdegraden inden for ±180°
+Layout {}	Layout {}
 Lead time (days)	Leveringstid (dage)
 Leakage current	Lækstrøm
 Leakage line	Lækolieledning
@@ -1125,6 +1130,7 @@ Limit switch NO (NFPA)	Endestopkontakt sluttekontakt (NFPA)
 Line reactor	Netdrossel
 Linear motor 3-phase	Lineærmotor 3-faset
 Lines of the type {} are drawn dashed.	Linjer af typen {} tegnes stiplede.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Linkede filer, der ikke er indsamlet i projektet: {}. Indsaml dem først, eller eksporter uden dem (skip_missing)
 List of values	Liste med værdier
 Lists of devices outside the pages bound to the device of their tag	Lister over enheder uden for siderne bundet til enheden for deres betegnelse
 Literal braces	Krøllede parenteser (bogstaveligt)
@@ -1533,6 +1539,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT-sløjfe {}: Enheder, der e
 PCT loops	PCT-sløjfer
 PDF document	PDF-dokument
 PDF document (bookmarks, linked cross references)	PDF-dokument (bogmærker, sammenkædede krydsreferencer)
+PDF document with its linked documents (ZIP)	PDF-dokument med dets linkede dokumenter (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-dokumenter og metadata (JSON)
 PE	PE
@@ -1627,6 +1634,7 @@ Passing NO contact, both directions	Impulssluttekontakt, begge retninger
 Passing NO contact, on actuation	Impulssluttekontakt, ved aktivering
 Passing NO contact, on release	Impulssluttekontakt, ved frigivelse
 Passive components	Passive komponenter
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Adgangskode, som læseprogrammet spørger om, før det åbner PDF'en, med bogstaver, cifre og tegn fra det engelske tastatur; filen krypteres med AES-256 (ikke med pdfa)
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Tilladt (s)
 Phase (L)	Faseleder (L)
@@ -1772,6 +1780,8 @@ Project property of the property database (by key)	Projektegenskab i egenskabsda
 Project revision	Projektrevision
 Project symbols	Projektsymboler
 Proof test interval	Prøvningsinterval
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egenskaber for et apparat på dets side i rækkefølge, adskilt af ;, efter navn eller egenskabsnøgle, hver med eget navn efter =, f.eks. device.description=Formål (standard: dem, der er angivet for apparatet)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Egenskaber for hver artikel på et apparats side (som device_properties), f.eks. part.manufacturer; part.price (standard: de tekniske data, uden priser og leverandører)
 Prospective short-circuit current	Prospektiv kortslutningsstrøm
 Protection against electric shock: the measures and their components	Beskyttelse mod elektrisk stød: foranstaltningerne og deres dele
 Protection class	Beskyttelsesklasse
@@ -2011,6 +2021,7 @@ Screen fabric, 5 % open	Screenstof, 5 % åbent
 Second	Sekund
 Second end only	Kun anden ende
 Secondary voltage	Sekundærspænding
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Afsnit på apparaternes sider i rækkefølge, adskilt af kommaer: properties, parts, placements (standard: alle)
 Segment definitions	Segmentdefinitioner
 Segregation: {} run together with power conductors over {} mm	Adskillelse: {} løber sammen med kraftledere over {} mm
 Selective up to (A)	Selektiv op til (A)
@@ -2303,9 +2314,11 @@ Texts of further placements dropped, as their functions have others: {}	Tekster 
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The DXF file contains nothing that can be imported	DXF-filen indeholder intet, der kan importeres
+The DXF file is incomplete: its end is missing	DXF-filen er ufuldstændig: dens slutning mangler
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) bruges mere end én gang
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF'en kan læses, udskrives og kopieres, men ikke ændres eller kommenteres; læseprogrammerne overholder reglen, den er ingen lås (ikke med pdfa)
 The PDF has no pages that can be read	PDF'en har ingen sider, der kan læses
 The PLC has no input or output {}	PLC'en har ingen indgang eller udgang {}
 The SolidCraft design has no bodies	SolidCraft-designet har ingen legemer
@@ -2339,14 +2352,17 @@ The coordinates of the reference point {} are not valid	Referencepunktets {} koo
 The corners of the plot boundary must be numbers	Grundgrænsens hjørner skal være tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Grundens dagslys er sat til et tidspunkt, og dens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-ind- og udgange, tavlelayout med skinner, kabelkanaler og dørkomponenter, dørkabelbundt og motorkabel.
+The device pages have the property {} twice	Apparaternes sider har egenskaben {} to gange
 The drawing has more than one symbol (block OEC_SYMBOL)	Tegningen har mere end ét symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Tegningen er større end {} MB
 The drawing has more than {} objects	Tegningen har mere end {} objekter
+The drawing has more than {} points	Tegningen har mere end {} punkter
 The drawing of page {} cannot be read: {}	Tegningen på side {} kan ikke læses: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Tegningen på {} ark er større end sidens tegneområde: indstillingen til tilpasning formindsker den
 The drawing refers to the block {}, which it does not define	Tegningen henviser til blokken {}, som den ikke definerer
 The embedded copy of the reference drawing is damaged	Referencetegningens indlejrede kopi er beskadiget
 The embedded document {} is damaged	Det integrerede dokument {} er beskadiget
+The export lacks the linked file {}: it is not collected in the project	Eksporten mangler den linkede fil {}: den er ikke indsamlet i projektet
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Eksportprofilen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	En observatørs øjne er mindst 300 mm over gulvet og under loftet i {} mm højde
 The file is damaged or not a project of Elektroplanung	Filen er beskadiget eller ikke et projekt fra Elektroplanung
@@ -2425,6 +2441,7 @@ The pages were changed after the submission; submit the revision again	Siderne b
 The pairs the current passes through name connection point {}, which the definition does not have	Parrene, som strømmen løber igennem, nævner tilslutningspunktet {}, som definitionen ikke har
 The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The part {} belongs in {}	Artiklen {} hører til i {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Adgangskoden til en PDF har op til 127 bogstaver, cifre og tegn fra det engelske tastatur
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
 The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
@@ -2436,6 +2453,7 @@ The project does not open: {}	Projektet kan ikke åbnes: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
+The project has no linked files collected in it	Projektet har ingen indsamlede linkede filer
 The project has no panel layout	Projektet har intet tavlelayout
 The project has no report blocks	Projektet har ingen rapportblokke
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrevet af en nyere version af OpenECraft; denne version ({}) åbner filformater op til {}. Opdater OpenECraft for at åbne det.
@@ -2627,6 +2645,7 @@ Unknown order of the bookmarks: {}	Ukendt rækkefølge af bogmærkerne: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown placeholder {} in the text of the bookmarks	Ukendt pladsholder {} i bogmærkernes tekst
 Unknown revision	Ukendt revision
+Unknown section of the device pages: {}, use properties, parts or placements	Ukendt afsnit på apparaternes sider: {}, brug properties, parts eller placements
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown symbol '{}'	Ukendt symbol '{}'
 Unknown tool {}	Ukendt værktøj {}
@@ -2706,6 +2725,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	De
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hvor {} ledninger, der ender på en henvisning, fortsætter: ingen henvisning på det andet ark peger tilbage
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Hvilken henvisning der fortsætter en ledning på det andet ark: {} par af henvisninger er forbundet i deres rækkefølge
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Hvem der godkendte den seneste revision (gennemgang); {rev.2.approved_by}: den før
+Whole drawing	Hele tegningen
 Winding connection	Viklingskobling
 Wire assigned to unknown cable {}	Ledning tildelt ukendt kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	Ledningsfarven GNYE er forbeholdt beskyttelsesledere ({})

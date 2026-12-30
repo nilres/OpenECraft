@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Quadri elettrici affiancati
 9 · Electrical room	9 · Locale elettrico
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Un documento PDF/A non ammette né password né uscita in sola lettura
 A blind is lowered by 0 to 1 of its window	Una schermatura solare è abbassata da 0 a 1 della sua finestra
 A checkpoint needs a name	Un punto di controllo richiede un nome
 A column of a view has only a header, a format and a width	Una colonna di una vista ha solo un'intestazione, un formato e una larghezza
@@ -120,6 +121,7 @@ Align top	Allinea in alto
 All aspects (with product)	Tutti gli aspetti (con prodotto)
 All devices of page {} are in the schematic already	Tutti i dispositivi della pagina {} sono già nello schema
 All symbols of the library instead of those the project uses	Tutti i simboli della libreria invece di quelli usati dal progetto
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Anche se dei file collegati non sono raccolti nel progetto: vengono tralasciati (predefinito: l'esportazione viene rifiutata)
 Ammeter	Amperometro
 Ammeter, reactive current	Amperometro, corrente reattiva
 Ampere	Ampere
@@ -130,6 +132,7 @@ An address expected instead of {}	È atteso un indirizzo al posto di {}
 An enclosure or panel item shows a tag other than the name of its device	Un armadio o elemento del layout mostra una sigla diversa dal nome del suo dispositivo
 An escape route has at least two points	Una via di fuga ha almeno due punti
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Una via di fuga è larga da {} a {} mm; una più larga è un'area antipanico o più vie
+An export profile cannot keep a password: everyone who opens the project could read it	Un profilo di esportazione non può conservare una password: chiunque apra il progetto potrebbe leggerla
 An observer has to stand in the floor plan of {}	Un osservatore deve trovarsi nella pianta di {}
 An option cannot hide all pages	Un'opzione non può nascondere tutte le pagine
 Analog input module	Modulo di ingressi analogici
@@ -724,6 +727,7 @@ Fail-safe	Fail-safe
 Fan 1-phase	Ventilatore monofase
 Fan 3-phase	Ventilatore trifase
 Fan 3-phase, 6 terminals	Ventilatore trifase, 6 morsetti
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Visualizzazione web rapida: un lettore mostra le pagine di un PDF su un server web senza caricare prima l'intero file
 Feeder 1	Partenza 1
 Feeder 2	Partenza 2
 Ferrule	Puntalino
@@ -1094,6 +1098,7 @@ Last edited by	Ultima modifica di
 Last inspection	Ultima ispezione
 Latching	Con ritenuta
 Latitude is within ±90° and longitude within ±180°	La latitudine è entro ±90° e la longitudine entro ±180°
+Layout {}	Layout {}
 Lead time (days)	Tempo di consegna (giorni)
 Leakage current	Corrente di dispersione
 Leakage line	Linea di drenaggio
@@ -1125,6 +1130,7 @@ Limit switch NO (NFPA)	Finecorsa NA (NFPA)
 Line reactor	Reattanza di rete
 Linear motor 3-phase	Motore lineare trifase
 Lines of the type {} are drawn dashed.	Le linee del tipo {} vengono disegnate tratteggiate.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	File collegati che non sono raccolti nel progetto: {}. Raccoglierli prima o esportare senza di essi (skip_missing)
 List of values	Elenco di valori
 Lists of devices outside the pages bound to the device of their tag	Elenchi di dispositivi fuori dalle pagine collegati al dispositivo della loro sigla
 Literal braces	Parentesi graffe letterali
@@ -1534,6 +1540,7 @@ PCT loop {}: devices not in the schematic yet: {}	Loop PCT {}: dispositivi non a
 PCT loops	Loop PCT
 PDF document	Documento PDF
 PDF document (bookmarks, linked cross references)	Documento PDF (segnalibri, riferimenti incrociati collegati)
+PDF document with its linked documents (ZIP)	Documento PDF con i suoi documenti collegati (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Documenti e metadati PDM (JSON)
 PE	PE
@@ -1628,6 +1635,7 @@ Passing NO contact, both directions	Contatto NA a impulso, in entrambe le direzi
 Passing NO contact, on actuation	Contatto NA a impulso, all'azionamento
 Passing NO contact, on release	Contatto NA a impulso, al rilascio
 Passive components	Componenti passivi
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Password che il lettore chiede prima di aprire il PDF, con lettere, cifre e segni della tastiera inglese; il file è cifrato con AES-256 (non con pdfa)
 Performance level (PL)	Performance Level (PL)
 Permitted (s)	Ammesso (s)
 Phase (L)	Fase (L)
@@ -1773,6 +1781,8 @@ Project property of the property database (by key)	Proprietà di progetto del da
 Project revision	Revisione progetto
 Project symbols	Simboli del progetto
 Proof test interval	Intervallo di prova
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Proprietà di un dispositivo sulla sua pagina nel loro ordine, separate da ;, per nome o chiave della proprietà, ognuna con un proprio nome dopo =, ad es. device.description=Uso (predefinito: quelle impostate sul dispositivo)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Proprietà di ogni articolo sulla pagina di un dispositivo (come device_properties), ad es. part.manufacturer; part.price (predefinito: i dati tecnici, senza prezzi e fornitori)
 Prospective short-circuit current	Corrente di cortocircuito presunta
 Protection against electric shock: the measures and their components	Protezione contro i contatti elettrici: le misure e i loro componenti
 Protection class	Classe di protezione
@@ -2012,6 +2022,7 @@ Screen fabric, 5 % open	Tessuto screen, apertura 5 %
 Second	Secondo
 Second end only	Solo seconda estremità
 Secondary voltage	Tensione secondaria
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Sezioni delle pagine dei dispositivi nel loro ordine, separate da virgole: properties, parts, placements (predefinito: tutte)
 Segment definitions	Definizioni di segmento
 Segregation: {} run together with power conductors over {} mm	Separazione: {} corrono insieme a conduttori di potenza per {} mm
 Selective up to (A)	Selettivo fino a (A)
@@ -2304,9 +2315,11 @@ Texts of further placements dropped, as their functions have others: {}	Testi di
 Texts of symbols that show a parameter of the placed symbol	Testi di simboli che mostrano un parametro del simbolo posizionato
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La macro 3D {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The DXF file contains nothing that can be imported	Il file DXF non contiene nulla che possa essere importato
+The DXF file is incomplete: its end is missing	Il file DXF è incompleto: manca la fine
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Il documento FreeCAD non contiene dispositivi di OpenECraft (oggetti con la proprietà OEC_Tag)
 The ID {} ({}) is used more than once	L'ID {} ({}) è usato più di una volta
 The KiCad symbol library has no symbols	La libreria di simboli KiCad non contiene simboli
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	Il PDF si può leggere, stampare e copiare ma non modificare o commentare; i lettori rispettano questa regola, non è un lucchetto (non con pdfa)
 The PDF has no pages that can be read	Il PDF non ha pagine leggibili
 The PLC has no input or output {}	Il PLC non ha alcun ingresso o uscita {}
 The SolidCraft design has no bodies	Il progetto SolidCraft non contiene corpi
@@ -2343,14 +2356,17 @@ The coordinates of the reference point {} are not valid	Le coordinate del punto 
 The corners of the plot boundary must be numbers	I vertici del confine del lotto devono essere numeri
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	La luce diurna del lotto è impostata su un momento e il suo punto di riferimento non ha latitudine e longitudine: il sole non può essere collocato
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Il progetto dimostrativo: ingressi e uscite del PLC, layout del quadro con guide, canaline e apparecchi sulla porta, cablaggio della porta e cavo motore.
+The device pages have the property {} twice	Le pagine dei dispositivi hanno due volte la proprietà {}
 The drawing has more than one symbol (block OEC_SYMBOL)	Il disegno ha più di un simbolo (blocco OEC_SYMBOL)
 The drawing has more than {} MB	Il disegno supera {} MB
 The drawing has more than {} objects	Il disegno ha più di {} oggetti
+The drawing has more than {} points	Il disegno ha più di {} punti
 The drawing of page {} cannot be read: {}	Impossibile leggere il disegno della pagina {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Il disegno di {} fogli è più grande dell'area di disegno della pagina: l'opzione di adattamento lo riduce
 The drawing refers to the block {}, which it does not define	Il disegno rimanda al blocco {}, che non definisce
 The embedded copy of the reference drawing is damaged	La copia incorporata del disegno di riferimento è danneggiata
 The embedded document {} is damaged	Il documento incorporato {} è danneggiato
+The export lacks the linked file {}: it is not collected in the project	Nell'esportazione manca il file collegato {}: non è raccolto nel progetto
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il profilo di esportazione {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Gli occhi di un osservatore si trovano ad almeno 300 mm dal pavimento e sotto il soffitto a {} mm
 The file is damaged or not a project of Elektroplanung	Il file è danneggiato o non è un progetto di Elektroplanung
@@ -2429,6 +2445,7 @@ The pages were changed after the submission; submit the revision again	Le pagine
 The pairs the current passes through name connection point {}, which the definition does not have	Le coppie attraversate dalla corrente nominano il punto di connessione {}, che la definizione non ha
 The part numbers {} differ only in case	I codici articolo {} differiscono solo per maiuscole e minuscole
 The part {} belongs in {}	L'articolo {} va in {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	La password di un PDF ha fino a 127 lettere, cifre e segni della tastiera inglese
 The plot boundary crosses itself	Il confine del lotto si interseca
 The plot boundary encloses no area	Il confine del lotto non racchiude alcuna superficie
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Il confine del lotto non è un poligono: si interseca o ha meno di tre vertici
@@ -2440,6 +2457,7 @@ The project does not open: {}	Il progetto non si apre: {}
 The project file {} is missing	Il file di progetto {} è mancante
 The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}
 The project folder is too large for the daily backup (more than {} MB)	La cartella del progetto è troppo grande per il backup giornaliero (più di {} MB)
+The project has no linked files collected in it	Il progetto non contiene file collegati raccolti
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project has no report blocks	Il progetto non ha blocchi di report
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Il progetto è nel formato di file {}, scritto da una versione più recente di OpenECraft; questa versione ({}) apre i formati di file fino a {}. Aggiorna OpenECraft per aprirlo.
@@ -2632,6 +2650,7 @@ Unknown order of the bookmarks: {}	Ordine dei segnalibri sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
 Unknown placeholder {} in the text of the bookmarks	Segnaposto {} sconosciuto nel testo dei segnalibri
 Unknown revision	Revisione sconosciuta
+Unknown section of the device pages: {}, use properties, parts or placements	Sezione sconosciuta delle pagine dei dispositivi: {}, usare properties, parts o placements
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
 Unknown tool {}	Utensile sconosciuto {}
@@ -2711,6 +2730,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Ci
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Dove continuano {} conduttori che terminano su un rimando: nessun rimando dell'altro foglio punta indietro
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Quale rimando continua un conduttore sull'altro foglio: {} coppie di rimandi sono state unite nel loro ordine
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Chi ha approvato l'ultima revisione (revisione); {rev.2.approved_by}: quella precedente
+Whole drawing	Disegno intero
 Winding connection	Collegamento degli avvolgimenti
 Wire assigned to unknown cable {}	Conduttore assegnato a un cavo sconosciuto {}
 Wire colour GNYE is reserved for protective conductors ({})	Il colore GNYE è riservato ai conduttori di protezione ({})

@@ -121,6 +121,13 @@ fn symbols_of_the_project_fill_the_functions_of_a_part() {
     let kinds = ["coil", "user:coil2@2", "user:no", "user:poles", "user:nc", "user:loop", "user:heater", "user:gone"].map(|key| prj.symbol_kind(key));
     assert_eq!(kinds, [Some(FnKind::Coil), Some(FnKind::Coil), Some(FnKind::No), Some(FnKind::MainContacts3), Some(FnKind::Nc), None, Some(FnKind::Heater), None]);
 
+    let of = |prj: &Project, sym: &str| crate::functions::kind_of(prj, &SymbolInst { sym: sym.into(), ..Default::default() });
+    assert_eq!([of(&prj, "user:coil2"), of(&prj, "user:heater"), of(&prj, "user:loop")], [Some(FnKind::Coil), Some(FnKind::Heater), None]);
+    // Another kind of the symbol counts at once.
+    let mut changed = prj.clone();
+    changed.symbols.iter_mut().find(|u| u.key == "user:heater").unwrap().function_kind = Some(FnKind::Signal);
+    assert_eq!((of(&changed, "user:heater@2"), of(&prj, "user:heater@2")), (Some(FnKind::Signal), Some(FnKind::Heater)));
+
     let functions = [(FnKind::Coil, "A1 A2"), (FnKind::No, "13 14"), (FnKind::No, "33 34"), (FnKind::Nc, "21 22")].map(|(kind, pins)| FunctionTemplate::new(kind, pins));
     prj.parts.push(Part { number: "T.K1".into(), functions: functions.to_vec(), ..Default::default() });
     prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false, ..Default::default() });

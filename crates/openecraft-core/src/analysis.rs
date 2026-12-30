@@ -3,7 +3,7 @@
 //! field plan, the report tables of the registered reports (generated on demand) and
 //! the issues the host's checks found.
 
-use crate::ext::Report;
+use crate::ext::{cancel::uncancelled, Report};
 use crate::harness::queries::HarnessQueries;
 use crate::harness::{topology::Topology, Harness, HarnessWire};
 use crate::index::Index;
@@ -61,7 +61,7 @@ pub struct Analysis {
     pub ends: Arc<crate::production::Ends>,
     /// Fill levels of the cable ducts the wiring runs through.
     pub duct_fill: Vec<panel::DuctFill>,
-    /// The weight of each enclosure, by index ([`panel::enclosure_weight`]).
+    /// The weight of each enclosure, by index ([`panel::enclosure_weight`] with its wires and cables).
     pub weights: Vec<panel::Weight>,
     /// 3D routing of wires, cables and tubes.
     pub routing: crate::routing3d::Routing,
@@ -293,7 +293,7 @@ impl Analysis {
         let (mut wiring, open_wires) = panels.wiring(prj, &conns);
         crate::routing3d::over_door::wires_beside_cables(prj, &mut wiring, &conns, &open);
         // The queries are not shared between threads: these run before the routing.
-        let (field, changes, weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
+        let (field, changes, mut weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
         let drafts = panels.drafts(prj);
         step(Step::Routing);
         let (routing, routes_pending) = match before {
@@ -305,6 +305,7 @@ impl Analysis {
                 None => (crate::routing3d::rerouted(prj, &mut wiring, &conns, &open, kept).unwrap_or_else(|| before.interim(prj.layout.enclosures.len())), true),
             },
         };
+        crate::routing3d::weight::add(prj, &conns, &wiring, &routing, &mut weights);
         step(Step::Ducts);
         let fill = panels.duct_fill(prj, &wiring, &crate::routing3d::duct_contents(prj, &routing));
         Analysis {
@@ -424,7 +425,8 @@ impl Analysis {
         if self.behind {
             return self.report_db.last(id);
         }
-        let table = crate::frame::with_column_offsets(prj, || self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default())));
+        // Kept beyond the check that may have asked for it: whole, also when its run is cancelled.
+        let table = uncancelled(|| crate::frame::with_column_offsets(prj, || self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default()))));
         self.report_db.keep_last(id, &table);
         Some(table)
     }
@@ -445,7 +447,7 @@ impl Analysis {
     pub fn make_report(&mut self, prj: &Project, id: impl Into<ReportId>) {
         let id = id.into();
         let Some(at) = self.reports.iter().position(|r| r.name == id.as_str() && r.reads.is_some()) else { return };
-        let (table, every) = crate::frame::with_column_offsets(prj, || self.report_db.table_apart(prj, self, &self.reports[at]));
+        let (table, every) = uncancelled(|| crate::frame::with_column_offsets(prj, || self.report_db.table_apart(prj, self, &self.reports[at])));
         if self.reports[at].key.is_none() || self.id == 0 {
             return;
         }

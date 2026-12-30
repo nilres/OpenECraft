@@ -29,6 +29,9 @@ et le PE dans d'autres couleurs, les valeurs manuelles qui diffèrent de la déf
 les potentiels sans définition. *Affichage › Couleurs des fils* (enregistré avec le
 projet) dessine les fils dans leur couleur sur le schéma et dans l'export PDF / SVG ; les
 fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde couleur.
+Les conducteurs des câbles sont dessinés dans la couleur du conducteur. *Couleur des conducteurs des câbles* dans *Liaisons ›
+Croisements de fils…* (`set_wire_colors --cores potential`) les dessine dans la couleur de leur potentiel ; une couleur
+définie sur le fil lui-même l'emporte, et les rapports gardent la couleur du conducteur.
 Les *codes de couleur du projet* (dans la même fenêtre, ou `set_wire_color_code`)
 complètent ceux de l'IEC 60757, chacun avec son nom et la couleur dans laquelle il est
 dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour les circuits
@@ -77,6 +80,10 @@ Le type de conducteur, l'article, la longueur et le calque se définissent pour 
 propriétés, et pour les liaisons choisies dans le volet Liaisons ; *(plusieurs)* figure là où ils diffèrent. Le volet montre le type de conducteur et
 l'article avec lesquels une liaison est réalisée, aussi ceux de sa classe, de son potentiel ou du projet. La *Description* y est une remarque sur la liaison, que
 les formats de rapport peuvent montrer.
+
+**Seulement le numéro de fil** dans les propriétés d'un point de définition de liaison (`number_only` des commandes des points de définition) en fait un
+point pour le numéro et rien d'autre : ses autres valeurs disparaissent, les commandes en refusent de nouvelles, et les fils gardent les leurs, le conducteur
+de câble aussi. Une couleur saisie pour la liaison dans le volet Liaisons va à un autre de ses points, ou à un nouveau.
 
 Un **point de définition de potentiel** (*Insertion › Point de définition de potentiel*, symbole `pot_def`) se trouve sur un fil et nomme le
 potentiel de son réseau, aussi là où aucun symbole de potentiel n'est à une extrémité. Un clic en place un avec le nom que le réseau a déjà, ou un nom
@@ -230,10 +237,24 @@ tourets et du dimensionnement des câbles en pieds au lieu de mètres. Les câbl
 mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La nomenclature, les tableaux,
 vos propres définitions de rapport et les commandes restent en mètres.
 
+*Longueur connue* dans le menu contextuel d'un câble du navigateur de câbles (`set_cable --cable -W1 --length 12 --fixed_length true`)
+garde la longueur saisie, p. ex. celle d'un câble préconfectionné : *Reprendre les longueurs de coupe* du *Câblage de terrain*
+(`field_plan --apply true`) et *Écrire les longueurs de câble* de l'installation du bâtiment n'y touchent pas. Le contrôle *Câblage de terrain* signale une
+longueur connue inférieure au cheminement planifié avec ses descentes et ses réserves, et un câble ainsi marqué sans longueur.
+
 Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
 marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui
 manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.
 `list_cable_cores` répond de même avec `in_part` à chaque conducteur et `missing`.
+
+*Section alternative* dans les propriétés d'un câble contient une seconde valeur dans une autre unité, par exemple `16 AWG` à côté
+de `1.5 mm²`. Elle est saisie à la main ; ni le dimensionnement ni le choix des articles ne la lit. Vos propres définitions de rapport
+et les vues la lisent sous `cable.alternative_cross_section`. Le câble en bref vient de ses données : `cable.size`
+(`4G1.5 mm²` avec un conducteur de protection, sinon `4x1.5 mm²`), `cable.type_size` précédé du type sauf si celui-ci nomme déjà la
+taille, et `cable.size_length` et `cable.type_size_length` avec la longueur dans l'unité des longueurs de câbles. Sans conducteurs
+ou sans section, la taille reste vide.
+La vérification *Section alternative des câbles* nomme une paire écartée de plus d'une taille AWG, par exemple `16 AWG` à côté de
+`2.5 mm²` ; une valeur qui n'est pas une taille unique est signalée comme non vérifiée.
 
 La *Tension assignée* d'un câble est celle de son article, ou celle saisie dans la fenêtre *Câbles* (`set_cable --voltage "300/500 V"`) ;
 de deux valeurs, celle entre les conducteurs compte. Choisir un autre article qui indique une tension efface la saisie. La vérification
@@ -259,10 +280,22 @@ qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteur
 Une liaison à laquelle aucun conducteur ne convient n'en reçoit pas, et la vérification de la ligne de définition la
 nomme. Tracée sur des fils d'un câble, la ligne appartient à ce câble et donne ses conducteurs libres aux autres liaisons.
 
+Une ligne de définition de câble peut dessiner un *blindage*. Avec un nom dans ses propriétés, il est le blindage de ce nom
+du câble (`show_shield --page 1 --id 42 --name S1`) : un nouveau couvre les conducteurs que la ligne croise, et une autre
+ligne du même nom, aussi sur une autre page, montre le même blindage et ajoute les conducteurs qu'elle croise. Un autre nom
+est un autre blindage ; saisi à la seule ligne qui montre un blindage, il le renomme. Le nom se trouve avant le début de la
+ligne. Une ligne raccourcie n'enlève aucun conducteur au blindage. La vérification des conducteurs de câble signale un nom
+dont le câble n'a pas de blindage et un conducteur croisé que le blindage ne couvre pas ; `show_shield` avec le même nom
+ajoute le conducteur.
+
 **Paires de conducteurs** dans le même menu dit quels conducteurs sont torsadés entre eux : par paires ou en quartes étoile, dans
 l'ordre des conducteurs, sans le conducteur de protection. Saisir les conducteurs comme `2x2x0.5` le fait aussi, de même qu'un article
 de câble dont les données les nomment (`Core pairs: 1 1 2 2`). La propriété *Paires de conducteurs* du câble accepte toute autre
 répartition. Chaque conducteur montre sa paire dans le navigateur, et la vérification `cable_cores` signale une paire d'un seul conducteur.
+
+*Paire de conducteurs* dans les propriétés d'un point de définition de liaison (`pair` de ses commandes) nomme la paire à laquelle appartient sa liaison :
+Réaffecter les conducteurs, Collecter les liaisons et une ligne de définition ne la mettent que sur un conducteur de cette paire, et `cable_cores`
+signale un conducteur d'une autre paire. Si le champ est vide, tout conducteur convient.
 
 **Collecter les liaisons** dans le même menu trouve les fils à côté d'un câble : les liaisons qui ne sont sur
 aucun câble, dans aucun faisceau et ne sont pas des ponts, et qui relient les deux mêmes appareils qu'une
@@ -648,6 +681,8 @@ liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par sou
 Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une plage ; numéro, couleur, section et classe au-dessus de la
 liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
 reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
+Après la modification d'un numéro de fil à cet endroit, dans les propriétés d'un fil ou dans celles d'un point de définition, l'éditeur propose de donner le nouveau aux autres liaisons qui ont encore l'ancien (commande
+`carry_over_wire_number`) ; les liaisons sur des pages validées et celles d'un type de potentiel que la numérotation des fils laisse de côté gardent le leur.
 Les **liaisons non placées** relient deux points de raccordement sans dessin : *Nouvelle liaison non placée* dans le volet, ou
 `add_unplaced_connection`. Le volet les montre en italique, et les listes et rapports les contiennent. La liaison dessinée plus tard entre les deux
 points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et

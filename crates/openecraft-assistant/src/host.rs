@@ -22,7 +22,8 @@ use std::path::PathBuf;
 /// What the tools of a project draw and how: the same for every host.
 macro_rules! drawing {
     () => {
-        "Pages are A3 (420 x 297 mm, y downwards, 10 columns, 6 rows); positions snap to a 4 mm grid. Use \
+        "Pages are A3 (420 x 297 mm, y downwards, 10 columns, 6 rows); positions snap to a 4 mm grid, or to the \
+grid size a page keeps (set_page grid). Use \
 list_symbols for symbol keys and connection points, get_page for positions and item ids, connect to draw wires \
 between connection points (TAG:PIN, e.g. -K1:A1), check to find errors and report / export for the results. Device \
 tags follow IEC 81346 (-K1 contactor, -S1 switch, -X1 terminal strip). Cables: add_cable_definition draws a line \
@@ -373,7 +374,7 @@ const CONFIRM: &str = "the editor's user confirms a host of a share the keys met
 /// The tools of the headless MCP server the editor leaves out, with why.
 pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("open_shared_project", PROJECT_FILES), ("import_project", PROJECT_FILES),
-    ("new_project_id", PROJECT_FILES), ("convert_project", PROJECT_FILES), ("copy_project", PROJECT_FILES), ("archive_project", PROJECT_FILES),
+    ("new_project_id", PROJECT_FILES), ("convert_project", PROJECT_FILES), ("copy_project", PROJECT_FILES), ("rescue_project", PROJECT_FILES), ("archive_project", PROJECT_FILES),
     ("reorganize_project", PROJECT_FILES), ("repair_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("merge_renumber", PROJECT_FILES), ("fold_journal", PROJECT_FILES), ("clean_history", PROJECT_FILES), ("setup_git", PROJECT_FILES), ("changed_pages", PROJECT_FILES),
     ("replay_conflicts", PROJECT_FILES), ("take_replayed", PROJECT_FILES),
     ("branch_*", PROJECT_FILES),
@@ -382,7 +383,7 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("list_examples", MACHINE), ("import_into", MACHINE), ("generate_pages", MACHINE), ("export_settings", MACHINE), ("import_settings", MACHINE),
     ("set_setting_level", MACHINE), ("import_plot_styles", MACHINE), ("export_check_scheme", MACHINE), ("import_check_scheme", MACHINE),
     ("update_macro_boxes", MACHINE), ("save_macro", MACHINE), ("list_macros", MACHINE), ("delete_macro", MACHINE), ("insert_library_macro", MACHINE),
-    ("import_preplanning", MACHINE), ("generate_preplanning_pages", MACHINE), ("fmt", MACHINE), ("check_files", MACHINE), ("merge_check", MACHINE), ("check_merged", MACHINE), ("git_status", MACHINE), ("file_schemas", MACHINE), ("check_parts", MACHINE), ("show_file", MACHINE),
+    ("import_preplanning", MACHINE), ("import_monitored_parts", MACHINE), ("generate_preplanning_pages", MACHINE), ("fmt", MACHINE), ("check_files", MACHINE), ("merge_check", MACHINE), ("check_merged", MACHINE), ("git_status", MACHINE), ("file_schemas", MACHINE), ("check_parts", MACHINE), ("show_file", MACHINE),
     ("find_device", MACHINE), ("integration_connectors", MACHINE), ("integration_export", MACHINE), ("integration_import", MACHINE),
     ("import_kicad", MACHINE), ("import_dictionary", MACHINE), ("index_projects", MACHINE), ("search_projects", MACHINE),
     ("batch_project_properties", MACHINE), ("run_script", MACHINE), ("archive_info", MACHINE), ("extract_subproject", MACHINE), ("insert_subproject", MACHINE),

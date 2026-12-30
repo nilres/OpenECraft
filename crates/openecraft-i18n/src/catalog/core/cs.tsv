@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Rozvaděče v řadě
 9 · Electrical room	9 · Elektrická místnost
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Dokument PDF/A nepřipouští heslo ani výstup jen pro čtení
 A blind is lowered by 0 to 1 of its window	Stínění je spuštěno o 0 až 1 svého okna
 A checkpoint needs a name	Kontrolní bod potřebuje název
 A column of a view has only a header, a format and a width	Sloupec pohledu má jen záhlaví, formát a šířku
@@ -120,6 +121,7 @@ Align top	Zarovnat nahoru
 All aspects (with product)	Všechny aspekty (s produktem)
 All devices of page {} are in the schematic already	Všechny přístroje stránky {} už jsou ve schématu zapojení
 All symbols of the library instead of those the project uses	Všechny symboly knihovny místo těch, které projekt používá
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	I když propojené soubory nejsou v projektu shromážděny: vynechají se (výchozí: export se odmítne)
 Ammeter	Ampérmetr
 Ammeter, reactive current	Ampérmetr, jalový proud
 Ampere	Ampér
@@ -130,6 +132,7 @@ An address expected instead of {}	Místo {} se očekává adresa
 An enclosure or panel item shows a tag other than the name of its device	Skříň nebo prvek rozváděče zobrazuje jiné označení než název svého přístroje
 An escape route has at least two points	Úniková cesta má alespoň dva body
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Úniková cesta je široká {} až {} mm; širší je protipanická oblast nebo několik cest
+An export profile cannot keep a password: everyone who opens the project could read it	Profil exportu nemůže uchovávat heslo: mohl by si ho přečíst každý, kdo projekt otevře
 An observer has to stand in the floor plan of {}	Pozorovatel musí stát v půdorysu místnosti {}
 An option cannot hide all pages	Volba nemůže skrýt všechny stránky
 Analog input module	Modul analogových vstupů
@@ -724,6 +727,7 @@ Fail-safe	Bezpečný při poruše
 Fan 1-phase	Ventilátor 1fázový
 Fan 3-phase	Ventilátor 3fázový
 Fan 3-phase, 6 terminals	Ventilátor 3fázový, 6 svorek
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Rychlé zobrazení na webu: prohlížeč ukáže stránky PDF na webovém serveru, aniž by nejprve načetl celý soubor
 Feeder 1	Vývod 1
 Feeder 2	Vývod 2
 Ferrule	Dutinka
@@ -1094,6 +1098,7 @@ Last edited by	Naposledy upravil
 Last inspection	Poslední revize
 Latching	Aretovaný
 Latitude is within ±90° and longitude within ±180°	Zeměpisná šířka je v rozsahu ±90° a délka v rozsahu ±180°
+Layout {}	Rozvržení {}
 Lead time (days)	Dodací lhůta (dny)
 Leakage current	Unikající proud
 Leakage line	Vedení prosakujícího oleje
@@ -1124,6 +1129,7 @@ Limit switch NO (NFPA)	Koncový spínač spínací (NFPA)
 Line reactor	Síťová tlumivka
 Linear motor 3-phase	Lineární motor 3fázový
 Lines of the type {} are drawn dashed.	Čáry typu {} se kreslí čárkovaně.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Propojené soubory, které nejsou v projektu shromážděny: {}. Nejprve je shromážděte, nebo exportujte bez nich (skip_missing)
 List of values	Seznam hodnot
 Lists of devices outside the pages bound to the device of their tag	Seznamy přístrojů mimo stránky svázány s přístrojem svého označení
 Literal braces	Složené závorky (doslovně)
@@ -1532,6 +1538,7 @@ PCT loop {}: devices not in the schematic yet: {}	Smyčka MaR {}: přístroje za
 PCT loops	Smyčky MaR
 PDF document	Dokument PDF
 PDF document (bookmarks, linked cross references)	Dokument PDF (záložky, propojené křížové odkazy)
+PDF document with its linked documents (ZIP)	Dokument PDF s propojenými dokumenty (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Dokumenty a metadata PDM (JSON)
 PE	PE
@@ -1626,6 +1633,7 @@ Passing NO contact, both directions	Průchozí spínací kontakt, v obou směrec
 Passing NO contact, on actuation	Průchozí spínací kontakt, při ovládání
 Passing NO contact, on release	Průchozí spínací kontakt, při uvolnění
 Passive components	Pasivní součástky
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Heslo, na které se prohlížeč zeptá před otevřením PDF, z písmen, číslic a znaků anglické klávesnice; soubor je šifrován pomocí AES-256 (ne s pdfa)
 Performance level (PL)	Úroveň vlastností (PL)
 Permitted (s)	Přípustné (s)
 Phase (L)	Fázový vodič (L)
@@ -1771,6 +1779,8 @@ Project property of the property database (by key)	Vlastnost projektu z databáz
 Project revision	Revize projektu
 Project symbols	Symboly projektu
 Proof test interval	Interval kontrolních zkoušek
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Vlastnosti přístroje na jeho stránce v pořadí, oddělené ;, podle názvu nebo klíče vlastnosti, každá s vlastním názvem za =, např. device.description=Účel (výchozí: nastavené u přístroje)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Vlastnosti každého artiklu na stránce přístroje (jako device_properties), např. part.manufacturer; part.price (výchozí: technické údaje, bez cen a dodavatelů)
 Prospective short-circuit current	Předpokládaný zkratový proud
 Protection against electric shock: the measures and their components	Ochrana před úrazem elektrickým proudem: opatření a jejich části
 Protection class	Třída ochrany
@@ -2010,6 +2020,7 @@ Screen fabric, 5 % open	Screenová tkanina, 5 % otevřená
 Second	Sekunda
 Second end only	Jen druhý konec
 Secondary voltage	Sekundární napětí
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Oddíly stránek přístrojů v pořadí, oddělené čárkami: properties, parts, placements (výchozí: všechny)
 Segment definitions	Definice segmentů
 Segregation: {} run together with power conductors over {} mm	Oddělení: {} vede se silovými vodiči v délce {} mm
 Selective up to (A)	Selektivní do (A)
@@ -2302,9 +2313,11 @@ Texts of further placements dropped, as their functions have others: {}	Texty da
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {} pochází z normy {}: chcete-li změnit makro projektu, odeberte je z normy nebo odeberte normu ze seznamu
 The DXF file contains nothing that can be imported	Soubor DXF neobsahuje nic, co by bylo možné importovat
+The DXF file is incomplete: its end is missing	Soubor DXF je neúplný: chybí jeho konec
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD neobsahuje žádné přístroje z OpenECraft (objekty s vlastností OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) je použito víckrát
 The KiCad symbol library has no symbols	Knihovna symbolů KiCad neobsahuje žádné symboly
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF lze číst, tisknout a kopírovat, ale ne měnit ani komentovat; prohlížeče toto pravidlo dodržují, není to zámek (ne s pdfa)
 The PDF has no pages that can be read	PDF nemá žádné čitelné stránky
 The PLC has no input or output {}	PLC nemá vstup ani výstup {}
 The SolidCraft design has no bodies	Návrh SolidCraft neobsahuje žádná tělesa
@@ -2338,14 +2351,17 @@ The coordinates of the reference point {} are not valid	Souřadnice referenční
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Denní světlo pozemku je nastaveno na okamžik a jeho vztažný bod nemá zeměpisnou šířku a délku: slunce nelze umístit
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
+The device pages have the property {} twice	Stránky přístrojů mají vlastnost {} dvakrát
 The drawing has more than one symbol (block OEC_SYMBOL)	Výkres má více než jeden symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Výkres má více než {} MB
 The drawing has more than {} objects	Výkres má více než {} objektů
+The drawing has more than {} points	Výkres má více než {} bodů
 The drawing of page {} cannot be read: {}	Výkres stránky {} nelze přečíst: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Výkres je větší než kreslicí plocha stránky (listů: {}): volba přizpůsobení jej zmenší
 The drawing refers to the block {}, which it does not define	Výkres odkazuje na blok {}, který nedefinuje
 The embedded copy of the reference drawing is damaged	Vložená kopie referenčního výkresu je poškozena
 The embedded document {} is damaged	Vložený dokument {} je poškozen
+The export lacks the linked file {}: it is not collected in the project	V exportu chybí propojený soubor {}: není v projektu shromážděn
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profil exportu {} pochází z normy {}: chcete-li změnit profil projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Oči pozorovatele jsou alespoň 300 mm nad podlahou a pod stropem ve výšce {} mm
 The file is damaged or not a project of Elektroplanung	Soubor je poškozený nebo to není projekt programu Elektroplanung
@@ -2424,6 +2440,7 @@ The pages were changed after the submission; submit the revision again	Stránky 
 The pairs the current passes through name connection point {}, which the definition does not have	Páry, kterými prochází proud, uvádějí přípojný bod {}, který definice nemá
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Heslo PDF má nejvýše 127 písmen, číslic a znaků anglické klávesnice
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
 The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy
@@ -2435,6 +2452,7 @@ The project does not open: {}	Projekt nelze otevřít: {}
 The project file {} is missing	Soubor projektu {} chybí
 The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Složka projektu je pro denní zálohu příliš velká (více než {} MB)
+The project has no linked files collected in it	V projektu nejsou shromážděny žádné propojené soubory
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project has no report blocks	Projekt nemá žádné bloky výkazů
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt je ve formátu souboru {}, zapsaném novější verzí OpenECraft; tato verze ({}) otevírá formáty souborů do {}. Aktualizujte OpenECraft, abyste jej mohli otevřít.
@@ -2627,6 +2645,7 @@ Unknown order of the bookmarks: {}	Neznámé uspořádání záložek: {}
 Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
 Unknown placeholder {} in the text of the bookmarks	Neznámý zástupný symbol {} v textu záložek
 Unknown revision	Neznámá revize
+Unknown section of the device pages: {}, use properties, parts or placements	Neznámý oddíl stránek přístrojů: {}, použijte properties, parts nebo placements
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown symbol '{}'	Neznámý symbol '{}'
 Unknown tool {}	Neznámý nástroj {}
@@ -2706,6 +2725,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Co
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Kde pokračují vodiče končící na odkazu ({}): žádný odkaz druhého listu neukazuje zpět
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Který odkaz pokračuje ve vodiči na druhém listu: počet dvojic odkazů spojených podle pořadí: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kdo schválil poslední revizi (kontrola); {rev.2.approved_by}: předchozí
+Whole drawing	Celý výkres
 Winding connection	Zapojení vinutí
 Wire assigned to unknown cable {}	Vodič přiřazen k neznámému kabelu {}
 Wire colour GNYE is reserved for protective conductors ({})	Barva vodiče GNYE je vyhrazena pro ochranné vodiče ({})

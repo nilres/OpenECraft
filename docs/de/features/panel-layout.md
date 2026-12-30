@@ -305,6 +305,17 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 
+## Anordnen, zusammenschieben und einpassen
+
+Die Layouteigenschaften mehrerer gewählter Elemente richten sie aus, verteilen sie gleichmäßig und
+**schieben sie zusammen**: aneinander nach links, rechts, oben oder unten, mit einem Abstand. Das äußerste
+Element an diesem Ende bleibt, und Elemente verschiedener Reihen werden Reihe für Reihe zusammengeschoben.
+*Einpassen zwischen* verlängert oder kürzt die gewählten Schienen, Kabelkanäle und Sammelschienen an
+beiden Enden bis zum nächsten Kabelkanal in ihrem Weg, sonst bis zum Rand, mit einem Abstand; was auf ihnen
+montiert ist, bleibt, wo es ist. *Länge* gibt allen eine Länge. Der Befehl ist `arrange_panel_items` mit
+den Aktionen `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`,
+`fit_top`, `fit_bottom` (nur ein Ende) und `length`.
+
 ## Kollisions- und Grenzprüfungen
 
 Überlappungen, außerhalb der Platte, zu tief für das Gehäuse einschließlich eines
@@ -430,7 +441,9 @@ Größe, Gewinde und Bearbeitung; eine Bohrung mit glattem Durchmesser
 *Durchgangsbohrung*. Eine Seite *Bohrbild* eines Gehäuses (*Neue
 Bohrbild-Seite*, `add_page kind=drilling enclosure=+CAB1`) zeichnet seine Flächen mit
 ihren Bohrungen und Ausschnitten in einem Maßstab, bemaßt von dieser Ecke, daneben die
-Arten der Bohrungen und Ausschnitte mit ihrer Anzahl.
+Arten der Bohrungen und Ausschnitte mit ihrer Anzahl. Die Auswertung *Ausschnittlegende* (`cutout_legend`)
+listet nur die Ausschnitte, jeden mit seinem Buchstaben auf dieser Seite, seiner Form, seiner Mitte von der linken unteren Ecke
+der Fläche, Breite und Höhe vor der Drehung, Eckenradius, Drehung und dem Element, für das er ist; eine freie Kontur hat die Größe ihres umschließenden Rechtecks.
 
 Eine zweiflügelige Tür (siehe [Gehäusetür](#gehäusetür)) wird Flügel für Flügel
 gebohrt: Auswertung, Seite und *NC-Daten* nehmen jeden Flügel als eigenes Blech, bemaßt
@@ -486,6 +499,14 @@ Längen, ab denen eine Kante einen, zwei oder drei erhält (`machining_strategy 
 Das Werkzeug wird über jedem Steg abgehoben, er ist also so dick wie das Blech. Ein Viertel eines
 Kreises zählt als Kante. Hielten nur ein oder zwei Stege ein Teil, erhält jede ihrer Kanten einen mehr, damit es nicht kippt. Der Plan und das Fenster zählen die Stege (`tabs`), die von Hand entfernt
 werden, und nennen einen Ausschnitt, der keinen Platz für einen hat. Genibbelte Ausschnitte erhalten keine.
+
+*Nacharbeitsprogramm* macht zu jedem Programm, das Haltestege lässt, ein zweites (`machining_strategy
+rework=true`, `cnc_program rework=true`). Es fräst nur dort, wo die Stege waren, sodass kein Rest von
+ihnen abzufeilen ist. **Es schneidet die Stege, sodass ein Teil, das noch im Blech ist, sich löst:
+Brechen Sie es vorher heraus oder halten Sie es.** Das Programm hält dafür an, bevor es beginnt, und das
+Fenster sagt es. Sein Name endet auf `_rework` oder wie Sie es festlegen. Eine Vorlage braucht einen Abschnitt
+`[rework]` mit dem Halt, und der Plan sagt, wenn sie keinen hat. Stanzmaschinen und CSV-Listen haben keine
+Nacharbeit.
 
 Eine Maschine, deren Steuerung etwas anderes verlangt, erhält ein eigenes Programmformat: *Eigene
 Vorlage* als Format (`set_cnc_machine dialect=template template="…"`), das mit dem ISO-Format als
@@ -576,6 +597,16 @@ schwächen sie ab.
 
 ![Wärmekarte einer Montageplatte neben der Klimaberechnung des Gehäuses](../../images/heat-map.png)
 
+Die Aufbauprüfungen vergleichen auch die Verlustleistung der oberen und der unteren
+Hälfte des Gehäuses, gleich auf welcher Seite die Betriebsmittel sitzen; ein Betriebsmittel über der
+Mitte zählt nach seiner Höhe in beiden. Ein Unterschied ab 25 % ihrer Summe wird als
+*Ungleich* gemeldet, mit den Betriebsmitteln der Hälfte, die mehr abgibt, außer die Verlustleistung erwärmt das
+Gehäuse um weniger als 1 K. Der Grenzwert steht
+unter *Aufbauprüfungen* als *Hälften auseinander um weniger als*
+(`panel_rules --loss_difference 30`, 0: nicht geprüft). Ohne Verlustleistung, mit Betriebsmitteln
+ohne Daten oder mit einer zusätzlichen Verlustleistung, die keinen Platz hat, ist das
+Ergebnis *Nicht nachgewiesen* statt *Gleichmäßig*. `panel_thermal` nennt die Werte auch.
+
 ## Gewicht
 
 In den Gehäuseeigenschaften, *Gesamtgewicht*: das Gewicht der eigenen Teile des Gehäuses
@@ -589,8 +620,16 @@ einem Artikel, der nach Metern verkauft wird, sonst in Stücken der Länge des A
 Artikel ohne Gewicht und Elemente ohne Artikel zählen mit 0 kg und werden unter dem Wert
 aufgeführt, ebenso ein Gehäuse ohne Artikel. Das Gewicht wird neu berechnet, wenn sich ein Artikel eines Betriebsmittels
 im Gehäuse ändert. Der Befehl `enclosure_weight` liefert denselben Wert.
-Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter sowie die
-Drähte und Kabel darin werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter und Schläuche
+werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+
+Kupferschienen, die für das Gehäuse gefertigt werden, zählen mit ihrem Volumen ohne
+die Löcher. Verlegte Drähte und Kabel zählen mit ihrer Länge im
+Gehäuse: ein Draht mit dem Gewicht des Artikels, den sein Definitionspunkt nennt, ein Kabel
+mit seiner Eigenschaft *Kabelgewicht* (kg/km), sonst mit seinem Artikel. Das Gewicht eines Artikels,
+der nach Metern verkauft wird, ist das eines Meters. Nichts wird geschätzt: Drähte und Kabel
+ohne Gewicht zählen mit 0 kg, ihre Anzahl und Länge stehen unter dem Wert. Was nicht verlegt
+ist, wird nicht gezählt.
 
 ## Anreihungen
 

@@ -117,7 +117,32 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
     Ok(Placed { id: new_id, moved_from: takes_over.then_some(function), wires_cut })
 }
 
-/// Draws a further piece of the terminal `function` as the symbol `def`, which has as many connection points as the terminal's.
+/// The most pieces [`distribute`] draws at once.
+pub const MAX_PIECES: usize = 100;
+
+/// Draws pieces of the terminal of symbol `id` on page `page`, one at each place `at` gives for its number, turned like
+/// the terminal: `count` of them, or as many as the connection points of its part take that are not drawn yet. Gives
+/// the new symbols. After an error some may be drawn: run it on a copy.
+pub fn distribute(prj: &mut Project, id: u64, page: usize, count: Option<usize>, at: impl Fn(usize) -> Result<P, String>) -> Result<Vec<Placed>, String> {
+    let function = prj.function_id(id)?;
+    let (_, f, def) = drawn(prj, function)?;
+    if f.func(&def) != Func::Terminal {
+        return Err(tr_fmt!("{} is no terminal: only a terminal can be drawn in pieces", f.tag));
+    }
+    let (rot, mirror, sym) = (f.rot, f.mirror, f.sym.clone());
+    let count = count.unwrap_or_else(|| crate::strips::distributed::open_points(prj, function).len().div_ceil(def.pins.len().max(1)));
+    if count == 0 {
+        return Err(tr_fmt!("{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces", f.tag, prj.terminal_key(f)));
+    }
+    if count > MAX_PIECES {
+        return Err(tr_fmt!("At most {} pieces can be drawn at once", MAX_PIECES));
+    }
+    let places = (0..count).map(at).collect::<Result<Vec<P>, String>>()?;
+    places.into_iter().map(|q| place(prj, function, page, &sym, q, rot, mirror)).collect()
+}
+
+/// Draws a further piece of the terminal `function` as the symbol `def`, which has as many connection points as the
+/// terminal's; it shows the next ones of the part that are free ([`crate::strips::distributed::free_points`]).
 fn place_piece(prj: &mut Project, function: u64, page: usize, def: &SymbolDef, pos: P, rot: u8, mirror: bool) -> Result<Placed, String> {
     released(prj, [page])?;
     let (at, f, old) = drawn(prj, function)?;
@@ -127,7 +152,8 @@ fn place_piece(prj: &mut Project, function: u64, page: usize, def: &SymbolDef, p
     if def.pins.len() != old.pins.len() {
         return Err(tr_fmt!("{}: symbol {} has not as many connection points as the terminal", f.tag, def.key));
     }
-    let mut new = SymbolInst { sym: def.key.to_string(), pos, rot, mirror, pins: f.pins.clone(), function, piece: true, ..SymbolInst::default() };
+    let pins = crate::strips::distributed::free_points(prj, function, def.pins.len());
+    let mut new = SymbolInst { sym: def.key.to_string(), pos, rot, mirror, pins, function, piece: true, ..SymbolInst::default() };
     new.set_tag(f.tag.clone());
     new.id = prj.new_id();
     properties::apply_default_scheme(prj, &mut new);

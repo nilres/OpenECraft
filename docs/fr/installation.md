@@ -30,6 +30,15 @@ sudo apt install libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev
 Un fichier de projet donné sur la ligne de commande est ouvert au démarrage
 (`openecraft plant.oec`).
 
+## Pilote graphique et machines virtuelles
+
+L'éditeur et le gestionnaire d'articles dessinent avec OpenGL 2.0 ou plus récent. S'il
+manque, un message indique l'erreur et le programme se termine : installez ou mettez à
+jour le pilote de la carte graphique. Dans une machine virtuelle, activez son
+accélération 3D ou utilisez un OpenGL logiciel tel que
+[Mesa](https://www.mesa3d.org/) : sous Windows, ses fichiers `opengl32.dll` et
+`libgallium_wgl.dll` à côté de `openecraft.exe`.
+
 ## Installateur Windows
 
 `OpenECraft-<version>-setup.exe` installe l'éditeur avec une entrée dans le menu Démarrer,

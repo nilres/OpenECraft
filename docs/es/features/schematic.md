@@ -280,6 +280,13 @@ las nombra. Comandos: `replace_in_structure`, `upper_case_structure`, `paste_str
 La tabla muestra junto a un identificador renombrado cómo se llamaba cuando la tabla lo
 mostró por primera vez. Una descripción puede tener varias líneas (Intro).
 
+**Otro identificador para las páginas de un nodo.** En el panel Páginas, ordenado por estructura, un doble clic en un
+nodo o *Renombrar…* en su menú da a las páginas que contiene otro identificador, con las funciones que hay en ellas;
+el resto del proyecto conserva el antiguo. Un dispositivo que también tiene funciones en otras páginas se separa:
+estas conservan su identificador. Con *También las funciones en otras páginas* pasa entero. El diálogo muestra
+antes lo que cambia y solo une a petición los dispositivos cuyo nuevo identificador ya existe. Comando:
+`rename_page_structure`.
+
 **Descripciones en varios idiomas.** Las descripciones de los identificadores y de los códigos del tipo de
 documento son textos del proyecto: el diccionario (*Datos de proyecto › Idiomas del proyecto…*) las lista y las
 traduce, y una exportación en otro idioma las escribe en él, en cajetines e informes.
@@ -307,7 +314,10 @@ un ajuste de usuario: el nombre de página de los proyectos creados con *Nuevo p
 Las entradas y salidas del PLC remiten a la función principal de su tarjeta, la caja PLC
 o caja negra con el mismo identificador (`/2.1`), y esa función principal las enumera,
 como una función principal enumera sus contactos; los puntos sin una caja así no
-remiten a nada.
+remiten a nada. Un punto de una página de vista general y el punto del esquema con el
+mismo identificador de tarjeta, la misma definición de función y la misma designación de
+conexión se remiten uno al otro; la dirección no cuenta. La tabla de los tipos de
+representación desactiva estas referencias (multifilar y vista general).
 
 Una función principal enumera sus contactos auxiliares, y su imagen de contactos los
 muestra, en el orden de la definición del dispositivo: primero los contactos que definen
@@ -329,6 +339,24 @@ proyecto). *Nunca* omite también la imagen de contactos de una función princip
 referencia cruzada de un punto de interrupción. Comandos: `set_cross_references --first_only`,
 `set_properties`.
 
+*Las funciones principales remiten a sus dispositivos en el diseño del armario* añade a las referencias de una función
+principal la página y la columna del dispositivo en las páginas de distribución de montaje; desactivado en un proyecto
+nuevo. El prefijo de las páginas del diseño del armario (*Prefijo según el tipo de la página de destino*) marca estas
+referencias, por ejemplo `%8.3`. Ctrl + clic lleva a la página de distribución de montaje. Comando:
+`set_cross_references --panel_layout true`.
+
+*El diseño del armario remite a las funciones principales* es el sentido contrario: la leyenda de las páginas de
+distribución de montaje lista cada dispositivo con identificador, los que no tienen número tras los numerados, con la
+página y la columna de sus funciones principales. Las columnas de la leyenda son entonces más anchas y las vistas pueden
+quedar a una escala menor. Comando: `set_cross_references --panel_legend true`.
+
+*Las funciones principales remiten a sus dispositivos en la lista de dispositivos* añade a las referencias cruzadas de una
+función principal la página y la columna de la fila del dispositivo en las páginas de informe con la lista de
+dispositivos, con *También las funciones auxiliares* también a las de una función auxiliar; desactivado en un proyecto
+nuevo. Un dispositivo se nombra una vez por lista, en su primera fila. El prefijo de las páginas de informe marca estas
+referencias, por ejemplo `>7.1`. La lista muestra el camino de vuelta en su columna *Ubicación*. Comando:
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
 *Referencia cruzada manual* (`function.manual_cross_reference`) en la pestaña *Propiedades* de una función es un texto
 de una o varias líneas escrito antes de las referencias automáticas, por ejemplo el lugar en un documento fuera del
 proyecto. También se muestra donde estas están desactivadas con *Nunca*; un punto de interrupción tiene en su lugar su
@@ -344,6 +372,14 @@ Otras opciones escriben las referencias *Entre paréntesis* (`(/3.4)`), con la *
 `=A1+CAB1`, un destino en `=A1+CAB2` es entonces `+CAB2/3.4`. *Prefijo según el tipo de la página de destino* da a
 las referencias a vistas generales, informes o al diseño del armario una marca propia. Todas cambian a la vez
 cada referencia del proyecto.
+
+**Subproyectos.** En un subproyecto las funciones y los puntos de interrupción siguen nombrando sus contrapartes en las
+páginas que quedaron en el proyecto principal, como lo hacían allí: un contacto su bobina, una bobina sus contactos en
+su imagen de contactos, un punto de interrupción los puntos a los que pertenece. Estas referencias son textos, porque las
+páginas a las que llevan no están en el archivo; el prefijo *Proyecto principal de un subproyecto* las marca, y la
+comprobación no avisa de que falte una contraparte así. Muestran el estado en el momento de extraer las páginas y
+desaparecen en cuanto se inserta el subproyecto. Las de la lista de dispositivos no se incluyen.
+`list_cross_references` las nombra `external`; prefijo: `set_cross_references --prefixes '{"external":"^"}'`.
 
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
@@ -628,6 +664,12 @@ dispositivos que ya tiene: identificadores nuevos (predeterminado), conservar lo
 numerar después. *Pegar con identificadores nuevos* y los dos comandos anteriores tienen prioridad. Comandos:
 `device_tags` con `paste`; `copy_items` e `insert_macro` sin `tags` lo siguen.
 
+Con *Preguntar en cada pegado, con esta opción primero*, *Pegar* y `Ctrl+V` preguntan qué identificadores reciben los
+dispositivos antes de pegar nada. *Pegar siempre así en este proyecto* toma la respuesta como opción del proyecto y pone
+fin a la pregunta. *Copia múltiple…* y las macros, también las del centro de inserción, preguntan
+igual, salvo que se elijan identificadores junto a la macro. Comando: `device_tags` con `paste_ask`; los comandos
+nunca preguntan.
+
 Las bornas numeradas siguen la misma elección: con identificadores nuevos toman los siguientes números libres de su
 regleta, o los del esquema de numeración elegido en *Bornas y pines pegados*, que numera también los pines de un conector
 nuevo; si se conservan los identificadores, conservan sus designaciones; para numerar después reciben un `?` en lugar del
@@ -760,9 +802,13 @@ cruce. *Conexiones › Cruces de cables…* fija ambos con una vista previa; el 
 guarda con el proyecto y en los esquemas de ajustes y se aplica por igual al lienzo y a
 la exportación PDF, SVG y DXF. Línea de comandos / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
 diálogo fija qué extremo de una conexión es su origen ([Origen y
 destino](connections.md#origen-y-destino)).
+
+El mismo diálogo fija la **marca de los puntos de definición de conexión**: un rombo, un trazo corto, un punto o ninguna marca,
+solo los valores junto al hilo. Un punto que no muestra ningún valor siempre tiene marca, y también uno seleccionado, para que
+se pueda encontrar.
 
 Un hilo que termina en el punto de conexión de un dispositivo pertenece a ese punto: un
 hilo que pasa por encima del punto no está conectado allí (ninguna conexión en T, ningún
@@ -1134,6 +1180,13 @@ cualquier carácter; un archivo nombrado según él recibe `_` en lugar de los c
 rechazan los sistemas de archivos y de `;` (`\ / : * ? " < > | ;`), y la línea de
 comandos rechaza un nombre dado al archivo de una copia que contenga alguno, con la lista
 de esos caracteres. No se sobrescribe nada.
+*Archivo › Copia de rescate…* guarda una copia de un proyecto que no se puede guardar o
+abrir porque contiene números que ningún archivo puede contener (NaN, infinito,
+demasiado grande para el campo): el proyecto abierto o, si no, un archivo que elija; un
+proyecto que no se abre por este motivo la ofrece por sí mismo. Lo dibujado recibe el
+valor predeterminado de su campo, un valor que puede quedar «sin definir» queda sin
+definir y cualquier otro valor se pide. La copia enumera lo sustituido en su propiedad de
+proyecto `Replaced values`; línea de comandos: `rescue_project`.
 
 ## Almacenamiento
 

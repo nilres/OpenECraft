@@ -60,8 +60,8 @@ La *Vista general de conjuntos* (`assembly_overview`) lista los conjuntos usados
 profundidad: cuántos tiene un conjunto y cuántos necesita el proyecto. La *Vista general de tarjetas PLC*
 (`plc_card_overview`) lista las tarjetas por estación, bastidor y ranura con su artículo, las entradas y salidas dibujadas y
 los bytes que ocupan en la imagen de proceso. *Macros colocadas* (`placed_macros`) lista las macros de ventana de las
-páginas con su variante y los valores de sus marcadores de posición. La descripción y el conjunto de valores solo aparecen en
-las macros con parámetros, que el proyecto conserva; en las demás ambos quedan vacíos. *Página de título* (`title_page`) lista los datos del propio proyecto: sus propiedades con
+páginas con su variante, su versión y los valores de sus marcadores de posición. El conjunto de valores solo aparece en
+las macros con parámetros, que el proyecto conserva; la descripción es la de la macro al colocarla o actualizarla. *Página de título* (`title_page`) lista los datos del propio proyecto: sus propiedades con
 valor (nombre, cliente, planta, red, número de páginas …) y las suyas propias, sin los ajustes. La portada dibujada sigue
 siendo un tipo de página aparte.
 
@@ -434,9 +434,18 @@ se añaden y se arrastran líneas, rectángulos y textos.
 
 *Elegir vista › Filtro…* lista solo los objetos cuyas propiedades encajan: líneas de propiedad,
 operador (*contiene*, *es* con `*`, `?` y alternativas como `K*; Q?`, *menor que*, *mayor que*,
-*está vacío*) y valor, cada una también negada, de las que deben cumplirse todas o una. Una
+*está vacío*) y valor, cada una también negada, de las que deben cumplirse todas o una. *Añadir
+paréntesis* pone más líneas en el lugar de una, con su propia elección de todas o una, de modo
+que se puede decir `A and (B or C)`. *…* detrás del valor ofrece los valores que la propiedad tiene
+en el proyecto, con el número de objetos; *es* admite varios. En un proyecto con idiomas de
+destino, una línea puede buscar en uno de ellos: lee las traducciones del diccionario, y *está vacío*
+encuentra entonces los textos sin traducción. La casilla delante de una línea o de un paréntesis la
+desactiva; permanece en el filtro sin efecto. Una
 vista integrada se guarda como copia filtrada en el proyecto. Un filtro que las líneas no pueden
-expresar se edita como expresión. Comando: `set_view_filter`.
+expresar se edita como expresión. *Guardar esquema* conserva un filtro con un
+nombre para todos sus proyectos; *Elegir un esquema* lo recupera, *Exportar…* e *Importar…* lo
+transmiten como archivo, y una importación no sustituye ninguno de sus esquemas. Comandos:
+`set_view_filter`, `list_view_values`, `view_filter_scheme`.
 
 ![La forma gráfica del diagrama de bornes con soportes finales, tapas finales y los destinos de cada borne](../../images/terminal-diagram.png)
 
@@ -545,7 +554,8 @@ comprobación *Sentidos de los puntos de interrupción*
 de un punto definido como entrante en la primera página de su nombre o como saliente en la
 última, y de uno cuya página siguiente (o anterior) del nombre no tiene ningún punto que entre
 (salga) allí; los puntos de la primera página cuentan como salientes y los de la última como
-entrantes, sea cual sea su flecha. Los puntos de interrupción sin contraparte y los símbolos no definidos los
+entrantes, sea cual sea su flecha, salvo si esa página tiene puntos de ambos sentidos: entonces un punto
+que sigue desde la última página aún no tiene contraparte. Los puntos de interrupción sin contraparte y los símbolos no definidos los
 notifica la comprobación *Dispositivos y puntos de conexión*.
 
 **Sintaxis de los identificadores de dispositivo** (`tag_syntax`). Unos ajustes fijan

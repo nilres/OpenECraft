@@ -297,6 +297,17 @@ los muestran.
   --only_kinds --only_items --with_enclosure --freeze`.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
+## Disponer, juntar y encajar
+
+Las propiedades del montaje de varios elementos seleccionados los alinean, los reparten por igual y los
+**juntan**: uno al lado del otro hacia la izquierda, la derecha, arriba o abajo, con una separación. El
+elemento más exterior de ese lado se queda, y los elementos de filas distintas se juntan fila por fila.
+*Encajar entre* alarga o acorta los carriles, canaletas y barras seleccionados en ambos extremos hasta la
+canaleta más cercana en su camino, o si no hasta el borde, con una separación; lo que está montado en ellos
+se queda donde está. *Longitud* da a todos una sola longitud. El comando es `arrange_panel_items` con las
+acciones `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`,
+`fit_bottom` (un solo extremo) y `length`.
+
 ## Comprobaciones de colisión y de límites
 
 Solapamientos, fuera de la placa, demasiado profundo para la envolvente incluida una
@@ -421,7 +432,9 @@ pasante*. Una página *Patrón de taladrado* de una
 envolvente (*Nueva página de patrón de taladrado*,
 `add_page kind=drilling enclosure=+CAB1`) dibuja sus caras con sus taladros y recortes a
 una misma escala, acotados desde esa esquina, y al lado los tipos de taladros y recortes
-con su número.
+con su número. El informe *Leyenda de recortes* (`cutout_legend`)
+lista solo los recortes, cada uno con su letra en esa página, su forma, su centro desde la esquina inferior izquierda de la
+cara, su ancho y su alto antes del giro, el radio de esquina, el giro y el elemento para el que es; un contorno libre tiene el tamaño de su rectángulo envolvente.
 
 Una puerta doble (ver [Puerta del armario](#puerta-del-armario)) se taladra hoja por
 hoja: el informe, la página y los *Datos CN* toman cada hoja como una chapa propia,
@@ -475,6 +488,13 @@ partir de las cuales un borde recibe uno, dos o tres (`machining_strategy tab_wi
 La herramienta se levanta sobre cada puente, que tiene por tanto el grosor de la chapa. Un cuarto de
 círculo cuenta como un borde. Si solo uno o dos puentes sujetaran una pieza, cada uno de sus bordes recibe uno más, para que no se incline. El plan y el panel cuentan los puentes (`tabs`), que se quitan a mano, y
 nombran un recorte que no tiene sitio para uno. Los recortes punzonados no reciben ninguno.
+
+*Programa de repaso* hace un segundo programa para cada uno que deja puentes (`machining_strategy
+rework=true`, `cnc_program rework=true`). Fresa solo donde estaban los puentes, de modo que no queda
+ningún resto que limar. **Corta los puentes, así que una pieza que aún está en la chapa se suelta:
+sáquela o sujétela antes.** El programa se detiene para ello antes de empezar, y el panel lo dice. Su nombre termina en `_rework`, o como usted lo fije. Una plantilla necesita una sección
+`[rework]` con la parada, y el plan dice cuándo no la tiene. Las punzonadoras y las listas CSV no tienen
+repaso.
 
 Una máquina cuyo control pide otra cosa recibe su propio formato de programa: *Plantilla propia* como
 formato (`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo.
@@ -567,6 +587,16 @@ los equipos de refrigeración los debilitan.
 
 ![Mapa térmico de una placa de montaje junto al cálculo de climatización de la envolvente](../../images/heat-map.png)
 
+Las comprobaciones de la disposición comparan también la potencia disipada de las mitades
+superior e inferior de la envolvente, sea cual sea la cara de los aparatos; un aparato
+sobre el centro cuenta en ambas según su altura. Una diferencia del 25 % de su suma o más
+se notifica como *Desigual*, con los aparatos de la mitad que disipa más, salvo si la potencia
+calienta la envolvente menos de 1 K. El límite es
+*Diferencia de las mitades menor que* en *Comprobaciones de disposición* (`panel_rules --loss_difference 30`,
+0: no comprobado). Sin potencia disipada, con aparatos sin datos o con una potencia
+adicional, que no tiene lugar, el resultado es *No verificado* en lugar de *Uniforme*.
+`panel_thermal` da también estos valores.
+
 ## Peso
 
 En las propiedades de la envolvente, *Peso total*: el peso de las piezas propias de la
@@ -580,9 +610,16 @@ para un artículo que se vende por metros, si no en piezas de la longitud del ar
 Los artículos sin peso y los elementos sin artículo cuentan como 0 kg y se enumeran bajo
 el valor, igual que una envolvente sin artículo. El peso se vuelve a calcular cuando cambia un artículo de un dispositivo de la
 envolvente. El comando `enclosure_weight` da el mismo valor. La tornillería, los
-separadores de los carriles, los soportes de las barras colectoras y los hilos y cables
-de su interior no se cuentan, y un
+separadores de los carriles, los soportes de las barras colectoras y los tubos
+no se cuentan, y un
 dispositivo colocado en varias envolventes cuenta entero en cada una.
+
+Las barras de cobre fabricadas para la envolvente cuentan con su volumen, sin sus
+taladros. Los hilos y cables tendidos cuentan con su longitud en la envolvente:
+un hilo con el peso del artículo que nombra su punto de definición, un cable con su propiedad
+*Peso del cable* (kg/km), si no con su artículo. El peso de un artículo que se vende por metros es el de
+un metro. Nada se estima: los hilos y cables sin peso cuentan como 0 kg, y su número y su
+longitud se muestran bajo el valor. Lo que no está tendido no se cuenta.
 
 ## Alineaciones
 

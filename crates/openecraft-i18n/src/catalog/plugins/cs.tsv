@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Nový typ stránky po
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Schéma číslování potřebuje segmenty, každý s vlastním klíčem a krokem 1 nebo více
 A page type key is lower case letters, digits and _: {}	Klíč typu stránky tvoří malá písmena, číslice a _: {}
 A page type that connects automatically must be analysed	Typ stránky, který spojuje automaticky, musí být vyhodnocován
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Heslo v možnostech nesmí začínat ani končit mezerou, ani mít čárku na konci nebo dvě za sebou
 A pipe run keeps its corners: remove it and add it anew	Potrubní trasa si ponechává své rohy: odstraňte ji a přidejte znovu
 A report definition named {} exists already	Definice výkazu s názvem {} již existuje
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Pravidlo vedení potřebuje kabelový kanál, trasu vedení nebo přechod dveří, kterým má vést nebo kterému se má vyhnout
@@ -63,7 +64,6 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Přidá, nahradí nebo odebere profil: konektor s názvy sloupců, které používá jiný systém
 After it instead of before	Za ni místo před ni
 Air-termination rod: its name	Jímací tyč: její název
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Zarovná prvky, rovnoměrně je rozmístí, seřadí přístroje na liště nebo zkopíruje prvky do vzoru
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Zarovná symboly, texty a grafiku ke společné hraně nebo středu; připojené konce vodičů následují
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Všechny body její osy v půdorysu budovy (x, z v mm), od začátku k východu
 Allow renaming onto an identifier in use: both become one	Povolit přejmenování na používaný identifikátor: oba se stanou jedním
@@ -446,7 +446,6 @@ Further device tags of the loop, separated by commas or blanks	Další označen�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Další parametry exportu jako název=hodnota, oddělené čárkou (viz list_exports), např. harness=-WH1
 Fuse overview	Přehled jištění
 Gap between devices side by side	Mezera mezi přístroji vedle sebe
-Gap between the devices on the rail in mm	Mezera mezi přístroji na liště v mm
 General always comes last: {}	General je vždy poslední: {}
 Generates a report as table	Vytvoří výkaz jako tabulku
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Vygeneruje jednopólové schéma silových přístrojů schématu zapojení, které ho ještě nemají, na nové přehledové stránce za stránkou
@@ -477,7 +476,7 @@ Gives the item numbers of the project's symbols or function definitions a number
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Přiřadí pozemku meteorologický rok pro denní světlo místností za rok (calculate_daylight_year): text souboru počasí (EPW) se zářením slunce a oblohy v každé z 8760 hodin roku, nebo, pokud není po ruce soubor daného místa, rok složený z jasných, polojasných a zatažených dnů pro určitou zeměpisnou šířku a délku, který není počasím žádného místa. Osvětlenost, kterou dosáhne polovina denních hodin roku, se stane osvětleností pozemku (set_daylight). Vrátí denní světlo pozemku s místem roku, jeho hodinami slunečního svitu a tím, co posílá na rovinu na zemi
 Greatest distance of the conductor holders, mm (default 1000)	Největší vzdálenost podpěr vedení, mm (výchozí 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Největší vzdálenost střešních háků podél lišty (pozemní pole: sloupků podél stolu) v mm
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Velikost mřížky stránky v mm, jedna z velikostí mřížky editoru (Zobrazení › Velikost mřížky), ke které editor na ní přichytává (jen stránky schématu, přehledu a grafiky); 0: žádná vlastní, platí velikost mřížky uživatele
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Velikost mřížky stránky v mm, jedna z velikostí mřížky editoru (Zobrazení › Velikost mřížky), ke které editor a příkazy na ní přichytávají (jen stránky schématu, přehledu a grafiky); 0: žádná vlastní, v editoru platí velikost mřížky uživatele, v příkazech 4 mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Seskupí prvky do sestavy, která se vybírá a přesouvá společně; bez názvu prvky opustí své sestavy
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Úchopový bod prvku: start (levý nebo horní okraj), center (výchozí) nebo end lištového úchytu přístroje; top_left, top, top_right, left, middle, right, bottom_left, bottom nebo bottom_right jeho zadní strany; hole1, hole2 … pro otvory jeho artiklu
@@ -583,7 +582,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Číslo propojky
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachovat propojení (výchozí): připojené vodiče se natáhnou, přesouvané vodiče zůstanou na přípojných bodech a vodičích, kde končí; false je odpojí
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachovat stupeň krytí: výměník tepla nebo chladicí jednotka místo filtračních ventilátorů
-Keep the position as given instead of rounding it to 4 mm	Ponechat polohu, jak je zadána, místo zaokrouhlení na 4 mm
+Keep the position as given instead of rounding it to the grid of the page	Ponechat polohu, jak je zadána, místo zaokrouhlení na mřížku stránky
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Uchová celý projekt jako kontrolní bod: uvedený a porovnávaný s revizemi, bez vydání některé z nich, zamčení stránek nebo obsazení indexu revize; s discard odstraní kontrolní bod tohoto názvu. Vypíše kontrolní body
 Key figures of the project and a list of its device tags	Klíčové ukazatele projektu a seznam jeho označení přístrojů
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Klíčové ukazatele projektu: stránky, symboly, vodiče, přístroje, artikly, kabely a výsledky kontrol
@@ -826,7 +825,6 @@ Name of the revision style; empty: the built-in style	Název stylu revize; práz
 Name of the revision the changes are marked since; empty: the last released one	Název revize, od které se změny označují; prázdné: poslední uvolněná
 Name of the safety function to remove	Název bezpečnostní funkce k odebrání
 Name of the scenario	Název scénáře
-Name of the scheme	Název schématu
 Name of the scheme (empty: the selected one)	Název schématu (prázdné: vybrané)
 Name of the segment	Název segmentu
 Name of the title block (with page_type: empty removes the choice)	Název razítka (s page_type: prázdný odstraní volbu)
@@ -1036,6 +1034,7 @@ Part of the conductors (round wire; empty: generic)	Díl vodičů (kulatý drát
 Part of the key or name	Část klíče nebo názvu
 Part of the rod (empty: the one of its material and diameter)	Díl tyče (prázdné: podle jejího materiálu a průměru)
 Part {} has no function with a symbol	Artikl {} nemá funkci se symbolem
+Part {} has no symbol variant {} that can be used	Artikl {} nemá použitelnou variantu symbolu {}
 Parts phased out or discontinued	Dobíhající artikly nebo artikly s ukončenou výrobou
 Pass ids or pages	Zadejte ID nebo stránky
 Path function text: function text of the functions in its column that have none	Text funkce cesty: text funkce pro funkce v jeho sloupci, které žádný nemají
@@ -1549,7 +1548,6 @@ The width of the table must be from 20 to 1000 mm	Šířka tabulky musí být 20
 The wire has no length	Spoj nemá délku
 The wire that jumps: vertical or horizontal	Vodič, který přeskakuje: vertical nebo horizontal
 The wrap width must not be negative	Šířka zalomení nesmí být záporná
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Tepelná simulace montážní desky: teploty vzduchu, horké místo, zdroje tepla a teplota u každého přístroje
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Tloušťka vnějších stěn v mm, 0 až 2000 (výchozí 300): otvory oken jsou stejně hluboké
 This format needs an output file (path)	Tento formát vyžaduje výstupní soubor (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Sklon modulů na ploché střeše nebo stolů pozemního pole ve stupních
@@ -1568,7 +1566,6 @@ Top edge in mm from the top of the title block area	Horní okraj v mm od horní 
 Top edge in the coordinates of the face it is parallel to, mm	Horní okraj v souřadnicích plochy, se kterou je rovnoběžná, mm
 Top edge on the face in mm	Horní okraj na ploše v mm
 Top edge on the mounting plate in mm	Horní okraj na montážní desce v mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Celková hmotnost skříní v kg: jejich vlastní díly (korpus, stěny, sokl) a v nich namontované přístroje, lišty, kabelové žlaby, přípojnice a příslušenství; díly bez hmotnosti a prvky bez dílu se počítají jako 0 kg a jsou vypsány
 Translated line	Přeložený řádek
 Turn about the origin in degrees, counter-clockwise	Natočení kolem původu ve stupních, proti směru hodinových ručiček
 Turn about the vertical in degrees, clockwise on the plan	Otočení kolem svislice ve stupních, ve směru hodinových ručiček v plánu

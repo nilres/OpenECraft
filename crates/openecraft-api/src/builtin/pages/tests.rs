@@ -222,6 +222,37 @@ fn set_cross_references_is_a_typed_field_op() {
 }
 
 #[test]
+fn list_cross_references_names_the_devices_of_the_panel_layout() {
+    let (p, _) = setup();
+    let prj = openecraft_core::sample::demo_project();
+    let on = step(&p, &prj, "set_cross_references", json!({ "panel_legend": true }), true, &[]);
+    assert!(on.xref.panel_mains && !on.xref.panel_places);
+    let page = &prj.pages.iter().find(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap().name;
+    let rows = |prj: &Project| p.run(p.command("list_cross_references").unwrap(), &mut prj.clone(), json!({ "page": page }).as_object().unwrap()).unwrap();
+    assert_eq!(rows(&prj), json!([]));
+    let rows = rows(&on);
+    let row = rows.as_array().unwrap().iter().find(|r| r["tag"].as_str().unwrap().ends_with("-K1")).unwrap();
+    let main = row["references"][0]["id"].as_u64().unwrap();
+    let on = prj.pages.iter().find(|p| p.symbols.iter().any(|s| s.id == main)).unwrap();
+    assert_eq!((row["references"][0]["page"].as_str(), row["references"].as_array().unwrap().len()), (Some(on.name.as_str()), 1), "{row}");
+}
+
+#[test]
+fn list_cross_references_tells_those_of_a_subproject_to_its_main_project() {
+    let (p, _) = setup();
+    let mut prj = openecraft_core::sample::demo_project();
+    // The main contacts of the contactor, whose coil is on another page.
+    let contact = |p: &Page| p.symbols.iter().find(|s| s.sym == "main3" && s.tag.ends_with("-K1")).map(|s| s.id);
+    let (page, id) = prj.pages.iter().find_map(|p| Some((p.id, contact(p)?))).unwrap();
+    let sub = openecraft_core::subproject::extract(&mut prj, "Part", "", &[page], "").unwrap();
+    let sub = step(&p, &sub, "set_cross_references", json!({ "prefixes": { "external": "^" } }), true, &[]);
+    let rows = p.run(p.command("list_cross_references").unwrap(), &mut sub.clone(), json!({ "id": id }).as_object().unwrap()).unwrap();
+    let text = rows[0]["external"][0].as_str().unwrap();
+    assert!(text.contains('^'), "{rows}");
+    assert_eq!(rows[0]["references"], json!([{ "text": text, "page": null, "id": null }]));
+}
+
+#[test]
 fn a_failing_section_command_changes_nothing() {
     let (p, prj) = setup();
     let mut work = prj.clone();

@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Een nieuw paginatype 
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Een nummeringsschema heeft segmenten nodig, elk met een eigen sleutel en een stap van 1 of meer
 A page type key is lower case letters, digits and _: {}	Een sleutel van een paginatype bestaat uit kleine letters, cijfers en _: {}
 A page type that connects automatically must be analysed	Een paginatype dat automatisch verbindt, moet geanalyseerd worden
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Een wachtwoord in de opties mag niet met een spatie beginnen of eindigen en geen komma aan het einde of twee komma's achter elkaar hebben
 A pipe run keeps its corners: remove it and add it anew	Een leidingtracé behoudt zijn hoeken: verwijder het en voeg het opnieuw toe
 A report definition named {} exists already	Er bestaat al een rapportdefinitie met de naam {}
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Een routeringsregel heeft een kabelgoot, routeringspad of deurovergang nodig om doorheen te lopen of te vermijden
@@ -63,7 +64,6 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Voegt een profiel toe, vervangt of verwijdert het: een connector met de kolomnamen die het andere systeem gebruikt
 After it instead of before	Erna in plaats van ervoor
 Air-termination rod: its name	Opvangstaaf: de naam
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Lijnt elementen uit, verdeelt ze gelijkmatig, plaatst apparaten op een rij op een rail of kopieert elementen in een patroon
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Lijnt symbolen, teksten en grafiek uit op een gemeenschappelijke rand of middenlijn; aangesloten draadeinden volgen mee
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alle punten van de hartlijn in de plattegrond van het gebouw (x, z in mm), van het begin tot de uitgang
 Allow renaming onto an identifier in use: both become one	Hernoemen naar een gebruikte aanduiding toestaan: beide worden één
@@ -446,7 +446,6 @@ Further device tags of the loop, separated by commas or blanks	Verdere apparaata
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Verdere parameters van de export als naam=waarde, gescheiden door komma's (zie list_exports), bijv. harness=-WH1
 Fuse overview	Zekeringenoverzicht
 Gap between devices side by side	Afstand tussen apparaten naast elkaar
-Gap between the devices on the rail in mm	Tussenruimte tussen de apparaten op de rail in mm
 General always comes last: {}	General komt altijd als laatste: {}
 Generates a report as table	Genereert een rapport als tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genereert een eenlijnschema van de vermogensapparaten van het schema die er nog geen hebben, op een nieuwe overzichtspagina na een pagina
@@ -477,7 +476,7 @@ Gives the item numbers of the project's symbols or function definitions a number
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Geeft het perceel een weerjaar voor het daglicht van de ruimtes over een jaar (calculate_daylight_year): de tekst van een weerbestand (EPW) met de straling van zon en hemel in elk van de 8760 uren van een jaar, of, waar geen bestand van de plaats beschikbaar is, een jaar samengesteld uit heldere, half bewolkte en bewolkte dagen op een breedtegraad en een lengtegraad, dat het weer van geen enkele plaats is. De verlichtingssterkte die de helft van de daglichturen van het jaar haalt wordt die van het perceel (set_daylight). Geeft het daglicht van het perceel met de plaats van het jaar, zijn zonuren en wat het een vlak op de grond toestuurt
 Greatest distance of the conductor holders, mm (default 1000)	Grootste afstand van de geleiderhouders, mm (standaard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Grootste afstand van de dakhaken langs een rail (vrijstaand: van de palen langs een tafel) in mm
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Rastergrootte van de pagina in mm, een van de rastergroottes van de editor (Beeld › Rastergrootte), waarop de editor op die pagina vangt (alleen schema-, overzichts- en grafische pagina's); 0: geen eigen, de rastergrootte van de gebruiker geldt
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Rastergrootte van de pagina in mm, een van de rastergroottes van de editor (Beeld › Rastergrootte), waarop de editor en de opdrachten op die pagina vangen (alleen schema-, overzichts- en grafische pagina's); 0: geen eigen, in de editor geldt de rastergrootte van de gebruiker, in de opdrachten 4 mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Groepeert elementen tot een samenstel dat samen wordt geselecteerd en verplaatst; zonder naam verlaten de elementen hun samenstellen
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Te genereren groepen, jokertekens toegestaan (-X*, -W1); leeg: alle
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Grijppunt van het element: start (linker- of bovenrand), center (standaard) of end van de railclip van een apparaat; top_left, top, top_right, left, middle, right, bottom_left, bottom of bottom_right van de achterkant; hole1, hole2 … voor de boorgaten van het artikel
@@ -583,7 +582,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Brugnummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Verbindingen behouden (standaard): aangesloten draden rekken mee, verplaatste draden blijven op de aansluitpunten en draden waar ze eindigen; false maakt ze los
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Beschermingsgraad behouden: warmtewisselaar of koelaggregaat in plaats van filterventilatoren
-Keep the position as given instead of rounding it to 4 mm	De positie laten zoals opgegeven in plaats van op 4 mm af te ronden
+Keep the position as given instead of rounding it to the grid of the page	De positie laten zoals opgegeven in plaats van op het raster van de pagina af te ronden
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Bewaart het hele project als controlepunt: vermeld en vergeleken met de revisies, zonder er een vrij te geven, pagina's te vergrendelen of een revisie-index te bezetten; met discard verwijdert het het controlepunt met die naam. Geeft de controlepunten weer
 Key figures of the project and a list of its device tags	Kengetallen van het project en een lijst van de apparaataanduidingen
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Kengetallen van het project: pagina's, symbolen, draden, apparaten, artikelen, kabels en controleresultaten
@@ -826,7 +825,6 @@ Name of the revision style; empty: the built-in style	Naam van de revisiestijl; 
 Name of the revision the changes are marked since; empty: the last released one	Naam van de revisie waarsinds de wijzigingen worden gemarkeerd; leeg: de laatst vrijgegeven
 Name of the safety function to remove	Naam van de te verwijderen veiligheidsfunctie
 Name of the scenario	Naam van het scenario
-Name of the scheme	Naam van het schema
 Name of the scheme (empty: the selected one)	Naam van het schema (leeg: het geselecteerde)
 Name of the segment	Naam van het segment
 Name of the title block (with page_type: empty removes the choice)	Naam van het titelblok (met page_type: leeg verwijdert de keuze)
@@ -1036,6 +1034,7 @@ Part of the conductors (round wire; empty: generic)	Artikel van de geleiders (ro
 Part of the key or name	Deel van de sleutel of naam
 Part of the rod (empty: the one of its material and diameter)	Artikel van de staaf (leeg: dat van zijn materiaal en diameter)
 Part {} has no function with a symbol	Artikel {} heeft geen functie met symbool
+Part {} has no symbol variant {} that can be used	Artikel {} heeft geen bruikbare symboolvariant {}
 Parts phased out or discontinued	Uitlopende of niet meer leverbare artikelen
 Pass ids or pages	Geef ID's of pagina's op
 Path function text: function text of the functions in its column that have none	Padfunctietekst: functietekst van de functies in de kolom ervan die er geen hebben
@@ -1549,7 +1548,6 @@ The width of the table must be from 20 to 1000 mm	De breedte van de tabel moet 2
 The wire has no length	De verbinding heeft geen lengte
 The wire that jumps: vertical or horizontal	De draad die springt: vertical of horizontal
 The wrap width must not be negative	De terugloopbreedte mag niet negatief zijn
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Thermische simulatie van de montageplaat: luchttemperaturen, hotspot, warmtebronnen en de temperatuur bij elk apparaat
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dikte van de buitenwanden in mm, 0 tot 2000 (standaard 300): de openingen van de ramen zijn even diep
 This format needs an output file (path)	Deze indeling heeft een uitvoerbestand nodig (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Hellingshoek van de modules op een plat dak of van vrijstaande tafels in graden
@@ -1568,7 +1566,6 @@ Top edge in mm from the top of the title block area	Bovenrand in mm vanaf de bov
 Top edge in the coordinates of the face it is parallel to, mm	Bovenrand in de coördinaten van het vlak waaraan het evenwijdig is, mm
 Top edge on the face in mm	Bovenrand op het vlak in mm
 Top edge on the mounting plate in mm	Bovenrand op de montageplaat in mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Totaal gewicht van de behuizingen in kg: hun eigen onderdelen (kast, wanden, sokkel) en de daarin ingebouwde apparaten, rails, kabelgoten, stroomrails en accessoires; onderdelen zonder gewicht en elementen zonder onderdeel tellen als 0 kg en worden vermeld
 Translated line	Vertaalde regel
 Turn about the origin in degrees, counter-clockwise	Draaiing om de oorsprong in graden, tegen de klok in
 Turn about the vertical in degrees, clockwise on the plan	Draaiing om de verticaal in graden, rechtsom op de plattegrond

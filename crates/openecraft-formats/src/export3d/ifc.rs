@@ -6,7 +6,6 @@
 //! `OpenECraft_Part`.
 
 use super::*;
-use openecraft_core::export3d::scene_sources;
 use openecraft_core::panel::{self, PanelItem};
 use openecraft_core::parts::{catalog, variant, Part};
 
@@ -173,8 +172,8 @@ fn compound_angle(v: f64) -> String {
     format!("({},{},{},{})", sign * d, sign * m, sign * sec, sign * mic)
 }
 
-/// The scene as IFC4 (STEP physical file).
-pub fn ifc(prj: &Project, file_name: &str) -> String {
+/// The scene as IFC4 (STEP physical file), of the enclosures at the indices `only` (`None`: all).
+pub(super) fn ifc(prj: &Project, only: Option<&[usize]>, file_name: &str) -> String {
     let name = if prj.info.name.is_empty() { "Panel layout" } else { &prj.info.name };
     let seed = name.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100_0000_01b3));
     let mut f = Ifc::new(seed, Some(prj));
@@ -211,7 +210,8 @@ pub fn ifc(prj: &Project, file_name: &str) -> String {
     let mut boards = Vec::new();
     // What has part data: the element, its object, device tag, part number and panel item.
     let mut described: Vec<(usize, u64, &str, &str, Option<&PanelItem>)> = Vec::new();
-    for ((es, from), e) in scene_sources(prj).into_iter().zip(&prj.layout.enclosures) {
+    for (i, es, from) in chosen_sources(prj, only) {
+        let e = &prj.layout.enclosures[i];
         let board_placement = f.add(&format!("IFCLOCALPLACEMENT(#{placement},#{world})"));
         let guid = f.guid_of(e.id, "");
         let board = f.add(&format!("IFCELECTRICDISTRIBUTIONBOARD('{guid}',$,{},$,$,#{board_placement},$,$,.DISTRIBUTIONBOARD.)", text(&es.name)));

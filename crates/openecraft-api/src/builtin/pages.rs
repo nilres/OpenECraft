@@ -79,9 +79,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("row_first", Kind::Bool, tr_const!("The row before the column where both are shown: /3.B.4 (default false)")),
             optional("omit_same_page", Kind::Bool, tr_const!("A target on the same page is named by its place alone: .4 (default false)")),
             optional("differing_aspects", Kind::Bool, tr_const!("Of the structure of another page only the aspects that differ: +CAB2/3.4 (default false)")),
-            optional("prefixes", Kind::Object, tr_const!("Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix")),
+            optional("prefixes", Kind::Object, tr_const!("Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel, external}, external for the main project of a subproject; null or missing: the usual prefix")),
             optional("no_references", Kind::Str, tr_const!("Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)")),
             optional("first_only", Kind::Bool, tr_const!("Show only the first cross reference to each representation type: the first main function, device box (default false)")),
+            optional("panel_layout", Kind::Bool, tr_const!("A main function refers to the places of its device on the mounting layout pages too (default false; their prefix: prefixes, panel)")),
+            optional("panel_legend", Kind::Bool, tr_const!("The legend of the mounting layout pages lists every device with the places of its main functions (default false)")),
+            optional("device_list", Kind::Bool, tr_const!("A main function refers to the rows of its device in the device lists too (default false; their prefix: prefixes, report)")),
+            optional("device_list_auxiliaries", Kind::Bool, tr_const!("With device_list: the auxiliary functions refer to them as well (default false)")),
         ],
         run: set_cross_references,
     },
@@ -148,7 +152,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("frame", Kind::Str, tr_const!("Plot frame (list_frames); empty = the project default")),
             optional("title_block", Kind::Str, tr_const!("Title block (list_title_blocks); empty = the project default")),
             optional("scale", Kind::Num, tr_const!("Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)")),
-            optional("grid", Kind::Num, tr_const!("Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies")),
+            optional("grid", Kind::Num, tr_const!("Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands")),
             optional("assignment", Kind::Str, tr_const!("Functional assignment aspect (==) of the page; the devices on the page move along")),
             optional("function", Kind::Str, tr_const!("Function aspect (=) of the page; the devices on the page move along")),
             optional("installation", Kind::Str, tr_const!("Installation site aspect (++) of the page; the devices on the page move along")),
@@ -847,6 +851,18 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.value("first_only").and_then(Value::as_bool) {
             x.first_only = v;
         }
+        if let Some(v) = a.value("panel_layout").and_then(Value::as_bool) {
+            x.panel_places = v;
+        }
+        if let Some(v) = a.value("panel_legend").and_then(Value::as_bool) {
+            x.panel_mains = v;
+        }
+        if let Some(v) = a.value("device_list").and_then(Value::as_bool) {
+            x.device_lists = v;
+        }
+        if let Some(v) = a.value("device_list_auxiliaries").and_then(Value::as_bool) {
+            x.device_lists_auxs = v;
+        }
         for (name, field) in ReferenceFormat::FLAGS {
             if let Some(on) = a.value(name).and_then(Value::as_bool) {
                 *field(&mut x.format) = on;
@@ -922,14 +938,18 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             InterruptionMode::Chain => "chain",
         };
         let f = &x.format;
-        Ok(json!({ "parentheses": f.parentheses, "row_first": f.row_first, "omit_same_page": f.omit_same_page, "differing_aspects": f.differing_aspects, "prefixes": f.prefixes, "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "no_references": x.unreferred.iter().map(|(a, b)| format!("{a}>{b}")).collect::<Vec<_>>().join(","), "first_only": x.first_only }))
+        Ok(json!({ "parentheses": f.parentheses, "row_first": f.row_first, "omit_same_page": f.omit_same_page, "differing_aspects": f.differing_aspects, "prefixes": f.prefixes, "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "no_references": x.unreferred.iter().map(|(a, b)| format!("{a}>{b}")).collect::<Vec<_>>().join(","), "first_only": x.first_only, "panel_layout": x.panel_places, "panel_legend": x.panel_mains, "device_list": x.device_lists, "device_list_auxiliaries": x.device_lists_auxs }))
     })
 }
 
 fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {
     let selected_page = a.str("page").map(|name| page_index(prj, name)).transpose()?;
     let selected_id = a.int("id").map(|id| u64::try_from(id).map_err(|_| tr_fmt!("Not a symbol id: {}", id))).transpose()?;
+    openecraft_core::render::mounting_page::install();
     let idx = openecraft_core::index::Index::build(prj);
+    if prj.xref.device_lists {
+        openecraft_core::render::list_places::keep(prj, &idx, &openecraft_analysis::builtin_analysis(prj));
+    }
     let row = |id: u64, page: &str, tag: &str, refs: &[openecraft_core::references::Reference]| json!({"id":id,"page":page,"tag":tag,
         "text":openecraft_core::references::text(refs),
         "references":refs.iter().map(|r|json!({"text":r.text,"page":r.page.map(|p|prj.pages[p].name.as_str()),"id":(r.sym_id != 0).then_some(r.sym_id)})).collect::<Vec<_>>() });
@@ -938,10 +958,18 @@ fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {
         for symbol in page.symbols.iter().filter(|s| selected_id.is_none_or(|id| id == s.id)) {
             let Some(def) = prj.symbol(&symbol.sym) else { continue };
             let refs = openecraft_core::references::shown(prj, &idx, pi, &def, symbol);
-            rows.push(row(symbol.id, &page.name, &symbol.tag, &refs));
+            let mut row = row(symbol.id, &page.name, &symbol.tag, &refs);
+            let outside: Vec<String> = openecraft_core::references::external::shown(prj, symbol).into_iter().map(|r| r.text).collect();
+            if !outside.is_empty() {
+                row["external"] = outside.into();
+            }
+            rows.push(row);
         }
         for line in page.cable_defs.iter().filter(|c| selected_id.is_none_or(|id| id == c.id)) {
             rows.push(row(line.id, &page.name, &line.cable, &openecraft_core::references::cable_lines(prj, &idx, pi, line)));
+        }
+        for (id, tag, refs) in openecraft_core::render::mounting_page::references(prj, &idx, pi).iter().filter(|r| selected_id.is_none_or(|id| id == r.0)) {
+            rows.push(row(*id, &page.name, tag, refs));
         }
     }
     Ok(rows.into())

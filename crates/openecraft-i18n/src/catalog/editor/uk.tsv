@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Масова заміна символів
 Bundle Ø	Ø пучка
 Bus	Шина
-Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
 Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
@@ -1036,7 +1035,6 @@ Empty: the title of the report	Порожньо: назва звіту
 Enclosure system	Система корпусів
 Enclosure {} added	Корпус {} додано
 Enclosure {} added in room {}	Корпус {} додано до приміщення {}
-Enclosure {} kg, mounted parts {} kg	Корпус {} кг, встановлені вироби {} кг
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Шафи (+CAB1), пристрої (-M1) і місця на машині (+M1) у вузлах
 Enclosures and rooms	Шафи та приміщення
 Enclosures, devices to place and placed devices	Шафи, пристрої для розміщення та розміщені пристрої
@@ -1097,6 +1095,10 @@ Export library…	Експортувати бібліотеку…
 Export macros (JSON)…	Експортувати макроси (JSON)…
 Export marking (CSV)…	Експортувати маркування (CSV)…
 Export marking (Excel)…	Експортувати маркування (Excel)…
+Export profile	Профіль експорту
+Export profile {} deleted	Профіль експорту {} видалено
+Export profile {} saved	Профіль експорту {} збережено
+Export profile {} saved, without the password	Профіль експорту {} збережено, без пароля
 Export settings…	Експортувати параметри…
 Export symbol table (CSV)…	Експортувати таблицю символів (CSV)…
 Export the messages as CSV	Експортувати повідомлення як CSV
@@ -1370,7 +1372,6 @@ Identifiers of the structure management	Позначення керування 
 Identifying letters	Літерні коди
 Illuminance outside	Зовнішня освітленість
 Image drawn when the part has no picture	Зображення, що малюється, якщо виріб не має зображення
-Images (PNG, JPEG)	Зображення (PNG, JPEG)
 Image…	Зображення…
 Import AutomationML…	Імпортувати AutomationML…
 Import CSV / Excel…	Імпортувати CSV / Excel…
@@ -1505,6 +1506,7 @@ Keep the luminaires on the ceiling	Залишити світильники на 
 Keep the values	Залишити значення
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Зберігає налаштування під цією назвою замість налаштувань профілю з цією назвою; пароль ніколи не зберігається
 Kept changes	Збережені зміни
 Kept in the settings file of the user and used by every project.	Зберігається у файлі налаштувань користувача й використовується всіма проєктами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Зберігаються у файлі налаштувань користувача. Проєкт може задати власну кількість кроків скасування; ім’я та нещодавні проєкти є налаштуваннями цього комп’ютера.
@@ -3199,6 +3201,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Корпус стоїть лівою стороною впритул до правої сторони вибраного; проводи проходять між ними через кабельні проходи
 The enclosures bayed with this one beside it, as they stand in the line-up	Шафи, приєднані до цієї, поруч із нею, як вони стоять у ряду
 The endpoint cannot start: {}	Кінцева точка не може запуститися: {}
+The export profile {} belongs to another export: choose another name	Профіль експорту {} належить до іншого експорту: виберіть іншу назву
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхня шафи, до якої паралельний лист: його положення та відстань вимірюються на цій поверхні й від неї
 The file could not be imported as parts.	Не вдалося імпортувати файл як вироби.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не належить до жодного з форматів, з яких читаються вироби: CSV, JSON, BMEcat, EPLAN XML, EDZ або ZIP-пакет конфігуратора корпусів.
@@ -3230,6 +3233,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Схема 
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Останнє збереження не вдалося: {}. Ваші зміни не збережено на сервері проєктів; автоматичне збереження повторить спробу.
 The level whose rooms the lighting view shows, or all levels beside each other	Рівень, приміщення якого показує вигляд освітлення, або всі рівні поряд
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Рівні сторінок, згрупованих за структурою: навігатор, закладки PDF, зміст і сортування. Без рівнів сторінки групуються за повним позначенням.
+The library in {} was read. It is shown once the open dialog is closed	Бібліотеку в {} прочитано. Її буде показано після закриття відкритого діалогового вікна
 The light distribution of its part	Світлорозподіл його виробу
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Світло приміщень розраховується у фоновому режимі; до цього часу вигляд освітлення показує їхні попередні результати.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Світло приміщень розраховується щоразу, коли вони змінюються; поки воно розраховується, це зупиняє його та знову запускає для пропущених приміщень
@@ -3368,6 +3372,7 @@ The service answered with an error: {}	Служба відповіла поми�
 The service cannot be reached: {}	Служба недоступна: {}
 The service is busy or the limit of the account is reached ({}): {}	Служба зайнята або досягнуто ліміту облікового запису ({}): {}
 The service refused the key ({}): {}	Служба відхилила ключ ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Налаштування цього вікна, збережені в проєкті під назвою; Файл › Експорт і командний рядок виконують експорт із ними
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Частка денного світла, яку забруднення залишає на склі вікон: 0,9 для вікон, які миють, 1 для чистого скла
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Частка тканини, що є отворами: там світло йде прямо, а разом із ним і сонце
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Частка годин використання, у які одне денне світло досягає потрібної освітленості, у середньому по робочій площині
@@ -3823,7 +3828,6 @@ taken over	перенесено
 the device before it	попередній пристрій
 the project data (page list, devices, settings)	дані проєкту (список сторінок, пристрої, параметри)
 then	то
-unknown	невідома
 unsaved	не збережено
 used {} times	використано {} разів
 value set…	набір значень…

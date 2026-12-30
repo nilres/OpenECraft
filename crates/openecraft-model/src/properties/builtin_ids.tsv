@@ -573,3 +573,16 @@
 573	project.new_main_terminals
 574	cable.core_pairs
 575	function.manual_cross_reference
+576	plc.marked_for_deletion
+577	device.marked_for_deletion
+578	function.bus_system
+579	function.bus_network
+580	function.bus_address
+581	function.bus_subnet_mask
+582	function.bus_interface
+583	function.bus_logical_network
+584	cable.alternative_cross_section
+585	cable.size
+586	cable.type_size
+587	cable.size_length
+588	cable.type_size_length

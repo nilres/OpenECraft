@@ -14,9 +14,13 @@ project on A4; comments made on it are read back at their place), links that ope
 (`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`) with a text of your choice (`bookmark_text`, e.g. `{sheet} {page.description}`), in several languages of the project in one file
 (`languages`, e.g. `de, en`: all pages once per language, each language with its own bookmarks), on request with a page
 for every device after the drawings (`device_pages`: its properties, its parts and a link to every place it is drawn at; its
-main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`),
+main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`;
+`device_areas` chooses its sections and their order, `device_properties` and `part_properties` the properties in them, each
+under a name of its own on request, e.g. `device.description=Purpose; device.width`),
 on request with links through all places of a device (`jump_chain`: a click on the left third of a symbol leads to the next place,
-on the right third to the one before, in the middle to the main function), **DXF** and **DWG** (AutoCAD 2004 in
+on the right third to the one before, in the middle to the main function), on request read-only (`read_only`: readers refuse changes and comments, a rule and no lock) or with a password
+to open it (`password`: encrypted with AES-256; a saved export profile never keeps it) or for fast web view (`fast_web_view`:
+a viewer shows the pages of a file on a web server before it has loaded all of it), **DXF** and **DWG** (AutoCAD 2004 in
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
@@ -50,7 +54,11 @@ triangles are merged into planar faces, open meshes a sheet body) and **SolidCra
 (`.sc`, the designs of the parametric CAD SolidCraft; a component per enclosure with
 a mesh body per item, colours, millimetres, z up) –
 walls, door, mounting plate, rails, ducts, busbars and devices with the 3D models of
-their parts.
+their parts. In a project with several enclosures the export asks which of them to write (*Enclosures*,
+`enclosures`: their names, separated by commas; without it all): the chosen ones keep their places to each
+other and start at the origin, and the file is named after them inside instead of after the project (not in IFC). *Panel layout in 3D, a
+file per enclosure (ZIP)* (`layout_3d_zip`) writes each enclosure into a file of its own, at the origin and
+named after it, in the file type `type` (`step`, the default, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **DXF / DWG import** (*File › Import › Import DXF / DWG as page…*): old drawings as graphics
 on a new schematic page – lines, polylines, circles, arcs, ellipses, splines, texts,
 MTEXT, block references and dimensions, in their units, scaled down to the drawing
@@ -64,6 +72,17 @@ OpenECraft brings its elements back to the layers of the project they came from.
 with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in the
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.
+
+**Export profiles**: the row *Export profile* of the export window keeps its settings in the project under a name
+(*Save*), takes them back from the list and deletes them. *File › Export* lists the profiles under *Export profiles of
+the project* and the command line runs one with `export --profile Customer --path plan.pdf`. A profile names a page only
+when another one than the page open is entered; a page left empty means all pages. A password is never kept.
+
+The files the links of the project name go along with the export *PDF document with its linked documents (ZIP)*
+(`pdf_documents`): the PDF and beside it a folder `documents` with the files collected into the project
+(`collect_referenced_files`), which the links of texts lead to; the files on the disk are not read. When linked files are not collected,
+the export names them and makes no file; with `skip_missing` it leaves them out and says which. A password protects the PDF,
+not the documents beside it.
 
 **A drawing on the open page** (*Insert › Graphics › DXF / DWG…*): a DXF or DWG file is
 placed like a picture, at the next click. A dialog shows its size first and takes the scale,

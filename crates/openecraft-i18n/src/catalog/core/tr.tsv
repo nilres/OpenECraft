@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Bir PDF/A belgesi ne parola ne de salt okunur çıktı kabul eder
 A blind is lowered by 0 to 1 of its window	Bir güneşlik penceresinin 0 ila 1'i kadar indirilir
 A checkpoint needs a name	Kontrol noktasının adı olmalı
 A column of a view has only a header, a format and a width	Bir görünüm sütununun yalnızca başlığı, biçimi ve genişliği vardır
@@ -120,6 +121,7 @@ Align top	Üste hizala
 All aspects (with product)	Tüm yönler (ürünle birlikte)
 All devices of page {} are in the schematic already	{} sayfasının tüm cihazları zaten şemada
 All symbols of the library instead of those the project uses	Projenin kullandıkları yerine kütüphanenin tüm sembolleri
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Bağlantılı dosyalar projede toplanmamış olsa da: dışarıda bırakılırlar (varsayılan: dışa aktarma reddedilir)
 Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
 Ampere	Amper
@@ -131,6 +133,7 @@ An enclosure needs a name	Panonun bir adı olmalı
 An enclosure or panel item shows a tag other than the name of its device	Bir pano veya pano öğesi cihazının adından farklı bir etiket gösteriyor
 An escape route has at least two points	Bir kaçış yolunun en az iki noktası vardır
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Bir kaçış yolu {} ila {} mm genişliğindedir; daha geniş olan bir panik önleme alanı veya birkaç yoldur
+An export profile cannot keep a password: everyone who opens the project could read it	Bir dışa aktarma profili parola saklayamaz: projeyi açan herkes onu okuyabilir
 An observer has to stand in the floor plan of {}	Bir gözlemci {} kat planı içinde durmalıdır
 An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
 Analog input module	Analog giriş modülü
@@ -727,6 +730,7 @@ Fail-safe	Arıza emniyetli
 Fan 1-phase	Fan 1 fazlı
 Fan 3-phase	Fan 3 fazlı
 Fan 3-phase, 6 terminals	Fan 3 fazlı, 6 bağlantı ucu
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Hızlı web görünümü: görüntüleyici, web sunucusundaki bir PDF'in sayfalarını önce tüm dosyayı yüklemeden gösterir
 Feeder 1	Fider 1
 Feeder 2	Fider 2
 Ferrule	Kablo yüksüğü
@@ -1096,6 +1100,7 @@ Last edited by	Son düzenleyen
 Last inspection	Son muayene
 Latching	Kalıcı
 Latitude is within ±90° and longitude within ±180°	Enlem ±90° ve boylam ±180° içindedir
+Layout {}	Yerleşim {}
 Lead time (days)	Teslim süresi (gün)
 Leakage current	Kaçak akım
 Leakage line	Kaçak hattı
@@ -1126,6 +1131,7 @@ Limit switch NO (NFPA)	Limit şalteri NA (NFPA)
 Line reactor	Şebeke reaktörü
 Linear motor 3-phase	Lineer motor 3 fazlı
 Lines of the type {} are drawn dashed.	{} türündeki çizgiler kesikli çizilir.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Projede toplanmamış bağlantılı dosyalar: {}. Önce bunları toplayın veya bunlar olmadan dışa aktarın (skip_missing)
 List of values	Değer listesi
 Lists of devices outside the pages bound to the device of their tag	Sayfaların dışındaki cihaz listeleri etiketlerinin cihazına bağlandı
 Literal braces	Süslü parantezler (değişmez)
@@ -1536,6 +1542,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT döngüsü {}: henüz şem
 PCT loops	PCT döngüleri
 PDF document	PDF belgesi
 PDF document (bookmarks, linked cross references)	PDF belgesi (yer işaretleri, bağlantılı çapraz referanslar)
+PDF document with its linked documents (ZIP)	Bağlantılı belgeleriyle PDF belgesi (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM belgeleri ve meta verileri (JSON)
 PE	PE
@@ -1630,6 +1637,7 @@ Passing NO contact, both directions	Darbeli NA kontak, her iki yönde
 Passing NO contact, on actuation	Darbeli NA kontak, çalıştırmada
 Passing NO contact, on release	Darbeli NA kontak, bırakmada
 Passive components	Pasif bileşenler
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Okuyucunun PDF'yi açmadan önce sorduğu parola, İngilizce klavyenin harf, rakam ve işaretleriyle; dosya AES-256 ile şifrelenir (pdfa ile olmaz)
 Performance level (PL)	Performans seviyesi (PL)
 Permitted (s)	İzin verilen (s)
 Phase (L)	Faz (L)
@@ -1775,6 +1783,8 @@ Project property of the property database (by key)	Özellik veritabanının proj
 Project revision	Proje revizyonu
 Project symbols	Proje sembolleri
 Proof test interval	Periyodik test aralığı
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Bir cihazın sayfasındaki özellikleri sırasıyla, ; ile ayrılmış, ad veya özellik anahtarıyla, her biri = sonrasında kendi adıyla, örn. device.description=Amaç (varsayılan: cihazda ayarlananlar)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Bir cihazın sayfasındaki her parçanın özellikleri (device_properties gibi), örn. part.manufacturer; part.price (varsayılan: teknik veriler, fiyatlar ve tedarikçiler olmadan)
 Prospective short-circuit current	Beklenen kısa devre akımı
 Protection against electric shock: the measures and their components	Elektrik çarpmasına karşı koruma: önlemler ve bileşenleri
 Protection class	Koruma sınıfı
@@ -2014,6 +2024,7 @@ Screen fabric, 5 % open	Screen kumaş, % 5 açık
 Second	Saniye
 Second end only	Yalnızca ikinci uç
 Secondary voltage	Sekonder gerilim
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Sırasıyla cihaz sayfalarının bölümleri, virgülle ayrılmış: properties, parts, placements (varsayılan: tümü)
 Segment definitions	Segment tanımları
 Segregation: {} run together with power conductors over {} mm	Ayırma: {}, {} mm boyunca güç iletkenleriyle birlikte geçiyor
 Selective up to (A)	Şu değere kadar seçici (A)
@@ -2307,9 +2318,11 @@ Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembo
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The CPU or bus coupler of the station a PLC card is in, with its linked location	Bir PLC kartının bulunduğu istasyonun CPU veya bus kuplörü, bağlantılı konumuyla
 The DXF file contains nothing that can be imported	DXF dosyası içe aktarılabilecek bir şey içermiyor
+The DXF file is incomplete: its end is missing	DXF dosyası eksik: sonu yok
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD belgesinde OpenECraft cihazı yok (OEC_Tag özelliğine sahip nesneler)
 The ID {} ({}) is used more than once	{} ({}) kimliği birden çok kez kullanılıyor
 The KiCad symbol library has no symbols	KiCad sembol kütüphanesinde sembol yok
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF okunabilir, yazdırılabilir ve kopyalanabilir ama değiştirilemez veya yorumlanamaz; okuyucular bu kurala uyar, bir kilit değildir (pdfa ile olmaz)
 The PDF has no pages that can be read	PDF'te okunabilir sayfa yok
 The PLC has no input or output {}	PLC'de {} girişi veya çıkışı yok
 The SolidCraft design has no bodies	SolidCraft tasarımında gövde yok
@@ -2344,14 +2357,17 @@ The coordinates of the reference point {} are not valid	{} referans noktasının
 The corners of the plot boundary must be numbers	Arsa sınırının köşeleri sayı olmalıdır
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Arsanın gün ışığı bir ana ayarlanmış ve referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demo projesi: PLC giriş ve çıkışları, raylar, kablo kanalları ve kapı cihazlarıyla pano yerleşimi, kapı kablo demeti ve motor kablosu.
+The device pages have the property {} twice	Cihaz sayfalarında {} özelliği iki kez var
 The drawing has more than one symbol (block OEC_SYMBOL)	Çizimde birden fazla sembol var (OEC_SYMBOL bloğu)
 The drawing has more than {} MB	Çizim {} MB'den büyük
 The drawing has more than {} objects	Çizimde {} nesneden fazlası var
+The drawing has more than {} points	Çizimde {} noktadan fazlası var
 The drawing of page {} cannot be read: {}	{} sayfasının çizimi okunamıyor: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} sayfanın çizimi sayfanın çizim alanından büyük: sığdırma seçeneği onu küçültür
 The drawing refers to the block {}, which it does not define	Çizim, tanımlamadığı {} bloğuna başvuruyor
 The embedded copy of the reference drawing is damaged	Referans çiziminin gömülü kopyası hasarlı
 The embedded document {} is damaged	Gömülü belge {} hasarlı
+The export lacks the linked file {}: it is not collected in the project	Dışa aktarmada bağlantılı {} dosyası eksik: projede toplanmamış
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Dışa aktarma profili {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Bir gözlemcinin gözleri tabandan en az 300 mm yukarıda ve tavanın {} mm altındadır
 The file is damaged or not a project of Elektroplanung	Dosya bozuk veya bir Elektroplanung projesi değil
@@ -2431,6 +2447,7 @@ The pages were changed after the submission; submit the revision again	Sayfalar 
 The pairs the current passes through name connection point {}, which the definition does not have	Akımın geçtiği çiftler, tanımda olmayan {} bağlantı noktasını içeriyor
 The part numbers {} differ only in case	{} parça numaraları yalnızca büyük/küçük harfte farklı
 The part {} belongs in {}	{} parçası {} dosyasına aittir
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Bir PDF'nin parolası İngilizce klavyenin en fazla 127 harf, rakam ve işaretinden oluşur
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor
 The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Arsa sınırı bir çokgen değil: kendisiyle kesişiyor veya üçten az köşesi var
@@ -2442,6 +2459,7 @@ The project does not open: {}	Proje açılmıyor: {}
 The project file {} is missing	Proje dosyası {} eksik
 The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir yedek var: {}
 The project folder is too large for the daily backup (more than {} MB)	Proje klasörü günlük yedek için çok büyük ({} MB üzerinde)
+The project has no linked files collected in it	Projede toplanmış bağlantılı dosya yok
 The project has no panel layout	Projede pano yerleşimi yok
 The project has no report blocks	Projede rapor bloğu yok
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proje {} dosya biçiminde, OpenECraft'ın daha yeni bir sürümüyle yazılmış; bu sürüm ({}) {} dosya biçimine kadar olan dosya biçimlerini açar. Açmak için OpenECraft'ı güncelleyin.
@@ -2636,6 +2654,7 @@ Unknown order of the bookmarks: {}	Bilinmeyen yer imi düzeni: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
 Unknown placeholder {} in the text of the bookmarks	Yer imi metninde bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
+Unknown section of the device pages: {}, use properties, parts or placements	Cihaz sayfalarının bilinmeyen bölümü: {}, properties, parts veya placements kullanın
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown symbol '{}'	Bilinmeyen sembol '{}'
 Unknown tool {}	Bilinmeyen takım {}
@@ -2715,6 +2734,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Ka
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Bir referansta biten {} telin nerede devam ettiği: diğer sayfanın hiçbir referansı geri göstermiyor
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Diğer sayfada bir teli hangi referansın sürdürdüğü: {} referans çifti sıralarına göre birleştirildi
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Son revizyonu kim onayladı (inceleme); {rev.2.approved_by}: bir öncekini
+Whole drawing	Tüm çizim
 Winding connection	Sargı bağlantısı
 Wire assigned to unknown cable {}	Tel bilinmeyen bir kabloya atanmış: {}
 Wire colour GNYE is reserved for protective conductors ({})	GNYE tel rengi koruma iletkenlerine ayrılmıştır ({})

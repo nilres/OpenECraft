@@ -47,6 +47,26 @@ with device tags and an undo step of its own. Tab (*Settings › Keyboard shortc
 name of the variant in the hint; variants that do not take the values given are passed over. Esc or a right click finishes
 and selects the macro placed last.
 
+**Objects of a macro box**: with something selected on the open page, *Add selection* in the list **Macro boxes (n)** takes it into a
+box, and *Take selection out* releases it; nothing moves on the page. An object is in one box at most, and a box is never left empty.
+What a box holds is what *Show* selects, what saving it back takes, and what an update replaces. The field above the list
+filters it by macro, page or state. Commands: `set_macro_box_items` (`macro_box`, `add`, `release`), and `remove_macro_boxes`
+(`macro_box`, `name` or `all`), which removes boxes and leaves their items, for a project that is to be handed over without them.
+
+**Data of a macro**: the card of a macro has its **Version**, **Source project** and **Source** (a drawing number, a data sheet). Every macro
+box holds them with the description of its macro, so that they are known without the library too. A macro with another version is
+*changed in the library*: the update writes the new data, and leaves the items when the content is the same. *Data* in the list
+**Macro boxes (n)** changes those of one box: in a macro project the macro generated from it gets them, and saving a box back gives them
+to its macro. An update of a placed macro writes those of its macro over them. Commands: `set_macro_box_data` (`macro_box`, `version`,
+`source_project`, `reference`, `description`), and the same parameters of `define_macro_box`, `make_macro`, `define_macro` and `save_macro`.
+
+**Update schemes**: a scheme keeps which macro boxes an update takes: the names of macros and of pages, one per line, with `*` for any
+characters and `?` for one, and *Only macros with another version*. *New scheme…* and *Edit scheme…* in the list **Macro boxes (n)** open
+it; the scheme chosen there decides what *Update changed macros* takes, and *All macro boxes* updates every changed one. What a scheme
+leaves out stays as it is and keeps its state. The schemes belong to the project and can come from a standard. Commands:
+`list_macro_update_schemes`, `set_macro_update_scheme` (`name`, `macros`, `pages`, `new_version`, `new_name`, `remove`), and `scheme` of
+`update_macro` and `update_macro_boxes`.
+
 **Devices the project has already**: with *New tags* the devices of a macro get the next free tags; with *Keep the tags*
 its functions join the device of the same tag, a further main function of it as an auxiliary one, and the device keeps its
 parts and data. Cables get tags of their own either way. With *Tags to be numbered later* they get tags
@@ -184,6 +204,12 @@ works the same way when the macro changes; a box whose values the macro no longe
 whose wires stand in the way, is left as it is and named. An input that the macro gives a
 symbol is changed at the macro, not at the symbol. The check *Values of placed macros*
 (`macro_values`) lists macros whose values no longer fit and whose symbols were deleted.
+
+This works for macros with placeholders alone too. The project does not keep such a macro, so its values are changed by the
+macro of the macro library (`macro` of the command), as long as that is the one the box was placed from; one *changed in the
+library* is updated first. A **value set** can be chosen as well (`preset`): it takes the place of the parameters given, and a
+placeholder it does not name stays. Offered are only the value sets that fit the variant and the combinations, here and
+at *Insert with*; resting the pointer on *do not fit* names the others with the reason.
 
 *Properties* shows these values as fields when something of a placed macro is selected, or
 nothing on a page made from one. Only values that have a combination are offered. A value

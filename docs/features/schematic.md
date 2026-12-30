@@ -249,6 +249,12 @@ full name is refused and names them. Commands: `replace_in_structure`, `upper_ca
 The table shows beside a renamed identifier what it was called when the table
 first showed it. A description can have several lines (Enter).
 
+**Another identifier for the pages of a node.** In the Pages pane, listed by structure, a double-click on a node
+or *Rename…* in its menu gives the pages below it another identifier, with the functions on them; the rest of
+the project keeps the old one. A device that also has functions on other pages is separated: they keep their tag.
+With *Functions on other pages too* it goes along as a whole. The dialog shows what changes before, and joins
+devices whose new tag exists already only on request. Command: `rename_page_structure`.
+
 **Descriptions in several languages.** The descriptions of the identifiers and of the codes of the document kind
 are texts of the project: the dictionary (*Project data › Project languages…*) lists and translates them, and an
 export in another language writes them in it, in title blocks and reports.
@@ -272,7 +278,10 @@ created with *New project* (a project template carries its own).
 
 PLC inputs and outputs refer to the main function of their card, the PLC box or black
 box with the same tag (`/2.1`), and that main function lists them, as a main function
-lists its contacts; points without such a box refer to nothing.
+lists its contacts; points without such a box refer to nothing. A point on an overview page
+and the point of the schematic with the same card tag, function definition and connection
+point designation refer to each other; the address does not count. The table of the
+representation types switches these references off (multi-line and overview).
 
 A main function lists its auxiliary contacts, and its contact image shows them, in the
 order of the device definition: first the contacts the function templates of its parts
@@ -292,6 +301,22 @@ function definition or the project). *Never* also leaves out the contact image o
 function and the cross reference of an interruption point. Commands:
 `set_cross_references --first_only`, `set_properties`.
 
+*Main functions refer to their devices in the panel layout* adds the page and column of the device on the mounting
+layout pages to the cross references of a main function; off in a new project. The prefix for pages of the panel layout
+(*Prefix by the kind of the target page*) marks these references, for example `%8.3`. Ctrl + click leads to the
+mounting layout page. Command: `set_cross_references --panel_layout true`.
+
+*The panel layout refers to the main functions* is the other direction: the legend of the mounting layout pages lists
+every device with a tag, those without a number after the numbered ones, each with page and column of its main
+functions. The columns of the legend are wider then, so the views can get a smaller scale. Command:
+`set_cross_references --panel_legend true`.
+
+*Main functions refer to their devices in the device list* adds the page and column of the row of the device on the report
+pages with the device list to the cross references of a main function, with *Auxiliary functions too* also to those of an
+auxiliary one; off in a new project. A device is named once in each list, at its first row. The prefix for report pages
+marks these references, for example `>7.1`. The list shows the way back in its column *Location*. Command:
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
 *Manual cross reference* (`function.manual_cross_reference`) in the *Properties* tab of a function is a text of one or
 several lines written before the automatic cross references, for example the place in a document outside the project.
 It also shows where these are switched off with *Never*; an interruption point has its own text instead. Command:
@@ -305,6 +330,14 @@ Further switches write references *In parentheses* (`(/3.4)`), with the *Row bef
 *Without the page on the same page* (`.4`) or with *Only the differing aspects of another page*: on a page of
 `=A1+CAB1` a target in `=A1+CAB2` is then `+CAB2/3.4`. *Prefix by the kind of the target page* gives references to
 overviews, reports or the panel layout a mark of their own. All change every reference of the project at once.
+
+**Subprojects.** In a subproject the functions and interruption points keep naming their counterparts on the pages that
+stayed in the main project, as they did there: a contact its coil, a coil its contacts in its contact image, an
+interruption point the points it belongs to. These references are texts, because the pages they lead to are not in the
+file; the prefix *Main project of a subproject* marks them, and the check does not report such a counterpart as missing.
+They show the state at the time the pages were taken out and are gone once the subproject is inserted. Those to
+the device list are left out. `list_cross_references` names them as `external`; prefix:
+`set_cross_references --prefixes '{"external":"^"}'`.
 
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
@@ -566,6 +599,11 @@ Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
 (the default), keep the tags, or tags to be numbered later. *Paste with new tags* and the two commands above go before
 it. Commands: `device_tags` with `paste`; `copy_items` and `insert_macro` without `tags` follow it.
 
+With *Ask at each paste, with this choice first* there, *Paste* and `Ctrl+V` ask which tags the devices get before
+anything is pasted. *Always paste this way in this project* takes the answer as the project's choice and ends the
+question. *Multiple copy…* and macros, those of the insert center too, ask in the same way, unless tags are chosen
+beside the macro. Command: `device_tags` with `paste_ask`; commands never ask.
+
 Terminals numbered with digits follow the same choice: with new tags they take the next free numbers of their strip, or
 those of the numbering scheme chosen under *Pasted terminals and pins*, which numbers the pins of a new plug too; with
 the tags kept they keep their designations; to be numbered later they get a `?` in place of the number, which *Number by
@@ -690,9 +728,12 @@ dot, so that it never looks like a crossing. *Connections › Wire crossings…*
 both with a preview; the setting is saved with the project and in settings schemes
 and applies to the canvas and the PDF, SVG and DXF export alike. Command line / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). The same
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). The same
 dialog sets which end of a connection is its source ([Source and
 target](connections.md#source-and-target)).
+
+The same dialog sets the **mark of the connection definition points**: a diamond, a short stroke, a dot or no mark, only the
+values beside the wire. A point that shows no value always has a mark, and a selected point too, so that it can be found.
 
 A wire that ends on the connection point of a device belongs to that point: a wire
 running across the point is not connected there (no T-connection, no dot) unless a
@@ -1032,6 +1073,12 @@ project name may hold any character; a file named after it gets `_` in place of 
 characters file systems refuse and of `;` (`\ / : * ? " < > | ;`), and the command line
 refuses a name given to a copy's file that holds one, with a list of them. Nothing is
 written over.
+*File › Rescue copy…* saves a copy of a project that cannot be saved or opened
+because it holds numbers no file can hold (NaN, infinity, too large for the field): the
+open project, otherwise a file you choose; a project that does not open for this reason
+offers it by itself. What is drawn gets the default of its field, a value that can be
+"not set" is not set, and any other value is asked for. The copy lists what was replaced
+in its project property `Replaced values`; command line: `rescue_project`.
 
 ## Storage
 

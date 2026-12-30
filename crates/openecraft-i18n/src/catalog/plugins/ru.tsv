@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Новому типу
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Схеме нумерации нужны сегменты, каждый со своим ключом и шагом не меньше 1
 A page type key is lower case letters, digits and _: {}	Ключ типа листа состоит из строчных букв, цифр и _: {}
 A page type that connects automatically must be analysed	Тип листа с автоматическим соединением должен анализироваться
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Пароль в параметрах не может начинаться или заканчиваться пробелом, иметь запятую в конце или две запятые подряд
 A pipe run keeps its corners: remove it and add it anew	Трасса трубопровода сохраняет свои углы: удалите её и добавьте заново
 A report definition named {} exists already	Определение отчёта с именем {} уже существует
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Правилу прокладки нужен кабельный канал, путь прокладки или дверной переход, через который идти или который обходить
@@ -63,7 +64,6 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Добавляет, заменяет или удаляет профиль: коннектор с именами столбцов, используемыми другой системой
 After it instead of before	После, а не до
 Air-termination rod: its name	Молниеприёмный стержень: его имя
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Выравнивает элементы, равномерно распределяет их, выстраивает устройства на рейке или копирует элементы массивом
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Выравнивает символы, тексты и графику по общему краю или центру; концы подключённых проводов следуют за ними
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Все точки его осевой линии в плане здания (x, z в mm), от начала до выхода
 Allow renaming onto an identifier in use: both become one	Разрешить переименование в используемый идентификатор: оба станут одним
@@ -445,7 +445,6 @@ Further device tags of the loop, separated by commas or blanks	Другие об
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Дополнительные параметры экспорта в виде имя=значение через запятую (см. list_exports), например harness=-WH1
 Fuse overview	Обзор предохранителей
 Gap between devices side by side	Зазор между соседними устройствами
-Gap between the devices on the rail in mm	Зазор между устройствами на рейке в мм
 General always comes last: {}	General всегда последний: {}
 Generates a report as table	Создаёт отчёт в виде таблицы
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Создаёт однолинейную схему для силовых устройств схемы, у которых её ещё нет, на новом обзорном листе после заданного листа
@@ -476,7 +475,7 @@ Gives the item numbers of the project's symbols or function definitions a number
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Задаёт участку год погоды для дневного света помещений за год (calculate_daylight_year): текст файла погоды (EPW) с излучением солнца и неба в каждый из 8760 часов года или, если файла места нет под рукой, год из ясных, переменно облачных и пасмурных дней при заданных широте и долготе, который не является погодой какого-либо места. Освещённость, которой достигает половина светлых часов года, становится освещённостью участка (set_daylight). Даёт дневной свет участка с местом года, его часы солнечного сияния и что он посылает на плоскость на земле
 Greatest distance of the conductor holders, mm (default 1000)	Наибольшее расстояние между держателями проводника, мм (по умолчанию 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Наибольшее расстояние между кровельными крюками вдоль рейки (наземное поле: между стойками вдоль стола) в мм
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Шаг сетки листа в мм, один из шагов сетки редактора (Вид › Шаг сетки), к которому редактор привязывает на нём (только листы схем, обзорные и графические листы); 0: собственного нет, действует шаг сетки пользователя
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Шаг сетки листа в мм, один из шагов сетки редактора (Вид › Шаг сетки), к которому редактор и команды привязывают на нём (только листы схем, обзорные и графические листы); 0: собственного нет, в редакторе действует шаг сетки пользователя, в командах 4 мм
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Группирует элементы в сборку, которая выделяется и перемещается целиком; без имени элементы выходят из своих сборок
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Точка захвата элемента: start (левый или верхний край), center (по умолчанию) или end реечного крепления устройства; top_left, top, top_right, left, middle, right, bottom_left, bottom или bottom_right его задней стороны; hole1, hole2 … для отверстий его изделия
@@ -582,7 +581,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Номер перемычки
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Сохранять соединения (по умолчанию): присоединённые провода растягиваются, перемещаемые провода остаются на точках подключения и проводах, где они заканчиваются; false отсоединяет их
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Сохранить степень защиты: теплообменник или холодильный агрегат вместо вентиляторов с фильтром
-Keep the position as given instead of rounding it to 4 mm	Оставить положение как задано, не округляя до 4 мм
+Keep the position as given instead of rounding it to the grid of the page	Оставить положение как задано, не округляя до сетки листа
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Сохраняет весь проект как контрольную точку: она отображается и сравнивается вместе с ревизиями, не выпуская ни одной, не блокируя страницы и не занимая индекс ревизии; с discard удаляет контрольную точку с этим именем. Перечисляет контрольные точки
 Key figures of the project and a list of its device tags	Ключевые показатели проекта и список обозначений его устройств
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Ключевые показатели проекта: листы, символы, провода, устройства, изделия, кабели и результаты проверок
@@ -825,7 +824,6 @@ Name of the revision style; empty: the built-in style	Имя стиля реви
 Name of the revision the changes are marked since; empty: the last released one	Имя ревизии, с которой отмечаются изменения; пусто: последняя выпущенная
 Name of the safety function to remove	Имя удаляемой функции безопасности
 Name of the scenario	Имя сценария
-Name of the scheme	Имя схемы
 Name of the scheme (empty: the selected one)	Имя схемы (пусто: выбранная)
 Name of the segment	Имя сегмента
 Name of the title block (with page_type: empty removes the choice)	Имя основной надписи (с page_type: пусто удаляет выбор)
@@ -1035,6 +1033,7 @@ Part of the conductors (round wire; empty: generic)	Изделие провод�
 Part of the key or name	Часть ключа или имени
 Part of the rod (empty: the one of its material and diameter)	Изделие стержня (пусто: по его материалу и диаметру)
 Part {} has no function with a symbol	У изделия {} нет функции с символом
+Part {} has no symbol variant {} that can be used	У изделия {} нет варианта символа {}, который можно использовать
 Parts phased out or discontinued	Изделия, снимаемые или снятые с производства
 Pass ids or pages	Укажите идентификаторы или листы
 Path function text: function text of the functions in its column that have none	Текст функции пути: текст функции для функций в его столбце, у которых нет собственного
@@ -1548,7 +1547,6 @@ The width of the table must be from 20 to 1000 mm	Ширина таблицы д
 The wire has no length	У соединения нет длины
 The wire that jumps: vertical or horizontal	Провод, который перескакивает: vertical или horizontal
 The wrap width must not be negative	Ширина переноса не может быть отрицательной
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Тепловое моделирование монтажной панели: температуры воздуха, горячая точка, источники тепла и температура у каждого устройства
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Толщина наружных стен в mm, от 0 до 2000 (по умолчанию 300): проёмы окон так же глубоки
 This format needs an output file (path)	Для этого формата нужен выходной файл (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Наклон модулей на плоской крыше или столов наземного поля в градусах
@@ -1567,7 +1565,6 @@ Top edge in mm from the top of the title block area	Верхний край в �
 Top edge in the coordinates of the face it is parallel to, mm	Верхний край в координатах поверхности, которой она параллельна, мм
 Top edge on the face in mm	Верхний край на поверхности в мм
 Top edge on the mounting plate in mm	Верхний край на монтажной панели в мм
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Общая масса корпусов в кг: их собственные изделия (корпус, стенки, цоколь) и установленные в них устройства, рейки, кабельные каналы, шины и принадлежности; изделия без массы и элементы без изделия учитываются как 0 кг и перечисляются
 Translated line	Переведённая строка
 Turn about the origin in degrees, counter-clockwise	Поворот вокруг начала координат в градусах, против часовой стрелки
 Turn about the vertical in degrees, clockwise on the plan	Поворот вокруг вертикали в градусах, по часовой стрелке на плане

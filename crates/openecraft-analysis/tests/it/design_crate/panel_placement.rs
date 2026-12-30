@@ -95,3 +95,64 @@ fn align_distribute_and_rail() {
     e.items[0].w = 100.0;
     assert!(!arrange_on_rail(&mut e, 9, &[1, 2, 3], 50.0));
 }
+
+/// A plate of 800 x 1000 mm with a duct down its left side, one on the right that ends half way, and what `items` adds.
+fn between_ducts(items: Vec<PanelItem>) -> Enclosure {
+    let duct = |id, x, h| PanelItem { id, kind: ItemKind::Duct, x, w: 40.0, h, ..Default::default() };
+    let mut e = Enclosure { width: 800.0, height: 1000.0, ..Default::default() };
+    let (w, h) = e.face_size(Face::Plate);
+    e.items = [duct(1, 0.0, h), duct(2, w - 40.0, h / 2.0)].into_iter().chain(items).collect();
+    e
+}
+
+fn rail(id: u64, x: f32, y: f32, w: f32) -> PanelItem {
+    PanelItem { id, kind: ItemKind::Rail, x, y, w, h: 35.0, ..Default::default() }
+}
+
+#[test]
+fn rails_fit_between_the_ducts_or_to_the_edge() {
+    use openecraft_core::panel::placement::{fit, set_lengths, End};
+    let device = PanelItem { id: 9, kind: ItemKind::Device, tag: "-K1".into(), x: 200.0, y: 90.0, w: 45.0, h: 80.0, mounted_on: 3, ..Default::default() };
+    let mut e = between_ducts(vec![rail(3, 150.0, 100.0, 300.0), rail(4, 20.0, 200.0, 700.0), rail(5, 300.0, 700.0, 100.0), device.clone()]);
+    let (w, h) = e.face_size(Face::Plate);
+    let at = |e: &Enclosure, id: u64| e.item(id).map(|i| (i.x, i.x + i.w)).unwrap();
+    // Longer, shorter where it ran into the duct, and to the edge below the end of the right one.
+    assert_eq!(fit(&mut e, &[3, 4, 5, 9], &End::ALL, 5.0), [3, 4, 5]);
+    assert_eq!([at(&e, 3), at(&e, 4), at(&e, 5)], [(45.0, w - 45.0), (45.0, w - 45.0), (45.0, w - 5.0)]);
+    assert_eq!(e.item(9).unwrap(), &device, "a device stays where it is on its rail");
+    assert!(fit(&mut e, &[3, 4, 5], &End::ALL, 5.0).is_empty());
+    // One end only, which for a rail across is not the top.
+    set_lengths(&mut e, &[3, 5, 9], 120.0);
+    assert_eq!([at(&e, 3), at(&e, 5)], [(45.0, 165.0); 2]);
+    assert!(fit(&mut e, &[3], &[End::Top], 0.0).is_empty());
+    assert_eq!(fit(&mut e, &[3], &[End::Right], 0.0), [3]);
+    assert_eq!(at(&e, 3), (45.0, w - 40.0));
+    // The duct on the right goes down to the edge.
+    fit(&mut e, &[2], &[End::Bottom], 0.0);
+    assert_eq!((e.item(2).unwrap().y, e.item(2).unwrap().h), (0.0, h));
+    // No room: nothing changes.
+    let kept = e.clone();
+    assert!(fit(&mut e, &[3], &End::ALL, 500.0).is_empty());
+    assert_eq!(e, kept);
+}
+
+#[test]
+fn items_are_packed_row_by_row() {
+    use openecraft_core::panel::placement::{pack, End};
+    let device = |id: u64, x: f32, y: f32, w: f32| PanelItem { id, kind: ItemKind::Accessory, x, y, w, h: 50.0, ..Default::default() };
+    let all = [1, 2, 3, 4, 5];
+    let placed = || Enclosure { width: 800.0, height: 1000.0, items: vec![device(1, 300.0, 100.0, 40.0), device(2, 100.0, 110.0, 20.0), device(3, 500.0, 90.0, 30.0), device(4, 200.0, 400.0, 10.0), device(5, 90.0, 400.0, 15.0)], ..Default::default() };
+    let xs = |e: &Enclosure| all.map(|id| e.item(id).unwrap().x);
+    let ys = |e: &Enclosure| all.map(|id| e.item(id).unwrap().y);
+    let mut e = placed();
+    pack(&mut e, &all, End::Left, 2.0);
+    assert_eq!(xs(&e), [122.0, 100.0, 164.0, 107.0, 90.0]);
+    assert_eq!(ys(&e), ys(&placed()), "their height stays");
+    let mut e = placed();
+    pack(&mut e, &all, End::Right, 0.0);
+    assert_eq!(xs(&e), [460.0, 440.0, 500.0, 200.0, 185.0]);
+    let mut e = placed();
+    pack(&mut e, &[2, 5], End::Bottom, 10.0);
+    assert_eq!((e.item(5).unwrap().y, e.item(2).unwrap().y), (400.0, 340.0));
+    assert_eq!(xs(&e), xs(&placed()));
+}

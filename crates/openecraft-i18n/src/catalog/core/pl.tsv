@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Szafy sterownicze w szeregu
 9 · Electrical room	9 · Pomieszczenie elektryczne
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Dokument PDF/A nie dopuszcza ani hasła, ani wydruku tylko do odczytu
 A blind is lowered by 0 to 1 of its window	Osłona jest opuszczona o 0 do 1 wysokości okna
 A checkpoint needs a name	Punkt kontrolny wymaga nazwy
 A column of a view has only a header, a format and a width	Kolumna widoku ma tylko nagłówek, format i szerokość
@@ -120,6 +121,7 @@ Align top	Wyrównaj do góry
 All aspects (with product)	Wszystkie aspekty (z produktem)
 All devices of page {} are in the schematic already	Wszystkie urządzenia strony {} są już na schemacie elektrycznym
 All symbols of the library instead of those the project uses	Wszystkie symbole biblioteki zamiast tych, których używa projekt
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Także gdy połączone pliki nie są zebrane w projekcie: są pomijane (domyślnie: eksport jest odrzucany)
 Ammeter	Amperomierz
 Ammeter, reactive current	Amperomierz, prąd bierny
 Ampere	Amper
@@ -130,6 +132,7 @@ An address expected instead of {}	Oczekiwano adresu zamiast {}
 An enclosure or panel item shows a tag other than the name of its device	Obudowa lub element zabudowy pokazuje oznaczenie inne niż nazwa jego urządzenia
 An escape route has at least two points	Droga ewakuacyjna ma co najmniej dwa punkty
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Droga ewakuacyjna ma szerokość od {} do {} mm; szersza to strefa antypaniczna lub kilka dróg
+An export profile cannot keep a password: everyone who opens the project could read it	Profil eksportu nie może przechowywać hasła: każdy, kto otworzy projekt, mógłby je odczytać
 An observer has to stand in the floor plan of {}	Obserwator musi stać na rzucie {}
 An option cannot hide all pages	Opcja nie może ukryć wszystkich stron
 Analog input module	Moduł wejść analogowych
@@ -731,6 +734,7 @@ Fail-safe	Bezpieczny w razie awarii
 Fan 1-phase	Wentylator 1-fazowy
 Fan 3-phase	Wentylator 3-fazowy
 Fan 3-phase, 6 terminals	Wentylator 3-fazowy, 6 zacisków
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Szybki podgląd w sieci: przeglądarka pokazuje strony pliku PDF na serwerze WWW bez wczytywania najpierw całego pliku
 Feeder 1	Odpływ 1
 Feeder 2	Odpływ 2
 Ferrule	Tulejka kablowa
@@ -1104,6 +1108,7 @@ Last edited by	Ostatnio edytowane przez
 Last inspection	Ostatnia kontrola
 Latching	Z zatrzaskiem
 Latitude is within ±90° and longitude within ±180°	Szerokość geograficzna mieści się w ±90°, a długość w ±180°
+Layout {}	Układ {}
 Lead time (days)	Czas dostawy (dni)
 Leakage current	Prąd upływu
 Leakage line	Przewód przecieku
@@ -1134,6 +1139,7 @@ Limit switch NO (NFPA)	Wyłącznik krańcowy NO (NFPA)
 Line reactor	Dławik sieciowy
 Linear motor 3-phase	Silnik liniowy 3-fazowy
 Lines of the type {} are drawn dashed.	Linie typu {} są rysowane jako kreskowe.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Połączone pliki, które nie są zebrane w projekcie: {}. Najpierw je zbierz lub eksportuj bez nich (skip_missing)
 List of values	Lista wartości
 Lists of devices outside the pages bound to the device of their tag	Listy urządzeń poza stronami powiązane z urządzeniem ich oznaczenia
 Literal braces	Nawiasy klamrowe (dosłownie)
@@ -1544,6 +1550,7 @@ PCT loop {}: devices not in the schematic yet: {}	Pętla AKPiA {}: urządzenia j
 PCT loops	Pętle AKPiA
 PDF document	Dokument PDF
 PDF document (bookmarks, linked cross references)	Dokument PDF (zakładki, połączone odsyłacze)
+PDF document with its linked documents (ZIP)	Dokument PDF z połączonymi dokumentami (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Dokumenty i metadane PDM (JSON)
 PE	PE
@@ -1639,6 +1646,7 @@ Passing NO contact, both directions	Styk zwierny przelotowy, w obu kierunkach
 Passing NO contact, on actuation	Styk zwierny przelotowy, przy zadziałaniu
 Passing NO contact, on release	Styk zwierny przelotowy, przy powrocie
 Passive components	Elementy pasywne
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Hasło, o które program do odczytu pyta przed otwarciem PDF, z liter, cyfr i znaków angielskiej klawiatury; plik jest szyfrowany AES-256 (nie z pdfa)
 Performance level (PL)	Poziom zapewnienia bezpieczeństwa (PL)
 Permitted (s)	Dopuszczalny (s)
 Phase (L)	Przewód fazowy (L)
@@ -1784,6 +1792,8 @@ Project property of the property database (by key)	Właściwość projektu z baz
 Project revision	Rewizja projektu
 Project symbols	Symbole projektu
 Proof test interval	Interwał testów okresowych
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Właściwości urządzenia na jego stronie w kolejności, rozdzielone ;, według nazwy lub klucza właściwości, każda z własną nazwą po =, np. device.description=Cel (domyślnie: ustawione przy urządzeniu)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Właściwości każdego artykułu na stronie urządzenia (jak device_properties), np. part.manufacturer; part.price (domyślnie: dane techniczne, bez cen i dostawców)
 Prospective short-circuit current	Spodziewany prąd zwarciowy
 Protection against electric shock: the measures and their components	Ochrona przed porażeniem prądem elektrycznym: środki i ich elementy
 Protection class	Klasa ochronności
@@ -2023,6 +2033,7 @@ Screen fabric, 5 % open	Tkanina screen, 5 % otwarcia
 Second	Sekunda
 Second end only	Tylko drugi koniec
 Secondary voltage	Napięcie wtórne
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Sekcje stron urządzeń w kolejności, rozdzielone przecinkami: properties, parts, placements (domyślnie: wszystkie)
 Segment definitions	Definicje segmentów
 Segregation: {} run together with power conductors over {} mm	Separacja: {} biegną razem z przewodami mocy na odcinku {} mm
 Selective up to (A)	Selektywny do (A)
@@ -2318,9 +2329,11 @@ Texts of further placements dropped, as their functions have others: {}	Teksty d
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro 3D {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
 The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego, co można zaimportować
+The DXF file is incomplete: its end is missing	Plik DXF jest niekompletny: brakuje jego końca
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) jest użyte więcej niż raz
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF można czytać, drukować i kopiować, ale nie zmieniać ani komentować; programy do odczytu przestrzegają tej reguły, to nie jest blokada (nie z pdfa)
 The PDF has no pages that can be read	Plik PDF nie zawiera stron, które można odczytać
 The PDM document link of page {} names no page	Powiązanie dokumentu PDM strony {} nie wskazuje żadnej strony
 The PDM document link of page {} names several pages: {}	Powiązanie dokumentu PDM strony {} wskazuje kilka stron: {}
@@ -2356,14 +2369,17 @@ The coordinates of the reference point {} are not valid	Współrzędne punktu od
 The corners of the plot boundary must be numbers	Narożniki granicy działki muszą być liczbami
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Światło dzienne działki jest ustawione na moment, a jej punkt odniesienia nie ma szerokości ani długości geograficznej: nie można umieścić słońca
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Projekt demonstracyjny: wejścia i wyjścia PLC, rozmieszczenie w obudowie z szynami, korytkami i urządzeniami na drzwiach, wiązka drzwiowa i kabel silnika.
+The device pages have the property {} twice	Strony urządzeń zawierają właściwość {} dwa razy
 The drawing has more than one symbol (block OEC_SYMBOL)	Rysunek ma więcej niż jeden symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Rysunek ma więcej niż {} MB
 The drawing has more than {} objects	Rysunek ma więcej niż {} obiektów
+The drawing has more than {} points	Rysunek ma więcej niż {} punktów
 The drawing of page {} cannot be read: {}	Nie można odczytać rysunku strony {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Rysunek jest większy niż obszar rysunku strony (arkusze: {}): opcja dopasowania go zmniejsza
 The drawing refers to the block {}, which it does not define	Rysunek odwołuje się do bloku {}, którego nie definiuje
 The embedded copy of the reference drawing is damaged	Osadzona kopia rysunku referencyjnego jest uszkodzona
 The embedded document {} is damaged	Osadzony dokument {} jest uszkodzony
+The export lacks the linked file {}: it is not collected in the project	W eksporcie brakuje połączonego pliku {}: nie jest zebrany w projekcie
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profil eksportu {} pochodzi z normy {}: aby zmienić profil projektu, usuń go z normy lub usuń normę z listy
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Oczy obserwatora są co najmniej 300 mm nad podłogą i pod sufitem na {} mm
 The file is damaged or not a project of Elektroplanung	Plik jest uszkodzony lub nie jest projektem programu Elektroplanung
@@ -2442,6 +2458,7 @@ The pages were changed after the submission; submit the revision again	Strony zo
 The pairs the current passes through name connection point {}, which the definition does not have	Pary, przez które przepływa prąd, wskazują punkt połączenia {}, którego definicja nie ma
 The part numbers {} differ only in case	Numery artykułów {} różnią się tylko wielkością liter
 The part {} belongs in {}	Artykuł {} należy do {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Hasło PDF ma do 127 liter, cyfr i znaków angielskiej klawiatury
 The plot boundary crosses itself	Granica działki przecina samą siebie
 The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierzchni
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
@@ -2453,6 +2470,7 @@ The project does not open: {}	Projekt się nie otwiera: {}
 The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folder projektu jest za duży na codzienną kopię zapasową (ponad {} MB)
+The project has no linked files collected in it	W projekcie nie ma zebranych połączonych plików
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project has no report blocks	Projekt nie ma bloków raportów
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt jest w formacie pliku {}, zapisanym przez nowszą wersję OpenECraft; ta wersja ({}) otwiera formaty plików do {}. Zaktualizuj OpenECraft, aby go otworzyć.
@@ -2646,6 +2664,7 @@ Unknown order of the bookmarks: {}	Nieznany układ zakładek: {}
 Unknown placeholder {} in the file name	Nieznany symbol zastępczy {} w nazwie pliku
 Unknown placeholder {} in the text of the bookmarks	Nieznany symbol zastępczy {} w tekście zakładek
 Unknown revision	Nieznana rewizja
+Unknown section of the device pages: {}, use properties, parts or placements	Nieznana sekcja stron urządzeń: {}, użyj properties, parts lub placements
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown symbol '{}'	Nieznany symbol '{}'
 Unknown tool {}	Nieznane narzędzie {}
@@ -2725,6 +2744,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	To
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Gdzie biegną dalej przewody kończące się na odsyłaczu ({}): żaden odsyłacz drugiego arkusza nie wskazuje z powrotem
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Który odsyłacz kontynuuje przewód na drugim arkuszu: pary odsyłaczy połączone według kolejności: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kto zatwierdził ostatnią rewizję (przegląd); {rev.2.approved_by}: poprzednią
+Whole drawing	Cały rysunek
 Winding connection	Układ połączeń uzwojenia
 Wire assigned to unknown cable {}	Przewód przypisany do nieznanego kabla {}
 Wire colour GNYE is reserved for protective conductors ({})	Kolor przewodu GNYE jest zarezerwowany dla przewodów ochronnych ({})

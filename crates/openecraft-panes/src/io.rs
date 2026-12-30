@@ -22,6 +22,8 @@ pub enum Purpose {
     Project,
     /// A project to open in a window of its own beside the open ones.
     ProjectInWindow,
+    /// A project that cannot be opened, to rescue into a copy.
+    Rescue,
     /// A project dropped onto the window of a project (its number): it replaces that
     /// project, whichever is in front when it has been read.
     Dropped(u32),
@@ -95,8 +97,12 @@ pub enum Purpose {
     PdfComments,
     /// Pre-planning segments and devices (CSV, Excel).
     Preplanning,
+    /// Entries of the list of monitored parts (CSV, Excel): added to it, or (`true`) in its place.
+    MonitoredParts(bool),
     /// Check scheme (JSON): checks switched off and message levels.
     CheckScheme,
+    /// Filter schemes (JSON) of the navigators.
+    FilterSchemes,
     /// Settings scheme (JSON) of a project.
     SettingsScheme,
     /// Plot style table (.ctb, .stb) of AutoCAD.
@@ -142,11 +148,14 @@ impl FileKind for Purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::ProjectTemplate => (tr("OpenECraft project template"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::Compare | Purpose::Subproject => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, layout::EXT, "json"]),
+            Purpose::Rescue => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, layout::EXT, openecraft_core::archive::ARCHIVE_EXT, "json"]),
             Purpose::OutputTarget => (tr("OpenECraft project"), &[PROJECT_EXT, "json"]),
             Purpose::ChangeRequests => (tr("Change requests (CSV, JSON)"), &["csv", "json", "txt"]),
             Purpose::PdfComments => (tr("PDF with comments"), &["pdf"]),
             Purpose::Preplanning => (tr("Pre-planning (CSV, Excel)"), &["csv", "xlsx", "txt"]),
+            Purpose::MonitoredParts(_) => (tr("Monitored parts (CSV, Excel)"), &["csv", "xlsx", "txt"]),
             Purpose::CheckScheme => (tr("Check scheme (JSON)"), &["json"]),
+            Purpose::FilterSchemes => (tr("Filter schemes (JSON)"), &["json"]),
             Purpose::SettingsScheme => (tr("Settings scheme (JSON)"), &["json"]),
             Purpose::PlotStyles => (tr("Plot style table (CTB, STB)"), &["ctb", "stb"]),
             Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)"), &["csv", "json", "xml", "txt", "edz", "zip"]),
@@ -189,7 +198,7 @@ impl Purpose {
     pub fn default_folder(self) -> Option<&'static str> {
         use openecraft_core::settings::{LIBRARIES_FOLDER, PROJECTS_FOLDER, TEMPLATES_FOLDER};
         match self {
-            Purpose::Project | Purpose::ProjectInWindow | Purpose::Compare | Purpose::Subproject | Purpose::OutputTarget => Some(PROJECTS_FOLDER),
+            Purpose::Project | Purpose::ProjectInWindow | Purpose::Rescue | Purpose::Compare | Purpose::Subproject | Purpose::OutputTarget => Some(PROJECTS_FOLDER),
             Purpose::ProjectTemplate | Purpose::StructureTemplate | Purpose::PageTemplates | Purpose::Forms => Some(TEMPLATES_FOLDER),
             Purpose::Parts | Purpose::Macros | Purpose::Symbols | Purpose::RuleSets | Purpose::PropertyLibrary => Some(LIBRARIES_FOLDER),
             _ => None,

@@ -1,5 +1,7 @@
 //! Live function references shared by property fields, drawing and extension queries.
 
+pub mod external;
+
 use crate::index::{DeviceEntry, Index, Loc, PlugPins};
 use crate::model::{CableDef, ContactImageForm, ContactImagePlace, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
 use crate::netlist::PinRef;
@@ -129,6 +131,74 @@ pub fn direction_value(outgoing: bool) -> &'static str {
 
 /// A text typed as a cross reference of a function, in one or several lines before the automatic ones ([`manual`]).
 pub const MANUAL_PROPERTY: &str = "function.manual_cross_reference";
+
+/// Gives where the mounting layout pages of a project show each device, by its tag and in the order of the pages; `sym_id`
+/// is the item of the layout. Only the crate that draws these pages knows it.
+pub type PanelPlaces = fn(&Project) -> std::collections::HashMap<String, Vec<Loc>>;
+
+static PANEL_PLACES: std::sync::OnceLock<PanelPlaces> = std::sync::OnceLock::new();
+
+/// Lets the cross references find the places on mounting layout pages; the first one set stays.
+pub fn set_panel_places(f: PanelPlaces) {
+    let _ = PANEL_PLACES.set(f);
+}
+
+/// Where the mounting layout pages show the device `tag`; none while the project does not refer to them
+/// ([`crate::model::CrossRefs::panel_places`]).
+pub fn panel_places(prj: &Project, idx: &Index, tag: &str) -> Vec<Loc> {
+    let Some(find) = PANEL_PLACES.get().filter(|_| prj.xref.panel_places && !tag.is_empty()) else { return Vec::new() };
+    let mut kept = idx.panel_places.0.lock().unwrap_or_else(|e| e.into_inner());
+    kept.entry(()).or_insert_with(|| find(prj)).get(tag).cloned().unwrap_or_default()
+}
+
+/// Keeps in `idx` where the device tag lists show each device, by its tag and in the order of the pages, unless it has the
+/// places: `find` reads the reports, which the index knows nothing of. References that read an index without them name none.
+pub fn keep_list_places(idx: &Index, find: impl FnOnce() -> std::collections::HashMap<String, Vec<Loc>>) {
+    let kept = || idx.list_places.0.lock().unwrap_or_else(|e| e.into_inner());
+    if kept().is_empty() {
+        // Not while it is locked: a report can ask for cross references.
+        let found = find();
+        kept().entry(()).or_insert(found);
+    }
+}
+
+/// Where the device tag lists show the device of `symbol`: at its main functions, and at its auxiliary ones where the
+/// project wants it ([`crate::model::CrossRefs::device_lists`]).
+fn list_places(prj: &Project, idx: &Index, def: &SymbolDef, symbol: &SymbolInst) -> Vec<Loc> {
+    let wanted = match symbol.func(def) {
+        Func::Main { .. } => prj.xref.device_lists,
+        Func::Aux(_) | Func::Auxiliary => prj.xref.device_lists && prj.xref.device_lists_auxs,
+        _ => false,
+    };
+    if !wanted || symbol.tag.is_empty() {
+        return Vec::new();
+    }
+    let kept = idx.list_places.0.lock().unwrap_or_else(|e| e.into_inner());
+    let places = kept.get(&()).and_then(|places| places.get(&symbol.tag)).into_iter().flatten();
+    // A page deleted since the index was built is no longer there.
+    places.filter(|l| l.page < prj.pages.len()).copied().collect()
+}
+
+/// The places of the main functions of the device `tag`, which a mounting layout page (`page_i`) refers to; none while the
+/// project does not want them ([`crate::model::CrossRefs::panel_mains`]).
+pub fn of_mounted(prj: &Project, idx: &Index, page_i: usize, tag: &str) -> Vec<Reference> {
+    let Some(device) = idx.devices.get(tag).filter(|_| prj.xref.panel_mains && !tag.is_empty()) else { return Vec::new() };
+    // A device drawn as a box alone, such as a PLC card, is found at its box.
+    let places = if device.mains.is_empty() { &device.boxes } else { &device.mains };
+    once(prj, page_i, &per_type(prj, places.iter()))
+}
+
+/// The references to `places`; places beside each other read the same and are named once.
+fn once(prj: &Project, page_i: usize, places: &[&Loc]) -> Vec<Reference> {
+    let mut shown: Vec<Reference> = Vec::new();
+    for loc in places {
+        let text = loc.reference_from(prj, page_i);
+        if !shown.iter().any(|r| r.text == text) {
+            shown.push(Reference { text, page: Some(loc.page), sym_id: loc.sym_id });
+        }
+    }
+    shown
+}
 
 /// Whether a function shows its cross references: `Automatic`, `Never` or `Always`
 /// (see [`Display`]); a function without a value takes its device's
@@ -366,6 +436,29 @@ fn shows_io_points(prj: &Project, symbol: &SymbolInst) -> bool {
     !symbol.tag.is_empty() && prj.symbol(&symbol.sym).is_some_and(|def| def.plc_channels.is_empty() && matches!(symbol.func(&def), Func::Main { .. } | Func::Overview))
 }
 
+/// Whether the page is an overview page, whose symbols are no functions of the devices.
+fn on_overview(prj: &Project, page: usize) -> bool {
+    let page = &prj.pages[page];
+    page.kind == crate::model::PageKind::Overview && prj.device_scope(page) == crate::model::page_types::DeviceScope::Overviews
+}
+
+/// The PLC connection points a point refers to (roadmap F07.5): one of the schematic to those on overview pages and the
+/// reverse, with the same card, function definition and connection point designation. The address says nothing.
+fn same_points<'a>(prj: &Project, idx: &'a Index, page_i: usize, symbol: &SymbolInst) -> Vec<&'a Loc> {
+    if symbol.tag.is_empty() || symbol.pins.iter().all(|p| p.trim().is_empty()) {
+        return Vec::new();
+    }
+    let others = if on_overview(prj, page_i) {
+        idx.devices.get(&symbol.tag).map(|d| &d.plc_points)
+    } else {
+        idx.plc_overviews.get(&symbol.tag)
+    };
+    let definition = |s: &SymbolInst| crate::functions::of_symbol(prj, s).map(|d| d.key.clone());
+    let own = definition(symbol);
+    let same = |l: &&Loc| point_symbol(prj, l).is_some_and(|s| s.pins == symbol.pins && definition(s) == own);
+    others.into_iter().flatten().filter(same).collect()
+}
+
 fn point_symbol<'a>(prj: &'a Project, loc: &Loc) -> Option<&'a SymbolInst> {
     prj.pages.get(loc.page)?.symbols.iter().find(|s| s.id == loc.sym_id)
 }
@@ -454,6 +547,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
             target.is_none_or(|(page, s)| representation::refers(prj, own, representation::placed_type(prj, page, s)))
         });
     }
+    external::add(prj, symbol, contacts, &mut refs);
     refs
 }
 
@@ -476,8 +570,17 @@ fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
                 for loc in per_type(prj, device.mains.iter()) { add(loc); }
             } else { refs.push(Reference::missing()); }
         }
-        Func::Overview | Func::Plc => {
+        Func::Overview => {
             if let Some(device) = device { for loc in per_type(prj, device.mains.iter()) { add(loc); } }
+        }
+        Func::Plc => {
+            let same = same_points(prj, idx, page_i, symbol);
+            // A point on an overview page leads to its point in the schematic, one without to its card.
+            let overview = on_overview(prj, page_i);
+            if let Some(device) = device.filter(|_| !overview || same.is_empty()) {
+                for loc in per_type(prj, device.mains.iter()) { add(loc); }
+            }
+            for loc in per_type(prj, same.into_iter()) { add(loc); }
         }
         Func::Main { .. } if !symbol.box_role.is_device() => {
             if let Some(device) = device { for loc in per_type(prj, device.mains.iter().filter(|l| l.page != page_i)) { add(loc); } }
@@ -507,6 +610,13 @@ fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
     }
     if matches!(symbol.func(def), Func::Main { .. }) && !symbol.tag.is_empty() {
         refs.extend(fluid(prj, idx, page_i, &symbol.tag).into_iter().map(|(text, page)| Reference { text, page, sym_id: 0 }));
+    }
+    if matches!(symbol.func(def), Func::Main { .. }) && !symbol.is_placement() {
+        let places = panel_places(prj, idx, &symbol.tag);
+        refs.extend(once(prj, page_i, &per_type(prj, places.iter())));
+    }
+    if !symbol.is_placement() {
+        refs.extend(once(prj, page_i, &per_type(prj, list_places(prj, idx, def, symbol).iter())));
     }
     if let Some(device) = device.filter(|_| !symbol.is_placement()) {
         let placed = placed(prj, device, symbol.id);
@@ -596,8 +706,12 @@ pub fn at_pin<'a>(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
     }
     let drawn = |s: &SymbolInst, named| if display(prj, s) == Display::Never { Vec::new() } else { mating_pins(prj, idx, page_i, s, kind, named) };
     let refs = drawn(symbol, true);
-    let refs = if !refs.is_empty() && before().is_some_and(|b| !drawn(b, true).is_empty()) { drawn(symbol, false) } else { refs };
-    manual(prj, def, symbol).into_iter().chain(refs).collect()
+    let outside = if display(prj, symbol) == Display::Never { Vec::new() } else { external::shown(prj, symbol) };
+    let before = if refs.is_empty() && outside.is_empty() { None } else { before() };
+    let refs = if !refs.is_empty() && before.is_some_and(|b| !drawn(b, true).is_empty()) { drawn(symbol, false) } else { refs };
+    let named = before.is_some_and(|b| !external::shown(prj, b).is_empty());
+    let outside = outside.into_iter().map(|r| if named { external::without_tag(r) } else { r });
+    manual(prj, def, symbol).into_iter().chain(refs).chain(outside).collect()
 }
 
 /// The placed pins of a plug by designation: its pages are read once for all pins that refer to it.

@@ -19,6 +19,7 @@ use openecraft_core::{frame, interchange, ops, page_templates, sections, structu
 use openecraft_core::translation;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
+use std::collections::HashMap;
 
 /// Where the tools write files.
 pub trait Files {
@@ -125,6 +126,32 @@ pub static TOOLS: &[Tool] = &[
         needs_project: true,
         effect: Effect::Read,
         run: run_view,
+    },
+    Tool {
+        name: "list_view_values",
+        help: tr_const!("Lists the values a property has at the objects of a view, whatever its filter, each with the number of objects: what a line of set_view_filter can ask for"),
+        params: &[
+            param("view", Kind::Str, tr_const!("View name as shown by list_views")),
+            param("property", Kind::Str, tr_const!("The property as in a line of the filter, e.g. device.location")),
+            optional("language", Kind::Str, tr_const!("Language code of the project the values are listed in (default: the texts as entered)")),
+            optional("offset", Kind::Int, tr_const!("Number of values to skip (default 0)")),
+            optional("limit", Kind::Int, tr_const!("Most values to show (default 200)")),
+        ],
+        needs_project: true,
+        effect: Effect::Read,
+        run: list_view_values,
+    },
+    Tool {
+        name: "view_filter_scheme",
+        help: tr_const!("Gives the filter of a view as a filter scheme: a file the filter dialog of the navigators imports and set_view_filter takes in another project"),
+        params: &[
+            param("view", Kind::Str, tr_const!("View name as shown by list_views")),
+            optional("name", Kind::Str, tr_const!("Name of the scheme (default: the title of the view)")),
+            optional("path", Kind::Str, tr_const!("Output file; without it the content is returned")),
+        ],
+        needs_project: true,
+        effect: Effect::Change,
+        run: view_filter_scheme,
     },
     Tool {
         name: "report",
@@ -734,14 +761,75 @@ fn list_views(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut dy
     Ok(Value::Array(plugins.views_of(prj).iter().map(view).collect()))
 }
 
+/// The parameters `offset` and `limit` of a list.
+fn part_of(a: &Args) -> Result<(usize, usize), String> {
+    match (usize::try_from(a.int("offset").unwrap_or(0)), usize::try_from(a.int("limit").unwrap_or(200))) {
+        (Ok(offset), Ok(limit @ 1..)) => Ok((offset, limit)),
+        _ => Err(tr("limit must be at least 1 and offset at least 0").to_string()),
+    }
+}
+
+fn known_view(plugins: &Plugins, prj: &Project, name: &str) -> Result<ViewDef, String> {
+    plugins.view_of(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown view: {}", name)))
+}
+
+/// The analysis a view reads, with the messages of the checks for a view of them.
+fn analysis_of(plugins: &Plugins, prj: &Project, def: &ViewDef) -> Option<Analysis> {
+    openecraft_view::needs_analysis(def).then(|| {
+        let mut an = Analysis::build(prj);
+        if def.root == ReportRoot::Issue {
+            // As the editor lists them: by severity.
+            an.issues = plugins.check(prj, &an);
+            an.issues.sort_by_key(|i| i.severity);
+        }
+        an
+    })
+}
+
+/// The titles of the checks by their names.
+fn check_titles(plugins: &Plugins) -> HashMap<String, String> {
+    plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect()
+}
+
+fn list_view_values(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
+    let prj = &*need(prj)?;
+    let (offset, limit) = part_of(a)?;
+    let def = known_view(plugins, prj, a.req("view").trim())?;
+    let language = a.str("language").unwrap_or_default().trim().to_string();
+    if !language.is_empty() && !crate::builtin::views::has_language(prj, &language) {
+        return Err(crate::builtin::views::no_language(&language));
+    }
+    let line = openecraft_view::criteria::Criterion { property: a.req("property").to_string(), language, ..Default::default() };
+    let an = analysis_of(plugins, prj, &def);
+    let found = openecraft_view::values(prj, &openecraft_core::index::Index::build(prj), an.as_ref(), &check_titles(plugins), &def, &line.asked())?;
+    let values: Vec<Value> = found.iter().skip(offset).take(limit).map(|(value, count)| json!({ "value": value, "count": count })).collect();
+    Ok(json!({ "values": values, "total": found.len() }))
+}
+
+fn view_filter_scheme(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
+    use openecraft_view::filter_schemes::{to_json, FilterScheme};
+    let def = known_view(plugins, need(prj)?, a.req("view").trim())?;
+    if def.filter.trim().is_empty() {
+        return Err(tr_fmt!("The view {} has no filter", def.name));
+    }
+    let title = if def.title.is_empty() { def.name.clone() } else { text(&def.title).to_string() };
+    let name = a.str("name").map(str::trim).filter(|n| !n.is_empty()).map_or(title, str::to_string);
+    let content = to_json(&[FilterScheme { name: name.clone(), root: def.root, filter: def.filter }]);
+    match a.str("path").map(str::trim).filter(|p| !p.is_empty()) {
+        Some(path) => {
+            files.write(path, content.as_bytes())?;
+            Ok(json!({ "path": path, "name": name }))
+        }
+        None => Ok(json!({ "name": name, "content": content })),
+    }
+}
+
 fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let prj = &*need(prj)?;
-    let (Ok(offset), Ok(limit @ 1..)) = (usize::try_from(a.int("offset").unwrap_or(0)), usize::try_from(a.int("limit").unwrap_or(200))) else {
-        return Err(tr("limit must be at least 1 and offset at least 0").to_string());
-    };
+    let (offset, limit) = part_of(a)?;
     let given = |name: &str| a.str(name).map(str::trim).filter(|v| !v.is_empty());
     let def = match (given("view"), given("definition")) {
-        (Some(name), None) => plugins.view_of(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown view: {}", name)))?,
+        (Some(name), None) => known_view(plugins, prj, name)?,
         (None, Some(json)) => crate::builtin::views::definition(json)?,
         _ => return Err(tr("Give either view or definition").to_string()),
     };
@@ -752,16 +840,8 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         params.inputs.insert(name.clone(), typed.to_string());
     }
     let idx = openecraft_core::index::Index::build(prj);
-    let an = openecraft_view::needs_analysis(&def).then(|| {
-        let mut an = Analysis::build(prj);
-        if def.root == ReportRoot::Issue {
-            // As the editor lists them: by severity.
-            an.issues = plugins.check(prj, &an);
-            an.issues.sort_by_key(|i| i.severity);
-        }
-        an
-    });
-    let checks = plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+    let an = analysis_of(plugins, prj, &def);
+    let checks = check_titles(plugins);
     let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, None, &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
@@ -900,10 +980,18 @@ fn list_exports(plugins: &Plugins, _: Option<&mut Project>, _: &Args, _: &mut dy
 }
 
 /// `name=value` pairs separated by commas; a part without `=` continues the value
-/// before it, so page lists keep their commas (`pages=1-3, 5`).
+/// before it, so page lists keep their commas (`pages=1-3, 5`). Refuses a `password` it would
+/// change: nobody could open the file with the one typed.
 pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
     let mut out: Vec<(String, String)> = Vec::new();
-    for part in text.split(',').filter(|p| !p.trim().is_empty()) {
+    let shortened = || tr("A password in the options cannot begin or end with a space or have a comma at its end or two in a row").to_string();
+    for part in text.split(',') {
+        if part.trim().is_empty() {
+            if out.last().is_some_and(|(k, v)| k == "password" && !v.is_empty()) {
+                return Err(shortened());
+            }
+            continue;
+        }
         let pair = part.split_once('=').filter(|(k, _)| !k.trim().is_empty() && !k.trim().contains(char::is_whitespace));
         match (pair, out.last_mut()) {
             (Some((k, v)), _) => out.push((k.trim().to_string(), v.to_string())),
@@ -913,6 +1001,9 @@ pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
             }
             (None, None) => return Err(tr_fmt!("Option {} needs the form name=value", part.trim())),
         }
+    }
+    if out.iter().any(|(k, v)| k == "password" && v.trim() != v) {
+        return Err(shortened());
     }
     Ok(out.into_iter().map(|(k, v)| (k, v.trim().to_string())).collect())
 }
@@ -943,16 +1034,23 @@ pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> 
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let out = export_content(plugins, files.file_system(), need(prj)?, a, a.str("path"))?;
     let changed = serde_json::to_value(&out.changed).unwrap_or_default();
+    let left_out = out.left_out.clone();
+    let told = |mut answer: Value| {
+        if !left_out.is_empty() {
+            answer["left_out"] = json!(left_out);
+        }
+        answer
+    };
     match a.str("path") {
         Some(path) => {
             let content = out.into_bytes();
             files.write(path, &content)?;
-            Ok(json!({ "path": path, "bytes": content.len(), "changed": changed }))
+            Ok(told(json!({ "path": path, "bytes": content.len(), "changed": changed })))
         }
-        None if out.changed.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
+        None if out.changed.is_empty() && out.left_out.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
         None => {
             let content = out.text().ok_or_else(|| tr("This format needs an output file (path)").to_string())?;
-            Ok(json!({ "content": content, "changed": changed }))
+            Ok(told(json!({ "content": content, "changed": changed })))
         }
     }
 }

@@ -1,6 +1,6 @@
 use openecraft_i18n::tr;
 use super::App;
-use openecraft_core::model::{CableLengthUnit, CoreOrder, JumpStyle, JumpWire, SourceBy, TeeStyle};
+use openecraft_core::model::{CableLengthUnit, CoreColors, CoreOrder, JumpStyle, JumpWire, PointMark, SourceBy, TeeStyle};
 pub(crate) use openecraft_panes::app::wires_ui::*;
 
 impl App {
@@ -29,6 +29,14 @@ impl App {
             });
             ui.weak(tr("Connections of four or more wires always have a dot."));
             openecraft_ui::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::card_header(ui, tr("Mark of connection definition points"));
+            ui.horizontal_wrapped(|ui| {
+                for v in PointMark::ALL {
+                    ui.radio_value(&mut s.point_mark, *v, point_mark_title(*v));
+                }
+            });
+            ui.weak(tr("A point that shows no value always has a mark."));
+            openecraft_ui::ui_kit::hairline(ui);
             openecraft_ui::ui_kit::card_header(ui, tr("Preview"));
             preview(ui, s);
         });
@@ -50,6 +58,13 @@ impl App {
                 ui.radio_value(&mut s.core_order, *v, core_order_title(*v));
             }
             ui.weak(tr("Counts where cores are given by rule: generated cables, Reassign all cores, Collect connections and inserted cable parts. Connections that have a core keep it."));
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Colour of the cores of cables"));
+            for v in CoreColors::ALL {
+                ui.radio_value(&mut s.core_colors, *v, core_colors_title(*v));
+            }
+            ui.weak(tr("Only how the lines are drawn while View › Wire colours is on. A colour set on the wire itself wins, and reports keep the colour of the core."));
         });
         let can = self.plugins.command("standard_cable").is_some();
         let standard = openecraft_ui::ui_kit::card(ui, |ui| {

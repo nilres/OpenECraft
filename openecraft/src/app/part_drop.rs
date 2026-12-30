@@ -8,18 +8,52 @@ impl App {
         match drop_source(&self.session.prj, &self.parts_db, &number) {
             DropSource::Local => self.place_dropped(ctx, page_i, &number, at, false),
             DropSource::Catalog => {
-                if let Some(p) = parts::catalog().iter().find(|p| p.number == number) {
-                    self.parts_db.upsert(p.clone());
-                    self.parts_db.sort();
-                }
+                self.take_from_catalog(&number);
                 self.place_dropped(ctx, page_i, &number, at, true);
             }
             DropSource::Server => {
                 let Some(page) = self.session.prj.pages.get(page_i).map(|p| p.id) else { return };
                 self.parts_ui.server.fetch(ctx, std::slice::from_ref(&number));
                 self.notify(ctx, tr_fmt!("Importing {} from the parts server…", number));
-                self.pending_drop = Some(PendingDrop { number, page, at, asked: Vec::new() });
+                self.pending_drop = Some(PendingDrop { number, to: Some((page, at)), asked: Vec::new() });
             }
+        }
+    }
+
+    /// A part of a list picked up to be placed: it follows the pointer, once it is in the parts database.
+    pub(super) fn pick_up_part(&mut self, ctx: &egui::Context, number: String) {
+        match drop_source(&self.session.prj, &self.parts_db, &number) {
+            DropSource::Local => {}
+            DropSource::Catalog => self.take_from_catalog(&number),
+            DropSource::Server => {
+                self.parts_ui.server.fetch(ctx, std::slice::from_ref(&number));
+                self.notify(ctx, tr_fmt!("Importing {} from the parts server…", number));
+                self.pending_drop = Some(PendingDrop { number, to: None, asked: Vec::new() });
+                return;
+            }
+        }
+        self.hang_part(ctx, &number);
+    }
+
+    /// The next click places the part; one without a symbol says so.
+    fn hang_part(&mut self, ctx: &egui::Context, number: &str) {
+        self.set_tool(Tool::Select);
+        self.arm_part(ctx, number, None);
+        let placeable = parts::lookup(&self.session.prj, Some(&self.parts_db), number).is_some_and(|p| {
+            openecraft_core::part_macros::schematic(&self.session.prj, &self.parts_db, number).is_some()
+                || !matches!(openecraft_core::symlib::ema::part_symbol_ready(&self.session.prj, p, None), openecraft_core::symlib::ema::Ready::Symbol(None))
+                || openecraft_core::unplaced::part_symbol(p).is_some()
+        });
+        if !placeable && matches!(self.editor.tool, Tool::Select) {
+            self.notify_warning(ctx, tr_fmt!("{} has no function with a symbol; assign it to a device in its properties", number));
+        }
+    }
+
+    /// Copies a part of the example catalog into the parts database.
+    fn take_from_catalog(&mut self, number: &str) {
+        if let Some(p) = parts::catalog().iter().find(|p| p.number == number) {
+            self.parts_db.upsert(p.clone());
+            self.parts_db.sort();
         }
     }
 
@@ -56,8 +90,9 @@ impl App {
                 return;
             }
             self.pending_drop = None;
-            match self.session.prj.pages.iter().position(|p| p.id == pending.page) {
-                Some(page_i) => self.place_dropped(ctx, page_i, &pending.number, pending.at, true),
+            let Some((page, at)) = pending.to else { return self.hang_part(ctx, &pending.number) };
+            match self.session.prj.pages.iter().position(|p| p.id == page) {
+                Some(page_i) => self.place_dropped(ctx, page_i, &pending.number, at, true),
                 None => self.notify_warning(ctx, tr_fmt!("{} was imported into the parts database; its page no longer exists", pending.number)),
             }
         } else if !self.parts_ui.server.busy() {
@@ -87,8 +122,9 @@ impl App {
     /// Places the main function of a local part as a new device with the part.
     fn place_dropped(&mut self, ctx: &egui::Context, page_i: usize, number: &str, at: P, imported: bool) {
         let Some(page) = self.session.prj.pages.get(page_i).map(|p| p.id) else { return };
-        // The macro of its maker follows the pointer: the next click places it.
-        if openecraft_core::part_macros::schematic(&self.session.prj, &self.parts_db, number).is_some() {
+        // The macro of its maker, or the window that is its default, follows the pointer: the next click places it.
+        let window = || parts::lookup(&self.session.prj, Some(&self.parts_db), number).and_then(openecraft_core::macros::chosen_window);
+        if openecraft_core::part_macros::schematic(&self.session.prj, &self.parts_db, number).is_some() || window().is_some() {
             return self.arm_part(ctx, number, None);
         }
         let id = match place_part_step(&mut self.session, &mut self.editor, &self.parts_db, (page_i, page), number, at) {

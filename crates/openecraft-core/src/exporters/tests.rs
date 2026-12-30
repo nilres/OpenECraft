@@ -154,3 +154,22 @@ fn the_wire_list_shows_the_core_of_the_row_that_carries_a_connection() {
     let cored: Vec<_> = t.rows.iter().filter(|r| r[10] == "-W90").map(|r| r[11].as_str()).collect();
     assert_eq!(cored, ["2"]);
 }
+
+#[test]
+fn enclosures_are_chosen_by_their_names() {
+    let mut prj = demo_project();
+    prj.layout.enclosures.truncate(1);
+    for name in ["+CAB2", "+CAB2, rear", "+CAB2"] {
+        let e = crate::panel::new_enclosure(&mut prj, "", name);
+        prj.layout.enclosures.push(e);
+    }
+    prj.layout.enclosures[0].name = "+CAB1".into();
+    let chosen = |names: &str| chosen_enclosures(&prj, names);
+    assert_eq!(chosen("").unwrap(), None, "all");
+    assert_eq!(chosen(" , ").unwrap(), None);
+    assert_eq!(chosen("+CAB1").unwrap(), Some(vec![0]));
+    assert_eq!(chosen("+CAB2,+CAB1 ").unwrap(), Some(vec![0, 1, 3]), "in the order of the project, both of one name");
+    assert_eq!(chosen("+CAB2, rear, +CAB1").unwrap(), Some(vec![0, 2]), "a name with a comma");
+    assert_eq!(chosen("+CAB1, +CAB9").unwrap_err(), "No enclosure named +CAB9");
+    assert!(chosen("+CAB").is_err() && chosen("+CAB11").is_err(), "whole names only");
+}

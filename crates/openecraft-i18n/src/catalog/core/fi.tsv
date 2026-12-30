@@ -35,6 +35,7 @@
 8 · Control cabinets in a line-up	8 · Ohjauskeskukset rivissä
 9 · Electrical room	9 · Sähkötila
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A-asiakirja ei salli salasanaa eikä vain luku -tulostetta
 A blind is lowered by 0 to 1 of its window	Kaihdin lasketaan 0–1 ikkunansa korkeudesta
 A building keeps at least one level	Rakennuksessa on oltava vähintään yksi kerros
 A building needs a name	Rakennuksella on oltava nimi
@@ -185,6 +186,7 @@ All aspects (with product)	Kaikki aspektit (tuotteen kanssa)
 All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ovat jo piirikaaviossa
 All harnesses as KBL files (ZIP)	Kaikki johtosarjat KBL-tiedostoina (ZIP)
 All symbols of the library instead of those the project uses	Kaikki kirjaston symbolit projektin käyttämien sijaan
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Myös kun linkitettyjä tiedostoja ei ole koottu projektiin: ne jätetään pois (oletus: vienti hylätään)
 Ammeter	Virtamittari
 Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
@@ -195,6 +197,7 @@ An address expected instead of {}	Odotetaan osoitetta eikä {}
 An enclosure or panel item shows a tag other than the name of its device	Kotelo tai asennusosa näyttää muun tunnuksen kuin laitteensa nimen
 An escape route has at least two points	Poistumisreitillä on vähintään kaksi pistettä
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Poistumisreitin leveys on {}–{} mm; leveämpi on avoin alue tai useita reittejä
+An export profile cannot keep a password: everyone who opens the project could read it	Vientiprofiili ei voi säilyttää salasanaa: jokainen projektin avaava voisi lukea sen
 An export profile needs an export	Vientiprofiilissa on oltava vienti
 An image of the PDF file cannot be read: {}	PDF-tiedoston kuvaa ei voi lukea: {}
 An image of the PDF file has no size or is too large	PDF-tiedoston kuvalla ei ole kokoa tai se on liian suuri
@@ -899,6 +902,7 @@ Fan 1-phase	Puhallin, 1-vaiheinen
 Fan 3-phase	Puhallin, 3-vaiheinen
 Fan 3-phase, 6 terminals	Puhallin, 3-vaiheinen, 6 liitintä
 Fan\n5.5 kW	Puhallin\n5,5 kW
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Nopea verkkonäyttö: katseluohjelma näyttää verkkopalvelimella olevan PDF:n sivut lataamatta ensin koko tiedostoa
 Feeder 1	Lähtö 1
 Feeder 2	Lähtö 2
 Ferrule	Pääteholkki
@@ -1352,6 +1356,7 @@ Last page number in section	Osion viimeinen sivunumero
 Latching	Lukittuva
 Latitude is within ±90° and longitude within ±180°	Leveysaste on välillä ±90° ja pituusaste välillä ±180°
 Layers a viewer can switch (one per drawing layer or kind of line)	Tasot, joita katseluohjelma voi kytkeä (yksi piirustustasoa tai viivalajia kohden)
+Layout {}	Asettelu {}
 Lead time (days)	Toimitusaika (päivää)
 Leakage current	Vuotovirta
 Leakage line	Vuotolinja
@@ -1388,6 +1393,7 @@ Lines left by a move	Siirrosta jääneet viivat
 Lines of the type {} are drawn dashed.	Tyypin {} viivat piirretään katkoviivoina.
 Link {} joins two building entries of the same room	Yhteys {} yhdistää saman tilan kaksi läpivientiä
 Link {}: a building entry it joins no longer exists	Yhteys {}: yhdistettyä rakennuksen läpivientiä ei enää ole
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Linkitetyt tiedostot, joita ei ole koottu projektiin: {}. Kokoa ne ensin tai vie ilman niitä (skip_missing)
 Liquid level	Pinnankorkeus
 List of values	Arvoluettelo
 Lists of devices outside the pages bound to the device of their tag	Sivujen ulkopuoliset laiteluettelot sidottu tunnuksensa laitteeseen
@@ -1726,7 +1732,6 @@ Not a comparison: {}	Ei ole vertailu: {}
 Not a connection point: {}	Ei ole liitäntäpiste: {}
 Not a current in A: {}	Ei ole virta ampeereina (A): {}
 Not a git revision: {}	Ei git-revisio: {}
-Not a number	Ei ole luku
 Not a number: {}	Ei luku: {}
 Not a packed project	Ei pakattu projekti
 Not a plot style table	Ei ole piirtotyylitaulukko
@@ -1884,6 +1889,7 @@ PCT loop {}: devices not in the schematic yet: {}	Instrumentointipiiri {}: laitt
 PCT loops	Instrumentointipiirit
 PDF document	PDF-dokumentti
 PDF document (bookmarks, linked cross references)	PDF-asiakirja (kirjanmerkit, linkitetyt ristiviittaukset)
+PDF document with its linked documents (ZIP)	PDF-asiakirja ja siihen linkitetyt asiakirjat (ZIP)
 PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)	PDF/A-3b arkistointiin (fontit upotettuina, XMP-metatiedot, sRGB-tulostusprofiili)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-asiakirjat ja metatiedot (JSON)
@@ -2025,6 +2031,7 @@ Passing NO contact, both directions	Pyyhkäisevä sulkeutuva kosketin, molempiin
 Passing NO contact, on actuation	Pyyhkäisevä sulkeutuva kosketin, ohjattaessa
 Passing NO contact, on release	Pyyhkäisevä sulkeutuva kosketin, palautuessa
 Passive components	Passiiviset komponentit
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Salasana, jota lukuohjelma kysyy ennen PDF-tiedoston avaamista, englantilaisen näppäimistön kirjaimin, numeroin ja merkein; tiedosto salataan AES-256:lla (ei pdfa:n kanssa)
 Path areas of the plot frames	Piirustuskehysten virtatiealueet
 Pattern and length must be numbers, the length from 0 to 1000 mm	Kuvion ja pituuden on oltava lukuja, pituus 0–1000 mm
 Performance level (PL)	Suorituskykytaso (PL)
@@ -2194,6 +2201,8 @@ Project property of the property database (by key)	Ominaisuustietokannan projekt
 Project revision	Projektin revisio
 Project symbols	Projektin symbolit
 Proof test interval	Määräaikaistestausväli
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Laitteen ominaisuudet sen sivulla järjestyksessä, erottimena ;, nimen tai ominaisuuden avaimen mukaan, kullakin oma nimi merkin = jälkeen, esim. device.description=Tarkoitus (oletus: laitteelle asetetut)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Laitteen sivun jokaisen osan ominaisuudet (kuten device_properties), esim. part.manufacturer; part.price (oletus: tekniset tiedot ilman hintoja ja toimittajia)
 Property arrangement {} is not used	Ominaisuusasettelua {} ei käytetä
 Property arrangements	Ominaisuusasettelut
 Property values at levels no longer allowed	Ominaisuusarvot tasoilla, jotka eivät enää ole sallittuja
@@ -2462,6 +2471,7 @@ Search direction of strip and tag adoption	Riviliitinriman ja tunnuksen periytym
 Second	Sekunti
 Second end only	Vain toinen pää
 Secondary voltage	Toisiojännite
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Laitteiden sivujen osiot järjestyksessä, pilkuin erotettuina: properties, parts, placements (oletus: kaikki)
 Segment definition {} nests too deep	Segmenttimääritys {} on liian syvälle sisäkkäinen
 Segment definitions	Segmenttimääritykset
 Segregation: {} run together with power conductors over {} mm	Erottelu: {} kulkevat teholinjojen kanssa {} mm:n matkalla
@@ -2803,11 +2813,13 @@ Texts of further placements dropped, as their functions have others: {}	Lisäsij
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The DXF file contains nothing that can be imported	DXF-tiedosto ei sisällä mitään tuotavaa
+The DXF file is incomplete: its end is missing	DXF-tiedosto on vajaa: sen loppu puuttuu
 The EPLAN project export lists {} symbol libraries but has {} library blocks	EPLAN-projektivienti luettelee {} symbolikirjastoa, mutta sisältää {} kirjastolohkoa
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentissa ei ole OpenECraftin laitteita (objekteja, joilla on ominaisuus OEC_Tag)
 The ID {} ({}) is used more than once	Tunnusta {} ({}) käytetään useammin kuin kerran
 The ID {} belongs to the device {} in the project	ID {} kuuluu projektissa laitteelle {}
 The KiCad symbol library has no symbols	KiCad-symbolikirjastossa ei ole symboleja
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF-tiedoston voi lukea, tulostaa ja kopioida, mutta sitä ei voi muuttaa eikä kommentoida; lukuohjelmat noudattavat sääntöä, se ei ole lukko (ei pdfa:n kanssa)
 The PDF file has no pages	PDF-tiedostossa ei ole sivuja
 The PDF file has nothing to show	PDF-tiedostossa ei ole näytettävää sisältöä
 The PDF has no pages that can be read	PDF-tiedostossa ei ole luettavia sivuja
@@ -2868,6 +2880,7 @@ The definition of a property was narrowed to fewer levels, but values set before
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Esittelyprojekti: logiikan tulot ja lähdöt, kotelon asennuskuva kiskoineen, johtokanavineen ja ovilaitteineen, oven johdinsarja ja moottorikaapeli.
 The device box has no device tag	Laitelaatikolla ei ole laitetunnusta
 The device it was refined into is gone	Laite, joksi se tarkennettiin, puuttuu
+The device pages have the property {} twice	Laitteiden sivuilla on ominaisuus {} kahdesti
 The device tag {} cannot be built from its structure and name; it is kept as written	Laitetunnusta {} ei voi muodostaa sen rakenteesta ja nimestä; se säilytetään kirjoitetussa muodossa
 The device with the ID {} was deleted in the project	Laite, jonka ID on {}, on poistettu projektista
 The device {} has no connection point {}	Laitteella {} ei ole liitäntäpistettä {}
@@ -2876,6 +2889,7 @@ The distribution cabinet of an apartment building with an 88 kWp PV system, buil
 The drawing has more than one symbol (block OEC_SYMBOL)	Piirustuksessa on useampi kuin yksi symboli (lohko OEC_SYMBOL)
 The drawing has more than {} MB	Piirustus on suurempi kuin {} Mt
 The drawing has more than {} objects	Piirustuksessa on yli {} objektia
+The drawing has more than {} points	Piirustuksessa on yli {} pistettä
 The drawing has no block named {}	Piirustuksessa ei ole lohkoa nimeltä {}
 The drawing has nothing in the area of the title block	Piirustuksessa ei ole mitään nimiön alueella
 The drawing of page {} cannot be read: {}	Sivun {} piirustusta ei voi lukea: {}
@@ -2886,6 +2900,7 @@ The edit would change the released pages {}: start the next revision to change t
 The embedded copy of the reference drawing is damaged	Viitepiirustuksen upotettu kopio on vioittunut
 The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
 The export holds no schematic pages	Vienti ei sisällä piirikaaviosivuja
+The export lacks the linked file {}: it is not collected in the project	Viennistä puuttuu linkitetty tiedosto {}: sitä ei ole koottu projektiin
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Vientiprofiili {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Tarkkailijan silmät ovat vähintään 300 mm lattian yläpuolella ja katon alapuolella korkeudella {} mm
 The file has no column {}	Tiedostossa ei ole saraketta {}
@@ -2999,6 +3014,7 @@ The pairs the current passes through name connection point {}, which the definit
 The parent of a planning object must be a segment or a container	Suunnitteluobjektin pääobjektin on oltava segmentti tai säilö
 The part numbers {} differ only in case	Osanumerot {} eroavat vain kirjainkoolta
 The part {} belongs in {}	Osa {} kuuluu tiedostoon {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF-tiedoston salasanassa on enintään 127 englantilaisen näppäimistön kirjainta, numeroa ja merkkiä
 The path areas of a plot frame say where its columns and rows are. An area that overlaps another gives a position two designations, one outside the border lies where no path is, and one without width or height holds no position. Fix: correct the edges and sizes of the areas in the plot frame tab, or set the frame back to even columns and rows.	Piirustuskehyksen virtatiealueet määrittävät, missä sen sarakkeet ja rivit sijaitsevat. Toisen alueen kanssa päällekkäinen alue antaa sijainnille kaksi tunnusta, kehyksen ulkopuolella oleva alue sijaitsee paikassa, jossa ei ole virtatietä, ja leveyttä tai korkeutta vailla olevalla alueella ei ole sijaintia. Korjaus: korjaa alueiden reunat ja koot piirustuskehyksen välilehdellä tai palauta kehys tasakokoisiin sarakkeisiin ja riveihin.
 The pattern of a property cannot use the flag x: {}	Ominaisuuden mallissa ei voi käyttää valitsinta x: {}
 The pattern {} is not valid	Malli {} ei ole kelvollinen
@@ -3018,6 +3034,7 @@ The project file {} is missing	Projektitiedosto {} puuttuu
 The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio päivältä {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektikansio on liian suuri päivittäiseen varmuuskopioon (yli {} Mt)
 The project has no harnesses	Projektissa ei ole johtosarjoja
+The project has no linked files collected in it	Projektiin ei ole koottu linkitettyjä tiedostoja
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project has no report blocks	Projektissa ei ole raporttilohkoja
 The project has several harnesses: {}	Projektissa on useita johtosarjoja: {}
@@ -3270,6 +3287,7 @@ Unknown placeholder {} in the text of the bookmarks	Tuntematon paikkamerkki {} k
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown revision	Tuntematon revisio
+Unknown section of the device pages: {}, use properties, parts or placements	Laitteiden sivujen tuntematon osio: {}, käytä properties, parts tai placements
 Unknown settings level: {}	Tuntematon asetustaso: {}
 Unknown symbol	Tuntematon symboli
 Unknown symbol '{}'	Tuntematon symboli '{}'
@@ -3362,6 +3380,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Se
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Missä {} viittaukseen päättyvää johtoa jatkuu: mikään toisen lehden viittaus ei osoita takaisin
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Mikä viittaus jatkaa johtoa toisella lehdellä: {} viittausparia yhdistettiin järjestyksessään
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kuka hyväksyi viimeisimmän revision (tarkastus); {rev.2.approved_by}: sitä edellisen
+Whole drawing	Koko piirustus
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Kuvan leveys pikseleinä, 100–10000 (oletus: 2000)
 Winding connection	Käämityksen kytkentä
 Window or door contact	Ikkuna- tai ovikosketin

@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Шафи керування в ряд
 9 · Electrical room	9 · Електрощитова
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Документ PDF/A не допускає ні пароля, ні виведення лише для читання
 A blind is lowered by 0 to 1 of its window	Сонцезахист опущено на 0–1 висоти його вікна
 A checkpoint needs a name	Контрольній точці потрібна назва
 A column of a view has only a header, a format and a width	Стовпець подання має лише заголовок, формат і ширину
@@ -120,6 +121,7 @@ Align top	Вирівняти вгору
 All aspects (with product)	Усі аспекти (з виробом)
 All devices of page {} are in the schematic already	Усі пристрої сторінки {} уже є на схемі
 All symbols of the library instead of those the project uses	Усі символи бібліотеки замість тих, що використовуються в проєкті
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Також якщо пов'язані файли не зібрані в проєкті: вони пропускаються (типово: експорт відхиляється)
 Ammeter	Амперметр
 Ammeter, reactive current	Амперметр, реактивний струм
 Ampere	Ампер
@@ -130,6 +132,7 @@ An address expected instead of {}	Замість {} очікується адр�
 An enclosure or panel item shows a tag other than the name of its device	Корпус або елемент компонування показує позначення, відмінне від імені свого пристрою
 An escape route has at least two points	Евакуаційний шлях має щонайменше дві точки
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Евакуаційний шлях має ширину від {} до {} mm; ширший є антипанічною зоною або кількома шляхами
+An export profile cannot keep a password: everyone who opens the project could read it	Профіль експорту не може зберігати пароль: його міг би прочитати кожен, хто відкриє проєкт
 An observer has to stand in the floor plan of {}	Спостерігач має стояти на плані {}
 An option cannot hide all pages	Опція не може приховати всі сторінки
 Analog input module	Модуль аналогових входів
@@ -722,6 +725,7 @@ Fail-safe	Відмовобезпечний
 Fan 1-phase	Вентилятор однофазний
 Fan 3-phase	Вентилятор трифазний
 Fan 3-phase, 6 terminals	Вентилятор трифазний, 6 виводів
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Швидкий перегляд у мережі: програма показує сторінки PDF на вебсервері, не завантажуючи спочатку весь файл
 Feeder 1	Фідер 1
 Feeder 2	Фідер 2
 Ferrule	Наконечник
@@ -1091,6 +1095,7 @@ Last edited by	Останнє редагування
 Last inspection	Остання перевірка
 Latching	З фіксацією
 Latitude is within ±90° and longitude within ±180°	Широта лежить у межах ±90°, а довгота — у межах ±180°
+Layout {}	Аркуш {}
 Lead time (days)	Термін поставки (днів)
 Leakage current	Струм витоку
 Leakage line	Дренажна лінія
@@ -1121,6 +1126,7 @@ Limit switch NO (NFPA)	Кінцевий вимикач, замикальний (
 Line reactor	Мережевий дросель
 Linear motor 3-phase	Лінійний двигун трифазний
 Lines of the type {} are drawn dashed.	Лінії типу {} малюються штриховими.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Пов'язані файли, не зібрані в проєкті: {}. Спочатку зберіть їх або експортуйте без них (skip_missing)
 List of values	Список значень
 Lists of devices outside the pages bound to the device of their tag	Списки пристроїв поза сторінками прив'язано до пристрою свого позначення
 Literal braces	Фігурні дужки (буквально)
@@ -1529,6 +1535,7 @@ PCT loop {}: devices not in the schematic yet: {}	Контур КВПіА {}: п
 PCT loops	Контури КВПіА
 PDF document	Документ PDF
 PDF document (bookmarks, linked cross references)	Документ PDF (закладки, пов’язані перехресні посилання)
+PDF document with its linked documents (ZIP)	Документ PDF із пов'язаними документами (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Документи й метадані PDM (JSON)
 PE	PE
@@ -1622,6 +1629,7 @@ Passing NO contact, both directions	Імпульсний замикальний 
 Passing NO contact, on actuation	Імпульсний замикальний контакт, під час спрацьовування
 Passing NO contact, on release	Імпульсний замикальний контакт, під час відпускання
 Passive components	Пасивні компоненти
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Пароль, який програма читання запитує перед відкриттям PDF, з літер, цифр і знаків англійської клавіатури; файл шифрується AES-256 (не з pdfa)
 Performance level (PL)	Рівень ефективності (PL)
 Permitted (s)	Допустимо (s)
 Phase (L)	Фазний провідник (L)
@@ -1767,6 +1775,8 @@ Project property of the property database (by key)	Властивість про
 Project revision	Ревізія проєкту
 Project symbols	Символи проєкту
 Proof test interval	Інтервал контрольних випробувань
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Властивості пристрою на його сторінці за порядком, через ;, за назвою або ключем властивості, кожна зі своєю назвою після =, напр. device.description=Призначення (типово: задані для пристрою)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Властивості кожного виробу на сторінці пристрою (як device_properties), напр. part.manufacturer; part.price (типово: технічні дані, без цін і постачальників)
 Prospective short-circuit current	Очікуваний струм короткого замикання
 Protection against electric shock: the measures and their components	Захист від ураження електричним струмом: заходи та їх елементи
 Protection class	Клас захисту
@@ -2006,6 +2016,7 @@ Screen fabric, 5 % open	Тканина screen, 5 % відкрито
 Second	Секунда
 Second end only	Лише другий кінець
 Secondary voltage	Вторинна напруга
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Розділи сторінок пристроїв за порядком, через кому: properties, parts, placements (типово: усі)
 Segment definitions	Визначення сегментів
 Segregation: {} run together with power conductors over {} mm	Розділення: {} проходять разом із силовими провідниками на відрізку {} мм
 Selective up to (A)	Селективний до (A)
@@ -2298,9 +2309,11 @@ Texts of further placements dropped, as their functions have others: {}	Текс
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The DXF file contains nothing that can be imported	Файл DXF не містить нічого, що можна імпортувати
+The DXF file is incomplete: its end is missing	Файл DXF неповний: бракує його кінця
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Документ FreeCAD не містить пристроїв OpenECraft (об’єктів із властивістю OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) використовується більше одного разу
 The KiCad symbol library has no symbols	Бібліотека символів KiCad не містить символів
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF можна читати, друкувати й копіювати, але не змінювати чи коментувати; програми читання дотримуються цього правила, це не замок (не з pdfa)
 The PDF has no pages that can be read	PDF не містить сторінок, які можна прочитати
 The PLC has no input or output {}	ПЛК не має входу або виходу {}
 The SolidCraft design has no bodies	У проєкті SolidCraft немає тіл
@@ -2334,14 +2347,17 @@ The coordinates of the reference point {} are not valid	Координати о�
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
+The device pages have the property {} twice	Сторінки пристроїв містять властивість {} двічі
 The drawing has more than one symbol (block OEC_SYMBOL)	У кресленні більше одного символу (блок OEC_SYMBOL)
 The drawing has more than {} MB	Креслення більше за {} МБ
 The drawing has more than {} objects	У кресленні понад {} об'єктів
+The drawing has more than {} points	Креслення має понад {} точок
 The drawing of page {} cannot be read: {}	Не вдається прочитати креслення сторінки {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Креслення більше за область креслення сторінки (аркушів: {}): параметр припасування зменшує його
 The drawing refers to the block {}, which it does not define	Креслення посилається на блок {}, якого не визначає
 The embedded copy of the reference drawing is damaged	Вбудована копія опорного креслення пошкоджена
 The embedded document {} is damaged	Вбудований документ {} пошкоджено
+The export lacks the linked file {}: it is not collected in the project	В експорті немає пов'язаного файлу {}: його не зібрано в проєкті
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Профіль експорту {} походить зі стандарту {}: щоб змінити профіль проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Очі спостерігача розташовані щонайменше на 300 mm над підлогою та під стелею на {} mm
 The file is damaged or not a project of Elektroplanung	Файл пошкоджено або це не проєкт Elektroplanung
@@ -2420,6 +2436,7 @@ The pages were changed after the submission; submit the revision again	Стор�
 The pairs the current passes through name connection point {}, which the definition does not have	Пари, через які проходить струм, називають точку підключення {}, якої немає у визначенні
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The part {} belongs in {}	Виріб {} має бути в {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Пароль PDF має до 127 літер, цифр і знаків англійської клавіатури
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
 The plot boundary encloses no area	Межа ділянки не охоплює площі
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів
@@ -2431,6 +2448,7 @@ The project does not open: {}	Проєкт не відкривається: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Тека проєкту завелика для щоденної резервної копії (понад {} МБ)
+The project has no linked files collected in it	У проєкті немає зібраних пов'язаних файлів
 The project has no panel layout	Проєкт не має компонування шафи
 The project has no report blocks	У проєкті немає блоків звітів
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проєкт збережено у форматі файлу {} новішою версією OpenECraft; ця версія ({}) відкриває формати файлів до {}. Оновіть OpenECraft, щоб відкрити його.
@@ -2623,6 +2641,7 @@ Unknown order of the bookmarks: {}	Невідомий порядок закла�
 Unknown placeholder {} in the file name	Невідомий заповнювач {} в імені файлу
 Unknown placeholder {} in the text of the bookmarks	Невідомий заповнювач {} у тексті закладок
 Unknown revision	Невідома ревізія
+Unknown section of the device pages: {}, use properties, parts or placements	Невідомий розділ сторінок пристроїв: {}, використовуйте properties, parts або placements
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown symbol '{}'	Невідомий символ '{}'
 Unknown tool {}	Невідомий інструмент {}
@@ -2702,6 +2721,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Т
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Де продовжуються проводи, що закінчуються на посиланні ({}): жодне посилання іншого аркуша не вказує назад
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Яке посилання продовжує провід на іншому аркуші: пар посилань, з'єднаних за порядком: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Хто затвердив останню зміну (перевірка); {rev.2.approved_by}: попередню
+Whole drawing	Усе креслення
 Winding connection	Схема з’єднання обмоток
 Wire assigned to unknown cable {}	Провід призначено невідомому кабелю {}
 Wire colour GNYE is reserved for protective conductors ({})	Колір проводу GNYE зарезервовано для захисних провідників ({})

@@ -308,3 +308,44 @@ fn the_menu_of_a_part_of_the_data_portal_selects_it_and_goes_to_its_successor() 
     assert_eq!((b.text.as_str(), b.selected.as_deref()), ("B.2", Some("B.2")));
     assert_eq!(client.status, tr("Searching…"));
 }
+
+/// Roadmap F08.5: opened for an area the selection offers no part to replace, and closes once the area is gone.
+#[test]
+fn the_part_selection_of_an_area_closes_with_the_area() {
+    let (mut prj, db) = (demo_project(), PartsDb::new(parts::default_catalog()));
+    let id = strips::all_terminals(&prj, "-X1")[1].id;
+    strips::areas::set_main(&mut prj, "-X1", &[id], true).unwrap();
+    let wish = area_wish(&prj, "-X1", id).unwrap();
+    assert!(wish.title.contains('2') && wish.title.contains("PE"), "{}", wish.title);
+    let mut parts_ui = PartsUi::default();
+    parts_ui.select_for_area("-X1", id);
+    let ctx = egui::Context::default();
+    let mut draw = |prj: &Project| ctx.run_ui(egui::RawInput::default(), |ui| assert!(parts_ui.selector(&ui.ctx().clone(), &db, prj).is_none())).drop_without_applying_deltas();
+    draw(&prj);
+    draw(&prj);
+    prj.strips.entry("-X1".into()).or_default().no_main_terminals = true;
+    draw(&prj);
+    assert!(!parts_ui.selector_open());
+}
+
+#[test]
+fn a_png_becomes_the_picture_of_the_part_and_is_saved_with_it() {
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_pixel(400, 200, image::Rgb([200, 30, 30])).write_to(&mut png, image::ImageFormat::Png).unwrap();
+    let mut prj = demo_project();
+    let number = prj.parts[0].number.clone();
+    let (mut db, mut ui) = (PartsDb::default(), PartsUi::default());
+    ui.ask_model(Source::Project, number.clone());
+    ui.assign_model("front.png", pe::read_model(ModelKind::Picture, "front.png", png.get_ref()).unwrap(), &mut db, &mut prj).unwrap();
+    let picture = |prj: &Project| prj.parts.iter().find(|p| p.number == number).unwrap().picture.clone();
+    let small = image::load_from_memory(&openecraft_parts::base64::decode(&picture(&prj)).unwrap()).unwrap();
+    assert_eq!((small.width(), small.height()), (192, 96), "scaled down as by an EDZ import");
+    assert_eq!(picture(&Project::from_json(&prj.to_json()).unwrap()), picture(&prj));
+
+    // The parts database keeps it too, another file changes nothing.
+    db.push(prj.parts.iter().find(|p| p.number == number).unwrap().clone());
+    let saved = serde_json::to_string(&db.to_vec()).unwrap();
+    let back: Vec<Part> = serde_json::from_str(&saved).unwrap();
+    assert!(back.iter().any(|p| p.picture == picture(&prj)));
+    assert!(pe::read_model(ModelKind::Picture, "front.png", b"no picture").is_err());
+}

@@ -26,6 +26,28 @@ fn cable_label_hit_areas_follow_the_drawn_text_without_changing_its_layout() {
 }
 
 #[test]
+fn the_name_of_a_drawn_shield_stands_before_the_start_of_the_line() {
+    let mut prj = Project::default();
+    prj.cables.push(Cable { id: 10, tag: "-W1".into(), ..Default::default() });
+    for (a, b, at) in [(p(40., 60.), p(80., 60.), p(38.8, 60.)), (p(80., 60.), p(40., 60.), p(81.2, 60.)), (p(60., 40.), p(60., 80.), p(60., 38.)), (p(60., 80.), p(60., 40.), p(60., 82.))] {
+        let mut cd = CableDef { id: 20, a, b, cable: "-W1".into(), shield: true, shield_name: "S1".into(), ..Default::default() };
+        let texts = |cd: &CableDef| {
+            let mut draw = Rec::default();
+            draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+            draw.texts.iter().map(|t| (t.0, t.1.clone())).collect::<Vec<_>>()
+        };
+        let drawn = texts(&cd);
+        assert_eq!((drawn.len(), &drawn[1].1), (2, &"S1".to_string()));
+        assert!(drawn[1].0.dist(at) < 0.001, "{:?}", drawn[1].0);
+        let areas = cable_def_text_bounds(&prj, &prj.pages[0], &cd);
+        assert_eq!(areas.len(), 2);
+        assert!(!areas[1].crosses(a, b) && !areas[1].overlaps(&areas[0]));
+        cd.shield = false;
+        assert_eq!((texts(&cd).len(), cable_def_text_bounds(&prj, &prj.pages[0], &cd).len()), (1, 1), "no shield drawn, no name");
+    }
+}
+
+#[test]
 fn frame_artwork_uses_live_page_properties_without_page_objects() {
     use crate::symbols::{PropertyBlock,BlockAlign};
     let mut project=Project::default();
@@ -937,6 +959,14 @@ fn the_window_of_a_face_holds_its_rails_and_ducts() {
     assert_eq!(face_window(&prj, &e, Face::Plate), R::from_points(p(0.0, 0.0), p(w, h)));
 }
 
+/// A page of the mounting plate of the enclosure `id` alone.
+fn plate_page(prj: &mut Project, id: u64) -> usize {
+    let mut page = Page::new(77, "9", "", PageKind::Mounting(id));
+    page.mounting_face = Some(Face::Plate);
+    prj.pages.push(page);
+    prj.pages.len() - 1
+}
+
 #[test]
 fn the_label_of_an_upright_duct_stays_in_the_duct_on_a_page_of_one_face() {
     let mut prj = Project::default();
@@ -948,8 +978,9 @@ fn the_label_of_an_upright_duct_stays_in_the_duct_on_a_page_of_one_face() {
         item(5, ItemKind::Duct, 220.0, 60.0, 40.0, 500.0),
     ];
     prj.layout.enclosures.push(Enclosure { id: 2, width: 600.0, height: 600.0, items, ..Default::default() });
+    let pi = plate_page(&mut prj, 2);
     let mut d = Rec::default();
-    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), "", &crate::frame::PlotFrame::default());
+    draw_mounting_page(&mut d, &prj, &Index::default(), pi, 2, &crate::frame::PlotFrame::default());
     let (c, text, style) = d.styled.iter().find(|t| t.1.contains("500 mm")).expect("the label of the duct");
     assert_eq!(style.angle, 90.0);
     let half = p(0.0, text_width(text, style.size) / 2.0);
@@ -969,6 +1000,7 @@ fn the_label_beside_a_full_rail_stays_on_a_page_of_one_face() {
     // A device covers the whole rail: its label stands under it.
     let items = vec![item(3, ItemKind::Device, 180.0, 60.0, 100.0, 200.0), item(4, ItemKind::Rail, 210.0, 60.0, 35.0, 200.0)];
     prj.layout.enclosures.push(Enclosure { id: 2, width: 600.0, height: 800.0, items, ..Default::default() });
+    let pi = plate_page(&mut prj, 2);
     let e = &prj.layout.enclosures[0];
     let (t, label, size) = profile_label_place(e, &e.items[1], 1.0).expect("room beside the rail");
     let m = e.face_offset(Face::Plate);
@@ -976,7 +1008,7 @@ fn the_label_beside_a_full_rail_stays_on_a_page_of_one_face() {
     assert!(end > 260.0 + m.y + 40.0, "the label reaches further than the margin: {end}");
     assert!(face_window(&prj, e, Face::Plate).max.y >= end);
     let mut d = Rec::default();
-    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), "", &crate::frame::PlotFrame::default());
+    draw_mounting_page(&mut d, &prj, &Index::default(), pi, 2, &crate::frame::PlotFrame::default());
     assert!(d.styled.iter().any(|t| t.1 == label && t.2.angle == 90.0), "{:?}", d.styled);
 }
 
@@ -1108,10 +1140,6 @@ fn the_legend_keeps_to_at_most_eight_columns_beside_the_views() {
     let numbers = d.texts.iter().filter(|t| t.1.parse::<usize>().is_ok_and(|n| (21..=600).contains(&n)));
     let right = numbers.map(|t| t.0.x).fold(f32::MIN, f32::max);
     assert!(right < *columns.first().unwrap() as f32 - 3.0, "the views stay left of the legend: {right}");
-    // Only as many entries as there are places for.
-    let mut d = Rec::default();
-    draw_tag_legend(&mut d, &(1..=20).map(|i| (i, format!("-K{i}"))).collect::<Vec<_>>(), p(0.0, 0.0), 4, 2);
-    assert_eq!(d.texts.len(), 1 + 8);
 }
 
 #[test]
@@ -3747,4 +3775,32 @@ fn a_contact_with_a_symbol_of_the_project_is_no_reserve_as_well() {
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:contact".into(), func: Func::Aux(ContactKind::No), pins: vec![Default::default(); 2], ..Default::default() });
     prj.pages[0].symbols[1].sym = "user:contact".into();
     assert_eq!(rows(&prj), expected);
+}
+
+/// F06.5: the project chooses the mark of the definition points; one without a value or a chosen one is always marked.
+#[test]
+fn definition_points_have_the_mark_of_the_project() {
+    use crate::model::PointMark;
+    let mut prj = Project::default();
+    let at = p(150.0, 100.0);
+    prj.pages[0].wires.push(Wire { id: 1, a: p(100.0, 100.0), b: p(200.0, 100.0), ..Default::default() });
+    prj.pages[0].conn_defs.push(ConnDef { id: 3, pos: at, line: 1, t: 0.5, number: "W7".into(), ..Default::default() });
+    // Diamonds, strokes and dots at the point, and whether its number is written.
+    let drawn = |prj: &Project, chosen: bool| {
+        let an = Analysis::build(prj);
+        let mut d = Rec::default();
+        draw_page(&mut d, prj, &an.index, &an, 0, &Opts { selected: chosen.then_some(3).into_iter().collect(), ..Default::default() });
+        let near = |q: &P| q.dist(at) < 1.5;
+        let diamonds = d.polys.iter().filter(|q| q.0.len() == 4 && q.0.iter().all(near)).count();
+        let strokes = d.line_positions.iter().filter(|l| near(&l.0) && near(&l.1)).count();
+        (diamonds, strokes, d.circles.iter().filter(|c| near(&c.0)).count(), d.texts.iter().any(|t| t.1 == "W7"))
+    };
+    assert_eq!(drawn(&prj, false), (1, 0, 0, true));
+    for (mark, want) in [(PointMark::Stroke, (0, 1, 0, true)), (PointMark::Dot, (0, 0, 1, true)), (PointMark::None, (0, 0, 0, true))] {
+        prj.wire_settings.point_mark = mark;
+        assert_eq!(drawn(&prj, false), want, "{mark:?}");
+    }
+    assert_eq!(drawn(&prj, true), (1, 0, 0, true), "a chosen point");
+    prj.pages[0].conn_defs[0].number.clear();
+    assert_eq!(drawn(&prj, false), (1, 0, 0, false), "a point without a value");
 }

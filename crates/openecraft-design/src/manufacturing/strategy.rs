@@ -58,6 +58,30 @@ impl Plan {
     pub fn tabs(&self) -> usize {
         self.ops.iter().map(|o| o.tabs.len()).sum()
     }
+
+    /// The plan of the program that mills what stays of the holding tabs once the pieces are broken out by hand; none
+    /// for a plan without tabs, and for a list of operations (CSV), which names no path.
+    pub fn rework(&self, m: &Machine, suffix: &str) -> Option<Plan> {
+        let ops: Vec<Operation> = self.ops.iter().filter(|o| !o.tabs.is_empty()).enumerate().map(|(i, o)| Operation { seq: i + 1, rework: true, ..o.clone() }).collect();
+        if ops.is_empty() || matches!(m.dialect, Dialect::Csv | Dialect::Punch) {
+            return None;
+        }
+        let stops = m.dialect != Dialect::Template || Template::parse(&m.template).is_ok_and(|t| t.has("rework"));
+        let problems = if stops { Vec::new() } else { vec![tr_fmt!("The template of {} has no section [rework]: the program does not stop for the pieces to be broken out first", m.name)] };
+        let mut plan = Plan { ops, program: format!("{}{suffix}", self.program), problems, assumed: Vec::new(), left_out: Vec::new(), other_size: Vec::new(), ..self.clone() };
+        estimate(&mut plan, m);
+        Some(plan)
+    }
+
+    /// The pieces are to be broken out before this program runs.
+    pub fn is_rework(&self) -> bool {
+        self.ops.first().is_some_and(|o| o.rework)
+    }
+}
+
+/// Whether the name of a program may end so: never like the number of another one.
+pub fn is_rework_suffix(s: &str) -> bool {
+    s.starts_with(|c: char| c.is_ascii_alphabetic() || matches!(c, '_' | '-')) && s.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-'))
 }
 
 /// Sheet thickness of a face: the mounting plate, a mounting plane or the enclosure's
@@ -122,7 +146,7 @@ enum Round {
 
 impl Builder<'_> {
     fn push(&mut self, item: u64, tool: Option<&Tool>, pos: P, kind: OpKind) {
-        self.ops.push(Operation { seq: 0, item, tool: tool.map(|t| t.number), pos, kind, tabs: Vec::new() });
+        self.ops.push(Operation { seq: 0, item, tool: tool.map(|t| t.number), pos, kind, tabs: Vec::new(), rework: false });
     }
 
     fn manual(&mut self, item: u64, pos: P, what: String, name: &str) {
@@ -480,6 +504,7 @@ pub fn estimate(plan: &mut Plan, m: &Machine) {
         travel += at.dist(first);
         at = first;
         hits += o.kind.hits();
+        let mut path = 0.0;
         match &o.kind {
             OpKind::Nibble { hits } => {
                 for w in hits.windows(2) {
@@ -489,18 +514,19 @@ pub fn estimate(plan: &mut Plan, m: &Machine) {
             }
             OpKind::MillCircle { diameter } => {
                 let r = m.tool_by_number(o.tool.unwrap()).map(|t| (diameter - t.diameter) / 2.0).unwrap_or(0.0);
-                milled += std::f32::consts::TAU * r.max(0.0);
+                path = std::f32::consts::TAU * r.max(0.0);
             }
             OpKind::MillRect { w, h } => {
                 let d = m.tool_by_number(o.tool.unwrap()).map(|t| t.diameter).unwrap_or(0.0);
-                milled += 2.0 * ((w - d).max(0.0) + (h - d).max(0.0));
+                path = 2.0 * ((w - d).max(0.0) + (h - d).max(0.0));
             }
-            OpKind::MillContour { path, .. } => milled += contour::length(path),
+            OpKind::MillContour { path: moves, .. } => path = contour::length(moves),
             _ => {}
         }
-        // Over a tab the tool goes at rapid speed.
-        let lifted: f32 = o.tabs.iter().map(|[from, to]| to - from).sum();
-        milled -= lifted;
+        // Over a tab the tool goes at rapid speed; in a rework it does so between them.
+        let tabs: f32 = o.tabs.iter().map(|[from, to]| to - from).sum();
+        let (cut, lifted) = if o.rework { (tabs, path - tabs) } else { (path - tabs, tabs) };
+        milled += cut;
         travel += lifted;
     }
     travel += at.dist(p(0.0, 0.0));

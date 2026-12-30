@@ -1,0 +1,1 @@
+- **Objects of macro boxes:** the selection can be added to a placed macro box and taken out of it in the list *Macro boxes* of the Macros pane, which also has a filter. Commands: `set_macro_box_items`, and `remove_macro_boxes` for one box, the boxes of a macro or all; `list_macro_boxes` gives the ids of the items.

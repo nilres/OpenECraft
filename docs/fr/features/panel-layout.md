@@ -300,6 +300,17 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   --only_kinds --only_items --with_enclosure --freeze`.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
 
+## Disposer, serrer et insérer
+
+Les propriétés d'implantation de plusieurs éléments sélectionnés les alignent, les répartissent
+régulièrement et les **serrent** : côte à côte vers la gauche, la droite, le haut ou le bas, avec un
+écart. L'élément extrême de ce côté reste en place, et les éléments de rangées différentes sont serrés
+rangée par rangée. *Insérer entre* allonge ou raccourcit les rails, goulottes et jeux de barres
+sélectionnés, aux deux extrémités, jusqu'à la goulotte la plus proche sur leur chemin, sinon jusqu'au bord,
+avec un écart ; ce qui est monté dessus reste où il est. *Longueur* donne à tous une seule longueur. La
+commande est `arrange_panel_items` avec les actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`,
+`fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (une seule extrémité) et `length`.
+
 ## Contrôles de collision et de limites
 
 Chevauchements, hors de la plaque, trop profond pour l'armoire compte tenu d'un
@@ -423,7 +434,9 @@ opération ; un trou d'un diamètre lisse (`Mounting holes: Ø6: …`) là où l
 reçoit des trous taraudés est un *Trou de passage*. Une page *Plan de perçage* d'une armoire (*Nouvelle page de plan de
 perçage*, `add_page kind=drilling enclosure=+CAB1`) dessine ses faces avec leurs trous
 et découpes à une même échelle, cotées depuis ce coin, avec à côté les types de trous et
-de découpes et leur nombre.
+de découpes et leur nombre. Le rapport *Légende des découpes* (`cutout_legend`)
+ne liste que les découpes, chacune avec sa lettre sur cette page, sa forme, son milieu depuis le coin inférieur gauche de la
+face, sa largeur et sa hauteur avant la rotation, le rayon d'angle, la rotation et l'élément auquel elle sert ; un contour libre a la taille de son rectangle englobant.
 
 Une porte double (voir [Porte de l'armoire](#porte-de-larmoire)) est percée vantail par
 vantail : le rapport, la page et les *Données CN* prennent chaque vantail comme une tôle
@@ -477,6 +490,13 @@ partir desquelles un bord en reçoit une, deux ou trois (`machining_strategy tab
 L'outil est relevé au-dessus de chaque attache, qui a donc l'épaisseur de la tôle. Un quart de cercle
 compte comme un bord. Si une ou deux attaches seulement retenaient une chute, chacun de leurs bords en reçoit une de plus, pour qu'elle ne bascule pas. Le plan et le volet comptent les attaches (`tabs`), qui s'enlèvent à la main, et
 nomment une découpe qui n'a pas de place pour une attache. Les découpes grignotées n'en reçoivent pas.
+
+*Programme de reprise* fait un second programme pour chacun qui laisse des attaches (`machining_strategy
+rework=true`, `cnc_program rework=true`). Il ne fraise que là où étaient les attaches, de sorte qu'aucun
+reste n'est à limer. **Il coupe les attaches, donc une pièce encore dans la tôle se libère :
+détachez-la ou tenez-la d'abord.** Le programme s'arrête pour cela avant de commencer, et le volet le dit. Son nom se termine par `_rework`, ou comme vous le fixez. Un modèle a besoin d'une section
+`[rework]` avec l'arrêt, et le plan dit quand il n'en a pas. Les poinçonneuses et les listes CSV n'ont pas
+de reprise.
 
 Une machine dont la commande demande autre chose reçoit son propre format de programme : *Modèle
 propre* comme format (`set_cnc_machine dialect=template template="…"`), qui commence par le format ISO
@@ -570,6 +590,16 @@ ventilateurs et les climatiseurs les atténuent.
 
 ![Carte thermique d'une plaque de montage à côté du calcul de climatisation de l'armoire](../../images/heat-map.png)
 
+Les contrôles de l'implantation comparent aussi la puissance dissipée des moitiés haute
+et basse de l'armoire, quelle que soit la face des appareils ; un appareil à cheval sur le
+milieu compte dans les deux selon sa hauteur. Un écart de 25 % de leur somme ou plus est
+signalé comme *Inégal*, avec les appareils de la moitié qui dissipe le plus, sauf si la puissance
+échauffe l'armoire de moins de 1 K. La limite est
+*Écart des moitiés inférieur à* sous *Contrôles d'implantation* (`panel_rules --loss_difference 30`,
+0 : non contrôlé). Sans puissance dissipée, avec des appareils sans données ou avec une
+puissance supplémentaire, qui n'a pas de place, le résultat est *Non vérifié* au lieu de
+*Régulier*. `panel_thermal` donne aussi ces valeurs.
+
 ## Poids
 
 Dans les propriétés de l'armoire, *Poids total* : le poids des pièces propres de
@@ -584,8 +614,15 @@ poids et les éléments sans article comptent pour 0 kg et sont listés sous la 
 de même qu'une armoire sans article. Le
 poids est recalculé quand un article d'un appareil de l'armoire change. La commande
 `enclosure_weight` donne la même valeur. La visserie, les entretoises des rails, les
-supports de jeux de barres ainsi que les fils et câbles à l'intérieur ne sont pas comptés, et un appareil placé dans plusieurs
+supports de jeux de barres et les tuyaux ne sont pas comptés, et un appareil placé dans plusieurs
 armoires compte entièrement dans chacune.
+
+Les barres de cuivre fabriquées pour l'armoire comptent avec leur volume, sans
+leurs trous. Les fils et câbles routés comptent avec leur longueur dans l'armoire :
+un fil avec le poids de l'article que nomme son point de définition, un câble avec sa
+propriété *Poids du câble* (kg/km), sinon avec son article. Le poids d'un article vendu au mètre est
+celui d'un mètre. Rien n'est estimé : les fils et câbles sans poids comptent pour 0 kg, leur
+nombre et leur longueur figurent sous la valeur. Ce qui n'est pas routé n'est pas compté.
 
 ## Armoires juxtaposées
 

@@ -698,4 +698,20 @@ pub(super) const ROWS: &[Row] = &[
     r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
     // A text typed before the automatic cross references of a function (F07.5, `references::manual`).
     r("function.manual_cross_reference", tr_const!("Manual cross reference"), Function, General, MultiLine, ""),
+    // What the last import of the PLC tool's data did not have any more (F10.7, `plc::marks`).
+    r("plc.marked_for_deletion", tr_const!("Marked for deletion"), PlcPoint, Plc, Bool, ""),
+    r("device.marked_for_deletion", tr_const!("Marked for deletion"), Device, Plc, Bool, ""),
+    // The data of the bus ports a function shows, to be written beside it (F10.3, `plc_hw::ports_shown`).
+    r("function.bus_system", tr_const!("Bus system"), Function, Plc, Text, "").ro(),
+    r("function.bus_network", tr_const!("Physical network"), Function, Plc, Text, "").ro(),
+    r("function.bus_address", tr_const!("Bus address"), Function, Plc, Text, "").ro(),
+    r("function.bus_subnet_mask", tr_const!("Subnet mask"), Function, Plc, Text, "").ro(),
+    r("function.bus_interface", tr_const!("Bus interface"), Function, Plc, Text, "").ro(),
+    r("function.bus_logical_network", tr_const!("Logical network"), Function, Plc, Text, "").ro(),
+    // A second cross-section in another unit, typed in beside the first, and the cable in short (F09.1, F09.10).
+    r("cable.alternative_cross_section", tr_const!("Alternative cross-section"), Cable, General, Text, ""),
+    r("cable.size", tr_const!("Cores and cross-section"), Cable, General, Text, "").ro(),
+    r("cable.type_size", tr_const!("Type, cores and cross-section"), Cable, General, Text, "").ro(),
+    r("cable.size_length", tr_const!("Cores, cross-section and length"), Cable, General, Text, "").ro(),
+    r("cable.type_size_length", tr_const!("Type, cores, cross-section and length"), Cable, General, Text, "").ro(),
 ];

@@ -461,19 +461,28 @@ pub fn reset_property(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, ke
     true
 }
 
-/// Makes a scheme the default of a symbol variant (empty `scheme_name`: none).
-pub fn set_default(prj: &mut Project, symbol: &str, scheme_name: &str) -> Result<(), String> {
-    let symbol = crate::symlib::library_key(symbol.trim());
-    if prj.symbol(symbol).is_none() {
-        return Err(tr_fmt!("Unknown symbol: {}", symbol));
+/// Makes a scheme the default of a symbol, or of the drawn variant alone that `symbol` names (`user:lamp?variant=B`); an
+/// empty `scheme_name`: none, a variant then has that of its symbol. Gives the key it is kept under.
+pub fn set_default(prj: &mut Project, symbol: &str, scheme_name: &str) -> Result<String, String> {
+    use crate::symlib::{inputs, variants};
+    let letter = inputs::values_of(symbol.trim()).remove(variants::INPUT);
+    let library = crate::symlib::library_key(symbol.trim());
+    if prj.symbol(library).is_none() {
+        return Err(tr_fmt!("Unknown symbol: {}", library));
     }
+    let of_variant = match (letter, crate::symlib::library_symbol(prj, library)) {
+        (Some(letter), Some(u)) => Some(variants::named_key(library, &variants::placeable_letter(u, &letter)?)),
+        (Some(letter), None) => return Err(tr_fmt!("The symbol has no variant {}", letter)),
+        (None, _) => None,
+    };
+    let symbol = of_variant.as_deref().unwrap_or(library);
     if scheme_name.is_empty() {
         prj.property_db.symbol_schemes.remove(symbol);
     } else {
         let id = scheme(prj, scheme_name).map(|s| scheme_id(prj, s)).ok_or_else(|| tr_fmt!("Unknown scheme: {}", scheme_name))?;
         prj.property_db.symbol_schemes.insert(symbol.into(), id);
     }
-    Ok(())
+    Ok(symbol.to_string())
 }
 
 /// The ID of the scheme the reference `r` (ID or name) names.
