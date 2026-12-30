@@ -133,20 +133,15 @@ const KEPT_NUMBERS: &[&str] = &[
     "TB.A//B",
     "TB.A\\B",
     "/TB.X",
-    ".",
-    "..",
 ];
 
 #[test]
 fn a_slash_in_the_part_number_is_kept() {
     for number in KEPT_NUMBERS {
         assert!(number_problems(number).is_empty(), "{number}");
-        // `.` has an empty rest after the first `.`, so it cannot be a shared catalog number.
-        if number.split_once('.').is_some_and(|(_, rest)| !rest.is_empty()) || !number.contains('.') {
-            let part = numbered(number);
-            assert_eq!(problems(&part, &[], true), Vec::<String>::new(), "{number}");
-            assert_eq!(check_parts(std::slice::from_ref(&part), true), Vec::new(), "{number}");
-        }
+        let part = numbered(number);
+        assert_eq!(problems(&part, &[], true), Vec::<String>::new(), "{number}");
+        assert_eq!(check_parts(std::slice::from_ref(&part), true), Vec::new(), "{number}");
         let stem = crate::part_file::stem(number);
         let parts: Vec<&str> = stem.split('/').collect();
         assert_eq!(parts.len(), 2, "{number}: {stem}");
@@ -222,7 +217,7 @@ fn a_malformed_part_number_is_an_error() {
     assert!(missing.iter().any(|f| f.contains("part number is missing")), "{missing:?}");
     let blank = problems(&Part { number: "   ".into(), ..good() }, &[], true);
     assert!(blank.iter().any(|f| f.contains("part number is missing")), "{blank:?}");
-    for (number, text) in [("TB.LNPG/\nM63", "control character"), (" TB.LNPG/M63", "blanks"), ("TB.LNPG/M63 ", "blanks")] {
+    for (number, text) in [(".", "dots only"), ("..", "dots only"), ("TB.LNPG/\nM63", "control character"), (" TB.LNPG/M63", "blanks"), ("TB.LNPG/M63 ", "blanks")] {
         let found = problems(&Part { number: number.into(), ..good() }, &[], true);
         assert!(found.iter().any(|f| f.contains(text)), "{number:?}: {found:?}");
         assert!(!number_problems(number).is_empty(), "{number:?}");

@@ -222,7 +222,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   und ein Import lehnt eine Datei ab, die eine Artikelnummer doppelt enthält. Ein `/` in
   der Nummer bleibt (`TB.LNPG/M63`, `PXC.0825670:/`; `PXC.0825670` und `PXC.0825670:/` sind zwei Artikel); ein `\`, ein `/` am Anfang oder
   Ende, `//` und ein Pfadsegment `.` oder `..` bleiben ebenfalls, weil die Artikeldatei
-  sie als `%XX` schreibt. Eine leere Nummer, ein Steuerzeichen und Leerzeichen am
+  sie als `%XX` schreibt. Eine leere Nummer, eine nur aus Punkten, ein Steuerzeichen und Leerzeichen am
   Anfang oder Ende werden abgelehnt. Hat der Hersteller einen bekannten Code,
   beginnt die Nummer mit diesem Code. Ein Server der gemeinsamen Artikel verlangt außerdem
   eine Bestellnummer und eine Typnummer, und die Nummer ist dieses Präfix, ein Punkt und

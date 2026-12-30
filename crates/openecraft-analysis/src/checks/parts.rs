@@ -24,6 +24,7 @@ const PROPERTIES: &[&str] = &[
     tr_const!("Part {}: the power '{}' needs its unit, e.g. {}"),
     tr_const!("Part {}: the datasheet '{}' is neither a web address nor a file of the part"),
     tr_const!("Part {}: the archive address '{}' is no web address (http, https)"),
+    tr_const!("Part {}: the part number '{}' consists of dots only"),
     tr_const!("Part {}: the part number '{}' holds a control character"),
     tr_const!("Part {}: the part number '{}' starts or ends with blanks"),
     tr_const!("Part {}: the current '{}' is far above power over voltage (about {} A): an inrush current?"),

@@ -575,8 +575,9 @@ async fn part_numbers_and_successors_are_checked() {
     assert_eq!(put("TB.LNPG%2F..%2FM63", r#"{"number": "TB.LNPG/../M63", "manufacturer": "ACME"}"#).await.0, StatusCode::CREATED);
     assert_eq!(put("TB.LNPG%2F%2FM63", r#"{"number": "TB.LNPG//M63", "manufacturer": "ACME"}"#).await.0, StatusCode::CREATED);
     assert_eq!(put("PXC.0825670%3A%2F", r#"{"number": "PXC.0825670:/", "manufacturer": "ACME"}"#).await.0, StatusCode::CREATED);
-    assert_eq!(put("%2E", r#"{"number": ".", "manufacturer": "ACME"}"#).await.0, StatusCode::CREATED);
-    assert_eq!(put("%2E%2E", r#"{"number": "..", "manufacturer": "ACME"}"#).await.0, StatusCode::CREATED);
+    // No client could ask for it: `..` in an address is the folder above.
+    assert_eq!(put("%2E", r#"{"number": "."}"#).await.0, StatusCode::BAD_REQUEST);
+    assert_eq!(put("%2E%2E", r#"{"number": ".."}"#).await.0, StatusCode::BAD_REQUEST);
     assert_eq!(put("TB.LNPG%0AM63", "{\"number\": \"TB.LNPG/\\nM63\"}").await.0, StatusCode::BAD_REQUEST);
     assert_eq!(put("TEST-1", r#"{"manufacturer": "ACME"}"#).await.0, StatusCode::CREATED);
     // Only the case differs from an existing part.

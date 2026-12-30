@@ -535,6 +535,7 @@ Ids of interruption points	ID точек разрыва
 Ids of page items	Идентификаторы элементов листов
 Ids of symbols and connection symbols (default: all symbols of the page)	Id символов и символов соединений (по умолчанию: все символы страницы)
 Ids of the kept content (default: all of it)	Id сохранённого содержимого (по умолчанию: всё)
+Ids of the pages to move, instead of or beside their names	ID перемещаемых страниц, вместо имён или вместе с ними
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Освещённость на рабочей плоскости, которой должно достигать поле, в lx; без указания: требуемая помещению
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Освещённость снаружи, которой достигает половина светлых часов года, в lx; 0: неизвестна
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Освещённость под открытым пасмурным небом в lx, больше 0 (по умолчанию 10000)
@@ -789,6 +790,7 @@ Moves an air-termination rod, changes its height, renames or removes it	Пере
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Перемещает корпус или помещение в порядке дерева корпусов и помещений: до или после другого (корпус в ряду — внутри ряда с новой стыковкой или вместе с рядом; помещение — среди помещений, на уровень другого)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Перемещает один конец провода: он отсоединяется от того, к чему подключён, и подключается к тому, чего касается; провод остаётся прямоугольным
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Перемещает или поворачивает наблюдателя помещения или изменяет его имя или высоту глаз
+Moves pages to another structure, e.g. another function or location, in one step	Перемещает страницы в другую структуру, например в другую функцию или место, за один шаг
 Moves symbols, wires and texts; connected wire ends follow	Перемещает символы, провода и тексты; подключённые концы проводов следуют за ними
 Moves the page before this page of its section (or of the section given)	Перемещает лист перед этим листом его раздела (или указанного раздела)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Перемещает раздел перед этим разделом его родительского раздела (или указанного); раздел сохраняет свой номер, если он там не занят (перенумерация: renumber_pages sections)
@@ -846,6 +848,7 @@ Navigators and lists of objects as definitions	Навигаторы и спис�
 New corners of the outline in mm	Новые углы контура в мм
 New device tag	Новое обозначение устройства
 New identifier	Новый идентификатор
+New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Новый идентификатор страниц в этом аспекте структуры; пусто: нет; не указано: остаётся
 New name (the wires of the class keep it)	Новое имя (провода класса сохраняют его)
 New name of the title block	Новое имя основной надписи
 New page name	Новое имя листа
@@ -1013,6 +1016,7 @@ Page template (list_page_templates) instead of kind	Шаблон листа (lis
 Page to move it to (default: its page)	Лист, на который переместить (по умолчанию: его лист)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
+Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Страницы, номер которых занят в новой структуре, получают там следующий свободный; без этого перемещение отклоняется (по умолчанию false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Листы с суффиксом (3.a) остаются подлистами предыдущего листа (по умолчанию true)
 Panel layout checks	Проверки компоновки шкафа
 Panel manufacturing	Изготовление шкафов
@@ -1118,7 +1122,6 @@ Programs	Программы
 Progress (%)	Ход выполнения (%)
 Project checks	Проверки проекта
 Project exports	Экспорт проекта
-Project imports	Импорт проектов
 Project languages, dictionary and translations	Языки проекта, словарь и переводы
 Project reports	Отчёты проекта
 Project statistics	Статистика проекта
@@ -1470,6 +1473,7 @@ The definition as JSON with its name (snake_case) and title: root (device, page,
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Определение в формате JSON с именем (snake_case) и заголовком: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load или assembly), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (шаг из list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Определение в формате JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load или assembly), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
+The devices on the pages get the new structure too (default true)	Устройства на страницах тоже получают новую структуру (по умолчанию true)
 The drawing as DXF text	Чертёж как текст DXF
 The end: from or to	Конец: from или to
 The feedback (CSV with header or JSON)	Обратная связь (CSV со строкой заголовка или JSON)
@@ -1497,6 +1501,7 @@ The number of copies must be between 1 and 100	Число копий должн�
 The number of cores must be from 1 to 60	Число жил должно быть от 1 до 60
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядоченные стандарты проекта, в которых ищутся элементы библиотеки, от первого совпадения до General
 The page is released	Лист выпущен
+The pages to move (names separated by commas)	Перемещаемые страницы (имена через запятую)
 The plinth height must not be negative	Высота цоколя не может быть отрицательной
 The plot frame {} is in use	Рамка листа {} используется
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Рамка листа {} используется листами {}: после этого изменения её не было бы ни в одном стандарте проекта

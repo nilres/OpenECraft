@@ -91,6 +91,7 @@ pub const TEXTS: &[&str] = &[
     TWICE,
     CASE,
     FILE_CLASH,
+    DOTS,
     CONTROL,
     BLANKS,
     CURRENT_POWER,
@@ -136,6 +137,7 @@ const DISCREPANCY_DATE: &str = "the retrieval date '{}' is no date (YYYY-MM-DD)"
 const TWICE: &str = "the part number '{}' is given twice";
 const CASE: &str = "the part number '{}' differs from '{}' only in case";
 const FILE_CLASH: &str = "the part numbers '{}' and '{}' would have the same file";
+const DOTS: &str = "the part number '{}' consists of dots only";
 const CONTROL: &str = "the part number '{}' holds a control character";
 const BLANKS: &str = "the part number '{}' starts or ends with blanks";
 const CURRENT_POWER: &str = "the current '{}' is far above power over voltage (about {} A): an inrush current?";
@@ -521,8 +523,9 @@ fn consistency_problems(part: &Part) -> Vec<(&'static str, Vec<String>)> {
 /// it can. Manufacturer numbers may hold `/`, `\`, a leading or trailing `/`, `//` and
 /// segments `.` or `..` (`PXC.0825670:/`, `PXC.SAC-4P-M12MS-M8FS SH BK/.../.`);
 /// [`crate::part_file::stem`] writes those characters as `%XX` in the file name. A
-/// control character and blanks at the ends are not allowed. An empty number is refused
-/// by [`problems`] as a missing number.
+/// control character and blanks at the ends are not allowed, nor dots alone: `..` as the
+/// last part of an address means the folder above it, so no client could ask a server for
+/// that part. An empty number is refused by [`problems`] as a missing number.
 pub fn number_problems(number: &str) -> Vec<(&'static str, Vec<String>)> {
     let mut out = Vec::new();
     let arg = vec![number.to_string()];
@@ -530,7 +533,10 @@ pub fn number_problems(number: &str) -> Vec<(&'static str, Vec<String>)> {
         out.push((BLANKS, arg.clone()));
     }
     if number.chars().any(char::is_control) {
-        out.push((CONTROL, arg));
+        out.push((CONTROL, arg.clone()));
+    }
+    if !number.is_empty() && number.chars().all(|c| c == '.') {
+        out.push((DOTS, arg));
     }
     out
 }
