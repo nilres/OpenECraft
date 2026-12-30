@@ -601,6 +601,7 @@ Page name as shown by list_pages	Sidenavn som vist af list_pages
 Page name as shown by list_pages (default: all pages)	Sidenavn som vist af list_pages (standard: alle sider)
 Page name {} is used more than once: cross references are ambiguous	Sidenavnet {} bruges mere end én gang: krydsreferencer er tvetydige
 Page names, separated by ','	Sidenavne adskilt af ','
+Page numbers already used there: {}	Sidenumre, der allerede bruges der: {}
 Page properties	Sideegenskaber
 Page templates	Sideskabeloner
 Page to put it under	Side, den lægges under

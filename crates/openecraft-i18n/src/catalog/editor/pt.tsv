@@ -1245,6 +1245,7 @@ Generic	Genérico
 German zones (DIN 18015-3)	Zonas alemãs (DIN 18015-3)
 Getting started	Primeiros passos
 Give new ID	Dar novo ID
+Give these pages the next free numbers	Dar a estas páginas os próximos números livres
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Dá aos dispositivos cujas letras não estão de acordo o código da sua classe (todas as suas funções); um identificador já ocupado recebe o próximo número
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Dá à pasta de projeto um novo ID de projeto, p. ex. a uma pasta copiada à mão que deve ser um projeto próprio
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Dá às janelas da sala escolhida uma persiana comum, abaixa ou levanta suas persianas ou as remove; a luz do dia em um momento é calculada com elas
@@ -1740,11 +1741,13 @@ Move right in the 3D view (held)	Mover para a direita na vista 3D (manter pressi
 Move selection by	Mover seleção em
 Move selection by…	Mover seleção em…
 Move the devices of this page into the new structure	Mover os dispositivos desta página para a nova estrutura
+Move the devices on these pages into the new structure	Mover os dispositivos destas páginas para a nova estrutura
 Move the selection or the keyboard cursor down by one increment	Mover a seleção ou o cursor do teclado um incremento para baixo
 Move the selection or the keyboard cursor left by one increment	Mover a seleção ou o cursor do teclado um incremento para a esquerda
 Move the selection or the keyboard cursor right by one increment	Mover a seleção ou o cursor do teclado um incremento para a direita
 Move the selection or the keyboard cursor up by one increment	Mover a seleção ou o cursor do teclado um incremento para cima
 Move to section	Mover para a seção
+Move to structure	Mover para a estrutura
 Move to window	Mover para a janela
 Move up	Mover para cima
 Move up in the 3D view (held)	Subir na vista 3D (manter pressionado)
@@ -1754,6 +1757,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Recua
 Moves forward	Avança
 Moves to the top level as page {}	Vai para o nível superior como página {}
+Moves to {}	Passa para {}
 Moves to {} as page {}	Vai para {} como página {}
 Moving	Mover
 Multi-line	Multifilar
@@ -1849,6 +1853,7 @@ New, empty placement scheme	Novo esquema de posicionamento vazio
 Newer in the project	Mais recente no projeto
 Newer in the target	Mais recente no destino
 Newer version: {}	Versão mais recente: {}
+New…	Novo…
 Next free contact numbers on this device	Próximos números de contato livres neste dispositivo
 Next handle of the layout item being moved or placed	Próximo ponto de fixação do elemento de layout que é movido ou posicionado
 Next item	Próximo item
@@ -3897,6 +3902,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} dispositivos adicionados
 {} devices do not fit	{} dispositivos não estão de acordo
 {} devices get a new tag	{} dispositivos recebem um novo identificador
+{} devices keep their structure, as their new tags are used already: {}	{} dispositivos mantêm a sua estrutura, pois as novas identificações já são usadas: {}
 {} devices placed, {} wires routed ({} m)	{} dispositivos posicionados, {} fios roteados ({} m)
 {} devices renamed	{} dispositivos renomeados
 {} differences to {}	{} diferenças em relação a {}

@@ -706,6 +706,7 @@ Page name as shown by list_pages (a mounting layout takes the panel layout of th
 Page name as shown by list_pages (default: all pages)	Sivun nimi sellaisena kuin list_pages sen näyttää (oletus: kaikki sivut)
 Page name {} is used more than once: cross references are ambiguous	Sivun nimeä {} käytetään useammin kuin kerran: ristiviittaukset ovat moniselitteisiä
 Page names, separated by ','	Sivujen nimet merkillä ',' erotettuina
+Page numbers already used there: {}	Siellä jo käytössä olevat sivunumerot: {}
 Page properties	Sivun ominaisuudet
 Page templates	Sivumallit
 Page to put it under	Sivu, jonka alle se sijoitetaan

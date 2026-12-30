@@ -1245,6 +1245,7 @@ Generic	Obecné
 German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
 Give new ID	Přidělit nové ID
+Give these pages the next free numbers	Dát těmto stránkám další volná čísla
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Přidělí složce projektu nové ID projektu, např. ručně zkopírované složce, která má být samostatným projektem
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Přiřadí oknům vybrané místnosti běžné stínění, spustí nebo zvedne jejich stínění nebo je odebere; denní světlo v určitém okamžiku se počítá s nimi
@@ -1740,11 +1741,13 @@ Move right in the 3D view (held)	Pohyb doprava v 3D pohledu (držet)
 Move selection by	Posunout výběr o
 Move selection by…	Posunout výběr o…
 Move the devices of this page into the new structure	Přesunout přístroje této stránky do nové struktury
+Move the devices on these pages into the new structure	Přesunout přístroje na těchto stránkách do nové struktury
 Move the selection or the keyboard cursor down by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok dolů
 Move the selection or the keyboard cursor left by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok doleva
 Move the selection or the keyboard cursor right by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok doprava
 Move the selection or the keyboard cursor up by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok nahoru
 Move to section	Přesunout do oddílu
+Move to structure	Přesunout do struktury
 Move to window	Přesunout do okna
 Move up	Posunout nahoru
 Move up in the 3D view (held)	Pohyb nahoru v 3D pohledu (držet)
@@ -1754,6 +1757,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Pohybuje se zpět
 Moves forward	Pohybuje se vpřed
 Moves to the top level as page {}	Přejde na nejvyšší úroveň jako stránka {}
+Moves to {}	Přejde do {}
 Moves to {} as page {}	Přejde do {} jako stránka {}
 Moving	Přesouvání
 Multi-line	Vícepólové
@@ -1849,6 +1853,7 @@ New, empty placement scheme	Nové prázdné schéma umístění
 Newer in the project	Novější v projektu
 Newer in the target	Novější v cíli
 Newer version: {}	Novější verze: {}
+New…	Nový…
 Next free contact numbers on this device	Další volná čísla kontaktů na tomto přístroji
 Next handle of the layout item being moved or placed	Další úchopový bod přesouvaného nebo umísťovaného prvku rozvržení
 Next item	Další prvek
@@ -3897,6 +3902,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	Přidáno {} přístrojů
 {} devices do not fit	Neodpovídající přístroje: {}
 {} devices get a new tag	Nové označení dostane {} přístrojů
+{} devices keep their structure, as their new tags are used already: {}	{} přístrojů si ponechá strukturu, protože jejich nová označení se již používají: {}
 {} devices placed, {} wires routed ({} m)	Umístěno přístrojů: {}, vedeno vodičů: {} ({} m)
 {} devices renamed	Přejmenováno {} přístrojů
 {} differences to {}	Rozdíly oproti {1}: {0}

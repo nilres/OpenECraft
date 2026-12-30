@@ -535,6 +535,7 @@ Ids of interruption points	Megszakítási pontok azonosítói
 Ids of page items	Oldalelemek azonosítói
 Ids of symbols and connection symbols (default: all symbols of the page)	Szimbólumok és kapcsolati szimbólumok azonosítói (alapértelmezés: a lap minden szimbóluma)
 Ids of the kept content (default: all of it)	A megőrzött tartalom azonosítói (alapértelmezés: az összes)
+Ids of the pages to move, instead of or beside their names	Az áthelyezendő oldalak azonosítói, a nevek helyett vagy mellett
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	A mezőnek elérendő megvilágítás a munkasíkon lx-ben; megadás nélkül: amit a helyiség előír
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	A kinti megvilágítás, amelyet egy év nappali óráinak fele elér, lx-ben; 0: nem ismert
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Megvilágítás nyílt, borult ég alatt lx-ben, 0 fölött (alapérték 10000)
@@ -789,6 +790,7 @@ Moves an air-termination rod, changes its height, renames or removes it	Áthelye
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Áthelyez egy szekrényt vagy helyiséget a szekrények és helyiségek fájának sorrendjében: egy másik elé vagy mögé (a sorolt szekrényt a szekrénysorán belül, újra sorolva, vagy a szekrénysorral együtt; a helyiséget a helyiségek között, a másik szintjére)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Egy vezeték egyik végét mozgatja: leválik arról, amihez csatlakozik, és csatlakozik ahhoz, amibe ütközik; a vezeték derékszögű marad
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Egy helyiség megfigyelőjét mozgatja vagy forgatja, vagy megváltoztatja a nevét vagy a szemei magasságát
+Moves pages to another structure, e.g. another function or location, in one step	Oldalakat helyez át másik struktúrába, pl. másik funkcióba vagy helyre, egy lépésben
 Moves symbols, wires and texts; connected wire ends follow	Szimbólumokat, vezetékeket és szövegeket mozgat; a csatlakozó vezetékvégek követik
 Moves the page before this page of its section (or of the section given)	Áthelyezi az oldalt a szakasza (vagy a megadott szakasz) ezen oldala elé
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Áthelyezi a szakaszt a szülője (vagy a megadott szülő) ezen szakasza elé; a szakasz megtartja a számát, hacsak az ott nem foglalt (újraszámozás: renumber_pages sections)
@@ -846,6 +848,7 @@ Navigators and lists of objects as definitions	Navigátorok és objektumlisták 
 New corners of the outline in mm	A körvonal új sarkai mm-ben
 New device tag	Új készülékazonosító
 New identifier	Új azonosító
+New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Az oldalak új azonosítója a struktúra ezen aspektusában; üres: nincs; elhagyva: marad
 New name (the wires of the class keep it)	Új név (az osztály vezetékei megtartják)
 New name of the title block	A szövegmező új neve
 New page name	Új oldalnév
@@ -1013,6 +1016,7 @@ Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templ
 Page to move it to (default: its page)	Az oldal, ahová át kell helyezni (alapértelmezés: a saját oldala)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A(z) {} oldal nem veheti fel a(z) {} oldaltípust: nem a fajtája típusán alapul ({})
 Page {} holds functions, which a graphic page type does not take: {}	A(z) {} oldal funkciókat tartalmaz, amelyeket grafikus oldaltípus nem fogad: {}
+Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Azok az oldalak, amelyek száma az új struktúrában foglalt, ott a következő szabadot kapják; enélkül az áthelyezés elutasításra kerül (alapértelmezés: false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Az utótaggal rendelkező oldalak (3.a) az előző oldal aloldalai maradnak (alapértelmezés: true)
 Panel layout checks	Szekrényelrendezési ellenőrzések
 Panel manufacturing	Szekrénygyártás
@@ -1470,6 +1474,7 @@ The definition as JSON with its name (snake_case) and title: root (device, page,
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	A definíció JSON-ként a nevével (snake_case) és címével: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load vagy assembly), filter, each, sorts (format, descending) és columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a list_report_steps egyik lépése)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	A definíció JSON-ként: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load vagy assembly), filter, each, sorts (format, descending) és columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	A készülékek nem férnek el a(z) {} sínen
+The devices on the pages get the new structure too (default true)	Az oldalakon lévő készülékek is megkapják az új struktúrát (alapértelmezés: true)
 The drawing as DXF text	A rajz DXF-szövegként
 The end: from or to	A vég: from vagy to
 The feedback (CSV with header or JSON)	A visszajelzés (CSV fejléccel vagy JSON)
@@ -1497,6 +1502,7 @@ The number of copies must be between 1 and 100	A másolatok száma 1 és 100 kö
 The number of cores must be from 1 to 60	Az erek száma 1 és 60 között legyen
 The ordered standards of the project that library items are looked up in, first match down to General	A projekt rendezett szabványai, amelyekben a könyvtárelemeket keresik, az első találattól a General-ig
 The page is released	Az oldal kiadva
+The pages to move (names separated by commas)	Az áthelyezendő oldalak (nevek vesszővel elválasztva)
 The plinth height must not be negative	A lábazat magassága nem lehet negatív
 The plot frame {} is in use	A(z) {} rajzkeret használatban van
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	A(z) {} rajzkeretet a(z) {} oldalak használják: e módosítás után a projekt egyik szabványában sem lenne meg

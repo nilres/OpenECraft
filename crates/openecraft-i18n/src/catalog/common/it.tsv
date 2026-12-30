@@ -601,6 +601,7 @@ Page name as shown by list_pages	Nome pagina come mostrato da list_pages
 Page name as shown by list_pages (default: all pages)	Nome della pagina come mostrato da list_pages (predefinito: tutte le pagine)
 Page name {} is used more than once: cross references are ambiguous	Il nome di pagina {} è usato più volte: i riferimenti incrociati sono ambigui
 Page names, separated by ','	Nomi delle pagine, separati da ','
+Page numbers already used there: {}	Numeri di pagina già usati lì: {}
 Page properties	Proprietà pagina
 Page templates	Modelli di pagina
 Page to put it under	Pagina sotto cui posizionarlo

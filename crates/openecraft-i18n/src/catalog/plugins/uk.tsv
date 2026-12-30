@@ -535,6 +535,7 @@ Ids of interruption points	ID точок розриву
 Ids of page items	Ідентифікатори елементів сторінок
 Ids of symbols and connection symbols (default: all symbols of the page)	Id символів і символів з'єднань (типово: усі символи сторінки)
 Ids of the kept content (default: all of it)	Id збереженого вмісту (типово: увесь)
+Ids of the pages to move, instead of or beside their names	ID сторінок для переміщення, замість імен або разом з ними
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Освітленість на робочій площині, яку має досягати поле, в lx; без: що вимагає приміщення
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Зовнішня освітленість, яку досягає половина світлових годин року, в lx; 0: невідомо
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Освітленість під відкритим похмурим небом у lx, більше 0 (типово 10000)
@@ -789,6 +790,7 @@ Moves an air-termination rod, changes its height, renames or removes it	Пере
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Переміщує корпус або приміщення в порядку дерева корпусів і приміщень: перед іншим або після нього (корпус у ряду — в межах ряду з новим з’єднанням або разом із рядом; приміщення — серед приміщень, на поверх іншого)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Переміщує один кінець проводу: він від'єднується від того, до чого підключений, і підключається до того, чого торкається; провід залишається прямокутним
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Переміщує або повертає спостерігача приміщення або змінює його назву чи висоту його очей
+Moves pages to another structure, e.g. another function or location, in one step	Переміщує сторінки до іншої структури, наприклад іншої функції чи місця, за один крок
 Moves symbols, wires and texts; connected wire ends follow	Переміщує символи, проводи й тексти; кінці підключених проводів слідують за ними
 Moves the page before this page of its section (or of the section given)	Переміщує сторінку перед цією сторінкою її розділу (або вказаного розділу)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Переміщує розділ перед цим розділом його батьківського розділу (або вказаного); розділ зберігає свій номер, якщо він там не зайнятий (перенумерація: renumber_pages sections)
@@ -846,6 +848,7 @@ Navigators and lists of objects as definitions	Навігатори та спи�
 New corners of the outline in mm	Нові кути контуру в мм
 New device tag	Нове позначення пристрою
 New identifier	Нове позначення
+New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Новий ідентифікатор сторінок у цьому аспекті структури; порожньо: немає; не вказано: лишається
 New name (the wires of the class keep it)	Нова назва (проводи класу зберігають його)
 New name of the title block	Нова назва основного напису
 New page name	Нова назва сторінки
@@ -1013,6 +1016,7 @@ Page template (list_page_templates) instead of kind	Шаблон сторінк�
 Page to move it to (default: its page)	Сторінка, на яку перемістити (за замовчуванням: його сторінка)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Сторінка {} не може прийняти тип сторінки {}: він не ґрунтується на типі її виду ({})
 Page {} holds functions, which a graphic page type does not take: {}	Сторінка {} містить функції, яких графічний тип сторінки не приймає: {}
+Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Сторінки, номер яких зайнятий у новій структурі, отримують там наступний вільний; без цього переміщення відхиляється (типово false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Сторінки із суфіксом (3.a) залишаються підсторінками попередньої сторінки (за замовчуванням true)
 Panel layout checks	Перевірки компонування шафи
 Panel manufacturing	Виготовлення шаф
@@ -1470,6 +1474,7 @@ The definition as JSON with its name (snake_case) and title: root (device, page,
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Визначення у форматі JSON з назвою (snake_case) і заголовком: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load або assembly), filter, each, sorts (format, descending) і columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (крок із list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Визначення у форматі JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load або assembly), filter, each, sorts (format, descending) і columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Пристрої не вміщуються на рейці {}
+The devices on the pages get the new structure too (default true)	Пристрої на сторінках теж отримують нову структуру (типово true)
 The drawing as DXF text	Креслення як текст DXF
 The end: from or to	Кінець: from або to
 The feedback (CSV with header or JSON)	Зворотний зв’язок (CSV із заголовком або JSON)
@@ -1497,6 +1502,7 @@ The number of copies must be between 1 and 100	Кількість копій м�
 The number of cores must be from 1 to 60	Кількість жил має бути від 1 до 60
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядковані стандарти проєкту, в яких шукаються елементи бібліотеки, від першого збігу до General
 The page is released	Сторінку затверджено
+The pages to move (names separated by commas)	Сторінки для переміщення (імена через кому)
 The plinth height must not be negative	Висота цоколя не може бути від'ємною
 The plot frame {} is in use	Рамка аркуша {} використовується
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Рамку аркуша {} використовують сторінки {}: після цієї зміни її не мав би жоден стандарт проєкту

@@ -601,6 +601,7 @@ Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
 Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
 Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
 Page names, separated by ','	Názvy stránek oddělené ','
+Page numbers already used there: {}	Čísla stránek, která se tam již používají: {}
 Page properties	Vlastnosti stránky
 Page templates	Šablony stránek
 Page to put it under	Stránka, pod kterou se umístí

@@ -1245,6 +1245,7 @@ Generic	Ogólne
 German zones (DIN 18015-3)	Strefy niemieckie (DIN 18015-3)
 Getting started	Pierwsze kroki
 Give new ID	Nadaj nowy identyfikator
+Give these pages the next free numbers	Nadaj tym stronom kolejne wolne numery
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Nadaje urządzeniom, których litery nie pasują, kod ich klasy (wszystkim ich funkcjom); zajęte oznaczenie otrzymuje kolejny numer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Nadaje folderowi projektu nowy identyfikator projektu, np. folderowi skopiowanemu ręcznie, który ma być osobnym projektem
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Nadaje oknom wybranego pomieszczenia typową osłonę, opuszcza lub podnosi ich osłony albo je usuwa; światło dzienne w danym momencie jest obliczane z nimi
@@ -1741,11 +1742,13 @@ Move right in the 3D view (held)	Ruch w prawo w widoku 3D (przytrzymaj)
 Move selection by	Przesuń zaznaczenie o
 Move selection by…	Przesuń zaznaczenie o…
 Move the devices of this page into the new structure	Przenieś urządzenia tej strony do nowej struktury
+Move the devices on these pages into the new structure	Przenieś urządzenia z tych stron do nowej struktury
 Move the selection or the keyboard cursor down by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w dół
 Move the selection or the keyboard cursor left by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w lewo
 Move the selection or the keyboard cursor right by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w prawo
 Move the selection or the keyboard cursor up by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w górę
 Move to section	Przenieś do sekcji
+Move to structure	Przenieś do struktury
 Move to window	Przenieś do okna
 Move up	Przesuń w górę
 Move up in the 3D view (held)	Ruch w górę w widoku 3D (przytrzymaj)
@@ -1755,6 +1758,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Porusza się do tyłu
 Moves forward	Porusza się do przodu
 Moves to the top level as page {}	Przechodzi na najwyższy poziom jako strona {}
+Moves to {}	Przechodzi do {}
 Moves to {} as page {}	Przechodzi do {} jako strona {}
 Moving	Przesuwanie
 Multi-line	Wielokreskowy
@@ -1850,6 +1854,7 @@ New, empty placement scheme	Nowy, pusty schemat rozmieszczenia
 Newer in the project	Nowszy w projekcie
 Newer in the target	Nowszy w miejscu docelowym
 Newer version: {}	Nowsza wersja: {}
+New…	Nowy…
 Next free contact numbers on this device	Następne wolne numery styków tego urządzenia
 Next handle of the layout item being moved or placed	Następny punkt chwytu przesuwanego lub umieszczanego elementu zabudowy
 Next item	Następny element
@@ -3902,6 +3907,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	Dodane urządzenia: {}
 {} devices do not fit	Niepasujące urządzenia: {}
 {} devices get a new tag	Urządzenia, które otrzymają nowe oznaczenie: {}
+{} devices keep their structure, as their new tags are used already: {}	{} urządzeń zachowuje swoją strukturę, bo ich nowe oznaczenia są już używane: {}
 {} devices placed, {} wires routed ({} m)	Umieszczone urządzenia: {}, poprowadzone przewody: {} ({} m)
 {} devices renamed	Zmieniono nazwy urządzeń: {}
 {} differences to {}	Różnice w stosunku do {1}: {0}

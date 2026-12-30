@@ -1882,6 +1882,7 @@ Git would run programs that this repository names itself when it reads the chang
 GitHub's command line program gh is not installed on this computer. With it the pull request is made here, with its checks and page pictures	Das Kommandozeilenprogramm gh von GitHub ist auf diesem Computer nicht installiert. Mit ihm wird der Pull Request hier erstellt, mit seinen Prüfungen und Seitenbildern	Le programme en ligne de commande gh de GitHub n'est pas installé sur cet ordinateur. Avec lui, la pull request se crée ici, avec ses vérifications et ses images des pages	El programa de línea de comandos gh de GitHub no está instalado en este equipo. Con él, el pull request se crea aquí, con sus comprobaciones e imágenes de páginas
 Give new ID	Neue ID vergeben	Donner un nouvel ID	Dar nuevo ID
 Give the distance of the two points above	Den Abstand der beiden Punkte oben angeben	Indiquez la distance des deux points ci-dessus	Indique la distancia entre los dos puntos de arriba
+Give these pages the next free numbers	Diesen Seiten die nächsten freien Nummern geben	Donner à ces pages les prochains numéros libres	Dar a estas páginas los siguientes números libres
 Give this working copy a new number	Dieser Arbeitskopie eine neue Nummer geben	Donner un nouveau numéro à cette copie de travail	Dar un número nuevo a esta copia de trabajo
 Gives every selected object with the same symbol the places and settings of all texts of {}, the object selected first	Gibt jedem ausgewählten Objekt mit demselben Symbol die Plätze und Einstellungen aller Texte von {}, dem zuerst ausgewählten Objekt	Donne à chaque objet sélectionné du même symbole les emplacements et réglages de tous les textes de {}, l'objet sélectionné en premier	Da a cada objeto seleccionado con el mismo símbolo los lugares y ajustes de todos los textos de {}, el objeto seleccionado primero
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Gibt den Betriebsmitteln, deren Buchstaben nicht passen, den Code ihrer Klasse (alle ihre Funktionen); ein vergebenes Kennzeichen erhält die nächste Nummer	Donne aux appareils dont les lettres ne conviennent pas le code de leur classe (toutes leurs fonctions) ; un repère déjà pris reçoit le numéro suivant	Da a los dispositivos cuyas letras no encajan el código de su clase (todas sus funciones); un identificador ya ocupado recibe el número siguiente
@@ -2551,6 +2552,7 @@ Move right in the 3D view (held)	In der 3D-Ansicht nach rechts bewegen (gedrück
 Move selection by	Auswahl verschieben um	Déplacer la sélection de	Mover la selección
 Move selection by…	Auswahl verschieben um…	Déplacer la sélection de…	Mover la selección…
 Move the devices of this page into the new structure	Die Betriebsmittel dieser Seite in die neue Struktur verschieben	Déplacer les appareils de cette page dans la nouvelle structure	Mover los dispositivos de esta página a la nueva estructura
+Move the devices on these pages into the new structure	Die Betriebsmittel dieser Seiten in die neue Struktur verschieben	Déplacer les appareils de ces pages dans la nouvelle structure	Mover los dispositivos de estas páginas a la nueva estructura
 Move the projects out of the folder first	Zuerst die Projekte aus dem Ordner verschieben	Déplacez d'abord les projets hors du dossier	Mueva primero los proyectos fuera de la carpeta
 Move the selection or the keyboard cursor down by one increment	Auswahl oder Tastaturcursor um eine Schrittweite nach unten verschieben	Déplacer la sélection ou le curseur clavier d'un incrément vers le bas	Mover la selección o el cursor de teclado un incremento hacia abajo
 Move the selection or the keyboard cursor left by one increment	Auswahl oder Tastaturcursor um eine Schrittweite nach links verschieben	Déplacer la sélection ou le curseur clavier d'un incrément vers la gauche	Mover la selección o el cursor de teclado un incremento a la izquierda
@@ -2558,6 +2560,7 @@ Move the selection or the keyboard cursor right by one increment	Auswahl oder Ta
 Move the selection or the keyboard cursor up by one increment	Auswahl oder Tastaturcursor um eine Schrittweite nach oben verschieben	Déplacer la sélection ou le curseur clavier d'un incrément vers le haut	Mover la selección o el cursor de teclado un incremento hacia arriba
 Move to	Verschieben nach	Déplacer vers	Mover a
 Move to section	In Abschnitt verschieben	Déplacer vers la section	Mover a la sección
+Move to structure	In Struktur verschieben	Déplacer vers la structure	Mover a la estructura
 Move to window	In Programmfenster verschieben	Déplacer vers la fenêtre	Mover a la ventana
 Move up	Nach oben	Monter	Subir
 Move up in the 3D view (held)	In der 3D-Ansicht nach oben bewegen (gedrückt halten)	Monter dans la vue 3D (maintenir)	Subir en la vista 3D (mantener pulsado)
@@ -2569,6 +2572,7 @@ Moves forward	Fährt vor	Avance	Avanza
 Moves this function to the existing device {}	Verschiebt diese Funktion zum vorhandenen Betriebsmittel {}	Déplace cette fonction vers l'appareil existant {}	Mueve esta función al dispositivo existente {}
 Moves this function to the new device {}	Verschiebt diese Funktion zum neuen Betriebsmittel {}	Déplace cette fonction vers le nouvel appareil {}	Mueve esta función al nuevo dispositivo {}
 Moves to the top level as page {}	Kommt als Seite {} auf die oberste Ebene	Passe au niveau supérieur comme page {}	Pasa al nivel superior como página {}
+Moves to {}	Kommt in {}	Passe dans {}	Pasa a {}
 Moves to {} as page {}	Kommt als Seite {1} in {0}	Passe dans {} comme page {}	Pasa a {} como página {}
 Moving	Verschieben	Déplacement	Mover
 Moving a device leaves its lines where they are; the check "Lines left by a move" lists each one that still ends open.	Beim Verschieben eines Geräts bleiben seine Linien stehen; die Prüfung "Durch Verschieben zurückgelassene Linien" listet jede, die noch offen endet.	Déplacer un appareil laisse ses lignes en place ; la vérification "Lignes laissées par un déplacement" liste chacune qui se termine encore ouverte.	Al mover un aparato sus líneas se quedan donde estaban; la comprobación "Líneas dejadas por un movimiento" lista cada una que aún termina abierta.
@@ -2696,6 +2700,7 @@ Newer in the project	Neuer im Projekt	Plus récent dans le projet	Más reciente 
 Newer in the source	Neuer in der Quelle	Plus récent dans la source	Más reciente en el origen
 Newer in the target	Neuer im Ziel	Plus récent dans la cible	Más reciente en el destino
 Newer version: {}	Neuere Version: {}	Version plus récente : {}	Versión más reciente: {}
+New…	Neu…	Nouveau…	Nuevo…
 Next free contact numbers on this device	Nächste freie Kontaktnummern an diesem Betriebsmittel	Prochains numéros de contact libres sur cet appareil	Próximos números de contacto libres en este dispositivo
 Next handle of the layout item being moved or placed	Nächster Anfasspunkt des Layout-Elements, das verschoben oder platziert wird	Point d'accroche suivant de l'élément d'implantation déplacé ou placé	Siguiente punto de agarre del elemento de disposición que se mueve o coloca
 Next item	Nächstes Teil	Élément suivant	Elemento siguiente
@@ -5753,6 +5758,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} devices added	{} Geräte hinzugefügt	{} appareils ajoutés	{} equipos añadidos
 {} devices do not fit	{} Betriebsmittel passen nicht	{} appareils ne conviennent pas	{} dispositivos no encajan
 {} devices get a new tag	{} Betriebsmittel erhalten ein neues Kennzeichen	{} appareils reçoivent un nouveau repère	{} dispositivos reciben una nueva identificación
+{} devices keep their structure, as their new tags are used already: {}	{} Betriebsmittel behalten ihre Struktur, da ihre neuen BMK bereits verwendet werden: {}	{} appareils gardent leur structure, car leurs nouveaux repères sont déjà utilisés : {}	{} dispositivos conservan su estructura, porque sus nuevas identificaciones ya se usan: {}
 {} devices of the system are no longer in the file	{} Betriebsmittel des Systems sind nicht mehr in der Datei	{} appareils du système ne sont plus dans le fichier	{} dispositivos del sistema ya no están en el archivo
 {} devices placed, {} wires routed ({} m)	{} Betriebsmittel platziert, {} Leitungen verlegt ({} m)	{} appareils placés, {} fils cheminés ({} m)	{} dispositivos colocados, {} hilos tendidos ({} m)
 {} devices renamed	{} Betriebsmittel umbenannt	{} appareils renommés	{} dispositivos renombrados

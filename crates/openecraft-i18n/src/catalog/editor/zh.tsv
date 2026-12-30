@@ -1209,6 +1209,7 @@ Generic	通用
 German zones (DIN 18015-3)	德国安装区（DIN 18015-3）
 Getting started	入门
 Give new ID	分配新 ID
+Give these pages the next free numbers	为这些页面分配下一个空闲页码
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	为字母不符合的设备设置其类别的代码（其所有功能）；已被占用的标识符取下一个编号
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	为项目文件夹分配新的项目 ID，例如手动复制、要作为独立项目的文件夹
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	为所选房间的窗添加常见遮阳帘、降下或升起其遮阳帘，或将其移除；某一时刻的日光计算含这些遮阳帘
@@ -1691,11 +1692,13 @@ Move right in the 3D view (held)	在 3D 视图中向右移动（按住）
 Move selection by	按偏移移动所选内容
 Move selection by…	按偏移移动所选内容…
 Move the devices of this page into the new structure	将此页的设备移动到新结构中
+Move the devices on these pages into the new structure	将这些页面上的设备移入新结构
 Move the selection or the keyboard cursor down by one increment	将所选内容或键盘光标向下移动一个步长
 Move the selection or the keyboard cursor left by one increment	将所选内容或键盘光标向左移动一个步长
 Move the selection or the keyboard cursor right by one increment	将所选内容或键盘光标向右移动一个步长
 Move the selection or the keyboard cursor up by one increment	将所选内容或键盘光标向上移动一个步长
 Move to section	移到分节
+Move to structure	移动到结构
 Move to window	移到窗口
 Move up	上移
 Move up in the 3D view (held)	在 3D 视图中向上移动（按住）
@@ -1705,6 +1708,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	后退
 Moves forward	前进
 Moves to the top level as page {}	移到最上层，成为页 {}
+Moves to {}	移动到 {}
 Moves to {} as page {}	移到 {}，成为页 {}
 Moving	移动
 Multi-line	多线
@@ -1795,6 +1799,7 @@ New, empty placement scheme	新的空放置方案
 Newer in the project	项目中较新
 Newer in the target	目标中较新
 Newer version: {}	较新版本：{}
+New…	新建…
 Next free contact numbers on this device	此设备上的下一个空闲触点编号
 Next handle of the layout item being moved or placed	正在移动或放置的布局元件的下一个固定点
 Next item	下一个元件
@@ -3767,6 +3772,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	已添加 {} 个设备
 {} devices do not fit	{} 个设备不符合
 {} devices get a new tag	{} 个设备将获得新标识符
+{} devices keep their structure, as their new tags are used already: {}	{} 个设备保留其结构，因为其新标识已被使用：{}
 {} devices placed, {} wires routed ({} m)	已放置 {} 个设备，已布线 {} 条导线（{} m）
 {} devices renamed	已重命名 {} 个设备
 {} differences to {}	与 {1} 有 {0} 处差异

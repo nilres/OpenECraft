@@ -1882,6 +1882,7 @@ Git would run programs that this repository names itself when it reads the chang
 GitHub's command line program gh is not installed on this computer. With it the pull request is made here, with its checks and page pictures	GitHubin komentoriviohjelma gh ei ole asennettuna tähän tietokoneeseen. Sen avulla pull request luodaan täältä tarkistuksineen ja sivukuvineen
 Give new ID	Anna uusi tunnus
 Give the distance of the two points above	Anna yllä olevien kahden pisteen välinen etäisyys
+Give these pages the next free numbers	Anna näille sivuille seuraavat vapaat numerot
 Give this working copy a new number	Anna tälle työkopiolle uusi numero
 Gives every selected object with the same symbol the places and settings of all texts of {}, the object selected first	Antaa jokaiselle valitulle samalla symbolilla varustetulle objektille ensimmäisenä valitun objektin {} kaikkien tekstien sijainnit ja asetukset
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Antaa laitteille, joiden kirjaimet eivät sovi, niiden luokan tunnuksen (kaikki niiden toiminnot); varattu tunnus saa seuraavan numeron
@@ -2551,6 +2552,7 @@ Move right in the 3D view (held)	Liiku oikealle 3D-näkymässä (pidä painettun
 Move selection by	Siirrä valintaa
 Move selection by…	Siirrä valintaa…
 Move the devices of this page into the new structure	Siirrä tämän sivun laitteet uuteen rakenteeseen
+Move the devices on these pages into the new structure	Siirrä näiden sivujen laitteet uuteen rakenteeseen
 Move the projects out of the folder first	Siirrä ensin projektit pois kansiosta
 Move the selection or the keyboard cursor down by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel alas
 Move the selection or the keyboard cursor left by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel vasemmalle
@@ -2558,6 +2560,7 @@ Move the selection or the keyboard cursor right by one increment	Siirrä valinta
 Move the selection or the keyboard cursor up by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel ylös
 Move to	Siirrä kohteeseen
 Move to section	Siirrä osioon
+Move to structure	Siirrä rakenteeseen
 Move to window	Siirrä ikkunaan
 Move up	Siirrä ylöspäin
 Move up in the 3D view (held)	Liiku ylöspäin 3D-näkymässä (pidä painettuna)
@@ -2569,6 +2572,7 @@ Moves forward	Liikkuu eteenpäin
 Moves this function to the existing device {}	Siirtää tämän toiminnon olemassa olevaan laitteeseen {}
 Moves this function to the new device {}	Siirtää tämän toiminnon uuteen laitteeseen {}
 Moves to the top level as page {}	Siirtyy ylimmälle tasolle sivuksi {}
+Moves to {}	Siirtyy kohteeseen {}
 Moves to {} as page {}	Siirtyy osioon {} sivuksi {}
 Moving	Siirtäminen
 Moving a device leaves its lines where they are; the check "Lines left by a move" lists each one that still ends open.	Laitteen siirtäminen jättää sen viivat paikoilleen; tarkistus "Siirron jättämät viivat" luettelee jokaisen edelleen avoimeksi jäävän.
@@ -2696,6 +2700,7 @@ Newer in the project	Uudempi projektissa
 Newer in the source	Uudempi lähteessä
 Newer in the target	Uudempi kohdekansiossa
 Newer version: {}	Uudempi versio: {}
+New…	Uusi…
 Next free contact numbers on this device	Laitteen seuraavat vapaat kosketinnumerot
 Next handle of the layout item being moved or placed	Siirrettävän tai sijoitettavan asennusosan seuraava tartuntapiste
 Next item	Seuraava kohde
@@ -5753,6 +5758,7 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} devices added	{} laitetta lisättiin
 {} devices do not fit	{} laitetta ei sovi
 {} devices get a new tag	{} laitetta saa uuden tunnuksen
+{} devices keep their structure, as their new tags are used already: {}	{} laitetta säilyttää rakenteensa, koska niiden uudet tunnukset ovat jo käytössä: {}
 {} devices of the system are no longer in the file	{} järjestelmän laitetta ei enää löydy tiedostosta
 {} devices placed, {} wires routed ({} m)	{} laitetta sijoitettu, {} johtoa reititetty ({} m)
 {} devices renamed	{} laitetta nimettiin uudelleen

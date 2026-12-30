@@ -341,6 +341,8 @@ pub struct App {
     find_ui: find_ui::FindUi,
     /// A page or section dragged in the Pages tab.
     page_drag: page_dnd::DragState,
+    /// The move of pages to another structure asked for, and the project it is asked in.
+    page_move: Option<(u32, openecraft_panes::app::page_move_ui::PageMoveUi)>,
     /// Macros, terminal strips, PLC overview, revisions.
     eng: engineering::EngineeringUi,
     macro_lib: openecraft_core::macros::MacroLibrary,
@@ -879,6 +881,7 @@ impl App {
             compare_ui: Default::default(),
             import_preview: Default::default(),
             drawing_insert: None,
+            page_move: None,
             replay_ui: Default::default(),
             library_items: Default::default(),
             standards_ui: Default::default(),

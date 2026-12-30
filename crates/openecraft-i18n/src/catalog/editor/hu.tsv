@@ -1248,6 +1248,7 @@ Generic	Általános
 German zones (DIN 18015-3)	Német zónák (DIN 18015-3)
 Getting started	Első lépések
 Give new ID	Új azonosító kiosztása
+Give these pages the next free numbers	Az oldalak a következő szabad számokat kapják
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	A nem illeszkedő betűjelű készülékeknek az osztályuk kódját adja (minden funkciójukra); a foglalt azonosító a következő számot kapja
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Új projektazonosítót ad a projektmappának, pl. egy kézzel másolt mappának, amelyből önálló projekt lesz
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	A kiválasztott helyiség ablakainak gyakori árnyékolót ad, leengedi vagy felhúzza az árnyékolóikat, vagy eltávolítja őket; a nappali fényt egy időpontban velük számítja
@@ -1743,11 +1744,13 @@ Move right in the 3D view (held)	Jobbra a 3D nézetben (nyomva tartva)
 Move selection by	Kijelölés mozgatása ennyivel
 Move selection by…	Kijelölés mozgatása…
 Move the devices of this page into the new structure	Az oldal készülékeinek áthelyezése az új struktúrába
+Move the devices on these pages into the new structure	Az oldalakon lévő készülékek áthelyezése az új struktúrába
 Move the selection or the keyboard cursor down by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel lefelé
 Move the selection or the keyboard cursor left by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel balra
 Move the selection or the keyboard cursor right by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel jobbra
 Move the selection or the keyboard cursor up by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel felfelé
 Move to section	Áthelyezés szakaszba
+Move to structure	Áthelyezés struktúrába
 Move to window	Áthelyezés ablakba
 Move up	Mozgatás felfelé
 Move up in the 3D view (held)	Fel a 3D nézetben (nyomva tartva)
@@ -1757,6 +1760,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Visszafelé mozog
 Moves forward	Előre mozog
 Moves to the top level as page {}	A legfelső szintre kerül {} oldalként
+Moves to {}	Ide kerül: {}
 Moves to {} as page {}	{} szakaszba kerül {} oldalként
 Moving	Áthelyezés
 Multi-line	Többvonalas
@@ -1852,6 +1856,7 @@ New, empty placement scheme	Új, üres elhelyezési séma
 Newer in the project	Újabb a projektben
 Newer in the target	Újabb a célban
 Newer version: {}	Újabb verzió: {}
+New…	Új…
 Next free contact numbers on this device	A készülék következő szabad érintkezőszámai
 Next handle of the layout item being moved or placed	A mozgatott vagy elhelyezett elrendezési elem következő fogópontja
 Next item	Következő elem
@@ -3903,6 +3908,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} készülék hozzáadva
 {} devices do not fit	{} készülék nem illeszkedik
 {} devices get a new tag	{} készülék kap új azonosítót
+{} devices keep their structure, as their new tags are used already: {}	{} készülék megtartja a struktúráját, mert az új jelölésük már használatban van: {}
 {} devices placed, {} wires routed ({} m)	{} készülék elhelyezve, {} vezeték fektetve ({} m)
 {} devices renamed	{} készülék átnevezve
 {} differences to {}	{0} különbség ehhez képest: {1}

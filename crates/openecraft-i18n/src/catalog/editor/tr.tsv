@@ -1258,6 +1258,7 @@ Generic	Genel
 German zones (DIN 18015-3)	Alman bölgeleri (DIN 18015-3)
 Getting started	Başlarken
 Give new ID	Yeni kimlik ver
+Give these pages the next free numbers	Bu sayfalara sonraki boş numaraları ver
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Harfleri uymayan cihazlara sınıflarının kodunu verir (tüm fonksiyonlarına); kullanılmış bir etiket bir sonraki numarayı alır
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Proje klasörüne yeni bir proje kimliği verir, ör. ayrı bir proje olacak, elle kopyalanmış bir klasöre
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Seçilen odanın pencerelerine yaygın bir güneşlik verir, güneşliklerini indirir veya kaldırır ya da çıkarır; bir andaki gün ışığı bunlarla hesaplanır
@@ -1755,11 +1756,13 @@ Move right in the 3D view (held)	3B görünümde sağa git (basılı tut)
 Move selection by	Seçimi şu kadar taşı
 Move selection by…	Seçimi taşı…
 Move the devices of this page into the new structure	Bu sayfanın cihazlarını yeni yapıya taşı
+Move the devices on these pages into the new structure	Bu sayfalardaki cihazları yeni yapıya taşı
 Move the selection or the keyboard cursor down by one increment	Seçimi veya klavye imlecini bir artış aşağı taşı
 Move the selection or the keyboard cursor left by one increment	Seçimi veya klavye imlecini bir artış sola taşı
 Move the selection or the keyboard cursor right by one increment	Seçimi veya klavye imlecini bir artış sağa taşı
 Move the selection or the keyboard cursor up by one increment	Seçimi veya klavye imlecini bir artış yukarı taşı
 Move to section	Bölüme taşı
+Move to structure	Yapıya taşı
 Move to window	Pencereye taşı
 Move up	Yukarı taşı
 Move up in the 3D view (held)	3B görünümde yukarı git (basılı tut)
@@ -1769,6 +1772,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Geri gidiyor
 Moves forward	İleri gidiyor
 Moves to the top level as page {}	En üst düzeye {} sayfası olarak geçer
+Moves to {}	{} içine taşınır
 Moves to {} as page {}	{} bölümüne {} sayfası olarak geçer
 Moving	Taşıma
 Multi-line	Çok hatlı
@@ -1864,6 +1868,7 @@ New, empty placement scheme	Yeni, boş yerleştirme şeması
 Newer in the project	Projede daha yeni
 Newer in the target	Hedefte daha yeni
 Newer version: {}	Daha yeni sürüm: {}
+New…	Yeni…
 Next free contact numbers on this device	Bu cihazdaki sonraki boş kontak numaraları
 Next handle of the layout item being moved or placed	Taşınan veya yerleştirilen yerleşim öğesinin sonraki tutma noktası
 Next item	Sonraki öğe
@@ -3932,6 +3937,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} cihaz eklendi
 {} devices do not fit	{} cihaz uymuyor
 {} devices get a new tag	{} cihaz yeni etiket alıyor
+{} devices keep their structure, as their new tags are used already: {}	{} cihaz yapısını koruyor, çünkü yeni etiketleri zaten kullanılıyor: {}
 {} devices placed, {} wires routed ({} m)	{} cihaz yerleştirildi, {} tel yönlendirildi ({} m)
 {} devices renamed	{} cihaz yeniden adlandırıldı
 {} differences to {}	{} ile {} fark

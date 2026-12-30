@@ -601,6 +601,7 @@ Page name as shown by list_pages	Назва сторінки, як її пока
 Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
 Page name {} is used more than once: cross references are ambiguous	Назва сторінки {} використовується кілька разів: перехресні посилання неоднозначні
 Page names, separated by ','	Назви сторінок через ','
+Page numbers already used there: {}	Номери сторінок, які там уже використовуються: {}
 Page properties	Властивості сторінки
 Page templates	Шаблони сторінок
 Page to put it under	Сторінка, під яку його розмістити

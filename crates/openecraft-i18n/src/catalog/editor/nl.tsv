@@ -1245,6 +1245,7 @@ Generic	Generiek
 German zones (DIN 18015-3)	Duitse zones (DIN 18015-3)
 Getting started	Aan de slag
 Give new ID	Nieuwe ID geven
+Give these pages the next free numbers	Deze pagina's de volgende vrije nummers geven
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Geeft de apparaten waarvan de letters niet passen de code van hun klasse (al hun functies); een aanduiding die al bezet is, krijgt het volgende nummer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Geeft de projectmap een nieuwe project-ID, bijv. een met de hand gekopieerde map die een eigen project moet worden
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Geeft de ramen van de gekozen ruimte een gangbare zonwering, laat hun zonwering neer of op, of neemt die weg; het daglicht op een moment wordt ermee berekend
@@ -1740,11 +1741,13 @@ Move right in the 3D view (held)	Naar rechts bewegen in de 3D-weergave (ingedruk
 Move selection by	Selectie verplaatsen met
 Move selection by…	Selectie verplaatsen met…
 Move the devices of this page into the new structure	De apparaten van deze pagina naar de nieuwe structuur verplaatsen
+Move the devices on these pages into the new structure	De componenten op deze pagina's naar de nieuwe structuur verplaatsen
 Move the selection or the keyboard cursor down by one increment	Selectie of toetsenbordcursor één stap omlaag verplaatsen
 Move the selection or the keyboard cursor left by one increment	Selectie of toetsenbordcursor één stap naar links verplaatsen
 Move the selection or the keyboard cursor right by one increment	Selectie of toetsenbordcursor één stap naar rechts verplaatsen
 Move the selection or the keyboard cursor up by one increment	Selectie of toetsenbordcursor één stap omhoog verplaatsen
 Move to section	Naar sectie verplaatsen
+Move to structure	Naar structuur verplaatsen
 Move to window	Naar venster verplaatsen
 Move up	Omhoog
 Move up in the 3D view (held)	Omhoog bewegen in de 3D-weergave (ingedrukt houden)
@@ -1754,6 +1757,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Beweegt terug
 Moves forward	Beweegt vooruit
 Moves to the top level as page {}	Gaat naar het bovenste niveau als pagina {}
+Moves to {}	Gaat naar {}
 Moves to {} as page {}	Gaat naar {} als pagina {}
 Moving	Verplaatsen
 Multi-line	Meerpolig
@@ -1849,6 +1853,7 @@ New, empty placement scheme	Nieuw, leeg plaatsingsschema
 Newer in the project	Nieuwer in het project
 Newer in the target	Nieuwer in het doel
 Newer version: {}	Nieuwere versie: {}
+New…	Nieuw…
 Next free contact numbers on this device	Volgende vrije contactnummers op dit apparaat
 Next handle of the layout item being moved or placed	Volgend grijppunt van het lay-outelement dat wordt verplaatst of geplaatst
 Next item	Volgend element
@@ -3897,6 +3902,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} apparaten toegevoegd
 {} devices do not fit	{} apparaten passen niet
 {} devices get a new tag	{} apparaten krijgen een nieuwe aanduiding
+{} devices keep their structure, as their new tags are used already: {}	{} componenten behouden hun structuur, omdat hun nieuwe codes al in gebruik zijn: {}
 {} devices placed, {} wires routed ({} m)	{} apparaten geplaatst, {} draden gerouteerd ({} m)
 {} devices renamed	{} apparaten hernoemd
 {} differences to {}	{} verschillen met {}
