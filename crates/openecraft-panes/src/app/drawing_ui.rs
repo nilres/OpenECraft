@@ -787,7 +787,7 @@ fn layer_commands(names: &[String], rename: Option<(String, String)>, remove: Op
 }
 
 /// The line-type table of the project: the edit of its rows as a step, and the commands of
-/// its buttons (a new line type, one removed).
+/// its names and buttons (a new line type, one renamed, one removed).
 fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Option<Step>, Vec<(&'static str, serde_json::Value)>) {
     let mut out = Vec::new();
     let mut rows = table.to_vec();
@@ -810,7 +810,26 @@ fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Optio
         ui.end_row();
         for (i, t) in rows.iter_mut().enumerate() {
             let menu = row_menu::begin(ui, ("line type", &t.name));
-            ui.label(&t.name);
+            // The name is edited in a scratch copy and renamed once on Enter or when the field is left.
+            let buffer = ui.make_persistent_id(("line_type_name", &t.name));
+            let mut name = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| t.name.clone());
+            let problem = graphics::line_type_rename_problem(table, &t.name, &name);
+            let mut edit = openecraft_ui::ui_kit::text_field(ui, &mut name, 110.0);
+            if problem.is_some() {
+                edit = edit.text_color(ui.visuals().error_fg_color);
+            }
+            let r = ui.add(edit);
+            let r = match problem {
+                Some(p) => r.on_hover_text(p),
+                None => r,
+            };
+            let mut renamed = None;
+            if r.lost_focus() {
+                ui.data_mut(|d| d.remove::<String>(buffer));
+                renamed = (name.trim() != t.name).then_some(name);
+            } else if r.has_focus() {
+                ui.data_mut(|d| d.insert_temp(buffer, name));
+            }
             // The pattern is edited as text and taken while it reads as numbers.
             let buffer = ui.make_persistent_id(("line_type_pattern", i));
             let mut text = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| graphics::pattern_text(&t.pattern));
@@ -850,7 +869,10 @@ fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Optio
                 }
             });
             if icons::button(ui, Icon::Delete, tr("Delete the line type; its shapes and layers keep the look older versions draw")).clicked() {
+                // The click also ends the editing of the name, which goes with the line type.
                 out.push(("remove_line_type", serde_json::json!({ "name": t.name })));
+            } else if let Some(name) = renamed {
+                out.push(("rename_line_type", serde_json::json!({ "line_type": t.name, "name": name })));
             }
             ui.end_row();
             menu.end(ui);
