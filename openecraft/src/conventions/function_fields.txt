@@ -27,6 +27,7 @@ crates/openecraft-core/src/transfer.rs 2
 crates/openecraft-design/src/device_boxes.rs 2
 crates/openecraft-design/src/electrofluid.rs 2
 crates/openecraft-design/src/installation.rs 3
+crates/openecraft-design/src/macro_boxes/by_hand.rs 2
 crates/openecraft-design/src/macro_class.rs 4
 crates/openecraft-design/src/macros.rs 3
 crates/openecraft-design/src/netlist.rs 1
