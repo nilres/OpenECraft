@@ -4174,6 +4174,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-acade"
+version = "0.1.8"
+dependencies = [
+ "acadrust",
+ "encoding_rs",
+ "openecraft-core",
+ "openecraft-import",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-aml"
 version = "0.1.8"
 dependencies = [
@@ -4436,6 +4447,7 @@ dependencies = [
  "openecraft-i18n",
  "openecraft-parts",
  "openecraft-step",
+ "openecraft-wscad",
  "serde_json",
  "sevenz-rust2",
 ]
@@ -4450,12 +4462,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-eplan"
+version = "0.1.8"
+dependencies = [
+ "base64",
+ "flate2",
+ "openecraft-core",
+ "openecraft-import",
+ "openecraft-parts",
+ "serde_json",
+ "sevenz-rust2",
+]
+
+[[package]]
 name = "openecraft-epr"
 version = "0.1.8"
 dependencies = [
  "openecraft-core",
  "openecraft-i18n",
  "openecraft-parts",
+ "serde_json",
+]
+
+[[package]]
+name = "openecraft-fluidsim"
+version = "0.1.8"
+dependencies = [
+ "flate2",
+ "openecraft-base",
+ "openecraft-core",
+ "openecraft-import",
  "serde_json",
 ]
 
@@ -4470,20 +4506,30 @@ dependencies = [
  "epaint_default_fonts",
  "gif",
  "image",
+ "openecraft-acade",
  "openecraft-aml",
  "openecraft-analysis",
  "openecraft-core",
  "openecraft-dwg",
  "openecraft-epj",
+ "openecraft-eplan",
  "openecraft-epr",
+ "openecraft-fluidsim",
  "openecraft-fonts",
  "openecraft-freecad",
  "openecraft-harness-formats",
  "openecraft-i18n",
+ "openecraft-import",
  "openecraft-jt",
  "openecraft-kicad",
  "openecraft-pdf",
+ "openecraft-pdf-import",
+ "openecraft-qet",
+ "openecraft-see",
+ "openecraft-splan",
+ "openecraft-tia",
  "openecraft-visio",
+ "openecraft-wscad",
  "openecraft-xt",
  "png",
  "resvg",
@@ -4528,6 +4574,17 @@ name = "openecraft-i18n"
 version = "0.1.8"
 
 [[package]]
+name = "openecraft-import"
+version = "0.1.8"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-parts",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-integration"
 version = "0.1.8"
 dependencies = [
@@ -4556,8 +4613,10 @@ dependencies = [
 name = "openecraft-kicad"
 version = "0.1.8"
 dependencies = [
+ "crc32fast",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-import",
  "openecraft-parts",
  "serde_json",
 ]
@@ -4686,6 +4745,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-pdf-import"
+version = "0.1.8"
+dependencies = [
+ "base64",
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-import",
+ "openecraft-scan",
+ "png",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-plugin-trust"
 version = "0.1.8"
 dependencies = [
@@ -4724,6 +4796,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-qet"
+version = "0.1.8"
+dependencies = [
+ "base64",
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-import",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-query"
 version = "0.1.8"
 
@@ -4751,6 +4834,16 @@ dependencies = [
  "miniz_oxide 0.9.1",
  "openecraft-core",
  "openecraft-i18n",
+]
+
+[[package]]
+name = "openecraft-see"
+version = "0.1.8"
+dependencies = [
+ "base64",
+ "openecraft-core",
+ "openecraft-import",
+ "serde_json",
 ]
 
 [[package]]
@@ -4799,6 +4892,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-splan"
+version = "0.1.8"
+dependencies = [
+ "base64",
+ "flate2",
+ "image",
+ "openecraft-core",
+ "openecraft-import",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-step"
 version = "0.1.8"
 dependencies = [
@@ -4813,6 +4918,16 @@ dependencies = [
  "openecraft-parts",
  "openecraft-xt",
  "parasolid-core",
+]
+
+[[package]]
+name = "openecraft-tia"
+version = "0.1.8"
+dependencies = [
+ "openecraft-base",
+ "openecraft-core",
+ "openecraft-import",
+ "serde_json",
 ]
 
 [[package]]
@@ -4919,6 +5034,25 @@ dependencies = [
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
+]
+
+[[package]]
+name = "openecraft-wscad"
+version = "0.1.8"
+dependencies = [
+ "aes",
+ "base64",
+ "flate2",
+ "image",
+ "openecraft-base",
+ "openecraft-core",
+ "openecraft-dwg",
+ "openecraft-dxf",
+ "openecraft-import",
+ "openecraft-model",
+ "openecraft-parts",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

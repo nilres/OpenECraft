@@ -452,6 +452,7 @@ Mounting holes	Furos de fixação
 Mounting layout {}	Layout de montagem {}
 Mounting plate	Placa de montagem
 Mounting rail	Trilho de montagem
+Multi-line	Multifilar
 NC contact	Contato NF
 NO contact	Contato NA
 Name	Nome
@@ -624,7 +625,7 @@ Part picture	Imagem da peça
 Part {}	Peça {}
 Partition	Divisória
 Parts	Peças
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Aprovado
 Password	Senha
 Phase sequence	Sequência de fases
@@ -833,6 +834,7 @@ Signed in with Cloudflare Access	Login feito com Cloudflare Access
 Signed out	Desconectado
 Signing in…	Entrando…
 Simulation	Simulação
+Single-line	Unifilar
 Single-line / multi-line	Unifilar / multifilar
 Single-line diagram	Diagrama unifilar
 Site	Terreno
@@ -901,6 +903,7 @@ The change could not be made an undo step and was not made	A alteração não p�
 The changes are listed as files only: {}	As alterações são listadas apenas como arquivos: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Os comandos na sua ordem: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
+The drawing has more than {} objects	O desenho tem mais de {} objetos
 The first {} of {} rows	As primeiras {} de {} linhas
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	O ofuscamento é avaliado em assentos presumidos: em uma grade, sentados, olhando ao longo dos dois eixos da sala

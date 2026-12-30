@@ -139,21 +139,44 @@ pub fn read_zip_where(bytes: &[u8], limit: usize, wanted: &dyn Fn(&str) -> bool)
         }
         let method = u16_at(at + 10)?;
         let crc = u32_at(at + 16)?;
-        let csize = u32_at(at + 20)? as usize;
+        let mut csize = u32_at(at + 20)? as usize;
         let name_len = u16_at(at + 28)? as usize;
         let extra = u16_at(at + 30)? as usize;
         let comment = u16_at(at + 32)? as usize;
-        let local = u32_at(at + 42)? as usize;
+        let mut local = u32_at(at + 42)? as usize;
+        // ZIP64: the field with the number 1 has the values that do not fit, here marked by all bits set.
+        let long = |v: usize| v == u32::MAX as usize;
+        if long(csize) || long(local) {
+            let mut fields = bytes.get(at + 46 + name_len..at + 46 + name_len + extra).ok_or_else(damaged)?;
+            while let [a, b, c, d, rest @ ..] = fields {
+                let (id, len) = (u16::from_le_bytes([*a, *b]), u16::from_le_bytes([*c, *d]) as usize);
+                let (own, next) = rest.split_at_checked(len).ok_or_else(damaged)?;
+                if id == 1 {
+                    let mut values = own.chunks_exact(8).map(|v| usize::try_from(u64::from_le_bytes([v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]])));
+                    let mut value = || values.next().and_then(Result::ok).ok_or_else(damaged);
+                    if long(u32_at(at + 24)? as usize) {
+                        value()?;
+                    }
+                    if long(csize) {
+                        csize = value()?;
+                    }
+                    if long(local) {
+                        local = value()?;
+                    }
+                }
+                fields = next;
+            }
+        }
         let name = String::from_utf8_lossy(bytes.get(at + 46..at + 46 + name_len).ok_or_else(damaged)?).into_owned();
         at += 46 + name_len + extra + comment;
         if !wanted(&name) {
             continue;
         }
-        if u32_at(local)? != 0x0403_4b50 {
+        if local >= bytes.len() || u32_at(local)? != 0x0403_4b50 {
             return Err(damaged());
         }
         let start = local + 30 + u16_at(local + 26)? as usize + u16_at(local + 28)? as usize;
-        let body = bytes.get(start..start + csize).ok_or_else(damaged)?;
+        let body = start.checked_add(csize).and_then(|end| bytes.get(start..end)).ok_or_else(damaged)?;
         let data = match method {
             0 if body.len() > left => return Err(too_large()),
             0 => body.to_vec(),

@@ -6,7 +6,9 @@ description = "Exchange with KiCad: netlists, boards as devices and symbol libra
 license = "MIT OR Apache-2.0"
 
 [dependencies]
+crc32fast = "1"
 openecraft-core = { path = "../openecraft-core" }
+openecraft-import = { path = "../openecraft-import" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-parts = { path = "../openecraft-parts" }
 serde_json = { workspace = true }

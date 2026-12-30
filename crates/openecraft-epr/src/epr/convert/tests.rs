@@ -23,11 +23,12 @@ fn rotation_and_mirroring_are_converted() {
 
 #[test]
 fn tags_plants_and_names() {
-    let sh = Sheet { location: "+W2".into(), ..Default::default() };
-    let tag = |tag: &str, counter| tag_of(&Placed { tag: tag.into(), counter, ..Default::default() }, &sh);
+    let sh = Sheet { location: "+W2".into(), number: 3, ..Default::default() };
+    let tag = |tag: &str, counter| tag_of(&Placed { tag: tag.into(), counter: Some(counter), ..Default::default() }, &sh);
     assert_eq!(tag("-F%C", 3), "-F3");
     assert_eq!(tag("-X2.%C+%P", 7), "-X2.7+W2");
-    assert_eq!(tag("%SF%R.%C", 2), "-F.2");
+    // The sheet, then nothing for the rack and the dot behind it.
+    assert_eq!(tag("%SF%R.%C", 2), "-3F2");
     assert_eq!(tag("unbekannt", 0), "-unbekannt");
     assert_eq!(tag("  ", 0), "");
     // Without a location the sign in front of it goes too.
@@ -312,4 +313,95 @@ fn the_title_block_of_the_file_is_the_form_of_its_pages() {
     // The sheet before, by its number.
     let FormItem::Text { text, .. } = &form.items[5] else { panic!() };
     assert_eq!((crate::forms::fill(text, &got, 0), crate::forms::fill(text, &got, 1)), (String::new(), "1".to_string()));
+}
+
+fn wire(ends: [(u8, u64, i32); 2], points: &[(i32, i32)]) -> Vec<u8> {
+    let points: Vec<Vec<u8>> = points.iter().map(|q| build("VBP", &Rec::new(8).i32(0, q.0).i32(4, q.1).0, &[])).collect();
+    let [a, b] = ends;
+    build("VBG", &Rec::new(60).u8(0, a.0).id(8, a.1).i32(16, a.2).u8(20, b.0).id(24, b.1).i32(32, b.2).0, &points)
+}
+
+fn continued(id: u64, x: i32, target: u64, partner: u64) -> Vec<u8> {
+    build("OBJ", &Rec::new(64).id(0, id).u8(20, 2).i32(24, x).i32(28, 300).id(32, 1).id(40, target).id(48, partner).i32(56, 900).0, &[text("TIT", "%O")])
+}
+
+fn sheet_of(id: u64, number: u8, children: &[Vec<u8>]) -> Vec<u8> {
+    build("BLT", &Rec::new(132).text(0, "Blatt").id(72, id).u8(88, 3).u8(93, number).i32(96, 2770).i32(100, 6).0, children)
+}
+
+#[test]
+fn a_contact_has_the_tag_of_its_coil_and_a_template_the_number_of_the_sheet() {
+    let of = |id: u64, tag: &str, counter: u8, children: &[Vec<u8>]| {
+        let rec = Rec::new(160).i32(64, 500).i32(68, 500).put(76, &1.0f32.to_le_bytes()).id(96, id).id(104, 1).u8(152, counter);
+        build("VSY", &rec.0, &[&[text("TIT", tag)], children].concat())
+    };
+    let main = build("OWR", &Rec::new(24).id(0, 11).0, &[]);
+    let sheets = [sheet_of(101, 1, &[of(11, "%SK%R.%C", 1, &[]), of(12, "", 255, &[])]), sheet_of(102, 2, &[of(13, "%SK%R.%C", 1, &[]), of(14, "%SS%R.%C", 3, &[main])])];
+    let file = project(&[build("ANL", &Rec::new(204).text(0, "Anlage 1").id(136, 1).i32(176, 8).0, &sheets)]);
+    let prj = convert(&file).project;
+    let tags = |i: usize| prj.pages[i].symbols.iter().map(|s| s.tag.as_str()).collect::<Vec<_>>();
+    // The relays of the two sheets are two devices.
+    assert_eq!((tags(0), tags(1)), (vec!["-1K1", ""], vec!["-2K1", "-1K1"]));
+    let func = |page: usize, i: usize| prj.symbol(&prj.pages[page].symbols[i].sym).unwrap().func;
+    assert_eq!((func(0, 0), func(1, 1)), (Func::Main { mirror: false }, Func::Auxiliary));
+}
+
+#[test]
+fn a_placed_symbol_has_texts_of_its_own() {
+    let drawn = |own: &[(i32, String)]| {
+        let sym = Symbol { records: vec![file::Record { kind: kind::PIN, text: 1, mode: 1, ..Default::default() }], texts: vec!["11".into()], ..Default::default() };
+        symbol::draw(&sym, 0, 0, (0, own), &[]).pins[0].name.clone()
+    };
+    assert_eq!((drawn(&[]), drawn(&[(1, "1".into())]), drawn(&[(9, "1".into())])), ("11".to_string(), "1".to_string(), "11".to_string()));
+}
+
+#[test]
+fn a_reference_continues_on_the_one_the_file_names() {
+    let lamp = |id: u64, tag: &str| placed(id, 1, 500, tag);
+    let line = |lamp: u64, reference: u64, x: i32| wire([(end::SYMBOL, lamp, 1), (end::REFERENCE, reference, 0)], &[(500, 500), (x, 500), (x, 300)]);
+    // The first of one sheet belongs to the second of the other; the third has no other end though one points back.
+    let first = sheet_of(101, 1, &[lamp(11, "-E1"), lamp(12, "-E2"), lamp(13, "-E5"), continued(21, 300, 102, 32), continued(22, 700, 102, 31), continued(23, 900, 102, 0), line(11, 21, 300), line(12, 22, 700), line(13, 23, 900)]);
+    let second = sheet_of(102, 2, &[lamp(14, "-E3"), lamp(15, "-E4"), lamp(16, "-E6"), continued(31, 300, 101, 22), continued(32, 700, 101, 21), continued(33, 900, 101, 0), line(14, 31, 300), line(15, 32, 700), line(16, 33, 900)]);
+    let file = project(&[build("ANL", &Rec::new(204).text(0, "Anlage 1").id(136, 1).i32(176, 8).0, &[first, second])]);
+    let got = convert(&file);
+    let label = |page: usize, x: f32| got.project.pages[page].symbols.iter().find(|s| s.pos.same(p(x, 30.0))).map(|s| s.label.clone()).unwrap();
+    assert_eq!((label(0, 30.0), label(0, 70.0)), (label(1, 70.0), label(1, 30.0)));
+    assert_ne!(label(0, 30.0), label(0, 70.0));
+    // It shows what is connected there.
+    assert!(label(0, 30.0).contains("E1") && label(0, 30.0).contains("E4"), "{}", label(0, 30.0));
+    assert_ne!(label(0, 90.0), label(1, 90.0));
+    assert!(got.left_out.iter().any(|t| t.contains('2')), "{:?}", got.left_out);
+}
+
+#[test]
+fn files_of_version_6_1_are_read() {
+    let strip = build("KLM", &Rec::new(88).text(0, "Klemmen").text(40, "-X7").i32(64, 2).0, &[]);
+    let terminal = build("OBJ", &Rec::new(64).id(0, 21).i32(24, 300).i32(28, 500).i32(32, 2).i32(36, 4).0, &[]);
+    // A text without a size in a rectangle of 60 by 10 mm, and one in a rectangle too small for it.
+    let note = |x: i32, y: i32| build("ZCN", &record(kind::SYMBOL_TEXT, &[(100, 100), (x, y)], &[]), &[text("STR", "Hinweis")]);
+    let time = 43_773.5f64;
+    let lamp = Rec::new(160).i32(64, 500).i32(68, 500).put(76, &1.0f32.to_le_bytes()).id(96, 11).id(104, 1).put(112, &time.to_le_bytes());
+    let part = build("BTL", &Rec::new(232).put(0, &time.to_le_bytes()).text(44, "Lampe").text(124, "L-1").0, &[]);
+    let sheet = sheet_of(101, 1, &[build("VSY", &lamp.0, &[text("TIT", "-E1")]), terminal, note(700, 200), note(110, 102)]);
+    let plant = build("ANL", &Rec::new(204).text(0, "Anlage 1").id(136, 1).i32(176, 8).0, &[strip, sheet]);
+    let bytes = [b"EP11".to_vec(), build("PRJ", &Rec::new(152).text(0, "Haus").0, &[symbol(1, "Leuchte", true), part, plant])].concat();
+    let got = crate::epr::import(&bytes).unwrap();
+    let page = &got.project.pages[0];
+    assert!(page.symbols.iter().any(|s| s.tag == "-X7" && s.label == "4"));
+    assert_eq!(got.project.devices["-E1"].parts.len(), 1);
+    let [t] = &page.texts[..] else { panic!("{:?}", page.texts) };
+    assert_eq!((t.text.as_str(), t.pos), ("Hinweis", p(10.0, 15.0)));
+    assert!(t.size > 5.0 && t.size < 10.0);
+    assert!(got.left_out.iter().any(|l| l.contains("too small")), "{:?}", got.left_out);
+}
+
+#[test]
+fn a_wire_goes_on_to_a_busbar_that_was_moved_away() {
+    let bar = |y: i32| build("OBJ", &Rec::new(64).id(0, 21).u8(20, 1).i32(24, 100).i32(28, y).id(32, 5).i32(40, 1500).0, &[]);
+    let joined = |y: i32| {
+        let plan = sheet_of(101, 1, &[placed(11, 1, 500, "-E1"), bar(y), wire([(end::SYMBOL, 11, 1), (end::BUSBAR, 21, 0)], &[(500, 500), (500, 700)])]);
+        let file = project(&[build("ANL", &Rec::new(204).text(0, "Anlage 1").id(136, 1).i32(176, 8).0, &[build("SMS", &Rec::new(76).id(32, 5).0, &[text("TIT", "N")]), plan])]);
+        convert(&file).project.pages[0].wires.iter().any(|w| [w.a, w.b].iter().any(|q| q.same(p(50.0, y as f32 / 10.0))))
+    };
+    assert!(joined(700) && joined(760));
 }

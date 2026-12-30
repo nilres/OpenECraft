@@ -9,6 +9,7 @@ crates/openecraft-design/src/cabledef.rs 1
 crates/openecraft-design/src/macros.rs 1
 crates/openecraft-design/src/ops.rs 5
 crates/openecraft-design/src/plc_hw.rs 1
+crates/openecraft-epr/src/epr/file.rs 1
 crates/openecraft-kicad/src/kicad/board.rs 1
 crates/openecraft-model/src/identity.rs 1
 crates/openecraft-model/src/model.rs 1

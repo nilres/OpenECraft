@@ -423,6 +423,19 @@ fn unit_tests_are_in_separate_files() {
     assert!(violations.is_empty(), "test layout violations (see AGENTS.md):\n{}", violations.join("\n"));
 }
 
+/// The readers of other CAD programs. They fill a model of their own (`openecraft_import::model` and the tables of the
+/// file), whose fields partly have the names of those of the project; the guards of these fields do not mean them. What
+/// becomes of it in the project is written by `openecraft-import/src/output`, which every guard checks.
+const READERS: [&str; 10] = [
+    "crates/openecraft-acade/", "crates/openecraft-eplan/", "crates/openecraft-fluidsim/", "crates/openecraft-kicad/src/kicad/sch", "crates/openecraft-pdf-import/",
+    "crates/openecraft-qet/", "crates/openecraft-see/", "crates/openecraft-splan/", "crates/openecraft-tia/", "crates/openecraft-wscad/",
+];
+
+fn fills_its_own_model(path: &Path) -> bool {
+    let path = display(path).replace('\\', "/");
+    READERS.iter().any(|r| path.starts_with(r))
+}
+
 /// Every `tests.rs` belongs to a module file next to its directory (`foo.rs` + `foo/tests.rs`).
 #[test]
 fn test_files_belong_to_a_module() {
@@ -722,7 +735,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macro_class", "macros", "model", "planning", "structure"]),
     ("dxf", &["analysis", "dxf_geometry", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text", "text_height"]),
-    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
+    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "interchange", "model", "ops", "parts", "settings", "structure", "symbols", "symlib", "text"]),
     ("dxf_views", &["dxf_geometry", "geom", "parts", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["draw", "dxf_header", "geom", "graphics", "model", "symbols", "symlib"]),
@@ -811,7 +824,7 @@ fn base_modules_respect_their_rules() {
 const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
     ("exporters", &["analysis", "charset", "crate::export3d", "crate::page_files", "crate::page_image", "dxf", "exporters", "ext", "frame", "model", "page_select", "params", "ref_drawing", "render", "svg"]),
-    ("importers", &["exporters"]),
+    ("importers", &["exporters", "zip"]),
     ("page_files", &["model", "page_tree", "projects", "structure", "zip"]),
     ("page_image", &["analysis", "crate::page_files", "model", "plotstyle", "svg"]),
     ("simulation", &["analysis", "model", "simulation"]),
@@ -1328,7 +1341,7 @@ fn in_assigned_tuple(line: &str, start: usize, end: usize) -> bool {
 fn tag_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), tag_text_writes(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -1352,7 +1365,7 @@ const CABLE_TEXT_WRITES: &str = include_str!("cable_text.txt");
 fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", true)))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -1375,7 +1388,7 @@ const CORE_TEXT_WRITES: &str = include_str!("core_text.txt");
 fn core_texts_are_not_written_beyond_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".core", true)))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -1393,7 +1406,7 @@ const SHIELD_TEXT_WRITES: &str = include_str!("shield_text.txt");
 fn cable_shields_are_not_written_beyond_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| {
             let text = std::fs::read_to_string(&p).unwrap();
             (display(&p), field_text_writes(&text, ".shielded", true) + field_text_writes(&text, ".shield_ends", true))
@@ -1469,7 +1482,7 @@ fn reaches_harness_holders(text: &str) -> bool {
 fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .filter_map(|p| {
             let text = std::fs::read_to_string(&p).unwrap();
             reaches_harness_holders(&text).then(|| (display(&p), field_text_writes(&text, ".device", true) + field_text_writes(&text, ".at", true)))
@@ -1627,7 +1640,7 @@ fn graphics_field_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<St
 fn drawn_fields_of_pages_are_reached_through_the_accessors_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), graphics_field_uses(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -1956,7 +1969,7 @@ fn function_field_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<St
 fn function_data_is_read_at_the_function_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), function_field_uses(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -1996,7 +2009,9 @@ fn overviews_are_asked_of_the_placed_symbol() {
 /// the row with `order:` or `levels:`.
 #[test]
 fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
-    const UPGRADE: [&str; 5] = [
+    const UPGRADE: [&str; 6] = [
+        // the strips as the file has them, brought to the present form with the project
+        "crates/openecraft-import/src/output/records.rs",
         "crates/openecraft-model/src/model.rs",
         "crates/openecraft-model/src/model/ops.rs",
         "crates/openecraft-model/src/model/terminal_order.rs",
@@ -2005,7 +2020,7 @@ fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
     ];
     let problems: Vec<String> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p) && !UPGRADE.contains(&display(p).as_str()))
         .flat_map(|p| {
             let text = std::fs::read_to_string(&p).unwrap();
             text.lines().enumerate().filter(|(_, l)| reads_strip_order(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
@@ -2030,10 +2045,10 @@ fn reads_strip_order(code: &str) -> bool {
 /// are read where they are upgraded alone.
 #[test]
 fn the_jumpers_by_number_are_read_by_the_upgrade_alone() {
-    const UPGRADE: [&str; 3] = ["crates/openecraft-model/src/model/jumper_links.rs", "crates/openecraft-model/src/model/terminal_blocks.rs", "crates/openecraft-design/src/macros.rs"];
+    const UPGRADE: [&str; 4] = ["crates/openecraft-import/src/output/records.rs", "crates/openecraft-model/src/model/jumper_links.rs", "crates/openecraft-model/src/model/terminal_blocks.rs", "crates/openecraft-design/src/macros.rs"];
     let problems: Vec<String> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p) && !UPGRADE.contains(&display(p).as_str()))
         .flat_map(|p| {
             let text = std::fs::read_to_string(&p).unwrap();
             text.lines().enumerate().filter(|(_, l)| reads_jumper_numbers(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()

@@ -2,7 +2,8 @@
 
 use openecraft_i18n::tr;
 
-const SIGNATURE: &[u8] = b"EP16";
+/// Versions 6.1 and 6.4.
+const SIGNATURES: [&[u8]; 2] = [b"EP11", b"EP16"];
 const MARK: u8 = 0x99;
 /// Deeper trees than the program writes are refused.
 const MAX_DEPTH: usize = 12;
@@ -112,7 +113,7 @@ fn text(bytes: &[u8]) -> String {
 }
 
 pub(super) fn is_epr(bytes: &[u8]) -> bool {
-    bytes.starts_with(SIGNATURE)
+    SIGNATURES.iter().any(|s| bytes.starts_with(s))
 }
 
 fn broken() -> String {
@@ -203,7 +204,7 @@ pub(super) fn read(bytes: &[u8]) -> Result<Chunk, String> {
     if !is_epr(bytes) {
         return Err(tr("Not a project of Elektroplanung (.epr)").into());
     }
-    let mut r = Reader { bytes, pos: SIGNATURE.len() };
+    let mut r = Reader { bytes, pos: SIGNATURES[0].len() };
     let tag = r.tag()?;
     if &tag != b"PRJ" {
         return Err(broken());

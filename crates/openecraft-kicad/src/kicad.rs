@@ -9,9 +9,11 @@
 //!   of the board, and a part with the size of the board.
 //! - [`sym`]: symbol libraries (`.kicad_sym`) in both directions: the symbols of the
 //!   project for KiCad's schematic editor, KiCad's symbols as user symbols.
+//! - [`sch`]: schematics (`.kicad_sch`) with all their sheets, for the import of a project.
 
 pub mod board;
 pub mod net;
+pub mod sch;
 pub mod sym;
 
 /// A file of KiCad starts with a list of this keyword (after white space).

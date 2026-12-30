@@ -2,7 +2,7 @@ use super::*;
 use crate::epr::tests::{chunk, text, Rec};
 
 fn file(prj: Vec<u8>) -> Vec<u8> {
-    [SIGNATURE.to_vec(), prj].concat()
+    [SIGNATURES[1].to_vec(), prj].concat()
 }
 
 #[test]

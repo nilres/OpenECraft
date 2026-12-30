@@ -741,3 +741,82 @@ fn a_small_text_of_a_drawing_that_is_enlarged_keeps_its_height_to_the_rest() {
     assert!((clip.texts[0].size - 4.0).abs() < 0.01, "{}", clip.texts[0].size);
     assert!(near(clip.shapes[0].b - clip.shapes[0].a, p(200.0, -100.0)), "{:?}", clip.shapes[0]);
 }
+
+/// A coil in an outline with a line to each of its two connection points; the names of them are texts or attributes.
+const COIL: &str = "0 BLOCK\n2 COIL\n10 0\n20 0
+     0 LWPOLYLINE\n90 4\n70 1\n10 -5\n20 -3\n10 5\n20 -3\n10 5\n20 3\n10 -5\n20 3
+     0 LINE\n10 0\n20 3\n11 0\n21 7
+     0 LINE\n10 0\n20 -3\n11 0\n21 -7";
+const COIL_TEXTS: &str = "\n0 TEXT\n10 1\n20 4\n40 2\n1 A1\n0 TEXT\n10 1\n20 -6\n40 2\n1 A2";
+
+fn blocks_as_symbols(blocks: &str, entities: &str) -> (Project, DxfImport) {
+    let mut prj = Project::default();
+    let r = import_page(&mut prj, &dxf("", &format!("{blocks}\n0 ENDBLK"), entities), "x", 0, as_symbols()).unwrap();
+    (prj, r)
+}
+
+/// The designations and places of the connection points of the symbol, from its insertion point, y down.
+fn pins_of(prj: &Project, s: &SymbolInst) -> Vec<(String, i32, i32)> {
+    let def = prj.symbol(&s.sym).unwrap();
+    let own = |i: usize| s.pins.get(i).filter(|n| !n.is_empty()).cloned().unwrap_or(def.pins[i].label.to_string());
+    (0..def.pins.len()).map(|i| (own(i), def.pin_world(i, s.pos, s.rot, s.mirror) - s.pos)).map(|(n, q)| (n, q.x.round() as i32, q.y.round() as i32)).collect()
+}
+
+#[test]
+fn lines_out_of_the_outline_of_a_block_are_its_connection_points() {
+    let (prj, r) = blocks_as_symbols(&format!("{COIL}{COIL_TEXTS}"), "0 INSERT\n2 COIL\n10 50\n20 50\n0 INSERT\n2 COIL\n10 90\n20 50\n50 90");
+    assert_eq!((r.symbols, r.pins), (2, 4));
+    let page = &prj.pages[r.page];
+    assert_eq!(pins_of(&prj, &page.symbols[0]), [("A1".into(), 0, -7), ("A2".into(), 0, 7)]);
+    // Turned counter-clockwise by 90 degrees the upper one points to the left.
+    assert_eq!(pins_of(&prj, &page.symbols[1]), [("A1".into(), -7, 0), ("A2".into(), 7, 0)]);
+    // The texts show the designations, whatever these become.
+    let fields = |d: &crate::model::symlib::UserSymbol| d.prims.iter().filter(|q| matches!(q, crate::symbols::Prim::Field { kind: crate::symbols::FieldKind::Pin(_), .. })).count();
+    assert_eq!(fields(&prj.symbols[0]), 2);
+    assert!(!prj.symbols[0].prims.iter().any(|q| matches!(q, crate::symbols::Prim::Text { .. })));
+}
+
+#[test]
+fn attributes_name_the_connection_points_of_each_reference() {
+    let insert = |x: i32, a: &str, b: &str| format!("0 INSERT\n66 1\n2 COIL\n10 {x}\n20 50\n0 ATTRIB\n2 P1\n10 {}\n20 54\n40 2\n1 {a}\n0 ATTRIB\n2 P2\n10 {}\n20 44\n40 2\n1 {b}\n0 ATTRIB\n2 NOTE\n10 {x}\n20 70\n40 2\n1 spare\n0 SEQEND\n", x + 1, x + 1);
+    let (prj, r) = blocks_as_symbols(COIL, &format!("{}{}", insert(50, "13", "14"), insert(90, "23", "24")));
+    let page = &prj.pages[r.page];
+    let names: Vec<Vec<String>> = page.symbols.iter().map(|s| pins_of(&prj, s).into_iter().map(|q| q.0).collect()).collect();
+    assert_eq!(names, [["13", "14"], ["23", "24"]]);
+    // Only the other attributes are texts of the page.
+    assert_eq!(page.texts.iter().map(|t| t.text.as_str()).collect::<Vec<_>>(), ["spare", "spare"]);
+}
+
+#[test]
+fn a_block_that_leaves_a_connection_point_in_doubt_has_none() {
+    let insert = "0 INSERT\n2 COIL\n10 50\n20 50";
+    let none = |blocks: String| {
+        let (prj, r) = blocks_as_symbols(&blocks, insert);
+        assert!(prj.symbols[0].pins.is_empty() && r.pins == 0, "{blocks}");
+    };
+    none(COIL.into());
+    // One without a text, two of one name, two texts as near as each other, something else outside of the outline.
+    none(format!("{COIL}\n0 TEXT\n10 1\n20 4\n40 2\n1 A1"));
+    none(format!("{COIL}{}", COIL_TEXTS.replace("A2", "A1")));
+    none(format!("{COIL}{COIL_TEXTS}\n0 TEXT\n10 -1\n20 4\n40 2\n1 7"));
+    none(format!("{COIL}{COIL_TEXTS}\n0 LINE\n10 20\n20 0\n11 30\n21 0"));
+}
+
+#[test]
+fn the_attributes_of_eplan_are_the_numbers_of_its_properties() {
+    let blocks = format!("0 BLOCK\n2 SUPPLY\n10 0\n20 0\n0 CIRCLE\n10 0\n20 0\n40 5\n0 ENDBLK\n{}{COIL_TEXTS}", COIL.replace("COIL", "MARK"));
+    let attribute = |tag: &str, value: &str| format!("0 ATTRIB\n2 {tag}\n10 50\n20 60\n40 2\n1 {value}\n");
+    let all = [("17_20010", "-G1"), ("17_20011", "Supply"), ("17_20193.1_22002", "XDR-24"), ("17_20193.1_22222", "Maker"), ("17_20193.2_22222", "Other"), ("17_20099", "x")];
+    let attributes: String = all.iter().map(|a| attribute(a.0, a.1)).collect();
+    let (prj, r) = blocks_as_symbols(&blocks, &format!("0 INSERT\n66 1\n2 SUPPLY\n10 50\n20 50\n{attributes}0 SEQEND\n0 INSERT\n2 MARK\n10 90\n20 50"));
+    let page = &prj.pages[r.page];
+    assert_eq!((page.symbols[0].tag.as_str(), page.symbols[0].function_text.as_str()), ("-G1", "Supply"));
+    assert_eq!(prj.devices["-G1"].parts[0].number, "XDR-24");
+    let part = prj.parts.iter().find(|p| p.number == "XDR-24").unwrap();
+    assert_eq!(part.manufacturer, "Maker");
+    // The block without a tag is no device, though it has lines like those of connection points.
+    assert_eq!(r.pins, 0);
+    let mark = prj.symbols.iter().find(|s| s.name == "MARK").unwrap();
+    assert_eq!((mark.func, mark.show_tag), (crate::symbols::Func::Graphic, false));
+    assert_eq!(page.texts.iter().map(|t| t.text.as_str()).collect::<Vec<_>>(), ["Other", "x"]);
+}

@@ -530,6 +530,7 @@ Mounting holes	Kiinnitysreiät
 Mounting layout {}	Asennuskuva {}
 Mounting plate	Asennuslevy
 Mounting rail	Asennuskisko
+Multi-line	Moninapainen
 NC contact	Avautuva kosketin
 NO contact	Sulkeutuva kosketin
 Name	Nimi
@@ -730,7 +731,7 @@ Part picture	Osan kuva
 Part {}	Osa {}
 Partition	Väliseinä
 Parts	Osat
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Parts of the project as saved filters, which exports and reports can be limited to	Projektin osiot tallennettuina suodattimina, joihin viennit ja raportit voidaan rajata
 Passed	Hyväksytty
 Password	Salasana
@@ -960,6 +961,7 @@ Signed in with Cloudflare Access	Kirjauduttu Cloudflare Access-palvelulla
 Signed out	Kirjauduttu ulos
 Signing in…	Kirjaudutaan sisään…
 Simulation	Simulaatio
+Single-line	Yksinapainen
 Single-line / multi-line	Yksinapainen / moninapainen
 Single-line diagram	Yksinapainen kaavio
 Site	Tontti
@@ -1037,6 +1039,7 @@ The change gives objects ids that repeat	Muutos antaa objekteille päällekkäis
 The changes are listed as files only: {}	Muutokset luetellaan vain tiedostoina: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Komennot järjestyksessään: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
+The drawing has more than {} objects	Piirustuksessa on yli {} objektia
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen

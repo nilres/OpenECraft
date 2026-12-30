@@ -255,7 +255,7 @@ fn text_size(e: &Sexpr) -> f32 {
 
 /// A colour of KiCad (`(color 255 0 0 1)`) in the item `e`; none for KiCad's default
 /// colour, which has no opacity (`(color 0 0 0 0)`).
-fn color(e: Option<&Sexpr>) -> Option<[u8; 3]> {
+pub(super) fn color(e: Option<&Sexpr>) -> Option<[u8; 3]> {
     let c = e?.child("color")?;
     let v = |i| c.num(i).map(|v| v.round().clamp(0.0, 255.0) as u8);
     (c.num(3).unwrap_or(1.0) > 0.0).then_some([v(0)?, v(1)?, v(2)?])

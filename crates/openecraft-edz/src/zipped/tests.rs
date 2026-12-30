@@ -96,7 +96,7 @@ fn a_damaged_file_in_the_archive_is_named() {
 #[test]
 fn a_bill_of_materials_makes_an_enclosure_package() {
     let bytes = zip(&[("CSV_article_list\\bill-of-material.csv", b"1360000;1;Pc(s.);AX Compact enclosure;4028177813168\n"), ("part.xml", &part_xml("ACME.1", ""))]);
-    assert!(is_package(&bytes));
+    assert_eq!(Format::of_archive(&bytes), Some(Format::Configurator));
     assert_eq!(numbers(&load(&bytes).unwrap()), ["1360000"]);
 }
 

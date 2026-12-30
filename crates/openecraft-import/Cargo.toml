@@ -1,0 +1,13 @@
+[package]
+name = "openecraft-import"
+version.workspace = true
+edition = "2021"
+description = "What the importers of other electrical CAD programs have in common: the content of a source project in one model, written from there as a project of openecraft-core"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-core = { path = "../openecraft-core" }
+openecraft-parts = { path = "../openecraft-parts" }
+serde = { workspace = true }
+serde_json = { workspace = true }

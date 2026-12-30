@@ -251,6 +251,51 @@ draws beside its rooms (legends, notes) is not imported. A door or a wall drawn 
 millimetre beside the wall it belongs to is put onto it. The dialog of the import says
 how many sheets are floor plans and how many rooms, doors and devices each holds.
 
+## Projects of other CAD programs
+
+Projects of these programs are opened as projects of their own: *File › Import › Import
+project of another program…*, *File › Open*, or `import_project` on the command line. The
+file is read directly; the other program is not needed.
+
+| Program | Files |
+| --- | --- |
+| EPLAN Electric P8 | project backup (`.zw1`), export archive (`.epdz`), AutomationML export (`.aml`), project export with its symbol libraries (`.epj` and the `.sdb` folders in a ZIP file) |
+| WSCAD | project backup (`.wsPRAX`), project folder (ZIP file), a single page as a drawing (`.wsELD`, `.wsCBD` and others) |
+| AutoCAD Electrical | the project file with its drawings (`.wdp` and `.dwg` in a ZIP file) |
+| SEE Electrical | project (`.sep`) |
+| sPlan 8 | drawing (`.spl8`) |
+| QElectroTech | project (`.qet`, `.qetz`), element (`.elmt`), several elements (ZIP file) |
+| KiCad | schematic (`.kicad_sch`), the project folder with all its sheets (ZIP file) |
+| FluidSIM | circuit (`.circ`), several circuits of one plant (ZIP file) |
+| TIA Portal | tables of PLC tags (`.xlsx`, `.xml`) and blocks in LAD and FBD (`.xml`), one file or a ZIP file |
+| PDF | a schematic printed to PDF (`.pdf`) |
+
+The pages come with their symbols, wires, potentials, interruption points, terminals,
+cables, PLC addresses and parts, as far as the file holds them. Symbols the program does
+not have become symbols of the project with the drawing of the source.
+
+**What is connected.** A connection comes from what the file says: its list of
+connections if it has one, else the drawing by the rules of the program it is from. Where
+these leave it open, nothing is joined, and the message after the import says so: a
+missing wire is seen, a wrong one is not. The message names everything the project does
+not hold as the source has it, with the places: what is missing, what is a drawing only,
+what was not clear. `openecraft-cli import_project` writes the same list.
+
+**PDF.** A PDF file holds lines and characters, no devices. Wires, symbols, terminals,
+designations and cross references are recognised in the drawing; the rest stays graphics
+of the page. A place where a connection is not certain stays open and is reported, so
+compare the project with the PDF file before you use its lists. Scanned pages become
+pictures, and encrypted files are not read. If the project file of a program is attached
+to the PDF file, that one is read.
+
+**TIA Portal.** The tags and blocks become the PLC program of the project. Networks the
+program cannot hold are named in the message.
+
+```bash
+openecraft-cli -p plant.oec import_project --path backup.zw1
+openecraft-cli -p board.oec import_project --path kicad-project.zip
+```
+
 ## Projects of an EPLAN export
 
 A project export of EPLAN (`.epj`, the PXF format, root type `Project`) is opened as a

@@ -10,6 +10,10 @@ pub(super) fn mm(q: Pt) -> P {
     p(q.0 as f32 / 10.0, q.1 as f32 / 10.0)
 }
 
+/// Mean width of a letter, in heights of the text.
+pub(super) const LETTER: f32 = 0.6;
+/// Smallest height of a text, in mm.
+const MIN_TEXT: f32 = 0.5;
 /// Font size of a text that fills a line of this height.
 const TEXT_FILL: f32 = 0.85;
 /// Line segments a curve or an ellipse is drawn with.
@@ -139,17 +143,14 @@ pub(super) fn anchor(align: u8) -> Anchor {
 }
 
 /// The drawing of `sym` for a placed symbol with this variant, these options and
-/// this set of alternative texts.
-pub(super) fn draw(sym: &Symbol, variant: i32, options: u32, alternative: i32, pens: &[Pen]) -> Drawn {
+/// this set of alternative texts and with texts of its own.
+pub(super) fn draw(sym: &Symbol, variant: i32, options: u32, (alternative, own): (i32, &[(i32, String)]), pens: &[Pen]) -> Drawn {
     let mut out = Drawn::default();
     let mut texts = sym.texts.clone();
-    if alternative > 0 {
-        for (number, set, text) in &sym.alternatives {
-            if *set == alternative {
-                if let Some(t) = usize::try_from(*number - 1).ok().and_then(|i| texts.get_mut(i)) {
-                    *t = text.clone();
-                }
-            }
+    let set = sym.alternatives.iter().filter(|a| alternative > 0 && a.1 == alternative).map(|(number, _, text)| (number, text));
+    for (number, text) in set.chain(own.iter().map(|(number, text)| (number, text))) {
+        if let Some(t) = usize::try_from(*number - 1).ok().and_then(|i| texts.get_mut(i)) {
+            t.clone_from(text);
         }
     }
     let on = |name: &str| sym.options.iter().any(|(bit, n)| n == name && options & bit != 0);
@@ -202,6 +203,9 @@ pub(super) fn draw(sym: &Symbol, variant: i32, options: u32, alternative: i32, p
                     Anchor::Center => (a.x + b.x) / 2.0,
                     Anchor::Right => a.x.max(b.x),
                 };
+                // The width of the rectangle limits a long text.
+                let letters = t.lines().map(|l| l.trim().chars().count()).max().unwrap_or(1) as f32;
+                let size = size.min((b.x - a.x).abs() / (letters * LETTER)).max(MIN_TEXT);
                 for (i, line) in t.lines().enumerate().filter(|(_, l)| !l.trim().is_empty()) {
                     let pos = p(x, a.y.min(b.y) + height / lines * (i as f32 + 0.5));
                     out.prims.push(Prim::Text { pos, text: line.trim().to_string(), size, anchor: align, angle: (r.turn == 2).then_some(0.0), color: None, width_factor: 1.0 });

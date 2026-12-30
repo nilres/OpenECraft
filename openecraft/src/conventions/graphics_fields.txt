@@ -5,4 +5,7 @@
 # 3.27 / 3.3, PR 7; the reader list in docs/architecture/storage.md). The fields are private since the last part of PR 7: only
 # the accessors themselves name them. Checked by openecraft/src/conventions/tests.rs; the counts may only fall. One line per
 # file, sorted.
+crates/openecraft-import/src/output/frames.rs 4
+crates/openecraft-import/src/output/pages.rs 4
+crates/openecraft-import/src/output/records.rs 1
 crates/openecraft-model/src/model/page_graphics.rs 5

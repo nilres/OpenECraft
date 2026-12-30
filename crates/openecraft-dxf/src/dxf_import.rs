@@ -40,6 +40,8 @@ pub struct DxfImport {
     pub texts: usize,
     /// Placed symbols (with `DxfOptions::symbols`).
     pub symbols: usize,
+    /// Connection points of the placed symbols.
+    pub pins: usize,
     /// Layers of the drawing the page uses (added to the project's layers).
     pub layers: Vec<String>,
     /// Scale from drawing millimetres to the page.
@@ -96,10 +98,11 @@ fn import_with(prj: &mut Project, text: &str, description: &str, after: usize, o
     let mut geo = Vec::new();
     let mut skipped = BTreeSet::new();
     let unit = Tf::new(d.unit, d.unit, 0.0, p(0.0, 0.0));
-    let (rest, inserts) = match &opts.symbols {
+    let (mut rest, mut inserts) = match &opts.symbols {
         Some(map) => symbols::split(&d, map),
         None => (d.entities.clone(), Vec::new()),
     };
+    let pins = pins::find(&d, &mut inserts, &mut rest);
     entities_looked(&d, &rest, unit, 0, "0", &mut geo, &mut skipped);
     // The references count for the bounds and the scale, though they are no graphics.
     let flat = geo.len();
@@ -217,12 +220,14 @@ fn import_with(prj: &mut Project, text: &str, description: &str, after: usize, o
         shapes += 1;
     }
     shapes -= merge_fills(prj.pages[at].graphics_mut().shapes_mut());
-    let symbols = symbols::place(prj, at, &d, &inserts, scale, to_page);
-    Ok(DxfImport { page: at, lines, shapes, texts, symbols, layers: used.into_iter().collect(), scale, source_min: min, source_max: max,
+    let connected = inserts.iter().map(|i| i.pins.len()).sum();
+    let symbols = symbols::place(prj, at, &d, &inserts, &pins, scale, to_page);
+    Ok(DxfImport { page: at, lines, shapes, texts, symbols, pins: connected, layers: used.into_iter().collect(), scale, source_min: min, source_max: max,
         page_origin: p(area.0, area.1), skipped: skipped.into_iter().collect() })
 }
 
 mod insert;
+mod pins;
 mod propose;
 mod symbols;
 pub use insert::DrawingClip;

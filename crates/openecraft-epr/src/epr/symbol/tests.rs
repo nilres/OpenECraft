@@ -53,7 +53,7 @@ fn records_follow_the_variant_and_the_options() {
     let sym = symbol(&records, "-Q%C\x001\x003\0%(\"Hilfskontakt\";13;L)\0", "1polig\x002polig\x003polig\0", &[(1, "Hilfskontakt")]);
     assert_eq!((sym.variants.len(), sym.options.as_slice()), (3, [(1, "Hilfskontakt".to_string())].as_slice()));
 
-    let one = draw(&sym, 0, 0, 0, &[]);
+    let one = draw(&sym, 0, 0, (0, &[]), &[]);
     assert_eq!(one.pins, [Pin { number: 1, pos: p(0.0, -6.5), name: "1".into() }]);
     let lines = |d: &Drawn| d.prims.iter().filter(|q| matches!(q, Prim::Line { .. })).count();
     // The line of the connection point and the line without the option.
@@ -61,12 +61,12 @@ fn records_follow_the_variant_and_the_options() {
     assert!(one.prims.contains(&Prim::Line { a: p(0.0, 1.0), b: p(2.0, 1.0), dashed: Default::default(), color: None, width: 0.0 }));
     assert!(one.prims.iter().any(|q| matches!(q, Prim::Text { text, anchor: Anchor::Right, .. } if text == "L")));
 
-    let three = draw(&sym, 2, 1, 0, &[]);
+    let three = draw(&sym, 2, 1, (0, &[]), &[]);
     assert_eq!(three.pins.iter().map(|q| (q.number, q.pos)).collect::<Vec<_>>(), [(1, p(-7.0, -6.5)), (3, p(7.0, -6.5))]);
     assert!(three.prims.contains(&Prim::Line { a: p(0.0, 0.0), b: p(2.0, 0.0), dashed: Default::default(), color: None, width: 0.0 }));
     assert!(!three.prims.contains(&Prim::Line { a: p(3.5, -2.5), b: p(10.5, -2.5), dashed: Default::default(), color: None, width: 0.0 }));
     assert!(three.prims.iter().any(|q| matches!(q, Prim::Text { text, .. } if text == "13")));
-    assert!(draw(&sym, 1, 0, 0, &[]).prims.contains(&Prim::Line { a: p(3.5, -2.5), b: p(10.5, -2.5), dashed: Default::default(), color: None, width: 0.0 }));
+    assert!(draw(&sym, 1, 0, (0, &[]), &[]).prims.contains(&Prim::Line { a: p(3.5, -2.5), b: p(10.5, -2.5), dashed: Default::default(), color: None, width: 0.0 }));
 }
 
 #[test]
@@ -83,7 +83,7 @@ fn shapes_pens_and_texts() {
         record(8, &[(0, 0)], &[]),
         record(99, &[(0, 0)], &[]),
     ];
-    let d = draw(&symbol(&records, "M\r\n3~\0", "", &[]), 0, 0, 0, &pens);
+    let d = draw(&symbol(&records, "M\r\n3~\0", "", &[]), 0, 0, (0, &[]), &pens);
     assert_eq!(d.prims[0], Prim::Line { a: p(0.0, 0.0), b: p(1.0, 0.0), dashed: true.into(), color: None, width: 0.0 });
     assert_eq!(d.prims[1], Prim::Path { pts: vec![p(0.0, 0.0), p(1.0, 0.0)], closed: false, fill: false, color: Some([255, 0, 0]), width: 0.7, dashed: true.into(), paint: Default::default() });
     assert_eq!(d.prims[2], Prim::Circle { c: p(0.0, 0.0), r: 3.0, fill: true, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() });
