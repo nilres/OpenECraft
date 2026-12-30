@@ -469,3 +469,16 @@ fn two_junctions_on_one_fed_source_join_each_device_once() {
     assert_eq!(drawn_ends(&prj),[(1,2),(1,3),(1,4),(1,5)]);
     assert_eq!(default_ends(prj),[(1,2),(1,3),(1,4),(1,5)]);
 }
+
+/// #2709: devices 1 and 9 meet at a dot before the T-junction; it starts at the first of them in schematic order.
+#[test]
+fn a_junction_starts_at_one_of_the_devices_on_its_source_wire() {
+    let items=[Device(9,0,p(0.,40.)),Device(1,0,p(0.,0.)),Draw::Wire(0,p(0.,0.),p(40.,0.)),Draw::Wire(0,p(0.,40.),p(40.,0.)),Draw::Wire(0,p(40.,0.),p(60.,0.)),Arrow("Z1",0,p(60.,0.)),
+        Arrow("Z1",1,p(20.,100.)),Draw::Wire(1,p(20.,100.),p(80.,100.)),Tee(1,p(80.,100.),TeeDir::Down),
+        Draw::Wire(1,p(80.,100.),p(80.,140.)),Device(2,1,p(80.,140.)),Draw::Wire(1,p(80.,100.),p(160.,100.)),Device(3,1,p(160.,100.))];
+    for items in [items.to_vec(),on_one_page(&items)] {
+        let prj=drawn(&items);
+        assert_eq!(drawn_ends(&prj),[(1,2),(1,3),(1,9)]);
+        assert_eq!(default_ends(prj),[(1,2),(1,3),(1,9)]);
+    }
+}

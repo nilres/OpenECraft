@@ -314,9 +314,13 @@ fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment], ro
             }
         }
     }
+    let places:HashMap<PinRef,usize>=physical.iter().enumerate().map(|(i,p)|(*p,i)).collect();
     let reached=components.keys().filter_map(|&(site,port)| {
         let start=*nodes.get(&sites[site].key(site,port))?;
-        Some(((site,port),reachable_pins(&connections,&contact_pins,canonical[start])))
+        let mut reached=reachable_pins(&connections,&contact_pins,canonical[start]);
+        // The first in schematic order starts the connections of a source.
+        if let Some(first)=(0..reached.len()).min_by_key(|&i|places[&reached[i]]) {reached[..=first].rotate_right(1);}
+        Some(((site,port),reached))
     }).collect();
     let through=components.keys().filter_map(|&(site,port)| {
         let start=*nodes.get(&sites[site].key(site,port))?;
@@ -593,7 +597,9 @@ impl<'a> Context<'a> {
                 continue;
             };
             if !visited.insert(at) {continue;}
-            for &pin in self.reached.get(&at).into_iter().flatten() {
+            // Of several devices on the wires of a source the first is it: the others are joined to it there.
+            let all=if self.is_source(at) {1} else {usize::MAX};
+            for &pin in self.reached.get(&at).into_iter().flatten().take(all) {
                 if !out.iter().any(|(found,_)|*found==pin) {out.push((pin,over));}
             }
             let shared=!over && self.fed.contains(&at) && self.is_source(at);
