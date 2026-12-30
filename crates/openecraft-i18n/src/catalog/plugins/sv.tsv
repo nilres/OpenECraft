@@ -1173,7 +1173,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Tar bort en parameter eller formel i mallen
 Removes a planned device from a segment	Tar bort en planerad apparat från ett segment
 Removes a project function definition; its symbols go back to their built-in one	Tar bort en funktionsdefinition i projektet; dess symboler får tillbaka sin inbyggda definition
-Removes a project option; its content stays in the project	Tar bort ett projektalternativ; dess innehåll stannar i projektet
 Removes a reference drawing from its page or level	Tar bort en referensritning från dess sida eller våning
 Removes a report block; the pages it generated stay	Tar bort ett rapportblock; de sidor det genererade finns kvar
 Removes a routing path or reservation	Tar bort en dragningsväg eller reservation

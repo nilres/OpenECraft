@@ -1172,7 +1172,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Eltávolítja a sablon egy paraméterét vagy képletét
 Removes a planned device from a segment	Eltávolít egy tervezett készüléket egy szegmensből
 Removes a project function definition; its symbols go back to their built-in one	Eltávolít egy projektfunkció-definíciót; szimbólumai visszakapják a beépített definíciót
-Removes a project option; its content stays in the project	Eltávolít egy projektopciót; a tartalma a projektben marad
 Removes a reference drawing from its page or level	Eltávolít egy referenciarajzot az oldaláról vagy szintjéről
 Removes a report block; the pages it generated stay	Eltávolít egy kimutatásblokkot; az általa generált oldalak megmaradnak
 Removes a routing path or reservation	Eltávolít egy fektetési utat vagy foglalást

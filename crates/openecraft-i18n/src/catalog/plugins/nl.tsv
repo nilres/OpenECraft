@@ -1173,7 +1173,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Verwijdert een parameter of formule van de sjabloon
 Removes a planned device from a segment	Verwijdert een gepland apparaat uit een segment
 Removes a project function definition; its symbols go back to their built-in one	Verwijdert een projectfunctiedefinitie; de symbolen ervan krijgen weer hun ingebouwde definitie
-Removes a project option; its content stays in the project	Verwijdert een projectoptie; de inhoud ervan blijft in het project
 Removes a reference drawing from its page or level	Verwijdert een referentietekening van zijn pagina of niveau
 Removes a report block; the pages it generated stay	Verwijdert een rapportblok; de gegenereerde pagina's blijven behouden
 Removes a routing path or reservation	Verwijdert een routeringspad of reservering

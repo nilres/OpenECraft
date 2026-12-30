@@ -1154,7 +1154,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	템플릿의 매개 변수 또는 수식을 제거합니다
 Removes a planned device from a segment	세그먼트에서 계획된 장치를 제거합니다
 Removes a project function definition; its symbols go back to their built-in one	프로젝트 기능 정의를 제거합니다. 해당 심볼은 기본 제공 정의로 되돌아갑니다
-Removes a project option; its content stays in the project	프로젝트 옵션을 제거합니다. 해당 내용은 프로젝트에 남습니다
 Removes a reference drawing from its page or level	참조 도면을 해당 페이지 또는 층에서 제거합니다
 Removes a report block; the pages it generated stay	보고서 블록을 제거합니다. 생성된 페이지는 유지됩니다
 Removes a routing path or reservation	배선 경로 또는 예약을 제거합니다

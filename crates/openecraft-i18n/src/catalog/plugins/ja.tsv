@@ -1154,7 +1154,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	テンプレートのパラメーターまたは数式を削除します
 Removes a planned device from a segment	計画済みデバイスをセグメントから削除します
 Removes a project function definition; its symbols go back to their built-in one	プロジェクト機能定義を削除します。そのシンボルは組み込みの定義に戻ります
-Removes a project option; its content stays in the project	プロジェクトオプションを削除します。その内容はプロジェクトに残ります
 Removes a reference drawing from its page or level	参照図面をそのページまたはレベルから削除します
 Removes a report block; the pages it generated stay	レポートブロックを削除します。生成されたページは残ります
 Removes a routing path or reservation	配線経路または予約領域を削除します

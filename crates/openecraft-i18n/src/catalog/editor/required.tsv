@@ -1413,6 +1413,7 @@ Delete generated cables	Erzeugte Kabel löschen	Supprimer les câbles générés
 Delete group	Gruppe löschen	Supprimer le groupe	Eliminar grupo
 Delete harness (its wires are removed from it)	Kabelbaum löschen (seine Leitungen werden entfernt)	Supprimer le faisceau (ses fils en sont retirés)	Eliminar mazo (sus hilos se quitan de él)
 Delete input	Eingabe löschen	Supprimer l'entrée	Eliminar entrada
+Delete its content too	Inhalt mit löschen	Supprimer aussi son contenu	Eliminar también su contenido
 Delete level; its rooms stay where they stand	Ebene löschen; ihre Räume bleiben, wo sie stehen	Supprimer le niveau ; ses pièces restent où elles sont	Eliminar el nivel; sus salas quedan donde están
 Delete link	Verbindung löschen	Supprimer la liaison	Eliminar enlace
 Delete loop	Stelle löschen	Supprimer la boucle	Eliminar lazo
@@ -1466,6 +1467,7 @@ Deleted the branch {}. Its last commit was {}	Zweig {} gelöscht. Sein letzter C
 Deletes every checked part	Löscht alle angehakten Artikel	Supprime tous les articles cochés	Elimina todos los artículos marcados
 Deletes the branch on this computer. Only one whose commits are merged is deleted, and the branch at the remote stays	Löscht den Zweig auf diesem Computer. Nur einer, dessen Commits zusammengeführt sind, wird gelöscht, und der Zweig beim Remote bleibt	Supprime la branche sur cet ordinateur. Seule une branche dont les commits sont fusionnés est supprimée, et la branche du dépôt distant reste	Elimina la rama en este equipo. Solo se elimina una cuyos commits están fusionados, y la rama del remoto permanece
 Deletes the function with its data; the device stays	Löscht die Funktion mit ihren Daten; das Betriebsmittel bleibt	Supprime la fonction avec ses données ; l'appareil reste	Elimina la función con sus datos; el dispositivo queda
+Deletes the pages and objects of the option from the project	Löscht die Seiten und Objekte der Option aus dem Projekt	Supprime du projet les pages et les objets de l'option	Elimina del proyecto las páginas y los objetos de la opción
 Deletes the report blocks at and below this level with the pages they generated	Löscht die Auswertungsblöcke auf und unter dieser Ebene mit den Seiten, die sie erzeugt haben	Supprime les blocs de rapports de ce niveau et des niveaux inférieurs avec les pages qu'ils ont générées	Elimina los bloques de informes de este nivel y de los niveles inferiores con las páginas que generaron
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Löscht die markierten Betriebsmittel aus dem ganzen Projekt: ihre Funktionen auf allen Seiten, ihre Plätze im Schaltschrankaufbau und in der 3D-Ansicht, ihre Betriebsmitteldaten; eine markierte Klemme wird allein gelöscht	Supprime les appareils sélectionnés de tout le projet : leurs fonctions sur toutes les pages, leurs emplacements dans l'implantation d'armoire et la vue 3D, leurs données d'appareil ; une borne sélectionnée est supprimée seule	Elimina los dispositivos seleccionados de todo el proyecto: sus funciones en todas las páginas, sus posiciones en el diseño del armario y en la vista 3D, sus datos de dispositivo; un borne seleccionado se elimina solo
 Deletes this copy of your changes for good	Löscht diese Kopie Ihrer Änderungen endgültig	Supprime définitivement cette copie de vos modifications	Elimina definitivamente esta copia de sus cambios
@@ -2579,6 +2581,7 @@ Keep as manual cables	Als manuelle Kabel behalten	Conserver comme câbles manuel
 Keep connections	Verbindungen halten	Conserver les connexions	Mantener conexiones
 Keep existing cable tags	Vorhandene Kabelkennzeichen behalten	Conserver les repères de câble existants	Conservar los identificadores de cable existentes
 Keep for {} pages without a reason	Für {} Seiten ohne Grund behalten	Garder pour {} pages sans motif	Guardar para {} páginas sin motivo
+Keep its content	Inhalt behalten	Garder son contenu	Conservar su contenido
 Keep me signed in	Angemeldet bleiben	Rester connecté	Mantener la sesión iniciada
 Keep on this page	Auf dieser Seite behalten	Conserver sur cette page	Mantener en esta página
 Keep out of	Fernhalten von	Tenir à l'écart de	Mantener fuera de
@@ -4177,6 +4180,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the device tag of the box around it before its own, or takes it away again; the device is renamed everywhere	Stellt das Betriebsmittelkennzeichen der umgebenden Box vor das eigene oder nimmt es wieder weg; das Betriebsmittel wird überall umbenannt	Place le repère de la boîte qui l'entoure devant le sien, ou le retire ; l'appareil est renommé partout	Antepone el identificador de la caja que la rodea al propio, o lo quita de nuevo; el dispositivo se renombra en todas partes
 Puts the files and the branch back as they were before the pull. The commits that were fetched stay	Setzt die Dateien und den Zweig auf den Stand vor dem Pull zurück. Die geholten Commits bleiben	Remet les fichiers et la branche comme avant le pull. Les commits récupérés restent	Deja los archivos y la rama como antes del pull. Los commits obtenidos se conservan
 Puts the page back into the main window	Legt die Seite zurück ins Hauptfenster	Remet la page dans la fenêtre principale	Devuelve la página a la ventana principal
+Puts the pages and objects of the option back into the project	Holt die Seiten und Objekte der Option in das Projekt zurück	Remet les pages et les objets de l'option dans le projet	Devuelve al proyecto las páginas y los objetos de la opción
 Puts the panes of this workspace back at their default places and closes its floating panes	Setzt die Fenster dieses Arbeitsbereichs an ihre Standardplätze zurück und schließt seine schwebenden Fenster	Remet les panneaux de cet espace de travail à leur place par défaut et ferme ses panneaux flottants	Devuelve los paneles de este espacio de trabajo a su lugar predeterminado y cierra sus paneles flotantes
 Puts the part on the list with the number used	Setzt den Artikel mit der verwendeten Anzahl auf die Liste	Met l'article sur la liste avec le nombre utilisé	Pone el artículo en la lista con la cantidad usada
 Puts the project into the folder it was opened from	Legt das Projekt in dem Ordner ab, aus dem es geöffnet wurde	Place le projet dans le dossier d'où il a été ouvert	Coloca el proyecto en la carpeta desde la que se abrió
@@ -4333,6 +4337,7 @@ Remove the macro box (its items stay)	Makrokasten entfernen (seine Elemente blei
 Remove the mounting plane with everything mounted on it	Die Montageebene mit allem entfernen, was darauf montiert ist	Retirer le plan de montage avec tout ce qui y est monté	Quitar el plano de montaje con todo lo montado sobre él
 Remove the numbers	Nummern entfernen	Supprimer les numéros	Quitar los números
 Remove the pin from the definition	Pin aus der Definition entfernen	Retirer la broche de la définition	Quitar el pin de la definición
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Ausgeschaltete Option {} entfernen? Sie hat {} Objekte, davon {} Seiten.	Supprimer l'option désactivée {} ? Elle a {} objets, dont {} pages.	¿Eliminar la opción desactivada {}? Tiene {} objetos, {} de ellos páginas.
 Remove the tool	Werkzeug entfernen	Retirer l'outil	Quitar la herramienta
 Remove the value	Wert entfernen	Supprimer la valeur	Eliminar el valor
 Remove the {} messages no longer reported	Die {} nicht mehr gemeldeten Meldungen entfernen	Retirer les {} messages qui ne sont plus signalés	Quitar los {} mensajes que ya no se notifican

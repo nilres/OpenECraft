@@ -1154,7 +1154,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	删除模板的参数或公式
 Removes a planned device from a segment	从规划段中删除已规划设备
 Removes a project function definition; its symbols go back to their built-in one	删除项目功能定义；其符号恢复为内置定义
-Removes a project option; its content stays in the project	删除项目选项；其内容保留在项目中
 Removes a reference drawing from its page or level	从页或楼层删除参考图纸
 Removes a report block; the pages it generated stay	移除报表块；其生成的页保留
 Removes a routing path or reservation	移除布线路径或预留

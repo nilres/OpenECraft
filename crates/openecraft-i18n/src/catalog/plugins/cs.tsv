@@ -1173,7 +1173,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Odebere parametr nebo vzorec šablony
 Removes a planned device from a segment	Odebere plánovaný přístroj ze segmentu
 Removes a project function definition; its symbols go back to their built-in one	Odebere projektovou definici funkce; její symboly opět dostanou vestavěnou definici
-Removes a project option; its content stays in the project	Odebere projektovou volbu; její obsah zůstane v projektu
 Removes a reference drawing from its page or level	Odebere referenční výkres z jeho stránky nebo hladiny
 Removes a report block; the pages it generated stay	Odebere blok výkazů; stránky, které vytvořil, zůstanou
 Removes a routing path or reservation	Odebere trasu vedení nebo rezervaci

@@ -1173,7 +1173,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Fjerner en parameter eller formel i skabelonen
 Removes a planned device from a segment	Fjerner en planlagt enhed fra et segment
 Removes a project function definition; its symbols go back to their built-in one	Fjerner en funktionsdefinition i projektet; dens symboler får igen den indbyggede
-Removes a project option; its content stays in the project	Fjerner en projektoption; dens indhold forbliver i projektet
 Removes a reference drawing from its page or level	Fjerner en referencetegning fra dens side eller etage
 Removes a report block; the pages it generated stay	Fjerner en rapportblok; de sider, den har genereret, bevares
 Removes a routing path or reservation	Fjerner en føringsvej eller reservation
