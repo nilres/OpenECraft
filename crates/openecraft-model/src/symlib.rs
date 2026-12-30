@@ -369,6 +369,15 @@ pub fn front_views() -> FrontViews {
     Box::new(move |part| cache.front_view(part))
 }
 
+/// Finds the drawing of a symbol variant (an entry of `Part::eplan_variants`) of the part with the given number.
+pub type VariantViews = Box<dyn Fn(&str, &openecraft_parts::Shared<serde_json::Value>) -> Option<openecraft_parts::Shared<openecraft_parts::Model2d>>>;
+
+/// The drawings of the symbol variants of parts for the part editor, fitted into `size`.
+pub fn variant_views(size: [f32; 2]) -> VariantViews {
+    let cache = front_view::FrontCache::default();
+    Box::new(move |number, variant| cache.drawing(number, variant, size))
+}
+
 /// The user symbols of one state of a project, their definitions by key and what was made from them.
 type Table = (crate::model::symlib::SymbolList, Defs, Arc<Made>);
 
@@ -390,6 +399,8 @@ pub struct Made {
     pub scaled: Mutex<HashMap<String, Arc<SymbolDef>>>,
     /// Symbols drawn with values of their own ([`inputs`]).
     variants: Mutex<HashMap<String, Arc<SymbolDef>>>,
+    /// Their function kinds ([`Project::symbol_kind`]).
+    kinds: Mutex<HashMap<String, Option<openecraft_parts::FnKind>>>,
 }
 
 impl Made {
@@ -453,6 +464,44 @@ pub fn project_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol>
     prj.standards.libraries.get(standard)?.symbol.iter().find(|u| u.key == key)
 }
 
+/// Installs definitions without replacing local revisions; returns a key per input. The manual
+/// order is the project's: it makes no definition differ, and a new one comes without a place. So is whether a symbol it
+/// has is retired, and the item number a definition without one gets there; a new one comes as it is defined.
+pub fn merge_symbol_definitions(prj: &mut Project, definitions: &[UserSymbol]) -> Vec<String> {
+    let mut library_keys = Vec::with_capacity(definitions.len());
+    for definition in definitions {
+        let mut incoming = definition.clone();
+        let mut suffix = 0;
+        loop {
+            // Also one the project draws from a standard: it is not added to General again.
+            match prj.symbols.iter().find(|s| s.key == incoming.key).or_else(|| project_symbol(prj, &incoming.key)) {
+                Some(existing) => {
+                    incoming.sort_key.clone_from(&existing.sort_key);
+                    incoming.retired = existing.retired;
+                    if definition.number.is_empty() {
+                        incoming.number.clone_from(&existing.number);
+                    }
+                    if *existing == incoming {
+                        break;
+                    }
+                    suffix += 1;
+                    incoming.key = format!("{}_import_{}", definition.key, suffix);
+                }
+                None => {
+                    incoming.sort_key.clear();
+                    // Not the state of the different symbol whose key it had.
+                    incoming.retired = definition.retired;
+                    incoming.number.clone_from(&definition.number);
+                    prj.symbols.push(incoming.clone());
+                    break;
+                }
+            }
+        }
+        library_keys.push(incoming.key);
+    }
+    library_keys
+}
+
 /// The keys of the symbols of `prj` that are no longer offered for new placements ([`UserSymbol::retired`]).
 pub fn retired_keys(prj: &Project) -> HashSet<&str> {
     prj.own_symbols().into_iter().filter(|u| u.retired).map(|u| u.key.as_str()).collect()
@@ -471,19 +520,61 @@ pub fn library_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol>
     })
 }
 
+/// Function kind of a built-in symbol: the one its shipped file names, of a national set that of the IEC symbol.
+fn shipped_kind(key: &str) -> Option<openecraft_parts::FnKind> {
+    symbols::iec_kind(symbols::iec_equivalent(key).unwrap_or(key))
+}
+
 impl Project {
+    /// The placed symbol is one of the project's own library.
+    pub fn draws_own(&self, s: &crate::model::SymbolInst) -> bool {
+        project_symbol(self, s.library_key()).is_some()
+    }
+
     /// Function kind of the symbol `key` as the project has it: for a symbol of the project that of its PLC point, else the kind it
     /// names, else that of the symbol it is a copy of while it has the same function, else that of its contact. A PLC card has none.
     pub fn symbol_kind(&self, key: &str) -> Option<openecraft_parts::FnKind> {
-        use openecraft_parts::FnKind;
-        let shipped = |key: &str| symbols::iec_kind(symbols::iec_equivalent(key).unwrap_or(key));
-        let known = |key: &str| {
-            let own = || library_symbol(self, key).and_then(|u| u.function_kind).filter(|k| *k != FnKind::Generic);
-            shipped(key).or_else(own)
-        };
-        if let Some(kind) = shipped(key) {
+        if let Some(kind) = shipped_kind(key) {
             return Some(kind);
         }
+        // Asked for every placed symbol: kept with the symbols of the project, unless a list of standards has a say in it.
+        let table = self.symbol_table();
+        if table.standards.is_some() {
+            return self.own_symbol_kind(key);
+        }
+        let key = scale_of(key).0;
+        let known = table.made.kinds.lock().unwrap_or_else(|e| e.into_inner()).get(key).copied();
+        known.unwrap_or_else(|| {
+            let kind = self.own_symbol_kind(key);
+            let mut kinds = table.made.kinds.lock().unwrap_or_else(|e| e.into_inner());
+            if kinds.len() >= MAX_VARIANTS.max(2 * table.made.list.len()) {
+                kinds.clear();
+            }
+            kinds.insert(key.to_string(), kind);
+            kind
+        })
+    }
+
+    /// The IEC symbol `key` stands for: of a national set the one it is drawn like, of the project the one it is a copy of,
+    /// directly or through other copies, while it has the same function. `key` itself for one that is neither.
+    pub fn origin_symbol<'a>(&'a self, key: &'a str) -> &'a str {
+        let mut at = key;
+        // Copies that name each other in a circle end here.
+        for _ in 0..8 {
+            at = match project_symbol(self, at) {
+                Some(u) if !u.based_on.is_empty() && self.symbol(&u.based_on).is_some_and(|d| d.func == u.func) => &u.based_on,
+                _ => break,
+            };
+        }
+        symbols::iec_equivalent(at).unwrap_or(at)
+    }
+
+    fn own_symbol_kind(&self, key: &str) -> Option<openecraft_parts::FnKind> {
+        use openecraft_parts::FnKind;
+        let known = |key: &str| {
+            let own = || library_symbol(self, key).and_then(|u| u.function_kind).filter(|k| *k != FnKind::Generic);
+            shipped_kind(key).or_else(own)
+        };
         let def = self.symbol(key)?;
         let func = def.func;
         if func == Func::Plc {
@@ -808,6 +899,24 @@ pub fn other_than_shipped(prj: &Project) -> Vec<OtherThanShipped> {
         .collect()
 }
 
+/// That the symbol `key` keeps its connection points when `new` replaces `old`: designations, positions and order.
+pub(crate) fn same_points(key: &str, old: &[(String, P)], new: &[(String, P)]) -> Result<(), String> {
+    let missing = |from: &[(String, P)], of: &[(String, P)]| -> Vec<String> {
+        from.iter().filter(|(label, at)| !of.iter().any(|(l, p)| l == label && (p.x - at.x).abs() < 0.01 && (p.y - at.y).abs() < 0.01)).map(|(label, at)| format!("{label} ({}, {})", at.x, at.y)).collect()
+    };
+    let (gone, added) = (missing(old, new), missing(new, old));
+    if !gone.is_empty() || !added.is_empty() || old.len() != new.len() {
+        let list = |points: Vec<String>| if points.is_empty() { "-".to_string() } else { points.join(", ") };
+        return Err(tr_fmt!("The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions", key, list(gone), list(added)));
+    }
+    let moved = old.iter().zip(new).any(|((l, p), (label, at))| l != label || (p.x - at.x).abs() >= 0.01 || (p.y - at.y).abs() >= 0.01);
+    if moved {
+        let order = |points: &[(String, P)]| points.iter().map(|(label, at)| format!("{label} ({}, {})", at.x, at.y)).collect::<Vec<_>>().join(", ");
+        return Err(tr_fmt!("The symbol {} would have its connection points in another order than the one it replaces: {} instead of {}. Give both the same order", key, order(new), order(old)));
+    }
+    Ok(())
+}
+
 /// Refuses a change of the standards from `before` to `after` in which a symbol the project holds for a standard takes
 /// the place of one with other connection points, or gives it back: wires end at the points of a placed symbol, which
 /// have to stay. The points are compared by designation and position, and by their order, by which a placed symbol keeps
@@ -823,20 +932,7 @@ pub fn refuse_other_points(before: &Project, after: &Project) -> Result<(), Stri
     for key in keys.iter().filter(|k| !k.is_empty()) {
         let (Some(old), Some(new)) = (was.get(key), is.get(key)) else { continue };
         let points = |d: &SymbolDef| -> Vec<(String, P)> { d.pins.iter().map(|p| (p.label.to_string(), p.pos)).collect() };
-        let (old, new) = (points(&old), points(&new));
-        let missing = |from: &[(String, P)], of: &[(String, P)]| -> Vec<String> {
-            from.iter().filter(|(label, at)| !of.iter().any(|(l, p)| l == label && (p.x - at.x).abs() < 0.01 && (p.y - at.y).abs() < 0.01)).map(|(label, at)| format!("{label} ({}, {})", at.x, at.y)).collect()
-        };
-        let (gone, added) = (missing(&old, &new), missing(&new, &old));
-        if !gone.is_empty() || !added.is_empty() || old.len() != new.len() {
-            let list = |points: Vec<String>| if points.is_empty() { "-".to_string() } else { points.join(", ") };
-            return Err(tr_fmt!("The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions", key, list(gone), list(added)));
-        }
-        let moved = old.iter().zip(&new).any(|((l, p), (label, at))| l != label || (p.x - at.x).abs() >= 0.01 || (p.y - at.y).abs() >= 0.01);
-        if moved {
-            let order = |points: &[(String, P)]| points.iter().map(|(label, at)| format!("{label} ({}, {})", at.x, at.y)).collect::<Vec<_>>().join(", ");
-            return Err(tr_fmt!("The symbol {} would have its connection points in another order than the one it replaces: {} instead of {}. Give both the same order", key, order(&new), order(&old)));
-        }
+        same_points(key, &points(&old), &points(&new))?;
     }
     Ok(())
 }

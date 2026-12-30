@@ -511,3 +511,46 @@ fn file_dialogs_belong_to_the_window() {
         assert!(made.contains("window: 2101") && made.contains("parent_display: Some"), "{made}");
     }
 }
+
+/// Without a usable OpenGL the program closed without a message (#2553).
+#[test]
+fn a_window_that_fails_tells_why() {
+    let tell = |run: &dyn Fn() -> Result<(), String>| {
+        let mut told = None;
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_or_tell(run, |error| told = Some(error.to_string()))));
+        (result.map_err(|_| "panicked"), told)
+    };
+    OWNER.set(None);
+    assert_eq!(tell(&|| Ok(())), (Ok(Ok(())), None));
+    assert_eq!(tell(&|| Err("no OpenGL".into())), (Ok(Err("no OpenGL".into())), Some("no OpenGL".into())));
+    assert_eq!(tell(&|| panic!("no pixel format")), (Err("panicked"), Some("no pixel format".into())));
+    assert_eq!(tell(&|| panic!("no version {}", 2)), (Err("panicked"), Some("no version 2".into())));
+
+    // A panic of the running program is none of the graphics driver.
+    use raw_window_handle::{RawDisplayHandle, RawWindowHandle, XlibDisplayHandle, XlibWindowHandle};
+    OWNER.set(Some(Owner(RawWindowHandle::Xlib(XlibWindowHandle::new(2553)), RawDisplayHandle::Xlib(XlibDisplayHandle::new(None, 0)))));
+    assert_eq!(tell(&|| panic!("a bug")), (Err("panicked"), None));
+    OWNER.set(None);
+}
+
+#[test]
+fn the_message_of_a_failed_window_names_error_and_remedy() {
+    for lang in openecraft_i18n::Lang::ALL {
+        let text = openecraft_i18n::with_lang(lang, || window_failure("OpenECraft", "egui_glow requires opengl 2.0+."));
+        for part in ["OpenECraft", "egui_glow requires opengl 2.0+.", "\n\n", "OpenGL 2.0", "Mesa"] {
+            assert!(text.contains(part), "{lang:?}: {text}");
+        }
+    }
+}
+
+#[test]
+fn the_language_is_read_from_the_settings_of_eframe() {
+    let folder = std::env::temp_dir().join(format!("openecraft-ui-language-{}", std::process::id()));
+    assert_eq!(stored_language(&folder), None);
+    std::fs::create_dir_all(&folder).unwrap();
+    for (content, code) in [(r#"{"language": "\"de\"", "window": "(x: 1)"}"#, Some("de")), (r#"{"window": "(x: 1)"}"#, None), ("no RON", None)] {
+        std::fs::write(folder.join("app.ron"), content).unwrap();
+        assert_eq!(stored_language(&folder).as_deref(), code, "{content}");
+    }
+    std::fs::remove_dir_all(&folder).unwrap();
+}

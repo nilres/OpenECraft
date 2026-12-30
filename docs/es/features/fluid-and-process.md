@@ -18,8 +18,9 @@ de mangueras*.
 - *Configuración de mangueras*: por manguera, tubo flexible o tubería, el tipo de línea,
   el artículo (por metros), los racores de los extremos, la presión máxima y el radio de
   curvatura; la longitud de corte añade el suplemento de corte del proyecto por extremo.
-  Los tubos entre dispositivos colocados en la misma placa de montaje se tienden por sus
-  canaletas como los hilos, lo que da la longitud cuando no se ha fijado ninguna. La
+  Los tubos entre dispositivos colocados se tienden en 3D, en un armario como en una sala,
+  y la longitud de ese recorrido cuenta cuando no se ha fijado ninguna; sin recorrido 3D
+  cuenta su camino por las canaletas de la placa de montaje. La
   *Lista de tubos / tuberías* suma piezas, longitudes de corte, curvas y racores por
   tipo, tamaño y artículo.
 - *Grupos de dispositivos de fluidos*: terminales de válvulas, unidades de mantenimiento,

@@ -68,6 +68,31 @@ fn json_cell<T: serde::Serialize>(map: &BTreeMap<String, T>) -> String {
     if map.is_empty() { String::new() } else { serde_json::to_string(map).unwrap_or_default() }
 }
 
+/// The symbol keys of the functions of a part in their order as a JSON array, `*` before that of the
+/// default function; empty when no function has one.
+fn function_symbols_cell(functions: &[FunctionTemplate]) -> String {
+    if functions.iter().all(|f| f.symbol.is_empty() && !f.default) {
+        return String::new();
+    }
+    let keys: Vec<String> = functions.iter().map(|f| format!("{}{}", if f.default { "*" } else { "" }, f.symbol)).collect();
+    serde_json::to_string(&keys).unwrap_or_default()
+}
+
+/// The source discrepancies of a part in one cell, as a JSON array; empty without any.
+fn discrepancies_cell(discrepancies: &[crate::Discrepancy]) -> String {
+    if discrepancies.is_empty() { String::new() } else { serde_json::to_string(discrepancies).unwrap_or_default() }
+}
+
+/// The discrepancies of a CSV cell: empty without a cell, otherwise a JSON array.
+fn discrepancies_from_text(number: &str, text: &str) -> Result<Vec<crate::Discrepancy>, String> {
+    let text = text.trim();
+    if text.is_empty() {
+        Ok(Vec::new())
+    } else {
+        serde_json::from_str(text).map_err(|e| format!("discrepancies of '{number}': {e}"))
+    }
+}
+
 pub fn to_csv(parts: &[Part]) -> String {
     let mut out = CSV_FIELDS.join(";");
     for key in crate::MOUNTING_KEYS {
@@ -80,6 +105,11 @@ pub fn to_csv(parts: &[Part]) -> String {
     if system_numbers {
         out.push_str(";ERP number;PDM number");
     }
+    let function_symbols = parts.iter().any(|p| p.functions.iter().any(|f| f.default || !f.symbol.is_empty()));
+    if function_symbols {
+        out.push_str(";Function symbols");
+    }
+    out.push_str(";Discrepancies");
     out.push('\n');
     for p in parts {
         let functions = p
@@ -136,7 +166,9 @@ pub fn to_csv(parts: &[Part]) -> String {
         let typed = crate::MOUNTING_KEYS.iter().map(|k| p.mounting_data.get(k).unwrap_or_default());
         let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, numbers_to_text(&p.fits), crate::links_to_text(&p.links, " | "), numbers_to_text(&p.required_accessories), p.variant_of.clone(), p.variant.clone(), crate::archive_links_to_text(&p.links, " | "), p.accessory_list.key().into(), json_cell(&p.descriptions), json_cell(&p.notes), json_cell(&p.prices), p.variant_rule.clone()];
         let numbers = [&p.erp_number, &p.pdm_number].into_iter().filter(|_| system_numbers).cloned();
-        out.push_str(&row.into_iter().chain(typed).chain(components).chain(numbers).map(|c| csv_escape(&c)).collect::<Vec<_>>().join(";"));
+        let symbols = function_symbols.then(|| function_symbols_cell(&p.functions));
+        let discrepancies = [discrepancies_cell(&p.discrepancies)];
+        out.push_str(&row.into_iter().chain(typed).chain(components).chain(numbers).chain(symbols).chain(discrepancies).map(|c| csv_escape(&c)).collect::<Vec<_>>().join(";"));
         out.push('\n');
     }
     out
@@ -200,6 +232,8 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
     let list_col = col("Accessory list");
     let localized_cols = [col("Descriptions"), col("Notes"), col("Prices"), col("Variant rule")];
     let number_cols = [col("ERP number"), col("PDM number")];
+    let discrepancies_col = col("Discrepancies");
+    let symbols_col = col("Function symbols");
     let variant_cols = [col("Required accessories"), col("Variant of"), col("Variant")];
     let mut parts = Vec::new();
     for r in data {
@@ -295,6 +329,14 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
             part.prices = serde_json::from_str(prices).unwrap_or_default();
             part.variant_rule = rule.to_string();
             [part.erp_number, part.pdm_number] = number_cols.map(|c| c.and_then(|c| r.get(c)).map(|s| s.trim().to_string()).unwrap_or_default());
+            let symbols: Vec<String> = symbols_col.and_then(|c| r.get(c)).and_then(|s| serde_json::from_str(s).ok()).unwrap_or_default();
+            for (f, s) in part.functions.iter_mut().zip(&symbols) {
+                f.default = s.starts_with('*');
+                f.symbol = s.trim_start_matches('*').to_string();
+            }
+            if let Some(c) = discrepancies_col {
+                part.discrepancies = discrepancies_from_text(&part.number, r.get(c).map(|s| s.as_str()).unwrap_or_default())?;
+            }
             // A required accessory is an accessory too; a variant with no accessories of its own
             // takes them from its base, which has to list them.
             let inherits = part.inherits() && part.accessories.is_empty();

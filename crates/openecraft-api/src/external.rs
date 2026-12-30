@@ -805,17 +805,29 @@ fn readable_project(mut project: Value, left_out: &mut Vec<String>) -> Result<Pr
             left_out.push(tr_fmt!("Left out, not readable: {}: {}", format!("pages[{index}] {name}").trim_end(), reason(&e, "pages[0]")));
             continue;
         }
+        // Each list on the page without the others: whole first, its elements only when that does not read.
+        let mut readable = Vec::with_capacity(lists.len());
         for (key, items) in lists {
-            let mut good = Vec::with_capacity(items.len());
-            for (i, item) in items.into_iter().enumerate() {
-                let mut probe = page.clone();
+            let mut probe = page.clone();
+            probe[key] = Value::Array(items);
+            let whole = read(&probe).is_ok();
+            let items = probe[key].take();
+            if whole {
+                readable.push((key, items));
+                continue;
+            }
+            let mut good = Vec::new();
+            for (i, item) in items.as_array().into_iter().flatten().enumerate() {
                 probe[key] = json!([item]);
                 match read(&probe) {
-                    Ok(()) => good.push(item),
-                    Err(e) => left_out.push(tr_fmt!("Left out, not readable: {}: {}", format!("pages[{index}] {name} {key}[{i}] {}", element_name(&item)).trim_end(), reason(&e, &format!("{key}[0]")))),
+                    Ok(()) => good.push(item.clone()),
+                    Err(e) => left_out.push(tr_fmt!("Left out, not readable: {}: {}", format!("pages[{index}] {name} {key}[{i}] {}", element_name(item)).trim_end(), reason(&e, &format!("{key}[0]")))),
                 }
             }
-            page[key] = Value::Array(good);
+            readable.push((key, Value::Array(good)));
+        }
+        for (key, items) in readable {
+            page[key] = items;
         }
         kept.push(page);
     }

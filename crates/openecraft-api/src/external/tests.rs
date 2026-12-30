@@ -57,7 +57,7 @@ fn external_plugins_add_report_pages() {
     assert_eq!(prj.pages[1].kind, openecraft_core::model::PageKind::Report(openecraft_core::model::ReportKind::TerminalDiagram.into()));
     // The unit form of a report page is refused with the place of the mistake.
     let e = run(&p, &mut prj, json!("Report")).unwrap_err();
-    assert!(e.starts_with("Invalid answer of the plugin: Not a valid project file: pages[2].kind.Report: "), "{e}");
+    assert!(e.starts_with("Invalid answer of the plugin: Not a valid project file: pages[2].kind.Report (2): "), "{e}");
     assert_eq!(prj.pages.len(), 2, "the project stays as it was");
 }
 

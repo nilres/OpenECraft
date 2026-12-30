@@ -21,7 +21,7 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                            │                                  └─► openecraft-api ─► editor, cli
                            └─► project-server, view, session, ... (no acadrust, no fonts)
                            │                 ▲
-openecraft-client ─► openecraft-ui ──────────┘ (editor, parts-manager)
+openecraft-client, openecraft-dxf, openecraft-edz ─► openecraft-ui ──────────┘ (editor, parts-manager)
 openecraft-core ─► openecraft-view (read-only project views, view definitions) ─► openecraft-api, openecraft-session, editor, project-server
 openecraft-core ─► openecraft-git (the repository of a project folder; runs the installed git) ─► openecraft-panes, cli
 openecraft-core ─► openecraft-step (SolidCraft designs), openecraft-edz (ZIP packages)
@@ -331,7 +331,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the folded lines in `history/<client>/<date>-<session>.jsonl` before their segments go, each
    segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4; `store/local`
    lets the other programs of the computer join the program that hosts a project folder
-   (`.lock`, `.session/local.json`, requests to fold and to apply a transaction over
+   (`.lock`, `.session/local.json`, requests to fold, to apply a transaction and, while a number no file can hold keeps the host from writing, for the project itself over
    127.0.0.1) and refuses a commit of git while journal lines wait, roadmap 3.26 PR 5, and
    `store/local/guest` lets a second editor follow the host until it takes over; `store/lease`
    holds the lease of a host on a network share, `.session/<n>.json`, roadmap 3.26 PR 5b; `store/repair` repairs the damaged
@@ -473,10 +473,14 @@ refer to each other (the registry kinds take an `&Analysis`).
   where there are threads) builds the structure of the analysis (netlists, index, wiring, panels) as a job under
   one `Slots` key on a copy of the project (which shares its pages) and of the queries (with the change set since their last build). The
   job reports each step and stops at the next one once a newer revision cancelled it (`Step` progress, an unwind
-  the job catches). It also makes the tables of the reports the views asked for (`Session::report`; a report not
-  made yet is a job of its own and gives `None`, or the table before, until it is ready). Its result is adopted
+  the job catches). Its result is adopted
   when it is of the revision and language of the frame; the checks, which read everything, then run as a second
-  job (`run_checks_until` asks for a cancel before each check). The analysis shown is the last finished one
+  job (`run_checks_until` asks for a cancel before each check). A third job (`session/tables.rs`) makes the tables of the
+  reports the views asked for (`Session::report`), several at the same time, from a copy of the analysis
+  (`Analysis::copy`, `compute_report`, `put_report`). Until a table is there the views show the last one
+  (`Session::draw_analysis`), and `report_current` and `reports_ready` say no. The pages of the report blocks that follow
+  the project come after the last table. A report not asked for before is a job of its own and gives `None`, or the table
+  before, until it is ready. The analysis shown is the last finished one
   (`Session::checking` is true meanwhile), and only while the places it names (pages, symbols and pins by index)
   still hold the same objects: `shape::of` hashes the ids and counts the analysis addresses by position, a
   move, a text or a property edit keeps it, adding, deleting or reordering pages, devices, wires, junctions or
@@ -484,7 +488,7 @@ refer to each other (the registry kinds take an `&Analysis`).
   looks up a place that is gone. A command that writes to the project from the analysis, prints or exports from it
   waits in `App::when_analysed` (`app/waiting.rs`) until `Session::reports_ready` says that the analysis and the
   tables it needs were made beside the window; `Session::analysis_now`, which builds the analysis at once, is what it
-  falls back to without a runner. An edit cancels the build, the checks and the report jobs of the state before. Without a runner (command line, MCP, the website,
+  falls back to without a runner. An edit cancels the build, the checks and the tables of the state before. Without a runner (command line, MCP, the website,
   tests) everything runs in `refresh`, except in the web editor (roadmap 1.6): there `Session::check_elsewhere`
   builds the analysis without its checks, `Session::check_request` gives the job (`worker::check_input`) that
   `openecraft_ui::io::JobWorker` posts to a worker of the page (`worker.js`, a second instance of the module),
@@ -735,7 +739,7 @@ tessellated meshes) and the rebuilds of the font atlas. It draws the page from t
 editor does, whose bytes, draw calls and texts laid out it takes from `SceneStats`; `OEC_GPU_PAGES=0` measures the
 painter. A fifth scenario turns through 120 pages and back and prints the memory of the pages kept. The target is 16 ms per frame (60 fps) and no geometry
 uploaded while panning; the limits are a few times what a desktop measured with the retained scene, for the slower
-runners of CI, except those of the drag, which records the page in every frame. A page is recorded in about one look at its items: what a
+runners of CI, except those of the drag on the two projects, which records the page in every frame. A page is recorded in about one look at its items: what a
 symbol or wire needs of those around it comes from the lookup of the page (`openecraft-model` `model/lookup.rs`: by place, ID and
 tag), kept until the page or the symbol definitions change.
 The time of the graphics card is not measured: runners have none; the frame statistics of
@@ -779,6 +783,16 @@ language, the settings of the computer, and `render::Opts` (selection, highlight
 zoom, the pointer and the theme record nothing. **Whatever else `render` comes to read has to join `State`**, or a page
 stays as it was: debug builds record a kept page all the same and panic when it is another one, and
 `editor/tests.rs` compares the pictures after each kind of change with the painter's.
+A move of up to 500 items on a page of 5,000 symbols, wires and texts or more is not written before the drop
+(`editor/preview.rs`): writing, comparing and recording such a page takes about a second. Until then a small page
+holds what lies around the start of the move and around where it is now, `routing::Moving` moves the items on it, and
+its drawing before and after the move is compared (`scene2d/change.rs`). What differs is left out of the kept scene
+(`Scene::leave_out`) and drawn over it. The drop makes the whole move on the page in one step (`Editor::settle`),
+which gives what the single steps gave, as a move depends on where the items are and not on their way. A key
+settles the move first, and the rest of the drag is written step by step. When something else changes the project
+during the drag (another user of a shared project), the move goes on from the project as it is now
+(`Editor::follow_project`, by the numbers of `Editor::shown_state`); it ends without a write when another page is
+shown or the page cannot be changed any more.
 
     cargo bench -p openecraft-canvas --bench view3d            # the panel layout of 500 pages
     cargo bench -p openecraft-canvas --bench view3d -- 2000    # of another number of pages

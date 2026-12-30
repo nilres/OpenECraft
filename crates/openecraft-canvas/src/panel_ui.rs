@@ -11,6 +11,7 @@ use openecraft_core::panel::EnclosureExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::part_editor::PartDrag;
+use openecraft_ui::portal::group_text;
 use openecraft_ui::ui_kit;
 use openecraft_ui::row_menu::{self, Offered};
 use crate::commands::Cmd;
@@ -4189,7 +4190,7 @@ impl PanelUi {
                 list.push(p);
             }
         }
-        list.sort_by(|a, b| a.manufacturer.cmp(&b.manufacturer).then(natural_cmp(&a.number, &b.number)));
+        list.sort_by(|a, b| db.manufacturers.shown(&a.manufacturer).cmp(db.manufacturers.shown(&b.manufacturer)).then(natural_cmp(&a.number, &b.number)));
         egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
             for p in &list {
                 let active = self.tool == Tool::Accessory(p.number.clone()) && self.face == Face::Bottom;
@@ -4222,7 +4223,7 @@ impl PanelUi {
                 list.push(p);
             }
         }
-        list.sort_by(|a, b| a.manufacturer.cmp(&b.manufacturer).then(natural_cmp(&a.number, &b.number)));
+        list.sort_by(|a, b| db.manufacturers.shown(&a.manufacturer).cmp(db.manufacturers.shown(&b.manufacturer)).then(natural_cmp(&a.number, &b.number)));
         egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
             for p in &list {
                 let active = self.tool == Tool::Accessory(p.number.clone());
@@ -4366,7 +4367,7 @@ impl PanelUi {
                         list.push(p);
                     }
                 }
-                list.sort_by(|a, b| a.manufacturer.cmp(&b.manufacturer).then(a.subgroup.cmp(&b.subgroup)).then(natural_cmp(&a.number, &b.number)));
+                list.sort_by(|a, b| db.manufacturers.shown(&a.manufacturer).cmp(db.manufacturers.shown(&b.manufacturer)).then(a.subgroup.cmp(&b.subgroup)).then(natural_cmp(&a.number, &b.number)));
                 list
             })
             .collect();
@@ -4393,19 +4394,19 @@ impl PanelUi {
         });
         let list = &all[pick.tab];
         // Filters: the makers and the types of the kind shown.
-        let mut makers: Vec<&str> = list.iter().map(|p| p.manufacturer.as_str()).collect();
+        let mut makers: Vec<&str> = list.iter().map(|p| db.manufacturers.shown(&p.manufacturer)).collect();
         makers.dedup();
         makers.sort_unstable();
         makers.dedup();
         let subgroups: Vec<&str> = INSTALLATION[pick.tab].2.iter().copied().filter(|s| list.iter().any(|p| p.subgroup == *s)).collect();
-        let chips = |ui: &mut egui::Ui, label: &str, value: &mut String, options: &[&str]| {
+        let chips = |ui: &mut egui::Ui, label: &str, value: &mut String, options: &[&str], text: fn(&str) -> String| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(label).weak());
                 if ui.add(egui::Button::selectable(value.is_empty(), tr("All"))).clicked() {
                     value.clear();
                 }
                 for o in options {
-                    let shown = if o.is_empty() { tr("Generic").to_string() } else { o.to_string() };
+                    let shown = if o.is_empty() { tr("Generic").to_string() } else { text(o) };
                     if ui.add(egui::Button::selectable(value == o, shown)).clicked() {
                         *value = o.to_string();
                     }
@@ -4413,18 +4414,18 @@ impl PanelUi {
             });
         };
         if makers.len() > 1 {
-            chips(ui, tr("Maker"), &mut pick.maker, &makers);
+            chips(ui, tr("Maker"), &mut pick.maker, &makers, str::to_string);
         }
         if subgroups.len() > 1 {
-            chips(ui, tr("Type"), &mut pick.subgroup, &subgroups);
+            chips(ui, tr("Type"), &mut pick.subgroup, &subgroups, group_text);
         }
         let needle = pick.search.trim().to_lowercase();
         let shown: Vec<&parts::Part> = list
             .iter()
             .copied()
-            .filter(|p| pick.maker.is_empty() || p.manufacturer == pick.maker)
+            .filter(|p| pick.maker.is_empty() || db.manufacturers.shown(&p.manufacturer) == pick.maker)
             .filter(|p| pick.subgroup.is_empty() || p.subgroup == pick.subgroup)
-            .filter(|p| needle.is_empty() || [&p.number, &p.description, &p.manufacturer, &p.subgroup].iter().any(|t| t.to_lowercase().contains(&needle)))
+            .filter(|p| needle.is_empty() || p.matches_text_with(&needle, &db.manufacturers) || group_text(&p.subgroup).to_lowercase().contains(&needle))
             .collect();
         if !shown.iter().any(|p| p.number == pick.focus) {
             pick.focus = shown.first().map(|p| p.number.clone()).unwrap_or_default();
@@ -4483,7 +4484,7 @@ impl PanelUi {
                 }
                 ui.label(RichText::new(p.number.as_str()).strong());
                 if !p.manufacturer.is_empty() {
-                    ui.weak(format!("{} · {}", p.manufacturer, p.subgroup));
+                    ui.weak(format!("{} · {}", p.manufacturer, group_text(&p.subgroup)));
                 }
                 ui.add(egui::Label::new(p.description.as_str()).wrap());
                 ui.weak(format!("{:.0} × {:.0} × {:.0} mm", p.width, p.height, p.depth));
@@ -4622,7 +4623,7 @@ impl PanelUi {
                 list.push(p.clone());
             }
         }
-        list.sort_by(|a, b| a.manufacturer.cmp(&b.manufacturer).then(natural_cmp(&a.number, &b.number)));
+        list.sort_by(|a, b| db.manufacturers.shown(&a.manufacturer).cmp(db.manufacturers.shown(&b.manufacturer)).then(natural_cmp(&a.number, &b.number)));
         let e = &prj.layout.enclosures[ei];
         let used: u32 = panel::rack::occupied(e).iter().map(|o| o.1).sum();
         let total = panel::rack_units(e);
@@ -4648,7 +4649,7 @@ impl PanelUi {
         let accessories: Vec<parts::Part> = accessory_parts(db, prj).into_iter().filter(|p| panel::allowed_faces(p).contains(&face)).collect();
         for p in &accessories {
             let active = self.tool == Tool::Accessory(p.number.clone());
-            if ui.selectable_label(active, format!("{} – {}", p.subgroup, p.number)).on_hover_text(&p.description).clicked() {
+            if ui.selectable_label(active, format!("{} – {}", group_text(&p.subgroup), p.number)).on_hover_text(&p.description).clicked() {
                 self.view = View::Front;
                 self.set_tool(Tool::Accessory(p.number.clone()));
                 ui.close();

@@ -461,9 +461,14 @@ pub fn fitting_pairs(prj: &Project, d: &FunctionDef) -> bool {
 }
 
 /// The other end of the primary of a current transformer (P1 ↔ P2): the conductor
-/// passes through it.
-pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
-    (pin < 2 && s.pins.len() >= 2 && crate::parts::kind_of_symbol(&s.sym) == Some(FnKind::CurrentTransformer)).then(|| 1 - pin)
+/// passes through it. A symbol of the project may show the secondary alone or first (S1 S2, k l): no conductor.
+pub fn primary_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    if pin >= 2 || s.pins.len() < 2 || prj.symbol_kind(&s.sym) != Some(FnKind::CurrentTransformer) {
+        return None;
+    }
+    let def = prj.symbol(&s.sym)?;
+    let secondary = def.pins.iter().take(2).any(|p| p.label.starts_with(['S', 's', 'k', 'l']));
+    (!secondary).then(|| 1 - pin)
 }
 
 /// The other connection point of a pair the current passes through as the function
@@ -476,7 +481,7 @@ pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
 /// fit the definition ([`fitting_pairs`]) join none. None for a kind with a model of its own
 /// ([`passes_through`]), such as a circuit breaker: the calculations would follow it twice.
 pub fn declared_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
-    let d = of_symbol(prj, s).filter(|d| passes_through(d.kind))?;
+    let d = meant_by(prj, s).filter(|d| passes_through(d.kind))?;
     pair_partner(prj, s, d, pin)
 }
 
@@ -486,7 +491,7 @@ pub fn pair_partner(prj: &Project, s: &SymbolInst, d: &FunctionDef, pin: usize) 
     if !fitting_pairs(prj, d) {
         return None;
     }
-    let mut pairs = d.through_pairs(&s.sym).peekable();
+    let mut pairs = d.through_pairs(prj.origin_symbol(&s.sym)).peekable();
     pairs.peek()?;
     let def = prj.symbol(&s.sym)?;
     let index = |name: &str| {
@@ -627,13 +632,35 @@ pub fn of_symbol<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a FunctionDef
     Some(default_for_symbol(prj, &s.sym))
 }
 
+/// What a placed symbol is in the calculations: the definition assigned to it, else the built-in one of its symbol; a copy
+/// in the project, which has none ([`of_symbol`]), is what the symbol it is a copy of is, unless it says another kind itself.
+/// Not for what has to be stated: a residual current release ([`residual_release`]), and that the potential goes on.
+pub fn meant_by<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a FunctionDef> {
+    if !prj.function_of(s).function_def.is_empty() {
+        return of_symbol(prj, s);
+    }
+    Some(default_of_origin(prj, &prj.function_of(s).sym))
+}
+
+fn default_of_origin(prj: &Project, sym: &str) -> &'static FunctionDef {
+    let own = default_for_symbol(prj, sym);
+    let origin = prj.origin_symbol(sym);
+    if own.key != "fn.generic" || origin == sym {
+        return own;
+    }
+    let copied = default_for_symbol(prj, origin);
+    let same_kind = prj.symbol_kind(sym).is_none_or(|k| k == copied.kind || k == FnKind::Generic);
+    if same_kind { copied } else { own }
+}
+
 /// The kind of function of a placed symbol, which says what the device is in calculations,
 /// checks and reports: that of the definition assigned to it (to its function, for a further
-/// placement), else that of its symbol; a generic definition says nothing about it.
+/// placement), else that of its symbol, also of one of the project ([`Project::symbol_kind`]); a generic definition says
+/// nothing about it.
 pub fn kind_of(prj: &Project, s: &SymbolInst) -> Option<FnKind> {
     let key = &prj.function_of(s).function_def;
     let assigned = if key.is_empty() { None } else { get(prj, key).map(|d| if d.kind == FnKind::Disconnector3 { d.settled_kind(&prj.symbol_table()) } else { d.kind }).filter(|k| *k != FnKind::Generic) };
-    assigned.or_else(|| crate::parts::kind_of_symbol(&s.sym))
+    assigned.or_else(|| prj.symbol_kind(&s.sym))
 }
 
 /// Whether a placed symbol has a residual current release by its function definition: a

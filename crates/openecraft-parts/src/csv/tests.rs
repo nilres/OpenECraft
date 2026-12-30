@@ -81,7 +81,7 @@ fn connection_points_in_csv() {
     ];
     let csv = to_csv(std::slice::from_ref(&part));
     let header = csv.lines().next().unwrap();
-    assert!(header.contains(";Connection points;Catalog;Lifecycle;Successor;Clearance top;") && header.ends_with(";Terminal type;Wall mounting;Floor mounting;Restricted areas;Mounting points;Components;Accessory;Accessory mounting;Fits;Links;Required accessories;Variant of;Variant;Archive links;Accessory list;Descriptions;Notes;Prices;Variant rule"));
+    assert!(header.contains(";Connection points;Catalog;Lifecycle;Successor;Clearance top;") && header.ends_with(";Terminal type;Wall mounting;Floor mounting;Restricted areas;Mounting points;Components;Accessory;Accessory mounting;Fits;Links;Required accessories;Variant of;Variant;Archive links;Accessory list;Descriptions;Notes;Prices;Variant rule;Discrepancies"));
     assert!(csv.contains("A1:5.5/0/60/up|14:40/74/55.25/down"));
     assert_eq!(from_csv(&csv).unwrap()[0].connection_points, part.connection_points);
     // Files without the column (older exports) have no points.
@@ -137,6 +137,97 @@ fn links_in_csv() {
     assert!(csv.contains("ProductPage https://example.com/p/L1 | Edz https://example.com/L1.edz EPLAN macro"), "{csv}");
     let back = &from_csv(&csv).unwrap()[0];
     assert_eq!((back.datasheet.as_str(), &back.links), (part.datasheet.as_str(), &part.links));
+}
+
+fn source_claim(value: &str, source: &str) -> crate::PartSource {
+    crate::PartSource { value: value.into(), source: source.into(), url: "https://example.com/p".into(), retrieved: "2026-12-01".into(), ..Default::default() }
+}
+
+#[test]
+fn discrepancies_round_trip_in_csv() {
+    let part = Part {
+        number: "LEV.ET563-W".into(),
+        description: "NEMA 5-15R receptacle".into(),
+        discrepancies: vec![crate::Discrepancy {
+            field: "description".into(),
+            reason: "The specs table and the NEMA badge give 5-15R; the description names 5-20R.".into(),
+            sources: vec![source_claim("NEMA 5-20R", "Leviton product page, description"), source_claim("NEMA 5-15R", "Leviton product page, specs")],
+        }],
+        ..Default::default()
+    };
+    let csv = to_csv(std::slice::from_ref(&part));
+    assert!(csv.lines().next().unwrap().ends_with(";Discrepancies"), "{csv}");
+    assert!(csv.contains("description") && csv.contains("NEMA 5-20R"), "{csv}");
+    assert_eq!(from_csv(&csv).unwrap()[0].discrepancies, part.discrepancies);
+}
+
+#[test]
+fn several_discrepancies_and_archive_urls_round_trip_in_csv() {
+    let part = Part {
+        number: "PASA.SS720".into(),
+        description: "Wall plate".into(),
+        discrepancies: vec![
+            crate::Discrepancy {
+                field: "tech_data".into(),
+                reason: "The MasterSpec lists both magnetic and non-magnetic; the part keeps the value of the drawing.".into(),
+                sources: vec![
+                    crate::PartSource { archive_url: Some("https://web.archive.org/web/2026/https://example.com/ms".into()), ..source_claim("magnetic", "Pass & Seymour MasterSpec") },
+                    source_claim("non-magnetic", "Pass & Seymour MasterSpec, other paragraph"),
+                ],
+            },
+            crate::Discrepancy {
+                field: "mounting_data.hole_thread".into(),
+                reason: "The opening is given as 1.59 in and as 1.5938 in; the part keeps 1.5938 in.".into(),
+                sources: vec![source_claim("1.59 in", "Pass & Seymour MasterSpec"), source_claim("1.5938 in", "Pass & Seymour MasterSpec, drawing")],
+            },
+        ],
+        ..Default::default()
+    };
+    let back = from_csv(&to_csv(std::slice::from_ref(&part))).unwrap();
+    assert_eq!(back[0].discrepancies, part.discrepancies);
+    assert_eq!(back[0].discrepancies[0].sources[0].archive(), Some("https://web.archive.org/web/2026/https://example.com/ms"));
+    assert_eq!(back[0].discrepancies[0].sources[1].archive_url, None);
+}
+
+#[test]
+fn discrepancy_csv_keeps_empty_values_and_special_characters() {
+    let part = Part {
+        number: "X.1".into(),
+        discrepancies: vec![crate::Discrepancy {
+            field: "description".into(),
+            reason: "Kept \"as-is\"; the note says a, b\nand c.".into(),
+            sources: vec![
+                crate::PartSource { value: String::new(), source: "page, specs".into(), url: "https://example.com/a?q=1,2".into(), archive_url: Some(String::new()), retrieved: String::new() },
+                crate::PartSource { value: "say \"hello\"; 1,2".into(), source: "line\nbreak".into(), url: String::new(), archive_url: None, retrieved: "2026-12-01".into() },
+            ],
+        }],
+        ..Default::default()
+    };
+    let csv = to_csv(std::slice::from_ref(&part));
+    assert_eq!(from_csv(&csv).unwrap()[0].discrepancies, part.discrepancies);
+}
+
+#[test]
+fn csv_without_discrepancies_leaves_them_empty() {
+    let plain = Part { number: "L.1".into(), description: "Receptacle".into(), ..Default::default() };
+    let csv = to_csv(std::slice::from_ref(&plain));
+    let row = csv.lines().nth(1).unwrap();
+    assert!(row.ends_with(';'), "{csv}");
+    assert!(!row.contains("[]"), "{csv}");
+    assert!(from_csv(&csv).unwrap()[0].discrepancies.is_empty());
+    // Files without the column (older exports) and an empty cell have none.
+    let old = from_csv("Part number;Description\nL.2;Relay\n").unwrap();
+    assert!(old[0].discrepancies.is_empty());
+    let empty = from_csv("Part number;Discrepancies\nL.3;\nL.4;[]\n").unwrap();
+    assert!(empty[0].discrepancies.is_empty() && empty[1].discrepancies.is_empty());
+}
+
+#[test]
+fn malformed_discrepancies_are_refused() {
+    let err = from_csv("Part number;Discrepancies\nL.5;{not json\n").unwrap_err();
+    assert!(err.contains("discrepancies of 'L.5'"), "{err}");
+    let err = from_csv("Part number;Discrepancies\nL.6;{\"field\":\"description\"}\n").unwrap_err();
+    assert!(err.contains("discrepancies of 'L.6'"), "{err}");
 }
 
 #[test]
@@ -254,4 +345,15 @@ fn erp_and_pdm_numbers_have_columns_only_when_a_part_has_one() {
     let json = serde_json::to_string(&plain).unwrap();
     assert!(!json.contains("erp_number") && !json.contains("pdm_number"), "{json}");
     assert_eq!(serde_json::from_str::<Part>(&serde_json::to_string(&numbered).unwrap()).unwrap(), numbered);
+}
+
+#[test]
+fn the_symbols_of_the_functions_have_a_column_only_when_a_part_names_one() {
+    let plain = Part { number: "ACME.1".into(), functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2")], ..Default::default() };
+    assert!(!to_csv(std::slice::from_ref(&plain)).contains("Function symbols"), "a file without them is written as before");
+    let mut named = Part { number: "ACME.2".into(), functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2"), FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22")], ..Default::default() };
+    named.functions[1].symbol = "user:a|b;c".into();
+    named.set_default_function(Some(2));
+    let back = from_csv(&to_csv(&[plain.clone(), named.clone()])).unwrap();
+    assert_eq!((&back[0].functions, &back[1].functions), (&plain.functions, &named.functions));
 }

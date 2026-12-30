@@ -1144,19 +1144,58 @@ fn black_is_black_on_paper_and_the_line_colour_on_a_dark_canvas() {
     let black = Ink::Color([20, 20, 20]);
     let light = Palette::new(false);
     assert_eq!(light.ink(black), Color32::from_rgb(20, 20, 20), "a black wire is not drawn blue");
-    let dark = Palette::with_sheet(true, true);
+    let dark = Palette::with_sheet(true, Sheet::DarkGrey);
     assert_eq!(dark.ink(black), dark.line, "visible on a dark canvas");
     assert_eq!(dark.ink(Ink::Color([200, 0, 0])), Color32::from_rgb(200, 0, 0), "other colours stay");
 }
 
 #[test]
 fn the_dark_theme_keeps_the_sheets_white_on_its_dark_canvas() {
-    let white = Palette::with_sheet(true, false);
+    let white = Palette::with_sheet(true, Sheet::White);
     assert_eq!((white.paper, white.line, white.dark), (Color32::WHITE, Color32::BLACK, false), "a white sheet as in the light theme");
-    assert_eq!(white.canvas, Palette::with_sheet(true, true).canvas, "the canvas around it stays dark");
+    assert_eq!(white.canvas, Palette::with_sheet(true, Sheet::DarkGrey).canvas, "the canvas around it stays dark");
     assert_eq!(white.ink(Ink::Color([20, 20, 20])), Color32::from_rgb(20, 20, 20), "black stays black on white paper");
-    assert_eq!(Palette::with_sheet(false, false).canvas, Palette::new(false).canvas, "the light theme is unchanged");
-    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    assert_eq!(Palette::with_sheet(false, Sheet::White).canvas, Palette::new(false).canvas, "the light theme is unchanged");
+    assert_eq!(crate::env::sheet(), crate::env::Sheet::White, "white sheets are the default");
+}
+
+/// Contrast of two opaque colours (WCAG), 1 (none) to 21.
+fn contrast(a: Color32, b: Color32) -> f32 {
+    let light = |c: Color32| {
+        let c = egui::Rgba::from(c);
+        0.2126 * c.r() + 0.7152 * c.g() + 0.0722 * c.b()
+    };
+    let (a, b) = (light(a), light(b));
+    (a.max(b) + 0.05) / (a.min(b) + 0.05)
+}
+
+/// #2612: lines, texts and wire colours stay readable at every brightness of the sheet: no wire
+/// colour is harder to see than yellow is on white paper.
+#[test]
+fn lines_texts_and_wire_colours_are_readable_on_every_sheet() {
+    for sheet in Sheet::ALL {
+        for dark in [false, true] {
+            let pal = Palette::with_sheet(dark, sheet);
+            assert_eq!(pal.canvas, Palette::on_ui(dark).canvas, "the canvas is the theme's");
+            assert_eq!(pal.line.intensity() > 0.5, sheet.is_dark(), "{sheet:?}: light lines on dark sheets only");
+            for ink in [Ink::Line, Ink::Text] {
+                assert!(contrast(pal.ink(ink), pal.paper) > 11.0, "{sheet:?}: {ink:?}");
+            }
+            for (code, _, rgb) in openecraft_core::potentials::COLORS {
+                let c = contrast(pal.ink(Ink::Color(rgb)), pal.paper);
+                assert!(c > 1.5, "{sheet:?}: {code} {c}");
+            }
+            for (what, color) in [("wire", pal.wire), ("frame", pal.frame), ("selected", pal.selected), ("highlight", pal.highlight), ("pin", pal.pin), ("crossref", pal.crossref), ("error", pal.error)] {
+                assert!(contrast(color, pal.paper) > 2.2, "{sheet:?}: {what} {}", contrast(color, pal.paper));
+            }
+            for s in crate::grid::Strength::ALL {
+                assert!(contrast(s.color(pal.paper, pal.line), pal.paper) > 1.5, "{sheet:?}: grid {s:?}");
+            }
+        }
+    }
+    let papers = Sheet::ALL.map(|s| Palette::with_sheet(true, s).paper.intensity());
+    assert!(papers.is_sorted_by(|a, b| a > b), "each darker than the one before: {papers:?}");
+    assert_eq!(Palette::with_sheet(true, Sheet::DarkGrey).paper, Color32::from_rgb(32, 34, 38), "the dark sheets of before");
 }
 
 /// The colours of the lines `symbol_icon` draws.
@@ -1183,7 +1222,7 @@ fn icon_lines(theme: egui::Theme) -> Vec<Color32> {
 /// #1536, #1539: the previews stand on the pane, not on a sheet.
 #[test]
 fn symbol_previews_are_light_on_the_dark_theme_with_white_sheets() {
-    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    assert_eq!(crate::env::sheet(), crate::env::Sheet::White, "white sheets are the default");
     let brightness = |c: Color32| u32::from(c.r()) + u32::from(c.g()) + u32::from(c.b());
     let dark = icon_lines(egui::Theme::Dark);
     assert!(!dark.is_empty() && dark.iter().all(|c| brightness(*c) > 450), "{dark:?}");
@@ -3656,32 +3695,35 @@ impl Dragged {
     /// The next frame of both windows with `events` (at places of the page) shows the same; whether it is
     /// another picture than the one before.
     fn frame(&mut self, what: &str, down: bool, events: &[(Option<P>, Event)]) -> bool {
-        let plugins = &self.plugins;
-        let [scene, painter] = self.windows.each_mut().map(|(w, session, held)| {
-            let at = |q: P| w.ed.w2s(w.ed.screen, q);
-            let events = events.iter().map(|(q, e)| match (q, e.clone()) {
-                (Some(q), Event::PointerMoved(_)) => Event::PointerMoved(at(*q)),
-                (Some(q), Event::PointerButton { button, pressed, modifiers, .. }) => Event::PointerButton { pos: at(*q), button, pressed, modifiers },
-                (_, e) => e,
-            });
-            let events = events.collect();
-            let idx = std::mem::take(&mut session.index);
-            let picture = w.frame(true, events, |ed, ui| {
-                let mut prj = CopyOnWrite::with_copy(&session.prj, held.take(&session.prj));
-                ed.shown_state = Some(session.shown_state());
-                ed.ui(ui, &mut prj, 0, &idx, &session.analysis);
-                let ops = prj.ops();
-                let copy = prj.into_copy().filter(|_| ed.busy());
-                session.apply_typed(ops).expect("the ops of a frame fit the project");
-                held.keep(&session.prj, copy);
-            });
-            session.index = idx;
-            session.commit(!down);
-            session.refresh(plugins, down);
-            picture
-        });
+        let [scene, painter] = [0, 1].map(|i| self.frame_of(i, 0, down, events));
         crate::raster::compare_in(&crate::raster::pictures_dir(), "dragged-scene", &painter, &scene).unwrap_or_else(|e| panic!("{what}: {e}"));
         std::mem::replace(&mut self.shown, scene) != self.shown
+    }
+
+    /// The next frame of one window, which shows the page `page_i`.
+    fn frame_of(&mut self, window: usize, page_i: usize, down: bool, events: &[(Option<P>, Event)]) -> crate::raster::Picture {
+        let (w, session, held) = &mut self.windows[window];
+        let at = |q: P| w.ed.w2s(w.ed.screen, q);
+        let events = events.iter().map(|(q, e)| match (q, e.clone()) {
+            (Some(q), Event::PointerMoved(_)) => Event::PointerMoved(at(*q)),
+            (Some(q), Event::PointerButton { button, pressed, modifiers, .. }) => Event::PointerButton { pos: at(*q), button, pressed, modifiers },
+            (_, e) => e,
+        });
+        let events = events.collect();
+        let idx = std::mem::take(&mut session.index);
+        let picture = w.frame(true, events, |ed, ui| {
+            let mut prj = CopyOnWrite::with_copy(&session.prj, held.take(&session.prj));
+            ed.shown_state = Some(session.shown_state());
+            ed.ui(ui, &mut prj, page_i, &idx, &session.analysis);
+            let ops = prj.ops();
+            let copy = prj.into_copy().filter(|_| ed.busy());
+            session.apply_typed(ops).expect("the ops of a frame fit the project");
+            held.keep(&session.prj, copy);
+        });
+        session.index = idx;
+        session.commit(!down);
+        session.refresh(&self.plugins, down);
+        picture
     }
 
     fn button(at: P, pressed: bool) -> (Option<P>, Event) {
@@ -3779,6 +3821,246 @@ fn escape_in_a_drag_is_drawn_as_by_the_painter() {
     d.frame("escape", true, &[(None, escape)]);
     d.frame("after escape", true, &[Dragged::moved(from + p(20., 12.))]);
     d.drop_and_undo("a coil after escape", from + p(20., 12.));
+}
+
+/// [`dragged_page`] among so many items that a move is previewed, without its macro box, whose frame follows at the
+/// drop.
+fn crowded_page() -> Project {
+    let mut prj = dragged_page();
+    let from = prj.next_id;
+    let pg = &mut prj.pages[0];
+    pg.macro_boxes.clear();
+    pg.texts.extend((0..preview::MANY as u64).map(|i| TextItem { id: from + i, pos: p(3000. + (i % 100) as f32 * 5., 5. + (i / 100) as f32 * 5.), text: "x".into(), ..Default::default() }));
+    prj.fix_next_id();
+    prj
+}
+
+impl Dragged {
+    /// Whether the window of the scene shows the move without its page written, as the window of the painter, which
+    /// writes it in every step, has it: the picture is compared by [`Dragged::frame`].
+    fn previewed(&self, page: &std::sync::Weak<Page>) -> bool {
+        let (w, session, _) = &self.windows[0];
+        matches!(w.ed.drag, Drag::Move { preview: Some(_), .. }) && std::ptr::eq(page.as_ptr(), Arc::as_ptr(&session.prj.pages.as_arcs()[0]))
+    }
+
+    /// Lets go: the page previewed is the one moved in every step, taken back by one undo.
+    fn drop_previewed(&mut self, what: &str, at: P, before: &Page) {
+        self.frame(&format!("{what}, the drop"), false, &[Self::button(at, false)]);
+        self.frame(&format!("{what}, after the drop"), false, &[]);
+        let [previewed, stepped] = self.windows.each_ref().map(|(_, session, _)| &session.prj.pages[0]);
+        assert!(previewed == stepped, "{what}: another page than by the steps");
+        self.windows.iter_mut().for_each(|(_, session, _)| {
+            if session.can_undo() {
+                session.undo();
+                session.refresh(&self.plugins, false);
+            }
+            assert!(session.prj.pages[0] == *before && !session.can_undo(), "{what}: one step");
+        });
+        self.frame(&format!("{what}, after undo"), false, &[]);
+    }
+}
+
+#[test]
+fn a_move_on_a_crowded_page_is_previewed_and_written_at_the_drop() {
+    let prj = crowded_page();
+    let y = prj.pages[0].wires[0].a.y;
+    let mut d = Dragged::new(&prj);
+    let steps = [p(4., 0.), p(12., 8.), p(32., 8.), p(40., 40.), p(32., 0.), p(0., -4.), p(0., 0.)];
+    for (what, from, select) in [
+        ("a coil with its wires and contacts", p(60., 100.), vec![]),
+        ("a contact", p(80., 130.), vec![]),
+        ("both coils", p(60., 100.), vec![10, 11]),
+        ("a coil with a wire and the cable", p(60., 100.), vec![10, 20, 60]),
+        ("a cable definition", p(80., y - 7.), vec![60]),
+        ("the crossing wire", p(90., y - 20.), vec![22]),
+        ("everything", p(60., 100.), vec![10, 11, 12, 14, 20, 21, 22, 23, 30, 40, 60, 61]),
+    ] {
+        for steps in [&steps[..5], &steps[..]] {
+            d.windows.iter_mut().for_each(|(w, ..)| w.ed.selection = select.iter().copied().collect());
+            let before = d.windows[0].1.prj.pages[0].clone();
+            d.frame(what, false, &[Dragged::moved(from)]);
+            d.frame(what, true, &[Dragged::button(from, true)]);
+            let page = Arc::downgrade(&d.windows[0].1.prj.pages.as_arcs()[0]);
+            for (i, step) in steps.iter().enumerate() {
+                assert!(d.frame(&format!("{what}, step {i}"), true, &[Dragged::moved(from + *step)]), "{what}, step {i}: nothing moved");
+                assert!(d.previewed(&page), "{what}, step {i}");
+                d.frame(&format!("{what}, after step {i}"), true, &[]);
+            }
+            d.drop_previewed(what, from + steps[steps.len() - 1], &before);
+        }
+    }
+}
+
+#[test]
+fn a_previewed_move_survives_escape_and_is_written_for_a_rotation() {
+    let mut d = Dragged::new(&crowded_page());
+    let from = p(60., 100.);
+    let key = |key| (None, Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: Default::default() });
+    let right = |pressed| (Some(from + p(8., 12.)), Event::PointerButton { pos: Pos2::ZERO, button: PointerButton::Secondary, pressed, modifiers: Default::default() });
+    // What a key does to the page the move knows nothing of: it goes on by steps on the page.
+    for (what, events, written, again) in [("escape", vec![key(Key::Escape)], false, true), ("a rotation by the mouse", vec![right(true), right(false)], true, true), ("a rotation by a key", vec![key(Key::R)], true, false)] {
+        d.windows.iter_mut().for_each(|(w, ..)| w.ed.selection.clear());
+        let before = d.windows[0].1.prj.pages[0].clone();
+        d.frame(what, false, &[Dragged::moved(from)]);
+        d.frame(what, true, &[Dragged::button(from, true)]);
+        let page = Arc::downgrade(&d.windows[0].1.prj.pages.as_arcs()[0]);
+        d.frame(what, true, &[Dragged::moved(from + p(8., 0.))]);
+        d.frame(what, true, &[Dragged::moved(from + p(8., 12.))]);
+        assert!(d.previewed(&page), "{what}: before it");
+        d.frame(what, true, &events);
+        assert_eq!(d.previewed(&page), !written, "{what}");
+        d.frame(&format!("{what}, after it"), true, &[]);
+        d.frame(&format!("{what}, moved on"), true, &[Dragged::moved(from + p(20., 12.))]);
+        assert_eq!(matches!(d.windows[0].0.ed.drag, Drag::Move { preview: Some(_), .. }), again, "{what}: previewed again");
+        d.frame(&format!("{what}, after moving on"), true, &[]);
+        d.drop_previewed(what, from + p(20., 12.), &before);
+    }
+}
+
+#[test]
+fn a_previewed_move_cut_off_leaves_the_page_and_a_failed_card_writes_it() {
+    let mut d = Dragged::new(&crowded_page());
+    let from = p(60., 100.);
+    let before = d.windows[0].1.prj.pages[0].clone();
+    let start = |d: &mut Dragged| {
+        d.frame("a coil", false, &[Dragged::moved(from)]);
+        d.frame("a coil", true, &[Dragged::button(from, true)]);
+        d.frame("a coil", true, &[Dragged::moved(from + p(8., 0.))]);
+    };
+    start(&mut d);
+    // Both let go, the painter's window goes back to the page before.
+    d.windows.iter_mut().for_each(|(w, session, _)| {
+        w.ed.cancel();
+        session.give_up_gesture();
+    });
+    assert!(d.windows[0].1.prj.pages[0] == before);
+    d.frame("cut off", false, &[Dragged::button(from + p(8., 0.), false)]);
+    d.frame("after it", false, &[]);
+
+    start(&mut d);
+    d.windows[0].0.ed.page_gpu.fail();
+    let (w, session, _) = &mut d.windows[0];
+    // The frame in which the card fails shows the page as it is; the next writes the move.
+    for _ in 0..2 {
+        let idx = std::mem::take(&mut session.index);
+        w.frame(true, vec![Event::PointerMoved(w.ed.w2s(w.ed.screen, from + p(8., 0.)))], |ed, ui| {
+            let mut prj = CopyOnWrite::new(&session.prj);
+            ed.shown_state = Some(session.shown_state());
+            ed.ui(ui, &mut prj, 0, &idx, &session.analysis);
+            let ops = prj.ops();
+            session.apply_typed(ops).unwrap();
+        });
+        session.index = idx;
+    }
+    assert!(matches!(w.ed.drag, Drag::Move { preview: None, .. }));
+    let [failed, stepped] = d.windows.each_ref().map(|(_, session, _)| &session.prj.pages[0]);
+    assert!(failed == stepped);
+}
+
+/// What something else than the drag, as another user of a shared project, does to the project between two frames.
+fn meanwhile(d: &mut Dragged, change: impl FnOnce(&mut Project)) {
+    let (_, session, _) = &mut d.windows[0];
+    session.edit(openecraft_core::engine::Origin::Editor, "meanwhile", change);
+    session.refresh(&d.plugins, true);
+}
+
+/// A window with the coil 10 selected and pressed, moved by 8 mm when `moved`, with the project before it.
+fn previewed_coil(moved: bool) -> (Dragged, P, Project) {
+    let mut d = Dragged::new(&crowded_page());
+    let from = p(60., 100.);
+    (d.windows[0].0.ed.selection, d.windows[0].0.ed.autoconnect) = (BTreeSet::from([10]), false);
+    d.frame_of(0, 0, false, &[Dragged::moved(from)]);
+    d.frame_of(0, 0, true, &[Dragged::button(from, true)]);
+    if moved {
+        d.frame_of(0, 0, true, &[Dragged::moved(from + p(8., 0.))]);
+        assert!(matches!(d.windows[0].0.ed.drag, Drag::Move { preview: Some(_), .. }));
+    }
+    let before = d.windows[0].1.prj.clone();
+    (d, from, before)
+}
+
+/// The project after the coil 10 was moved by `by` on the page 1 of `prj`, as without a preview.
+fn with_coil_moved(prj: &Project, by: P) -> Project {
+    let mut out = prj.clone();
+    let page_i = out.pages.iter().position(|pg| pg.id == 1).unwrap();
+    routing::move_selection(&mut out, page_i, &BTreeSet::from([10]), by);
+    out
+}
+
+#[test]
+fn a_previewed_move_follows_a_page_that_comes_meanwhile() {
+    let (mut d, from, _) = previewed_coil(true);
+    // The contact image of the coil now lists a contact on a page the preview was made without.
+    meanwhile(&mut d, |prj| {
+        let mut third = Page::new(3, "3", "", PageKind::Schematic);
+        third.symbols.push(SymbolInst { id: 900_001, sym: "no".into(), pos: p(80., 100.), tag: "-K1".into(), pins: vec!["23".into(), "24".into()], ..Default::default() });
+        prj.pages.push(third);
+        prj.fix_next_id();
+    });
+    let before = d.windows[0].1.prj.clone();
+    d.frame_of(0, 0, true, &[]);
+    assert!(matches!(d.windows[0].0.ed.drag, Drag::Move { preview: Some(_), .. }), "previewed on");
+    let shown = d.frame_of(0, 0, true, &[Dragged::moved(from + p(12., 8.))]);
+    assert!(d.windows[0].1.prj.pages == before.pages, "written at the drop only");
+    d.frame_of(0, 0, false, &[Dragged::button(from + p(12., 8.), false)]);
+    assert!(d.windows[0].1.prj.pages == with_coil_moved(&before, p(12., 8.)).pages);
+    // The preview showed what the page shows now.
+    let after = d.frame_of(0, 0, false, &[]);
+    crate::raster::compare_in(&crate::raster::pictures_dir(), "previewed-meanwhile", &after, &shown).unwrap();
+}
+
+#[test]
+fn a_move_keeps_what_another_user_did_to_the_page_meanwhile() {
+    // Before the first movement, whose moving would put the wires of before back, and with a preview.
+    for moved in [false, true] {
+        let (mut d, from, _) = previewed_coil(moved);
+        meanwhile(&mut d, |prj| {
+            prj.pages[0].wires.push(Wire { id: 900_001, a: p(20., 200.), b: p(60., 200.), ..Default::default() });
+            // One of the items is gone too.
+            prj.pages[0].symbols.retain(|s| s.id != 11);
+        });
+        let before = d.windows[0].1.prj.clone();
+        d.windows[0].0.ed.selection.insert(11);
+        d.frame_of(0, 0, true, &[]);
+        d.frame_of(0, 0, true, &[Dragged::moved(from + p(12., 8.))]);
+        assert!(d.windows[0].1.prj.pages == before.pages && matches!(d.windows[0].0.ed.drag, Drag::Move { preview: Some(_), .. }), "previewed on");
+        d.frame_of(0, 0, false, &[Dragged::button(from + p(12., 8.), false)]);
+        assert!(d.windows[0].1.prj.pages[0].wires.iter().any(|w| w.id == 900_001), "the wire of the other user, moved {moved}");
+        assert!(d.windows[0].1.prj.pages == with_coil_moved(&before, p(12., 8.)).pages, "moved {moved}");
+    }
+}
+
+#[test]
+fn a_move_ends_on_another_page_and_follows_its_own() {
+    for follows in [false, true] {
+        let (mut d, from, _) = previewed_coil(true);
+        // The second page has the wires the first had: nothing of the drag may reach it.
+        meanwhile(&mut d, |prj| {
+            let mut first = Page::new(3, "0", "", PageKind::Schematic);
+            first.symbols.extend((0..20).map(|i| coil(900_010 + i, p(20. * i as f32, 200.), "")));
+            first.wires.push(Wire { id: 900_001, a: p(20., 60.), b: p(60., 60.), ..Default::default() });
+            prj.pages.insert(0, first);
+            prj.fix_next_id();
+        });
+        let before = d.windows[0].1.prj.clone();
+        // The window shows the place of the page, or the page where it is now.
+        let page_i = usize::from(follows);
+        d.frame_of(0, page_i, true, &[]);
+        assert_eq!(matches!(d.windows[0].0.ed.drag, Drag::Move { .. }), follows);
+        d.frame_of(0, page_i, true, &[Dragged::moved(from + p(12., 8.))]);
+        d.frame_of(0, page_i, false, &[Dragged::button(from + p(12., 8.), false)]);
+        let expected = if follows { with_coil_moved(&before, p(12., 8.)) } else { before };
+        assert!(d.windows[0].1.prj.pages == expected.pages, "follows {follows}");
+    }
+}
+
+#[test]
+fn a_previewed_move_writes_nothing_on_a_page_that_became_read_only() {
+    let (mut d, from, before) = previewed_coil(true);
+    d.windows[0].0.ed.read_only = true;
+    d.frame_of(0, 0, true, &[]);
+    d.frame_of(0, 0, false, &[Dragged::button(from + p(8., 0.), false)]);
+    assert!(d.windows[0].1.prj.pages == before.pages);
 }
 
 // ------------------------------------------------------------ text fields and text mode
@@ -4990,4 +5272,123 @@ fn incoming_and_outgoing_points_with_arrows_to_the_right_connect() {
     assert!(away[0] < -0.5 && away[1] > 0.5, "{away:?}");
     let [wire] = &prj.pages[page].wires[..] else { panic!("{:?}", prj.pages[page].wires) };
     assert_eq!((wire.a.x.min(wire.b.x), wire.a.x.max(wire.b.x)), (40.0, 200.0));
+}
+
+/// #2567: with the whole page in view the grid was too fine to be drawn at all.
+#[test]
+fn the_grid_of_a_page_zoomed_out_is_coarser_and_stays_on_the_page() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { grid: 4.0, ..Default::default() };
+    ready(&mut ed, &ctx, &mut prj);
+    for (zoom, step) in [(3.0, 12.0), (1.0, 8.0), (0.5, 8.0)] {
+        (ed.zoom, ed.offset) = (zoom, vec2(20.0, 20.0));
+        let (idx, an) = (Index::build(&prj), Analysis::build(&prj));
+        let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| {
+            ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
+        });
+        out.textures_delta.clear();
+        let grid = out.shapes.iter().find_map(|s| if let EShape::Mesh(m) = &s.shape { Some(m.clone()) } else { None }).expect("a grid");
+        let dots: Vec<Pos2> = grid.vertices.chunks(4).map(|v| v[0].pos + (v[3].pos - v[0].pos) / 2.0).collect();
+        assert!((dots[1].y - dots[0].y - step).abs() < 0.01, "zoom {zoom}: {} apart", dots[1].y - dots[0].y);
+        let page = Rect::from_min_size(dots[0], vec2(ed.frame.width(), ed.frame.height()) * zoom).expand(0.1);
+        assert!(dots.iter().all(|q| page.contains(*q)), "zoom {zoom}: only on the page");
+    }
+}
+
+/// The outlines of the copies the frame with the pointer at `at` draws, and how many shapes it draws in all.
+fn copies_shown(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, at: Pos2) -> (usize, usize) {
+    let (idx, an) = (Index::build(prj), Analysis::build(prj));
+    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), events: vec![Event::PointerMoved(at)], ..Default::default() };
+    let mut out = ctx.run_ui(input, |ui| {
+        ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), 0, &idx, &an);
+    });
+    out.textures_delta.clear();
+    let stroke = |c: Color32| [true, false].map(|dark| Palette::on_ui(dark).ghost.gamma_multiply(0.5)).contains(&c);
+    (out.shapes.iter().filter(|s| matches!(&s.shape, egui::Shape::Rect(r) if stroke(r.stroke.color))).count(), out.shapes.len())
+}
+
+fn hang_copies(ed: &mut Editor, prj: &Project, items: BTreeSet<u64>, count: usize) {
+    ed.set_tool(Tool::Insert);
+    ed.insert = Some(ops::copy(&prj.pages[0], &items));
+    ed.insert_copies = Some((items, count));
+}
+
+#[test]
+fn copies_hang_on_the_pointer_until_a_click_gives_their_distance() {
+    let (mut prj, _) = coil_with_wire();
+    let before = prj.clone();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    let items = BTreeSet::from([7, 9]);
+    hang_copies(&mut ed, &prj, items.clone(), 3);
+    assert!(ed.hint().contains("first copy"));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let at = |ed: &Editor, q: P| ed.w2s(SCREEN, q);
+    // The top left corner of the items is at 100 / 40: 21 / 9 further snaps to 20 / 8.
+    let to = at(&ed, p(121.0, 49.0));
+    assert_eq!(copies_shown(&mut ed, &ctx, &mut prj, to).0, 3, "every copy is previewed");
+    // On the items themselves there is no distance: the copies go on hanging.
+    let own = at(&ed, p(100.0, 40.0));
+    let click = |ed: &mut Editor, prj: &mut Project, at: Pos2| {
+        frame(ed, &ctx, prj, 0, vec![Event::PointerMoved(at), button(at, true)]);
+        frame(ed, &ctx, prj, 0, vec![button(at, false)])
+    };
+    assert_eq!(click(&mut ed, &mut prj, own).place_copies, None);
+    assert!(ed.insert_copies.is_some());
+    let asked = click(&mut ed, &mut prj, to).place_copies;
+    assert_eq!(asked, Some(PlaceCopies { items, count: 3, by: p(20.0, 8.0) }));
+    assert_eq!((ed.tool.clone(), ed.insert.is_none(), ed.insert_copies.is_none()), (Tool::Select, true, true));
+    assert_eq!(prj, before, "the application makes the copies");
+}
+
+#[test]
+fn escape_a_right_click_undo_and_another_page_end_the_hanging_copies() {
+    let (mut prj, _) = coil_with_wire();
+    let before = prj.clone();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    let at = pos2(600.0, 400.0);
+    for way in 0..5 {
+        hang_copies(&mut ed, &prj, BTreeSet::from([7]), 2);
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+        assert_eq!(ed.tool, Tool::Insert);
+        match way {
+            0 => drop(frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Key { key: Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE }])),
+            1 => {
+                frame(&mut ed, &ctx, &mut prj, 0, vec![secondary_button(at, true, Modifiers::NONE)]);
+                frame(&mut ed, &ctx, &mut prj, 0, vec![secondary_button(at, false, Modifiers::NONE)]);
+            }
+            2 => ed.cancel(),
+            3 => ed.leave_page(),
+            _ => {
+                let mut second = ed.for_second_page();
+                ed.hand_over(&mut second);
+                assert_eq!((second.tool.clone(), second.insert_copies.is_none()), (Tool::Select, true));
+            }
+        }
+        assert_eq!((ed.tool.clone(), ed.insert_copies.is_none()), (Tool::Select, true), "way {way}");
+    }
+    assert_eq!(prj, before);
+}
+
+#[test]
+fn many_copies_of_a_large_selection_show_as_outlines() {
+    let mut prj = Project::default();
+    for i in 0..2_000 {
+        let x = 40.0 + (i % 50) as f32;
+        let y = 40.0 + (i / 50) as f32;
+        prj.pages[0].wires.push(Wire { id: 100 + i, a: p(x, y), b: p(x, y + 0.5), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    hang_copies(&mut ed, &prj, (100..2_100).collect(), 100);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let near = ed.w2s(SCREEN, p(48.0, 40.0));
+    let (boxes, shapes) = copies_shown(&mut ed, &ctx, &mut prj, near);
+    // The copies beyond the right edge of the canvas are not drawn.
+    assert!((40..60).contains(&boxes), "{boxes}");
+    assert!((4_000..12_000).contains(&shapes), "two copies with their wires, the rest as outlines: {shapes}");
 }

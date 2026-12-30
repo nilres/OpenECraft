@@ -41,7 +41,7 @@ pub struct Key {
 }
 
 /// A recorded call of [`Draw`].
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 enum Call {
     Line(P, P, f32, Ink, bool),
     Poly(Vec<P>, bool, f32, Ink, bool),
@@ -186,6 +186,15 @@ pub struct Chunk {
     pub geometry: Arc<Geometry>,
     texts: Option<texts::Extent>,
     laid: Option<texts::Laid>,
+    /// What was recorded, while calls are left out ([`Scene::leave_out`]).
+    whole: Option<Box<Whole>>,
+}
+
+/// The calls of a chunk as recorded, and their hash.
+#[derive(Debug)]
+struct Whole {
+    hash: u64,
+    calls: Vec<Call>,
 }
 
 /// A run of one owner with more calls (a reference drawing, a report table) goes on in another chunk,
@@ -203,6 +212,10 @@ pub struct Scene {
     changed: bool,
     /// The bytes of the recorded calls.
     call_bytes: usize,
+    /// What is left out of it for now ([`Scene::leave_out`]).
+    without: Option<Arc<change::Change>>,
+    /// The chunks of each owner, found when something is left out the first time.
+    of_owner: std::cell::OnceCell<HashMap<Owner, Vec<usize>>>,
 }
 
 /// What changed from one scene of a page to the next.
@@ -215,9 +228,10 @@ pub struct Diff {
 }
 
 impl Scene {
-    /// Whether `other` draws the same: the chunks in their order and the links.
+    /// Whether `other` was recorded the same: the chunks in their order and the links.
     pub fn same(&self, other: &Scene) -> bool {
-        self.chunks.iter().map(|c| (c.key, c.hash)).eq(other.chunks.iter().map(|c| (c.key, c.hash))) && self.links == other.links
+        let recorded = |c: &Chunk| (c.key, c.whole.as_ref().map_or(c.hash, |w| w.hash));
+        self.chunks.iter().map(recorded).eq(other.chunks.iter().map(recorded)) && self.links == other.links
     }
 
     /// The chunks that differ from `old`.
@@ -340,13 +354,13 @@ impl SceneBuilder {
             .map(|(key, calls)| {
                 let hash = hash_calls(&calls);
                 if let Some(c) = old.get(&(key, hash)) {
-                    return Chunk { key, hash, calls, geometry: Arc::clone(&c.geometry), texts: c.texts, laid: c.laid };
+                    return Chunk { key, hash, calls, geometry: Arc::clone(&c.geometry), texts: c.texts, laid: c.laid, whole: None };
                 }
                 tessellated += 1;
-                Chunk { key, hash, geometry: Arc::new(tessellate(&calls, None)), texts: texts::extent(&calls), laid: None, calls }
+                Chunk { key, hash, geometry: Arc::new(tessellate(&calls, None)), texts: texts::extent(&calls), laid: None, whole: None, calls }
             })
             .collect();
-        Scene { chunks, links: self.links, tessellated, changed: true, call_bytes }
+        Scene { chunks, links: self.links, tessellated, changed: true, call_bytes, without: None, of_owner: Default::default() }
     }
 }
 
@@ -873,6 +887,7 @@ impl<'a> View<'a> {
     }
 }
 
+pub mod change;
 pub mod gpu;
 pub mod state;
 pub mod texts;

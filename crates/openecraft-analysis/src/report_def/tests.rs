@@ -660,7 +660,7 @@ fn function_table(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
         }
         ReportKind::TubingList => {
             let mut t = Table::with_widths(&[("Type", 0.6), ("Nominal size", 0.7), ("Medium", 1.0), ("Part", 1.1), ("Pieces", 0.5), ("Total length (m)", 0.8), ("Bends", 0.5), ("Fittings", 2.2)]);
-            fluid::tubing(prj, &fluid::hoses(prj, &an.open)).iter().for_each(|m| t.push(tubing_cells(m).into(), None));
+            fluid::tubing(prj, &an.routing.hoses(prj, &an.open)).iter().for_each(|m| t.push(tubing_cells(m).into(), None));
             t
         }
         ReportKind::PctLoops => {
@@ -1972,7 +1972,7 @@ fn a_tubing_length_on_a_rounding_tie_shows_as_its_function_shows_it() {
     let def = shipped(ReportKind::TubingList);
     let new = run(&prj, &an, &def).unwrap();
     let mut shown: Vec<String> = new.rows.iter().map(|r| r[5].clone()).collect();
-    let mut function: Vec<String> = openecraft_core::fluid::tubing(&prj, &openecraft_core::fluid::hoses(&prj, &an.open)).iter().map(|m| openecraft_core::fluid::length_text(m.length)).collect();
+    let mut function: Vec<String> = openecraft_core::fluid::tubing(&prj, &an.routing.hoses(&prj, &an.open)).iter().map(|m| openecraft_core::fluid::length_text(m.length)).collect();
     shown.sort();
     function.sort();
     assert_eq!(shown, function);

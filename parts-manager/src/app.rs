@@ -117,7 +117,7 @@ impl ManagerApp {
         ManagerApp {
             client,
             session: Session::default(),
-            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), ..Default::default() },
+            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), variant_view: Some(openecraft_core::symlib::variant_views(pe::VARIANT_SIZE)), function_symbols: openecraft_core::parts::function_symbols(&Default::default()), ..Default::default() },
             io: FileIo::default(),
             filter: PartFilter::default(),
             confirm: None,
@@ -218,8 +218,11 @@ impl ManagerApp {
                 let target = self.model_target.take();
                 let draft = self.session.draft.as_mut().filter(|d| Some(&d.part.number) == target.as_ref());
                 self.client.status = match draft {
-                    Some(d) => pe::apply_model(&mut d.part, kind, &loaded.name, &loaded.bytes)
-                        .map(|m| tr_fmt!("{} – save to upload it", m))
+                    Some(d) => pe::read_model(kind, &loaded.name, &loaded.bytes)
+                        .map(|model| {
+                            self.editor.offer_views(&d.part.number, &model);
+                            tr_fmt!("{} – save to upload it", pe::assign_model(&mut d.part, &loaded.name, model))
+                        })
                         .unwrap_or_else(|e| tr_fmt!("Model import failed: {}", e)),
                     None => tr_fmt!("{}: the part is no longer open", short_name(&loaded.name)),
                 };

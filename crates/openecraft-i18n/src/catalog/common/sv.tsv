@@ -50,6 +50,7 @@ Average illuminance	Medelbelysningsstyrka
 Barrier	Skydd
 Below	Nedanför
 Bill of materials	Stycklista
+Black	Svart
 Bold	Fet
 Bottom	Botten
 Bottom with removable gland plate	Botten med avtagbar genomföringsplåt
@@ -320,6 +321,7 @@ Identifying letter	Kodbokstav
 Illuminance of the ceiling	Belysningsstyrka i taket
 Illuminance of the walls	Belysningsstyrka på väggarna
 Image	Bild
+Images (PNG, JPEG)	Bilder (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerar en PLC-hårdvarukonfiguration från AutomationML (t.ex. exporterad från TIA Portal): stationer, moduler, adresser, subnät, portanslutningar och variabelkommentarer
 Inch	Tum
@@ -757,6 +759,7 @@ Reset filter	Återställ filter
 Resistor	Motstånd
 Resolution	Upplösning
 Responsible for the content	Ansvarig för innehållet
+Restore	Återställ
 Result	Resultat
 Reviewer	Granskare
 Revision	Revision
@@ -1007,6 +1010,7 @@ Warning	Varning
 Warnings	Varningar
 Weather file (EPW)	Väderfil (EPW)
 Weight	Vikt
+White	Vit
 Why the message is accepted	Varför meddelandet godkänns
 Width	Bredd
 Width and height must be greater than 0	Bredd och höjd måste vara större än 0
@@ -1027,6 +1031,7 @@ Yes	Ja
 Yes / no	Ja / nej
 Zs max (Ω)	Zs max (Ω)
 access denied	åtkomst nekad
+and {} more parts	och {} artiklar till
 approved	godkänd
 bonded	ansluten
 female	hona
@@ -1052,6 +1057,7 @@ strip {} mm, {}	skala {} mm, {}
 the disk is full	disken är full
 the file exists already	filen finns redan
 this is a folder	detta är en mapp
+unknown	okänd
 yes	ja
 {} %	{} %
 {} (spare)	{} (reserv)

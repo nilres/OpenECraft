@@ -98,3 +98,19 @@ pub fn click_nth<R>(ctx: &egui::Context, text: &str, n: usize, button: egui::Poi
     frame(ctx, vec![event(true)], draw);
     frame(ctx, vec![event(false)], draw).0
 }
+
+/// Clicks the icon button whose name begins with `label`: what the frame of the release returns.
+pub fn click_icon<R>(ctx: &egui::Context, label: &str, draw: &mut dyn FnMut(&mut egui::Ui) -> R) -> R {
+    ctx.enable_accesskit();
+    frame(ctx, Vec::new(), draw);
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 900.0))), ..Default::default() };
+    let mut out = ctx.run_ui(input, |ui| _ = draw(ui));
+    out.textures_delta.clear();
+    let nodes = out.platform_output.accesskit_update.iter().flat_map(|u| u.nodes.iter());
+    let at = nodes.filter(|(_, n)| n.label().is_some_and(|l| l.starts_with(label))).find_map(|(_, n)| n.bounds()).unwrap_or_else(|| panic!("no button {label}"));
+    let pos = egui::pos2(((at.x0 + at.x1) / 2.0) as f32, ((at.y0 + at.y1) / 2.0) as f32);
+    let event = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
+    frame(ctx, vec![egui::Event::PointerMoved(pos)], draw);
+    frame(ctx, vec![event(true)], draw);
+    frame(ctx, vec![event(false)], draw).0
+}

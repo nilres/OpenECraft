@@ -58,4 +58,19 @@ impl Session {
         self.history.origin = before;
         r
     }
+
+    /// The setup of a test: this session, a guest, joins its host again as the program of another user `user`, whom the
+    /// user of the host has yet to let in.
+    pub fn join_as(&mut self, user: &str) {
+        use openecraft_core::store::{local, share::peer::Device};
+        let manifest = self.stored_at.clone().expect("a session with a folder");
+        let dir = manifest.parent().expect("a folder").to_path_buf();
+        let Ok(local::Join::Joined(client)) = local::Client::join_to_read(&openecraft_core::fsys::Native, &dir) else { panic!("joins the host") };
+        let mut client = client.with_device(std::sync::Arc::new(Device::generate(user, "PC-2").expect("a key")));
+        client.admit(&openecraft_core::fsys::Native);
+        self.guest = None;
+        let mut joined = self.follow_client(client, &manifest, &dir, 0, Vec::new()).expect("follows the host");
+        joined.guest.set_other_program();
+        self.guest = Some(*joined);
+    }
 }

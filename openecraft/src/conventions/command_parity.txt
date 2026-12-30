@@ -241,6 +241,7 @@ crates/openecraft-canvas/src/editor.rs::place_row	command	place_symbol
 crates/openecraft-canvas/src/editor.rs::plan_page	gap	moves what an installation plan shows; not certain that set_panel_item covers every kind
 crates/openecraft-canvas/src/editor.rs::rotate_while_dragging	gap	as rotate
 crates/openecraft-canvas/src/editor.rs::select_mouse	command	move_items move_wire_end autoconnect
+crates/openecraft-canvas/src/editor.rs::settle	command	move_items
 crates/openecraft-canvas/src/editor/text_frame.rs::write_text_frame	gap	update_text for free texts; not certain for the texts of symbols and wires
 crates/openecraft-canvas/src/editor/text_mode.rs::format_bar	command	format_text reset_text copy_text_settings
 crates/openecraft-canvas/src/editor/text_mode.rs::reattach_labels	gap	puts the label of a core on another piece of its wire
