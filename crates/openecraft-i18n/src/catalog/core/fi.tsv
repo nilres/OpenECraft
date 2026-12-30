@@ -2320,11 +2320,7 @@ Part {}: the height {} is not plausible	Osa {}: korkeus {} ei ole uskottava
 Part {}: the manufacturer '{}' is spelled '{}' in the other parts	Osa {}: valmistaja '{}' on kirjoitettu muissa osissa muodossa '{}'
 Part {}: the manufacturer is missing	Osa {}: valmistaja puuttuu
 Part {}: the part is an accessory and cannot have accessories of its own	Osa {}: osa on lisävaruste eikä sillä voi olla omia lisävarusteita
-Part {}: the part number '{}' has a path segment '.' or '..'	Osa {}: osanumerossa '{}' on polkusegmentti '.' tai '..'
-Part {}: the part number '{}' has an empty path segment	Osa {}: osanumerossa '{}' on tyhjä polkusegmentti
-Part {}: the part number '{}' holds a backslash	Osa {}: osanumero '{}' sisältää kenoviivan
 Part {}: the part number '{}' holds a control character	Osa {}: osanumero '{}' sisältää ohjausmerkin
-Part {}: the part number '{}' starts or ends with '/'	Osa {}: osanumero '{}' alkaa tai päättyy merkillä '/'
 Part {}: the part number '{}' starts or ends with blanks	Osa {}: osanumero '{}' alkaa tai päättyy välilyönneillä
 Part {}: the part number is missing	Osa {}: osanumero puuttuu
 Part {}: the power '{}' needs its unit, e.g. {}	Osa {}: teho '{}' tarvitsee yksikkönsä, esim. {}
