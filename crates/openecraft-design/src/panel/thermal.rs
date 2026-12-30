@@ -229,9 +229,9 @@ pub fn temperature_limit(part: &Part) -> Option<f32> {
     let mut limit = None;
     for (n, rest) in nums.into_iter().rev() {
         let degree = rest.trim_start_matches(['°', 'º']).trim_start();
-        let word = degree.split(|c: char| !c.is_alphanumeric() && !matches!(c, '℃' | '℉')).next().unwrap_or_default();
+        let word = degree.split(|c: char| !c.is_alphanumeric() && !matches!(c, '\u{2103}' | '\u{2109}')).next().unwrap_or_default();
         // Another word is a unit only behind a degree sign (`0 to 55 °C`).
-        if degree.len() < rest.len() || matches!(word, "C" | "c" | "℃" | "F" | "f" | "℉" | "K") {
+        if degree.len() < rest.len() || matches!(word, "C" | "c" | "\u{2103}" | "F" | "f" | "\u{2109}" | "K") {
             unit = word;
         }
         let t = crate::parts::celsius(&format!("{n} {unit}"))?;

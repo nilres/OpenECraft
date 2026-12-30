@@ -259,7 +259,7 @@ fn loads_and_temperatures_are_read_with_their_unit() {
     for (text, kg) in [("60 kg", 60.0), ("60", 60.0), ("0.1 t", 100.0), ("100 lb", 45.36), ("100 lbs.", 45.36), ("1500 N", 152.96), ("1.5 kN", 152.96), ("500 g", 0.5)] {
         assert!(near(kilograms(text), kg), "{text}: {:?}", kilograms(text));
     }
-    for (text, c) in [("55 °C", 55.0), ("55", 55.0), ("55 °", 55.0), ("55 C (derating above)", 55.0), ("131 °F", 55.0), ("131F", 55.0), ("328.15 K", 55.0)] {
+    for (text, c) in [("55 °C", 55.0), ("55", 55.0), ("55 °", 55.0), ("55 C (derating above)", 55.0), ("131 °F", 55.0), ("131F", 55.0), ("55 ℃", 55.0), ("131℉", 55.0), ("328.15 K", 55.0)] {
         assert!(near(celsius(text), c), "{text}: {:?}", celsius(text));
     }
     assert_eq!((kilograms("13 daN"), kilograms("heavy"), celsius("55 °R"), celsius("hot")), (None, None, None, None));

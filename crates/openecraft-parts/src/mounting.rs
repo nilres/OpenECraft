@@ -433,8 +433,8 @@ pub fn kilograms(v: &str) -> Option<f32> {
 pub fn celsius(v: &str) -> Option<f32> {
     let (number, rest) = split_number(v)?;
     match unit(rest.trim_start_matches(['°', 'º']).trim_start()) {
-        "" | "C" | "c" | "℃" => Some(number),
-        "F" | "f" | "℉" => Some((number - 32.0) / 1.8),
+        "" | "C" | "c" | "\u{2103}" => Some(number),
+        "F" | "f" | "\u{2109}" => Some((number - 32.0) / 1.8),
         "K" => Some(number - 273.15),
         _ => None,
     }

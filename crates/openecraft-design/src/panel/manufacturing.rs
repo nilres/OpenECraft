@@ -235,7 +235,13 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
             }
         }
     }
-    // Load on the mounting plate and the door (enclosure part data `Plate load: 60 kg`).
+    check_loads(prj, e, push);
+}
+
+/// Load on the mounting plate and the door (enclosure part data `Plate load: 60 kg`).
+fn check_loads(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {
+    let m = CheckKind::Manufacturing;
+    let mm = |v: f32| format!("{v:.1}");
     let enclosure = part_by_number(prj, &e.part);
     for (face, key) in [(Face::Plate, "Plate load"), (Face::Door, "Door load")] {
         let Some(text) = enclosure.as_deref().and_then(|p| p.data_value(key)) else { continue };
