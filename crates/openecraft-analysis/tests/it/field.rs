@@ -98,6 +98,30 @@ fn lengths_are_taken_over_and_material_counted() {
     assert!(bom.rows.iter().any(|r| r[3] == "TRAY-100" && r[1] == "10"));
 }
 
+#[test]
+fn a_device_adds_its_extra_length_to_the_field_cables_that_end_at_it() {
+    use openecraft_core::field::EXTRA_LENGTH;
+    use openecraft_core::properties::{set, Object};
+    let (mut prj, _, _) = plant();
+    let before = planned(&prj).cable("-W1").unwrap().clone();
+    assert_eq!(before.extra, [0.0; 2]);
+    let motor = Object::Device("-M1".into());
+    set(&mut prj, &motor, EXTRA_LENGTH, "150 cm").unwrap();
+    let after = planned(&prj).cable("-W1").unwrap().clone();
+    let at = after.ends.iter().position(|e| e == "-M1").unwrap();
+    assert_eq!((after.extra[at], after.extra[1 - at]), (1.5, 0.0));
+    assert!((after.length - before.length - 1.5).abs() < 1e-3 && after.cut >= after.length - 1e-3);
+    assert_eq!((after.network, &after.segments), (before.network, &before.segments));
+    // The other end adds its own; a device without a field cable adds nothing.
+    set(&mut prj, &Object::Device(after.ends[1 - at].clone()), EXTRA_LENGTH, "0.5").unwrap();
+    assert!((planned(&prj).cable("-W1").unwrap().length - before.length - 2.0).abs() < 1e-3);
+    // A negative length is reported and shortens nothing.
+    prj.put_device_value("-M1", EXTRA_LENGTH, "-3");
+    let plan = planned(&prj);
+    assert!((plan.cable("-W1").unwrap().length - before.length - 0.5).abs() < 1e-3);
+    assert_eq!(plan.issues.iter().filter(|i| i.message().starts_with("-M1: the extra length")).count(), 1);
+}
+
 /// F09.13: a length marked as known is not written over, and one too short for the route is a finding.
 #[test]
 fn a_known_length_stays_and_is_compared_with_the_route() {
@@ -155,4 +179,57 @@ fn carriers_are_ordered_in_pieces_of_their_stock_length() {
     assert_eq!(quantity(&prj, "TRAY-3"), 7.3);
     let an = openecraft_analysis::checked_analysis(&prj);
     assert_eq!(an.report(&prj, ReportKind::DuctsRailsTotals).unwrap().rows.iter().find(|r| r[0] == "TRAY-3").unwrap()[4..], ["–", "–"]);
+}
+
+/// F09.1, F09.2 and F09.13 on one cable: a named shield, both cross-sections, a known length and the extra length of a
+/// device, planned, reported and the same after the project was saved and opened.
+#[test]
+fn a_cable_with_everything_set_is_planned_reported_and_saved() {
+    use openecraft_core::geom::{p, P};
+    use openecraft_core::model::{Cable, CableDef};
+    use openecraft_core::{shield_symbol, storage};
+    let (mut prj, _, _) = plant();
+    // A definition line across the wires of the cable shows its shield.
+    let page = prj.pages.iter().position(|p| p.wires.iter().any(|w| w.cable == "-W1")).unwrap();
+    let mid: Vec<P> = prj.pages[page].wires.iter().filter(|w| w.cable == "-W1").map(|w| p((w.a.x + w.b.x) / 2.0, (w.a.y + w.b.y) / 2.0)).collect();
+    let x = |pick: fn(f32, f32) -> f32| mid.iter().map(|m| m.x).reduce(pick).unwrap();
+    let (a, b, def) = (p(x(f32::min) - 4.0, mid[0].y), p(x(f32::max) + 4.0, mid[0].y), prj.new_id());
+    prj.pages[page].cable_defs.push(CableDef { id: def, a, b, cable: "-W1".into(), ..Default::default() });
+    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().shields.clear();
+    let conns = openecraft_analysis::checked_analysis(&prj).connections.clone();
+    shield_symbol::show(&mut prj, &conns, page, def, "SH1").unwrap();
+    let c = prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap();
+    (c.cross_section, c.length) = ("1.5 mm²".into(), 5.0);
+    prj.put_cable_value("-W1", Cable::ALTERNATIVE_CROSS_SECTION, "16 AWG");
+    prj.put_cable_value("-W1", Cable::FIXED_LENGTH, "true");
+    prj.put_device_value("-M1", EXTRA_LENGTH, "1.5");
+
+    let told = |prj: &Project| {
+        let an = openecraft_analysis::checked_analysis(prj);
+        let rows = |kind| an.report(prj, kind).unwrap().rows.iter().filter(|r| r.iter().any(|t| t == "-W1")).cloned().collect::<Vec<_>>();
+        let issues: Vec<String> = an.issues.iter().map(|i| i.message()).filter(|m| m.contains("-W1")).collect();
+        (an.field.cable("-W1").unwrap().clone(), rows(ReportKind::FieldRouting), rows(ReportKind::CableOverview), issues)
+    };
+    let before = told(&prj);
+    let (plan, field, list, issues) = &before;
+    assert_eq!((plan.known, plan.extra.iter().sum::<f32>()), (Some(5.0), 1.5));
+    assert!(field.len() == 1 && field[0].iter().any(|t| t.contains("5 m stays")), "{field:?}");
+    assert!(!list.is_empty() && list.iter().all(|r| r.iter().any(|t| t.contains("1.5"))), "{list:?}");
+    assert!(issues.iter().any(|m| m.contains("known length of 5.0 m")) && !issues.iter().any(|m| m.contains("alternative cross-section") || m.contains("The shield SH1")), "{issues:?}");
+
+    // The second cross-section is checked where the command stores it.
+    let mut wrong = prj.clone();
+    wrong.put_cable_value("-W1", Cable::ALTERNATIVE_CROSS_SECTION, "10 AWG");
+    assert!(told(&wrong).3.iter().any(|m| m.contains("alternative cross-section 10 AWG")));
+
+    let (again, _) = storage::join(&storage::split(&prj).unwrap()).unwrap();
+    assert_eq!(told(&again), before);
+    let c = again.cable("-W1").unwrap();
+    assert_eq!((c.shields[0].name.as_str(), c.length), ("SH1", 5.0));
+    let drawn = again.pages[page].cable_defs.iter().find(|d| d.id == def).unwrap();
+    assert!(drawn.shield && drawn.shield_name == "SH1");
+    // The plan writes no length over the known one, saved or not.
+    let mut again = again;
+    let plan = planned(&again);
+    assert_eq!((apply_lengths(&mut again, &plan), again.cable("-W1").unwrap().length), (0, 5.0));
 }

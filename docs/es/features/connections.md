@@ -256,6 +256,11 @@ sección el tamaño queda vacío.
 La comprobación *Sección alternativa de los cables* nombra una pareja separada por más de un tamaño AWG, por ejemplo `16 AWG` junto a
 `2.5 mm²`; un valor que no es un tamaño único se indica como no verificado.
 
+*Longitud adicional de los cables de campo* en las propiedades de un aparato se suma a cada cable de campo que termina en él, una vez por
+extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo hasta el motor. Se añade a la reserva y a la longitud dentro del armario
+que las reglas del *Cableado de campo* dan a cada cable; después se redondea la longitud de corte. `field_plan` muestra ambos
+extremos como `extra_m`. Una longitud negativa se señala y no se suma. Los cables tendidos en 3D dentro de un armario no la leen.
+
 La *Tensión nominal* de un cable es la de su artículo o la introducida en la ventana *Cables* (`set_cable --voltage "300/500 V"`);
 de dos valores cuenta la que hay entre los conductores. Elegir otro artículo que indica una tensión borra la entrada. La comprobación
 *Tensión nominal de los cables* y el navegador de cables la comparan con las tensiones de los potenciales que lleva el cable: una

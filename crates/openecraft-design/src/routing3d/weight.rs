@@ -59,7 +59,7 @@ pub fn add(prj: &Project, conns: &[Connection], wiring: &[RoutedWire], routing: 
     let pos = positions(&prj.layout);
     for i in routing.items.iter().filter(|i| i.kind == RouteKind::Cable && i.core.is_none() && i.routed()) {
         let Some(c) = prj.cable(&i.key) else { continue };
-        let own = c.values.get("cable.weight").and_then(|v| v.trim().replace(',', ".").parse::<f32>().ok()).filter(|v| *v > 0.0 && v.is_finite());
+        let own = c.own(prj, "cable.weight").and_then(|v| v.trim().replace(',', ".").parse::<f32>().ok()).filter(|v| *v > 0.0 && v.is_finite());
         // The bill of materials takes the metres of a cable with a length, whatever its part is sold by.
         let mass = own.map(|v| Mass::PerMetre(v / 1000.0)).or_else(|| part_mass(&c.part, c.length > 0.0));
         count(&cable_shares(prj, &pos, &i.stretches(), i.enclosures.first().copied()), i.length / 1000.0, &c.part, mass);

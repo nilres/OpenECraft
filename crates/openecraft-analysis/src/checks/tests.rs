@@ -679,7 +679,8 @@ fn odd_demo() -> Project {
     openecraft_core::production::set_termination(&mut odd, &at, &to, Some(openecraft_core::production::Termination::TwinFerrule));
     odd.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "0.5 mm²".into());
     odd.cables.iter_mut().for_each(|c| (c.cross_section, c.length) = ("0.5 mm²".into(), 5000.0));
-    odd.cables[0].values.insert(openecraft_core::model::Cable::ALTERNATIVE_CROSS_SECTION.into(), "16 AWG".into());
+    let cable = odd.cables[0].tag.clone();
+    odd.put_cable_value(&cable, openecraft_core::model::Cable::ALTERNATIVE_CROSS_SECTION, "16 AWG");
     odd.structures.define(openecraft_core::model::structure::Aspect::Function, "ZZ", "Defined");
     let mut unknown_class = openecraft_core::model::DeviceData::default();
     unknown_class.values.insert(openecraft_core::letter_codes::DEVICE_CLASS.into(), "no_such_class".into());

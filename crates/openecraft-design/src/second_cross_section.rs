@@ -23,7 +23,11 @@ pub fn problems(prj: &Project) -> Vec<crate::issue::Issue> {
     let mut out = Vec::new();
     let mut open: Vec<&str> = Vec::new();
     for c in prj.cables.iter().filter(|c| c.media.is_cable()) {
-        let Some(second) = c.values.get(Cable::ALTERNATIVE_CROSS_SECTION).map(|t| t.trim()).filter(|t| !t.is_empty()) else { continue };
+        let Some(second) = c.own(prj, Cable::ALTERNATIVE_CROSS_SECTION) else { continue };
+        let second = second.trim();
+        if second.is_empty() {
+            continue;
+        }
         match fits(&c.cross_section, second) {
             Some(true) => {}
             Some(false) => out.push(crate::issue!(Severity::Warning, None, "{}: alternative cross-section {} does not fit the cross-section {}, which the calculations take", c.tag, second, c.cross_section).about([c.id]).discriminated("")),

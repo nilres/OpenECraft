@@ -4,8 +4,8 @@ use openecraft_core::netlist::{connections, Netlist};
 use openecraft_core::second_cross_section::{fits, problems};
 
 fn with_second(mut prj: Project, tag: &str, second: &str) -> Project {
-    let c = prj.cables.iter_mut().find(|c| c.tag == tag).unwrap();
-    c.values.insert(Cable::ALTERNATIVE_CROSS_SECTION.into(), second.into());
+    // As the editor and the commands store it.
+    prj.put_cable_value(tag, Cable::ALTERNATIVE_CROSS_SECTION, second);
     prj
 }
 

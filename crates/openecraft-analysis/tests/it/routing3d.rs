@@ -193,8 +193,11 @@ fn routed_wires_and_cables_weigh_what_their_parts_do_and_nothing_is_estimated() 
     assert_eq!(bare.connections, 0.0);
 
     // The cable by its property, 500 kg/km.
-    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().values.insert("cable.weight".into(), "500".into());
+    openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Cable("-W1".into()), "cable.weight", "500").unwrap();
     let an = openecraft_analysis::checked_analysis(&prj);
+    let (opened, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&prj).unwrap()).unwrap();
+    let again = openecraft_analysis::checked_analysis(&opened).weights[0].connections;
+    assert!((again - an.weights[0].connections).abs() < 1e-3, "the same after saving and opening: {again}");
     let metres = an.routing.item("-W1").unwrap().length / 1000.0;
     let w = &an.weights[0];
     assert!((w.connections - 0.5 * metres).abs() < 1e-3, "{w:?}");

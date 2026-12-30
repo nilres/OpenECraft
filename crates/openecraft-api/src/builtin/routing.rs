@@ -1934,6 +1934,13 @@ fn edit_cable(prj: &mut Project, index: usize, a: &Args) -> Result<(), String> {
         let tag = prj.cables[index].tag.clone();
         prj.put_cable_value(&tag, Cable::FIXED_LENGTH, if on { "true" } else { "" });
     }
+    if let Some(v) = a.value("voltage").and_then(Value::as_str).map(str::trim) {
+        if !v.is_empty() && openecraft_core::units::cable_rating(v).is_none() {
+            return Err(tr_fmt!("Not a voltage in V: {}", v));
+        }
+        let tag = prj.cables[index].tag.clone();
+        prj.put_cable_value(&tag, cable_voltage::PROPERTY, v);
+    }
     let length = num_in(a, "length", 0.0, NO_MAX)?;
     let media = a.str("media").map(|m| LineMedia::from_key(m).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown line medium: {}", m)))).transpose()?;
     let old = prj.cables[index].core_list();
@@ -1949,15 +1956,6 @@ fn edit_cable(prj: &mut Project, index: usize, a: &Args) -> Result<(), String> {
     }
     if let Some(v) = a.str("cross_section") {
         c.cross_section = v.trim().into();
-    }
-    if let Some(v) = a.value("voltage").and_then(Value::as_str).map(str::trim) {
-        if v.is_empty() {
-            c.values.remove(cable_voltage::PROPERTY);
-        } else if openecraft_core::units::cable_rating(v).is_some() {
-            c.values.insert(cable_voltage::PROPERTY.into(), v.into());
-        } else {
-            return Err(tr_fmt!("Not a voltage in V: {}", v));
-        }
     }
     if let Some(v) = length {
         c.length = v;

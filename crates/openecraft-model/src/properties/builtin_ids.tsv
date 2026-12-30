@@ -587,3 +587,4 @@
 587	cable.size_length
 588	cable.type_size_length
 589	device.simultaneity_factor
+590	device.field_cable_extra_length

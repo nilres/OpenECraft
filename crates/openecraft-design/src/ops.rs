@@ -2704,9 +2704,13 @@ pub fn apply_cable_part(cable: &mut Cable, part: &Part) {
         cable.cross_section = cs.to_string();
     }
     cable.diameter = part.dimension_mm("Outer diameter").filter(|d| *d > 0.0).unwrap_or(0.0);
-    // The rated voltage entered was that of the cable before; that of the part shows where none is entered.
+}
+
+/// After the cable `tag` got `part`: the rated voltage entered was that of the cable before; that of the part shows
+/// where none is entered.
+pub fn drop_entered_voltage(prj: &mut Project, tag: &str, part: &Part) {
     if !part.voltage.trim().is_empty() {
-        cable.values.remove(Cable::RATED_VOLTAGE);
+        prj.put_cable_value(tag, Cable::RATED_VOLTAGE, "");
     }
 }
 
@@ -2731,6 +2735,7 @@ pub fn apply_project_cable_part(prj:&mut Project,index:usize,part:&Part)->bool {
     let Some(cable)=prj.cables.get_mut(index) else {return false};
     let (tag,old,cores)=(cable.tag.clone(),cable.part.clone(),cable.core_list());
     apply_cable_part(cable,part);
+    drop_entered_voltage(prj,&tag,part);
     retarget_cable_part_references(prj,&tag,&old,&part.number);
     remap_cable_cores(prj,&tag,&cores);
     true
