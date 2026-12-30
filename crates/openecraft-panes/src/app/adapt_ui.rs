@@ -247,7 +247,7 @@ fn number_copies(ui: &mut egui::Ui, state: &mut AdaptPages, target: &Project, at
 
 /// A text of the table; true when it was changed.
 fn cell(ui: &mut egui::Ui, text: &mut String, width: f32, hint: &str) -> bool {
-    ui.add(egui::TextEdit::singleline(text).desired_width(width).hint_text(RichText::new(hint).color(Color32::GRAY))).changed()
+    ui.add(egui::TextEdit::singleline(text).desired_width(width).min_size(egui::vec2(width, 0.0)).hint_text(RichText::new(hint).color(Color32::GRAY))).changed()
 }
 
 fn set_code(row: &mut Row, key: &str, code: &str) {
