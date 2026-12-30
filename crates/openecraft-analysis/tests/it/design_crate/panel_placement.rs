@@ -156,3 +156,14 @@ fn items_are_packed_row_by_row() {
     assert_eq!((e.item(5).unwrap().y, e.item(2).unwrap().y), (400.0, 340.0));
     assert_eq!(xs(&e), xs(&placed()));
 }
+
+#[test]
+fn a_rail_packed_with_its_devices_keeps_them() {
+    use openecraft_core::panel::placement::{pack, End};
+    let on = |id, x, rail| PanelItem { mounted_on: rail, ..item(id, ItemKind::Device, x, 90.0, 20.0, 60.0) };
+    let mut e = Enclosure { items: vec![rail(1, 50.0, 100.0, 200.0), on(2, 80.0, 1), on(3, 150.0, 1), rail(4, 300.0, 100.0, 200.0), on(5, 340.0, 4), on(6, 400.0, 4)], ..Default::default() };
+    pack(&mut e, &[1, 2, 3, 4, 5, 6], End::Left, 10.0);
+    let at = |e: &Enclosure| e.items.iter().map(|i| (i.id, i.x)).collect::<Vec<_>>();
+    // The second rail takes its devices along to the first, and those of each are packed on it.
+    assert_eq!(at(&e), [(1, 50.0), (2, 80.0), (3, 110.0), (4, 260.0), (5, 300.0), (6, 330.0)]);
+}

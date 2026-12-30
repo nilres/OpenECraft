@@ -8,7 +8,7 @@ use super::{snap_to_rail, Enclosure, ItemKind, PanelItem, SNAP};
 use crate::geom::R;
 use crate::model::Project;
 use openecraft_i18n::tr;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 pub use crate::model::panel::{Align, Anchor};
 
 /// Places one item by its anchor on its face.
@@ -228,8 +228,34 @@ fn overlap(a: (f32, f32), b: (f32, f32)) -> bool {
 }
 
 /// Pushes items together, `gap` apart: the outermost one at the end `to` stays, the others follow it in their order.
-/// Items beside each other across that direction, and those of each face, are rows of their own.
+/// Items beside each other across that direction, and those of each face, are rows of their own, and so are those on
+/// each item that is packed too: they go along with it first.
 pub fn pack(e: &mut Enclosure, ids: &[u64], to: End, gap: f32) {
+    let on: BTreeMap<u64, u64> = e.items.iter().filter_map(|i| Some((i.id, super::support(e, i)?.id))).collect();
+    // What is packed too and carries the item, the nearest first.
+    let carriers = |id: u64| {
+        let (mut out, mut at) = (Vec::new(), id);
+        while let Some(&next) = on.get(&at).filter(|n| **n != id && !out.contains(*n)) {
+            out.push(next);
+            at = next;
+        }
+        out.retain(|x| ids.contains(x));
+        out
+    };
+    let mut levels: BTreeMap<usize, Vec<(u64, u64)>> = BTreeMap::new();
+    for &id in ids {
+        let by = carriers(id);
+        levels.entry(by.len()).or_default().push((id, by.first().copied().unwrap_or(0)));
+    }
+    for level in levels.values() {
+        pack_level(e, level, to, gap);
+    }
+}
+
+/// Packs items with what of the packed ones carries each (0: none), which is in its place already.
+fn pack_level(e: &mut Enclosure, items: &[(u64, u64)], to: End, gap: f32) {
+    let ids: Vec<u64> = items.iter().map(|(id, _)| *id).collect();
+    let carrier = |it: &PanelItem| items.iter().find(|(id, _)| *id == it.id).map(|(_, by)| *by);
     let before = e.items.clone();
     let horizontal = to.horizontal();
     let mut sel: Vec<PanelItem> = before.iter().filter(|i| ids.contains(&i.id)).cloned().collect();
@@ -237,7 +263,7 @@ pub fn pack(e: &mut Enclosure, ids: &[u64], to: End, gap: f32) {
     let mut rows: Vec<Vec<PanelItem>> = Vec::new();
     for it in sel {
         let across = span(&it, !horizontal);
-        match rows.iter_mut().find(|r| r[0].face == it.face && r.iter().any(|i| overlap(span(i, !horizontal), across))) {
+        match rows.iter_mut().find(|r| r[0].face == it.face && carrier(&r[0]) == carrier(&it) && r.iter().any(|i| overlap(span(i, !horizontal), across))) {
             Some(row) => row.push(it),
             None => rows.push(vec![it]),
         }
@@ -259,8 +285,8 @@ pub fn pack(e: &mut Enclosure, ids: &[u64], to: End, gap: f32) {
             at = if to.far() { start - gap } else { start + (end - from) + gap };
         }
     }
-    capture_anchors(e, ids);
-    super::carry_mounts(e, &before, ids);
+    capture_anchors(e, &ids);
+    super::carry_mounts(e, &before, &ids);
 }
 
 /// Lengthens or shortens rails, cable ducts and busbars at the ends `ends` to the nearest cable duct in their way, else
