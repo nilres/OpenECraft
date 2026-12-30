@@ -180,7 +180,8 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Ältere Artikel mit diesen Werten als Zeilen `Key: value` in den technischen Daten
   funktionieren weiterhin; Importe und der mitgelieferte Katalog verschieben solche
   Zeilen in die typisierten Felder, der Artikeleditor bietet es für vorhandene Artikel
-  an.
+  an. Abstände darin und die `Stock length` von Kanälen, Schienen und Sammelschienen können in mm, cm, m, km, in
+  oder ft angegeben werden (`Stock length: 2 m`); eine Zahl ohne Einheit gilt in mm.
 - **Montagepunkte und Platzierungsflächen** des Herstellers (Registerkarte *Montage*, *Montagepunkte*;
   CSV-Spalte `Mounting points`): `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Ein `handle` ist ein
   Anfasspunkt, an dem der Artikel gehalten wird, ein `receiver` ein Montagepunkt, der den Anfasspunkt eines anderen

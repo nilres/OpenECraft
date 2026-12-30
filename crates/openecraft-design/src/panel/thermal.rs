@@ -11,7 +11,7 @@
 //! room air, which the devices do not heat up, only their plumes rise above them.
 
 use crate::panel::EnclosureExt;
-use super::checks::data_number;
+use super::checks::plain_number;
 use super::{part_by_number, Enclosure, Face, ItemKind, PanelItem};
 use crate::climate::{self, Cooling};
 use crate::geom::{p, P, R};
@@ -216,7 +216,7 @@ pub fn heat_map(prj: &Project, e: &Enclosure) -> HeatMap {
 /// Highest ambient temperature of a part (`Max temperature: 55 °C`, the upper end
 /// of `Operating temperature: -25 … 60 °C`).
 pub fn temperature_limit(part: &Part) -> Option<f32> {
-    if let Some(v) = data_number(part, "Max temperature") {
+    if let Some(v) = plain_number(part, "Max temperature") {
         return Some(v);
     }
     let v = part.tech_value("Operating temperature").or_else(|| part.tech_value("Ambient temperature"))?;

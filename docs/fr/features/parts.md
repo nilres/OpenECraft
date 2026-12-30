@@ -189,7 +189,9 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   CSV a une colonne par valeur (`Power loss`, `Mounting holes`, …). Les articles plus
   anciens avec ces valeurs sous forme de lignes `Key: value` dans les données techniques
   fonctionnent toujours ; les imports et le catalogue intégré déplacent ces lignes dans
-  les champs typés, l'éditeur d'articles le propose pour les articles existants.
+  les champs typés, l'éditeur d'articles le propose pour les articles existants. Les distances
+  qui s'y trouvent et la `Stock length` des goulottes, rails et jeux de barres peuvent être données en mm, cm, m, km,
+  in ou ft (`Stock length: 2 m`) ; un nombre sans unité est en mm.
 - **Points de montage et surfaces de placement** du fabricant (onglet *Montage*, *Points de montage* ;
   colonne CSV `Mounting points`) : `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Un `handle` est un point
   d'accroche par lequel l'article est tenu, un `receiver` un point de montage qui reçoit le point d'accroche d'un

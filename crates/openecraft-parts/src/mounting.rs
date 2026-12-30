@@ -369,10 +369,29 @@ fn cutout_list<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<PlacedCutout>, D::
     d.deserialize_any(List)
 }
 
-/// The leading number of a value (`7.5 W` → 7.5).
-fn leading_number(v: &str) -> Option<f32> {
-    let num: String = v.trim().chars().take_while(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '-' | '+')).collect();
-    num.replace(',', ".").parse().ok()
+/// The leading number of a value (`7.5 W` → 7.5) and what follows it.
+fn split_number(v: &str) -> Option<(f32, &str)> {
+    let v = v.trim();
+    let end = v.find(|c: char| !(c.is_ascii_digit() || matches!(c, '.' | ',' | '-' | '+'))).unwrap_or(v.len());
+    Some((v[..end].replace(',', ".").parse().ok()?, v[end..].trim_start()))
+}
+
+/// The leading length of a value in mm (`2 m` → 2000, `25 mm (above and below)` → 25); a number
+/// without a unit of length is in mm.
+pub fn length_mm(v: &str) -> Option<f32> {
+    let (number, rest) = split_number(v)?;
+    let end = rest.find(|c: char| !c.is_alphabetic()).unwrap_or(rest.len());
+    let factor = match rest[..end].to_ascii_lowercase().as_str() {
+        "cm" => 10.0,
+        "m" => 1000.0,
+        "km" => 1e6,
+        "ft" => 304.8,
+        // Not the word of `25 in front`.
+        "in" if !rest[end..].trim_start().starts_with(char::is_alphabetic) => 25.4,
+        "" if rest.starts_with('"') => 25.4,
+        _ => 1.0,
+    };
+    Some(number * factor)
 }
 
 fn is_zero(v: &f32) -> bool {
@@ -571,7 +590,9 @@ impl MountingData {
                 *v = 0.0;
                 return true;
             }
-            return match leading_number(value) {
+            // All of them but the power loss are lengths.
+            let number = if key == "power loss" { split_number(value).map(|(n, _)| n) } else { length_mm(value) };
+            return match number {
                 Some(n) if n >= 0.0 => {
                     *v = n;
                     true

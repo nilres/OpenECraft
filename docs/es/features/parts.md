@@ -186,7 +186,9 @@ rápido.
   el CSV tiene una columna por valor (`Power loss`, `Mounting holes`, …). Los artículos
   más antiguos con estos valores como líneas `Key: value` en los datos técnicos siguen
   funcionando; las importaciones y el catálogo integrado pasan tales líneas a los campos
-  tipificados, y el editor de artículos lo ofrece para los artículos existentes.
+  tipificados, y el editor de artículos lo ofrece para los artículos existentes. Las distancias
+  que contienen y la `Stock length` de canales, carriles y barras colectoras pueden darse en mm, cm, m, km, in o ft
+  (`Stock length: 2 m`); un número sin unidad está en mm.
 - **Puntos de montaje y superficies de colocación** del fabricante (pestaña *Montaje*, *Puntos de montaje*;
   columna CSV `Mounting points`): `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Un `handle` es un punto de
   agarre por el que se sujeta el artículo, un `receiver` un punto de montaje que recibe el punto de agarre de otro
