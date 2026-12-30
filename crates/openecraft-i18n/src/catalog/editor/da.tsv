@@ -1245,6 +1245,7 @@ Generic	Generisk
 German zones (DIN 18015-3)	Tyske zoner (DIN 18015-3)
 Getting started	Kom i gang
 Give new ID	Giv nyt ID
+Give these pages the next free numbers	Giv disse sider de næste ledige numre
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Giver de enheder, hvis bogstaver ikke passer, koden for deres klasse (alle deres funktioner); en mærkning, der er optaget, får det næste nummer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Giver projektmappen et nyt projekt-ID, f.eks. en mappe kopieret i hånden, der skal være et selvstændigt projekt
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Giver vinduerne i det valgte rum en almindelig solafskærmning, sænker eller hæver deres solafskærmning eller fjerner den; dagslyset på et tidspunkt beregnes med dem
@@ -1740,11 +1741,13 @@ Move right in the 3D view (held)	Flyt til højre i 3D-visningen (hold nede)
 Move selection by	Flyt markeringen med
 Move selection by…	Flyt markeringen med…
 Move the devices of this page into the new structure	Flyt enhederne på denne side til den nye struktur
+Move the devices on these pages into the new structure	Flyt apparaterne på disse sider til den nye struktur
 Move the selection or the keyboard cursor down by one increment	Flyt markeringen eller tastaturmarkøren et trin ned
 Move the selection or the keyboard cursor left by one increment	Flyt markeringen eller tastaturmarkøren et trin til venstre
 Move the selection or the keyboard cursor right by one increment	Flyt markeringen eller tastaturmarkøren et trin til højre
 Move the selection or the keyboard cursor up by one increment	Flyt markeringen eller tastaturmarkøren et trin op
 Move to section	Flyt til afsnit
+Move to structure	Flyt til struktur
 Move to window	Flyt til vindue
 Move up	Flyt op
 Move up in the 3D view (held)	Flyt opad i 3D-visningen (hold nede)
@@ -1754,6 +1757,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Kører tilbage
 Moves forward	Kører frem
 Moves to the top level as page {}	Flyttes til øverste niveau som side {}
+Moves to {}	Flyttes til {}
 Moves to {} as page {}	Flyttes til {} som side {}
 Moving	Flytning
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Flerstregede effektsymboler og ledere for de enstregede symboler på den aktuelle side, på en ny side
@@ -1848,6 +1852,7 @@ New, empty placement scheme	Nyt, tomt placeringsskema
 Newer in the project	Nyere i projektet
 Newer in the target	Nyere i målet
 Newer version: {}	Nyere version: {}
+New…	Ny…
 Next free contact numbers on this device	Næste ledige kontaktnumre på denne enhed
 Next handle of the layout item being moved or placed	Næste grebspunkt for layoutelementet, der flyttes eller placeres
 Next item	Næste element
@@ -2024,6 +2029,7 @@ Open a specific project	Åbn et bestemt projekt
 Open and save shared projects, lock pages	Åbn og gem delte projekter, lås sider
 Open archive…	Åbn arkiv…
 Open arrow	Åben pil
+Open as copy	Åbn som kopi
 Open as project	Åbn som projekt
 Open cable ducts	Åbn kabelkanaler
 Open demo project	Åbn demoprojekt
@@ -2071,6 +2077,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} springes over
 OpenECraft {} is up to date	OpenECraft {} er opdateret
 Opened {}	{} er åbnet
+Opened {} as a copy: Save asks where to put the project	{} er åbnet som kopi: Gem spørger, hvor projektet skal placeres
 Opened {} from Vault (version {})	{} er åbnet fra Vault (version {})
 Opened {} from the project server	{} er åbnet fra projektserveren
 Opening angle of the door in the 3D view	Dørens åbningsvinkel i 3D-visningen
@@ -3676,6 +3683,7 @@ Y axis	Y-akse
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 Year	År
 Year of weather of {} read	Vejrår for {} læst
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Du kan åbne det som kopi: originalen forbliver uændret, og Gem spørger, hvor projektet skal placeres.
 You may only view this project.	Du må kun se dette projekt.
 You may only view {}: nothing can be copied into it.	Du må kun se {}: intet kan kopieres ind i det.
 You may review this project: comments, markup and approvals, no other changes.	Du må gennemse dette projekt: kommentarer, markeringer og godkendelser, ingen andre ændringer.
@@ -3864,6 +3872,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} kabler
 {} cables, {} %	{} kabler, {} %
 {} cannot be repaired from its backup.	{} kan ikke repareres ud fra sin sikkerhedskopi.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan ikke konverteres på stedet, da originalen ikke kan bevares ved siden af: {}.
 {} catalog parts added	{} katalogartikler tilføjet
 {} cells changed	{} celler ændret
 {} cells changed, {} problems: {}	{} celler ændret, {} problemer: {}
@@ -3895,6 +3904,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} enheder tilføjet
 {} devices do not fit	{} enheder passer ikke
 {} devices get a new tag	{} enheder får en ny betegnelse
+{} devices keep their structure, as their new tags are used already: {}	{} apparater beholder deres struktur, da deres nye betegnelser allerede bruges: {}
 {} devices placed, {} wires routed ({} m)	{} enheder placeret, {} ledninger ført ({} m)
 {} devices renamed	{} enheder omdøbt
 {} differences to {}	{} forskelle i forhold til {}
@@ -3942,6 +3952,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} er ikke i diskbilledet
 {} is not in the parts database yet: import it, then drag it here	{} er ikke i artikeldatabasen endnu: importér den, og træk den så herhen
 {} is not made for wall mounting: place it on a mounting rail	{} er ikke beregnet til vægmontage: placer den på en skinne
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} overskrives ikke, da originalen ikke kan bevares ved siden af: {}. Gem projektet et andet sted med Gem som
 {} is set off by hand; the next click lets it go	{} er slået fra manuelt; næste klik frigiver den
 {} is set on by hand; the next click lets it go	{} er slået til manuelt; næste klik frigiver den
 {} items copied	{} elementer kopieret
@@ -4006,6 +4017,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} sider, brugere: {}
 {} pages; their names start with {}	{} sider; deres navne begynder med {}
 {} parts added to the database	{} artikler tilføjet til databasen
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} artikler blev ikke flyttet uændret til artikelmappen. Deres oprindelige data er i {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} artikler i databasen er opdateret – synkronisér projektartiklerne i artikelstyringen
 {} parts of the network	{} dele af nettet
 {} parts were not imported completely	{} artikler blev ikke importeret fuldstændigt
@@ -4049,7 +4061,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} advarsler
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} er i mellemtiden ændret på projektserveren. Dine indtastninger bevares; opret kopien igen for at kopiere den aktuelt gemte tilstand.
 {} was imported into the parts database; its page no longer exists	{} blev importeret til artikeldatabasen; dens side findes ikke længere
-{} was not opened: the original could not be kept.	{} blev ikke åbnet: originalen kunne ikke gemmes.
 {} was repaired. The files as they were: {}	{} blev repareret. Filerne, som de var: {}
 {} was taken there and is now {}.	{} var allerede brugt der og er nu {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} blev skrevet uden det, et andet program ændrede, og projektet bliver, hvor det var: {}

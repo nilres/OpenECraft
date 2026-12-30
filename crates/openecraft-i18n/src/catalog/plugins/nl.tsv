@@ -536,6 +536,7 @@ Ids of interruption points	Id's van onderbrekingspunten
 Ids of page items	ID's van pagina-elementen
 Ids of symbols and connection symbols (default: all symbols of the page)	Ids van symbolen en verbindingssymbolen (standaard: alle symbolen van de pagina)
 Ids of the kept content (default: all of it)	Id's van de bewaarde inhoud (standaard: alles)
+Ids of the pages to move, instead of or beside their names	ID's van de te verplaatsen pagina's, in plaats van of naast hun namen
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Verlichtingssterkte op het werkvlak die het veld moet halen, in lx; zonder: wat de ruimte vraagt
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Verlichtingssterkte buiten die de helft van de daglichturen van een jaar haalt, in lx; 0: niet bekend
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Verlichtingssterkte onder de open, bewolkte hemel in lx, boven 0 (standaard 10000)
@@ -790,6 +791,7 @@ Moves an air-termination rod, changes its height, renames or removes it	Verplaat
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Verplaatst een behuizing of een ruimte in de volgorde van de boom van behuizingen en ruimten: voor of na een andere (een gekoppelde behuizing binnen haar koppeling, opnieuw gekoppeld, of met haar koppeling; een ruimte tussen de ruimten, op de verdieping van de andere)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Verplaatst één uiteinde van een draad: het laat los waar het op aangesloten is en verbindt met wat het raakt; de draad blijft haaks
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Verplaatst of draait een waarnemer van een ruimte, of wijzigt zijn naam of de hoogte van zijn ogen
+Moves pages to another structure, e.g. another function or location, in one step	Verplaatst pagina's in één stap naar een andere structuur, bijv. een andere functie of locatie
 Moves symbols, wires and texts; connected wire ends follow	Verplaatst symbolen, draden en teksten; aangesloten draadeinden volgen
 Moves the page before this page of its section (or of the section given)	Verplaatst de pagina vóór deze pagina van haar sectie (of van de opgegeven sectie)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Verplaatst de sectie vóór deze sectie van de bovenliggende sectie (of van de opgegeven); de sectie houdt haar nummer, tenzij dat daar al bezet is (hernummeren met renumber_pages sections)
@@ -847,6 +849,7 @@ Navigators and lists of objects as definitions	Navigators en lijsten van objecte
 New corners of the outline in mm	Nieuwe hoeken van de omtrek in mm
 New device tag	Nieuwe apparaataanduiding
 New identifier	Nieuwe aanduiding
+New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Nieuwe aanduiding van de pagina's bij dit aspect van de structuur; leeg: geen; weggelaten: blijft
 New name (the wires of the class keep it)	Nieuwe naam (de draden van de klasse behouden die)
 New name of the title block	Nieuwe naam van het titelblok
 New page name	Nieuwe paginanaam
@@ -1014,6 +1017,7 @@ Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_te
 Page to move it to (default: its page)	Pagina waarnaar het wordt verplaatst (standaard: zijn eigen pagina)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} kan het paginatype {} niet aannemen: het is niet gebaseerd op het type van haar soort ({})
 Page {} holds functions, which a graphic page type does not take: {}	Pagina {} bevat functies, die een grafisch paginatype niet aanneemt: {}
+Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Pagina's waarvan het nummer in de nieuwe structuur in gebruik is, krijgen daar het volgende vrije; anders wordt het verplaatsen geweigerd (standaard false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Pagina's met een achtervoegsel (3.a) blijven subpagina's van de vorige pagina (standaard true)
 Panel layout checks	Controles van de kastlay-out
 Panel manufacturing	Kastbouw
@@ -1119,7 +1123,6 @@ Programs	Programma's
 Progress (%)	Voortgang (%)
 Project checks	Projectcontroles
 Project exports	Projectexports
-Project imports	Projectimports
 Project languages, dictionary and translations	Projecttalen, woordenboek en vertalingen
 Project reports	Projectrapporten
 Project statistics	Projectstatistieken
@@ -1471,6 +1474,7 @@ The definition as JSON with its name (snake_case) and title: root (device, page,
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	De definitie als JSON met haar naam (snake_case) en titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load of assembly), filter, each, sorts (format, descending) en columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (een stap van list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	De definitie als JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load of assembly), filter, each, sorts (format, descending) en columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	De apparaten passen niet op rail {}
+The devices on the pages get the new structure too (default true)	De componenten op de pagina's krijgen ook de nieuwe structuur (standaard true)
 The drawing as DXF text	De tekening als DXF-tekst
 The end: from or to	Het uiteinde: from of to
 The feedback (CSV with header or JSON)	De terugmelding (CSV met koprij of JSON)
@@ -1498,6 +1502,7 @@ The number of copies must be between 1 and 100	Het aantal kopieën moet tussen 1
 The number of cores must be from 1 to 60	Het aantal aders moet tussen 1 en 60 liggen
 The ordered standards of the project that library items are looked up in, first match down to General	De geordende normen van het project waarin bibliotheekitems worden gezocht, eerste treffer tot aan General
 The page is released	De pagina is vrijgegeven
+The pages to move (names separated by commas)	De te verplaatsen pagina's (namen gescheiden door komma's)
 The plinth height must not be negative	De sokkelhoogte mag niet negatief zijn
 The plot frame {} is in use	Het plotkader {} is in gebruik
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Plotkader {} wordt gebruikt door de pagina's {}: na deze wijziging zou geen norm van het project het hebben

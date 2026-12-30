@@ -1009,6 +1009,7 @@ Ids of symbols and connection symbols (default: all symbols of the page)	Symboli
 Ids of the cable ducts and routing paths to run through, or segments of a harness (-WH1:S1), in order, and of the door crossings to take, comma separated	Läpikuljettavien johtokourujen ja reitityspolkujen tai johtosarjan segmenttien (-WH1:S1) tunnisteet järjestyksessä sekä käytettävien oviläpivientien tunnisteet pilkulla erotettuina
 Ids of the cable ducts, routing paths and door crossings to avoid, or segments of a harness (-WH1:S1), comma separated	Vältettävien johtokourujen, reitityspolkujen ja oviläpivientien tai johtosarjan segmenttien (-WH1:S1) tunnisteet pilkulla erotettuina
 Ids of the kept content (default: all of it)	Säilytetyn sisällön id:t (oletus: kaikki)
+Ids of the pages to move, instead of or beside their names	Siirrettävien sivujen tunnisteet nimien sijaan tai lisäksi
 Ids of the symbols that take its settings	Niiden symbolien tunnukset (ID), jotka ottavat sen asetukset
 Ids of the terminal symbols (see get_strip), in place of or beside their designations	Riviliitinsymbolien tunnukset (katso get_strip) niiden merkintöjen sijaan tai ohella
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Työtason valaistusvoimakkuus, jonka kentän on saavutettava, lx:nä; ilman: tilan vaatima
@@ -1170,6 +1171,7 @@ Largest rated current of the short-circuit protective device the Icc holds for, 
 Latitude (WGS 84) in degrees	Leveysaste (WGS 84) asteina
 Latitude in degrees, north positive; give it with the longitude	Leveysaste asteina, pohjoinen positiivinen; anna se pituusasteen kanssa
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Tiedostottoman vuoden leveysaste asteina, pohjoinen positiivinen; ilman: tontin (pituusasteen kanssa)
+Lay the wires between two connection points of one device through the cable ducts (otherwise from point to point at the device)	Vedä yhden laitteen kahden liitäntäpisteen väliset johdot johtokanavissa (muuten pisteestä pisteeseen laitteen luona)
 Layer name	Tason nimi
 Layer name, as listed (empty: the default layer)	Tason nimi luettelon mukaisesti (tyhjä: oletustaso)
 Layer name, as listed (empty: the default layer); without it a new shape lands on the layer for new shapes and a changed one keeps its layer	Tason nimi luettelon mukaisesti (tyhjä: oletustaso); ilman sitä uusi muoto sijoittuu uusien muotojen tasolle ja muutettu muoto säilyttää tasonsa
@@ -1292,6 +1294,7 @@ Lists the fluid devices with solenoids or links and the electrical devices linke
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Luettelee fluidiverkkoluettelon: jokainen letkulinja linjatyyppeineen (paine, työ, paluu, ohjaus …), väliaineineen, kokoineen ja portteineen toimintoineen
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Luettelee toimintomäärittelyt sekä niiden luokan, toimintomallin lajin, tunnuskirjaimen, oletussymbolin ja käytön
 Lists the function templates of a device's parts that no placed function fills, each with its number among the templates of the parts	Luettelee laitteen osien toimintomallit, joita mikään sijoitettu toiminto ei täytä, kunkin järjestyksellään osien mallien joukossa
+Lists the functions of a part of the project in their order: number, kind, connection points, description, the symbol each names and which one is marked as the default; and the copies of project symbols the part carries, with their origin	Listaa projektin osan toiminnot järjestyksessä: numero, laji, liitäntäpisteet, kuvaus, kunkin nimeämä symboli ja mikä niistä on merkitty oletukseksi; sekä projektin symbolien kopiot, jotka osa sisältää, ja niiden alkuperä
 Lists the harnesses with wires, connectors, wire length, bundle diameter and where their 3D topology comes from	Luettelee johtosarjat johtimineen, liittimineen, johdinpituuksineen, nipun halkaisijoineen ja 3D-topologian lähteineen
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Luettelee letkut ja putket (fluidiporttien väliset yhteydet) väliaineineen, nimelliskokoineen, väreineen ja pituuksineen
 Lists the import schemes of the project: how the columns of a file of another system become devices (import_into scheme)	Luettelee projektin tuontikaaviot: miten toisen järjestelmän tiedoston sarakkeet muunnetaan laitteiksi (import_into scheme)
@@ -1514,6 +1517,7 @@ Moves one end of a wire: it leaves what it is connected to and connects to what 
 Moves or resizes a roof window, changes its part or removes it	Siirtää kattoikkunaa tai muuttaa sen kokoa, vaihtaa sen osan tai poistaa sen
 Moves or resizes a shaft, changes the levels it runs through, renames or removes it	Siirtää kuilua tai muuttaa sen kokoa, muuttaa kerroksia joiden läpi se kulkee, nimeää sen uudelleen tai poistaa sen
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Siirtää tai kääntää tilan tarkkailijaa tai muuttaa sen nimeä tai silmien korkeutta
+Moves pages to another structure, e.g. another function or location, in one step	Siirtää sivut toiseen rakenteeseen, esim. toiseen toimintoon tai sijaintiin, yhdessä vaiheessa
 Moves symbols, texts, pictures and shapes over the next one of their kind that overlaps them	Siirtää symbolit, tekstit, kuvat ja muodot seuraavan samanlaisen päällekkäisen kohteen yläpuolelle
 Moves symbols, texts, pictures and shapes under the next one of their kind that overlaps them	Siirtää symbolit, tekstit, kuvat ja muodot seuraavan samanlaisen päällekkäisen kohteen alapuolelle
 Moves symbols, wires and texts; connected wire ends follow	Siirtää symboleja, johtoja ja tekstejä; liitettyjen johtojen päät seuraavat
@@ -1631,6 +1635,7 @@ New corners of the outline in mm	Ääriviivan uudet kulmat millimetreinä
 New device tag	Uusi laitetunnus
 New device tag of the box and its connection points	Laatikon ja sen liitäntäpisteiden uusi laitetunnus
 New identifier	Uusi tunnus
+New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Sivujen uusi tunniste tässä rakenteen aspektissa; tyhjä: ei mitään; pois jätetty: säilyy
 New key, e.g. user.customer_number	Uusi avain, esim. user.customer_number
 New length in mm; its end moves	Uusi pituus millimetreinä; sen päätepiste siirtyy
 New length of the wall in mm; its end moves	Seinän uusi pituus millimetreinä; sen päätepiste siirtyy
@@ -1974,6 +1979,7 @@ Page {} is no installation plan	Sivu {} ei ole asennussuunnitelma
 Page {} is no model view	Sivu {} ei ole mallinäkymä
 Page {} is no mounting layout	Sivu {} ei ole asennuskuva
 Page {} is no page of a report block (continue_report_page)	Sivu {} ei ole raporttilohkon sivu (continue_report_page)
+Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Sivut, joiden numero on käytössä uudessa rakenteessa, saavat siellä seuraavan vapaan; ilman tätä siirto hylätään (oletus false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sivut, joilla on pääte (3.a), pysyvät edellisen sivun alasivuina (oletus true)
 Panel layout checks	Kaappiasennuksen tarkistukset
 Panel manufacturing	Kaappivalmistus
@@ -2163,7 +2169,6 @@ Programs	Ohjelmat
 Progress (%)	Edistyminen (%)
 Project checks	Projektin tarkistukset
 Project exports	Projektin viennit
-Project imports	Projektien tuonnit
 Project languages, dictionary and translations	Projektin kielet, sanasto ja käännökset
 Project reports	Projektin raportit
 Project statistics	Projektin tilastot
@@ -2803,6 +2808,7 @@ The definition as JSON with its name (snake_case) and title: root (page, device,
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Määritys JSON-muodossa: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load tai assembly), filter, each, sorts (format, descending) ja columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The design specification as a sheet (CSV, ; separated): rows name, description, company, date, then a header row tag;description;kind;starter;power_kw and one load per row	Suunnittelumäärittely taulukkona (CSV, ;-eroteltu): rivit name, description, company, date, sitten otsikkorivi tag;description;kind;starter;power_kw ja yksi kuorma riviä kohden
 The devices do not fit onto rail {}	Laitteet eivät mahdu kiskolle {}
+The devices on the pages get the new structure too (default true)	Myös sivujen laitteet saavat uuden rakenteen (oletus true)
 The direction the view looks from: front, back, left, right, top or iso	Näkymän katselusuunta: front, back, left, right, top tai iso
 The door of {} has {} leaves: name one with leaf	Kohteen {} ovessa on {} ovilehteä: nimeä yksi parametrilla leaf
 The drawing as DXF text	Piirustus DXF-tekstinä
@@ -2872,6 +2878,7 @@ The operation {} changes {}, which it does not declare	Toiminto {} muuttaa kohde
 The ordered standards of the project that library items are looked up in, first match down to General	Projektin järjestetyt standardit, joista kirjaston kohteita haetaan, ensimmäisestä osumasta Generaliin asti
 The page is released	Sivu on vapautettu
 The pages to copy (names separated by commas)	Kopioitavat sivut (nimet pilkuin erotettuina)
+The pages to move (names separated by commas)	Siirrettävät sivut (nimet pilkuilla erotettuina)
 The part does not work without it: it is added when the part is placed or selected (default: as it is, off for a new one)	Osa ei toimi ilman sitä: se lisätään, kun osa sijoitetaan tai valitaan (oletus: nykyinen tila, uudella pois päältä)
 The part is placed with this function; false takes the mark away	Osa sijoitetaan tällä toiminnolla; false poistaa merkinnän
 The parts of an accessory list are part numbers or objects with part and count	Lisävarusteluettelon osat ovat osanumeroita tai objekteja, joissa on part ja count

@@ -1244,6 +1244,7 @@ Generic	Универсальный
 German zones (DIN 18015-3)	Немецкие зоны (DIN 18015-3)
 Getting started	Начало работы
 Give new ID	Присвоить новый ID
+Give these pages the next free numbers	Дать этим страницам следующие свободные номера
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присваивает устройствам, буквы которых не соответствуют, код их класса (всем их функциям); занятое обозначение получает следующий номер
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Присваивает папке проекта новый ID проекта, например папке, скопированной вручную, которая должна стать отдельным проектом
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Задаёт окнам выбранного помещения типовые жалюзи, опускает или поднимает их жалюзи или убирает их; дневной свет в момент времени рассчитывается с ними
@@ -1739,11 +1740,13 @@ Move right in the 3D view (held)	Двигаться вправо в 3D-виде 
 Move selection by	Переместить выделенное на
 Move selection by…	Переместить выделенное на…
 Move the devices of this page into the new structure	Переместить устройства этого листа в новую структуру
+Move the devices on these pages into the new structure	Переместить устройства этих страниц в новую структуру
 Move the selection or the keyboard cursor down by one increment	Сдвинуть выделение или клавиатурный курсор на один шаг вниз
 Move the selection or the keyboard cursor left by one increment	Сдвинуть выделение или клавиатурный курсор на один шаг влево
 Move the selection or the keyboard cursor right by one increment	Сдвинуть выделение или клавиатурный курсор на один шаг вправо
 Move the selection or the keyboard cursor up by one increment	Сдвинуть выделение или клавиатурный курсор на один шаг вверх
 Move to section	Переместить в раздел
+Move to structure	Переместить в структуру
 Move to window	Переместить в окно
 Move up	Переместить вверх
 Move up in the 3D view (held)	Двигаться вверх в 3D-виде (удерживать)
@@ -1753,6 +1756,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Движется назад
 Moves forward	Движется вперёд
 Moves to the top level as page {}	Переходит на верхний уровень как лист {}
+Moves to {}	Переходит в {}
 Moves to {} as page {}	Переходит в {} как лист {}
 Moving	Перемещение
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Многолинейные силовые символы и проводники для однолинейных символов текущего листа на новом листе
@@ -1847,6 +1851,7 @@ New, empty placement scheme	Новая пустая схема размещен�
 Newer in the project	Новее в проекте
 Newer in the target	Новее в целевой папке
 Newer version: {}	Более новая версия: {}
+New…	Новый…
 Next free contact numbers on this device	Следующие свободные номера контактов на этом устройстве
 Next handle of the layout item being moved or placed	Следующая точка захвата перемещаемого или размещаемого элемента компоновки
 Next item	Следующий элемент
@@ -2023,6 +2028,7 @@ Open a specific project	Открыть определённый проект
 Open and save shared projects, lock pages	Открытие и сохранение общих проектов, блокировка листов
 Open archive…	Открыть архив…
 Open arrow	Открытая стрелка
+Open as copy	Открыть как копию
 Open as project	Открыть как проект
 Open cable ducts	Открыть кабельные каналы
 Open demo project	Открыть демонстрационный проект
@@ -2070,6 +2076,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} пропущен
 OpenECraft {} is up to date	Установлена актуальная версия OpenECraft {}
 Opened {}	Открыто: {}
+Opened {} as a copy: Save asks where to put the project	{} открыт как копия: «Сохранить» спросит, куда поместить проект
 Opened {} from Vault (version {})	{} открыт из Vault (версия {})
 Opened {} from the project server	{} открыт с сервера проектов
 Opening angle of the door in the 3D view	Угол открывания двери в 3D-виде
@@ -3675,6 +3682,7 @@ Y axis	Ось Y
 YYYY-MM-DD	ГГГГ-ММ-ДД
 Year	Год
 Year of weather of {} read	Год погоды {} прочитан
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Его можно открыть как копию: оригинал остаётся без изменений, а «Сохранить» спросит, куда поместить проект.
 You may only view this project.	Вы можете только просматривать этот проект.
 You may only view {}: nothing can be copied into it.	Вы можете только просматривать {}: в него ничего нельзя скопировать.
 You may review this project: comments, markup and approvals, no other changes.	Вы можете рецензировать этот проект: комментарии, пометки и согласования, без других изменений.
@@ -3863,6 +3871,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	Кабелей: {}
 {} cables, {} %	Кабелей: {}, {} %
 {} cannot be repaired from its backup.	{} невозможно восстановить из резервной копии.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} нельзя преобразовать на месте, так как оригинал нельзя сохранить рядом: {}.
 {} catalog parts added	Добавлено изделий каталога: {}
 {} cells changed	Изменено ячеек: {}
 {} cells changed, {} problems: {}	Изменено ячеек: {}, проблем: {}: {}
@@ -3894,6 +3903,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	Добавлено устройств: {}
 {} devices do not fit	Несоответствующих устройств: {}
 {} devices get a new tag	Устройств с новым обозначением: {}
+{} devices keep their structure, as their new tags are used already: {}	{} устройств сохраняют структуру, так как их новые обозначения уже используются: {}
 {} devices placed, {} wires routed ({} m)	Размещено устройств: {}, проложено проводов: {} ({} м)
 {} devices renamed	Переименовано устройств: {}
 {} differences to {}	Различий с {1}: {0}
@@ -3941,6 +3951,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} нет в образе диска
 {} is not in the parts database yet: import it, then drag it here	{} ещё нет в базе изделий: импортируйте его, затем перетащите сюда
 {} is not made for wall mounting: place it on a mounting rail	{} не предназначен для настенного монтажа: установите его на рейку
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} не перезаписывается, так как оригинал нельзя сохранить рядом: {}. Сохраните проект в другом месте командой «Сохранить как»
 {} is set off by hand; the next click lets it go	{} выключено вручную; следующий щелчок освободит его
 {} is set on by hand; the next click lets it go	{} включено вручную; следующий щелчок освободит его
 {} items copied	Скопировано элементов: {}
@@ -4005,6 +4016,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	Страниц: {}, пользователи: {}
 {} pages; their names start with {}	Листов: {}; их имена начинаются с {}
 {} parts added to the database	Добавлено изделий в базу данных: {}
+{} parts did not move into the parts folder as they were. Their original data is in {}.	Изделия, перенесённые в папку изделий с отличиями или не перенесённые: {}. Их исходные данные находятся в {}.
 {} parts of the database updated – synchronize the project parts in parts management	Обновлено изделий базы данных: {} – синхронизируйте изделия проекта в управлении изделиями
 {} parts of the network	Частей сети: {}
 {} parts were not imported completely	Изделий импортировано не полностью: {}
@@ -4048,7 +4060,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	Предупреждений: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Тем временем {} был изменён на сервере проектов. Введённое вами сохранено; создайте копию ещё раз, чтобы скопировать текущее сохранённое состояние.
 {} was imported into the parts database; its page no longer exists	{} импортировано в базу данных изделий; его страница больше не существует
-{} was not opened: the original could not be kept.	{} не открыт: не удалось сохранить оригинал.
 {} was repaired. The files as they were: {}	{}: исправлено. Файлы в прежнем виде: {}
 {} was taken there and is now {}.	{} там уже было занято и теперь называется {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} записан без изменений, внесённых другой программой, и проект остаётся на прежнем месте: {}
