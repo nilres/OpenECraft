@@ -235,6 +235,7 @@ Allow until the editor closes	Permitir até o editor fechar
 Along:	Junto:
 Also copy revisions, checkpoints and review records	Copiar também revisões, pontos de verificação e registros de revisão
 Also for other devices with auxiliary contacts	Também para outros dispositivos com contatos auxiliares
+Also taken back, as they were made after it: {}	Também desfeitos, pois foram feitos depois: {}
 Also the groups that do not fit the function definition	Também os grupos que não correspondem à definição de função
 Alt+click follows this value in the timing diagram	Alt+clique acompanha este valor no diagrama de tempo
 Altitude	Altitude
@@ -443,6 +444,7 @@ Changes	Alterações
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Alterações ainda não salvas no servidor de projetos: as alterações concluídas são salvas automaticamente em até {} s
 Changes not saved on the project server: save them when the server answers again.	Alterações não salvas no servidor de projetos: salve-as quando o servidor voltar a responder.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Alterações não salvas no servidor de projetos: elas serão salvas assim que o servidor voltar a responder.
+Changes not sent	Alterações não enviadas
 Changes not written	Alterações não gravadas
 Changes of agents run without asking	Executar as alterações dos agentes sem perguntar
 Changes since revision {}	Alterações desde a revisão {}
@@ -3251,6 +3253,7 @@ The point's coordinates in the coordinate reference system	As coordenadas do pon
 The post; its accessories are the table beams, rails and clamps	A estaca; seus acessórios são as vigas da mesa, os trilhos e as braçadeiras
 The pre-planning plugin is switched off	O plug-in de pré-planejamento está desativado
 The profile is not there any more	O perfil não existe mais
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	O programa que está com o projeto aberto ainda não admitiu este computador: suas alterações estão apenas nesta janela e não foram enviadas. Mantenha-a aberta até que este computador seja admitido ou guarde as alterações em outro lugar com Salvar como.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	O programa que o CLP executa na simulação (texto estruturado) e suas entradas, saídas e variáveis para observar e definir manualmente
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	O projeto não pode mais ser mantido no sistema de arquivos do navegador; a partir de agora ele é mantido no banco de dados do navegador.
 The project changed since the search.	O projeto foi alterado desde a pesquisa.

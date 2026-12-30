@@ -331,6 +331,7 @@ Allow until the editor closes	Salli, kunnes editori suljetaan
 Along:	Mukana:
 Also copy revisions, checkpoints and review records	Kopioi myös revisiot, tarkistuspisteet ja katselmointimerkinnät
 Also for other devices with auxiliary contacts	Myös muille laitteille, joissa on apukoskettimia
+Also taken back, as they were made after it: {}	Myös peruttu, koska ne tehtiin sen jälkeen: {}
 Also the groups that do not fit the function definition	Myös ryhmät, jotka eivät sovi toimintomäärittelyyn
 Alt+click follows this value in the timing diagram	Alt+napsautus seuraa tätä arvoa ajoituskaaviossa
 Altitude	Korkeus merenpinnasta
@@ -592,6 +593,7 @@ Changes not saved on the project server yet	Muutoksia ei ole vielä tallennettu 
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Muutoksia ei ole vielä tallennettu projektipalvelimelle: valmiit muutokset tallennetaan automaattisesti {} s kuluessa
 Changes not saved on the project server: save them when the server answers again.	Muutoksia ei ole tallennettu projektipalvelimelle: tallenna ne, kun palvelin vastaa jälleen.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Muutoksia ei ole tallennettu projektipalvelimelle: ne tallennetaan heti, kun palvelin vastaa jälleen.
+Changes not sent	Muutoksia ei ole lähetetty
 Changes not written	Muutoksia ei kirjoitettu
 Changes of agents run without asking	Suorita agenttien muutokset kysymättä
 Changes since revision {}	Muutokset revision {} jälkeen
@@ -4167,6 +4169,7 @@ The profile is not there any more	Profiilia ei ole enää
 The program ended without an answer.	Ohjelma päättyi ilman vastausta.
 The program reported an error.	Ohjelma ilmoitti virheestä.
 The program stopped with an error: {}	Ohjelma pysähtyi virheeseen: {}
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Ohjelma, jossa projekti on auki, ei ole vielä päästänyt tätä tietokonetta mukaan: muutoksesi ovat vain tässä ikkunassa, eikä niitä ole lähetetty. Pidä ikkuna auki, kunnes tämä tietokone päästetään mukaan, tai tallenna muutokset toiseen paikkaan toiminnolla Tallenna muodossa.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Ohjelma, jota PLC suorittaa simulaatiossa (rakenteinen teksti), sekä sen tulot, lähdöt ja muuttujat seurattaviksi ja käsin asetettaviksi
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektia ei voi enää säilyttää selaimen tiedostojärjestelmässä; tästä lähtien se säilytetään selaimen tietokannassa.
 The project changed meanwhile; check the preview again	Projekti muuttui sillä välin; tarkista esikatselu uudelleen

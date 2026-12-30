@@ -230,6 +230,7 @@ Allow until the editor closes	允许直到编辑器关闭
 Along:	附带：
 Also copy revisions, checkpoints and review records	同时复制修订、检查点和审阅记录
 Also for other devices with auxiliary contacts	也用于其他带辅助触点的设备
+Also taken back, as they were made after it: {}	以下步骤在其后进行，也已撤回：{}
 Also the groups that do not fit the function definition	包括不符合功能定义的组
 Alt+click follows this value in the timing diagram	Alt+单击可在时序图中跟踪此值
 Altitude	海拔
@@ -429,6 +430,7 @@ Changes	更改
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	更改尚未保存到项目服务器：已完成的更改会在 {} 秒内自动保存
 Changes not saved on the project server: save them when the server answers again.	更改未保存到项目服务器：请在服务器恢复响应后保存。
 Changes not saved on the project server: they are saved as soon as the server answers again.	更改未保存到项目服务器：服务器恢复响应后将立即保存。
+Changes not sent	更改未发送
 Changes not written	更改未写入
 Changes of agents run without asking	不经询问执行智能体的更改
 Changes since revision {}	自修订 {} 以来的更改
@@ -3142,6 +3144,7 @@ The point's coordinates in the coordinate reference system	该点在坐标参考
 The post; its accessories are the table beams, rails and clamps	立柱；其附件为支架横梁、导轨和夹具
 The pre-planning plugin is switched off	预规划插件已关闭
 The profile is not there any more	该配置文件已不存在
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	打开该项目的程序尚未允许此计算机加入：您的更改仅在此窗口中，尚未发送。请保持窗口打开，直到此计算机获准加入，或使用“另存为”将更改保存到其他位置。
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC 在仿真中运行的程序（结构化文本），以及可监视和手动设置的输入、输出和变量
 The project changed since the search.	自搜索以来项目已更改。
 The project check	项目检查

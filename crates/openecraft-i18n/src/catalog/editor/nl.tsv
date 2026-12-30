@@ -235,6 +235,7 @@ Allow until the editor closes	Toestaan tot de editor sluit
 Along:	Mee:
 Also copy revisions, checkpoints and review records	Ook revisies, controlepunten en reviewgegevens kopiëren
 Also for other devices with auxiliary contacts	Ook voor andere apparaten met hulpcontacten
+Also taken back, as they were made after it: {}	Ook teruggenomen, omdat ze daarna zijn gemaakt: {}
 Also the groups that do not fit the function definition	Ook de groepen die niet bij de functiedefinitie passen
 Alt+click follows this value in the timing diagram	Alt+klik volgt deze waarde in het tijddiagram
 Altitude	Opstellingshoogte
@@ -443,6 +444,7 @@ Changes	Wijzigingen
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Wijzigingen nog niet opgeslagen op de projectserver: voltooide wijzigingen worden binnen {} s automatisch opgeslagen
 Changes not saved on the project server: save them when the server answers again.	Wijzigingen niet opgeslagen op de projectserver: sla ze op zodra de server weer antwoordt.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Wijzigingen niet opgeslagen op de projectserver: ze worden opgeslagen zodra de server weer antwoordt.
+Changes not sent	Wijzigingen niet verzonden
 Changes not written	Wijzigingen niet geschreven
 Changes of agents run without asking	Wijzigingen van agents zonder vragen uitvoeren
 Changes since revision {}	Wijzigingen sinds revisie {}
@@ -3251,6 +3253,7 @@ The point's coordinates in the coordinate reference system	De coördinaten van h
 The post; its accessories are the table beams, rails and clamps	De paal; de toebehoren zijn de tafelliggers, rails en klemmen
 The pre-planning plugin is switched off	De voorplanningsplugin is uitgeschakeld
 The profile is not there any more	Het profiel bestaat niet meer
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Het programma dat het project geopend heeft, heeft deze computer nog niet toegelaten: uw wijzigingen staan alleen in dit venster en zijn niet verzonden. Houd het open tot deze computer is toegelaten, of bewaar de wijzigingen op een andere plaats met Opslaan als.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst) en de ingangen, uitgangen en variabelen ervan om te volgen en handmatig in te stellen
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Het project kan niet meer in het bestandssysteem van de browser worden bewaard; het wordt vanaf nu in de database van de browser bewaard.
 The project changed since the search.	Het project is gewijzigd sinds de zoekopdracht.

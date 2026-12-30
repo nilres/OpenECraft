@@ -236,6 +236,7 @@ Allow until the editor closes	Engedélyezés a szerkesztő bezárásáig
 Along:	Mellékelve:
 Also copy revisions, checkpoints and review records	A revíziók, ellenőrzőpontok és felülvizsgálati bejegyzések másolása is
 Also for other devices with auxiliary contacts	Más, segédérintkezős készülékekhez is
+Also taken back, as they were made after it: {}	Szintén visszavonva, mert utána készültek: {}
 Also the groups that do not fit the function definition	A funkciódefiníciónak nem megfelelő csoportok is
 Alt+click follows this value in the timing diagram	Az Alt+kattintás követi ezt az értéket az idődiagramon
 Altitude	Tengerszint feletti magasság
@@ -444,6 +445,7 @@ Changes	Változások
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	A módosítások még nincsenek mentve a projektszerverre: a befejezett módosítások {} mp-en belül automatikusan mentésre kerülnek
 Changes not saved on the project server: save them when the server answers again.	A módosítások nincsenek mentve a projektszerverre: mentse őket, amikor a szerver újra válaszol.
 Changes not saved on the project server: they are saved as soon as the server answers again.	A módosítások nincsenek mentve a projektszerverre: mentésre kerülnek, amint a szerver újra válaszol.
+Changes not sent	A módosítások nincsenek elküldve
 Changes not written	Módosítások nincsenek kiírva
 Changes of agents run without asking	Az ügynökök módosításainak végrehajtása kérdés nélkül
 Changes since revision {}	Változások a(z) {} revízió óta
@@ -3256,6 +3258,7 @@ The point's coordinates in the coordinate reference system	A pont koordinátái 
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók
 The pre-planning plugin is switched off	Az előtervezési bővítmény ki van kapcsolva
 The profile is not there any more	A profil már nem létezik
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	A projektet megnyitva tartó program még nem engedte be ezt a számítógépet: a módosításai csak ebben az ablakban vannak, és nem lettek elküldve. Tartsa nyitva, amíg ezt a számítógépet be nem engedik, vagy mentse a módosításokat máshová a Mentés másként paranccsal.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	A program, amelyet a PLC a szimulációban futtat (strukturált szöveg), valamint a PLC bemenetei, kimenetei és változói megfigyeléshez és kézi beállításhoz
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	A projekt már nem tárolható a böngésző fájlrendszerében; mostantól a böngésző adatbázisában tárolódik.
 The project changed since the search.	A projekt a keresés óta megváltozott.

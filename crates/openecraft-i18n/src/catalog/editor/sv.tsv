@@ -235,6 +235,7 @@ Allow until the editor closes	Tillåt tills redigeraren stängs
 Along:	Med:
 Also copy revisions, checkpoints and review records	Kopiera även revisioner, kontrollpunkter och granskningsposter
 Also for other devices with auxiliary contacts	Även för andra enheter med hjälpkontakter
+Also taken back, as they were made after it: {}	Också återtagna, eftersom de gjordes efteråt: {}
 Also the groups that do not fit the function definition	Även de grupper som inte passar funktionsdefinitionen
 Alt+click follows this value in the timing diagram	Alt+klick följer det här värdet i tidsdiagrammet
 Altitude	Höjd över havet
@@ -443,6 +444,7 @@ Changes	Ändringar
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Ändringarna är inte sparade på projektservern ännu: avslutade ändringar sparas automatiskt inom {} s
 Changes not saved on the project server: save them when the server answers again.	Ändringarna är inte sparade på projektservern: spara dem när servern svarar igen.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Ändringarna är inte sparade på projektservern: de sparas så snart servern svarar igen.
+Changes not sent	Ändringar inte skickade
 Changes not written	Ändringar inte skrivna
 Changes of agents run without asking	Utför agenternas ändringar utan att fråga
 Changes since revision {}	Ändringar sedan revision {}
@@ -3251,6 +3253,7 @@ The point's coordinates in the coordinate reference system	Punktens koordinater 
 The post; its accessories are the table beams, rails and clamps	Stolpen; dess tillbehör är bordsbalkar, skenor och klämmor
 The pre-planning plugin is switched off	Förplaneringspluginet är avstängt
 The profile is not there any more	Profilen finns inte längre
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Programmet som har projektet öppet har inte släppt in den här datorn än: dina ändringar finns bara i det här fönstret och har inte skickats. Håll det öppet tills den här datorn släpps in, eller spara ändringarna på en annan plats med Spara som.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet som PLC:n kör i simuleringen (strukturerad text) och dess ingångar, utgångar och variabler att följa och sätta manuellt
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektet kan inte längre sparas i webbläsarens filsystem; från och med nu sparas det i webbläsarens databas.
 The project changed since the search.	Projektet har ändrats sedan sökningen.

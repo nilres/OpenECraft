@@ -235,6 +235,7 @@ Allow until the editor closes	Povolit do zavření editoru
 Along:	Spolu s:
 Also copy revisions, checkpoints and review records	Kopírovat také revize, kontrolní body a záznamy z revizí
 Also for other devices with auxiliary contacts	Také pro další zařízení s pomocnými kontakty
+Also taken back, as they were made after it: {}	Také vzato zpět, protože to bylo provedeno poté: {}
 Also the groups that do not fit the function definition	I skupiny, které neodpovídají definici funkce
 Alt+click follows this value in the timing diagram	Alt+kliknutí sleduje tuto hodnotu v časovém diagramu
 Altitude	Nadmořská výška
@@ -443,6 +444,7 @@ Changes	Změny
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Změny ještě nejsou uloženy na projektovém serveru: dokončené změny se automaticky uloží do {} s
 Changes not saved on the project server: save them when the server answers again.	Změny nejsou uloženy na projektovém serveru: uložte je, až server znovu odpoví.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Změny nejsou uloženy na projektovém serveru: uloží se, jakmile server znovu odpoví.
+Changes not sent	Změny nejsou odeslány
 Changes not written	Změny nezapsány
 Changes of agents run without asking	Provádět změny agentů bez ptaní
 Changes since revision {}	Změny od revize {}
@@ -3251,6 +3253,7 @@ The point's coordinates in the coordinate reference system	Souřadnice bodu v so
 The post; its accessories are the table beams, rails and clamps	Sloupek; jeho příslušenstvím jsou nosníky stolu, lišty a svorky
 The pre-planning plugin is switched off	Plugin předběžného plánování je vypnutý
 The profile is not there any more	Profil už neexistuje
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Program, který má projekt otevřený, tento počítač ještě nepustil dovnitř: vaše změny jsou jen v tomto okně a nebyly odeslány. Nechte je otevřené, dokud tento počítač nebude připuštěn, nebo změny uložte na jiné místo pomocí Uložit jako.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program, který PLC v simulaci vykonává (strukturovaný text), a jeho vstupy, výstupy a proměnné ke sledování a ručnímu nastavení
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projekt již nelze uchovávat v souborovém systému prohlížeče; od této chvíle se uchovává v databázi prohlížeče.
 The project changed since the search.	Projekt se od hledání změnil.

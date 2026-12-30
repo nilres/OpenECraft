@@ -230,6 +230,7 @@ Allow until the editor closes	편집기를 닫을 때까지 허용
 Along:	함께 보냄:
 Also copy revisions, checkpoints and review records	개정, 체크포인트 및 검토 기록도 복사
 Also for other devices with auxiliary contacts	보조 접점이 있는 다른 장치에도
+Also taken back, as they were made after it: {}	그 후에 만든 변경이므로 다음도 취소됨: {}
 Also the groups that do not fit the function definition	기능 정의에 맞지 않는 그룹도 포함
 Alt+click follows this value in the timing diagram	Alt+클릭하면 타임 차트에서 이 값을 추적합니다
 Altitude	고도
@@ -430,6 +431,7 @@ Changes	변경 내용
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	변경 내용이 아직 프로젝트 서버에 저장되지 않았습니다: 완료된 변경 내용은 {}초 안에 자동으로 저장됩니다
 Changes not saved on the project server: save them when the server answers again.	변경 내용이 프로젝트 서버에 저장되지 않았습니다: 서버가 다시 응답하면 저장하십시오.
 Changes not saved on the project server: they are saved as soon as the server answers again.	변경 내용이 프로젝트 서버에 저장되지 않았습니다: 서버가 다시 응답하면 바로 저장됩니다.
+Changes not sent	변경 내용이 전송되지 않음
 Changes not written	변경 내용이 기록되지 않음
 Changes of agents run without asking	에이전트의 변경을 묻지 않고 실행
 Changes since revision {}	개정 {} 이후 변경 내용
@@ -3145,6 +3147,7 @@ The point's coordinates in the coordinate reference system	좌표 참조계에�
 The post; its accessories are the table beams, rails and clamps	말뚝; 부속품은 가대 보, 레일과 클램프입니다
 The pre-planning plugin is switched off	사전 계획 플러그인이 꺼져 있습니다
 The profile is not there any more	프로필이 더 이상 없습니다
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	프로젝트를 열고 있는 프로그램이 아직 이 컴퓨터를 허용하지 않았습니다: 변경 내용은 이 창에만 있으며 전송되지 않았습니다. 이 컴퓨터가 허용될 때까지 창을 열어 두거나 저장 형식으로 변경 내용을 다른 위치에 저장하십시오.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	시뮬레이션에서 PLC가 실행하는 프로그램(구조화 텍스트)과 확인하고 수동으로 설정할 수 있는 입력, 출력 및 변수
 The project changed since the search.	검색 이후 프로젝트가 변경되었습니다.
 The project check	프로젝트 검사

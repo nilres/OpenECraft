@@ -235,6 +235,7 @@ Allow until the editor closes	Düzenleyici kapanana kadar izin ver
 Along:	Birlikte:
 Also copy revisions, checkpoints and review records	Revizyonları, kontrol noktalarını ve inceleme kayıtlarını da kopyala
 Also for other devices with auxiliary contacts	Yardımcı kontakları olan diğer cihazlar için de
+Also taken back, as they were made after it: {}	Sonrasında yapıldıkları için bunlar da geri alındı: {}
 Also the groups that do not fit the function definition	Fonksiyon tanımına uymayan gruplar da
 Alt+click follows this value in the timing diagram	Alt+tıklama bu değeri zaman diyagramında izler
 Altitude	Rakım
@@ -449,6 +450,7 @@ Changes	Değişiklikler
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Değişiklikler henüz proje sunucusuna kaydedilmedi: tamamlanan değişiklikler {} sn içinde otomatik olarak kaydedilir
 Changes not saved on the project server: save them when the server answers again.	Değişiklikler proje sunucusuna kaydedilmedi: sunucu yeniden yanıt verdiğinde kaydedin.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Değişiklikler proje sunucusuna kaydedilmedi: sunucu yeniden yanıt verir vermez kaydedilir.
+Changes not sent	Değişiklikler gönderilmedi
 Changes not written	Değişiklikler yazılmadı
 Changes of agents run without asking	Ajanların değişikliklerini sormadan uygula
 Changes since revision {}	{} revizyonundan bu yana değişiklikler
@@ -3277,6 +3279,7 @@ The point's coordinates in the coordinate reference system	Noktanın koordinat r
 The post; its accessories are the table beams, rails and clamps	Direk; aksesuarları masa kirişleri, raylar ve kelepçelerdir
 The pre-planning plugin is switched off	Ön planlama eklentisi kapalı
 The profile is not there any more	Profil artık yok
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Projeyi açık tutan program bu bilgisayarı henüz içeri almadı: değişiklikleriniz yalnızca bu pencerede ve gönderilmedi. Bu bilgisayar içeri alınana kadar pencereyi açık tutun veya değişiklikleri Farklı kaydet ile başka bir yere kaydedin.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC'nin simülasyonda çalıştırdığı program (Yapılandırılmış Metin) ile izlenecek ve elle ayarlanacak girişleri, çıkışları ve değişkenleri
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Proje artık tarayıcının dosya sisteminde tutulamıyor; bundan sonra tarayıcının veritabanında tutulacak.
 The project changed since the search.	Proje aramadan bu yana değişti.

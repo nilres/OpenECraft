@@ -235,6 +235,7 @@ Allow until the editor closes	Tillad, indtil editoren lukkes
 Along:	Med:
 Also copy revisions, checkpoints and review records	Kopiér også revisioner, kontrolpunkter og reviewposter
 Also for other devices with auxiliary contacts	Også for andre enheder med hjælpekontakter
+Also taken back, as they were made after it: {}	Også taget tilbage, fordi de blev lavet derefter: {}
 Also the groups that do not fit the function definition	Også de grupper, der ikke passer til funktionsdefinitionen
 Alt+click follows this value in the timing diagram	Alt+klik følger denne værdi i tidsdiagrammet
 Altitude	Opstillingshøjde
@@ -443,6 +444,7 @@ Changes	Ændringer
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Ændringerne er endnu ikke gemt på projektserveren: afsluttede ændringer gemmes automatisk inden for {} s
 Changes not saved on the project server: save them when the server answers again.	Ændringerne er ikke gemt på projektserveren: gem dem, når serveren svarer igen.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Ændringerne er ikke gemt på projektserveren: de gemmes, så snart serveren svarer igen.
+Changes not sent	Ændringer ikke sendt
 Changes not written	Ændringer ikke skrevet
 Changes of agents run without asking	Udfør agenters ændringer uden at spørge
 Changes since revision {}	Ændringer siden revision {}
@@ -3251,6 +3253,7 @@ The point's coordinates in the coordinate reference system	Punktets koordinater 
 The post; its accessories are the table beams, rails and clamps	Stolpen; dens tilbehør er bordbjælker, skinner og klemmer
 The pre-planning plugin is switched off	Forprojekterings-pluginet er slået fra
 The profile is not there any more	Profilen findes ikke længere
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Programmet, der har projektet åbent, har endnu ikke lukket denne computer ind: dine ændringer findes kun i dette vindue og er ikke sendt. Hold det åbent, indtil denne computer lukkes ind, eller gem ændringerne et andet sted med Gem som.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet, som PLC'en kører i simuleringen (struktureret tekst), og dens indgange, udgange og variabler til at iagttage og sætte manuelt
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektet kan ikke længere gemmes i browserens filsystem; fra nu af gemmes det i browserens database.
 The project changed since the search.	Projektet er ændret siden søgningen.
