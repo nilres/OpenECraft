@@ -78,6 +78,28 @@ fn the_first_page_stands_whole_at_the_front() {
     assert!(!front.contains(&format!("\n{} 0 obj\n", pages[&2].0)), "the second page follows");
 }
 
+/// A layer that only one page draws on stands with this page, though the catalog lists it too.
+#[test]
+fn what_one_page_alone_uses_stands_with_it() {
+    let doc = Document::load_mem(demo(&[0, 1, 2, 3, 4, 5, 6, 7], Options { layers: true, ..Options::default() }).as_bytes()).unwrap();
+    let parts = Parts::of(&doc).unwrap();
+    let pages: Vec<ObjectId> = doc.get_pages().into_values().collect();
+    let stop: HashSet<ObjectId> = pages.iter().copied().collect();
+    let used: Vec<HashSet<ObjectId>> = pages.iter().map(|page| {
+        let mut next = Vec::new();
+        references(&doc.objects[page], &[b"Parent"], &mut next);
+        reached(&doc, next, &stop).into_iter().collect()
+    }).collect();
+    let is_layer = |id: &ObjectId| doc.get_dictionary(*id).is_ok_and(|d| d.has_type(b"OCG"));
+    let mut layers = 0;
+    for (k, own) in parts.pages.iter().enumerate() {
+        let alone: HashSet<ObjectId> = used[k + 1].iter().filter(|id| used.iter().filter(|u| u.contains(id)).count() == 1).chain([&pages[k + 1]]).copied().collect();
+        assert_eq!(own.iter().copied().collect::<HashSet<_>>(), alone, "page {}", k + 2);
+        layers += own.iter().filter(|id| is_layer(id)).count();
+    }
+    assert!(layers > 0, "a page of the demo has a layer of its own");
+}
+
 #[test]
 fn a_protected_document_has_the_order_too() {
     let plain = demo(&[0, 1, 2], Options::default());
