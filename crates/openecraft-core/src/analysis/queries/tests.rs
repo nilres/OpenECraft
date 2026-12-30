@@ -957,6 +957,43 @@ fn a_block_whose_base_is_on_a_page_without_connections_is_wired() {
     assert_queries(&mut PanelQueries::default(), &prj, "base on a page of its own");
 }
 
+/// A strip whose terminal is placed by its designation, wired at a piece alone: the terminal is on a page without any
+/// connection, as is or as the upper level of a block whose base is on no page.
+#[test]
+fn a_piece_whose_terminal_is_on_a_page_without_connections_is_wired() {
+    for level in [false, true] {
+        let mut prj = crate::sample::demo_project();
+        let (ei, whole) = prj.layout.find_device("-X1").map(|(ei, it)| (ei, it.clone())).unwrap();
+        let t = crate::strips::terminals(&prj, "-X1")[0].clone();
+        let mut own = prj.pages[t.page].symbols[t.sym].clone();
+        own.id = prj.new_id();
+        own.label = "OWN".into();
+        let mut placed = "OWN";
+        if level {
+            let mut base = own.clone();
+            base.id = prj.new_id();
+            base.label = "BASE".into();
+            (own.level, own.block) = (Some(2), base.id);
+            placed = "BASE";
+            prj.keep_unplaced(base, 0);
+        }
+        prj.layout.enclosures[ei].items.retain(|i| i.id != whole.id);
+        let id = prj.new_id();
+        prj.layout.enclosures[ei].items.push(PanelItem { id, terminal: placed.into(), ..whole });
+        let s = &mut prj.pages[t.page].symbols[t.sym];
+        (s.function, s.piece) = (own.id, true);
+        let piece = s.clone();
+        let page = prj.new_id();
+        let mut page = crate::model::Page::new(page, "OWN", "", crate::model::PageKind::Schematic);
+        page.symbols.push(own);
+        prj.pages.push(page);
+        assert!(piece.is_piece());
+        assert_eq!(panel::locate_symbol(&prj, &piece).map(|(_, i)| i.id), Some(id), "upper level: {level}");
+        assert!(!pages_of(&conns_of(&prj)).contains(&(prj.pages.len() - 1)));
+        assert_queries(&mut PanelQueries::default(), &prj, "terminal of a piece on a page of its own");
+    }
+}
+
 /// The demo with -WH1 laid out in the enclosure of its devices.
 fn placed_harness() -> Project {
     let mut prj = crate::sample::demo_project();
