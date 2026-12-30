@@ -386,7 +386,8 @@ them; a
 coordinate field in the status bar (`x y` from the base point or `@dx dy` relative to the last
 point, `@length<angle` in degrees, Enter acts like a click of the current tool, Enter on the empty field ends the shape); *Home › Align* (edges or
 centres), *Distribute* (evenly, horizontally or vertically), *Move selection by…*
-and *Multiple copy…* (n copies at a fixed distance, new tags and terminal numbers);
+and *Multiple copy…* (n copies at a fixed distance, new tags and terminal numbers; the distance typed in mm or, with *Place with the
+mouse*, given by the click that places the first copy, with a preview of all copies until then);
 attached wire ends follow. Commands: `align_items`, `distribute_items`, `copy_items`.
 *Home › Bring to front* and *Send to back* draw the selected symbols, texts, pictures and
 shapes over or under the others of their kind (commands `bring_to_front`, `send_to_back`); *Bring

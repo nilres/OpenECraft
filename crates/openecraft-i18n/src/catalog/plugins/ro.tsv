@@ -534,8 +534,6 @@ Identifier, e.g. A1 or CAB1	Identificator, de ex. A1 sau CAB1
 Ids of interruption points	ID-urile punctelor de întrerupere
 Ids of page items	ID-uri ale elementelor de pagină
 Ids of symbols and connection symbols (default: all symbols of the page)	Id-urile simbolurilor și ale simbolurilor de conexiune (implicit: toate simbolurile paginii)
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	ID-urile canalelor de cablu și căilor de pozare de parcurs, în ordine, și ale trecerilor ușii de folosit, separate prin virgule
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	ID-urile canalelor de cablu, căilor de pozare și trecerilor ușii de evitat, separate prin virgule
 Ids of the kept content (default: all of it)	Id-urile conținutului păstrat (implicit: tot)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Iluminarea pe planul util pe care trebuie să o atingă câmpul, în lx; fără: ce cere încăperea
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Iluminarea exterioară pe care o atinge jumătate din orele de zi ale unui an, în lx; 0: necunoscută

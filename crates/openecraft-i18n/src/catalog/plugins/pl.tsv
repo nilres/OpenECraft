@@ -536,8 +536,6 @@ Identifier, e.g. A1 or CAB1	Identyfikator, np. A1 lub CAB1
 Ids of interruption points	Identyfikatory punktów przerwania
 Ids of page items	Identyfikatory elementów stron
 Ids of symbols and connection symbols (default: all symbols of the page)	Id symboli i symboli połączeń (domyślnie: wszystkie symbole strony)
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	ID kanałów kablowych i ścieżek prowadzenia do przejścia w kolejności oraz przejść drzwiowych do użycia, rozdzielone przecinkami
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	ID kanałów kablowych, ścieżek prowadzenia i przejść drzwiowych do ominięcia, rozdzielone przecinkami
 Ids of the kept content (default: all of it)	Identyfikatory zachowanej zawartości (domyślnie: cała)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Natężenie oświetlenia na płaszczyźnie roboczej, które pole ma osiągnąć, w lx; bez: to, czego wymaga pomieszczenie
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Natężenie oświetlenia na zewnątrz, które osiąga połowa godzin dziennych w roku, w lx; 0: nieznane
