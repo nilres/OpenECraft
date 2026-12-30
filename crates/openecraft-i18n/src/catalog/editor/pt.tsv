@@ -3024,6 +3024,7 @@ Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Biblioteca de 
 Symbol table import failed: {}	Falha na importação da tabela de símbolos: {}
 Symbol to replace	Símbolo a substituir
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Os símbolos e fios desta página são desenhados, mas não avaliados (sem dispositivos, conexões ou relatórios).
+Symbols in the JSON export	Símbolos na exportação JSON
 Symbols placed next get this device tag (contacts are numbered on)	Os próximos símbolos posicionados recebem este identificador de dispositivo (os contatos continuam a numeração)
 Symbols using it go back to their built-in definition	Os símbolos que a utilizam voltam à sua definição integrada
 Symbols using it keep their placed properties	Os símbolos que o utilizam mantêm suas propriedades posicionadas
@@ -3240,6 +3241,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Não foi possível atribuir a peça do símbolo posicionado.
 The part picture is no longer in the symbol	A imagem da peça não está mais no símbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
+The parts take the project symbols their functions name along, for projects that lack them	As peças levam os símbolos do projeto que as suas funções nomeiam, para projetos que não os têm
 The plane C0 of its light distribution turns with it	O plano C0 de sua distribuição luminosa gira junto
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A tampa plástica do painel; sem ela veem-se o quadro, os trilhos e a fiação atrás dela
 The plastic covers of all panels of the field grid of this enclosure	As tampas plásticas de todos os campos da grade de campos deste gabinete

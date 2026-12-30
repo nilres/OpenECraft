@@ -209,12 +209,22 @@ rápido.
   *Predeterminado* marca la función con la que se coloca el artículo; sin marca se coloca la variante de símbolo
   predeterminada o, si no la hay, la primera función. **Establecer como predeterminada** en una variante de símbolo quita
   la marca, y una macro del fabricante va antes que todas. Las funciones abiertas de un dispositivo también se colocan
-  con sus símbolos; una variante de símbolo solo cuando el artículo ya se colocó en el proyecto. Un símbolo que el
-  proyecto no tiene, o uno con otro número de puntos de conexión, no se coloca: lo sustituye el integrado, y la
+  con sus símbolos; una variante de símbolo solo cuando el artículo ya se colocó en el proyecto. Un símbolo que no
+  tienen ni el proyecto ni el artículo, o uno con otro número de puntos de conexión, no se coloca: lo sustituye el integrado, y la
   comprobación `part_symbols` avisa del artículo y la función. Antes de eliminar un símbolo que nombran artículos, el
   editor de símbolos lista esos artículos. Los símbolos y la marca se mantienen al importar de nuevo
   el artículo o al actualizarlo desde el servidor de artículos. Columna CSV `Function symbols` (una matriz JSON de las
   claves, `*` antes de la de la función predeterminada). Comandos: `list_part_functions`, `set_part_function`.
+- **Símbolos que viajan con el artículo** (pestaña *Funciones*, *Símbolos en el artículo*): un artículo lleva una copia de
+  los símbolos de proyecto que nombra cuando se transfiere a la base de datos de artículos, se sube al servidor de
+  artículos o se exporta como JSON (*Extras* › *Símbolos en la exportación JSON*, activado al principio), y de ahí a las
+  carpetas de artículos y sus archivos ZIP. **Copiar los símbolos al artículo** lo hace en el momento. La pestaña muestra
+  de qué símbolo y en qué día se hizo cada copia; editar el símbolo del proyecto no cambia la copia, el artículo recibe
+  una nueva cuando vuelve a salir del proyecto. Un proyecto sin el símbolo recibe la copia con el artículo. Si tiene otro
+  dibujo bajo la misma clave, su símbolo se queda y la copia entra al lado con una clave nueva; **Colocar el artículo
+  con** toma entonces el símbolo del proyecto, o pone la copia en su lugar, mientras ningún símbolo colocado reciba otros
+  puntos de conexión. El CSV, el XML de EPLAN y las páginas copiadas no llevan los dibujos. Una copia que no se puede leer
+  o que es mayor que cualquier símbolo hecho aquí se omite. Comandos: `copy_part_symbols`, `use_part_symbols`.
 - **Variantes de símbolo** (pestaña *Gráficos*): los símbolos que una importación de EPLAN (EDZ, XML de artículos) dio
   al artículo, cada uno con su dibujo, clave, tipo de función, canal de PLC, avisos y colocaciones sin resolver.
   **Establecer como predeterminada** convierte una en la función principal, que se coloca cuando no se elige ninguna

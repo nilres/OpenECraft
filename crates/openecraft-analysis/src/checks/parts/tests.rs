@@ -109,6 +109,10 @@ fn a_function_whose_symbol_cannot_be_placed_is_one_finding() {
         ]
     );
     let pins = ["13", "14"].map(|l| openecraft_core::symlib::UserPin { label: l.into(), ..Default::default() }).to_vec();
-    prj.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:gone".into(), pins, ..Default::default() });
+    let gone = openecraft_core::symlib::UserSymbol { key: "user:gone".into(), pins, ..Default::default() };
+    prj.symbols.push(gone.clone());
     assert_eq!(found(&prj).len(), 1, "the project has it now");
+    prj.symbols.clear();
+    prj.parts[0].symbols.push(serde_json::json!({ "symbol": gone }).into());
+    assert_eq!(found(&prj).len(), 1, "the part brings it");
 }
