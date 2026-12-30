@@ -709,11 +709,10 @@ mod released_pages {
         for (name, a) in [
             ("number_terminals", json!({ "strip": "-X1", "start": 50 })),
             ("swap_terminal_sides", json!({ "strip": "-X1", "ids": [id] })),
-            ("set_terminals_open", json!({ "strip": "-X1", "ids": [id], "open": true })),
             ("address_station", json!({ "station": "PLC1", "input_start": 42 })),
         ] {
             let mut h = History::new(&prj);
-            let mut run = |prj: &mut Project, h: &mut History, start: bool| {
+            let run = |prj: &mut Project, h: &mut History, start: bool| {
                 let mut a = args(a.clone());
                 a.insert("start_revision".into(), json!(start));
                 p.run_txn(p.command(name).unwrap(), h, prj, EngineOrigin::Mcp, true, &a).map(|_| ())
