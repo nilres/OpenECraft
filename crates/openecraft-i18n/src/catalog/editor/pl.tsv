@@ -800,6 +800,7 @@ Delete template	Usuń szablon
 Delete the group	Usuń grupę
 Delete the layer; its items move to the default layer	Usuń warstwę; jej elementy zostaną przeniesione na warstwę domyślną
 Delete the property and all its values	Usuń właściwość wraz ze wszystkimi wartościami
+Delete the symbol {}?	Usunąć symbol {}?
 Delete this workspace	Usuń ten obszar roboczy
 Delete variant	Usuń wariant
 Delete zone	Usuń strefę
@@ -1207,6 +1208,7 @@ Fullest stretch	Najbardziej wypełniony odcinek
 Function properties	Właściwości funkcji
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Tekst funkcji dla funkcji w tej kolumnie, które nie mają własnego (lista urządzeń, schematy zacisków, wtyków i PLC)
 Function texts	Teksty funkcji
+Function {}	Funkcja {}
 Functions of the parts	Funkcje artykułów
 Functions of the project data not placed yet	Funkcje danych projektu jeszcze nieumieszczone
 Furniture	Meble
@@ -2533,7 +2535,6 @@ Reset to automatic placement	Przywróć automatyczne rozmieszczenie
 Reset to level above	Przywróć z poziomu wyżej
 Reset to standard	Przywróć standard
 Restart and update	Uruchom ponownie i zaktualizuj
-Restore	Przywróć
 Restore down	Przywróć
 Restored as it was last saved	Przywrócono w ostatnio zapisanym stanie
 Restored without the changes of the other side of the merge: the copy has both sides	Przywrócono bez zmian drugiej strony scalania: kopia zawiera obie strony
@@ -3319,6 +3320,7 @@ The share of the light the glass lets through (light transmittance)	Udział świ
 The share of the light the slats reflect	Udział światła, który odbijają lamele
 The share of the opening its frame and bars take	Udział otworu, który zajmują jego rama i szprosy
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Udział płaszczyzny roboczej, na którym samo światło dzienne wystarcza w co najmniej połowie godzin użytkowania
+The short and long names of the manufacturers and suppliers	Skrócone i pełne nazwy producentów i dostawców
 The side of {} is open	Strona {} jest otwarta
 The standard {} has a macro of this name: that one is inserted.	Norma {} ma makro o tej nazwie: wstawiane jest makro z normy.
 The standard {} has a template of this name: choose another name	Norma {} ma szablon o tej nazwie: wybierz inną nazwę
@@ -3359,6 +3361,7 @@ Theme	Motyw
 There are several planned devices {} in the segment: change the tag of one of them	W segmencie jest kilka zaplanowanych urządzeń {}: zmień oznaczenie jednego z nich
 There are several segments {}: rename one of them	Istnieje kilka segmentów {}: zmień nazwę jednego z nich
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Te opcje zostały skopiowane bez warunku konfiguratora, którego cel nie ma lub nie spełnia: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Te artykuły projektu wskazują ten symbol. Bez niego zastąpi go wbudowany symbol danego rodzaju:
 These settings are edited in their panes:	Te ustawienia edytuje się w ich panelach:
 They stay and shine with the field; otherwise the field takes their place	Pozostają i świecą razem z polem; w przeciwnym razie pole zajmuje ich miejsce
 They stay kept and are tried again at the next start.	Pozostają zachowane, a przy następnym uruchomieniu program spróbuje wczytać je ponownie.

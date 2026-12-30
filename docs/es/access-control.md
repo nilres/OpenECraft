@@ -317,6 +317,11 @@ Servidor de artículos (el ámbito de una asignación es un fabricante, o un cat
 Roles integrados: `reader` (read), `manufacturer` y `editor` (read, edit_parts,
 delete_parts, edit_catalogs), `admin` (todo). El rol propio de una cuenta sigue funcionando
 como antes: un usuario fabricante tiene el rol de fabricante solo sobre su fabricante.
+El código de EPLAN y el nombre de un fabricante (`SIE` y `Siemens`,
+[códigos en uso](features/parts.md#códigos-en-uso)) son el mismo ámbito, para las cuentas y
+para las asignaciones. Una asignación con comodines da derechos solo sobre lo que coincide tal
+como está escrito; una asignación de denegación con comodines se aplica cuando coincide con el
+código o con el nombre.
 
 Los derechos sobre un artículo o un catálogo son los de su fabricante junto con los de su
 catálogo (`catalog:siemens`): una asignación sobre un catálogo permite a usuarios y grupos

@@ -803,7 +803,7 @@ fn switches_through(prj: &Project, s: &SymbolInst) -> bool {
     matches!(
         crate::functions::kind_of(prj, s),
         Some(F::No | F::Nc | F::Changeover | F::PushbuttonNo | F::PushbuttonNc | F::SwitchNo | F::SwitchNc | F::Terminal | F::NoOnDelay | F::NoOffDelay | F::Sensor)
-    ) || ["inst_switch", "inst_switch2", "inst_dimmer", "inst_push", "inst_junction", "inst_motion"].contains(&s.sym.as_str())
+    ) || ["inst_switch", "inst_switch2", "inst_dimmer", "inst_push", "inst_junction", "inst_motion"].contains(&prj.origin_symbol(&s.sym))
 }
 
 /// The devices on the nets behind protective device `c` of the schematic: through
@@ -864,7 +864,7 @@ fn device_kind(prj: &Project, tag: &str) -> Option<(Kind, Option<String>)> {
         .filter(|pg| prj.analysed(pg))
         .flat_map(|pg| pg.symbols.iter())
         .filter(|s| s.tag == tag)
-        .filter_map(|s| match (s.library_key(), crate::functions::kind_of(prj, s)) {
+        .filter_map(|s| match (prj.origin_symbol(s.library_key()), crate::functions::kind_of(prj, s)) {
             ("inst_socket2" | "inst_socket_outlet" | "socket3", _) | (_, Some(F::SocketOutlet)) => Some(Kind::Socket),
             ("jbox" | "jbox3" | "inst_junction", _) => Some(Kind::Junction),
             ("conn_box" | "conn_box3", _) => Some(Kind::Connection),
@@ -1280,7 +1280,7 @@ pub fn pages_of(prj: &Project, finals: &[String], breaker: &str) -> Vec<usize> {
     let ls = [labels(finals, breaker, false), labels(finals, breaker, true)];
     (0..prj.pages.len()).filter(|&k| {
         let pg = &prj.pages[k];
-        prj.layout.installation_pages.contains(&pg.id) && pg.symbols.iter().any(|s| s.sym == "intr" && ls.iter().any(|l| s.label == l[0]))
+        prj.layout.installation_pages.contains(&pg.id) && pg.symbols.iter().any(|s| prj.origin_symbol(&s.sym) == "intr" && ls.iter().any(|l| s.label == l[0]))
     }).collect()
 }
 
@@ -1691,8 +1691,8 @@ fn page_labels(prj: &Project, page: usize) -> Vec<String> {
     if let Some(v) = pg.values.get(LABELS).filter(|v| !v.trim().is_empty()) {
         return v.split_whitespace().map(String::from).collect();
     }
-    let intr: Vec<String> = pg.symbols.iter().filter(|s| s.sym == "intr").map(|s| s.label.clone()).collect();
-    let pots: Vec<String> = pg.symbols.iter().filter(|s| s.sym == "pot").map(|s| s.label.clone()).collect();
+    let intr: Vec<String> = pg.symbols.iter().filter(|s| prj.origin_symbol(&s.sym) == "intr").map(|s| s.label.clone()).collect();
+    let pots: Vec<String> = pg.symbols.iter().filter(|s| prj.origin_symbol(&s.sym) == "pot").map(|s| s.label.clone()).collect();
     intr.into_iter().chain(pots).collect()
 }
 

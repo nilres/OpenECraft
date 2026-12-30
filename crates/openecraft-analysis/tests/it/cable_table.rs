@@ -250,6 +250,12 @@ fn table() -> Vec<Circuit> {
         vec!["L1 -F1:1", "-F1:2 -E1:1 -W1.1"],
         vec![("-W1", NotVerified("rated current of the load -E1 missing"))],
     );
+    add(
+        "coil with a suppressor diode across it",
+        vec![("+24V", "pot_24", None), ("0V", "pot_0v", None), ("-F1", "cb1", breaker("6 A")), ("-X1/1", "term", None), ("-Y1", "valve", VALVE), ("-V1", "diode", None)],
+        vec!["+24V -F1:1", "-F1:2 -X1/1 -W1.1", "-X1/1:~ -Y1:A1", "-Y1:A2 0V", "-Y1:A1 -V1:K", "-V1:A -Y1:A2"],
+        vec![("-W1", Amps(0.5))],
+    );
     all.extend(voltages());
     all
 }
@@ -490,6 +496,37 @@ fn projects() -> Vec<(String, Project)> {
     all.push(("demo".into(), openecraft_core::sample::demo_project()));
     all.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
     all
+}
+
+/// The project with every symbol drawn with a copy of it in the project: nothing says more of one than what it is a copy of.
+pub(crate) fn drawn_with_copies(prj: &Project) -> Project {
+    let mut out = prj.clone();
+    let keys: std::collections::BTreeSet<String> = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.sym.clone()).filter(|k| !k.starts_with(openecraft_core::symlib::PREFIX)).collect();
+    for key in keys {
+        let Some(def) = prj.symbol(&key) else { continue };
+        let copy = openecraft_core::symlib::from_def(&def, &out.symbols);
+        for page in 0..out.pages.len() {
+            for i in 0..out.pages[page].symbols.len() {
+                if out.pages[page].symbols[i].sym == key {
+                    out.pages[page].symbols[i].sym.clone_from(&copy.key);
+                }
+            }
+        }
+        out.symbols.push(copy);
+    }
+    out
+}
+
+#[test]
+fn cables_are_calculated_alike_with_copied_symbols() {
+    let mut other = Vec::new();
+    for (name, prj) in projects() {
+        let copied = drops(&drawn_with_copies(&prj));
+        for (a, b) in drops(&prj).iter().zip(&copied).filter(|(a, b)| a != b) {
+            other.push(format!("{name} {}: {:?} A, idle {:?}, {:?}; copied {:?} A, idle {:?}, {:?}", a.cable, a.current, a.idle, a.missing(), b.current, b.idle, b.missing()));
+        }
+    }
+    assert!(other.is_empty(), "{other:#?}");
 }
 
 #[test]

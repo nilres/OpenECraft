@@ -809,6 +809,7 @@ Delete template	Şablonu sil
 Delete the group	Grubu sil
 Delete the layer; its items move to the default layer	Katmanı sil; öğeleri varsayılan katmana taşınır
 Delete the property and all its values	Özelliği ve tüm değerlerini sil
+Delete the symbol {}?	{} sembolü silinsin mi?
 Delete this workspace	Bu çalışma alanını sil
 Delete variant	Varyantı sil
 Delete zone	Bölgeyi sil
@@ -1220,6 +1221,7 @@ Fullest stretch	En dolu bölüm
 Function properties	Fonksiyon özellikleri
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Bu sütunda kendi fonksiyon metni olmayan fonksiyonların fonksiyon metni (cihaz listesi, klemens, fiş ve PLC şemaları)
 Function texts	Fonksiyon metinleri
+Function {}	İşlev {}
 Functions of the parts	Parçaların fonksiyonları
 Functions of the project data not placed yet	Proje verilerinin henüz yerleştirilmemiş fonksiyonları
 Furniture	Mobilya
@@ -2551,7 +2553,6 @@ Reset to automatic placement	Otomatik yerleşime dön
 Reset to level above	Üst düzeye sıfırla
 Reset to standard	Standarda sıfırla
 Restart and update	Yeniden başlat ve güncelle
-Restore	Geri yükle
 Restore down	Önceki boyut
 Restored as it was last saved	Son kaydedildiği hâliyle geri yüklendi
 Restored without the changes of the other side of the merge: the copy has both sides	Birleştirmenin diğer tarafındaki değişiklikler olmadan geri yüklendi: kopyada iki taraf da var
@@ -3348,6 +3349,7 @@ The share of the light the glass lets through (light transmittance)	Camın geçi
 The share of the light the slats reflect	Lamellerin yansıttığı ışık payı
 The share of the opening its frame and bars take	Çerçevesinin ve kayıtlarının açıklıktan aldığı pay
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Yalnızca gün ışığının kullanım saatlerinin en az yarısında yettiği çalışma düzlemi payı
+The short and long names of the manufacturers and suppliers	Üreticilerin ve tedarikçilerin kısa ve uzun adları
 The side of {} is open	{} tarafı açık
 The standard {} has a macro of this name: that one is inserted.	{} standardında bu adda bir makro var: eklenen odur.
 The standard {} has a template of this name: choose another name	{} standardında bu adda bir şablon var: başka bir ad seçin
@@ -3388,6 +3390,7 @@ Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Segmentte birden fazla {} planlanmış cihaz var: birinin etiketini değiştirin
 There are several segments {}: rename one of them	Birden fazla {} segmenti var: birini yeniden adlandırın
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Bu seçenekler, hedefte bulunmayan veya karşılanmayan yapılandırıcı koşulları olmadan kopyalandı: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Projenin bu parçaları sembolü belirtiyor. Sembol olmadan türün yerleşik sembolü onun yerini alır:
 These settings are edited in their panes:	Bu ayarlar kendi panellerinde düzenlenir:
 They stay and shine with the field; otherwise the field takes their place	Kalırlar ve alanla birlikte yanarlar; aksi halde alan onların yerini alır
 They stay kept and are tried again at the next start.	Saklanmaya devam ederler ve sonraki başlatmada yeniden denenirler.

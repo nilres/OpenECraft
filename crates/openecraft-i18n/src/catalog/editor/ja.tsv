@@ -777,6 +777,7 @@ Delete template	テンプレートを削除
 Delete the group	グループを削除
 Delete the layer; its items move to the default layer	レイヤーを削除します。そのアイテムは既定のレイヤーに移動します
 Delete the property and all its values	プロパティとそのすべての値を削除
+Delete the symbol {}?	シンボル {} を削除しますか?
 Delete this workspace	このワークスペースを削除
 Delete variant	バリアントを削除
 Delete zone	ゾーンを削除
@@ -1174,6 +1175,7 @@ Fullest stretch	最大充填区間
 Function properties	機能のプロパティ
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	この列にある、独自の機能テキストを持たない機能の機能テキスト (デバイスリスト、端子図、プラグ図、PLC 図)
 Function texts	機能テキスト
+Function {}	機能 {}
 Functions of the parts	部品の機能
 Functions of the project data not placed yet	まだ配置されていないプロジェクトデータの機能
 Furniture	家具
@@ -2451,7 +2453,6 @@ Reset to automatic placement	自動配置に戻す
 Reset to level above	上のレベルに戻す
 Reset to standard	標準にリセット
 Restart and update	再起動して更新
-Restore	復元
 Restore down	元のサイズに戻す
 Restored as it was last saved	最後に保存された状態に復元
 Restored without the changes of the other side of the merge: the copy has both sides	マージのもう一方の変更を除いて復元されます。コピーには両方の内容があります
@@ -3209,6 +3210,7 @@ The share of the light the glass lets through (light transmittance)	ガラスが
 The share of the light the slats reflect	スラットが反射する光の割合
 The share of the opening its frame and bars take	枠と桟が占める開口部の割合
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	使用時間の少なくとも半分で昼光だけで足りる作業面の割合
+The short and long names of the manufacturers and suppliers	メーカーと仕入先の略称と正式名称
 The side of {} is open	{} の側面は開放されています
 The standard {} has a macro of this name: that one is inserted.	規格 {} に同じ名前のマクロがあります。挿入されるのはそのマクロです。
 The standard {} has a template of this name: choose another name	規格 {} にこの名前のテンプレートがあります。別の名前を選んでください
@@ -3249,6 +3251,7 @@ Theme	テーマ
 There are several planned devices {} in the segment: change the tag of one of them	セグメントに計画済みデバイス {} が複数あります。いずれかのタグを変更してください
 There are several segments {}: rename one of them	セグメント {} が複数あります。いずれかの名前を変更してください
 These options came along without their configurator condition, which the target does not have or does not meet: {}	これらのオプションは構成条件なしでコピーされました。コピー先にその条件がないか、条件を満たしていません: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	プロジェクトの次の部品がこのシンボルを指定しています。削除すると、種類の組み込みシンボルが代わりに使われます:
 These settings are edited in their panes:	これらの設定は各ペインで編集します:
 They stay and shine with the field; otherwise the field takes their place	それらは残り、フィールドとともに点灯します。省略時: フィールドがそれらの代わりになります
 They stay kept and are tried again at the next start.	保存されたまま残り、次回の起動時にもう一度読み込みます。

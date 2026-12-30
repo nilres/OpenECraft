@@ -800,6 +800,7 @@ Delete template	Ștergere șablon
 Delete the group	Ștergerea grupului
 Delete the layer; its items move to the default layer	Ștergeți stratul; elementele sale se mută pe stratul implicit
 Delete the property and all its values	Ștergerea proprietății și a tuturor valorilor sale
+Delete the symbol {}?	Ștergeți simbolul {}?
 Delete this workspace	Ștergerea acestui spațiu de lucru
 Delete variant	Ștergere variantă
 Delete zone	Ștergeți zona
@@ -1207,6 +1208,7 @@ Fullest stretch	Porțiunea cea mai plină
 Function properties	Proprietăți funcție
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Textul de funcție al funcțiilor din această coloană care nu au unul propriu (listă de dispozitive, scheme de borne, de conectori și PLC)
 Function texts	Texte de funcție
+Function {}	Funcția {}
 Functions of the parts	Funcțiile articolelor
 Functions of the project data not placed yet	Funcții ale datelor proiectului încă neplasate
 Furniture	Mobilier
@@ -2532,7 +2534,6 @@ Reset to automatic placement	Revenire la plasarea automată
 Reset to level above	Resetează la nivelul de deasupra
 Reset to standard	Resetare la standard
 Restart and update	Repornește și actualizează
-Restore	Restaurare
 Restore down	Restabilire
 Restored as it was last saved	Restaurat așa cum a fost salvat ultima dată
 Restored without the changes of the other side of the merge: the copy has both sides	Restaurat fără modificările celeilalte părți a îmbinării: copia conține ambele părți
@@ -3317,6 +3318,7 @@ The share of the light the glass lets through (light transmittance)	Ponderea lum
 The share of the light the slats reflect	Ponderea luminii pe care o reflectă lamelele
 The share of the opening its frame and bars take	Ponderea golului pe care o ocupă rama și traversele sale
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Ponderea planului util în care lumina naturală singură este suficientă în cel puțin jumătate din orele de utilizare
+The short and long names of the manufacturers and suppliers	Numele scurte și lungi ale producătorilor și furnizorilor
 The side of {} is open	Partea lui {} este deschisă
 The standard {} has a macro of this name: that one is inserted.	Standardul {} are un macro cu acest nume: acela este inserat.
 The standard {} has a template of this name: choose another name	Standardul {} are un șablon cu acest nume: alegeți alt nume
@@ -3357,6 +3359,7 @@ Theme	Temă
 There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
 There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Aceste opțiuni au fost copiate fără condiția lor de configurator, pe care ținta nu o are sau nu o îndeplinește: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Aceste articole ale proiectului indică simbolul. Fără el, simbolul încorporat al tipului îi ia locul:
 These settings are edited in their panes:	Aceste setări se editează în panourile lor:
 They stay and shine with the field; otherwise the field takes their place	Rămân și luminează împreună cu câmpul; altfel câmpul le ia locul
 They stay kept and are tried again at the next start.	Rămân păstrate și se încearcă din nou la următoarea pornire.
