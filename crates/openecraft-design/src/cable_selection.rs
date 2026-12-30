@@ -1,14 +1,14 @@
 //! Automatic selection of cable parts (roadmap F09.9): the first part of the preselection list
 //! ([`CableSelection`]) with enough cores for the connections of a cable and its spares.
 
-use crate::cablegen::{is_protective_core, protective};
+use crate::cablegen::{core_kind, kind_of, protective, Kind};
 use crate::model::cable_selection::{CableChoice, CableSelection};
 use crate::model::connection::ConnectionKey;
 use crate::model::*;
 use crate::netlist::Connection;
 use crate::parts::Part;
 use crate::production::cross_section_mm2;
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// What a cable needs of its part.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -17,6 +17,8 @@ pub struct Need {
     pub cores: usize,
     /// Protective conductors.
     pub protective: usize,
+    /// Shields: on the shield cores of the part, as far as it has some.
+    pub shields: usize,
     /// Cores to leave free.
     pub spares: usize,
     pub cross_section: Option<f32>,
@@ -24,6 +26,13 @@ pub struct Need {
     pub voltage: Option<f32>,
     /// Some of its potentials have no voltage defined: `voltage` may be too low.
     pub voltage_open: bool,
+}
+
+impl Need {
+    /// Cores in use.
+    pub fn used(&self) -> usize {
+        self.cores + self.protective + self.shields
+    }
 }
 
 /// What could not be compared because the data is missing.
@@ -47,36 +56,54 @@ struct Candidate {
     voltage: f32,
 }
 
-fn cores(p: &Part) -> (usize, usize) {
-    let names: Vec<&str> = p.tech_value("Cores").unwrap_or_default().split_whitespace().collect();
-    let pe = names.iter().filter(|n| is_protective_core(n)).count();
-    (names.len() - pe, pe)
+/// The cores of a part by what they may carry.
+struct Cores {
+    conductors: usize,
+    protective: usize,
+    shields: usize,
+}
+
+impl Cores {
+    fn all(&self) -> usize {
+        self.conductors + self.protective + self.shields
+    }
+}
+
+fn cores(p: &Part) -> Cores {
+    let kinds: Vec<Kind> = p.tech_value("Cores").unwrap_or_default().split_whitespace().map(core_kind).collect();
+    let of = |kind: Kind| kinds.iter().filter(|k| **k == kind).count();
+    Cores { conductors: of(Kind::Conductor), protective: of(Kind::Protective), shields: of(Kind::Shield) }
 }
 
 fn section(p: &Part) -> Option<f32> {
     p.tech_value("Cross-section").and_then(cross_section_mm2)
 }
 
+/// The wires of the cable `tag` (page index, wire id) that name their core by themselves.
+fn named<'a>(prj: &'a Project, tag: &'a str) -> impl Iterator<Item = ((usize, u64), &'a Wire)> {
+    prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.wires.iter().map(move |w| ((i, w.id), w))).filter(move |(_, w)| w.cable == tag && !w.core.is_empty())
+}
+
 /// The needs of the cable `c`; `conns`: the connections of the project.
 pub fn need(prj: &Project, conns: &[Connection], c: &Cable, spares: u32, spares_from: u32) -> Need {
     let on: Vec<&Connection> = conns.iter().filter(|k| k.cable == c.tag && k.joint.is_empty()).collect();
     // A core on two connections and a connection drawn twice count once.
-    let mut live: BTreeSet<(String, Option<ConnectionKey>)> = BTreeSet::new();
-    let mut pe: BTreeSet<(String, Option<ConnectionKey>)> = BTreeSet::new();
+    let mut used: BTreeMap<(String, Option<ConnectionKey>), Kind> = BTreeMap::new();
     for k in &on {
-        let core = (k.core.clone(), k.core.is_empty().then_some(k.key));
-        if protective(prj, k) { pe.insert(core) } else { live.insert(core) };
+        used.insert((k.core.clone(), k.core.is_empty().then_some(k.key)), kind_of(prj, k));
     }
     // A row whose connection is not drawn now keeps its core.
     for r in c.core_rows.iter().filter(|r| r.connection.is_some()) {
-        let core = (r.name.clone(), None);
-        if !live.contains(&core) && !pe.contains(&core) {
-            if is_protective_core(&r.name) { pe.insert(core) } else { live.insert(core) };
-        }
+        used.entry((r.name.clone(), None)).or_insert_with(|| core_kind(&r.name));
     }
-    let mut need = Need { cores: live.len(), protective: pe.len(), cross_section: cross_section_mm2(&c.cross_section), ..Default::default() };
-    let used = need.cores + need.protective;
-    need.spares = if used >= spares_from as usize { spares as usize } else { 0 };
+    // So does a wire that names one no connection shows, e.g. one that leads nowhere.
+    for (at, w) in named(prj, &c.tag) {
+        let of = |k: &&&Connection| k.wires.contains(&at);
+        used.entry((w.core.clone(), None)).or_insert_with(|| on.iter().find(of).map_or_else(|| core_kind(&w.core), |k| kind_of(prj, k)));
+    }
+    let of = |kind: Kind| used.values().filter(|k| **k == kind).count();
+    let mut need = Need { cores: of(Kind::Conductor), protective: of(Kind::Protective), shields: of(Kind::Shield), cross_section: cross_section_mm2(&c.cross_section), ..Default::default() };
+    need.spares = if need.used() >= spares_from as usize { spares as usize } else { 0 };
     for k in on.iter().filter(|k| !protective(prj, k)) {
         let given = [&k.potential, &k.net].into_iter().find_map(|n| prj.potential(n)).and_then(|p| crate::sizing::parse_voltage(&p.voltage));
         match given {
@@ -93,7 +120,7 @@ pub fn find(prj: &Project, need: &Need, list: &[CableChoice]) -> Option<Found> {
     let catalog = crate::parts::catalog();
     let mut all: Vec<Candidate> = if list.is_empty() {
         let mut parts: Vec<Part> = crate::parts::group_choices(&prj.parts, None, "Cables").into_iter().cloned().collect();
-        parts.sort_by_key(|p| cores(p).0 + cores(p).1);
+        parts.sort_by_key(|p| cores(p).all());
         if need.cross_section.is_some() {
             parts.retain(|p| section(p).is_some());
             parts.sort_by(|p, q| section(p).unwrap_or_default().total_cmp(&section(q).unwrap_or_default()));
@@ -107,18 +134,19 @@ pub fn find(prj: &Project, need: &Need, list: &[CableChoice]) -> Option<Found> {
             Some(Candidate { part, voltage })
         }).collect()
     };
-    let total = need.cores + need.protective + need.spares;
     all.retain(|c| {
-        let (n, pe) = cores(&c.part);
-        // A protective core never carries another conductor.
-        n >= need.cores && pe >= need.protective && n + pe >= total.max(1)
+        let own = cores(&c.part);
+        // A shield without a core of its own takes a conductor.
+        let conductors = need.cores + need.shields.saturating_sub(own.shields);
+        // A protective or a shield core never carries another conductor.
+        own.conductors >= conductors && own.protective >= need.protective && own.conductors + own.protective >= (conductors + need.protective + need.spares).max(1)
             // Never a thinner cable or one for a lower voltage than the one planned.
             && need.cross_section.zip(section(&c.part)).is_none_or(|(planned, own)| own >= planned)
             && (c.voltage <= 0.0 || need.voltage.is_none_or(|u| c.voltage >= u))
     });
     // Without a protective conductor a cable without one first.
-    if need.protective == 0 && all.iter().any(|c| cores(&c.part).1 == 0) {
-        all.retain(|c| cores(&c.part).1 == 0);
+    if need.protective == 0 && all.iter().any(|c| cores(&c.part).protective == 0) {
+        all.retain(|c| cores(&c.part).protective == 0);
     }
     // Of the voltages that suffice the lowest; one without a limit comes last.
     if need.voltage.is_some() && list.iter().any(|c| c.max_voltage > 0.0) {
@@ -137,49 +165,78 @@ pub fn find(prj: &Project, need: &Need, list: &[CableChoice]) -> Option<Found> {
 }
 
 /// Gives the cable the part; its connections keep their cores where the part has them, a
-/// protective conductor goes on a protective core and no other connection on one.
+/// protective conductor goes on a protective core, a shield on a shield and no other connection on one.
 pub fn apply(prj: &mut Project, conns: &[Connection], tag: &str, part: &Part) {
     let Some(index) = prj.cables.iter().position(|c| c.tag == tag) else { return };
     if !prj.parts.iter().any(|p| p.number == part.number) {
         crate::parts::add_part(prj, part.clone());
     }
-    let pe: HashSet<ConnectionKey> = conns.iter().filter(|k| k.cable == tag && protective(prj, k)).map(|k| k.key).collect();
+    // A connection that is not drawn, e.g. between terminals placed later, is what its core says.
+    let mut kinds: HashMap<ConnectionKey, Kind> = prj.cables[index].core_rows.iter().filter_map(|r| Some((r.connection?, core_kind(&r.name)))).collect();
+    let mut wires: HashMap<(usize, u64), Kind> = HashMap::new();
+    for k in conns.iter().filter(|k| k.cable == tag) {
+        let kind = kind_of(prj, k);
+        kinds.insert(k.key, kind);
+        for w in k.wires.iter() {
+            both(wires.entry(*w).or_insert(kind), kind);
+        }
+    }
     crate::ops::apply_project_cable_part(prj, index, part);
     prj.cables[index].fit_core_rows();
-    sort_protective(prj, index, &pe);
+    sort_by_kind(prj, index, &kinds, &wires);
 }
 
-/// Exchanges the connections of core rows so that those of `pe` are on protective cores and the
-/// others are not, as far as the cable has cores for it.
-fn sort_protective(prj: &mut Project, index: usize, pe: &HashSet<ConnectionKey>) {
-    let names = prj.cables[index].core_list();
-    let carried: BTreeMap<String, ConnectionKey> = prj.cables[index].core_rows.iter().filter(|r| names.contains(&r.name)).filter_map(|r| Some((r.name.clone(), r.connection?))).collect();
-    let mut now = carried.clone();
-    let wrong = |name: &String, key: &ConnectionKey| is_protective_core(name) != pe.contains(key);
-    while let Some((name, key)) = now.iter().find(|(n, k)| wrong(n, k)).map(|(n, k)| (n.clone(), *k)) {
-        let side = |n: &&String| is_protective_core(n) == pe.contains(&key);
-        // A free core of the right kind, else one that is wrong as well.
-        let to = names.iter().filter(side).find(|n| !now.contains_key(*n)).or_else(|| names.iter().filter(side).find(|n| now.get(*n).is_some_and(|k| wrong(n, k))));
-        let Some(to) = to.cloned() else { break };
-        now.remove(&name);
-        if let Some(other) = now.insert(to, key) {
+/// Two uses of one core: a protective conductor among them makes it one.
+fn both(a: &mut Kind, b: Kind) {
+    if *a != Kind::Protective && b != Kind::Conductor {
+        *a = b;
+    }
+}
+
+/// Exchanges the cores in use, those of core rows and those wires name by themselves, so that each is of the kind of
+/// what it carries, as far as the cable has cores for it.
+fn sort_by_kind(prj: &mut Project, index: usize, kinds: &HashMap<ConnectionKey, Kind>, wires: &HashMap<(usize, u64), Kind>) {
+    let (tag, names) = (prj.cables[index].tag.clone(), prj.cables[index].core_list());
+    // Each core in use: the core it was before and what it carries.
+    let mut now: BTreeMap<String, (String, Kind)> = BTreeMap::new();
+    let mut carry = |core: &str, kind: Kind| both(&mut now.entry(core.to_string()).or_insert_with(|| (core.to_string(), kind)).1, kind);
+    for (name, key) in prj.cables[index].core_rows.iter().filter_map(|r| Some((&r.name, r.connection?))) {
+        carry(name, kinds.get(&key).copied().unwrap_or(Kind::Conductor));
+    }
+    for (at, w) in named(prj, &tag) {
+        carry(&w.core, wires.get(&at).copied().unwrap_or_else(|| core_kind(&w.core)));
+    }
+    let has = |name: &str| names.iter().any(|n| n == name);
+    let fits = |name: &str, kind: Kind| has(name) && core_kind(name) == kind;
+    // Each step puts one more on a core of its kind.
+    let step = |now: &BTreeMap<String, (String, Kind)>| {
+        now.iter().filter(|(n, c)| !fits(n, c.1)).find_map(|(name, c)| {
+            let side = |n: &&String| fits(n, c.1);
+            // A free core of the kind, else one whose use is wrong there as well.
+            let swap = || names.iter().filter(side).find(|n| has(name) && now.get(*n).is_some_and(|o| !fits(n, o.1)));
+            let to = names.iter().filter(side).find(|n| !now.contains_key(*n)).or_else(swap)?;
+            Some((name.clone(), to.clone()))
+        })
+    };
+    while let Some((name, to)) = step(&now) {
+        let Some(own) = now.remove(&name) else { break };
+        if let Some(other) = now.insert(to, own) {
             now.insert(name, other);
         }
     }
-    if now == carried {
+    let moved: HashMap<String, String> = now.into_iter().filter(|(to, c)| *to != c.0).map(|(to, c)| (c.0, to)).collect();
+    if moved.is_empty() {
         return;
     }
-    for r in &mut prj.cables[index].core_rows {
-        if carried.contains_key(&r.name) {
-            r.connection = None;
-        }
-    }
-    for (name, key) in now {
+    let rows = &mut prj.cables[index].core_rows;
+    let taken: Vec<(String, ConnectionKey)> = rows.iter_mut().filter_map(|r| Some((moved.get(&r.name)?.clone(), r.connection.take()?))).collect();
+    for (name, key) in taken {
         let id = if prj.cables[index].core_row(&name).is_some() { 0 } else { prj.new_id() };
         if let Some(r) = prj.cables[index].core_row_mut(&name, || id) {
             r.connection = Some(key);
         }
     }
+    crate::ops::rename_wire_cores(prj, &tag, &moved);
 }
 
 /// The cables a run of the project looks at.
@@ -209,6 +266,6 @@ pub fn plan(prj: &Project, conns: &[Connection], set: &CableSelection, range: &R
     };
     prj.cables.iter().filter(taken).filter_map(|c| {
         let need = need(prj, conns, c, set.spares, set.spares_from);
-        (need.cores + need.protective > 0).then(|| Choice { tag: c.tag.clone(), found: find(prj, &need, &set.list), need })
+        (need.used() > 0).then(|| Choice { tag: c.tag.clone(), found: find(prj, &need, &set.list), need })
     }).collect()
 }
