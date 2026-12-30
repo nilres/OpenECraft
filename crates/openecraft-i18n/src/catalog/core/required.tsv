@@ -1640,6 +1640,7 @@ Macro {}: the project no longer has the macro this box was placed from. Updating
 Macro {}: value {} of {}: {}	Makro {}: Wert {} von {}: {}	Macro {} : valeur {} de {} : {}	Macro {}: valor {} de {}: {}
 Macro {}: {}	Makro {}: {}	Macro {} : {}	Macro {}: {}
 Macro: name	Makro: Name	Macro : nom	Macro: nombre
+Macros {} and {} have the same item number {}	Die Makros {} und {} haben dieselbe Elementnummer {}	Les macros {} et {} ont le même numéro d'élément {}	Las macros {} y {} tienen el mismo número de elemento {}
 Magnetic sensor	Magnetsensor	Capteur magnétique	Sensor magnético
 Magnetic trip current	Magnetischer Auslösestrom	Courant de déclenchement magnétique	Corriente de disparo magnético
 Main bonding	Schutzpotentialausgleich	Liaison équipotentielle principale	Conexión equipotencial principal

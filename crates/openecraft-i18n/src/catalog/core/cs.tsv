@@ -1145,6 +1145,7 @@ Macro {} comes from standard {}, further down the list than {}	Makro {} pocház�
 Macro {} has no variant {}	Makro {} nemá variantu {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Nejprve rámeček aktualizujte
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Aktualizace rámečku místo něj nakreslí makro normy {}
+Macros {} and {} have the same item number {}	Makra {} a {} mají stejné číslo položky {}
 Magnetic sensor	Magnetický senzor
 Magnetic trip current	Magnetický vybavovací proud
 Main bonding	Hlavní ochranné pospojování

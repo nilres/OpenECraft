@@ -1146,6 +1146,7 @@ Macro {} comes from standard {}, further down the list than {}	Makroen {} kommer
 Macro {} has no variant {}	Makroen {} har ingen variant {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
+Macros {} and {} have the same item number {}	Makroerne {} og {} har samme elementnummer {}
 Magnetic sensor	Magnetsensor
 Magnetic trip current	Magnetisk udløsestrøm
 Main bonding	Hovedudligning

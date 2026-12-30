@@ -1424,6 +1424,7 @@ Macro {} comes from standard {}, further down the list than {}	Makro {} tulee st
 Macro {} has no variant {}	Makrolla {} ei ole muunnelmaa {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Päivitä kehys ensin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Kehyksen päivitys piirtää sen sijaan standardin {} makron
+Macros {} and {} have the same item number {}	Makroilla {} ja {} on sama nimikenumero {}
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
 Main bonding	Suojapotentiaalintasaus

@@ -284,7 +284,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   orden de número; un símbolo nombra también su conjunto de símbolos (`set`), ya que sus
   copias en los otros conjuntos comparten su número. Ambos funcionan sin proyecto.
   `list_macros` da el número de cada macro de un archivo de biblioteca de macros (los
-  niveles de su categoría y luego su nombre). Los números de los elementos suministrados
+  niveles de su categoría y luego su nombre).
+  `set_macro_number --macros macros.json --name Motor --number 1.10.20`
+  da a una macro un número propio en lugar de ese, salvo que otra macro del archivo lo
+  tenga; un `--number` vacío lo retira.
+  Los números de los elementos suministrados
   se derivan. Un símbolo o una definición de función del proyecto guarda un número propio:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` lo asigna
   (un `--number` vacío lo retira), `list_item_numbers` los lista. Se rechaza un número que

@@ -1092,6 +1092,7 @@ Macro {} comes from standard {}, further down the list than {}	マクロ {} は�
 Macro {} has no variant {}	マクロ {} にはバリアント {} がありません
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
+Macros {} and {} have the same item number {}	マクロ {} と {} の項目番号が同じです: {}
 Magnetic sensor	磁気センサー
 Magnetic trip current	瞬時引き外し電流
 Main bonding	主等電位ボンディング

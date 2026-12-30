@@ -1146,6 +1146,7 @@ Macro {} comes from standard {}, further down the list than {}	Makrot {} kommer 
 Macro {} has no variant {}	Makro {} har ingen variant {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
+Macros {} and {} have the same item number {}	Makrona {} och {} har samma objektnummer {}
 Magnetic sensor	Magnetisk givare
 Magnetic trip current	Magnetisk utlösningsström
 Main bonding	Skyddspotentialutjämning

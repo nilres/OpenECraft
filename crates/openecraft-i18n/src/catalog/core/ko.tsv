@@ -1078,6 +1078,7 @@ Macro {} comes from standard {}, further down the list than {}	매크로 {}은(�
 Macro {} has no variant {}	매크로 {}에 변형 {}이(가) 없습니다
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	매크로 {}: 이 상자를 배치한 매크로가 프로젝트에 더 이상 없습니다. 먼저 상자를 업데이트하세요
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	매크로 {}: 이 상자를 배치한 매크로가 프로젝트에 더 이상 없습니다. 상자를 업데이트하면 대신 표준 {}의 매크로가 그려집니다
+Macros {} and {} have the same item number {}	매크로 {} 및 {}의 항목 번호가 같습니다: {}
 Magnetic sensor	자기 센서
 Magnetic trip current	순시 트립 전류
 Main bonding	주 등전위 본딩

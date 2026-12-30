@@ -1143,6 +1143,7 @@ Macro {} comes from standard {}, further down the list than {}	Макрос {} �
 Macro {} has no variant {}	У макроса {} нет варианта {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
+Macros {} and {} have the same item number {}	Макросы {} и {} имеют одинаковый номер элемента {}
 Magnetic sensor	Магнитный датчик
 Magnetic trip current	Ток срабатывания электромагнитного расцепителя
 Main bonding	Основное уравнивание потенциалов

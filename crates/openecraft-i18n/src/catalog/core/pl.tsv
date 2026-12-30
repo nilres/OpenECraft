@@ -1155,6 +1155,7 @@ Macro {} comes from standard {}, further down the list than {}	Makro {} pochodzi
 Macro {} has no variant {}	Makro {} nie ma wariantu {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Aktualizacja ramki narysuje zamiast niego makro normy {}
+Macros {} and {} have the same item number {}	Makra {} i {} mają ten sam numer elementu {}
 Magnetic sensor	Czujnik magnetyczny
 Magnetic trip current	Prąd wyzwalania elektromagnetycznego
 Main bonding	Połączenia wyrównawcze ochronne główne

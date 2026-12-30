@@ -1146,6 +1146,7 @@ Macro {} comes from standard {}, further down the list than {}	Macro {} komt uit
 Macro {} has no variant {}	Macro {} heeft geen variant {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}
+Macros {} and {} have the same item number {}	Macro's {} en {} hebben hetzelfde itemnummer {}
 Magnetic sensor	Magnetische sensor
 Magnetic trip current	Magnetische uitschakelstroom
 Main bonding	Hoofdpotentiaalvereffening
