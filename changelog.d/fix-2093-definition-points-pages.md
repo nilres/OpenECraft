@@ -1,0 +1,1 @@
+- **Definition points on a connection over several pages:** `place_definition_points` records what it changes on the other pages of the connection, so that undo and the project folder have it, and it and `update_definition_points` refuse a connection that goes on on a released page.
