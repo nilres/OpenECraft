@@ -299,7 +299,7 @@ Deletes a potential definition	Bir potansiyel tanımını siler
 Deletes a region; the devices in it take the structure of the place around	Bir bölgeyi siler; içindeki cihazlar çevresindeki yerin yapısını alır
 Deletes a report definition of the project	Projenin bir rapor tanımını siler
 Deletes a simulation scenario	Bir simülasyon senaryosunu siler
-Deletes a symbol from the symbols of the project; refused while it is placed	Projenin sembollerinden bir sembolü siler; yerleştirilmişse reddedilir
+Deletes a symbol from the symbols of the project; refused while it is placed. The answer lists the parts that name it: the built-in symbol of the kind stands in for it	Projenin sembollerinden bir sembolü siler; yerleştirilmişse reddedilir. Yanıt, sembolü belirten parçaları listeler: türün yerleşik sembolü onun yerini alır
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Projenin bir antedini siler; onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri varsayılanı alır
 Deletes a view definition of the project	Projenin bir görünüm tanımını siler
 Deletes a wire colour code of the project that no wire or potential uses	Hiçbir telin veya potansiyelin kullanmadığı bir proje tel renk kodunu siler
@@ -492,7 +492,7 @@ Gives the item numbers of the project's symbols or function definitions a number
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Arsaya odaların bir yıl boyunca gün ışığı için bir hava durumu yılı verir (calculate_daylight_year): bir yılın 8760 saatinin her birinde güneşin ve gökyüzünün ışınımını içeren bir hava durumu dosyasının (EPW) metni veya yerin dosyası elde yoksa, bir enlem ve boylamda açık, parçalı bulutlu ve kapalı günlerden oluşan, hiçbir yerin hava durumu olmayan bir yıl. Yılın gün ışığı saatlerinin yarısının ulaştığı aydınlık şiddeti arsanınki olur (set_daylight). Arsanın gün ışığını yılın yeri, güneşlenme saatleri ve yerdeki bir düzleme gönderdiği ışıkla birlikte verir
 Greatest distance of the conductor holders, mm (default 1000)	İletken tutucularının en büyük aralığı, mm (varsayılan 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Bir ray boyunca çatı kancalarının en büyük aralığı (arazi tipi: bir masa boyunca direklerin), mm
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Sayfanın mm cinsinden ızgara boyutu, düzenleyicinin ızgara boyutlarından biri (Görünüm › Izgara boyutu), düzenleyici bu sayfada ona yaslar (yalnızca şema, genel bakış ve grafik sayfaları); 0: kendine ait yok, kullanıcının ızgara boyutu geçerlidir
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Sayfanın mm cinsinden ızgara boyutu, düzenleyicinin ızgara boyutlarından biri (Görünüm › Izgara boyutu), düzenleyici ve komutlar bu sayfada ona yaslar (yalnızca şema, genel bakış ve grafik sayfaları); 0: kendine ait yok, düzenleyicide kullanıcının ızgara boyutu, komutlarda 4 mm geçerlidir
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Öğeleri birlikte seçilen ve taşınan bir montaj grubunda toplar; ad verilmezse öğeler montaj gruplarından çıkar
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Oluşturulacak gruplar, joker karakterlere izin verilir (-X*, -W1); boş: tümü
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Öğenin tutma noktası: bir cihazın ray klipsinde start (sol veya üst kenar), center (varsayılan) veya end; arka yüzünde top_left, top, top_right, left, middle, right, bottom_left, bottom veya bottom_right; ürününün delikleri için hole1, hole2 …
@@ -548,8 +548,6 @@ Identifier, e.g. A1 or CAB1	Tanımlayıcı, ör. A1 veya CAB1
 Ids of interruption points	Kesinti noktalarının kimlikleri
 Ids of page items	Sayfa öğelerinin kimlikleri
 Ids of symbols and connection symbols (default: all symbols of the page)	Sembol ve bağlantı sembolü kimlikleri (varsayılan: sayfanın tüm sembolleri)
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	Sırayla geçilecek kablo kanallarının ve yönlendirme yollarının ve kullanılacak kapı geçişlerinin kimlikleri, virgülle ayrılmış
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	Kaçınılacak kablo kanallarının, yönlendirme yollarının ve kapı geçişlerinin kimlikleri, virgülle ayrılmış
 Ids of the kept content (default: all of it)	Saklanan içeriğin id değerleri (varsayılan: tümü)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Alanın çalışma düzleminde ulaşması gereken aydınlık şiddeti, lx cinsinden; verilmezse: odanın istediği
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Bir yılın gün ışığı saatlerinin yarısının ulaştığı dış aydınlık şiddeti, lx cinsinden; 0: bilinmiyor
@@ -596,7 +594,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Köprü numarası
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bağlantıları koru (varsayılan): bağlı teller uzar, taşınan teller bittikleri bağlantı noktalarında ve tellerde kalır; false onları ayırır
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Koruma derecesini koru: filtreli fanlar yerine ısı eşanjörü veya soğutma ünitesi
-Keep the position as given instead of rounding it to 4 mm	Konumu 4 mm'ye yuvarlamak yerine verildiği gibi bırak
+Keep the position as given instead of rounding it to the grid of the page	Konumu sayfanın ızgarasına yuvarlamak yerine verildiği gibi bırak
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Projenin tamamını bir kontrol noktası olarak saklar: revizyonlarla birlikte listelenir ve karşılaştırılır, hiçbirini yayımlamadan, sayfaları kilitlemeden veya bir revizyon dizini almadan; discard ile bu addaki kontrol noktasını kaldırır. Kontrol noktalarını listeler
 Key figures of the project and a list of its device tags	Projenin temel göstergeleri ve cihaz etiketlerinin listesi
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projenin temel göstergeleri: sayfalar, semboller, teller, cihazlar, parçalar, kablolar ve kontrol sonuçları
@@ -1069,6 +1067,7 @@ Part of the conductors (round wire; empty: generic)	İletkenlerin parçası (yuv
 Part of the key or name	Anahtarın veya adın bir kısmı
 Part of the rod (empty: the one of its material and diameter)	Çubuğun parçası (boş: malzemesine ve çapına göre olanı)
 Part {} has no function with a symbol	{} parçasının sembollü işlevi yok
+Part {} has no symbol variant {} that can be used	{} parçasının kullanılabilecek {} sembol varyantı yok
 Part {} is not a mounting rail, cable duct or busbar system	{} parçası montaj rayı, kablo kanalı veya bara sistemi değil
 Parts phased out or discontinued	Üretimden kalkan veya üretimi durdurulan parçalar
 Pass ids or pages	Kimlikler veya sayfalar belirtin
@@ -1230,6 +1229,7 @@ Removes the rule	Kuralı kaldırır
 Removes the wiring marks of wires that no longer exist	Artık var olmayan tellerin kablolama işaretlerini kaldırır
 Renames a device with all its functions	Bir cihazı tüm fonksiyonlarıyla birlikte yeniden adlandırır
 Renames a layer together with the layer of its items	Bir katmanı, öğelerinin katmanıyla birlikte yeniden adlandırır
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Çizgi tipi tablosundaki bir çizgi tipini yeniden adlandırır; onu kullanan şekiller, katmanlar, sayfa şablonları, makrolar ve revizyon stilleri onu korur
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Bir yapı tanımlayıcısını tüm projede yeniden adlandırır: sayfalar, cihazlar, kablolar, tanım ve çalışma alanları
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Projenin bir antedini yeniden adlandırır; onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri onu izler
 Renames an enclosure or room; its copper bars, manufacturing jobs, installation plan pages and place in the plant layout follow	Bir panoyu veya odayı yeniden adlandırır; bakır baraları, üretim işleri, tesisat planı sayfaları ve tesis yerleşimindeki yeri de güncellenir
@@ -1535,6 +1535,7 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Arsanın hava durumu yılı yok (set_weather)
 The plugin program did not answer within {} s and was stopped	Eklenti programı {} sn içinde yanıt vermedi ve durduruldu
 The plugin program failed: {}	Eklenti programı başarısız oldu: {}
+The point is the active one of its safety channel pair	Nokta, güvenlik kanalı çiftinin etkin olanıdır
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Orta çizgisinin odanın kat planındaki noktaları (x, z mm cinsinden), başlangıçtan çıkışa; verilmezse: odanın ortasından kapısına
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potansiyel kutuplardan geçer (1 ile 2, 3 ile 4, N ile N'): sonraki teller rengini ve kesitini alır; belirtilmezse fonksiyon şablonundaki gibi
 The program as Structured Text	Yapılandırılmış Metin olarak program
@@ -1551,6 +1552,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	Değiştirme tablosu {} şunların biçiminde kullanılıyor: {}. Bu değişiklikten sonra projenin hiçbir standardında bulunmaz
 The report definition {} is used by {}: after this change no standard of the project would have it	Rapor tanımı {} şunlar tarafından kullanılıyor: {}. Bu değişiklikten sonra projenin hiçbir standardında bulunmaz
 The report scheme {} is used by {}: after this change no standard of the project would have it	Rapor düzeni {} şunlar tarafından kullanılıyor: {}. Bu değişiklikten sonra projenin hiçbir standardında bulunmaz
+The report {} has no column with device tags	{} raporunda cihaz etiketleri içeren sütun yok
 The rotation must be 0, 90, 180 or 270	Döndürme 0, 90, 180 veya 270 olmalıdır
 The scheme names columns the report does not have: {}	Düzen, raporda olmayan sütunları adlandırıyor: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Sırasıyla segmentler: bir key anahtarı (points segmenti öğenin bağlantı noktalarıyla karşılaştırılır), gösterilen name adı (varsayılan: bu anahtarlı birlikte gelen segmentinki) ve yeni numaraların step adımı (varsayılan 1) olan nesneler

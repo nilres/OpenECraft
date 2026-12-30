@@ -228,3 +228,14 @@ fn the_sides_are_filtered_by_a_stored_filter_the_inputs_and_sorted() {
     let found = rows_in(&prj, &idx, Some(&an), &def).unwrap();
     assert_eq!((found.error.as_deref(), found.rows.len()), (None, 1));
 }
+
+/// A symbolic address determined by target tracking is shown and found like one entered.
+#[test]
+fn a_channel_shows_the_symbolic_address_determined() {
+    let mut prj = demo_project();
+    let def = view("plc", &CHANNEL_NAMES);
+    let symbolic = |prj: &Project| lines(prj, &def).into_iter().find(|l| l.2[1] == "I0.0").unwrap().2[9].clone();
+    assert_eq!(symbolic(&prj), "");
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::PLC_SYMBOLIC_AUTOMATIC, "true").unwrap();
+    assert!(symbolic(&prj).ends_with("-B1"));
+}

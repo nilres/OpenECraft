@@ -58,6 +58,7 @@ Average illuminance	Keskimääräinen valaistusvoimakkuus
 Barrier	Suojus
 Below	Alapuolella
 Bill of materials	Osaluettelo
+Black	Musta
 Block of the drawing that holds the title block (default: the drawing itself)	Piirustuksen lohko, joka sisältää nimiön (oletus: itse piirustus)
 Bold	Lihavointi
 Bottom	Pohja
@@ -250,6 +251,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-numero
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
 Edit	Muokkaa
+Edit symbol	Muokkaa symbolia
 Editor	Muokkaaja
 Electrical engineering	Sähkötekniikka
 Electrical separation	Sähköinen erotus
@@ -355,6 +357,7 @@ Illuminance of the ceiling	Katon valaistusvoimakkuus
 Illuminance of the walls	Seinien valaistusvoimakkuus
 Image	Kuva
 Images	Kuvat
+Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Import	Tuonti
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Inch	Tuuma
@@ -598,6 +601,7 @@ Not OK	Ei OK
 Not a check scheme: {}	Ei tarkistusskeema: {}
 Not a language code: {}	Ei kielikoodi: {}
 Not a macro file: {}	Ei makrotiedosto: {}
+Not a number	Ei ole luku
 Not a settings file: {}	Ei asetustiedosto: {}
 Not a symbol id: {}	Ei symbolin tunnus: {}
 Not a title block file: {}	Ei nimiötiedosto: {}
@@ -708,6 +712,7 @@ Placed	Sijoitettu
 Placed wire labels	Sijoitetut johdinmerkinnät
 Placement	Sijoittelu
 Placement scheme	Sijoitteluskeema
+Plan symbol	Tasopiirrossymboli
 Plate on stand-offs	Levy välitapeilla
 Plate standoff	Levyn välitappi
 Plinth	Sokkeli
@@ -784,6 +789,7 @@ Rated voltage	Mitoitusjännite
 Read only	Vain luku
 Rear	Takaa
 Rear wall	Takaseinä
+Reason	Syy
 Reason for the test	Testauksen syy
 Rectangle	Suorakulmio
 Rectangle of the title block in drawing units: x1,y1,x2,y2 (default: the extents of what is read)	Nimiön suorakulmio piirustusyksiköissä: x1,y1,x2,y2 (oletus: luetun alueen rajat)
@@ -832,6 +838,7 @@ Resistor	Vastus
 Resolution	Erottelukyky
 Resolution of the scan in dots per inch	Skannauksen tarkkuus pisteinä tuumaa kohden (DPI)
 Responsible for the content	Sisällöstä vastaa
+Restore	Palauta
 Result	Tulos
 Reviewer	Tarkastaja
 Revision	Revisio
@@ -1018,6 +1025,7 @@ The symbol is placed in the project	Symbolia käytetään projektissa
 The template has no parameter {}	Mallissa ei ole parametria {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli
 Thermal	Lämpö
+This cannot be undone.	Tätä ei voi kumota.
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tämä sivu ei aseta evästeitä, ei käytä seurantaa eikä lataa mitään muilta palvelimilta.
 This text cannot be typed into	Tähän tekstiin ei voi kirjoittaa
 Thyristor, triac, transistor	Tyristori, triac, transistori
@@ -1078,6 +1086,7 @@ Unknown symbol: {}	Tuntematon symboli: {}
 Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown view: {}	Tuntematon näkymä: {}
 Unplaced	Sijoittamattomat
+Unresolved placements ({})	Selvittämättömät sijoitukset ({})
 Update	Päivitä
 Upload	Lataa palvelimelle
 Uploading {}…	Ladataan {} palvelimelle…
@@ -1105,6 +1114,7 @@ Warning	Varoitus
 Warnings	Varoitukset
 Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
+White	Valkoinen
 Why the message is accepted	Miksi ilmoitus on hyväksytty
 Width	Leveys
 Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0
@@ -1130,6 +1140,7 @@ Zoom in	Lähennä
 Zoom out	Loitonna
 Zs max (Ω)	Zs maks. (Ω)
 access denied	pääsy estetty
+and {} more parts	ja {} osaa lisää
 approved	hyväksytty
 bonded	liitetty
 female	naaras
@@ -1156,6 +1167,7 @@ strip {} mm, {}	kuori {} mm, {}
 the disk is full	levy on täynnä
 the file exists already	tiedosto on jo olemassa
 this is a folder	tämä on kansio
+unknown	tuntematon
 yes	kyllä
 {} %	{} %
 {} (spare)	{} (vara)

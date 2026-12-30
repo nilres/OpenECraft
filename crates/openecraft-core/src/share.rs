@@ -69,11 +69,11 @@ fn builtin(db: &openecraft_parts::PartsDb, number: &str) -> Option<Value> {
     serde_json::from_str(&serde_json::to_string(&part).ok()?).ok()
 }
 
-/// The code of a project in a share link.
-pub fn code(prj: &Project) -> String {
-    let json = prj.to_json();
+/// The code of a project in a share link; an error for a project whose link could not be opened ([`Project::checked_json`]).
+pub fn code(prj: &Project) -> Result<String, String> {
+    let json = prj.checked_json()?;
     let Ok(mut value) = serde_json::from_str::<Value>(&json) else {
-        return encode(&miniz_oxide::deflate::compress_to_vec(json.as_bytes(), 9));
+        return Ok(encode(&miniz_oxide::deflate::compress_to_vec(json.as_bytes(), 9)));
     };
     if let Some(parts) = value.get_mut("parts").and_then(Value::as_array_mut) {
         let db = openecraft_parts::PartsDb::default();
@@ -85,7 +85,7 @@ pub fn code(prj: &Project) -> String {
         }
     }
     // Without the white space that makes the file readable.
-    encode(&miniz_oxide::deflate::compress_to_vec(value.to_string().as_bytes(), 9))
+    Ok(encode(&miniz_oxide::deflate::compress_to_vec(value.to_string().as_bytes(), 9)))
 }
 
 /// The project of a code of [`code`].
@@ -107,9 +107,9 @@ pub fn project(code: &str) -> Result<Project, String> {
 
 /// The share link of a project for the web editor at `editor` (an address, without
 /// what follows `#`).
-pub fn link(editor: &str, prj: &Project) -> String {
+pub fn link(editor: &str, prj: &Project) -> Result<String, String> {
     let base = editor.split('#').next().unwrap_or(editor);
-    format!("{base}#{KEY}={}", code(prj))
+    Ok(format!("{base}#{KEY}={}", code(prj)?))
 }
 
 /// The code in the part of an address after `#` (`#project=…`, also beside other

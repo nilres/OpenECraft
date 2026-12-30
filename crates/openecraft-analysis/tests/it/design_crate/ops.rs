@@ -401,10 +401,14 @@ fn portable_clip_installs_definitions_without_overwriting_local_edits() {
     clip.symbol_defs.push(definition.clone());
     clip.symbols.push(SymbolInst { id: 1, sym: definition.key.clone(), pos: p(10., 10.), ..Default::default() });
     project.symbols.push(openecraft_core::symlib::UserSymbol { name: "Locally edited".into(), ..definition });
+    let function = openecraft_core::parts::FunctionTemplate { symbol: "user:portable".into(), ..Default::default() };
+    clip.parts.push(Part { number: "P1".into(), symbol: "user:portable".into(), plan_symbol: "user:portable".into(), functions: vec![function], ..Default::default() });
     paste(&mut project, 0, &clip, p(40., 40.));
     assert_eq!(project.symbols.len(), 2);
     assert_eq!(project.symbols[0].name, "Locally edited");
     assert_eq!(project.pages[0].symbols[0].sym, "user:portable_import_1");
+    let part = &project.parts[0];
+    assert_eq!([part.symbol.as_str(), &part.plan_symbol, &part.functions[0].symbol], ["user:portable_import_1"; 3]);
     paste(&mut project, 0, &clip, p(80., 40.));
     assert_eq!(project.symbols.len(), 2);
     let restored = Clip::from_text(&clip.to_text()).unwrap();
@@ -1860,4 +1864,30 @@ fn a_paste_into_a_structure_box_keeps_the_numbers_of_the_page() {
     assert!(tag.starts_with("+CAB2-K"), "{tag}");
     assert_eq!(prj.next_tag("", "K"), "-K2");
     assert!(prj.numbering.given.iter().all(|g| g.value != "-K2"), "{:?}", prj.numbering.given);
+}
+
+/// F10.2 PR 2 (E-10-024): a PLC point takes the card of the box it sits in, then of the PLC symbol in the search
+/// direction, then the card placed last.
+#[test]
+fn a_plc_point_adopts_the_card_of_its_box_or_in_the_search_direction() {
+    let mut prj = Project::default();
+    let input = prj.symbol("plc_in").unwrap();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "plc_in".into(), tag: "-A7".into(), label: "I0.0".into(), pos: p(40.0, 80.0), ..Default::default() });
+    let ctx = PlaceCtx { last_plc: HashMap::from([("plc_in".to_string(), "-A1".to_string())]), ..Default::default() };
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &input, p(100.0, 80.0), 0, false).tag, "-A1", "no search direction");
+    prj.pages[0].values.insert(PAGE_SEARCH_DIRECTION.into(), "Left".into());
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &input, p(100.0, 80.0), 0, false).tag, "-A7");
+    assert_eq!(preview_tag(&prj, 0, &input, p(100.0, 80.0)).as_deref(), Some("-A7"));
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &input, p(100.0, 200.0), 0, false).tag, "-A1", "nothing that way");
+    assert_eq!(preview_tag(&prj, 0, &input, p(100.0, 200.0)), None);
+    let b = openecraft_core::device_boxes::add_box(&mut prj, 0, p(120.0, 120.0), p(200.0, 160.0), "", "").unwrap();
+    let tag = prj.pages[0].symbols.iter().find(|s| s.id == b).unwrap().tag.clone();
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &input, p(140.0, 140.0), 0, false).tag, tag);
+    assert_eq!(preview_tag(&prj, 0, &input, p(140.0, 140.0)), Some(tag));
+    // A row of points that runs into the box takes the card of the box there.
+    let next = |x: f32| openecraft_core::placing::next_tag(&prj, 0, &input, p(x, 140.0), "-A1", false);
+    assert_eq!((next(20.0).as_deref(), next(140.0)), (Some("-A1"), None));
+    let given = PlaceCtx { tag_given: true, ..ctx };
+    assert_eq!(new_symbol(&mut prj, 0, &given, &input, p(100.0, 80.0), 0, false).tag, "-A1", "a card given wins");
 }

@@ -680,13 +680,19 @@ fn pane_frame(app: &mut App, ctx: &egui::Context, pane: Pane, events: Vec<egui::
 /// Whether a right click somewhere in `pane` opens a menu.
 fn has_menu(app: &mut App, ctx: &egui::Context, pane: Pane) -> bool {
     (0..4).for_each(|_| _ = pane_frame(app, ctx, pane, vec![]));
-    // A thread makes these rows: a click before they are there finds no menu.
+    // Threads make the rows, of the analysis and its checks or of the library: a click before they are there finds no menu.
+    let waits = |app: &App| {
+        let s = &app.session;
+        !s.analysis_current() || s.checking() || s.analysis.routes_pending || (pane == Pane::Tool(ToolPane::LibraryItems) && app.library_items.listing().is_none())
+    };
     let start = std::time::Instant::now();
-    while pane == Pane::Tool(ToolPane::LibraryItems) && app.library_items.listing().is_none() {
-        assert!(start.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(30)), "the library items are not listed");
+    while waits(app) {
+        assert!(start.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(120)), "the rows of {pane:?} do not come");
         pane_frame(app, ctx, pane, vec![]);
         std::thread::sleep(std::time::Duration::from_millis(10));
     }
+    // The pane asks for its rows while it is drawn and has them in the next frame.
+    (0..2).for_each(|_| _ = pane_frame(app, ctx, pane, vec![]));
     let click = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Secondary, pressed, modifiers: egui::Modifiers::NONE };
     for y in (6..1600).step_by(14) {
         for x in [40., 95., 150., 220., 290., 420., 700.] {
@@ -802,7 +808,7 @@ fn no_menu(pane: Pane) -> Option<&'static str> {
         T::PlcProgram => Some("rows (with a menu) only while the simulation runs"),
         T::ImportPreview => Some("rows (with a menu) only once a file is read"),
         T::ReplayConflicts => Some("rows (with a menu) only for conflicts of the operation journal"),
-        T::Branches => Some("rows (with a menu) only in a project folder"),
+        T::Branches | T::History => Some("rows (with a menu) only in a project folder"),
         T::Git => Some("rows (with a menu) only in a project folder under git"),
         T::DataPortal | T::ProjectServer | T::Vault => Some("rows (with a menu) only once signed in to a server"),
         _ => None,

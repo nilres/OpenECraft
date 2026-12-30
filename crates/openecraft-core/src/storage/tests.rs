@@ -427,12 +427,12 @@ fn an_index_names_its_layout() {
 #[test]
 fn only_a_project_is_split() {
     // Anything the capture does not take is an error, never an empty project.
-    assert!("text".serialize(Capture { skip: &|_| false }).is_err());
-    assert!(vec![1].serialize(Capture { skip: &|_| false }).is_err());
+    assert!("text".serialize(Capture { skip: &|_| false, odd: &RefCell::new(None) }).is_err());
+    assert!(vec![1].serialize(Capture { skip: &|_| false, odd: &RefCell::new(None) }).is_err());
     // A map is the project with fields it does not know (`flatten`): its keys must be text.
-    assert!(BTreeMap::from([(1, 1)]).serialize(Capture { skip: &|_| false }).is_err());
-    assert_eq!(BTreeMap::from([("a", 1), ("b", 2)]).serialize(Capture { skip: &|k| k == "b" }).unwrap().keys().collect::<Vec<_>>(), ["a"]);
-    assert!(demo_project().serialize(Capture { skip: &|_| false }).is_ok());
+    assert!(BTreeMap::from([(1, 1)]).serialize(Capture { skip: &|_| false, odd: &RefCell::new(None) }).is_err());
+    assert_eq!(BTreeMap::from([("a", 1), ("b", 2)]).serialize(Capture { skip: &|k| k == "b", odd: &RefCell::new(None) }).unwrap().keys().collect::<Vec<_>>(), ["a"]);
+    assert!(demo_project().serialize(Capture { skip: &|_| false, odd: &RefCell::new(None) }).is_ok());
 }
 
 #[test]

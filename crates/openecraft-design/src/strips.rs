@@ -8,6 +8,8 @@ use crate::netlist::{PinRef, pin_designation, Netlist};
 use crate::parts::FnKind;
 use crate::symbols::Func;
 
+pub mod own_parts;
+
 /// A terminal of a strip as placed in the schematic.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Terminal {
@@ -55,6 +57,38 @@ pub fn strip_tags(prj: &Project) -> Vec<String> {
     v.sort_by(|a, b| natural_cmp(a, b));
     v.dedup();
     v
+}
+
+/// How many designations of terminals and spare terminals each strip of the project ([`strip_tags`]) has to be marked with:
+/// the elements of its [`strip_layout`] that are terminals, counted without looking up their parts.
+pub fn marked_terminals(prj: &Project) -> std::collections::HashMap<String, usize> {
+    let table = prj.symbol_table();
+    let terminal = |s: &&SymbolInst| !s.tag.is_empty() && table.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal);
+    let mut out: std::collections::HashMap<String, usize> = prj.strips.keys().map(|tag| (tag.clone(), 0)).collect();
+    for s in prj.pages.iter().flat_map(|p| &p.symbols).filter(terminal) {
+        if !out.contains_key(s.tag.as_str()) {
+            out.insert(s.tag.clone(), 0);
+        }
+    }
+    let lists = terminals_where(prj, |tag| out.contains_key(tag));
+    for (strip, count) in &mut out {
+        let list = lists.get(strip).map_or(&[][..], Vec::as_slice);
+        let on: Vec<Option<u64>> = (0..list.len()).map(|i| base_of(prj, list, i)).collect();
+        // As in `terminal_elements`: the bottom terminals, then those on a block that is not there.
+        let mut bases = std::collections::HashSet::new();
+        for (t, _) in list.iter().zip(&on).filter(|(_, b)| b.is_none()) {
+            bases.insert(t.id);
+            *count += usize::from(!(if t.level > 1 { &t.label } else { &t.key }).is_empty());
+        }
+        for (t, b) in list.iter().zip(&on) {
+            if b.is_some_and(|b| !bases.contains(&b)) {
+                bases.insert(t.id);
+                *count += usize::from(!t.label.is_empty());
+            }
+        }
+        *count += prj.strips.get(strip).map_or(0, |d| d.spares as usize);
+    }
+    out
 }
 
 /// The terminal a symbol is, on any page; none for another symbol.
@@ -851,10 +885,10 @@ pub const END_PLATE_WIDTH: f32 = 1.5;
 /// Symbol of protective earth terminals.
 pub const PE_SYMBOL: &str = "term_pe";
 
-/// A symbol of protective earth terminals: [`PE_SYMBOL`] or a symbol of a national set
-/// drawn like it (the square PE terminal of the Swiss set).
-pub fn is_pe_symbol(sym: &str) -> bool {
-    crate::symbols::iec_equivalent(sym).unwrap_or(sym) == PE_SYMBOL
+/// A symbol of protective earth terminals: [`PE_SYMBOL`], a symbol of a national set drawn like it or a copy of one in
+/// the project ([`Project::origin_symbol`]).
+pub fn is_pe_symbol(prj: &Project, sym: &str) -> bool {
+    prj.origin_symbol(sym) == PE_SYMBOL
 }
 
 /// A protective earth terminal part (tech data `Terminal type: PE`).
@@ -884,6 +918,18 @@ pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<std:
     let mut parts = terminal_parts(prj, strip);
     let k = parts.iter().position(|p| is_pe_part(p) == pe).unwrap_or(0);
     (k < parts.len()).then(|| parts.swap_remove(k))
+}
+
+/// The part of its own of terminal symbol `s`: the one its function names among those of the strip
+/// (`function.part_number`). None for a terminal that takes the part of the strip ([`terminal_part`]).
+fn own_part<'a>(prj: &'a Project, s: &SymbolInst) -> Option<std::borrow::Cow<'a, Part>> {
+    let number = s.values.contains_key(own_parts::PART_NUMBER).then(|| s.selected_part_number(prj)).flatten()?;
+    part_by_number(prj, number)
+}
+
+/// The part of terminal symbol `s`: its own, else that of its strip.
+pub fn part_of_terminal<'a>(prj: &'a Project, s: &SymbolInst) -> Option<std::borrow::Cow<'a, Part>> {
+    own_part(prj, s).or_else(|| terminal_part(prj, &s.tag, is_pe_symbol(prj, &s.sym)))
 }
 
 fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
@@ -998,8 +1044,13 @@ pub fn strip_length(prj: &Project, strip: &str) -> f32 {
 /// strip; else it starts a block of its own without a terminal on level 1
 /// ([`Element::bottom_free`]).
 fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
-    let element = |kind, pe, number:Option<&str>| {
-        let part = number.and_then(|n|part_by_number(prj,n)).or_else(||terminal_part(prj, strip, pe));
+    terminal_blocks(prj, strip).0
+}
+
+/// [`terminal_elements`] and the symbol ids of the terminals at the bottom of the first of them; the
+/// spare terminals after those have none.
+fn terminal_blocks(prj: &Project, strip: &str) -> (Vec<Element>, Vec<u64>) {
+    let element = |kind, part: Option<std::borrow::Cow<'_, Part>>| {
         let width = part.as_ref().and_then(|p| p.size()).map(|s| s[0]).unwrap_or(TERMINAL_WIDTH);
         Element { kind, part: part.map(|p| p.number.clone()).unwrap_or_default(), width, levels: Vec::new(), bottom_free: false }
     };
@@ -1011,18 +1062,17 @@ fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
     let mut max = 0u32;
     for (t, _) in list.iter().zip(&on).filter(|(_, b)| b.is_none()) {
         let symbol = &prj.pages[t.page].symbols[t.sym];
-        let pe = is_pe_symbol(&symbol.sym);
         max = max.max(t.label.parse().unwrap_or(0));
-        let number = symbol.values.contains_key("function.part_number").then(|| symbol.selected_part_number(prj)).flatten();
+        let part = part_of_terminal(prj, symbol);
         bases.push(t.id);
         if t.level > 1 {
-            let mut block = element(ElementKind::Terminal(t.label.clone()), pe, number);
+            let mut block = element(ElementKind::Terminal(t.label.clone()), part);
             block.levels.push((t.level, t.key.clone()));
             block.bottom_free = true;
             out.push(block);
             continue;
         }
-        out.push(element(ElementKind::Terminal(t.key.clone()), pe, number));
+        out.push(element(ElementKind::Terminal(t.key.clone()), part));
     }
     for (t, b) in list.iter().zip(&on) {
         let Some(b) = *b else { continue };
@@ -1031,7 +1081,7 @@ fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
             Some(i) => out[i].levels.push((t.level, t.key.clone())),
             // Blocks that name each other in a circle: each stands alone.
             None => {
-                let mut block = element(ElementKind::Terminal(t.label.clone()), false, None);
+                let mut block = element(ElementKind::Terminal(t.label.clone()), terminal_part(prj, strip, false));
                 block.levels.push((t.level, t.key.clone()));
                 block.bottom_free = true;
                 bases.push(t.id);
@@ -1041,9 +1091,9 @@ fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
     }
     let spares = prj.strips.get(strip).map(|d| d.spares).unwrap_or(0);
     for i in 1..=spares {
-        out.push(element(ElementKind::Spare((max + i).to_string()), false,None));
+        out.push(element(ElementKind::Spare((max + i).to_string()), terminal_part(prj, strip, false)));
     }
-    out
+    (out, bases)
 }
 
 /// Why a jumper cannot be fitted as planned.
@@ -1306,7 +1356,7 @@ pub fn rail_groups(prj: &Project) -> Vec<Vec<(String, String)>> {
     let mut boards: std::collections::BTreeMap<String, Vec<(String, String)>> = std::collections::BTreeMap::new();
     for strip in prj.strips.iter().filter(|(_, d)| d.pe_rail).map(|(s, _)| s) {
         for t in terminals(prj, strip) {
-            if is_pe_symbol(&prj.pages[t.page].symbols[t.sym].sym) {
+            if is_pe_symbol(prj, &prj.pages[t.page].symbols[t.sym].sym) {
                 boards.entry(rail_board(prj, strip)).or_default().push((strip.clone(), t.key));
             }
         }
@@ -1316,7 +1366,7 @@ pub fn rail_groups(prj: &Project) -> Vec<Vec<(String, String)>> {
 
 /// The PE terminal `key` of `strip` lies on the mounting rail of its board.
 pub fn on_rail(prj: &Project, strip: &str, key: &str) -> bool {
-    prj.strips.get(strip).is_some_and(|d| d.pe_rail) && terminals(prj, strip).iter().any(|t| t.key == key && is_pe_symbol(&prj.pages[t.page].symbols[t.sym].sym))
+    prj.strips.get(strip).is_some_and(|d| d.pe_rail) && terminals(prj, strip).iter().any(|t| t.key == key && is_pe_symbol(prj, &prj.pages[t.page].symbols[t.sym].sym))
 }
 
 /// The terminals each jumper of all strips joins ([`chains`]): (strip, terminal keys), the keys
@@ -1558,6 +1608,11 @@ fn undrawn_panel_terminals(prj: &Project, tag: &str, number: &str, layout: &[Ele
         .len()
 }
 
+/// How many terminals of strip `tag` with the blocks `layout` have the part `number`.
+fn uses(prj: &Project, tag: &str, number: &str, layout: &[Element]) -> usize {
+    layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && e.part == number).count() + undrawn_panel_terminals(prj, tag, number, layout)
+}
+
 /// The parts a device is made of and how many of each, as the bill of materials counts
 /// them: a terminal strip (`strip`, see [`is_strip`]) its terminal parts as often as its
 /// layout uses them, its end brackets, end plates and jumpers (busbars in metres), other
@@ -1585,7 +1640,7 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
             continue;
         }
         // Terminal parts as often as the strip layout uses them (PE terminals their own part), other parts once.
-        let used = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && e.part == r.number).count() + undrawn_panel_terminals(prj, tag, &r.number, &layout);
+        let used = uses(prj, tag, &r.number, &layout);
         let terminal_part = !layout.is_empty() && part_by_number(prj, &r.number).is_some_and(|p| is_terminal_part(&p));
         let per_device = if r.total { 1 } else if used > 0 || terminal_part { used } else { 1 };
         if per_device > 0 {

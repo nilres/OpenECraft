@@ -813,3 +813,33 @@ fn the_macro_of_a_part_is_stored() {
     let plain = Part { eplan_variants: vec![serde_json::json!({ "symbol": "S" }).into()], ..part("PLAIN.1") };
     assert!(!serde_json::to_string(&split_models(&plain).1).unwrap().contains("native_macro"));
 }
+
+#[test]
+fn the_choices_among_the_symbol_variants_are_stored() {
+    let variant = |key: &str| serde_json::json!({ "symbol": { "key": key, "pins": [{ "label": "1" }] } }).into();
+    let mut full = Part { eplan_variants: vec![variant("a"), variant("b")], ..part("CHOICE.1") };
+    assert!(full.set_default_eplan_variant("b") && full.remove_eplan_variant("a"));
+    for mut store in stores() {
+        store.put_parts("u", vec![full.clone()]).unwrap();
+        let read = store.get("CHOICE.1").unwrap().unwrap();
+        assert_eq!((read.eplan_variants, read.eplan_choices), (full.eplan_variants.clone(), full.eplan_choices.clone()));
+    }
+}
+
+/// Parts stored with the EPLAN code of a manufacturer and parts with its name are one
+/// value of the filter in every storage, and stay stored as they are.
+#[test]
+fn a_code_and_the_name_of_a_manufacturer_are_one_value() {
+    for mut store in stores() {
+        let made = |number: &str, maker: &str| Part { manufacturer: maker.into(), ..part(number) };
+        store.put_parts("alice", vec![made("T.1", "PXC"), made("T.2", "Phoenix Contact"), made("T.3", "ABB")]).unwrap();
+        let q = PartQuery { manufacturer: Some("Phoenix Contact".into()), limit: Some(10), ..Default::default() };
+        let r = store.search(&q).unwrap();
+        assert_eq!(r.parts.iter().map(|p| (p.number.as_str(), p.manufacturer.as_str())).collect::<Vec<_>>(), [("T.1", "PXC"), ("T.2", "Phoenix Contact")]);
+        let makers = &r.facet("manufacturer").unwrap().values;
+        assert!(makers.iter().any(|v| v.value == "Phoenix Contact" && v.count == 2) && !makers.iter().any(|v| v.value == "PXC"), "{makers:?}");
+        for (word, limit) in [("pxc", None), ("phoenix", None), ("pxc", Some(10)), ("phoenix", Some(10))] {
+            assert_eq!(store.list(&PartQuery { q: Some(word.into()), limit, ..Default::default() }).unwrap().0, 2, "{word} {limit:?}");
+        }
+    }
+}

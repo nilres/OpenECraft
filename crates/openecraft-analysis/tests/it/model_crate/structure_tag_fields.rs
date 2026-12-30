@@ -17,10 +17,13 @@ use serde_json::Value;
 
 /// Fields that look like a tag by their name and are none (or are text on purpose).
 const NOT_VISITED: &[(&str, &str)] = &[
+    ("UnknownValue.at", "the way to a value by ids, part numbers and pins, no device tag"),
     ("ObjectName.name", "the own part of a tag in the store form only: rows made when a project is written, never in memory"),
     ("ObjectName.verbatim", "a tag in the store form only: rows made when a project is written, never in memory"),
     ("Rowless.devices", "tags of ids without a row, made while a file is read and never kept"),
     ("PlcCard.device", "description of the module, not a device tag"),
+    ("Print.device", "the place of a device in the box of a generated page, a number as text"),
+    ("Print.cable", "the place of a cable in the box of a generated page, a number as text"),
     ("Station.device", "description of the head, not a device tag"),
     ("PortRef.device_name", "names a bus port that does not exist, as the file wrote it; one that exists is referred to by its ID"),
     ("Dock.to", "property key of a placed text"),
@@ -30,6 +33,7 @@ const NOT_VISITED: &[(&str, &str)] = &[
     ("UserSymbol.letter", "letters of new tags, not a tag"),
     ("Feedback.item", "record of the workshop as it came in"),
     ("PageTable.tag_pages", "pages of the devices a report graphic names, made again with the report and never stored"),
+    ("PageTable.full_rows", "rows of a report table with the full tags, as printed: made again with the report, or kept with a page that is fixed"),
     ("PageTable.mains", "main functions of the devices a report table links, made again with the report and never stored"),
     ("Bond.a", "bonding point by name (earth terminal, enclosure, outline, carrier), not a device"),
     ("Bond.b", "bonding point by name (earth terminal, enclosure, outline, carrier), not a device"),

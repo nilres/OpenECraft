@@ -2,8 +2,9 @@
 //! search of the parts server. Shared by the server and its clients, so a search or
 //! an update check gives the same result everywhere.
 
-use crate::access::{Access, Grant, Identity, Policy, Right, Subject, SERVER};
+use crate::access::{matches, Access, Grant, Identity, Policy, Right, Subject, SERVER};
 use crate::api::PartQuery;
+use crate::tidy::{manufacturer_name, other_manufacturer, shown_manufacturer, MANUFACTURERS};
 use crate::{natural_cmp, Part, TopGroup};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -238,6 +239,21 @@ impl Right for PartsRight {
 
     fn server_wide(self) -> bool {
         matches!(self, PartsRight::Read | PartsRight::Administer)
+    }
+
+    /// The code and the name of a manufacturer are one scope (`SIE` and `Siemens`). A scope
+    /// with wildcards gives rights only on what it matches as written, but takes them away
+    /// from a manufacturer it matches by either.
+    fn same_scopes(scope: &str, deny: bool) -> Vec<String> {
+        if !scope.contains(['*', '?']) {
+            return other_manufacturer(scope).map(str::to_string).into_iter().collect();
+        }
+        let one_of = |(c, n): &(&'static str, &'static str)| match (matches(scope, c), matches(scope, n)) {
+            (true, false) => Some(n.to_string()),
+            (false, true) => Some(c.to_string()),
+            _ => None,
+        };
+        if deny { MANUFACTURERS.iter().filter_map(one_of).collect() } else { Vec::new() }
     }
 }
 
@@ -571,7 +587,7 @@ pub fn facet_value(part: &Part, facet: &str) -> String {
         "top_group" => format!("{:?}", part.top_group),
         "group" => part.group.clone(),
         "subgroup" => part.subgroup.clone(),
-        "manufacturer" => part.manufacturer.clone(),
+        "manufacturer" => shown_manufacturer(&part.manufacturer).to_string(),
         "catalog" => part.catalog.clone(),
         "lifecycle" => format!("{:?}", part.lifecycle),
         _ => String::new(),
@@ -596,6 +612,11 @@ impl PartQuery {
         self.matches_except(part, Skip::None)
     }
 
+    /// The filter by manufacturer, a code and its name the same one.
+    fn matches_maker(&self, p: &Part) -> bool {
+        self.manufacturer.as_deref().is_none_or(|m| shown_manufacturer(p.manufacturer.trim()).eq_ignore_ascii_case(shown_manufacturer(m.trim())))
+    }
+
     fn matches_except(&self, p: &Part, skip: Skip) -> bool {
         let text = self.q.as_deref().unwrap_or("");
         if !text.split_whitespace().all(|w| p.matches_text(w)) {
@@ -604,7 +625,7 @@ impl PartQuery {
         let facet = |name: &str, value: &str, filter: &Option<String>| skip == Skip::Facet(name) || eq(value, filter);
         if !(facet("group", &p.group, &self.group)
             && facet("subgroup", &p.subgroup, &self.subgroup)
-            && facet("manufacturer", &p.manufacturer, &self.manufacturer)
+            && (skip == Skip::Facet("manufacturer") || self.matches_maker(p))
             && facet("catalog", &p.catalog, &self.catalog))
         {
             return false;
@@ -643,13 +664,14 @@ impl PartQuery {
             && self.changed_since.is_none_or(|r| p.revision > r)
     }
 
-    /// The facet and attribute filters, with the attributes of the part already read:
+    /// The facet and attribute filters, with the attributes of the part and whether it is of
+    /// the manufacturer ([`Self::matches_maker`]) already read:
     /// together with [`Self::matches_base`] the same as [`Self::matches_except`].
-    fn matches_facets(&self, p: &Part, attrs: &[(String, String)], skip: Skip) -> bool {
+    fn matches_facets(&self, p: &Part, attrs: &[(String, String)], maker: bool, skip: Skip) -> bool {
         let facet = |name: &str, value: &str, filter: &Option<String>| skip == Skip::Facet(name) || eq(value, filter);
         if !(facet("group", &p.group, &self.group)
             && facet("subgroup", &p.subgroup, &self.subgroup)
-            && facet("manufacturer", &p.manufacturer, &self.manufacturer)
+            && (skip == Skip::Facet("manufacturer") || maker)
             && facet("catalog", &p.catalog, &self.catalog))
         {
             return false;
@@ -670,7 +692,7 @@ impl PartQuery {
     fn compare(&self, a: &Part, b: &Part) -> std::cmp::Ordering {
         match self.sort {
             Sort::Number => natural_cmp(&a.number, &b.number),
-            Sort::Manufacturer => a.manufacturer.to_lowercase().cmp(&b.manufacturer.to_lowercase()).then(natural_cmp(&a.number, &b.number)),
+            Sort::Manufacturer => shown_manufacturer(&a.manufacturer).to_lowercase().cmp(&shown_manufacturer(&b.manufacturer).to_lowercase()).then(natural_cmp(&a.number, &b.number)),
             Sort::Description => a.description.to_lowercase().cmp(&b.description.to_lowercase()).then(natural_cmp(&a.number, &b.number)),
             Sort::Price => a.price.total_cmp(&b.price).then(natural_cmp(&a.number, &b.number)),
             Sort::Modified => a.modified.cmp(&b.modified).then(natural_cmp(&a.number, &b.number)),
@@ -696,7 +718,7 @@ impl PartQuery {
         hits.sort_by_cached_key(|p| {
             let first = match self.sort {
                 Sort::Number => First::None,
-                Sort::Manufacturer => First::Text(p.manufacturer.to_lowercase()),
+                Sort::Manufacturer => First::Text(shown_manufacturer(&p.manufacturer).to_lowercase()),
                 Sort::Description => First::Text(p.description.to_lowercase()),
                 Sort::Price => First::Price(price(p.price)),
                 Sort::Modified => First::Time(p.modified),
@@ -732,7 +754,7 @@ impl PartQuery {
                 // The attributes only of the parts the text and the numbers keep.
                 self.matches_base(p) && {
                     let attrs = if self.attributes.is_empty() { Vec::new() } else { search_attributes(p, has(i)) };
-                    self.matches_facets(p, &attrs, Skip::None)
+                    self.matches_facets(p, &attrs, self.matches_maker(p), Skip::None)
                 }
             })
             .map(|(_, p)| p)
@@ -756,8 +778,9 @@ impl PartQuery {
         // a search without filters that is every part.
         let base: Vec<bool> = parts.iter().map(|p| self.matches_base(p)).collect();
         let attrs: Vec<Vec<(String, String)>> = parts.iter().zip(&base).enumerate().map(|(i, (p, &b))| if b { search_attributes(p, has(i)) } else { Vec::new() }).collect();
-        let (base, attrs) = (&base, &attrs);
-        let matching = |skip: Skip| -> Vec<usize> { (0..parts.len()).filter(|&i| base[i] && self.matches_facets(&parts[i], &attrs[i], skip)).collect() };
+        let makers: Vec<bool> = parts.iter().map(|p| self.matches_maker(p)).collect();
+        let (base, attrs, makers) = (&base, &attrs, &makers);
+        let matching = |skip: Skip| -> Vec<usize> { (0..parts.len()).filter(|&i| base[i] && self.matches_facets(&parts[i], &attrs[i], makers[i], skip)).collect() };
         let hit_index = matching(Skip::None);
         let mut hits: Vec<&Part> = hit_index.iter().map(|&i| &parts[i]).collect();
         self.sort(&mut hits);
@@ -861,6 +884,18 @@ pub fn content(part: &Part) -> Part {
     Part { revision: 0, modified: 0, ..part.clone() }
 }
 
+/// [`content`] as the update check compares it: a manufacturer by its name, so that a part
+/// stored with its code is no other version.
+fn compared(part: &Part) -> Part {
+    let mut p = content(part);
+    for field in [&mut p.manufacturer, &mut p.supplier] {
+        if let Some(name) = manufacturer_name(field) {
+            *field = name.to_string();
+        }
+    }
+    p
+}
+
 /// Why a local part should be updated from the server.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum UpdateKind {
@@ -896,9 +931,10 @@ pub struct PartUpdate {
 
 /// The server version of a part with the rated voltage and current of the local part
 /// where the server has none (a portal without technical data, such as the EPLAN Data
-/// Portal, publishes a new revision without them). The update check and the update
-/// both compare and replace with this version.
-fn inherit_rating(remote: &Part, local: &Part) -> Part {
+/// Portal, publishes a new revision without them) and with the symbol variants chosen
+/// and removed locally. The update check and the update both compare and replace with
+/// this version.
+fn keep_local(remote: &Part, local: &Part) -> Part {
     let mut part = remote.clone();
     if part.voltage.trim().is_empty() {
         part.voltage = local.voltage.clone();
@@ -906,6 +942,7 @@ fn inherit_rating(remote: &Part, local: &Part) -> Part {
     if part.current.trim().is_empty() {
         part.current = local.current.clone();
     }
+    part.keep_eplan_choices(local);
     part
 }
 
@@ -922,7 +959,7 @@ pub fn check_updates(local: &[Part], remote: &[Part]) -> Vec<PartUpdate> {
             None => {}
             Some(r) => {
                 let newer = l.revision == 0 || r.revision > l.revision;
-                if newer && content(l) != content(&inherit_rating(r, l)) {
+                if newer && compared(l) != compared(&keep_local(r, l)) {
                     let kind = match r.lifecycle {
                         Lifecycle::Active => UpdateKind::Changed,
                         Lifecycle::PhaseOut => UpdateKind::PhaseOut,
@@ -940,12 +977,13 @@ pub fn check_updates(local: &[Part], remote: &[Part]) -> Vec<PartUpdate> {
 /// Replaces the local parts that have an update with the server version. Returns the
 /// number of replaced parts; removed parts are kept. A rated voltage or current entered
 /// locally is kept where the server version has none (a portal without technical data,
-/// such as the EPLAN Data Portal, publishes a new revision without them).
+/// such as the EPLAN Data Portal, publishes a new revision without them), and so are the
+/// default and the removals among the symbol variants.
 pub fn apply_updates(local: &mut [Part], remote: &[Part], updates: &[PartUpdate]) -> usize {
     let mut n = 0;
     for u in updates.iter().filter(|u| u.kind != UpdateKind::Removed) {
         if let (Some(l), Some(r)) = (local.iter_mut().find(|p| p.number == u.number), remote.iter().find(|p| p.number == u.number)) {
-            *l = inherit_rating(r, l);
+            *l = keep_local(r, l);
             n += 1;
         }
     }

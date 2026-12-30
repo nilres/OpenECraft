@@ -12,7 +12,7 @@
 use crate::archive::{text, Edz, EdzFile};
 use openecraft_i18n::tr;
 use openecraft_parts::portal::AttachmentKind;
-use openecraft_parts::{Component, Mesh3d, Part, RestrictedArea, Restriction, TopGroup};
+use openecraft_parts::{Component, Manufacturers, Mesh3d, Part, RestrictedArea, Restriction, TopGroup};
 use serde_json::json;
 
 /// Reads a STEP model without the products whose name the filter accepts
@@ -241,14 +241,20 @@ fn kind(name: &str) -> Option<AttachmentKind> {
     }
 }
 
-/// Reads an enclosure package; a macro without bodies leaves the 3D model to the STEP
-/// file, read with `step` (none: the STEP file is only kept as a file of the part).
-pub fn read(bytes: &[u8], step: Option<StepReader>) -> Result<Edz, String> {
+/// The path in a ZIP archive is a bill of materials: the archive is an enclosure package.
+pub(crate) fn is_bill_of_materials(path: &str) -> bool {
+    let name = crate::archive::file_name(path).to_lowercase();
+    name.ends_with(".csv") && name.contains("bill")
+}
+
+/// Reads an enclosure package (chosen by [`crate::zipped::read`]); a macro without
+/// bodies leaves the 3D model to the STEP file, read with `step` (none: the STEP file is only kept as a file of the part).
+pub(crate) fn read(bytes: &[u8], step: Option<StepReader>, makers: &Manufacturers) -> Result<Edz, String> {
     let files: Vec<(String, Vec<u8>)> = openecraft_core::zip::read_zip(bytes)?.into_iter().map(|(path, data)| (path.replace('\\', "/"), data)).collect();
     let lower = |path: &str| file_name(path).to_lowercase();
     let bom = files
         .iter()
-        .find(|(p, _)| lower(p).ends_with(".csv") && lower(p).contains("bill"))
+        .find(|(p, _)| is_bill_of_materials(p))
         .ok_or_else(|| tr("The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)").to_string())?;
     let rows = rows(&text(&bom.1));
     if rows.is_empty() {
@@ -256,6 +262,7 @@ pub fn read(bytes: &[u8], step: Option<StepReader>) -> Result<Edz, String> {
     }
     let ema = files.iter().find(|(p, _)| lower(p).ends_with(".ema")).map(|(_, d)| text(d));
     let (prefix, maker) = ema.as_deref().map(manufacturer).unwrap_or_default();
+    let maker = maker.or_else(|| prefix.clone()).map(|m| makers.known(&m).map(str::to_string).unwrap_or(m)).unwrap_or_default();
     let number = |n: &str| prefix.as_ref().map_or_else(|| n.to_string(), |p| format!("{p}.{n}"));
     let configuration = files.iter().find(|(p, _)| lower(p) == "configurationid.txt").map(|(_, d)| text(d).trim().to_string()).filter(|c| !c.is_empty());
     let part = |row: &Row| {
@@ -263,7 +270,7 @@ pub fn read(bytes: &[u8], step: Option<StepReader>) -> Result<Edz, String> {
             number: number(&row.number),
             type_number: row.number.clone(),
             order_number: row.number.clone(),
-            manufacturer: maker.clone().or_else(|| prefix.clone()).unwrap_or_default(),
+            manufacturer: maker.clone(),
             description: row.description.clone(),
             top_group: TopGroup::Mechanics,
             ..Part::default()

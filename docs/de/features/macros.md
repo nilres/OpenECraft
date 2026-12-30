@@ -73,6 +73,17 @@ platziert oder, wenn es eine ganze Seite enthält, eine neue Seite nach `page`. 
 gibt `make_macro` ein Makro als JSON zurück, und `insert_macro` nimmt es oder eine
 Bibliothek als Text.
 
+**Makroprojekte:** Ein Projekt mit der Projekteigenschaft **Makroprojekt** enthält
+Makros zum Erzeugen. Jeder Makrokasten einer Zeichnungsseite ist ein Fenstermakro, jede
+Seite mit der Seiteneigenschaft **Makro: Name** ein Seitenmakro; Makrokästen eines
+Namens sind seine Varianten und Darstellungsarten (einpolig aus einem Makrokasten auf
+einer Übersichtsseite oder mit `representation`). **Makros erzeugen**
+(*Einfügen › Makros*) erzeugt sie alle in die Makrobibliothek; der Befehl
+`generate_macros` gibt sie zurück, das Kommandozeilenwerkzeug `generate_macro_files`
+(`folder`) schreibt eine Makrodatei je Makro, und `define_macro_box` macht Elemente
+einer Seite zu einem Makrokasten (`ids`, `name`, `variant`, `representation`). Eine
+zweimal definierte Variante oder Darstellungsart wird abgelehnt.
+
 **Darstellungsarten:** Ein Makro kann mehrpolige, einpolige, Montageplan- und
 Vorplanungselemente enthalten. Auf einer Übersichtsseite platziert zeichnet es seine
 einpoligen Elemente, auf einem Montageplan seine Elemente des Montageplans, in einem
@@ -238,8 +249,58 @@ ihrer Regel fest: `on`, `off` (mit allem darunter) oder `detached` (die Seite ge
 `show_component_tree` mit `instance` zeigt eine vollständig, und `delete_config_instance`
 löscht sie. `update_macro` übernimmt eine neuere Fassung eines ihrer Makros in das Projekt.
 Die Prüfung der Projektdaten nennt ein fehlendes Makro, eine festgelegte Komponente, die es
-nicht mehr gibt, und eine Seite, deren Konfiguration nicht mehr existiert. Seiten werden aus
-einer Konfiguration noch nicht erzeugt.
+nicht mehr gibt, und eine Seite, deren Konfiguration nicht mehr existiert.
+
+`generate_configuration` (`instance`) fügt für jede Komponente, deren Makro eine Seite ist,
+eine Seite ein, in ihrer Reihenfolge, mit ihren Strukturkennzeichen und im Abschnitt der
+Konfiguration. Nach einer Änderung lässt ein weiterer Lauf die Seiten folgen, als ein
+Rückgängig-Schritt: Er fügt ein, was fehlt, ändert eine Seite, deren Werte, Makro oder
+Strukturkennzeichen sich geändert haben, an Ort und Stelle, mit ihren Kennzeichen und den
+Drähten, die woandershin führen, und löscht eine Seite, deren Komponente weg oder
+ausgeschaltet ist, mit den Betriebsmitteln und Kabeln, die nur sie hatte. Was Sie auf eine
+Seite gezeichnet haben, bleibt bei einer Änderung. Ein Symbol, ein Text oder die
+Seitenbeschreibung, die Sie geändert oder gelöscht haben, bleibt so, während der Rest der Seite
+folgt, und jeder Lauf listet es auf. Eine Seite bleibt als Ganzes, wie sie ist, und wird mit dem
+Grund aufgelistet, wenn Sie einen Draht, eine Grafik oder die Zugehörigkeit eines Symbols zu
+seinem Betriebsmittel geändert haben, wenn die neue Zeichnung ein geändertes Symbol oder einen
+geänderten Text nicht hat oder anders verbinden würde, wenn sie freigegeben oder durch eine
+Projektoption ausgeschaltet ist, wenn ein verdrahteter Anschluss wegfiele oder wenn sie gelöscht
+würde und etwas enthält, das Sie gezeichnet oder geändert haben. Mit `dry_run` listet der Befehl
+nur auf, was ein Lauf tun würde.
+
+Über jeden Eintrag der Liste entscheiden Sie. `replace` von `generate_configuration` nennt, was
+wieder wie erzeugt sein soll: IDs von Seiten, Symbolen und Texten oder die Einträge, wie sie
+aufgelistet sind. Der Lauf überschreibt dann Ihre Änderungen und listet in `replaced` auf, was
+da war; eine als Ganzes genannte Seite bekommt alles zurück, was auf ihr geändert wurde, auch
+Drähte und Grafiken, und eine, deren Komponente weg ist, wird mit dem gelöscht, was Sie darauf
+gezeichnet haben, außer sie hat auch Kommentare, Referenzzeichnungen oder etwas, das Sie aus dem
+Erzeugten herausgenommen haben. Eine freigegebene Seite und eine, auf der ein von Ihnen gezeichneter Draht
+seinen Anschluss verlöre, bleiben trotzdem und werden mit dem Grund aufgelistet.
+`detach_generated` (`objects`, ebenso genannt) tut das Gegenteil: Ein Symbol, ein Text, eine
+Beschreibung oder eine Seite gehört von da an Ihnen, und kein Lauf listet, ändert oder zeichnet
+sie wieder. Die Komponente einer solchen Seite wird auf `detached` festgelegt.
+
+Der Prüflauf *Seiten der Konfigurationen* findet Konfigurationen
+mit veralteten Seiten und fehlerhafte Regeln.
+Nummerieren ist keine solche Änderung, und von Ihnen geänderte Strukturkennzeichen bleiben,
+während der Rest folgt. Auch Daten eines Betriebsmittels oder Kabels, die Sie geändert haben,
+bleiben. Eine fehlerhafte Komponente wird aufgelistet, die anderen werden erzeugt.
+Eine gelöschte Seite kommt mit dem nächsten Lauf wieder; legen Sie ihre Komponente auf `off`
+fest, um sie wegzulassen. `made_by` gibt die Konfiguration und den Pfad der Komponente einer
+solchen Seite, ihrer Elemente und ihrer Betriebsmittel an. `delete_config_instance` braucht
+`pages`, wenn es erzeugte Seiten gibt: `keep` macht sie zu eigenen Seiten, `delete` löscht sie
+außer denen von Komponenten mit `detached`.
+
+**Im Editor** leistet dasselbe die Karte *Konfigurationen* des Konfigurators (*Projektdaten ›
+Konfigurator…*). Wählen Sie ein Makro mit Komponenten, aus der Makrobibliothek oder aus dem
+Projekt, und *Neue Konfiguration*. Seine Parameter sind Felder, und jede Komponente hat einen
+Schalter, der sie auf ein oder aus festlegt; der Pfeil daneben lässt wieder ihre Regel
+entscheiden. *Plan anzeigen* listet die Seiten auf, die *Erzeugen* einfügen, ändern und löschen
+würde, und was bleibt, mit dem Grund: *Ersetzen* erzeugt und überschreibt, was dort von Hand
+geändert wurde, *Zu meinem machen* nimmt es aus dem Erzeugten heraus. Jedes davon ist ein
+Rückgängig-Schritt. Seiten, die ein anderer Benutzer eines geteilten Projekts gesperrt hat,
+bleiben, wie sie sind. Das Beispielprojekt *20 · Pumpstation aus einer Konfiguration*
+(`configured_pump_station`) zeigt es.
 
 **EPLAN-Makros**: Eine Fenstermakrodatei (`.ema`, `.ems`), in der Symbolbibliothek geöffnet
 oder mit `import_ema` gelesen, ergibt ein Makro je Darstellungsart. Seine Varianten A, B, …
@@ -269,6 +330,19 @@ hinzukommen oder entfernt werden. Eine erzeugte Seite und ihre Elemente nennen i
 Der Befehl `made_by` gibt die Regel einer Seite (`page`), eines Elements (`id`) oder eines
 Betriebsmittels (`device`) an oder alles, was eine Regel erzeugt hat (`rule`). Eine Kopie
 einer solchen Seite ist eine eigene Seite.
+
+`convert_configurator` (`library`, `name`) macht aus dem Konfigurator eine Konfiguration
+(oben), als ein Rückgängig-Schritt: Eine Option wird ein Parameter, eine Regel eine Komponente
+mit dem Schlüssel der Regel, ihre Bedingung das `enable` dieser Komponente. Die erzeugten
+Seiten bleiben, wie sie sind, mit allem, was darauf gezeichnet oder geändert wurde, und gehören
+zur Konfiguration; `generate_configuration` hat danach nur dann etwas zu tun, wenn auch *Seiten
+erzeugen* etwas zu tun gehabt hätte. Eine Option, deren Name kein Wort der Formatsprache ist,
+bekommt einen neuen (`STARTER` wird `starter`), den die Antwort auflistet. Optionen, die die
+Bedingung einer Projektoption liest, bleiben neben den Parametern; die Seiten ändern sie nicht
+mehr. Nichts wird umgewandelt, und die Gründe werden genannt, wenn ein Makro fehlt, eine
+erzeugte Seite freigegeben ist oder ihre Regel nicht nennt oder eine Regel oder Option in einer
+Konfiguration etwas anderes bedeuten würde (zum Beispiel ein Wert mit geschweiften Klammern).
+Die Schaltfläche *In eine Konfiguration umwandeln* unter den Regeln tut es mit der Makrobibliothek des Editors.
 
 ## Bearbeiten in Tabellen
 

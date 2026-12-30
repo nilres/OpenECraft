@@ -473,7 +473,7 @@ Gives the item numbers of the project's symbols or function definitions a number
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	방의 연간 주광을 위해 부지에 한 해의 기상을 지정합니다(calculate_daylight_year): 한 해 8760시간 각각의 태양과 하늘의 복사량을 담은 기상 파일(EPW)의 텍스트, 또는 그 장소의 파일이 없을 때 위도와 경도에서 맑은 날, 부분적으로 흐린 날, 흐린 날로 구성한 한 해이며 어느 장소의 실제 기상도 아닙니다. 한 해 주광 시간의 절반이 도달하는 조도가 부지의 조도(set_daylight)가 됩니다. 연중 위치, 일조 시간, 지상 평면이 받는 양을 포함한 부지의 주광을 제공합니다
 Greatest distance of the conductor holders, mm (default 1000)	도체 지지대 최대 간격, mm (기본값 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	레일을 따라 지붕 후크의 최대 간격 (지상형: 가대를 따라 말뚝의 최대 간격) (mm)
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	페이지의 그리드 크기(mm), 편집기의 그리드 크기 중 하나(보기 › 그리드 크기), 편집기가 이 페이지에서 여기에 스냅합니다 (회로도, 개요 및 그래픽 페이지만). 0: 자체 크기 없음, 사용자의 그리드 크기 적용
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	페이지의 그리드 크기(mm), 편집기의 그리드 크기 중 하나(보기 › 그리드 크기), 편집기와 명령이 이 페이지에서 여기에 스냅합니다 (회로도, 개요 및 그래픽 페이지만). 0: 자체 크기 없음, 편집기에서는 사용자의 그리드 크기, 명령에서는 4 mm 적용
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	항목을 함께 선택되고 이동되는 어셈블리로 그룹화합니다. 이름이 없으면 항목이 어셈블리에서 해제됩니다
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	생성할 그룹, 와일드카드 허용(-X*, -W1). 비우면 모두
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	항목의 기준점: 기기의 레일 장착부의 start (왼쪽 또는 위쪽 끝), center (기본값) 또는 end; 후면의 top_left, top, top_right, left, middle, right, bottom_left, bottom 또는 bottom_right; 부품의 구멍은 hole1, hole2 …
@@ -529,8 +529,6 @@ Identifier, e.g. A1 or CAB1	식별자(예: A1 또는 CAB1)
 Ids of interruption points	중단점 ID
 Ids of page items	페이지 항목의 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	기호와 연결 기호의 id (기본: 페이지의 모든 기호)
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	순서대로 통과할 케이블 덕트와 배선 경로, 그리고 사용할 도어 통과부의 ID(쉼표로 구분)
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	피할 케이블 덕트, 배선 경로 및 도어 통과부의 ID(쉼표로 구분)
 Ids of the kept content (default: all of it)	보관된 내용의 id(기본값: 전체)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	필드가 도달해야 하는 작업면의 조도(lx); 없으면: 방이 요구하는 값
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	한 해 주광 시간의 절반이 도달하는 바깥 조도(lx); 0: 알 수 없음
@@ -576,7 +574,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	점퍼 번호
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	연결 유지(기본값): 연결된 전선은 늘어나고, 이동한 전선은 끝이 있는 연결 지점과 전선에 남습니다. false이면 연결을 해제합니다
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	보호 등급 유지: 필터 팬 대신 열교환기 또는 냉각 장치
-Keep the position as given instead of rounding it to 4 mm	위치를 4 mm로 반올림하지 않고 지정한 대로 유지
+Keep the position as given instead of rounding it to the grid of the page	위치를 페이지의 그리드로 반올림하지 않고 지정한 대로 유지
 Key figures of the project and a list of its device tags	프로젝트의 주요 지표 및 장치 태그 목록
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	프로젝트의 주요 지표: 페이지, 심볼, 전선, 장치, 부품, 케이블 및 검사 결과
 Key of a project symbol (list_symbols)	프로젝트 심볼의 키 (list_symbols)
@@ -1026,6 +1024,7 @@ Part of the conductors (round wire; empty: generic)	도체의 부품 (원형 선
 Part of the key or name	키 또는 이름의 일부
 Part of the rod (empty: the one of its material and diameter)	피뢰침의 부품 (비어 있음: 재질과 직경에 맞는 것)
 Part {} has no function with a symbol	부품 {}에는 기호가 있는 기능이 없습니다
+Part {} has no symbol variant {} that can be used	부품 {}에 사용할 수 있는 심볼 변형 {}이(가) 없습니다
 Parts phased out or discontinued	단종 예정 또는 단종된 부품
 Pass ids or pages	ID 또는 페이지를 지정하세요
 Path function text: function text of the functions in its column that have none	경로 기능 텍스트: 해당 열에서 기능 텍스트가 없는 기능의 기능 텍스트
@@ -1182,6 +1181,7 @@ Removes the rule	규칙을 제거합니다
 Removes the wiring marks of wires that no longer exist	더 이상 없는 전선의 배선 작업 표시를 제거합니다
 Renames a device with all its functions	장치의 이름을 모든 기능과 함께 변경합니다
 Renames a layer together with the layer of its items	레이어 이름을 바꾸고 그 항목의 레이어도 바꿉니다
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	선 종류 표의 선 종류 이름을 바꿉니다. 이를 사용하는 도형, 레이어, 페이지 템플릿, 매크로, 개정 스타일은 그대로 유지합니다
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	전체 프로젝트에서 구조 식별자의 이름을 바꿉니다: 페이지, 장치, 케이블, 정의 및 작업 영역
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	프로젝트의 표제란 이름을 바꿉니다. 이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형도 따라갑니다
 Renames the bus system	버스 시스템 이름을 바꿉니다
@@ -1495,6 +1495,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	대체 표 {}은(는) {}의 형식에서 사용됩니다. 이 변경 후에는 프로젝트의 어떤 표준에도 없게 됩니다
 The report definition {} is used by {}: after this change no standard of the project would have it	보고서 정의 {}은(는) {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어떤 표준에도 없게 됩니다
 The report scheme {} is used by {}: after this change no standard of the project would have it	보고서 스키마 {}은(는) {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어떤 표준에도 없게 됩니다
+The report {} has no column with device tags	보고서 {}에 장치 태그 열이 없습니다
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
 The scheme names columns the report does not have: {}	스키마에 보고서에 없는 열이 지정되어 있습니다: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	순서대로 된 세그먼트: 키 key(세그먼트 points는 항목의 연결점과 비교됨), 표시되는 이름 name(기본값: 해당 키의 제공된 세그먼트 이름), 새 번호의 간격 step(기본값 1)을 가진 객체

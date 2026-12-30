@@ -505,6 +505,17 @@ pub fn is_svg(bytes: &[u8]) -> bool {
 /// An SVG drawing as a symbol, in mm. One [`symbol_svg`] wrote gives the whole symbol in its coordinates, also when another
 /// program changed it; any other has the least corner of its graphics at the origin.
 pub fn symbol_parts(text: &str) -> Result<SymbolParts, String> {
+    let (mut parts, unmeasured) = measured_parts(text)?;
+    if unmeasured > 0 && parts.prims.is_empty() && parts.pins.is_empty() && parts.settings.is_empty() {
+        return Err(tr_fmt!("The change gives {} a value that is not a finite number", "symbols"));
+    }
+    parts.skipped += unmeasured;
+    Ok(parts)
+}
+
+/// [`symbol_parts`], with how many elements were left out for a measure no project file can hold; a drawing of nothing else
+/// has no parts.
+pub(crate) fn measured_parts(text: &str) -> Result<(SymbolParts, usize), String> {
     // Pictures are in the drawing itself.
     let limit = 4 * MAX_SYMBOL_BYTES;
     if text.len() > limit {
@@ -549,14 +560,14 @@ pub fn symbol_parts(text: &str) -> Result<SymbolParts, String> {
     out.take_pins(pins);
     take_bridges(&mut out, lines);
     out.follow_pins();
-    if out.prims.is_empty() && out.pins.is_empty() && !own {
+    if out.prims.is_empty() && out.pins.is_empty() && !own && svg.unmeasured == 0 {
         return Err(tr("The file is not an SVG drawing").to_string());
     }
     let least = extent(&out.prims, &out.pins);
     if !own && out.pins.is_empty() && least.is_valid() {
         out.prims.iter_mut().for_each(|prim| translate(prim, -least.min));
     }
-    Ok(out)
+    Ok((out, svg.unmeasured))
 }
 
 #[cfg(test)]

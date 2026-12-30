@@ -160,6 +160,7 @@ impl App {
             PaneRequest::Close(p) => dock::close(&mut self.dock, p),
             PaneRequest::Help(p) => self.help_for(p),
             PaneRequest::AddNew(p, new) => {
+                self.projects.open_for(new, self.current);
                 let tree = match host {
                     None => Some(&mut self.dock),
                     Some(id) => self.shell.windows.get_mut(id).map(|w| &mut w.tree),
@@ -573,6 +574,13 @@ impl App {
                     self.show_reports = true;
                 }
             }
+            T::History => {
+                let selected = (self.editor.selection.len() == 1).then(|| self.editor.selection.first().copied()).flatten();
+                let out = super::history_ui::history_pane(&mut self.session, &mut self.history_ui, selected, ui);
+                if let Some((pg, id)) = out.jump {
+                    self.goto(pg, id);
+                }
+            }
             T::Compare => {
                 let user = self.user_name();
                 if self.compare_ui.runner.is_none() && openecraft_ui::io::threads() {
@@ -615,6 +623,7 @@ impl App {
                 }
             }
             T::ReplayConflicts => {
+                super::windows::name_line(ui, self.name_among_others(self.current).as_deref());
                 let out = super::replay_ui::replay_pane(&mut self.session, &mut self.replay_ui, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(n) = out.notice {
@@ -775,11 +784,10 @@ impl App {
                 }
             }
             T::Configurator => {
-                let out = super::config_ui::config_pane(&mut self.session, &self.plugins, &self.macro_lib, ui);
-                self.tell(ui.ctx(), out.told);
-                if out.generated {
-                    self.editor.selection.clear();
-                }
+                let held = self.pages_held_by_others();
+                let mut configurations = super::config_ui::Configurations { state: &mut self.config_ui.configurations, window: self.current, held: &held };
+                let out = super::config_ui::config_pane(&mut self.session, &self.plugins, &self.macro_lib, &mut configurations, ui);
+                self.configurator_asked(ui.ctx(), out);
             }
             T::ProjectTemplate => {
                 if super::templates_ui::template_pane(&mut self.session, ui) {
@@ -1055,6 +1063,9 @@ impl App {
         }
         if let Some(req) = out.place_function {
             self.place_function(&ctx, req);
+        }
+        if let Some(c) = out.place_copies {
+            self.multiple_copy(&ctx, c.items, c.count, (c.by.x, c.by.y));
         }
         if let Some((number, at)) = out.dropped_part {
             self.drop_part(&ctx, page, number, at);

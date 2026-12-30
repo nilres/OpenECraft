@@ -4,7 +4,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_core::issue::Issue;
-use openecraft_core::model::Project;
+use openecraft_core::model::{unreadable::unknown, Project};
 use openecraft_core::parts::{self, Part, PartFilter, PartsDb};
 use openecraft_core::store::parts_index::Narrowing;
 use egui::{vec2, RichText};
@@ -41,6 +41,8 @@ pub enum PartsAction {
     /// A macro library (JSON) downloaded from the data portal.
     ImportMacros(String),
     Message(String),
+    /// Open the symbol (key) of the project in the symbol editor.
+    EditSymbol(String),
     /// Reset the parts database: a new empty parts folder, or the example catalog where no
     /// parts folder keeps it.
     ResetDatabase,
@@ -125,8 +127,20 @@ pub struct PendingDrop {
 /// Id of the part selection window.
 const SELECTOR: &str = "part_selection";
 
+/// The terminals of a strip a part is chosen for.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TerminalScope {
+    /// Their symbols; none: the whole strip.
+    pub ids: Option<Vec<u64>>,
+    pub count: usize,
+    /// What the part selection calls them, such as `-X1:4`.
+    pub name: String,
+}
+
 struct SelectRequest {
     tag: String,
+    /// The part is for these terminals of the strip `tag`, not for the device.
+    terminals: Option<TerminalScope>,
     /// The assigned part the chosen one replaces; `None` adds it to the device.
     replace: Option<String>,
 }
@@ -136,6 +150,8 @@ struct SelectRequest {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Choice {
     pub tag: String,
+    /// The terminals of the strip `tag` it is for; none: for the device.
+    pub terminals: Option<TerminalScope>,
     pub number: String,
     pub replace: Option<String>,
     /// The optional accessories and accessory lists chosen with the part.
@@ -194,6 +210,8 @@ pub struct PartsUi {
     checked_source: Source,
     confirm: Option<Confirm>,
     editor: EditorState,
+    /// The symbols `editor.function_symbols` was made of.
+    function_symbols: Option<openecraft_core::symlib::Symbols>,
     select: Option<SelectRequest>,
     sel_filter: PartFilter,
     sel_matching: bool,
@@ -203,6 +221,9 @@ pub struct PartsUi {
     /// Connection to the global parts server.
     pub server: ServerClient,
     show_server: bool,
+    /// The list of manufacturers is shown.
+    show_makers: bool,
+    makers: openecraft_ui::manufacturers::State,
     /// Data portal window (search on the parts server).
     pub show_portal: bool,
     pub portal: Browser,
@@ -230,7 +251,8 @@ impl Default for PartsUi {
             checked_parts: Default::default(),
             checked_source: Source::Database,
             confirm: None,
-            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), ..Default::default() },
+            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), variant_view: Some(openecraft_core::symlib::variant_views(pe::VARIANT_SIZE)), ..Default::default() },
+            function_symbols: None,
             select: None,
             sel_filter: PartFilter::default(),
             sel_matching: true,
@@ -238,6 +260,8 @@ impl Default for PartsUi {
             sel_accessories: Default::default(),
             server: ServerClient::default(),
             show_server: false,
+            show_makers: false,
+            makers: Default::default(),
             show_portal: false,
             portal: browser(),
             checked: false,
@@ -260,6 +284,7 @@ impl PartsUi {
     /// was requested for.
     pub fn assign_model(&mut self, name: &str, model: pe::Model, db: &mut PartsDb, prj: &mut Project) -> Result<String, String> {
         let (source, number) = self.model_target.take().ok_or("no part selected for the model")?;
+        self.editor.offer_views(&number, &model);
         let assigned = match source {
             Source::Database => db.change(&number, |part| pe::assign_model(part, name, model)),
             Source::Project => prj.parts.iter_mut().find(|p| p.number == number).map(|part| pe::assign_model(part, name, model)),
@@ -278,7 +303,12 @@ impl PartsUi {
                 self.portal.apply(&reply, db.summaries());
             }
             match reply {
-                Reply::Parts(Ok(list)) => {
+                Reply::Parts(Ok(mut list)) => {
+                    if self.server.read_only() {
+                        // shortcut: the portal's answer has the built-in names already, so a short name removed or
+                        // given to another manufacturer keeps its built-in one; pass the list to `eplan::part` then.
+                        list.parts.iter_mut().for_each(|p| db.manufacturers.enter(p));
+                    }
                     let n = list.parts.len();
                     let (added, updated) = db.merge(list.parts);
                     self.server.status = tr_fmt!("Downloaded {} parts (revision {}): {} new, {} updated", n, list.revision, added, updated);
@@ -427,14 +457,25 @@ impl PartsUi {
 
     /// Opens the part selection dialog for a device, to add a part to it.
     pub fn select_for(&mut self, tag: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), replace: None });
+        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: None });
         self.sel_part = None;
     }
 
     /// Opens the part selection dialog for a device, to replace its part `old`.
     pub fn replace_for(&mut self, tag: &str, old: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), replace: Some(old.to_string()) });
+        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: Some(old.to_string()) });
         self.sel_part = None;
+    }
+
+    /// Opens the part selection dialog for terminals of the strip `tag`.
+    pub fn terminals_for(&mut self, tag: &str, terminals: TerminalScope) {
+        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: Some(terminals), replace: None });
+        self.sel_part = None;
+    }
+
+    /// The terminals the open part selection is for.
+    pub fn terminals(&self) -> Option<&TerminalScope> {
+        self.select.as_ref()?.terminals.as_ref()
     }
 
     /// The assigned part the open part selection replaces, if it replaces one.
@@ -453,6 +494,9 @@ impl PartsUi {
                 self.source = Source::Database;
             }
             let project = !self.no_project;
+            self.filter.makers.clone_from(&db.manufacturers);
+            // It finds parts by the built-in manufacturers only.
+            let index = index.filter(|_| db.manufacturers.is_built_in());
             toolbar(ui, |ui| {
                 let menu = row_menu::actions(ui, "parts_mgr");
                 ui.horizontal_wrapped(|ui| {
@@ -495,7 +539,11 @@ impl PartsUi {
                                 false => parts::unique_number(listed(source, db, prj), &format!("{}_COPY", p.number)),
                             };
                             self.selected = Some(p.number.clone());
+                            let to = p.number.clone();
                             add(source, db, prj, p);
+                            if source == Source::Project {
+                                unknown::carry(prj, number, &to);
+                            }
                         }
                     }
                     if self.checked_parts.is_empty() {
@@ -525,6 +573,7 @@ impl PartsUi {
                     ui.separator();
                     self.extras_menu(ui, db, prj, project, &mut actions);
                     ui.separator();
+                    ui.toggle_value(&mut self.show_makers, tr("Manufacturers")).on_hover_text(tr("The short and long names of the manufacturers and suppliers"));
                     ui.toggle_value(&mut self.show_server, tr("🌐 Parts server"))
                         .on_hover_text(tr("Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal"));
                     ui.toggle_value(&mut self.show_portal, tr("🔎 Data portal"))
@@ -534,6 +583,10 @@ impl PartsUi {
             });
             ui.add_space(6.0);
             self.confirm_bar(ui, db, prj, &mut actions);
+            if self.show_makers {
+                card(ui, |ui| openecraft_ui::manufacturers::manufacturers(ui, &mut db.manufacturers, &mut self.makers));
+                ui.add_space(6.0);
+            }
             if self.show_server {
                 let selected = self.selected.as_ref().and_then(|n| match self.source {
                     Source::Database => db.get(n).cloned(),
@@ -576,11 +629,19 @@ impl PartsUi {
                     let selected = self.selected.clone().unwrap_or_default();
                     let duplicate = listed(source, db, prj).iter().filter(|p| p.number == selected).count() > 1;
                     let before = (source == Source::Database && db.has_variants(&selected)).then(|| db.get(&selected).cloned()).flatten();
+                    self.editor.symbols = (!self.no_project && self.editor.tab == PartTab::Graphics)
+                        .then(|| prj.symbols.iter().filter(|s| s.key.starts_with("user:ema:")).map(|s| s.key.clone()).collect());
+                    let table = prj.symbol_table();
+                    if self.editor.tab == PartTab::Functions && !self.function_symbols.as_ref().is_some_and(|had| had.same_snapshot(&table)) {
+                        self.editor.function_symbols = openecraft_core::parts::function_symbols(prj);
+                        self.function_symbols = Some(table);
+                    }
                     // Only the part shown in the editor is read.
                     let part = match source {
                         Source::Database => db.get_mut(&selected),
                         Source::Project => prj.parts.iter_mut().find(|p| p.number == selected),
                     };
+                    let mut renamed = None;
                     match part.filter(|_| self.selected.is_some()) {
                         Some(part) => {
                             let why = self.kept.as_ref().filter(|_| source == Source::Project);
@@ -594,8 +655,10 @@ impl PartsUi {
                                 self.model_target = Some((source, part.number.clone()));
                                 actions.push(PartsAction::ImportModel(kind));
                             }
+                            actions.extend(self.editor.edit_symbol.take().map(PartsAction::EditSymbol));
                             if part.number != selected {
                                 self.selected = Some(part.number.clone());
+                                renamed = (source == Source::Project).then(|| part.number.clone());
                             }
                         }
                         None => {
@@ -606,6 +669,9 @@ impl PartsUi {
                                 Source::Project => ui.label(tr("Project parts are the copies stored in this project; they are used for the bill of materials and the project check.")),
                             };
                         }
+                    }
+                    if let Some(to) = renamed {
+                        unknown::carry(prj, &selected, &to);
                     }
                     if let Some(number) = self.selected.as_deref().filter(|_| source == Source::Database) {
                         // The variants of the part take what was changed.
@@ -640,7 +706,7 @@ impl PartsUi {
                 actions.push(PartsAction::Export { name: format!("{base}.csv"), filter: ("CSV", "csv"), content: parts::to_csv(&whole(db, prj)) });
             }
             if ui.button(tr("Export as EPLAN parts XML…")).on_hover_text(tr("For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)")).clicked() {
-                actions.push(PartsAction::Export { name: format!("{base}.xml"), filter: ("XML", "xml"), content: openecraft_parts::to_eplan_xml(&whole(db, prj)) });
+                actions.push(PartsAction::Export { name: format!("{base}.xml"), filter: ("XML", "xml"), content: openecraft_parts::to_eplan_xml_with(&whole(db, prj), &db.manufacturers) });
             }
             if ui.button(tr("Export as JSON…")).clicked() {
                 let json = serde_json::to_string_pretty(&PartsDb::new(whole(db, prj))).unwrap_or_default();
@@ -797,6 +863,7 @@ impl PartsUi {
     pub fn selector(&mut self, ctx: &egui::Context, db: &PartsDb, prj: &Project) -> Option<Choice> {
         let req = self.select.as_ref()?;
         let tag = req.tag.clone();
+        let terminals = req.terminals.clone();
         let mut replace = req.replace.clone();
         // The parts assigned to the device, each once: one of them can be replaced.
         let mut assigned: Vec<&str> = Vec::new();
@@ -805,6 +872,7 @@ impl PartsUi {
                 assigned.push(&r.number);
             }
         }
+        self.sel_filter.makers.clone_from(&db.manufacturers);
         let mut open = true;
         let mut chosen: Option<String> = None;
         // Database parts plus parts that exist only in the project, by reference:
@@ -823,7 +891,7 @@ impl PartsUi {
         let main = parts::main_kind(prj, &tag);
         // The list takes the room left between the rows above and below it: sized from the
         // available height, the window grew by those rows every frame up to the screen.
-        let window = egui::Window::new(tr_fmt!("Part selection – {}", tag)).id(egui::Id::unique(SELECTOR));
+        let window = egui::Window::new(tr_fmt!("Part selection – {}", terminals.as_ref().map_or(&tag, |t| &t.name))).id(egui::Id::unique(SELECTOR));
         // Bounded like the floating panes, so that its title bar and close button stay on screen.
         let screen = ctx.content_rect();
         let max = vec2(screen.width() * 0.95, screen.height() * 0.9);
@@ -832,7 +900,7 @@ impl PartsUi {
                 ui.horizontal_wrapped(|ui| {
                     ui.checkbox(&mut self.sel_matching, tr("Device selection"))
                         .on_hover_text(tr("Only parts whose function template provides the device's main function"));
-                    if !assigned.is_empty() || replace.is_some() {
+                    if terminals.is_none() && (!assigned.is_empty() || replace.is_some()) {
                         ui.separator();
                         let mode = |r: &Option<String>| r.as_ref().map_or_else(|| tr("Add to the device's parts").to_string(), |n| tr_fmt!("Replace {}", n));
                         egui::ComboBox::from_id_salt("sel_replace")
@@ -852,9 +920,12 @@ impl PartsUi {
             });
             egui::Panel::bottom("sel_buttons").show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    let button = |ui: &mut egui::Ui| match &replace {
-                        Some(old) => icons::text_button(ui, Icon::ReplaceSymbol, &tr_fmt!("Replace {}", old)),
-                        None => icons::text_button(ui, Icon::Check, tr("Add to device")),
+                    let button = |ui: &mut egui::Ui| match (&terminals, &replace) {
+                        (Some(t), _) if t.ids.is_none() => icons::text_button(ui, Icon::Check, tr("Use for the whole strip")),
+                        (Some(t), _) if t.count == 1 => icons::text_button(ui, Icon::Check, tr("Use for this terminal")),
+                        (Some(t), _) => icons::text_button(ui, Icon::Check, &tr_fmt!("Use for {} terminals", t.count)),
+                        (None, Some(old)) => icons::text_button(ui, Icon::ReplaceSymbol, &tr_fmt!("Replace {}", old)),
+                        (None, None) => icons::text_button(ui, Icon::Check, tr("Add to device")),
                     };
                     if ui.add_enabled_ui(self.sel_part.is_some(), button).inner.clicked() {
                         chosen = self.sel_part.clone();
@@ -884,7 +955,7 @@ impl PartsUi {
                     egui::ScrollArea::vertical().id_salt("selpart").show(ui, |ui| {
                         match self.sel_part.as_ref().and_then(|n| all.iter().copied().find(|p| &p.number == n)) {
                             Some(p) => {
-                                if replace.is_none() {
+                                if replace.is_none() && terminals.is_none() {
                                     offered_accessories(ui, prj, db, &tag, p, &mut self.sel_accessories.1);
                                 }
                                 // Of the project where the database has none of the number.
@@ -895,9 +966,10 @@ impl PartsUi {
                                 }
                             }
                             None => {
-                                ui.weak(match &replace {
-                                    Some(old) => tr_fmt!("Select a part. Double click puts it in place of {}.", old),
-                                    None => tr("Select a part. Double click adds it to the device.").to_string(),
+                                ui.weak(match (&terminals, &replace) {
+                                    (Some(t), _) => tr_fmt!("Select a part. Double click gives it to {}.", t.name),
+                                    (None, Some(old)) => tr_fmt!("Select a part. Double click puts it in place of {}.", old),
+                                    (None, None) => tr("Select a part. Double click adds it to the device.").to_string(),
                                 });
                             }
                         }
@@ -911,8 +983,8 @@ impl PartsUi {
             req.replace.clone_from(&replace);
         }
         // A double click takes the part marked before it with its accessories, another part alone.
-        let accessories = if chosen == self.sel_accessories.0 && replace.is_none() { std::mem::take(&mut self.sel_accessories.1).into_iter().collect() } else { Vec::new() };
-        chosen.map(|number| Choice { tag, number, replace, accessories })
+        let accessories = if chosen == self.sel_accessories.0 && replace.is_none() && terminals.is_none() { std::mem::take(&mut self.sel_accessories.1).into_iter().collect() } else { Vec::new() };
+        chosen.map(|number| Choice { tag, terminals, number, replace, accessories })
     }
 }
 

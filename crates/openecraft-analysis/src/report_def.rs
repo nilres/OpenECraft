@@ -10,7 +10,7 @@ use openecraft_core::format_lang::{find_function, Rich, Value};
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::index::Index;
 use openecraft_core::marking;
-use openecraft_core::model::{natural_cmp, Project};
+use openecraft_core::model::{natural_cmp, Project, ReportId};
 use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_core::params::Text;
 use openecraft_core::plc_hw;
@@ -173,7 +173,7 @@ fn fitted(step: &str, mut t: Table, pages: usize) -> Result<Table, String> {
     t.targets.resize(t.rows.len(), None);
     t.targets.iter_mut().filter(|t| t.is_some_and(|(page, _)| page >= pages)).for_each(|t| *t = None);
     t.sum_rows = t.sum_rows.min(t.rows.len());
-    for columns in [&mut t.tag_columns, &mut t.device_link_columns, &mut t.on_demand, &mut t.not_summed] {
+    for columns in [&mut t.tag_columns, &mut t.other_tag_columns, &mut t.device_link_columns, &mut t.on_demand, &mut t.not_summed] {
         columns.retain(|c| *c < n);
     }
     t.units.retain(|(value, unit)| *value < n && *unit < n);
@@ -382,7 +382,10 @@ pub fn run_until(prj: &Project, derived: Option<&DerivedRows>, def: &ReportDef, 
             t.set_parts(found.collect());
         }
     }
-    t.tag_columns = shown.iter().enumerate().filter(|(_, &i)| def.columns[i].tags).map(|(k, _)| k).collect();
+    let tags = shown.iter().enumerate().filter(|(_, &i)| def.columns[i].tags).map(|(k, _)| k).collect();
+    // The rows of a shipped definition link as a whole (a definition of a project cannot have its name).
+    let shipped = ReportId::new(&def.name).builtin().is_some();
+    *(if shipped { &mut t.other_tag_columns } else { &mut t.tag_columns }) = tags;
     t.device_link_columns = shown.iter().enumerate().filter(|(_, &i)| def.columns[i].device_links).map(|(k, _)| k).collect();
     t.sum_rows = usize::from(total);
     let no_sum = |c: &ReportColumn| matches!(c.aggregate, Some(Aggregate::Min | Aggregate::Max | Aggregate::Avg | Aggregate::List));
@@ -573,7 +576,7 @@ impl DerivedRows {
                 let card = prj.plc_cards.get(&p.card).cloned().unwrap_or_default();
                 let (byte, bit) = address_numbers(&p.address);
                 values.extend([
-                    text_value(&p.symbolic),
+                    text_value(p.shown_symbolic()),
                     text_value(&p.data_type),
                     text_value(&p.channel),
                     text_value(&p.terminal),

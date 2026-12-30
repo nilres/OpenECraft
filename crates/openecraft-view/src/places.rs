@@ -61,7 +61,7 @@ impl CardPlace {
 }
 
 /// The names a view of PLC channels reads: card, address, designation, connection point, kind
-/// (`DI`, `AO`, …), function text, connected devices, place, whether it is placed, symbolic address,
+/// (`DI`, `AO`, …), function text, connected devices, place, whether it is placed, symbolic address shown,
 /// then the station, the rack and the type of the card.
 pub const CHANNEL_NAMES: [&str; 13] = [
     "channel.card",
@@ -121,7 +121,7 @@ impl PlcPoint {
             &|| of(|p| &p.connected),
             &|| of(|p| &p.location),
             &|| Value::Bool(self.point().is_some()),
-            &|| of(|p| &p.symbolic),
+            &|| of(plc::Point::shown_symbolic),
             &|| text(&place.station),
             &|| text(&place.rack),
             &|| text(&place.kind),

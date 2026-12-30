@@ -473,7 +473,7 @@ Gives the item numbers of the project's symbols or function definitions a number
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	为场地指定一年的气象，用于房间全年日光（calculate_daylight_year）：气象文件 (EPW) 的文本，含一年 8760 小时中每小时的太阳和天空辐射；若没有当地文件，则用某一纬度和经度下由晴天、多云和阴天组成的一年，它不代表任何地点的气象。一年中日光小时的一半所达到的照度成为场地的照度 (set_daylight)。给出场地的日光，含该地一年的位置、日照小时数以及它照到地面平面上的光线
 Greatest distance of the conductor holders, mm (default 1000)	导体支架的最大间距，mm（默认 1000）
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	屋面挂钩沿导轨的最大间距（地面安装：立柱沿支架的最大间距），单位 mm
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	页面的栅格大小，单位 mm，为编辑器的栅格大小之一（视图 › 栅格大小），编辑器在此页上捕捉到它（仅原理图页、概览页和图形页）；0：无自身栅格，使用用户的栅格大小
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	页面的栅格大小，单位 mm，为编辑器的栅格大小之一（视图 › 栅格大小），编辑器和命令在此页上捕捉到它（仅原理图页、概览页和图形页）；0：无自身栅格，编辑器使用用户的栅格大小，命令使用 4 mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	将元素组合为可一起选择和移动的组件；不指定名称时，元素将脱离其组件
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	要生成的组，允许使用通配符（-X*、-W1）；空：全部
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	元件的固定点：设备导轨卡扣的 start（左边或上边）、center（默认）或 end；背面的 top_left, top, top_right, left, middle, right, bottom_left, bottom 或 bottom_right；其部件的孔为 hole1, hole2 …
@@ -529,8 +529,6 @@ Identifier, e.g. A1 or CAB1	标识符，例如 A1 或 CAB1
 Ids of interruption points	中断点的 ID
 Ids of page items	页元素的 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	符号和连接符号的 id（默认：页面上的所有符号）
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	按顺序经过的线槽和布线路径以及要使用的柜门过线处的 ID，以逗号分隔
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	要避开的线槽、布线路径和柜门过线处的 ID，以逗号分隔
 Ids of the kept content (default: all of it)	保留内容的 id（默认：全部）
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	一年中日光小时的一半所达到的室外照度，单位 lx；0：未知
@@ -576,7 +574,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	跳线编号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	保持连接（默认）：相连的导线会随之伸缩，移动的导线保留在其端点所在的连接点和导线上；false 则断开它们
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇
-Keep the position as given instead of rounding it to 4 mm	保持给定的位置，不取整到 4 mm
+Keep the position as given instead of rounding it to the grid of the page	保持给定的位置，不取整到页面的栅格
 Key figures of the project and a list of its device tags	项目的关键指标及其设备标识符列表
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	项目的关键指标：页、符号、导线、设备、部件、电缆和检查结果
 Key of a project symbol (list_symbols)	项目符号的键 (list_symbols)
@@ -1026,6 +1024,7 @@ Part of the conductors (round wire; empty: generic)	导体的部件（圆线；�
 Part of the key or name	键或名称的一部分
 Part of the rod (empty: the one of its material and diameter)	接闪杆的部件（空：按其材料和直径选择）
 Part {} has no function with a symbol	部件 {} 没有带符号的功能
+Part {} has no symbol variant {} that can be used	部件 {} 没有可用的符号变体 {}
 Parts phased out or discontinued	即将停产或已停产的部件
 Pass ids or pages	请指定 ID 或页
 Path function text: function text of the functions in its column that have none	路径功能文本：其所在列中没有功能文本的功能所使用的功能文本
@@ -1182,6 +1181,7 @@ Removes the rule	删除该规则
 Removes the wiring marks of wires that no longer exist	移除已不存在的导线的接线标记
 Renames a device with all its functions	重命名设备及其所有功能
 Renames a layer together with the layer of its items	重命名图层，其元素的图层一同更改
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	重命名线型表中的线型；使用该线型的图形、图层、页模板、宏和修订样式保持不变
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	在整个项目中重命名结构标识符：页、设备、电缆、定义和工作区
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	重命名项目的标题栏；选择它的页、页模板、图框和页类型随之更改
 Renames the bus system	重命名总线系统
@@ -1495,6 +1495,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	替换表 {} 被 {} 的格式使用：此更改后项目的任何标准都不再有它
 The report definition {} is used by {}: after this change no standard of the project would have it	报表定义 {} 被 {} 使用：此更改后项目的任何标准都不再有它
 The report scheme {} is used by {}: after this change no standard of the project would have it	报表方案 {} 被 {} 使用：此更改后项目的任何标准都不再有它
+The report {} has no column with device tags	报表 {} 没有包含设备标识的列
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
 The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	按顺序排列的分段：带有键 key（分段 points 会与条目的连接点比较）、显示名称 name（默认：该键的随附分段的名称）和新编号步长 step（默认 1）的对象

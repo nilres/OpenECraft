@@ -40,6 +40,7 @@ impl Plugin for PartLifecycle {
 
 fn report(prj: &Project) -> Table {
     let mut table = Table::new([tr_const!("Part number"), tr_const!("Lifecycle"), tr_const!("Successor"), tr_const!("Devices")]);
+    table.other_tag_columns = vec![3];
     for (number, lifecycle, successor, devices) in affected(prj) {
         table.push(vec![number, tr(lifecycle.title()).to_string(), successor, devices.join(", ")], None);
     }

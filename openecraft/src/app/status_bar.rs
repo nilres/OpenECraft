@@ -145,6 +145,10 @@ impl App {
                     if ui.small_button(tr("Cancel")).clicked() {
                         self.take_back();
                     }
+                } else if let Some(why) = self.session.not_saved().filter(|_| !self.closed) {
+                    // For as long as it lasts: the message of a save that failed goes with the next one.
+                    let color = crate::style::colors(self.dark).error;
+                    ui.label(RichText::new(tr("Changes not saved")).color(color)).on_hover_text(why);
                 }
                 ui.separator();
                 let lang = openecraft_i18n::lang();
@@ -159,6 +163,7 @@ impl App {
                     }
                 }
                 self.update_status(ui);
+                self.library_read_status(ui);
                 for job in self.jobs_running() {
                     let progress = job.progress();
                     let text = if progress.label.is_empty() { job.label.clone() } else { format!("{}: {}", job.label, progress.label) };

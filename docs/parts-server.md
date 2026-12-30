@@ -466,7 +466,7 @@ server. OpenECraft is not affiliated with EPLAN.
   the id (`portal_id`), so adding marked parts and the update check load them in one
   request. The update check compares only the parts that came from the portal; a
   single part number is found by an exact search.
-- Manufacturers are filtered by their short name, product groups by the id of the
+- Manufacturers are filtered by their short name (`SIE`; a known one is shown as `Siemens`), product groups by the id of the
   EPLAN catalog entry: (generic product group + 1) · 10⁸ + (product group + 1) · 10⁴ +
   (subgroup + 1), e.g. `200050000` for electrical engineering / plugs.
 - Enclosures (product group *Enclosure*) come without dimensions from the portal: their

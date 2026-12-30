@@ -8,9 +8,9 @@ use axum::extract::Query;
 use axum::http::Uri;
 use axum::response::IntoResponse;
 use axum::Json;
-use openecraft_i18n::{tr_const, Lang};
+use openecraft_i18n::{tr_const, translate, Lang};
 use openecraft_parts::portal::{AttachmentKind, ChangeKind, Lifecycle, PartsRight, Role, Sort, SubmissionKind};
-use openecraft_parts::{productgroups, AccessoryMount, FnKind, LinkKind, TopGroup, PRODUCT_GROUPS};
+use openecraft_parts::{productgroups, AccessoryMount, FnKind, LinkKind, TopGroup};
 use openecraft_web::{TextQuery, WebTexts};
 
 const PAGE: &str = include_str!("web/portal.html");
@@ -103,6 +103,9 @@ const TEXTS: &[&str] = &[
     tr_const!("EPLAN macro"),
     tr_const!("yes"),
     tr_const!("Links"),
+    tr_const!("Source discrepancies"),
+    tr_const!("Reason"),
+    tr_const!("Sources"),
     tr_const!("Kind"),
     tr_const!("Archived copy"),
     tr_const!("Add link"),
@@ -339,12 +342,17 @@ pub async fn dashboard_script(uri: Uri) -> impl IntoResponse {
 }
 
 pub fn web_texts(lang: Lang) -> WebTexts {
-    let own_groups = PRODUCT_GROUPS.iter().flat_map(|(g, subs)| std::iter::once(*g).chain(subs.iter().copied()));
-    let group_names = productgroups::GROUPS.iter().chain(productgroups::SUBGROUPS).map(|(_, n)| *n).chain(own_groups);
+    let group_names = productgroups::known_groups().chain(productgroups::known_subgroups(""));
     let role_title = |name: &str| Role::ALL.iter().find(|r| r.name() == name).map_or("", |r| r.title());
     let mut texts = WebTexts::new::<PartsRight>(lang, TEXTS.iter().copied().chain(group_names), role_title);
     for t in TopGroup::ALL {
         texts.key("top_group", format!("{t:?}"), t.title());
+    }
+    // The English name stored for a group typed in the language of the page, in lower case.
+    for (kind, names) in [("stored_group", productgroups::known_groups().collect::<Vec<_>>()), ("stored_subgroup", productgroups::known_subgroups("").collect())] {
+        for name in names {
+            texts.keys.entry(format!("{kind}:{}", translate(name, lang).to_lowercase())).or_insert_with(|| name.to_string());
+        }
     }
     for l in Lifecycle::ALL {
         texts.key("lifecycle", format!("{l:?}"), l.title());

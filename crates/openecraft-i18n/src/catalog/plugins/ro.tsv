@@ -478,7 +478,7 @@ Gives the item numbers of the project's symbols or function definitions a number
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Atribuie terenului un an meteorologic pentru lumina naturală a încăperilor pe parcursul unui an (calculate_daylight_year): textul unui fișier meteo (EPW) cu radiația soarelui și a cerului în fiecare dintre cele 8760 de ore ale unui an sau, când nu există la îndemână un fișier al locului, un an alcătuit din zile senine, parțial noroase și înnorate la o latitudine și o longitudine, care nu este vremea niciunui loc. Iluminarea pe care o atinge jumătate din orele de zi ale anului devine cea a terenului (set_daylight). Furnizează lumina naturală a terenului cu locul anului, orele sale de strălucire a soarelui și ce trimite spre un plan de la sol
 Greatest distance of the conductor holders, mm (default 1000)	Distanța maximă a suporturilor de conductor, mm (implicit 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Cea mai mare distanță a cârligelor de acoperiș de-a lungul unei șine (la sol: a stâlpilor de-a lungul unei mese) în mm
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Dimensiunea grilei paginii în mm, una dintre dimensiunile grilei editorului (Vizualizare › Dimensiunea grilei), la care editorul se aliniază pe ea (doar pagini de schemă, de ansamblu și grafice); 0: niciuna proprie, se aplică dimensiunea grilei utilizatorului
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Dimensiunea grilei paginii în mm, una dintre dimensiunile grilei editorului (Vizualizare › Dimensiunea grilei), la care editorul și comenzile se aliniază pe ea (doar pagini de schemă, de ansamblu și grafice); 0: niciuna proprie, se aplică dimensiunea grilei utilizatorului în editor și 4 mm în comenzi
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupează elemente într-un ansamblu care se selectează și se mută împreună; fără nume, elementele își părăsesc ansamblurile
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupe de generat, caractere joker permise (-X*, -W1); gol: toate
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Punctul de prindere al elementului: start (marginea stângă sau de sus), center (implicit) sau end al clemei de șină a unui aparat; top_left, top, top_right, left, middle, right, bottom_left, bottom sau bottom_right al spatelui; hole1, hole2 … pentru găurile articolului său
@@ -534,8 +534,6 @@ Identifier, e.g. A1 or CAB1	Identificator, de ex. A1 sau CAB1
 Ids of interruption points	ID-urile punctelor de întrerupere
 Ids of page items	ID-uri ale elementelor de pagină
 Ids of symbols and connection symbols (default: all symbols of the page)	Id-urile simbolurilor și ale simbolurilor de conexiune (implicit: toate simbolurile paginii)
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	ID-urile canalelor de cablu și căilor de pozare de parcurs, în ordine, și ale trecerilor ușii de folosit, separate prin virgule
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	ID-urile canalelor de cablu, căilor de pozare și trecerilor ușii de evitat, separate prin virgule
 Ids of the kept content (default: all of it)	Id-urile conținutului păstrat (implicit: tot)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Iluminarea pe planul util pe care trebuie să o atingă câmpul, în lx; fără: ce cere încăperea
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Iluminarea exterioară pe care o atinge jumătate din orele de zi ale unui an, în lx; 0: necunoscută
@@ -582,7 +580,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Număr de punte
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Păstrează conexiunile (implicit): conductoarele conectate se întind, conductoarele mutate rămân pe punctele de conexiune și conductoarele unde se termină; false le deconectează
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Menținerea gradului de protecție: schimbător de căldură sau agregat de răcire în locul ventilatoarelor cu filtru
-Keep the position as given instead of rounding it to 4 mm	Păstrează poziția dată în loc să o rotunjească la 4 mm
+Keep the position as given instead of rounding it to the grid of the page	Păstrează poziția dată în loc să o rotunjească la grila paginii
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Păstrează întregul proiect ca punct de control: listat și comparat cu reviziile, fără a elibera vreuna, a bloca pagini sau a ocupa un index de revizie; cu discard elimină punctul de control cu acel nume. Listează punctele de control
 Key figures of the project and a list of its device tags	Indicatorii proiectului și o listă a identificatorilor săi de dispozitiv
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatorii proiectului: pagini, simboluri, conductoare, dispozitive, articole, cabluri și rezultatele verificărilor
@@ -1042,6 +1040,7 @@ Part of the conductors (round wire; empty: generic)	Articolul conductoarelor (s�
 Part of the key or name	Parte din cheie sau din nume
 Part of the rod (empty: the one of its material and diameter)	Articolul tijei (gol: cel după materialul și diametrul ei)
 Part {} has no function with a symbol	Articolul {} nu are nicio funcție cu simbol
+Part {} has no symbol variant {} that can be used	Articolul {} nu are o variantă de simbol {} care poate fi folosită
 Parts phased out or discontinued	Articole în curs de retragere sau scoase din fabricație
 Pass ids or pages	Indicați ID-uri sau pagini
 Path function text: function text of the functions in its column that have none	Text de funcție de cale: textul de funcție al funcțiilor din coloana sa care nu au unul
@@ -1200,6 +1199,7 @@ Removes the rule	Elimină regula
 Removes the wiring marks of wires that no longer exist	Elimină marcajele de cablare ale conductoarelor care nu mai există
 Renames a device with all its functions	Redenumește un dispozitiv cu toate funcțiile sale
 Renames a layer together with the layer of its items	Redenumește un strat împreună cu stratul elementelor sale
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Redenumește un tip de linie din tabelul tipurilor de linie; formele, straturile, șabloanele de pagină, macrourile și stilurile de revizie care îl folosesc îl păstrează
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Redenumește un identificator de structură în tot proiectul: pagini, dispozitive, cabluri, definiție și zone de lucru
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Redenumește un cartuș al proiectului; paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales îl urmează
 Renames the bus system	Redenumește sistemul de magistrală
@@ -1503,6 +1503,7 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Terenul nu are an meteorologic (set_weather)
 The plugin program did not answer within {} s and was stopped	Programul pluginului nu a răspuns în {} s și a fost oprit
 The plugin program failed: {}	Programul pluginului a eșuat: {}
+The point is the active one of its safety channel pair	Punctul este cel activ al perechii sale de canale de siguranță
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punctele axei sale în planul încăperii (x, z în mm), de la început până la ieșire; fără: de la mijlocul încăperii până la ușa ei
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potențialul trece prin poli (1 la 2, 3 la 4, N la N'): conductoarele de după ei preiau culoarea și secțiunea lui; fără indicație, ca în șablonul de funcție
 The program as Structured Text	Programul ca Text structurat
@@ -1519,6 +1520,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	Tabelul de înlocuire {} este folosit de formatul pentru {}: după această modificare niciun standard al proiectului nu l-ar mai avea
 The report definition {} is used by {}: after this change no standard of the project would have it	Definiția de raport {} este folosită de {}: după această modificare niciun standard al proiectului nu ar mai avea-o
 The report scheme {} is used by {}: after this change no standard of the project would have it	Schema de raport {} este folosită de {}: după această modificare niciun standard al proiectului nu ar mai avea-o
+The report {} has no column with device tags	Raportul {} nu are nicio coloană cu identificatori de dispozitiv
 The rotation must be 0, 90, 180 or 270	Rotația trebuie să fie 0, 90, 180 sau 270
 The scheme names columns the report does not have: {}	Schema numește coloane pe care raportul nu le are: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmentele în ordinea lor: obiecte cu o cheie key (un segment points este comparat cu punctele de conexiune ale elementului), un nume afișat name (implicit: cel al segmentului livrat cu această cheie) și pasul step al numerelor noi (implicit 1)

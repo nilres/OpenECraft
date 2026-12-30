@@ -639,6 +639,13 @@ fn set_report_page(prj: &mut Project, a: &Args) -> Result<Value, String> {
             for k in t.split(',').map(str::trim).filter(|k| !k.is_empty()) {
                 *parts.get_mut(Aspect::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", k)))?) = true;
             }
+            // A setting without effect is refused; the columns of a report of a plugin are not known here, and those
+            // of a definition can be left out for now (optional, a code step that did not run).
+            let defined = prj.library_report_definition(kind.as_str()).is_some_and(|d| d.columns.iter().any(|c| c.tags));
+            let table = openecraft_analysis::builtin_analysis(prj).report(prj, kind);
+            if !defined && table.is_some_and(|t| !t.failed && t.all_tag_columns().next().is_none()) {
+                return Err(tr_fmt!("The report {} has no column with device tags", kind.title()));
+            }
             Some(parts)
         };
     }

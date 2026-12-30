@@ -25,6 +25,7 @@ pub(super) fn logical_points(prj:&Project,rows:Vec<Point>)->Vec<Point> {
         for other in group.iter().skip(1) {
             if point.address.is_empty() {point.address=other.address.clone();}
             if point.symbolic.is_empty() {point.symbolic=other.symbolic.clone();}
+            if point.determined.is_empty() {point.determined=other.determined.clone();}
             if point.function_text.is_empty() {point.function_text=other.function_text.clone();}
         }
         let index=point.channel_index.unwrap();
@@ -53,7 +54,8 @@ fn connected(prj:&Project,nl:&Netlist,pi:usize,si:usize,pins:&[usize],cache:&mut
     let mut text=targets.join(", ");if extra>0 {text.push_str(&format!(", … (+{extra})"));}text
 }
 
-pub(super) fn points(prj:&Project,nl:&Netlist,pi:usize,si:usize,def:&SymbolDef,cache:&mut HashMap<usize,Vec<(String,PinAt)>>,templates:&mut Templates)->Vec<Point> {
+#[allow(clippy::too_many_arguments)]
+pub(super) fn points(prj:&Project,nl:&Netlist,pi:usize,si:usize,def:&SymbolDef,symbols:&crate::symlib::Symbols,cache:&mut HashMap<usize,Vec<(String,PinAt)>>,templates:&mut Templates,tracking:bool)->Vec<Point> {
     let s=&prj.pages[pi].symbols[si];
     def.plc_channels.iter().enumerate().map(|(index,c)| {
         let pins=c.signal_pin.map(|p|vec![p]).unwrap_or_else(||c.pins.clone());
@@ -61,13 +63,16 @@ pub(super) fn points(prj:&Project,nl:&Netlist,pi:usize,si:usize,def:&SymbolDef,c
         let own=ChannelData {data_type:value(s,"data_type",index),..Default::default()};
         let data=match templates.of(prj,&s.tag,s.id,Some(index)) {Some(t)=>own.or(ChannelData::of_template(t)),None=>own};
         let data_type=if data.data_type.is_empty() {c.data_type.clone()} else {data.data_type};
+        let fail_safe=safety_signal(&data.signal_type);
         let position=pins.first().and_then(|p|def.pins.get(*p).map(|_|def.pin_world(*p,s.pos,s.rot,s.mirror))).unwrap_or(s.pos);
         Point {page:pi,sym:si,id:s.id,card:s.tag.clone(),address:value(s,"address",index),input:c.input.unwrap_or(false),
             analog_type:c.analog.then_some(data_type.clone()),data_type,signal_type:data.signal_type,signal_range:data.signal_range,
             channel:Some(data.channel).filter(|c|!c.is_empty()).unwrap_or_else(||c.designation.clone()),terminal,
             function_text:value(s,"comment",index).replace('\n'," "),connected:connected(prj,nl,pi,si,&pins,cache),
-            location:crate::frame::reference(prj,pi,position),channel_index:Some(index),symbolic:value(s,"symbol",index),direction:c.input,
-            group:Default::default(),subdevice:0}
+            location:crate::frame::reference(prj,pi,position),channel_index:Some(index),symbolic:value(s,"symbol",index),
+            // Without a signal pin the first one, as in the simulation: the others can be the supply.
+            determined:pins.first().filter(|_|tracking).map(|&pin|determine(prj,nl,symbols,pi,si,pin)).unwrap_or_default(),direction:c.input,
+            group:Default::default(),subdevice:0,fail_safe,active:false}
     }).collect()
 }
 

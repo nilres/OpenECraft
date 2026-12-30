@@ -369,6 +369,15 @@ pub fn front_views() -> FrontViews {
     Box::new(move |part| cache.front_view(part))
 }
 
+/// Finds the drawing of a symbol variant (an entry of `Part::eplan_variants`) of the part with the given number.
+pub type VariantViews = Box<dyn Fn(&str, &openecraft_parts::Shared<serde_json::Value>) -> Option<openecraft_parts::Shared<openecraft_parts::Model2d>>>;
+
+/// The drawings of the symbol variants of parts for the part editor, fitted into `size`.
+pub fn variant_views(size: [f32; 2]) -> VariantViews {
+    let cache = front_view::FrontCache::default();
+    Box::new(move |number, variant| cache.drawing(number, variant, size))
+}
+
 /// The user symbols of one state of a project, their definitions by key and what was made from them.
 type Table = (crate::model::symlib::SymbolList, Defs, Arc<Made>);
 
@@ -390,6 +399,8 @@ pub struct Made {
     pub scaled: Mutex<HashMap<String, Arc<SymbolDef>>>,
     /// Symbols drawn with values of their own ([`inputs`]).
     variants: Mutex<HashMap<String, Arc<SymbolDef>>>,
+    /// Their function kinds ([`Project::symbol_kind`]).
+    kinds: Mutex<HashMap<String, Option<openecraft_parts::FnKind>>>,
 }
 
 impl Made {
@@ -469,6 +480,102 @@ pub fn library_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol>
         let (standard, _, _) = resolve(prj.symbol_table().standards.as_deref(), key)?;
         symbols::source(standard, key)
     })
+}
+
+/// Function kind of a built-in symbol: the one its shipped file names, of a national set that of the IEC symbol.
+fn shipped_kind(key: &str) -> Option<openecraft_parts::FnKind> {
+    symbols::iec_kind(symbols::iec_equivalent(key).unwrap_or(key))
+}
+
+impl Project {
+    /// The placed symbol is one of the project's own library.
+    pub fn draws_own(&self, s: &crate::model::SymbolInst) -> bool {
+        project_symbol(self, s.library_key()).is_some()
+    }
+
+    /// Function kind of the symbol `key` as the project has it: for a symbol of the project that of its PLC point, else the kind it
+    /// names, else that of the symbol it is a copy of while it has the same function, else that of its contact. A PLC card has none.
+    pub fn symbol_kind(&self, key: &str) -> Option<openecraft_parts::FnKind> {
+        if let Some(kind) = shipped_kind(key) {
+            return Some(kind);
+        }
+        // Asked for every placed symbol: kept with the symbols of the project, unless a list of standards has a say in it.
+        let table = self.symbol_table();
+        if table.standards.is_some() {
+            return self.own_symbol_kind(key);
+        }
+        let key = scale_of(key).0;
+        let known = table.made.kinds.lock().unwrap_or_else(|e| e.into_inner()).get(key).copied();
+        known.unwrap_or_else(|| {
+            let kind = self.own_symbol_kind(key);
+            let mut kinds = table.made.kinds.lock().unwrap_or_else(|e| e.into_inner());
+            if kinds.len() >= MAX_VARIANTS.max(2 * table.made.list.len()) {
+                kinds.clear();
+            }
+            kinds.insert(key.to_string(), kind);
+            kind
+        })
+    }
+
+    /// The IEC symbol `key` stands for: of a national set the one it is drawn like, of the project the one it is a copy of,
+    /// directly or through other copies, while it has the same function. `key` itself for one that is neither.
+    pub fn origin_symbol<'a>(&'a self, key: &'a str) -> &'a str {
+        let mut at = key;
+        // Copies that name each other in a circle end here.
+        for _ in 0..8 {
+            at = match project_symbol(self, at) {
+                Some(u) if !u.based_on.is_empty() && self.symbol(&u.based_on).is_some_and(|d| d.func == u.func) => &u.based_on,
+                _ => break,
+            };
+        }
+        symbols::iec_equivalent(at).unwrap_or(at)
+    }
+
+    fn own_symbol_kind(&self, key: &str) -> Option<openecraft_parts::FnKind> {
+        use openecraft_parts::FnKind;
+        let known = |key: &str| {
+            let own = || library_symbol(self, key).and_then(|u| u.function_kind).filter(|k| *k != FnKind::Generic);
+            shipped_kind(key).or_else(own)
+        };
+        let def = self.symbol(key)?;
+        let func = def.func;
+        if func == Func::Plc {
+            if !def.plc_channels.is_empty() {
+                return None;
+            }
+            // A copy of an input can be made an output or an analog point.
+            match (def.analog_input(), def.digital_input()) {
+                (Some(true), _) => return Some(FnKind::PlcAnalogInput),
+                (Some(false), _) => return Some(FnKind::PlcAnalogOutput),
+                (None, Some(true)) => return Some(FnKind::PlcInput),
+                (None, Some(false)) => return Some(FnKind::PlcOutput),
+                (None, None) => {}
+            }
+        }
+        if let Some(kind) = known(key) {
+            return Some(kind);
+        }
+        // A copy of a copy names that one; a symbol that names itself in the end has no kind from there.
+        let mut base = key;
+        for _ in 0..8 {
+            base = match library_symbol(self, base) {
+                Some(u) if !u.based_on.is_empty() => &u.based_on,
+                _ => break,
+            };
+            if self.symbol(base).is_none_or(|d| d.func != func) {
+                break;
+            }
+            if let Some(kind) = known(base) {
+                return Some(kind);
+            }
+        }
+        let Func::Aux(contact) = func else { return None };
+        Some(match (contact.function(), def.pins.len()) {
+            (FnKind::MainContact, 6) => FnKind::MainContacts3,
+            (FnKind::MainContact, 8) => FnKind::MainContacts4,
+            (kind, _) => kind,
+        })
+    }
 }
 
 impl SymbolCache {

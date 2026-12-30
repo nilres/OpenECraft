@@ -104,6 +104,16 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   (`Adresse Archiv`, ` | ` dazwischen, nur Links mit einer archivierten Kopie); BMEcat-Dokumente mit
   Webadresse und die externen Dokumente von EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …)
   werden als Links gelesen und geschrieben.
+- **Quellenabweichungen**: Hersteller und Händler veröffentlichen zum selben Artikel
+  mitunter widersprüchliche Angaben. Der Artikel behält den maßgeblichen Wert in
+  seinem üblichen Feld (`description`, `tech_data`, `mounting_data.hole_thread`, …)
+  und kann zusätzlich `discrepancies` führen: jeder Eintrag nennt das Feld, warum
+  dieser Wert gilt (`reason`) und was jede Quelle sagt (`sources`: `value`, `source`,
+  `url`, optional `archive_url`, `retrieved` als `YYYY-MM-DD`). Die Artikeldetails,
+  das Datenportal und die Webseite des Artikelservers zeigen sie unter den Links.
+  JSON-Artikeldateien tragen sie; die CSV-Spalte `Discrepancies` hält sie als
+  JSON-Array. Ältere Katalogdateien und CSV-Dateien ohne `discrepancies` bleiben
+  lesbar.
 - **Baugruppen**: Ein Artikel kann aus Komponentenartikeln mit Mengen bestehen
   (Registerkarte *Zubehör*, CSV-Spalte `Components`: `NUM:2|NUM2`); die Stückliste führt
   sie unter der Baugruppe auf (verschachtelte Baugruppen in jeder Tiefe aufgelöst, im Preis
@@ -170,7 +180,11 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Ältere Artikel mit diesen Werten als Zeilen `Key: value` in den technischen Daten
   funktionieren weiterhin; Importe und der mitgelieferte Katalog verschieben solche
   Zeilen in die typisierten Felder, der Artikeleditor bietet es für vorhandene Artikel
-  an.
+  an. Abstände darin und die `Stock length` von Kanälen, Schienen und Sammelschienen können in mm, cm, m, km, in
+  oder ft angegeben werden (`Stock length: 2 m`); eine Zahl ohne Einheit gilt in mm.
+  Die Verlustleistung wird in W, kW oder mW gelesen, `Plate load` und `Door load` eines Gehäuses in kg, g, t, lb, N
+  oder kN, `Max temperature` und `Operating temperature` eines Geräts in °C, °F oder K (ohne Einheit W, kg und °C).
+  Ein Wert in einer anderen Einheit gilt als fehlend; die Aufbauprüfungen nennen eine Last, die sie nicht lesen können.
 - **Montagepunkte und Platzierungsflächen** des Herstellers (Registerkarte *Montage*, *Montagepunkte*;
   CSV-Spalte `Mounting points`): `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Ein `handle` ist ein
   Anfasspunkt, an dem der Artikel gehalten wird, ein `receiver` ein Montagepunkt, der den Anfasspunkt eines anderen
@@ -182,6 +196,29 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Artikel auf einer Seite platziert, wird das Makro gezeichnet, als neues Gerät mit dem Artikel und seinem
   erforderlichen Zubehör. Hat das Makro einen Schaltschrankaufbau, sind dessen Elemente das 3D-Makro des Artikels: In ein
   Gehäuse platziert, bringt der Artikel die übrigen in einer Gruppe mit (Befehl `set_part_macro`).
+- **Symbol einer Funktion** (Registerkarte *Funktionen*, Spalten *Vorgabe* und *Symbol*): Jede Funktion eines Artikels
+  kann das Symbol nennen, mit dem sie platziert wird: ein eingebautes, eines des Projekts oder eine Symbolvariante des
+  Artikels, mit so vielen Anschlüssen wie die Funktion; *(nach seiner Art)* ist das eingebaute Symbol ihrer Art.
+  *Vorgabe* markiert die Funktion, mit der der Artikel platziert wird; ohne Markierung wird die Vorgabe der
+  Symbolvarianten platziert, sonst die erste Funktion. **Als Vorgabe setzen** an einer Symbolvariante nimmt die
+  Markierung weg, und ein Makro des Herstellers geht allen vor. Auch die offenen Funktionen eines Geräts werden mit
+  ihren Symbolen platziert; eine Symbolvariante erst, wenn der Artikel im Projekt platziert wurde. Ein Symbol, das das
+  Projekt nicht hat, oder eines mit einer anderen Zahl von Anschlüssen wird nicht platziert: Das eingebaute steht
+  dafür, und die Prüfung `part_symbols` meldet Artikel und Funktion. Bevor ein Symbol gelöscht
+  wird, das Artikel nennen, listet der Symboleditor diese Artikel auf. Symbole und Markierung bleiben, wenn der Artikel
+  erneut importiert oder vom Artikelserver aktualisiert wird. CSV-Spalte `Function symbols` (ein JSON-Array der
+  Schlüssel, `*` vor dem der Vorgabe). Befehle: `list_part_functions`, `set_part_function`.
+- **Symbolvarianten** (Registerkarte *Grafik*): die Symbole, die ein EPLAN-Import (EDZ, Artikel-XML) dem Artikel
+  gegeben hat, jeweils mit Zeichnung, Schlüssel, Funktionstyp, SPS-Kanal, Warnungen und nicht aufgelösten
+  Platzierungen. **Als Vorgabe setzen** macht eine zur Hauptfunktion, die platziert wird, wenn keine Variante gewählt
+  ist (ein Makro des Herstellers geht vor). **Entfernen** nimmt eine weg; bereits platzierte Symbole behalten ihre
+  Zeichnung. **Symbol bearbeiten** öffnet das Symbol im Symboleditor, sobald das Projekt es hat, also nachdem die
+  Variante platziert wurde; die Änderung zeigt sich an jeder Platzierung im Projekt, der Artikel selbst behält die
+  importierte Zeichnung. Vorgabe und Entfernungen bleiben, wenn der Artikel erneut importiert oder vom Artikelserver
+  aktualisiert wird. Um eine entfernte Variante zurückzubekommen, den Artikel aus der Artikeldatenbank löschen und neu
+  importieren, dann die Projektartikel aus der Datenbank synchronisieren (Menü *Extras*); das ersetzt die Kopien aller
+  Artikel im Projekt durch die der Datenbank. Befehle: `list_part_variants`, `set_part_variant_default`,
+  `remove_part_variant`.
 - **Anschlusspunkte** je Artikel (Bezeichnung, Position in der Frontansicht, die
   Richtung, in der der Draht abgeht); Artikel ohne eigene erhalten sie aus den
   Funktionsvorlagen nach der IEC-Konvention (ungerade Bezeichnungen oben, gerade unten,
@@ -201,7 +238,21 @@ wird, so öffnet sich auch eine große Datenbank schnell.
 
 ## Grafik und 3D-Modelle
 
-2D-Frontansicht (SVG) und 3D-Modell je Artikel:
+Register *Grafik* eines Artikels. **Produktbild**: eine PNG- oder JPEG-Datei, als kleines JPEG
+von höchstens 192 px gespeichert, wie das Bild einer EDZ-Datei.
+
+**2D-Frontansicht** (SVG oder DXF): eine DXF-Zeichnung in ihrer Einheit (`$INSUNITS`), mit ihren
+Linien, Bögen, Kreisen, Polylinien, Splines, Blockreferenzen, gefüllten Flächen und Texten; was auf
+einem ausgeblendeten Layer liegt, entfällt. Enthält die Datei mehrere Ansichten (die Zeichnung, ihre
+Layouts, ihre Blöcke), wählt *Ansicht der Zeichnung* nach dem Import eine davon. *Um 90° drehen* dreht die
+Frontansicht. Eine Zeichnung mit anderer Größe als die Montagedaten wird auf diese gestreckt;
+*Auf die Breite des Artikels skalieren* ist für eine Zeichnung in einer anderen Einheit. Für einen
+Artikel mit 3D-Modell und ohne eigene Frontansicht zeichnet *Aus dem 3D-Modell erzeugen* die
+Frontansicht: die von vorn sichtbaren Kanten, Umrisse und Farbgrenzen des Modells, ohne die Linien
+zwischen den Facetten einer runden Fläche. Ein später gedrehtes 3D-Modell braucht eine neue: die
+Frontansicht entfernen und erneut erzeugen.
+
+**3D-Modell**:
 
 - **STL**, **OBJ**;
 - **STEP**: Volumen- und Flächenmodelle aus AP203- / AP214- / AP242-Dateien,
@@ -263,6 +314,7 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - Funktionsvorlagen steuern **Reservekontakte** im Kontaktspiegel, „Bezeichnungen
   übernehmen“ (Anschlussnummern aus dem Artikel) und die Projektprüfung (mehr
   Funktionen platziert, als die Artikel bereitstellen, im Projekt fehlende Artikel).
+  Ein Symbol des Projekts zählt als das eingebaute, von dem es eine Kopie ist, ein selbst gezeichneter Kontakt als Kontakt seiner Art.
 - **Gerätewahl auf der Kommandozeile / MCP:** `select_part` macht einen Artikel zum
   Hauptartikel eines Betriebsmittels und ordnet seine Funktionsvorlagen den platzierten
   Funktionen zu: eine Funktion behält die Vorlage ihrer Anschlussbezeichnungen, die
@@ -297,7 +349,8 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - **Prüfungen der Artikel:** die Projektprüfung sieht jeden Artikel des Projekts an, ob verwendet oder nicht: eine
   doppelt vergebene Artikelnummer (`part_number_twice`), eine fehlende oder fehlerhafte Eigenschaft wie ein negatives
   Maß oder eine Spannung ohne Einheit (`part_properties`), eine *ERP-Nummer* oder *PDM-Nummer* an mehreren Artikeln
-  (`part_system_numbers`; auch die Nummer, die ein ERP-Import dem Artikel gab, zählt) und abgekündigte Artikel mit
+  (`part_system_numbers`; auch die Nummer, die ein ERP-Import dem Artikel gab, zählt), eine Funktion, deren Symbol
+  nicht platziert werden kann (`part_symbols`), und abgekündigte Artikel mit
   ihrem Nachfolger (`part_lifecycle`). Das Prüfschema sagt, welche davon laufen und mit welcher Stufe, und eine als
   geprüft akzeptierte Meldung bleibt beim nächsten Lauf akzeptiert. Der Artikelbaum der Projektartikel markiert die
   Artikel mit offenen Meldungen, und ein Klick auf die Meldung im Bereich Meldungen öffnet den Artikel.
@@ -386,6 +439,14 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   (siehe
   [Schaltschrankaufbau](panel-layout.md#sperrflächen)). Das Makro, das EPLAN-Projekt
   (`.zw1`), die STEP-Datei und die PDF-Dokumente werden als Anhänge gespeichert.
+- **ZIP-Archive**, wie Hersteller sie zum Herunterladen anbieten: Ohne Stückliste wird ein
+  Archiv nach den Dateien darin gelesen. Alle EDZ-Dateien, EPLAN-Artikel-XML (bei einem
+  einzelnen Artikel mit den Makros und Bildern daneben), BMEcat-, CSV- und JSON-Dateien
+  werden auf einmal importiert, ihre Artikel wie unten mit den bekannten zusammengeführt;
+  von einem Artikel in mehreren der Dateien gilt der erste, in dieser Reihenfolge. Ein
+  Archiv nur mit EPLAN-Makros ist kein Artikel: Die Meldung nennt sie. Es darf 10.000
+  Dateien haben und entpackt 1 GB groß sein, die EDZ-Dateien darin eingeschlossen;
+  ZIP-Archive darin werden nicht geöffnet.
 - **Ein schon bekannter Artikel:** eine EDZ-Datei, ein EPLAN-Artikel-XML oder ein
   Gehäusepaket, dessen Artikel schon in der Artikeldatenbank, auf dem Artikelserver
   oder in einem mit OpenECraft gelieferten Katalog ist, wird mit diesem Artikel
@@ -415,7 +476,7 @@ Der Importer liest lokale Pin-Slot-Verweise und in Anführungszeichen gesetzte V
 
 **Nicht aufgelöste Platzierungen** einer Artikelvariante aufklappen, um den Master, das Quellobjekt sowie die Stecker- und Klemmenbezeichnungen zu sehen. Für eine Datei oder einen ganzen Herstellerordner gibt `cargo run -p openecraft-edz --example inspect -- PATH --references` JSON-Zeilen mit nativen Pins, offenen Verweisen, Verbindungssteuerungen und dem Weiterleitungsstatus je Darstellung aus. Koordinaten an nicht aufgelösten Platzierungen sind Einfügepunkte. Eine geprüfte native Definition mit dem Schlüssel `user:eplan-lib:LIBRARY:NUMBER:VARIANT` liefert ausdrückliche Pin-Anker. Eine Platzierung in einpoliger Darstellung mit einer Bezeichnung je Pol an jedem Punkt der Definition (`1;2;3;4;5;6` für drei Pole an zwei Punkten) erhält an jedem Punkt einen Pin je Pol, in der Reihenfolge ihrer Bezeichnungen: `1` am ersten Punkt, `2` am zweiten, `3` wieder am ersten; die Bezeichnungen an einem Punkt werden als `1/3/5` geschrieben. Ein solches Symbol ist die einpolige Darstellung seines Betriebsmittels: Eine einpolige Verbindung zwischen zwei dieser Punkte steht für einen Leiter je Pol, von der ersten Bezeichnung des einen Punkts zur ersten des anderen (`2`–`1`, `4`–`3`, `6`–`5`), und die Prüfung **Einpolig / allpolig** meldet einen Leiter, den der Schaltplan nicht verbindet. Nicht registrierte PDF-Grafik kann zum Vergleich unter `user:pdf-review:LIBRARY:NUMBER` aufbewahrt werden und nimmt nicht an der Zuordnung teil.
 
-Unvollständige Varianten lassen sich prüfen und platzieren. Fehlende Mastersymbole, nicht unterstützte Eigenschaften, Platzhalterzustände und andere nicht behandelte Objekte werden gemeldet. Eingebettete Ebeneneinstellungen sowie ausdrückliche Stiftbreiten und vordefinierte Farben werden übernommen. Eigene Paletten, exakte Strichmuster und Füllungen können von EPLAN abweichen. Die automatische Rekonstruktion der Verdrahtung eines vollständigen EPLAN-Projekts und die Umwandlung von 3D-Modellen liegen außerhalb des 2D-Decoders. Ein erneuter Import aktualisiert unbearbeitete Grafik mit kompatiblen Endpunkten. Lokale Änderungen und vorhandene Pin-Geometrien haben Vorrang vor einer widersprechenden Revision.
+Unvollständige Varianten lassen sich prüfen und platzieren. Fehlende Mastersymbole, nicht unterstützte Eigenschaften, Platzhalterzustände und andere nicht behandelte Objekte werden gemeldet. Eingebettete Ebeneneinstellungen sowie ausdrückliche Stiftbreiten und vordefinierte Farben werden übernommen. Eigene Paletten, exakte Strichmuster und Füllungen können von EPLAN abweichen. Die automatische Rekonstruktion der Verdrahtung eines vollständigen EPLAN-Projekts und die Umwandlung von 3D-Modellen liegen außerhalb des 2D-Decoders. Ein erneuter Import aktualisiert unbearbeitete Grafik mit kompatiblen Endpunkten. Lokale Änderungen und vorhandene Pin-Geometrien haben Vorrang vor einer widersprechenden Revision. Die Vorgabe und die entfernten Varianten eines Artikels bleiben wie gewählt (*Symbolvarianten* im Artikeleditor).
 
 Die Definitionen `user:eplan-lib:LIBRARY:NUMBER:VARIANT` müssen nicht von Hand gezeichnet werden: `import_eplan_symbols --path <export.epj>` liest sie aus einem Projektexport (PXF) von EPLAN (am Inhalt erkannt, gleich welche Endung die Datei hat), der die Symbolbibliotheken der Stammdaten des Projekts enthält: die Anschlusspunkte (mit ihren Richtungen) und die Grafik jeder Variante. Es liest auch den Export einer einzelnen Symbolbibliothek (`.esl`, *Stammdaten › Symbole › Exportieren* in EPLAN), die ihre Wurzel benennt; ein Projektexport ohne Stammdaten führt die Bibliotheken ohne ihre Symbole auf. `--symbols` nennt die zu lesenden Symbole (`IEC_symbol/20/0` oder `IEC_symbol/20` für alle Varianten); ohne Angabe liest das Werkzeug die Master, die die Makros seiner Artikel nicht zuordnen konnten und für die das Projekt keine Definition hat, sodass von Hand gezeichnete oder korrigierte Definitionen bleiben; `--refresh` liest auch die Definitionen des Projekts erneut. Eine Definition mit demselben Schlüssel wird ersetzt, sodass ein geändertes Bibliothekssymbol aktualisiert wird, und das Ergebnis nennt die ersetzten Schlüssel. Derselbe Import ist der Befehl `import_eplan_symbol_definitions` des Zeichnungs-Plugins, der den Text des Exports annimmt (`xml`). Nur die gewünschten Symbole werden gelesen, sodass auch ein großer Export in Sekunden eingelesen ist. Zuvor importierte Fenstermakros und Artikel behalten ihre nicht aufgelösten Platzierungen: Importieren Sie sie erneut, um sie mit den neuen Definitionen abzubilden.
 
@@ -431,10 +492,29 @@ im Ordner `_`. Die Datei des Artikels ist `<prefix>/<rest>.json` unter dem Artik
 geschrieben und fasst höchstens 16 ASCII-Zeichen, sodass `sie.x` und `SIE.y` den Ordner
 `SIE` teilen. Gelesen wird die Nummer aus der Datei, nie aus ihrem Namen.
 
-Das Herstellerfeld eines Artikels aus einer EPLAN-Artikeldatei wird als EPLAN-Herstellercode
-geschrieben (`SIE` für Siemens). `MANUFACTURERS` und `ALIASES` in
-`crates/openecraft-parts/src/tidy.rs` halten diese Codes, die Namen, die die Suche findet,
-und andere Schreibweisen, die zum Code werden (`Moeller` und `Eaton` werden `MOE`). Ein
+EPLAN-Dateien geben Hersteller und Lieferant eines Artikels als Code an (`SIE`). Der Import
+schreibt den Namen eines bekannten Codes (`Siemens`), wie ihn die mitgelieferten Kataloge
+haben; ein unbekannter bleibt, wie er ist. Der Export nach EPLAN schreibt wieder den Code.
+Artikel, die eine frühere Version mit einem Code gespeichert hat, behalten ihn: Filter,
+Sortierung und der Artikelserver behandeln Code und Namen als einen Hersteller und zeigen
+den Namen, und die Suche findet einen Artikel über beide. `MANUFACTURERS` und `ALIASES` in
+`crates/openecraft-parts/src/tidy.rs` halten die eingebauten Codes, die Namen und andere
+Schreibweisen, die ein Import erkennt (`Moeller` und `Eaton` sind `MOE`).
+
+*Hersteller* in der Artikelverwaltung öffnet die Liste der Kurznamen (`SIE`) und Langnamen
+(`Siemens`), die auch für den Lieferanten gilt. Sie beginnt mit den eingebauten Codes;
+Einträge lassen sich hinzufügen, ändern und löschen, und *Eingebaute Einträge
+wiederherstellen* verwirft diese Änderungen. Ein Kurzname gehört zu einem Eintrag, ohne
+Rücksicht auf Groß- und Kleinschreibung. Der Import von Artikeldateien, der Export nach
+EPLAN, die Filter, die Suche und die Artikelbäume des Editors folgen der Liste; Artikel
+bleiben, wie sie gespeichert sind. Ein eingebauter Name, der nur anders geschrieben wurde
+(`Siemens AG`), gilt weiter für die als `Siemens` gespeicherten Artikel. Die Liste gehört
+zur Artikeldatenbank: Der Artikelordner hält die Änderungen in `manufacturers.json`
+(`{ "ACME": "Acme Controls", "GE": null }`, `null` für einen gelöschten Eintrag), sodass
+spätere eingebaute Codes dazukommen. Der Artikelserver, seine Rechte, die Befehlszeile und
+der Import von EPLAN-Projekten verwenden die eingebauten Codes.
+
+Ein
 BMEcat-Import baut eine neue Nummer aus dem ersten Wort des Hersteller- oder
 Lieferantennamens, nur ASCII-Buchstaben und Ziffern, in Großbuchstaben
 (`Phoenix Contact GmbH` ergibt `PHOENIX.2904600`). Ein Katalog, der zum Repository
@@ -463,7 +543,7 @@ beigetragen wird, verwendet das beanspruchte Präfix des Herstellers.
 | `GE` | General Electric |
 | `HELU` | Helukabel |
 | `ISK` | Iskra |
-| `JAN` | Janitza electronics |
+| `JAN` | Janitza |
 | `JFC` | Jinfeng Cable |
 | `KLM` | Klemsan |
 | `LAPP` | Lapp Kabel |
@@ -514,6 +594,7 @@ beigetragen wird, verwendet das beanspruchte Präfix des Herstellers.
 | Stahl | `STA` |
 | Lapp | `LAPP` |
 | Iskra MIS | `ISK` |
+| Janitza electronics | `JAN` |
 
 Die mitgelieferten Kataloge (`crates/openecraft-parts/catalogs/`) verwenden diese Präfixe
 in ihren Artikelnummern: `ABB`, `BECK`, `COSMO`, `DEH`, `GIRA`, `HAG`, `JAN`, `JINKO`,

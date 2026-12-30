@@ -642,8 +642,15 @@ fn the_data_of_a_net_sorts_by_its_value_and_filters_the_same_in_every_language()
     }
 }
 
-/// The table a shipped definition has to give: that of the report function it replaced, from the same cells.
+/// The table a shipped definition has to give: that of the report function it replaced, with the tag columns of the
+/// definition, which the functions did not name.
 fn expected(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
+    let other_tag_columns = shipped(k).columns.iter().enumerate().filter(|(_, c)| c.tags).map(|(i, _)| i).collect();
+    Table { other_tag_columns, ..function_table(prj, an, k) }
+}
+
+/// The table of the report function a shipped definition replaced, from the same cells.
+fn function_table(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
     use crate::reports::{pct_loop_cells, plc_cells, tubing_cells};
     match k {
         ReportKind::PlcAssignment => {
@@ -998,9 +1005,9 @@ fn field_routing() -> ReportDef {
         name: "field_routing".into(),
         root: ReportRoot::FieldCable,
         columns: vec![
-            col("Cable", "cable", 0.8),
-            col("From", "from", 1.0),
-            col("To", "to", 1.0),
+            ReportColumn { tags: true, ..col("Cable", "cable", 0.8) },
+            ReportColumn { tags: true, ..col("From", "from", 1.0) },
+            ReportColumn { tags: true, ..col("To", "to", 1.0) },
             col("Class", "class", 0.6),
             col("Route", "route", 2.6),
             col("Network (m)", "network_text", 0.7),

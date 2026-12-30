@@ -24,7 +24,10 @@ fn missing(d: &CableDrop) -> Vec<String> {
 /// -F1 (16 A) → -W1 → terminal → a heater of 1 A and the symbol `sym` as -Z1 with a part of the kind without any
 /// data; behind its other end a heater of 2 A.
 fn beside(sym: &str, kind: FnKind) -> CableDrop {
-    let (mut k, ends) = feeder(&["L1"]);
+    beside_in(feeder(&["L1"]), sym, kind)
+}
+
+fn beside_in((mut k, ends): (Kit, Vec<u64>), sym: &str, kind: FnKind) -> CableDrop {
     let e1 = heater(&mut k, 60.0, 120.0, "-E1", "1 A");
     behind(&mut k, ends[0], e1, "1");
     let z = k.sym(sym, 120.0, 140.0, "-Z1", "");
@@ -358,7 +361,7 @@ fn the_poles_of_a_switch_stay_apart() {
         let mut k = Kit::new();
         k.sym(d.key, 100.0, 100.0, "-Q1", "");
         let s = k.prj.pages[0].symbols[0].clone();
-        let poles: Vec<(usize, usize)> = (0..s.pins.len()).filter_map(|i| Some((i, partner_pin(&s, i)?))).filter(|(i, j)| i < j).collect();
+        let poles: Vec<(usize, usize)> = (0..s.pins.len()).filter_map(|i| Some((i, partner_pin(&k.prj, &s, i)?))).filter(|(i, j)| i < j).collect();
         let kind = kind_of_symbol(d.key);
         let switching = matches!(kind, Some(FnKind::SwitchNo | FnKind::SwitchNc | FnKind::No | FnKind::Nc | FnKind::PushbuttonNo | FnKind::PushbuttonNc)) || passes_current(&k.prj, &s);
         if poles.len() < 2 || !switching {
@@ -542,4 +545,28 @@ fn what_is_behind_a_device_with_a_consumption_of_its_own_counts() {
     };
     let (small, large) = (starter("16 A"), starter("25 A"));
     assert_eq!((small.current, large.current), (Some(20.0), Some(20.0)), "{large:?}");
+}
+
+/// The kit with a copy of the symbol `of` in the library of its project, and the key of the copy.
+fn with_copy(mut k: Kit, of: &str) -> (Kit, String) {
+    let copy = openecraft_core::symlib::from_def(&k.prj.symbol(of).unwrap(), &k.prj.symbols);
+    let key = copy.key.clone();
+    k.prj.symbols.push(copy);
+    (k, key)
+}
+
+/// What the walk makes of a symbol it makes of a copy of it in the project too.
+#[test]
+fn copied_symbols_load_a_cable_like_the_ones_they_are_copies_of() {
+    let mut other = Vec::new();
+    for d in library().iter().filter(|d| d.func != Func::Overview && !d.pins.is_empty()) {
+        let Some(kind) = kind_of_symbol(d.key) else { continue };
+        let (k, ends) = feeder(&["L1"]);
+        let (k, key) = with_copy(k, d.key);
+        let (shipped, copied) = (beside(d.key, kind), beside_in((k, ends), &key, kind));
+        if shipped != copied {
+            other.push(format!("{}: {:?} {:?}, copied {:?} {:?}", d.key, shipped.current, missing(&shipped), copied.current, missing(&copied)));
+        }
+    }
+    assert!(other.is_empty(), "{other:#?}");
 }

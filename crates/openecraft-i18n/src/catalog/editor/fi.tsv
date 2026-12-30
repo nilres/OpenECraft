@@ -767,6 +767,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Napsauta sen kohtaa asemapiirroksessa
 Click where the air-termination rods go on the roofs in the site plan	Napsauta asemapiirroksessa kohtia, joihin ukkosenjohdatintangot tulevat katoille
 Click where the earth rods go in the site plan	Napsauta asemapiirroksessa kohtia, joihin maadoitussauvat tulevat
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Napsauta ensimmäisen kopion paikkaa: muut seuraavat samalla etäisyydellä · Esc tai hiiren oikea painike peruuttaa
 Click where the macro {} goes	Napsauta kohtaa, johon makro {} tulee
 Click where the middle of a freestanding PV array goes in the site plan	Napsauta asemapiirroksessa kohtaa, johon maa-asennetun aurinkopaneelikentän keskikohta tulee
 Click where the middle of a freestanding PV array goes · Esc: stop	Napsauta kohtaa, johon maa-asennetun aurinkopaneelikentän keskikohta tulee · Esc: lopeta
@@ -1002,6 +1003,8 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF-tuonti epäonnistui: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä (ei tuotu: {})
+Dark grey	Tummanharmaa
+Dark grid	Tumma ruudukko
 Dash-dot	Pistekatkoviiva
 Dash-dot-dot	Viiva-piste-piste
 Dashed	Katkoviiva
@@ -1072,6 +1075,7 @@ Delete the layer; its items move to the default layer	Poista taso; sen kohteet s
 Delete the line type; its shapes and layers keep the look older versions draw	Poista viivatyyppi; sen muodot ja tasot säilyttävät vanhempien versioiden piirtämän ulkoasun
 Delete the property and all its values	Poista ominaisuus ja kaikki sen arvot
 Delete the released revision {}? The pages it kept are lost; the project goes back to the revision before.	Poistetaanko julkaistu revisio {}? Sen säilyttämät sivut menetetään; projekti palaa edelliseen revisioon.
+Delete the symbol {}?	Poistetaanko symboli {}?
 Delete the workspace {}?	Poistetaanko työtila {}?
 Delete the {} checked parts?	Poistetaanko {} valittua osaa?
 Delete this workspace	Poista tämä työtila
@@ -1166,6 +1170,7 @@ Disconnection of final circuits	Ryhmäjohtojen poiskytkentä
 Display unit; values are stored in SI	Näyttöyksikkö; arvot tallennetaan SI-yksiköissä
 Distance	Etäisyys
 Distance from devices, rails and busbars	Etäisyys laitteista, kiskoista ja kokoojakiskoista
+Distance in mm	Etäisyys (mm)
 Distance of signals and fluids from power	Signaalien ja fluidien etäisyys teholinjoista
 Distance of the opening from the left end of the wall, seen from inside the room	Aukon etäisyys seinän vasemmasta päästä tilan sisältä katsottuna
 Distance of the points	Pisteiden väli
@@ -1329,7 +1334,6 @@ Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
 Edit scheme…	Muokkaa mallia…
-Edit symbol	Muokkaa symbolia
 Edit template	Muokkaa mallia
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Muokkaa kaapelin johdinluetteloa tai valitse toinen kaapeli ja kohdista sitten ylitetyt johtimet. Aiemmat kohdistukset on muutettava erikseen johtimen ominaisuuksissa.
 Editable copy of this plot frame	Tämän piirustuskehyksen muokattava kopio
@@ -1597,6 +1601,7 @@ Fullest stretch	Eniten täytetty osuus
 Function properties	Toiminnon ominaisuudet
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Tämän sarakkeen niiden toimintojen toimintoteksti, joilla ei ole omaa (laiteluettelo, riviliitin-, pistoliitin- ja PLC-kaaviot)
 Function texts	Toimintotekstit
+Function {}	Toiminto {}
 Functions of the parts	Osien toiminnot
 Functions of the project data not placed yet	Projektitietojen toiminnot, joita ei ole vielä sijoitettu
 Furniture	Kalusteet
@@ -1769,7 +1774,6 @@ Identifying letter: {}	Tunnuskirjain: {}
 Identifying letters	Tunnuskirjaimet
 Illuminance outside	Ulkoinen valaistusvoimakkuus
 Image drawn when the part has no picture	Kuva, joka piirretään, kun osalla ei ole kuvaa
-Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Image…	Kuva…
 Implicit junctions	Implisiittiset haaroitukset
 Import AutomationML…	Tuo AutomationML…
@@ -1835,6 +1839,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Suodatetuissa riveissä
 In the middle of the first wire	Ensimmäisen johdon keskelle
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Etu- tai oikean lappeen keskelle, tasakatolla eteenpäin kallistettuna; siirrä se paikalleen
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Sivueditorissa, symbolieditorissa, pohjapiirroksessa ja kenttänäkymässä; ei koskaan tulosteta eikä viedä
 In the project	Projektissa
 In the structure of the current page	Nykyisen sivun rakenteessa
 Include manually set numbers	Sisällytä manuaalisesti asetetut numerot
@@ -1924,7 +1929,6 @@ Keep sub-pages (3.a, 3.1) with the page before	Pidä alasivut (3.a, 3.1) edellis
 Keep the degree of protection	Säilytä kotelointiluokka
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep the luminaires on the ceiling	Pidä valaisimet katossa
-Keep the sheets white in the dark theme	Pidä arkit valkoisina tummassa teemassa
 Keep the values	Säilytä arvot
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
@@ -1961,6 +1965,7 @@ Ladder rungs	Tikapuun askelmat
 Landscape	Vaakasuunta
 Language-neutral	Kielineutraali
 Large dot	Suuri piste
+Large points	Suuret pisteet
 Larger texts and buttons for a touch screen at the workbench	Suuremmat tekstit ja painikkeet työpenkin kosketusnäytölle
 Larger than the drawing area of the page ({} x {} mm)	Suurempi kuin sivun piirustusalue ({} x {} mm)
 Largest	Suurin
@@ -2026,6 +2031,8 @@ Level {} of building {}	Rakennuksen {1} kerros {0}
 Levels	Kerrokset
 Library	Kirjasto
 Library files changed by another program were applied ({}): {}	Toisen ohjelman muuttamat kirjastotiedostot otettiin käyttöön ({}): {}
+Light grey	Vaaleanharmaa
+Light grid	Vaalea ruudukko
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Valaistuslaskenta: kerroksen tilat valaisimineen ja lasketun valaistusvoimakkuuden karttana
 Lighting data	Valaistustiedot
 Lighting results	Valaistuksen tulokset
@@ -2154,6 +2161,8 @@ Measures against common cause failure (at least 65 points)	Toimenpiteet yhteisvi
 Media	Media
 Media field	Mediakenttä
 Median illuminance outside	Ulkoinen mediaanivalaistusvoimakkuus
+Medium grid	Keskivahva ruudukko
+Medium points	Keskikokoiset pisteet
 Merge a symbol library file	Yhdistä symbolikirjastotiedosto
 Merge devices	Yhdistä laitteet
 Merged with the parts already known: {}	Yhdistetty jo tunnettuihin osiin: {}
@@ -2858,6 +2867,7 @@ Place text	Sijoita teksti
 Place the georeferenced point everything is measured from	Sijoita georeferoitu piste, josta kaikki mitataan
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Sijoita laitoksen georeferoitu piste asemapiirrokseen; sen koordinaatit annetaan Rakennukset-paneelissa, ja jokainen piste mitataan siitä
 Place the part	Sijoita osa
+Place with the mouse	Sijoita hiirellä
 Placed by hand	Sijoitettu käsin
 Placed by hand; choosing a side places them anew.	Sijoitettu käsin; puolen valinta sijoittaa ne uudelleen.
 Placed here: {}	Sijoitettu tähän: {}
@@ -3256,7 +3266,6 @@ Reset to level above	Palauta yläpuolisen tason arvoon
 Reset to standard	Palauta vakioasetukset
 Residual current release (RCBO)	Vikavirtalaukaisin (RCBO)
 Restart and update	Käynnistä uudelleen ja päivitä
-Restore	Palauta
 Restore down	Palauta
 Restored as it was last saved	Palautettu sellaisena kuin se viimeksi tallennettiin
 Restored without the changes of the other side of the merge: the copy has both sides	Palautettu ilman yhdistämisen toisen puolen muutoksia: kopiossa ovat molemmat puolet
@@ -3693,6 +3702,7 @@ Slat distance	Lamellien väli
 Slat width	Lamellien leveys
 Slot depth	Uran syvyys
 Slots	Korttipaikat
+Small points	Pienet pisteet
 Smallest	Pienin
 Smallest and largest value as min..max, either side may be left out; a quantity in SI units (W, V, m, …)	Pienin ja suurin arvo muodossa min..max, kumpi tahansa puoli voidaan jättää pois; suure SI-yksiköissä (W, V, m, …)
 Smallest cross-section of control circuits	Ohjauspiirien pienin poikkipinta-ala
@@ -4061,6 +4071,7 @@ The level whose rooms the lighting view shows, or all levels beside each other	K
 The levels at which a value may be set: for the project, in a function definition, for a single object	Tasot, joilla arvo voidaan asettaa: projektille, toimintomäärityksessä tai yksittäiselle objektille
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Rakenteen mukaan ryhmiteltyjen sivujen tasot: navigaattori, PDF-kirjanmerkit, sisällysluettelo ja lajittelu. Ilman tasoja sivut ryhmitellään koko tunnuksensa mukaan.
 The library files cannot be checked now: the project is not in a project folder, or an edit is open	Kirjastotiedostoja ei voi tarkistaa nyt: projekti ei ole projektikansiossa tai muokkaus on kesken
+The library in {} was read. It is shown once the open dialog is closed	Kirjasto kansiossa {} on luettu. Se näytetään, kun avoin valintaikkuna on suljettu
 The library items of the project with their hashes, changed dates and revisions	Projektin kirjastokohteet tiivisteineen, muokkauspäivineen ja revisioineen
 The light distribution of its part	Sen osan valonjako
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Tilojen valo lasketaan taustalla; siihen asti valaistusnäkymä näyttää niiden aiemmat tulokset.
@@ -4123,8 +4134,8 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	Sivut ovat jo tunnuksensa mukaisessa järjestyksessä
 The pages it generated stay	Sen luomat sivut jäävät
 The pages {} are released: renaming asks to start the next revision.	Sivut {} on julkaistu: uudelleennimeäminen pyytää aloittamaan seuraavan revision.
-The pages, forms and the panel layout are drawn on white paper with black lines; off: dark sheets with light lines	Sivut, lomakkeet ja keskusasettelu piirretään valkoiselle paperille mustin viivoin; pois: tummat arkit vaalein viivoin
 The pages, page templates, plot frames and page types that chose it get the default	Sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit saavat oletuksen
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	Sivujen, lomakkeiden ja kaappiasennuksen paperi näytöllä, vaaleassa ja tummassa teemassa; tummilla arkeilla on vaaleat viivat. Tulosteet ja viennit pysyvät valkoisella paperilla
 The part of the placed symbol could not be assigned.	Sijoitetun symbolin osaa ei voitu määrittää.
 The part picture is no longer in the symbol	Osan kuva ei ole enää symbolissa
 The part's own	Osan oma
@@ -4262,6 +4273,7 @@ The share of the light the glass lets through (light transmittance)	Lasin läpä
 The share of the light the slats reflect	Lamellien heijastaman valon osuus
 The share of the opening its frame and bars take	Karmin ja ristikkojen viemän aukon osuus
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Työtason osuus, jolla pelkkä päivänvalo riittää vähintään puolella käyttötunneista
+The short and long names of the manufacturers and suppliers	Valmistajien ja toimittajien lyhyet ja pitkät nimet
 The side of {} is open	Kohteen {} puoli on avoin
 The simulation is to start this program to reach a PLC outside it:	Simulaation tulee käynnistää tämä ohjelma tavoittaakseen ulkopuolisen PLC:n:
 The simulation is {} ms behind the clock	Simulaatio on {} ms jäljessä kelloa
@@ -4310,12 +4322,13 @@ There are several segments {}: rename one of them	Segmenttejä {} on useita: nim
 There is nothing to import	Ei ole mitään tuotavaa
 There is nothing to save	Ei ole mitään tallennettavaa
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Nämä vaihtoehdot kopioitiin ilman konfiguraattorin ehtoa, jota kohteessa ei ole tai joka ei siellä täyty: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Nämä projektin osat nimeävät symbolin. Ilman sitä käytetään lajin sisäänrakennettua symbolia:
 These settings are edited in their panes:	Näitä asetuksia muokataan omissa ruuduissaan:
 They stay and shine with the field; otherwise the field takes their place	Ne pysyvät ja palavat kentän kanssa; muuten kenttä ottaa niiden paikan
 They stay kept and are tried again at the next start.	Ne säilytetään, ja niitä yritetään ladata uudelleen seuraavassa käynnistyksessä.
 Thickness	Paksuus
+Thin lines	Ohuet viivat
 Thinner air needs more air flow	Ohuempi ilma vaatii suuremman ilmavirran
-This cannot be undone.	Tätä ei voi kumota.
 This change would edit the released pages {}.	Tämä muutos muokkaisi julkaistuja sivuja {}.
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Tämä piirustus ei ole viety otsikkotaulu. Vie ensin otsikkotaulu DXF- tai DWG-muodossa, sijoita omasi siihen CAD-ohjelmalla ja tuo se tiedosto.
 This editor has the project open: close it, then try again	Projekti on avoinna tässä editorissa: sulje se ja yritä uudelleen
@@ -4427,7 +4440,6 @@ Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
 Unplaced ({})	Sijoittamattomat ({})
 Unreadable property values	Lukukelvottomat ominaisuusarvot
-Unresolved placements ({})	Selvittämättömät sijoitukset ({})
 Unused	Käyttämätön
 Unused schemes: {}	Käyttämättömät mallit: {}
 Up	Ylös
@@ -4799,7 +4811,6 @@ the device before it	edellinen laite
 the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, laitteet, asetukset)
 then	niin
 transformer-rated	virtamuuntajamittaus
-unknown	tuntematon
 unsaved	tallentamaton
 used {} times	käytetty {} kertaa
 value set…	arvojoukko…

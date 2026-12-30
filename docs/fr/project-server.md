@@ -102,7 +102,14 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   copies ne sont pas des projets du serveur : aucune liste, page ou requête ne les montre,
   seul qui peut lire le répertoire de données y accède. Supprimer un projet supprime aussi
   ses copies. Un administrateur peut supprimer une copie dont personne n'a plus besoin.
-- **Restaurer une telle copie :** arrêtez le serveur, déplacez `<name>` et `<name>.state.json`
+- **Fichiers qu'un autre programme a modifiés :** avant qu'un enregistrement remplace de tels fichiers, le serveur les
+  conserve tels qu'ils sont, avec leurs chemins, dans `.backups/<name>/changed-<revision>/` dans le répertoire de données
+  (`<revision>` est celle de l'enregistrement ; `changed-<revision>.1` quand ce nom contient d'autres fichiers). La *Vue
+  d'ensemble* indique l'emplacement et la taille. Si la copie ne peut pas être faite, l'enregistrement échoue et rien n'est
+  remplacé. Seule une version écrite à l'instant même où les fichiers prennent leur place est remplacée sans copie. La copie ne contient que les fichiers remplacés, ce n'est pas un projet : pour en reprendre quelque chose,
+  comparez-les à ceux du projet. Le serveur ne supprime aucune de ces copies tant que le projet existe : un administrateur
+  supprime celles dont personne n'a plus besoin.
+- **Restaurer une copie d'avant un nouveau format de fichier :** arrêtez le serveur, déplacez `<name>` et `<name>.state.json`
   hors du répertoire de données, copiez le dossier `<name>` et le fichier
   `<name>.state.json` (s'il existe) de `.backups/<name>/format<N>/` dans le répertoire de
   données et démarrez la version du serveur utilisée auparavant. Toutes les modifications

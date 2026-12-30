@@ -270,21 +270,24 @@ pub fn search_direction(prj: &Project, page: usize) -> Option<P> {
 }
 
 /// Functions that adopt a strip or tag, grouped: terminals join strips, plug pins plugs,
-/// the others devices.
+/// PLC points cards (F10.2, E-10-024), the others devices.
 fn adoption_group(f: Func) -> Option<u8> {
     match f {
         Func::Terminal => Some(0),
         Func::Plug(_) => Some(1),
         Func::Main { .. } | Func::Aux(_) | Func::Overview | Func::Auxiliary | Func::Connection => Some(2),
+        Func::Plc => Some(3),
         _ => None,
     }
 }
 
 /// The tag a function of `def` placed at `pos` adopts: that of the nearest function of its
-/// group and letter on the page whose outline the search direction from `pos` meets. `None`
-/// without a search direction; `Some(None)` when none lies that way (a new strip or device).
+/// group and letter on the page whose outline the search direction from `pos` meets (a PLC point:
+/// of any PLC symbol, whatever its letter). `None` without a search direction; `Some(None)` when
+/// none lies that way (a new strip or device).
 pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<Option<String>> {
-    let group = adoption_group(def.func).filter(|_| !matches!(def.func, Func::Main { .. }))?;
+    // A main function and a PLC module, which is the card itself, keep tags of their own.
+    let group = adoption_group(def.func).filter(|_| !matches!(def.func, Func::Main { .. }) && def.plc_channels.is_empty())?;
     let dir = search_direction(prj, page)?;
     let letter = crate::letter_codes::letter(prj, def);
     let found = prj.pages[page].symbols.iter().filter(|s| !s.tag.is_empty()).filter_map(|s| {
@@ -292,7 +295,7 @@ pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Optio
         let b = s.bounds(&d);
         let distance = (s.pos.x - pos.x) * dir.x + (s.pos.y - pos.y) * dir.y;
         let across = if dir.x != 0.0 { (b.min.y..=b.max.y).contains(&pos.y) } else { (b.min.x..=b.max.x).contains(&pos.x) };
-        (across && distance > 1e-3 && adoption_group(d.func) == Some(group) && crate::letter_codes::letter(prj, &d) == letter).then_some((distance, &s.tag))
+        (across && distance > 1e-3 && adoption_group(d.func) == Some(group) && (group == 3 || crate::letter_codes::letter(prj, &d) == letter)).then_some((distance, &s.tag))
     });
     Some(found.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, tag)| tag.clone()))
 }
@@ -302,9 +305,13 @@ pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Optio
 /// search direction or for a function that adopts nothing.
 pub fn preview_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<String> {
     let adopted = adopted_tag(prj, page, def, pos)?;
-    // A connection point in a device box takes the device of the box, as `new_symbol` gives it.
-    if let Some(tag) = crate::device_boxes::tag_at(prj, page, pos).filter(|_| def.func == Func::Connection) {
+    // A connection point or PLC point in a device box takes the device of the box, as `new_symbol` gives it.
+    if let Some(tag) = crate::device_boxes::tag_at(prj, page, pos).filter(|_| matches!(def.func, Func::Connection | Func::Plc)) {
         return Some(tag);
+    }
+    // A PLC point that finds no card that way joins the one placed last.
+    if def.func == Func::Plc && adopted.is_none() {
+        return None;
     }
     Some(adopted.unwrap_or_else(|| {
         let letter = crate::letter_codes::letter(prj, def);
@@ -372,10 +379,14 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
             s.label = next_plug_pin(prj, &s.tag, kind);
         }
         Func::Plc => {
+            // A point takes the card of the box it sits in, then of the PLC symbol in the search direction (E-10-024).
+            let adopted = if ctx.tag_given || !def.plc_channels.is_empty() { None } else {
+                crate::device_boxes::tag_at(prj, page, pos).or_else(|| adopted.clone().flatten())
+            };
             if let Some(c) = &def.plc_channel {
                 let previous = prj.latest_imported_card(&c.family, ctx.plc_article.as_deref())
                     .filter(|tag| !prj.channel_placed(tag, &c.family, c.input, c.index));
-                let found = ctx.last_plc.get(def.key).map(String::as_str).or(previous).map(str::to_owned);
+                let found = adopted.or_else(|| ctx.last_plc.get(def.key).cloned()).or_else(|| previous.map(str::to_owned));
                 s.set_tag(found.unwrap_or_else(|| new_tag(prj)));
                 crate::plc_hw::claim_start_bytes(prj, &s.tag, c.analog.is_some());
                 s.label = c.address_for(prj, &s.tag);
@@ -384,7 +395,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
                 s.set_tag(new_tag(prj));
                 s.label.clear();
             } else {
-                s.set_tag(ctx.last_plc.get(def.key).cloned().unwrap_or_else(|| new_tag(prj)));
+                s.set_tag(adopted.or_else(|| ctx.last_plc.get(def.key).cloned()).unwrap_or_else(|| new_tag(prj)));
                 let analog = def.analog_input();
                 crate::plc_hw::claim_start_bytes(prj, &s.tag, analog.is_some());
                 s.label = next_plc_address(prj, def, &s.tag);
@@ -1526,6 +1537,36 @@ fn new_tag(prj: &mut Project, tag: &str, letter: &str, reserved: &mut BTreeSet<S
     n
 }
 
+/// The new tags of copied devices (`tags`: as they come to the target) that are nested in another one of them that
+/// gets a new tag: they follow it (`-A1` → `-A2` takes `-A1-K1` to `-A2-K1`). `numbered`: whether a device gets a new tag.
+pub fn renumber_nested(prj: &mut Project, tags: &BTreeSet<String>, numbered: impl Fn(&str) -> bool, existing: &BTreeSet<String>, reserved: &mut BTreeSet<String>, rename: &mut HashMap<String, String>) {
+    use crate::device_boxes::nested_in;
+    // The tag of a device comes before those nested in it.
+    for outer in tags {
+        // Sorted: the tags that begin with this one follow it.
+        let nested: Vec<&String> = tags.range(outer.clone()..).take_while(|t| t.starts_with(outer.as_str())).filter(|t| nested_in(t, outer) && !rename.contains_key(*t)).collect();
+        if nested.is_empty() || (!rename.contains_key(outer) && !numbered(outer)) {
+            continue;
+        }
+        let new = rename.get(outer).cloned().unwrap_or_else(|| loop {
+            let new = new_tag(prj, outer, "", reserved);
+            let free = |t: &&String| {
+                let follows = format!("{new}{}", &t[outer.len()..]);
+                !existing.contains(&follows) && !reserved.contains(&follows)
+            };
+            if nested.iter().all(free) {
+                break new;
+            }
+        });
+        for t in nested {
+            let follows = format!("{new}{}", &t[outer.len()..]);
+            reserved.insert(follows.clone());
+            rename.insert(t.clone(), follows);
+        }
+        rename.insert(outer.clone(), new);
+    }
+}
+
 /// Next free address of `card` for a new point of symbol `def`.
 fn next_plc_address(prj: &Project, def: &SymbolDef, card: &str) -> String {
     let analog = def.analog_input();
@@ -1643,7 +1684,9 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     for part in &clip.parts {
         if !prj.parts.iter().any(|p| p.number == part.number) {
             let mut part = part.clone();
-            if let Some(key) = library_keys.get(part.symbol.as_str()) { part.symbol = key.clone(); }
+            for symbol in [&mut part.symbol, &mut part.plan_symbol].into_iter().chain(part.functions.iter_mut().map(|f| &mut f.symbol)) {
+                if let Some(key) = library_keys.get(symbol.as_str()) { symbol.clone_from(key); }
+            }
             prj.parts.push(part);
         }
     }
@@ -1667,6 +1710,11 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     let own_device = |s: &&SymbolInst| s.box_role.is_device() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. }));
     let copied: BTreeSet<&str> = clip.symbols.iter().filter(own_device).map(|s| s.tag.as_str()).collect();
     let continuing: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.box_role.is_device() && !copied.contains(s.tag.as_str())).map(|s| target.complete(&source.relative(&s.tag))).collect();
+    let own_function = |s: &&SymbolInst| prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection));
+    let placed_tag = |s: &SymbolInst| target.complete(&source.relative(&s.tag));
+    let numbered: BTreeSet<String> = clip.symbols.iter().filter(own_function).map(placed_tag).filter(|t| existing.contains(t) && !continuing.contains(t)).collect();
+    let devices: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.tag.is_empty()).map(placed_tag).filter(|t| !continuing.contains(t)).collect();
+    renumber_nested(prj, &devices, |t| numbered.contains(t), &existing, &mut reserved, &mut rename);
     // The new ids by the ids of the clip (those of a clip from elsewhere may repeat).
     let mut new_ids: Vec<(u64, u64)> = Vec::new();
     // Structure boxes first: the symbols take the structure of the place they land.

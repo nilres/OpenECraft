@@ -4,6 +4,7 @@
 
 use crate::model::Project;
 use crate::symbols::{self, Func};
+pub use crate::model::part_symbols::{check_function_symbol, function_symbol, function_symbols, part_symbol_as, symbol_users, Mismatch, SymbolUser};
 pub use openecraft_parts::*;
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -86,6 +87,8 @@ pub fn refresh_in_project(prj: &mut Project, new: &Part) -> bool {
             }
         }
     }
+    old.eplan_choices = old.eplan_choices.over(&new.eplan_choices);
+    old.drop_removed_eplan_variants();
     true
 }
 
@@ -783,7 +786,7 @@ fn placed_by_device<'a>(prj: &'a Project, only: Option<&str>, on: Option<&'a [us
     for pi in prj.device_pages(only, on) {
         for (_, s) in crate::model::lookup::tagged(prj, pi, only).into_iter().filter(|(_, s)| !s.is_placement()) {
             // A PLC channel of a card counts its own connection points, not the card's.
-            let points = kind_of_symbol(&s.sym).and_then(|_| prj.symbol(&s.sym)).map(|d| d.pins.len());
+            let points = prj.symbol_kind(&s.sym).and_then(|_| prj.symbol(&s.sym)).map(|d| d.pins.len());
             at.entry((s.tag.as_str(), s.id)).or_insert((pi, s.pos.x, s.pos.y, points, s.template));
         }
     }
@@ -906,7 +909,7 @@ pub fn placed_kinds(prj: &Project) -> std::collections::HashMap<&str, Vec<FnKind
 }
 
 fn placed_kind(prj: &Project, key: &str) -> Option<FnKind> {
-    kind_of_symbol(key).or_else(|| {
+    prj.symbol_kind(key).or_else(|| {
         let def = prj.symbol(key)?;
         if let Some(input) = def.analog_input() {
             return Some(if input { FnKind::PlcAnalogInput } else { FnKind::PlcAnalogOutput });
@@ -946,6 +949,8 @@ fn usage_with(prj: &Project, db: Option<&PartsDb>, tag: &str, placed: &[(FnKind,
 pub fn apply_designations(prj: &mut Project, db: Option<&PartsDb>, tag: &str) -> usize {
     let pairs = pair_templates(prj, db, tag).pairs;
     let symbols = prj.symbol_table();
+    // Those that take designations; the channels of a card have the ones of the card.
+    let of_kind: BTreeSet<u64> = prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag && prj.symbol_kind(&s.sym).is_some()).map(|s| s.id).collect();
     let mut changed = 0;
     for (PlacedFn { id, channel }, t) in pairs {
         let pins = t.pin_list();
@@ -954,7 +959,7 @@ pub fn apply_designations(prj: &mut Project, db: Option<&PartsDb>, tag: &str) ->
             // PLC channels of a card take their designations from the card.
             let n_pins = symbols.get(&s.sym).map(|d| d.pins.len()).unwrap_or(0);
             let mut done = false;
-            if kind_of_symbol(&s.sym).is_some() && n_pins == pins.len() && s.pins != pins {
+            if of_kind.contains(&s.id) && n_pins == pins.len() && s.pins != pins {
                 s.pins.clone_from(&pins);
                 done = true;
             }
@@ -1060,7 +1065,7 @@ pub fn main_kind(prj: &Project, tag: &str) -> Option<FnKind> {
         .flat_map(|pg| pg.symbols.iter())
         .filter(|s| s.tag == tag)
         .find(|s| prj.symbol(&s.sym).map(|d| matches!(s.func(&d), Func::Main { .. })).unwrap_or(false))
-        .and_then(|s| kind_of_symbol(&s.sym))
+        .and_then(|s| prj.symbol_kind(&s.sym))
 }
 
 /// The components of an assembly for `qty` assemblies, nested assemblies resolved

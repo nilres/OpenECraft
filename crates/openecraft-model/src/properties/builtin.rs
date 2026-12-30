@@ -646,4 +646,13 @@ pub(super) const ROWS: &[Row] = &[
     r("project.part_currency", tr_const!("Currency of the part prices"), Project, Commercial, Text, "").setting(),
     r("part.erp_number", tr_const!("ERP number"), Part, Commercial, Text, "").ro(),
     r("part.pdm_number", tr_const!("PDM number"), Part, Commercial, Text, "").ro(),
+    // A macro project and the page macros it generates (roadmap 4.3; EPLAN's project type and property 11008).
+    r("project.macro_project", tr_const!("Macro project"), Project, General, Bool, ""),
+    r("page.macro_name", tr_const!("Macro: name"), Page, General, Text, ""),
+    // The point of a safety channel pair that is active (F10.2, E-10-020): one of the pair has it.
+    r("plc.active_channel", tr_const!("Active channel of a safety pair"), PlcPoint, Safety, Bool, ""),
+    // F10.6 (E-10-036 to E-10-038): target tracking of symbolic addresses.
+    r("plc.no_target_search", tr_const!("Without sensor / actuator search"), PlcPoint, Plc, Bool, ""),
+    r("project.plc_symbolic_automatic", tr_const!("Determine symbolic addresses of PLC points by target tracking"), Project, General, Bool, "").setting(),
+    r("project.plc_symbolic_fallback", tr_const!("Use the PLC address when the symbolic address search finds nothing"), Project, General, Bool, "").setting(),
 ];

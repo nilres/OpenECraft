@@ -95,7 +95,10 @@ tags (*Tags shown as*: full tag, location and device …), the tree of a report 
 one (*As a tree*) and the graphical form or the table; these settings are the page's own, also on the pages
 of a report block. *Form* comes first: with the graphic only the columns it can leave
 out are offered (in the terminal diagram the potential, the function text and the
-location), and hidden ones are left out of the graphic too. Texts too long for their column are wrapped (up to three lines).
+location), and hidden ones are left out of the graphic too. The aspects chosen hold for every
+device tag in the columns of the report and in the graphic, also with a connection point
+(`-X1:3` for `=A1+CAB1-X1:3`); groups, filters and links go by the full tag, and function texts
+and the texts of markers stay as they are. A report without device tags refuses `tag_parts`. Texts too long for their column are wrapped (up to three lines).
 *Continue on following pages* (`continue_report_page`) adds pages after the page for
 the rows that do not fit and removes them again when the rows shrink (the page becomes
 a report block that follows the project); *Every group on pages of its own* gives
@@ -378,7 +381,8 @@ may share a number (`&EFS/1`, `&EMA/1`). The check
 points run from page to page, about a point set to incoming on the first page of its name
 or to outgoing on the last, and about one whose next (or previous) page of the name has no
 point that comes in (goes out) there; the points of the first page count as going out and
-those of the last as coming in, whatever their arrows. Interruption points without a counterpart and
+those of the last as coming in, whatever their arrows, unless that page has points of both
+directions: then one that goes on from the last page has no counterpart yet. Interruption points without a counterpart and
 symbols that are not defined are reported by the check *Devices and connection points*.
 
 **Standards** (check `standards`): a project can look its plot frames, title blocks, report

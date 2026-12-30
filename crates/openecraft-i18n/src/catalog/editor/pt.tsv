@@ -559,6 +559,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Clique na sua posição na planta de situação
 Click where the air-termination rods go on the roofs in the site plan	Clique na planta de situação onde vão os captores tipo haste nos telhados
 Click where the earth rods go in the site plan	Clique na planta de situação onde vão as hastes de aterramento
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Clique onde fica a primeira cópia: as demais seguem à mesma distância · Esc ou clique direito cancela
 Click where the macro {} goes	Clique onde a macro {} deve ficar
 Click where the middle of a freestanding PV array goes in the site plan	Clique na planta de situação onde fica o centro de um arranjo FV no solo
 Click where the middle of a freestanding PV array goes · Esc: stop	Clique onde fica o centro de um arranjo FV no solo · Esc: parar
@@ -749,6 +750,8 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Falha na importação do DXF: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importado como página {}: {} elementos de desenho, {} textos
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importado como página {}: {} elementos de desenho, {} textos (não importado: {})
+Dark grey	Cinza-escuro
+Dark grid	Grade escura
 Dash-dot	Traço-ponto
 Dashed	Tracejado
 Data of the project: {}	Dados do projeto: {}
@@ -800,6 +803,7 @@ Delete template	Excluir modelo
 Delete the group	Excluir o grupo
 Delete the layer; its items move to the default layer	Excluir a camada; seus itens passam para a camada padrão
 Delete the property and all its values	Excluir a propriedade e todos os seus valores
+Delete the symbol {}?	Excluir o símbolo {}?
 Delete this workspace	Excluir este espaço de trabalho
 Delete variant	Excluir variante
 Delete zone	Excluir zona
@@ -872,6 +876,7 @@ Disconnection of distribution circuits	Seccionamento de circuitos de distribuiç
 Disconnection of final circuits	Seccionamento de circuitos terminais
 Distance	Distância
 Distance from devices, rails and busbars	Distância de dispositivos, trilhos e barramentos
+Distance in mm	Distância em mm
 Distance of signals and fluids from power	Distância dos sinais e fluidos em relação à potência
 Distance of the opening from the left end of the wall, seen from inside the room	Distância da abertura a partir da extremidade esquerda da parede, vista de dentro da sala
 Distance of the points	Distância dos pontos
@@ -1207,6 +1212,7 @@ Fullest stretch	Trecho mais cheio
 Function properties	Propriedades da função
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Texto de função das funções nesta coluna que não têm um próprio (lista de dispositivos, diagramas de bornes, plugues e CLP)
 Function texts	Textos de função
+Function {}	Função {}
 Functions of the parts	Funções das peças
 Functions of the project data not placed yet	Funções dos dados do projeto ainda não posicionadas
 Furniture	Mobília
@@ -1346,7 +1352,6 @@ Identifiers of the structure management	Identificadores do gerenciamento de estr
 Identifying letters	Letras de identificação
 Illuminance outside	Iluminância externa
 Image drawn when the part has no picture	Imagem desenhada quando a peça não tem imagem
-Images (PNG, JPEG)	Imagens (PNG, JPEG)
 Image…	Imagem…
 Import AutomationML…	Importar AutomationML…
 Import CSV / Excel…	Importar CSV / Excel…
@@ -1401,6 +1406,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Nas linhas filtradas
 In the middle of the first wire	No meio do primeiro fio
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	No meio da água frontal ou direita, num telhado plano inclinado para a frente; mova-o para o seu lugar
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	No editor de páginas, no editor de símbolos, na planta baixa e na vista de campo; nunca é impressa nem exportada
 In the project	No projeto
 In the structure of the current page	Na estrutura da página atual
 Include manually set numbers	Incluir números definidos manualmente
@@ -1506,6 +1512,7 @@ Label field	Campo de rótulo
 Labeling scheme	Esquema de etiquetagem
 Landscape	Paisagem
 Large dot	Ponto grande
+Large points	Pontos grandes
 Larger texts and buttons for a touch screen at the workbench	Textos e botões maiores para uma tela sensível ao toque na bancada
 Larger than the drawing area of the page ({} x {} mm)	Maior que a área de desenho da página ({} x {} mm)
 Largest	Maior
@@ -1558,6 +1565,8 @@ Level {} of building {}	Pavimento {} do edifício {}
 Levels	Pavimentos
 Library	Biblioteca
 Library files changed by another program were applied ({}): {}	Arquivos de biblioteca alterados por outro programa foram aplicados ({}): {}
+Light grey	Cinza-claro
+Light grid	Grade clara
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Cálculo de iluminação: as salas de um nível com suas luminárias e a iluminância calculada como um mapa
 Lighting data	Dados de iluminação
 Lighting results	Resultados de iluminação
@@ -1666,6 +1675,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	Medido
 Measures against common cause failure (at least 65 points)	Medidas contra falhas de causa comum (pelo menos 65 pontos)
 Median illuminance outside	Iluminância externa mediana
+Medium grid	Grade média
+Medium points	Pontos médios
 Merge a symbol library file	Mesclar um arquivo de biblioteca de símbolos
 Merge devices	Unir dispositivos
 Merged with the parts already known: {}	Mesclados com as peças já conhecidas: {}
@@ -2229,6 +2240,7 @@ Place in the site plan	Colocar na planta de situação
 Place text	Posicionar texto
 Place the georeferenced point everything is measured from	Colocar o ponto georreferenciado a partir do qual tudo é medido
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Colocar o ponto georreferenciado da instalação na planta de situação; suas coordenadas vão para o painel Edifícios e cada ponto é medido a partir dele
+Place with the mouse	Posicionar com o mouse
 Placed by hand	Posicionado manualmente
 Placed by hand; choosing a side places them anew.	Posicionados manualmente; escolher um lado os posiciona de novo.
 Placed here: {}	Posicionado aqui: {}
@@ -2533,7 +2545,6 @@ Reset to automatic placement	Voltar ao posicionamento automático
 Reset to level above	Voltar ao nível acima
 Reset to standard	Redefinir para o padrão
 Restart and update	Reiniciar e atualizar
-Restore	Restaurar
 Restore down	Restaurar
 Restored as it was last saved	Restaurado como foi salvo pela última vez
 Restored without the changes of the other side of the merge: the copy has both sides	Restaurado sem as alterações do outro lado da mesclagem: a cópia tem os dois lados
@@ -2891,6 +2902,7 @@ Slat distance	Distância das lamelas
 Slat width	Largura das lamelas
 Slot depth	Profundidade do rasgo
 Slots	Slots
+Small points	Pontos pequenos
 Smallest	Menor
 Smallest cross-section of control circuits	Menor seção transversal dos circuitos de comando
 Smallest cross-section of power circuits	Menor seção transversal dos circuitos de potência
@@ -3168,6 +3180,7 @@ The labeling scheme comes from the standard {}: copy it to change it	O esquema d
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	O último salvamento falhou: {}. As suas alterações não estão salvas no servidor de projetos; o salvamento automático tenta novamente.
 The level whose rooms the lighting view shows, or all levels beside each other	O nível cujas salas a vista de iluminação mostra, ou todos os níveis lado a lado
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Os níveis das páginas agrupadas por estrutura: navegador, marcadores PDF, sumário e ordenação. Sem níveis, as páginas são agrupadas por sua designação completa.
+The library in {} was read. It is shown once the open dialog is closed	A biblioteca em {} foi lida. Será mostrada quando a caixa de diálogo aberta for fechada
 The light distribution of its part	A distribuição luminosa de sua peça
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	A luz das salas é calculada em segundo plano; até então a vista de iluminação mostra seus resultados anteriores.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	A luz das salas é calculada sempre que elas mudam; enquanto é calculada, isto a interrompe e a inicia novamente para as salas deixadas de fora
@@ -3221,6 +3234,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	As páginas já estão na ordem de sua designação
 The pages it generated stay	As páginas geradas por ele permanecem
 The pages, page templates, plot frames and page types that chose it get the default	As páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram recebem o padrão
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	O papel das páginas, dos formulários e do layout do painel na tela, no tema claro e no escuro; folhas escuras têm linhas claras. Impressões e exportações continuam em papel branco
 The part of the placed symbol could not be assigned.	Não foi possível atribuir a peça do símbolo posicionado.
 The part picture is no longer in the symbol	A imagem da peça não está mais no símbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
@@ -3318,6 +3332,7 @@ The share of the light the glass lets through (light transmittance)	A parcela da
 The share of the light the slats reflect	A parcela da luz que as lamelas refletem
 The share of the opening its frame and bars take	A parcela da abertura que seu caixilho e suas barras ocupam
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	A parcela do plano de trabalho em que apenas a luz do dia é suficiente em pelo menos metade das horas de uso
+The short and long names of the manufacturers and suppliers	Os nomes curtos e longos dos fabricantes e fornecedores
 The side of {} is open	O lado de {} está aberto
 The standard {} has a macro of this name: that one is inserted.	A norma {} tem uma macro com este nome: é essa que é inserida.
 The standard {} has a template of this name: choose another name	A norma {} tem um modelo com este nome: escolha outro nome
@@ -3358,10 +3373,12 @@ Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
 There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Estas opções vieram sem a condição do configurador, que o destino não tem ou não cumpre: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Estas peças do projeto indicam o símbolo. Sem ele, o símbolo integrado do tipo o substitui:
 These settings are edited in their panes:	Essas configurações são editadas em seus painéis:
 They stay and shine with the field; otherwise the field takes their place	Elas permanecem e brilham com o campo; caso contrário, o campo toma o lugar delas
 They stay kept and are tried again at the next start.	Eles continuam mantidos e uma nova tentativa é feita na próxima inicialização.
 Thickness	Espessura
+Thin lines	Linhas finas
 Thinner air needs more air flow	Ar mais rarefeito precisa de mais vazão de ar
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Este desenho não é uma legenda exportada. Exporte primeiro uma como DXF ou DWG, coloque a sua nela num programa CAD e importe esse arquivo.
 This editor has the project open: close it, then try again	Este editor tem o projeto aberto: feche-o e tente novamente
@@ -3758,7 +3775,6 @@ taken over	aplicado
 the device before it	o equipamento anterior
 the project data (page list, devices, settings)	os dados do projeto (lista de páginas, dispositivos, configurações)
 then	então
-unknown	desconhecido
 unsaved	não salvo
 used {} times	usado {} vezes
 value set…	conjunto de valores…

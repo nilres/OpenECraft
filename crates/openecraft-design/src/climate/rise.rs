@@ -532,6 +532,8 @@ pub fn table(prj: &Project) -> Table {
         (tr_const!("Δt1.0 (K)"), 0.6),
         (tr_const!("Result"), 2.2),
     ]);
+    // The devices too warm.
+    t.other_tag_columns = vec![9];
     let dash = || "–".to_string();
     for e in prj.layout.enclosures.iter().filter(|e| !e.is_room()) {
         let v = verify(prj, e);

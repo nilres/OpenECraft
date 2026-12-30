@@ -49,6 +49,7 @@ Average	平均
 Average illuminance	平均照度
 Below	下
 Bill of materials	部品表
+Black	黒
 Bold	太字
 Bottom	底板
 Bottom with removable gland plate	取り外し可能なグランドプレート付きの底板
@@ -314,6 +315,7 @@ Identifying letter	識別文字
 Illuminance of the ceiling	天井の照度
 Illuminance of the walls	壁の照度
 Image	画像
+Images (PNG, JPEG)	画像 (PNG、JPEG)
 Import	インポート
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML (例: TIA Portal からエクスポートしたもの) から PLC ハードウェア構成をインポートします: ステーション、モジュール、アドレス、サブネット、ポート接続、タグコメント
 Inch	インチ
@@ -747,6 +749,7 @@ Reset filter	フィルターをリセット
 Resistor	抵抗器
 Resolution	分解能
 Responsible for the content	コンテンツ担当者
+Restore	復元
 Result	結果
 Reviewer	レビュー担当者
 Revision	リビジョン
@@ -993,6 +996,7 @@ Warning	警告
 Warnings	警告
 Weather file (EPW)	気象ファイル (EPW)
 Weight	重量
+White	白
 Why the message is accepted	メッセージを承認する理由
 Width	幅
 Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません
@@ -1012,6 +1016,7 @@ Yes	はい
 Yes / no	はい / いいえ
 Zs max (Ω)	Zs 最大 (Ω)
 access denied	アクセスが拒否されました
+and {} more parts	ほか {} 個の部品
 approved	承認済み
 bonded	ボンディング済み
 female	メス

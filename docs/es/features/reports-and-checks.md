@@ -108,7 +108,11 @@ identificador completo, ubicación y dispositivo …), el árbol de un informe q
 (*Como árbol*) y la forma gráfica o la tabla; estos ajustes son propios de la página, también en las
 páginas de un bloque de informes. *Forma* va primero: con el gráfico solo se ofrecen las
 columnas que puede omitir (en el plano de bornes, el potencial, el texto de
-función y la ubicación), y las ocultas faltan también en el gráfico. Los textos demasiado largos para su columna se parten
+función y la ubicación), y las ocultas faltan también en el gráfico. Los aspectos elegidos valen para cada
+identificador de dispositivo en las columnas del informe y en el gráfico, también con un punto
+de conexión (`-X1:3` por `=A1+CAB1-X1:3`); los grupos, los filtros y los enlaces siguen el
+identificador completo, y los textos de función y los de las etiquetas quedan como están. Un
+informe sin identificadores de dispositivo rechaza `tag_parts`. Los textos demasiado largos para su columna se parten
 (hasta tres líneas). *Continuar en las
 páginas siguientes* (`continue_report_page`) añade tras la página páginas para las
 filas que no caben y las quita cuando hay menos filas (la página se convierte en un
@@ -415,7 +419,8 @@ comprobación *Sentidos de los puntos de interrupción*
 de un punto definido como entrante en la primera página de su nombre o como saliente en la
 última, y de uno cuya página siguiente (o anterior) del nombre no tiene ningún punto que entre
 (salga) allí; los puntos de la primera página cuentan como salientes y los de la última como
-entrantes, sea cual sea su flecha. Los puntos de interrupción sin contraparte y los símbolos no definidos los
+entrantes, sea cual sea su flecha, salvo si esa página tiene puntos de ambos sentidos: entonces un punto
+que sigue desde la última página aún no tiene contraparte. Los puntos de interrupción sin contraparte y los símbolos no definidos los
 notifica la comprobación *Dispositivos y puntos de conexión*.
 
 **Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, cajetines,

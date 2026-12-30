@@ -357,8 +357,8 @@ struct OfCable<'a> {
 }
 
 /// The symbols of a junction box: a cable goes on there with the cables that start at it.
-fn is_box(s: &SymbolInst) -> bool {
-    matches!(s.sym.as_str(), "jbox" | "jbox3" | "inst_junction")
+fn is_box(prj: &Project, s: &SymbolInst) -> bool {
+    matches!(prj.origin_symbol(&s.sym), "jbox" | "jbox3" | "inst_junction")
 }
 
 /// The connections of one core between the same points: the walk behind the cable does not go back over them.
@@ -369,7 +369,7 @@ impl<'a> Search<'a> {
         let mut cables: HashMap<&'a str, OfCable<'a>> = HashMap::new();
         conns.iter().for_each(|c| cables.entry(&c.cable).or_default().conns.push(c));
         let symbol = |p: PinRef| &prj.pages[p.page].symbols[p.sym];
-        let tags: HashSet<&'a str> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| is_box(s)).map(|s| s.tag.as_str()).collect();
+        let tags: HashSet<&'a str> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| is_box(prj, s)).map(|s| s.tag.as_str()).collect();
         let mut boxes: HashMap<&'a str, BTreeSet<&'a str>> = HashMap::new();
         for c in conns.iter().filter(|c| !tags.is_empty() && !c.cable.is_empty()) {
             for tag in [c.a, c.b].map(|p| symbol(p).tag.as_str()).into_iter().filter(|t| tags.contains(t)) {
@@ -480,7 +480,7 @@ impl<'a> Search<'a> {
                 continue;
             }
             let s = self.symbol(p);
-            if matches!(crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym), "earth_electrode" | "ground") {
+            if matches!(self.prj.origin_symbol(&s.sym), "earth_electrode" | "ground") {
                 earth = true;
             } else if !self.prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
                 return false;
@@ -736,7 +736,7 @@ impl<'a> Search<'a> {
             #[cfg(test)]
             step(1);
             let s = self.symbol(p);
-            if is_box(s) {
+            if is_box(self.prj, s) {
                 if !boxes.contains(&s.tag.as_str()) && !self.junction_box(&s.tag, by, &mut cables, &mut todo) {
                     out.open.insert((Open::Behind, &s.tag));
                 }
@@ -842,8 +842,7 @@ impl<'a> Search<'a> {
 
     /// The symbol is that of a PLC card or a point of one.
     fn is_card(&self, s: &SymbolInst) -> bool {
-        let key = crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym);
-        key.starts_with("plcbox") || matches!(kind_of(self.prj, s), Some(FnKind::PlcInput | FnKind::PlcAnalogInput | FnKind::PlcOutput | FnKind::PlcAnalogOutput))
+        self.prj.origin_symbol(&s.sym).starts_with("plcbox") || matches!(kind_of(self.prj, s), Some(FnKind::PlcInput | FnKind::PlcAnalogInput | FnKind::PlcOutput | FnKind::PlcAnalogOutput))
     }
 
     /// The connection points of a device, over all its symbols, at which it may feed a load or take a second supply:
@@ -864,7 +863,7 @@ impl<'a> Search<'a> {
                 Some(Func::Main { .. } | Func::Auxiliary | Func::Plc) => matches!(kind_of(self.prj, s), None | Some(FnKind::Generic | FnKind::PlcOutput | FnKind::PlcAnalogOutput)),
                 Some(Func::Aux(_) | Func::Junction | Func::Interruption | Func::Potential | Func::Graphic | Func::Overview) | None => false,
             };
-            let input = |pin: usize| crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym) == "plcbox_di8" && s.pins[pin].trim().parse::<u32>().is_ok();
+            let input = |pin: usize| self.prj.origin_symbol(&s.sym) == "plcbox_di8" && s.pins[pin].trim().parse::<u32>().is_ok();
             let returning = |pin: usize| neutral_pin(s, pin) || point_name(s, pin).eq_ignore_ascii_case("PE") || self.returns(PinRef { page, sym, pin });
             out.extend((0..s.pins.len()).filter(|&pin| points && !input(pin) && !returning(pin)).map(|pin| PinRef { page, sym, pin }));
         }
@@ -1010,7 +1009,7 @@ impl<'a> Search<'a> {
         if matches!(kind, FnKind::PowerSupply | FnKind::FrequencyConverter | FnKind::SoftStarter) && (supply_output(prj, s, p.pin) || supply_minus(prj, s, p.pin)) {
             return End::Nothing;
         }
-        let key = crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym);
+        let key = prj.origin_symbol(&s.sym);
         let across = || others(s, p).any(|q| neutral_pin(s, q.pin) || self.returns(q));
         match kind {
             FnKind::MainContacts3 | FnKind::MainContacts4 | FnKind::MainContact | FnKind::Overload | FnKind::Disconnector3 | FnKind::Disconnector4 | FnKind::ResidualCurrent => End::Open(Open::Behind),
@@ -1185,7 +1184,7 @@ impl<'a> Search<'a> {
 pub(super) fn beyond(prj: &Project, s: &SymbolInst, p: PinRef) -> Vec<PinRef> {
     let changeover = prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Aux(ContactKind::Changeover));
     let joined = changeover || matches!(kind_of(prj, s), Some(FnKind::Changeover | FnKind::Sensor | FnKind::SensorNc));
-    match partner_pin(s, p.pin).filter(|_| !joined && s.pins.len() > 2) {
+    match partner_pin(prj, s, p.pin).filter(|_| !joined && s.pins.len() > 2) {
         Some(pin) => vec![PinRef { pin, ..p }],
         None => others(s, p).collect(),
     }

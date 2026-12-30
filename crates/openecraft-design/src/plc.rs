@@ -32,15 +32,28 @@ pub struct Point {
     pub location: String,
     /// Channel within a complete module symbol; absent for legacy single points.
     pub channel_index: Option<usize>,
+    /// The symbolic address entered (E-10-036).
     pub symbolic: String,
+    /// The symbolic address target tracking determined (E-10-037, E-10-038); empty while
+    /// `project.plc_symbolic_automatic` is off.
+    pub determined: String,
     pub direction: Option<bool>,
     /// Function definition group (E-10-175): a supply point has no direction and no address.
     pub group: crate::model::plc_hw::PointGroup,
     /// Index of the subdevice of the card the point belongs to (E-10-157); 0: the card itself.
     pub subdevice: u8,
+    /// A point of a safety controller (E-10-020): signal type `F-DI` / `F-DO` or `plc.fail_safe`.
+    pub fail_safe: bool,
+    /// The active point of a safety channel pair (`plc.active_channel`).
+    pub active: bool,
 }
 
 impl Point {
+    /// The symbolic address shown: the one entered, else the one determined (E-10-036).
+    pub fn shown_symbolic(&self) -> &str {
+        Some(self.symbolic.trim()).filter(|s| !s.is_empty()).unwrap_or(self.determined.trim())
+    }
+
     pub fn io_kind(&self) -> &'static str {
         match self.group {
             crate::model::plc_hw::PointGroup::PowerSupply => return "PS",
@@ -118,6 +131,40 @@ pub fn channel_data(prj: &Project, s: &SymbolInst, terminal: &str, template: Opt
         Some(t) => data.or(ChannelData::of_template(t)),
         None => data,
     }
+}
+
+/// A signal type of a safety controller (`F-DI`, `F-DO`, E-10-020).
+pub fn safety_signal(signal_type: &str) -> bool {
+    signal_type.split('/').any(|t| t.trim().to_ascii_uppercase().starts_with("F-"))
+}
+
+/// Gives the supply points without a channel designation of their own the channel they feed (E-10-076, E-10-155):
+/// that of the nearest I/O point of their card above them on their page (the help gives no distances).
+fn supply_channels(prj: &Project, v: &mut [Point], supplies: &[usize]) {
+    let at = |p: &Point| prj.pages[p.page].symbols[p.sym].pos;
+    for &i in supplies {
+        let (s, pos) = (&v[i], at(&v[i]));
+        let fed = v.iter()
+            .filter(|p| p.page == s.page && p.card == s.card && p.group == crate::model::plc_hw::PointGroup::Io && !p.channel.is_empty())
+            .map(|p| (at(p), p))
+            .filter(|(q, _)| q.y < pos.y - 1e-3)
+            .min_by(|a, b| a.0.dist(pos).total_cmp(&b.0.dist(pos)))
+            .map(|(_, p)| p.channel.clone());
+        if let Some(channel) = fed {
+            v[i].channel = channel;
+        }
+    }
+}
+
+/// The safety channel pairs (E-10-020): the fail-safe single points of a card that share a channel designation,
+/// by card and designation. One of a pair is to be the active one.
+pub fn safety_pairs(points: &[Point]) -> BTreeMap<(String, String), Vec<&Point>> {
+    let mut by: BTreeMap<(String, String), Vec<&Point>> = BTreeMap::new();
+    for p in points.iter().filter(|p| p.fail_safe && p.channel_index.is_none() && p.direction.is_some() && !p.channel.trim().is_empty()) {
+        by.entry((p.card.clone(), p.channel.trim().to_string())).or_default().push(p);
+    }
+    by.retain(|_, v| v.len() > 1);
+    by
 }
 
 /// The point the card `card` keeps with the designation `designation` (F10.2).
@@ -216,9 +263,14 @@ type PinAt = (usize, usize);
 /// Targets listed per PLC point; further ones are counted.
 const MAX_TARGETS: usize = 20;
 
-/// Logical PLC points, preferring their electrical representation.
+/// Logical PLC points, preferring their electrical representation. With the fallback setting a point target tracking
+/// determined nothing for is determined its address (E-10-038).
 pub fn points(prj:&Project,nl:&Netlist)->Vec<Point> {
-    channels::logical_points(prj,representations(prj,nl))
+    let mut points=channels::logical_points(prj,representations(prj,nl));
+    if tracking(prj) && crate::settings::get_bool(prj,crate::settings::PLC_SYMBOLIC_FALLBACK) {
+        for p in points.iter_mut().filter(|p|p.determined.is_empty() && p.direction.is_some()) {p.determined=p.address.trim().to_string();}
+    }
+    points
 }
 
 /// Every authored graphical representation, retaining its own stored fields.
@@ -229,6 +281,8 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
     // thousands of pins on large projects).
     let mut by_net: HashMap<usize, Vec<(String, PinAt)>> = HashMap::new();
     let mut templates = Templates::default();
+    let tracking = tracking(prj);
+    let mut untyped_supplies = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         if !prj.analysed(pg) {
             continue;
@@ -236,7 +290,7 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
         for (si, s) in pg.symbols.iter().enumerate() {
             let Some(def) = symbols.get(&s.sym).filter(|_|is_plc(&symbols,s)) else { continue };
             if !def.plc_channels.is_empty() {
-                v.extend(channels::points(prj,nl,pi,si,&def,&mut by_net,&mut templates));
+                v.extend(channels::points(prj,nl,pi,si,&def,&symbols,&mut by_net,&mut templates,tracking));
                 continue;
             }
             let channel = def.plc_channel.as_ref();
@@ -280,6 +334,11 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
             // The exports write the type of an analog point: the one chosen for it, as for a channel of a module.
             let chosen = Some(&data.data_type).filter(|t| !t.is_empty() && !t.eq_ignore_ascii_case("BOOL"));
             let analog_type = analog_type.map(|t| chosen.cloned().unwrap_or(t));
+            let flag = |key: &str| s.own(prj, key).is_some_and(|v| v.trim() == "true");
+            let fail_safe = safety_signal(&data.signal_type) || flag("plc.fail_safe");
+            if group == crate::model::plc_hw::PointGroup::PowerSupply && data.channel.is_empty() {
+                untyped_supplies.push(v.len());
+            }
             v.push(Point {
                 page: pi,
                 sym: si,
@@ -298,14 +357,52 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
                 location: crate::frame::reference(prj, pi, s.pos),
                 channel_index: None,
                 symbolic: s.own(prj, "plc.symbolic").map(|v| v.into_owned()).unwrap_or_default(),
+                // A supply point leads to whatever is on its supply.
+                determined: if tracking && !group.is_supply() { determine(prj, nl, &symbols, pi, si, signal_pin) } else { String::new() },
                 direction: (!group.is_supply()).then_some(input),
                 group,
                 subdevice: point_subdevice(prj, s),
+                fail_safe,
+                active: flag("plc.active_channel"),
             });
         }
     }
+    supply_channels(prj, &mut v, &untyped_supplies);
     v.sort_by(|a, b| natural_cmp(&a.card, &b.card).then_with(|| address_key(&a.address).cmp(&address_key(&b.address))));
     v
+}
+
+/// Whether PLC points are determined a symbolic address by target tracking (E-10-037).
+fn tracking(prj: &Project) -> bool {
+    crate::settings::get_bool(prj, crate::settings::PLC_SYMBOLIC_AUTOMATIC)
+}
+
+/// The symbolic address target tracking determines for the point `(pi, si)` with its signal at the connection point
+/// `pin`: the tag of the device it leads to through terminals and plugs (E-10-037), else that of the last terminal
+/// or plug it reaches; empty for a point without sensor / actuator search (E-10-038).
+fn determine(prj: &Project, nl: &Netlist, symbols: &crate::symlib::Symbols, pi: usize, si: usize, pin: usize) -> String {
+    let s = &prj.pages[pi].symbols[si];
+    if s.own(prj, "plc.no_target_search").is_some_and(|v| v.trim() == "true") {
+        return String::new();
+    }
+    let (mut devices, mut passed) = (Vec::new(), Vec::new());
+    if let Some(&net) = nl.pin_net.get(&(s.id, pin)) {
+        for p in nl.nets[net].pins.iter().filter(|p| (p.page, p.sym) != (pi, si)) {
+            let o = &prj.pages[p.page].symbols[p.sym];
+            let Some(def) = symbols.get(&o.sym) else { continue };
+            match o.func(&def) {
+                // shortcut: any device function is the target, sensors and actuators are not told apart (no signal
+                // type of the connection point logic yet); upgrade with the branch rules of E-10-037.
+                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !o.tag.trim().is_empty() => devices.push(o.tag.trim().to_string()),
+                Func::Terminal => passed.push(format!("{}:{}", o.tag, prj.terminal_key(o))),
+                Func::Plug(_) => passed.push(format!("{}:{}", o.tag, o.label)),
+                _ => {}
+            }
+        }
+    }
+    // The bridged netlist joins the sides of terminals, so the order they are reached in is not known: the last in
+    // natural order stands for the last one reached.
+    devices.into_iter().min_by(|a, b| natural_cmp(a, b)).or_else(|| passed.into_iter().max_by(|a, b| natural_cmp(a, b))).unwrap_or_default()
 }
 
 /// Type of an analog point by the size of its address (`IW64`: Int, `AID0`: DInt).
@@ -510,8 +607,8 @@ pub fn tags_in(prj: &Project, nl: &Netlist, charset: &Charset) -> (Vec<(String, 
     for p in points(prj, nl) {
         if p.direction.is_none() || p.address.is_empty() {continue;}
         let fallback = format!("{}_{}", p.card, p.address);
-        let name = if !p.symbolic.trim().is_empty() {
-            names.name(p.symbolic.trim(), &fallback, true)
+        let name = if !p.shown_symbolic().is_empty() {
+            names.name(p.shown_symbolic(), &fallback, true)
         } else if !p.function_text.trim().is_empty() {
             names.name(&p.function_text, &fallback, false)
         } else {
@@ -934,13 +1031,21 @@ pub fn duplicate_addresses(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Poin
 }
 
 /// Symbolic addresses used by more than one point of an address space (E-10-036), compared
-/// without case as PLC tools do.
+/// without case as PLC tools do. The points of a safety channel pair share theirs: a pair counts once,
+/// so two pairs on one symbolic address are listed.
 pub fn duplicate_symbols(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Point>)> {
+    let all = points(prj, nl);
+    let paired: HashMap<u64, (String, String)> = safety_pairs(&all).into_iter().flat_map(|(key, v)| v.into_iter().map(move |p| (p.id, key.clone()))).collect();
     let mut by: BTreeMap<(String, String), Vec<Point>> = BTreeMap::new();
-    for p in points(prj, nl).into_iter().filter(|p| !p.symbolic.trim().is_empty()) {
-        by.entry((crate::plc_hw::card_domain(prj, &p.card), p.symbolic.trim().to_lowercase())).or_default().push(p);
+    let mut seen = HashSet::new();
+    for p in all.iter().filter(|p| !p.shown_symbolic().is_empty()) {
+        let symbol = p.shown_symbolic().to_lowercase();
+        if paired.get(&p.id).is_some_and(|pair| !seen.insert((symbol.clone(), pair.clone()))) {
+            continue;
+        }
+        by.entry((crate::plc_hw::card_domain(prj, &p.card), symbol)).or_default().push(p.clone());
     }
-    by.into_values().filter(|v| v.len() > 1).map(|v| (v[0].symbolic.trim().to_string(), v)).collect()
+    by.into_values().filter(|v| v.len() > 1).map(|v| (v[0].shown_symbolic().to_string(), v)).collect()
 }
 
 /// Apply a PLC overview row without changing the other channels of its module.
