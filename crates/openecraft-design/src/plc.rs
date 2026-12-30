@@ -357,7 +357,8 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
                 location: crate::frame::reference(prj, pi, s.pos),
                 channel_index: None,
                 symbolic: s.own(prj, "plc.symbolic").map(|v| v.into_owned()).unwrap_or_default(),
-                determined: if tracking { determine(prj, nl, &symbols, pi, si, &[signal_pin]) } else { String::new() },
+                // A supply point leads to whatever is on its supply.
+                determined: if tracking && !group.is_supply() { determine(prj, nl, &symbols, pi, si, signal_pin) } else { String::new() },
                 direction: (!group.is_supply()).then_some(input),
                 group,
                 subdevice: point_subdevice(prj, s),
@@ -376,17 +377,17 @@ fn tracking(prj: &Project) -> bool {
     crate::settings::get_bool(prj, crate::settings::PLC_SYMBOLIC_AUTOMATIC)
 }
 
-/// The symbolic address target tracking determines for the point `(pi, si)` with the connection points `pins`: the
-/// tag of the device its connection leads to through terminals and plugs (E-10-037), else that of the last terminal
+/// The symbolic address target tracking determines for the point `(pi, si)` with its signal at the connection point
+/// `pin`: the tag of the device it leads to through terminals and plugs (E-10-037), else that of the last terminal
 /// or plug it reaches; empty for a point without sensor / actuator search (E-10-038).
-fn determine(prj: &Project, nl: &Netlist, symbols: &crate::symlib::Symbols, pi: usize, si: usize, pins: &[usize]) -> String {
+fn determine(prj: &Project, nl: &Netlist, symbols: &crate::symlib::Symbols, pi: usize, si: usize, pin: usize) -> String {
     let s = &prj.pages[pi].symbols[si];
     if s.own(prj, "plc.no_target_search").is_some_and(|v| v.trim() == "true") {
         return String::new();
     }
     let (mut devices, mut passed) = (Vec::new(), Vec::new());
-    for net in pins.iter().filter_map(|&pin| nl.pin_net.get(&(s.id, pin))) {
-        for p in nl.nets[*net].pins.iter().filter(|p| (p.page, p.sym) != (pi, si)) {
+    if let Some(&net) = nl.pin_net.get(&(s.id, pin)) {
+        for p in nl.nets[net].pins.iter().filter(|p| (p.page, p.sym) != (pi, si)) {
             let o = &prj.pages[p.page].symbols[p.sym];
             let Some(def) = symbols.get(&o.sym) else { continue };
             match o.func(&def) {

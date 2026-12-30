@@ -90,6 +90,12 @@ fn symbolic_addresses_are_determined_by_target_tracking() {
     // A point without sensor / actuator search takes the fallback.
     prj.put_function_value(id(&prj, "Q0.0"), "plc.no_target_search", "true");
     assert_eq!(determined(&prj)[3].1, "Q0.0");
+    // A supply point is determined nothing, neither the device on its net nor its address.
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_FALLBACK, "").unwrap();
+    assert!(!found[0].1.is_empty());
+    prj.put_function_value(id(&prj, "I0.0"), "plc.function_group", openecraft_core::model::plc_hw::PointGroup::PowerSupply.value());
+    let supply = points(&prj, &nl(&prj)).into_iter().find(|p| p.direction.is_none()).unwrap();
+    assert_eq!(supply.determined, "");
 }
 
 /// F10.2 PR 2 (E-10-020): the fail-safe points of a card that share a channel designation are a pair, one of

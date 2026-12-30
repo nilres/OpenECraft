@@ -10,11 +10,11 @@ use openecraft_i18n::tr_const;
 use std::collections::HashMap;
 
 /// The conductor a terminal carries: `PE` and `N` for PE and N terminals (also those of
-/// the national sets), otherwise by
+/// the national sets and copies in the project), otherwise by
 /// the kind of its potential (`L`, `N`, `PE`, `+`, `-`; empty for other potentials).
 fn conductor(prj: &Project, sym: &str, potential: &str) -> &'static str {
     use openecraft_core::model::potentials::PotentialKind as K;
-    match openecraft_core::symbols::iec_equivalent(sym).unwrap_or(sym) {
+    match prj.origin_symbol(sym) {
         "term_pe" => "PE",
         "term_n" => "N",
         _ if potential.is_empty() => "",

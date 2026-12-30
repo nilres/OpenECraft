@@ -733,3 +733,41 @@ fn what_only_a_closed_pane_asked_for_is_dropped_and_comes_back_equal() {
     assert_eq!(q.recomputed("wiring_of"), runs, "what stays in use is not computed again");
     assert!(q.weights(&prj) == weights);
 }
+
+/// The demo with -WH1 laid out in the enclosure of its devices.
+fn placed_harness() -> Project {
+    let mut prj = crate::sample::demo_project();
+    let an = Analysis::build(&prj);
+    crate::harness::topology::store(&mut prj, &an, "-WH1").unwrap();
+    let device = prj.harnesses[0].nodes.iter().flat_map(|n| &n.connectors).find_map(|c| panel::locate(&prj, c)).unwrap().0;
+    crate::harness::space::place(&mut prj, &an, "-WH1", device).unwrap();
+    prj
+}
+
+#[test]
+fn an_edit_of_a_harness_in_an_enclosure_wires_its_line_ups_only() {
+    let mut prj = placed_harness();
+    let mut q = PanelQueries::default();
+    assert_same(&mut q, &prj, "placed");
+    let bundled = |prj: &Project| panel::virtual_wiring(prj, &conns_of(prj)).0.into_iter().filter(|w| w.bundled.is_some()).count();
+    assert!(bundled(&prj) > 0);
+    let runs = |q: &PanelQueries| (q.recomputed("harness_routes"), q.recomputed("wiring_of"));
+    let first = runs(&q);
+    prj.harnesses[0].segments[0].length = 900.0;
+    assert_same(&mut q, &prj, "a set length");
+    let second = runs(&q);
+    assert!(second.0 == first.0 + 1 && second.1 > first.1 && second.1 - first.1 < first.1, "{first:?} {second:?}");
+    // What the ways do not depend on.
+    prj.harnesses[0].description = "x".into();
+    prj.harnesses[0].protections.push(Default::default());
+    assert_same(&mut q, &prj, "a sleeve");
+    assert_eq!(runs(&q), second);
+    // An overfull duct sends the others through the second pass, the bundled ones keep their ways.
+    prj.layout.duct_fill_limit = 0.5;
+    assert_same(&mut q, &prj, "overfull");
+    prj.layout.duct_fill_limit = 100.0;
+    let an = Analysis::build(&prj);
+    crate::harness::space::release(&mut prj, &an, "-WH1");
+    assert_same(&mut q, &prj, "released");
+    assert_eq!(bundled(&prj), 0);
+}
