@@ -523,7 +523,6 @@ Click an element in the drawing to edit it.	Kliknij element na rysunku, aby go e
 Click both ends of the diameter, then the side of the semicircle	Kliknij oba końce średnicy, a potem stronę półokręgu
 Click centre, then a point on the circle	Kliknij środek, a następnie punkt na okręgu
 Click in a room to place {}	Kliknij w pomieszczeniu, aby umieścić {}
-Click in the panel layout: a single item of an assembly	Kliknięcie w zabudowie szafy: pojedynczy element zespołu
 Click into the page to place the image	Kliknij na stronie, aby umieścić obraz
 Click into the page to place {}	Kliknij na stronie, aby umieścić {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Kliknij płaszczyznę szafy: umieść urządzenie · A: następny punkt chwytu · Esc: zakończ · przeciągnij: obrót · kółko: powiększenie
@@ -578,6 +577,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	Kliknij tam, gdzie dwa przewody spotykają się pod kątem prostym, lub gdzie punkty przyłączenia leżą naprzeciw siebie przez narożnik: przy włączonym automatycznym łączeniu rysowane są do niego przewody · {} obraca go · Esc lub prawy przycisk kończy
 Click while moving	Kliknięcie podczas przesuwania
 Click, or drag it into the page	Kliknij lub przeciągnij na stronę
+Click: a single item of a group or an assembly	Kliknięcie: pojedynczy element grupy lub zespołu
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Kliknięto w x {} mm, z {} mm w rzucie budynku: tam trafi nowe okno dachowe lub nowe pole PV.
 Clipboard	Schowek
 Clockwise on the plan: 0 looks along x	Na planie zgodnie z ruchem wskazówek zegara: 0 patrzy wzdłuż x

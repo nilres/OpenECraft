@@ -40,8 +40,8 @@ impl App {
     pub(super) fn selected_connection(&self) -> Option<[String; 2]> {
         let prj = &self.session.prj;
         let page = self.session.page;
-        let wire = self.editor.selection.iter().find(|id| prj.pages.get(page).is_some_and(|p| p.wires.iter().any(|w| w.id == **id)))?;
-        let c = openecraft_core::netlist::ends::of_wire(prj, self.session.analysis.connections.as_slice(), page, *wire)?;
+        let wire = self.selected_object().into_iter().find(|id| prj.pages.get(page).is_some_and(|p| p.wires.iter().any(|w| w.id == *id)))?;
+        let c = openecraft_core::netlist::ends::of_wire(prj, self.session.analysis.connections.as_slice(), page, wire)?;
         Some([openecraft_core::netlist::pin_designation(prj, c.a), openecraft_core::netlist::pin_designation(prj, c.b)])
     }
 
@@ -94,6 +94,8 @@ impl App {
             Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.selected_wire().is_some() || self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
+            Cmd::GroupItems => self.editor.grouping && self.editor.selection.len() >= 2,
+            Cmd::UngroupItems => self.editor.grouping && self.session.prj.pages.get(page).is_some_and(|p| p.groups.iter().any(|g| self.editor.selection.iter().any(|id| g.contains(*id)))),
             // The views of the page editor, while it is the document worked in.
             Cmd::ViewBack | Cmd::ViewForward => matches!(self.active_doc, Pane::Page | Pane::PageView(_) | Pane::Project(_)) && self.can_step_view(cmd == Cmd::ViewForward),
             Cmd::PreviousPage => self.page_filter.next(&self.session.prj, page, false).is_some(),
@@ -260,6 +262,7 @@ impl App {
         let on = match cmd {
             Cmd::AutoConnect => self.editor.autoconnect,
             Cmd::KeepConnections => self.editor.keep_connections,
+            Cmd::Grouping => self.editor.grouping,
             Cmd::Route => self.editor.autoroute,
             Cmd::SnapEndpoint => self.editor.snap_kinds.has(SnapKind::Endpoint),
             Cmd::SnapMidpoint => self.editor.snap_kinds.has(SnapKind::Midpoint),
@@ -378,10 +381,16 @@ impl App {
         Some(on)
     }
 
+    /// The selection, or of a selected group the one object its properties are about ([`crate::editor::Editor::object`]).
+    pub(super) fn selected_object(&self) -> std::collections::BTreeSet<u64> {
+        self.editor.object(&self.session.prj, self.session.page)
+    }
+
     /// The device tag of the selected symbol.
     pub(super) fn selected_tag(&self) -> Option<String> {
         let page = self.session.prj.pages.get(self.session.page)?;
-        page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
+        let object = self.selected_object();
+        page.symbols.iter().find(|s| object.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
     }
 
     /// The device whose places *Go to* lists: that of the item picked in the panel layout while it is the document
@@ -405,8 +414,8 @@ impl App {
             let three_d = self.panel_ui.view == crate::panel_ui::View::ThreeD;
             self.panel_ui.pick().items.first().map(|&(enclosure, id)| Target::Layout { enclosure, id, three_d })
         } else {
-            let page = self.session.page;
-            self.session.prj.pages.get(page).and_then(|p| p.symbols.iter().find(|s| s.tag == tag && self.editor.selection.contains(&s.id))).map(|s| Target::Page { page, id: s.id })
+            let (page, object) = (self.session.page, self.selected_object());
+            self.session.prj.pages.get(page).and_then(|p| p.symbols.iter().find(|s| s.tag == tag && object.contains(&s.id))).map(|s| Target::Page { page, id: s.id })
         };
         if let Some(target) = go_to_ui::go_to_menu(ui, &self.session.prj, &tag, here) {
             self.go_to(target);
@@ -497,8 +506,8 @@ impl App {
     /// its single-line or multi-line counterpart, otherwise its own (overview pages).
     pub(super) fn another_representation(&self) -> Option<(u64, &'static str)> {
         let page = self.session.prj.pages.get(self.session.page)?;
-        let mut selected = page.symbols.iter().filter(|s| self.editor.selection.contains(&s.id));
-        let s = selected.next().filter(|_| self.editor.selection.len() == 1)?;
+        let object = self.selected_object();
+        let s = page.symbols.iter().find(|s| object.contains(&s.id)).filter(|_| object.len() == 1)?;
         let prj = &self.session.prj;
         // The same rule as the operation: a symbol of a device, not of a cable.
         openecraft_core::placement_ops::drawn(prj, s.id).ok()?;
@@ -532,7 +541,7 @@ impl App {
     /// The user symbol of the project the selection is placed with, if any: its
     /// definition is what the symbol editor edits.
     pub(super) fn selected_symbol(&self) -> Option<String> {
-        symlib::selected(&self.session.prj, self.session.page, &self.editor.selection)
+        symlib::selected(&self.session.prj, self.session.page, &self.selected_object())
     }
 
     /// Undoes `k` steps and refreshes the analysis: the panes drawn later in this frame
@@ -764,7 +773,10 @@ impl App {
             Cmd::Paste if self.active_doc == Pane::LayoutView => self.panel_ui.paste(),
             Cmd::Cut | Cmd::Copy => {
                 let items = self.editor.items(&self.session.prj, page);
-                let clip = if cmd == Cmd::Cut { ops::cut_with_data(&self.session.prj, page, &items) } else { ops::copy_with_data(&self.session.prj, page, &items) };
+                let mut clip = if cmd == Cmd::Cut { ops::cut_with_data(&self.session.prj, page, &items) } else { ops::copy_with_data(&self.session.prj, page, &items) };
+                if !self.editor.grouping {
+                    clip.groups.clear();
+                }
                 let text = clip.to_text();
                 ctx.copy_text(text.clone());
                 self.editor.copied(clip, text, self.session.prj.pages[page].id);
@@ -1012,6 +1024,8 @@ impl App {
                 }
             }
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
+            Cmd::Grouping => self.editor.grouping = !self.editor.grouping,
+            Cmd::GroupItems | Cmd::UngroupItems => self.group_items(ctx, cmd == Cmd::GroupItems),
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;
                 self.editor.cancel();
@@ -1076,7 +1090,7 @@ impl App {
             // On a device with a main part the selection replaces it; the dialog can add the part instead. For terminals
             // of a strip it is their part, not that of the whole strip.
             Cmd::PartSelection => {
-                let terminals = openecraft_panes::app::properties_panel::terminal_part::terminals_of(&self.session.prj, self.session.page, &self.editor.selection);
+                let terminals = openecraft_panes::app::properties_panel::terminal_part::terminals_of(&self.session.prj, self.session.page, &self.selected_object());
                 if let Some((strip, ids)) = terminals {
                     let scope = openecraft_panes::app::properties_panel::terminal_part::scope_of(&self.session.prj, &strip, ids);
                     self.parts_ui.terminals_for(&strip, scope);
@@ -1421,6 +1435,22 @@ impl App {
             }
         }
         self.editor.selection.clear();
+    }
+
+    /// Groups the selection as one undo step, or breaks up its outer groups.
+    fn group_items(&mut self, ctx: &egui::Context, join: bool) {
+        use openecraft_core::item_groups;
+        let (page, items) = (self.session.page, self.editor.items(&self.session.prj, self.session.page));
+        let name = if join { "group_items" } else { "ungroup_items" };
+        let done = step(&mut self.session, name, |prj| {
+            let page = &mut prj.pages[page];
+            if join { item_groups::group(page, &items).map(|all| all.len()) } else { item_groups::ungroup(page, &items) }
+        });
+        match done {
+            Ok(n) if join => self.notify(ctx, tr_fmt!("{} objects grouped", n)),
+            Ok(n) => self.notify(ctx, super::counted(n, tr("1 group broken up"), tr_fmt!("{} groups broken up", n))),
+            Err(e) => self.notify_error(ctx, e),
+        }
     }
 
     /// Pastes `clip`, selects what came and says how much it was.
@@ -2050,7 +2080,8 @@ impl App {
     /// The first wire of the selection.
     fn selected_wire(&self) -> Option<u64> {
         let page = self.session.prj.pages.get(self.session.page)?;
-        page.wires.iter().map(|w| w.id).find(|id| self.editor.selection.contains(id))
+        let object = self.selected_object();
+        page.wires.iter().map(|w| w.id).find(|id| object.contains(id))
     }
 
     /// Follows the connection of the selected wire over the pages, on every page pane, and says

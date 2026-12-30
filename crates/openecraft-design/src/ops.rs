@@ -1323,6 +1323,9 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     page.junctions.retain(|s| !sel.contains(&s.id));
     page.structure_boxes.retain(|s| !sel.contains(&s.id));
     page.regions.retain(|s| !sel.contains(&s.id));
+    if !page.groups.is_empty() {
+        page.groups = page_groups::remapped(&page.groups, |id| (!sel.contains(&id)).then_some(id));
+    }
 }
 
 /// Moves the placements `sel` (symbols, texts, pictures, shapes, dimensions) in the drawing order of
@@ -1472,6 +1475,7 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
         junctions: page.junctions.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         structure_boxes: page.structure_boxes.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         regions: page.regions.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
+        groups: page_groups::within(&page.groups, sel),
     }
 }
 
@@ -2063,6 +2067,8 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
     paste_strip_plug_and_plc_data(prj, clip, &pasted, mapped, &existing, &new_ids);
     into_structure_boxes(prj, page_i, &symbols_out);
     paste_drawing_items(prj, page_i, clip, d, &cable_tags, &mut new_ids);
+    let groups = page_groups::remapped(&clip.groups, |old| new_ids.iter().rev().find(|(from, _)| *from == old).map(|(_, to)| *to));
+    prj.pages[page_i].groups.extend(groups);
     prj.drop_unused_tags(numbering);
     prj.sync_device_ids();
     if let Some(rule) = &scheme {

@@ -1111,3 +1111,26 @@ fn pages_are_created_in_a_row_by_the_window_of_a_new_page() {
     let made: Vec<_> = app.session.prj.pages[page + 1..page + 3].iter().map(|p| (p.function.as_str(), p.description.as_str())).collect();
     assert_eq!((app.session.prj.pages.len(), made, app.session.page), (count + 2, vec![("PLANT", "Spare"); 2], page + 2));
 }
+
+#[test]
+fn a_group_is_copied_and_deleted_whole_and_its_commands_are_about_one_object() {
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    let page = app.session.prj.pages.iter().position(|pg| pg.symbols.iter().filter(|s| !s.tag.is_empty()).count() > 2).unwrap();
+    (app.session.page, app.active_doc) = (page, Pane::Page);
+    let ids: std::collections::BTreeSet<u64> = app.session.prj.pages[page].symbols.iter().filter(|s| !s.tag.is_empty()).take(2).map(|s| s.id).collect();
+    app.editor.selection.clone_from(&ids);
+    assert!(app.cmd_enabled(Cmd::GroupItems) && !app.cmd_enabled(Cmd::UngroupItems));
+    one_named_step(&mut app, "group_items", |app| app.exec(&ctx, Cmd::GroupItems));
+    assert!(app.cmd_enabled(Cmd::UngroupItems));
+    assert_eq!(app.selected_object().len(), 1);
+    // With the switch off a copy is no group, and there is nothing to group.
+    app.exec(&ctx, Cmd::Grouping);
+    assert!(!app.cmd_enabled(Cmd::GroupItems) && !app.cmd_enabled(Cmd::UngroupItems));
+    assert_eq!(app.selected_object(), app.editor.selection);
+    app.exec(&ctx, Cmd::Copy);
+    assert!(app.editor.clip.as_ref().is_some_and(|c| c.groups.is_empty()));
+    app.exec(&ctx, Cmd::Grouping);
+    app.exec(&ctx, Cmd::Copy);
+    assert_eq!(app.editor.clip.as_ref().map(|c| c.groups.len()), Some(1));
+    one_named_step(&mut app, "ungroup_items", |app| app.exec(&ctx, Cmd::UngroupItems));
+}

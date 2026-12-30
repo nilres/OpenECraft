@@ -273,7 +273,7 @@ impl Role {
         match self {
             Role::AddToSelection => tr_const!("Click or window: add to the selection or take out of it"),
             Role::OpenLink => tr_const!("Click a text or a cross reference: follow its link"),
-            Role::SingleItem => tr_const!("Click in the panel layout: a single item of an assembly"),
+            Role::SingleItem => tr_const!("Click: a single item of a group or an assembly"),
             Role::BendSheetWire => tr_const!("Drag a wire to bend it on the sheet"),
             Role::ReverseKeepConnections => tr_const!("Start of a move: Keep connections the other way round"),
             Role::KeepTags => tr_const!("End of a move: adopted device tags stay as they are"),
@@ -300,7 +300,7 @@ impl Role {
         match self {
             Role::AddToSelection => &[0, 1, 2],
             Role::OpenLink => &[0],
-            Role::SingleItem => &[1],
+            Role::SingleItem => &[0, 1],
             Role::ReverseKeepConnections | Role::BendSheetWire => &[2],
             Role::WheelSideways | Role::WheelZoom => &[3],
             Role::RotateBack => &[4],

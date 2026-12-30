@@ -563,6 +563,13 @@ Texte, Bilder und Formen über oder unter die anderen ihrer Art (Befehle `bring_
 `send_to_back`); *Eine Ebene nach vorn* und *Eine Ebene nach hinten* gehen nur an dem nächsten vorbei, das sie überdeckt
 (`bring_forward`, `send_backward`). Das Kontextmenü der Seite hat alle vier unter *Reihenfolge*.
 
+**Gruppen** (*Start › Objekte gruppieren*, *Gruppierung aufheben*): Die gruppierten Objekte einer Seite werden mit
+einem Klick auf eines davon ausgewählt und gemeinsam verschoben, kopiert und gelöscht; Gruppen lassen sich
+verschachteln, und *Gruppierung aufheben* löst nur die äußere auf. Eigenschaften und Funktionen eines Objekts bleiben die des
+angeklickten; bei einem Text oder einer Grafik sind es die der Funktion der Gruppe, mehrpolig vor einpolig. Alt beim
+Klick wählt ein Objekt allein; es bleibt beim Verschieben in seiner Gruppe. Ist *Gruppierung* aus, steht jedes Objekt
+für sich, und Kopien sind in keiner Gruppe. Befehle: `group_items`, `ungroup_items`.
+
 **Koordinaten** (*Bearbeiten › Koordinaten*): *Koordinaten eingeben…* (F8) öffnet ein
 kleines Fenster, während ein Werkzeug zum Platzieren oder Zeichnen oder *Basispunkt
 setzen* auf der bearbeiteten Seite auf einen Punkt wartet: `x y` und `Länge<Winkel` gehen

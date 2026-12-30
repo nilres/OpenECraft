@@ -5619,3 +5619,73 @@ fn incoming_and_outgoing_points_with_arrows_to_the_right_connect() {
     let [wire] = &prj.pages[page].wires[..] else { panic!("{:?}", prj.pages[page].wires) };
     assert_eq!((wire.a.x.min(wire.b.x), wire.a.x.max(wire.b.x)), (40.0, 200.0));
 }
+
+/// Two coils (7, 8) and a wire (9) in a group, a coil (6) beside it.
+fn grouped() -> Project {
+    let mut prj = Project::default();
+    prj.pages[0].symbols = vec![coil(6, p(60.0, 160.0), "-K6"), coil(7, p(100.0, 100.0), "-K7"), coil(8, p(180.0, 100.0), "-K8")];
+    prj.pages[0].wires.push(Wire { id: 9, a: p(220.0, 60.0), b: p(280.0, 60.0), ..Default::default() });
+    prj.fix_next_id();
+    item_groups::group(&mut prj.pages[0], &BTreeSet::from([7, 8, 9])).unwrap();
+    prj
+}
+
+#[test]
+fn a_click_on_a_member_selects_its_group_and_alt_or_the_switch_the_member_alone() {
+    let mut prj = grouped();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let group = BTreeSet::from([7, 8, 9]);
+    click(&mut ed, &ctx, &mut prj, 0, p(180.0, 100.0));
+    assert_eq!(ed.selection, group);
+    assert_eq!(ed.object(&prj, 0), BTreeSet::from([8]), "its properties are those of the coil clicked");
+    ed.selection.clear();
+    for pressed in [true, false] {
+        let at = ed.w2s(SCREEN, p(100.0, 100.0));
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at), secondary_button(at, pressed, Modifiers::NONE)]);
+    }
+    assert_eq!((&ed.selection, ed.object(&prj, 0)), (&group, BTreeSet::from([7])), "a right click picks as a click does");
+    click_with(&mut ed, &ctx, &mut prj, p(60.0, 160.0), Modifiers::SHIFT);
+    assert_eq!(ed.selection, BTreeSet::from([6, 7, 8, 9]));
+    assert_eq!(ed.object(&prj, 0), ed.selection, "more than the group");
+    click_with(&mut ed, &ctx, &mut prj, p(100.0, 100.0), Modifiers::SHIFT);
+    assert_eq!(ed.selection, BTreeSet::from([6]), "the group leaves the selection as a whole");
+    click_with(&mut ed, &ctx, &mut prj, p(100.0, 100.0), Modifiers::ALT);
+    assert_eq!(ed.selection, BTreeSet::from([7]));
+    ed.grouping = false;
+    click(&mut ed, &ctx, &mut prj, 0, p(180.0, 100.0));
+    assert_eq!(ed.selection, BTreeSet::from([8]));
+}
+
+#[test]
+fn a_window_over_a_member_selects_its_group_but_nothing_on_a_locked_layer() {
+    let mut prj = grouped();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    drag(&mut ed, &ctx, &mut prj, 0, p(240.0, 50.0), p(230.0, 70.0));
+    assert_eq!(ed.selection, BTreeSet::from([7, 8, 9]));
+    prj.layers.push(openecraft_core::graphics::Layer { name: "Held".into(), locked: true, ..Default::default() });
+    let shape = Shape { id: 20, a: p(20.0, 20.0), b: p(30.0, 20.0), layer: "Held".into(), ..Default::default() };
+    prj.pages[0].graphics_mut().shapes_mut().push(shape);
+    item_groups::group(&mut prj.pages[0], &BTreeSet::from([7, 20])).unwrap();
+    click(&mut ed, &ctx, &mut prj, 0, p(180.0, 100.0));
+    assert_eq!(ed.selection, BTreeSet::from([7, 8, 9]));
+}
+
+#[test]
+fn dragging_a_member_moves_its_group() {
+    let mut prj = grouped();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    drag(&mut ed, &ctx, &mut prj, 0, p(100.0, 100.0), p(100.0, 120.0));
+    let at = |prj: &Project, id: u64| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pos;
+    assert_eq!((at(&prj, 6), at(&prj, 7), at(&prj, 8)), (p(60.0, 160.0), p(100.0, 120.0), p(180.0, 120.0)));
+    assert_eq!(prj.pages[0].wires[0].a, p(220.0, 80.0));
+    ed.selection.clear();
+    drag_with(&mut ed, &ctx, &mut prj, 0, p(100.0, 120.0), p(100.0, 140.0), Modifiers::ALT);
+    assert_eq!((at(&prj, 7), at(&prj, 8)), (p(100.0, 140.0), p(180.0, 120.0)), "alone, and still in its group");
+    assert!(prj.pages[0].groups[0].contains(7));
+}

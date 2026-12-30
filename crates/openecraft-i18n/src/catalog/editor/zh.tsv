@@ -506,7 +506,6 @@ Click an element in the drawing to edit it.	单击图形中的元素以对其进
 Click both ends of the diameter, then the side of the semicircle	点击直径的两端，然后点击半圆所在的一侧
 Click centre, then a point on the circle	单击圆心，然后单击圆上的一点
 Click in a room to place {}	点击房间以放置 {}
-Click in the panel layout: a single item of an assembly	在安装板布局中单击：组件中的单个项
 Click into the page to place the image	在页中单击以放置图像
 Click into the page to place {}	在页中单击以放置 {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	单击机柜的一个面：放置设备 · A：下一个固定点 · Esc：结束 · 拖动：环绕 · 滚轮：缩放
@@ -561,6 +560,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	在两条连接线直角相交处或连接点隔着拐角相对处单击：开启自动连接时会向它绘制连接线 · {} 可旋转 · Esc 或右键结束
 Click while moving	移动时单击
 Click, or drag it into the page	单击，或将其拖到页中
+Click: a single item of a group or an assembly	单击：组或组件中的单个项
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	在建筑物平面图中单击于 x {} mm，z {} mm：新的屋顶窗或光伏阵列将放在该处。
 Clipboard	剪贴板
 Clockwise on the plan: 0 looks along x	在平面图上顺时针：0 沿 x 方向看

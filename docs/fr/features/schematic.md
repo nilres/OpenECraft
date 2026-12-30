@@ -565,6 +565,13 @@ les symboles, textes, images et formes sélectionnés au-dessus ou en dessous de
 leur type (commandes `bring_to_front`, `send_to_back`) ; *Avancer* et *Reculer* ne dépassent que le
 prochain qui les chevauche (`bring_forward`, `send_backward`). Le menu contextuel de la page a les quatre sous *Ordre*.
 
+**Groupes** (*Accueil › Grouper les objets*, *Dissocier*) : un clic sur l'un des objets groupés d'une page les
+sélectionne tous ; ils sont déplacés, copiés et supprimés ensemble. Les groupes s'imbriquent, et *Dissocier* ne défait
+que le groupe extérieur. Les propriétés et les fonctions d'un seul objet restent celles de l'objet cliqué ; pour un
+texte ou un graphique, ce sont celles de la fonction du groupe, multifilaire avant unifilaire. Alt maintenu au clic prend
+un objet seul ; déplacé, il reste dans son groupe. Avec *Regroupement* désactivé, chaque objet est indépendant et les
+copies ne sont dans aucun groupe. Commandes : `group_items`, `ungroup_items`.
+
 **Coordonnées** (*Édition › Coordonnées*) : *Saisir des coordonnées…* (F8) ouvre une
 petite fenêtre pendant qu'un outil de placement ou de dessin, ou *Définir le point de
 base*, attend un point sur la page en cours : `x y` et `longueur<angle` partent du point

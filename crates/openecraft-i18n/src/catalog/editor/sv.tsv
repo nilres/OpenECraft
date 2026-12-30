@@ -523,7 +523,6 @@ Click an element in the drawing to edit it.	Klicka på ett element i ritningen f
 Click both ends of the diameter, then the side of the semicircle	Klicka på diameterns båda ändar och sedan på halvcirkelns sida
 Click centre, then a point on the circle	Klicka på mittpunkten och sedan på en punkt på cirkeln
 Click in a room to place {}	Klicka i ett rum för att placera {}
-Click in the panel layout: a single item of an assembly	Klick i skåplayouten: en enskild del av en sammansättning
 Click into the page to place the image	Klicka på sidan för att placera bilden
 Click into the page to place {}	Klicka på sidan för att placera {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Klicka på en yta i skåpet: placera apparaten · A: nästa greppunkt · Esc: avsluta · dra: rotera · hjul: zooma
@@ -578,6 +577,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	Klicka där två ledare möts i rät vinkel, eller där anslutningspunkter är vända mot varandra över hörnet: med automatisk anslutning på ritas ledare till det · {} vrider det · Esc eller högerklick avslutar
 Click while moving	Klick under flytt
 Click, or drag it into the page	Klicka, eller dra den till sidan
+Click: a single item of a group or an assembly	Klick: en enskild del av en grupp eller sammansättning
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Klickat vid x {} mm, z {} mm i byggnadens planritning: ett nytt takfönster eller solcellsfält hamnar där.
 Clipboard	Urklipp
 Clockwise on the plan: 0 looks along x	Medurs i planen: 0 tittar längs x

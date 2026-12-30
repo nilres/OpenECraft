@@ -701,7 +701,6 @@ Click in a room	Napsauta tilaan
 Click in a room of the site plan below to place it there (again: to move it); a click on a socket outlet, switch, light or heating element placed without a device tag makes it this device	Napsauta alla olevan asemapiirroksen tilaan sijoittaaksesi sen sinne (uudelleen siirtääksesi); napsautus ilman laitetunnusta sijoitettuun pistorasiaan, kytkimeen, valaisimeen tai lämmityselementtiin liittää sen tähän laitteeseen
 Click in a room to place {}	Napsauta huonetta sijoittaaksesi {}
 Click in a room to put the part in for {}	Napsauta tilaan sijoittaaksesi osan laitteelle {}
-Click in the panel layout: a single item of an assembly	Napsautus kaappiasennuksessa: kokoonpanon yksittäinen osa
 Click in the rooms of the site plan below: the part goes into the room (a ceiling light where clicked, anything else on the nearest wall) and into the schematic, on the installation page of the protective device with a cable from the device before it	Napsauta alla olevan asemapiirroksen tiloihin: osa sijoittuu tilaan (kattovalaisin napsautuskohtaan, muut lähimmälle seinälle) ja kytkentäkaavioon suojalaitteen asennussivulle kaapelilla edellisestä laitteesta
 Click into the page to place the image	Napsauta sivua sijoittaaksesi kuvan
 Click into the page to place {}	Napsauta sivua sijoittaaksesi kohteen {}
@@ -786,6 +785,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	Napsauta kohtaa, jossa kaksi johdinta kohtaa suorassa kulmassa, tai jossa liitäntäpisteet ovat vastakkain kulman yli: automaattisen kytkennän ollessa päällä siihen piirretään johtimet · {} kääntää sen · Esc tai oikea painike lopettaa
 Click while moving	Napsautus siirrettäessä
 Click, or drag it into the page	Napsauta tai vedä sivulle
+Click: a single item of a group or an assembly	Napsautus: ryhmän tai kokoonpanon yksittäinen osa
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Napsautettu kohdassa x {} mm, z {} mm rakennuksen pohjapiirroksessa: uusi kattoikkuna tai aurinkopaneelikenttä tulee siihen.
 Clipboard	Leikepöytä
 Clockwise on the plan: 0 looks along x	Myötäpäivään pohjapiirroksessa: 0 katsoo x:n suuntaan

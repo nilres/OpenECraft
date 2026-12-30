@@ -33,6 +33,7 @@ pub mod index;
 pub mod installation;
 pub mod interchange;
 pub mod interruption;
+pub mod item_groups;
 pub mod knx;
 pub mod letter_codes;
 pub mod lighting;

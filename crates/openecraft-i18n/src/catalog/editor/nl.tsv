@@ -523,7 +523,6 @@ Click an element in the drawing to edit it.	Klik op een element in de tekening o
 Click both ends of the diameter, then the side of the semicircle	Klik op beide uiteinden van de diameter en daarna op de kant van de halve cirkel
 Click centre, then a point on the circle	Klik op het middelpunt en daarna op een punt van de cirkel
 Click in a room to place {}	Klik in een ruimte om {} te plaatsen
-Click in the panel layout: a single item of an assembly	Klik in de kastlay-out: één onderdeel van een samenstelling
 Click into the page to place the image	Klik in de pagina om de afbeelding te plaatsen
 Click into the page to place {}	Klik in de pagina om {} te plaatsen
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Klik op een vlak van de kast: het apparaat plaatsen · A: volgend grijppunt · Esc: stoppen · slepen: draaien · wiel: zoomen
@@ -578,6 +577,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	Klik waar twee draden in een rechte hoek samenkomen, of waar aansluitpunten over de hoek tegenover elkaar liggen: met Auto-connect aan worden er draden naartoe getekend · {} draait hem · Esc of rechtsklik om te beëindigen
 Click while moving	Klik tijdens het verplaatsen
 Click, or drag it into the page	Klik erop of sleep het naar de pagina
+Click: a single item of a group or an assembly	Klik: één onderdeel van een groep of samenstelling
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Geklikt bij x {} mm, z {} mm in de plattegrond van het gebouw: daar komt een nieuw dakraam of PV-veld.
 Clipboard	Klembord
 Clockwise on the plan: 0 looks along x	Rechtsom op de plattegrond: 0 kijkt langs x

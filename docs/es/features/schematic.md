@@ -563,6 +563,13 @@ los símbolos, textos, imágenes y formas seleccionados sobre o debajo de los de
 tipo (comandos `bring_to_front`, `send_to_back`); *Traer adelante* y *Enviar atrás* solo pasan el siguiente que se
 solapa con ellos (`bring_forward`, `send_backward`). El menú contextual de la página tiene los cuatro en *Orden*.
 
+**Grupos** (*Inicio › Agrupar objetos*, *Desagrupar*): un clic en uno de los objetos agrupados de una página los
+selecciona todos, y se mueven, copian y borran juntos. Los grupos se anidan, y *Desagrupar* deshace solo el exterior. Las
+propiedades y funciones de un solo objeto siguen siendo las del objeto pulsado; en un texto o gráfico son las de la función
+del grupo, multifilar antes que unifilar. Alt pulsada al hacer clic toma un objeto solo; al moverlo sigue en su grupo. Con
+*Agrupación* desactivada cada objeto va por su cuenta y las copias no están en ningún grupo. Comandos: `group_items`,
+`ungroup_items`.
+
 **Coordenadas** (*Edición › Coordenadas*): *Introducir coordenadas…* (F8) abre una
 pequeña ventana mientras una herramienta de colocar o dibujar, o *Fijar punto base*,
 espera un punto en la página en uso: `x y` y `longitud<ángulo` parten del punto base,

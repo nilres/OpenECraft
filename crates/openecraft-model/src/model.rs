@@ -123,6 +123,7 @@ pub use contact_image::*;
 pub use reference_format::*;
 pub mod extra;
 pub mod page_graphics;
+pub mod page_groups;
 pub mod unreadable;
 pub mod file_format;
 pub use file_format::FileFormat;
@@ -1411,6 +1412,9 @@ pub struct Page {
     /// check "Lines left by a move" lists those whose connection point is still open.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub moved_lines: Vec<MovedLine>,
+    /// The groups of the items of the page (roadmap F02.8).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub groups: Vec<page_groups::Group>,
     /// The revisions the page was completed for, the latest last (roadmap F19.3).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub revision_data: Vec<revision::PageRevision>,
@@ -1945,6 +1949,7 @@ impl Page {
             structure_boxes: Vec::new(),
             regions: Vec::new(),
             moved_lines: Vec::new(),
+            groups: Vec::new(),
             revision_data: Vec::new(),
             switched_off: Vec::new(),
             extra: Default::default(),

@@ -664,6 +664,7 @@ pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     for l in &mut page.moved_lines {
         (l.wire, l.symbol) = (new(l.wire).unwrap_or(l.wire), new(l.symbol).unwrap_or(l.symbol));
     }
+    page.groups = crate::model::page_groups::remapped(&page.groups, |id| Some(new(id).unwrap_or(id)));
 }
 
 /// After symbols got new hidden ids (`new`: the new id of each old one): their placements, the

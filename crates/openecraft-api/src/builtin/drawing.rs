@@ -1126,6 +1126,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| delete_items(p, a)),
     },
     CtxSpec {
+        name: "group_items",
+        help: tr_const!("Groups items of a page, which the editor then selects, moves, copies and deletes together; the groups they are in come whole and stay inside the new one"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| c.edit(|p| group_items(p, a)),
+    },
+    CtxSpec {
+        name: "ungroup_items",
+        help: tr_const!("Breaks up the outer groups of items of a page; the groups inside them stay"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| c.edit(|p| ungroup_items(p, a)),
+    },
+    CtxSpec {
         name: "bring_to_front",
         help: tr_const!("Brings symbols, texts, pictures and shapes to the front of the others of their kind"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
@@ -4302,6 +4314,18 @@ fn delete_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let sel = openecraft_core::device_boxes::with_points(prj, i, &selection(&prj.pages[i], a)?);
     ops::delete(&mut prj.pages[i], &sel);
     Ok(json!({ "deleted": sel.len() }))
+}
+
+fn group_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let sel = openecraft_core::device_boxes::with_points(prj, i, &selection(&prj.pages[i], a)?);
+    Ok(json!({ "ids": openecraft_core::item_groups::group(&mut prj.pages[i], &sel)? }))
+}
+
+fn ungroup_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let sel = selection(&prj.pages[i], a)?;
+    Ok(json!({ "groups": openecraft_core::item_groups::ungroup(&mut prj.pages[i], &sel)? }))
 }
 
 fn restack(prj: &mut Project, a: &Args, to: Order) -> Result<Value, String> {

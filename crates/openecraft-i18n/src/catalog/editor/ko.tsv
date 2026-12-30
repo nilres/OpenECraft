@@ -507,7 +507,6 @@ Click an element in the drawing to edit it.	도면의 요소를 클릭하여 편
 Click both ends of the diameter, then the side of the semicircle	지름의 양 끝을 클릭한 다음 반원의 방향을 클릭하세요
 Click centre, then a point on the circle	중심을 클릭한 후 원 위의 점을 클릭하세요
 Click in a room to place {}	방을 클릭하여 {} 배치
-Click in the panel layout: a single item of an assembly	패널 레이아웃에서 클릭: 어셈블리의 단일 항목
 Click into the page to place the image	페이지를 클릭하여 이미지를 배치하세요
 Click into the page to place {}	페이지를 클릭하여 {}을(를) 배치하세요
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	패널의 면을 클릭: 기기 배치 · A: 다음 기준점 · Esc: 종료 · 끌기: 궤도 회전 · 휠: 확대/축소
@@ -561,6 +560,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	두 연결선이 직각으로 만나는 지점 또는 접속점이 모서리를 사이에 두고 마주하는 지점을 클릭: 자동 연결이 켜져 있으면 여기까지 연결선이 그려집니다 · {} 로 회전 · Esc 또는 오른쪽 클릭으로 종료
 Click while moving	이동하는 동안 클릭
 Click, or drag it into the page	클릭하거나 페이지로 끌어 놓기
+Click: a single item of a group or an assembly	클릭: 그룹 또는 어셈블리의 단일 항목
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	건물 평면도의 x {} mm, z {} mm를 클릭했습니다: 새 천창 또는 태양광 어레이가 그곳에 놓입니다.
 Clipboard	클립보드
 Clockwise on the plan: 0 looks along x	평면도에서 시계 방향: 0은 x축 방향을 봅니다

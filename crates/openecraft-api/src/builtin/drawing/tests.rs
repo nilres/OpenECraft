@@ -35,6 +35,10 @@ fn drawing_commands_make_only_typed_ops() {
     let text = prj.pages[0].texts.last().unwrap().id;
     go(&mut prj, "update_text", json!({"page": pg, "id": text, "text": "Bye", "bold": true}));
     go(&mut prj, "align_items", json!({"page": pg, "ids": [sym, text], "align": "left"}));
+    go(&mut prj, "group_items", json!({"page": pg, "ids": [sym, text]}));
+    assert_eq!(prj.pages[0].groups.len(), 1);
+    go(&mut prj, "ungroup_items", json!({"page": pg, "ids": [text]}));
+    assert!(prj.pages[0].groups.is_empty());
     go(&mut prj, "bring_to_front", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "send_to_back", json!({"page": pg, "ids": [sym]}));
     // A copy over it: a step passes only what overlaps.

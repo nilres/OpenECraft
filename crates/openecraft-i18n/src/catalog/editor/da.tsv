@@ -523,7 +523,6 @@ Click an element in the drawing to edit it.	Klik på et element i tegningen for 
 Click both ends of the diameter, then the side of the semicircle	Klik på begge ender af diameteren og derefter på halvcirklens side
 Click centre, then a point on the circle	Klik på centrum og derefter på et punkt på cirklen
 Click in a room to place {}	Klik i et rum for at placere {}
-Click in the panel layout: a single item of an assembly	Klik i tavlelayoutet: et enkelt element i en samling
 Click into the page to place the image	Klik på siden for at placere billedet
 Click into the page to place {}	Klik på siden for at placere {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Klik på en flade i skabet: placer apparatet · A: næste grebspunkt · Esc: afslut · træk: kredsløb · hjul: zoom
@@ -578,6 +577,7 @@ Click where two wires cross: the crossing connects them and leads each end of it
 Click where two wires meet at a right angle, or where connection points face each other across the corner: with Auto-connect on, wires are drawn to it · {} turns it · Esc or right click to finish	Klik hvor to ledere mødes i ret vinkel, eller hvor tilslutningspunkter vender mod hinanden over hjørnet: med automatisk forbindelse slået til tegnes ledere til det · {} drejer det · Esc eller højreklik afslutter
 Click while moving	Klik under flytning
 Click, or drag it into the page	Klik, eller træk den ind på siden
+Click: a single item of a group or an assembly	Klik: et enkelt element i en gruppe eller samling
 Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window or PV array goes there.	Klikket ved x {} mm, z {} mm i bygningens plantegning: et nyt ovenlysvindue eller solcellefelt kommer dertil.
 Clipboard	Udklipsholder
 Clockwise on the plan: 0 looks along x	Med uret på planen: 0 ser langs x

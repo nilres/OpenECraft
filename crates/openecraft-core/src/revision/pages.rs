@@ -14,7 +14,7 @@ fn content(page: &Page) -> Option<u64> {
     let mut v = serde_json::to_value(page).ok()?;
     let fields = v.as_object_mut()?;
     // The drawing is read below; the others are no content of the page or follow from it.
-    for left_out in ["document", "shapes", "dimensions", "images", "ref_drawings", "conn_defs", "revision_data", "locked", "moved_lines"] {
+    for left_out in ["document", "shapes", "dimensions", "images", "ref_drawings", "conn_defs", "revision_data", "locked", "moved_lines", "groups"] {
         fields.remove(left_out);
     }
     fields.insert("conn_defs".into(), serde_json::to_value(unbound(&page.conn_defs, true)).ok()?);
