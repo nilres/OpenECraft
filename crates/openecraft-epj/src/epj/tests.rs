@@ -540,11 +540,11 @@ fn interruption_points_connect_in_the_directions_of_their_variant() {
         n += 1;
         format!("  <O70 A1=\"70/{n}\" A1261=\"0\" A1262=\"8\" A1263=\"{variant}\"><P144 P20013=\"L\" P20014=\"{name}\"/><S40x1201 A762=\"{at}\"/></O70>\n")
     };
-    let body = [("50/250", "1", 0), ("300/250", "1", 0), ("50/246", "2", 0), ("300/246", "2", 0), ("350/250", "3", 1), ("350/200", "3", 1), ("354/250", "4", 1), ("354/200", "4", 1)].map(|(at, name, variant)| point(at, name, variant)).concat();
+    let body = [("50/250", "1", 0), ("300/250", "1", 0), ("50/246", "2", 0), ("300/246", "2", 0), ("350/240", "3", 1), ("350/200", "3", 1), ("354/240", "4", 1), ("354/200", "4", 1)].map(|(at, name, variant)| point(at, name, variant)).concat();
     let project = import(cable_export(&cable_page(1, "1 1:1", &body)).as_bytes()).unwrap().project;
     let mut wires: Vec<_> = project.pages[0].wires.iter().map(|w| (w.a.x.min(w.b.x), w.a.x.max(w.b.x), w.a.y.min(w.b.y), w.a.y.max(w.b.y))).collect();
     wires.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    assert_eq!(wires, [(50., 300., 47., 47.), (50., 300., 51., 51.), (350., 350., 47., 97.), (354., 354., 47., 97.)]);
+    assert_eq!(wires, [(50., 300., 47., 47.), (50., 300., 51., 51.), (350., 350., 57., 97.), (354., 354., 57., 97.)]);
 }
 
 #[test]

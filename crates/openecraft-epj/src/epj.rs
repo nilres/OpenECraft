@@ -275,7 +275,8 @@ fn apply(export: Export) -> Import {
         project.pages[at].name = page_name;
         project.pages[at].frame = frame_of(&mut project, d.sheet);
         let ids: BTreeSet<u64> = crate::ops::all_ids(&project.pages[at]).into_iter().collect();
-        let added = connect(&mut project, at, &ids);
+        // EPLAN's connections run through boxes and symbols: only connection points end them.
+        let added = routing::connect_through_symbols(&mut project, at, &ids);
         // Autoconnect does not connect across the break points the export places.
         let breaks: Vec<crate::geom::P> = v.connection_markers.iter().filter(|m| m.kind == ema::BREAK_POINT).map(|m| m.position).collect();
         let before = project.pages[at].wires.len();
@@ -508,17 +509,6 @@ fn keep_object_id(project: &mut Project, foreign: &str, object: u64) {
     if !foreign.is_empty() {
         project.foreign_keys.put(SYSTEM, foreign, Some(object));
     }
-}
-
-/// Draws the automatic connections of a page. EPLAN's run through a box to the connection
-/// points on its outline and inside it, so the symbols without connection points are no
-/// obstacles here.
-fn connect(project: &mut Project, at: usize, ids: &BTreeSet<u64>) -> Vec<u64> {
-    let all = std::mem::take(&mut project.pages[at].symbols);
-    project.pages[at].symbols = all.iter().filter(|s| project.symbol(&s.sym).is_none_or(|d| !d.pins.is_empty())).cloned().collect();
-    let added = routing::apply_autoconnect_to(project, at, ids, Some(ids));
-    project.pages[at].symbols = all;
-    added
 }
 
 /// Draws a cable definition line on page `at`: the wires it crosses become cores of its
