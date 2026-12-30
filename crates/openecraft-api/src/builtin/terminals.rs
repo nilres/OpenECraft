@@ -480,7 +480,7 @@ fn list_strips(prj: &Project, _: &Args) -> Result<Value, String> {
         .into_iter()
         .map(|tag| {
             let layout = strips::strip_layout(prj, &tag);
-            let terminals = strips::terminals(prj, &tag).len();
+            let terminals = strips::all_terminals(prj, &tag).len();
             json!({ "strip": tag, "terminals": terminals, "blocks": layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_))).count(), "length_mm": layout.iter().map(|e| e.width).sum::<f32>() })
         })
         .collect();
@@ -613,7 +613,7 @@ fn set_terminal_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
-        let list = strips::terminals(prj, &strip);
+        let list = strips::all_terminals(prj, &strip);
         let mut ids = a.ids("ids");
         for name in a.str("terminals").unwrap_or_default().split(',').map(str::trim).filter(|n| !n.is_empty()) {
             let before = ids.len();

@@ -269,13 +269,17 @@ fn a_notation_gives_cores_and_cross_section() {
         ("3x14 AWG", "1 2 3", "14 AWG"),
         ("4G", "1 2 3 GNYE", ""),
         ("2x", "1 2", ""),
+        ("4G 1.5 mm²", "1 2 3 GNYE", "1.5 mm²"),
+        ("4 G 2,5", "1 2 3 GNYE", "2.5 mm²"),
+        ("5G 16", "1 2 3 4 GNYE", "16 mm²"),
+        ("4 g 14 AWG", "1 2 3 GNYE", "14 AWG"),
     ] {
         assert_eq!(of(text), (cores.to_string(), size.to_string()), "{text}");
     }
-    for list in ["", "BN BK GY GNYE", "1 2 3", "1", "1.1 1.2", "1X 2X 3X", "1x1 1x2", "1GNYE", "4PE", "GNYE"] {
+    for list in ["", "BN BK GY GNYE", "1 2 3", "1", "1.1 1.2", "1X 2X 3X", "1x1 1x2", "1GNYE", "4PE", "GNYE", "1G 2G 3G", "1 G 2", "1G 2 3", "G 1.5"] {
         assert_eq!(core_notation(list), Ok(None), "{list}");
     }
-    for wrong in ["0x1.5", "99999999999999999999x1", "1001x1", "4x0", "4G1.5.2", "4x1.5kg", "3x120+70", "2x2x"] {
+    for wrong in ["0x1.5", "99999999999999999999x1", "1001x1", "4x0", "4G1.5.2", "4x1.5kg", "3x120+70", "2x2x", "0G1.5"] {
         let why = core_notation(wrong).unwrap_err();
         assert!(why.starts_with(wrong), "{why}");
     }

@@ -87,3 +87,18 @@ fn a_way_goes_through_a_plug_and_a_push_button_and_ends_at_a_load() {
     let found = ways(&k.prj);
     assert_eq!(found.iter().map(|w| w.1.len()).collect::<Vec<_>>(), [3, 1], "nothing goes on through a lamp: {found:?}");
 }
+
+#[test]
+fn a_way_goes_through_a_splice_and_along_a_busbar() {
+    let mut k = Kit::new();
+    let (f, x, h) = (k.sym("cb1", 40.0, 40.0, "-F1", ""), k.sym("splice", 40.0, 80.0, "-X1", ""), k.sym("lamp", 40.0, 120.0, "-H1", ""));
+    k.wire_at((f, 1), (x, 0));
+    k.wire_at((x, 1), (h, 0));
+    // The busbar is drawn at two places.
+    let (g, a) = (k.sym("cb1", 100.0, 40.0, "-F2", ""), k.sym("busbar_point", 100.0, 80.0, "-WB1", ""));
+    let (b, j) = (k.sym("busbar_point", 160.0, 80.0, "-WB1", ""), k.sym("lamp", 160.0, 120.0, "-H2", ""));
+    k.wire_at((g, 1), (a, 0));
+    k.wire_at((b, 0), (j, 0));
+    let found = ways(&k.prj);
+    assert_eq!(found.iter().map(|w| w.1.len()).collect::<Vec<_>>(), [2, 2], "{found:?}");
+}

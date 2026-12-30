@@ -4,7 +4,7 @@
 
 use crate::model::Project;
 use crate::symbols::{self, Func};
-pub use crate::model::part_symbols::{add_part, check_function_symbol, copy_symbols, function_symbol, function_symbols, part_symbol_as, rename_symbols, symbol_users, symbols_taken, take_symbols, use_symbols, Mismatch, SymbolUser};
+pub use crate::model::part_symbols::{add_named_copies, add_part, check_function_symbol, copy_symbols, function_symbol, function_symbols, part_symbol_as, rename_symbols, symbol_users, symbols_taken, take_symbols, use_symbols, Mismatch, SymbolUser};
 pub use openecraft_parts::*;
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -488,7 +488,9 @@ pub fn sync_with_db(prj: &mut Project, db: &PartsDb, take: impl Fn(&str, &str) -
             continue;
         }
         if let (Some(at), Some(src)) = (prj.parts.iter().position(|p| p.number == change.number), db.get(&change.number)) {
-            let mut new = openecraft_parts::compare::taken(&prj.parts[at], &as_taken(prj, src), &fields);
+            let (old, src) = (&prj.parts[at], as_taken(prj, src));
+            let mut new = openecraft_parts::compare::taken(old, &src, &fields);
+            add_named_copies(&mut new, old, &src);
             // It fails only for an answer that replaces symbols.
             let _ = take_symbols(prj, &mut new, None);
             prj.parts[at] = new;

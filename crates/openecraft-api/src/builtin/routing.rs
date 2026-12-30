@@ -2531,7 +2531,7 @@ fn select_line(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         Some(numbers) => numbers.split_whitespace().map(|n| cable_part_named(prj, n).map(|p| CableChoice { part: p.number, ..Default::default() })).collect::<Result<_, _>>()?,
         None => set.list.clone(),
     };
-    let found = cable_selection::find(prj, &need, &list).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need.cores + need.protective + need.spares))?;
+    let found = cable_selection::find(prj, &need, &list).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need.used() + need.spares))?;
     let out = choice_json(&tag, &need, Some(&found));
     if a.flag("dry_run") {
         return Ok(out);
@@ -2720,7 +2720,7 @@ fn cable_length_unit(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 /// The needs of a cable and the part found for it, or why there is none.
 fn choice_json(tag: &str, need: &cable_selection::Need, found: Option<&cable_selection::Found>) -> Value {
-    let mut out = json!({ "cable": tag, "cores_needed": need.cores + need.protective + need.spares, "protective": need.protective, "voltage": need.voltage });
+    let mut out = json!({ "cable": tag, "cores_needed": need.used() + need.spares, "protective": need.protective, "voltage": need.voltage });
     match found {
         Some(f) => {
             out["part"] = f.part.number.clone().into();

@@ -115,15 +115,13 @@ impl ViewFilter {
                 self.error = schemes.save(FilterScheme { name: self.scheme.clone(), root: root.clone(), filter: self.filter() }).err();
             }
             let kept = schemes.find(&root, &self.scheme).cloned();
-            ui.add_enabled_ui(kept.is_some(), |ui| {
-                if ui.button(tr("Delete scheme")).clicked() {
-                    schemes.remove(&root, &self.scheme);
-                    self.scheme.clear();
-                }
-                if ui.button(tr("Export…")).clicked() {
-                    ask = kept.map(|s| Ask::Export { name: s.name.clone(), content: to_json(&[s]) });
-                }
-            });
+            if ui.add_enabled(kept.is_some(), egui::Button::new(tr("Delete scheme"))).clicked() {
+                schemes.remove(&root, &self.scheme);
+                self.scheme.clear();
+            }
+            if ui.add_enabled(kept.is_some(), egui::Button::new(tr("Export…"))).clicked() {
+                ask = kept.map(|s| Ask::Export { name: s.name.clone(), content: to_json(&[s]) });
+            }
             if ui.button(tr("Import…")).clicked() {
                 ask = Some(Ask::Import);
             }

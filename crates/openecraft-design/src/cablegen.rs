@@ -90,6 +90,41 @@ pub(crate) fn protective(prj: &Project, c: &Connection) -> bool {
     [&c.potential, &c.net].iter().any(|n| crate::potentials::is_protective(prj, n)) || colored || named(c.a) || named(c.b)
 }
 
+/// What a connection is, and so which cores it may be on: never on one of another kind.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Kind {
+    Conductor,
+    Protective,
+    Shield,
+}
+
+fn is_shield(name: &str) -> bool {
+    matches!(crate::potentials::normalize_color(name).as_str(), "SH" | "SHIELD" | "SCREEN")
+}
+
+/// The kind of a core designation.
+pub fn core_kind(name: &str) -> Kind {
+    if is_protective_core(name) {
+        Kind::Protective
+    } else if is_shield(name) {
+        Kind::Shield
+    } else {
+        Kind::Conductor
+    }
+}
+
+/// What the connection `c` is, by its potential, its wires and the points it joins, not by the core it is on.
+pub fn kind_of(prj: &Project, c: &Connection) -> Kind {
+    let label = |at: PinRef| symbol(prj, at).pins.get(at.pin).is_some_and(|l| is_shield(l));
+    if protective(prj, c) {
+        Kind::Protective
+    } else if is_shield(&c.potential) || is_shield(&c.net) || label(c.a) || label(c.b) {
+        Kind::Shield
+    } else {
+        Kind::Conductor
+    }
+}
+
 /// The devices a cable for `c` leads to ([`crate::cable_ends::target`]), the smaller tag first.
 fn pair(prj: &Project, c: &Connection) -> (String, String) {
     let [a, b] = [c.a, c.b].map(|at| crate::cable_ends::target(prj, &symbol(prj, at).tag).to_string());
@@ -174,14 +209,14 @@ pub fn generate(prj: &mut Project, conns: &[Connection], o: &Options) -> Outcome
         Some(elsewhere) => !elsewhere,
         None => o.scope == Scope::Project,
     }).cloned().collect();
-    let protective: HashSet<ConnectionKey> = groups.iter().flat_map(|g| &g.1).filter(|c| protective(prj, c)).map(|c| c.key).collect();
+    let kinds: HashMap<ConnectionKey, Kind> = groups.iter().flat_map(|g| &g.1).map(|c| (c.key, kind_of(prj, c))).collect();
     for tag in gone {
         remove(prj, &tag);
         out.removed.push(tag);
     }
     let wires = Wires::of(conns);
     for ((_, list), old) in groups.iter().zip(old) {
-        out.cables.push(make(prj, list, old, &protective, &wires, o.draw));
+        out.cables.push(make(prj, list, old, &kinds, &wires, o.draw));
     }
     out
 }
@@ -196,7 +231,7 @@ fn reused(groups: &[(Group, Vec<&Connection>)], earlier: &HashSet<String>, prj: 
     }).collect()
 }
 
-fn make(prj: &mut Project, list: &[&Connection], old: Option<String>, protective: &HashSet<ConnectionKey>, wires: &Wires, draw: bool) -> Made {
+fn make(prj: &mut Project, list: &[&Connection], old: Option<String>, kinds: &HashMap<ConnectionKey, Kind>, wires: &Wires, draw: bool) -> Made {
     let new = old.is_none();
     let tag = old.unwrap_or_else(|| {
         let at = list[0].wires.first().map_or(list[0].a.page, |w| w.0);
@@ -207,7 +242,7 @@ fn make(prj: &mut Project, list: &[&Connection], old: Option<String>, protective
         tag
     });
     let index = prj.cables.iter().position(|c| c.tag == tag).expect("the cable just added or found");
-    let keys: Vec<(ConnectionKey, bool)> = list.iter().map(|c| (c.key, protective.contains(&c.key))).collect();
+    let keys: Vec<(ConnectionKey, Kind)> = list.iter().map(|c| (c.key, kinds[&c.key])).collect();
     let same = !new && carries(&prj.cables[index], &keys);
     if !same {
         // A connection moved here leaves the generated cable it was on.
@@ -252,34 +287,41 @@ fn lines_of(prj: &Project, tag: &str) -> Vec<u64> {
     prj.pages.iter().flat_map(|pg| &pg.cable_defs).filter(|d| d.cable == tag).map(|d| d.id).collect()
 }
 
-/// The cores of `cable` carry the connections `keys` and no others, a protective core none but a
-/// protective conductor.
-fn carries(cable: &Cable, keys: &[(ConnectionKey, bool)]) -> bool {
+/// Whether a connection of `kind` may be on the core `core`: only a protective conductor on a protective one and
+/// only a shield on a shield. A cable without a core for them carries them on its conductors.
+fn may_carry(core: &str, kind: Kind) -> bool {
+    matches!(core_kind(core), Kind::Conductor) || core_kind(core) == kind
+}
+
+/// The cores of `cable` carry the connections `keys` and no others, each one it may be on.
+fn carries(cable: &Cable, keys: &[(ConnectionKey, Kind)]) -> bool {
     let names = cable.core_list();
     let carried: HashSet<ConnectionKey> = cable.core_rows.iter().filter(|r| names.contains(&r.name)).filter_map(|r| r.connection).collect();
-    let wrong = |r: &line::Core| is_protective_core(&r.name) && keys.iter().any(|k| !k.1 && r.connection == Some(k.0));
+    let wrong = |r: &line::Core| keys.iter().any(|k| !may_carry(&r.name, k.1) && r.connection == Some(k.0));
     carried.len() == keys.len() && keys.iter().all(|k| carried.contains(&k.0)) && !cable.core_rows.iter().any(wrong)
 }
 
-/// Puts the connections `keys` (with whether each is a protective conductor) on the cores of the
+/// Puts the connections `keys` (with what each is) on the cores of the
 /// cable: one that has a core keeps it, the others take the free cores in their order, the first
-/// protective conductor the green-yellow one. A core missing is added.
-fn assign(prj: &mut Project, index: usize, keys: &[(ConnectionKey, bool)]) {
+/// protective conductor the green-yellow one, a shield a shield core. A core missing is added.
+fn assign(prj: &mut Project, index: usize, keys: &[(ConnectionKey, Kind)]) {
     for r in &mut prj.cables[index].core_rows {
-        // No other conductor keeps a protective core.
-        r.connection = r.connection.filter(|k| keys.iter().any(|n| n.0 == *k && (n.1 || !is_protective_core(&r.name))));
+        // No other conductor keeps a protective or a shield core.
+        r.connection = r.connection.filter(|k| keys.iter().any(|n| n.0 == *k && may_carry(&r.name, n.1)));
     }
     let mut names = prj.cables[index].core_list();
     let part = !prj.cables[index].part.is_empty();
-    for (key, pe) in keys {
+    for (key, kind) in keys {
+        let pe = *kind == Kind::Protective;
         let cable = &prj.cables[index];
         if cable.core_of(*key).is_some_and(|r| names.contains(&r.name)) {
             continue;
         }
         let free = |n: &&String| cable.core_row(n).is_none_or(|r| r.connection.is_none() && !r.spare);
-        let core = names.iter().filter(free).find(|n| is_protective_core(n) == *pe).cloned();
+        let of = |kind: Kind| names.iter().filter(free).find(|n| core_kind(n) == kind).cloned();
+        let core = of(*kind).or_else(|| (*kind == Kind::Shield).then(|| of(Kind::Conductor)).flatten());
         let core = core.unwrap_or_else(|| {
-            let name = if *pe && !names.iter().any(|n| is_protective_core(n)) {
+            let name = if pe && !names.iter().any(|n| is_protective_core(n)) {
                 "GNYE".to_string()
             } else {
                 (1..).map(|i| i.to_string()).find(|n| !names.contains(n)).expect("a number without end")

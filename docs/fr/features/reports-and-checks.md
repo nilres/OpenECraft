@@ -74,7 +74,7 @@ numéro, un point sans raccordement n'a pas de cible. Un pont n'est pas une cibl
 la borne. Un bornier laissé hors du plan de bornes l'est aussi ici.
 
 **Suivi des connexions** : *Suivi des connexions* (`connection_tracking`) liste les connexions dans l'ordre où on les suit
-d'appareil en appareil, à travers les bornes, les connecteurs accouplés, les pôles et les contacts (ouverts ou fermés) :
+d'appareil en appareil, à travers les bornes, les épissures, les jeux de barres, les connecteurs accouplés, les pôles et les contacts (ouverts ou fermés) :
 chemin, étape, les deux points de raccordement, potentiel, numéro de fil, câble, conducteur et page. Chaque connexion est
 sur un seul chemin. Là où un chemin se divise, la première branche continue et chacune des autres est un chemin à part ;
 une boucle s'arrête là où elle se ferme. Un filtre du formulaire de rapport sur *Chemin de connexion* ou *Potentiel* en montre un.

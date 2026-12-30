@@ -719,6 +719,7 @@ impl<'a> Search<'a> {
         }
         todo.extend(self.again(p));
         todo.extend(self.joined.next(p).iter().copied().filter(|q| !cut.contains(&(p, *q))));
+        todo.extend(self.joined.taps(p, |of| cut.contains(&of)));
         todo.extend(self.joined.bar(p));
         todo.extend(self.joined.pieces(p));
         let s = self.symbol(p);
@@ -756,17 +757,18 @@ impl<'a> Search<'a> {
     fn walk(&self, from: Start<'a, '_>) -> (Found<'a>, bool) {
         self.last.borrow_mut().clear();
         self.outlets.borrow_mut().clear();
+        let first: Vec<PinRef> = [from.at].into_iter().chain(self.joined.tapped(from.at, from.other)).collect();
         for _ in 0..ROUNDS {
             self.fed.borrow_mut().clear();
             self.ring.set(false);
-            let found = self.walk_on(Start { cut: from.cut, ..from }, vec![from.at], HashSet::new());
+            let found = self.walk_on(Start { cut: from.cut, ..from }, first.clone(), HashSet::new());
             if !self.ring.get() || *self.fed.borrow() == *self.last.borrow() {
                 return found;
             }
             self.last.swap(&self.fed);
         }
         // Not settled: told as not judged, never as enough.
-        let (mut found, neutral) = self.walk_on(Start { cut: from.cut, ..from }, vec![from.at], HashSet::new());
+        let (mut found, neutral) = self.walk_on(Start { cut: from.cut, ..from }, first.clone(), HashSet::new());
         found.open.insert((Open::Behind, from.tag));
         (found, neutral)
     }

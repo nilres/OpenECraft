@@ -19,7 +19,7 @@ mod page_ends;
 mod read_alike;
 pub use read_alike::pages_read_alike;
 mod supply;
-pub(crate) use supply::{name_given, on_definition_point, on_potential_symbol};
+pub(crate) use supply::{name_given, on_definition_point};
 pub use supply::supply_connections;
 pub(crate) use page_edit::{same_connections, same_cored};
 

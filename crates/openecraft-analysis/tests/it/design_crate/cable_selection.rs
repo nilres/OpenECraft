@@ -150,3 +150,136 @@ fn a_phase_on_the_protective_core_counts_as_a_phase() {
     apply(&mut prj, &conns, &tag, &part);
     assert_eq!(prj.cables[0].core_row("GNYE").unwrap().connection, pe, "each is on its kind of core now");
 }
+
+/// The cores of the cable its connections are on.
+fn on_cores(prj: &Project, tag: &str) -> Vec<String> {
+    let mut v: Vec<String> = drawn(prj).iter().filter(|c| c.cable == tag).map(|c| c.core.clone()).collect();
+    v.sort();
+    v
+}
+
+/// `n` wires between terminals of two strips in different places.
+fn strips(n: usize) -> Kit {
+    let mut k = Kit::new();
+    for i in 0..n {
+        wire(&mut k, i);
+    }
+    k
+}
+
+fn wire(k: &mut Kit, i: usize) {
+    let (x, label) = (60.0 + 20.0 * i as f32, (i + 1).to_string());
+    let (a, b) = (k.sym("term", x, 60.0, "+CAB-X1", &label), k.sym("term", x, 150.0, "+FIELD-X2", &label));
+    k.wire_at((a, 1), (b, 0));
+}
+
+#[test]
+fn a_shield_core_carries_no_conductor() {
+    let mut k = strips(3);
+    part(&mut k.prj, "TWO", "1 2 SH", "1.5 mm²", "");
+    part(&mut k.prj, "THREE", "SH 1 2 3", "1.5 mm²", "");
+    let conns = drawn(&k.prj);
+    cablegen::generate(&mut k.prj, &conns, &Options::default());
+    let conns = drawn(&k.prj);
+    let wanted = need(&k.prj, &conns, &k.prj.cables[0], 0, 0);
+    assert_eq!((wanted.cores, wanted.shields), (3, 0));
+    assert_eq!(number(&k.prj, &wanted, &list(&[("TWO", 0.0)])), None, "a shield is no conductor");
+    let found = find(&k.prj, &wanted, &list(&[("TWO", 0.0), ("THREE", 0.0)])).unwrap();
+    assert_eq!(found.part.number, "THREE");
+    let tag = k.prj.cables[0].tag.clone();
+    apply(&mut k.prj, &conns, &tag, &found.part);
+    assert!(on_cores(&k.prj, &tag).iter().all(|core| core != "SH"), "{:?}", on_cores(&k.prj, &tag));
+    // A shield asks for a shield core where the part has one, else for one more conductor.
+    let shielded = Need { cores: 2, shields: 1, ..Default::default() };
+    assert_eq!(number(&k.prj, &shielded, &list(&[("TWO", 0.0)])).as_deref(), Some("TWO"));
+    part(&mut k.prj, "PLAIN", "1 2", "1.5 mm²", "");
+    assert_eq!(number(&k.prj, &shielded, &list(&[("PLAIN", 0.0)])), None);
+}
+
+#[test]
+fn a_further_run_leaves_the_shield_core_of_the_part_free() {
+    let mut k = strips(2);
+    part(&mut k.prj, "TWO", "1 2 SH", "1.5 mm²", "");
+    let conns = drawn(&k.prj);
+    cablegen::generate(&mut k.prj, &conns, &Options::default());
+    let (tag, conns) = (k.prj.cables[0].tag.clone(), drawn(&k.prj));
+    let two = k.prj.parts.iter().find(|p| p.number == "TWO").unwrap().clone();
+    apply(&mut k.prj, &conns, &tag, &two);
+    wire(&mut k, 2);
+    let conns = drawn(&k.prj);
+    cablegen::generate(&mut k.prj, &conns, &Options::default());
+    let on = on_cores(&k.prj, &tag);
+    assert_eq!(on.len(), 3);
+    assert!(on.iter().all(|core| core != "SH"), "{on:?}");
+}
+
+/// The terminals of spare cores are placed later: nothing drawn says what they are.
+#[test]
+fn a_protective_conductor_between_terminals_not_placed_yet_stays_on_the_protective_core() {
+    let mut k = strips(1);
+    k.cable("-W1", "1 2 GNYE", "1.5 mm²", 5.0);
+    part(&mut k.prj, "SEVEN", "1 2 3 4 5 6 GNYE", "1.5 mm²", "");
+    let conns = drawn(&k.prj);
+    let ends = openecraft_core::spare_ends::plan(&k.prj, &conns, "-W1", Some(["+CAB-X1", "+FIELD-X2"]), openecraft_core::spare_ends::Use::New).unwrap();
+    openecraft_core::spare_ends::apply(&mut k.prj, "-W1", &ends).unwrap();
+    let pe = k.prj.cables[0].core_row("GNYE").unwrap().connection;
+    assert!(pe.is_some());
+    let conns = drawn(&k.prj);
+    let run = plan(&k.prj, &conns, &CableSelection { list: list(&[("SEVEN", 0.0)]), ..Default::default() }, &Range { manual: true, ..Default::default() });
+    let choice = run.iter().find(|c| c.tag == "-W1").unwrap();
+    assert_eq!((choice.need.cores, choice.need.protective), (2, 1));
+    apply(&mut k.prj, &conns, "-W1", &choice.found.as_ref().unwrap().part);
+    assert_eq!(k.prj.cables[0].core_row("GNYE").unwrap().connection, pe);
+}
+
+/// Cores the wires name by themselves, as a definition line leaves them on wires several connections share.
+#[test]
+fn cores_named_by_the_wires_follow_their_kind_too() {
+    let mut k = strips(4);
+    k.cable("-W1", "1 2 3 4 5 6", "1.5 mm²", 5.0);
+    // The fourth wire is the protective conductor and on a core the part does not have.
+    for (w, core) in k.prj.pages[0].wires.iter_mut().zip(["2", "3", "4", "6"]) {
+        w.set_cable("-W1");
+        w.core = core.into();
+        if core == "6" {
+            w.color = "GNYE".into();
+        }
+    }
+    let tag = "-W1";
+    part(&mut k.prj, "FOUR", "BN BK GY GNYE", "1.5 mm²", "");
+    let four = k.prj.parts.iter().find(|p| p.number == "FOUR").unwrap().clone();
+    let conns = drawn(&k.prj);
+    apply(&mut k.prj, &conns, tag, &four);
+    let mut cores: Vec<&str> = k.prj.pages[0].wires.iter().map(|w| w.core.as_str()).collect();
+    assert_eq!(cores.pop(), Some("GNYE"));
+    cores.sort_unstable();
+    assert_eq!(cores, ["BK", "BN", "GY"]);
+}
+
+/// A wire that leads nowhere has a core too: a part without one for it is too small, and there would be no
+/// free core left to sort a protective conductor onto.
+#[test]
+fn a_core_only_a_wire_names_is_in_use() {
+    let mut k = strips(4);
+    k.cable("-W1", "1 2 3 4 5 6", "1.5 mm²", 5.0);
+    let id = k.prj.new_id();
+    k.prj.pages[0].wires.push(Wire { id, a: openecraft_core::geom::p(200.0, 200.0), b: openecraft_core::geom::p(240.0, 200.0), ..Default::default() });
+    for (w, core) in k.prj.pages[0].wires.iter_mut().zip(["1", "2", "3", "6", "4"]) {
+        w.set_cable("-W1");
+        w.core = core.into();
+        if core == "6" {
+            w.color = "GNYE".into();
+        }
+    }
+    part(&mut k.prj, "FOUR", "BN BK GY GNYE", "1.5 mm²", "");
+    part(&mut k.prj, "FIVE", "BN BK GY BU GNYE", "1.5 mm²", "");
+    let conns = drawn(&k.prj);
+    let needs = need(&k.prj, &conns, &k.prj.cables[0], 0, 0);
+    assert_eq!((needs.cores, needs.protective), (4, 1));
+    let found = find(&k.prj, &needs, &list(&[("FOUR", 0.0), ("FIVE", 0.0)])).unwrap().part;
+    assert_eq!(found.number, "FIVE");
+    apply(&mut k.prj, &conns, "-W1", &found);
+    let cores: Vec<&str> = k.prj.pages[0].wires.iter().map(|w| w.core.as_str()).collect();
+    assert_eq!(cores[3], "GNYE");
+    assert!(cores.iter().all(|c| ["BN", "BK", "GY", "BU", "GNYE"].contains(c)) && cores.iter().filter(|c| **c == "GNYE").count() == 1, "{cores:?}");
+}

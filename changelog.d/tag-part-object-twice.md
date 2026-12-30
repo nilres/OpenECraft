@@ -1,0 +1,1 @@
+- **The same object twice in `set_tag_part`:** a device or cable named twice in `objects` is changed once. Before, the call was refused with "already exists".
