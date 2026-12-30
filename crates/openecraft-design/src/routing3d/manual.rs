@@ -1186,6 +1186,28 @@ fn bends(points: &[V3]) -> f32 {
     points.windows(3).map(|w| angle(sub(w[1], w[0]), sub(w[2], w[1]))).sum::<f32>() / std::f32::consts::FRAC_PI_2
 }
 
+/// How much less (in right angles) the polyline turns because it runs a little aslant than one along the axes does.
+fn saved_aslant(points: &[V3]) -> f32 {
+    let run = |p: V3, q: V3| along_axis(sub(q, p));
+    points.windows(3).map(|w| angle(run(w[0], w[1]), run(w[1], w[2]))).sum::<f32>() / std::f32::consts::FRAC_PI_2 - bends(points)
+}
+
+/// The direction `d`, along its axis where it runs aslant by no more than [`SLOPE`].
+fn along_axis(d: V3) -> V3 {
+    let most = d.iter().fold(0.0f32, |m, v| m.max(v.abs()));
+    d.map(|v| if v.abs() <= SLOPE * most { 0.0 } else { v })
+}
+
+/// How much (mm) of the polyline leans over gently, but far, in the stretches `counted`.
+fn leaning(points: &[V3], counted: impl Fn(&[V3]) -> bool) -> f32 {
+    let leans = |s: &&[V3]| {
+        let mut d = sub(s[1], s[0]).map(f32::abs);
+        d.sort_by(f32::total_cmp);
+        d[1] > ASKEW && d[1] <= SLOPE * d[2] && counted(s)
+    };
+    points.windows(2).filter(leans).map(|s| dist(s[0], s[1])).sum()
+}
+
 /// How the angle (radians) between two directions turns.
 fn angle(u: V3, v: V3) -> f32 {
     dot(norm(u), norm(v)).clamp(-1.0, 1.0).acos()
@@ -1858,12 +1880,7 @@ impl Laying<'_> {
 
     /// How much (mm) of it leans over gently, but far, where no cable duct shows why: not by the hinge of a door.
     fn askew(&self, points: &[V3]) -> f32 {
-        let leans = |s: &&[V3]| {
-            let mut d = sub(s[1], s[0]).map(f32::abs);
-            d.sort_by(f32::total_cmp);
-            d[1] > ASKEW && d[1] <= SLOPE * d[2] && self.bare(s) > d[2] / 2.0
-        };
-        if self.door == [false; 2] { points.windows(2).filter(leans).map(|s| dist(s[0], s[1])).sum() } else { 0.0 }
+        if self.door == [false; 2] { leaning(points, |s| self.bare(s) > dist(s[0], s[1]) / 2.0) } else { 0.0 }
     }
 
     /// The same without its gentle slopes, and by the hinge of a door without any: there it runs out of the arc over it.
@@ -1883,6 +1900,15 @@ impl Laying<'_> {
         let cross = |s: &(V3, V3), t: &(V3, V3)| side(s.0, s.1, t.0) * side(s.0, s.1, t.1) < 0.0 && side(t.0, t.1, s.0) * side(t.0, t.1, s.1) < 0.0;
         let crossings = (0..runs.len()).flat_map(|i| (i + 2..runs.len()).map(move |j| (i, j))).filter(|(i, j)| cross(&runs[*i], &runs[*j])).count();
         on_spot + back + CROSS_COST * crossings as f32
+    }
+
+    /// How much (mm) of the polyline runs back beside the way it came with more than one short piece between the two: what
+    /// [`Laying::looped`] leaves out.
+    fn back_in_steps(&self, points: &[V3]) -> f32 {
+        let runs: Vec<V3> = points.windows(2).map(|s| sub(s[1], s[0])).filter(|d| length(*d) > 1.0).collect();
+        let near = |i: usize, j: usize| runs[i + 1..j].iter().map(|d| length(*d)).sum::<f32>() < 6.0 * self.radius;
+        let pairs = (0..runs.len()).flat_map(|i| (i + 3..runs.len()).map(move |j| (i, j)));
+        pairs.filter(|(i, j)| near(*i, *j) && angle(runs[*i], runs[*j]) > 2.36).map(|(i, j)| length(runs[i]).min(length(runs[j]))).sum()
     }
 
     /// How much (mm) of it runs aslant between the hinge of a door, or the end of a sheath, where no device turns the
@@ -1932,6 +1958,8 @@ impl Laying<'_> {
             let better = laid.as_ref().map_or(cost < was, |l| cost + LOOPED < l.0);
             // (Nor a thick cable in a loop instead of a slant.)
             let no_loop = wire || self.looped(&led.way.points) <= self.looped(&best.0.way.points) + 1.0;
+            // (Nor where it only turns round in more steps.)
+            let better = better && cost + self.back_in_steps(&led.way.points) < was + self.back_in_steps(&best.0.way.points);
             if as_set && within && better && no_loop && self.untidy(&led.way.points) < untidy {
                 laid = Some((cost, led, radius));
             }
@@ -2156,10 +2184,17 @@ impl Laying<'_> {
             for &i in &short {
                 for (k, at_end) in [(i - 1, true), (i, false)] {
                     if asked(k) {
-                        // Not out of the cable ducts for that room, either.
+                        // Not out of the cable ducts for that room, either, nor in a wall of them; one that leaves them is
+                        // no better than that.
+                        let channels = self.space.channels();
+                        let walled = |s: &Stretch| super::bundles::along_walls(&channels, &s.points, self.req.half);
                         let least = ways[k].iter().map(|s| self.bare(&s.points)).fold(f32::INFINITY, f32::min);
-                        for (mut s, aslant) in self.roomy(&ways[k][0].points, at_end, [k == 0, k + 1 == ways.len()]) {
-                            let more = aslant + OUT_COST * (self.bare(&s.points) - least - 4.0 * self.radius).max(0.0);
+                        let roomy = self.roomy(&ways[k][0].points, at_end, [k == 0, k + 1 == ways.len()]);
+                        let most = roomy.iter().map(|(s, _)| walled(s)).fold(0.0, f32::max);
+                        for (mut s, aslant) in roomy {
+                            let outside = (self.bare(&s.points) - least).max(0.0);
+                            let wall = if outside > 4.0 * self.radius { most } else { walled(&s) };
+                            let more = aslant + OUT_COST * (outside + wall);
                             s.cost += more;
                             dearer.push((k, ways[k].len(), more));
                             ways[k].push(s);
@@ -2299,7 +2334,7 @@ impl Laying<'_> {
             // (Its bends at the control points count as those of the others do.)
             let most = if self.door == [false; 2] { f32::INFINITY } else { TIGHT_COST / 2.0 };
             for s in &mut found {
-                (s.automatic, s.cost) = (false, s.cost + self.untidy(&s.points).min(most) + OUT_COST * (self.bare(&s.points) - least - 4.0 * self.radius).max(0.0));
+                (s.automatic, s.cost) = (false, s.cost + (self.untidy(&s.points) + leaning(&s.points, |s| self.bare(s) <= dist(s[0], s[1]) / 2.0)).min(most) + OUT_COST * (self.bare(&s.points) - least - 4.0 * self.radius).max(0.0));
             }
             found.dedup_by(|x, y| x.points == y.points);
             ways[i] = found;
@@ -2310,7 +2345,7 @@ impl Laying<'_> {
     /// without them; `None` where it has none.
     fn neater(&self, s: &Stretch, ends: [bool; 2]) -> Option<Stretch> {
         const ROUNDS: usize = 8;
-        let cost = |points: &[V3]| self.cost(points) + self.untidy(points);
+        let cost = |points: &[V3]| self.cost(points) + self.untidy(points) + BEND_COST * saved_aslant(points).max(0.0);
         let bare = self.bare(&s.points) + self.radius;
         let mut best: Option<Stretch> = None;
         for _ in 0..ROUNDS {
@@ -2339,8 +2374,8 @@ impl Laying<'_> {
         let from = if at_end { q } else { p };
         let room = 2.0 * self.tangent(std::f32::consts::FRAC_PI_2) + 1.0;
         let axes = || (0..6).map(|k| -> V3 { std::array::from_fn(|a| if a == k / 2 { 1.0 - 2.0 * (k % 2) as f32 } else { 0.0 }) });
-        // Straight on from there, or turned round in the cable duct: over to another lane of it, and back on that.
-        let on = axes().flat_map(|d| std::iter::once((d, d)).chain(axes().filter(move |e| ends[0] != ends[1] && dot(*e, d) == 0.0 && e[2] == 0.0 && d[2] == 0.0).map(move |e| (d, e))));
+        // Straight on from there, or turned round in the cable duct: over to another lane of it, beside or below, and back on that.
+        let on = axes().flat_map(|d| std::iter::once((d, d)).chain(axes().filter(move |e| ends[0] != ends[1] && dot(*e, d) == 0.0 && e[2] == 0.0).map(move |e| (d, e))));
         let found: Vec<(bool, Stretch)> = on.filter_map(|(d, e)| {
             let out = add(from, scale(d, room));
             if !self.space.line_clear(&[from, out], [false; 2], self.req) {
@@ -2359,9 +2394,11 @@ impl Laying<'_> {
             (!turns).then_some((e != d, Stretch { cost: way.cost + room, points: line, automatic: false, leans: way.leans }))
         })
         .collect();
-        // Aslant between the cells of the search where the network of the cable ducts leads there, too.
+        // Aslant between the cells of the search, seen from the front, where the network of the cable ducts leads there, too.
         let square = found.iter().any(|(square, _)| *square);
-        found.into_iter().map(|(own, s)| (s, if square && !own { ASLANT_COST } else { 0.0 })).collect()
+        let leans = |s: &Stretch| aslant(&s.points.iter().map(|q| [q[0], q[1], 0.0]).collect::<Vec<V3>>(), 0.0) > 0.0;
+        let more = |own: bool, s: &Stretch| if square && !own && leans(s) { ASLANT_COST } else { 0.0 };
+        found.into_iter().map(|(own, s)| (more(own, &s), s)).map(|(aslant, s)| (s, aslant)).collect()
     }
 
     /// The stretch `s` with a slant up to its level, or down from it, at the control points it

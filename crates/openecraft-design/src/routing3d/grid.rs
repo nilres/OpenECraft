@@ -43,6 +43,8 @@ use std::cell::RefCell;
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 
+/// How far (mm) a route may reach into the walls of a cable duct at most.
+pub(super) const INTO_WALL: f32 = 0.3;
 /// Cell blocked by a wall, the outside or a keep-out reservation.
 const WALL: u8 = 2;
 /// Cell blocked by an item (see `owner`): its clearance around it.
@@ -2781,13 +2783,12 @@ impl Space {
     /// it between its base and its cover, coming in and out through the slots of its walls,
     /// its ends or another duct that opens into it.
     fn duct_line(&self, i: usize, d: &DuctBox, a: V3, b: V3, req: &Request) -> bool {
-        const TOLERANCE: f32 = 0.3;
         let (half, dir) = (req.half, norm(sub(b, a)));
-        let Some((o0, o1)) = segment_in_box(a, b, (d.lo.map(|v| v - half + TOLERANCE), d.hi.map(|v| v + half - TOLERANCE))) else { return true };
+        let Some((o0, o1)) = segment_in_box(a, b, (d.lo.map(|v| v - half + INTO_WALL), d.hi.map(|v| v + half - INTO_WALL))) else { return true };
         let at = |t: f32| add(a, scale(sub(b, a), t));
         let side = 3 - d.axis - d.depth;
         let in_other = |q: V3| self.ducts.iter().enumerate().any(|(j, o)| j != i && (0..3).all(|k| q[k] >= o.lo[k] - 1.0 && q[k] <= o.hi[k] + 1.0));
-        let within = |q: V3, floor: f32| d.height(q) >= floor + half - TOLERANCE && d.height(q) <= d.top - half + TOLERANCE;
+        let within = |q: V3, floor: f32| d.height(q) >= floor + half - INTO_WALL && d.height(q) <= d.top - half + INTO_WALL;
         let Some((u0, u1)) = segment_in_box(a, b, (d.lo.map(|v| v - 1e-3), d.hi.map(|v| v + 1e-3))) else {
             // Away from it, out of a slot in whose mouth it begins or ends.
             let mouth = |q: V3| {
@@ -2862,16 +2863,24 @@ impl Space {
     }
 
     /// A piece `way` of a route, moved aside from the way along `points`, runs no deeper into the fingers of the duct walls
-    /// than that does where it goes through them.
-    pub(super) fn keeps_to_slots(&self, way: &[V3], points: &[V3], half: f32) -> bool {
+    /// than that does where it goes through them, and stays in the slot one of the control points `at` lies in.
+    pub(super) fn keeps_to_slots(&self, way: &[V3], points: &[V3], at: &[V3], half: f32) -> bool {
         let into = |i: usize, along: f32| {
             let (d, (finger, step)) = (&self.ducts[i], self.fingers(i));
             if step > 0.0 { ((along - super::manual::slot_near(d.hi[d.axis] - d.lo[d.axis], along)).abs() + half - (step - finger) / 2.0).max(0.0) } else { 0.0 }
         };
+        // The control point lies in this wall, at the place `along`.
+        let set = |i: usize, face: usize, along: f32| {
+            let (d, (_, step)) = (&self.ducts[i], self.fingers(i));
+            let side = 3 - d.axis - d.depth;
+            let deep = |q: V3| if face.is_multiple_of(2) { q[side] - d.lo[side] } else { d.hi[side] - q[side] };
+            at.iter().any(|q| (-1.0..=d.base + 1.0).contains(&deep(*q)) && (q[d.axis] - d.lo[d.axis] - along).abs() < step / 2.0)
+        };
         let was = self.through_walls(points);
         self.through_walls(way).into_iter().all(|(i, face, along)| {
             let there = was.iter().filter(|w| (w.0, w.1) == (i, face)).min_by(|a, b| (a.2 - along).abs().total_cmp(&(b.2 - along).abs()));
-            there.is_none_or(|w| into(i, along) <= into(i, w.2) + 0.05)
+            let same = |w: f32| (along - w).abs() < self.fingers(i).1 / 2.0;
+            there.is_none_or(|w| into(i, along) <= into(i, w.2) + INTO_WALL && (same(w.2) || !set(i, face, w.2)))
         })
     }
 

@@ -7,6 +7,7 @@
 //! ([`tie_points`]); its ways lie in a square of as many lanes as run through it at
 //! once and keep their places round its corners.
 
+use super::grid::INTO_WALL;
 use super::{Class, RoutedItem};
 use crate::parts::vec3::{add, cross, dist, dot, fillet_each, length, norm, segment_in_box, segments_closest, sub, V3};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -502,6 +503,21 @@ fn run_inside(a: V3, b: V3, half: f32, lain: &[(V3, V3, f32)]) -> f32 {
         (whole(to) - whole(from)).max(0.0)
     };
     lain.iter().map(in_one).sum::<f32>() * length(d)
+}
+
+/// Whether the stretch from `a` to `b` of a way `half` as thick runs along the cable duct `c` in one of its side walls.
+fn in_side_wall(c: &Channel, a: V3, b: V3, half: f32) -> bool {
+    let d = norm(sub(b, a));
+    let side = |k: usize| c.floor[k].abs() < 0.5 && d[k].abs() < 0.5;
+    let reaches = |q: V3, k: usize| (q[k] + half - c.inside.1[k]).max(c.inside.0[k] - (q[k] - half));
+    dist(a, b) > 4.0 * c.wall && (0..3).any(|k| side(k) && [a, b].iter().all(|q| (INTO_WALL..c.wall + 2.0 * half).contains(&reaches(*q, k))))
+}
+
+/// How much (mm) of the way `p`, `half` as thick, runs along one of the cable ducts `channels` in a side wall of it.
+pub(super) fn along_walls(channels: &[Channel], p: &[V3], half: f32) -> f32 {
+    let there = |c: &Channel, x: V3| (0..3).all(|k| x[k] >= c.inside.0[k] - c.wall - 1.0 && x[k] <= c.inside.1[k] + c.wall + 1.0);
+    let walled = |s: &&[V3]| channels.iter().any(|c| there(c, scale(add(s[0], s[1]), 0.5)) && in_side_wall(c, s[0], s[1], half));
+    p.windows(2).filter(walled).map(|s| dist(s[0], s[1])).sum()
 }
 
 /// The lanes in the cable duct `c` for the stretch from `a` to `b` of a way `half` as thick: how far beside its place each lies,

@@ -1056,6 +1056,35 @@ fn wires_laid_by_hand_through_one_slot_stay_in_it() {
     }
 }
 
+/// Wires that turn back at one place in a cable duct do so within it, at right angles and beside each other.
+#[test]
+fn wires_that_turn_back_at_one_place_stay_in_the_duct() {
+    for x in [247.0, 347.0] {
+        let mut prj = demo_project();
+        let keys = ["-Q1:6|-K1:5", "-Q1:4|-K1:3", "-Q1:2|-K1:1"];
+        for key in keys {
+            led_through(&mut prj, key, &[(x, 269.0)]);
+        }
+        let an = Analysis::build(&prj);
+        let e = &prj.layout.enclosures[0];
+        let duct = e.items.iter().find(|i| i.kind == ItemKind::Duct && i.w > i.h && i.y == 250.0).unwrap();
+        let top = panel::face_point(e, Face::Plate, [duct.x, duct.y, 0.0])[1];
+        let item = |key: &str| an.routing.item(key).unwrap();
+        for (n, key) in keys.into_iter().enumerate() {
+            let it = item(key);
+            assert_eq!(it.control_error, None, "{key} at {x}");
+            for s in it.points.windows(2).filter(|s| (s[1][0] - s[0][0]).abs() > 50.0) {
+                let within = |y: f32| y - it.diameter / 2.0 > top && y + it.diameter / 2.0 < top + duct.h;
+                assert!((s[1][1] - s[0][1]).abs() < 0.5 && within(s[0][1]), "{key} at {x}: {:?}", it.points);
+            }
+            for other in &keys[..n] {
+                let shared = beside(it, item(other), 0.9 * it.diameter);
+                assert!(shared < 0.1, "{key} runs {shared} of its way inside {other} at {x}");
+            }
+        }
+    }
+}
+
 /// Several wires through one place on the floor of a cable duct share it and stay in the duct.
 #[test]
 fn wires_through_the_same_place_in_a_duct_stay_in_it() {
