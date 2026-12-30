@@ -289,6 +289,13 @@ abgelehnt und nennt sie. Befehle: `replace_in_structure`, `upper_case_structure`
 Die Tabelle zeigt neben einem umbenannten Kennzeichen, wie es hieß, als die Tabelle es
 zuerst zeigte. Eine Beschreibung kann mehrere Zeilen haben (Enter).
 
+**Ein anderes Kennzeichen für die Seiten eines Knotens.** Im Fenster Seiten, nach Struktur geordnet, gibt ein
+Doppelklick auf einen Knoten oder *Umbenennen…* in seinem Menü den Seiten darunter ein anderes Kennzeichen, mit den
+Funktionen darauf; der Rest des Projekts behält das alte. Ein Betriebsmittel, das auch auf anderen Seiten
+Funktionen hat, wird getrennt: Diese behalten ihr Kennzeichen. Mit *Auch Funktionen auf anderen Seiten* kommt es als
+Ganzes mit. Der Dialog zeigt vorher, was sich ändert, und führt Betriebsmittel, deren neues Kennzeichen es schon
+gibt, nur auf Wunsch zusammen. Befehl: `rename_page_structure`.
+
 **Beschreibungen in mehreren Sprachen.** Die Beschreibungen der Kennzeichen und der Codes der Dokumentart sind
 Texte des Projekts: Das Wörterbuch (*Projektdaten › Projektsprachen…*) listet und übersetzt sie, und ein Export in
 einer anderen Sprache schreibt sie in dieser, in Schriftfeldern und Auswertungen.

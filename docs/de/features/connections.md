@@ -238,6 +238,11 @@ Kabeldimensionierung in Fuß statt in Metern an. Die Kabel behalten ihre Längen
 Auswertungsformular findet die Längenspalte in beiden Einheiten. Die Stückliste, die Tabellen, eigene
 Auswertungsdefinitionen und die Befehle bleiben bei Metern.
 
+*Länge bekannt* im Kontextmenü eines Kabels im Kabelnavigator (`set_cable --cable -W1 --length 12 --fixed_length true`) behält
+die eingetragene Länge, z. B. die eines fertig gekauften Kabels: *Schnittlängen übernehmen* der *Feldverdrahtung*
+(`field_plan --apply true`) und *Kabellängen schreiben* der Gebäudeinstallation lassen sie stehen. Die Prüfung *Feldverdrahtung* meldet eine
+bekannte Länge, die kürzer ist als der geplante Weg mit seinen Abgängen und Reserven, und ein so markiertes Kabel ohne Länge.
+
 Bei einem Kabel mit Artikel vergleicht der Kabelnavigator die Adern mit denen, die der Artikel nennt: Eine Ader mit dem
 Vermerk *nicht im Artikel* hat der Artikel nicht, und eine Zeile unter den Adern nennt die des Artikels, die dem Kabel
 fehlen. Ist der Artikel unbekannt oder nennt er keine Adern, sagt die Zeile, dass nichts geprüft wurde. `list_cable_cores`
@@ -249,6 +254,8 @@ Ansichten lesen ihn als `cable.alternative_cross_section`. Das Kabel in Kurzform
 (`4G1.5 mm²` mit einem Schutzleiter, sonst `4x1.5 mm²`), `cable.type_size` mit dem Typ davor, sofern der Typ die Größe nicht schon
 nennt, sowie `cable.size_length` und `cable.type_size_length` mit der Länge in der Einheit der Kabellängen. Ohne Adern oder ohne
 Querschnitt bleibt die Größe leer.
+Die Prüfung *Alternativer Querschnitt der Kabel* nennt ein Paar, das mehr als eine AWG-Größe auseinanderliegt, etwa `16 AWG` neben
+`2.5 mm²`; ein Wert, der keine einzelne Größe ist, wird als nicht geprüft gemeldet.
 
 Die *Bemessungsspannung* eines Kabels ist die seines Artikels oder die im Fenster *Kabel* eingetragene (`set_cable --voltage "300/500 V"`);
 von zwei Werten zählt der zwischen den Leitern. Die Wahl eines anderen Artikels, der eine Spannung nennt, löscht den Eintrag. Die Prüfung
@@ -274,6 +281,14 @@ passenden Adern dieses Kabels mit seinem Querschnitt; das neue Kabel hat nur die
 noch seinen Typ. Eine Verbindung, zu der keine Ader passt, erhält keine, und die Prüfung der Definitionslinie nennt sie.
 Über Leitungen eines Kabels gezeichnet, gehört die Linie zu diesem Kabel und gibt dessen freie Adern den anderen
 Verbindungen.
+
+Eine Kabeldefinitionslinie kann einen *Schirm* zeichnen. Mit einem Namen in ihren Eigenschaften ist er der Schirm dieses
+Namens am Kabel (`show_shield --page 1 --id 42 --name S1`): Ein neuer umfasst die Adern, die die Linie kreuzt, und eine
+weitere Linie mit demselben Namen, auch auf einer anderen Seite, zeigt denselben Schirm und fügt die Adern hinzu, die sie
+kreuzt. Ein anderer Name ist ein anderer Schirm; an der einzigen Linie eingegeben, die einen Schirm zeigt, benennt er ihn um. Der
+Name steht vor dem Anfang der Linie. Eine gekürzte Linie nimmt dem Schirm keine Ader. Die Prüfung der Kabeladern
+meldet einen Namen, zu dem das Kabel keinen Schirm hat, und eine gekreuzte Ader, die der Schirm nicht umfasst; der Befehl
+`show_shield` mit demselben Namen fügt die Ader hinzu.
 
 **Aderpaare** im selben Menü legt fest, welche Adern miteinander verseilt sind: paarweise oder in Sternvierern, in der Reihenfolge
 der Adern, ohne den Schutzleiter. Die Eingabe der Adern als `2x2x0.5` tut es auch, ebenso ein Kabelartikel, dessen Daten sie nennen

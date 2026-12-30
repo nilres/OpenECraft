@@ -1016,7 +1016,8 @@ The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`ca
 connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`
 `all`, `group` with the `cores` it covers, `external`, or `none` for a cable without a shield)
 and `remove_shield` edit the shields, and `list_cable_cores` lists cores and shields with their
-IDs and ends. The shield over all cores, or one of extent `none`, tells whether the cable is
+IDs and ends, and the definition lines of the cable (`lines`). `show_shield` (`page`, `id` of a definition line, `name`) draws
+the shield of that name at the line, `shown` false takes it off. The shield over all cores, or one of extent `none`, tells whether the cable is
 shielded and where its shield is connected (`set_cable_shield` writes it); without one the type
 and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
 connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
@@ -1427,6 +1428,14 @@ address where the macro has another one now). `set_symbol_inputs` refuses an inp
 in, or releases them, and returns the `ids` it has then and how many `changed`. `remove_macro_boxes` (`macro_box`, `name` or `all`)
 removes boxes and leaves their items; it returns the ids `removed` and how many stay on released pages (`locked`).
 
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) changes the data a macro box holds; what is not given
+stays. `define_macro_box`, `make_macro` and `define_macro` take the same, `list_macro_boxes` gives them. In the JSON of a macro they are in
+`data` (`version`, `source_project`, `reference`), left out when empty; a box whose macro has another `version` is outdated.
+
+`set_macro_update_scheme` keeps a scheme of the macro boxes an update takes (`macros`, `pages`: lists of names with `*` and `?`, empty: all;
+`new_version`: only macros with another version), a library item of the kind `macro_update_scheme`; `list_macro_update_schemes` lists them
+with `boxes`, how many boxes their names fit. `update_macro` with `scheme` updates only those of its boxes the scheme takes.
+
 `define_macro` also takes `components`, the macros a macro contains, in an `items` array
 with `key`, `macro`, `count`, `enable`, `values` and `structure`; `macro` then has to be the
 library with their macros, unless the project keeps them. `show_component_tree` resolves
@@ -1810,7 +1819,7 @@ The command `field_edit_segment` (plugin `field`; `segment`, and optionally `a`,
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `standard` (`general`, or the
 standard of the project that holds it), `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `panel_label_scheme`, `address_scheme`, `member_numbering`, `plc_numbering_scheme`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `panel_label_scheme`, `address_scheme`, `member_numbering`, `macro_update_scheme`, `plc_numbering_scheme`; another name is an error that
 lists these.
 
 `pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the

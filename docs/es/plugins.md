@@ -1057,7 +1057,8 @@ Los conductores de un cable llevan conexiones por su clave (hoja de ruta 2.29): 
 queda libre) rechaza una conexión que lleva otro conductor, `set_core_spare` marca un
 conductor de reserva, `add_shield` (`extent` `all`, `group` con los `cores` que cubre,
 `external` o `none` para un cable sin pantalla) y `remove_shield` editan las pantallas, y
-`list_cable_cores` lista conductores y pantallas con sus ID y extremos. La pantalla sobre todos
+`list_cable_cores` lista conductores y pantallas con sus ID y extremos, y las líneas de definición del cable (`lines`). `show_shield` (`page`, `id` de una
+línea de definición, `name`) dibuja la pantalla de ese nombre en la línea, `shown` false la quita. La pantalla sobre todos
 los conductores, o una de extensión `none`, indica si el cable está apantallado y dónde se
 conecta su pantalla (`set_cable_shield` la escribe); sin ella lo indican el tipo y el bus del
 cable. `add_shield` con lo contrario de esa pantalla la cambia en lugar de añadir otra. `shielded` y `shield_ends` de un archivo anterior pasan a ser esa pantalla. Un cable pegado no lleva ninguna conexión. La comprobación `cable_cores`
@@ -1511,6 +1512,15 @@ macro, sacándolos de otra en la que estén, o los libera, y devuelve los `ids` 
 `remove_macro_boxes` (`macro_box`, `name` o `all`) elimina cajas y deja sus elementos; devuelve los identificadores `removed` y
 cuántas se conservan en páginas liberadas (`locked`).
 
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) cambia los datos de una caja de macro; lo que no se indica
+se conserva. `define_macro_box`, `make_macro` y `define_macro` toman los mismos, `list_macro_boxes` los da. En el JSON de una macro están en `data`
+(`version`, `source_project`, `reference`), omitidos si están vacíos; una caja cuya macro tiene otra `version` está anticuada.
+
+`set_macro_update_scheme` guarda un esquema de las cajas de macro que toma una actualización (`macros`, `pages`: listas de nombres con `*` y
+`?`, vacías: todo; `new_version`: solo macros con otra versión), un elemento de biblioteca del tipo `macro_update_scheme`;
+`list_macro_update_schemes` los lista con `boxes`, el número de cajas con las que coinciden sus nombres. `update_macro` con `scheme`
+actualiza solo las de sus cajas que toma el esquema.
+
 `define_macro` toma también `components`, las macros que contiene una macro, en una matriz
 `items` con `key`, `macro`, `count`, `enable`, `values` y `structure`; `macro` tiene que ser
 entonces la biblioteca con sus macros, salvo que el proyecto las conserve.
@@ -1930,7 +1940,7 @@ El comando `field_edit_segment` (plugin `field`; `segment` y, opcionalmente, `a`
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con
 `standard` (`general`, o la norma del proyecto que lo contiene), `kind`,
-`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `panel_label_scheme`, `address_scheme`, `member_numbering`, `plc_numbering_scheme`; otro
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `panel_label_scheme`, `address_scheme`, `member_numbering`, `macro_update_scheme`, `plc_numbering_scheme`; otro
 nombre es un error que los enumera.
 
 `pin_library_revision` (`kind`, `key`; `unpin` lo quita) fija un elemento de biblioteca en la

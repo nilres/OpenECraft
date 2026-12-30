@@ -200,6 +200,7 @@ DRAFT	LUONNOS
 DWG drawing	DWG-piirustus
 DXF drawing	DXF-piirustus
 Dark	Tumma
+Data	Tiedot
 Data portal	Dataportaali
 Data type	Tietotyyppi
 Datasheet	Tietolehti
@@ -541,6 +542,7 @@ Name of the copy	Kopion nimi
 Name of the plot, e.g. the cadastral parcel	Tontin nimi, esim. kiinteistötunnus
 Name of the point, e.g. a survey point	Pisteen nimi, esim. mittapiste
 Name of the scheme	Mallin nimi
+Name of the shield	Suojan nimi
 Name of the template	Mallin nimi
 Name of the title block	Nimiön nimi
 Name of the title block (one of the project's own is replaced)	Nimiön nimi (projektin oma vastaava korvataan)
@@ -561,6 +563,7 @@ No PLC is linked to the simulation	Simulaatioon ei ole liitetty logiikkaa (PLC)
 No PLC named {}	Logiikkaa (PLC) nimeltä {} ei löydy
 No Vault item matches a part of the project	Mikään Vault-nimike ei vastaa projektin osaa
 No building named {}	Rakennusta nimeltä {} ei löydy
+No cable definition {}	Kaapelimääritystä {} ei ole
 No cable {}	Ei kaapelia {}
 No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt

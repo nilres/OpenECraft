@@ -255,6 +255,12 @@ full name is refused and names them. Commands: `replace_in_structure`, `upper_ca
 The table shows beside a renamed identifier what it was called when the table
 first showed it. A description can have several lines (Enter).
 
+**Another identifier for the pages of a node.** In the Pages pane, listed by structure, a double-click on a node
+or *Rename…* in its menu gives the pages below it another identifier, with the functions on them; the rest of
+the project keeps the old one. A device that also has functions on other pages is separated: they keep their tag.
+With *Functions on other pages too* it goes along as a whole. The dialog shows what changes before, and joins
+devices whose new tag exists already only on request. Command: `rename_page_structure`.
+
 **Descriptions in several languages.** The descriptions of the identifiers and of the codes of the document kind
 are texts of the project: the dictionary (*Project data › Project languages…*) lists and translates them, and an
 export in another language writes them in it, in title blocks and reports.

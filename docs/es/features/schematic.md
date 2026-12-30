@@ -287,6 +287,13 @@ las nombra. Comandos: `replace_in_structure`, `upper_case_structure`, `paste_str
 La tabla muestra junto a un identificador renombrado cómo se llamaba cuando la tabla lo
 mostró por primera vez. Una descripción puede tener varias líneas (Intro).
 
+**Otro identificador para las páginas de un nodo.** En el panel Páginas, ordenado por estructura, un doble clic en un
+nodo o *Renombrar…* en su menú da a las páginas que contiene otro identificador, con las funciones que hay en ellas;
+el resto del proyecto conserva el antiguo. Un dispositivo que también tiene funciones en otras páginas se separa:
+estas conservan su identificador. Con *También las funciones en otras páginas* pasa entero. El diálogo muestra
+antes lo que cambia y solo une a petición los dispositivos cuyo nuevo identificador ya existe. Comando:
+`rename_page_structure`.
+
 **Descripciones en varios idiomas.** Las descripciones de los identificadores y de los códigos del tipo de
 documento son textos del proyecto: el diccionario (*Datos de proyecto › Idiomas del proyecto…*) las lista y las
 traduce, y una exportación en otro idioma las escribe en él, en cajetines e informes.

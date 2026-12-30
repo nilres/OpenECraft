@@ -144,6 +144,7 @@ impl App {
             PageAction::Lock(target, false) => self.remote.lock(vec![target]),
             PageAction::Table => self.open_table(openecraft_core::tables::TableKind::Pages, ""),
             PageAction::Section(a) => self.section_action(ctx, a),
+            PageAction::Rename(draft) => self.rename_pages = Some(*draft),
             PageAction::Run(i, cmd) => {
                 self.goto_page(i, 0);
                 self.run(ctx, cmd);
