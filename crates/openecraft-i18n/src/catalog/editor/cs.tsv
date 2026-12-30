@@ -559,6 +559,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Klikněte na jeho místo v situačním plánu
 Click where the air-termination rods go on the roofs in the site plan	Klikněte v situačním plánu, kde stojí jímací tyče na střechách
 Click where the earth rods go in the site plan	Klikněte v situačním plánu, kde jsou tyčové zemniče
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Klikněte na místo první kopie: další následují ve stejné vzdálenosti · Esc nebo pravé tlačítko zruší
 Click where the macro {} goes	Klikněte, kam patří makro {}
 Click where the middle of a freestanding PV array goes in the site plan	Klikněte v situačním plánu, kde je střed pozemního FV pole
 Click where the middle of a freestanding PV array goes · Esc: stop	Klikněte, kde je střed pozemního FV pole · Esc: konec
@@ -872,6 +873,7 @@ Disconnection of distribution circuits	Odpojení distribučních obvodů
 Disconnection of final circuits	Odpojení koncových obvodů
 Distance	Vzdálenost
 Distance from devices, rails and busbars	Vzdálenost od přístrojů, lišt a přípojnic
+Distance in mm	Vzdálenost v mm
 Distance of signals and fluids from power	Vzdálenost signálů a tekutin od silových obvodů
 Distance of the opening from the left end of the wall, seen from inside the room	Vzdálenost otvoru od levého konce stěny při pohledu z místnosti
 Distance of the points	Vzdálenost bodů
@@ -2228,6 +2230,7 @@ Place in the site plan	Umístit v situačním plánu
 Place text	Umístit text
 Place the georeferenced point everything is measured from	Umístit georeferencovaný bod, od kterého se vše měří
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umístěte georeferencovaný bod zařízení do situačního plánu; jeho souřadnice se zadávají v panelu Budovy, každý bod se pak měří od něj
+Place with the mouse	Umístit myší
 Placed by hand	Umístěno ručně
 Placed by hand; choosing a side places them anew.	Umístěno ručně; volba strany je umístí znovu.
 Placed here: {}	Zde umístěno: {}

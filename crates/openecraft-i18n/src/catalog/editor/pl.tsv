@@ -559,6 +559,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Kliknij jego miejsce na planie sytuacyjnym
 Click where the air-termination rods go on the roofs in the site plan	Kliknij na planie sytuacyjnym, gdzie stoją iglice odgromowe na dachach
 Click where the earth rods go in the site plan	Kliknij na planie sytuacyjnym, gdzie są uziomy pionowe
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Kliknij miejsce pierwszej kopii: następne będą w tej samej odległości · Esc lub prawy przycisk anuluje
 Click where the macro {} goes	Kliknij, gdzie ma się znaleźć makro {}
 Click where the middle of a freestanding PV array goes in the site plan	Kliknij na planie sytuacyjnym, gdzie ma być środek naziemnego pola PV
 Click where the middle of a freestanding PV array goes · Esc: stop	Kliknij, gdzie ma być środek naziemnego pola PV · Esc: zakończ
@@ -872,6 +873,7 @@ Disconnection of distribution circuits	Wyłączenie obwodów rozdzielczych
 Disconnection of final circuits	Wyłączenie obwodów odbiorczych
 Distance	Odległość
 Distance from devices, rails and busbars	Odległość od urządzeń, szyn i szyn zbiorczych
+Distance in mm	Odległość w mm
 Distance of signals and fluids from power	Odległość sygnałów i płynów od obwodów mocy
 Distance of the opening from the left end of the wall, seen from inside the room	Odległość otworu od lewego końca ściany, patrząc z wnętrza pomieszczenia
 Distance of the points	Odstęp między punktami
@@ -2229,6 +2231,7 @@ Place in the site plan	Umieść na planie sytuacyjnym
 Place text	Umieść tekst
 Place the georeferenced point everything is measured from	Umieść punkt georeferencyjny, od którego wszystko jest mierzone
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umieść punkt georeferencyjny instalacji na planie sytuacyjnym; jego współrzędne wpisz w panelu Budynki, każdy punkt jest od niego mierzony
+Place with the mouse	Umieść myszą
 Placed by hand	Umieszczone ręcznie
 Placed by hand; choosing a side places them anew.	Umieszczone ręcznie; wybór strony umieszcza je na nowo.
 Placed here: {}	Umieszczone tutaj: {}

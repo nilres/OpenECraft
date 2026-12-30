@@ -559,6 +559,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Clicca nella sua posizione nella planimetria
 Click where the air-termination rods go on the roofs in the site plan	Fare clic nella planimetria dove vanno le aste di captazione sui tetti
 Click where the earth rods go in the site plan	Fare clic nella planimetria dove vanno i picchetti
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Fai clic dove va la prima copia: le altre seguono alla stessa distanza · Esc o clic destro per annullare
 Click where the macro {} goes	Fai clic dove va la macro {}
 Click where the middle of a freestanding PV array goes in the site plan	Fare clic nella planimetria dove va il centro di un campo FV a terra
 Click where the middle of a freestanding PV array goes · Esc: stop	Fare clic dove va il centro di un campo FV a terra · Esc: fine
@@ -872,6 +873,7 @@ Disconnection of distribution circuits	Interruzione dei circuiti di distribuzion
 Disconnection of final circuits	Interruzione dei circuiti terminali
 Distance	Distanza
 Distance from devices, rails and busbars	Distanza da dispositivi, guide e sbarre
+Distance in mm	Distanza in mm
 Distance of signals and fluids from power	Distanza di segnali e fluidi dalla potenza
 Distance of the opening from the left end of the wall, seen from inside the room	Distanza dell'apertura dall'estremità sinistra della parete, vista dall'interno del locale
 Distance of the points	Distanza dei punti
@@ -2228,6 +2230,7 @@ Place in the site plan	Posiziona nella planimetria
 Place text	Posiziona testo
 Place the georeferenced point everything is measured from	Posiziona il punto georeferenziato da cui si misura tutto
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Posiziona il punto georeferenziato dell'impianto nella planimetria; le sue coordinate vanno nel riquadro Edifici, ogni punto si misura da esso
+Place with the mouse	Posiziona con il mouse
 Placed by hand	Posizionato a mano
 Placed by hand; choosing a side places them anew.	Posizionati manualmente; scegliere un lato li posiziona di nuovo.
 Placed here: {}	Posizionato qui: {}

@@ -1065,6 +1065,9 @@ impl App {
         if let Some(req) = out.place_function {
             self.place_function(&ctx, req);
         }
+        if let Some(c) = out.place_copies {
+            self.multiple_copy(&ctx, c.items, c.count, (c.by.x, c.by.y));
+        }
         if let Some((number, at)) = out.dropped_part {
             self.drop_part(&ctx, page, number, at);
         }

@@ -767,6 +767,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Napsauta sen kohtaa asemapiirroksessa
 Click where the air-termination rods go on the roofs in the site plan	Napsauta asemapiirroksessa kohtia, joihin ukkosenjohdatintangot tulevat katoille
 Click where the earth rods go in the site plan	Napsauta asemapiirroksessa kohtia, joihin maadoitussauvat tulevat
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Napsauta ensimmäisen kopion paikkaa: muut seuraavat samalla etäisyydellä · Esc tai hiiren oikea painike peruuttaa
 Click where the macro {} goes	Napsauta kohtaa, johon makro {} tulee
 Click where the middle of a freestanding PV array goes in the site plan	Napsauta asemapiirroksessa kohtaa, johon maa-asennetun aurinkopaneelikentän keskikohta tulee
 Click where the middle of a freestanding PV array goes · Esc: stop	Napsauta kohtaa, johon maa-asennetun aurinkopaneelikentän keskikohta tulee · Esc: lopeta
@@ -1166,6 +1167,7 @@ Disconnection of final circuits	Ryhmäjohtojen poiskytkentä
 Display unit; values are stored in SI	Näyttöyksikkö; arvot tallennetaan SI-yksiköissä
 Distance	Etäisyys
 Distance from devices, rails and busbars	Etäisyys laitteista, kiskoista ja kokoojakiskoista
+Distance in mm	Etäisyys (mm)
 Distance of signals and fluids from power	Signaalien ja fluidien etäisyys teholinjoista
 Distance of the opening from the left end of the wall, seen from inside the room	Aukon etäisyys seinän vasemmasta päästä tilan sisältä katsottuna
 Distance of the points	Pisteiden väli
@@ -2856,6 +2858,7 @@ Place text	Sijoita teksti
 Place the georeferenced point everything is measured from	Sijoita georeferoitu piste, josta kaikki mitataan
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Sijoita laitoksen georeferoitu piste asemapiirrokseen; sen koordinaatit annetaan Rakennukset-paneelissa, ja jokainen piste mitataan siitä
 Place the part	Sijoita osa
+Place with the mouse	Sijoita hiirellä
 Placed by hand	Sijoitettu käsin
 Placed by hand; choosing a side places them anew.	Sijoitettu käsin; puolen valinta sijoittaa ne uudelleen.
 Placed here: {}	Sijoitettu tähän: {}

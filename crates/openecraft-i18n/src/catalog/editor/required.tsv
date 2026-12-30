@@ -871,6 +871,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Im Lageplan an seine Stelle klicken	Cliquer à son emplacement sur le plan de masse	Haga clic en su posición en el plano de situación
 Click where the air-termination rods go on the roofs in the site plan	Im Lageplan klicken, wo die Fangstangen auf den Dächern stehen	Cliquer dans le plan de situation à l'emplacement des tiges captrices sur les toits	Haga clic en el plano de situación donde van las puntas captadoras en los tejados
 Click where the earth rods go in the site plan	Im Lageplan klicken, wo die Tiefenerder stehen	Cliquer dans le plan de situation à l'emplacement des piquets de terre	Haga clic en el plano de situación donde van las picas de tierra
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Klicken, wo die erste Kopie hinkommt: die weiteren folgen im gleichen Abstand · Esc oder Rechtsklick bricht ab	Cliquer à l'endroit de la première copie : les autres suivent à la même distance · Échap ou clic droit pour annuler	Haga clic donde va la primera copia: las demás siguen a la misma distancia · Esc o clic derecho para cancelar
 Click where the macro {} goes	Klicken, wo das Makro {} hin soll	Cliquez à l'emplacement de la macro {}	Haga clic donde va la macro {}
 Click where the middle of a freestanding PV array goes in the site plan	Im Lageplan klicken, wo die Mitte einer Freiflächenanlage liegt	Cliquer sur le plan de masse à l'emplacement du milieu d'un champ au sol	Haga clic en el plano de situación donde va el centro de un campo sobre suelo
 Click where the middle of a freestanding PV array goes · Esc: stop	Klicken, wo die Mitte einer Freiflächenanlage liegt · Esc: beenden	Cliquer à l'emplacement du milieu d'un champ au sol · Échap : arrêter	Haga clic donde va el centro de un campo sobre suelo · Esc: terminar
@@ -1330,6 +1331,7 @@ Display languages	Anzeigesprachen	Langues d'affichage	Idiomas de visualización
 Display unit; values are stored in SI	Anzeigeeinheit; die Werte werden in SI gespeichert	Unité d'affichage ; les valeurs sont enregistrées en SI	Unidad de visualización; los valores se guardan en SI
 Distance	Abstand	Distance	Distancia
 Distance from devices, rails and busbars	Abstand zu Geräten, Schienen und Sammelschienen	Distance aux appareils, rails et jeux de barres	Distancia a aparatos, carriles y barras colectoras
+Distance in mm	Abstand in mm	Distance en mm	Distancia en mm
 Distance of signals and fluids from power	Abstand von Signalen und Fluiden zur Energie	Distance des signaux et fluides à la puissance	Distancia de señales y fluidos a la potencia
 Distance of the opening from the left end of the wall, seen from inside the room	Abstand der Öffnung vom linken Ende der Wand, vom Raum aus gesehen	Distance de l'ouverture depuis l'extrémité gauche du mur, vue de l'intérieur de la salle	Distancia de la abertura desde el extremo izquierdo de la pared, vista desde dentro de la sala
 Distance of the points	Abstand der Punkte	Distance entre les points	Distancia entre los puntos
@@ -3225,6 +3227,7 @@ Place text	Text platzieren	Placer un texte	Colocar texto
 Place the georeferenced point everything is measured from	Den georeferenzierten Punkt setzen, von dem aus alles gemessen wird	Placer le point géoréférencé à partir duquel tout est mesuré	Colocar el punto georreferenciado desde el que se mide todo
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Den georeferenzierten Punkt der Anlage im Lageplan setzen; seine Koordinaten kommen in den Bereich Gebäude, jeder Punkt wird dann von ihm aus gemessen	Placer le point géoréférencé de l'installation sur le plan de masse ; ses coordonnées se saisissent dans le volet Bâtiments, chaque point est alors mesuré depuis lui	Colocar el punto georreferenciado de la instalación en el plano de situación; sus coordenadas se introducen en el panel Edificios y cada punto se mide desde él
 Place the part	Artikel platzieren	Placer l'article	Colocar el artículo
+Place with the mouse	Mit der Maus platzieren	Placer avec la souris	Colocar con el ratón
 Placed by hand	Von Hand platziert	Placé à la main	Colocado a mano
 Placed by hand; choosing a side places them anew.	Von Hand platziert; die Wahl einer Lage platziert sie neu.	Placés manuellement ; choisir un côté les replace.	Colocados a mano; elegir un lado los vuelve a colocar.
 Placed here: {}	Hier platziert: {}	Placé ici : {}	Colocado aquí: {}

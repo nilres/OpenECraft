@@ -559,6 +559,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Klik op de plek in de situatietekening
 Click where the air-termination rods go on the roofs in the site plan	Klik in de situatietekening waar de opvangstaven op de daken komen
 Click where the earth rods go in the site plan	Klik in de situatietekening waar de aardpennen komen
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Klik waar de eerste kopie komt: de andere volgen op dezelfde afstand · Esc of rechtsklik annuleert
 Click where the macro {} goes	Klik waar macro {} moet komen
 Click where the middle of a freestanding PV array goes in the site plan	Klik in de situatietekening waar het midden van een vrijstaand PV-veld komt
 Click where the middle of a freestanding PV array goes · Esc: stop	Klik waar het midden van een vrijstaand PV-veld komt · Esc: stoppen
@@ -872,6 +873,7 @@ Disconnection of distribution circuits	Uitschakeling van verdeelstroomkringen
 Disconnection of final circuits	Uitschakeling van eindgroepen
 Distance	Afstand
 Distance from devices, rails and busbars	Afstand tot apparaten, rails en stroomrails
+Distance in mm	Afstand in mm
 Distance of signals and fluids from power	Afstand van signalen en fluïda tot vermogen
 Distance of the opening from the left end of the wall, seen from inside the room	Afstand van de opening tot het linkeruiteinde van de wand, gezien vanuit de ruimte
 Distance of the points	Afstand van de punten
@@ -2228,6 +2230,7 @@ Place in the site plan	In de situatietekening plaatsen
 Place text	Tekst plaatsen
 Place the georeferenced point everything is measured from	Het gegeorefereerde punt plaatsen van waaruit alles wordt gemeten
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Het gegeorefereerde punt van de installatie in de situatietekening plaatsen; de coördinaten komen in het venster Gebouwen, elk punt wordt ervandaan gemeten
+Place with the mouse	Met de muis plaatsen
 Placed by hand	Handmatig geplaatst
 Placed by hand; choosing a side places them anew.	Handmatig geplaatst; een kant kiezen plaatst ze opnieuw.
 Placed here: {}	Hier geplaatst: {}

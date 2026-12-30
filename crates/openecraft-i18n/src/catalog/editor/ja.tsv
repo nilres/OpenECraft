@@ -546,6 +546,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	配置図でその位置をクリックします
 Click where the air-termination rods go on the roofs in the site plan	配置図で屋根の上の突針の位置をクリックします
 Click where the earth rods go in the site plan	配置図で接地棒の位置をクリックします
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	最初のコピーの位置をクリック: 残りは同じ距離で続きます · Esc または右クリックでキャンセル
 Click where the macro {} goes	マクロ {} を配置する場所をクリックします
 Click where the middle of a freestanding PV array goes in the site plan	配置図で野立てPVアレイの中心の位置をクリックします
 Click where the middle of a freestanding PV array goes · Esc: stop	野立てPVアレイの中心の位置をクリック · Esc：終了
@@ -847,6 +848,7 @@ Disconnection of distribution circuits	分岐回路の遮断
 Disconnection of final circuits	最終回路の遮断
 Distance	距離
 Distance from devices, rails and busbars	デバイス、レール、ブスバーからの距離
+Distance in mm	距離 (mm)
 Distance of signals and fluids from power	信号と流体の動力からの距離
 Distance of the opening from the left end of the wall, seen from inside the room	部屋の内側から見た、壁の左端から開口部までの距離
 Distance of the points	点の間隔
@@ -2162,6 +2164,7 @@ Place in the site plan	配置図に配置
 Place text	テキストを配置
 Place the georeferenced point everything is measured from	すべての測定の基準となるジオリファレンス点を配置します
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	設備のジオリファレンス点を配置図に配置します。座標は建物ペインで入力し、すべての点はそこから測定されます
+Place with the mouse	マウスで配置
 Placed by hand	手動で配置
 Placed by hand; choosing a side places them anew.	手動で配置済み。側を選ぶと配置し直します。
 Placed here: {}	ここに配置: {}

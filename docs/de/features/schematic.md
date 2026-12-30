@@ -435,7 +435,8 @@ Koordinatenfeld in der Statusleiste (`x y` vom Basispunkt oder `@dx dy` relativ 
 Punkt, `@Länge<Winkel` in Grad, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs, im leeren Feld beendet sie die Form); *Start ›
 Ausrichten* (Kanten oder Mitten), *Verteilen* (gleichmäßig, horizontal oder vertikal),
 *Auswahl verschieben um…* und *Mehrfach kopieren…* (n Kopien in festem Abstand, neue
-Kennzeichen und Klemmennummern);
+Kennzeichen und Klemmennummern; der Abstand wird in mm eingegeben oder, mit *Mit der Maus platzieren*, durch den
+Klick bestimmt, der die erste Kopie platziert, bis dahin mit einer Vorschau aller Kopien);
 angehängte Leitungsenden folgen. Befehle: `align_items`, `distribute_items`, `copy_items`.
 *Start › In den Vordergrund* und *In den Hintergrund* zeichnen die ausgewählten Symbole,
 Texte, Bilder und Formen über oder unter die anderen ihrer Art (Befehle `bring_to_front`,

@@ -544,6 +544,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	在总平面图中单击其位置
 Click where the air-termination rods go on the roofs in the site plan	在总平面图中单击接闪杆在屋顶上的位置
 Click where the earth rods go in the site plan	在总平面图中单击垂直接地极的位置
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	单击第一个副本的位置: 其余副本以相同距离排列 · Esc 或右键单击取消
 Click where the macro {} goes	单击宏 {} 的放置位置
 Click where the middle of a freestanding PV array goes in the site plan	在总平面图中单击地面光伏阵列中心所在的位置
 Click where the middle of a freestanding PV array goes · Esc: stop	单击地面光伏阵列中心所在的位置 · Esc：结束
@@ -845,6 +846,7 @@ Disconnection of distribution circuits	配电电路的切断
 Disconnection of final circuits	终端电路的切断
 Distance	距离
 Distance from devices, rails and busbars	与设备、导轨和母线的距离
+Distance in mm	距离 (mm)
 Distance of signals and fluids from power	信号和流体与动力线路的距离
 Distance of the opening from the left end of the wall, seen from inside the room	从房间内看，开口距墙左端的距离
 Distance of the points	点距
@@ -2157,6 +2159,7 @@ Place in the site plan	在总平面图中放置
 Place text	放置文本
 Place the georeferenced point everything is measured from	放置用于测量一切的地理参考点
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	在总平面图中放置设施的地理参考点；其坐标在建筑窗格中输入，所有点都从它测量
+Place with the mouse	用鼠标放置
 Placed by hand	手动放置
 Placed by hand; choosing a side places them anew.	已手动放置；选择一侧会重新放置它们。
 Placed here: {}	放置在此处：{}

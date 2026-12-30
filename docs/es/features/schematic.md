@@ -434,7 +434,8 @@ campo de coordenadas en la barra de estado (`x y` desde el punto base o `@dx dy`
 último punto, `@longitud<ángulo` en grados, Enter actúa como un clic de la herramienta actual, en el campo vacío termina la forma); *Inicio › Alinear*
 (bordes o centros), *Distribuir* (uniformemente, en horizontal o en vertical), *Mover la
 selección…* y *Copia múltiple…* (n copias a una distancia fija, identificadores y
-números de borne nuevos); los extremos de hilo unidos siguen. Comandos: `align_items`,
+números de borne nuevos; la distancia se escribe en mm o, con *Colocar con el ratón*, la da el clic que coloca la
+primera copia, con una vista previa de todas las copias hasta entonces); los extremos de hilo unidos siguen. Comandos: `align_items`,
 `distribute_items`, `copy_items`. *Inicio › Traer al frente* y *Enviar al fondo* dibujan
 los símbolos, textos, imágenes y formas seleccionados sobre o debajo de los demás de su
 tipo (comandos `bring_to_front`, `send_to_back`); *Traer adelante* y *Enviar atrás* solo pasan el siguiente que se

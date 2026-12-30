@@ -544,6 +544,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	배치도에서 해당 위치를 클릭하십시오
 Click where the air-termination rods go on the roofs in the site plan	배치도에서 지붕 위 피뢰침 위치를 클릭합니다
 Click where the earth rods go in the site plan	배치도에서 접지봉 위치를 클릭합니다
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	첫 번째 복사본의 위치를 클릭: 나머지는 같은 거리로 이어집니다 · Esc 또는 오른쪽 클릭으로 취소
 Click where the macro {} goes	매크로 {}을(를) 놓을 위치를 클릭하십시오
 Click where the middle of a freestanding PV array goes in the site plan	배치도에서 지상형 태양광 어레이의 중심이 놓일 위치를 클릭하십시오
 Click where the middle of a freestanding PV array goes · Esc: stop	지상형 태양광 어레이의 중심이 놓일 위치를 클릭 · Esc: 종료
@@ -846,6 +847,7 @@ Disconnection of distribution circuits	배전 회로의 차단
 Disconnection of final circuits	최종 회로의 차단
 Distance	거리
 Distance from devices, rails and busbars	장치, 레일 및 부스바와의 거리
+Distance in mm	거리(mm)
 Distance of signals and fluids from power	신호 및 유체와 전력 간의 거리
 Distance of the opening from the left end of the wall, seen from inside the room	방 안에서 볼 때 벽 왼쪽 끝에서 개구부까지의 거리
 Distance of the points	점 간격
@@ -2159,6 +2161,7 @@ Place in the room	공간 내 위치
 Place in the site plan	배치도에 배치
 Place the georeferenced point everything is measured from	모든 측정의 기준이 되는 지리 참조점을 배치합니다
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	설비의 지리 참조점을 배치도에 배치합니다. 좌표는 건물 창에 입력하며 모든 점은 이 점에서 측정됩니다
+Place with the mouse	마우스로 배치
 Placed by hand	수동 배치
 Placed by hand; choosing a side places them anew.	수동으로 배치됨. 방향을 선택하면 다시 배치됩니다.
 Placed here: {}	여기에 배치됨: {}

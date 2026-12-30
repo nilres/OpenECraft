@@ -436,7 +436,8 @@ un champ de coordonnées dans la barre d'état (`x y` depuis le point de base ou
 dernier point, `@longueur<angle` en degrés, Entrée agit comme un clic de l'outil courant, dans le champ vide elle termine la forme) ; *Accueil › Aligner* (bords
 ou centres), *Répartir* (régulièrement, horizontalement ou verticalement), *Déplacer la
 sélection de…* et *Copie multiple…* (n copies à une distance fixe, nouveaux repères et
-numéros de bornes) ;
+numéros de bornes ; la distance est saisie en mm ou, avec *Placer avec la souris*, donnée par le clic qui place la
+première copie, avec un aperçu de toutes les copies jusque-là) ;
 les extrémités de fil attachées suivent. Commandes : `align_items`, `distribute_items`,
 `copy_items`. *Accueil › Mettre au premier plan* et *Mettre à l'arrière-plan* dessinent
 les symboles, textes, images et formes sélectionnés au-dessus ou en dessous des autres de

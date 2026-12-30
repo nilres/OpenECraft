@@ -560,6 +560,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Kattintson a helyére a helyszínrajzon
 Click where the air-termination rods go on the roofs in the site plan	Kattintson a helyszínrajzon oda, ahol a felfogórudak állnak a tetőkön
 Click where the earth rods go in the site plan	Kattintson a helyszínrajzon oda, ahol a rúdföldelők vannak
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Kattintson az első másolat helyére: a többi azonos távolságban követi · Esc vagy jobb kattintás: mégse
 Click where the macro {} goes	Kattintson oda, ahová a(z) {} makró kerül
 Click where the middle of a freestanding PV array goes in the site plan	Kattintson a helyszínrajzon oda, ahová egy szabadföldi PV-mező közepe kerül
 Click where the middle of a freestanding PV array goes · Esc: stop	Kattintson oda, ahová egy szabadföldi PV-mező közepe kerül · Esc: vége
@@ -873,6 +874,7 @@ Disconnection of distribution circuits	Elosztó áramkörök lekapcsolása
 Disconnection of final circuits	Végáramkörök lekapcsolása
 Distance	Távolság
 Distance from devices, rails and busbars	Távolság a készülékektől, sínektől és gyűjtősínektől
+Distance in mm	Távolság mm-ben
 Distance of signals and fluids from power	A jelek és fluidok távolsága az erősáramtól
 Distance of the opening from the left end of the wall, seen from inside the room	A nyílás távolsága a fal bal végétől, a helyiség belsejéből nézve
 Distance of the points	A pontok távolsága
@@ -2233,6 +2235,7 @@ Place in the site plan	Elhelyezés a helyszínrajzon
 Place text	Szöveg elhelyezése
 Place the georeferenced point everything is measured from	A georeferált pont elhelyezése, amelytől minden mérés indul
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	A létesítmény georeferált pontjának elhelyezése a helyszínrajzon; koordinátái az Épületek panelre kerülnek, minden pontot tőle mérnek
+Place with the mouse	Elhelyezés egérrel
 Placed by hand	Kézzel elhelyezve
 Placed by hand; choosing a side places them anew.	Kézzel elhelyezve; egy oldal választása újra elhelyezi őket.
 Placed here: {}	Itt elhelyezve: {}

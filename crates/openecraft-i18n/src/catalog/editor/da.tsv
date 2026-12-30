@@ -559,6 +559,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Klik, hvor det ligger i situationsplanen
 Click where the air-termination rods go on the roofs in the site plan	Klik i situationsplanen hvor fangstængerne skal stå på tagene
 Click where the earth rods go in the site plan	Klik i situationsplanen hvor jordspydene skal sidde
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Klik, hvor den første kopi skal stå: de øvrige følger med samme afstand · Esc eller højreklik annullerer
 Click where the macro {} goes	Klik, hvor makroen {} skal placeres
 Click where the middle of a freestanding PV array goes in the site plan	Klik i situationsplanen, hvor midten af et jordmonteret solcellefelt skal ligge
 Click where the middle of a freestanding PV array goes · Esc: stop	Klik, hvor midten af et jordmonteret solcellefelt skal ligge · Esc: stop
@@ -872,6 +873,7 @@ Disconnection of distribution circuits	Udkobling af fordelingskredse
 Disconnection of final circuits	Udkobling af slutkredse
 Distance	Afstand
 Distance from devices, rails and busbars	Afstand fra enheder, skinner og samleskinner
+Distance in mm	Afstand i mm
 Distance of signals and fluids from power	Afstand fra signaler og fluider til kraft
 Distance of the opening from the left end of the wall, seen from inside the room	Åbningens afstand fra væggens venstre ende, set inde fra rummet
 Distance of the points	Afstand mellem punkterne
@@ -2228,6 +2230,7 @@ Place in the site plan	Placér i situationsplanen
 Place text	Placer tekst
 Place the georeferenced point everything is measured from	Placér det georefererede punkt, som alt måles fra
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placér anlæggets georefererede punkt i situationsplanen; dets koordinater indtastes i ruden Bygninger, hvert punkt måles derefter fra det
+Place with the mouse	Placér med musen
 Placed by hand	Placeret manuelt
 Placed by hand; choosing a side places them anew.	Placeret manuelt; valg af en side placerer dem igen.
 Placed here: {}	Placeret her: {}
