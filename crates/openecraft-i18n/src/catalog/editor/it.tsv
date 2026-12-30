@@ -2025,6 +2025,7 @@ Open a specific project	Apri un progetto specifico
 Open and save shared projects, lock pages	Apri e salva progetti condivisi, blocca pagine
 Open archive…	Apri archivio…
 Open arrow	Freccia aperta
+Open as copy	Apri come copia
 Open as project	Apri come progetto
 Open cable ducts	Apri canaline
 Open demo project	Apri progetto demo
@@ -2072,6 +2073,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} viene saltato
 OpenECraft {} is up to date	OpenECraft {} è aggiornato
 Opened {}	{} aperto
+Opened {} as a copy: Save asks where to put the project	{} aperto come copia: Salva chiede dove mettere il progetto
 Opened {} from Vault (version {})	{} aperto da Vault (versione {})
 Opened {} from the project server	{} aperto dal server di progetto
 Opening angle of the door in the 3D view	Angolo di apertura della porta nella vista 3D
@@ -3678,6 +3680,7 @@ Y axis	Asse Y
 YYYY-MM-DD	AAAA-MM-GG
 Year	Anno
 Year of weather of {} read	Anno meteorologico di {} letto
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Puoi aprirlo come copia: l'originale resta invariato e Salva chiede dove mettere il progetto.
 You may only view this project.	Puoi solo visualizzare questo progetto.
 You may only view {}: nothing can be copied into it.	Puoi solo visualizzare {}: non è possibile copiarvi nulla.
 You may review this project: comments, markup and approvals, no other changes.	Puoi eseguire il riesame di questo progetto: commenti, annotazioni e approvazioni, nessun'altra modifica.
@@ -3866,6 +3869,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} cavi
 {} cables, {} %	{} cavi, {} %
 {} cannot be repaired from its backup.	{} non può essere riparato dal suo backup.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} non può essere convertito sul posto, perché l'originale non può essere conservato accanto: {}.
 {} catalog parts added	{} articoli di catalogo aggiunti
 {} cells changed	{} celle modificate
 {} cells changed, {} problems: {}	{} celle modificate, {} problemi: {}
@@ -3944,6 +3948,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} non è nell'immagine disco
 {} is not in the parts database yet: import it, then drag it here	{} non è ancora nel database articoli: importalo, poi trascinalo qui
 {} is not made for wall mounting: place it on a mounting rail	{} non è previsto per il montaggio a parete: posizionarlo su una guida
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} non viene sovrascritto, perché l'originale non può essere conservato accanto: {}. Salva il progetto in un altro posto con Salva con nome
 {} is set off by hand; the next click lets it go	{} è disattivato a mano; il clic successivo lo rilascia
 {} is set on by hand; the next click lets it go	{} è attivato a mano; il clic successivo lo rilascia
 {} items copied	{} elementi copiati
@@ -4008,6 +4013,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} pagine, utenti: {}
 {} pages; their names start with {}	{} pagine; i loro nomi iniziano con {}
 {} parts added to the database	{} articoli aggiunti al database
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} articoli non sono stati spostati invariati nella cartella degli articoli. I loro dati originali sono in {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} articoli del database aggiornati – sincronizza gli articoli del progetto nella gestione articoli
 {} parts of the network	{} parti della rete
 {} parts were not imported completely	{} articoli non sono stati importati completamente
@@ -4051,7 +4057,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} avvisi
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Nel frattempo {} è stato modificato sul server di progetto. I tuoi inserimenti sono conservati; crea di nuovo la copia per copiare lo stato salvato attuale.
 {} was imported into the parts database; its page no longer exists	{} è stato importato nel database articoli; la sua pagina non esiste più
-{} was not opened: the original could not be kept.	{} non è stato aperto: non è stato possibile conservare l'originale.
 {} was repaired. The files as they were: {}	{} è stato riparato. I file com'erano: {}
 {} was taken there and is now {}.	{} era già in uso lì e ora è {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} è stato scritto senza le modifiche di un altro programma e il progetto resta dov'era: {}
