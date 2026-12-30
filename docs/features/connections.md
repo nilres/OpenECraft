@@ -293,7 +293,8 @@ order (page, column, top to bottom) after a format: `letter & n` (`-K1`),
 `page & column & letter` (`-34K`), with start value, step, letters and scope, and a
 preview of the new tags; everything that refers to a tag follows (parts, strips,
 plugs, PLC data, panel layout, harnesses); tags of devices that are not placed
-(device list, panel layout) are not given to others. *Home › Renumber pages…* numbers pages
+(device list, panel layout) are not given to others. The run counts column by column, or row by row
+(left to right, then down; `renumber_devices --rows`). *Home › Renumber pages…* numbers pages
 with start and step, restarting per structure and keeping sub-pages (`3.a`; *Home › New page › New
 sub-page* inserts `3.1`, `3.2`, … after the current page). Page sections hold pages
 and subsections like directories (*Home › New section*, drag pages onto them in the

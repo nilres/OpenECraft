@@ -967,7 +967,7 @@ fn routing_table(prj: &Project, r: &openecraft_core::routing3d::Routing) -> Tabl
     ]);
     for (i, it) in r.items.iter().enumerate() {
         let names: Vec<&str> = it.enclosures.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.as_str()).collect();
-        let routed = it.routed();
+        let routed = it.whole();
         let mm = |v: f32| if routed { format!("{v:.0}") } else { "–".into() };
         let cells = vec![
             it.kind.title().into(),

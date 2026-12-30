@@ -327,7 +327,8 @@ un formato: `letter & n` (`-K1`),
 vista previa de los identificadores nuevos; todo lo que remite a un identificador lo
 sigue (artículos, regletas, conectores, datos de PLC, diseño del armario, mazos); los
 identificadores de los dispositivos que no están colocados (lista de dispositivos,
-diseño del armario) no se dan a otros. *Inicio › Renumerar páginas…* numera las páginas
+diseño del armario) no se dan a otros. Se cuenta columna por columna o fila por
+fila (de izquierda a derecha, luego hacia abajo; `renumber_devices --rows`). *Inicio › Renumerar páginas…* numera las páginas
 con inicio y paso, reiniciando por estructura y conservando las subpáginas (`3.a`;
 *Inicio › Nueva página › Nueva subpágina* inserta `3.1`, `3.2`, … después de la página
 actual). Las secciones de páginas contienen páginas y subsecciones como directorios

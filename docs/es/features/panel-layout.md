@@ -368,7 +368,13 @@ importación las vuelve a leer.
 Cada conexión del esquema entre dispositivos colocados se tiende desde su punto de
 conexión (dispositivos girados, bloques auxiliares, borne a borne) hasta la canaleta
 hacia la que mira el borne y a través de la red de canaletas (camino más corto) → lista
-de hilos con longitudes, hilos mostrados en 2D / 3D.
+de hilos con longitudes, hilos mostrados en 2D / 3D. Un hilo entre dos puntos de conexión de
+un mismo dispositivo colocado entero (un puente en un relé, un puente de cable en un regletero)
+no entra en las canaletas: mide lo que el camino de un punto al otro en el dispositivo, más la
+reserva de hilo. Una regla de tendido propia de ese hilo todavía puede llevarlo por una
+canaleta. Con *Tender los puentes por las canaletas* en las reglas de tendido
+(`jumpers_in_ducts` de `routing_rules`, desactivado en un proyecto nuevo) todos estos hilos
+pasan por las canaletas como los demás.
 
 **Grados de llenado de las canaletas**: secciones de los hilos tendidos (con
 aislamiento), de los cables y de los tubos frente a la sección interior de la canaleta
@@ -1624,7 +1630,10 @@ de curvatura.
 
 Un cable entre dos armarios que no están en ninguna sala común se tiende en cada uno de
 ellos hasta una de sus entradas de cables (una nota indica que el camino entre ellos no
-forma parte del diseño); cada cable toma una entrada propia cuando hay suficientes que le
+forma parte del diseño). Queda *tendido en parte*: la longitud de la parte conocida figura en
+su estado, y ninguna lista la da como longitud del cable (`list_routing` y `show_route`:
+`length_mm` es null, `part_length_mm` la contiene), hasta que ambos estén en una misma sala.
+Lo mismo vale para las mangueras. Cada cable toma una entrada propia cuando hay suficientes que le
 sirvan. Los cables que pasan por una misma brida de entrada de cables atraviesan su
 membrana (dato de artículo `Cutout`) uno junto a otro, cada uno en un lugar propio,
 separados el grosor del cable más un centímetro: el lugar libre más cercano a donde se

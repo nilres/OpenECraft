@@ -376,7 +376,14 @@ Flügel (`door_leaves`) und für alles auf der Tür seinen Flügel und seinen Pl
 Jede Schaltplanverbindung zwischen platzierten Betriebsmitteln wird von ihrem
 Anschlusspunkt (gedrehte Betriebsmittel, Hilfsschalterblöcke, Klemme für Klemme) in den
 Kanal geführt, dem die Klemme zugewandt ist, und durch das Kabelkanalnetz (kürzester
-Weg) → Leitungsliste mit Längen, Drähte in 2D / 3D dargestellt.
+Weg) → Leitungsliste mit Längen, Drähte in 2D / 3D dargestellt. Ein Draht zwischen zwei
+Anschlusspunkten eines als Ganzes platzierten Betriebsmittels (eine Brücke an einem Relais,
+eine Drahtbrücke an einer Klemmenleiste) führt nicht in die Kanäle: Er ist so lang wie der
+Weg von einem Punkt zum anderen am Betriebsmittel, zuzüglich der Leitungsreserve. Eine
+Verlegeregel für diesen Draht kann ihn weiterhin durch einen Kanal führen.
+Mit *Brücken durch die Kabelkanäle verlegen* in den Verlegeregeln (`jumpers_in_ducts` von
+`routing_rules`, in einem neuen Projekt aus) laufen alle diese Drähte wie die anderen durch
+die Kanäle.
 
 **Füllgrade der Kabelkanäle**: Querschnitte der verlegten Drähte (mit Isolierung),
 Kabel und Schläuche gegenüber dem Querschnitt im Inneren des Kanals (zwischen seinen
@@ -1623,7 +1630,10 @@ erlaubt.
 
 Ein Kabel zwischen zwei Schränken, die in keinem gemeinsamen Raum stehen, wird in jedem
 von ihnen zu einer seiner Kabeleinführungen verlegt (ein Hinweis sagt, dass der Weg
-dazwischen nicht Teil des Layouts ist); jedes Kabel nimmt eine eigene Einführung, wo es
+dazwischen nicht Teil des Layouts ist). Es ist *teilweise verlegt*: Die Länge des bekannten
+Teils steht in seinem Status, und keine Liste gibt sie als Länge des Kabels an
+(`list_routing` und `show_route`: `length_mm` ist null, `part_length_mm` enthält sie), bis
+beide in einem Raum stehen. Das gilt ebenso für Schläuche. Jedes Kabel nimmt eine eigene Einführung, wo es
 genug passende gibt. Die Kabel durch einen Kabeleinführungsflansch gehen nebeneinander
 durch dessen Membran (Artikeldaten `Cutout`), jedes an einem eigenen Platz, um die
 Dicke des Kabels und einen Zentimeter auseinander: der freie Platz, der der Richtung

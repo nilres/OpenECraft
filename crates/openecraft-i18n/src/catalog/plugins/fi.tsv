@@ -1171,6 +1171,7 @@ Largest rated current of the short-circuit protective device the Icc holds for, 
 Latitude (WGS 84) in degrees	Leveysaste (WGS 84) asteina
 Latitude in degrees, north positive; give it with the longitude	Leveysaste asteina, pohjoinen positiivinen; anna se pituusasteen kanssa
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Tiedostottoman vuoden leveysaste asteina, pohjoinen positiivinen; ilman: tontin (pituusasteen kanssa)
+Lay the wires between two connection points of one device through the cable ducts (otherwise from point to point at the device)	Vedä yhden laitteen kahden liitäntäpisteen väliset johdot johtokanavissa (muuten pisteestä pisteeseen laitteen luona)
 Layer name	Tason nimi
 Layer name, as listed (empty: the default layer)	Tason nimi luettelon mukaisesti (tyhjä: oletustaso)
 Layer name, as listed (empty: the default layer); without it a new shape lands on the layer for new shapes and a changed one keeps its layer	Tason nimi luettelon mukaisesti (tyhjä: oletustaso); ilman sitä uusi muoto sijoittuu uusien muotojen tasolle ja muutettu muoto säilyttää tasonsa
@@ -2168,7 +2169,6 @@ Programs	Ohjelmat
 Progress (%)	Edistyminen (%)
 Project checks	Projektin tarkistukset
 Project exports	Projektin viennit
-Project imports	Projektien tuonnit
 Project languages, dictionary and translations	Projektin kielet, sanasto ja käännökset
 Project reports	Projektin raportit
 Project statistics	Projektin tilastot

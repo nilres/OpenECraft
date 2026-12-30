@@ -1171,6 +1171,7 @@ Largest rated current of the short-circuit protective device the Icc holds for, 
 Latitude (WGS 84) in degrees	Breite (WGS 84) in Grad	Latitude (WGS 84) en degrés	Latitud (WGS 84) en grados
 Latitude in degrees, north positive; give it with the longitude	Breite in Grad, Norden positiv; zusammen mit der Länge angeben	Latitude en degrés, positive vers le nord ; à indiquer avec la longitude	Latitud en grados, norte positivo; indíquela con la longitud
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Breite des Jahres ohne Datei in Grad, Nord positiv; ohne: die des Grundstücks (mit der Länge)	Latitude de l'année sans fichier en degrés, nord positif ; sans : celle du terrain (avec la longitude)	Latitud del año sin archivo en grados, norte positivo; sin: la de la parcela (con la longitud)
+Lay the wires between two connection points of one device through the cable ducts (otherwise from point to point at the device)	Die Drähte zwischen zwei Anschlusspunkten eines Betriebsmittels durch die Kabelkanäle verlegen (sonst am Betriebsmittel von Punkt zu Punkt)	Poser les fils entre deux points de connexion d'un même appareil dans les goulottes (sinon d'un point à l'autre sur l'appareil)	Tender los hilos entre dos puntos de conexión de un mismo dispositivo por las canaletas (si no, de un punto al otro en el dispositivo)
 Layer name	Ebenenname	Nom du calque	Nombre de la capa
 Layer name, as listed (empty: the default layer)	Ebenenname, wie gelistet (leer: die Standardebene)	Nom du calque, tel que listé (vide : le calque par défaut)	Nombre de la capa, tal como se lista (vacío: la capa predeterminada)
 Layer name, as listed (empty: the default layer); without it a new shape lands on the layer for new shapes and a changed one keeps its layer	Ebenenname wie aufgeführt (leer: die Standardebene); ohne ihn landet eine neue Form auf der Ebene für neue Formen und eine geänderte behält ihre Ebene	Nom du calque tel qu'il est listé (vide : le calque par défaut) ; sans lui, une nouvelle forme va sur le calque des nouvelles formes et une forme modifiée garde son calque	Nombre de la capa tal como aparece (vacío: la capa predeterminada); sin él, una forma nueva va a la capa de las formas nuevas y una forma cambiada conserva su capa
@@ -1193,6 +1194,7 @@ Left edge in mm from the left of the title block area	Linker Rand in mm vom link
 Left edge in the coordinates of the face it is parallel to, mm	Linke Kante in den Koordinaten der Fläche, zu der sie parallel liegt, mm	Bord gauche dans les coordonnées de la face à laquelle il est parallèle, mm	Borde izquierdo en las coordenadas de la cara a la que es paralelo, mm
 Left edge on the face in mm	Linke Kante auf der Fläche in mm	Bord gauche sur la face en mm	Borde izquierdo en la cara en mm
 Left edge on the mounting plate in mm	Linke Kante auf der Montageplatte in mm	Bord gauche sur la plaque de montage en mm	Borde izquierdo en la placa de montaje en mm
+Left out, not readable: {}: {}	Ausgelassen, nicht lesbar: {}: {}	Omis, illisible : {} : {}	Omitido, no legible: {}: {}
 Left side bayed (no side panel)	Linke Seite angereiht (keine Seitenwand)	Côté gauche juxtaposé (sans paroi latérale)	Lado izquierdo ensamblado (sin panel lateral)
 Length added at each cable end in metres	Zugabe je Kabelende in Metern	Longueur ajoutée à chaque extrémité de câble en mètres	Longitud añadida en cada extremo de cable en metros
 Length added to each cable end in mm	Länge, die jedem Kabelende hinzugefügt wird, in mm	Longueur ajoutée à chaque extrémité de câble en mm	Longitud añadida a cada extremo de manguera en mm
@@ -2168,7 +2170,6 @@ Programs	Programme	Programmes	Programas
 Progress (%)	Fortschritt (%)	Avancement (%)	Progreso (%)
 Project checks	Projektprüfungen	Contrôles du projet	Comprobaciones del proyecto
 Project exports	Projektexporte	Exports du projet	Exportaciones del proyecto
-Project imports	Projektimporte	Imports de projets	Importaciones de proyectos
 Project languages, dictionary and translations	Projektsprachen, Wörterbuch und Übersetzungen	Langues du projet, dictionnaire et traductions	Idiomas del proyecto, diccionario y traducciones
 Project reports	Projektauswertungen	Rapports du projet	Informes del proyecto
 Project statistics	Projektstatistik	Statistiques du projet	Estadísticas del proyecto

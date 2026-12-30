@@ -328,7 +328,8 @@ d'identification dans l'ordre du schéma (page, colonne, de haut en bas) selon u
 aperçu des nouveaux repères ; tout ce qui se réfère à un repère suit (articles, borniers,
 connecteurs, données API, implantation d'armoire, faisceaux) ; les repères d'appareils
 qui ne sont pas placés (liste des appareils, implantation d'armoire) ne sont pas donnés à
-d'autres. *Accueil › Renuméroter les pages…* numérote les pages avec départ et pas, en
+d'autres. Le comptage va colonne par colonne ou rangée par rangée (de gauche à droite, puis
+vers le bas ; `renumber_devices --rows`). *Accueil › Renuméroter les pages…* numérote les pages avec départ et pas, en
 recommençant par structure et en gardant les sous-pages (`3.a` ; *Accueil › Nouvelle page
 › Nouvelle sous-page* insère `3.1`, `3.2`, … après la page courante). Les sections de
 pages contiennent des pages et des sous-sections comme des répertoires (*Accueil ›

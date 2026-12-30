@@ -555,7 +555,6 @@ Number	Nummer
 Number of cables	Antal kablar
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledare (0: så många som klassen kräver för väggarna)
 Number the sections 1, 2, 3 … on every level first	Numrera först avsnitten 1, 2, 3 … på varje nivå
-Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numrerar apparatbeteckningarna per struktur och kodbokstav i schemaordning (sida, kolumn, uppifrån och ned)
 OK	OK
 Object	Objekt
 Off	Av
@@ -684,6 +683,7 @@ Product top group	Produkthuvudgrupp
 Profile	Profil
 Project	Projekt
 Project data	Projektdata
+Project imports	Projektimporter
 Project languages	Projektspråk
 Project logo	Projektets logotyp
 Project management	Projekthantering
@@ -743,6 +743,7 @@ Remove the reference point	Ta bort referenspunkten
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Tog bort {} historikposter och {} filer; databasen är {} MB i stället för {} MB
 Removes the point	Tar bort punkten
 Rename the devices whose letters do not fit the scheme	Döp om apparaterna vars bokstäver inte passar schemat
+Renumbers the device tags per structure and identifying letter in schematic order	Numrerar apparatbeteckningarna per struktur och kodbokstav i schemaordning
 Repair	Reparation
 Report	Rapport
 Report blocks	Rapportblock
@@ -778,6 +779,7 @@ Round	Rund
 Route	Dra runt
 Routing	Dragning
 Routing rules	Dragningsregler
+Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Rad för rad (från vänster till höger, sedan nedåt) i stället för kolumn för kolumn (uppifrån och ned, sedan åt höger)
 Rows of modules (east-west: rows of pairs)	Modulrader (öst-väst: rader av par)
 Rule	Regel
 Rule set	Regelverk

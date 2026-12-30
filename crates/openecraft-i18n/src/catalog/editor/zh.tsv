@@ -1963,6 +1963,7 @@ Only within the structure	仅限此结构内
 Open a specific project	打开指定项目
 Open and save shared projects, lock pages	打开和保存共享项目，锁定页
 Open archive…	打开归档…
+Open as copy	作为副本打开
 Open as project	作为项目打开
 Open cable ducts	打开线槽
 Open demo project	打开演示项目
@@ -2010,6 +2011,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	这次关闭 
 OpenECraft {} is skipped	已跳过 OpenECraft {}
 OpenECraft {} is up to date	OpenECraft {} 已是最新版本
 Opened {}	已打开 {}
+Opened {} as a copy: Save asks where to put the project	已将 {} 作为副本打开：保存时会询问项目的存放位置
 Opened {} from Vault (version {})	已从 Vault 打开 {}（版本 {}）
 Opened {} from the project server	已从项目服务器打开 {}
 Opening angle of the door in the 3D view	3D 视图中门的打开角度
@@ -3561,6 +3563,7 @@ X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 Year	年
 Year of weather of {} read	已读取 {} 的气象年
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	您可以将其作为副本打开：原文件保持不变，保存时会询问项目的存放位置。
 You may only view this project.	您只能查看此项目。
 You may only view {}: nothing can be copied into it.	您只能查看 {}：无法向其中复制任何内容。
 You may review this project: comments, markup and approvals, no other changes.	您可以审阅此项目：批注、标记和审批，不可进行其他更改。
@@ -3742,6 +3745,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} 根电缆
 {} cables, {} %	{} 根电缆，{} %
 {} cannot be repaired from its backup.	无法从备份修复 {}。
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	无法在旁边保留原文件，因此不能就地转换 {}：{}。
 {} catalog parts added	已添加 {} 个目录部件
 {} cells changed	已更改 {} 个单元格
 {} cells changed, {} problems: {}	已更改 {} 个单元格，{} 个问题：{}
@@ -3816,6 +3820,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	磁盘映像中没有 {}
 {} is not in the parts database yet: import it, then drag it here	{} 尚不在部件数据库中：请先导入，然后拖到此处
 {} is not made for wall mounting: place it on a mounting rail	{} 不适合墙面安装：请将其放在安装导轨上
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	无法在旁边保留原文件，因此不会覆盖 {}：{}。请使用“另存为”将项目保存到其他位置
 {} is set off by hand; the next click lets it go	{} 已手动设为关；下次单击将释放它
 {} is set on by hand; the next click lets it go	{} 已手动设为开；下次单击将释放它
 {} items copied	已复制 {} 个元素
@@ -3879,6 +3884,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} 页，用户：{}
 {} pages; their names start with {}	{} 页；其名称以 {} 开头
 {} parts added to the database	已将 {} 个部件添加到数据库
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} 个部件未能原样移入部件文件夹。其原始数据位于 {}。
 {} parts of the database updated – synchronize the project parts in parts management	已更新数据库中的 {} 个部件 – 请在部件管理中同步项目部件
 {} parts of the network	{} 个子网
 {} parts were not imported completely	{} 个部件未完整导入
@@ -3920,7 +3926,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} 个警告
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} 已在项目服务器上被更改。您输入的内容已保留；请再次创建副本以复制当前保存的状态。
 {} was imported into the parts database; its page no longer exists	{} 已导入部件数据库；其页面已不存在
-{} was not opened: the original could not be kept.	未打开 {}：无法保留原文件。
 {} was repaired. The files as they were: {}	{} 已修复。原来的文件:{}
 {} was taken there and is now {}.	{} 在目标中已被占用，现在为 {}。
 {} was written without what another program changed, and the project stays where it was: {}	{} 已写入，但不含其他程序所做的更改，项目仍保留在原位置：{}
