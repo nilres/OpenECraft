@@ -1,10 +1,11 @@
 //! A database with its tables: records are found, their lists put together and unpacked.
 
 use crate::fields::{self, Field, Stop, Value};
-use crate::files::Files;
+use crate::files::{large, Files, MAX_UNPACKED};
 use crate::isam::Table;
 use crate::schema::{self, Columns, Directory};
 use openecraft_i18n::tr_fmt;
+use std::cell::Cell;
 use std::collections::{BTreeMap, HashMap};
 
 /// The most bytes one packed list may unpack to.
@@ -45,6 +46,8 @@ pub struct Database<'a> {
     columns: BTreeMap<u16, Columns>,
     /// By the code of the table.
     parts: HashMap<u16, Parts<'a>>,
+    /// The bytes the lists of its records may still have together: a small file can hold many that unpack to large ones.
+    left: Cell<u64>,
 }
 
 impl<'a> Database<'a> {
@@ -61,7 +64,7 @@ impl<'a> Database<'a> {
                 parts.entry(word(0)).or_default().entry(number).or_default().push((word(6), word(8), data));
             }
         }
-        let mut db = Database { files, folder, directory: Directory::default(), columns: BTreeMap::new(), parts };
+        let mut db = Database { files, folder, directory: Directory::default(), columns: BTreeMap::new(), parts, left: Cell::new(MAX_UNPACKED) };
         let missing = || tr_fmt!("{} is no EPLAN database this program can read: it does not describe its tables", db_name(&db.folder));
         let packed = db.object(schema::DIRECTORY)?.ok_or_else(missing)?;
         let codes: Vec<u16> = db.parts.keys().copied().filter(|c| *c != 0 && *c < schema::DIRECTORY).collect();
@@ -94,7 +97,20 @@ impl<'a> Database<'a> {
         let code = self.directory.tables.iter().position(|t| t == name).and_then(|i| u16::try_from(i).ok());
         let described = code.and_then(|c| self.columns.get(&c).map(|d| (c, d.width())));
         let Some((code, start)) = described else { return Err(damaged(&self.folder, name)) };
-        table.records().map(|r| self.record(code, start, r).ok_or_else(|| damaged(&self.folder, name))).collect()
+        let read = |r| self.record(code, start, r).ok_or_else(|| if self.left.get() == 0 { large(MAX_UNPACKED) } else { damaged(&self.folder, name) });
+        table.records().map(read).collect()
+    }
+
+    /// Counts a list of `size` bytes; none when the lists have too many together.
+    fn count(&self, size: usize) -> Option<()> {
+        self.left.set(self.left.get().saturating_sub(size as u64));
+        (self.left.get() > 0).then_some(())
+    }
+
+    #[cfg(test)]
+    pub(crate) fn limited(self, left: u64) -> Self {
+        self.left.set(left);
+        self
     }
 
     fn record(&self, code: u16, start: usize, slot: &[u8]) -> Option<Record> {
@@ -124,6 +140,7 @@ impl<'a> Database<'a> {
             }
             _ => return None,
         };
+        self.count(list.len())?;
         let (fields, stopped) = fields::read(list, &self.directory);
         // The list names its record: else it was not found where it stands.
         (fields.first().map(|f| (f.id, &f.value)) == Some((fields::OWN_ID, &Value::Object(id)))).then_some(Record { id, fields, stopped })
