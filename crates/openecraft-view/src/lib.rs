@@ -10,6 +10,7 @@ pub mod filter_schemes;
 mod messages;
 mod places;
 mod project;
+pub mod quick_inputs;
 mod shipped;
 mod tree;
 

@@ -118,14 +118,14 @@ impl CablesPane {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let def = views.shown(plugins, &session.prj, ReportRoot::Cable);
+        let def = views.drawn(plugins, &session.prj, ReportRoot::Cable);
         if self.def == def && self.is_current(session) {
             return;
         }
         self.def = def;
         self.asked = Some((session.prj.generation(), openecraft_i18n::lang(), self.filter.clone()));
         let params = ViewParams { inputs: pane_views::inputs(&self.def, &self.filter), ..Default::default() };
-        match session.view(plugins, &self.def.name, &params) {
+        match session.view_as(plugins, &self.def, &params) {
             Ok((tree, rows)) => {
                 let tag = |i: usize| if let Object::Cable(t) = &rows.rows[i].object { Some(t.clone()) } else { None };
                 self.kept = Some(pane_views::groups(&self.def, &tree, &[]).into_iter().map(|(heading, at)| (heading, at.into_iter().filter_map(tag).collect())).collect());

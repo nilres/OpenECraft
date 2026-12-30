@@ -45,6 +45,9 @@ pub struct Criterion {
     pub value: String,
     /// The line holds where the comparison does not.
     pub not: bool,
+    /// The pane shows a box to type the value into ([`crate::quick_inputs`]); without a value the line
+    /// waits, without a say in the filter.
+    pub quick: bool,
     /// Kept in the filter without a say in it.
     pub off: bool,
 }
@@ -102,6 +105,19 @@ impl Criterion {
         self.value.split(';').map(str::trim).filter(|v| !v.is_empty()).collect()
     }
 
+    /// Whether the user types the value; *is empty* takes none.
+    pub fn is_quick(&self) -> bool {
+        self.quick && self.operator != Operator::Empty
+    }
+
+    fn has_value(&self) -> bool {
+        if self.operator == Operator::Is { !self.alternatives().is_empty() } else { !self.value.trim().is_empty() }
+    }
+
+    fn has_a_say(&self) -> bool {
+        !self.off && (!self.is_quick() || self.has_value())
+    }
+
     /// Whether the line asks for `value`, one of the project ([`crate::values`]).
     pub fn asks_for(&self, value: &str) -> bool {
         if self.operator == Operator::Is { self.alternatives().contains(&pattern(value).as_str()) } else { self.value.trim() == value }
@@ -122,7 +138,7 @@ impl Criterion {
     /// The line as an expression; `None` while it says nothing (no property, no value).
     fn expression(&self) -> Option<String> {
         let (p, v) = (self.asked(), self.value.trim());
-        if p.is_empty() || (v.is_empty() && self.operator != Operator::Empty) {
+        if p.is_empty() || (self.operator != Operator::Empty && !self.quick && !self.has_value()) {
             return None;
         }
         let bare = match self.operator {
@@ -130,7 +146,7 @@ impl Criterion {
             Operator::Is => {
                 let of: Vec<String> = self.alternatives().into_iter().map(|v| format!("ilike({p}, {})", quoted(v))).collect();
                 match of.as_slice() {
-                    [] => return None,
+                    [] => format!("ilike({p}, \"\")"),
                     [one] => one.clone(),
                     _ => format!("({})", of.join(" or ")),
                 }
@@ -139,7 +155,8 @@ impl Criterion {
             Operator::Less | Operator::Greater => format!("(not is_empty({p}) and {p} {} {})", if self.operator == Operator::Less { "<" } else { ">" }, amount(v)),
             Operator::Empty => format!("is_empty({p})"),
         };
-        Some(if self.not { format!("not {bare}") } else { bare })
+        let said = if self.not { format!("not {bare}") } else { bare };
+        Some(if self.is_quick() { format!("quick_input({said})") } else { said })
     }
 
     fn read(e: &Expr) -> Option<Criterion> {
@@ -151,6 +168,7 @@ impl Criterion {
             Some(Criterion { property, language, operator, value, ..Default::default() })
         };
         match &e.kind {
+            Kind::Call(name, args) if name == "quick_input" => Some(Criterion { quick: true, ..Criterion::read(&args.first()?.value)? }),
             Kind::Call(name, args) if name == "contains" => match (&args.first()?.value.kind, &args.get(1)?.value.kind) {
                 (Kind::Call(lower, of), Kind::Text(v)) if lower == "lower" => line(&of.first()?.value, Operator::Contains, v.clone()),
                 _ => None,
@@ -162,7 +180,7 @@ impl Criterion {
             Kind::Call(name, args) if name == "is_empty" => line(&args.first()?.value, Operator::Empty, String::new()),
             Kind::Binary(Bin::Or, a, b) => {
                 let (a, b) = (Criterion::read(a)?, Criterion::read(b)?);
-                let alike = a.operator == Operator::Is && b.operator == Operator::Is && a.property == b.property && a.language == b.language && !a.not && !b.not;
+                let alike = a.operator == Operator::Is && b.operator == Operator::Is && a.property == b.property && a.language == b.language && !a.not && !b.not && !a.quick && !b.quick;
                 alike.then(|| Criterion { value: format!("{}; {}", a.value, b.value), ..a })
             }
             Kind::Binary(Bin::And, _, compared) => match &compared.kind {
@@ -221,7 +239,7 @@ impl Line {
     /// The line as an expression, and whether it has a say; `None` while it says nothing.
     fn write(&self) -> Option<(String, bool)> {
         match self {
-            Line::One(c) => Some((c.expression()?, !c.off)),
+            Line::One(c) => Some((c.expression()?, c.has_a_say())),
             Line::Bracket(c) => c.write().map(|(e, on)| (format!("({e})"), on && !c.off)),
         }
     }
@@ -229,7 +247,8 @@ impl Line {
     fn read(e: &Expr) -> Option<Line> {
         if let Some(line) = switched_off(e) {
             return match Line::read(line)? {
-                Line::One(c) if !c.off => Some(Line::One(Criterion { off: true, ..c })),
+                // A quick input that waits for a value is so without being switched off itself.
+                Line::One(c) if !c.off => Some(Line::One(Criterion { off: c.has_a_say(), ..c })),
                 // A bracket whose lines are all off is so without being switched off itself.
                 Line::Bracket(c) if !c.off => Some(Line::Bracket(Criteria { off: c.has_a_say(), ..c })),
                 _ => None,
@@ -250,7 +269,7 @@ impl Line {
 
     fn has_a_say(&self) -> bool {
         match self {
-            Line::One(c) => !c.off,
+            Line::One(c) => c.has_a_say(),
             Line::Bracket(c) => !c.off && c.has_a_say(),
         }
     }

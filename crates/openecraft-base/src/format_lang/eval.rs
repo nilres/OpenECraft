@@ -813,6 +813,8 @@ pub(super) fn map_number(v: &Value, f: impl Fn(f64) -> f64) -> Result<Value, Str
 pub(super) const CORE: &[Function] = &[
     function("text", 1, Some(1), free, |a| Ok(Value::Text(a[0].text()))),
     function("is_empty", 1, Some(1), free, |a| Ok(Value::Bool(a[0].is_empty()))),
+    // Marks a condition the user of a view types the value of (`openecraft_view::quick_inputs`).
+    function("quick_input", 1, Some(1), free, |a| Ok(a[0].clone())),
     function("hide_if", 2, Some(2), free, |a| Ok(if a[1].truth() { Value::Empty } else { a[0].clone() })),
     function("abs", 1, Some(1), free, |a| map_number(&a[0], libm::fabs)),
     function("ceil", 1, Some(1), free, |a| map_number(&a[0], libm::ceil)),

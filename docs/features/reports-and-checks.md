@@ -397,7 +397,9 @@ that `A and (B or C)` can be said. *…* after the value offers the values the p
 project, with the number of objects; *is* takes several of them. In a project with target languages a
 line can ask in one of them: it reads the translations of the dictionary, and *is empty* then finds
 the texts without one. The check box before a line or a bracket switches it off; it
-stays in the filter without effect. A
+stays in the filter without effect. A line with *Quick input* gets a box above the list of the
+navigator: type a value there and press Enter, or choose one behind *…*. While the box is empty the line has no
+effect; what you type is yours until the editor ends and leaves the project as it is. A
 built-in view is stored as a filtered copy in the project. A filter the lines cannot say is
 edited as an expression. *Save scheme* keeps a filter under a name for every project of yours;
 *Choose a scheme* brings it back, *Export…* and *Import…* pass it on as a file, and an import

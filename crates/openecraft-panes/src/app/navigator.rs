@@ -276,7 +276,7 @@ fn page_view(session: &mut Session, plugins: &Plugins, def: openecraft_core::for
     let at: std::collections::HashMap<u64, usize> = prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect();
     let current = prj.pages.get(session.page).map(|p| openecraft_core::properties::Object::Page(p.id));
     let params = openecraft_view::ViewParams { area: env.area.as_ref(), pages: env.filter.as_deref(), current, ..Default::default() };
-    let (tree, rows) = session.view(plugins, &def.name, &params)?;
+    let (tree, rows) = session.view_as(plugins, &def, &params)?;
     let pages = rows.rows.iter().map(|r| if let openecraft_core::properties::Object::Page(id) = r.object { at[&id] } else { usize::MAX }).collect();
     let error = rows.error.clone();
     Ok(PageView { def, tree, pages, error })

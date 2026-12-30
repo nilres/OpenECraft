@@ -2292,3 +2292,7 @@ coalesce(translation("Fan", "de"), translation("Pump", "fr"))
 ## a text that has its languages itself needs no dictionary
 translation("de_DE@Pumpe;en_US@pump;", "de")
 => Pumpe
+
+## a quick input gives its condition
+quick_input(ilike("-K1", "-k*"))
+=> true

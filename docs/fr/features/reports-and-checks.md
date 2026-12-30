@@ -442,6 +442,9 @@ a dans le projet, avec le nombre d'objets ; *est* en prend plusieurs. Dans un
 projet avec des langues cibles, une ligne peut chercher dans l'une d'elles : elle lit les traductions du
 dictionnaire, et *est vide* trouve alors les textes sans traduction. La
 case devant une ligne ou une parenthèse la désactive ; elle reste dans le filtre sans effet.
+Une ligne avec *Saisie rapide* reçoit un champ au-dessus de la liste du navigateur : tapez-y une valeur et
+appuyez sur Entrée, ou choisissez-en une derrière *…*. Tant que le champ est vide, la ligne est sans effet ; ce que
+vous tapez ne vaut que pour vous, jusqu'à la fermeture de l'éditeur, et laisse le projet tel quel.
 Une vue intégrée est enregistrée comme copie filtrée
 dans le projet. Un filtre que les lignes ne peuvent pas exprimer se modifie comme expression.
 *Enregistrer le schéma* garde un filtre sous un nom pour tous vos projets ; *Choisir un schéma* le

@@ -614,3 +614,20 @@ fn the_filter_of_a_view_goes_into_another_project_as_a_scheme() {
     assert!(command(&mut other, json!({ "name": "pages", "save_as": "no", "scheme": given["content"] })).is_err(), "a scheme of devices");
     assert!(command(&mut other, json!({ "name": "devices_by_type", "save_as": "no", "scheme": given["content"], "filter": "true" })).is_err());
 }
+
+#[test]
+fn a_quick_input_of_a_filter_is_listed_and_typed_with_the_inputs_of_the_view() {
+    let (p, mut prj) = (Plugins::new(Vec::<String>::new()), demo_project());
+    let lines = json!([{ "property": "device.tag", "operator": "is", "value": "-*1" }, { "property": "device.tag", "operator": "is", "quick": true }]);
+    (p.command("set_view_filter").unwrap().run)(&mut prj, &Args(json!({ "name": "devices_by_type", "save_as": "ones", "criteria": lines }).as_object().unwrap())).unwrap();
+    let views = run("list_views", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let inputs = views.as_array().unwrap().iter().find(|v| v["name"] == "ones").unwrap()["inputs"].as_array().unwrap().clone();
+    assert_eq!(inputs.last().unwrap(), &json!({ "name": "device.tag", "property": "device.tag", "operator": "is", "not": false, "value": "" }));
+    let mut count = |inputs: serde_json::Value| run("run_view", Some(&mut prj), json!({ "view": "ones", "inputs": inputs }), &mut NoFiles).map(|r| r["total"].as_u64().unwrap() + r["groups"].as_array().unwrap().iter().map(|g| g["count"].as_u64().unwrap()).sum::<u64>());
+    let all = count(json!({})).unwrap();
+    assert!(all > 1);
+    assert_eq!(count(json!({ "device.tag": "-K1" })), Ok(1));
+    assert_eq!(count(json!({ "device.tag": "" })), Ok(all));
+    assert_eq!(count(json!({ "text": "-k1", "device.tag": "-Q1" })), Ok(0), "beside the box of the view");
+    assert!(count(json!({ "device.location": "x" })).is_err());
+}

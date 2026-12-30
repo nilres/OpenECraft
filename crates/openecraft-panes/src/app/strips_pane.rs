@@ -71,7 +71,7 @@ impl StripsPane {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let defs = [ReportRoot::StripTerminal, ReportRoot::PlugContact].map(|root| views.shown(plugins, &session.prj, root));
+        let defs = [ReportRoot::StripTerminal, ReportRoot::PlugContact].map(|root| views.drawn(plugins, &session.prj, root));
         if self.defs == defs && self.is_current(session) {
             return;
         }
@@ -196,11 +196,11 @@ impl StripsPane {
 /// takes spare terminals, and a plug is defined before it has a pin: they are listed empty
 /// ([`with_empty`]). With them the first message of a format that failed.
 fn kept(session: &mut Session, plugins: &Plugins, [of_strips, of_plugs]: &[ViewDef; 2]) -> Result<(Kept, Option<String>), String> {
-    let (tree, rows) = session.view(plugins, &of_strips.name, &ViewParams::default())?;
+    let (tree, rows) = session.view_as(plugins, of_strips, &ViewParams::default())?;
     let groups = pane_views::groups(of_strips, &tree, &["strip.tag"]);
     let mut strips: Groups<_> = groups.into_iter().map(|(heading, at)| (heading, by_tag(at.into_iter().filter_map(|i| rows.rows[i].strip_terminal().cloned()), |t: &StripTerminal| &t.strip))).collect();
     let failed = rows.error.clone();
-    let (tree, rows) = session.view(plugins, &of_plugs.name, &ViewParams::default())?;
+    let (tree, rows) = session.view_as(plugins, of_plugs, &ViewParams::default())?;
     let groups = pane_views::groups(of_plugs, &tree, &["plug.tag"]);
     let mut plugs: Groups<_> = groups.into_iter().map(|(heading, at)| (heading, by_tag(at.into_iter().filter_map(|i| rows.rows[i].plug_contact().cloned()), |p: &PlugContact| &p.plug))).collect();
     let failed = failed.or_else(|| rows.error.clone());

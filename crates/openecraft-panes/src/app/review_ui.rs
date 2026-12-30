@@ -60,14 +60,14 @@ impl ReviewUi {
             v.asked = None;
             return;
         }
-        let def = views.shown(plugins, &session.prj, ReportRoot::Comment);
+        let def = views.drawn(plugins, &session.prj, ReportRoot::Comment);
         let asked = Some((session.prj.generation(), openecraft_i18n::lang()));
         if v.def == def && v.asked == asked {
             return;
         }
         v.def = def;
         v.asked = asked;
-        match session.view(plugins, &v.def.name, &ViewParams::default()) {
+        match session.view_as(plugins, &v.def, &ViewParams::default()) {
             Ok((tree, rows)) => {
                 let comments = |at: Vec<usize>| at.into_iter().filter_map(|i| rows.rows[i].comment().cloned()).collect();
                 v.groups = pane_views::groups(&v.def, &tree, &[]).into_iter().map(|(heading, at)| (heading, comments(at))).collect();
