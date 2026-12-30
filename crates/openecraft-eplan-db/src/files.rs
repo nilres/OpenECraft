@@ -138,7 +138,7 @@ impl Files {
     }
 }
 
-fn large(limit: u64) -> String {
+pub(crate) fn large(limit: u64) -> String {
     tr_fmt!("The EPLAN project has more than {} MB or too many files: it is not opened", limit >> 20)
 }
 
