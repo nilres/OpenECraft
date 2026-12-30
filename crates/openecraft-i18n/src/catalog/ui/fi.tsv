@@ -48,6 +48,7 @@ Copy report	Kopioi raportti
 Copy screenshot	Kopioi kuvakaappaus
 Corner radius	Kulman säde
 Could not save the screenshot: {}	Kuvakaappausta ei voitu tallentaa: {}
+Create from the 3D model	Luo 3D-mallista
 Cut-out	Aukko
 Datasheet (URL)	Tietolehti (URL)
 Deleted catalog {}	Luettelo {} poistettiin
@@ -61,6 +62,7 @@ Door cutouts	Oven aukot
 Downloaded {} ({} bytes)	{} ladattiin ({} tavua)
 Downloading parts…	Ladataan osia…
 Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	Sijoita vetämällä kaaviosivulle, kotelo myös kohtaan Kotelot ja tilat
+Draws the edges of the 3D model that are visible from the front	Piirtää 3D-mallin edestä näkyvät reunat
 EPLAN numbers	EPLAN-numerot
 EPLAN product groups	EPLAN-tuoteryhmät
 Expected result (optional)	Odotettu tulos (valinnainen)
@@ -189,6 +191,8 @@ Symbols already placed stay as they are; another import of the part does not bri
 Take {} values from the technical data	Ota {} arvoa teknisistä tiedoista
 Technical details	Tekniset tiedot
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D-etunäkymää käytetään kaapin etunäkymässä ja asennuskuvasivuilla, 3D-mallia kaapin 3D-näkymässä. Molemmat sovitetaan asennustietoihin (leveys × korkeus × syvyys).
+The 3D model has no surface that is visible from the front.	3D-mallissa ei ole edestä näkyvää pintaa.
+The 3D model has too many edges for a drawing.	3D-mallissa on liian monta reunaa piirustukseen.
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	Palvelimen osoite ja asetuksesi säilytetään käyttäjäkansiossasi tällä tietokoneella; käyttöoikeustokenia ja salasanaasi ei tallenneta.
 The base part is not in this parts list	Perusosa ei ole tässä osaluettelossa
 The base part, whose file keeps this part with only what differs. Where a field is that of the base, it follows the base.	Perusosa, jonka tiedosto säilyttää tästä osasta vain sen, mikä poikkeaa. Kenttä, joka on sama kuin perusosan, seuraa perusosaa.
@@ -263,6 +267,7 @@ to the front	eteenpäin
 up	ylös
 up to {} mm²	enintään {} mm²
 {} (changed {})	{} (muutettu {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} ei voi piirtää ikkunaansa: {}\n\nOhjelma tarvitsee OpenGL 2.0:n tai uudemman. Asenna tai päivitä näytönohjaimen ajuri. Ota virtuaalikoneessa 3D-kiihdytys käyttöön tai käytä ohjelmistopohjaista OpenGL:ää, kuten Mesaa.
 {} catalogs	{} luetteloa
 {} changes of part {}	Osan {1} {0} muutosta
 {} connection points	{} liitäntäpistettä

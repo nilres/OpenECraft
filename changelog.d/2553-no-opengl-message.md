@@ -1,0 +1,1 @@
+- **A message when the window cannot be drawn:** on a computer without a usable OpenGL, for example a virtual machine, the editor and the parts manager closed without a word; a message box of the system now names the error and what to do about it (#2553)

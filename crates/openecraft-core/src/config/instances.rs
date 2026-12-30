@@ -324,7 +324,10 @@ pub fn delete(prj: &mut Project, id: u64, pages: Option<Pages>) -> Result<Vec<St
                 return Err(tr_fmt!("A project option switches page {} off: switch it on, or keep the pages", p.name));
             }
             let ids = prj.pages.iter().filter(|p| deleted(p)).map(|p| p.id).collect();
+            // What was changed by hand is told with the cores the wires show, as it was noted.
+            let shown = crate::line::show_cores(prj);
             follow::take_pages(prj, &ids);
+            crate::line::hide_cores(prj, &shown);
             prj.whole_pages_mut().filter(|p| of(p)).for_each(Page::drop_provenance);
             leave_a_page(prj);
         }

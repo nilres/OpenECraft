@@ -535,8 +535,6 @@ Identifier, e.g. A1 or CAB1	Aanduiding, bijv. A1 of CAB1
 Ids of interruption points	Id's van onderbrekingspunten
 Ids of page items	ID's van pagina-elementen
 Ids of symbols and connection symbols (default: all symbols of the page)	Ids van symbolen en verbindingssymbolen (standaard: alle symbolen van de pagina)
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	ID's van de kabelgoten en routeringspaden om op volgorde doorheen te lopen en van de te nemen deurovergangen, gescheiden door komma's
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	ID's van de te vermijden kabelgoten, routeringspaden en deurovergangen, gescheiden door komma's
 Ids of the kept content (default: all of it)	Id's van de bewaarde inhoud (standaard: alles)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Verlichtingssterkte op het werkvlak die het veld moet halen, in lx; zonder: wat de ruimte vraagt
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Verlichtingssterkte buiten die de helft van de daglichturen van een jaar haalt, in lx; 0: niet bekend

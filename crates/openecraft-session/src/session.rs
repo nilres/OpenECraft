@@ -301,6 +301,8 @@ pub struct Session {
     committed_writes: u64,
     /// The revision a commit left with the ids of the devices synced: a move of symbols after it syncs nothing.
     ids_synced_rev: Option<u64>,
+    /// The first history state of that run: what an undo brings back from before it may not be synced.
+    ids_synced_from: u64,
     /// What uses the ids of the committed project: an edit of what pages hold syncs only what it changed.
     id_use: Option<CountedIds>,
     /// The revision whose project has no structure boxes and no regions that give identifiers.
@@ -546,8 +548,10 @@ pub struct Session {
     build_here: bool,
     /// The report tables computed beside the window ([`Session::report`]).
     reports: Mutex<Reports>,
-    /// The 3D routing is searched elsewhere ([`Session::await_routing`]).
-    awaiting: bool,
+    /// The state of the project ([`Prj::generation`]) whose 3D routing is searched elsewhere ([`Session::await_routing`]).
+    awaiting: Option<u64>,
+    /// The routing found elsewhere with the state of the project it is of, until the next analysis takes it.
+    found: Option<(u64, String)>,
     /// The search elsewhere for the project opened ended: its analysis is built here.
     searched: bool,
     /// The 3D routing of an edited project being searched on another thread: the
@@ -560,7 +564,7 @@ pub struct Session {
     /// Without threads the front end has the 3D routing after an edit searched
     /// elsewhere ([`Session::search_routing_elsewhere`]).
     elsewhere: bool,
-    /// The history revision and language whose 3D routing is being searched
+    /// The state of the project ([`Prj::generation`]) and language whose 3D routing is being searched
     /// elsewhere ([`Session::routing_asked`]).
     asked: Option<(u64, openecraft_i18n::Lang)>,
     /// Without threads the front end has the checks run in a worker
@@ -941,6 +945,7 @@ impl Session {
             index_writes: None,
             committed_writes: 0,
             ids_synced_rev: None,
+            ids_synced_from: 0,
             id_use: None,
             boxless_rev: None,
             saved,
@@ -1042,7 +1047,8 @@ impl Session {
             shown_shape: None,
             build_here: false,
             reports: Mutex::default(),
-            awaiting: false,
+            awaiting: None,
+            found: None,
             searched: false,
             routing: None,
             route_here: false,
@@ -1179,7 +1185,8 @@ impl Session {
         self.batch_end = BatchEnd::default();
         self.pages_refused.clear();
         self.waiting = None;
-        self.awaiting = false;
+        self.awaiting = None;
+        self.found = None;
         self.searched = false;
         self.routing = None;
         self.asked = None;
@@ -1210,7 +1217,7 @@ impl Session {
     /// page): the analysis is not built until [`Session::routing_found`], and the
     /// project counts as being opened meanwhile ([`Session::opening`]).
     pub fn await_routing(&mut self) {
-        self.awaiting = true;
+        self.awaiting = Some(self.prj.generation());
         self.replaced = true;
         self.opening = None;
         self.waiting = None;
@@ -1219,26 +1226,38 @@ impl Session {
     /// The search of [`Session::await_routing`] ended: with the routing it found
     /// ([`QueryDb::routing_searched`]), which the analysis takes, or with none, and the
     /// analysis searches it here.
-    /// A search asked for after an edit ([`Session::routing_asked`]) is taken only if
-    /// the project and the language are still as they were: the next analysis builds
-    /// with it; otherwise [`Session::routing_wanted`] asks for the project as it is now.
+    /// It is taken only if the project is still as it was, also by an edit not committed yet (a
+    /// drag in the panel layout), and for a search asked for after an edit
+    /// ([`Session::routing_asked`]) the language too: the next analysis builds with it;
+    /// otherwise [`Session::routes_here`] or [`Session::routing_wanted`] asks for the project as
+    /// it is now. An edit between this call and that analysis drops it as well.
     pub fn routing_found(&mut self, searched: Option<&str>) {
-        if !std::mem::take(&mut self.awaiting) {
-            if self.asked.take() == Some((self.history.rev, openecraft_i18n::lang())) {
-                // The next analysis takes it; without one (the search failed) or one
-                // that cannot be read it searches here, where a failure shows.
-                if let Some(searched) = searched {
-                    let _ = self.cache.adopt_routing(searched);
-                }
-                self.route_here = true;
+        let now = self.prj.generation();
+        let Some(of) = self.awaiting.take() else {
+            if self.asked.take() == Some((now, openecraft_i18n::lang())) {
+                self.found = searched.map(|s| (now, s.to_string()));
+                // Without one (the search failed) the next analysis searches here, where a failure shows.
+                self.route_here = searched.is_none();
                 self.invalidate();
             }
             return;
+        };
+        if searched.is_some() && of != now {
+            return;
         }
         self.searched = true;
-        if let Some(searched) = searched {
+        self.found = searched.map(|s| (now, s.to_string()));
+    }
+
+    /// Hands the routing found elsewhere to the queries for the analysis built now, if the project is still the one it was
+    /// searched for: they compare only the wiring, and would keep it as the routing of the project as it is now.
+    fn take_found(&mut self) {
+        let Some((of, searched)) = self.found.take() else { return };
+        if of == self.prj.generation() {
             // One that cannot be read is searched here.
-            let _ = self.cache.adopt_routing(searched);
+            let _ = self.cache.adopt_routing(&searched);
+            // That of a project just opened is taken without it.
+            self.route_here |= !self.replaced;
         }
     }
 
@@ -1259,18 +1278,21 @@ impl Session {
     /// ([`Analysis::routes_pending`]) and the front end searches routings elsewhere:
     /// it is to search the routing of the project as it is now, then call
     /// [`Session::routing_asked`] and, once it is found, [`Session::routing_found`].
+    /// Not during an edit: its next step would make the routing useless. Nor while the next analysis
+    /// takes the one found, or searches here.
     pub fn routing_wanted(&self) -> bool {
-        self.elsewhere && self.asked.is_none() && !self.awaiting && self.opening.is_none() && self.analysis.routes_pending
+        let under_way = self.asked.is_some() || self.awaiting.is_some() || self.opening.is_some() || self.found.is_some() || self.route_here;
+        self.elsewhere && !under_way && self.analysis.routes_pending && !self.has_open_ops()
     }
 
     /// The routing of the project as it is now is being searched elsewhere.
     pub fn routing_asked(&mut self) {
-        self.asked = Some((self.history.rev, openecraft_i18n::lang()));
+        self.asked = Some((self.prj.generation(), openecraft_i18n::lang()));
     }
 
     /// The analysis waits for a routing searched elsewhere.
     pub fn awaits_routing(&self) -> bool {
-        self.awaiting
+        self.awaiting.is_some()
     }
 
     /// The next `refresh` would build the analysis of the project just opened here,
@@ -1280,7 +1302,7 @@ impl Session {
     pub fn routes_here(&self) -> bool {
         !self.threaded
             && self.replaced
-            && !self.awaiting
+            && self.awaiting.is_none()
             && !self.searched
             && self.opening.is_none()
             && !self.prj.layout.enclosures.is_empty()
@@ -2727,10 +2749,10 @@ impl Session {
         // it back with them.
         // Ops beside the pages (a layer, a part) may add, remove or rename library items.
         let beside = !self.prj.open.iter().all(openecraft_core::engine::op::on_page);
-        // Symbols moved, turned or mirrored on a project whose ids are synced give no device, name or level: the walk of the
+        // Symbols moved, turned or mirrored, also with their wires, on a project whose ids are synced give no device, name or level: the walk of the
         // whole project that syncs the ids is left out (roadmap 1.2). Undo, redo and a rebase change the revision. Named
         // pages mean no structure boxes or regions that give identifiers, which would rename devices by their place.
-        let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(moves_symbols);
+        let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(only_moves);
         // What else changes the pages only syncs the ids of what it changed.
         used = used.filter(|_| named.is_some() && !beside);
         let kept = if update {
@@ -2821,7 +2843,7 @@ impl Session {
                 });
             }
         };
-        self.ids_synced_rev = (!update).then_some(self.history.rev);
+        self.synced_ids(rev, update);
         self.boxless_rev = (!boxed).then_some(self.history.rev);
         let counted = used.or_else(|| self.id_use.take().filter(|u| ids_kept && u.rev == rev));
         self.id_use = counted.filter(|_| !update).map(|u| CountedIds { rev: self.history.rev, ..u });
@@ -2846,10 +2868,10 @@ impl Session {
     }
 
     /// The ids in use for the edit still open, when it changes what pages hold only: counted anew on the committed project
-    /// where its ids are synced. `None`: the whole project is synced, or nothing (a move of symbols).
+    /// where its ids are synced. `None`: the whole project is synced, or nothing (a move, [`only_moves`]).
     fn take_id_use(&mut self) -> Option<CountedIds> {
         let synced = self.ids_synced_rev == Some(self.history.rev);
-        if !self.prj.open.iter().all(openecraft_core::engine::op::on_page) || synced && self.prj.open.iter().all(moves_symbols) {
+        if !self.prj.open.iter().all(openecraft_core::engine::op::on_page) || synced && self.prj.open.iter().all(only_moves) {
             return None;
         }
         let rev = self.history.rev;
@@ -2861,10 +2883,22 @@ impl Session {
         })
     }
 
+    /// The ids are synced after a commit from the revision `rev`, but not after an `update` of a branch.
+    fn synced_ids(&mut self, rev: u64, update: bool) {
+        if self.ids_synced_rev != Some(rev) {
+            self.ids_synced_from = self.history.state();
+        }
+        self.ids_synced_rev = (!update).then_some(self.history.rev);
+    }
+
     /// After an undo or redo from the revision `rev`: the ids counted stay when the step changed the pages and what follows
-    /// from them only, and the project it brought back had its ids synced.
+    /// from them only, and the project it brought back had its ids synced. They stay synced when the step only moved things.
     fn keep_id_use(&mut self, rev: u64) {
         let state = self.history.state();
+        let moved = self.history.log().entries().last().is_some_and(|e| e.txn.ops.iter().all(only_moves));
+        if moved && self.ids_synced_rev == Some(rev) && self.history.rev == rev + 1 && self.ids_synced_from <= state {
+            self.ids_synced_rev = Some(self.history.rev);
+        }
         let follows = self.history.log().entries().last().is_some_and(|e| e.txn.ops.iter().all(follows_pages));
         if let Some(u) = self.id_use.as_mut().filter(|u| u.rev == rev && follows && self.history.rev == rev + 1 && u.from <= state) {
             u.rev = self.history.rev;
@@ -3133,7 +3167,8 @@ impl Session {
         self.take_reports();
         self.follow_former_keys();
         let lang = openecraft_i18n::lang();
-        if self.opening.is_none() && !self.awaiting && self.analysis_outdated(lang) {
+        if self.opening.is_none() && self.awaiting.is_none() && self.analysis_outdated(lang) {
+            self.take_found();
             if self.replaced {
                 self.open_in_background(plugins.checks().cloned().collect(), plugins.report_list());
             } else {
@@ -3243,7 +3278,8 @@ impl Session {
     /// netlists or the wiring calls it first: the analysis shown may be of an earlier state.
     pub fn analysis_now(&mut self, plugins: &Plugins) {
         let lang = openecraft_i18n::lang();
-        if self.opening.is_none() && !self.awaiting && !self.replaced && self.analysis_outdated(lang) {
+        if self.opening.is_none() && self.awaiting.is_none() && !self.replaced && self.analysis_outdated(lang) {
+            self.take_found();
             self.rebuild_here(plugins, lang, self.runner.clone().as_ref());
         }
     }
@@ -3349,7 +3385,7 @@ impl Session {
         if self.runner.is_none() {
             return true;
         }
-        if self.opening.is_some() || self.awaiting || !self.analysis_current() || !self.rebuilding.is_empty() {
+        if self.opening.is_some() || self.awaiting.is_some() || !self.analysis_current() || !self.rebuilding.is_empty() {
             return false;
         }
         let an = self.analysis.id;
@@ -3792,7 +3828,7 @@ impl Session {
     /// that the worker checks the project the analysis was built of.
     pub fn check_request(&mut self, plugins: &Plugins) -> Option<(u64, String)> {
         let (rev, lang) = self.checks_wanted?;
-        if !self.checks_elsewhere || self.awaiting || (self.elsewhere && (self.analysis.routes_pending || self.asked.is_some())) {
+        if !self.checks_elsewhere || self.awaiting.is_some() || (self.elsewhere && (self.analysis.routes_pending || self.asked.is_some())) {
             return None;
         }
         if self.prj.writes() != self.committed_writes || !self.prj.open.is_empty() {
@@ -4066,7 +4102,7 @@ impl Session {
     /// Where the analysis of the project just opened is while it is built in the
     /// background: the editor shows it instead of the project.
     pub fn opening(&self) -> Option<Progress> {
-        if self.awaiting {
+        if self.awaiting.is_some() {
             return Some(Progress { step: Step::Routing, done: 0, total: 0 });
         }
         let o = self.opening.as_ref()?;
@@ -4529,10 +4565,23 @@ fn follows_pages(op: &Op) -> bool {
     }
 }
 
-/// `op` moves, turns or mirrors a symbol: it gives no device, name or structure level and takes none away.
-fn moves_symbols(op: &Op) -> bool {
-    use openecraft_core::engine::PropRef;
-    matches!(op, Op::Typed(TypedOp::SetProp { prop: PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror, .. }))
+/// `op` moves, turns or mirrors a symbol, or moves a wire, a definition point or a junction as the wires at a moved symbol
+/// do: it gives no device, name or structure level and takes none away.
+fn only_moves(op: &Op) -> bool {
+    use openecraft_core::engine::{Object, PropRef};
+    use openecraft_core::model::{ConnDef, Junction, Wire};
+    // A cable named by its text alone (an op of another program) is bound by the sync.
+    let bound = |cable: &str, id: Option<u64>| cable.is_empty() || id.is_some();
+    match op {
+        Op::Typed(TypedOp::SetProp { prop, .. }) => matches!(prop, PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror),
+        Op::Typed(TypedOp::Update { before, after, .. }) => match (before, after) {
+            (Object::Wire(a), Object::Wire(b)) => bound(&b.cable, b.cable_ref.id()) && Wire { a: b.a, b: b.b, bend: b.bend, ..(**a).clone() } == **b,
+            (Object::ConnDef(a), Object::ConnDef(b)) => bound(&b.cable, b.cable_ref.id()) && ConnDef { pos: b.pos, t: b.t, ..(**a).clone() } == **b,
+            (Object::Junction(a), Object::Junction(b)) => Junction { pos: b.pos, ..(**a).clone() } == **b,
+            _ => false,
+        },
+        _ => false,
+    }
 }
 
 pub mod branches;

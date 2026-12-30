@@ -4,6 +4,7 @@
 //! list, [`run_builtin`] the issues of all of them.
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::ext::cancel::cancelled;
 use openecraft_core::ext::Check;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
@@ -125,7 +126,7 @@ pub fn builtin() -> Vec<Check> {
         // The project information: a rule of a profile of the scope Project checks it.
         reading("grid_operator", tr_const!("Grid operator rules"), &[Area::Pages, Area::Rest, Area::Info], |prj, _| openecraft_core::grid::problems(prj)).explained(tr_const!("The meter cabinet or the supply does not keep the connection rules of the grid operator chosen for the project; the message gives the source of the rule. Fix: change the meter cabinet or supply as the rule asks, or choose the grid operator of the site. Compare the rules with the current documents of the operator before you order.")),
         reading("routing_3d", tr_const!("3D routing"), &[Area::Routing], |_, rd| check_routing(rd.routing())).explained(tr_const!("A wire, cable or tube finds no way through the enclosure in 3D, or a frozen route changed its length. The way needs free space for its thickness and room to bend with its radius. Fix: move its ends or the items in the way, add a duct or a routing path, or choose a thinner line; release a frozen route to route it anew.")),
-        reading("route_rules", tr_const!("Routing rules"), &[Area::Rest, Area::Wiring, Area::Routing], |prj, rd| if prj.layout.route_rules.is_empty() { Vec::new() } else { openecraft_core::routing3d::manual::rule_problems(prj, rd.wiring(), rd.routing()) }).explained(tr_const!("A routing rule leads a wire, or all wires and cables it applies to, through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit them or lies on no way of theirs; the other steps still hold. Fix: change or remove the rule, or open the way.")),
+        reading("route_rules", tr_const!("Routing rules"), &[Area::Pages, Area::Rest, Area::Connections, Area::Wiring, Area::Routing], |prj, rd| if prj.layout.route_rules.is_empty() { Vec::new() } else { openecraft_core::routing3d::manual::rule_problems(prj, rd) }).explained(tr_const!("A routing rule leads a wire, or all wires and cables it applies to, through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit them or lies on no way of theirs; the other steps still hold. Fix: change or remove the rule, or open the way.")),
         reading("door_crossings", tr_const!("Door crossings"), &[Area::Rest], |prj, _| openecraft_core::panel::crossings::problems(prj)).explained(tr_const!("A door crossing is where wires, cables and tubes cross the hinge of a door leaf. It has to lie on a leaf that exists, within its height and beside the other crossings of the leaf. Fix: move, narrow or remove the crossing, or give it another leaf.")),
         reading("structure", tr_const!("Structure identifiers"), &[Area::Pages, Area::Rest], |prj, _| {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
@@ -368,15 +369,21 @@ fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str,
 /// graphics of another symbol, in the title block or outside the drawing area, or smaller than
 /// the project asks for ([`openecraft_core::render::readability`]). Warnings, one per item and
 /// the item it runs into; an error for a text below the least height.
+///
+/// The longest of the built-in checks in a large project (it draws every page): it ends at the next page once its run is
+/// cancelled.
 fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist) -> Vec<Issue> {
     let limits = readability_limits(prj);
     // The contact image of a coil reads the functions of its device.
     let _kept = openecraft_core::properties::keep_device_symbols(prj);
     // A potential runs over every page: its number is found once, not on each of them.
     let numbers = openecraft_core::wirenum::wire_numbers_by_page(prj, open);
+    if cancelled() {
+        return Vec::new();
+    }
     let drawn = openecraft_core::wirenum::numbers_drawn_by_page(prj, open);
     let cored = openecraft_core::netlist::CoredPages::new(prj, nets, open);
-    drawn.into_iter().enumerate().flat_map(|(page_i, drawn)| readability_on(prj, idx, nets, open, &cored, page_i, limits, Some((&numbers[page_i], drawn.into())))).collect()
+    drawn.into_iter().enumerate().take_while(|_| !cancelled()).flat_map(|(page_i, drawn)| readability_on(prj, idx, nets, open, &cored, page_i, limits, Some((&numbers[page_i], drawn.into())))).collect()
 }
 
 /// The height of the capitals below which a text is warned of and the least one, and the
@@ -801,6 +808,14 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
         } else if prj.xref.interruptions == InterruptionMode::Pairs {
             // In pairs the last point of an odd number has no partner.
             if let Some(l) = locs.iter().find(|l| idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
+                v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
+            }
+        } else if prj.xref.interruptions == InterruptionMode::Chain {
+            // A point that goes on from the last page, or comes in on the first; one set to that is a finding of `interruption_directions`.
+            let set = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).is_some_and(|s| openecraft_core::references::chain_direction(prj, s).is_some());
+            // The points between always have a page before and after them: a potential runs over every page.
+            let (first, last) = locs.iter().fold((usize::MAX, 0), |(a, b), l| (a.min(l.page), b.max(l.page)));
+            for l in locs.iter().filter(|l| (l.page == first || l.page == last) && !set(l) && idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
                 v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
             }
         }
@@ -1685,7 +1700,10 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
         Func::Potential | Func::Interruption => return None,
         Func::Terminal => {
             let side = terminal_side(&def, end.pin).to_string();
-            let part = openecraft_core::strips::terminal_part(prj, &s.tag, openecraft_core::strips::is_pe_symbol(&s.sym))?;
+            // A terminal on an upper level has the part of the block it stands on.
+            let function = prj.function_of(s);
+            let base = function.own_level().and_then(|_| openecraft_core::model::terminal_blocks::base(prj, function)).unwrap_or(function);
+            let part = openecraft_core::strips::part_of_terminal(prj, base)?;
             let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&def, end.pin));
             (vec![part], side, at)
         }
@@ -1821,6 +1839,11 @@ fn check_harnesses(prj: &Project, an: &dyn Wired) -> Vec<Issue> {
                 Problem::OutOfRange(id) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: the location of {} is outside the segment (0 … 1)", h.tag, id),
                 Problem::ConnectorWithoutNode(dev) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: connector {} is at no node of the topology", h.tag, dev),
                 Problem::NotRouted(number, a, b) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: wire {} ({} – {}) has no way through the segments", h.tag, number, a, b),
+                Problem::SpaceGone => openecraft_core::issue!(Severity::Warning, None, "Harness {}: the enclosure it is laid out in is gone", h.tag),
+                Problem::ItemGone(node) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: the device node {} is mounted on is gone from the panel layout", h.tag, node),
+                Problem::OutOfReach(dev) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: connector {} stands in an enclosure the harness cannot reach from its own", h.tag, dev),
+                Problem::CableApart(cable) => openecraft_core::issue!(Severity::Info, None, "Harness {}: cable {} is laid and measured on its own, not along the bundle", h.tag, cable),
+                Problem::ByHand(a, b) => openecraft_core::issue!(Severity::Info, None, "Harness {}: the wire {} – {} runs in the bundle, its control points or frozen route are not used", h.tag, a, b),
                 Problem::BendRadius(node, r, min) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: bend radius {} mm at node {} is below the smallest bend radius {} mm of the bundle", h.tag, format!("{r:.0}"), node, format!("{min:.0}")),
             }, Some(h.id)));
         }
