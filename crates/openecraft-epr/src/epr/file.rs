@@ -2,7 +2,6 @@
 //! Lengths are tenths of a millimetre, as in the file.
 
 use super::chunk::Chunk;
-use std::collections::HashMap;
 
 pub(super) type Pt = (i32, i32);
 
@@ -132,15 +131,9 @@ pub(super) struct Placed {
     pub variant: i32,
     pub options: u32,
     pub alternative: i32,
-    /// The number `%C` stands for in the tag, when it has one.
-    pub counter: Option<u8>,
+    /// The number `%C` stands for in the tag.
+    pub counter: i32,
     pub tag: String,
-    /// Id of the symbol whose device this one belongs to: the coil of a contact.
-    pub main: u64,
-    /// Location of the sheet of that symbol, where it differs from the one of this sheet.
-    pub main_location: Option<String>,
-    /// Texts of its own instead of those of the drawing: number and text.
-    pub texts: Vec<(i32, String)>,
     pub value: String,
     pub function: String,
     pub part: u64,
@@ -197,8 +190,6 @@ pub(super) struct Object {
     pub target: u64,
     /// References: the sheet of that plant they point to.
     pub target_sheet: u64,
-    /// References: the reference that continues the wire there, 0 when the file names none.
-    pub partner: u64,
     pub direction: i32,
 }
 
@@ -348,9 +339,6 @@ fn symbol(c: &Chunk) -> Symbol {
     s
 }
 
-/// Days since 1899-12-30 an object can have been created on: 1982 to 2118.
-const TIMES: std::ops::Range<f64> = 30_000.0..80_000.0;
-
 fn placed(c: &Chunk) -> Placed {
     let turn = c.u8(72);
     Placed {
@@ -373,15 +361,11 @@ fn placed(c: &Chunk) -> Placed {
         variant: c.i32(88),
         options: c.u32(92),
         alternative: c.i32(84),
-        counter: Some(c.u8(152)).filter(|n| *n != u8::MAX),
-        main: c.child("OWR").map_or(0, |o| o.id(0)),
-        main_location: None,
-        texts: c.all("ALT").map(|a| (a.i32(0), child_text(a, "STR"))).collect(),
+        counter: c.i32(152),
         tag: child_text(c, "TIT"),
         value: child_text(c, "WRT"),
         function: child_text(c, "FKT"),
-        // Version 6.1 has the part in the record itself; an id is a time, anything else is left over there.
-        part: c.child("IDL").map_or_else(|| if TIMES.contains(&c.f64(112)) { c.id(112) } else { 0 }, |p| p.id(0)),
+        part: c.child("IDL").map_or(0, |p| p.id(0)),
     }
 }
 
@@ -403,7 +387,7 @@ fn object(c: &Chunk) -> Object {
     match kind {
         object::TERMINAL => (o.strip, o.number) = (c.i32(32), c.i32(36)),
         object::BUSBAR => (o.bar, o.length) = (c.id(32), c.i32(40)),
-        object::REFERENCE => (o.target, o.target_sheet, o.partner, o.direction) = (c.id(32), c.id(40), c.id(48), c.i32(56)),
+        object::REFERENCE => (o.target, o.target_sheet, o.direction) = (c.id(32), c.id(40), c.i32(56)),
         _ => {}
     }
     o
@@ -426,78 +410,19 @@ fn sheet(c: &Chunk) -> Sheet {
             b"VBG" => s.wires.push(wire(part)),
             b"VSY" => s.placed.push(placed(part)),
             b"OBJ" => s.objects.push(object(part)),
-            b"ZCN" => {
-                let record = Record::read(part, 0);
-                // The text of a sheet without a font size, as version 6.1 writes all of them, is in a chunk of its own.
-                let text = child_text(part, if record.kind == kind::SYMBOL_TEXT { "STR" } else { "STL" });
-                s.drawings.push(Drawing { record, text, cells: part.child("STR").map(Chunk::strings).unwrap_or_default() });
-            }
+            b"ZCN" => s.drawings.push(Drawing {
+                record: Record::read(part, 0),
+                text: child_text(part, "STL"),
+                cells: part.child("STR").map(Chunk::strings).unwrap_or_default(),
+            }),
             _ => {}
         }
     }
     s
 }
 
-/// Number and tag of a terminal strip.
-fn strip(c: &Chunk) -> (i32, String) {
-    // Version 6.1 has the tag in the record.
-    let (number, tag) = if c.data.len() >= 88 { (c.i32(64), c.text(40, 24)) } else { (c.i32(52), String::new()) };
-    let named = [child_text(c, "TIT"), tag, c.text(0, 40)];
-    (number, named.into_iter().find(|t| !t.trim().is_empty()).unwrap_or_default())
-}
-
-/// The tag a template stands for: `%S` the number of the sheet, `%C` the counter, `%A` the plant, `%P` the location. `%R`
-/// is a place in a rack: without one it takes the character behind it along; `%B` keeps the one behind it only after
-/// other text.
-pub(super) fn fill_tag(template: &str, counter: Option<u8>, sh: &Sheet, plant: &str) -> String {
-    let mut out = String::new();
-    let mut chars = template.chars().peekable();
-    while let Some(c) = chars.next() {
-        if c != '%' {
-            out.push(c);
-            continue;
-        }
-        match chars.next() {
-            Some('S') if sh.number > 0 => out.push_str(&sheet_number(sh)),
-            Some('C') => out.push_str(&counter.map(|n| n.to_string()).unwrap_or_default()),
-            Some('A') => out.push_str(plant),
-            Some('P') => out.push_str(sh.location.trim().trim_start_matches('+')),
-            Some('R') => drop(chars.next_if(|c| *c != '%')),
-            Some('B') if out.is_empty() => drop(chars.next()),
-            // The owner of a symbol is empty; other placeholders are not known.
-            _ => {}
-        }
-    }
-    out
-}
-
-pub(super) fn sheet_number(sh: &Sheet) -> String {
-    if sh.sub > 0 { format!("{}.{}", sh.number, sh.sub) } else { sh.number.to_string() }
-}
-
-/// Fills in the tags of the symbols: a contact has the one of its main symbol, wherever that is drawn.
-fn fill_tags(plant: &mut Plant) {
-    let short = if plant.short.trim().is_empty() { plant.name.trim() } else { plant.short.trim() }.to_string();
-    for sh in &mut plant.sheets {
-        let mut placed = std::mem::take(&mut sh.placed);
-        for pl in &mut placed {
-            pl.tag = fill_tag(&pl.tag, pl.counter, sh, &short);
-        }
-        sh.placed = placed;
-    }
-    let mains: HashMap<u64, (String, String)> = plant.sheets.iter().flat_map(|sh| sh.placed.iter().map(|pl| (pl.id, (pl.tag.clone(), sh.location.clone())))).collect();
-    for sh in &mut plant.sheets {
-        for pl in &mut sh.placed {
-            if let Some((tag, location)) = mains.get(&pl.main).filter(|m| !m.0.trim().is_empty()) {
-                pl.tag.clone_from(tag);
-                pl.main_location = Some(location.clone()).filter(|l| *l != sh.location);
-            }
-        }
-    }
-}
-
 fn plant(c: &Chunk) -> Plant {
-    let mut plant = Plant {
+    Plant {
         id: c.id(136),
         name: c.text(0, 55),
         short: c.text(55, 11),
@@ -507,12 +432,10 @@ fn plant(c: &Chunk) -> Plant {
         title: c.child("FUS").map(title_block),
         paths: c.i32(176),
         zero_based: c.flag(196),
-        strips: c.all("KLM").map(strip).collect(),
+        strips: c.all("KLM").map(|k| (k.i32(52), child_text(k, "TIT"))).collect(),
         bars: c.all("SMS").map(|b| (b.id(32), child_text(b, "TIT"), b.i32(44))).collect(),
         sheets: c.all("BLT").map(sheet).collect(),
-    };
-    fill_tags(&mut plant);
-    plant
+    }
 }
 
 impl File {

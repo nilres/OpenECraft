@@ -273,7 +273,7 @@ fn named_ends(root: &chunk::Chunk, prj: &crate::model::Project) -> (usize, Vec<S
             for e in w.ends.iter().filter(|e| e.kind == file::end::SYMBOL) {
                 let Some(i) = sh.placed.iter().position(|pl| pl.id == e.id) else { continue };
                 let (pl, s) = (&sh.placed[i], &page.symbols[i]);
-                let drawn = symbol::draw(symbols[&pl.symbol], pl.variant, pl.options, (pl.alternative, &pl.texts), &file.pens);
+                let drawn = symbol::draw(symbols[&pl.symbol], pl.variant, pl.options, pl.alternative, &file.pens);
                 let Some(pin) = drawn.pins.iter().position(|q| q.number == e.pin) else { continue };
                 let at = prj.symbol(&s.sym).unwrap().pin_world(pin, s.pos, s.rot, s.mirror);
                 checked += 1;

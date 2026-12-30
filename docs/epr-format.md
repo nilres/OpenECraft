@@ -1,7 +1,7 @@
 # The `.epr` project files of Elektroplanung
 
 OpenECraft imports projects of the freeware program *Elektroplanung* (file extension
-`.epr`; version 6.1 writes the signature `EP11`, version 6.4 `EP16`). This document describes the file
+`.epr`, version 6.4.2 writes the signature `EP16`). This document describes the file
 format as far as the importer (`openecraft_core::epr`) reads it.
 
 **Where this description comes from.** It was written only by looking at project
@@ -14,7 +14,7 @@ have to be read with their own width (a flag is one byte, not four).
 
 ## Container
 
-The file starts with the four bytes `EP16` or `EP11`, followed by a tree of chunks:
+The file starts with the four bytes `EP16`, followed by a tree of chunks:
 
 | Bytes | Content |
 | --- | --- |
@@ -181,7 +181,6 @@ of a sheet (`ZCN`, one record per chunk).
 | 7 | connection point of a symbol at point 1; point 2 is the inner end of its line; number of the connection point (16), number of its name in `STR` (20) |
 | 8 | reference point |
 | 9, 10 | where the tag and the value of a placed symbol are written (point 1), alignment as for texts |
-| 6 | on a sheet: a text without a font size in the child `STR`, as large as its rectangle allows, in the middle of its height; angle in 1/10 degree (20), about the upper left corner |
 | 11 | text on a sheet inside the rectangle point 1 – point 2, the text in the child `STL` (lines end with CR LF): font size in pt (16), angle in degrees (20), alignment (24, one byte), frame (25), wrapped (26), bold (27), italic (28), underlined (29), colour (32) |
 | 12 | picture inside the rectangle point 1 – point 2, number of the `BLD` (16) |
 | 13 | table inside the rectangle, columns (16), rows (20), the cells in the child `STR` |
@@ -224,15 +223,7 @@ parameter) with a `STR`, `IDL` (8 bytes): id of the part (`BTL`).
 
 The tag is stored as it was entered (`-F1`) or as a template that the program fills in
 when it draws the sheet: `%C` stands for the counter at 152, `%P` for the location of
-the sheet (`-X2.%C+%P` is shown as `-X2.7+W2`), `%S` for the number of the sheet, `%A`
-for the plant, and `%R` for a place in a rack: without one the character behind it goes
-too (`%SK%R.%C` is `3K1` on sheet 3). The counter is one byte, 255 when there is none.
-
-Further children: `OWR` (24 bytes): id of the main symbol the symbol belongs to, of its
-sheet and of its plant; a contact has the tag of its coil. `ALT` (8 bytes, number of a
-text at 0) with a `STR`: a text of its own instead of the one of the drawing, for
-instance the name of a connection point. Version 6.1 has no `IDL`: the id of the part is
-in the record itself (112).
+the sheet (`-X2.%C+%P` is shown as `-X2.7+W2`).
 
 ## Objects of a sheet
 
@@ -243,11 +234,10 @@ position (24, 28).
 | --- | --- |
 | 0 | terminal: number of the terminal strip (32, the value at 52 of its `KLM`), number of the terminal (36); the child `TIT` is the template of its text (`%O%B.%C`) |
 | 1 | busbar: a horizontal line from the position to the right; id of its `SMS` (32), length (40) |
-| 2 | reference to another sheet: id of the plant it points to (32), id of the sheet in that plant (40), direction of the arrow in 1/10 degree (56); the child `TIT` is its text, id of the reference that continues the wire there (48, 0: none); `%O` in the text stands for what is connected to that one (`K1-A1`, `X7.35`) |
+| 2 | reference to another sheet: id of the plant it points to (32), id of the sheet in that plant (40), direction of the arrow in 1/10 degree (56); the child `TIT` is its text, `%O` in it stands for the plant. Which object of the other sheet continues a wire is not stored |
 | 5 | contact mirror below a coil: id of the coil (32); children `STB` name the contacts |
 
-`KLM` terminal strip (80 bytes): number (52); child `TIT`: its tag (`-X1`). In version 6.1
-(88 bytes) the tag is in the record (40, 24 bytes) and the number at 64. `SMS`
+`KLM` terminal strip (80 bytes): number (52); child `TIT`: its tag (`-X1`). `SMS`
 busbar (76 bytes): id (32), number of its potential (44); child `TIT`: its name.
 
 ## Wires

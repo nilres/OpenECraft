@@ -4,7 +4,7 @@
 mod rooms;
 
 use super::file::{self, end, kind, object, sheet, File, Placed, Plant, Pt, Sheet, Symbol, TitleBlock};
-use super::symbol::{self, mm, Drawn, LETTER};
+use super::symbol::{self, mm, Drawn};
 use super::{Import, Options};
 use crate::frame::{Labels, Paper, PlotFrame};
 use crate::geom::{p, P};
@@ -34,8 +34,6 @@ const MARGIN: f32 = 5.0;
 const STRIP: f32 = 5.0;
 /// How far a drawing may reach over the drawing area before it counts as too large.
 const SLACK: f32 = 3.0;
-/// From the point of a reference to the text behind its arrow.
-const ARROW: f32 = 3.2;
 /// How far a wire end may be from what it names to be led there: the names of a
 /// file are not always up to date.
 const REACH: f32 = 2.0;
@@ -43,6 +41,8 @@ const REACH: f32 = 2.0;
 const PLAN_ROOM: (f32, f32) = (22.0, 28.0);
 /// Points per millimetre.
 const PT: f32 = 25.4 / 72.0;
+/// Width of a letter of a tag for its height, to place tags that end at a point.
+const LETTER: f32 = 0.6;
 const TAG_SIZE: f32 = 2.5;
 const VALUE_SIZE: f32 = 2.0;
 
@@ -83,18 +83,17 @@ enum Role {
 }
 
 /// How a symbol of the file is drawn for a placed symbol.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 struct Variant {
     symbol: u64,
     variant: i32,
     options: u32,
     alternative: i32,
-    texts: Vec<(i32, String)>,
 }
 
 impl Variant {
     fn of(pl: &Placed) -> Variant {
-        Variant { symbol: pl.symbol, variant: pl.variant, options: pl.options, alternative: pl.alternative, texts: pl.texts.clone() }
+        Variant { symbol: pl.symbol, variant: pl.variant, options: pl.options, alternative: pl.alternative }
     }
 }
 
@@ -131,9 +130,16 @@ fn letters(template: &str) -> String {
     out
 }
 
-/// The tag of a placed symbol: a device that is not named by an aspect is a product.
+/// The tag of a placed symbol: `%C` in it stands for its counter, `%P` for the
+/// location of the sheet.
 fn tag_of(pl: &Placed, sh: &Sheet) -> String {
-    let tag = file::fill_tag(&pl.tag, pl.counter, sh, "");
+    let location = sh.location.trim().trim_start_matches('+');
+    let mut tag = pl.tag.replace("%C", &pl.counter.max(0).to_string()).replace("%P", location);
+    // Other placeholders are not known.
+    while let Some(i) = tag.find('%') {
+        let end = tag[i..].char_indices().nth(2).map_or(tag.len(), |(n, _)| i + n);
+        tag.replace_range(i..end, "");
+    }
     let tag = tag.trim().trim_end_matches('+');
     if tag.is_empty() || tag.starts_with(['-', '=', '+']) { tag.to_string() } else { format!("-{tag}") }
 }
@@ -266,10 +272,6 @@ impl View {
 struct Reference {
     /// Plant, sheet and id of the object.
     at: (usize, usize, u64),
-    /// Its text starts with what the other end is connected to.
-    placeholder: bool,
-    /// Id of the object that continues it, 0 when the file does not name it.
-    partner: u64,
     /// Plant and sheet it points to.
     target: Option<(usize, usize)>,
     pos: Pt,
@@ -404,10 +406,6 @@ struct Converter<'a> {
     functions: Vec<String>,
     /// The name of the references that continue a wire, by plant, sheet and object.
     labels: HashMap<(usize, usize, u64), String>,
-    /// Ends of wires away from the object the file names.
-    apart: usize,
-    /// Texts of sheets in a rectangle too small to read them.
-    tiny: usize,
     /// References joined by their order, and those that found no other end.
     by_order: usize,
     unpaired: usize,
@@ -449,8 +447,6 @@ impl<'a> Converter<'a> {
             helpers: BTreeSet::new(),
             functions: Vec::new(),
             labels: HashMap::new(),
-            apart: 0,
-            tiny: 0,
             by_order: 0,
             unpaired: 0,
             options,
@@ -471,11 +467,7 @@ impl<'a> Converter<'a> {
 
     fn drawn(&mut self, v: Variant) -> Option<&Drawn> {
         let (sym, pens) = (*self.symbols.get(&v.symbol)?, &self.file.pens);
-        if !self.drawn.contains_key(&v) {
-            let drawn = symbol::draw(sym, v.variant, v.options, (v.alternative, &v.texts), pens);
-            self.drawn.insert(v.clone(), drawn);
-        }
-        self.drawn.get(&v)
+        Some(self.drawn.entry(v).or_insert_with(|| symbol::draw(sym, v.variant, v.options, v.alternative, pens)))
     }
 
     /// One main function for every tag: a coil before other symbols with connection
@@ -493,7 +485,6 @@ impl<'a> Converter<'a> {
                 for pl in &sh.placed {
                     let Some(sym) = self.symbols.get(&pl.symbol).copied() else { continue };
                     let tag = tag_of(pl, sh);
-                    let location = pl.main_location.as_ref().unwrap_or(&sh.location);
                     if tag.is_empty() {
                         self.roles.insert(pl.id, Role::Graphic);
                         continue;
@@ -502,12 +493,11 @@ impl<'a> Converter<'a> {
                     let class = class(&sym.name);
                     let rank = match (class, pins) {
                         (_, false) => 3,
-                        _ if pl.main != 0 => 2,
                         (Class::Coil, _) => 0,
                         (Class::Other, _) => 1,
                         (Class::Contact(_), _) => 2,
                     };
-                    devices.entry((pi, location.as_str(), tag)).or_default().push((rank, pl.id, class, pins));
+                    devices.entry((pi, sh.location.as_str(), tag)).or_default().push((rank, pl.id, class, pins));
                 }
             }
         }
@@ -528,13 +518,11 @@ impl<'a> Converter<'a> {
     /// The project symbol of a placed symbol, added to the project when it is new.
     fn symbol_key(&mut self, pl: &Placed, role: Role) -> Option<String> {
         let v = Variant::of(pl);
-        let key = (v, role);
-        if let Some(known) = self.keys.get(&key) {
-            return Some(known.clone());
+        if let Some(key) = self.keys.get(&(v, role)) {
+            return Some(key.clone());
         }
-        let (v, _) = key;
         let sym = *self.symbols.get(&v.symbol)?;
-        let drawn = self.drawn(v.clone())?.clone();
+        let drawn = self.drawn(v)?.clone();
         self.parameters |= drawn.parameters;
         self.unknown += drawn.unknown;
         let variant = usize::try_from(v.variant).ok().filter(|i| *i > 0).and_then(|i| sym.variants.get(i)).cloned().unwrap_or_default();
@@ -735,46 +723,13 @@ impl<'a> Converter<'a> {
         (min.x < a.x - SLACK || min.y < a.y - SLACK || max.x > b.x + SLACK || max.y > b.y + SLACK).then_some(((min, max), (a, b)))
     }
 
-    /// The connection point or terminal a wire joins to a reference (`K1-A1`, `X7.35`), by plant, sheet and reference.
-    fn connected(&mut self) -> HashMap<(usize, usize, u64), String> {
-        let file = self.file;
-        let mut out = HashMap::new();
-        for (pi, plant) in file.plants.iter().enumerate() {
-            for (si, sh) in plant.sheets.iter().enumerate() {
-                for w in &sh.wires {
-                    for (a, b) in [(w.ends[0], w.ends[1]), (w.ends[1], w.ends[0])] {
-                        if a.kind != end::REFERENCE {
-                            continue;
-                        }
-                        let name = match b.kind {
-                            end::SYMBOL => sh.placed.iter().find(|pl| pl.id == b.id).and_then(|pl| {
-                                let pin = self.drawn(Variant::of(pl))?.pins.iter().find(|q| q.number == b.pin)?.name.clone();
-                                Some((tag_of(pl, sh), if pin.is_empty() { pin } else { format!("-{pin}") }))
-                            }),
-                            end::TERMINAL => sh.objects.iter().find(|o| o.kind == object::TERMINAL && o.id == b.id).and_then(|o| {
-                                let strip = plant.strips.iter().find(|s| s.0 == o.strip)?;
-                                Some((strip.1.trim().to_string(), format!(".{}", o.number)))
-                            }),
-                            _ => None,
-                        };
-                        if let Some((tag, point)) = name.filter(|n| !n.0.is_empty()) {
-                            out.entry((pi, si, a.id)).or_insert_with(|| format!("{}{point}", tag.trim_start_matches('-')));
-                        }
-                    }
-                }
-            }
-        }
-        out
-    }
-
     /// The references that continue a wire get the name of the reference they continue
-    /// on. Most files name it. Otherwise it is one of the sheet they point to that points
-    /// back: the text of a reference names the current path of the other one, and without
-    /// that the references of two sheets are joined in their order.
+    /// on: the one of the sheet they point to that points back. The file does not name
+    /// it; the text of a reference names the current path of the other one, and
+    /// without that the references of two sheets are joined in their order.
     fn pair_references(&mut self) {
         let file = self.file;
         let mut refs: Vec<Reference> = Vec::new();
-        let connected = self.connected();
         for (pi, plant) in file.plants.iter().enumerate() {
             for (si, sh) in plant.sheets.iter().enumerate().filter(|(_, s)| s.kind == sheet::SCHEMATIC) {
                 for o in sh.objects.iter().filter(|o| o.kind == object::REFERENCE) {
@@ -791,7 +746,7 @@ impl<'a> Converter<'a> {
                     let plant_name = file.plants.iter().position(|a| a.id == o.target).map(|i| format!("={}", self.functions[i]));
                     let text = o.text.replace("%O", plant_name.as_deref().unwrap_or("")).trim().to_string();
                     let column = column(plant, sh, o.pos.0);
-                    refs.push(Reference { at: (pi, si, o.id), partner: o.partner, target, pos: o.pos, placeholder: o.text.starts_with("%O"), text, column, place: format!("{}.{column}", sh.number) });
+                    refs.push(Reference { at: (pi, si, o.id), target, pos: o.pos, text, column, place: format!("{}.{column}", sh.number) });
                 }
             }
         }
@@ -799,18 +754,11 @@ impl<'a> Converter<'a> {
         let hint = |r: &Reference| r.text.rsplit(['.', '/']).next().filter(|_| r.text.contains(['.', '/'])).and_then(|n| n.trim().parse::<i32>().ok());
         let points_back = |r: &Reference, other: &Reference| r.target == Some((other.at.0, other.at.1)) && other.target == Some((r.at.0, r.at.1)) && r.at != other.at;
         let mut partner: Vec<Option<usize>> = vec![None; refs.len()];
-        // The ids alone are not enough: a copied plant has the ones of the first. A file that names the other ends names all of them: what is left there goes nowhere.
-        let named = refs.iter().any(|r| r.partner != 0);
-        for i in 0..refs.len() {
-            if let Some(j) = (0..refs.len()).find(|j| refs[i].partner == refs[*j].at.2 && refs[*j].partner == refs[i].at.2 && points_back(&refs[i], &refs[*j])) {
-                partner[i] = Some(j);
-            }
-        }
         // By the texts: each names the current path of the other; then those where only
         // one of the two has such a text.
         for both in [true, false] {
             for i in 0..refs.len() {
-                if partner[i].is_some() || named {
+                if partner[i].is_some() {
                     continue;
                 }
                 let back = |j: usize| if both { hint(&refs[j]) == Some(refs[i].column) } else { hint(&refs[j]).is_none() };
@@ -824,7 +772,7 @@ impl<'a> Converter<'a> {
         }
         // By their order from the top, where two sheets have as many for each other.
         for i in 0..refs.len() {
-            if partner[i].is_some() || named {
+            if partner[i].is_some() {
                 continue;
             }
             let Some(to) = refs[i].target else { continue };
@@ -846,12 +794,6 @@ impl<'a> Converter<'a> {
                 partner[a] = Some(b);
                 partner[b] = Some(a);
                 self.by_order += 1;
-            }
-        }
-        // The old program shows for a reference what is connected to the one that continues it.
-        for i in 0..refs.len() {
-            if let Some(at) = partner[i].and_then(|j| connected.get(&refs[j].at)).filter(|_| refs[i].placeholder) {
-                refs[i].text = at.clone() + refs[i].text.trim_start_matches(|c: char| !c.is_whitespace());
             }
         }
         let mut used: HashMap<String, usize> = HashMap::new();
@@ -904,7 +846,7 @@ impl<'a> Converter<'a> {
                 return None;
             }
         };
-        let mut name = file::sheet_number(sh);
+        let mut name = if sh.sub > 0 { format!("{}.{}", sh.number, sh.sub) } else { sh.number.to_string() };
         let mut n = 2;
         while !names.insert(name.clone()) {
             name = format!("{}.{n}", sh.number);
@@ -951,13 +893,7 @@ impl<'a> Converter<'a> {
         // Where a wire that names an object and a connection point has to end.
         let mut pins: HashMap<(u64, i32), P> = HashMap::new();
         for pl in &sh.placed {
-            // A contact away from its coil: the device is at the location of that.
-            let away = pl.main_location.as_deref().map(|l| l.trim().trim_start_matches('+')).filter(|l| !l.is_empty());
-            let tag = match (away, tag_of(pl, sh)) {
-                (Some(location), tag) if tag.starts_with('-') => format!("+{location}{tag}"),
-                (_, tag) => tag,
-            };
-            self.place(pl, &tag, page, &mut pins);
+            self.place(pl, &tag_of(pl, sh), page, &mut pins);
         }
         // Wires are connected where the file says so, not where they happen to touch.
         page.values.set_explicit_wire_junctions(true);
@@ -996,13 +932,7 @@ impl<'a> Converter<'a> {
                     let sym = symlib::scaled_key(&self.helper(key), view.factor);
                     // The arrow of the symbol points to the right; directions are counter-clockwise.
                     let rot = ((3600 - o.direction.rem_euclid(3600)) as f32 / 900.0).round() as u8 % 4;
-                    // The texts at an arrow up or down stand upright: horizontal ones would run over its neighbours.
-                    let beside = |x: f32| match rot {
-                        1 => Some(TextPlace { offset: p(x, ARROW) * view.factor, anchor: Anchor::Right, angle: 90.0 }),
-                        3 => Some(TextPlace { offset: p(x, -ARROW) * view.factor, anchor: Anchor::Left, angle: 90.0 }),
-                        _ => None,
-                    };
-                    page.symbols.push(SymbolInst { id: self.prj.new_id(), sym, pos, rot, label, label_place: beside(0.0), xref_place: beside(2.6), ..Default::default() });
+                    page.symbols.push(SymbolInst { id: self.prj.new_id(), sym, pos, rot, label, ..Default::default() });
                     targets.insert(o.id, Target::Points(vec![pos]));
                 }
                 // The contacts of a coil are listed below it by the editor itself.
@@ -1013,7 +943,7 @@ impl<'a> Converter<'a> {
         // Where a wire ends on a busbar or on another wire, and where it comes from.
         let mut tees = Vec::new();
         for w in &sh.wires {
-            self.wire(w, sh, &pins, &targets, page, &mut tees);
+            self.wire(w, &pins, &targets, page, &mut tees);
         }
         self.join_terminals(sh, &targets, page);
         for (q, from) in tees {
@@ -1045,9 +975,7 @@ impl<'a> Converter<'a> {
         let view = self.view;
         let pos = view.at(pl.pos);
         let (rot, mirror) = orientation(pl.turns, pl.mirror_x, pl.mirror_y);
-        // The scale the key keeps, not the one of the file: the wires have to end on the connection points as they are drawn.
-        let sym = symlib::scaled_key(&key, if pl.scale.is_finite() && pl.scale > 0.0 { pl.scale } else { 1.0 } * view.factor);
-        let scale = symlib::scale_of(&sym).1;
+        let scale = if pl.scale.is_finite() && pl.scale > 0.0 { pl.scale } else { 1.0 } * view.factor;
         let drawn = self.drawn.get(&Variant::of(pl)).cloned().unwrap_or_default();
         for q in &drawn.pins {
             pins.entry((pl.id, q.number)).or_insert(pos + (q.pos * scale).transform(rot, mirror));
@@ -1055,7 +983,7 @@ impl<'a> Converter<'a> {
         let tag = if role == Role::Graphic { String::new() } else { structure::complete_at(page, pos, entered) };
         let mut s = SymbolInst {
             id: self.prj.new_id(),
-            sym,
+            sym: symlib::scaled_key(&key, scale),
             pos,
             rot,
             mirror,
@@ -1132,7 +1060,7 @@ impl<'a> Converter<'a> {
         targets.insert(o.id, Target::Points(vec![c + p(0.0, -radius).transform(rot, false), c + p(0.0, radius).transform(rot, false)]));
     }
 
-    fn wire(&mut self, w: &file::Wire, sh: &Sheet, pins: &HashMap<(u64, i32), P>, targets: &HashMap<u64, Target>, page: &mut Page, tees: &mut Vec<(P, P)>) {
+    fn wire(&mut self, w: &file::Wire, pins: &HashMap<(u64, i32), P>, targets: &HashMap<u64, Target>, page: &mut Page, tees: &mut Vec<(P, P)>) {
         // A point on a straight run is no end of a wire here: it would join the wire to
         // one it only crosses there.
         let mut pts: Vec<P> = Vec::new();
@@ -1178,27 +1106,12 @@ impl<'a> Converter<'a> {
                 end::SYMBOL => pins.get(&(e.id, e.pin)).copied(),
                 end::TERMINAL | end::REFERENCE => targets.get(&e.id).map(|t| t.nearest(at)),
                 // The busbar or wire a file names is not always there any more: the end
-                // then joins what it lies on. An end that lies on nothing goes on straight to a
-                // busbar that was moved away from it.
-                end::BUSBAR => {
-                    let bar = targets.get(&e.id).map(|t| t.nearest(at));
-                    let on_wire = || sh.wires.iter().filter(|o| !std::ptr::eq(*o, w)).flat_map(|o| o.points.windows(2)).any(|s| crate::geom::dist_to_segment(at, view.at(s[0]), view.at(s[1])) < 0.05);
-                    let on_bar = || targets.values().any(|t| matches!(t, Target::Line(a, b) if crate::geom::dist_to_segment(at, *a, *b) < 0.05));
-                    let to = bar.filter(|to| to.dist(at) <= REACH || ((to.x - at.x).abs() < 0.01 && !on_wire() && !on_bar()));
-                    if let Some(to) = to.filter(|to| to.dist(at) > REACH) {
-                        add(&mut self.prj, at, to);
-                        tees.push((to, at));
-                        continue;
-                    }
-                    Some(to.unwrap_or(at))
-                }
+                // then joins what it lies on.
+                end::BUSBAR => Some(targets.get(&e.id).map(|t| t.nearest(at)).filter(|to| to.dist(at) <= REACH).unwrap_or(at)),
                 end::WIRE => Some(at),
                 _ => None,
             };
-            let Some(to) = to.filter(|to| to.dist(at) <= REACH) else {
-                self.apart += usize::from(e.kind != 0);
-                continue;
-            };
+            let Some(to) = to.filter(|to| to.dist(at) <= REACH) else { continue };
             add(&mut self.prj, at, to);
             if matches!(e.kind, end::BUSBAR | end::WIRE) {
                 tees.push((to, if to.same(at) { before.unwrap_or(at) } else { at }));
@@ -1251,7 +1164,6 @@ impl<'a> Converter<'a> {
             kind::TRIANGLE => page.graphics_mut().shapes_mut().push(shape(ShapeKind::Polygon, at(0), at(2), (0..3).map(at).collect(), r.filled)),
             kind::ELLIPSE => page.graphics_mut().shapes_mut().push(shape(ShapeKind::Ellipse, at(0), at(1), Vec::new(), r.filled)),
             kind::TEXT => self.text(d, page),
-            kind::SYMBOL_TEXT => self.fitted_text(d, page),
             kind::PICTURE => match self.file.pictures.iter().find(|q| q.number == r.columns && !q.jpeg.is_empty()) {
                 Some(pic) => page.graphics_mut().images_mut().push(ImageItem {
                     id,
@@ -1302,34 +1214,6 @@ impl<'a> Converter<'a> {
             frame: r.frame,
             ..Default::default()
         });
-    }
-
-    /// A text without a font size: in the middle of the height of its rectangle, as large as that allows. The rectangle
-    /// is the one of the text before it was turned about the upper left corner.
-    fn fitted_text(&mut self, d: &file::Drawing, page: &mut Page) {
-        let r = &d.record;
-        let text = d.text.replace("\r\n", "\n").trim_end().to_string();
-        let (a, b) = (self.view.at(r.pts[0]), self.view.at(r.pts[1]));
-        let (corner, w, h) = (p(a.x.min(b.x), a.y.min(b.y)), (b.x - a.x).abs(), (b.y - a.y).abs());
-        let letters = text.lines().map(|l| l.trim_end().chars().count()).max().unwrap_or(0) as f32;
-        if letters == 0.0 {
-            return;
-        }
-        let size = (h / text.lines().count() as f32 * TITLE_FILL).min(w * 0.9 / (letters * LETTER));
-        if size < 0.5 {
-            self.tiny += 1;
-            return;
-        }
-        let align = symbol::anchor(r.align);
-        let x = match align {
-            Anchor::Left => 0.0,
-            Anchor::Center => w / 2.0,
-            Anchor::Right => w,
-        };
-        let angle = r.angle as f32 / 10.0;
-        let (sin, cos) = angle.to_radians().sin_cos();
-        let pos = corner + p(x * cos + h / 2.0 * sin, h / 2.0 * cos - x * sin);
-        page.texts.push(TextItem { id: self.prj.new_id(), pos, text, size, angle, align, valign: VAnchor::Middle, ..Default::default() });
     }
 
     /// A table: its grid as lines, its cells as texts.
@@ -1422,12 +1306,6 @@ impl<'a> Converter<'a> {
         }
         if self.levels {
             left_out.push(tr("The levels of multi-level terminals: terminals with the same number were put on levels in their order").into());
-        }
-        if self.apart > 0 {
-            left_out.push(tr_fmt!("{} ends of wires are not drawn at the object the file names for them: they were left open", self.apart));
-        }
-        if self.tiny > 0 {
-            left_out.push(tr_fmt!("{} texts in rectangles too small to read them", self.tiny));
         }
         if self.by_order > 0 {
             left_out.push(tr_fmt!("Which reference continues a wire on the other sheet: {} pairs of references were joined in their order", self.by_order));

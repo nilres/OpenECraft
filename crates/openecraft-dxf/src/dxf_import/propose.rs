@@ -45,9 +45,6 @@ pub fn propose(prj: &Project, text: &str, description: &str, after: usize, opts:
     }
 
     let mut notes = vec![tr_fmt!("{} drawing elements, {} texts and {} symbols on the page", r.shapes, r.texts, r.symbols)];
-    if r.pins > 0 {
-        notes.push(tr_fmt!("{} connection points found: the drawing has none, they are the short lines out of the outline of a block with the text beside them", r.pins));
-    }
     if found > 0 {
         notes.push(tr_fmt!("Device tags the project has already: {}. The symbols join these devices, which keep the data they have", found));
     }
