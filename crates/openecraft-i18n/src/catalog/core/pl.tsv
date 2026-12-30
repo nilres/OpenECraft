@@ -2478,6 +2478,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	Płaszcz
 The year of weather does not hold the 8760 hours of a year	Rok pogodowy nie zawiera 8760 godzin roku
 There is no element at place {}	Na pozycji {} nie ma elementu
 There is no mounting rail on the face of the device	Na płaszczyźnie urządzenia nie ma szyny montażowej
+There is no write access to the folder {}	Brak dostępu do zapisu w folderze {}
 Thermal overload relay	Przekaźnik termiczny
 Thermal overload relay 1-pole	Przekaźnik przeciążeniowy termiczny 1-biegunowy
 Thermal overload relay 2-pole	Przekaźnik przeciążeniowy termiczny 2-biegunowy
@@ -2807,6 +2808,7 @@ orange	pomarańczowy
 over the door hinge, direct	przez zawias drzwi, bezpośrednio
 over the door hinge, via cable ducts	przez zawias drzwi, kanałami kablowymi
 page properties	właściwości strony
+partly routed: {} mm to the cable entries	poprowadzony częściowo: {} mm do wejść kablowych
 perceptible	zauważalne
 pigtail {} mm	pigtail {} mm
 pilot	sterowanie
@@ -2907,6 +2909,7 @@ yellow	żółty
 {} is declared twice	{} zadeklarowano dwukrotnie
 {} is defined twice	{} zdefiniowano dwukrotnie
 {} is inside the region {} but has another structure	{} leży w obszarze {}, ale ma inną strukturę
+{} is joined with {}: the supply is grounded	{} jest połączony z {}: zasilanie jest uziemione
 {} is neither the protective device nor a device of the circuit of {}	{} nie jest ani urządzeniem zabezpieczającym, ani urządzeniem obwodu {}
 {} is no ID: an ID is a whole number of a client and a counter	{} nie jest ID: ID to liczba całkowita złożona z klienta i licznika
 {} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe

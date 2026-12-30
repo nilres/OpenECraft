@@ -2461,6 +2461,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	Arbetspl
 The year of weather does not hold the 8760 hours of a year	Väderåret innehåller inte årets 8760 timmar
 There is no element at place {}	Det finns inget element på plats {}
 There is no mounting rail on the face of the device	Det finns ingen monteringsskena på apparatens yta
+There is no write access to the folder {}	Det finns ingen skrivåtkomst till mappen {}
 Thermal overload relay	Termiskt överlastrelä
 Thermal overload relay 1-pole	Termiskt överlastrelä 1-poligt
 Thermal overload relay 2-pole	Termiskt överlastrelä 2-poligt
@@ -2789,6 +2790,7 @@ orange	orange
 over the door hinge, direct	över dörrgångjärnet, direkt
 over the door hinge, via cable ducts	över dörrgångjärnet, via kabelkanaler
 page properties	sidegenskaper
+partly routed: {} mm to the cable entries	delvis dragen: {} mm till kabelinföringarna
 perceptible	märkbar
 pigtail {} mm	pigtail {} mm
 pilot	styr
@@ -2890,6 +2892,7 @@ yellow	gul
 {} is declared twice	{} är deklarerad två gånger
 {} is defined twice	{} är definierad två gånger
 {} is inside the region {} but has another structure	{} ligger i området {} men har en annan struktur
+{} is joined with {}: the supply is grounded	{} är förbunden med {}: matningen är jordad
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
 {} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan

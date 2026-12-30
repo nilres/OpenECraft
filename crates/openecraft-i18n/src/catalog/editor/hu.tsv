@@ -2030,6 +2030,7 @@ Open a specific project	Adott projekt megnyitása
 Open and save shared projects, lock pages	Megosztott projektek megnyitása és mentése, oldalak zárolása
 Open archive…	Archívum megnyitása…
 Open arrow	Nyitott nyíl
+Open as copy	Megnyitás másolatként
 Open as project	Megnyitás projektként
 Open cable ducts	Kábelcsatornák megnyitása
 Open demo project	Bemutatóprojekt megnyitása
@@ -2077,6 +2078,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	Az OpenECraft
 OpenECraft {} is skipped	Az OpenECraft {} kihagyva
 OpenECraft {} is up to date	Az OpenECraft {} naprakész
 Opened {}	{} megnyitva
+Opened {} as a copy: Save asks where to put the project	{} megnyitva másolatként: a Mentés megkérdezi, hová kerüljön a projekt
 Opened {} from Vault (version {})	{} megnyitva a Vaultból ({} verzió)
 Opened {} from the project server	{} megnyitva a projektszerverről
 Opening angle of the door in the 3D view	Az ajtó nyitási szöge a 3D nézetben
@@ -3683,6 +3685,7 @@ Y axis	Y tengely
 YYYY-MM-DD	ÉÉÉÉ-HH-NN
 Year	Év
 Year of weather of {} read	{} időjárási éve beolvasva
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Megnyithatja másolatként: az eredeti változatlan marad, a Mentés pedig megkérdezi, hová kerüljön a projekt.
 You may only view this project.	Ezt a projektet csak megtekintheti.
 You may only view {}: nothing can be copied into it.	A(z) {} projektet csak megtekintheti: semmi sem másolható bele.
 You may review this project: comments, markup and approvals, no other changes.	Ezt a projektet véleményezheti: megjegyzések, korrektúrák és jóváhagyások, más módosítás nem.
@@ -3871,6 +3874,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} kábel
 {} cables, {} %	{} kábel, {} %
 {} cannot be repaired from its backup.	{} nem javítható a biztonsági mentéséből.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nem alakítható át a helyén, mert az eredetije nem tartható meg mellette: {}.
 {} catalog parts added	{} katalógusalkatrész hozzáadva
 {} cells changed	{} cella módosítva
 {} cells changed, {} problems: {}	{} cella módosítva, {} probléma: {}
@@ -3949,6 +3953,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	A(z) {} nincs a lemezképben
 {} is not in the parts database yet: import it, then drag it here	{} még nincs az alkatrész-adatbázisban: importálja, majd húzza ide
 {} is not made for wall mounting: place it on a mounting rail	{} nem falra szerelésre készült: helyezze szerelősínre
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} nem íródik felül, mert az eredetije nem tartható meg mellette: {}. Mentse a projektet máshová a Mentés másként paranccsal
 {} is set off by hand; the next click lets it go	A(z) {} kézzel ki van kapcsolva; a következő kattintás felszabadítja
 {} is set on by hand; the next click lets it go	A(z) {} kézzel be van kapcsolva; a következő kattintás felszabadítja
 {} items copied	{} elem másolva
@@ -4058,7 +4063,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	Figyelmeztetések: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} időközben módosult a projektszerveren. A beírt adatok megmaradnak; hozza létre újra a másolatot a jelenleg mentett állapot másolásához.
 {} was imported into the parts database; its page no longer exists	{} bekerült az alkatrész-adatbázisba; az oldala már nem létezik
-{} was not opened: the original could not be kept.	{} nem nyílt meg: az eredetit nem sikerült megőrizni.
 {} was repaired. The files as they were: {}	{} kijavítva. Az eredeti fájlok: {}
 {} was taken there and is now {}.	{} ott már foglalt volt, most {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} egy másik program módosításai nélkül lett kiírva, és a projekt a helyén marad: {}

@@ -2469,6 +2469,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	Çalış
 The year of weather does not hold the 8760 hours of a year	Hava durumu yılı bir yılın 8760 saatini içermiyor
 There is no element at place {}	{} konumunda öğe yok
 There is no mounting rail on the face of the device	Cihazın yüzeyinde montaj rayı yok
+There is no write access to the folder {}	{} klasörüne yazma erişimi yok
 Thermal overload relay	Termik aşırı yük rölesi
 Thermal overload relay 1-pole	Termik aşırı yük rölesi 1 kutuplu
 Thermal overload relay 2-pole	Termik aşırı yük rölesi 2 kutuplu
@@ -2799,6 +2800,7 @@ orange	turuncu
 over the door hinge, direct	kapı menteşesi üzerinden, doğrudan
 over the door hinge, via cable ducts	kapı menteşesi üzerinden, kablo kanalları aracılığıyla
 page properties	sayfa özellikleri
+partly routed: {} mm to the cable entries	kısmen yönlendirildi: kablo girişlerine kadar {} mm
 perceptible	algılanabilir
 pigtail {} mm	pigtail {} mm
 pilot	pilot
@@ -2901,6 +2903,7 @@ yellow	sarı
 {} is in its way at its end {}, at {} mm in {}: strip the sheath of the cable before this end (strip_cable with a point) or lay {} another way.	{}, {} ucunda yolunu kapatıyor, {} mm konumunda, {} içinde: kablonun kılıfını bu uçtan önce soyun (bir nokta ile strip_cable) veya {} için başka bir yol seçin.
 {} is in its way at {} mm in {}.	{}, {} mm konumunda yolunu kapatıyor, {} içinde.
 {} is inside the region {} but has another structure	{} {} bölgesinin içinde ama başka bir yapıya sahip
+{} is joined with {}: the supply is grounded	{}, {} ile bağlı: besleme topraklanmış
 {} is neither the protective device nor a device of the circuit of {}	{} ne koruma cihazı ne de {} devresinin bir cihazıdır
 {} is no ID: an ID is a whole number of a client and a counter	{} bir kimlik değil: kimlik, bir istemci ve bir sayaçtan oluşan tam sayıdır
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
