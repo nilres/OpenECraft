@@ -1197,12 +1197,22 @@ fn locate_symbol_by<'a>(prj:&'a Project,s:&crate::model::SymbolInst,items:&dyn F
         let matching:Vec<_>=all.iter().copied().filter(|(_,it)|selected.is_none_or(|part|part==it.part)).collect();
         return if matching.len()==1 {Some(matching[0])} else if all.len()==1 {Some(all[0])} else {None};
     }
-    let mut exact=all.iter().copied().filter(|(_,it)|it.terminal==s.label);
-    match (exact.next(),exact.next()) {
-        (None,_) => all.iter().copied().find(|(_,it)|it.terminal.is_empty()),
-        (Some(first),None) => Some(first),
-        _ => None,
+    // Under its own designation, else, on an upper level of a block, under the one of its base. The base is a search of the
+    // project: only for a strip whose terminals are placed one by one.
+    let named=|label:&str| {
+        let mut exact=all.iter().copied().filter(|(_,it)|it.terminal==label);
+        (exact.next(),exact.next().is_some())
+    };
+    let mut found=named(&s.label);
+    if found.0.is_none() && all.iter().any(|(_,it)|!it.terminal.is_empty()) {
+        if let Some(base)=crate::model::terminal_blocks::base(prj,s).filter(|b|!b.label.is_empty()) {found=named(&base.label);}
     }
+    match found {
+        (_,true) => return None,
+        (Some(first),_) => return Some(first),
+        _ => {}
+    }
+    all.iter().copied().find(|(_,it)|it.terminal.is_empty())
 }
 
 /// Devices with parts that are not placed in any enclosure yet, and fluid device
@@ -2202,7 +2212,10 @@ pub enum EndKind {
 impl RoutedWire {
     /// The wire links two connection points of one device: it is in the wiring with its
     /// length from one to the other at the device, not laid through the ducts (unless a routing
-    /// rule of its own says so) nor in 3D, and drawn there only when selected.
+    /// rule of its own or [`RoutingRules::jumpers_in_ducts`] says so) nor in 3D, and drawn there
+    /// only when selected.
+    ///
+    /// [`RoutingRules::jumpers_in_ducts`]: crate::model::routing3d::RoutingRules::jumpers_in_ducts
     pub fn links_one_device(&self) -> bool {
         self.link
     }
@@ -2473,7 +2486,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let carried = Carried::laid(prj, &c.cable, &c.net);
         let usable = !rules.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
         // A link stays at its device, unless a rule of its own leads it through a duct (or points lead it on the door).
-        let at_device = link && c.cable.is_empty();
+        let at_device = link && c.cable.is_empty() && !prj.layout.routing.jumpers_in_ducts;
         let steps = steps_for(&rules, RuledWire { from: &from, to: &to, potential: &c.potential, class: carried.class, enclosures: (ea, eb), at: (pa.pos, pb.pos), usable }, at_device);
         let across = |a: P, b: P| link_route(prj, ia, points.get(&ia.id), [(sa, c.a.pin), (sb, c.b.pin)], vec![a, b]);
         let carried = Some(carried);
@@ -2624,7 +2637,7 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
         let (net, cost) = (networks.of(routed[i].enclosure), |duct: u64, s: f32, t: f32| loads.cost(duct, s, t, area));
         // The rules it follows are followed again: they come before the fill.
         let w = &routed[i];
-        let ruled = RuledWire { from: &w.from, to: &w.to, potential: &w.potential, class: carried.class, enclosures: (w.enclosure, w.enclosure), at: (from.pos, to.pos), usable: !w.link || !w.cable.is_empty() };
+        let ruled = RuledWire { from: &w.from, to: &w.to, potential: &w.potential, class: carried.class, enclosures: (w.enclosure, w.enclosure), at: (from.pos, to.pos), usable: !w.link || !w.cable.is_empty() || prj.layout.routing.jumpers_in_ducts };
         let steps = if w.ruled.led { rules.steps(&ruled) } else { Vec::new() };
         let led = route_rules::follow(&steps, true, |s| net.led(from, to, Some(carried), &cost, s)).0;
         let r = led.unwrap_or_else(|| net.route(from, to, Some(carried), &cost));

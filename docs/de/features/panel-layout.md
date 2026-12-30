@@ -381,6 +381,9 @@ Anschlusspunkten eines als Ganzes platzierten Betriebsmittels (eine Brücke an e
 eine Drahtbrücke an einer Klemmenleiste) führt nicht in die Kanäle: Er ist so lang wie der
 Weg von einem Punkt zum anderen am Betriebsmittel, zuzüglich der Leitungsreserve. Eine
 Verlegeregel für diesen Draht kann ihn weiterhin durch einen Kanal führen.
+Mit *Brücken durch die Kabelkanäle verlegen* in den Verlegeregeln (`jumpers_in_ducts` von
+`routing_rules`, in einem neuen Projekt aus) laufen alle diese Drähte wie die anderen durch
+die Kanäle.
 
 **Füllgrade der Kabelkanäle**: Querschnitte der verlegten Drähte (mit Isolierung),
 Kabel und Schläuche gegenüber dem Querschnitt im Inneren des Kanals (zwischen seinen

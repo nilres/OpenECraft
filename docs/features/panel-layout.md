@@ -327,7 +327,9 @@ through the cable duct network (shortest path) → wire list with lengths, wires
 2D / 3D. A wire between two connection points of one device placed as a whole (a jumper on a
 relay, a wire jumper on a terminal strip) does not enter the ducts: it is as long as the way
 from one point to the other at the device, plus the wire reserve. A routing rule for this wire
-can still lead it along a duct.
+can still lead it along a duct. With *Lay jumpers through the cable ducts* in the routing rules
+(`jumpers_in_ducts` of `routing_rules`, off in a new project) all these wires run through the
+ducts like the others.
 
 **Duct fill levels**: cross sections of the routed wires (with insulation), cables and
 tubes against the cross section inside the duct (between its walls, base and cover) at

@@ -1238,6 +1238,12 @@ fn a_wire_between_two_points_of_one_device_is_routed() {
     // At the contactor (#2650), not through the ducts.
     let size = prj.layout.find_device("-K1").map(|(_, i)| i.w + i.h + 2.0 * i.d).unwrap();
     assert!(!w.route.via_ducts && w.length > prj.layout.wire_reserve && w.length < prj.layout.wire_reserve + size, "{}", w.length);
+    // Through the ducts where the project lays its jumpers there.
+    let mut ducted = prj.clone();
+    ducted.layout.routing.jumpers_in_ducts = true;
+    let wiring = Analysis::build(&ducted).wiring;
+    let laid = wiring.iter().find(|w| link(&w.from, &w.to)).expect("routed link");
+    assert!(laid.links_one_device() && laid.route.via_ducts && laid.length > w.length + 50.0, "{}", laid.length);
     // The same point drawn twice and two points bridged inside the symbol have no wire.
     let c = an.connections.iter().find(|c| link(&openecraft_core::netlist::pin_designation(&prj, c.a), &openecraft_core::netlist::pin_designation(&prj, c.b))).unwrap().clone();
     let twin = prj.pages[c.a.page].symbols[c.a.sym].clone();
@@ -1417,6 +1423,10 @@ fn a_jumper_on_one_device_runs_from_point_to_point_not_through_the_duct() {
     let table = an.report(&prj, openecraft_core::model::ReportKind::PanelWiring).unwrap();
     assert!(table.rows.iter().any(|r| r.iter().any(|c| c == "-K1:A1") && r.iter().any(|c| c.trim_end_matches([' ', '*']) == "25")), "{:?}", table.rows);
     assert_eq!(an.duct_fill.iter().map(|f| f.total_wires).sum::<usize>(), 1);
+    // The project may lay its jumpers through the ducts.
+    prj.layout.routing.jumpers_in_ducts = true;
+    assert!(jumper(&prj).length > 500.0, "{}", jumper(&prj).length);
+    prj.layout.routing.jumpers_in_ducts = false;
     // With the reserve, and routed again beside an overfull duct.
     prj.layout.wire_reserve = 100.0;
     prj.layout.duct_fill_limit = 0.01;

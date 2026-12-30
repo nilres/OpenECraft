@@ -3759,6 +3759,7 @@ There is no folder beside {}	Kohteen {} vieressä ei ole kansiota
 There is no folder {}	Kansiota {} ei ole
 There is no free place for another connection point on the outline of this box	Tämän laatikon kehällä ei ole vapaata tilaa uudelle liitäntäpisteelle
 There is no mounting rail on the face of the device	Laitteen pinnalla ei ole asennuskiskoa
+There is no write access to the folder {}	Kansioon {} ei ole kirjoitusoikeutta
 Thermal overload relay	Lämpörele
 Thermal overload relay 1-pole	Terminen ylikuormarele, 1-napainen
 Thermal overload relay 2-pole	Terminen ylikuormarele, 2-napainen

@@ -372,7 +372,9 @@ de hilos con longitudes, hilos mostrados en 2D / 3D. Un hilo entre dos puntos de
 un mismo dispositivo colocado entero (un puente en un relé, un puente de cable en un regletero)
 no entra en las canaletas: mide lo que el camino de un punto al otro en el dispositivo, más la
 reserva de hilo. Una regla de tendido propia de ese hilo todavía puede llevarlo por una
-canaleta.
+canaleta. Con *Tender los puentes por las canaletas* en las reglas de tendido
+(`jumpers_in_ducts` de `routing_rules`, desactivado en un proyecto nuevo) todos estos hilos
+pasan por las canaletas como los demás.
 
 **Grados de llenado de las canaletas**: secciones de los hilos tendidos (con
 aislamiento), de los cables y de los tubos frente a la sección interior de la canaleta
