@@ -173,6 +173,22 @@ fn a_placed_symbol_is_not_replaced_by_one_with_other_connection_points() {
 }
 
 #[test]
+fn a_refused_replacement_leaves_the_other_symbols_of_the_part_alone() {
+    let (mut from, _) = source(3.0);
+    from.symbols.push(drawn("user:a_first", 3.0));
+    from.parts[0].functions.insert(0, function("user:a_first"));
+    let mut part = from.parts[0].clone();
+    copy_symbols(&from, &mut part, "");
+    let mut prj = with_symbol(5.0);
+    prj.symbols[0].pins[1].pos.y = 12.0;
+    prj.symbols.push(drawn("user:a_first", 5.0));
+    prj.pages[0].symbols.push(crate::model::SymbolInst { id: 1, sym: "user:valve".into(), ..Default::default() });
+    prj.parts.push(part);
+    let before = prj.clone();
+    assert!(use_symbols(&mut prj, "P", Clash::Replace).is_err() && prj == before);
+}
+
+#[test]
 fn a_part_of_the_project_updated_from_the_database_keeps_the_symbol_it_has_there() {
     let (_, part) = source(3.0);
     let db = PartsDb::new(vec![part.clone()]);

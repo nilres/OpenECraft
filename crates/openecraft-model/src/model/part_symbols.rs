@@ -202,9 +202,14 @@ pub fn symbols_taken(prj: &Project, part: &mut Part) -> bool {
 /// already names the project's symbol. Fails only for [`Clash::Replace`], when a placed symbol would get other
 /// connection points.
 pub fn take_symbols(prj: &mut Project, part: &mut Part, clash: Option<Clash>) -> Result<(), String> {
-    for (copy, answer) in to_take(prj, part, clash) {
+    let copies = to_take(prj, part, clash);
+    // All before the first is replaced: a refusal leaves the project as it was.
+    for (copy, _) in copies.iter().filter(|(_, answer)| *answer == Some(Clash::Replace)) {
+        may_replace(prj, copy)?;
+    }
+    for (copy, answer) in copies {
         if answer == Some(Clash::Replace) {
-            replace_symbol(prj, copy)?;
+            replace_symbol(prj, copy);
             continue;
         }
         let key = copy.key.clone();
@@ -223,17 +228,23 @@ pub fn add_part(prj: &mut Project, mut part: Part) {
     prj.parts.push(part);
 }
 
-fn replace_symbol(prj: &mut Project, new: UserSymbol) -> Result<(), String> {
-    let Some(now) = project_symbol(prj, &new.key).cloned() else { return Ok(()) };
-    if usage(prj, &new.key) > 0 {
-        let points = |u: &UserSymbol| -> Vec<(String, P)> { u.pins.iter().map(|p| (p.label.clone(), p.pos)).collect() };
-        same_points(&new.key, &points(&now), &points(&new))?;
+/// Refuses to put `new` in place of the project's symbol when one is placed and would get other connection points.
+fn may_replace(prj: &Project, new: &UserSymbol) -> Result<(), String> {
+    match project_symbol(prj, &new.key) {
+        Some(now) if usage(prj, &new.key) > 0 => {
+            let points = |u: &UserSymbol| -> Vec<(String, P)> { u.pins.iter().map(|p| (p.label.clone(), p.pos)).collect() };
+            same_points(&new.key, &points(now), &points(new))
+        }
+        _ => Ok(()),
     }
+}
+
+fn replace_symbol(prj: &mut Project, new: UserSymbol) {
+    let Some(now) = project_symbol(prj, &new.key).cloned() else { return };
     let standards = prj.standards.libraries.values_mut().filter(|l| l.symbol.contains(&now)).flat_map(|l| l.symbol.iter_mut());
     for held in prj.symbols.iter_mut().chain(standards).filter(|u| **u == now) {
         held.replace_with(new.clone());
     }
-    Ok(())
 }
 
 /// Answers afterwards which symbol the part `number` of the project is placed with where the project has another drawing
