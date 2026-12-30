@@ -457,7 +457,6 @@ Couples a plug with its counterpart plug of another tag: the pins of the same de
 Covers fitted; false takes them off	Suojukset asennettu; false irrottaa ne
 Creates a bus cable for the connection (without cable tag)	Luo väyläkaapelin yhteydelle (ilman kaapelitunnusta)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Luo väylätyypin kaapelin (tyyppi, johtimet, poikkipinta-ala) jokaiselle väyläyhteydelle, jolla ei ole kaapelia
-Creates a configuration from a macro with components and values; the project keeps every macro it can contain. Pages are not generated yet	Luo konfiguraation makrosta komponenteilla ja arvoilla; projekti säilyttää jokaisen makron, jonka se voi sisältää. Sivuja ei luoda vielä
 Creates a planning object: a segment below a segment, or a function, loop, container or connection plan in a segment or in a container of it; from a segment definition with its default values and nested children	Luo suunnitteluobjektin: segmentin segmentin alle tai toiminnon, piirin, säilön tai kytkentäsuunnitelman segmenttiin tai sen säilöön; segmenttimäärityksestä oletusarvoineen ja sisäkkäisine aliobjekteineen
 Creates a record of a plugin or changes fields of one	Luo lisäosan tietueen tai muuttaa tietueen kenttiä
 Creates a working section, a part of the project as a saved filter, or changes the values given of the one of this name	Luo työosion, joka on osa projektista tallennettuna suodattimena, tai muuttaa tämännimisen työosion annettuja arvoja
@@ -556,7 +555,6 @@ Deletes a report definition of the project	Poistaa projektin raporttimäärityks
 Deletes a revision or checkpoint whatever its state, a released one too: the pages it kept are lost, the project's revision becomes the last released one left and the changes are marked since it. The pages stay locked as they are	Poistaa revision tai tarkistuspisteen sen tilasta riippumatta, myös julkaistun: sen säilyttämät sivut menetetään, projektin revisioksi tulee viimeisin jäljellä oleva julkaistu revisio ja muutokset merkitään siitä lähtien. Sivut pysyvät lukittuina sellaisinaan
 Deletes a simulation scenario	Poistaa simulaatioskenaarion
 Deletes a stored script of the project	Poistaa projektin tallennetun skriptin
-Deletes a symbol from the symbols of the project; refused while it is placed	Poistaa symbolin projektin symboleista; hylätään, jos se on sijoitettuna
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Poistaa projektin nimiön; sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit saavat oletuksen
 Deletes a view definition of the project	Poistaa projektin näkymämäärityksen
 Deletes a wire colour code of the project that no wire or potential uses	Poistaa projektin johtimen värikoodin, jota mikään johdin tai potentiaali ei käytä
@@ -1003,8 +1001,6 @@ Identifying letters whose own format letter_format sets (e.g. Q)	Tunnuskirjaimet
 Ids of interruption points	Katkospisteiden tunnisteet
 Ids of page items	Sivun kohteiden tunnukset
 Ids of symbols and connection symbols (default: all symbols of the page)	Symbolien ja liitossymbolien tunnukset (oletus: sivun kaikki symbolit)
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	Järjestyksessä kuljettavien johtokourujen ja reitityspolkujen sekä käytettävien oven ylitysten tunnukset pilkuin erotettuina
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	Vältettävien johtokourujen, reitityspolkujen ja oven ylitysten tunnukset pilkuin erotettuina
 Ids of the kept content (default: all of it)	Säilytetyn sisällön id:t (oletus: kaikki)
 Ids of the symbols that take its settings	Niiden symbolien tunnukset (ID), jotka ottavat sen asetukset
 Ids of the terminal symbols (see get_strip), in place of or beside their designations	Riviliitinsymbolien tunnukset (katso get_strip) niiden merkintöjen sijaan tai ohella
@@ -1610,7 +1606,6 @@ Name, e.g. the location +M1	Nimi, esim. sijainti +M1
 Name, parameters, formulas and page conditions of a project template	Projektimallin nimi, parametrit, kaavat ja sivuehdot
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nimi: kierto asteina vastapäivään (90 luetaan alhaalta ylös); ilman siirtymiä 90 tai 270 pystysuoralla pisteellä asettaa tekstin johtimen suuntaan, muu kulma kiertää sen ankkurin ympäri
 Names of the schemes separated by commas (empty: all project schemes)	Kaavioiden nimet pilkuin erotettuina (tyhjä: kaikki projektin kaaviot)
-Names the configurator rule that generated a page, an item or the symbols of a device, or lists what a rule generated (give one of page, id, device and rule)	Nimeää konfiguraattorisäännön, joka loi sivun, kohteen tai laitteen symbolit, tai luettelee säännön luomat kohteet (anna yksi: page, id, device tai rule)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Natiivi makro JSON-muodossa tai makrokirjasto (JSON), jossa makro annetaan nimellä
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Natiivi makro JSON-muodossa tai makrokirjasto (JSON), jossa makro annetaan nimellä; ilman sitä projektin samanniminen makro
 Navigators and lists of objects as definitions	Navigaattorit ja kohdeluettelot määrityksinä
@@ -2312,6 +2307,7 @@ Renames a cable and updates its references throughout the project	Nimeää kaape
 Renames a device with all its functions	Nimeää laitteen uudelleen kaikkine toimintoineen
 Renames a layer together with the layer of its items	Nimeää tason uudelleen yhdessä sen kohteiden tason kanssa
 Renames a level, changes its elevation or height (the rooms on it move with it) or removes it (its rooms stay where they stand)	Nimeää kerroksen uudelleen, muuttaa sen korkeusasemaa tai korkeutta (sen huoneet siirtyvät mukana) tai poistaa sen (huoneet jäävät paikoilleen)
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Nimeää viivatyyppitaulukon viivatyypin uudelleen; sitä käyttävät muodot, tasot, sivumallit, makrot ja revisiotyylit säilyttävät sen
 Renames a placement scheme of the project; symbols, symbol variants and function definitions keep using it	Nimeää projektin sijoituskaavion uudelleen; symbolit, symbolivariantit ja toimintomääritykset jatkavat sen käyttöä
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Nimeää rakennetunnuksen uudelleen koko projektissa: sivut, laitteet, kaapelit, määritys ja työalueet
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Nimeää projektin nimiön uudelleen; sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit seuraavat

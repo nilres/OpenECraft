@@ -1,6 +1,6 @@
-# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiaali {}
   (built-in)	  (sisäinen)
+# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(kuten tila)
 (choose a part)	(valitse osa)
 (choose)	(valitse)
@@ -138,7 +138,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A further view of the model beside the others, at the same scale	Mallin uusi näkymä muiden viereen, samassa mittakaavassa
 A grid size the page keeps as its own; (your grid size): the page uses yours	Ruudukon koko, jonka sivu säilyttää omanaan; (oma ruudukon kokosi): sivu käyttää sinun kokoasi
 A hidden or locked layer cannot take new items	Piilotetulle tai lukitulle tasolle ei voi lisätä uusia kohteita
-A hook of the repository or a signature can take its time or wait for you in a window of its own	Repositorion hook tai allekirjoitus voi kestää hetken tai odottaa sinua omassa ikkunassaan
+A hook of the repository or a signature can take its time or wait for you in a window of its own	Tietovaraston hook tai allekirjoitus voi kestää hetken tai odottaa sinua omassa ikkunassaan
 A ladder diagram after NFPA 79: one ladder per column, its rows numbered down the first column, then down the next; cross references and device numbers name the rung	NFPA 79:n mukainen tikapuukaavio: yksi tikapuukaavio saraketta kohden, sen rivit numeroidaan ensin ensimmäisessä sarakkeessa alaspäin ja sitten seuraavassa; ristiviittaukset ja laitenumerot nimeävät askelman
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Suuri teksti jokaisen sivun poikki, esim. LUONNOS, kun revisiota valmistellaan; teksteissä voi olla paikkamerkkejä, tyhjä: ei leimaa.
 A level below the lowest one	Kerros alimman kerroksen alle
@@ -283,7 +283,7 @@ Added {} symbols. {} variants have unresolved graphics or functions.	Lisättiin 
 Added {} to Vault	{} lisättiin Vaultiin
 Adding the remote	Lisätään etävarastoa
 Additional power loss	Lisähäviöteho
-Address of the repository	Repositorion osoite
+Address of the repository	Tietovaraston osoite
 Address or path of the plugin	Lisäosan osoite tai polku
 Address scheme	Osoitemalli
 Addresses and sign-in of the servers are set in their panes:	Palvelinten osoitteet ja kirjautuminen asetetaan omissa ruuduissaan:
@@ -410,6 +410,7 @@ Appearance	Ulkoasu
 Append to the open symbol	Liitä avoimeen symboliin
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Koskee kaikkia tämän yhteyden johtoja; automaattinen numerointi säilyttää manuaaliset numerot
 Applies to report pages, the PDF and the print export.	Koskee raporttisivuja, PDF:ää ja tulostusvientiä.
+Applies to the whole project, as in Connections › Cross references	Koskee koko projektia, kuten kohdassa Yhteydet › Ristiviittaukset
 Apply ({} of the journal)	Käytä ({} lokista)
 Apply conditions	Käytä ehtoja
 Apply connection definitions	Käytä yhteyksien määrityksiä
@@ -566,7 +567,7 @@ Boxes	Rasiat
 Branch {}	Haara {}
 Branch {} of the project folder	Projektikansion haara {}
 Branches of the project folder: changes kept apart, reviewed and merged	Projektikansion haarat: muutokset pidetään erillään, tarkastetaan ja yhdistetään
-Branches of the repository	Repositorion haarat
+Branches of the repository	Tietovaraston haarat
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Katkaisukyky oikosulkuvirtaa vastaan verkon jokaisessa suojalaitteessa, poiskytkentä pienimmällä vikavirralla piirin lopussa, kaapelien oikosulkukestoisuus ja selektiivisyys edeltävään laitteeseen.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Silta: neljä johdinta; liitos tulee yhdeltä sivulta ja jatkuu kolmelle muulle, ensin vastakkaiselle
 Bring forward	Siirrä eteenpäin
@@ -871,6 +872,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Napsauta sen kohtaa asemapiirroksessa
 Click where the air-termination rods go on the roofs in the site plan	Napsauta asemapiirroksessa kohtia, joihin ukkosenjohdatintangot tulevat katoille
 Click where the earth rods go in the site plan	Napsauta asemapiirroksessa kohtia, joihin maadoitussauvat tulevat
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Napsauta ensimmäisen kopion paikkaa: muut seuraavat samalla etäisyydellä · Esc tai hiiren oikea painike peruuttaa
 Click where the macro {} goes	Napsauta kohtaa, johon makro {} tulee
 Click where the middle of a freestanding PV array goes in the site plan	Napsauta asemapiirroksessa kohtaa, johon maa-asennetun aurinkopaneelikentän keskikohta tulee
 Click where the middle of a freestanding PV array goes · Esc: stop	Napsauta kohtaa, johon maa-asennetun aurinkopaneelikentän keskikohta tulee · Esc: lopeta
@@ -884,11 +886,11 @@ Clicked at x {} mm, z {} mm in the floor plan of the building: a new roof window
 Clipboard	Leikepöytä
 Clockwise on the plan: 0 looks along x	Myötäpäivään pohjapiirroksessa: 0 katsoo x:n suuntaan
 Clone	Kloonaa
-Clone git repository	Kloonaa git-repositorio
-Clone git repository…	Kloonaa git-repositorio…
+Clone git repository	Kloonaa git-tietovarasto
+Clone git repository…	Kloonaa git-tietovarasto…
 Cloned into {}	Kloonattu kansioon {}
-Clones a git repository into a new folder and opens the project in it (desktop only)	Kloonaa git-repositorion uuteen kansioon ja avaa siinä olevan projektin (vain työpöytäversio)
-Cloning the repository	Kloonataan repositoriota
+Clones a git repository into a new folder and opens the project in it (desktop only)	Kloonaa git-tietovaraston uuteen kansioon ja avaa siinä olevan projektin (vain työpöytäversio)
+Cloning the repository	Kloonataan tietovarastoa
 Close door	Sulje ovi
 Close page tab	Sulje sivuvälilehti
 Close project	Sulje projekti
@@ -1104,8 +1106,8 @@ Created the branch {} and switched to it	Luotiin haara {} ja vaihdettiin siihen
 Created the work tree with the project in {}	Luotiin työhakemisto projektin kanssa kansioon {}
 Created {}	Luotu {}
 Created {} as a copy of {} and opened it	{} luotiin projektin {} kopiona ja avattiin
-Creates a branch from the commit checked out and switches to it. Changes that are not committed go along	Luo haaran uloskirjatusta commitista ja vaihtaa siihen. Commitoimattomat muutokset kulkevat mukana
-Creates a branch from the commit checked out in a new folder beside the repository. Changes that are not committed stay here	Luo haaran uloskirjatusta commitista uuteen kansioon repositorion viereen. Commitoimattomat muutokset jäävät tähän
+Creates a branch from the commit checked out and switches to it. Changes that are not committed go along	Luo haaran nykyisestä commitista ja vaihtaa siihen. Commitoimattomat muutokset kulkevat mukana
+Creates a branch from the commit checked out in a new folder beside the repository. Changes that are not committed stay here	Luo haaran nykyisestä commitista uuteen kansioon tietovaraston viereen. Commitoimattomat muutokset jäävät tähän
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Luo palvelimelle uuden projektin tämän projektin tallennetusta tilasta; määrität ensin sen nimen ja ominaisuudet
 Creating the branch	Luodaan haaraa
 Creating the folder {}…	Luodaan kansiota {}…
@@ -1149,6 +1151,8 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF-tuonti epäonnistui: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä (ei tuotu: {})
+Dark grey	Tummanharmaa
+Dark grid	Tumma ruudukko
 Dash-dot	Pistekatkoviiva
 Dash-dot-dot	Viiva-piste-piste
 Dashed	Katkoviiva
@@ -1222,6 +1226,7 @@ Delete the line type; its shapes and layers keep the look older versions draw	Po
 Delete the plug from the whole project: its symbols on all pages, its places in the panel layout and its parts	Poista pistoke koko projektista: sen symbolit kaikilta sivuilta, sen paikat kaappiasennuksessa ja sen osat
 Delete the property and all its values	Poista ominaisuus ja kaikki sen arvot
 Delete the released revision {}? The pages it kept are lost; the project goes back to the revision before.	Poistetaanko julkaistu revisio {}? Sen säilyttämät sivut menetetään; projekti palaa edelliseen revisioon.
+Delete the symbol {}?	Poistetaanko symboli {}?
 Delete the workspace {}?	Poistetaanko työtila {}?
 Delete the {} checked parts?	Poistetaanko {} valittua osaa?
 Delete this workspace	Poista tämä työtila
@@ -1330,6 +1335,7 @@ Display languages	Näyttökielet
 Display unit; values are stored in SI	Näyttöyksikkö; arvot tallennetaan SI-yksiköissä
 Distance	Etäisyys
 Distance from devices, rails and busbars	Etäisyys laitteista, kiskoista ja kokoojakiskoista
+Distance in mm	Etäisyys (mm)
 Distance of signals and fluids from power	Signaalien ja fluidien etäisyys teholinjoista
 Distance of the opening from the left end of the wall, seen from inside the room	Aukon etäisyys seinän vasemmasta päästä tilan sisältä katsottuna
 Distance of the points	Pisteiden väli
@@ -1578,7 +1584,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every symbol of the project is placed	Jokainen projektin symboli on sijoitettu
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jokainen työkalu on ruutu: vedä sen välilehti sivun viereen, navigaattoreihin tai ulos ikkunaksi.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
-Everyone who can see the repository sees it at once	Kaikki, jotka näkevät repositorion, näkevät sen heti
+Everyone who can see the repository sees it at once	Kaikki, jotka näkevät tietovaraston, näkevät sen heti
 Everything	Kaikki
 Example projects	Esimerkkiprojektit
 Example: {}	Esimerkki: {}
@@ -1781,7 +1787,7 @@ Freeze page: cross references and jumps from the navigators open their target in
 Freeze route	Lukitse reitti
 Freeze the value of the format as a value of its own	Kiinnitä muodon arvo omaksi arvokseen
 From / to	Mistä / mihin
-From a Git repository (a folder of it may follow: <repository>/folder), a folder or a ZIP archive. A plugin that is a program runs with your rights, a WASM plugin in a sandbox: install only plugins you trust.	Git-repositoriosta (sen kansio voi seurata: <repository>/folder), kansiosta tai ZIP-arkistosta. Ohjelmana toimiva liitännäinen ajetaan sinun oikeuksillasi, WASM-liitännäinen hiekkalaatikossa: asenna vain liitännäisiä, joihin luotat.
+From a Git repository (a folder of it may follow: <repository>/folder), a folder or a ZIP archive. A plugin that is a program runs with your rights, a WASM plugin in a sandbox: install only plugins you trust.	Git-tietovarastosta (sen kansio voi seurata: <repository>/folder), kansiosta tai ZIP-arkistosta. Ohjelmana toimiva lisäosa ajetaan sinun oikeuksillasi, WASM-lisäosa hiekkalaatikossa: asenna vain lisäosia, joihin luotat.
 From a region that contains it	Sen sisältävältä alueelta
 From a template file…	Mallitiedostosta…
 From page	Sivulta
@@ -1809,6 +1815,7 @@ Fullest stretch	Eniten täytetty osuus
 Function properties	Toiminnon ominaisuudet
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Tämän sarakkeen niiden toimintojen toimintoteksti, joilla ei ole omaa (laiteluettelo, riviliitin-, pistoliitin- ja PLC-kaaviot)
 Function texts	Toimintotekstit
+Function {}	Toiminto {}
 Functions of the parts	Osien toiminnot
 Functions of the project data not placed yet	Projektitietojen toiminnot, joita ei ole vielä sijoitettu
 Furniture	Kalusteet
@@ -1847,15 +1854,15 @@ Gets the commits of the remote and changes no file: then the pane tells how far 
 Getting started	Aloitus
 Git	Git
 Git branches	Git-haarat
-Git does not know who you are. Every commit names its author, also to others who get it. This is kept in the settings of this repository:	Git ei tiedä, kuka olet. Jokainen commit nimeää tekijänsä myös muille, jotka sen saavat. Tämä tallennetaan tämän repositorion asetuksiin:
+Git does not know who you are. Every commit names its author, also to others who get it. This is kept in the settings of this repository:	Git ei tiedä, kuka olet. Jokainen commit nimeää tekijänsä myös muille, jotka sen saavat. Tämä tallennetaan tämän tietovaraston asetuksiin:
 Git is not installed on this computer, or it does not start	Git ei ole asennettuna tähän tietokoneeseen tai se ei käynnisty
 Git merges into the files of the project: your changes are kept and written when the merge is finished or taken back	Git yhdistää muutokset projektin tiedostoihin: omat muutoksesi säilytetään ja kirjoitetaan, kun yhdistäminen viimeistellään tai peruutetaan
 Git needs a project saved as a project folder or split project	Git vaatii projektikansiona tai jaettuna projektina tallennetun projektin
-Git signs in as it does in a terminal. Nothing the repository brings is run, and its submodules are not fetched	Git kirjautuu sisään samoin kuin päätteessä. Mitään repositorion mukana tulevaa ei suoriteta, eikä sen alimoduuleja noudeta
+Git signs in as it does in a terminal. Nothing the repository brings is run, and its submodules are not fetched	Git kirjautuu sisään samoin kuin päätteessä. Mitään tietovaraston mukana tulevaa ei suoriteta, eikä sen alimoduuleja noudeta
 Git switches the branch: your changes are kept and made again on the project of the new branch	Git vaihtaa haaraa: omat muutoksesi säilytetään ja tehdään uudelleen uuden haaran projektiin
 Git takes the hooks from another folder than its own (core.hooksPath), where nothing is written. Add this line to the hook {} there:	Git käyttää hookeja muusta kuin omasta kansiostaan (core.hooksPath), jonne ei kirjoiteta mitään. Lisää tämä rivi siellä olevaan hookiin {}:
 Git works in the desktop editor only	Git toimii vain työpöytäeditorissa
-Git would run programs that this repository names itself when it reads the changes. The state is shown once you allow them:	Git suorittaisi muutoksia lukiessaan ohjelmia, jotka tämä repositorio itse nimeää. Tila näytetään, kun sallit ne:
+Git would run programs that this repository names itself when it reads the changes. The state is shown once you allow them:	Git suorittaisi muutoksia lukiessaan ohjelmia, jotka tämä tietovarasto itse nimeää. Tila näytetään, kun sallit ne:
 GitHub's command line program gh is not installed on this computer. With it the pull request is made here, with its checks and page pictures	GitHubin komentoriviohjelma gh ei ole asennettuna tähän tietokoneeseen. Sen avulla pull request luodaan täältä tarkistuksineen ja sivukuvineen
 Give new ID	Anna uusi tunnus
 Give the distance of the two points above	Anna yllä olevien kahden pisteen välinen etäisyys
@@ -2072,6 +2079,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Suodatetuissa riveissä
 In the middle of the first wire	Ensimmäisen johdon keskelle
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Etu- tai oikean lappeen keskelle, tasakatolla eteenpäin kallistettuna; siirrä se paikalleen
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Sivueditorissa, symbolieditorissa, pohjapiirroksessa ja kenttänäkymässä; ei koskaan tulosteta eikä viedä
 In the project	Projektissa
 In the structure of the current page	Nykyisen sivun rakenteessa
 Include manually set numbers	Sisällytä manuaalisesti asetetut numerot
@@ -2178,7 +2186,6 @@ Keep the degree of protection	Säilytä kotelointiluokka
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep the luminaires on the ceiling	Pidä valaisimet katossa
 Keep the project's	Säilytä projektin
-Keep the sheets white in the dark theme	Pidä arkit valkoisina tummassa teemassa
 Keep the values	Säilytä arvot
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
@@ -2221,6 +2228,7 @@ Landscape	Vaakasuunta
 Language of the user interface	Käyttöliittymän kieli
 Language-neutral	Kielineutraali
 Large dot	Suuri piste
+Large points	Suuret pisteet
 Larger texts and buttons for a touch screen at the workbench	Suuremmat tekstit ja painikkeet työpenkin kosketusnäytölle
 Larger than the drawing area of the page ({} x {} mm)	Suurempi kuin sivun piirustusalue ({} x {} mm)
 Largest	Suurin
@@ -2297,6 +2305,8 @@ Level {} of building {}	Rakennuksen {1} kerros {0}
 Levels	Kerrokset
 Library	Kirjasto
 Library files changed by another program were applied ({}): {}	Toisen ohjelman muuttamat kirjastotiedostot otettiin käyttöön ({}): {}
+Light grey	Vaaleanharmaa
+Light grid	Vaalea ruudukko
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Valaistuslaskenta: kerroksen tilat valaisimineen ja lasketun valaistusvoimakkuuden karttana
 Lighting data	Valaistustiedot
 Lighting results	Valaistuksen tulokset
@@ -2333,7 +2343,7 @@ Load WASM plugin…	Lataa WASM-laajennus…
 Load losses	Kuormitushäviöt
 Load models	Lataa mallit
 Load of the commercial unit	Liikehuoneiston kuormitus
-Load plugin	Lataa liitännäinen
+Load plugin	Lataa lisäosa
 Load plugins	Lataa laajennukset
 Load preset	Lataa esiasetus
 Load reserve	Kuormitusvara
@@ -2362,7 +2372,7 @@ Looking for linked files	Etsitään linkitettyjä tiedostoja
 Looking for the commit	Etsitään committia
 Looking for updates…	Etsitään päivityksiä…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Etsii OpenECraftin uutta versiota GitHubista; Asetukset › Päivitykset määrää, asennetaanko se taustalla
-Looks up the open texts of these pages and of the devices and cables on them in the system dictionary, then asks the translator of a plugin for the rest; nothing changes before you apply it	Hakee näiden sivujen sekä niillä olevien laitteiden ja kaapeleiden kääntämättömät tekstit järjestelmän sanakirjasta ja pyytää loput liitännäisen kääntäjältä; mikään ei muutu ennen kuin hyväksyt muutokset
+Looks up the open texts of these pages and of the devices and cables on them in the system dictionary, then asks the translator of a plugin for the rest; nothing changes before you apply it	Hakee näiden sivujen sekä niillä olevien laitteiden ja kaapeleiden kääntämättömät tekstit järjestelmän sanakirjasta ja pyytää loput lisäosan kääntäjältä; mikään ei muutu ennen kuin hyväksyt muutokset
 Lower edge	Alareuna
 Lowered	Laskettu
 Lowest fault current	Pienin vikavirta
@@ -2391,7 +2401,7 @@ Made the pull request #{}	Luotiin pull request #{}
 Main earthing busbar	Päämaadoituskisko
 Main part of the device	Laitteen pääosa
 Main working window	Päätyöikkuna
-Make an empty repository at GitHub or another server first, and enter its address here. Nothing is sent yet	Luo ensin tyhjä repositorio GitHubiin tai muulle palvelimelle ja syötä sen osoite tähän. Mitään ei lähetetä vielä
+Make an empty repository at GitHub or another server first, and enter its address here. Nothing is sent yet	Luo ensin tyhjä tietovarasto GitHubiin tai muulle palvelimelle ja syötä sen osoite tähän. Mitään ei lähetetä vielä
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Tee omia raportteja muodoista: kohteet, suodatin, ryhmät, lajittelut ja sarakkeet, esikatselulla
 Make rooms	Luo tilat
 Make the pull request	Luo pull request
@@ -2437,6 +2447,8 @@ Measures against common cause failure (at least 65 points)	Toimenpiteet yhteisvi
 Media	Media
 Media field	Mediakenttä
 Median illuminance outside	Ulkoinen mediaanivalaistusvoimakkuus
+Medium grid	Keskivahva ruudukko
+Medium points	Keskikokoiset pisteet
 Merge	Yhdistä
 Merge a symbol library file	Yhdistä symbolikirjastotiedosto
 Merge again	Yhdistä uudelleen
@@ -3005,7 +3017,7 @@ Operations / year	Kytkentäkerrat / vuosi
 Option	Vaihtoehto
 Option {}	Vaihtoehto {}
 Optional	Valinnainen
-Optional on this computer: the sign-in token is protected by Windows Credential Manager. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa Windowsin Credential Manager. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
+Optional on this computer: the sign-in token is protected by the credential store of the system. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa järjestelmän tunnistetietojen säilö. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
 Options	Vaihtoehdot
 Orbit direction	Kiertosuunta
 Orbit the 3D view	Kierrä 3D-näkymää
@@ -3181,7 +3193,7 @@ Paused	Keskeytetty
 Peak power	Huipputeho
 People cross the room without a marked route: its floor less a border of 500 mm has to keep 0.5 lx in emergency operation	Ihmiset kulkevat tilan läpi ilman merkittyä reittiä: sen lattian, vähennettynä 500 mm:n reunalla, on pidettävä 0,5 lx hätäkäytössä
 Permissible power loss	Sallittu tehohäviö
-Persistent sign-in is available on Windows. Browser and other desktop sessions stay signed in only while the app is open.	Pysyvä kirjautuminen on käytettävissä Windowsissa. Selaimessa ja muissa työpöytäympäristöissä kirjautuminen säilyy vain sovelluksen ollessa auki.
+Persistent sign-in is available on Windows and macOS. Browser and other desktop sessions stay signed in only while the app is open.	Pysyvä kirjautuminen on käytettävissä Windowsissa ja macOS:ssä. Selaimessa ja muissa työpöytäympäristöissä kirjautuminen säilyy vain sovelluksen ollessa auki.
 Pick	Valitse
 Pick a part in the list.	Valitse osa luettelosta.
 Pick a room in the lighting view first	Valitse ensin tila valaistusnäkymässä
@@ -3225,6 +3237,7 @@ Place text	Sijoita teksti
 Place the georeferenced point everything is measured from	Sijoita georeferoitu piste, josta kaikki mitataan
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Sijoita laitoksen georeferoitu piste asemapiirrokseen; sen koordinaatit annetaan Rakennukset-paneelissa, ja jokainen piste mitataan siitä
 Place the part	Sijoita osa
+Place with the mouse	Sijoita hiirellä
 Placed by hand	Sijoitettu käsin
 Placed by hand; choosing a side places them anew.	Sijoitettu käsin; puolen valinta sijoittaa ne uudelleen.
 Placed here: {}	Sijoitettu tähän: {}
@@ -3268,13 +3281,13 @@ Plugin	Laajennus
 Plugin commands	Laajennusten komennot
 Plugin folder	Laajennuskansio
 Plugin panes	Laajennusten ruudut
-Plugin {} is uninstalled	Liitännäisen {} asennus on poistettu
-Plugin {} is up to date	Liitännäinen {} on ajan tasalla
-Plugin {} is updated to {}	Liitännäinen {} on päivitetty versioon {}
+Plugin {} is uninstalled	Lisäosan {} asennus on poistettu
+Plugin {} is up to date	Lisäosa {} on ajan tasalla
+Plugin {} is updated to {}	Lisäosa {} on päivitetty versioon {}
 Plugin {} loaded	Laajennus {} ladattu
-Plugin {} {} is installed. It is loaded at the next start, or now with Load plugin.	Liitännäinen {} {} on asennettu. Se ladataan seuraavassa käynnistyksessä tai nyt komennolla Lataa liitännäinen.
+Plugin {} {} is installed. It is loaded at the next start, or now with Load plugin.	Lisäosa {} {} on asennettu. Se ladataan seuraavassa käynnistyksessä tai nyt komennolla Lataa lisäosa.
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Laajennukset lisäävät komentoja, tarkistuksia, raportteja ja vientejä. Ulkoiset laajennukset ladataan ympäristömuuttujan {} kansioista (yksi alikansio, jossa plugin.json, kutakin laajennusta kohden).
-Plugins not started	Käynnistämättömät liitännäiset
+Plugins not started	Käynnistämättömät lisäosat
 Plugins of an earlier session	Aiemman istunnon laajennukset
 Plus and minus leads from the modules to the inverter	Plus- ja miinusjohtimet moduuleilta vaihtosuuntaajalle
 Point	Piste
@@ -3467,7 +3480,7 @@ Readdress card	Osoita kortti uudelleen
 Readers let in without asking	Lukijat, jotka sallitaan kysymättä
 Reading linked files	Luetaan linkitettyjä tiedostoja
 Reading the folder…	Luetaan kansiota…
-Reading the git repository	Luetaan Git-repositoriota
+Reading the git repository	Luetaan Git-tietovarastoa
 Reading the history	Luetaan historiaa
 Reading the parts file	Luetaan osatiedostoa
 Reading the project folder	Luetaan projektikansiota
@@ -3495,7 +3508,7 @@ Recently used	Viimeksi käytetyt
 Recommended height of manual actuators (10.1.2)	Käsikäyttöisten käyttöelinten suositeltu korkeus (10.1.2)
 Reconnect to the project server before renaming this cable.	Yhdistä uudelleen projektipalvelimeen ennen tämän kaapelin uudelleennimeämistä.
 Record	Tallenna näppäin
-Record of a plugin {}	Liitännäisen tietue {}
+Record of a plugin {}	Lisäosan tietue {}
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Tallenna: tee ele näkyviin tulevassa kentässä, halutessasi muokkausnäppäin painettuna (Esc peruuttaa). Lisää säilyttää nykyiset eleet. Hiiren oikea painike valintatyökalussa avaa pikavalikon.
 Record: press the new key with its modifiers (Esc cancels). Esc and copy / cut / paste stay fixed.	Tallenna: paina uutta näppäintä muuntonäppäimineen (Esc peruuttaa). Esc sekä kopiointi / leikkaaminen / liittäminen pysyvät kiinteinä.
 Recorded values (CSV)	Tallennetut arvot (CSV)
@@ -3689,7 +3702,6 @@ Reset to level above	Palauta yläpuolisen tason arvoon
 Reset to standard	Palauta vakioasetukset
 Residual current release (RCBO)	Vikavirtalaukaisin (RCBO)
 Restart and update	Käynnistä uudelleen ja päivitä
-Restore	Palauta
 Restore down	Palauta
 Restored as it was last saved	Palautettu sellaisena kuin se viimeksi tallennettiin
 Restored without the changes of the other side of the merge: the copy has both sides	Palautettu ilman yhdistämisen toisen puolen muutoksia: kopiossa ovat molemmat puolet
@@ -3994,13 +4006,13 @@ Set the end point	Aseta loppupiste
 Set the start point	Aseta alkupiste
 Set this value for the whole project	Aseta tämä arvo koko projektille
 Set up git	Määritä Git
-Set up the repository	Määritä repositorio
+Set up the repository	Määritä tietovarasto
 Set value	Aseta arvo
 Sets every choice back to what the sync proposes	Palauttaa kaikki valinnat synkronoinnin ehdotuksen mukaisiksi
 Sets the aspects of the pages and adds the template's identifiers	Asettaa sivujen aspektit ja lisää mallin tunnukset
 Sets the column of all filtered rows to the replacement	Asettaa kaikkien suodatettujen rivien sarakkeen korvaavaksi tekstiksi
 Sets the text, format, box, value and unit settings of this property in every scheme of the project that places it and places the schemes again	Asettaa tämän ominaisuuden teksti-, muoto-, kehys-, arvo- ja yksikköasetukset jokaisessa projektin mallissa, joka sijoittaa sen, ja sijoittaa mallit uudelleen
-Setting up the git repository	Määritetään Git-repositoriota
+Setting up the git repository	Määritetään Git-tietovarastoa
 Settings scheme	Asetusskeema
 Settings scheme (JSON)	Asetusskeema (JSON)
 Settings taken over: {}	Asetukset otettiin käyttöön: {}
@@ -4100,7 +4112,7 @@ Shows in the Git pane how far the branch is ahead of its upstream branch and beh
 Shows it in the other view: the panel layout or the schematic	Näyttää sen toisessa näkymässä: kaappiasennuksessa tai kaaviossa
 Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize	Näyttää keskuksen asettelun 3D-näkymän omassa ikkunassaan, jonka voi siirtää toiselle näytölle ja suurentaa
 Shows the branch and compares it with its start; to merge it, go back to the project	Näyttää haaran ja vertaa sitä sen lähtötilaan; yhdistääksesi sen palaa projektiin
-Shows the branches of the project folder's git repository in the Git pane, to create one, switch to it or delete it (desktop only)	Näyttää Git-paneelissa projektikansion Git-repositorion haarat uuden haaran luomista, vaihtamista tai poistamista varten (vain työpöytäversio)
+Shows the branches of the project folder's git repository in the Git pane, to create one, switch to it or delete it (desktop only)	Näyttää Git-paneelissa projektikansion Git-tietovaraston haarat uuden haaran luomista, vaihtamista tai poistamista varten (vain työpöytäversio)
 Shows the changes of the project in the Git pane, to commit them with a message (desktop only)	Näyttää projektin muutokset Git-paneelissa viestillä commitoimista varten (vain työpöytäversio)
 Shows the differences of your version to the open project; selected ones can be taken over	Näyttää versiosi erot avoimeen projektiin; valitut voidaan ottaa käyttöön
 Shows the escape route in the lighting view	Näyttää poistumisreitin valaistusnäkymässä
@@ -4133,7 +4145,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Näyttää tilat tontin säävuoden aikana: niiden työtasojen jokaisessa pisteessä vuoden tunnit, jolloin aurinko paistaa siihen, kaihtimet nostettuina
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Näyttää tilat tontin säävuoden aikana: niiden työtasojen jokaisessa pisteessä prosentteina käyttötuntien osuus, jolloin pelkkä päivänvalo saavuttaa vaaditun valaistusvoimakkuuden
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Näyttää tilat valaisimineen ja päivänvaloineen yhdessä: valaistusvoimakkuuden niiden työtasoilla tontin ulkoisella valaistusvoimakkuudella pilvisen taivaan alla
-Shows the set-up of the project folder's git repository in the Git pane: a repository where there is none, the merge driver, the hooks and a GitHub workflow (desktop only)	Näyttää projektikansion Git-repositorion määrityksen Git-paneelissa: repositorion luonti jos sitä ei ole, yhdistämisajuri, hookit ja GitHub-työnkulku (vain työpöytäversio)
+Shows the set-up of the project folder's git repository in the Git pane: a repository where there is none, the merge driver, the hooks and a GitHub workflow (desktop only)	Näyttää projektikansion Git-tietovaraston määrityksen Git-paneelissa: tietovaraston luonti jos sitä ei ole, yhdistämisajuri, hookit ja GitHub-työnkulku (vain työpöytäversio)
 Shows the task area in the lighting view	Näyttää tehtäväalueen valaistusnäkymässä
 Shows the texts of the symbol to place, turn and format them (Shift+T); Esc ends	Näyttää symbolin tekstit niiden sijoittamista, kääntämistä ja muotoilua varten (Shift+T); Esc lopettaa
 Shows the texts of the title block to place, turn and format them (Shift+T); Esc ends	Näyttää nimiön tekstit niiden sijoittamista, kääntämistä ja muotoilua varten (Shift+T); Esc lopettaa
@@ -4151,7 +4163,7 @@ Sign in once in a terminal: gemini, then Sign in with Google. Requests count aga
 Sign in…	Kirjaudu sisään…
 Sign out of Cloudflare Access	Kirjaudu ulos Cloudflare Accessista
 Sign-in	Kirjautuminen
-Sign-in saved in Windows Credential Manager. The server expiry still applies.	Kirjautuminen tallennettu Windowsin Credential Manageriin. Palvelimen voimassaoloaika on silti voimassa.
+Sign-in saved in the credential store of the system. The server expiry still applies.	Kirjautuminen tallennettu järjestelmän tunnistetietojen säilöön. Palvelimen voimassaoloaika on silti voimassa.
 Signed in to {} as {}	Kirjautunut kohteeseen {} käyttäjänä {}
 Signed out of Cloudflare Access	Kirjauduttu ulos Cloudflare Accessista
 Signed out of Vault	Kirjauduttu ulos Vaultista
@@ -4160,7 +4172,7 @@ Signed out on this device.	Kirjauduttu ulos tällä laitteella.
 Signed out on this device. The server sign-in could not be ended; check the connection.	Kirjauduttu ulos tällä laitteella. Palvelimen kirjautumista ei voitu päättää; tarkista yhteys.
 Signed with a key that nobody here confirmed: {}	Allekirjoitettu avaimella, jota kukaan täällä ei ole vahvistanut: {}
 Signed with a trusted key: {}	Allekirjoitettu luotetulla avaimella: {}
-Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Kirjautuu Cloudflare Accessilla verkkoselaimessa ja tallentaa kirjautumisen tälle Windows-käyttäjälle; uloskirjautuminen poistaa sen.
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Kirjautuu Cloudflare Accessilla verkkoselaimessa ja tallentaa kirjautumisen tälle tietokoneen käyttäjälle; uloskirjautuminen poistaa sen.
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Simuloi projektin virtapiirit: käytä sivun painikkeita ja kytkimiä ja seuraa johtoja, merkkivaloja ja releitä
 Simulation control	Simulaation ohjaus
 Simulation speed	Simulaation nopeus
@@ -4182,6 +4194,7 @@ Slat distance	Lamellien väli
 Slat width	Lamellien leveys
 Slot depth	Uran syvyys
 Slots	Korttipaikat
+Small points	Pienet pisteet
 Smallest	Pienin
 Smallest and largest value as min..max, either side may be left out; a quantity in SI units (W, V, m, …)	Pienin ja suurin arvo muodossa min..max, kumpi tahansa puoli voidaan jättää pois; suure SI-yksiköissä (W, V, m, …)
 Smallest cross-section of control circuits	Ohjauspiirien pienin poikkipinta-ala
@@ -4484,7 +4497,7 @@ The assemblies inserted from a 3D macro the sync changes take its new items, in 
 The assistant may change the project; you allow each change	Avustaja saa muuttaa projektia; sinä sallit jokaisen muutoksen
 The assistant reads the project and answers; it changes nothing	Avustaja lukee projektin ja vastaa; se ei muuta mitään
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Avustaja lähettää pyyntösi, niiden mukana menevät tiedot (sivu, valinta, tarkistuksen viestit) ja työkalujensa tulokset valitsemallesi tekoälypalvelulle. Palvelun ehdot määräävät, mitä niille tapahtuu.
-The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Avustaja käyttää yhdistämääsi tekoälypalvelua omalla avaimellasi. Avaimet säilytetään järjestelmän tunnistetietojen säilössä (Windows) tai vain tämän istunnon ajan; ei koskaan asetuksissa tai projektissa.
+The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Avustaja käyttää yhdistämääsi tekoälypalvelua omalla avaimellasi. Avaimet säilytetään järjestelmän tunnistetietojen säilössä (Windows, macOS) tai vain tämän istunnon ajan; ei koskaan asetuksissa tai projektissa.
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
 The band of 500 mm around the task area, as far as it lies in the room	500 mm:n kaista tehtäväalueen ympärillä, siltä osin kuin se on tilassa
 The block is not generated again and its pages keep the content they show now	Lohkoa ei luoda uudelleen, ja sen sivut säilyttävät nykyisen sisältönsä
@@ -4498,7 +4511,7 @@ The branch {} holds the working section {}	Haara {} sisältää työosion {}
 The branch {} is shown: its changes stay apart from the project	Haara {} on näytillä: sen muutokset pysyvät erillään projektista
 The branch {} is shown; go back to the project first	Haara {} on näytillä; palaa ensin projektiin
 The branch {} is written as you edit; go back to the project to save it	Haaraa {} kirjoitetaan muokkauksen aikana; palaa projektiin tallentaaksesi sen
-The branch {} of the fork {} has no pull request yet. A new one goes to {}, the repository the fork was made of	Haaran {} (fork {}) pull requestia ei vielä ole. Uusi kohdistuu kohteeseen {}, eli repositorioon, josta fork tehtiin
+The branch {} of the fork {} has no pull request yet. A new one goes to {}, the repository the fork was made of	Haaran {} (fork {}) pull requestia ei vielä ole. Uusi kohdistuu kohteeseen {}, eli tietovarastoon, josta fork tehtiin
 The branch {} was discarded	Haara {} hylättiin
 The branch {} was merged into the project	Haara {} yhdistettiin projektiin
 The browser cannot read the files links name: collect them with OpenECraft for the desktop	Selain ei voi lukea linkkien nimeämiä tiedostoja: kerää ne työpöydän OpenECraftilla
@@ -4573,6 +4586,7 @@ The devices do not fit onto the rail	Laitteet eivät mahdu kiskolle
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simulaation laitteet tiloineen, jännitteineen ja virtoineen sekä projektin skenaariot
 The dictionary is empty: collect the texts from the project.	Sanakirja on tyhjä: kerää tekstit projektista.
 The differences changed meanwhile	Erot ovat muuttuneet sillä välin
+The direction only counts with Chain	Suunta vaikuttaa vain valinnalla Ketju
 The disk image could not be opened	Levykuvaa ei voitu avata
 The distance must be a finite number	Etäisyyden on oltava äärellinen luku
 The door seen from the front: door devices and cutouts	Ovi edestä katsottuna: ovilaitteet ja aukot
@@ -4602,7 +4616,7 @@ The folder holds several project folders: choose the folder of one of them.	Kans
 The form comes from the standard {}: make a new scheme of it to change it	Lomake tulee standardista {}: tee siitä uusi malli muuttaaksesi sitä
 The format changed while this dialog was open. Reopen it to edit the format.	Muoto muuttui, kun tämä ikkuna oli auki. Avaa se uudelleen muokataksesi muotoa.
 The format is empty: add its first part.	Muoto on tyhjä: lisää sen ensimmäinen osa.
-The git repository of the project folder: its branch and the changes not committed, by page and object (desktop only)	Projektikansion Git-repositorio: sen haara ja commitoimattomat muutokset sivun ja objektin mukaan (vain työpöytäversio)
+The git repository of the project folder: its branch and the changes not committed, by page and object (desktop only)	Projektikansion Git-tietovarasto: sen haara ja commitoimattomat muutokset sivun ja objektin mukaan (vain työpöytäversio)
 The glare rating of the luminaires at the seat where they glare most	Valaisimien häikäisyluku paikalla, jossa ne häikäisevät eniten
 The graphic shows every column; choose the table to hide columns	Grafiikka näyttää kaikki sarakkeet; valitse taulukko piilottaaksesi sarakkeita
 The grid operator decides the network system and the service fuse: ask for them.	Verkkoyhtiö määrää jakelujärjestelmän ja liittymäsulakkeen: tarkista ne verkkoyhtiöltä.
@@ -4612,7 +4626,7 @@ The history could not be read: {}	Historiaa ei voitu lukea: {}
 The history has no change of it	Historiassa ei ole muutosta siihen
 The history is kept in a project folder (.oecproj)	Historia säilytetään projektikansiossa (.oecproj)
 The holes and cutouts the device is fitted with: its part's own or a further pattern of the part (rear connection, turned)	Reiät ja aukot, joilla laite kiinnitetään: osan oma porauskuvio tai osan muu kuvio (takaliitäntä, käännetty)
-The hook {} of the repository was kept. Add this line to it:	Repositorion hook {} säilytettiin. Lisää siihen tämä rivi:
+The hook {} of the repository was kept. Add this line to it:	Tietovaraston hook {} säilytettiin. Lisää siihen tämä rivi:
 The horizontal wire	Vaakasuora johdin
 The host shows its key in the window Known computers.	Isäntä näyttää avaimensa ikkunassa Tunnetut tietokoneet.
 The host {} ({}) has a different key than last time. Compare the key with the one its program shows: {}	Isännällä {} ({}) on eri avain kuin viime kerralla. Vertaa avainta sen ohjelman näyttämään avaimeen: {}
@@ -4735,8 +4749,8 @@ The pages are already in the order of their designation	Sivut ovat jo tunnuksens
 The pages become pages of their own that keep their content; the block has none until it is unfrozen and generated	Sivuista tulee itsenäisiä sivuja, jotka säilyttävät sisältönsä; lohkolla ei ole sivuja ennen kuin sen jäädytys poistetaan ja se luodaan
 The pages it generated stay	Sen luomat sivut jäävät
 The pages {} are released: renaming asks to start the next revision.	Sivut {} on julkaistu: uudelleennimeäminen pyytää aloittamaan seuraavan revision.
-The pages, forms and the panel layout are drawn on white paper with black lines; off: dark sheets with light lines	Sivut, lomakkeet ja keskusasettelu piirretään valkoiselle paperille mustin viivoin; pois: tummat arkit vaalein viivoin
 The pages, page templates, plot frames and page types that chose it get the default	Sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit saavat oletuksen
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	Sivujen, lomakkeiden ja kaappiasennuksen paperi näytöllä, vaaleassa ja tummassa teemassa; tummilla arkeilla on vaaleat viivat. Tulosteet ja viennit pysyvät valkoisella paperilla
 The part of the placed symbol could not be assigned.	Sijoitetun symbolin osaa ei voitu määrittää.
 The part picture is no longer in the symbol	Osan kuva ei ole enää symbolissa
 The part's own	Osan oma
@@ -4756,11 +4770,11 @@ The plastic covers of all panels of the field grids of every enclosure	Jokaisen 
 The plot has no year of weather: read a weather file of its place, or have a year made up for it	Tontilla ei ole säävuotta: lue sen paikan säätiedosto tai anna koota sille vuosi
 The plot with its boundary and reference point, freestanding PV arrays and the links between buildings	Tontti rajoineen ja vertailupisteineen, vapaasti seisovat aurinkopaneelikentät ja rakennusten väliset yhteydet
 The plug with another tag whose pins of the same designation mate with those of this plug	Toisen tunnuksen pistoliitin, jonka samannimiset nastat kytkeytyvät tämän pistoliittimen nastoihin
-The plugin Buildings is switched off	Liitännäinen Rakennukset on poistettu käytöstä
+The plugin Buildings is switched off	Lisäosa Rakennukset on poistettu käytöstä
 The plugin Check settings is switched off	Tarkistusasetukset-laajennus on pois päältä
 The plugin Devices is switched off	Laajennus Laitteet on pois päältä
 The plugin Field wiring is switched off	Kenttäjohdotus-laajennus on poistettu käytöstä
-The plugin Harnesses is switched off	Johtosarjat-liitännäinen on poissa käytöstä
+The plugin Harnesses is switched off	Johtosarjat-lisäosa on poissa käytöstä
 The plugin Properties is switched off	Laajennus Ominaisuudet on pois päältä
 The plugin of integration is switched off	Integraation laajennus on poistettu käytöstä
 The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
@@ -4770,7 +4784,7 @@ The plugin of the simulation is switched off	Simulaation laajennus on poistettu 
 The plugin of these records is missing or switched off: they can be read only.	Näiden tietueiden lisäosa puuttuu tai on pois käytöstä: niitä voi vain lukea.
 The plugin of this command is switched off	Tämän komennon laajennus on poistettu käytöstä
 The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytöstä
-The plugin {} is switched off	Liitännäinen {} on poistettu käytöstä
+The plugin {} is switched off	Lisäosa {} on poistettu käytöstä
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Aiemmista istunnoista säilytettyjä laajennuksia ei voitu lukea. Ne jätetään ennalleen; nyt tiedostosta ladatut laajennukset ovat vain tätä istuntoa varten.
 The plugins of the last session are still being read. Try again in a moment.	Viime istunnon laajennuksia luetaan vielä. Yritä hetken kuluttua uudelleen.
 The point the handle is on; choosing one moves the item there	Piste, jolla tartuntapiste on; valinta siirtää osan siihen
@@ -4909,6 +4923,7 @@ The share of the light the glass lets through (light transmittance)	Lasin läpä
 The share of the light the slats reflect	Lamellien heijastaman valon osuus
 The share of the opening its frame and bars take	Karmin ja ristikkojen viemän aukon osuus
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Työtason osuus, jolla pelkkä päivänvalo riittää vähintään puolella käyttötunneista
+The short and long names of the manufacturers and suppliers	Valmistajien ja toimittajien lyhyet ja pitkät nimet
 The side of {} is open	Kohteen {} puoli on avoin
 The simulation is to start this program to reach a PLC outside it:	Simulaation tulee käynnistää tämä ohjelma tavoittaakseen ulkopuolisen PLC:n:
 The simulation is {} ms behind the clock	Simulaatio on {} ms jäljessä kelloa
@@ -4972,17 +4987,18 @@ There is nothing to import	Ei ole mitään tuotavaa
 There is nothing to save	Ei ole mitään tallennettavaa
 These files are not merged here. Resolve them with git (git add), then refresh the pane:	Näitä tiedostoja ei yhdistetä täällä. Ratkaise ne gitillä (git add) ja päivitä sitten ruutu:
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Nämä vaihtoehdot kopioitiin ilman konfiguraattorin ehtoa, jota kohteessa ei ole tai joka ei siellä täyty: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Nämä projektin osat nimeävät symbolin. Ilman sitä käytetään lajin sisäänrakennettua symbolia:
 These settings are edited in their panes:	Näitä asetuksia muokataan omissa ruuduissaan:
 They can come from someone else, with a folder that was sent or unpacked, and can do anything you can do. Allow them only when you know them. You are asked again when they change.	Ne voivat olla peräisin joltakulta muulta lähetetyn tai puretun kansion mukana, ja ne voivat tehdä kaiken, minkä sinäkin. Salli ne vain, jos tunnet ne. Sinulta kysytään uudelleen, jos ne muuttuvat.
 They stay and shine with the field; otherwise the field takes their place	Ne pysyvät ja palavat kentän kanssa; muuten kenttä ottaa niiden paikan
 They stay kept and are tried again at the next start.	Ne säilytetään, ja niitä yritetään ladata uudelleen seuraavassa käynnistyksessä.
 Thickness	Paksuus
+Thin lines	Ohuet viivat
 Thinner air needs more air flow	Ohuempi ilma vaatii suuremman ilmavirran
 This branch	Tämä haara
 This branch deleted it, the other one changed it	Tämä haara poisti sen, toinen haara muutti sitä
 This branch does not follow the one at GitHub yet. Push it: nothing is sent then, and the pull is offered	Tämä haara ei vielä seuraa GitHubin haaraa. Lähetä se push-komennolla: mitään ei lähetetä silloin, ja pull-hakua tarjotaan
 This branch: {}	Tämä haara: {}
-This cannot be undone.	Tätä ei voi kumota.
 This change would edit the released pages {}.	Tämä muutos muokkaisi julkaistuja sivuja {}.
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Tämä piirustus ei ole viety otsikkotaulu. Vie ensin otsikkotaulu DXF- tai DWG-muodossa, sijoita omasi siihen CAD-ohjelmalla ja tuo se tiedosto.
 This editor has the project open: close it, then try again	Projekti on avoinna tässä editorissa: sulje se ja yritä uudelleen
@@ -5614,7 +5630,6 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} air-termination rods	{} ukkosenjohdatintankoa
 {} already exists on the project server.	{} on jo projektipalvelimella.
 {} and the shipped symbols	{} ja mukana toimitetut symbolit
-{} and {} more	{} ja {} muuta
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} eivät ole projektitiedostoja: avaa projektitiedosto (.oec, .oecz) pudottamalla se; kansio avataan kohdasta Tiedosto › Avaa
 {} are not projects: drop a project file or folder to open one	{} eivät ole projekteja: avaa projekti pudottamalla projektitiedosto tai -kansio
 {} at {}, {}	{} klo {}, {}

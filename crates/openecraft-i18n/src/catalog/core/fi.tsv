@@ -50,15 +50,15 @@ A compressed stream of the PDF file is damaged	PDF-tiedoston pakattu tietovirta 
 A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.	Yhteyden määrityspiste antaa johtimelle sen tiedot (poikkipinta-ala, väri, numero) vain silloin, kun se on johtimen päällä. Tämä piste ei ole millään johtimella, joten sen tietoja ei käytetä. Korjaus: siirrä se johtimensa päälle tai poista se.
 A connector uses a pin its part does not have, or a flat cable does not fit its connector: another number of cores, or a core on another pin than its own. Fix: correct the pin designation, choose a fitting part, or connect the cores in the order of the pins.	Liitin käyttää nastaa, jota sen osalla ei ole, tai lattakaapeli ei sovi liittimeensä: eri johdinmäärä tai johdin toisella kuin omalla nastallaan. Korjaus: korjaa nastan merkintä, valitse sopiva osa tai kytke johtimet nastojen järjestyksessä.
 A contact or another auxiliary function of this device is drawn, but nothing that drives it (a coil, a circuit breaker, a switch). Fix: draw the main function, or give the contact the tag of the device it belongs to.	Tämän laitteen kosketin tai muu aputoiminto on piirretty, mutta ei mitään sitä ohjaavaa (kela, katkaisija, kytkin). Korjaus: piirrä päätoiminto tai anna koskettimelle sen laitteen tunnus, johon se kuuluu.
-A corner of the device box lies too far from the page	Laitekehyksen kulma on liian kaukana sivusta
+A corner of the device box lies too far from the page	Laitelaatikon kulma on liian kaukana sivusta
 A corner of the region is no finite number	Alueen kulma ei ole äärellinen luku
 A corner of the region lies more than {} mm from the origin	Alueen kulma on yli {} mm:n päässä origosta
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Päivänvalokerroin on 0–100 %; 0 ottaa käyttötarkoituksen arvon
-A device box has at most {} corners	Laitekehyksessä voi olla enintään {} kulmaa
+A device box has at most {} corners	Laitelaatikossa voi olla enintään {} kulmaa
 A device box is not exchanged for another symbol, nor a symbol for a device box	Laitelaatikkoa ei voi vaihtaa toiseen symboliin eikä symbolia laitelaatikkoon
 A device box needs a width and a height of at least one grid step (4 mm)	Laitelaatikon leveyden ja korkeuden on oltava vähintään yksi ruudukkoaskel (4 mm)
-A device box needs at least 3 corners on the grid (4 mm) that enclose an area	Laitekehys tarvitsee vähintään 3 kulmaa ruudukolla (4 mm), jotka sulkevat sisäänsä alueen
-A device box shows a part of a device that is drawn elsewhere, and that device or the connection point is not there. Fix: place the device, or correct the tag of the box or the designation of the connection point.	Laitekehys näyttää osan laitteesta, joka on piirretty muualla, eikä kyseistä laitetta tai liitäntäpistettä ole siellä. Korjaus: sijoita laite tai korjaa kehyksen tunnus tai liitäntäpisteen merkintä.
+A device box needs at least 3 corners on the grid (4 mm) that enclose an area	Laitelaatikko tarvitsee vähintään 3 kulmaa ruudukolla (4 mm), jotka sulkevat sisäänsä alueen
+A device box shows a part of a device that is drawn elsewhere, and that device or the connection point is not there. Fix: place the device, or correct the tag of the box or the designation of the connection point.	Laitelaatikko näyttää osan laitteesta, joka on piirretty muualla, eikä kyseistä laitetta tai liitäntäpistettä ole siellä. Korjaus: sijoita laite tai korjaa kehyksen tunnus tai liitäntäpisteen merkintä.
 A device has an accessory that its parts do not list as fitting. It may belong to another part or a former one. Fix: choose an accessory that fits the part, or add it to the accessories of the part.	Laitteella on lisävaruste, jota sen osat eivät listaa sopivaksi. Se saattaa kuulua toiseen tai aiempaan osaan. Korjaus: valitse osaan sopiva lisävaruste tai lisää se osan lisävarusteisiin.
 A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.	Laite on piirretty sellaisen esitystyypin symbolilla, joka ei ole käytössä tässä projektissa. Korjaus: ota esitystyyppi käyttöön projektiasetuksissa tai korvaa symboli käytössä olevan esitystyypin symbolilla.
 A device name names row {}, which the file lacks	Laitteen nimi viittaa riviin {}, joka puuttuu tiedostosta
@@ -752,7 +752,6 @@ Cylinder, single-acting	Sylinteri, yksitoiminen
 DC +	DC +
 DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-ohjauspiirien tulisi olla sinisiä (IEC 60204-1, 13.2.4)
-DC control circuits should be blue (NFPA 79, 13.2.4)	DC-ohjauspiirien tulisi olla sinisiä (NFPA 79, 13.2.4)
 DC/DC converter	DC/DC-muuttaja
 DGP {}	DGP {}
 DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (vanhemmat piirikaaviot)
@@ -1374,7 +1373,6 @@ Inductive sensor, 2-wire	Induktiivinen anturi, 2-johtiminen
 Inductive sensor, 3-wire	Induktiivinen anturi, 3-johtiminen
 Inductor	Induktori
 Inductor, choke	Induktori, kuristin
-Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Teollisuuden ohjauskeskukset Pohjois-Amerikkaan: listatut komponentit, AWG-poikkipinta-alat, johdinvärit
 Info	Tieto
 Initial value	Alkuarvo
 Inner wall	Väliseinä
@@ -1613,6 +1611,7 @@ Macro {}: the project no longer has the macro this box was placed from. Updating
 Macro {}: value {} of {}: {}	Makro {}: arvo {} parametrille {}: {}
 Macro {}: {}	Makro {}: {}
 Macro: name	Makro: nimi
+Macros {} and {} have the same item number {}	Makroilla {} ja {} on sama nimikenumero {}
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
 Main bonding	Suojapotentiaalintasaus
@@ -4034,7 +4033,6 @@ accepted	hyväksytty
 added	lisätty
 all cables	kaikki kaapelit
 all wires	kaikki johdot
-and {} more parts	ja {} osaa lisää
 and {} more task areas	ja {} tehtäväaluetta lisää
 another program wrote the file at the same time	toinen ohjelma kirjoitti tiedoston samanaikaisesti
 another sender took over the lock	toinen lähettäjä otti lukon haltuunsa
@@ -4192,7 +4190,7 @@ yellow	keltainen
 {} % of the module spaces of the distribution are free, {} % are to be kept free	{} % jakokeskuksen moduulipaikoista on vapaina, {} % tulee jättää vapaaksi
 {} % on half of the working plane	{} % puolella työtasoa
 {} % on half of the working plane: {} lx at {} lx outside	{} % puolella työtasoa: {} lx kun ulkona {} lx
-{} (a repository in a folder: git runs its hooks on this computer)	{} (repositorio kansiossa: git suorittaa sen hookit tällä tietokoneella)
+{} (a repository in a folder: git runs its hooks on this computer)	{} (tietovarasto kansiossa: git suorittaa sen hookit tällä tietokoneella)
 {} (as the pull brings it: read it in the commit {})	{} (sellaisena kuin pull sen tuo: lue se commitista {})
 {} (at character {})	{} (merkin {} kohdalla)
 {} (multi-line)	{} (moninapainen)
@@ -4357,7 +4355,7 @@ yellow	keltainen
 {} is no luminaire for the ceiling	{} ei ole katon valaisin
 {} is no name of a standard: lowercase letters, digits and _	{} ei ole standardin nimi: vain pienet kirjaimet, numerot ja _
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} ei ole syötteen nimi: pieniä kirjaimia, numeroita ja _, ei muotoilukielen sana
-{} is no other work tree of this repository	{} ei ole tämän repositorion toinen työhakemisto
+{} is no other work tree of this repository	{} ei ole tämän tietovaraston toinen työhakemisto
 {} is no parameter of the macro {}	{} ei ole makron {} parametri
 {} is no parameter that chooses a macro from a list	{} ei ole parametri, joka valitsee makron luettelosta
 {} is no property a binding can write here	{} ei ole ominaisuus, johon sidonta voi kirjoittaa täällä
@@ -4402,7 +4400,7 @@ yellow	keltainen
 {} is not written: it holds variants or a newer format that cannot be read ({})	tiedostoa {} ei kirjoiteta: siinä on variantteja tai uudempi muoto, jota ei voi lukea ({})
 {} is now taken from the standard {}, before from {}	{} otetaan nyt standardista {}, aiemmin standardista {}
 {} is open in another program: close it there first	{} on avoinna toisessa ohjelmassa: sulje se ensin siellä
-{} is outside the repository	{} on repositorion ulkopuolella
+{} is outside the repository	{} on tietovaraston ulkopuolella
 {} is outside the working section {}, which this branch is limited to	{} on työosion {} ulkopuolella, johon tämä haara on rajattu
 {} is outside the working sections you may change ({})	{} on niiden työosioiden ulkopuolella, joita saat muuttaa ({})
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} on kiinnitetty projektin revisioon: irrota se ensin (pin_library_revision ja unpin)

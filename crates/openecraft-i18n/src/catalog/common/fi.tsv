@@ -67,6 +67,7 @@ Average illuminance	Keskimääräinen valaistusvoimakkuus
 Barrier	Suojus
 Below	Alapuolella
 Bill of materials	Osaluettelo
+Black	Musta
 Block of the drawing that holds the title block (default: the drawing itself)	Piirustuksen lohko, joka sisältää nimiön (oletus: itse piirustus)
 Bold	Lihavointi
 Bottom	Pohja
@@ -745,6 +746,7 @@ Placed	Sijoitettu
 Placed wire labels	Sijoitetut johdinmerkinnät
 Placement	Sijoittelu
 Placement scheme	Sijoitteluskeema
+Plan symbol	Tasopiirrossymboli
 Plate on stand-offs	Levy välitapeilla
 Plate standoff	Levyn välitappi
 Plinth	Sokkeli
@@ -872,6 +874,7 @@ Resistor	Vastus
 Resolution	Erottelukyky
 Resolution of the scan in dots per inch	Skannauksen tarkkuus pisteinä tuumaa kohden (DPI)
 Responsible for the content	Sisällöstä vastaa
+Restore	Palauta
 Result	Tulos
 Reviewer	Tarkastaja
 Revision	Revisio
@@ -1049,8 +1052,8 @@ The operation journal cannot be read: {}	Toimintolokia ei voida lukea: {}
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Kokonaisleveys ja -korkeus mitoitettuina (syvyys ylhäältä katsottuna; ei isometrisessä näkymässä)
 The parameter {} is there twice	Parametri {} esiintyy kahdesti
 The part number must not be empty	Osanumero ei saa olla tyhjä
-The plugin Project management is switched off	Liitännäinen Projektinhallinta on poistettu käytöstä
-The plugin Sheets is switched off	Liitännäinen Arkit on poistettu käytöstä
+The plugin Project management is switched off	Lisäosa Projektinhallinta on poistettu käytöstä
+The plugin Sheets is switched off	Lisäosa Arkit on poistettu käytöstä
 The plugin of the lighting calculation is switched off	Valaistuslaskennan laajennus on poistettu käytöstä
 The price refers to this many units	Hinta koskee tätä yksikkömäärää
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
@@ -1081,6 +1084,7 @@ There is a connection symbol at this point already	Tässä pisteessä on jo liit
 There is no conflict {}	Ristiriitaa {} ei ole
 There is no variant {}	Muunnelmaa {} ei ole
 Thermal	Lämpö
+This cannot be undone.	Tätä ei voi kumota.
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tämä sivu ei aseta evästeitä, ei käytä seurantaa eikä lataa mitään muilta palvelimilta.
 This text cannot be typed into	Tähän tekstiin ei voi kirjoittaa
 Thyristor, triac, transistor	Tyristori, triac, transistori
@@ -1173,6 +1177,7 @@ Warnings	Varoitukset
 Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Milloin muunnelma valitaan: muotoilukielen lauseke laitteen kohdalta luettuna (esim. device.location = \"A1\"); tyhjä: vain kun se valitaan itse
+White	Valkoinen
 Why the message is accepted	Miksi ilmoitus on hyväksytty
 Width	Leveys
 Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0
@@ -1202,6 +1207,7 @@ Zoom in	Lähennä
 Zoom out	Loitonna
 Zs max (Ω)	Zs maks. (Ω)
 access denied	pääsy estetty
+and {} more parts	ja {} osaa lisää
 another program changed it	toinen ohjelma muutti sitä
 approved	hyväksytty
 bonded	liitetty
@@ -1236,6 +1242,7 @@ yes	kyllä
 {} (spare)	{} (vara)
 {} ({})	{} ({})
 {} already has a mounting plane {}	Kohteessa {} on jo asennustaso {}
+{} and {} more	{} ja {} muuta
 {} cannot be changed for a function definition	Kohdetta {} ei voi muuttaa toimintomäärityksessä
 {} cannot be operated by hand	Laitetta {} ei voi käyttää käsin
 {} changes of the operation journal were not in the files yet: they were replayed	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen: {}
