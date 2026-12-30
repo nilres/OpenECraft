@@ -26,7 +26,14 @@ fn no_front_views() -> FrontViews {
 #[test]
 fn the_kind_of_a_file_is_told_by_its_content() {
     assert_eq!(Kind::of(&archive(&[("manifest.xml", b"<manifest/>")])), Kind::Edz);
-    assert_eq!(Kind::of(b"PK\x03\x04 a package"), Kind::Package);
+    let zip = |name: &str| {
+        let mut zip = openecraft_core::zip::ZipWriter::new("2026-12-28");
+        zip.add(name, b"x");
+        zip.finish()
+    };
+    assert_eq!(Kind::of(&zip("CSV_article_list\\bill-of-material.csv")), Kind::Package);
+    assert_eq!(Kind::of(&zip("part.xml")), Kind::Zip);
+    assert_eq!(Kind::of(b"PK\x03\x04 damaged"), Kind::Zip);
     assert_eq!(Kind::of(b"<partsmanagement><part P_ARTICLE_PARTNR=\"A.1\"/></partsmanagement>"), Kind::EplanXml);
     assert_eq!(Kind::of(b"<?xml version=\"1.0\"?><BMECAT version=\"2005\"/>"), Kind::Bmecat);
     assert_eq!(Kind::of(b" [{\"number\":\"A.1\"}]"), Kind::Json);

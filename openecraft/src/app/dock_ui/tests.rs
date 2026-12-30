@@ -808,7 +808,7 @@ fn no_menu(pane: Pane) -> Option<&'static str> {
         T::PlcProgram => Some("rows (with a menu) only while the simulation runs"),
         T::ImportPreview => Some("rows (with a menu) only once a file is read"),
         T::ReplayConflicts => Some("rows (with a menu) only for conflicts of the operation journal"),
-        T::Branches => Some("rows (with a menu) only in a project folder"),
+        T::Branches | T::History => Some("rows (with a menu) only in a project folder"),
         T::Git => Some("rows (with a menu) only in a project folder under git"),
         T::DataPortal | T::ProjectServer | T::Vault => Some("rows (with a menu) only once signed in to a server"),
         _ => None,

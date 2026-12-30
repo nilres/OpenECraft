@@ -332,11 +332,28 @@ pub struct CheckSettings {
     /// What programs suggest and nobody decided yet.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub suggestions: Vec<Suggestion>,
+    /// Values a rescue copy lost and nobody could tell (`crate::model::unreadable::unknown`): a finding until each is entered.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub unknown_values: Vec<UnknownValue>,
+}
+
+/// A value nobody could tell when a rescue copy was made.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct UnknownValue {
+    /// The steps to it in the project: names of fields, entries of lists as `id=9` or by their place (`unreadable::unknown`).
+    pub at: Vec<String>,
+    /// The field with the names of its objects, as it was told when the copy was made.
+    pub place: String,
+    /// What stands there instead.
+    pub value: f64,
+    pub by: String,
+    pub date: String,
 }
 
 impl CheckSettings {
     pub fn is_default(&self) -> bool {
-        self.disabled.is_empty() && self.levels.is_empty() && self.scheme_id.is_empty() && self.scheme_name.is_empty() && self.schemes.is_empty() && self.accepted.is_empty() && !self.reopen_changed && self.agents.is_default() && self.agent_changes.is_empty() && self.suggestions.is_empty()
+        self.disabled.is_empty() && self.levels.is_empty() && self.scheme_id.is_empty() && self.scheme_name.is_empty() && self.schemes.is_empty() && self.accepted.is_empty() && !self.reopen_changed && self.agents.is_default() && self.agent_changes.is_empty() && self.suggestions.is_empty() && self.unknown_values.is_empty()
     }
 
     /// The acceptance stored for the finding of the key `id` or the key `former` it had before

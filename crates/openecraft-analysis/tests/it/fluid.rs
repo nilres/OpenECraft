@@ -37,7 +37,7 @@ fn pneumatics() -> Project {
 
 fn messages(prj: &Project) -> Vec<(Severity, String)> {
     let nl = Netlist::build(prj, false);
-    problems(prj, &nl).into_iter().map(|(s, m, _)| (s, m)).collect()
+    problems(prj, &nl, &hoses(prj, &nl)).into_iter().map(|(s, m, _)| (s, m)).collect()
 }
 
 #[test]
@@ -106,4 +106,59 @@ fn hoses_run_between_bayed_enclosures_and_in_3d() {
     // The tubing list and the hose reports know the route.
     let tubing = &an.report(&prj, openecraft_core::model::ReportKind::TubingList).unwrap();
     assert!(!tubing.rows.is_empty());
+}
+
+/// #2618: the pipes of a room are as long in the lists as their 3D routes, with the cutting allowance once.
+#[test]
+fn pipes_of_a_room_are_listed_with_the_length_of_their_3d_route() {
+    use openecraft_core::model::ReportKind;
+    let mut prj = openecraft_core::sample::example("pump_room").unwrap();
+    for allowance in [0.0, 15.0] {
+        prj.fluid.allowance = allowance;
+        let an = openecraft_analysis::checked_analysis(&prj);
+        let laid = an.routing.hoses(&prj, &an.open);
+        assert_eq!(laid.len(), 5);
+        for h in &laid {
+            let item = an.routing.item(&route_key(&h.from, &h.to)).filter(|i| i.routed()).expect("a pipe in 3D");
+            assert!((h.cut_length(allowance) * 1000.0 - item.length).abs() < 0.1, "{} - {}: {} m, 3D {} mm", h.from, h.to, h.cut_length(allowance), item.length);
+            let r = h.routed.as_ref().unwrap();
+            assert_eq!((r.bends, r.enclosure.as_str()), (item.bends, prj.layout.enclosures[item.enclosures[0]].name.as_str()));
+        }
+        let shown = |kind: ReportKind, column: usize, total: bool| -> f32 {
+            let t = an.report(&prj, kind).unwrap();
+            t.rows.iter().zip(&t.targets).filter(|(_, target)| !total || target.is_none()).map(|(r, _)| r[column].parse::<f32>().unwrap()).sum()
+        };
+        let cut: f32 = laid.iter().map(|h| h.cut_length(allowance)).sum();
+        assert!((shown(ReportKind::HoseList, 6, true) - (cut - 10.0 * allowance / 1000.0)).abs() < 0.006);
+        assert!((shown(ReportKind::TubingList, 5, false) - cut).abs() < 0.02);
+        assert!((shown(ReportKind::HoseConfiguration, 9, false) - cut).abs() < 0.03);
+    }
+}
+
+/// A set length between the 3D route and the way through the ducts is long enough, with an allowance too.
+#[test]
+fn a_length_that_reaches_along_the_3d_route_is_not_reported() {
+    let mut prj = openecraft_core::sample::example("pump_room").unwrap();
+    prj.fluid.allowance = 50.0;
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let set = |prj: &mut Project, length: f32| prj.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.length = length);
+    let shorter = |prj: &Project| openecraft_analysis::checked_analysis(prj).issues.iter().filter(|i| i.message().contains("shorter than")).count();
+    let longest = an.routing.hoses(&prj, &an.open).iter().map(|h| h.effective_length()).fold(0.0, f32::max);
+    set(&mut prj, longest + 0.01);
+    assert_eq!(shorter(&prj), 0);
+    set(&mut prj, longest - 0.01);
+    // From the check of the hoses and from the routing, as before.
+    assert_eq!(shorter(&prj), 2);
+}
+
+/// The 3D route of a hose to a device that is not placed ends where it leaves the cabinet: no length to cut.
+#[test]
+fn a_hose_into_the_field_has_no_length_from_the_part_in_the_cabinet() {
+    let mut prj = pneumatics_in_line_up();
+    openecraft_core::panel::place_device(&mut prj, 0, "-KH1", p(200.0, 300.0)).unwrap();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let laid = an.routing.hoses(&prj, &an.open);
+    let field: Vec<&Hose> = laid.iter().filter(|h| h.from.starts_with("-MM1") || h.to.starts_with("-MM1")).collect();
+    assert_eq!(field.len(), 2);
+    assert!(field.iter().all(|h| an.routing.item(&route_key(&h.from, &h.to)).unwrap().routed() && h.routed.is_none()));
 }

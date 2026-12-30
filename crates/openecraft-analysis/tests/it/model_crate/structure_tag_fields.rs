@@ -17,10 +17,13 @@ use serde_json::Value;
 
 /// Fields that look like a tag by their name and are none (or are text on purpose).
 const NOT_VISITED: &[(&str, &str)] = &[
+    ("UnknownValue.at", "the way to a value by ids, part numbers and pins, no device tag"),
     ("ObjectName.name", "the own part of a tag in the store form only: rows made when a project is written, never in memory"),
     ("ObjectName.verbatim", "a tag in the store form only: rows made when a project is written, never in memory"),
     ("Rowless.devices", "tags of ids without a row, made while a file is read and never kept"),
     ("PlcCard.device", "description of the module, not a device tag"),
+    ("Print.device", "the place of a device in the box of a generated page, a number as text"),
+    ("Print.cable", "the place of a cable in the box of a generated page, a number as text"),
     ("Station.device", "description of the head, not a device tag"),
     ("PortRef.device_name", "names a bus port that does not exist, as the file wrote it; one that exists is referred to by its ID"),
     ("Dock.to", "property key of a placed text"),

@@ -1218,6 +1218,70 @@ fn commands_work_in_a_project_with_a_value_that_is_not_a_number() {
     }
 }
 
+/// Found in the review of #2154: with a NaN in the project already, the ops of a refused step did not fit when they were
+/// taken back, and the change stayed without an undo step.
+#[test]
+fn a_refused_step_beside_a_value_that_is_not_a_number_is_taken_back_whole() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.normalize();
+    prj.sync_device_ids();
+    let odd = prj.layout.enclosures.iter().position(|e| !e.items.is_empty()).unwrap();
+    prj.layout.enclosures[odd].items[0].x = f32::NAN;
+    let name = prj.layout.enclosures[odd].name.clone();
+    let whole = |prj: &Project| format!("{:?}", (&prj.layout, &prj.devices, &prj.pages, &prj.review, &prj.names().iter().collect::<Vec<_>>()));
+    for args in [json!({ "enclosure": name, "device_tag": "-A77", "owner_device": "-K1" }), json!({ "enclosure": name, "device_tag": "-A77" }), json!({ "enclosure": name, "description": "Door" })] {
+        let (mut now, mut h) = (prj.clone(), History::new(&prj));
+        let done = p.run_txn(p.command("set_enclosure").unwrap(), &mut h, &mut now, EngineOrigin::Cli, true, args.as_object().unwrap());
+        assert!(whole(&now) == whole(h.committed()), "{args}: {done:?}");
+        if done.is_ok() {
+            assert_eq!(h.undo_steps(), 1, "{args}");
+            assert_eq!(h.undo(&mut now), None);
+        } else {
+            assert_eq!(h.undo_steps(), 0, "{args}: {done:?}");
+        }
+        assert!(whole(&now) == whole(&prj), "{args}: {done:?}");
+    }
+}
+
+/// What holds a number that is not finite already is corrected or deleted in one step, wherever it stands, and undo gives it
+/// back; an edit beside it is a step too. A revision names what to correct, not its copy.
+#[test]
+fn a_value_that_is_not_a_number_is_corrected_wherever_it_stands() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.normalize();
+    prj.sync_device_ids();
+    let number = prj.parts[0].number.clone();
+    type Set = fn(&mut Project, f32);
+    let places: [(&str, Set, &str, Value); 4] = [
+        ("voltage", |p, v| p.electrical.supply.voltage = v, "electrical_settings", json!({ "voltage": 400.0 })),
+        ("weight", |p, v| p.parts[0].weight = v, "save_project_part", json!({ "part": { "number": number, "weight": 0.5 } })),
+        ("price", |p, v| p.parts[0].price = v, "save_project_part", json!({ "part": { "number": number, "price": 2.5 } })),
+        ("length", |p, v| p.cables[0].length = v, "set_cable", json!({ "cable": prj.cables[0].tag, "length": 5.0 })),
+    ];
+    for (what, set, command, args) in places {
+        for odd in [f32::NAN, f32::INFINITY] {
+            let mut prj = prj.clone();
+            set(&mut prj, odd);
+            for (command, args) in [("add_strip", json!({ "strip": "-X77" })), (command, args.clone())] {
+                let (mut now, mut h) = (prj.clone(), History::new(&prj));
+                p.run_txn(p.command(command).unwrap(), &mut h, &mut now, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{what} {odd} {command}: {e}"));
+                assert_eq!(h.undo_steps(), 1, "{what} {odd} {command}");
+                assert_eq!(now.checked_json().is_ok(), command != "add_strip" || what == "price", "{what} {odd} {command}");
+                assert_eq!(h.undo(&mut now), None);
+                assert!(format!("{:?}{:?}{:?}", now.electrical, now.parts, now.cables) == format!("{:?}{:?}{:?}", prj.electrical, prj.parts, prj.cables), "{what} {odd} {command}");
+            }
+        }
+    }
+    let at = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-Q1")).unwrap();
+    prj.pages[at].symbols.iter_mut().find(|s| s.tag == "-Q1").unwrap().pos.x = f32::INFINITY;
+    let name = prj.pages[at].full_name();
+    let mut h = History::new(&prj);
+    let e = p.run_txn(p.command("checkpoint").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, true, json!({ "name": "R" }).as_object().unwrap()).unwrap_err();
+    assert!(e.contains(&name) && e.contains("-Q1") && !e.contains("revisions["), "{e}");
+}
+
 /// A plugin with a ribbon button for its command, or for `command` when it has none of that name.
 struct Buttons(&'static str);
 
@@ -2754,4 +2818,70 @@ fn a_batch_generates_report_blocks_again_only_by_the_setting_and_with_the_right(
     assert!(!p.regenerates_after_batch(&prj), "without the right to edit");
     p.set_rights(Rights::of_role(ProjectRole::Manager));
     assert!(p.regenerates_after_batch(&prj));
+}
+
+/// The checks that go through a large project for long ask for the cancel in their loops.
+const LONG_CHECKS: [&str; 6] = ["readability", "cable_sizing", "short_circuit", "simulation_scenarios", "simulation_program", "simulation_motions"];
+
+/// How often the run of `check` alone asks whether it is cancelled, with a yes from the `limit`th time on, and what it gives.
+fn asked_until(queries: &mut CheckQueries, check: &Check, prj: &Project, an: &Analysis, limit: usize) -> (usize, Option<Vec<Issue>>) {
+    let asked = std::sync::atomic::AtomicUsize::new(0);
+    let cancelled = || asked.fetch_add(1, std::sync::atomic::Ordering::SeqCst) >= limit;
+    let found = run_checks_until(queries, [check], prj, an, &cancelled);
+    (asked.into_inner(), found)
+}
+
+/// Wherever the cancel comes, a check gives all it finds or nothing: no half list as the result, and none kept for the
+/// next run.
+#[test]
+fn a_cancelled_check_gives_no_half_list_and_keeps_none() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    // Two texts on each other on every schematic page: something to find from the first page to the last.
+    let schematic: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].kind == openecraft_core::model::PageKind::Schematic).collect();
+    assert!(schematic.len() > 1);
+    for page in schematic {
+        for (x, text) in [(150.0, "First note"), (154.0, "Second note")] {
+            let id = prj.new_id();
+            prj.pages[page].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::p(x, 240.0), text: text.into(), ..Default::default() });
+        }
+    }
+    let an = Analysis::build(&prj);
+    let mut halves = 0;
+    for check in p.checks() {
+        let mut fresh = CheckQueries::default();
+        let (all, whole) = asked_until(&mut fresh, check, &prj, &an, usize::MAX);
+        let whole = whole.expect("a run that is not cancelled");
+        // Twice from the run itself, before all checks and before this one.
+        assert!(all > 2 || !LONG_CHECKS.contains(&check.name.as_str()), "{} asks nowhere", check.name);
+        for limit in (2..all).step_by(all / 8 + 1) {
+            let mut queries = CheckQueries::default();
+            let (_, found) = asked_until(&mut queries, check, &prj, &an, limit);
+            assert!(found.is_none(), "{}: cancelled at {limit} of {all}", check.name);
+            assert_eq!(asked_until(&mut queries, check, &prj, &an, usize::MAX).1.as_ref(), Some(&whole), "{}: after a cancel at {limit} of {all}", check.name);
+            halves += usize::from(whole.len() > 1);
+        }
+    }
+    assert!(halves > 0, "a check with several findings was cancelled");
+}
+
+/// A cancel in the middle of a long check ends it there: it does not go through the rest of the project.
+#[test]
+fn a_cancel_in_the_middle_ends_a_long_check() {
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = openecraft_core::sample::scale_project(24);
+    let an = Analysis::build(&prj);
+    // Those whose loops ask as often as they go round.
+    for name in ["readability", "simulation_scenarios"] {
+        let check = p.checks().find(|c| c.name == name).unwrap();
+        let mut queries = CheckQueries::default();
+        let (all, whole) = asked_until(&mut CheckQueries::default(), check, &prj, &an, usize::MAX);
+        assert!(all > 10 && whole.is_some(), "{name} asks {all} times");
+        let (asked, found) = asked_until(&mut queries, check, &prj, &an, all / 2);
+        assert!(found.is_none(), "{name}");
+        assert!(asked < all, "{name}: asked {asked} times of {all}, cancelled at {}", all / 2);
+    }
+    // One page after the other: nothing more once it was told.
+    let check = p.checks().find(|c| c.name == "readability").unwrap();
+    assert_eq!(asked_until(&mut CheckQueries::default(), check, &prj, &an, 6).0, 7);
 }

@@ -233,6 +233,21 @@ fn flat_macro_categories_with_a_slash_stay_one_node() {
     assert_eq!(root.children[1].count, 2);
 }
 
+/// A macro with a number of its own stays in its category, is shown with that number and found by it.
+#[test]
+fn a_macro_is_shown_and_found_by_the_number_of_its_own() {
+    use openecraft_core::macros::{Macro, MacroLibrary};
+    let mut lib = MacroLibrary { macros: vec![Macro { name: "Pump".into(), category: "Motors".into(), ..Default::default() }] };
+    let mut cache = CatalogCache::default();
+    let center = InsertCenter::default();
+    let number = |root: &CatalogNode| (root.children[0].title.clone(), root.children[0].items[0].0.as_ref().unwrap().to_string());
+    assert_eq!(number(&cache.macros(&all(&lib), &center)), ("Motors".to_string(), "Motors.Pump".to_string()));
+    lib.macros[0].number = "7.10".into();
+    assert_eq!(number(&cache.macros(&all(&lib), &center)), ("Motors".to_string(), "7.10".to_string()));
+    let search = |query: &str| macro_tree(&all(&lib), &InsertCenter { query: query.into(), ..Default::default() }).count;
+    assert_eq!((search("7.10"), search("7.20")), (1, 0));
+}
+
 /// Macros sort like the macro library: the numbers in their names by value.
 #[test]
 fn macros_in_natural_order() {
@@ -560,4 +575,16 @@ fn a_retired_symbol_is_not_offered_also_by_its_exact_name() {
     assert!(shown(&prj, "").contains(&Entry::Symbol("heater".into())), "the built-in symbol stays");
     prj.symbols[0].retired = false;
     assert!(shown(&prj, "Valve block").contains(&keys[0]), "offered again");
+}
+
+/// #2566: the sections and the number of recently used entries are kept, and what an older version stored shows all.
+#[test]
+fn the_choice_of_the_sections_is_stored_and_an_older_storage_shows_all() {
+    let old: InsertCenter = serde_json::from_str(r#"{"favorites":["symbol:coil"],"recent":["symbol:no"],"tiles":true}"#).unwrap();
+    assert!(SECTIONS.iter().all(|(key, _)| old.shows(key)) && old.recent_shown() == RECENT);
+    let mut ic = InsertCenter { recent_shown: Some(3), ..old };
+    ic.hidden.insert("macros".into());
+    let stored: InsertCenter = serde_json::from_str(&serde_json::to_string(&ic).unwrap()).unwrap();
+    assert_eq!((stored.shows("macros"), stored.shows("symbols"), stored.recent_shown()), (false, true, 3));
+    assert_eq!(InsertCenter { recent_shown: Some(0), ..Default::default() }.recent_shown(), 1);
 }

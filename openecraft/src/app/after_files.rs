@@ -56,6 +56,13 @@ pub(super) enum Need {
     Open,
 }
 
+impl AfterFiles {
+    /// Whether it is something of `need` for `project`.
+    pub(super) fn is_for(&self, project: u32, need: Need) -> bool {
+        self.project == project && self.need == need
+    }
+}
+
 impl Need {
     /// The files of all open projects are waited for.
     fn of_all(self) -> bool {
@@ -110,7 +117,7 @@ impl App {
 
     /// Whether something of `need` waits for the files of the project in front: it is not offered again meanwhile.
     pub(super) fn waits_for_files(&self, need: Need) -> bool {
-        self.after_files.iter().any(|a| a.project == self.current && a.need == need)
+        self.after_files.iter().any(|a| a.is_for(self.current, need))
     }
 
     /// The project that waits to be opened ([`App::open_after_files`]): nothing is edited until it is.

@@ -480,7 +480,6 @@ Cylinder, single-acting	Cilindro de simples ação
 DC +	CC +
 DC -	CC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	Os circuitos de comando CC devem ser azuis (IEC 60204-1, 13.2.4)
-DC control circuits should be blue (NFPA 79, 13.2.4)	Os circuitos de comando CC devem ser azuis (NFPA 79, 13.2.4)
 DC/DC converter	Conversor CC/CC
 DGP {}	DGP {}
 DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (esquemas antigos)
@@ -973,7 +972,6 @@ Inductive sensor, 2-wire	Sensor indutivo, 2 fios
 Inductive sensor, 3-wire	Sensor indutivo, 3 fios
 Inductor	Indutor
 Inductor, choke	Indutor, reator
-Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Painéis de controle industrial para a América do Norte: componentes listados, seções AWG, cores dos condutores
 Info	Informação
 Initial value	Valor inicial
 Inner wall	Parede interna
@@ -1081,6 +1079,7 @@ Last inspection	Última inspeção
 Last revision	Última revisão
 Latching	Com retenção
 Latitude is within ±90° and longitude within ±180°	A latitude fica dentro de ±90° e a longitude dentro de ±180°
+Layout {}	Layout {}
 Lead time (days)	Prazo de entrega (dias)
 Leakage current	Corrente de fuga
 Leakage line	Linha de dreno
@@ -1147,6 +1146,7 @@ Macro {} comes from standard {}, further down the list than {}	A macro {} vem da
 Macro {} has no variant {}	A macro {} não tem a variante {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: o projeto já não tem a macro a partir da qual esta caixa foi colocada. Atualize primeiro a caixa
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: o projeto já não tem a macro a partir da qual esta caixa foi colocada. Atualizar a caixa desenha em seu lugar a da norma {}
+Macros {} and {} have the same item number {}	As macros {} e {} têm o mesmo número de item {}
 Magnetic sensor	Sensor magnético
 Magnetic trip current	Corrente de disparo magnético
 Main bonding	Equipotencialização principal
@@ -2274,6 +2274,7 @@ Texts of further placements dropped, as their functions have others: {}	Textos d
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The DXF file contains nothing that can be imported	O arquivo DXF não contém nada que possa ser importado
+The DXF file is incomplete: its end is missing	O arquivo DXF está incompleto: falta o final
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	O documento do FreeCAD não tem dispositivos do OpenECraft (objetos com a propriedade OEC_Tag)
 The ID {} ({}) is used more than once	O ID {} ({}) é usado mais de uma vez
 The KiCad symbol library has no symbols	A biblioteca de símbolos do KiCad não tem símbolos
@@ -2314,6 +2315,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	O desenho tem mais de um símbolo (bloco OEC_SYMBOL)
 The drawing has more than {} MB	O desenho tem mais de {} MB
 The drawing has more than {} objects	O desenho tem mais de {} objetos
+The drawing has more than {} points	O desenho tem mais de {} pontos
 The drawing of page {} cannot be read: {}	Não é possível ler o desenho da página {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	O desenho de {} folhas é maior que a área de desenho da página: a opção de ajuste o reduz
 The drawing refers to the block {}, which it does not define	O desenho se refere ao bloco {}, que não define
@@ -2665,6 +2667,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	O 
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Onde continuam {} fios que terminam em uma referência: nenhuma referência da outra folha aponta de volta
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Qual referência continua um fio na outra folha: {} pares de referências foram unidos pela ordem
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Quem aprovou a última revisão (revisão); {rev.2.approved_by}: a anterior
+Whole drawing	Desenho inteiro
 Width (mm)	Largura (mm)
 Winding connection	Ligação do enrolamento
 Wire assigned to unknown cable {}	Fio atribuído a cabo desconhecido {}
@@ -2705,7 +2708,6 @@ Zener diode	Diodo Zener
 above	em cima
 accepted	aceito
 added	adicionado
-and {} more parts	e mais {} peças
 and {} more task areas	e mais {} áreas de tarefa
 another sender took over the lock	outro remetente assumiu o bloqueio
 auto: {} (cable {})	auto: {} (cabo {})

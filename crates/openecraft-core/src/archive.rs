@@ -95,6 +95,8 @@ pub struct Conversion {
     /// Format of the file.
     pub from: FileFormat,
     pub steps: Vec<String>,
+    /// Numbers the file holds that no project can, for the user ([`Project::read_json_told`]).
+    pub notes: Vec<String>,
 }
 
 impl Conversion {
@@ -104,11 +106,9 @@ impl Conversion {
 
     /// Note for the user, if there is something to say.
     pub fn message(&self) -> Option<String> {
-        if self.converted() {
-            Some(tr_fmt!("Converted from file format {} to {}: {}", self.from, FORMAT, self.steps.join("; ")))
-        } else {
-            None
-        }
+        let converted = self.converted().then(|| tr_fmt!("Converted from file format {} to {}: {}", self.from, FORMAT, self.steps.join("; ")));
+        let lines: Vec<String> = converted.into_iter().chain(self.notes.iter().cloned()).collect();
+        (!lines.is_empty()).then(|| lines.join("\n"))
     }
 }
 
@@ -260,7 +260,7 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} report references converted to report names", kinds));
         }
     }
-    let prj = Project::from_json(text)?;
+    let (prj, notes) = Project::from_json_told(text)?;
     if from < 3 {
         // Format 3 gives every device a hidden id; the other
         // objects of older files have ids already.
@@ -307,20 +307,25 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
         }
     }
     if from < FORMAT {
+        // 2026.12.28 holds numeric IDs in the topology of harnesses (roadmap 2.42), given while the file was read.
+        let numbered = prj.harnesses.iter().flat_map(|h| h.record_ids()).count();
+        if numbered > 0 {
+            steps.push(tr_fmt!("{} nodes, segments, protections and fixings of harnesses given IDs", numbered));
+        }
         // 2026.12.24 holds the points of routes laid by hand in the routing rules (roadmap 2.27).
         let laid = prj.layout.route_rules.iter().filter(|r| r.lays()).count();
-        if laid > 0 {
+        if laid > 0 && from < FileFormat::dated(2026, 12, 24) {
             steps.push(tr_fmt!("{} routes laid by hand saved as routing rules", laid));
         }
         // 2026.12.22 writes the device or cable a holder names by its id (roadmap 2.2b PR 5c).
         let mut bound = prj.complete().into_owned();
         bound.bind_devices();
         let held = bound.bound_ids().into_iter().filter(|id| *id != 0).count();
-        if held > 0 {
+        if held > 0 && from < FileFormat::dated(2026, 12, 22) {
             steps.push(tr_fmt!("{} device and cable references saved as ids", held));
         }
     }
-    Ok((prj, Conversion { from, steps }))
+    Ok((prj, Conversion { from, steps, notes }))
 }
 
 pub fn is_archive(bytes: &[u8]) -> bool {
@@ -530,16 +535,22 @@ pub fn manifest(bytes: &[u8]) -> Result<Manifest, String> {
 
 /// Prefix of a packed project (see [`pack`]).
 const PACKED: &str = "oec-deflate-base64:";
+/// Prefix of a packed project that holds numbers no file can ([`Project::json_with_odd`]).
+const PACKED_ODD: &str = "oec-odd-deflate-base64:";
 /// Prefix of the reason why a project could not be packed ([`pack`]).
 const NOT_PACKED: &str = "oec-error:";
 
 /// The project file compressed (deflate) and as base64 text: about a tenth of the
 /// JSON, for stores with a size limit such as the browser's local storage. A project with a
-/// drawing that cannot be read is not packed without it: [`unpack`] gives the reason then.
+/// drawing that cannot be read is not packed without it: [`unpack`] gives the reason then. This copy is for the program
+/// itself, so a number no file can hold does not keep the work of the user out of it: it comes back as infinite.
 pub fn pack(prj: &Project) -> String {
     let json = match prj.checked_json() {
         Ok(json) => json,
-        Err(e) => return format!("{NOT_PACKED}{e}"),
+        Err(e) => match prj.json_with_odd() {
+            Some(json) => return format!("{PACKED_ODD}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(json.as_bytes(), 6))),
+            None => return format!("{NOT_PACKED}{e}"),
+        },
     };
     format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(json.as_bytes(), 6)))
 }
@@ -554,12 +565,14 @@ pub fn unpack(text: &str) -> Result<Project, String> {
     if let Some(reason) = text.strip_prefix(NOT_PACKED) {
         return Err(reason.to_string());
     }
-    let data = text.strip_prefix(PACKED).ok_or_else(|| tr("Not a packed project").to_string())?;
+    let odd = text.starts_with(PACKED_ODD);
+    let data = text.strip_prefix(PACKED_ODD).or_else(|| text.strip_prefix(PACKED)).ok_or_else(|| tr("Not a packed project").to_string())?;
     let bytes = crate::document::base64_decode(data).ok_or_else(|| tr("Not a packed project").to_string())?;
     let json = miniz_oxide::inflate::decompress_to_vec_with_limit(&bytes, crate::zip::MAX_UNPACKED).map_err(|_| tr("Not a packed project").to_string())?;
     // Before the project is read: a newer format it cannot read is refused, not a broken copy.
     refuse_newer_file(&json)?;
-    Project::from_json(&String::from_utf8_lossy(&json))
+    let json = String::from_utf8_lossy(&json);
+    if odd { Project::from_json_with_odd(&json) } else { Project::from_json(&json) }
 }
 
 #[cfg(test)]

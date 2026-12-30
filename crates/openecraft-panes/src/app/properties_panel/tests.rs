@@ -138,18 +138,7 @@ fn a_further_placement_is_listed_with_the_name_of_its_function() {
 
 /// Clicks the icon button whose name begins with `label`.
 fn click_icon(ctx: &egui::Context, label: &str, kit: &mut PropertiesKit) -> PropertiesOut {
-    ctx.enable_accesskit();
-    frame(ctx, Vec::new(), &mut |ui| pane(kit, ui));
-    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 900.0))), ..Default::default() };
-    let mut out = ctx.run_ui(input, |ui| _ = pane(kit, ui));
-    out.textures_delta.clear();
-    let nodes = out.platform_output.accesskit_update.iter().flat_map(|u| u.nodes.iter());
-    let at = nodes.filter(|(_, n)| n.label().is_some_and(|l| l.starts_with(label))).find_map(|(_, n)| n.bounds()).unwrap_or_else(|| panic!("no button {label}"));
-    let pos = egui::pos2(((at.x0 + at.x1) / 2.0) as f32, ((at.y0 + at.y1) / 2.0) as f32);
-    let event = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
-    frame(ctx, vec![egui::Event::PointerMoved(pos)], &mut |ui| pane(kit, ui));
-    frame(ctx, vec![event(true)], &mut |ui| pane(kit, ui));
-    frame(ctx, vec![event(false)], &mut |ui| pane(kit, ui)).0
+    super::super::testkit::click_icon(ctx, label, &mut |ui| pane(kit, ui))
 }
 
 #[test]
@@ -194,4 +183,103 @@ fn the_page_asks_for_its_properties_and_a_locked_page_is_not_edited() {
     let rev = kit.session.history.rev;
     click(&ctx, "Mirror", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
     assert_eq!((kit.session.history.rev, kit.session.has_open_ops()), (rev, false));
+}
+
+/// The demo project with the terminals of -X1 called `labels` selected, on the Parts tab; their ids.
+fn terminals(labels: &[&str]) -> (PropertiesKit, Vec<u64>) {
+    let prj = openecraft_core::sample::demo_project();
+    let list = openecraft_core::strips::terminals(&prj, "-X1");
+    let found: Vec<_> = labels.iter().map(|l| list.iter().find(|t| t.label == *l).unwrap()).collect();
+    let (page, ids) = (found[0].page, found.iter().map(|t| t.id).collect::<Vec<_>>());
+    let mut kit = PropertiesKit::new(prj, page);
+    kit.editor.selection = ids.iter().copied().collect();
+    kit.tab = PropTab::Parts;
+    (kit, ids)
+}
+
+/// Bug #2413: the part list of the whole strip was shown for one terminal, so a change of its part changed all.
+#[test]
+fn the_part_of_a_terminal_is_chosen_for_it_alone_unless_the_strip_is_chosen() {
+    let (mut kit, ids) = terminals(&["2"]);
+    let ctx = egui::Context::default();
+    let (_, texts) = frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert!(!texts.iter().any(|(t, _)| t.contains("Parts of")), "the list of the strip is not shown as that of the terminal");
+    let out = click(&ctx, "Choose part…", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    let Some(PartAsk::Terminals(strip, scope)) = out.part else { panic!("{:?}", out.part) };
+    assert_eq!((strip.as_str(), scope.name.as_str(), scope.ids.as_ref(), scope.count), ("-X1", "-X1:2", Some(&ids), 1));
+    click(&ctx, "Whole strip (4 terminals)", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    let (_, texts) = frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert!(texts.iter().any(|(t, _)| t.contains("Parts of the whole strip -X1")));
+    let out = click(&ctx, "Choose part…", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    assert!(matches!(out.part, Some(PartAsk::Terminals(_, s)) if s.ids.is_none()));
+}
+
+#[test]
+fn selected_terminals_go_back_to_the_part_of_the_strip_in_one_step() {
+    let (mut kit, ids) = terminals(&["2", "3"]);
+    let db = PartsDb::default();
+    let before = Project::clone(&kit.session.prj);
+    let set = super::super::windows::set_terminal_part;
+    assert_eq!(set(&mut kit.session, &db, "-X1", Some(&ids), Some("GEN.TB-35")).unwrap(), None);
+    let own = |kit: &PropertiesKit| openecraft_core::strips::own_parts::blocks(&kit.session.prj, "-X1").iter().filter(|b| b.own).count();
+    assert_eq!(own(&kit), 2);
+    kit.session.undo();
+    assert_eq!(*kit.session.prj, before, "one undo step");
+    kit.session.redo();
+    let rev = kit.session.history.rev;
+    let ctx = egui::Context::default();
+    let out = click(&ctx, "Back to the part of the strip", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    assert!(out.messages.is_empty());
+    assert_eq!((own(&kit), kit.session.history.rev), (0, rev + 1));
+}
+
+/// A page with two interruption points (901, 902) and a contact (903), `selection` of them selected.
+fn points(selection: &[u64]) -> PropertiesKit {
+    let mut prj = Project::default();
+    let symbol = |id, sym: &str, x| SymbolInst { id, sym: sym.into(), pos: openecraft_core::geom::p(x, 60.0), ..Default::default() };
+    prj.pages[0].symbols = vec![symbol(901, "intr", 40.0), symbol(902, "intr", 80.0), symbol(903, "no", 120.0)];
+    let mut kit = PropertiesKit::new(prj, 0);
+    kit.editor.selection = selection.iter().copied().collect();
+    kit
+}
+
+const HINT: &str = "The direction only counts with Chain";
+
+fn texts(kit: &mut PropertiesKit) -> Vec<String> {
+    frame(&egui::Context::default(), Vec::new(), &mut |ui| pane(kit, ui)).1.into_iter().map(|(t, _)| t).collect()
+}
+
+#[test]
+fn what_interruption_points_refer_to_is_changed_in_their_properties_in_one_step() {
+    for selection in [&[901][..], &[901, 902]] {
+        let mut kit = points(selection);
+        let shown = texts(&mut kit);
+        assert!(shown.iter().any(|t| t == "Interruption points refer to") && shown.iter().any(|t| t == HINT), "{shown:?}");
+        let (rev, before) = (kit.session.history.rev, Project::clone(&kit.session.prj));
+        let ctx = egui::Context::default();
+        click(&ctx, "All other points of the name", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+        click(&ctx, "Chain: outgoing", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+        assert_eq!((kit.session.prj.xref.interruptions, kit.session.history.rev), (InterruptionMode::Chain, rev + 1));
+        assert!(!texts(&mut kit).iter().any(|t| t == HINT));
+        kit.session.undo();
+        assert_eq!(*kit.session.prj, before);
+    }
+}
+
+#[test]
+fn what_interruption_points_refer_to_is_shown_for_them_alone() {
+    for selection in [&[903][..], &[901, 903], &[]] {
+        let shown = texts(&mut points(selection));
+        assert!(!shown.iter().any(|t| t == "Interruption points refer to" || t == HINT), "{selection:?}: {shown:?}");
+    }
+}
+
+#[test]
+fn what_interruption_points_refer_to_stays_on_a_released_page() {
+    let mut kit = points(&[901]);
+    kit.session.prj.test_edit().pages[0].locked = true;
+    let ctx = egui::Context::default();
+    click(&ctx, "All other points of the name", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    let (_, shown) = frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert!(!shown.iter().any(|(t, _)| t.starts_with("Chain:")), "the list stays closed");
 }

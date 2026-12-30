@@ -1340,7 +1340,7 @@ impl Registry {
     }
 }
 
-pub mod cancel;
+pub use openecraft_base::cancel;
 mod queries;
 pub use queries::{CheckQueries, Findings};
 

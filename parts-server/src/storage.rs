@@ -16,6 +16,7 @@ use openecraft_auth::unix_now;
 use openecraft_parts::accessory::{accessories_of, mains_of};
 use openecraft_parts::api::{Accessories, ExportInfo, HistoryRetention, Installed, PartQuery};
 use openecraft_parts::portal::{brief, content, Attachment, AttachmentKind, Has, Catalog, ChangeKind, HistoryEntry, SearchResult, Submission};
+use openecraft_parts::tidy::MANUFACTURERS;
 use openecraft_parts::{default_catalog, ConnectionPoint, Mesh3d, Model2d, Part, Photometry, Shared};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::io;
@@ -586,7 +587,10 @@ impl Store {
     /// files and the like, which the yes/no filters ([`openecraft_parts::portal::Has`])
     /// need.
     fn candidates(&self, q: &PartQuery, brief: bool) -> io::Result<Vec<Part>> {
-        let words: Vec<String> = q.q.as_deref().unwrap_or("").split_whitespace().map(str::to_lowercase).collect();
+        // A SQLite text written by an older version lacks the code of a manufacturer given by its
+        // name: a word of such a code alone does not narrow, the query itself matches it.
+        let of_code = |w: &str| MANUFACTURERS.iter().any(|(c, n)| c.to_lowercase().contains(w) && !n.to_lowercase().contains(w));
+        let words: Vec<String> = q.q.as_deref().unwrap_or("").split_whitespace().map(str::to_lowercase).filter(|w| !of_code(w)).collect();
         self.backend.candidates(&words, &q.numbers, brief)
     }
 
@@ -1265,6 +1269,8 @@ pub(crate) struct ModelsRef<'a> {
     native_macro: &'a Option<Shared<serde_json::Value>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     photometry: &'a Option<Shared<Photometry>>,
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    symbols: &'a [Shared<serde_json::Value>],
 }
 
 #[derive(Default, serde::Deserialize)]
@@ -1276,12 +1282,13 @@ struct Models {
     model_3d: Option<Shared<Mesh3d>>,
     native_macro: Option<Shared<serde_json::Value>>,
     photometry: Option<Shared<Photometry>>,
+    symbols: Vec<Shared<serde_json::Value>>,
 }
 
 /// Part data without the models, and the models (stored apart, so lists stay small).
 pub(crate) fn split_models(part: &Part) -> (Part, Option<ModelsRef<'_>>) {
-    let models = (part.model_2d.is_some() || part.model_3d.is_some() || part.photometry.is_some() || part.native_macro.is_some() || !part.connection_points.is_empty() || !part.eplan_variants.is_empty()).then(|| {
-        ModelsRef { connection_points: &part.connection_points, eplan_variants: &part.eplan_variants, model_2d: &part.model_2d, model_3d: &part.model_3d, native_macro: &part.native_macro, photometry: &part.photometry }
+    let models = (part.model_2d.is_some() || part.model_3d.is_some() || part.photometry.is_some() || part.native_macro.is_some() || !part.connection_points.is_empty() || !part.eplan_variants.is_empty() || !part.symbols.is_empty()).then(|| {
+        ModelsRef { connection_points: &part.connection_points, eplan_variants: &part.eplan_variants, model_2d: &part.model_2d, model_3d: &part.model_3d, native_macro: &part.native_macro, photometry: &part.photometry, symbols: &part.symbols }
     });
     (brief(part), models)
 }
@@ -1290,7 +1297,7 @@ pub(crate) fn join_models(mut part: Part, models: Option<&str>) -> Part {
     let Some(models) = models else { return part };
     // At once; a model this version cannot read is left out alone.
     if let Ok(m) = serde_json::from_str::<Models>(models) {
-        (part.connection_points, part.eplan_variants, part.model_2d, part.model_3d, part.native_macro, part.photometry) = (m.connection_points, m.eplan_variants, m.model_2d, m.model_3d, m.native_macro, m.photometry);
+        (part.connection_points, part.eplan_variants, part.model_2d, part.model_3d, part.native_macro, part.photometry, part.symbols) = (m.connection_points, m.eplan_variants, m.model_2d, m.model_3d, m.native_macro, m.photometry, m.symbols);
     } else if let Ok(m) = serde_json::from_str::<serde_json::Value>(models) {
         part.model_2d = serde_json::from_value(m["model_2d"].clone()).unwrap_or(None);
         part.model_3d = serde_json::from_value(m["model_3d"].clone()).unwrap_or(None);
@@ -1298,18 +1305,14 @@ pub(crate) fn join_models(mut part: Part, models: Option<&str>) -> Part {
         part.native_macro = serde_json::from_value(m["native_macro"].clone()).unwrap_or(None);
         part.connection_points = serde_json::from_value(m["connection_points"].clone()).unwrap_or_default();
         part.eplan_variants = serde_json::from_value(m["eplan_variants"].clone()).unwrap_or_default();
+        part.symbols = serde_json::from_value(m["symbols"].clone()).unwrap_or_default();
     }
     part
 }
 
 /// Lower case text the search words are looked up in.
 pub(crate) fn search_text(p: &Part) -> String {
-    let name = openecraft_parts::tidy::manufacturer_name(&p.manufacturer).unwrap_or("");
-    [p.number.as_str(), &p.type_number, &p.order_number, &p.manufacturer, &p.description, &p.group, &p.subgroup, &p.catalog, name]
-        .iter()
-        .map(|s| s.to_lowercase())
-        .collect::<Vec<_>>()
-        .join("\n")
+    p.searched_texts().map(str::to_lowercase).collect::<Vec<_>>().join("\n")
 }
 
 /// Copies all data of one backend into an empty one (change of the storage).

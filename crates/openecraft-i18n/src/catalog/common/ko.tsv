@@ -49,6 +49,7 @@ Average	평균
 Average illuminance	평균 조도
 Below	아래
 Bill of materials	자재 명세서
+Black	검정
 Bold	굵게
 Bottom	바닥
 Bottom with removable gland plate	분리형 글랜드 플레이트가 있는 바닥
@@ -313,6 +314,7 @@ Identifying letter	식별 문자
 Illuminance of the ceiling	천장의 조도
 Illuminance of the walls	벽의 조도
 Image	이미지
+Images (PNG, JPEG)	이미지(PNG, JPEG)
 Import	가져오기
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
 Inch	인치
@@ -746,6 +748,7 @@ Reset filter	필터 재설정
 Resistor	저항기
 Resolution	분해능
 Responsible for the content	내용 책임자
+Restore	복원
 Result	결과
 Reviewer	검토자
 Revision	개정
@@ -992,6 +995,7 @@ Warning	경고
 Warnings	경고
 Weather file (EPW)	기상 파일 (EPW)
 Weight	무게
+White	흰색
 Why the message is accepted	메시지를 승인한 이유
 Width	너비
 Width and height must be greater than 0	너비와 높이는 0보다 커야 합니다
@@ -1012,6 +1016,7 @@ Yes	예
 Yes / no	예 / 아니요
 Zs max (Ω)	Zs 최대 (Ω)
 access denied	액세스가 거부되었습니다
+and {} more parts	외 부품 {}개
 approved	승인됨
 bonded	본딩됨
 female	암

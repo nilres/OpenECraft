@@ -1650,6 +1650,52 @@ fn a_save_of_a_guest_tells_what_came_of_it_at_the_program_that_hosts_the_folder(
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The user of the host has not let this computer in: the status bar says so for as long as it lasts, and Save in the question
+/// before closing says why it cannot be and keeps the window.
+#[test]
+fn a_guest_not_let_in_shows_that_its_changes_are_not_sent_and_stays_open_after_save() {
+    let dir = std::env::temp_dir().join(format!("openecraft-guest-waits-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let file = dir.join("plant").join("plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&file, &openecraft_core::sample::demo_project()).unwrap();
+    let read = || openecraft_core::projects::read_path(&file).unwrap().0;
+    let mut host = crate::session::Session::new(openecraft_core::model::Project::default(), None);
+    host.replace(read(), Some(file.display().to_string()), None);
+    let (mut app, ctx) = app();
+    app.replace_project(read(), Some(file.display().to_string()));
+    app.session.join_as("bob");
+    app.session.set_runner(Some(late()));
+    let shown = |app: &mut App| {
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| app.status_bar(ui));
+        out.textures_delta.clear();
+        out.shapes.iter().any(|s| matches!(&s.shape, egui::Shape::Text(t) if t.galley.text().contains("Changes not sent")))
+    };
+    assert!(!shown(&mut app));
+    rename_page(&mut app, "Of the guest");
+    let start = std::time::Instant::now();
+    while app.session.not_sent().is_none() {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30), "never told");
+        host.serve_clients(true);
+        app.session.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert!(shown(&mut app) && shown(&mut app));
+    app.request_replace(&ctx, Replace::Close { restart: false });
+    assert!(app.discard.pending().is_some(), "asked about the changes");
+    app.save_asked(&ctx, true);
+    app.tell_saves(&ctx, true);
+    app.go_on_after_save(&ctx);
+    assert!(app.discard.pending().is_some() && !app.discard.saving() && app.discard.not_saved && app.shutdown.is_none());
+    let why = app.session.not_sent().unwrap();
+    assert!(app.messages.iter().any(|m| m.text == format!("Saving failed: {why}")), "{:?}", app.messages.iter().map(|m| &m.text).collect::<Vec<_>>());
+    app.discard_cancelled(&ctx);
+    assert_eq!(app.session.prj.pages[0].name, "Of the guest");
+    drop(app);
+    assert_ne!(host.prj.pages[0].name, "Of the guest");
+    drop(host);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Files of a split project another program changed are read in; what was edited while it was written stays, unsaved, also
 /// on a page of theirs, and one value both changed is a conflict.
 #[test]
@@ -2653,6 +2699,42 @@ fn a_project_changed_before_a_save_without_a_job_is_not_written_over() {
         assert_eq!((name(there).as_str(), app.session.file_name.as_deref()), ("Ours", Some(path.as_str())));
     }
     let _ = std::fs::remove_dir_all(dir);
+}
+
+/// Save of a project in a file or folder, beside the window: a number no file can hold leaves the file as it was, and the
+/// message names it; Save as elsewhere makes no file either.
+#[test]
+fn a_save_beside_the_window_writes_no_number_no_file_can_hold() {
+    let (mut app, ctx, dir, folder) = app_with_folder("save-odd");
+    let single = dir.join("single.oec");
+    std::fs::write(&single, app.session.prj.checked_json().unwrap()).unwrap();
+    for file in [&folder, &single] {
+        let name = file.display().to_string();
+        let opened = io::open_project(&name, &std::fs::read(file).unwrap()).unwrap();
+        (app.opened, app.opened_file) = (opened.tracked, opened.seen);
+        app.replace_project(opened.project, Some(name));
+        app.session.sync(|prj| {
+            let mut prj = prj.clone();
+            prj.cables[0].length = f32::INFINITY;
+            prj
+        });
+        app.session.prj.test_edit().cables[0].description = "Beside it".into();
+        app.session.commit(true);
+        let told = app.messages.len();
+        app.save(&ctx, false);
+        app.finish_saves(&ctx);
+        let messages: Vec<&String> = app.messages[told..].iter().map(|m| &m.text).collect();
+        assert!(messages.iter().any(|m| m.contains("cables[0].length")) && app.session.dirty(), "{messages:?}");
+        let there = io::read_project(&file.display().to_string(), &std::fs::read(file).unwrap()).unwrap().0;
+        assert!(there.cables[0].length.is_finite() && there.cables[0].description != "Beside it");
+        for copy in [dir.join("other").join("other.oecproj"), dir.join("other.oec")] {
+            assert!(app.write_beside(&copy.display().to_string(), None));
+            app.finish_saves(&ctx);
+            assert!(!copy.exists() && app.session.file_name.as_deref() == file.to_str());
+        }
+    }
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 /// Save again while the files the last one kept are read: it is made after the read, with what was edited since.
