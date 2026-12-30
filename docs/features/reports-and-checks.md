@@ -66,7 +66,7 @@ number, one with nothing connected has no target. A jumper is no target: its num
 terminal. A strip left out of the terminal diagram is left out here too.
 
 **Connection tracking**: *Connection tracking* (`connection_tracking`) lists the connections in the order they are
-followed from device to device, through terminals, coupled plugs, poles and contacts (open or closed): path, step, both
+followed from device to device, through terminals, splices, busbars, coupled plugs, poles and contacts (open or closed): path, step, both
 connection points, potential, wire number, cable, core and page. Every connection is on one path. Where a path
 branches, the first branch goes on and each further one is a path of its own; a loop ends where it closes. A filter of
 the report form on *Connection path* or *Potential* shows one of them.

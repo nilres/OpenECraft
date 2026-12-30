@@ -74,7 +74,7 @@ einer ohne Verbindung hat kein Ziel. Eine Brücke ist kein Ziel: Ihre Nummer ste
 Leiste, die aus dem Klemmenplan herausgelassen ist, fehlt auch hier.
 
 **Verbindungsverfolgung**: *Verbindungsverfolgung* (`connection_tracking`) listet die Verbindungen in der Reihenfolge,
-in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, gekoppelte Stecker, Pole und Kontakte
+in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, Verbindungsverteiler, Sammelschienen, gekoppelte Stecker, Pole und Kontakte
 (offen oder geschlossen): Weg, Schritt, beide Anschlusspunkte, Potential, Drahtnummer, Kabel, Ader und Seite. Jede
 Verbindung liegt auf genau einem Weg. Wo ein Weg sich verzweigt, geht der erste Zweig weiter, jeder weitere ist ein
 eigener Weg; eine Schleife endet, wo sie sich schließt. Ein Filter des Berichtsformulars auf *Verbindungsweg* oder *Potential* zeigt
