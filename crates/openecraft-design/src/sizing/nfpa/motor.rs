@@ -13,7 +13,7 @@ const SLOW: f32 = 1200.0;
 const WATTS: f32 = 745.7;
 
 /// The currents of a motor.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub(in crate::sizing) struct Motor {
     /// What its conductors are sized by, A.
     pub conductor: Option<f32>,

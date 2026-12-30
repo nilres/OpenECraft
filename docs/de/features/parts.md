@@ -40,7 +40,8 @@ OpenECraft-Artikelverwaltung zeigt diese Warnungen, während der Artikel bearbei
 einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und
 aktivieren. *Artikeldatenbank zurücksetzen…* beginnt einen neuen leeren Ordner und behält
 den bisherigen. Der erste Start einer Version mit Artikelordnern verschiebt die Datenbank,
-die eine frühere Version hielt, dorthin. Ein Artikelordner öffnet sich aus seinem
+die eine frühere Version hielt, dorthin. Artikel, die der Ordner nicht unverändert halten
+kann, werden genannt, und ihre ursprünglichen Daten bleiben darin in `not-moved.json`. Ein Artikelordner öffnet sich aus seinem
 Suchindex (`.cache/parts-index.json`, aus den Artikeldateien neu gebaut, wenn er fehlt):
 eine Artikeldatei wird gelesen, wenn der Artikel gezeigt, bearbeitet oder verwendet
 wird, so öffnet sich auch eine große Datenbank schnell.
@@ -202,12 +203,23 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   *Vorgabe* markiert die Funktion, mit der der Artikel platziert wird; ohne Markierung wird die Vorgabe der
   Symbolvarianten platziert, sonst die erste Funktion. **Als Vorgabe setzen** an einer Symbolvariante nimmt die
   Markierung weg, und ein Makro des Herstellers geht allen vor. Auch die offenen Funktionen eines Geräts werden mit
-  ihren Symbolen platziert; eine Symbolvariante erst, wenn der Artikel im Projekt platziert wurde. Ein Symbol, das das
-  Projekt nicht hat, oder eines mit einer anderen Zahl von Anschlüssen wird nicht platziert: Das eingebaute steht
+  ihren Symbolen platziert; eine Symbolvariante erst, wenn der Artikel im Projekt platziert wurde. Ein Symbol, das weder
+  das Projekt noch der Artikel hat, oder eines mit einer anderen Zahl von Anschlüssen wird nicht platziert: Das eingebaute steht
   dafür, und die Prüfung `part_symbols` meldet Artikel und Funktion. Bevor ein Symbol gelöscht
   wird, das Artikel nennen, listet der Symboleditor diese Artikel auf. Symbole und Markierung bleiben, wenn der Artikel
   erneut importiert oder vom Artikelserver aktualisiert wird. CSV-Spalte `Function symbols` (ein JSON-Array der
   Schlüssel, `*` vor dem der Vorgabe). Befehle: `list_part_functions`, `set_part_function`.
+- **Symbole, die mit dem Artikel reisen** (Registerkarte *Funktionen*, *Symbole im Artikel*): Ein Artikel nimmt eine Kopie
+  der Projektsymbole, die er nennt, mit, wenn er in die Artikeldatenbank übertragen, auf den Artikelserver hochgeladen
+  oder als JSON exportiert wird (*Extras* › *Symbole im JSON-Export*, zu Beginn an), und von dort in Artikelordner und
+  deren ZIP-Dateien. **Symbole in den Artikel kopieren** tut es sofort. Die Registerkarte zeigt, von welchem Symbol und an
+  welchem Tag jede Kopie gemacht wurde; das Bearbeiten des Projektsymbols ändert die Kopie nicht, der Artikel bekommt eine
+  neue, wenn er das Projekt wieder verlässt. Ein Projekt ohne das Symbol bekommt die Kopie mit dem Artikel. Hat es unter
+  demselben Schlüssel eine andere Zeichnung, bleibt sein Symbol, und die Kopie kommt unter einem neuen Schlüssel dazu;
+  **Artikel platzieren mit** nimmt dann das Symbol des Projekts oder setzt die Kopie an dessen Stelle, solange kein
+  platziertes Symbol andere Anschlüsse bekäme. CSV, EPLAN-XML und kopierte Seiten tragen die Zeichnungen nicht. Eine
+  Kopie, die sich nicht lesen lässt oder größer ist als jedes hier gemachte Symbol, wird ausgelassen. Befehle:
+  `copy_part_symbols`, `use_part_symbols`.
 - **Symbolvarianten** (Registerkarte *Grafik*): die Symbole, die ein EPLAN-Import (EDZ, Artikel-XML) dem Artikel
   gegeben hat, jeweils mit Zeichnung, Schlüssel, Funktionstyp, SPS-Kanal, Warnungen und nicht aufgelösten
   Platzierungen. **Als Vorgabe setzen** macht eine zur Hauptfunktion, die platziert wird, wenn keine Variante gewählt
@@ -479,6 +491,8 @@ Der Importer liest lokale Pin-Slot-Verweise und in Anführungszeichen gesetzte V
 Unvollständige Varianten lassen sich prüfen und platzieren. Fehlende Mastersymbole, nicht unterstützte Eigenschaften, Platzhalterzustände und andere nicht behandelte Objekte werden gemeldet. Eingebettete Ebeneneinstellungen sowie ausdrückliche Stiftbreiten und vordefinierte Farben werden übernommen. Eigene Paletten, exakte Strichmuster und Füllungen können von EPLAN abweichen. Die automatische Rekonstruktion der Verdrahtung eines vollständigen EPLAN-Projekts und die Umwandlung von 3D-Modellen liegen außerhalb des 2D-Decoders. Ein erneuter Import aktualisiert unbearbeitete Grafik mit kompatiblen Endpunkten. Lokale Änderungen und vorhandene Pin-Geometrien haben Vorrang vor einer widersprechenden Revision. Die Vorgabe und die entfernten Varianten eines Artikels bleiben wie gewählt (*Symbolvarianten* im Artikeleditor).
 
 Die Definitionen `user:eplan-lib:LIBRARY:NUMBER:VARIANT` müssen nicht von Hand gezeichnet werden: `import_eplan_symbols --path <export.epj>` liest sie aus einem Projektexport (PXF) von EPLAN (am Inhalt erkannt, gleich welche Endung die Datei hat), der die Symbolbibliotheken der Stammdaten des Projekts enthält: die Anschlusspunkte (mit ihren Richtungen) und die Grafik jeder Variante. Es liest auch den Export einer einzelnen Symbolbibliothek (`.esl`, *Stammdaten › Symbole › Exportieren* in EPLAN), die ihre Wurzel benennt; ein Projektexport ohne Stammdaten führt die Bibliotheken ohne ihre Symbole auf. `--symbols` nennt die zu lesenden Symbole (`IEC_symbol/20/0` oder `IEC_symbol/20` für alle Varianten); ohne Angabe liest das Werkzeug die Master, die die Makros seiner Artikel nicht zuordnen konnten und für die das Projekt keine Definition hat, sodass von Hand gezeichnete oder korrigierte Definitionen bleiben; `--refresh` liest auch die Definitionen des Projekts erneut. Eine Definition mit demselben Schlüssel wird ersetzt, sodass ein geändertes Bibliothekssymbol aktualisiert wird, und das Ergebnis nennt die ersetzten Schlüssel. Derselbe Import ist der Befehl `import_eplan_symbol_definitions` des Zeichnungs-Plugins, der den Text des Exports annimmt (`xml`). Nur die gewünschten Symbole werden gelesen, sodass auch ein großer Export in Sekunden eingelesen ist. Zuvor importierte Fenstermakros und Artikel behalten ihre nicht aufgelösten Platzierungen: Importieren Sie sie erneut, um sie mit den neuen Definitionen abzubilden.
+
+Im Editor zeigen *Symbolbibliothek importieren…* und eine abgelegte `.esl`-Datei die Symbole des Exports in der Importvorschau, eine Zeile je Symbol mit allen seinen Varianten. Haken Sie die Symbole an, die das Projekt braucht (eine Bibliothek enthält Tausende), und übernehmen Sie sie: Sie kommen in einem Rückgängig-Schritt hinzu. Warten Artikel des Projekts auf Symbole der Datei, sind zuerst nur diese angehakt. Eine Definition, die das Projekt schon hat, bleibt, wie sie ist, und die Vorschau zählt die in der Datei anders gezeichneten. `import_into --path <library.esl> --dry_run false` fügt auf der Kommandozeile alle Symbole des Exports hinzu.
 
 Auf dem Desktop nimmt der Editor diese Definitionen selbst aus einem Ordner mit solchen Exporten von Symbolbibliotheken: *Einstellungen › Allgemein › EPLAN-Symbolbibliotheken › Ordner wählen…* (oder dieselbe Zeile im Dialog *Artikelimport*). Ein Import einer EDZ-Datei, einer Artikeldatei oder eines Fenstermakros fügt dann die Definitionen, die seinen Makros fehlen, aus diesem Ordner dem Projekt hinzu. OpenECraft liefert keine EPLAN-Symbolbibliotheken mit; der Ordner enthält die Exporte Ihres eigenen EPLAN, und `parts_import --master_data <Ordner>` macht dasselbe auf der Kommandozeile.
 

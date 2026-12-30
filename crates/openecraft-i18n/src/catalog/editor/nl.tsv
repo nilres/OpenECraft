@@ -118,6 +118,7 @@ A row per element of	Een rij per element van
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Een scenario bedient apparaten, laat tijd verstrijken en zegt wat er wordt verwacht; de projectcontrole speelt elk scenario af.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Een schemapagina 3.1, 3.2, … na de huidige pagina, die bij het opnieuw nummeren een subpagina blijft
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Een schemapagina per gepland apparaat met een macro dat nog niet in het schema staat (geselecteerd segment, anders alle)
+A search also finds the entries of hidden sections.	Een zoekopdracht vindt ook de items van verborgen secties.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Een verzameling van elk object, zoals connection_points of device_parts; leeg: een rij per object
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Plaat die de kast verdeelt: klik in de 3D-weergave op een wand, het dak of de bodem (of op het getoonde vlak) om ze evenwijdig daaraan te plaatsen en sleep daarna de grepen om ze te verplaatsen
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Een gesplitst project (.oecp) is een map met één klein bestand per pagina, apparaat, artikel en ingesloten bestand, voor versiebeheer zoals git: Bestand › Opslaan als gesplitst project.
@@ -235,6 +236,7 @@ Allow until the editor closes	Toestaan tot de editor sluit
 Along:	Mee:
 Also copy revisions, checkpoints and review records	Ook revisies, controlepunten en reviewgegevens kopiëren
 Also for other devices with auxiliary contacts	Ook voor andere apparaten met hulpcontacten
+Also taken back, as they were made after it: {}	Ook teruggenomen, omdat ze daarna zijn gemaakt: {}
 Also the groups that do not fit the function definition	Ook de groepen die niet bij de functiedefinitie passen
 Alt+click follows this value in the timing diagram	Alt+klik volgt deze waarde in het tijddiagram
 Altitude	Opstellingshoogte
@@ -444,6 +446,7 @@ Changes	Wijzigingen
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Wijzigingen nog niet opgeslagen op de projectserver: voltooide wijzigingen worden binnen {} s automatisch opgeslagen
 Changes not saved on the project server: save them when the server answers again.	Wijzigingen niet opgeslagen op de projectserver: sla ze op zodra de server weer antwoordt.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Wijzigingen niet opgeslagen op de projectserver: ze worden opgeslagen zodra de server weer antwoordt.
+Changes not sent	Wijzigingen niet verzonden
 Changes not written	Wijzigingen niet geschreven
 Changes of agents run without asking	Wijzigingen van agents zonder vragen uitvoeren
 Changes since revision {}	Wijzigingen sinds revisie {}
@@ -1242,6 +1245,7 @@ Generic	Generiek
 German zones (DIN 18015-3)	Duitse zones (DIN 18015-3)
 Getting started	Aan de slag
 Give new ID	Nieuwe ID geven
+Give these pages the next free numbers	Deze pagina's de volgende vrije nummers geven
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Geeft de apparaten waarvan de letters niet passen de code van hun klasse (al hun functies); een aanduiding die al bezet is, krijgt het volgende nummer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Geeft de projectmap een nieuwe project-ID, bijv. een met de hand gekopieerde map die een eigen project moet worden
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Geeft de ramen van de gekozen ruimte een gangbare zonwering, laat hun zonwering neer of op, of neemt die weg; het daglicht op een moment wordt ermee berekend
@@ -1635,6 +1639,7 @@ Macro {} inserted as page {}	Macro {} ingevoegd als pagina {}
 Macro {} saved	Macro {} opgeslagen
 Macros ({})	Macro's ({})
 Macros inserted from now on are recorded as macro boxes.	Macro's die vanaf nu worden ingevoegd, worden vastgelegd als macrokaders.
+Macros not read ({})	Niet gelezen macro's ({})
 Macros placed on the pages (not printed)	Op de pagina's geplaatste macro's (niet afgedrukt)
 Macro…	Macro…
 Main earthing busbar	Hoofdaardrail
@@ -1736,11 +1741,13 @@ Move right in the 3D view (held)	Naar rechts bewegen in de 3D-weergave (ingedruk
 Move selection by	Selectie verplaatsen met
 Move selection by…	Selectie verplaatsen met…
 Move the devices of this page into the new structure	De apparaten van deze pagina naar de nieuwe structuur verplaatsen
+Move the devices on these pages into the new structure	De componenten op deze pagina's naar de nieuwe structuur verplaatsen
 Move the selection or the keyboard cursor down by one increment	Selectie of toetsenbordcursor één stap omlaag verplaatsen
 Move the selection or the keyboard cursor left by one increment	Selectie of toetsenbordcursor één stap naar links verplaatsen
 Move the selection or the keyboard cursor right by one increment	Selectie of toetsenbordcursor één stap naar rechts verplaatsen
 Move the selection or the keyboard cursor up by one increment	Selectie of toetsenbordcursor één stap omhoog verplaatsen
 Move to section	Naar sectie verplaatsen
+Move to structure	Naar structuur verplaatsen
 Move to window	Naar venster verplaatsen
 Move up	Omhoog
 Move up in the 3D view (held)	Omhoog bewegen in de 3D-weergave (ingedrukt houden)
@@ -1750,6 +1757,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Beweegt terug
 Moves forward	Beweegt vooruit
 Moves to the top level as page {}	Gaat naar het bovenste niveau als pagina {}
+Moves to {}	Gaat naar {}
 Moves to {} as page {}	Gaat naar {} als pagina {}
 Moving	Verplaatsen
 Multi-line	Meerpolig
@@ -1845,6 +1853,7 @@ New, empty placement scheme	Nieuw, leeg plaatsingsschema
 Newer in the project	Nieuwer in het project
 Newer in the target	Nieuwer in het doel
 Newer version: {}	Nieuwere versie: {}
+New…	Nieuw…
 Next free contact numbers on this device	Volgende vrije contactnummers op dit apparaat
 Next handle of the layout item being moved or placed	Volgend grijppunt van het lay-outelement dat wordt verplaatst of geplaatst
 Next item	Volgend element
@@ -1968,10 +1977,12 @@ Nothing left in this list.	Niets meer in deze lijst.
 Nothing to send: the target has every library item of the project as it is.	Niets te verzenden: het doel heeft elk bibliotheekitem van het project zoals het is.
 Nothing to show	Niets weer te geven
 Nothing to show.	Niets om weer te geven.
+Nothing to show: the other sections are hidden.	Niets om te tonen: de andere secties zijn verborgen.
 Number contacts automatically (13/14, 21/22 …)	Contacten automatisch nummeren (13/14, 21/22 …)
 Number cores	Aders nummeren
 Number devices	Apparaten nummeren
 Number of points	Aantal punten
+Number of recently used entries	Aantal recent gebruikte items
 Number prefix	Nummervoorvoegsel
 Number wires	Draden nummeren
 Number within the section if the target is in the same section	Nummer binnen de sectie als het doel in dezelfde sectie ligt
@@ -2019,6 +2030,7 @@ Open a specific project	Een bepaald project openen
 Open and save shared projects, lock pages	Gedeelde projecten openen en opslaan, pagina's vergrendelen
 Open archive…	Archief openen…
 Open arrow	Open pijl
+Open as copy	Openen als kopie
 Open as project	Openen als project
 Open cable ducts	Kabelgoten openen
 Open demo project	Demoproject openen
@@ -2066,6 +2078,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} wordt overgeslagen
 OpenECraft {} is up to date	OpenECraft {} is up-to-date
 Opened {}	{} geopend
+Opened {} as a copy: Save asks where to put the project	{} geopend als kopie: Opslaan vraagt waar het project moet komen
 Opened {} from Vault (version {})	{} geopend vanuit Vault (versie {})
 Opened {} from the project server	{} geopend vanaf de projectserver
 Opening angle of the door in the 3D view	Openingshoek van de deur in de 3D-weergave
@@ -2528,6 +2541,7 @@ Report designer	Rapportontwerper
 Report name (page heading)	Rapportnaam (paginakop)
 Report with all harness wires	Rapport met alle draden van de kabelboom
 Representation	Weergave
+Representation type {}	Weergavetype {}
 Representation {} added to macro {}	Weergave {} toegevoegd aan macro {}
 Representation {} of macro {} replaced	Weergave {} van macro {} vervangen
 Requester	Aanvrager
@@ -2724,6 +2738,7 @@ Section properties	Sectie-eigenschappen
 Section properties…	Sectie-eigenschappen…
 Section {} is now section {}	Sectie {} is nu sectie {}
 Section, exploded view and dimensions below belong to view 1.	Doorsnede, opengewerkt aanzicht en maten hieronder horen bij aanzicht 1.
+Sections and favorites	Secties en favorieten
 Sector	Sector
 See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
@@ -2808,6 +2823,7 @@ Shortest profile	Kortste profiel
 Show	Weergeven
 Show a row of buttons for the view settings at the top of the 3D view	Een rij knoppen voor de weergave-instellingen boven in de 3D-weergave tonen
 Show all enclosures side by side at their places in the room	Alle behuizingen naast elkaar op hun plaats in de ruimte weergeven
+Show all sections	Alle secties tonen
 Show as list	Als lijst tonen
 Show as tiles	Als tegels tonen
 Show connection point designations	Aansluitbenamingen weergeven
@@ -3024,6 +3040,7 @@ Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Symboolbibliot
 Symbol table import failed: {}	Symbooltabel importeren mislukt: {}
 Symbol to replace	Te vervangen symbool
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symbolen en draden op deze pagina worden getekend maar niet geëvalueerd (geen apparaten, verbindingen of rapporten).
+Symbols in the JSON export	Symbolen in de JSON-export
 Symbols placed next get this device tag (contacts are numbered on)	Symbolen die hierna worden geplaatst, krijgen deze apparaataanduiding (contacten worden doorgenummerd)
 Symbols using it go back to their built-in definition	Symbolen die de definitie gebruiken, krijgen weer hun ingebouwde definitie
 Symbols using it keep their placed properties	Symbolen die het gebruiken, behouden hun geplaatste eigenschappen
@@ -3067,6 +3084,7 @@ Target folder	Doelmap
 Target languages	Doeltalen
 Target: {}	Doel: {}
 Task area on it	Taakgebied erop
+Technical notes of the import	Technische opmerkingen van de import
 Tell me of new releases, install them when I say so	Nieuwe versies melden, installeren wanneer ik dat zeg
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperatuurstijging bij het dak ten opzichte van het midden (IEC/TR 60890)
 Template	Sjabloon
@@ -3240,6 +3258,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Het artikel van het geplaatste symbool kon niet worden toegewezen.
 The part picture is no longer in the symbol	De artikelafbeelding staat niet meer in het symbool
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	De artikeldatabase wordt door alle projecten gedeeld. Artikelen worden naar een project gekopieerd wanneer ze aan een apparaat worden toegewezen.
+The parts take the project symbols their functions name along, for projects that lack them	De artikelen nemen de projectsymbolen die hun functies noemen mee, voor projecten die ze niet hebben
 The plane C0 of its light distribution turns with it	Het vlak C0 van zijn lichtverdeling draait mee
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
@@ -3267,6 +3286,7 @@ The point's coordinates in the coordinate reference system	De coördinaten van h
 The post; its accessories are the table beams, rails and clamps	De paal; de toebehoren zijn de tafelliggers, rails en klemmen
 The pre-planning plugin is switched off	De voorplanningsplugin is uitgeschakeld
 The profile is not there any more	Het profiel bestaat niet meer
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Het programma dat het project geopend heeft, heeft deze computer nog niet toegelaten: uw wijzigingen staan alleen in dit venster en zijn niet verzonden. Houd het open tot deze computer is toegelaten, of bewaar de wijzigingen op een andere plaats met Opslaan als.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst) en de ingangen, uitgangen en variabelen ervan om te volgen en handmatig in te stellen
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Het project kan niet meer in het bestandssysteem van de browser worden bewaard; het wordt vanaf nu in de database van de browser bewaard.
 The project changed since the search.	Het project is gewijzigd sinds de zoekopdracht.
@@ -3395,6 +3415,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Deze proj
 This project has changed since the check	Dit project is sinds de controle gewijzigd
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dit project is deelproject {} van {} (afgesplitst {}). Sla het op en voeg het in het hoofdproject in wanneer het werk klaar is.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Dit project is gemaakt voordat tekstgrootten hoogten van de hoofdletters waren (ISO 3098): de teksten worden nu ongeveer 11 % groter afgedrukt. Wat gebeurt er met de tekstgrootten?
+This representation has no drawing to place	Deze weergave heeft geen tekening om te plaatsen
 This value is no longer followed	Deze waarde wordt niet meer gevolgd
 This value is set by hand	Deze waarde is handmatig ingesteld
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dit venster toont deelvensters van meerdere projecten: zet het project neer op het hoofdvenster of op het venster van een project
@@ -3509,6 +3530,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabele
 Variable of the program	Variabele van het programma
 Variables	Variabelen
+Variant {}	Variant {}
 Variant {} of macro {} replaced	Variant {} van macro {} vervangen
 Variant {} of macro {} saved	Variant {} van macro {} opgeslagen
 Vault	Vault
@@ -3663,6 +3685,7 @@ Y axis	Y-as
 YYYY-MM-DD	JJJJ-MM-DD
 Year	Jaar
 Year of weather of {} read	Weerjaar van {} gelezen
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	U kunt het als kopie openen: het origineel blijft ongewijzigd en Opslaan vraagt waar het project moet komen.
 You may only view this project.	Je mag dit project alleen bekijken.
 You may only view {}: nothing can be copied into it.	Je mag {} alleen bekijken: er kan niets naartoe worden gekopieerd.
 You may review this project: comments, markup and approvals, no other changes.	Je mag dit project reviewen: opmerkingen, markeringen en goedkeuringen, geen andere wijzigingen.
@@ -3851,6 +3874,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} kabels
 {} cables, {} %	{} kabels, {} %
 {} cannot be repaired from its backup.	{} kan niet worden gerepareerd vanuit de back-up.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan niet ter plaatse worden geconverteerd, omdat het origineel er niet naast kan worden bewaard: {}.
 {} catalog parts added	{} catalogusartikelen toegevoegd
 {} cells changed	{} cellen gewijzigd
 {} cells changed, {} problems: {}	{} cellen gewijzigd, {} problemen: {}
@@ -3882,6 +3906,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} apparaten toegevoegd
 {} devices do not fit	{} apparaten passen niet
 {} devices get a new tag	{} apparaten krijgen een nieuwe aanduiding
+{} devices keep their structure, as their new tags are used already: {}	{} componenten behouden hun structuur, omdat hun nieuwe codes al in gebruik zijn: {}
 {} devices placed, {} wires routed ({} m)	{} apparaten geplaatst, {} draden gerouteerd ({} m)
 {} devices renamed	{} apparaten hernoemd
 {} differences to {}	{} verschillen met {}
@@ -3929,6 +3954,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} staat niet in de schijfkopie
 {} is not in the parts database yet: import it, then drag it here	{} staat nog niet in de artikeldatabase: importeer het en sleep het dan hierheen
 {} is not made for wall mounting: place it on a mounting rail	{} is niet bedoeld voor wandmontage: plaats het op een rail
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} wordt niet overschreven, omdat het origineel er niet naast kan worden bewaard: {}. Sla het project op een andere plaats op met Opslaan als
 {} is set off by hand; the next click lets it go	{} is handmatig uitgezet; de volgende klik geeft het weer vrij
 {} is set on by hand; the next click lets it go	{} is handmatig aangezet; de volgende klik geeft het weer vrij
 {} items copied	{} elementen gekopieerd
@@ -3993,6 +4019,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} pagina's, gebruikers: {}
 {} pages; their names start with {}	{} pagina's; hun namen beginnen met {}
 {} parts added to the database	{} artikelen aan de database toegevoegd
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} artikelen zijn niet ongewijzigd naar de artikelmap verplaatst. Hun oorspronkelijke gegevens staan in {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} artikelen van de database bijgewerkt – synchroniseer de projectartikelen in het artikelbeheer
 {} parts of the network	{} deelnetten
 {} parts were not imported completely	{} artikelen zijn niet volledig geïmporteerd
@@ -4036,7 +4063,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} waarschuwingen
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} is intussen op de projectserver gewijzigd. Je invoer blijft behouden; maak de kopie opnieuw aan om de nu opgeslagen toestand te kopiëren.
 {} was imported into the parts database; its page no longer exists	{} is in de artikeldatabase geïmporteerd; de pagina bestaat niet meer
-{} was not opened: the original could not be kept.	{} is niet geopend: het origineel kon niet worden bewaard.
 {} was repaired. The files as they were: {}	{} is gerepareerd. De bestanden zoals ze waren: {}
 {} was taken there and is now {}.	{} was daar al in gebruik en is nu {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} is geschreven zonder wat een ander programma heeft gewijzigd, en het project blijft waar het was: {}

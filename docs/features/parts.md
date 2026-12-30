@@ -36,7 +36,8 @@ Parts of one's own may stay incomplete; the gate then warns and the part can sti
 entered and saved. The parts manager shows those warnings while the part is edited. *Settings › Parts database* lists the parts folders: one is
 active, another (a git checkout, a share) can be added and switched to. *Reset parts
 database…* starts a new empty folder and keeps the one before. The first start of a
-version with parts folders moves the database an earlier version kept there. A parts
+version with parts folders moves the database an earlier version kept there. Parts the folder
+cannot hold as they were are named, and their original data is kept in `not-moved.json` in it. A parts
 folder opens from its search index (`.cache/parts-index.json`, rebuilt from the part
 files when it is missing): a part file is read when the part is shown, edited or
 used, so a large database opens quickly.
@@ -179,12 +180,22 @@ used, so a large database opens quickly.
   points as the function; *(by its kind)* is the built-in symbol of its kind. *Default* marks the function the part is
   placed with; without a mark the default symbol variant is placed, else the first function. **Set as default** at a
   symbol variant takes the mark away, and a macro of the manufacturer goes before all of them. The open functions of a
-  device are placed with their symbols too; a symbol variant only once the part was placed in the project. A symbol the
-  project does not have, or one with another number of connection points, is not placed: the built-in one stands in for
+  device are placed with their symbols too; a symbol variant only once the part was placed in the project. A symbol
+  neither the project nor the part has, or one with another number of connection points, is not placed: the built-in one stands in for
   it, and the check `part_symbols` reports the part and the function. Before a symbol that parts name is
   deleted, the symbol editor lists these parts. Symbols and mark stay when the part is imported
   again or updated from the parts server. CSV column `Function symbols` (a JSON array of the keys, `*` before that of
   the default function). Commands: `list_part_functions`, `set_part_function`.
+- **Symbols that travel with a part** (tab *Functions*, *Symbols in the part*): a part takes a copy of the project symbols
+  it names along when it is transferred to the parts database, uploaded to the parts server or exported as JSON
+  (*Extras* › *Symbols in the JSON export*, on at first), and from there into parts folders and their ZIP files. **Copy
+  symbols into the part** does it at once. The tab shows the symbol and the day each copy was made from; editing the
+  project symbol does not change the copy, the part gets a new one when it leaves the project again. A project
+  without the symbol gets the copy with the part. If it has another drawing under the same key, its symbol stays and
+  the copy comes beside it under a new key; **Place the part with** then takes the symbol of the project, or puts the
+  copy in its place, as long as no placed symbol would get other connection points. CSV, EPLAN XML and copied pages do
+  not carry the drawings. A copy that cannot be read or is larger than any symbol made here is left out. Commands:
+  `copy_part_symbols`, `use_part_symbols`.
 - **Symbol variants** (tab *Graphics*): the symbols an EPLAN import (EDZ, article XML) put on the part, each with its
   drawing, key, function type, PLC channel, warnings and unresolved placements. **Set as default** makes one the main
   function, which is placed when no variant is chosen (a macro of the manufacturer goes before it). **Remove** takes
@@ -421,6 +432,8 @@ Expand **Unresolved placements** for a part variant to view the master, source o
 Partial variants can be inspected and placed. Missing master symbols, unsupported properties, placeholder states and other unhandled objects are reported. Embedded layer settings and explicit pen widths and predefined colors carry over. Custom palettes, exact dash patterns and fills can differ from EPLAN. Automatic reconstruction of a complete EPLAN project's wiring and 3D model conversion are outside the 2D decoder. Reimport refreshes unedited graphics with compatible endpoints. Local edits and existing pin geometries take precedence over a conflicting revision. The default and the removed variants of a part stay as chosen (*Symbol variants* in the part editor).
 
 The definitions `user:eplan-lib:LIBRARY:NUMBER:VARIANT` need not be drawn by hand: `import_eplan_symbols --path <export.epj>` reads them from a project export (PXF) of EPLAN (known by its content, whatever the extension of the file), which carries the symbol libraries of the project's master data: the connection points (with their directions) and graphics of each variant. It also reads the export of a single symbol library (`.esl`, *Master data › Symbols › Export* in EPLAN), named by its root; a project export saved without its master data lists the libraries without their symbols. `--symbols` names the symbols to read (`IEC_symbol/20/0`, or `IEC_symbol/20` for all variants); without it the tool reads the masters its parts' macros could not map that the project has no definition of, so definitions drawn or corrected by hand stay; `--refresh` reads the project's definitions again too. A definition of the same key is replaced, so a changed library symbol is refreshed, and the result lists the replaced keys. The same import is the command `import_eplan_symbol_definitions` of the drawing plugin, which takes the text of the export (`xml`). Only the symbols asked for are parsed, so a large export is read in seconds. Window macros and parts imported before keep their unresolved placements: import them again to map them with the new definitions.
+
+In the editor, *Import symbol library…* and a dropped `.esl` file show the symbols of the export in the import preview, one row for each symbol with all its variants. Tick the symbols the project needs (a library holds thousands) and apply: they are added in one undo step. When parts of the project wait for symbols of the file, only these are ticked at first. A definition the project already has stays as it is, and the preview counts those drawn differently in the file. `import_into --path <library.esl> --dry_run false` adds all symbols of the export on the command line.
 
 On the desktop the editor takes these definitions by itself from a folder of such symbol library exports: *Settings › General › EPLAN symbol libraries › Choose folder…* (or the same row in the *Parts import* dialog). An import of an EDZ file, a parts file or a window macro then adds the definitions its macros lack from that folder to the project. OpenECraft ships no EPLAN symbol libraries; the folder holds the exports of your own EPLAN, and `parts_import --master_data <folder>` does the same on the command line.
 

@@ -563,3 +563,154 @@ fn the_manufacturers_have_a_file_of_their_own_only_with_changes() {
     assert!(manufacturers(&fs, dir).is_err() && update_manufacturers(&fs, dir, &none, &list).is_err());
     assert_eq!(fs.read(&file).unwrap(), b"<<<<<<< ours");
 }
+
+/// A part with something in every field, also in the lists and records of a field.
+fn full() -> Part {
+    use openecraft_parts::*;
+    let cutout = serde_json::json!([{ "shape": { "rect": { "w": 9.5, "h": 4.0 } }, "offset": [1.0, 2.5], "angle": 15.0, "radius": 1.0 }]);
+    let area = serde_json::json!([{ "kind": "cutout", "face": "door", "x": 1.0, "y": 2.0, "w": 3.0, "h": 4.0 }]);
+    let points = serde_json::json!([{ "role": "receiver", "name": "front", "at": [1.0, 2.0, 3.0], "size": [4.0, 5.0] }]);
+    let mut json = serde_json::json!({
+        "number": "ACME.K1", "type_number": "K1", "order_number": "K1", "manufacturer": "ACME", "supplier": "Shop", "description": "Breaker", "note": "Note",
+        "descriptions": { "de": "Schalter" }, "notes": { "de": "Notiz" }, "top_group": "Fluid", "group": "G", "subgroup": "S", "identifier": "Q",
+        "erp_number": "E1", "pdm_number": "P1", "price": 12.5, "currency": "CHF", "price_unit": 100, "prices": { "USD": { "price": 3.0, "price_unit": 10 } },
+        "pack_quantity": 5, "quantity_unit": "pcs", "voltage": "400 V", "current": "63 A", "power": "1 kW", "tech_data": "A: 1\nB: 2", "certificates": "CE",
+        "datasheet": "https://example.com/a.pdf", "links": [{ "url": "https://example.com", "title": "Page", "archive_url": "https://example.com/old" }],
+        "discrepancies": [{ "field": "note", "reason": "r", "sources": [{ "value": "v", "source": "s", "url": "u", "archive_url": "a", "retrieved": "2026-01-01" }] }],
+        "width": 45.0, "height": 90.5, "depth": 70.0, "weight": 0.3, "mounting": "DIN rail"
+    });
+    json["mounting_data"] = serde_json::json!({
+            "clearance_top": 1.0, "clearance_bottom": 1.0, "clearance_left": 1.0, "clearance_right": 1.0, "clearance_front": 1.0, "emc_clearance": 1.0, "service_space": 1.0,
+            "outside": 1.0, "power_loss": 2.5, "hole_thread": "M4", "holes": [[1.0, 2.0]], "door_cutouts": cutout, "front_cutouts": cutout, "cutouts": cutout,
+            "fastening": "tapped", "faces": "Left", "collision_class": "c", "terminal_type": "PE", "wall_mount": true, "floor_mount": true, "restricted": area, "points": points,
+            "patterns": [{ "name": "turned", "holes": [[1.0, 2.0]] }]
+    });
+    let rest = serde_json::json!({
+        "functions": [{ "kind": "Coil", "pins": "A1 A2", "description": "d", "channel": "0", "signal_type": "DI", "signal_range": "24 V", "data_type": "BOOL", "symbol": "coil", "default": true }],
+        "symbol": "coil", "symbols": [{ "x": 1.0 }], "plan_symbol": "inst_socket", "source_data": { "a": [1.0, 2, "x", null, { "b": 0.1 }] }, "eplan_macro": "m.ema",
+        "eplan_variants": [{ "symbol": { "key": "user:ema:a:0", "pins": [{ "pos": { "x": 4.0, "y": -0.5 } }] }, "function_type": 1 }],
+        "eplan_choices": { "default": "k", "removed": ["r"] }, "native_macro": { "name": "m", "x": 60.0 }, "picture": base64::encode(b"\xff\xd8 picture"),
+        "accessories": ["ACME.A"], "required_accessories": ["ACME.R"], "accessory_list": AccessoryList::Choice, "accessory": true, "accessory_mount": AccessoryMount::Left,
+        "fits": ["ACME.F"], "components": [{ "number": "ACME.C", "quantity": 2.0 }],
+        "model_2d": { "width": 45.0, "height": 90.0, "prims": [{ "type": "text", "pos": [1.0, 2.0], "text": "T", "size": 2.5 }, { "type": "line", "a": [0.0, 0.0], "b": [1.5, 1.0] }] },
+        "model_3d": { "vertices": [[0.0, 0.0, 0.0], [45.0, 0.0, 0.0], [0.0, 90.5, 0.0]], "triangles": [[0, 1, 2]], "colors": [[1, 2, 3]] },
+        "photometry": { "name": "L", "c": [0.0], "gamma": [0.0, 90.0], "cd": [100.0, 0.5], "lamp_flux": 900.0, "absolute": true, "lamps": 1, "lamp": "LED", "colour": "830", "colour_rendering": "80", "power": 9.0, "luminous": { "c0": 60.0 } },
+        "connection_points": [{ "pin": "1", "pos": [1.0, 2.0, 3.0], "min_cross_section": 0.5, "max_cross_section": 4.0, "max_wires": 2, "depth": 9.0, "turn": 45.0, "tilt": -10.0 }],
+        "catalog": "c", "lifecycle": portal::Lifecycle::Discontinued, "successor": "ACME.N", "variant_of": "ACME.B", "variant": "1", "variant_rule": "x = 1",
+        "attachments": [{ "id": "f-17", "name": "manual.pdf", "size": 3 }], "revision": 7, "modified": 1700000000, "portal_id": "p", "licence": "Own data", "drive_device_type": "d"
+    });
+    json.as_object_mut().unwrap().extend(rest.as_object().unwrap().clone());
+    let part: Part = serde_json::from_value(json).unwrap();
+    let Ok(Value::Object(fields)) = serde_json::to_value(&part) else { panic!("a part is an object") };
+    let missing: Vec<&String> = discrepancy::part_json_keys().iter().filter(|key| !fields.contains_key(*key)).collect();
+    assert!(missing.is_empty(), "give these fields a value too: {missing:?}");
+    part
+}
+
+/// `value` with awkward values in the place of each value in it, one at a time, with the path of the place.
+fn awkward(value: &Value, path: &str, out: &mut Vec<(String, Value)>) {
+    let mut put = |values: Vec<Value>| out.extend(values.into_iter().map(|v| (path.to_string(), v)));
+    match value {
+        Value::Null => {}
+        Value::Bool(b) => put(vec![(!b).into()]),
+        Value::Number(_) => put([0.0, -0.0, 1.0, -5.0, 0.1, 60.0, 16_777_217.0, 1e-40, 3.4e38, 1e16].map(Value::from).into_iter().chain([0.into(), 7.into(), u64::MAX.into()]).collect()),
+        Value::String(_) => put(["", " ", "  two  blanks ", "a\r\nb\n", "\t\u{0}\u{1f}", "\u{feff}e\u{301}\u{2028}", "\"\\/", "null", "UPPER lower", "Ω µ 中 \u{1f600}"].map(Value::from).to_vec()),
+        Value::Array(items) => {
+            let twice: Vec<Value> = items.iter().chain(items).cloned().collect();
+            put(vec![Value::Array(Vec::new()), Value::Array(twice.into_iter().rev().collect())]);
+            for (i, item) in items.iter().enumerate() {
+                let mut inner = Vec::new();
+                awkward(item, &format!("{path}/{i}"), &mut inner);
+                out.extend(inner.into_iter().map(|(at, v)| {
+                    let mut items = items.clone();
+                    items[i] = v;
+                    (at, Value::Array(items))
+                }));
+            }
+        }
+        Value::Object(fields) => {
+            for (key, field) in fields {
+                let mut inner = Vec::new();
+                awkward(field, &format!("{path}/{key}"), &mut inner);
+                out.extend(inner.into_iter().map(|(at, v)| {
+                    let mut fields = fields.clone();
+                    fields.insert(key.clone(), v);
+                    (at, Value::Object(fields))
+                }));
+            }
+        }
+    }
+}
+
+#[test]
+fn every_field_of_a_part_comes_back_whatever_is_in_it() {
+    let full = full();
+    let mut cases = Vec::new();
+    awkward(&serde_json::to_value(&full).unwrap(), "", &mut cases);
+    // Values the field cannot hold (a text that is no kind, a negative count) are none a part has.
+    let mut parts = vec![full];
+    let mut paths = vec!["as it is".to_string()];
+    for (path, value) in cases {
+        let Ok(mut part) = serde_json::from_value::<Part>(value) else { continue };
+        if path != "/number" {
+            part.number = format!("ACME.{}", parts.len());
+        }
+        if !part.picture.is_empty() && base64::decode(&part.picture).is_none() {
+            continue;
+        }
+        parts.push(part);
+        paths.push(path);
+    }
+    assert!(parts.len() > 800, "{}", parts.len());
+    let (fs, dir) = folder(&parts);
+    let back: HashMap<String, Part> = read(&fs, dir).into_iter().map(|p| (p.number.clone(), p)).collect();
+    let mut wrong = Vec::new();
+    for (part, path) in parts.iter().zip(&paths) {
+        match back.get(&part.number) {
+            Some(read) => wrong.extend(differences(part, read).into_iter().map(|field| format!("{path}: {field}"))),
+            None => wrong.push(format!("{path}: no part")),
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+#[test]
+fn differences_name_the_fields_and_take_a_number_by_its_value() {
+    let with = |x: Value| Part { eplan_variants: vec![serde_json::json!({ "x": x }).into()], ..part("ACME.K1") };
+    assert_ne!(with(60.0.into()), with(60.into()));
+    assert_eq!(differences(&with(60.0.into()), &with(60.into())), Vec::<String>::new());
+    assert_eq!(differences(&with(60.5.into()), &with(60.into())), ["eplan_variants"]);
+    let other = Part { note: "n".into(), picture: base64::encode(b"other"), ..with_files() };
+    assert_eq!(differences(&with_files(), &other), ["note", "picture"]);
+    assert_eq!(differences(&with_files(), &Part { model_3d: None, ..with_files() }), ["model_3d"]);
+}
+
+#[test]
+fn a_variant_with_whole_numbers_in_its_symbols_stays_in_the_file_of_its_base() {
+    let base = Part { eplan_variants: vec![serde_json::json!({ "x": 60.0 }).into()], ..part("ACME.K1") };
+    let variant = Part { number: "ACME.K1-V2".into(), variant_of: base.number.clone(), variant: "2".into(), description: "Other".into(), ..base.clone() };
+    let (fs, dir) = folder(&[base, variant]);
+    assert!(!fs.exists(&dir.join("parts/ACME/K1-V2.json")));
+    assert_eq!(read(&fs, dir).len(), 2);
+}
+
+#[test]
+fn the_copies_of_symbols_go_with_the_part_into_the_folder_and_from_there_into_another_project() {
+    use crate::model::Project;
+    use crate::symlib::{UserPin, UserSymbol};
+    use openecraft_parts::{FnKind, FunctionTemplate};
+    let mut prj = Project::default();
+    let pins = ["1", "2"].map(|l| UserPin { label: l.into(), ..Default::default() }).to_vec();
+    prj.symbols.push(UserSymbol { key: "user:valve".into(), name: "Valve".into(), pins, ..Default::default() });
+    prj.parts.push(Part { functions: vec![FunctionTemplate { symbol: "user:valve".into(), ..FunctionTemplate::new(FnKind::Coil, "1 2") }], ..part("ACME.V1") });
+    let mut db = openecraft_parts::PartsDb::new(Vec::new());
+    assert_eq!(crate::parts::transfer_project_to_db(&prj, &mut db, "2026-12-29"), 1);
+
+    let (fs, dir) = folder(&db.to_vec());
+    let read = read(&fs, dir);
+    assert_eq!(openecraft_parts::symbol_copies::list(&read[0]), openecraft_parts::symbol_copies::list(db.get("ACME.V1").unwrap()));
+    assert_eq!(check(&fs, dir, true), Vec::new());
+    let mut other = Project::default();
+    crate::parts::ensure_in_project(&mut other, &openecraft_parts::PartsDb::new(read), "ACME.V1");
+    assert_eq!((&other.symbols[..], other.parts[0].functions[0].symbol.as_str()), (&prj.symbols[..], "user:valve"));
+}

@@ -15,9 +15,9 @@ and length, listed in the *hose list*.
   working, return / exhaust, pilot … line) with its branches (tees).
 - *Hose configuration*: per hose, tube or pipe the line type, part (by the metre),
   end fittings, maximum pressure and bend radius; the cut length adds the project's
-  cutting allowance per end. Tubes between devices placed on the same mounting
-  plate are routed through its ducts like wires, which gives the length when none
-  is set. The *tubing / piping list* sums pieces, cut lengths, bends and fittings
+  cutting allowance per end. Tubes between placed devices are routed in 3D, in
+  a cabinet as in a room, and the length of that route counts when none is set;
+  without a 3D route, their way through the ducts of the mounting plate counts. The *tubing / piping list* sums pieces, cut lengths, bends and fittings
   per type, size and part.
 - *Fluid device groups*: valve terminals, service units, manifolds and power units
   with their devices in slot order and the number of places.

@@ -18,8 +18,9 @@ nummeriert (`H1`, `H2` …), mit Medium, Nennweite, Farbe und Länge, aufgeliste
 - *Schlauchkonfiguration*: je Schlauch oder Rohr der Leitungstyp, der Artikel
   (Meterware), die Endverschraubungen, der Höchstdruck und der Biegeradius; die
   Zuschnittlänge enthält zusätzlich die Schnittzugabe des Projekts je Ende. Schläuche
-  zwischen Betriebsmitteln, die auf derselben Montageplatte platziert sind, werden wie
-  Drähte durch deren Kanäle verlegt, was die Länge ergibt, wenn keine eingestellt ist.
+  zwischen platzierten Betriebsmitteln werden in 3D verlegt, im Schrank wie im Raum, und
+  die Länge dieses Wegs gilt, wenn keine eingestellt ist; ohne 3D-Weg gilt ihr Weg durch
+  die Kanäle der Montageplatte.
   Die *Rohr- / Schlauchmaterialliste* summiert Stücke, Zuschnittlängen, Bögen und
   Verschraubungen je Typ, Nennweite und Artikel.
 - *Fluid-Gerätegruppen*: Ventilinseln, Wartungseinheiten, Verteilerblöcke und Aggregate

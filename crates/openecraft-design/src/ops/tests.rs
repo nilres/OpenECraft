@@ -275,3 +275,113 @@ fn a_nested_device_copied_alone_stays_in_its_device() {
     let ids = paste(&mut empty, 0, &copy_with_data(&from, 0, &all), pt(40.0, 40.0));
     assert_eq!(empty.pages[0].symbols.iter().filter(|s| ids.contains(&s.id)).map(|s| s.tag.as_str()).collect::<Vec<_>>(), ["-A1", "-A1-K1", "-A1-K1", "-A1-X1"]);
 }
+
+#[test]
+fn a_pasted_part_names_the_symbol_it_was_placed_with_and_brings_the_others() {
+    use crate::symlib::UserSymbol;
+    use openecraft_parts::{FunctionTemplate, Part};
+    let symbol = |key: &str, name: &str| UserSymbol { key: key.into(), name: name.into(), pins: vec![Default::default()], ..Default::default() };
+    let copy = |key: &str, name: &str| serde_json::json!({ "symbol": symbol(key, name) }).into();
+    let names = |key: &str| FunctionTemplate { symbol: key.into(), ..Default::default() };
+    // The clip has another drawing of `a` than the copy of the part, and none of `b`.
+    let mut clip = Clip {
+        symbols: vec![SymbolInst { id: 1, sym: "user:a".into(), tag: "-K1".into(), ..Default::default() }],
+        parts: vec![Part { number: "P".into(), functions: vec![names("user:a"), names("user:b")], symbols: vec![copy("user:a", "Older"), copy("user:b", "Not placed")], ..Default::default() }],
+        ..Default::default()
+    };
+    clip.symbol_defs.push(symbol("user:a", "Placed"));
+    let mut prj = Project::default();
+    prj.symbols.push(symbol("user:a", "Another"));
+    prj.symbols.push(symbol("user:b", "Another"));
+    paste(&mut prj, 0, &clip, crate::geom::p(40.0, 40.0));
+    let held: Vec<(&str, &str)> = prj.symbols.iter().map(|u| (u.key.as_str(), u.name.as_str())).collect();
+    assert_eq!(held, [("user:a", "Another"), ("user:b", "Another"), ("user:a_import_1", "Placed"), ("user:b_import_1", "Not placed")]);
+    let part = &prj.parts[0];
+    assert_eq!(part.functions.iter().map(|f| f.symbol.as_str()).collect::<Vec<_>>(), ["user:a_import_1", "user:b_import_1"]);
+    assert!(part.symbols.iter().all(|e| part.functions.iter().any(|f| openecraft_parts::symbol_copies::key(e) == Some(&f.symbol))));
+}
+
+/// Pages 1 and 2 without a structure with the devices -K1 and -K2 (-K1 also on page 3), and pages 1 and 3 of +EP; page
+/// numbers count per designation.
+fn pages_to_move() -> Project {
+    let mut prj = Project::default();
+    prj.structures.page_numbers = crate::structure::PageNumbers::PerDesignation;
+    let page = |id, name: &str, location: &str, tags: &[&str]| {
+        let mut pg = Page::new(id, name, "", PageKind::Schematic);
+        pg.location = location.into();
+        pg.symbols = tags.iter().zip(1..).map(|(tag, n)| SymbolInst { id: id * 10 + n, sym: "coil".into(), tag: tag.to_string(), ..Default::default() }).collect();
+        pg
+    };
+    prj.pages = vec![page(101, "1", "", &["-K1"]), page(102, "2", "", &["-K2", "-K1"]), page(103, "1", "EP", &[]), page(104, "3", "EP", &["-K1"])].into();
+    prj.next_id = 2000;
+    prj
+}
+
+fn to_ep(pages: &[usize], devices: bool, renumber: bool) -> PageMove {
+    PageMove { pages: pages.to_vec(), to: vec![(Aspect::Location, "EP".into())], devices, renumber }
+}
+
+fn full_names(prj: &Project) -> Vec<String> {
+    prj.pages.iter().map(crate::structure::page_full_name).collect()
+}
+
+#[test]
+fn pages_move_together_and_only_a_used_number_changes() {
+    let mut prj = pages_to_move();
+    let m = to_ep(&[0, 1], true, true);
+    assert_eq!(m.clashes(&prj), [0], "+EP has a page 1, no page 2");
+    let done = move_pages(&mut prj, &m).unwrap();
+    assert_eq!(full_names(&prj), ["+EP/4", "+EP/2", "+EP/1", "+EP/3"]);
+    assert_eq!(done.renumbered, [("1".to_string(), "+EP/4".to_string())]);
+    let tags = |i: usize| prj.pages[i].symbols.iter().map(|s| s.tag.as_str()).collect::<Vec<_>>();
+    assert_eq!((tags(0), tags(1), tags(3)), (vec!["+EP-K1"], vec!["+EP-K2", "+EP-K1"], vec!["+EP-K1"]), "the device goes along on every page");
+    assert!(done.kept.is_empty());
+}
+
+#[test]
+fn a_used_number_refuses_the_move_without_a_change_unless_the_pages_may_get_new_ones() {
+    let mut prj = pages_to_move();
+    let before = prj.clone();
+    let error = move_pages(&mut prj, &to_ep(&[0, 1], true, false)).unwrap_err();
+    assert!(error.contains("already used there: 1"), "{error}");
+    assert_eq!(prj, before);
+    // Page 2 is free there.
+    move_pages(&mut prj, &to_ep(&[1], true, false)).unwrap();
+    // Counted in the whole project a move changes nothing about the numbers.
+    let mut prj = before;
+    prj.structures.page_numbers = crate::structure::PageNumbers::PerSection;
+    assert!(to_ep(&[0, 1], true, false).clashes(&prj).is_empty());
+}
+
+#[test]
+fn of_two_pages_that_move_with_one_number_the_first_keeps_it() {
+    let mut prj = pages_to_move();
+    prj.pages[1].name = "7".into();
+    prj.pages[1].function = "A".into();
+    prj.pages[0].name = "7".into();
+    let m = PageMove { to: vec![(Aspect::Function, "B".into())], ..to_ep(&[0, 1], false, true) };
+    assert_eq!(m.clashes(&prj), [1]);
+    move_pages(&mut prj, &m).unwrap();
+    assert_eq!(full_names(&prj)[..2], ["=B/7", "=B/8"]);
+}
+
+#[test]
+fn devices_stay_when_asked_or_when_their_new_tag_is_used() {
+    let mut prj = pages_to_move();
+    move_pages(&mut prj, &to_ep(&[0], false, true)).unwrap();
+    assert_eq!(prj.pages[0].symbols[0].tag, "-K1");
+    let mut prj = pages_to_move();
+    prj.pages[3].symbols[0].tag = "+EP-K1".into();
+    let done = move_pages(&mut prj, &to_ep(&[0, 1], true, true)).unwrap();
+    assert_eq!(done.kept, ["-K1"]);
+    assert_eq!((prj.pages[0].symbols[0].tag.as_str(), prj.pages[1].symbols[0].tag.as_str()), ("-K1", "+EP-K2"));
+}
+
+#[test]
+fn a_released_page_refuses_the_whole_move() {
+    let mut prj = pages_to_move();
+    prj.pages[1].locked = true;
+    let before = prj.clone();
+    assert!(move_pages(&mut prj, &to_ep(&[0, 1], true, true)).is_err());
+    assert_eq!(prj, before);
+}

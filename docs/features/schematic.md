@@ -396,6 +396,8 @@ attached wire ends follow. Commands: `align_items`, `distribute_items`, `copy_it
 shapes over or under the others of their kind (commands `bring_to_front`, `send_to_back`); *Bring
 forward* and *Send backward* pass only the next one that overlaps them (`bring_forward`,
 `send_backward`). The context menu of the page has all four under *Order*.
+*Properties…* (F2) in the same menu opens the properties of whatever is selected, and *Layer* lists the layers with a check
+mark at the current one and puts all selected texts, shapes, dimensions and images onto the one clicked, in one undo step.
 
 **Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (F8) opens a small
 window while a placing or drawing tool, or *Set base point*, waits for a point on the page

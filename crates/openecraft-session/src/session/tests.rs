@@ -7876,6 +7876,37 @@ fn steps_made_while_nothing_can_be_written_reach_the_folder_once_it_can() {
     }
 }
 
+/// A folder of the current format without write access opens; an edit is told as not written and is in the copy saved
+/// to another place.
+#[test]
+fn a_folder_without_write_access_opens_and_is_saved_elsewhere() {
+    use openecraft_core::fsys::FileSystem as _;
+    let blocked = Blocked::new();
+    let fs: openecraft_core::fsys::Fs = blocked.clone();
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
+    let before: Vec<_> = blocked.fs.files().into_iter().map(|f| (blocked.fs.read(&f).unwrap(), f)).collect();
+    blocked.set(Some(Block::ReadOnly));
+    let loaded = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace_in(Some(fs.clone()), loaded.project, Some(manifest.display().to_string()), None);
+    s.set_runner(Some(Runner::inline()));
+    s.set_fold_times(FoldTimes::default());
+    let clock = test_clock(&mut s);
+    assert_eq!(s.prj.pages.len(), demo_project().pages.len());
+    rename_page(&mut s, 0, "One");
+    (0..3).for_each(|_| frame(&mut s, &clock, 60_000));
+    assert!(s.dirty() && s.take_save_error().is_some(), "told");
+    assert!(s.save_as_beside("/other/plant/plant.oecproj"));
+    (0..3).for_each(|_| frame(&mut s, &clock, 60_000));
+    assert_eq!(s.take_saved_as(), Some(Ok("/other/plant/plant.oecproj".to_string())));
+    let saved = ProjectFolderStore::open_in(&fs, std::path::Path::new("/other/plant/plant.oecproj")).unwrap().load().unwrap().project;
+    assert_eq!(saved.pages[0].name, "One");
+    for (bytes, file) in before {
+        assert_eq!(blocked.fs.read(&file).unwrap(), bytes, "{}", file.display());
+    }
+}
+
 /// Save as into another place while the folder cannot be written: the project moves there with every step.
 #[test]
 fn save_as_to_another_place_works_while_the_folder_cannot_be_written() {
@@ -8835,4 +8866,43 @@ fn what_an_agent_accepted_goes_in_when_another_program_changed_something_else_an
         assert_eq!(notes.iter().any(|n| n.starts_with("accept_message was not made again")), tightened, "{notes:?}");
         assert!(!notes.iter().any(|n| n.contains("own name")), "the reason is the policy: {notes:?}");
     }
+}
+
+#[test]
+fn an_opened_project_is_shown_before_its_checks_end() {
+    let (plugins, calls) = counting_plugins();
+    let (runner, queue) = queued();
+    let mut s = Session::new(demo_project(), None);
+    s.threaded = true;
+    s.set_runner(Some(runner));
+    s.wait_opened(&plugins);
+    assert!(s.analysis_current() && !s.analysis.index.devices.is_empty(), "the pages are there");
+    assert!(calls.lock().unwrap().is_empty(), "no check ran before the project was shown");
+    assert!(s.checking() && !s.issues_current(), "its checks wait for a thread");
+    let id = s.analysis.id;
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(calls.lock().unwrap().len(), 1, "the checks ran once");
+    assert!(s.issues_current());
+    assert_eq!(s.analysis.id, id, "the analysis shown stays");
+
+    // The same issues as those of an open that waits for its checks.
+    let mut waited = Session::new(demo_project(), None);
+    waited.threaded = true;
+    waited.wait_opened(&plugins);
+    assert_eq!(s.analysis.issues, waited.analysis.issues);
+}
+
+#[test]
+fn an_edit_before_the_checks_of_the_open_end_gets_its_own_issues() {
+    let (plugins, _) = counting_plugins();
+    let (runner, queue) = queued();
+    let mut s = Session::new(demo_project(), None);
+    s.threaded = true;
+    s.set_runner(Some(runner));
+    s.wait_opened(&plugins);
+    assert!(s.checking());
+    rename(&mut s, "Edited");
+    settle(&mut s, &plugins, &queue);
+    assert!(s.issues_current());
+    assert_eq!(named(&s), vec!["Edited".to_string()]);
 }

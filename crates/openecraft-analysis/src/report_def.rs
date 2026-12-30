@@ -46,7 +46,7 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
         Some(DerivedKind::Route | DerivedKind::Bundle) => &[Area::Routing],
         Some(DerivedKind::FieldCable) => &[Area::Field],
         Some(DerivedKind::Net | DerivedKind::PlcChannel | DerivedKind::Load | DerivedKind::PowerSupplyLoad) => &[Area::Netlist],
-        Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open],
+        Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open, Area::Routing],
         Some(DerivedKind::Loop) => &[Area::Index],
         Some(DerivedKind::Marker) => &[Area::Index, Area::Connections],
         Some(DerivedKind::Connection | DerivedKind::Terminal | DerivedKind::PlugPin | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
@@ -499,8 +499,8 @@ impl DerivedRows {
         Some(match root.derived()? {
             DerivedKind::Net => Self::nets(prj, rd.netlist()),
             DerivedKind::PlcChannel => Self::plc(prj, rd.netlist()),
-            DerivedKind::Hose => Self::hoses(prj, rd.open()),
-            DerivedKind::Tubing => Self::tubing(prj, rd.open()),
+            DerivedKind::Hose => Self::hoses(prj, rd.open(), rd.routing()),
+            DerivedKind::Tubing => Self::tubing(prj, rd.open(), rd.routing()),
             DerivedKind::Loop => Self::loops(prj, rd.index()),
             DerivedKind::Marker => Self::markers(prj, rd.index(), rd.connections()),
             DerivedKind::Connection => Self::connections(prj, rd.connections()),
@@ -596,8 +596,8 @@ impl DerivedRows {
     /// The hoses of the open netlist in the order of the hose list, each leading to the symbol at its first end: its cells
     /// there and its configuration. `medium_code` and `kind` are the medium and the `type` as the command line names
     /// them, the same in every language; `routed` says that the length is that of the panel layout, not a set one.
-    fn hoses(prj: &Project, open: &Netlist) -> Self {
-        let rows = fluid::hoses(prj, open)
+    fn hoses(prj: &Project, open: &Netlist, routing: &openecraft_core::routing3d::Routing) -> Self {
+        let rows = routing.hoses(prj, open)
             .iter()
             .map(|h| {
                 let c = &h.config;
@@ -631,8 +631,8 @@ impl DerivedRows {
 
     /// The rows of the tubing list from the hoses of the open netlist, in its order; a row stands for many hoses and
     /// leads nowhere.
-    fn tubing(prj: &Project, open: &Netlist) -> Self {
-        let rows = fluid::tubing(prj, &fluid::hoses(prj, open))
+    fn tubing(prj: &Project, open: &Netlist, routing: &openecraft_core::routing3d::Routing) -> Self {
+        let rows = fluid::tubing(prj, &routing.hoses(prj, open))
             .iter()
             .map(|m| {
                 let [line, size, medium, part, _, length_text, _, fittings] = crate::reports::tubing_cells(m);

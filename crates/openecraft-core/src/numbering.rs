@@ -1,6 +1,6 @@
 //! Offline numbering of device tags and pages (in the spirit of EPLAN's "Number
 //! devices" and "Renumber pages"). Device tags are numbered per structure and
-//! identifying letter in schematic order (page, column, top to bottom) after a
+//! identifying letter in schematic order (page, column by column or row by row) after a
 //! format such as `letter & n` (`-K1`), `letter & page & column` (`-K34`) or the
 //! NFPA style `page & column & letter` (`-34CR`); the device keeps its structure, and
 //! everything that refers to its tag follows (see [`ops::rename_device`]). Pages are
@@ -48,11 +48,13 @@ pub struct DeviceNumbering {
     pub letters: Vec<String>,
     /// Terminal strips, plugs and PLC cards keep their tags.
     pub skip_terminals: bool,
+    /// Counts row by row (left to right, then down) instead of column by column.
+    pub by_rows: bool,
 }
 
 impl Default for DeviceNumbering {
     fn default() -> Self {
-        DeviceNumbering { format: DEVICE_FORMATS[0].0.into(), start: 1, step: 1, pages: Vec::new(), letters: Vec::new(), skip_terminals: true }
+        DeviceNumbering { format: DEVICE_FORMATS[0].0.into(), start: 1, step: 1, pages: Vec::new(), letters: Vec::new(), skip_terminals: true, by_rows: false }
     }
 }
 
@@ -61,18 +63,22 @@ pub use crate::structure::letters_of;
 
 /// Where a device is numbered from: its first main function, otherwise its first
 /// other function (terminal, PLC point …), otherwise its first auxiliary function.
-fn anchor(prj: &Project, idx: &Index, tag: &str) -> Option<Loc> {
+fn anchor(prj: &Project, idx: &Index, tag: &str, by_rows: bool) -> Option<Loc> {
     let d = idx.devices.get(tag)?;
-    let first = |v: &[Loc]| v.iter().min_by(|a, b| key(prj, a).cmp(&key(prj, b))).copied();
+    let first = |v: &[Loc]| v.iter().min_by(|a, b| key(prj, a, by_rows).cmp(&key(prj, b, by_rows))).copied();
     first(&d.mains).or_else(|| first(&d.others)).or_else(|| first(&d.auxs))
 }
 
-/// Schematic order: page, column, top to bottom, left to right.
+/// Schematic order: page, column, top to bottom, left to right; by rows: page, row, left to right, top to bottom.
 type Order = (usize, usize, i64, i64);
 
-fn key(prj: &Project, l: &Loc) -> Order {
+fn key(prj: &Project, l: &Loc, by_rows: bool) -> Order {
     let frame = crate::frame::of_page(prj, l.page);
-    (l.page, frame.column_index(l.pos), (l.pos.y * 10.0) as i64, (l.pos.x * 10.0) as i64)
+    let (x, y) = ((l.pos.x * 10.0) as i64, (l.pos.y * 10.0) as i64);
+    if by_rows {
+        return (l.page, frame.row_index(l.pos), x, y);
+    }
+    (l.page, frame.column_index(l.pos), y, x)
 }
 
 /// The new tags of the devices the settings cover: (old, new), only changed ones, in
@@ -92,14 +98,14 @@ pub fn plan_devices(prj: &Project, opts: &DeviceNumbering) -> Vec<(String, Strin
     let mut keep: HashSet<String> = HashSet::new();
     for tag in idx.devices.keys() {
         let dt = Dt::parse(tag);
-        let covered = anchor(prj, &idx, tag).filter(|l| {
+        let covered = anchor(prj, &idx, tag, opts.by_rows).filter(|l| {
             letters_of(&dt.name).is_some_and(|l| opts.letters.is_empty() || opts.letters.iter().any(|x| x.eq_ignore_ascii_case(&l)))
                 && (opts.pages.is_empty() || opts.pages.contains(&l.page))
                 && !locked.contains(tag.as_str())
                 && !(opts.skip_terminals && terminal(tag))
         });
         match covered {
-            Some(l) => todo.push((key(prj, &l), tag.clone(), l)),
+            Some(l) => todo.push((key(prj, &l, opts.by_rows), tag.clone(), l)),
             None => {
                 keep.insert(tag.clone());
             }

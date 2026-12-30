@@ -118,6 +118,7 @@ A row per element of	Рядок на елемент множини
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Сценарій приводить пристрої в дію, вичікує час і задає, що очікується; перевірка проєкту відтворює кожен сценарій.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Сторінка схеми 3.1, 3.2, … після поточної сторінки, що залишається підсторінкою під час перенумерування
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Сторінка схеми для кожного запланованого пристрою з макросом, якого ще немає на схемі (вибраний сегмент, інакше всі)
+A search also finds the entries of hidden sections.	Пошук знаходить і записи прихованих розділів.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Множина кожного об'єкта, наприклад connection_points або device_parts; порожньо: рядок на об'єкт
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Лист, що розділяє шафу: клацніть у 3D-вигляді по стінці, даху або дну (або по показаній поверхні), щоб розмістити його паралельно їй, потім перетягніть маркери, щоб перемістити
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Розділений проєкт (.oecp) — це папка з одним невеликим файлом на кожну сторінку, пристрій, виріб і вбудований файл, для систем керування версіями, як-от git: Файл › Зберегти як розділений проєкт.
@@ -235,6 +236,7 @@ Allow until the editor closes	Дозволити до закриття реда�
 Along:	Разом із:
 Also copy revisions, checkpoints and review records	Копіювати також ревізії, контрольні точки та записи перевірок
 Also for other devices with auxiliary contacts	Також для інших пристроїв із допоміжними контактами
+Also taken back, as they were made after it: {}	Також скасовано, бо зроблено після цього: {}
 Also the groups that do not fit the function definition	Також групи, що не відповідають визначенню функції
 Alt+click follows this value in the timing diagram	Alt+клацання відстежує це значення на часовій діаграмі
 Altitude	Висота встановлення
@@ -444,6 +446,7 @@ Changes	Зміни
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Зміни ще не збережено на сервері проєктів: завершені зміни зберігаються автоматично протягом {} с
 Changes not saved on the project server: save them when the server answers again.	Зміни не збережено на сервері проєктів: збережіть їх, коли сервер знову відповість.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Зміни не збережено на сервері проєктів: їх буде збережено, щойно сервер знову відповість.
+Changes not sent	Зміни не надіслано
 Changes not written	Зміни не записано
 Changes of agents run without asking	Виконувати зміни агентів без запиту
 Changes since revision {}	Зміни після ревізії {}
@@ -1241,6 +1244,7 @@ Generic	Загальний
 German zones (DIN 18015-3)	Німецькі зони (DIN 18015-3)
 Getting started	Початок роботи
 Give new ID	Призначити новий ID
+Give these pages the next free numbers	Надати цим сторінкам наступні вільні номери
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присвоює пристроям, літери яких не відповідають, код їхнього класу (усім їхнім функціям); зайняте позначення отримує наступний номер
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Призначає папці проєкту новий ID проєкту, наприклад папці, скопійованій вручну, яка має стати окремим проєктом
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Задає вікнам вибраного приміщення типовий сонцезахист, опускає або піднімає їхні сонцезахисти або вилучає їх; денне світло в момент часу розраховується з ними
@@ -1634,6 +1638,7 @@ Macro {} inserted as page {}	Макрос {} вставлено як сторі�
 Macro {} saved	Макрос {} збережено
 Macros ({})	Макроси ({})
 Macros inserted from now on are recorded as macro boxes.	Макроси, вставлені відтепер, записуються як рамки макросів.
+Macros not read ({})	Непрочитані макроси ({})
 Macros placed on the pages (not printed)	Макроси, розміщені на сторінках (не друкуються)
 Macro…	Макрос…
 Main earthing busbar	Головна заземлювальна шина
@@ -1735,11 +1740,13 @@ Move right in the 3D view (held)	Рухатися праворуч у 3D-виг�
 Move selection by	Перемістити вибране на
 Move selection by…	Перемістити вибране на…
 Move the devices of this page into the new structure	Перемістити пристрої цієї сторінки в нову структуру
+Move the devices on these pages into the new structure	Перемістити пристрої цих сторінок до нової структури
 Move the selection or the keyboard cursor down by one increment	Зсунути виділення або клавіатурний курсор на один крок униз
 Move the selection or the keyboard cursor left by one increment	Зсунути виділення або клавіатурний курсор на один крок ліворуч
 Move the selection or the keyboard cursor right by one increment	Зсунути виділення або клавіатурний курсор на один крок праворуч
 Move the selection or the keyboard cursor up by one increment	Зсунути виділення або клавіатурний курсор на один крок угору
 Move to section	Перемістити до розділу
+Move to structure	Перемістити до структури
 Move to window	Перемістити у вікно
 Move up	Перемістити вгору
 Move up in the 3D view (held)	Рухатися вгору у 3D-вигляді (утримувати)
@@ -1749,6 +1756,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Рухається назад
 Moves forward	Рухається вперед
 Moves to the top level as page {}	Переходить на верхній рівень як сторінка {}
+Moves to {}	Переходить до {}
 Moves to {} as page {}	Переходить до {} як сторінка {}
 Moving	Переміщення
 Multi-line	Багатолінійна
@@ -1844,6 +1852,7 @@ New, empty placement scheme	Нова порожня схема розміщен�
 Newer in the project	Новіший у проєкті
 Newer in the target	Новіший у цільовій папці
 Newer version: {}	Новіша версія: {}
+New…	Новий…
 Next free contact numbers on this device	Наступні вільні номери контактів на цьому пристрої
 Next handle of the layout item being moved or placed	Наступна точка захоплення елемента компонування, який переміщують або розміщують
 Next item	Наступний елемент
@@ -1967,10 +1976,12 @@ Nothing left in this list.	У цьому списку нічого не зали
 Nothing to send: the target has every library item of the project as it is.	Немає чого надсилати: цільова папка має кожен елемент бібліотеки проєкту в його поточному вигляді.
 Nothing to show	Нічого показати
 Nothing to show.	Немає даних для показу.
+Nothing to show: the other sections are hidden.	Нічого показати: решту розділів приховано.
 Number contacts automatically (13/14, 21/22 …)	Автоматично нумерувати контакти (13/14, 21/22 …)
 Number cores	Нумерувати жили
 Number devices	Нумерувати пристрої
 Number of points	Кількість точок
+Number of recently used entries	Кількість нещодавно використаних записів
 Number prefix	Префікс номера
 Number wires	Нумерувати проводи
 Number within the section if the target is in the same section	Номер у розділі, якщо ціль у тому самому розділі
@@ -2018,6 +2029,7 @@ Open a specific project	Відкрити певний проєкт
 Open and save shared projects, lock pages	Відкривати та зберігати спільні проєкти, блокувати сторінки
 Open archive…	Відкрити архів…
 Open arrow	Відкрита стрілка
+Open as copy	Відкрити як копію
 Open as project	Відкрити як проєкт
 Open cable ducts	Відкрити кабельні канали
 Open demo project	Відкрити демонстраційний проєкт
@@ -2065,6 +2077,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} пропущено
 OpenECraft {} is up to date	Встановлено актуальну версію OpenECraft {}
 Opened {}	Відкрито {}
+Opened {} as a copy: Save asks where to put the project	{} відкрито як копію: «Зберегти» запитає, куди помістити проєкт
 Opened {} from Vault (version {})	{} відкрито з Vault (версія {})
 Opened {} from the project server	{} відкрито із сервера проєктів
 Opening angle of the door in the 3D view	Кут відчинення дверей у 3D-вигляді
@@ -2527,6 +2540,7 @@ Report designer	Конструктор звітів
 Report name (page heading)	Назва звіту (заголовок сторінки)
 Report with all harness wires	Звіт з усіма проводами джгута
 Representation	Зображення
+Representation type {}	Тип подання {}
 Representation {} added to macro {}	Подання {} додано до макросу {}
 Representation {} of macro {} replaced	Подання {} макросу {} замінено
 Requester	Ініціатор
@@ -2723,6 +2737,7 @@ Section properties	Властивості розділу
 Section properties…	Властивості розділу…
 Section {} is now section {}	Розділ {} тепер розділ {}
 Section, exploded view and dimensions below belong to view 1.	Розріз, рознесений вигляд і розміри нижче належать до вигляду 1.
+Sections and favorites	Розділи та обране
 Sector	Сектор
 See-through PV modules	Прозорі модулі ФЕ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вигляд з боку з'єднання; кольори відповідають проводам і жилам кабелів на контактах.
@@ -2807,6 +2822,7 @@ Shortest profile	Найкоротший профіль
 Show	Показати
 Show a row of buttons for the view settings at the top of the 3D view	Показувати ряд кнопок налаштувань вигляду вгорі 3D-вигляду
 Show all enclosures side by side at their places in the room	Показати всі корпуси поруч на їхніх місцях у приміщенні
+Show all sections	Показати всі розділи
 Show as list	Показати списком
 Show as tiles	Показати плитками
 Show connection point designations	Показувати позначення точок підключення
@@ -3023,6 +3039,7 @@ Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Бібліот
 Symbol table import failed: {}	Помилка імпорту таблиці символів: {}
 Symbol to replace	Символ, що замінюється
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Символи та проводи на цій сторінці малюються, але не обробляються (без пристроїв, з’єднань і звітів).
+Symbols in the JSON export	Символи в експорті JSON
 Symbols placed next get this device tag (contacts are numbered on)	Символи, розміщені наступними, отримують це позначення пристрою (контакти нумеруються далі)
 Symbols using it go back to their built-in definition	Символи, що його використовують, знову отримують вбудоване визначення
 Symbols using it keep their placed properties	Символи, що її використовують, зберігають розміщені властивості
@@ -3066,6 +3083,7 @@ Target folder	Цільова папка
 Target languages	Цільові мови
 Target: {}	Ціль: {}
 Task area on it	Зона зорової задачі на ньому
+Technical notes of the import	Технічні примітки імпорту
 Tell me of new releases, install them when I say so	Повідомляти про нові версії, встановлювати за моїм рішенням
 Temperature rise at the roof against the middle (IEC/TR 60890)	Підвищення температури під дахом відносно середини (IEC/TR 60890)
 Template	Шаблон
@@ -3239,6 +3257,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Не вдалося призначити виріб розміщеного символу.
 The part picture is no longer in the symbol	Зображення виробу більше немає в символі
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База даних виробів спільна для всіх проєктів. Вироби копіюються в проєкт, коли їх призначають пристрою.
+The parts take the project symbols their functions name along, for projects that lack them	Вироби беруть із собою символи проєкту, вказані в їхніх функціях, для проєктів, де їх немає
 The plane C0 of its light distribution turns with it	Площина C0 його світлорозподілу повертається разом із ним
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
@@ -3266,6 +3285,7 @@ The point's coordinates in the coordinate reference system	Координати 
 The post; its accessories are the table beams, rails and clamps	Стійка; її аксесуари — балки стола, рейки й затискачі
 The pre-planning plugin is switched off	Плагін попереднього планування вимкнено
 The profile is not there any more	Профілю більше немає
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Програма, у якій відкрито проєкт, ще не допустила цей комп'ютер: ваші зміни є лише в цьому вікні, їх не надіслано. Не закривайте його, доки цей комп'ютер не буде допущено, або збережіть зміни в іншому місці командою Зберегти як.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Програма, яку ПЛК виконує в симуляції (структурований текст), та його входи, виходи і змінні для спостереження й задавання вручну
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Проєкт більше не можна зберігати у файловій системі браузера; відтепер він зберігається в базі даних браузера.
 The project changed since the search.	Проєкт змінився після пошуку.
@@ -3394,6 +3414,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Ця па
 This project has changed since the check	Цей проєкт змінився після перевірки
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Цей проєкт є підпроєктом {} проєкту {} (винесено {}). Після завершення роботи збережіть його та вставте в основний проєкт.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Цей проєкт створено до того, як розміри текстів стали висотами великих літер (ISO 3098): його тексти тепер друкуються приблизно на 11 % більшими. Що зробити з розмірами його текстів?
+This representation has no drawing to place	Це подання не має креслення для розміщення
 This value is no longer followed	Це значення більше не відстежується
 This value is set by hand	Це значення задано вручну
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Це вікно показує панелі кількох проєктів: перетягніть проєкт у головне вікно або у вікно проєкту
@@ -3508,6 +3529,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Змінна
 Variable of the program	Змінна програми
 Variables	Змінні
+Variant {}	Варіант {}
 Variant {} of macro {} replaced	Варіант {} макросу {} замінено
 Variant {} of macro {} saved	Варіант {} макросу {} збережено
 Vault	Vault
@@ -3662,6 +3684,7 @@ Y axis	Вісь Y
 YYYY-MM-DD	РРРР-ММ-ДД
 Year	Рік
 Year of weather of {} read	Рік погоди {} зчитано
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Його можна відкрити як копію: оригінал залишається без змін, а «Зберегти» запитає, куди помістити проєкт.
 You may only view this project.	Ви можете лише переглядати цей проєкт.
 You may only view {}: nothing can be copied into it.	Ви можете лише переглядати {}: до нього нічого не можна скопіювати.
 You may review this project: comments, markup and approvals, no other changes.	Ви можете рецензувати цей проєкт: коментарі, позначки та затвердження, без інших змін.
@@ -3850,6 +3873,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	Кабелів: {}
 {} cables, {} %	Кабелів: {}, {} %
 {} cannot be repaired from its backup.	{} неможливо відновити з резервної копії.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} не можна перетворити на місці, оскільки оригінал не можна зберегти поруч: {}.
 {} catalog parts added	Додано виробів каталогу: {}
 {} cells changed	Змінено клітинок: {}
 {} cells changed, {} problems: {}	Змінено клітинок: {}, проблем: {}: {}
@@ -3881,6 +3905,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	Додано пристроїв: {}
 {} devices do not fit	Невідповідних пристроїв: {}
 {} devices get a new tag	Пристроїв, що отримають нове позначення: {}
+{} devices keep their structure, as their new tags are used already: {}	{} пристроїв зберігають структуру, бо їхні нові позначення вже використовуються: {}
 {} devices placed, {} wires routed ({} m)	Розміщено пристроїв: {}, прокладено проводів: {} ({} м)
 {} devices renamed	Перейменовано пристроїв: {}
 {} differences to {}	Відмінностей від {}: {}
@@ -3928,6 +3953,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} немає в образі диска
 {} is not in the parts database yet: import it, then drag it here	{} ще немає в базі виробів: імпортуйте його, потім перетягніть сюди
 {} is not made for wall mounting: place it on a mounting rail	{} не призначений для настінного монтажу: встановіть його на рейку
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} не перезаписується, оскільки оригінал не можна зберегти поруч: {}. Збережіть проєкт в іншому місці командою «Зберегти як»
 {} is set off by hand; the next click lets it go	{} вимкнено вручну; наступне клацання звільнить його
 {} is set on by hand; the next click lets it go	{} увімкнено вручну; наступне клацання звільнить його
 {} items copied	Скопійовано елементів: {}
@@ -3992,6 +4018,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	Сторінок: {}, користувачі: {}
 {} pages; their names start with {}	Сторінок: {}; їхні імена починаються з {}
 {} parts added to the database	Додано виробів до бази даних: {}
+{} parts did not move into the parts folder as they were. Their original data is in {}.	Вироби, перенесені до папки виробів з відмінностями або не перенесені: {}. Їхні початкові дані містяться в {}.
 {} parts of the database updated – synchronize the project parts in parts management	Оновлено виробів бази даних: {} – синхронізуйте вироби проєкту в керуванні виробами
 {} parts of the network	Частин мережі: {}
 {} parts were not imported completely	Виробів імпортовано не повністю: {}
@@ -4035,7 +4062,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	Попереджень: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Тим часом {} було змінено на сервері проєктів. Введене вами збережено; створіть копію ще раз, щоб скопіювати поточний збережений стан.
 {} was imported into the parts database; its page no longer exists	{} імпортовано до бази даних виробів; його сторінки більше немає
-{} was not opened: the original could not be kept.	{} не відкрито: не вдалося зберегти оригінал.
 {} was repaired. The files as they were: {}	{}: виправлено. Файли в попередньому вигляді: {}
 {} was taken there and is now {}.	{} там уже було зайнято, тепер це {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} записано без змін, внесених іншою програмою, і проєкт залишається на попередньому місці: {}

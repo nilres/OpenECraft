@@ -117,6 +117,7 @@ A row per element of	次の要素ごとに 1 行
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	シナリオはデバイスを操作し、時間を進め、期待する結果を指定します。プロジェクトチェックはすべてのシナリオを実行します。
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	現在のページの後に作成される回路図ページ 3.1、3.2、…。再番号付け時もサブページとして維持されます
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	マクロを持ち、まだ回路図にない計画済みデバイスごとの回路図ページ (選択したセグメント、選択がない場合はすべて)
+A search also finds the entries of hidden sections.	検索では非表示のセクションの項目も見つかります。
 A set of each object, such as connection_points or device_parts; empty: a row per object	各オブジェクトの集合（connection_points や device_parts など）。空: オブジェクトごとに 1 行
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	キャビネットを仕切る板: 3D ビューで壁、天板または底板（または表示中の面）をクリックして平行に配置し、グリップをドラッグして移動します
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	分割プロジェクト（.oecp）は、ページ、機器、部品、埋め込みファイルごとに小さなファイルを持つフォルダーで、git などのバージョン管理用です: ファイル › 分割プロジェクトとして保存。
@@ -230,6 +231,7 @@ Allow until the editor closes	エディターを閉じるまで許可
 Along:	添付:
 Also copy revisions, checkpoints and review records	リビジョン、チェックポイント、レビュー記録もコピー
 Also for other devices with auxiliary contacts	補助接点を持つほかの機器にも
+Also taken back, as they were made after it: {}	その後に行われたため、次も取り消されました: {}
 Also the groups that do not fit the function definition	機能定義に適合しないグループも含める
 Alt+click follows this value in the timing diagram	Alt+クリックでこの値をタイムチャートで追跡します
 Altitude	標高
@@ -432,6 +434,7 @@ Changes	変更
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	変更はまだプロジェクトサーバーに保存されていません: 完了した変更は {} 秒以内に自動保存されます
 Changes not saved on the project server: save them when the server answers again.	変更はプロジェクトサーバーに保存されていません: サーバーが再び応答したら保存してください。
 Changes not saved on the project server: they are saved as soon as the server answers again.	変更はプロジェクトサーバーに保存されていません: サーバーが再び応答するとただちに保存されます。
+Changes not sent	変更は未送信
 Changes not written	変更は未書き込み
 Changes of agents run without asking	エージェントの変更を確認なしで実行
 Changes since revision {}	リビジョン {} 以降の変更
@@ -1209,6 +1212,7 @@ Generic	汎用
 German zones (DIN 18015-3)	ドイツのゾーン (DIN 18015-3)
 Getting started	はじめに使う
 Give new ID	新しい ID を付ける
+Give these pages the next free numbers	これらのページに次の空き番号を付ける
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	英字が適合しないデバイスにそのクラスのコードを付けます (すべての機能)。使用済みのタグには次の番号を付けます
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	プロジェクトフォルダーに新しいプロジェクト ID を付けます。例: 手作業でコピーし、独立したプロジェクトにするフォルダー
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	選んだ部屋の窓に一般的なブラインドを付け、ブラインドを下げ上げし、または取り除きます。ある時刻の昼光はそれらを含めて計算されます
@@ -1589,6 +1593,7 @@ Macro {} inserted as page {}	マクロ {} をページ {} として挿入しま�
 Macro {} saved	マクロ {} を保存しました
 Macros ({})	マクロ ({})
 Macros inserted from now on are recorded as macro boxes.	今後挿入するマクロはマクロボックスとして記録されます。
+Macros not read ({})	読み込めなかったマクロ ({})
 Macros placed on the pages (not printed)	ページに配置されたマクロ (印刷されません)
 Macro…	マクロ…
 Main earthing busbar	主接地ブスバー
@@ -1690,11 +1695,13 @@ Move right in the 3D view (held)	3D ビューで右へ移動（押したまま�
 Move selection by	選択内容の移動量
 Move selection by…	選択内容を移動…
 Move the devices of this page into the new structure	このページのデバイスを新しい構造に移動
+Move the devices on these pages into the new structure	これらのページの機器を新しい構造へ移動
 Move the selection or the keyboard cursor down by one increment	選択範囲またはキーボードカーソルを1増分下へ移動
 Move the selection or the keyboard cursor left by one increment	選択範囲またはキーボードカーソルを1増分左へ移動
 Move the selection or the keyboard cursor right by one increment	選択範囲またはキーボードカーソルを1増分右へ移動
 Move the selection or the keyboard cursor up by one increment	選択範囲またはキーボードカーソルを1増分上へ移動
 Move to section	セクションへ移動
+Move to structure	構造へ移動
 Move to window	ウィンドウへ移動
 Move up	上へ移動
 Move up in the 3D view (held)	3D ビューで上へ移動（押したまま）
@@ -1704,6 +1711,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	戻り中
 Moves forward	前進中
 Moves to the top level as page {}	最上位レベルのページ {} になります
+Moves to {}	{} へ移動
 Moves to {} as page {}	{} のページ {} になります
 Moving	移動
 Multi-line	多線
@@ -1794,6 +1802,7 @@ New, empty placement scheme	新しい空の配置スキーム
 Newer in the project	プロジェクトの方が新しい
 Newer in the target	送信先の方が新しい
 Newer version: {}	新しいバージョン：{}
+New…	新規…
 Next free contact numbers on this device	このデバイスの次の空き接点番号
 Next handle of the layout item being moved or placed	移動または配置中のレイアウト部品の次の基準点
 Next item	次のアイテム
@@ -1910,10 +1919,12 @@ Nothing left in this list.	このリストには何も残っていません。
 Nothing to send: the target has every library item of the project as it is.	送信するものはありません: 送信先にはプロジェクトのすべてのライブラリ項目がそのままあります。
 Nothing to show	表示する項目がありません
 Nothing to show.	表示する内容がありません。
+Nothing to show: the other sections are hidden.	表示するものがありません。他のセクションは非表示です。
 Number contacts automatically (13/14, 21/22 …)	接点に自動的に番号を付ける (13/14、21/22 …)
 Number cores	心線に番号を付ける
 Number devices	デバイスに番号を付ける
 Number of points	点の数
+Number of recently used entries	最近使用した項目の数
 Number prefix	番号のプレフィックス
 Number wires	電線に番号を付ける
 Numbering	番号付け
@@ -1957,6 +1968,7 @@ Open a specific project	特定のプロジェクトを開く
 Open and save shared projects, lock pages	共有プロジェクトを開いて保存し、ページをロックします
 Open archive…	アーカイブを開く…
 Open arrow	開いた矢印
+Open as copy	コピーとして開く
 Open as project	プロジェクトとして開く
 Open cable ducts	配線ダクトを開く
 Open demo project	デモプロジェクトを開く
@@ -2004,6 +2016,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	今回 OpenEC
 OpenECraft {} is skipped	OpenECraft {} はスキップされます
 OpenECraft {} is up to date	OpenECraft {} は最新です
 Opened {}	{} を開きました
+Opened {} as a copy: Save asks where to put the project	{} をコピーとして開きました: 「保存」でプロジェクトの保存先を指定します
 Opened {} from Vault (version {})	Vault から {} を開きました (バージョン {})
 Opened {} from the project server	プロジェクトサーバーから {} を開きました
 Opening angle of the door in the 3D view	3D ビューでのドアの開き角度
@@ -2448,6 +2461,7 @@ Report designer	レポートデザイナー
 Report name (page heading)	レポート名 (ページ見出し)
 Report with all harness wires	すべてのハーネス電線を含むレポート
 Representation	表示
+Representation type {}	表現タイプ {}
 Representation {} added to macro {}	表現 {} をマクロ {} に追加しました
 Representation {} of macro {} replaced	マクロ {1} の表現 {0} を置き換えました
 Requester	依頼者
@@ -2640,6 +2654,7 @@ Section properties	セクションのプロパティ
 Section properties…	セクションのプロパティ…
 Section {} is now section {}	セクション {} はセクション {} になりました
 Section, exploded view and dimensions below belong to view 1.	下の断面、分解図、寸法はビュー 1 に属します。
+Sections and favorites	セクションとお気に入り
 Sector	おうぎ形
 See-through PV modules	PVモジュールを透過表示
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	嵌合面から見た図。色はピンの電線とケーブル心線の色です。
@@ -2720,6 +2735,7 @@ Shortest profile	最短プロファイル
 Show	表示
 Show a row of buttons for the view settings at the top of the 3D view	3D ビューの上部に表示設定のボタン列を表示
 Show all enclosures side by side at their places in the room	すべてのエンクロージャーを室内の位置に並べて表示
+Show all sections	すべてのセクションを表示
 Show as list	一覧で表示
 Show as tiles	タイルで表示
 Show connection point designations	接続ポイントの名称を表示
@@ -2928,6 +2944,7 @@ Switches, push buttons and room thermostats	スイッチ、押しボタン、室
 Symbol editor	シンボルエディター
 Symbol table import failed: {}	シンボルテーブルのインポートに失敗しました: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	このページのシンボルと電線は描画されますが、評価されません (デバイス、接続、レポートは生成されません)。
+Symbols in the JSON export	JSON エクスポートのシンボル
 Symbols placed next get this device tag (contacts are numbered on)	次に配置するシンボルにこのデバイスタグが付きます (接点には続き番号が付きます)
 Symbols using it go back to their built-in definition	使用しているシンボルは組み込みの定義に戻ります
 Symbols using it keep their placed properties	使用しているシンボルは配置されたプロパティを保持します
@@ -2971,6 +2988,7 @@ Target folder	送信先フォルダ
 Target languages	ターゲット言語
 Target: {}	送信先: {}
 Task area on it	その上の作業領域
+Technical notes of the import	インポートの技術情報
 Tell me of new releases, install them when I say so	新しいリリースを知らせ、指示したときにインストールする
 Temperature rise at the roof against the middle (IEC/TR 60890)	中央部に対する天井部の温度上昇 (IEC/TR 60890)
 Template	テンプレート
@@ -3138,6 +3156,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	配置したシンボルの部品を割り当てられませんでした。
 The part picture is no longer in the symbol	部品画像はもうシンボルにありません
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
+The parts take the project symbols their functions name along, for projects that lack them	部品は、機能が使うプロジェクトのシンボルを、それがないプロジェクトのために含みます
 The plane C0 of its light distribution turns with it	その配光の C0 面も一緒に回転します
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー
@@ -3164,6 +3183,7 @@ The point's coordinates in the coordinate reference system	座標参照系での
 The post; its accessories are the table beams, rails and clamps	杭。付属品は架台の梁、レール、クランプです
 The pre-planning plugin is switched off	事前計画のプラグインがオフになっています
 The profile is not there any more	プロファイルはもう存在しません
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	プロジェクトを開いているプログラムは、まだこのコンピューターを許可していません: 変更はこのウィンドウにのみあり、送信されていません。このコンピューターが許可されるまで開いたままにするか、保存形式で変更を別の場所に保存してください。
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト) と、監視および手動設定できる入力、出力、変数
 The project changed since the search.	検索後にプロジェクトが変更されました。
 The project check	プロジェクトのチェック
@@ -3286,6 +3306,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	このプ
 This project has changed since the check	このプロジェクトはチェック後に変更されました
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	このプロジェクトは {1} のサブプロジェクト {0} です ({2} に切り出し)。作業が完了したら保存して、メインプロジェクトに挿入してください。
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	このプロジェクトは、テキストサイズが大文字の高さ (ISO 3098) になる前に作成されました。そのテキストは現在、約 11 % 大きく印刷されます。テキストサイズをどうしますか？
+This representation has no drawing to place	この表現には配置できる図面がありません
 This value is no longer followed	この値は追跡されなくなりました
 This value is set by hand	この値は手動で設定されています
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	このウィンドウには複数のプロジェクトのペインが表示されています: プロジェクトをメインウィンドウまたはプロジェクトのウィンドウにドロップしてください
@@ -3398,6 +3419,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	変数
 Variable of the program	プログラムの変数
 Variables	変数一覧
+Variant {}	バリアント {}
 Variant {} of macro {} replaced	マクロ {1} のバリアント {0} を置換しました
 Variant {} of macro {} saved	マクロ {1} のバリアント {0} を保存しました
 Vault	Vault
@@ -3548,6 +3570,7 @@ X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 Year	年
 Year of weather of {} read	{} の年間気象を読み込みました
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	コピーとして開くことができます: 元のファイルはそのまま残り、「保存」でプロジェクトの保存先を指定します。
 You may only view this project.	このプロジェクトは閲覧のみ可能です。
 You may only view {}: nothing can be copied into it.	{} は閲覧のみ可能です。ここには何もコピーできません。
 You may review this project: comments, markup and approvals, no other changes.	このプロジェクトはレビューのみ可能です: コメント、マークアップ、承認のみで、その他の変更はできません。
@@ -3729,6 +3752,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	ケーブル {} 本
 {} cables, {} %	ケーブル {} 本、{} %
 {} cannot be repaired from its backup.	{} はバックアップから修復できません。
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	元のファイルを横に保持できないため、{} をその場所で変換できません: {}。
 {} catalog parts added	{} 個のカタログ部品を追加しました
 {} cells changed	{} 個のセルを変更しました
 {} cells changed, {} problems: {}	{} 個のセルを変更しました。{} 件の問題: {}
@@ -3759,6 +3783,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} 個のデバイスを追加しました
 {} devices do not fit	{} 個のデバイスが適合しません
 {} devices get a new tag	{} 個のデバイスに新しいタグが付きます
+{} devices keep their structure, as their new tags are used already: {}	{} 台の機器は新しいタグが使用済みのため構造を維持します: {}
 {} devices placed, {} wires routed ({} m)	デバイス {} 個を配置、電線 {} 本を配線 ({} m)
 {} devices renamed	{} 個のデバイスの名前を変更しました
 {} differences to {}	{1} との相違点: {0} 件
@@ -3802,6 +3827,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	ディスクイメージに {} がありません
 {} is not in the parts database yet: import it, then drag it here	{} はまだ部品データベースにありません。インポートしてからここにドラッグしてください
 {} is not made for wall mounting: place it on a mounting rail	{} は壁取付用ではありません: 取付レールに配置してください
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	元のファイルを横に保持できないため、{} は上書きされません: {}。「名前を付けて保存」でプロジェクトを別の場所に保存してください
 {} is set off by hand; the next click lets it go	{} は手動でオフに設定されています。次のクリックで解放されます
 {} is set on by hand; the next click lets it go	{} は手動でオンに設定されています。次のクリックで解放されます
 {} items copied	{} 個のアイテムをコピーしました
@@ -3865,6 +3891,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} ページ、ユーザー：{}
 {} pages; their names start with {}	{} ページ、名前は {} で始まります
 {} parts added to the database	{} 個の部品をデータベースに追加しました
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} 個の部品は元のまま部品フォルダに移動できませんでした。元のデータは {} にあります。
 {} parts of the database updated – synchronize the project parts in parts management	データベースの部品 {} 個を更新しました – 部品管理でプロジェクト部品を同期してください
 {} parts of the network	ネットワークの部分 {} 個
 {} parts were not imported completely	{} 個の部品は完全にはインポートされませんでした
@@ -3906,7 +3933,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} 件の警告
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	その間に {} がプロジェクトサーバーで変更されました。入力した内容は保持されます。現在保存されている状態をコピーするには、もう一度コピーを作成してください。
 {} was imported into the parts database; its page no longer exists	{} を部品データベースにインポートしました。ページはもう存在しません
-{} was not opened: the original could not be kept.	{} は開かれませんでした: 元のファイルを保持できませんでした。
 {} was repaired. The files as they were: {}	{} を修復しました。元のファイル: {}
 {} was taken there and is now {}.	{} はコピー先で使われていたため {} になりました。
 {} was written without what another program changed, and the project stays where it was: {}	{} は別のプログラムによる変更を含まずに書き込まれ、プロジェクトは元の場所のままです: {}

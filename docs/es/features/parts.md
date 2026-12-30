@@ -42,6 +42,8 @@ lista las carpetas de artículos: una está activa, otra (un checkout de git, un
 compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
 empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una
 versión con carpetas de artículos traslada allí la base que guardaba una versión anterior.
+Los artículos que la carpeta no puede guardar tal como eran se nombran, y sus datos
+originales quedan en su archivo `not-moved.json`.
 Una carpeta de artículos se abre desde su índice de búsqueda (`.cache/parts-index.json`,
 reconstruido a partir de los archivos de artículos si falta): un archivo de artículo se
 lee cuando el artículo se muestra, se edita o se usa, así que una base grande se abre
@@ -209,12 +211,22 @@ rápido.
   *Predeterminado* marca la función con la que se coloca el artículo; sin marca se coloca la variante de símbolo
   predeterminada o, si no la hay, la primera función. **Establecer como predeterminada** en una variante de símbolo quita
   la marca, y una macro del fabricante va antes que todas. Las funciones abiertas de un dispositivo también se colocan
-  con sus símbolos; una variante de símbolo solo cuando el artículo ya se colocó en el proyecto. Un símbolo que el
-  proyecto no tiene, o uno con otro número de puntos de conexión, no se coloca: lo sustituye el integrado, y la
+  con sus símbolos; una variante de símbolo solo cuando el artículo ya se colocó en el proyecto. Un símbolo que no
+  tienen ni el proyecto ni el artículo, o uno con otro número de puntos de conexión, no se coloca: lo sustituye el integrado, y la
   comprobación `part_symbols` avisa del artículo y la función. Antes de eliminar un símbolo que nombran artículos, el
   editor de símbolos lista esos artículos. Los símbolos y la marca se mantienen al importar de nuevo
   el artículo o al actualizarlo desde el servidor de artículos. Columna CSV `Function symbols` (una matriz JSON de las
   claves, `*` antes de la de la función predeterminada). Comandos: `list_part_functions`, `set_part_function`.
+- **Símbolos que viajan con el artículo** (pestaña *Funciones*, *Símbolos en el artículo*): un artículo lleva una copia de
+  los símbolos de proyecto que nombra cuando se transfiere a la base de datos de artículos, se sube al servidor de
+  artículos o se exporta como JSON (*Extras* › *Símbolos en la exportación JSON*, activado al principio), y de ahí a las
+  carpetas de artículos y sus archivos ZIP. **Copiar los símbolos al artículo** lo hace en el momento. La pestaña muestra
+  de qué símbolo y en qué día se hizo cada copia; editar el símbolo del proyecto no cambia la copia, el artículo recibe
+  una nueva cuando vuelve a salir del proyecto. Un proyecto sin el símbolo recibe la copia con el artículo. Si tiene otro
+  dibujo bajo la misma clave, su símbolo se queda y la copia entra al lado con una clave nueva; **Colocar el artículo
+  con** toma entonces el símbolo del proyecto, o pone la copia en su lugar, mientras ningún símbolo colocado reciba otros
+  puntos de conexión. El CSV, el XML de EPLAN y las páginas copiadas no llevan los dibujos. Una copia que no se puede leer
+  o que es mayor que cualquier símbolo hecho aquí se omite. Comandos: `copy_part_symbols`, `use_part_symbols`.
 - **Variantes de símbolo** (pestaña *Gráficos*): los símbolos que una importación de EPLAN (EDZ, XML de artículos) dio
   al artículo, cada uno con su dibujo, clave, tipo de función, canal de PLC, avisos y colocaciones sin resolver.
   **Establecer como predeterminada** convierte una en la función principal, que se coloca cuando no se elige ninguna
@@ -483,6 +495,8 @@ Despliegue **Colocaciones sin resolver** en una variante de artículo para ver e
 Las variantes parciales se pueden inspeccionar y colocar. Se notifican los símbolos maestros que faltan, las propiedades no compatibles, los estados de marcador de posición y otros objetos no tratados. Los ajustes de capa incrustados, los grosores de pluma explícitos y los colores predefinidos se trasladan. Las paletas personalizadas, los patrones de trazos exactos y los rellenos pueden diferir de EPLAN. La reconstrucción automática del cableado de un proyecto EPLAN completo y la conversión de modelos 3D quedan fuera del decodificador 2D. La reimportación actualiza los gráficos no editados con extremos compatibles. Las ediciones locales y las geometrías de pin existentes tienen prioridad sobre una revisión en conflicto. La variante predeterminada y las retiradas de un artículo quedan como se eligieron (*Variantes de símbolo* en el editor de artículos).
 
 Las definiciones `user:eplan-lib:LIBRARY:NUMBER:VARIANT` no tienen que dibujarse a mano: `import_eplan_symbols --path <export.epj>` las lee de una exportación de proyecto (PXF) de EPLAN (reconocida por su contenido, sea cual sea la extensión del archivo), que contiene las bibliotecas de símbolos de los datos maestros del proyecto: los puntos de conexión (con sus direcciones) y la gráfica de cada variante. También lee la exportación de una sola biblioteca de símbolos (`.esl`, *Datos maestros › Símbolos › Exportar* en EPLAN), nombrada por su raíz; una exportación de proyecto guardada sin sus datos maestros enumera las bibliotecas sin sus símbolos. `--symbols` indica los símbolos que se leerán (`IEC_symbol/20/0`, o `IEC_symbol/20` para todas las variantes); sin ello, la herramienta lee los maestros que las macros de sus artículos no pudieron asignar y de los que el proyecto no tiene definición, de modo que las definiciones dibujadas o corregidas a mano se conservan; `--refresh` vuelve a leer también las definiciones del proyecto. Una definición con la misma clave se sustituye, de modo que un símbolo de biblioteca modificado se actualiza, y el resultado lista las claves sustituidas. La misma importación es el comando `import_eplan_symbol_definitions` del plugin de dibujo, que toma el texto de la exportación (`xml`). Solo se analizan los símbolos pedidos, por lo que una exportación grande se lee en segundos. Las macros de ventana y los artículos importados antes conservan sus colocaciones sin resolver: impórtelos de nuevo para asignarlos con las nuevas definiciones.
+
+En el editor, *Importar biblioteca de símbolos…* y un archivo `.esl` soltado muestran los símbolos de la exportación en la vista previa de importación, una fila por símbolo con todas sus variantes. Marque los símbolos que necesita el proyecto (una biblioteca contiene miles) y aplique: se añaden en un solo paso de deshacer. Cuando hay artículos del proyecto que esperan símbolos del archivo, al principio solo están marcados estos. Una definición que el proyecto ya tiene se queda como está, y la vista previa cuenta las que están dibujadas de otra forma en el archivo. `import_into --path <library.esl> --dry_run false` añade todos los símbolos de la exportación en la línea de comandos.
 
 En el escritorio, el editor toma estas definiciones por sí mismo de una carpeta con tales exportaciones de bibliotecas de símbolos: *Ajustes › General › Bibliotecas de símbolos de EPLAN › Elegir carpeta…* (o la misma fila en el diálogo *Importación de artículos*). Una importación de un archivo EDZ, un archivo de artículos o una macro de ventana añade entonces al proyecto, desde esa carpeta, las definiciones que faltan a sus macros. OpenECraft no incluye bibliotecas de símbolos de EPLAN; la carpeta contiene las exportaciones de su propio EPLAN, y `parts_import --master_data <carpeta>` hace lo mismo en la línea de comandos.
 

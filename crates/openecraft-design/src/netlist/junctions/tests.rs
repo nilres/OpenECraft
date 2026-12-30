@@ -32,6 +32,13 @@ fn tee(prj: &mut Project, page: usize, pos: P, dir: TeeDir, variant: u8) -> u64 
     id
 }
 
+/// The project as it is and with the drawn targets of its wires (`Explicit junctions`).
+fn both_modes(prj: Project) -> [Project; 2] {
+    let mut traced = prj.clone();
+    traced.pages.iter_mut().flat_map(|pg| &mut pg.wires).for_each(|w| w.explicit_junctions = Some(true));
+    [prj, traced]
+}
+
 /// The connections as (source, target) designations in their order.
 fn pairs(prj: &Project) -> Vec<(String, String)> {
     let nl = Netlist::build(prj, true);
@@ -322,10 +329,12 @@ fn a_junction_whose_source_is_a_wire_end_joins_its_targets() {
         let mut prj = three_devices();
         prj.pages[0].symbols.retain(|s| s.tag != gone);
         tee(&mut prj, 0, p(100.0, 60.0), TeeDir::Down, variant);
-        let got: BTreeSet<String> = pairs(&prj).into_iter().flat_map(|(a, b)| [a, b]).collect();
-        assert_eq!(pairs(&prj).len(), 1, "variant {variant} without {gone}");
-        assert_eq!(got, left.map(String::from).into(), "variant {variant} without {gone}");
-        assert!(problems(&prj, &Netlist::build(&prj, false)).is_empty());
+        for prj in both_modes(prj) {
+            let got: BTreeSet<String> = pairs(&prj).into_iter().flat_map(|(a, b)| [a, b]).collect();
+            assert_eq!(pairs(&prj).len(), 1, "variant {variant} without {gone}");
+            assert_eq!(got, left.map(String::from).into(), "variant {variant} without {gone}");
+            assert!(problems(&prj, &Netlist::build(&prj, false)).is_empty());
+        }
     }
 }
 
@@ -349,8 +358,10 @@ fn a_junction_without_a_source_hands_its_other_target_on() {
     // source is a wire end, so the wire from -K3 goes on to -K5.
     let mut prj = two_junctions(3, 1);
     prj.pages[0].symbols.retain(|s| s.tag != "-K4");
-    let got: BTreeSet<(String, String)> = pairs(&prj).into_iter().collect();
-    assert_eq!(got, BTreeSet::from([pair("-K3:A1", "-K1:A1"), pair("-K3:A1", "-K5:A1")]));
+    for prj in both_modes(prj) {
+        let got: BTreeSet<(String, String)> = pairs(&prj).into_iter().collect();
+        assert_eq!(got, BTreeSet::from([pair("-K3:A1", "-K1:A1"), pair("-K3:A1", "-K5:A1")]));
+    }
 }
 
 #[test]
@@ -377,12 +388,14 @@ fn a_junction_without_a_source_joins_two_groups_with_one_wire() {
     tee(&mut prj, 0, p(100.0, 60.0), TeeDir::Down, 2);
     tee(&mut prj, 0, p(140.0, 60.0), TeeDir::Up, 3);
     tee(&mut prj, 0, p(180.0, 60.0), TeeDir::Down, 1);
-    let got = pairs(&prj);
-    assert_eq!(got.len(), 3, "{got:?}");
-    let devices: BTreeSet<&str> = got.iter().flat_map(|(a, b)| [a.as_str(), b.as_str()]).collect();
-    assert_eq!(devices, BTreeSet::from(["-K1:A1", "-K2:A1", "-K3:A1", "-K4:A1"]));
-    let msgs: Vec<String> = problems(&prj, &Netlist::build(&prj, false)).into_iter().map(|i| i.message()).collect();
-    assert!(msgs.iter().all(|m| !m.contains("in a loop")), "{msgs:?}");
+    for prj in both_modes(prj) {
+        let got = pairs(&prj);
+        assert_eq!(got.len(), 3, "{got:?}");
+        let devices: BTreeSet<&str> = got.iter().flat_map(|(a, b)| [a.as_str(), b.as_str()]).collect();
+        assert_eq!(devices, BTreeSet::from(["-K1:A1", "-K2:A1", "-K3:A1", "-K4:A1"]));
+        let msgs: Vec<String> = problems(&prj, &Netlist::build(&prj, false)).into_iter().map(|i| i.message()).collect();
+        assert!(msgs.iter().all(|m| !m.contains("in a loop")), "{msgs:?}");
+    }
 }
 
 #[test]
@@ -685,14 +698,109 @@ fn arrows_over_three_pages(names: [&str; 2], chained: bool) -> Project {
 
 #[test]
 fn arrows_of_one_name_on_three_pages_give_each_device_one_wire() {
-    for (names, chained) in [(["A", "A"], false), (["A", "A"], true), (["A", "B"], false), (["A", "B"], true)] {
-        let prj = arrows_over_three_pages(names, chained);
+    for (names, chained, policy) in [(["A", "A"], false), (["A", "A"], true), (["A", "B"], false), (["A", "B"], true)].into_iter().flat_map(|(names, chained)| ["", "wires", "page"].map(|policy| (names, chained, policy))) {
+        let mut prj = arrows_over_three_pages(names, chained);
+        // #2696: the drawn targets of explicit wires and pages gave 9 and 10 connections.
+        match policy {
+            "wires" => prj.pages.iter_mut().flat_map(|pg| &mut pg.wires).for_each(|w| w.explicit_junctions = Some(true)),
+            "page" => prj.pages[1].values.set_use_drawn_wire_targets(true),
+            _ => {}
+        }
         let got = pairs(&prj);
-        assert_eq!(got.len(), 5, "{names:?} {chained} {got:?}");
+        assert_eq!(got.len(), 5, "{names:?} {chained} {policy} {got:?}");
         let devices: BTreeSet<&str> = got.iter().flat_map(|(a, b)| [a.as_str(), b.as_str()]).collect();
-        assert_eq!(devices.len(), 6, "{names:?} {chained} {got:?}");
-        assert!(got.iter().all(|(a, b)| a == "-K1:A1" || b == "-K1:A1"), "-K1 feeds all of them: {names:?} {chained} {got:?}");
+        assert_eq!(devices.len(), 6, "{names:?} {chained} {policy} {got:?}");
+        assert!(got.iter().all(|(a, b)| a == "-K1:A1" || b == "-K1:A1"), "-K1 feeds all of them: {names:?} {chained} {policy} {got:?}");
         let msgs: Vec<String> = problems(&prj, &Netlist::build(&prj, false)).into_iter().map(|i| i.message()).collect();
-        assert!(msgs.iter().all(|m| !m.contains("in a loop")), "{names:?} {chained} {msgs:?}");
+        assert!(msgs.iter().all(|m| !m.contains("in a loop")), "{names:?} {chained} {policy} {msgs:?}");
+    }
+}
+
+/// The search before it kept what it had found: every way on its own. The answers [`Ctx::beyond`] has to give.
+fn every_way(ctx: &Ctx, k: usize, arm: TeeDir, over: bool, path: &mut Vec<usize>, out: &mut Vec<(PinRef, bool)>) {
+    let Some(&c) = ctx.port_comp.get(&(k, arm)) else { return };
+    if let Some(pins) = ctx.pins_of.get(&c) {
+        if out.iter().all(|x| x.0 != pins[0]) {
+            out.push((pins[0], over));
+        }
+        return;
+    }
+    for &(k2, arm2) in ctx.ports_of.get(&c).into_iter().flatten() {
+        if k2 == k || path.contains(&k2) {
+            continue;
+        }
+        path.push(k2);
+        let handed = ctx.sourceless[k2] || (ctx.is_source(k, arm) && ctx.is_source(k2, arm2) && ctx.fed.contains(&c));
+        for on in ctx.linked(k2, arm2) {
+            every_way(ctx, k2, on, over || handed, path, out);
+        }
+        path.pop();
+    }
+}
+
+/// T-junctions whose arms lie on the wires `comps` (three for each), with a device on each of the wires `devices`.
+fn net_of<'a>(tees: &'a [(usize, &'a Junction)], comps: &[usize], devices: &[usize]) -> Ctx<'a> {
+    let (mut port_comp, mut ports_of) = (HashMap::new(), HashMap::<usize, Vec<(usize, TeeDir)>>::new());
+    for (k, (_, j)) in tees.iter().enumerate() {
+        for (i, arm) in j.arms().into_iter().enumerate() {
+            port_comp.insert((k, arm), comps[3 * k + i]);
+            ports_of.entry(comps[3 * k + i]).or_default().push((k, arm));
+        }
+    }
+    let pins_of = devices.iter().map(|&c| (c, vec![PinRef { page: 0, sym: c, pin: 0 }])).collect();
+    Ctx::new(tees, port_comp, ports_of, pins_of)
+}
+
+#[test]
+fn a_kept_search_finds_what_every_way_on_its_own_finds() {
+    let mut x = 7u64;
+    let mut next = |n: usize| {
+        x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (x >> 33) as usize % n
+    };
+    let (mut rings, mut met) = (0, 0);
+    for _ in 0..3000 {
+        let n = 2 + next(6);
+        let junctions: Vec<Junction> = (0..n).map(|_| Junction { variant: next(4) as u8, ..Default::default() }).collect();
+        let tees: Vec<(usize, &Junction)> = junctions.iter().map(|j| (0, j)).collect();
+        let wires = 3 + next(2 * n);
+        let comps: Vec<usize> = (0..3 * n).map(|_| next(wires)).collect();
+        let devices: Vec<usize> = (0..wires).filter(|_| next(3) == 0).collect();
+        let ctx = net_of(&tees, &comps, &devices);
+        for (k, j) in junctions.iter().enumerate() {
+            for arm in j.arms() {
+                let mut all = Vec::new();
+                every_way(&ctx, k, arm, false, &mut vec![k], &mut all);
+                assert_eq!(ctx.beyond(k, arm), all, "{comps:?} {devices:?} {k} {arm:?}");
+                met += all.len();
+                rings += usize::from(all.len() > 1);
+            }
+        }
+    }
+    assert!(met > 1000 && rings > 100, "{met} devices, {rings} searches with several");
+}
+
+#[test]
+fn meshed_junctions_end_and_leave_no_device_out() {
+    // Pairs of junctions side by side, each pair between two wires: the ways double with every pair. The arms of a
+    // junction are its source and two targets; a device on the first wire feeds them, one is on the last wire.
+    for n in [1, 3, 40] {
+        let junctions = vec![Junction::default(); 2 * n];
+        let tees: Vec<(usize, &Junction)> = junctions.iter().map(|j| (0, j)).collect();
+        let comps: Vec<usize> = (0..2 * n).flat_map(|k| [k / 2, k / 2 + 1, k / 2 + 1]).collect();
+        let ctx = net_of(&tees, &comps, &[0, n]);
+        let target = junctions[0].arms()[1];
+        let found = ctx.beyond(0, target);
+        let mut wires: Vec<u64> = found.iter().map(|(p, _)| p.sym as u64).collect();
+        wires.sort_unstable();
+        assert_eq!(wires, if n == 1 { vec![1] } else { vec![0, n as u64] }, "{n} pairs");
+        if n < 10 {
+            let mut all = Vec::new();
+            every_way(&ctx, 0, target, false, &mut vec![0], &mut all);
+            assert_eq!(found, all, "{n} pairs");
+        }
+        let mut search = Beyond { path: vec![0], whole: HashSet::new(), left: ctx.within_reach(0, target), found: Vec::new(), steps: 0 };
+        ctx.follow(0, target, false, &mut search);
+        assert!(search.steps <= MAX_STEPS, "{} steps for {n} pairs", search.steps);
     }
 }
