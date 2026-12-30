@@ -33,7 +33,7 @@ fn drawn(prj: &Project) -> Vec<Connection> {
 }
 
 fn rated(mut prj: Project, volts: &str) -> CableVoltage {
-    prj.cables[0].values.insert(PROPERTY.into(), volts.into());
+    prj.put_cable_value("-W1", PROPERTY, volts);
     cables(&prj, &drawn(&prj)).remove(0)
 }
 
@@ -88,15 +88,50 @@ fn the_part_gives_the_rated_voltage_where_none_is_entered() {
     let part = |number: &str, voltage: &str| Part { number: number.into(), group: "Cables".into(), voltage: voltage.into(), ..Default::default() };
     prj.parts.push(part("P1", "300/500 V"));
     prj.cables[0].part = "P1".into();
-    assert_eq!(rating(&prj, &prj.cables[0]), ("300/500 V", true));
+    let entered = |prj: &Project| {
+        let (text, of_part) = rating(prj, &prj.cables[0]);
+        (text.into_owned(), of_part)
+    };
+    let (of_part, own) = (("300/500 V".to_string(), true), ("48 V".to_string(), false));
+    assert_eq!(entered(&prj), of_part);
     assert_eq!(cables(&prj, &drawn(&prj))[0].status(), Status::Pass);
-    prj.cables[0].values.insert(PROPERTY.into(), "48 V".into());
-    assert_eq!(rating(&prj, &prj.cables[0]), ("48 V", false));
+    prj.put_cable_value("-W1", PROPERTY, "48 V");
+    assert_eq!(entered(&prj), own);
     // Another part: its voltage counts, not the one entered for the cable before.
-    openecraft_core::ops::apply_cable_part(&mut prj.cables[0], &part("P2", ""));
-    assert!(prj.cables[0].values.contains_key(PROPERTY), "the part states none");
-    openecraft_core::ops::apply_cable_part(&mut prj.cables[0], &part("P1", "300/500 V"));
-    assert_eq!(rating(&prj, &prj.cables[0]), ("300/500 V", true));
+    openecraft_core::ops::apply_project_cable_part(&mut prj, 0, &part("P2", ""));
+    assert_eq!(entered(&prj), own, "the part states none");
+    openecraft_core::ops::apply_project_cable_part(&mut prj, 0, &part("P1", "300/500 V"));
+    assert_eq!(entered(&prj), of_part);
+}
+
+/// The value entered counts however it was entered, and after the project was saved and opened; one an earlier version
+/// left in the map of the cable, which opening moves to the property rows, too.
+#[test]
+fn the_voltage_entered_counts_after_saving_and_opening() {
+    use openecraft_core::properties::{get, set, Object};
+    let mut prj = cable(&["L1"], "400 V AC");
+    prj.parts.push(Part { number: "P1".into(), group: "Cables".into(), voltage: "300/500 V".into(), ..Default::default() });
+    prj.cables[0].part = "P1".into();
+    let object = Object::Cable("-W1".into());
+    let in_properties = { let mut p = prj.clone(); set(&mut p, &object, PROPERTY, "300 V").unwrap(); p };
+    let in_the_map = { let mut p = prj.clone(); p.cables[0].values.insert(PROPERTY.into(), "300 V".into()); p };
+    for (how, prj) in [("properties", in_properties), ("map", in_the_map)] {
+        let (opened, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&prj).unwrap()).unwrap();
+        assert!(!opened.cables[0].values.contains_key(PROPERTY), "{how}: a row");
+        for prj in [&prj, &opened] {
+            let c = cables(prj, &drawn(prj)).remove(0);
+            assert_eq!((c.text.as_str(), c.of_part, c.status()), ("300 V", false, Status::Fail), "{how}");
+            assert_eq!(get(prj, &object, PROPERTY), "300 V", "{how}");
+        }
+        // Cleared, or with another part, the voltage of the part counts again.
+        let mut cleared = opened.clone();
+        cleared.put_cable_value("-W1", PROPERTY, "");
+        assert_eq!(cables(&cleared, &drawn(&cleared))[0].status(), Status::Pass, "{how}");
+        let mut other = opened;
+        let part = other.parts.iter().find(|p| p.number == "P1").unwrap().clone();
+        openecraft_core::ops::apply_project_cable_part(&mut other, 0, &part);
+        assert_eq!(cables(&other, &drawn(&other))[0].status(), Status::Pass, "{how}");
+    }
 }
 
 #[test]
@@ -105,10 +140,10 @@ fn the_check_reports_a_voltage_too_high_and_what_it_cannot_compare() {
     let found = |prj: &Project| -> Vec<(Severity, String)> { problems(prj, &drawn(prj)).iter().map(|i| (i.severity, i.message())).collect() };
     let open = found(&prj);
     assert!(open.len() == 1 && open[0].0 == Severity::Info && open[0].1.ends_with(": -W1"), "{open:?}");
-    prj.cables[0].values.insert(PROPERTY.into(), "300 V".into());
+    prj.put_cable_value("-W1", PROPERTY, "300 V");
     assert_eq!(found(&prj), [(Severity::Error, "-W1: rated voltage 300 V, its connections carry 400 V".to_string())]);
     assert!(problems(&prj, &drawn(&prj))[0].target.is_some());
-    prj.cables[0].values.insert(PROPERTY.into(), "300/500 V".into());
+    prj.put_cable_value("-W1", PROPERTY, "300/500 V");
     assert!(found(&prj).is_empty());
     // A cable without a connection carries nothing.
     prj.cables.push(Cable { id: 900, tag: "-W9".into(), ..Default::default() });

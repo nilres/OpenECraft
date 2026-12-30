@@ -88,6 +88,8 @@ pub enum Step {
     Rename(u64, String),
     /// Gives the cable of the row and the id the cores typed.
     Cores(usize, u64, String),
+    /// Gives the cable of the row and the id the rated voltage typed; empty: that of its part.
+    Voltage(usize, u64, String),
     /// Gives the cable of the row and the id the part (and its type, cores and cross-section).
     Pick(usize, u64, Box<Part>),
 }
@@ -100,18 +102,15 @@ struct PartChoices<'a> {
     no_new: Option<&'a str>,
 }
 
-/// The rated voltage entered at the cable; without one that of its part shows faintly.
-fn rated_voltage(ui: &mut egui::Ui, c: &mut Cable, prj: &Project) {
-    let mut text = c.values.get(cable_voltage::PROPERTY).cloned().unwrap_or_default();
-    let of_part = if text.is_empty() { cable_voltage::rating(prj, c).0 } else { "" };
-    let field = egui::TextEdit::singleline(&mut text).hint_text(of_part);
-    if ui.add_sized([80.0, ui.spacing().interact_size.y], field).on_hover_text(tr("Rated voltage of the cable where it is not that of its part, e.g. 300/500 V; empty: that of the part")).changed() {
-        if text.trim().is_empty() {
-            c.values.remove(cable_voltage::PROPERTY);
-        } else {
-            c.values.insert(cable_voltage::PROPERTY.into(), text);
-        }
-    }
+/// The rated voltage entered at the cable; without one that of its part shows faintly. The text typed, when the field is left.
+fn rated_voltage(ui: &mut egui::Ui, c: &Cable, prj: &Project) -> Option<String> {
+    let (text, of_part) = cable_voltage::rating(prj, c);
+    let (now, hint) = if of_part { ("", &*text) } else { (&*text, "") };
+    let key = ui.make_persistent_id(("cable_voltage", c.id, c.tag.as_str()));
+    typed(ui, key, now, |ui, typed| {
+        let field = egui::TextEdit::singleline(typed).id(key).hint_text(hint);
+        ui.add_sized([80.0, ui.spacing().interact_size.y], field).on_hover_text(tr("Rated voltage of the cable where it is not that of its part, e.g. 300/500 V; empty: that of the part"))
+    })
 }
 
 /// The cells of the cable `c` in the row `i` whose data may change, from its type to its description.
@@ -127,7 +126,9 @@ fn cable_fields(ui: &mut egui::Ui, i: usize, c: &mut Cable, sections: &[Arc<Read
         steps.push(Step::Cores(i, c.id, text));
     }
     ui.add_sized([70.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut c.cross_section));
-    rated_voltage(ui, c, choices.prj);
+    if let Some(text) = rated_voltage(ui, c, choices.prj) {
+        steps.push(Step::Voltage(i, c.id, text));
+    }
     let unit = choices.prj.wire_settings.cable_length_unit;
     let mut length = unit.from_metres(c.length);
     if super::forms_ui::drag(ui, &mut length, |d| d.speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(format!(" {}", unit.key()))).changed() {
@@ -203,7 +204,7 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, sections: &[Arc<Re
                         }
                     });
                     if let Some(why) = row {
-                        for text in [c.cable_type.as_str(), c.bus.map_or("–", |b| b.title()), &c.cores, &c.cross_section, cable_voltage::rating(choices.prj, c).0, &format!("{} {}", choices.prj.wire_settings.cable_length_unit.from_metres(c.length), choices.prj.wire_settings.cable_length_unit.key()), &c.part, &c.description] {
+                        for text in [c.cable_type.as_str(), c.bus.map_or("–", |b| b.title()), &c.cores, &c.cross_section, &cable_voltage::rating(choices.prj, c).0, &format!("{} {}", choices.prj.wire_settings.cable_length_unit.from_metres(c.length), choices.prj.wire_settings.cable_length_unit.key()), &c.part, &c.description] {
                             ui.label(text).on_hover_text(why);
                         }
                     } else {
@@ -285,6 +286,12 @@ pub fn cables_step(session: &mut Session, parts_db: &PartsDb, step: Step) -> Res
         Step::Cores(i, id, text) => edit_copy(session, "set_cable", |prj| match row(prj, i, id) {
             Some(i) => openecraft_core::cabledef::set_cores(prj, i, &text).map(|_| ()),
             None => Ok(()),
+        }),
+        Step::Voltage(i, id, text) => edit_copy(session, "set_cable", |prj| {
+            if let Some(tag) = row(prj, i, id).map(|i| prj.cables[i].tag.clone()) {
+                prj.put_cable_value(&tag, cable_voltage::PROPERTY, text.trim());
+            }
+            Ok(())
         }),
         Step::Pick(i, id, part) => edit_copy(session, "apply_cable_part", |prj| {
             if let Some(i) = row(prj, i, id) {

@@ -2060,6 +2060,10 @@ fn the_rated_voltage_of_a_cable_is_set_and_compared() {
     assert_eq!(set["rated_voltage"], "12 V");
     let low = of(&mut s);
     assert_eq!((&low["rated_v"], &low["of_part"], &low["status"]), (&json!(12.0), &json!(false), &json!("fail")), "{low}");
+    // Saved and opened it is the same.
+    let mut opened = demo();
+    *opened.project_mut().unwrap() = openecraft_core::storage::join(&openecraft_core::storage::split(s.project().unwrap()).unwrap()).unwrap().0;
+    assert_eq!(of(&mut opened), low);
     assert!(run(&mut s, "set_cable", json!({ "cable": "-W1", "voltage": "much" })).unwrap_err().contains("much"));
     run(&mut s, "set_cable", json!({ "cable": "-W1", "voltage": "" })).unwrap();
     assert_eq!(of(&mut s), before);

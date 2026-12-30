@@ -4,6 +4,7 @@ use crate::model::*;
 use crate::netlist::Connection;
 use crate::potentials::{level, Level};
 use crate::units::{cable_rating, parse_voltage};
+use std::borrow::Cow;
 use std::collections::{BTreeSet, HashMap};
 
 /// Property of a cable: its rated voltage where it is not that of its part.
@@ -67,12 +68,12 @@ impl CableVoltage {
 }
 
 /// The rated voltage of a cable as written, and whether it is that of its part.
-pub fn rating<'a>(prj: &'a Project, c: &'a Cable) -> (&'a str, bool) {
-    match c.values.get(PROPERTY).map(|t| t.trim()).filter(|t| !t.is_empty()) {
-        Some(own) => (own, false),
+pub fn rating<'a>(prj: &'a Project, c: &'a Cable) -> (Cow<'a, str>, bool) {
+    match c.own(prj, PROPERTY).filter(|t| !t.trim().is_empty()) {
+        Some(own) => (own.trim().to_string().into(), false),
         None => {
             let part = prj.parts.iter().find(|p| !c.part.is_empty() && p.number == c.part).map_or("", |p| p.voltage.trim());
-            (part, !part.is_empty())
+            (part.into(), !part.is_empty())
         }
     }
 }
@@ -125,7 +126,7 @@ pub fn cables(prj: &Project, conns: &[Connection]) -> Vec<CableVoltage> {
     prj.cables.iter().filter(|c| c.media.is_cable()).map(|c| {
         let (text, of_part) = rating(prj, c);
         let carried = of.get(c.tag.as_str()).map(|on| carried(prj, on)).unwrap_or_default();
-        CableVoltage { cable: c.id, tag: c.tag.clone(), text: text.into(), of_part, rated: cable_rating(text), carried }
+        CableVoltage { cable: c.id, tag: c.tag.clone(), rated: cable_rating(&text), text: text.into(), of_part, carried }
     }).collect()
 }
 

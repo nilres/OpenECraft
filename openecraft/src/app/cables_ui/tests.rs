@@ -275,3 +275,20 @@ fn cores_typed_as_a_notation_are_one_step() {
     carried.sort_unstable();
     assert!(carried.iter().all(|n| ["1", "2", "3", "GNYE"].contains(n)), "{carried:?}");
 }
+
+/// The rated voltage typed in the row is the property of the cable: the Properties pane shows it, and the row what is entered there.
+#[test]
+fn the_rated_voltage_of_a_row_is_the_property_of_the_cable() {
+    use openecraft_core::cable_voltage::{rating, PROPERTY};
+    use openecraft_core::properties::{get, Object};
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let i = session.prj.cables.iter().position(|c| c.tag == "-W1").unwrap();
+    let id = session.prj.cables[i].id;
+    let shown = |s: &Session| (get(&s.prj, &Object::Cable("-W1".into()), PROPERTY), rating(&s.prj, cable(s, "-W1")).0.into_owned());
+    let before = shown(&session);
+    one_step_of_any_name(&mut session, |s| cables_step(s, &PartsDb::default(), Step::Voltage(i, id, " 300 V ".into()))).unwrap();
+    assert_eq!(shown(&session), ("300 V".to_string(), "300 V".to_string()));
+    assert!(cable(&session, "-W1").values.is_empty(), "a row, as opening leaves it");
+    one_step_of_any_name(&mut session, |s| cables_step(s, &PartsDb::default(), Step::Voltage(i, id, String::new()))).unwrap();
+    assert_eq!(shown(&session), before);
+}
