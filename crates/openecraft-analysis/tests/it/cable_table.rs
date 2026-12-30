@@ -63,7 +63,7 @@ fn placed(c: &Circuit, seed: usize) -> Option<Project> {
         (ids[i], pin.to_string())
     };
     // The other side of a terminal has no designation of its own: named for the drawing, then as it was.
-    let terminals: Vec<usize> = (0..k.prj.pages[0].symbols.len()).filter(|&i| k.prj.pages[0].symbols[i].sym == "term").collect();
+    let terminals: Vec<usize> = (0..k.prj.pages[0].symbols.len()).filter(|&i| ["term", "term_disc"].contains(&k.prj.pages[0].symbols[i].sym.as_str())).collect();
     terminals.iter().for_each(|&i| k.prj.pages[0].symbols[i].pins[1] = "~".into());
     for wire in &c.wires {
         let f: Vec<&str> = wire.split(' ').collect();
