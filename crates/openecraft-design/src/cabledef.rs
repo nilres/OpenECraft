@@ -55,11 +55,27 @@ pub fn numbered_cores(n: usize, pe: bool) -> String {
 /// The most cores a notation gives.
 const MAX_CORES: usize = 1000;
 
+/// `4G 1.5` and `4 G 1.5` without the blanks around the G. `None` where there are none or no size follows: `1G 2G` and
+/// `1 G 2` are designations.
+fn closed_up(text: &str) -> Option<String> {
+    let len = text.chars().take_while(char::is_ascii_digit).count();
+    let (count, rest) = text.split_at(len);
+    let after = rest.trim_start().strip_prefix(['G', 'g'])?;
+    let (apart, size) = (rest.starts_with(' '), after.trim_start());
+    let (value, unit) = size.split_at(size.chars().take_while(|c| c.is_ascii_digit() || matches!(c, '.' | ',')).count());
+    let unit = unit.trim().to_ascii_lowercase();
+    let is_size = !value.is_empty() && matches!(unit.as_str(), "" | "mm²" | "mm2" | "mm^2" | "qmm" | "awg") && (!apart || !unit.is_empty() || value.contains(['.', ',']));
+    (len > 0 && (apart || after.starts_with(' ')) && is_size).then(|| format!("{count}G{size}"))
+}
+
 /// The cores and the cross-section of a cable written as `4x1.5`, `4G1.5` (one of them the
 /// protective conductor), `2x2x0.5` (pairs), `4x14 AWG` or `4G` (no cross-section given). `None`
 /// for a list of core designations, an error for a notation that gives no cable.
 pub fn core_notation(text: &str) -> Result<Option<(String, String)>, String> {
     let text = text.trim();
+    if let Some(closed) = closed_up(text) {
+        return core_notation(&closed);
+    }
     let number = |s: &str| s.chars().take_while(char::is_ascii_digit).count();
     let len = number(text);
     let (count, rest) = text.split_at(len);
