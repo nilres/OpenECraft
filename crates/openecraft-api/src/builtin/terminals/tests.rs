@@ -1146,6 +1146,46 @@ fn an_area_has_a_part_of_its_own() {
     step(&p, &prj, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0]], "main": false }), true, &[]);
 }
 
+/// What stands on the rail of a strip is in the bill of parts, also with its terminals on no page yet and without a part
+/// of the strip itself.
+#[test]
+fn the_material_on_the_rail_is_in_the_bill_of_parts() {
+    use openecraft_core::{bill, index::Index};
+    let own = ("set_terminal_part", json!({ "strip": "-X9", "whole_strip": true, "part": "GEN.TB-2.5" }));
+    let one = ("set_terminal_part", json!({ "strip": "-X9", "terminals": "1", "part": "GEN.TB-2.5" }));
+    let accessory = ("add_strip_accessory", json!({ "strip": "-X9", "part": "GEN.EB-35", "terminal": "1" }));
+    let area = ("set_area_part", json!({ "strip": "-X9", "part": "GEN.TB-2.5" }));
+    for placed in [false, true] {
+        for steps in [vec![&own], vec![&one], vec![&accessory], vec![&area], vec![&own, &accessory], vec![&area, &accessory]] {
+            let mut s = demo_session();
+            if placed {
+                (0..3).for_each(|i| drop(run(&mut s, "place_symbol", json!({ "page": "2", "symbol": "term", "x": 40 + 20 * i, "y": 200, "tag": "-X9", "label": (i + 1).to_string() })).unwrap()));
+            } else {
+                run(&mut s, "generate_terminals", json!({ "strip": "-X9", "designations": "1", "count": 3 })).unwrap();
+            }
+            for (name, args) in &steps {
+                let mut args = args.clone();
+                if *name == "set_area_part" {
+                    args["id"] = json!(strips::all_terminals(s.project().unwrap(), "-X9")[0].id);
+                }
+                run(&mut s, name, args).unwrap();
+            }
+            let strip = run(&mut s, "get_strip", json!({ "strip": "-X9" })).unwrap();
+            let mut on_rail: Vec<&str> = strip["rail"].as_array().unwrap().iter().filter_map(|e| e["part"].as_str()).filter(|p| !p.is_empty()).collect();
+            on_rail.sort_unstable();
+            let all = run(&mut s, "list_strips", json!({})).unwrap();
+            let counted = all.as_array().unwrap().iter().find(|x| x["strip"] == "-X9").unwrap();
+            let prj = s.project().unwrap();
+            let rows = bill::bill_of_parts(prj, &Index::build(prj), bill::Scope::Devices(&["-X9".to_string()]));
+            let mut listed: Vec<&str> = rows.iter().flat_map(|r| std::iter::repeat_n(r.part.as_str(), r.quantity as usize)).collect();
+            listed.sort_unstable();
+            assert!(!on_rail.is_empty());
+            assert_eq!(counted["terminals"], 3, "on no page yet they are terminals of the strip too");
+            assert_eq!(listed, on_rail, "placed: {placed}, {steps:?}");
+        }
+    }
+}
+
 /// Roadmap F08.9: a terminal drawn once more on a schematic page is a piece of it; the strip has one terminal.
 #[test]
 fn a_terminal_drawn_once_more_is_a_piece_of_it() {
