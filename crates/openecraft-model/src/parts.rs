@@ -912,7 +912,7 @@ pub fn placed_kinds(prj: &Project) -> std::collections::HashMap<&str, Vec<FnKind
 }
 
 /// The kind of function a placed symbol counts as for the templates of the parts: for a device function or a contact that
-/// of the definition assigned to it, else that of its symbol ([`crate::functions::kind_of`]). The others follow from their
+/// of the definition assigned to it, else that of its symbol ([`crate::model::functions::kind_of`]). The others follow from their
 /// symbol: a PLC point can be made another one, a representation in a single line is no function. `None` for a PLC card,
 /// whose channels are the functions.
 fn placed_kind(prj: &Project, s: &crate::model::SymbolInst) -> Option<FnKind> {
@@ -921,7 +921,7 @@ fn placed_kind(prj: &Project, s: &crate::model::SymbolInst) -> Option<FnKind> {
         return None;
     }
     let of_device = matches!(def.func, Func::Main { .. } | Func::Auxiliary | Func::Aux(_));
-    let kind = if of_device { crate::functions::kind_of(prj, s) } else { prj.symbol_kind(&s.sym) };
+    let kind = if of_device { crate::model::functions::kind_of(prj, s) } else { prj.symbol_kind(&s.sym) };
     kind.or_else(|| {
         if let Some(input) = def.analog_input() {
             return Some(if input { FnKind::PlcAnalogInput } else { FnKind::PlcAnalogOutput });
