@@ -617,6 +617,39 @@ pub fn option_rows(prj: &Project, text: &str, state: Option<bool>) -> Vec<(Strin
     groups
 }
 
+/// The rows of the sections of the option `o`, below its own; `here` are the objects of the open page.
+fn section_rows(ui: &mut egui::Ui, st: &mut ProjectsUi, o: &options::ModelOption, here: &BTreeSet<u64>, selected: &mut BTreeSet<u64>, plugins: &Plugins) -> Option<Step> {
+    let (on, off) = (commands_on(plugins), plugin_off());
+    let mut step = None;
+    for (section, ids) in &o.sections {
+        let of = |s: &(String, String, String)| s.0 == o.name && s.1 == *section;
+        ui.label("");
+        let mut name = st.section_name.as_ref().filter(|s| of(s)).map_or_else(|| section.clone(), |s| s.2.clone());
+        let r = ui.add_enabled(on, openecraft_ui::ui_kit::text_field(ui, &mut name, 100.0)).on_hover_text(tr("Section of the option")).on_disabled_hover_text(off);
+        if r.changed() {
+            st.section_name = Some((o.name.clone(), section.clone(), name.clone()));
+        }
+        if r.lost_focus() && st.section_name.take_if(|s| of(s)).is_some() && !name.trim().is_empty() && name.trim() != section {
+            step = Some(Step::Section(o.name.clone(), section.clone(), Some(name)));
+        }
+        for _ in 0..3 {
+            ui.label("");
+        }
+        ui.label(tr_fmt!("{} objects", ids.len()));
+        ui.horizontal(|ui| {
+            let on_page: BTreeSet<u64> = ids.intersection(here).copied().collect();
+            if ui.add_enabled(!on_page.is_empty(), egui::Button::new(tr("Select"))).on_hover_text(tr("Selects the objects of the section on the open page")).clicked() {
+                *selected = on_page;
+            }
+            if ui.add_enabled(on, egui::Button::new(tr("Dissolve"))).on_hover_text(tr("Removes the section; its objects stay in the option")).on_disabled_hover_text(off).clicked() {
+                step = Some(Step::Section(o.name.clone(), section.clone(), None));
+            }
+        });
+        ui.end_row();
+    }
+    step
+}
+
 /// Draws the model options; the descriptions and conditions as typed go to `typed`, applied after drawing.
 fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, selected: &mut BTreeSet<u64>, ui: &mut egui::Ui, typed: &mut Vec<OptionFields>) -> Option<Step> {
     let mut step = None;
@@ -730,32 +763,7 @@ fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, select
                     typed.push(fields);
                     ui.end_row();
                     menu.end(ui);
-                    for (section, ids) in &o.sections {
-                        let of = |s: &(String, String, String)| s.0 == o.name && s.1 == *section;
-                        ui.label("");
-                        let mut name = st.section_name.as_ref().filter(|s| of(s)).map_or_else(|| section.clone(), |s| s.2.clone());
-                        let r = why(ui.add_enabled(on, openecraft_ui::ui_kit::text_field(ui, &mut name, 100.0)).on_hover_text(tr("Section of the option")));
-                        if r.changed() {
-                            st.section_name = Some((o.name.clone(), section.clone(), name.clone()));
-                        }
-                        if r.lost_focus() && st.section_name.take_if(|s| of(s)).is_some() && !name.trim().is_empty() && name.trim() != section {
-                            step = Some(Step::Section(o.name.clone(), section.clone(), Some(name)));
-                        }
-                        for _ in 0..3 {
-                            ui.label("");
-                        }
-                        ui.label(tr_fmt!("{} objects", ids.len()));
-                        ui.horizontal(|ui| {
-                            let on_page: BTreeSet<u64> = ids.intersection(&here).copied().collect();
-                            if ui.add_enabled(!on_page.is_empty(), egui::Button::new(tr("Select"))).on_hover_text(tr("Selects the objects of the section on the open page")).clicked() {
-                                *selected = on_page;
-                            }
-                            if ui.add_enabled(on, egui::Button::new(tr("Dissolve"))).on_hover_text(tr("Removes the section; its objects stay in the option")).on_disabled_hover_text(off).clicked() {
-                                step = Some(Step::Section(o.name.clone(), section.clone(), None));
-                            }
-                        });
-                        ui.end_row();
-                    }
+                    step = section_rows(ui, st, o, &here, selected, plugins).or(step.take());
                 }
             });
         });
