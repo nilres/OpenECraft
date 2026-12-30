@@ -2202,6 +2202,8 @@ Project property of the property database (by key)	Ominaisuustietokannan projekt
 Project revision	Projektin revisio
 Project symbols	Projektin symbolit
 Proof test interval	Määräaikaistestausväli
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Laitteen ominaisuudet sen sivulla järjestyksessä, erottimena ;, nimen tai ominaisuuden avaimen mukaan, kullakin oma nimi merkin = jälkeen, esim. device.description=Tarkoitus (oletus: laitteelle asetetut)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Laitteen sivun jokaisen osan ominaisuudet (kuten device_properties), esim. part.manufacturer; part.price (oletus: tekniset tiedot ilman hintoja ja toimittajia)
 Property arrangement {} is not used	Ominaisuusasettelua {} ei käytetä
 Property arrangements	Ominaisuusasettelut
 Property values at levels no longer allowed	Ominaisuusarvot tasoilla, jotka eivät enää ole sallittuja
@@ -2470,6 +2472,7 @@ Search direction of strip and tag adoption	Riviliitinriman ja tunnuksen periytym
 Second	Sekunti
 Second end only	Vain toinen pää
 Secondary voltage	Toisiojännite
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Laitteiden sivujen osiot järjestyksessä, pilkuin erotettuina: properties, parts, placements (oletus: kaikki)
 Segment definition {} nests too deep	Segmenttimääritys {} on liian syvälle sisäkkäinen
 Segment definitions	Segmenttimääritykset
 Segregation: {} run together with power conductors over {} mm	Erottelu: {} kulkevat teholinjojen kanssa {} mm:n matkalla
@@ -2878,6 +2881,7 @@ The definition of a property was narrowed to fewer levels, but values set before
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Esittelyprojekti: logiikan tulot ja lähdöt, kotelon asennuskuva kiskoineen, johtokanavineen ja ovilaitteineen, oven johdinsarja ja moottorikaapeli.
 The device box has no device tag	Laitelaatikolla ei ole laitetunnusta
 The device it was refined into is gone	Laite, joksi se tarkennettiin, puuttuu
+The device pages have the property {} twice	Laitteiden sivuilla on ominaisuus {} kahdesti
 The device tag {} cannot be built from its structure and name; it is kept as written	Laitetunnusta {} ei voi muodostaa sen rakenteesta ja nimestä; se säilytetään kirjoitetussa muodossa
 The device with the ID {} was deleted in the project	Laite, jonka ID on {}, on poistettu projektista
 The device {} has no connection point {}	Laitteella {} ei ole liitäntäpistettä {}
@@ -3284,6 +3288,7 @@ Unknown placeholder {} in the text of the bookmarks	Tuntematon paikkamerkki {} k
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown revision	Tuntematon revisio
+Unknown section of the device pages: {}, use properties, parts or placements	Laitteiden sivujen tuntematon osio: {}, käytä properties, parts tai placements
 Unknown settings level: {}	Tuntematon asetustaso: {}
 Unknown symbol	Tuntematon symboli
 Unknown symbol '{}'	Tuntematon symboli '{}'

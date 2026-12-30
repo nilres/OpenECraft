@@ -9,17 +9,19 @@ use crate::geom::{p, R};
 use crate::issue::{Issue, Severity};
 use crate::issue;
 use crate::macro_class::MacroClassExt;
-use crate::macros::{Macro, MacroExt, MacroLibrary, MacroRepresentation};
+use crate::macros::{Macro, MacroData, MacroExt, MacroLibrary, MacroRepresentation};
 use crate::model::macro_class::{Child, ChildKind, Children, Values};
 use crate::model::{Page, Project};
 use crate::ops::{self, Clip};
 use crate::routing;
 pub use crate::model::macro_box::{MacroBox, MadeBy};
 pub use change::{Changed, Overwritten};
+pub use schemes::Choice;
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 
 mod change;
+pub mod schemes;
 
 /// FNV-1a fingerprint of a macro's content (its clip as JSON).
 pub fn fingerprint(clip: &Clip) -> u64 {
@@ -112,7 +114,7 @@ fn children_on(page: &Page, ids: &BTreeSet<u64>, clip: &Clip, children: &Childre
 /// The box of `m` with `values`, without id and items.
 fn boxed(m: &Macro, values: &BTreeMap<String, String>) -> MacroBox {
     let (variant, representation) = if m.is_class() { (&m.wanted, &m.shown) } else { (&m.variant, &m.representation) };
-    MacroBox { name: m.name.clone(), variant: variant.clone(), representation: representation.clone(), values: given(m, values), source: source(m), ..Default::default() }
+    MacroBox { name: m.name.clone(), variant: variant.clone(), representation: representation.clone(), values: given(m, values), source: source(m), data: m.data.clone(), description: m.description.clone(), ..Default::default() }
 }
 
 /// What a box of `m` keeps of `values`: of a macro with parameters the values given, not those that follow; a blank
@@ -130,7 +132,8 @@ fn given(m: &Macro, values: &Values) -> Values {
 /// values the macro reads, and its fingerprint covers the page description too.
 pub fn of_page(m: &Macro, values: &BTreeMap<String, String>, by: MadeBy) -> MacroBox {
     let b = boxed(m, &m.values_read(values));
-    MacroBox { source: hash(&format!("{} {}", b.source, m.page_description)), made_by: Some(by), ..b }
+    // The generator compares its box with a new one: what does not change the page stays out.
+    MacroBox { source: hash(&format!("{} {}", b.source, m.page_description)), made_by: Some(by), data: Default::default(), description: String::new(), ..b }
 }
 
 /// Items of a box that still exist.
@@ -165,7 +168,7 @@ pub fn all(prj: &Project) -> Vec<(usize, &MacroBox)> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum State {
     Current,
-    /// The macro changed in the library, or its name stands for that of another standard now.
+    /// The macro or its version changed in the library, or its name stands for that of another standard now.
     Outdated,
     /// The macro is neither in a standard of the project, nor in the library, nor kept in the project.
     Missing,
@@ -174,7 +177,7 @@ pub enum State {
 pub fn state(prj: &Project, lib: &MacroLibrary, b: &MacroBox) -> State {
     match library_macro(prj, lib, b) {
         None => State::Missing,
-        Some(m) if source(&m) != b.source => State::Outdated,
+        Some(m) if source(&m) != b.source || m.data.version != b.data.version => State::Outdated,
         Some(_) => State::Current,
     }
 }
@@ -213,13 +216,14 @@ pub fn update_macro(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>) -
     update_except(prj, lib, name, &BTreeSet::new())
 }
 
-/// [`update_macro`] leaving the boxes `held` as they are (their ids, or those of whole pages: locked by another
+/// [`update`] for the boxes of `choice` (of a macro, of a scheme), leaving the boxes `held` as they are (their ids, or those of whole pages: locked by another
 /// user of a shared project), counted in [`Updated::held`]. With [`PROJECT`] among them the project does not take
 /// anew a macro whose boxes are all current.
-pub fn update_except(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>, held: &BTreeSet<u64>) -> Updated {
+pub fn update_except<'a>(prj: &mut Project, lib: &MacroLibrary, choice: impl Into<Choice<'a>>, held: &BTreeSet<u64>) -> Updated {
+    let choice = choice.into();
     let mut res = Updated::default();
     let todo: Vec<(usize, u64)> =
-        all(prj).into_iter().filter(|(_, b)| name.is_none_or(|n| b.name == n) && state(prj, lib, b) != State::Current).map(|(i, b)| (i, b.id)).collect();
+        all(prj).into_iter().filter(|(i, b)| choice.takes(prj, lib, &prj.pages[*i], b) && state(prj, lib, b) != State::Current).map(|(i, b)| (i, b.id)).collect();
     let was = prj.component_classes.clone();
     for (pi, id) in todo {
         let Some(b) = prj.pages[pi].macro_boxes.iter().find(|b| b.id == id).cloned() else { continue };
@@ -254,7 +258,7 @@ pub fn update_except(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>, 
         return res;
     }
     // Not in place of one its standards decide on.
-    let taken = |m: &&Macro| name.is_none_or(|n| m.name == n) && crate::macros::kept(prj, &m.name).is_some() && crate::macros::of_standards(prj, &m.name).is_none();
+    let taken = |m: &&Macro| crate::macros::kept(prj, &m.name).is_some_and(|k| choice.takes_macro(k, m)) && crate::macros::of_standards(prj, &m.name).is_none();
     let mut newer = BTreeSet::new();
     for m in lib.macros.iter().filter(taken).collect::<Vec<_>>() {
         if all(prj).iter().all(|(_, b)| b.name != m.name || state(prj, lib, b) == State::Current) {
@@ -282,6 +286,19 @@ pub fn updated(prj: &Project, lib: &MacroLibrary, page: usize, b: &MacroBox) -> 
 /// Gives the box `b` on the page `pi` the content of its macro `m`; the pages `held` keep their symbols. `was`: the
 /// macros the project kept before the update. Nothing changes when the macro does not take the values of the box.
 fn update_box(prj: &mut Project, lib: &MacroLibrary, pi: usize, b: &MacroBox, m: &Macro, was: &[openecraft_parts::Shared<Macro>], held: &BTreeSet<u64>) -> Result<(), String> {
+    // With another version alone the items stay, also those changed by hand.
+    if source(m) == b.source && m.data.version != b.data.version {
+        crate::macros::keep(prj, m);
+    } else {
+        update_items(prj, lib, pi, b, m, was, held)?;
+    }
+    if let Some(x) = prj.pages[pi].macro_boxes.iter_mut().find(|x| x.id == b.id) {
+        (x.data, x.description) = (m.data.clone(), m.description.clone());
+    }
+    Ok(())
+}
+
+fn update_items(prj: &mut Project, lib: &MacroLibrary, pi: usize, b: &MacroBox, m: &Macro, was: &[openecraft_parts::Shared<Macro>], held: &BTreeSet<u64>) -> Result<(), String> {
     if !m.is_class() {
         replace(prj, pi, b, m);
         // Unless it is that of the project itself, kept for a configuration, or the same one, or its standards decide on it.
@@ -607,6 +624,13 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
     if let Some(kept) = crate::macros::kept(prj, &b.name).filter(|_| lib.get(&b.name).is_none()) {
         lib.upsert(kept.clone());
     }
+    // The macro is what the box is now: its version and source too, where it states them.
+    m.data = b.data.clone();
+    if let Some(old) = lib.get(&b.name) {
+        m.data.fill(&old.data);
+    }
+    let data = m.data.clone();
+    m.description = b.description.clone();
     // The box shows the macro's own items, not those of a further type.
     let own = lib.get(&b.name).is_none_or(|old| b.representation.is_empty() || b.representation == old.representation_key());
     m.representation = b.representation.clone();
@@ -641,6 +665,9 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
     } else {
         lib.upsert_variant(m, &variant);
     }
+    if let Some(m) = lib.macros.iter_mut().find(|m| m.name == b.name) {
+        m.data.clone_from(&data);
+    }
     let saved = lib.get(&b.name).and_then(|m| of_box(m, &b.variant, &b));
     let source = saved.as_ref().map_or(0, source);
     let children = saved.as_ref().filter(|m| m.is_class()).and_then(|m| m.placed(prj, &b.values).ok()).map(|p| p.children).unwrap_or_default();
@@ -651,6 +678,7 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
     }
     if let Some(x) = prj.pages[page_i].macro_boxes.iter_mut().find(|x| x.id == id) {
         x.source = source;
+        x.data = data;
         // The items of the box are the drawing now.
         x.children = children;
     }
@@ -696,6 +724,18 @@ pub fn set_items(prj: &mut Project, page_i: usize, id: u64, add: &BTreeSet<u64>,
     Ok(changed)
 }
 
+/// Gives the box `id` of page `page_i` other data; a macro made of it in a macro project gets them. An update of a placed macro
+/// writes those of its macro over them. Refused for the box of a generated page.
+pub fn set_data(prj: &mut Project, page_i: usize, id: u64, data: MacroData, description: String) -> Result<(), String> {
+    let page = &mut prj.pages[page_i];
+    let b = page.macro_boxes.iter_mut().find(|b| b.id == id).ok_or_else(|| tr("Unknown macro box").to_string())?;
+    if b.made_by.is_some() {
+        return Err(tr_fmt!("Page {} is generated and cannot be edited", page.name));
+    }
+    (b.data, b.description) = (data, description);
+    Ok(())
+}
+
 /// Removes a box; its items stay on the page. That of a generated page stays too.
 pub fn remove(prj: &mut Project, page_i: usize, id: u64) -> bool {
     let before = prj.pages[page_i].macro_boxes.len();
@@ -735,6 +775,8 @@ struct Source {
     representation: &'static str,
     page: usize,
     items: Option<BTreeSet<u64>>,
+    data: MacroData,
+    description: String,
 }
 
 /// The macros of a macro project, as EPLAN's "Generate macros" makes them: every box of a
@@ -752,13 +794,13 @@ pub fn generate(prj: &Project) -> Result<MacroLibrary, String> {
         let own = page_representation(pg);
         let name = crate::properties::get(prj, &crate::properties::Object::Page(pg.id), PAGE_MACRO_NAME).trim().to_string();
         if !name.is_empty() {
-            sources.push(Source { name, variant: String::new(), representation: own, page: i, items: None });
+            sources.push(Source { name, variant: String::new(), representation: own, page: i, items: None, data: MacroData::default(), description: String::new() });
         }
         for b in pg.macro_boxes.iter().filter(|b| !b.name.trim().is_empty()) {
             let items = live_items(pg, b);
             let representation = if b.representation.is_empty() { own } else if b.representation == SINGLE_LINE { SINGLE_LINE } else { MULTI_LINE };
             if !items.is_empty() {
-                sources.push(Source { name: b.name.trim().to_string(), variant: b.variant.trim().to_string(), representation, page: i, items: Some(items) });
+                sources.push(Source { name: b.name.trim().to_string(), variant: b.variant.trim().to_string(), representation, page: i, items: Some(items), data: b.data.clone(), description: b.description.trim().to_string() });
             }
         }
     }
@@ -768,8 +810,11 @@ pub fn generate(prj: &Project) -> Result<MacroLibrary, String> {
     let mut lib = MacroLibrary::default();
     for s in sources {
         let mut m = crate::macros::capture(prj, s.page, s.items.as_ref(), &s.name)?;
+        if s.items.is_some() {
+            (m.data, m.description) = (s.data.clone(), s.description.clone());
+        }
         let page = &prj.pages[s.page].name;
-        let Some(old) = lib.get(&s.name).cloned() else {
+        let Some(mut old) = lib.get(&s.name).cloned() else {
             m.representation = if s.representation == MULTI_LINE { String::new() } else { s.representation.to_string() };
             m.variant = if variant(&s) == FIRST_VARIANT { String::new() } else { s.variant };
             lib.upsert(m);
@@ -778,6 +823,9 @@ pub fn generate(prj: &Project) -> Result<MacroLibrary, String> {
         if old.kind != m.kind {
             return Err(openecraft_i18n::tr_fmt!("Macro {} is defined as a page macro and as a window macro (page {})", s.name, page));
         }
+        // A box may leave open what another one of the macro says.
+        old.data.fill(&s.data);
+        lib.upsert(old.clone());
         if old.representation_key() == s.representation {
             if old.variant_names().contains(&variant(&s)) {
                 return Err(openecraft_i18n::tr_fmt!("Macro {} variant {} is defined twice (page {})", s.name, variant(&s), page));

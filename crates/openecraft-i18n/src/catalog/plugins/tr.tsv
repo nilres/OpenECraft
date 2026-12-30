@@ -1576,7 +1576,6 @@ The width of the table must be from 20 to 1000 mm	Tablo genişliği 20 ile 1000 
 The wire has no length	Bağlantının uzunluğu yok
 The wire that jumps: vertical or horizontal	Atlayan tel: vertical veya horizontal
 The wrap width must not be negative	Kaydırma genişliği negatif olamaz
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Montaj plakasının termik simülasyonu: hava sıcaklıkları, sıcak nokta, ısı kaynakları ve her cihazdaki sıcaklık
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dış duvarların mm cinsinden kalınlığı, 0 ila 2000 (varsayılan 300): pencerelerin açıklıkları o kadar derindir
 This format needs an output file (path)	Bu biçim bir çıktı dosyası (path) gerektirir
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Düz çatıdaki modüllerin veya arazi tipi masaların eğimi, derece

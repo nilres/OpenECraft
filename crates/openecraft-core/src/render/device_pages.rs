@@ -3,7 +3,7 @@
 
 use super::*;
 use crate::index::Loc;
-use crate::properties::{self, Object, Origin};
+use crate::properties::{self, Object, ObjectClass, Origin, PropDef};
 use std::collections::HashMap;
 
 /// Width and height of a page, mm.
@@ -20,11 +20,105 @@ const HEADING: f32 = 9.0;
 const VALUES: f32 = 62.0;
 const THIN: f32 = 0.18;
 
-/// The data of a part a page shows. No prices and suppliers: the document goes to others.
+/// The data of a part a page shows unless others are chosen. No prices and suppliers: the document goes to others.
 const PART_KEYS: [&str; 13] = [
     "part.type_number", "part.order_number", "part.manufacturer", "part.description", "part.voltage", "part.current", "part.power",
     "part.tech_data", "part.width", "part.height", "part.depth", "part.weight", "part.certificates",
 ];
+
+/// A section of the page of a device.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Area {
+    Properties,
+    Parts,
+    Placements,
+}
+
+impl Area {
+    pub const ALL: [Area; 3] = [Area::Properties, Area::Parts, Area::Placements];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Area::Properties => "properties",
+            Area::Parts => "parts",
+            Area::Placements => "placements",
+        }
+    }
+
+    /// The areas of a list separated by commas, each once, in its order; none named: all.
+    fn list(text: &str) -> Result<Vec<Area>, String> {
+        let mut out = Vec::new();
+        for name in text.split(',').map(str::trim).filter(|n| !n.is_empty()) {
+            let area = Area::ALL.into_iter().find(|a| a.key().eq_ignore_ascii_case(name)).ok_or_else(|| tr_fmt!("Unknown section of the device pages: {}, use properties, parts or placements", name))?;
+            if !out.contains(&area) {
+                out.push(area);
+            }
+        }
+        Ok(if out.is_empty() { Area::ALL.to_vec() } else { out })
+    }
+}
+
+/// A chosen property with the name it is shown under (none: its own).
+#[derive(Clone, Debug, PartialEq)]
+struct Shown {
+    key: String,
+    name: Option<String>,
+}
+
+/// Which devices have a page and what stands on it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Choice {
+    /// Only the devices whose tag matches ([`crate::report_blocks::matches`]); empty: all.
+    pub filter: String,
+    areas: Vec<Area>,
+    /// The properties of the device; none chosen: those set at it.
+    device: Vec<Shown>,
+    /// The properties of each part; none chosen: [`PART_KEYS`].
+    part: Vec<Shown>,
+}
+
+impl Default for Choice {
+    fn default() -> Self {
+        Choice { filter: String::new(), areas: Area::ALL.to_vec(), device: Vec::new(), part: Vec::new() }
+    }
+}
+
+impl Choice {
+    /// `areas`: the sections in their order, separated by commas; `device` and `part`: properties by key or name in
+    /// their order, separated by `;`, each with a name of its own after `=`. What is empty stays as without a choice.
+    pub fn new(prj: &Project, filter: &str, areas: &str, device: &str, part: &str) -> Result<Choice, String> {
+        Ok(Choice { filter: filter.trim().to_string(), areas: Area::list(areas)?, device: chosen(prj, ObjectClass::Device, device)?, part: chosen(prj, ObjectClass::Part, part)? })
+    }
+}
+
+/// The properties of the kind `class` a list names, each once.
+fn chosen(prj: &Project, class: ObjectClass, list: &str) -> Result<Vec<Shown>, String> {
+    let mut out: Vec<Shown> = Vec::new();
+    for entry in list.split(';').map(str::trim).filter(|e| !e.is_empty()) {
+        let (name, own) = entry.split_once('=').map_or((entry, ""), |(n, o)| (n.trim(), o.trim()));
+        let key = key_of(prj, class, name)?;
+        if out.iter().any(|s| s.key == key) {
+            return Err(tr_fmt!("The device pages have the property {} twice", name));
+        }
+        out.push(Shown { key, name: Some(own.to_string()).filter(|o| !o.is_empty()) });
+    }
+    Ok(out)
+}
+
+/// The key of a property of the kind `class` by its key, with or without the index of a value, or by its name.
+fn key_of(prj: &Project, class: ObjectClass, name: &str) -> Result<String, String> {
+    let fits = |d: &PropDef| crate::schema::applies(d, class);
+    if properties::valid_key(prj, name).is_some_and(fits) || properties::def(prj, name).is_some_and(|d| d.key == name && fits(d)) {
+        return Ok(name.to_string());
+    }
+    let same = |t: &str| t.to_lowercase() == name.to_lowercase();
+    let mut named = properties::all_defs(prj).filter(|d| fits(d) && (same(&d.title()) || same(&d.name)));
+    match (named.next(), named.next()) {
+        (Some(a), Some(b)) => Err(tr_fmt!("{} is ambiguous: {} and {}", name, a.key, b.key)),
+        (Some(d), None) => Ok(d.key.clone()),
+        (None, _) => Err(tr_fmt!("Unknown property: {}", name)),
+    }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 enum Line {
@@ -49,6 +143,8 @@ pub struct DevicePage {
     pub tag: String,
     /// Its place among the pages of the device, from 0.
     pub nth: usize,
+    /// The main function on an exported page, where the title leads to.
+    home: Option<(usize, P)>,
     lines: Vec<Line>,
 }
 
@@ -66,13 +162,23 @@ fn row(out: &mut Vec<Line>, name: &str, value: &str, target: Option<(usize, P)>)
     }
 }
 
-/// The properties of an object with a value; a number 0 says nothing about it.
-fn property_rows(prj: &Project, obj: &Object, keys: impl Iterator<Item = String>, out: &mut Vec<Line>) {
-    for key in keys {
-        let Some(d) = properties::def(prj, &key) else { continue };
-        let value = properties::display(prj, obj, &key);
-        if !value.trim().is_empty() && properties::get(prj, obj, &key) != "0" {
-            row(out, &d.title_of(&key), &value, None);
+/// The row of a property under its name or one of its own, if it has a value; a number 0 says nothing.
+fn property_row(prj: &Project, obj: &Object, key: &str, name: Option<&str>, out: &mut Vec<Line>) {
+    let Some(d) = properties::def(prj, key) else { return };
+    let value = properties::display(prj, obj, key);
+    if !value.trim().is_empty() && properties::get(prj, obj, key) != "0" {
+        row(out, name.unwrap_or(&d.title_of(key)), &value, None);
+    }
+}
+
+/// The rows of the chosen properties; one with several values has a row for each, under its name with the index.
+fn chosen_rows(prj: &Project, obj: &Object, list: &[Shown], out: &mut Vec<Line>) {
+    for s in list {
+        let Some(d) = properties::def(prj, &s.key) else { continue };
+        let keys = if d.key == s.key { properties::keys_at(prj, obj, d) } else { vec![s.key.clone()] };
+        for key in &keys {
+            let name = s.name.as_ref().map(|own| if *key == s.key { own.clone() } else { format!("{own} {}", &key[d.key.len()..]) });
+            property_row(prj, obj, key, name.as_deref(), out);
         }
     }
 }
@@ -88,25 +194,52 @@ fn places(e: &crate::index::DeviceEntry) -> [(&'static str, &[Loc]); 5] {
     ]
 }
 
-fn lines_of(prj: &Project, tag: &str, e: &crate::index::DeviceEntry, sel: &[usize]) -> Vec<Line> {
-    let mut out = vec![Line::Heading(tr("Properties").into())];
-    let device = Object::Device(tag.to_string());
-    // What follows from the parts and the places stands in their lists; the price is no matter of the document.
-    let own = |key: &str, d: &crate::model::properties::PropDef| key.starts_with("device.") && (d.settable() || key == "device.definition") && !matches!(properties::origin(prj, &device, key), Origin::Part | Origin::Default);
-    property_rows(prj, &device, properties::keys_of(prj, &device, true, true).into_iter().filter(|(k, d)| own(k, d)).map(|(k, _)| k), &mut out);
-    if out.len() == 1 {
-        out.clear();
+fn lines_of(prj: &Project, tag: &str, e: &crate::index::DeviceEntry, sel: &[usize], choice: &Choice) -> Vec<Line> {
+    let mut out = Vec::new();
+    for area in &choice.areas {
+        match area {
+            Area::Properties => property_lines(prj, tag, &choice.device, &mut out),
+            Area::Parts => part_lines(prj, tag, &choice.part, &mut out),
+            Area::Placements => placement_lines(prj, e, sel, &mut out),
+        }
     }
+    out
+}
+
+fn property_lines(prj: &Project, tag: &str, chosen: &[Shown], out: &mut Vec<Line>) {
+    let device = Object::Device(tag.to_string());
+    let mut rows = Vec::new();
+    if chosen.is_empty() {
+        // What follows from the parts and the places stands in their lists; the price is no matter of the document.
+        let own = |key: &str, d: &PropDef| crate::schema::applies(d, ObjectClass::Device) && (d.settable() || key == "device.definition") && !matches!(properties::origin(prj, &device, key), Origin::Part | Origin::Default);
+        for (key, _) in properties::keys_of(prj, &device, true, true).into_iter().filter(|(k, d)| own(k, d)) {
+            property_row(prj, &device, &key, None, &mut rows);
+        }
+    } else {
+        chosen_rows(prj, &device, chosen, &mut rows);
+    }
+    if !rows.is_empty() {
+        out.push(Line::Heading(tr("Properties").into()));
+        out.append(&mut rows);
+    }
+}
+
+fn part_lines(prj: &Project, tag: &str, chosen: &[Shown], out: &mut Vec<Line>) {
     for r in prj.devices.get(tag).iter().flat_map(|d| &d.parts) {
         out.push(Line::Heading(tr_fmt!("Part {}", r.number)));
-        let part = crate::parts::find_part(prj, None, &r.number);
-        for key in PART_KEYS {
+        let part = crate::parts::shown_part(prj, &r.number);
+        let default = PART_KEYS.map(|key| (key, None));
+        let keys: Vec<(&str, Option<&str>)> = if chosen.is_empty() { default.to_vec() } else { chosen.iter().map(|s| (s.key.as_str(), s.name.as_deref())).collect() };
+        for (key, name) in keys {
             let value = part.as_deref().map(|p| properties::part_field(p, key)).unwrap_or_default();
             if let Some(d) = properties::def(prj, key).filter(|_| !value.trim().is_empty()) {
-                row(&mut out, &d.title_of(key), &d.format(&value), None);
+                row(out, name.unwrap_or(&d.title_of(key)), &d.format(&value), None);
             }
         }
     }
+}
+
+fn placement_lines(prj: &Project, e: &crate::index::DeviceEntry, sel: &[usize], out: &mut Vec<Line>) {
     out.push(Line::Heading(tr("Placements").into()));
     for (role, locs) in places(e) {
         for (i, l) in locs.iter().enumerate() {
@@ -114,10 +247,9 @@ fn lines_of(prj: &Project, tag: &str, e: &crate::index::DeviceEntry, sel: &[usiz
             // What tells it from the others there: the number of a terminal, the address of a channel, the connection points.
             let own = |key| properties::get(prj, &Object::Function(l.sym_id), key);
             let value = [l.reference(prj), own("function.label"), own("function.pins"), page.description.clone()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join("   ");
-            row(&mut out, if i == 0 { role } else { "" }, &value, sel.contains(&l.page).then_some((l.page, l.pos)));
+            row(out, if i == 0 { role } else { "" }, &value, sel.contains(&l.page).then_some((l.page, l.pos)));
         }
     }
-    out
 }
 
 /// The devices drawn on the pages `sel` whose tag matches `filter` ([`crate::report_blocks::matches`]; empty: all), in the order of their tags.
@@ -126,27 +258,28 @@ pub fn devices<'a>(an: &'a Analysis, sel: &'a [usize], filter: &'a str) -> impl 
     an.index.sorted_tags().into_iter().filter(move |tag| !tag.is_empty() && crate::report_blocks::matches(filter, tag) && drawn(&an.index.devices[*tag]))
 }
 
-/// The pages of the [`devices`] of `sel` and `filter`.
-pub fn pages(prj: &Project, an: &Analysis, sel: &[usize], filter: &str) -> Vec<DevicePage> {
+/// The pages of the [`devices`] of `sel` a choice takes, with what it says.
+pub fn pages(prj: &Project, an: &Analysis, sel: &[usize], choice: &Choice) -> Vec<DevicePage> {
     let mut out = Vec::new();
     // Every device and function is asked for its properties.
     let _kept = properties::keep_device_symbols(prj);
     let room = SHEET.1 - 2.0 * MARGIN - TITLE * 1.4 - 3.0;
-    for tag in devices(an, sel, filter) {
+    for tag in devices(an, sel, &choice.filter) {
         let e = &an.index.devices[tag];
+        let home = e.mains.iter().find(|l| sel.contains(&l.page)).map(|l| (l.page, l.pos));
         let (mut nth, mut used, mut page) = (0, 0.0, Vec::new());
-        let mut lines = lines_of(prj, tag, e, sel).into_iter().peekable();
+        let mut lines = lines_of(prj, tag, e, sel, choice).into_iter().peekable();
         while let Some(line) = lines.next() {
             // A heading stays with its first row.
             let after = if matches!(line, Line::Heading(_)) { lines.peek().map_or(0.0, Line::height) } else { 0.0 };
             if used + line.height() + after > room && !page.is_empty() {
-                out.push(DevicePage { tag: tag.clone(), nth, lines: std::mem::take(&mut page) });
+                out.push(DevicePage { tag: tag.clone(), nth, home, lines: std::mem::take(&mut page) });
                 (nth, used) = (nth + 1, 0.0);
             }
             used += line.height();
             page.push(line);
         }
-        out.push(DevicePage { tag: tag.clone(), nth, lines: page });
+        out.push(DevicePage { tag: tag.clone(), nth, home, lines: page });
     }
     out
 }
@@ -156,6 +289,9 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, page: &DevicePage) {
     let (left, right) = (MARGIN, SHEET.0 - MARGIN);
     let mut y = MARGIN;
     d.text(p(left, y), &page.title(), TITLE, Anchor::Left, VAnchor::Top, Ink::Text);
+    if let Some((to, at)) = page.home {
+        d.link_at(p(left, y), p(left + d.measure(&page.title(), &page.title(), TITLE), y + TITLE), to, at);
+    }
     d.text(p(right, y + TITLE - TEXT), &prj.info.name, TEXT, Anchor::Right, VAnchor::Top, Ink::Text);
     y += TITLE * 1.4;
     d.line(p(left, y), p(right, y), THIN * 2.0, Ink::Line, false);

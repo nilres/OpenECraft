@@ -14,7 +14,9 @@ project on A4; comments made on it are read back at their place), links that ope
 (`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`) with a text of your choice (`bookmark_text`, e.g. `{sheet} {page.description}`), in several languages of the project in one file
 (`languages`, e.g. `de, en`: all pages once per language, each language with its own bookmarks), on request with a page
 for every device after the drawings (`device_pages`: its properties, its parts and a link to every place it is drawn at; its
-main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`),
+main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`;
+`device_areas` chooses its sections and their order, `device_properties` and `part_properties` the properties in them, each
+under a name of its own on request, e.g. `device.description=Purpose; device.width`),
 on request with links through all places of a device (`jump_chain`: a click on the left third of a symbol leads to the next place,
 on the right third to the one before, in the middle to the main function), on request read-only (`read_only`: readers refuse changes and comments, a rule and no lock) or with a password
 to open it (`password`: encrypted with AES-256; a saved export profile never keeps it) or for fast web view (`fast_web_view`:
@@ -313,6 +315,7 @@ become cables, while potentials follow in a later step.
 | Function placement | a symbol of its own, drawn with the symbol the export defines, tagged by the designation of its device (`-K11`), with the `=` and `+` texts of the structure box its place lies in, if any (`=A+B-K11`); the same tag on two pages is one device, its first function the main function and the others auxiliary functions; a function without a numbered designation has no tag |
 | Lines, polygons, circles and texts drawn on the page | lines, polygons, circles and texts of the page |
 | Cable definition line (a `SPECIAL/4` function with a line across wires) | a cable definition: the wires it crosses become the cores of its cable, which its designation names (`-W1`) and which takes the `=` and `+` texts of the structure box its line lies in; a line without a length stays a connection marker; a cable drawn on a further page keeps the cores of the first one and gets one for every wire it has left; a connection definition point where the line crosses a wire names the core by its number or colour; the cable takes its part and cross-section from the line and its spare cores from the part |
+| Connection definition point on a wire | a connection definition point: its wire gets the colour, cross-section, type, length and part it names, and its designation; a cross-section in a unit other than mm² keeps the plain number of the file |
 | Object ID of a page, a placed function or a cable definition line (`A1`) | a foreign key of the system `eplan` |
 | Overview, cable overview, panel layout and model view pages | left out: the export holds no drawing for the overview pages, they are generated from the project; the panel layout follows in a later step |
 

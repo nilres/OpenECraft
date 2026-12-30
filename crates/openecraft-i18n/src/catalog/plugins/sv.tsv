@@ -1545,7 +1545,6 @@ The width of the table must be from 20 to 1000 mm	Tabellens bredd måste vara 20
 The wire has no length	Förbindningen har ingen längd
 The wire that jumps: vertical or horizontal	Ledningen som hoppar: vertical eller horizontal
 The wrap width must not be negative	Radbrytningsbredden får inte vara negativ
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Termisk simulering av monteringsplåten: lufttemperaturer, varm punkt, värmekällor och temperaturen vid varje apparat
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ytterväggarnas tjocklek i mm, 0 till 2000 (standard 300): fönstrens öppningar är lika djupa
 This format needs an output file (path)	Det här formatet kräver en utdatafil (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Lutning för modulerna på ett platt tak eller för markmonterade bord i grader

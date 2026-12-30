@@ -64,6 +64,21 @@ Aktualisierung. Das Feld über der Liste filtert sie nach Makro, Seite oder Zust
 `add`, `release`) und `remove_macro_boxes` (`macro_box`, `name` oder `all`), das Kästen entfernt und ihre Elemente lässt, für ein
 Projekt, das ohne sie weitergegeben werden soll.
 
+**Daten eines Makros**: Die Karte eines Makros hat **Version**, **Quellprojekt** und **Quelle** (eine Zeichnungsnummer, ein Datenblatt). Jeder
+Makrokasten hält sie mit der Beschreibung seines Makros, sodass sie auch ohne die Bibliothek bekannt sind. Ein Makro mit einer anderen
+Version ist *in der Bibliothek geändert*: Die Aktualisierung schreibt die neuen Daten und lässt die Elemente stehen, wenn der Inhalt
+derselbe ist. *Daten* in der Liste **Makrokästen (n)** ändert die eines Kastens: In einem Makroprojekt erhält sie das daraus generierte
+Makro, und das Zurückspeichern eines Kastens gibt sie seinem Makro. Die Aktualisierung eines platzierten Makros überschreibt sie mit denen
+seines Makros. Befehle: `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) und dieselben Parameter von
+`define_macro_box`, `make_macro`, `define_macro` und `save_macro`.
+
+**Aktualisierungsschemata**: Ein Schema hält fest, welche Makrokästen eine Aktualisierung nimmt: die Namen von Makros und von Seiten, einer
+pro Zeile, mit `*` für beliebige Zeichen und `?` für eines, und *Nur Makros mit anderer Version*. *Neues Schema…* und *Schema
+bearbeiten…* in der Liste **Makrokästen (n)** öffnen es; das dort gewählte Schema entscheidet, was *Geänderte Makros aktualisieren* nimmt,
+und *Alle Makrokästen* aktualisiert jeden geänderten. Was ein Schema auslässt, bleibt, wie es ist, und behält seinen Zustand. Die Schemata
+gehören dem Projekt und können aus einer Norm kommen. Befehle: `list_macro_update_schemes`, `set_macro_update_scheme` (`name`, `macros`,
+`pages`, `new_version`, `new_name`, `remove`) und `scheme` von `update_macro` und `update_macro_boxes`.
+
 **Betriebsmittel, die das Projekt schon hat**: Mit *Neue Kennzeichen* erhalten die Betriebsmittel eines Makros die nächsten
 freien Kennzeichen; mit *Kennzeichen behalten* kommen seine Funktionen zum Betriebsmittel mit demselben Kennzeichen, eine
 weitere Hauptfunktion als Hilfsfunktion, und das Betriebsmittel behält seine Artikel und Daten. Kabel erhalten in beiden
