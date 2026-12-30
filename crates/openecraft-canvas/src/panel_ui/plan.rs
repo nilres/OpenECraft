@@ -470,7 +470,7 @@ impl PanelUi {
                                 match panel::moved_wall(outline, *wall, offset) {
                                     Ok(o) => {
                                         let _ = panel::set_outline(&mut prj.layout.enclosures[ei], &o);
-                                        self.status = tr_fmt!("Wall {}: moved by {} mm", wall + 1, format!("{offset:.0}"));
+                                        self.status = tr_fmt!("Wall {}: moved by {}", wall + 1, prj.layout.units.length(offset));
                                     }
                                     Err(e) => self.status = e,
                                 }
@@ -921,7 +921,7 @@ impl PanelUi {
                 Tool::InnerWalls => inner_corner(&walls, last, q),
                 _ => q,
             };
-            let at = tr_fmt!("x {} mm, z {} mm", format!("{:.0}", q.x), format!("{:.0}", q.y));
+            let at = tr_fmt!("x {}, z {}", prj.layout.units.length(q.x), prj.layout.units.length(q.y));
             crate::editor::canvas_note(&painter, rect.left_bottom() + vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, &at, note);
         }
     }
