@@ -516,3 +516,18 @@ fn drawing_folded_and_filtered_options_writes_nothing() {
     app.session.commit(true);
     assert!(project(&app.session) == before);
 }
+
+#[test]
+fn every_click_on_a_section_is_one_named_step() {
+    let mut session = session();
+    let page = page_ids(&session)[1];
+    step(&mut session, Step::Define("PLC".into())).unwrap();
+    one_step(&mut session, "assign_model_option", |s| step(s, Step::AssignSection("PLC".into(), " Inputs ".into(), vec![page]))).unwrap();
+    let sections = |s: &Session| s.prj.model_options.options[0].sections.keys().cloned().collect::<Vec<_>>();
+    assert_eq!(sections(&session), ["Inputs"]);
+    one_step(&mut session, "set_model_option_section", |s| step(s, Step::Section("PLC".into(), "Inputs".into(), Some(" Outputs ".into())))).unwrap();
+    assert_eq!(sections(&session), ["Outputs"]);
+    refused(&mut session, |s| step(s, Step::Section("PLC".into(), "Inputs".into(), None)));
+    one_step(&mut session, "set_model_option_section", |s| step(s, Step::Section("PLC".into(), "Outputs".into(), None))).unwrap();
+    assert!(sections(&session).is_empty() && session.prj.model_options.options[0].members.contains(&page));
+}

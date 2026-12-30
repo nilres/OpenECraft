@@ -1260,3 +1260,50 @@ fn an_option_removed_with_its_content_leaves_the_groups_of_its_page() {
     set_active(&mut back, "Off", true).unwrap();
     assert_eq!(page_of(&back, id).groups.len(), 2);
 }
+
+#[test]
+fn a_section_holds_a_part_of_an_option_and_follows_its_objects() {
+    let (mut prj, id) = with_area();
+    let sections = |prj: &Project| prj.model_options.get("Off").map(|o| o.sections.iter().map(|(n, ids)| (n.clone(), ids.iter().copied().collect::<Vec<_>>())).collect::<Vec<_>>()).unwrap();
+    let is = |found: &[(&str, &[u64])]| found.iter().map(|(n, ids)| (n.to_string(), ids.to_vec())).collect::<Vec<_>>();
+    // A region is no member, so it is in no section either.
+    assert_eq!(assign_to_section(&mut prj, "Off", " Left ", &[101, 102, 104]).unwrap(), 2);
+    assign_to_section(&mut prj, "Off", "Right", &[104, 105]).unwrap();
+    assert_eq!(sections(&prj), is(&[("Left", &[101]), ("Right", &[104, 105])]));
+    assert_eq!(prj.model_options.get("Off").unwrap().section_of(105), Some("Right"));
+    // Assigned again without a section they stay in theirs; the file keeps them.
+    assign(&mut prj, "Off", &[101, 104]).unwrap();
+    assert_eq!(sections(&prj), is(&[("Left", &[101]), ("Right", &[104, 105])]));
+    assert!(Project::from_json(&prj.to_json()).unwrap() == prj);
+    // Switched as a whole with the option.
+    let on = prj.clone();
+    set_active(&mut prj, "Off", false).unwrap();
+    assert!([101, 104, 105].iter().all(|x| page_of(&prj, id).switched_off_items().iter().any(|s| s.item.id() == *x)));
+    set_active(&mut prj, "Off", true).unwrap();
+    assert!(sections(&prj) == sections(&on));
+    // Another name, that of another section, none.
+    set_section(&mut prj, "Off", "Left", Some("West")).unwrap();
+    assert_eq!(sections(&prj), is(&[("Right", &[104, 105]), ("West", &[101])]));
+    set_section(&mut prj, "Off", "West", Some("Right")).unwrap();
+    assert_eq!(sections(&prj), is(&[("Right", &[101, 104, 105])]));
+    assert!(set_section(&mut prj, "Off", "West", None).unwrap_err().contains("West"));
+    // What leaves the option leaves its section, the last one takes it along.
+    unassign(&mut prj, &[105]);
+    define(&mut prj, "Other", "", "").unwrap();
+    assign(&mut prj, "Other", &[104]).unwrap();
+    assert_eq!(sections(&prj), is(&[("Right", &[101])]));
+    unassign(&mut prj, &[101]);
+    assert!(sections(&prj).is_empty());
+    set_section(&mut on.clone(), "Off", "Right", None).unwrap();
+}
+
+#[test]
+fn members_taken_over_under_new_ids_keep_their_section() {
+    let (mut prj, _) = with_area();
+    assign_to_section(&mut prj, "Off", "Left", &[101, 104]).unwrap();
+    let from = prj.model_options.get("Off").unwrap().clone();
+    let mut to = ModelOption::default();
+    to.take_members(&from, |id| [101, 105].contains(&id).then_some(id + 1000));
+    assert_eq!(to.members.iter().copied().collect::<Vec<_>>(), [1101, 1105]);
+    assert_eq!(to.sections, [("Left".to_string(), BTreeSet::from([1101]))].into());
+}
