@@ -432,7 +432,9 @@ pasante*. Una página *Patrón de taladrado* de una
 envolvente (*Nueva página de patrón de taladrado*,
 `add_page kind=drilling enclosure=+CAB1`) dibuja sus caras con sus taladros y recortes a
 una misma escala, acotados desde esa esquina, y al lado los tipos de taladros y recortes
-con su número.
+con su número. El informe *Leyenda de recortes* (`cutout_legend`)
+lista solo los recortes, cada uno con su letra en esa página, su forma, su centro desde la esquina inferior izquierda de la
+cara, su ancho y su alto antes del giro, el radio de esquina, el giro y el elemento para el que es; un contorno libre tiene el tamaño de su rectángulo envolvente.
 
 Una puerta doble (ver [Puerta del armario](#puerta-del-armario)) se taladra hoja por
 hoja: el informe, la página y los *Datos CN* toman cada hoja como una chapa propia,
@@ -584,6 +586,16 @@ retienen los penachos (el aire caliente se acumula debajo de ellas), los ventila
 los equipos de refrigeración los debilitan.
 
 ![Mapa térmico de una placa de montaje junto al cálculo de climatización de la envolvente](../../images/heat-map.png)
+
+Las comprobaciones de la disposición comparan también la potencia disipada de las mitades
+superior e inferior de la envolvente, sea cual sea la cara de los aparatos; un aparato
+sobre el centro cuenta en ambas según su altura. Una diferencia del 25 % de su suma o más
+se notifica como *Desigual*, con los aparatos de la mitad que disipa más, salvo si la potencia
+calienta la envolvente menos de 1 K. El límite es
+*Diferencia de las mitades menor que* en *Comprobaciones de disposición* (`panel_rules --loss_difference 30`,
+0: no comprobado). Sin potencia disipada, con aparatos sin datos o con una potencia
+adicional, que no tiene lugar, el resultado es *No verificado* en lugar de *Uniforme*.
+`panel_thermal` da también estos valores.
 
 ## Peso
 

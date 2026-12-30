@@ -15,6 +15,7 @@ mod database;
 pub mod fields;
 mod files;
 pub mod isam;
+pub mod pxf;
 pub mod schema;
 #[cfg(any(test, feature = "test-support"))]
 pub mod testing;

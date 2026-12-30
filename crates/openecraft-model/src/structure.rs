@@ -167,6 +167,14 @@ impl Dt {
         }
     }
 
+    /// Every aspect cleaned ([`clean_aspect`]).
+    pub fn cleaned(mut self) -> Dt {
+        for a in Aspect::ALL {
+            *self.get_mut(a) = clean_aspect(self.get(a));
+        }
+        self
+    }
+
     pub fn get(&self, a: Aspect) -> &str {
         match a {
             Aspect::Assignment => &self.assignment,
@@ -1594,7 +1602,7 @@ pub fn plan_rename_by(prj: &Project, aspect: Aspect, to: &dyn Fn(&str) -> Option
 
 /// Refuses a change of pages after which two of them that had different full names have the same: `changed` gives a
 /// page as it will be (None: it stays).
-fn refuse_pages_alike(prj: &Project, changed: &dyn Fn(&Page) -> Option<Page>) -> Result<(), String> {
+pub fn refuse_pages_alike(prj: &Project, changed: &dyn Fn(&Page) -> Option<Page>) -> Result<(), String> {
     const SHOWN: usize = 10;
     let mut names: HashMap<String, Vec<(String, bool)>> = HashMap::new();
     for pg in &prj.pages {

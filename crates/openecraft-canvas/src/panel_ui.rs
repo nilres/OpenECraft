@@ -493,6 +493,27 @@ fn custom_classes(prj: &Project) -> Vec<String> {
     v
 }
 
+/// The power loss of the halves of the enclosure and whether they are even.
+fn balance_line(ui: &mut egui::Ui, b: &panel::thermal::Balance, limit: f32) {
+    use panel::thermal::BalanceState;
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr_fmt!("Power loss: upper half {} W, lower half {} W", format!("{:.0}", b.upper), format!("{:.0}", b.lower)));
+        match b.state(limit) {
+            BalanceState::Even => ui.label(tr("Even")),
+            BalanceState::Unequal => ui.colored_label(crate::style::lock(), tr("Unequal")),
+            BalanceState::Negligible => ui.weak(tr("Unequal, but too little to matter")),
+            BalanceState::NotVerified => ui.weak(tr("Not verified")),
+            BalanceState::NotChecked => ui.weak(tr("Not checked")),
+        }
+    });
+    if !b.without_data.is_empty() {
+        ui.weak(tr_fmt!("Not counted, no power loss data: {}", b.without_data.join(", ")));
+    }
+    if b.without_place > 0.0 {
+        ui.weak(tr_fmt!("Not counted, extra loss without a place: {} W", format!("{:.0}", b.without_place)));
+    }
+}
+
 /// Rules and results of the layout checks of an enclosure: clearances, service
 /// space, heights above the floor, collision classes, thermal and manufacturing.
 fn checks_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize, findings: &[panel::Finding]) {
@@ -500,6 +521,7 @@ fn checks_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize, findings: &[p
         let e = &prj.layout.enclosures[ei];
         panel::thermal::device_temperatures(prj, e, &panel::thermal::heat_map(prj, e))
     };
+    let balance = panel::thermal::balance(prj, &prj.layout.enclosures[ei]);
     let custom = custom_classes(prj);
     egui::CollapsingHeader::new(tr("Layout checks")).id_salt("checks").show(ui, |ui| {
         let e = &mut prj.layout.enclosures[ei];
@@ -552,7 +574,12 @@ fn checks_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize, findings: &[p
             ui.label(tr("Stratification (factor c)"));
             ui.add(egui::DragValue::new(&mut r.stratification).speed(0.01).range(1.0..=2.0).clamp_existing_to_range(false)).on_hover_text(tr("Temperature rise at the roof against the middle (IEC/TR 60890)"));
             ui.end_row();
+            let tip = tr("The power loss of the upper and the lower half may differ by less than this, in % of their sum; 0: not checked");
+            row(ui, tr("Halves apart by less than"), &mut r.loss_difference, 100.0, " %", tip);
         });
+        if let Some(b) = &balance {
+            balance_line(ui, b, r.loss_difference);
+        }
         ui.label(RichText::new(tr("Manufacturing")).strong());
         egui::Grid::new("pchecks_mfg").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
             row(ui, tr("Web between holes"), &mut r.hole_web, 50.0, " mm", "");

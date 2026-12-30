@@ -225,6 +225,7 @@ DRAFT	ENTWURF	BROUILLON	BORRADOR
 DWG drawing	DWG-Zeichnung	Dessin DWG	Dibujo DWG
 DXF drawing	DXF-Zeichnung	Dessin DXF	Dibujo DXF
 Dark	Dunkel	Sombre	Oscuro
+Data	Daten	Données	Datos
 Data portal	Data Portal	Portail de données	Portal de datos
 Data type	Datentyp	Type de données	Tipo de datos
 Datasheet	Datenblatt	Fiche technique	Hoja de datos
@@ -259,6 +260,7 @@ Device {}	Betriebsmittel {}	Appareil {}	Dispositivo {}
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Devices	Betriebsmittel	Appareils	Dispositivos
 Devices the project has already, by default as device_tags has it in paste: new (the macro brings devices with tags of their own), keep (its functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open); on pages of the schematic	Betriebsmittel, die das Projekt schon hat, ohne Angabe wie paste von device_tags: new (das Makro bringt Betriebsmittel mit eigenen Kennzeichen), keep (seine Funktionen kommen zum Betriebsmittel mit demselben Kennzeichen) oder later (eigene Betriebsmittel mit einem Kennzeichen wie -K1? für renumber_devices mit only_open); auf Schaltplanseiten	Appareils que le projet a déjà, par défaut comme paste de device_tags : new (la macro apporte des appareils avec leurs propres repères), keep (ses fonctions rejoignent l'appareil du même repère) ou later (des appareils à part avec un repère comme -K1? pour renumber_devices avec only_open) ; sur les folios de schéma	Equipos que el proyecto ya tiene, de forma predeterminada como paste de device_tags: new (la macro trae equipos con identificadores propios), keep (sus funciones se unen al equipo del mismo identificador) o later (equipos propios con un identificador como -K1? para renumber_devices con only_open); en páginas de esquema
+Devices with these tags exist already: {}	Betriebsmittel mit diesen Kennzeichen gibt es schon: {}	Des appareils avec ces repères existent déjà : {}	Ya existen dispositivos con estos identificadores: {}
 Diameter (mm)	Durchmesser (mm)	Diamètre (mm)	Diámetro (mm)
 Digits before the letters	Ziffern vor den Kennbuchstaben	Chiffres avant les lettres	Cifras antes de las letras
 Dimensions	Abmessungen	Dimensions	Dimensiones
@@ -600,6 +602,8 @@ Name of the bus interface: the ports of one share an address	Name der Busschnitt
 Name of the copy	Name der Kopie	Nom de la copie	Nombre de la copia
 Name of the plot, e.g. the cadastral parcel	Name des Grundstücks, z. B. das Flurstück	Nom du terrain, p. ex. la parcelle cadastrale	Nombre de la parcela, p. ej. la parcela catastral
 Name of the point, e.g. a survey point	Name des Punkts, z. B. ein Vermessungspunkt	Nom du point, p. ex. un point géodésique	Nombre del punto, p. ej. un punto topográfico
+Name of the scheme	Name des Schemas	Nom du schéma	Nombre del esquema
+Name of the shield	Name des Schirms	Nom du blindage	Nombre de la pantalla
 Name of the template	Name der Vorlage	Nom du modèle	Nombre de la plantilla
 Name of the title block	Name des Schriftfelds	Nom du cartouche	Nombre del cajetín
 Name of the title block (one of the project's own is replaced)	Name des Schriftfelds (ein eigenes des Projekts wird ersetzt)	Nom du cartouche (un cartouche propre au projet est remplacé)	Nombre del cajetín (uno propio del proyecto se sustituye)
@@ -622,6 +626,7 @@ No PLC named {}	Keine SPS namens {}	Aucun automate nommé {}	Ningún PLC llamado
 No Vault item matches a part of the project	Kein Vault-Element passt zu einem Artikel des Projekts	Aucun élément Vault ne correspond à un article du projet	Ningún elemento de Vault coincide con un artículo del proyecto
 No accessory list {}	Keine Zubehörliste {}	Aucune liste d'accessoires {}	No existe la lista de accesorios {}
 No building named {}	Kein Gebäude namens {}	Aucun bâtiment nommé {}	Ningún edificio llamado {}
+No cable definition {}	Keine Kabeldefinition {}	Aucune définition de câble {}	No existe la definición de cable {}
 No cable {}	Kein Kabel {}	Aucun câble {}	No hay manguera {}
 No circuit {}	Kein Stromkreis {}	Aucun circuit {}	Ningún circuito {}
 No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontraron circuitos
@@ -715,6 +720,7 @@ Not a valid part: {}	Kein gültiger Artikel: {}	Article non valide : {}	No es un
 Not a valid rule set file: {}	Keine gültige Regelwerksdatei: {}	Fichier de règles non valide : {}	Archivo de reglas no válido: {}
 Not a voltage in V: {}	Keine Spannung in V: {}	Pas une tension en V : {}	No es una tensión en V: {}
 Not applicable	Entfällt	Sans objet	No aplicable
+Not counted, no power loss data: {}	Nicht gezählt, ohne Daten zur Verlustleistung: {}	Non compté, sans données de puissance dissipée : {}	Sin contar, sin datos de potencia disipada: {}
 Not imported	Nicht importiert	Non importé	No importado
 Not in the file	Nicht in der Datei	Absent du fichier	No está en el archivo
 Not in the schematic	Nicht im Schaltplan	Pas dans le schéma	No está en el esquema
@@ -745,6 +751,7 @@ On the head station	Auf der Kopfstation	Sur la station de tête	En la estación 
 Only cables with a question mark in their tag get a number	Nur Kabel mit einem Fragezeichen im Kennzeichen erhalten eine Nummer	Seuls les câbles dont le repère contient un point d'interrogation reçoivent un numéro	Solo reciben número los cables con un signo de interrogación en su identificador
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
 Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Nur Zeilen mit diesem Text oder Zeilen, deren Eigenschaft einen Vergleich wie power > 2 kW erfüllt	Seulement les lignes contenant ce texte ou dont la propriété satisfait une comparaison comme power > 2 kW	Solo filas que contienen este texto o cuya propiedad cumple una comparación como power > 2 kW
+Only the boxes this update scheme takes	Nur die Kästen, die dieses Aktualisierungsschema nimmt	Seulement les boîtes que prend ce schéma de mise à jour	Solo las cajas que toma este esquema de actualización
 Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Nur die Gruppen, die diesen Mustern entsprechen, z. B. -X* (durch Kommas getrennt); leer: alle	Seulement les groupes correspondant à ces motifs, p. ex. -X* (séparés par des virgules) ; vide : tous	Solo los grupos que coinciden con estos patrones, p. ej. -X* (separados por comas); vacío: todos
 Only the points of this PLC station and its remote stations (default: all)	Nur die Anschlüsse dieser SPS-Station und ihrer dezentralen Stationen (Standard: alle)	Seulement les points de cette station d'automate et de ses stations décentralisées (par défaut : toutes)	Solo los puntos de esta estación de PLC y de sus estaciones remotas (predeterminado: todas)
 Only the rows that lead to an item of this page	Nur die Zeilen, die zu einem Objekt dieser Seite führen	Seulement les lignes qui mènent à un élément de cette page	Solo las filas que llevan a un elemento de esta página
@@ -894,6 +901,7 @@ Project management	Projektverwaltung	Gestion de projets	Gestión de proyectos
 Project manager	Projektleiter	Chef de projet	Jefe de proyecto
 Project name	Projektname	Nom du projet	Nombre del proyecto
 Project properties	Projekteigenschaften	Propriétés du projet	Propiedades del proyecto
+Project the macro was made in	Projekt, in dem das Makro erstellt wurde	Projet dans lequel la macro a été créée	Proyecto en el que se creó la macro
 Properties	Eigenschaften	Propriétés	Propiedades
 Property	Eigenschaft	Propriété	Propiedad
 Prospective fault current at the origin (kA)	Kurzschlussstrom am Speisepunkt (kA)	Courant de défaut présumé à l'origine (kA)	Corriente de defecto presunta en el origen (kA)
@@ -1072,6 +1080,7 @@ Solenoid not linked	Magnetspule nicht verknüpft	Bobine non liée	Bobina no vinc
 Sort by	Sortieren nach	Trier par	Ordenar por
 Source	Quelle	Source	Origen
 Source discrepancies	Quellenabweichungen	Écarts entre sources	Discrepancias de fuentes
+Source of the macro, e.g. a drawing number	Quelle des Makros, z. B. eine Zeichnungsnummer	Source de la macro, p. ex. un numéro de plan	Origen de la macro, p. ej. un número de plano
 Source of the star	Quelle des Sterns	Source de l'étoile	Origen de la estrella
 Sources	Quellen	Sources	Fuentes
 Spare	Reserve	Réserve	Reserva
@@ -1282,6 +1291,7 @@ Unplaced	Nicht platziert	Non placés	No colocados
 Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non résolus ({})	Colocaciones sin resolver ({})
 Unused	Unbenutzt	Inutilisés	Sin usar
 Update	Aktualisieren	Mettre à jour	Actualizar
+Update scheme {} exists already	Das Aktualisierungsschema {} gibt es schon	Le schéma de mise à jour {} existe déjà	El esquema de actualización {} ya existe
 Upload	Hochladen	Envoyer	Subir
 Uploading {}…	{} wird hochgeladen…	Envoi de {}…	Subiendo {}…
 Use	Nutzung	Usage	Uso
@@ -1298,6 +1308,7 @@ Variant	Variante	Variante	Variante
 Variant of the macro (default: its first)	Variante des Makros (Standard: seine erste)	Variante de la macro (par défaut : la première)	Variante de la macro (por defecto: la primera)
 Verified	Nachgewiesen	Vérifié	Verificado
 Version	Version	Version	Versión
+Version of the macro, e.g. 1.2	Version des Makros, z. B. 1.2	Version de la macro, p. ex. 1.2	Versión de la macro, p. ej. 1.2
 View	Ansicht	Affichage	Ver
 Viewer	Betrachter	Lecteur	Lector
 Visual inspection	Besichtigung	Examen visuel	Inspección visual

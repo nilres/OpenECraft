@@ -15,10 +15,19 @@ const MAX_FILES: usize = 20_000;
 #[derive(Clone, Debug, Default)]
 pub struct Files(BTreeMap<String, Vec<u8>>);
 
-/// The files of the tables, and those that name the version.
+/// The folder with the pictures of the pages, and the most bytes one of them may have to be kept.
+const PICTURES: &str = "images/";
+const MAX_PICTURE: usize = 4 << 20;
+
+/// The files of the tables, those that name the version, and the pictures.
 fn wanted(name: &str) -> bool {
     let lower = name.to_ascii_lowercase();
-    lower.matches('/').count() < 2 && (lower.ends_with(".eod") || lower.ends_with(".eox") || lower == "_bakinfo.xml" || lower == "projectinfo.xml")
+    lower.matches('/').count() < 2 && (lower.ends_with(".eod") || lower.ends_with(".eox") || lower == "_bakinfo.xml" || lower == "projectinfo.xml" || lower.starts_with(PICTURES))
+}
+
+/// Whether a file is kept: a large picture is not.
+fn kept(name: &str, size: usize) -> bool {
+    size <= MAX_PICTURE || !name.to_ascii_lowercase().starts_with(PICTURES)
 }
 
 impl Files {
@@ -28,6 +37,12 @@ impl Files {
 
     pub fn names(&self) -> impl Iterator<Item = &str> {
         self.0.keys().map(String::as_str)
+    }
+
+    /// The picture a page names by its path, which begins with a word for the folder of the pictures (`$(IMG)`).
+    pub fn picture(&self, path: &str) -> Option<&[u8]> {
+        let name = path.rsplit(['\\', '/']).next()?.to_lowercase();
+        self.0.iter().find(|(n, _)| n.to_lowercase().strip_prefix(PICTURES) == Some(&name)).map(|(_, data)| data.as_slice())
     }
 
     /// The files of a backup (`.zw1`), which is a 7-Zip archive. A protected one is refused.
@@ -54,7 +69,7 @@ impl Files {
                 }
                 left -= buf.len() as u64;
                 let name = entry.name().replace('\\', "/");
-                if !entry.is_directory() && wanted(&name) {
+                if !entry.is_directory() && wanted(&name) && kept(&name, buf.len()) {
                     files.insert(name, buf);
                 }
                 Ok(true)
@@ -92,7 +107,10 @@ impl Files {
                     let mut buf = Vec::new();
                     std::fs::File::open(&at).and_then(|f| f.take(left + 1).read_to_end(&mut buf)).map_err(|e| error(&at, e))?;
                     left = left.checked_sub(buf.len() as u64).ok_or_else(|| large(limit))?;
-                    files.insert(format!("{inside}{name}"), buf);
+                    let name = format!("{inside}{name}");
+                    if kept(&name, buf.len()) {
+                        files.insert(name, buf);
+                    }
                 }
             }
         }

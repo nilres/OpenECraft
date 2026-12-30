@@ -824,7 +824,6 @@ Name of the revision style; empty: the built-in style	Имя стиля реви
 Name of the revision the changes are marked since; empty: the last released one	Имя ревизии, с которой отмечаются изменения; пусто: последняя выпущенная
 Name of the safety function to remove	Имя удаляемой функции безопасности
 Name of the scenario	Имя сценария
-Name of the scheme	Имя схемы
 Name of the scheme (empty: the selected one)	Имя схемы (пусто: выбранная)
 Name of the segment	Имя сегмента
 Name of the title block (with page_type: empty removes the choice)	Имя основной надписи (с page_type: пусто удаляет выбор)
@@ -1118,7 +1117,7 @@ Project reports	Отчёты проекта
 Project statistics	Статистика проекта
 Project templates	Шаблоны проектов
 Project views	Представления проекта
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Проекты других программ, открываемые как проект: Elektroplanung (.epr), экспорты проектов EPLAN (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Проекты других программ, открываемые как проект: Elektroplanung (.epr), экспорты проектов EPLAN (.epj) и резервные копии (.zw1)
 Prompts	Промпты
 Property and function definitions, property values and placement schemes	Определения свойств и функций, значения свойств и схемы размещения
 Property key	Ключ свойства
@@ -1548,7 +1547,6 @@ The width of the table must be from 20 to 1000 mm	Ширина таблицы д
 The wire has no length	У соединения нет длины
 The wire that jumps: vertical or horizontal	Провод, который перескакивает: vertical или horizontal
 The wrap width must not be negative	Ширина переноса не может быть отрицательной
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Тепловое моделирование монтажной панели: температуры воздуха, горячая точка, источники тепла и температура у каждого устройства
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Толщина наружных стен в mm, от 0 до 2000 (по умолчанию 300): проёмы окон так же глубоки
 This format needs an output file (path)	Для этого формата нужен выходной файл (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Наклон модулей на плоской крыше или столов наземного поля в градусах

@@ -50,6 +50,19 @@ fn random<const N: usize>() -> Result<[u8; N], String> {
 /// The document `pdf` of [`crate::pdf`] (none of PDF/A, which forbids encryption) with the protection. Of a document for
 /// reading only nobody has the password that lifts it: it is random and not kept.
 pub fn protect(pdf: &str, protection: Protection) -> Result<Vec<u8>, String> {
+    let (mut doc, _) = encrypted(pdf, protection)?;
+    let mut out = Vec::with_capacity(pdf.len() + pdf.len() / 16);
+    doc.save_to(&mut out).map_err(|e| e.to_string())?;
+    Ok(out)
+}
+
+/// As [`protect`], in the order of fast web view.
+pub fn protect_for_web(pdf: &str, protection: Protection) -> Result<Vec<u8>, String> {
+    let (doc, state) = encrypted(pdf, protection)?;
+    crate::linear::linearized(doc, Some(&state))
+}
+
+fn encrypted(pdf: &str, protection: Protection) -> Result<(Document, EncryptionState), String> {
     protection.check()?;
     let failed = |e: lopdf::Error| e.to_string();
     let mut doc = Document::load_mem(pdf.as_bytes()).map_err(failed)?;
@@ -73,9 +86,7 @@ pub fn protect(pdf: &str, protection: Protection) -> Result<Vec<u8>, String> {
     })
     .map_err(failed)?;
     doc.encrypt(&state).map_err(failed)?;
-    let mut out = Vec::with_capacity(pdf.len() + pdf.len() / 16);
-    doc.save_to(&mut out).map_err(|e| e.to_string())?;
-    Ok(out)
+    Ok((doc, state))
 }
 
 #[cfg(test)]

@@ -15,7 +15,7 @@ use openecraft_core::model::{JumperKind, Project, StripReport};
 use openecraft_core::panel;
 use openecraft_core::parts::PartsDb;
 use openecraft_core::strip_accessories::{self, Place};
-use openecraft_core::strips::{self, ElementKind};
+use openecraft_core::strips::{self, area_parts, ElementKind};
 use openecraft_core::terminal_gen::{self, Pattern};
 use openecraft_core::terminal_join;
 use openecraft_core::terminal_optimize::{self, Class, Optimized, Options};
@@ -323,8 +323,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_area_part",
         help: tr_const!("Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one"),
-        params: &[STRIP, param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX), param("part", Kind::Str, tr_const!("Part number of a terminal part; empty: the area has the parts of the strip"))],
+        params: &[
+            STRIP,
+            param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX),
+            param("part", Kind::Str, tr_const!("Part number of a terminal part; empty: the area has the parts of the strip")),
+            optional("designations", Kind::Bool, tr_const!("Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)")),
+        ],
         run: set_area_part,
+    },
+    CtxSpec {
+        name: "list_area_parts",
+        help: tr_const!("Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part"),
+        params: &[STRIP, param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX), optional("all", Kind::Bool, tr_const!("Also the terminal parts that do not fit, with the reason"))],
+        run: |c, a| list_area_parts(c.project(), a),
     },
     CtxSpec {
         name: "set_terminals_open",
@@ -842,8 +853,33 @@ fn set_area_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         existing(prj, &strip)?;
         let id = a.int("id").unwrap_or_default() as u64;
         panel::refitting(prj, &strip, |prj| strips::areas::set_part(prj, &strip, id, a.req("part")))?;
-        get_strip(prj, a)
+        let had = if a.flag("designations") { area_parts::take_points(prj, &strip, id)? } else { Vec::new() };
+        let mut out = get_strip(prj, a)?;
+        if a.flag("designations") {
+            out["replaced"] = had.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
+        }
+        Ok(out)
     })
+}
+
+fn list_area_parts(prj: &Project, a: &Args) -> Result<Value, String> {
+    let strip = strip_tag(prj, a);
+    existing(prj, &strip)?;
+    let area = area_parts::area_from(prj, &strip, a.int("id").unwrap_or_default() as u64)?;
+    let wanted = area_parts::wanted(prj, &area);
+    let (mut fitting, mut others) = (Vec::new(), Vec::new());
+    for p in openecraft_core::parts::group_choices(&prj.parts, None, "Terminals").into_iter().filter(|p| strips::is_terminal_part(p)) {
+        match wanted.fits(p) {
+            Ok(open) => fitting.push(json!({ "part": p.number, "description": p.description, "open": open })),
+            Err(why) => others.push(json!({ "part": p.number, "description": p.description, "reason": why })),
+        }
+    }
+    let keys: Vec<&str> = area.terminals.iter().map(|t| t.key.as_str()).collect();
+    let mut out = json!({ "strip": strip, "terminals": keys, "part": area.part, "parts": fitting });
+    if a.flag("all") {
+        out["not_fitting"] = json!(others);
+    }
+    Ok(out)
 }
 
 fn set_terminals_open(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

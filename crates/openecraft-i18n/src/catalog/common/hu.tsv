@@ -490,6 +490,7 @@ Name (default: the name of the file)	Név (alapértelmezés: a fájl neve)
 Name of the copy	A másolat neve
 Name of the plot, e.g. the cadastral parcel	A telek neve, pl. a helyrajzi szám
 Name of the point, e.g. a survey point	A pont neve, pl. egy geodéziai pont
+Name of the scheme	A séma neve
 Name of the template	A sablon neve
 Name of the title block	A szövegmező neve
 Net	Hálózat

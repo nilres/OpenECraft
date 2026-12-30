@@ -133,12 +133,25 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("view", Kind::Str, tr_const!("View name as shown by list_views")),
             param("property", Kind::Str, tr_const!("The property as in a line of the filter, e.g. device.location")),
+            optional("language", Kind::Str, tr_const!("Language code of the project the values are listed in (default: the texts as entered)")),
             optional("offset", Kind::Int, tr_const!("Number of values to skip (default 0)")),
             optional("limit", Kind::Int, tr_const!("Most values to show (default 200)")),
         ],
         needs_project: true,
         effect: Effect::Read,
         run: list_view_values,
+    },
+    Tool {
+        name: "view_filter_scheme",
+        help: tr_const!("Gives the filter of a view as a filter scheme: a file the filter dialog of the navigators imports and set_view_filter takes in another project"),
+        params: &[
+            param("view", Kind::Str, tr_const!("View name as shown by list_views")),
+            optional("name", Kind::Str, tr_const!("Name of the scheme (default: the title of the view)")),
+            optional("path", Kind::Str, tr_const!("Output file; without it the content is returned")),
+        ],
+        needs_project: true,
+        effect: Effect::Change,
+        run: view_filter_scheme,
     },
     Tool {
         name: "report",
@@ -782,10 +795,33 @@ fn list_view_values(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &
     let prj = &*need(prj)?;
     let (offset, limit) = part_of(a)?;
     let def = known_view(plugins, prj, a.req("view").trim())?;
+    let language = a.str("language").unwrap_or_default().trim().to_string();
+    if !language.is_empty() && !crate::builtin::views::has_language(prj, &language) {
+        return Err(crate::builtin::views::no_language(&language));
+    }
+    let line = openecraft_view::criteria::Criterion { property: a.req("property").to_string(), language, ..Default::default() };
     let an = analysis_of(plugins, prj, &def);
-    let found = openecraft_view::values(prj, &openecraft_core::index::Index::build(prj), an.as_ref(), &check_titles(plugins), &def, a.req("property"))?;
+    let found = openecraft_view::values(prj, &openecraft_core::index::Index::build(prj), an.as_ref(), &check_titles(plugins), &def, &line.asked())?;
     let values: Vec<Value> = found.iter().skip(offset).take(limit).map(|(value, count)| json!({ "value": value, "count": count })).collect();
     Ok(json!({ "values": values, "total": found.len() }))
+}
+
+fn view_filter_scheme(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
+    use openecraft_view::filter_schemes::{to_json, FilterScheme};
+    let def = known_view(plugins, need(prj)?, a.req("view").trim())?;
+    if def.filter.trim().is_empty() {
+        return Err(tr_fmt!("The view {} has no filter", def.name));
+    }
+    let title = if def.title.is_empty() { def.name.clone() } else { text(&def.title).to_string() };
+    let name = a.str("name").map(str::trim).filter(|n| !n.is_empty()).map_or(title, str::to_string);
+    let content = to_json(&[FilterScheme { name: name.clone(), root: def.root, filter: def.filter }]);
+    match a.str("path").map(str::trim).filter(|p| !p.is_empty()) {
+        Some(path) => {
+            files.write(path, content.as_bytes())?;
+            Ok(json!({ "path": path, "name": name }))
+        }
+        None => Ok(json!({ "name": name, "content": content })),
+    }
 }
 
 fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {

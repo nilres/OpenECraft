@@ -824,7 +824,6 @@ Name of the revision style; empty: the built-in style	Назва стилю ре
 Name of the revision the changes are marked since; empty: the last released one	Назва ревізії, з якої позначаються зміни; порожньо: остання випущена
 Name of the safety function to remove	Назва функції безпеки для вилучення
 Name of the scenario	Назва сценарію
-Name of the scheme	Назва схеми
 Name of the scheme (empty: the selected one)	Назва схеми (порожньо: вибрана)
 Name of the segment	Назва сегмента
 Name of the title block (with page_type: empty removes the choice)	Назва основного напису (з page_type: порожньо видаляє вибір)
@@ -1118,7 +1117,7 @@ Project reports	Звіти проєкту
 Project statistics	Статистика проєкту
 Project templates	Шаблони проєктів
 Project views	Подання проєкту
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr), експорти проєктів EPLAN (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr), експорти проєктів EPLAN (.epj) та резервні копії (.zw1)
 Prompts	Промпти
 Property and function definitions, property values and placement schemes	Визначення властивостей і функцій, значення властивостей і схеми розміщення
 Property key	Ключ властивості
@@ -1548,7 +1547,6 @@ The width of the table must be from 20 to 1000 mm	Ширина таблиці м
 The wire has no length	З'єднання не має довжини
 The wire that jumps: vertical or horizontal	Провід, що перескакує: vertical або horizontal
 The wrap width must not be negative	Ширина перенесення не може бути від'ємною
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Теплове моделювання монтажної панелі: температури повітря, гаряча точка, джерела тепла й температура біля кожного пристрою
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Товщина зовнішніх стін у mm, від 0 до 2000 (типово 300): отвори вікон мають таку глибину
 This format needs an output file (path)	Цей формат потребує вихідного файлу (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Нахил модулів на плоскому даху або столів наземного поля в градусах

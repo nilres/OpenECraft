@@ -8,7 +8,7 @@
 //! first and the second target.
 use super::{xy, Frame, Variant};
 use crate::geom::{p, P};
-use crate::model::structure::{Dt, StructureBox};
+use crate::model::structure::StructureBox;
 use crate::model::{ConnDef, Junction, JunctionKind, SymbolInst, TeeDir};
 use crate::symlib::UserSymbol;
 use openecraft_parts::xml::Element;
@@ -188,12 +188,10 @@ pub(super) fn structure_box(el: &Element, f: Frame) -> Option<StructureBox> {
         None => Some(f.origin),
     };
     let (a, b) = (corner("A1631")?, corner("A1632")?);
-    let props = el.child("P144").or_else(|| el.child("P150"));
-    let aspect = |key| props.and_then(|p| p.attribute(key)).unwrap_or_default().to_string();
     Some(StructureBox {
         a: p(a.x.min(b.x), a.y.min(b.y)),
         b: p(a.x.max(b.x), a.y.max(b.y)),
-        structure: Dt { assignment: aspect("P1100"), function: aspect("P1200"), installation: aspect("P1300"), location: aspect("P1400"), ..Default::default() },
+        structure: el.child("P144").or_else(|| el.child("P150")).map(super::structure_in).unwrap_or_default(),
         ..Default::default()
     })
 }

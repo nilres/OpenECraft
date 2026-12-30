@@ -16,11 +16,15 @@ abren con el zoom elegido (`zoom`: `page` o un porcentaje) y marcadores según e
 (`bookmarks`) con un texto a su elección (`bookmark_text`, p. ej. `{sheet} {page.description}`), en varios idiomas del proyecto en un archivo (`languages`, p. ej. `de, en`: todas las páginas una vez por
 idioma, cada idioma con sus propios marcadores), si se desea con una página por dispositivo tras los dibujos
 (`device_pages`: sus propiedades, sus artículos y un enlace a cada lugar donde está dibujado; su función principal en el
-dibujo lleva allí; `device_filter` toma solo los dispositivos cuyo identificador coincide, p. ej. `*-K*, =A1*`),
+dibujo lleva allí; `device_filter` toma solo los dispositivos cuyo identificador coincide, p. ej. `*-K*, =A1*`;
+`device_areas` elige sus secciones y su orden, `device_properties` y `part_properties` las propiedades en ellas, cada una con
+un nombre propio si se desea, p. ej. `device.description=Uso; device.width`),
 si se desea con enlaces por todos los lugares de un dispositivo (`jump_chain`: un clic en el tercio izquierdo de un símbolo
 lleva al lugar siguiente, en el derecho al anterior, en el centro a la función principal), si se desea de solo lectura
 (`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
-(`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva), **DXF** y **DWG**
+(`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva) o para la
+vista rápida en la web (`fast_web_view`: un lector muestra las páginas de un archivo en un servidor web antes de cargarlo
+entero), **DXF** y **DWG**
 (AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
 discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
@@ -59,7 +63,11 @@ abiertas un cuerpo de superficie) y **SolidCraft** (`.sc`, los diseños del CAD
 paramétrico SolidCraft; un componente por envolvente con un cuerpo de malla por
 elemento, colores, milímetros, z hacia arriba) –
 paredes, puerta, placa de montaje, carriles, canaletas, barras y dispositivos con los
-modelos 3D de sus artículos.
+modelos 3D de sus artículos. En un proyecto con varias envolventes, la exportación pregunta cuáles se escriben (*Envolventes*,
+`enclosures`: sus nombres, separados por comas; sin indicación todas): las elegidas conservan su posición entre sí
+y empiezan en el origen, y el archivo lleva dentro su nombre en lugar del nombre del proyecto (no en IFC). *Diseño del armario en 3D, un
+archivo por envolvente (ZIP)* (`layout_3d_zip`) escribe cada envolvente en un archivo propio, en el origen y con su
+nombre, del tipo de archivo `type` (`step`, por defecto, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **Importación DXF / DWG** (*Archivo › Importación › Importar DXF / DWG como página…*): dibujos antiguos como gráficos
 en una nueva página de esquema – líneas, polilíneas, círculos, arcos, elipses, splines,
 textos, MTEXT, referencias de bloque y cotas, en sus unidades, reducidos a escala hasta
@@ -335,6 +343,7 @@ en un paso posterior.
 | Colocación de función | un símbolo propio, dibujado con el símbolo que define la exportación, con la designación de su aparato (`-K11`) como identificador, precedida de los textos `=` y `+` del cuadro de estructura donde está su lugar (`=A+B-K11`); la misma designación en dos páginas es un solo aparato, su primera función la función principal y las demás funciones auxiliares; una función sin designación numerada no tiene identificador |
 | Líneas, polígonos, círculos y textos dibujados en la página | líneas, polígonos, círculos y textos de la página |
 | Línea de definición de cable (una función `SPECIAL/4` con una línea a través de hilos) | una definición de cable: los hilos que cruza pasan a ser los conductores de su cable, que su designación nombra (`-W1`) y que toma los textos `=` y `+` del cuadro de estructura donde está su línea; una línea sin longitud sigue siendo una marca de conexión; un cable dibujado en una página posterior conserva los conductores del primero y toma uno por cada hilo que le falte; un punto de definición de conexión donde la línea cruza un hilo da al conductor su número o color; el cable toma el artículo y la sección de la línea y los conductores libres del artículo |
+| Punto de definición de conexión en un hilo | un punto de definición de conexión: su hilo recibe el color, la sección, el tipo, la longitud y el artículo que nombra, y su designación; una sección en otra unidad que mm² conserva el número sin más del archivo |
 | ID de objeto de una página, de una función colocada o de una línea de definición de cable (`A1`) | una clave externa del sistema `eplan` |
 | Páginas de resumen, resumen de cables, disposición y vista del modelo | omitidas: la exportación no contiene dibujo de las páginas de resumen, se generan a partir del proyecto; la disposición llegará en un paso posterior |
 
@@ -351,13 +360,32 @@ lee (por su número, con su frecuencia y su primer valor, de modo que se ve un t
 los registros fuera de las páginas por su nombre. Una fila lleva a su objeto o a su página. Los atributos
 de los propios registros no se enumeran.
 
-Los números delante del número de página de un identificador de página (`1 2:5`) no son textos de
-estructura, y la exportación no los vincula con los textos; por eso la estructura de las páginas no
-se importa: las páginas conservan sus números y los aparatos sus identificadores simples. Solo un
-aparato o un cable en un cuadro de estructura de la página toma los textos `=` y `+` del cuadro. Un
-identificador bajo dos números de estructura distintos no se puede distinguir: el primero lo
+Un aparato o un cable tiene la estructura que nombra su función (`=A1+CAB1.X1-K1`), si no los textos `=` y `+` del cuadro de
+estructura de la página donde está su lugar. Los números delante del número de página de un identificador de página (`1 2:5`)
+no son textos de estructura, y la exportación no los vincula con los textos; sus páginas conservan por eso solo sus números. Un
+identificador sin estructura bajo dos números de estructura distintos no se puede distinguir: el primero lo
 conserva, los siguientes quedan sin identificador, y la importación los cuenta. Un cable entre ellos no se importa. No se dibujan hilos
 a través de un punto de interrupción de conexión automática de la exportación.
+
+## Proyectos de EPLAN abiertos directamente
+
+Una copia de seguridad de un proyecto de EPLAN (`.zw1`) se abre sin exportación: *Archivo › Abrir*, *Archivo › Importar ›
+Importar proyecto de otro programa…*, o `import_project --path plant.zw1` en la línea de comandos. OpenECraft lee la base de
+datos del proyecto que contiene y hace de ella un proyecto propio como en la sección anterior, con la misma tabla y el mismo
+informe *Informe de importación*. El proyecto de EPLAN solo se lee, nunca se modifica. Frente a una exportación se añaden:
+
+- **La estructura de las páginas:** función, lugar y tipo de documento (`=A1+CAB1&EFS`). Los números de página cuentan dentro
+  de ella; dos páginas 1 con estructuras distintas conservan ambas su número.
+- **Los símbolos.** Los aparatos están dibujados con las bibliotecas de símbolos guardadas en el proyecto, también donde una
+  exportación se guardó sin sus datos maestros. Solo se toman los símbolos que usan sus páginas y se quedan en el proyecto
+  abierto.
+- **Las hojas.** Una página tiene el tamaño de su formulario; una sin formulario tiene el que nombran los ajustes del proyecto.
+- **Las imágenes** de las páginas, hasta 1 MB cada una.
+
+La base de datos describe ella misma sus tablas y campos, por lo que no se pregunta por ninguna versión de EPLAN; se ha
+probado con EPLAN 2026. Un proyecto que no encaja con su propia descripción, o protegido con contraseña, se rechaza con un
+mensaje, nunca se lee en parte. Una copia puede tener hasta 2 GB descomprimida. Un símbolo con menos puntos de conexión que
+su función muestra los primeros.
 
 ## Autodesk Vault
 

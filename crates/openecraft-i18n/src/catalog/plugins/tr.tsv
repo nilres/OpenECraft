@@ -844,7 +844,6 @@ Name of the revision style; empty: the built-in style	Revizyon stilinin adı; bo
 Name of the revision the changes are marked since; empty: the last released one	Değişikliklerin işaretlendiği revizyonun adı; boş: son yayımlanan
 Name of the safety function to remove	Kaldırılacak güvenlik fonksiyonunun adı
 Name of the scenario	Senaryonun adı
-Name of the scheme	Düzenin adı
 Name of the scheme (empty: the selected one)	Düzenin adı (boş: seçili olan)
 Name of the segment	Segmentin adı
 Name of the title block (with page_type: empty removes the choice)	Antedin adı (page_type ile: boş seçimi kaldırır)
@@ -1148,7 +1147,7 @@ Project reports	Proje raporları
 Project statistics	Proje istatistikleri
 Project templates	Proje şablonları
 Project views	Proje görünümleri
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Proje olarak açılan başka programların projeleri: Elektroplanung (.epr), EPLAN proje dışa aktarımları (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Proje olarak açılan başka programların projeleri: Elektroplanung (.epr), EPLAN proje dışa aktarımları (.epj) ve yedekleri (.zw1)
 Prompts	İstemler
 Property and function definitions, property values and placement schemes	Özellik ve fonksiyon tanımları, özellik değerleri ve yerleştirme şemaları
 Property key	Özellik anahtarı
@@ -1580,7 +1579,6 @@ The width of the table must be from 20 to 1000 mm	Tablo genişliği 20 ile 1000 
 The wire has no length	Bağlantının uzunluğu yok
 The wire that jumps: vertical or horizontal	Atlayan tel: vertical veya horizontal
 The wrap width must not be negative	Kaydırma genişliği negatif olamaz
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Montaj plakasının termik simülasyonu: hava sıcaklıkları, sıcak nokta, ısı kaynakları ve her cihazdaki sıcaklık
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dış duvarların mm cinsinden kalınlığı, 0 ila 2000 (varsayılan 300): pencerelerin açıklıkları o kadar derindir
 This format needs an output file (path)	Bu biçim bir çıktı dosyası (path) gerektirir
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Düz çatıdaki modüllerin veya arazi tipi masaların eğimi, derece

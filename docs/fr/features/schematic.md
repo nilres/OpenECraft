@@ -284,6 +284,13 @@ refusé et les nomme. Commandes : `replace_in_structure`, `upper_case_structure`
 Le tableau montre à côté d'un identificateur renommé son nom d'origine, celui que le tableau
 a montré en premier. Une description peut avoir plusieurs lignes (Entrée).
 
+**Un autre identificateur pour les pages d'un nœud.** Dans le volet Pages, classé par structure, un double-clic sur
+un nœud ou *Renommer…* dans son menu donne aux pages en dessous un autre identificateur, avec les fonctions qui s'y
+trouvent ; le reste du projet garde l'ancien. Un appareil qui a aussi des fonctions sur d'autres pages est séparé :
+celles-ci gardent leur repère. Avec *Aussi les fonctions sur d'autres pages*, il suit en entier. Le dialogue montre
+d'abord ce qui change et ne réunit les appareils dont le nouveau repère existe déjà que sur demande. Commande :
+`rename_page_structure`.
+
 **Descriptions en plusieurs langues.** Les descriptions des identificateurs et des codes du type de document sont
 des textes du projet : le dictionnaire (*Données de projet › Langues du projet…*) les liste et les traduit, et un
 export dans une autre langue les écrit dans celle-ci, dans les cartouches et les rapports.
@@ -365,6 +372,14 @@ D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la 
 `=A1+CAB1`, une cible dans `=A1+CAB2` est alors `+CAB2/3.4`. *Préfixe selon le type de la page cible* donne aux
 renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Toutes changent
 chaque renvoi du projet d'un coup.
+
+**Sous-projets.** Dans un sous-projet, les fonctions et les points d'interruption continuent de nommer leurs
+correspondants sur les pages restées dans le projet principal, comme ils le faisaient là-bas : un contact sa bobine, une
+bobine ses contacts dans son image de contacts, un point d'interruption les points dont il fait partie. Ces renvois sont des
+textes, car les pages auxquelles ils mènent ne sont pas dans le fichier ; le préfixe *Projet principal d'un sous-projet*
+les marque, et la vérification ne signale pas un tel correspondant comme manquant. Ils montrent l'état au moment de
+l'extraction des pages et disparaissent dès que le sous-projet est inséré. Ceux vers la liste des appareils sont
+omis. `list_cross_references` les nomme `external` ; préfixe : `set_cross_references --prefixes '{"external":"^"}'`.
 
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
@@ -816,9 +831,13 @@ un croisement. *Liaisons › Croisements de fils…* règle les deux avec un ape
 réglage est enregistré avec le projet et dans les schémas de paramètres et s'applique de
 la même façon à la zone de dessin et à l'export PDF, SVG et DXF. Ligne de commande / MCP :
 `wire_settings` (`jump` : none, arc, bridge, gap ; `jump_wire` : vertical, horizontal ;
-`tee` : dot, large_dot, none ; `reroute` ; `source_by` : placement, tag_order). La même
+`tee` : dot, large_dot, none ; `point_mark` : diamond, stroke, dot, none ; `reroute` ; `source_by` : placement, tag_order). La même
 boîte de dialogue fixe l'extrémité d'une liaison qui en est la source ([Source et
 cible](connections.md#source-et-cible)).
+
+La même boîte de dialogue règle la **marque des points de définition de liaison** : un losange, un trait court, un point ou
+aucune marque, seulement les valeurs à côté du fil. Un point qui n'affiche aucune valeur a toujours une marque, un point
+sélectionné aussi, afin qu'on le trouve.
 
 Un fil qui se termine sur le point de raccordement d'un appareil appartient à ce point :
 un fil qui passe sur ce point n'y est pas connecté (pas de connexion en T, pas de point),

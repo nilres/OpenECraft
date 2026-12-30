@@ -3233,6 +3233,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Схема 
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Останнє збереження не вдалося: {}. Ваші зміни не збережено на сервері проєктів; автоматичне збереження повторить спробу.
 The level whose rooms the lighting view shows, or all levels beside each other	Рівень, приміщення якого показує вигляд освітлення, або всі рівні поряд
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Рівні сторінок, згрупованих за структурою: навігатор, закладки PDF, зміст і сортування. Без рівнів сторінки групуються за повним позначенням.
+The library in {} was read. It is shown once the open dialog is closed	Бібліотеку в {} прочитано. Її буде показано після закриття відкритого діалогового вікна
 The light distribution of its part	Світлорозподіл його виробу
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Світло приміщень розраховується у фоновому режимі; до цього часу вигляд освітлення показує їхні попередні результати.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Світло приміщень розраховується щоразу, коли вони змінюються; поки воно розраховується, це зупиняє його та знову запускає для пропущених приміщень

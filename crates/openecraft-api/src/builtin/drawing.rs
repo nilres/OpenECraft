@@ -23,6 +23,7 @@ use openecraft_core::symlib::{inputs, variants, Order, Symbols};
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
 use openecraft_core::store::library_sync::macro_diff;
+use openecraft_core::model::macro_box::{MacroUpdateScheme, UPDATE_SCHEME};
 use openecraft_core::{cabledef, conndef, device_kinds, flow, function_gen, graphics, macro_boxes, placement_ops, placing, references, render, representation, routing, symbol_inputs, translation};
 use openecraft_core::macro_class::{components, MacroClassExt};
 use openecraft_core::macros::{self, MacroExt, MacroKind, MacroLibrary};
@@ -135,6 +136,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("jump", Kind::Str, tr_const!("Wires crossing without connection: none, arc, bridge or gap")),
             optional("jump_wire", Kind::Str, tr_const!("The wire that jumps: vertical or horizontal")),
             optional("tee", Kind::Str, tr_const!("T-connections: dot, large_dot or none")),
+            optional("point_mark", Kind::Str, tr_const!("Mark of connection definition points: diamond, stroke, dot or none (only their values)")),
             optional("reroute", Kind::Bool, tr_const!("Route the connections of moved items anew: shortest way with the fewest bends and crossings")),
             optional("warn_moved", Kind::Bool, tr_const!("Moving a device leaves its lines and lists a warning per line instead of reconnecting them with corners")),
             optional("source_by", Kind::Str, tr_const!("Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)")),
@@ -164,18 +166,72 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("macro", Kind::Str, MACRO_OR_NAME),
             optional("name", Kind::Str, NAME_OF_MACRO),
+            optional("scheme", Kind::Str, tr_const!("Only the boxes this update scheme takes")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the update would change")),
         ],
         run: |c, a| if a.flag("dry_run") { update_macro(&mut c.project().clone(), a) } else { c.edit(|p| update_macro(p, a)) },
     },
     CtxSpec {
         name: "set_macro_values",
-        help: tr_const!("Changes values of a placed macro with parameters in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point"),
+        help: tr_const!("Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point"),
         params: &[
             param("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
-            param("values", Kind::Object, tr_const!("Values by the name of the parameter or placeholder, variant for the drawing; null takes a value back, the others stay")),
+            optional("values", Kind::Object, tr_const!("Values by the name of the parameter or placeholder, variant for the drawing; null takes a value back, the others stay")),
+            optional("preset", Kind::Str, tr_const!("Value set of the macro; values given too come first")),
+            optional("macro", Kind::Str, tr_const!("The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep")),
         ],
         run: |c, a| c.edit(|p| set_macro_values(p, a)),
+    },
+    CtxSpec {
+        name: "set_macro_box_items",
+        help: tr_const!("Takes items of the page into a macro box, out of another one they are in, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then"),
+        params: &[
+            param("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
+            optional("add", Kind::Ids, tr_const!("Item ids to take into the box")),
+            optional("release", Kind::Ids, tr_const!("Item ids to release from the box")),
+        ],
+        run: |c, a| c.edit(|p| set_macro_box_items(p, a)),
+    },
+    CtxSpec {
+        name: "set_macro_box_data",
+        help: tr_const!("Changes the version, the source and the description a macro box holds; what is not given stays. In a macro project the macro generated from the box gets them; an update of a placed macro writes those of its macro"),
+        params: &[
+            param("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
+            optional("description", Kind::Str, tr_const!("Description of the macro")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
+        ],
+        run: |c, a| c.edit(|p| set_macro_box_data(p, a)),
+    },
+    CtxSpec {
+        name: "remove_macro_boxes",
+        help: tr_const!("Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated and of released pages stay"),
+        params: &[
+            optional("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
+            optional("name", Kind::Str, tr_const!("The boxes of the macro of this name")),
+            optional("all", Kind::Bool, tr_const!("Every macro box of the project")),
+        ],
+        run: |c, a| c.edit(|p| remove_macro_boxes(p, a)),
+    },
+    CtxSpec {
+        name: "list_macro_update_schemes",
+        help: tr_const!("Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes of the project its names fit, and the standard it comes from (general: the project's own)"),
+        params: &[],
+        run: |c, _| Ok(macro_update_schemes(c.project())),
+    },
+    CtxSpec {
+        name: "set_macro_update_scheme",
+        help: tr_const!("Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("new_name", Kind::Str, tr_const!("New name of the scheme")),
+            optional("macros", Kind::List, tr_const!("Names of the macros, e.g. [\"Drive*\"] (empty: every macro)")),
+            optional("pages", Kind::List, tr_const!("Names of the pages, with their structure or without (empty: every page)")),
+            optional("new_version", Kind::Bool, tr_const!("Only macros that have another version than the box")),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: |c, a| c.beside_pages().edit(|p| set_macro_update_scheme(p, a)),
     },
     CtxSpec {
         name: "make_macro",
@@ -186,6 +242,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
             optional("description", Kind::Str, tr_const!("Description (for a whole page: default the page description)")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
         ],
         run: |c, a| make_macro(c.project(), a),
     },
@@ -198,6 +257,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("variant", Kind::Str, tr_const!("Variant of the macro (default: its first)")),
             optional("representation", Kind::Str, tr_const!("Representation type: multi_line or single_line (default: that of the page)")),
+            optional("description", Kind::Str, tr_const!("Description of the macro")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
         ],
         run: |c, a| on_its_page!(c, a, define_macro_box),
     },
@@ -220,6 +283,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("components", Kind::Object, tr_const!("All macros it contains in an items array: key, macro (a name, or {name} of a parameter of the kind macro), count, enable, values and structure (identifiers by aspect), expressions over the parameters and index, the number of the component; macro then has to be the library with these macros, unless the project keeps them")),
             optional("children", Kind::Object, tr_const!("Keys of symbols and texts of a variant: key to id; null removes the key")),
             optional("variant", Kind::Str, tr_const!("Variant of the children (default: the first)")),
+            optional("description", Kind::Str, tr_const!("Description of the macro")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
         ],
         run: |c, a| define_macro(c.project(), a),
     },
@@ -2621,13 +2688,127 @@ fn set_macro_values(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
     }
     placement_ops::released(prj, [page])?;
-    let done = macro_boxes::set_values(prj, page, id, &given_values(a, "values")?)?;
+    let lib = match a.str("macro").filter(|m| !m.trim().is_empty()) {
+        Some(text) => MacroLibrary::from_json(text)?,
+        None => MacroLibrary::default(),
+    };
+    let mut set = given_values(a, "values")?;
+    match a.str("preset").map(str::trim).filter(|p| !p.is_empty()) {
+        Some(name) => {
+            let b = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).cloned().unwrap_or_default();
+            let found = macro_boxes::to_change(prj, &lib, &b).map(|m| (m, m.value_sets.iter().find(|v| v.name == name)));
+            // Without a macro the change says so.
+            if let Some((m, preset)) = found {
+                let preset = preset.ok_or_else(|| tr_fmt!("Macro {} has no value set {}", m.name, name))?;
+                let now = openecraft_core::macro_class::choice::with_set(m, &b.values, preset);
+                let gone = b.values.keys().filter(|n| !now.contains_key(*n)).map(|n| (n.clone(), None));
+                let more: Vec<_> = gone.chain(now.iter().map(|(n, v)| (n.clone(), Some(v.clone())))).collect();
+                more.into_iter().for_each(|(name, value)| _ = set.entry(name).or_insert(value));
+            }
+        }
+        None if a.value("values").is_none() => return Err(tr("Give values or a value set").into()),
+        None => {}
+    }
+    let done = macro_boxes::set_values_from(prj, &lib, page, id, &set)?;
     let b = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).cloned().unwrap_or_default();
     let overwritten: Vec<Value> = done.overwritten.iter().map(|o| json!({ "id": (o.item != 0).then_some(o.item), "device": o.device, "property": o.property, "value": o.value })).collect();
     Ok(json!({
         "macro_box": id, "macro": b.name, "variant": done.variant, "values": b.values, "ids": b.items,
         "added": done.added, "removed": done.removed, "removed_devices": done.removed_devices, "overwritten": overwritten, "left": done.left,
     }))
+}
+
+fn set_macro_box_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("macro_box").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
+    let page = prj.pages.iter().position(|pg| pg.macro_boxes.iter().any(|b| b.id == id)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
+    placement_ops::released(prj, [page])?;
+    let [add, release] = ["add", "release"].map(|name| a.ids(name).into_iter().collect::<BTreeSet<u64>>());
+    if add.is_empty() && release.is_empty() {
+        return Err(tr("Give items to add or to release").into());
+    }
+    let changed = macro_boxes::set_items(prj, page, id, &add, &release)?;
+    let items = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).map(|b| macro_boxes::live_items(&prj.pages[page], b)).unwrap_or_default();
+    Ok(json!({ "macro_box": id, "page": prj.pages[page].name, "changed": changed, "ids": items }))
+}
+
+/// The version and source given in `a` over those of `data`.
+fn macro_data(a: &Args, data: &mut macros::MacroData) {
+    for (name, field) in [("version", &mut data.version), ("source_project", &mut data.source_project), ("reference", &mut data.reference)] {
+        if let Some(v) = a.str(name) {
+            *field = v.trim().to_string();
+        }
+    }
+}
+
+fn set_macro_box_data(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("macro_box").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
+    let page = prj.pages.iter().position(|pg| pg.macro_boxes.iter().any(|b| b.id == id)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
+    let name = prj.pages[page].name.clone();
+    editable(prj, &name)?;
+    let (mut data, mut description) = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).map(|b| (b.data.clone(), b.description.clone())).unwrap_or_default();
+    macro_data(a, &mut data);
+    if let Some(d) = a.str("description") {
+        description = d.trim().to_string();
+    }
+    let out = json!({ "macro_box": id, "page": name, "version": data.version, "source_project": data.source_project, "reference": data.reference, "description": description });
+    macro_boxes::set_data(prj, page, id, data, description)?;
+    Ok(out)
+}
+
+fn remove_macro_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.str("name").map(str::trim).filter(|n| !n.is_empty());
+    let one = a.int("macro_box").and_then(|id| u64::try_from(id).ok());
+    if one.is_none() && name.is_none() && !a.flag("all") {
+        return Err(tr("Give a macro box, the name of a macro or all").into());
+    }
+    let asked = |b: &openecraft_core::macro_boxes::MacroBox| one.map_or_else(|| name.is_none_or(|n| b.name == n), |id| b.id == id);
+    let found: Vec<(usize, u64)> = macro_boxes::all(prj).into_iter().filter(|(_, b)| asked(b)).map(|(page, b)| (page, b.id)).collect();
+    if one.is_some() {
+        let (page, _) = found.first().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
+        placement_ops::released(prj, [*page])?;
+    }
+    let (mut removed, mut locked) = (Vec::new(), 0);
+    for (page, id) in found {
+        if placement_ops::released(prj, [page]).is_err() {
+            locked += 1;
+        } else if macro_boxes::remove(prj, page, id) {
+            removed.push(id);
+        }
+    }
+    Ok(json!({ "removed": removed, "locked": locked }))
+}
+
+fn macro_update_schemes(prj: &Project) -> Value {
+    let schemes = macro_boxes::schemes::schemes(prj).into_iter().map(|s| {
+        // Whether the versions differ is known only with the library of the update.
+        let of_names = MacroUpdateScheme { new_version: false, ..s.clone() };
+        let choice = macro_boxes::Choice { name: None, scheme: Some(&of_names) };
+        let boxes = macro_boxes::all(prj).into_iter().filter(|(page, b)| choice.takes(prj, &macros::MacroLibrary::default(), &prj.pages[*page], b)).count();
+        json!({ "name": s.name, "macros": s.macros, "pages": s.pages, "new_version": s.new_version, "boxes": boxes, "standard": prj.resolve(UPDATE_SCHEME, &s.name).map(|r| r.standard) })
+    });
+    json!({ "schemes": schemes.collect::<Vec<_>>() })
+}
+
+fn set_macro_update_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.req("name").trim();
+    if a.flag("remove") {
+        macro_boxes::schemes::remove_scheme(prj, name)?;
+        return Ok(macro_update_schemes(prj));
+    }
+    let mut scheme = prj.library_macro_update_scheme(name).cloned().unwrap_or_else(|| MacroUpdateScheme { name: name.into(), ..Default::default() });
+    for (key, list) in [("macros", &mut scheme.macros), ("pages", &mut scheme.pages)] {
+        if let Some(given) = a.value(key).filter(|v| !v.is_null()) {
+            *list = serde_json::from_value(given.clone()).map_err(|_| tr_fmt!("{} needs a list of names", key))?;
+        }
+    }
+    if a.value("new_version").is_some_and(|v| !v.is_null()) {
+        scheme.new_version = a.flag("new_version");
+    }
+    if let Some(new) = a.str("new_name").map(str::trim).filter(|n| !n.is_empty()) {
+        scheme.name = new.into();
+    }
+    macro_boxes::schemes::set_scheme(prj, name, scheme)?;
+    Ok(macro_update_schemes(prj))
 }
 
 fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -2642,9 +2823,14 @@ fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     };
     let differences = had.map(|had| macro_diff(&had, &whole)).unwrap_or_default();
     let name = m.name;
+    let scheme = match a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(scheme) => Some(macro_boxes::schemes::scheme(prj, scheme)?.clone()),
+        None => None,
+    };
+    let choice = macro_boxes::Choice { name: Some(&name), scheme: scheme.as_ref() };
     let limits = openecraft_core::collab::held::read_only(prj);
-    let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, Some(&name), &[&limits]);
-    let done = macro_boxes::update_except(prj, &lib, Some(&name), &kept);
+    let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, choice, &[&limits]);
+    let done = macro_boxes::update_except(prj, &lib, choice, &kept);
     let mut told = json!({ "macro": name, "standard": standard, "differences": differences, "updated": done.updated, "locked": done.locked, "refused": done.refused, "pages": done.pages, "kept_by_working_sections": done.held });
     if let Some((_, why)) = left {
         told["kept_because"] = why.into();
@@ -2699,6 +2885,10 @@ fn define_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     }
     if let Some(list) = macro_items(a, "components")? {
         m.components = list;
+    }
+    macro_data(a, &mut m.data);
+    if let Some(d) = a.str("description") {
+        m.description = d.trim().to_string();
     }
     let wanted = a.str("variant").map(str::trim).filter(|v| !v.is_empty() && *v != m.main_variant()).map(str::to_string);
     let (clip, children) = match wanted {
@@ -2762,6 +2952,8 @@ fn define_macro_box(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mut m = macros::capture(prj, i, Some(&ids), name)?;
     m.variant = a.str("variant").map(str::trim).filter(|v| *v != macros::FIRST_VARIANT).unwrap_or_default().to_string();
     m.representation = representation;
+    macro_data(a, &mut m.data);
+    m.description = a.str("description").unwrap_or_default().trim().to_string();
     let id = macro_boxes::record(prj, i, &m, &Default::default(), &ids);
     Ok(json!({ "macro_box": id, "page": prj.pages[i].name, "macro": m.name, "variant": m.main_variant() }))
 }
@@ -2785,6 +2977,7 @@ fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     if let Some(d) = a.str("description") {
         m.description = d.to_string();
     }
+    macro_data(a, &mut m.data);
     Ok(json!({ "macro": m, "kind": if m.kind == MacroKind::Page { "page" } else { "window" }, "placeholders": m.placeholders() }))
 }
 
@@ -3988,6 +4181,9 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(k) = a.str("tee") {
         s.tee = TeeStyle::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown T-connection style: {}", k)))?;
     }
+    if let Some(k) = a.str("point_mark") {
+        s.point_mark = PointMark::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown mark of definition points: {}", k)))?;
+    }
     if let Some(v) = a.value("reroute").and_then(Value::as_bool) {
         s.reroute = v;
     }
@@ -3996,7 +4192,7 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
         openecraft_core::netlist::ends::align_routes(prj);
     }
     let s = &prj.wire_settings;
-    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "reroute": s.reroute, "warn_moved": warn_moved, "source_by": s.source_by.key() }))
+    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "point_mark": s.point_mark.key(), "reroute": s.reroute, "warn_moved": warn_moved, "source_by": s.source_by.key() }))
 }
 
 fn move_circuit_section(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -4046,7 +4242,12 @@ fn list_interruption_points(prj: &Project, a: &Args) -> Result<Value, String> {
         let sources = openecraft_core::references::star_sources(prj, &all);
         let points: Vec<Value> = all.iter().map(|l| {
             let targets: Vec<u64> = idx.interruption_targets(prj, key, l.sym_id).iter().map(|t| t.sym_id).collect();
-            json!({ "id": l.sym_id, "page": openecraft_core::structure::page_full_name(&prj.pages[l.page]), "reference": l.reference(prj), "star_source": sources.iter().any(|s| s.sym_id == l.sym_id), "targets": targets })
+            let mut point = json!({ "id": l.sym_id, "page": openecraft_core::structure::page_full_name(&prj.pages[l.page]), "reference": l.reference(prj), "star_source": sources.iter().any(|s| s.sym_id == l.sym_id), "targets": targets });
+            let outside: Vec<String> = symbol(l).map(|s| openecraft_core::references::external::shown(prj, s)).into_iter().flatten().map(|r| r.text).collect();
+            if !outside.is_empty() {
+                point["external"] = outside.into();
+            }
+            point
         }).collect();
         list.push(json!({ "name": name, "sorted": all.iter().filter_map(symbol).any(|s| !s.sort_key.is_empty()), "points": points }));
     }

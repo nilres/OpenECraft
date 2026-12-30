@@ -441,7 +441,9 @@ Größe, Gewinde und Bearbeitung; eine Bohrung mit glattem Durchmesser
 *Durchgangsbohrung*. Eine Seite *Bohrbild* eines Gehäuses (*Neue
 Bohrbild-Seite*, `add_page kind=drilling enclosure=+CAB1`) zeichnet seine Flächen mit
 ihren Bohrungen und Ausschnitten in einem Maßstab, bemaßt von dieser Ecke, daneben die
-Arten der Bohrungen und Ausschnitte mit ihrer Anzahl.
+Arten der Bohrungen und Ausschnitte mit ihrer Anzahl. Die Auswertung *Ausschnittlegende* (`cutout_legend`)
+listet nur die Ausschnitte, jeden mit seinem Buchstaben auf dieser Seite, seiner Form, seiner Mitte von der linken unteren Ecke
+der Fläche, Breite und Höhe vor der Drehung, Eckenradius, Drehung und dem Element, für das er ist; eine freie Kontur hat die Größe ihres umschließenden Rechtecks.
 
 Eine zweiflügelige Tür (siehe [Gehäusetür](#gehäusetür)) wird Flügel für Flügel
 gebohrt: Auswertung, Seite und *NC-Daten* nehmen jeden Flügel als eigenes Blech, bemaßt
@@ -594,6 +596,16 @@ halten Wärmefahnen zurück (warme Luft staut sich unter ihnen), Lüfter und Kü
 schwächen sie ab.
 
 ![Wärmekarte einer Montageplatte neben der Klimaberechnung des Gehäuses](../../images/heat-map.png)
+
+Die Aufbauprüfungen vergleichen auch die Verlustleistung der oberen und der unteren
+Hälfte des Gehäuses, gleich auf welcher Seite die Betriebsmittel sitzen; ein Betriebsmittel über der
+Mitte zählt nach seiner Höhe in beiden. Ein Unterschied ab 25 % ihrer Summe wird als
+*Ungleich* gemeldet, mit den Betriebsmitteln der Hälfte, die mehr abgibt, außer die Verlustleistung erwärmt das
+Gehäuse um weniger als 1 K. Der Grenzwert steht
+unter *Aufbauprüfungen* als *Hälften auseinander um weniger als*
+(`panel_rules --loss_difference 30`, 0: nicht geprüft). Ohne Verlustleistung, mit Betriebsmitteln
+ohne Daten oder mit einer zusätzlichen Verlustleistung, die keinen Platz hat, ist das
+Ergebnis *Nicht nachgewiesen* statt *Gleichmäßig*. `panel_thermal` nennt die Werte auch.
 
 ## Gewicht
 

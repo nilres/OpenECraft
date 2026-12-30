@@ -811,7 +811,6 @@ Name of the revision style; empty: the built-in style	リビジョンスタイ�
 Name of the revision the changes are marked since; empty: the last released one	変更をマークする基準となるリビジョンの名前。空：最後にリリースされたもの
 Name of the safety function to remove	削除する安全機能の名前
 Name of the scenario	シナリオの名前
-Name of the scheme	スキームの名前
 Name of the scheme (empty: the selected one)	スキームの名前 (空: 選択中のもの)
 Name of the segment	セグメントの名前
 Name of the title block (with page_type: empty removes the choice)	表題欄の名前（page_type と一緒の場合: 空で選択を削除）
@@ -1101,7 +1100,7 @@ Project reports	プロジェクトレポート
 Project statistics	プロジェクトの統計
 Project templates	プロジェクトテンプレート
 Project views	プロジェクトのビュー
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	プロジェクトとして開く他のプログラムのプロジェクト: Elektroplanung (.epr)、EPLANプロジェクトのエクスポート (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	プロジェクトとして開く他のプログラムのプロジェクト: Elektroplanung (.epr)、EPLANプロジェクトのエクスポート (.epj)とバックアップ (.zw1)
 Prompts	プロンプト
 Property and function definitions, property values and placement schemes	プロパティ定義と機能定義、プロパティ値、配置スキーム
 Property key	プロパティキー
@@ -1523,7 +1522,6 @@ The width of the table must be from 20 to 1000 mm	表の幅は 20～1000 mm で�
 The wire has no length	接続に長さがありません
 The wire that jumps: vertical or horizontal	ジャンプする配線: vertical または horizontal
 The wrap width must not be negative	折り返し幅に負の値は指定できません
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	取付板の熱シミュレーション: 空気温度、ホットスポット、熱源、各デバイスの温度
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	外壁の厚さ(mm)、0～2000(初期値 300): 窓の開口部も同じ深さです
 This format needs an output file (path)	この形式には出力ファイル (path) が必要です
 Tilt of the modules on a flat roof or of freestanding tables in degrees	陸屋根上のモジュールまたは野立て架台の傾斜角 (度)

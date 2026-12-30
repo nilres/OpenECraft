@@ -811,7 +811,6 @@ Name of the revision style; empty: the built-in style	리비전 스타일 이름
 Name of the revision the changes are marked since; empty: the last released one	변경 사항을 표시하는 기준 리비전 이름. 비어 있음: 마지막으로 릴리스된 리비전
 Name of the safety function to remove	제거할 안전 기능 이름
 Name of the scenario	시나리오 이름
-Name of the scheme	스키마 이름
 Name of the scheme (empty: the selected one)	스키마 이름(비우면: 선택된 스키마)
 Name of the segment	세그먼트 이름
 Name of the title block (with page_type: empty removes the choice)	표제란 이름(page_type과 함께: 비어 있으면 선택 제거)
@@ -1101,7 +1100,7 @@ Project reports	프로젝트 보고서
 Project statistics	프로젝트 통계
 Project templates	프로젝트 템플릿
 Project views	프로젝트 보기
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	프로젝트로 여는 다른 프로그램의 프로젝트: Elektroplanung (.epr), EPLAN 프로젝트 내보내기 (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	프로젝트로 여는 다른 프로그램의 프로젝트: Elektroplanung (.epr), EPLAN 프로젝트 내보내기 (.epj) 및 백업 (.zw1)
 Prompts	지시문
 Property and function definitions, property values and placement schemes	속성 및 기능 정의, 속성 값 및 배치 스키마
 Property key	속성 키
@@ -1523,7 +1522,6 @@ The width of the table must be from 20 to 1000 mm	표 너비는 20~1000 mm여야
 The wire has no length	연결의 길이가 없습니다
 The wire that jumps: vertical or horizontal	점프하는 전선: vertical 또는 horizontal
 The wrap width must not be negative	줄 바꿈 너비는 음수일 수 없습니다
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	장착 플레이트의 열 시뮬레이션: 공기 온도, 핫스팟, 열원 및 각 장치의 온도
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	외벽의 두께(mm), 0~2000 (기본값 300): 창문의 개구부도 그만큼 깊습니다
 This format needs an output file (path)	이 형식에는 출력 파일(path)이 필요합니다
 Tilt of the modules on a flat roof or of freestanding tables in degrees	평지붕 모듈 또는 지상형 가대의 기울기 (도)

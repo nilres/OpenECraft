@@ -32,11 +32,11 @@ pub const SYMBOLS: [(&str, &str); 6] = [("no", "no"), ("nc", "nc"), ("coil", "co
 pub const EXPORT_GROUPS: [(&str, &[&str]); 9] = [
     (tr_const!("Documents"), &["html", "pdf", "pdf_zip", "pdf_documents", "dictionary", "missing_words", "missing_words_xlsx", "device_tags", "device_list", "table", "table_csv", "lighting_report", "lighting_report_pdf"]),
     (tr_const!("Drawings"), &["png_zip", "svg_zip", "dxf", "dxf_zip", "dwg", "dwg_zip", "vsdx", "kicad_symbols"]),
-    (tr_const!("3D models"), &["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft", "freecad"]),
+    (tr_const!("3D models"), &["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft", "layout_3d_zip", "freecad"]),
     (tr_const!("PLC and automation"), &["plc_table", "plc_variables", "plc_tia", "plc_rockwell", "plc_step7", "plc_twincat", "plc_mitsubishi", "plc_schneider", "plc_plcnext", "aml"]),
     (tr_const!("Wiring and harnesses"), &["wire_list", "kicad_netlist", "pinouts", "kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "wire_removals", "harness_gltf", "harness_jt", "harness_solidcraft"]),
     (tr_const!("Manufacturing"), &["marking", "marking_xlsx", "labeling", "manufacturing_package", "cnc_machine", "copper_bar_program", "copper_bar_dxf", "copper_bar_dxf_zip", "nc_dxf", "nc_dwg", "nc_csv", "nc_zip"]),
-    (tr_const!("Planning"), &["preplanning_csv", "preplanning_xlsx", "lighting_stf", "lighting_ifc"]),
+    (tr_const!("Planning"), &["preplanning_csv", "preplanning_xlsx", "monitored_parts_csv", "monitored_parts_xlsx", "lighting_stf", "lighting_ifc"]),
     (tr_const!("Simulation"), &["simulation_pdf", "simulation_timing", "simulation_traces"]),
     (tr_const!("Other"), &[]),
 ];
@@ -141,8 +141,12 @@ impl Studio {
     /// showed that the project is loading).
     pub fn tick(&mut self) {
         self.session.opening_shown();
-        self.session.commit(!self.editor.busy() && !self.panel.busy());
+        self.commit();
         self.session.refresh(&self.plugins, false);
+    }
+
+    fn commit(&mut self) {
+        self.session.commit(!self.editor.busy() && !self.panel.busy());
     }
 
     /// Waits for the analysis of a project just opened (tests, the first answer).
@@ -470,6 +474,8 @@ impl Studio {
     /// Switches the language of the canvases and of everything generated.
     pub fn set_language(&mut self, code: &str) -> Result<(), String> {
         let lang = Lang::from_code(code).ok_or_else(|| tr_fmt!("Unknown language: {}", code))?;
+        // Before the routing is asked for: the answer is dropped once the project changed.
+        self.commit();
         openecraft_i18n::set_lang(lang);
         for ctx in &self.contexts {
             openecraft_ui::fonts::follow_language(ctx);
@@ -499,9 +505,9 @@ impl Studio {
                     _ => self.session.redo(),
                 };
                 self.session.clamp_page();
-                // A search under way is of the project as it was.
+                // A search under way is of the project as it was: the one shown now is searched.
                 if self.session.awaits_routing() {
-                    self.search += 1;
+                    self.ask_worker();
                 }
                 Ok(Value::Null)
             }

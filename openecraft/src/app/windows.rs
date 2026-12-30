@@ -882,6 +882,7 @@ impl App {
                     return self.small_windows(ctx);
                 }
                 let done = match (&c.terminals, &c.replace) {
+                    _ if c.area.is_some() => c.area.map_or(Ok(()), |(id, designations)| set_area_part(&mut self.session, &self.parts_db, &c.tag, id, &c.number, designations)),
                     (Some(t), _) => set_terminal_part(&mut self.session, &self.parts_db, &c.tag, t.ids.as_deref(), Some(&c.number)).map(|note| {
                         if let Some(note) = note {
                             self.notify_warning(ctx, note);
@@ -906,6 +907,7 @@ impl App {
         self.new_device_window(ctx);
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
+        self.rename_pages_window(ctx);
         self.function_texts_window(ctx);
         self.tag_parts_window(ctx);
         self.cable_generation_window(ctx);

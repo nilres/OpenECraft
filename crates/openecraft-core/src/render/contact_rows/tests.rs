@@ -68,6 +68,21 @@ impl Rec {
     }
 }
 
+/// Roadmap F07.5: in a subproject the image names the contact that stayed in the main project, not as a reserve.
+#[test]
+fn a_contact_in_the_main_project_of_a_subproject_has_its_row() {
+    let mut prj = contactor(|_| {});
+    let mut other = Page::new(prj.new_id() + 100, "2", "", PageKind::Schematic);
+    let nc = prj.pages[0].symbols.remove(2);
+    other.symbols.push(nc);
+    prj.pages.push(other);
+    prj.pages[0].id = 90;
+    let sub = crate::subproject::extract(&mut prj, "Part", "", &[90], "").unwrap();
+    let (whole, taken) = (drawn(&prj), drawn(&sub));
+    assert_eq!((taken.words(), taken.links.len()), (whole.words(), whole.links.len() - 1), "the same rows, one without a link");
+    assert_eq!(taken.words().iter().filter(|w| **w == "reserve").count(), 1, "{:?}", taken.words());
+}
+
 #[test]
 fn without_options_the_image_is_drawn_as_before() {
     let d = drawn(&contactor(|_| {}));

@@ -1,0 +1,1 @@
+- **Filter schemes:** *Save scheme* in *Choose view › Filter…* keeps the filter of a navigator under a name for every project; schemes are chosen, deleted, exported to a file and imported from one. Command line and AI agents: `view_filter_scheme`, and `scheme` of `set_view_filter`.

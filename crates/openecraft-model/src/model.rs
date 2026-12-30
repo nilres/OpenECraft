@@ -192,7 +192,9 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`wiring_rules`]), the order a release keeps ([`revision::Revision::wiring`]) and what cables show as their ends
 /// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]), the standard cable
 /// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]), the unit of cable lengths
-/// ([`WireSettings::cable_length_unit`]) and the colour of cable cores ([`WireSettings::core_colors`]), which it would drop on a save, as it would the earth resistance of the supply
+/// ([`WireSettings::cable_length_unit`]), the colour of cable cores ([`WireSettings::core_colors`]), the mark of the connection
+/// definition points ([`WireSettings::point_mark`]) and the names of drawn shields ([`CableDef::shield_name`]), which it would
+/// drop on a save, as it would the earth resistance of the supply
 /// ([`electrical::Supply::earth_resistance`]). A safety subsystem can be without a category and state an identical second
 /// channel ([`safety::Subsystem`]), both left out where they say nothing: 0.1.8 would read a missing category as category 3. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
@@ -246,6 +248,11 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), which the
 /// builds before cannot read, and exceptions, names of its programs, the strategy a next tool, holding tabs and their rework, a cutout a shape
 /// ([`panel::CutoutForm`]), which they would drop on a save.
+/// A macro can have a version and a source, and a macro box holds them with the description of its macro
+/// ([`macros::MacroData`], roadmap F12.4), and the project has update schemes of macros
+/// ([`macro_box::MacroUpdateScheme`], roadmap F12.5), which the builds before would drop on a save.
+/// The rules of the panel layout checks have a limit for the difference of the power loss between the halves of an
+/// enclosure ([`panel::PanelRules::loss_difference`], roadmap F16.18), which the builds before would drop on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
@@ -413,6 +420,9 @@ pub struct Project {
     /// The schemes of the numbering with the data of PLC points (roadmap F10.11).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub plc_numbering_schemes: Vec<plc_hw::numbering::PointNumbering>,
+    /// Which placed macros an update takes, kept by a name (roadmap F12.5).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub macro_update_schemes: Vec<macro_box::MacroUpdateScheme>,
     /// The files collected from the links of the project (roadmap 3.23), each name once: a link `document:<name>`
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -550,7 +560,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, panel_label_schemes, address_schemes, member_numberings, plc_numbering_schemes, collected_files, monitored_parts, bill_numbers, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, panel_label_schemes, address_schemes, member_numberings, plc_numbering_schemes, macro_update_schemes, collected_files, monitored_parts, bill_numbers, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -598,6 +608,7 @@ impl Project {
             address_schemes: address_schemes.clone(),
             member_numberings: member_numberings.clone(),
             plc_numbering_schemes: plc_numbering_schemes.clone(),
+            macro_update_schemes: macro_update_schemes.clone(),
             collected_files: collected_files.clone(),
             component_classes: component_classes.clone(),
             bill_numbers: bill_numbers.clone(),
@@ -690,6 +701,7 @@ impl Default for Project {
             address_schemes: Vec::new(),
             member_numberings: Vec::new(),
             plc_numbering_schemes: Vec::new(),
+            macro_update_schemes: Vec::new(),
             collected_files: Vec::new(),
             component_classes: Vec::new(),
             bill_numbers: Default::default(),
@@ -877,6 +889,8 @@ pub enum ReportKind {
     PanelLegend,
     /// Holes and cutouts of the faces of the enclosures with their dimensions.
     DrillingPattern,
+    /// Every cutout of the sheets with its shape, place and size.
+    CutoutLegend,
     Climate,
     /// Temperature-rise verification of the enclosures by calculation (IEC 61439-1,
     /// 10.10.4: permissible power loss, IEC/TR 60890).
@@ -946,7 +960,7 @@ pub enum ReportKind {
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 70] = [
+    pub const ALL: [ReportKind; 71] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -978,6 +992,7 @@ impl ReportKind {
         ReportKind::CopperBars,
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
+        ReportKind::CutoutLegend,
         ReportKind::Climate,
         ReportKind::TemperatureRise,
         ReportKind::Marking,
@@ -1046,6 +1061,7 @@ impl ReportKind {
             ReportKind::HarnessData => tr_const!("Harness data"),
             ReportKind::DuctFill => tr_const!("Duct fill levels"),
             ReportKind::DrillingPattern => tr_const!("Drilling pattern"),
+            ReportKind::CutoutLegend => tr_const!("Cutout legend"),
             ReportKind::Climate => tr_const!("Enclosure climate"),
             ReportKind::TemperatureRise => tr_const!("Temperature-rise verification (IEC 61439-1)"),
             ReportKind::Marking => tr_const!("Marking"),
@@ -1127,6 +1143,7 @@ impl ReportKind {
             ReportKind::DuctFill => "duct_fill",
             ReportKind::PanelLegend => "panel_legend",
             ReportKind::DrillingPattern => "drilling_pattern",
+            ReportKind::CutoutLegend => "cutout_legend",
             ReportKind::Climate => "climate",
             ReportKind::TemperatureRise => "temperature_rise",
             ReportKind::Marking => "marking",
@@ -2909,10 +2926,19 @@ pub struct Cable {
 impl Cable {
     /// Property of the rated voltage where it is not that of the part.
     pub const RATED_VOLTAGE: &str = "cable.voltage_rating";
+    /// Property of its second cross-section, in another unit; no calculation reads it.
+    pub const ALTERNATIVE_CROSS_SECTION: &str = "cable.alternative_cross_section";
+    /// Property of a cable whose length is known (measured, given or bought ready-made): no planning writes over it.
+    pub const FIXED_LENGTH: &str = "cable.fixed_length";
 
     /// The own text of a property of the cable ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)
+    }
+
+    /// Whether its length is marked as known ([`Cable::FIXED_LENGTH`]).
+    pub fn length_known(&self, prj: &Project) -> bool {
+        self.own(prj, Cable::FIXED_LENGTH).is_some_and(|v| v == "true")
     }
 
     pub fn core_list(&self) -> Vec<String> {
@@ -3573,6 +3599,18 @@ pub enum TeeStyle {
     None,
 }
 
+/// Mark of a connection definition point on its wire.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum PointMark {
+    #[default]
+    Diamond,
+    /// A short stroke across the wire.
+    Stroke,
+    Dot,
+    /// Its values alone; a point that shows none keeps the diamond.
+    None,
+}
+
 /// How wires cross and connect on the pages, and whether moving rearranges them.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -3583,6 +3621,9 @@ pub struct WireSettings {
     pub jump_wire: JumpWire,
     #[serde(skip_serializing_if = "is_zero")]
     pub tee: TeeStyle,
+    /// How connection definition points are marked (roadmap F06.5).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub point_mark: PointMark,
     /// A moved item's connections are routed anew (shortest way with the fewest bends
     /// and crossings) instead of stretching the wires.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -3725,6 +3766,7 @@ macro_rules! keyed {
 keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap" });
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
+keyed!(PointMark { Diamond => "diamond", Stroke => "stroke", Dot => "dot", None => "none" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
 keyed!(CoreColors { Cable => "cable", Potential => "potential" });
 keyed!(CableLengthUnit { Metre => "m", Foot => "ft" });
@@ -4654,6 +4696,9 @@ pub struct CableDef {
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+    /// The shield of the cable the drawn one stands for, by its name ([`line::Shield::name`]); empty: none in particular.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub shield_name: String,
     /// Drawn by the automatic cable generation, whose next run may replace it.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub generated: bool,

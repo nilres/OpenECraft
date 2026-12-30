@@ -280,6 +280,13 @@ las nombra. Comandos: `replace_in_structure`, `upper_case_structure`, `paste_str
 La tabla muestra junto a un identificador renombrado cómo se llamaba cuando la tabla lo
 mostró por primera vez. Una descripción puede tener varias líneas (Intro).
 
+**Otro identificador para las páginas de un nodo.** En el panel Páginas, ordenado por estructura, un doble clic en un
+nodo o *Renombrar…* en su menú da a las páginas que contiene otro identificador, con las funciones que hay en ellas;
+el resto del proyecto conserva el antiguo. Un dispositivo que también tiene funciones en otras páginas se separa:
+estas conservan su identificador. Con *También las funciones en otras páginas* pasa entero. El diálogo muestra
+antes lo que cambia y solo une a petición los dispositivos cuyo nuevo identificador ya existe. Comando:
+`rename_page_structure`.
+
 **Descripciones en varios idiomas.** Las descripciones de los identificadores y de los códigos del tipo de
 documento son textos del proyecto: el diccionario (*Datos de proyecto › Idiomas del proyecto…*) las lista y las
 traduce, y una exportación en otro idioma las escribe en él, en cajetines e informes.
@@ -365,6 +372,14 @@ Otras opciones escriben las referencias *Entre paréntesis* (`(/3.4)`), con la *
 `=A1+CAB1`, un destino en `=A1+CAB2` es entonces `+CAB2/3.4`. *Prefijo según el tipo de la página de destino* da a
 las referencias a vistas generales, informes o al diseño del armario una marca propia. Todas cambian a la vez
 cada referencia del proyecto.
+
+**Subproyectos.** En un subproyecto las funciones y los puntos de interrupción siguen nombrando sus contrapartes en las
+páginas que quedaron en el proyecto principal, como lo hacían allí: un contacto su bobina, una bobina sus contactos en
+su imagen de contactos, un punto de interrupción los puntos a los que pertenece. Estas referencias son textos, porque las
+páginas a las que llevan no están en el archivo; el prefijo *Proyecto principal de un subproyecto* las marca, y la
+comprobación no avisa de que falte una contraparte así. Muestran el estado en el momento de extraer las páginas y
+desaparecen en cuanto se inserta el subproyecto. Las de la lista de dispositivos no se incluyen.
+`list_cross_references` las nombra `external`; prefijo: `set_cross_references --prefixes '{"external":"^"}'`.
 
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
@@ -806,9 +821,13 @@ cruce. *Conexiones › Cruces de cables…* fija ambos con una vista previa; el 
 guarda con el proyecto y en los esquemas de ajustes y se aplica por igual al lienzo y a
 la exportación PDF, SVG y DXF. Línea de comandos / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
 diálogo fija qué extremo de una conexión es su origen ([Origen y
 destino](connections.md#origen-y-destino)).
+
+El mismo diálogo fija la **marca de los puntos de definición de conexión**: un rombo, un trazo corto, un punto o ninguna marca,
+solo los valores junto al hilo. Un punto que no muestra ningún valor siempre tiene marca, y también uno seleccionado, para que
+se pueda encontrar.
 
 Un hilo que termina en el punto de conexión de un dispositivo pertenece a ese punto: un
 hilo que pasa por encima del punto no está conectado allí (ninguna conexión en T, ningún

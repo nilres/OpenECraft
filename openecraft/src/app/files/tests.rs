@@ -2748,3 +2748,25 @@ fn a_save_while_the_files_of_others_are_read_follows_the_read() {
     drop(app);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_3d_export_asks_for_the_enclosures_where_there_are_several() {
+    let (mut app, ctx) = app();
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layout.enclosures.truncate(1);
+    let name = prj.layout.enclosures[0].name.clone();
+    app.session = crate::session::Session::new(prj.clone(), None);
+    let e = app.plugins.exporter("step").cloned().unwrap();
+    app.run_exporter(&ctx, &e, None);
+    assert!(app.export_form.is_none(), "one enclosure is no choice");
+    let second = openecraft_core::panel::new_enclosure(&mut prj, "", "+CAB9");
+    prj.layout.enclosures.push(second);
+    app.session = crate::session::Session::new(prj, None);
+    app.run_exporter(&ctx, &e, None);
+    let mut form = app.export_form.take().expect("the form of the STEP export");
+    let field = form.exporter.params.iter().position(|p| p.name == "enclosures").unwrap();
+    assert!(!app.export_form_args(&form.exporter, form.lang.as_deref(), &form.texts).unwrap().1.contains_key("enclosures"), "all of them at first");
+    form.texts[field] = format!("{name}, +CAB9");
+    let (_, args) = app.export_form_args(&form.exporter, form.lang.as_deref(), &form.texts).unwrap();
+    assert_eq!(args["enclosures"], format!("{name}, +CAB9"));
+}

@@ -106,6 +106,16 @@ impl Languages {
             .join("\n")
     }
 
+    /// A text in `lang` alone: its lines that have a translation or need none; `None` when there is no such line.
+    pub fn in_language(&self, text: &str, lang: &str) -> Option<String> {
+        let source = self.source_of(text);
+        if lang == self.source {
+            return Some(source);
+        }
+        let lines: Vec<Cow<str>> = source.split('\n').filter_map(|line| if line.chars().any(char::is_alphabetic) { self.lookup(line, lang) } else { Some(Cow::Borrowed(line.trim())) }).collect();
+        lines.iter().any(|l| !l.is_empty()).then(|| lines.join("\n"))
+    }
+
     /// `text` with every line that is a translation replaced by its source line ([`Languages::origin`]).
     fn source_of(&self, text: &str) -> String {
         let line = |l: &str| self.origin.get(l.trim()).map_or_else(|| l.to_string(), |s| format!("{}{s}", &l[..l.len() - l.trim_start().len()]));

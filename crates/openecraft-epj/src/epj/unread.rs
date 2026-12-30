@@ -32,9 +32,11 @@ fn is_read(owner: &Element, block: &str, name: &str) -> bool {
         },
         // The designation: P150, or P144 where there is none.
         (_, "P150" | "P144") if matches!(number, "P20013" | "P20014") => true,
-        ("O88", "P150" | "P144") => matches!(number, "P1100" | "P1200" | "P1300" | "P1400"),
-        // Points and placeholders have an entry of their own with their properties.
-        ("O59" | "O93" | "O42" | "O106", "P11") => true,
+        ("O88", "P150" | "P144") | ("O17" | "O4", "P150") => number.strip_prefix('P').and_then(|n| n.parse::<u32>().ok()).is_some_and(|n| matches!(n, 1100..=1109 | 1200..=1209 | 1300..=1309 | 1400..=1409 | 1600..=1609) || (owner.name == "O4" && n == 1500)),
+        // What a connection definition point on a wire gives it; one without a wire has an entry of its own.
+        ("O59", "P11") => matches!(number, "P31000" | "P31002" | "P31004" | "P31009" | "P31011" | "P31048" | "P31059" | "P20100"),
+        // Other points and placeholders have an entry of their own with their properties.
+        ("O93" | "O42" | "O106", "P11") => true,
         _ => false,
     }
 }

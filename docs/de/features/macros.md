@@ -57,6 +57,28 @@ Makrokasten mit eigenen Betriebsmittelkennzeichen und einem eigenen Rückgängig
 Tastenkürzel*) wechselt die Vorschau zur nächsten Variante, deren Name im Hinweis steht; Varianten, die die angegebenen Werte
 nicht annehmen, werden übergangen. Esc oder ein Rechtsklick beendet und wählt das zuletzt platzierte Makro aus.
 
+**Objekte eines Makrokastens**: Ist auf der offenen Seite etwas ausgewählt, nimmt *Auswahl aufnehmen* in der Liste **Makrokästen (n)**
+es in einen Kasten auf, und *Auswahl herausnehmen* gibt es frei; auf der Seite bewegt sich nichts. Ein Objekt ist in höchstens einem
+Kasten, und ein Kasten wird nie leer. Was ein Kasten enthält, wählt *Anzeigen* aus, übernimmt das Zurückspeichern und ersetzt eine
+Aktualisierung. Das Feld über der Liste filtert sie nach Makro, Seite oder Zustand. Befehle: `set_macro_box_items` (`macro_box`,
+`add`, `release`) und `remove_macro_boxes` (`macro_box`, `name` oder `all`), das Kästen entfernt und ihre Elemente lässt, für ein
+Projekt, das ohne sie weitergegeben werden soll.
+
+**Daten eines Makros**: Die Karte eines Makros hat **Version**, **Quellprojekt** und **Quelle** (eine Zeichnungsnummer, ein Datenblatt). Jeder
+Makrokasten hält sie mit der Beschreibung seines Makros, sodass sie auch ohne die Bibliothek bekannt sind. Ein Makro mit einer anderen
+Version ist *in der Bibliothek geändert*: Die Aktualisierung schreibt die neuen Daten und lässt die Elemente stehen, wenn der Inhalt
+derselbe ist. *Daten* in der Liste **Makrokästen (n)** ändert die eines Kastens: In einem Makroprojekt erhält sie das daraus generierte
+Makro, und das Zurückspeichern eines Kastens gibt sie seinem Makro. Die Aktualisierung eines platzierten Makros überschreibt sie mit denen
+seines Makros. Befehle: `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) und dieselben Parameter von
+`define_macro_box`, `make_macro`, `define_macro` und `save_macro`.
+
+**Aktualisierungsschemata**: Ein Schema hält fest, welche Makrokästen eine Aktualisierung nimmt: die Namen von Makros und von Seiten, einer
+pro Zeile, mit `*` für beliebige Zeichen und `?` für eines, und *Nur Makros mit anderer Version*. *Neues Schema…* und *Schema
+bearbeiten…* in der Liste **Makrokästen (n)** öffnen es; das dort gewählte Schema entscheidet, was *Geänderte Makros aktualisieren* nimmt,
+und *Alle Makrokästen* aktualisiert jeden geänderten. Was ein Schema auslässt, bleibt, wie es ist, und behält seinen Zustand. Die Schemata
+gehören dem Projekt und können aus einer Norm kommen. Befehle: `list_macro_update_schemes`, `set_macro_update_scheme` (`name`, `macros`,
+`pages`, `new_version`, `new_name`, `remove`) und `scheme` von `update_macro` und `update_macro_boxes`.
+
 **Betriebsmittel, die das Projekt schon hat**: Mit *Neue Kennzeichen* erhalten die Betriebsmittel eines Makros die nächsten
 freien Kennzeichen; mit *Kennzeichen behalten* kommen seine Funktionen zum Betriebsmittel mit demselben Kennzeichen, eine
 weitere Hauptfunktion als Hilfsfunktion, und das Betriebsmittel behält seine Artikel und Daten. Kabel erhalten in beiden
@@ -206,6 +228,13 @@ sich das Makro ändert; ein Kasten, dessen Werte das Makro nicht mehr annimmt od
 Drähte im Weg sind, bleibt unverändert und wird genannt. Eine Eingabe, die das Makro einem
 Symbol vorgibt, wird am Makro geändert, nicht am Symbol. Die Prüfung *Werte platzierter Makros*
 (`macro_values`) nennt Makros, deren Werte nicht mehr passen oder deren Symbole gelöscht wurden.
+
+Das geht auch bei Makros, die nur Platzhalter haben. Das Projekt behält ein solches Makro nicht, seine Werte ändern sich
+deshalb mit dem Makro der Makrobibliothek (`macro` des Befehls), solange es das ist, aus dem der Kasten platziert wurde; ein
+*in der Bibliothek geändertes* wird zuerst aktualisiert. Auch ein **Wertesatz** lässt sich wählen (`preset`): Er tritt an die
+Stelle der angegebenen Parameter, und ein Platzhalter, den er nicht nennt, bleibt. Angeboten werden nur die Wertesätze, die
+zur Variante und zu den Kombinationen passen, hier und unter *Einfügen mit*; der Mauszeiger auf *passen nicht* nennt die
+übrigen mit dem Grund.
 
 *Eigenschaften* zeigt diese Werte als Felder, wenn etwas von einem platzierten Makro ausgewählt
 ist oder auf einer Seite aus einem Makro nichts. Angeboten werden nur Werte, für die es eine

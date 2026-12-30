@@ -26,6 +26,28 @@ fn cable_label_hit_areas_follow_the_drawn_text_without_changing_its_layout() {
 }
 
 #[test]
+fn the_name_of_a_drawn_shield_stands_before_the_start_of_the_line() {
+    let mut prj = Project::default();
+    prj.cables.push(Cable { id: 10, tag: "-W1".into(), ..Default::default() });
+    for (a, b, at) in [(p(40., 60.), p(80., 60.), p(38.8, 60.)), (p(80., 60.), p(40., 60.), p(81.2, 60.)), (p(60., 40.), p(60., 80.), p(60., 38.)), (p(60., 80.), p(60., 40.), p(60., 82.))] {
+        let mut cd = CableDef { id: 20, a, b, cable: "-W1".into(), shield: true, shield_name: "S1".into(), ..Default::default() };
+        let texts = |cd: &CableDef| {
+            let mut draw = Rec::default();
+            draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+            draw.texts.iter().map(|t| (t.0, t.1.clone())).collect::<Vec<_>>()
+        };
+        let drawn = texts(&cd);
+        assert_eq!((drawn.len(), &drawn[1].1), (2, &"S1".to_string()));
+        assert!(drawn[1].0.dist(at) < 0.001, "{:?}", drawn[1].0);
+        let areas = cable_def_text_bounds(&prj, &prj.pages[0], &cd);
+        assert_eq!(areas.len(), 2);
+        assert!(!areas[1].crosses(a, b) && !areas[1].overlaps(&areas[0]));
+        cd.shield = false;
+        assert_eq!((texts(&cd).len(), cable_def_text_bounds(&prj, &prj.pages[0], &cd).len()), (1, 1), "no shield drawn, no name");
+    }
+}
+
+#[test]
 fn frame_artwork_uses_live_page_properties_without_page_objects() {
     use crate::symbols::{PropertyBlock,BlockAlign};
     let mut project=Project::default();
@@ -3753,4 +3775,32 @@ fn a_contact_with_a_symbol_of_the_project_is_no_reserve_as_well() {
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:contact".into(), func: Func::Aux(ContactKind::No), pins: vec![Default::default(); 2], ..Default::default() });
     prj.pages[0].symbols[1].sym = "user:contact".into();
     assert_eq!(rows(&prj), expected);
+}
+
+/// F06.5: the project chooses the mark of the definition points; one without a value or a chosen one is always marked.
+#[test]
+fn definition_points_have_the_mark_of_the_project() {
+    use crate::model::PointMark;
+    let mut prj = Project::default();
+    let at = p(150.0, 100.0);
+    prj.pages[0].wires.push(Wire { id: 1, a: p(100.0, 100.0), b: p(200.0, 100.0), ..Default::default() });
+    prj.pages[0].conn_defs.push(ConnDef { id: 3, pos: at, line: 1, t: 0.5, number: "W7".into(), ..Default::default() });
+    // Diamonds, strokes and dots at the point, and whether its number is written.
+    let drawn = |prj: &Project, chosen: bool| {
+        let an = Analysis::build(prj);
+        let mut d = Rec::default();
+        draw_page(&mut d, prj, &an.index, &an, 0, &Opts { selected: chosen.then_some(3).into_iter().collect(), ..Default::default() });
+        let near = |q: &P| q.dist(at) < 1.5;
+        let diamonds = d.polys.iter().filter(|q| q.0.len() == 4 && q.0.iter().all(near)).count();
+        let strokes = d.line_positions.iter().filter(|l| near(&l.0) && near(&l.1)).count();
+        (diamonds, strokes, d.circles.iter().filter(|c| near(&c.0)).count(), d.texts.iter().any(|t| t.1 == "W7"))
+    };
+    assert_eq!(drawn(&prj, false), (1, 0, 0, true));
+    for (mark, want) in [(PointMark::Stroke, (0, 1, 0, true)), (PointMark::Dot, (0, 0, 1, true)), (PointMark::None, (0, 0, 0, true))] {
+        prj.wire_settings.point_mark = mark;
+        assert_eq!(drawn(&prj, false), want, "{mark:?}");
+    }
+    assert_eq!(drawn(&prj, true), (1, 0, 0, true), "a chosen point");
+    prj.pages[0].conn_defs[0].number.clear();
+    assert_eq!(drawn(&prj, false), (1, 0, 0, false), "a point without a value");
 }

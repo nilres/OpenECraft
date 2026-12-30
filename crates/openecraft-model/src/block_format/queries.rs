@@ -112,6 +112,7 @@ fn fingerprint(prj: &Project, dep: &Dep) -> u64 {
         },
         Dep::Classes(obj) => format!("{} {:?}", obj.exists(prj), obj.classes(prj)),
         Dep::Label(node) => format!("{:?}", super::label(prj, node)),
+        Dep::Translation(text, language) => format!("{:?}", prj.languages.in_language(text, language)),
     };
     let mut h = Fnv::new();
     text.feed(&mut h);

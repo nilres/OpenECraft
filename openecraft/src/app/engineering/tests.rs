@@ -547,3 +547,85 @@ fn a_macro_asks_for_the_tags_when_the_project_says_so() {
     app.insert_listed_macro(&ctx, 0);
     assert!(app.numbering_ui.paste.is_none());
 }
+
+#[test]
+fn the_list_of_macro_boxes_stays_open_while_its_filter_is_typed() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let items: Vec<u64> = prj.pages[1].symbols.iter().take(2).map(|s| s.id).collect();
+    for (name, item) in ["Pump", "Lamp"].into_iter().zip(items) {
+        let id = prj.new_id();
+        prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { id, name: name.into(), items: vec![item], ..Default::default() });
+    }
+    let page = prj.pages[1].name.clone();
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (2)");
+    let row = |name: &str| format!("Page {page}: {name}");
+    assert!(!p.frame(Vec::new(), &row("Pump")).is_empty());
+    p.retype("Filter…", "lamp");
+    assert_eq!(p.app.eng.boxes_filter, "lamp");
+    assert!(p.frame(Vec::new(), &row("Pump")).is_empty());
+    assert!(!p.frame(Vec::new(), &row("Lamp")).is_empty(), "the list is still open");
+}
+
+#[test]
+fn the_data_of_a_macro_box_are_changed_in_the_list() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let (id, item) = (prj.new_id(), prj.pages[1].symbols[0].id);
+    let data = macros::MacroData { version: "1.0".into(), ..Default::default() };
+    prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { id, name: "Pump".into(), items: vec![item], data, ..Default::default() });
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (1)");
+    p.click("Data");
+    p.click("1.0");
+    p.type_in("1.1");
+    p.click("Apply");
+    assert_eq!(p.app.session.prj.pages[1].macro_boxes[0].data.version, "1.1");
+    assert!(p.app.eng.box_data.is_none());
+    p.app.undo(1);
+    assert_eq!(p.app.session.prj.pages[1].macro_boxes[0].data.version, "1.0");
+}
+
+#[test]
+fn an_update_scheme_is_made_in_the_list_of_the_macro_boxes_and_chooses_what_is_updated() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let lib = ["Pump", "Drive"].map(|name| macros::Macro { name: name.into(), data: macros::MacroData { version: "2".into(), ..Default::default() }, ..Default::default() });
+    for (m, item) in lib.iter().zip([0, 1]) {
+        let (id, item) = (prj.new_id(), prj.pages[1].symbols[item].id);
+        let b = macro_boxes::MacroBox { id, items: vec![item], ..macro_boxes::of_page(m, &Default::default(), Default::default()) };
+        prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { made_by: None, source: macro_boxes::fingerprint(&m.clip), ..b });
+    }
+    app.macro_lib.macros = lib.to_vec();
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (2)");
+    p.click("New scheme…");
+    p.app.eng.scheme_form = Some(SchemeForm { name: "Drives".into(), macros: "Dr*\n".into(), ..Default::default() });
+    p.frame(Vec::new(), "");
+    p.click("Save scheme");
+    assert_eq!(p.app.session.prj.macro_update_schemes[0].macros, ["Dr*"]);
+    assert!(p.app.eng.scheme_form.is_none());
+    assert_eq!(p.app.eng.update_scheme, "Drives");
+    // A new one does not write over the scheme of its name.
+    p.app.eng.scheme_form = Some(SchemeForm { name: "Drives".into(), ..Default::default() });
+    p.click("Save scheme");
+    assert!(p.app.eng.scheme_form.take().is_some());
+    assert_eq!(p.app.session.prj.macro_update_schemes[0].macros, ["Dr*"]);
+    p.click("Update 1 changed macros");
+    let versions = |p: &Pane| p.app.session.prj.pages[1].macro_boxes.iter().map(|b| b.data.version.clone()).collect::<Vec<_>>();
+    assert_eq!(versions(&p), ["", "2"]);
+    p.app.undo(1);
+    assert_eq!(versions(&p), ["", ""]);
+    // Without a choice every box is updated.
+    p.app.eng.update_scheme.clear();
+    p.click("Macro boxes (2)");
+    p.click("Update 2 changed macros");
+    assert_eq!(versions(&p), ["2", "2"]);
+}

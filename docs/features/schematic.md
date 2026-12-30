@@ -249,6 +249,12 @@ full name is refused and names them. Commands: `replace_in_structure`, `upper_ca
 The table shows beside a renamed identifier what it was called when the table
 first showed it. A description can have several lines (Enter).
 
+**Another identifier for the pages of a node.** In the Pages pane, listed by structure, a double-click on a node
+or *Rename…* in its menu gives the pages below it another identifier, with the functions on them; the rest of
+the project keeps the old one. A device that also has functions on other pages is separated: they keep their tag.
+With *Functions on other pages too* it goes along as a whole. The dialog shows what changes before, and joins
+devices whose new tag exists already only on request. Command: `rename_page_structure`.
+
 **Descriptions in several languages.** The descriptions of the identifiers and of the codes of the document kind
 are texts of the project: the dictionary (*Project data › Project languages…*) lists and translates them, and an
 export in another language writes them in it, in title blocks and reports.
@@ -324,6 +330,14 @@ Further switches write references *In parentheses* (`(/3.4)`), with the *Row bef
 *Without the page on the same page* (`.4`) or with *Only the differing aspects of another page*: on a page of
 `=A1+CAB1` a target in `=A1+CAB2` is then `+CAB2/3.4`. *Prefix by the kind of the target page* gives references to
 overviews, reports or the panel layout a mark of their own. All change every reference of the project at once.
+
+**Subprojects.** In a subproject the functions and interruption points keep naming their counterparts on the pages that
+stayed in the main project, as they did there: a contact its coil, a coil its contacts in its contact image, an
+interruption point the points it belongs to. These references are texts, because the pages they lead to are not in the
+file; the prefix *Main project of a subproject* marks them, and the check does not report such a counterpart as missing.
+They show the state at the time the pages were taken out and are gone once the subproject is inserted. Those to
+the device list are left out. `list_cross_references` names them as `external`; prefix:
+`set_cross_references --prefixes '{"external":"^"}'`.
 
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
@@ -731,9 +745,12 @@ dot, so that it never looks like a crossing. *Connections › Wire crossings…*
 both with a preview; the setting is saved with the project and in settings schemes
 and applies to the canvas and the PDF, SVG and DXF export alike. Command line / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). The same
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). The same
 dialog sets which end of a connection is its source ([Source and
 target](connections.md#source-and-target)).
+
+The same dialog sets the **mark of the connection definition points**: a diamond, a short stroke, a dot or no mark, only the
+values beside the wire. A point that shows no value always has a mark, and a selected point too, so that it can be found.
 
 A wire that ends on the connection point of a device belongs to that point: a wire
 running across the point is not connected there (no T-connection, no dot) unless a

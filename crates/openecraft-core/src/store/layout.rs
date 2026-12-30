@@ -2677,10 +2677,11 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// 32 those of the labelling schemes of the panel pages (roadmap F16.9);
 /// 33 those of the PLC address schemes (roadmap F10.4);
 /// 34 those of the numbering schemes of terminals and pins (roadmap F08.13);
-/// 35 those of the numbering with PLC data (roadmap F10.11). A save or
+/// 35 those of the numbering with PLC data (roadmap F10.11);
+/// 36 those of the update schemes of macros (roadmap F12.5). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
-pub const FOLDER_LAYOUT: u32 = 35;
+pub const FOLDER_LAYOUT: u32 = 36;
 
 /// Makes the project folder of `manifest`, written by this version for `prj`, one of folder layout 25
 /// (split layout 8, [`storage::to_layout_8`]): the maps keyed by device or route by their texts.

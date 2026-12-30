@@ -58,9 +58,9 @@ ihren Artikelnummern; Artikel ohne Firma stehen zuletzt mit leerem Namen.
 Die *Baugruppenübersicht* (`assembly_overview`) listet die verwendeten Baugruppen mit ihren Bestandteilen in jeder Tiefe:
 wie viele eine Baugruppe hat und wie viele das Projekt braucht. Die *SPS-Kartenübersicht* (`plc_card_overview`) listet die
 Karten nach Station, Baugruppenträger und Steckplatz mit Artikel, gezeichneten Ein- und Ausgängen und den Bytes, die sie im
-Prozessabbild belegen. *Platzierte Makros* (`placed_macros`) listet die Fenstermakros auf den Seiten mit ihrer Variante und
-den Werten ihrer Platzhalter. Beschreibung und Wertesatz stehen nur bei Makros mit Parametern, die das Projekt aufbewahrt;
-bei den anderen bleiben beide leer. *Titelblatt* (`title_page`) listet die Daten des Projekts selbst: seine Eigenschaften mit
+Prozessabbild belegen. *Platzierte Makros* (`placed_macros`) listet die Fenstermakros auf den Seiten mit ihrer Variante, ihrer Version
+und den Werten ihrer Platzhalter. Der Wertesatz steht nur bei Makros mit Parametern, die das Projekt aufbewahrt;
+die Beschreibung ist die des Makros beim Platzieren oder Aktualisieren. *Titelblatt* (`title_page`) listet die Daten des Projekts selbst: seine Eigenschaften mit
 einem Wert (Name, Kunde, Anlage, Netz, Seitenzahl …) und die eigenen, keine Einstellungen. Das gezeichnete Deckblatt bleibt
 ein eigener Seitentyp.
 
@@ -460,11 +460,15 @@ Eigenschaft, Operator (*enthält*, *ist* mit `*`, `?` und Alternativen wie `K*; 
 als*, *größer als*, *ist leer*) und Wert, jede auch verneint, von denen alle oder eine
 zutreffen müssen. *Klammer hinzufügen* setzt weitere Zeilen an die Stelle einer Zeile, mit einer
 eigenen Wahl von allen oder einer, sodass sich `A and (B or C)` ausdrücken lässt. *…* hinter dem Wert bietet die Werte an, die die
-Eigenschaft im Projekt hat, mit der Anzahl der Objekte; *ist* nimmt mehrere davon. Das
+Eigenschaft im Projekt hat, mit der Anzahl der Objekte; *ist* nimmt mehrere davon. In
+einem Projekt mit Zielsprachen kann eine Zeile in einer davon suchen: Sie liest die Übersetzungen des
+Wörterbuchs, und *ist leer* findet dann die Texte ohne Übersetzung. Das
 Kontrollkästchen vor einer Zeile oder Klammer schaltet sie aus; sie bleibt ohne Wirkung im
 Filter. Eine eingebaute Ansicht wird als gefilterte Kopie im Projekt gespeichert. Ein
-Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. Befehle:
-`set_view_filter`, `list_view_values`.
+Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. *Schema speichern* behält
+einen Filter unter einem Namen für alle Ihre Projekte; *Schema wählen* holt ihn zurück, *Exportieren…*
+und *Importieren…* geben ihn als Datei weiter, und ein Import ersetzt keines Ihrer Schemata. Befehle:
+`set_view_filter`, `list_view_values`, `view_filter_scheme`.
 
 ![Die grafische Form des Klemmenplans mit Endhaltern, Abschlussdeckeln und den Zielen jeder Klemme](../../images/terminal-diagram.png)
 

@@ -825,7 +825,6 @@ Name of the revision style; empty: the built-in style	Revisionsstilens namn; tom
 Name of the revision the changes are marked since; empty: the last released one	Namn på revisionen som ändringarna markeras sedan; tomt: den senast frisläppta
 Name of the safety function to remove	Namn på säkerhetsfunktionen som ska tas bort
 Name of the scenario	Scenariots namn
-Name of the scheme	Schemats namn
 Name of the scheme (empty: the selected one)	Schemats namn (tomt: det valda)
 Name of the segment	Segmentets namn
 Name of the title block (with page_type: empty removes the choice)	Namnrutans namn (med page_type: tomt tar bort valet)
@@ -1119,7 +1118,7 @@ Project reports	Projektrapporter
 Project statistics	Projektstatistik
 Project templates	Projektmallar
 Project views	Projektvyer
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr), EPLAN-projektexporter (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr), EPLAN-projektexporter (.epj) och säkerhetskopior (.zw1)
 Prompts	Prompter
 Property and function definitions, property values and placement schemes	Egenskaps- och funktionsdefinitioner, egenskapsvärden och placeringsscheman
 Property key	Egenskapsnyckel
@@ -1549,7 +1548,6 @@ The width of the table must be from 20 to 1000 mm	Tabellens bredd måste vara 20
 The wire has no length	Förbindningen har ingen längd
 The wire that jumps: vertical or horizontal	Ledningen som hoppar: vertical eller horizontal
 The wrap width must not be negative	Radbrytningsbredden får inte vara negativ
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Termisk simulering av monteringsplåten: lufttemperaturer, varm punkt, värmekällor och temperaturen vid varje apparat
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ytterväggarnas tjocklek i mm, 0 till 2000 (standard 300): fönstrens öppningar är lika djupa
 This format needs an output file (path)	Det här formatet kräver en utdatafil (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Lutning för modulerna på ett platt tak eller för markmonterade bord i grader

@@ -282,6 +282,13 @@ abgelehnt und nennt sie. Befehle: `replace_in_structure`, `upper_case_structure`
 Die Tabelle zeigt neben einem umbenannten Kennzeichen, wie es hieß, als die Tabelle es
 zuerst zeigte. Eine Beschreibung kann mehrere Zeilen haben (Enter).
 
+**Ein anderes Kennzeichen für die Seiten eines Knotens.** Im Fenster Seiten, nach Struktur geordnet, gibt ein
+Doppelklick auf einen Knoten oder *Umbenennen…* in seinem Menü den Seiten darunter ein anderes Kennzeichen, mit den
+Funktionen darauf; der Rest des Projekts behält das alte. Ein Betriebsmittel, das auch auf anderen Seiten
+Funktionen hat, wird getrennt: Diese behalten ihr Kennzeichen. Mit *Auch Funktionen auf anderen Seiten* kommt es als
+Ganzes mit. Der Dialog zeigt vorher, was sich ändert, und führt Betriebsmittel, deren neues Kennzeichen es schon
+gibt, nur auf Wunsch zusammen. Befehl: `rename_page_structure`.
+
 **Beschreibungen in mehreren Sprachen.** Die Beschreibungen der Kennzeichen und der Codes der Dokumentart sind
 Texte des Projekts: Das Wörterbuch (*Projektdaten › Projektsprachen…*) listet und übersetzt sie, und ein Export in
 einer anderen Sprache schreibt sie in dieser, in Schriftfeldern und Auswertungen.
@@ -362,6 +369,14 @@ Weitere Schalter schreiben Querverweise *In Klammern* (`(/3.4)`), mit der *Zeile
 Seite von `=A1+CAB1` ist ein Ziel in `=A1+CAB2` dann `+CAB2/3.4`. *Präfix nach der Art der Zielseite* gibt
 Querverweisen auf Übersichten, Auswertungen oder den Schaltschrankaufbau ein eigenes Zeichen. Alle ändern jeden
 Querverweis des Projekts auf einmal.
+
+**Teilprojekte.** In einem Teilprojekt nennen die Funktionen und Unterbrechungspunkte weiter ihre Gegenstücke auf den
+Seiten, die im Hauptprojekt geblieben sind, so wie dort: ein Kontakt seine Spule, eine Spule ihre Kontakte in ihrem
+Kontaktspiegel, ein Unterbrechungspunkt die Punkte, zu denen er gehört. Diese Querverweise sind Texte, denn die Seiten, zu
+denen sie führen, sind nicht in der Datei; das Präfix *Hauptprojekt eines Teilprojekts* kennzeichnet sie, und die
+Prüfung meldet ein solches Gegenstück nicht als fehlend. Sie zeigen den Stand beim Auslagern der Seiten und sind weg,
+sobald das Teilprojekt eingefügt ist. Die zur Betriebsmittelliste fehlen. `list_cross_references` nennt sie als
+`external`; Präfix: `set_cross_references --prefixes '{"external":"^"}'`.
 
 Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
 seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
@@ -817,9 +832,13 @@ mehr Leitungen behält ihren Punkt immer, damit sie nie wie eine Kreuzung aussie
 Einstellung wird mit dem Projekt und in Einstellungsschemata gespeichert und gilt für die
 Zeichenfläche und den PDF-, SVG- und DXF-Export gleichermaßen. Befehlszeile / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). Derselbe
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). Derselbe
 Dialog legt fest, welches Ende einer Verbindung ihre Quelle ist ([Quelle und
 Ziel](connections.md#quelle-und-ziel)).
+
+Derselbe Dialog legt die **Markierung der Verbindungsdefinitionspunkte** fest: eine Raute, ein kurzer Strich, ein Punkt oder keine
+Markierung, nur die Werte neben der Leitung. Ein Punkt, der keinen Wert zeigt, ist immer markiert, ebenso ein ausgewählter,
+damit man ihn findet.
 
 Eine Leitung, die am Anschluss eines Betriebsmittels endet, gehört zu diesem Anschluss:
 Eine Leitung, die über den Anschluss hinwegläuft, ist dort nicht verbunden (keine

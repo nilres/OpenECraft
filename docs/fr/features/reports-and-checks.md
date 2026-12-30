@@ -59,8 +59,8 @@ La *Vue d'ensemble des ensembles* (`assembly_overview`) liste les ensembles util
 profondeur : combien en a un ensemble et combien il en faut au projet. La *Vue d'ensemble des cartes API*
 (`plc_card_overview`) liste les cartes par station, châssis et emplacement avec leur article, les entrées et sorties
 dessinées et les octets qu'elles occupent dans l'image du processus. *Macros placées* (`placed_macros`) liste les macros de
-fenêtre des pages avec leur variante et les valeurs de leurs espaces réservés. La description et le jeu de valeurs ne sont
-indiqués que pour les macros à paramètres, que le projet conserve ; pour les autres, les deux restent vides. *Page de titre* (`title_page`) liste les données du projet lui-même : ses
+fenêtre des pages avec leur variante, leur version et les valeurs de leurs espaces réservés. Le jeu de valeurs n'est
+indiqué que pour les macros à paramètres, que le projet conserve ; la description est celle de la macro lors du placement ou de la mise à jour. *Page de titre* (`title_page`) liste les données du projet lui-même : ses
 propriétés qui ont une valeur (nom, client, installation, réseau, nombre de pages …) et les vôtres, sans les réglages. La
 page de garde dessinée reste un type de page à part.
 
@@ -438,11 +438,15 @@ lignes de propriété, d'opérateur (*contient*, *est* avec `*`, `?` et des alte
 `K*; Q?`, *inférieur à*, *supérieur à*, *est vide*) et de valeur, chacune aussi niée, dont
 toutes ou une seule doivent être vraies. *Ajouter une parenthèse* met d'autres lignes à la place d'une
 seule, avec leur propre choix de toutes ou d'une, ce qui permet de dire `A and (B or C)`. *…* après la valeur propose les valeurs que la propriété
-a dans le projet, avec le nombre d'objets ; *est* en prend plusieurs. La
+a dans le projet, avec le nombre d'objets ; *est* en prend plusieurs. Dans un
+projet avec des langues cibles, une ligne peut chercher dans l'une d'elles : elle lit les traductions du
+dictionnaire, et *est vide* trouve alors les textes sans traduction. La
 case devant une ligne ou une parenthèse la désactive ; elle reste dans le filtre sans effet.
 Une vue intégrée est enregistrée comme copie filtrée
 dans le projet. Un filtre que les lignes ne peuvent pas exprimer se modifie comme expression.
-Commandes : `set_view_filter`, `list_view_values`.
+*Enregistrer le schéma* garde un filtre sous un nom pour tous vos projets ; *Choisir un schéma* le
+reprend, *Exporter…* et *Importer…* le transmettent comme fichier, et une importation ne remplace
+aucun de vos schémas. Commandes : `set_view_filter`, `list_view_values`, `view_filter_scheme`.
 
 ![La forme graphique du plan de bornes avec les butées d'arrêt, les flasques d'extrémité et les cibles de chaque borne](../../images/terminal-diagram.png)
 

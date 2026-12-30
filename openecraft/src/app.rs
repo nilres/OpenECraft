@@ -33,6 +33,7 @@ mod cable_selection_ui;
 mod cablegen_ui;
 mod cables_ui;
 mod cable_rename;
+mod page_rename_ui;
 mod replace_symbol;
 mod format_ui;
 mod released_ui;
@@ -209,6 +210,7 @@ pub struct App {
     /// The dialog for new devices without a symbol.
     new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     rename_cable: Option<cable_rename::Draft>,
+    rename_pages: Option<openecraft_panes::app::page_rename_ui::Draft>,
     /// The dialog with the function texts of a device.
     function_texts: Option<function_texts_ui::Draft>,
     /// The dialog with the parts of a tag.
@@ -444,6 +446,8 @@ pub struct App {
     library_sync: library_sync_ui::LibrarySyncUi,
     /// Those of the other open projects with something to answer, by their numbers.
     library_syncs: std::collections::BTreeMap<u32, library_sync_ui::LibrarySyncUi>,
+    /// The folders read beside the window for the syncs of all open projects.
+    library_reads: library_sync_ui::LibraryReads,
     /// The time of the input at the last look at the library files of the project folder.
     library_polled: f64,
     /// The projects just opened whose master library is to be looked at (roadmap 3.5 PR 2).
@@ -798,6 +802,7 @@ impl App {
             device_merge: Default::default(),
             new_device: None,
             rename_cable: None,
+            rename_pages: None,
             function_texts: None,
             tag_parts: None,
             cable_gen: Default::default(),
@@ -942,6 +947,7 @@ impl App {
             standards_ui: Default::default(),
             library_sync: Default::default(),
             library_syncs: Default::default(),
+            library_reads: Default::default(),
             library_polled: 0.0,
             library_master_due: BTreeSet::new(),
             library_masters: library_sync_ui::MasterTrust { trusted: trusted_masters, asking: Vec::new() },

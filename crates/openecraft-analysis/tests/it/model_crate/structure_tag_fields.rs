@@ -38,6 +38,7 @@ const NOT_VISITED: &[(&str, &str)] = &[
     ("Bond.b", "bonding point by name (earth terminal, enclosure, outline, carrier), not a device"),
     ("PlannedDevice.tag", "tag within the structure of a planned segment, not a device of the project (roadmap 2.2a PR 4)"),
     ("DeviceTags.member_scheme", "name of a numbering scheme of the library (roadmap F08.13), not a device tag"),
+    ("ExternalReferences.name", "the tag a function had when its subproject was taken out; one that has another now no longer shows these references"),
 ];
 
 /// The fields [`visit`] reaches that the guard test looks for by name.

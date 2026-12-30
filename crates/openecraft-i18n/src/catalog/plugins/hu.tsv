@@ -824,7 +824,6 @@ Name of the revision style; empty: the built-in style	A revízióstílus neve; �
 Name of the revision the changes are marked since; empty: the last released one	A revízió neve, amely óta a változásokat jelöli; üres: az utolsó kiadott
 Name of the safety function to remove	Az eltávolítandó biztonsági funkció neve
 Name of the scenario	A forgatókönyv neve
-Name of the scheme	A séma neve
 Name of the scheme (empty: the selected one)	A séma neve (üres: a kiválasztott)
 Name of the segment	A szegmens neve
 Name of the title block (with page_type: empty removes the choice)	A szövegmező neve (page_type esetén: üres törli a választást)
@@ -1118,7 +1117,7 @@ Project reports	Projektkimutatások
 Project statistics	Projektstatisztika
 Project templates	Projektsablonok
 Project views	Projektnézetek
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Más programok projektjei projektként megnyitva: Elektroplanung (.epr), EPLAN-projektexportok (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Más programok projektjei projektként megnyitva: Elektroplanung (.epr), EPLAN-projektexportok (.epj) és biztonsági mentések (.zw1)
 Prompts	Promptok
 Property and function definitions, property values and placement schemes	Tulajdonság- és funkciódefiníciók, tulajdonságértékek és elhelyezési sémák
 Property key	Tulajdonságkulcs
@@ -1548,7 +1547,6 @@ The width of the table must be from 20 to 1000 mm	A táblázat szélessége 20 �
 The wire has no length	A kapcsolatnak nincs hossza
 The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy horizontal
 The wrap width must not be negative	A tördelési szélesség nem lehet negatív
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	A szerelőlap termikus szimulációja: léghőmérsékletek, forró pont, hőforrások és a hőmérséklet minden készüléknél
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	A külső falak vastagsága mm-ben, 0–2000 (alapérték 300): az ablakok nyílásai ilyen mélyek
 This format needs an output file (path)	Ehhez a formátumhoz kimeneti fájl szükséges (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	A modulok dőlésszöge lapostetőn vagy a szabadföldi asztaloké fokban

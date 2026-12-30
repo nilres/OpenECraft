@@ -1320,10 +1320,8 @@ Name of the revision the changes are marked since; empty: the last released one	
 Name of the revision; the last released one when left out	Revision nimi; ilman arvoa viimeisin julkaistu
 Name of the safety function to remove	Poistettavan turvatoiminnon nimi
 Name of the scenario	Skenaarion nimi
-Name of the scheme	Mallin nimi
 Name of the scheme (empty: the selected one)	Mallin nimi (tyhjä: valittu)
 Name of the segment	Segmentin nimi
-Name of the shield	Suojan nimi
 Name of the symbol	Symbolin nimi
 Name of the table	Taulukon nimi
 Name of the table, e.g. wire_colours; replace(value, \"wire_colours\") reads it	Taulukon nimi, esim. wire_colours; replace(value, \"wire_colours\") lukee sen
@@ -1371,7 +1369,6 @@ No air-termination rod {} on building {}	Ei ukkosenjohdatintankoa {} rakennukses
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Sisäänrakennettua tarkistusta nimeltä {} ei ole: asetus koskee samannimistä laajennuksen tarkistusta (list_checks)
 No built-in page type {}	Ei sisäänrakennettua sivutyyppiä {}
 No bus system {}	Ei väyläjärjestelmää {}
-No cable definition {}	Kaapelimääritystä {} ei ole
 No cable duct, routing path or door crossing {}	Ei johtokourua, reitityspolkua tai oven ylitystä {}
 No check scheme is named {}	Tarkistuskaaviota nimeltä {} ei ole
 No checkpoint {}	Ei tarkistuspistettä {}
@@ -1789,7 +1786,7 @@ Project reports	Projektin raportit
 Project statistics	Projektin tilastot
 Project templates	Projektimallit
 Project views	Projektin näkymät
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj) ja varmuuskopiot (.zw1)
 Prompts	Kehotteet
 Property and function definitions, property values and placement schemes	Ominaisuus- ja toimintomäärittelyt, ominaisuusarvot ja sijoitteluskeemat
 Property arrangements nothing uses (default: true)	Ominaisuusasettelut, joita mikään ei käytä (oletus: true)
@@ -2465,7 +2462,6 @@ The wire that jumps: vertical or horizontal	Hyppäävä johdin: vertical tai hor
 The wrap width must not be negative	Rivityksen leveys ei saa olla negatiivinen
 The zone {} ends before it starts	Vyöhyke {} päättyy ennen alkamistaan
 Their distance in the building in mm	Niiden etäisyys rakennuksessa millimetreinä
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Asennuslevyn lämpösimulaatio: ilman lämpötilat, kuuma kohta, lämmönlähteet ja lämpötila jokaisen laitteen kohdalla
 Thickness in mm	Paksuus millimetreinä
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ulkoseinien paksuus mm:nä, 0–2000 (oletus 300): ikkunoiden aukot ovat yhtä syvät
 Thickness of the roof in mm	Katon paksuus millimetreinä

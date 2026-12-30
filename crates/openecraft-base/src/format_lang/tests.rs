@@ -94,6 +94,11 @@ impl Resolve for Names {
         self.tables.get(table).map(|t| t.get(key).cloned()).ok_or(ResolveError::Unknown)
     }
 
+    /// The dictionary of a language is the table of its code.
+    fn translation(&mut self, text: &str, language: &str) -> Option<String> {
+        self.tables.get(language)?.get(text).cloned()
+    }
+
     fn members(&mut self, from: Option<Elem>, steps: &[Step]) -> Result<Option<Vec<Elem>>, ResolveError> {
         let paid = self.visited;
         match self.walk(from.map(|e| e.0), steps)? {

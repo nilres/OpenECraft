@@ -325,3 +325,32 @@ fn the_wires_at_the_clamps_are_the_same_before_and_after() {
         assert!(one_net(&prj, &coils));
     }
 }
+
+/// Roadmap F08.5 with F08.9: the area of an optimised terminal takes a part of as many points as its drawings name, and its
+/// designations go to those; the wires stay, and the terminal is left alone by the next run with a part.
+#[test]
+fn an_optimised_terminal_takes_the_part_of_an_area() {
+    use openecraft_core::strips::{area_parts, areas};
+    let (mut prj, _, coils) = drawn(3);
+    part(&mut prj, "ACME.3", "a b c");
+    part(&mut prj, "ACME.2", "1 2");
+    part(&mut prj, "ACME.X", "x y z");
+    let o = Options { parts: [(Class::Normal, "ACME.3".to_string())].into(), ..anew() };
+    let id = ids_of(&run(&mut prj, &[], &o).unwrap())[0];
+    let wires = at_clamps(&prj);
+    let fits = |prj: &Project, number: &str| area_parts::wanted(prj, &area_parts::area_from(prj, "-X1", id).unwrap()).fits(prj.parts.iter().find(|p| p.number == number).unwrap());
+    assert_eq!((fits(&prj, "ACME.3"), fits(&prj, "ACME.X"), fits(&prj, "ACME.2").is_err()), (Ok(0), Ok(0), true));
+    areas::set_part(&mut prj, "-X1", id, "ACME.X").unwrap();
+    assert_eq!(area_parts::take_points(&mut prj, "-X1", id).unwrap().len(), 3);
+    assert_eq!(shown(&prj), texts(&[("1", &["x", "y", "z"])]));
+    assert!(strips::distributed::findings(&prj, "-X1").is_empty());
+    assert_eq!(at_clamps(&prj), wires);
+    assert!(one_net(&prj, &coils));
+    let again = run(&mut prj, &[], &o).unwrap();
+    assert!(again.made.is_empty() && again.left.len() == 1, "{again:?}");
+    // The part of the area goes before that of the terminal, which counts again without it.
+    let of = |prj: &Project| strips::part_of(prj, strips::symbol_of(prj, &strips::terminals(prj, "-X1")[0]), false).map(|p| p.number.clone());
+    assert_eq!(of(&prj).as_deref(), Some("ACME.X"));
+    areas::set_part(&mut prj, "-X1", id, "").unwrap();
+    assert_eq!(of(&prj).as_deref(), Some("ACME.3"));
+}

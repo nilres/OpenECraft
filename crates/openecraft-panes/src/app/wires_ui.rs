@@ -9,7 +9,7 @@ use openecraft_core::model::cable_ends::{EndBy, EndRule, EndRules};
 use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::potentials::PotentialKind;
 use openecraft_core::model::wiring_rules::{Shape, WiringRule, WiringRules};
-use openecraft_core::model::{CableLengthUnit, ConnectionEnd, CoreColors, CoreOrder, JumpStyle, JumpWire, Project, SourceBy, TeeStyle, Wire, WireSettings};
+use openecraft_core::model::{CableLengthUnit, ConnectionEnd, CoreColors, CoreOrder, JumpStyle, JumpWire, PointMark, Project, SourceBy, TeeStyle, Wire, WireSettings};
 use openecraft_core::render::jumps;
 use openecraft_ui::icons::{self, Icon};
 
@@ -115,6 +115,15 @@ pub fn tee_title(s: TeeStyle) -> &'static str {
         TeeStyle::Dot => tr("Dot"),
         TeeStyle::LargeDot => tr("Large dot"),
         TeeStyle::None => tr("No dot: plain T"),
+    }
+}
+
+pub fn point_mark_title(m: PointMark) -> &'static str {
+    match m {
+        PointMark::Diamond => tr("Diamond"),
+        PointMark::Stroke => tr("Short stroke"),
+        PointMark::Dot => tr("Dot"),
+        PointMark::None => tr("No mark: only its values"),
     }
 }
 

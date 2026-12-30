@@ -15,6 +15,7 @@ pub mod landing;
 pub use landing::landings;
 pub mod order;
 mod page_edit;
+mod page_ends;
 mod read_alike;
 pub use read_alike::pages_read_alike;
 mod supply;
@@ -1205,7 +1206,7 @@ impl<'a> Reader<'a> {
         let cx = Ctx { prj, nl, open, assigned: &self.assigned, tees: &self.tees, paths: &self.paths, points: &self.points, joints: &self.joints, orders: self.orders, released: &self.released, place: &place, rows, passed: &self.passed };
         let (mut out, mut passed) = (Vec::new(), HashMap::new());
         for (_, net) in open.nets.iter().enumerate().filter(|(i, n)| !n.fluid && keep(*i)) {
-            net_connections(&cx, net, &mut passed, &mut out);
+            net_connections(&cx, net, None, &mut passed, &mut out);
         }
         out.extend(planned(prj, nl, &self.joints, &self.assigned, &out));
         out
@@ -1225,7 +1226,7 @@ pub fn wiring_to_release(prj: &Project) -> Vec<Vec<crate::model::connection::Pin
     };
     let chain = |net: &Net| match r.released.of(prj, net) {
         Some(order) => order::ordered(prj, order, chained_pins(prj, net)),
-        None => chained_order(prj, &r.assigned, net, &place),
+        None => chained_order(prj, &r.assigned, net, chained_pins(prj, net), &place),
     };
     open.nets.iter().filter(|n| n.pins.len() > 2).filter(free).map(chain).filter(|c| c.len() > 2).map(keys).collect()
 }
@@ -1304,26 +1305,28 @@ fn feedthroughs(cx: &Ctx, wires: Option<&Vec<(usize, u64)>>) -> Vec<String> {
     out
 }
 
-/// The connections of `net` of `open` ([`connections`]), added to `out`; `passed` keeps the passed potentials looked up.
-fn net_connections(cx: &Ctx, net: &Net, passed: &mut HashMap<usize, Option<String>>, out: &mut Vec<Connection>) {
+/// The connections of `net` of `open` ([`connections`]), added to `out`; `passed` keeps the passed potentials looked up,
+/// `chain` are its [`chained_pins`] where they are known.
+fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut HashMap<usize, Option<String>>, out: &mut Vec<Connection>) {
     let (prj, nl, open, points) = (cx.prj, cx.nl, cx.open, cx.points);
     let on = cx.tees.on_net(prj, net);
     let traced = cx.paths.trace(prj, open, net, &on);
     let sourced = if traced.is_none() && on.is_empty() { sourced_pairs(prj, net) } else { None };
     // Drawn targets win ([`order::drawn`]).
     let by_hand = if cx.orders && traced.is_none() && on.is_empty() && sourced.is_none() { order::point_of(prj, points, net) } else { None };
+    let chained = || chain.map_or_else(|| chained_pins(prj, net), <[PinRef]>::to_vec);
     let pairs: Vec<[PinRef; 2]> = if let Some(point) = by_hand {
-        order::pairs(&order::ordered(prj, &point.order, chained_pins(prj, net)), point.star)
+        order::pairs(&order::ordered(prj, &point.order, chained()), point.star)
     } else if let Some(traced) = &traced {
         traced.pairs.clone()
     } else if let Some((pairs, _)) = &sourced {
         pairs.clone()
     } else if on.is_empty() {
-        let chain = match cx.released.of(prj, net) {
-            Some(order) => order::ordered(prj, order, chained_pins(prj, net)),
-            None => chained_order(prj, cx.assigned, net, cx.place),
+        let order = match cx.released.of(prj, net) {
+            Some(order) => order::ordered(prj, order, chained()),
+            None => chained_order(prj, cx.assigned, net, chained(), cx.place),
         };
-        chain.windows(2).map(|w| [w[0], w[1]]).collect()
+        order.windows(2).map(|w| [w[0], w[1]]).collect()
     } else {
         junctions::trace(prj, net, &on).pairs
     };
@@ -1725,12 +1728,11 @@ fn cable_wires_at<'a>(prj: &Project, net: &Net, wires: &[&'a crate::model::Wire]
     wires.iter().copied().filter(|w| !w.cable.is_empty() && on_page.contains(&w.id) && (w.a.same(q) || w.b.same(q))).collect()
 }
 
-/// The device connection points of a net in the order they are chained: schematic
+/// The device connection points of a net (`pins`, its [`chained_pins`]) in the order they are chained: schematic
 /// order, devices of joined busbar systems across enclosures one after the other,
 /// harness connections kept. A net over a page with a cable of each connection keeps
 /// the schematic order (the cables run from device to device as drawn).
-fn chained_order(prj: &Project, assigned: &HashMap<ConnectionKey, String>, net: &Net, place: &dyn Fn(PinRef) -> Place) -> Vec<PinRef> {
-    let mut pins = chained_pins(prj, net);
+fn chained_order(prj: &Project, assigned: &HashMap<ConnectionKey, String>, net: &Net, mut pins: Vec<PinRef>, place: &dyn Fn(PinRef) -> Place) -> Vec<PinRef> {
     if per_connection(prj, net) {
         return crate::harness::keep_assigned(prj, assigned, pins);
     }

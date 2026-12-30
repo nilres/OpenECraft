@@ -321,3 +321,28 @@ fn an_older_subproject_brings_the_shields_of_its_cables() {
     assert_eq!((cable.is_shielded(), cable.shield_ends().key(), cable.shields.len()), (true, "first", 1));
     assert!(cable.extra.get("shielded").is_none());
 }
+
+/// Roadmap F07.5: what the pages referred to outside goes along as texts, also through the file, and ends with the subproject.
+#[test]
+fn the_references_to_the_main_project_go_along_and_end_with_the_subproject() {
+    let main = demo_project();
+    let references = |prj: &Project| -> Vec<(u64, String)> {
+        let idx = crate::index::Index::build(prj);
+        let page = prj.pages.iter().position(|p| p.name == "3").unwrap();
+        let of = |s: &SymbolInst| crate::references::text(&crate::references::shown(prj, &idx, page, &prj.symbol(&s.sym).unwrap(), s));
+        prj.pages[page].symbols.iter().map(|s| (s.id, of(s))).collect()
+    };
+    let mut prj = main.clone();
+    let ids = select_pages(&prj, &["3".into()], "").unwrap();
+    let sub = extract(&mut prj, "Control", "", &ids, "").unwrap();
+    let sub = Project::from_json(&sub.to_json()).unwrap();
+    let outside = &sub.subprojects.parent.as_ref().unwrap().references;
+    assert!(!outside.is_empty() && outside.values().all(|r| !r.texts.is_empty()));
+    let lines = |text: &str| text.lines().map(String::from).collect::<BTreeSet<_>>();
+    for ((id, whole), (_, taken)) in references(&main).into_iter().zip(references(&sub)) {
+        assert_eq!(lines(&whole), lines(&taken), "{id}");
+    }
+    insert(&mut prj, &sub, "").unwrap();
+    assert!(prj.subprojects.parent.is_none());
+    assert_eq!(references(&prj), references(&main));
+}

@@ -96,6 +96,7 @@ pub fn reference_format(ui: &mut egui::Ui, x: &mut CrossRefs) {
                     "overview" => tr("Overview"),
                     "graphic" => tr("Graphics"),
                     "report" => tr("Report"),
+                    ReferenceFormat::EXTERNAL => tr("Main project of a subproject"),
                     _ => tr("Panel layout"),
                 };
                 if ui.checkbox(&mut own, name).changed() {

@@ -380,7 +380,9 @@ of every face with its letter, its dimensions from the bottom left corner of the
 (`Mounting holes: Ø6: …`) where the plate takes tapped holes is a *Through hole*. A page *Drilling pattern* of an enclosure
 (*New drilling pattern page*, `add_page kind=drilling enclosure=+CAB1`) draws its faces
 with their holes and cutouts at one scale, dimensioned from that corner, with the kinds
-of holes and cutouts and their counts beside them.
+of holes and cutouts and their counts beside them. The report *Cutout legend* (`cutout_legend`)
+lists the cutouts alone, each with its letter on that page, its shape, its middle from the bottom left corner of the face,
+its width and height before it is turned, corner radius, turn and the item it is for; a free outline has the size of its bounding box.
 
 A double door (see [Enclosure door](#enclosure-door)) is drilled leaf by leaf: the
 report, the page and the *NC data* take each leaf as a sheet of its own, dimensioned
@@ -522,6 +524,14 @@ above every device with power loss data; horizontal ducts hold plumes back (warm
 gathers below them), fans and cooling units weaken them.
 
 ![Heat map of a mounting plate beside the climate calculation of the enclosure](../images/heat-map.png)
+
+The layout checks also compare the power loss of the upper and the lower half of the
+enclosure, whatever face the devices are on; a device across the middle counts in both by
+its height. A difference of 25 % of their sum or more is reported as *Unequal*, with the
+devices of the half that has more, unless the loss warms the enclosure by less than 1 K. The limit is *Halves apart by less than* under
+*Layout checks* (`panel_rules --loss_difference 30`, 0: not checked). Without a power
+loss, with devices that have no data or with an extra loss, which has no place, the result
+is *Not verified* instead of *Even*. `panel_thermal` gives the figures too.
 
 ## Weight
 

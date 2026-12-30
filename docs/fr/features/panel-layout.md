@@ -434,7 +434,9 @@ opération ; un trou d'un diamètre lisse (`Mounting holes: Ø6: …`) là où l
 reçoit des trous taraudés est un *Trou de passage*. Une page *Plan de perçage* d'une armoire (*Nouvelle page de plan de
 perçage*, `add_page kind=drilling enclosure=+CAB1`) dessine ses faces avec leurs trous
 et découpes à une même échelle, cotées depuis ce coin, avec à côté les types de trous et
-de découpes et leur nombre.
+de découpes et leur nombre. Le rapport *Légende des découpes* (`cutout_legend`)
+ne liste que les découpes, chacune avec sa lettre sur cette page, sa forme, son milieu depuis le coin inférieur gauche de la
+face, sa largeur et sa hauteur avant la rotation, le rayon d'angle, la rotation et l'élément auquel elle sert ; un contour libre a la taille de son rectangle englobant.
 
 Une porte double (voir [Porte de l'armoire](#porte-de-larmoire)) est percée vantail par
 vantail : le rapport, la page et les *Données CN* prennent chaque vantail comme une tôle
@@ -587,6 +589,16 @@ goulottes horizontales retiennent les panaches (l'air chaud s'accumule dessous),
 ventilateurs et les climatiseurs les atténuent.
 
 ![Carte thermique d'une plaque de montage à côté du calcul de climatisation de l'armoire](../../images/heat-map.png)
+
+Les contrôles de l'implantation comparent aussi la puissance dissipée des moitiés haute
+et basse de l'armoire, quelle que soit la face des appareils ; un appareil à cheval sur le
+milieu compte dans les deux selon sa hauteur. Un écart de 25 % de leur somme ou plus est
+signalé comme *Inégal*, avec les appareils de la moitié qui dissipe le plus, sauf si la puissance
+échauffe l'armoire de moins de 1 K. La limite est
+*Écart des moitiés inférieur à* sous *Contrôles d'implantation* (`panel_rules --loss_difference 30`,
+0 : non contrôlé). Sans puissance dissipée, avec des appareils sans données ou avec une
+puissance supplémentaire, qui n'a pas de place, le résultat est *Non vérifié* au lieu de
+*Régulier*. `panel_thermal` donne aussi ces valeurs.
 
 ## Poids
 

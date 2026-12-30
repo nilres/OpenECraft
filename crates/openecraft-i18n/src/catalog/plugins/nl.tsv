@@ -825,7 +825,6 @@ Name of the revision style; empty: the built-in style	Naam van de revisiestijl; 
 Name of the revision the changes are marked since; empty: the last released one	Naam van de revisie waarsinds de wijzigingen worden gemarkeerd; leeg: de laatst vrijgegeven
 Name of the safety function to remove	Naam van de te verwijderen veiligheidsfunctie
 Name of the scenario	Naam van het scenario
-Name of the scheme	Naam van het schema
 Name of the scheme (empty: the selected one)	Naam van het schema (leeg: het geselecteerde)
 Name of the segment	Naam van het segment
 Name of the title block (with page_type: empty removes the choice)	Naam van het titelblok (met page_type: leeg verwijdert de keuze)
@@ -1119,7 +1118,7 @@ Project reports	Projectrapporten
 Project statistics	Projectstatistieken
 Project templates	Projectsjablonen
 Project views	Projectweergaven
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projecten van andere programma's geopend als project: Elektroplanung (.epr), EPLAN-projectexports (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Projecten van andere programma's geopend als project: Elektroplanung (.epr), EPLAN-projectexports (.epj) en back-ups (.zw1)
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Eigenschaps- en functiedefinities, eigenschapswaarden en plaatsingsschema's
 Property key	Eigenschapssleutel
@@ -1549,7 +1548,6 @@ The width of the table must be from 20 to 1000 mm	De breedte van de tabel moet 2
 The wire has no length	De verbinding heeft geen lengte
 The wire that jumps: vertical or horizontal	De draad die springt: vertical of horizontal
 The wrap width must not be negative	De terugloopbreedte mag niet negatief zijn
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Thermische simulatie van de montageplaat: luchttemperaturen, hotspot, warmtebronnen en de temperatuur bij elk apparaat
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dikte van de buitenwanden in mm, 0 tot 2000 (standaard 300): de openingen van de ramen zijn even diep
 This format needs an output file (path)	Deze indeling heeft een uitvoerbestand nodig (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Hellingshoek van de modules op een plat dak of van vrijstaande tafels in graden

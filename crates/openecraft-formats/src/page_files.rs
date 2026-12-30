@@ -81,6 +81,15 @@ pub fn with_documents(prj: &Project, pdf: &[u8], documents: &[(String, String)])
     Ok(archive.finish())
 }
 
+/// Files by name in a ZIP archive without a date: the same files give the same archive.
+pub fn archive(files: impl Iterator<Item = (String, Vec<u8>)>) -> Vec<u8> {
+    let mut archive = zip::ZipWriter::new("");
+    for (name, content) in files {
+        archive.add(&name, &content);
+    }
+    archive.finish()
+}
+
 /// A file name per page from its full name (`=A1+CAB1/3` → `=A1+CAB1_3.dxf`) or the pattern, with folders below the
 /// groups of the page tree (`=A1/+CAB1/3.dxf`); none twice, also where the case of letters does not count.
 fn names(prj: &Project, pages: &[usize], ext: &str, naming: Naming) -> Vec<String> {

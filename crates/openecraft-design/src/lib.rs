@@ -1,7 +1,7 @@
 //! The design functions of an OpenECraft project below its analysis: netlist and device index, edits, electrical sizing and protection, PLC, fluid, harnesses, panel layout and production, 3D routing, building installation; no UI
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
-use openecraft_base::{charset, geom, issue, parallel, raster, table, units, wallscan, zip};
+use openecraft_base::{cancel, charset, geom, issue, parallel, raster, table, units, wallscan, zip};
 use openecraft_model::{changes, devdesc, device_kinds, document, draw, engine, frame, functions, graphics, model, parts, placements, properties, props, representation, schema, sections, settings, structure, subpages, symbols, symlib, tag_parts, text};
 
 pub mod adoption;
@@ -42,6 +42,7 @@ pub mod loads;
 pub mod macro_boxes;
 pub mod macro_class;
 pub mod macros;
+pub mod page_rename;
 pub mod part_macros;
 pub mod manufacturing;
 pub mod member_numbers;
@@ -64,10 +65,12 @@ pub mod references;
 pub mod routing;
 pub mod routing3d;
 pub mod rules;
+pub mod second_cross_section;
 pub mod section_cut;
 pub mod shortcircuit;
 pub mod shortest;
 pub mod sizing;
+pub mod shield_symbol;
 pub mod spare_ends;
 pub mod strip_accessories;
 pub mod strips;

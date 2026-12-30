@@ -79,7 +79,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("row_first", Kind::Bool, tr_const!("The row before the column where both are shown: /3.B.4 (default false)")),
             optional("omit_same_page", Kind::Bool, tr_const!("A target on the same page is named by its place alone: .4 (default false)")),
             optional("differing_aspects", Kind::Bool, tr_const!("Of the structure of another page only the aspects that differ: +CAB2/3.4 (default false)")),
-            optional("prefixes", Kind::Object, tr_const!("Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix")),
+            optional("prefixes", Kind::Object, tr_const!("Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel, external}, external for the main project of a subproject; null or missing: the usual prefix")),
             optional("no_references", Kind::Str, tr_const!("Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)")),
             optional("first_only", Kind::Bool, tr_const!("Show only the first cross reference to each representation type: the first main function, device box (default false)")),
             optional("panel_layout", Kind::Bool, tr_const!("A main function refers to the places of its device on the mounting layout pages too (default false; their prefix: prefixes, panel)")),
@@ -961,7 +961,12 @@ fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {
         for symbol in page.symbols.iter().filter(|s| selected_id.is_none_or(|id| id == s.id)) {
             let Some(def) = prj.symbol(&symbol.sym) else { continue };
             let refs = openecraft_core::references::shown(prj, &idx, pi, &def, symbol);
-            rows.push(row(symbol.id, &page.name, &symbol.tag, &refs));
+            let mut row = row(symbol.id, &page.name, &symbol.tag, &refs);
+            let outside: Vec<String> = openecraft_core::references::external::shown(prj, symbol).into_iter().map(|r| r.text).collect();
+            if !outside.is_empty() {
+                row["external"] = outside.into();
+            }
+            rows.push(row);
         }
         for line in page.cable_defs.iter().filter(|c| selected_id.is_none_or(|id| id == c.id)) {
             rows.push(row(line.id, &page.name, &line.cable, &openecraft_core::references::cable_lines(prj, &idx, pi, line)));
