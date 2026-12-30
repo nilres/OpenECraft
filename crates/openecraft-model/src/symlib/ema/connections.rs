@@ -112,6 +112,17 @@ pub(super) fn native(number: &str) -> bool {
     matches!(number, "64" | "66" | "67" | "72" | "70" | "69" | "8" | "45" | "2")
 }
 
+/// The sides of [`UserSymbol::pin_directions`] of a definition placed in `f`.
+pub(super) fn turned(mask: u8, f: Frame) -> u8 {
+    let bit = |d| match d {
+        TeeDir::Up => 1,
+        TeeDir::Right => 2,
+        TeeDir::Down => 4,
+        TeeDir::Left => 8,
+    };
+    [1, 2, 4, 8].into_iter().filter(|b| mask & b != 0).filter_map(|b| direction(b, f)).fold(0, |all, d| all | bit(d))
+}
+
 /// The page direction of a direction of a definition (up 1, right 2, down 4, left 8)
 /// placed in `f`.
 fn direction(bit: u8, f: Frame) -> Option<TeeDir> {

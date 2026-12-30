@@ -122,14 +122,14 @@ const STRIP_EXPORT: &str = r#"<?xml version="1.0" encoding="utf-8" ?>
  <O46 A1="46/1">
   <O20 A1="20/1" A241="Terminal" A242="20">
    <O45 A1="45/1">
-    <S48x823 A861="0" A862="0/0" A863="1"/>
-    <S48x823 A861="1" A862="0/10" A863="2"/>
+    <S48x823 A861="0" A862="0/0" A863="4"/>
+    <S48x823 A861="1" A862="0/10" A863="1"/>
    </O45>
   </O20>
   <O20 A1="20/2" A241="Relay" A242="21">
    <O45 A1="45/2">
-    <S48x823 A861="0" A862="0/0" A863="1"/>
-    <S48x823 A861="1" A862="0/10" A863="2"/>
+    <S48x823 A861="0" A862="0/0" A863="4"/>
+    <S48x823 A861="1" A862="0/10" A863="1"/>
    </O45>
   </O20>
  </O46>
@@ -173,8 +173,8 @@ const CABLE_HEAD: &str = r#"<?xml version="1.0" encoding="utf-8" ?>
  <O46 A1="46/2">
   <O20 A1="20/1" A241="Lamp" A242="20">
    <O45 A1="45/1">
-    <S48x823 A861="0" A862="0/0" A863="1"/>
-    <S48x823 A861="1" A862="0/10" A863="2"/>
+    <S48x823 A861="0" A862="0/0" A863="4"/>
+    <S48x823 A861="1" A862="0/10" A863="1"/>
    </O45>
   </O20>
  </O46>
@@ -531,6 +531,20 @@ fn interruption_points_keep_their_complete_name() {
     assert_eq!(project.xref.interruptions, crate::model::InterruptionMode::Chain);
 }
 
+/// A connection point beside its symbol connects upwards, as its symbol says, although its side is nearer.
+#[test]
+fn a_connection_point_connects_in_the_direction_of_its_symbol() {
+    let text = STRIP_EXPORT.replace("</O46>", r#"<O20 A1="20/9" A241="Ct" A242="99"><O45 A1="45/9"><S48x823 A861="0" A862="4/3.75" A863="1"/><O31 A531="-2/-8" A532="4/8"/></O45></O20></O46>"#);
+    let place = |n: u32, at: &str, turn: &str| format!(r#"<O17 A1="17/{n}" A1261="1" A1262="99" A1263="0" A185="l"><P150 P20013="T" P20014="{n}"/><S40x1201 A762="{at}">{turn}</S40x1201></O17>"#);
+    let text = text.replacen("</O4>", &format!("{}{}</O4>", place(901, "300/200", ""), place(902, "300/250", r#"<S39x761 A751="-1" A752="0" A753="0" A754="-1"/>"#)), 1);
+    let project = import(text.as_bytes()).unwrap().project;
+    let mask = |tag: &str| {
+        let sym = &project.pages[0].symbols.iter().find(|s| s.tag == tag).unwrap().sym;
+        project.symbols.iter().find(|d| d.key == *sym).unwrap().pin_directions.clone()
+    };
+    assert_eq!((mask("-T901"), mask("-T902")), ([(0, 1)].into(), [(0, 4)].into()), "up, and turned by half a turn down");
+}
+
 /// Two supply lines run across the page close below each other: their points join sideways, not to the nearer one below.
 /// An odd variant connects upright.
 #[test]
@@ -578,7 +592,7 @@ fn texts_stand_where_the_symbol_or_the_function_puts_them() {
     ]
     .concat();
     let text = STRIP_EXPORT
-        .replace("A863=\"2\"/>\n   </O45>", &format!("A863=\"2\"/>{places}\n   </O45>"))
+        .replace("A863=\"1\"/>\n   </O45>", &format!("A863=\"1\"/>{places}\n   </O45>"))
         .replace("<P11 P20030=\"1\"/>", "<P11 P20030=\"1\" P20027=\"4 A\" P20011=\"Pump\"/><P144 P20013=\"X\" P20014=\"1\"/>")
         .replace("<P11 P20030=\"2\"/>", &format!("<P11 P20030=\"2\" P20027=\"4 A\"/>{}", place(1, "20027", "5/5", "")));
     let project = import(text.as_bytes()).unwrap().project;

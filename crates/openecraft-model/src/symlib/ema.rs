@@ -670,6 +670,10 @@ impl Reader<'_> {
             let pin = &symbol.pins[i % k];
             let name = if label.is_empty() { pin.label.as_str() } else { label };
             let label = if plug.is_empty() { name.to_string() } else { format!("{plug}.{name}") };
+            // The wires of a project page leave a point where its symbol says; in a macro they are drawn by the user.
+            if let Some(mask) = symbol.pin_directions.get(&(i % k)).filter(|_| self.per_function) {
+                target.pin_directions.insert(target.pins.len(), connections::turned(*mask, f));
+            }
             target.pins.push(UserPin { pos: pt(pin.pos), label, internal: false, ..Default::default() });
         }
         for pole in 0..poles {

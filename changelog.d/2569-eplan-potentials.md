@@ -1,2 +1,2 @@
 - **Potentials of EPLAN projects:** potential definition points name and define their potentials. Interruption points keep their complete name, so `1L1` and `2L1` are no longer one net, connect in the direction they are drawn and refer from page to page.
-- **Connections of EPLAN projects:** a connection runs on through a symbol without a connection point in its way, such as the conductor through a current transformer.
+- **Connections of EPLAN projects:** a connection runs on through a symbol without a connection point in its way, such as the conductor through a current transformer, and leaves a connection point in the direction its symbol gives.
