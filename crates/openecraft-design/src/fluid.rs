@@ -3,8 +3,8 @@
 //! point-to-point connection is a hose with a medium, a nominal size, a colour, a
 //! length and a configuration (line type, part, end fittings, pressure rating), listed
 //! in the hose list. The fluid netlist classifies the ports (supply, working, exhaust,
-//! pilot …) and the lines they form; tubes between devices placed in the same
-//! enclosure are routed through its ducts like wires.
+//! pilot …) and the lines they form; tubes between placed devices are as long as their
+//! 3D route, without one as their way through the ducts, like wires.
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
@@ -260,8 +260,19 @@ pub fn line_numbers(prj: &Project) -> std::collections::HashMap<crate::model::co
 }
 
 /// All hoses of the project in schematic order (`open`: netlist with the terminal
-/// sides apart).
+/// sides apart), routed through the ducts ([`route`]): what the 3D routing starts from.
+/// Lists and checks take those of the 3D routing (`Routing::hoses`).
 pub fn hoses(prj: &Project, open: &Netlist) -> Vec<Hose> {
+    hoses_by(prj, open, |a, b, _| route(prj, a, b))
+}
+
+/// The key of a hose in the 3D routing.
+pub fn route_key(from: &str, to: &str) -> String {
+    format!("hose:{from}|{to}")
+}
+
+/// All hoses, each with the way `routed` gives for its ports and its [`route_key`].
+pub fn hoses_by(prj: &Project, open: &Netlist, routed: impl Fn(PinRef, PinRef, &str) -> Option<TubeRoute>) -> Vec<Hose> {
     let mut out = Vec::new();
     let points = crate::model::connection::Index::all(prj);
     let lines = line_numbers(prj);
@@ -272,20 +283,21 @@ pub fn hoses(prj: &Project, open: &Netlist) -> Vec<Hose> {
         let number = crate::wirenum::number_in(prj, &points, net);
         for pair in pins.windows(2) {
             let key = crate::netlist::connection_key(prj, pair[0], pair[1]);
+            let (from, to) = (pin_designation(prj, pair[0]), pin_designation(prj, pair[1]));
             out.push(Hose {
                 number: lines.get(&key).cloned().unwrap_or_else(|| number.clone()),
                 key,
                 net: net.name.clone(),
                 a: pair[0],
                 b: pair[1],
-                from: pin_designation(prj, pair[0]),
-                to: pin_designation(prj, pair[1]),
                 medium,
                 size: size.clone(),
                 color: color.clone(),
                 length,
                 config: config.clone(),
-                routed: route(prj, pair[0], pair[1]),
+                routed: routed(pair[0], pair[1], &route_key(&from, &to)),
+                from,
+                to,
             });
         }
     }
@@ -345,7 +357,8 @@ fn joined<T: Ord>(set: &BTreeSet<T>, f: impl Fn(&T) -> String) -> String {
 /// short-circuited to the return, different media or sizes on one hose or one
 /// device, hoses rated below the operating pressure or shorter than their route,
 /// hoses without length and exhausts open to the atmosphere.
-pub fn problems(prj: &Project, open: &Netlist) -> Vec<Problem> {
+/// `hoses`: those of the project with their routes.
+pub fn problems(prj: &Project, open: &Netlist, hoses: &[Hose]) -> Vec<Problem> {
     let mut v = Vec::new();
     let target_of = |p: PinRef| Some((p.page, prj.pages[p.page].symbols[p.sym].id));
     for net in open.nets.iter().filter(|n| n.mixed) {
@@ -381,7 +394,7 @@ pub fn problems(prj: &Project, open: &Netlist) -> Vec<Problem> {
             ));
         }
     }
-    for h in hoses(prj, open) {
+    for h in hoses {
         let target = target_of(h.a);
         match &h.routed {
             Some(r) if h.length > 0.0 && h.length + 0.0005 < r.length => v.push((
@@ -449,17 +462,18 @@ pub struct Hose {
     /// Metres set on the wires; 0 = not set.
     pub length: f32,
     pub config: HoseConfig,
-    /// Route through the panel layout.
+    /// Route through the panel layout: in 3D or through the ducts.
     pub routed: Option<TubeRoute>,
 }
 
-/// Way of a tube through the ducts of an enclosure (or of the enclosures of a
+/// Way of a tube in 3D, or through the ducts of an enclosure (or of the enclosures of a
 /// line-up, through their cable passages).
 #[derive(Clone, Debug, PartialEq)]
 pub struct TubeRoute {
     /// Enclosure name; "+CAB1 / +CAB2" across bayed enclosures.
     pub enclosure: String,
-    /// Metres, including the way to the plate and the reserve.
+    /// Metres, without the cutting allowance; through the ducts including the way to the
+    /// plate and the reserve.
     pub length: f32,
     pub bends: usize,
 }

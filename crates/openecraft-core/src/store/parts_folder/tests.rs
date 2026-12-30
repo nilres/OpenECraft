@@ -563,3 +563,24 @@ fn the_manufacturers_have_a_file_of_their_own_only_with_changes() {
     assert!(manufacturers(&fs, dir).is_err() && update_manufacturers(&fs, dir, &none, &list).is_err());
     assert_eq!(fs.read(&file).unwrap(), b"<<<<<<< ours");
 }
+
+#[test]
+fn the_copies_of_symbols_go_with_the_part_into_the_folder_and_from_there_into_another_project() {
+    use crate::model::Project;
+    use crate::symlib::{UserPin, UserSymbol};
+    use openecraft_parts::{FnKind, FunctionTemplate};
+    let mut prj = Project::default();
+    let pins = ["1", "2"].map(|l| UserPin { label: l.into(), ..Default::default() }).to_vec();
+    prj.symbols.push(UserSymbol { key: "user:valve".into(), name: "Valve".into(), pins, ..Default::default() });
+    prj.parts.push(Part { functions: vec![FunctionTemplate { symbol: "user:valve".into(), ..FunctionTemplate::new(FnKind::Coil, "1 2") }], ..part("ACME.V1") });
+    let mut db = openecraft_parts::PartsDb::new(Vec::new());
+    assert_eq!(crate::parts::transfer_project_to_db(&prj, &mut db, "2026-12-29"), 1);
+
+    let (fs, dir) = folder(&db.to_vec());
+    let read = read(&fs, dir);
+    assert_eq!(openecraft_parts::symbol_copies::list(&read[0]), openecraft_parts::symbol_copies::list(db.get("ACME.V1").unwrap()));
+    assert_eq!(check(&fs, dir, true), Vec::new());
+    let mut other = Project::default();
+    crate::parts::ensure_in_project(&mut other, &openecraft_parts::PartsDb::new(read), "ACME.V1");
+    assert_eq!((&other.symbols[..], other.parts[0].functions[0].symbol.as_str()), (&prj.symbols[..], "user:valve"));
+}

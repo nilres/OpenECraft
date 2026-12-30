@@ -191,6 +191,7 @@ A scan or drawing under a level, its scale and the rooms found in it	Skannaus ta
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Skenaario käyttää laitteita, antaa ajan kulua ja kertoo, mitä odotetaan; projektin tarkistus toistaa jokaisen skenaarion.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Piirikaaviosivu 3.1, 3.2, … nykyisen sivun jälkeen, säilyy alasivuna uudelleennumeroinnissa
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Piirikaaviosivu jokaiselle makrolliselle suunnitellulle laitteelle, joka ei vielä ole piirikaaviossa (valittu segmentti, muuten kaikki)
+A search also finds the entries of hidden sections.	Haku löytää myös piilotettujen osioiden kohteet.
 A server can take its time, and the sign-in of git can wait for you in a window of its own	Palvelin voi kestää hetken, ja git-kirjautuminen voi odottaa sinua omassa ikkunassaan
 A set of each object, such as connection_points or device_parts; empty: a row per object	Jokaisen kohteen joukko, esimerkiksi connection_points tai device_parts; tyhjä: rivi kohdetta kohti
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Kaapin jakava levy: napsauta 3D-näkymässä seinää, kattoa tai pohjaa (tai näytettyä pintaa), niin levy sijoitetaan sen suuntaisesti; siirrä sitä sitten vetämällä kahvoista
@@ -368,6 +369,7 @@ Allow until the editor closes	Salli, kunnes editori suljetaan
 Along:	Mukana:
 Also copy revisions, checkpoints and review records	Kopioi myös revisiot, tarkistuspisteet ja katselmointimerkinnät
 Also for other devices with auxiliary contacts	Myös muille laitteille, joissa on apukoskettimia
+Also taken back, as they were made after it: {}	Myös peruttu, koska ne tehtiin sen jälkeen: {}
 Also the groups that do not fit the function definition	Myös ryhmät, jotka eivät sovi toimintomäärittelyyn
 Alt+click follows this value in the timing diagram	Alt+napsautus seuraa tätä arvoa ajoituskaaviossa
 Altitude	Korkeus merenpinnasta
@@ -675,6 +677,7 @@ Changes not saved on the project server yet	Muutoksia ei ole vielä tallennettu 
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Muutoksia ei ole vielä tallennettu projektipalvelimelle: valmiit muutokset tallennetaan automaattisesti {} s kuluessa
 Changes not saved on the project server: save them when the server answers again.	Muutoksia ei ole tallennettu projektipalvelimelle: tallenna ne, kun palvelin vastaa jälleen.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Muutoksia ei ole tallennettu projektipalvelimelle: ne tallennetaan heti, kun palvelin vastaa jälleen.
+Changes not sent	Muutoksia ei ole lähetetty
 Changes not written	Muutoksia ei kirjoitettu
 Changes of	Muutokset kohteessa
 Changes of agents run without asking	Suorita agenttien muutokset kysymättä
@@ -2413,6 +2416,7 @@ Macro {} saved	Makro {} tallennettu
 Macros (JSON, EMA, EDZ)	Makrot (JSON, EMA, EDZ)
 Macros ({})	Makrot ({})
 Macros inserted from now on are recorded as macro boxes.	Tästä lähtien lisätyt makrot tallennetaan makrolaatikoina.
+Macros not read ({})	Lukematta jääneet makrot ({})
 Macros placed on the pages (not printed)	Sivuille sijoitetut makrot (ei tulosteta)
 Macro…	Makro…
 Made the pull request #{}	Luotiin pull request #{}
@@ -2888,6 +2892,7 @@ Nothing to pull: the branch has all commits of its upstream branch	Ei haettavaa 
 Nothing to send: the target has every library item of the project as it is.	Ei lähetettävää: kohdekansiossa on projektin jokainen kirjastokohde sellaisenaan.
 Nothing to show	Ei näytettävää
 Nothing to show.	Ei näytettävää.
+Nothing to show: the other sections are hidden.	Ei näytettävää: muut osiot on piilotettu.
 Nothing to synchronize: the library of the project is up to date.	Ei synkronoitavaa: projektin kirjasto on ajan tasalla.
 Nothing was committed	Mitään ei commitoitu
 Nothing was committed in {}: open the project to see why	Kohteessa {} ei commitoitu mitään: avaa projekti nähdäksesi syyn
@@ -2898,6 +2903,7 @@ Number devices	Numeroi laitteet
 Number of entries	Tietueiden määrä
 Number of objects	Objektien määrä
 Number of points	Pisteiden määrä
+Number of recently used entries	Viimeksi käytettyjen kohteiden määrä
 Number prefix	Numeron etuliite
 Number the rows as rungs	Numeroi rivit askelmina
 Number the slots	Numeroi paikat
@@ -3705,6 +3711,7 @@ Report page	Raporttisivu
 Report with all harness wires	Raportti kaikista johtosarjan johdoista
 Reports, the bill of materials and exports take the prices from the list of this currency; empty: each part in its own. Prices are never converted: a part without a price in this currency is shown with ?.	Raportit, osaluettelo ja viennit ottavat hinnat tämän valuutan luettelosta; tyhjä: kukin osa omassaan. Hintoja ei koskaan muunneta: osa, jolla ei ole hintaa tässä valuutassa, näytetään merkillä ?.
 Representation	Esitystapa
+Representation type {}	Esitystyyppi {}
 Representation {} added to macro {}	Esitystapa {} lisätty makroon {}
 Representation {} of macro {} replaced	Makron {1} esitystapa {0} korvattu
 Representations	Esitystavat
@@ -3957,6 +3964,7 @@ Section properties…	Osion ominaisuudet…
 Section view on or off	Leikkausnäkymä päälle tai pois
 Section {} is now section {}	Osio {} on nyt osio {}
 Section, exploded view and dimensions below belong to view 1.	Alla oleva leikkaus, räjäytyskuva ja mitat kuuluvat näkymään 1.
+Sections and favorites	Osiot ja suosikit
 Sector	Sektori
 See through the walls and floors of the rooms in the 3D view: the flush-mounted lines in them are seen	Näe tilojen seinien ja lattioiden läpi 3D-näkymässä: niissä olevat uppoasennetut johdot tulevat näkyviin
 See-through PV modules	Läpinäkyvät aurinkopaneelit
@@ -4079,6 +4087,7 @@ Show a branch first	Näytä ensin haara
 Show a row of buttons for the view settings at the top of the 3D view	Näytä näkymäasetusten painikerivi 3D-näkymän yläreunassa
 Show all duct covers	Näytä kaikki johtokourujen kannet
 Show all enclosures side by side at their places in the room	Näytä kaikki kotelot vierekkäin paikoillaan huoneessa
+Show all sections	Näytä kaikki osiot
 Show and equip this face	Näytä ja kalusta tämä pinta
 Show as list	Näytä luettelona
 Show as tiles	Näytä ruutuina
@@ -4402,6 +4411,7 @@ Symbol sizes	Symbolikoot
 Symbol table import failed: {}	Symbolitaulukon tuonti epäonnistui: {}
 Symbol to replace	Korvattava symboli
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Tämän sivun symbolit ja johdot piirretään, mutta niitä ei arvioida (ei laitteita, yhteyksiä tai raportteja).
+Symbols in the JSON export	Symbolit JSON-viennissä
 Symbols placed next get this device tag (contacts are numbered on)	Seuraavaksi sijoitettavat symbolit saavat tämän laitetunnuksen (koskettimien numerointi jatkuu)
 Symbols placed: {} · connections drawn automatically: {}	Symboleja sijoitettu: {} · yhteyksiä piirretty automaattisesti: {}
 Symbols replaced by {}: {}	Symbolilla {} korvatut symbolit: {}
@@ -4476,6 +4486,7 @@ Target folder	Kohdekansio
 Target languages	Kohdekielet
 Target: {}	Kohdekansio: {}
 Task area on it	Tehtäväalue sen päällä
+Technical notes of the import	Tuonnin tekniset huomautukset
 Tell me of new releases, install them when I say so	Kerro uusista versioista, asenna ne, kun sanon
 Temperature rating of the insulation	Eristyksen lämpötilaluokitus
 Temperature rating of the terminals	Liittimien lämpötilaluokitus
@@ -4803,6 +4814,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The parts folder could not be switched.	Osakansiota ei voitu vaihtaa.
 The parts folder is being read.	Osakansiota luetaan.
 The parts folders the parts database is kept in: switch, add a folder, start a new database	Osakansiot, joissa osatietokantaa säilytetään: vaihda, lisää kansio tai aloita uusi tietokanta
+The parts take the project symbols their functions name along, for projects that lack them	Osat vievät mukanaan projektin symbolit, jotka niiden toiminnot nimeävät, projekteihin, joista ne puuttuvat
 The picture cannot be read	Kuvaa ei voi lukea
 The plane C0 of its light distribution turns with it	Sen valonjaon taso C0 kääntyy mukana
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
@@ -4842,6 +4854,7 @@ The program of the AI agent was stopped; it changed nothing.	Tekoälyagentin ohj
 The program reported an error.	Ohjelma ilmoitti virheestä.
 The program stopped with an error: {}	Ohjelma pysähtyi virheeseen: {}
 The program that had the project open closed: this window writes the project folder now	Projektin avannut ohjelma suljettiin: tämä ikkuna kirjoittaa nyt projektikansioon
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Ohjelma, jossa projekti on auki, ei ole vielä päästänyt tätä tietokonetta mukaan: muutoksesi ovat vain tässä ikkunassa, eikä niitä ole lähetetty. Pidä ikkuna auki, kunnes tämä tietokone päästetään mukaan, tai tallenna muutokset toiseen paikkaan toiminnolla Tallenna muodossa.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Ohjelma, jota PLC suorittaa simulaatiossa (rakenteinen teksti), sekä sen tulot, lähdöt ja muuttujat seurattaviksi ja käsin asetettaviksi
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektia ei voi enää säilyttää selaimen tiedostojärjestelmässä; tästä lähtien se säilytetään selaimen tietokannassa.
 The project changed meanwhile; check the preview again	Projekti muuttui sillä välin; tarkista esikatselu uudelleen
@@ -5061,6 +5074,7 @@ This project was made before text sizes were heights of the capitals (ISO 3098):
 This repository names programs itself that git can run for a commit. Nothing was committed yet:	Tämä tietovarasto nimeää itse ohjelmia, joita git voi suorittaa commitin yhteydessä. Mitään ei ole vielä commitoitu:
 This repository names programs itself that git can run for this step. Nothing was changed or sent yet:	Tämä tietovarasto nimeää itse ohjelmia, joita git voi suorittaa tätä vaihetta varten. Mitään ei ole vielä muutettu tai lähetetty:
 This repository names programs itself that git runs for later steps, such as a commit. Nothing was set up yet:	Tämä tietovarasto nimeää itse ohjelmia, joita git suorittaa myöhemmissä vaiheissa, kuten commitissa. Mitään ei ole vielä määritetty:
+This representation has no drawing to place	Tällä esityksellä ei ole sijoitettavaa piirustusta
 This server cannot validate a saved sign-in. Sign in with your password.	Tämä palvelin ei voi tarkistaa tallennettua kirjautumista. Kirjaudu salasanalla.
 This stretch runs straight at any angle instead of in right angles	Tämä osuus kulkee suorana missä tahansa kulmassa suorien kulmien sijaan
 This terminal	Tämä riviliitin
@@ -5231,6 +5245,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Muuttuja
 Variable of the program	Ohjelman muuttuja
 Variables	Muuttujat
+Variant {}	Muunnelma {}
 Variant {} of macro {} replaced	Makron {1} muunnelma {0} korvattu
 Variant {} of macro {} saved	Makron {1} muunnelma {0} tallennettu
 Vault	Vault

@@ -105,7 +105,7 @@ pub fn builtin() -> Vec<Check> {
         reading("safety", tr_const!("Safety functions"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::safety::problems(prj)).explained(tr_const!("A safety function does not reach the performance level it needs, has no subsystems, or its data is incomplete. Fix: complete the data of its subsystems, choose components or an architecture that reach the level, or correct the level required by the risk assessment.")),
         // The project information: rules of the scope Project check it.
         reading("rule_sets", tr_const!("Rule set verification"), &[Area::Pages, Area::Rest, Area::Info, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::rules::problems(prj, rd.netlist(), rd.connections())).explained(tr_const!("The project does not keep a rule of the rule sets it is verified against; the message gives the rule and its source. Fix: change the object named as the rule asks, or correct or switch off the rule in its rule set if it does not apply here.")),
-        reading("fluid_and_process", tr_const!("Fluid power and process"), &[Area::Pages, Area::Rest, Area::Index, Area::Open], |prj, rd| check_fluid_and_process(prj, rd.index(), rd.open())).explained(tr_const!("The fluid or process part of the project does not fit: a hose joins different media, sizes or a pressure line with a return, is rated below its operating pressure or ends at an electrical connection point, or the data of a valve or measuring point is incomplete or contradicts the schematic. Fix: correct the connection or the data of the hose, valve or measuring point named.")),
+        reading("fluid_and_process", tr_const!("Fluid power and process"), &[Area::Pages, Area::Rest, Area::Index, Area::Open, Area::Routing], |prj, rd| check_fluid_and_process(prj, rd.index(), rd.open(), rd.routing())).explained(tr_const!("The fluid or process part of the project does not fit: a hose joins different media, sizes or a pressure line with a return, is rated below its operating pressure or ends at an electrical connection point, or the data of a valve or measuring point is incomplete or contradicts the schematic. Fix: correct the connection or the data of the hose, valve or measuring point named.")),
         reading("single_line", tr_const!("Single-line / multi-line"), &[Area::Pages, Area::Rest, Area::Index, Area::Netlist], |prj, rd| {
             openecraft_core::singleline::problems(prj, rd.index(), rd.netlist()).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect()
         }).explained(tr_const!("The single-line diagram and the schematic do not show the same: a device or a connection is only in one of them, or the symbols or function texts of a device differ. Fix: add what is missing in the other diagram, or correct the symbol or text in one of them.")),
@@ -1593,8 +1593,8 @@ fn check_enclosure_models(prj: &Project) -> Vec<Issue> {
 
 /// Hoses, fluid device groups, electro-fluid links, P&ID instruments and PCT loops of
 /// the pre-planning.
-fn check_fluid_and_process(prj: &Project, idx: &Index, open: &Netlist) -> Vec<Issue> {
-    let fluid = openecraft_core::fluid::problems(prj, open).into_iter().chain(openecraft_core::electrofluid::problems(prj, idx)).map(|(severity, message, target)| Issue::plain(severity, message, target));
+fn check_fluid_and_process(prj: &Project, idx: &Index, open: &Netlist, routing: &openecraft_core::routing3d::Routing) -> Vec<Issue> {
+    let fluid = openecraft_core::fluid::problems(prj, open, &routing.hoses(prj, open)).into_iter().chain(openecraft_core::electrofluid::problems(prj, idx)).map(|(severity, message, target)| Issue::plain(severity, message, target));
     let process = openecraft_core::process::problems(prj, idx).into_iter().map(|(message, warning, target)| Issue::plain(if warning { Severity::Warning } else { Severity::Info }, message, target));
     fluid.chain(process).collect()
 }

@@ -1492,7 +1492,11 @@ pub fn part_symbol_for_card(
     key: Option<&str>,
     card: Option<&str>,
 ) -> Option<(&'static str, Vec<String>)> {
-    // The symbol variants the functions name come along: the open functions of the device are placed with them.
+    // The project symbols the part has copies of come with it.
+    let mut taken = part.clone();
+    crate::model::part_symbols::take_symbols(project, &mut taken, None).ok()?;
+    let part = &taken;
+    // So do the symbol variants the functions name: the open functions of the device are placed with them.
     let missing: Vec<Variant> = named_variants(part).filter(|v| !installed(project, v)).filter_map(|v| Variant::deserialize(v).ok()).collect();
     if !missing.is_empty() {
         import_project(project, &missing);
@@ -1537,6 +1541,11 @@ pub enum Ready {
 
 /// What [`part_symbol`] gives, when it has nothing to install; otherwise [`Ready::NeedsInstall`]. Reads only.
 pub fn part_symbol_ready(project: &crate::model::Project, part: &openecraft_parts::Part, key: Option<&str>) -> Ready {
+    let mut taken = part.clone();
+    if !crate::model::part_symbols::symbols_taken(project, &mut taken) {
+        return Ready::NeedsInstall;
+    }
+    let part = &taken;
     if named_variants(part).any(|v| !installed(project, v)) {
         return Ready::NeedsInstall;
     }

@@ -323,7 +323,7 @@ fn an_undeclared_read_follows_the_analysis_and_is_named_once() {
 #[test]
 fn the_fluid_and_process_check_is_kept_by_what_it_does_not_read_and_runs_again_after_its_own() {
     let check = declared("fluid_and_process");
-    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest, Area::Index, Area::Open]));
+    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest, Area::Index, Area::Open, Area::Routing]));
     let mut prj = example("pneumatic_press");
     let mut cache = QueryDb::default();
     let first = ask(&mut cache, &check, &prj);

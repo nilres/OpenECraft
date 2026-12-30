@@ -1206,6 +1206,14 @@ clave de un símbolo integrado, de uno del proyecto o de una variante de símbol
 conexión; vacío para el integrado de su tipo) y con `default` la función que coloca `place_part`; responde con la lista.
 `open_templates` muestra el `symbol` de una plantilla que nombra uno, y `place_open_template` lo coloca.
 
+`copy_part_symbols` pone en los datos del artículo (`symbols`) copias de los símbolos de proyecto que nombra, con la `date`
+dada; `list_part_functions` las da como `symbols` (`key`, `name`, `from_key`, `from_name`, `date`). `save_project_part`
+trae al proyecto las copias de su artículo. Cuando el proyecto tiene otro dibujo bajo la clave, decide `clash`: `rename`
+(la copia entra con una clave nueva, que el artículo nombra entonces; es lo predeterminado, salvo para un artículo que el
+proyecto ya tiene con su propio símbolo), `keep` o `replace`. `use_part_symbols` cambia esa respuesta más tarde.
+`parts_save` guarda los datos del artículo tal como están: llame a `copy_part_symbols` antes de que un artículo del
+proyecto vaya así al servidor de artículos.
+
 `list_part_variants` da las variantes de símbolo que una importación de EPLAN dio a un artículo del proyecto
 (`eplan_variants` de los datos del artículo): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
 `placeable`, `warnings`, `unresolved` y el `error` de una macro que no se pudo leer. `set_part_variant_default`

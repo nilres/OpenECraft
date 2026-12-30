@@ -235,7 +235,7 @@ symbol), free channels of cards with a device description to drag into the page.
 
 ## PLC overview
 
-Select the imported card once under **Insert center → Devices**, then click the sheet for each successive channel. For an EL1008, clicks one through eight share a card tag. Click nine starts channel 1 on another card. Escape ends placement. Expand **Representations** when a particular wiring variant is required.
+Select the imported card once under **Insert center → Devices**, then click the sheet for each successive channel. For an EL1008, clicks one through eight share a card tag. Click nine starts channel 1 on another card. Escape ends placement. Expand **Representations** when a particular wiring variant is required: the variants are grouped by representation type, those that fit the open page first, and named by their description in the macro; a larger preview shows while the pointer is over one, and the warning icon lists what the import could not map.
 
 A loose EMA with recognized channel definitions has one entry under **Symbols** and uses the same placement sequence. Import its article XML for a catalog part, BOM assignment and cabinet dimensions.
 

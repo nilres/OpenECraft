@@ -263,7 +263,7 @@ fn a_collected_datasheet_opens_for_a_part_of_the_project_and_not_for_one_of_the_
     };
     assert!(in_manager(Source::Project, &mut db, &mut prj) && in_selection(&db, &prj));
     // Transferred to the database it names a file of the project it came from, not of the one in front.
-    assert!(parts::transfer_project_to_db(&prj, &mut db) > 0 && db.get(&part.number).is_some());
+    assert!(parts::transfer_project_to_db(&prj, &mut db, "2026-12-29") > 0 && db.get(&part.number).is_some());
     assert!(!in_manager(Source::Database, &mut db, &mut prj) && !in_selection(&db, &prj));
     assert!(in_manager(Source::Project, &mut db, &mut prj));
 }
@@ -358,4 +358,29 @@ fn the_list_of_manufacturers_is_shown_and_restored() {
     assert!(!db.manufacturers.is_built_in(), "asked first");
     click(&ctx, tr("Restore"), |root| _ = ui.manager(root, &mut db, &mut prj, None));
     assert!(db.manufacturers.is_built_in());
+}
+
+#[test]
+fn the_json_export_takes_the_symbols_along_unless_it_is_switched_off() {
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let mut prj = demo_project();
+    prj.symbols.push(UserSymbol { key: "user:own".into(), name: "Own".into(), pins: vec![UserPin { label: "1".into(), ..Default::default() }], ..Default::default() });
+    let part = Part { number: "ACME.1".into(), symbol: "user:own".into(), ..Default::default() };
+    prj.parts.push(part.clone());
+    let mut ui = PartsUi { source: Source::Project, selected: Some("ACME.1".into()), ..Default::default() };
+    let copies = |json: &str| serde_json::from_str::<PartsDb>(json).unwrap().get("ACME.1").unwrap().symbols.clone();
+    let taken = copies(&ui.json_of(prj.parts.clone(), &prj));
+    assert_eq!(openecraft_parts::symbol_copies::key(&taken[0]), Some("user:own"));
+    // Those of the database carry what they were saved with.
+    ui.source = Source::Database;
+    let stored = Part { symbols: taken.clone(), ..part };
+    assert_eq!(copies(&ui.json_of(vec![stored.clone()], &prj)), taken);
+    ui.export_symbols = false;
+    assert!(copies(&ui.json_of(vec![stored], &prj)).is_empty());
+
+    // On request of the part editor the part of the project gets them; the pane's edit is one of the project.
+    ui.editor.symbol_copies = Some(pe::SymbolCopies::Make);
+    assert_eq!(ui.symbol_copies(&mut prj, "ACME.1"), None);
+    assert_eq!(prj.parts.last().unwrap().symbols, taken);
+    assert_eq!(ui.symbol_copies(&mut prj, "ACME.1"), None, "asked once");
 }

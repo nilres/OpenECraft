@@ -843,3 +843,21 @@ fn a_code_and_the_name_of_a_manufacturer_are_one_value() {
         }
     }
 }
+
+#[test]
+fn the_copies_of_symbols_are_stored_with_the_models() {
+    let copy = serde_json::json!({ "symbol": { "key": "user:a", "pins": [{ "label": "1" }] }, "copied_from": { "key": "user:a" } });
+    let full = Part { symbols: vec![copy.into()], ..part("SYMBOL.1") };
+    let (data, models) = split_models(&full);
+    assert!(data.symbols.is_empty());
+    let text = serde_json::to_string(&models).unwrap();
+    assert_eq!(content(&join_models(data.clone(), Some(&text))), content(&full));
+    // Beside a model this version cannot read.
+    assert_eq!(join_models(data, Some(&text.replace("\"model_3d\":null", "\"model_3d\":7"))).symbols, full.symbols);
+    for mut store in stores() {
+        store.put_parts("u", vec![full.clone(), part("PLAIN.1")]).unwrap();
+        assert_eq!(store.get("SYMBOL.1").unwrap().unwrap().symbols, full.symbols);
+    }
+    let plain = Part { eplan_variants: vec![serde_json::json!({ "symbol": "S" }).into()], ..part("PLAIN.1") };
+    assert!(!serde_json::to_string(&split_models(&plain).1).unwrap().contains("symbols"));
+}
