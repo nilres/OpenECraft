@@ -222,6 +222,12 @@ pub fn row_from_right<R>(ui: &mut Ui, body: impl FnOnce(&mut Ui) -> R) -> R {
     ui.horizontal(|ui| ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), body).inner).inner
 }
 
+/// Draws within `width`, also below something wider: that widens the rest of the pane, and wrapped rows run out of it.
+pub fn within<R>(ui: &mut Ui, width: f32, body: impl FnOnce(&mut Ui) -> R) -> R {
+    let rect = egui::Rect::from_min_size(ui.cursor().min, egui::vec2(width, ui.available_height()));
+    ui.scope_builder(egui::UiBuilder::new().max_rect(rect), body).inner
+}
+
 /// A table as a grid whose first row is a [`table_header`]: that row on the `header` surface,
 /// every other row below it on `row_alt`.
 pub fn table(id_salt: impl std::hash::Hash + std::fmt::Debug) -> egui::Grid {

@@ -136,3 +136,31 @@ fn each_kind_is_made_with_what_it_needs() {
         assert_eq!(holds(&prj, e, c), Some(constraints::measures(kind) || kind == ConstraintKind::Fix), "{kind:?}");
     }
 }
+
+/// What is wider than the pane widened the rows below it: the button that deletes a constraint went out of reach.
+#[test]
+fn the_buttons_of_an_item_and_its_constraints_stay_within_a_narrow_pane() {
+    let mut b = Bench::new(false);
+    let refs = [1, 2].map(|item| ConstraintRef { item, ..Default::default() }).to_vec();
+    b.prj.layout.enclosures[0].constraints.push(Constraint { id: 50, refs, ..Default::default() });
+    b.ui.selection = [1].into();
+    let mut texts: Vec<(String, Rect)> = Vec::new();
+    for frame in 0..8 {
+        let mut events = Vec::new();
+        if frame == 2 {
+            let pos = texts.iter().find(|t| t.0.starts_with(tr("Constraints"))).unwrap().1.center();
+            events.push(egui::Event::PointerMoved(pos));
+            events.extend([true, false].map(|pressed| egui::Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Default::default() }));
+        }
+        let screen_rect = Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(260.0, 1400.0)));
+        let input = egui::RawInput { screen_rect, time: Some(f64::from(frame)), events, ..Default::default() };
+        let (ui, prj, an) = (&mut b.ui, &mut b.prj, &b.an);
+        let mut out = b.ctx.run_ui(input, |x| ui.properties(x, prj, an, &PartsDb::default()));
+        out.textures_delta.clear();
+        texts = out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some((t.galley.text().to_string(), t.visual_bounding_rect())) } else { None }).collect();
+    }
+    for name in [tr("Rotate"), tr("Delete"), tr("Choose the points"), kind_title(ConstraintKind::Coincide)] {
+        let right = texts.iter().filter(|t| t.0.starts_with(name)).map(|t| t.1.right()).fold(0.0, f32::max);
+        assert!(right > 0.0 && right <= 260.0, "{name} ends at {right}");
+    }
+}
