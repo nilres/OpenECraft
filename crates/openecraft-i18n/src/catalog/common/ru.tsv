@@ -52,6 +52,7 @@ Average illuminance	Средняя освещённость
 Barrier	Ограждение
 Below	Снизу
 Bill of materials	Спецификация
+Black	Чёрный
 Bold	Полужирный
 Bottom	Дно
 Bottom with removable gland plate	Дно со съёмной фланцевой панелью
@@ -804,6 +805,7 @@ Reset filter	Сбросить фильтр
 Resistor	Резистор
 Resolution	Разрешение
 Responsible for the content	Ответственный за содержание
+Restore	Восстановить
 Result	Результат
 Reviewer	Рецензент
 Revision	Ревизия
@@ -1074,6 +1076,7 @@ Warning	Предупреждение
 Warnings	Предупреждения
 Weather file (EPW)	Файл погоды (EPW)
 Weight	Масса
+White	Белый
 Why the message is accepted	Причина принятия сообщения
 Width	Ширина
 Width (mm)	Ширина (мм)
@@ -1096,6 +1099,7 @@ Yes	Да
 Yes / no	Да / нет
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ запрещён
+and {} more parts	и ещё {} изделий
 approved	утверждено
 bonded	подключён
 female	гнездо

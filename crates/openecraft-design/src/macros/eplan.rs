@@ -42,7 +42,7 @@ fn draws(v: &Variant) -> bool {
 }
 
 /// EPLAN's letter of a variant: A to Z, and numbered after that.
-fn letter(id: u32) -> String {
+pub fn letter(id: u32) -> String {
     let letter = char::from(b'A' + (id % 26) as u8);
     if id < 26 { letter.to_string() } else { format!("{letter}{}", id / 26) }
 }

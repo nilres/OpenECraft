@@ -7,6 +7,7 @@ use openecraft_core::model::*;
 use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_core::panel::RoutedWire;
 use openecraft_core::parts::Part;
+use openecraft_core::production::Ends;
 use openecraft_core::properties::{self, Object};
 use openecraft_core::table::Table;
 use openecraft_core::{forms, frame, macro_boxes, macros, options, plc, plc_hw, plugs};
@@ -25,7 +26,7 @@ struct Used {
 
 /// Every part of the bill of materials at the place it is used, each assembly followed by its
 /// components: the lines the bill of materials sums.
-fn used_parts(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) -> Vec<Used> {
+fn used_parts(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, conns: &[Connection]) -> Vec<Used> {
     let target = |tag: &str| {
         let dev = idx.devices.get(tag)?;
         let loc = dev.mains.first().or(dev.others.first()).or(dev.auxs.first()).or(dev.overviews.first())?;
@@ -35,7 +36,7 @@ fn used_parts(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connec
         .into_iter()
         .map(|r| Used { target: target(&r.tag), within: r.within.last().cloned().unwrap_or_default(), tag: r.tag, part: r.part, quantity: r.quantity })
         .collect();
-    for (part, quantity, used) in super::loose_material(prj, idx, wiring, conns) {
+    for (part, quantity, used) in super::loose_material(prj, idx, wiring, ends, conns) {
         let tag = used.join(", ");
         let components = openecraft_core::parts::assembly_rows(prj, &part, quantity);
         let target = used.first().and_then(|t| target(t));
@@ -59,7 +60,7 @@ fn amount(quantity: f32) -> String {
 }
 
 /// The parts list: a row per part of every device, nothing summed.
-pub(super) fn parts_list(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) -> Table {
+pub(super) fn parts_list(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, conns: &[Connection]) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Device tag"), 1.2),
         (tr_const!("Qty"), 0.5),
@@ -75,7 +76,7 @@ pub(super) fn parts_list(prj: &Project, idx: &Index, wiring: &[RoutedWire], conn
     t.other_tag_columns = vec![0];
     t.device_link_columns = vec![0];
     let missing = missing_part();
-    for u in used_parts(prj, idx, wiring, conns) {
+    for u in used_parts(prj, idx, wiring, ends, conns) {
         let found = openecraft_core::parts::find_part(prj, None, &u.part);
         let p = found.as_deref().unwrap_or(&missing);
         t.push(vec![u.tag, amount(u.quantity), p.quantity_unit.clone(), u.part, p.type_number.clone(), p.manufacturer.clone(), p.order_number.clone(), p.supplier.clone(), p.description.clone(), u.within], u.target);
@@ -85,14 +86,14 @@ pub(super) fn parts_list(prj: &Project, idx: &Index, wiring: &[RoutedWire], conn
 
 /// The manufacturers, then the suppliers, of the parts used, each with its part numbers; the parts
 /// that name none come last with an empty name.
-pub(super) fn companies(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) -> Table {
+pub(super) fn companies(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, conns: &[Connection]) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Role"), 0.8),
         (tr_const!("Company"), 1.6),
         (tr_const!("Parts"), 0.5),
         (tr_const!("Part numbers"), 5.0),
     ]);
-    let used: BTreeSet<String> = used_parts(prj, idx, wiring, conns).into_iter().map(|u| u.part).collect();
+    let used: BTreeSet<String> = used_parts(prj, idx, wiring, ends, conns).into_iter().map(|u| u.part).collect();
     let used: Vec<_> = used.iter().map(|n| (n, openecraft_core::parts::find_part(prj, None, n))).collect();
     for (role, supplier) in [(tr("Manufacturer"), false), (tr("Supplier"), true)] {
         let of = |p: &Part| if supplier { p.supplier.trim().to_string() } else { p.manufacturer.trim().to_string() };
@@ -157,7 +158,7 @@ struct Whole {
 
 /// The assemblies among the parts of the project, each with its number in the project and below it its components at
 /// any depth: how many one assembly has and how many the project needs with it.
-pub(super) fn assembly_overview(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) -> Table {
+pub(super) fn assembly_overview(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, conns: &[Connection]) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Assembly part"), 1.8),
         (tr_const!("Nesting level"), 0.6),
@@ -172,7 +173,7 @@ pub(super) fn assembly_overview(prj: &Project, idx: &Index, wiring: &[RoutedWire
     t.other_tag_columns = vec![8];
     let missing = missing_part();
     let mut used: BTreeMap<String, Whole> = BTreeMap::new();
-    for u in used_parts(prj, idx, wiring, conns).into_iter().filter(|u| u.within.is_empty()) {
+    for u in used_parts(prj, idx, wiring, ends, conns).into_iter().filter(|u| u.within.is_empty()) {
         let e = used.entry(u.part).or_default();
         e.quantity += u.quantity;
         if !u.tag.is_empty() && !e.tags.contains(&u.tag) {

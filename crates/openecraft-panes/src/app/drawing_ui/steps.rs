@@ -75,6 +75,8 @@ pub enum Step {
     UseConnection { connection: u64, page: usize, line: u64, t: f32 },
     /// The interruption point with the id made the source of the star of its name, or no longer.
     InterruptionStar(u64, bool),
+    /// What the interruption points of the whole project refer to.
+    InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
     InterruptionName(usize, Vec<(usize, u64)>, String),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
@@ -378,6 +380,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             let ids = symbol_ids(&session.prj, page, &rows)?;
             let direction = if direction.is_empty() { "arrow" } else { &direction };
             run_named(session, plugins, "set_interruption_direction", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "direction": direction }))?;
+            Ok(Done::Nothing)
+        }
+        Step::InterruptionMode(mode) => {
+            run_named(session, plugins, "set_cross_references", json!({ "interruptions": mode.code() }))?;
             Ok(Done::Nothing)
         }
         Step::InterruptionName(page, rows, name) => {

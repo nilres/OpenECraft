@@ -1166,6 +1166,7 @@ Macro {} comes from standard {}, further down the list than {}	Makro {0}, listed
 Macro {} has no variant {}	{0} makrosunun {1} varyantı yok
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Kutuyu güncellemek onun yerine {} standardındakini çizer
+Macros {} and {} have the same item number {}	{} ve {} makroları aynı {} öğe numarasına sahip
 Magnetic sensor	Manyetik sensör
 Magnetic trip current	Manyetik açma akımı
 Main bonding	Ana eş potansiyel kuşaklama
@@ -2775,7 +2776,6 @@ Zener diode	Zener diyot
 above	üstte
 accepted	kabul edildi
 added	eklendi
-and {} more parts	ve {} parça daha
 and {} more task areas	ve {} görev alanı daha
 another sender took over the lock	başka bir gönderen kilidi devraldı
 auto: {} (cable {})	otomatik: {} (kablo {})

@@ -31,9 +31,9 @@ fn opened(prj: &Project) -> Project {
 
 /// The PLC points with what they are connected to: of the pane, of the table and of the report.
 fn points(prj: &Project, an: &Analysis) -> [BTreeSet<(String, String, String)>; 3] {
-    let pane = plc_points(prj, an).into_iter().filter_map(|p| match p {
+    let pane = plc_points(prj, an).into_iter().filter_map(|(p, _)| match p {
         PlcPoint::Placed(p) => Some((p.card, p.address, p.connected)),
-        PlcPoint::Free(_) => None,
+        PlcPoint::Free(_) | PlcPoint::Card(_) => None,
     });
     let row = |card: &String, address: &String, connected: &String| (card.clone(), address.clone(), connected.clone());
     let table = tables::rows(prj, &an.netlist, &an.open, TableKind::Plc).into_iter().map(|r| row(&r.cells[0], &r.cells[1], &r.cells[4]));

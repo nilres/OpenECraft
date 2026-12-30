@@ -13,6 +13,7 @@ use crate::symlib::{stacked, Order, Symbols};
 use crate::symbols::{ContactKind, Func, PinKind, SymbolDef};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub use crate::model::ops::Clip;
+pub use crate::symlib::merge_symbol_definitions;
 
 /// Context remembered between placements (e.g. the coil contacts belong to).
 #[derive(Default, Clone)]
@@ -1648,40 +1649,6 @@ fn paste_symbol_definitions<'a>(prj:&mut Project,clip:&'a Clip)->HashMap<&'a str
         .map(|(definition,key)|(definition.key.as_str(),key)).collect()
 }
 
-/// Installs definitions without replacing local revisions; returns a key per input. The manual
-/// order is the project's: it makes no definition differ, and a new one comes without a place. So is whether a symbol it
-/// has is retired; a new one comes as it is defined.
-pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::UserSymbol])->Vec<String> {
-    let mut library_keys = Vec::with_capacity(definitions.len());
-    for definition in definitions {
-        let mut incoming = definition.clone();
-        let mut suffix = 0;
-        loop {
-            // Also one the project draws from a standard: it is not added to General again.
-            match prj.symbols.iter().find(|s| s.key == incoming.key).or_else(|| crate::symlib::project_symbol(prj, &incoming.key)) {
-                Some(existing) => {
-                    incoming.sort_key.clone_from(&existing.sort_key);
-                    incoming.retired = existing.retired;
-                    if *existing == incoming {
-                        break;
-                    }
-                    suffix += 1;
-                    incoming.key = format!("{}_import_{}", definition.key, suffix);
-                }
-                None => {
-                    incoming.sort_key.clear();
-                    // Not the state of the different symbol whose key it had.
-                    incoming.retired = definition.retired;
-                    prj.symbols.push(incoming.clone());
-                    break;
-                }
-            }
-        }
-        library_keys.push(incoming.key);
-    }
-    library_keys
-}
-
 /// New designations of pasted terminals, by strip and designation: (number, levels).
 type NewBlocks = Vec<(String, Vec<u8>)>;
 
@@ -1760,7 +1727,8 @@ pub fn renumber_nested(prj: &mut Project, tags: &BTreeSet<String>, numbered: imp
     use crate::device_boxes::nested_in;
     // The tag of a device comes before those nested in it.
     for outer in tags {
-        let nested: Vec<&String> = tags.iter().filter(|t| nested_in(t, outer) && !rename.contains_key(*t)).collect();
+        // Sorted: the tags that begin with this one follow it.
+        let nested: Vec<&String> = tags.range(outer.clone()..).take_while(|t| t.starts_with(outer.as_str())).filter(|t| nested_in(t, outer) && !rename.contains_key(*t)).collect();
         if nested.is_empty() || (!rename.contains_key(outer) && !numbered(outer)) {
             continue;
         }
@@ -1926,7 +1894,12 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
     for part in &clip.parts {
         if !prj.parts.iter().any(|p| p.number == part.number) {
             let mut part = part.clone();
-            if let Some(key) = library_keys.get(part.symbol.as_str()) { part.symbol = key.clone(); }
+            // The symbols of the clip are those the part was placed with; its copies of them only go along.
+            let (placed, brought) = std::mem::take(&mut part.symbols).into_iter().partition(|e| openecraft_parts::symbol_copies::key(e).is_some_and(|k| library_keys.contains_key(k)));
+            part.symbols = brought;
+            let _ = crate::model::part_symbols::take_symbols(prj, &mut part, None);
+            part.symbols.extend::<Vec<_>>(placed);
+            crate::model::part_symbols::rename_symbols(&mut part, |k| library_keys.get(k).cloned());
             prj.parts.push(part);
         }
     }

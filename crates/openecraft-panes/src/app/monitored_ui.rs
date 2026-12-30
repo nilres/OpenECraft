@@ -106,7 +106,7 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
     // While the project is ahead of its analysis the counts stay as they were.
     if st.made.as_ref().is_none_or(|m| m.0 != session.analysis.id) && !session.analysis.behind {
         let an = &session.analysis;
-        st.made = Some((an.id, compare(&session.prj, &an.index, &an.wiring, &an.connections)));
+        st.made = Some((an.id, compare(&session.prj, &an.index, &an.wiring, &an.ends, &an.connections)));
     }
     let found = st.made.as_ref().map(|m| m.1.clone()).unwrap_or_default();
     egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {

@@ -225,7 +225,7 @@ fn draw_page_texts(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
                     draw_report(d, &t, &frame);
                 }
             }
-            None => draw_missing_report(d, kind, &frame, an.behind && an.reports().iter().any(|r| r.name == kind.as_str())),
+            None => draw_missing_report(d, kind, &frame, an.awaits(kind) && an.reports().iter().any(|r| r.name == kind.as_str())),
         },
         PageKind::Mounting(id) => mounting_page::draw(d, prj, idx, page_i, id, &frame),
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),

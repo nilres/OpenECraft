@@ -168,6 +168,9 @@ used, so a large database opens quickly.
   imports and the built-in catalog move such lines into the typed fields, the part
   editor offers it for existing parts. Clearances there and the `Stock length` of ducts, rails and
   busbars may be given in mm, cm, m, km, in or ft (`Stock length: 2 m`); a number without a unit is in mm.
+  The power loss is read in W, kW or mW, the `Plate load` and `Door load` of an enclosure in kg, g, t, lb, N or kN
+  and the `Max temperature` and `Operating temperature` of a device in °C, °F or K (without a unit W, kg and °C). A
+  value in another unit counts as missing; the panel checks name a load they cannot read.
 - **Mounting points and placement areas** of the manufacturer (tab *Mounting*, *Mounting points*;
   CSV column `Mounting points`): `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. A `handle` is a point the
   part is held by, a `receiver` one that takes the handle of another part, each with a name and its place from the
@@ -178,6 +181,27 @@ used, so a large database opens quickly.
   page draws the macro, as a new device with the part and its required accessories. When the macro has a panel
   layout, its items are the 3D macro of the part: placed in an enclosure, the part brings the other items of it in one
   group (command `set_part_macro`).
+- **Symbol of a function** (tab *Functions*, columns *Default* and *Symbol*): each function of a part can name the
+  symbol it is placed with: a built-in one, one of the project or a symbol variant of the part, with as many connection
+  points as the function; *(by its kind)* is the built-in symbol of its kind. *Default* marks the function the part is
+  placed with; without a mark the default symbol variant is placed, else the first function. **Set as default** at a
+  symbol variant takes the mark away, and a macro of the manufacturer goes before all of them. The open functions of a
+  device are placed with their symbols too; a symbol variant only once the part was placed in the project. A symbol
+  neither the project nor the part has, or one with another number of connection points, is not placed: the built-in one stands in for
+  it, and the check `part_symbols` reports the part and the function. Before a symbol that parts name is
+  deleted, the symbol editor lists these parts. Symbols and mark stay when the part is imported
+  again or updated from the parts server. CSV column `Function symbols` (a JSON array of the keys, `*` before that of
+  the default function). Commands: `list_part_functions`, `set_part_function`.
+- **Symbols that travel with a part** (tab *Functions*, *Symbols in the part*): a part takes a copy of the project symbols
+  it names along when it is transferred to the parts database, uploaded to the parts server or exported as JSON
+  (*Extras* › *Symbols in the JSON export*, on at first), and from there into parts folders and their ZIP files. **Copy
+  symbols into the part** does it at once. The tab shows the symbol and the day each copy was made from; editing the
+  project symbol does not change the copy, the part gets a new one when it leaves the project again. A project
+  without the symbol gets the copy with the part. If it has another drawing under the same key, its symbol stays and
+  the copy comes beside it under a new key; **Place the part with** then takes the symbol of the project, or puts the
+  copy in its place, as long as no placed symbol would get other connection points. CSV, EPLAN XML and copied pages do
+  not carry the drawings. A copy that cannot be read or is larger than any symbol made here is left out. Commands:
+  `copy_part_symbols`, `use_part_symbols`.
 - **Symbol variants** (tab *Graphics*): the symbols an EPLAN import (EDZ, article XML) put on the part, each with its
   drawing, key, function type, PLC channel, warnings and unresolved placements. **Set as default** makes one the main
   function, which is placed when no variant is chosen (a macro of the manufacturer goes before it). **Remove** takes
@@ -313,7 +337,7 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 - **Checks of the parts:** the project check looks at every part of the project, used or not: a part number given
   twice (`part_number_twice`), a missing or faulty property such as a negative size or a voltage without its
   unit (`part_properties`), one *ERP number* or *PDM number* on several parts (`part_system_numbers`; the number an
-  ERP import gave the part counts too) and discontinued parts with their successor (`part_lifecycle`). The check
+  ERP import gave the part counts too), a function whose symbol cannot be placed (`part_symbols`) and discontinued parts with their successor (`part_lifecycle`). The check
   scheme says which of them run and at what level, and a message accepted as checked stays accepted in the next run.
   The part tree of the project parts marks the parts with open messages, and a click on the message in the
   Messages pane opens the part.
@@ -462,10 +486,27 @@ before the first `.`. A number without a `.` has no prefix, and its file sits in
 and holds at most 16 ASCII characters, so `sie.x` and `SIE.y` share the folder `SIE`.
 Readers take the number from the file, never from its name.
 
-The manufacturer field of a part read from an EPLAN parts file is written as the EPLAN
-manufacturer code (`SIE` for Siemens). `MANUFACTURERS` and `ALIASES` in
-`crates/openecraft-parts/src/tidy.rs` hold those codes, the names the search finds, and
-other spellings that become the code (`Moeller` and `Eaton` become `MOE`). A BMEcat import
+EPLAN files give the manufacturer and the supplier of a part as a code (`SIE`). The import
+writes the name of a known code (`Siemens`), as the bundled catalogs have it; an unknown one
+stays as it is. The export to EPLAN writes the code again. Parts stored with a code by an
+earlier version keep it: filters, sorting and the parts server treat the code and the name
+as one manufacturer and show the name, and the search finds a part by both. `MANUFACTURERS`
+and `ALIASES` in `crates/openecraft-parts/src/tidy.rs` hold the built-in codes, the names and
+other spellings an import recognizes (`Moeller` and `Eaton` are `MOE`).
+
+*Manufacturers* in the parts management opens the list of the short names (`SIE`) and long
+names (`Siemens`), which serves the supplier too. It starts with the built-in codes; entries
+can be added, changed and deleted, and *Restore the built-in entries* drops these changes. A
+short name belongs to one entry, without regard to case. The import of parts files, the
+export to EPLAN, the filters, the search and the part trees of the editor follow the list;
+parts stay as they are stored. A built-in name that was only written differently
+(`Siemens AG`) still covers the parts stored as `Siemens`. The list belongs to the parts
+database: the parts folder keeps the changes in `manufacturers.json`
+(`{ "ACME": "Acme Controls", "GE": null }`, `null` for a deleted entry), so later built-in
+codes are added to it. The parts server, its rights, the command line and the import of
+EPLAN projects use the built-in codes.
+
+A BMEcat import
 builds a new number from the first word of the manufacturer or supplier name, ASCII
 letters and digits only, in upper case (`Phoenix Contact GmbH` gives `PHOENIX.2904600`).
 A catalog contributed to the repository uses the claimed prefix of the manufacturer.
@@ -493,7 +534,7 @@ A catalog contributed to the repository uses the claimed prefix of the manufactu
 | `GE` | General Electric |
 | `HELU` | Helukabel |
 | `ISK` | Iskra |
-| `JAN` | Janitza electronics |
+| `JAN` | Janitza |
 | `JFC` | Jinfeng Cable |
 | `KLM` | Klemsan |
 | `LAPP` | Lapp Kabel |
@@ -544,6 +585,7 @@ A catalog contributed to the repository uses the claimed prefix of the manufactu
 | Stahl | `STA` |
 | Lapp | `LAPP` |
 | Iskra MIS | `ISK` |
+| Janitza electronics | `JAN` |
 
 The bundled catalogs (`crates/openecraft-parts/catalogs/`) use these prefixes in their
 part numbers: `ABB`, `BECK`, `COSMO`, `DEH`, `GIRA`, `HAG`, `JAN`, `JINKO`, `JUNG`,

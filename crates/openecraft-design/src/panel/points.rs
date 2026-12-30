@@ -121,11 +121,12 @@ pub fn clamps(prj: &Project, conns: &[Connection]) -> HashMap<String, Clamp> {
         return out;
     }
     let mut devices: HashMap<&str, Vec<PlacedPoint>> = HashMap::new();
+    let keys = crate::model::terminal_blocks::Keys::new(prj);
     for pin in conns.iter().flat_map(|c| [c.a, c.b]) {
         let s = &prj.pages[pin.page].symbols[pin.sym];
         let points = devices.entry(s.tag.as_str()).or_insert_with(|| device_points(prj, &PanelItem { kind: ItemKind::Device, tag: s.tag.clone(), w: 1.0, h: 1.0, d: 1.0, ..Default::default() }));
         if let Some(p) = point_of(prj, points, s, pin.pin).filter(|p| p.clamp != Clamp::default()) {
-            out.insert(crate::netlist::pin_designation(prj, pin), p.clamp);
+            out.insert(crate::netlist::pin_designation_by(prj, &keys, pin), p.clamp);
         }
     }
     out

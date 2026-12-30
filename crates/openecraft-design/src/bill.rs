@@ -63,17 +63,28 @@ pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
         })
         .filter(|(tag, part)| !tag.is_empty() && !part.is_empty())
         .collect();
-    let mut tags: Vec<&String> = idx.devices.keys().collect();
-    tags.extend(prj.devices.iter().filter(|(tag, d)| !idx.devices.contains_key(*tag) && parts::is_material_device(prj, tag, d)).map(|(tag, _)| tag));
-    tags.extend(panel::material_tags(prj));
-    // A defined plug without a placed pin.
-    tags.extend(prj.plugs.iter().filter(|(_, d)| d.definition.is_some()).filter_map(|(t, _)| prj.devices.get_key_value(t)).map(|(t, _)| t));
-    tags.sort();
-    tags.dedup();
-    if let Scope::Devices(only) = scope {
-        tags.retain(|t| only.contains(t));
-    }
-    tags.retain(|tag| !parts::excluded_from_bom(prj, tag));
+    let placed = panel::material_tags(prj);
+    let in_scope = |tag: &String| match scope {
+        Scope::Project => true,
+        Scope::Devices(only) => only.contains(tag),
+    };
+    // Only a device with parts has rows, so the devices are asked, not the tags of the project.
+    let mut tags: Vec<&String> = prj
+        .devices
+        .iter()
+        .filter(|(_, d)| !d.parts.is_empty())
+        .filter(|(tag, _)| in_scope(tag))
+        .filter(|(tag, d)| {
+            // A defined plug without a placed pin counts too.
+            let plug = || prj.plugs.get(*tag).is_some_and(|p| p.definition.is_some());
+            idx.devices.contains_key(*tag) || placed.contains(*tag) || plug() || parts::is_material_device(prj, tag, d)
+        })
+        .map(|(tag, _)| tag)
+        .filter(|tag| !parts::excluded_from_bom(prj, tag))
+        .collect();
+    // Without parts of its own a strip still has those of its areas.
+    let bare = |tag: &&String| prj.devices.get(tag.as_str()).is_none_or(|d| d.parts.is_empty());
+    tags.extend(prj.strips.keys().filter(bare).filter(|t| in_scope(t) && idx.devices.contains_key(*t) && strips::areas::any_part(prj, t) && !parts::excluded_from_bom(prj, t)));
     // Only what is listed is put in the order of the tags.
     tags.sort_by(|a, b| natural_cmp(a, b));
     let listed: BTreeSet<&str> = tags.iter().map(|t| t.as_str()).collect();
@@ -83,9 +94,7 @@ pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
     let _kept = (!strip_set.is_empty()).then(|| strips::keep_strips(prj, &strip_set));
     let mut out = Vec::new();
     for tag in tags {
-        // Without parts of its own a strip still has those of its areas.
-        let none = prj.devices.get(tag).is_none_or(|d| d.parts.is_empty());
-        if none && !(strip_set.contains(tag.as_str()) && strips::areas::any_part(prj, tag)) {
+        if bare(&tag) && !strip_set.contains(tag.as_str()) {
             continue;
         }
         let device = prj.devices.id_of(tag).unwrap_or(0);

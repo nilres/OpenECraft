@@ -1090,6 +1090,7 @@ Macro {} comes from standard {}, further down the list than {}	宏 {} 来自标�
 Macro {} has no variant {}	宏 {} 没有变体 {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
+Macros {} and {} have the same item number {}	宏 {} 和 {} 的条目编号相同：{}
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
 Main bonding	主等电位联结
@@ -2617,7 +2618,6 @@ Zener diode	齐纳二极管
 above	上方
 accepted	已接受
 added	已添加
-and {} more parts	以及另外 {} 个部件
 and {} more task areas	以及另外 {} 个任务区
 another sender took over the lock	其他发送者已接管锁定
 auto: {} (cable {})	自动：{}（电缆 {}）

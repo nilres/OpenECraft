@@ -26,7 +26,7 @@ impl Plugin for Devices {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        let sheet = |prj: &Project, an: &openecraft_core::analysis::Analysis| monitored::sheet(prj, &monitored::compare(prj, &an.index, &an.wiring, &an.connections));
+        let sheet = |prj: &Project, an: &openecraft_core::analysis::Analysis| monitored::sheet(prj, &monitored::compare(prj, &an.index, &an.wiring, &an.ends, &an.connections));
         reg.exporter_with("monitored_parts_csv", tr_const!("Monitored parts (CSV)"), "csv", false, vec![], move |prj, an, _| Ok(Export::Text(openecraft_core::tables::csv(&sheet(prj, an)))))
             .exporter_with("monitored_parts_xlsx", tr_const!("Monitored parts (Excel)"), "xlsx", true, vec![], move |prj, an, _| {
                 Ok(Export::Binary(openecraft_core::xlsx::write(&[("Monitored parts".into(), sheet(prj, an))])))
@@ -346,6 +346,35 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_part_macro,
     },
     CtxSpec {
+        name: "list_part_functions",
+        help: tr_const!("Lists the functions of a part of the project in their order: number, kind, connection points, description, the symbol each names and which one is marked as the default; and the copies of project symbols the part carries, with their origin"),
+        params: &[param("part", Kind::Str, tr_const!("Part number"))],
+        run: |c, a| list_part_functions(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_part_function",
+        help: tr_const!("Sets the symbol a function of a part of the project is placed with and marks the function the part is placed with (only the given values), and shows the functions"),
+        params: &[
+            param("part", Kind::Str, tr_const!("Part number")),
+            param("function", Kind::Int, tr_const!("Number of the function (list_part_functions)")),
+            optional("symbol", Kind::Str, tr_const!("Key of a built-in symbol, of a symbol of the project or of a symbol variant of the part, with as many connection points as the function; empty: the built-in symbol of its kind")),
+            optional("default", Kind::Bool, tr_const!("The part is placed with this function; false takes the mark away")),
+        ],
+        run: set_part_function,
+    },
+    CtxSpec {
+        name: "copy_part_symbols",
+        help: tr_const!("Puts copies of the project symbols a part of the project names into the part, so that a project without them places the part with them, and shows the functions. Editing the symbol of the project does not change the copy"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)"))],
+        run: copy_part_symbols,
+    },
+    CtxSpec {
+        name: "use_part_symbols",
+        help: tr_const!("Says which symbols a part of the project is placed with where the project has another drawing under the key of a copy in the part, and shows the functions"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), param("clash", Kind::Str, CLASH)],
+        run: use_part_symbols,
+    },
+    CtxSpec {
         name: "list_part_variants",
         help: tr_const!("Lists the symbol variants an EPLAN import put on a part of the project: key, name, function type, PLC channel, whether it is the default, whether it can be placed, warnings and unresolved placements"),
         params: &[param("part", Kind::Str, tr_const!("Part number"))],
@@ -463,7 +492,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "save_project_part",
         help: tr_const!("Creates or replaces a part in the project itself (same JSON as parts_get; missing fields are empty); parts_save writes to the parts server"),
-        params: &[param("part", Kind::Object, tr_const!("Part data"))],
+        params: &[param("part", Kind::Object, tr_const!("Part data")), optional("clash", Kind::Str, CLASH)],
         run: |c, a| c.edit(|p| save_project_part(p, a)),
     },
     CtxSpec {
@@ -742,7 +771,7 @@ fn number_bill_of_materials(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn list_monitored_parts(prj: &Project) -> Result<Value, String> {
     let an = openecraft_core::analysis::Analysis::build(prj);
-    let found = monitored::compare(prj, &an.index, &an.wiring, &an.connections);
+    let found = monitored::compare(prj, &an.index, &an.wiring, &an.ends, &an.connections);
     let entry = |(i, e): (usize, &openecraft_core::model::monitored::MonitoredPart)| {
         let sum = found.of(&e.part);
         json!({ "index": i + 1, "part": e.part, "allowed": e.allowed, "section": e.section, "description": e.description, "total_allowed": sum.map(|b| b.allowed), "used": sum.map(|b| b.used), "spare": sum.map(|b| b.spare()) })
@@ -1161,6 +1190,72 @@ fn set_part_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn list_part_functions(prj: &Project, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    let part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+    let functions: Vec<Value> = part.functions.iter().zip(1..).map(|(f, n)| json!({ "function": n, "kind": f.kind, "pins": f.pins, "description": f.description, "symbol": f.symbol, "default": f.default })).collect();
+    Ok(json!({ "part": number, "functions": functions, "symbols": parts::symbol_copies::list(&part) }))
+}
+
+const CLASH: &str = tr_const!("Where the project has another drawing under the key of a copy in the part: rename (the copy comes under a new key), keep (the project's symbol is placed) or replace (the project's symbol becomes the copy everywhere)");
+
+fn clash(a: &Args) -> Result<Option<parts::symbol_copies::Clash>, String> {
+    let read = |text: &str| serde_json::from_value(json!(text)).map_err(|_| tr_fmt!("{} takes one of {}, not {}", "clash", "rename, keep, replace", text));
+    a.str("clash").map(str::trim).filter(|t| !t.is_empty()).map(read).transpose()
+}
+
+fn copy_part_symbols(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    ctx.edit(|prj| {
+        let at = prj.parts.iter().position(|p| p.number == number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+        let mut part = prj.parts[at].clone();
+        parts::copy_symbols(prj, &mut part, a.str("date").unwrap_or_default().trim());
+        if prj.parts[at] != part {
+            prj.parts[at] = part;
+        }
+        list_part_functions(prj, a)
+    })
+}
+
+fn use_part_symbols(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    let answer = clash(a)?.unwrap_or(parts::symbol_copies::Clash::Rename);
+    ctx.edit(|prj| {
+        if !prj.parts.iter().any(|p| p.number == number) {
+            return Err(unknown_part(Some(prj), number, None));
+        }
+        parts::use_symbols(prj, number, answer)?;
+        list_part_functions(prj, a)
+    })
+}
+
+fn set_part_function(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    ctx.edit(|prj| {
+        // With what it inherits; its own record takes the functions as a whole.
+        let mut part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?.into_owned();
+        let n = a.int("function").unwrap_or_default();
+        let at = usize::try_from(n).ok().and_then(|n| n.checked_sub(1)).filter(|at| *at < part.functions.len());
+        let at = at.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Part {} has no function {}", number, n)))?;
+        if let Some(symbol) = a.str("symbol").map(str::trim) {
+            part.functions[at].symbol = symbol.into();
+            if !symbol.is_empty() {
+                parts::check_function_symbol(prj, &part, &part.functions[at]).map_err(|e| super::drawing::symbol_refused(&part, symbol, e))?;
+            }
+        }
+        match a.value("default").and_then(Value::as_bool) {
+            Some(true) => part.set_default_function(Some(at)),
+            Some(false) => part.functions[at].default = false,
+            None => {}
+        }
+        let own = prj.parts.iter_mut().find(|p| p.number == number).expect("found above");
+        if own.functions != part.functions {
+            own.functions = part.functions;
+        }
+        list_part_functions(prj, a)
+    })
+}
+
 fn list_part_variants(prj: &Project, a: &Args) -> Result<Value, String> {
     let number = a.req("part").trim();
     let part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
@@ -1172,13 +1267,17 @@ fn list_part_variants(prj: &Project, a: &Args) -> Result<Value, String> {
 fn change_part_variants(ctx: &mut Ctx, a: &Args, change: fn(&mut parts::Part, &str) -> bool) -> Result<Value, String> {
     let (number, variant) = (a.req("part").trim(), a.req("variant").trim());
     ctx.edit(|prj| {
-        // With what it inherits; its own record takes the choices only.
+        // With what it inherits; its own record takes the choices only (the default takes the mark of a function away).
         let mut part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?.into_owned();
+        let functions = part.functions.clone();
         if !change(&mut part, variant) {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Part {} has no symbol variant {} that can be used", number, variant)));
         }
         let own = prj.parts.iter_mut().find(|p| p.number == number).expect("found above");
         own.eplan_choices = part.eplan_choices;
+        if part.functions != functions {
+            own.functions = part.functions;
+        }
         own.drop_removed_eplan_variants();
         list_part_variants(prj, a)
     })
@@ -1231,6 +1330,9 @@ fn open_json(open: &[(u32, parts::FunctionTemplate)]) -> Value {
         if !t.description.trim().is_empty() {
             v["description"] = json!(t.description.trim());
         }
+        if !t.symbol.is_empty() {
+            v["symbol"] = json!(t.symbol);
+        }
         v
     };
     Value::Array(open.iter().map(|(n, t)| template(n, t)).collect())
@@ -1261,12 +1363,12 @@ fn place_open_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(n) => open.iter().find(|(i, _)| i64::from(*i) == n).ok_or_else(|| tr_fmt!("Template {} of {} is not open", n, tag))?,
         None => open.first().ok_or_else(|| tr_fmt!("{} has no open function template", tag))?,
     };
-    let (n, pins, channel) = (*n, t.pin_list(), t.description.trim().to_string());
+    let (n, channel) = (*n, t.description.trim().to_string());
     // Terminals, plug pins and PLC points have their own numbering (strips, plugs, PLC cards).
     if matches!(t.kind, parts::FnKind::Terminal | parts::FnKind::PlugPin | parts::FnKind::PlcInput | parts::FnKind::PlcOutput | parts::FnKind::PlcAnalogInput | parts::FnKind::PlcAnalogOutput) {
         return Err(tr_fmt!("{} functions are placed with their strip, plug or card", tr(t.kind.title())));
     }
-    let symbol = openecraft_core::unplaced::symbol_with_pins(t.kind, pins.len()).ok_or_else(|| tr_fmt!("No symbol draws a {} function with {} connection points", tr(t.kind.title()), pins.len()))?;
+    let (symbol, pins) = openecraft_core::unplaced::template_symbol(prj, t).ok_or_else(|| tr_fmt!("No symbol draws a {} function with {} connection points", tr(t.kind.title()), t.pin_list().len()))?;
     let mut args = serde_json::Map::new();
     for (k, v) in [("page", json!(a.req("page"))), ("symbol", json!(symbol)), ("x", json!(a.num("x").unwrap_or_default())), ("y", json!(a.num("y").unwrap_or_default())), ("tag", json!(tag)), ("pins", json!(pins.join(","))), ("function_text", json!(channel))] {
         args.insert(k.into(), v);
@@ -1317,6 +1419,7 @@ fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(tr("The part number must not be empty").to_string());
     }
     let number = part.number.clone();
+    parts::take_symbols(prj, &mut part, clash(a)?)?;
     let replaced = match prj.parts.iter_mut().find(|p| p.number == number) {
         Some(own) => {
             *own = part;

@@ -8,6 +8,7 @@ use openecraft_core::model::monitored::MonitoredPart;
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::netlist::Connection;
 use openecraft_core::panel::RoutedWire;
+use openecraft_core::production::Ends;
 use openecraft_core::xlsx;
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
@@ -42,8 +43,8 @@ impl Monitor {
     }
 }
 
-pub fn compare(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) -> Monitor {
-    let used: BTreeMap<String, f32> = bom_groups(prj, idx, wiring, conns).into_iter().map(|(part, g)| (part, g.qty)).collect();
+pub fn compare(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, conns: &[Connection]) -> Monitor {
+    let used: BTreeMap<String, f32> = bom_groups(prj, idx, wiring, ends, conns).into_iter().map(|(part, g)| (part, g.qty)).collect();
     let mut allowed: BTreeMap<&str, u32> = BTreeMap::new();
     for e in prj.monitored_parts.iter() {
         let sum = allowed.entry(e.part.as_str()).or_default();
@@ -119,11 +120,11 @@ fn whole(text: &str) -> Option<u32> {
 
 /// The findings of the check: parts used more often than allowed, parts still to be placed and how many parts are used
 /// that are not on the list. A project without a list has none.
-pub fn problems(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) -> Vec<Issue> {
+pub fn problems(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, conns: &[Connection]) -> Vec<Issue> {
     if prj.monitored_parts.is_empty() {
         return Vec::new();
     }
-    let found = compare(prj, idx, wiring, conns);
+    let found = compare(prj, idx, wiring, ends, conns);
     let mut out = Vec::new();
     for b in &found.parts {
         let spare = b.spare();

@@ -1165,6 +1165,7 @@ Macro {} comes from standard {}, further down the list than {}	La macro {} viene
 Macro {} has no variant {}	La macro {} non ha la variante {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. Aggiorna prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. L'aggiornamento del riquadro disegna al suo posto quella della norma {}
+Macros {} and {} have the same item number {}	Le macro {} e {} hanno lo stesso numero di elemento {}
 Magnetic sensor	Sensore magnetico
 Magnetic trip current	Corrente di intervento magnetico
 Main bonding	Collegamento equipotenziale principale
@@ -2770,7 +2771,6 @@ Zener diode	Diodo Zener
 above	sopra
 accepted	accettato
 added	aggiunto
-and {} more parts	e altri {} articoli
 and {} more task areas	e altre {} aree del compito visivo
 another sender took over the lock	un altro mittente ha preso il blocco
 auto: {} (cable {})	auto: {} (cavo {})

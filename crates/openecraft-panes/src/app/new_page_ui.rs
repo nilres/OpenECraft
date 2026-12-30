@@ -95,9 +95,8 @@ pub fn new_page(ui: &mut egui::Ui, form: &mut NewPageForm, session: &Session) ->
     ui.separator();
     ui.label(RichText::new(tr("Structure (IEC 81346)")).strong());
     egui::Grid::new("new_page_structure").num_columns(3).show(ui, |ui| {
-        let entries: Vec<_> = prj.structures.entries().cloned().collect();
         let current = new.structure.clone();
-        windows::structure_fields(ui, &current, &mut new.structure, &prj.structures.page_aspects(), &entries);
+        windows::structure_fields(ui, &current, &mut new.structure, &prj.structures.page_aspects(), &prj.structures);
         for kind in PAGE_ASPECTS {
             if prj.structures.page_aspect(kind.key).is_none() && !new.codes.contains_key(kind.key) {
                 continue;

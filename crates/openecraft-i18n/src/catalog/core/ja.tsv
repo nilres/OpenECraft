@@ -1107,6 +1107,7 @@ Macro {} comes from standard {}, further down the list than {}	マクロ {} は�
 Macro {} has no variant {}	マクロ {} にはバリアント {} がありません
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
+Macros {} and {} have the same item number {}	マクロ {} と {} の項目番号が同じです: {}
 Magnetic sensor	磁気センサー
 Magnetic trip current	瞬時引き外し電流
 Main bonding	主等電位ボンディング
@@ -2646,7 +2647,6 @@ Zener diode	ツェナーダイオード
 above	上
 accepted	受理
 added	追加
-and {} more parts	ほか {} 個の部品
 and {} more task areas	ほか {} 個の作業領域
 another sender took over the lock	別の送信者がロックを取得しました
 auto: {} (cable {})	自動: {} (ケーブル {})

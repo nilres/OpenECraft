@@ -914,13 +914,7 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             };
         }
         if let Some(v) = a.str("interruptions") {
-            x.interruptions = match v.trim().to_ascii_lowercase().as_str() {
-                "all" => InterruptionMode::All,
-                "star" => InterruptionMode::Star,
-                "pairs" => InterruptionMode::Pairs,
-                "chain" => InterruptionMode::Chain,
-                other => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", other))),
-            };
+            x.interruptions = InterruptionMode::from_code(v).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", v)))?;
         }
         if let Some(v) = a.str("interruption_text") {
             x.interruption_text = if v.trim().is_empty() { DEFAULT_INTERRUPTION_TEXT.to_string() } else { v.to_string() };
@@ -934,14 +928,8 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             XrefPage::Full => "full",
             XrefPage::LocalInSection => "local",
         };
-        let interruptions = match x.interruptions {
-            InterruptionMode::All => "all",
-            InterruptionMode::Star => "star",
-            InterruptionMode::Pairs => "pairs",
-            InterruptionMode::Chain => "chain",
-        };
         let f = &x.format;
-        Ok(json!({ "parentheses": f.parentheses, "row_first": f.row_first, "omit_same_page": f.omit_same_page, "differing_aspects": f.differing_aspects, "prefixes": f.prefixes, "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "no_references": x.unreferred.iter().map(|(a, b)| format!("{a}>{b}")).collect::<Vec<_>>().join(","), "first_only": x.first_only, "panel_layout": x.panel_places, "panel_legend": x.panel_mains, "device_list": x.device_lists, "device_list_auxiliaries": x.device_lists_auxs }))
+        Ok(json!({ "parentheses": f.parentheses, "row_first": f.row_first, "omit_same_page": f.omit_same_page, "differing_aspects": f.differing_aspects, "prefixes": f.prefixes, "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": x.interruptions.code(), "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "no_references": x.unreferred.iter().map(|(a, b)| format!("{a}>{b}")).collect::<Vec<_>>().join(","), "first_only": x.first_only, "panel_layout": x.panel_places, "panel_legend": x.panel_mains, "device_list": x.device_lists, "device_list_auxiliaries": x.device_lists_auxs }))
     })
 }
 

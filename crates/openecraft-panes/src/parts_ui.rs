@@ -237,6 +237,8 @@ pub struct PartsUi {
     /// The project parts compared with the database, while it is shown.
     compare: Option<compare::Compare>,
     editor: EditorState,
+    /// The symbols `editor.function_symbols` was made of.
+    function_symbols: Option<openecraft_core::symlib::Symbols>,
     select: Option<SelectRequest>,
     sel_filter: PartFilter,
     sel_matching: bool,
@@ -248,6 +250,9 @@ pub struct PartsUi {
     /// Connection to the global parts server.
     pub server: ServerClient,
     show_server: bool,
+    /// The list of manufacturers is shown.
+    show_makers: bool,
+    makers: openecraft_ui::manufacturers::State,
     /// Data portal window (search on the parts server).
     pub show_portal: bool,
     pub portal: Browser,
@@ -263,6 +268,8 @@ pub struct PartsUi {
     pub in_folder: bool,
     /// What the project check found about the parts of the project ([`part_marks`]).
     pub marks: pe::PartMarks,
+    /// The JSON export takes the symbols the parts name along ([`openecraft_parts::symbol_copies`]).
+    export_symbols: bool,
 }
 
 impl Default for PartsUi {
@@ -277,6 +284,7 @@ impl Default for PartsUi {
             confirm: None,
             compare: None,
             editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), variant_view: Some(openecraft_core::symlib::variant_views(pe::VARIANT_SIZE)), ..Default::default() },
+            function_symbols: None,
             select: None,
             sel_filter: PartFilter::default(),
             sel_matching: true,
@@ -285,6 +293,8 @@ impl Default for PartsUi {
             sel_accessories: Default::default(),
             server: ServerClient::default(),
             show_server: false,
+            show_makers: false,
+            makers: Default::default(),
             show_portal: false,
             portal: browser(),
             checked: false,
@@ -293,6 +303,7 @@ impl Default for PartsUi {
             kept: None,
             in_folder: false,
             marks: Default::default(),
+            export_symbols: true,
         }
     }
 }
@@ -326,7 +337,12 @@ impl PartsUi {
                 self.portal.apply(&reply, db.summaries());
             }
             match reply {
-                Reply::Parts(Ok(list)) => {
+                Reply::Parts(Ok(mut list)) => {
+                    if self.server.read_only() {
+                        // shortcut: the portal's answer has the built-in names already, so a short name removed or
+                        // given to another manufacturer keeps its built-in one; pass the list to `eplan::part` then.
+                        list.parts.iter_mut().for_each(|p| db.manufacturers.enter(p));
+                    }
                     let n = list.parts.len();
                     let (added, updated) = db.merge(list.parts);
                     self.server.status = tr_fmt!("Downloaded {} parts (revision {}): {} new, {} updated", n, list.revision, added, updated);
@@ -401,7 +417,7 @@ impl PartsUi {
     }
 
     /// Server URL, token and transfer buttons.
-    fn server_panel(&mut self, ui: &mut egui::Ui, db: &PartsDb, selected: Option<Part>) {
+    fn server_panel(&mut self, ui: &mut egui::Ui, db: &PartsDb, prj: &Project, selected: Option<Part>) {
         let ctx = ui.ctx().clone();
         egui::Grid::new("server").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
             ui.label(tr("Server type"));
@@ -437,8 +453,11 @@ impl PartsUi {
             }
             let upload_one = ui.add_enabled_ui(!busy && full && selected.is_some(), |ui| icons::text_button(ui, Icon::Upload, tr("Upload selected part"))).inner;
             if upload_one.clicked() {
-                if let Some(p) = &selected {
-                    self.server.upload(&ctx, std::slice::from_ref(p));
+                if let Some(mut p) = selected {
+                    if self.source == Source::Project {
+                        parts::copy_symbols(prj, &mut p, &openecraft_ui::io::today());
+                    }
+                    self.server.upload(&ctx, &[p]);
                 }
             }
             if ui.add_enabled_ui(!busy && full && !db.is_empty(), |ui| icons::text_button(ui, Icon::Upload, &tr_fmt!("Upload database ({})", db.len()))).inner
@@ -518,6 +537,9 @@ impl PartsUi {
                 self.source = Source::Database;
             }
             let project = !self.no_project;
+            self.filter.makers.clone_from(&db.manufacturers);
+            // It finds parts by the built-in manufacturers only.
+            let index = index.filter(|_| db.manufacturers.is_built_in());
             toolbar(ui, |ui| {
                 let menu = row_menu::actions(ui, "parts_mgr");
                 ui.horizontal_wrapped(|ui| {
@@ -594,6 +616,7 @@ impl PartsUi {
                     ui.separator();
                     self.extras_menu(ui, db, prj, project, &mut actions);
                     ui.separator();
+                    ui.toggle_value(&mut self.show_makers, tr("Manufacturers")).on_hover_text(tr("The short and long names of the manufacturers and suppliers"));
                     ui.toggle_value(&mut self.show_server, tr("🌐 Parts server"))
                         .on_hover_text(tr("Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal"));
                     ui.toggle_value(&mut self.show_portal, tr("🔎 Data portal"))
@@ -609,13 +632,17 @@ impl PartsUi {
             if self.compare.as_mut().is_some_and(|c| c.ui(ui, db, prj, self.kept.as_deref(), &mut actions)) {
                 self.compare = None;
             }
+            if self.show_makers {
+                card(ui, |ui| openecraft_ui::manufacturers::manufacturers(ui, &mut db.manufacturers, &mut self.makers));
+                ui.add_space(6.0);
+            }
             if self.show_server {
                 let selected = self.selected.as_ref().and_then(|n| match self.source {
                     Source::Database => db.get(n).cloned(),
                     Source::Project => prj.parts.iter().find(|p| &p.number == n).cloned(),
                 });
                 card(ui, |ui| {
-                    self.server_panel(ui, db, selected);
+                    self.server_panel(ui, db, prj, selected);
                 });
                 ui.add_space(6.0);
             }
@@ -653,6 +680,12 @@ impl PartsUi {
                     let before = (source == Source::Database && db.has_variants(&selected)).then(|| db.get(&selected).cloned()).flatten();
                     self.editor.symbols = (!self.no_project && self.editor.tab == PartTab::Graphics)
                         .then(|| prj.symbols.iter().filter(|s| s.key.starts_with("user:ema:")).map(|s| s.key.clone()).collect());
+                    let table = prj.symbol_table();
+                    if self.editor.tab == PartTab::Functions && !self.function_symbols.as_ref().is_some_and(|had| had.same_snapshot(&table)) {
+                        self.editor.function_symbols = openecraft_core::parts::function_symbols(prj);
+                        self.function_symbols = Some(table);
+                    }
+                    self.editor.project_part = source == Source::Project;
                     // Only the part shown in the editor is read.
                     let part = match source {
                         Source::Database => db.get_mut(&selected),
@@ -686,6 +719,9 @@ impl PartsUi {
                                 Source::Project => ui.label(tr("Project parts are the copies stored in this project; they are used for the bill of materials and the project check.")),
                             };
                         }
+                    }
+                    if source == Source::Project {
+                        actions.extend(self.symbol_copies(prj, self.selected.clone().as_deref().unwrap_or(&selected)).map(PartsAction::Message));
                     }
                     if let Some(to) = renamed {
                         unknown::carry(prj, &selected, &to);
@@ -723,12 +759,13 @@ impl PartsUi {
                 actions.push(PartsAction::Export { name: format!("{base}.csv"), filter: ("CSV", "csv"), content: parts::to_csv(&whole(db, prj)) });
             }
             if ui.button(tr("Export as EPLAN parts XML…")).on_hover_text(tr("For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)")).clicked() {
-                actions.push(PartsAction::Export { name: format!("{base}.xml"), filter: ("XML", "xml"), content: openecraft_parts::to_eplan_xml(&whole(db, prj)) });
+                actions.push(PartsAction::Export { name: format!("{base}.xml"), filter: ("XML", "xml"), content: openecraft_parts::to_eplan_xml_with(&whole(db, prj), &db.manufacturers) });
             }
             if ui.button(tr("Export as JSON…")).clicked() {
-                let json = serde_json::to_string_pretty(&PartsDb::new(whole(db, prj))).unwrap_or_default();
+                let json = self.json_of(whole(db, prj), prj);
                 actions.push(PartsAction::Export { name: format!("{base}.json"), filter: ("JSON", "json"), content: json });
             }
+            ui.checkbox(&mut self.export_symbols, tr("Symbols in the JSON export")).on_hover_text(tr("The parts take the project symbols their functions name along, for projects that lack them"));
             ui.separator();
             ui.add_enabled_ui(project, |ui| {
                 let (open, why) = (self.kept.is_none(), self.kept.as_deref().unwrap_or_default());
@@ -736,7 +773,7 @@ impl PartsUi {
                     self.compare = Some(compare::Compare::new(prj, db));
                 }
                 if ui.button(tr("Transfer project parts to database")).on_hover_text(tr("Adds parts that only exist in the project to the database")).clicked() {
-                    let n = parts::transfer_project_to_db(prj, db);
+                    let n = parts::transfer_project_to_db(prj, db, &openecraft_ui::io::today());
                     actions.push(PartsAction::Message(tr_fmt!("{} parts added to the database", n)));
                 }
                 if ui.add_enabled(open, egui::Button::new(tr("Remove unused project parts"))).on_disabled_hover_text(why).clicked() {
@@ -777,6 +814,32 @@ impl PartsUi {
                 actions.push(PartsAction::Message(tr_fmt!("{} catalog parts added", n)));
             }
         });
+    }
+
+    /// The JSON export of `list`, the parts of the database or the project.
+    fn json_of(&self, mut list: Vec<Part>, prj: &Project) -> String {
+        for p in &mut list {
+            match self.source {
+                _ if !self.export_symbols => p.symbols.clear(),
+                Source::Project => parts::copy_symbols(prj, p, &openecraft_ui::io::today()),
+                Source::Database => {}
+            }
+        }
+        serde_json::to_string_pretty(&PartsDb::new(list)).unwrap_or_default()
+    }
+
+    /// Does what the part editor asks for the copies of symbols in the part `number` of the project; gives why it cannot.
+    fn symbol_copies(&mut self, prj: &mut Project, number: &str) -> Option<String> {
+        match self.editor.symbol_copies.take()? {
+            pe::SymbolCopies::Make => {
+                let at = prj.parts.iter().position(|p| p.number == number)?;
+                let mut part = prj.parts[at].clone();
+                parts::copy_symbols(prj, &mut part, &openecraft_ui::io::today());
+                prj.parts[at] = part;
+                None
+            }
+            pe::SymbolCopies::Use(clash) => parts::use_symbols(prj, number, clash).err(),
+        }
     }
 
     /// Unchecks the parts when the list shown (database or project parts) is another one than the one they were
@@ -894,6 +957,7 @@ impl PartsUi {
                 assigned.push(&r.number);
             }
         }
+        self.sel_filter.makers.clone_from(&db.manufacturers);
         let mut open = true;
         let mut chosen: Option<String> = None;
         // Database parts plus parts that exist only in the project, by reference:

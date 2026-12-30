@@ -126,6 +126,7 @@ pub mod page_graphics;
 pub mod page_groups;
 pub mod unreadable;
 pub mod file_format;
+pub mod part_symbols;
 pub use file_format::FileFormat;
 pub use jumper_links::{JumperEnd, JumperLink};
 pub use strip_accessories::StripAccessory;
@@ -191,8 +192,10 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`Page::groups`], roadmap F02.8), the group a project option is a choice of and its sections
 /// ([`options::ModelOption::group`], [`options::ModelOption::sections`], roadmap F12.6), the columns of a report form that
 /// start a new page ([`forms::ReportForm::new_page`], roadmap F14.4), the device a component of a module belongs to
-/// ([`crate::parts::Component::tag`], roadmap F04.13) and the simultaneity factor of the climate settings
-/// ([`climate::Climate::simultaneity`], roadmap F16.18), all of which they would drop on a save.
+/// ([`crate::parts::Component::tag`], roadmap F04.13), the extra length of the field cables at a device (the built-in property
+/// `device.field_cable_extra_length`, roadmap F09.13) and the simultaneity factors of the climate settings and of a device
+/// ([`climate::Climate::simultaneity`], the built-in property `device.simultaneity_factor`, roadmap F16.18), all of which
+/// they would drop on a save.
 ///
 /// 2026.12.28 holds what came after 0.1.8, which writes
 /// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
@@ -264,6 +267,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`macro_box::MacroUpdateScheme`], roadmap F12.5), which the builds before would drop on a save.
 /// The rules of the panel layout checks have a limit for the difference of the power loss between the halves of an
 /// enclosure ([`panel::PanelRules::loss_difference`], roadmap F16.18), which the builds before would drop on a save.
+/// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
+/// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
@@ -3383,6 +3388,24 @@ pub enum InterruptionMode {
     /// next page with the name, an incoming point to the outgoing points of the previous
     /// one (`+24V` running over many pages).
     Chain,
+}
+
+impl InterruptionMode {
+    pub const ALL: [InterruptionMode; 4] = [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs, InterruptionMode::Chain];
+
+    /// Name in the command line and MCP.
+    pub const fn code(self) -> &'static str {
+        match self {
+            InterruptionMode::All => "all",
+            InterruptionMode::Star => "star",
+            InterruptionMode::Pairs => "pairs",
+            InterruptionMode::Chain => "chain",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Option<InterruptionMode> {
+        Self::ALL.into_iter().find(|m| m.code().eq_ignore_ascii_case(code.trim()))
+    }
 }
 
 /// How cross references are shown: `/3.4`, `/3.4.B`, `=A1/3.4` …

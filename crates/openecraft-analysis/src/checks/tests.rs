@@ -626,7 +626,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "alternative_cross_section" => openecraft_core::second_cross_section::problems(prj),
         "conflicting_definition_points" => [openecraft_core::conndef::conflicts(prj, &an.open), openecraft_core::conndef::drawn_plans(prj, &an.connections)].concat(),
         "wiring_order" => [openecraft_core::panel::shorten::unordered(prj, &an.open, &an.connections), openecraft_core::conndef::changed_released(prj, &an.open)].concat(),
-        "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open),
+        "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open, &an.routing),
         "structure" => {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
@@ -643,11 +643,11 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "page_numbers" => check_page_numbers(prj),
         "device_schemes" => openecraft_core::device_schemes::problems(prj),
         "open_tags" => check_open_tags(prj),
-        "bill_numbers" => check_bill_numbers(prj, &an.index, &an.wiring, &an.connections),
-        "monitored_parts" => crate::monitored::problems(prj, &an.index, &an.wiring, &an.connections),
+        "bill_numbers" => check_bill_numbers(prj, &an.index, &an.wiring, &an.ends, &an.connections),
+        "monitored_parts" => crate::monitored::problems(prj, &an.index, &an.wiring, &an.ends, &an.connections),
         "interruption_directions" => check_interruption_directions(prj, &an.index),
         "symbol_inputs" => openecraft_core::symbol_inputs::problems(prj),
-        "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, &an.wiring, &an.routing),
+        "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, an),
         "door_crossings" => openecraft_core::panel::crossings::problems(prj),
         "drilling_data" => openecraft_core::panel::drilling_problems(prj),
         "readability" => check_readability(prj, &an.index, &an.netlist, &an.open),
@@ -1355,7 +1355,7 @@ fn the_declared_fluid_and_process_check_gives_the_issues_of_the_full_project() {
         prj.fluid.links.insert("-QM999".into(), vec!["-MB999".into()]);
         let mut cache = QueryDb::default();
         let an = cache.analyse(&prj);
-        let full = check_fluid_and_process(&prj, &an.index, &an.open);
+        let full = check_fluid_and_process(&prj, &an.index, &an.open, &an.routing);
         assert_eq!(cache.checks_mut().issues(&check, &prj, &an).unwrap(), full, "{}", prj.info.name);
         assert!(cache.checks_mut().undeclared().is_empty(), "{:?}", cache.checks_mut().undeclared());
         found += full.len();
@@ -2334,4 +2334,35 @@ fn a_value_left_unknown_in_a_rescue_copy_is_a_finding() {
         *field(&mut copy) = 5.0;
         assert!(found(&copy).is_empty(), "{path} entered");
     }
+}
+
+#[test]
+fn a_configuration_whose_pages_are_outdated_or_whose_rules_fail_is_found() {
+    use openecraft_core::config::instances::generate;
+    use openecraft_core::macro_class::instances::{create, set_values};
+    let mut prj = Project::new_default();
+    let lib = serde_json::from_value(serde_json::json!({ "macros": [
+        { "name": "Station", "parameters": [{ "name": "pumps", "kind": "number", "default": "2" }], "components": [{ "key": "pump", "macro": "Pump", "count": "12 / pumps", "values": { "number": "index" } }] },
+        { "name": "Pump", "kind": "Page", "clip": { "texts": [{ "id": 1, "text": "{number}", "size": 2.5 }] } }
+    ] }));
+    let id = create(&mut prj, &lib.unwrap(), "North", "Station").unwrap();
+    let check = builtin().into_iter().find(|c| c.name == "configurations").unwrap();
+    let found = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap();
+    let give = |prj: &mut Project, pumps: &str| set_values(prj, id, &[("pumps".to_string(), Some(pumps.to_string()))].into(), &Default::default()).unwrap();
+    assert_eq!(found(&prj)[0].message(), "Configuration North: its pages are outdated (missing: 6, to change: 0, without a component: 0)");
+    generate(&mut prj, id).unwrap();
+    assert!(found(&prj).is_empty());
+    give(&mut prj, "3");
+    let issues = found(&prj);
+    assert_eq!((issues.len(), issues[0].severity, issues[0].message().as_str()), (1, Severity::Warning, "Configuration North: its pages are outdated (missing: 0, to change: 0, without a component: 2)"));
+    generate(&mut prj, id).unwrap();
+    give(&mut prj, "0");
+    let issues = found(&prj);
+    assert_eq!((issues.len(), issues[0].severity), (1, Severity::Error));
+    assert!(issues[0].message().starts_with("Configuration North: component pump fails: "), "{}", issues[0].message());
+    // A kept macro is part of what the check reads.
+    give(&mut prj, "3");
+    assert!(found(&prj).is_empty());
+    prj.component_classes.retain(|m| m.name != "Pump");
+    assert!(found(&prj).iter().all(|i| i.severity == Severity::Error) && !found(&prj).is_empty());
 }
