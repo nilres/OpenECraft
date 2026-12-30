@@ -58,17 +58,14 @@ fn a_file_without_texts_of_its_own_starts_with_the_column_names() {
     for s in builtin_schemes().into_iter().filter(|s| *s.file == LabelFile::default()) {
         assert_eq!(label_file(&prj, &an, &s, None).unwrap(), crate::marking::text(&all, &Scheme { bom: false, ..s.clone() }), "{}", s.name);
     }
-    let mut s = Scheme { file: Box::new(LabelFile { report: "devices".into(), across: 2, between: "|".into(), rows_per_page: 1, ..Default::default() }), ..Default::default() };
-    let first = |s: &Scheme| label_file(&prj, &an, s, None).unwrap().lines().next().unwrap().to_string();
-    let names: Vec<String> = an.report(&prj, ReportId::new("devices")).unwrap().headers.iter().map(|h| h.to_string()).collect();
-    assert_eq!(first(&s), [names.join(";"), names.join(";")].join("|"));
-    assert_eq!(label_file(&prj, &an, &s, None).unwrap().matches(&names.join(";")).count(), 2, "once, not on every page");
-    s.header = false;
-    assert_ne!(first(&s), [names.join(";"), names.join(";")].join("|"));
-    // A header area stands in its place.
-    (s.header, s.file.header) = (true, "Labels".into());
-    assert_eq!(first(&s), "Labels");
-    assert!(!label_file(&prj, &an, &s, None).unwrap().contains(&names.join(";")));
+    // Beside each other as often as the labels are, once and not on every page; a header area stands in its place.
+    let columns = vec![crate::marking::Column::Text, crate::marking::Column::Count];
+    let mut s = Scheme { columns, file: Box::new(LabelFile { across: 2, between: "|".into(), rows_per_page: 1, ..Default::default() }), ..Default::default() };
+    let file = |s: &Scheme| label_file(&prj, &an, s, None).unwrap();
+    assert!(file(&s).starts_with("Text;Count|Text;Count\n"));
+    assert_eq!(file(&s).matches("Text;Count").count(), 2);
+    s.file.header = "Labels".into();
+    assert!(file(&s).starts_with("Labels\n") && !file(&s).contains("Text;Count"));
 }
 
 #[test]
