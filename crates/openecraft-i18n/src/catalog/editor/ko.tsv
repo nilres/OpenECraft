@@ -3860,6 +3860,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{}페이지, 사용자: {}
 {} pages; their names start with {}	{}개 페이지, 이름은 {}(으)로 시작합니다
 {} parts added to the database	부품 {}개가 데이터베이스에 추가됨
+{} parts did not move into the parts folder as they were. Their original data is in {}.	부품 {}개가 부품 폴더로 그대로 이동되지 않았습니다. 원본 데이터는 {}에 있습니다.
 {} parts of the database updated – synchronize the project parts in parts management	데이터베이스의 부품 {}개를 업데이트했습니다. 부품 관리에서 프로젝트 부품을 동기화하세요
 {} parts of the network	네트워크 부분 {}개
 {} parts were not imported completely	부품 {}개를 완전히 가져오지 못함

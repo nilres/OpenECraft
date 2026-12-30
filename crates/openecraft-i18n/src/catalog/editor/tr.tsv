@@ -4028,6 +4028,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} sayfa, kullanıcılar: {}
 {} pages; their names start with {}	{} sayfa; adları {} ile başlar
 {} parts added to the database	Veritabanına {} parça eklendi
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} parça, parça klasörüne olduğu gibi taşınamadı. Özgün verileri burada: {}.
 {} parts of the database updated – synchronize the project parts in parts management	Veritabanında {} parça güncellendi – parça yönetiminde proje parçalarını eşitleyin
 {} parts of the network	Ağın {} parçası
 {} parts were not imported completely	{} parça tam olarak içe aktarılamadı

@@ -5903,6 +5903,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} pages; their names start with {}	{} Seiten; ihre Namen beginnen mit {}	{} pages ; leurs noms commencent par {}	{} páginas; sus nombres empiezan por {}
 {} parts added to the database	{} Artikel zur Datenbank hinzugefügt	{} articles ajoutés à la base de données	{} artículos añadidos a la base de datos
 {} parts deleted	{} Artikel gelöscht	{} articles supprimés	{} artículos eliminados
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} Artikel kamen nicht unverändert in den Artikelordner. Ihre ursprünglichen Daten sind in {}.	{} articles n'ont pas été déplacés tels quels dans le dossier d'articles. Leurs données d'origine sont dans {}.	{} artículos no pasaron tal como eran a la carpeta de artículos. Sus datos originales están en {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} Artikel der Datenbank aktualisiert – synchronisieren Sie die Projektartikel in der Artikelverwaltung	{} articles de la base mis à jour – synchronisez les articles du projet dans la gestion des articles	{} artículos de la base de datos actualizados – sincronice los artículos del proyecto en la gestión de artículos
 {} parts of the network	{} Teilnetze	{} parties du réseau	{} partes de la red
 {} parts were not imported completely	{} Artikel wurden nicht vollständig importiert	{} articles n'ont pas été importés entièrement	{} artículos no se importaron por completo

@@ -40,7 +40,8 @@ OpenECraft-Artikelverwaltung zeigt diese Warnungen, während der Artikel bearbei
 einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und
 aktivieren. *Artikeldatenbank zurücksetzen…* beginnt einen neuen leeren Ordner und behält
 den bisherigen. Der erste Start einer Version mit Artikelordnern verschiebt die Datenbank,
-die eine frühere Version hielt, dorthin. Ein Artikelordner öffnet sich aus seinem
+die eine frühere Version hielt, dorthin. Artikel, die der Ordner nicht unverändert halten
+kann, werden genannt, und ihre ursprünglichen Daten bleiben darin in `not-moved.json`. Ein Artikelordner öffnet sich aus seinem
 Suchindex (`.cache/parts-index.json`, aus den Artikeldateien neu gebaut, wenn er fehlt):
 eine Artikeldatei wird gelesen, wenn der Artikel gezeigt, bearbeitet oder verwendet
 wird, so öffnet sich auch eine große Datenbank schnell.

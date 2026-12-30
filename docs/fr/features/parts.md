@@ -42,7 +42,9 @@ ces avertissements pendant que l'article est modifié. *Paramètres › Base
 d'articles* liste les dossiers d'articles : l'un est actif, un autre (un checkout git, un
 partage) peut être ajouté et activé. *Réinitialiser la base d'articles…* commence un
 nouveau dossier vide et garde le précédent. Le premier démarrage d'une version avec
-dossiers d'articles y déplace la base qu'une version antérieure conservait. Un dossier
+dossiers d'articles y déplace la base qu'une version antérieure conservait. Les
+articles que le dossier ne peut pas garder tels quels sont nommés, et leurs données d'origine
+restent dans son fichier `not-moved.json`. Un dossier
 d'articles s'ouvre depuis son index de recherche (`.cache/parts-index.json`, reconstruit
 à partir des fichiers d'articles s'il manque) : un fichier d'article est lu quand
 l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre vite.

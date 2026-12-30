@@ -3865,6 +3865,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} ページ、ユーザー：{}
 {} pages; their names start with {}	{} ページ、名前は {} で始まります
 {} parts added to the database	{} 個の部品をデータベースに追加しました
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} 個の部品は元のまま部品フォルダに移動できませんでした。元のデータは {} にあります。
 {} parts of the database updated – synchronize the project parts in parts management	データベースの部品 {} 個を更新しました – 部品管理でプロジェクト部品を同期してください
 {} parts of the network	ネットワークの部分 {} 個
 {} parts were not imported completely	{} 個の部品は完全にはインポートされませんでした

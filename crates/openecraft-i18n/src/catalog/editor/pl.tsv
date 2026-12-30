@@ -3998,6 +3998,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	Stron: {}, użytkownicy: {}
 {} pages; their names start with {}	Stron: {}; ich nazwy zaczynają się od {}
 {} parts added to the database	Dodano artykuły do bazy danych: {}
+{} parts did not move into the parts folder as they were. Their original data is in {}.	Artykuły, które nie trafiły do folderu artykułów w niezmienionej postaci: {}. Ich oryginalne dane są w {}.
 {} parts of the database updated – synchronize the project parts in parts management	Zaktualizowano artykuły bazy danych: {} – zsynchronizuj artykuły projektu w zarządzaniu artykułami
 {} parts of the network	Części sieci: {}
 {} parts were not imported completely	Artykuły zaimportowane niecałkowicie: {}

@@ -3993,6 +3993,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} sidor, användare: {}
 {} pages; their names start with {}	{} sidor; deras namn börjar med {}
 {} parts added to the database	{} artiklar tillagda i databasen
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} artiklar flyttades inte oförändrade till artikelmappen. Deras ursprungliga data finns i {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} artiklar i databasen uppdaterade – synkronisera projektartiklarna i artikelhanteringen
 {} parts of the network	{} delnät
 {} parts were not imported completely	{} artiklar importerades inte fullständigt

@@ -3992,6 +3992,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	Страниц: {}, пользователи: {}
 {} pages; their names start with {}	Листов: {}; их имена начинаются с {}
 {} parts added to the database	Добавлено изделий в базу данных: {}
+{} parts did not move into the parts folder as they were. Their original data is in {}.	Изделия, перенесённые в папку изделий с отличиями или не перенесённые: {}. Их исходные данные находятся в {}.
 {} parts of the database updated – synchronize the project parts in parts management	Обновлено изделий базы данных: {} – синхронизируйте изделия проекта в управлении изделиями
 {} parts of the network	Частей сети: {}
 {} parts were not imported completely	Изделий импортировано не полностью: {}

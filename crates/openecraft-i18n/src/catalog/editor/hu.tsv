@@ -3999,6 +3999,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} oldal, felhasználók: {}
 {} pages; their names start with {}	{} oldal; nevük ezzel kezdődik: {}
 {} parts added to the database	{} alkatrész hozzáadva az adatbázishoz
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} alkatrész nem változatlanul került az alkatrészmappába. Az eredeti adataik helye: {}.
 {} parts of the database updated – synchronize the project parts in parts management	Az adatbázis {} alkatrésze frissítve – szinkronizálja a projektalkatrészeket az alkatrészkezelésben
 {} parts of the network	{} részhálózat
 {} parts were not imported completely	{} alkatrész nem lett teljesen importálva

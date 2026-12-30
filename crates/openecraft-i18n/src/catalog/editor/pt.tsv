@@ -3993,6 +3993,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} páginas, usuários: {}
 {} pages; their names start with {}	{} páginas; seus nomes começam com {}
 {} parts added to the database	{} peças adicionadas ao banco de dados
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} peças não foram movidas como estavam para a pasta de peças. Seus dados originais estão em {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} peças do banco de dados atualizadas – sincronize as peças do projeto no gerenciamento de peças
 {} parts of the network	{} partes da rede
 {} parts were not imported completely	{} peças não foram importadas por completo

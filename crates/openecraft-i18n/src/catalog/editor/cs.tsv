@@ -3993,6 +3993,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	Stránky: {}, uživatelé: {}
 {} pages; their names start with {}	Stránek: {}; jejich názvy začínají {}
 {} parts added to the database	Do databáze přidáno artiklů: {}
+{} parts did not move into the parts folder as they were. Their original data is in {}.	Artikly, které se nepřesunuly do složky artiklů beze změny: {}. Jejich původní data jsou v {}.
 {} parts of the database updated – synchronize the project parts in parts management	Aktualizováno {} artiklů databáze – synchronizujte artikly projektu ve správě artiklů
 {} parts of the network	{} částí sítě
 {} parts were not imported completely	Neúplně importované artikly: {}

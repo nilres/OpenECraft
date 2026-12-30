@@ -3858,6 +3858,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} 页，用户：{}
 {} pages; their names start with {}	{} 页；其名称以 {} 开头
 {} parts added to the database	已将 {} 个部件添加到数据库
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} 个部件未能原样移入部件文件夹。其原始数据位于 {}。
 {} parts of the database updated – synchronize the project parts in parts management	已更新数据库中的 {} 个部件 – 请在部件管理中同步项目部件
 {} parts of the network	{} 个子网
 {} parts were not imported completely	{} 个部件未完整导入

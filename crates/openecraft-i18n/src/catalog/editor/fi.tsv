@@ -5857,6 +5857,7 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} pages; their names start with {}	{} sivua; niiden nimet alkavat {}
 {} parts added to the database	{} osaa lisätty tietokantaan
 {} parts deleted	{} osaa poistettu
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} osaa ei siirtynyt osakansioon sellaisenaan. Niiden alkuperäiset tiedot ovat kohteessa {}.
 {} parts of the database updated – synchronize the project parts in parts management	Tietokannan {} osaa päivitettiin – synkronoi projektin osat osien hallinnassa
 {} parts of the network	{} verkon osaa
 {} parts were not imported completely	{} osaa ei tuotu kokonaan

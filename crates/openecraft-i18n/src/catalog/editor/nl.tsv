@@ -3993,6 +3993,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} pagina's, gebruikers: {}
 {} pages; their names start with {}	{} pagina's; hun namen beginnen met {}
 {} parts added to the database	{} artikelen aan de database toegevoegd
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} artikelen zijn niet ongewijzigd naar de artikelmap verplaatst. Hun oorspronkelijke gegevens staan in {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} artikelen van de database bijgewerkt – synchroniseer de projectartikelen in het artikelbeheer
 {} parts of the network	{} deelnetten
 {} parts were not imported completely	{} artikelen zijn niet volledig geïmporteerd

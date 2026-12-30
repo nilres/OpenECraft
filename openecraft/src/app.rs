@@ -2497,6 +2497,9 @@ impl eframe::App for App {
         if let Some(why) = self.autosave.take_parts_trouble() {
             self.notify_failure(&ctx, tr("The parts database could not be kept in its parts folder."), why);
         }
+        if let Some(left) = self.autosave.take_parts_left() {
+            self.notify_failure(&ctx, tr_fmt!("{} parts did not move into the parts folder as they were. Their original data is in {}.", left.count, left.file.display()), left.why);
+        }
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
         if self.reading.is_none() && self.opens_after_files().is_none() {

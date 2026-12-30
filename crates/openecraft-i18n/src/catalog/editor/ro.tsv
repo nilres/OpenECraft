@@ -3992,6 +3992,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} pagini, utilizatori: {}
 {} pages; their names start with {}	{} pagini; numele lor încep cu {}
 {} parts added to the database	S-au adăugat {} articole în baza de date
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} articole nu au fost mutate neschimbate în dosarul de articole. Datele lor originale sunt în {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} articole din baza de date actualizate – sincronizați articolele proiectului în administrarea articolelor
 {} parts of the network	{} părți ale rețelei
 {} parts were not imported completely	{} articole nu au fost importate complet
