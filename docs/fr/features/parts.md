@@ -212,12 +212,22 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   de son type. *Par défaut* marque la fonction avec laquelle l'article est placé ; sans marque, la variante de symbole
   par défaut est placée, sinon la première fonction. **Définir par défaut** à une variante de symbole retire la marque,
   et une macro du fabricant passe avant toutes. Les fonctions ouvertes d'un appareil sont aussi placées avec leurs
-  symboles ; une variante de symbole seulement quand l'article a été placé dans le projet. Un symbole que le projet n'a
-  pas, ou qui a un autre nombre de points de connexion, n'est pas placé : le symbole intégré le remplace, et le
+  symboles ; une variante de symbole seulement quand l'article a été placé dans le projet. Un symbole que ni le projet
+  ni l'article n'a, ou qui a un autre nombre de points de connexion, n'est pas placé : le symbole intégré le remplace, et le
   contrôle `part_symbols` signale l'article et la fonction. Avant la suppression d'un symbole que des articles nomment,
   l'éditeur de symboles liste ces articles. Les symboles et la marque restent quand l'article est
   importé de nouveau ou mis à jour depuis le serveur d'articles. Colonne CSV `Function symbols` (un tableau JSON des
   clés, `*` devant celle de la fonction par défaut). Commandes : `list_part_functions`, `set_part_function`.
+- **Symboles qui voyagent avec l'article** (onglet *Fonctions*, *Symboles dans l'article*) : un article emporte une copie
+  des symboles de projet qu'il nomme quand il est transféré vers la base d'articles, envoyé au serveur d'articles ou
+  exporté en JSON (*Extras* › *Symboles dans l'export JSON*, activé au départ), et de là dans les dossiers d'articles et
+  leurs fichiers ZIP. **Copier les symboles dans l'article** le fait tout de suite. L'onglet montre de quel symbole et quel
+  jour chaque copie a été faite ; modifier le symbole du projet ne change pas la copie, l'article en reçoit une nouvelle
+  quand il quitte de nouveau le projet. Un projet sans le symbole reçoit la copie avec l'article. S'il a un autre dessin
+  sous la même clé, son symbole reste et la copie vient à côté sous une nouvelle clé ; **Placer l'article avec** prend
+  alors le symbole du projet, ou met la copie à sa place, tant qu'aucun symbole placé ne recevrait d'autres points de
+  connexion. Le CSV, le XML EPLAN et les pages copiées n'emportent pas les dessins. Une copie illisible ou plus grande que
+  tout symbole fait ici est laissée de côté. Commandes : `copy_part_symbols`, `use_part_symbols`.
 - **Variantes de symbole** (onglet *Graphiques*) : les symboles qu'un import EPLAN (EDZ, XML d'articles) a donnés à
   l'article, chacun avec son dessin, sa clé, son type de fonction, son canal API, ses avertissements et ses placements
   non résolus. **Définir par défaut** fait d'une variante la fonction principale, placée quand aucune variante n'est

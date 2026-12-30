@@ -356,6 +356,21 @@ impl Routing {
         self.item(key).filter(|i| i.routed()).map(|i| i.length)
     }
 
+    /// The hoses of the project (`open`: netlist with the terminal sides apart) with the length and
+    /// the bends of their 3D route where they have one from device to device (one to a device that is
+    /// not placed ends at the cable gland), otherwise as [`crate::fluid::hoses`] routes them.
+    pub fn hoses(&self, prj: &Project, open: &Netlist) -> Vec<crate::fluid::Hose> {
+        use crate::fluid::{hoses_by, route, TubeRoute};
+        let tubes: HashMap<&str, &RoutedItem> = self.items.iter().filter(|i| i.kind == RouteKind::Tube && i.routed()).map(|i| (i.key.as_str(), i)).collect();
+        let placed = |p: PinRef| panel::locate(prj, &prj.pages[p.page].symbols[p.sym].tag).is_some();
+        let names = |item: &RoutedItem| item.enclosures.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.as_str()).collect::<Vec<_>>().join(" / ");
+        hoses_by(prj, open, |a, b, key| match tubes.get(key).filter(|_| placed(a) && placed(b)) {
+            // The cut length of the hose adds the allowance, which the length of the item has already.
+            Some(item) => Some(TubeRoute { enclosure: names(item), length: (item.length - 2.0 * prj.fluid.allowance) / 1000.0, bends: item.bends }),
+            None => route(prj, a, b),
+        })
+    }
+
     /// Bundles an item runs in.
     pub fn bundles_of(&self, item: usize) -> Vec<usize> {
         (0..self.bundles.len()).filter(|&b| self.bundles[b].items.contains(&item)).collect()
@@ -1479,7 +1494,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         let label = if h.number.is_empty() { format!("{} – {}", h.from, h.to) } else { h.number.clone() };
         jobs.push(Job {
             kind: RouteKind::Tube,
-            key: format!("hose:{}|{}", h.from, h.to),
+            key: crate::fluid::route_key(&h.from, &h.to),
             label,
             class: Class::Fluid,
             ends,
@@ -2582,9 +2597,11 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         if close_bends && job.kind != RouteKind::Wire && tighter_bends.is_none() {
             problems.push(Problem { level: Level::Warning, message: tr_fmt!("{} {}: bends closer than the bend radius ({} mm)", job.kind.title(), job.label, format!("{radius:.0}")), target: job.target });
         }
-        // A hose with its length set in the schematic must reach along its route.
-        if job.set_length > 0.0 && job.set_length + 0.5 < item.length {
-            let (set, routed) = (format!("{:.2}", job.set_length / 1000.0), format!("{:.2}", item.length / 1000.0));
+        // A hose with its length set in the schematic must reach along its route (the cutting
+        // allowance is added to either).
+        let laid = item.length - 2.0 * prj.fluid.allowance;
+        if job.set_length > 0.0 && job.set_length + 0.5 < laid {
+            let (set, routed) = (format!("{:.2}", job.set_length / 1000.0), format!("{:.2}", laid / 1000.0));
             problems.push(Problem { level: Level::Warning, message: tr_fmt!("Hose {}: length {} m shorter than its 3D route of {} m", job.label, set, routed), target: job.target });
         }
         let step = rules.cut(job.kind).max(1.0);

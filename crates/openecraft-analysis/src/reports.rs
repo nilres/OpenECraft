@@ -83,9 +83,9 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::Climate => climate_report(prj),
         ReportKind::TemperatureRise => openecraft_core::climate::rise::table(prj),
         ReportKind::Marking => marking_report(&openecraft_core::marking::markers(prj, idx, conns)),
-        ReportKind::HoseList => hose_list(prj, open),
+        ReportKind::HoseList => hose_list(prj, open, &an.routing),
         ReportKind::FluidNetlist => fluid_reports::netlist(prj, open),
-        ReportKind::HoseConfiguration => fluid_reports::configuration(prj, open),
+        ReportKind::HoseConfiguration => fluid_reports::configuration(prj, open, &an.routing),
         ReportKind::FluidDeviceGroups => fluid_reports::groups(prj, idx),
         ReportKind::ElectroFluid => fluid_reports::electro_fluid(prj, idx),
         ReportKind::ShortCircuit => electrical_reports::short_circuit(prj, netlist, conns),
@@ -182,7 +182,7 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::TableOfContents => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(toc(&rd.view(&project)))))),
         ReportKind::CableTotals => Some((vec![Rest], Arc::new(|rd: &Reader| Ok(totals::cable_totals(&rd.view(&[Rest])))))),
         ReportKind::FluidDeviceGroups => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::groups(&rd.view(&project), rd.index()))))),
-        ReportKind::HoseConfiguration => Some((vec![Pages, Rest, Open], Arc::new(move |rd: &Reader| Ok(fluid_reports::configuration(&rd.view(&project), rd.open()))))),
+        ReportKind::HoseConfiguration => Some((vec![Pages, Rest, Open, Routing], Arc::new(move |rd: &Reader| Ok(fluid_reports::configuration(&rd.view(&project), rd.open(), rd.routing()))))),
         ReportKind::PanelLegend => Some((vec![Rest, Index], Arc::new(|rd: &Reader| Ok(diagrams::panel_legend(&rd.view(&[Rest]), rd.index()))))),
         // The report forms name the part columns; the layout gives enclosures, rails and ducts, the wiring its ferrules.
         ReportKind::BillOfMaterials => Some((
@@ -232,10 +232,10 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::RevisionOverview => Some((vec![Pages, Rest, Printing], Arc::new(|rd: &Reader| Ok(revision_overview(&rd.view(&[Pages, Rest, Printing])))))),
         // The locations of the hoses count the columns: a scope of its own, as for the connection list.
         ReportKind::HoseList => Some((
-            vec![Pages, Rest, Open],
+            vec![Pages, Rest, Open, Routing],
             Arc::new(move |rd: &Reader| {
                 let prj = rd.view(&project);
-                Ok(openecraft_core::frame::with_column_offsets(&prj, || hose_list(&prj, rd.open())))
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || hose_list(&prj, rd.open(), rd.routing())))
             }),
         )),
         // The lengths come from the virtual wiring or a stored topology.
@@ -356,7 +356,7 @@ fn drilling_pattern(prj: &Project) -> Table {
     t
 }
 
-fn hose_list(prj: &Project, open: &Netlist) -> Table {
+fn hose_list(prj: &Project, open: &Netlist, routing: &openecraft_core::routing3d::Routing) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Hose no."), 0.7),
         (tr_const!("From"), 1.4),
@@ -369,7 +369,7 @@ fn hose_list(prj: &Project, open: &Netlist) -> Table {
     ]);
     t.other_tag_columns = vec![1, 2];
     let mut total = 0.0;
-    for h in openecraft_core::fluid::hoses(prj, open) {
+    for h in routing.hoses(prj, open) {
         total += h.effective_length();
         t.push(hose_cells(prj, &h).into(), Some((h.a.page, prj.pages[h.a.page].symbols[h.a.sym].id)));
     }

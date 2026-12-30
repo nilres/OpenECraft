@@ -52,6 +52,7 @@ Connected: {} {} – {} parts, revision {}, {}	Yhdistetty: {} {} – {} osaa, re
 Connection designations	Yhteysmerkinnät
 Copy report	Kopioi raportti
 Copy screenshot	Kopioi kuvakaappaus
+Copy symbols into the part	Kopioi symbolit osaan
 Corner radius	Kulman säde
 Could not save the screenshot: {}	Kuvakaappausta ei voitu tallentaa: {}
 Create from the 3D model	Luo 3D-mallista
@@ -155,6 +156,7 @@ Parts this part is assembled from; the bill of materials lists them under it	Osa
 Passwords, tokens and projects cross the network unencrypted to http:// servers. Only for tests and closed lab networks.	Salasanat, tunnisteet ja projektit kulkevat verkossa salaamattomina http://-palvelimille. Vain testeihin ja suljettuihin laboratorioverkkoihin.
 Personal access token	Henkilökohtainen käyttöoikeustokeni
 Place by clicking into the view	Sijoita napsauttamalla näkymää
+Place the part with	Osan sijoituksen symboli
 Placing	Sijoittelu
 Plain http:// goes only to this computer; every other server is reached over https://	Tavallinen http:// kulkee vain tälle tietokoneelle; jokainen muu palvelin tavoitetaan https://-yhteydellä
 Prices / other	Hinnat / muut
@@ -211,6 +213,7 @@ Successor {}	Seuraaja {}
 Symbol of the part on installation plans (IEC 60617-11); by its kind: socket outlet, switch, light … from its subgroup	Osan piirrosmerkki asennustasopiirustuksissa (IEC 60617-11); lajin mukaan: pistorasia, kytkin, valaisin … sen alaryhmästä
 Symbol variants	Symbolivariantit
 Symbols already placed stay as they are; another import of the part does not bring the variant back	Jo sijoitetut symbolit pysyvät ennallaan; osan uusi tuonti ei palauta varianttia
+Symbols in the part	Osan symbolit
 Take {} values from the technical data	Ota {} arvoa teknisistä tiedoista
 Technical details	Tekniset tiedot
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D-etunäkymää käytetään kaapin etunäkymässä ja asennuskuvasivuilla, 3D-mallia kaapin 3D-näkymässä. Molemmat sovitetaan asennustietoihin (leveys × korkeus × syvyys).
@@ -220,6 +223,8 @@ The address of the server and your settings are kept in your user folder on this
 The archived copy needs a web address (http, https)	Arkistoitu kopio tarvitsee verkko-osoitteen (http, https)
 The base part is not in this parts list	Perusosa ei ole tässä osaluettelossa
 The base part, whose file keeps this part with only what differs. Where a field is that of the base, it follows the base.	Perusosa, jonka tiedosto säilyttää tästä osasta vain sen, mikä poikkeaa. Kenttä, joka on sama kuin perusosan, seuraa perusosaa.
+The copy, as a further symbol	Kopio lisäsymbolina
+The copy, in place of the symbol of the project	Kopio projektin symbolin tilalle
 The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	Piirustus ({} × {} mm) poikkeaa asennustiedoista ({} × {} mm); se venytetään asennustietoihin.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	Editori muodostaa yhteyden vain määrittämiisi palvelimiin: osapalvelimet, projektipalvelimet, EPLAN Data Portal ja Autodesk Vault saavat pyyntösi, kirjautumisesi ja sen, mitä tallennat niihin. Niiden ylläpitäjillä on omat tietosuojaselosteensa.
 The file does not hold exactly one window macro	Tiedosto ei sisällä täsmälleen yhtä ikkunamakroa
@@ -230,6 +235,7 @@ The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it i
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	Ainoa poikkeus on esiasetettu osapalvelin: OpenECraft-projektin julkinen osapalvelin, https://parts-server.openecraft.org, vastaanottaa pyyntösi ja laitteesi IP-osoitteen, kun ohjelma muodostaa siihen yhteyden. Anna toisen osapalvelimen osoite käyttääksesi sitä sen sijaan.
 The part does not work without it: selecting the part for a device adds it, and the project check reports a device that lacks it	Osa ei toimi ilman sitä: osan valitseminen laitteelle lisää sen, ja projektin tarkistus ilmoittaa laitteesta, jolta se puuttuu
 The part is placed with this function. Without a mark it is placed with its default symbol variant or its first function. Click again to take the mark away.	Osa sijoitetaan tällä toiminnolla. Ilman merkintää se sijoitetaan oletussymbolivariantillaan tai ensimmäisellä toiminnollaan. Poista merkintä napsauttamalla uudelleen.
+The part takes the project symbols its functions name along into other projects. A later change of the project symbol does not change the copy.	Osa vie muihin projekteihin mukanaan projektin symbolit, jotka sen toiminnot nimeävät. Projektin symbolin myöhempi muutos ei muuta kopiota.
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Osien hallinta ei aseta evästeitä. Se säilyttää palvelimen osoitteen ja asetuksesi selaimesi tallennustilassa; selaimen sivustotietojen tyhjentäminen poistaa ne. Käyttöoikeustokenia ja salasanaasi ei tallenneta.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Osien hallinta ei käytä seurantaa eikä analytiikkaa; OpenECraftin tekijöille ei lähetetä mitään.
 The parts server has no library {} yet	Osapalvelimella ei ole vielä kirjastoa {}
@@ -238,6 +244,7 @@ The report includes the version, the system and counts of what the open project 
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Kuvakaappausta ei liitetä itsestään: kopioi tai tallenna se ja lisää se sitten GitHubin issue-lomakkeeseen.
 The short name is missing.	Lyhyt nimi puuttuu.
 The successor is not in this parts list	Seuraaja ei ole tässä osaluettelossa
+The symbol of the project	Projektin symboli
 The symbol the function is placed with; by its kind: the built-in one	Symboli, jolla toiminto sijoitetaan; lajin mukaan: sisäänrakennettu
 The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	Osan EPLAN-makron symbolit. Tässä asetettu tai poistettu säilyy, kun osa tuodaan uudelleen.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Verkkoeditori ei aseta evästeitä. Se säilyttää asetuksesi ja työsi palauttamiseen tarvittavat tiedot selaimesi tallennustilassa; selaimen sivustotietojen tyhjentäminen poistaa ne.
@@ -275,6 +282,7 @@ Wall mounting	Seinäasennus
 What did you do just before the problem? A short list is enough	Mitä teit juuri ennen ongelmaa? Lyhyt luettelo riittää
 What did you expect to see?	Mitä odotit näkeväsi?
 What happened?	Mitä tapahtui?
+When the project has another drawing of the symbol than the part	Kun projektissa on symbolista eri piirros kuin osassa
 Where the accessory sits on the part it fits, in the panel layout and the 3D view	Missä lisävaruste on siinä osassa, johon se sopii, kaappiasettelussa ja 3D-näkymässä
 Where the cutouts are: the centre from the middle of the front view (x to the right, y down), the turn counter-clockwise.	Aukkojen sijainti: keskipiste etunäkymän keskeltä (x oikealle, y alas), kierto vastapäivään.
 Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template.	Missä johdot liitetään kaappiasennuksessa: nimitys kuten toimintomallissa, sijainti etunäkymässä (x vasemmalta, y ylhäältä, z asennuspinnan yläpuolella) ja suunta, johon johto lähtee. Osat, joilla ei ole omia liitäntäpisteitä, saavat ne toimintomallista.
@@ -329,6 +337,8 @@ up to {} mm²	enintään {} mm²
 {}, {} wires per connection point	{}, {} johtoa liitäntäpistettä kohti
 {}: 2D front view with {} elements assigned to {}	{}: 2D-etunäkymä, jossa {} elementtiä, määritetty kohteeseen {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-malli, jossa {} kolmiota ({} × {} × {} mm), määritetty kohteeseen {}
+{}: copied from project symbol {}	{}: kopioitu projektin symbolista {}
+{}: copied from project symbol {} on {}	{}: kopioitu projektin symbolista {}, päivä: {}
 {}: light distribution with {} lm assigned to {}	{}: valonjako, {} lm, liitetty osaan {}
 {}: macro {} assigned to {}	{}: makro {} liitetty kohteeseen {}
 {}: mounting plate of {} × {} mm for {}	{}: asennuslevy {} × {} mm kohteelle {}

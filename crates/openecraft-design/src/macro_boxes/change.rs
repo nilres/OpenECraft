@@ -730,7 +730,7 @@ impl<'a> Change<'a> {
     fn write_devices(&mut self, prj: &mut Project) {
         for part in self.is.parts.iter() {
             if !prj.parts.iter().any(|p| p.number == part.number) {
-                prj.parts.push(part.clone());
+                crate::model::part_symbols::add_part(prj, part.clone());
             }
         }
         let mut done: BTreeSet<String> = BTreeSet::new();
