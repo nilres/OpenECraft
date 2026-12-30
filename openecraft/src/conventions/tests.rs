@@ -2347,3 +2347,50 @@ fn writes_a_project_file(code: &str) -> bool {
     const CALLS: [&str; 17] = ["fs::write(", " write(", "write_atomic(", "save_file(", "FolderStore::create", "FolderStore::save_to(", "FolderStore::replace_at(", ".checked_json()", "write_copy(", "copy_into(", "layout::reorganize(", "merge_file(", "repair::plan(", ".apply_on_disk(", ".apply_to_file(", "output_to_file(", "places::set_setting_level("];
     !code.contains("fn ") && CALLS.iter().any(|c| code.contains(c))
 }
+
+/// Files outside the model that ask for the IEC symbol of a key without the project: the letter codes, of shipped
+/// symbols only (a copy gets its class when it is made), and an example that looks for a device it has just drawn.
+const SYMBOLS_WITHOUT_PROJECT: &[&str] = &["crates/openecraft-core/src/sample/metering.rs", "crates/openecraft-design/src/letter_codes.rs"];
+
+/// The line asks for a symbol by the key it is placed with: a copy of it in the project has another key.
+fn compares_symbol_keys(line: &str) -> bool {
+    let code = line.trim_start();
+    let named = |start: &str| code.match_indices(start).any(|(i, _)| !code[i + start.len()..].starts_with("user:"));
+    !code.starts_with("//")
+        && (code.contains("iec_equivalent(")
+            || named(".sym == \"")
+            || named(".sym != \"")
+            || named(".sym.starts_with(\"")
+            || code.contains("(&s.sym.as_str())")
+            || code.contains("matches!(s.sym.as_str(),")
+            || code.contains("match s.sym.as_str()"))
+}
+
+/// What a device is comes from `Project::origin_symbol`, which follows the copies a project has of the shipped symbols:
+/// a comparison with the key alone takes a copied symbol for something else (#2627).
+#[test]
+fn symbols_are_told_by_what_they_are_copies_of() {
+    let compares = |text: &str| text.lines().any(compares_symbol_keys);
+    let found: Vec<String> = all_rust_files()
+        .iter()
+        .filter(|f| !is_test_file(f) && !display(f).starts_with("crates/openecraft-model/"))
+        .flat_map(|f| {
+            let name = display(f);
+            let text = std::fs::read_to_string(f).unwrap();
+            text.lines().enumerate().filter(|(_, l)| compares_symbol_keys(l)).map(|(i, _)| format!("{name}:{}", i + 1)).collect::<Vec<_>>()
+        })
+        .filter(|at| !SYMBOLS_WITHOUT_PROJECT.iter().any(|n| at.starts_with(n)))
+        .collect();
+    assert_pins_in_use(SYMBOLS_WITHOUT_PROJECT, compares);
+    assert!(found.is_empty(), "ask Project::origin_symbol for what a symbol is, in:\n{}", found.join("\n"));
+}
+
+#[test]
+fn the_symbol_guard_finds_comparisons_with_a_key() {
+    for bad in ["if s.sym == \"lamp\" {", "matches!(s.sym.as_str(), \"jbox\" | \"jbox3\")", "let key = symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym);", ".any(|s| s.sym.starts_with(\"plcbox\"))"] {
+        assert!(compares_symbol_keys(bad), "{bad}");
+    }
+    for good in ["// s.sym == \"lamp\"", "prj.origin_symbol(&s.sym) == \"lamp\"", "s.sym.starts_with(\"user:ema:\")", "s.sym == key"] {
+        assert!(!compares_symbol_keys(good), "{good}");
+    }
+}
