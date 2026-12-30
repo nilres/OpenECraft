@@ -117,6 +117,7 @@ A row per element of	每个元素一行，元素来自
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	场景会操作设备、等待时间经过并说明预期结果；项目检查会运行每个场景。
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	当前页之后的原理图页 3.1、3.2 …，重新编号时保持为子页
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	为每个具有宏且尚未在原理图中的已规划设备生成一个原理图页（所选规划段，否则全部）
+A search also finds the entries of hidden sections.	搜索也会找到隐藏分区中的条目。
 A set of each object, such as connection_points or device_parts; empty: a row per object	每个对象的集合，如 connection_points 或 device_parts；留空：每个对象一行
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	分隔机柜的板：在 3D 视图中单击侧壁、顶板或底板（或当前显示的面），将其平行放置，然后拖动夹点移动
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	拆分项目（.oecp）是一个文件夹，每个页面、设备、部件和嵌入文件各有一个小文件，用于 git 等版本控制：文件 › 另存为拆分项目。
@@ -1893,10 +1894,12 @@ Nothing left in this list.	此列表中没有剩余项。
 Nothing to send: the target has every library item of the project as it is.	没有可发送的内容：目标中已有项目的所有库条目，且内容相同。
 Nothing to show	无可显示内容
 Nothing to show.	没有可显示的内容。
+Nothing to show: the other sections are hidden.	没有可显示的内容：其他分区已隐藏。
 Number contacts automatically (13/14, 21/22 …)	自动为触点编号（13/14、21/22 …）
 Number cores	为芯线编号
 Number devices	为设备编号
 Number of points	点数
+Number of recently used entries	最近使用条目的数量
 Number prefix	编号前缀
 Number wires	为导线编号
 Numbering	编号
@@ -2621,6 +2624,7 @@ Section properties	分节属性
 Section properties…	分节属性…
 Section {} is now section {}	分节 {} 现在是分节 {}
 Section, exploded view and dimensions below belong to view 1.	下方的截面、分解视图和尺寸属于视图 1。
+Sections and favorites	分区和收藏
 Sector	扇形
 See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
@@ -2701,6 +2705,7 @@ Shortest profile	最短型材
 Show	显示
 Show a row of buttons for the view settings at the top of the 3D view	在 3D 视图顶部显示一排视图设置按钮
 Show all enclosures side by side at their places in the room	在房间中各自的位置并排显示所有机柜
+Show all sections	显示所有分区
 Show as list	以列表显示
 Show as tiles	以图块显示
 Show connection point designations	显示连接点标识

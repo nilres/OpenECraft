@@ -561,3 +561,15 @@ fn a_retired_symbol_is_not_offered_also_by_its_exact_name() {
     prj.symbols[0].retired = false;
     assert!(shown(&prj, "Valve block").contains(&keys[0]), "offered again");
 }
+
+/// #2566: the sections and the number of recently used entries are kept, and what an older version stored shows all.
+#[test]
+fn the_choice_of_the_sections_is_stored_and_an_older_storage_shows_all() {
+    let old: InsertCenter = serde_json::from_str(r#"{"favorites":["symbol:coil"],"recent":["symbol:no"],"tiles":true}"#).unwrap();
+    assert!(SECTIONS.iter().all(|(key, _)| old.shows(key)) && old.recent_shown() == RECENT);
+    let mut ic = InsertCenter { recent_shown: Some(3), ..old };
+    ic.hidden.insert("macros".into());
+    let stored: InsertCenter = serde_json::from_str(&serde_json::to_string(&ic).unwrap()).unwrap();
+    assert_eq!((stored.shows("macros"), stored.shows("symbols"), stored.recent_shown()), (false, true, 3));
+    assert_eq!(InsertCenter { recent_shown: Some(0), ..Default::default() }.recent_shown(), 1);
+}

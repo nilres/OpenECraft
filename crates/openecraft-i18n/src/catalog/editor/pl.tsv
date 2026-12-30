@@ -118,6 +118,7 @@ A row per element of	Wiersz na element zbioru
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Scenariusz przełącza urządzenia, pozwala upływać czasowi i określa, czego się oczekuje; kontrola projektu odtwarza każdy scenariusz.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Strona schematu 3.1, 3.2, … za bieżącą stroną, zachowywana jako podstrona przy przenumerowywaniu
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Strona schematu dla każdego zaplanowanego urządzenia z makrem, którego jeszcze nie ma na schemacie (wybrany segment, w przeciwnym razie wszystkie)
+A search also finds the entries of hidden sections.	Wyszukiwanie znajduje także wpisy ukrytych sekcji.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Zbiór każdego obiektu, np. connection_points lub device_parts; puste: wiersz na obiekt
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Blacha dzieląca szafę: kliknij ścianę, dach lub dno w widoku 3D (albo pokazaną powierzchnię), aby umieścić ją równolegle, a potem przeciągnij uchwyty, aby ją przesunąć
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Projekt podzielony (.oecp) to folder z jednym małym plikiem na stronę, urządzenie, artykuł i osadzony plik, dla kontroli wersji takiej jak git: Plik › Zapisz jako projekt podzielony.
@@ -1956,10 +1957,12 @@ Nothing left in this list.	Na tej liście nic nie pozostało.
 Nothing to send: the target has every library item of the project as it is.	Nie ma nic do wysłania: miejsce docelowe ma każdy element biblioteki projektu w obecnym stanie.
 Nothing to show	Brak danych do wyświetlenia
 Nothing to show.	Brak danych do wyświetlenia.
+Nothing to show: the other sections are hidden.	Nie ma nic do pokazania: pozostałe sekcje są ukryte.
 Number contacts automatically (13/14, 21/22 …)	Numeruj styki automatycznie (13/14, 21/22 …)
 Number cores	Numeruj żyły
 Number devices	Numeruj urządzenia
 Number of points	Liczba punktów
+Number of recently used entries	Liczba ostatnio używanych wpisów
 Number prefix	Prefiks numeru
 Number wires	Numeruj przewody
 Number within the section if the target is in the same section	Numer w sekcji, jeśli cel jest w tej samej sekcji
@@ -2712,6 +2715,7 @@ Section properties	Właściwości sekcji
 Section properties…	Właściwości sekcji…
 Section {} is now section {}	Sekcja {} jest teraz sekcją {}
 Section, exploded view and dimensions below belong to view 1.	Przekrój, widok rozstrzelony i wymiary poniżej należą do widoku 1.
+Sections and favorites	Sekcje i ulubione
 Sector	Wycinek
 See-through PV modules	Przezroczyste moduły PV
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Widok od strony styku; kolory to kolory przewodów i żył kabla na pinach.
@@ -2796,6 +2800,7 @@ Shortest profile	Najkrótszy profil
 Show	Pokaż
 Show a row of buttons for the view settings at the top of the 3D view	Pokaż rząd przycisków ustawień widoku u góry widoku 3D
 Show all enclosures side by side at their places in the room	Pokaż wszystkie obudowy obok siebie w ich miejscach w pomieszczeniu
+Show all sections	Pokaż wszystkie sekcje
 Show as list	Pokaż jako listę
 Show as tiles	Pokaż jako kafelki
 Show connection point designations	Pokaż oznaczenia punktów połączeń

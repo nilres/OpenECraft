@@ -6,7 +6,7 @@
 use super::*;
 use super::edit_copy;
 use crate::editor::{symbol_icon, PlacePayload};
-use crate::insert_center::{CatalogCache, CatalogNode, Entry, InsertCenter};
+use crate::insert_center::{CatalogCache, CatalogNode, Entry, InsertCenter, RECENT, SECTIONS};
 use openecraft_core::item_number::ItemNumber;
 use openecraft_core::macro_class::MacroClassExt;
 use openecraft_core::macros::{self, Macro, MacroKind, MacroLibrary};
@@ -426,8 +426,26 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
     let mut pick: Option<Pick> = None;
     openecraft_ui::ui_kit::toolbar(ui, |ui| {
         openecraft_ui::ui_kit::row_from_right(ui, |ui| {
-            let r = icons::button(ui, Icon::Dots, tr("Favorites"));
-            egui::Popup::menu(&r).show(|ui| {
+            let r = icons::button(ui, Icon::Dots, tr("Sections and favorites"));
+            egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+                for (key, title) in SECTIONS {
+                    let mut on = st.center.shows(key);
+                    if ui.checkbox(&mut on, tr(title)).on_hover_text(tr("A search also finds the entries of hidden sections.")).changed() {
+                        if on {
+                            st.center.hidden.remove(key);
+                        } else {
+                            st.center.hidden.insert(key.into());
+                        }
+                    }
+                }
+                ui.horizontal(|ui| {
+                    let label = ui.label(tr("Number of recently used entries"));
+                    let mut count = st.center.recent_shown();
+                    if ui.add(egui::DragValue::new(&mut count).range(1..=RECENT).clamp_existing_to_range(false)).labelled_by(label.id).changed() {
+                        st.center.recent_shown = Some(count);
+                    }
+                });
+                ui.separator();
                 if ui.button(tr("Export favorites…")).clicked() {
                     out.export = Some(st.center.favorites_json());
                     ui.close();
@@ -450,42 +468,56 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
     });
     let entries = Entries { prj: &session.prj, macro_lib, parts_db, center: st.center, placing };
     let searching = !entries.center.query.trim().is_empty();
+    // A search looks through all sections; a hidden one is shown while it has something found.
+    let shows = |key: &str, found: usize| entries.center.shows(key) || searching && found > 0;
+    let (mut empty, mut show_all) = (true, false);
     egui::ScrollArea::vertical().id_salt("insert_center").auto_shrink([false, false]).show(ui, |ui| {
         if !searching {
-            for (title, list, moves) in [(tr("Favorites"), entries.center.shown_favorites(|e| entries.offered(e) && entries.entry_texts(e).is_some()), Moves::Favorites), (tr("Recently used"), entries.center.recent().into_iter().filter(|e| entries.offered(e)).collect(), Moves::None)] {
-                if list.is_empty() {
+            let resolves = |e: &Entry| entries.offered(e) && entries.entry_texts(e).is_some();
+            let favorites = entries.center.shown_favorites(resolves);
+            let recent: Vec<Entry> = entries.center.recent().into_iter().filter(resolves).take(entries.center.recent_shown()).collect();
+            for (key, title, list, moves) in [("favorites", tr("Favorites"), favorites, Moves::Favorites), ("recent", tr("Recently used"), recent, Moves::None)] {
+                if list.is_empty() || !entries.center.shows(key) {
                     continue;
                 }
-                openecraft_ui::ui_kit::card(ui, |ui| {
-                    openecraft_ui::ui_kit::card_header(ui, title);
+                empty = false;
+                egui::CollapsingHeader::new(RichText::new(title).strong()).id_salt(("ic_section", key)).default_open(true).show(ui, |ui| {
                     entries.entry_tiles(ui, list.len(), |i| &list[i], moves, &mut pick);
                 });
-                ui.add_space(6.0);
             }
         }
         // Symbols: the user's libraries, then the built-in symbols by their item numbers.
-        let groups = st.catalog.get(&session.prj, parts_db, entries.center);
-        egui::CollapsingHeader::new(RichText::new(tr("Symbols")).strong()).id_salt("ic_symbols").default_open(true).open(searching.then_some(true)).show(ui, |ui| {
-            for node in groups.iter() {
-                entries.catalog_node(ui, node, &[], searching, &mut pick);
+        if searching || entries.center.shows("symbols") {
+            let groups = st.catalog.get(&session.prj, parts_db, entries.center);
+            if shows("symbols", groups.len()) {
+                empty = false;
+                egui::CollapsingHeader::new(RichText::new(tr("Symbols")).strong()).id_salt("ic_symbols").default_open(true).open(searching.then_some(true)).show(ui, |ui| {
+                    for node in groups.iter() {
+                        entries.catalog_node(ui, node, &[], searching, &mut pick);
+                    }
+                });
             }
-        });
+        }
         // Macros of the project and of the macro library by their category paths.
         let macros = st.catalog.macros(&macros::available(&session.prj, macro_lib), entries.center);
         let count = macros.count;
-        egui::CollapsingHeader::new(RichText::new(tr_fmt!("Macros ({})", count)).strong()).id_salt("ic_macros").open(searching.then_some(count > 0)).show(ui, |ui| {
-            for node in &macros.children {
-                entries.catalog_node(ui, node, &[], searching, &mut pick);
-            }
-            entries.numbered_rows(ui, &macros.items, &[], &mut pick);
-            if count == 0 {
-                ui.weak(tr("(no entries)"));
-            }
-        });
+        if shows("macros", count) {
+            empty = false;
+            egui::CollapsingHeader::new(RichText::new(tr_fmt!("Macros ({})", count)).strong()).id_salt("ic_macros").open(searching.then_some(count > 0)).show(ui, |ui| {
+                for node in &macros.children {
+                    entries.catalog_node(ui, node, &[], searching, &mut pick);
+                }
+                entries.numbered_rows(ui, &macros.items, &[], &mut pick);
+                if count == 0 {
+                    ui.weak(tr("(no entries)"));
+                }
+            });
+        }
         // Devices: parts with function templates (the first function is placed).
         let mut devices: Vec<Entry> = Vec::new();
         let mut found = 0;
-        for p in session.prj.parts.iter().chain(parts_db.summaries().iter()) {
+        let listed = searching || entries.center.shows("devices");
+        for p in session.prj.parts.iter().chain(parts_db.summaries().iter()).filter(|_| listed) {
             if p.functions.is_empty() && !p.has_eplan_representations() {
                 continue;
             }
@@ -500,11 +532,15 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
                 }
             }
         }
-        egui::CollapsingHeader::new(RichText::new(tr_fmt!("Devices ({})", found)).strong())
-            .id_salt("ic_devices").default_open(true)
-            .open(searching.then_some(!devices.is_empty()))
-            .show(ui, |ui| {
-                ui.weak(tr("Parts with functions: the device gets the part, its first function is placed."));
+        // Hidden, the section still offers the representations of a part chosen in the favorites or a search.
+        if shows("devices", found) || entries.center.variant_part.is_some() {
+            empty = false;
+            let title = if listed { tr_fmt!("Devices ({})", found) } else { tr("Devices").to_string() };
+            let header = egui::CollapsingHeader::new(RichText::new(title).strong()).id_salt("ic_devices").default_open(true).open(searching.then_some(!devices.is_empty()));
+            header.show(ui, |ui| {
+                if listed {
+                    ui.weak(tr("Parts with functions: the device gets the part, its first function is placed."));
+                }
                 entries.entry_rows(ui, &devices, &mut pick);
                 if let Some(part) = entries.center.variant_part.as_ref().and_then(|n| parts::lookup(&session.prj, Some(parts_db), n)) {
                     ui.separator();
@@ -551,14 +587,15 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
                     ui.colored_label(crate::style::warning(), tr_fmt!("{} of {} devices shown – refine the search", devices.len(), found));
                 }
             });
+        }
         // Unplaced functions of the project.
         st.unplaced.show(ui.ctx(), session, parts_db);
         let unplaced: Vec<_> = st.unplaced.entries()
             .filter(|u| !searching || entries.center.matches(&[&u.tag, &u.title, &u.label])).collect();
-        egui::CollapsingHeader::new(RichText::new(tr_fmt!("Unplaced ({})", unplaced.len())).strong())
-            .id_salt("ic_unplaced")
-            .open(searching.then_some(!unplaced.is_empty()))
-            .show(ui, |ui| {
+        if shows("unplaced", unplaced.len()) {
+            empty = false;
+            let header = egui::CollapsingHeader::new(RichText::new(tr_fmt!("Unplaced ({})", unplaced.len())).strong()).id_salt("ic_unplaced").open(searching.then_some(!unplaced.is_empty()));
+            header.show(ui, |ui| {
                 ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
                 visible_rows(ui, ui.spacing().interact_size.y, unplaced.len(), |ui, index| {
                     let u = unplaced[index];
@@ -569,7 +606,15 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
                     }
                 });
             });
+        }
+        if empty {
+            ui.weak(if searching { tr("(no entries)") } else { tr("Nothing to show: the other sections are hidden.") });
+            show_all = !searching && ui.button(tr("Show all sections")).clicked();
+        }
     });
+    if show_all {
+        st.center.hidden.clear();
+    }
     // The favorites are the pane's own.
     match pick {
         Some(Pick::Favorite(e)) => st.center.toggle_favorite(&e),

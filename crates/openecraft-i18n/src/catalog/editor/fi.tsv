@@ -178,6 +178,7 @@ A scan or drawing under a level, its scale and the rooms found in it	Skannaus ta
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Skenaario käyttää laitteita, antaa ajan kulua ja kertoo, mitä odotetaan; projektin tarkistus toistaa jokaisen skenaarion.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Piirikaaviosivu 3.1, 3.2, … nykyisen sivun jälkeen, säilyy alasivuna uudelleennumeroinnissa
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Piirikaaviosivu jokaiselle makrolliselle suunnitellulle laitteelle, joka ei vielä ole piirikaaviossa (valittu segmentti, muuten kaikki)
+A search also finds the entries of hidden sections.	Haku löytää myös piilotettujen osioiden kohteet.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Jokaisen kohteen joukko, esimerkiksi connection_points tai device_parts; tyhjä: rivi kohdetta kohti
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Kaapin jakava levy: napsauta 3D-näkymässä seinää, kattoa tai pohjaa (tai näytettyä pintaa), niin levy sijoitetaan sen suuntaisesti; siirrä sitä sitten vetämällä kahvoista
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Jaettu projekti (.oecp) on kansio, jossa on pieni tiedosto jokaista sivua, laitetta, nimikettä ja upotettua tiedostoa kohti, versionhallintaa kuten gitiä varten: Tiedosto › Tallenna jaettuna projektina.
@@ -2520,11 +2521,13 @@ Nothing left in this list.	Tässä luettelossa ei ole enää mitään.
 Nothing to send: the target has every library item of the project as it is.	Ei lähetettävää: kohdekansiossa on projektin jokainen kirjastokohde sellaisenaan.
 Nothing to show	Ei näytettävää
 Nothing to show.	Ei näytettävää.
+Nothing to show: the other sections are hidden.	Ei näytettävää: muut osiot on piilotettu.
 Nothing to synchronize: the library of the project is up to date.	Ei synkronoitavaa: projektin kirjasto on ajan tasalla.
 Number contacts automatically (13/14, 21/22 …)	Numeroi koskettimet automaattisesti (13/14, 21/22 …)
 Number cores	Numeroi johtimet
 Number devices	Numeroi laitteet
 Number of points	Pisteiden määrä
+Number of recently used entries	Viimeksi käytettyjen kohteiden määrä
 Number prefix	Numeron etuliite
 Number the rows as rungs	Numeroi rivit askelmina
 Number wires	Numeroi johdot
@@ -3465,6 +3468,7 @@ Section properties…	Osion ominaisuudet…
 Section view on or off	Leikkausnäkymä päälle tai pois
 Section {} is now section {}	Osio {} on nyt osio {}
 Section, exploded view and dimensions below belong to view 1.	Alla oleva leikkaus, räjäytyskuva ja mitat kuuluvat näkymään 1.
+Sections and favorites	Osiot ja suosikit
 Sector	Sektori
 See through the walls and floors of the rooms in the 3D view: the flush-mounted lines in them are seen	Näe tilojen seinien ja lattioiden läpi 3D-näkymässä: niissä olevat uppoasennetut johdot tulevat näkyviin
 See-through PV modules	Läpinäkyvät aurinkopaneelit
@@ -3566,6 +3570,7 @@ Shortest profile	Lyhyin profiili
 Show	Näytä
 Show a row of buttons for the view settings at the top of the 3D view	Näytä näkymäasetusten painikerivi 3D-näkymän yläreunassa
 Show all enclosures side by side at their places in the room	Näytä kaikki kotelot vierekkäin paikoillaan huoneessa
+Show all sections	Näytä kaikki osiot
 Show and equip this face	Näytä ja kalusta tämä pinta
 Show as list	Näytä luettelona
 Show as tiles	Näytä ruutuina

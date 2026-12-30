@@ -119,6 +119,7 @@ A row per element of	Egy sor a következő minden elemére:
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	A forgatókönyv készülékeket működtet, időt hagy eltelni, és megadja, mi az elvárt; a projektellenőrzés minden forgatókönyvet lejátszik.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Egy 3.1, 3.2, … kapcsolásirajz-oldal az aktuális oldal után, amely újraszámozáskor aloldal marad
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Makróval rendelkező, a kapcsolási rajzon még nem szereplő tervezett készülékenként egy kapcsolásirajz-oldal (a kijelölt szegmens, különben mind)
+A search also finds the entries of hidden sections.	A keresés a rejtett szakaszok bejegyzéseit is megtalálja.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Minden objektum egy halmaza, például connection_points vagy device_parts; üres: egy sor objektumonként
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	A szekrényt felosztó lemez: kattintson a 3D nézetben egy falra, a tetőre vagy a fenékre (vagy a megjelenített felületre), hogy azzal párhuzamosan kerüljön be, majd a fogantyúk húzásával mozgassa
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	A felosztott projekt (.oecp) egy mappa, amely oldalanként, készülékenként, cikkenként és beágyazott fájlonként egy kis fájlt tartalmaz, verziókezeléshez, például githez: Fájl › Mentés felosztott projektként.
@@ -1960,10 +1961,12 @@ Nothing left in this list.	Ebben a listában nem maradt semmi.
 Nothing to send: the target has every library item of the project as it is.	Nincs mit küldeni: a cél a projekt minden könyvtárelemét úgy tartalmazza, ahogy van.
 Nothing to show	Nincs megjeleníthető elem
 Nothing to show.	Nincs megjeleníthető elem.
+Nothing to show: the other sections are hidden.	Nincs mit megjeleníteni: a többi szakasz rejtett.
 Number contacts automatically (13/14, 21/22 …)	Érintkezők automatikus számozása (13/14, 21/22 …)
 Number cores	Erek számozása
 Number devices	Készülékek számozása
 Number of points	Pontok száma
+Number of recently used entries	Legutóbb használt bejegyzések száma
 Number prefix	Számelőtag
 Number wires	Vezetékek számozása
 Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
@@ -2716,6 +2719,7 @@ Section properties	Szakasz tulajdonságai
 Section properties…	Szakasz tulajdonságai…
 Section {} is now section {}	A(z) {} szakasz most a(z) {} szakasz
 Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet, robbantott nézet és méretek az 1. nézethez tartoznak.
+Sections and favorites	Szakaszok és kedvencek
 Sector	Körcikk
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
@@ -2800,6 +2804,7 @@ Shortest profile	Legrövidebb profil
 Show	Megjelenítés
 Show a row of buttons for the view settings at the top of the 3D view	Gombsor megjelenítése a nézetbeállításokhoz a 3D nézet tetején
 Show all enclosures side by side at their places in the room	Az összes szekrény megjelenítése egymás mellett, a helyiségben elfoglalt helyükön
+Show all sections	Összes szakasz megjelenítése
 Show as list	Megjelenítés listaként
 Show as tiles	Megjelenítés csempékként
 Show connection point designations	Csatlakozásmegnevezések megjelenítése

@@ -118,6 +118,7 @@ A row per element of	En række pr. element i
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Et scenarie betjener enheder, lader tiden gå og angiver, hvad der forventes; projektkontrollen afspiller hvert scenarie.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	En diagramside 3.1, 3.2, … efter den aktuelle side, som bevares som underside ved omnummerering
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	En diagramside pr. planlagt enhed med en makro, der endnu ikke er i diagrammet (valgt segment, ellers alle)
+A search also finds the entries of hidden sections.	En søgning finder også posterne i skjulte afsnit.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Et sæt af hvert objekt, f.eks. connection_points eller device_parts; tomt: en række pr. objekt
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Plade, der deler skabet: klik på en væg, taget eller bunden i 3D-visningen (eller på den viste flade) for at placere den parallelt med den, og træk derefter i håndtagene for at flytte den
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Et opdelt projekt (.oecp) er en mappe med en lille fil pr. side, komponent, artikel og indlejret fil, til versionsstyring som git: Filer › Gem som opdelt projekt.
@@ -1955,10 +1956,12 @@ Nothing left in this list.	Der er intet tilbage i denne liste.
 Nothing to send: the target has every library item of the project as it is.	Intet at sende: målet har hvert bibliotekselement i projektet, som det er.
 Nothing to show	Intet at vise
 Nothing to show.	Intet at vise.
+Nothing to show: the other sections are hidden.	Intet at vise: de andre afsnit er skjult.
 Number contacts automatically (13/14, 21/22 …)	Nummerér kontakter automatisk (13/14, 21/22 …)
 Number cores	Nummerér ledere
 Number devices	Nummerér enheder
 Number of points	Antal punkter
+Number of recently used entries	Antal senest brugte poster
 Number prefix	Nummerpræfiks
 Number wires	Nummerér ledninger
 Number within the section if the target is in the same section	Nummer i afsnittet, hvis målet er i samme afsnit
@@ -2711,6 +2714,7 @@ Section properties	Afsnitsegenskaber
 Section properties…	Afsnitsegenskaber…
 Section {} is now section {}	Afsnit {} er nu afsnit {}
 Section, exploded view and dimensions below belong to view 1.	Snit, sprængt visning og mål nedenfor hører til visning 1.
+Sections and favorites	Afsnit og favoritter
 Sector	Cirkeludsnit
 See-through PV modules	Gennemsigtige solcellemoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Set mod stiksiderne; farverne er ledernes og kabellederes ved benene.
@@ -2795,6 +2799,7 @@ Shortest profile	Korteste profil
 Show	Vis
 Show a row of buttons for the view settings at the top of the 3D view	Vis en række knapper til visningsindstillingerne øverst i 3D-visningen
 Show all enclosures side by side at their places in the room	Vis alle kapslinger side om side på deres pladser i rummet
+Show all sections	Vis alle afsnit
 Show as list	Vis som liste
 Show as tiles	Vis som felter
 Show connection point designations	Vis tilslutningsbetegnelser

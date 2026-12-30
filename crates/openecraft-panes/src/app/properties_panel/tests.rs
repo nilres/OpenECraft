@@ -138,18 +138,7 @@ fn a_further_placement_is_listed_with_the_name_of_its_function() {
 
 /// Clicks the icon button whose name begins with `label`.
 fn click_icon(ctx: &egui::Context, label: &str, kit: &mut PropertiesKit) -> PropertiesOut {
-    ctx.enable_accesskit();
-    frame(ctx, Vec::new(), &mut |ui| pane(kit, ui));
-    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 900.0))), ..Default::default() };
-    let mut out = ctx.run_ui(input, |ui| _ = pane(kit, ui));
-    out.textures_delta.clear();
-    let nodes = out.platform_output.accesskit_update.iter().flat_map(|u| u.nodes.iter());
-    let at = nodes.filter(|(_, n)| n.label().is_some_and(|l| l.starts_with(label))).find_map(|(_, n)| n.bounds()).unwrap_or_else(|| panic!("no button {label}"));
-    let pos = egui::pos2(((at.x0 + at.x1) / 2.0) as f32, ((at.y0 + at.y1) / 2.0) as f32);
-    let event = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
-    frame(ctx, vec![egui::Event::PointerMoved(pos)], &mut |ui| pane(kit, ui));
-    frame(ctx, vec![event(true)], &mut |ui| pane(kit, ui));
-    frame(ctx, vec![event(false)], &mut |ui| pane(kit, ui)).0
+    super::super::testkit::click_icon(ctx, label, &mut |ui| pane(kit, ui))
 }
 
 #[test]

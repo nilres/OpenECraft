@@ -189,6 +189,7 @@ A scan or drawing under a level, its scale and the rooms found in it	Ein Scan od
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Ein Szenario betätigt Betriebsmittel, lässt Zeit vergehen und sagt, was erwartet wird; die Projektprüfung spielt jedes Szenario ab.	Un scénario actionne des appareils, laisse passer du temps et dit ce qui est attendu ; la vérification du projet joue chaque scénario.	Un escenario acciona dispositivos, deja pasar tiempo y dice qué se espera; la comprobación del proyecto reproduce cada escenario.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Eine Schaltplanseite 3.1, 3.2, … nach der aktuellen Seite, die beim Umnummerieren Unterseite bleibt	Une page de schéma 3.1, 3.2, … après la page courante, qui reste sous-page lors de la renumérotation	Una página de esquema 3.1, 3.2, … tras la página actual, que sigue siendo subpágina al renumerar
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Eine Schaltplanseite je geplantem Gerät mit Makro, das noch nicht im Schaltplan ist (gewähltes Segment, sonst alle)	Une page de schéma par appareil planifié avec une macro qui n'est pas encore dans le schéma (segment choisi, sinon tous)	Una página de esquema por equipo planificado con macro que aún no está en el esquema (segmento elegido, si no todos)
+A search also finds the entries of hidden sections.	Eine Suche findet auch die Einträge ausgeblendeter Bereiche.	Une recherche trouve aussi les entrées des sections masquées.	Una búsqueda también encuentra las entradas de las secciones ocultas.
 A server can take its time, and the sign-in of git can wait for you in a window of its own	Ein Server kann sich Zeit lassen, und die Anmeldung von git kann in einem eigenen Fenster auf Sie warten	Un serveur peut prendre son temps, et la connexion de git peut vous attendre dans une fenêtre à part	Un servidor puede tardar, y el inicio de sesión de git puede esperarle en una ventana propia
 A set of each object, such as connection_points or device_parts; empty: a row per object	Eine Menge jedes Objekts, etwa connection_points oder device_parts; leer: eine Zeile je Objekt	Un ensemble de chaque objet, comme connection_points ou device_parts ; vide : une ligne par objet	Un conjunto de cada objeto, como connection_points o device_parts; vacío: una fila por objeto
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Blech, das den Schrank unterteilt: in der 3D-Ansicht auf eine Wand, das Dach oder den Boden klicken (oder auf die gezeigte Fläche), um es parallel dazu zu setzen; danach an seinen Griffen ziehen, um es zu verschieben	Tôle qui divise l'armoire : cliquez sur une paroi, le toit ou le fond dans la vue 3D (ou sur la face affichée) pour la placer parallèlement, puis faites glisser ses poignées pour la déplacer	Chapa que divide el armario: haga clic en una pared, el techo o el fondo en la vista 3D (o en la cara mostrada) para colocarla en paralelo y arrastre después sus tiradores para moverla
@@ -2851,6 +2852,7 @@ Nothing to pull: the branch has all commits of its upstream branch	Kein Pull nö
 Nothing to send: the target has every library item of the project as it is.	Nichts zu senden: Das Ziel hat jedes Bibliothekselement des Projekts, wie es ist.	Rien à envoyer : la cible a chaque élément de bibliothèque du projet tel qu'il est.	Nada que enviar: el destino tiene cada elemento de biblioteca del proyecto tal como es.
 Nothing to show	Nichts anzuzeigen	Rien à afficher	Nada que mostrar
 Nothing to show.	Nichts anzuzeigen.	Rien à afficher.	Nada que mostrar.
+Nothing to show: the other sections are hidden.	Nichts anzuzeigen: Die übrigen Bereiche sind ausgeblendet.	Rien à afficher : les autres sections sont masquées.	Nada que mostrar: las demás secciones están ocultas.
 Nothing to synchronize: the library of the project is up to date.	Nichts abzugleichen: die Bibliothek des Projekts ist aktuell.	Rien à synchroniser : la bibliothèque du projet est à jour.	Nada que sincronizar: la biblioteca del proyecto está al día.
 Nothing was committed	Es wurde nichts committet	Aucun commit n'a été fait	No se hizo ningún commit
 Nothing was committed in {}: open the project to see why	In {} wurde nichts committet: Öffnen Sie das Projekt, um den Grund zu sehen	Aucun commit n'a été fait dans {} : ouvrez le projet pour voir pourquoi	No se hizo ningún commit en {}: abra el proyecto para ver por qué
@@ -2861,6 +2863,7 @@ Number devices	Betriebsmittel nummerieren	Numéroter les appareils	Numerar dispo
 Number of entries	Anzahl der Einträge	Nombre d'entrées	Número de entradas
 Number of objects	Anzahl der Objekte	Nombre d'objets	Número de objetos
 Number of points	Anzahl der Punkte	Nombre de points	Número de puntos
+Number of recently used entries	Anzahl zuletzt verwendeter Einträge	Nombre d'entrées utilisées récemment	Número de entradas usadas recientemente
 Number prefix	Nummernpräfix	Préfixe de numéro	Prefijo de número
 Number the rows as rungs	Zeilen als Sprossen nummerieren	Numéroter les lignes comme barreaux	Numerar las filas como peldaños
 Number the slots	Steckplätze nummerieren	Numéroter les emplacements	Numerar las ranuras
@@ -3914,6 +3917,7 @@ Section properties…	Abschnittseigenschaften…	Propriétés de la section…	P
 Section view on or off	Schnittansicht ein oder aus	Vue en coupe activée ou désactivée	Vista en corte activada o desactivada
 Section {} is now section {}	Abschnitt {} ist jetzt Abschnitt {}	La section {} est maintenant la section {}	La sección {} ahora es la sección {}
 Section, exploded view and dimensions below belong to view 1.	Schnitt, Explosionsansicht und Bemaßungen darunter gehören zu Ansicht 1.	La coupe, la vue éclatée et les cotes ci-dessous appartiennent à la vue 1.	La sección, la vista explosionada y las cotas de abajo pertenecen a la vista 1.
+Sections and favorites	Bereiche und Favoriten	Sections et favoris	Secciones y favoritos
 Sector	Kreissektor	Secteur	Sector
 See through the walls and floors of the rooms in the 3D view: the flush-mounted lines in them are seen	Durch die Wände und Böden der Räume in der 3D-Ansicht sehen: die Unterputzleitungen darin werden sichtbar	Voir à travers les murs et les sols des salles dans la vue 3D : les lignes encastrées y sont visibles	Ver a través de las paredes y suelos de las salas en la vista 3D: se ven las líneas empotradas en ellos
 See-through PV modules	PV-Module durchsichtig	Modules photovoltaïques transparents	Módulos fotovoltaicos transparentes
@@ -4036,6 +4040,7 @@ Show a branch first	Zeigen Sie zuerst einen Zweig an	Affichez d'abord une branch
 Show a row of buttons for the view settings at the top of the 3D view	Eine Reihe von Schaltflächen für die Ansichtseinstellungen oben in der 3D-Ansicht zeigen	Afficher une rangée de boutons pour les réglages d'affichage en haut de la vue 3D	Mostrar una fila de botones para los ajustes de vista en la parte superior de la vista 3D
 Show all duct covers	Alle Deckel einblenden	Afficher tous les couvercles de goulotte	Mostrar todas las tapas de canaleta
 Show all enclosures side by side at their places in the room	Alle Gehäuse nebeneinander an ihrem Platz im Raum zeigen	Afficher toutes les armoires côte à côte à leur place dans la salle	Mostrar todos los armarios uno al lado del otro en su lugar en la sala
+Show all sections	Alle Bereiche anzeigen	Afficher toutes les sections	Mostrar todas las secciones
 Show and equip this face	Diese Fläche zeigen und bestücken	Afficher et équiper cette face	Mostrar y equipar esta cara
 Show as list	Als Liste anzeigen	Afficher en liste	Mostrar como lista
 Show as tiles	Als Kacheln anzeigen	Afficher en vignettes	Mostrar como mosaico
