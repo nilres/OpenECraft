@@ -315,10 +315,13 @@ pub fn point_of<'a>(prj: &Project, points: &'a [PlacedPoint], s: &SymbolInst, pi
     let def = prj.symbol(&s.sym)?;
     if def.func == Func::Terminal {
         let side = (pin + 1).to_string();
-        // A piece of a distributed terminal has the designation of its terminal.
-        let label = &prj.function_of(s).label;
-        let stud = || points.iter().find(|p| p.terminal.is_empty() && p.pin == *label);
-        return points.iter().find(|p| p.terminal == *label && p.pin == side).or_else(stud);
+        // A piece of a distributed terminal has the designation and the block of its terminal.
+        let t = prj.function_of(s);
+        let stud = || points.iter().find(|p| p.terminal.is_empty() && p.pin == t.label);
+        let at = |label: &str| points.iter().find(|p| p.terminal == label && p.pin == side);
+        let single = || points.iter().any(|p| !p.terminal.is_empty());
+        let block = || single().then(|| crate::model::terminal_blocks::base(prj, t)).flatten().and_then(|b| at(&b.label));
+        return at(&t.label).or_else(stud).or_else(block);
     }
     let name = match def.func {
         Func::Plc if def.plc_channel.is_none() && def.plc_channels.is_empty() => s.label.as_str(),

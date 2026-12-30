@@ -436,7 +436,8 @@ names are a short circuit too where the definitions do not tell whether they are
 same, interruption points are not. Potential symbols on one net that are often joined by
 mistake give a **warning**: N with PE or with DC -, two neutral conductors, two DC
 supplies. There is none for N and PE where a PEN conductor is on the net, nor for the
-DC - of several supplies on PE.
+DC - of several supplies on PE. DC - joined with PE gives a **note**: the supply is
+grounded, which is a mistake only where it is meant not to be.
 **Message management** (in the spirit of EPLAN's check schemes): every message has
 a code per kind (`wires.3f9a1c`, the same in every language) and a fingerprint per
 occurrence. Right click a message in the Messages pane to accept it as checked (hidden

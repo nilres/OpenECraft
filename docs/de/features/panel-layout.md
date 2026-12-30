@@ -549,7 +549,14 @@ Abwicklungen der Kupferschienen behalten ihre eigenen Layer.
 Jede Schaltplanverbindung zwischen platzierten Betriebsmitteln wird von ihrem
 Anschlusspunkt (gedrehte Betriebsmittel, Hilfsschalterblöcke, Klemme für Klemme) in den
 Kanal geführt, dem die Klemme zugewandt ist, und durch das Kabelkanalnetz (kürzester
-Weg) → Leitungsliste mit Längen, Drähte in 2D / 3D dargestellt.
+Weg) → Leitungsliste mit Längen, Drähte in 2D / 3D dargestellt. Ein Draht zwischen zwei
+Anschlusspunkten eines als Ganzes platzierten Betriebsmittels (eine Brücke an einem Relais,
+eine Drahtbrücke an einer Klemmenleiste) führt nicht in die Kanäle: Er ist so lang wie der
+Weg von einem Punkt zum anderen am Betriebsmittel, zuzüglich der Leitungsreserve. Eine
+Verlegeregel für diesen Draht kann ihn weiterhin durch einen Kanal führen.
+Mit *Brücken durch die Kabelkanäle verlegen* in den Verlegeregeln (`jumpers_in_ducts` von
+`routing_rules`, in einem neuen Projekt aus) laufen alle diese Drähte wie die anderen durch
+die Kanäle.
 
 **Füllgrade der Kabelkanäle**: Querschnitte der verlegten Drähte (mit Isolierung),
 Kabel und Schläuche gegenüber dem Querschnitt im Inneren des Kanals (zwischen seinen

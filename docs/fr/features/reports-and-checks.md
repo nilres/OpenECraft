@@ -482,7 +482,9 @@ court-circuit si les définitions ne disent pas s'ils sont le même, des points
 d'interruption n'en sont pas un. Des symboles de potentiel d'un réseau souvent reliés par
 erreur donnent un **avertissement** : N avec PE ou avec DC -, deux conducteurs neutres,
 deux alimentations continues. Il n'y en a pas pour N et PE si un conducteur PEN est sur le
-réseau, ni pour les DC - de plusieurs alimentations reliés à PE.
+réseau, ni pour les DC - de plusieurs alimentations reliés à PE. DC - relié à PE donne une
+**remarque** : l'alimentation est mise à la terre, une erreur seulement là où elle ne doit
+pas l'être.
 **Gestion des messages** (dans l'esprit des schémas de vérification d'EPLAN) : chaque
 message a un code par type (`wires.3f9a1c`, le même dans chaque langue) et une empreinte
 par occurrence. Cliquez avec le bouton droit sur un message dans le panneau Messages pour

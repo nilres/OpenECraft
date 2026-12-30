@@ -1032,13 +1032,17 @@ impl App {
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f) && there(f)) {
             match openecraft_core::store::FolderStore::read(std::path::Path::new(&path)) {
-                Ok((openecraft_core::store::Loaded { project: prj, conversion: conv, .. }, read)) => {
+                Ok((openecraft_core::store::Loaded { project: mut prj, conversion: conv, .. }, read)) => {
                     let (name, keep) = (path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
-                    let open = Box::new(move |app: &mut App, ctx: &egui::Context| {
+                    let open = Box::new(move |app: &mut App, ctx: &egui::Context, copy: bool| {
+                        if copy {
+                            prj.info.id.clear();
+                            return app.session.replace(prj, None, None);
+                        }
                         app.check_last_merge(ctx, &path);
                         app.session.replace(prj, Some(path), Some(read));
                     });
-                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, leaves: None, decline: App::detach });
+                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, copy: false, open, leaves: None, decline: App::detach });
                 }
                 // A newer format, say: the copy of the last session is not attached to it.
                 Err(e) => {
@@ -1057,7 +1061,12 @@ impl App {
             match older_file(&path) {
                 Ok(Some((conv, read))) => {
                     let keep = files::Keep::Backup(path.clone(), read);
-                    let up = files::Upgrade { name: path, conv, keep, question: String::new(), note: None, handle: None, open: Box::new(|_, _| {}), leaves: None, decline: App::detach };
+                    let open = Box::new(|app: &mut App, _: &egui::Context, copy: bool| {
+                        if copy {
+                            app.detach_copy();
+                        }
+                    });
+                    let up = files::Upgrade { name: path, conv, keep, question: String::new(), note: None, handle: None, copy: false, open, leaves: None, decline: App::detach };
                     app.ask_upgrade(&cc.egui_ctx, up);
                 }
                 Ok(None) => {}
@@ -1382,10 +1391,17 @@ impl App {
         match result {
             Ok(loaded) => {
                 let merged = io::changed_note(&loaded.project, &loaded.changed);
-                let (conv, project, name, keep) = (loaded.conversion, loaded.project, path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
-                let open = Box::new(move |app: &mut App, ctx: &egui::Context| {
-                    app.check_last_merge(ctx, &path);
-                    if unsaved {
+                let (conv, mut project, name, keep) = (loaded.conversion, loaded.project, path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
+                let open = Box::new(move |app: &mut App, ctx: &egui::Context, copy: bool| {
+                    if !copy {
+                        app.check_last_merge(ctx, &path);
+                    }
+                    if copy && unsaved {
+                        app.detach_copy();
+                    } else if copy {
+                        project.info.id.clear();
+                        app.session.replace(project, None, None);
+                    } else if unsaved {
                         app.session.attach_store_to(project);
                     } else {
                         app.session.replace(project, Some(path), None);
@@ -1394,7 +1410,7 @@ impl App {
                         app.notify_warning(ctx, merged);
                     }
                 });
-                self.ask_upgrade(ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, leaves: None, decline: App::detach });
+                self.ask_upgrade(ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, copy: false, open, leaves: None, decline: App::detach });
             }
             Err(e) => {
                 // The copy may be the only one of what the folder lost: nothing replaces it unasked.
@@ -1419,6 +1435,12 @@ impl App {
         self.session.file_name = None;
         self.session.attach_store();
         self.session.mark_unsaved();
+    }
+
+    /// [`App::detach`] of a project that goes on as a copy ([`files::Upgrade::copy`]): saved elsewhere it is one of its own.
+    fn detach_copy(&mut self) {
+        self.detach();
+        self.session.take_project_id(String::new());
     }
 
     fn notify(&mut self, ctx: &egui::Context, msg: impl Into<String>) {
@@ -1638,7 +1660,7 @@ impl App {
         match self.backstage_page() {
             Some(page) => {
                 let fill = ui.visuals().panel_fill;
-                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.backstage_ui(ui, page));
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.backstage_ui(ui, page, idx));
             }
             None => {
                 let fill = ui.visuals().panel_fill;

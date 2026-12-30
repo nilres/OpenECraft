@@ -2374,6 +2374,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	작업�
 The year of weather does not hold the 8760 hours of a year	연간 기상에 한 해 8760시간이 모두 있지 않습니다
 There is no element at place {}	위치 {}에 요소가 없습니다
 There is no mounting rail on the face of the device	기기의 면에 장착 레일이 없습니다
+There is no write access to the folder {}	폴더 {}에 대한 쓰기 권한이 없습니다
 Thermal overload relay	열동형 과부하 계전기
 Thermal overload relay 1-pole	열동형 과부하 릴레이 1극
 Thermal overload relay 2-pole	열동형 과부하 릴레이 2극
@@ -2803,6 +2804,7 @@ yellow	노랑
 {} is declared twice	{}이(가) 두 번 선언되었습니다
 {} is defined twice	{}이(가) 두 번 정의됨
 {} is inside the region {} but has another structure	{}은(는) 영역 {} 안에 있지만 구조가 다릅니다
+{} is joined with {}: the supply is grounded	{}이(가) {}와(과) 연결되어 있습니다: 전원이 접지되어 있습니다
 {} is neither the protective device nor a device of the circuit of {}	{}은(는) 보호 장치도 아니고 {} 회로의 장치도 아닙니다
 {} is no ID: an ID is a whole number of a client and a counter	{}은(는) ID가 아닙니다: ID는 클라이언트와 카운터로 이루어진 정수입니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음

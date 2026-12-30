@@ -80,6 +80,10 @@ pub struct RoutingRules {
     /// round the hinge as long as the way round it; otherwise the loop is taken as 150 mm.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hinge_loop: bool,
+    /// Wires between two connection points of one device are laid through the cable ducts like all
+    /// others; otherwise they run from point to point at the device.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub jumpers_in_ducts: bool,
     /// Smallest bend radius as a multiple of the outer diameter: wires, cables, tubes.
     pub bend_wire: f32,
     pub bend_cable: f32,
@@ -814,6 +818,7 @@ impl Default for RoutingRules {
             reuse_failed_searches: false,
             fill_from_floor: false,
             hinge_loop: false,
+            jumpers_in_ducts: false,
             bend_wire: 4.0,
             bend_cable: 4.0,
             bend_tube: 5.0,

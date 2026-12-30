@@ -2296,6 +2296,7 @@ Later	Myöhemmin
 Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
 Latitude, longitude	Leveys, pituus
 Lay it beside this route: it goes along when that one changes	Aseta se tämän reitin viereen: se kulkee mukana, kun reitti muuttuu
+Lay jumpers through the cable ducts	Vedä sillat johtokanavissa
 Lay the route selected through points: click the surfaces it is to pass, one after the other	Reititä valittu yhteys pisteiden kautta: napsauta pintoja, joiden kautta sen tulee kulkea, yksi kerrallaan
 Layer in the cable duct	Kerros johtokourussa
 Layer {}	Taso {}
@@ -3028,6 +3029,7 @@ Open a specific project	Avaa tietty projekti
 Open and save shared projects, lock pages	Avaa ja tallenna jaettuja projekteja, lukitse sivuja
 Open archive…	Avaa arkisto…
 Open arrow	Avoin nuoli
+Open as copy	Avaa kopiona
 Open as project	Avaa projektina
 Open at GitHub	Avaa GitHubissa
 Open cable ducts	Avaa johtokanavat
@@ -3080,6 +3082,7 @@ OpenECraft {} is skipped	OpenECraft {} ohitetaan
 OpenECraft {} is up to date	OpenECraft {} on ajan tasalla
 Opened the project again on the project server: a new session	Projekti avattiin uudelleen projektipalvelimella: uusi istunto
 Opened {}	Avattu {}
+Opened {} as a copy: Save asks where to put the project	{} avattu kopiona: Tallenna kysyy, mihin projekti tallennetaan
 Opened {} from Vault (version {})	{} avattiin Vaultista (versio {})
 Opened {} from the project server	{} avattu projektipalvelimelta
 Opening and saving projects starts in the folder of projects; project, page and structure templates and title blocks in the folder of templates; parts, macros, symbols, rule sets and property libraries in the folder of libraries. The category tree names top groups, manufacturers, suppliers, product groups or subgroups: the part browser shows them first, in this order. The backup keeps a project file as <file>.bak before it is saved over; project folders and split projects are kept by version control.	Projektien avaaminen ja tallentaminen alkaa projektikansiosta; projekti-, sivu- ja rakennemallit sekä nimiöt mallikansiosta; osat, makrot, symbolit, sääntökokoelmat ja ominaisuuskirjastot kirjastokansiosta. Luokkapuu nimeää pääryhmät, valmistajat, toimittajat, tuoteryhmät tai alaryhmät: osaselain näyttää ne ensin tässä järjestyksessä. Varmuuskopio säilyttää projektitiedoston nimellä <tiedosto>.bak ennen ylikirjoittamista; projektikansiot ja jaetut projektit hallitaan versionhallinnalla.
@@ -5451,6 +5454,7 @@ Wire {} – {}  ({} of {} here, click again for the next)	Johto {} – {}  ({}/{
 Wire {} – {}  {} mm	Johto {} – {}  {} mm
 Wires and potentials	Johtimet ja potentiaalit
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Fluidivoima- ja PI-symbolien porttien väliset johdot ovat letkuja / putkia: omat verkkonsa, numeroidaan johtojen numeroinnilla, luetellaan letkuluettelossa.
+Wires between two connection points of one device, also of a terminal strip placed as a whole, run through the cable ducts like all others; otherwise from point to point at the device	Yhden laitteen, myös kokonaisena sijoitetun riviliitinriman, kahden liitäntäpisteen väliset johdot kulkevat johtokanavissa kuten muutkin; muuten pisteestä pisteeseen laitteen luona
 Wires crossing without connection	Ilman liitosta risteävät johtimet
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Tästä on lähdettävä johtimia kaikkiin neljään suuntaan. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Luokan johdot saavat sen värin, poikkipinta-alan ja johdintyypin, ellei niitä ole asetettu johdolle tai sen yhteyden määrityspisteeseen; luokka ei koskaan yhdistä niitä.
@@ -5521,6 +5525,7 @@ Year of weather of {} read	Säävuosi {} luettu
 Year-month-day	Vuosi-kuukausi-päivä
 Yesterday	Eilen
 You are responsible for the data	Olet vastuussa tiedoista
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Voit avata sen kopiona: alkuperäinen säilyy ennallaan, ja Tallenna kysyy, mihin projekti tallennetaan.
 You may only view this project.	Voit vain katsella tätä projektia.
 You may only view {}: nothing can be copied into it.	Voit vain katsella kohdetta {}: siihen ei voi kopioida mitään.
 You may review this project: comments, markup and approvals, no other changes.	Voit tarkastaa tämän projektin: kommentit, merkinnät ja hyväksynnät, ei muita muutoksia.
@@ -5784,6 +5789,7 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} cancelled	{} peruutettu
 {} cannot be read: {}	Kohdetta {} ei voida lukea: {}
 {} cannot be repaired from its backup.	Kohdetta {} ei voi korjata sen varmuuskopiosta.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	Kohdetta {} ei voi muuntaa paikallaan, koska alkuperäistä ei voi säilyttää sen vieressä: {}.
 {} catalog parts added	{} luettelo-osaa lisätty
 {} cells are read only and stay as they are: {}	{} solua on vain luku -tilassa ja jää ennalleen: {}
 {} cells changed	{} solua muutettu
@@ -5889,6 +5895,7 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} is not in the parts database yet: import it, then drag it here	{} ei ole vielä osatietokannassa: tuo se ja vedä se sitten tähän
 {} is not installed or not on the search path	{} ei ole asennettuna tai ei löydy hakupolulta
 {} is not made for wall mounting: place it on a mounting rail	{} ei ole tarkoitettu seinäasennukseen: aseta se asennuskiskoon
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	Kohdetta {} ei korvata, koska alkuperäistä ei voi säilyttää sen vieressä: {}. Tallenna projekti toiseen paikkaan komennolla Tallenna nimellä
 {} is on no page	{} ei ole millään sivulla
 {} is open in another window already.	{} on jo auki toisessa ikkunassa.
 {} is open in another window: close it there or choose another place.	{} on auki toisessa ikkunassa: sulje se siellä tai valitse toinen sijainti.
@@ -6050,7 +6057,6 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Projektia {} on sillä välin muutettu projektipalvelimella. Syöttämäsi tiedot säilyvät; luo kopio uudelleen, jotta nykyinen tallennettu tila kopioidaan.
 {} was imported into the parts database; its page no longer exists	{} tuotiin osatietokantaan; sen sivua ei enää ole
 {} was left out by the program that has the project open: {}	Projektin avannut ohjelma jätti kohteen {} pois: {}
-{} was not opened: the original could not be kept.	Tiedostoa {} ei avattu: alkuperäistä ei voitu säilyttää.
 {} was not opened: the read was stopped to close the window.	Kohdetta {} ei avattu: lukeminen pysäytettiin ikkunan sulkemiseksi.
 {} was not read again; Save asks where to keep the project.	Kohdetta {} ei luettu uudelleen; Tallenna kysyy, mihin projekti tallennetaan.
 {} was repaired. The files as they were: {}	{} korjattiin. Tiedostot sellaisina kuin ne olivat: {}

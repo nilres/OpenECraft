@@ -4293,6 +4293,7 @@ There is no folder beside {}	Neben {} gibt es keinen Ordner	Il n'y a pas de doss
 There is no folder {}	Es gibt keinen Ordner {}	Il n'y a pas de dossier {}	No hay ninguna carpeta {}
 There is no free place for another connection point on the outline of this box	Auf dem Umriss dieser Box ist kein Platz für einen weiteren Anschlusspunkt	Il n'y a plus de place libre pour un autre point de connexion sur le contour de cette boîte	No queda sitio libre para otro punto de conexión en el contorno de esta caja
 There is no mounting rail on the face of the device	Auf der Fläche des Betriebsmittels gibt es keine Tragschiene	Il n'y a pas de rail de montage sur la face de l'appareil	No hay ningún carril de montaje en la cara del dispositivo
+There is no write access to the folder {}	Für den Ordner {} besteht kein Schreibzugriff	Pas d'accès en écriture au dossier {}	No hay acceso de escritura a la carpeta {}
 Thermal overload relay	Thermisches Überlastrelais	Relais thermique	Relé térmico de sobrecarga
 Thermal overload relay 1-pole	Thermisches Überlastrelais 1-polig	Relais thermique 1 pôle	Relé térmico de sobrecarga 1 polo
 Thermal overload relay 2-pole	Thermisches Überlastrelais 2-polig	Relais thermique 2 pôles	Relé térmico de sobrecarga 2 polos
@@ -5084,6 +5085,7 @@ yellow	gelb	jaune	amarillo
 {} is in use: free it, or exchange the two points	{} ist belegt: den Anschluss frei machen oder die beiden tauschen	{} est utilisé : libérez-le ou échangez les deux points	{} está en uso: libérelo o intercambie los dos puntos
 {} is inside the region {} but has another structure	{} liegt in der Region {}, hat aber eine andere Struktur	{} se trouve dans la région {} mais a une autre structure	{} está dentro de la región {} pero tiene otra estructura
 {} is inside the structure box {} but has another structure	{} liegt im Strukturkasten {}, hat aber eine andere Struktur	{} se trouve dans le cadre de structure {} mais a une autre structure	{} está dentro del recuadro de estructura {} pero tiene otra estructura
+{} is joined with {}: the supply is grounded	{} ist mit {} verbunden: Die Versorgung ist geerdet	{} est relié à {} : l'alimentation est mise à la terre	{} está unido a {}: la alimentación está puesta a tierra
 {} is larger than {} MiB	{} ist größer als {} MiB	{} dépasse {} Mio	{} ocupa más de {} MiB
 {} is more decimals than a number has	{} sind mehr Dezimalstellen, als eine Zahl hat	{} est plus de décimales qu'un nombre n'en a	{} son más decimales de los que tiene un número
 {} is moved to two points	{} wird auf zwei Anschlüsse verschoben	{} est déplacé vers deux points	{} se mueve a dos puntos

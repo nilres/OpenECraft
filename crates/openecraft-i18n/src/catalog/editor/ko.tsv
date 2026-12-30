@@ -2005,6 +2005,7 @@ Open a specific project	특정 프로젝트 열기
 Open and save shared projects, lock pages	공유 프로젝트 열기 및 저장, 페이지 잠금
 Open archive…	아카이브 열기…
 Open arrow	열린 화살표
+Open as copy	복사본으로 열기
 Open as project	프로젝트로 열기
 Open cable ducts	케이블 덕트 열기
 Open demo project	데모 프로젝트 열기
@@ -2052,6 +2053,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	이번에 Ope
 OpenECraft {} is skipped	OpenECraft {}을(를) 생략합니다
 OpenECraft {} is up to date	OpenECraft {}은(는) 최신 버전입니다
 Opened {}	{} 열림
+Opened {} as a copy: Save asks where to put the project	{}을(를) 복사본으로 열었습니다: 저장할 때 프로젝트를 둘 위치를 묻습니다
 Opened {} from Vault (version {})	Vault에서 {}을(를) 열었습니다(버전 {})
 Opened {} from the project server	프로젝트 서버에서 {} 열림
 Opening angle of the door in the 3D view	3D 보기에서 문이 열리는 각도
@@ -3620,6 +3622,7 @@ X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 Year	연도
 Year of weather of {} read	{}의 기상 연도를 읽었습니다
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	복사본으로 열 수 있습니다: 원본은 그대로 유지되고 저장할 때 프로젝트를 둘 위치를 묻습니다.
 You may only view this project.	이 프로젝트를 보기만 할 수 있습니다.
 You may only view {}: nothing can be copied into it.	{}은(는) 보기만 할 수 있습니다. 아무것도 복사할 수 없습니다.
 You may review this project: comments, markup and approvals, no other changes.	이 프로젝트를 검토할 수 있습니다. 주석, 마크업 및 승인만 가능하며 다른 변경은 할 수 없습니다.
@@ -3801,6 +3804,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	케이블 {}개
 {} cables, {} %	케이블 {}개, {} %
 {} cannot be repaired from its backup.	{}은(는) 백업에서 복구할 수 없습니다.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	원본을 옆에 유지할 수 없으므로 {}을(를) 그 자리에서 변환할 수 없습니다: {}.
 {} catalog parts added	카탈로그 부품 {}개 추가됨
 {} cells changed	셀 {}개 변경됨
 {} cells changed, new: {}	셀 {}개 변경, 신규: {}
@@ -3875,6 +3879,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not available now	{}은(는) 지금 사용할 수 없습니다
 {} is not in the disk image	디스크 이미지에 {}이(가) 없습니다
 {} is not in the parts database yet: import it, then drag it here	{}이(가) 아직 부품 데이터베이스에 없습니다. 가져온 후 여기로 드래그하세요
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	원본을 옆에 유지할 수 없으므로 {}을(를) 덮어쓰지 않습니다: {}. 다른 이름으로 저장으로 프로젝트를 다른 위치에 저장하세요
 {} is set off by hand; the next click lets it go	{}이(가) 수동으로 꺼짐으로 설정되어 있습니다. 다음 클릭으로 해제됩니다
 {} is set on by hand; the next click lets it go	{}이(가) 수동으로 켜짐으로 설정되어 있습니다. 다음 클릭으로 해제됩니다
 {} items	{}개 항목
@@ -3980,7 +3985,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	경고 {}개
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	그동안 {}이(가) 프로젝트 서버에서 변경되었습니다. 입력한 내용은 유지됩니다. 현재 저장된 상태를 복사하려면 사본을 다시 만드세요.
 {} was imported into the parts database; its page no longer exists	{}을(를) 부품 데이터베이스로 가져왔습니다. 해당 페이지는 더 이상 없습니다
-{} was not opened: the original could not be kept.	{}을(를) 열지 못했습니다: 원본을 보관할 수 없습니다.
 {} was repaired. The files as they were: {}	{}을(를) 복구했습니다. 원래 파일: {}
 {} was taken there and is now {}.	{}은(는) 대상에서 이미 사용 중이어서 {}(으)로 바뀌었습니다.
 {} was written without what another program changed, and the project stays where it was: {}	{}은(는) 다른 프로그램이 변경한 내용 없이 기록되었으며 프로젝트는 원래 위치에 그대로 있습니다: {}

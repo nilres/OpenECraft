@@ -504,7 +504,9 @@ zwei Potenzialsymbole mit anderen Namen sind ein Kurzschluss, wenn die Definitio
 sagen, ob sie dasselbe sind, Unterbrechungspunkte nicht. Potenzialsymbole in einem Netz,
 die oft versehentlich verbunden werden, ergeben eine **Warnung**: N mit PE oder mit DC -,
 zwei Neutralleiter, zwei Gleichstromversorgungen. Keine gibt es für N und PE, wenn ein
-PEN-Leiter im Netz ist, und für DC - mehrerer Versorgungen an PE.
+PEN-Leiter im Netz ist, und für DC - mehrerer Versorgungen an PE. DC -
+mit PE verbunden ergibt einen **Hinweis**: Die Versorgung ist geerdet, ein Fehler nur dort,
+wo sie es nicht sein soll.
 **Meldungsverwaltung** (im Sinne der Prüfschemata von EPLAN): Jede Meldung hat
 einen Code je Art (`wires.3f9a1c`, in jeder Sprache derselbe) und einen Fingerabdruck je
 Vorkommen. Ein Rechtsklick auf eine Meldung im Fenster Meldungen akzeptiert sie als
