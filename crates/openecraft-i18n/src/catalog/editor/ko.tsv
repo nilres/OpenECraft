@@ -728,6 +728,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF 가져오기 실패: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF를 페이지 {}(으)로 가져옴: 도면 요소 {}개, 텍스트 {}개
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF를 페이지 {}(으)로 가져옴: 도면 요소 {}개, 텍스트 {}개(가져오지 않음: {})
+Dark grey	어두운 회색
 Dark grid	어두운 그리드
 Dash-dot	일점쇄선
 Dashed	파선
@@ -1513,6 +1514,7 @@ Level of this kind of message	이 메시지 종류의 수준
 Level {} added to building {}; new rooms go onto it	건물 {1}에 층 {0}을(를) 추가했습니다. 새 실은 이 층에 놓입니다
 Level {} of building {}	건물 {1}의 {0}층
 Library	라이브러리
+Light grey	밝은 회색
 Light grid	밝은 그리드
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	조명 계산: 레벨의 방과 그 조명기구, 계산된 조도를 지도로 표시
 Lighting data	조명 데이터
@@ -3123,6 +3125,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	페이지가 이미 식별자순으로 정렬되어 있습니다
 The pages it generated stay	생성된 페이지는 유지됩니다
 The pages, page templates, plot frames and page types that chose it get the default	이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형은 기본값을 받습니다
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	화면에 표시되는 페이지, 양식, 패널 레이아웃의 용지 색이며 밝은 테마와 어두운 테마에 모두 적용됩니다. 어두운 시트에서는 선이 밝게 표시됩니다. 인쇄와 내보내기는 흰 용지로 유지됩니다
 The part of the placed symbol could not be assigned.	배치한 기호의 부품을 할당할 수 없습니다.
 The part picture is no longer in the symbol	부품 이미지가 더 이상 심볼에 없습니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.

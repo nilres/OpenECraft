@@ -440,10 +440,19 @@ impl App {
         ui_kit::card(ui, |ui| {
             egui::Grid::new("appearance_ui").num_columns(2).min_col_width(150.0).spacing([16.0, 8.0]).show(ui, |ui| {
                 ui.label(tr("Theme"));
+                ui.horizontal(|ui| self.cmd_menu(ui, Cmd::Theme));
+                ui.end_row();
+                ui.label(tr("Sheets"));
                 ui.vertical(|ui| {
-                    ui.horizontal(|ui| self.cmd_menu(ui, Cmd::Theme));
-                    ui.checkbox(&mut self.shell.white_sheets, tr("Keep the sheets white in the dark theme"))
-                        .on_hover_text(tr("The pages, forms and the panel layout are drawn on white paper with black lines; off: dark sheets with light lines"));
+                    ui.horizontal_wrapped(|ui| {
+                        let now = self.shell.sheet(self.dark);
+                        for s in openecraft_canvas::env::Sheet::ALL {
+                            if ui.selectable_label(now == s, tr(s.title())).clicked() {
+                                self.shell.set_sheet(s);
+                            }
+                        }
+                    });
+                    ui.weak(tr("The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper"));
                 });
                 ui.end_row();
                 ui.label(tr("UI scale"));
@@ -1083,7 +1092,7 @@ impl App {
                 }
                 ui.end_row();
             }
-            let theme = crate::editor::Palette::theme_colors(ui.visuals().dark_mode);
+            let theme = crate::editor::Palette::theme_colors();
             for (key, normal) in COLORS.into_iter().zip(theme) {
                 ui.label(name(key));
                 // Chosen in the picker alone; written when it closes.

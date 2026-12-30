@@ -1144,19 +1144,58 @@ fn black_is_black_on_paper_and_the_line_colour_on_a_dark_canvas() {
     let black = Ink::Color([20, 20, 20]);
     let light = Palette::new(false);
     assert_eq!(light.ink(black), Color32::from_rgb(20, 20, 20), "a black wire is not drawn blue");
-    let dark = Palette::with_sheet(true, true);
+    let dark = Palette::with_sheet(true, Sheet::DarkGrey);
     assert_eq!(dark.ink(black), dark.line, "visible on a dark canvas");
     assert_eq!(dark.ink(Ink::Color([200, 0, 0])), Color32::from_rgb(200, 0, 0), "other colours stay");
 }
 
 #[test]
 fn the_dark_theme_keeps_the_sheets_white_on_its_dark_canvas() {
-    let white = Palette::with_sheet(true, false);
+    let white = Palette::with_sheet(true, Sheet::White);
     assert_eq!((white.paper, white.line, white.dark), (Color32::WHITE, Color32::BLACK, false), "a white sheet as in the light theme");
-    assert_eq!(white.canvas, Palette::with_sheet(true, true).canvas, "the canvas around it stays dark");
+    assert_eq!(white.canvas, Palette::with_sheet(true, Sheet::DarkGrey).canvas, "the canvas around it stays dark");
     assert_eq!(white.ink(Ink::Color([20, 20, 20])), Color32::from_rgb(20, 20, 20), "black stays black on white paper");
-    assert_eq!(Palette::with_sheet(false, false).canvas, Palette::new(false).canvas, "the light theme is unchanged");
-    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    assert_eq!(Palette::with_sheet(false, Sheet::White).canvas, Palette::new(false).canvas, "the light theme is unchanged");
+    assert_eq!(crate::env::sheet(), crate::env::Sheet::White, "white sheets are the default");
+}
+
+/// Contrast of two opaque colours (WCAG), 1 (none) to 21.
+fn contrast(a: Color32, b: Color32) -> f32 {
+    let light = |c: Color32| {
+        let c = egui::Rgba::from(c);
+        0.2126 * c.r() + 0.7152 * c.g() + 0.0722 * c.b()
+    };
+    let (a, b) = (light(a), light(b));
+    (a.max(b) + 0.05) / (a.min(b) + 0.05)
+}
+
+/// #2612: lines, texts and wire colours stay readable at every brightness of the sheet: no wire
+/// colour is harder to see than yellow is on white paper.
+#[test]
+fn lines_texts_and_wire_colours_are_readable_on_every_sheet() {
+    for sheet in Sheet::ALL {
+        for dark in [false, true] {
+            let pal = Palette::with_sheet(dark, sheet);
+            assert_eq!(pal.canvas, Palette::on_ui(dark).canvas, "the canvas is the theme's");
+            assert_eq!(pal.line.intensity() > 0.5, sheet.is_dark(), "{sheet:?}: light lines on dark sheets only");
+            for ink in [Ink::Line, Ink::Text] {
+                assert!(contrast(pal.ink(ink), pal.paper) > 11.0, "{sheet:?}: {ink:?}");
+            }
+            for (code, _, rgb) in openecraft_core::potentials::COLORS {
+                let c = contrast(pal.ink(Ink::Color(rgb)), pal.paper);
+                assert!(c > 1.5, "{sheet:?}: {code} {c}");
+            }
+            for (what, color) in [("wire", pal.wire), ("frame", pal.frame), ("selected", pal.selected), ("highlight", pal.highlight), ("pin", pal.pin), ("crossref", pal.crossref), ("error", pal.error)] {
+                assert!(contrast(color, pal.paper) > 2.2, "{sheet:?}: {what} {}", contrast(color, pal.paper));
+            }
+            for s in crate::grid::Strength::ALL {
+                assert!(contrast(s.color(pal.paper, pal.line), pal.paper) > 1.5, "{sheet:?}: grid {s:?}");
+            }
+        }
+    }
+    let papers = Sheet::ALL.map(|s| Palette::with_sheet(true, s).paper.intensity());
+    assert!(papers.is_sorted_by(|a, b| a > b), "each darker than the one before: {papers:?}");
+    assert_eq!(Palette::with_sheet(true, Sheet::DarkGrey).paper, Color32::from_rgb(32, 34, 38), "the dark sheets of before");
 }
 
 /// The colours of the lines `symbol_icon` draws.
@@ -1183,7 +1222,7 @@ fn icon_lines(theme: egui::Theme) -> Vec<Color32> {
 /// #1536, #1539: the previews stand on the pane, not on a sheet.
 #[test]
 fn symbol_previews_are_light_on_the_dark_theme_with_white_sheets() {
-    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    assert_eq!(crate::env::sheet(), crate::env::Sheet::White, "white sheets are the default");
     let brightness = |c: Color32| u32::from(c.r()) + u32::from(c.g()) + u32::from(c.b());
     let dark = icon_lines(egui::Theme::Dark);
     assert!(!dark.is_empty() && dark.iter().all(|c| brightness(*c) > 450), "{dark:?}");

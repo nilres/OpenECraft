@@ -749,6 +749,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Importul DXF nu a reușit: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importat ca pagina {}: {} elemente de desen, {} texte
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importat ca pagina {}: {} elemente de desen, {} texte (neimportate: {})
+Dark grey	Gri închis
 Dark grid	Grilă închisă
 Dash-dot	Linie-punct
 Dashed	Întrerupt
@@ -1560,6 +1561,7 @@ Level {} of building {}	Nivelul {} al clădirii {}
 Levels	Niveluri
 Library	Bibliotecă
 Library files changed by another program were applied ({}): {}	Au fost aplicate fișiere de bibliotecă modificate de alt program ({}): {}
+Light grey	Gri deschis
 Light grid	Grilă deschisă
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Calcul de iluminat: încăperile unui nivel cu corpurile lor de iluminat și iluminarea calculată sub formă de hartă
 Lighting data	Date de iluminat
@@ -3228,6 +3230,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	Paginile sunt deja în ordinea denumirii lor
 The pages it generated stay	Paginile generate de acesta rămân
 The pages, page templates, plot frames and page types that chose it get the default	Paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales primesc cartușul implicit
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	Hârtia paginilor, a formularelor și a amplasării în tablou pe ecran, în tema luminoasă și în cea întunecată; foile întunecate au linii deschise. Tipăririle și exporturile rămân pe hârtie albă
 The part of the placed symbol could not be assigned.	Articolul simbolului plasat nu a putut fi atribuit.
 The part picture is no longer in the symbol	Imaginea articolului nu mai este în simbol
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.

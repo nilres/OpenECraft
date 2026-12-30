@@ -749,6 +749,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Import DXF nie powiódł się: {}
 DXF imported as page {}: {} drawing elements, {} texts	Zaimportowano DXF jako stronę {}: elementy rysunku: {}, teksty: {}
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	Zaimportowano DXF jako stronę {}: elementy rysunku: {}, teksty: {} (nie zaimportowano: {})
+Dark grey	Ciemnoszary
 Dark grid	Ciemna siatka
 Dash-dot	Kreska-kropka
 Dashed	Kreskowana
@@ -1561,6 +1562,7 @@ Level {} of building {}	Kondygnacja {} budynku {}
 Levels	Kondygnacje
 Library	Biblioteka
 Library files changed by another program were applied ({}): {}	Zastosowano pliki biblioteki zmienione przez inny program ({}): {}
+Light grey	Jasnoszary
 Light grid	Jasna siatka
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Obliczenia oświetlenia: pomieszczenia poziomu z ich oprawami i obliczonym natężeniem oświetlenia w postaci mapy
 Lighting data	Dane oświetlenia
@@ -3229,6 +3231,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	Strony są już w kolejności ich oznaczenia
 The pages it generated stay	Wygenerowane przez niego strony pozostają
 The pages, page templates, plot frames and page types that chose it get the default	Strony, szablony stron, ramki rysunku i typy stron, które ją wybrały, otrzymują domyślną
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	Papier stron, formularzy i zabudowy szafy na ekranie, w jasnym i ciemnym motywie; ciemne arkusze mają jasne linie. Wydruki i eksporty pozostają na białym papierze
 The part of the placed symbol could not be assigned.	Nie można przypisać artykułu umieszczonego symbolu.
 The part picture is no longer in the symbol	Obrazu artykułu nie ma już w symbolu
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza danych artykułów jest wspólna dla wszystkich projektów. Artykuły są kopiowane do projektu, gdy zostaną przypisane do urządzenia.

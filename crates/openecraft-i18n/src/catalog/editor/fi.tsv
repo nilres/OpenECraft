@@ -1002,6 +1002,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF-tuonti epäonnistui: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä (ei tuotu: {})
+Dark grey	Tummanharmaa
 Dark grid	Tumma ruudukko
 Dash-dot	Pistekatkoviiva
 Dash-dot-dot	Viiva-piste-piste
@@ -1924,7 +1925,6 @@ Keep sub-pages (3.a, 3.1) with the page before	Pidä alasivut (3.a, 3.1) edellis
 Keep the degree of protection	Säilytä kotelointiluokka
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep the luminaires on the ceiling	Pidä valaisimet katossa
-Keep the sheets white in the dark theme	Pidä arkit valkoisina tummassa teemassa
 Keep the values	Säilytä arvot
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
@@ -2027,6 +2027,7 @@ Level {} of building {}	Rakennuksen {1} kerros {0}
 Levels	Kerrokset
 Library	Kirjasto
 Library files changed by another program were applied ({}): {}	Toisen ohjelman muuttamat kirjastotiedostot otettiin käyttöön ({}): {}
+Light grey	Vaaleanharmaa
 Light grid	Vaalea ruudukko
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Valaistuslaskenta: kerroksen tilat valaisimineen ja lasketun valaistusvoimakkuuden karttana
 Lighting data	Valaistustiedot
@@ -4129,8 +4130,8 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	Sivut ovat jo tunnuksensa mukaisessa järjestyksessä
 The pages it generated stay	Sen luomat sivut jäävät
 The pages {} are released: renaming asks to start the next revision.	Sivut {} on julkaistu: uudelleennimeäminen pyytää aloittamaan seuraavan revision.
-The pages, forms and the panel layout are drawn on white paper with black lines; off: dark sheets with light lines	Sivut, lomakkeet ja keskusasettelu piirretään valkoiselle paperille mustin viivoin; pois: tummat arkit vaalein viivoin
 The pages, page templates, plot frames and page types that chose it get the default	Sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit saavat oletuksen
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	Sivujen, lomakkeiden ja kaappiasennuksen paperi näytöllä, vaaleassa ja tummassa teemassa; tummilla arkeilla on vaaleat viivat. Tulosteet ja viennit pysyvät valkoisella paperilla
 The part of the placed symbol could not be assigned.	Sijoitetun symbolin osaa ei voitu määrittää.
 The part picture is no longer in the symbol	Osan kuva ei ole enää symbolissa
 The part's own	Osan oma

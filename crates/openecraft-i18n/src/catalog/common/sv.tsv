@@ -50,6 +50,7 @@ Average illuminance	Medelbelysningsstyrka
 Barrier	Skydd
 Below	Nedanför
 Bill of materials	Stycklista
+Black	Svart
 Bold	Fet
 Bottom	Botten
 Bottom with removable gland plate	Botten med avtagbar genomföringsplåt
@@ -1008,6 +1009,7 @@ Warning	Varning
 Warnings	Varningar
 Weather file (EPW)	Väderfil (EPW)
 Weight	Vikt
+White	Vit
 Why the message is accepted	Varför meddelandet godkänns
 Width	Bredd
 Width and height must be greater than 0	Bredd och höjd måste vara större än 0

@@ -2440,7 +2440,7 @@ impl eframe::App for App {
         self.follow_title_bar(&ctx);
         self.follow_monitors(&ctx);
         crate::style::set_dark(self.dark);
-        openecraft_canvas::env::set_dark_sheets(!self.shell.white_sheets);
+        openecraft_canvas::env::set_sheet(self.shell.sheet(self.dark));
         openecraft_canvas::grid::set_look(self.shell.grid);
         self.apply_scale(&ctx);
         self.panel_ui.wall_opacity = self.shell.wall_opacity;

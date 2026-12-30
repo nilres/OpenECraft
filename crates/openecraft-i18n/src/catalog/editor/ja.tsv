@@ -730,6 +730,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF のインポートに失敗しました: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF をページ {} としてインポートしました: 図形要素 {} 個、テキスト {} 個
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF をページ {} としてインポートしました: 図形要素 {} 個、テキスト {} 個 (インポートされなかったもの: {})
+Dark grey	ダークグレー
 Dark grid	暗いグリッド
 Dashed	破線
 Data of the project: {}	プロジェクトのデータ: {}
@@ -1515,6 +1516,7 @@ Level of this kind of message	この種類のメッセージのレベル
 Level {} added to building {}; new rooms go onto it	建物 {1} に階 {0} を追加しました。新しい部屋はこの階に置かれます
 Level {} of building {}	建物 {1} の階 {0}
 Library	ライブラリ
+Light grey	ライトグレー
 Light grid	明るいグリッド
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	照明計算: レベルの部屋とその照明器具、および計算された照度のマップ
 Lighting data	照明データ
@@ -3126,6 +3128,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	ページはすでに識別子順に並んでいます
 The pages it generated stay	生成されたページは残ります
 The pages, page templates, plot frames and page types that chose it get the default	それを選んだページ、ページテンプレート、図枠、ページタイプは既定を使います
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	画面上のページ、フォーム、盤レイアウトの用紙の色です。ライトとダークの両方のテーマに使われ、暗いシートでは線が明るくなります。印刷とエクスポートは白い用紙のままです
 The part of the placed symbol could not be assigned.	配置したシンボルの部品を割り当てられませんでした。
 The part picture is no longer in the symbol	部品画像はもうシンボルにありません
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。

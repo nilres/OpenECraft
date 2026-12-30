@@ -67,6 +67,7 @@ Average illuminance	Mittlere Beleuchtungsstärke	Éclairement moyen	Iluminancia 
 Barrier	Abdeckung	Barrière	Barrera
 Below	Unterhalb	En dessous	Abajo
 Bill of materials	Stückliste	Nomenclature	Lista de materiales
+Black	Schwarz	Noir	Negro
 Block of the drawing that holds the title block (default: the drawing itself)	Block der Zeichnung, der das Schriftfeld enthält (Vorgabe: die Zeichnung selbst)	Bloc du dessin qui contient le cartouche (par défaut : le dessin lui-même)	Bloque del dibujo que contiene el cajetín (por defecto: el propio dibujo)
 Bold	Fett	Gras	Negrita
 Bottom	Boden	Fond	Fondo
@@ -1173,6 +1174,7 @@ Warnings	Warnungen	Avertissements	Advertencias
 Weather file (EPW)	Wetterdatei (EPW)	Fichier météo (EPW)	Archivo meteorológico (EPW)
 Weight	Gewicht	Poids	Peso
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Wann die Variante zu nehmen ist: ein Ausdruck der Formatsprache, am Gerät gelesen (z. B. device.location = \"A1\"); leer: nur wenn sie selbst gewählt wird	Quand la variante est celle à prendre : une expression du langage de format lue sur l'appareil (p. ex. device.location = \"A1\") ; vide : seulement si elle est choisie elle-même	Cuándo se toma la variante: una expresión del lenguaje de formato leída en el dispositivo (p. ej. device.location = \"A1\"); vacía: solo cuando se elige ella misma
+White	Weiß	Blanc	Blanco
 Why the message is accepted	Warum die Meldung akzeptiert ist	Pourquoi le message est accepté	Por qué se acepta el mensaje
 Width	Breite	Largeur	Ancho
 Width and height must be greater than 0	Breite und Höhe müssen größer als 0 sein	La largeur et la hauteur doivent être supérieures à 0	El ancho y la altura deben ser mayores que 0

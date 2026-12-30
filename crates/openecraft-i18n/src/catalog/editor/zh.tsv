@@ -727,6 +727,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF 导入失败：{}
 DXF imported as page {}: {} drawing elements, {} texts	已将 DXF 导入为页 {}：{} 个图形元素，{} 个文本
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	已将 DXF 导入为页 {}：{} 个图形元素，{} 个文本（未导入：{}）
+Dark grey	深灰
 Dark grid	深色栅格
 Dash-dot	点划线
 Dashed	虚线
@@ -1512,6 +1513,7 @@ Level of this kind of message	此类消息的级别
 Level {} added to building {}; new rooms go onto it	已向建筑物 {1} 添加楼层 {0}；新房间将放在该层
 Level {} of building {}	建筑 {1} 的楼层 {0}
 Library	库
+Light grey	浅灰
 Light grid	浅色栅格
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	照明计算：楼层的房间及其灯具，以及作为分布图的计算照度
 Lighting data	照明数据
@@ -3120,6 +3122,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	页已按其标识排序
 The pages it generated stay	其生成的页保留
 The pages, page templates, plot frames and page types that chose it get the default	选择它的页、页模板、图框和页类型改用默认标题栏
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	屏幕上页面、表单和安装板布局的纸张颜色，用于浅色和深色主题；深色图纸上的线条为浅色。打印和导出仍使用白纸
 The part of the placed symbol could not be assigned.	无法分配已放置符号的部件。
 The part picture is no longer in the symbol	部件图片已不在符号中
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。

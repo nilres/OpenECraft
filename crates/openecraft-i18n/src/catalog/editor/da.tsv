@@ -749,6 +749,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF-importen mislykkedes: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importeret som side {}: {} tegneelementer, {} tekster
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importeret som side {}: {} tegneelementer, {} tekster (ikke importeret: {})
+Dark grey	Mørkegrå
 Dark grid	Mørkt gitter
 Dash-dot	Streg-punkt
 Dashed	Stiplet
@@ -1560,6 +1561,7 @@ Level {} of building {}	Etage {} i bygning {}
 Levels	Etager
 Library	Bibliotek
 Library files changed by another program were applied ({}): {}	Biblioteksfiler ændret af et andet program blev anvendt ({}): {}
+Light grey	Lysegrå
 Light grid	Lyst gitter
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Belysningsberegning: et niveaus rum med deres armaturer og den beregnede belysningsstyrke som kort
 Lighting data	Belysningsdata
@@ -3228,6 +3230,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	Siderne er allerede i rækkefølge efter deres betegnelse
 The pages it generated stay	De sider, den har genereret, bevares
 The pages, page templates, plot frames and page types that chose it get the default	Sider, sideskabeloner, plotrammer og sidetyper, der valgte det, får standarden
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	Papiret for sider, formularer og tavlelayout på skærmen, i det lyse og det mørke tema; mørke ark har lyse linjer. Udskrifter og eksporter bliver på hvidt papir
 The part of the placed symbol could not be assigned.	Artiklen for det placerede symbol kunne ikke tildeles.
 The part picture is no longer in the symbol	Artikelbilledet er ikke længere i symbolet
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen deles af alle projekter. Artikler kopieres til et projekt, når de tildeles en enhed.

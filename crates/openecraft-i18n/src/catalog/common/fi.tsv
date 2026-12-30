@@ -58,6 +58,7 @@ Average illuminance	Keskimääräinen valaistusvoimakkuus
 Barrier	Suojus
 Below	Alapuolella
 Bill of materials	Osaluettelo
+Black	Musta
 Block of the drawing that holds the title block (default: the drawing itself)	Piirustuksen lohko, joka sisältää nimiön (oletus: itse piirustus)
 Bold	Lihavointi
 Bottom	Pohja
@@ -1110,6 +1111,7 @@ Warning	Varoitus
 Warnings	Varoitukset
 Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
+White	Valkoinen
 Why the message is accepted	Miksi ilmoitus on hyväksytty
 Width	Leveys
 Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0

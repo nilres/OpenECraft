@@ -30,7 +30,7 @@ fn points(look: Look, step: f32, major: i32) -> Vec<(Rect, Color32)> {
 
 #[test]
 fn every_strength_is_seen_on_white_and_dark_sheets() {
-    for sheet in [Palette::with_sheet(false, false), Palette::with_sheet(true, true)] {
+    for sheet in [Palette::with_sheet(false, crate::env::Sheet::White), Palette::with_sheet(true, crate::env::Sheet::DarkGrey)] {
         let [light, medium, dark] = Strength::ALL.map(|s| contrast(s.color(sheet.paper, sheet.line), sheet.paper));
         assert!(light > 1.6 && medium > light * 1.25 && dark > medium * 1.25, "{light} {medium} {dark}");
     }

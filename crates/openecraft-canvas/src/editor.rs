@@ -4,6 +4,7 @@
 use openecraft_core::{interruption, references};
 use openecraft_core::ops::ClipExt;
 use crate::commands::Cmd;
+use crate::env::Sheet;
 use crate::gestures::{MouseAction, Role};
 use crate::scene2d::{state::State, Scene, SceneBuilder};
 use crate::shortcuts::Action;
@@ -223,50 +224,63 @@ pub struct Palette {
     pub error: Color32,
     pub plate: Color32,
     pub fill: Color32,
-    /// Dark canvas: black items are drawn in the line colour to stay visible.
+    /// Dark sheet: black items are drawn in the line colour to stay visible.
     pub dark: bool,
 }
 
 impl Palette {
     /// The colours of the theme of the user interface (`dark`) with the selection, highlight and
-    /// new object colours of the user (`crate::env`). A dark theme keeps the sheets white on its
-    /// dark canvas unless the user chose dark sheets (`crate::env::dark_sheets`).
+    /// new object colours of the user (`crate::env`), on the sheets the user chose
+    /// (`crate::env::sheet`).
     pub fn new(dark: bool) -> Palette {
-        Palette::with_sheet(dark, dark && crate::env::dark_sheets())
+        Palette::with_sheet(dark, crate::env::sheet())
     }
 
     /// The colours of a drawing that stands on the user interface itself instead of a sheet
     /// (the previews of the symbols, the notes at the edge of a view): those of its theme, whatever
     /// the colour of the sheets. [`Palette::new`] is only for what stands on its `paper`.
     pub fn on_ui(dark: bool) -> Palette {
-        Palette::with_sheet(dark, dark)
+        Palette::with_sheet(dark, Palette::own_sheet(dark))
     }
 
-    /// A white sheet under a drawing without a page (the panel layout, a floor plan) where white
-    /// sheets lie on a dark canvas: its black lines would vanish there. Nothing otherwise. Gives
-    /// where a grid under the drawing belongs and the colour of its ground: the sheet, or else the
-    /// whole canvas.
+    /// The sheet that needs no paper on the canvas of the theme: its lines are seen there too.
+    fn own_sheet(dark: bool) -> Sheet {
+        if dark { Sheet::DarkGrey } else { Sheet::White }
+    }
+
+    /// The sheet under a drawing without a page (the panel layout, a floor plan) where the user
+    /// chose another one than the theme's own: on a dark canvas the black lines of a white sheet
+    /// would vanish. Nothing otherwise. Gives where a grid under the drawing belongs and the colour
+    /// of its ground: the sheet, or else the whole canvas.
     pub(crate) fn lay_sheet(&self, painter: &egui::Painter, sheet: Rect) -> (Rect, Color32) {
-        if self.dark || self.canvas != Palette::theme(true).canvas {
+        let dark = self.canvas == Palette::theme(true).canvas;
+        if self.paper == Palette::theme(dark).paper {
             return (painter.clip_rect(), self.canvas);
         }
         painter.rect_filled(sheet, 0.0, self.paper);
         (sheet.intersect(painter.clip_rect()), self.paper)
     }
 
-    /// The colours of a dark or white sheet (`dark_sheet`) on the canvas of the theme (`dark`).
-    pub fn with_sheet(dark: bool, dark_sheet: bool) -> Palette {
-        let mut theme = Palette::theme(dark_sheet);
-        if dark != dark_sheet {
-            theme.canvas = Palette::theme(dark).canvas;
+    /// The colours of `sheet` on the canvas of the theme (`dark`).
+    pub fn with_sheet(dark: bool, sheet: Sheet) -> Palette {
+        let mut theme = Palette::theme(sheet.is_dark());
+        theme.canvas = Palette::theme(dark).canvas;
+        match sheet {
+            Sheet::White | Sheet::DarkGrey => {}
+            // The white sheet with less light on it.
+            Sheet::LightGrey => {
+                theme.paper = Color32::from_rgb(220, 222, 225);
+                (theme.plate, theme.fill) = (theme.plate * theme.paper, theme.fill * theme.paper);
+            }
+            Sheet::Black => theme.paper = Color32::BLACK,
         }
         Palette { selected: crate::env::selection(theme.selected), highlight: crate::env::highlight(theme.highlight), ghost: crate::env::new_object(theme.ghost), ..theme }
     }
 
-    /// The selection, highlight and new object colours of the theme, in the order of
+    /// The selection, highlight and new object colours of the sheets, in the order of
     /// `openecraft_core::settings::COLORS`: what a colour of the user replaces.
-    pub fn theme_colors(dark: bool) -> [Color32; 3] {
-        let t = Palette::theme(dark && crate::env::dark_sheets());
+    pub fn theme_colors() -> [Color32; 3] {
+        let t = Palette::theme(crate::env::sheet().is_dark());
         [t.selected, t.highlight, t.ghost]
     }
 
@@ -324,9 +338,11 @@ impl Palette {
             Ink::Error => self.error,
             Ink::Plate => self.plate,
             Ink::Fill => self.fill,
-            // Black (wires of colour BK, black shapes) would vanish on a dark canvas.
+            // Black (wires of colour BK, black shapes) would vanish on a dark sheet.
             Ink::Color([r, g, b]) if self.dark && r.max(g).max(b) < 64 => self.line,
-            Ink::Color([r, g, b]) => Color32::from_rgb(r, g, b),
+            Ink::Color([r, g, b]) if self.dark => Color32::from_rgb(r, g, b),
+            // Light colours (yellow, white) keep their distance to a grey sheet.
+            Ink::Color([r, g, b]) => Color32::from_rgb(r, g, b) * self.paper,
             Ink::Paper => self.paper,
         }
     }

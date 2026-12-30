@@ -749,6 +749,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Falha na importação do DXF: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importado como página {}: {} elementos de desenho, {} textos
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importado como página {}: {} elementos de desenho, {} textos (não importado: {})
+Dark grey	Cinza-escuro
 Dark grid	Grade escura
 Dash-dot	Traço-ponto
 Dashed	Tracejado
@@ -1560,6 +1561,7 @@ Level {} of building {}	Pavimento {} do edifício {}
 Levels	Pavimentos
 Library	Biblioteca
 Library files changed by another program were applied ({}): {}	Arquivos de biblioteca alterados por outro programa foram aplicados ({}): {}
+Light grey	Cinza-claro
 Light grid	Grade clara
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Cálculo de iluminação: as salas de um nível com suas luminárias e a iluminância calculada como um mapa
 Lighting data	Dados de iluminação
@@ -3228,6 +3230,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	As páginas já estão na ordem de sua designação
 The pages it generated stay	As páginas geradas por ele permanecem
 The pages, page templates, plot frames and page types that chose it get the default	As páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram recebem o padrão
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	O papel das páginas, dos formulários e do layout do painel na tela, no tema claro e no escuro; folhas escuras têm linhas claras. Impressões e exportações continuam em papel branco
 The part of the placed symbol could not be assigned.	Não foi possível atribuir a peça do símbolo posicionado.
 The part picture is no longer in the symbol	A imagem da peça não está mais no símbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.

@@ -748,6 +748,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Ошибка импорта DXF: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF импортирован как лист {}: элементов чертежа – {}, текстов – {}
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF импортирован как лист {}: элементов чертежа – {}, текстов – {} (не импортировано: {})
+Dark grey	Тёмно-серый
 Dark grid	Тёмная сетка
 Dash-dot	Штрихпунктирная
 Dashed	Штриховая
@@ -1559,6 +1560,7 @@ Level {} of building {}	Этаж {} здания {}
 Levels	Уровни
 Library	Библиотека
 Library files changed by another program were applied ({}): {}	Применены файлы библиотеки, изменённые другой программой ({}): {}
+Light grey	Светло-серый
 Light grid	Светлая сетка
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Расчёт освещения: помещения уровня с их светильниками и рассчитанная освещённость в виде карты
 Lighting data	Данные освещения
@@ -3227,6 +3229,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	Листы уже расположены в порядке их обозначения
 The pages it generated stay	Созданные им листы остаются
 The pages, page templates, plot frames and page types that chose it get the default	Листы, шаблоны листов, рамки листов и типы листов, выбравшие её, получают надпись по умолчанию
+The paper of the pages, forms and the panel layout on the screen, in the light and the dark theme; dark sheets have light lines. Prints and exports stay on white paper	Бумага страниц, форм и компоновки шкафа на экране, в светлой и тёмной теме; на тёмных листах линии светлые. Печать и экспорт остаются на белой бумаге
 The part of the placed symbol could not be assigned.	Не удалось назначить изделие размещённого символа.
 The part picture is no longer in the symbol	Изображения изделия больше нет в символе
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База данных изделий общая для всех проектов. Изделия копируются в проект, когда их назначают устройству.

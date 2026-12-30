@@ -50,6 +50,7 @@ Average illuminance	Middelbelysningsstyrke
 Barrier	Afskærmning
 Below	Under
 Bill of materials	Stykliste
+Black	Sort
 Bold	Fed
 Bottom	Bund
 Bottom with removable gland plate	Bund med aftagelig flangeplade
@@ -1007,6 +1008,7 @@ Warning	Advarsel
 Warnings	Advarsler
 Weather file (EPW)	Vejrfil (EPW)
 Weight	Vægt
+White	Hvid
 Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
 Width and height must be greater than 0	Bredde og højde skal være større end 0
