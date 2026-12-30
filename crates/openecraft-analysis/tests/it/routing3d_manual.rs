@@ -1028,6 +1028,34 @@ fn wires_laid_by_hand_in_one_duct_keep_their_lanes_when_one_of_them_goes() {
     }
 }
 
+/// Two wires laid by hand straight through one slot on either side of a cable duct give way to each other only as far as the
+/// slot is wide, not into its fingers.
+#[test]
+fn wires_laid_by_hand_through_one_slot_stay_in_it() {
+    let mut prj = demo_project();
+    let duct = prj.layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Duct && i.w > i.h && i.y == 250.0).unwrap().clone();
+    let (finger, step) = panel::duct_fingers(duct.w);
+    let along = manual::slot_near(duct.w, 100.0);
+    let keys = ["-Q1:2|-K1:1", "-Q1:4|-K1:3"];
+    for key in keys {
+        let an = Analysis::build(&prj);
+        let slot = |side| ControlPoint { on: Some(Surface::Duct(duct.id, side)), at: [along, 45.0, 0.0], slant: true, ..plate(&prj, 0.0, 0.0) };
+        let slots = vec![slot(0), slot(1)];
+        manual::lay(&mut prj, &an.routing, key, slots, false).unwrap();
+        prj.edit_control(key, |c| c.slant_end = true);
+    }
+    let an = Analysis::build(&prj);
+    let left = panel::face_point(&prj.layout.enclosures[0], Face::Plate, [duct.x + along, duct.y, 0.0]);
+    for key in keys {
+        let it = an.routing.item(key).unwrap();
+        for y in [left[1], left[1] + duct.h] {
+            let s = it.points.windows(2).find(|s| s[0][1] != s[1][1] && (s[0][1] - y) * (s[1][1] - y) <= 0.0).unwrap();
+            let x = s[0][0] + (s[1][0] - s[0][0]) * (y - s[0][1]) / (s[1][1] - s[0][1]);
+            assert!((x - left[0]).abs() + it.diameter / 2.0 < (step - finger) / 2.0 + 0.1, "{key} runs {} beside the middle of its slot: {:?}", x - left[0], it.points);
+        }
+    }
+}
+
 /// Several wires through one place on the floor of a cable duct share it and stay in the duct.
 #[test]
 fn wires_through_the_same_place_in_a_duct_stay_in_it() {

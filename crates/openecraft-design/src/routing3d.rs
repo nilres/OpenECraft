@@ -2542,7 +2542,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             let others = laid.get(&leg.lineup).map_or(&[][..], |o| o);
             let aside = (!stays && led_by_hand && !hand.is_some_and(stacked)).then_some(others).and_then(|others| {
                 let lain: Vec<(V3, V3, f32)> = others.iter().flat_map(|o| o.points.windows(2).map(|s| (s[0], s[1], o.half))).collect();
-                let clear = |way: &[V3], ends: [bool; 2]| space.line_clear(way, ends, &req) || ends == [true; 2] && space.still_free(way, &req);
+                let clear = |way: &[V3], ends: [bool; 2]| (space.line_clear(way, ends, &req) || ends == [true; 2] && space.still_free(way, &req)) && space.keeps_to_slots(way, &points, job.diameter / 2.0);
                 let lane = bundles::on_free_lanes(&points, &before, &grid::corner_radii(&points, radius), job.diameter / 2.0, &lain, &space.channels(), &clear)?;
                 Some(lane.0).filter(|l| clear(l, [true; 2]))
             });

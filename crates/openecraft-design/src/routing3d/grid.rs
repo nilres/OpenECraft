@@ -2825,29 +2825,54 @@ impl Space {
         self.ducts.iter().map(inside).collect()
     }
 
-    /// The width of the narrowest slot of a duct wall the route along `points` runs through
-    /// (not where another duct opens into the duct there, nor over its ends).
-    pub(super) fn narrowest_slot(&self, points: &[V3]) -> Option<f32> {
-        let mut least: Option<f32> = None;
+    /// Where a route along `points` runs through the walls of the cable ducts (not where another duct opens into the duct
+    /// there, nor over its ends): the duct, which face of its walls (the outer ones first), and how far along the duct.
+    fn through_walls(&self, points: &[V3]) -> Vec<(usize, usize, f32)> {
+        let mut out = Vec::new();
         for (i, d) in self.ducts.iter().enumerate() {
             let side = 3 - d.axis - d.depth;
-            let (finger, step) = panel::duct_fingers(d.hi[d.axis] - d.lo[d.axis]);
             let in_other = |q: V3| self.ducts.iter().enumerate().any(|(j, o)| j != i && (0..3).all(|k| q[k] >= o.lo[k] - 1.0 && q[k] <= o.hi[k] + 1.0));
             for s in points.windows(2) {
-                for wall in [d.lo[side], d.hi[side]] {
+                for (face, wall) in [d.lo[side], d.hi[side], d.lo[side] + d.base, d.hi[side] - d.base].into_iter().enumerate() {
                     let (a, b) = (s[0][side] - wall, s[1][side] - wall);
                     if a * b >= 0.0 {
                         continue;
                     }
                     let q = add(s[0], scale(sub(s[1], s[0]), a / (a - b)));
                     let along = q[d.axis] > d.lo[d.axis] + 0.5 && q[d.axis] < d.hi[d.axis] - 0.5;
-                    if step > 0.0 && along && d.height(q) > d.base && d.height(q) < d.top && !in_other(q) {
-                        least = Some(least.map_or(step - finger, |l| l.min(step - finger)));
+                    if along && d.height(q) > d.base && d.height(q) < d.top && !in_other(q) {
+                        out.push((i, face, q[d.axis] - d.lo[d.axis]));
                     }
                 }
             }
         }
-        least
+        out
+    }
+
+    /// The width of the narrowest slot of a duct wall the route along `points` runs through.
+    pub(super) fn narrowest_slot(&self, points: &[V3]) -> Option<f32> {
+        let outer = self.through_walls(points).into_iter().filter(|w| w.1 < 2);
+        outer.map(|(i, ..)| self.fingers(i)).filter(|(_, step)| *step > 0.0).map(|(finger, step)| step - finger).reduce(f32::min)
+    }
+
+    /// The fingers of the walls of the cable duct number `i` ([`panel::duct_fingers`]).
+    fn fingers(&self, i: usize) -> (f32, f32) {
+        let d = &self.ducts[i];
+        panel::duct_fingers(d.hi[d.axis] - d.lo[d.axis])
+    }
+
+    /// A piece `way` of a route, moved aside from the way along `points`, runs no deeper into the fingers of the duct walls
+    /// than that does where it goes through them.
+    pub(super) fn keeps_to_slots(&self, way: &[V3], points: &[V3], half: f32) -> bool {
+        let into = |i: usize, along: f32| {
+            let (d, (finger, step)) = (&self.ducts[i], self.fingers(i));
+            if step > 0.0 { ((along - super::manual::slot_near(d.hi[d.axis] - d.lo[d.axis], along)).abs() + half - (step - finger) / 2.0).max(0.0) } else { 0.0 }
+        };
+        let was = self.through_walls(points);
+        self.through_walls(way).into_iter().all(|(i, face, along)| {
+            let there = was.iter().filter(|w| (w.0, w.1) == (i, face)).min_by(|a, b| (a.2 - along).abs().total_cmp(&(b.2 - along).abs()));
+            there.is_none_or(|w| into(i, along) <= into(i, w.2) + 0.05)
+        })
     }
 
     /// The point is the middle of a cell.
