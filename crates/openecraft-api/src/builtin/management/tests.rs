@@ -747,3 +747,23 @@ fn a_switched_off_option_is_removed_with_its_content_in_one_step() {
     let kept = with(&off, "remove_model_option", json!({ "name": "PLC" }));
     assert_eq!(kept.pages.len(), prj.pages.len());
 }
+
+#[test]
+fn the_sections_of_an_option_are_assigned_renamed_and_dissolved_in_steps() {
+    use crate::builtin::step_testing::{read, refused, setup, step};
+    let (p, prj) = setup();
+    let with = |prj: &Project, name: &str, args: serde_json::Value| step(&p, prj, name, args, true, &[]);
+    let id = prj.pages.iter().flat_map(|pg| &pg.symbols).next().unwrap().id;
+    let made = with(&prj, "define_model_option", json!({ "name": "PLC" }));
+    let made = with(&made, "assign_model_option", json!({ "name": "PLC", "pages": "4", "ids": [id], "section": "Inputs" }));
+    let listed = read(&p, &made, "list_model_options", json!({})).unwrap();
+    assert_eq!(listed[0]["sections"], json!({ "Inputs": 2 }));
+    assert!(listed[0]["content"].as_array().unwrap().iter().all(|c| c["section"] == "Inputs"));
+    let named = with(&made, "set_model_option_section", json!({ "name": "PLC", "section": "Inputs", "new_name": "Outputs" }));
+    assert_eq!(named.model_options.options[0].sections.keys().collect::<Vec<_>>(), ["Outputs"]);
+    refused(&p, &named, "set_model_option_section", json!({ "name": "PLC", "section": "Inputs" }));
+    let taken = with(&named, "assign_model_option", json!({ "name": "PLC", "ids": [id], "section": "" }));
+    assert_eq!(taken.model_options.options[0].sections["Outputs"].len(), 1);
+    let gone = with(&named, "set_model_option_section", json!({ "name": "PLC", "section": "Outputs" }));
+    assert_eq!((gone.model_options.options[0].sections.len(), gone.model_options.options[0].members.len()), (0, 2));
+}
