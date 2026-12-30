@@ -141,8 +141,12 @@ impl Studio {
     /// showed that the project is loading).
     pub fn tick(&mut self) {
         self.session.opening_shown();
-        self.session.commit(!self.editor.busy() && !self.panel.busy());
+        self.commit();
         self.session.refresh(&self.plugins, false);
+    }
+
+    fn commit(&mut self) {
+        self.session.commit(!self.editor.busy() && !self.panel.busy());
     }
 
     /// Waits for the analysis of a project just opened (tests, the first answer).
@@ -470,6 +474,8 @@ impl Studio {
     /// Switches the language of the canvases and of everything generated.
     pub fn set_language(&mut self, code: &str) -> Result<(), String> {
         let lang = Lang::from_code(code).ok_or_else(|| tr_fmt!("Unknown language: {}", code))?;
+        // Before the routing is asked for: the answer is dropped once the project changed.
+        self.commit();
         openecraft_i18n::set_lang(lang);
         for ctx in &self.contexts {
             openecraft_ui::fonts::follow_language(ctx);
@@ -499,9 +505,9 @@ impl Studio {
                     _ => self.session.redo(),
                 };
                 self.session.clamp_page();
-                // A search under way is of the project as it was.
+                // A search under way is of the project as it was: the one shown now is searched.
                 if self.session.awaits_routing() {
-                    self.search += 1;
+                    self.ask_worker();
                 }
                 Ok(Value::Null)
             }

@@ -8566,10 +8566,31 @@
               "$ref": "#/$defs/value"
             }
           ],
+          "description": "Without sensor / actuator search",
+          "title": "plc.no_target_search"
+        },
+        "0.549": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
           "description": "The motors behind it run together",
           "title": "device.motors_together"
         },
-        "0.547": {
+        "0.550": {
           "anyOf": [
             {
               "additionalProperties": false,
