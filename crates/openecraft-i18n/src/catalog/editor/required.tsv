@@ -3065,6 +3065,7 @@ Name of the new branch	Name des neuen Zweigs	Nom de la nouvelle branche	Nombre d
 Name of the new folder	Name des neuen Ordners	Nom du nouveau dossier	Nombre de la carpeta nueva
 Name of the plot style of the layer	Name des Plotstils der Ebene	Nom du style de tracé du calque	Nombre del estilo de trazado de la capa
 Name on the server	Name auf dem Server	Nom sur le serveur	Nombre en el servidor
+Name or group	Name oder Gruppe	Nom ou groupe	Nombre o grupo
 Name the inspector in the report data first.	Zuerst den Prüfer in den Berichtsdaten angeben.	Indiquez d'abord le contrôleur dans les données du rapport.	Indique primero el inspector en los datos del informe.
 Name the view to change (view)	Nennen Sie die Ansicht, die geändert werden soll (view)	Indiquez la vue à modifier (view)	Indique la vista que hay que cambiar (view)
 Name, if it is not in the list	Name, falls nicht in der Liste	Nom, s'il n'est pas dans la liste	Nombre, si no está en la lista
@@ -3305,6 +3306,7 @@ No numbers and no legend	Keine Nummern und keine Legende	Ni numéros ni légende
 No numbers for	Keine Nummern für	Pas de numéros pour	Sin números para
 No object has such a value	Kein Objekt hat einen solchen Wert	Aucun objet n'a une telle valeur	Ningún objeto tiene un valor así
 No object of this project gives a text for it	Kein Objekt dieses Projekts ergibt dafür einen Text	Aucun objet de ce projet ne donne de texte pour elle	Ningún objeto de este proyecto da un texto para ella
+No option fits the filter.	Keine Option passt zum Filter.	Aucune option ne correspond au filtre.	Ninguna opción coincide con el filtro.
 No other cabinet in the project	Kein anderer Schrank im Projekt	Aucune autre armoire dans le projet	Ningún otro armario en el proyecto
 No other symbol fits the selected symbols	Kein anderes Symbol passt zu den ausgewählten Symbolen	Aucun autre symbole ne convient aux symboles sélectionnés	Ningún otro símbolo se ajusta a los símbolos seleccionados
 No other symbol fits these placements	Kein anderes Symbol passt zu diesen Platzierungen	Aucun autre symbole ne convient à ces placements	Ningún otro símbolo se ajusta a estas colocaciones
@@ -5213,9 +5215,11 @@ Swing the swing frames out of the open cabinet or back in: what is mounted on a 
 Switch off the check \"{}\"	Prüfung \"{}\" abschalten	Désactiver la vérification \"{}\"	Desactivar la comprobación \"{}\"
 Switch the option on	Option einschalten	Activer l'option	Activar la opción
 Switch to it	Dorthin wechseln	Y passer	Cambiar a ella
+Switched off	Ausgeschaltet	Désactivées	Desactivadas
 Switched off for this installation ({})	Für diese Installation abgeschaltet ({})	Désactivé pour cette installation ({})	Desactivado para esta instalación ({})
 Switched off on this computer ({})	Auf diesem Computer abgeschaltet ({})	Désactivé sur cet ordinateur ({})	Desactivado en este equipo ({})
 Switched off, the line stays in the filter without effect	Ausgeschaltet bleibt die Zeile ohne Wirkung im Filter	Désactivée, la ligne reste dans le filtre sans effet	Desactivada, la línea permanece en el filtro sin efecto
+Switched on	Eingeschaltet	Activées	Activadas
 Switched to the branch {}	Zum Zweig {} gewechselt	Passé à la branche {}	Se cambió a la rama {}
 Switched-off option	Ausgeschaltete Option	Option désactivée	Opción desactivada
 Switched-off options	Ausgeschaltete Optionen	Options désactivées	Opciones desactivadas

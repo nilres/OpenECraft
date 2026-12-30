@@ -475,3 +475,44 @@ fn removing_an_option_with_its_content_is_one_step() {
     one_step(&mut session, "remove_model_option", |s| step(s, Step::RemoveContent("PLC".into()))).unwrap();
     assert!(session.prj.whole_pages().all(|p| p.id != page));
 }
+
+#[test]
+fn the_options_are_listed_by_group_and_filtered() {
+    let mut prj = Project::new_default();
+    for (name, group) in [("690 V", "Voltage"), ("Heater", ""), ("Star-delta", "Start"), ("400 V", "Voltage")] {
+        options::define(&mut prj, name, "", "").unwrap();
+        options::set_group(&mut prj, name, group).unwrap();
+    }
+    options::set_active(&mut prj, "690 V", false).unwrap();
+    let rows = |text: &str, state| option_rows(&prj, text, state).into_iter().map(|(g, rows)| (g, rows.iter().map(|i| prj.model_options.options[*i].name.as_str()).collect::<Vec<_>>())).collect::<Vec<_>>();
+    let (start, voltage) = ("Start".to_string(), "Voltage".to_string());
+    assert_eq!(rows("", None), [(String::new(), vec!["Heater"]), (start.clone(), vec!["Star-delta"]), (voltage.clone(), vec!["690 V", "400 V"])]);
+    assert_eq!(rows(" volt", Some(true)), [(voltage.clone(), vec!["400 V"])]);
+    assert_eq!(rows("star", None), [(start, vec!["Star-delta"])]);
+    assert_eq!(rows("", Some(false)), [(voltage, vec!["690 V"])]);
+    assert!(rows("pump", None).is_empty());
+}
+
+#[test]
+fn drawing_folded_and_filtered_options_writes_nothing() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = with_options_and_subproject();
+    for name in ["230 V", "400 V"] {
+        options::define(&mut prj, name, "", "").unwrap();
+        options::set_group(&mut prj, name, "Voltage").unwrap();
+    }
+    app.replace_project(prj, None);
+    app.projects_ui.tab = Tab::Options;
+    let before = project(&app.session);
+    for (filter, state, closed) in [("", None, false), ("", None, true), ("volt", None, true), ("volt", Some(false), false)] {
+        app.projects_ui.option_filter = filter.into();
+        app.projects_ui.option_state = state;
+        app.projects_ui.closed_groups = if closed { ["Voltage".to_string()].into() } else { Default::default() };
+        for _ in 0..2 {
+            ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), ..Default::default() }, |ui| pane(&mut app, ui)).drop_without_applying_deltas();
+        }
+    }
+    app.session.commit(true);
+    assert!(project(&app.session) == before);
+}

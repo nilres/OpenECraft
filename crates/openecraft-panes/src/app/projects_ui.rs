@@ -17,7 +17,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::io as fs;
 use openecraft_ui::row_menu::{self, Offered};
 use serde_json::json;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum Tab {
@@ -74,6 +74,10 @@ pub struct ProjectsUi {
     pub option_group: Option<(String, String)>,
     /// The switched-off option the pane asks about: what becomes of its content.
     pub option_leaving: Option<String>,
+    /// The name or group the options are filtered by, the state shown (none: both) and the groups folded.
+    pub option_filter: String,
+    pub option_state: Option<bool>,
+    pub closed_groups: BTreeSet<String>,
     pub comment: String,
     pub pdf: bool,
     pub compact: bool,
@@ -579,6 +583,24 @@ fn subprojects_tab(prj: &Project, plugins: &Plugins, st: &mut ProjectsUi, ui: &m
     (action, discard.map(Step::Discard))
 }
 
+/// The options the pane lists, by their place in the project: those without a group, then each group by its name.
+/// `text` is looked for in the name and the group; `state` leaves only the active or the inactive ones.
+pub fn option_rows(prj: &Project, text: &str, state: Option<bool>) -> Vec<(String, Vec<usize>)> {
+    let text = text.trim().to_lowercase();
+    let mut groups: Vec<(String, Vec<usize>)> = Vec::new();
+    for (i, o) in prj.model_options.options.iter().enumerate() {
+        if state.is_some_and(|s| s != o.active) || ![&o.name, &o.group].iter().any(|t| t.to_lowercase().contains(&text)) {
+            continue;
+        }
+        match groups.iter_mut().find(|(name, _)| *name == o.group) {
+            Some((_, rows)) => rows.push(i),
+            None => groups.push((o.group.clone(), vec![i])),
+        }
+    }
+    groups.sort_by(|(a, _), (b, _)| b.is_empty().cmp(&a.is_empty()).then_with(|| openecraft_core::model::natural_cmp(a, b)));
+    groups
+}
+
 /// Draws the model options; the descriptions and conditions as typed go to `typed`, applied after drawing.
 fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, selected: &mut BTreeSet<u64>, ui: &mut egui::Ui, typed: &mut Vec<OptionFields>) -> Option<Step> {
     let mut step = None;
@@ -595,13 +617,48 @@ fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, select
             ui.label(tr_fmt!("The current page belongs to option {}.", o.name));
         }
         let config = &prj.configuration;
+        // One option needs no filter, and one typed before does not hide it.
+        let several = prj.model_options.options.len() > 1;
+        if several {
+            ui.horizontal_wrapped(|ui| {
+                ui.add(egui::TextEdit::singleline(&mut st.option_filter).hint_text(tr("Filter…")).desired_width(160.0)).on_hover_text(tr("Name or group"));
+                for (state, label) in [(None, tr("All")), (Some(true), tr("Switched on")), (Some(false), tr("Switched off"))] {
+                    ui.selectable_value(&mut st.option_state, state, label);
+                }
+            });
+        }
+        let groups = if several { option_rows(prj, &st.option_filter, st.option_state) } else { option_rows(prj, "", None) };
+        if several && groups.is_empty() {
+            ui.weak(tr("No option fits the filter."));
+        }
+        // A search looks into the folded groups too.
+        let searching = several && !st.option_filter.trim().is_empty();
         egui::ScrollArea::horizontal().id_salt("model_options_scroll").auto_shrink([false, true]).show(ui, |ui| {
             egui::Grid::new("model_options").striped(true).num_columns(7).spacing([10.0, 4.0]).show(ui, |ui| {
                 for h in [tr("Active"), tr("Name"), tr("Group"), tr("Description"), tr("Condition"), tr("Content"), ""] {
                     ui.strong(h);
                 }
                 ui.end_row();
-                for (i, o) in prj.model_options.options.iter().enumerate() {
+                let mut rows: Vec<usize> = Vec::new();
+                let mut heads: BTreeMap<usize, (&str, usize)> = BTreeMap::new();
+                for (group, held) in &groups {
+                    if !group.is_empty() {
+                        heads.insert(held[0], (group, held.len()));
+                    }
+                    rows.extend(held);
+                }
+                for (i, o) in rows.into_iter().map(|i| (i, &prj.model_options.options[i])) {
+                    let open = searching || !st.closed_groups.contains(&o.group);
+                    if let Some((group, n)) = heads.get(&i) {
+                        ui.label("");
+                        if ui.selectable_label(false, egui::RichText::new(format!("{} {group} ({n})", if open { "⏷" } else { "▶" })).strong()).clicked() && !searching && !st.closed_groups.remove(*group) {
+                            st.closed_groups.insert(group.to_string());
+                        }
+                        ui.end_row();
+                    }
+                    if !open && !o.group.is_empty() {
+                        continue;
+                    }
                     let menu = row_menu::begin(ui, ("option", &o.name));
                     let pages = options::page_count(prj, o);
                     let mut fields = OptionFields { row: i, name: o.name.clone(), description: o.description.clone(), condition: o.condition.clone() };
