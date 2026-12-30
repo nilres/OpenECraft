@@ -1405,6 +1405,27 @@ fn a_point_placed_on_a_crossing_defines_the_wire_asked_for() {
     assert_eq!(pg.conn_defs[0].line, id);
 }
 
+/// The part of a device in the section stays with the device: it is moved, not copied.
+#[test]
+fn a_moved_section_keeps_the_tags_of_devices_that_are_partly_in_it() {
+    let mut s = demo_session();
+    let prj = s.project_mut().unwrap();
+    let mut empty = openecraft_core::model::Page::default();
+    (empty.id, empty.name) = (prj.new_id(), "99".into());
+    prj.pages.push(empty);
+    prj.fix_next_id();
+    let (page, main) = prj.pages.iter().find_map(|p| p.symbols.iter().find(|s| s.sym == "main3").map(|s| (prj.page_full_name(p), s.clone()))).unwrap();
+    let functions = |s: &Session| s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).filter(|x| x.tag == main.tag).count();
+    let (before, tags) = (functions(&s), s.project().unwrap().all_tags());
+    run(&mut s, "move_circuit_section", json!({ "page": page, "ids": [main.id], "to_page": "99", "x": 100, "y": 100 })).unwrap();
+    assert!(s.project().unwrap().pages.last().unwrap().symbols.iter().any(|x| x.sym == "main3" && x.tag == main.tag));
+    assert_eq!((functions(&s), s.project().unwrap().all_tags()), (before, tags));
+    // A PLC point keeps its address, the card has others on the page it leaves.
+    let (page, point) = s.project().unwrap().pages.iter().find_map(|p| p.symbols.iter().rfind(|x| x.sym == "plc_in").map(|x| (s.project().unwrap().page_full_name(p), x.clone()))).unwrap();
+    run(&mut s, "move_circuit_section", json!({ "page": page, "ids": [point.id], "to_page": "99", "x": 200, "y": 100 })).unwrap();
+    assert!(s.project().unwrap().pages.last().unwrap().symbols.iter().any(|x| x.tag == point.tag && x.label == point.label));
+}
+
 /// F06.1: a coil moved to another page is still connected with its contact.
 #[test]
 fn a_section_is_moved_to_another_page_with_its_connections() {

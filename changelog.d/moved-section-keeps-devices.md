@@ -1,0 +1,1 @@
+- **Move a circuit section:** the command `move_circuit_section` keeps the device tags and PLC addresses of the section, also of a device that has further functions on other pages. Cutting a section no longer bridges contacts that stand close together.

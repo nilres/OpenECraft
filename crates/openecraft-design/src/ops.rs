@@ -2048,8 +2048,9 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
                         s.set_bundle(name);
                     }
                 }
-                // Points on a card the target has already take its next free addresses.
+                // Points on a card the target has already take its next free addresses; kept, only where theirs is taken.
                 Func::Plc if existing.contains(&s.tag) && def.plc_channel.is_none() && def.plc_channels.is_empty()
+                    && (tags != PasteTags::Keep || prj.pages.iter().flat_map(|p| &p.symbols).any(|x| x.tag == s.tag && x.label == s.label))
                     && is_plc_address(prj, &s.tag, &s.label) => {
                     s.label = next_plc_address(prj, &def, &s.tag);
                 }
