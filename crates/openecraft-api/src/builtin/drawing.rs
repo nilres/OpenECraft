@@ -350,7 +350,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "delete_symbol_definition",
-        help: tr_const!("Deletes a symbol from the symbols of the project; refused while it is placed"),
+        help: tr_const!("Deletes a symbol from the symbols of the project; refused while it is placed. The answer lists the parts that name it: the built-in symbol of the kind stands in for it"),
         params: &[param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols"))],
         run: |c, a| c.edit(|p| delete_symbol_definition(p, a)),
     },
@@ -1763,7 +1763,7 @@ fn delete_symbol_definition(prj: &mut Project, a: &Args) -> Result<Value, String
         return Err(tr("The symbol is placed in the project").to_string());
     }
     let gone = prj.symbols.remove(i);
-    Ok(json!({ "deleted": gone.key, "name": gone.name }))
+    Ok(json!({ "deleted": gone.key, "name": gone.name, "parts": parts::symbol_users(prj, &gone.key) }))
 }
 
 fn rename_symbol_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1779,7 +1779,7 @@ fn rename_symbol_definition(prj: &mut Project, a: &Args) -> Result<Value, String
 fn retire_symbol_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = own_symbol(prj, a.req("symbol"))?;
     prj.symbols[i].retired = a.value("retired").and_then(Value::as_bool).unwrap_or(true);
-    Ok(json!({ "symbol": prj.symbols[i].key, "retired": prj.symbols[i].retired, "placements": openecraft_core::symlib::usage(prj, &prj.symbols[i].key) }))
+    Ok(json!({ "symbol": prj.symbols[i].key, "retired": prj.symbols[i].retired, "placements": openecraft_core::symlib::usage(prj, &prj.symbols[i].key), "parts": parts::symbol_users(prj, &prj.symbols[i].key) }))
 }
 
 fn copy_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {

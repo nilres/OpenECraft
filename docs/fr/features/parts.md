@@ -209,7 +209,8 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   et une macro du fabricant passe avant toutes. Les fonctions ouvertes d'un appareil sont aussi placées avec leurs
   symboles ; une variante de symbole seulement quand l'article a été placé dans le projet. Un symbole que le projet n'a
   pas, ou qui a un autre nombre de points de connexion, n'est pas placé : le symbole intégré le remplace, et le
-  contrôle `part_symbols` signale l'article et la fonction. Les symboles et la marque restent quand l'article est
+  contrôle `part_symbols` signale l'article et la fonction. Avant la suppression d'un symbole que des articles nomment,
+  l'éditeur de symboles liste ces articles. Les symboles et la marque restent quand l'article est
   importé de nouveau ou mis à jour depuis le serveur d'articles. Colonne CSV `Function symbols` (un tableau JSON des
   clés, `*` devant celle de la fonction par défaut). Commandes : `list_part_functions`, `set_part_function`.
 - **Variantes de symbole** (onglet *Graphiques*) : les symboles qu'un import EPLAN (EDZ, XML d'articles) a donnés à

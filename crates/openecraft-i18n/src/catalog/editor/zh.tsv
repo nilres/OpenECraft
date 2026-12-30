@@ -775,6 +775,7 @@ Delete template	删除模板
 Delete the group	删除组
 Delete the layer; its items move to the default layer	删除图层；其元素将移到默认图层
 Delete the property and all its values	删除该属性及其所有值
+Delete the symbol {}?	删除符号 {}?
 Delete this workspace	删除此工作区
 Delete variant	删除变体
 Delete zone	删除安装区
@@ -1171,6 +1172,7 @@ Fullest stretch	最满段
 Function properties	功能属性
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	此列中没有自身功能文本的功能所使用的功能文本（设备列表、端子图、插头图和 PLC 图）
 Function texts	功能文本
+Function {}	功能 {}
 Functions of the parts	部件的功能
 Functions of the project data not placed yet	项目数据中尚未放置的功能
 Furniture	家具
@@ -3243,6 +3245,7 @@ Theme	主题
 There are several planned devices {} in the segment: change the tag of one of them	规划段中有多个已规划设备 {}：请更改其中一个的位号
 There are several segments {}: rename one of them	有多个规划段 {}：请重命名其中一个
 These options came along without their configurator condition, which the target does not have or does not meet: {}	这些选项已复制，但不带配置器条件，因为目标没有该条件或不满足该条件：{}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	项目的以下部件指定了此符号。没有该符号时，将使用该类型的内置符号代替:
 These settings are edited in their panes:	这些设置在各自的窗格中编辑：
 They stay and shine with the field; otherwise the field takes their place	它们保留并与阵列一起发光；否则阵列取代它们
 They stay kept and are tried again at the next start.	它们会继续保留，并在下次启动时重试。

@@ -1,7 +1,9 @@
 //! The symbols that stand for the functions of a part.
 
 use super::Project;
-use openecraft_parts::{FunctionSymbol, FunctionTemplate, Part};
+use crate::symlib::library_key;
+use openecraft_parts::{variant, FunctionSymbol, FunctionTemplate, Part};
+use serde::Serialize;
 
 /// Why a symbol of the project cannot stand for a part or a function ([`part_symbol_as`]).
 #[derive(Clone, Debug, PartialEq)]
@@ -63,6 +65,35 @@ pub fn check_function_symbol(prj: &Project, part: &Part, f: &FunctionTemplate) -
     }
 }
 
+/// A part of the project that names a symbol ([`symbol_users`]).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct SymbolUser {
+    /// The part number.
+    pub part: String,
+    /// The functions that name it, counted from 1.
+    pub functions: Vec<usize>,
+    /// It is the symbol of the part ([`Part::symbol`]).
+    pub symbol: bool,
+    /// It is the symbol of the part on installation plans ([`Part::plan_symbol`]).
+    pub plan_symbol: bool,
+}
+
+/// The parts of the project that name the symbol `key`, at any scale. A function that names a symbol variant of its
+/// part is left out: the part brings that symbol itself. What a variant inherits is listed with its base.
+pub fn symbol_users(prj: &Project, key: &str) -> Vec<SymbolUser> {
+    let named = |symbol: &str| library_key(symbol.trim()) == key;
+    let user = |p: &Part| {
+        let mut functions: Vec<usize> = p.functions.iter().zip(1..).filter(|(f, _)| named(&f.symbol)).map(|(_, n)| n).collect();
+        if !functions.is_empty() {
+            let whole = variant::resolve(p, &|n| prj.parts.iter().find(|b| b.number == n));
+            functions.retain(|n| whole.function_variant(&p.functions[n - 1]).is_none());
+        }
+        let user = SymbolUser { part: p.number.clone(), functions, symbol: named(&p.symbol), plan_symbol: named(&p.plan_symbol) };
+        (!user.functions.is_empty() || user.symbol || user.plan_symbol).then_some(user)
+    };
+    prj.parts.iter().filter_map(user).collect()
+}
+
 /// The symbols a function of a part can name in the part editor: the built-in ones and those of the project, but
 /// the retired ones and the symbol variants, which are the parts' own.
 pub fn function_symbols(prj: &Project) -> Vec<FunctionSymbol> {
@@ -73,3 +104,6 @@ pub fn function_symbols(prj: &Project) -> Vec<FunctionSymbol> {
     };
     crate::symbols::library().iter().map(|d| d.key).chain(own).filter_map(offered).collect()
 }
+
+#[cfg(test)]
+mod tests;

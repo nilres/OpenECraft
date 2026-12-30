@@ -1072,6 +1072,7 @@ Delete the layer; its items move to the default layer	Poista taso; sen kohteet s
 Delete the line type; its shapes and layers keep the look older versions draw	Poista viivatyyppi; sen muodot ja tasot säilyttävät vanhempien versioiden piirtämän ulkoasun
 Delete the property and all its values	Poista ominaisuus ja kaikki sen arvot
 Delete the released revision {}? The pages it kept are lost; the project goes back to the revision before.	Poistetaanko julkaistu revisio {}? Sen säilyttämät sivut menetetään; projekti palaa edelliseen revisioon.
+Delete the symbol {}?	Poistetaanko symboli {}?
 Delete the workspace {}?	Poistetaanko työtila {}?
 Delete the {} checked parts?	Poistetaanko {} valittua osaa?
 Delete this workspace	Poista tämä työtila
@@ -1596,6 +1597,7 @@ Fullest stretch	Eniten täytetty osuus
 Function properties	Toiminnon ominaisuudet
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Tämän sarakkeen niiden toimintojen toimintoteksti, joilla ei ole omaa (laiteluettelo, riviliitin-, pistoliitin- ja PLC-kaaviot)
 Function texts	Toimintotekstit
+Function {}	Toiminto {}
 Functions of the parts	Osien toiminnot
 Functions of the project data not placed yet	Projektitietojen toiminnot, joita ei ole vielä sijoitettu
 Furniture	Kalusteet
@@ -4309,6 +4311,7 @@ There are several segments {}: rename one of them	Segmenttejä {} on useita: nim
 There is nothing to import	Ei ole mitään tuotavaa
 There is nothing to save	Ei ole mitään tallennettavaa
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Nämä vaihtoehdot kopioitiin ilman konfiguraattorin ehtoa, jota kohteessa ei ole tai joka ei siellä täyty: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Nämä projektin osat nimeävät symbolin. Ilman sitä käytetään lajin sisäänrakennettua symbolia:
 These settings are edited in their panes:	Näitä asetuksia muokataan omissa ruuduissaan:
 They stay and shine with the field; otherwise the field takes their place	Ne pysyvät ja palavat kentän kanssa; muuten kenttä ottaa niiden paikan
 They stay kept and are tried again at the next start.	Ne säilytetään, ja niitä yritetään ladata uudelleen seuraavassa käynnistyksessä.

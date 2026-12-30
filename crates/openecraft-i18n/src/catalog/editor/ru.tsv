@@ -799,6 +799,7 @@ Delete template	Удалить шаблон
 Delete the group	Удалить группу
 Delete the layer; its items move to the default layer	Удалить слой; его объекты переносятся на слой по умолчанию
 Delete the property and all its values	Удалить свойство со всеми значениями
+Delete the symbol {}?	Удалить символ {}?
 Delete this workspace	Удалить это рабочее пространство
 Delete variant	Удалить вариант
 Delete zone	Удалить зону
@@ -1206,6 +1207,7 @@ Fullest stretch	Наиболее заполненный участок
 Function properties	Свойства функции
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Текст функции для функций в этом столбце, у которых нет собственного (список устройств, схемы клемм, штекеров и ПЛК)
 Function texts	Тексты функций
+Function {}	Функция {}
 Functions of the parts	Функции изделий
 Functions of the project data not placed yet	Ещё не размещённые функции данных проекта
 Furniture	Мебель
@@ -3357,6 +3359,7 @@ Theme	Тема
 There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
 There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Эти опции скопированы без условия конфигуратора, которого в цели нет или которое там не выполняется: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Эти изделия проекта указывают этот символ. Без него его заменит встроенный символ данного вида:
 These settings are edited in their panes:	Эти настройки изменяются в их панелях:
 They stay and shine with the field; otherwise the field takes their place	Они остаются и светят вместе с полем; иначе поле занимает их место
 They stay kept and are tried again at the next start.	Они остаются сохранёнными, и при следующем запуске попытка повторится.

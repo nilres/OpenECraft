@@ -800,6 +800,7 @@ Delete template	Ștergere șablon
 Delete the group	Ștergerea grupului
 Delete the layer; its items move to the default layer	Ștergeți stratul; elementele sale se mută pe stratul implicit
 Delete the property and all its values	Ștergerea proprietății și a tuturor valorilor sale
+Delete the symbol {}?	Ștergeți simbolul {}?
 Delete this workspace	Ștergerea acestui spațiu de lucru
 Delete variant	Ștergere variantă
 Delete zone	Ștergeți zona
@@ -1207,6 +1208,7 @@ Fullest stretch	Porțiunea cea mai plină
 Function properties	Proprietăți funcție
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Textul de funcție al funcțiilor din această coloană care nu au unul propriu (listă de dispozitive, scheme de borne, de conectori și PLC)
 Function texts	Texte de funcție
+Function {}	Funcția {}
 Functions of the parts	Funcțiile articolelor
 Functions of the project data not placed yet	Funcții ale datelor proiectului încă neplasate
 Furniture	Mobilier
@@ -3357,6 +3359,7 @@ Theme	Temă
 There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
 There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Aceste opțiuni au fost copiate fără condiția lor de configurator, pe care ținta nu o are sau nu o îndeplinește: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Aceste articole ale proiectului indică simbolul. Fără el, simbolul încorporat al tipului îi ia locul:
 These settings are edited in their panes:	Aceste setări se editează în panourile lor:
 They stay and shine with the field; otherwise the field takes their place	Rămân și luminează împreună cu câmpul; altfel câmpul le ia locul
 They stay kept and are tried again at the next start.	Rămân păstrate și se încearcă din nou la următoarea pornire.

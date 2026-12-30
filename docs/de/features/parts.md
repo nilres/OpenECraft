@@ -200,7 +200,8 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Markierung weg, und ein Makro des Herstellers geht allen vor. Auch die offenen Funktionen eines Geräts werden mit
   ihren Symbolen platziert; eine Symbolvariante erst, wenn der Artikel im Projekt platziert wurde. Ein Symbol, das das
   Projekt nicht hat, oder eines mit einer anderen Zahl von Anschlüssen wird nicht platziert: Das eingebaute steht
-  dafür, und die Prüfung `part_symbols` meldet Artikel und Funktion. Symbole und Markierung bleiben, wenn der Artikel
+  dafür, und die Prüfung `part_symbols` meldet Artikel und Funktion. Bevor ein Symbol gelöscht
+  wird, das Artikel nennen, listet der Symboleditor diese Artikel auf. Symbole und Markierung bleiben, wenn der Artikel
   erneut importiert oder vom Artikelserver aktualisiert wird. CSV-Spalte `Function symbols` (ein JSON-Array der
   Schlüssel, `*` vor dem der Vorgabe). Befehle: `list_part_functions`, `set_part_function`.
 - **Symbolvarianten** (Registerkarte *Grafik*): die Symbole, die ein EPLAN-Import (EDZ, Artikel-XML) dem Artikel

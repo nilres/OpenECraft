@@ -206,7 +206,8 @@ rápido.
   la marca, y una macro del fabricante va antes que todas. Las funciones abiertas de un dispositivo también se colocan
   con sus símbolos; una variante de símbolo solo cuando el artículo ya se colocó en el proyecto. Un símbolo que el
   proyecto no tiene, o uno con otro número de puntos de conexión, no se coloca: lo sustituye el integrado, y la
-  comprobación `part_symbols` avisa del artículo y la función. Los símbolos y la marca se mantienen al importar de nuevo
+  comprobación `part_symbols` avisa del artículo y la función. Antes de eliminar un símbolo que nombran artículos, el
+  editor de símbolos lista esos artículos. Los símbolos y la marca se mantienen al importar de nuevo
   el artículo o al actualizarlo desde el servidor de artículos. Columna CSV `Function symbols` (una matriz JSON de las
   claves, `*` antes de la de la función predeterminada). Comandos: `list_part_functions`, `set_part_function`.
 - **Variantes de símbolo** (pestaña *Gráficos*): los símbolos que una importación de EPLAN (EDZ, XML de artículos) dio

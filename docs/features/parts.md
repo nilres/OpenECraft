@@ -177,7 +177,8 @@ used, so a large database opens quickly.
   symbol variant takes the mark away, and a macro of the manufacturer goes before all of them. The open functions of a
   device are placed with their symbols too; a symbol variant only once the part was placed in the project. A symbol the
   project does not have, or one with another number of connection points, is not placed: the built-in one stands in for
-  it, and the check `part_symbols` reports the part and the function. Symbols and mark stay when the part is imported
+  it, and the check `part_symbols` reports the part and the function. Before a symbol that parts name is
+  deleted, the symbol editor lists these parts. Symbols and mark stay when the part is imported
   again or updated from the parts server. CSV column `Function symbols` (a JSON array of the keys, `*` before that of
   the default function). Commands: `list_part_functions`, `set_part_function`.
 - **Symbol variants** (tab *Graphics*): the symbols an EPLAN import (EDZ, article XML) put on the part, each with its
