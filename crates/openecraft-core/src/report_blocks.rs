@@ -158,14 +158,49 @@ fn fit(lines: &[Line], at: usize, per_page: usize, form: Option<&ReportForm>) ->
     if at + n >= lines.len() { per_page.max(n).max(1) } else { n.max(1) }
 }
 
+/// The lines a new page starts with since a column of [`ReportForm::new_page`] changes, in their order: the headings
+/// above the row go with it.
+fn breaks(table: &Table, lines: &[Line], form: Option<&ReportForm>) -> Vec<usize> {
+    let cols: Vec<usize> = form.map(|f| f.new_page.iter().filter_map(|c| column(table, c)).collect()).unwrap_or_default();
+    let mut out = Vec::new();
+    if cols.is_empty() {
+        return out;
+    }
+    let (mut before, mut at) = (None, 0);
+    for (k, line) in lines.iter().enumerate() {
+        match *line {
+            Line::Row(i) => {
+                if before.is_some_and(|b: usize| cols.iter().any(|&c| table.rows[b].get(c) != table.rows[i].get(c))) {
+                    out.push(at);
+                }
+                (before, at) = (Some(i), k + 1);
+            }
+            // The sums belong to the rows above them.
+            Line::Sum(..) => at = k + 1,
+            Line::Heading(..) => {}
+        }
+    }
+    out
+}
+
+/// The first line of `breaks` after line `at`.
+fn next_break(breaks: &[usize], at: usize) -> Option<usize> {
+    breaks.get(breaks.partition_point(|b| *b <= at)).copied()
+}
+
 /// The first line of every page, on which `fits` lines from a line on have room ([`fit`]); headings at the end of a page go to the next one, and so does a
-/// group (`group` of a line) of which less than `keep` lines fit ([`rows_from`]).
-fn page_starts<'a>(lines: &[Line], fits: &dyn Fn(usize) -> usize, keep: usize, group: &dyn Fn(&Line) -> &'a str) -> Vec<usize> {
+/// group (`group` of a line) of which less than `keep` lines fit ([`rows_from`]). Every line of `breaks` ([`breaks`]) starts one.
+fn page_starts<'a>(lines: &[Line], breaks: &[usize], fits: &dyn Fn(usize) -> usize, keep: usize, group: &dyn Fn(&Line) -> &'a str) -> Vec<usize> {
     let groups: Vec<&str> = if keep < 2 { Vec::new() } else { lines.iter().map(group).collect() };
     let mut out = vec![0];
     let mut at = 0;
     loop {
         let mut next = at + if keep < 2 { fits(at) } else { rows_from(&groups, at, fits(at), keep) };
+        if let Some(b) = next_break(breaks, at).filter(|b| *b <= next) {
+            out.push(b);
+            at = b;
+            continue;
+        }
         if next >= lines.len() {
             return out;
         }
@@ -431,6 +466,8 @@ struct Paging {
     rows: Vec<usize>,
     lines: Vec<Line>,
     starts: Vec<usize>,
+    /// The lines that start a page whatever fits ([`breaks`]).
+    breaks: Vec<usize>,
     per_page: usize,
     graphic: bool,
 }
@@ -449,8 +486,10 @@ impl Paging {
         let per_page = placed.map_or_else(|| page_rows(kind, form, graphic), |(t, _)| t.rows.max(1));
         let lines = lines(table, &rows, form, is_plain(kind, form, &part.view));
         // To the start of the next page; a page the block has not generated again yet shows as many lines as fit.
-        let starts = page_starts(&lines, &|at| fit(&lines, at, per_page, form), 0, &|_| "");
-        Paging { rows, lines, starts, per_page, graphic }
+        // A table on a drawing page has no next page.
+        let breaks = if placed.is_none() { breaks(table, &lines, form) } else { Vec::new() };
+        let starts = page_starts(&lines, &breaks, &|at| fit(&lines, at, per_page, form), 0, &|_| "");
+        Paging { rows, lines, starts, breaks, per_page, graphic }
     }
 }
 
@@ -502,12 +541,12 @@ pub fn all_page_tables(prj: &Project, an: &Analysis, kind: ReportId) -> Vec<(usi
 #[allow(clippy::too_many_lines)]
 fn page_of(prj: &Project, kind: ReportId, report: &Table, part: &ReportPart, (of, paging): (&Rows, &Paging), placed: bool) -> PageTable {
     let (form, table) = (of.form, &of.table);
-    let Paging { rows, lines: all_lines, starts, per_page, graphic } = paging;
+    let Paging { rows, lines: all_lines, starts, breaks, per_page, graphic } = paging;
     let (per_page, graphic) = (*per_page, *graphic);
     let layout = form.filter(|_| !placed).and_then(|f| f.layout.clone());
     let end = match starts.iter().position(|s| *s == part.first) {
         Some(k) => starts.get(k + 1).copied().unwrap_or(all_lines.len()),
-        None => part.first + fit(all_lines, part.first, per_page, form),
+        None => (part.first + fit(all_lines, part.first, per_page, form)).min(next_break(breaks, part.first).unwrap_or(usize::MAX)),
     };
     let end = if part.rows > 0 { end.min(part.first + part.rows) } else { end }.min(all_lines.len());
     let page_lines: &[Line] = all_lines.get(part.first..end).unwrap_or_default();
@@ -1014,7 +1053,7 @@ fn pages_of_rows(prj: &Project, block_rows: &BlockRows, block: &ReportBlock) -> 
             Line::Sum(_, from, _) => of_row(rows[from]),
         };
         let all = lines(table, &rows, form, plain);
-        page_starts(&all, &|at| fit(&all, at, per_page, form), keep, &of_line)
+        page_starts(&all, &breaks(table, &all, form), &|at| fit(&all, at, per_page, form), keep, &of_line)
     };
     if !block.per_group {
         let shown = &block_rows.block;

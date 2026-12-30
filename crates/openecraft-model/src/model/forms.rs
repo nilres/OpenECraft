@@ -187,6 +187,9 @@ pub struct ReportForm {
     /// The sums so far below the last row of a page that continues and above the first row of the next one.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub carry: bool,
+    /// Columns whose value starts a new page of a report page whenever it differs from that of the row above.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub new_page: Vec<String>,
     /// Alignment of columns by header name (default: left).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub align: BTreeMap<String, Anchor>,
