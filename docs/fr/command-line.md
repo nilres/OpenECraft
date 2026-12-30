@@ -116,6 +116,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   mène à un fichier que la copie prend de toute façon dans ces dossiers : un lien vers un
   dossier, hors du dossier de projet ou vers rien est laissé de côté, et la réponse le
   nomme dans `left_out`. Il en va de même pour une archive.
+- **Secourir un projet** : `rescue_project` enregistre une copie d'un projet qui ne peut
+  pas être enregistré ou ouvert parce qu'il contient des nombres qu'aucun fichier ne peut
+  contenir (NaN, infini, trop grand pour le champ). `--path <fichier>` désigne un fichier
+  de projet, une archive ou un dossier de projet qui ne peut pas être ouvert ; sans lui,
+  le projet ouvert est copié. Sans `--output`, il énumère les nombres avec leur champ et
+  leur objet et indique lesquels ont besoin d'une valeur (`needs_value`). Avec
+  `--output <nouveau fichier>`, il écrit la copie : les positions dessinées reçoivent la
+  valeur par défaut de leur champ, un prix manquant n'est pas défini, et toutes
+  les autres valeurs viennent de
+  `--values '{"electrical.supply.voltage": 400}'` ; sans elles, il refuse et nomme les
+  champs, il n'invente jamais de valeur. Là où `may_be_unknown` le permet, `null` dit que
+  personne ne connaît la valeur : la copie garde alors un constat qui la nomme jusqu'à sa
+  saisie. Qu'une limite ne s'applique pas (`null` aussi), c'est une personne qui le dit,
+  dans l'éditeur. Les modifications du journal d'un dossier de projet sont reprises ;
+  celles qui ne conviennent pas sont nommées. La propriété de projet `Replaced values` de la
+  copie énumère ce qui a été remplacé ou saisi, par qui et quand. L'original est
+  seulement lu. Une copie qui changerait une révision diffusée, une approbation ou une
+  signature est laissée à une personne, dans l'éditeur ; une valeur saisie pour les
+  contrôles de sécurité est enregistrée comme modifiée par un programme.
 - **Noms de fichiers tirés d'un nom de projet** : le nom d'un projet (`new_project`,
   `set_project_info`) peut contenir n'importe quel caractère. Un fichier ou un dossier
   nommé d'après un projet (Enregistrer sous, exports, le coffre, nouveaux dossiers de

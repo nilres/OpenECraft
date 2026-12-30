@@ -184,6 +184,18 @@ impl Pending {
         &self.lines
     }
 
+    /// Puts what `f` gives in the place of the parts the lines hold; those it gives none for stay.
+    pub fn each_part(&mut self, f: impl Fn(&crate::model::Part) -> Option<crate::model::Part>) {
+        for op in self.lines.iter_mut().flat_map(|line| &mut line.ops) {
+            let crate::engine::journal::LineOp::Typed(TypedOp::PartRow { before, after, .. }) = op else { continue };
+            for part in [before, after].into_iter().flatten() {
+                if let Some(other) = f(part) {
+                    **part = other;
+                }
+            }
+        }
+    }
+
     /// The numbers of the lines to replay.
     pub fn seqs(&self) -> impl Iterator<Item = u64> + '_ {
         self.seqs.iter().copied()

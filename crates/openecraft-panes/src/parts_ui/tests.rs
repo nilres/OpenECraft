@@ -295,3 +295,25 @@ fn the_menu_of_a_part_of_the_data_portal_selects_it_and_goes_to_its_successor() 
     assert_eq!((b.text.as_str(), b.selected.as_deref()), ("B.2", Some("B.2")));
     assert_eq!(client.status, tr("Searching…"));
 }
+
+#[test]
+fn a_png_becomes_the_picture_of_the_part_and_is_saved_with_it() {
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_pixel(400, 200, image::Rgb([200, 30, 30])).write_to(&mut png, image::ImageFormat::Png).unwrap();
+    let mut prj = demo_project();
+    let number = prj.parts[0].number.clone();
+    let (mut db, mut ui) = (PartsDb::default(), PartsUi::default());
+    ui.ask_model(Source::Project, number.clone());
+    ui.assign_model("front.png", pe::read_model(ModelKind::Picture, "front.png", png.get_ref()).unwrap(), &mut db, &mut prj).unwrap();
+    let picture = |prj: &Project| prj.parts.iter().find(|p| p.number == number).unwrap().picture.clone();
+    let small = image::load_from_memory(&openecraft_parts::base64::decode(&picture(&prj)).unwrap()).unwrap();
+    assert_eq!((small.width(), small.height()), (192, 96), "scaled down as by an EDZ import");
+    assert_eq!(picture(&Project::from_json(&prj.to_json()).unwrap()), picture(&prj));
+
+    // The parts database keeps it too, another file changes nothing.
+    db.push(prj.parts.iter().find(|p| p.number == number).unwrap().clone());
+    let saved = serde_json::to_string(&db.to_vec()).unwrap();
+    let back: Vec<Part> = serde_json::from_str(&saved).unwrap();
+    assert!(back.iter().any(|p| p.picture == picture(&prj)));
+    assert!(pe::read_model(ModelKind::Picture, "front.png", b"no picture").is_err());
+}

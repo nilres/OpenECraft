@@ -110,7 +110,7 @@ macro_rules! project_fields {
                     (FieldValue::review(a), FieldValue::review(b)) => a.same(b),
                     (FieldValue::property_db(a), FieldValue::property_db(b)) => a.same(b),
                     (FieldValue::field(a), FieldValue::field(b)) => a.same(b),
-                    _ => self == other,
+                    _ => shared_list::same(self, other),
                 }
             }
 
@@ -141,7 +141,7 @@ macro_rules! project_fields {
                 if let FieldValue::pages(v) = self {
                     return p.pages.len() == v.len() && p.pages.iter().zip(v).all(|(a, b)| std::ptr::eq(a, b) || shared_list::same(a, b));
                 }
-                match self { $(FieldValue::$f(v) => p.$f == *v),* }
+                match self { $(FieldValue::$f(v) => shared_list::same(&p.$f, v)),* }
             }
 
             pub(super) fn put(&self, p: &mut Project) {
@@ -153,7 +153,7 @@ macro_rules! project_fields {
         fn changed(a: &Project, b: &Project) -> Vec<Change> {
             let Project { $($f: _,)* id_floor: _, symbol_cache: _, function_places: _, stored_names: _ } = a;
             let mut out = Vec::new();
-            $(if a.$f != b.$f && !same_floats(stringify!($f), a, b) {
+            $(if a.$f != b.$f && !same_floats(stringify!($f), a, b) && !shared_list::same(&a.$f, &b.$f) {
                 out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
             })*
             out
@@ -163,7 +163,7 @@ macro_rules! project_fields {
         /// their values are not cloned.
         pub fn changed_beside_objects(a: &Project, b: &Project) -> Vec<Change> {
             let mut out = Vec::new();
-            $(if !matches!(stringify!($f), "pages" | "devices" | "names" | "parts") && (a.$f != b.$f || given(stringify!($f), a, b)) && !same_floats(stringify!($f), a, b) {
+            $(if !matches!(stringify!($f), "pages" | "devices" | "names" | "parts") && (given(stringify!($f), a, b) || a.$f != b.$f && !same_floats(stringify!($f), a, b) && !shared_list::same(&a.$f, &b.$f)) {
                 out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
             })*
             out
@@ -452,25 +452,34 @@ impl Project {
     /// the texts of the devices only now. The counter of ids asks for that only where a page the ops name is
     /// not settled.
     pub fn apply_step(&mut self, ops: &[Op]) -> Result<(), EngineError> {
-        self.apply_step_as(ops, None)
+        let failed = first_error(ops, |op| op.apply(self));
+        self.end_step(ops, None, failed)
     }
 
     /// [`Project::apply_step`] of the ops that make this project `working`: they differ on the pages `pages` only and in what
     /// follows from them. The pages are shared with it, with what their holders are bound to, and only the holders beside
-    /// the pages are bound again.
-    pub(crate) fn apply_step_to(&mut self, ops: &[Op], working: &Project, pages: &[u64]) -> Result<(), EngineError> {
-        self.apply_step_as(ops, Some((working, pages)))
-    }
-
-    fn apply_step_as(&mut self, ops: &[Op], to: Option<(&Project, &[u64])>) -> Result<(), EngineError> {
-        let failed = first_error(ops, |op| op.apply(self));
-        self.end_step(ops, to, failed)
+    /// the pages are bound again. `ids` as in [`Project::apply_step_on`].
+    pub(crate) fn apply_step_to(&mut self, ops: &[Op], working: &Project, pages: &[u64], ids: &mut PageIds) -> Result<(), EngineError> {
+        let failed = self.first_error_on(ops, ids);
+        self.end_step(ops, Some((working, pages)), failed)
     }
 
     /// [`Project::apply_step`] that searches the pages of the step alone where `ids`, kept by the caller from step to
     /// step, says that no other page has to do with it.
     pub fn apply_step_on(&mut self, ops: &[Op], ids: &mut PageIds) -> Result<(), EngineError> {
-        let Some(on) = ids.pages_of_step(self, ops) else { return self.apply_step(ops) };
+        let failed = self.first_error_on(ops, ids);
+        self.end_step(ops, None, failed)
+    }
+
+    /// [`first_error`] of `ops` applied to this project, on the pages of the step alone where `ids` allows it.
+    fn first_error_on(&mut self, ops: &[Op], ids: &mut PageIds) -> Option<(usize, EngineError)> {
+        if ops.is_empty() {
+            return None;
+        }
+        let Some(on) = ids.pages_of_step(self, ops) else {
+            super::stats::searched_step();
+            return first_error(ops, |op| op.apply(self));
+        };
         // The pages of the step in a project of their own, with what an op on them reads beside them.
         let blank = Arc::new(Page::default());
         let pages = on.iter().map(|&i| std::mem::replace(&mut self.pages.as_arcs_mut()[i], blank.clone())).collect();
@@ -480,7 +489,7 @@ impl Project {
         for (i, page) in on.into_iter().zip(part.pages.drain(..)) {
             self.pages.as_arcs_mut()[i] = page;
         }
-        self.end_step(ops, None, failed)
+        failed
     }
 
     /// Ends a step whose ops are applied up to the one that failed, if any ([`Project::apply_step`]); `to` as in

@@ -110,7 +110,7 @@ fn old_files_are_converted() {
     assert!(prj.to_json().contains(&written));
 
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
-    assert_eq!(current, Conversion { from: FORMAT, steps: Vec::new() });
+    assert_eq!(current, Conversion { from: FORMAT, steps: Vec::new(), notes: Vec::new() });
     let newer = prj.to_json().replace(&written, &format!("\"format\": {}", (NEWEST_FORMAT + 1).number()));
     let err = convert(&newer).unwrap_err();
     assert!(err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{err}");
@@ -240,7 +240,7 @@ fn every_old_fixture_upgrades_on_open() {
             assert_eq!((prj.format, prj.file_format()), (FORMAT, FORMAT), "format {from}");
             // Only the current format is written, and it is read without a step.
             let (again, conv) = read_project(prj.to_json().as_bytes()).unwrap();
-            assert_eq!(conv, Conversion { from: prj.format, steps: Vec::new() });
+            assert_eq!(conv, Conversion { from: prj.format, steps: Vec::new(), notes: Vec::new() });
             assert!(again == prj, "format {from}");
         }
     }
@@ -266,7 +266,7 @@ fn every_fixture_of_the_formats_by_tag_upgrades_on_open() {
             let written = prj.to_json();
             assert!(written.contains("\"tag\": {\n") && written.contains("\"id\": "), "format {from}");
             let (again, conv) = read_project(written.as_bytes()).unwrap();
-            assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new() }, "format {from}");
+            assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new(), notes: Vec::new() }, "format {from}");
             assert!(again == prj, "format {from}");
             assert_eq!(serde_json::to_value(&again).unwrap(), serde_json::to_value(&prj).unwrap(), "format {from}: the exchange form");
             assert_eq!(again.to_json(), written, "format {from}");
@@ -398,7 +398,7 @@ fn a_file_with_unknown_fields_keeps_them_when_opened_and_saved() {
     let (_, mut original) = with_unknown_fields();
     original["format"] = serde_json::json!(NEWEST_FORMAT);
     let (read, conv) = convert(&original.to_string()).unwrap();
-    assert_eq!(conv, Conversion { from: NEWEST_FORMAT, steps: vec![] });
+    assert_eq!(conv, Conversion { from: NEWEST_FORMAT, steps: vec![], notes: Vec::new() });
     assert_eq!(json_of(&read), original);
 }
 
@@ -425,7 +425,7 @@ fn the_identifiers_of_a_format_4_file_get_rows_with_ids_and_keep_their_texts() {
     let text = prj.to_json();
     assert!(text.contains("\"segments\"") && !text.contains("\"entries\"") && !text.contains("more_aspects"));
     let (again, conv) = convert(&text).unwrap();
-    assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new() });
+    assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new(), notes: Vec::new() });
     assert_eq!(again.structures, prj.structures);
     // The same in an archive and in the files of a folder.
     let (restored, _, _) = restore(&archive_with(&prj, &Default::default(), Vec::new()).unwrap()).unwrap();
@@ -663,4 +663,17 @@ fn the_backup_of_a_dated_format_is_named_by_its_date() {
     std::fs::write(dir.join("plant.oec.format2026.12.18.bak"), b"other").unwrap();
     assert_eq!(backup_path(&file, FileFormat::dated(2026, 12, 18), b"x").file_name().unwrap(), "plant.oec.format2026.12.18.1.bak");
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// The recovery copy of a project that cannot be saved holds what the user did, with the number that is the reason.
+#[test]
+fn a_project_with_a_number_no_file_can_hold_is_packed_for_the_program_itself() {
+    let mut prj = crate::sample::demo_project();
+    prj.cables[0].length = f32::INFINITY;
+    prj.pages[0].name = "Edited".into();
+    assert!(prj.checked_json().is_err());
+    let text = pack(&prj);
+    assert!(!not_packed(&text));
+    let back = unpack(&text).unwrap();
+    assert!(back.pages[0].name == "Edited" && back.cables[0].length.is_infinite());
 }

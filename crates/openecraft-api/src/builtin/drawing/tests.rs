@@ -3917,6 +3917,23 @@ fn commands_place_and_move_on_the_grid_of_the_page() {
     assert_eq!(page.symbols.iter().find(|x| Some(x.id) == boxed.as_u64()).unwrap().pos, p(301.0, 102.0));
 }
 
+/// Issue #2535: a symbol or text off the 4 mm grid stays where it is when a command changes something
+/// else, and in the direction a command does not name.
+#[test]
+fn a_change_without_a_position_moves_nothing_off_the_grid() {
+    let mut s = new_session();
+    run(&mut s, "set_page", json!({"page": "1", "grid": 1})).unwrap();
+    let coil = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "coil", "x": 101, "y": 99})).unwrap();
+    let text = run(&mut s, "add_text", json!({"page": "1", "x": 61, "y": 33, "text": "T"})).unwrap();
+    run(&mut s, "set_page", json!({"page": "1", "grid": 0})).unwrap();
+    let at = |v: &Value| (v["x"].as_f64().unwrap(), v["y"].as_f64().unwrap());
+    let change = |s: &mut Session, command: &str, v: Value| at(&run(s, command, v).unwrap());
+    assert_eq!(change(&mut s, "update_symbol", json!({"page": "1", "id": coil["id"], "tag": "-K7"})), (101.0, 99.0));
+    assert_eq!(change(&mut s, "update_symbol", json!({"page": "1", "id": coil["id"], "x": 121.3})), (120.0, 99.0));
+    assert_eq!(change(&mut s, "update_text", json!({"page": "1", "id": text["id"], "text": "U"})), (61.0, 33.0));
+    assert_eq!(change(&mut s, "update_text", json!({"page": "1", "id": text["id"], "y": 41.3})), (61.0, 40.0));
+}
+
 /// On a grid coarser than 4 mm wires still reach the connection points between its points, a row
 /// keeps its pitch and a change without a position moves nothing.
 #[test]

@@ -109,6 +109,21 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   or `history/` is taken only when it leads to a file the copy takes from these folders
   anyway: a link to a folder, out of the project folder or to nothing is left out, and
   the answer names it in `left_out`. The same holds for an archive.
+- **Rescuing a project**: `rescue_project` saves a copy of a project that cannot be saved
+  or opened because it holds numbers no file can hold (NaN, infinity, too large for the
+  field). `--path <file>` names a project file, archive or project folder that cannot be
+  opened; without it the open project is copied. Without `--output` it lists the numbers
+  with their field and object and says which need a value (`needs_value`). With
+  `--output <new file>` it writes the copy: drawn positions get the default of their
+  field, a price that is missing is not set, and all others are taken from
+  `--values '{"electrical.supply.voltage": 400}'`; without them it refuses and names the
+  fields, it never makes a value up. Where `may_be_unknown` says so, `null` answers that
+  nobody knows the value: the copy then keeps a finding that names it until it is entered.
+  A limit that does not hold (`null` too) is said by a person, in the editor. Changes in
+  the operation journal of a project folder come along; those that do not fit are named. The project property `Replaced values` of the copy
+  lists what was replaced or entered, by whom and when. The original is only read. A copy
+  that would change a released revision, an approval or a signature is left to a person, in
+  the editor; a value entered for the safety checks is recorded as changed by a program.
 - **Names of files made from a project name**: the name of a project (`new_project`,
   `set_project_info`) may hold any character. A file or folder named after a project
   (Save as, exports, the vault, new project folders and copies) gets `_` in place of the

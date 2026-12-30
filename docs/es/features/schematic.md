@@ -933,6 +933,13 @@ cualquier carácter; un archivo nombrado según él recibe `_` en lugar de los c
 rechazan los sistemas de archivos y de `;` (`\ / : * ? " < > | ;`), y la línea de
 comandos rechaza un nombre dado al archivo de una copia que contenga alguno, con la lista
 de esos caracteres. No se sobrescribe nada.
+*Archivo › Copia de rescate…* guarda una copia de un proyecto que no se puede guardar o
+abrir porque contiene números que ningún archivo puede contener (NaN, infinito,
+demasiado grande para el campo): el proyecto abierto o, si no, un archivo que elija; un
+proyecto que no se abre por este motivo la ofrece por sí mismo. Lo dibujado recibe el
+valor predeterminado de su campo, un valor que puede quedar «sin definir» queda sin
+definir y cualquier otro valor se pide. La copia enumera lo sustituido en su propiedad de
+proyecto `Replaced values`; línea de comandos: `rescue_project`.
 
 ## Almacenamiento
 

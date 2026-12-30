@@ -525,7 +525,7 @@ fn a_safety_check_off_or_lowered_is_always_shown_with_its_findings() {
     assert!(weak(&lowered).is_empty(), "a higher level hides nothing");
     let mut trades = prj.clone();
     trades.check_settings.active_mut().trades = vec!["fluid".into()];
-    assert_eq!(weak(&trades).len(), SAFETY_CHECKS.len());
+    assert_eq!(weak(&trades).len(), SAFETY_CHECKS.len() - 1, "the check of numbers is of every trade");
 
     // Off since an earlier release, by a program: the list of changes starts anew, this stays.
     let mut off = step(&prj, &agent(), |p| p.check_settings.set_enabled("safety", false)).unwrap();
@@ -815,4 +815,19 @@ fn a_revision_named_like_a_deleted_one_is_submitted_without_its_approvals() {
     // In the round the approval was given in, it would count.
     let round = prj.review.approvals.iter().map(|a| a.round).max().unwrap();
     assert!(step(&prj, &agent(), |p| (p.revisions[i].state, p.revisions[i].round) = (State::InReview, round)).is_err());
+}
+
+/// The finding of a value nobody could tell ends with the value, not with its record or its check.
+#[test]
+fn a_value_lost_in_a_rescue_copy_is_not_forgotten_by_a_program() {
+    let mut prj = project();
+    prj.electrical.supply.ik_min = 0.0;
+    let value = crate::model::checks::UnknownValue { at: vec!["electrical".into(), "supply".into(), "ik_min".into()], place: "electrical.supply.ik_min".into(), ..Default::default() };
+    prj.check_settings.unknown_values.push(value);
+    assert_eq!(crate::numbers::problems(&prj).len(), 1);
+    assert!(step(&prj, &agent(), |p| p.check_settings.unknown_values.clear()).unwrap_err().contains("until it is entered"));
+    let entered = step(&prj, &agent(), |p| p.electrical.supply.ik_min = 900.0).unwrap();
+    assert!(crate::numbers::problems(&entered).is_empty() && step(&entered, &agent(), |p| p.check_settings.unknown_values.clear()).is_ok());
+    let off = step(&prj, &agent(), |p| p.check_settings.set_enabled(NUMBERS, false)).unwrap();
+    assert!(off.check_settings.agent_changes.last().unwrap().safety && weak(&off).contains(&(NUMBERS, true, 1)));
 }

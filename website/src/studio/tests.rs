@@ -254,6 +254,50 @@ fn the_worker_of_the_page_searches_the_routing() {
     assert_eq!(s.session.analysis.routing, here.session.analysis.routing);
 }
 
+/// The answer to the search asked for last was dropped after an undo, or when a change of the language committed an
+/// edit, and the page searched the routing itself.
+#[test]
+fn the_routing_searched_after_an_undo_or_a_language_change_is_taken() {
+    let mut s = studio();
+    ok(&mut s, "worker", "on");
+    // Answers the search the page asks for with a routing told from one searched here by its last route left out.
+    let answer = |s: &mut Studio, on: &str| {
+        let job = ok(s, "project", "");
+        assert_eq!(ok(s, "state", "")["search"], job["search"], "{on}: the worker is asked");
+        let text = search_routing(job["project"].as_str().unwrap(), job["lang"].as_str().unwrap(), "").unwrap();
+        let mut found: Value = serde_json::from_str(&text).unwrap();
+        let items = found["routing"]["items"].as_array_mut().unwrap();
+        items.pop().expect("a route");
+        let left = items.len();
+        ok(s, "routed", &format!("{}\n{found}", job["search"]));
+        loaded(s);
+        assert_eq!(s.session.analysis.routing.items.len(), left, "{on}: the answer is taken");
+    };
+    let longer = |s: &mut Studio| {
+        s.session.prj.test_edit().layout.routing.cable_reserve += 500.0;
+    };
+
+    longer(&mut s);
+    s.settle();
+    while s.session.routing() {
+        std::thread::yield_now();
+        s.tick();
+    }
+    s.ask_worker();
+    ok(&mut s, "undo", "");
+    answer(&mut s, "undo");
+    s.ask_worker();
+    ok(&mut s, "redo", "");
+    answer(&mut s, "redo");
+
+    // An edit still open when the language is set (here the one it has).
+    longer(&mut s);
+    assert!(s.session.has_open_ops());
+    ok(&mut s, "language", openecraft_i18n::lang().code());
+    assert!(!s.session.has_open_ops());
+    answer(&mut s, "language");
+}
+
 #[test]
 fn the_language_changes_generated_texts() {
     let mut s = studio();

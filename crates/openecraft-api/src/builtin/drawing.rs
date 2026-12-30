@@ -1208,10 +1208,10 @@ pub(super) fn snapped_move(prj: &Project, page: usize, sel: &BTreeSet<u64>, d: P
     SnapLines::without(prj, pg, grid, &points).snap_from(d, &points, grid)
 }
 
-/// `to` for an item at `old`: on a page with a grid size of its own, which may be coarser than what
-/// is drawn there, a coordinate the arguments do not give stays.
-fn given_only(prj: &Project, page: usize, a: &Args, old: P, to: P) -> P {
-    let keep = |name: &str| prj.pages[page].own_grid().is_some() && num(a, name).is_none();
+/// `to` for an item at `old`, which may stand off the grid: a coordinate the arguments do not give
+/// stays.
+fn given_only(a: &Args, old: P, to: P) -> P {
+    let keep = |name: &str| num(a, name).is_none();
     p(if keep("x") { old.x } else { to.x }, if keep("y") { old.y } else { to.y })
 }
 
@@ -2385,8 +2385,10 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("id").unwrap_or_default() as u64;
     let placed = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
     let old = placed.pos;
-    let to = symbol_on_page(prj, i, placed, num(a, "x").unwrap_or(old.x.into()), num(a, "y").unwrap_or(old.y.into()))?;
-    let to = given_only(prj, i, a, old, to);
+    let to = match (num(a, "x"), num(a, "y")) {
+        (None, None) => old,
+        (x, y) => given_only(a, old, symbol_on_page(prj, i, placed, x.unwrap_or(old.x.into()), y.unwrap_or(old.y.into()))?),
+    };
     // A tag typed like in the editor: the structure in effect where the symbol ends up completes it.
     let tag = match a.str("tag") {
         Some(t) => {
@@ -2876,7 +2878,7 @@ fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let old = prj.pages[i].texts.iter().find(|t| t.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No text with id {}", id)))?.pos;
     let pos = match (num(a, "x"), num(a, "y")) {
         (None, None) => old,
-        (x, y) => given_only(prj, i, a, old, on_page(prj, i, x.unwrap_or(old.x.into()), y.unwrap_or(old.y.into()))?),
+        (x, y) => given_only(a, old, on_page(prj, i, x.unwrap_or(old.x.into()), y.unwrap_or(old.y.into()))?),
     };
     let t = prj.pages[i].texts.iter_mut().find(|t| t.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No text with id {}", id)))?;
     if let Some(s) = a.str("text") {
