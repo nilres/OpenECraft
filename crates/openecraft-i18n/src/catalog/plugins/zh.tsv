@@ -529,8 +529,6 @@ Identifier, e.g. A1 or CAB1	标识符，例如 A1 或 CAB1
 Ids of interruption points	中断点的 ID
 Ids of page items	页元素的 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	符号和连接符号的 id（默认：页面上的所有符号）
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	按顺序经过的线槽和布线路径以及要使用的柜门过线处的 ID，以逗号分隔
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	要避开的线槽、布线路径和柜门过线处的 ID，以逗号分隔
 Ids of the kept content (default: all of it)	保留内容的 id（默认：全部）
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	一年中日光小时的一半所达到的室外照度，单位 lx；0：未知

@@ -802,6 +802,7 @@ Delete template	Sablon törlése
 Delete the group	A csoport törlése
 Delete the layer; its items move to the default layer	A réteg törlése; elemei az alapértelmezett rétegre kerülnek
 Delete the property and all its values	Tulajdonság törlése az összes értékével együtt
+Delete the symbol {}?	Törli a(z) {} szimbólumot?
 Delete this workspace	A munkaterület törlése
 Delete variant	Változat törlése
 Delete zone	Zóna törlése
@@ -1212,6 +1213,7 @@ Fullest stretch	Legtelibb szakasz
 Function properties	Funkciótulajdonságok
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Az ebben az oszlopban lévő, saját funkciószöveggel nem rendelkező funkciók funkciószövege (készüléklista, sorkapocs-, csatlakozódugó- és PLC-tervek)
 Function texts	Funkciószövegek
+Function {}	{}. funkció
 Functions of the parts	Az alkatrészek funkciói
 Functions of the project data not placed yet	A projektadatok még el nem helyezett funkciói
 Furniture	Bútor
@@ -2540,7 +2542,6 @@ Reset to automatic placement	Automatikus elhelyezés visszaállítása
 Reset to level above	Visszaállítás a fölötte lévő szintre
 Reset to standard	Visszaállítás alapértékre
 Restart and update	Újraindítás és frissítés
-Restore	Visszaállítás
 Restore down	Előző méret
 Restored as it was last saved	Helyreállítva az utolsó mentés szerint
 Restored without the changes of the other side of the merge: the copy has both sides	Helyreállítva az egyesítés másik oldalának módosításai nélkül: a másolat mindkét oldalt tartalmazza
@@ -3326,6 +3327,7 @@ The share of the light the glass lets through (light transmittance)	A fény hán
 The share of the light the slats reflect	A fény hányada, amelyet a lamellák visszavernek
 The share of the opening its frame and bars take	A nyílás hányada, amelyet a kerete és a bordái elfoglalnak
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	A munkasík hányada, ahol a nappali fény egyedül a használati órák legalább felében elég
+The short and long names of the manufacturers and suppliers	A gyártók és szállítók rövid és hosszú nevei
 The side of {} is open	{} oldala nyitott
 The standard {} has a macro of this name: that one is inserted.	A(z) {} szabványnak van ilyen nevű makrója: az kerül beszúrásra.
 The standard {} has a template of this name: choose another name	A(z) {} szabványban van ilyen nevű sablon: válasszon másik nevet
@@ -3366,6 +3368,7 @@ Theme	Téma
 There are several planned devices {} in the segment: change the tag of one of them	A szegmensben több {} tervezett készülék van: módosítsa az egyik azonosítóját
 There are several segments {}: rename one of them	Több {} szegmens van: nevezze át az egyiket
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Ezek a beállítások a konfigurátorfeltételük nélkül kerültek át, mert a cél nem rendelkezik vele, vagy nem teljesíti: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	A projekt következő alkatrészei hivatkoznak a szimbólumra. Nélküle a fajta beépített szimbóluma lép a helyére:
 These settings are edited in their panes:	Ezek a beállítások a saját paneljükön szerkeszthetők:
 They stay and shine with the field; otherwise the field takes their place	Megmaradnak, és a mezővel együtt világítanak; különben a mező az ő helyükre lép
 They stay kept and are tried again at the next start.	Megmaradnak, és a következő indításkor a program újra megpróbálja betölteni őket.

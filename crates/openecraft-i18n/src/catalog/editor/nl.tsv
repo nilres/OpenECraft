@@ -801,6 +801,7 @@ Delete template	Sjabloon verwijderen
 Delete the group	De groep verwijderen
 Delete the layer; its items move to the default layer	De laag verwijderen; de elementen ervan gaan naar de standaardlaag
 Delete the property and all its values	Eigenschap met alle waarden verwijderen
+Delete the symbol {}?	Het symbool {} verwijderen?
 Delete this workspace	Deze werkruimte verwijderen
 Delete variant	Variant verwijderen
 Delete zone	Zone verwijderen
@@ -1209,6 +1210,7 @@ Fullest stretch	Volste gedeelte
 Function properties	Functie-eigenschappen
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Functietekst van de functies in deze kolom die geen eigen functietekst hebben (apparatenlijst, klem-, stekker- en PLC-schema's)
 Function texts	Functieteksten
+Function {}	Functie {}
 Functions of the parts	Functies van de artikelen
 Functions of the project data not placed yet	Functies van de projectgegevens die nog niet geplaatst zijn
 Furniture	Meubilair
@@ -2535,7 +2537,6 @@ Reset to automatic placement	Terug naar automatische plaatsing
 Reset to level above	Terugzetten naar het niveau erboven
 Reset to standard	Standaard herstellen
 Restart and update	Opnieuw starten en bijwerken
-Restore	Herstellen
 Restore down	Vorig formaat
 Restored as it was last saved	Hersteld zoals het laatst is opgeslagen
 Restored without the changes of the other side of the merge: the copy has both sides	Hersteld zonder de wijzigingen van de andere kant van de samenvoeging: de kopie bevat beide kanten
@@ -3321,6 +3322,7 @@ The share of the light the glass lets through (light transmittance)	Het aandeel 
 The share of the light the slats reflect	Het aandeel van het licht dat de lamellen weerkaatsen
 The share of the opening its frame and bars take	Het aandeel van de opening dat kozijn en roedes innemen
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Het aandeel van het werkvlak waar het daglicht alleen voldoende is in minstens de helft van de gebruiksuren
+The short and long names of the manufacturers and suppliers	De korte en lange namen van de fabrikanten en leveranciers
 The side of {} is open	De zijde van {} is open
 The standard {} has a macro of this name: that one is inserted.	Norm {} heeft een macro met deze naam: die wordt ingevoegd.
 The standard {} has a template of this name: choose another name	Norm {} heeft een sjabloon met deze naam: kies een andere naam
@@ -3361,6 +3363,7 @@ Theme	Thema
 There are several planned devices {} in the segment: change the tag of one of them	Er zijn meerdere geplande apparaten {} in het segment: wijzig de aanduiding van een ervan
 There are several segments {}: rename one of them	Er zijn meerdere segmenten {}: hernoem er een
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Deze opties zijn meegekomen zonder hun configuratorvoorwaarde, die het doel niet heeft of waaraan het niet voldoet: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Deze artikelen van het project noemen het symbool. Zonder dit symbool komt het ingebouwde symbool van de soort in de plaats:
 These settings are edited in their panes:	Deze instellingen worden in hun panelen bewerkt:
 They stay and shine with the field; otherwise the field takes their place	Ze blijven en branden met het veld; anders neemt het veld hun plaats in
 They stay kept and are tried again at the next start.	Ze blijven bewaard en worden bij de volgende start opnieuw geprobeerd.

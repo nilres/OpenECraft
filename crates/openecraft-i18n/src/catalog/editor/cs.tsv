@@ -801,6 +801,7 @@ Delete template	Odstranit šablonu
 Delete the group	Odstranit skupinu
 Delete the layer; its items move to the default layer	Odstranit vrstvu; její objekty se přesunou do výchozí vrstvy
 Delete the property and all its values	Odstranit vlastnost se všemi hodnotami
+Delete the symbol {}?	Smazat symbol {}?
 Delete this workspace	Odstranit tento pracovní prostor
 Delete variant	Odstranit variantu
 Delete zone	Smazat zónu
@@ -1209,6 +1210,7 @@ Fullest stretch	Nejplnější úsek
 Function properties	Vlastnosti funkce
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Text funkce pro funkce v tomto sloupci, které nemají vlastní (seznam přístrojů, schémata svorek, konektorů a PLC)
 Function texts	Texty funkcí
+Function {}	Funkce {}
 Functions of the parts	Funkce artiklů
 Functions of the project data not placed yet	Funkce dat projektu, které ještě nejsou umístěny
 Furniture	Nábytek
@@ -2535,7 +2537,6 @@ Reset to automatic placement	Obnovit automatické umístění
 Reset to level above	Obnovit z vyšší úrovně
 Reset to standard	Obnovit standardní nastavení
 Restart and update	Restartovat a aktualizovat
-Restore	Obnovit
 Restore down	Obnovit
 Restored as it was last saved	Obnoveno v naposledy uloženém stavu
 Restored without the changes of the other side of the merge: the copy has both sides	Obnoveno bez změn druhé strany sloučení: kopie obsahuje obě strany
@@ -3321,6 +3322,7 @@ The share of the light the glass lets through (light transmittance)	Podíl svět
 The share of the light the slats reflect	Podíl světla, který lamely odrážejí
 The share of the opening its frame and bars take	Podíl otvoru, který zabírá jeho rám a příčky
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Podíl pracovní roviny, kde samotné denní světlo stačí alespoň v polovině hodin využití
+The short and long names of the manufacturers and suppliers	Krátké a dlouhé názvy výrobců a dodavatelů
 The side of {} is open	Strana {} je otevřená
 The standard {} has a macro of this name: that one is inserted.	Norma {} má makro tohoto názvu: vloží se to z normy.
 The standard {} has a template of this name: choose another name	Norma {} má šablonu tohoto názvu: zvolte jiný název
@@ -3361,6 +3363,7 @@ Theme	Motiv
 There are several planned devices {} in the segment: change the tag of one of them	V segmentu je několik plánovaných přístrojů {}: změňte označení jednoho z nich
 There are several segments {}: rename one of them	Existuje několik segmentů {}: jeden z nich přejmenujte
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Tyto volby byly zkopírovány bez podmínky konfigurátoru, kterou cíl nemá nebo nesplňuje: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Tyto artikly projektu uvádějí tento symbol. Bez něj ho nahradí vestavěný symbol daného druhu:
 These settings are edited in their panes:	Tato nastavení se upravují v jejich panelech:
 They stay and shine with the field; otherwise the field takes their place	Zůstávají a svítí spolu s polem; jinak pole zaujme jejich místo
 They stay kept and are tried again at the next start.	Zůstanou uložené a při příštím spuštění se zkusí načíst znovu.

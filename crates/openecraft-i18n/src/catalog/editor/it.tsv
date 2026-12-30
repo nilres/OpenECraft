@@ -801,6 +801,7 @@ Delete template	Elimina modello
 Delete the group	Elimina il gruppo
 Delete the layer; its items move to the default layer	Elimina il livello; i suoi elementi passano al livello predefinito
 Delete the property and all its values	Elimina la proprietà e tutti i suoi valori
+Delete the symbol {}?	Eliminare il simbolo {}?
 Delete this workspace	Elimina questa area di lavoro
 Delete variant	Elimina variante
 Delete zone	Elimina zona
@@ -1209,6 +1210,7 @@ Fullest stretch	Tratto più pieno
 Function properties	Proprietà della funzione
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Testo di funzione delle funzioni in questa colonna che non ne hanno uno proprio (elenco dispositivi, schemi di morsettiere, connettori e PLC)
 Function texts	Testi di funzione
+Function {}	Funzione {}
 Functions of the parts	Funzioni degli articoli
 Functions of the project data not placed yet	Funzioni dei dati di progetto non ancora posizionate
 Furniture	Arredo
@@ -2535,7 +2537,6 @@ Reset to automatic placement	Ripristina il posizionamento automatico
 Reset to level above	Ripristina dal livello superiore
 Reset to standard	Ripristina standard
 Restart and update	Riavvia e aggiorna
-Restore	Ripristina
 Restore down	Ripristina
 Restored as it was last saved	Ripristinato come salvato l'ultima volta
 Restored without the changes of the other side of the merge: the copy has both sides	Ripristinato senza le modifiche dell'altro lato dell'unione: la copia contiene entrambi i lati
@@ -3321,6 +3322,7 @@ The share of the light the glass lets through (light transmittance)	La quota di 
 The share of the light the slats reflect	La quota di luce che le lamelle riflettono
 The share of the opening its frame and bars take	La quota dell'apertura occupata dal suo telaio e dai suoi montanti
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	La quota del piano di lavoro in cui la sola luce diurna è sufficiente in almeno metà delle ore di utilizzo
+The short and long names of the manufacturers and suppliers	I nomi brevi ed estesi dei produttori e dei fornitori
 The side of {} is open	Il lato di {} è aperto
 The standard {} has a macro of this name: that one is inserted.	La norma {} ha una macro con questo nome: viene inserita quella.
 The standard {} has a template of this name: choose another name	La norma {} ha un modello con questo nome: scegli un altro nome
@@ -3361,6 +3363,7 @@ Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Nel segmento ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
 There are several segments {}: rename one of them	Ci sono più segmenti {}: rinominane uno
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Queste opzioni sono state copiate senza la loro condizione del configuratore, che la destinazione non ha o non soddisfa: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Questi articoli del progetto indicano il simbolo. Senza di esso subentra il simbolo integrato del tipo:
 These settings are edited in their panes:	Queste impostazioni si modificano nei rispettivi riquadri:
 They stay and shine with the field; otherwise the field takes their place	Restano e si accendono insieme al campo; altrimenti il campo prende il loro posto
 They stay kept and are tried again at the next start.	Restano conservati e si riprova a caricarli al prossimo avvio.
