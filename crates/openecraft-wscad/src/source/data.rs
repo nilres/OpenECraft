@@ -151,7 +151,7 @@ impl Writer {
         let mut nets: Vec<Vec<model::Node>> = Vec::new();
         let mut at: HashMap<usize, usize> = HashMap::new();
         for &node in self.points.keys() {
-            let i = *at.entry(self.p.nets.find(node)).or_insert(nets.len());
+            let i = *at.entry(self.p.nets.root(node)).or_insert(nets.len());
             if i == nets.len() {
                 nets.push(Vec::new());
             }

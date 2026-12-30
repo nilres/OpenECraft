@@ -4,6 +4,7 @@
 //! A thick line may be a main circuit or a busbar as well. It counts as a collecting line where at least two wires with
 //! a number enter it, else it is a wire.
 
+use openecraft_import::union::Groups;
 use super::geometry::*;
 use super::{place, Content, NEAR};
 use crate::file::{Kind, Object, Point};

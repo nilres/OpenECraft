@@ -2,8 +2,8 @@
 //! has as many names as points, by their order.
 
 use super::page::{middle, Draft};
-use super::{terminal, Export, Key, Named, FUNCTION};
-use crate::import::natural;
+use super::{terminal, Export, Named, FUNCTION};
+use openecraft_import::sort::natural;
 use openecraft_import::model::{LossKind, Node};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
@@ -16,7 +16,7 @@ const ROUNDS: usize = 6;
 type Pin = (usize, usize);
 
 /// Points of one device, with one name without its plug or none, in one net.
-type Alike = (String, Option<String>, Key);
+type Alike = (String, Option<String>, usize);
 
 /// The names the functions of a symbol still have to give.
 #[derive(Default)]
@@ -42,7 +42,7 @@ impl Draft<'_> {
         self.points.iter().flat_map(|(&h, p)| (0..p.len()).map(move |i| (h, i))).collect()
     }
 
-    fn net_of(&mut self, pin: Pin) -> Key {
+    fn net_of(&mut self, pin: Pin) -> usize {
         self.net(self.points[&pin.0][pin.1].at)
     }
 
@@ -77,7 +77,7 @@ impl Export<'_> {
             }
         }
         // A point without a name in the net of just one of the same device is its other side.
-        let mut named: HashMap<(String, Key), BTreeSet<String>> = HashMap::new();
+        let mut named: HashMap<(String, usize), BTreeSet<String>> = HashMap::new();
         for (pin, name) in draft.names.clone() {
             if let Some(device) = self.device_at(draft, pin.0) {
                 named.entry((device, draft.net_of(pin))).or_default().insert(name);
@@ -159,7 +159,7 @@ impl Export<'_> {
             let mut found = false;
             for (x, y) in self.ends.iter().flatten().flat_map(|[a, b]| [(a, b), (b, a)]) {
                 let Some(partners) = known.get(y).filter(|_| !known.contains_key(x)) else { continue };
-                let nets: HashSet<Key> = partners.clone().into_iter().map(|p| draft.net_of(p)).collect();
+                let nets: HashSet<usize> = partners.clone().into_iter().map(|p| draft.net_of(p)).collect();
                 let candidates: Vec<Pin> = of_device.get(x.0.as_str()).into_iter().flatten().flat_map(|&h| (0..draft.points[&h].len()).map(move |i| (h, i))).filter(|p| !draft.names.contains_key(p)).collect();
                 for pin in candidates {
                     if !nets.contains(&draft.net_of(pin)) {
@@ -188,7 +188,7 @@ impl Export<'_> {
     /// Names without a plug (`1`) the connections know only with one (`X10:1`): that of the connection whose other end
     /// is in the same net. True if there are new ones.
     fn names_with_plugs(&self, draft: &mut Draft) -> bool {
-        let mut nets: HashMap<Named, HashSet<Key>> = HashMap::new();
+        let mut nets: HashMap<Named, HashSet<usize>> = HashMap::new();
         let mut taken: HashSet<Named> = HashSet::new();
         let mut alike: BTreeMap<Alike, Vec<Pin>> = BTreeMap::new();
         for pin in draft.pins() {
@@ -243,7 +243,7 @@ impl Export<'_> {
     }
 
     /// The other end of a connection inside a device is itself still without its plug in the net.
-    fn beside<P>(&self, alike: &BTreeMap<Alike, Vec<P>>, partner: &Named, device: &str, name: &str, net: &Key) -> bool {
+    fn beside<P>(&self, alike: &BTreeMap<Alike, Vec<P>>, partner: &Named, device: &str, name: &str, net: &usize) -> bool {
         let other = short(&partner.1);
         let there = alike.get(&(device.to_string(), Some(other.to_string()), *net)).map_or(0, Vec::len);
         partner.0 == device && there > usize::from(other == name)
@@ -252,7 +252,7 @@ impl Export<'_> {
     /// The points of a terminal in the order of their numbers: the drawing has them in that of the wires. The connection
     /// `-X1:3:2` whose other end is in the net of a point says which one it is.
     pub(super) fn order_terminals(&mut self, draft: &mut Draft) {
-        let mut at: HashMap<Key, HashSet<Named>> = HashMap::new();
+        let mut at: HashMap<usize, HashSet<Named>> = HashMap::new();
         let mut terminals = Vec::new();
         for pin in draft.pins() {
             let Some(f) = self.function(draft.svg.groups[pin.0].id).filter(|f| f.class == FUNCTION) else { continue };
@@ -272,7 +272,7 @@ impl Export<'_> {
         for (h, f, own) in terminals {
             let points = &draft.points[&h];
             let count = points.len();
-            let nets: Vec<Key> = points.iter().map(|p| super::key(p.at)).collect::<Vec<_>>().iter().map(|k| draft.nets.root(k)).collect();
+            let nets: Vec<usize> = points.iter().map(|p| super::key(p.at)).collect::<Vec<_>>().iter().map(|k| draft.nets.root(k)).collect();
             // The numbers of its points that connections name, with their other ends.
             let named: Vec<(&str, &Named)> = self.m.connections.iter().zip(&self.ends).filter_map(|(c, ends)| Some((c, ends.as_ref()?))).flat_map(|(c, [a, b])| [(c.from.trim(), b), (c.to.trim(), a)]).filter_map(|(end, other)| Some((end.strip_prefix(f.tag.as_str())?.strip_prefix(':')?, other))).collect();
             let mut numbers: Vec<Option<&str>> = nets.iter().map(|net| {
@@ -311,11 +311,11 @@ impl Export<'_> {
             }
         }
         for _ in 0..ROUNDS {
-            let mut nets: HashMap<Named, HashSet<Node>> = HashMap::new();
+            let mut nets: HashMap<Named, HashSet<usize>> = HashMap::new();
             for (name, nodes) in &self.places {
                 nets.insert(name.clone(), nodes.iter().map(|n| self.joined.root(n)).collect());
             }
-            type Same = (String, Option<String>, Node);
+            type Same = (String, Option<String>, usize);
             let mut alike: BTreeMap<Same, Vec<usize>> = BTreeMap::new();
             for (i, (node, page, q)) in pins.iter().enumerate() {
                 let q = &self.out.pages[*page].placements[*q];
@@ -349,7 +349,7 @@ impl Export<'_> {
                 self.rename(&pins[i], name);
             }
         }
-        let mut named: HashMap<(String, Node), BTreeSet<String>> = HashMap::new();
+        let mut named: HashMap<(String, usize), BTreeSet<String>> = HashMap::new();
         let mut open = Vec::new();
         for (i, (node, page, q)) in pins.iter().enumerate() {
             let q = &self.out.pages[*page].placements[*q];

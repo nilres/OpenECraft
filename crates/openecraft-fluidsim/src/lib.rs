@@ -7,7 +7,6 @@ mod bends;
 mod drawing;
 mod file;
 mod grafcet;
-mod groups;
 mod merge;
 mod ratings;
 pub mod source;

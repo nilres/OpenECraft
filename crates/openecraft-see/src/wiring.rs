@@ -1,6 +1,7 @@
 //! What is joined: the ends of the wires, interruptions of one name, the connections with their wires, and what the
 //! drawing and the table of connections say differently.
 
+use openecraft_import::sort::natural;
 use crate::pages::{function, page_name, Pages, LAYOUT, LISTS, NEAR};
 use crate::tables::{number, text, Tables};
 use openecraft_import::jet::Row;
@@ -273,20 +274,20 @@ fn same_names(t: &Tables, p: &mut Pages) {
         let Some(name) = by_node.get(&(r.id.clone(), 0)) else { continue };
         let Some(page) = referred(p, r.page, &r.text) else { continue };
         for other in names.iter().filter(|n| n.page == page && n.label == name.label) {
-            nets.join((&name.label, &name.of), (&other.label, &other.of));
+            nets.join((name.label.as_str(), name.of.as_str()), (other.label.as_str(), other.of.as_str()));
         }
     }
     for r in &t.targets {
         let end = |column: &str| p.nodes.get(&number(r, column)).and_then(|n| by_node.get(n));
         if let (Some(a), Some(b)) = (end("ConnectionCounter"), end("TargetCounter")) {
             if a.label == b.label {
-                nets.join((&a.label, &a.of), (&b.label, &b.of));
+                nets.join((a.label.as_str(), a.of.as_str()), (b.label.as_str(), b.of.as_str()));
             }
         }
     }
     let mut groups: BTreeMap<(&str, usize), Vec<&Name>> = BTreeMap::new();
     for n in &names {
-        groups.entry((&n.label, nets.root((&n.label, &n.of)))).or_default().push(n);
+        groups.entry((&n.label, nets.root((n.label.as_str(), n.of.as_str())))).or_default().push(n);
     }
     let mut parts: BTreeMap<&str, Vec<&Vec<&Name>>> = BTreeMap::new();
     for ((label, _), group) in &groups {
@@ -304,7 +305,7 @@ fn same_names(t: &Tables, p: &mut Pages) {
             let of: BTreeSet<&str> = group.iter().map(|n| n.of.as_str()).collect();
             told.push(of.iter().map(|o| {
                 let mut pages: Vec<&str> = group.iter().filter(|n| n.of == *o).map(|n| p.out.pages[n.page].name.as_str()).collect::<BTreeSet<_>>().into_iter().collect();
-                pages.sort_by_key(|n| crate::pages::natural(n));
+                pages.sort_by_key(|n| natural(n));
                 format!("{} ({})", if o.is_empty() { "?" } else { o }, pages.join(", "))
             }).collect::<Vec<_>>().join(" + "));
             // The program joins interruptions of one label, so that of each part gets its function and location.
@@ -480,7 +481,7 @@ fn connections(t: &Tables, p: &mut Pages, of_interruptions: usize) {
     crate::cables::installation_cables(t, p, &mut all);
 
     // Over several pages: joined by wires and interruptions of one name already.
-    #[derive(PartialEq, Eq, Hash)]
+    #[derive(Clone, PartialEq, Eq, Hash)]
     enum Whole<'a> {
         Node(&'a Node),
         Net(usize, usize),
@@ -735,7 +736,7 @@ fn undrawn(t: &Tables, p: &mut Pages) {
         let tag = t.tag(component);
         if pages.len() > 1 && !tag.is_empty() {
             let mut on: Vec<&str> = pages.iter().filter_map(|c| names.get(c)).map(String::as_str).collect::<BTreeSet<_>>().into_iter().collect();
-            on.sort_by_key(|n| crate::pages::natural(n));
+            on.sort_by_key(|n| natural(n));
             for _ in &pages {
                 p.find(LossKind::Ambiguous, "connection points of a device without a name or connection that have one number", format!("{tag}:{name} ({})", on.join(", ")));
             }

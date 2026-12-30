@@ -3,6 +3,7 @@
 //! The database holds no place of a terminal in its strip. Where a panel page shows all terminals of a strip in one
 //! row, their places there are the order; else the order in which the database holds them.
 
+use openecraft_parts::NaturalKey;
 use super::*;
 
 /// A place on a panel page: page, row, and x to 0.1 mm.
@@ -79,7 +80,7 @@ impl Reader<'_> {
                 }
             }
         }
-        let mut stands: BTreeMap<Natural, (String, Vec<usize>)> = BTreeMap::new();
+        let mut stands: BTreeMap<NaturalKey, (String, Vec<usize>)> = BTreeMap::new();
         for (i, t) in terminals.iter().enumerate() {
             stands.entry(natural(&t.number)).or_insert_with(|| (t.number.clone(), Vec::new())).1.push(i + 1);
         }
@@ -258,11 +259,11 @@ impl Reader<'_> {
             let terminals = |n: &String| named.get(&(tag.clone(), n.clone())).map_or(&[][..], Vec::as_slice);
             let nets = |names: &[String]| {
                 let nodes = names.iter().flat_map(terminals).flat_map(|&id| (0..self.p.functions.get(id).map_or(1, |f| f.pins.len().max(1))).map(move |i| (id, i)));
-                distinct(nodes.map(|n| self.p.nets.of(n).ok_or(n)))
+                distinct(nodes.map(|n| self.p.nets.find(&n).ok_or(n)))
             };
             let mut together: Union<usize> = Union::default();
             for i in 0..strip.jumpers.len() {
-                together.find(i);
+                together.root(i);
                 for j in 0..i {
                     if strip.jumpers[i].iter().any(|n| strip.jumpers[j].contains(n)) {
                         together.join(i, j);

@@ -1,5 +1,6 @@
 //! The lines of the nets as wires of the page.
 
+use openecraft_import::union::Groups;
 use super::{r2, Scale, Writer, END};
 use crate::analysis::geometry::*;
 use crate::analysis::{overshoots, place, turns, Content, NEAR};

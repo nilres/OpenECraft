@@ -88,4 +88,4 @@ pub use part::*;
 pub use parts_db::{Loader, PartsDb};
 pub use photometry::{parse_photometry, Photometry};
 pub use shared::Shared;
-pub use text::{date_from_unix, date_time_from_unix, natural_cmp, unix_from_date, wildcard};
+pub use text::{date_from_unix, date_time_from_unix, natural_cmp, unix_from_date, wildcard, NaturalKey};

@@ -1,7 +1,8 @@
 //! A WSCAD project as the common content of an import.
 
+use openecraft_import::union::Union;
 use crate::graphics::{self, Height, Role, Shape, Side};
-use crate::project::{pin_names, Duty, Function, Node, Page, Project, Union};
+use crate::project::{pin_names, Duty, Function, Node, Page, Project};
 use openecraft_core::symbols::{Anchor, ContactKind, FieldKind, PinKind, PlcChannelDef};
 use openecraft_import::model::{self, Definition, Graphic, Placement, Point, Source, Text, Values};
 use serde_json::{json, Value};
@@ -191,7 +192,7 @@ impl Writer {
 
     /// The name of a net at its interruptions: that of its line where no other net has it, else with a number.
     fn net_name(&mut self, node: Node, wanted: &str) -> String {
-        let net = self.p.nets.find(node);
+        let net = self.p.nets.root(node);
         if let Some(name) = self.names.get(&net) {
             return name.clone();
         }
@@ -399,7 +400,7 @@ impl Writer {
         let mut potentials: HashMap<usize, BTreeSet<String>> = HashMap::new();
         for c in &self.p.connections {
             for node in [c.a, c.b] {
-                potentials.entry(self.p.nets.find(node)).or_default().extend(Some(c.potential.clone()).filter(|p| !p.is_empty()));
+                potentials.entry(self.p.nets.root(node)).or_default().extend(Some(c.potential.clone()).filter(|p| !p.is_empty()));
             }
         }
         let mut crowded: HashMap<(usize, i64, i64), usize> = HashMap::new();
@@ -417,7 +418,7 @@ impl Writer {
             // One point of each connected net, the one with the fewest others at its place.
             let mut nets: Vec<(usize, usize, Node)> = Vec::new();
             for &node in f.nodes.iter().filter(|n| self.points.contains_key(n)) {
-                let net = self.p.nets.find(node);
+                let net = self.p.nets.root(node);
                 if !potentials.contains_key(&net) {
                     continue;
                 }
@@ -479,13 +480,13 @@ impl Writer {
         }
         let mut alone: BTreeMap<String, Vec<i64>> = BTreeMap::new();
         for f in self.p.functions.iter().filter(|f| f.duty == Duty::Reference && !scopes.contains_key(&f.id)) {
-            let net = self.p.nets.of((f.id, 0));
+            let net = self.p.nets.find(&(f.id, 0));
             if let Some(name) = net.and_then(|n| self.names.get(&n)) {
                 alone.entry(name.clone()).or_default().push(f.id);
             }
         }
         for ids in alone.into_values().filter(|ids| ids.len() > 1) {
-            if ids.iter().map(|&f| self.p.nets.of((f, 0))).collect::<HashSet<_>>().len() > 1 {
+            if ids.iter().map(|&f| self.p.nets.find(&(f, 0))).collect::<HashSet<_>>().len() > 1 {
                 scopes.extend(ids.iter().map(|f| (*f, format!("wscad-arrow-{f}"))));
             }
         }

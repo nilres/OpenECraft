@@ -1,10 +1,10 @@
 //! Lines and what joins without one, and the drawing of GRAFCET charts.
 
+use openecraft_import::union::Union;
 use super::*;
 use crate::bends::{self, Contact, Line};
 use crate::file::points;
 use crate::grafcet;
-use crate::groups::Groups;
 use openecraft_import::model::{Shape, Wire};
 
 fn medium(kind: &str) -> Option<String> {
@@ -25,7 +25,7 @@ fn way(c: Object, a: Point, b: Point, scale: f64) -> Option<Vec<Point>> {
 impl<'a> Reader<'a, '_> {
     pub(super) fn lines(&mut self) {
         let index: HashMap<&str, usize> = self.parts.iter().enumerate().map(|(i, p)| (p.o.id(), i)).collect();
-        let mut nets: Groups<(usize, usize)> = Groups::new();
+        let mut nets: Union<(usize, usize)> = Union::default();
         let mut drawn: Vec<((usize, usize), Line)> = Vec::new();
         let connects: Vec<Object> = self.circuit.named("connect").collect();
         for c in connects {
@@ -70,7 +70,7 @@ impl<'a> Reader<'a, '_> {
 
     /// Parts put on each other are joined without a line. A line without length shows
     /// it between fluid ones.
-    fn plugged(&mut self, nets: &mut Groups<(usize, usize)>) {
+    fn plugged(&mut self, nets: &mut Union<(usize, usize)>) {
         type Place = (usize, (i64, i64));
         let mut places: BTreeMap<Place, Vec<(usize, usize)>> = BTreeMap::new();
         for (i, p) in self.parts.iter().enumerate() {
@@ -100,7 +100,7 @@ impl<'a> Reader<'a, '_> {
     }
 
     /// Moves bends off the points of other nets and reports where nets still meet.
-    fn part_nets(&mut self, nets: &mut Groups<(usize, usize)>, drawn: Vec<((usize, usize), Line)>) {
+    fn part_nets(&mut self, nets: &mut Union<(usize, usize)>, drawn: Vec<((usize, usize), Line)>) {
         let mut contacts = Vec::new();
         let mut names: HashMap<usize, BTreeSet<String>> = HashMap::new();
         for (i, p) in self.parts.iter().enumerate() {

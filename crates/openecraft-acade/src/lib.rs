@@ -12,6 +12,7 @@ mod sheet;
 mod wires;
 
 
+use openecraft_import::sort::natural;
 use drawing::{Drawing, Insert, Pin};
 use openecraft_import::model::{Definition, Function, Loss, LossKind, Placement, Source};
 use project::{Encoded, Entry};
@@ -235,7 +236,7 @@ pub fn read(files: Vec<(String, Vec<u8>)>, name: &str) -> Result<Source, String>
         r.find(LossKind::Different, "several project files: order and descriptions of the pages are those of the first", projects.iter().map(|p| p.as_str()).collect::<Vec<_>>().join(", "));
     }
     let mut paths: Vec<String> = files.keys().filter(|p| ends_with(p, ".dwg")).cloned().collect();
-    paths.sort_by_key(|p| project::natural(p));
+    paths.sort_by_key(|p| natural(p));
     let project = projects.first().map(|p| (p.as_str(), files[*p].as_slice()));
     let entries = |text: &str| project::drawings(text);
     let unknown = Encoded::find(&[], &[]);

@@ -3,7 +3,7 @@
 use super::Export;
 use crate::import::data::{is_personal, CREATED, FIELDS, YEAR};
 use crate::import::drawing::date;
-use crate::import::natural;
+use openecraft_import::sort::natural;
 use crate::manifest::bare;
 use crate::project::in_language;
 use openecraft_import::model::{LossKind, Structure};

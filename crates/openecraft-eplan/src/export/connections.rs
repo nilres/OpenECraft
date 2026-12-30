@@ -1,8 +1,8 @@
 //! The connections of the list, each at its connection points on the sheets.
 
 use super::{Export, Named};
-use crate::import::natural;
-use crate::import::union::Union;
+use openecraft_import::sort::natural;
+use openecraft_import::union::Union;
 use openecraft_import::model::{Connection, LossKind, Node};
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -40,7 +40,7 @@ impl Export<'_> {
             let mut nodes = [&a, &b].map(|n| self.places.get(n).cloned().unwrap_or_default());
             let is_joined = |s: &mut Self, nodes: &[Vec<Node>; 2]| -> Vec<(Node, Node)> {
                 let pairs = nodes[0].iter().flat_map(|x| nodes[1].iter().map(move |y| (x, y)));
-                pairs.filter(|(x, y)| s.joined.root(x) == s.joined.root(y)).map(|(x, y)| (x.clone(), y.clone())).collect()
+                pairs.filter(|(x, y)| s.joined.root(*x) == s.joined.root(*y)).map(|(x, y)| (x.clone(), y.clone())).collect()
             };
             let mut pairs = is_joined(self, &nodes);
             let terminals = [&a, &b].map(|n| self.ambiguous.contains_key(n));
@@ -137,13 +137,13 @@ impl Export<'_> {
                 Some(Some(at)) => at.clone(),
                 None => [None, None],
             };
-            nets.join(&(a.clone(), f), &(b.clone(), g));
+            nets.join((a.clone(), f), (b.clone(), g));
         }
-        let mut groups: BTreeMap<Of, Vec<Node>> = BTreeMap::new();
+        let mut groups: BTreeMap<usize, Vec<Node>> = BTreeMap::new();
         for (name, nodes) in &self.places {
             for n in nodes {
                 let of = self.ambiguous.contains_key(name).then(|| function[n].clone());
-                groups.entry(nets.root(&(name.clone(), of))).or_default().push(n.clone());
+                groups.entry(nets.root((name.clone(), of))).or_default().push(n.clone());
             }
         }
         self.out.same_net = groups.into_values().filter(|g| g.len() > 1).collect();
@@ -156,7 +156,7 @@ impl Export<'_> {
         for g in &self.out.same_net {
             g[1..].iter().for_each(|n| nets.join(&g[0], n));
         }
-        let mut names: BTreeMap<Node, BTreeSet<String>> = BTreeMap::new();
+        let mut names: BTreeMap<usize, BTreeSet<String>> = BTreeMap::new();
         for c in self.out.connections.iter().filter(|c| !c.potential.is_empty()) {
             names.entry(nets.root(&c.a)).or_default().insert(c.potential.clone());
         }

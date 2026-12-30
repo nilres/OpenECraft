@@ -10,6 +10,7 @@ mod nets;
 #[cfg(test)]
 mod tests;
 
+use openecraft_import::union::Groups;
 use crate::sexpr::Sexpr;
 use draw::{justified, pin_name, shapes, strokes, Placed, Turn};
 use files::{unescape, Files, Library, Sheet};
@@ -416,7 +417,7 @@ impl Writer<'_> {
     /// The project draws the name of an interruption itself: the one written there, with the net as its scope. Where the
     /// names as written do not hold the net together, as at a bus, it is the name of the net.
     fn interruptions(&mut self, net: &str, labels: Vec<Label>) {
-        let mut joined = nets::Groups::default();
+        let mut joined = Groups::default();
         let mut by_name: HashMap<&str, usize> = HashMap::new();
         let mut by_line: HashMap<usize, usize> = HashMap::new();
         for label in &labels {
@@ -426,7 +427,7 @@ impl Writer<'_> {
                 joined.join(name, line);
             }
         }
-        let whole = by_name.values().map(|&n| joined.root(n)).collect::<HashSet<_>>().len() == 1;
+        let whole = by_name.values().map(|&n| joined.find(n)).collect::<HashSet<_>>().len() == 1;
         let scoped = whole && labels.iter().any(|l| l.written != net);
         if !whole {
             self.find(LossKind::Different, "labels of one net shown with its name, as the names written do not join it", net.into());

@@ -1,7 +1,8 @@
 //! Terminal strips: the order of their terminals and the levels.
 
 use super::functions::is_terminal;
-use super::{is_representation, natural, r2, Import, LAYOUT};
+use openecraft_import::sort::natural;
+use super::{is_representation, r2, Import, LAYOUT};
 use crate::project::Function;
 use openecraft_import::model::{LossKind, Strip};
 use std::collections::{BTreeMap, BTreeSet, HashMap};

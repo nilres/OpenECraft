@@ -4,30 +4,13 @@
 //! nothing: a device or a terminal in several circuits gets the name of its file as the location, the potentials of
 //! these circuits too.
 
+use openecraft_import::sort::natural;
 use crate::file;
 use crate::source::{circuit, Shared};
 use openecraft_base::{xml::Element, zip};
 use openecraft_import::model::{Function, Loss, LossKind, Placement, Source};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
-
-/// `demo2` before `demo10`.
-fn natural(name: &str) -> Vec<(u64, String)> {
-    let mut out: Vec<(u64, String)> = Vec::new();
-    let mut digits = false;
-    for c in name.chars() {
-        if c.is_ascii_digit() != digits || out.is_empty() {
-            digits = c.is_ascii_digit();
-            out.push((0, String::new()));
-        }
-        let Some(last) = out.last_mut() else { continue };
-        match c.to_digit(10) {
-            Some(d) => last.0 = last.0.saturating_mul(10).saturating_add(d.into()),
-            None => last.1.extend(c.to_lowercase()),
-        }
-    }
-    out
-}
 
 fn stem(path: &str) -> &str {
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);

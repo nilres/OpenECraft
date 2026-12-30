@@ -2,8 +2,9 @@
 
 use super::cables::Choice;
 use super::functions::is_terminal;
-use super::union::Union;
-use super::{natural, r2, Import, TEXTS};
+use openecraft_import::union::Union;
+use openecraft_import::sort::natural;
+use super::{r2, Import, TEXTS};
 use crate::project::{Connection, End, EndKind, Props};
 use openecraft_import::model::{self, LineEnd, LossKind, Node};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -149,10 +150,10 @@ impl Import<'_> {
     /// Terminals that are joined, one group for all that hang together.
     fn jumpers(&mut self, tag: &str, pairs: &[(&str, &str, Jumper)]) {
         let mut joined: Union<&str> = Union::default();
-        pairs.iter().for_each(|(a, b, _)| joined.join(a, b));
-        let mut groups: Vec<(&str, BTreeSet<&str>, BTreeSet<Jumper>)> = Vec::new();
+        pairs.iter().for_each(|(a, b, _)| joined.join(*a, *b));
+        let mut groups: Vec<(usize, BTreeSet<&str>, BTreeSet<Jumper>)> = Vec::new();
         for (a, b, kind) in pairs {
-            let root = joined.root(a);
+            let root = joined.root(*a);
             let i = groups.iter().position(|g| g.0 == root).unwrap_or_else(|| {
                 groups.push((root, BTreeSet::new(), BTreeSet::new()));
                 groups.len() - 1
@@ -188,21 +189,21 @@ impl Import<'_> {
                 }
             }
             if p.ends.iter().all(|&e| is_object(e)) {
-                bundles.join(&object(p.ends[0]), &object(p.ends[1]));
+                bundles.join(object(p.ends[0]), object(p.ends[1]));
             }
         }
         let mut known: HashSet<(Node, Node)> = self.out.connections.iter().map(|c| pair(&c.a, &c.b)).collect();
         let mut done: HashSet<(u32, End)> = HashSet::new();
         // The ends at functions of each bundle by their conductor.
         let several: HashSet<Object> = at.iter().filter(|(_, l)| l.len() > 2).map(|(o, _)| *o).collect();
-        let several: HashSet<Object> = several.iter().map(|o| bundles.root(o)).collect();
-        let mut ends: BTreeMap<(String, Option<u32>), Vec<PieceEnd>> = BTreeMap::new();
+        let several: HashSet<usize> = several.iter().map(|o| bundles.root(o)).collect();
+        let mut ends: BTreeMap<(usize, Option<u32>), Vec<PieceEnd>> = BTreeMap::new();
         for p in &pieces {
             for [e, other] in [p.ends, [p.ends[1], p.ends[0]]] {
                 if e.kind == EndKind::Function && is_object(other) {
-                    let root = bundles.root(&object(other));
+                    let root = bundles.root(object(other));
                     if several.contains(&root) {
-                        ends.entry((format!("{root:?}"), p.conductor)).or_default().push((p.id, e));
+                        ends.entry((root, p.conductor)).or_default().push((p.id, e));
                     }
                 }
             }

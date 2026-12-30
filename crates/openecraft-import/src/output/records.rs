@@ -1,5 +1,6 @@
 //! What the project holds beside its sheets: devices, terminal strips, cables, potentials, PLC hardware, enclosures.
 
+use crate::sort::natural;
 use super::frames::property;
 use super::pages::{named, values};
 use super::{Writer, INTERRUPTION};
@@ -39,24 +40,6 @@ fn quantity(v: &Value) -> Quantity {
 
 fn part(number: &str, count: u32, total: bool) -> PartRef {
     PartRef { number: number.into(), count, total: total || count == 0, ..Default::default() }
-}
-
-/// Numbers by their value, else text.
-fn natural(s: &str) -> Vec<(u8, u64, String)> {
-    let mut out: Vec<(u8, u64, String)> = Vec::new();
-    for c in s.chars() {
-        let digit = c.is_ascii_digit();
-        match out.last_mut() {
-            Some((kind, _, text)) if (*kind == 0) == digit => text.extend(c.to_lowercase()),
-            _ => out.push((u8::from(!digit), 0, c.to_lowercase().collect())),
-        }
-    }
-    for (kind, value, text) in &mut out {
-        if *kind == 0 {
-            *value = std::mem::take(text).parse().unwrap_or(u64::MAX);
-        }
-    }
-    out
 }
 
 impl Writer<'_> {

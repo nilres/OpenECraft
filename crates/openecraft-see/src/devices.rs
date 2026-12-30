@@ -1,8 +1,9 @@
 //! Devices, terminal strips and parts.
 
+use openecraft_import::sort::natural;
 use crate::cables::{in_millimetres, length_of, types_of};
 use crate::drawing::{self, Kind, Object};
-use crate::pages::{natural, page_name, Pages, DESCRIPTION, LAYOUT};
+use crate::pages::{page_name, Pages, DESCRIPTION, LAYOUT};
 use crate::tables::{number, text, Tables};
 use crate::wiring::{kinds_of_pages, SPACE, TERMINAL};
 use openecraft_import::model::{Device, Function, LossKind, Strip};

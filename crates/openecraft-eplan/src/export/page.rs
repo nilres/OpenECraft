@@ -3,7 +3,7 @@
 use super::{device, key, terminal, Broken, Export, Key, FUNCTION, INTERRUPTION, NEAR};
 use crate::import::r2;
 use crate::import::symbols::{to_baseline, CAPITALS};
-use crate::import::union::Union;
+use openecraft_import::union::Union;
 use crate::manifest;
 use crate::svg::{self, Drawing, Group, Line, Point, Sheet, Text};
 use base64::Engine;
@@ -73,8 +73,8 @@ fn inside([low, high]: [Point; 2], p: Point) -> bool {
 }
 
 impl Draft<'_> {
-    pub fn net(&mut self, p: Point) -> Key {
-        self.nets.root(&key(p))
+    pub fn net(&mut self, p: Point) -> usize {
+        self.nets.root(key(p))
     }
 
     /// A group and those it stands in.
@@ -368,13 +368,13 @@ impl<'a> Export<'a> {
         }
         self.connection_points(&mut draft, &wires);
         // Of a net with one point only the lines are a drawing.
-        let mut count: HashMap<Key, usize> = HashMap::new();
+        let mut count: HashMap<usize, usize> = HashMap::new();
         for p in draft.points.values().flatten() {
-            *count.entry(draft.nets.root(&key(p.at))).or_default() += 1;
+            *count.entry(draft.nets.root(key(p.at))).or_default() += 1;
         }
-        let mut wired: HashSet<Key> = count.into_iter().filter(|c| c.1 > 1).map(|c| c.0).collect();
+        let mut wired: HashSet<usize> = count.into_iter().filter(|c| c.1 > 1).map(|c| c.0).collect();
         for list in draft.points.values_mut() {
-            list.retain(|p| wired.contains(&draft.nets.root(&key(p.at))));
+            list.retain(|p| wired.contains(&draft.nets.root(key(p.at))));
         }
         self.name_points(&mut draft);
         self.order_terminals(&mut draft);
@@ -384,18 +384,18 @@ impl<'a> Export<'a> {
             self.place(&mut draft, h, height, &mut placed);
         }
         let mixed = self.mixed_nets(&mut draft, &placed);
-        let mut nets: BTreeMap<Key, Vec<&model::Node>> = BTreeMap::new();
+        let mut nets: BTreeMap<usize, Vec<&model::Node>> = BTreeMap::new();
         for p in &placed {
             nets.entry(draft.net(p.at)).or_default().push(&p.node);
         }
         for (_, nodes) in nets.iter().filter(|(net, _)| !mixed.contains(net)) {
-            nodes[1..].iter().for_each(|n| self.joined.join(nodes[0], n));
+            nodes[1..].iter().for_each(|n| self.joined.join(nodes[0], *n));
         }
         wired.retain(|net| !mixed.contains(net));
-        let (wires, loose): (Vec<&Line>, Vec<&Line>) = wires.into_iter().partition(|l| wired.contains(&draft.nets.root(&key(l.points[0]))));
+        let (wires, loose): (Vec<&Line>, Vec<&Line>) = wires.into_iter().partition(|l| wired.contains(&draft.nets.root(key(l.points[0]))));
         self.draw_lines(closed.into_iter().chain(loose), height);
         self.draw(&Drawing { lines: Vec::new(), circles: svg.free.circles.clone(), texts: svg.free.texts.clone(), pictures: svg.free.pictures.clone() }, height, path);
-        placed.retain(|p| !mixed.contains(&draft.nets.root(&key(p.at))));
+        placed.retain(|p| !mixed.contains(&draft.nets.root(key(p.at))));
         self.wires(page, height, &wires, &placed, &mut draft.nets);
     }
 
@@ -520,12 +520,12 @@ impl<'a> Export<'a> {
 
     /// Drawn nets with points of several nets of the source, such as the cores of a cable drawn as one line: what is
     /// joined says the list of connections, the lines are a drawing.
-    fn mixed_nets(&mut self, draft: &mut Draft, placed: &[Placed]) -> HashSet<Key> {
-        let mut nets: BTreeMap<Key, (BTreeSet<&super::Named>, BTreeSet<String>)> = BTreeMap::new();
+    fn mixed_nets(&mut self, draft: &mut Draft, placed: &[Placed]) -> HashSet<usize> {
+        let mut nets: BTreeMap<usize, (BTreeSet<usize>, BTreeSet<String>)> = BTreeMap::new();
         for p in placed {
             let Some(name) = &p.name else { continue };
             let of = nets.entry(draft.net(p.at)).or_default();
-            of.0.extend(self.net_of.get(name));
+            of.0.extend(self.net_of.get(name).copied());
             of.1.insert(format!("{}:{}", name.0, name.1));
         }
         nets.retain(|_, (sources, _)| sources.len() > 1);
@@ -547,13 +547,13 @@ pub(super) struct Placed {
 fn draft<'s>(svg: &'s Sheet, wires: &[&Line]) -> Draft<'s> {
     let mut nets = Union::default();
     for l in wires {
-        nets.root(&key(l.points[0]));
-        l.points.windows(2).for_each(|s| nets.join(&key(s[0]), &key(s[1])));
+        nets.root(key(l.points[0]));
+        l.points.windows(2).for_each(|s| nets.join(key(s[0]), key(s[1])));
     }
     for p in wires.iter().flat_map(|l| ends(l)) {
         for s in wires.iter().flat_map(|l| l.points.windows(2)) {
             if on(p, s[0], s[1]) {
-                nets.join(&key(p), &key(s[0]));
+                nets.join(key(p), key(s[0]));
             }
         }
     }

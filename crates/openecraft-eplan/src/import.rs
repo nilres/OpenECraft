@@ -17,8 +17,9 @@ mod texts;
 mod ways;
 #[cfg(test)]
 mod tests;
-pub(crate) mod union;
 
+use openecraft_parts::NaturalKey;
+use openecraft_import::sort::natural;
 use crate::archive::Files;
 use crate::autoconnect;
 use crate::definitions::Definitions;
@@ -235,7 +236,7 @@ impl<'a> Import<'a> {
     fn sheets(&mut self) {
         let rank = |level: i64, value: &str| -> Rank {
             if value.is_empty() {
-                return (f64::NEG_INFINITY, Vec::new());
+                return (f64::NEG_INFINITY, natural(""));
             }
             let stated = self.project.structures.get(&(level, value.to_string())).and_then(|s| s.rank);
             (stated.unwrap_or(f64::INFINITY), natural(value))
@@ -307,29 +308,8 @@ pub(crate) fn r2(v: f64) -> f64 {
     format!("{v:.2}").parse::<f64>().unwrap_or(v) + 0.0
 }
 
-pub(crate) type Natural = Vec<(u8, usize, String)>;
 /// What the parts of the name of a page are sorted by.
-type Rank = (f64, Natural);
-
-/// Sorts numbers in a text by their value.
-pub(crate) fn natural(text: &str) -> Natural {
-    let mut out: Natural = Vec::new();
-    let mut digits = None;
-    for c in text.chars() {
-        if digits != Some(c.is_ascii_digit()) {
-            digits = Some(c.is_ascii_digit());
-            out.push((u8::from(!c.is_ascii_digit()), 0, String::new()));
-        }
-        if let Some(last) = out.last_mut() {
-            last.2.extend(c.to_lowercase());
-        }
-    }
-    for (_, length, text) in out.iter_mut().filter(|p| p.0 == 0) {
-        *text = text.trim_start_matches('0').to_string();
-        *length = text.len();
-    }
-    out
-}
+type Rank = (f64, NaturalKey);
 
 /// Whether a function is shown again: single-line, as a pair of contacts or in an overview.
 fn is_representation(f: &Function) -> bool {

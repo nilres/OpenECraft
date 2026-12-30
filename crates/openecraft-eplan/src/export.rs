@@ -15,7 +15,7 @@ mod wires;
 mod tests;
 
 use crate::archive::Files;
-use crate::import::union::Union;
+use openecraft_import::union::Union;
 use crate::manifest::{Function, Manifest};
 use crate::report::Report;
 use crate::svg::Id;
@@ -108,7 +108,7 @@ struct Export<'a> {
     /// The names of `listed` no function has.
     only_listed: HashMap<String, BTreeSet<String>>,
     /// The net of a point by the connections.
-    net_of: HashMap<Named, Named>,
+    net_of: HashMap<Named, usize>,
     /// Names several terminals have, that no connection of the source joins, with their functions.
     ambiguous: BTreeMap<Named, BTreeSet<String>>,
     /// Definitions and frames by what they are made of.

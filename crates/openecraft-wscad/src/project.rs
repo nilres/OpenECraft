@@ -3,6 +3,8 @@
 //! The database counts the connection points of a symbol as they stand in its page file, from 1. The nets come from
 //! its connections only; the drawn lines give their way over the page.
 
+use openecraft_import::sort::natural;
+use openecraft_import::union::Union;
 use crate::graphics::{Counts, Pin, Point, Shape};
 use openecraft_import::sqlite::{Database, Table, Value};
 use openecraft_base::xml::Element;
@@ -386,68 +388,6 @@ impl Functions {
     }
 }
 
-/// Sets that grow together.
-#[derive(Clone, Debug)]
-pub struct Union<T> {
-    index: HashMap<T, usize>,
-    members: Vec<T>,
-    up: Vec<usize>,
-}
-
-impl<T> Default for Union<T> {
-    fn default() -> Self {
-        Union { index: HashMap::new(), members: Vec::new(), up: Vec::new() }
-    }
-}
-
-impl<T: Copy + Eq + Hash> Union<T> {
-    pub fn find(&mut self, x: T) -> usize {
-        let i = *self.index.entry(x).or_insert_with(|| {
-            self.members.push(x);
-            self.up.push(self.up.len());
-            self.up.len() - 1
-        });
-        self.root(i)
-    }
-
-    /// The set of `x`; one of its own where it was never named.
-    pub fn of(&self, x: T) -> Option<usize> {
-        let mut i = *self.index.get(&x)?;
-        while self.up[i] != i {
-            i = self.up[i];
-        }
-        Some(i)
-    }
-
-    fn root(&mut self, mut i: usize) -> usize {
-        while self.up[i] != i {
-            self.up[i] = self.up[self.up[i]];
-            i = self.up[i];
-        }
-        i
-    }
-
-    pub fn join(&mut self, a: T, b: T) {
-        let (a, b) = (self.find(a), self.find(b));
-        self.up[a] = b;
-    }
-
-    /// The sets in the order in which their first members were named.
-    pub fn sets(&mut self) -> Vec<Vec<T>> {
-        let mut place = HashMap::new();
-        let mut out: Vec<Vec<T>> = Vec::new();
-        for i in 0..self.members.len() {
-            let root = self.root(i);
-            let at = *place.entry(root).or_insert(out.len());
-            if at == out.len() {
-                out.push(Vec::new());
-            }
-            out[at].push(self.members[i]);
-        }
-        out
-    }
-}
-
 /// A row of the database by the names of its columns.
 #[derive(Clone, Copy)]
 struct Row<'a> {
@@ -750,22 +690,6 @@ pub fn pin_names(pins: &[Pin], unnamed: &BTreeSet<usize>) -> Vec<String> {
 /// The name of a terminal in the net list and in jumpers.
 pub fn terminal_key(f: &Function) -> String {
     f.level_in_name.map_or_else(|| f.terminal.clone(), |l| format!("{}@{l}", f.terminal))
-}
-
-/// A name to sort by: digits as numbers, before other text.
-pub type Natural = Vec<(bool, u128, String)>;
-
-pub fn natural(t: &str) -> Natural {
-    let mut out: Natural = Vec::new();
-    for c in t.chars() {
-        match (c.to_digit(10), out.last_mut()) {
-            (Some(d), Some((false, n, _))) => *n = n.saturating_mul(10).saturating_add(d.into()),
-            (Some(d), _) => out.push((false, d.into(), String::new())),
-            (None, Some((true, _, s))) => s.extend(c.to_lowercase()),
-            (None, _) => out.push((true, 0, c.to_lowercase().collect())),
-        }
-    }
-    out
 }
 
 fn digits(t: &str) -> Option<i64> {

@@ -5,6 +5,7 @@ pub mod jet;
 pub mod model;
 pub mod output;
 pub mod report;
+pub mod sort;
 pub mod sqlite;
 pub mod symbols;
 pub mod union;

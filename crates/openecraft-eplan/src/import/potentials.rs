@@ -1,7 +1,8 @@
 //! Potentials of the nets, and what definition points say about connections.
 
-use super::union::Union;
-use super::{natural, Import, TEXTS};
+use openecraft_import::union::Union;
+use openecraft_import::sort::natural;
+use super::{Import, TEXTS};
 use crate::eod::{Prop, Value};
 use openecraft_import::model::{Connection, LossKind, Node, Point};
 use serde_json::json;
@@ -29,7 +30,7 @@ impl Import<'_> {
     }
 
     fn nets(&self) -> Union<Node> {
-        let mut nets = Union::default();
+        let mut nets: Union<Node> = Union::default();
         self.out.connections.iter().for_each(|c| nets.join(&c.a, &c.b));
         for g in self.out.same_net.iter().filter(|g| g.len() > 1) {
             g[1..].iter().for_each(|k| nets.join(&g[0], k));
@@ -73,8 +74,8 @@ impl Import<'_> {
             }
         }
         // Potentials and colors a net has already: a point that says something else is on another wire.
-        let mut potentials: HashMap<Node, Names> = HashMap::new();
-        let mut colors: HashMap<Node, Names> = HashMap::new();
+        let mut potentials: HashMap<usize, Names> = HashMap::new();
+        let mut colors: HashMap<usize, Names> = HashMap::new();
         for (node, d) in stated.iter().filter(|(n, d)| ends.contains(n) && !d[0].is_empty()) {
             potentials.entry(nets.root(node)).or_default().insert(d[0].into());
         }
@@ -90,7 +91,7 @@ impl Import<'_> {
                 continue;
             };
             let net = nets.root(&self.out.connections[i].a);
-            let other = |known: &HashMap<Node, Names>, text: &str| !text.is_empty() && known.get(&net).is_some_and(|k| !k.contains(text));
+            let other = |known: &HashMap<usize, Names>, text: &str| !text.is_empty() && known.get(&net).is_some_and(|k| !k.contains(text));
             if other(&potentials, d[0]) || other(&colors, d[1]) {
                 unclear.push(self.out.pages[sheet].full_name());
                 continue;
@@ -98,9 +99,9 @@ impl Import<'_> {
             on[i].push(node);
         }
         for (c, points) in self.out.connections.iter().zip(&on) {
-            points.iter().for_each(|p| nets.join(p, &c.a));
+            points.iter().for_each(|p| nets.join(*p, &c.a));
         }
-        let mut names: HashMap<Node, Names> = HashMap::new();
+        let mut names: HashMap<usize, Names> = HashMap::new();
         for (node, d) in stated.iter().filter(|(_, d)| !d[0].is_empty()) {
             names.entry(nets.root(node)).or_default().insert(d[0].into());
         }
@@ -131,7 +132,7 @@ impl Import<'_> {
     /// The name of a potential goes to all connections of its net, unless the net has several.
     fn name_nets(&mut self) {
         let mut nets = self.nets();
-        let mut names: HashMap<Node, Names> = HashMap::new();
+        let mut names: HashMap<usize, Names> = HashMap::new();
         for c in &self.out.connections {
             let own = Self::record(c).and_then(|id| self.project.connections.get(id)).map_or("", |c| c.potential.trim());
             for name in [own, c.potential.as_str()].into_iter().filter(|n| !n.is_empty()) {
@@ -144,7 +145,7 @@ impl Import<'_> {
                 names.entry(nets.root(&node)).or_default().insert(p.name.trim().into());
             }
         }
-        let mut several: BTreeMap<Node, BTreeSet<String>> = BTreeMap::new();
+        let mut several: BTreeMap<usize, BTreeSet<String>> = BTreeMap::new();
         for c in &mut self.out.connections {
             let net = nets.root(&c.a);
             let Some(all) = names.get(&net) else { continue };

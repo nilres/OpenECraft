@@ -1,6 +1,7 @@
 //! The pages as the shared model of the importers has them: symbols with their connection points, wires, frames and
 //! the panel layout.
 
+use openecraft_import::sort::natural;
 use crate::drawing::{self, Drawing, Kind, Object, Text};
 use crate::graphics::{self, round2, round3, stand, Free, Place, HIDDEN, MIRROR, REFERENCE};
 use crate::tables::{number, text, Tables};
@@ -706,26 +707,4 @@ impl Sheet<'_> {
             self.all.out.enclosures.push(e);
         }
     }
-}
-
-/// A key to sort names with numbers in them: 2 before 10.
-pub fn natural(name: &str) -> Vec<(bool, u64, String)> {
-    let mut out: Vec<(bool, u64, String)> = Vec::new();
-    let mut digits: Option<bool> = None;
-    for c in name.chars() {
-        let digit = c.is_ascii_digit();
-        if digits != Some(digit) {
-            out.push((!digit, 0, String::new()));
-            digits = Some(digit);
-        }
-        if let Some(last) = out.last_mut() {
-            last.2.push(c);
-        }
-    }
-    for part in out.iter_mut().filter(|p| !p.0) {
-        if let Ok(n) = part.2.parse() {
-            (part.1, part.2) = (n, String::new());
-        }
-    }
-    out
 }

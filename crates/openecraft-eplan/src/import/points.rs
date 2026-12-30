@@ -2,8 +2,9 @@
 
 use super::functions::is_terminal;
 use super::symbols::{Role, Wanted};
-use super::union::Union;
-use super::{natural, Import};
+use openecraft_import::union::Union;
+use openecraft_import::sort::natural;
+use super::{Import};
 use crate::project::{EndKind, Point};
 use openecraft_import::model::{LossKind, Node, Placement};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -87,7 +88,7 @@ impl Import<'_> {
             let own = ids.first().and_then(|&i| self.project.interruptions.get(i)).is_some_and(|p| !p.structure.is_empty());
             !own && ids.iter().any(|&i| self.plant(i) != self.plant(ids[0]))
         };
-        let mut nets = Union::default();
+        let mut nets: Union<Node> = Union::default();
         if names.values().any(|ids| doubtful(ids)) {
             for (_, c) in self.project.connections.iter().filter(|(_, c)| c.readable) {
                 let [Some(a), Some(b)] = c.ends else { continue };
@@ -97,7 +98,7 @@ impl Import<'_> {
                 // Objects that are no functions do not join their connection points.
                 let node = |e| self.node(e).or_else(|| (e.pin >= 0).then(|| (format!("{:?} {}", e.kind, e.id), e.pin as usize)));
                 if let (Some(a), Some(b)) = (node(a), node(b)) {
-                    nets.join(&a, &b);
+                    nets.join(a, b);
                 }
             }
             for g in devices {
@@ -112,19 +113,19 @@ impl Import<'_> {
                 continue;
             }
             let mut plants: Union<&str> = Union::default();
-            let mut net_of: HashMap<Node, &str> = HashMap::new();
+            let mut net_of: HashMap<usize, &str> = HashMap::new();
             for &id in &ids {
                 let plant = self.plant(id);
-                plants.root(&plant);
+                plants.root(plant);
                 let node = (format!("I{id}"), 0);
                 if nets.knows(&node) {
                     let first = *net_of.entry(nets.root(&node)).or_insert(plant);
-                    plants.join(&first, &plant);
+                    plants.join(first, plant);
                 }
             }
-            let mut parts: BTreeMap<&str, Vec<u32>> = BTreeMap::new();
+            let mut parts: BTreeMap<usize, Vec<u32>> = BTreeMap::new();
             for &id in &ids {
-                parts.entry(plants.root(&self.plant(id))).or_default().push(id);
+                parts.entry(plants.root(self.plant(id))).or_default().push(id);
             }
             if parts.len() < 2 {
                 out.push((name, name.to_string(), ids));

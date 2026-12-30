@@ -4,7 +4,8 @@
 #[cfg(test)]
 mod tests;
 
-use super::{natural, Import};
+use openecraft_import::sort::natural;
+use super::{Import};
 use crate::autoconnect::Found;
 use crate::project::{Connection, End, EndKind, Function, PartRef, Project};
 use crate::pxf::Export;

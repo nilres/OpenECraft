@@ -2,7 +2,7 @@
 
 use super::page::{ends, on, on_sheet, Placed};
 use super::{key, Broken, Export, Key, Named};
-use crate::import::union::Union;
+use openecraft_import::union::Union;
 use crate::svg::{Line, Point};
 use openecraft_import::model::Wire;
 use std::cmp::Reverse;

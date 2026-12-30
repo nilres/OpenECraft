@@ -2,8 +2,8 @@
 //!
 //! The project has no GRAFCET. The chart is drawn, its structure stays with the project as data.
 
+use openecraft_import::union::Union;
 use crate::file::{center, corner, far, Circuit, Key, Object, Point};
-use crate::groups::Groups;
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 
@@ -54,7 +54,7 @@ pub(crate) fn chart<'a>(circuit: &Circuit<'a>, objects: &[(Object<'a>, Vec<Pin<'
     let kind = |i: usize| objects[i].0.reference().strip_prefix("Grafcet.").unwrap_or("");
     let of = |k: &'static str| (0..objects.len()).filter(move |&i| kind(i) == k);
     of("Step").next()?;
-    let mut nets: Groups<Node> = Groups::new();
+    let mut nets: Union<Node> = Union::default();
     let node = |i: usize, key: Key<'a>| if matches!(kind(i), "MultiPin" | "SyncRule" | "Action") { Node::Whole(i) } else { Node::Pin(i, key) };
     let mut places = BTreeMap::new();
     for (i, (_, pins)) in objects.iter().enumerate() {

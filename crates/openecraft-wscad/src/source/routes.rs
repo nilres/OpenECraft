@@ -137,7 +137,7 @@ impl Writer {
     pub(super) fn wires(&mut self) {
         let mut sheets: Vec<Sheet> = self.p.pages.iter().map(|_| Sheet::default()).collect();
         for (&node, &(page, q)) in &self.points {
-            let net = self.p.nets.find(node);
+            let net = self.p.nets.root(node);
             sheets[page].taken.entry(key(q)).or_insert_with(|| (q, BTreeSet::new())).1.insert(net);
         }
         let mut waiting: Vec<Waiting> = Vec::new();
@@ -163,13 +163,13 @@ impl Writer {
         for (page, _, _, i, a, b, way) in waiting {
             let ends = [a, b].map(|q| (page, key(q).0, key(q).1));
             // Between points that are joined already, one way is enough.
-            if joined.find(ends[0]) == joined.find(ends[1]) {
+            if joined.root(ends[0]) == joined.root(ends[1]) {
                 self.joined.insert(self.p.connections[i].id);
                 continue;
             }
             joined.join(ends[0], ends[1]);
             let c = self.p.connections[i].clone();
-            let net = self.p.nets.find(c.a);
+            let net = self.p.nets.root(c.a);
             let sheet = &mut sheets[page];
             let drawn = way.map(|w| right_angled(&w)).map(|w| w.into_iter().map(at).collect::<Vec<_>>()).filter(|w| sheet.free(w, net));
             let Some(way) = drawn.or_else(|| sheet.way(a, b, net)) else {

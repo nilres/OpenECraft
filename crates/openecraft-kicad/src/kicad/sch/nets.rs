@@ -4,6 +4,7 @@
 //! sheet, a global one and a power symbol the project, the pin of a sheet symbol the hierarchical label in that sheet.
 //! The lines themselves are joined again by the project; here they matter for the name of each net.
 
+use openecraft_import::union::Groups;
 use super::files::{style, unescape, Files, Sheet};
 use super::{given, point, points, Turn};
 use crate::sexpr::Sexpr;
@@ -58,31 +59,6 @@ impl Key {
 /// Which name of a net counts: the lowest rank, then the highest sheet.
 type Name = (u8, usize, String);
 
-#[derive(Default)]
-pub(super) struct Groups(Vec<usize>);
-
-impl Groups {
-    pub fn add(&mut self) -> usize {
-        self.0.push(self.0.len());
-        self.0.len() - 1
-    }
-
-    pub fn root(&self, mut i: usize) -> usize {
-        while self.0[i] != i {
-            i = self.0[i];
-        }
-        i
-    }
-
-    pub fn join(&mut self, a: usize, b: usize) {
-        let (a, b) = (self.root(a), self.root(b));
-        let (mut i, top) = (a.max(b), a.min(b));
-        while self.0[i] != top {
-            i = std::mem::replace(&mut self.0[i], top);
-        }
-    }
-}
-
 /// A pin all units of a symbol draw: sheet, reference, number and place.
 type SharedPin = (String, String, String, Grid);
 /// The reference and number of a shared pin with each place it is drawn at.
@@ -128,7 +104,7 @@ impl Nets {
         }).collect();
         local.into_iter().for_each(|(a, b)| out.groups.join(a, b));
         for (node, name) in std::mem::take(&mut out.names) {
-            let root = out.groups.root(node);
+            let root = out.groups.find(node);
             let better = out.best.get(&root).is_none_or(|b| (name.0, name.1).cmp(&(b.0, b.1)).then_with(|| natural_cmp(&name.2, &b.2)).then_with(|| name.2.cmp(&b.2)).is_lt());
             if better {
                 out.best.insert(root, name);
@@ -299,7 +275,7 @@ impl Nets {
         // The members at each bus with their nets, and whether a label names them.
         type Members = Vec<(Member, Key)>;
         let mut at: HashMap<usize, (Vec<Members>, bool)> = HashMap::new();
-        let bus = |p: Option<Point>| p.and_then(|p| lines.iter().position(|&(a, b)| on(grid(p), a, b))).map(|i| buses.root(i));
+        let bus = |p: Option<Point>| p.and_then(|p| lines.iter().position(|&(a, b)| on(grid(p), a, b))).map(|i| buses.find(i));
         for (rank, kind) in ["global_label", "label", "hierarchical_label"].into_iter().enumerate() {
             for e in sheet.tree.children(kind) {
                 let Some(all) = e.arg(0).and_then(|n| members(&unescape(n), aliases)) else { continue };
@@ -365,8 +341,8 @@ impl Nets {
     /// A pin all units draw is one connection point: where a wire leads to it, else where it is drawn first.
     fn share(&mut self) {
         let mut size: HashMap<usize, usize> = HashMap::new();
-        for i in 0..self.drawn.0.len() {
-            *size.entry(self.drawn.root(i)).or_default() += 1;
+        for i in 0..self.drawn.len() {
+            *size.entry(self.drawn.find(i)).or_default() += 1;
         }
         let mut pins: Vec<DrawnPin> = Vec::new();
         let mut index: HashMap<(String, String), usize> = HashMap::new();
@@ -379,8 +355,8 @@ impl Nets {
             pins[i].1.push((pin, node));
         }
         for ((reference, number), drawn) in pins {
-            let wired: Vec<bool> = drawn.iter().map(|(_, n)| size[&self.drawn.root(*n)] > 1).collect();
-            let nets: HashSet<usize> = drawn.iter().zip(&wired).filter(|d| *d.1).map(|((_, n), _)| self.groups.root(*n)).collect();
+            let wired: Vec<bool> = drawn.iter().map(|(_, n)| size[&self.drawn.find(*n)] > 1).collect();
+            let nets: HashSet<usize> = drawn.iter().zip(&wired).filter(|d| *d.1).map(|((_, n), _)| self.groups.find(*n)).collect();
             if nets.len() > 1 {
                 self.torn.push(format!("-{reference}:{number}"));
             }
@@ -397,16 +373,16 @@ impl Nets {
 
     /// The name KiCad gives the net.
     pub fn name(&self, key: &Key) -> Option<String> {
-        self.best.get(&self.groups.root(*self.keys.get(key)?)).map(|n| n.2.clone())
+        self.best.get(&self.groups.find(*self.keys.get(key)?)).map(|n| n.2.clone())
     }
 
     /// The lines and points drawn together with what is at `at`.
     pub fn drawn_at(&self, path: &str, at: Point) -> Option<usize> {
-        self.places.get(&(path.into(), grid(at))).map(|&n| self.drawn.root(n))
+        self.places.get(&(path.into(), grid(at))).map(|&n| self.drawn.find(n))
     }
 
     pub fn joined(&self, a: &Key, b: &Key) -> bool {
-        matches!((self.keys.get(a), self.keys.get(b)), (Some(&a), Some(&b)) if self.groups.root(a) == self.groups.root(b))
+        matches!((self.keys.get(a), self.keys.get(b)), (Some(&a), Some(&b)) if self.groups.find(a) == self.groups.find(b))
     }
 }
 

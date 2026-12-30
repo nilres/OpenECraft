@@ -18,6 +18,7 @@ pub use component::{Component, Origin, Pin};
 pub(crate) use names::is_strip;
 pub use frame::{in_margin, Frame};
 
+use openecraft_import::union::Groups;
 use crate::file::{Kind, Object, Point, Sheet};
 use geometry::*;
 use openecraft_import::model::LossKind;

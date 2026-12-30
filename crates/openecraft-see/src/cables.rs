@@ -1,6 +1,7 @@
 //! The cables: those drawn with their cores, and those of installation plans, which are a symbol between two devices.
 
-use crate::pages::{natural, Pages, DESCRIPTION};
+use openecraft_import::sort::natural;
+use crate::pages::{Pages, DESCRIPTION};
 use crate::tables::{number, text, Tables};
 use crate::wiring::{cable_at_device, CABLE, CABLE_SYMBOL};
 use openecraft_import::jet::Row;

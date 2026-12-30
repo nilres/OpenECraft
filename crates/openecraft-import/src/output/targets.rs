@@ -6,7 +6,7 @@ use super::{key, At, Writer};
 use crate::model::Function;
 use std::collections::{HashMap, HashSet};
 
-#[derive(PartialEq, Eq, Hash)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 enum Part {
     Net(usize),
     At(usize, At),

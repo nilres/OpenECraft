@@ -157,17 +157,3 @@ pub fn beside<'a>(files: &'a HashMap<String, Vec<u8>>, project: &str, names: &[S
         files.iter().find(|(path, _)| path.replace('\\', "/").to_lowercase() == wanted).map(|(path, data)| (path.as_str(), data.as_slice()))
     })
 }
-
-/// A key that orders `2` before `10`.
-pub fn natural(path: &str) -> Vec<(u8, u128, String)> {
-    let mut out: Vec<(u8, u128, String)> = Vec::new();
-    for c in path.to_lowercase().chars() {
-        match (c.to_digit(10), out.last_mut()) {
-            (Some(d), Some((0, n, _))) => *n = n.saturating_mul(10).saturating_add(u128::from(d)),
-            (Some(d), _) => out.push((0, u128::from(d), String::new())),
-            (None, Some((1, _, s))) => s.push(c),
-            (None, _) => out.push((1, 0, c.to_string())),
-        }
-    }
-    out
-}

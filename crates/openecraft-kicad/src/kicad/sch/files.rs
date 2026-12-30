@@ -180,7 +180,7 @@ impl Files {
         let own = number(e).unwrap_or(1);
         let value = property(e, "Value").unwrap_or_default().to_owned();
         // Symbols without a number are not one device: each gets a name of its own.
-        let unique = |name: &str| if name.ends_with('?') { format!("{name}{:08x}", crc32fast::hash(format!("{}|{uuid}", if sheet.uuids.is_empty() { "/" } else { &sheet.uuids }).as_bytes())) } else { name.to_owned() };
+        let unique = |name: &str| if name.ends_with('?') { format!("{name}{:08x}", openecraft_core::zip::crc32(format!("{}|{uuid}", if sheet.uuids.is_empty() { "/" } else { &sheet.uuids }).as_bytes())) } else { name.to_owned() };
         let here = e.children("instances").flat_map(|i| i.children("project")).flat_map(|p| p.children("path")).find(|p| p.arg(0).is_some_and(|a| a.trim_end_matches('/') == sheet.uuids));
         if let Some((name, use_)) = here.and_then(|p| Some((p.value("reference")?, p))) {
             return Reference { name: unique(name), unit: number(use_).unwrap_or(own), value, missing: false };

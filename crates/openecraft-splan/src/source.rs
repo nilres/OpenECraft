@@ -5,7 +5,8 @@
 mod devices;
 mod wires;
 
-use crate::analysis::geometry::{Area, Groups};
+use openecraft_import::union::Groups;
+use crate::analysis::geometry::Area;
 use crate::analysis::{self, Content, Frame};
 use crate::file::{File, Kind, Object, Point, Sheet};
 use base64::Engine;

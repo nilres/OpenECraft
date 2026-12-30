@@ -92,25 +92,3 @@ impl Area {
         beyond(self.a.0, p.0, self.b.0).hypot(beyond(self.a.1, p.1, self.b.1))
     }
 }
-
-/// Things that belong together, by their index.
-pub struct Groups(Vec<usize>);
-
-impl Groups {
-    pub fn new(n: usize) -> Groups {
-        Groups((0..n).collect())
-    }
-
-    pub fn root(&mut self, mut i: usize) -> usize {
-        while self.0[i] != i {
-            self.0[i] = self.0[self.0[i]];
-            i = self.0[i];
-        }
-        i
-    }
-
-    pub fn join(&mut self, a: usize, b: usize) {
-        let (a, b) = (self.root(a), self.root(b));
-        self.0[b] = a;
-    }
-}

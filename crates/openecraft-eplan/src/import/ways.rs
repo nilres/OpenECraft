@@ -6,7 +6,7 @@
 #[cfg(test)]
 mod tests;
 
-use super::union::Union;
+use openecraft_import::union::Union;
 use super::{r2, Import};
 use crate::autoconnect::Found;
 use openecraft_import::model::{Connection, Node, Point, Wire};
@@ -127,7 +127,7 @@ impl Import<'_> {
         let mut nets: Union<Node> = Union::default();
         self.out.connections.iter().for_each(|c| nets.join(&c.a, &c.b));
         self.out.same_net.iter().for_each(|g| g.iter().skip(1).for_each(|n| nets.join(&g[0], n)));
-        let mut numbers: HashMap<Node, usize> = HashMap::new();
+        let mut numbers: HashMap<usize, usize> = HashMap::new();
         let mut net = |n: &Node| {
             let (root, next) = (nets.root(n), numbers.len());
             *numbers.entry(root).or_insert(next)

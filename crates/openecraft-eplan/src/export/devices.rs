@@ -2,8 +2,8 @@
 
 use super::wires::core_name;
 use super::{device, terminal, Export, Named, FUNCTION, TERMINAL};
-use crate::import::natural;
-use crate::import::union::Union;
+use openecraft_import::sort::natural;
+use openecraft_import::union::Union;
 use crate::manifest::Function;
 use openecraft_import::model::{Cable, Core, LossKind, Strip};
 use serde_json::{json, Value};
@@ -269,7 +269,7 @@ impl Export<'_> {
                 joined.join(x, y);
                 names.extend([x, y]);
             }
-            let mut groups: BTreeMap<String, Vec<String>> = BTreeMap::new();
+            let mut groups: BTreeMap<usize, Vec<String>> = BTreeMap::new();
             for n in names {
                 groups.entry(joined.root(n)).or_default().push(n.clone());
             }
