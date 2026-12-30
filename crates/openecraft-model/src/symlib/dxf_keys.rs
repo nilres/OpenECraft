@@ -79,7 +79,7 @@ impl Keys {
     }
 
     fn on_part(&self, p: &Part) -> bool {
-        self.of(&p.symbol).is_some() || p.functions.iter().any(|f| self.of(&f.symbol).is_some())
+        [&p.symbol, &p.plan_symbol].into_iter().chain(p.functions.iter().map(|f| &f.symbol)).any(|s| self.of(s).is_some())
     }
 
     fn fix_part(&self, p: &mut Part) {
