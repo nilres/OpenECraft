@@ -1490,3 +1490,20 @@ fn line_types_of_other_programs_become_the_nearest() {
         assert!(matches!(u.prims[..], [Prim::Line { dashed, .. }] if dashed == dash), "{name}: {:?}", u.prims);
     }
 }
+
+#[test]
+fn symbol_dxf_larger_than_5_mb_imports_up_to_20_mb() {
+    let comment_line = format!("999\n{}\n", "x".repeat(995));
+    let mut six_mb = String::with_capacity(6 << 20);
+    six_mb.push_str("0\nSECTION\n2\nHEADER\n");
+    while six_mb.len() < (6 << 20) {
+        six_mb.push_str(&comment_line);
+    }
+    six_mb.push_str("0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0.0\n20\n0.0\n11\n10.0\n21\n0.0\n0\nENDSEC\n0\nEOF\n");
+    let parts = crate::dxf_geometry::symbol_parts(&six_mb).expect("a 6 MB DXF drawing imports");
+    assert_eq!(parts.prims.len(), 1);
+
+    let too_big = " ".repeat((20 << 20) + 1);
+    let err = crate::dxf_geometry::symbol_parts(&too_big).err().expect("drawing > 20 MB should fail");
+    assert_eq!(err, "The drawing has more than 20 MB");
+}
