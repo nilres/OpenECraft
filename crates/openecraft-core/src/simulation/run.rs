@@ -4,6 +4,7 @@
 use super::circuit::{Circuit, Kind, CLOSED, EARTH};
 use super::short::{self, Short};
 use super::trip::{self, Trip};
+use crate::cancel::cancelled;
 use crate::model::simulation::Fault;
 use crate::parts::FnKind;
 use super::devices::{Drive, Follow};
@@ -564,13 +565,13 @@ impl Run {
     /// a cycle of a PLC outside the simulation with what it reads. The time stays there
     /// until [`Run::complete_scan`] gives its outputs; a further call without them lets
     /// the outputs stay as they were. The time stops short of `end` once what
-    /// [`Run::allow`] allowed is used up.
+    /// [`Run::allow`] allowed is used up, or the check that plays is cancelled.
     pub fn advance_until_scan(&mut self, end: f64, seen: &mut dyn FnMut(&Run)) -> Advance {
         let end = end.max(self.time);
         let mut budget = MAX_EVENTS;
         let size = (1 + self.circuit.devices.len() + self.circuit.branches.len()) as u64;
         while budget > 0 {
-            if self.exhausted() {
+            if self.exhausted() || cancelled() {
                 return Advance::Done;
             }
             let event = self.next_event().filter(|t| *t <= end + EPS);
@@ -832,7 +833,7 @@ impl Run {
         for _ in 0..32 {
             self.solve();
             let supplies = self.update_converters();
-            if !self.update_diodes() && !supplies {
+            if !self.update_diodes() && !supplies || cancelled() {
                 break;
             }
         }

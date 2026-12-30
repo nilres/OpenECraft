@@ -597,3 +597,29 @@ fn the_graphics_tab_turns_and_scales_the_front_view() {
         assert_eq!(click_on_graphics(&mut part, &mut state, "Import PNG / JPG…"), Some(ModelKind::Picture));
     });
 }
+
+#[test]
+fn the_front_view_is_drawn_from_the_3d_model() {
+    with_lang(Lang::En, || {
+        let mut mesh = Mesh3d::default();
+        mesh.add_box([0.0; 3], [40.0, 80.0, 30.0]);
+        let mut part = Part { number: "WAGO.1".into(), width: 40.0, height: 80.0, depth: 30.0, model_3d: Some(mesh.into()), ..Default::default() };
+        let mut state = EditorState::default();
+        // The views of a drawing that was removed are not those of the model.
+        state.offer_views("WAGO.1", &read_model(ModelKind::Front2d, "views.dxf", TWO_VIEWS.as_bytes()).unwrap());
+        click_on_graphics(&mut part, &mut state, "Create from the 3D model");
+        let front = part.model_2d.clone().unwrap();
+        assert_eq!((front.width, front.height, front.prims.len()), (40.0, 80.0, 1));
+        assert!(state.views.is_none());
+
+        // A model without a surface says why there is no front view, until another file is read.
+        part.model_2d = None;
+        part.model_3d = Some(Mesh3d::default().into());
+        click_on_graphics(&mut part, &mut state, "Create from the 3D model");
+        assert!(part.model_2d.is_none());
+        assert_eq!(state.no_front, Some(("WAGO.1".to_string(), NoFrontView::Empty)));
+        click_on_graphics(&mut part, &mut state, "The 3D model has no surface that is visible from the front.");
+        state.offer_views("WAGO.1", &read_model(ModelKind::Front2d, "views.dxf", TWO_VIEWS.as_bytes()).unwrap());
+        assert_eq!(state.no_front, None);
+    });
+}
