@@ -122,7 +122,9 @@ pub fn label_file(prj: &Project, an: &Analysis, scheme: &Scheme, repeat: Option<
     // The first row with the column names; a header area stands in its place.
     if scheme.header && !xml && f.label.is_empty() && f.header.is_empty() {
         let row = names[..shown].iter().map(|name| quoted(name)).collect::<Vec<_>>().join(separator);
-        out.push_str(&side_by_side(&vec![row; f.across.max(1) as usize], between));
+        // Over the labels there are, however many may stand side by side.
+        let beside = (f.across as usize).min(texts.len()).max(1);
+        out.push_str(&side_by_side(&vec![row; beside], between));
     }
     // An XML file without a header of its own is a whole document.
     let own_frame = xml && f.header.is_empty() && f.footer.is_empty();

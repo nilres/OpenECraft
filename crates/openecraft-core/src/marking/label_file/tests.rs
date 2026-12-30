@@ -64,6 +64,8 @@ fn a_file_without_texts_of_its_own_starts_with_the_column_names() {
     let file = |s: &Scheme| label_file(&prj, &an, s, None).unwrap();
     assert!(file(&s).starts_with("Text;Count|Text;Count\n"));
     assert_eq!(file(&s).matches("Text;Count").count(), 2);
+    s.file.across = u32::MAX;
+    assert_eq!(file(&s).lines().map(|l| l.split('|').count()).collect::<Vec<_>>(), [all.len(); 2], "no wider than the labels");
     s.file.header = "Labels".into();
     assert!(file(&s).starts_with("Labels\n") && !file(&s).contains("Text;Count"));
 }
