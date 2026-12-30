@@ -326,7 +326,7 @@ pub fn add_ctx_commands(reg: &mut Registry, specs: &[CtxSpec]) -> Result<(), Str
 pub const TYPED: &[&str] = &[
     // pages
     "list_pages", "get_page", "list_cross_references", "list_sections",
-    "set_subpages", "set_page_name_length", "add_subpage", "list_page_types", "define_page_type", "set_page_type", "delete_page", "duplicate_pages", "sort_pages", "renumber_page", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
+    "set_subpages", "set_page_name_length", "add_subpage", "list_page_types", "define_page_type", "set_page_type", "delete_page", "duplicate_pages", "move_pages", "sort_pages", "renumber_page", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
     // devices
     "add_device_part", "list_bill_of_materials", "list_parts_without_device", "number_bill_of_materials", "set_bill_position", "remove_bill_positions", "list_project_part_differences", "sync_project_parts", "set_device_part_quantity", "add_accessory", "select_part", "select_variants", "set_part_data", "distribute_module", "set_part_components", "replace_part", "save_project_part", "delete_project_part", "remove_device_part", "replace_device_part", "add_accessories", "list_accessory_lists", "set_accessory_list", "set_part_accessory", "remove_part_accessory", "set_part_mounting", "set_part_macro",
     // sections of pages

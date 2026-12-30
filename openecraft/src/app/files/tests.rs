@@ -1222,6 +1222,35 @@ fn device_list_file(test: &str) -> (std::path::PathBuf, std::path::PathBuf) {
     (dir, file)
 }
 
+/// The export of a made-up EPLAN symbol library with two symbols.
+const LIBRARY: &str = r#"<EplanPxfRoot Name="LAMPS" Type="SymbolLibrary"><O46 A1="46/1">
+<O20 A1="20/1" A241="LMP" A242="5"><O45 A1="45/1"><S48x823 A861="0" A862="0/4"/></O45><O45 A1="45/2"><S48x823 A861="0" A862="4/0"/></O45></O20>
+<O20 A1="20/2" A241="SW" A242="6"><O45 A1="45/3"><S48x823 A861="0" A862="0/4"/></O45></O20></O46></EplanPxfRoot>"#;
+
+/// No part of the project waits for a symbol: the library was refused with a message of the command line (#2692).
+#[test]
+fn an_eplan_symbol_library_shows_its_symbols_to_choose_and_adds_them_in_one_step() {
+    let (mut app, ctx) = app();
+    app.file_loaded(&ctx, file(Purpose::Symbols, "lamps.esl", LIBRARY));
+    assert_eq!(errors(&app), Vec::<String>::new());
+    assert_eq!(app.import_preview.merger_name(), Some("eplan_symbols"));
+    let started = std::time::Instant::now();
+    while !app.session.analysis_current() {
+        assert!(started.elapsed() < std::time::Duration::from_secs(120), "no analysis");
+        app.session.refresh_analysis(&app.plugins);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    app.import_preview.refresh(&app.session);
+    assert_eq!(app.import_preview.checked, ["LAMPS/5".to_string(), "LAMPS/6".to_string()].into());
+    app.import_preview.checked.remove("LAMPS/6");
+    let before = app.session.prj.symbols.len();
+    one_named_step(&mut app, "import_into", |app| {
+        app.import_preview.apply(&mut app.session).unwrap();
+    });
+    let added: Vec<&str> = app.session.prj.symbols[before..].iter().map(|d| d.key.as_str()).collect();
+    assert_eq!(added, ["user:eplan-lib:LAMPS:5:0", "user:eplan-lib:LAMPS:5:1"]);
+}
+
 #[test]
 fn a_dropped_device_list_opens_the_import_preview_of_the_open_project() {
     let (dir, file) = device_list_file("drop");

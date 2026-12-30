@@ -78,6 +78,7 @@ A text of {} runs into the title block	Text prvku {} zasahuje do rohového razí
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Třífázový motor v obou směrech otáčení se vzájemně blokovanými stykači: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Třífázový motor rozbíhaný do hvězdy a provozovaný v trojúhelníku: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Třífázový motor spínaný přímo: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně schéma svorkovnice, seznam spojení, seznam přístrojů a kusovník
+A ticked symbol goes into the project with all its variants: tick only the symbols you need of a large library.	Zaškrtnutý symbol přijde do projektu se všemi variantami: z velké knihovny zaškrtněte jen potřebné symboly.
 A title block needs a name	Rohové razítko potřebuje název
 A value expected at the end of the program	Na konci programu se očekává hodnota
 A value expected instead of {}	Místo {} se očekává hodnota
@@ -628,6 +629,7 @@ ECLASS class	Třída ECLASS
 EMC	EMC
 EMC cable gland	Kabelová vývodka EMC
 EMC environment	Prostředí EMC
+EPLAN symbol library (.esl, .epj)	Knihovna symbolů EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Kmenová data položek ERP a kusovník (CSV)
 ETIM class	Třída ETIM
@@ -2365,6 +2367,7 @@ The embedded document {} is damaged	Vložený dokument {} je poškozen
 The export lacks the linked file {}: it is not collected in the project	V exportu chybí propojený soubor {}: není v projektu shromážděn
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profil exportu {} pochází z normy {}: chcete-li změnit profil projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Oči pozorovatele jsou alespoň 300 mm nad podlahou a pod stropem ve výšce {} mm
+The file holds no symbols: export the symbol library itself in EPLAN	Soubor neobsahuje žádné symboly: exportujte v EPLANu samotnou knihovnu symbolů
 The file is damaged or not a project of Elektroplanung	Soubor je poškozený nebo to není projekt programu Elektroplanung
 The file is empty	Soubor je prázdný
 The file is named after client {}, which has no file {}	Soubor je pojmenován po klientovi {}, který nemá soubor {}
@@ -2850,6 +2853,7 @@ orange	oranžová
 over the door hinge, direct	přes závěs dveří, přímo
 over the door hinge, via cable ducts	přes závěs dveří, kabelovými kanály
 page properties	vlastnosti stránky
+partly routed: {} mm to the cable entries	částečně vedeno: {} mm ke kabelovým vstupům
 perceptible	postřehnutelné
 pigtail {} mm	pigtail {} mm
 pilot	řídicí
@@ -3011,8 +3015,11 @@ yellow	žlutá
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Listy s půdorysy: {}; místnosti: {}, dveře: {}, přístroje: {}
 {} single part assignments converted to part lists	{} jednotlivých přiřazení artiklů převedeno na seznamy artiklů
 {} stands outside the plot boundary	{} stojí mimo hranici pozemku
+{} symbol variants the parts of the project wait for are not in the file	Varianty symbolů, na které čekají artikly projektu a které nejsou v souboru: {}
+{} symbols are drawn differently in the project and stay as they are there	Symboly nakreslené v projektu jinak, které zůstávají beze změny: {}
 {} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	Symboly nebo výchozí hodnoty symbolů ({}) uvádějí uspořádání vlastností, které už není v žádné normě projektu: přiřaďte jiné, nebo obnovte jeho soubor
 {} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	Symboly ({}) zobrazují jiné texty, než umísťuje jejich uspořádání vlastností {}: umístěte ho znovu u všech symbolů, které ho používají; texty změněné u symbolu zůstanou zachovány
+{} symbols the parts of the project wait for are ticked. Import the parts again afterwards to use them.	Zaškrtnuté symboly, na které čekají artikly projektu: {}. Poté artikly importujte znovu, aby se použily.
 {} symbols, {} wires, {} texts / graphics	Symboly: {}, vodiče: {}, texty / grafika: {}
 {} takes a colour written #rrggbb, not {}	{} přijímá barvu zapsanou jako #rrggbb, ne {}
 {} takes a number	{} přijímá číslo

@@ -773,6 +773,42 @@ fn a_retag_of_a_device_that_is_not_placed_searches_no_routes() {
     }
 }
 
+/// So it stays there whatever that change makes room for.
+#[test]
+fn a_change_of_the_project_keeps_how_the_routes_laid_by_hand_lie() {
+    use openecraft_core::model::routing3d::{ControlPoint, Surface};
+    let key = "-K1:2|-X1:1";
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let on = Some(Surface::Face(openecraft_core::panel::Face::Plate));
+    let point = ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [530.0, 150.0, 0.0], on, auto: true, ..Default::default() };
+    openecraft_core::routing3d::manual::lay(&mut prj, &an.routing, key, vec![point], false).unwrap();
+    let mut s = Session::new(prj, None);
+    s.analysis = Analysis::build(&s.prj);
+    let way = |s: &Session| s.prj.layout.laying_rule(key).unwrap().way.clone();
+    assert!(way(&s).is_none());
+    let in_layout: fn(&mut Project) = |p| p.layout.wire_reserve += 1.0;
+    let in_schematic: fn(&mut Project) = |p| p.pages.iter_mut().find(|p| !p.texts.is_empty()).unwrap().texts[0].text.push_str(" (new)");
+    // Searched ahead of the whole routing, which may lay it otherwise: not yet.
+    s.analysis.routing.rerouted = vec![key.into()];
+    s.prj.test_edit().layout.wire_reserve += 1.0;
+    s.commit(true);
+    assert!(way(&s).is_none());
+    s.undo();
+    s.analysis.routing.rerouted.clear();
+    for change in [in_layout, in_schematic] {
+        let ops = |prj: &Project| {
+            let mut next = prj.clone();
+            change(&mut next);
+            Ok(openecraft_core::engine::diff(prj, &next))
+        };
+        s.edit_typed(openecraft_core::engine::Origin::Editor, "change", ops).unwrap();
+        assert!(way(&s).is_some() && way(&s) == s.analysis.routing.item(key).unwrap().way);
+        s.undo();
+        assert!(way(&s).is_none());
+    }
+}
+
 #[test]
 fn without_threads_edits_and_languages_are_routed_elsewhere() {
     let plugins = Plugins::new(Vec::<String>::new());

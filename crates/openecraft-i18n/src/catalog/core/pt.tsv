@@ -78,6 +78,7 @@ A text of {} runs into the title block	Um texto de {} invade o selo
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Um motor trifásico nos dois sentidos de rotação com contatores intertravados: circuito de potência e de comando dimensionados a partir da potência do motor, páginas de relatório opcionais
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Um motor trifásico com partida em estrela e funcionamento em triângulo: circuito de potência e de comando dimensionados a partir da potência do motor, páginas de relatório opcionais
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Um motor trifásico com partida direta: circuito de potência e de comando dimensionados a partir da potência do motor, diagrama de bornes, lista de conexões, lista de dispositivos e lista de materiais opcionais
+A ticked symbol goes into the project with all its variants: tick only the symbols you need of a large library.	Um símbolo marcado entra no projeto com todas as suas variantes: em uma biblioteca grande, marque apenas os símbolos necessários.
 A title block needs a name	Um selo precisa de um nome
 A value expected at the end of the program	Um valor é esperado no fim do programa
 A value expected instead of {}	Um valor é esperado em vez de {}
@@ -628,6 +629,7 @@ ECLASS class	Classe ECLASS
 EMC	EMC
 EMC cable gland	Prensa-cabo EMC
 EMC environment	Ambiente EMC
+EPLAN symbol library (.esl, .epj)	Biblioteca de símbolos EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Cadastro de itens e lista de materiais do ERP (CSV)
 ETIM class	Classe ETIM
@@ -2370,6 +2372,7 @@ The embedded document {} is damaged	O documento incorporado {} está danificado
 The export lacks the linked file {}: it is not collected in the project	Falta na exportação o arquivo vinculado {}: ele não está coletado no projeto
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O perfil de exportação {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Os olhos de um observador ficam pelo menos 300 mm acima do piso e abaixo do teto, a {} mm
+The file holds no symbols: export the symbol library itself in EPLAN	O arquivo não contém símbolos: exporte no EPLAN a própria biblioteca de símbolos
 The file is damaged or not a project of Elektroplanung	O arquivo está danificado ou não é um projeto do Elektroplanung
 The file is empty	O arquivo está vazio
 The file is named after client {}, which has no file {}	O arquivo tem o nome do cliente {}, que não tem o arquivo {}
@@ -2855,6 +2858,7 @@ orange	laranja
 over the door hinge, direct	pela dobradiça da porta, direto
 over the door hinge, via cable ducts	pela dobradiça da porta, pelas canaletas
 page properties	propriedades da página
+partly routed: {} mm to the cable entries	roteado em parte: {} mm até as entradas de cabos
 perceptible	perceptível
 pigtail {} mm	rabicho {} mm
 pilot	pilotagem
@@ -3017,8 +3021,11 @@ yellow	amarelo
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} folhas são plantas baixas com {} salas, {} portas e {} aparelhos
 {} single part assignments converted to part lists	{} atribuições de peça individuais convertidas em listas de peças
 {} stands outside the plot boundary	{} está fora do limite do terreno
+{} symbol variants the parts of the project wait for are not in the file	{} variantes de símbolos que as peças do projeto aguardam não estão no arquivo
+{} symbols are drawn differently in the project and stay as they are there	{} símbolos estão desenhados de outra forma no projeto e permanecem como estão lá
 {} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} símbolos ou predefinições de símbolos indicam uma disposição de propriedades que já não está em nenhuma norma do projeto: atribua outra ou restaure o seu ficheiro
 {} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} símbolos mostram textos diferentes dos que a sua disposição de propriedades {} coloca: posicione-a novamente em todos os símbolos que a utilizam; os textos alterados num símbolo mantêm-se
+{} symbols the parts of the project wait for are ticked. Import the parts again afterwards to use them.	{} símbolos que as peças do projeto aguardam estão marcados. Depois, importe as peças novamente para usá-los.
 {} symbols, {} wires, {} texts / graphics	{} símbolos, {} fios, {} textos / gráficos
 {} takes a colour written #rrggbb, not {}	{} aceita uma cor escrita #rrggbb, não {}
 {} takes a number	{} aceita um número

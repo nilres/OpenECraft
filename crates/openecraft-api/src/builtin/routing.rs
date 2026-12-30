@@ -990,8 +990,9 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
                 "from": i.ends[0].tag,
                 "to": i.ends[1].tag,
                 "enclosures": i.enclosures.iter().map(|&k| name(k)).collect::<Vec<_>>(),
-                "length_mm": i.length.round(),
-                "cut_mm": i.cut,
+                "length_mm": (!i.partial).then(|| i.length.round()),
+                "cut_mm": (!i.partial).then_some(i.cut),
+                "part_length_mm": i.partial.then(|| i.length.round()),
                 "free_air_mm": i.free.round(),
                 "bends": i.bends,
                 "diameter_mm": (i.diameter * 10.0).round() / 10.0,
@@ -1243,6 +1244,11 @@ fn move_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn remove_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let at = rule_index(prj, a)?;
+        // (The other routes laid by hand stay where they lie.)
+        if prj.layout.route_rules[at].lays() {
+            let an = Analysis::build(prj);
+            routing3d::manual::remember(prj, &an.routing);
+        }
         let rule = prj.layout.route_rules.remove(at);
         Ok(json!({ "removed": rule.id }))
     })
@@ -1447,7 +1453,8 @@ fn route_json(prj: &Project, an: &Analysis, key: &str) -> Value {
         "from": it.ends[0].tag,
         "to": it.ends[1].tag,
         "status": it.status_text(),
-        "length_mm": it.length.round(),
+        "length_mm": (!it.partial).then(|| it.length.round()),
+        "part_length_mm": it.partial.then(|| it.length.round()),
         "bends": it.bends,
         "diameter_mm": rounded(it.diameter),
         "bend_radius_mm": rounded(it.bend_radius),
@@ -1750,6 +1757,7 @@ fn move_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             Some(point) => routing3d::manual::put(prj, &an.routing, key, index, point)?,
             None => {
                 let at = control_at(prj, a)?;
+                routing3d::manual::remember(prj, &an.routing);
                 routing3d::move_control(prj, key, index, at)?;
             }
         }
@@ -1875,7 +1883,8 @@ fn strip_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn remove_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    relay(ctx, a, |prj, _, key| {
+    relay(ctx, a, |prj, an, key| {
+        routing3d::manual::remember(prj, &an.routing);
         let n = routing3d::remove_control(prj, key, control_index(a)?)?;
         Ok(json!({ "removed": n }))
     })

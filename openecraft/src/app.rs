@@ -371,6 +371,8 @@ pub struct App {
     find_ui: find_ui::FindUi,
     /// A page or section dragged in the Pages tab.
     page_drag: page_dnd::DragState,
+    /// The move of pages to another structure asked for, and the project it is asked in.
+    page_move: Option<(u32, openecraft_panes::app::page_move_ui::PageMoveUi)>,
     /// Macros, terminal strips, PLC overview, revisions.
     eng: engineering::EngineeringUi,
     macro_lib: openecraft_core::macros::MacroLibrary,
@@ -947,6 +949,7 @@ impl App {
             compare_ui: Default::default(),
             import_preview: Default::default(),
             drawing_insert: None,
+            page_move: None,
             replay_ui: Default::default(),
             library_items: Default::default(),
             standards_ui: Default::default(),
@@ -2614,6 +2617,9 @@ impl eframe::App for App {
         self.parts_ui.in_folder = self.autosave.parts_folders().is_some_and(|f| f.in_folder());
         if let Some(why) = self.autosave.take_parts_trouble() {
             self.notify_failure(&ctx, tr("The parts database could not be kept in its parts folder."), why);
+        }
+        if let Some(left) = self.autosave.take_parts_left() {
+            self.notify_failure(&ctx, tr_fmt!("{} parts did not move into the parts folder as they were. Their original data is in {}.", left.count, left.file.display()), left.why);
         }
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);

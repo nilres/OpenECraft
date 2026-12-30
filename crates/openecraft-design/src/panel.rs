@@ -77,7 +77,7 @@ pub use checks::{box_gap, class_collisions, class_title, clearances, data_number
 pub use drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
 pub use fastening::{fastening_material, Fastening};
 pub use fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct_inside, duct_lanes, duct_lanes_in_layers, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
-pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, ensure_id, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
+pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, ensure_id, has_place, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
 pub use macros::{all_macros, builtin_macros, changed_with_placements, group_members, insert_macro, macro_from_items, placements, remove_macro, save_macro, update_placements, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
 pub use crossings::Crosser;
@@ -1616,12 +1616,15 @@ pub struct Route {
     /// On the door: how far (mm) it runs over the middle of the cable ducts there ([`door_depth`]).
     #[serde(default, skip_serializing_if = "flat")]
     pub lift: f32,
+    /// On the door: its lanes beside the routes it follows there.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub lanes: Vec<crate::model::routing3d::DoorLane>,
 }
 
 impl Route {
     /// No path at all.
     fn none() -> Route {
-        Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped: false, lift: 0.0 }
+        Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped: false, lift: 0.0, lanes: Vec::new() }
     }
 
     /// The path with its heights above the plate, `height` where it keeps one.
@@ -1759,7 +1762,7 @@ fn direct_route(e: &Enclosure, from: WireEnd, to: WireEnd) -> Route {
     points.extend([b1, b]);
     points.dedup_by(|q, r| q.same(*r));
     let plate_length = points.windows(2).map(|s| manhattan(s[0], s[1])).sum();
-    Route { points, plate_length, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped: false, lift: 0.0 }
+    Route { points, plate_length, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped: false, lift: 0.0, lanes: Vec::new() }
 }
 
 /// Routes a wire from `a` to `b` through the cable duct network (shortest path).
@@ -1801,6 +1804,7 @@ pub(crate) struct DoorLead {
     follows: bool,
     /// [`Route::lift`].
     lift: f32,
+    lanes: Vec<crate::model::routing3d::DoorLane>,
 }
 
 /// Route on the door (door coordinates) through the points it is led through by hand: a stretch
@@ -1931,7 +1935,7 @@ pub fn route_door_through(e: &Enclosure, from: P, upright: bool, through: &[Door
         }
     }
     let plate_length = points.windows(2).map(|s| (s[1].x - s[0].x).hypot(s[1].y - s[0].y)).sum();
-    Route { points, plate_length, via_ducts: !runs.is_empty(), runs, space: Vec::new(), looped: true, lift: 0.0 }
+    Route { points, plate_length, via_ducts: !runs.is_empty(), runs, space: Vec::new(), looped: true, lift: 0.0, lanes: Vec::new() }
 }
 
 /// What a way outside of the cable ducts costs against one in them where they are to be taken
@@ -2069,10 +2073,10 @@ pub fn route_along_door(e: &Enclosure, ends: [(V3, Option<V3>); 2], control: Opt
     let lead = led_on_door(e, ends[0].0[0], control, false);
     let mut through = lead.steps;
     if through.is_empty() {
-        return Route { looped, lift: lead.lift, ..on_door(from, to) };
+        return Route { looped, lift: lead.lift, lanes: lead.lanes.clone(), ..on_door(from, to) };
     }
     through.push(DoorStep { to, slant: control.is_some_and(|c| c.slant_end), auto: control.is_some_and(|c| c.auto_end) });
-    Route { lift: lead.lift, ..route_door_through(e, from, is_upright(ends[0].1), &through, radius) }
+    Route { lift: lead.lift, lanes: lead.lanes.clone(), ..route_door_through(e, from, is_upright(ends[0].1), &through, radius) }
 }
 
 /// A wire that leaves a connection point along this axis runs up or down there.
@@ -2106,7 +2110,7 @@ fn route_to_hinge(e: &Enclosure, at: V3, axis: Option<V3>, (hand, who): (&DoorLe
     let over = |y: f32| p(leaf.hinge_x() + inward * near, y);
     if hand.steps.is_empty() {
         let (y, round, ruled) = crossing(last.y, false);
-        return (Route { looped, lift: hand.lift, ..on_door(from, over(y)) }, round, ruled);
+        return (Route { looped, lift: hand.lift, lanes: hand.lanes.clone(), ..on_door(from, over(y)) }, round, ruled);
     }
     let mut through = hand.steps.clone();
     // The automatic goes on from the last point as the way came to it: the bend to the hinge has its room behind it.
@@ -2121,7 +2125,7 @@ fn route_to_hinge(e: &Enclosure, at: V3, axis: Option<V3>, (hand, who): (&DoorLe
     }
     let (y, round, ruled) = crossing(through.last().map_or(last.y, |h| h.to.y), true);
     through.push(DoorStep { to: over(y), slant: false, auto: hand.over_auto });
-    (Route { lift: hand.lift, ..route_door_through(e, from, is_upright(axis), &through, radius) }, round, ruled)
+    (Route { lift: hand.lift, lanes: hand.lanes.clone(), ..route_door_through(e, from, is_upright(axis), &through, radius) }, round, ruled)
 }
 
 /// A cable that ends at `at` on the door (enclosure coordinates; `axis`: the direction it
@@ -2172,7 +2176,7 @@ fn led_on_door(e: &Enclosure, x: f32, c: Option<&crate::model::routing3d::RouteC
         v.iter_mut().zip(runs).for_each(|(q, run)| (q.slant, q.auto) = run);
         v.reverse();
     }
-    DoorLead { steps: v, over_auto, follows: c.follow.is_some(), lift: c.lift }
+    DoorLead { steps: v, over_auto, follows: c.follow.is_some(), lift: c.lift, lanes: c.lanes.clone() }
 }
 
 /// Like [`route_ends`], but the way along a duct counts `cost(duct id, from, to)`

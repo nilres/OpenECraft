@@ -513,7 +513,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "renumber_devices",
-        help: tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"),
+        help: tr_const!("Renumbers the device tags per structure and identifying letter in schematic order"),
         params: &[
             optional("format", Kind::Str, tr_const!("Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n")),
             optional("start", Kind::Int, tr_const!("First counter value (default 1)")),
@@ -524,6 +524,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("only_open", Kind::Bool, tr_const!("Only the devices pasted to be numbered later (-K1?); all others keep their tags")),
             optional("untagged", Kind::Bool, tr_const!("Also give the devices without a tag one (their main functions on schematic pages), with only_open too")),
             optional("keep_plc", Kind::Bool, tr_const!("Leave the designations given with PLC data (number_with_plc_data) as they are")),
+            optional("rows", Kind::Bool, tr_const!("Row by row (left to right, then down) instead of column by column (top to bottom, then right)")),
             optional("dry_run", Kind::Bool, tr_const!("Only list the new tags, change nothing")),
             optional("letter_codes", Kind::Bool, tr_const!("First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)")),
         ],
@@ -1540,6 +1541,7 @@ fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         only_open: a.flag("only_open"),
         untagged: a.flag("untagged"),
         keep_plc: a.flag("keep_plc"),
+        by_rows: a.flag("rows"),
     };
     let (dry, retag) = (a.flag("dry_run"), a.flag("letter_codes"));
     let mut copy = None;

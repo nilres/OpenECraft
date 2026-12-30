@@ -1706,7 +1706,9 @@ up to, the view lifts one over the other more sharply than their bend radius all
 
 A cable between two cabinets that stand in no common room is routed in each of them to
 one of its cable entries (a note tells that the way between them is not part of the
-layout); every cable takes an entry of its own where there are enough that fit it. The
+layout). It is *partly routed*: the length of the known part is in its status, and no list
+gives it as the length of the cable (`list_routing` and `show_route`: `length_mm` is null,
+`part_length_mm` has it), until both stand in one room. The same holds for hoses. Every cable takes an entry of its own where there are enough that fit it. The
 cables through one cable entry flange go through its membrane (part data `Cutout`)
 side by side, each at a place of its own, the cable's thickness and a centimetre
 apart: the free place nearest to where the cable heads, the middle where none is free.
@@ -1871,6 +1873,11 @@ nearest to them, also when it is laid another way. Control points added before a
 them are its own. One added on the stretch beside the other route ends the following: it
 keeps its way as control points. A wire or cable to the door can follow another one along the
 door, in the cabinet or both.
+
+Routes laid by hand stay where they lie: when one of them is laid another way, gets other
+control points or goes back to the automatic routing, the others keep their ways and the one
+changed gives way to them. When a device is moved, only the ends of the wires at it go along.
+The project file keeps these ways.
 
 Commands: `add_control_point` and `move_control_point` take `face` (and `z`, how far the
 point is lifted off it) or `duct` and `side`, `add_control_point` also `before` and `slant`; `set_route_slant`

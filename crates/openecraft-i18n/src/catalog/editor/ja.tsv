@@ -1231,6 +1231,7 @@ Generic	汎用
 German zones (DIN 18015-3)	ドイツのゾーン (DIN 18015-3)
 Getting started	はじめに使う
 Give new ID	新しい ID を付ける
+Give these pages the next free numbers	これらのページに次の空き番号を付ける
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	英字が適合しないデバイスにそのクラスのコードを付けます (すべての機能)。使用済みのタグには次の番号を付けます
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	プロジェクトフォルダーに新しいプロジェクト ID を付けます。例: 手作業でコピーし、独立したプロジェクトにするフォルダー
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	選んだ部屋の窓に一般的なブラインドを付け、ブラインドを下げ上げし、または取り除きます。ある時刻の昼光はそれらを含めて計算されます
@@ -1728,11 +1729,13 @@ Move right in the 3D view (held)	3D ビューで右へ移動（押したまま�
 Move selection by	選択内容の移動量
 Move selection by…	選択内容を移動…
 Move the devices of this page into the new structure	このページのデバイスを新しい構造に移動
+Move the devices on these pages into the new structure	これらのページの機器を新しい構造へ移動
 Move the selection or the keyboard cursor down by one increment	選択範囲またはキーボードカーソルを1増分下へ移動
 Move the selection or the keyboard cursor left by one increment	選択範囲またはキーボードカーソルを1増分左へ移動
 Move the selection or the keyboard cursor right by one increment	選択範囲またはキーボードカーソルを1増分右へ移動
 Move the selection or the keyboard cursor up by one increment	選択範囲またはキーボードカーソルを1増分上へ移動
 Move to section	セクションへ移動
+Move to structure	構造へ移動
 Move to window	ウィンドウへ移動
 Move up	上へ移動
 Move up in the 3D view (held)	3D ビューで上へ移動（押したまま）
@@ -1742,6 +1745,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	戻り中
 Moves forward	前進中
 Moves to the top level as page {}	最上位レベルのページ {} になります
+Moves to {}	{} へ移動
 Moves to {} as page {}	{} のページ {} になります
 Moving	移動
 Multi-line	多線
@@ -1835,6 +1839,7 @@ New, empty placement scheme	新しい空の配置スキーム
 Newer in the project	プロジェクトの方が新しい
 Newer in the target	送信先の方が新しい
 Newer version: {}	新しいバージョン：{}
+New…	新規…
 Next free contact numbers on this device	このデバイスの次の空き接点番号
 Next handle of the layout item being moved or placed	移動または配置中のレイアウト部品の次の基準点
 Next item	次のアイテム
@@ -3841,6 +3846,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} 個のデバイスを追加しました
 {} devices do not fit	{} 個のデバイスが適合しません
 {} devices get a new tag	{} 個のデバイスに新しいタグが付きます
+{} devices keep their structure, as their new tags are used already: {}	{} 台の機器は新しいタグが使用済みのため構造を維持します: {}
 {} devices placed, {} wires routed ({} m)	デバイス {} 個を配置、電線 {} 本を配線 ({} m)
 {} devices renamed	{} 個のデバイスの名前を変更しました
 {} differences to {}	{1} との相違点: {0} 件
@@ -3949,6 +3955,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} ページ、ユーザー：{}
 {} pages; their names start with {}	{} ページ、名前は {} で始まります
 {} parts added to the database	{} 個の部品をデータベースに追加しました
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} 個の部品は元のまま部品フォルダに移動できませんでした。元のデータは {} にあります。
 {} parts of the database updated – synchronize the project parts in parts management	データベースの部品 {} 個を更新しました – 部品管理でプロジェクト部品を同期してください
 {} parts of the network	ネットワークの部分 {} 個
 {} parts were not imported completely	{} 個の部品は完全にはインポートされませんでした

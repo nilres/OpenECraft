@@ -531,6 +531,7 @@ Ids of interruption points	Id'er for afbrydelsespunkter
 Ids of page items	Id'er for sideelementer
 Ids of symbols and connection symbols (default: all symbols of the page)	Id'er for symboler og forbindelsessymboler (standard: alle symboler på siden)
 Ids of the kept content (default: all of it)	Id'er for det bevarede indhold (standard: det hele)
+Ids of the pages to move, instead of or beside their names	ID'er for siderne, der skal flyttes, i stedet for eller ud over navnene
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrke på arbejdsplanet, som feltet skal nå, i lx; uden: det, rummet kræver
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Belysningsstyrke udenfor, som halvdelen af et års dagslystimer når, i lx; 0: ikke kendt
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Belysningsstyrke under åben, overskyet himmel i lx, over 0 (standard 10000)
@@ -784,6 +785,7 @@ Moves an air-termination rod, changes its height, renames or removes it	Flytter 
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Flytter en kapsling eller et rum i rækkefølgen i træet af kapslinger og rum: før eller efter en anden (en sammenbygget kapsling inden for sin sammenbygning, sammenbygget på ny, eller med sin sammenbygning; et rum blandt rummene, til den andens etage)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Flytter én ende af en ledning: den forlader det, den er tilsluttet, og forbindes med det, den møder; ledningen forbliver vinkelret
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Flytter eller drejer en observatør i et rum, eller ændrer dens navn eller øjenhøjde
+Moves pages to another structure, e.g. another function or location, in one step	Flytter sider til en anden struktur, f.eks. en anden funktion eller placering, i ét trin
 Moves symbols, wires and texts; connected wire ends follow	Flytter symboler, ledninger og tekster; tilsluttede ledningsender følger med
 Moves the page before this page of its section (or of the section given)	Flytter siden foran denne side i dens afsnit (eller i det angivne afsnit)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Flytter afsnittet foran dette afsnit i dets overordnede afsnit (eller i det angivne); det beholder sit nummer, medmindre nummeret er optaget der (omnummerér med renumber_pages sections)
@@ -839,6 +841,8 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Navigatorer og lister over objekter som definitioner
 New corners of the outline in mm	Omridsets nye hjørner i mm
 New device tag	Ny enhedsmærkning
+New identifier	Ny betegnelse
+New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Ny identifikator for siderne ved dette aspekt af strukturen; tom: ingen; udeladt: den bliver
 New name (the wires of the class keep it)	Nyt navn (klassens ledninger beholder den)
 New name of the title block	Nyt navn på tegningshovedet
 New page name	Nyt sidenavn
@@ -1003,6 +1007,7 @@ Page template (list_page_templates) instead of kind	Sideskabelon (list_page_temp
 Page to move it to (default: its page)	Side, det skal flyttes til (standard: dets side)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Side {} kan ikke tage sidetypen {}: den bygger ikke på typen for sidens art ({})
 Page {} holds functions, which a graphic page type does not take: {}	Side {} indeholder funktioner, som en grafisk sidetype ikke tager: {}
+Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Sider, hvis nummer bruges i den nye struktur, får det næste ledige der; uden dette afvises flytningen (standard false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sider med suffiks (3.a) forbliver undersider af den forrige side (standard true)
 Panel layout checks	Kontroller af tavlelayout
 Panel manufacturing	Tavleproduktion
@@ -1108,7 +1113,6 @@ Programs	Programmer
 Progress (%)	Fremskridt (%)
 Project checks	Projektkontroller
 Project exports	Projekteksporter
-Project imports	Projektimporter
 Project languages, dictionary and translations	Projektsprog, ordbog og oversættelser
 Project reports	Projektrapporter
 Project statistics	Projektstatistik
@@ -1459,6 +1463,7 @@ The definition as JSON with its name (snake_case) and title: root (device, page,
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dens navn (snake_case) og titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load eller assembly), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (et trin fra list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load eller assembly), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
+The devices on the pages get the new structure too (default true)	Apparaterne på siderne får også den nye struktur (standard true)
 The drawing as DXF text	Tegningen som DXF-tekst
 The end: from or to	Enden: from eller to
 The feedback (CSV with header or JSON)	Tilbagemeldingen (CSV med overskriftsrække eller JSON)
@@ -1486,6 +1491,7 @@ The number of copies must be between 1 and 100	Antallet af kopier skal ligge mel
 The number of cores must be from 1 to 60	Antallet af ledere skal være fra 1 til 60
 The ordered standards of the project that library items are looked up in, first match down to General	Projektets ordnede standarder, som bibliotekselementer søges i, første match ned til General
 The page is released	Siden er frigivet
+The pages to move (names separated by commas)	Siderne, der skal flyttes (navne adskilt af kommaer)
 The plinth height must not be negative	Sokkelhøjden må ikke være negativ
 The plot frame {} is in use	Plotrammen {} er i brug
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Plotrammen {} bruges af siderne {}: efter denne ændring ville ingen standard i projektet have den

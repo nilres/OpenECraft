@@ -1268,6 +1268,7 @@ Generic	Загальний
 German zones (DIN 18015-3)	Німецькі зони (DIN 18015-3)
 Getting started	Початок роботи
 Give new ID	Призначити новий ID
+Give these pages the next free numbers	Надати цим сторінкам наступні вільні номери
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присвоює пристроям, літери яких не відповідають, код їхнього класу (усім їхнім функціям); зайняте позначення отримує наступний номер
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Призначає папці проєкту новий ID проєкту, наприклад папці, скопійованій вручну, яка має стати окремим проєктом
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Задає вікнам вибраного приміщення типовий сонцезахист, опускає або піднімає їхні сонцезахисти або вилучає їх; денне світло в момент часу розраховується з ними
@@ -1778,11 +1779,13 @@ Move right in the 3D view (held)	Рухатися праворуч у 3D-виг�
 Move selection by	Перемістити вибране на
 Move selection by…	Перемістити вибране на…
 Move the devices of this page into the new structure	Перемістити пристрої цієї сторінки в нову структуру
+Move the devices on these pages into the new structure	Перемістити пристрої цих сторінок до нової структури
 Move the selection or the keyboard cursor down by one increment	Зсунути виділення або клавіатурний курсор на один крок униз
 Move the selection or the keyboard cursor left by one increment	Зсунути виділення або клавіатурний курсор на один крок ліворуч
 Move the selection or the keyboard cursor right by one increment	Зсунути виділення або клавіатурний курсор на один крок праворуч
 Move the selection or the keyboard cursor up by one increment	Зсунути виділення або клавіатурний курсор на один крок угору
 Move to section	Перемістити до розділу
+Move to structure	Перемістити до структури
 Move to window	Перемістити у вікно
 Move up	Перемістити вгору
 Move up in the 3D view (held)	Рухатися вгору у 3D-вигляді (утримувати)
@@ -1792,6 +1795,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Рухається назад
 Moves forward	Рухається вперед
 Moves to the top level as page {}	Переходить на верхній рівень як сторінка {}
+Moves to {}	Переходить до {}
 Moves to {} as page {}	Переходить до {} як сторінка {}
 Moving	Переміщення
 Multi-line	Багатолінійна
@@ -1892,6 +1896,7 @@ New, empty placement scheme	Нова порожня схема розміщен�
 Newer in the project	Новіший у проєкті
 Newer in the target	Новіший у цільовій папці
 Newer version: {}	Новіша версія: {}
+New…	Новий…
 Next free contact numbers on this device	Наступні вільні номери контактів на цьому пристрої
 Next free name	Наступне вільне ім'я
 Next handle of the layout item being moved or placed	Наступна точка захоплення елемента компонування, який переміщують або розміщують
@@ -3973,6 +3978,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	Додано пристроїв: {}
 {} devices do not fit	Невідповідних пристроїв: {}
 {} devices get a new tag	Пристроїв, що отримають нове позначення: {}
+{} devices keep their structure, as their new tags are used already: {}	{} пристроїв зберігають структуру, бо їхні нові позначення вже використовуються: {}
 {} devices placed, {} wires routed ({} m)	Розміщено пристроїв: {}, прокладено проводів: {} ({} м)
 {} devices renamed	Перейменовано пристроїв: {}
 {} differences to {}	Відмінностей від {}: {}
@@ -4087,6 +4093,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	Сторінок: {}, користувачі: {}
 {} pages; their names start with {}	Сторінок: {}; їхні імена починаються з {}
 {} parts added to the database	Додано виробів до бази даних: {}
+{} parts did not move into the parts folder as they were. Their original data is in {}.	Вироби, перенесені до папки виробів з відмінностями або не перенесені: {}. Їхні початкові дані містяться в {}.
 {} parts of the database updated – synchronize the project parts in parts management	Оновлено виробів бази даних: {} – синхронізуйте вироби проєкту в керуванні виробами
 {} parts of the network	Частин мережі: {}
 {} parts were not imported completely	Виробів імпортовано не повністю: {}

@@ -84,7 +84,7 @@ pub fn new_page(ui: &mut egui::Ui, form: &mut NewPageForm, session: &Session) ->
         windows::title_block_choice(ui, prj, &openecraft_core::forms::names(prj), &mut new.title_block);
         ui.end_row();
         ui.label(tr("Plot frame"));
-        windows::frame_choice(ui, prj, &openecraft_core::frame::names(prj), &mut new.frame);
+        windows::frame_choice(ui, prj, &mut new.frame);
         ui.end_row();
         if new.kind.is_drawing() {
             ui.label(tr("Scale"));

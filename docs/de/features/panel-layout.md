@@ -1917,7 +1917,10 @@ erlaubt.
 
 Ein Kabel zwischen zwei Schränken, die in keinem gemeinsamen Raum stehen, wird in jedem
 von ihnen zu einer seiner Kabeleinführungen verlegt (ein Hinweis sagt, dass der Weg
-dazwischen nicht Teil des Layouts ist); jedes Kabel nimmt eine eigene Einführung, wo es
+dazwischen nicht Teil des Layouts ist). Es ist *teilweise verlegt*: Die Länge des bekannten
+Teils steht in seinem Status, und keine Liste gibt sie als Länge des Kabels an
+(`list_routing` und `show_route`: `length_mm` ist null, `part_length_mm` enthält sie), bis
+beide in einem Raum stehen. Das gilt ebenso für Schläuche. Jedes Kabel nimmt eine eigene Einführung, wo es
 genug passende gibt. Die Kabel durch einen Kabeleinführungsflansch gehen nebeneinander
 durch dessen Membran (Artikeldaten `Cutout`), jedes an einem eigenen Platz, um die
 Dicke des Kabels und einen Zentimeter auseinander: der freie Platz, der der Richtung
@@ -2106,6 +2109,11 @@ die andere Verlegung am nächsten kommt, auch wenn diese anders verlegt wird. St
 davor und danach sind ihre eigenen. Einer auf dem Stück neben der anderen Verlegung
 beendet das Folgen: Sie behält ihren Weg als Stützpunkte. Eine Leitung oder ein Kabel
 zur Tür kann einer anderen Verlegung auf der Tür folgen, im Schrank oder beides.
+
+Von Hand verlegte Wege bleiben, wo sie liegen: Wird einer davon anders verlegt, bekommt er andere
+Stützpunkte oder geht er zurück an die Automatik, behalten die übrigen ihren Weg, und der geänderte
+weicht ihnen aus. Wird ein Gerät verschoben, gehen nur die Enden der Leitungen daran mit.
+Die Projektdatei bewahrt diese Wege auf.
 
 Befehle: `add_control_point` und `move_control_point` nehmen `face` (und `z`, wie weit
 der Punkt von ihr abgehoben ist) oder `duct` und `side`, `add_control_point` auch `before` und `slant`;

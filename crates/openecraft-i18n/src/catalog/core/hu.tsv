@@ -78,6 +78,7 @@ A text of {} runs into the title block	{} egyik szövege belelóg a szövegmező
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Háromfázisú motor mindkét forgásirányban, reteszelt mágneskapcsolókkal: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható kimutatásoldalak
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Csillagban induló és deltában járó háromfázisú motor: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható kimutatásoldalak
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Közvetlenül bekapcsolt háromfázisú motor: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható sorkapocsterv, összeköttetéslista, készüléklista és anyagjegyzék
+A ticked symbol goes into the project with all its variants: tick only the symbols you need of a large library.	A kijelölt szimbólum minden változatával a projektbe kerül: nagy könyvtárból csak a szükséges szimbólumokat jelöld ki.
 A title block needs a name	A szövegmezőnek névre van szüksége
 A value expected at the end of the program	A program végén érték várható
 A value expected instead of {}	{} helyett érték várható
@@ -626,6 +627,7 @@ ECLASS class	ECLASS-osztály
 EMC	EMC
 EMC cable gland	EMC-kábeltömszelence
 EMC environment	EMC-környezet
+EPLAN symbol library (.esl, .epj)	EPLAN szimbólumkönyvtár (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-cikktörzs és anyagjegyzék (CSV)
 ETIM class	ETIM-osztály
@@ -2361,6 +2363,7 @@ The embedded document {} is damaged	A(z) {} beágyazott dokumentum sérült
 The export lacks the linked file {}: it is not collected in the project	Az exportból hiányzik a hivatkozott {} fájl: nincs összegyűjtve a projektben
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} exportálási profil a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	A megfigyelő szeme legalább 300 mm-rel van a padló felett és a mennyezet alatt {} mm-nél
+The file holds no symbols: export the symbol library itself in EPLAN	A fájl nem tartalmaz szimbólumot: magát a szimbólumkönyvtárat exportáld az EPLAN-ban
 The file is damaged or not a project of Elektroplanung	A fájl sérült, vagy nem Elektroplanung-projekt
 The file is empty	A fájl üres
 The file is named after client {}, which has no file {}	A fájl a(z) {} kliensről kapta a nevét, amelynek nincs {} fájlja
@@ -2846,6 +2849,7 @@ orange	narancs
 over the door hinge, direct	az ajtózsanéron át, közvetlenül
 over the door hinge, via cable ducts	az ajtózsanéron át, kábelcsatornákon keresztül
 page properties	oldaltulajdonságok
+partly routed: {} mm to the cable entries	részben fektetve: {} mm a kábelbevezetésekig
 perceptible	észrevehető
 pigtail {} mm	pigtail {} mm
 pilot	vezérlő
@@ -3005,8 +3009,11 @@ yellow	sárga
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} lap alaprajz: {} helyiség, {} ajtó és {} készülék van rajtuk
 {} single part assignments converted to part lists	{} egyedi alkatrész-hozzárendelés alkatrészlistává alakítva
 {} stands outside the plot boundary	{} a telekhatáron kívül áll
+{} symbol variants the parts of the project wait for are not in the file	{} szimbólumváltozat nincs a fájlban, amelyre a projekt alkatrészei várnak
+{} symbols are drawn differently in the project and stay as they are there	{} szimbólum másképp van rajzolva a projektben, és ott változatlan marad
 {} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} szimbólum vagy szimbólum-alapérték olyan tulajdonságelrendezést nevez meg, amely már a projekt egyik szabványában sincs meg: rendeljen hozzá másikat, vagy állítsa vissza a fájlját
 {} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} szimbólum más szövegeket mutat, mint amelyeket a tulajdonságelrendezése ({}) elhelyez: helyezze el újra minden azt használó szimbólumon; a szimbólumon módosított szövegek megmaradnak
+{} symbols the parts of the project wait for are ticked. Import the parts again afterwards to use them.	{} szimbólum ki van jelölve, amelyre a projekt alkatrészei várnak. Utána importáld újra az alkatrészeket, hogy használják őket.
 {} symbols, {} wires, {} texts / graphics	{} szimbólum, {} vezeték, {} szöveg / grafika
 {} takes a colour written #rrggbb, not {}	{} #rrggbb formában írt színt fogad el, nem {}
 {} takes a number	{} számot fogad
