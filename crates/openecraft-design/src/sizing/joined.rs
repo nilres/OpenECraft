@@ -2,7 +2,6 @@
 //! and minus conductors left out.
 
 use super::*;
-use crate::geom::P;
 
 /// The neutral pole of a switch or residual current device ("N", "N'").
 pub(super) fn neutral_pole(s: &SymbolInst, pin: usize) -> bool {
@@ -138,9 +137,8 @@ fn near(prj: &Project, k: &Connection, splice: PinRef, end: PinRef) -> bool {
     };
     let free: Vec<&Wire> = prj.pages[page].wires.iter().filter(|w| k.wires.contains(&(page, w.id)) && w.cable != k.cable).collect();
     let passages = crate::netlist::junctions::passages(prj, &prj.pages[page]);
-    let (mut reached, mut todo): (HashSet<(i64, i64)>, Vec<P>) = (HashSet::new(), Vec::new());
     let Some(from) = points(splice) else { return true };
-    todo.push(from);
+    let (mut reached, mut todo): (HashSet<(i64, i64)>, Vec<_>) = (HashSet::new(), vec![from]);
     let touches = crate::netlist::junctions::touches;
     while let Some(q) = todo.pop() {
         if !reached.insert(q.key()) {
