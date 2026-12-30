@@ -58,7 +58,7 @@ impl Plugin for PanelChecks {
         )
         .command_ctx(
             "panel_thermal",
-            tr_const!("Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device"),
+            tr_const!("Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources, the temperature at every device and the power loss of the upper and the lower half"),
             vec![param("enclosure", Kind::Str, ENCLOSURE)],
             |c, a| panel_thermal(c.project(), a),
         )
@@ -77,6 +77,7 @@ impl Plugin for PanelChecks {
                 optional("terminal_min", Kind::Num, tr_const!("Lowest terminal above the floor")),
                 optional("device_temperature", Kind::Num, tr_const!("Highest air temperature at devices without data (0: not checked)")),
                 optional("stratification", Kind::Num, tr_const!("Temperature rise at the roof against the middle (1 … 2)")),
+                optional("loss_difference", Kind::Num, tr_const!("Difference of the power loss of the upper and the lower half of an enclosure from which it is reported, in % of their sum (0: not checked)")),
                 optional("hole_web", Kind::Num, tr_const!("Smallest web between holes")),
                 optional("hole_edge", Kind::Num, tr_const!("Smallest distance of holes from the sheet edge")),
                 optional("cutout_web", Kind::Num, tr_const!("Smallest web at cutouts")),
@@ -137,6 +138,7 @@ fn rules_json(r: &PanelRules) -> Value {
         "terminal_min": r.terminal_min,
         "device_temperature": r.device_temperature,
         "stratification": r.stratification,
+        "loss_difference": r.loss_difference,
         "hole_web": r.hole_web,
         "hole_edge": r.hole_edge,
         "cutout_web": r.cutout_web,
@@ -182,7 +184,22 @@ fn panel_thermal(prj: &Project, a: &Args) -> Result<Value, String> {
             .into_iter()
             .map(|t| json!({ "device": t.tag, "air_c": round(t.temperature), "limit_c": t.limit, "too_warm": t.limit.is_some_and(|l| t.temperature > l) }))
             .collect::<Vec<_>>(),
+        "balance": thermal::balance(prj, e).map(|b| balance_json(&b, prj.layout.checks.loss_difference)),
     }))
+}
+
+fn balance_json(b: &thermal::Balance, limit: f32) -> Value {
+    let round = |v: f32| (v as f64 * 10.0).round() / 10.0;
+    json!({
+        "state": b.state(limit).key(),
+        "upper_w": round(b.upper),
+        "lower_w": round(b.lower),
+        "difference_percent": b.difference().map(round),
+        "limit_percent": limit,
+        "rise_k": round(b.rise),
+        "devices_without_data": b.without_data,
+        "power_loss_without_place_w": round(b.without_place),
+    })
 }
 
 fn panel_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -214,6 +231,9 @@ fn panel_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(v) = num_in(a, "stratification", 1.0, 2.0)? {
             r.stratification = v;
+        }
+        if let Some(v) = num_in(a, "loss_difference", 0.0, 100.0)? {
+            r.loss_difference = v;
         }
         if let Some(v) = a.value("busbars_in_totals").and_then(Value::as_bool) {
             r.busbars_in_totals = v;

@@ -1,0 +1,1 @@
+- **Alternative cross-section of cables checked:** the new check *Alternative cross-section of cables* names a cable whose two cross-sections do not fit together, such as `16 AWG` beside `2.5 mm²`, and says where it could not compare them. The calculations go on taking the cross-section
