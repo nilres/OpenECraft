@@ -1507,3 +1507,31 @@ fn symbol_dxf_larger_than_5_mb_imports_up_to_20_mb() {
     let err = crate::dxf_geometry::symbol_parts(&too_big).err().expect("drawing > 20 MB should fail");
     assert_eq!(err, "The drawing has more than 20 MB");
 }
+
+/// #2548: the capitals of A2 reached 0.2 mm into the outline of the coil above it, and those of a
+/// designation on the side of the symbol lay across it.
+#[test]
+fn connection_point_designations_are_clear_of_the_outline() {
+    use crate::model::{LabelSide, PinPlacement};
+    for sides in [None, Some([LabelSide::Below, LabelSide::Above]), Some([LabelSide::Above, LabelSide::Below])] {
+        let mut kit = crate::testkit::Kit::new();
+        let k = kit.sym("coil", 100.0, 100.0, "-K1", "");
+        if let Some(sides) = sides {
+            let s = kit.prj.pages[0].symbols.iter_mut().find(|s| s.id == k).unwrap();
+            (0..2).for_each(|i| s.set_pin_placement(i, PinPlacement { side: Some(sides[i]), offset: P::default() }));
+        }
+        let dxf = pages_dxf_with(&kit.prj, &Analysis::build(&kit.prj), &[0], false);
+        let p = pairs(&dxf);
+        // The baseline and the top of the capitals, from the middle of the coil upwards.
+        let middle = crate::frame::of_page(&kit.prj, 0).size().1 - 100.0;
+        let letters = |name: &str| {
+            let text = p.chunk_by(|_, b| b.0 != 0).find(|e| e[0].1 == "TEXT" && e.contains(&(1, name))).unwrap();
+            let value = |code| text.iter().find(|x| x.0 == code).unwrap().1.parse::<f32>().unwrap();
+            (value(20) - middle, value(20) - middle + value(40))
+        };
+        // The outline is 2 mm from the middle, its line 0.25 mm wide.
+        let edge = 2.0 + crate::draw::SYMBOL_W / 2.0;
+        assert!(letters("A1").0 > edge, "{sides:?}: {:?}", letters("A1"));
+        assert!(letters("A2").1 < -edge, "{sides:?}: {:?}", letters("A2"));
+    }
+}
