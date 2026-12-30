@@ -628,7 +628,6 @@ Cylinder, single-acting	Sylinteri, yksitoiminen
 DC +	DC +
 DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-ohjauspiirien tulisi olla sinisiä (IEC 60204-1, 13.2.4)
-DC control circuits should be blue (NFPA 79, 13.2.4)	DC-ohjauspiirien tulisi olla sinisiä (NFPA 79, 13.2.4)
 DC/DC converter	DC/DC-muuttaja
 DGP {}	DGP {}
 DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (vanhemmat piirikaaviot)
@@ -1204,7 +1203,6 @@ Inductive sensor, 2-wire	Induktiivinen anturi, 2-johtiminen
 Inductive sensor, 3-wire	Induktiivinen anturi, 3-johtiminen
 Inductor	Induktori
 Inductor, choke	Induktori, kuristin
-Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Teollisuuden ohjauskeskukset Pohjois-Amerikkaan: listatut komponentit, AWG-poikkipinta-alat, johdinvärit
 Info	Tieto
 Initial value	Alkuarvo
 Inner wall	Väliseinä
@@ -1426,6 +1424,7 @@ Macro {} comes from standard {}, further down the list than {}	Makro {} tulee st
 Macro {} has no variant {}	Makrolla {} ei ole muunnelmaa {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Päivitä kehys ensin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Kehyksen päivitys piirtää sen sijaan standardin {} makron
+Macros {} and {} have the same item number {}	Makroilla {} ja {} on sama nimikenumero {}
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
 Main bonding	Suojapotentiaalintasaus
@@ -3375,7 +3374,6 @@ a part file with variants belongs in a parts folder, not in a project	osatiedost
 above	ylhäällä
 accepted	hyväksytty
 added	lisätty
-and {} more parts	ja {} osaa lisää
 and {} more task areas	ja {} tehtäväaluetta lisää
 another sender took over the lock	toinen lähettäjä otti lukon haltuunsa
 auto: {} (cable {})	auto: {} (kaapeli {})

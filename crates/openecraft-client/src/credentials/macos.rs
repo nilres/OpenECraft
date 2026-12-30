@@ -3,6 +3,7 @@ use std::ffi::{c_int, c_void};
 use std::fs::{File, OpenOptions};
 use std::os::fd::AsRawFd;
 use std::path::PathBuf;
+use std::time::{Duration, Instant};
 use std::{ptr, slice};
 use zeroize::{Zeroize, Zeroizing};
 
@@ -18,6 +19,10 @@ const ERR_SEC_PARAM: OSStatus = -50;
 const ERR_SEC_DECODE: OSStatus = -26275;
 const MAX_CREDENTIAL_BYTES: usize = 64 * 1024;
 const LOCK_EX: c_int = 2;
+const LOCK_NB: c_int = 4;
+const ETIMEDOUT: u32 = 60;
+/// How long another program may hold a lock, as on Windows.
+const LOCK_WAIT: Duration = Duration::from_secs(30);
 
 #[link(name = "Security", kind = "framework")]
 extern "C" {
@@ -84,14 +89,20 @@ impl FileLock {
             .write(true)
             .open(&path)
             .map_err(|e| io_error(operation, e))?;
+        let started = Instant::now();
         loop {
-            let rc = unsafe { flock(file.as_raw_fd(), LOCK_EX) };
+            let rc = unsafe { flock(file.as_raw_fd(), LOCK_EX | LOCK_NB) };
             if rc == 0 {
                 return Ok(Self { _file: file });
             }
             let err = std::io::Error::last_os_error();
-            if err.kind() != std::io::ErrorKind::Interrupted {
-                return Err(io_error(operation, err));
+            match err.kind() {
+                std::io::ErrorKind::Interrupted => {}
+                std::io::ErrorKind::WouldBlock if started.elapsed() >= LOCK_WAIT => {
+                    return Err(CredentialError { operation, code: ETIMEDOUT });
+                }
+                std::io::ErrorKind::WouldBlock => std::thread::sleep(Duration::from_millis(5)),
+                _ => return Err(io_error(operation, err)),
             }
         }
     }

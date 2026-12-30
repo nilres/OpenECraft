@@ -158,7 +158,7 @@ fn unsupported_platforms_have_no_persistent_fallback() {
 
 #[cfg(any(windows, target_os = "macos"))]
 #[test]
-fn windows_roundtrip_uses_only_unique_synthetic_entries_and_removes_them() {
+fn native_roundtrip_uses_only_unique_synthetic_entries_and_removes_them() {
     let unique = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
     let server = format!("https://openecraft-project-credential-test-{}-{unique}.invalid/projects", std::process::id());
     let alice = account(&server, "synthetic-Alice");

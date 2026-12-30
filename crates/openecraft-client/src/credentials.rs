@@ -17,7 +17,7 @@ pub(crate) mod macos;
 pub(crate) use macos as native;
 
 /// Whether this platform keeps secrets in the OS credential store (Windows Credential Manager or macOS Keychain).
-pub(crate) const HAS_NATIVE_STORE: bool = cfg!(any(windows, target_os = "macos"));
+pub const HAS_NATIVE_STORE: bool = cfg!(any(windows, target_os = "macos"));
 
 #[cfg(not(any(windows, target_os = "macos")))]
 pub(crate) mod native {
@@ -47,10 +47,12 @@ pub enum Operation { Read, Save, Forget }
 
 impl std::fmt::Display for CredentialError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // The codes of the Keychain are negative numbers.
+        let code = self.code as i32;
         let message = match self.operation {
-            Operation::Read => tr_fmt!("Could not read the saved credential (system error {})", self.code),
-            Operation::Save => tr_fmt!("Could not save the credential (system error {})", self.code),
-            Operation::Forget => tr_fmt!("Could not remove the saved credential (system error {})", self.code),
+            Operation::Read => tr_fmt!("Could not read the saved credential (system error {})", code),
+            Operation::Save => tr_fmt!("Could not save the credential (system error {})", code),
+            Operation::Forget => tr_fmt!("Could not remove the saved credential (system error {})", code),
         };
         f.write_str(&message)
     }
