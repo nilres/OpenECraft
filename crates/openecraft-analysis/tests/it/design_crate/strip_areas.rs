@@ -240,3 +240,27 @@ fn a_terminal_in_pieces_takes_the_points_piece_by_piece() {
     let of = |id: u64| prj.pages[t.page].symbols.iter().find(|s| s.id == id).unwrap().pins.clone();
     assert_eq!((of(t.id), of(9_000_001)), (vec!["1".to_string(), "2".into()], vec!["3".to_string(), "4".into()]));
 }
+
+#[test]
+fn kept_strips_give_the_terminals_the_same_parts() {
+    let (mut prj, ids) = demo();
+    set_part(&mut prj, "-X1", ids[1], "GEN.TB-DISC-4").unwrap();
+    let parts = |prj: &Project| all_terminals(prj, "-X1").iter().map(|t| part_of(prj, symbol_of(prj, t), false).map(|p| p.number.clone())).collect::<Vec<_>>();
+    let alone = parts(&prj);
+    // Within the area, beyond it and before it.
+    assert_eq!((alone[1].as_deref(), alone[2].as_deref(), alone[0].is_some()), (Some("GEN.TB-DISC-4"), None, true));
+    let before = walks();
+    let kept = keep_strips(&prj, &["-X1"].into());
+    let first = walks();
+    assert_eq!(parts(&prj), alone);
+    assert_eq!((first - before, walks()), (2, first));
+    drop(kept);
+    // Also where the main terminal is on no page yet.
+    let (page, sym) = prj.pages.iter().enumerate().find_map(|(p, pg)| Some((p, pg.symbols.iter().position(|s| s.id == ids[1])?))).unwrap();
+    let main = prj.pages[page].symbols.remove(sym);
+    let id = prj.pages[page].id;
+    prj.keep_unplaced(main, id);
+    let alone = parts(&prj);
+    let _kept = keep_strips(&prj, &["-X1"].into());
+    assert_eq!(parts(&prj), alone);
+}

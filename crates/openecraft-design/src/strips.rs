@@ -199,10 +199,12 @@ pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
     terminals_where(prj, |tag| tag == strip).remove(strip).unwrap_or_default()
 }
 
-/// What the pages say of one strip: whether it is one ([`is_strip`]) and its [`terminals`].
+/// What the pages say of one strip: whether it is one ([`is_strip`]), its [`terminals`] and what [`areas::part_of`] gives
+/// them, by id.
 struct KeptStrip {
     is_strip: bool,
     terminals: Vec<Terminal>,
+    area_parts: std::collections::HashMap<u64, String>,
 }
 
 /// Some strips of one project by tag.
@@ -243,8 +245,8 @@ fn kept_strip<T>(prj: &Project, tag: &str, read: impl FnOnce(&KeptStrip) -> T) -
     })
 }
 
-/// For a calculation on the strips `tags` of `prj`: until the result is dropped, [`is_strip`], [`terminals`] and what
-/// builds on them find these (on this thread) without going through all pages for each.
+/// For a calculation on the strips `tags` of `prj`: until the result is dropped, [`is_strip`], [`terminals`], [`part_of`]
+/// and what builds on them find these (on this thread) without going through all pages for each.
 pub fn keep_strips<'a>(prj: &'a Project, tags: &std::collections::BTreeSet<&str>) -> KeptStrips<'a> {
     WALKS.set(WALKS.get() + 1);
     let table = prj.symbol_table();
@@ -260,7 +262,17 @@ pub fn keep_strips<'a>(prj: &'a Project, tags: &std::collections::BTreeSet<&str>
     let mut strips = std::collections::HashMap::new();
     for tag in tags.iter().copied() {
         let (main, terminal) = funcs.get(tag).copied().unwrap_or_default();
-        strips.insert(tag.to_string(), KeptStrip { is_strip: terminal && !main, terminals: lists.remove(tag).unwrap_or_default() });
+        strips.insert(tag.to_string(), KeptStrip { is_strip: terminal && !main, terminals: lists.remove(tag).unwrap_or_default(), area_parts: Default::default() });
+    }
+    // A main terminal can be on no page yet.
+    let symbols = prj.pages.iter().flat_map(|p| &p.symbols).chain(prj.unplaced_functions());
+    let with_area: std::collections::BTreeSet<&str> = symbols.filter(|s| !s.area_part.is_empty() && tags.contains(s.tag.as_str())).map(|s| s.tag.as_str()).collect();
+    for tag in with_area {
+        let mut list = strips[tag].terminals.clone();
+        list.extend(unplaced_terminals(prj, tag));
+        sort_terminals(prj, &mut list);
+        let parts = areas::covered(prj, tag, &list).into_iter().map(|(id, c)| (id, c.part)).collect();
+        strips.get_mut(tag).expect("a tag of the list").area_parts = parts;
     }
     let kept = StripsOf { project: prj, strips };
     KeptStrips { before: KEPT_STRIPS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
