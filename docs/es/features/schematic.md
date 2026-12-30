@@ -77,6 +77,13 @@ dispositivo `-A1` con la designación `L`. Los primeros dos puntos terminan el i
 que exista un dispositivo cuyo identificador contenga dos puntos. Un texto sin identificador de
 dispositivo antes de los dos puntos (`+24V:1`) sigue siendo una designación.
 
+*…* junto a *Pertenece al dispositivo* abre *Asignar a un dispositivo existente* con los dispositivos a los que
+puede pertenecer la función: un contacto, por ejemplo, solo a uno con función principal. El campo de búsqueda
+reduce la lista, y también un filtro: uno de sus esquemas de filtro para dispositivos o una vista de
+dispositivos filtrada del proyecto, con un campo para cada una de sus entradas rápidas. *Elegir vista › Filtro…* del
+navegador de dispositivos los crea ([informes y comprobaciones](reports-and-checks.md)). Un clic en un dispositivo mueve la función a
+él en un solo paso de deshacer.
+
 *Textos a la escala de la página* en las propiedades de una caja (`scale_texts`) dibuja su
 identificador, su texto de función y sus demás textos a la escala de la página en las páginas de
 esquema: a 1 : 2 la mitad de grandes. En las demás páginas, y en las cajas de proyectos

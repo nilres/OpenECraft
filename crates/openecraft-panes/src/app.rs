@@ -104,6 +104,7 @@ pub mod config_ui;
 pub mod device_merge_ui;
 pub mod function_texts_ui;
 pub mod tag_parts_ui;
+pub mod device_choice_ui;
 pub mod templates_ui;
 pub mod wizard_ui;
 pub mod drawing_ui;
@@ -216,6 +217,8 @@ pub struct ShellState {
     pub pane_views: pane_views::PaneViews,
     /// The filters of navigators the user keeps for every project.
     pub filter_schemes: openecraft_view::filter_schemes::FilterSchemes,
+    /// The filter of the choice of a device.
+    pub device_filter: device_choice_ui::DeviceFilter,
     /// Panes hidden to an edge of the dock (current workspace).
     pub hidden: crate::dock::Hidden,
     /// The wiring and mounting assistants hide the details of the current step.
@@ -315,6 +318,7 @@ impl Default for ShellState {
             windows: crate::pane_windows::PaneWindows::default(),
             pane_views: Default::default(),
             filter_schemes: Default::default(),
+            device_filter: Default::default(),
             hidden: crate::dock::Hidden::default(),
             workbench_details_hidden: false,
             checklist_follows: true,

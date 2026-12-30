@@ -909,6 +909,7 @@ impl App {
         self.rename_cable_window(ctx);
         self.function_texts_window(ctx);
         self.tag_parts_window(ctx);
+        self.device_choice_window(ctx);
         self.cable_generation_window(ctx);
         self.cable_numbering_window(ctx);
         self.cable_selection_window(ctx);

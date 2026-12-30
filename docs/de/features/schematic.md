@@ -77,6 +77,13 @@ weist ihn dem Betriebsmittel `-A1` mit der Bezeichnung `L` zu. Der erste Doppelp
 Kennzeichen, außer es gibt ein Betriebsmittel, dessen Kennzeichen einen Doppelpunkt enthält.
 Text ohne Betriebsmittelkennzeichen vor dem Doppelpunkt (`+24V:1`) bleibt eine Bezeichnung.
 
+*…* neben *Gehört zum Betriebsmittel* öffnet *Vorhandenem Betriebsmittel zuweisen* mit den Betriebsmitteln,
+zu denen die Funktion gehören kann: ein Kontakt zum Beispiel nur zu einem mit Hauptfunktion. Das
+Suchfeld grenzt die Liste ein, ebenso ein Filter: eines Ihrer Filterschemata für Betriebsmittel oder eine
+gefilterte Betriebsmittelansicht des Projekts, mit einem Feld für jede ihrer Schnelleingaben. *Ansicht wählen ›
+Filter …* des Betriebsmittel-Navigators legt sie an ([Berichte und Prüfungen](reports-and-checks.md)). Ein Klick auf ein
+Betriebsmittel verschiebt die Funktion in einem Rückgängig-Schritt dorthin.
+
 *Texte im Seitenmaßstab* in den Eigenschaften einer Box (`scale_texts`) zeichnet ihr
 Kennzeichen, ihren Funktionstext und die übrigen Texte auf Schaltplanseiten im Maßstab der
 Seite: bei 1 : 2 halb so groß. Auf anderen Seiten und bei Boxen älterer Projekte behalten sie

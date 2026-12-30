@@ -78,6 +78,8 @@ pub struct PropertiesOut {
     pub rename_device: Option<(String, String)>,
     /// The dialog with the parts of the tag of the symbol with the id opens.
     pub tag_parts: Option<u64>,
+    /// The dialog to choose the device of the symbol with the id opens.
+    pub choose_device: Option<u64>,
     /// The picker of Replace symbol opens.
     pub replace_symbol: Option<super::replace_symbol::Picker>,
     /// The device is shown in the panel layout.
@@ -804,21 +806,9 @@ impl PropertiesState<'_> {
                                     self.asked.tag_parts = Some(s.id);
                                 }
                                 // Assign to an existing device (e.g. contact → coil)
-                                egui::ComboBox::from_id_salt("assign").selected_text("…").width(30.0).show_ui(ui, |ui| {
-                                    for tag in idx.sorted_tags() {
-                                        let dev = &idx.devices[tag];
-                                        let fits = match def.func {
-                                            Func::Aux(_) => !dev.mains.is_empty(),
-                                            Func::Terminal | Func::Plc | Func::Plug(_) => !dev.others.is_empty(),
-                                            _ => true,
-                                        };
-                                        if fits && ui.selectable_label(*tag == edited.tag, notation.show(tag)).clicked() {
-                                            edited.set_tag(tag.clone());
-                                        }
-                                    }
-                                })
-                                .response
-                                .on_hover_text(tr("Assign to existing device"));
+                                if ui.button("…").on_hover_text(tr("Assign to existing device")).clicked() {
+                                    self.asked.choose_device = Some(s.id);
+                                }
                             });
                         });
                         ui.end_row();

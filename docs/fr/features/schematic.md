@@ -79,6 +79,13 @@ l'appareil `-A1` avec la désignation `L`. Le premier deux-points termine le rep
 existe un appareil dont le repère contient un deux-points. Un texte sans repère d'appareil devant
 le deux-points (`+24V:1`) reste une désignation.
 
+*…* à côté de *Appartient à l'appareil* ouvre *Affecter à un appareil existant* avec les appareils auxquels la
+fonction peut appartenir : un contact, par exemple, seulement à un appareil qui a une fonction principale. Le
+champ de recherche réduit la liste, un filtre aussi : un de vos schémas de filtre pour les appareils ou une vue
+d'appareils filtrée du projet, avec un champ pour chacune de ses saisies rapides. *Choisir la vue › Filtre…* du
+navigateur des appareils les crée ([rapports et vérifications](reports-and-checks.md)). Un clic sur un appareil y déplace la
+fonction en une seule étape d'annulation.
+
 *Textes à l'échelle de la page* dans les propriétés d'une boîte (`scale_texts`) dessine son
 repère, son texte de fonction et ses autres textes à l'échelle de la page sur les pages de
 schéma : à 1 : 2 deux fois plus petits. Sur les autres pages, et pour les boîtes des projets plus

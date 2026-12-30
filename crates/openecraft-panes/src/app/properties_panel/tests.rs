@@ -136,6 +136,14 @@ fn a_further_placement_is_listed_with_the_name_of_its_function() {
     assert_eq!(names, ["7", "13-14", "7", "13-14", "13"]);
 }
 
+#[test]
+fn the_button_beside_the_tag_asks_for_the_choice_of_a_device() {
+    let (mut kit, _, _, id) = contactor();
+    let rev = kit.session.history.rev;
+    let out = click(&egui::Context::default(), "…", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    assert_eq!((out.choose_device, kit.session.history.rev), (Some(id), rev));
+}
+
 /// Clicks the icon button whose name begins with `label`.
 fn click_icon(ctx: &egui::Context, label: &str, kit: &mut PropertiesKit) -> PropertiesOut {
     ctx.enable_accesskit();

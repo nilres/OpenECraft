@@ -1,6 +1,5 @@
 use super::super::testkit::{click, frame};
 use super::*;
-use openecraft_core::forms::ViewDef;
 
 const FILTER: &str = "ilike(device.tag, \"-*1\") and (true or quick_input(ilike(device.tag, \"\")))";
 
