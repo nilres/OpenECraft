@@ -1446,7 +1446,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	A projektben
 In the structure of the current page	Az aktuális oldal struktúrájában
 Include manually set numbers	Kézzel megadott számok bevonása
-Incoming point	Bejövő pont
 Increment	Lépésköz
 Index	Index
 Indices	Indexek
@@ -3165,7 +3164,6 @@ Test connection	Kapcsolat tesztelése
 Test joints	Mérési csatlakozók
 Text contrast	Szövegkontraszt
 Text height	Szövegmagasság
-Text of a line	Egy sor szövege
 Text of the heading or of the sums	A fejléc vagy az összegek szövege
 Text offset	Szöveg eltolása
 Text size	Szövegméret

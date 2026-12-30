@@ -1490,7 +1490,7 @@ fn named_or_all(prj: &Project, a: &Args) -> Result<Vec<usize>, String> {
 fn enclosure_weight(prj: &Project, a: &Args) -> Result<Value, String> {
     let kg = |v: f32| (v as f64 * 1000.0).round() / 1000.0;
     let named = named_or_all(prj, a)?;
-    let weights = openecraft_core::analysis::Analysis::build(prj).weights;
+    let weights = openecraft_core::analysis::given::weights(prj);
     let out: Vec<Value> = named
         .into_iter()
         .map(|ei| {
@@ -2006,6 +2006,10 @@ fn set_label_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
         let mut scheme = prj.library_panel_label_scheme(name).cloned().unwrap_or_else(|| PanelLabelScheme { name: name.into(), ..Default::default() });
         if let Some(rules) = a.value("rules").filter(|v| !v.is_null()) {
             scheme.rules = serde_json::from_value(rules.clone()).map_err(|e| tr_fmt!("Rules of the label scheme: {}", e))?;
+            const KNOWN: [&str; 12] = ["item", "hidden", "format", "size", "min_size", "color", "ground", "turn", "anchor", "padding", "offset", "no_numbers"];
+            if let Some(key) = rules.as_array().into_iter().flatten().filter_map(Value::as_object).flat_map(|r| r.keys()).find(|k| !KNOWN.contains(&k.as_str())) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", key)));
+            }
         }
         openecraft_core::panel_labels::set(prj, scheme)?;
     }

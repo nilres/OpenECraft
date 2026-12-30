@@ -802,6 +802,30 @@ fn the_terminal_diagram_goes_through_the_pages_as_often_for_many_strips_as_for_f
     assert_eq!(large, 2);
 }
 
+/// Every terminal went through all pages for the main terminal before it.
+#[test]
+fn the_reports_and_checks_of_terminals_go_through_the_pages_as_often_for_many_as_for_few() {
+    let walks = |pages: usize| {
+        let prj = openecraft_core::sample::scale_project(pages);
+        let (nl, open, conns) = wired(&prj);
+        let an = openecraft_core::analysis::Analysis::build(&prj);
+        let all = crate::checks::builtin();
+        let count = |run: &dyn Fn()| {
+            let before = openecraft_core::strips::walks();
+            run();
+            openecraft_core::strips::walks() - before
+        };
+        let check = |name: &str| count(&|| drop((all.iter().find(|c| c.name == name).unwrap().run)(&prj, &an)));
+        [
+            count(&|| assert!(!super::terminal_points(&prj, &nl, &open, &conns).rows.is_empty())),
+            check("clamp_wires"),
+            check("terminal_clamps"),
+        ]
+    };
+    // Once for what the strips are, once for their terminals.
+    assert_eq!([walks(12), walks(48)], [[2; 3]; 2]);
+}
+
 /// N and PE terminals drawn with a copy of the symbol in the project carry their conductor too.
 #[test]
 fn terminal_diagram_knows_copied_n_and_pe_terminals() {

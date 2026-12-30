@@ -871,11 +871,8 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 *field(&mut x.format) = on;
             }
         }
-        if let Some(prefixes) = a.value("prefixes").and_then(Value::as_object) {
-            if let Some(unknown) = prefixes.keys().find(|k| !ReferenceFormat::CLASSES.contains(&k.as_str())) {
-                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", unknown)));
-            }
-            x.format.prefixes = prefixes.iter().filter_map(|(k, v)| Some((k.clone(), v.as_str()?.to_string()))).collect();
+        if let Some(prefixes) = a.value("prefixes").filter(|v| !v.is_null()) {
+            x.format.prefixes = settings_in(prefixes, "prefixes", &ReferenceFormat::CLASSES.map(|c| (c, Kind::Str)))?.iter().filter_map(|(k, v)| Some((k.clone(), v.as_str()?.to_string()))).collect();
         }
         if let Some(v) = a.str("no_references") {
             let known = |key: &str| {

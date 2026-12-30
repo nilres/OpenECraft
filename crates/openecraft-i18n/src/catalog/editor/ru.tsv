@@ -1442,7 +1442,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	В проекте
 In the structure of the current page	В структуре текущего листа
 Include manually set numbers	Включить номера, заданные вручную
-Incoming point	Входящая точка
 Increment	Шаг перемещения
 Index	Индекс
 Indices	Индексы
@@ -3159,7 +3158,6 @@ Test connection	Проверить подключение
 Test joints	Контрольные соединения
 Text contrast	Контраст текста
 Text height	Высота текста
-Text of a line	Текст строки
 Text of the heading or of the sums	Текст заголовка или сумм
 Text offset	Смещение текста
 Text size	Размер текста

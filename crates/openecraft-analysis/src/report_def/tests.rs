@@ -2622,3 +2622,17 @@ fn the_terminal_strips_go_through_the_pages_as_often_for_many_strips_as_for_few(
     assert!(many > 2 * few, "{few} and {many} strips");
     assert_eq!((small, large), (2, 2));
 }
+
+/// The connections of the terminals went through all pages for the type of every terminal.
+#[test]
+fn the_connections_of_terminals_go_through_the_pages_as_often_for_many_as_for_few() {
+    let walks = |pages: usize| {
+        let prj = openecraft_core::sample::scale_project(pages);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let conns = openecraft_core::netlist::connections(&prj, &nl, &open);
+        let before = openecraft_core::strips::walks();
+        assert!(!points::terminals(&prj, &conns, &nl).rows.is_empty());
+        openecraft_core::strips::walks() - before
+    };
+    assert_eq!((walks(12), walks(48)), (2, 2));
+}
