@@ -817,8 +817,8 @@ Round punch	원형 펀치
 Route	경로 설정
 Routing	배선 경로
 Routing rules	배선 경로 규칙
-Rows	단
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	열 단위(위에서 아래, 그다음 오른쪽) 대신 행 단위(왼쪽에서 오른쪽, 그다음 아래)
+Rows	단
 Rows of modules (east-west: rows of pairs)	모듈 열 (동서 방향: 쌍의 열)
 Rule	규칙
 Rule set	규칙 세트

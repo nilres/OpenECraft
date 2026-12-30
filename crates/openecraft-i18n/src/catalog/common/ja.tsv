@@ -818,8 +818,8 @@ Round punch	丸パンチ
 Route	ルート
 Routing	配線ルート
 Routing rules	配線ルール
-Rows	段
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	列ごと (上から下、次に右) ではなく行ごと (左から右、次に下)
+Rows	段
 Rows of modules (east-west: rows of pairs)	モジュールの列（東西向き：ペアの列）
 Rule	ルール
 Rule set	ルールセット

@@ -2245,8 +2245,8 @@ GitHub's command line program gh is not installed on this computer. With it the 
 Give a tag to be numbered later (-K1?)	Ein Kennzeichen geben, das später nummeriert wird (-K1?)	Donner un repère à numéroter plus tard (-K1?)	Dar un identificador para numerar después (-K1?)
 Give new ID	Neue ID vergeben	Donner un nouvel ID	Dar nuevo ID
 Give the distance of the two points above	Den Abstand der beiden Punkte oben angeben	Indiquez la distance des deux points ci-dessus	Indique la distancia entre los dos puntos de arriba
-Give this name to the interruption points selected on the page	Diesen Namen den auf der Seite ausgewählten Unterbrechungspunkten geben	Donner ce nom aux points d'interruption sélectionnés sur la page	Dar este nombre a los puntos de interrupción seleccionados en la página
 Give these pages the next free numbers	Diesen Seiten die nächsten freien Nummern geben	Donner à ces pages les prochains numéros libres	Dar a estas páginas los siguientes números libres
+Give this name to the interruption points selected on the page	Diesen Namen den auf der Seite ausgewählten Unterbrechungspunkten geben	Donner ce nom aux points d'interruption sélectionnés sur la page	Dar este nombre a los puntos de interrupción seleccionados en la página
 Give this working copy a new number	Dieser Arbeitskopie eine neue Nummer geben	Donner un nouveau numéro à cette copie de travail	Dar un número nuevo a esta copia de trabajo
 Gives every selected object with the same symbol the places and settings of all texts of {}, the object selected first	Gibt jedem ausgewählten Objekt mit demselben Symbol die Plätze und Einstellungen aller Texte von {}, dem zuerst ausgewählten Objekt	Donne à chaque objet sélectionné du même symbole les emplacements et réglages de tous les textes de {}, l'objet sélectionné en premier	Da a cada objeto seleccionado con el mismo símbolo los lugares y ajustes de todos los textos de {}, el objeto seleccionado primero
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Gibt den Betriebsmitteln, deren Buchstaben nicht passen, den Code ihrer Klasse (alle ihre Funktionen); ein vergebenes Kennzeichen erhält die nächste Nummer	Donne aux appareils dont les lettres ne conviennent pas le code de leur classe (toutes leurs fonctions) ; un repère déjà pris reçoit le numéro suivant	Da a los dispositivos cuyas letras no encajan el código de su clase (todas sus funciones); un identificador ya ocupado recibe el número siguiente
@@ -3242,8 +3242,8 @@ Newer in the project	Neuer im Projekt	Plus récent dans le projet	Más reciente 
 Newer in the source	Neuer in der Quelle	Plus récent dans la source	Más reciente en el origen
 Newer in the target	Neuer im Ziel	Plus récent dans la cible	Más reciente en el destino
 Newer version: {}	Neuere Version: {}	Version plus récente : {}	Versión más reciente: {}
-Next bigger tool	Nächstgrößeres Werkzeug	Outil plus grand suivant	Herramienta mayor siguiente
 New…	Neu…	Nouveau…	Nuevo…
+Next bigger tool	Nächstgrößeres Werkzeug	Outil plus grand suivant	Herramienta mayor siguiente
 Next free contact numbers on this device	Nächste freie Kontaktnummern an diesem Betriebsmittel	Prochains numéros de contact libres sur cet appareil	Próximos números de contacto libres en este dispositivo
 Next free name	Nächster freier Name	Prochain nom libre	Siguiente nombre libre
 Next free number: the last digits counted on; for an empty field the first free one of the wire numbering	Nächste freie Nummer: die letzten Ziffern weitergezählt; bei leerem Feld die erste freie der Leitungsnummerierung	Prochain numéro libre : les derniers chiffres comptés plus loin ; pour un champ vide, le premier libre de la numérotation des fils	Siguiente número libre: las últimas cifras contadas en adelante; con el campo vacío, el primero libre de la numeración de hilos
