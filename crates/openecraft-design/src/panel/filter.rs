@@ -7,7 +7,7 @@ use crate::model::Project;
 use crate::properties::Object;
 use crate::schema::path::{self, Comparison, Path};
 use openecraft_i18n::tr_fmt;
-use openecraft_parts::text::wildcard;
+use openecraft_parts::wildcard;
 use std::collections::BTreeSet;
 
 /// The criteria; one left empty chooses every item.
