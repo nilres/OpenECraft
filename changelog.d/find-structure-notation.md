@@ -1,0 +1,1 @@
+- **Find in a structure with own signs:** the structure of a search is read with the signs the project uses for its aspects (`@CAB1`), as everywhere else. Before, such a structure was refused or nothing was found in it.
