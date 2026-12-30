@@ -28,6 +28,10 @@ impl Workspace for Tools<'_> {
         &self.0.prj
     }
 
+    fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        self.0.give_weights()
+    }
+
     fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
         f(&mut Project::clone(&self.0.prj))
     }

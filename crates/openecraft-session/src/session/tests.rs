@@ -8941,3 +8941,26 @@ fn an_edit_before_the_checks_of_the_open_end_gets_its_own_issues() {
     assert!(s.issues_current());
     assert_eq!(named(&s), vec!["Edited".to_string()]);
 }
+
+/// The command routed the wires of the project again to weigh them, on the thread of the window.
+#[test]
+fn the_weight_of_an_enclosure_comes_from_the_analysis_while_that_is_current() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(openecraft_core::sample::demo_project(), None);
+    s.wait_opened(&plugins);
+    let command = plugins.command("enclosure_weight").unwrap().clone();
+    let total = |s: &mut Session| s.run_command(&plugins, &command, openecraft_core::engine::Origin::Editor, &Default::default()).unwrap()[0]["own"].as_f64().unwrap();
+    let own = total(&mut s);
+    // A weight only this analysis has shows where the answer comes from.
+    s.analysis.weights[0].own = 1234.0;
+    assert_eq!(total(&mut s), 1234.0);
+    assert!(s.give_weights().is_some());
+    // After an edit it is worked out from the project until the next analysis.
+    s.prj.test_edit().pages[2].description = "Edited".into();
+    assert!(s.commit(true));
+    assert!(s.give_weights().is_none());
+    assert_eq!(total(&mut s), own);
+    s.analysis_now(&plugins);
+    assert!(s.give_weights().is_some() && s.analysis.weights[0].own < 1234.0);
+    assert_eq!(total(&mut s), own);
+}
