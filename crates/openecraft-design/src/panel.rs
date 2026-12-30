@@ -43,6 +43,7 @@ pub mod modules;
 pub mod network;
 pub mod order;
 pub mod constraints;
+pub mod dimensions;
 pub mod pairs;
 pub mod part_points;
 pub mod poses;
@@ -85,7 +86,7 @@ pub use rooms::{
 pub use rooms::inner_footprint;
 pub use weight::{enclosure_weight, pieces, Weight};
 pub use system::{apply_system, components, maker_model, outward, sync_part, system_of_part, unused_model_size, wall_box, Build, Component, Role, System, SYSTEMS};
-pub use crate::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, ItemLabel, Layout, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
+pub use crate::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, ItemLabel, Layout, LayoutDimension, LayoutUnits, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
 
 /// Distance between enclosure wall and mounting plate edge.
 pub const PLATE_MARGIN: f32 = 25.0;
@@ -2980,7 +2981,10 @@ pub trait PanelItemExt {
     fn profile_section(&self) -> String;
 
     /// Rails, ducts and busbars: cross-section and cut length for the drawing.
-    fn profile_label(&self) -> String;
+    fn profile_label(&self, units: LayoutUnits) -> String;
+
+    /// [`Self::profile_label`] without the cross-section.
+    fn length_label(&self, units: LayoutUnits) -> String;
 }
 
 impl PanelItemExt for PanelItem {
@@ -2988,8 +2992,18 @@ impl PanelItemExt for PanelItem {
         format!("{} × {}", mm_text(self.w.min(self.h)), mm_text(self.d))
     }
 
-    fn profile_label(&self) -> String {
-        tr_fmt!("{} mm, L = {} mm", self.profile_section(), mm_text(self.length()))
+    fn profile_label(&self, units: LayoutUnits) -> String {
+        if units == LayoutUnits::Millimetres {
+            return tr_fmt!("{} mm, L = {} mm", self.profile_section(), mm_text(self.length()));
+        }
+        tr_fmt!("{}, L = {}", units.size(&[self.w.min(self.h), self.d]), units.length(self.length()))
+    }
+
+    fn length_label(&self, units: LayoutUnits) -> String {
+        if units == LayoutUnits::Millimetres {
+            return tr_fmt!("L = {} mm", mm_text(self.length()));
+        }
+        tr_fmt!("L = {}", units.length(self.length()))
     }
 }
 
