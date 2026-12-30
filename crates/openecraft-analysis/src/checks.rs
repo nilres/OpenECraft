@@ -1824,7 +1824,7 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
             // A side of the terminal itself is none of a piece that shows points of its own.
             let named = s.pins.get(end.pin).filter(|n| s.is_piece() && !n.is_empty()).cloned();
             let side = named.unwrap_or_else(|| terminal_side(&def, end.pin).to_string());
-            let part = openecraft_core::strips::part_of(prj, prj.function_of(s), openecraft_core::strips::is_pe_symbol(&s.sym))?;
+            let part = openecraft_core::strips::part_of(prj, prj.function_of(s), openecraft_core::strips::is_pe_symbol(prj, &s.sym))?;
             let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), terminal_clamp_name(s, &def, end.pin));
             (vec![part], side, at)
         }

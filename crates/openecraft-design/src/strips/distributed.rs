@@ -21,7 +21,7 @@ fn template(prj: &Project, t: &Terminal) -> Option<(String, Vec<String>)> {
     };
     let area = areas::areas(prj, &s.tag).into_iter().find(|a| !a.part.is_empty() && a.terminals.iter().any(|x| x.id == t.id));
     let place = area.as_ref().and_then(|a| a.terminals.iter().position(|x| x.id == t.id));
-    let part = part_of(prj, s, is_pe_symbol(&s.sym))?;
+    let part = part_of(prj, s, is_pe_symbol(prj, &s.sym))?;
     // Outside an area nothing says which of several functions the terminal is.
     if place.is_none() && part.functions.iter().filter(|f| f.kind == FnKind::Terminal).count() > 1 {
         return None;

@@ -354,3 +354,27 @@ fn an_optimised_terminal_takes_the_part_of_an_area() {
     areas::set_part(&mut prj, "-X1", id, "").unwrap();
     assert_eq!(of(&prj).as_deref(), Some("ACME.3"));
 }
+
+/// A PE terminal drawn with a copy of the symbol in the project gets the PE part, never that of the ordinary terminals.
+#[test]
+fn a_copied_pe_terminal_takes_the_part_for_pe() {
+    let mut prj = Project::new_default();
+    part(&mut prj, "ACME.GREY", "a b");
+    part(&mut prj, "ACME.PE", "a b");
+    let copy = openecraft_core::symlib::from_def(&prj.symbol("term_pe").unwrap(), &prj.symbols);
+    let key = copy.key.clone();
+    prj.symbols.push(copy);
+    let ids = [add(&mut prj, "term", "-X1", "1", 20.0, 40.0), add(&mut prj, &key, "-X1", "PE", 60.0, 40.0)];
+    for (n, id) in ids.into_iter().enumerate() {
+        load(&mut prj, id, n + 1);
+    }
+    prj.sync_device_ids();
+    let parts = |list: &[(Class, &str)]| Options { parts: list.iter().map(|(c, n)| (*c, n.to_string())).collect(), ..Options::default() };
+    let given = |done: &Optimized| done.made.iter().map(|m| (m.key.clone(), m.part.clone())).collect::<Vec<_>>();
+    let done = run(&mut prj.clone(), &ids, &parts(&[(Class::Normal, "ACME.GREY"), (Class::Pe, "ACME.PE")])).unwrap();
+    assert_eq!(given(&done), [("1".to_string(), "ACME.GREY".to_string()), ("PE".into(), "ACME.PE".into())]);
+    // Without a part for PE it is given none: it only falls back to the first of the strip, as any terminal does.
+    run(&mut prj, &ids, &parts(&[(Class::Normal, "ACME.GREY")])).unwrap();
+    let own = ids.map(|id| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().values.get("function.part_number").cloned());
+    assert_eq!(own, [Some("ACME.GREY".into()), None]);
+}

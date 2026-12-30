@@ -1009,10 +1009,10 @@ pub const END_PLATE_WIDTH: f32 = 1.5;
 /// Symbol of protective earth terminals.
 pub const PE_SYMBOL: &str = "term_pe";
 
-/// A symbol of protective earth terminals: [`PE_SYMBOL`] or a symbol of a national set
-/// drawn like it (the square PE terminal of the Swiss set).
-pub fn is_pe_symbol(sym: &str) -> bool {
-    crate::symbols::iec_equivalent(sym).unwrap_or(sym) == PE_SYMBOL
+/// A symbol of protective earth terminals: [`PE_SYMBOL`], a symbol of a national set drawn like it or a copy of one in
+/// the project ([`Project::origin_symbol`]).
+pub fn is_pe_symbol(prj: &Project, sym: &str) -> bool {
+    prj.origin_symbol(sym) == PE_SYMBOL
 }
 
 /// A protective earth terminal part (tech data `Terminal type: PE`).
@@ -1053,7 +1053,7 @@ fn own_part<'a>(prj: &'a Project, s: &SymbolInst) -> Option<std::borrow::Cow<'a,
 
 /// The part of terminal symbol `s`: its own, else that of its strip; the part of its area is not looked at ([`part_of`]).
 fn part_of_terminal<'a>(prj: &'a Project, s: &SymbolInst) -> Option<std::borrow::Cow<'a, Part>> {
-    own_part(prj, s).or_else(|| terminal_part(prj, &s.tag, is_pe_symbol(&s.sym)))
+    own_part(prj, s).or_else(|| terminal_part(prj, &s.tag, is_pe_symbol(prj, &s.sym)))
 }
 
 fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
@@ -1092,11 +1092,12 @@ pub const TERMINAL_TYPES: [&str; 11] = [
 /// else a feed-through terminal.
 pub fn terminal_type(prj: &Project, s: &SymbolInst) -> &'static str {
     let known = |t: &str| TERMINAL_TYPES.into_iter().find(|k| k.eq_ignore_ascii_case(t.trim()));
-    let by_symbol = || match crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym) {
+    let by_symbol = || match prj.origin_symbol(&s.sym) {
         "term_n" => Some("N"),
         "term_disc" => Some("Disconnect"),
         "term_fuse" => Some("Fuse"),
-        _ => is_pe_symbol(&s.sym).then_some("PE"),
+        PE_SYMBOL => Some("PE"),
+        _ => None,
     };
     let by_part = || {
         let part = part_of(prj, s, false)?;
@@ -1678,7 +1679,7 @@ pub fn rail_groups(prj: &Project) -> Vec<Vec<(String, String)>> {
     let mut boards: std::collections::BTreeMap<String, Vec<(String, String)>> = std::collections::BTreeMap::new();
     for strip in prj.strips.iter().filter(|(_, d)| d.pe_rail).map(|(s, _)| s) {
         for t in terminals(prj, strip) {
-            if is_pe_symbol(&prj.pages[t.page].symbols[t.sym].sym) {
+            if is_pe_symbol(prj, &prj.pages[t.page].symbols[t.sym].sym) {
                 boards.entry(rail_board(prj, strip)).or_default().push((strip.clone(), t.key));
             }
         }
@@ -1688,7 +1689,7 @@ pub fn rail_groups(prj: &Project) -> Vec<Vec<(String, String)>> {
 
 /// The PE terminal `key` of `strip` lies on the mounting rail of its board.
 pub fn on_rail(prj: &Project, strip: &str, key: &str) -> bool {
-    prj.strips.get(strip).is_some_and(|d| d.pe_rail) && terminals(prj, strip).iter().any(|t| t.key == key && is_pe_symbol(&prj.pages[t.page].symbols[t.sym].sym))
+    prj.strips.get(strip).is_some_and(|d| d.pe_rail) && terminals(prj, strip).iter().any(|t| t.key == key && is_pe_symbol(prj, &prj.pages[t.page].symbols[t.sym].sym))
 }
 
 /// The terminals each jumper of all strips joins ([`chains`]): (strip, terminal keys), the keys
