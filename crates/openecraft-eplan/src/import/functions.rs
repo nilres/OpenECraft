@@ -196,7 +196,7 @@ impl<'a> Import<'a> {
 
     /// Whether the tag of a function is to be seen at it: the program shows it by a text of the function. Where a
     /// device has it once on a sheet, its other functions there go without.
-    fn devices_with_a_shown_tag(&self) -> impl Fn(u32, &Function) -> bool {
+    fn devices_with_a_shown_tag(&self) -> impl Fn(u32, &Function) -> bool + use<'a> {
         let hidden = |layer| self.graphics.is_hidden(layer);
         let (mut texts, mut without) = (HashSet::new(), HashSet::new());
         let mut on_sheet = HashSet::new();
@@ -210,7 +210,19 @@ impl<'a> Import<'a> {
                 on_sheet.insert((f.page, f.tag.clone()));
             }
         }
-        move |id, f| !without.contains(&id) && (texts.contains(&id) || !on_sheet.contains(&(f.page, f.tag.clone())))
+        let mut boxes: HashMap<_, Vec<(u32, [f64; 4])>> = HashMap::new();
+        for (id, f) in self.project.functions.iter().filter(|(id, _)| !without.contains(id)) {
+            let frame = f.frame.filter(|_| !f.tag.is_empty() && f.definition.0.is_some_and(|c| BOXES.contains(&c)));
+            if let (Some([x0, y0, x1, y1]), Some((x, y))) = (frame, f.pos) {
+                boxes.entry((f.page, f.tag.as_str())).or_default().push((id, [x + x0, y + y0, x + x1, y + y1]));
+            }
+        }
+        // What stands in the box of its own device has the tag of the box.
+        let in_box = move |id: u32, f: &Function| {
+            let (Some(at), Some(of_device)) = (f.pos, boxes.get(&(f.page, f.tag.as_str()))) else { return false };
+            of_device.iter().any(|&(b, [x0, y0, x1, y1])| b != id && (x0..=x1).contains(&at.0) && (y0..=y1).contains(&at.1))
+        };
+        move |id, f| !without.contains(&id) && (f.main || !in_box(id, f)) && (texts.contains(&id) || !on_sheet.contains(&(f.page, f.tag.clone())))
     }
 
     /// Technical data, note and coil voltage of the main function for its device.

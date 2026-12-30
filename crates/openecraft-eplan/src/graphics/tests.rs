@@ -136,3 +136,19 @@ fn a_dimension_is_written_along_its_line() {
     assert_eq!([(10.0, 20.0), (10.0, 0.0)].map(degrees), [90.0; 2]);
     assert_eq!([(20.0, 20.0), (0.0, 0.0), (20.0, 0.0)].map(degrees), [45.0, 45.0, -45.0]);
 }
+
+#[test]
+fn a_dimension_keeps_its_height_on_a_page_with_a_scale() {
+    let text = |on_paper| Item::Text(Text { pos: (50.0, 20.0), text: "1400".into(), height: 2.5, on_paper, angle: 0.0, anchor: 8, color: None, bold: false, italic: false, of: None });
+    let drawn = |on_paper| if let Item::Text(t) = text(on_paper).moved((0.0, 0.0), 10.0) { (t.pos, t.height) } else { unreachable!() };
+    assert_eq!([drawn(true), drawn(false)], [((5.0, 2.0), 2.5), ((5.0, 2.0), 0.25)]);
+}
+
+#[test]
+fn a_name_on_the_layout_of_a_panel_keeps_its_height_on_a_page_with_a_scale() {
+    let label = |object, layer| (object, 30, [named(0xEBF2, PAGE, 3), number(0xEBFB, layer), text(0xEC5F, "de_DE@-K1;"), floats(0xEC55, &[2.0, 3.0]), inner(0xEC59, 54, &[floats(0xEE21, &[2.5])])].concat());
+    let files = files(&[("Instance", vec![label(4, 489), label(5, 490), label(6, 493), label(7, 494)])]);
+    let page = Graphics::read(&files, "", None, None, "2.9").page(3, &HashSet::new());
+    let heights: Vec<f64> = page.items.into_iter().filter_map(|i| if let Item::Text(t) = i.moved((0.0, 0.0), 10.0) { Some(t.height) } else { None }).collect();
+    assert_eq!(heights, [0.25, 2.5, 2.5, 0.25]);
+}

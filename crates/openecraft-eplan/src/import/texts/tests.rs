@@ -56,7 +56,7 @@ fn texts_of_a_column_are_turned_like_its_first_one() {
     let props = [shown(1, None), shown(2, Some(1)), shown(3, Some(2))];
     let column = |turned: f64| {
         let angle = |p: &[Prop]| if p.int(NUMBER) == Some(1) { turned } else { 0.0 };
-        let texts = Texts::read(&props, |p| Placeholder { property: None, index: 0, source: None, pos: (0.0, 0.0), height: 2.0, angle: angle(p), anchor: 1, frame: None }, 1.0);
+        let texts = Texts::read(&props, |p| Placeholder { property: None, index: 0, source: None, pos: (0.0, 0.0), height: 2.0, angle: angle(p), anchor: 1, frame: None }, 1.0, 1.0);
         assert_eq!([1, 2, 3].map(|n| texts.angle(n)), [turned; 3]);
         [1, 2, 3].map(|n| texts.place(n, &|_, _| (50.0, 50.0), &|_| 1)).map(|(x, y)| (x - 50.0, y - 50.0))
     };
@@ -66,4 +66,40 @@ fn texts_of_a_column_are_turned_like_its_first_one() {
     for (u, t) in upright.iter().zip(turned) {
         assert!((t.0 + u.1).abs() < 1e-9 && t.1.abs() < 1e-9 && u.0 == 0.0, "{u:?} {t:?}");
     }
+}
+
+#[test]
+fn the_first_text_to_be_seen_begins_its_column() {
+    let prop = |id, value| Prop { id, kind: crate::eod::Kind::U8, value };
+    let props = [vec![prop(NUMBER, Value::Int(1))], vec![prop(NUMBER, Value::Int(2)), prop(BELOW, Value::RefWith(17, 1, 1))]].map(|p| prop(SHOWN, Value::Object(CLASS, p)));
+    // The text itself is above its point, the first entry of the column has nothing to show.
+    let moved = |first: i64| {
+        let anchor = |p: &[Prop]| if p.int(NUMBER) == Some(1) { first } else { 7 };
+        let texts = Texts::read(&props, |p| Placeholder { property: None, index: 0, source: None, pos: (0.0, 0.0), height: 2.0, angle: 0.0, anchor: anchor(p), frame: None }, 1.0, 1.0);
+        texts.place(2, &|_, _| (0.0, 0.0), &|n| usize::from(n == 2)).1
+    };
+    let line = -moved(1);
+    assert!(line > 2.0 && moved(7) == 0.0 && (moved(4) + line / 2.0).abs() < 1e-9, "{line} {} {}", moved(7), moved(4));
+}
+
+#[test]
+fn a_text_can_have_its_place_on_the_page() {
+    let (own, at) = ((6.5, 60.0), (42.5, 312.0));
+    assert_eq!([None, Some(0), Some(2), Some(3)].map(|which| on_page(which, own, at)), [at, at, (42.5, 60.0), own]);
+}
+
+#[test]
+fn on_a_layout_only_a_column_placed_on_the_page_is_as_large_as_the_panel() {
+    let prop = |id, value| Prop { id, kind: crate::eod::Kind::U8, value };
+    let heights = |which: i64, panel: f64, own: bool| {
+        let height = if own { Value::Float(20.0) } else { Value::Float(0.0) };
+        let format = prop(FORMAT, Value::Object(54, vec![prop(HEIGHT, height)]));
+        let first = vec![prop(NUMBER, Value::Int(1)), prop(ON_PAGE, Value::Int(which)), format.clone()];
+        let props = [first, vec![prop(NUMBER, Value::Int(2)), prop(BELOW, Value::RefWith(17, 1, 1)), format]].map(|p| prop(SHOWN, Value::Object(CLASS, p)));
+        let texts = Texts::read(&props, |_| Placeholder { property: None, index: 0, source: None, pos: (0.0, 0.0), height: 20.0, angle: 0.0, anchor: 1, frame: None }, 1.0, panel);
+        [1, 2].map(|n| texts.all[&n].0.height)
+    };
+    assert_eq!([heights(0, 10.0, true), heights(3, 10.0, true), heights(3, 1.0, true)], [[20.0; 2], [2.0; 2], [20.0; 2]]);
+    // The height of a layer is one on paper.
+    assert_eq!(heights(3, 10.0, false), [20.0; 2]);
 }

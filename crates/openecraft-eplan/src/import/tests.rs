@@ -257,13 +257,29 @@ fn texts_stand_below_each_other_by_the_lines_shown() {
     let project = Project { language: Some("de_DE".into()), pages: pages(&[""]), functions: [(1, device("-M1", &["1"]))].into_iter().collect(), tables: [("Function", table)].into(), ..Default::default() };
     let out = imported(&project);
     let texts: Vec<_> = out.pages[0].texts.iter().map(|t| (t.text.as_str(), t.at)).collect();
-    // The first one is empty and has no line, the second one is a text of the program itself with two.
-    let bottom = 297.0 - 102.0 + 3.0 * 1.5 * 2.0;
+    // The first one is empty and has no line, the second one takes its place with two lines above the point.
+    let bottom = 297.0 - 102.0 + 1.5 * 2.0;
     assert_eq!(texts, [("Pumpe", (51.0, r2(bottom - 1.5 * 2.0 * (1.0 - 2049.0 / 2472.0))))]);
 }
 
 #[test]
-fn a_page_with_a_scale_shows_texts_smaller_but_not_a_layout() {
+fn a_tag_and_a_cross_reference_have_a_line_only_where_the_sheet_shows_them() {
+    let mut table = Table::default();
+    let texts = || vec![prop(TEXTS, Value::List(vec![(20024, 0, "Pump".into())])), shown(1, 20010, None, (0.0, 0.0)), shown(2, 20300, Some(1), (0.0, 0.0)), shown(3, 20024, Some(2), (0.0, 0.0))];
+    (2..=4).for_each(|id| table.add(Record { id, class: 17, props: Some(texts()) }));
+    let main = Function { definition: (Some(1303), None, None), frame: Some([0.0, 0.0, 40.0, 40.0]), ..device("-A1", &[]) };
+    let other = |page: u32, x: f64| Function { main: false, page: Some(page), pos: Some((x, 120.0)), ..device("-A1", &["1"]) };
+    let functions = [(1, main), (2, other(1, 60.0)), (3, other(1, 200.0)), (4, other(2, 200.0))];
+    let project = Project { pages: pages(&["", ""]), functions: functions.into_iter().collect(), tables: [("Function", table)].into(), ..Default::default() };
+    let out = imported(&project);
+    let at = |page: usize, x: f64| out.pages[page].texts.iter().find(|t| t.text == "Pump" && t.at.0 == x).unwrap().at.1;
+    let (in_box, on_sheet, elsewhere) = (at(0, 60.0), at(0, 200.0), at(1, 200.0));
+    // One line is 1.5 times as high as the text. In the box the tag is that of the box, on another sheet the reference is added.
+    assert!((on_sheet - in_box - 3.0).abs() < 0.02 && (elsewhere - on_sheet - 3.0).abs() < 0.02, "{in_box} {on_sheet} {elsewhere}");
+}
+
+#[test]
+fn a_page_with_a_scale_shows_texts_smaller_but_a_layout_only_nearer() {
     let text = |scale: f64, kind: Option<i64>| {
         let mut table = Table::default();
         table.add(Record { id: 1, class: 17, props: Some(vec![prop(TEXTS, Value::List(vec![(20024, 0, "Pump".into())])), shown(1, 20024, None, (30.0, 0.0))]) });
@@ -276,7 +292,8 @@ fn a_page_with_a_scale_shows_texts_smaller_but_not_a_layout() {
     assert_eq!(full.0, 80.0);
     let smaller = text(1.5, Some(3));
     assert!(smaller.0 == 70.0 && (smaller.1 * 1.5 - full.1).abs() < 0.02, "{smaller:?}");
-    assert_eq!(text(1.5, Some(LAYOUT)), full);
+    // On the layout of a panel the distance is one of the panel, the height one on paper.
+    assert_eq!(text(1.5, Some(LAYOUT)), (70.0, full.1));
 }
 
 #[test]

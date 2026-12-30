@@ -201,7 +201,6 @@ pub fn source(file: &File, name: &str) -> Source {
     w.out.format = "splan".into();
     // Each line is a pair of the drawing.
     w.out.drawn_targets = true;
-    w.out.info.insert(openecraft_core::model::ISO_TEXT_HEIGHTS.into(), "true".into());
     let arrow = Graphic::Path { points: vec![(0.0, 0.0), (1.2, -0.8), (1.2, 0.8)], closed: true, filled: true, dashed: false, width: 0.18, color: None };
     let end = Definition { key: END.into(), name: "Arrow".into(), function: Function::Interruption, graphics: vec![arrow], pins: vec![Pin::default()], ..Default::default() };
     w.out.definitions.insert(END.into(), end);

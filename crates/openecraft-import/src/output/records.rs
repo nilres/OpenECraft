@@ -71,6 +71,8 @@ impl Writer<'_> {
         for (key, field) in [("description", &mut prj.info.description), ("company", &mut prj.info.company), ("creator", &mut prj.info.creator), ("date", &mut prj.info.date), ("revision", &mut prj.info.revision)] {
             *field = info.remove(&format!("project.{key}")).unwrap_or_default();
         }
+        // The size of a text of a source is the height of its capitals.
+        info.insert(openecraft_core::model::ISO_TEXT_HEIGHTS.into(), "true".into());
         prj.info.properties = info;
         for (number, v) in &src.parts {
             prj.parts.push(record(number, v.clone())?);

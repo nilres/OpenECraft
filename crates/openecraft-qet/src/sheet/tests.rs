@@ -153,3 +153,13 @@ fn several_symbols_with_other_points_say_nothing_of_the_part() {
     assert!(src.parts["ACM.S-1"].get("functions").is_none());
     assert!(lost(&src, "part with several symbols").is_some());
 }
+
+#[test]
+fn a_table_runs_on_whatever_its_groups() {
+    let table = r#"<diagram title="Folios"><tables><graphics_table uuid="{t}" name="Folios"><model><project_data_base_model><identifier>summary</identifier></project_data_base_model></model></graphics_table></tables></diagram>"#;
+    let src = read(format!(r#"<project title="Demo" version="0.100">{table}</project>"#).as_bytes(), "x").unwrap();
+    let (project, _) = output::project(&src).unwrap();
+    // A page for every group of a table of contents would be a page for every page, its own included, without an end.
+    assert_eq!(project.report_blocks.iter().map(|b| (b.kind.as_str(), b.per_group, b.auto)).collect::<Vec<_>>(), [("table_of_contents", false, true)]);
+    assert_eq!(project.pages[0].report.as_ref().map(|r| r.block_id), Some(project.report_blocks[0].id));
+}

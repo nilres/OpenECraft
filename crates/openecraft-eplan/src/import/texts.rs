@@ -1,7 +1,7 @@
 //! Texts of functions and definition points: each shows a property of its object at a place of its own.
 
-use super::symbols::extent;
-use super::{Import, TAG, TEXTS};
+use super::symbols::{self, extent};
+use super::{Import, LAYOUT, TAG, TEXTS};
 use crate::eod::{Prop, Value};
 use crate::graphics::{Form, Placeholder, Text};
 use crate::plc::Target;
@@ -22,6 +22,11 @@ const REFERS: u16 = 0xEC57;
 const WHICH: u16 = 0xEE19;
 /// Point of the box of a device a text is placed from; without it from where the device is placed.
 const REFERENCE: u16 = 0xEE1A;
+/// Which coordinates of a text are those of the page and not measured from the object: 1 across, 2 up, 3 both.
+const ON_PAGE: u16 = 0xEE1B;
+/// Format of a text and its height there.
+const FORMAT: u16 = 0xEC59;
+const HEIGHT: u16 = 0xEE21;
 /// Value of `REFERENCE`: the connection point the text is about.
 const CONNECTION_POINT: i64 = 16;
 /// Bit of `REFERS` of the first one of a column: the others stand above it.
@@ -55,8 +60,10 @@ const PART_NUMBER: u16 = 22001;
 const PICTURE: i64 = 22045;
 /// The program itself shows these: tag, terminal, cross references and address.
 const BY_PROGRAM: [i64; 8] = [20010, 20011, 20030, 20300, 20301, 20302, 20306, 20400];
-/// These have a line also without a value.
-const ALWAYS_A_LINE: [i64; 3] = [20010, 20300, 20301];
+/// The cross reference to the main function of the device. The program shows it, so it never has a value here.
+const TO_MAIN: i64 = 20300;
+/// These have a line also without a value: the tag of a cable, and what the program shows or this import does not know.
+const ALWAYS_A_LINE: [i64; 5] = [20005, 20183, 20215, 20301, 20919];
 /// The source does not show them though they have a value.
 const NEVER: [i64; 2] = [20308, 31002];
 /// The program for the symbolic address: its signs where the project does not say others.
@@ -112,6 +119,12 @@ fn measured_from(frame: Option<[f64; 4]>, reference: Option<i64>, property: Opti
     pin.filter(|_| of_pin).unwrap_or_default()
 }
 
+/// The place of a text that is `at` on the page unless its coordinates themselves are those of the page.
+fn on_page(which: Option<i64>, own: (f64, f64), at: (f64, f64)) -> (f64, f64) {
+    let which = which.unwrap_or_default();
+    (if which & 1 != 0 { own.0 } else { at.0 }, if which & 2 != 0 { own.1 } else { at.1 })
+}
+
 /// `=A.B+O-G:1` with other signs; `None` for a tag of another structure: how the source writes it is not known.
 fn with_signs(tag: &str, signs: &BTreeMap<&str, String>) -> Option<String> {
     let plain = |t: &str, not: &str| !t.is_empty() && !t.contains(|c| not.contains(c));
@@ -140,7 +153,9 @@ fn is_part_field(property: i64) -> bool {
 }
 
 impl<'p> Texts<'p> {
-    fn read(p: &'p [Prop], placeholder: impl Fn(&[Prop]) -> Placeholder, enlarged: f64) -> Texts<'p> {
+    /// `panel`: how much smaller than the panel its layout is drawn, 1 on other pages. There only a height of its own in
+    /// a column that has its place on the page is as large as the panel, others and that of a layer are heights on paper.
+    fn read(p: &'p [Prop], placeholder: impl Fn(&[Prop]) -> Placeholder, enlarged: f64, panel: f64) -> Texts<'p> {
         let texts = p.iter().filter(|q| q.id == SHOWN).filter_map(|q| if let Value::Object(CLASS, o) = &q.value { Some((o.int(NUMBER)?, (placeholder(o), o.as_slice()))) } else { None });
         let all: BTreeMap<i64, (Placeholder, &[Prop])> = texts.collect();
         let (mut nth, mut count) = (HashMap::new(), HashMap::<i64, usize>::new());
@@ -151,7 +166,14 @@ impl<'p> Texts<'p> {
                 *n += 1;
             }
         }
-        Texts { all, nth, enlarged }
+        let mut texts = Texts { all, nth, enlarged };
+        let on_page = |texts: &Texts, n: i64| texts.column(n).last().is_some_and(|first| texts.all[first].1.int(ON_PAGE).unwrap_or_default() != 0);
+        let own_height = |p: &[Prop]| p.iter().any(|q| q.id == FORMAT && matches!(&q.value, Value::Object(_, f) if f.float(HEIGHT).is_some_and(|h| h != 0.0)));
+        let large: Vec<i64> = texts.all.iter().filter(|(&n, t)| panel != 1.0 && own_height(t.1) && on_page(&texts, n)).map(|(&n, _)| n).collect();
+        for n in large {
+            texts.all.entry(n).and_modify(|t| t.0.height /= panel);
+        }
+        texts
     }
 
     fn below(&self, number: i64) -> Option<i64> {
@@ -190,7 +212,12 @@ impl<'p> Texts<'p> {
         let upwards = first.1.int(REFERS).unwrap_or_default() & UPWARDS != 0;
         let extent = |n: i64| extent(self.all[&n].0.anchor, self.all[&n].0.height * self.enlarged, lines(n));
         let (x, y) = own(&first.0, first.1);
-        let moved: f64 = column.windows(2).map(|c| (extent(c[0]), extent(c[1]))).map(|(own, other)| if upwards { other.0 + own.1 } else { -other.1 - own.0 }).sum();
+        // The first text to be seen takes the place where the column begins, on the side its first entry has.
+        let seen = column.iter().rposition(|&n| lines(n) > 0).unwrap_or_default();
+        let moved: f64 = column[..=seen].windows(2).map(|c| (extent(c[0]), extent(c[1]))).map(|(own, other)| if upwards { other.0 + own.1 } else { -other.1 - own.0 }).sum();
+        let begin = column[seen];
+        let of_first = symbols::extent(first.0.anchor, self.all[&begin].0.height * self.enlarged, lines(begin));
+        let moved = moved + of_first.0 - extent(begin).0;
         let (sin, cos) = first.0.angle.sin_cos();
         (x - moved * sin, y + moved * cos)
     }
@@ -434,7 +461,7 @@ impl<'a> Import<'a> {
         functions.sort_by_key(|f| f.0);
         for (id, f) in functions {
             let (Some(pos), Some(&sheet)) = (f.pos, f.page.and_then(|p| self.sheets.get(&p))) else { continue };
-            let texts = Texts::read(self.function_props(id), |p| self.placeholder(p, f.page), self.enlarged());
+            let texts = Texts::read(self.function_props(id), |p| self.placeholder(p, f.page), self.enlarged(), self.panel_scale(f.page));
             if texts.all.is_empty() {
                 continue;
             }
@@ -442,15 +469,20 @@ impl<'a> Import<'a> {
                 let value = t.property.map(|property| self.shown_value(id, f, (property, t.index), texts.nth.get(&n).copied().unwrap_or_default(), &shared, &mut paths));
                 (n, value.unwrap_or_else(|| Ok(String::new())))
             }).collect();
-            let lines = |n: i64| match &values[&n] {
-                Ok(v) if !v.is_empty() => v.lines().count(),
-                _ => usize::from(texts.all[&n].0.property.is_some_and(|p| ALWAYS_A_LINE.contains(&p))),
+            // A tag has its line where the sheet shows it, a cross reference where the main function is on another sheet.
+            let hides_tag = self.placed.get(&format!("F{id}")).is_some_and(|&(s, i)| self.out.definitions[&self.out.pages[s].placements[i].definition].show_tag == Some(false));
+            let elsewhere = shared.main.get(f.tag.as_str()).is_some_and(|&m| m != id && self.project.functions.get(m).is_some_and(|m| m.page.is_some() && m.page != f.page));
+            let lines = |n: i64| match (texts.all[&n].0.property, &values[&n]) {
+                (Some(TAG_SHOWN), Ok(v)) => usize::from(!v.is_empty() && !hides_tag),
+                (Some(TO_MAIN), _) => usize::from(elsewhere),
+                (_, Ok(v)) if !v.is_empty() => v.lines().count(),
+                (property, _) => usize::from(property.is_some_and(|p| ALWAYS_A_LINE.contains(&p))),
             };
             let pins: Vec<(f64, f64)> = self.placed.get(&format!("F{id}")).map(|&(s, i)| self.out.definitions[&self.out.pages[s].placements[i].definition].pins.iter().map(|p| p.at).collect()).unwrap_or_default();
             let own = |t: &Placeholder, p: &[Prop]| {
                 let pin = usize::try_from(t.index - 1).ok().and_then(|i| pins.get(i)).map(|p| (p.0, -p.1));
                 let from = measured_from(f.frame, p.int(REFERENCE), t.property, pin);
-                (pos.0 + from.0 + t.pos.0, pos.1 + from.1 + t.pos.1)
+                on_page(p.int(ON_PAGE), t.pos, (pos.0 + from.0 + t.pos.0, pos.1 + from.1 + t.pos.1))
             };
             let twice: HashSet<(Option<i64>, i64)> = texts.all.values().filter(|t| t.1.int(WHICH) == Some(2)).map(|t| (t.0.property, t.0.index)).collect();
             let height = self.sheet_height(f.page);
@@ -490,12 +522,16 @@ impl<'a> Import<'a> {
 
     /// A place for a text as the page shows it.
     fn placeholder(&self, p: &[Prop], page: Option<u32>) -> Placeholder {
-        let (t, scale) = (self.graphics.placeholder(p), self.drawn_scale(page));
-        Placeholder { pos: (t.pos.0 / scale, t.pos.1 / scale), height: t.height / scale, ..t }
+        let (t, scale) = (self.graphics.placeholder(p), page.and_then(|id| self.project.pages.get(id)).map_or(1.0, |p| p.scale));
+        Placeholder { pos: (t.pos.0 / scale, t.pos.1 / scale), height: t.height / self.drawn_scale(page), ..t }
+    }
+
+    fn panel_scale(&self, page: Option<u32>) -> f64 {
+        page.and_then(|id| self.project.pages.get(id)).filter(|p| p.kind == Some(LAYOUT)).map_or(1.0, |p| p.scale)
     }
 
     fn put(&mut self, sheet: usize, t: &Placeholder, (anchor, angle): (i64, f64), pos: (f64, f64), text: String, height: f64) {
-        let text = self.text(&Text { pos, text, height: t.height, angle, anchor, color: None, bold: false, italic: false, of: None }, height);
+        let text = self.text(&Text { pos, text, height: t.height, on_paper: false, angle, anchor, color: None, bold: false, italic: false, of: None }, height);
         self.out.pages[sheet].texts.push(text);
     }
 
@@ -506,7 +542,7 @@ impl<'a> Import<'a> {
         for (id, point) in points {
             let (Some(pos), Some(&sheet)) = (point.pos, point.page.and_then(|p| self.sheets.get(&p))) else { continue };
             let props = self.project.tables.get("Potential").and_then(|t| t.get(id)?.props.as_deref()).unwrap_or_default();
-            let texts = Texts::read(props, |p| self.placeholder(p, point.page), self.enlarged());
+            let texts = Texts::read(props, |p| self.placeholder(p, point.page), self.enlarged(), self.panel_scale(point.page));
             let fields = props.fields(TEXTS);
             let value = |t: &Placeholder| match t.property {
                 Some(SECTION) => section(&fields),

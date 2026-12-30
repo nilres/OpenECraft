@@ -14,10 +14,10 @@ pub const MIRROR: u32 = 220_500;
 
 /// Size of a text to its height in the source (from the lowest to the highest letter), and how far its baseline lies
 /// above its place, measured on printed sheets.
-const SIZE: f64 = 0.8;
+const SIZE: f64 = 0.718;
 const BASELINE: f64 = 0.214;
 /// From the middle of a text to its baseline, as the program centres it.
-const MIDDLE: f64 = 0.35;
+const MIDDLE: f64 = 0.39;
 const RIGHT: u16 = 0x4000;
 const CENTRED: u16 = 0x8000;
 /// Pen that draws nothing, and brush that does not fill.

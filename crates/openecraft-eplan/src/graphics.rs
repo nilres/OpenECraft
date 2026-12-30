@@ -82,6 +82,9 @@ pub struct Text {
     pub pos: (f64, f64),
     pub text: String,
     pub height: f64,
+    /// The height is one on paper, whatever the scale of the page: that of a dimension, and of a text on one of the layers
+    /// 490 to 493, where a panel layout has the names of what is mounted.
+    pub on_paper: bool,
     /// Against the clock, in radians.
     pub angle: f64,
     /// The anchor, 1 to 15.
@@ -336,6 +339,7 @@ impl<'a> Graphics<'a> {
             pos: point(p, 0xEC55).unwrap_or_default(),
             text,
             height: f.0,
+            on_paper: matches!(p.int(0xEBFB), Some(490..=493)),
             angle: f.1,
             anchor: f.2,
             color: self.color(format.int(0xEE24), p.int(0xEBFB)),
@@ -390,7 +394,7 @@ impl<'a> Graphics<'a> {
         let style = self.style(p);
         out.items.extend([[a, c], [b, d], [c, d]].map(|l| Item::Shape(Shape::Line(l), style)));
         let anchor = object(p, 0xF112).and_then(|f| f.int(0xEE26)).filter(|a| *a != 0).unwrap_or(8);
-        out.items.push(Item::Text(Text { pos, text: text.replace('.', ","), height: 2.5, angle: along(c, d), anchor, color: style.color, bold: false, italic: false, of: None }));
+        out.items.push(Item::Text(Text { pos, text: text.replace('.', ","), height: self.format(p).0, on_paper: true, angle: along(c, d), anchor, color: style.color, bold: false, italic: false, of: None }));
     }
 
     fn picture(&self, p: &[Prop], out: &mut Drawing) {
@@ -510,7 +514,7 @@ impl Item {
             Item::Shape(Shape::Line(l), s) => Item::Shape(Shape::Line(l.map(to)), s),
             Item::Shape(Shape::Path(l, closed), s) => Item::Shape(Shape::Path(l.into_iter().map(to).collect(), closed), s),
             Item::Shape(Shape::Arc { center, radius, from, to: end }, s) => Item::Shape(Shape::Arc { center: to(center), radius: radius / scale, from, to: end }, s),
-            Item::Text(t) => Item::Text(Text { pos: to(t.pos), height: t.height / scale, ..t }),
+            Item::Text(t) => Item::Text(Text { pos: to(t.pos), height: if t.on_paper { t.height } else { t.height / scale }, ..t }),
             Item::Picture(corners, file) => Item::Picture(corners.map(to), file),
         }
     }

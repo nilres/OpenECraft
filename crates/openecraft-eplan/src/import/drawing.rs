@@ -77,7 +77,7 @@ fn shown(p: &Placeholder) -> Option<Shown> {
 }
 
 fn text_at(p: &Placeholder, text: String) -> Text {
-    Text { pos: p.pos, text, height: p.height, angle: p.angle, anchor: p.anchor, color: None, bold: false, italic: false, of: None }
+    Text { pos: p.pos, text, height: p.height, on_paper: false, angle: p.angle, anchor: p.anchor, color: None, bold: false, italic: false, of: None }
 }
 
 /// The number of a property of a frame, if it is one in this range.

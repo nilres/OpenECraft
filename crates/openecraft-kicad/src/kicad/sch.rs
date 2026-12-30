@@ -523,8 +523,6 @@ pub fn source(files: &[(String, String)], root: Option<&str>, name: &str) -> Res
     let sheets = files.sheets();
     let nets = Nets::of(&files, &sheets.all);
     let mut w = Writer { files: &files, nets, out: Source { name: name.into(), format: "kicad".into(), ..Default::default() }, keys: HashMap::new(), ids: HashSet::new(), main: HashSet::new(), supplied: HashSet::new(), labels: Vec::new(), report: Vec::new() };
-    // The font size of KiCad is the height of the capitals.
-    w.out.info.insert(openecraft_core::model::ISO_TEXT_HEIGHTS.into(), "true".into());
     if let Some(block) = sheets.all[0].tree.child("title_block") {
         for (of, to) in [("title", "title"), ("rev", "revision"), ("date", "date"), ("company", "company")] {
             if let Some(v) = block.value(of) {

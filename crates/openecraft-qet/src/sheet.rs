@@ -225,7 +225,7 @@ impl Reader<'_> {
                     name = format!("{base} ({n})");
                     n += 1;
                 }
-                self.out.report_blocks.push(json!({ "name": name, "kind": kind, "function": out.function, "location": out.location, "auto": true }));
+                self.out.report_blocks.push(json!({ "name": name, "kind": kind, "function": out.function, "location": out.location, "per_group": false, "auto": true }));
                 self.tables.insert(head, name.clone());
                 name
             }

@@ -239,7 +239,6 @@ impl Writer {
         for size in sizes.chain(self.out.pages.iter_mut().flat_map(|p| &mut p.texts).map(|t| &mut t.size)) {
             *size = r2(*size * scale).max(0.1);
         }
-        self.out.info.insert(openecraft_core::model::ISO_TEXT_HEIGHTS.into(), "true".into());
     }
 
     /// The linked drawings, whose texts are heights of capitals already.

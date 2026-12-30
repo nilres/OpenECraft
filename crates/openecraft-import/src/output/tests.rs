@@ -126,3 +126,8 @@ fn a_page_without_a_frame_gets_a_sheet_its_drawing_fits_on() {
     assert!(prj.forms.frames.iter().any(|f| f.name == "Sheet 594 x 420" && !f.visible));
     assert!(prj.marking.device_material.is_empty());
 }
+
+#[test]
+fn the_sizes_of_texts_are_heights_of_the_capitals() {
+    assert!(openecraft_core::text_sizes::is_iso(&project(&source()).unwrap().0));
+}
