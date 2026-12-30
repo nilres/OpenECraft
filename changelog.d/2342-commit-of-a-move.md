@@ -1,0 +1,1 @@
+- **Moving a symbol with its wires in large projects:** letting go of the symbol no longer makes the window wait for a search of the whole project. Undo and redo of such a move are faster too.

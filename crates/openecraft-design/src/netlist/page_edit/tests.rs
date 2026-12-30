@@ -164,10 +164,42 @@ fn an_edit_of_a_core_row_end_a_potential_or_a_pre_planned_point_is_seen() {
     assert!(same_cores(&rowed, &[], far));
     assert!(!same_cores(&rowed, &[end], far));
     // A pre-planned point added.
+    let ends = [prj.pages[0].symbols[0].id, prj.pages[0].symbols[2].id].map(|id| Some(crate::model::connection::PinKey(id, 0)));
     assert!(!same_cores(&prj, &[], |now| {
         let id = now.new_id();
-        now.pages[0].conn_defs.push(crate::model::ConnDef { id, ..Default::default() });
+        now.pages[0].conn_defs.push(ConnDef { id, from: ends[0], to: ends[1], ..Default::default() });
     }));
+}
+
+#[test]
+fn a_definition_point_on_a_wire_joins_nothing() {
+    let mut prj = project();
+    let (id, line) = (prj.new_id(), prj.pages[0].wires[0].id);
+    prj.pages[0].conn_defs.push(ConnDef { id, line, pos: p(100.0, 66.0), t: 0.5, number: "7".into(), ..Default::default() });
+    // It goes with its wire, gets another number, goes.
+    assert!(same_cores(&prj, &[], |now| {
+        move_second(now, 150.0);
+        now.pages[0].conn_defs[0].pos.x = 105.0;
+    }));
+    assert!(same_cores(&prj, &[], |now| now.pages[0].conn_defs[0].number = "8".into()));
+    assert!(same_cores(&prj, &[], |now| now.pages[0].conn_defs.clear()));
+}
+
+#[test]
+fn a_junction_moved_is_seen_where_the_wires_of_a_cable_are_traced() {
+    let junction = |kind| {
+        let mut prj = project();
+        prj.pages[0].junctions.push(crate::model::Junction { id: 900, pos: p(300.0, 30.0), kind, ..Default::default() });
+        prj
+    };
+    let moved = |now: &mut Project| now.pages[0].junctions[0].pos.x = 310.0;
+    // A corner is wired into only; a T-junction leads the wires of the page.
+    assert!(same_cores(&junction(crate::model::JunctionKind::Corner), &[], moved));
+    let mut tee = junction(crate::model::JunctionKind::Tee);
+    assert!(!same_cores(&tee, &[], moved));
+    // No cable on the page.
+    tee.pages[0].wires.iter_mut().for_each(|w| w.set_cable(""));
+    assert!(same_cores(&tee, &[], moved));
 }
 
 /// Wherever the scan of a page joins a core to a potential or an interruption point, the walk from the cores finds it:

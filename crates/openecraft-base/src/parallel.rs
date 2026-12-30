@@ -1,5 +1,8 @@
 //! Work spread over the threads of the machine (one in the browser): two tasks at once,
-//! a function over many items. Generated texts keep the language of the calling thread.
+//! a function over many items. Generated texts keep the language of the calling thread, and the work belongs to the run
+//! that thread works for ([`crate::cancel`]).
+
+use crate::cancel;
 
 /// Number of threads work may be spread over: 1 where the platform has none (browser).
 pub fn threads() -> usize {
@@ -7,16 +10,19 @@ pub fn threads() -> usize {
 }
 
 /// Runs `a` and `b`, on two threads where the platform has them. The language of
-/// generated texts carries over to the other thread.
+/// generated texts and the run a check belongs to carry over to the other thread.
 pub fn join<A: Send, B: Send>(a: impl FnOnce() -> A + Send, b: impl FnOnce() -> B + Send) -> (A, B) {
     if threads() < 2 {
         return (a(), b());
     }
-    let lang = openecraft_i18n::lang();
+    let (lang, run) = (openecraft_i18n::lang(), cancel::hand_over());
     std::thread::scope(|s| {
-        let a = s.spawn(move || openecraft_i18n::with_lang(lang, a));
+        // SAFETY: the scope waits for the thread.
+        let a = s.spawn(move || unsafe { run.run(|| openecraft_i18n::with_lang(lang, a)) });
         let b = b();
-        (a.join().unwrap_or_else(|e| std::panic::resume_unwind(e)), b)
+        let (a, seen) = a.join().unwrap_or_else(|e| std::panic::resume_unwind(e));
+        cancel::told(seen);
+        (a, b)
     })
 }
 
@@ -32,25 +38,27 @@ pub fn par_map_n<T: Sync, R: Send>(items: &[T], threads: usize, f: impl Fn(&T) -
     if n < 2 {
         return items.iter().map(f).collect();
     }
-    let lang = openecraft_i18n::lang();
+    let (lang, run) = (openecraft_i18n::lang(), cancel::hand_over());
     let next = std::sync::atomic::AtomicUsize::new(0);
+    let work = || {
+        let mut out = Vec::new();
+        loop {
+            let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let Some(item) = items.get(i) else { break };
+            out.push((i, f(item)));
+        }
+        out
+    };
     let mut done: Vec<(usize, R)> = std::thread::scope(|s| {
-        let workers: Vec<_> = (0..n)
-            .map(|_| {
-                s.spawn(|| {
-                    openecraft_i18n::with_lang(lang, || {
-                        let mut out = Vec::new();
-                        loop {
-                            let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                            let Some(item) = items.get(i) else { break };
-                            out.push((i, f(item)));
-                        }
-                        out
-                    })
-                })
-            })
-            .collect();
-        workers.into_iter().flat_map(|w| w.join().unwrap_or_else(|e| std::panic::resume_unwind(e))).collect()
+        // SAFETY: the scope waits for the threads.
+        let workers: Vec<_> = (0..n).map(|_| s.spawn(|| unsafe { run.run(|| openecraft_i18n::with_lang(lang, work)) })).collect();
+        let mut done = Vec::with_capacity(items.len());
+        for w in workers {
+            let (part, seen) = w.join().unwrap_or_else(|e| std::panic::resume_unwind(e));
+            cancel::told(seen);
+            done.extend(part);
+        }
+        done
     });
     done.sort_by_key(|(i, _)| *i);
     done.into_iter().map(|(_, r)| r).collect()
