@@ -1402,7 +1402,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	プロジェクト内
 In the structure of the current page	現在のページの構造内
 Include manually set numbers	手動で設定した番号を含める
-Incoming point	入力点
 Increment	増分
 Index	インデックス
 Indices	インデックス
@@ -3055,7 +3054,6 @@ Test connection	接続をテスト
 Test joints	試験用接続端子
 Text contrast	文字のコントラスト
 Text height	文字高さ
-Text of a line	1行のテキスト
 Text of the heading or of the sums	見出しまたは合計のテキスト
 Text offset	テキストのオフセット
 Text size	テキストサイズ

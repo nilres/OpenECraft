@@ -1443,7 +1443,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	I projektet
 In the structure of the current page	I den aktuella sidans struktur
 Include manually set numbers	Inkludera manuellt angivna nummer
-Incoming point	Inkommande punkt
 Increment	Steglängd
 Index	Index
 Indices	Index
@@ -3160,7 +3159,6 @@ Test connection	Testa anslutning
 Test joints	Provklämmor
 Text contrast	Textkontrast
 Text height	Texthöjd
-Text of a line	Text för en rad
 Text of the heading or of the sums	Text för rubriken eller summorna
 Text offset	Textförskjutning
 Text size	Textstorlek

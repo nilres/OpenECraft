@@ -1443,7 +1443,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	V projektu
 In the structure of the current page	Ve struktuře aktuální stránky
 Include manually set numbers	Zahrnout ručně zadaná čísla
-Incoming point	Příchozí bod
 Increment	Krok
 Index	Index
 Indices	Indexy
@@ -3160,7 +3159,6 @@ Test connection	Otestovat připojení
 Test joints	Zkušební svorky
 Text contrast	Kontrast textu
 Text height	Výška textu
-Text of a line	Text řádku
 Text of the heading or of the sums	Text nadpisu nebo součtů
 Text offset	Posun textu
 Text size	Velikost textu

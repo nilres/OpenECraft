@@ -1444,7 +1444,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	W projekcie
 In the structure of the current page	W strukturze bieżącej strony
 Include manually set numbers	Uwzględnij numery ustawione ręcznie
-Incoming point	Punkt wchodzący
 Increment	Przyrost
 Index	Indeks
 Indices	Indeksy
@@ -3161,7 +3160,6 @@ Test connection	Testuj połączenie
 Test joints	Złącza kontrolne
 Text contrast	Kontrast tekstu
 Text height	Wysokość tekstu
-Text of a line	Tekst wiersza
 Text of the heading or of the sums	Tekst nagłówka lub sum
 Text offset	Przesunięcie tekstu
 Text size	Rozmiar tekstu

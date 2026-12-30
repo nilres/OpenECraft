@@ -1457,7 +1457,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	Projede
 In the structure of the current page	Geçerli sayfanın yapısında
 Include manually set numbers	Manuel olarak ayarlanan numaraları dahil et
-Incoming point	Gelen nokta
 Increment	Artış
 Index	Dizin
 Indices	İndeksler
@@ -3183,7 +3182,6 @@ Test connection	Bağlantıyı test et
 Test joints	Ölçü klemensleri
 Text contrast	Metin kontrastı
 Text height	Metin yüksekliği
-Text of a line	Bir satırın metni
 Text of the heading or of the sums	Başlığın veya toplamların metni
 Text offset	Metin kaydırması
 Text size	Metin boyutu
