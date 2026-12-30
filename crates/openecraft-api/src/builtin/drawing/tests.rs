@@ -5181,3 +5181,12 @@ fn the_parts_that_name_a_symbol_are_told_when_it_is_retired_or_deleted_and_stay(
     assert_eq!(run(&mut s, "delete_symbol_definition", json!({ "symbol": "user:a" })).unwrap()["parts"], named);
     assert!(s.project().unwrap().symbols.is_empty() && s.project().unwrap().parts[0] == part);
 }
+
+/// A connection can go on over other pages: its wires there take the values of the points in the same step, and undo takes them back.
+#[test]
+fn a_line_of_definition_points_reaches_the_wires_on_other_pages() {
+    let (p, prj) = setup();
+    let after = step(&p, &prj, "place_definition_points", json!({ "page": "3", "points": [[0, 100], [400, 100]], "color": "VT" }), true, &[]);
+    let there = prj.pages.iter().zip(&after.pages).filter(|(old, new)| old != new).map(|(old, _)| old.name.as_str()).collect::<Vec<_>>();
+    assert!(there.contains(&"3") && there.len() > 1, "{there:?}");
+}
