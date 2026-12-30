@@ -138,7 +138,13 @@ pub fn set_part(prj: &mut Project, objects: &[Object], part: Part, value: &str) 
     // A function whose device is renamed here has the new tag then.
     let (functions, others): (Vec<&Object>, Vec<&Object>) = objects.iter().partition(|o| matches!(o, Object::Function(_)));
     let mut changed = 0;
+    let mut done: Vec<&Object> = Vec::new();
     for object in others.into_iter().chain(functions) {
+        // Named twice, it has its new tag already.
+        if done.contains(&object) {
+            continue;
+        }
+        done.push(object);
         let old = tag_text(prj, object).ok_or_else(|| tr_fmt!("{} has no device tag", object.title(prj)))?.to_string();
         let mut form = TagForm::of(&old);
         if part.get(&form) == value {
