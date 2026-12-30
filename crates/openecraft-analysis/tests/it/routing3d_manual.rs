@@ -1028,6 +1028,23 @@ fn wires_laid_by_hand_in_one_duct_keep_their_lanes_when_one_of_them_goes() {
     }
 }
 
+/// What is told to lie outside of the cable ducts is of the lane a wire lies on, not of the way it had before it gave way to the others.
+#[test]
+fn a_wire_that_gave_way_tells_the_free_length_of_its_lane() {
+    let mut prj = demo_project();
+    let keys = ["-X1:PE|-T1:PE", "-Q1:1|-F1:1", "-F1:2|-T1:L"];
+    for key in keys {
+        led_through(&mut prj, key, &[(20.0, 330.0)]);
+    }
+    let an = Analysis::build(&prj);
+    manual::remember(&mut prj, &an.routing);
+    let now = Analysis::build(&prj);
+    for key in keys {
+        let (was, is) = (an.routing.item(key).unwrap(), now.routing.item(key).unwrap());
+        assert!(is.points == was.points && (is.free - was.free).abs() < 0.1, "{key}: {} {}", was.free, is.free);
+    }
+}
+
 /// Two wires laid by hand straight through one slot on either side of a cable duct give way to each other only as far as the
 /// slot is wide, not into its fingers.
 #[test]

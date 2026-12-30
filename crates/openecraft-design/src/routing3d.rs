@@ -2547,15 +2547,15 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 let lane = bundles::on_free_lanes(&points, &before, &grid::corner_radii(&points, radius), job.diameter / 2.0, &lain, &space.channels(), &clear)?;
                 Some(lane.0).filter(|l| clear(l, [true; 2]))
             });
-            let (points, cells) = match aside {
+            let (points, cells, free) = match aside {
                 Some(lane) => {
                     for (_, q) in passed.iter_mut().filter(|q| dist(manual::nearest_on(&points, q.1), q.1) < 1.0) {
                         *q = manual::nearest_on(&lane, *q);
                     }
-                    let cells = space.cells_along(&lane);
-                    (lane, cells)
+                    let w = space.way_along(lane, &req);
+                    (w.points, w.cells, w.free)
                 }
-                None => (points, cells),
+                None => (points, cells, free),
             };
             if hand.is_some() {
                 if let Some(r) = told.tighter {
