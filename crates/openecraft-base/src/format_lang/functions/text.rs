@@ -168,7 +168,7 @@ fn split(a: &[Value]) -> Result<Value, String> {
 
 /// Whether the text matches the pattern, in which `*` stands for any characters (also none)
 /// and `?` for one character. It walks the text once, going back only to the last `*`.
-fn wildcard(text: &str, pattern: &str) -> bool {
+pub fn wildcard(text: &str, pattern: &str) -> bool {
     let (t, p): (Vec<char>, Vec<char>) = (text.chars().collect(), pattern.chars().collect());
     let (mut i, mut j, mut star, mut mark) = (0, 0, None, 0);
     while i < t.len() {

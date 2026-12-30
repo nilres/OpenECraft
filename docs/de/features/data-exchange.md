@@ -16,7 +16,8 @@ einem gewählten Zoom öffnen (`zoom`: `page` oder ein Prozentwert), und Lesezei
 Sprache, jede Sprache mit eigenen Lesezeichen), auf Wunsch mit einer Seite je Betriebsmittel hinter den Zeichnungen
 (`device_pages`: seine Eigenschaften, seine Artikel und ein Link zu jeder Stelle, an der es gezeichnet ist; seine
 Hauptfunktion in der Zeichnung führt dorthin; `device_filter` nimmt nur die Betriebsmittel mit passendem Kennzeichen, z. B.
-`*-K*, =A1*`), auf Wunsch mit Links durch alle Stellen eines Betriebsmittels (`jump_chain`: ein Klick auf das linke Drittel
+`*-K*, =A1*`; `device_areas` wählt ihre Abschnitte und deren Reihenfolge, `device_properties` und `part_properties` die
+Eigenschaften darin, auf Wunsch jede unter eigenem Namen, z. B. `device.description=Zweck; device.width`), auf Wunsch mit Links durch alle Stellen eines Betriebsmittels (`jump_chain`: ein Klick auf das linke Drittel
 eines Symbols führt zur nächsten Stelle, auf das rechte zur vorherigen, in der Mitte zur Hauptfunktion), auf Wunsch schreibgeschützt
 (`read_only`: Leseprogramme lehnen Änderungen und Kommentare ab, eine Regel und kein Schloss) oder mit einem Passwort zum
 Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf) oder für die
@@ -338,6 +339,7 @@ Kabeln, während die Potenziale in einem späteren Schritt folgen.
 | Funktionsplatzierung | ein eigenes Symbol, mit dem Symbol gezeichnet, das der Export definiert, und mit der Bezeichnung seines Geräts (`-K11`) als Kennzeichen, davor die `=`- und `+`-Texte des Strukturkastens, in dem sein Platz liegt (`=A+B-K11`); dieselbe Bezeichnung auf zwei Seiten ist ein Gerät, seine erste Funktion die Hauptfunktion, die anderen Hilfsfunktionen; eine Funktion ohne nummerierte Bezeichnung hat kein Kennzeichen |
 | Auf der Seite gezeichnete Linien, Polygone, Kreise und Texte | Linien, Polygone, Kreise und Texte der Seite |
 | Kabeldefinitionslinie (eine `SPECIAL/4`-Funktion mit einer Linie über Leitungen) | eine Kabeldefinition: die gekreuzten Leitungen werden Adern ihres Kabels, das seine Bezeichnung nennt (`-W1`) und die `=`- und `+`-Texte des Strukturkastens erhält, in dem seine Linie liegt; eine Linie ohne Länge bleibt eine Verbindungsmarke; ein Kabel, das auf einer weiteren Seite gezeichnet ist, behält die Adern des ersten und bekommt eine für jede Leitung, die ihm noch fehlt; ein Verbindungsdefinitionspunkt, an dem die Linie eine Leitung kreuzt, gibt der Ader ihre Nummer oder Farbe; das Kabel übernimmt Artikel und Querschnitt der Linie und die freien Adern des Artikels |
+| Verbindungsdefinitionspunkt auf einer Leitung | ein Verbindungsdefinitionspunkt: seine Leitung erhält die Farbe, den Querschnitt, den Typ, die Länge und den Artikel, die er nennt, und seine Bezeichnung; ein Querschnitt in einer anderen Einheit als mm² behält die bloße Zahl der Datei |
 | Objekt-ID einer Seite, einer platzierten Funktion oder einer Kabeldefinitionslinie (`A1`) | ein Fremdschlüssel des Systems `eplan` |
 | Übersichts-, Kabelübersichts-, Aufbau- und Modellansichtsseiten | ausgelassen: der Export enthält keine Zeichnung der Übersichtsseiten, sie werden aus dem Projekt erzeugt; der Aufbau folgt in einem späteren Schritt |
 

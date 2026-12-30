@@ -33,6 +33,7 @@ mod cable_selection_ui;
 mod cablegen_ui;
 mod cables_ui;
 mod cable_rename;
+mod page_rename_ui;
 mod replace_symbol;
 mod format_ui;
 mod released_ui;
@@ -209,6 +210,7 @@ pub struct App {
     /// The dialog for new devices without a symbol.
     new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     rename_cable: Option<cable_rename::Draft>,
+    rename_pages: Option<openecraft_panes::app::page_rename_ui::Draft>,
     /// The dialog with the function texts of a device.
     function_texts: Option<function_texts_ui::Draft>,
     /// The dialog with the parts of a tag.
@@ -800,6 +802,7 @@ impl App {
             device_merge: Default::default(),
             new_device: None,
             rename_cable: None,
+            rename_pages: None,
             function_texts: None,
             tag_parts: None,
             cable_gen: Default::default(),

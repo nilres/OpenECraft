@@ -96,6 +96,7 @@ pub fn builtin() -> Vec<Check> {
         reading("cable_cores", tr_const!("Cable cores and shields"), &[Area::Pages, Area::Rest, Area::Open, Area::Connections], |prj, rd| check_cable_cores(prj, rd.open(), rd.connections())).explained(tr_const!("The core table of a cable does not fit the cable or the schematic: data for a core the cable does not have, a core that carries a connection no longer drawn, or a connection carried by several cores. Fix: assign the cores of the cable again, or remove the core or shield that is left over.")),
         reading("core_count_mismatch", tr_const!("Cores against the cable part"), &[Area::Rest], |prj, _| check_core_count(prj)).explained(tr_const!("The cable has another number of cores than its part names: a core was added or removed by hand, or the part was changed in the parts database. Fix: select the part again (select_line or apply_cable_part), or correct the cores of the cable.")),
         reading("cable_voltage", tr_const!("Rated voltage of cables"), &[Area::Pages, Area::Rest, Area::Connections], |prj, rd| openecraft_core::cable_voltage::problems(prj, rd.connections())).explained(tr_const!("A cable carries a potential of a higher voltage than it is rated for. The rated voltage is that entered at the cable, else that of its part. Fix: choose a cable for the voltage, correct its rated voltage or that of the potential; where data is missing, enter it.")),
+        reading("alternative_cross_section", tr_const!("Alternative cross-section of cables"), &[Area::Rest], |prj, _| openecraft_core::second_cross_section::problems(prj)).explained(tr_const!("The alternative cross-section of a cable is more than one AWG size away from its cross-section, so one of the two is wrong. The calculations and the choice of parts take the cross-section. Fix: correct the wrong one, or clear the alternative cross-section.")),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| check_orphan_points(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
         reading("connection_symbols", tr_const!("Connection symbols"), &[Area::Pages, Area::Rest, Area::Open], |prj, rd| openecraft_core::netlist::junctions::problems(prj, rd.open())).explained(tr_const!("A T-junction, corner, crossing or bridge does not fit the wires at it, lies on another one, or leads the connection in a loop. Its direction is then not used. Fix: turn or move the symbol so that each of its arms meets a wire, or delete it.")),
         reading("continuous_connections", tr_const!("Continuous connections of splices"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::netlist::junctions::idle_passages(prj)).explained(tr_const!("A pair of the continuous connections of a splice has no effect, so its wires end at the splice instead of running through it: the splice has no connection point of that designation, a point is in two pairs, or the device is no splice. Fix: write each pair with the designations of two connection points of the splice, such as 1:2, or delete it.")),
@@ -1346,8 +1347,8 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
 
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
 /// not drawn, a connection carried by two cores, a core of a hose or pipe line on an electrical connection or of
-/// another line on a hose, a group shield over a core the cable lacks, and a connection on a core of another pair than its
-/// definition point names.
+/// another line on a hose, a group shield over a core the cable lacks, a drawn shield that does not fit its cable, and a
+/// connection on a core of another pair than its definition point names.
 fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
     // The hoses only where a line is one: they cost a walk of every fluid net.
@@ -1384,6 +1385,7 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
             }
         }
     }
+    v.extend(openecraft_core::shield_symbol::problems(prj, connections));
     if prj.pages.iter().any(|pg| pg.conn_defs.iter().any(|c| !c.pair.is_empty())) {
         for c in connections.iter().filter(|c| !c.core.is_empty() && c.joint.is_empty()) {
             let asked = openecraft_core::core_rules::pair_asked(prj, c);
