@@ -2385,6 +2385,7 @@ Macro {} saved	Makro {} gespeichert	Macro {} enregistrée	Macro {} guardada
 Macros (JSON, EMA, EDZ)	Makros (JSON, EMA, EDZ)	Macros (JSON, EMA, EDZ)	Macros (JSON, EMA, EDZ)
 Macros ({})	Makros ({})	Macros ({})	Macros ({})
 Macros inserted from now on are recorded as macro boxes.	Ab jetzt eingefügte Makros werden als Makrokästen erfasst.	Les macros insérées désormais sont enregistrées comme boîtes de macro.	Las macros insertadas a partir de ahora se registran como cajas de macro.
+Macros not read ({})	Nicht gelesene Makros ({})	Macros non lues ({})	Macros no leídas ({})
 Macros placed on the pages (not printed)	Auf den Seiten platzierte Makros (nicht gedruckt)	Macros placées sur les pages (non imprimées)	Macros colocadas en las páginas (no se imprimen)
 Macro…	Makro…	Macro…	Macro…
 Made the pull request #{}	Pull Request #{} erstellt	Pull request n° {} créée	Pull request n.º {} creado
@@ -3661,6 +3662,7 @@ Report page	Berichtsseite	Page de rapport	Página de informe
 Report with all harness wires	Bericht mit allen Kabelbaum-Leitungen	Rapport avec tous les fils du faisceau	Informe con todos los hilos del mazo
 Reports, the bill of materials and exports take the prices from the list of this currency; empty: each part in its own. Prices are never converted: a part without a price in this currency is shown with ?.	Auswertungen, die Stückliste und Exporte nehmen die Preise aus der Liste dieser Währung; leer: jeder Artikel in seiner eigenen. Preise werden nie umgerechnet: Ein Artikel ohne Preis in dieser Währung wird mit ? gezeigt.	Les rapports, la nomenclature et les exports prennent les prix de la liste de cette devise ; vide : chaque article dans la sienne. Les prix ne sont jamais convertis : un article sans prix dans cette devise est affiché avec ?.	Los informes, la lista de materiales y las exportaciones toman los precios de la lista de esta moneda; vacío: cada artículo en la suya. Los precios nunca se convierten: un artículo sin precio en esta moneda se muestra con ?.
 Representation	Darstellung	Représentation	Representación
+Representation type {}	Darstellungsart {}	Type de représentation {}	Tipo de representación {}
 Representation {} added to macro {}	Darstellungsart {} zum Makro {} hinzugefügt	Type de représentation {} ajouté à la macro {}	Tipo de representación {} añadido a la macro {}
 Representation {} of macro {} replaced	Darstellungsart {} des Makros {} ersetzt	Type de représentation {} de la macro {} remplacé	Tipo de representación {} de la macro {} reemplazado
 Representations	Darstellungsarten	Représentations	Representaciones
@@ -4428,6 +4430,7 @@ Target folder	Zielordner	Dossier cible	Carpeta de destino
 Target languages	Zielsprachen	Langues cibles	Idiomas de destino
 Target: {}	Ziel: {}	Cible : {}	Destino: {}
 Task area on it	Sehaufgabe darauf	Zone de travail dessus	Área de tarea encima
+Technical notes of the import	Technische Hinweise des Imports	Notes techniques de l'importation	Notas técnicas de la importación
 Tell me of new releases, install them when I say so	Neue Versionen melden, erst auf meinen Wunsch installieren	Me signaler les nouvelles versions, les installer quand je le décide	Avisarme de las nuevas versiones e instalarlas cuando yo lo diga
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperaturerhöhung am Dach gegenüber der Mitte (IEC/TR 60890)	Échauffement au toit par rapport au milieu (CEI/TR 60890)	Aumento de temperatura en el techo respecto al centro (IEC/TR 60890)
 Template	Vorlage	Modèle	Plantilla
@@ -5002,6 +5005,7 @@ This project was made before text sizes were heights of the capitals (ISO 3098):
 This repository names programs itself that git can run for a commit. Nothing was committed yet:	Dieses Repository nennt selbst Programme, die git für einen Commit starten kann. Es wurde noch nichts committet:	Ce dépôt nomme lui-même des programmes que git peut lancer pour un commit. Aucun commit n'a encore été fait :	Este repositorio nombra él mismo programas que git puede ejecutar para un commit. Todavía no se hizo ningún commit:
 This repository names programs itself that git can run for this step. Nothing was changed or sent yet:	Dieses Repository nennt selbst Programme, die git für diesen Schritt ausführen kann. Noch wurde nichts geändert oder gesendet:	Ce dépôt nomme lui-même des programmes que git peut exécuter pour cette étape. Rien n'a encore été modifié ni envoyé :	Este repositorio nombra por sí mismo programas que git puede ejecutar para este paso. Aún no se ha cambiado ni enviado nada:
 This repository names programs itself that git runs for later steps, such as a commit. Nothing was set up yet:	Dieses Repository nennt selbst Programme, die git bei späteren Schritten startet, etwa bei einem Commit. Es wurde noch nichts eingerichtet:	Ce dépôt nomme lui-même des programmes que git lance lors d'étapes suivantes, comme un commit. Rien n'a encore été configuré :	Este repositorio nombra él mismo programas que git ejecuta en pasos posteriores, como un commit. Aún no se ha configurado nada:
+This representation has no drawing to place	Diese Darstellung hat keine Zeichnung zum Platzieren	Cette représentation n'a pas de dessin à placer	Esta representación no tiene ningún dibujo que colocar
 This server cannot validate a saved sign-in. Sign in with your password.	Dieser Server kann eine gespeicherte Anmeldung nicht prüfen. Melden Sie sich mit Ihrem Passwort an.	Ce serveur ne peut pas vérifier une connexion enregistrée. Connectez-vous avec votre mot de passe.	Este servidor no puede validar una sesión guardada. Inicie sesión con su contraseña.
 This stretch runs straight at any angle instead of in right angles	Dieses Teilstück läuft gerade in beliebigem Winkel statt rechtwinklig	Ce tronçon va droit sous un angle quelconque au lieu d'être à angle droit	Este tramo va recto en cualquier ángulo en vez de en ángulos rectos
 This terminal	Diese Klemme	Cette borne	Este borne
@@ -5172,6 +5176,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variable	Variable	Variable
 Variable of the program	Variable des Programms	Variable du programme	Variable del programa
 Variables	Variablen	Variables	Variables
+Variant {}	Variante {}	Variante {}	Variante {}
 Variant {} of macro {} replaced	Variante {} von Makro {} ersetzt	Variante {} de la macro {} remplacée	Variante {} de la macro {} reemplazada
 Variant {} of macro {} saved	Variante {} von Makro {} gespeichert	Variante {} de la macro {} enregistrée	Variante {} de la macro {} guardada
 Vault	Vault	Coffre	Almacén

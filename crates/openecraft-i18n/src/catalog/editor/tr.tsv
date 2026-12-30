@@ -1639,6 +1639,7 @@ Macro {} inserted as page {}	{} makrosu {} sayfası olarak eklendi
 Macro {} saved	{} makrosu kaydedildi
 Macros ({})	Makrolar ({})
 Macros inserted from now on are recorded as macro boxes.	Bundan sonra eklenen makrolar makro kutuları olarak kaydedilir.
+Macros not read ({})	Okunamayan makrolar ({})
 Macros placed on the pages (not printed)	Sayfalara yerleştirilen makrolar (yazdırılmaz)
 Macro…	Makro…
 Main earthing busbar	Ana topraklama barası
@@ -2533,6 +2534,7 @@ Report designer	Rapor tasarımcısı
 Report name (page heading)	Rapor adı (sayfa başlığı)
 Report with all harness wires	Tüm kablo demeti tellerini içeren rapor
 Representation	Gösterim
+Representation type {}	Gösterim türü {}
 Representation {} added to macro {}	{} gösterimi {} makrosuna eklendi
 Representation {} of macro {} replaced	{1} makrosunun {0} gösterimi değiştirildi
 Requester	Talep eden
@@ -3076,6 +3078,7 @@ Target folder	Hedef klasör
 Target languages	Hedef diller
 Target: {}	Hedef: {}
 Task area on it	Üzerinde görev alanı
+Technical notes of the import	İçe aktarmanın teknik notları
 Tell me of new releases, install them when I say so	Yeni sürümleri bildir, ben söyleyince yükle
 Temperature rise at the roof against the middle (IEC/TR 60890)	Tavandaki sıcaklık artışı, ortaya göre (IEC/TR 60890)
 Template	Şablon
@@ -3406,6 +3409,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Bu proje 
 This project has changed since the check	Bu proje denetimden sonra değişti
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Bu proje, {1} projesinin {0} alt projesidir ({2} tarihinde dışarı alındı). İş bittiğinde kaydedin ve ana projeye ekleyin.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Bu proje, metin boyutları büyük harf yükseklikleri olmadan önce oluşturuldu (ISO 3098): metinleri artık yaklaşık %11 daha büyük basılıyor. Metin boyutlarına ne olsun?
+This representation has no drawing to place	Bu gösterimin yerleştirilecek çizimi yok
 This value is no longer followed	Bu değer artık izlenmiyor
 This value is set by hand	Bu değer elle ayarlandı
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Bu pencere birden çok projenin panellerini gösterir: projeyi ana pencereye veya bir projenin penceresine bırakın
@@ -3521,6 +3525,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Değişken
 Variable of the program	Programın değişkeni
 Variables	Değişkenler
+Variant {}	Varyant {}
 Variant {} of macro {} replaced	{1} makrosunun {0} varyantı değiştirildi
 Variant {} of macro {} saved	{1} makrosunun {0} varyantı kaydedildi
 Vault	Vault

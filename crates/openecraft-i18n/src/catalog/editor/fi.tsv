@@ -2105,6 +2105,7 @@ Macro {} saved	Makro {} tallennettu
 Macros (JSON, EMA, EDZ)	Makrot (JSON, EMA, EDZ)
 Macros ({})	Makrot ({})
 Macros inserted from now on are recorded as macro boxes.	Tästä lähtien lisätyt makrot tallennetaan makrolaatikoina.
+Macros not read ({})	Lukematta jääneet makrot ({})
 Macros placed on the pages (not printed)	Sivuille sijoitetut makrot (ei tulosteta)
 Macro…	Makro…
 Main earthing busbar	Päämaadoituskisko
@@ -3230,6 +3231,7 @@ Report name (page heading)	Raportin nimi (sivun otsikko)
 Report page	Raporttisivu
 Report with all harness wires	Raportti kaikista johtosarjan johdoista
 Representation	Esitystapa
+Representation type {}	Esitystyyppi {}
 Representation {} added to macro {}	Esitystapa {} lisätty makroon {}
 Representation {} of macro {} replaced	Makron {1} esitystapa {0} korvattu
 Representations	Esitystavat
@@ -3898,6 +3900,7 @@ Target folder	Kohdekansio
 Target languages	Kohdekielet
 Target: {}	Kohdekansio: {}
 Task area on it	Tehtäväalue sen päällä
+Technical notes of the import	Tuonnin tekniset huomautukset
 Tell me of new releases, install them when I say so	Kerro uusista versioista, asenna ne, kun sanon
 Temperature rise at the roof against the middle (IEC/TR 60890)	Lämpötilan nousu katossa keskikohtaan verrattuna (IEC/TR 60890)
 Template	Malli
@@ -4329,6 +4332,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Tämä pr
 This project has changed since the check	Tämä projekti on muuttunut tarkistuksen jälkeen
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Tämä projekti on projektin {1} aliprojekti {0} (irrotettu {2}). Tallenna se ja liitä se pääprojektiin, kun työ on valmis.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Tämä projekti on tehty ennen kuin tekstikoot olivat versaalikorkeuksia (ISO 3098): sen tekstit tulostuvat nyt noin 11 % suurempina. Mitä sen tekstikoille tehdään?
+This representation has no drawing to place	Tällä esityksellä ei ole sijoitettavaa piirustusta
 This server cannot validate a saved sign-in. Sign in with your password.	Tämä palvelin ei voi tarkistaa tallennettua kirjautumista. Kirjaudu salasanalla.
 This value is no longer followed	Tätä arvoa ei enää seurata
 This value is set by hand	Tämä arvo on asetettu käsin
@@ -4476,6 +4480,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Muuttuja
 Variable of the program	Ohjelman muuttuja
 Variables	Muuttujat
+Variant {}	Muunnelma {}
 Variant {} of macro {} replaced	Makron {1} muunnelma {0} korvattu
 Variant {} of macro {} saved	Makron {1} muunnelma {0} tallennettu
 Vault	Vault

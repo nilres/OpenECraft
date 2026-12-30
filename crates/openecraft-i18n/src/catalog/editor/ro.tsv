@@ -1624,6 +1624,7 @@ Macro {} inserted as page {}	Macro-ul {} a fost inserat ca pagina {}
 Macro {} saved	Macro-ul {} a fost salvat
 Macros ({})	Macro-uri ({})
 Macros inserted from now on are recorded as macro boxes.	Macro-urile inserate de acum înainte sunt înregistrate ca casete macro.
+Macros not read ({})	Macro-uri necitite ({})
 Macros placed on the pages (not printed)	Macro-uri plasate pe pagini (netipărite)
 Macro…	Macro…
 Main earthing busbar	Bara principală de împământare
@@ -2514,6 +2515,7 @@ Report designer	Designer de rapoarte
 Report name (page heading)	Numele raportului (titlul paginii)
 Report with all harness wires	Raport cu toate conductoarele cablajului
 Representation	Reprezentare
+Representation type {}	Tip de reprezentare {}
 Representation {} added to macro {}	Reprezentarea {} a fost adăugată la macroul {}
 Representation {} of macro {} replaced	Reprezentarea {} a macroului {} a fost înlocuită
 Requester	Solicitant
@@ -3053,6 +3055,7 @@ Target folder	Folder de destinație
 Target languages	Limbi țintă
 Target: {}	Destinație: {}
 Task area on it	Zonă de lucru pe el
+Technical notes of the import	Note tehnice ale importului
 Tell me of new releases, install them when I say so	Anunță-mă de versiunile noi, instalează-le când decid eu
 Temperature rise at the roof against the middle (IEC/TR 60890)	Creșterea temperaturii la plafon față de mijloc (IEC/TR 60890)
 Template	Șablon
@@ -3375,6 +3378,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Acest dos
 This project has changed since the check	Acest proiect s-a schimbat de la verificare
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Acest proiect este subproiectul {} al {} (extras la {}). Salvați-l și inserați-l în proiectul principal când lucrul este terminat.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Acest proiect a fost creat înainte ca dimensiunile textelor să fie înălțimi ale majusculelor (ISO 3098): textele sale se tipăresc acum cu aproximativ 11 % mai mari. Ce se întâmplă cu dimensiunile textelor sale?
+This representation has no drawing to place	Această reprezentare nu are un desen de plasat
 This value is no longer followed	Această valoare nu mai este urmărită
 This value is set by hand	Această valoare este setată manual
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Această fereastră afișează panouri din mai multe proiecte: plasați proiectul pe fereastra principală sau pe fereastra unui proiect
@@ -3489,6 +3493,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabilă
 Variable of the program	Variabilă a programului
 Variables	Variabile
+Variant {}	Varianta {}
 Variant {} of macro {} replaced	Varianta {} a macro-ului {} a fost înlocuită
 Variant {} of macro {} saved	Varianta {} a macro-ului {} a fost salvată
 Vault	Vault

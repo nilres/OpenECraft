@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 mod eplan;
-pub use eplan::eplan_macros;
+pub use eplan::{eplan_macros, letter as variant_letter};
 
 /// A PXF window with several identified devices, or with connection symbols,
 /// interruption points, connection definition points or structure boxes, becomes a

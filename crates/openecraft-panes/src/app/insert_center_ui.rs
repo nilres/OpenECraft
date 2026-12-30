@@ -15,6 +15,8 @@ use openecraft_core::properties::PropDef;
 use openecraft_core::symlib::ema;
 use std::collections::BTreeMap;
 
+mod representations;
+
 impl Entry {
     /// The key of a symbol entry, as the editor places it.
     pub fn symbol_key(&self, prj: &Project) -> Option<&'static str> {
@@ -510,41 +512,9 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
                     ui.separator();
                     let plc = part.eplan_variants.iter().any(|v| !v["symbol"]["plc_channel"].is_null());
                     egui::CollapsingHeader::new(tr("Representations")).id_salt(("variants",&part.number)).default_open(!plc).show(ui,|ui| {
-                    for v in &part.eplan_variants {
-                        let Some(key) = v["symbol"]["key"].as_str() else {
-                            ui.weak(v["error"].as_str().map_or_else(|| v.to_string(), str::to_owned));
-                            continue;
-                        };
-                        ui.horizontal(|ui| {
-                            let preview = symbol_icon(ui, &session.prj, key, egui::vec2(64.,48.));
-                            let title = v["symbol"]["name"].as_str().unwrap_or(key);
-                            let caption = v["symbol"]["plc_channel"]["designation"].as_str().map(|channel| format!("{title} · {channel}"));
-                            let button = ui.button(caption.as_deref().unwrap_or(title)).on_hover_text(v["description"].as_str().unwrap_or(""));
-                            if preview.clicked() || button.clicked() {
-                                pick = Some(Pick::Variant(part.number.clone(), key.to_owned()));
-                            }
-                        });
-                        if let Some(warnings) = v["warnings"].as_array().filter(|list| !list.is_empty()) {
-                            ui.weak(warnings.iter().filter_map(|w| w.as_str()).collect::<Vec<_>>().join(", "));
+                        if let Some(key) = representations::show(ui, session, part) {
+                            pick = Some(Pick::Variant(part.number.clone(), key));
                         }
-                        if let Some(missing)=v["unresolved"].as_array().filter(|refs|!refs.is_empty()){
-                            egui::CollapsingHeader::new(tr_fmt!("Unresolved placements ({})",missing.len())).id_salt((&part.number,key,"unresolved")).show(ui,|ui|{
-                                for r in missing {
-                                    let master=r["master"].as_str().unwrap_or("");
-                                    let designations=r["designations"].as_array().into_iter().flatten().filter_map(|p|p.as_str()).collect::<Vec<_>>().join("; ");
-                                    ui.horizontal(|ui|{
-                                        if let Some((lib_id,_))=master.rsplit_once('/') {
-                                            let review=format!("user:pdf-review:{}",lib_id.replace('/',":"));
-                                            if session.prj.symbol(&review).is_some(){
-                                                symbol_icon(ui,&session.prj,&review,egui::vec2(48.,32.)).on_hover_text(tr("Reference artwork without pin anchors"));
-                                            }
-                                        }
-                                        ui.label(format!("{}  {}  {}  {}",master,r["object"].as_str().unwrap_or(""),r["plug"].as_str().unwrap_or(""),designations)).on_hover_text(r["reason"].as_str().unwrap_or(""));
-                                    });
-                                }
-                            });
-                        }
-                    }
                     });
                 }
                 if found > devices.len() {

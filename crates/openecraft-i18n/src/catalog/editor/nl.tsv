@@ -1624,6 +1624,7 @@ Macro {} inserted as page {}	Macro {} ingevoegd als pagina {}
 Macro {} saved	Macro {} opgeslagen
 Macros ({})	Macro's ({})
 Macros inserted from now on are recorded as macro boxes.	Macro's die vanaf nu worden ingevoegd, worden vastgelegd als macrokaders.
+Macros not read ({})	Niet gelezen macro's ({})
 Macros placed on the pages (not printed)	Op de pagina's geplaatste macro's (niet afgedrukt)
 Macro…	Macro…
 Main earthing busbar	Hoofdaardrail
@@ -2514,6 +2515,7 @@ Report designer	Rapportontwerper
 Report name (page heading)	Rapportnaam (paginakop)
 Report with all harness wires	Rapport met alle draden van de kabelboom
 Representation	Weergave
+Representation type {}	Weergavetype {}
 Representation {} added to macro {}	Weergave {} toegevoegd aan macro {}
 Representation {} of macro {} replaced	Weergave {} van macro {} vervangen
 Requester	Aanvrager
@@ -3053,6 +3055,7 @@ Target folder	Doelmap
 Target languages	Doeltalen
 Target: {}	Doel: {}
 Task area on it	Taakgebied erop
+Technical notes of the import	Technische opmerkingen van de import
 Tell me of new releases, install them when I say so	Nieuwe versies melden, installeren wanneer ik dat zeg
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperatuurstijging bij het dak ten opzichte van het midden (IEC/TR 60890)
 Template	Sjabloon
@@ -3376,6 +3379,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Deze proj
 This project has changed since the check	Dit project is sinds de controle gewijzigd
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dit project is deelproject {} van {} (afgesplitst {}). Sla het op en voeg het in het hoofdproject in wanneer het werk klaar is.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Dit project is gemaakt voordat tekstgrootten hoogten van de hoofdletters waren (ISO 3098): de teksten worden nu ongeveer 11 % groter afgedrukt. Wat gebeurt er met de tekstgrootten?
+This representation has no drawing to place	Deze weergave heeft geen tekening om te plaatsen
 This value is no longer followed	Deze waarde wordt niet meer gevolgd
 This value is set by hand	Deze waarde is handmatig ingesteld
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dit venster toont deelvensters van meerdere projecten: zet het project neer op het hoofdvenster of op het venster van een project
@@ -3490,6 +3494,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabele
 Variable of the program	Variabele van het programma
 Variables	Variabelen
+Variant {}	Variant {}
 Variant {} of macro {} replaced	Variant {} van macro {} vervangen
 Variant {} of macro {} saved	Variant {} van macro {} opgeslagen
 Vault	Vault

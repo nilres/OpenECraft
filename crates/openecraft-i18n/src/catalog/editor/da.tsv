@@ -1624,6 +1624,7 @@ Macro {} inserted as page {}	Makroen {} er indsat som side {}
 Macro {} saved	Makroen {} er gemt
 Macros ({})	Makroer ({})
 Macros inserted from now on are recorded as macro boxes.	Makroer, der indsættes fra nu af, registreres som makrobokse.
+Macros not read ({})	Ikke læste makroer ({})
 Macros placed on the pages (not printed)	Makroer placeret på siderne (udskrives ikke)
 Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
@@ -2514,6 +2515,7 @@ Report designer	Rapportdesigner
 Report name (page heading)	Rapportnavn (sideoverskrift)
 Report with all harness wires	Rapport med alle ledninger i ledningsnettet
 Representation	Fremstilling
+Representation type {}	Repræsentationstype {}
 Representation {} added to macro {}	Repræsentation {} tilføjet til makro {}
 Representation {} of macro {} replaced	Repræsentation {} af makro {} erstattet
 Requester	Anmoder
@@ -3053,6 +3055,7 @@ Target folder	Målmappe
 Target languages	Målsprog
 Target: {}	Mål: {}
 Task area on it	Synsopgaveområde på det
+Technical notes of the import	Tekniske noter fra importen
 Tell me of new releases, install them when I say so	Fortæl mig om nye versioner, installer dem, når jeg siger til
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperaturstigning ved taget i forhold til midten (IEC/TR 60890)
 Template	Skabelon
@@ -3376,6 +3379,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Denne pro
 This project has changed since the check	Dette projekt er ændret siden kontrollen
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dette projekt er delprojekt {} af {} (udtaget {}). Gem det, og indsæt det i hovedprojektet, når arbejdet er færdigt.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Dette projekt blev lavet, før tekststørrelser var versalhøjder (ISO 3098): dets tekster udskrives nu ca. 11 % større. Hvad skal der ske med dets tekststørrelser?
+This representation has no drawing to place	Denne repræsentation har ingen tegning at placere
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dette vindue viser paneler fra flere projekter: slip projektet på hovedvinduet eller på et projekts vindue
@@ -3490,6 +3494,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabel
 Variable of the program	Variabel i programmet
 Variables	Variabler
+Variant {}	Variant {}
 Variant {} of macro {} replaced	Variant {} af makroen {} er erstattet
 Variant {} of macro {} saved	Variant {} af makroen {} er gemt
 Vault	Vault

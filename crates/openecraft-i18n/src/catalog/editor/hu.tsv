@@ -1627,6 +1627,7 @@ Macro {} inserted as page {}	A(z) {} makró beszúrva {}. oldalként
 Macro {} saved	A(z) {} makró mentve
 Macros ({})	Makrók ({})
 Macros inserted from now on are recorded as macro boxes.	A mostantól beszúrt makrók makródobozként kerülnek rögzítésre.
+Macros not read ({})	Be nem olvasott makrók ({})
 Macros placed on the pages (not printed)	Az oldalakon elhelyezett makrók (nem nyomtatódnak)
 Macro…	Makró…
 Main earthing busbar	Fő földelősín
@@ -2519,6 +2520,7 @@ Report designer	Kimutatástervező
 Report name (page heading)	A kimutatás neve (oldalcímsor)
 Report with all harness wires	Kimutatás a kábelköteg összes vezetékével
 Representation	Ábrázolás
+Representation type {}	Ábrázolástípus {}
 Representation {} added to macro {}	A(z) {} ábrázolás hozzáadva a(z) {} makróhoz
 Representation {} of macro {} replaced	A(z) {1} makró {0} ábrázolása lecserélve
 Requester	Kérelmező
@@ -3058,6 +3060,7 @@ Target folder	Célmappa
 Target languages	Célnyelvek
 Target: {}	Cél: {}
 Task area on it	Látási feladat területe rajta
+Technical notes of the import	Az importálás technikai megjegyzései
 Tell me of new releases, install them when I say so	Új verziók jelzése, telepítés csak kérésre
 Temperature rise at the roof against the middle (IEC/TR 60890)	Hőmérséklet-emelkedés a tetőnél a középhez képest (IEC/TR 60890)
 Template	Sablon
@@ -3381,6 +3384,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Ez a proj
 This project has changed since the check	Ez a projekt az ellenőrzés óta megváltozott
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Ez a projekt a(z) {} alprojekt, szülőprojekt: {} (kiemelve: {}). Mentse, és a munka végeztével illessze be a főprojektbe.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Ez a projekt azelőtt készült, hogy a szövegméretek a nagybetűk magasságai lettek volna (ISO 3098): szövegei most kb. 11 %-kal nagyobban nyomtatódnak. Mi legyen a szövegméreteivel?
+This representation has no drawing to place	Ennek az ábrázolásnak nincs elhelyezhető rajza
 This value is no longer followed	Ennek az értéknek a követése megszűnt
 This value is set by hand	Ez az érték kézzel van beállítva
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Ez az ablak több projekt paneljeit mutatja: húzza a projektet a főablakra vagy egy projekt ablakára
@@ -3495,6 +3499,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Változó
 Variable of the program	A program változója
 Variables	Változók
+Variant {}	Változat {}
 Variant {} of macro {} replaced	A(z) {1} makró {0} változata lecserélve
 Variant {} of macro {} saved	A(z) {1} makró {0} változata mentve
 Vault	Vault

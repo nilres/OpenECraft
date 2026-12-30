@@ -1575,6 +1575,7 @@ Macro {} inserted as page {}	已将宏 {} 插入为页 {}
 Macro {} saved	已保存宏 {}
 Macros ({})	宏 ({})
 Macros inserted from now on are recorded as macro boxes.	此后插入的宏将被记录为宏边框。
+Macros not read ({})	未读取的宏 ({})
 Macros placed on the pages (not printed)	页上放置的宏（不打印）
 Macro…	宏…
 Main earthing busbar	总接地母线
@@ -2429,6 +2430,7 @@ Report designer	报表设计器
 Report name (page heading)	报表名称（页标题）
 Report with all harness wires	包含所有线束导线的报表
 Representation	表示方式
+Representation type {}	表示类型 {}
 Representation {} added to macro {}	已将表示 {} 添加到宏 {}
 Representation {} of macro {} replaced	已替换宏 {1} 的表示 {0}
 Requester	请求人
@@ -2951,6 +2953,7 @@ Target folder	目标文件夹
 Target languages	目标语言
 Target: {}	目标：{}
 Task area on it	其上的任务区
+Technical notes of the import	导入的技术说明
 Tell me of new releases, install them when I say so	提示新版本，由我决定何时安装
 Temperature rise at the roof against the middle (IEC/TR 60890)	柜顶相对于中部的温升 (IEC/TR 60890)
 Template	模板
@@ -3261,6 +3264,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	此项目
 This project has changed since the check	此项目在检查后已更改
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	此项目是 {1} 的子项目 {0}（移出于 {2}）。完成工作后，请保存并将其插入主项目。
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	此项目创建于文本尺寸采用大写字母高度 (ISO 3098) 之前：其文本现在打印时约大 11 %。如何处理其文本尺寸？
+This representation has no drawing to place	此表示没有可放置的图形
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	此窗口显示多个项目的窗格：请将项目拖放到主窗口或某个项目的窗口上
@@ -3373,6 +3377,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	变量
 Variable of the program	程序的变量
 Variables	变量列表
+Variant {}	变体 {}
 Variant {} of macro {} replaced	已替换宏 {1} 的变体 {0}
 Variant {} of macro {} saved	已保存宏 {1} 的变体 {0}
 Vault	Vault

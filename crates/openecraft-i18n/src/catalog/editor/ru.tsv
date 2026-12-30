@@ -1623,6 +1623,7 @@ Macro {} inserted as page {}	Макрос {} вставлен как лист {}
 Macro {} saved	Макрос {} сохранён
 Macros ({})	Макросы ({})
 Macros inserted from now on are recorded as macro boxes.	Макросы, вставленные с этого момента, записываются как рамки макросов.
+Macros not read ({})	Непрочитанные макросы ({})
 Macros placed on the pages (not printed)	Макросы, размещённые на листах (не печатаются)
 Macro…	Макрос…
 Main earthing busbar	Главная заземляющая шина
@@ -2513,6 +2514,7 @@ Report designer	Конструктор отчётов
 Report name (page heading)	Имя отчёта (заголовок листа)
 Report with all harness wires	Отчёт со всеми проводами жгута
 Representation	Изображение
+Representation type {}	Тип представления {}
 Representation {} added to macro {}	Представление {} добавлено в макрос {}
 Representation {} of macro {} replaced	Представление {} макроса {} заменено
 Requester	Инициатор
@@ -3052,6 +3054,7 @@ Target folder	Целевая папка
 Target languages	Целевые языки
 Target: {}	Цель: {}
 Task area on it	Рабочая зона на нём
+Technical notes of the import	Технические примечания импорта
 Tell me of new releases, install them when I say so	Сообщать о новых версиях, устанавливать по моему решению
 Temperature rise at the roof against the middle (IEC/TR 60890)	Повышение температуры у крыши относительно середины (IEC/TR 60890)
 Template	Шаблон
@@ -3375,6 +3378,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Эта п
 This project has changed since the check	Этот проект изменился после проверки
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Этот проект – подпроект {} проекта {} (вынесен {}). Сохраните его и после завершения работы вставьте в основной проект.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Этот проект создан до того, как размеры текстов стали высотами прописных букв (ISO 3098): его тексты теперь печатаются примерно на 11 % крупнее. Что сделать с размерами его текстов?
+This representation has no drawing to place	У этого представления нет чертежа для размещения
 This value is no longer followed	Это значение больше не отслеживается
 This value is set by hand	Это значение задано вручную
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Это окно показывает панели нескольких проектов: перетащите проект в главное окно или в окно проекта
@@ -3489,6 +3493,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Переменная
 Variable of the program	Переменная программы
 Variables	Переменные
+Variant {}	Вариант {}
 Variant {} of macro {} replaced	Вариант {} макроса {} заменён
 Variant {} of macro {} saved	Вариант {} макроса {} сохранён
 Vault	Vault

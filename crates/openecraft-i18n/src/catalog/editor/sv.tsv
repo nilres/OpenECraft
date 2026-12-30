@@ -1624,6 +1624,7 @@ Macro {} inserted as page {}	Makro {} infogat som sida {}
 Macro {} saved	Makro {} sparat
 Macros ({})	Makron ({})
 Macros inserted from now on are recorded as macro boxes.	Makron som infogas från och med nu registreras som makrorutor.
+Macros not read ({})	Ej lästa makron ({})
 Macros placed on the pages (not printed)	Makron som placerats på sidorna (skrivs inte ut)
 Macro…	Makro…
 Main earthing busbar	Huvudjordningsskena
@@ -2514,6 +2515,7 @@ Report designer	Rapportdesigner
 Report name (page heading)	Rapportnamn (sidrubrik)
 Report with all harness wires	Rapport med alla kabelstamsledningar
 Representation	Framställning
+Representation type {}	Representationstyp {}
 Representation {} added to macro {}	Representation {} tillagd i makro {}
 Representation {} of macro {} replaced	Representation {} av makro {} ersatt
 Requester	Beställare
@@ -3053,6 +3055,7 @@ Target folder	Målmapp
 Target languages	Målspråk
 Target: {}	Mål: {}
 Task area on it	Synuppgiftsområde på den
+Technical notes of the import	Tekniska anmärkningar från importen
 Tell me of new releases, install them when I say so	Berätta om nya versioner, installera dem när jag säger till
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperaturhöjning vid taket jämfört med mitten (IEC/TR 60890)
 Template	Mall
@@ -3376,6 +3379,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Den här 
 This project has changed since the check	Det här projektet har ändrats sedan kontrollen
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Det här projektet är delprojekt {} av {} (utlyft {}). Spara det och infoga det i huvudprojektet när arbetet är klart.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Det här projektet gjordes innan textstorlekar var versalhöjder (ISO 3098): dess texter skrivs nu ut cirka 11 % större. Vad ska hända med dess textstorlekar?
+This representation has no drawing to place	Den här representationen har ingen ritning att placera
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Det här fönstret visar paneler från flera projekt: släpp projektet på huvudfönstret eller på ett projekts fönster
@@ -3490,6 +3494,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabel
 Variable of the program	Variabel i programmet
 Variables	Variabler
+Variant {}	Variant {}
 Variant {} of macro {} replaced	Variant {} av makro {} ersatt
 Variant {} of macro {} saved	Variant {} av makro {} sparad
 Vault	Vault

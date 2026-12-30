@@ -1624,6 +1624,7 @@ Macro {} inserted as page {}	Macro {} inserita come pagina {}
 Macro {} saved	Macro {} salvata
 Macros ({})	Macro ({})
 Macros inserted from now on are recorded as macro boxes.	Le macro inserite d'ora in poi vengono registrate come riquadri macro.
+Macros not read ({})	Macro non lette ({})
 Macros placed on the pages (not printed)	Macro posizionate sulle pagine (non stampate)
 Macro…	Macro…
 Main earthing busbar	Collettore principale di terra
@@ -2514,6 +2515,7 @@ Report designer	Designer di report
 Report name (page heading)	Nome del report (intestazione della pagina)
 Report with all harness wires	Report con tutti i conduttori del cablaggio
 Representation	Rappresentazione
+Representation type {}	Tipo di rappresentazione {}
 Representation {} added to macro {}	Rappresentazione {} aggiunta alla macro {}
 Representation {} of macro {} replaced	Rappresentazione {} della macro {} sostituita
 Requester	Richiedente
@@ -3053,6 +3055,7 @@ Target folder	Cartella di destinazione
 Target languages	Lingue di destinazione
 Target: {}	Destinazione: {}
 Task area on it	Area del compito visivo su di esso
+Technical notes of the import	Note tecniche dell'importazione
 Tell me of new releases, install them when I say so	Segnalami le nuove versioni, installale quando lo decido io
 Temperature rise at the roof against the middle (IEC/TR 60890)	Aumento di temperatura sul tetto rispetto al centro (IEC/TR 60890)
 Template	Modello
@@ -3376,6 +3379,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Questa ca
 This project has changed since the check	Questo progetto è cambiato dopo il controllo
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Questo progetto è il sottoprogetto {} di {} (estratto {}). Salvalo e inseriscilo nel progetto principale al termine del lavoro.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Questo progetto è stato creato prima che le dimensioni dei testi fossero altezze delle maiuscole (ISO 3098): i suoi testi ora vengono stampati circa l'11 % più grandi. Che cosa succede alle dimensioni dei suoi testi?
+This representation has no drawing to place	Questa rappresentazione non ha un disegno da posizionare
 This value is no longer followed	Questo valore non viene più seguito
 This value is set by hand	Questo valore è impostato a mano
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Questa finestra mostra riquadri di più progetti: rilasciare il progetto sulla finestra principale o sulla finestra di un progetto
@@ -3490,6 +3494,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabile
 Variable of the program	Variabile del programma
 Variables	Variabili
+Variant {}	Variante {}
 Variant {} of macro {} replaced	Variante {} della macro {} sostituita
 Variant {} of macro {} saved	Variante {} della macro {} salvata
 Vault	Vault

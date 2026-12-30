@@ -1624,6 +1624,7 @@ Macro {} inserted as page {}	Makro {} vloženo jako stránka {}
 Macro {} saved	Makro {} uloženo
 Macros ({})	Makra ({})
 Macros inserted from now on are recorded as macro boxes.	Makra vložená od této chvíle se zaznamenávají jako rámečky maker.
+Macros not read ({})	Nenačtená makra ({})
 Macros placed on the pages (not printed)	Makra umístěná na stránkách (netisknou se)
 Macro…	Makro…
 Main earthing busbar	Hlavní uzemňovací přípojnice
@@ -2514,6 +2515,7 @@ Report designer	Návrhář výkazů
 Report name (page heading)	Název výkazu (nadpis stránky)
 Report with all harness wires	Výkaz se všemi vodiči kabelového svazku
 Representation	Zobrazení
+Representation type {}	Typ zobrazení {}
 Representation {} added to macro {}	Reprezentace {} přidána do makra {}
 Representation {} of macro {} replaced	Reprezentace {} makra {} nahrazena
 Requester	Žadatel
@@ -3053,6 +3055,7 @@ Target folder	Cílová složka
 Target languages	Cílové jazyky
 Target: {}	Cíl: {}
 Task area on it	Oblast zrakového úkolu na něm
+Technical notes of the import	Technické poznámky importu
 Tell me of new releases, install them when I say so	Oznamovat nové verze, instalovat je, až řeknu
 Temperature rise at the roof against the middle (IEC/TR 60890)	Nárůst teploty u stropu oproti středu (IEC/TR 60890)
 Template	Šablona
@@ -3376,6 +3379,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Tato slo�
 This project has changed since the check	Tento projekt se od kontroly změnil
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Tento projekt je podprojekt {} projektu {} (vyčleněn {}). Uložte jej a po dokončení práce jej vložte do hlavního projektu.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Tento projekt vznikl dříve, než velikosti textů byly výšky velkých písmen (ISO 3098): jeho texty se nyní tisknou asi o 11 % větší. Co se má stát s velikostmi jeho textů?
+This representation has no drawing to place	Toto zobrazení nemá výkres k umístění
 This value is no longer followed	Tato hodnota se již nesleduje
 This value is set by hand	Tato hodnota je nastavena ručně
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Toto okno zobrazuje panely několika projektů: přetáhněte projekt do hlavního okna nebo do okna některého projektu
@@ -3490,6 +3494,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Proměnná
 Variable of the program	Proměnná programu
 Variables	Proměnné
+Variant {}	Varianta {}
 Variant {} of macro {} replaced	Varianta {} makra {} nahrazena
 Variant {} of macro {} saved	Varianta {} makra {} uložena
 Vault	Vault

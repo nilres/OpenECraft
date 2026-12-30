@@ -1578,6 +1578,7 @@ Macro {} inserted as page {}	マクロ {} をページ {} として挿入しま�
 Macro {} saved	マクロ {} を保存しました
 Macros ({})	マクロ ({})
 Macros inserted from now on are recorded as macro boxes.	今後挿入するマクロはマクロボックスとして記録されます。
+Macros not read ({})	読み込めなかったマクロ ({})
 Macros placed on the pages (not printed)	ページに配置されたマクロ (印刷されません)
 Macro…	マクロ…
 Main earthing busbar	主接地ブスバー
@@ -2434,6 +2435,7 @@ Report designer	レポートデザイナー
 Report name (page heading)	レポート名 (ページ見出し)
 Report with all harness wires	すべてのハーネス電線を含むレポート
 Representation	表示
+Representation type {}	表現タイプ {}
 Representation {} added to macro {}	表現 {} をマクロ {} に追加しました
 Representation {} of macro {} replaced	マクロ {1} の表現 {0} を置き換えました
 Requester	依頼者
@@ -2957,6 +2959,7 @@ Target folder	送信先フォルダ
 Target languages	ターゲット言語
 Target: {}	送信先: {}
 Task area on it	その上の作業領域
+Technical notes of the import	インポートの技術情報
 Tell me of new releases, install them when I say so	新しいリリースを知らせ、指示したときにインストールする
 Temperature rise at the roof against the middle (IEC/TR 60890)	中央部に対する天井部の温度上昇 (IEC/TR 60890)
 Template	テンプレート
@@ -3267,6 +3270,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	このプ
 This project has changed since the check	このプロジェクトはチェック後に変更されました
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	このプロジェクトは {1} のサブプロジェクト {0} です ({2} に切り出し)。作業が完了したら保存して、メインプロジェクトに挿入してください。
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	このプロジェクトは、テキストサイズが大文字の高さ (ISO 3098) になる前に作成されました。そのテキストは現在、約 11 % 大きく印刷されます。テキストサイズをどうしますか？
+This representation has no drawing to place	この表現には配置できる図面がありません
 This value is no longer followed	この値は追跡されなくなりました
 This value is set by hand	この値は手動で設定されています
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	このウィンドウには複数のプロジェクトのペインが表示されています: プロジェクトをメインウィンドウまたはプロジェクトのウィンドウにドロップしてください
@@ -3379,6 +3383,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	変数
 Variable of the program	プログラムの変数
 Variables	変数一覧
+Variant {}	バリアント {}
 Variant {} of macro {} replaced	マクロ {1} のバリアント {0} を置換しました
 Variant {} of macro {} saved	マクロ {1} のバリアント {0} を保存しました
 Vault	Vault
