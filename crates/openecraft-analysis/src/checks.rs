@@ -4,6 +4,7 @@
 //! list, [`run_builtin`] the issues of all of them.
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::ext::cancel::cancelled;
 use openecraft_core::ext::Check;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
@@ -367,15 +368,21 @@ fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str,
 /// graphics of another symbol, in the title block or outside the drawing area, or smaller than
 /// the project asks for ([`openecraft_core::render::readability`]). Warnings, one per item and
 /// the item it runs into; an error for a text below the least height.
+///
+/// The longest of the built-in checks in a large project (it draws every page): it ends at the next page once its run is
+/// cancelled.
 fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist) -> Vec<Issue> {
     let limits = readability_limits(prj);
     // The contact image of a coil reads the functions of its device.
     let _kept = openecraft_core::properties::keep_device_symbols(prj);
     // A potential runs over every page: its number is found once, not on each of them.
     let numbers = openecraft_core::wirenum::wire_numbers_by_page(prj, open);
+    if cancelled() {
+        return Vec::new();
+    }
     let drawn = openecraft_core::wirenum::numbers_drawn_by_page(prj, open);
     let cored = openecraft_core::netlist::CoredPages::new(prj, nets, open);
-    drawn.into_iter().enumerate().flat_map(|(page_i, drawn)| readability_on(prj, idx, nets, open, &cored, page_i, limits, Some((&numbers[page_i], drawn.into())))).collect()
+    drawn.into_iter().enumerate().take_while(|_| !cancelled()).flat_map(|(page_i, drawn)| readability_on(prj, idx, nets, open, &cored, page_i, limits, Some((&numbers[page_i], drawn.into())))).collect()
 }
 
 /// The height of the capitals below which a text is warned of and the least one, and the
@@ -786,6 +793,14 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
         } else if prj.xref.interruptions == InterruptionMode::Pairs {
             // In pairs the last point of an odd number has no partner.
             if let Some(l) = locs.iter().find(|l| idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
+                v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
+            }
+        } else if prj.xref.interruptions == InterruptionMode::Chain {
+            // A point that goes on from the last page, or comes in on the first; one set to that is a finding of `interruption_directions`.
+            let set = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).is_some_and(|s| openecraft_core::references::chain_direction(prj, s).is_some());
+            // The points between always have a page before and after them: a potential runs over every page.
+            let (first, last) = locs.iter().fold((usize::MAX, 0), |(a, b), l| (a.min(l.page), b.max(l.page)));
+            for l in locs.iter().filter(|l| (l.page == first || l.page == last) && !set(l) && idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
                 v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
             }
         }
@@ -1670,7 +1685,10 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
         Func::Potential | Func::Interruption => return None,
         Func::Terminal => {
             let side = terminal_side(&def, end.pin).to_string();
-            let part = openecraft_core::strips::terminal_part(prj, &s.tag, openecraft_core::strips::is_pe_symbol(&s.sym))?;
+            // A terminal on an upper level has the part of the block it stands on.
+            let function = prj.function_of(s);
+            let base = function.own_level().and_then(|_| openecraft_core::model::terminal_blocks::base(prj, function)).unwrap_or(function);
+            let part = openecraft_core::strips::part_of_terminal(prj, base)?;
             let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&def, end.pin));
             (vec![part], side, at)
         }

@@ -370,13 +370,14 @@ fn only_terminals_answer_a_level() {
 fn the_terminal_commands_make_typed_steps_that_undo() {
     use crate::builtin::step_testing::{setup, step};
     let (p, prj) = setup();
-    for name in ["list_strips", "get_strip", "set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers"] {
+    for name in ["list_strips", "get_strip", "set_terminal", "set_terminal_part", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers"] {
         assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
     }
     let jumpered = step(&p, &prj, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "jumper": 5 }), true, &[]);
     step(&p, &prj, "set_terminal", json!({ "strip": "-X1", "terminal": "2", "level": 2 }), true, &[]);
     step(&p, &jumpered, "set_jumper_kind", json!({ "strip": "-X1", "jumper": 5, "kind": "wire" }), true, &[]);
     step(&p, &prj, "set_strip", json!({ "strip": "-X1", "spares": 2, "order": "3,1,2,PE", "automatic_accessories": false }), true, &[]);
+    step(&p, &prj, "set_terminal_part", json!({ "strip": "-X1", "terminals": "2", "part": "GEN.TB-35" }), true, &[]);
     let mut shuffled = prj.clone();
     openecraft_core::strips::set_order(&mut shuffled, "-X1", &["3", "1", "2", "PE"].map(String::from));
     step(&p, &shuffled, "renumber_strip", json!({ "strip": "-X1" }), true, &[]);
@@ -467,4 +468,22 @@ fn the_blocks_of_a_strip_are_listed_by_key() {
     assert_eq!(levels[..3], [("1".to_string(), 1), ("1+".to_string(), 2), ("1-".to_string(), 3)]);
     assert_eq!(strip["jumper_links"], json!([{ "a": "1", "b": "2", "kind": "plug_in" }, { "a": "1-", "b": "2-", "kind": "wire" }]));
     assert_eq!(run(&mut s, "get_plug", json!({ "plug": "-X2" })).unwrap()["counterpart"]["plug"], "-X3");
+}
+
+#[test]
+fn a_terminal_gets_a_part_of_its_own_by_a_command() {
+    let mut s = demo_session();
+    let parts = |v: &Value| v["rail"].as_array().unwrap().iter().filter(|e| e["kind"] == "terminal").map(|e| (e["part"].as_str().unwrap().to_string(), e["own_part"] == true)).collect::<Vec<_>>();
+    let before = parts(&run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap());
+    let strip = run(&mut s, "set_terminal_part", json!({ "strip": "-X1", "terminals": "2, 3", "part": "GEN.TB-35" })).unwrap();
+    let own = ("GEN.TB-35".to_string(), true);
+    assert_eq!(parts(&strip), [before[0].clone(), own.clone(), own, before[3].clone()]);
+    assert_eq!(strip["also_changed"], json!([]));
+    let strip = run(&mut s, "set_terminal_part", json!({ "strip": "-X1", "terminals": "2,3" })).unwrap();
+    assert_eq!(parts(&strip), before);
+    let strip = run(&mut s, "set_terminal_part", json!({ "strip": "-X1", "whole_strip": true, "part": "GEN.TB-35" })).unwrap();
+    assert!(parts(&strip).iter().all(|(n, _)| n == "GEN.TB-35"));
+    for wrong in [json!({ "strip": "-X1", "part": "GEN.TB-35" }), json!({ "strip": "-X1", "terminals": "1", "whole_strip": true }), json!({ "strip": "-X1", "terminals": "77" }), json!({ "strip": "-X1", "terminals": "1", "part": "NONE.SUCH" }), json!({ "strip": "-X9", "whole_strip": true })] {
+        assert!(run(&mut s, "set_terminal_part", wrong.clone()).is_err(), "{wrong}");
+    }
 }

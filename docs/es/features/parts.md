@@ -237,7 +237,10 @@ círculos, polilíneas, splines, referencias a bloques, rellenos sólidos y text
 capa oculta se omite. Si el archivo contiene varias vistas (el dibujo, sus presentaciones, sus
 bloques), *Vista del dibujo* elige una tras la importación. *Girar 90°* gira la vista frontal. Un
 dibujo de otro tamaño que los datos de montaje se estira hasta ellos; *Escalar al ancho del artículo*
-sirve para un dibujo en otra unidad.
+sirve para un dibujo en otra unidad. Para un artículo con modelo 3D y sin vista frontal propia,
+*Crear a partir del modelo 3D* dibuja la vista frontal: las aristas, contornos y límites de color del
+modelo visibles desde el frente, sin las líneas entre las facetas de una superficie redonda. Un modelo
+3D girado después necesita una nueva: quitar la vista frontal y crearla otra vez.
 
 **Modelo 3D**:
 

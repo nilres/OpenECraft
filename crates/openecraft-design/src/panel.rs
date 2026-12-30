@@ -1058,6 +1058,12 @@ pub fn set_terminal_key(prj: &mut Project, tag: &str, id: u64, key: &str) -> Res
     refitting(prj, tag, |prj| crate::strips::set_key(prj, tag, id, key))
 }
 
+/// Gives terminals of strip `tag` a part ([`crate::strips::own_parts::set_part`]); the strip, if placed whole, takes
+/// the length of its blocks after it.
+pub fn set_terminal_part(prj: &mut Project, db: &crate::parts::PartsDb, tag: &str, ids: Option<&[u64]>, number: Option<&str>) -> Result<Vec<String>, String> {
+    refitting(prj, tag, |prj| crate::strips::own_parts::set_part(prj, db, tag, ids, number))
+}
+
 /// Gives terminal symbol `(page, sym)` of strip `tag` the designation `new` as the terminal
 /// strip window does ([`crate::strips::relabel`]); the strip, if placed whole, takes the
 /// length of its blocks after it.
@@ -1126,9 +1132,14 @@ pub fn locate_symbol<'a>(prj:&'a Project,s:&crate::model::SymbolInst)->Option<(u
 /// The symbol without where and how large it is drawn: all of it the panel layout, the wiring and the routing read.
 pub fn undrawn(s: &crate::model::SymbolInst) -> crate::model::SymbolInst {
     let mut s = s.clone();
+    undraw(&mut s);
+    s
+}
+
+/// Makes `s` [`undrawn`].
+pub(crate) fn undraw(s: &mut crate::model::SymbolInst) {
     (s.pos, s.rot, s.mirror, s.size, s.label_place, s.xref_place) = (Default::default(), 0, false, None, None, None);
     s.outline.clear();
-    s
 }
 
 /// Whether two states of a page are the same to the panel layout: their symbols but for where they are drawn, and what
