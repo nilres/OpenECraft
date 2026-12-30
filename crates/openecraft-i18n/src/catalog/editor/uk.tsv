@@ -3028,6 +3028,7 @@ Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Бібліот
 Symbol table import failed: {}	Помилка імпорту таблиці символів: {}
 Symbol to replace	Символ, що замінюється
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Символи та проводи на цій сторінці малюються, але не обробляються (без пристроїв, з’єднань і звітів).
+Symbols in the JSON export	Символи в експорті JSON
 Symbols placed next get this device tag (contacts are numbered on)	Символи, розміщені наступними, отримують це позначення пристрою (контакти нумеруються далі)
 Symbols using it go back to their built-in definition	Символи, що його використовують, знову отримують вбудоване визначення
 Symbols using it keep their placed properties	Символи, що її використовують, зберігають розміщені властивості
@@ -3244,6 +3245,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Не вдалося призначити виріб розміщеного символу.
 The part picture is no longer in the symbol	Зображення виробу більше немає в символі
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База даних виробів спільна для всіх проєктів. Вироби копіюються в проєкт, коли їх призначають пристрою.
+The parts take the project symbols their functions name along, for projects that lack them	Вироби беруть із собою символи проєкту, вказані в їхніх функціях, для проєктів, де їх немає
 The plane C0 of its light distribution turns with it	Площина C0 його світлорозподілу повертається разом із ним
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи

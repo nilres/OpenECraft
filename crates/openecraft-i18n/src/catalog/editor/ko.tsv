@@ -2930,6 +2930,7 @@ Switches, push buttons and room thermostats	스위치, 푸시 버튼 및 실내 
 Symbol editor	심볼 편집기
 Symbol table import failed: {}	심볼 테이블 가져오기 실패: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	이 페이지의 심볼과 전선은 그려지지만 평가되지 않습니다(장치, 연결 또는 보고서 없음).
+Symbols in the JSON export	JSON 내보내기의 심볼
 Symbols placed next get this device tag (contacts are numbered on)	다음에 배치하는 심볼은 이 장치 태그를 받습니다(접점은 이어서 번호가 매겨짐)
 Symbols using it go back to their built-in definition	이를 사용하는 심볼은 기본 제공 정의로 되돌아갑니다
 Symbols using it keep their placed properties	이를 사용하는 심볼은 배치된 속성을 유지합니다
@@ -3140,6 +3141,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	배치한 기호의 부품을 할당할 수 없습니다.
 The part picture is no longer in the symbol	부품 이미지가 더 이상 심볼에 없습니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
+The parts take the project symbols their functions name along, for projects that lack them	부품은 기능이 사용하는 프로젝트 심볼을 해당 심볼이 없는 프로젝트를 위해 포함합니다
 The plane C0 of its light distribution turns with it	배광의 C0 평면이 함께 회전합니다
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
 The plastic covers of all panels of the field grid of this enclosure	이 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버

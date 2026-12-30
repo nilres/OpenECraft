@@ -3029,6 +3029,7 @@ Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Bibliotecă de
 Symbol table import failed: {}	Importul tabelului de simboluri nu a reușit: {}
 Symbol to replace	Simbolul de înlocuit
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Simbolurile și conductoarele de pe această pagină sunt desenate, dar nu sunt evaluate (fără dispozitive, conexiuni sau rapoarte).
+Symbols in the JSON export	Simboluri în exportul JSON
 Symbols placed next get this device tag (contacts are numbered on)	Simbolurile plasate în continuare primesc acest identificator de dispozitiv (contactele se numerotează în continuare)
 Symbols using it go back to their built-in definition	Simbolurile care o folosesc revin la definiția lor integrată
 Symbols using it keep their placed properties	Simbolurile care o folosesc își păstrează proprietățile plasate
@@ -3245,6 +3246,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Articolul simbolului plasat nu a putut fi atribuit.
 The part picture is no longer in the symbol	Imaginea articolului nu mai este în simbol
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
+The parts take the project symbols their functions name along, for projects that lack them	Articolele iau cu ele simbolurile de proiect pe care le numesc funcțiile lor, pentru proiectele care nu le au
 The plane C0 of its light distribution turns with it	Planul C0 al distribuției sale luminoase se rotește odată cu el
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
 The plastic covers of all panels of the field grid of this enclosure	Capacele din plastic ale tuturor câmpurilor grilei acestei carcase

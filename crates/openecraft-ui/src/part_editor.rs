@@ -15,6 +15,7 @@ use openecraft_parts::{
 };
 use crate::portal::{group_text, stored_group};
 use openecraft_parts::portal::{Attachment, Lifecycle};
+use openecraft_parts::symbol_copies::{self, Clash};
 use openecraft_parts::{date_from_unix, eplan_variants, productgroups};
 use openecraft_dxf::dxf_views::{self, DxfViews, ViewName};
 use openecraft_step::Missing;
@@ -135,6 +136,15 @@ pub struct OfferedViews {
     chosen: usize,
 }
 
+/// What the user asks for the copies of project symbols in the part ([`openecraft_parts::symbol_copies`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SymbolCopies {
+    /// Copy the symbols the part names into it.
+    Make,
+    /// Which symbol the part is placed with where the project has another drawing.
+    Use(Clash),
+}
+
 /// Editor settings kept between frames.
 pub struct EditorState {
     pub tab: PartTab,
@@ -154,6 +164,10 @@ pub struct EditorState {
     pub function_symbols: Vec<FunctionSymbol>,
     /// The key of the symbol to open in the symbol editor, taken by the application.
     pub edit_symbol: Option<String>,
+    /// The part is one of the open project: copies of its symbols can be made and used.
+    pub project_part: bool,
+    /// What to do with the copies of symbols in the part, taken by the application.
+    pub symbol_copies: Option<SymbolCopies>,
     /// The views of the front view file read last ([`EditorState::offer_views`]).
     pub views: Option<OfferedViews>,
     /// The part whose 3D model gave no front view, and why.
@@ -180,7 +194,7 @@ impl EditorState {
 
 impl Default for EditorState {
     fn default() -> Self {
-        EditorState { tab: PartTab::General, model_scale: 25.4, point: None, front_view: None, read_only: false, variant_view: None, symbols: None, function_symbols: Vec::new(), edit_symbol: None, views: None, no_front: None }
+        EditorState { tab: PartTab::General, model_scale: 25.4, point: None, front_view: None, read_only: false, variant_view: None, symbols: None, function_symbols: Vec::new(), edit_symbol: None, project_part: false, symbol_copies: None, views: None, no_front: None }
     }
 }
 
@@ -936,7 +950,10 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             ui.label(RichText::new(tr("Mounting data")).strong());
             mounting_data(ui, part);
         }
-        PartTab::Functions => functions_tab(ui, part, &state.function_symbols),
+        PartTab::Functions => {
+            functions_tab(ui, part, &state.function_symbols);
+            symbol_copies(ui, part, state);
+        }
         PartTab::Accessories if part.is_accessory_list() => accessory_list_tab(ui, part, known),
         PartTab::Accessories => {
             ui.weak(tr("Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough."));
@@ -1096,7 +1113,7 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
                 }
             });
             ui.add(crate::ui_kit::text_field(ui, &mut f.pins, 140.0).font(egui::TextStyle::Monospace));
-            symbol_choice(ui, i, f, &part.eplan_variants, symbols);
+            symbol_choice(ui, i, f, &part.eplan_variants, &part.symbols, symbols);
             ui.add(crate::ui_kit::text_field(ui, &mut f.description, 160.0));
             if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                 remove = Some(i);
@@ -1115,17 +1132,56 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
     }
 }
 
-/// The symbol of the function `f`: one of the symbol `variants` of the part or of the `symbols` of its kind, with as
-/// many connection points.
-fn symbol_choice(ui: &mut egui::Ui, i: usize, f: &mut FunctionTemplate, variants: &[Shared<serde_json::Value>], symbols: &[FunctionSymbol]) {
+/// The copies of project symbols the part carries, with their origin, and what can be done with them in a project.
+fn symbol_copies(ui: &mut egui::Ui, part: &Part, state: &mut EditorState) {
+    let copies = symbol_copies::list(part);
+    if !copies.is_empty() {
+        ui.add_space(6.0);
+        ui.label(RichText::new(tr("Symbols in the part")).strong());
+    }
+    for c in &copies {
+        let from = if c.from_name.is_empty() { c.from_key } else { c.from_name };
+        let text = match (from.is_empty(), c.date.is_empty()) {
+            (true, _) => c.name.to_string(),
+            (false, true) => tr_fmt!("{}: copied from project symbol {}", c.name, from),
+            (false, false) => tr_fmt!("{}: copied from project symbol {} on {}", c.name, from, c.date),
+        };
+        ui.label(text).on_hover_text(c.key);
+    }
+    let named = part.symbol_names().any(|s| s.starts_with("user:"));
+    if !state.project_part || !(named || !copies.is_empty()) {
+        return;
+    }
+    ui.horizontal(|ui| {
+        if ui.button(tr("Copy symbols into the part")).on_hover_text(tr("The part takes the project symbols its functions name along into other projects. A later change of the project symbol does not change the copy.")).clicked() {
+            state.symbol_copies = Some(SymbolCopies::Make);
+        }
+        if copies.is_empty() {
+            return;
+        }
+        ui.menu_button(tr("Place the part with"), |ui| {
+            for (clash, text) in [(Clash::Keep, tr("The symbol of the project")), (Clash::Rename, tr("The copy, as a further symbol")), (Clash::Replace, tr("The copy, in place of the symbol of the project"))] {
+                if ui.button(text).clicked() {
+                    state.symbol_copies = Some(SymbolCopies::Use(clash));
+                }
+            }
+        }).response.on_hover_text(tr("When the project has another drawing of the symbol than the part"));
+    });
+}
+
+/// The symbol of the function `f`: one of the symbol `variants` of the part, of its `copies` of project symbols or of
+/// the `symbols` of its kind, with as many connection points.
+fn symbol_choice(ui: &mut egui::Ui, i: usize, f: &mut FunctionTemplate, variants: &[Shared<serde_json::Value>], copies: &[Shared<serde_json::Value>], symbols: &[FunctionSymbol]) {
     let points = f.pins.split_whitespace().count();
     let name_of = |v: &serde_json::Value| v["symbol"]["name"].as_str().unwrap_or_default().to_string();
-    let name = variants.iter().find(|v| eplan_variants::key(v) == f.symbol).map(|v| name_of(v)).or_else(|| symbols.iter().find(|s| s.key == f.symbol).map(|s| tr(s.name).to_string()));
+    let name = variants.iter().find(|v| eplan_variants::key(v) == f.symbol).map(|v| name_of(v)).or_else(|| symbols.iter().find(|s| s.key == f.symbol).map(|s| tr(s.name).to_string()))
+        .or_else(|| copies.iter().find(|c| eplan_variants::key(c) == f.symbol).map(|c| name_of(c)));
     let shown = if f.symbol.is_empty() { tr("(by its kind)").to_string() } else { name.unwrap_or_else(|| f.symbol.clone()) };
     let hover = if f.symbol.is_empty() { tr("The symbol the function is placed with; by its kind: the built-in one") } else { f.symbol.as_str() }.to_string();
     egui::ComboBox::from_id_salt(("fs", i)).selected_text(shown).width(170.0).truncate().show_ui(ui, |ui| {
         ui.selectable_value(&mut f.symbol, String::new(), tr("(by its kind)"));
-        let own = variants.iter().filter(|v| eplan_variants::fits(v, f)).map(|v| (eplan_variants::key(v).to_string(), name_of(v)));
+        let copies = copies.iter().filter(|c| !symbols.iter().any(|s| eplan_variants::key(c) == s.key));
+        let own = variants.iter().chain(copies).filter(|v| eplan_variants::fits(v, f)).map(|v| (eplan_variants::key(v).to_string(), name_of(v)));
         let others = symbols.iter().filter(|s| s.kind == f.kind && (points == 0 || s.points == points)).map(|s| (s.key.to_string(), tr(s.name).to_string()));
         for (key, name) in own.chain(others).collect::<Vec<_>>() {
             ui.selectable_value(&mut f.symbol, key.clone(), name).on_hover_text(key);

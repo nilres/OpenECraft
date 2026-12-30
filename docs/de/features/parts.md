@@ -202,12 +202,23 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   *Vorgabe* markiert die Funktion, mit der der Artikel platziert wird; ohne Markierung wird die Vorgabe der
   Symbolvarianten platziert, sonst die erste Funktion. **Als Vorgabe setzen** an einer Symbolvariante nimmt die
   Markierung weg, und ein Makro des Herstellers geht allen vor. Auch die offenen Funktionen eines Geräts werden mit
-  ihren Symbolen platziert; eine Symbolvariante erst, wenn der Artikel im Projekt platziert wurde. Ein Symbol, das das
-  Projekt nicht hat, oder eines mit einer anderen Zahl von Anschlüssen wird nicht platziert: Das eingebaute steht
+  ihren Symbolen platziert; eine Symbolvariante erst, wenn der Artikel im Projekt platziert wurde. Ein Symbol, das weder
+  das Projekt noch der Artikel hat, oder eines mit einer anderen Zahl von Anschlüssen wird nicht platziert: Das eingebaute steht
   dafür, und die Prüfung `part_symbols` meldet Artikel und Funktion. Bevor ein Symbol gelöscht
   wird, das Artikel nennen, listet der Symboleditor diese Artikel auf. Symbole und Markierung bleiben, wenn der Artikel
   erneut importiert oder vom Artikelserver aktualisiert wird. CSV-Spalte `Function symbols` (ein JSON-Array der
   Schlüssel, `*` vor dem der Vorgabe). Befehle: `list_part_functions`, `set_part_function`.
+- **Symbole, die mit dem Artikel reisen** (Registerkarte *Funktionen*, *Symbole im Artikel*): Ein Artikel nimmt eine Kopie
+  der Projektsymbole, die er nennt, mit, wenn er in die Artikeldatenbank übertragen, auf den Artikelserver hochgeladen
+  oder als JSON exportiert wird (*Extras* › *Symbole im JSON-Export*, zu Beginn an), und von dort in Artikelordner und
+  deren ZIP-Dateien. **Symbole in den Artikel kopieren** tut es sofort. Die Registerkarte zeigt, von welchem Symbol und an
+  welchem Tag jede Kopie gemacht wurde; das Bearbeiten des Projektsymbols ändert die Kopie nicht, der Artikel bekommt eine
+  neue, wenn er das Projekt wieder verlässt. Ein Projekt ohne das Symbol bekommt die Kopie mit dem Artikel. Hat es unter
+  demselben Schlüssel eine andere Zeichnung, bleibt sein Symbol, und die Kopie kommt unter einem neuen Schlüssel dazu;
+  **Artikel platzieren mit** nimmt dann das Symbol des Projekts oder setzt die Kopie an dessen Stelle, solange kein
+  platziertes Symbol andere Anschlüsse bekäme. CSV, EPLAN-XML und kopierte Seiten tragen die Zeichnungen nicht. Eine
+  Kopie, die sich nicht lesen lässt oder größer ist als jedes hier gemachte Symbol, wird ausgelassen. Befehle:
+  `copy_part_symbols`, `use_part_symbols`.
 - **Symbolvarianten** (Registerkarte *Grafik*): die Symbole, die ein EPLAN-Import (EDZ, Artikel-XML) dem Artikel
   gegeben hat, jeweils mit Zeichnung, Schlüssel, Funktionstyp, SPS-Kanal, Warnungen und nicht aufgelösten
   Platzierungen. **Als Vorgabe setzen** macht eine zur Hauptfunktion, die platziert wird, wenn keine Variante gewählt

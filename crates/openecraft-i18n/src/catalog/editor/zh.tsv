@@ -2927,6 +2927,7 @@ Switches, push buttons and room thermostats	开关、按钮和室内温控器
 Symbol editor	符号编辑器
 Symbol table import failed: {}	符号表导入失败：{}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	此页上的符号和导线会被绘制，但不评估（无设备、连接或报表）。
+Symbols in the JSON export	JSON 导出中的符号
 Symbols placed next get this device tag (contacts are numbered on)	接下来放置的符号将获得此设备标识符（触点继续编号）
 Symbols using it go back to their built-in definition	使用它的符号恢复为内置定义
 Symbols using it keep their placed properties	使用它的符号保留已放置的属性
@@ -3137,6 +3138,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	无法分配已放置符号的部件。
 The part picture is no longer in the symbol	部件图片已不在符号中
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
+The parts take the project symbols their functions name along, for projects that lack them	部件会带上其功能所使用的项目符号，用于没有这些符号的项目
 The plane C0 of its light distribution turns with it	其配光的 C0 平面随之转动
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板

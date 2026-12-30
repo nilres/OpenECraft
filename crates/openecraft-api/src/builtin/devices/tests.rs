@@ -1323,3 +1323,58 @@ fn a_function_of_a_part_gets_its_symbol_and_the_mark_of_the_default() {
         assert!(err.contains(why), "{err}");
     }
 }
+
+#[test]
+fn a_part_takes_its_symbol_into_another_project() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let (p, mut prj) = setup();
+    let own = |name: &str| UserSymbol { key: "user:own_no".into(), name: name.into(), function_kind: Some(FnKind::No), pins: ["1", "2"].map(|l| UserPin { label: l.into(), ..Default::default() }).to_vec(), ..Default::default() };
+    prj.normalize();
+    let empty = prj.clone();
+    prj.symbols.push(own("Own contact"));
+    prj.parts.push(Part { number: "T.K".into(), functions: vec![FunctionTemplate { symbol: "user:own_no".into(), ..FunctionTemplate::new(FnKind::No, "13 14") }], ..Default::default() });
+    prj.normalize();
+    let prj = step(&p, &prj, "copy_part_symbols", json!({ "part": "T.K", "date": "2026-12-29" }), true, &[]);
+    let list = |prj: &Project| run(&mut with_project(prj.clone()), "list_part_functions", json!({ "part": "T.K" })).unwrap();
+    assert_eq!(list(&prj)["symbols"], json!([{ "key": "user:own_no", "name": "Own contact", "from_key": "user:own_no", "from_name": "Own contact", "date": "2026-12-29" }]));
+    let part = json!({ "part": prj.parts.iter().find(|x| x.number == "T.K").unwrap() });
+
+    // One step, which `step` undoes and redoes, brings the part and its symbol; it is placed with it.
+    let other = step(&p, &empty, "save_project_part", part.clone(), true, &[]);
+    assert_eq!(other.symbols.last().map(|u| u.name.as_str()), Some("Own contact"));
+    let page = other.pages.iter().find(|p| p.is_editable()).unwrap().name.clone();
+    let placed = step(&p, &other, "place_part", json!({ "page": page, "part": "T.K", "x": 100, "y": 100 }), true, &[]);
+    assert!(placed.pages.iter().flat_map(|p| &p.symbols).any(|s| s.sym == "user:own_no"));
+
+    // Where the project has another drawing, its symbol stays unless it is said to go.
+    let mut clashing = empty.clone();
+    clashing.symbols.push(own("Contact of another"));
+    clashing.normalize();
+    let names = |prj: &Project| prj.symbols.iter().filter(|u| u.key.starts_with("user:own_no")).map(|u| (u.key.clone(), u.name.clone())).collect::<Vec<_>>();
+    let pair = |key: &str, name: &str| (key.to_string(), name.to_string());
+    let named = |prj: &Project| list(prj)["functions"][0]["symbol"].as_str().unwrap().to_string();
+    let beside = step(&p, &clashing, "save_project_part", part.clone(), true, &[]);
+    assert_eq!((names(&beside), named(&beside)), (vec![pair("user:own_no", "Contact of another"), pair("user:own_no_import_1", "Own contact")], "user:own_no_import_1".into()));
+    let with = |clash: &str| {
+        let mut args = part.clone();
+        args["clash"] = json!(clash);
+        args
+    };
+    let kept = step(&p, &clashing, "save_project_part", with("keep"), true, &[]);
+    assert_eq!((names(&kept), named(&kept)), (vec![pair("user:own_no", "Contact of another")], "user:own_no".into()));
+    let replaced = step(&p, &clashing, "save_project_part", with("replace"), true, &[]);
+    assert_eq!((names(&replaced), named(&replaced)), (vec![pair("user:own_no", "Own contact")], "user:own_no".into()));
+    assert!(refused(&p, &clashing, "save_project_part", with("both")).contains("rename, keep, replace"));
+
+    // The answer can be given later.
+    let later = step(&p, &beside, "use_part_symbols", json!({ "part": "T.K", "clash": "keep" }), true, &[]);
+    assert_eq!(named(&later), "user:own_no");
+    let later = step(&p, &later, "use_part_symbols", json!({ "part": "T.K", "clash": "replace" }), true, &[]);
+    assert_eq!(names(&later)[0], pair("user:own_no", "Own contact"));
+    for (name, args) in [("copy_part_symbols", json!({ "part": "T.NONE" })), ("use_part_symbols", json!({ "part": "T.NONE", "clash": "keep" }))] {
+        let err = refused(&p, &prj, name, args);
+        assert!(err.contains("Unknown part"), "{name}: {err}");
+    }
+}

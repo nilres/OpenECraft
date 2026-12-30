@@ -2933,6 +2933,7 @@ Switches, push buttons and room thermostats	スイッチ、押しボタン、室
 Symbol editor	シンボルエディター
 Symbol table import failed: {}	シンボルテーブルのインポートに失敗しました: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	このページのシンボルと電線は描画されますが、評価されません (デバイス、接続、レポートは生成されません)。
+Symbols in the JSON export	JSON エクスポートのシンボル
 Symbols placed next get this device tag (contacts are numbered on)	次に配置するシンボルにこのデバイスタグが付きます (接点には続き番号が付きます)
 Symbols using it go back to their built-in definition	使用しているシンボルは組み込みの定義に戻ります
 Symbols using it keep their placed properties	使用しているシンボルは配置されたプロパティを保持します
@@ -3143,6 +3144,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	配置したシンボルの部品を割り当てられませんでした。
 The part picture is no longer in the symbol	部品画像はもうシンボルにありません
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
+The parts take the project symbols their functions name along, for projects that lack them	部品は、機能が使うプロジェクトのシンボルを、それがないプロジェクトのために含みます
 The plane C0 of its light distribution turns with it	その配光の C0 面も一緒に回転します
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー
