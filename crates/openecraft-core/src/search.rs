@@ -283,7 +283,7 @@ const OBJECTS: [ObjectClass; 5] = [ObjectClass::Project, ObjectClass::Page, Obje
 pub fn check(prj: &Project, q: &Query) -> Result<(), String> {
     q.pattern()?;
     let node = q.structure.trim();
-    if !node.is_empty() && Dt::parse_structure(node).structure().is_empty() {
+    if !node.is_empty() && node_of(prj, node).structure().is_empty() {
         return Err(tr_fmt!("Not a structure: {} (e.g. =A1+L1)", node));
     }
     let defs = if q.property.trim().is_empty() { Vec::new() } else { named(prj, &q.property)? };
@@ -298,6 +298,11 @@ pub fn check(prj: &Project, q: &Query) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// The structure node typed as `node`, with the signs of the project (`@CAB1`) or the usual ones.
+fn node_of(prj: &Project, node: &str) -> Dt {
+    Dt::parse_structure(&prj.structures.notation.read(node))
 }
 
 /// The key of a text in [`Hit::key`].
@@ -321,7 +326,7 @@ struct Scope {
 impl Scope {
     fn of(prj: &Project, q: &Query) -> Scope {
         let pages = (!q.pages.is_empty()).then(|| prj.pages.iter().enumerate().filter(|(_, p)| q.pages.contains(&p.id)).map(|(i, _)| i).collect());
-        let node = Some(q.structure.trim()).filter(|n| !n.is_empty()).map(Dt::parse_structure);
+        let node = Some(q.structure.trim()).filter(|n| !n.is_empty()).map(|n| node_of(prj, n));
         Scope { pages, node }
     }
 
