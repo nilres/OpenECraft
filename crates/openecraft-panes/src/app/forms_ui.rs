@@ -483,6 +483,31 @@ pub fn headings_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str
     edit
 }
 
+/// The columns whose value starts a new page when it changes.
+pub fn new_page_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], titles: &[&str]) -> Edit {
+    ui.label(RichText::new(tr("New page")).strong()).on_hover_text(tr("A new page starts whenever the value of the column differs from that of the row above; sort the rows by it"));
+    let mut edit = Edit::None;
+    let mut remove = None;
+    for (i, c) in form.new_page.iter_mut().enumerate() {
+        ui.horizontal(|ui| {
+            edit.changed(column_combo(ui, ("rfnewpage", i), c, headers, titles));
+            if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                remove = Some(i);
+            }
+        });
+    }
+    if let Some(i) = remove {
+        form.new_page.remove(i);
+        edit.clicked(true, "remove_new_page_column");
+    }
+    let free = headers.iter().find(|h| !form.new_page.iter().any(|x| x == **h));
+    if let (Some(free), true) = (free, icons::text_button(ui, Icon::Plus, tr("Add column")).clicked()) {
+        form.new_page.push(free.to_string());
+        edit.clicked(true, "add_new_page_column");
+    }
+    edit
+}
+
 /// The text elements of a title block in text mode, drawn with the values of a page (`value`).
 /// They have no automatic place to go back to: Discard takes them back to how they were when
 /// text mode began.
@@ -1608,6 +1633,7 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
                 edit.and(sort_editor(ui, &mut form, &all_headers, &all_titles));
                 ui.add_space(8.0);
                 edit.and(headings_editor(ui, &mut form, &all_headers, &all_titles));
+                edit.and(new_page_editor(ui, &mut form, &all_headers, &all_titles));
             });
         });
         ui.add_space(6.0);

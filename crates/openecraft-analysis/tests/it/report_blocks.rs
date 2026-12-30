@@ -911,6 +911,38 @@ fn headings_group_the_rows_with_subtotals_below_them() {
 }
 
 #[test]
+fn a_new_page_starts_where_a_column_of_the_form_changes() {
+    let form = |new_page: &[&str], rows| ReportForm {
+        columns: vec!["Manufacturer".into(), "Part number".into()],
+        sort: vec![SortKey { column: "Manufacturer".into(), descending: false }],
+        new_page: new_page.iter().map(|c| c.to_string()).collect(),
+        hide_sums: true,
+        rows,
+        ..Default::default()
+    };
+    let shown = |f: ReportForm| tables_of(&with_parts_list(f), "Parts");
+    let makers = |t: &PageTable| t.rows.iter().map(|r| r[0].clone()).collect::<std::collections::BTreeSet<_>>();
+    let one = shown(form(&["Nowhere"], 500));
+    assert_eq!(one.len(), 1, "an unknown column starts no page");
+    let all = makers(&one[0]);
+    assert!(all.len() > 1);
+
+    let pages = shown(form(&["Manufacturer"], 500));
+    assert_eq!(pages.len(), all.len(), "a page per manufacturer");
+    assert_eq!(pages.iter().flat_map(|t| &t.rows).collect::<Vec<_>>(), one[0].rows.iter().collect::<Vec<_>>(), "every row once");
+    let short = shown(form(&["Manufacturer"], 2));
+    assert!(short.len() > pages.len() && short.iter().all(|t| t.rows.len() <= 2 && makers(t).len() == 1));
+    assert_eq!(short.iter().map(|t| t.rows.len()).sum::<usize>(), one[0].rows.len());
+
+    // The heading of the row goes with it, the sums stay with the rows above.
+    let grouped = ReportForm { headings: vec!["Manufacturer".into()], subtotals: true, totals: vec!["Qty".into()], columns: vec!["Part number".into(), "Qty".into()], ..form(&["Manufacturer"], 500) };
+    for t in shown(grouped) {
+        assert_eq!((t.marks[0].kind, t.marks.last().unwrap().kind), (RowKind::Heading, RowKind::Sum));
+        assert_eq!(t.marks.iter().filter(|m| m.kind == RowKind::Heading).count(), 1);
+    }
+}
+
+#[test]
 fn sums_are_carried_over_and_headings_repeated_on_the_next_page() {
     let form = ReportForm { columns: vec!["Part number".into(), "Qty".into()], totals: vec!["Qty".into()], headings: vec!["Manufacturer".into()], carry: true, hide_sums: true, rows: 4, ..Default::default() };
     let prj = with_parts_list(form);
