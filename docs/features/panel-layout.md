@@ -324,7 +324,10 @@ back.
 Every schematic connection between placed devices is routed from its connection point
 (rotated devices, aux blocks, terminal by terminal) into the duct the terminal faces and
 through the cable duct network (shortest path) → wire list with lengths, wires shown in
-2D / 3D.
+2D / 3D. A wire between two connection points of one device placed as a whole (a jumper on a
+relay, a wire jumper on a terminal strip) does not enter the ducts: it is as long as the way
+from one point to the other at the device, plus the wire reserve. A routing rule for this wire
+can still lead it along a duct.
 
 **Duct fill levels**: cross sections of the routed wires (with insulation), cables and
 tubes against the cross section inside the duct (between its walls, base and cover) at

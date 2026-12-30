@@ -2172,7 +2172,8 @@ pub enum EndKind {
 
 impl RoutedWire {
     /// The wire links two connection points of one device: it is in the wiring with its
-    /// length, but not laid in 3D, and drawn there only when selected.
+    /// length from one to the other at the device, not laid through the ducts (unless a routing
+    /// rule of its own says so) nor in 3D, and drawn there only when selected.
     pub fn links_one_device(&self) -> bool {
         self.link
     }
@@ -2407,10 +2408,24 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let e = &prj.layout.enclosures[ea];
         let carried = Carried::laid(prj, &c.cable, &c.net);
         let usable = !rules.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
-        let steps = rules.steps(&RuledWire { from: &from, to: &to, potential: &c.potential, class: carried.class, enclosures: (ea, eb), at: (pa.pos, pb.pos), usable });
+        // A link stays at its device, unless a rule of its own leads it through a duct (or points lead it on the door).
+        let link = sa.tag == sb.tag && ia.id == ib.id;
+        let at_device = link && c.cable.is_empty();
+        let mut steps = rules.steps(&RuledWire { from: &from, to: &to, potential: &c.potential, class: carried.class, enclosures: (ea, eb), at: (pa.pos, pb.pos), usable: usable && !at_device });
+        if at_device && !steps.iter().any(|s| s.take == crate::model::routing3d::Take::Through) {
+            steps.clear();
+        }
+        let point = |s, pin| points.get(&ia.id).and_then(|of| point_of(prj, of, s, pin));
+        let across = |a: P, b: P| link_route(ia, [point(sa, c.a.pin), point(sb, c.b.pin)], vec![a, b]);
         let carried = Some(carried);
         let mut ruled;
         let (r, length, door_routes, legs) = match (da, db) {
+            (Some(a), Some(b)) if at_device && !control.is_some_and(|c| c.leads()) => {
+                ruled = Ruled::default();
+                let on_door = across(p(a[0], a[1]), p(b[0], b[1]));
+                let length = on_door.plate_length;
+                (Route { points: Vec::new(), plate_length: 0.0, ..on_door.clone() }, length, (Some(on_door), None), Vec::new())
+            }
             // Both ends on one leaf of the door: along the door, not into the cabinet.
             (Some(a), Some(b)) if ea == eb && doors::leaf_index(e, a[0]) == doors::leaf_index(e, b[0]) => {
                 let on_door = route_along_door(e, [(a, xa), (b, xb)], control, looped, radius, &|s, t| on_door(ea, s, t));
@@ -2423,8 +2438,10 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
                 let net = networks.of(ea);
                 let (led, by) = route_rules::follow_first(&steps, usable, |s| net.led(pa, pb, carried, &|_, _, _| 1.0, s));
                 ruled = by;
-                let r = led.unwrap_or_else(|| net.route(pa, pb, carried, &|_, _, _| 1.0));
-                let length = r.plate_length + la + lb;
+                let direct = led.is_none() && at_device && da.is_none();
+                let r = led.unwrap_or_else(|| if direct { across(pa.pos, pb.pos) } else { net.route(pa, pb, carried, &|_, _, _| 1.0) });
+                // The direct way does not go down to the plate.
+                let length = r.plate_length + if direct { 0.0 } else { la + lb };
                 (r, length, (ra, rb), Vec::new())
             }
             // Into another enclosure of the line-up through the cable passages.
@@ -2471,11 +2488,27 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
             terminals: (ta, tb),
             axes: (xa, xb),
             legs,
-            link: sa.tag == sb.tag && ia.id == ib.id,
+            link,
             ruled,
         });
     }
     Wired { routed, ends, routed_at, open, open_at }
+}
+
+/// The way of a wire between two connection points of the device `it`: across the device from
+/// one to the other, over its front where they open to opposite sides. A point that is not known
+/// may be anywhere on it: its longer side counts.
+fn link_route(it: &PanelItem, ends: [Option<&PlacedPoint>; 2], points: Vec<P>) -> Route {
+    let plate_length = match ends {
+        [Some(a), Some(b)] => {
+            let across = (a.pos[0] - b.pos[0]).hypot(a.pos[1] - b.pos[1]);
+            let opposite = crate::parts::vec3::dot(a.dir, b.dir) < -0.5;
+            let to_front = |q: &PlacedPoint| (it.z + it.d - q.pos[2]).max(0.0);
+            across + if opposite { to_front(a) + to_front(b) } else { (a.pos[2] - b.pos[2]).abs() }
+        }
+        _ => it.w.max(it.h),
+    };
+    Route { points, plate_length, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped: false, lift: 0.0 }
 }
 
 /// Second pass of the virtual wiring when a duct is filled above the limit: all wires
@@ -2508,7 +2541,7 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
             loads.add(r, *area);
         }
     }
-    order.retain(|&i| !routed[i].on_door() && routed[i].legs.is_empty());
+    order.retain(|&i| !routed[i].on_door() && routed[i].legs.is_empty() && (!routed[i].link || routed[i].route.via_ducts));
     for i in order {
         let (from, to) = ends[i];
         let area = areas[i];
@@ -2516,7 +2549,7 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
         let (net, cost) = (networks.of(routed[i].enclosure), |duct: u64, s: f32, t: f32| loads.cost(duct, s, t, area));
         // The rules it follows are followed again: they come before the fill.
         let w = &routed[i];
-        let ruled = RuledWire { from: &w.from, to: &w.to, potential: &w.potential, class: carried.class, enclosures: (w.enclosure, w.enclosure), at: (from.pos, to.pos), usable: true };
+        let ruled = RuledWire { from: &w.from, to: &w.to, potential: &w.potential, class: carried.class, enclosures: (w.enclosure, w.enclosure), at: (from.pos, to.pos), usable: !w.link || !w.cable.is_empty() };
         let steps = if w.ruled.led { rules.steps(&ruled) } else { Vec::new() };
         let led = route_rules::follow(&steps, true, |s| net.led(from, to, Some(carried), &cost, s)).0;
         let r = led.unwrap_or_else(|| net.route(from, to, Some(carried), &cost));

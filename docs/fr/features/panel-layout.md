@@ -371,7 +371,11 @@ place sur lui (`leaf`, `leaf_x`) ; l'import les relit.
 Chaque liaison du schéma entre appareils placés est routée depuis son point de
 connexion (appareils tournés, blocs auxiliaires, borne par borne) vers la goulotte à
 laquelle la borne fait face, puis à travers le réseau de goulottes (plus court
-chemin) → liste de fils avec longueurs, fils affichés en 2D / 3D.
+chemin) → liste de fils avec longueurs, fils affichés en 2D / 3D. Un fil entre deux
+points de connexion d'un même appareil placé d'un seul bloc (un pontage sur un relais, un
+pont filaire sur un bornier) n'entre pas dans les goulottes : sa longueur est celle du chemin
+d'un point à l'autre sur l'appareil, plus la réserve de fil. Une règle de routage propre à ce
+fil peut toujours le mener par une goulotte.
 
 **Taux de remplissage des goulottes** : sections des fils routés (avec isolant), des
 câbles et des tubes rapportées à la section intérieure de la goulotte (entre ses
