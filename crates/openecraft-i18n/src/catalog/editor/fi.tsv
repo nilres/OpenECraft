@@ -1,6 +1,6 @@
+# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiaali {}
   (built-in)	  (sisäinen)
-# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(kuten tila)
 (choose a part)	(valitse osa)
 (choose)	(valitse)
@@ -5018,10 +5018,10 @@ This project has a stored script that is to run by itself after changes of the p
 This project has changed since the check	Tämä projekti on muuttunut tarkistuksen jälkeen
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Tämä projekti on projektin {1} aliprojekti {0} (irrotettu {2}). Tallenna se ja liitä se pääprojektiin, kun työ on valmis.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Tämä projekti on tehty ennen kuin tekstikoot olivat versaalikorkeuksia (ISO 3098): sen tekstit tulostuvat nyt noin 11 % suurempina. Mitä sen tekstikoille tehdään?
-This representation has no drawing to place	Tällä esityksellä ei ole sijoitettavaa piirustusta
 This repository names programs itself that git can run for a commit. Nothing was committed yet:	Tämä tietovarasto nimeää itse ohjelmia, joita git voi suorittaa commitin yhteydessä. Mitään ei ole vielä commitoitu:
 This repository names programs itself that git can run for this step. Nothing was changed or sent yet:	Tämä tietovarasto nimeää itse ohjelmia, joita git voi suorittaa tätä vaihetta varten. Mitään ei ole vielä muutettu tai lähetetty:
 This repository names programs itself that git runs for later steps, such as a commit. Nothing was set up yet:	Tämä tietovarasto nimeää itse ohjelmia, joita git suorittaa myöhemmissä vaiheissa, kuten commitissa. Mitään ei ole vielä määritetty:
+This representation has no drawing to place	Tällä esityksellä ei ole sijoitettavaa piirustusta
 This server cannot validate a saved sign-in. Sign in with your password.	Tämä palvelin ei voi tarkistaa tallennettua kirjautumista. Kirjaudu salasanalla.
 This stretch runs straight at any angle instead of in right angles	Tämä osuus kulkee suorana missä tahansa kulmassa suorien kulmien sijaan
 This terminal	Tämä riviliitin
