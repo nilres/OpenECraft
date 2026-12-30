@@ -1231,6 +1231,7 @@ Removes the rule	Kuralı kaldırır
 Removes the wiring marks of wires that no longer exist	Artık var olmayan tellerin kablolama işaretlerini kaldırır
 Renames a device with all its functions	Bir cihazı tüm fonksiyonlarıyla birlikte yeniden adlandırır
 Renames a layer together with the layer of its items	Bir katmanı, öğelerinin katmanıyla birlikte yeniden adlandırır
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Çizgi tipi tablosundaki bir çizgi tipini yeniden adlandırır; onu kullanan şekiller, katmanlar, sayfa şablonları, makrolar ve revizyon stilleri onu korur
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Bir yapı tanımlayıcısını tüm projede yeniden adlandırır: sayfalar, cihazlar, kablolar, tanım ve çalışma alanları
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Projenin bir antedini yeniden adlandırır; onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri onu izler
 Renames an enclosure or room; its copper bars, manufacturing jobs, installation plan pages and place in the plant layout follow	Bir panoyu veya odayı yeniden adlandırır; bakır baraları, üretim işleri, tesisat planı sayfaları ve tesis yerleşimindeki yeri de güncellenir

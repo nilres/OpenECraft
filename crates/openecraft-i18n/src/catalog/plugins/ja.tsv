@@ -1183,6 +1183,7 @@ Removes the rule	ルールを削除します
 Removes the wiring marks of wires that no longer exist	存在しなくなった電線の配線マークを削除します
 Renames a device with all its functions	デバイスの名前をすべての機能と共に変更します
 Renames a layer together with the layer of its items	レイヤーの名前を変更し、そのアイテムのレイヤーも変更します
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	線種テーブルの線種の名前を変更します。その線種を使用する図形、レイヤー、ページテンプレート、マクロ、リビジョンスタイルはそのまま使用します
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	プロジェクト全体で構造識別子の名前を変更します: ページ、デバイス、ケーブル、定義、作業領域
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	プロジェクトの表題欄の名前を変更します。それを選んだページ、ページテンプレート、図枠、ページタイプも変わります
 Renames the bus system	バスシステムの名前を変更します

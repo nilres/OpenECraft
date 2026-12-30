@@ -1201,6 +1201,7 @@ Removes the rule	Удаляет правило
 Removes the wiring marks of wires that no longer exist	Удаляет отметки монтажа проводов, которых больше нет
 Renames a device with all its functions	Переименовывает устройство со всеми его функциями
 Renames a layer together with the layer of its items	Переименовывает слой вместе со слоем его объектов
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Переименовывает тип линии из таблицы типов линий; фигуры, слои, шаблоны листов, макросы и стили ревизий, которые его используют, сохраняют его
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Переименовывает идентификатор структуры во всём проекте: листы, устройства, кабели, определение и рабочие области
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Переименовывает основную надпись проекта; листы, шаблоны листов, рамки листов и типы листов, выбравшие её, следуют за ней
 Renames the bus system	Переименовывает шинную систему

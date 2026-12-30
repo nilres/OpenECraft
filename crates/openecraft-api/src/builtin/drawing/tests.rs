@@ -1900,6 +1900,15 @@ fn line_types_are_defined_and_set_on_shapes_and_layers() {
     assert_eq!(r["line_type"].as_str(), Some("Phantom"));
     assert!(run(&mut s, "set_layer_line_type", json!({ "layer": "Nowhere", "line_type": "dashed" })).is_err());
 
+    let start = s.project().unwrap().clone();
+    let r = run(&mut s, "rename_line_type", json!({ "line_type": "Phantom", "name": " Spare " })).unwrap();
+    assert_eq!(r["line_types"][5]["name"].as_str(), Some("Spare"));
+    assert_eq!((shape(&s).line_type.as_str(), s.project().unwrap().layers[0].line_type_key()), ("Spare", "Spare"));
+    assert!(run(&mut s, "rename_line_type", json!({ "line_type": "Phantom", "name": "X" })).unwrap_err().contains("No line type Phantom"));
+    assert!(run(&mut s, "rename_line_type", json!({ "line_type": "Spare", "name": "Dotted" })).unwrap_err().contains("built in"));
+    run(&mut s, "rename_line_type", json!({ "line_type": "Spare", "name": "Phantom" })).unwrap();
+    assert_eq!(*s.project().unwrap(), start);
+
     let r = run(&mut s, "remove_line_type", json!({ "name": "Phantom" })).unwrap();
     assert_eq!(r["users"].as_u64(), Some(2));
     assert!(shape(&s).line_type.is_empty() && shape(&s).dashed);

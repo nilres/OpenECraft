@@ -494,17 +494,20 @@ the line width (2.5 mm long, ten times the width of wider lines), follows a curv
 drawn alike on screen and in the PDF, SVG and DXF / DWG export; the line stops at the base
 of a closed or filled head.
 
-**Line types:** besides the built-in solid, dashed, dash-dot, dotted and dash-dot-dot
-lines a project has a **line-type table** (Layers pane, *Line types*; command line / MCP:
-`list_line_types`, `set_line_type`, `remove_line_type`). An entry has a pattern in mm
-(above 0 a stroke, below 0 a gap, 0 a dot, e.g. `6 -1.2 0.4 -1.2`), a pattern length that
-stretches it, a colour index (AutoCAD colour 1 to 255) for the lines without a colour of
-their own, and a projection: anew at every corner or continuous along the whole outline
-(curves always run on). A shape takes a line type and its own pattern length in its
-properties (*Line type*, *Pattern length*; `set_shape_line_type`), a layer in the Layers
-pane (`set_layer_line_type`). The patterns are drawn as strokes, alike on screen and in the
-PDF, SVG and DXF / DWG export. Projects without the table are written as before; older
-versions draw such a line dashed.
+**Line types:** besides the built-in solid, dashed, dash-dot, dotted and dash-dot-dot lines a
+project has a **line-type table** (Layers pane, *Line types*; command line / MCP:
+`list_line_types`, `set_line_type`, `rename_line_type`, `remove_line_type`). An entry has a
+name, typed in the table (e.g. *Supplied by customer*): shapes, layers, page templates, macros
+of the project and revision styles that use the line type keep it when it is renamed; the name
+must not be empty, that of another line type (upper and lower case count as the same) or a
+built-in one. It also has a pattern in mm (above 0 a stroke, below 0 a gap, 0 a dot, e.g.
+`6 -1.2 0.4 -1.2`), a pattern length that stretches it, a colour index (AutoCAD colour 1 to
+255) for the lines without a colour of their own, and a projection: anew at every corner or
+continuous along the whole outline (curves always run on). A shape takes a line type and its
+own pattern length in its properties (*Line type*, *Pattern length*; `set_shape_line_type`), a
+layer in the Layers pane (`set_layer_line_type`). The patterns are drawn as strokes, alike on
+screen and in the PDF, SVG and DXF / DWG export. Projects without the table are written as
+before; older versions draw such a line dashed.
 
 **Segment table:** the properties of a line, polyline, polygon, spline, rectangle, circle,
 ellipse, arc or sector list its points with their coordinates (from the base point of the

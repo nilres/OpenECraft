@@ -1202,6 +1202,7 @@ Removes the rule	Verwijdert de regel
 Removes the wiring marks of wires that no longer exist	Verwijdert de bedradingsmarkeringen van draden die niet meer bestaan
 Renames a device with all its functions	Hernoemt een apparaat met al zijn functies
 Renames a layer together with the layer of its items	Hernoemt een laag samen met de laag van de elementen ervan
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Hernoemt een lijntype van de lijntypetabel; de vormen, lagen, paginasjablonen, macro's en revisiestijlen die het gebruiken, behouden het
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Hernoemt een structuuraanduiding in het hele project: pagina's, apparaten, kabels, definitie en werkgebieden
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Hernoemt een titelblok van het project; pagina's, paginasjablonen, plotkaders en paginatypen die het kozen volgen
 Renames the bus system	Hernoemt het bussysteem

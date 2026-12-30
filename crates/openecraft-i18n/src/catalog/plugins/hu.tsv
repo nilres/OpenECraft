@@ -1201,6 +1201,7 @@ Removes the rule	Eltávolítja a szabályt
 Removes the wiring marks of wires that no longer exist	Eltávolítja a már nem létező vezetékek huzalozási jelöléseit
 Renames a device with all its functions	Átnevez egy készüléket az összes funkciójával együtt
 Renames a layer together with the layer of its items	Átnevez egy réteget az elemei rétegével együtt
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Átnevezi a vonaltípus-táblázat egyik vonaltípusát; az azt használó alakzatok, rétegek, oldalsablonok, makrók és revízióstílusok megtartják
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Átnevez egy struktúraazonosítót a teljes projektben: oldalak, készülékek, kábelek, definíció és munkaterületek
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Átnevezi a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok követik
 Renames the bus system	Átnevezi a buszrendszert

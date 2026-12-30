@@ -1202,6 +1202,7 @@ Removes the rule	Rimuove la regola
 Removes the wiring marks of wires that no longer exist	Rimuove i contrassegni di cablatura dei conduttori che non esistono più
 Renames a device with all its functions	Rinomina un dispositivo con tutte le sue funzioni
 Renames a layer together with the layer of its items	Rinomina un livello insieme al livello dei suoi elementi
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Rinomina un tipo di linea della tabella dei tipi di linea; le forme, i livelli, i modelli di pagina, le macro e gli stili di revisione che lo usano lo mantengono
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Rinomina un identificatore di struttura in tutto il progetto: pagine, dispositivi, cavi, definizione e aree di lavoro
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Rinomina un cartiglio del progetto; le pagine, i modelli di pagina, le cornici di stampa e i tipi di pagina che lo hanno scelto lo seguono
 Renames the bus system	Rinomina il sistema bus

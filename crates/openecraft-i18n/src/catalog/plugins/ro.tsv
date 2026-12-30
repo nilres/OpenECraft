@@ -1201,6 +1201,7 @@ Removes the rule	Elimină regula
 Removes the wiring marks of wires that no longer exist	Elimină marcajele de cablare ale conductoarelor care nu mai există
 Renames a device with all its functions	Redenumește un dispozitiv cu toate funcțiile sale
 Renames a layer together with the layer of its items	Redenumește un strat împreună cu stratul elementelor sale
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Redenumește un tip de linie din tabelul tipurilor de linie; formele, straturile, șabloanele de pagină, macrourile și stilurile de revizie care îl folosesc îl păstrează
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Redenumește un identificator de structură în tot proiectul: pagini, dispozitive, cabluri, definiție și zone de lucru
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Redenumește un cartuș al proiectului; paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales îl urmează
 Renames the bus system	Redenumește sistemul de magistrală

@@ -1202,6 +1202,7 @@ Removes the rule	Remove a regra
 Removes the wiring marks of wires that no longer exist	Remove as marcas de fiação de fios que não existem mais
 Renames a device with all its functions	Renomeia um dispositivo com todas as suas funções
 Renames a layer together with the layer of its items	Renomeia uma camada junto com a camada de seus itens
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Renomeia um tipo de linha da tabela de tipos de linha; as formas, camadas, modelos de página, macros e estilos de revisão que o usam o mantêm
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Renomeia um identificador de estrutura em todo o projeto: páginas, dispositivos, cabos, definição e áreas de trabalho
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Renomeia um selo do projeto; as páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram o acompanham
 Renames the bus system	Renomeia o sistema de barramento

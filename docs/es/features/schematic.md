@@ -549,15 +549,20 @@ SVG y DXF / DWG; la línea termina en la base de una punta cerrada o rellena.
 **Tipos de línea:** además de las líneas incluidas continua, discontinua, de trazo y punto,
 punteada y de trazo y dos puntos, un proyecto tiene una **tabla de tipos de línea** (panel
 Capas, *Tipos de línea*; línea de comandos / MCP: `list_line_types`, `set_line_type`,
-`remove_line_type`). Una entrada tiene un patrón en mm (por encima de 0 un trazo, por debajo
-de 0 un hueco, 0 un punto, p. ej. `6 -1.2 0.4 -1.2`), una longitud de patrón que lo estira,
-un índice de color (color de AutoCAD de 1 a 255) para las líneas sin color propio y una
-proyección: de nuevo en cada esquina o seguido a lo largo de todo el contorno (las curvas
-siempre siguen). Una forma toma un tipo de línea y su propia longitud de patrón en sus
-propiedades (*Tipo de línea*, *Longitud del patrón*; `set_shape_line_type`), una capa en el
-panel Capas (`set_layer_line_type`). Los patrones se dibujan como trazos, igual en pantalla y
-en la exportación PDF, SVG y DXF / DWG. Los proyectos sin la tabla se escriben como antes;
-las versiones anteriores dibujan una línea así discontinua.
+`rename_line_type`, `remove_line_type`). Una entrada tiene un nombre que se escribe en la
+tabla (p. ej. *Suministro del cliente*): las formas, las capas, las plantillas de página, las
+macros del proyecto y los estilos de revisión que usan el tipo de línea lo conservan al
+cambiarle el nombre; el nombre no puede estar vacío ni ser el de otro tipo de línea (sin
+distinguir mayúsculas y minúsculas) o el de uno incluido. También tiene un patrón en mm (por
+encima de 0 un trazo, por debajo de 0 un hueco, 0 un punto, p. ej. `6 -1.2 0.4 -1.2`), una
+longitud de patrón que lo estira, un índice de color (color de AutoCAD de 1 a 255) para las
+líneas sin color propio y una proyección: de nuevo en cada esquina o seguido a lo largo de
+todo el contorno (las curvas siempre siguen). Una forma toma un tipo de línea y su propia
+longitud de patrón en sus propiedades (*Tipo de línea*, *Longitud del patrón*;
+`set_shape_line_type`), una capa en el panel Capas (`set_layer_line_type`). Los patrones se
+dibujan como trazos, igual en pantalla y en la exportación PDF, SVG y DXF / DWG. Los proyectos
+sin la tabla se escriben como antes; las versiones anteriores dibujan una línea así
+discontinua.
 
 **Tabla de segmentos:** las propiedades de una línea, polilínea, polígono, spline,
 rectángulo, círculo, elipse, arco o sector listan sus puntos con sus coordenadas (desde el

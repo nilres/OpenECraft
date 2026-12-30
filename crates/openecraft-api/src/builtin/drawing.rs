@@ -672,6 +672,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| set_line_type(p, a)),
     },
     CtxSpec {
+        name: "rename_line_type",
+        help: tr_const!("Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it"),
+        params: &[param("line_type", Kind::Str, tr_const!("Name of the line type")), param("name", Kind::Str, tr_const!("New name"))],
+        run: |c, a| {
+            c.edit(|p| {
+                graphics::rename_line_type(p, a.req("line_type"), a.req("name"))?;
+                Ok(line_types_json(p))
+            })
+        },
+    },
+    CtxSpec {
         name: "remove_line_type",
         help: tr_const!("Removes a line type from the line-type table; its shapes and layers keep the look older versions draw"),
         params: &[param("name", Kind::Str, tr_const!("Name of the line type"))],

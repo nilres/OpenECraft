@@ -1202,6 +1202,7 @@ Removes the rule	Odebere pravidlo
 Removes the wiring marks of wires that no longer exist	Odebere značky zapojení vodičů, které již neexistují
 Renames a device with all its functions	Přejmenuje přístroj se všemi jeho funkcemi
 Renames a layer together with the layer of its items	Přejmenuje vrstvu i vrstvu jejích objektů
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Přejmenuje typ čáry v tabulce typů čar; tvary, vrstvy, šablony stránek, makra a styly revizí, které jej používají, si jej ponechají
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Přejmenuje identifikátor struktury v celém projektu: stránky, přístroje, kabely, definici a pracovní oblasti
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Přejmenuje rohové razítko projektu; stránky, šablony stránek, rámečky výkresů a typy stránek, které ho zvolily, ho následují
 Renames the bus system	Přejmenuje sběrnicový systém

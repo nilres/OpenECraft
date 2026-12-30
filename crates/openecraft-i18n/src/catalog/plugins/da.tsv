@@ -1202,6 +1202,7 @@ Removes the rule	Fjerner reglen
 Removes the wiring marks of wires that no longer exist	Fjerner ledningsføringsmarkeringer for ledninger, der ikke længere findes
 Renames a device with all its functions	Omdøber en enhed med alle dens funktioner
 Renames a layer together with the layer of its items	Omdøber et lag sammen med laget for dets elementer
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Omdøber en linjetype i linjetypetabellen; de former, lag, sideskabeloner, makroer og revisionsstile, der bruger den, beholder den
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Omdøber en strukturbetegnelse i hele projektet: sider, enheder, kabler, definition og arbejdsområder
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Omdøber et tegningshoved i projektet; sider, sideskabeloner, plotrammer og sidetyper, der valgte det, følger med
 Renames the bus system	Omdøber bussystemet

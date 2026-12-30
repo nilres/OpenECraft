@@ -1945,6 +1945,7 @@ Renames a cable and updates its references throughout the project	Nimeää kaape
 Renames a device with all its functions	Nimeää laitteen uudelleen kaikkine toimintoineen
 Renames a layer together with the layer of its items	Nimeää tason uudelleen yhdessä sen kohteiden tason kanssa
 Renames a level, changes its elevation or height (the rooms on it move with it) or removes it (its rooms stay where they stand)	Nimeää kerroksen uudelleen, muuttaa sen korkeusasemaa tai korkeutta (sen huoneet siirtyvät mukana) tai poistaa sen (huoneet jäävät paikoilleen)
+Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Nimeää viivatyyppitaulukon viivatyypin uudelleen; sitä käyttävät muodot, tasot, sivumallit, makrot ja revisiotyylit säilyttävät sen
 Renames a placement scheme of the project; symbols, symbol variants and function definitions keep using it	Nimeää projektin sijoituskaavion uudelleen; symbolit, symbolivariantit ja toimintomääritykset jatkavat sen käyttöä
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Nimeää rakennetunnuksen uudelleen koko projektissa: sivut, laitteet, kaapelit, määritys ja työalueet
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Nimeää projektin nimiön uudelleen; sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit seuraavat
