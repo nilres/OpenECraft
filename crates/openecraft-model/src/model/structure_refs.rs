@@ -236,7 +236,7 @@ pub(crate) fn nested<R>(work: impl FnOnce() -> R) -> R {
 
 /// Runs the reading of a project file: ids of rows in the holders of its pages are
 /// resolved when it is done (by `finish`, which gets the project read).
-pub(crate) fn reading<T>(read: impl FnOnce() -> Result<T, String>, finish: impl FnOnce(&mut T)) -> Result<T, String> {
+pub(crate) fn reading<T, E>(read: impl FnOnce() -> Result<T, E>, finish: impl FnOnce(&mut T)) -> Result<T, E> {
     let before = (READING.with(|r| r.replace(true)), SCOPE.with(|d| d.replace(0)), PENDING.with(|p| p.replace(0)));
     let mut before = Some(before);
     let _restore = Restore(move || {

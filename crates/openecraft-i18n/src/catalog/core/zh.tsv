@@ -449,7 +449,6 @@ Cylinder, single-acting	气缸，单作用
 DC +	DC +
 DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	直流控制电路应为蓝色 (IEC 60204-1, 13.2.4)
-DC control circuits should be blue (NFPA 79, 13.2.4)	直流控制电路应为蓝色 (NFPA 79, 13.2.4)
 DC/DC converter	DC/DC 变换器
 DGP {}	DGP {}
 DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2（以前的原理图）
@@ -927,7 +926,6 @@ Inductive sensor, 2-wire	电感式传感器，2 线制
 Inductive sensor, 3-wire	电感式传感器，3 线制
 Inductor	电感器
 Inductor, choke	电感器、电抗器
-Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	北美工业控制柜：列名元件、AWG 截面积、导体颜色
 Info	信息
 Initial value	初始值
 Inner wall	内墙
@@ -1011,6 +1009,7 @@ Last inspection	上次检验
 Last revision	最新修订
 Latching	自锁
 Latitude is within ±90° and longitude within ±180°	纬度在 ±90° 以内，经度在 ±180° 以内
+Layout {}	布局 {}
 Lead time (days)	交货期（天）
 Leakage current	泄漏电流
 Leakage line	泄漏管路
@@ -1076,6 +1075,7 @@ Macro {} comes from standard {}, further down the list than {}	宏 {} 来自标�
 Macro {} has no variant {}	宏 {} 没有变体 {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
+Macros {} and {} have the same item number {}	宏 {} 和 {} 的条目编号相同：{}
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
 Main bonding	主等电位联结
@@ -2168,6 +2168,7 @@ Texts of further placements dropped, as their functions have others: {}	附加�
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
+The DXF file is incomplete: its end is missing	DXF 文件不完整: 缺少结尾
 The ID {} ({}) is used more than once	ID {}（{}）被多次使用
 The PDF has no pages that can be read	PDF 中没有可读取的页
 The PLC has no input or output {}	PLC 没有输入或输出 {}
@@ -2194,6 +2195,7 @@ The coordinates of the reference point {} are not valid	参考点 {} 的坐标�
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	场地的日光设定为某一时刻，但其参考点没有纬度和经度：无法确定太阳的位置
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
+The drawing has more than {} points	图纸超过 {} 个点
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 页的图大于页的绘图区域：适合选项可将其缩小
 The embedded copy of the reference drawing is damaged	参考图纸的嵌入副本已损坏
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
@@ -2524,6 +2526,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	�
 Where {} wires that end on a reference continue: no reference of the other sheet points back	{} 根在引用处结束的导线在哪里继续：另一页没有指回的引用
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	另一页上哪个引用接续导线：{} 对引用已按顺序连接
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最新修订的批准者（审阅）；{rev.2.approved_by}：再前一次
+Whole drawing	整个图纸
 Width (mm)	宽度 (mm)
 Winding connection	绕组接法
 Wire assigned to unknown cable {}	导线分配给了未知电缆 {}
@@ -2564,7 +2567,6 @@ Zener diode	齐纳二极管
 above	上方
 accepted	已接受
 added	已添加
-and {} more parts	以及另外 {} 个部件
 and {} more task areas	以及另外 {} 个任务区
 another sender took over the lock	其他发送者已接管锁定
 auto: {} (cable {})	自动：{}（电缆 {}）

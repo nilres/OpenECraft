@@ -10,6 +10,7 @@ use crate::symlib::{stacked, Order, Symbols};
 use crate::symbols::{ContactKind, Func, PinKind, SymbolDef};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub use crate::model::ops::Clip;
+pub use crate::symlib::merge_symbol_definitions;
 
 /// Context remembered between placements (e.g. the coil contacts belong to).
 #[derive(Default, Clone)]
@@ -1442,40 +1443,6 @@ fn paste_symbol_definitions<'a>(prj:&mut Project,clip:&'a Clip)->HashMap<&'a str
         .map(|(definition,key)|(definition.key.as_str(),key)).collect()
 }
 
-/// Installs definitions without replacing local revisions; returns a key per input. The manual
-/// order is the project's: it makes no definition differ, and a new one comes without a place. So is whether a symbol it
-/// has is retired; a new one comes as it is defined.
-pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::UserSymbol])->Vec<String> {
-    let mut library_keys = Vec::with_capacity(definitions.len());
-    for definition in definitions {
-        let mut incoming = definition.clone();
-        let mut suffix = 0;
-        loop {
-            // Also one the project draws from a standard: it is not added to General again.
-            match prj.symbols.iter().find(|s| s.key == incoming.key).or_else(|| crate::symlib::project_symbol(prj, &incoming.key)) {
-                Some(existing) => {
-                    incoming.sort_key.clone_from(&existing.sort_key);
-                    incoming.retired = existing.retired;
-                    if *existing == incoming {
-                        break;
-                    }
-                    suffix += 1;
-                    incoming.key = format!("{}_import_{}", definition.key, suffix);
-                }
-                None => {
-                    incoming.sort_key.clear();
-                    // Not the state of the different symbol whose key it had.
-                    incoming.retired = definition.retired;
-                    prj.symbols.push(incoming.clone());
-                    break;
-                }
-            }
-        }
-        library_keys.push(incoming.key);
-    }
-    library_keys
-}
-
 /// New designations of pasted terminals, by strip and designation: (number, levels).
 type NewBlocks = Vec<(String, Vec<u8>)>;
 
@@ -1535,6 +1502,36 @@ fn new_tag(prj: &mut Project, tag: &str, letter: &str, reserved: &mut BTreeSet<S
     let n = prj.allocate_tag_reserved(&dt.structure(), &letter, reserved);
     reserved.insert(n.clone());
     n
+}
+
+/// The new tags of copied devices (`tags`: as they come to the target) that are nested in another one of them that
+/// gets a new tag: they follow it (`-A1` → `-A2` takes `-A1-K1` to `-A2-K1`). `numbered`: whether a device gets a new tag.
+pub fn renumber_nested(prj: &mut Project, tags: &BTreeSet<String>, numbered: impl Fn(&str) -> bool, existing: &BTreeSet<String>, reserved: &mut BTreeSet<String>, rename: &mut HashMap<String, String>) {
+    use crate::device_boxes::nested_in;
+    // The tag of a device comes before those nested in it.
+    for outer in tags {
+        // Sorted: the tags that begin with this one follow it.
+        let nested: Vec<&String> = tags.range(outer.clone()..).take_while(|t| t.starts_with(outer.as_str())).filter(|t| nested_in(t, outer) && !rename.contains_key(*t)).collect();
+        if nested.is_empty() || (!rename.contains_key(outer) && !numbered(outer)) {
+            continue;
+        }
+        let new = rename.get(outer).cloned().unwrap_or_else(|| loop {
+            let new = new_tag(prj, outer, "", reserved);
+            let free = |t: &&String| {
+                let follows = format!("{new}{}", &t[outer.len()..]);
+                !existing.contains(&follows) && !reserved.contains(&follows)
+            };
+            if nested.iter().all(free) {
+                break new;
+            }
+        });
+        for t in nested {
+            let follows = format!("{new}{}", &t[outer.len()..]);
+            reserved.insert(follows.clone());
+            rename.insert(t.clone(), follows);
+        }
+        rename.insert(outer.clone(), new);
+    }
 }
 
 /// Next free address of `card` for a new point of symbol `def`.
@@ -1654,7 +1651,12 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     for part in &clip.parts {
         if !prj.parts.iter().any(|p| p.number == part.number) {
             let mut part = part.clone();
-            if let Some(key) = library_keys.get(part.symbol.as_str()) { part.symbol = key.clone(); }
+            // The symbols of the clip are those the part was placed with; its copies of them only go along.
+            let (placed, brought) = std::mem::take(&mut part.symbols).into_iter().partition(|e| openecraft_parts::symbol_copies::key(e).is_some_and(|k| library_keys.contains_key(k)));
+            part.symbols = brought;
+            let _ = crate::model::part_symbols::take_symbols(prj, &mut part, None);
+            part.symbols.extend::<Vec<_>>(placed);
+            crate::model::part_symbols::rename_symbols(&mut part, |k| library_keys.get(k).cloned());
             prj.parts.push(part);
         }
     }
@@ -1678,6 +1680,11 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     let own_device = |s: &&SymbolInst| s.box_role.is_device() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. }));
     let copied: BTreeSet<&str> = clip.symbols.iter().filter(own_device).map(|s| s.tag.as_str()).collect();
     let continuing: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.box_role.is_device() && !copied.contains(s.tag.as_str())).map(|s| target.complete(&source.relative(&s.tag))).collect();
+    let own_function = |s: &&SymbolInst| prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection));
+    let placed_tag = |s: &SymbolInst| target.complete(&source.relative(&s.tag));
+    let numbered: BTreeSet<String> = clip.symbols.iter().filter(own_function).map(placed_tag).filter(|t| existing.contains(t) && !continuing.contains(t)).collect();
+    let devices: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.tag.is_empty()).map(placed_tag).filter(|t| !continuing.contains(t)).collect();
+    renumber_nested(prj, &devices, |t| numbered.contains(t), &existing, &mut reserved, &mut rename);
     // The new ids by the ids of the clip (those of a clip from elsewhere may repeat).
     let mut new_ids: Vec<(u64, u64)> = Vec::new();
     // Structure boxes first: the symbols take the structure of the place they land.

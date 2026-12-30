@@ -3,7 +3,7 @@
 //! it is no, and the caller builds the netlists.
 
 use super::*;
-use crate::model::{DeviceBoxRole, Wire};
+use crate::model::{ConnDef, DeviceBoxRole, Wire};
 use std::cell::RefCell;
 use std::sync::Weak;
 
@@ -60,7 +60,7 @@ impl Group<'_> {
 }
 
 /// `b` is `a`, perhaps at another place.
-fn moved_only(a: &SymbolInst, b: &SymbolInst) -> bool {
+pub(super) fn moved_only(a: &SymbolInst, b: &SymbolInst) -> bool {
     if a == b {
         return true;
     }
@@ -166,7 +166,8 @@ pub(crate) fn same_connections(prj: &Project, was: &Page, now: &Page) -> bool {
 /// Whether every connection a cable core can be on ([`cored`]) is there on the pages as before, after an edit that changed
 /// the pages `changed` only (as they were and are; `prj`: the project after it): what changed holds no wire of a cable and
 /// none of the connection points of the core rows (`rows`) and of the pre-planned points, and no potential, interruption
-/// point or pin view takes it to a core elsewhere ([`cores_on_names`]). No where that cannot be told. What it asks of the
+/// point or pin view takes it to a core elsewhere ([`cores_on_names`]). A definition point on a wire gives a number, a
+/// colour or a cross-section and joins nothing: only the pre-planned ones are compared. No where that cannot be told. What it asks of the
 /// other pages is kept from edit to edit ([`Known`]).
 pub(crate) fn same_cored(prj: &Project, changed: &[(&Page, &Page)], rows: &dyn Fn() -> HashSet<End>) -> bool {
     KNOWN.with_borrow_mut(|known| same_cored_with(known, prj, changed, rows))
@@ -182,7 +183,7 @@ fn same_cored_with(known: &mut Known, prj: &Project, changed: &[(&Page, &Page)],
     // Something with a connection point a pin view can show changed.
     let mut device = false;
     for &(was, now) in changed.iter().filter(|(was, now)| was != now) {
-        if was.id != now.id || was.kind != now.kind || was.type_key != now.type_key || was.values != now.values || was.junctions != now.junctions || was.conn_defs != now.conn_defs {
+        if was.id != now.id || was.kind != now.kind || was.type_key != now.type_key || was.values != now.values || !planned(was).eq(planned(now)) {
             return false;
         }
         if !prj.analysed(was) && !prj.analysed(now) {
@@ -191,11 +192,13 @@ fn same_cored_with(known: &mut Known, prj: &Project, changed: &[(&Page, &Page)],
         let (Some(old), Some(new)) = (groups(prj, was), groups(prj, now)) else { return false };
         // A move alone changes what is joined where the wires are traced.
         let drawn = traced(prj, was) || traced(prj, now);
+        // A junction is in no group: with another one each group of the page may be joined otherwise.
+        let led = was.junctions != now.junctions;
         let come = new.keys().filter(|key| !old.contains_key(*key));
         for key in old.keys().chain(come) {
             let sides = [old.get(key), new.get(key)];
             let alike = match sides {
-                [Some(a), Some(b)] if a.untouched(b) && a.alike(b) => continue,
+                [Some(a), Some(b)] if !led && a.untouched(b) && a.alike(b) => continue,
                 [Some(a), Some(b)] => a.alike(b) && !drawn,
                 _ => false,
             };
@@ -218,6 +221,11 @@ fn same_cored_with(known: &mut Known, prj: &Project, changed: &[(&Page, &Page)],
     // shortcut: a core on any potential sends every edit of one to the whole search; follow the names from page to page when that gets slow.
     let table = prj.symbol_table();
     !known.any_core_on_a_name(prj, &table, &ends) && !changed.iter().any(|(was, _)| cores_on_names(prj, &table, was, &ends))
+}
+
+/// The pre-planned points of the page, the only definition points the connections are read from.
+fn planned(page: &Page) -> impl Iterator<Item = &ConnDef> {
+    page.conn_defs.iter().filter(|cd| cd.planned().is_some())
 }
 
 fn has_view(page: &Page) -> bool {

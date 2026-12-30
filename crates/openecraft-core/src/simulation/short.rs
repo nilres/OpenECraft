@@ -154,24 +154,24 @@ pub fn find(run: &Run) -> Vec<Short> {
     };
     // Potentials of different voltage: each against the first one of its group.
     let mut first: Vec<Option<usize>> = vec![None; c.nodes.len()];
+    // One short circuit per group is enough to tell.
+    let mut told = vec![false; c.nodes.len()];
     for (i, node) in c.nodes.iter().enumerate() {
         let Some(v) = node.fixed else { continue };
         let root = paths.uf.find(i);
         match first[root] {
             None => first[root] = Some(i),
-            Some(f) if (c.nodes[f].fixed.unwrap_or(v) - v).abs() > SAME => {
+            Some(f) if !told[root] && (c.nodes[f].fixed.unwrap_or(v) - v).abs() > SAME => {
                 short(&paths, (f, i), None);
-                // One short circuit per group is enough to tell.
-                first[root] = Some(usize::MAX);
+                told[root] = true;
             }
             Some(_) => {}
         }
     }
-    let grouped = |first: &[Option<usize>], root: usize| first[root] == Some(usize::MAX);
     for (i, b) in c.branches.iter().enumerate() {
         if matches!(b.kind, Kind::Source { .. } | Kind::Output { .. }) && run.conducts(i) && paths.joined(b.a, b.b) {
             let root = paths.uf.find(b.a);
-            if !grouped(&first, root) {
+            if !told[root] {
                 short(&paths, (b.a, b.b), Some(b.element));
             }
         }
@@ -180,7 +180,7 @@ pub fn find(run: &Run) -> Vec<Short> {
         let (a, b) = t.secondary;
         if run.fed(a) && paths.joined(a, b) {
             let root = paths.uf.find(a);
-            if !grouped(&first, root) {
+            if !told[root] {
                 short(&paths, (a, b), Some(t.element));
             }
         }
@@ -188,7 +188,7 @@ pub fn find(run: &Run) -> Vec<Short> {
     // Potentials that the wires of one net join, unless a source across them is told already.
     for (i, _) in c.nodes.iter().enumerate().filter(|(_, n)| n.short.is_some()) {
         let root = paths.uf.find(i);
-        if !grouped(&first, root) && !found.iter().any(|s| paths.uf.find(s.nodes.0) == root) {
+        if !told[root] && !found.iter().any(|s| paths.uf.find(s.nodes.0) == root) {
             found.push(Short { time: run.time(), nodes: (i, i), source: None, devices: Vec::new() });
         }
     }

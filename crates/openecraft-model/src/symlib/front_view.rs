@@ -23,23 +23,25 @@ impl FrontCache {
         let [w, h, _] = part.size()?;
         for kind in [6, 4] {
             for v in part.eplan_variants.iter().filter(|v| v["function_type"].as_u64() == Some(kind)) {
-                let Some(key) = v["symbol"]["key"].as_str() else { continue };
-                let mut cache = self.0.lock().unwrap_or_else(|e| e.into_inner());
-                let id = (part.number.clone(), key.to_owned());
-                if let Some(hit) = cache.get(&id).filter(|c| c.source.ptr_eq(v) && c.size == [w, h]) {
-                    if hit.model.is_some() {
-                        return hit.model.clone();
-                    }
-                    continue;
-                }
-                let model = UserSymbol::deserialize(&v["symbol"]).ok().and_then(|sym| fit(&sym, w, h)).map(Shared::new);
-                cache.insert(id, Cached { source: v.clone(), size: [w, h], model: model.clone() });
+                let model = self.drawing(&part.number, v, [w, h]);
                 if model.is_some() {
                     return model;
                 }
             }
         }
         None
+    }
+
+    /// The drawing of the variant `v` of the part `number`, fitted into `size`.
+    pub(super) fn drawing(&self, number: &str, v: &Shared<serde_json::Value>, size: [f32; 2]) -> Option<Shared<Model2d>> {
+        let id = (number.to_owned(), v["symbol"]["key"].as_str()?.to_owned());
+        let mut cache = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(hit) = cache.get(&id).filter(|c| c.source.ptr_eq(v) && c.size == size) {
+            return hit.model.clone();
+        }
+        let model = UserSymbol::deserialize(&v["symbol"]).ok().and_then(|sym| fit(&sym, size[0], size[1])).map(Shared::new);
+        cache.insert(id, Cached { source: v.clone(), size, model: model.clone() });
+        model
     }
 }
 

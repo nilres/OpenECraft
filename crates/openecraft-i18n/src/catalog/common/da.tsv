@@ -50,6 +50,7 @@ Average illuminance	Middelbelysningsstyrke
 Barrier	Afskærmning
 Below	Under
 Bill of materials	Stykliste
+Black	Sort
 Bold	Fed
 Bottom	Bund
 Bottom with removable gland plate	Bund med aftagelig flangeplade
@@ -320,6 +321,7 @@ Identifying letter	Kendebogstav
 Illuminance of the ceiling	Loftets belysningsstyrke
 Illuminance of the walls	Væggenes belysningsstyrke
 Image	Billede
+Images (PNG, JPEG)	Billeder (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerer en PLC-hardwarekonfiguration fra AutomationML (f.eks. eksporteret fra TIA Portal): stationer, moduler, adresser, undernet, portforbindelser og variabelkommentarer
 Inch	Tomme
@@ -757,6 +759,7 @@ Reset filter	Nulstil filter
 Resistor	Modstand
 Resolution	Opløsning
 Responsible for the content	Ansvarlig for indholdet
+Restore	Gendan
 Result	Resultat
 Reviewer	Korrekturlæser
 Revision	Revision
@@ -1006,6 +1009,7 @@ Warning	Advarsel
 Warnings	Advarsler
 Weather file (EPW)	Vejrfil (EPW)
 Weight	Vægt
+White	Hvid
 Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
 Width and height must be greater than 0	Bredde og højde skal være større end 0
@@ -1026,6 +1030,7 @@ Yes	Ja
 Yes / no	Ja / nej
 Zs max (Ω)	Zs maks. (Ω)
 access denied	adgang nægtet
+and {} more parts	og {} flere artikler
 approved	godkendt
 bonded	tilsluttet
 female	hun
@@ -1051,6 +1056,7 @@ strip {} mm, {}	afisoler {} mm, {}
 the disk is full	disken er fuld
 the file exists already	filen findes allerede
 this is a folder	dette er en mappe
+unknown	ukendt
 yes	ja
 {} %	{} %
 {} (spare)	{} (reserve)

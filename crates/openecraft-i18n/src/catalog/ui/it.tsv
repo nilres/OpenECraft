@@ -3,7 +3,7 @@
 (no product group)	(nessun gruppo prodotti)
 (no supplier)	(nessun fornitore)
 2D front view	Vista frontale 2D
-2D front view (SVG)	Vista frontale 2D (SVG)
+2D front view (SVG, DXF)	Vista frontale 2D (SVG, DXF)
 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	Modello 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	Un modello separato della piastra di montaggio (come il file CAD_MPL dei modelli CAD di Rittal): la sua larghezza e altezza diventano la dimensione della piastra, centrata nell'armadio
 A short title for the problem (optional)	Un titolo breve per il problema (facoltativo)
@@ -20,12 +20,14 @@ Add language	Aggiungi lingua
 Add marked parts to the parts database ({})	Aggiungi gli articoli contrassegnati al database articoli ({})
 Add restricted area	Aggiungi area interdetta
 Add to the parts database	Aggiungi al database articoli
+Added or changed by you	Aggiunto o modificato da te
 Adds the macros of the file to the macro library	Aggiunge le macro del file alla libreria delle macro
 All parts are up to date	Tutti gli articoli sono aggiornati
 Already in the parts database	Già nel database articoli
 An accessory cannot have accessories of its own.	Un accessorio non può avere accessori propri.
 Apply {} updates	Applica {} aggiornamenti
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Aree dell'armadio libere da apparecchi (posizionamento) o da forature e fori (foratura); posizione e dimensioni nelle coordinate della faccia, come i suoi elementi.
+Change {}	Modifica {}
 Check the parts database for updates	Verifica aggiornamenti del database articoli
 Checking for part updates…	Verifica degli aggiornamenti degli articoli…
 Clearance front	Distanza anteriore
@@ -39,10 +41,13 @@ Connected: {} {} – {} parts, revision {}, {}	Connesso: {} {} – {} articoli, 
 Connection designations	Designazioni delle connessioni
 Copy report	Copia la segnalazione
 Copy screenshot	Copia lo screenshot
+Copy symbols into the part	Copia i simboli nell'articolo
 Corner radius	Raggio dell'angolo
 Could not save the screenshot: {}	Impossibile salvare lo screenshot: {}
+Create from the 3D model	Crea dal modello 3D
 Cut-out	Foratura
 Datasheet (URL)	Scheda tecnica (URL)
+Delete {}	Elimina {}
 Deleted catalog {}	Catalogo {} eliminato
 Deleted part {}	Articolo {} eliminato
 Deleted user {}	Utente {} eliminato
@@ -54,6 +59,8 @@ Door cutouts	Forature della porta
 Downloaded {} ({} bytes)	{} scaricato ({} byte)
 Downloading parts…	Download degli articoli in corso…
 Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	Trascinalo su una pagina di schema per posizionarlo, un armadio anche in Armadi e locali
+Draws the edges of the 3D model that are visible from the front	Disegna gli spigoli del modello 3D visibili di fronte
+Drop every added, changed and deleted entry?	Annullare tutte le voci aggiunte, modificate ed eliminate?
 EPLAN numbers	Numeri EPLAN
 EPLAN product groups	Gruppi di prodotti EPLAN
 Expected result (optional)	Risultato atteso (facoltativo)
@@ -65,6 +72,7 @@ Fits these parts	Compatibile con questi articoli
 Floor mounting	Montaggio a pavimento
 Front cutout	Foratura frontale
 Front cutouts	Forature frontali
+Function type {}	Tipo di funzione {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funzioni fornite dall'articolo. Utilizzate per la selezione dei dispositivi, l'immagine contatti (contatti di riserva), la verifica del progetto e l'assegnazione delle designazioni delle connessioni. Le designazioni sono elencate nell'ordine delle connessioni del simbolo, separate da spazi.
 Further prices	Altri prezzi
 Generate from function template	Genera dal modello di funzione
@@ -72,9 +80,11 @@ Group by	Raggruppa per
 Hides this form and takes a screenshot of the window as it is now	Nasconde questo modulo e fa uno screenshot della finestra com'è ora
 Identifying letter of devices using this part (K, Q, S …)	Lettera identificativa dei dispositivi che usano questo articolo (K, Q, S …)
 Import LDT / IES…	Importa LDT / IES…
+Import PNG / JPG…	Importa PNG / JPG…
 Import STL / OBJ / STEP / IGES / IFC / JT…	Importa STL / OBJ / STEP / IGES / IFC / JT…
-Import SVG…	Importa SVG…
+Import SVG / DXF…	Importa SVG / DXF…
 Import its model…	Importa il suo modello…
+Imports enter the long name (Siemens) for the short name (SIE) as manufacturer and supplier, the export to EPLAN writes the short name. Stored parts are not rewritten.	Le importazioni inseriscono il nome esteso (Siemens) al posto del nome breve (SIE) come produttore e fornitore, l'esportazione verso EPLAN scrive il nome breve. Gli articoli salvati non vengono riscritti.
 In the door in front of the part when it is mounted on the mounting plate	Nella porta davanti all'articolo quando è montato sulla piastra di montaggio
 In the door, when they differ from the cutouts	Nella porta, quando differiscono dalle aperture
 Insert the list complete	Inserisci l'elenco completo
@@ -92,6 +102,8 @@ Loading favorites…	Caricamento dei preferiti…
 Loading the history…	Caricamento della cronologia…
 Loading users…	Caricamento degli utenti…
 Loading {}…	Caricamento di {}…
+Long name	Nome esteso
+Makes it the main function, which is placed when no variant is chosen	La rende la funzione principale, piazzata quando non si sceglie alcuna variante
 Mark for adding to the parts database	Contrassegna per l'aggiunta al database articoli
 Max. mm²	Max. mm²
 Min. mm²	Min. mm²
@@ -109,6 +121,7 @@ Open GitHub issue form	Apri il modulo delle issue di GitHub
 Open datasheet	Apri scheda tecnica
 Open in the browser	Apri nel browser
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft non utilizza né tracciamento né analisi. I Suoi progetti restano dove Lei li salva; nulla viene inviato agli autori di OpenECraft.
+Opens it in the symbol editor; a change shows on every placement in the project	Lo apre nell'editor dei simboli; una modifica si vede su ogni piazzamento nel progetto
 Opens your browser and copies the report for you to paste into the GitHub issue form.	Apre il browser e copia la segnalazione da incollare nel modulo delle issue di GitHub.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Apre il browser con la segnalazione compilata e la copia. Controllala e inviala su GitHub.
 Other languages	Altre lingue
@@ -120,8 +133,10 @@ Parts server: {}	Server articoli: {}
 Parts this part is assembled from; the bill of materials lists them under it	Articoli che compongono questo articolo; la distinta base li elenca al di sotto
 Personal access token	Token di accesso personale
 Place by clicking into the view	Posiziona facendo clic nella vista
+Place the part with	Piazza l'articolo con
 Placing	Posizionamento
 Prices / other	Prezzi / altro
+Product picture	Immagine del prodotto
 Remember sign-in	Ricorda l'accesso
 Remove all	Rimuovi tutto
 Remove picture	Rimuovi immagine
@@ -134,17 +149,20 @@ Report copied. Keep it to submit on GitHub when you are online.	Segnalazione cop
 Report copied. Paste it into the GitHub issue form and submit it there.	Segnalazione copiata. Incollala nel modulo delle issue di GitHub e inviala lì.
 Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	La segnalazione di un bug apre GitHub nel Suo browser con i dettagli mostrati dal modulo; prima non viene inviato nulla.
 Reports are public. A GitHub account is needed to submit them.	Le segnalazioni sono pubbliche. Per inviarle serve un account GitHub.
+Restore the built-in entries	Ripristina le voci integrate
 Restricted areas: {}	Aree interdette: {}
 Retake screenshot	Rifai lo screenshot
 Review your report on GitHub and submit it there.	Controlla la segnalazione su GitHub e inviala lì.
+Rotate 90°	Ruota di 90°
 Rotate 90°:	Ruota di 90°:
 Save screenshot…	Salva lo screenshot…
 Save the file	Salva il file
 Saved part {}	Articolo {} salvato
 Saved the library {}	Libreria {} salvata
-Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Salva l'accesso in modo sicuro per questo utente Windows; OpenECraft, la riga di comando e MCP lo usano. La disconnessione lo rimuove.
+Saves the sign-in securely for this user of the computer; OpenECraft, the command line and MCP use it. Signing out removes it.	Salva l'accesso in modo sicuro per questo utente del computer; OpenECraft, la riga di comando e MCP lo usano. La disconnessione lo rimuove.
 Saving favorites…	Salvataggio dei preferiti…
 Saving {}…	Salvataggio di {}…
+Scale to the width of the part	Scala alla larghezza dell'articolo
 Scale ×	Scala ×
 Screenshot (optional)	Screenshot (facoltativo)
 Screenshot copied. Paste it into the GitHub issue form.	Screenshot copiato. Incollalo nel modulo delle issue di GitHub.
@@ -153,49 +171,72 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	Screenshot salva
 Select a part to see its details.	Seleziona un articolo per visualizzarne i dettagli.
 Select a row, then click into the view to place it.	Seleziona una riga, quindi fai clic nella vista per posizionarla.
 Server revision	Revisione del server
+Set as default	Imposta come predefinita
+Short name	Nome breve
 Show everything (Home)	Mostra tutto (Home)
 Signing out…	Disconnessione in corso…
-Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Accede con Cloudflare Access nel browser web e salva l'accesso per questo utente Windows; OpenECraft, la riga di comando e MCP lo usano. La disconnessione lo rimuove.
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; OpenECraft, the command line and MCP use it. Signing out removes it.	Accede con Cloudflare Access nel browser web e salva l'accesso per questo utente del computer; OpenECraft, la riga di comando e MCP lo usano. La disconnessione lo rimuove.
 Smallest conductor the clamp takes (0: not known)	Conduttore più piccolo accettato dal morsetto (0: sconosciuto)
 Stands on the floor of a room	Poggia sul pavimento di un locale
 Stands on the floor of a room, like pumps, tanks and compressors	Poggia sul pavimento di un locale, come pompe, serbatoi e compressori
 Steps to reproduce (optional)	Passi per riprodurlo (facoltativo)
 Successor {}	Successore {}
+Symbol variants	Varianti di simbolo
+Symbols already placed stay as they are; another import of the part does not bring the variant back	I simboli già piazzati restano come sono; un'altra importazione dell'articolo non riporta la variante
+Symbols in the part	Simboli nell'articolo
 Take {} values from the technical data	Applica {} valori dai dati tecnici
 Technical details	Dettagli tecnici
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	La vista frontale 2D viene usata nella vista frontale del quadro e nelle pagine del layout di montaggio, il modello 3D nella vista 3D del quadro. Entrambi vengono adattati ai dati di montaggio (larghezza × altezza × profondità).
+The 3D model has no surface that is visible from the front.	Il modello 3D non ha superfici visibili di fronte.
+The 3D model has too many edges for a drawing.	Il modello 3D ha troppi spigoli per un disegno.
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	L'indirizzo del server e le Sue impostazioni sono conservati nella Sua cartella utente su questo computer; il token di accesso e la Sua password non vengono memorizzati.
+The copy, as a further symbol	La copia, come ulteriore simbolo
+The copy, in place of the symbol of the project	La copia, al posto del simbolo del progetto
+The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	Il disegno ({} × {} mm) differisce dai dati di montaggio ({} × {} mm); viene adattato ai dati di montaggio.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	L'editor si collega solo ai server che Lei configura: i server articoli, i server di progetto, l'EPLAN Data Portal e Autodesk Vault ricevono le Sue richieste, il Suo accesso e ciò che Lei vi salva. I rispettivi gestori hanno informative sulla privacy proprie.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Il file del produttore con la luce che un apparecchio emette in ogni direzione; il calcolo illuminotecnico lo utilizza
+The long name is missing.	Manca il nome esteso.
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Il modello ({} × {} × {}) differisce dai dati di montaggio ({} × {} × {}); viene adattato ai dati di montaggio.
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	L'unica eccezione è il server dei componenti preimpostato: il server dei componenti pubblico del progetto OpenECraft, https://parts-server.openecraft.org, riceve le tue richieste e l'indirizzo IP del tuo dispositivo quando il programma vi si connette. Inserisci l'indirizzo di un altro server dei componenti per usare quello.
+The part is placed with this function. Without a mark it is placed with its default symbol variant or its first function. Click again to take the mark away.	L'articolo viene piazzato con questa funzione. Senza contrassegno viene piazzato con la sua variante di simbolo predefinita o la sua prima funzione. Un altro clic toglie il contrassegno.
+The part takes the project symbols its functions name along into other projects. A later change of the project symbol does not change the copy.	L'articolo porta in altri progetti i simboli del progetto indicati dalle sue funzioni. Una modifica successiva del simbolo del progetto non cambia la copia.
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	La gestione articoli non imposta cookie. Conserva l'indirizzo del server e le Sue impostazioni nella memoria del Suo browser; la cancellazione dei dati del sito nel browser li rimuove. Il token di accesso e la Sua password non vengono memorizzati.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	La gestione articoli non utilizza né tracciamento né analisi; nulla viene inviato agli autori di OpenECraft.
 The parts server has no library {} yet	Il server articoli non ha ancora la libreria {}
+The project does not have this symbol yet: place the variant first	Il progetto non ha ancora questo simbolo: piazzare prima la variante
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	La segnalazione contiene la versione, il sistema e il numero degli elementi del progetto aperto, ma nessun contenuto del progetto. Controlla i dettagli prima di condividerli.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Lo screenshot non viene allegato da solo: copialo o salvalo, poi aggiungilo al modulo delle issue di GitHub.
+The short name is missing.	Manca il nome breve.
 The successor is not in this parts list	Il successore non è in questo elenco di articoli
+The symbol of the project	Il simbolo del progetto
+The symbol the function is placed with; by its kind: the built-in one	Il simbolo con cui viene piazzata la funzione; secondo il suo tipo: quello integrato
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	I simboli della macro EPLAN dell'articolo. Ciò che si imposta o si rimuove qui resta quando l'articolo viene importato di nuovo.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	L'editor web non imposta cookie. Conserva le Sue impostazioni e i dati per ripristinare il Suo lavoro nella memoria del Suo browser; la cancellazione dei dati del sito nel browser li rimuove.
 This part is an accessory	Questo articolo è un accessorio
+This short name is already that of {}.	Questo nome breve è già quello di {}.
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	Per cercare aggiornamenti, all'avvio OpenECraft chiede a GitHub l'ultima versione, a meno che Lei non lo disattivi nelle impostazioni; GitHub riceve l'indirizzo IP del Suo computer.
 Top group	Gruppo principale
 Top group {}, product group {}, subgroup {}	Gruppo principale {}, gruppo di prodotti {}, sottogruppo {}
 Turn the model so that its front faces the viewer (+Z) and its top is +Y	Ruota il modello in modo che il lato anteriore sia rivolto verso l'osservatore (+Z) e il lato superiore sia +Y
 Turn the view 90° to the left	Ruotare la vista di 90° a sinistra
 Turn the view 90° to the right	Ruotare la vista di 90° a destra
+Turns the front view clockwise	Ruota la vista frontale in senso orario
 Uploaded {} parts, server revision {}	{} articoli caricati, revisione server {}
 Uploading parts file…	Caricamento del file articoli in corso…
 Uploading {} parts…	Caricamento di {} articoli in corso…
+Use drawing size as mounting data	Usa le dimensioni del disegno come dati di montaggio
 Use generated connection points again	Usa di nuovo i punti di connessione generati
 Use macros	Usa macro
 Use model size as mounting data	Usa le dimensioni del modello come dati di montaggio
 Variant rule	Regola della variante
+View of the drawing:	Vista del disegno:
 Voltage / current	Tensione / corrente
 WALL	PARETE
 Wall mounting	Montaggio a parete
 What did you do just before the problem? A short list is enough	Che cosa hai fatto subito prima del problema? Basta un breve elenco
 What did you expect to see?	Che cosa ti aspettavi di vedere?
 What happened?	Che cosa è successo?
+When the project has another drawing of the symbol than the part	Quando il progetto ha un disegno del simbolo diverso da quello dell'articolo
 Where the accessory sits on the part it fits, in the panel layout and the 3D view	Dove si trova l'accessorio sull'articolo compatibile, nel layout del quadro e nella vista 3D
 Where the cutouts are: the centre from the middle of the front view (x to the right, y down), the turn counter-clockwise.	Posizione delle aperture: il centro dal centro della vista frontale (x verso destra, y verso il basso), la rotazione in senso antiorario.
 Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template.	Dove vengono collegati i conduttori nel layout quadro: la designazione come nel modello di funzione, la posizione nella vista frontale (x da sinistra, y dall'alto, z sopra la superficie di montaggio) e la direzione di uscita del conduttore. Gli articoli senza punti di connessione propri li ricevono dal modello di funzione.
@@ -209,6 +250,7 @@ changes with token	modifiche con token
 created in your EPLAN account (ePulse)	creato nel proprio account EPLAN (ePulse)
 down	verso il basso
 e.g. 25.4 for models in inch, 1000 for models in metres	ad es. 25,4 per modelli in pollici, 1000 per modelli in metri
+e.g. for a drawing in inch that names no unit	ad es. per un disegno in pollici che non indica l'unità
 from {} mm²	da {} mm²
 no 2D model	nessun modello 2D
 no mounting data	nessun dato di montaggio
@@ -224,6 +266,7 @@ to the front	in avanti
 up	verso l'alto
 up to {} mm²	fino a {} mm²
 {} (changed {})	{} (modificato {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} non può disegnare la sua finestra: {}\n\nIl programma richiede OpenGL 2.0 o successivo. Installare o aggiornare il driver della scheda grafica. In una macchina virtuale, attivare l'accelerazione 3D o usare un OpenGL software come Mesa.
 {} catalogs	{} cataloghi
 {} changes of part {}	{} modifiche dell'articolo {}
 {} connection points	{} punti di connessione
@@ -240,12 +283,16 @@ up to {} mm²	fino a {} mm²
 {} × {} mm, {} elements	{} × {} mm, {} elementi
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementi, dalla macro EPLAN dell'articolo
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} triangoli
+{} – not imported: {}	{} – non importato: {}
 {} – unreadable faces left out: {}	{} – facce illeggibili omesse: {}
 {}, {} wires per connection point	{}, {} conduttori per punto di connessione
 {}: 2D front view with {} elements assigned to {}	{}: vista frontale 2D con {} elementi assegnata a {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: modello 3D con {} triangoli ({} × {} × {} mm) assegnato a {}
+{}: copied from project symbol {}	{}: copiato dal simbolo del progetto {}
+{}: copied from project symbol {} on {}	{}: copiato dal simbolo del progetto {} il {}
 {}: light distribution with {} lm assigned to {}	{}: distribuzione luminosa con {} lm assegnata a {}
 {}: mounting plate of {} × {} mm for {}	{}: piastra di montaggio di {} × {} mm per {}
+{}: product picture assigned to {}	{}: immagine del prodotto assegnata a {}
 {}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{}: il modello ({} × {} × {} mm) non entra in {} come sua piastra di montaggio
 ★ Favorites	★ Preferiti
 ★ Remove from favorites	★ Rimuovi dai preferiti

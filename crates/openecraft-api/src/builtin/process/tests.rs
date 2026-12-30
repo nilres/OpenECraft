@@ -67,3 +67,16 @@ fn the_process_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "set_pct_loop", json!({ "name": "101", "description": "Tank temperature" }), true, &[]);
     step(&p, &prj, "delete_pct_loop", json!({ "name": "101" }), true, &[]);
 }
+
+/// #2618: `list_hoses` gives the lengths `list_routing` gives.
+#[test]
+fn hoses_are_listed_as_long_as_they_are_routed_in_3d() {
+    let mut s = with_project(openecraft_core::sample::example("pump_room").unwrap());
+    let routes = run(&mut s, "list_routing", json!({ "kind": "tube" })).unwrap();
+    let hoses = run(&mut s, "list_hoses", json!({})).unwrap();
+    for h in hoses["hoses"].as_array().unwrap() {
+        let key = fluid::route_key(h["from"].as_str().unwrap(), h["to"].as_str().unwrap());
+        let route = routes["items"].as_array().unwrap().iter().find(|r| r["key"] == key.as_str()).unwrap();
+        assert!((h["routed_m"].as_f64().unwrap() * 1000.0 - route["length_mm"].as_f64().unwrap()).abs() < 1.0, "{h} {route}");
+    }
+}

@@ -765,8 +765,8 @@ impl Tf {
 }
 
 /// The most objects of the drawing of a symbol, those of its blocks counted at every reference, and the most bytes of one.
-pub(crate) const MAX_OBJECTS: usize = 50_000;
-pub(crate) const MAX_SYMBOL_BYTES: usize = 5 << 20;
+pub const MAX_OBJECTS: usize = 50_000;
+pub(crate) const MAX_SYMBOL_BYTES: usize = 20 << 20;
 
 /// The keys of the two ends of a line.
 type Ends = [(i64, i64); 2];
@@ -779,6 +779,13 @@ const OBJECT_WORK: usize = 20;
 pub fn entities_looked(d: &Drawing, ents: &[Entity], tf: Tf, depth: usize, layer0: &str, out: &mut Vec<(String, Geo)>, skipped: &mut BTreeSet<String>) {
     let mut work = usize::MAX;
     entities_within(d, ents, tf, depth, layer0, out, skipped, &mut work, Reading::Whole);
+}
+
+/// [`entities_looked`] in millimetres; `None` for more than [`MAX_OBJECTS`], those of blocks counted at every reference.
+pub fn entities_limited(d: &Drawing, ents: &[Entity], skipped: &mut BTreeSet<String>) -> Option<Vec<(String, Geo)>> {
+    let (mut out, mut work) = (Vec::new(), MAX_OBJECTS * OBJECT_WORK * 2);
+    entities_within(d, ents, Tf::new(d.unit, d.unit, 0.0, p(0.0, 0.0)), 0, "0", &mut out, skipped, &mut work, Reading::Whole);
+    (work > 0).then_some(out)
 }
 
 /// [`entities_looked`] without the look, a closed polyline with arcs as its lines and arcs.

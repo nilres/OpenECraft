@@ -263,7 +263,7 @@ fn a_collected_datasheet_opens_for_a_part_of_the_project_and_not_for_one_of_the_
     };
     assert!(in_manager(Source::Project, &mut db, &mut prj) && in_selection(&db, &prj));
     // Transferred to the database it names a file of the project it came from, not of the one in front.
-    assert!(parts::transfer_project_to_db(&prj, &mut db) > 0 && db.get(&part.number).is_some());
+    assert!(parts::transfer_project_to_db(&prj, &mut db, "2026-12-29") > 0 && db.get(&part.number).is_some());
     assert!(!in_manager(Source::Database, &mut db, &mut prj) && !in_selection(&db, &prj));
     assert!(in_manager(Source::Project, &mut db, &mut prj));
 }
@@ -294,4 +294,93 @@ fn the_menu_of_a_part_of_the_data_portal_selects_it_and_goes_to_its_successor() 
     assert_eq!(busy.last(), Some(&true));
     assert_eq!((b.text.as_str(), b.selected.as_deref()), ("B.2", Some("B.2")));
     assert_eq!(client.status, tr("Searching…"));
+}
+
+#[test]
+fn a_png_becomes_the_picture_of_the_part_and_is_saved_with_it() {
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_pixel(400, 200, image::Rgb([200, 30, 30])).write_to(&mut png, image::ImageFormat::Png).unwrap();
+    let mut prj = demo_project();
+    let number = prj.parts[0].number.clone();
+    let (mut db, mut ui) = (PartsDb::default(), PartsUi::default());
+    ui.ask_model(Source::Project, number.clone());
+    ui.assign_model("front.png", pe::read_model(ModelKind::Picture, "front.png", png.get_ref()).unwrap(), &mut db, &mut prj).unwrap();
+    let picture = |prj: &Project| prj.parts.iter().find(|p| p.number == number).unwrap().picture.clone();
+    let small = image::load_from_memory(&openecraft_parts::base64::decode(&picture(&prj)).unwrap()).unwrap();
+    assert_eq!((small.width(), small.height()), (192, 96), "scaled down as by an EDZ import");
+    assert_eq!(picture(&Project::from_json(&prj.to_json()).unwrap()), picture(&prj));
+
+    // The parts database keeps it too, another file changes nothing.
+    db.push(prj.parts.iter().find(|p| p.number == number).unwrap().clone());
+    let saved = serde_json::to_string(&db.to_vec()).unwrap();
+    let back: Vec<Part> = serde_json::from_str(&saved).unwrap();
+    assert!(back.iter().any(|p| p.picture == picture(&prj)));
+    assert!(pe::read_model(ModelKind::Picture, "front.png", b"no picture").is_err());
+}
+
+#[test]
+fn a_part_of_the_project_is_found_by_a_manufacturer_of_the_database() {
+    use crate::test_steps::shown_now;
+    use openecraft_core::store::parts_index::{self, Entry, PartsIndex};
+    let part = |number: &str, maker: &str| Part { number: number.into(), manufacturer: maker.into(), group: "Relays, contactors".into(), ..Default::default() };
+    let list = vec![part("X.1", "ACME"), part("X.2", "ABB")];
+    let mut index = PartsIndex::default();
+    for p in &list {
+        index.files.insert(p.number.clone(), vec![Entry { number: p.number.clone(), text: parts_index::text(p), ..Default::default() }]);
+    }
+    let index = index.narrowing(&list);
+    let (mut prj, mut db) = (Project { parts: list, ..Default::default() }, PartsDb::new(Vec::new()));
+    let mut found = |db: &mut PartsDb| {
+        let mut ui = PartsUi { source: Source::Project, ..Default::default() };
+        ui.filter.text = "holt".into();
+        let (ctx, mut last) = (egui::Context::default(), Vec::new());
+        for _ in 0..3 {
+            last = shown_now(&ctx, &mut |root| _ = ui.manager(root, db, &mut prj, Some(&index)));
+        }
+        last.iter().any(|t| t.contains("X.1"))
+    };
+    assert!(!found(&mut db));
+    db.manufacturers.set(None, "ACME", "Holt").unwrap();
+    assert!(found(&mut db));
+}
+
+#[test]
+fn the_list_of_manufacturers_is_shown_and_restored() {
+    use crate::test_steps::{click, shown_now};
+    let (mut prj, mut db) = (Project::default(), PartsDb::new(Vec::new()));
+    db.manufacturers.set(None, "0ACME", "Holt").unwrap();
+    let mut ui = PartsUi::default();
+    let ctx = egui::Context::default();
+    assert!(!shown_now(&ctx, &mut |root| _ = ui.manager(root, &mut db, &mut prj, None)).iter().any(|t| t == "Holt"));
+    ui.show_makers = true;
+    assert!(shown_now(&ctx, &mut |root| _ = ui.manager(root, &mut db, &mut prj, None)).iter().any(|t| t == "Holt"));
+    click(&ctx, tr("Restore the built-in entries"), |root| _ = ui.manager(root, &mut db, &mut prj, None));
+    assert!(!db.manufacturers.is_built_in(), "asked first");
+    click(&ctx, tr("Restore"), |root| _ = ui.manager(root, &mut db, &mut prj, None));
+    assert!(db.manufacturers.is_built_in());
+}
+
+#[test]
+fn the_json_export_takes_the_symbols_along_unless_it_is_switched_off() {
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let mut prj = demo_project();
+    prj.symbols.push(UserSymbol { key: "user:own".into(), name: "Own".into(), pins: vec![UserPin { label: "1".into(), ..Default::default() }], ..Default::default() });
+    let part = Part { number: "ACME.1".into(), symbol: "user:own".into(), ..Default::default() };
+    prj.parts.push(part.clone());
+    let mut ui = PartsUi { source: Source::Project, selected: Some("ACME.1".into()), ..Default::default() };
+    let copies = |json: &str| serde_json::from_str::<PartsDb>(json).unwrap().get("ACME.1").unwrap().symbols.clone();
+    let taken = copies(&ui.json_of(prj.parts.clone(), &prj));
+    assert_eq!(openecraft_parts::symbol_copies::key(&taken[0]), Some("user:own"));
+    // Those of the database carry what they were saved with.
+    ui.source = Source::Database;
+    let stored = Part { symbols: taken.clone(), ..part };
+    assert_eq!(copies(&ui.json_of(vec![stored.clone()], &prj)), taken);
+    ui.export_symbols = false;
+    assert!(copies(&ui.json_of(vec![stored], &prj)).is_empty());
+
+    // On request of the part editor the part of the project gets them; the pane's edit is one of the project.
+    ui.editor.symbol_copies = Some(pe::SymbolCopies::Make);
+    assert_eq!(ui.symbol_copies(&mut prj, "ACME.1"), None);
+    assert_eq!(prj.parts.last().unwrap().symbols, taken);
+    assert_eq!(ui.symbol_copies(&mut prj, "ACME.1"), None, "asked once");
 }

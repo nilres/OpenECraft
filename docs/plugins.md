@@ -273,8 +273,8 @@ check, each the object `issue:<key>` of its finding; names `issue.severity`, `is
 the comments of the review, `comment:<id>`; names `comment.number`, `comment.status`, `comment.page`,
 `comment.author`, `comment.date`, `comment.text`, `comment.done`) are what the Messages pane and the list of the
 Review pane show. The views `plc` (root `plc_point`: the channels of the PLC cards, also those no symbol stands
-for; names `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`, `channel.text`,
-`channel.connected`, `channel.location`, `channel.placed`), `terminal_strips` (root `strip_terminal`: terminals and
+for, by station and rack, and a row for a card without channels; names `channel.card`, `channel.address`, `channel.name`, `channel.terminal`, `channel.kind`, `channel.text`,
+`channel.connected`, `channel.location`, `channel.placed`, `channel.symbolic`, `channel.station`, `channel.rack`, `channel.type`; `plc_by_type` groups them by the type of the card), `terminal_strips` (root `strip_terminal`: terminals and
 spare terminals; `strip.tag`, `strip.terminal`, `strip.spare`) and `plugs` (root `plug_contact`: pins and unused
 pins of the plug parts; `plug.tag`, `plug.pin`, `plug.connected`, `plug.placed`) are those of the PLC and the
 Strips / plugs pane, `plug_sides` (root `plug_side`: a row for each side of a pin; `plug.tag`, `plug.pin`, `plug.side`, `plug.housing`, `plug.contacts`, `plug.connected`,
@@ -480,7 +480,7 @@ A company chooses plugins for all its computers in the file `plugins.json` besid
 
 For every request OpenECraft starts the program (`run`, in the plugin folder), writes
 one JSON object to its stdin and reads one JSON object from its stdout, both in UTF-8
-(Python is started with `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8`; where `python3` is
+(`LC_MESSAGES` holds the language of the editor, such as `de`; Python is started with `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8`; where `python3` is
 not installed, as on Windows, `python` is started instead). Every request
 has `"api": 2`, a `method` and `lang`, the code of the language the host writes its texts in (`en`, `de`, `fr`, …), for texts a plugin writes in the language of the user. An answer `{"error": "message"}` (or a non-zero exit
 code, with the message on stderr) is an error. An error answer may name its kind with an optional `code`, one of the codes of the [command line](command-line.md#error-codes-and-the-log-file) (`{"error": "No pump P9", "code": "not_found"}`); the host passes it on to the command line, the MCP server and the editor, and an unknown or missing code is `failed`. A Rust plugin names it with `openecraft_api::coded(ErrorKind::NotFound, message)`, a front end reads it with `openecraft_api::kind_of`; `API_VERSION` stays the same. `project` is the project as in a
@@ -509,7 +509,7 @@ project; using a separate updated CLI does not give an older editor these featur
 | `{"method": "before_removal", "name", "removed": {"<object>": [<id>, …]}, "project"}` | `{"refuse": "…"}` when the objects must not be deleted, anything else when they may |
 | `{"method": "apply", "name", "params": {…}, "project"}` | `{"records": [{"id", "kind", "fields": {…}}], "deleted_records": [<id>, …], "project": {…}, "result": <any JSON>}` – changes to records of its kinds and, if it changed more, the project; all of it optional |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (text; `changed` optional: the names the plugin changed because the target does not take them, as declared by `accepts` of `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); the front ends show them; `params` holds what the front end passed: by convention `page`, the name of one page, and `file`, the file name; `charset`, the characters of an export profile, to an exporter with `accepts`) |
-| `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not |
+| `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not; an element of a page (or a page) that cannot be read is left out and named there too, a project that cannot be read without its pages is refused |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – only asked of an importer described with `"notes": true`: what to know about the file before it is imported, in sentences; a sentence may be followed by lines of details (after `\n`), which the editor lists below it |
 | `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – only asked of a merger listed under `mergers`; `source` (optional): the columns of the record as the file names them, read by an import scheme; `left_out` (optional) as for `import`; a record whose `kind` is not `device` is listed as ambiguous and not imported |
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "the request for the model"}` – only asked of a prompt of `describe` |
@@ -1022,6 +1022,8 @@ replace the `connections` of an older file, which are moved onto them when it is
 `create_harness` (`tag`, or the next free one in `structure`), `edit_harness` (`tag`, `description`, `part`, `length`) and
 `delete_harness` make, change and delete a harness; `assign_harness` (`harness`, `connections`) puts connections into it,
 each by its two ends (`-S1:13|-K1:A1`) or by its key and separated by semicolons, and with an empty `harness` takes them out.
+`place_harness` (`harness`, `enclosure`) lays a harness out in an enclosure, so that its stored topology moves with it and
+its connector nodes stand on their devices, and `release_harness` takes it out again.
 The number of a connection is on its definition points (placed points first: on a
 connection between two connection points the one nearer its source along the wires, else
 the lowest ID), never on its wires; the check `conflicting_definition_points` reports a
@@ -1072,6 +1074,8 @@ PLC points and drives (F10.1): `set_plc_point` sets the function definition grou
 PLC channels (F10.2): `set_plc_point` also sets the channel designation of a point (`channel`, the property `plc.channel_designation`), its signal type (`signal_type`: `DI`, `DO`, `AI`, `AO`, `F-DI`, `F-DO`, or two of them such as `DI/DO` for a multi-function point, `plc.signal_type`), its signal range (`signal_range`, `plc.signal_range`) and its data type (`data_type`, `plc.data_type`). A point without its own value shows that of the point its card keeps with its designation, then that of the function template of the card's part it fills: a template has the optional fields `channel`, `signal_type`, `signal_range` and `data_type`. `get_plc_points` gives `signal_type`, `signal_range` and `placed`; a point of two functions has the kind of both (`DI/DO`), and its direction and address stay those of its symbol. `set_plc_card_point` keeps a point on a card without a placed symbol (`card`, `designation` unique on the card, channel data, `address`, `symbolic`, `comment`; `remove`): `get_plc_points` lists it with `placed: false` and the unplaced functions offer it until a point of the card with its designation is placed. The open PLC functions of the part of a card without a device description are offered there too, with their channel and signal range.
 
 Safety channels, supply points and tag adoption (F10.2): the fail-safe points of a card (signal type `F-DI` or `F-DO`, or the property `plc.fail_safe`) that share a channel designation are a safety channel pair, of which one is the active point (`set_plc_point` `active`, the property `plc.active_channel`); `get_plc_points` gives `fail_safe` and `active`. `terminal_strips_and_plc` reports a pair without an active point or with several; the points of a pair share their symbolic address, which another point or pair may not use. A supply point (`power_supply`) without a channel designation of its own lists the channel of the nearest I/O point of its card above it on its page. A single PLC point that is placed takes the card of the device box it sits in, then that of the PLC symbol in the search direction of the page (`page.search_direction`, `project.search_direction`), then the card placed last.
+
+Symbolic addresses (F10.6): a PLC point has three symbolic addresses. The one entered (`symbolic` of `set_plc_point`, the property `plc.symbolic`) beats the one determined; the one shown is the one entered, else the one determined, and the symbol table exports, the PLC reports and the check of symbolic addresses used twice take the one shown. With the project setting `project.plc_symbolic_automatic` (`set_setting`) target tracking determines it: the tag of the device the point's connection leads to through terminals and plugs, else the terminal or plug reached last. With `project.plc_symbolic_fallback` a point whose search finds nothing is determined its address. `target_search: false` (the property `plc.no_target_search`) skips the search, so the fallback applies. `get_plc_points` gives `symbolic` (the one shown), `symbolic_entered` and `symbolic_determined`.
 
 Address areas (`areas` of a module in `get_plc_hardware`, as `I0:16`: inputs or outputs, start byte, size in bits) are derived from the start bytes and the description of a card. `set_plc_card` takes `areas` to store them, which sets the start bytes too; a new start byte moves stored areas with it, and an empty text goes back to the derived ones. `plc_hardware` reports two cards of one address space whose areas share a bit. `terminal_strips_and_plc` reports a symbolic address used by more than one point of an address space, without regard to case.
 
@@ -1142,6 +1146,26 @@ the part has none. `place_part` without `variant` and `tag` then draws the windo
 `update_macro` would draw that one in its place. `place_cabinet_device` and `place_accessory` bring the other items of the 3D
 macro, in one group with the item placed, and list them in `macro_items`; a device that is placed again only
 moves, on the same face with what is mounted on it.
+
+`list_part_functions` gives the functions of a part of the project: `function` (its number), `kind`, `pins`,
+`description`, `symbol` and `default`. `set_part_function` sets the `symbol` the `function` is placed with (the key of a
+built-in symbol, of one of the project or of a symbol variant of the part, with as many connection points; empty for
+the built-in one of its kind) and with `default` the function `place_part` places; it answers with the list.
+`open_templates` shows the `symbol` of a template that names one, and `place_open_template` places it.
+
+`copy_part_symbols` puts copies of the project symbols a part names into the part data (`symbols`), with the `date` given;
+`list_part_functions` lists them as `symbols` (`key`, `name`, `from_key`, `from_name`, `date`). `save_project_part` brings
+the copies of its part into the project. Where the project has another drawing under the key, `clash` decides: `rename`
+(the copy comes under a new key, which the part then names; the default, but for a part the project already has with its
+own symbol), `keep` or `replace`. `use_part_symbols` changes that answer later. `parts_save` stores the part data as given:
+call `copy_part_symbols` before a part of the project goes to the parts server that way.
+
+`list_part_variants` gives the symbol variants an EPLAN import put on a part of the project (`eplan_variants` of the
+part data): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`, `placeable`, `warnings`,
+`unresolved` and the `error` of a macro that could not be read. `set_part_variant_default` makes the `variant` with
+that key the one `place_part` places without `variant`, `remove_part_variant` takes it away; both answer with the list.
+The part data keeps the choices as `eplan_choices` (`default`, `removed`), so that another import does not undo them.
+The function types of the variants stay as imported.
 
 `place_part` and `assign_part` add the required accessories of a part the device did not have, and
 list the ones added in `accessories` and those still to choose in `offered_accessories` (so does
@@ -1336,7 +1360,36 @@ has it and those it contains, optional when the project keeps them, `values`, `s
 component. These commands and `list_config_instances` answer with `id`, `name`, `macro`,
 `values`, `structure`, `section`, `pins`, `components` (how many are on) and `errors` (`path` and
 `error`); `show_component_tree` with `instance` in place of the macro gives the whole tree.
-`delete_config_instance` deletes the configuration. Each is one step.
+`generate_configuration` (`instance`, `replace`, `dry_run`) makes the pages follow the configuration and answers with
+`inserted`, `changed` and `deleted` (`path`, `page` and `id`), `conflicts` (the same with the
+`reason`: pages that stay as they are, and symbols, texts and page descriptions changed by hand
+on pages that follow, with `child`, the key in the macro, `item`, its id, and `name`),
+`replaced` (what `replace` wrote over, see below),
+`kept_devices` (tags of devices and cables of deleted pages whose data was changed by hand and
+stays) and `errors`. With `dry_run` the answer is the same and nothing is changed; `batch` with
+`dry_run` lists the changes of every object. `made_by` answers for such a page
+with `instance`, `configuration` (its name) and `path` in place of `rule` and `number`.
+`delete_config_instance` (`instance`, `pages`: `keep` or `delete`, needed when there are generated
+pages) deletes the configuration and answers with their names. Each is one step.
+
+`replace` is a list of what is to be as generated although it was changed by hand: ids of pages,
+symbols and texts, or entries of `conflicts` as they are (`id`, the page, and `child`; an empty
+`child` is the description, none the page as a whole). Each entry of `replaced` has `path`,
+`page`, `id`, `kind` (`page`: deleted with what was on it; `child`: a symbol, a text or the
+description; `item`: another item; `data`: the data of a device or cable), `child`, `item`, `name`
+and `was`, the former values of the fields and properties that were others (empty for what had
+been deleted). What cannot be
+replaced stays in `conflicts` with the reason. `detach_generated` (`objects`: such a list) takes
+them out of the generated set in one step and answers with `detached`: `path`, `page`, `id` and
+`children`, the keys that were taken out, or null for the page, whose component is then pinned as
+`detached`.
+
+`convert_configurator` (`library`: the macro library with the macros of the rules, optional
+when the project has them, `name`) makes one macro and one configuration of the options and
+rules of the configurator and answers with `instance`, `name`, `renamed` (`option` and
+`parameter`: options that got another name), `kept_options` (those the condition of a project
+option reads), `pages` and `outdated` (`path`, `page` and `id`; the latter are changed or
+deleted by the next run). It is refused with the reasons, one per line.
 
 The `parallel_cable_cores` host feature confirms that physical connection consumers
 retain distinct authored parallel core routes. Importers must check the running
@@ -1670,7 +1723,7 @@ The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and option
 
 `preferred` of `edit_routing_path` and `closed` and `preferred` of `set_panel_item` (cable ducts only) set the ways the routing keeps off or takes a detour for; `add_routing_path` and `edit_routing_path` take a `face` (such as `door`, `left` or `plane1a`) on which `points` and `height` are given, the mounting plate by default. The three fields `RoutingPath::preferred`, `PanelItem::closed` and `PanelItem::preferred` are left out of the project file when false (format 2026.12.27).
 
-The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts, routing paths and door crossings, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.27, in which every project is written): `{"id": 7, "applies_to": {"Route": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Instead of `wire` a general rule has `potential` (a name), `class` (`power`, `control` or `signal`) or `all` (`cables` or `wires`), exactly one of them; `list_route_rules` gives the same key back, and the project file has `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` or `"Wires"` in `applies_to`. Since format 2026.12.27 the list also holds how a route is laid by hand: a rule with the target `{"Route": "<route>"}` (which `{"Wire": …}` is still read as) whose steps are `{"point": {…}}` and `{"beside": {"route": …, "from": {…}, "to": {…}}}`. The layout field `controls` keeps only the layer and the stripped ends of a route; its older `points`, `slant_end` and `follow` are read and become such rules. The commands for routes keep their names, parameters and answers; `list_route_rules` gives these rules under the key `route`, and `edit_route_rule` refuses them. Such a rule may hold several `beside` steps, in order: the route runs beside each between its `from` and `to`, and the automatic routing lays the way between two of them; `follow_route` takes `stretch` (from 1) for a further one and answers the routes it follows further on under `further`. The additions are backwards compatible; `API_VERSION` is unchanged.
+The commands `add_route_rule` (plugin `routing`; `wire` as `from|to`, `through` and `avoid` with IDs of cable ducts, routing paths and door crossings, optionally `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) and `remove_route_rule` (`id`) change the ordered list of routing rules, one undo step each; `list_route_rules` gives the rules with their steps and problems (roadmap 2.27). The first rule has the highest priority. The check `route_rules` reports each step that is skipped. `route_rules` is a new field of the layout in the project file, left out when empty (it needs format 2026.12.27, in which every project is written): `{"id": 7, "applies_to": {"Route": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Instead of `wire` a general rule has `potential` (a name), `class` (`power`, `control` or `signal`) or `all` (`cables` or `wires`), exactly one of them; `list_route_rules` gives the same key back, and the project file has `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` or `"Wires"` in `applies_to`. Since format 2026.12.27 the list also holds how a route is laid by hand: a rule with the target `{"Route": "<route>"}` (which `{"Wire": …}` is still read as) whose steps are `{"point": {…}}` and `{"beside": {"route": …, "from": {…}, "to": {…}}}`. The layout field `controls` keeps only the layer and the stripped ends of a route; its older `points`, `slant_end` and `follow` are read and become such rules. The commands for routes keep their names, parameters and answers; `list_route_rules` gives these rules under the key `route`, and `edit_route_rule` refuses them. Such a rule may hold several `beside` steps, in order: the route runs beside each between its `from` and `to`, and the automatic routing lays the way between two of them; `follow_route` takes `stretch` (from 1) for a further one and answers the routes it follows further on under `further`. The additions are backwards compatible; `API_VERSION` is unchanged. `through` and `avoid` also take segments of a harness with a stored topology, as `-WH1:S1` (roadmap 2.42): the step is `{"take": "Through", "segment": 31}` and leads the wires that run in the harness; `closed` of `set_harness_segment` keeps all wires out of a segment (format 2026.12.28).
 
 The commands `add_door_crossing` (plugin `routing`; `enclosure`, `y`, and optionally `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` and what changes) and `remove_door_crossing` (`enclosure`, `id`) change the crossings of the door leaves, one undo step each; `list_door_crossings` gives them with their problems, which the check `door_crossings` reports too (roadmap 2.27). Wires, cables and the calculated length of hoses go through them: first through one for their kind or class, then the nearest. `leaf` counts from 1 in the commands. `door_crossings` is a new field of an enclosure in the project file, left out when empty (it needs format 2026.12.27, in which every project is written), where `leaf` counts from 0: `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. The additions are backwards compatible; `API_VERSION` is unchanged.
 

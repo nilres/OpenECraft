@@ -53,15 +53,51 @@ type CoreName=(String,String);
 /// The core rows with a connection whose core no wire names ([`Paths::rows`]).
 fn unnamed_rows(prj:&Project)->Vec<(CoreName,ConnectionKey)> {
     if prj.cables.iter().all(|c|c.core_rows.is_empty()) {return Vec::new();}
-    let named:HashSet<(&str,&str)>=prj.pages.iter().flat_map(|pg|&pg.wires).filter(|w|!w.cable.is_empty() && !w.core.is_empty()).map(|w|(w.cable.as_str(),w.core.as_str())).collect();
+    rows_but(&prj.cables,&prj.pages.iter().flat_map(named_on).collect())
+}
+
+/// The cable and core of the wires of a page that name both.
+fn named_on(pg:&Page)->impl Iterator<Item=(&str,&str)> {
+    pg.wires.iter().filter(|w|!w.cable.is_empty() && !w.core.is_empty()).map(|w|(w.cable.as_str(),w.core.as_str()))
+}
+
+/// The core rows of `cables` with a connection but for the cores `named`.
+fn rows_but(cables:&[crate::model::Cable],named:&HashSet<(&str,&str)>)->Vec<(CoreName,ConnectionKey)> {
     let mut out=Vec::new();
-    for c in &prj.cables {
+    for c in cables {
         let names=c.core_list();
         for r in c.core_rows.iter().filter(|r|names.contains(&r.name) && !named.contains(&(c.tag.as_str(),r.name.as_str()))) {
             if let Some(key)=r.connection {out.push(((c.tag.clone(),r.name.clone()),key));}
         }
     }
     out
+}
+
+/// Whether the drawn targets of the wire `w` of `pg` count: its net is traced.
+fn targets_drawn(pg:&Page,w:&crate::model::Wire)->bool {
+    pg.values.use_drawn_wire_targets() || w.explicit_junctions==Some(true)
+}
+
+/// What [`Paths::new`] reads of one page to tell whether a net is traced, and all it reads of it where none is.
+#[derive(PartialEq)]
+pub(super) struct PageRoutes {
+    /// A net is traced for what is on this page.
+    pub traced: bool,
+    /// The cable and core of the wires that name both.
+    named: std::collections::BTreeSet<CoreName>,
+}
+
+impl PageRoutes {
+    /// Those of `pg`; `prj` has the symbols.
+    pub fn new(prj:&Project,pg:&Page,open:&Netlist)->Self {
+        let wired=|id:Option<&usize>|id.is_some_and(|id|!open.nets[*id].fluid);
+        let symbols=prj.symbol_table();
+        let routed=|s:&SymbolInst|symbols.get(&s.sym).filter(|d|d.directed_junction).is_some_and(|d|(0..d.pins.len()).any(|i|wired(open.connection_point_net.get(&(s.id,i)))));
+        Self {
+            traced: pg.wires.iter().any(|w|targets_drawn(pg,w) && wired(open.wire_net.get(&w.id))) || pg.symbols.iter().any(routed),
+            named: named_on(pg).map(|(cable,core)|(cable.to_string(),core.to_string())).collect(),
+        }
+    }
 }
 
 #[derive(Clone, PartialEq)]
@@ -81,12 +117,22 @@ impl Paths {
         Self::with_local_routes(prj,open,false)
     }
 
+    /// [`Paths::new`] of a project of the cables `cables` and the pages `pages`, none of which has a traced net.
+    pub(super) fn untraced(cables:&[crate::model::Cable],pages:&[Arc<PageRoutes>])->Self {
+        Self::of_cores(rows_but(cables,&pages.iter().flat_map(|p|&p.named).map(|(cable,core)|(cable.as_str(),core.as_str())).collect()))
+    }
+
+    /// Whether the net `net` is traced.
+    pub fn traced(&self,net:usize)->bool {
+        self.nets.contains_key(&net)
+    }
+
     fn with_local_routes(prj:&Project,open:&Netlist,all:bool)->Self {
         let mut nets: HashMap<usize, Vec<Site>> = HashMap::new();
         let symbols=prj.symbol_table();
         for pg in &prj.pages {
             for w in &pg.wires {
-                if all || pg.values.use_drawn_wire_targets() || w.explicit_junctions==Some(true) {
+                if all || targets_drawn(pg,w) {
                     if let Some(&id)=open.wire_net.get(&w.id).filter(|id|!open.nets[**id].fluid) {nets.entry(id).or_default();}
                 }
             }
@@ -247,7 +293,7 @@ fn wire_key(sites: &[Site], page: usize, wire: u64, q: P, other: P) -> Key {
 }
 
 fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment], rows:&[(CoreName,[PinRef;2])]) -> TracedPaths {
-    let contacts::Graph {mut uf,nodes,mut edges,local_edges}=contacts::build(prj,net,sites,attachments);
+    let contacts::Graph {mut uf,nodes,mut edges,mut local_edges,interruptions}=contacts::build(prj,net,sites,attachments);
     let mut pins: HashMap<usize,Vec<PinRef>> = HashMap::new();
     let physical=chained_pins(prj,net);
     let mut pin_nodes:HashMap<usize,Vec<PinRef>>=HashMap::new();
@@ -297,8 +343,10 @@ fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment], ro
     }
     let mut groups: Vec<_> = pins.values().collect();
     groups.sort_by_key(|p| (p[0].page,p[0].sym,p[0].pin));
+    local_edges.extend(interruptions);
     let ContactGraph {graph:local_graph,pins:local_pins,..}=contact_graph(uf.parent.len(),&local_edges,&pin_nodes);
     for [a,b] in drawn_pairs(&local_graph,&local_pins) {collected.add(a,b,false);}
+    for group in stretches(&local_graph,&local_pins,&physical) { for pair in group.windows(2) { collected.add(pair[0],pair[1],true); } }
     for group in groups { for pair in group.windows(2) { collected.add(pair[0],pair[1],true); } }
     let pairs=collected.pairs;
     let graph=graph_of(uf.parent.len(),&edges);
@@ -372,7 +420,12 @@ fn drawn_pairs(graph:&[Vec<Edge>],pins:&HashMap<usize,Vec<PinRef>>)->Vec<[PinRef
                     for &other in others {if other!=pin {out.push([pin,other]);}}
                     if at!=start {continue;}
                 }
-                let exits:HashSet<_>=graph[at].iter().map(|e|e.0).filter(|n|*n!=at).collect();
+                let mut exits=HashSet::new();
+                for next in graph[at].iter().map(|e|e.0).filter(|n|*n!=at) {
+                    exits.insert(next);
+                    // A name can have an exit on every page: they are not all looked at from each of them.
+                    if at!=start && exits.len()>2 {break;}
+                }
                 if at!=start && exits.len()>2 {continue;}
                 stack.extend(exits);
             }
@@ -383,6 +436,25 @@ fn drawn_pairs(graph:&[Vec<Edge>],pins:&HashMap<usize,Vec<PinRef>>)->Vec<[PinRef
     }
     out.sort_by_key(|p|(p[0].page,p[0].sym,p[0].pin,p[1].page,p[1].sym,p[1].pin));
     out.dedup();
+    out
+}
+
+/// The connection points each stretch of joined wires between connection points leads to, in the order of `physical`.
+fn stretches(graph:&[Vec<Edge>],pins:&HashMap<usize,Vec<PinRef>>,physical:&[PinRef])->Vec<Vec<PinRef>> {
+    let mut uf=Uf {parent:(0..graph.len()).collect()};
+    for (at,edges) in graph.iter().enumerate().filter(|(at,_)|!pins.contains_key(at)) {
+        for edge in edges.iter().filter(|e|!pins.contains_key(&e.0)) {uf.union(at,edge.0);}
+    }
+    let node_of:HashMap<PinRef,usize>=pins.iter().flat_map(|(at,pins)|pins.iter().map(|p|(*p,*at))).collect();
+    let mut out:Vec<Vec<PinRef>>=Vec::new();
+    let mut places=HashMap::new();
+    for pin in physical {
+        let Some(&at)=node_of.get(pin) else {continue;};
+        for edge in graph[at].iter().filter(|e|!pins.contains_key(&e.0)) {
+            let place=*places.entry(uf.find(edge.0)).or_insert_with(|| {out.push(Vec::new());out.len()-1});
+            if out[place].last()!=Some(pin) {out[place].push(*pin);}
+        }
+    }
     out
 }
 

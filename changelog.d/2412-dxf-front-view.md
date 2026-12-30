@@ -1,0 +1,2 @@
+- **DXF as 2D front view of a part:** *Graphics › Import SVG / DXF…* of a part reads a DXF drawing too, in its unit. Where the file holds several views (layouts, blocks), one is chosen after the import, and *Rotate 90°* turns the front view. A drawing whose size differs from the mounting data is reported and can be scaled to the part or give the part its size (#2412).
+- **Product picture of a part:** *Graphics › Import PNG / JPG…* takes a picture file as the picture of the part, in the editor and in the parts manager (#2412).

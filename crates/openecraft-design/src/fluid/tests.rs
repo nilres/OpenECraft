@@ -82,7 +82,7 @@ fn hose_properties_come_from_the_wires() {
     let h = hoses(&prj, &nl).into_iter().find(|h| h.from.contains(":2") && h.to.contains(":2")).unwrap();
     assert_eq!((h.medium, h.size.as_str(), h.length), (Medium::Vacuum, "6 mm", 1.25));
     // Hoses without length are reported, the one with a length is not.
-    let msgs: Vec<String> = problems(&prj, &nl).into_iter().map(|x| x.1).filter(|m| m.contains("without length")).collect();
+    let msgs: Vec<String> = problems(&prj, &nl, &hoses(&prj, &nl)).into_iter().map(|x| x.1).filter(|m| m.contains("without length")).collect();
     assert_eq!(msgs.len(), 2, "{msgs:?}");
 }
 
@@ -114,7 +114,7 @@ fn fluid_ports_on_electrical_nets_are_errors() {
     let mixed: Vec<&Net> = nl.nets.iter().filter(|n| n.mixed).collect();
     assert_eq!(mixed.len(), 1);
     assert!(mixed[0].name.starts_with('N'));
-    assert!(problems(&prj, &nl).iter().any(|(sev, m, _)| *sev == Severity::Error && m.contains("-QM1:5")));
+    assert!(problems(&prj, &nl, &hoses(&prj, &nl)).iter().any(|(sev, m, _)| *sev == Severity::Error && m.contains("-QM1:5")));
     assert!(hoses(&prj, &nl).iter().all(|h| !h.from.contains(":5") && !h.to.contains(":5")));
 }
 
@@ -133,7 +133,7 @@ fn wire_mut(prj: &mut Project, id: u64) -> &mut Wire {
 
 fn messages(prj: &Project) -> Vec<(Severity, String)> {
     let nl = Netlist::build(prj, false);
-    problems(prj, &nl).into_iter().map(|(s, m, _)| (s, m)).collect()
+    problems(prj, &nl, &hoses(prj, &nl)).into_iter().map(|(s, m, _)| (s, m)).collect()
 }
 
 #[test]

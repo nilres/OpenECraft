@@ -690,7 +690,9 @@ holds in base64) and its 3D model (`<rest>.mesh.json`, the mesh written by `stor
 (datasheets, manuals) are in `files/<prefix>/<rest>/<name>`. `read` puts them into the part in memory (picture,
 `model_3d`, an attachment per file of its folder with the path as its `id`), and `write` takes them out again, so
 nothing that reads parts changes and a model or picture never makes a part file long. A part without a licence takes
-the one of `catalog.json`. `check` is the quality gate over a folder: a file that is no part, picture or model
+the one of `catalog.json`. `manufacturers.json` of a parts database holds the changes of the user to the built-in table of
+manufacturers (`openecraft_parts::Manufacturers`, #2575); without a change there is no file, and a file that does not read
+is never written over. `check` is the quality gate over a folder: a file that is no part, picture or model
 (`read`), a part file under another name than its number's (`file_name`) or not in the canonical form (`canonical`),
 a picture or model inside a part file (`beside`), a part in a file named as a model (`clash`, which `write`
 refuses: `ACME.K1.MESH` beside `ACME.K1` where case is ignored), a file of no part (`stray`), and `quality::check_parts` over the
@@ -1183,7 +1185,10 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   so before it leaves; while a program holds the folder and does not say where it listens, the guest writes
   no file and asks again, and one that closes then leaves its steps in a journal of its own for the next
   open; a run of the command line whose host was killed replays those lines too before
-  it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
+  it writes alone. What of its own steps does not fit the
+  files then waits for the user, as on opening (`Session::replay_conflicts`). A guest the host's user has not let in
+  keeps its steps to itself (`Session::not_sent`: the status bar shows it, a Save is refused), and one that closes then
+  leaves none in the folder. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
   exclusive create, heartbeat, the fences `.save/<n>/`).
   Built (3.26 PR 5c, staged saves): a folder written under a lease (`ProjectFolderStore::stage_under`,
   `Session::host_under_lease`, `lease::Held`: the lease shared by the saves and the heartbeat) stages every commit
@@ -1608,7 +1613,8 @@ it runs at once on the calling thread; the command line and the servers do not u
   after the steps sent to it before (`Guest::fold`, the request `Fold` of the protocol, so an older host answers it too),
   and the status bar shows "Saving…" until the answer. An edit made meanwhile is sent after it and is no part of the
   Save. The host's reason is told once when it could not write; it has the steps in its journal and tries again itself.
-  When the host goes first, the guest saves as the next host, or asks that one. Before, the guest wrote the whole project
+  When the host goes first, the guest saves as the next host, or asks that one. A guest not let in yet does not ask:
+  its Save is refused with the reason. Before, the guest wrote the whole project
   over the files of its host and attached the folder anew.
 - **The fold a guest asks for** (`Session::answer_folds`) is written beside the window of the host too, and answered once
   it is over. One asked for while a fold is written gets the next one, which has what the guest sent before.
@@ -1721,6 +1727,17 @@ it runs at once on the calling thread; the command line and the servers do not u
   Changes
   without a line (a restored project, a line the journal refused) and a session without a runner are folded first, as before.
   After a fold or read that failed nothing is tried here: the copy stored has the changes.
+- **A library folder synchronized with** (`openecraft/src/app/library_sync_ui.rs`, `LibraryReads`), a master library or one the user
+  picks, may be on a slow share: a job reads it, for the sync and for what can be sent back (`Source::read`). The
+  window compares it with the project once the files have the last edits, between two edits. The masters of a project just
+  opened are read one after the other: what is taken from one is in the files before the next is read. A sync the user
+  asks for waits for none of them, and its dialog comes once its folder is read; while the dialog of another standard or
+  project is open it waits until that is closed (`LibrarySyncUi::show`), with a notice. When the project changed while it waited, its folder is read again as it is shown. When the project changed since the plan was
+  made, *Synchronize* has the folder read again too. The result is of the project it was read for: with another project or
+  branch shown there, or another master named, it is dropped. The status bar names the folder, with Cancel. A read given up
+  stops before its next file. While its thread still runs no other one reads that folder: the next read of it begins after it,
+  so a share that does not answer holds one thread, and no result is older than the click that asked for it. Nothing waits
+  for these jobs, closing the program neither.
 - **Who waits** (`Session::finish_fold`, `Session::wait_folded`): closing or replacing the project, the start of a Save as, the
   switch to a branch, an archive, a copy, a new project ID, the project database, a project read to compare or insert,
   the library sync, the assistant's reads of the folder, a fold another program asks for
@@ -1744,7 +1761,8 @@ What still runs on the window's thread:
   pause while a function waits for the files. They wait for the lock of the folder, up to 10 s;
 - one more try of a branch whose write failed, when it is left, and a job that holds the files while the project is left: a merge
   of git is asked to stop;
-- the read of a master library, which may be on a slow share;
+- sending library items back, which writes into the master library and compares with it again, and the comparison of a library
+  that was read with the project;
 - the second try of a Save whose job failed for another reason than the lock;
 - the claim of the folder, or the connection to its host, as a project is opened, and by a host on a share that lost its lease
   while the computer slept: it looks for the new host once on this thread, then beside the window;

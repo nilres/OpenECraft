@@ -256,13 +256,38 @@ fn the_choice_for_switched_off_options_is_stored_with_the_shell() {
 }
 
 #[test]
-fn the_dark_theme_keeps_white_sheets_unless_switched_off() {
-    assert!(ShellState::default().white_sheets);
-    let old: ShellState = serde_json::from_str("{}").unwrap();
-    assert!(old.white_sheets, "stores written before get white sheets too");
-    let shell = ShellState { white_sheets: false, ..Default::default() };
+fn the_sheets_of_a_store_written_before_the_presets_stay() {
+    use openecraft_canvas::env::Sheet;
+    let sheets = |stored: &str| {
+        let shell: ShellState = serde_json::from_str(stored).unwrap();
+        [false, true].map(|dark| shell.sheet(dark))
+    };
+    assert_eq!(sheets("{}"), [Sheet::White; 2]);
+    assert_eq!(sheets(r#"{"white_sheets":true}"#), [Sheet::White; 2]);
+    assert_eq!(sheets(r#"{"white_sheets":false}"#), [Sheet::White, Sheet::DarkGrey], "dark sheets were the dark theme's alone");
+}
+
+#[test]
+fn the_sheets_chosen_are_stored_and_apply_in_both_themes() {
+    use openecraft_canvas::env::Sheet;
+    for sheet in Sheet::ALL {
+        let mut shell = ShellState::default();
+        shell.set_sheet(sheet);
+        assert_eq!(shell.white_sheets, !sheet.is_dark(), "what an older version reads");
+        let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+        assert_eq!([false, true].map(|dark| stored.sheet(dark)), [sheet; 2]);
+    }
+}
+
+#[test]
+fn the_look_of_the_grid_is_stored_with_the_shell() {
+    use openecraft_canvas::grid::{Look, Size, Strength};
+    let look = Look { strength: Strength::Dark, size: Size::Large, lines: true };
+    let shell = ShellState { grid: look, ..Default::default() };
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
-    assert!(!stored.white_sheets);
+    assert_eq!(stored.grid, look);
+    let old: ShellState = serde_json::from_str("{}").unwrap();
+    assert_eq!(old.grid, Look::default());
 }
 
 #[test]
@@ -771,10 +796,10 @@ fn a_refused_follow_up_of_a_placing_changes_nothing() {
 #[test]
 fn a_part_that_cannot_be_assigned_is_told_and_the_symbol_stays_placed() {
     let (mut app, _, relay) = placing_app();
-    // A part of no finite price (an import before numbers were checked): the parts differ from themselves, so no op fits and
-    // the history takes no step while it is there; the follow-up is refused and told, the symbol stays placed.
+    // The part of the database has no finite price (an import before numbers were checked): the project takes no such number,
+    // the follow-up is refused and told, the symbol stays placed.
+    app.parts_db = PartsDb::new(vec![openecraft_core::parts::Part { number: "REL.1".into(), price: f32::NAN, ..Default::default() }]);
     let mut prj = (*app.session.prj).clone();
-    prj.parts.push(openecraft_core::parts::Part { number: "ODD.1".into(), price: f32::NAN, ..Default::default() });
     let symbols = prj.pages[0].symbols.clone();
     // Placed before the session is made: no step could record it.
     prj.pages[0].symbols.push(relay.clone());
@@ -974,7 +999,7 @@ fn a_project_chosen_while_the_last_folder_is_read_at_the_start_stays() {
     app.reopen_folder(&ctx, manifest.clone(), false);
     let mut linked = Project::new_with_id();
     linked.info.name = "Linked".into();
-    let mut app = app.open_shared(&ctx, Some(&openecraft_core::share::code(&linked)));
+    let mut app = app.open_shared(&ctx, Some(&openecraft_core::share::code(&linked).unwrap()));
     app.finish_reading(&ctx);
     assert_eq!(app.session.prj.info.name, "Linked");
     assert_eq!(app.session.file_name, None);

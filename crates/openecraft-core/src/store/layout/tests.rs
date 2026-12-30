@@ -1640,7 +1640,7 @@ fn a_backup_leaves_out_git_and_never_copies_into_itself() {
 
 #[test]
 fn a_folder_at_the_root_of_a_drive_gets_no_backup() {
-    let conv = Conversion { from: 0.into(), steps: Vec::new() };
+    let conv = Conversion { from: 0.into(), steps: Vec::new(), notes: Vec::new() };
     let root = std::env::temp_dir().ancestors().last().unwrap().join("plant.oecp");
     let e = backup_original(&root, &conv).unwrap_err();
     assert!(e.contains("root of a drive"), "{e}");
@@ -4591,4 +4591,59 @@ fn a_host_under_a_lease_waits_for_a_program_without_one_but_not_for_long() {
     renamed(&mut store, "Host again").unwrap();
     assert_eq!(name(), "Host again");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// A folder with a part whose front view holds a number too large for its field, as versions before wrote and opened it.
+fn folder_with_a_large_number(name: &str) -> (PathBuf, PathBuf) {
+    let dir = temp_dir(name).join("plant");
+    let mut prj = demo_project();
+    let line = openecraft_parts::Prim2d::Line { a: [0.0; 2], b: [1.0, 77.125] };
+    prj.parts[0].model_2d = Some(openecraft_parts::Shared::new(openecraft_parts::Model2d { prims: vec![line], ..Default::default() }));
+    prj.parts[0].number = "ODD-1".into();
+    ProjectFolder::create(&dir, &prj).unwrap();
+    let files = disk(&dir);
+    let (file, content) = files.iter().find(|(name, content)| name.ends_with(".json") && String::from_utf8_lossy(content).contains("\"ODD-1\"") && String::from_utf8_lossy(content).contains("77.125")).unwrap();
+    std::fs::write(dir.join(file), String::from_utf8_lossy(content).replace("77.125", "1e39")).unwrap();
+    let _ = std::fs::remove_dir_all(dir.join(".cache"));
+    (dir.clone(), dir.join(file))
+}
+
+/// Found in the review of #2154: the folder opened, and a change of something else of the part wrote `null` for the number,
+/// after which the folder did not open again.
+#[test]
+fn a_change_beside_a_number_too_large_never_makes_a_folder_unreadable() {
+    let (dir, file) = folder_with_a_large_number("large-number");
+    let manifest = std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).find(|p| is_manifest(p)).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    let loaded = folder.load().unwrap();
+    let note = loaded.conversion.message().unwrap();
+    assert!(note.contains("ODD-1") && note.contains("model_2d.prims[0].b[1]"), "{note}");
+    let before = disk(&dir);
+    let mut prj = loaded.project.clone();
+    prj.parts[0].width += 1.0;
+    let saves = [folder.save(&prj).map(|_| ()), Changeset::between(Some(&loaded.project), &prj).map(|_| ())];
+    for saved in saves {
+        let e = saved.unwrap_err();
+        assert!(e.contains("ODD-1") && e.contains("not a finite number"), "{e}");
+    }
+    assert_eq!(disk(&dir), before, "nothing is written");
+    // What does not hold the number is saved.
+    let mut other = loaded.project.clone();
+    other.pages[0].name = "Edited".into();
+    folder.commit(&Changeset::between(Some(&loaded.project), &other).unwrap()).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project.pages[0].name, "Edited");
+    // Corrected, the part is saved too.
+    prj.parts[0].model_2d = None;
+    prj.pages[0].name = "Edited".into();
+    folder.save(&prj).unwrap();
+    let again = ProjectFolder::open(&manifest).unwrap().load().unwrap();
+    assert!(again.conversion.message().is_none() && again.project.parts[0].width == prj.parts[0].width);
+    // A folder that lacks the number names the file, which can be put back alone.
+    let text = std::fs::read_to_string(&file).unwrap();
+    let mut part: serde_json::Value = serde_json::from_str(&text).unwrap();
+    *part.pointer_mut("/item/width").unwrap() = serde_json::Value::Null;
+    std::fs::write(&file, part.to_string()).unwrap();
+    let e = ProjectFolder::open(&manifest).unwrap().load().err().unwrap();
+    let rel = file.strip_prefix(&dir).unwrap().to_string_lossy().replace('\\', "/");
+    assert!(e.contains(&rel) && e.contains("ODD-1") && e.contains("width"), "{e}");
 }
