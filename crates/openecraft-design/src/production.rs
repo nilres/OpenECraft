@@ -454,6 +454,26 @@ impl Opening {
         crate::parts::cutout_outline([self.center.x, self.center.y], [self.w, self.h], self.round, self.angle, self.radius).into_iter().map(|[x, y]| p(x, y)).collect()
     }
 
+    /// The outline of one with rounded corners: its points clockwise on the face, each with the bulge of the arc to the
+    /// next as DXF counts it with y up (the tangent of a quarter of its angle, negative: clockwise; 0: a straight side).
+    pub fn rounded(&self) -> Vec<(P, f32)> {
+        let r = self.radius.clamp(0.0, self.w.min(self.h) / 2.0);
+        let (u, v) = self.axes();
+        let (x, y) = (self.w / 2.0, self.h / 2.0);
+        let quarter = -(std::f32::consts::FRAC_PI_8).tan();
+        let corners = [([x, y - r], [x - r, y]), ([r - x, y], [-x, y - r]), ([-x, r - y], [r - x, -y]), ([x - r, -y], [x, r - y])];
+        let at = |[x, y]: [f32; 2]| self.center + u * x + v * y;
+        let mut points: Vec<(P, f32)> = corners.into_iter().flat_map(|(from, to)| [(at(from), quarter), (at(to), 0.0)]).collect();
+        // The ends of a slot have no side between their quarters.
+        let next: Vec<P> = (0..points.len()).map(|i| points[(i + 1) % points.len()].0).collect();
+        let mut i = 0;
+        points.retain(|(q, bulge)| {
+            i += 1;
+            *bulge != 0.0 || q.dist(next[i - 1]) > 1e-3
+        });
+        points
+    }
+
     /// The rectangle around the outline.
     pub fn bounds(&self) -> R {
         let mut r = R::nothing();

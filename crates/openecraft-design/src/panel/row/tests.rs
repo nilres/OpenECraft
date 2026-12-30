@@ -71,3 +71,18 @@ fn a_device_placed_before_moves_into_the_row() {
     assert!(e.item(first[0]).is_none());
     assert_eq!(e.items.iter().filter(|i| i.tag == "-K2").count(), 1);
 }
+
+#[test]
+fn a_row_across_its_rail_has_room_for_one_device() {
+    for direction in [RowDirection::Down, RowDirection::Up] {
+        let across = |distance| RowOptions { direction, distance };
+        let (mut prj, tags) = project(3);
+        let (ids, left) = place_row(&mut prj, 0, &tags, p(200.0, 80.0), Face::Plate, across(10.0));
+        assert_eq!((xs(&prj, &ids), left), (vec![200.0], tags[1..].to_vec()), "{direction:?}");
+        let e = &prj.layout.enclosures[0];
+        assert!(e.item(ids[0]).unwrap().seated_on(e.item(1).unwrap()));
+        // Where a device stands on the rail already there is no way past it.
+        let (ids, left) = place_row(&mut prj, 0, &tags[1..], p(210.0, 80.0), Face::Plate, across(0.0));
+        assert_eq!((ids, left), (vec![], tags[1..].to_vec()), "{direction:?}");
+    }
+}
