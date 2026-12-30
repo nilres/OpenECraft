@@ -804,11 +804,18 @@ impl Part {
     }
 
     pub fn matches_text(&self, f: &str) -> bool {
+        self.matches_text_with(f, &crate::BUILT_IN)
+    }
+
+    /// [`Part::matches_text`] with the manufacturers of a parts database: the part is found by
+    /// both names of its manufacturer.
+    pub fn matches_text_with(&self, f: &str, makers: &crate::Manufacturers) -> bool {
         if f.is_empty() {
             return true;
         }
         let f = f.to_lowercase();
-        self.searched_texts().any(|s| s.to_lowercase().contains(&f))
+        let maker = makers.shown(&self.manufacturer);
+        self.text_fields().into_iter().chain([maker]).chain(makers.other(maker)).any(|s| s.to_lowercase().contains(&f))
     }
 
     /// The texts a search looks in: [`Part::text_fields`] and the manufacturer written the

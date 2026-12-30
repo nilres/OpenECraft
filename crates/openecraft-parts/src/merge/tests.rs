@@ -148,3 +148,13 @@ fn a_known_part_with_the_code_is_of_the_manufacturer_of_the_import() {
     let name = of("OWN.2", "Phoenix Contact");
     assert_eq!(find_known(&of("PXC.1", "PXC"), &[&other, &name]).unwrap().number, "OWN.2");
 }
+
+#[test]
+fn the_same_order_number_of_a_manufacturer_of_the_database_is_its_known_part() {
+    let of = |number: &str, maker: &str| Part { number: number.into(), order_number: "ORDER-77".into(), manufacturer: maker.into(), ..Default::default() };
+    let known = [of("A.1", "ACME"), of("B.1", "Other")];
+    let mut makers = Manufacturers::default();
+    assert_eq!(merge_imported(vec![of("X.1", "Holt")], &known).merged, 0);
+    makers.set(None, "ACME", "Holt").unwrap();
+    assert_eq!(merge_imported_with(vec![of("X.1", "Holt")], &known, &makers).parts[0].number, "A.1");
+}

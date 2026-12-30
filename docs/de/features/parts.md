@@ -481,8 +481,23 @@ haben; ein unbekannter bleibt, wie er ist. Der Export nach EPLAN schreibt wieder
 Artikel, die eine frühere Version mit einem Code gespeichert hat, behalten ihn: Filter,
 Sortierung und der Artikelserver behandeln Code und Namen als einen Hersteller und zeigen
 den Namen, und die Suche findet einen Artikel über beide. `MANUFACTURERS` und `ALIASES` in
-`crates/openecraft-parts/src/tidy.rs` halten die Codes, die Namen und andere Schreibweisen,
-die ein Import erkennt (`Moeller` und `Eaton` sind `MOE`). Ein
+`crates/openecraft-parts/src/tidy.rs` halten die eingebauten Codes, die Namen und andere
+Schreibweisen, die ein Import erkennt (`Moeller` und `Eaton` sind `MOE`).
+
+*Hersteller* in der Artikelverwaltung öffnet die Liste der Kurznamen (`SIE`) und Langnamen
+(`Siemens`), die auch für den Lieferanten gilt. Sie beginnt mit den eingebauten Codes;
+Einträge lassen sich hinzufügen, ändern und löschen, und *Eingebaute Einträge
+wiederherstellen* verwirft diese Änderungen. Ein Kurzname gehört zu einem Eintrag, ohne
+Rücksicht auf Groß- und Kleinschreibung. Der Import von Artikeldateien, der Export nach
+EPLAN, die Filter, die Suche und die Artikelbäume des Editors folgen der Liste; Artikel
+bleiben, wie sie gespeichert sind. Ein eingebauter Name, der nur anders geschrieben wurde
+(`Siemens AG`), gilt weiter für die als `Siemens` gespeicherten Artikel. Die Liste gehört
+zur Artikeldatenbank: Der Artikelordner hält die Änderungen in `manufacturers.json`
+(`{ "ACME": "Acme Controls", "GE": null }`, `null` für einen gelöschten Eintrag), sodass
+spätere eingebaute Codes dazukommen. Der Artikelserver, seine Rechte, die Befehlszeile und
+der Import von EPLAN-Projekten verwenden die eingebauten Codes.
+
+Ein
 BMEcat-Import baut eine neue Nummer aus dem ersten Wort des Hersteller- oder
 Lieferantennamens, nur ASCII-Buchstaben und Ziffern, in Großbuchstaben
 (`Phoenix Contact GmbH` ergibt `PHOENIX.2904600`). Ein Katalog, der zum Repository

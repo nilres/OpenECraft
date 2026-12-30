@@ -477,3 +477,20 @@ fn rights_on_a_manufacturer_hold_for_its_code_and_its_name() {
     // A grant on a catalog stays one on that catalog.
     assert_eq!(access(vec![grant("catalog:sie", false)]).entries.len(), 1);
 }
+
+/// Rights on a manufacturer come from the built-in table: the list of a parts database gives none.
+#[test]
+fn an_edited_list_of_manufacturers_widens_no_rights() {
+    let mut list = crate::Manufacturers::default();
+    list.set(None, "XYZ", "Siemens").unwrap();
+    list.set(Some("ABB"), "ABB", "Siemens").unwrap();
+    list.set(Some("SIE"), "SIE", "Siemens Energy").unwrap();
+    let u = User { name: "u".into(), role: Role::Manufacturer, manufacturer: "Siemens".into(), ..Default::default() };
+    for other in ["XYZ", "ABB", "Siemens Energy"] {
+        assert!(list.shown(other) == "Siemens" || list.code(other) == Some("SIE"), "{other} is the same manufacturer in the list");
+        assert!(!u.may_edit(other), "{other}");
+    }
+    assert!(u.may_edit("SIE") && u.may_edit("Siemens"));
+    assert_eq!(PartsRight::same_scopes("Siemens", false), ["SIE"]);
+    assert!(PartsRight::same_scopes("XYZ", false).is_empty() && PartsRight::same_scopes("X*", true).is_empty());
+}

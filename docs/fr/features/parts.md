@@ -488,8 +488,23 @@ fournis ; un code inconnu reste tel quel. L'export vers EPLAN écrit de nouveau 
 articles enregistrés avec un code par une version antérieure le gardent : les filtres, le
 tri et le serveur d'articles traitent le code et le nom comme un seul fabricant et
 affichent le nom, et la recherche trouve un article par les deux. `MANUFACTURERS` et
-`ALIASES` dans `crates/openecraft-parts/src/tidy.rs` tiennent les codes, les noms et les
-autres graphies qu'un import reconnaît (`Moeller` et `Eaton` sont `MOE`). Un import BMEcat construit un nouveau numéro à partir du premier mot du nom du
+`ALIASES` dans `crates/openecraft-parts/src/tidy.rs` tiennent les codes intégrés, les noms
+et les autres graphies qu'un import reconnaît (`Moeller` et `Eaton` sont `MOE`).
+
+*Fabricants* dans la gestion des articles ouvre la liste des noms courts (`SIE`) et des noms
+longs (`Siemens`), qui vaut aussi pour le fournisseur. Elle commence par les codes
+intégrés ; les entrées peuvent être ajoutées, modifiées et supprimées, et *Restaurer les
+entrées intégrées* abandonne ces modifications. Un nom court appartient à une seule entrée,
+sans tenir compte de la casse. L'import de fichiers d'articles, l'export vers EPLAN, les
+filtres, la recherche et les arborescences d'articles de l'éditeur suivent la liste ; les
+articles restent tels qu'ils sont enregistrés. Un nom intégré seulement écrit autrement
+(`Siemens AG`) couvre toujours les articles enregistrés sous `Siemens`. La liste appartient
+à la base d'articles : le dossier d'articles garde les modifications dans
+`manufacturers.json` (`{ "ACME": "Acme Controls", "GE": null }`, `null` pour une entrée
+supprimée), si bien que les codes intégrés plus tard s'y ajoutent. Le serveur d'articles,
+ses droits, la ligne de commande et l'import de projets EPLAN utilisent les codes intégrés.
+
+Un import BMEcat construit un nouveau numéro à partir du premier mot du nom du
 fabricant ou du fournisseur, lettres et chiffres ASCII seulement, en majuscules
 (`Phoenix Contact GmbH` donne `PHOENIX.2904600`). Un catalogue contribué au dépôt utilise
 le préfixe revendiqué du fabricant.
