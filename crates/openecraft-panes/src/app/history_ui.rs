@@ -225,9 +225,16 @@ pub fn history_pane(session: &mut Session, st: &mut HistoryUi, selected: Option<
             for (r, shown) in listing.rows.iter().zip(shown).rev() {
                 let time = time_text(&r.time);
                 if *shown {
-                    if ui.link(time).on_hover_text(tr("Show the object of the change")).clicked() {
+                    let link = ui.link(time).on_hover_text(tr("Show the object of the change"));
+                    if link.clicked() {
                         out.jump = target(&session.prj, &r.objects);
                     }
+                    link.context_menu(|ui| {
+                        if ui.button(tr("Show")).clicked() {
+                            out.jump = target(&session.prj, &r.objects);
+                            ui.close();
+                        }
+                    });
                 } else {
                     ui.label(time);
                 }

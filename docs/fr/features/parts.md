@@ -110,6 +110,17 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   les documents BMEcat avec une adresse web
   et les documents externes d'EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) sont lus et
   écrits comme liens.
+- **Écarts entre sources** : fabricants et distributeurs publient parfois des
+  spécifications contradictoires pour le même article. L'article conserve la valeur
+  retenue dans son champ habituel (`description`, `tech_data`,
+  `mounting_data.hole_thread`, …) et peut aussi lister des `discrepancies` : chacune
+  nomme le champ, pourquoi cette valeur est conservée (`reason`) et ce que dit
+  chaque source (`sources` : `value`, `source`, `url`, `archive_url` facultatif,
+  `retrieved` au format `YYYY-MM-DD`). Les détails de l'article, le portail de
+  données et la page web du serveur d'articles les montrent sous les liens. Les
+  fichiers d'article JSON les portent ; la colonne CSV `Discrepancies` les tient
+  comme un tableau JSON. Les anciens fichiers de catalogue et les fichiers CSV
+  sans `discrepancies` restent lisibles.
 - **Ensembles** : un article peut se composer d'articles composants avec des quantités
   (onglet *Accessoires*, colonne CSV `Components` : `NUM:2|NUM2`) ; la nomenclature les
   liste sous l'ensemble (ensembles imbriqués résolus à toute profondeur, prix considéré
@@ -178,7 +189,12 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   CSV a une colonne par valeur (`Power loss`, `Mounting holes`, …). Les articles plus
   anciens avec ces valeurs sous forme de lignes `Key: value` dans les données techniques
   fonctionnent toujours ; les imports et le catalogue intégré déplacent ces lignes dans
-  les champs typés, l'éditeur d'articles le propose pour les articles existants.
+  les champs typés, l'éditeur d'articles le propose pour les articles existants. Les distances
+  qui s'y trouvent et la `Stock length` des goulottes, rails et jeux de barres peuvent être données en mm, cm, m, km,
+  in ou ft (`Stock length: 2 m`) ; un nombre sans unité est en mm.
+  La puissance dissipée est lue en W, kW ou mW, les `Plate load` et `Door load` d'une enveloppe en kg, g, t, lb, N ou
+  kN, les `Max temperature` et `Operating temperature` d'un appareil en °C, °F ou K (sans unité : W, kg et °C). Une
+  valeur dans une autre unité compte comme absente ; les contrôles de l'implantation signalent une charge illisible.
 - **Points de montage et surfaces de placement** du fabricant (onglet *Montage*, *Points de montage* ;
   colonne CSV `Mounting points`) : `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Un `handle` est un point
   d'accroche par lequel l'article est tenu, un `receiver` un point de montage qui reçoit le point d'accroche d'un
@@ -190,6 +206,39 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   l'article sur une page dessine la macro, comme nouvel appareil avec l'article et ses accessoires obligatoires. Si
   la macro a une implantation, ses éléments sont la macro 3D de l'article : placé dans une armoire, l'article en
   apporte les autres éléments dans un groupe (commande `set_part_macro`).
+- **Symbole d'une fonction** (onglet *Fonctions*, colonnes *Par défaut* et *Symbole*) : chaque fonction d'un article
+  peut nommer le symbole avec lequel elle est placée : un symbole intégré, un symbole du projet ou une variante de
+  symbole de l'article, avec autant de points de connexion que la fonction ; *(selon son type)* est le symbole intégré
+  de son type. *Par défaut* marque la fonction avec laquelle l'article est placé ; sans marque, la variante de symbole
+  par défaut est placée, sinon la première fonction. **Définir par défaut** à une variante de symbole retire la marque,
+  et une macro du fabricant passe avant toutes. Les fonctions ouvertes d'un appareil sont aussi placées avec leurs
+  symboles ; une variante de symbole seulement quand l'article a été placé dans le projet. Un symbole que ni le projet
+  ni l'article n'a, ou qui a un autre nombre de points de connexion, n'est pas placé : le symbole intégré le remplace, et le
+  contrôle `part_symbols` signale l'article et la fonction. Avant la suppression d'un symbole que des articles nomment,
+  l'éditeur de symboles liste ces articles. Les symboles et la marque restent quand l'article est
+  importé de nouveau ou mis à jour depuis le serveur d'articles. Colonne CSV `Function symbols` (un tableau JSON des
+  clés, `*` devant celle de la fonction par défaut). Commandes : `list_part_functions`, `set_part_function`.
+- **Symboles qui voyagent avec l'article** (onglet *Fonctions*, *Symboles dans l'article*) : un article emporte une copie
+  des symboles de projet qu'il nomme quand il est transféré vers la base d'articles, envoyé au serveur d'articles ou
+  exporté en JSON (*Extras* › *Symboles dans l'export JSON*, activé au départ), et de là dans les dossiers d'articles et
+  leurs fichiers ZIP. **Copier les symboles dans l'article** le fait tout de suite. L'onglet montre de quel symbole et quel
+  jour chaque copie a été faite ; modifier le symbole du projet ne change pas la copie, l'article en reçoit une nouvelle
+  quand il quitte de nouveau le projet. Un projet sans le symbole reçoit la copie avec l'article. S'il a un autre dessin
+  sous la même clé, son symbole reste et la copie vient à côté sous une nouvelle clé ; **Placer l'article avec** prend
+  alors le symbole du projet, ou met la copie à sa place, tant qu'aucun symbole placé ne recevrait d'autres points de
+  connexion. Le CSV, le XML EPLAN et les pages copiées n'emportent pas les dessins. Une copie illisible ou plus grande que
+  tout symbole fait ici est laissée de côté. Commandes : `copy_part_symbols`, `use_part_symbols`.
+- **Variantes de symbole** (onglet *Graphiques*) : les symboles qu'un import EPLAN (EDZ, XML d'articles) a donnés à
+  l'article, chacun avec son dessin, sa clé, son type de fonction, son canal API, ses avertissements et ses placements
+  non résolus. **Définir par défaut** fait d'une variante la fonction principale, placée quand aucune variante n'est
+  choisie (une macro du fabricant passe avant). **Retirer** en enlève une ; les symboles déjà placés gardent leur
+  dessin. **Modifier le symbole** ouvre le symbole dans l'éditeur de symboles dès que le projet l'a, donc après le
+  placement de la variante ; la modification se voit sur chaque placement du projet, l'article lui-même garde le dessin
+  importé. Le choix par défaut et les retraits restent quand l'article est importé de nouveau ou mis à jour depuis le
+  serveur d'articles. Pour récupérer une variante retirée, supprimer l'article de la base d'articles et l'importer de
+  nouveau, puis synchroniser les articles du projet depuis la base (menu *Extras*), ce qui remplace les copies de tous
+  les articles du projet par celles de la base. Commandes : `list_part_variants`, `set_part_variant_default`,
+  `remove_part_variant`.
 - **Points de connexion** par article (désignation, position dans la vue de face, la
   direction par laquelle le fil part) ; les articles qui n'en ont pas en propre les
   reçoivent des modèles de fonction selon la convention IEC (désignations impaires en
@@ -209,7 +258,21 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
 
 ## Graphiques et modèles 3D
 
-Vue de face 2D (SVG) et modèle 3D par article :
+Onglet *Graphiques* d'un article. **Image du produit** : un fichier PNG ou JPEG, conservé en petit
+JPEG de 192 px au plus, comme l'image d'un fichier EDZ.
+
+**Vue de face 2D** (SVG ou DXF) : un dessin DXF dans son unité (`$INSUNITS`), avec ses lignes, arcs,
+cercles, polylignes, splines, références de bloc, surfaces pleines et textes ; ce qui se trouve sur un
+calque masqué est omis. Si le fichier contient plusieurs vues (le dessin, ses présentations, ses
+blocs), *Vue du dessin* en choisit une après l'import. *Pivoter de 90°* tourne la vue de face. Un
+dessin d'une autre taille que les données de montage est étiré à celles-ci ; *Mettre à l'échelle de la
+largeur de l'article* sert pour un dessin dans une autre unité. Pour un article avec un modèle 3D et
+sans vue de face propre, *Créer à partir du modèle 3D* dessine la vue de face : les arêtes, contours
+et limites de couleur du modèle visibles de face, sans les lignes entre les facettes d'une surface
+ronde. Un modèle 3D tourné ensuite en demande une nouvelle : supprimer la vue de face et la créer à
+nouveau.
+
+**Modèle 3D** :
 
 - **STL**, **OBJ** ;
 - **STEP** : solides et modèles surfaciques des fichiers AP203 / AP214 / AP242, y
@@ -309,7 +372,8 @@ pièce.
 - **Contrôles des articles :** le contrôle du projet examine chaque article du projet, utilisé ou non : un numéro
   d'article attribué deux fois (`part_number_twice`), une propriété manquante ou erronée comme une dimension négative
   ou une tension sans unité (`part_properties`), un *Numéro ERP* ou *Numéro PDM* sur plusieurs articles
-  (`part_system_numbers` ; le numéro qu'un import ERP a donné à l'article compte aussi) et les articles arrêtés avec
+  (`part_system_numbers` ; le numéro qu'un import ERP a donné à l'article compte aussi), une fonction dont le symbole
+  ne peut pas être placé (`part_symbols`) et les articles arrêtés avec
   leur successeur (`part_lifecycle`). Le schéma de contrôle dit lesquels sont exécutés et à quel niveau, et un message
   accepté comme contrôlé le reste à l'exécution suivante. L'arborescence des articles du projet marque ceux qui ont
   des messages ouverts, et un clic sur le message dans le volet Messages ouvre l'article.
@@ -394,6 +458,14 @@ pièce.
   L'implantation d'armoire les dessine et les vérifie (voir
   [implantation d'armoire](panel-layout.md#zones-interdites)). La macro, le projet EPLAN
   (`.zw1`), le fichier STEP et les documents PDF sont enregistrés comme pièces jointes.
+- **Archives ZIP** telles que les fabricants les proposent au téléchargement : sans
+  nomenclature, une archive est lue d'après les fichiers qu'elle contient. Tous ses fichiers
+  EDZ, XML d'articles EPLAN (pour un seul article avec les macros et images à côté), BMEcat,
+  CSV et JSON sont importés en une fois, leurs articles fusionnés avec ceux déjà connus
+  comme ci-dessous ; d'un article présent dans plusieurs fichiers, le premier est pris,
+  dans cet ordre. Une archive avec seulement des macros EPLAN n'est pas un article : le
+  message les nomme. Elle peut avoir 10 000 fichiers et 1 Go une fois décompressée, fichiers
+  EDZ compris ; les archives ZIP qu'elle contient ne sont pas ouvertes.
 - **Un article déjà connu :** un fichier EDZ, un XML d'articles EPLAN ou un paquet
   d'enveloppe dont l'article est déjà dans la base d'articles, sur le serveur
   d'articles ou dans un catalogue livré avec OpenECraft est fusionné avec cet article au
@@ -422,7 +494,7 @@ L'importateur lit les références locales d'emplacement de broche et les réfé
 
 Dépliez **Placements non résolus** pour une variante d'article afin de voir le maître, l'objet source et les désignations de connecteur et de borne. Pour un fichier ou tout un dossier de fabricant, `cargo run -p openecraft-edz --example inspect -- PATH --references` produit en flux des lignes JSON avec les broches natives, les références en attente, les contrôles de liaison et l'état de transfert par représentation. Les coordonnées des placements non résolus sont des points d'insertion. Une définition native vérifiée de clé `user:eplan-lib:LIBRARY:NUMBER:VARIANT` fournit des ancrages de broche explicites. Un placement unifilaire portant une désignation par pôle sur chaque point de la définition (`1;2;3;4;5;6` pour trois pôles sur deux points) reçoit une broche par pôle sur chaque point, dans l'ordre de ses désignations : `1` sur le premier point, `2` sur le second, `3` de nouveau sur le premier ; les désignations d'un même point s'écrivent `1/3/5`. Un tel symbole est la représentation unifilaire de son appareil : une liaison unifilaire entre deux de ces points représente un conducteur par pôle, de la première désignation d'un point à la première de l'autre (`2`–`1`, `4`–`3`, `6`–`5`), et la vérification **Unifilaire / multifilaire** signale un conducteur que le schéma ne relie pas. Les dessins PDF non enregistrés peuvent être conservés sous `user:pdf-review:LIBRARY:NUMBER` pour comparaison et ne participent pas à la mise en correspondance.
 
-Les variantes partielles peuvent être inspectées et placées. Les symboles maîtres manquants, les propriétés non prises en charge, les états d'espace réservé et les autres objets non traités sont signalés. Les réglages de calque incorporés ainsi que les épaisseurs de plume explicites et les couleurs prédéfinies sont repris. Les palettes personnalisées, les motifs de tirets exacts et les remplissages peuvent différer d'EPLAN. La reconstruction automatique du câblage d'un projet EPLAN complet et la conversion de modèles 3D sont hors du champ du décodeur 2D. La réimportation actualise les graphiques non modifiés dont les extrémités sont compatibles. Les modifications locales et les géométries de broche existantes priment sur une révision en conflit.
+Les variantes partielles peuvent être inspectées et placées. Les symboles maîtres manquants, les propriétés non prises en charge, les états d'espace réservé et les autres objets non traités sont signalés. Les réglages de calque incorporés ainsi que les épaisseurs de plume explicites et les couleurs prédéfinies sont repris. Les palettes personnalisées, les motifs de tirets exacts et les remplissages peuvent différer d'EPLAN. La reconstruction automatique du câblage d'un projet EPLAN complet et la conversion de modèles 3D sont hors du champ du décodeur 2D. La réimportation actualise les graphiques non modifiés dont les extrémités sont compatibles. Les modifications locales et les géométries de broche existantes priment sur une révision en conflit. Le choix par défaut et les variantes retirées d'un article restent tels quels (*Variantes de symbole* dans l'éditeur d'articles).
 
 Les définitions `user:eplan-lib:LIBRARY:NUMBER:VARIANT` n'ont pas à être dessinées à la main : `import_eplan_symbols --path <export.epj>` les lit dans un export de projet (PXF) d'EPLAN (reconnu à son contenu, quelle que soit l'extension du fichier), qui contient les bibliothèques de symboles des données de base du projet : les points de connexion (avec leurs directions) et le graphisme de chaque variante. Il lit aussi l'export d'une seule bibliothèque de symboles (`.esl`, *Données de base › Symboles › Exporter* dans EPLAN), nommée par sa racine ; un export de projet enregistré sans ses données de base liste les bibliothèques sans leurs symboles. `--symbols` nomme les symboles à lire (`IEC_symbol/20/0`, ou `IEC_symbol/20` pour toutes les variantes) ; sans cela, l'outil lit les maîtres que les macros de ses articles n'ont pas pu associer et dont le projet n'a pas de définition, si bien que les définitions dessinées ou corrigées à la main restent ; `--refresh` relit aussi les définitions du projet. Une définition de même clé est remplacée, de sorte qu'un symbole de bibliothèque modifié est actualisé, et le résultat liste les clés remplacées. La même importation est la commande `import_eplan_symbol_definitions` du plugin de dessin, qui prend le texte de l'export (`xml`). Seuls les symboles demandés sont analysés, si bien qu'un gros export est lu en quelques secondes. Les macros de fenêtre et les articles importés auparavant gardent leurs placements non résolus : importez-les de nouveau pour les associer aux nouvelles définitions.
 
@@ -438,11 +510,29 @@ dossier d'articles (`crates/openecraft-parts/src/part_file.rs`). Le dossier du p
 est écrit en majuscules et contient au plus 16 caractères ASCII, de sorte que `sie.x` et
 `SIE.y` partagent le dossier `SIE`. Le numéro est lu dans le fichier, jamais dans son nom.
 
-Le champ fabricant d'un article lu dans un fichier d'articles EPLAN est écrit comme le
-code fabricant EPLAN (`SIE` pour Siemens). `MANUFACTURERS` et `ALIASES` dans
-`crates/openecraft-parts/src/tidy.rs` tiennent ces codes, les noms que la recherche
-trouve, et les autres graphies qui deviennent le code (`Moeller` et `Eaton` deviennent
-`MOE`). Un import BMEcat construit un nouveau numéro à partir du premier mot du nom du
+Les fichiers EPLAN donnent le fabricant et le fournisseur d'un article sous forme de code
+(`SIE`). L'import écrit le nom d'un code connu (`Siemens`), tel que l'ont les catalogues
+fournis ; un code inconnu reste tel quel. L'export vers EPLAN écrit de nouveau le code. Les
+articles enregistrés avec un code par une version antérieure le gardent : les filtres, le
+tri et le serveur d'articles traitent le code et le nom comme un seul fabricant et
+affichent le nom, et la recherche trouve un article par les deux. `MANUFACTURERS` et
+`ALIASES` dans `crates/openecraft-parts/src/tidy.rs` tiennent les codes intégrés, les noms
+et les autres graphies qu'un import reconnaît (`Moeller` et `Eaton` sont `MOE`).
+
+*Fabricants* dans la gestion des articles ouvre la liste des noms courts (`SIE`) et des noms
+longs (`Siemens`), qui vaut aussi pour le fournisseur. Elle commence par les codes
+intégrés ; les entrées peuvent être ajoutées, modifiées et supprimées, et *Restaurer les
+entrées intégrées* abandonne ces modifications. Un nom court appartient à une seule entrée,
+sans tenir compte de la casse. L'import de fichiers d'articles, l'export vers EPLAN, les
+filtres, la recherche et les arborescences d'articles de l'éditeur suivent la liste ; les
+articles restent tels qu'ils sont enregistrés. Un nom intégré seulement écrit autrement
+(`Siemens AG`) couvre toujours les articles enregistrés sous `Siemens`. La liste appartient
+à la base d'articles : le dossier d'articles garde les modifications dans
+`manufacturers.json` (`{ "ACME": "Acme Controls", "GE": null }`, `null` pour une entrée
+supprimée), si bien que les codes intégrés plus tard s'y ajoutent. Le serveur d'articles,
+ses droits, la ligne de commande et l'import de projets EPLAN utilisent les codes intégrés.
+
+Un import BMEcat construit un nouveau numéro à partir du premier mot du nom du
 fabricant ou du fournisseur, lettres et chiffres ASCII seulement, en majuscules
 (`Phoenix Contact GmbH` donne `PHOENIX.2904600`). Un catalogue contribué au dépôt utilise
 le préfixe revendiqué du fabricant.
@@ -470,7 +560,7 @@ le préfixe revendiqué du fabricant.
 | `GE` | General Electric |
 | `HELU` | Helukabel |
 | `ISK` | Iskra |
-| `JAN` | Janitza electronics |
+| `JAN` | Janitza |
 | `JFC` | Jinfeng Cable |
 | `KLM` | Klemsan |
 | `LAPP` | Lapp Kabel |
@@ -521,6 +611,7 @@ le préfixe revendiqué du fabricant.
 | Stahl | `STA` |
 | Lapp | `LAPP` |
 | Iskra MIS | `ISK` |
+| Janitza electronics | `JAN` |
 
 Les catalogues fournis (`crates/openecraft-parts/catalogs/`) utilisent ces préfixes dans
 leurs numéros d'article : `ABB`, `BECK`, `COSMO`, `DEH`, `GIRA`, `HAG`, `JAN`, `JINKO`,

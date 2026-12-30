@@ -249,13 +249,13 @@ impl Session {
     }
 
     /// Updates the local copy with a server reply.
-    /// The parts of an EDZ file or the ZIP package of an enclosure configurator to
-    /// upload, merged into the parts of the server and of the shipped catalogs they are
+    /// The parts of an EDZ file, an EPLAN parts XML or a ZIP archive to upload, merged
+    /// into the parts of the server and of the shipped catalogs they are
     /// ([`openecraft_parts::merge`]): the first batch, the others and its files wait
     /// for its upload.
     pub fn import_package(&mut self, path: &str, bytes: &[u8]) -> Result<Vec<Part>, String> {
         let edz = if openecraft_edz::package::is_zip(bytes) {
-            openecraft_edz::package::read(bytes, Some(openecraft_step::parse_step_without))?
+            openecraft_edz::zipped::read(bytes, Some(openecraft_step::parse_step_without), &[], &openecraft_parts::BUILT_IN)?
         } else {
             openecraft_edz::folder::read_file(std::path::Path::new(path), bytes)?
         };

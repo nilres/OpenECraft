@@ -921,3 +921,26 @@ fn a_symbol_retired_in_the_master_is_retired_in_the_project_that_places_it() {
     let saved = load(&p.fs, &p.original);
     assert!(saved.symbol("user:x").is_some() && crate::symlib::retired_keys(&saved).contains("user:x"));
 }
+
+#[test]
+fn a_read_of_a_source_nobody_wants_any_more_ends_before_its_next_file() {
+    let (p, prj) = pair("cancelled");
+    let mut wc = writer(&p.rec, || 1_000);
+    commit(&p.fs, &p.copy, &prj, &named(&prj, "X 2"), &mut wc);
+    let dir = p.copy.parent().unwrap();
+    let asked = std::cell::Cell::new(0);
+    let until = |last: usize| {
+        asked.set(0);
+        let read = source_side(&*p.fs, dir, library::STANDARD, &|| {
+            asked.set(asked.get() + 1);
+            asked.get() >= last
+        });
+        read.map(|_| asked.get())
+    };
+    let all = until(usize::MAX).unwrap();
+    assert!(all > 3, "{all}");
+    // Also in the history, which is read last: a part of it is no result.
+    for last in 1..=all {
+        assert_eq!(until(last), Err(String::new()), "{last} of {all}");
+    }
+}

@@ -73,6 +73,10 @@ fn follow_placing(session: &mut Session, f: impl FnOnce(&mut Project)) -> Result
     if ops.is_empty() {
         return Ok(());
     }
+    // Refused at the commit it would take the symbol with it.
+    if let Some(why) = openecraft_core::engine::brings_not_finite(&session.prj, &ops) {
+        return Err(why);
+    }
     session.apply_ops(ops.into_iter().map(openecraft_core::engine::Op::Typed).collect()).map_err(|e| e.to_string())
 }
 
@@ -226,13 +230,13 @@ pub fn page_tabs(session: &Session, env: &TabsEnv<'_>, ui: &mut egui::Ui) -> Tab
 /// gesture ends (the commit after it makes it one undo step). A drag keeps the copy in `held` between its frames, so
 /// that a frame of it copies nothing.
 pub fn page_pane(session: &mut Session, editor: &mut Editor, held: &mut HeldCopy, idx: &Index, ui: &mut egui::Ui) -> (CanvasOutput, Option<String>) {
+    session.draw_analysis(true);
     let mut prj = openecraft_core::engine::CopyOnWrite::with_copy(&session.prj, held.take(&session.prj));
     editor.shown_state = Some(session.shown_state());
-    session.analysis.behind = !session.analysis_current();
     let out = editor.ui(ui, &mut prj, session.page, idx, &session.analysis);
-    session.analysis.behind = false;
     let ops = prj.ops();
     let copy = prj.into_copy().filter(|_| editor.busy());
+    session.draw_analysis(false);
     let failure = match session.apply_typed(ops) {
         Ok(()) => {
             held.keep(&session.prj, copy);

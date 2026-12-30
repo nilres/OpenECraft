@@ -91,7 +91,7 @@ fn cable_size(arg: &str) -> Result<Value, String> {
     let grouped = number(&values, "grouped", tr("Circuits bunched together"))?.round().max(1.0) as u32;
     let three_phase = values["phases"] == "3";
     let mut project = Project::default();
-    project.electrical.conditions = Conditions { ambient, grouped, material: material(&values), insulation: if values["insulation"] == "xlpe" { Insulation::Xlpe } else { Insulation::Pvc } };
+    project.electrical.conditions = Conditions { ambient, grouped, material: material(&values), insulation: if values["insulation"] == "xlpe" { Insulation::Xlpe } else { Insulation::Pvc }, ..Default::default() };
     let drop = |section: f32| installation::drop(&project, current, length, section, cos_phi, voltage, three_phase).1;
     let carries = sizing::cross_section_for(&project, current);
     let keeps = sizing::sections().find(|section| drop(*section) <= limit);
@@ -283,7 +283,7 @@ fn parts(bytes: &[u8]) -> Result<Value, String> {
         true => format!("{} × {} × {}", decimal(part.width as f64, 1), decimal(part.height as f64, 1), decimal(part.depth as f64, 1)),
         false => String::new(),
     };
-    let rows: Vec<Value> = parts.iter().take(PART_ROWS).map(|p| json!([p.number, p.manufacturer, p.type_number, p.order_number, p.description, p.group, size(p), p.functions.len()])).collect();
+    let rows: Vec<Value> = parts.iter().take(PART_ROWS).map(|p| json!([p.number, p.manufacturer, p.type_number, p.order_number, p.description, openecraft_ui::portal::group_text(&p.group), size(p), p.functions.len()])).collect();
     Ok(json!({
         "summary": if parts.len() > PART_ROWS { tr_fmt!("The first {} of {} parts", PART_ROWS, parts.len()) } else { tr_fmt!("{} parts", parts.len()) },
         "headers": [tr("Part number"), tr("Manufacturer"), tr("Type number"), tr("Order number"), tr("Description"), tr("Product group"), tr("Width × height × depth (mm)"), tr("Functions")],

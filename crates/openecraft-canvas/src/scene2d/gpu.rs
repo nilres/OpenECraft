@@ -34,12 +34,15 @@ fn overridden(var: Option<&str>, setting: bool) -> bool {
     }
 }
 
-/// Where a chunk lies in the buffer: its geometry, first vertex and index, and the room it has.
-#[derive(Debug)]
+/// Where a chunk lies in the buffer: its geometry, first vertex and index, its vertices, and the room it has.
+#[derive(Debug, Default)]
 struct Slot {
     geometry: Arc<Geometry>,
     vertex: u32,
     index: u32,
+    vertices: u32,
+    /// It draws only its indices, one after the other: most chunks, whose geometry a plan need not read.
+    plain: Option<u32>,
     vertex_room: u32,
     index_room: u32,
 }
@@ -50,7 +53,8 @@ struct Slot {
 pub struct PageBuffer {
     pub vertices: Vec<Vertex>,
     pub indices: Vec<u32>,
-    slots: HashMap<Key, Slot>,
+    /// By chunk, in the order of the scene.
+    slots: Vec<(Key, Slot)>,
     /// Changed since sent: everything, or these vertices and indices.
     pub full: bool,
     pub dirty_vertices: Option<Range<usize>>,
@@ -100,24 +104,42 @@ fn indices_of(piece: &Piece) -> Option<Range<u32>> {
     }
 }
 
+/// The indices of a chunk drawn from the first to the last without a picture between.
+fn plain(g: &Geometry) -> Option<u32> {
+    let end = g.pieces.iter().try_fold(0, |at, piece| indices_of(piece).filter(|r| r.start == at).map(|r| r.end));
+    end.filter(|end| *end as usize == g.indices.len())
+}
+
+/// Joins `r` to the last of `ranges` when it goes on there.
+fn add(ranges: &mut Vec<Range<u32>>, r: Range<u32>) {
+    match ranges.last_mut() {
+        _ if r.is_empty() => {}
+        Some(last) if last.end == r.start => last.end = r.end,
+        _ => ranges.push(r),
+    }
+}
+
 impl PageBuffer {
     /// Takes the chunks of `scene`; returns the bytes it changed, to be sent.
     pub fn update(&mut self, scene: &Scene) -> usize {
         self.written = 0;
-        let keys: std::collections::HashSet<Key> = scene.chunks.iter().map(|c| c.key).collect();
-        let gone: Vec<Key> = self.slots.keys().filter(|k| !keys.contains(k)).copied().collect();
-        for k in gone {
-            self.slots.remove(&k);
+        // The same chunks as before, as while something is dragged, are found without a search.
+        if !self.slots.iter().map(|s| s.0).eq(scene.chunks.iter().map(|c| c.key)) {
+            let mut old: HashMap<Key, Slot> = std::mem::take(&mut self.slots).into_iter().collect();
+            self.slots = scene.chunks.iter().map(|c| (c.key, old.remove(&c.key).unwrap_or_default())).collect();
         }
-        for c in &scene.chunks {
-            let g = &c.geometry;
+        for (at, c) in scene.chunks.iter().enumerate() {
+            let (g, s) = (&c.geometry, &self.slots[at].1);
+            if Arc::ptr_eq(&s.geometry, g) {
+                continue;
+            }
             let (nv, ni) = (g.vertices.len() as u32, g.indices.len() as u32);
-            match self.slots.get(&c.key) {
-                Some(s) if Arc::ptr_eq(&s.geometry, g) => continue,
-                Some(s) if nv <= s.vertex_room && ni <= s.index_room => {
+            match s {
+                s if nv <= s.vertex_room && ni <= s.index_room => {
                     let (v, i) = (s.vertex, s.index);
                     self.write(v, i, g);
-                    self.slots.get_mut(&c.key).expect("a slot").geometry = Arc::clone(g);
+                    let s = &mut self.slots[at].1;
+                    (s.geometry, s.vertices, s.plain) = (Arc::clone(g), nv, plain(g));
                 }
                 _ => {
                     let (v, i) = (self.vertices.len() as u32, self.indices.len() as u32);
@@ -126,11 +148,11 @@ impl PageBuffer {
                     self.written += bytes(g);
                     join(&mut self.dirty_vertices, v as usize..self.vertices.len());
                     join(&mut self.dirty_indices, i as usize..self.indices.len());
-                    self.slots.insert(c.key, Slot { geometry: Arc::clone(g), vertex: v, index: i, vertex_room: nv, index_room: ni });
+                    self.slots[at].1 = Slot { geometry: Arc::clone(g), vertex: v, index: i, vertices: nv, plain: plain(g), vertex_room: nv, index_room: ni };
                 }
             }
         }
-        let used: usize = scene.chunks.iter().map(|c| c.geometry.vertices.len()).sum();
+        let used: usize = self.slots.iter().map(|(_, s)| s.vertices as usize).sum();
         if (self.vertices.len() - used) * 4 > self.vertices.len() {
             self.compact(scene);
         }
@@ -170,17 +192,14 @@ impl PageBuffer {
     pub fn plan(&self, scene: &Scene) -> Vec<Step> {
         let mut steps = Vec::new();
         let mut ranges: Vec<Range<u32>> = Vec::new();
-        for (ci, c) in scene.chunks.iter().enumerate() {
-            let Some(slot) = self.slots.get(&c.key) else { continue };
+        for (ci, (c, (_, slot))) in scene.chunks.iter().zip(&self.slots).enumerate() {
+            if let Some(n) = slot.plain {
+                add(&mut ranges, slot.index..slot.index + n);
+                continue;
+            }
             for piece in &c.geometry.pieces {
                 match indices_of(piece) {
-                    Some(r) => {
-                        let r = slot.index + r.start..slot.index + r.end;
-                        match ranges.last_mut() {
-                            Some(last) if last.end == r.start => last.end = r.end,
-                            _ => ranges.push(r),
-                        }
-                    }
+                    Some(r) => add(&mut ranges, slot.index + r.start..slot.index + r.end),
                     None => {
                         if !ranges.is_empty() {
                             steps.push(Step::Draw(std::mem::take(&mut ranges)));
@@ -480,7 +499,8 @@ vec4 ink(uint code) {
     if (u_dark > 0.5 && max(rgb.r, max(rgb.g, rgb.b)) < 64.0) {
         return u_pal[0];
     }
-    return vec4(rgb / 255.0, 1.0);
+    // As `Palette::ink`: on a light sheet dimmed with the paper.
+    return vec4(rgb / 255.0 * (u_dark > 0.5 ? vec3(1.0) : u_pal[13].rgb), 1.0);
 }
 void main() {
     uint role = a_kind & 65535u;

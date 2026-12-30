@@ -230,7 +230,7 @@ impl<'a> Ctx<'a> {
                         && self.prj.pages.iter().zip(&full.pages).all(|(a, b)| scope.contains(&a.id) || std::ptr::eq(a, b) || same(a, b))
                         && self.prj.devices == full.devices
                         && self.prj.names == full.names
-                        && self.prj.parts == full.parts
+                        && same(&self.prj.parts, &full.parts)
                         && changed_beside_objects(&full, self.prj).iter().all(|c| matches!(c.field(), "next_id" | "numbering")),
                     "a step changed more than the pages {ids:?}, the counter of ids and the counters of values"
                 );
@@ -347,9 +347,22 @@ pub(super) fn not_finite<'a>(ops: impl IntoIterator<Item = &'a TypedOp>) -> Opti
     })
 }
 
+/// Why the step `ops` over `prj` would be refused at its commit for a number that is not finite: for ops that join an open
+/// step, which would be taken back with them.
+pub fn brings_not_finite(prj: &Project, ops: &[TypedOp]) -> Option<String> {
+    not_finite(ops).map(|odd| not_finite_message(prj.pages.iter(), &odd))
+}
+
 /// Why a step that brings a number that is not finite ([`not_finite`]) is refused; `pages` hold the page.
 pub(super) fn not_finite_message<'a>(pages: impl IntoIterator<Item = &'a Page>, odd: &Odd) -> String {
     if odd.page == PROJECT {
+        // A revision copies the pages: what is to be corrected stands on the page itself.
+        let copied = odd.path.starts_with("revisions[").then(|| odd.path.split_once("].pages[")).flatten().and_then(|(_, rest)| rest.split_once(']'));
+        if let Some((pg, path)) = copied.and_then(|(at, path)| Some((pages.into_iter().nth(at.parse().ok()?)?, path))) {
+            let symbol = path.strip_prefix(".symbols[").and_then(|rest| rest.split_once(']')).and_then(|(at, _)| pg.symbols.get(at.parse::<usize>().ok()?));
+            let object = symbol.map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).map_or_else(|| pg.full_name(), |tag| format!("{}, {tag}", pg.full_name()));
+            return openecraft_i18n::tr_fmt!("Page {} holds a value that is not a finite number ({}): correct it before the revision copies it", object, path.trim_start_matches('.'));
+        }
         return openecraft_i18n::tr_fmt!("The change gives {} a value that is not a finite number", odd.path);
     }
     let pg = pages.into_iter().find(|pg| pg.id == odd.page);
@@ -414,7 +427,7 @@ pub(super) fn diff_pages_with(before: &Project, after: &Project, pages: &[u64], 
         {
             let mut check = Project { pages: before.pages.clone(), devices: before.devices.clone(), names: before.names.clone(), parts: before.parts.clone(), ..Project::default() };
             // Ops that do not apply are refused by the caller ([`super::Engine::apply_over_in`]).
-            !ops.iter().all(|o| o.apply(&mut check).is_ok()) || FieldValue::pages(check.pages.clone()).is_in(after) && check.devices == after.devices && check.names == after.names && check.parts == after.parts
+            !ops.iter().all(|o| o.apply(&mut check).is_ok()) || FieldValue::pages(check.pages.clone()).is_in(after) && check.devices == after.devices && check.names == after.names && same(&check.parts, &after.parts)
         },
         "a step changed pages or devices it did not name: {pages:?}"
     );
@@ -467,7 +480,7 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
     let target: Vec<u64> = b.iter().copied().filter(|id| in_a.contains(id)).collect();
     let mut reorders = Vec::new();
     for (to, &id) in target.iter().enumerate() {
-        let from = order.iter().position(|&x| x == id)?;
+        let from = to + order[to..].iter().position(|&x| x == id)?;
         if from != to {
             reorders.push(TypedOp::Reorder { object: id, parent: PROJECT, from, to });
             order.remove(from);
@@ -521,7 +534,7 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
     } else {
         same_pages(&check.pages, &after.pages)
     };
-    (pages_ok && check.devices == after.devices && check.names == after.names && check.parts == after.parts).then_some(ops)
+    (pages_ok && check.devices == after.devices && check.names == after.names && same(&check.parts, &after.parts)).then_some(ops)
 }
 
 /// The ops of one page that differs: what its objects did (deletes, creates, moves, changes)

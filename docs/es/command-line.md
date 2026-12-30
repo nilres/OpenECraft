@@ -116,6 +116,23 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   todos modos de estas carpetas: un enlace a una carpeta, fuera de la carpeta de proyecto
   o a nada se omite, y la respuesta lo nombra en `left_out`. Lo mismo vale para un archivo
   comprimido.
+- **Rescatar un proyecto**: `rescue_project` guarda una copia de un proyecto que no se
+  puede guardar o abrir porque contiene números que ningún archivo puede contener (NaN,
+  infinito, demasiado grande para el campo). `--path <archivo>` indica un archivo de
+  proyecto, un archivo comprimido o una carpeta de proyecto que no se puede abrir; sin él
+  se copia el proyecto abierto. Sin `--output` enumera los números con su campo y objeto e
+  indica cuáles necesitan un valor (`needs_value`). Con `--output <archivo nuevo>` escribe
+  la copia: las posiciones dibujadas reciben el valor predeterminado de su campo, un
+  precio que falta queda sin definir y todos los demás valores se toman de
+  `--values '{"electrical.supply.voltage": 400}'`; sin ellos se niega y nombra los campos,
+  nunca inventa un valor. Donde `may_be_unknown` lo permite, `null` dice que nadie conoce
+  el valor: la copia conserva entonces un hallazgo que lo nombra hasta que se introduzca.
+  Que un límite no se aplica (también `null`) lo dice una persona, en el editor. Los
+  cambios del diario de una carpeta de proyecto se incluyen; los que no encajan se nombran. La propiedad de proyecto `Replaced values` de la copia enumera
+  lo que se sustituyó o introdujo, quién y cuándo. El original solo se lee. Una
+  copia que cambiaría una revisión liberada, una aprobación o una firma queda para una
+  persona, en el editor; un valor introducido para las comprobaciones de seguridad se
+  registra como cambiado por un programa.
 - **Nombres de archivos a partir de un nombre de proyecto**: el nombre de un proyecto
   (`new_project`, `set_project_info`) puede contener cualquier carácter. Un archivo o una
   carpeta nombrados según un proyecto (Guardar como, exportaciones, el almacén, carpetas
@@ -267,7 +284,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   orden de número; un símbolo nombra también su conjunto de símbolos (`set`), ya que sus
   copias en los otros conjuntos comparten su número. Ambos funcionan sin proyecto.
   `list_macros` da el número de cada macro de un archivo de biblioteca de macros (los
-  niveles de su categoría y luego su nombre). Los números de los elementos suministrados
+  niveles de su categoría y luego su nombre).
+  `set_macro_number --macros macros.json --name Motor --number 1.10.20`
+  da a una macro un número propio en lugar de ese, salvo que otra macro del archivo lo
+  tenga; un `--number` vacío lo retira.
+  Los números de los elementos suministrados
   se derivan. Un símbolo o una definición de función del proyecto guarda un número propio:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` lo asigna
   (un `--number` vacío lo retira), `list_item_numbers` los lista. Se rechaza un número que
@@ -821,7 +842,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   los artículos del proyecto con el servidor (`parts_check_updates`) y comparten los
   formularios de la empresa (`parts_company_forms` (`publish`)). Detrás de Cloudflare Access,
   `parts_sign_in_access` inicia sesión en el navegador web y guarda el inicio de sesión
-  para el usuario de Windows, que usan las solicitudes posteriores;
+  para el usuario del equipo, que usan las solicitudes posteriores;
   `parts_sign_out_access` lo elimina.
 - La ayuda y los mensajes siguen `--lang` o el idioma del sistema; el servidor MCP responde
   en inglés salvo que se indique `--lang`.

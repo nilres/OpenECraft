@@ -480,7 +480,6 @@ Cylinder, single-acting	Cylinder, enkeltvirkende
 DC +	DC +
 DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-styrekredse bør være blå (IEC 60204-1, 13.2.4)
-DC control circuits should be blue (NFPA 79, 13.2.4)	DC-styrekredse bør være blå (NFPA 79, 13.2.4)
 DC/DC converter	DC/DC-konverter
 DGP {}	DGP {}
 DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (ældre diagrammer)
@@ -973,7 +972,6 @@ Inductive sensor, 2-wire	Induktiv sensor, 2-leder
 Inductive sensor, 3-wire	Induktiv sensor, 3-leder
 Inductor	Spole (induktans)
 Inductor, choke	Induktans, drosselspole
-Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Industrielle styretavler til Nordamerika: listede komponenter, AWG-tværsnit, lederfarver
 Info	Info
 Initial value	Startværdi
 Inner wall	Indervæg
@@ -1081,6 +1079,7 @@ Last inspection	Seneste inspektion
 Last revision	Seneste revision
 Latching	Låsende
 Latitude is within ±90° and longitude within ±180°	Breddegraden ligger inden for ±90° og længdegraden inden for ±180°
+Layout {}	Layout {}
 Lead time (days)	Leveringstid (dage)
 Leakage current	Lækstrøm
 Leakage line	Lækolieledning
@@ -1147,6 +1146,7 @@ Macro {} comes from standard {}, further down the list than {}	Makroen {} kommer
 Macro {} has no variant {}	Makroen {} har ingen variant {}
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
+Macros {} and {} have the same item number {}	Makroerne {} og {} har samme elementnummer {}
 Magnetic sensor	Magnetsensor
 Magnetic trip current	Magnetisk udløsestrøm
 Main bonding	Hovedudligning
@@ -2273,6 +2273,7 @@ Texts of further placements dropped, as their functions have others: {}	Tekster 
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The DXF file contains nothing that can be imported	DXF-filen indeholder intet, der kan importeres
+The DXF file is incomplete: its end is missing	DXF-filen er ufuldstændig: dens slutning mangler
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) bruges mere end én gang
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
@@ -2310,6 +2311,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	Tegningen har mere end ét symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Tegningen er større end {} MB
 The drawing has more than {} objects	Tegningen har mere end {} objekter
+The drawing has more than {} points	Tegningen har mere end {} punkter
 The drawing of page {} cannot be read: {}	Tegningen på side {} kan ikke læses: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Tegningen på {} ark er større end sidens tegneområde: indstillingen til tilpasning formindsker den
 The drawing refers to the block {}, which it does not define	Tegningen henviser til blokken {}, som den ikke definerer
@@ -2660,6 +2662,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	De
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hvor {} ledninger, der ender på en henvisning, fortsætter: ingen henvisning på det andet ark peger tilbage
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Hvilken henvisning der fortsætter en ledning på det andet ark: {} par af henvisninger er forbundet i deres rækkefølge
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Hvem der godkendte den seneste revision (gennemgang); {rev.2.approved_by}: den før
+Whole drawing	Hele tegningen
 Width (mm)	Bredde (mm)
 Winding connection	Viklingskobling
 Wire assigned to unknown cable {}	Ledning tildelt ukendt kabel {}
@@ -2700,7 +2703,6 @@ Zener diode	Zenerdiode
 above	oven
 accepted	accepteret
 added	tilføjet
-and {} more parts	og {} flere artikler
 and {} more task areas	og {} flere synsopgaveområder
 another sender took over the lock	en anden afsender overtog låsen
 auto: {} (cable {})	auto: {} (kabel {})

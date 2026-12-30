@@ -50,6 +50,7 @@ Average illuminance	Средняя освещённость
 Barrier	Ограждение
 Below	Снизу
 Bill of materials	Спецификация
+Black	Чёрный
 Bold	Полужирный
 Bottom	Дно
 Bottom with removable gland plate	Дно со съёмной фланцевой панелью
@@ -320,6 +321,7 @@ Identifying letter	Буквенный код
 Illuminance of the ceiling	Освещённость потолка
 Illuminance of the walls	Освещённость стен
 Image	Изображение
+Images (PNG, JPEG)	Изображения (PNG, JPEG)
 Import	Импорт
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
 Inch	Дюйм
@@ -757,6 +759,7 @@ Reset filter	Сбросить фильтр
 Resistor	Резистор
 Resolution	Разрешение
 Responsible for the content	Ответственный за содержание
+Restore	Восстановить
 Result	Результат
 Reviewer	Рецензент
 Revision	Ревизия
@@ -1007,6 +1010,7 @@ Warning	Предупреждение
 Warnings	Предупреждения
 Weather file (EPW)	Файл погоды (EPW)
 Weight	Масса
+White	Белый
 Why the message is accepted	Причина принятия сообщения
 Width	Ширина
 Width and height must be greater than 0	Ширина и высота должны быть больше 0
@@ -1027,6 +1031,7 @@ Yes	Да
 Yes / no	Да / нет
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ запрещён
+and {} more parts	и ещё {} изделий
 approved	утверждено
 bonded	подключён
 female	гнездо
@@ -1052,6 +1057,7 @@ strip {} mm, {}	зачистить {} мм, {}
 the disk is full	диск заполнен
 the file exists already	файл уже существует
 this is a folder	это папка
+unknown	неизвестна
 yes	да
 {} %	{} %
 {} (spare)	{} (резерв)

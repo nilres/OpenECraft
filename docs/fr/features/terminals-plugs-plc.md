@@ -78,8 +78,10 @@ filaire), sur une barre ou sur le rail de montage sont déjà reliées ; une lig
 d'entre elles figure donc dans la liste des connexions comme ce pont et n'est ni câblée,
 ni coupée, ni repérée, et une chaîne d'appareils ne reçoit pas de second fil vers elles ;
 un conducteur de câble reste un conducteur. Un fil entre deux bornes d'un même bornier (un pont filaire, ou une ligne sans pont) est câblé : il figure avec sa longueur dans la liste de contrôle du câblage, comme liaison interne au bornier qui ne passe pas par les goulottes. Commandes :
-`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
+
+**Article d'une borne** : une borne peut avoir un article propre au lieu de celui du bornier. Dans l'onglet *Articles* d'une borne, *S'applique à* indique si un article choisi vaut pour cette borne, les bornes sélectionnées ou le bornier entier, et *Revenir à l'article du bornier* retire à la borne son article propre ; plusieurs bornes sélectionnées affichent la même carte. Les autres bornes gardent leur article ; seules les bornes sans aucun article prennent le premier que reçoit le bornier, ce qu'un message indique. Commande : `set_terminal_part`, avec `terminals`, `ids` ou `whole_strip`, et `part` (sans lui : de nouveau l'article du bornier).
 
 **Plan de bornes : câblage, barres, couleurs.** À côté de tous les appareils de son
 potentiel, le plan de bornes nomme les appareils câblés directement à chaque côté avec
@@ -261,7 +263,7 @@ d'appareil à glisser dans la page.
 
 ## Vue d'ensemble API
 
-Sélectionnez une fois la carte importée sous **Centre d'insertion › Appareils**, puis cliquez sur la feuille pour chaque canal successif. Pour une EL1008, les clics un à huit partagent un repère de carte. Le neuvième clic commence le canal 1 sur une autre carte. Échap termine le placement. Dépliez **Représentations** quand une variante de câblage particulière est requise.
+Sélectionnez une fois la carte importée sous **Centre d'insertion › Appareils**, puis cliquez sur la feuille pour chaque canal successif. Pour une EL1008, les clics un à huit partagent un repère de carte. Le neuvième clic commence le canal 1 sur une autre carte. Échap termine le placement. Dépliez **Représentations** quand une variante de câblage particulière est requise : les variantes sont groupées par type de représentation, celles qui conviennent à la page ouverte en premier, et portent le nom de leur description dans la macro ; un aperçu plus grand s'affiche tant que le pointeur est sur l'une d'elles, et l'icône d'avertissement énumère ce que l'importation n'a pas pu associer.
 
 Un EMA isolé avec des définitions de canaux reconnues a une entrée sous **Symboles** et utilise la même séquence de placement. Importez son XML d'article pour obtenir un article de catalogue, l'affectation à la nomenclature et les dimensions pour l'armoire.
 

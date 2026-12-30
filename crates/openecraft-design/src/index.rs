@@ -299,7 +299,8 @@ impl Index {
 
 /// From page to page ([`InterruptionMode::Chain`]): the points of one name `all`, in schematic order, that the
 /// point `at` refers to, and whether they run the other way. The points of the first page go on and those of the
-/// last page come from before, whatever their arrows; the others go as [`outgoing`] says. A point goes on to the
+/// last page come from before, whatever their arrows, unless that page has points of both directions; the others go
+/// as [`outgoing`] says, and one that goes on from the last page has no counterpart yet. A point goes on to the
 /// next page of the name (comes from the previous one) and refers to the points there that come in (go out), or to
 /// all points there when none does (`false`). On one page the points refer to each other.
 pub fn chain_targets(prj: &Project, all: &[Loc], at: usize) -> (Vec<Loc>, bool) {
@@ -309,10 +310,20 @@ pub fn chain_targets(prj: &Project, all: &[Loc], at: usize) -> (Vec<Loc>, bool) 
     if first == last {
         return (all.iter().filter(|l| l.sym_id != all[at].sym_id).copied().collect(), true);
     }
-    let goes_on = |l: &Loc| if l.page == first { true } else if l.page == last { false } else { outgoing(prj, l) };
+    let both = |page: usize| {
+        let mut there = all.iter().filter(|l| l.page == page).map(|l| outgoing(prj, l));
+        there.next().is_some_and(|one| there.any(|other| other != one))
+    };
+    let (first_both, last_both) = (both(first), both(last));
+    let goes_on = |l: &Loc| match l.page {
+        page if page == first && !first_both => true,
+        page if page == last && !last_both => false,
+        _ => outgoing(prj, l),
+    };
     let forward = goes_on(&all[at]);
     let k = pages.iter().position(|p| *p == all[at].page).unwrap_or_default();
-    let page = if forward { pages[k + 1] } else { pages[k - 1] };
+    let next = if forward { pages.get(k + 1) } else { k.checked_sub(1).map(|k| &pages[k]) };
+    let Some(&page) = next else { return (Vec::new(), true) };
     let there: Vec<Loc> = all.iter().filter(|l| l.page == page).copied().collect();
     let ends: Vec<Loc> = there.iter().filter(|l| goes_on(l) != forward).copied().collect();
     if ends.is_empty() { (there, false) } else { (ends, true) }

@@ -120,6 +120,24 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Kopie ohnehin aus diesen Ordnern übernimmt: Eine Verknüpfung zu einem Ordner, aus dem
   Projektordner hinaus oder ins Leere wird weggelassen, und die Antwort nennt sie in
   `left_out`. Dasselbe gilt für ein Archiv.
+- **Ein Projekt retten**: `rescue_project` speichert eine Kopie eines Projekts, das sich
+  nicht speichern oder öffnen lässt, weil es Zahlen enthält, die keine Datei aufnehmen
+  kann (NaN, unendlich, zu groß für das Feld). `--path <Datei>` nennt eine Projektdatei,
+  ein Archiv oder einen Projektordner, der sich nicht öffnen lässt; ohne die Angabe wird
+  das offene Projekt kopiert. Ohne `--output` listet es die Zahlen mit Feld und Objekt auf
+  und sagt, welche einen Wert brauchen (`needs_value`). Mit `--output <neue Datei>`
+  schreibt es die Kopie: Gezeichnete Positionen erhalten den Vorgabewert ihres Feldes,
+  ein fehlender Preis wird nicht gesetzt, und alle anderen Werte kommen aus
+  `--values '{"electrical.supply.voltage": 400}'`; ohne sie lehnt es ab und nennt die
+  Felder, es erfindet nie einen Wert. Wo `may_be_unknown` es zulässt, sagt `null`, dass
+  niemand den Wert kennt: Die Kopie behält dann einen Befund, der ihn nennt, bis er
+  eingegeben ist. Dass ein Grenzwert nicht gilt (ebenfalls `null`), sagt eine Person im
+  Editor. Änderungen im Journal eines Projektordners kommen mit; die nicht passen, werden
+  genannt. Die Projekteigenschaft `Replaced values` der Kopie
+  listet auf, was von wem und wann ersetzt oder eingegeben wurde. Das Original wird nur
+  gelesen. Eine Kopie, die eine freigegebene Revision, eine Genehmigung oder eine
+  Unterschrift ändern würde, macht eine Person im Editor; ein Wert, der für die
+  Sicherheitsprüfungen eingegeben wird, wird als Änderung eines Programms aufgezeichnet.
 - **Namen von Dateien aus einem Projektnamen**: Der Name eines Projekts (`new_project`,
   `set_project_info`) darf jedes Zeichen enthalten. Eine Datei oder ein Ordner, die nach
   einem Projekt benannt werden (Speichern unter, Exporte, der Vault, neue Projektordner
@@ -271,7 +289,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Nummer geordnet; ein Symbol nennt auch seinen Symbolsatz (`set`), da seine Kopien in den
   anderen Sätzen seine Nummer teilen. Beide laufen ohne Projekt. `list_macros` gibt die
   Nummer jedes Makros einer Makrobibliotheksdatei an (die Ebenen seiner Kategorie, dann
-  sein Name). Die Nummern der mitgelieferten Elemente werden abgeleitet. Ein Symbol oder
+  sein Name).
+  `set_macro_number --macros macros.json --name Motor --number 1.10.20`
+  gibt einem Makro stattdessen eine eigene Nummer, sofern kein anderes Makro der Datei sie
+  hat; eine leere `--number` nimmt sie zurück.
+  Die Nummern der mitgelieferten Elemente werden abgeleitet. Ein Symbol oder
   eine Funktionsdefinition des Projekts hat eine eigene Nummer:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` vergibt sie
   (eine leere `--number` nimmt sie zurück), `list_item_numbers` listet sie auf. Eine
@@ -855,7 +877,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   vergleichen die Projektartikel mit dem Server (`parts_check_updates`) und teilen die
   Formulare der Firma (`parts_company_forms` (`publish`)). Hinter Cloudflare Access meldet
   `parts_sign_in_access` im Webbrowser an und speichert die Anmeldung für den
-  Windows-Benutzer, spätere Anfragen nutzen sie; `parts_sign_out_access` entfernt sie.
+  Benutzer des Computers, spätere Anfragen nutzen sie; `parts_sign_out_access` entfernt sie.
 - Hilfe und Meldungen folgen `--lang` oder der Systemsprache; der MCP-Server antwortet
   auf Englisch, sofern `--lang` nicht angegeben ist.
 

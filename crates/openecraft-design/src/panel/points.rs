@@ -93,11 +93,12 @@ pub fn opening_depths(prj: &Project, conns: &[Connection]) -> HashMap<String, f3
         return out;
     }
     let mut devices: HashMap<&str, Vec<PlacedPoint>> = HashMap::new();
+    let keys = crate::model::terminal_blocks::Keys::new(prj);
     for pin in conns.iter().flat_map(|c| [c.a, c.b]) {
         let s = &prj.pages[pin.page].symbols[pin.sym];
         let points = devices.entry(s.tag.as_str()).or_insert_with(|| device_points(prj, &PanelItem { kind: ItemKind::Device, tag: s.tag.clone(), w: 1.0, h: 1.0, d: 1.0, ..Default::default() }));
         if let Some(p) = point_of(prj, points, s, pin.pin).filter(|p| p.depth > 0.0) {
-            out.insert(crate::netlist::pin_designation(prj, pin), p.depth);
+            out.insert(crate::netlist::pin_designation_by(prj, &keys, pin), p.depth);
         }
     }
     out
@@ -287,7 +288,8 @@ pub fn point_of<'a>(prj: &Project, points: &'a [PlacedPoint], s: &SymbolInst, pi
         let side = (pin + 1).to_string();
         let stud = || points.iter().find(|p| p.terminal.is_empty() && p.pin == s.label);
         let at = |label: &str| points.iter().find(|p| p.terminal == label && p.pin == side);
-        let block = || crate::model::terminal_blocks::base(prj, s).and_then(|b| at(&b.label));
+        let single = || points.iter().any(|p| !p.terminal.is_empty());
+        let block = || single().then(|| crate::model::terminal_blocks::base(prj, s)).flatten().and_then(|b| at(&b.label));
         return at(&s.label).or_else(stud).or_else(block);
     }
     let name = match def.func {

@@ -20,11 +20,42 @@ use openecraft_core::model::standards::GENERAL;
 use openecraft_core::model::Project;
 use openecraft_core::store::history::Synced;
 use openecraft_core::store::layout;
-use openecraft_core::store::library_send::Sent;
+use openecraft_core::store::library_send::{self, Sent};
 use openecraft_core::store::library_sync::{self, Case, Field, Moved, Row, Side, SyncPlan};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::{Path, PathBuf};
+
+/// What was read of the folder of a sync, before it is compared with a project: it needs none, so that a job can read it
+/// beside the window from a share that is slow or does not answer.
+pub struct Source {
+    fs: Fs,
+    folder: PathBuf,
+    side: Side,
+}
+
+impl Source {
+    /// The items of `standard` in `source` (a folder or a file in it).
+    pub fn read(fs: Fs, source: &Path, standard: &str) -> Result<Source, String> {
+        Source::read_until(fs, source, standard, &|| false)
+    }
+
+    /// [`Source::read`], which ends before the next file once `cancelled` says so, with an error nobody is told.
+    pub fn read_until(fs: Fs, source: &Path, standard: &str, cancelled: &dyn Fn() -> bool) -> Result<Source, String> {
+        let (folder, side) = library_sync::source_side(&*fs, source, standard, cancelled)?;
+        Ok(Source { fs, folder, side })
+    }
+
+    /// The same as the target of a send from the project in the folder `own`, which it cannot be itself.
+    pub fn read_target(fs: Fs, own: Option<&Path>, target: &Path, standard: &str, cancelled: &dyn Fn() -> bool) -> Result<Source, String> {
+        let (folder, side) = library_send::target_side(&*fs, own, target, standard, cancelled)?;
+        Ok(Source { fs, folder, side })
+    }
+
+    pub(super) fn into_parts(self) -> (Fs, PathBuf, Side) {
+        (self.fs, self.folder, self.side)
+    }
+}
 
 /// The plan of a sync and what the user chose.
 pub struct SyncDialog {
@@ -46,6 +77,11 @@ pub struct SyncDialog {
     pub shown: Option<(String, Option<Vec<Field>>)>,
     /// Its items are taken without asking ([`take_followed`]).
     unasked: bool,
+    /// The user was told that it waits: it is shown even with nothing left to take.
+    promised: bool,
+    /// The project changed after the folder was read, although the plan was made again since: others may have changed the
+    /// folder too, so that nothing is taken before it is read again.
+    old: bool,
 }
 
 impl SyncDialog {
@@ -53,10 +89,15 @@ impl SyncDialog {
     /// What the journal holds is folded into the folder first: the dates of the project's items
     /// are those of its history. The editor waits for the files before (`App::after_files`), as for all here that folds.
     pub fn read(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> Result<SyncDialog, String> {
+        SyncDialog::of(Source::read(fs, source, standard)?, session)
+    }
+
+    /// [`SyncDialog::read`] from a source read already.
+    pub fn of(source: Source, session: &mut Session) -> Result<SyncDialog, String> {
         session.fold_settled();
         let folder = folder_of(session);
-        let (source, ours, theirs) = library_sync::sides(&*fs, &session.prj, folder.as_deref(), source, standard)?;
-        Ok(SyncDialog::planned(fs, folder, source, ours, theirs, session))
+        let ours = library_sync::our_side(&*source.fs, &session.prj, folder.as_deref(), source.side.standard())?;
+        Ok(SyncDialog::planned(source.fs, folder, source.folder, ours, source.side, session))
     }
 
     /// The dialog of the sides `ours` and `theirs` of a sync of the session's project, the rows
@@ -65,7 +106,7 @@ impl SyncDialog {
         let mut plan = library_sync::plan(&ours, &theirs);
         library_sync::ask_for_used(&session.prj, &ours, &theirs, &mut plan, &standards::moved);
         let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
-        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None, unasked: false };
+        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None, unasked: false, promised: false, old: false };
         let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
         dialog.show(first.as_deref());
         dialog
@@ -74,10 +115,24 @@ impl SyncDialog {
     /// The plan made again for the session's project as it is now, with the source as it was
     /// read: a master on a slow share is not read a second time.
     pub fn replan(self, session: &mut Session) -> Result<SyncDialog, String> {
-        session.fold_settled();
-        let folder = folder_of(session);
-        let ours = library_sync::our_side(&*self.fs, &session.prj, folder.as_deref(), self.theirs.standard())?;
-        Ok(SyncDialog::planned(self.fs, folder, self.source, ours, self.theirs, session))
+        SyncDialog::of(Source { fs: self.fs, folder: self.source, side: self.theirs }, session)
+    }
+
+    /// [`SyncDialog::replan`] for a dialog the user may have worked in: what the user chose stays, for the rows that are as
+    /// they were. The others start as the plan proposes them now. One that was stale stays so ([`SyncDialog::is_stale`]): its
+    /// folder was not read again.
+    fn replan_kept(self, session: &mut Session) -> Result<SyncDialog, String> {
+        let row = |r: &Row| (r.name(), r.project_hash.clone(), r.source_hash.clone(), r.uncertain.is_some());
+        let own = self.plan.rows.iter().filter(|r| r.case.takeable() && self.is_chosen(r) != proposed(r));
+        let own: Vec<_> = own.map(|r| (row(r), self.is_chosen(r))).collect();
+        let (update_placements, promised, old) = (self.update_placements, self.promised, self.is_stale(session));
+        let mut next = self.replan(session)?;
+        (next.update_placements, next.promised, next.old) = (update_placements, promised, old);
+        let now: BTreeSet<_> = next.plan.rows.iter().map(row).collect();
+        for (r, take) in own.iter().filter(|(r, _)| now.contains(r)) {
+            next.choose(&r.0, *take);
+        }
+        Ok(next)
     }
 
     /// The standard whose items are synchronized.
@@ -153,26 +208,35 @@ impl SyncDialog {
         Ok(taken)
     }
 
+    /// Whether the project changed since the folder was read: [`SyncDialog::apply`] takes nothing then.
+    pub fn is_stale(&self, session: &Session) -> bool {
+        self.old || writes(session) != self.made || folder_of(session) != self.folder
+    }
+
+    /// The plan made again from the folder read again, keeping the choices of the rows that are as they were.
+    pub fn plan_again(&mut self, source: Source, session: &mut Session) -> Result<(), String> {
+        let next = SyncDialog::of(source, session)?;
+        let before = std::mem::replace(self, next);
+        self.update_placements = before.update_placements;
+        // Made for these states: one that is another by now starts as the plan proposes it.
+        let states = |r: &Row| (r.name(), r.project_hash.clone(), r.source_hash.clone(), r.uncertain.is_some());
+        let now: BTreeSet<_> = self.plan.rows.iter().map(states).collect();
+        for name in before.plan.rows.iter().filter(|r| now.contains(&states(r))).map(Row::name) {
+            if let Some(c) = before.chosen.get(&name) {
+                self.choose(&name, *c);
+            }
+        }
+        Ok(())
+    }
+
     /// Takes the chosen rows into the session's project as one undo step `sync_library`, the
     /// notes left on its writer for the save; gives the number of items taken. When the project
-    /// changed since the plan was made, the plan is made again (keeping the choices of the rows
-    /// that are as they were) and nothing is taken.
+    /// changed since the plan was made, the folder is read and the plan made again ([`SyncDialog::plan_again`]), and
+    /// nothing is taken. The editor looks first ([`SyncDialog::is_stale`]) and has the folder read beside the window.
     pub fn apply(&mut self, session: &mut Session) -> Result<usize, String> {
-        if writes(session) != self.made || folder_of(session) != self.folder {
-            let chosen = std::mem::take(&mut self.chosen);
-            let before = std::mem::take(&mut self.plan.rows);
-            let update_placements = self.update_placements;
-            let standard = self.standard().to_string();
-            *self = SyncDialog::read(self.fs.clone(), session, &self.source.clone(), &standard)?;
-            self.update_placements = update_placements;
-            // Made for these states: one that is another by now starts as the plan proposes it.
-            let states = |r: &Row| (r.name(), r.project_hash.clone(), r.source_hash.clone(), r.uncertain.is_some());
-            let now: BTreeSet<_> = self.plan.rows.iter().map(states).collect();
-            for name in before.iter().filter(|r| now.contains(&states(r))).map(Row::name) {
-                if let Some(c) = chosen.get(&name) {
-                    self.choose(&name, *c);
-                }
-            }
+        if self.is_stale(session) {
+            let source = Source::read(self.fs.clone(), &self.source, self.standard())?;
+            self.plan_again(source, session)?;
             return Err(super::stale_list().to_string());
         }
         let Some((next, notes)) = self.take(&session.prj)? else { return Ok(0) };
@@ -209,8 +273,8 @@ impl SyncDialog {
 /// The follow mode *apply* of a master library (roadmap 3.8): the rows of a sync of the session's
 /// project from `source` that are [`Row::followed`] taken without asking, as one undo step; gives
 /// the number taken and the plan. After a take that is made again ([`SyncDialog::replan`]) once the files have it.
-pub fn take_followed(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> Result<(usize, SyncDialog), String> {
-    let mut d = SyncDialog::read(fs, session, source, standard)?;
+pub fn take_followed(source: Source, session: &mut Session) -> Result<(usize, SyncDialog), String> {
+    let mut d = SyncDialog::of(source, session)?;
     for r in &d.plan.rows {
         if let Some(c) = d.chosen.get_mut(&r.name()) {
             *c = r.followed();
@@ -317,21 +381,36 @@ pub struct LibrarySyncUi {
 }
 
 impl LibrarySyncUi {
-    /// Shows `dialog`, in the place of one of the same standard; the one of another standard comes after it.
-    pub fn show(&mut self, dialog: SyncDialog) {
-        self.waiting.retain(|d| d.standard() != dialog.standard());
-        if let Some(before) = self.dialog.replace(dialog) {
-            if self.dialog.as_ref().is_some_and(|d| d.standard() != before.standard()) {
-                self.waiting.push_front(before);
+    /// Shows `dialog`, in the place of one of the same standard. While one of another standard is shown, which the user may
+    /// be working in, it waits until that is closed; gives whether it is shown now.
+    pub fn show(&mut self, mut dialog: SyncDialog) -> bool {
+        if self.dialog.as_ref().is_some_and(|d| d.standard() != dialog.standard()) {
+            dialog.promised = true;
+            match self.waiting.iter_mut().find(|d| d.standard() == dialog.standard()) {
+                Some(before) => *before = dialog,
+                None => self.waiting.push_back(dialog),
             }
+            return false;
         }
-        (self.error, self.send) = (None, None);
+        self.waiting.retain(|d| d.standard() != dialog.standard());
+        (self.dialog, self.error, self.send) = (Some(dialog), None, None);
+        true
     }
 
     /// Shows what the project can send to the folder the dialog compares with.
     pub fn open_send(&mut self, session: &mut Session) {
         let Some(dialog) = &self.dialog else { return };
-        match SendDialog::read(dialog, session) {
+        let send = SendDialog::read(dialog, session);
+        self.show_send(send);
+    }
+
+    /// [`LibrarySyncUi::open_send`] with that folder read already ([`Source::read_target`]).
+    pub fn open_send_to(&mut self, target: Result<Source, String>, session: &mut Session) {
+        self.show_send(target.and_then(|target| SendDialog::of(target, session)));
+    }
+
+    fn show_send(&mut self, send: Result<SendDialog, String>) {
+        match send {
             Ok(send) => (self.send, self.error) = (Some(send), None),
             Err(e) => self.error = Some(e),
         }
@@ -358,13 +437,22 @@ impl LibrarySyncUi {
         Some(sent)
     }
 
-    /// Closes the dialog and shows the next one that waits, made again for the project as it is now; one with nothing
-    /// left to take is passed over.
+    /// The folder of the dialog was read again, as its plan was stale: shows the new one, and says so when the user had
+    /// `clicked` Synchronize. When it could not be read the dialog stays stale.
+    pub fn show_again(&mut self, source: Result<Source, String>, clicked: bool, session: &mut Session) {
+        let Some(dialog) = &mut self.dialog else { return };
+        let made = source.and_then(|source| dialog.plan_again(source, session));
+        self.error = made.err().or_else(|| clicked.then(|| super::stale_list().to_string()));
+    }
+
+    /// Closes the dialog and shows the next one that waits, made again for the project as it is now with the choices the
+    /// user made in it; one with nothing left to take is passed over, unless the user was told that it comes. When the project
+    /// changed while it waited it is stale: the editor has its folder read again at once.
     pub fn next(&mut self, session: &mut Session) {
         (self.dialog, self.error, self.send) = (None, None, None);
         while let Some(dialog) = self.waiting.pop_front() {
-            match dialog.replan(session) {
-                Ok(dialog) if dialog.rows().any(|r| r.case.takeable()) => {
+            match dialog.replan_kept(session) {
+                Ok(dialog) if dialog.promised || dialog.rows().any(|r| r.case.takeable()) => {
                     self.dialog = Some(dialog);
                     return;
                 }

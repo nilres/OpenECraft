@@ -4,7 +4,7 @@
 //! [`TypedOp::is_whole_objects`]) are written as the names of the fields they changed only.
 //! The writer that appends them is `openecraft_core::store::journal`.
 
-use serde::de::IgnoredAny;
+use serde::de::{DeserializeOwned, IgnoredAny};
 use serde::{Deserialize, Serialize};
 
 use super::object::TypedOp;
@@ -69,6 +69,24 @@ impl LineOp {
     }
 }
 
+/// `value` as JSON that [`read_json`] gives back: with a number too large for its field where it holds one that is not
+/// finite, which JSON has no form for. An error when it would not come back.
+pub fn to_json<T: Serialize + DeserializeOwned>(value: &T) -> Result<String, String> {
+    let plain = |value: &T| serde_json::to_string(value).map_err(|e| e.to_string());
+    let text = plain(value)?;
+    let Some(odd) = crate::finite::json_with_odd(value) else {
+        return crate::finite::first_not_finite(value).map_or(Ok(text), Err);
+    };
+    let odd = odd.to_string();
+    let back: T = read_json(odd.as_bytes()).map_err(|e| e.to_string())?;
+    if plain(&back)? == text { Ok(odd) } else { Err("it does not read back as written".into()) }
+}
+
+/// Reads what [`to_json`] or [`Line::encode`] wrote.
+pub fn read_json<T: DeserializeOwned>(text: &[u8]) -> Result<T, serde_json::Error> {
+    crate::finite::read_with_odd(text)
+}
+
 impl Line {
     /// Whether the line only names what an op set whole ([`LineOp::Fields`]): a replay does not have it.
     pub fn lacks_values(&self) -> bool {
@@ -96,7 +114,27 @@ impl Line {
     /// The line as JSON with its newline. Panics for an op with a page whose drawing cannot be
     /// read: what is written goes through [`Line::encode`].
     pub fn to_json(&self) -> String {
-        self.json().expect("a line is plain data")
+        let json = self.json().expect("a line is plain data");
+        if crate::finite::holds_null(&json) { self.with_odd(&json).unwrap_or(json) } else { json }
+    }
+
+    /// The line with numbers too large for their fields where they are not finite (`null` in `json`), which [`Line::read`]
+    /// takes as infinite: the change of an object that holds one from its file is not lost with the program. None without
+    /// one, or when it would not come back (a field wider than an `f32`). Older builds tell of a line they cannot read.
+    fn with_odd(&self, json: &str) -> Option<String> {
+        // One a step brings is refused here as by the engine; an undo gives back what was there.
+        let typed = || self.ops.iter().filter_map(|op| if let LineOp::Typed(op) = op { Some(op) } else { None });
+        if !matches!(self.command.as_str(), "undo" | "redo") && super::ctx::not_finite(typed()).is_some() {
+            return None;
+        }
+        let text = crate::finite::json_with_odd(self)?.to_string() + "\n";
+        let back = Line::read(text.as_bytes()).ok()?;
+        (back.json().as_deref() == Ok(json)).then_some(text)
+    }
+
+    /// A line as [`Line::encode`] writes it.
+    pub fn read(text: &[u8]) -> Result<Line, serde_json::Error> {
+        read_json(text)
     }
 
     fn json(&self) -> Result<String, String> {
@@ -105,15 +143,16 @@ impl Line {
 
     /// [`Line::to_json`], or an error when the text would not read back to the same text:
     /// JSON has no numbers that are not finite (written as `null`), so a line holding one in
-    /// a number field is refused; so is one with a page whose drawing cannot be read
+    /// a number field is written with one too large for it ([`Line::read`]) where the object held it before, and refused otherwise; so is one with a page whose drawing cannot be read
     /// (`Page::graphics_checked`).
     pub fn encode(&self) -> Result<String, String> {
         let json = self.json()?;
-        match serde_json::from_str::<Line>(&json) {
-            Ok(back) if back.json().as_ref() == Ok(&json) => Ok(json),
-            Ok(_) => Err(format!("line {} does not read back as written", self.seq)),
-            Err(e) => Err(format!("line {} does not read back: {e}", self.seq)),
-        }
+        let why = match serde_json::from_str::<Line>(&json) {
+            Ok(back) if back.json().as_ref() == Ok(&json) => return Ok(json),
+            Ok(_) => format!("line {} does not read back as written", self.seq),
+            Err(e) => format!("line {} does not read back: {e}", self.seq),
+        };
+        self.with_odd(&json).ok_or(why)
     }
 
     /// [`Line::encode`] without the content of embedded files, and whether the line has any: such a line is large, and as
@@ -176,7 +215,7 @@ pub struct Read {
 pub fn lines(bytes: &[u8]) -> Read {
     let mut read = Read::default();
     for (n, text, is_last) in complete(bytes) {
-        let message = match serde_json::from_slice::<Line>(text) {
+        let message = match Line::read(text) {
             Ok(line) => {
                 read.max_seq = read.max_seq.max(line.seq);
                 if line.v <= READ_VERSION {

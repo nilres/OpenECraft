@@ -1172,6 +1172,44 @@ fn a_save_waits_for_the_turn_of_the_folder_beside_the_window() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The saves beside the window stop at a number no file can hold as the others do: nothing is written, neither in the
+/// folder of the project nor at a new place, and why is told. Corrected, each of them saves.
+#[test]
+fn no_save_beside_the_window_writes_a_number_no_file_can_hold() {
+    let (gated, mut s) = gated();
+    rarely(&mut s);
+    s.sync(|prj| {
+        let mut prj = prj.clone();
+        prj.cables[0].length = f32::INFINITY;
+        prj
+    });
+    s.edit(Origin::Editor, "beside", |p| p.cables[0].description = "Beside it".into());
+    s.fold_now();
+    s.wait_folded();
+    s.take_folded();
+    let why = s.not_saved().expect("the fold is refused").to_string();
+    assert!(why.contains("cables[0].length") && s.leaves_unsaved(), "{why}");
+    assert!(load(&gated.fs, &manifest()).cables[0].length.is_finite());
+    let file = root().join("copy.oec");
+    for folder in [true, false] {
+        assert!(if folder { save_as(&mut s) } else { s.save_file_beside(file.to_str().unwrap(), write_to(&gated)) });
+        s.finish_save_as();
+        let told = s.take_saved_as();
+        assert!(matches!(&told, Some(Err(e)) if e.contains("cables[0].length")), "{told:?}");
+        assert!(!is_there(&gated) && !gated.fs.is_file(&file) && s.file_name.as_deref() == manifest().to_str());
+    }
+    s.edit(Origin::Editor, "correct", |p| p.cables[0].length = 7.0);
+    s.fold_now();
+    s.wait_folded();
+    s.take_folded();
+    assert!(s.not_saved().is_none(), "{:?}", s.not_saved());
+    let saved = load(&gated.fs, &manifest());
+    assert_eq!((saved.cables[0].length, saved.cables[0].description.as_str()), (7.0, "Beside it"));
+    assert!(save_as(&mut s));
+    s.finish_save_as();
+    assert!(matches!(s.take_saved_as(), Some(Ok(_))) && is_there(&gated));
+}
+
 #[test]
 fn the_conflicts_that_wait_go_along_into_the_new_folder() {
     use openecraft_core::engine::replay::{Conflict, LeftOut};
