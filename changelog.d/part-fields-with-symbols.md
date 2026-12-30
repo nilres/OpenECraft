@@ -1,0 +1,1 @@
+- **Symbols of single part fields:** taking only the functions or the symbol of a part from the database brings the symbols they name into the project. Before, the part named a symbol the project lacked and was placed with a standard one, or was placed with another drawing of the same name.

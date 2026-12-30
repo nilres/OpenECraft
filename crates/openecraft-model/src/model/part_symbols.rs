@@ -221,6 +221,17 @@ pub fn take_symbols(prj: &mut Project, part: &mut Part, clash: Option<Clash>) ->
     Ok(())
 }
 
+/// Gives `part`, which took fields of `from`, the copies of the symbols it did not name before (`old`): the names alone
+/// would point at nothing, or at another drawing of the project.
+pub fn add_named_copies(part: &mut Part, old: &Part, from: &Part) {
+    let before = named(old);
+    for key in named(part).difference(&before) {
+        if let Some(copy) = from.symbols.iter().find(|c| symbols::key(c) == Some(key)).filter(|_| part.symbol_copy(key).is_none()) {
+            part.symbols.push(copy.clone());
+        }
+    }
+}
+
 /// Adds the part to those of the project, with the symbols it brings ([`take_symbols`]).
 pub fn add_part(prj: &mut Project, mut part: Part) {
     // It fails only for an answer that replaces symbols.
