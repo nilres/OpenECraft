@@ -110,6 +110,9 @@ impl App {
         if let Some(cable) = out.rename_cable {
             self.open_cable_rename(cable);
         }
+        if let Some(id) = out.choose_device {
+            self.device_choice = device_choice_ui::DeviceChoice::new(&self.session.prj, id);
+        }
         if let Some(id) = out.tag_parts {
             self.tag_parts = tag_parts_ui::Draft::new(&self.session.prj, id);
         }

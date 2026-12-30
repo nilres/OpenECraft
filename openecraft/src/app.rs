@@ -88,6 +88,7 @@ mod languages_ui;
 mod config_ui;
 mod function_texts_ui;
 mod tag_parts_ui;
+mod device_choice_ui;
 mod templates_ui;
 mod transfer_ui;
 mod wizard_ui;
@@ -215,6 +216,7 @@ pub struct App {
     function_texts: Option<function_texts_ui::Draft>,
     /// The dialog with the parts of a tag.
     tag_parts: Option<tag_parts_ui::Draft>,
+    device_choice: Option<device_choice_ui::DeviceChoice>,
     /// The Generate cables dialog.
     cable_gen: cablegen_ui::CableGen,
     /// The Select cable parts dialog.
@@ -806,6 +808,7 @@ impl App {
             rename_pages: None,
             function_texts: None,
             tag_parts: None,
+            device_choice: None,
             cable_gen: Default::default(),
             cable_numbering: Default::default(),
             cable_selection: Default::default(),
@@ -1742,6 +1745,7 @@ impl App {
         self.monitored_ui = Default::default();
         self.function_texts = None;
         self.tag_parts = None;
+        self.device_choice = None;
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
@@ -1784,6 +1788,7 @@ impl App {
         self.monitored_ui = Default::default();
         self.function_texts = None;
         self.tag_parts = None;
+        self.device_choice = None;
         self.replace_symbol = None;
         self.numbering_ui.paste = None;
         self.bulk_replace = Default::default();

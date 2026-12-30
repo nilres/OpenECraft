@@ -1,0 +1,1 @@
+- **Filters in the choice of a device:** *…* beside *Belongs to device* opens a dialog with a search field and the filter schemes for devices, filtered device views of the project and their quick inputs.

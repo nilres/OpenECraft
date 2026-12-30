@@ -71,6 +71,12 @@ device `-A1` with the designation `L`. The first colon ends the tag, unless a de
 tag holds a colon exists. Text without a device tag before the colon (`+24V:1`) stays a
 designation.
 
+*…* beside *Belongs to device* opens *Assign to existing device* with the devices the function
+can belong to: a contact, for example, only to one with a main function. The search field narrows
+the list, and so does a filter: one of your filter schemes for devices or a filtered device view of the
+project, with a box for each of its quick inputs. *Choose view › Filter…* of the devices navigator
+makes them ([reports and checks](reports-and-checks.md)). A click on a device moves the function to it in one undo step.
+
 *Texts in the page scale* in the properties of a box (`scale_texts`) draws its tag, function
 text and other texts in the scale of the page on schematic pages: at 1 : 2 half as large. On
 other pages, and for the boxes of older projects, they keep their size. The readability check

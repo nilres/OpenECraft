@@ -5,7 +5,7 @@ use super::pane_views::PaneViews;
 use super::view_filter_ui::{values_menu, Of, Values};
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::forms::ReportRoot;
+use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_core::model::Project;
 use openecraft_core::properties;
 use openecraft_i18n::tr;
@@ -31,6 +31,15 @@ impl QuickInputs {
     /// Enter, from leaving the box or from being chosen.
     pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, plugins: &Plugins, views: &mut PaneViews, root: &ReportRoot) {
         let def = views.drawn(plugins, &session.prj, root.clone());
+        if let Some((name, value)) = self.boxes(ui, session, plugins, &def) {
+            views.type_into(&def.name, &name, value);
+            ui.ctx().request_repaint();
+        }
+    }
+
+    /// The boxes of the filter of `def`, which has the values typed so far; gives the input that got another value.
+    pub fn boxes(&mut self, ui: &mut egui::Ui, session: &Session, plugins: &Plugins, def: &ViewDef) -> Option<(String, String)> {
+        let mut out = None;
         for q in quick_inputs(&def.filter) {
             let at = (def.name.clone(), q.name.clone());
             ui.push_id(&at, |ui| ui.horizontal(|ui| {
@@ -51,16 +60,16 @@ impl QuickInputs {
                 }
                 let left = typed.lost_focus();
                 let mut chosen = line.clone();
-                values_menu(ui, &mut Of { session, plugins, def: &def, values: &mut self.values }, &mut chosen);
+                values_menu(ui, &mut Of { session, plugins, def, values: &mut self.values }, &mut chosen);
                 if left || chosen != line {
                     self.draft.take_if(|d| d.0 == at);
                     if chosen.value != q.line.value {
-                        views.type_into(&def.name, &q.name, chosen.value);
-                        ui.ctx().request_repaint();
+                        out = Some((q.name.clone(), chosen.value));
                     }
                 }
             }));
         }
+        out
     }
 }
 
