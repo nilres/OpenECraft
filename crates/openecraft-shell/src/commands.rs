@@ -967,7 +967,7 @@ pub static ALL: &[Def] = &[
     d(C::MinimizeRibbon, "minimize_ribbon", tr_const!("Minimize the ribbon"), I::ChevronUp).keys("Ctrl+F1"),
     // ---------------------------------------------------------------- engineering
     d(C::DeviceNumbering, "device_numbering", tr_const!("Device numbering…"), I::Numbering)
-        .tip(tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)")),
+        .tip(tr_const!("Renumbers the device tags per structure and identifying letter in schematic order")),
     d(C::DeviceTags, "device_tags", tr_const!("Device tags…"), I::Numbering)
         .tip(tr_const!("How new devices get their tags: by a format with the page, column and row where they are placed, or by identifying letters and a counter")),
     d(C::WireNumbering, "wire_numbering", tr_const!("Wire numbering…"), I::Numbering),

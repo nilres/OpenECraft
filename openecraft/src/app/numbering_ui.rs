@@ -34,7 +34,7 @@ impl App {
         st.devices.letters = st.letters.split(',').map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect();
         let plan = numbering::plan_devices(&self.session.prj, &effective(&st.devices));
         window.open(&mut open).resizable(true).default_width(420.0).show(ctx, |ui| {
-            ui.label(tr("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"));
+            ui.label(tr("Renumbers the device tags per structure and identifying letter in schematic order"));
             ui.add_space(4.0);
             egui::Grid::new("devnum").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Format"));
@@ -60,6 +60,7 @@ impl App {
                 ui.end_row();
             });
             ui.checkbox(&mut st.current_page, tr("Only devices on the current page"));
+            ui.checkbox(&mut st.devices.by_rows, tr("Row by row (left to right, then down) instead of column by column (top to bottom, then right)"));
             ui.checkbox(&mut st.devices.skip_terminals, tr("Terminal strips, plugs and PLC cards keep their tags"));
             ui.label(RichText::new(tr("Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &")).weak());
             ui.label(RichText::new(tr("pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.")).weak());

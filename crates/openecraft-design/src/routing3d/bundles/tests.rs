@@ -20,6 +20,7 @@ fn item(key: &str, class: Class, diameter: f32, points: Vec<V3>) -> RoutedItem {
         bends: 0,
         shielded: false,
         status: Status::Routed,
+        partial: false,
         wire: None,
         laying: crate::routing3d::Laying::Surface,
         controls: Vec::new(),
