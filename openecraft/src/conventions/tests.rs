@@ -748,7 +748,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production"]),
     ("wire_machines", &["analysis", "charset", "harness_export", "model", "xml"]),
     ("aml", &["devdesc", "interchange", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
-    ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
+    ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib", "zip"]),
     ("symbol_svg", &["dxf", "dxf_geometry", "geom", "graphics", "model", "render", "symbols", "symlib", "text", "text_height"]),
     ("title_block_svg", &["dxf_geometry", "forms", "frame", "geom", "graphics", "model", "render", "symbol_svg", "symbols", "text"]),
     ("symbol_image", &["geom", "graphics", "model", "symbol_svg", "symbols", "symlib"]),
