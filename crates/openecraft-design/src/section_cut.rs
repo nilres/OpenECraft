@@ -6,10 +6,12 @@ use crate::geom::{on_segment_interior, P};
 use crate::model::{Page, Project, SymbolInst, Wire};
 use crate::ops::{self, Clip};
 use crate::symbols::Func;
+use crate::symlib::Symbols;
 use std::collections::{BTreeSet, HashSet};
 
-/// How far the interruption point of the side a connection point stays on is from it, in millimetres.
-pub const DISTANCE: f32 = 12.0;
+/// How far the interruption point of the side a connection point stays on is from it, in millimetres: the first with
+/// nothing else of that side on the way, which it would connect.
+pub const DISTANCES: [f32; 5] = [12.0, 8.0, 4.0, 2.0, 1.0];
 
 /// Where the section meets what stays: the place, the direction the wire leaves it in and whether
 /// that wire stays on the page (else it belongs to the section).
@@ -65,6 +67,12 @@ fn point(prj: &mut Project, at: P, towards: P, label: &str) -> SymbolInst {
     SymbolInst { id: prj.new_id(), sym: "intr".into(), pos: at, rot, label: label.into(), pins: vec![String::new()], ..Default::default() }
 }
 
+/// Whether a wire from `at` to `far` connects `at` with nothing else of the items `side` of the page.
+fn is_clear(symbols: &Symbols, page: &Page, side: &BTreeSet<u64>, at: P, far: P) -> bool {
+    let meets = |q: P| !q.same(at) && (q.same(far) || on_segment_interior(q, at, far));
+    !ops::selection_points(symbols, page, side).into_iter().any(meets) && !page.wires.iter().any(|w| side.contains(&w.id) && w.contact_inside(far))
+}
+
 /// Interrupts the connections between the items `sel` of page `page` and the others: the items that
 /// belong to the section then, and the names given, counted on from the free numbers behind `prefix`.
 /// Connection points of the section in one net that stays joined outside get one name each.
@@ -84,7 +92,13 @@ pub fn interrupt(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, prefix: &s
         };
         // The side whose wire ends at the border keeps its wire; the other one gets a short wire
         // from its connection point.
-        let far = b.at + b.out * DISTANCE;
+        let far = {
+            let pg = &prj.pages[page];
+            let side: BTreeSet<u64> = pg.symbols.iter().map(|s| s.id).chain(pg.wires.iter().map(|w| w.id)).filter(|id| section.contains(id) == b.wire_stays).collect();
+            let symbols = prj.symbol_table();
+            let ends = DISTANCES.map(|d| b.at + b.out * d);
+            ends.into_iter().find(|&far| is_clear(&symbols, pg, &side, b.at, far)).unwrap_or(ends[ends.len() - 1])
+        };
         let on_wire = point(prj, b.at, b.out, &name);
         let on_stub = point(prj, far, b.out * -1.0, &name);
         let stub = Wire { id: prj.new_id(), a: b.at, b: far, ..Default::default() };

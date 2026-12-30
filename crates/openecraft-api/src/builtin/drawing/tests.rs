@@ -1405,6 +1405,72 @@ fn a_point_placed_on_a_crossing_defines_the_wire_asked_for() {
     assert_eq!(pg.conn_defs[0].line, id);
 }
 
+/// The connection points that are connected with one another in the whole project, by device and designation: the
+/// interruption points between them are left out.
+fn connected_points(prj: &Project) -> Vec<Vec<String>> {
+    let name = |q: &openecraft_core::netlist::PinRef| {
+        let s = &prj.pages[q.page].symbols[q.sym];
+        (s.sym != "intr").then(|| format!("{}:{} {} {}", s.tag, s.label, s.sym, q.pin))
+    };
+    let mut nets: Vec<Vec<String>> = openecraft_core::netlist::Netlist::build(prj, false).nets.iter().map(|n| n.pins.iter().filter_map(name).collect()).collect();
+    nets.iter_mut().for_each(|n: &mut Vec<String>| n.sort());
+    nets.retain(|n| n.len() > 1);
+    nets.sort();
+    nets
+}
+
+/// Three neighbouring symbols go to an empty page, on every page at many places: in `cabinet_lineup` some stand so close
+/// that the wires of their interruption points bridged them.
+#[test]
+fn a_moved_section_keeps_every_connection_of_the_examples() {
+    for key in ["star_delta_starter", "pump_station", "cabinet_lineup", "connector_handling"] {
+        let mut prj = openecraft_core::sample::example(key).unwrap();
+        prj.sync_device_ids();
+        let before = connected_points(&prj);
+        let mut moved = 0;
+        for page in prj.pages.iter().filter(|p| p.is_editable() && p.symbols.len() > 2) {
+            let mut at: Vec<_> = page.symbols.iter().map(|s| (s.pos.x, s.pos.y, s.id)).collect();
+            at.sort_by(|a, b| a.partial_cmp(b).unwrap());
+            for three in at.windows(3).step_by(if key == "cabinet_lineup" { 1 } else { 9 }) {
+                let (x, y) = three.iter().fold((f32::MAX, f32::MAX), |m, s| (m.0.min(s.0), m.1.min(s.1)));
+                let ids: Vec<u64> = three.iter().map(|s| s.2).collect();
+                let mut after = prj.clone();
+                let mut empty = openecraft_core::model::Page::default();
+                (empty.id, empty.name, empty.function, empty.location) = (after.new_id(), "99".into(), page.function.clone(), page.location.clone());
+                let args = json!({ "page": prj.page_full_name(page), "ids": ids, "to_page": prj.page_full_name(&empty), "x": x, "y": y });
+                after.pages.push(empty);
+                let mut s = crate::builtin::testing::with_project(after);
+                if run(&mut s, "move_circuit_section", args).is_ok() {
+                    moved += 1;
+                    assert_eq!(connected_points(s.project().unwrap()), before, "{key}, page {}, {ids:?}", page.name);
+                }
+            }
+        }
+        assert!(moved > 3, "{key}: {moved} moved");
+    }
+}
+
+/// The part of a device in the section stays with the device: it is moved, not copied.
+#[test]
+fn a_moved_section_keeps_the_tags_of_devices_that_are_partly_in_it() {
+    let mut s = demo_session();
+    let prj = s.project_mut().unwrap();
+    let mut empty = openecraft_core::model::Page::default();
+    (empty.id, empty.name) = (prj.new_id(), "99".into());
+    prj.pages.push(empty);
+    prj.fix_next_id();
+    let (page, main) = prj.pages.iter().find_map(|p| p.symbols.iter().find(|s| s.sym == "main3").map(|s| (prj.page_full_name(p), s.clone()))).unwrap();
+    let functions = |s: &Session| s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).filter(|x| x.tag == main.tag).count();
+    let (before, tags) = (functions(&s), s.project().unwrap().all_tags());
+    run(&mut s, "move_circuit_section", json!({ "page": page, "ids": [main.id], "to_page": "99", "x": 100, "y": 100 })).unwrap();
+    assert!(s.project().unwrap().pages.last().unwrap().symbols.iter().any(|x| x.sym == "main3" && x.tag == main.tag));
+    assert_eq!((functions(&s), s.project().unwrap().all_tags()), (before, tags));
+    // A PLC point keeps its address, the card has others on the page it leaves.
+    let (page, point) = s.project().unwrap().pages.iter().find_map(|p| p.symbols.iter().find(|x| x.sym == "plc_in").map(|x| (s.project().unwrap().page_full_name(p), x.clone()))).unwrap();
+    run(&mut s, "move_circuit_section", json!({ "page": page, "ids": [point.id], "to_page": "99", "x": 200, "y": 100 })).unwrap();
+    assert!(s.project().unwrap().pages.last().unwrap().symbols.iter().any(|x| x.tag == point.tag && x.label == point.label));
+}
+
 /// F06.1: a coil moved to another page is still connected with its contact.
 #[test]
 fn a_section_is_moved_to_another_page_with_its_connections() {
