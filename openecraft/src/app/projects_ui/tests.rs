@@ -404,3 +404,16 @@ fn the_pane_runs_its_clicks_without_the_app_and_gives_back_the_rest() {
     assert!(st.result.is_some());
     assert_eq!((project(&session), session.history.rev), (before, rev));
 }
+
+#[test]
+fn a_group_makes_its_options_a_choice_in_one_step_each() {
+    let mut session = session();
+    for name in ["230 V", "400 V"] {
+        step(&mut session, Step::Define(name.into())).unwrap();
+        one_step(&mut session, "define_model_option", |s| step(s, Step::Group(name.into(), " Voltage ".into()))).unwrap();
+    }
+    let active = |s: &Session| s.prj.model_options.options.iter().map(|o| (o.group.clone(), o.active)).collect::<Vec<_>>();
+    assert_eq!(active(&session), [("Voltage".to_string(), true), ("Voltage".to_string(), false)]);
+    one_step(&mut session, "set_model_option", |s| step(s, Step::SetActive("400 V".into(), true))).unwrap();
+    assert_eq!(active(&session), [("Voltage".to_string(), false), ("Voltage".to_string(), true)]);
+}

@@ -28,7 +28,6 @@ A {} has no {}; it takes {}	{} には {} がありません。使えるのは {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0、A1、A2、A3、A4、Letter、Legal、Tabloid、または custom
 Accepts a message as checked, so that it is no longer counted until it changes	メッセージを確認済みとして承認し、メッセージが変わるまでカウントしないようにします
 Accessory part number, e.g. GEN.GLAND-M25	付属品の部品番号 (例: GEN.GLAND-M25)
-Activates (shows) or deactivates (hides) the content of a project option	プロジェクトオプションの内容を有効化 (表示) または無効化 (非表示) します
 Additional power loss in W	追加の損失電力 (W)
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	屋根にPVアレイを追加します。勾配屋根では屋根面に平行にレールと屋根フックの上にモジュールの列を、陸屋根では傾斜または東西向きにバラスト式架台の上に設置します。x と z がなければ前面または右側の屋根面の中央に置きます。建物と屋根がなければ敷地上の野立てアレイになります。打込み杭の上に傾斜した架台を列に並べ、x と z がなければ施設内にあるものの手前に置きます。モジュールと取付材料は部品表に入ります
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	曲げと穴あけを施した銅バーを追加します (またはエンクロージャー内の同名の銅バーを置き換えます)
@@ -38,7 +37,6 @@ Adds a configurator rule: insert a macro when the condition holds	コンフィ�
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	フィールドルートネットワークのノード (分岐点、貫通部、エンクロージャーまたはデバイスへの到達点) を追加します
 Adds a page	ページを追加します
 Adds a planned device to a segment or changes it	セグメントに計画済みデバイスを追加または変更します
-Adds a project option or changes its description and condition	プロジェクトオプションを追加するか、その説明と条件を変更します
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	取付板上に、ルートが優先的に使用する配線経路 (ケーブルトレイ、チューブガイド) を追加します
 Adds a segment below another one (or at the top)	別のセグメントの下 (または最上位) にセグメントを追加します
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	2 つのノード間にフィールドルートネットワークの区間 (ケーブルトレイ、ラダー、配線ダクト、電線管、ケーブルキャリア、地中埋設、フリー敷設) を追加します

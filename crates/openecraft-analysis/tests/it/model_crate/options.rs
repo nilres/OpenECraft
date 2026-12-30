@@ -1140,3 +1140,53 @@ fn a_lost_macro_box_comes_back_with_what_the_macro_placed_and_is_not_counted() {
     assert_eq!(prj.pages[0].switched_off_items().iter().map(|s| s.item.id()).collect::<Vec<_>>(), [104, 108]);
     assert_eq!(prj.lost_content().count(), 0);
 }
+
+/// The options 230 V, 400 V and 690 V of the group Voltage, each with a page of its own; 230 V is active.
+fn voltages() -> Project {
+    let mut prj = with_pages(4);
+    for (i, name) in ["230 V", "400 V", "690 V"].into_iter().enumerate() {
+        define(&mut prj, name, "", "").unwrap();
+        set_group(&mut prj, name, " Voltage ").unwrap();
+        let page = prj.pages.iter().find(|p| p.name == (i + 2).to_string()).unwrap().id;
+        assign(&mut prj, name, &[page]).unwrap();
+        set_active(&mut prj, name, i == 0).unwrap();
+    }
+    prj
+}
+
+#[test]
+fn a_group_names_the_other_active_options_and_reports_several() {
+    let mut prj = voltages();
+    assert_eq!(rivals(&prj, "400 V"), ["230 V"]);
+    assert!(rivals(&prj, "230 V").is_empty());
+    assert!(crowded_groups(&prj).is_empty());
+    set_active(&mut prj, "690 V", true).unwrap();
+    assert_eq!(crowded_groups(&prj), [("Voltage", vec!["230 V", "690 V"])]);
+    let told = openecraft_core::verify::verify_data(&prj);
+    assert!(told.findings.iter().any(|f| f.message.contains("Voltage") && f.message.contains("230 V, 690 V")));
+    // Options without a group never exclude each other.
+    for name in ["230 V", "690 V"] {
+        set_group(&mut prj, name, "").unwrap();
+    }
+    assert!(crowded_groups(&prj).is_empty() && rivals(&prj, "230 V").is_empty());
+    // The group is kept in the file, and an option without one names none.
+    let json = serde_json::to_string(&prj.model_options).unwrap();
+    assert_eq!(json.matches("\"group\"").count(), 1);
+    assert_eq!(serde_json::from_str::<ModelOptions>(&json).unwrap().get("400 V").unwrap().group, "Voltage");
+}
+
+#[test]
+fn a_condition_that_holds_switches_the_others_of_its_group_off() {
+    let mut prj = voltages();
+    prj.configuration.options.push(ConfigOption { name: "U".into(), choices: vec!["400".into(), "690".into()], value: "400".into() });
+    define(&mut prj, "400 V", "", "U=400").unwrap();
+    // 230 V has no condition and gives way.
+    assert_eq!(by_conditions(&prj).unwrap(), [("400 V".to_string(), true), ("230 V".to_string(), false)]);
+    define(&mut prj, "690 V", "", "U=400").unwrap();
+    assert!(by_conditions(&prj).unwrap_err().contains("Voltage"));
+    // None that holds leaves the one switched by hand.
+    define(&mut prj, "400 V", "", "U=690").unwrap();
+    define(&mut prj, "690 V", "", "U=690").unwrap();
+    prj.configuration.options[0].value = "400".into();
+    assert!(by_conditions(&prj).unwrap().is_empty());
+}

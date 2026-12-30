@@ -28,7 +28,6 @@ A {} has no {}; it takes {}	{} не имеет {}; принимает {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid или custom
 Accepts a message as checked, so that it is no longer counted until it changes	Принимает сообщение как проверенное, чтобы оно больше не учитывалось, пока не изменится
 Accessory part number, e.g. GEN.GLAND-M25	Номер изделия принадлежности, например GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Активирует (показывает) или деактивирует (скрывает) содержимое опции проекта
 Additional power loss in W	Дополнительные потери мощности в W
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Добавляет фотоэлектрическое поле на крышу: ряды модулей на рейках и кровельных крюках параллельно скату или на плоской крыше с наклоном или по схеме восток-запад на балластных монтажных основаниях; без x и z посередине переднего или правого ската. Без здания и крыши — наземное поле на участке: ряды наклонных столов на забивных стойках, без x и z перед тем, что стоит в установке. Модули и монтажный материал попадают в спецификацию
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	Добавляет гнутую и просверленную медную шину (или заменяет одноимённую в корпусе)
@@ -40,7 +39,6 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Добавляет узел сети трасс (ответвление, проход, точка подхода к корпусу или устройству)
 Adds a page	Добавляет лист
 Adds a planned device to a segment or changes it	Добавляет запланированное устройство в сегмент или изменяет его
-Adds a project option or changes its description and condition	Добавляет опцию проекта или изменяет её описание и условие
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Добавляет над монтажной панелью путь прокладки (кабельный лоток, направляющая трубок), который трассы предпочитают
 Adds a segment below another one (or at the top)	Добавляет сегмент под другим (или на верхнем уровне)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Добавляет участок сети трасс между двумя узлами: кабельный лоток, лестница, короб, труба, кабельная цепь, в земле или свободная прокладка

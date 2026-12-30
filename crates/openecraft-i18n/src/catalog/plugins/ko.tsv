@@ -28,7 +28,6 @@ A {} has no {}; it takes {}	{}에는 {}이(가) 없습니다. 사용 가능: {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid 또는 custom
 Accepts a message as checked, so that it is no longer counted until it changes	메시지를 확인됨으로 승인하여 메시지가 변경될 때까지 더 이상 집계하지 않습니다
 Accessory part number, e.g. GEN.GLAND-M25	부속품 부품 번호(예: GEN.GLAND-M25)
-Activates (shows) or deactivates (hides) the content of a project option	프로젝트 옵션의 내용을 활성화(표시)하거나 비활성화(숨기기)합니다
 Additional power loss in W	추가 전력 손실(W)
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	지붕에 태양광 어레이를 추가합니다: 경사 지붕면과 평행하게 레일과 지붕 후크 위에 모듈 열을 놓거나, 평지붕에는 기울여 또는 동서 방향으로 밸러스트 가대 위에 놓습니다. x와 z가 없으면 앞쪽 또는 오른쪽 지붕면의 가운데에 놓습니다. 건물과 지붕이 없으면 부지에 지상형 어레이를 만듭니다: 항타 말뚝 위에 기울어진 가대를 열로 놓으며, x와 z가 없으면 설비에 있는 것의 앞에 놓습니다. 모듈과 설치 자재는 자재 명세서에 들어갑니다
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	굽힘 및 드릴 가공된 동바를 추가합니다(또는 외함에서 같은 이름의 동바를 대체합니다)
@@ -38,7 +37,6 @@ Adds a configurator rule: insert a macro when the condition holds	컨피규레�
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	필드 경로 네트워크의 노드(분기점, 관통부, 외함 또는 장치 도달 지점)를 추가합니다
 Adds a page	페이지를 추가합니다
 Adds a planned device to a segment or changes it	세그먼트에 계획된 장치를 추가하거나 변경합니다
-Adds a project option or changes its description and condition	프로젝트 옵션을 추가하거나 설명과 조건을 변경합니다
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	장착 플레이트 위에 경로가 우선 사용하는 배선 경로(케이블 트레이, 튜브 가이드)를 추가합니다
 Adds a segment below another one (or at the top)	다른 세그먼트 아래(또는 최상위)에 세그먼트를 추가합니다
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	두 노드 사이에 필드 경로 네트워크의 구간(케이블 트레이, 래더, 덕트, 전선관, 케이블 체인, 지중 매설 또는 자유 포설)을 추가합니다

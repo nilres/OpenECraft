@@ -28,7 +28,6 @@ A {} has no {}; it takes {}	{} heeft geen {}; het neemt {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid of custom
 Accepts a message as checked, so that it is no longer counted until it changes	Accepteert een melding als gecontroleerd, zodat deze niet meer wordt meegeteld totdat deze verandert
 Accessory part number, e.g. GEN.GLAND-M25	Artikelnummer van het toebehoren, bijv. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Activeert (toont) of deactiveert (verbergt) de inhoud van een projectoptie
 Additional power loss in W	Extra vermogensverlies in W
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Voegt een PV-veld aan een dak toe: rijen modules op rails en dakhaken evenwijdig aan een dakvlak, of op een plat dak schuin of oost-west op geballaste montagevoeten; zonder x en z in het midden van het voorste of rechter dakvlak. Zonder gebouw en dak een vrijstaand veld op het perceel: rijen schuine tafels op geheide palen, zonder x en z vóór wat er in de installatie staat. De modules en het montagemateriaal komen in de stuklijst
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	Voegt een gebogen en geboorde koperrail toe (of vervangt die met dezelfde naam in de behuizing)
@@ -40,7 +39,6 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Voegt een knooppunt van het tracénetwerk toe (aftakking, doorvoer, punt waar een behuizing of apparaat wordt bereikt)
 Adds a page	Voegt een pagina toe
 Adds a planned device to a segment or changes it	Voegt een gepland apparaat aan een segment toe of wijzigt het
-Adds a project option or changes its description and condition	Voegt een projectoptie toe of wijzigt de beschrijving en voorwaarde ervan
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Voegt boven de montageplaat een routeringspad toe (kabelgoot, slanggeleiding) dat routes bij voorkeur volgen
 Adds a segment below another one (or at the top)	Voegt een segment toe onder een ander segment (of bovenaan)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Voegt een segment van het tracénetwerk toe tussen twee knooppunten: kabelbaan, kabelladder, kabelgoot, installatiebuis, sleepketting, ondergronds of vrij

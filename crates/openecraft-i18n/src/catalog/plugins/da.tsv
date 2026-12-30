@@ -28,7 +28,6 @@ A {} has no {}; it takes {}	{} har ingen {}; den tager {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid eller custom
 Accepts a message as checked, so that it is no longer counted until it changes	Accepterer en meddelelse som kontrolleret, så den ikke længere tælles med, før den ændres
 Accessory part number, e.g. GEN.GLAND-M25	Tilbehørets artikelnummer, f.eks. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Aktiverer (viser) eller deaktiverer (skjuler) indholdet af en projektoption
 Additional power loss in W	Yderligere effekttab i W
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Tilføjer et solcellefelt til et tag: rækker af moduler på skinner og tagkroge parallelt med en tagflade, eller på et fladt tag skråt eller øst-vest på ballasterede monteringsfødder; uden x og z midt på den forreste eller højre tagflade. Uden bygning og tag et jordmonteret felt på grunden: rækker af skrå borde på rammede stolper, uden x og z foran det, der står i anlægget. Modulerne og monteringsmaterialet kommer i styklisten
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	Tilføjer en bukket og boret kobberskinne (eller erstatter den med samme navn i kapslingen)
@@ -40,7 +39,6 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Tilføjer en knude i føringsnettet (forgrening, gennemføring, hvor en kapsling eller en enhed nås)
 Adds a page	Tilføjer en side
 Adds a planned device to a segment or changes it	Føjer en planlagt enhed til et segment eller ændrer den
-Adds a project option or changes its description and condition	Tilføjer en projektoption eller ændrer dens beskrivelse og betingelse
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Tilføjer en føringsvej (kabelbakke, slangeføring) over monteringspladen, som føringer foretrækker
 Adds a segment below another one (or at the top)	Tilføjer et segment under et andet (eller øverst)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Tilføjer et afsnit i føringsnettet mellem to knuder: kabelbakke, kabelstige, kabelkanal, installationsrør, slæbekæde, nedgravet eller fri føring

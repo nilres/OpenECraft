@@ -70,6 +70,8 @@ pub struct ProjectsUi {
     pub sub_structure: String,
     pub sub_pages: BTreeSet<u64>,
     pub new_option: String,
+    /// The group typed for an option, until the field is left: its name and the group.
+    pub option_group: Option<(String, String)>,
     pub comment: String,
     pub pdf: bool,
     pub compact: bool,
@@ -138,6 +140,8 @@ pub enum Step {
     Insert(Box<Project>, String),
     /// Adds the model option of the name (an option of the name keeps its description and condition).
     Define(String),
+    /// Puts the option of the name into the group, or out of its group (empty).
+    Group(String, String),
     /// Shows or hides the content of the option of the name.
     SetActive(String, bool),
     /// Makes the pages or page items of the ids content of the option of the name.
@@ -172,7 +176,7 @@ pub enum Done {
 /// plugin switched off they give [`plugin_off`] and change nothing (the pane disables them). The batch and taking out
 /// and inserting a subproject have no command of their own and are steps of the pane. A step refused changes nothing.
 pub fn projects_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Done, String> {
-    let command_step = matches!(step, Step::Discard(_) | Step::Define(_) | Step::SetActive(..) | Step::Assign(..) | Step::Unassign(_) | Step::Remove(_) | Step::ApplyConditions | Step::Repair);
+    let command_step = matches!(step, Step::Discard(_) | Step::Define(_) | Step::Group(..) | Step::SetActive(..) | Step::Assign(..) | Step::Unassign(_) | Step::Remove(_) | Step::ApplyConditions | Step::Repair);
     if command_step && !commands_on(plugins) {
         return Err(plugin_off().to_string());
     }
@@ -180,6 +184,7 @@ pub fn projects_step(session: &mut Session, plugins: &Plugins, step: Step) -> Re
     match step {
         Step::Discard(name) => run("discard_subproject", json!({ "name": name })).map(|_| Done::Nothing),
         Step::Define(name) => run("define_model_option", json!({ "name": name.trim() })).map(|_| Done::Nothing),
+        Step::Group(name, group) => run("define_model_option", json!({ "name": name, "group": group.trim() })).map(|_| Done::Nothing),
         Step::SetActive(name, active) => run("set_model_option", json!({ "name": name, "active": active })).map(|_| Done::Nothing),
         Step::Assign(name, ids) => run("assign_model_option", json!({ "name": name, "ids": ids })).map(|a| a["note"].as_str().map_or(Done::Nothing, |note| Done::Note(note.into()))),
         Step::Unassign(ids) => run("unassign_model_option", json!({ "ids": ids })).map(|_| Done::Nothing),
@@ -586,8 +591,8 @@ fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, select
         }
         let config = &prj.configuration;
         egui::ScrollArea::horizontal().id_salt("model_options_scroll").auto_shrink([false, true]).show(ui, |ui| {
-            egui::Grid::new("model_options").striped(true).num_columns(6).spacing([10.0, 4.0]).show(ui, |ui| {
-                for h in [tr("Active"), tr("Name"), tr("Description"), tr("Condition"), tr("Content"), ""] {
+            egui::Grid::new("model_options").striped(true).num_columns(7).spacing([10.0, 4.0]).show(ui, |ui| {
+                for h in [tr("Active"), tr("Name"), tr("Group"), tr("Description"), tr("Condition"), tr("Content"), ""] {
                     ui.strong(h);
                 }
                 ui.end_row();
@@ -595,13 +600,25 @@ fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, select
                     let menu = row_menu::begin(ui, ("option", &o.name));
                     let pages = options::page_count(prj, o);
                     let mut fields = OptionFields { row: i, name: o.name.clone(), description: o.description.clone(), condition: o.condition.clone() };
-                    let mut active = o.active;
                     let by_hand = o.condition.trim().is_empty();
-                    let r = ui.add_enabled(by_hand && on, egui::Checkbox::new(&mut active, ""));
-                    if r.on_disabled_hover_text(if on { tr("Follows its condition: use Apply conditions") } else { off }).changed() {
-                        step = Some(Step::SetActive(o.name.clone(), active));
+                    // The one choice of a group shows as such; a click on the chosen one switches it off.
+                    let r = if o.group.is_empty() {
+                        ui.add_enabled(by_hand && on, egui::Checkbox::without_text(&mut o.active.clone()))
+                    } else {
+                        ui.add_enabled(by_hand && on, egui::RadioButton::new(o.active, "")).on_hover_text(tr("Switches the other options of its group off"))
+                    };
+                    if r.on_disabled_hover_text(if on { tr("Follows its condition: use Apply conditions") } else { off }).clicked() {
+                        step = Some(Step::SetActive(o.name.clone(), !o.active));
                     }
                     ui.label(&o.name);
+                    let mut group = st.option_group.as_ref().filter(|(name, _)| *name == o.name).map_or_else(|| o.group.clone(), |(_, group)| group.clone());
+                    let r = why(ui.add_enabled(on, openecraft_ui::ui_kit::text_field(ui, &mut group, 100.0)).on_hover_text(tr("Only one option of a group is active")));
+                    if r.changed() {
+                        st.option_group = Some((o.name.clone(), group.clone()));
+                    }
+                    if r.lost_focus() && st.option_group.take_if(|(name, _)| *name == o.name).is_some() && group.trim() != o.group {
+                        step = Some(Step::Group(o.name.clone(), group));
+                    }
                     why(ui.add_enabled(on, openecraft_ui::ui_kit::text_field(ui, &mut fields.description, 180.0)));
                     ui.horizontal(|ui| {
                         let r = why(ui.add_enabled(on, egui::TextEdit::singleline(&mut fields.condition).hint_text(tr("HEATER=yes")).desired_width(140.0)));
