@@ -92,6 +92,16 @@ pub fn unplaced_terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
     out
 }
 
+/// The strips with a terminal on no page yet: the tags of [`unplaced_terminals`], without the devices that have their
+/// main function there too.
+pub fn unplaced_strips(prj: &Project) -> std::collections::BTreeSet<&str> {
+    let tags = |of: fn(&Func) -> bool| -> std::collections::BTreeSet<&str> {
+        prj.unplaced_functions().filter(|s| prj.symbol(&s.sym).is_some_and(|d| of(&s.func(&d)))).map(|s| s.tag.as_str()).collect()
+    };
+    let mains = tags(|f| matches!(f, Func::Main { .. }));
+    tags(|f| *f == Func::Terminal).into_iter().filter(|t| !t.is_empty() && !mains.contains(t)).collect()
+}
+
 /// [`terminals`] and [`unplaced_terminals`] together in strip order.
 pub fn all_terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
     let mut out = terminals(prj, strip);

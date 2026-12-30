@@ -64,6 +64,8 @@ pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
         .filter(|(tag, part)| !tag.is_empty() && !part.is_empty())
         .collect();
     let placed = panel::material_tags(prj);
+    // Terminals on no page yet stand on the rail of their strip already.
+    let unplaced = strips::unplaced_strips(prj);
     let in_scope = |tag: &String| match scope {
         Scope::Project => true,
         Scope::Devices(only) => only.contains(tag),
@@ -77,19 +79,21 @@ pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
         .filter(|(tag, d)| {
             // A defined plug without a placed pin counts too.
             let plug = || prj.plugs.get(*tag).is_some_and(|p| p.definition.is_some());
-            idx.devices.contains_key(*tag) || placed.contains(*tag) || plug() || parts::is_material_device(prj, tag, d)
+            idx.devices.contains_key(*tag) || unplaced.contains(tag.as_str()) || placed.contains(*tag) || plug() || parts::is_material_device(prj, tag, d)
         })
         .map(|(tag, _)| tag)
         .filter(|tag| !parts::excluded_from_bom(prj, tag))
         .collect();
-    // Without parts of its own a strip still has those of its areas.
+    // Without parts of its own a strip still has those of its areas and its entered accessories.
     let bare = |tag: &&String| prj.devices.get(tag.as_str()).is_none_or(|d| d.parts.is_empty());
-    tags.extend(prj.strips.keys().filter(bare).filter(|t| in_scope(t) && idx.devices.contains_key(*t) && strips::areas::any_part(prj, t) && !parts::excluded_from_bom(prj, t)));
+    let known = |tag: &String| idx.devices.contains_key(tag) || unplaced.contains(tag.as_str());
+    let bare_strips: BTreeSet<&String> = strips::areas::with_parts(prj).chain(prj.strips.iter().filter(|(_, d)| !d.accessories.is_empty()).map(|(t, _)| t)).collect();
+    tags.extend(bare_strips.into_iter().filter(bare).filter(|t| in_scope(t) && known(t) && !parts::excluded_from_bom(prj, t)));
     // Only what is listed is put in the order of the tags.
     tags.sort_by(|a, b| natural_cmp(a, b));
     let listed: BTreeSet<&str> = tags.iter().map(|t| t.as_str()).collect();
     let empty = DeviceEntry::default();
-    let strip_set: BTreeSet<&str> = tags.iter().filter(|tag| is_strip(prj, idx.devices.get(**tag).unwrap_or(&empty))).map(|tag| tag.as_str()).collect();
+    let strip_set: BTreeSet<&str> = tags.iter().filter(|tag| is_strip(prj, idx.devices.get(**tag).unwrap_or(&empty), unplaced.contains(tag.as_str()))).map(|tag| tag.as_str()).collect();
     // Their terminals are read from the pages once, not for every strip.
     let _kept = (!strip_set.is_empty()).then(|| strips::keep_strips(prj, &strip_set));
     let mut out = Vec::new();
@@ -114,10 +118,10 @@ pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
 }
 
 /// Terminal strips are counted per terminal, everything else per device: a device without a main
-/// function whose other functions include terminals.
-fn is_strip(prj: &Project, dev: &DeviceEntry) -> bool {
+/// function whose other functions include terminals, on a page or (`unplaced`) on none yet.
+fn is_strip(prj: &Project, dev: &DeviceEntry, unplaced: bool) -> bool {
     let terminal = |l: &crate::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| prj.symbol(&s.sym)).is_some_and(|d| d.func == Func::Terminal);
-    dev.mains.is_empty() && dev.others.iter().any(terminal)
+    dev.mains.is_empty() && (unplaced || dev.others.iter().any(terminal))
 }
 
 /// The quantity of each part the rows need, components included, in the order of first use.

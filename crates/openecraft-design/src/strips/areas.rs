@@ -121,6 +121,14 @@ pub fn any_part(prj: &Project, strip: &str) -> bool {
     areas(prj, strip).iter().any(|a| !a.part.is_empty())
 }
 
+/// The tags of the strips an area of which has a part, once for every such area. The part is kept with the terminal, so
+/// such a strip needs no [`crate::model::StripData`].
+pub fn with_parts(prj: &Project) -> impl Iterator<Item = &String> {
+    let placed = prj.pages.iter().flat_map(|p| &p.symbols);
+    let areas = placed.chain(prj.unplaced_functions()).filter(|s| s.area_start && !s.area_part.is_empty() && super::is_terminal(prj, s));
+    areas.map(|s| &s.tag).filter(|t| !prj.strips.get(*t).is_some_and(|d| d.no_main_terminals))
+}
+
 fn found<'a>(list: &'a [Terminal], strip: &str, id: u64) -> Result<&'a Terminal, String> {
     list.iter().find(|t| t.id == id).ok_or_else(|| tr_fmt!("No terminal {} on strip {}", id, strip))
 }
