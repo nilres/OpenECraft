@@ -419,7 +419,7 @@ fn mounting_pages_without_enclosure_are_reported() {
 fn assemblies_list_their_components_in_the_bom() {
     let mut prj = demo_project();
     let number = prj.devices.values().find_map(|d| d.parts.first().map(|r| r.number.clone())).unwrap();
-    let comp = |n: &str, q: f32| openecraft_core::parts::Component { number: n.into(), quantity: q };
+    let comp = |n: &str, q: f32| openecraft_core::parts::Component { number: n.into(), quantity: q, ..Default::default() };
     let part = prj.parts.iter_mut().find(|p| p.number == number).unwrap();
     part.components = vec![comp("GEN.SCREW-M4", 4.0)];
     let an = crate::checked_analysis(&prj);
@@ -939,7 +939,7 @@ fn the_components_of_an_assembly_come_from_the_bill_of_parts() {
     use openecraft_core::bill::{bill_of_parts, Scope};
     use openecraft_core::parts::{Component, Part, PartRef};
     let mut prj = Project::default();
-    let part = |number: &str, of: &[(&str, f32)]| Part { number: number.into(), components: of.iter().map(|(n, q)| Component { number: n.to_string(), quantity: *q }).collect(), ..Default::default() };
+    let part = |number: &str, of: &[(&str, f32)]| Part { number: number.into(), components: of.iter().map(|(n, q)| Component { number: n.to_string(), quantity: *q, ..Default::default() }).collect(), ..Default::default() };
     prj.parts.extend([part("T.ASM", &[("T.SUB", 2.0)]), part("T.SUB", &[("T.SCREW", 4.0)]), part("T.SCREW", &[])]);
     for (tag, count) in [("-K1", 1), ("-K2", 2)] {
         let id = prj.new_id();

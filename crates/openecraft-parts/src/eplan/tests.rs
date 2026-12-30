@@ -581,7 +581,7 @@ fn accessories_components_and_variants_survive_the_eplan_round_trip() {
     // A part variant that stores only what differs, named by an accessory and a component.
     parts.push(Part { number: "ACME.K1-V3".into(), variant_of: "ACME.K1".into(), voltage: "400 V".into(), accessories: vec!["ACME.CLIP".into()], required_accessories: vec!["ACME.CLIP".into()], ..Default::default() });
     parts[0].accessories.push("ACME.K1-V3".into());
-    parts[2].components.push(Component { number: "ACME.K1-V2".into(), quantity: 2.0 });
+    parts[2].components.push(Component { number: "ACME.K1-V2".into(), quantity: 2.0, ..Default::default() });
     let xml = to_eplan_xml(&parts);
     assert!(xml.contains(r#"<accessoryposition partnr="ACME.K1-V3" necessary="0""#), "{xml}");
     assert!(xml.contains(r#"<assemblyposition partnr="ACME.K1" variant="2" count="2""#), "{xml}");
@@ -641,7 +641,7 @@ fn the_texts_of_every_language_are_read_and_written() {
 
 #[test]
 fn an_accessory_list_is_exported_as_the_accessories_of_its_parts() {
-    let list = |key: &str, member: &str, how| Part { accessory_list: how, components: vec![crate::Component { number: member.into(), quantity: 1.0 }], ..crate::accessory::new_list(key.into(), "Contacts") };
+    let list = |key: &str, member: &str, how| Part { accessory_list: how, components: vec![crate::Component { number: member.into(), quantity: 1.0, ..Default::default() }], ..crate::accessory::new_list(key.into(), "Contacts") };
     let acc = |n: &str| Part { number: n.into(), accessory: true, ..Default::default() };
     let refs = vec!["LIST.1".to_string(), "LIST.2".to_string()];
     let main = Part { number: "M".into(), accessories: refs.clone(), required_accessories: refs, ..Default::default() };

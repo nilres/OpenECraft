@@ -3006,6 +3006,9 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         if let Some(device) = device {
             out["accessories"] = json!(super::devices::accessories_added(prj, &device, &[]));
             out["offered_accessories"] = json!(super::devices::offered(prj, &db, &device));
+            if let Some(open) = super::devices::open_module_positions(prj, &db, &device) {
+                out["open_module_parts"] = open;
+            }
             out["tag"] = json!(device);
         }
         return Ok(out);

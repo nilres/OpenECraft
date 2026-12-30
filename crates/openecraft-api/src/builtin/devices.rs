@@ -370,6 +370,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: add_accessories,
     },
     CtxSpec {
+        name: "distribute_module",
+        help: tr_const!("Gives the devices nested in the device of a module (-A1-K1 in -A1) the parts the module has for them, and lists what stays open; the bill of materials counts these parts with the module"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            optional("replace", Kind::Bool, tr_const!("A device with another part gets the part of the module in its place (default: it keeps what it has)")),
+        ],
+        run: distribute_module,
+    },
+    CtxSpec {
+        name: "set_part_components",
+        help: tr_const!("Sets the parts a part of the project is assembled from; one with the tag of a device makes it a module: placing it gives the device of that tag within the module this part"),
+        params: &[
+            param("part", Kind::Str, tr_const!("Part number")),
+            param("components", Kind::List, tr_const!("All of them: part numbers or objects with part, quantity (default 1) and tag (the device within the module, e.g. -K1); empty: none")),
+        ],
+        run: set_part_components,
+    },
+    CtxSpec {
         name: "list_accessory_lists",
         help: tr_const!("Lists the shared accessory lists of the project: key, name, whether a list is inserted complete, its accessories with their quantities and the parts that use it"),
         params: &[],
@@ -880,7 +898,7 @@ fn set_accessory_list(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             None => 1,
             Some(c) => c.as_u64().filter(|c| (1..=9999).contains(c)).ok_or_else(malformed)?,
         };
-        Ok(parts::Component { number: number.to_string(), quantity: count as f32 })
+        Ok(parts::Component { number: number.to_string(), quantity: count as f32, ..Default::default() })
     };
     let given = a.value("parts").map(|v| v.as_array().ok_or_else(malformed)?.iter().map(position).collect::<Result<Vec<_>, String>>()).transpose()?;
     let edit = parts::ListEdit { name: a.str("name").map(String::from), parts: given, complete: a.value("complete").and_then(Value::as_bool) };
@@ -947,6 +965,83 @@ fn add_accessories(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     let added = parts::add_required_accessories(prj, &accessory_db(), tag, None);
     Ok(json!({ "tag": tag, "added": added }))
+    })
+}
+
+/// Whether a device is drawn, in the device list or has data.
+fn device_there(prj: &Project) -> impl Fn(&str) -> bool {
+    let tags: std::collections::BTreeSet<String> = prj.all_tags().into_iter().chain(prj.devices.keys().cloned()).collect();
+    move |tag| tags.contains(tag)
+}
+
+/// The positions of the modules of device `tag` its nested devices do not fill, with the reason.
+fn module_gaps(prj: &Project, db: &PartsDb, tag: &str) -> Vec<Value> {
+    let reason = |r| match r {
+        parts::GapReason::NoDevice => "no_device",
+        parts::GapReason::NoPart => "no_part",
+        parts::GapReason::OtherPart => "other_part",
+    };
+    parts::module_gaps(prj, Some(db), tag, &device_there(prj)).into_iter().map(|g| json!({ "tag": g.at.tag, "part": g.at.number, "count": g.at.count, "reason": reason(g.reason) })).collect()
+}
+
+/// What placing a module leaves open, for a part that is one.
+pub(super) fn open_module_positions(prj: &Project, db: &PartsDb, tag: &str) -> Option<Value> {
+    Some(module_gaps(prj, db, tag)).filter(|g| !g.is_empty()).map(Value::from)
+}
+
+fn distribute_module(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    ctx.edit(|prj| {
+        check_device(prj, tag)?;
+        let db = accessory_db();
+        if parts::device_module_positions(prj, Some(&db), tag).is_empty() {
+            return Err(tr_fmt!("{} has no part with parts for devices in it", tag));
+        }
+        let there = device_there(prj);
+        let done = parts::distribute_module(prj, &db, tag, a.flag("replace"), &there);
+        let assigned: Vec<Value> = done.iter().map(|p| json!({ "tag": p.tag, "part": p.number, "count": p.count })).collect();
+        Ok(json!({ "tag": tag, "assigned": assigned, "open": module_gaps(prj, &db, tag) }))
+    })
+}
+
+fn set_part_components(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    let malformed = || tr("The components of a part are part numbers or objects with part, quantity and tag").to_string();
+    let component = |v: &Value| -> Result<parts::Component, String> {
+        let part = v.as_str().or_else(|| v["part"].as_str()).map(str::trim).filter(|n| !n.is_empty()).ok_or_else(malformed)?;
+        let quantity = match v.get("quantity") {
+            None => 1.0,
+            Some(q) => q.as_f64().filter(|q| *q > 0.0 && *q <= 100_000.0).ok_or_else(malformed)? as f32,
+        };
+        let tag = match v.get("tag") {
+            None => "",
+            Some(t) => t.as_str().ok_or_else(malformed)?.trim(),
+        };
+        if !tag.is_empty() {
+            ops::check_tag(tag)?;
+            if !tag.starts_with('-') {
+                return Err(tr_fmt!("The tag of a device within a module starts with a dash: {}", tag));
+            }
+        }
+        Ok(parts::Component { number: part.to_string(), quantity, tag: tag.to_string() })
+    };
+    let components = a.value("components").and_then(Value::as_array).ok_or_else(malformed)?.iter().map(component).collect::<Result<Vec<_>, String>>()?;
+    ctx.edit(|prj| {
+        let db = accessory_db();
+        if !prj.parts.iter().any(|p| p.number == number) {
+            return Err(unknown_part(Some(prj), number, None));
+        }
+        for c in &components {
+            if parts::find_part(prj, Some(&db), &c.number).is_none() {
+                return Err(unknown_part(Some(prj), &c.number, None));
+            }
+        }
+        parts::part_to_edit(prj, number).expect("checked above").components = components;
+        // The components come into the project with their part.
+        parts::ensure_in_project(prj, &db, number);
+        let own = parts::project_part(prj, number);
+        let list: Vec<Value> = own.iter().flat_map(|p| &p.components).map(|c| json!({ "part": c.number, "quantity": c.quantity, "tag": c.tag })).collect();
+        Ok(json!({ "part": number, "components": list }))
     })
 }
 

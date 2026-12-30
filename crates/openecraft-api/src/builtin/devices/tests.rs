@@ -737,11 +737,11 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
         number: "T.K1".into(),
         functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2"), FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::No, "23 24"), FunctionTemplate::new(FnKind::Nc, "31 32")],
         accessories: vec!["T.AUX".into()],
-        components: vec![Component { number: "T.BODY".into(), quantity: 1.0 }, Component { number: "T.SCREW".into(), quantity: 4.0 }],
+        components: vec![Component { number: "T.BODY".into(), quantity: 1.0, ..Default::default() }, Component { number: "T.SCREW".into(), quantity: 4.0, ..Default::default() }],
         ..Default::default()
     };
     let aux = Part { number: "T.AUX".into(), accessory: true, functions: vec![FunctionTemplate::new(FnKind::No, "53 54")], ..Default::default() };
-    let body = Part { number: "T.BODY".into(), components: vec![Component { number: "T.SCREW".into(), quantity: 2.0 }], ..Default::default() };
+    let body = Part { number: "T.BODY".into(), components: vec![Component { number: "T.SCREW".into(), quantity: 2.0, ..Default::default() }], ..Default::default() };
     let screw = Part { number: "T.SCREW".into(), ..Default::default() };
     prj.parts.extend([main, aux, body, screw]);
     let sym = |id: u64, sym: &str, x: f32| SymbolInst { id, sym: sym.into(), tag: "-K1".into(), pos: openecraft_core::geom::p(x, 50.0), ..Default::default() };
@@ -802,11 +802,11 @@ fn a_main_part_with_its_required_accessory_and_assembly_fills_the_functions_by_t
         functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2"), FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22")],
         accessories: vec!["T.AUX".into()],
         required_accessories: vec!["T.AUX".into()],
-        components: vec![Component { number: "T.BODY".into(), quantity: 1.0 }],
+        components: vec![Component { number: "T.BODY".into(), quantity: 1.0, ..Default::default() }],
         ..Default::default()
     };
     let aux = Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K1".into()], functions: vec![FunctionTemplate::new(FnKind::No, "53 54")], ..Default::default() };
-    let body = Part { number: "T.BODY".into(), components: vec![Component { number: "T.SCREW".into(), quantity: 2.0 }], ..Default::default() };
+    let body = Part { number: "T.BODY".into(), components: vec![Component { number: "T.SCREW".into(), quantity: 2.0, ..Default::default() }], ..Default::default() };
     prj.parts.extend([main, aux, body, Part { number: "T.SCREW".into(), ..Default::default() }]);
     let sym = |id: u64, sym: &str, x: f32| SymbolInst { id, sym: sym.into(), tag: "-K1".into(), pos: openecraft_core::geom::p(x, 50.0), ..Default::default() };
     let id: Vec<u64> = (0..3).map(|_| prj.new_id()).collect();
@@ -1694,4 +1694,40 @@ fn a_part_of_the_project_is_deleted_only_when_nothing_uses_it() {
     let used = prj.devices.iter().find_map(|(_, d)| d.parts.first()).unwrap().number.clone();
     assert!(refused(&p, &prj, "delete_project_part", json!({ "part": used })).contains("still used"));
     assert!(refused(&p, &prj, "delete_project_part", json!({ "part": "own.1" })).contains("not in the project"));
+}
+
+/// Roadmap F04.13: a part becomes a module, placing it names what its macro lacks, and an existing device is filled.
+#[test]
+fn a_module_gives_its_devices_their_parts() {
+    use openecraft_core::parts::Part;
+    let mut s = new_session();
+    s.project_mut().unwrap().parts.extend(["T.M", "T.K", "T.Q", "T.O"].map(|n| Part { number: n.into(), ..Default::default() }));
+    let set = |s: &mut Session, components: Value| run(s, "set_part_components", json!({ "part": "T.M", "components": components }));
+    for wrong in [json!([{ "part": "T.K", "tag": "=A-K1" }]), json!([{ "part": "T.K", "quantity": 0 }]), json!(["T.NONE"]), json!([5])] {
+        assert!(set(&mut s, wrong.clone()).is_err(), "{wrong}");
+    }
+    let made = set(&mut s, json!([{ "part": "T.K", "tag": "-K1" }, { "part": "T.Q", "tag": "-Q1", "quantity": 2 }, "T.O"])).unwrap();
+    assert_eq!(made["components"][1], json!({ "part": "T.Q", "quantity": 2.0, "tag": "-Q1" }));
+    assert!(run(&mut s, "distribute_module", json!({ "tag": "-A1" })).is_err(), "no such device");
+
+    let macro_of = |tags: &[&str]| {
+        let symbols: Vec<Value> = tags.iter().enumerate().map(|(i, t)| json!({ "id": i + 1, "sym": "coil", "tag": t, "pos": { "x": 20.0 * i as f32, "y": 0.0 } })).collect();
+        json!({ "name": "T.M", "clip": { "symbols": symbols } }).to_string()
+    };
+    run(&mut s, "set_part_macro", json!({ "part": "T.M", "macro": macro_of(&["-A1", "-A1-K1"]) })).unwrap();
+    let page = s.project().unwrap().pages[0].id.to_string();
+    let placed = run(&mut s, "place_part", json!({ "page": page, "part": "T.M", "x": 100, "y": 100 })).unwrap();
+    assert_eq!((&placed["tag"], &placed["open_module_parts"]), (&json!("-A1"), &json!([{ "tag": "-A1-Q1", "part": "T.Q", "count": 2, "reason": "no_device" }])));
+    assert_eq!(s.project().unwrap().devices["-A1-K1"].parts[0].number, "T.K");
+
+    // A device that comes later gets its part, one with a part of its own only when that is asked for.
+    s.project_mut().unwrap().devices.entry("-A1-Q1".into()).or_default().description = "Breaker".into();
+    let done = run(&mut s, "distribute_module", json!({ "tag": "-A1" })).unwrap();
+    assert_eq!((&done["assigned"], &done["open"]), (&json!([{ "tag": "-A1-Q1", "part": "T.Q", "count": 2 }]), &json!([])));
+    run(&mut s, "replace_part", json!({ "tag": "-A1-K1", "old": "T.K", "part": "T.O" })).unwrap();
+    let kept = run(&mut s, "distribute_module", json!({ "tag": "-A1" })).unwrap();
+    assert_eq!((&kept["assigned"], &kept["open"][0]["reason"]), (&json!([]), &json!("other_part")));
+    run(&mut s, "distribute_module", json!({ "tag": "-A1", "replace": true })).unwrap();
+    assert_eq!(s.project().unwrap().devices["-A1-K1"].parts.iter().map(|r| r.number.as_str()).collect::<Vec<_>>(), ["T.K"]);
+    assert!(run(&mut s, "distribute_module", json!({ "tag": "-A1-K1" })).is_err(), "its part is no module");
 }

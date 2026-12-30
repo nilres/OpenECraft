@@ -540,7 +540,7 @@ fn the_accessories_chosen_with_a_part_come_in_its_step() {
     let mut db = PartsDb::default();
     let numbers = |n: &[&str]| n.iter().map(|n| n.to_string()).collect::<Vec<_>>();
     db.upsert(Part { number: "T.M".into(), accessories: numbers(&["LIST.1", "T.C"]), ..Default::default() });
-    db.upsert(Part { components: ["T.A", "T.B"].map(|n| Component { number: n.into(), quantity: 1.0 }).to_vec(), ..accessory::new_list("LIST.1".into(), "Contacts") });
+    db.upsert(Part { components: ["T.A", "T.B"].map(|n| Component { number: n.into(), quantity: 1.0, ..Default::default() }).to_vec(), ..accessory::new_list("LIST.1".into(), "Contacts") });
     ["T.A", "T.B", "T.C"].into_iter().for_each(|n| db.upsert(Part { number: n.into(), accessory: true, ..Default::default() }));
     let tag = session.prj.all_tags().into_iter().next().unwrap();
     let had = session.prj.devices.get(&tag).map_or(0, |d| d.parts.len());

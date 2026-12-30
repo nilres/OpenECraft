@@ -1220,6 +1220,12 @@ lists them as `accessories`; `add_accessories` adds those a device still lacks; 
 `required_accessories` reports a part without one. `replace_part` and `replace_device_part`
 add those of the new part in the same way.
 
+A component of a part with a `tag` makes the part a module (roadmap F04.13): `set_part_components` sets the
+`components` of a part of the project (part numbers or objects with `part`, `quantity` and `tag`, the device within the
+module). `place_part` gives the devices of the module their parts and lists what its macro lacks as `open_module_parts`;
+`distribute_module` does it for a device that is there (`tag`; `replace` also where a device has another part) and gives
+`assigned` and `open`, each with its `reason` (`no_device`, `no_part`, `other_part`).
+
 `select_part` and `assign_part` of a base part take its variant whose `variant_rule` holds at the
 device (roadmap 4.4); `part` of the answer of `select_part` is the part taken. `select_variants` follows the rules
 again for one `tag` or every device and lists `changed` (`tag`, `old`, `part`) and `problems`.

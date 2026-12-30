@@ -1809,7 +1809,7 @@ fn bars_and_bus() -> Project {
         prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: number.into(), count: 1, ..Default::default() }], ..Default::default() });
         openecraft_core::properties::set(&mut prj, &Object::Device(tag.to_string()), openecraft_core::knx::ADDRESS, address).unwrap();
     }
-    let components = vec![openecraft_core::parts::Component { number: "GEN.KNX-PS-320".into(), quantity: 2.0 }];
+    let components = vec![openecraft_core::parts::Component { number: "GEN.KNX-PS-320".into(), quantity: 2.0, ..Default::default() }];
     prj.parts.push(openecraft_core::parts::Part { number: "SET".into(), description: "Two in a set".into(), components, ..Default::default() });
     prj.devices.get_mut("-M1").unwrap().parts.push(PartRef { number: "SET".into(), count: 1, ..Default::default() });
     let page = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();

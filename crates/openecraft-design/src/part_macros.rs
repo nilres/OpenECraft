@@ -44,7 +44,10 @@ pub fn of_part(part: &Part) -> Option<Macro> {
         name_variant(&mut m, part);
     }
     for clip in clips(&mut m) {
-        let Some(first) = clip.symbols.iter().map(|s| &s.tag).find(|t| !t.is_empty()) else { continue };
+        let tags = || clip.symbols.iter().map(|s| &s.tag).filter(|t| !t.is_empty());
+        // The device of a module is the one its components are nested in.
+        let of_module = |t: &&String| part.components.iter().filter(|c| !c.tag.is_empty()).any(|c| tags().any(|x| x.strip_prefix(t.as_str()) == Some(c.tag.as_str())));
+        let Some(first) = tags().find(of_module).or_else(|| tags().next()) else { continue };
         if !clip.devices.values().any(|d| d.parts.iter().any(|r| r.number == part.number)) {
             clip.devices.entry(first.clone()).or_default().parts.insert(0, PartRef { number: part.number.clone(), count: 1, ..Default::default() });
         }
@@ -62,20 +65,25 @@ pub fn schematic(prj: &Project, db: &PartsDb, number: &str) -> Option<Macro> {
 }
 
 /// Gives a drawing of the macro of part `number` the record as the parts database has it, with its
-/// bases and components, and the required accessories its device lacks.
+/// bases and components, the required accessories its device lacks, and the devices nested in that of a module their parts.
 fn with_required(prj: &Project, db: &PartsDb, number: &str, clip: &mut Clip) {
     let known = |n: &str| prj.parts.iter().any(|p| p.number == n);
     // A project of its own: `prj` takes the clip only when it is placed.
     let mut own = Project { parts: prj.parts.clone(), ..Default::default() };
     own.parts.extend(std::mem::take(&mut clip.parts).into_iter().filter(|p| p.number != number && !known(&p.number)));
     parts::ensure_in_project(&mut own, db, number);
-    if parts::adds_required_accessories(prj) {
+    let required = parts::adds_required_accessories(prj);
+    let module = own.parts.iter().any(|p| p.components.iter().any(|c| !c.tag.is_empty()));
+    if required || module {
+        let holders: Vec<String> = clip.devices.iter().filter(|(_, d)| d.parts.iter().any(|r| r.number == number)).map(|(tag, _)| tag.clone()).collect();
         for (tag, d) in std::mem::take(&mut clip.devices) {
-            let has = d.parts.iter().any(|r| r.number == number);
-            own.devices.insert(tag.clone(), d);
-            if has {
-                parts::add_required_accessories(&mut own, db, &tag, None);
+            own.devices.insert(tag, d);
+        }
+        for tag in &holders {
+            if required {
+                parts::add_required_accessories(&mut own, db, tag, None);
             }
+            parts::distribute_module(&mut own, db, tag, true, &|t| clip.symbols.iter().any(|s| s.tag == t));
         }
         clip.devices = own.devices.iter().map(|(tag, d)| (tag.clone(), d.clone())).collect();
     }

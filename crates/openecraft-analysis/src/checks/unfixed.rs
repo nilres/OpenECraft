@@ -26,7 +26,7 @@ pub fn of(check: &str) -> &'static str {
         "busbars" | "duct_fill" | "separation" | "field_wiring" | "buildings" | "routing_3d" | "door_crossings" | "panel_manufacturing" | "panel_layout" => LAYOUT,
         "climate" | "temperature_rise" | "cable_sizing" | "short_circuit" | "assembly_ratings" | "busbar_ratings" | "loads" | "motor_rotation" | "emc" | "safety" | "ferrule_sizes" | "clamp_wires" | "terminal_clamps" | "installation" | "knx" | "grid_operator" | "lighting" | "emergency_lighting" | "daylight" => DESIGN,
         "wiring_marks" | "mounting_marks" => WORKSHOP,
-        "required_accessories" | "part_number_case" | "orphan_definition_point" | "page_numbers" | "interruption_directions" | "open_wire_ends" | "property_arrangements" => HERE,
+        "required_accessories" | "module_devices" | "part_number_case" | "orphan_definition_point" | "page_numbers" | "interruption_directions" | "open_wire_ends" | "property_arrangements" => HERE,
         _ => CHOICE,
     }
 }

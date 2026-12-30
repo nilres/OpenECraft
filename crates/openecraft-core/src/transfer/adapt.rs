@@ -292,11 +292,18 @@ impl Plan {
         // The stage still holds the devices and cables of the source's other pages: a new number
         // must name none of them, or the copy would take their data.
         let mut reserved: BTreeSet<String> = tags.iter().cloned().chain(used(to)).chain(used(from)).chain(wanted.values().cloned()).collect();
+        // The devices nested in one that gets a new number follow it, but for those with a tag of their own.
+        let free: BTreeSet<String> = tags.iter().filter(|t| !self.adapt.tags.contains_key(*t)).map(|t| wanted.get(t).unwrap_or(t).clone()).collect();
+        let mut nested = std::collections::HashMap::new();
+        crate::ops::renumber_nested(to, &free, |t| taken.contains(t), &taken, &mut reserved, &mut nested);
         let mut given: BTreeSet<String> = BTreeSet::new();
         let mut renames: Vec<(String, String)> = Vec::new();
         for tag in &tags {
             let want = wanted.get(tag).unwrap_or(tag);
-            let new = if !taken.contains(want) && !given.contains(want) {
+            let follows = nested.get(want).filter(|_| !self.adapt.tags.contains_key(tag)).filter(|n| !given.contains(*n));
+            let new = if let Some(follows) = follows {
+                follows.clone()
+            } else if !taken.contains(want) && !given.contains(want) {
                 want.clone()
             } else if self.adapt.tags.contains_key(tag) {
                 return Err(crate::error_kind::coded(crate::error_kind::ErrorKind::NameConflict, tr_fmt!("Device {} already exists", want)));

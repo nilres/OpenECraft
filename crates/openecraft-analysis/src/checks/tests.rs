@@ -358,6 +358,33 @@ fn with_a_missing_required_accessory(prj: &mut Project) {
     prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "ZZ.K".into(), id, ..Default::default() });
 }
 
+/// A module with a relay for a device that has no part, one that has another part and one that is not there.
+fn with_a_module_not_distributed(prj: &mut Project) {
+    use openecraft_core::parts::{Component, Part};
+    let of = |tag: &str| Component { number: "ZZ.R".into(), tag: tag.into(), ..Default::default() };
+    prj.parts.push(Part { number: "ZZ.M".into(), components: vec![of("-K1"), of("-K2"), of("-K3")], ..Default::default() });
+    prj.parts.extend(["ZZ.R", "ZZ.O"].map(|n| Part { number: n.into(), ..Default::default() }));
+    for (tag, number) in [("-ZZ1", "ZZ.M"), ("-ZZ1-K1", ""), ("-ZZ1-K2", "ZZ.O")] {
+        let id = prj.new_id();
+        let d = prj.devices.entry(tag.into()).or_default();
+        d.description = "Module".into();
+        d.parts.extend((!number.is_empty()).then(|| openecraft_core::model::PartRef { number: number.into(), count: 1, id, ..Default::default() }));
+    }
+}
+
+#[test]
+fn the_devices_of_a_module_need_the_parts_it_has_for_them() {
+    let mut prj = Project::default();
+    with_a_module_not_distributed(&mut prj);
+    let issues = check_module_devices(&prj, &Index::build(&prj));
+    assert_eq!(issues.iter().map(|i| i.message().to_string()).collect::<Vec<_>>(), [
+        "-ZZ1-K1: lacks the part ZZ.R of the module -ZZ1",
+        "-ZZ1-K2: has another part than ZZ.R of the module -ZZ1",
+        "-ZZ1: the module has the part ZZ.R for -ZZ1-K3, which is not in the project",
+    ]);
+    assert_eq!(issues.iter().map(|i| i.fix.is_some()).collect::<Vec<_>>(), [true, false, false], "a part somebody chose is not replaced");
+}
+
 /// A circuit breaker in the device list alone (roadmap 2.16).
 fn with_a_breaker_without_a_symbol(prj: &mut Project) {
     let part = openecraft_core::model::PartRef { number: "GEN.MPS-2.5-4A".into(), count: 1, ..Default::default() };
@@ -525,6 +552,7 @@ fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edi
     let cases: Vec<Case> = vec![
         ("accessories", demo_project, vec![with_a_loose_accessory, with_the_placeholder_defined]),
         ("required_accessories", demo_project, vec![with_a_missing_required_accessory]),
+        ("module_devices", demo_project, vec![with_a_module_not_distributed]),
         ("main_functions", demo_project, vec![with_a_breaker_without_a_symbol, with_its_symbol_placed, with_its_symbol_switched_off]),
         ("busbars", || example("building_services").unwrap(), vec![with_busbars_apart]),
         ("potentials", demo_project, vec![with_a_potential_defined_twice]),
@@ -569,6 +597,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "jumpered_open_points" => open_points(prj, &an.netlist, true),
         "accessories" => check_accessories(prj, &an.index),
         "required_accessories" => check_required_accessories(prj, &an.index),
+        "module_devices" => check_module_devices(prj, &an.index),
         "main_functions" => check_main_functions(prj, &an.index),
         "busbars" => openecraft_core::panel::busbars::problems(prj, &an.netlist),
         "potentials" => check_potentials(prj, &an.netlist, &an.open),
@@ -754,6 +783,7 @@ fn odd_demo() -> Project {
     // Two phases exchanged at a motor.
     odd.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.tag == "-M1").expect("the motor -M1").pins.swap(0, 1);
     with_a_missing_required_accessory(&mut odd);
+    with_a_module_not_distributed(&mut odd);
     with_a_strict_rule_set(&mut odd);
     with_a_clamp_for_thick_wires(&mut odd);
     odd
@@ -1841,11 +1871,11 @@ fn a_part_without_its_required_accessory_is_reported() {
     assert!(report(&prj).is_empty());
     // Of a list to choose from any one, reported by the name of the list (roadmap F13.4).
     let mut list = openecraft_core::parts::accessory::new_list("LIST.1".into(), "Contacts");
-    list.components.push(openecraft_core::parts::Component { number: "ZZ.OTHER".into(), quantity: 1.0 });
+    list.components.push(openecraft_core::parts::Component { number: "ZZ.OTHER".into(), quantity: 1.0, ..Default::default() });
     prj.parts.push(list);
     prj.parts.iter_mut().find(|p| p.number == "ZZ.K").unwrap().required_accessories = vec!["LIST.1".into()];
     assert_eq!(report(&prj), ["-ZZ-K1: part ZZ.K lacks an accessory of the list Contacts"]);
-    prj.parts.last_mut().unwrap().components.push(openecraft_core::parts::Component { number: "ZZ.AUX".into(), quantity: 1.0 });
+    prj.parts.last_mut().unwrap().components.push(openecraft_core::parts::Component { number: "ZZ.AUX".into(), quantity: 1.0, ..Default::default() });
     assert!(report(&prj).is_empty());
 }
 
@@ -1858,7 +1888,7 @@ fn an_assembly_that_contains_itself_is_reported() {
     let check = builtin().into_iter().find(|c| c.name == "assembly_cycle").unwrap();
     let report = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(Issue::message).collect::<Vec<_>>();
     assert!(report(&prj).is_empty(), "{:?}", report(&prj));
-    let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0 }], ..Default::default() };
+    let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0, ..Default::default() }], ..Default::default() };
     prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.B", "ZZ.A"), part("ZZ.LEAD", "ZZ.A")]);
     assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
 }
@@ -1890,7 +1920,7 @@ fn an_assembly_that_contains_itself_through_the_base_of_a_variant_is_reported() 
     let mut prj = demo_project();
     let check = builtin().into_iter().find(|c| c.name == "assembly_cycle").unwrap();
     let report = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(Issue::message).collect::<Vec<_>>();
-    let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0 }], ..Default::default() };
+    let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0, ..Default::default() }], ..Default::default() };
     prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.C", "ZZ.A"), Part { number: "ZZ.B".into(), variant_of: "ZZ.C".into(), ..Default::default() }]);
     assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
 }

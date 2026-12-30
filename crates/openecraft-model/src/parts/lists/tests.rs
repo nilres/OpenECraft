@@ -5,7 +5,7 @@ fn acc(number: &str) -> Part {
 }
 
 fn component(number: &str, quantity: f32) -> Component {
-    Component { number: number.into(), quantity }
+    Component { number: number.into(), quantity, ..Default::default() }
 }
 
 /// Two main parts that require the same list, which holds two of `A`.

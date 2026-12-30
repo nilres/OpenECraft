@@ -1280,6 +1280,12 @@ les liste dans `accessories` ; `add_accessories` ajoute ceux qui manquent encore
 appareil ; la vérification `required_accessories` signale un article sans l'un d'eux.
 `replace_part` et `replace_device_part` ajoutent de même ceux du nouvel article.
 
+Un composant d'un article avec un `tag` fait de l'article un module (feuille de route F04.13) : `set_part_components`
+définit les `components` d'un article du projet (numéros d'article ou objets avec `part`, `quantity` et `tag`, l'appareil
+dans le module). `place_part` donne leurs articles aux appareils du module et liste ce qui manque à sa macro dans
+`open_module_parts` ; `distribute_module` le fait pour un appareil déjà là (`tag` ; avec `replace` aussi là où un appareil
+a un autre article) et donne `assigned` et `open`, avec leur `reason` (`no_device`, `no_part`, `other_part`).
+
 `select_part` et `assign_part` d'un article de base prennent sa variante dont la `variant_rule` s'applique à
 l'appareil (feuille de route 4.4) ; `part` de la réponse de `select_part` est l'article pris. `select_variants` suit à
 nouveau les règles pour un `tag` ou tous les appareils et liste `changed` (`tag`, `old`, `part`) et `problems`.

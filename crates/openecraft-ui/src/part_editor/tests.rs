@@ -525,6 +525,27 @@ fn the_graphics_tab_sets_the_default_symbol_variant_and_removes_others() {
     assert_eq!((part.eplan_variants.len(), part.eplan_choices.removed.contains("first")), (1, true));
 }
 
+#[test]
+fn the_tag_of_a_device_of_a_module_gets_its_dash() {
+    assert_eq!(["K1", " -K1 ", "--F1-X2", "K 1:2|", "", "-"].map(module_tag), ["-K1", "-K1", "-F1-X2", "-K12", "", ""]);
+}
+
+/// The tag typed at a component is kept as it is typed and gets its dash when the field is left.
+#[test]
+fn a_component_takes_the_tag_typed_for_its_device() {
+    let mut typist = Typist::new("", "");
+    typist.state.tab = PartTab::Accessories;
+    typist.part.components = vec![Component { number: "T.K".into(), quantity: 2.0, tag: "-Q1".into() }];
+    typist.enter("-Q1");
+    for (typed, expected) in [("K", "K"), ("1", "K1")] {
+        typist.frame(vec![egui::Event::Text(typed.into())]);
+        assert_eq!(typist.part.components[0].tag, expected);
+    }
+    typist.click(egui::pos2(990.0, 1190.0));
+    typist.frame(Vec::new());
+    assert_eq!(typist.part.components, [Component { number: "T.K".into(), quantity: 2.0, tag: "-K1".into() }]);
+}
+
 /// A drawing with two blocks of the size 10 × 20 and 20 × 20 side by side.
 const TWO_VIEWS: &str = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nFRONT\n10\n0\n20\n0\n0\nLINE\n10\n0\n20\n0\n11\n10\n21\n20\n0\nENDBLK\n0\nBLOCK\n2\nLEFT\n10\n0\n20\n0\n0\nLINE\n10\n0\n20\n0\n11\n20\n21\n20\n0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\nFRONT\n10\n0\n20\n0\n0\nINSERT\n2\nLEFT\n10\n30\n20\n0\n0\nENDSEC\n0\nEOF\n";
 
