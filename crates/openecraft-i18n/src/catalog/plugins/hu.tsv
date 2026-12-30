@@ -534,8 +534,6 @@ Identifier, e.g. A1 or CAB1	Azonosító, pl. A1 vagy CAB1
 Ids of interruption points	Megszakítási pontok azonosítói
 Ids of page items	Oldalelemek azonosítói
 Ids of symbols and connection symbols (default: all symbols of the page)	Szimbólumok és kapcsolati szimbólumok azonosítói (alapértelmezés: a lap minden szimbóluma)
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	Azoknak a kábelcsatornáknak és fektetési utaknak az azonosítói, amelyeken sorban áthalad, és a használandó ajtóátvezetéseké, vesszővel elválasztva
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	Az elkerülendő kábelcsatornák, fektetési utak és ajtóátvezetések azonosítói, vesszővel elválasztva
 Ids of the kept content (default: all of it)	A megőrzött tartalom azonosítói (alapértelmezés: az összes)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	A mezőnek elérendő megvilágítás a munkasíkon lx-ben; megadás nélkül: amit a helyiség előír
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	A kinti megvilágítás, amelyet egy év nappali óráinak fele elér, lx-ben; 0: nem ismert

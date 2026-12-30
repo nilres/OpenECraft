@@ -21,6 +21,7 @@ Add language	Lisää kieli
 Add marked parts to the parts database ({})	Lisää merkityt osat osatietokantaan ({})
 Add restricted area	Lisää kielletty alue
 Add to the parts database	Lisää osatietokantaan
+Added or changed by you	Itse lisätty tai muutettu
 Adds the macros of the file to the macro library	Lisää tiedoston makrot makrokirjastoon
 After a successful connection test, save the token securely for OpenECraft and MCP under this Windows user.	Tallenna tunniste onnistuneen yhteystestin jälkeen turvallisesti OpenECraftille ja MCP:lle tämän Windows-käyttäjän tietoihin.
 All parts are up to date	Kaikki osat ovat ajan tasalla
@@ -31,6 +32,7 @@ Areas of the enclosure kept free of devices (placing) or of cutouts and holes (c
 Assume Windows trackpad	Oleta Windows-kosketuslevy
 Can be mounted directly on the wall or ceiling of a room, without a rail	Voidaan asentaa suoraan tilan seinään tai kattoon ilman asennuskiskoa
 Cannot write {} to the storage of the browser	Kohdetta {} ei voida kirjoittaa selaimen tallennustilaan
+Change {}	Muuta {}
 Check the parts database for updates	Tarkista osatietokannan päivitykset
 Checking for part updates…	Tarkistetaan osien päivityksiä…
 Clearance front	Etäisyys edessä
@@ -51,6 +53,7 @@ Could not save the screenshot: {}	Kuvakaappausta ei voitu tallentaa: {}
 Create from the 3D model	Luo 3D-mallista
 Cut-out	Aukko
 Datasheet (URL)	Tietolehti (URL)
+Delete {}	Poista {}
 Deleted catalog {}	Luettelo {} poistettiin
 Deleted part {}	Osa {} poistettu
 Deleted user {}	Käyttäjä {} poistettiin
@@ -63,6 +66,7 @@ Downloaded {} ({} bytes)	{} ladattiin ({} tavua)
 Downloading parts…	Ladataan osia…
 Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	Sijoita vetämällä kaaviosivulle, kotelo myös kohtaan Kotelot ja tilat
 Draws the edges of the 3D model that are visible from the front	Piirtää 3D-mallin edestä näkyvät reunat
+Drop every added, changed and deleted entry?	Hylätäänkö kaikki lisätyt, muutetut ja poistetut merkinnät?
 EPLAN numbers	EPLAN-numerot
 EPLAN product groups	EPLAN-tuoteryhmät
 Expected result (optional)	Odotettu tulos (valinnainen)
@@ -87,6 +91,7 @@ Import PNG / JPG…	Tuo PNG / JPG…
 Import STL / OBJ / STEP / IGES / IFC / JT…	Tuo STL / OBJ / STEP / IGES / IFC / JT…
 Import SVG / DXF…	Tuo SVG / DXF…
 Import its model…	Tuo sen malli…
+Imports enter the long name (Siemens) for the short name (SIE) as manufacturer and supplier, the export to EPLAN writes the short name. Stored parts are not rewritten.	Tuonnit kirjoittavat lyhyen nimen (SIE) sijaan pitkän nimen (Siemens) valmistajaksi ja toimittajaksi, vienti EPLANiin kirjoittaa lyhyen nimen. Tallennettuja osia ei kirjoiteta uudelleen.
 In the door in front of the part when it is mounted on the mounting plate	Ovessa osan edessä, kun se on asennettu asennuslevylle
 In the door, when they differ from the cutouts	Ovessa, kun ne poikkeavat aukoista
 Insert the list complete	Lisää luettelo kokonaan
@@ -105,6 +110,7 @@ Loading favorites…	Ladataan suosikkeja…
 Loading the history…	Ladataan historiaa…
 Loading users…	Ladataan käyttäjiä…
 Loading {}…	Ladataan {}…
+Long name	Pitkä nimi
 Makes it the main function, which is placed when no variant is chosen	Tekee siitä päätoiminnon, joka sijoitetaan, kun varianttia ei ole valittu
 Mark for adding to the parts database	Merkitse lisättäväksi osatietokantaan
 Max. mm²	Enint. mm²
@@ -153,6 +159,7 @@ Report copied. Keep it to submit on GitHub when you are online.	Raportti kopioit
 Report copied. Paste it into the GitHub issue form and submit it there.	Raportti kopioitu. Liitä se GitHubin issue-lomakkeeseen ja lähetä se siellä.
 Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	Virheestä ilmoittaminen avaa GitHubin selaimessasi lomakkeessa näkyvillä tiedoilla; sitä ennen ei lähetetä mitään.
 Reports are public. A GitHub account is needed to submit them.	Raportit ovat julkisia. Niiden lähettämiseen tarvitaan GitHub-tili.
+Restore the built-in entries	Palauta sisäänrakennetut merkinnät
 Restricted areas: {}	Kielletyt alueet: {}
 Retake screenshot	Ota kuvakaappaus uudelleen
 Review your report on GitHub and submit it there.	Tarkista raporttisi GitHubissa ja lähetä se siellä.
@@ -176,6 +183,7 @@ Select a part to see its details.	Valitse osa nähdäksesi sen tiedot.
 Select a row, then click into the view to place it.	Valitse rivi ja napsauta sitten näkymää sijoittaaksesi sen.
 Server revision	Palvelimen revisio
 Set as default	Aseta oletukseksi
+Short name	Lyhyt nimi
 Show everything (Home)	Näytä kaikki (Home)
 Signing out…	Kirjaudutaan ulos…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Kirjautuu Cloudflare Access-palvelulla verkkoselaimessa ja tallentaa kirjautumisen tälle Windows-käyttäjälle; OpenECraft, komentorivi ja MCP käyttävät sitä. Uloskirjautuminen poistaa sen.
@@ -199,6 +207,7 @@ The base part, whose file keeps this part with only what differs. Where a field 
 The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	Piirustus ({} × {} mm) poikkeaa asennustiedoista ({} × {} mm); se venytetään asennustietoihin.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	Editori muodostaa yhteyden vain määrittämiisi palvelimiin: osapalvelimet, projektipalvelimet, EPLAN Data Portal ja Autodesk Vault saavat pyyntösi, kirjautumisesi ja sen, mitä tallennat niihin. Niiden ylläpitäjillä on omat tietosuojaselosteensa.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Valmistajan tiedosto, jossa on valaisimen joka suuntaan lähettämä valo; valaistuslaskenta käyttää sitä
+The long name is missing.	Pitkä nimi puuttuu.
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Malli ({} × {} × {}) poikkeaa asennustiedoista ({} × {} × {}); se venytetään asennustietojen mukaiseksi.
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	Ainoa poikkeus on esiasetettu osapalvelin: OpenECraft-projektin julkinen osapalvelin, https://parts-server.openecraft.org, vastaanottaa pyyntösi ja laitteesi IP-osoitteen, kun ohjelma muodostaa siihen yhteyden. Anna toisen osapalvelimen osoite käyttääksesi sitä sen sijaan.
 The part does not work without it: selecting the part for a device adds it, and the project check reports a device that lacks it	Osa ei toimi ilman sitä: osan valitseminen laitteelle lisää sen, ja projektin tarkistus ilmoittaa laitteesta, jolta se puuttuu
@@ -208,10 +217,12 @@ The parts server has no library {} yet	Osapalvelimella ei ole vielä kirjastoa {
 The project does not have this symbol yet: place the variant first	Projektissa ei vielä ole tätä symbolia: sijoita variantti ensin
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	Raportissa on versio, järjestelmä ja avoimen projektin sisältämien kohteiden määrät, mutta ei projektin sisältöä. Tarkista tiedot ennen niiden jakamista.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Kuvakaappausta ei liitetä itsestään: kopioi tai tallenna se ja lisää se sitten GitHubin issue-lomakkeeseen.
+The short name is missing.	Lyhyt nimi puuttuu.
 The successor is not in this parts list	Seuraaja ei ole tässä osaluettelossa
 The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	Osan EPLAN-makron symbolit. Tässä asetettu tai poistettu säilyy, kun osa tuodaan uudelleen.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Verkkoeditori ei aseta evästeitä. Se säilyttää asetuksesi ja työsi palauttamiseen tarvittavat tiedot selaimesi tallennustilassa; selaimen sivustotietojen tyhjentäminen poistaa ne.
 This part is an accessory	Tämä osa on lisävaruste
+This short name is already that of {}.	Tämä lyhyt nimi on jo käytössä: {}.
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	Päivitysten löytämiseksi OpenECraft kysyy käynnistyessään GitHubilta uusinta julkaisua, ellet poista tätä käytöstä asetuksista; GitHub saa tietokoneesi IP-osoitteen.
 Top group	Pääryhmä
 Top group {}, product group {}, subgroup {}	Pääryhmä {}, tuoteryhmä {}, alaryhmä {}

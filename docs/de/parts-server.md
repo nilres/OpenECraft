@@ -507,7 +507,7 @@ gemeinsamen Artikelserver stellen. OpenECraft steht in keiner Verbindung zu EPLA
   und die Aktualisierungsprüfung sie in einer Anfrage laden. Die Aktualisierungsprüfung
   vergleicht nur die Artikel, die aus dem Portal kamen; eine einzelne Artikelnummer wird
   durch eine exakte Suche gefunden.
-- Hersteller werden nach ihrem Kurznamen gefiltert, Produktgruppen nach der ID des
+- Hersteller werden nach ihrem Kurznamen gefiltert (`SIE`; ein bekannter erscheint als `Siemens`), Produktgruppen nach der ID des
   EPLAN-Katalogeintrags: (Produktobergruppe + 1) · 10⁸ + (Produktgruppe + 1) · 10⁴ +
   (Untergruppe + 1), z. B. `200050000` für Elektrotechnik / Stecker.
 - Gehäuse (Produktgruppe *Enclosure*) kommen ohne Abmessungen aus dem Portal: Ihre
