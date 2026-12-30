@@ -425,6 +425,13 @@ impl Default for Component {
     }
 }
 
+impl Component {
+    /// The same component as the part of the device `tag` of the module.
+    pub fn with_tag(self, tag: String) -> Self {
+        Component { tag, ..self }
+    }
+}
+
 /// `NUM:2|NUM2:1` (quantity 1 may be left out); the part of a device of a module with its tag: `NUM:2@-K1`.
 pub fn components_to_text(c: &[Component]) -> String {
     let count = |c: &Component| if c.quantity == 1.0 { c.number.clone() } else { format!("{}:{}", c.number, c.quantity) };
