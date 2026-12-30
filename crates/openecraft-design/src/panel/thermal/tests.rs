@@ -190,3 +190,16 @@ fn the_layout_check_reports_unequal_halves_by_its_limit() {
     let text = found(&low).unwrap().message;
     assert!(text.contains("move devices up") && text.ends_with("no power loss data: -A1"), "{text}");
 }
+
+#[test]
+fn the_halves_are_compared_with_the_simultaneity_factors() {
+    use crate::properties::{set, Object};
+    let mut prj = halves(100.0, 600.0);
+    let t2 = Object::Device("-T2".into());
+    set(&mut prj, &t2, "device.simultaneity_factor", "0.5").unwrap();
+    let b = balance_of(&prj);
+    assert_eq!((b.upper, b.lower, b.state(25.0)), (40.0, 20.0, BalanceState::Unequal));
+    set(&mut prj, &t2, "device.simultaneity_factor", "2").unwrap();
+    let b = balance_of(&prj);
+    assert_eq!((b.lower, b.state(25.0), b.bad_factors), (40.0, BalanceState::NotVerified, vec!["-T2".to_string()]));
+}

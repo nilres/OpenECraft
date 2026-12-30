@@ -574,14 +574,25 @@ IEC/TR 60890, in den Gehäuseeigenschaften: Verlustleistung der platzierten
 Betriebsmittel aus den Montage- oder technischen Daten ihrer Artikel (`Power loss: 7.5 W`), oder die
 *Verlustleistung* in den Eigenschaften des einzelnen Betriebsmittels (z. B. ein Netzteil mit
 halber Last), jede Klemme einer Leiste einmal, in dem Gehäuse, in dem sie platziert ist, plus eine
-zusätzliche Verlustleistung, wirksame Oberfläche nach Aufstellungsart (einzeln, in
+zusätzliche Verlustleistung (die der Betriebsmittel mal dem Gleichzeitigkeitsfaktor, siehe unten), wirksame Oberfläche nach Aufstellungsart (einzeln, in
 einer Reihe, frei stehend, an der Wand, mit abgedecktem Dach), Werkstoff
 (Wärmedurchgangskoeffizient), Umgebungs- und zulässige Innentemperatur
 → Innentemperatur, Luftleistung des Filterlüfters (korrigiert um die Höhe des
 Aufstellorts), Luft/Luft-Wärmetauscher (W/K, wenn die Schutzart erhalten bleiben muss)
 oder Leistung des Kühlgeräts, Heizleistung, die das Innere auch über dem Taupunkt der
 Umgebungsluft hält (relative Luftfeuchte); Auswertung *Gehäuseklimatisierung*, die
-Prüfung warnt, wenn Kühlung nötig ist. Das Feld *Kühlungsabschätzung (IEC 60890)*
+Prüfung warnt, wenn Kühlung nötig ist.
+
+Die Betriebsmittel eines Gehäuses laufen selten alle zugleich: *Gleichzeitigkeitsfaktor* in den
+Gehäuseeigenschaften (`enclosure_climate --enclosure +CAB1 --simultaneity 0.75`) ist der Anteil
+der Verlustleistung, den sie gleichzeitig abgeben, und ein Betriebsmittel kann in der Eigenschaft
+*Gleichzeitigkeitsfaktor* einen eigenen haben (0 bis 1). Die Auswertung nennt auch die
+Verlustleistung mit allen Betriebsmitteln eingeschaltet. Einen Faktor, der keine Zahl von 0 bis 1
+ist, meldet die Prüfung, und das Betriebsmittel zählt mit seiner ganzen Verlustleistung. Die
+zusätzliche Verlustleistung, die warme Luft über einem Betriebsmittel in der Wärmekarte und der
+Erwärmungsnachweis werden nicht verringert.
+
+Das Feld *Kühlungsabschätzung (IEC 60890)*
 legt Lüfter und Kühlgeräte mit einer linearen Wärmebilanz aus; es ist nicht der
 Nachweis der Erwärmung nach IEC 61439-1, 10.10.
 Diesen führt das Feld *Erwärmungsnachweis (IEC 61439-1)* daneben, mit den waagerechten

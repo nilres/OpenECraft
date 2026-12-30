@@ -293,3 +293,48 @@ fn losses_of_the_catalog_and_of_defaults() {
     let (rated, loaded) = total(&prj);
     assert!(close(rated, 69.0, 1e-4) && close(loaded, 0.64 * 21.0 + 48.0, 1e-4), "{rated} {loaded}");
 }
+
+/// The enclosure's factor counts for the devices without their own, only in the cooling estimate.
+#[test]
+fn simultaneity_reduces_the_cooling_estimate_only() {
+    use crate::climate::calculate;
+    use crate::properties::{set, Object};
+    let mut prj = board("");
+    let before = verify(&prj, &prj.layout.enclosures[0]);
+    let all_on = calculate(&prj, &prj.layout.enclosures[0]);
+    assert_eq!(all_on.loss, all_on.whole_loss);
+    let c = &mut prj.layout.enclosures[0].climate;
+    (c.simultaneity, c.extra_loss) = (0.5, 10.0);
+    let r = calculate(&prj, &prj.layout.enclosures[0]);
+    assert!(close(r.loss, 14.5 + 10.0, 1e-4) && close(r.whole_loss, 39.0, 1e-4), "{r:?}");
+    // -T1 with its 8 W has its own.
+    let t1 = Object::Device("-T1".into());
+    for (own, loss) in [("0.25", 10.5 + 2.0), ("1", 10.5 + 8.0), ("0", 10.5)] {
+        set(&mut prj, &t1, "device.simultaneity_factor", own).unwrap();
+        let r = calculate(&prj, &prj.layout.enclosures[0]);
+        assert!(close(r.loss, loss + 10.0, 1e-4) && r.bad_factors.is_empty(), "{own}: {r:?}");
+    }
+    // The verification takes every circuit as loaded, the plume of a device its whole loss.
+    prj.layout.enclosures[0].climate.extra_loss = 0.0;
+    assert_eq!(verify(&prj, &prj.layout.enclosures[0]), before);
+    let sum: f32 = crate::panel::thermal::heat_map(&prj, &prj.layout.enclosures[0]).sources.iter().map(|s| s.loss).sum();
+    assert!(close(sum, 29.0, 1e-3), "{sum}");
+}
+
+#[test]
+fn a_factor_that_cannot_be_used_counts_as_all_on_and_is_named() {
+    use crate::climate::calculate;
+    use crate::properties::{set, Object};
+    let mut prj = board("");
+    prj.layout.enclosures[0].climate.simultaneity = 0.5;
+    set(&mut prj, &Object::Device("-T1".into()), "device.simultaneity_factor", "1.5").unwrap();
+    let r = calculate(&prj, &prj.layout.enclosures[0]);
+    assert!(close(r.loss, 10.5 + 8.0, 1e-4), "{r:?}");
+    assert_eq!(r.bad_factors, [("-T1".to_string(), "1.5".to_string())]);
+    // A setting of a file changed by hand.
+    for f in [0.0, -1.0, 7.0, f32::NAN] {
+        prj.layout.enclosures[0].climate.simultaneity = f;
+        let r = calculate(&prj, &prj.layout.enclosures[0]);
+        assert!(close(r.loss, 29.0, 1e-4), "{f}: {r:?}");
+    }
+}

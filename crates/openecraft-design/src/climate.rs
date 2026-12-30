@@ -5,7 +5,9 @@
 //! the lowest inside temperature and the dew point of the ambient air. Power losses
 //! come from the property `device.power_loss`: set at the device, otherwise the sum of
 //! its parts (mounting data or tech data `Power loss: 7.5 W`), the one of a terminal
-//! part for each terminal. An open mounting
+//! part for each terminal. The devices of an enclosure are not all switched on at once: a
+//! simultaneity factor of the enclosure or of the single device reduces their loss here, never in
+//! the temperature-rise verification ([`rise`]). An open mounting
 //! assembly has no walls and no inside air: its devices give off their heat to the
 //! room air, so it needs neither cooling nor heating.
 
@@ -52,14 +54,19 @@ pub enum Cooling {
 }
 
 const POWER_LOSS: &str = "device.power_loss";
+const SIMULTANEITY: &str = "device.simultaneity_factor";
 
 /// Result of the climate calculation of an enclosure.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ClimateResult {
     /// Effective surface (m²).
     pub surface: f32,
-    /// Power loss of the devices plus the extra loss (W).
+    /// Power loss of the devices with their simultaneity factors plus the extra loss (W).
     pub loss: f32,
+    /// The same with all devices switched on at once (W).
+    pub whole_loss: f32,
+    /// Devices whose simultaneity factor is no number from 0 to 1, with that value: they count with their whole loss.
+    pub bad_factors: Vec<(String, String)>,
     /// Devices with parts but without power loss data.
     pub without_data: Vec<String>,
     /// Inside temperature without cooling at the highest ambient temperature (°C).
@@ -88,19 +95,39 @@ pub fn own_loss(prj: &Project, tag: &str) -> Option<f32> {
     device_loss(prj, tag).filter(|(_, origin)| *origin == Origin::Stored).map(|(l, _)| l)
 }
 
+/// Share of its power loss a device in an enclosure gives off while the others do: its own factor, otherwise the one
+/// of the enclosure. The value itself when it is no number from 0 to 1.
+pub fn simultaneity(prj: &Project, e: &Enclosure, tag: &str) -> Result<f32, String> {
+    let value = properties::get(prj, &Object::Device(tag.into()), SIMULTANEITY);
+    if value.trim().is_empty() {
+        let f = e.climate.simultaneity;
+        return Ok(if f > 0.0 && f <= 1.0 { f } else { 1.0 });
+    }
+    value.trim().parse().ok().filter(|f| (0.0..=1.0).contains(f)).ok_or(value)
+}
+
 /// Keeps the symbols of the devices for a list of [`device_loss`] when a function definition has a default, which
 /// each device looks for at its symbol.
 pub(crate) fn keep_symbols(prj: &Project) -> Option<properties::KeptDeviceSymbols<'_>> {
-    prj.property_db.functions.iter().any(|f| f.defaults.contains_key(POWER_LOSS)).then(|| properties::keep_device_symbols(prj))
+    prj.property_db.functions.iter().any(|f| f.defaults.contains_key(POWER_LOSS) || f.defaults.contains_key(SIMULTANEITY)).then(|| properties::keep_device_symbols(prj))
 }
 
 /// Power loss of a device in one enclosure.
 pub(crate) struct PlacedLoss<'a> {
     pub tag: &'a str,
-    /// `None` without data.
+    /// With the device switched on; `None` without data.
     pub loss: Option<(f32, Origin)>,
+    /// [`simultaneity`]
+    pub simultaneity: Result<f32, String>,
     /// Its parts in the enclosure and how many of each.
     pub parts: Vec<(Cow<'a, Part>, f32)>,
+}
+
+impl PlacedLoss<'_> {
+    /// The loss it adds to the heat of the enclosure, with its simultaneity factor (whole without a valid one).
+    pub fn reduced(&self) -> Option<f32> {
+        self.loss.map(|(l, _)| l * self.simultaneity.as_ref().copied().unwrap_or(1.0))
+    }
 }
 
 /// The devices placed in an enclosure with their power loss there, which every calculation of its heat uses. A device
@@ -116,7 +143,7 @@ pub(crate) fn placed_losses<'a>(prj: &'a Project, e: &'a Enclosure) -> Vec<Place
             let tag = i.tag.as_str();
             let refs = prj.devices.get(tag).map_or(&[][..], |d| d.parts.as_slice());
             let parts = refs.iter().filter_map(|r| Some((part_by_number(prj, &r.number)?, r.quantity() as f32))).collect();
-            PlacedLoss { tag, loss: device_loss(prj, tag), parts }
+            PlacedLoss { tag, loss: device_loss(prj, tag), simultaneity: simultaneity(prj, e, tag), parts }
         })
         .collect();
     // A strip is laid out only for a loss to share: that reads the pages, once for all strips of the enclosure.
@@ -140,13 +167,20 @@ pub(crate) fn placed_losses<'a>(prj: &'a Project, e: &'a Enclosure) -> Vec<Place
     devices
 }
 
-/// Power loss of the devices placed in an enclosure and the devices that have parts
+/// Power loss of the devices placed in an enclosure with their simultaneity factors and the devices that have parts
 /// without power loss data.
 pub fn enclosure_loss(prj: &Project, e: &Enclosure) -> (f32, Vec<String>) {
     let devices = placed_losses(prj, e);
+    (reduced_loss(&devices), without_loss(prj, &devices))
+}
+
+fn reduced_loss(devices: &[PlacedLoss]) -> f32 {
+    devices.iter().filter_map(PlacedLoss::reduced).sum()
+}
+
+fn without_loss(prj: &Project, devices: &[PlacedLoss]) -> Vec<String> {
     let has_parts = |tag: &str| prj.devices.get(tag).is_some_and(|d| !d.parts.is_empty());
-    let without = devices.iter().filter(|d| d.loss.is_none() && has_parts(d.tag)).map(|d| d.tag.to_string()).collect();
-    (devices.iter().filter_map(|d| d.loss).map(|(l, _)| l).sum(), without)
+    devices.iter().filter(|d| d.loss.is_none() && has_parts(d.tag)).map(|d| d.tag.to_string()).collect()
 }
 
 /// Effective surface of an enclosure (m²).
@@ -162,11 +196,15 @@ pub(crate) fn rise_without_cooling(e: &Enclosure, loss: f32) -> f32 {
 /// Climate calculation of an enclosure.
 pub fn calculate(prj: &Project, e: &Enclosure) -> ClimateResult {
     let c = &e.climate;
-    let (devices, without_data) = enclosure_loss(prj, e);
-    let loss = devices + c.extra_loss.max(0.0);
+    let devices = placed_losses(prj, e);
+    let extra = c.extra_loss.max(0.0);
+    let loss = reduced_loss(&devices) + extra;
+    let whole_loss = devices.iter().filter_map(|d| d.loss).map(|(l, _)| l).sum::<f32>() + extra;
+    let bad_factors = devices.iter().filter_map(|d| Some((d.tag.to_string(), d.simultaneity.clone().err()?))).collect();
+    let without_data = without_loss(prj, &devices);
     let dew_point = (c.humidity > 0.0).then(|| dew_point(c.ambient_max, c.humidity));
     if e.is_assembly() {
-        return ClimateResult { surface: 0.0, loss, without_data, inside: c.ambient_max, cooling: Cooling::None, heating: 0.0, dew_point, open: true };
+        return ClimateResult { surface: 0.0, loss, whole_loss, bad_factors, without_data, inside: c.ambient_max, cooling: Cooling::None, heating: 0.0, dew_point, open: true };
     }
     let surface = surface(e);
     let ka = c.material.k() * surface;
@@ -187,7 +225,7 @@ pub fn calculate(prj: &Project, e: &Enclosure) -> ClimateResult {
     // temperature: the heater keeps the inside above its dew point.
     let lowest = dew_point.map_or(c.inside_min, |d| d.max(c.inside_min));
     let heating = (ka * (lowest - c.ambient_min)).max(0.0);
-    ClimateResult { surface, loss, without_data, inside, cooling, heating, dew_point, open: false }
+    ClimateResult { surface, loss, whole_loss, bad_factors, without_data, inside, cooling, heating, dew_point, open: false }
 }
 
 impl Cooling {

@@ -714,4 +714,6 @@ pub(super) const ROWS: &[Row] = &[
     r("cable.type_size", tr_const!("Type, cores and cross-section"), Cable, General, Text, "").ro(),
     r("cable.size_length", tr_const!("Cores, cross-section and length"), Cable, General, Text, "").ro(),
     r("cable.type_size_length", tr_const!("Type, cores, cross-section and length"), Cable, General, Text, "").ro(),
+    // The share of its power loss a device gives off while the others do (F16.18, `climate::simultaneity`).
+    r("device.simultaneity_factor", tr_const!("Simultaneity factor"), Device, Electrical, Real, ""),
 ];

@@ -138,7 +138,8 @@ pub fn plume_rise(it: &PanelItem, loss: f32) -> f32 {
     (AIR_SHARE * loss / (SURFACE_H * surface)).min(PLUME_MAX)
 }
 
-/// Power loss of the devices in an enclosure (W) by tag, of those with data.
+/// Power loss of the devices in an enclosure (W) by tag, of those with data, each switched on: the air beside a
+/// device is as hot as while it runs, so its simultaneity factor only counts in the mean temperature.
 fn losses<'a>(prj: &'a Project, e: &'a Enclosure) -> std::collections::BTreeMap<&'a str, f32> {
     climate::placed_losses(prj, e).into_iter().filter_map(|d| Some((d.tag, d.loss?.0))).collect()
 }
@@ -270,11 +271,13 @@ pub const BALANCE_RISE: f32 = 1.0;
 /// hot spot.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Balance {
-    /// Power loss of the devices in each half, W.
+    /// Power loss of the devices in each half, with their simultaneity factors, W.
     pub upper: f32,
     pub lower: f32,
     /// Devices without power loss data, in neither half.
     pub without_data: Vec<String>,
+    /// Devices whose simultaneity factor is no number from 0 to 1; they count with their whole loss.
+    pub bad_factors: Vec<String>,
     /// Extra loss of the climate settings, which has no place, W.
     pub without_place: f32,
     /// How much the loss of both halves warms the enclosure without cooling, K.
@@ -317,7 +320,7 @@ impl Balance {
 
     /// The state against a limit in % ([`super::PanelRules::loss_difference`]).
     pub fn state(&self, limit: f32) -> BalanceState {
-        let known = self.without_data.is_empty() && self.without_place <= 0.0;
+        let known = self.without_data.is_empty() && self.bad_factors.is_empty() && self.without_place <= 0.0;
         match self.difference() {
             _ if limit <= 0.0 => BalanceState::NotChecked,
             Some(d) if d >= limit && self.rise >= BALANCE_RISE => BalanceState::Unequal,
@@ -333,11 +336,14 @@ pub fn balance(prj: &Project, e: &Enclosure) -> Option<Balance> {
     if e.is_room() || e.is_assembly() || e.height <= 0.0 {
         return None;
     }
-    let mut out = Balance { upper: 0.0, lower: 0.0, without_data: Vec::new(), without_place: e.climate.extra_loss.max(0.0), rise: 0.0, items: Vec::new() };
+    let mut out = Balance { upper: 0.0, lower: 0.0, without_data: Vec::new(), bad_factors: Vec::new(), without_place: e.climate.extra_loss.max(0.0), rise: 0.0, items: Vec::new() };
     let mut losses = std::collections::BTreeMap::new();
     for d in climate::placed_losses(prj, e) {
-        match d.loss {
-            Some((l, _)) => {
+        if d.simultaneity.is_err() {
+            out.bad_factors.push(d.tag.to_string());
+        }
+        match d.reduced() {
+            Some(l) => {
                 losses.insert(d.tag, l);
             }
             None => out.without_data.push(d.tag.to_string()),

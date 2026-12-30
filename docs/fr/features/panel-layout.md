@@ -566,7 +566,7 @@ IEC/TR 60890, dans les propriétés de l'armoire : puissance dissipée des appar
 placés d'après les données de montage ou techniques de leurs articles (`Power loss: 7.5 W`), ou la
 *Puissance dissipée* saisie dans les propriétés de l'appareil (p. ex. une alimentation à
 mi-charge), chaque borne d'un bornier une fois, dans l'armoire où elle est placée, plus une
-dissipation supplémentaire, surface effective selon le type d'installation (seule,
+dissipation supplémentaire (celle des appareils multipliée par le facteur de simultanéité, voir ci-dessous), surface effective selon le type d'installation (seule,
 dans une rangée, isolée, murale, toit couvert), matériau (coefficient de transmission
 thermique), températures ambiante et intérieure admissible
 → température intérieure, débit d'air du ventilateur à filtre (corrigé selon
@@ -574,7 +574,18 @@ l'altitude du site), échangeur de chaleur air/air (W/K, lorsque le degré de pr
 doit être conservé) ou puissance du climatiseur, puissance de chauffage qui maintient
 aussi l'intérieur au-dessus du point de rosée de l'air ambiant (humidité relative) ;
 rapport *Climatisation des armoires*, le contrôle avertit lorsqu'un refroidissement
-est nécessaire. Le panneau *Estimation du refroidissement (CEI 60890)* dimensionne
+est nécessaire.
+
+Les appareils d'une armoire fonctionnent rarement tous à la fois : *Facteur de simultanéité* dans
+les propriétés de l'armoire (`enclosure_climate --enclosure +CAB1 --simultaneity 0.75`) est la part
+de la puissance dissipée qu'ils dégagent en même temps, et un appareil peut avoir le sien dans la
+propriété *Facteur de simultanéité* (0 à 1). Le rapport donne aussi la puissance dissipée avec tous
+les appareils en marche. Un facteur qui n'est pas un nombre de 0 à 1 est signalé par le contrôle, et
+l'appareil compte avec toute sa puissance dissipée. La dissipation supplémentaire, l'air chaud
+au-dessus d'un appareil dans la carte thermique et la vérification de l'échauffement ne sont pas
+réduits.
+
+Le panneau *Estimation du refroidissement (CEI 60890)* dimensionne
 ventilateurs et climatiseurs avec un bilan thermique linéaire ; ce n'est pas la
 vérification de l'échauffement selon la CEI 61439-1, 10.10.
 Celle-ci est le panneau *Vérification de l'échauffement (IEC 61439-1)* à côté, avec

@@ -12,6 +12,8 @@
 //! Every circuit is loaded to 80 % of the rated current of its devices (10.10.4.2.1 c),
 //! so the power loss of a device with a rated current counts 0.8² of its loss at rated
 //! current (losses scale with I²); devices without one count their whole loss. The
+//! The simultaneity factors of the cooling estimate do not count here: the verification
+//! takes every circuit as loaded. The
 //! ambient is 35 °C (or the enclosure's highest ambient temperature when higher).
 //!
 //! Approximations: the rated current of the enclosure is the largest rated current of
@@ -189,7 +191,7 @@ fn number(v: &str) -> Option<f32> {
 /// with the circuits at 80 %, largest rated current, devices without data).
 fn device_losses(prj: &Project, e: &Enclosure) -> (f32, f32, Option<f32>, Vec<String>) {
     let (mut rated, mut loaded, mut current, mut without) = (0.0, 0.0, None::<f32>, Vec::new());
-    for super::PlacedLoss { tag, loss, parts } in super::placed_losses(prj, e) {
+    for super::PlacedLoss { tag, loss, parts, .. } in super::placed_losses(prj, e) {
         // Every device counts with its rated current, also one without power loss data: the one set for it, else
         // those of its parts.
         let own = crate::ratings::counted_current(prj, tag);
