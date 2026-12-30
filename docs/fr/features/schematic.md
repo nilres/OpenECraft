@@ -446,6 +446,8 @@ les extrémités de fil attachées suivent. Commandes : `align_items`, `distribu
 les symboles, textes, images et formes sélectionnés au-dessus ou en dessous des autres de
 leur type (commandes `bring_to_front`, `send_to_back`) ; *Avancer* et *Reculer* ne dépassent que le
 prochain qui les chevauche (`bring_forward`, `send_backward`). Le menu contextuel de la page a les quatre sous *Ordre*.
+*Propriétés…* (F2) dans le même menu ouvre les propriétés de ce qui est sélectionné, et *Calque* montre les calques avec une coche au
+calque actuel et met tous les textes, formes, cotes et images sélectionnés sur celui qui est cliqué, en une seule étape d'annulation.
 
 **Coordonnées** (*Édition › Coordonnées*) : *Saisir des coordonnées…* (F8) ouvre une
 petite fenêtre pendant qu'un outil de placement ou de dessin, ou *Définir le point de

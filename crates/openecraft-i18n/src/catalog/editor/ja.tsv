@@ -1212,6 +1212,7 @@ Generic	汎用
 German zones (DIN 18015-3)	ドイツのゾーン (DIN 18015-3)
 Getting started	はじめに使う
 Give new ID	新しい ID を付ける
+Give these pages the next free numbers	これらのページに次の空き番号を付ける
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	英字が適合しないデバイスにそのクラスのコードを付けます (すべての機能)。使用済みのタグには次の番号を付けます
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	プロジェクトフォルダーに新しいプロジェクト ID を付けます。例: 手作業でコピーし、独立したプロジェクトにするフォルダー
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	選んだ部屋の窓に一般的なブラインドを付け、ブラインドを下げ上げし、または取り除きます。ある時刻の昼光はそれらを含めて計算されます
@@ -1694,11 +1695,13 @@ Move right in the 3D view (held)	3D ビューで右へ移動（押したまま�
 Move selection by	選択内容の移動量
 Move selection by…	選択内容を移動…
 Move the devices of this page into the new structure	このページのデバイスを新しい構造に移動
+Move the devices on these pages into the new structure	これらのページの機器を新しい構造へ移動
 Move the selection or the keyboard cursor down by one increment	選択範囲またはキーボードカーソルを1増分下へ移動
 Move the selection or the keyboard cursor left by one increment	選択範囲またはキーボードカーソルを1増分左へ移動
 Move the selection or the keyboard cursor right by one increment	選択範囲またはキーボードカーソルを1増分右へ移動
 Move the selection or the keyboard cursor up by one increment	選択範囲またはキーボードカーソルを1増分上へ移動
 Move to section	セクションへ移動
+Move to structure	構造へ移動
 Move to window	ウィンドウへ移動
 Move up	上へ移動
 Move up in the 3D view (held)	3D ビューで上へ移動（押したまま）
@@ -1708,6 +1711,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	戻り中
 Moves forward	前進中
 Moves to the top level as page {}	最上位レベルのページ {} になります
+Moves to {}	{} へ移動
 Moves to {} as page {}	{} のページ {} になります
 Moving	移動
 Multi-line	多線
@@ -1798,6 +1802,7 @@ New, empty placement scheme	新しい空の配置スキーム
 Newer in the project	プロジェクトの方が新しい
 Newer in the target	送信先の方が新しい
 Newer version: {}	新しいバージョン：{}
+New…	新規…
 Next free contact numbers on this device	このデバイスの次の空き接点番号
 Next handle of the layout item being moved or placed	移動または配置中のレイアウト部品の次の基準点
 Next item	次のアイテム
@@ -1963,6 +1968,7 @@ Open a specific project	特定のプロジェクトを開く
 Open and save shared projects, lock pages	共有プロジェクトを開いて保存し、ページをロックします
 Open archive…	アーカイブを開く…
 Open arrow	開いた矢印
+Open as copy	コピーとして開く
 Open as project	プロジェクトとして開く
 Open cable ducts	配線ダクトを開く
 Open demo project	デモプロジェクトを開く
@@ -2010,6 +2016,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	今回 OpenEC
 OpenECraft {} is skipped	OpenECraft {} はスキップされます
 OpenECraft {} is up to date	OpenECraft {} は最新です
 Opened {}	{} を開きました
+Opened {} as a copy: Save asks where to put the project	{} をコピーとして開きました: 「保存」でプロジェクトの保存先を指定します
 Opened {} from Vault (version {})	Vault から {} を開きました (バージョン {})
 Opened {} from the project server	プロジェクトサーバーから {} を開きました
 Opening angle of the door in the 3D view	3D ビューでのドアの開き角度
@@ -3563,6 +3570,7 @@ X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 Year	年
 Year of weather of {} read	{} の年間気象を読み込みました
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	コピーとして開くことができます: 元のファイルはそのまま残り、「保存」でプロジェクトの保存先を指定します。
 You may only view this project.	このプロジェクトは閲覧のみ可能です。
 You may only view {}: nothing can be copied into it.	{} は閲覧のみ可能です。ここには何もコピーできません。
 You may review this project: comments, markup and approvals, no other changes.	このプロジェクトはレビューのみ可能です: コメント、マークアップ、承認のみで、その他の変更はできません。
@@ -3744,6 +3752,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	ケーブル {} 本
 {} cables, {} %	ケーブル {} 本、{} %
 {} cannot be repaired from its backup.	{} はバックアップから修復できません。
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	元のファイルを横に保持できないため、{} をその場所で変換できません: {}。
 {} catalog parts added	{} 個のカタログ部品を追加しました
 {} cells changed	{} 個のセルを変更しました
 {} cells changed, {} problems: {}	{} 個のセルを変更しました。{} 件の問題: {}
@@ -3774,6 +3783,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} 個のデバイスを追加しました
 {} devices do not fit	{} 個のデバイスが適合しません
 {} devices get a new tag	{} 個のデバイスに新しいタグが付きます
+{} devices keep their structure, as their new tags are used already: {}	{} 台の機器は新しいタグが使用済みのため構造を維持します: {}
 {} devices placed, {} wires routed ({} m)	デバイス {} 個を配置、電線 {} 本を配線 ({} m)
 {} devices renamed	{} 個のデバイスの名前を変更しました
 {} differences to {}	{1} との相違点: {0} 件
@@ -3817,6 +3827,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	ディスクイメージに {} がありません
 {} is not in the parts database yet: import it, then drag it here	{} はまだ部品データベースにありません。インポートしてからここにドラッグしてください
 {} is not made for wall mounting: place it on a mounting rail	{} は壁取付用ではありません: 取付レールに配置してください
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	元のファイルを横に保持できないため、{} は上書きされません: {}。「名前を付けて保存」でプロジェクトを別の場所に保存してください
 {} is set off by hand; the next click lets it go	{} は手動でオフに設定されています。次のクリックで解放されます
 {} is set on by hand; the next click lets it go	{} は手動でオンに設定されています。次のクリックで解放されます
 {} items copied	{} 個のアイテムをコピーしました
@@ -3880,6 +3891,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} ページ、ユーザー：{}
 {} pages; their names start with {}	{} ページ、名前は {} で始まります
 {} parts added to the database	{} 個の部品をデータベースに追加しました
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} 個の部品は元のまま部品フォルダに移動できませんでした。元のデータは {} にあります。
 {} parts of the database updated – synchronize the project parts in parts management	データベースの部品 {} 個を更新しました – 部品管理でプロジェクト部品を同期してください
 {} parts of the network	ネットワークの部分 {} 個
 {} parts were not imported completely	{} 個の部品は完全にはインポートされませんでした
@@ -3921,7 +3933,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} 件の警告
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	その間に {} がプロジェクトサーバーで変更されました。入力した内容は保持されます。現在保存されている状態をコピーするには、もう一度コピーを作成してください。
 {} was imported into the parts database; its page no longer exists	{} を部品データベースにインポートしました。ページはもう存在しません
-{} was not opened: the original could not be kept.	{} は開かれませんでした: 元のファイルを保持できませんでした。
 {} was repaired. The files as they were: {}	{} を修復しました。元のファイル: {}
 {} was taken there and is now {}.	{} はコピー先で使われていたため {} になりました。
 {} was written without what another program changed, and the project stays where it was: {}	{} は別のプログラムによる変更を含まずに書き込まれ、プロジェクトは元の場所のままです: {}

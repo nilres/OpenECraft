@@ -1258,6 +1258,7 @@ Generic	Genel
 German zones (DIN 18015-3)	Alman bölgeleri (DIN 18015-3)
 Getting started	Başlarken
 Give new ID	Yeni kimlik ver
+Give these pages the next free numbers	Bu sayfalara sonraki boş numaraları ver
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Harfleri uymayan cihazlara sınıflarının kodunu verir (tüm fonksiyonlarına); kullanılmış bir etiket bir sonraki numarayı alır
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Proje klasörüne yeni bir proje kimliği verir, ör. ayrı bir proje olacak, elle kopyalanmış bir klasöre
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Seçilen odanın pencerelerine yaygın bir güneşlik verir, güneşliklerini indirir veya kaldırır ya da çıkarır; bir andaki gün ışığı bunlarla hesaplanır
@@ -1755,11 +1756,13 @@ Move right in the 3D view (held)	3B görünümde sağa git (basılı tut)
 Move selection by	Seçimi şu kadar taşı
 Move selection by…	Seçimi taşı…
 Move the devices of this page into the new structure	Bu sayfanın cihazlarını yeni yapıya taşı
+Move the devices on these pages into the new structure	Bu sayfalardaki cihazları yeni yapıya taşı
 Move the selection or the keyboard cursor down by one increment	Seçimi veya klavye imlecini bir artış aşağı taşı
 Move the selection or the keyboard cursor left by one increment	Seçimi veya klavye imlecini bir artış sola taşı
 Move the selection or the keyboard cursor right by one increment	Seçimi veya klavye imlecini bir artış sağa taşı
 Move the selection or the keyboard cursor up by one increment	Seçimi veya klavye imlecini bir artış yukarı taşı
 Move to section	Bölüme taşı
+Move to structure	Yapıya taşı
 Move to window	Pencereye taşı
 Move up	Yukarı taşı
 Move up in the 3D view (held)	3B görünümde yukarı git (basılı tut)
@@ -1769,6 +1772,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Geri gidiyor
 Moves forward	İleri gidiyor
 Moves to the top level as page {}	En üst düzeye {} sayfası olarak geçer
+Moves to {}	{} içine taşınır
 Moves to {} as page {}	{} bölümüne {} sayfası olarak geçer
 Moving	Taşıma
 Multi-line	Çok hatlı
@@ -1864,6 +1868,7 @@ New, empty placement scheme	Yeni, boş yerleştirme şeması
 Newer in the project	Projede daha yeni
 Newer in the target	Hedefte daha yeni
 Newer version: {}	Daha yeni sürüm: {}
+New…	Yeni…
 Next free contact numbers on this device	Bu cihazdaki sonraki boş kontak numaraları
 Next handle of the layout item being moved or placed	Taşınan veya yerleştirilen yerleşim öğesinin sonraki tutma noktası
 Next item	Sonraki öğe
@@ -2040,6 +2045,7 @@ Open a specific project	Belirli bir proje aç
 Open and save shared projects, lock pages	Paylaşılan projeleri aç ve kaydet, sayfaları kilitle
 Open archive…	Arşiv aç…
 Open arrow	Açık ok
+Open as copy	Kopya olarak aç
 Open as project	Proje olarak aç
 Open cable ducts	Kablo kanallarını aç
 Open demo project	Demo projeyi aç
@@ -2087,6 +2093,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} atlandı
 OpenECraft {} is up to date	OpenECraft {} güncel
 Opened {}	{} açıldı
+Opened {} as a copy: Save asks where to put the project	{} kopya olarak açıldı: Kaydet, projenin nereye konacağını sorar
 Opened {} from Vault (version {})	{} Vault'tan açıldı (sürüm {})
 Opened {} from the project server	{} proje sunucusundan açıldı
 Opening angle of the door in the 3D view	3B görünümde kapının açılma açısı
@@ -3711,6 +3718,7 @@ Y axis	Y ekseni
 YYYY-MM-DD	YYYY-AA-GG
 Year	Yıl
 Year of weather of {} read	{} hava durumu yılı okundu
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Kopya olarak açabilirsiniz: orijinal olduğu gibi kalır ve Kaydet, projenin nereye konacağını sorar.
 You may only view this project.	Bu projeyi yalnızca görüntüleyebilirsiniz.
 You may only view {}: nothing can be copied into it.	{} projesini yalnızca görüntüleyebilirsiniz: içine hiçbir şey kopyalanamaz.
 You may review this project: comments, markup and approvals, no other changes.	Bu projeyi inceleyebilirsiniz: yorumlar, işaretlemeler ve onaylar, başka değişiklik yok.
@@ -3901,6 +3909,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} kablo
 {} cables, {} %	{} kablo, %{}
 {} cannot be repaired from its backup.	{} yedeğinden onarılamıyor.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	Orijinali yanında tutulamadığı için {} bulunduğu yerde dönüştürülemez: {}.
 {} catalog parts added	{} katalog parçası eklendi
 {} cells changed	{} hücre değiştirildi
 {} cells changed, {} problems: {}	{} hücre değiştirildi, {} sorun: {}
@@ -3932,6 +3941,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} cihaz eklendi
 {} devices do not fit	{} cihaz uymuyor
 {} devices get a new tag	{} cihaz yeni etiket alıyor
+{} devices keep their structure, as their new tags are used already: {}	{} cihaz yapısını koruyor, çünkü yeni etiketleri zaten kullanılıyor: {}
 {} devices placed, {} wires routed ({} m)	{} cihaz yerleştirildi, {} tel yönlendirildi ({} m)
 {} devices renamed	{} cihaz yeniden adlandırıldı
 {} differences to {}	{} ile {} fark
@@ -3979,6 +3989,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} disk görüntüsünde yok
 {} is not in the parts database yet: import it, then drag it here	{} henüz parça veritabanında değil: içe aktarın, sonra buraya sürükleyin
 {} is not made for wall mounting: place it on a mounting rail	{} duvara montaj için uygun değil: bir montaj rayına yerleştirin
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	Orijinali yanında tutulamadığı için {} üzerine yazılmaz: {}. Projeyi Farklı kaydet ile başka bir yere kaydedin
 {} is set off by hand; the next click lets it go	{} elle kapatıldı; sonraki tıklama onu serbest bırakır
 {} is set on by hand; the next click lets it go	{} elle açıldı; sonraki tıklama onu serbest bırakır
 {} items copied	{} öğe kopyalandı
@@ -4043,6 +4054,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} sayfa, kullanıcılar: {}
 {} pages; their names start with {}	{} sayfa; adları {} ile başlar
 {} parts added to the database	Veritabanına {} parça eklendi
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} parça, parça klasörüne olduğu gibi taşınamadı. Özgün verileri burada: {}.
 {} parts of the database updated – synchronize the project parts in parts management	Veritabanında {} parça güncellendi – parça yönetiminde proje parçalarını eşitleyin
 {} parts of the network	Ağın {} parçası
 {} parts were not imported completely	{} parça tam olarak içe aktarılamadı
@@ -4086,7 +4098,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} uyarı
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} bu arada proje sunucusunda değiştirildi. Girdikleriniz korunur; geçerli kayıtlı durumu kopyalamak için kopyayı yeniden oluşturun.
 {} was imported into the parts database; its page no longer exists	{} parça veritabanına aktarıldı; sayfası artık yok
-{} was not opened: the original could not be kept.	{} açılmadı: orijinal saklanamadı.
 {} was repaired. The files as they were: {}	{} onarıldı. Dosyaların önceki hâli: {}
 {} was taken there and is now {}.	{} orada zaten kullanılıyordu, artık {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} başka bir programın yaptığı değişiklikler olmadan yazıldı ve proje olduğu yerde kalıyor: {}

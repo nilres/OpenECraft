@@ -188,6 +188,10 @@ pub struct RoutedItem {
     pub bends: usize,
     pub shielded: bool,
     pub status: Status,
+    /// Laid only to the cable entries of its enclosures, which stand in no common room: the way
+    /// between them is not part of the layout, and `length` and `cut` are those of the known part.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub partial: bool,
     /// Index into the routed wires (wires only).
     pub wire: Option<usize>,
     /// How it is laid in rooms (its stretches through rooms run in the walls or the
@@ -258,6 +262,11 @@ impl RoutedItem {
         !matches!(self.status, Status::Unrouted(_))
     }
 
+    /// Routed from end to end: `length` and `cut` are those of the whole wire, cable or tube.
+    pub fn whole(&self) -> bool {
+        self.routed() && !self.partial
+    }
+
     /// The stretches of the route with the enclosure each starts in: its legs, or all
     /// of its points (`None`). No segment joins two legs: their points are relative to
     /// different places of the layout.
@@ -287,6 +296,7 @@ impl RoutedItem {
 
     pub fn status_text(&self) -> String {
         match &self.status {
+            _ if self.routed() && self.partial => tr_fmt!("partly routed: {} mm to the cable entries", format!("{:.0}", self.length)),
             Status::Routed if self.kind == RouteKind::Wire && self.free == 0.0 => tr("in the cable ducts").to_string(),
             Status::Routed => tr("routed").to_string(),
             Status::Frozen => tr("frozen").to_string(),
@@ -365,9 +375,9 @@ impl Routing {
         self.hand_ways().find(|w| w.0 == key).map(|w| w.1)
     }
 
-    /// The length of the route of item `key` (mm) where it is routed.
+    /// The length of the route of item `key` (mm) where it is routed from end to end.
     pub fn routed_length(&self, key: &str) -> Option<f32> {
-        self.item(key).filter(|i| i.routed()).map(|i| i.length)
+        self.item(key).filter(|i| i.whole()).map(|i| i.length)
     }
 
     /// The hoses of the project (`open`: netlist with the terminal sides apart) with the length and
@@ -375,7 +385,7 @@ impl Routing {
     /// not placed ends at the cable gland), otherwise as [`crate::fluid::hoses`] routes them.
     pub fn hoses(&self, prj: &Project, open: &Netlist) -> Vec<crate::fluid::Hose> {
         use crate::fluid::{hoses_by, route, TubeRoute};
-        let tubes: HashMap<&str, &RoutedItem> = self.items.iter().filter(|i| i.kind == RouteKind::Tube && i.routed()).map(|i| (i.key.as_str(), i)).collect();
+        let tubes: HashMap<&str, &RoutedItem> = self.items.iter().filter(|i| i.kind == RouteKind::Tube && i.whole()).map(|i| (i.key.as_str(), i)).collect();
         let placed = |p: PinRef| panel::locate(prj, &prj.pages[p.page].symbols[p.sym].tag).is_some();
         let names = |item: &RoutedItem| item.enclosures.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.as_str()).collect::<Vec<_>>().join(" / ");
         hoses_by(prj, open, |a, b, key| match tubes.get(key).filter(|_| placed(a) && placed(b)) {
@@ -2116,6 +2126,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             bends: 0,
             shielded: job.shielded,
             status: Status::Routed,
+            partial: false,
             wire: job.wire,
             laying: job.laying,
             controls: Vec::new(),
@@ -2710,6 +2721,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             }
             radii.push(0.0);
         }
+        item.partial = outside.contains(&job.key);
         item.length = match (known, job.wire) {
             (true, Some(wi)) => wiring[wi].length,
             _ => length + job.extra,
@@ -2819,7 +2831,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         };
         problems.push(Problem { level: Level::Info, message, target: None });
     }
-    for it in items.iter().filter(|i| i.routed() && outside.contains(&i.key)) {
+    for it in items.iter().filter(|i| i.partial) {
         problems.push(Problem { level: Level::Info, message: tr_fmt!("{} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout", it.kind.title(), it.label), target: None });
     }
     for it in items.iter().filter(|i| roof_entries.contains(&i.key)) {
@@ -2827,8 +2839,13 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
     }
     let mut changes = Vec::new();
     for f in &prj.layout.frozen {
+        let now = items.iter().find(|i| i.key == f.key && i.routed());
+        // The length of a part is none to compare with.
+        if now.is_some_and(|i| i.partial) {
+            continue;
+        }
         // (Frozen without what is stripped of a cable, see `freeze`.)
-        let after = items.iter().find(|i| i.key == f.key && i.routed()).map(|i| i.length - i.stripped[0] - i.stripped[1]);
+        let after = now.map(|i| i.length - i.stripped[0] - i.stripped[1]);
         if after.is_none_or(|a| (a - f.length).abs() > 1.0) {
             let label = items.iter().find(|i| i.key == f.key).map(|i| i.label.clone()).unwrap_or_else(|| f.key.to_string());
             changes.push(Change { key: f.key.to_string(), label, before: f.length, after });
