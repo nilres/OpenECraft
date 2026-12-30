@@ -4080,10 +4080,8 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
     if let Some(v) = angle {
         s.angle = v;
     }
-    if reshaped || angle.is_some() {
-        if !shape_inside(prj, i, s) {
-            return Err(tr("The shape would leave the page").to_string());
-        }
+    if (reshaped || angle.is_some()) && !shape_inside(prj, i, s) {
+        return Err(tr("The shape would leave the page").to_string());
     }
     if let Some(t) = a.str("line_type") {
         s.dashed = match t.trim().to_ascii_lowercase().as_str() {
