@@ -369,3 +369,23 @@ fn an_older_program_reads_the_answer_that_names_steps_left_out_and_the_other_way
     assert_eq!(serde_json::from_str::<Answer>(&old).unwrap(), Answer::Gap { epoch: 2, floor: 5, left_out: Vec::new() });
     assert_eq!(serde_json::to_string(&Answer::Gap { epoch: 2, floor: 5, left_out: Vec::new() }).unwrap(), old, "nothing new without such a step");
 }
+
+/// Nothing was sent, so nothing was refused: the program that ends the guest has the transactions still to send.
+#[test]
+fn a_guest_that_ends_while_it_waits_to_be_let_in_hears_of_no_refusal() {
+    use crate::store::share::peer::Device;
+    let (dir, manifest) = project_folder("ends-waiting");
+    let folder = manifest.parent().unwrap().to_path_buf();
+    let host = Host::start(crate::fsys::native(), &folder, 3, "a1b2", 0, "editor", Arc::new(|| {})).unwrap().unwrap();
+    let Ok(Join::Joined(client)) = Client::join_to_read(&crate::fsys::Native, &folder) else { panic!("joins the host") };
+    let mut client = client.with_device(Arc::new(Device::generate("bob", "PC-2").unwrap()));
+    client.admit(&crate::fsys::Native);
+    let mut guest = Guest::start(client, &manifest, vec![(1, txn("a")), (2, txn("b"))], Arc::new(|| {})).unwrap();
+    guest.set_other_program();
+    let mut seen = events_until(&guest, |seen| seen.iter().any(|e| matches!(e, Event::Waiting { .. })));
+    guest.end();
+    seen.extend(guest.events());
+    assert!(matches!(seen[..], [Event::Waiting { .. }]), "{seen:?}");
+    drop(host);
+    _ = std::fs::remove_dir_all(dir);
+}

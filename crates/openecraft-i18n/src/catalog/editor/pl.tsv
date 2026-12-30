@@ -118,6 +118,7 @@ A row per element of	Wiersz na element zbioru
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Scenariusz przełącza urządzenia, pozwala upływać czasowi i określa, czego się oczekuje; kontrola projektu odtwarza każdy scenariusz.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Strona schematu 3.1, 3.2, … za bieżącą stroną, zachowywana jako podstrona przy przenumerowywaniu
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Strona schematu dla każdego zaplanowanego urządzenia z makrem, którego jeszcze nie ma na schemacie (wybrany segment, w przeciwnym razie wszystkie)
+A search also finds the entries of hidden sections.	Wyszukiwanie znajduje także wpisy ukrytych sekcji.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Zbiór każdego obiektu, np. connection_points lub device_parts; puste: wiersz na obiekt
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Blacha dzieląca szafę: kliknij ścianę, dach lub dno w widoku 3D (albo pokazaną powierzchnię), aby umieścić ją równolegle, a potem przeciągnij uchwyty, aby ją przesunąć
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Projekt podzielony (.oecp) to folder z jednym małym plikiem na stronę, urządzenie, artykuł i osadzony plik, dla kontroli wersji takiej jak git: Plik › Zapisz jako projekt podzielony.
@@ -235,6 +236,7 @@ Allow until the editor closes	Zezwól do zamknięcia edytora
 Along:	Razem z:
 Also copy revisions, checkpoints and review records	Kopiuj także rewizje, punkty kontrolne i zapisy przeglądów
 Also for other devices with auxiliary contacts	Także dla innych urządzeń ze stykami pomocniczymi
+Also taken back, as they were made after it: {}	Cofnięto także, ponieważ wykonano je później: {}
 Also the groups that do not fit the function definition	Także grupy, które nie pasują do definicji funkcji
 Alt+click follows this value in the timing diagram	Alt+kliknięcie śledzi tę wartość na wykresie czasowym
 Altitude	Wysokość n.p.m.
@@ -444,6 +446,7 @@ Changes	Zmiany
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Zmiany nie są jeszcze zapisane na serwerze projektów: zakończone zmiany są zapisywane automatycznie w ciągu {} s
 Changes not saved on the project server: save them when the server answers again.	Zmiany nie są zapisane na serwerze projektów: zapisz je, gdy serwer znów odpowie.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Zmiany nie są zapisane na serwerze projektów: zostaną zapisane, gdy tylko serwer znów odpowie.
+Changes not sent	Zmiany niewysłane
 Changes not written	Zmiany niezapisane na dysku
 Changes of agents run without asking	Wykonuj zmiany agentów bez pytania
 Changes since revision {}	Zmiany od rewizji {}
@@ -1636,6 +1639,7 @@ Macro {} inserted as page {}	Makro {} wstawiono jako stronę {}
 Macro {} saved	Zapisano makro {}
 Macros ({})	Makra ({})
 Macros inserted from now on are recorded as macro boxes.	Makra wstawiane od teraz są rejestrowane jako ramki makr.
+Macros not read ({})	Nieodczytane makra ({})
 Macros placed on the pages (not printed)	Makra umieszczone na stronach (niedrukowane)
 Macro…	Makro…
 Main earthing busbar	Główna szyna uziemiająca
@@ -1969,10 +1973,12 @@ Nothing left in this list.	Na tej liście nic nie pozostało.
 Nothing to send: the target has every library item of the project as it is.	Nie ma nic do wysłania: miejsce docelowe ma każdy element biblioteki projektu w obecnym stanie.
 Nothing to show	Brak danych do wyświetlenia
 Nothing to show.	Brak danych do wyświetlenia.
+Nothing to show: the other sections are hidden.	Nie ma nic do pokazania: pozostałe sekcje są ukryte.
 Number contacts automatically (13/14, 21/22 …)	Numeruj styki automatycznie (13/14, 21/22 …)
 Number cores	Numeruj żyły
 Number devices	Numeruj urządzenia
 Number of points	Liczba punktów
+Number of recently used entries	Liczba ostatnio używanych wpisów
 Number prefix	Prefiks numeru
 Number wires	Numeruj przewody
 Number within the section if the target is in the same section	Numer w sekcji, jeśli cel jest w tej samej sekcji
@@ -2529,6 +2535,7 @@ Report designer	Projektant raportów
 Report name (page heading)	Nazwa raportu (nagłówek strony)
 Report with all harness wires	Raport ze wszystkimi przewodami wiązki
 Representation	Przedstawienie
+Representation type {}	Typ reprezentacji {}
 Representation {} added to macro {}	Dodano reprezentację {} do makra {}
 Representation {} of macro {} replaced	Zastąpiono reprezentację {} makra {}
 Requester	Wnioskodawca
@@ -2725,6 +2732,7 @@ Section properties	Właściwości sekcji
 Section properties…	Właściwości sekcji…
 Section {} is now section {}	Sekcja {} jest teraz sekcją {}
 Section, exploded view and dimensions below belong to view 1.	Przekrój, widok rozstrzelony i wymiary poniżej należą do widoku 1.
+Sections and favorites	Sekcje i ulubione
 Sector	Wycinek
 See-through PV modules	Przezroczyste moduły PV
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Widok od strony styku; kolory to kolory przewodów i żył kabla na pinach.
@@ -2809,6 +2817,7 @@ Shortest profile	Najkrótszy profil
 Show	Pokaż
 Show a row of buttons for the view settings at the top of the 3D view	Pokaż rząd przycisków ustawień widoku u góry widoku 3D
 Show all enclosures side by side at their places in the room	Pokaż wszystkie obudowy obok siebie w ich miejscach w pomieszczeniu
+Show all sections	Pokaż wszystkie sekcje
 Show as list	Pokaż jako listę
 Show as tiles	Pokaż jako kafelki
 Show connection point designations	Pokaż oznaczenia punktów połączeń
@@ -3025,6 +3034,7 @@ Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Biblioteka sym
 Symbol table import failed: {}	Import tablicy symboli nie powiódł się: {}
 Symbol to replace	Symbol do zastąpienia
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symbole i przewody na tej stronie są rysowane, ale nie są analizowane (brak urządzeń, połączeń i raportów).
+Symbols in the JSON export	Symbole w eksporcie JSON
 Symbols placed next get this device tag (contacts are numbered on)	Następnie umieszczane symbole otrzymują to oznaczenie urządzenia (styki są numerowane dalej)
 Symbols using it go back to their built-in definition	Symbole, które jej używają, otrzymują z powrotem swoją definicję wbudowaną
 Symbols using it keep their placed properties	Symbole, które go używają, zachowują umieszczone właściwości
@@ -3068,6 +3078,7 @@ Target folder	Folder docelowy
 Target languages	Języki docelowe
 Target: {}	Miejsce docelowe: {}
 Task area on it	Obszar zadania wzrokowego na nim
+Technical notes of the import	Uwagi techniczne importu
 Tell me of new releases, install them when I say so	Informuj o nowych wersjach, instaluj je, gdy zdecyduję
 Temperature rise at the roof against the middle (IEC/TR 60890)	Przyrost temperatury pod dachem względem środka (IEC/TR 60890)
 Template	Szablon
@@ -3241,6 +3252,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Nie można przypisać artykułu umieszczonego symbolu.
 The part picture is no longer in the symbol	Obrazu artykułu nie ma już w symbolu
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza danych artykułów jest wspólna dla wszystkich projektów. Artykuły są kopiowane do projektu, gdy zostaną przypisane do urządzenia.
+The parts take the project symbols their functions name along, for projects that lack them	Artykuły zabierają symbole projektu, które wskazują ich funkcje, dla projektów, które ich nie mają
 The plane C0 of its light distribution turns with it	Płaszczyzna C0 jej rozsyłu światła obraca się razem z nią
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Osłona pola z tworzywa; bez niej widać ramę, szyny i okablowanie za nią
 The plastic covers of all panels of the field grid of this enclosure	Osłony z tworzywa wszystkich pól siatki pól tej obudowy
@@ -3268,6 +3280,7 @@ The point's coordinates in the coordinate reference system	Współrzędne punktu
 The post; its accessories are the table beams, rails and clamps	Słup; jego akcesoria to belki stołu, szyny i zaciski
 The pre-planning plugin is switched off	Wtyczka planowania wstępnego jest wyłączona
 The profile is not there any more	Profil już nie istnieje
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Program, który ma otwarty projekt, nie wpuścił jeszcze tego komputera: Twoje zmiany są tylko w tym oknie i nie zostały wysłane. Pozostaw je otwarte, aż ten komputer zostanie wpuszczony, lub zapisz zmiany w innym miejscu poleceniem Zapisz jako.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program wykonywany przez PLC w symulacji (tekst strukturalny) oraz jego wejścia, wyjścia i zmienne do obserwowania i ręcznego ustawiania
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektu nie można już przechowywać w systemie plików przeglądarki; od teraz jest przechowywany w bazie danych przeglądarki.
 The project changed since the search.	Projekt zmienił się od czasu wyszukiwania.
@@ -3396,6 +3409,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Ten folde
 This project has changed since the check	Ten projekt zmienił się od czasu kontroli
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Ten projekt jest podprojektem {} projektu {} (wydzielonym {}). Zapisz go i wstaw do projektu głównego po zakończeniu pracy.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Ten projekt powstał, zanim rozmiary tekstów stały się wysokościami wielkich liter (ISO 3098): jego teksty drukują się teraz o około 11 % większe. Co ma się stać z rozmiarami jego tekstów?
+This representation has no drawing to place	Ta reprezentacja nie ma rysunku do umieszczenia
 This value is no longer followed	Ta wartość nie jest już śledzona
 This value is set by hand	Ta wartość jest ustawiona ręcznie
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	To okno pokazuje panele kilku projektów: upuść projekt na okno główne lub na okno projektu
@@ -3511,6 +3525,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Zmienna
 Variable of the program	Zmienna programu
 Variables	Zmienne
+Variant {}	Wariant {}
 Variant {} of macro {} replaced	Zastąpiono wariant {} makra {}
 Variant {} of macro {} saved	Zapisano wariant {} makra {}
 Vault	Vault

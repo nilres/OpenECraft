@@ -1650,6 +1650,52 @@ fn a_save_of_a_guest_tells_what_came_of_it_at_the_program_that_hosts_the_folder(
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The user of the host has not let this computer in: the status bar says so for as long as it lasts, and Save in the question
+/// before closing says why it cannot be and keeps the window.
+#[test]
+fn a_guest_not_let_in_shows_that_its_changes_are_not_sent_and_stays_open_after_save() {
+    let dir = std::env::temp_dir().join(format!("openecraft-guest-waits-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let file = dir.join("plant").join("plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&file, &openecraft_core::sample::demo_project()).unwrap();
+    let read = || openecraft_core::projects::read_path(&file).unwrap().0;
+    let mut host = crate::session::Session::new(openecraft_core::model::Project::default(), None);
+    host.replace(read(), Some(file.display().to_string()), None);
+    let (mut app, ctx) = app();
+    app.replace_project(read(), Some(file.display().to_string()));
+    app.session.join_as("bob");
+    app.session.set_runner(Some(late()));
+    let shown = |app: &mut App| {
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| app.status_bar(ui));
+        out.textures_delta.clear();
+        out.shapes.iter().any(|s| matches!(&s.shape, egui::Shape::Text(t) if t.galley.text().contains("Changes not sent")))
+    };
+    assert!(!shown(&mut app));
+    rename_page(&mut app, "Of the guest");
+    let start = std::time::Instant::now();
+    while app.session.not_sent().is_none() {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30), "never told");
+        host.serve_clients(true);
+        app.session.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert!(shown(&mut app) && shown(&mut app));
+    app.request_replace(&ctx, Replace::Close { restart: false });
+    assert!(app.discard.pending().is_some(), "asked about the changes");
+    app.save_asked(&ctx, true);
+    app.tell_saves(&ctx, true);
+    app.go_on_after_save(&ctx);
+    assert!(app.discard.pending().is_some() && !app.discard.saving() && app.discard.not_saved && app.shutdown.is_none());
+    let why = app.session.not_sent().unwrap();
+    assert!(app.messages.iter().any(|m| m.text == format!("Saving failed: {why}")), "{:?}", app.messages.iter().map(|m| &m.text).collect::<Vec<_>>());
+    app.discard_cancelled(&ctx);
+    assert_eq!(app.session.prj.pages[0].name, "Of the guest");
+    drop(app);
+    assert_ne!(host.prj.pages[0].name, "Of the guest");
+    drop(host);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Files of a split project another program changed are read in; what was edited while it was written stays, unsaved, also
 /// on a page of theirs, and one value both changed is a conflict.
 #[test]

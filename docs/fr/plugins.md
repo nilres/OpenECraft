@@ -478,7 +478,7 @@ nomme `OPENECRAFT_COMPANY_SETTINGS`. Ils sont installés et démarrent sans ques
 
 Pour chaque requête, OpenECraft démarre le programme (`run`, dans le dossier du plugin),
 écrit un objet JSON sur son stdin et lit un objet JSON sur son stdout, tous deux en UTF-8
-(Python est démarré avec `PYTHONUTF8=1` et `PYTHONIOENCODING=utf-8` ; là où `python3` n'est
+(`LC_MESSAGES` contient la langue de l'éditeur, par exemple `de` ; Python est démarré avec `PYTHONUTF8=1` et `PYTHONIOENCODING=utf-8` ; là où `python3` n'est
 pas installé, comme sous Windows, `python` est démarré à la place). Chaque requête
 a `"api": 2`, une `method` et `lang`, le code de la langue dans laquelle l'hôte écrit ses textes (`en`, `de`, `fr`, …), pour les textes qu'un plugin écrit dans la langue de l'utilisateur. Une réponse `{"error": "message"}` (ou un code de sortie non
 nul, avec le message sur stderr) est une erreur. Une réponse d'erreur peut nommer le type de l'erreur par un `code` facultatif, l'un des codes de la [ligne de commande](command-line.md#codes-derreur-et-fichier-journal) (`{"error": "No pump P9", "code": "not_found"}`) ; l'hôte le transmet à la ligne de commande, au serveur MCP et à l'éditeur, et un code inconnu ou absent vaut `failed`. Un plugin Rust le nomme avec `openecraft_api::coded(ErrorKind::NotFound, message)`, une interface le lit avec `openecraft_api::kind_of` ; `API_VERSION` ne change pas. `project` est le projet tel qu'il est dans
@@ -510,7 +510,7 @@ fonctionnalités à un éditeur plus ancien.
 | `{"method": "before_removal", "name", "removed": {"<object>": [<id>, …]}, "project"}` | `{"refuse": "…"}` si les objets ne doivent pas être supprimés, toute autre réponse s'ils peuvent l'être |
 | `{"method": "apply", "name", "params": {…}, "project"}` | `{"records": [{"id", "kind", "fields": {…}}], "deleted_records": [<id>, …], "project": {…}, "result": <any JSON>}` – modifications d'enregistrements de ses types et, s'il a modifié davantage, le projet ; tout est facultatif |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (texte ; `changed` facultatif : les noms que le plugin a modifiés parce que la cible ne les accepte pas, comme le déclare `accepts` de `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`) ; les interfaces les affichent ; `params` contient ce que l'interface a transmis : par convention `page`, le nom d'une page, et `file`, le nom du fichier ; `charset`, les caractères d'un profil d'exportation, à un exportateur avec `accepts`) |
-| `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` est le contenu du fichier, encodé en base64 ; `left_out` (facultatif) dit en phrases ce que le fichier contient et que le projet ne contient pas |
+| `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` est le contenu du fichier, encodé en base64 ; `left_out` (facultatif) dit en phrases ce que le fichier contient et que le projet ne contient pas ; un élément d'une page (ou une page) illisible est omis et y est aussi nommé, un projet illisible sans ses pages est refusé |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – demandé seulement à un importateur décrit avec `"notes": true` : ce qu'il faut savoir du fichier avant de l'importer, en phrases ; une phrase peut être suivie de lignes de détails (après `\n`), que l'éditeur liste en dessous |
 | `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – demandé seulement à un merger listé sous `mergers` ; `source` (facultatif) : les colonnes de l'enregistrement telles que le fichier les nomme, lues par un schéma d'importation ; `left_out` (facultatif) comme pour `import` ; un enregistrement dont le `kind` n'est pas `device` est listé comme ambigu et n'est pas importé |
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "la requête pour le modèle"}` – demandé seulement pour une invite de `describe` |
@@ -1210,6 +1210,14 @@ sur la même face avec ce qui est monté dessus.
 clé d'un symbole intégré, d'un symbole du projet ou d'une variante de symbole de l'article, avec autant de points de
 connexion ; vide pour le symbole intégré de son type) et avec `default` la fonction que `place_part` place ; la réponse
 est la liste. `open_templates` montre le `symbol` d'un modèle qui en nomme un, et `place_open_template` le place.
+
+`copy_part_symbols` met dans les données de l'article (`symbols`) des copies des symboles de projet qu'il nomme, avec la
+`date` donnée ; `list_part_functions` les donne sous `symbols` (`key`, `name`, `from_key`, `from_name`, `date`).
+`save_project_part` apporte les copies de son article dans le projet. Quand le projet a un autre dessin sous la clé,
+`clash` décide : `rename` (la copie vient sous une nouvelle clé, que l'article nomme alors ; la valeur par défaut, sauf
+pour un article que le projet a déjà avec son propre symbole), `keep` ou `replace`. `use_part_symbols` change cette réponse
+plus tard. `parts_save` enregistre les données de l'article telles quelles : appelez `copy_part_symbols` avant qu'un
+article du projet aille ainsi sur le serveur d'articles.
 
 `list_part_variants` donne les variantes de symbole qu'un import EPLAN a données à un article du projet
 (`eplan_variants` des données de l'article) : `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,

@@ -275,3 +275,28 @@ fn a_nested_device_copied_alone_stays_in_its_device() {
     let ids = paste(&mut empty, 0, &copy_with_data(&from, 0, &all), pt(40.0, 40.0));
     assert_eq!(empty.pages[0].symbols.iter().filter(|s| ids.contains(&s.id)).map(|s| s.tag.as_str()).collect::<Vec<_>>(), ["-A1", "-A1-K1", "-A1-K1", "-A1-X1"]);
 }
+
+#[test]
+fn a_pasted_part_names_the_symbol_it_was_placed_with_and_brings_the_others() {
+    use crate::symlib::UserSymbol;
+    use openecraft_parts::{FunctionTemplate, Part};
+    let symbol = |key: &str, name: &str| UserSymbol { key: key.into(), name: name.into(), pins: vec![Default::default()], ..Default::default() };
+    let copy = |key: &str, name: &str| serde_json::json!({ "symbol": symbol(key, name) }).into();
+    let names = |key: &str| FunctionTemplate { symbol: key.into(), ..Default::default() };
+    // The clip has another drawing of `a` than the copy of the part, and none of `b`.
+    let mut clip = Clip {
+        symbols: vec![SymbolInst { id: 1, sym: "user:a".into(), tag: "-K1".into(), ..Default::default() }],
+        parts: vec![Part { number: "P".into(), functions: vec![names("user:a"), names("user:b")], symbols: vec![copy("user:a", "Older"), copy("user:b", "Not placed")], ..Default::default() }],
+        ..Default::default()
+    };
+    clip.symbol_defs.push(symbol("user:a", "Placed"));
+    let mut prj = Project::default();
+    prj.symbols.push(symbol("user:a", "Another"));
+    prj.symbols.push(symbol("user:b", "Another"));
+    paste(&mut prj, 0, &clip, crate::geom::p(40.0, 40.0));
+    let held: Vec<(&str, &str)> = prj.symbols.iter().map(|u| (u.key.as_str(), u.name.as_str())).collect();
+    assert_eq!(held, [("user:a", "Another"), ("user:b", "Another"), ("user:a_import_1", "Placed"), ("user:b_import_1", "Not placed")]);
+    let part = &prj.parts[0];
+    assert_eq!(part.functions.iter().map(|f| f.symbol.as_str()).collect::<Vec<_>>(), ["user:a_import_1", "user:b_import_1"]);
+    assert!(part.symbols.iter().all(|e| part.functions.iter().any(|f| openecraft_parts::symbol_copies::key(e) == Some(&f.symbol))));
+}

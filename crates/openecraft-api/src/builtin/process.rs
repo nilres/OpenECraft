@@ -7,6 +7,7 @@ use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
+use openecraft_core::analysis::Analysis;
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
 use openecraft_core::fluid::{self, LineType, Medium};
 use openecraft_core::index::Index;
@@ -160,7 +161,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 fn list_hoses(prj: &Project, _: &Args) -> Result<Value, String> {
     let open = Netlist::build(prj, false);
     let f = &prj.fluid;
-    let hoses: Vec<Value> = fluid::hoses(prj, &open)
+    // The routing is searched only where there is a hose it could lay.
+    let laid = !prj.layout.enclosures.is_empty() && open.nets.iter().any(|n| n.fluid && !n.mixed);
+    let routing = if laid { Analysis::build(prj).routing } else { Default::default() };
+    let hoses: Vec<Value> = routing.hoses(prj, &open)
         .into_iter()
         .map(|h| {
             let c = &h.config;

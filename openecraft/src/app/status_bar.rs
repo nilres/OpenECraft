@@ -145,10 +145,10 @@ impl App {
                     if ui.small_button(tr("Cancel")).clicked() {
                         self.take_back();
                     }
-                } else if let Some(why) = self.session.not_saved().filter(|_| !self.closed) {
+                } else if let Some((label, why)) = self.changes_kept_here().filter(|_| !self.closed) {
                     // For as long as it lasts: the message of a save that failed goes with the next one.
                     let color = crate::style::colors(self.dark).error;
-                    ui.label(RichText::new(tr("Changes not saved")).color(color)).on_hover_text(why);
+                    ui.label(RichText::new(label).color(color)).on_hover_text(why);
                 }
                 ui.separator();
                 let lang = openecraft_i18n::lang();
@@ -315,6 +315,12 @@ impl Outage {
 }
 
 impl App {
+    /// What the status bar says of changes that are in this window only, and why.
+    fn changes_kept_here(&self) -> Option<(&'static str, &str)> {
+        let not_saved = self.session.not_saved().map(|why| (tr("Changes not saved"), why));
+        not_saved.or_else(|| self.session.not_sent().map(|why| (tr("Changes not sent"), why)))
+    }
+
     /// The source of the open project; true when clicked on a server project.
     pub(super) fn source_segment(&self, ui: &mut egui::Ui) -> bool {
         use crate::startup::Origin;

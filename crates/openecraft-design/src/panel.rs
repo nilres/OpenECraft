@@ -1197,12 +1197,22 @@ fn locate_symbol_by<'a>(prj:&'a Project,s:&crate::model::SymbolInst,items:&dyn F
         let matching:Vec<_>=all.iter().copied().filter(|(_,it)|selected.is_none_or(|part|part==it.part)).collect();
         return if matching.len()==1 {Some(matching[0])} else if all.len()==1 {Some(all[0])} else {None};
     }
-    let mut exact=all.iter().copied().filter(|(_,it)|it.terminal==s.label);
-    match (exact.next(),exact.next()) {
-        (None,_) => all.iter().copied().find(|(_,it)|it.terminal.is_empty()),
-        (Some(first),None) => Some(first),
-        _ => None,
+    // Under its own designation, else, on an upper level of a block, under the one of its base. The base is a search of the
+    // project: only for a strip whose terminals are placed one by one.
+    let named=|label:&str| {
+        let mut exact=all.iter().copied().filter(|(_,it)|it.terminal==label);
+        (exact.next(),exact.next().is_some())
+    };
+    let mut found=named(&s.label);
+    if found.0.is_none() && all.iter().any(|(_,it)|!it.terminal.is_empty()) {
+        if let Some(base)=crate::model::terminal_blocks::base(prj,s).filter(|b|!b.label.is_empty()) {found=named(&base.label);}
     }
+    match found {
+        (_,true) => return None,
+        (Some(first),_) => return Some(first),
+        _ => {}
+    }
+    all.iter().copied().find(|(_,it)|it.terminal.is_empty())
 }
 
 /// Devices with parts that are not placed in any enclosure yet, and fluid device
