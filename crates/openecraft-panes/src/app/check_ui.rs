@@ -632,6 +632,10 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                     scoped = Some(run(openecraft_api::RunScope::Project));
                 }
             });
+            // The box would be squeezed into what is left of the row.
+            if ui.available_size_before_wrap().x < 1.5 * ui.spacing().combo_width {
+                ui.end_row();
+            }
             ui.add_enabled_ui(commands, |ui| {
                 let shown = if in_use.is_empty() { tr("No check scheme").to_string() } else { in_use.clone() };
                 egui::ComboBox::from_id_salt("check_scheme").selected_text(shown).show_ui(ui, |ui| {
