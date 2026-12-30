@@ -31,6 +31,9 @@ pub struct Segment {
     pub to: usize,
     pub length: f32,
     pub angle: f32,
+    /// By how many degrees it bends, counter-clockwise ([`Shape::arcs`]); 0: straight. `length` and `angle` are those of
+    /// the straight way between its points.
+    pub sweep: f32,
     /// A typed length or angle moves the end point; the closing segment of a polygon and
     /// the sides of a rectangle follow their points.
     pub editable: bool,
@@ -89,7 +92,7 @@ pub fn points(s: &Shape) -> Vec<(Role, P)> {
 /// polygon or spline (the chords of a spline) and the sides of a rectangle.
 pub fn segments(s: &Shape) -> Vec<Segment> {
     let pts = points(s);
-    let seg = |from: usize, to: usize, editable: bool| Segment { from, to, length: pts[from].1.dist(pts[to].1), angle: direction(pts[from].1, pts[to].1), editable };
+    let seg = |from: usize, to: usize, editable: bool| Segment { from, to, length: pts[from].1.dist(pts[to].1), angle: direction(pts[from].1, pts[to].1), sweep: arc(s, from), editable };
     match s.kind {
         ShapeKind::Line => vec![seg(0, 1, true)],
         ShapeKind::Polyline | ShapeKind::Polygon => {
@@ -102,6 +105,32 @@ pub fn segments(s: &Shape) -> Vec<Segment> {
         }
         ShapeKind::Rect => (1..=4).map(|i| seg(i, i % 4 + 1, false)).collect(),
         _ => Vec::new(),
+    }
+}
+
+/// By how many degrees segment `i` of a polyline or polygon bends.
+fn arc(s: &Shape, i: usize) -> f32 {
+    if super::has_arcs(s) { s.arcs.get(i).copied().unwrap_or_default() } else { 0.0 }
+}
+
+/// Bends segment `i` of a polyline or polygon by `sweep` degrees (0: straight). False for other shapes, for no such
+/// segment and for a full turn.
+pub fn set_arc(s: &mut Shape, i: usize, sweep: f32) -> bool {
+    if s.spline || !matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon) || i >= segments(s).len() || !sweep.is_finite() || sweep.abs() >= 360.0 {
+        return false;
+    }
+    if s.arcs.len() <= i {
+        s.arcs.resize(i + 1, 0.0);
+    }
+    s.arcs[i] = sweep;
+    trim_arcs(s);
+    true
+}
+
+/// Leaves no straight segments at the end of the list.
+fn trim_arcs(s: &mut Shape) {
+    while s.arcs.last() == Some(&0.0) {
+        s.arcs.pop();
     }
 }
 
@@ -208,8 +237,13 @@ pub fn insert_point(s: &mut Shape, i: usize) -> Option<usize> {
         return None;
     }
     let seg = *segments(s).get(i)?;
-    let middle = (s.pts[seg.from] + s.pts[seg.to]) * 0.5;
+    let (from, to) = (s.pts[seg.from], s.pts[seg.to]);
+    let middle = super::arc_centre(from, to, seg.sweep).map_or((from + to) * 0.5, |c| turn_about(c, from, seg.sweep / 2.0));
     s.pts.insert(seg.from + 1, middle);
+    if seg.from < s.arcs.len() {
+        s.arcs[seg.from] /= 2.0;
+        s.arcs.insert(seg.from, s.arcs[seg.from]);
+    }
     Some(seg.from + 1)
 }
 
@@ -219,7 +253,16 @@ pub fn remove_point(s: &mut Shape, i: usize) -> bool {
     if !matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon) || i >= s.pts.len() || s.pts.len() <= fewest(s) {
         return false;
     }
+    // The way past the point is straight.
+    let before = if i > 0 { i - 1 } else { s.pts.len() - 1 };
+    if let Some(a) = s.arcs.get_mut(before) {
+        *a = 0.0;
+    }
+    if i < s.arcs.len() {
+        s.arcs.remove(i);
+    }
     s.pts.remove(i);
+    trim_arcs(s);
     true
 }
 

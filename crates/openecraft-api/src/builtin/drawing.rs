@@ -16,6 +16,7 @@ use openecraft_core::panel::{self, PanelItem};
 use openecraft_core::parts;
 use openecraft_core::settings;
 use openecraft_core::structure::schemes::DeviceKind;
+use openecraft_core::trim::{self, End, Rounding};
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::snap_lines::{self, SnapLines};
 use openecraft_core::symlib::{inputs, variants, Order, Symbols};
@@ -46,6 +47,9 @@ const MACRO_OR_NAME: &str = tr_const!("Native macro JSON, or a macro library (JS
 const NAME_OF_MACRO: &str = tr_const!("Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first");
 const PLACEMENT_ID: Param = param("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)"));
 const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more");
+const CORNER_X: Param = param("x", Kind::Num, tr_const!("X position of the corner in mm (within 1 mm)"));
+const CORNER_Y: Param = param("y", Kind::Num, tr_const!("Y position of the corner in mm, downwards (within 1 mm)"));
+const CORNER_OF: Param = optional("id", Kind::Int, tr_const!("Only a corner of this rectangle, polyline or polygon"));
 const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
 const SHAPE_SWEEP: Param = optional("sweep", Kind::Num, tr_const!("Arcs and sectors: angle in degrees, counter-clockwise from the start (negative: clockwise)"));
 const SHAPE_ANGLE: Param = optional("angle", Kind::Num, tr_const!("Rectangles and ellipses: rotation about their middle in degrees, counter-clockwise"));
@@ -748,6 +752,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("segment", Kind::Int, tr_const!("Number of the segment as get_shape_segments lists it, from 1")),
             optional("length", Kind::Num, tr_const!("Length in mm on the page")),
             optional("angle", Kind::Num, tr_const!("Angle in degrees, counter-clockwise, 0 pointing right")),
+            optional("sweep", Kind::Num, tr_const!("Polylines and polygons: the segment as an arc of this many degrees, counter-clockwise (negative: clockwise; 0: straight)")),
         ],
         run: |c, a| on_its_page!(c, a, set_shape_segment),
     },
@@ -761,6 +766,40 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("end", Kind::Num, tr_const!("End angle in degrees, counter-clockwise, 0 pointing right")),
         ],
         run: |c, a| on_its_page!(c, a, set_arc_angles),
+    },
+    CtxSpec {
+        name: "cut_off_shape",
+        help: tr_const!("Removes the section of a line, arc or outline at a point, up to the next crossing with another shape, corner or end on both sides; returns the ids of what is left (none: the shape is gone)"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+        ],
+        run: |c, a| on_its_page!(c, a, cut_off_shape),
+    },
+    CtxSpec {
+        name: "change_shape_length",
+        help: tr_const!("Makes a line, an arc or an open polyline longer or shorter at one end, along its way"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            optional_values("end", tr_const!("End that moves (default end)"), &["start", "end"]),
+            param("by", Kind::Num, tr_const!("Length in mm to add; below 0: to take away")),
+        ],
+        run: |c, a| on_its_page!(c, a, change_shape_length),
+    },
+    CtxSpec {
+        name: "fillet_corner",
+        help: tr_const!("Rounds a corner of a rectangle, polyline or polygon, or of two lines whose ends meet, with an arc; returns the ids of the shapes changed and added"),
+        params: &[PAGE, CORNER_X, CORNER_Y, param("radius", Kind::Num, tr_const!("Radius in mm")), CORNER_OF],
+        run: |c, a| on_its_page!(c, a, fillet_corner),
+    },
+    CtxSpec {
+        name: "chamfer_corner",
+        help: tr_const!("Bevels a corner of a rectangle, polyline or polygon, or of two lines whose ends meet; returns the ids of the shapes changed and added"),
+        params: &[PAGE, CORNER_X, CORNER_Y, param("width", Kind::Num, tr_const!("Distance in mm from the corner to the bevel, on both lines")), CORNER_OF],
+        run: |c, a| on_its_page!(c, a, chamfer_corner),
     },
     CtxSpec {
         name: "insert_shape_point",
@@ -3593,7 +3632,13 @@ fn segments_json(s: &Shape) -> Value {
     let segs: Vec<Value> = segments::segments(s)
         .into_iter()
         .enumerate()
-        .map(|(i, g)| json!({ "segment": i + 1, "from": g.from + 1, "to": g.to + 1, "length": r(g.length), "angle": r(g.angle), "editable": g.editable }))
+        .map(|(i, g)| {
+            let mut row = json!({ "segment": i + 1, "from": g.from + 1, "to": g.to + 1, "length": r(g.length), "angle": r(g.angle), "editable": g.editable });
+            if g.sweep != 0.0 {
+                row["sweep"] = json!(r(g.sweep));
+            }
+            row
+        })
         .collect();
     let mut out = json!({ "id": s.id, "kind": s.kind.name(), "points": points, "segments": segs });
     if let Some((start, end)) = segments::arc_angles(s) {
@@ -3617,9 +3662,18 @@ fn set_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn set_shape_segment(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let length = num_in(a, "length", 0.0, NO_MAX)?;
     let angle = num_in(a, "angle", -NO_MAX, NO_MAX)?;
+    let sweep = num_in(a, "sweep", -359.0, 359.0)?;
     let s = shape_mut(prj, a)?;
     let segs = graphics::segments::segments(s);
     let i = table_index(a, "segment", segs.len())?;
+    if let Some(v) = sweep {
+        if !graphics::segments::set_arc(s, i, v) {
+            return Err(tr_fmt!("{} does not apply to this kind of shape", "sweep"));
+        }
+        if length.is_none() && angle.is_none() {
+            return Ok(segments_json(s));
+        }
+    }
     if !segs[i].editable {
         return Err(tr("This segment follows its points: move them instead").to_string());
     }
@@ -3634,6 +3688,55 @@ fn set_arc_angles(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(tr("Only arcs and sectors have a start and an end angle").to_string());
     }
     Ok(segments_json(s))
+}
+
+/// Whether the shape lies on page `i`.
+fn shape_inside(prj: &Project, i: usize, s: &Shape) -> bool {
+    let (w, h) = openecraft_core::frame::of_page(prj, i).size();
+    let r = graphics::shape_bounds(s);
+    let ok = |v: f32, max: f32| v.is_finite() && (-1e-3..=max + 1e-3).contains(&v);
+    ok(r.min.x, w) && ok(r.max.x, w) && ok(r.min.y, h) && ok(r.max.y, h)
+}
+
+fn cut_off_shape(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let at = on_paper(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let ids = trim::cut_off(prj, i, a.int("id").unwrap_or_default() as u64, at)?;
+    Ok(json!({ "ids": ids }))
+}
+
+fn change_shape_length(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let end = match a.str("end").unwrap_or("end").trim().to_ascii_lowercase().as_str() {
+        "start" => End::Start,
+        "end" => End::End,
+        other => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown end: {} (start or end)", other))),
+    };
+    let by = num_in(a, "by", -NO_MAX, NO_MAX)?.unwrap_or_default();
+    if trim::stretched(shape_of(&prj.pages[i], a)?, end, by).is_some_and(|s| !shape_inside(prj, i, &s)) {
+        return Err(tr("The shape would leave the page").to_string());
+    }
+    trim::change_length(prj, i, a.int("id").unwrap_or_default() as u64, end, by)?;
+    Ok(segments_json(shape_of(&prj.pages[i], a)?))
+}
+
+/// Rounds or bevels the corner at `x`, `y` by the argument `size`.
+fn change_corner(prj: &mut Project, a: &Args, how: Rounding, size: &str) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let at = on_paper(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let size = num_in(a, size, 0.0, NO_MAX)?.unwrap_or_default();
+    let of = a.int("id").map(|v| v as u64);
+    let shapes = trim::shown(prj, &prj.pages[i]).filter(|s| of.is_none_or(|id| s.id == id));
+    let corner = trim::corner_at(shapes, at, 1.0).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("No corner of two straight lines there").to_string()))?;
+    Ok(json!({ "ids": trim::round_corner(prj, i, &corner, how, size)? }))
+}
+
+fn fillet_corner(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    change_corner(prj, a, Rounding::Fillet, "radius")
+}
+
+fn chamfer_corner(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    change_corner(prj, a, Rounding::Chamfer, "width")
 }
 
 fn insert_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -3755,7 +3858,13 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
                 match s.kind {
                     ShapeKind::Polygon if v.len() < 3 => return Err(tr("A polygon needs at least three points").to_string()),
                     _ if v.len() < 2 => return Err(tr("A polyline needs at least two points").to_string()),
-                    _ => s.pts = v,
+                    _ => {
+                        // The arcs belong to the segments between the points before.
+                        if v.len() != s.pts.len() {
+                            s.arcs.clear();
+                        }
+                        s.pts = v;
+                    }
                 }
             }
         }
@@ -3779,10 +3888,7 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
         s.angle = v;
     }
     if reshaped || angle.is_some() {
-        let (w, h) = openecraft_core::frame::of_page(prj, i).size();
-        let r = graphics::shape_bounds(s);
-        let ok = |v: f32, max: f32| v.is_finite() && (-1e-3..=max + 1e-3).contains(&v);
-        if !(ok(r.min.x, w) && ok(r.max.x, w) && ok(r.min.y, h) && ok(r.max.y, h)) {
+        if !shape_inside(prj, i, s) {
             return Err(tr("The shape would leave the page").to_string());
         }
     }

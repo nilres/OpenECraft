@@ -611,6 +611,7 @@ No rule {}	Ei sääntöä {}
 No scenario named {}	Ei skenaariota nimeltä {}
 No segment definition {}	Segmenttimääritystä {} ei löydy
 No segment {}	Segmenttiä {} ei ole
+No shape with id {}	Muotoa ID:llä {} ei ole
 No socket outlet, switch or light {}	Pistorasiaa, kytkintä tai valaisinta {} ei löydy
 No station {}	Ei asemaa {}
 No such PV array	Ei tällaista aurinkopaneelikenttää

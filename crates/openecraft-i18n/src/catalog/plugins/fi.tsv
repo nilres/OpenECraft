@@ -1429,7 +1429,6 @@ No safety function {}	Ei turvatoimintoa {}
 No section numbered {}	Osiota numerolla {} ei ole
 No segment {} (1 to {})	Osuutta {} ei ole (1–{})
 No shaft {} in {}	Kohteessa {1} ei ole kuilua {0}
-No shape with id {}	Muotoa ID:llä {} ei ole
 No shield {} on cable {}	Kaapelissa {1} ei ole suojaa {0}
 No sky is \"{}\": clear, partly_cloudy or overcast	Ei ole taivasta \"{}\": clear, partly_cloudy tai overcast
 No socket outlet, switch, light or heating element behind {} in the schematic	Piirikaaviossa ei ole pistorasiaa, kytkintä, valaisinta tai lämmityselementtiä kohteen {} takana

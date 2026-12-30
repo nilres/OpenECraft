@@ -258,6 +258,7 @@ crates/openecraft-canvas/src/editor/text_mode.rs::reattach_labels	gap	puts the l
 crates/openecraft-canvas/src/editor/text_mode.rs::text_arrows	command	move_text
 crates/openecraft-canvas/src/editor/text_mode.rs::text_mouse	command	move_text
 crates/openecraft-canvas/src/editor/text_mode.rs::turn_fields	command	format_text
+crates/openecraft-canvas/src/editor/trim.rs::trim_click	command	cut_off_shape change_shape_length fillet_corner chamfer_corner
 crates/openecraft-canvas/src/panel_ui.rs::control_points_2d	command	move_control_point
 crates/openecraft-canvas/src/panel_ui.rs::end_move	command	set_panel_item mount_panel_item
 crates/openecraft-canvas/src/panel_ui.rs::fittings_menu	command	attach_enclosure set_covers

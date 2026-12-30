@@ -227,6 +227,7 @@ pub fn segment_table(ui: &mut egui::Ui, s: &mut Shape, origin: openecraft_core::
     enum Act {
         Point(usize, openecraft_core::geom::P),
         Segment(usize, Option<f32>, Option<f32>),
+        Arc(usize, f32),
         Insert(usize),
         Remove(usize),
     }
@@ -258,8 +259,9 @@ pub fn segment_table(ui: &mut egui::Ui, s: &mut Shape, origin: openecraft_core::
             return;
         }
         ui.add_space(4.0);
-        egui::Grid::new("segment_lengths").num_columns(4).striped(true).show(ui, |ui| {
-            for h in [tr("Segment"), tr("Length"), tr("Angle"), ""] {
+        let bends = free && !s.spline;
+        egui::Grid::new("segment_lengths").num_columns(4 + usize::from(bends)).striped(true).show(ui, |ui| {
+            for h in [tr("Segment"), tr("Length"), tr("Angle")].into_iter().chain(bends.then(|| tr("Arc"))).chain([""]) {
                 ui.label(RichText::new(h).strong());
             }
             ui.end_row();
@@ -278,6 +280,13 @@ pub fn segment_table(ui: &mut egui::Ui, s: &mut Shape, origin: openecraft_core::
                     ui.label(format!("{:.2} mm", g.length * scale));
                     ui.label(format!("{:.2} °", g.angle));
                 }
+                if bends {
+                    let mut sweep = g.sweep;
+                    let field = egui::DragValue::new(&mut sweep).range(-359.0..=359.0).clamp_existing_to_range(false).speed(1.0).max_decimals(3).suffix(" °");
+                    if ui.add(field).on_hover_text(tr("By how many degrees the segment bends, counter-clockwise; 0: straight")).changed() {
+                        act = Some(Act::Arc(i, sweep));
+                    }
+                }
                 if free && icons::button(ui, Icon::Plus, tr("Inserts a point in the middle of the segment")).clicked() {
                     act = Some(Act::Insert(i));
                 }
@@ -291,6 +300,9 @@ pub fn segment_table(ui: &mut egui::Ui, s: &mut Shape, origin: openecraft_core::
         }
         Some(Act::Segment(i, l, a)) => {
             segments::set_segment(s, i, l, a);
+        }
+        Some(Act::Arc(i, sweep)) => {
+            segments::set_arc(s, i, sweep);
         }
         Some(Act::Insert(i)) => {
             segments::insert_point(s, i);

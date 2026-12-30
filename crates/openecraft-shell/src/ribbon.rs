@@ -144,6 +144,7 @@ pub static TABS: &[Tab] = &[
             g("coordinates", tr_const!("Coordinates"), &[L(C::EnterCoordinates), S(C::SetBasePoint), S(C::ResetBasePoint), S(C::Increment), S(C::GridUnits), S(C::DynamicInput), S(C::KeyboardCursor)]),
             g("layer", tr_const!("Layer"), &[L(C::ActiveLayer), S(C::LayersPane)]),
             g("properties", tr_const!("Properties"), &[L(C::Properties), S(C::PropertiesPane)]),
+            g("trim", tr_const!("Graphics"), &[S(C::CutOffTool), S(C::LengthTool), S(C::FilletTool), S(C::ChamferTool)]),
             g("texts", tr_const!("Texts"), &[L(C::TextMode), S(C::ResetTextPosition)]),
         ],
     },

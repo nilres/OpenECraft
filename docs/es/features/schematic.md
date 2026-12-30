@@ -760,6 +760,18 @@ allí. Los arcos y los sectores toman un *Ángulo inicial* y un *Ángulo final* 
 `get_shape_segments`, `set_shape_point`, `set_shape_segment`, `set_arc_angles`,
 `insert_shape_point` y `remove_shape_point`.
 
+**Herramientas de recorte** (*Edición › Gráficos*): cambian las líneas y los contornos de una página. *Quitar sección*
+elimina la sección en la que se hace clic, hasta el cruce con otra forma, la esquina o el extremo más próximo a ambos
+lados: un círculo pasa a ser un arco, un rectángulo una polilínea, y una forma que nada cruza desaparece. *Cambiar
+longitud* mueve un extremo de una línea, un arco o una polilínea abierta a lo largo de su recorrido, hasta un clic, hasta
+un cruce bajo el puntero o una longitud escrita (menos de 0: se acorta). *Redondear esquinas* y *Achaflanar esquinas*
+actúan sobre las esquinas de rectángulos, polilíneas y polígonos y sobre dos líneas cuyos extremos se tocan, que reciben
+un arco o una línea entre ellas; el radio o el ancho, con un clic o escrito, se mantiene para las siguientes esquinas
+hasta que termina la herramienta. Una forma de un grupo se recorta sola, y lo que se añade entra en su grupo. Las splines
+quedan fuera. Los segmentos de polilíneas y polígonos pueden ser arcos (*Arco* en la tabla de segmentos, en grados en
+sentido antihorario); las versiones anteriores los dibujan rectos. Comandos: `cut_off_shape`, `change_shape_length`,
+`fillet_corner`, `chamfer_corner` y `sweep` de `set_shape_segment`.
+
 Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma al
 arrastrarlos, sobre la rejilla: las esquinas y los centros de los bordes de rectángulos,
 elipses, recuadros de estructura y cajas de dispositivo, las esquinas de las imágenes (se

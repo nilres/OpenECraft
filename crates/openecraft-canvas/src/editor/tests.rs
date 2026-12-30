@@ -496,7 +496,7 @@ fn review_tools_work_on_released_pages() {
 pub(super) const SCREEN: Rect = Rect { min: pos2(0.0, 0.0), max: pos2(1200.0, 800.0) };
 
 /// Clicks at the page point `q`.
-fn click(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, q: P) {
+pub(super) fn click(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, q: P) {
     let at = ed.w2s(SCREEN, q);
     frame(ed, ctx, prj, page, vec![Event::PointerMoved(at)]);
     frame(ed, ctx, prj, page, vec![button(at, true)]);
@@ -505,7 +505,7 @@ fn click(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, q
     frame(ed, ctx, prj, page, vec![Event::PointerMoved(at + vec2(300.0, 0.0))]);
 }
 
-fn ready(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project) {
+pub(super) fn ready(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project) {
     frame(ed, ctx, prj, 0, vec![]);
     frame(ed, ctx, prj, 0, vec![]);
 }
