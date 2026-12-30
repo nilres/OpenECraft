@@ -811,6 +811,8 @@ pub struct Editor {
     /// The window macro (with its placeholder values) `insert` comes from: recorded as
     /// a macro box when placed.
     pub insert_macro: Option<(openecraft_core::macros::Macro, std::collections::BTreeMap<String, String>)>,
+    /// The items and the number of copies while `insert` shows Multiple copy: the click gives the distance.
+    pub insert_copies: Option<(BTreeSet<u64>, usize)>,
     /// Macro boxes are drawn.
     pub show_macro_boxes: bool,
     pub show_revision_marks: bool,
@@ -1014,6 +1016,50 @@ fn ready_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
         .or_else(|| page.cable_defs.iter().find(|c| c.id == id).map(|c| R::from_points(c.a, c.b)))
 }
 
+/// The items of `clip`, moved by `d`, before they are inserted.
+fn draw_clip(g: &mut EguiDraw<'_>, prj: &Project, clip: &Clip, d: P) {
+    for s in &clip.symbols {
+        if let Some(def) = clip.symbol(prj, &s.sym) {
+            let inst = SymbolInst { pos: s.pos + d, ..s.clone() };
+            render::draw_placed_symbol(g, prj, &def, &inst, Ink::Ghost);
+        }
+    }
+    for w in &clip.wires {
+        let path: Vec<_> = w.drawn_points().into_iter().map(|q| q + d).collect();
+        g.poly(&path, false, render::WIRE_W, Ink::Ghost, false);
+    }
+    for s in &clip.shapes {
+        let mut s = s.clone();
+        graphics::map_shape(&mut s, |q| q + d);
+        render::draw_shape(g, &s, Ink::Ghost);
+    }
+    for i in &clip.images {
+        g.rect(i.a + d, i.b + d, render::SYMBOL_W, Ink::Ghost, false);
+    }
+}
+
+/// The copies of Multiple copy, each `by` further: an outline for each one in view, with its `items`
+/// drawn as long as they are not too many for a frame.
+fn draw_copies(g: &mut EguiDraw<'_>, prj: &Project, page_i: usize, clip: &Clip, items: usize, count: usize, by: P) {
+    let extent = drawing_extent(prj, clip);
+    let mut left = preview::MANY;
+    for k in 1..=count {
+        let d = by * k as f32;
+        let r = Rect::from_two_pos(g.w2s(extent.min + d), g.w2s(extent.max + d)).expand(3.0);
+        if !g.painter.clip_rect().intersects(r) {
+            continue;
+        }
+        g.painter.rect_stroke(r, 2.0, Stroke::new(1.0, g.pal.ghost.gamma_multiply(0.5)), egui::StrokeKind::Outside);
+        if items <= left {
+            left -= items;
+            draw_clip(g, prj, clip, d);
+            for t in &clip.texts {
+                render::draw_text_item(g, prj, page_i, &TextItem { pos: t.pos + d, ..t.clone() }, Ink::Ghost);
+            }
+        }
+    }
+}
+
 /// The extent of `clip` with the graphics of its symbols, not only their insertion
 /// points ([`Clip::bounds`]).
 fn drawing_extent(prj: &Project, clip: &Clip) -> R {
@@ -1078,6 +1124,7 @@ impl Default for Editor {
             read_only_reason: String::new(),
             review_layer: true,
             insert_macro: None,
+            insert_copies: None,
             show_macro_boxes: true,
             review_selected: None,
             wire_start: None,
@@ -1145,6 +1192,14 @@ pub struct PlaceFunction {
     pub mirror: bool,
 }
 
+/// The copies of Multiple copy the canvas asks for, each `by` further than the one before.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlaceCopies {
+    pub items: BTreeSet<u64>,
+    pub count: usize,
+    pub by: P,
+}
+
 /// What the canvas wants the application to do.
 #[derive(Default)]
 pub struct CanvasOutput {
@@ -1176,6 +1231,8 @@ pub struct CanvasOutput {
     /// A function to draw once more (Place in another representation): the application runs
     /// the command `place_function`.
     pub place_function: Option<PlaceFunction>,
+    /// Multiple copy placed with the mouse.
+    pub place_copies: Option<PlaceCopies>,
     /// The canvas with the select tool, for the context menu.
     pub response: Option<egui::Response>,
 }
@@ -1300,6 +1357,7 @@ impl Editor {
         self.place_once = None;
         self.place_function = None;
         self.place_part = None;
+        self.insert_copies = None;
         self.pts.clear();
         self.coords.picking_base = false;
         self.dynamic.typing = None;
@@ -1386,6 +1444,7 @@ impl Editor {
             Tool::CableDef => tr_fmt!("Draw a line across the wires that are cores of cable {} · Esc or right click to finish", self.cable_target),
             Tool::StructureBox => tr("Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish").to_string(),
             Tool::Region => tr_fmt!("Click the corners of the region · double click, {} or right click ends the outline, then set its identifiers in the properties · Esc to finish", self.key(finish)),
+            Tool::Insert if self.insert_copies.is_some() => tr("Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel").to_string(),
             Tool::Insert => tr("Click to insert · Esc cancel").to_string(),
             Tool::Comment => tr("Click to place a comment").to_string(),
             Tool::Markup(..) => tr("Click to place the markup text").to_string(),
@@ -1478,8 +1537,11 @@ impl Editor {
         }
     }
 
-    /// [`Self::cancel`] where the tool goes on, on another page.
+    /// [`Self::cancel`] where the tool goes on, on another page; Multiple copy ends, its items are on this one.
     fn stop(&mut self) {
+        if self.insert_copies.is_some() {
+            self.set_tool(Tool::Select);
+        }
         self.wire_start = None;
         self.pts.clear();
         self.drag = Drag::None;
@@ -2749,23 +2811,9 @@ impl Editor {
             Tool::Insert => {
                 if let Some(clip) = &self.insert {
                     let d = ops::paste_offset(clip, sn);
-                    for s in &clip.symbols {
-                        if let Some(def) = clip.symbol(prj,&s.sym) {
-                            let inst = SymbolInst { pos: s.pos + d, ..s.clone() };
-                            render::draw_placed_symbol(g, prj, &def, &inst, Ink::Ghost);
-                        }
-                    }
-                    for w in &clip.wires {
-                        let path: Vec<_> = w.drawn_points().into_iter().map(|q| q + d).collect();
-                        g.poly(&path, false, render::WIRE_W, Ink::Ghost, false);
-                    }
-                    for s in &clip.shapes {
-                        let mut s = s.clone();
-                        graphics::map_shape(&mut s, |q| q + d);
-                        render::draw_shape(g, &s, Ink::Ghost);
-                    }
-                    for i in &clip.images {
-                        g.rect(i.a + d, i.b + d, render::SYMBOL_W, Ink::Ghost, false);
+                    match &self.insert_copies {
+                        Some((items, count)) => draw_copies(g, prj, page_i, clip, items.len(), *count, d),
+                        None => draw_clip(g, prj, clip, d),
                     }
                 }
             }
@@ -3600,6 +3648,15 @@ impl Editor {
                     self.select_at(prj, page_i, q, shift);
                 }
                 self.select_mouse(ui, resp, prj, idx, page_i, rect, world, true, out);
+            }
+            Tool::Insert if self.insert_copies.is_some() => {
+                let by = click.zip(self.insert.as_ref()).map(|(sn, clip)| ops::paste_offset(clip, sn));
+                // Not on the items themselves.
+                if let Some(by) = by.filter(|by| !by.same(P::default())) {
+                    out.place_copies = self.insert_copies.take().map(|(items, count)| PlaceCopies { items, count, by });
+                    self.insert = None;
+                    self.set_tool(Tool::Select);
+                }
             }
             Tool::Insert => {
                 if let (Some(sn), Some(clip)) = (click, click.and_then(|_| self.insert.take())) {

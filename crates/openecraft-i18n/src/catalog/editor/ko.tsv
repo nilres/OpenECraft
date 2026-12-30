@@ -544,6 +544,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	배치도에서 해당 위치를 클릭하십시오
 Click where the air-termination rods go on the roofs in the site plan	배치도에서 지붕 위 피뢰침 위치를 클릭합니다
 Click where the earth rods go in the site plan	배치도에서 접지봉 위치를 클릭합니다
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	첫 번째 복사본의 위치를 클릭: 나머지는 같은 거리로 이어집니다 · Esc 또는 오른쪽 클릭으로 취소
 Click where the macro {} goes	매크로 {}을(를) 놓을 위치를 클릭하십시오
 Click where the middle of a freestanding PV array goes in the site plan	배치도에서 지상형 태양광 어레이의 중심이 놓일 위치를 클릭하십시오
 Click where the middle of a freestanding PV array goes · Esc: stop	지상형 태양광 어레이의 중심이 놓일 위치를 클릭 · Esc: 종료
@@ -778,6 +779,7 @@ Delete template	템플릿 삭제
 Delete the group	그룹 삭제
 Delete the layer; its items move to the default layer	레이어 삭제. 레이어의 항목은 기본 레이어로 이동합니다
 Delete the property and all its values	속성 및 모든 값 삭제
+Delete the symbol {}?	심볼 {}을(를) 삭제하시겠습니까?
 Delete this workspace	이 작업 공간 삭제
 Delete variant	변형 삭제
 Delete zone	구역 삭제
@@ -848,6 +850,7 @@ Disconnection of distribution circuits	배전 회로의 차단
 Disconnection of final circuits	최종 회로의 차단
 Distance	거리
 Distance from devices, rails and busbars	장치, 레일 및 부스바와의 거리
+Distance in mm	거리(mm)
 Distance of signals and fluids from power	신호 및 유체와 전력 간의 거리
 Distance of the opening from the left end of the wall, seen from inside the room	방 안에서 볼 때 벽 왼쪽 끝에서 개구부까지의 거리
 Distance of the points	점 간격
@@ -1174,6 +1177,7 @@ Fullest stretch	가장 많이 찬 구간
 Function properties	기능 속성
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	이 열에서 자체 기능 텍스트가 없는 기능의 기능 텍스트(장치 목록, 단자, 플러그 및 PLC 다이어그램)
 Function texts	기능 텍스트
+Function {}	기능 {}
 Functions of the parts	부품의 기능
 Functions of the project data not placed yet	아직 배치되지 않은 프로젝트 데이터의 기능
 Furniture	가구
@@ -2167,6 +2171,7 @@ Place in the room	공간 내 위치
 Place in the site plan	배치도에 배치
 Place the georeferenced point everything is measured from	모든 측정의 기준이 되는 지리 참조점을 배치합니다
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	설비의 지리 참조점을 배치도에 배치합니다. 좌표는 건물 창에 입력하며 모든 점은 이 점에서 측정됩니다
+Place with the mouse	마우스로 배치
 Placed by hand	수동 배치
 Placed by hand; choosing a side places them anew.	수동으로 배치됨. 방향을 선택하면 다시 배치됩니다.
 Placed here: {}	여기에 배치됨: {}
@@ -2456,7 +2461,6 @@ Reset to automatic placement	자동 배치로 되돌리기
 Reset to level above	위 수준으로 재설정
 Reset to standard	표준으로 재설정
 Restart and update	다시 시작하여 업데이트
-Restore	복원
 Restore down	이전 크기로 복원
 Restored as it was last saved	마지막으로 저장된 상태로 복원
 Restored without the changes of the other side of the merge: the copy has both sides	병합의 다른 쪽 변경 사항 없이 복원됨: 사본에 양쪽 내용이 모두 있음
@@ -3216,6 +3220,7 @@ The share of the light the glass lets through (light transmittance)	유리가 �
 The share of the light the slats reflect	슬랫이 반사하는 빛의 비율
 The share of the opening its frame and bars take	프레임과 창살이 차지하는 개구부의 비율
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	사용 시간의 절반 이상에서 주광만으로 충분한 작업면의 비율
+The short and long names of the manufacturers and suppliers	제조업체와 공급업체의 약칭과 정식 명칭
 The side of {} is open	{}의 측면이 개방되어 있습니다
 The standard {} has a macro of this name: that one is inserted.	표준 {}에 이 이름의 매크로가 있습니다. 그 매크로가 삽입됩니다.
 The standard {} has a template of this name: choose another name	표준 {}에 이 이름의 템플릿이 있습니다. 다른 이름을 선택하십시오
@@ -3255,6 +3260,7 @@ Theme	테마
 There are several planned devices {} in the segment: change the tag of one of them	세그먼트에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
 There are several segments {}: rename one of them	세그먼트 {}이(가) 여러 개 있습니다. 그중 하나의 이름을 바꾸십시오
 These options came along without their configurator condition, which the target does not have or does not meet: {}	이 옵션은 구성기 조건 없이 복사되었습니다. 대상에 해당 조건이 없거나 조건을 충족하지 않습니다: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	프로젝트의 다음 부품이 이 심볼을 지정합니다. 삭제하면 종류의 기본 제공 심볼이 대신 사용됩니다:
 These settings are edited in their panes:	이 설정은 각 창에서 편집합니다:
 They stay and shine with the field; otherwise the field takes their place	그대로 유지되며 배열과 함께 빛을 냅니다. 없으면: 배열이 그 자리를 대신합니다
 They stay kept and are tried again at the next start.	보관된 상태로 유지되며 다음 시작 시 다시 시도합니다.

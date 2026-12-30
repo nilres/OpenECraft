@@ -559,6 +559,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Щёлкните по его месту на генплане
 Click where the air-termination rods go on the roofs in the site plan	Щёлкните на ситуационном плане, где стоят молниеприёмные стержни на крышах
 Click where the earth rods go in the site plan	Щёлкните на ситуационном плане, где находятся вертикальные заземлители
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Щёлкните место первой копии: остальные следуют на том же расстоянии · Esc или правый щелчок – отмена
 Click where the macro {} goes	Щёлкните, куда поместить макрос {}
 Click where the middle of a freestanding PV array goes in the site plan	Щёлкните на генплане, где находится середина наземного фотоэлектрического поля
 Click where the middle of a freestanding PV array goes · Esc: stop	Щёлкните, где находится середина наземного фотоэлектрического поля · Esc: стоп
@@ -801,6 +802,7 @@ Delete template	Удалить шаблон
 Delete the group	Удалить группу
 Delete the layer; its items move to the default layer	Удалить слой; его объекты переносятся на слой по умолчанию
 Delete the property and all its values	Удалить свойство со всеми значениями
+Delete the symbol {}?	Удалить символ {}?
 Delete this workspace	Удалить это рабочее пространство
 Delete variant	Удалить вариант
 Delete zone	Удалить зону
@@ -873,6 +875,7 @@ Disconnection of distribution circuits	Отключение распредели
 Disconnection of final circuits	Отключение конечных цепей
 Distance	Расстояние
 Distance from devices, rails and busbars	Расстояние от устройств, реек и шин
+Distance in mm	Расстояние в мм
 Distance of signals and fluids from power	Расстояние сигнальных линий и гидропневматики от силовых
 Distance of the opening from the left end of the wall, seen from inside the room	Расстояние проёма от левого конца стены, если смотреть изнутри помещения
 Distance of the points	Расстояние между точками
@@ -1208,6 +1211,7 @@ Fullest stretch	Наиболее заполненный участок
 Function properties	Свойства функции
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Текст функции для функций в этом столбце, у которых нет собственного (список устройств, схемы клемм, штекеров и ПЛК)
 Function texts	Тексты функций
+Function {}	Функция {}
 Functions of the parts	Функции изделий
 Functions of the project data not placed yet	Ещё не размещённые функции данных проекта
 Furniture	Мебель
@@ -2235,6 +2239,7 @@ Place in the site plan	Разместить на генплане
 Place text	Разместить текст
 Place the georeferenced point everything is measured from	Разместить геопривязанную точку, от которой всё измеряется
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Разместить геопривязанную точку установки на генплане; её координаты вводятся на панели Здания, каждая точка измеряется от неё
+Place with the mouse	Разместить мышью
 Placed by hand	Размещено вручную
 Placed by hand; choosing a side places them anew.	Размещены вручную; выбор стороны размещает их заново.
 Placed here: {}	Размещено здесь: {}
@@ -2539,7 +2544,6 @@ Reset to automatic placement	Вернуть автоматическое раз�
 Reset to level above	Сбросить к уровню выше
 Reset to standard	Сбросить к стандартным
 Restart and update	Перезапустить и обновить
-Restore	Восстановить
 Restore down	Восстановить
 Restored as it was last saved	Восстановлено в последнем сохранённом виде
 Restored without the changes of the other side of the merge: the copy has both sides	Восстановлено без изменений другой стороны слияния: в копии есть обе стороны
@@ -3327,6 +3331,7 @@ The share of the light the glass lets through (light transmittance)	Доля с�
 The share of the light the slats reflect	Доля света, которую отражают ламели
 The share of the opening its frame and bars take	Доля проёма, которую занимают рама и переплёты
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Доля рабочей плоскости, где одного дневного света достаточно не менее чем в половине часов использования
+The short and long names of the manufacturers and suppliers	Краткие и полные названия производителей и поставщиков
 The side of {} is open	Сторона {} открыта
 The standard {} has a macro of this name: that one is inserted.	В стандарте {} есть макрос с этим именем: вставляется он.
 The standard {} has a template of this name: choose another name	В стандарте {} есть шаблон с этим именем: выберите другое имя
@@ -3367,6 +3372,7 @@ Theme	Тема
 There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
 There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Эти опции скопированы без условия конфигуратора, которого в цели нет или которое там не выполняется: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Эти изделия проекта указывают этот символ. Без него его заменит встроенный символ данного вида:
 These settings are edited in their panes:	Эти настройки изменяются в их панелях:
 They stay and shine with the field; otherwise the field takes their place	Они остаются и светят вместе с полем; иначе поле занимает их место
 They stay kept and are tried again at the next start.	Они остаются сохранёнными, и при следующем запуске попытка повторится.

@@ -559,6 +559,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Klicka där den ligger i situationsplanen
 Click where the air-termination rods go on the roofs in the site plan	Klicka i situationsplanen där spetsledarna ska stå på taken
 Click where the earth rods go in the site plan	Klicka i situationsplanen där jordspetten ska sitta
+Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel	Klicka där den första kopian ska vara: de övriga följer med samma avstånd · Esc eller högerklick avbryter
 Click where the macro {} goes	Klicka där makrot {} ska placeras
 Click where the middle of a freestanding PV array goes in the site plan	Klicka i situationsplanen där mitten av ett markmonterat solcellsfält ska ligga
 Click where the middle of a freestanding PV array goes · Esc: stop	Klicka där mitten av ett markmonterat solcellsfält ska ligga · Esc: avsluta
@@ -802,6 +803,7 @@ Delete template	Ta bort mall
 Delete the group	Ta bort gruppen
 Delete the layer; its items move to the default layer	Ta bort lagret; dess objekt flyttas till standardlagret
 Delete the property and all its values	Ta bort egenskapen och alla dess värden
+Delete the symbol {}?	Ta bort symbolen {}?
 Delete this workspace	Ta bort den här arbetsytan
 Delete variant	Ta bort variant
 Delete zone	Ta bort zon
@@ -874,6 +876,7 @@ Disconnection of distribution circuits	Frånkoppling av fördelningsledningar
 Disconnection of final circuits	Frånkoppling av gruppledningar
 Distance	Avstånd
 Distance from devices, rails and busbars	Avstånd från apparater, skenor och samlingsskenor
+Distance in mm	Avstånd i mm
 Distance of signals and fluids from power	Avstånd för signaler och fluider från kraft
 Distance of the opening from the left end of the wall, seen from inside the room	Öppningens avstånd från väggens vänstra ände, sett inifrån rummet
 Distance of the points	Avstånd mellan punkterna
@@ -1209,6 +1212,7 @@ Fullest stretch	Fullaste sträcka
 Function properties	Funktionsegenskaper
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Funktionstext för de funktioner i den här kolumnen som saknar egen (apparatlista, plint-, kontaktdons- och PLC-scheman)
 Function texts	Funktionstexter
+Function {}	Funktion {}
 Functions of the parts	Artiklarnas funktioner
 Functions of the project data not placed yet	Funktioner i projektdata som inte är placerade än
 Furniture	Möbler
@@ -2236,6 +2240,7 @@ Place in the site plan	Placera i situationsplanen
 Place text	Placera text
 Place the georeferenced point everything is measured from	Placera den georefererade punkten som allt mäts från
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placera anläggningens georefererade punkt i situationsplanen; dess koordinater anges i panelen Byggnader, varje punkt mäts sedan från den
+Place with the mouse	Placera med musen
 Placed by hand	Placerad manuellt
 Placed by hand; choosing a side places them anew.	Placerade manuellt; att välja en sida placerar dem på nytt.
 Placed here: {}	Placerat här: {}
@@ -2540,7 +2545,6 @@ Reset to automatic placement	Återställ automatisk placering
 Reset to level above	Återställ till nivån ovanför
 Reset to standard	Återställ till standard
 Restart and update	Starta om och uppdatera
-Restore	Återställ
 Restore down	Återställ
 Restored as it was last saved	Återställd som den senast sparades
 Restored without the changes of the other side of the merge: the copy has both sides	Återställd utan ändringarna från den andra sidan av sammanslagningen: kopian har båda sidorna
@@ -3328,6 +3332,7 @@ The share of the light the glass lets through (light transmittance)	Den andel av
 The share of the light the slats reflect	Den andel av ljuset som lamellerna reflekterar
 The share of the opening its frame and bars take	Den andel av öppningen som dess karm och spröjs tar
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Den andel av arbetsplanet där enbart dagsljuset räcker under minst hälften av användningstimmarna
+The short and long names of the manufacturers and suppliers	Tillverkarnas och leverantörernas korta och långa namn
 The side of {} is open	Sidan av {} är öppen
 The standard {} has a macro of this name: that one is inserted.	Standarden {} har ett makro med detta namn: det är det som infogas.
 The standard {} has a template of this name: choose another name	Standarden {} har en mall med detta namn: välj ett annat namn
@@ -3368,6 +3373,7 @@ Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
 There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Dessa alternativ kom med utan sitt konfiguratorvillkor, som målet inte har eller inte uppfyller: {}
+These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Dessa artiklar i projektet anger symbolen. Utan den träder den inbyggda symbolen för slaget in:
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:
 They stay and shine with the field; otherwise the field takes their place	De finns kvar och lyser med fältet; annars tar fältet deras plats
 They stay kept and are tried again at the next start.	De behålls och ett nytt försök görs vid nästa start.
