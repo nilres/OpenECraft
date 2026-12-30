@@ -26,13 +26,15 @@ fn local_route_keeps_the_exact_interruption_endpoint_without_named_shortcuts() {
 
 #[test]
 fn a_loop_can_return_to_another_port_of_the_starting_junction() {
-    let pin=PinRef {page:0,sym:1,pin:0};
+    let pin=PinRef {page:0,sym:1,pin:0};let other=PinRef {page:0,sym:2,pin:0};
     let sites=vec![
         Site {page:0,symbol:Some(100),points:vec![p(0.,0.);3],links:vec![(0,1),(1,2)],arms:Vec::new()},
-        Site {page:0,symbol:Some(100),points:vec![p(0.,0.);2],links:vec![(0,1)],arms:Vec::new()},
+        Site {page:0,symbol:Some(100),points:vec![p(0.,0.);3],links:vec![(0,1),(0,2)],arms:Vec::new()},
     ];
-    let context=Context::new(&sites,HashMap::from([((0,2),vec![pin])]),HashMap::from([((0,0),vec![(1,0)]),((1,1),vec![(0,1)])]));
-    assert_eq!(context.beyond(0,0),vec![(pin,false)]);
+    // Wires join port 0 and port 1 of both; a device lies at port 2 of each.
+    let through=HashMap::from([((0,0),vec![(1,0)]),((1,0),vec![(0,0)]),((0,1),vec![(1,1)]),((1,1),vec![(0,1)])]);
+    let context=Context::new(&sites,HashMap::from([((0,2),vec![pin]),((1,2),vec![other])]),through);
+    assert_eq!(context.beyond(0,0).into_iter().collect::<HashSet<_>>(),HashSet::from([(pin,false),(other,false)]));
 }
 
 #[test]
@@ -436,4 +438,34 @@ fn wires_at_the_pin_views_of_a_connection_point_end_there() {
         crate::device_boxes::place_point(&mut prj,page,p(48.,40.),0,"-A1","1").unwrap();
     }
     assert_eq!(drawn_ends(&prj),[(1,2),(1,3)]);
+}
+
+/// The pairs of the drawing without the drawn targets of its wires.
+fn default_ends(mut prj:Project)->Vec<(u64,u64)> {
+    for w in prj.pages.iter_mut().flat_map(|pg|&mut pg.wires) {w.explicit_junctions=None;}
+    let mut out:Vec<_>=endpoint_pairs(&prj).into_iter().collect();
+    out.sort_unstable();
+    out
+}
+
+/// #2708: nothing is at the source of the T-junction but an arrow used nowhere else.
+#[test]
+fn a_junction_without_a_device_at_its_source_joins_its_targets() {
+    let prj=drawn(&[Arrow("Z1",0,p(20.,100.)),Draw::Wire(0,p(20.,100.),p(80.,100.)),Tee(0,p(80.,100.),TeeDir::Down),
+        Draw::Wire(0,p(80.,100.),p(80.,140.)),Device(1,0,p(80.,140.)),Draw::Wire(0,p(80.,100.),p(160.,100.)),Device(2,0,p(160.,100.))]);
+    assert_eq!(drawn_ends(&prj),[(1,2)]);
+    assert_eq!(default_ends(prj),[(1,2)]);
+}
+
+/// Two T-junctions on one page start at one wire that device 1 feeds.
+#[test]
+fn two_junctions_on_one_fed_source_join_each_device_once() {
+    let mut items=vec![Device(1,0,p(0.,100.)),Draw::Wire(0,p(0.,100.),p(40.,100.))];
+    for (id,y) in [(2,60.),(4,160.)] {
+        items.extend([Draw::Wire(0,p(40.,100.),p(40.,y)),Draw::Wire(0,p(40.,y),p(80.,y)),Tee(0,p(80.,y),TeeDir::Down),
+            Draw::Wire(0,p(80.,y),p(80.,y+30.)),Device(id,0,p(80.,y+30.)),Draw::Wire(0,p(80.,y),p(160.,y)),Device(id+1,0,p(160.,y))]);
+    }
+    let prj=drawn(&items);
+    assert_eq!(drawn_ends(&prj),[(1,2),(1,3),(1,4),(1,5)]);
+    assert_eq!(default_ends(prj),[(1,2),(1,3),(1,4),(1,5)]);
 }
