@@ -78,6 +78,9 @@ pub struct EngineeringUi {
     pub boxes_kept: super::remote_ui::Answers,
     /// The text the list of the macro boxes is filtered by.
     pub boxes_filter: String,
+    /// The state the list shows (none: every one), and whether its tree goes by page instead of by macro.
+    pub boxes_state: Option<macro_boxes::State>,
+    pub boxes_by_page: bool,
     /// The macro box whose data are open in the list, as typed so far: its id, version and source, and the description.
     pub box_data: Option<(u64, macros::MacroData, String)>,
     /// The update scheme chosen above the list of the macro boxes; empty: every box.
@@ -108,6 +111,41 @@ impl SchemeForm {
         let of = if self.of.is_empty() { &self.name } else { &self.of };
         serde_json::json!({ "name": of.trim(), "new_name": self.name.trim(), "macros": lines(&self.macros), "pages": lines(&self.pages), "new_version": self.new_version })
     }
+}
+
+/// How the list of the macro boxes names a state.
+fn state_name(state: macro_boxes::State) -> &'static str {
+    match state {
+        macro_boxes::State::Current => tr("current"),
+        macro_boxes::State::Outdated => tr("changed in the library"),
+        macro_boxes::State::Missing => tr("not in the library"),
+    }
+}
+
+/// The macro boxes of a level of the tree, each by its place among all, with the name of the level: a macro
+/// by its name, or a page in the order of the project.
+pub fn box_levels(prj: &Project, boxes: &[(usize, u64, String, macro_boxes::State)], by_page: bool, shown: impl Fn(&str, &str, macro_boxes::State) -> bool) -> Vec<(String, Vec<usize>)> {
+    let mut levels: Vec<(String, Vec<usize>)> = Vec::new();
+    let mut last = None;
+    let mut of: BTreeMap<&str, usize> = BTreeMap::new();
+    for (i, (pi, _, name, state)) in boxes.iter().enumerate() {
+        let page = &prj.pages[*pi];
+        if !shown(name, &page.name, *state) {
+            continue;
+        }
+        let known = if by_page { last.filter(|(p, _)| p == pi).map(|(_, at)| at) } else { of.get(name.as_str()).copied() };
+        let at = known.unwrap_or_else(|| {
+            levels.push((if by_page { tr_fmt!("Page {}", prj.page_full_name(page)) } else { name.clone() }, Vec::new()));
+            levels.len() - 1
+        });
+        last = Some((*pi, at));
+        of.insert(name, at);
+        levels[at].1.push(i);
+    }
+    if !by_page {
+        levels.sort_by(|a, b| openecraft_core::model::natural_cmp(&a.0, &b.0));
+    }
+    levels
 }
 
 pub enum MacroAction {
@@ -311,28 +349,43 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         ui.weak(tr("Macros inserted from now on are recorded as macro boxes."));
                     }
                     if boxes.len() > 1 {
-                        ui.add(egui::TextEdit::singleline(&mut st.boxes_filter).hint_text(tr("Filter…")).desired_width(200.0)).on_hover_text(tr("Macro, page or state"));
+                        ui.horizontal(|ui| {
+                            ui.add(egui::TextEdit::singleline(&mut st.boxes_filter).hint_text(tr("Filter…")).desired_width(200.0)).on_hover_text(tr("Macro, page or state"));
+                            ui.selectable_value(&mut st.boxes_by_page, false, tr("By macro"));
+                            ui.selectable_value(&mut st.boxes_by_page, true, tr("By page"));
+                        });
+                        // Buttons, as a list that opens would close the menu it is in.
+                        ui.horizontal_wrapped(|ui| {
+                            ui.selectable_value(&mut st.boxes_state, None, tr("All states"));
+                            for state in [macro_boxes::State::Current, macro_boxes::State::Outdated, macro_boxes::State::Missing] {
+                                ui.selectable_value(&mut st.boxes_state, Some(state), state_name(state));
+                            }
+                        });
                     }
                     let box_data = &mut st.box_data;
                     let wanted = if boxes.len() > 1 { st.boxes_filter.trim().to_lowercase() } else { String::new() };
+                    let of_state = st.boxes_state.filter(|_| boxes.len() > 1);
+                    let levels = box_levels(&session.prj, &boxes, st.boxes_by_page, |name, page, state| {
+                        of_state.is_none_or(|s| s == state) && (wanted.is_empty() || [name, page, state_name(state)].iter().any(|t| t.to_lowercase().contains(&wanted)))
+                    });
+                    if levels.is_empty() && !boxes.is_empty() {
+                        ui.weak(tr("No macro box fits the filter."));
+                    }
                     // As high as an open form needs it: a menu would keep it at the height of the rows.
                     egui::ScrollArea::vertical().max_height(320.0).min_scrolled_height(320.0).show(ui, |ui| {
-                        for (pi, id, name, st) in &boxes {
+                        let mut row = |ui: &mut egui::Ui, (pi, id, name, st): &(usize, u64, String, macro_boxes::State)| {
                             let page = &session.prj.pages[*pi].name;
-                            let (state, color) = match st {
-                                macro_boxes::State::Current => (tr("current"), ui.visuals().weak_text_color()),
-                                macro_boxes::State::Outdated => (tr("changed in the library"), crate::style::warning()),
-                                macro_boxes::State::Missing => (tr("not in the library"), crate::style::error()),
+                            let color = match st {
+                                macro_boxes::State::Current => ui.visuals().weak_text_color(),
+                                macro_boxes::State::Outdated => crate::style::warning(),
+                                macro_boxes::State::Missing => crate::style::error(),
                             };
-                            if !wanted.is_empty() && ![name.as_str(), page.as_str(), state].iter().any(|t| t.to_lowercase().contains(&wanted)) {
-                                continue;
-                            }
                             ui.horizontal(|ui| {
                                 if icons::button(ui, Icon::Next, tr("Show")).clicked() {
                                     out.action = Some(MacroAction::GotoBox(*pi, *id));
                                 }
                                 ui.label(tr_fmt!("Page {}: {}", page, name));
-                                let label = ui.colored_label(color, state);
+                                let label = ui.colored_label(color, state_name(*st));
                                 // What the box was placed from, looked up only while the text is shown.
                                 let b = session.prj.pages[*pi].macro_boxes.iter().find(|b| b.id == *id).filter(|_| *st == macro_boxes::State::Outdated && label.hovered());
                                 let had = b.and_then(|b| macro_boxes::origin(&session.prj, b)).zip(macros::find(&session.prj, lib, name)).filter(|(had, m)| had != m);
@@ -378,6 +431,14 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                     out.action = Some(MacroAction::BoxData { id: *id, data: data.clone(), description: description.clone() });
                                 }
                             }
+                        };
+                        for (level, held) in &levels {
+                            let head = egui::CollapsingHeader::new(format!("{level} ({})", held.len())).default_open(true);
+                            openecraft_ui::tree::node(ui, head, ("macro boxes", st.boxes_by_page, level), |ui| {
+                                for &i in held {
+                                    row(ui, &boxes[i]);
+                                }
+                            });
                         }
                     });
                     if out.action.as_ref().is_some_and(|a| !matches!(a, MacroAction::SetScheme { .. } | MacroAction::RemoveScheme(_))) {

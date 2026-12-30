@@ -629,3 +629,38 @@ fn an_update_scheme_is_made_in_the_list_of_the_macro_boxes_and_chooses_what_is_u
     p.click("Update 2 changed macros");
     assert_eq!(versions(&p), ["2", "2"]);
 }
+
+#[test]
+fn the_macro_boxes_are_a_tree_by_macro_or_page_filtered_by_state() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    for (page, name) in [(2, "Pump"), (1, "Pump"), (1, "Lamp")] {
+        let id = prj.new_id();
+        prj.pages[page].macro_boxes.push(macro_boxes::MacroBox { id, name: name.into(), ..Default::default() });
+    }
+    let lamp = macros::Macro { name: "Lamp".into(), ..Default::default() };
+    prj.pages[1].macro_boxes[1].source = macro_boxes::fingerprint(&lamp.clip);
+    app.macro_lib.macros = vec![lamp];
+    let row = |page: usize, name: &str| format!("Page {}: {name}", prj.pages[page].name);
+    let rows = [row(1, "Pump"), row(2, "Pump"), row(1, "Lamp")];
+    let page = format!("Page {} (2)", prj.page_full_name(&prj.pages[1]));
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (3)");
+    for level in ["Pump (2)", "Lamp (1)"] {
+        assert!(!p.frame(Vec::new(), level).is_empty(), "{level}");
+    }
+    p.click("By page");
+    assert!(p.app.eng.boxes_by_page);
+    assert!(!p.frame(Vec::new(), &page).is_empty());
+    let shown = |p: &mut Pane| rows.iter().map(|r| !p.frame(Vec::new(), r).is_empty()).collect::<Vec<_>>();
+    assert_eq!(shown(&mut p), [true, true, true]);
+    // The button above the two rows that say the same.
+    p.click_at("not in the library", 2, 0.0);
+    assert_eq!(p.app.eng.boxes_state, Some(macro_boxes::State::Missing));
+    assert_eq!(shown(&mut p), [true, true, false]);
+    p.app.eng.boxes_state = Some(macro_boxes::State::Outdated);
+    assert_eq!(shown(&mut p), [false, false, false]);
+    assert!(!p.frame(Vec::new(), "No macro box fits the filter.").is_empty());
+}
