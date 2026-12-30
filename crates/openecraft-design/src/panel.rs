@@ -2474,10 +2474,8 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let usable = !rules.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
         // A link stays at its device, unless a rule of its own leads it through a duct (or points lead it on the door).
         let at_device = link && c.cable.is_empty();
-        let steps = rules.steps(&RuledWire { from: &from, to: &to, potential: &c.potential, class: carried.class, enclosures: (ea, eb), at: (pa.pos, pb.pos), usable: usable && !at_device });
-        let steps = if at_device { through_steps(steps) } else { steps };
-        let point = |s, pin| points.get(&ia.id).and_then(|of| point_of(prj, of, s, pin));
-        let across = |a: P, b: P| link_route(ia, [point(sa, c.a.pin), point(sb, c.b.pin)], vec![a, b]);
+        let steps = steps_for(&rules, RuledWire { from: &from, to: &to, potential: &c.potential, class: carried.class, enclosures: (ea, eb), at: (pa.pos, pb.pos), usable }, at_device);
+        let across = |a: P, b: P| link_route(prj, ia, points.get(&ia.id), [(sa, c.a.pin), (sb, c.b.pin)], vec![a, b]);
         let carried = Some(carried);
         let mut ruled = Ruled::default();
         let (r, length, door_routes, legs) = match (da, db) {
@@ -2559,16 +2557,21 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
     Wired { routed, ends, routed_at, open, open_at }
 }
 
-/// The steps of the rules for a link of one device: they count only where they lead it through a duct.
-fn through_steps(steps: Vec<route_rules::Step>) -> Vec<route_rules::Step> {
-    if steps.iter().any(|s| s.take == crate::model::routing3d::Take::Through) { steps } else { Vec::new() }
+/// The steps of the rules for the wire `w`. A link of one device (`at_device`) stays at it: the rules
+/// for all wires do not count, and its own ones only where they lead it through a duct.
+fn steps_for(rules: &WireRules, w: RuledWire, at_device: bool) -> Vec<route_rules::Step> {
+    if !at_device {
+        return rules.steps(&w);
+    }
+    let own = rules.steps(&RuledWire { usable: false, ..w });
+    if own.iter().any(|s| s.take == crate::model::routing3d::Take::Through) { own } else { Vec::new() }
 }
 
 /// The way of a wire between two connection points of the device `it`: across the device from
 /// one to the other, over its front where they open to opposite sides. A point that is not known
 /// may be anywhere on it: its longer side counts.
-fn link_route(it: &PanelItem, ends: [Option<&PlacedPoint>; 2], points: Vec<P>) -> Route {
-    let plate_length = match ends {
+fn link_route(prj: &Project, it: &PanelItem, placed: Option<&Vec<PlacedPoint>>, ends: [(&crate::model::SymbolInst, usize); 2], points: Vec<P>) -> Route {
+    let plate_length = match ends.map(|(s, pin)| placed.and_then(|of| point_of(prj, of, s, pin))) {
         [Some(a), Some(b)] => {
             let across = (a.pos[0] - b.pos[0]).hypot(a.pos[1] - b.pos[1]);
             let opposite = crate::parts::vec3::dot(a.dir, b.dir) < -0.5;
