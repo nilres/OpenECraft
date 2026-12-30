@@ -513,20 +513,13 @@ pub fn signal_name<'a>(prj: &Project, name: &'a str) -> &'a str {
     if prj.potential_root(name) == name { "" } else { name }
 }
 
-/// Whether the net `n` has a potential of its own: a potential symbol on it, or the name of a defined
-/// potential. The name of an interruption point alone only says where its wire goes on.
-fn names_potential(prj: &Project, nl: &Netlist, n: usize) -> bool {
-    let net = &nl.nets[n];
-    net.named && (prj.potentials.iter().any(|d| d.name == net.name) || net.pins.iter().any(|q| crate::netlist::on_potential_symbol(prj, *q)))
-}
-
 /// Follows the connection of the wire `wire` as far as `extent` says. It does not run into a
 /// net that names another potential: behind a breaker, `1L1` is one of its own. The signals of one
 /// potential are the same potential for [`Extent::Potential`].
 pub fn track(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64, extent: Extent) -> Option<Tracked> {
     let (net, &start) = (open.net_of_wire(wire)?, nl.wire_net.get(&wire)?);
-    let own = |n: usize| names_potential(prj, nl, n).then(|| nl.nets[n].name.clone());
-    let potential = own(start).or_else(|| passed_name(prj, nl, start, |n| names_potential(prj, nl, n), false));
+    let own = |n: usize| own_potential(prj, &nl.nets[n]).then(|| nl.nets[n].name.clone());
+    let potential = own(start).or_else(|| passed_name(prj, nl, start, |n| own_potential(prj, &nl.nets[n]), false));
     let name = potential.clone().unwrap_or_default();
     let root = prj.potential_root(&name).to_string();
     let mut out = Tracked { signal: if root == name { String::new() } else { name }, potential: root, ..Default::default() };
@@ -624,13 +617,13 @@ impl Places {
 
 /// The places of every potential of the project in natural order of the names: those with a potential
 /// symbol, also without a definition, and the defined ones, also without a place. An interruption
-/// point counts where its name is that of a potential.
+/// point counts where its name is that of a potential, `L1`, `N` or `PE` also without a definition ([`own_potential`]).
 pub fn places(prj: &Project, nl: &Netlist) -> Vec<Places> {
     let symbols = prj.symbol_table();
     let label = |q: &PinRef| crate::netlist::name_given(prj, &symbols, *q);
     let mut found: std::collections::BTreeMap<&str, Places> = prj.potentials.iter().map(|d| (d.name.as_str(), Places::default())).collect();
     let nets = || nl.nets.iter().filter(|n| n.named);
-    for (name, _) in nets().flat_map(|n| &n.pins).filter_map(label).filter(|l| l.1) {
+    for (name, _) in nets().flat_map(|n| &n.pins).filter_map(label).filter(|l| l.1 || net_kind(prj, l.0) != PotentialKind::Other) {
         found.entry(name).or_default();
     }
     for net in nets() {
@@ -693,7 +686,7 @@ pub fn tree(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<PotentialNode> {
     let mut passed = Vec::new();
     for (i, net) in open.nets.iter().enumerate() {
         let Some(&at) = net.wires.first().and_then(|w| nl.wire_net.get(&w.1)) else { continue };
-        let named = |n: usize| names_potential(prj, nl, n);
+        let named = |n: usize| own_potential(prj, &nl.nets[n]);
         let name = names.entry(at).or_insert_with(|| {
             if named(at) { Some((nl.nets[at].name.clone(), true)) } else { passed_name(prj, nl, at, named, false).map(|n| (n, false)) }
         });
