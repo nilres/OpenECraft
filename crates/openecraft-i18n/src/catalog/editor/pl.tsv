@@ -1249,6 +1249,7 @@ Generic	Ogólne
 German zones (DIN 18015-3)	Strefy niemieckie (DIN 18015-3)
 Getting started	Pierwsze kroki
 Give new ID	Nadaj nowy identyfikator
+Give these pages the next free numbers	Nadaj tym stronom kolejne wolne numery
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Nadaje urządzeniom, których litery nie pasują, kod ich klasy (wszystkim ich funkcjom); zajęte oznaczenie otrzymuje kolejny numer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Nadaje folderowi projektu nowy identyfikator projektu, np. folderowi skopiowanemu ręcznie, który ma być osobnym projektem
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Nadaje oknom wybranego pomieszczenia typową osłonę, opuszcza lub podnosi ich osłony albo je usuwa; światło dzienne w danym momencie jest obliczane z nimi
@@ -1746,11 +1747,13 @@ Move right in the 3D view (held)	Ruch w prawo w widoku 3D (przytrzymaj)
 Move selection by	Przesuń zaznaczenie o
 Move selection by…	Przesuń zaznaczenie o…
 Move the devices of this page into the new structure	Przenieś urządzenia tej strony do nowej struktury
+Move the devices on these pages into the new structure	Przenieś urządzenia z tych stron do nowej struktury
 Move the selection or the keyboard cursor down by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w dół
 Move the selection or the keyboard cursor left by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w lewo
 Move the selection or the keyboard cursor right by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w prawo
 Move the selection or the keyboard cursor up by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w górę
 Move to section	Przenieś do sekcji
+Move to structure	Przenieś do struktury
 Move to window	Przenieś do okna
 Move up	Przesuń w górę
 Move up in the 3D view (held)	Ruch w górę w widoku 3D (przytrzymaj)
@@ -1760,6 +1763,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Porusza się do tyłu
 Moves forward	Porusza się do przodu
 Moves to the top level as page {}	Przechodzi na najwyższy poziom jako strona {}
+Moves to {}	Przechodzi do {}
 Moves to {} as page {}	Przechodzi do {} jako strona {}
 Moving	Przesuwanie
 Multi-line	Wielokreskowy
@@ -1855,6 +1859,7 @@ New, empty placement scheme	Nowy, pusty schemat rozmieszczenia
 Newer in the project	Nowszy w projekcie
 Newer in the target	Nowszy w miejscu docelowym
 Newer version: {}	Nowsza wersja: {}
+New…	Nowy…
 Next free contact numbers on this device	Następne wolne numery styków tego urządzenia
 Next handle of the layout item being moved or placed	Następny punkt chwytu przesuwanego lub umieszczanego elementu zabudowy
 Next item	Następny element
@@ -2031,6 +2036,7 @@ Open a specific project	Otwórz określony projekt
 Open and save shared projects, lock pages	Otwieraj i zapisuj projekty współdzielone, blokuj strony
 Open archive…	Otwórz archiwum…
 Open arrow	Strzałka otwarta
+Open as copy	Otwórz jako kopię
 Open as project	Otwórz jako projekt
 Open cable ducts	Otwórz korytka kablowe
 Open demo project	Otwórz projekt demonstracyjny
@@ -2078,6 +2084,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} jest pomijany
 OpenECraft {} is up to date	OpenECraft {} jest aktualny
 Opened {}	Otwarto {}
+Opened {} as a copy: Save asks where to put the project	Otwarto {} jako kopię: Zapisz zapyta, gdzie umieścić projekt
 Opened {} from Vault (version {})	Otwarto {} z Vault (wersja {})
 Opened {} from the project server	Otwarto {} z serwera projektów
 Opening angle of the door in the 3D view	Kąt otwarcia drzwi w widoku 3D
@@ -3688,6 +3695,7 @@ Y axis	Oś Y
 YYYY-MM-DD	RRRR-MM-DD
 Year	Rok
 Year of weather of {} read	Odczytano rok pogodowy dla {}
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Możesz otworzyć go jako kopię: oryginał pozostanie bez zmian, a Zapisz zapyta, gdzie umieścić projekt.
 You may only view this project.	Możesz tylko wyświetlać ten projekt.
 You may only view {}: nothing can be copied into it.	Możesz tylko wyświetlać {}: nie można do niego nic skopiować.
 You may review this project: comments, markup and approvals, no other changes.	Możesz recenzować ten projekt: komentarze, adnotacje i zatwierdzenia, bez innych zmian.
@@ -3880,6 +3888,7 @@ x {}, z {}	x {}, z {}
 {} cables	Kable: {}
 {} cables, {} %	Kable: {}, {} %
 {} cannot be repaired from its backup.	Nie można naprawić {} z kopii zapasowej.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	Nie można przekonwertować {} w jego miejscu, ponieważ nie można zachować obok oryginału: {}.
 {} catalog parts added	Dodano artykuły katalogowe: {}
 {} cells changed	Zmienione komórki: {}
 {} cells changed, {} problems: {}	Zmienione komórki: {}, problemy: {}: {}
@@ -3911,6 +3920,7 @@ x {}, z {}	x {}, z {}
 {} devices added	Dodane urządzenia: {}
 {} devices do not fit	Niepasujące urządzenia: {}
 {} devices get a new tag	Urządzenia, które otrzymają nowe oznaczenie: {}
+{} devices keep their structure, as their new tags are used already: {}	{} urządzeń zachowuje swoją strukturę, bo ich nowe oznaczenia są już używane: {}
 {} devices placed, {} wires routed ({} m)	Umieszczone urządzenia: {}, poprowadzone przewody: {} ({} m)
 {} devices renamed	Zmieniono nazwy urządzeń: {}
 {} differences to {}	Różnice w stosunku do {1}: {0}
@@ -3958,6 +3968,7 @@ x {}, z {}	x {}, z {}
 {} is not in the disk image	{} nie ma w obrazie dysku
 {} is not in the parts database yet: import it, then drag it here	{} nie ma jeszcze w bazie części: zaimportuj go, a potem przeciągnij tutaj
 {} is not made for wall mounting: place it on a mounting rail	{} nie jest przeznaczony do montażu naściennego: umieść go na szynie
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} nie zostanie nadpisany, ponieważ nie można zachować obok oryginału: {}. Zapisz projekt w innym miejscu za pomocą Zapisz jako
 {} is set off by hand; the next click lets it go	{} ustawiono ręcznie na wył.; następne kliknięcie zwalnia
 {} is set on by hand; the next click lets it go	{} ustawiono ręcznie na wł.; następne kliknięcie zwalnia
 {} items copied	Skopiowane elementy: {}
@@ -4022,6 +4033,7 @@ x {}, z {}	x {}, z {}
 {} pages, users: {}	Stron: {}, użytkownicy: {}
 {} pages; their names start with {}	Stron: {}; ich nazwy zaczynają się od {}
 {} parts added to the database	Dodano artykuły do bazy danych: {}
+{} parts did not move into the parts folder as they were. Their original data is in {}.	Artykuły, które nie trafiły do folderu artykułów w niezmienionej postaci: {}. Ich oryginalne dane są w {}.
 {} parts of the database updated – synchronize the project parts in parts management	Zaktualizowano artykuły bazy danych: {} – zsynchronizuj artykuły projektu w zarządzaniu artykułami
 {} parts of the network	Części sieci: {}
 {} parts were not imported completely	Artykuły zaimportowane niecałkowicie: {}
@@ -4065,7 +4077,6 @@ x {}, z {}	x {}, z {}
 {} warnings	Ostrzeżenia: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	W międzyczasie {} zmieniono na serwerze projektów. Twoje wpisy zostały zachowane; utwórz kopię ponownie, aby skopiować aktualnie zapisany stan.
 {} was imported into the parts database; its page no longer exists	{} zaimportowano do bazy danych artykułów; jego strona już nie istnieje
-{} was not opened: the original could not be kept.	Nie otwarto {}: nie udało się zachować oryginału.
 {} was repaired. The files as they were: {}	Naprawiono {}. Pliki w poprzednim stanie: {}
 {} was taken there and is now {}.	{} było tam już zajęte i teraz to {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} zapisano bez zmian wprowadzonych przez inny program, a projekt pozostaje tam, gdzie był: {}

@@ -537,6 +537,7 @@ Ids of interruption points	中断点的 ID
 Ids of page items	页元素的 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	符号和连接符号的 id（默认：页面上的所有符号）
 Ids of the kept content (default: all of it)	保留内容的 id（默认：全部）
+Ids of the pages to move, instead of or beside their names	要移动的页面的 ID，代替名称或与名称并用
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	一年中日光小时的一半所达到的室外照度，单位 lx；0：未知
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	开阔阴天天空下的照度，单位 lx，大于 0（默认 10000）
@@ -788,6 +789,7 @@ Moves an air-termination rod, changes its height, renames or removes it	移动�
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	在机柜和房间树的顺序中，将机柜或房间移到另一个之前或之后（并柜的机柜在其并柜排列内重新排列，或随排列一起移动；房间在房间之间移动，并放到另一个房间的楼层）
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	移动导线的一端：该端离开原来连接的对象，并连接到所接触的对象；导线保持直角
 Moves or turns an observer of a room, or changes its name or the height of its eyes	移动或旋转房间的观察者，或更改其名称或眼睛高度
+Moves pages to another structure, e.g. another function or location, in one step	一步将页面移动到另一结构，例如另一功能或位置
 Moves symbols, wires and texts; connected wire ends follow	移动符号、导线和文本；所连接的导线端会跟随移动
 Moves the page before this page of its section (or of the section given)	将页移到其分节（或指定分节）中此页之前
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	将分节移到其上级分节（或指定上级）中此分节之前；分节保留其编号，除非该编号在那里已被占用（重新编号用 renumber_pages sections）
@@ -843,6 +845,7 @@ Navigators and lists of objects as definitions	以定义形式表示的导航器
 New corners of the outline in mm	轮廓的新角点，单位 mm
 New device tag	新设备标识符
 New identifier	新标识符
+New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	页面在此结构方面的新标识；空：无；省略：保持不变
 New name (the wires of the class keep it)	新名称（该类别的导线保留它）
 New name of the title block	标题栏的新名称
 New page name	新页名
@@ -1008,6 +1011,7 @@ Page template (list_page_templates) instead of kind	页模板 (list_page_templat
 Page to move it to (default: its page)	要移到的页（默认：符号所在的页）
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
 Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
+Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	页码在新结构中已被使用的页面获得那里的下一个空闲页码；否则拒绝移动（默认 false）
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	带后缀的页 (3.a) 保持为前一页的子页（默认 true）
 Panel layout checks	安装板布局检查
 Panel manufacturing	机柜制造
@@ -1115,7 +1119,6 @@ Programs	程序
 Progress (%)	进度 (%)
 Project checks	项目检查
 Project exports	项目导出
-Project imports	项目导入
 Project languages, dictionary and translations	项目语言、词典和翻译
 Project reports	项目报表
 Project statistics	项目统计
@@ -1464,6 +1467,7 @@ The definition as JSON with its name (snake_case) and title: root (device, page,
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON 格式的定义，含名称 (snake_case) 和标题：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load 或 assembly), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total，code (list_report_steps 的步骤)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 格式的定义：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load 或 assembly), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	设备无法放入导轨 {}
+The devices on the pages get the new structure too (default true)	页面上的设备也获得新结构（默认 true）
 The drawing as DXF text	DXF 文本形式的图纸
 The end: from or to	端点：from 或 to
 The feedback (CSV with header or JSON)	反馈（带标题行的 CSV 或 JSON）
@@ -1490,6 +1494,7 @@ The number of copies must be between 1 and 100	副本数必须介于 1 和 100 �
 The number of cores must be from 1 to 60	芯数必须在 1 到 60 之间
 The ordered standards of the project that library items are looked up in, first match down to General	项目中查找库项的有序标准，从第一个匹配直到 General
 The page is released	该页已发布
+The pages to move (names separated by commas)	要移动的页面（名称以逗号分隔）
 The plinth height must not be negative	底座高度不能为负数
 The plot frame {} is in use	图框 {} 正在使用中
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	图框 {} 被页 {} 使用：此更改后项目的标准中将不再有它

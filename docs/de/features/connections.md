@@ -354,7 +354,8 @@ Vorschau der neuen Kennzeichen; alles, was auf ein Kennzeichen verweist, folgt (
 Leisten,
 Stecker, SPS-Daten, Schaltschrankaufbau, Kabelbäume); Kennzeichen von Betriebsmitteln,
 die nicht platziert sind
-(Betriebsmittelliste, Schaltschrankaufbau), werden nicht an andere vergeben. *Start ›
+(Betriebsmittelliste, Schaltschrankaufbau), werden nicht an andere vergeben. Gezählt wird
+Spalte für Spalte oder Zeile für Zeile (von links nach rechts, dann nach unten; `renumber_devices --rows`). *Start ›
 Seiten neu nummerieren…* nummeriert Seiten
 mit Startwert und Schrittweite, je Struktur neu beginnend und unter Beibehaltung der
 Unterseiten (`3.a`; *Start › Neue Seite › Neue

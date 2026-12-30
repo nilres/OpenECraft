@@ -1886,6 +1886,7 @@ Git would run programs that this repository names itself when it reads the chang
 GitHub's command line program gh is not installed on this computer. With it the pull request is made here, with its checks and page pictures	GitHubin komentoriviohjelma gh ei ole asennettuna tähän tietokoneeseen. Sen avulla pull request luodaan täältä tarkistuksineen ja sivukuvineen
 Give new ID	Anna uusi tunnus
 Give the distance of the two points above	Anna yllä olevien kahden pisteen välinen etäisyys
+Give these pages the next free numbers	Anna näille sivuille seuraavat vapaat numerot
 Give this working copy a new number	Anna tälle työkopiolle uusi numero
 Gives every selected object with the same symbol the places and settings of all texts of {}, the object selected first	Antaa jokaiselle valitulle samalla symbolilla varustetulle objektille ensimmäisenä valitun objektin {} kaikkien tekstien sijainnit ja asetukset
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Antaa laitteille, joiden kirjaimet eivät sovi, niiden luokan tunnuksen (kaikki niiden toiminnot); varattu tunnus saa seuraavan numeron
@@ -2267,6 +2268,7 @@ Later	Myöhemmin
 Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
 Latitude, longitude	Leveys, pituus
 Lay it beside this route: it goes along when that one changes	Aseta se tämän reitin viereen: se kulkee mukana, kun reitti muuttuu
+Lay jumpers through the cable ducts	Vedä sillat johtokanavissa
 Lay the route selected through points: click the surfaces it is to pass, one after the other	Reititä valittu yhteys pisteiden kautta: napsauta pintoja, joiden kautta sen tulee kulkea, yksi kerrallaan
 Layer in the cable duct	Kerros johtokourussa
 Layer {}	Taso {}
@@ -2556,6 +2558,7 @@ Move right in the 3D view (held)	Liiku oikealle 3D-näkymässä (pidä painettun
 Move selection by	Siirrä valintaa
 Move selection by…	Siirrä valintaa…
 Move the devices of this page into the new structure	Siirrä tämän sivun laitteet uuteen rakenteeseen
+Move the devices on these pages into the new structure	Siirrä näiden sivujen laitteet uuteen rakenteeseen
 Move the projects out of the folder first	Siirrä ensin projektit pois kansiosta
 Move the selection or the keyboard cursor down by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel alas
 Move the selection or the keyboard cursor left by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel vasemmalle
@@ -2563,6 +2566,7 @@ Move the selection or the keyboard cursor right by one increment	Siirrä valinta
 Move the selection or the keyboard cursor up by one increment	Siirrä valintaa tai näppäimistökohdistinta yksi askel ylös
 Move to	Siirrä kohteeseen
 Move to section	Siirrä osioon
+Move to structure	Siirrä rakenteeseen
 Move to window	Siirrä ikkunaan
 Move up	Siirrä ylöspäin
 Move up in the 3D view (held)	Liiku ylöspäin 3D-näkymässä (pidä painettuna)
@@ -2574,6 +2578,7 @@ Moves forward	Liikkuu eteenpäin
 Moves this function to the existing device {}	Siirtää tämän toiminnon olemassa olevaan laitteeseen {}
 Moves this function to the new device {}	Siirtää tämän toiminnon uuteen laitteeseen {}
 Moves to the top level as page {}	Siirtyy ylimmälle tasolle sivuksi {}
+Moves to {}	Siirtyy kohteeseen {}
 Moves to {} as page {}	Siirtyy osioon {} sivuksi {}
 Moving	Siirtäminen
 Moving a device leaves its lines where they are; the check "Lines left by a move" lists each one that still ends open.	Laitteen siirtäminen jättää sen viivat paikoilleen; tarkistus "Siirron jättämät viivat" luettelee jokaisen edelleen avoimeksi jäävän.
@@ -2701,6 +2706,7 @@ Newer in the project	Uudempi projektissa
 Newer in the source	Uudempi lähteessä
 Newer in the target	Uudempi kohdekansiossa
 Newer version: {}	Uudempi versio: {}
+New…	Uusi…
 Next free contact numbers on this device	Laitteen seuraavat vapaat kosketinnumerot
 Next handle of the layout item being moved or placed	Siirrettävän tai sijoitettavan asennusosan seuraava tartuntapiste
 Next item	Seuraava kohde
@@ -2980,6 +2986,7 @@ Open a specific project	Avaa tietty projekti
 Open and save shared projects, lock pages	Avaa ja tallenna jaettuja projekteja, lukitse sivuja
 Open archive…	Avaa arkisto…
 Open arrow	Avoin nuoli
+Open as copy	Avaa kopiona
 Open as project	Avaa projektina
 Open at GitHub	Avaa GitHubissa
 Open cable ducts	Avaa johtokanavat
@@ -3032,6 +3039,7 @@ OpenECraft {} is skipped	OpenECraft {} ohitetaan
 OpenECraft {} is up to date	OpenECraft {} on ajan tasalla
 Opened the project again on the project server: a new session	Projekti avattiin uudelleen projektipalvelimella: uusi istunto
 Opened {}	Avattu {}
+Opened {} as a copy: Save asks where to put the project	{} avattu kopiona: Tallenna kysyy, mihin projekti tallennetaan
 Opened {} from Vault (version {})	{} avattiin Vaultista (versio {})
 Opened {} from the project server	{} avattu projektipalvelimelta
 Opening and saving projects starts in the folder of projects; project, page and structure templates and title blocks in the folder of templates; parts, macros, symbols, rule sets and property libraries in the folder of libraries. The category tree names top groups, manufacturers, suppliers, product groups or subgroups: the part browser shows them first, in this order. The backup keeps a project file as <file>.bak before it is saved over; project folders and split projects are kept by version control.	Projektien avaaminen ja tallentaminen alkaa projektikansiosta; projekti-, sivu- ja rakennemallit sekä nimiöt mallikansiosta; osat, makrot, symbolit, sääntökokoelmat ja ominaisuuskirjastot kirjastokansiosta. Luokkapuu nimeää pääryhmät, valmistajat, toimittajat, tuoteryhmät tai alaryhmät: osaselain näyttää ne ensin tässä järjestyksessä. Varmuuskopio säilyttää projektitiedoston nimellä <tiedosto>.bak ennen ylikirjoittamista; projektikansiot ja jaetut projektit hallitaan versionhallinnalla.
@@ -5392,6 +5400,7 @@ Wire {} – {}  ({} of {} here, click again for the next)	Johto {} – {}  ({}/{
 Wire {} – {}  {} mm	Johto {} – {}  {} mm
 Wires and potentials	Johtimet ja potentiaalit
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Fluidivoima- ja PI-symbolien porttien väliset johdot ovat letkuja / putkia: omat verkkonsa, numeroidaan johtojen numeroinnilla, luetellaan letkuluettelossa.
+Wires between two connection points of one device, also of a terminal strip placed as a whole, run through the cable ducts like all others; otherwise from point to point at the device	Yhden laitteen, myös kokonaisena sijoitetun riviliitinriman, kahden liitäntäpisteen väliset johdot kulkevat johtokanavissa kuten muutkin; muuten pisteestä pisteeseen laitteen luona
 Wires crossing without connection	Ilman liitosta risteävät johtimet
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Tästä on lähdettävä johtimia kaikkiin neljään suuntaan. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Luokan johdot saavat sen värin, poikkipinta-alan ja johdintyypin, ellei niitä ole asetettu johdolle tai sen yhteyden määrityspisteeseen; luokka ei koskaan yhdistä niitä.
@@ -5459,6 +5468,7 @@ Year of weather of {} read	Säävuosi {} luettu
 Year-month-day	Vuosi-kuukausi-päivä
 Yesterday	Eilen
 You are responsible for the data	Olet vastuussa tiedoista
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Voit avata sen kopiona: alkuperäinen säilyy ennallaan, ja Tallenna kysyy, mihin projekti tallennetaan.
 You may only view this project.	Voit vain katsella tätä projektia.
 You may only view {}: nothing can be copied into it.	Voit vain katsella kohdetta {}: siihen ei voi kopioida mitään.
 You may review this project: comments, markup and approvals, no other changes.	Voit tarkastaa tämän projektin: kommentit, merkinnät ja hyväksynnät, ei muita muutoksia.
@@ -5683,7 +5693,6 @@ x {}, z {}	x {}, z {}
 {} ({} of {})	{} ({} / {})
 {} ({} open)	{} ({} avoinna)
 {} / {} mm  (column {})	{} / {} mm  (sarake {})
-{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.	{} EPLAN-symbolimääritystä luettu, {} puuttuu tiedostosta. Tuo osat uudelleen käyttääksesi niitä.
 {} K at mid-height, {} K at the top	{} K keskikorkeudella, {} K yläosassa
 {} PLC function texts updated	{} PLC-toimintotekstiä päivitetty
 {} UTC	{} UTC
@@ -5723,6 +5732,7 @@ x {}, z {}	x {}, z {}
 {} cancelled	{} peruutettu
 {} cannot be read: {}	Kohdetta {} ei voida lukea: {}
 {} cannot be repaired from its backup.	Kohdetta {} ei voi korjata sen varmuuskopiosta.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	Kohdetta {} ei voi muuntaa paikallaan, koska alkuperäistä ei voi säilyttää sen vieressä: {}.
 {} catalog parts added	{} luettelo-osaa lisätty
 {} cells are read only and stay as they are: {}	{} solua on vain luku -tilassa ja jää ennalleen: {}
 {} cells changed	{} solua muutettu
@@ -5761,6 +5771,7 @@ x {}, z {}	x {}, z {}
 {} devices added	{} laitetta lisättiin
 {} devices do not fit	{} laitetta ei sovi
 {} devices get a new tag	{} laitetta saa uuden tunnuksen
+{} devices keep their structure, as their new tags are used already: {}	{} laitetta säilyttää rakenteensa, koska niiden uudet tunnukset ovat jo käytössä: {}
 {} devices of the system are no longer in the file	{} järjestelmän laitetta ei enää löydy tiedostosta
 {} devices placed, {} wires routed ({} m)	{} laitetta sijoitettu, {} johtoa reititetty ({} m)
 {} devices renamed	{} laitetta nimettiin uudelleen
@@ -5826,6 +5837,7 @@ x {}, z {}	x {}, z {}
 {} is not in the parts database yet: import it, then drag it here	{} ei ole vielä osatietokannassa: tuo se ja vedä se sitten tähän
 {} is not installed or not on the search path	{} ei ole asennettuna tai ei löydy hakupolulta
 {} is not made for wall mounting: place it on a mounting rail	{} ei ole tarkoitettu seinäasennukseen: aseta se asennuskiskoon
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	Kohdetta {} ei korvata, koska alkuperäistä ei voi säilyttää sen vieressä: {}. Tallenna projekti toiseen paikkaan komennolla Tallenna nimellä
 {} is on no page	{} ei ole millään sivulla
 {} is open in another window already.	{} on jo auki toisessa ikkunassa.
 {} is open in another window: close it there or choose another place.	{} on auki toisessa ikkunassa: sulje se siellä tai valitse toinen sijainti.
@@ -5926,6 +5938,7 @@ x {}, z {}	x {}, z {}
 {} pages; their names start with {}	{} sivua; niiden nimet alkavat {}
 {} parts added to the database	{} osaa lisätty tietokantaan
 {} parts deleted	{} osaa poistettu
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} osaa ei siirtynyt osakansioon sellaisenaan. Niiden alkuperäiset tiedot ovat kohteessa {}.
 {} parts of the database updated – synchronize the project parts in parts management	Tietokannan {} osaa päivitettiin – synkronoi projektin osat osien hallinnassa
 {} parts of the network	{} verkon osaa
 {} parts were not imported completely	{} osaa ei tuotu kokonaan
@@ -5985,7 +5998,6 @@ x {}, z {}	x {}, z {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Projektia {} on sillä välin muutettu projektipalvelimella. Syöttämäsi tiedot säilyvät; luo kopio uudelleen, jotta nykyinen tallennettu tila kopioidaan.
 {} was imported into the parts database; its page no longer exists	{} tuotiin osatietokantaan; sen sivua ei enää ole
 {} was left out by the program that has the project open: {}	Projektin avannut ohjelma jätti kohteen {} pois: {}
-{} was not opened: the original could not be kept.	Tiedostoa {} ei avattu: alkuperäistä ei voitu säilyttää.
 {} was not opened: the read was stopped to close the window.	Kohdetta {} ei avattu: lukeminen pysäytettiin ikkunan sulkemiseksi.
 {} was not read again; Save asks where to keep the project.	Kohdetta {} ei luettu uudelleen; Tallenna kysyy, mihin projekti tallennetaan.
 {} was repaired. The files as they were: {}	{} korjattiin. Tiedostot sellaisina kuin ne olivat: {}

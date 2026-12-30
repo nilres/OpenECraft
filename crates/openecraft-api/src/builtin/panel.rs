@@ -1345,10 +1345,9 @@ fn get_panel_points(prj:&Project,a:&Args)->Result<Value,String> {
 /// Changes the items of the enclosure `ei` with `f`: the routes laid by hand go along with the
 /// devices ([`manual::go_along`]).
 fn moving<T>(prj: &mut Project, ei: usize, f: impl FnOnce(&mut Project) -> Result<T, String>) -> Result<T, String> {
-    let before = manual::Before::of(prj, ei);
+    let before = manual::Before::of(prj, ei).map(|b| (b, openecraft_core::analysis::Analysis::build(prj)));
     let out = f(prj)?;
-    if let Some(before) = before.filter(|b| b.moved(prj)) {
-        let an = openecraft_core::analysis::Analysis::build(prj);
+    if let Some((before, an)) = before.filter(|(b, _)| b.moved(prj)) {
         manual::go_along(prj, &an.routing, &before);
     }
     Ok(out)

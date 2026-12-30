@@ -1249,6 +1249,7 @@ Generic	Obecné
 German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
 Give new ID	Přidělit nové ID
+Give these pages the next free numbers	Dát těmto stránkám další volná čísla
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Přidělí složce projektu nové ID projektu, např. ručně zkopírované složce, která má být samostatným projektem
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Přiřadí oknům vybrané místnosti běžné stínění, spustí nebo zvedne jejich stínění nebo je odebere; denní světlo v určitém okamžiku se počítá s nimi
@@ -1745,11 +1746,13 @@ Move right in the 3D view (held)	Pohyb doprava v 3D pohledu (držet)
 Move selection by	Posunout výběr o
 Move selection by…	Posunout výběr o…
 Move the devices of this page into the new structure	Přesunout přístroje této stránky do nové struktury
+Move the devices on these pages into the new structure	Přesunout přístroje na těchto stránkách do nové struktury
 Move the selection or the keyboard cursor down by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok dolů
 Move the selection or the keyboard cursor left by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok doleva
 Move the selection or the keyboard cursor right by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok doprava
 Move the selection or the keyboard cursor up by one increment	Posunout výběr nebo kurzor klávesnice o jeden krok nahoru
 Move to section	Přesunout do oddílu
+Move to structure	Přesunout do struktury
 Move to window	Přesunout do okna
 Move up	Posunout nahoru
 Move up in the 3D view (held)	Pohyb nahoru v 3D pohledu (držet)
@@ -1759,6 +1762,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Pohybuje se zpět
 Moves forward	Pohybuje se vpřed
 Moves to the top level as page {}	Přejde na nejvyšší úroveň jako stránka {}
+Moves to {}	Přejde do {}
 Moves to {} as page {}	Přejde do {} jako stránka {}
 Moving	Přesouvání
 Multi-line	Vícepólové
@@ -1854,6 +1858,7 @@ New, empty placement scheme	Nové prázdné schéma umístění
 Newer in the project	Novější v projektu
 Newer in the target	Novější v cíli
 Newer version: {}	Novější verze: {}
+New…	Nový…
 Next free contact numbers on this device	Další volná čísla kontaktů na tomto přístroji
 Next handle of the layout item being moved or placed	Další úchopový bod přesouvaného nebo umísťovaného prvku rozvržení
 Next item	Další prvek
@@ -2030,6 +2035,7 @@ Open a specific project	Otevřít určitý projekt
 Open and save shared projects, lock pages	Otevírat a ukládat sdílené projekty, zamykat stránky
 Open archive…	Otevřít archiv…
 Open arrow	Otevřená šipka
+Open as copy	Otevřít jako kopii
 Open as project	Otevřít jako projekt
 Open cable ducts	Otevřít kabelové kanály
 Open demo project	Otevřít ukázkový projekt
@@ -2077,6 +2083,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} je přeskočen
 OpenECraft {} is up to date	OpenECraft {} je aktuální
 Opened {}	Otevřeno: {}
+Opened {} as a copy: Save asks where to put the project	{} otevřeno jako kopie: Uložit se zeptá, kam projekt umístit
 Opened {} from Vault (version {})	{} otevřeno z Vault (verze {})
 Opened {} from the project server	{} otevřen z projektového serveru
 Opening angle of the door in the 3D view	Úhel otevření dveří ve 3D pohledu
@@ -3686,6 +3693,7 @@ Y axis	Osa Y
 YYYY-MM-DD	RRRR-MM-DD
 Year	Rok
 Year of weather of {} read	Meteorologický rok {} načten
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Můžete jej otevřít jako kopii: originál zůstane beze změny a Uložit se zeptá, kam projekt umístit.
 You may only view this project.	Tento projekt si můžete pouze prohlížet.
 You may only view {}: nothing can be copied into it.	{} si můžete pouze prohlížet: nelze do něj nic kopírovat.
 You may review this project: comments, markup and approvals, no other changes.	Tento projekt můžete kontrolovat: komentáře, značky a schválení, žádné jiné změny.
@@ -3875,6 +3883,7 @@ x {}, z {}	x {}, z {}
 {} cables	{} kabelů
 {} cables, {} %	{} kabelů, {} %
 {} cannot be repaired from its backup.	{} nelze opravit ze zálohy.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nelze převést na místě, protože jeho originál nelze zachovat vedle: {}.
 {} catalog parts added	Přidáno artiklů katalogu: {}
 {} cells changed	Změněno buněk: {}
 {} cells changed, {} problems: {}	Změněno buněk: {}, problémy ({}): {}
@@ -3906,6 +3915,7 @@ x {}, z {}	x {}, z {}
 {} devices added	Přidáno {} přístrojů
 {} devices do not fit	Neodpovídající přístroje: {}
 {} devices get a new tag	Nové označení dostane {} přístrojů
+{} devices keep their structure, as their new tags are used already: {}	{} přístrojů si ponechá strukturu, protože jejich nová označení se již používají: {}
 {} devices placed, {} wires routed ({} m)	Umístěno přístrojů: {}, vedeno vodičů: {} ({} m)
 {} devices renamed	Přejmenováno {} přístrojů
 {} differences to {}	Rozdíly oproti {1}: {0}
@@ -3953,6 +3963,7 @@ x {}, z {}	x {}, z {}
 {} is not in the disk image	{} není v obrazu disku
 {} is not in the parts database yet: import it, then drag it here	{} ještě není v databázi dílů: importujte jej a pak jej sem přetáhněte
 {} is not made for wall mounting: place it on a mounting rail	{} není určen pro montáž na stěnu: umístěte jej na lištu
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} se nepřepíše, protože jeho originál nelze zachovat vedle: {}. Uložte projekt na jiné místo pomocí Uložit jako
 {} is set off by hand; the next click lets it go	{}: ručně nastaveno na vypnuto; dalším kliknutím se uvolní
 {} is set on by hand; the next click lets it go	{}: ručně nastaveno na zapnuto; dalším kliknutím se uvolní
 {} items copied	Zkopírováno {} prvků
@@ -4017,6 +4028,7 @@ x {}, z {}	x {}, z {}
 {} pages, users: {}	Stránky: {}, uživatelé: {}
 {} pages; their names start with {}	Stránek: {}; jejich názvy začínají {}
 {} parts added to the database	Do databáze přidáno artiklů: {}
+{} parts did not move into the parts folder as they were. Their original data is in {}.	Artikly, které se nepřesunuly do složky artiklů beze změny: {}. Jejich původní data jsou v {}.
 {} parts of the database updated – synchronize the project parts in parts management	Aktualizováno {} artiklů databáze – synchronizujte artikly projektu ve správě artiklů
 {} parts of the network	{} částí sítě
 {} parts were not imported completely	Neúplně importované artikly: {}
@@ -4060,7 +4072,6 @@ x {}, z {}	x {}, z {}
 {} warnings	Varování: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} byl mezitím na projektovém serveru změněn. Vaše zadání zůstávají; vytvořte kopii znovu, aby se zkopíroval aktuálně uložený stav.
 {} was imported into the parts database; its page no longer exists	{} byl importován do databáze artiklů; jeho stránka už neexistuje
-{} was not opened: the original could not be kept.	{} nebyl otevřen: originál nebylo možné uchovat.
 {} was repaired. The files as they were: {}	{}: opraveno. Původní soubory: {}
 {} was taken there and is now {}.	{} tam již bylo použito a nyní je {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} bylo zapsáno bez změn jiného programu a projekt zůstává tam, kde byl: {}
