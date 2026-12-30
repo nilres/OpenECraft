@@ -3,10 +3,11 @@
 //! 3D topology (stored or derived) and its editing (nodes, segments, protections,
 //! fixings), the end treatment of the connectors and the further parts.
 
-use crate::builtin::common::{int_in, num_in, NO_MAX};
+use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
+use openecraft_core::harness::space;
 use openecraft_core::harness::topology::{self, Problem};
 use openecraft_core::harness::{self, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Protection, ProtectionKind, Wired};
 use openecraft_core::model::harness::{Node, Place, Segment};
@@ -75,6 +76,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec { name: "store_harness_topology", help: tr_const!("Stores the derived 3D topology of a harness for editing (replaces a stored one)"), params: &[HARNESS], run: store_topology },
     CtxSpec { name: "clear_harness_topology", help: tr_const!("Drops the stored 3D topology of a harness; it is derived from the panel layout again"), params: &[HARNESS], run: clear_topology },
     CtxSpec {
+        name: "place_harness",
+        help: tr_const!("Lays a harness out in an enclosure (cabinet or room): its topology, stored if it is derived, moves with the enclosure, its positions are coordinates of the enclosure, and its connector nodes stand where their devices stand"),
+        params: &[HARNESS, param("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1)"))],
+        run: place,
+    },
+    CtxSpec { name: "release_harness", help: tr_const!("Takes a harness out of its enclosure: its stored topology stays where it is, in coordinates of the panel layout again"), params: &[HARNESS], run: release },
+    CtxSpec {
         name: "set_harness_node",
         help: tr_const!("Adds or changes a node of the stored topology (the derived one is stored first), or removes it"),
         params: &[
@@ -99,6 +107,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("end", Kind::Str, tr_const!("Node id at the end")),
             optional("points", Kind::Str, tr_const!("Points of the centre curve between the nodes: x,y,z separated by semicolons, mm")),
             optional("length", Kind::Num, tr_const!("Formboard length, mm (0: length of the centre curve)")),
+            optional("closed", Kind::Bool, tr_const!("Closed: nothing is routed along it")),
             REMOVE,
         ],
         run: set_segment,
@@ -312,6 +321,11 @@ fn problem_json(p: &Problem) -> Value {
         Problem::OutOfRange(id) => json!({ "problem": "out_of_range", "id": id }),
         Problem::ConnectorWithoutNode(d) => json!({ "problem": "connector_without_node", "connector": d }),
         Problem::NotRouted(n, a, b) => json!({ "problem": "not_routed", "wire": n, "from": a, "to": b }),
+        Problem::SpaceGone => json!({ "problem": "space_gone" }),
+        Problem::ItemGone(n) => json!({ "problem": "item_gone", "node": n }),
+        Problem::OutOfReach(d) => json!({ "problem": "out_of_reach", "connector": d }),
+        Problem::CableApart(c) => json!({ "problem": "cable_apart", "cable": c }),
+        Problem::ByHand(a, b) => json!({ "problem": "laid_by_hand", "from": a, "to": b }),
         Problem::BendRadius(n, r, min) => json!({ "problem": "bend_radius", "node": n, "radius_mm": round(*r), "smallest_mm": round(*min) }),
     }
 }
@@ -321,14 +335,17 @@ fn harness_topology(prj: &Project, a: &Args) -> Result<Value, String> {
     let an = openecraft_analysis::checked_analysis(prj);
     let h = prj.harnesses.iter().find(|h| h.tag == tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No harness {}", tag)))?;
     let (ws, t) = (an.harness_wires(prj, h), an.harness_topology(prj, h));
-    let point = |q: [f32; 3]| json!([round(q[0]), round(q[1]), round(q[2])]);
+    // Of a harness in an enclosure in its coordinates, as they are stored and set.
+    let origin = space::origin(&prj.layout, h);
+    let enclosure = space::space_of(&prj.layout, h).map(|k| prj.layout.enclosures[k].name.as_str());
+    let point = |q: [f32; 3]| json!([round(q[0] - origin[0]), round(q[1] - origin[1]), round(q[2] - origin[2])]);
     let nodes: Vec<Value> = t.nodes.iter().map(|n| json!({ "id": n.name, "position": point(n.pos), "connectors": n.connectors, "bend_radius_mm": round(n.bend_radius) })).collect();
     let segments: Vec<Value> = t
         .segments
         .iter()
         .map(|s| {
             json!({
-                "id": s.name, "start": t.nodes[s.start].name, "end": t.nodes[s.end].name, "length_mm": round(s.length), "physical_length_mm": round(s.physical),
+                "id": s.name, "closed": s.closed, "start": t.nodes[s.start].name, "end": t.nodes[s.end].name, "length_mm": round(s.length), "physical_length_mm": round(s.physical),
                 "diameter_mm": round(s.diameter), "points": s.points.iter().map(|q| point(*q)).collect::<Vec<_>>(), "wires": s.wires.iter().map(|&w| ws[w].number.clone()).collect::<Vec<_>>(),
             })
         })
@@ -346,15 +363,36 @@ fn harness_topology(prj: &Project, a: &Args) -> Result<Value, String> {
         })
         .collect();
     let problems: Vec<Value> = topology::problems_in(prj, h, &ws, &t).iter().map(problem_json).collect();
-    Ok(json!({ "harness": tag, "source": t.source.key(), "length_mm": round(t.length()), "nodes": nodes, "segments": segments, "routes": routes, "problems": problems }))
+    Ok(json!({ "harness": tag, "enclosure": enclosure, "source": t.source.key(), "length_mm": round(t.length()), "nodes": nodes, "segments": segments, "routes": routes, "problems": problems }))
 }
 
 fn store_topology(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let tag = a.req("harness").trim().to_string();
-        let an = openecraft_analysis::checked_analysis(prj);
+        // The wires of one laid out run in its bundle: it is derived from the ways the panel gives them without it.
+        let mut free = prj.clone();
+        free.harnesses.iter_mut().filter(|h| h.tag == tag).for_each(|h| h.space = 0);
+        let an = openecraft_analysis::checked_analysis(&free);
         let (nodes, segments) = topology::store(prj, &an, &tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No harness {}", tag)))?;
         Ok(json!({ "harness": tag, "nodes": nodes, "segments": segments }))
+    })
+}
+
+fn place(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = harness_mut(prj, a.req("harness"))?.tag.clone();
+        let enclosure = enclosure_index(prj, a.req("enclosure").trim())?;
+        let an = openecraft_analysis::checked_analysis(prj);
+        space::place(prj, &an, &tag, enclosure);
+        harness_topology(prj, a)
+    })
+}
+
+fn release(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = harness_mut(prj, a.req("harness"))?.tag.clone();
+        let an = openecraft_analysis::checked_analysis(prj);
+        Ok(json!({ "harness": tag, "released": space::release(prj, &an, &tag) }))
     })
 }
 
@@ -444,7 +482,14 @@ fn set_node(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 h.nodes.len() - 1
             }
         };
+        let by_hand = ["x", "y", "z"].iter().any(|axis| a.num(axis).is_some());
         let h = harness_mut(prj, a.req("harness"))?;
+        let (tag, id) = (h.tag.clone(), h.nodes[i].id);
+        if by_hand && h.nodes[i].item != 0 {
+            let an = openecraft_analysis::checked_analysis(prj);
+            space::mount(prj, &an, &tag, &[id], false);
+        }
+        let h = harness_mut(prj, &tag)?;
         let n = &mut h.nodes[i];
         for (k, axis) in ["x", "y", "z"].iter().enumerate() {
             if let Some(v) = a.num(axis) {
@@ -454,14 +499,27 @@ fn set_node(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = num_in(a, "bend_radius", 0.0, NO_MAX)? {
             n.bend_radius = v;
         }
+        // The nodes whose devices change stand at those they have now.
+        let mut mount: Vec<u64> = Vec::new();
         if let Some(list) = a.str("connectors") {
             let connectors: Vec<String> = crate::builtin::common::words(list).into_iter().map(String::from).collect();
             for (_, other) in h.nodes.iter_mut().enumerate().filter(|(k, _)| *k != i) {
+                let before = other.connectors.len();
                 other.connectors.retain(|c| !connectors.iter().any(|t| c == t));
+                if other.item != 0 && other.connectors.len() != before {
+                    mount.push(other.id);
+                }
             }
             h.nodes[i].connectors = connectors.into_iter().map(Into::into).collect();
+            if !by_hand {
+                mount.push(id);
+            }
         }
         h.bind_places();
+        if h.space != 0 && !mount.is_empty() {
+            let an = openecraft_analysis::checked_analysis(prj);
+            space::mount(prj, &an, &tag, &mount, true);
+        }
         harness_topology(prj, a)
     })
 }
@@ -525,6 +583,9 @@ fn set_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(l) = num_in(a, "length", 0.0, NO_MAX)? {
             s.length = l;
+        }
+        if let Some(closed) = a.value("closed").and_then(Value::as_bool) {
+            s.closed = closed;
         }
         h.bind_places();
         harness_topology(prj, a)

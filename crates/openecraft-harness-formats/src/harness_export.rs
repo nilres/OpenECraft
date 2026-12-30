@@ -40,6 +40,8 @@ pub fn selected<'a>(prj: &'a Project, tag: Option<&str>) -> Result<Vec<&'a Harne
 fn length_source(w: &HarnessWire, t: &Topology, i: usize) -> &'static str {
     if w.length <= 0.0 {
         "unknown"
+    } else if w.bundled {
+        "topology"
     } else if w.routed {
         "panel"
     } else if t.source == topology::Source::Stored && t.wire_length(i).is_some_and(|l| (l - w.length).abs() < 0.01) {

@@ -76,7 +76,7 @@ fn draw_sections(session: &mut Session, tag: &str, commands: bool) -> (Harness, 
     let t = topology::build(&session.prj, &session.analysis, &source, &ws);
     let devices: Vec<String> = harness::connectors(&ws).into_iter().map(|c| c.device).collect();
     let (mut h, mut steps) = (source, Vec::new());
-    let at = At { row, id, commands };
+    let at = At { row, id, commands, origin: [0.0; 3] };
     let ctx = pane_context();
     ctx.run_ui(input(), |ui| {
         let mut view = 0;
@@ -154,6 +154,12 @@ fn storing_and_dropping_the_topology_run_the_commands_of_the_plugin() {
     one_step(&mut session, "clear_harness_topology", |s| step(s, Step::Clear(i, id))).unwrap();
     assert!(session.prj.harnesses[i].nodes.is_empty());
     refused(&mut session, Step::Store(i, id + 1));
+    let cabinet = session.prj.layout.enclosures[0].name.clone();
+    one_step(&mut session, "place_harness", |s| step(s, Step::Place(i, id, Some(cabinet.clone())))).unwrap();
+    assert_eq!(session.prj.harnesses[i].space, session.prj.layout.enclosures[0].id);
+    one_step(&mut session, "release_harness", |s| step(s, Step::Place(i, id, None))).unwrap();
+    assert!(session.prj.harnesses[i].space == 0 && !session.prj.harnesses[i].nodes.is_empty());
+    refused(&mut session, Step::Place(i, id, Some("+NOWHERE".into())));
     refused(&mut session, Step::Clear(i + 7, id));
 }
 
@@ -195,7 +201,7 @@ fn with_the_harness_plugin_switched_off_the_commands_are_refused_and_change_noth
     session.prj.test_edit().harnesses[i].fixings.push(Fixing { id: 9002, name: "F1".into(), ..Default::default() });
     session.commit(true);
     let (before, rev) = (project(&session), session.history.rev);
-    let clicks = [Step::Store(i, id), Step::Clear(i, id), Step::AddProtection(i, id), Step::AddFixing(i, id, "S1".into()), Step::RemoveProtection(i, id, 0, "P1".into()), Step::RemoveFixing(i, id, 0, "F1".into())];
+    let clicks = [Step::Store(i, id), Step::Clear(i, id), Step::Place(i, id, None), Step::AddProtection(i, id), Step::AddFixing(i, id, "S1".into()), Step::RemoveProtection(i, id, 0, "P1".into()), Step::RemoveFixing(i, id, 0, "F1".into())];
     for click in clicks {
         assert_eq!(harness_step(&mut session, &plugins, click), Err(plugin_off().to_string()));
     }

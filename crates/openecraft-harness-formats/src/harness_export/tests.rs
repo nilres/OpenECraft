@@ -128,12 +128,12 @@ fn in_texts(h: &mut Value) {
 }
 
 /// The files of the project folder of `prj` before format 2026.12.28.
-fn older_folder(prj: &Project) -> openecraft_core::storage::Files {
+fn older_folder(prj: &Project, format: u32) -> openecraft_core::storage::Files {
     let mut files = openecraft_core::storage::split(prj).unwrap();
     for (name, content) in files.iter_mut() {
         let mut v: Value = if name.starts_with("data/harnesses/") || name == openecraft_core::storage::INDEX { serde_json::from_slice(content).unwrap() } else { continue };
         if name == openecraft_core::storage::INDEX {
-            v["project"]["format"] = 20_261_224.into();
+            v["project"]["format"] = format.into();
         } else {
             v.as_object_mut().into_iter().flatten().filter(|(_, h)| h.is_object()).for_each(|(_, h)| in_texts(h));
         }
@@ -157,25 +157,28 @@ fn a_project_from_before_the_numeric_ids_opens_saves_and_reloads_with_equal_expo
     let triangles = |name: &str| expected.2.iter().find(|s| s.0 == name).unwrap().1;
     assert!(triangles("P2") > 0 && triangles("P3") == 0, "the sleeve on S99 covers nothing");
     let mut file: Value = serde_json::from_str(&prj.to_json()).unwrap();
-    file["format"] = 20_261_224.into();
     file["harnesses"].as_array_mut().unwrap().iter_mut().for_each(in_texts);
     assert_eq!((&file["harnesses"][0]["fixings"][0]["id"], &file["harnesses"][0]["protections"][2]["segment"]), (&"F1".into(), &"S99".into()));
-    let folder = older_folder(&prj);
-    assert!(folder.iter().any(|(name, content)| name.starts_with("data/harnesses/") && String::from_utf8_lossy(content).contains("\"S99\"")));
-    let (from_file, conv) = archive::convert(&file.to_string()).unwrap();
-    let (from_folder, _) = storage::join(&folder).unwrap();
-    let h = &from_file.harnesses[0];
-    let count = h.record_ids().count();
-    assert_eq!(count, h.nodes.len() + h.segments.len() + 4);
-    assert!(conv.steps.contains(&format!("{count} nodes, segments, protections and fixings of harnesses given IDs")), "{:?}", conv.steps);
-    assert_eq!(from_folder.harnesses, from_file.harnesses, "the same IDs both ways");
-    for old in [from_file, from_folder] {
-        assert_eq!(exports(&old), expected);
-        let (again, conv) = archive::convert(&old.to_json()).unwrap();
-        assert!(conv.steps.is_empty() && again.harnesses == old.harnesses, "{:?}", conv.steps);
-        let (split, _) = storage::join(&storage::split(&old).unwrap()).unwrap();
-        assert_eq!(split.harnesses, old.harnesses);
-        assert_eq!((exports(&again), exports(&split)), (expected.clone(), expected.clone()));
+    // A development format and the one 0.1.8 writes.
+    for format in [20_261_224, 20_261_227] {
+        file["format"] = format.into();
+        let folder = older_folder(&prj, format);
+        assert!(folder.iter().any(|(name, content)| name.starts_with("data/harnesses/") && String::from_utf8_lossy(content).contains("\"S99\"")));
+        let (from_file, conv) = archive::convert(&file.to_string()).unwrap();
+        let (from_folder, _) = storage::join(&folder).unwrap();
+        let h = &from_file.harnesses[0];
+        let count = h.record_ids().count();
+        assert_eq!(count, h.nodes.len() + h.segments.len() + 4);
+        assert!(conv.steps.contains(&format!("{count} nodes, segments, protections and fixings of harnesses given IDs")), "{:?}", conv.steps);
+        assert_eq!(from_folder.harnesses, from_file.harnesses, "the same IDs both ways");
+        for old in [from_file, from_folder] {
+            assert_eq!(exports(&old), expected);
+            let (again, conv) = archive::convert(&old.to_json()).unwrap();
+            assert!(conv.steps.is_empty() && again.harnesses == old.harnesses, "{:?}", conv.steps);
+            let (split, _) = storage::join(&storage::split(&old).unwrap()).unwrap();
+            assert_eq!(split.harnesses, old.harnesses);
+            assert_eq!((exports(&again), exports(&split)), (expected.clone(), expected.clone()));
+        }
     }
 }
 
@@ -183,13 +186,13 @@ fn a_project_from_before_the_numeric_ids_opens_saves_and_reloads_with_equal_expo
 fn branches_that_move_different_nodes_merge_also_with_one_from_before_the_numeric_ids() {
     use openecraft_core::storage::{join, merge::merge_files, split};
     // The base as it was, opened on both branches apart.
-    let base = older_folder(&with_places());
+    let base = older_folder(&with_places(), 20_261_227);
     let open = || join(&base).unwrap().0;
     let (mut ours, mut theirs) = (open(), open());
     ours.harnesses[0].nodes[0].pos[0] = 111.0;
     theirs.harnesses[0].nodes[1].pos[1] = 222.0;
     theirs.harnesses[0].fixings[0].location = 0.125;
-    let older = older_folder(&theirs);
+    let older = older_folder(&theirs, 20_261_227);
     let (ours, theirs) = (split(&ours).unwrap(), split(&theirs).unwrap());
     let converted = split(&open()).unwrap();
     for (base, ours, theirs) in [(&converted, &ours, &theirs), (&base, &ours, &theirs), (&base, &ours, &older), (&base, &older, &ours)] {
