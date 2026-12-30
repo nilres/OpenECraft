@@ -3254,7 +3254,6 @@ Reset to level above	Palauta yläpuolisen tason arvoon
 Reset to standard	Palauta vakioasetukset
 Residual current release (RCBO)	Vikavirtalaukaisin (RCBO)
 Restart and update	Käynnistä uudelleen ja päivitä
-Restore	Palauta
 Restore down	Palauta
 Restored as it was last saved	Palautettu sellaisena kuin se viimeksi tallennettiin
 Restored without the changes of the other side of the merge: the copy has both sides	Palautettu ilman yhdistämisen toisen puolen muutoksia: kopiossa ovat molemmat puolet
@@ -4261,6 +4260,7 @@ The share of the light the glass lets through (light transmittance)	Lasin läpä
 The share of the light the slats reflect	Lamellien heijastaman valon osuus
 The share of the opening its frame and bars take	Karmin ja ristikkojen viemän aukon osuus
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Työtason osuus, jolla pelkkä päivänvalo riittää vähintään puolella käyttötunneista
+The short and long names of the manufacturers and suppliers	Valmistajien ja toimittajien lyhyet ja pitkät nimet
 The side of {} is open	Kohteen {} puoli on avoin
 The simulation is to start this program to reach a PLC outside it:	Simulaation tulee käynnistää tämä ohjelma tavoittaakseen ulkopuolisen PLC:n:
 The simulation is {} ms behind the clock	Simulaatio on {} ms jäljessä kelloa
@@ -4314,7 +4314,6 @@ They stay and shine with the field; otherwise the field takes their place	Ne pys
 They stay kept and are tried again at the next start.	Ne säilytetään, ja niitä yritetään ladata uudelleen seuraavassa käynnistyksessä.
 Thickness	Paksuus
 Thinner air needs more air flow	Ohuempi ilma vaatii suuremman ilmavirran
-This cannot be undone.	Tätä ei voi kumota.
 This change would edit the released pages {}.	Tämä muutos muokkaisi julkaistuja sivuja {}.
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Tämä piirustus ei ole viety otsikkotaulu. Vie ensin otsikkotaulu DXF- tai DWG-muodossa, sijoita omasi siihen CAD-ohjelmalla ja tuo se tiedosto.
 This editor has the project open: close it, then try again	Projekti on avoinna tässä editorissa: sulje se ja yritä uudelleen

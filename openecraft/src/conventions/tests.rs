@@ -627,7 +627,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // plugs: the tag of a new plug and the released pages of a renamed pin (F08.15)
     ("plugs", &["frame", "model", "netlist", "ops", "parts", "placement_ops", "potentials", "symbols", "text"]),
     ("pinout", &["geom", "issue", "line", "model", "netlist", "parts", "plugs", "potentials", "render", "structure", "svg", "symbols"]),
-    ("harness", &["analysis", "geom", "model", "netlist", "panel", "plugs", "production", "routing3d", "symbols"]),
+    // issue, shortest: the routing rules and the search of the ways through the bundle (roadmap 2.42)
+    ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "plugs", "production", "routing3d", "shortest", "symbols"]),
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
     ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
     ("fluid", &["issue", "model", "netlist", "panel", "symbols", "wirenum"]),
@@ -675,7 +676,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("review", &["geom", "model", "render", "structure", "symbols", "text"]),
     ("branch", &["archive", "collab", "compare", "engine", "fsys", "model", "props", "storage", "structure"]),
     ("compare", &["block_format", "format_lang", "line", "model", "objectid", "options", "panel", "placements", "properties", "revision", "settings", "structure"]),
-    ("config", &["macro_boxes", "macro_class", "macros", "model", "ops", "sections"]),
+    // symlib: the names a parameter can have (2.24)
+    ("config", &["line", "macro_boxes", "macro_class", "macros", "model", "ops", "sections", "structure", "symlib"]),
     ("macro_class", &["geom", "macros", "model", "ops", "placements", "properties", "schema", "symbol_inputs", "symlib"]),
     ("part_macros", &["macros", "model", "ops", "panel", "parts"]),
     // macros: the baseline of a text of an EPLAN symbol that becomes a text of the page (2.49)
@@ -714,7 +716,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("page_select", &["model", "structure"]),
     ("working_sections", &["analysis", "block_format", "ext", "format_lang", "forms", "model", "netlist", "properties", "table"]),
     ("settings_scheme", &["graphics", "model", "settings"]),
-    ("macro_boxes", &["engine", "geom", "graphics", "issue", "line", "macro_class", "macros", "model", "netlist", "ops", "placements", "properties", "routing", "symbol_inputs", "symbols", "symlib"]),
+    ("macro_boxes", &["engine", "geom", "graphics", "issue", "line", "macro_class", "macros", "model", "netlist", "ops", "placements", "properties", "routing", "structure", "symbol_inputs", "symbols", "symlib"]),
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macro_class", "macros", "model", "planning", "structure"]),
     ("dxf", &["analysis", "dxf_geometry", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text", "text_height"]),
@@ -759,7 +761,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("project_templates", &["archive", "config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "simulation", "structure", "uuid"]),
     ("verify", &["analysis", "issue", "macro_class", "model", "objectid", "options", "placements", "properties", "structure", "symbols"]),
     ("working_copy", &["fsys", "issue", "model", "objectid"]),
-    ("sample", &["checks", "electrofluid", "geom", "harness", "installation", "issue", "lighting", "line", "model", "netlist", "ops", "options", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
+    ("sample", &["checks", "config", "electrofluid", "geom", "harness", "installation", "issue", "lighting", "line", "macro_class", "macros", "model", "netlist", "ops", "options", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
 
 #[test]
@@ -2079,6 +2081,10 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-core/src/collab.rs", "the locks and the merge of a page cover all it holds"),
         ("crates/openecraft-core/src/collab/section_rights.rs", "the rights on a page cover all it holds"),
         ("crates/openecraft-core/src/compare.rs", "a page taken over keeps its switched-off content"),
+        ("crates/openecraft-core/src/config/instances.rs", "a generated page that is switched off is not generated again"),
+        ("crates/openecraft-core/src/config/instances/convert.rs", "a generated page that is switched off goes over to the configuration too"),
+        ("crates/openecraft-core/src/config/instances/decide.rs", "a generated page that is switched off can become the user's"),
+        ("crates/openecraft-core/src/config/instances/follow.rs", "a page named to be replaced that is switched off is told with the reason"),
         ("crates/openecraft-core/src/cross_select.rs", "the data of a device with a switched-off function stays"),
         ("crates/openecraft-core/src/forms.rs", "a form in use on a switched-off page is in use"),
         ("crates/openecraft-core/src/merge_check/values.rs", "the tags and numbers a merge brought onto switched-off content"),
@@ -2095,6 +2101,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-design/src/interchange.rs", "ids in use"),
         ("crates/openecraft-design/src/line.rs", "a wire switched off keeps the core of its freed row"),
         ("crates/openecraft-design/src/macro_boxes.rs", "a symbol of a macro that is switched off is not missing"),
+        ("crates/openecraft-design/src/macro_boxes/by_hand.rs", "a page with switched-off items of the user is not deleted"),
         ("crates/openecraft-design/src/macro_boxes/change.rs", "a macro with switched-off items is not changed"),
         ("crates/openecraft-design/src/ops.rs", "names and references follow a rename"),
         ("crates/openecraft-design/src/strips.rs", "a jumper to a terminal that is switched off is no loose end"),

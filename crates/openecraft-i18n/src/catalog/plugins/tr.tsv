@@ -548,8 +548,6 @@ Identifier, e.g. A1 or CAB1	Tanımlayıcı, ör. A1 veya CAB1
 Ids of interruption points	Kesinti noktalarının kimlikleri
 Ids of page items	Sayfa öğelerinin kimlikleri
 Ids of symbols and connection symbols (default: all symbols of the page)	Sembol ve bağlantı sembolü kimlikleri (varsayılan: sayfanın tüm sembolleri)
-Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	Sırayla geçilecek kablo kanallarının ve yönlendirme yollarının ve kullanılacak kapı geçişlerinin kimlikleri, virgülle ayrılmış
-Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	Kaçınılacak kablo kanallarının, yönlendirme yollarının ve kapı geçişlerinin kimlikleri, virgülle ayrılmış
 Ids of the kept content (default: all of it)	Saklanan içeriğin id değerleri (varsayılan: tümü)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Alanın çalışma düzleminde ulaşması gereken aydınlık şiddeti, lx cinsinden; verilmezse: odanın istediği
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Bir yılın gün ışığı saatlerinin yarısının ulaştığı dış aydınlık şiddeti, lx cinsinden; 0: bilinmiyor

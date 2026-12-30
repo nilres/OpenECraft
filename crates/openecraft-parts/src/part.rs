@@ -804,13 +804,24 @@ impl Part {
     }
 
     pub fn matches_text(&self, f: &str) -> bool {
+        self.matches_text_with(f, &crate::BUILT_IN)
+    }
+
+    /// [`Part::matches_text`] with the manufacturers of a parts database: the part is found by
+    /// both names of its manufacturer.
+    pub fn matches_text_with(&self, f: &str, makers: &crate::Manufacturers) -> bool {
         if f.is_empty() {
             return true;
         }
         let f = f.to_lowercase();
-        // The name of the manufacturer is found too (`Siemens` for `SIE`).
-        let name = crate::tidy::manufacturer_name(&self.manufacturer);
-        self.text_fields().iter().copied().chain(name).any(|s| s.to_lowercase().contains(&f))
+        let maker = makers.shown(&self.manufacturer);
+        self.text_fields().into_iter().chain([maker]).chain(makers.other(maker)).any(|s| s.to_lowercase().contains(&f))
+    }
+
+    /// The texts a search looks in: [`Part::text_fields`] and the manufacturer written the
+    /// other way (`Siemens` for `SIE`, `SIE` for `Siemens`).
+    pub fn searched_texts(&self) -> impl Iterator<Item = &str> {
+        self.text_fields().into_iter().chain(crate::tidy::other_manufacturer(&self.manufacturer))
     }
 
     /// The fields [`Part::matches_text`] looks in (and the search index of the parts), named

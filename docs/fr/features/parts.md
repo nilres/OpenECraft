@@ -189,7 +189,12 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   CSV a une colonne par valeur (`Power loss`, `Mounting holes`, …). Les articles plus
   anciens avec ces valeurs sous forme de lignes `Key: value` dans les données techniques
   fonctionnent toujours ; les imports et le catalogue intégré déplacent ces lignes dans
-  les champs typés, l'éditeur d'articles le propose pour les articles existants.
+  les champs typés, l'éditeur d'articles le propose pour les articles existants. Les distances
+  qui s'y trouvent et la `Stock length` des goulottes, rails et jeux de barres peuvent être données en mm, cm, m, km,
+  in ou ft (`Stock length: 2 m`) ; un nombre sans unité est en mm.
+  La puissance dissipée est lue en W, kW ou mW, les `Plate load` et `Door load` d'une enveloppe en kg, g, t, lb, N ou
+  kN, les `Max temperature` et `Operating temperature` d'un appareil en °C, °F ou K (sans unité : W, kg et °C). Une
+  valeur dans une autre unité compte comme absente ; les contrôles de l'implantation signalent une charge illisible.
 - **Points de montage et surfaces de placement** du fabricant (onglet *Montage*, *Points de montage* ;
   colonne CSV `Mounting points`) : `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Un `handle` est un point
   d'accroche par lequel l'article est tenu, un `receiver` un point de montage qui reçoit le point d'accroche d'un
@@ -482,11 +487,29 @@ dossier d'articles (`crates/openecraft-parts/src/part_file.rs`). Le dossier du p
 est écrit en majuscules et contient au plus 16 caractères ASCII, de sorte que `sie.x` et
 `SIE.y` partagent le dossier `SIE`. Le numéro est lu dans le fichier, jamais dans son nom.
 
-Le champ fabricant d'un article lu dans un fichier d'articles EPLAN est écrit comme le
-code fabricant EPLAN (`SIE` pour Siemens). `MANUFACTURERS` et `ALIASES` dans
-`crates/openecraft-parts/src/tidy.rs` tiennent ces codes, les noms que la recherche
-trouve, et les autres graphies qui deviennent le code (`Moeller` et `Eaton` deviennent
-`MOE`). Un import BMEcat construit un nouveau numéro à partir du premier mot du nom du
+Les fichiers EPLAN donnent le fabricant et le fournisseur d'un article sous forme de code
+(`SIE`). L'import écrit le nom d'un code connu (`Siemens`), tel que l'ont les catalogues
+fournis ; un code inconnu reste tel quel. L'export vers EPLAN écrit de nouveau le code. Les
+articles enregistrés avec un code par une version antérieure le gardent : les filtres, le
+tri et le serveur d'articles traitent le code et le nom comme un seul fabricant et
+affichent le nom, et la recherche trouve un article par les deux. `MANUFACTURERS` et
+`ALIASES` dans `crates/openecraft-parts/src/tidy.rs` tiennent les codes intégrés, les noms
+et les autres graphies qu'un import reconnaît (`Moeller` et `Eaton` sont `MOE`).
+
+*Fabricants* dans la gestion des articles ouvre la liste des noms courts (`SIE`) et des noms
+longs (`Siemens`), qui vaut aussi pour le fournisseur. Elle commence par les codes
+intégrés ; les entrées peuvent être ajoutées, modifiées et supprimées, et *Restaurer les
+entrées intégrées* abandonne ces modifications. Un nom court appartient à une seule entrée,
+sans tenir compte de la casse. L'import de fichiers d'articles, l'export vers EPLAN, les
+filtres, la recherche et les arborescences d'articles de l'éditeur suivent la liste ; les
+articles restent tels qu'ils sont enregistrés. Un nom intégré seulement écrit autrement
+(`Siemens AG`) couvre toujours les articles enregistrés sous `Siemens`. La liste appartient
+à la base d'articles : le dossier d'articles garde les modifications dans
+`manufacturers.json` (`{ "ACME": "Acme Controls", "GE": null }`, `null` pour une entrée
+supprimée), si bien que les codes intégrés plus tard s'y ajoutent. Le serveur d'articles,
+ses droits, la ligne de commande et l'import de projets EPLAN utilisent les codes intégrés.
+
+Un import BMEcat construit un nouveau numéro à partir du premier mot du nom du
 fabricant ou du fournisseur, lettres et chiffres ASCII seulement, en majuscules
 (`Phoenix Contact GmbH` donne `PHOENIX.2904600`). Un catalogue contribué au dépôt utilise
 le préfixe revendiqué du fabricant.
@@ -514,7 +537,7 @@ le préfixe revendiqué du fabricant.
 | `GE` | General Electric |
 | `HELU` | Helukabel |
 | `ISK` | Iskra |
-| `JAN` | Janitza electronics |
+| `JAN` | Janitza |
 | `JFC` | Jinfeng Cable |
 | `KLM` | Klemsan |
 | `LAPP` | Lapp Kabel |
@@ -565,6 +588,7 @@ le préfixe revendiqué du fabricant.
 | Stahl | `STA` |
 | Lapp | `LAPP` |
 | Iskra MIS | `ISK` |
+| Janitza electronics | `JAN` |
 
 Les catalogues fournis (`crates/openecraft-parts/catalogs/`) utilisent ces préfixes dans
 leurs numéros d'article : `ABB`, `BECK`, `COSMO`, `DEH`, `GIRA`, `HAG`, `JAN`, `JINKO`,
