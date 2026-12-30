@@ -113,6 +113,9 @@ pub(super) fn covered(prj: &Project, strip: &str, list: &[Terminal]) -> HashMap<
 
 /// The part the area of terminal `s` gives it: `None` outside an area with a part, an empty text without a template.
 pub(super) fn part_of(prj: &Project, s: &SymbolInst) -> Option<String> {
+    if let Some(part) = super::kept_strip(prj, &s.tag, |k| k.area_parts.get(&s.id).cloned()) {
+        return part;
+    }
     covered(prj, &s.tag, &all_terminals(prj, &s.tag)).remove(&s.id).map(|c| c.part)
 }
 

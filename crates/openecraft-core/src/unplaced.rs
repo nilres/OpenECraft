@@ -282,6 +282,11 @@ pub fn potentials(prj: &Project) -> Vec<Unplaced> {
 /// has its symbols there; a cable or a harness is no device to place.
 pub fn devices<'a>(prj: &'a Project, idx: &Index) -> Vec<&'a String> {
     let mut out: Vec<&String> = prj.devices.keys().filter(|t| !t.trim().is_empty() && !idx.devices.contains_key(*t)).collect();
+    if !out.is_empty() {
+        // First, as most projects have no other row without a symbol: then the pages are not looked at.
+        let lines: HashSet<&str> = prj.cables.iter().map(|c| c.tag.as_str()).chain(prj.harnesses.iter().map(|h| h.tag.as_str())).collect();
+        out.retain(|t| !lines.contains(t.as_str()));
+    }
     if out.is_empty() {
         return out;
     }
@@ -290,7 +295,7 @@ pub fn devices<'a>(prj: &'a Project, idx: &Index) -> Vec<&'a String> {
     let kept: HashSet<u64> = prj.unplaced_functions().map(|s| s.id).collect();
     let switched_off = prj.switched_off().flat_map(|i| i.symbols()).filter(|s| !kept.contains(&s.id));
     let drawn: HashSet<&str> = on_pages.chain(switched_off).map(|s| s.tag.as_str()).collect();
-    out.retain(|t| !drawn.contains(t.as_str()) && prj.cable(t).is_none() && !prj.harnesses.iter().any(|h| h.tag == **t));
+    out.retain(|t| !drawn.contains(t.as_str()));
     out.sort_by(|a, b| natural_cmp(a, b).then_with(|| a.cmp(b)));
     out
 }
