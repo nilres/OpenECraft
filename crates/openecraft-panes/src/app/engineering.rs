@@ -1108,7 +1108,11 @@ pub fn plc_overview_pane(session: &mut Session, plugins: &Plugins, st: &mut Engi
                     }
                     ui.label(p.io_kind());
                     let mut symbolic = p.symbolic.clone();
-                    field(ui, 160.0, egui::TextEdit::singleline(&mut symbolic).id_salt(("plcsym", key)), named);
+                    // Without one entered the field shows the one determined (E-10-036).
+                    let r = field(ui, 160.0, egui::TextEdit::singleline(&mut symbolic).id_salt(("plcsym", key)).hint_text(p.determined.as_str()), named);
+                    if !p.determined.is_empty() {
+                        r.on_hover_text(tr_fmt!("Determined by target tracking: {}", p.determined));
+                    }
                     let mut text = p.function_text.clone();
                     field(ui, 200.0, egui::TextEdit::singleline(&mut text).id_salt(("plctext", key)), shut);
                     if addr != p.address || text != p.function_text || symbolic != p.symbolic {

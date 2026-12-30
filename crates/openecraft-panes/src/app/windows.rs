@@ -1020,9 +1020,9 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
     let mut move_to = None;
     let mut edited = None;
     // As the page itself: from the table shown last while the project is analysed again.
-    session.analysis.behind = !session.analysis_current();
+    session.draw_analysis(true);
     let report_info = report_page_ui::report_info(&session.prj, &session.analysis, pi);
-    session.analysis.behind = false;
+    session.draw_analysis(false);
     if pi < session.prj.pages.len() {
         let tb_names = openecraft_core::forms::names(&session.prj);
         let frame_names = openecraft_core::frame::names(&session.prj);
