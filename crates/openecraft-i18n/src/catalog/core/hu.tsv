@@ -2881,6 +2881,7 @@ yellow	sárga
 {} is declared twice	A(z) {} kétszer van deklarálva
 {} is defined twice	A(z) {} kétszer van definiálva
 {} is inside the region {} but has another structure	{} a(z) {} tartományban van, de más a struktúrája
+{} is joined with {}: the supply is grounded	{} és {} össze van kötve: a tápellátás földelt
 {} is neither the protective device nor a device of the circuit of {}	A(z) {} se nem védőkészülék, se nem a(z) {} áramkörének készüléke
 {} is no ID: an ID is a whole number of a client and a counter	{} nem azonosító: az azonosító egy kliensből és egy számlálóból álló egész szám
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk

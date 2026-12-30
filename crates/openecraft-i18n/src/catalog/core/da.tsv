@@ -2886,6 +2886,7 @@ yellow	gul
 {} is declared twice	{} er erklæret to gange
 {} is defined twice	{} er defineret to gange
 {} is inside the region {} but has another structure	{} ligger i området {}, men har en anden struktur
+{} is joined with {}: the supply is grounded	{} er forbundet med {}: forsyningen er jordet
 {} is neither the protective device nor a device of the circuit of {}	{} er hverken beskyttelsesenheden eller en enhed i gruppen for {}
 {} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner

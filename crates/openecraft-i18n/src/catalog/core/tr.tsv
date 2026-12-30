@@ -2898,6 +2898,7 @@ yellow	sarı
 {} is in its way at its end {}, at {} mm in {}: strip the sheath of the cable before this end (strip_cable with a point) or lay {} another way.	{}, {} ucunda yolunu kapatıyor, {} mm konumunda, {} içinde: kablonun kılıfını bu uçtan önce soyun (bir nokta ile strip_cable) veya {} için başka bir yol seçin.
 {} is in its way at {} mm in {}.	{}, {} mm konumunda yolunu kapatıyor, {} içinde.
 {} is inside the region {} but has another structure	{} {} bölgesinin içinde ama başka bir yapıya sahip
+{} is joined with {}: the supply is grounded	{}, {} ile bağlı: besleme topraklanmış
 {} is neither the protective device nor a device of the circuit of {}	{} ne koruma cihazı ne de {} devresinin bir cihazıdır
 {} is no ID: an ID is a whole number of a client and a counter	{} bir kimlik değil: kimlik, bir istemci ve bir sayaçtan oluşan tam sayıdır
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır

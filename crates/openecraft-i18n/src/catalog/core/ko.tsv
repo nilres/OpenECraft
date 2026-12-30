@@ -2751,6 +2751,7 @@ yellow	노랑
 {} is declared twice	{}이(가) 두 번 선언되었습니다
 {} is defined twice	{}이(가) 두 번 정의됨
 {} is inside the region {} but has another structure	{}은(는) 영역 {} 안에 있지만 구조가 다릅니다
+{} is joined with {}: the supply is grounded	{}이(가) {}와(과) 연결되어 있습니다: 전원이 접지되어 있습니다
 {} is neither the protective device nor a device of the circuit of {}	{}은(는) 보호 장치도 아니고 {} 회로의 장치도 아닙니다
 {} is no ID: an ID is a whole number of a client and a counter	{}은(는) ID가 아닙니다: ID는 클라이언트와 카운터로 이루어진 정수입니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음

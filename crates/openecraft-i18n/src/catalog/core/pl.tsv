@@ -2904,6 +2904,7 @@ yellow	żółty
 {} is declared twice	{} zadeklarowano dwukrotnie
 {} is defined twice	{} zdefiniowano dwukrotnie
 {} is inside the region {} but has another structure	{} leży w obszarze {}, ale ma inną strukturę
+{} is joined with {}: the supply is grounded	{} jest połączony z {}: zasilanie jest uziemione
 {} is neither the protective device nor a device of the circuit of {}	{} nie jest ani urządzeniem zabezpieczającym, ani urządzeniem obwodu {}
 {} is no ID: an ID is a whole number of a client and a counter	{} nie jest ID: ID to liczba całkowita złożona z klienta i licznika
 {} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe

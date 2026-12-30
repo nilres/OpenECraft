@@ -2883,6 +2883,7 @@ yellow	galben
 {} is declared twice	{} este declarat de două ori
 {} is defined twice	{} este definit de două ori
 {} is inside the region {} but has another structure	{} se află în regiunea {}, dar are altă structură
+{} is joined with {}: the supply is grounded	{} este legat la {}: alimentarea este legată la pământ
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
 {} is no ID: an ID is a whole number of a client and a counter	{} nu este un ID: un ID este un număr întreg format dintr-un client și un contor
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj

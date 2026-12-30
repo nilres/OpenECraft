@@ -2741,6 +2741,7 @@ yellow	黄色
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次
 {} is inside the region {} but has another structure	{} 位于区域 {} 内，但结构不同
+{} is joined with {}: the supply is grounded	{} 与 {} 相连：电源已接地
 {} is neither the protective device nor a device of the circuit of {}	{} 既不是保护设备，也不是 {} 回路中的设备
 {} is no ID: an ID is a whole number of a client and a counter	{} 不是 ID：ID 是由客户端和计数器组成的整数
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面

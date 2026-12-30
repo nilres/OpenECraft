@@ -2887,6 +2887,7 @@ yellow	gul
 {} is declared twice	{} är deklarerad två gånger
 {} is defined twice	{} är definierad två gånger
 {} is inside the region {} but has another structure	{} ligger i området {} men har en annan struktur
+{} is joined with {}: the supply is grounded	{} är förbunden med {}: matningen är jordad
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
 {} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan

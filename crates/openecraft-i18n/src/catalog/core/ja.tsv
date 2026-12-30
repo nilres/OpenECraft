@@ -2770,6 +2770,7 @@ yellow	黄
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
 {} is inside the region {} but has another structure	{} は領域 {} の中にありますが、構造が異なります
+{} is joined with {}: the supply is grounded	{} は {} と接続されています: 電源は接地されています
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません
 {} is no ID: an ID is a whole number of a client and a counter	{} は ID ではありません: ID はクライアントとカウンターから成る整数です
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです

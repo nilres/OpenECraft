@@ -2881,6 +2881,7 @@ yellow	жовтий
 {} is declared twice	{} оголошено двічі
 {} is defined twice	Назву {} визначено двічі
 {} is inside the region {} but has another structure	{} лежить в області {}, але має іншу структуру
+{} is joined with {}: the supply is grounded	{} з'єднано з {}: живлення заземлене
 {} is neither the protective device nor a device of the circuit of {}	{} не є ні захисним пристроєм, ні пристроєм кола {}
 {} is no ID: an ID is a whole number of a client and a counter	{} не є ID: ID — ціле число з клієнта та лічильника
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
