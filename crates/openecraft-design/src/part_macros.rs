@@ -121,7 +121,7 @@ pub fn place_panel_items(prj: &mut Project, enc: usize, id: u64) -> Vec<u64> {
     for part in parts {
         let used = prj.layout.enclosures[enc].items.iter().any(|i| ids.contains(&i.id) && i.part == part.number);
         if used && !prj.parts.iter().any(|p| p.number == part.number) {
-            prj.parts.push(part);
+            crate::parts::add_part(prj, part);
         }
     }
     ids

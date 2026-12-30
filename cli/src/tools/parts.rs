@@ -1127,6 +1127,7 @@ fn import_article(
 /// ([`openecraft_parts::merge::find_known`]): the data of its files.
 fn without_files(mut part: Part) -> Part {
     part.eplan_variants.clear();
+    part.symbols.clear();
     part.native_macro = None;
     part.model_3d = None;
     part.model_2d = None;
