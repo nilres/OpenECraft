@@ -278,7 +278,7 @@ fn severity(s: Severity) -> &'static str {
 
 fn share_link(prj: &Project, a: &Args) -> Result<Value, String> {
     let editor = a.str("editor").filter(|e| !e.trim().is_empty()).unwrap_or(openecraft_core::share::PUBLIC_EDITOR);
-    let link = openecraft_core::share::link(editor.trim(), prj);
+    let link = openecraft_core::share::link(editor.trim(), prj)?;
     Ok(json!({ "link": link, "characters": link.len(), "long": link.len() > openecraft_core::share::LONG }))
 }
 

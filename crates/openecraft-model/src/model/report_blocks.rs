@@ -107,6 +107,10 @@ pub struct PageTable {
     /// Relative column widths.
     pub widths: Vec<f32>,
     pub rows: Vec<Vec<String>>,
+    /// The rows with the full device tags when `rows` show only some of their aspects; empty: they
+    /// are full. Read through [`Self::full_cell`] to tell devices apart or to look one up.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub full_rows: Vec<Vec<String>>,
     /// Page index and item each row leads to, made from `links` or the report.
     #[serde(skip)]
     pub targets: Vec<Option<(usize, u64)>>,
@@ -176,6 +180,13 @@ pub struct PageTable {
     /// Page and position of the main function of each device tag of `device_links`.
     #[serde(skip)]
     pub mains: std::collections::BTreeMap<String, (usize, P)>,
+}
+
+impl PageTable {
+    /// The cell of a row with its full device tags.
+    pub fn full_cell(&self, row: usize, column: usize) -> &str {
+        self.full_rows.get(row).or_else(|| self.rows.get(row)).and_then(|r| r.get(column)).map_or("", String::as_str)
+    }
 }
 
 /// One element of the terminal line-up drawing.

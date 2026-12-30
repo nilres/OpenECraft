@@ -241,14 +241,20 @@ fn kind(name: &str) -> Option<AttachmentKind> {
     }
 }
 
-/// Reads an enclosure package; a macro without bodies leaves the 3D model to the STEP
-/// file, read with `step` (none: the STEP file is only kept as a file of the part).
-pub fn read(bytes: &[u8], step: Option<StepReader>) -> Result<Edz, String> {
+/// The path in a ZIP archive is a bill of materials: the archive is an enclosure package.
+pub(crate) fn is_bill_of_materials(path: &str) -> bool {
+    let name = crate::archive::file_name(path).to_lowercase();
+    name.ends_with(".csv") && name.contains("bill")
+}
+
+/// Reads an enclosure package (chosen by [`crate::zipped::read`]); a macro without
+/// bodies leaves the 3D model to the STEP file, read with `step` (none: the STEP file is only kept as a file of the part).
+pub(crate) fn read(bytes: &[u8], step: Option<StepReader>) -> Result<Edz, String> {
     let files: Vec<(String, Vec<u8>)> = openecraft_core::zip::read_zip(bytes)?.into_iter().map(|(path, data)| (path.replace('\\', "/"), data)).collect();
     let lower = |path: &str| file_name(path).to_lowercase();
     let bom = files
         .iter()
-        .find(|(p, _)| lower(p).ends_with(".csv") && lower(p).contains("bill"))
+        .find(|(p, _)| is_bill_of_materials(p))
         .ok_or_else(|| tr("The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)").to_string())?;
     let rows = rows(&text(&bom.1));
     if rows.is_empty() {

@@ -7,6 +7,7 @@ use super::circuit::{Circuit, Kind};
 use super::models::Model;
 use super::run::Run;
 use super::scenario::{self, rounded};
+use crate::cancel::cancelled;
 use crate::issue::{Issue, Severity};
 use crate::model::simulation::Step;
 use crate::model::Project;
@@ -47,6 +48,9 @@ pub fn scenario_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Iss
     }
     let circuit = Circuit::build_with(prj, nl, models);
     let mut out = Vec::new();
+    if cancelled() {
+        return out;
+    }
     // The scenarios do not depend on each other: played side by side.
     let outcomes = crate::analysis::par_map(&prj.simulation.scenarios, |s| scenario::play(circuit.clone(), &s.steps));
     for (s, outcome) in prj.simulation.scenarios.iter().zip(&outcomes) {
@@ -64,7 +68,11 @@ pub fn motion_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Issue
     if prj.simulation.motions.is_empty() {
         return Vec::new();
     }
-    super::motion::issues(prj, &Circuit::build_with(prj, nl, models))
+    let circuit = Circuit::build_with(prj, nl, models);
+    if cancelled() {
+        return Vec::new();
+    }
+    super::motion::issues(prj, &circuit)
 }
 
 /// What is wrong with the program of the PLC: it cannot be read.
@@ -72,7 +80,11 @@ pub fn program_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Issu
     if prj.simulation.program.trim().is_empty() {
         return Vec::new();
     }
-    let run = Run::new(Circuit::build_with(prj, nl, models));
+    let circuit = Circuit::build_with(prj, nl, models);
+    if cancelled() {
+        return Vec::new();
+    }
+    let run = Run::new(circuit);
     run.plc().error().map(|e| crate::issue!(Severity::Error, None, "PLC program, line {}: {}", e.line.unwrap_or_default(), e.message)).into_iter().collect()
 }
 
@@ -110,6 +122,7 @@ pub fn operating_point(prj: &Project, nl: &Netlist, models: &[Model]) -> Table {
         (tr_const!("Current"), 0.7),
         (tr_const!("Power"), 0.7),
     ]);
+    table.other_tag_columns = vec![1];
     let circuit = Circuit::build_with(prj, nl, models);
     state_rows(&mut table, tr("At rest"), &Run::new(circuit.clone()));
     for s in &prj.simulation.scenarios {
@@ -131,7 +144,7 @@ fn after_each(prj: &Project, nl: &Netlist, models: &[Model], mut table: Table, r
 /// What the cores of the cables with a length lose at rest and after each scenario:
 /// their current and the voltage, also in percent of the one they are fed with.
 pub fn voltage_drop(prj: &Project, nl: &Netlist, models: &[Model]) -> Table {
-    let table = Table::with_widths(&[
+    let mut table = Table::with_widths(&[
         (tr_const!("Scenario"), 1.4),
         (tr_const!("Cable"), 1.0),
         (tr_const!("Core"), 0.7),
@@ -140,6 +153,7 @@ pub fn voltage_drop(prj: &Project, nl: &Netlist, models: &[Model]) -> Table {
         (tr_const!("Current"), 0.7),
         (tr_const!("Voltage drop"), 1.2),
     ]);
+    table.other_tag_columns = vec![1];
     after_each(prj, nl, models, table, |table, name, run| {
         for (i, l) in run.circuit().leads.iter().enumerate() {
             let (lost, fed) = run.lead_drop(i);
@@ -166,6 +180,7 @@ pub fn pressures(prj: &Project, nl: &Netlist, models: &[Model]) -> Table {
 /// The values the simulation assumes because the project has no data for them.
 pub fn assumptions(prj: &Project, nl: &Netlist, models: &[Model]) -> Table {
     let mut table = Table::with_widths(&[(tr_const!("Device"), 1.0), (tr_const!("Assumed"), 1.6), (tr_const!("Value"), 1.0)]);
+    table.other_tag_columns = vec![0];
     let c = Circuit::build_with(prj, nl, models);
     for a in &c.assumptions {
         let row = vec![a.device.clone(), a.what.title().to_string(), format!("{} {}", rounded(a.value), a.what.unit())];

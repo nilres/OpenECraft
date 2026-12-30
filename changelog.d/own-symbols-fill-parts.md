@@ -1,0 +1,1 @@
+- **Own symbols fill the functions of a part:** a contact, coil or other function drawn with a symbol of the project (a copy of a built-in one, or a contact of its own) takes the matching function of the part. It is no longer listed as a reserve contact as well, takes the designations of the part and counts in part selection and in the check of the functions placed.

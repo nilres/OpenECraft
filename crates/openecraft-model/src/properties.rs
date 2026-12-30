@@ -470,7 +470,7 @@ impl Library {
     /// build until it is compared here.
     pub fn same(&self, other: &Library) -> bool {
         fn one<T: PartialEq + std::fmt::Debug>(a: &T, b: &T) -> bool {
-            a == b || format!("{a:?}") == format!("{b:?}")
+            crate::model::shared_list::same(a, b)
         }
         fn list<T: PartialEq + std::fmt::Debug>(a: &[T], b: &[T]) -> bool {
             a.len() == b.len() && a.iter().zip(b).all(|(x, y)| one(x, y))

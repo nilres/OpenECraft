@@ -497,11 +497,10 @@ pub fn approvals(prj: &Project, i: usize) -> (String, String) {
 /// prepared, otherwise "released" (or "draft" before the first release).
 fn revision_status(prj: &Project) -> String {
     let status = match crate::revision::open_revision(prj) {
-        Some(i) => crate::revision::status(prj, i),
-        None if crate::revision::last_released(prj).is_some() => crate::revision::Status::Released,
-        None => crate::revision::Status::Draft,
+        Some(i) => Some(i),
+        None => crate::revision::last_released_index(prj),
     };
-    status.title().into()
+    status.map_or_else(|| crate::revision::Status::Draft.title().into(), |i| crate::revision::status_text(prj, i))
 }
 
 /// Text of the stamp across the pages in the current state of the revision

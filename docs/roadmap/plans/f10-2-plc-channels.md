@@ -39,7 +39,7 @@ navigator.
   has no symbol, and the open PLC templates of a card's part are not offered (`unplaced::device_functions` leaves
   PLC kinds out).
 - **Safety channels** (E-10-020): PR 2. `plc::safety_pairs`: the fail-safe single points of a card (signal type
-  `F-DI` / `F-DO` or `plc.fail_safe`) that share a channel designation; `plc.active_channel` (543) marks the active
+  `F-DI` / `F-DO` or `plc.fail_safe`) that share a channel designation; `plc.active_channel` (545) marks the active
   one; `terminal_strips_and_plc` reports a pair without an active point or with several, and `duplicate_symbols`
   counts a pair once.
 - **Supply points tied to channels** (E-10-076, E-10-155): PR 2. A `power_supply` point without a channel

@@ -53,15 +53,51 @@ type CoreName=(String,String);
 /// The core rows with a connection whose core no wire names ([`Paths::rows`]).
 fn unnamed_rows(prj:&Project)->Vec<(CoreName,ConnectionKey)> {
     if prj.cables.iter().all(|c|c.core_rows.is_empty()) {return Vec::new();}
-    let named:HashSet<(&str,&str)>=prj.pages.iter().flat_map(|pg|&pg.wires).filter(|w|!w.cable.is_empty() && !w.core.is_empty()).map(|w|(w.cable.as_str(),w.core.as_str())).collect();
+    rows_but(&prj.cables,&prj.pages.iter().flat_map(named_on).collect())
+}
+
+/// The cable and core of the wires of a page that name both.
+fn named_on(pg:&Page)->impl Iterator<Item=(&str,&str)> {
+    pg.wires.iter().filter(|w|!w.cable.is_empty() && !w.core.is_empty()).map(|w|(w.cable.as_str(),w.core.as_str()))
+}
+
+/// The core rows of `cables` with a connection but for the cores `named`.
+fn rows_but(cables:&[crate::model::Cable],named:&HashSet<(&str,&str)>)->Vec<(CoreName,ConnectionKey)> {
     let mut out=Vec::new();
-    for c in &prj.cables {
+    for c in cables {
         let names=c.core_list();
         for r in c.core_rows.iter().filter(|r|names.contains(&r.name) && !named.contains(&(c.tag.as_str(),r.name.as_str()))) {
             if let Some(key)=r.connection {out.push(((c.tag.clone(),r.name.clone()),key));}
         }
     }
     out
+}
+
+/// Whether the drawn targets of the wire `w` of `pg` count: its net is traced.
+fn targets_drawn(pg:&Page,w:&crate::model::Wire)->bool {
+    pg.values.use_drawn_wire_targets() || w.explicit_junctions==Some(true)
+}
+
+/// What [`Paths::new`] reads of one page to tell whether a net is traced, and all it reads of it where none is.
+#[derive(PartialEq)]
+pub(super) struct PageRoutes {
+    /// A net is traced for what is on this page.
+    pub traced: bool,
+    /// The cable and core of the wires that name both.
+    named: std::collections::BTreeSet<CoreName>,
+}
+
+impl PageRoutes {
+    /// Those of `pg`; `prj` has the symbols.
+    pub fn new(prj:&Project,pg:&Page,open:&Netlist)->Self {
+        let wired=|id:Option<&usize>|id.is_some_and(|id|!open.nets[*id].fluid);
+        let symbols=prj.symbol_table();
+        let routed=|s:&SymbolInst|symbols.get(&s.sym).filter(|d|d.directed_junction).is_some_and(|d|(0..d.pins.len()).any(|i|wired(open.connection_point_net.get(&(s.id,i)))));
+        Self {
+            traced: pg.wires.iter().any(|w|targets_drawn(pg,w) && wired(open.wire_net.get(&w.id))) || pg.symbols.iter().any(routed),
+            named: named_on(pg).map(|(cable,core)|(cable.to_string(),core.to_string())).collect(),
+        }
+    }
 }
 
 #[derive(Clone, PartialEq)]
@@ -81,12 +117,22 @@ impl Paths {
         Self::with_local_routes(prj,open,false)
     }
 
+    /// [`Paths::new`] of a project of the cables `cables` and the pages `pages`, none of which has a traced net.
+    pub(super) fn untraced(cables:&[crate::model::Cable],pages:&[Arc<PageRoutes>])->Self {
+        Self::of_cores(rows_but(cables,&pages.iter().flat_map(|p|&p.named).map(|(cable,core)|(cable.as_str(),core.as_str())).collect()))
+    }
+
+    /// Whether the net `net` is traced.
+    pub fn traced(&self,net:usize)->bool {
+        self.nets.contains_key(&net)
+    }
+
     fn with_local_routes(prj:&Project,open:&Netlist,all:bool)->Self {
         let mut nets: HashMap<usize, Vec<Site>> = HashMap::new();
         let symbols=prj.symbol_table();
         for pg in &prj.pages {
             for w in &pg.wires {
-                if all || pg.values.use_drawn_wire_targets() || w.explicit_junctions==Some(true) {
+                if all || targets_drawn(pg,w) {
                     if let Some(&id)=open.wire_net.get(&w.id).filter(|id|!open.nets[**id].fluid) {nets.entry(id).or_default();}
                 }
             }

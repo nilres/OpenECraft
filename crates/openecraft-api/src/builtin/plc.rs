@@ -31,6 +31,7 @@ impl Plugin for Plc {
 /// The cards of every rack in the order of its table (E-10-083).
 fn rack_report(prj: &Project) -> Table {
     let mut table = Table::new([tr_const!("Station"), tr_const!("Rack"), tr_const!("Slot"), tr_const!("Card"), tr_const!("Type designation"), tr_const!("Card name"), tr_const!("Roles")]);
+    table.other_tag_columns = vec![3];
     for st in &prj.plc.stations {
         for r in &st.racks {
             for row in plc_hw::rack_rows(prj, r.id) {

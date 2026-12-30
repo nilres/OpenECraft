@@ -38,5 +38,28 @@ fn a_file_that_cannot_be_read_is_an_error_and_is_kept() {
     assert!(read(&fs, dir).is_err());
     add(&fs, dir, &conflicts()).unwrap();
     assert_eq!(read(&fs, dir), Ok(conflicts()));
-    assert_eq!(fs.read(&dir.join(DAMAGED)).unwrap(), b"{ half");
+    fs.write(&dir.join(FILE), b"{ another").unwrap();
+    add(&fs, dir, &conflicts()).unwrap();
+    assert_eq!(fs.read(&dir.join("journal/undecided.damaged.json")).unwrap(), b"{ half");
+    assert_eq!(fs.read(&dir.join("journal/undecided.damaged-2.json")).unwrap(), b"{ another");
+}
+
+/// A change of an object that holds a number too large from its file waits too, and does not spoil the file.
+#[test]
+fn a_conflict_with_a_number_too_large_comes_back() {
+    let (fs, dir) = (MemoryFs::new(), Path::new("/p"));
+    let mut before = demo_project();
+    let line = crate::parts::Prim2d::Line { a: [0.0; 2], b: [1.0, f32::INFINITY] };
+    before.parts[0].model_2d = Some(crate::parts::Shared::new(crate::parts::Model2d { prims: vec![line], ..Default::default() }));
+    let mut after = before.clone();
+    after.parts[0].width = 99.0;
+    let ops = crate::engine::diff(&before, &after);
+    assert_eq!(ops.len(), 1);
+    let step = LeftOut { command: "set_part".into(), author: String::new(), reason: "Released".into(), ops: ops.clone() };
+    let value = Conflict { seq: 3, target: "part".into(), property: "width".into(), ours: None, line: ops[0].clone(), step: None, program: false };
+    let found = [conflicts(), vec![value, Conflict::left_out(4, 1, ops[0].clone(), step)]].concat();
+    add(&fs, dir, &found).unwrap();
+    assert_eq!(read(&fs, dir), Ok(found.clone()));
+    add(&fs, dir, &found).unwrap();
+    assert_eq!(read(&fs, dir).unwrap().len(), 4, "known again");
 }

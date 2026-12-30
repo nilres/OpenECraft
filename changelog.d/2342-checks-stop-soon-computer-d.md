@@ -1,0 +1,1 @@
+- **Checks of an earlier state end sooner:** after an edit in a large project the running checks of the pages, the simulation and the electrical calculations stop soon instead of going on to their end, so they take less computing time from the edit (#2342).

@@ -10,12 +10,17 @@ fn col(header: &'static str, format: &str, width: f32) -> ReportColumn {
     ReportColumn { header: header.into(), format: format.into(), width, ..ReportColumn::default() }
 }
 
+/// A column holding device tags.
+fn tags(header: &'static str, format: &str, width: f32) -> ReportColumn {
+    ReportColumn { tags: true, ..col(header, format, width) }
+}
+
 /// The columns `first` and those of a connection at a connection point.
 fn connected(mut first: Vec<ReportColumn>) -> Vec<ReportColumn> {
     first.extend([
-        col(tr_const!("Target"), "target", 1.5),
+        tags(tr_const!("Target"), "target", 1.5),
         col(tr_const!("Wire no."), "number", 0.7),
-        col(tr_const!("Cable"), "cable", 0.7),
+        tags(tr_const!("Cable"), "cable", 0.7),
         col(tr_const!("Core"), "core", 0.5),
         col(tr_const!("Colour"), "color", 0.5),
         col(tr_const!("Cross-section"), "cross_section", 0.8),
@@ -47,11 +52,11 @@ pub fn shipped(k: ReportKind) -> ReportDef {
             ReportRoot::PlcChannel,
             "",
             vec![
-                col(tr_const!("PLC card"), "card", 1.0),
+                tags(tr_const!("PLC card"), "card", 1.0),
                 col(tr_const!("Address"), "address", 1.0),
                 col(tr_const!("Type"), "type", 0.8),
                 col(tr_const!("Function text"), "function_text", 2.5),
-                col(tr_const!("Connected to"), "connected", 3.0),
+                tags(tr_const!("Connected to"), "connected", 3.0),
                 col(tr_const!("Location"), "location", 0.8),
             ],
         ),
@@ -78,35 +83,35 @@ pub fn shipped(k: ReportKind) -> ReportDef {
                 col(tr_const!("Functions"), "functions", 0.9),
                 col(tr_const!("Measured variable"), "variable", 0.9),
                 col(tr_const!("Range"), "range", 0.9),
-                col(tr_const!("Devices"), "devices", 1.3),
+                tags(tr_const!("Devices"), "devices", 1.3),
                 col(tr_const!("Status"), "status", 0.9),
             ],
         ),
         ReportKind::TerminalConnections => (
             ReportRoot::Terminal,
             "",
-            connected(vec![col(tr_const!("Strip"), "strip", 0.7), col(tr_const!("Terminal"), "terminal", 0.6), col(tr_const!("Side"), "side", 0.7)]),
+            connected(vec![tags(tr_const!("Strip"), "strip", 0.7), col(tr_const!("Terminal"), "terminal", 0.6), col(tr_const!("Side"), "side", 0.7)]),
         ),
         ReportKind::PinConnections => (
             ReportRoot::PlugPin,
             "",
-            connected(vec![col(tr_const!("Plug"), "plug", 0.7), col(tr_const!("Pin"), "pin", 0.5), col(tr_const!("Side"), "side", 0.8)]),
+            connected(vec![tags(tr_const!("Plug"), "plug", 0.7), col(tr_const!("Pin"), "pin", 0.5), col(tr_const!("Side"), "side", 0.8)]),
         ),
         ReportKind::DeviceConnections => (
             ReportRoot::ConnectionPoint,
             "",
-            connected(vec![col(tr_const!("Device"), "device", 0.8), col(tr_const!("Connection point"), "point", 0.8), col(tr_const!("Function"), "function", 1.2)]),
+            connected(vec![tags(tr_const!("Device"), "device", 0.8), col(tr_const!("Connection point"), "point", 0.8), col(tr_const!("Function"), "function", 1.2)]),
         ),
         ReportKind::CableConnections => (
             ReportRoot::CableCore,
             "",
             vec![
-                col(tr_const!("Cable"), "cable", 0.8),
+                tags(tr_const!("Cable"), "cable", 0.8),
                 col(tr_const!("Type"), "type", 1.1),
                 col(tr_const!("Length (m)"), "length_text", 0.6),
-                col(tr_const!("Source"), "source", 1.4),
+                tags(tr_const!("Source"), "source", 1.4),
                 col(tr_const!("Core"), "core", 0.6),
-                col(tr_const!("Target"), "target", 1.4),
+                tags(tr_const!("Target"), "target", 1.4),
                 col(tr_const!("Wire no."), "number", 0.7),
                 col(tr_const!("Potential"), "potential", 0.9),
                 col(tr_const!("Cross-section"), "cross_section", 0.8),
@@ -116,7 +121,7 @@ pub fn shipped(k: ReportKind) -> ReportDef {
             ReportRoot::TerminalStrip,
             "",
             vec![
-                col(tr_const!("Strip"), "strip", 0.7),
+                tags(tr_const!("Strip"), "strip", 0.7),
                 col(tr_const!("Description"), "description", 1.5),
                 col(tr_const!("Enclosure"), "enclosure", 0.7),
                 col(tr_const!("Terminals"), "terminals", 0.6),
@@ -132,7 +137,7 @@ pub fn shipped(k: ReportKind) -> ReportDef {
             ReportRoot::StripElement,
             "",
             vec![
-                col(tr_const!("Strip"), "strip", 0.7),
+                tags(tr_const!("Strip"), "strip", 0.7),
                 col(tr_const!("Pos"), "number", 0.4),
                 col(tr_const!("Element"), "element", 1.0),
                 col(tr_const!("Designation"), "designation", 0.8),
@@ -147,9 +152,9 @@ pub fn shipped(k: ReportKind) -> ReportDef {
             "",
             vec![
                 col(tr_const!("Kind"), "kind", 0.5),
-                col(tr_const!("Designation"), "designation", 1.2),
-                col(tr_const!("From"), "from", 1.0),
-                col(tr_const!("To"), "to", 1.0),
+                tags(tr_const!("Designation"), "designation", 1.2),
+                tags(tr_const!("From"), "from", 1.0),
+                tags(tr_const!("To"), "to", 1.0),
                 col(tr_const!("Class"), "class", 0.6),
                 col(tr_const!("Enclosures"), "enclosures", 0.9),
                 col(tr_const!("Length (mm)"), "length_text", 0.7),
@@ -170,7 +175,7 @@ pub fn shipped(k: ReportKind) -> ReportDef {
                 col(tr_const!("Classes"), "classes", 1.0),
                 col(tr_const!("Branches"), "branches", 0.6),
                 col(tr_const!("Cable ties"), "cable_ties", 0.6),
-                col(tr_const!("Contents"), "contents", 3.0),
+                tags(tr_const!("Contents"), "contents", 3.0),
             ],
         ),
         ReportKind::SafetyFunctions => (
@@ -186,7 +191,7 @@ pub fn shipped(k: ReportKind) -> ReportDef {
                 col(tr_const!("PL"), "pl", 0.6),
                 col(tr_const!("Required"), "required", 0.6),
                 col(tr_const!("Result"), "result", 0.7),
-                col(tr_const!("Missing data"), "missing", 1.8),
+                tags(tr_const!("Missing data"), "missing", 1.8),
             ],
         ),
         ReportKind::Verification => (
@@ -197,20 +202,20 @@ pub fn shipped(k: ReportKind) -> ReportDef {
                 col(tr_const!("Rule"), "rule", 2.0),
                 col(tr_const!("Checked"), "checked", 0.5),
                 col(tr_const!("Violations"), "violations", 0.5),
-                col(tr_const!("Items"), "items", 1.6),
+                tags(tr_const!("Items"), "items", 1.6),
             ],
         ),
         ReportKind::Inspection => (
             ReportRoot::InspectionCircuit,
             "",
             vec![
-                col(tr_const!("Circuit"), "circuit", 0.7),
+                tags(tr_const!("Circuit"), "circuit", 0.7),
                 col(tr_const!("Description"), "description", 1.4),
                 col(tr_const!("Phases"), "phases", 0.6),
-                col(tr_const!("Cable"), "cables", 1.2),
+                tags(tr_const!("Cable"), "cables", 1.2),
                 col(tr_const!("Cross-section"), "cross_section", 0.7),
                 col(tr_const!("Protective device"), "protection", 0.8),
-                col(tr_const!("RCD"), "rcd", 1.0),
+                tags(tr_const!("RCD"), "rcd", 1.0),
                 col(tr_const!("Zs max (Ω)"), "zs_max_text", 0.6),
             ]
             .into_iter()
@@ -222,13 +227,13 @@ pub fn shipped(k: ReportKind) -> ReportDef {
         ReportKind::InspectionSummary => (
             ReportRoot::InspectionItem,
             "",
-            vec![col(tr_const!("Item"), "item", 2.4), col(tr_const!("Value"), "value", 1.6), col(tr_const!("Note"), "note", 1.4)],
+            vec![tags(tr_const!("Item"), "item", 2.4), col(tr_const!("Value"), "value", 1.6), col(tr_const!("Note"), "note", 1.4)],
         ),
         ReportKind::InspectionSources => (
             ReportRoot::InspectionSource,
             "",
             vec![
-                col(tr_const!("Source"), "source", 0.7),
+                tags(tr_const!("Source"), "source", 0.7),
                 col(tr_const!("Description"), "description", 1.4),
                 col(tr_const!("Output voltage (V)"), "voltage_text", 0.7),
                 col(SourceField::Measure.title_key(), "measure", 1.0),
@@ -242,9 +247,9 @@ pub fn shipped(k: ReportKind) -> ReportDef {
             ReportRoot::Load,
             "",
             vec![
-                col(tr_const!("Device"), "device", 0.8),
+                tags(tr_const!("Device"), "device", 0.8),
                 col(tr_const!("Kind"), "type", 1.0),
-                col(tr_const!("Protective device"), "feeder", 0.8),
+                tags(tr_const!("Protective device"), "feeder", 0.8),
                 col(tr_const!("Phases"), "phases", 0.7),
                 col(tr_const!("Power (kW)"), "power_text", 0.6),
                 col(tr_const!("Apparent power (kVA)"), "apparent_text", 0.8),
@@ -255,8 +260,8 @@ pub fn shipped(k: ReportKind) -> ReportDef {
             ReportRoot::PowerSupplyLoad,
             "",
             vec![
-                col(tr_const!("Power supply"), "supply", 0.8),
-                col(tr_const!("Device"), "device", 0.8),
+                tags(tr_const!("Power supply"), "supply", 0.8),
+                tags(tr_const!("Device"), "device", 0.8),
                 col(tr_const!("Current (A)"), "current_text", 0.6),
                 col(tr_const!("Rated current (A)"), "rated_text", 0.7),
                 col(tr_const!("Utilisation (%)"), "utilisation_text", 0.7),
@@ -276,7 +281,7 @@ pub fn shipped(k: ReportKind) -> ReportDef {
                 col(tr_const!("Icc (kA)"), "icc_text", 0.6),
                 col(tr_const!("Degree of protection"), "protection", 0.6),
                 col(tr_const!("Form of separation"), "separation", 0.6),
-                col(tr_const!("Incoming"), "incoming", 1.0),
+                tags(tr_const!("Incoming"), "incoming", 1.0),
                 col(tr_const!("Outgoing circuits (A)"), "outgoing", 0.8),
                 col(tr_const!("Ik max (kA)"), "ik_text", 0.5),
                 col(tr_const!("ip (kA)"), "ip_text", 0.5),

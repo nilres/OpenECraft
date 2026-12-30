@@ -30,6 +30,88 @@ pub struct Model2d {
     pub prims: Vec<Prim2d>,
 }
 
+/// Estimated width of a text of a front view, for one that is placed by its middle.
+pub fn text_width(text: &str, size: f32) -> f32 {
+    text.chars().count() as f32 * size * 0.7
+}
+
+impl Prim2d {
+    /// Its measures are numbers a project file can hold: `1e300` reads as infinite, which JSON writes as `null`.
+    fn measured(&self) -> bool {
+        match self {
+            Prim2d::Line { a, b } => at_ok(a) && at_ok(b),
+            Prim2d::Rect { min, max, .. } => at_ok(min) && at_ok(max),
+            Prim2d::Circle { c, r, .. } => at_ok(c) && ok(*r),
+            Prim2d::Polyline { pts, .. } => pts.iter().all(at_ok),
+            Prim2d::Text { pos, size, .. } => at_ok(pos) && ok(*size),
+        }
+    }
+
+    /// Moves its points by `f`, a map that keeps the directions of the axes or swaps them.
+    fn map_points(&mut self, f: impl Fn([f32; 2]) -> [f32; 2]) {
+        match self {
+            Prim2d::Line { a, b } => (*a, *b) = (f(*a), f(*b)),
+            Prim2d::Rect { min, max, .. } => {
+                let (a, b) = (f(*min), f(*max));
+                *min = [a[0].min(b[0]), a[1].min(b[1])];
+                *max = [a[0].max(b[0]), a[1].max(b[1])];
+            }
+            Prim2d::Circle { c: p, .. } | Prim2d::Text { pos: p, .. } => *p = f(*p),
+            Prim2d::Polyline { pts, .. } => pts.iter_mut().for_each(|p| *p = f(*p)),
+        }
+    }
+}
+
+fn ok(v: f32) -> bool {
+    v.abs() < 1e9
+}
+
+fn at_ok(q: &[f32; 2]) -> bool {
+    ok(q[0]) && ok(q[1])
+}
+
+impl Model2d {
+    /// The drawing `prims` with its own extent as the view; `None` for one without an extent.
+    pub fn around(mut prims: Vec<Prim2d>) -> Option<Model2d> {
+        prims.retain(Prim2d::measured);
+        let (min, max) = bounds_2d(&prims);
+        let (width, height) = (max[0] - min[0], max[1] - min[1]);
+        if !(width > 0.0 && height > 0.0) {
+            return None;
+        }
+        prims.iter_mut().for_each(|prim| prim.map_points(|p| [p[0] - min[0], p[1] - min[1]]));
+        Some(Model2d { width, height, prims })
+    }
+
+    /// Turns the view by 90° clockwise. Its texts stay upright, turned about their middle.
+    pub fn rotate90(&mut self) {
+        let height = self.height;
+        let turned = |[x, y]: [f32; 2]| [height - y, x];
+        for prim in &mut self.prims {
+            if let Prim2d::Text { pos, text, size } = prim {
+                let half = text_width(text, *size) / 2.0;
+                let [x, y] = turned([pos[0] + half, pos[1]]);
+                *pos = [x - half, y];
+            } else {
+                prim.map_points(turned);
+            }
+        }
+        (self.width, self.height) = (self.height, self.width);
+    }
+
+    /// Multiplies all measures by `f`.
+    pub fn scale(&mut self, f: f32) {
+        for prim in &mut self.prims {
+            prim.map_points(|p| p.map(|v| v * f));
+            if let Prim2d::Circle { r: v, .. } | Prim2d::Text { size: v, .. } = prim {
+                *v *= f;
+            }
+        }
+        self.width *= f;
+        self.height *= f;
+    }
+}
+
 /// Triangle mesh of a part.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -970,24 +1052,14 @@ pub struct SvgElement {
 }
 
 impl SvgElement {
-    /// Its measures are numbers a project file can hold: `1e300` reads as infinite, which JSON writes as `null`.
+    /// Its measures are numbers a project file can hold ([`Prim2d::measured`]).
     fn measured(&self) -> bool {
-        fn ok(v: f32) -> bool {
-            v.abs() < 1e9
-        }
-        fn at(q: &[f32; 2]) -> bool {
-            ok(q[0]) && ok(q[1])
-        }
         let shape = match &self.shape {
-            SvgShape::Prim(Prim2d::Line { a, b }) => at(a) && at(b),
-            SvgShape::Prim(Prim2d::Rect { min, max, .. }) => at(min) && at(max),
-            SvgShape::Prim(Prim2d::Circle { c, r, .. }) => at(c) && ok(*r),
-            SvgShape::Prim(Prim2d::Polyline { pts, .. }) => pts.iter().all(at),
-            SvgShape::Prim(Prim2d::Text { pos, size, .. }) => at(pos) && ok(*size),
-            SvgShape::Image { corners, .. } => corners.iter().all(at),
-            SvgShape::Data { at: place, .. } => at(place),
+            SvgShape::Prim(prim) => prim.measured(),
+            SvgShape::Image { corners, .. } => corners.iter().all(at_ok),
+            SvgShape::Data { at, .. } => at_ok(at),
         };
-        shape && self.width.is_none_or(ok) && self.dash.iter().all(|v| ok(*v)) && ok(self.angle) && ok(self.stretch) && self.holes.iter().flatten().all(at)
+        shape && self.width.is_none_or(ok) && self.dash.iter().all(|v| ok(*v)) && ok(self.angle) && ok(self.stretch) && self.holes.iter().flatten().all(at_ok)
     }
 
     /// Has a fill that is not the paper.
@@ -1009,6 +1081,8 @@ pub struct Svg {
     pub origin: [f32; 2],
     pub page: [f32; 2],
     pub elements: Vec<SvgElement>,
+    /// How many elements were left out for a measure no project file can hold.
+    pub unmeasured: usize,
 }
 
 /// Reads the drawing elements of an SVG file (`line`, `rect`, `circle`, `ellipse`, `polyline`, `polygon`, `path`, `text`,
@@ -1293,8 +1367,9 @@ pub fn read_svg(text: &str) -> Result<Svg, String> {
             elements.truncate(before);
         }
     }
+    let read = elements.len();
     elements.retain(SvgElement::measured);
-    Ok(Svg { root, origin: [vx * sx, vy * sy], page: [mw, mh], elements })
+    Ok(Svg { root, origin: [vx * sx, vy * sy], page: [mw, mh], unmeasured: read - elements.len(), elements })
 }
 
 /// The lines, shapes and texts of an SVG file ([`read_svg`]). The view is the extent of the drawing, not the page it lies
@@ -1321,17 +1396,7 @@ pub fn parse_svg(text: &str) -> Result<Model2d, String> {
     let sized = width > 0.0 && height > 0.0;
     let by = if sized { min } else { svg.origin };
     if by != [0.0, 0.0] {
-        let moved = |p: &mut [f32; 2]| *p = [p[0] - by[0], p[1] - by[1]];
-        for prim in &mut prims {
-            match prim {
-                Prim2d::Line { a, b } | Prim2d::Rect { min: a, max: b, .. } => {
-                    moved(a);
-                    moved(b);
-                }
-                Prim2d::Circle { c: p, .. } | Prim2d::Text { pos: p, .. } => moved(p),
-                Prim2d::Polyline { pts, .. } => pts.iter_mut().for_each(moved),
-            }
-        }
+        prims.iter_mut().for_each(|prim| prim.map_points(|p| [p[0] - by[0], p[1] - by[1]]));
     }
     if sized {
         return Ok(Model2d { width, height, prims });

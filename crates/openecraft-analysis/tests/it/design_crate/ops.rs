@@ -1881,6 +1881,9 @@ fn a_plc_point_adopts_the_card_of_its_box_or_in_the_search_direction() {
     let tag = prj.pages[0].symbols.iter().find(|s| s.id == b).unwrap().tag.clone();
     assert_eq!(new_symbol(&mut prj, 0, &ctx, &input, p(140.0, 140.0), 0, false).tag, tag);
     assert_eq!(preview_tag(&prj, 0, &input, p(140.0, 140.0)), Some(tag));
+    // A row of points that runs into the box takes the card of the box there.
+    let next = |x: f32| openecraft_core::placing::next_tag(&prj, 0, &input, p(x, 140.0), "-A1", false);
+    assert_eq!((next(20.0).as_deref(), next(140.0)), (Some("-A1"), None));
     let given = PlaceCtx { tag_given: true, ..ctx };
     assert_eq!(new_symbol(&mut prj, 0, &given, &input, p(100.0, 80.0), 0, false).tag, "-A1", "a card given wins");
 }

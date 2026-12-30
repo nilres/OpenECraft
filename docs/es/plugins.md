@@ -1198,6 +1198,13 @@ en su lugar.
 colocado, y los listan en `macro_items`; un dispositivo colocado de nuevo solo se mueve,
 en la misma cara con lo que está montado en él.
 
+`list_part_variants` da las variantes de símbolo que una importación de EPLAN dio a un artículo del proyecto
+(`eplan_variants` de los datos del artículo): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
+`placeable`, `warnings`, `unresolved` y el `error` de una macro que no se pudo leer. `set_part_variant_default`
+convierte la `variant` de esa clave en la que `place_part` coloca sin `variant`, `remove_part_variant` la retira; ambos
+responden con la lista. Los datos del artículo guardan estas elecciones en `eplan_choices` (`default`, `removed`), para
+que otra importación no las deshaga. Los tipos de función de las variantes quedan como se importaron.
+
 `place_part` y `assign_part` añaden los accesorios obligatorios de un artículo que el dispositivo no
 tenía, y listan los añadidos en `accessories` y los que aún se pueden elegir en `offered_accessories`
 (también `select_part`). Una lista de accesorios compartida es un registro de artículo con
@@ -1373,6 +1380,16 @@ la macro; una distribución de montaje o un segmento la rechaza. `representation
 respuesta nombra el tipo colocado. `set_macro_representation` devuelve la macro con un
 tipo añadido a partir de elementos de una página (`ids`), elementos de una distribución
 de montaje o los equipos planificados de un `segment`, sin cambiar el proyecto.
+
+En un proyecto de macros (propiedad de proyecto `project.macro_project` a `true`),
+`define_macro_box` convierte elementos de una página de dibujo (`ids`) en una caja de
+macro con `name`, `variant` y `representation` (`multi_line` o `single_line`, por
+defecto el de la página), y `generate_macros` devuelve las macros del proyecto sin
+cambiarlo: cada caja una macro de ventana, cada página con `page.macro_name` una macro
+de página, las cajas de un mismo nombre sus variantes y tipos de representación
+(`macros`, `files`, `library`). El orden y el contenido son los mismos para el mismo
+proyecto. La herramienta de línea de comandos `generate_macro_files` escribe los
+archivos en `folder`.
 
 Una macro con parámetros los toma también en `values`, como cadenas, números o booleanos, y
 `preset` nombra uno de sus conjuntos de valores. Los valores que ninguna combinación de la

@@ -180,6 +180,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_part_macro,
     },
     CtxSpec {
+        name: "list_part_variants",
+        help: tr_const!("Lists the symbol variants an EPLAN import put on a part of the project: key, name, function type, PLC channel, whether it is the default, whether it can be placed, warnings and unresolved placements"),
+        params: &[param("part", Kind::Str, tr_const!("Part number"))],
+        run: |c, a| list_part_variants(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_part_variant_default",
+        help: tr_const!("Makes a symbol variant of a part of the project the main function: place_part without a variant places it. Another import of the part keeps it the default"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), param("variant", Kind::Str, tr_const!("Key of the symbol variant (list_part_variants)"))],
+        run: |c, a| change_part_variants(c, a, openecraft_core::parts::Part::set_default_eplan_variant),
+    },
+    CtxSpec {
+        name: "remove_part_variant",
+        help: tr_const!("Takes a symbol variant away from a part of the project; symbols already placed keep it, and another import of the part does not bring it back"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), param("variant", Kind::Str, tr_const!("Key of the symbol variant (list_part_variants)"))],
+        run: |c, a| change_part_variants(c, a, openecraft_core::parts::Part::remove_eplan_variant),
+    },
+    CtxSpec {
         name: "add_accessories",
         help: tr_const!("Adds the required accessories the parts of a device lack, each as an accessory of the part that requires it"),
         params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
@@ -680,6 +698,29 @@ fn set_part_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn list_part_variants(prj: &Project, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    let part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+    Ok(json!({ "part": number, "variants": openecraft_core::parts::eplan_variants::list(&part) }))
+}
+
+/// Changes the symbol variants of a part of the project with `change`, a rule of `openecraft_parts::eplan_variants`
+/// the part editor uses too.
+fn change_part_variants(ctx: &mut Ctx, a: &Args, change: fn(&mut parts::Part, &str) -> bool) -> Result<Value, String> {
+    let (number, variant) = (a.req("part").trim(), a.req("variant").trim());
+    ctx.edit(|prj| {
+        // With what it inherits; its own record takes the choices only.
+        let mut part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?.into_owned();
+        if !change(&mut part, variant) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Part {} has no symbol variant {} that can be used", number, variant)));
+        }
+        let own = prj.parts.iter_mut().find(|p| p.number == number).expect("found above");
+        own.eplan_choices = part.eplan_choices;
+        own.drop_removed_eplan_variants();
+        list_part_variants(prj, a)
+    })
+}
+
 fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
     let (tag, number) = (a.req("tag").trim(), a.req("part").trim());
@@ -795,6 +836,7 @@ fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         None => {
             prj.parts.push(part);
+            openecraft_core::model::unreadable::unknown::carry_to_copy(prj, &number);
             false
         }
     };

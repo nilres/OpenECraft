@@ -616,7 +616,10 @@ fn board_overview_is_a_tree_with_the_texts_of_what_is_fed() {
     assert_eq!(electrical_reports::tag_ranges(&["-XD1", "-XD2", "-XD3", "-XD5", "-XD6", "-E1"]), "-XD1 – -XD3, -XD5, -XD6, -E1");
     // As a page shows it: the tags shortened, the tree only when asked for.
     let view = openecraft_core::model::report_blocks::ReportView { tree: true, tag_parts: Some(TagParts { product: true, ..TagParts::NONE }), ..Default::default() };
-    let shown = openecraft_core::report_blocks::view_table(&t, &view);
+    let mut page = Page::new(k.prj.new_id(), "R", "", PageKind::Report(ReportKind::BoardOverview.into()));
+    page.report = Some(openecraft_core::report_blocks::ReportPart { view, ..Default::default() });
+    k.prj.pages.push(page);
+    let shown = openecraft_core::report_blocks::page_table(&k.prj, &an, k.prj.pages.len() - 1).unwrap();
     let row = |tag: &str| shown.rows[t.rows.iter().position(|r| r[1] == tag).unwrap()].clone();
     assert_eq!(row("+UV1-F1")[1], "-F1");
     assert_eq!(row("+UV1-F1")[5], "-Q1", "the residual current device column is shortened too");
@@ -976,6 +979,7 @@ fn device_list_before(prj: &Project, idx: &Index, units: &openecraft_core::table
     cols.push((tr_const!("Description"), 3.0));
     let mut t = Table::with_widths(&cols);
     t.device_link_columns = vec![0];
+    t.other_tag_columns = vec![0];
     // A column per property defined for devices, a quantity in the unit asked for.
     let props = openecraft_core::tables::property_columns(prj, openecraft_core::tables::TableKind::Devices, units);
     for c in &props {

@@ -1203,6 +1203,13 @@ alors la macro de fenêtre, et la réponse a ses `ids`, `macro_box` et le `tag` 
 l'élément placé, et les listent dans `macro_items` ; un appareil placé de nouveau est seulement déplacé,
 sur la même face avec ce qui est monté dessus.
 
+`list_part_variants` donne les variantes de symbole qu'un import EPLAN a données à un article du projet
+(`eplan_variants` des données de l'article) : `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
+`placeable`, `warnings`, `unresolved` et l'`error` d'une macro qui n'a pas pu être lue. `set_part_variant_default` fait
+de la `variant` de cette clé celle que `place_part` place sans `variant`, `remove_part_variant` la retire ; les deux
+répondent avec la liste. Les données de l'article gardent ces choix dans `eplan_choices` (`default`, `removed`), afin
+qu'un nouvel import ne les annule pas. Les types de fonction des variantes restent tels qu'importés.
+
 `place_part` et `assign_part` ajoutent les accessoires obligatoires d'un article que l'appareil
 n'avait pas, et listent ceux ajoutés dans `accessories` et ceux encore à choisir dans
 `offered_accessories` (`select_part` aussi). Une liste d'accessoires partagée est un enregistrement
@@ -1372,6 +1379,15 @@ macro ; une implantation ou un segment la refuse. `representation` de la répons
 le type placé. `set_macro_representation` renvoie la macro avec un type ajouté à partir
 d'éléments d'une page (`ids`), d'éléments d'une implantation ou des appareils planifiés
 d'un `segment`, sans modifier le projet.
+
+Dans un projet de macros (propriété de projet `project.macro_project` à `true`),
+`define_macro_box` fait des éléments d'une page de dessin (`ids`) une boîte de macro avec
+`name`, `variant` et `representation` (`multi_line` ou `single_line`, par défaut celui de
+la page), et `generate_macros` renvoie les macros du projet sans le modifier : chaque
+boîte une macro de fenêtre, chaque page avec `page.macro_name` une macro de page, les
+boîtes d'un même nom ses variantes et types de représentation (`macros`, `files`,
+`library`). L'ordre et le contenu sont les mêmes pour le même projet. L'outil de ligne
+de commande `generate_macro_files` écrit les fichiers dans `folder`.
 
 Une macro avec des paramètres les prend aussi dans `values`, sous forme de chaînes, de
 nombres ou de booléens, et `preset` nomme l'un de ses jeux de valeurs. Des valeurs

@@ -14,6 +14,7 @@
 //! - the HTTP API types of the parts server ([`api`]), its data portal model
 //!   (catalogs, lifecycle, attachments, users, faceted search, update check: [`portal`])
 //! - links of parts and catalogs to the manufacturer's pages and files ([`PartLink`])
+//! - conflicting claims of several sources about a field of a part ([`Discrepancy`])
 //! - accessories that fit other parts ([`accessory`])
 //! - meter cabinets, their panels and the roles of devices in them ([`cabinet`])
 //! - the EPLAN product groups with their exchange numbers ([`productgroups`])
@@ -37,8 +38,11 @@ mod connection;
 pub mod connector;
 mod csv;
 pub mod dashboard;
+pub mod discrepancy;
 mod eplan;
+pub mod eplan_variants;
 mod filter;
+mod front_view;
 mod graphics;
 pub mod mechanics;
 pub mod merge;
@@ -68,13 +72,15 @@ pub use bmecat::{from_bmecat, is_bmecat};
 pub use catalog::{add_generated_models, default_catalog, nozzles, shaft, Nozzle, Shaft, GLAND_GAP};
 pub use connection::{default_connection_points, ferrule_lengths, opening_depth, points_from_text, points_to_text, upper_side, ConnectionPoint, Exit, DEFAULT_OPENING_DEPTH};
 pub use csv::{csv_escape, from_csv, import, parse_csv, to_csv};
+pub use discrepancy::{is_part_field, is_ymd, part_json_keys, Discrepancy, PartSource, MAX_DISCREPANCIES, MAX_SOURCES};
 pub use eplan::{awg_mm2, from_eplan_documents, from_eplan_xml, from_project_properties, function_templates_from_export, is_eplan_xml, language_entries, language_text, to_eplan_xml, variant_number, variant_numbers};
 pub use filter::{complete_enclosure, count_value, CategoryOrder, distinct_counts, distinct_values, enclosure_on_floor, is_enclosure, is_enclosure_body, opening_size, set_mounting_plate, side_openings, size_from_text, EnclosureFilter, EnclosureMounting, EnclosureSort, Grouping, PartFilter, SideOpening, SizeRange};
 pub use ifc::parse_ifc;
 pub use link::{apply_archive_links, archive_links_to_text, check_links, is_http_url, links_from_text, links_to_text, percent_encode, LinkKind, PartLink, COLLECTED, MAX_LINKS, MAX_LINK_LEN, MAX_LINK_TITLE_LEN};
 pub use localized::{text_in, ListPrice};
 pub use mounting::{cutout_outline, cutouts_text, parse_cutouts, Cutout, DrillingPattern, MountingData, PartPoint, PlacedCutout, PointRole, RailMount, RestrictedArea, Restriction, ENCLOSURE_FACES, MOUNTING_KEYS};
-pub use graphics::{parse_mesh, parse_obj, parse_obj_in, parse_stl, parse_stl_in, parse_svg, read_svg, Svg, SvgElement, SvgShape, SVG_GRAPHIC, SVG_LAYER, SVG_PIN, Mesh3d, MeshBuilder, Model2d, Prim2d, DOOR_PAINT, MAX_TRIANGLES, UNPAINTED};
+pub use front_view::{front_view, NoFrontView};
+pub use graphics::{text_width, parse_mesh, parse_obj, parse_obj_in, parse_stl, parse_stl_in, parse_svg, read_svg, Svg, SvgElement, SvgShape, SVG_GRAPHIC, SVG_LAYER, SVG_PIN, Mesh3d, MeshBuilder, Model2d, Prim2d, DOOR_PAINT, MAX_TRIANGLES, UNPAINTED};
 pub use part::*;
 pub use parts_db::{Loader, PartsDb};
 pub use photometry::{parse_photometry, Photometry};

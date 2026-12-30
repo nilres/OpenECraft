@@ -3,7 +3,7 @@
 (no product group)	(제품 그룹 없음)
 (no supplier)	(공급업체 없음)
 2D front view	2D 정면도
-2D front view (SVG)	2D 정면도(SVG)
+2D front view (SVG, DXF)	2D 정면도(SVG, DXF)
 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D 모델(STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	장착 플레이트의 별도 모델(Rittal CAD 모델의 CAD_MPL 파일 등): 그 폭과 높이가 플레이트 크기가 되며 외함 중앙에 배치됨
 A short title for the problem (optional)	문제의 짧은 제목(선택 사항)
@@ -36,6 +36,7 @@ Copy report	보고서 복사
 Copy screenshot	스크린샷 복사
 Corner radius	모서리 반경
 Could not save the screenshot: {}	스크린샷을 저장할 수 없습니다: {}
+Create from the 3D model	3D 모델에서 만들기
 Cut-out	컷아웃
 Datasheet (URL)	데이터시트(URL)
 Deleted catalog {}	카탈로그 {}을(를) 삭제했습니다
@@ -49,6 +50,7 @@ Door cutouts	도어 컷아웃
 Downloaded {} ({} bytes)	{}을(를) 다운로드했습니다({}바이트)
 Downloading parts…	부품 다운로드 중…
 Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	회로도 페이지로 드래그하여 배치, 외함은 외함 및 실에도
+Draws the edges of the 3D model that are visible from the front	3D 모델에서 정면에 보이는 모서리를 그립니다
 EPLAN numbers	EPLAN 번호
 EPLAN product groups	EPLAN 제품 그룹
 Expected result (optional)	예상 결과(선택 사항)
@@ -60,14 +62,16 @@ Fits these parts	이 부품들과 호환
 Floor mounting	바닥 설치
 Front cutout	전면 컷아웃
 Front cutouts	전면 컷아웃
+Function type {}	기능 유형 {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	부품이 제공하는 기능입니다. 장치 선택, 접점 이미지(예비 접점), 프로젝트 검사 및 연결 명칭 지정에 사용됩니다. 명칭은 심볼의 연결 순서대로 공백으로 구분하여 나열됩니다.
 Generate from function template	기능 템플릿에서 생성
 Group by	그룹화 기준
 Hides this form and takes a screenshot of the window as it is now	이 양식을 숨기고 지금 상태의 창을 스크린샷으로 찍습니다
 Identifying letter of devices using this part (K, Q, S …)	이 부품을 사용하는 장치의 식별 문자(K, Q, S …)
 Import LDT / IES…	LDT / IES 가져오기…
+Import PNG / JPG…	PNG / JPG 가져오기…
 Import STL / OBJ / STEP / IGES / IFC / JT…	STL / OBJ / STEP / IGES / IFC / JT 가져오기…
-Import SVG…	SVG 가져오기…
+Import SVG / DXF…	SVG / DXF 가져오기…
 Import its model…	모델 가져오기…
 In the door in front of the part when it is mounted on the mounting plate	장착 플레이트에 장착될 때 그 앞의 도어에서
 In the door, when they differ from the cutouts	도어에서, 컷아웃과 다를 때
@@ -85,6 +89,7 @@ Loading favorites…	즐겨찾기를 로드하는 중…
 Loading the history…	기록을 로드하는 중…
 Loading users…	사용자를 로드하는 중…
 Loading {}…	{} 불러오는 중…
+Makes it the main function, which is placed when no variant is chosen	변형을 선택하지 않았을 때 배치되는 주 기능으로 만듭니다
 Mark for adding to the parts database	부품 데이터베이스에 추가하도록 표시
 Max. mm²	최대 mm²
 Min. mm²	최소 mm²
@@ -102,6 +107,7 @@ Open GitHub issue form	GitHub 이슈 양식 열기
 Open datasheet	데이터시트 열기
 Open in the browser	브라우저에서 열기
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft는 추적이나 분석을 사용하지 않습니다. 프로젝트는 사용자가 저장한 위치에 그대로 있으며, OpenECraft 제작자에게는 아무것도 전송되지 않습니다.
+Opens it in the symbol editor; a change shows on every placement in the project	심볼 편집기에서 엽니다. 변경 사항은 프로젝트의 모든 배치에 표시됩니다
 Opens your browser and copies the report for you to paste into the GitHub issue form.	브라우저를 열고 GitHub 이슈 양식에 붙여 넣을 수 있도록 보고서를 복사합니다.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	보고서를 채운 상태로 브라우저를 열고 보고서를 복사합니다. GitHub에서 검토한 후 제출하세요.
 Outside the face	면 바깥
@@ -114,6 +120,7 @@ Personal access token	개인 액세스 토큰
 Place by clicking into the view	보기를 클릭하여 배치
 Placing	배치
 Prices / other	가격 / 기타
+Product picture	제품 이미지
 Remember sign-in	로그인 기억
 Remove all	모두 제거
 Remove picture	이미지 제거
@@ -127,6 +134,7 @@ Reports are public. A GitHub account is needed to submit them.	보고서는 공�
 Restricted areas: {}	금지 영역: {}
 Retake screenshot	스크린샷 다시 찍기
 Review your report on GitHub and submit it there.	GitHub에서 보고서를 검토하고 그곳에서 제출하세요.
+Rotate 90°	90° 회전
 Rotate 90°:	90° 회전:
 Save screenshot…	스크린샷 저장…
 Save the file	파일 저장
@@ -135,6 +143,7 @@ Saved the library {}	라이브러리 {}을(를) 저장했습니다
 Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	이 Windows 사용자의 로그인을 안전하게 저장합니다. OpenECraft, 명령줄 및 MCP가 사용합니다. 로그아웃하면 삭제됩니다.
 Saving favorites…	즐겨찾기를 저장하는 중…
 Saving {}…	{} 저장 중…
+Scale to the width of the part	부품의 폭에 맞추기
 Scale ×	배율 ×
 Screenshot (optional)	스크린샷(선택 사항)
 Screenshot copied. Paste it into the GitHub issue form.	스크린샷을 복사했습니다. GitHub 이슈 양식에 붙여 넣으세요.
@@ -143,6 +152,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	스크린샷을 
 Select a part to see its details.	세부 정보를 보려면 부품을 선택하세요.
 Select a row, then click into the view to place it.	행을 선택한 후 보기를 클릭하여 배치하세요.
 Server revision	서버 개정
+Set as default	기본값으로 설정
 Show everything (Home)	모두 표시 (Home)
 Signing out…	로그아웃 중…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	웹 브라우저에서 Cloudflare Access(으)로 로그인하고 이 Windows 사용자의 로그인을 저장합니다. OpenECraft, 명령줄, MCP가 이를 사용합니다. 로그아웃하면 삭제됩니다.
@@ -151,10 +161,15 @@ Stands on the floor of a room	방 바닥에 설치
 Stands on the floor of a room, like pumps, tanks and compressors	펌프, 탱크, 압축기처럼 방 바닥에 설치
 Steps to reproduce (optional)	재현 단계(선택 사항)
 Successor {}	후속 제품 {}
+Symbol variants	심볼 변형
+Symbols already placed stay as they are; another import of the part does not bring the variant back	이미 배치된 심볼은 그대로 유지됩니다. 부품을 다시 가져와도 변형은 돌아오지 않습니다
 Take {} values from the technical data	기술 데이터에서 값 {}개 가져오기
 Technical details	기술 정보
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D 정면도는 패널 정면도와 장착 레이아웃 페이지에서, 3D 모델은 3D 패널 보기에서 사용됩니다. 둘 다 장착 데이터(너비 × 높이 × 깊이)에 맞춰집니다.
+The 3D model has no surface that is visible from the front.	3D 모델에 정면에서 보이는 면이 없습니다.
+The 3D model has too many edges for a drawing.	3D 모델에 모서리가 너무 많아 도면으로 만들 수 없습니다.
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	서버 주소와 설정은 이 PC의 사용자 폴더에 보관됩니다. 액세스 토큰과 암호는 저장되지 않습니다.
+The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	도면({} × {} mm)이 장착 데이터({} × {} mm)와 다릅니다. 장착 데이터에 맞게 늘어납니다.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	편집기는 사용자가 설정한 서버에만 연결합니다. 부품 서버, 프로젝트 서버, EPLAN Data Portal 및 Autodesk Vault는 사용자의 요청, 로그인 정보 및 그곳에 저장하는 내용을 받습니다. 해당 운영자는 자체 개인정보 처리방침을 두고 있습니다.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	조명기구가 모든 방향으로 보내는 빛에 대한 제조사의 파일. 조명 계산이 이를 사용합니다
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	모델({} × {} × {})이 장착 데이터({} × {} × {})와 다릅니다. 장착 데이터에 맞게 늘어납니다.
@@ -162,9 +177,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	부품 관리자는 쿠키를 설정하지 않습니다. 서버 주소와 설정은 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다. 액세스 토큰과 암호는 저장되지 않습니다.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	부품 관리자는 추적이나 분석을 사용하지 않으며, OpenECraft 제작자에게는 아무것도 전송되지 않습니다.
 The parts server has no library {} yet	부품 서버에 아직 라이브러리 {}이(가) 없습니다
+The project does not have this symbol yet: place the variant first	프로젝트에 아직 이 심볼이 없습니다. 먼저 변형을 배치하세요
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	보고서에는 버전, 시스템, 열린 프로젝트에 들어 있는 항목의 개수가 포함되지만 프로젝트 내용은 포함되지 않습니다. 공유하기 전에 세부 정보를 검토하세요.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	스크린샷은 자동으로 첨부되지 않습니다. 복사하거나 저장한 다음 GitHub 이슈 양식에 추가하세요.
 The successor is not in this parts list	후속 제품이 이 부품 목록에 없습니다
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	부품의 EPLAN 매크로에 있는 심볼입니다. 여기에서 설정하거나 제거한 내용은 부품을 다시 가져와도 유지됩니다.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	웹 편집기는 쿠키를 설정하지 않습니다. 설정과 작업 복원을 위한 데이터는 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다.
 This part is an accessory	이 부품은 액세서리입니다
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	업데이트를 찾기 위해 OpenECraft는 설정에서 끄지 않는 한 시작할 때 GitHub에 최신 릴리스를 문의합니다. 이때 GitHub는 PC의 IP 주소를 받습니다.
@@ -173,12 +190,15 @@ Top group {}, product group {}, subgroup {}	상위 그룹 {}, 제품 그룹 {}, 
 Turn the model so that its front faces the viewer (+Z) and its top is +Y	모델의 앞면이 보는 사람을 향하고(+Z) 윗면이 +Y가 되도록 모델을 회전하세요
 Turn the view 90° to the left	뷰를 왼쪽으로 90° 회전
 Turn the view 90° to the right	뷰를 오른쪽으로 90° 회전
+Turns the front view clockwise	정면도를 시계 방향으로 회전합니다
 Uploaded {} parts, server revision {}	부품 {}개 업로드됨, 서버 개정 {}
 Uploading parts file…	부품 파일 업로드 중…
 Uploading {} parts…	부품 {}개 업로드 중…
+Use drawing size as mounting data	도면 크기를 장착 데이터로 사용
 Use generated connection points again	생성된 연결 지점 다시 사용
 Use macros	매크로 사용
 Use model size as mounting data	모델 크기를 장착 데이터로 사용
+View of the drawing:	도면의 보기:
 Voltage / current	전압 / 전류
 WALL	벽
 Wall mounting	벽 설치
@@ -198,6 +218,7 @@ changes with token	토큰으로 변경
 created in your EPLAN account (ePulse)	EPLAN 계정(ePulse)에서 생성
 down	아래
 e.g. 25.4 for models in inch, 1000 for models in metres	예: 인치 단위 모델은 25.4, 미터 단위 모델은 1000
+e.g. for a drawing in inch that names no unit	예: 단위가 없는 인치 도면
 from {} mm²	{} mm² 이상
 no 2D model	2D 모델 없음
 no mounting data	장착 데이터 없음
@@ -213,6 +234,7 @@ to the front	앞쪽
 up	위
 up to {} mm²	최대 {} mm²
 {} (changed {})	{}({} 변경됨)
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{}에서 창을 그릴 수 없습니다: {}\n\n이 프로그램에는 OpenGL 2.0 이상이 필요합니다. 그래픽 카드 드라이버를 설치하거나 업데이트하십시오. 가상 머신에서는 3D 가속을 켜거나 Mesa와 같은 소프트웨어 OpenGL을 사용하십시오.
 {} catalogs	카탈로그 {}개
 {} changes of part {}	부품 {1}의 변경 {0}개
 {} connection points	연결 지점 {}개
@@ -229,12 +251,14 @@ up to {} mm²	최대 {} mm²
 {} × {} mm, {} elements	{} × {} mm, 요소 {}개
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, 요소 {}개, 부품의 EPLAN 매크로 사용
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, 삼각형 {}개
+{} – not imported: {}	{} – 가져오지 않음: {}
 {} – unreadable faces left out: {}	{} – 읽을 수 없는 면 제외: {}
 {}, {} wires per connection point	{}, 연결 지점당 전선 {}개
 {}: 2D front view with {} elements assigned to {}	{0}: 요소 {1}개의 2D 정면도가 {2}에 지정됨
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{0}: 삼각형 {1}개({2} × {3} × {4} mm)의 3D 모델이 {5}에 지정됨
 {}: light distribution with {} lm assigned to {}	{}: {} lm의 배광이 {}에 지정됨
 {}: mounting plate of {} × {} mm for {}	{0}: {3}의 장착 플레이트 {1} × {2} mm
+{}: product picture assigned to {}	{}: 제품 이미지를 {}에 할당함
 {}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{0}: 모델({1} × {2} × {3} mm)이 장착 플레이트로 {4}에 맞지 않음
 ★ Favorites	★ 즐겨찾기
 ★ Remove from favorites	★ 즐겨찾기에서 제거

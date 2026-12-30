@@ -35,6 +35,21 @@ pub enum ContactKind {
 }
 
 impl ContactKind {
+    /// The kind of function a contact of this kind is; a main contact is one of one pole.
+    pub fn function(self) -> openecraft_parts::FnKind {
+        use openecraft_parts::FnKind;
+        match self {
+            ContactKind::No => FnKind::No,
+            ContactKind::Nc => FnKind::Nc,
+            ContactKind::Changeover => FnKind::Changeover,
+            ContactKind::MainNo => FnKind::MainContact,
+            ContactKind::NoOnDelay => FnKind::NoOnDelay,
+            ContactKind::NcOnDelay => FnKind::NcOnDelay,
+            ContactKind::NoOffDelay => FnKind::NoOffDelay,
+            ContactKind::NcOffDelay => FnKind::NcOffDelay,
+        }
+    }
+
     /// Contact without the delay: NO, NC, changeover or main contact.
     pub fn base(self) -> ContactKind {
         match self {

@@ -358,7 +358,7 @@ fn the_poles_of_a_switch_stay_apart() {
         let mut k = Kit::new();
         k.sym(d.key, 100.0, 100.0, "-Q1", "");
         let s = k.prj.pages[0].symbols[0].clone();
-        let poles: Vec<(usize, usize)> = (0..s.pins.len()).filter_map(|i| Some((i, partner_pin(&s, i)?))).filter(|(i, j)| i < j).collect();
+        let poles: Vec<(usize, usize)> = (0..s.pins.len()).filter_map(|i| Some((i, partner_pin(&k.prj, &s, i)?))).filter(|(i, j)| i < j).collect();
         let kind = kind_of_symbol(d.key);
         let switching = matches!(kind, Some(FnKind::SwitchNo | FnKind::SwitchNc | FnKind::No | FnKind::Nc | FnKind::PushbuttonNo | FnKind::PushbuttonNc)) || passes_current(&k.prj, &s);
         if poles.len() < 2 || !switching {

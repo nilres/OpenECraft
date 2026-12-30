@@ -109,7 +109,11 @@ Aspekte der Betriebsmittelkennzeichen (*BMK anzeigen als*: vollständiges BMK, O
 Betriebsmittel …), der Baum eines Berichts, der einen hat (*Als Baum*), und die grafische Form oder die Tabelle; diese Einstellungen gehören der Seite, auch auf den
 Seiten eines Berichtsblocks. *Form* steht oben: bei der Grafik werden nur die Spalten
 angeboten, die sie weglassen kann (im Klemmenplan Potential,
-Funktionstext und Ort), und ausgeblendete fehlen dann auch in der Grafik. Texte, die zu lang für ihre Spalte sind, werden umgebrochen
+Funktionstext und Ort), und ausgeblendete fehlen dann auch in der Grafik. Die gewählten Aspekte gelten für jedes
+Betriebsmittelkennzeichen in den Spalten des Berichts und in der Grafik, auch mit Anschluss
+(`-X1:3` für `=A1+CAB1-X1:3`); Gruppen, Filter und Links richten sich nach dem vollständigen
+BMK, Funktionstexte und die Texte der Beschriftung bleiben, wie sie sind. Ein Bericht ohne
+Betriebsmittelkennzeichen lehnt `tag_parts` ab. Texte, die zu lang für ihre Spalte sind, werden umgebrochen
 (bis zu drei Zeilen). *Auf Folgeseiten fortsetzen*
 (`continue_report_page`) fügt nach der Seite Seiten für die Zeilen an, die nicht
 passen, und entfernt sie wieder, wenn es weniger Zeilen werden (die Seite wird ein
@@ -437,7 +441,8 @@ Unterbrechungspunkte von Seite zu Seite laufen, vor einem Punkt, der auf der ers
 seines Namens als eingehend oder auf der letzten als ausgehend gesetzt ist, und vor einem,
 dessen nächste (oder vorige) Seite des Namens keinen Punkt hat, der dort eingeht (ausgeht);
 die Punkte der ersten Seite gelten als ausgehend und die der letzten als eingehend, wie auch
-immer ihre Pfeile zeigen.
+immer ihre Pfeile zeigen, außer wenn diese Seite Punkte beider Richtungen hat: Dann hat
+ein Punkt, der von der letzten Seite weitergeht, noch keine Gegenstelle.
 Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
 *Geräte und Anschlüsse*.
 

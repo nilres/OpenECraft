@@ -25,6 +25,7 @@ pub enum Cmd {
     SaveAsSplit,
     SaveAsProjectTemplate,
     CopyProject,
+    RescueCopy,
     ShareLink,
     CloseProject,
     CheckInVault,
@@ -111,6 +112,7 @@ pub enum Cmd {
     InsertMacro,
     SaveSelectionAsMacro,
     SavePageAsMacro,
+    GenerateMacros,
     LineTool,
     RectTool,
     CircleTool,
@@ -263,6 +265,7 @@ pub enum Cmd {
     FieldWiring,
     Buildings,
     Revisions,
+    History,
     Compare,
     ChangeRequests,
     Branches,
@@ -665,6 +668,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones")),
     d(C::CopyProject, "copy_project", tr_const!("Copy project…"), I::Copy)
         .tip(tr_const!("Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages")),
+    d(C::RescueCopy, "rescue_copy", tr_const!("Rescue copy…"), I::Copy)
+        .tip(tr_const!("Saves a copy of a project that cannot be saved or opened because it holds numbers no file can hold: the open project, otherwise a file you choose")),
     d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Copy)
         .tip(tr_const!("Copies an address of the web editor that holds the whole project: whoever opens it sees the project in the browser, without a server or an account")),
     d(C::CloseProject, "close_project", tr_const!("Close project"), I::Close).keys("Ctrl+Shift+F4")
@@ -791,6 +796,8 @@ pub static ALL: &[Def] = &[
     d(C::InsertMacro, "insert_macro", tr_const!("Macro…"), I::Macro),
     d(C::SaveSelectionAsMacro, "save_selection_as_macro", tr_const!("Save selection as macro…"), I::Save),
     d(C::SavePageAsMacro, "save_page_as_macro", tr_const!("Save page as macro…"), I::Save),
+    d(C::GenerateMacros, "generate_macros", tr_const!("Generate macros"), I::Macro)
+        .tip(tr_const!("Generate macros: every macro box and page macro of the macro project into the macro library")),
     d(C::LineTool, "line_tool", tr_const!("Line"), I::Line),
     d(C::RectTool, "rectangle_tool", tr_const!("Rectangle"), I::Rect),
     d(C::CircleTool, "circle_tool", tr_const!("Circle"), I::Circle),
@@ -1016,6 +1023,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::FieldWiring)
         .tip(tr_const!("Plant layout, route network, field cable planning, equipotential bonding and cable accessories")),
     d(C::Revisions, "revisions", tr_const!("Revisions"), I::Clock).tool(ToolPane::Revisions).tip(tr_const!("Revisions, approval and release")),
+    d(C::History, "history", tr_const!("Change history"), I::Clock)
+        .tool(ToolPane::History)
+        .tip(tr_const!("Who changed what and when: the history of the project folder by author, object, page and revision")),
     d(C::Compare, "compare", tr_const!("Compare and checkpoints"), I::Compare)
         .tool(ToolPane::Compare)
         .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),

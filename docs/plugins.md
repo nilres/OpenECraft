@@ -1145,6 +1145,13 @@ the part has none. `place_part` without `variant` and `tag` then draws the windo
 macro, in one group with the item placed, and list them in `macro_items`; a device that is placed again only
 moves, on the same face with what is mounted on it.
 
+`list_part_variants` gives the symbol variants an EPLAN import put on a part of the project (`eplan_variants` of the
+part data): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`, `placeable`, `warnings`,
+`unresolved` and the `error` of a macro that could not be read. `set_part_variant_default` makes the `variant` with
+that key the one `place_part` places without `variant`, `remove_part_variant` takes it away; both answer with the list.
+The part data keeps the choices as `eplan_choices` (`default`, `removed`), so that another import does not undo them.
+The function types of the variants stay as imported.
+
 `place_part` and `assign_part` add the required accessories of a part the device did not have, and
 list the ones added in `accessories` and those still to choose in `offered_accessories` (so does
 `select_part`). A shared accessory list is a part record with `accessory_list` (`choice`: one of its
@@ -1297,6 +1304,15 @@ macro's own items; a mounting layout or a segment refuses it. The answer's
 `representation` names the type placed. `set_macro_representation` returns the macro
 with a type added from items of a page (`ids`), panel items of a mounting layout or the
 planned devices of a `segment`, without changing the project.
+
+In a macro project (project property `project.macro_project` set to `true`),
+`define_macro_box` makes items of a drawing page (`ids`) a macro box with `name`,
+`variant` and `representation` (`multi_line` or `single_line`, default that of the page),
+and `generate_macros` returns the macros of the project without changing it: every box a
+window macro, every page with `page.macro_name` a page macro, boxes of one name its
+variants and representation types (`macros`, `files`, `library`). The order and the
+content are the same for the same project. The command line tool `generate_macro_files`
+writes the files into `folder`.
 
 A macro with parameters takes them in `values` too, as strings, numbers or booleans, and
 `preset` names one of its value sets. Values that no combination of the macro has fail

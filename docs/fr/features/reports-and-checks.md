@@ -108,7 +108,11 @@ emplacement et appareil …), l'arbre d'un rapport qui en a un (*En arbre*) et l
 pages d'un bloc de rapports. *Forme* vient en premier : avec le graphique, seules les
 colonnes qu'il peut omettre sont proposées (dans le plan de bornes, le potentiel, le
 texte de fonction et l'emplacement), et celles masquées manquent
-aussi dans le graphique. Les textes trop longs pour leur colonne passent à la ligne
+aussi dans le graphique. Les aspects choisis valent pour chaque repère d'appareil dans les
+colonnes du rapport et dans le graphique, aussi avec un point de connexion (`-X1:3` pour
+`=A1+CAB1-X1:3`) ; les groupes, les filtres et les liens suivent le repère complet, les textes
+de fonction et ceux des étiquettes restent tels quels. Un rapport sans repère d'appareil
+refuse `tag_parts`. Les textes trop longs pour leur colonne passent à la ligne
 (jusqu'à trois lignes). *Continuer sur les pages suivantes*
 (`continue_report_page`) ajoute après la page des pages pour les lignes qui ne tiennent
 pas et les retire quand les lignes diminuent (la page devient un bloc de rapports qui
@@ -416,7 +420,8 @@ quand les points d'interruption vont de page en page, d'un point défini comme e
 première page de son nom ou comme sortant sur la dernière, et d'un point dont la page
 suivante (ou précédente) du nom n'a aucun point qui y entre (en sort) ; les points de la
 première page comptent comme sortants et ceux de la dernière comme entrants, quelles que
-soient leurs flèches. Les points
+soient leurs flèches, sauf si cette page a des points des deux sens : un point qui continue
+après la dernière page n'a alors pas encore de correspondant. Les points
 d'interruption sans correspondant et les symboles non définis sont signalés par la
 vérification *Appareils et points de connexion*.
 

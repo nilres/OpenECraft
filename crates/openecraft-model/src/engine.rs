@@ -24,7 +24,7 @@ use std::collections::BTreeMap;
 use crate::model::Project;
 
 pub use cow::CopyOnWrite;
-pub use ctx::{diff, diff_pages, project_ops, Ctx};
+pub use ctx::{brings_not_finite, diff, diff_pages, project_ops, Ctx};
 pub use tables::table_ops;
 pub use object::{copy_objects, find, id_count, kind_on, objects_on, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
 pub use log::{Entry, Kind, Log};
@@ -52,11 +52,13 @@ pub struct Engine {
     typed: &'static [&'static str],
     /// The writes of every client not undone: what keeps a step of one from being undone.
     writers: Writers,
+    /// Which page holds which id, so that a step searches its own pages alone.
+    ids: PageIds,
 }
 
 impl Engine {
     pub fn new(prj: Project) -> Engine {
-        Engine { prj, log: Log::default(), undo: BTreeMap::new(), redo: BTreeMap::new(), redo_since: BTreeMap::new(), limit: usize::MAX, typed: &[], writers: Writers::default() }
+        Engine { prj, log: Log::default(), undo: BTreeMap::new(), redo: BTreeMap::new(), redo_since: BTreeMap::new(), limit: usize::MAX, typed: &[], writers: Writers::default(), ids: PageIds::default() }
     }
 
     /// Keeps at most `steps` undo steps per client (the oldest are dropped).
@@ -162,7 +164,7 @@ impl Engine {
         // `diff` checked its ops against the engine's own project, so they fit. Should they not, the step is refused and the
         // ops that ran are taken back.
         let done = refuse_not_finite(&beyond, &working.pages).and_then(|()| match held {
-            Some(pages) => self.prj.apply_step_to(&beyond, working, pages),
+            Some(pages) => self.prj.apply_step_to(&beyond, working, pages, &mut self.ids),
             None => self.prj.apply_step(&beyond),
         });
         if let Err(e) = done {
@@ -474,9 +476,9 @@ impl Engine {
         self.log.push(Kind::Do, Txn::new(client, origin, command, time_ms, vec![Op::ReplaceProject]));
     }
 
-    /// Applies the ops of `txn` as one step ([`Project::apply_step`]): all or none.
+    /// Applies the ops of `txn` as one step ([`Project::apply_step_on`]): all or none.
     fn run(&mut self, txn: &Txn) -> Result<(), EngineError> {
-        self.prj.apply_step(&txn.ops)
+        self.prj.apply_step_on(&txn.ops, &mut self.ids)
     }
 }
 

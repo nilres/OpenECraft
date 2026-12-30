@@ -320,6 +320,7 @@ Identifying letter	Lettera identificativa
 Illuminance of the ceiling	Illuminamento del soffitto
 Illuminance of the walls	Illuminamento delle pareti
 Image	Immagine
+Images (PNG, JPEG)	Immagini (PNG, JPEG)
 Import	Importazione
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa una configurazione hardware PLC da AutomationML (ad es. esportata da TIA Portal): stazioni, moduli, indirizzi, sottoreti, collegamenti delle porte e commenti delle variabili
 Inch	Pollice
@@ -1052,6 +1053,7 @@ strip {} mm, {}	spelare {} mm, {}
 the disk is full	il disco è pieno
 the file exists already	il file esiste già
 this is a folder	è una cartella
+unknown	sconosciuta
 yes	sì
 {} %	{} %
 {} (spare)	{} (riserva)
