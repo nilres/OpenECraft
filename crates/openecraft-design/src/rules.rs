@@ -453,7 +453,7 @@ fn cross_section_problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> 
         }
         let Some(t) = tables.filter(|_| net_kind(prj, &c.net) != PotentialKind::Pe) else { continue };
         let usage = if power { "power" } else if at_io(c) { "io" } else { "control" };
-        let Some(size) = Size::parse(&c.cross_section) else { continue };
+        let Ok(size) = Size::parse_us(&c.cross_section) else { continue };
         let below = |least: Size| t.row_size(size).is_none_or(|s| s.mm2() + 1e-3 < least.mm2());
         let all = || ["inside", "raceway", "cable"].into_iter().filter_map(|p| t.minimum(usage, p));
         let at = match place(prj, c) {

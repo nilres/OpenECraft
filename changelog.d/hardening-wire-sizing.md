@@ -7,6 +7,8 @@
   motors, when an overload relay protects the motor. Whether several motors run together is a property of
   the protective device or of the whole project. Drives, transformers and what else is not checked yet is
   *not verified*. Every result names its table, column and factors.
+  Motors take their current from the tables by their horsepower, their overload protection from the
+  nameplate; a motor without a horsepower of the tables is calculated by its nameplate and *not verified*.
   Software read the values from the standards; no person has checked them against the standards.
 - **Rule set NFPA 79:** the rules named after UL 508A are a set of their own. Blue is only for ungrounded
   DC control conductors, the grounded one is white with a blue stripe, and the smallest sizes depend on

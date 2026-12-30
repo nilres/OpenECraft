@@ -72,7 +72,7 @@ fn the_fed_side_is_looked_for_on_the_page_not_on_the_net_of_all_pages() {
         let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
         let conns = crate::netlist::connections(&prj, &nl, &open);
         let (joined, turned) = (Joined::new(&prj, &conns), fed_at_even(&prj, &nl));
-        let search = Search::new(&prj, &conns, &joined, &turned, &nl, &open);
+        let search = Search::new(&prj, &conns, &joined, &turned, &nl, &open, None);
         STEPS.with(|s| s.set(0));
         let on: Vec<&Connection> = conns.iter().filter(|c| !c.cable.is_empty()).collect();
         on.iter().for_each(|c| _ = search.drawn_side(c));

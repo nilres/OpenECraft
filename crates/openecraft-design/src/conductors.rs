@@ -45,6 +45,37 @@ impl Size {
         crate::production::cross_section_mm2(text).map(Size::Mm2)
     }
 
+    /// The size of a text in a project of a US standard: as [`Size::parse`], but nothing may be left over, `2/0` is
+    /// AWG, and a whole number that names a US size too has to state its unit.
+    pub fn parse_us(text: &str) -> Result<Size, Gap> {
+        let lower = text.trim().to_ascii_lowercase().replace('#', "");
+        let number = |t: &str| t.trim().replace(',', ".").parse::<f32>().ok().filter(|v| v.is_finite() && *v > 0.0);
+        let gauge = |t: &str| crate::production::awg(&format!("{} awg", t.trim())).filter(|g| g.fract() == 0.0 && !t.trim().contains(' ')).map(|g| Size::Awg(g as i8));
+        let unit = |units: &[&str]| units.iter().find_map(|u| lower.strip_suffix(u).or_else(|| lower.strip_prefix(u)));
+        if let Some(rest) = unit(&["awg"]) {
+            return gauge(rest).ok_or(Gap::Unreadable);
+        }
+        if let Some(rest) = unit(&["kcmil", "mcm"]) {
+            return rest.trim().parse().ok().filter(|k| *k > 0).map(Size::Kcmil).ok_or(Gap::Unreadable);
+        }
+        if lower.ends_with("/0") {
+            return gauge(&lower).ok_or(Gap::Unreadable);
+        }
+        // `3x2.5 mm²`, `5G1.5`: the conductors of a cable before the size of one.
+        let of_one = |t: &str| match t.split_once(['x', 'g', '×']) {
+            Some((n, one)) if n.trim().parse::<u32>().is_ok() => one.trim().to_string(),
+            _ => t.trim().to_string(),
+        };
+        if let Some(rest) = ["mm²", "mm2", "mm^2"].iter().find_map(|u| lower.strip_suffix(u)) {
+            return number(&of_one(rest)).map(Size::Mm2).ok_or(Gap::Unreadable);
+        }
+        let one = of_one(&lower);
+        let value = number(&one).ok_or(Gap::Unreadable)?;
+        let whole = one.chars().all(|c| c.is_ascii_digit());
+        let sold = |v: f32| v <= 30.0 || all().iter().filter(|t| !t.metric()).flat_map(|t| &t.ampacity).flat_map(|t| &t.rows).any(|r| r.key == Size::Kcmil(v as u16));
+        if whole && sold(value) { Err(Gap::Unreadable) } else { Ok(Size::Mm2(value)) }
+    }
+
     /// The cross-section in mm², of AWG and kcmil by their definition.
     pub fn mm2(self) -> f32 {
         match self {
@@ -375,8 +406,10 @@ pub enum Gap {
     Insulation,
     /// The temperature rating of the terminals is not set and decides.
     Terminals,
-    /// The number of current-carrying conductors is not set and decides about the cores of a cable.
+    /// How many cores of a cable carry current at a time is not known, and decides.
     Conductors,
+    /// The size of a wire has no unit, or more text than a size.
+    Unreadable,
     /// The tables have no value for the size at the temperature of the insulation or the terminals.
     Value,
     /// No correction factor for the ambient temperature.
@@ -394,7 +427,8 @@ impl Gap {
             Gap::Tables => tr("the sizing tables the project names are not in this version"),
             Gap::Insulation => tr("insulation temperature of the wires missing (Electrical calculations, installation conditions)"),
             Gap::Terminals => tr("temperature rating of the terminals missing (Electrical calculations, installation conditions)"),
-            Gap::Conductors => tr("number of current-carrying conductors together missing (Electrical calculations, installation conditions)"),
+            Gap::Conductors => tr("how many cores of its cable carry current is not known, all of them are counted"),
+            Gap::Unreadable => tr("its size cannot be read: write it alone and with its unit, as 14 AWG, 250 kcmil or 2.5 mm²"),
             Gap::Value => tr("the sizing table has no value for this size, material, installation or temperature"),
             Gap::Ambient => tr("the insulation is not suitable for the ambient temperature"),
         }
@@ -512,7 +546,8 @@ impl Tables {
 
     /// The current-carrying capacity of `size` in the project, after the NFPA tables: without a
     /// stated insulation that of the lowest column, without stated terminals that of NFPA 70, 110.14(C).
-    /// `cores`: those of its cable that may carry current, which count where the project states no number.
+    /// `cores`: those of its cable that may carry current; they count where the project states fewer, and a conductor
+    /// of a cable is none in free air.
     pub fn capacity(&self, prj: &Project, size: Size, cores: Option<u32>) -> Result<Capacity, Gap> {
         let n = &prj.electrical.conditions.nfpa;
         let Some(insulation) = n.insulation else {
@@ -537,10 +572,11 @@ impl Tables {
     /// The setting the project lacks that decides about `size`, which does not fit as it is
     /// stated: `None` where it `fits` with no value of it.
     pub fn undecided(&self, prj: &Project, size: Size, cores: Option<u32>, fits: impl Fn(&Capacity) -> bool) -> Option<Gap> {
-        if cores.is_some() && self.capacity(prj, size, None).is_ok_and(|c| fits(&c)) {
+        let few = cores.map(|n| n.min(self.loaded));
+        if few != cores && self.capacity(prj, size, few).is_ok_and(|c| fits(&c)) {
             return Some(Gap::Conductors);
         }
-        let with = |terminals: bool| self.most(prj, size, terminals, None).is_ok_and(|c| fits(&c));
+        let with = |terminals: bool| self.most(prj, size, terminals, few).is_ok_and(|c| fits(&c));
         let n = &prj.electrical.conditions.nfpa;
         match (n.insulation, n.terminals) {
             (None, _) if with(false) => Some(Gap::Insulation),
@@ -552,13 +588,13 @@ impl Tables {
     fn capacity_at(&self, prj: &Project, size: Size, insulation: f32, terminals: Option<f32>, cores: Option<u32>) -> Result<Capacity, Gap> {
         let c = &prj.electrical.conditions;
         let column = self.columns.iter().position(|t| *t == insulation).ok_or(Gap::Value)?;
-        let table = self.table(c.material, c.nfpa.free_air).ok_or(Gap::Value)?;
+        let table = self.table(c.material, c.nfpa.free_air && cores.is_none()).ok_or(Gap::Value)?;
         let size = self.row_size(size).ok_or(Gap::Value)?;
         let row = &table.rows.iter().find(|r| r.key == size).ok_or(Gap::Value)?.values;
         let base = row[column].ok_or(Gap::Value)?;
         let factors = self.correction.as_ref().and_then(|f| f.at(c.ambient)).ok_or(Gap::Ambient)?;
         let correction = factors[column].ok_or(Gap::Ambient)?;
-        let conductors = c.nfpa.conductors.unwrap_or_else(|| (self.loaded * c.grouped.max(1)).max(cores.unwrap_or(0)));
+        let conductors = c.nfpa.conductors.unwrap_or(self.loaded * c.grouped.max(1)).max(cores.unwrap_or(0));
         // Up to the conductors of the table there is no factor.
         let bundling = if conductors <= self.loaded { 1.0 } else { self.bundling.as_ref().and_then(|f| f.at(conductors as f32)?[0]).ok_or(Gap::Value)? };
         let rules = self.rules();
@@ -584,7 +620,7 @@ impl Tables {
                 ambient: c.ambient,
                 correction,
                 conductors,
-                counted: c.nfpa.conductors.is_none(),
+                counted: c.nfpa.conductors != Some(conductors),
                 terminals_assumed: terminals.is_none(),
                 bundling,
                 terminals: (at_terminals < corrected).then_some(terminal),
@@ -592,11 +628,11 @@ impl Tables {
         })
     }
 
-    /// The smallest size of the table for power circuits that `fits`.
-    pub fn smallest(&self, prj: &Project, cores: Option<u32>, fits: impl Fn(&Capacity) -> bool) -> Option<Size> {
+    /// The smallest size of the table for power circuits above `than` that `fits`.
+    pub fn smallest(&self, prj: &Project, than: Size, cores: Option<u32>, fits: impl Fn(&Capacity) -> bool) -> Option<Size> {
         let c = &prj.electrical.conditions;
-        let power = |s: &Size| !matches!(s, Size::Awg(g) if *g > 14);
-        self.table(c.material, c.nfpa.free_air)?.rows.iter().map(|r| r.key).filter(power).find(|s| self.capacity(prj, *s, cores).is_ok_and(|x| fits(&x)))
+        let power = |s: &Size| !matches!(s, Size::Awg(g) if *g > 14) && s.mm2() > than.mm2() * 1.001;
+        self.table(c.material, c.nfpa.free_air && cores.is_none())?.rows.iter().map(|r| r.key).filter(power).find(|s| self.capacity(prj, *s, cores).is_ok_and(|x| fits(&x)))
     }
 
     /// Impedance of a conductor in Ω/km and the table it is from: the highest of the kinds of
@@ -616,7 +652,23 @@ impl Tables {
 
     /// Full-load current of a motor by its horsepower and voltage, and the table it is from.
     pub fn motor_current(&self, phases: u8, hp: f32, volts: f32) -> Option<(f32, &'static str)> {
-        let t = self.rules().motor_current.iter().find(|t| t.phases == phases)?;
+        let t = self.motor_table(phases)?;
+        t.current(hp, volts, 0.01).map(|i| (i, t.table.as_str()))
+    }
+
+    /// The full-load currents of motors with so many phases.
+    pub fn motor_table(&self, phases: u8) -> Option<&'static MotorCurrent> {
+        self.rules().motor_current.iter().find(|t| t.phases == phases)
+    }
+}
+
+impl MotorCurrent {
+    /// The voltage of the column for motors at `volts`.
+    pub fn named(&self, volts: f32) -> Option<f32> {
+        self.column(volts).map(|i| self.volts[i])
+    }
+
+    fn column(&self, volts: f32) -> Option<usize> {
         // Motors are named by the voltage at their terminals, below that of the supply.
         let volts = match volts.round() as u32 {
             110..=120 => 115.0,
@@ -625,9 +677,20 @@ impl Tables {
             550..=600 => 575.0,
             other => other as f32,
         };
-        let column = t.volts.iter().position(|v| *v == volts)?;
-        let row = t.rows.iter().find(|r| horsepower(&r.key).is_some_and(|h| (h - hp).abs() < 0.01))?;
-        row.values.get(column).copied().flatten().map(|i| (i, t.table.as_str()))
+        self.volts.iter().position(|v| *v == volts)
+    }
+
+    /// The current of the row no further than `within` from `hp`, A.
+    pub fn current(&self, hp: f32, volts: f32, within: f32) -> Option<f32> {
+        let column = self.column(volts)?;
+        let row = self.rows.iter().find(|r| horsepower(&r.key).is_some_and(|h| (h - hp).abs() <= within))?;
+        row.values.get(column).copied().flatten()
+    }
+
+    /// The horsepower of the largest motor with a current at the voltage.
+    pub fn largest(&self, volts: f32) -> Option<f32> {
+        let column = self.column(volts)?;
+        self.rows.iter().filter(|r| r.values.get(column).copied().flatten().is_some()).filter_map(|r| horsepower(&r.key)).reduce(f32::max)
     }
 }
 
@@ -660,7 +723,11 @@ pub fn horsepower(text: &str) -> Option<f32> {
     let mut sum = 0.0;
     for word in number.replace('-', " ").split_whitespace() {
         sum += match word.split_once('/') {
-            Some((a, b)) => a.parse::<f32>().ok()? / b.parse::<f32>().ok().filter(|b| *b > 0.0)?,
+            // A part of one, not two powers (`10/5 hp`).
+            Some((a, b)) => match (a.parse::<u8>().ok()?, b.parse::<u8>().ok()?) {
+                (a, b @ (2 | 3 | 4 | 6 | 8)) if (1..b).contains(&a) => a as f32 / b as f32,
+                _ => return None,
+            },
             None => word.replace(',', ".").parse::<f32>().ok()?,
         };
     }
