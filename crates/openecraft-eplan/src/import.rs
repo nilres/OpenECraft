@@ -14,6 +14,7 @@ mod shown;
 pub(crate) mod symbols;
 mod terminals;
 mod texts;
+mod ways;
 #[cfg(test)]
 mod tests;
 pub(crate) mod union;
@@ -56,16 +57,17 @@ pub fn read(bytes: &[u8], name: &str) -> Result<Source, String> {
     }
     let version = project.info.get("10043").cloned().unwrap_or_default();
     let graphics = Graphics::read(&files, folder, Some(&libraries), project.language.as_deref(), &version);
-    let found = files.export().map(|_| autoconnect::connections(&project, &graphics.instances, &libraries));
+    let found = autoconnect::connections(&project, &graphics.instances, &libraries);
     let jumpers = files.export().map(|_| exported::jumpers(&project)).unwrap_or_default();
-    if let Some(found) = &found {
+    if files.export().is_some() {
         project.connections = found.connections.iter().chain(&jumpers.connections).enumerate().map(|(i, c)| (i as u32 + 1, c.clone())).collect();
         project.part_refs = exported::part_references(&project);
     }
     let mut import = Import::new(&project, &definitions, &libraries, &graphics, settings::read(&files, folder));
     import.out.name = Some(import.info(10011)).and_then(|t| t.lines().next().map(String::from)).filter(|n| !n.trim().is_empty()).unwrap_or_else(|| name.to_string());
     import.run();
-    if let (Some(export), Some(found)) = (files.export(), found) {
+    import.ways(&found);
+    if let Some(export) = files.export() {
         import.out.format = "epj".into();
         import.exported(export, &found, &jumpers);
     }

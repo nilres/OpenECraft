@@ -69,6 +69,8 @@ struct Object {
 #[derive(Debug, Default)]
 pub struct Found {
     pub connections: Vec<Connection>,
+    /// The way of each of them on its page, from end to end.
+    pub ways: Vec<Vec<(f64, f64)>>,
     /// Pages with symbols that are in no library, and how many.
     pub unknown: BTreeMap<u32, usize>,
     /// Lines not connected as such a symbol is in between.
@@ -231,6 +233,7 @@ impl Sheet {
                     if self.objects[target.object].role == Role::End {
                         if to != i && known.insert((i.min(to), i.max(to))) {
                             out.connections.push(self.connection(page, &way));
+                            out.ways.push(way.iter().map(|&p| self.points[p].at).collect());
                         }
                         continue;
                     }

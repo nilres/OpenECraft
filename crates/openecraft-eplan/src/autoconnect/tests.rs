@@ -41,7 +41,15 @@ fn corners_and_branches_lead_on() {
     put(&mut sheet, 17, 2, (40.0, 0.0), &[(0.0, 0.0, LEFT)]);
     put(&mut sheet, JOINT, 91, (20.0, -20.0), &[(0.0, 0.0, UP), (0.0, 0.0, RIGHT)]);
     put(&mut sheet, 17, 3, (40.0, -20.0), &[(0.0, 0.0, LEFT)]);
-    assert_eq!(pairs(&sheet).0, [(1, 2), (1, 3)]);
+    let (found, report) = pairs(&sheet);
+    assert_eq!(found, [(1, 2), (1, 3)]);
+    // The way goes over the branch and the corner.
+    let mut way = report.ways.iter().find(|w| w.contains(&(20.0, -20.0))).unwrap().clone();
+    way.dedup();
+    if way[0] != (0.0, 0.0) {
+        way.reverse();
+    }
+    assert_eq!((report.ways.len(), way), (2, vec![(0.0, 0.0), (20.0, 0.0), (20.0, -20.0), (40.0, -20.0)]));
 }
 
 #[test]

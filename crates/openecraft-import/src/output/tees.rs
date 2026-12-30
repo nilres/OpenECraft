@@ -112,16 +112,26 @@ impl Traced<'_> {
         found.symmetric_difference(wanted).count()
     }
 
-    /// The variants of the tees `free` with which the connections of the group come out.
-    fn solve(&mut self, free: &[usize], wrong: impl Fn(&Self) -> usize) -> bool {
+    /// Sets the tees `free` to the variants with which the connections of the group come out, or most of them; says how
+    /// many are wrong then.
+    fn solve(&mut self, free: &[usize], wrong: impl Fn(&Self) -> usize) -> usize {
         if free.len() <= ALL_TOGETHER {
-            return (0..VARIANTS.len().pow(free.len() as u32)).any(|mut n| {
+            let mut best = (usize::MAX, self.variants.clone());
+            for mut n in 0..VARIANTS.len().pow(free.len() as u32) {
                 for &tee in free.iter().rev() {
                     self.variants[tee] = VARIANTS[n % VARIANTS.len()];
                     n /= VARIANTS.len();
                 }
-                wrong(self) == 0
-            });
+                let now = wrong(self);
+                if now < best.0 {
+                    best = (now, self.variants.clone());
+                }
+                if now == 0 {
+                    break;
+                }
+            }
+            self.variants = best.1;
+            return best.0;
         }
         for &tee in free {
             self.variants[tee] = VARIANTS[0];
@@ -144,13 +154,13 @@ impl Traced<'_> {
                 break;
             }
         }
-        best == 0
+        best
     }
 }
 
 impl Writer<'_> {
-    /// `drawn`: the connections the source draws; `pages_of`: the pages of a net.
-    pub(super) fn choose_tees(&mut self, number: usize, drawn: &[(Node, Node)], pages_of: &HashMap<usize, HashSet<usize>>) {
+    /// `drawn`: the connections the source draws.
+    pub(super) fn choose_tees(&mut self, number: usize, drawn: &[(Node, Node)]) {
         let mut nodes: Vec<(At, Node)> = self.pins.iter().filter_map(|n| self.pin_at.get(n).filter(|(page, _)| *page == number).map(|(_, q)| (*q, n.clone()))).collect();
         nodes.sort_by_cached_key(|(q, n)| (q.1, q.0, format!("('{}', {})", n.0, n.1)));
         let occupied: HashSet<At> = nodes.iter().map(|(q, _)| *q).collect();
@@ -168,10 +178,6 @@ impl Writer<'_> {
                 let pieces: BTreeSet<usize> = group.iter().flat_map(|&i| DIRECTIONS.map(|d| (i, d))).filter_map(|arm| traced.piece.get(&arm).copied()).collect();
                 let chains: Vec<&Vec<usize>> = pieces.iter().filter_map(|p| traced.pins.get(p)).collect();
                 let pins: HashSet<usize> = chains.iter().copied().flatten().copied().collect();
-                if pins.iter().any(|&p| pages_of.get(&self.nets.root(nodes[p].1.clone())).is_some_and(|on| on.len() > 1)) {
-                    self.count("tees of a net on several pages");
-                    continue;
-                }
                 let wanted: BTreeSet<Pair> = wanted.iter().copied().filter(|(a, b)| pins.contains(a) && pins.contains(b)).collect();
                 if wanted.is_empty() {
                     self.count("tees without a connection of the source");
@@ -187,10 +193,14 @@ impl Writer<'_> {
                 let chained: BTreeSet<Pair> = chains.iter().flat_map(|c| c.windows(2).map(|p| pair(p[0], p[1]))).collect();
                 let free: Vec<usize> = group.iter().copied().filter(|&i| tees[i].kind == JunctionKind::Tee).collect();
                 let before = traced.variants.clone();
-                if traced.solve(&free, |t| t.wrong(&group, &chained, &wanted, &known)) {
+                let usual = traced.wrong(&group, &chained, &wanted, &known);
+                let left = traced.solve(&free, |t| t.wrong(&group, &chained, &wanted, &known));
+                if left == 0 {
                     confirmed.extend(group.iter().map(|&i| key(tees[i].pos)));
                 } else {
-                    traced.variants = before;
+                    if left >= usual {
+                        traced.variants = before;
+                    }
                     self.count("tees that fit no variant");
                 }
             }

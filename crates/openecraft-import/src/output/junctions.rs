@@ -3,7 +3,7 @@
 use super::{key, mm, place, At, Writer};
 use openecraft_core::geom::P;
 use openecraft_core::model::{Junction, JunctionKind, Page, TeeDir, Wire};
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 pub(super) const DIRECTIONS: [TeeDir; 4] = [TeeDir::Left, TeeDir::Right, TeeDir::Up, TeeDir::Down];
 
@@ -43,13 +43,6 @@ pub(super) fn on(q: At, a: P, b: P) -> bool {
 impl Writer<'_> {
     pub(super) fn shape_junctions(&mut self) {
         let drawn: Vec<_> = self.src.connections.iter().filter(|c| c.drawn && c.a != c.b).map(|c| (c.a.clone(), c.b.clone())).collect();
-        let mut pages_of: HashMap<usize, HashSet<usize>> = HashMap::new();
-        if self.src.tees_from_connections {
-            for node in &self.pins {
-                let page = self.pin_at[node].0;
-                pages_of.entry(self.nets.root(node.clone())).or_default().insert(page);
-            }
-        }
         for number in 0..self.pages.len() {
             if self.pages[number].junctions.is_empty() {
                 continue;
@@ -60,7 +53,7 @@ impl Writer<'_> {
             let junctions = std::mem::take(&mut page.junctions);
             page.junctions = junctions.into_iter().filter_map(|j| shaped(j, &page.wires)).collect();
             if self.src.tees_from_connections {
-                self.choose_tees(number, &drawn, &pages_of);
+                self.choose_tees(number, &drawn);
             }
         }
     }

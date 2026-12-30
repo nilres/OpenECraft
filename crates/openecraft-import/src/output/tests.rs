@@ -93,6 +93,33 @@ fn a_tee_leads_as_the_source_connects() {
 }
 
 #[test]
+fn a_tee_of_a_net_on_two_pages_leads_as_the_source_connects() {
+    let mut src = source();
+    src.pages[0].placements = vec![device("K1", 10.0, 5.0), device("K2", 50.0, 5.0), device("K3", 30.0, 45.0)];
+    src.pages[0].wires = vec![line(&[(10.0, 10.0), (50.0, 10.0)]), line(&[(30.0, 10.0), (30.0, 40.0)])];
+    src.pages[0].junctions = vec![(30.0, 10.0)];
+    src.pages[1].placements = vec![device("K4", 50.0, 50.0)];
+    src.tees_from_connections = true;
+    let drawn = |id, a, b| Connection { drawn: true, ..connection(id, a, b) };
+    src.connections = vec![drawn("c", ("K2", 1), ("K1", 1)), drawn("d", ("K2", 1), ("K3", 0)), connection("e", ("K1", 1), ("K4", 0))];
+    assert_eq!(project(&src).unwrap().0.pages[0].junctions[0].variant, 2);
+}
+
+#[test]
+fn a_tee_leads_as_most_connections_where_one_cannot_come_out() {
+    let mut src = source();
+    // K4:2 lies on the wire of K2:2, so the program joins the two, which the source does not.
+    src.pages[0].placements = vec![device("K1", 10.0, 5.0), device("K2", 50.0, 5.0), device("K3", 30.0, 45.0), device("K4", 60.0, 5.0)];
+    src.pages[0].wires = vec![line(&[(10.0, 10.0), (50.0, 10.0)]), line(&[(50.0, 10.0), (60.0, 10.0)]), line(&[(30.0, 10.0), (30.0, 40.0)])];
+    src.pages[0].junctions = vec![(30.0, 10.0)];
+    src.tees_from_connections = true;
+    let drawn = |id, a, b| Connection { drawn: true, ..connection(id, a, b) };
+    src.connections = vec![drawn("c", ("K1", 1), ("K2", 1)), drawn("d", ("K1", 1), ("K3", 0)), drawn("e", ("K1", 1), ("K4", 1))];
+    let (prj, counts) = project(&src).unwrap();
+    assert_eq!((prj.pages[0].junctions[0].variant, counts["tees that fit no variant"]), (1, 1));
+}
+
+#[test]
 fn the_depth_of_an_enclosure_is_kept_apart() {
     let part = Mounted { kind: "Device".into(), width: 20.0, height: 80.0, depth: 60.0, tag: "-K1".into(), ..Default::default() };
     let cabinet = Enclosure { name: "+S1".into(), width: 600.0, height: 800.0, depth: 300.0, parts: vec![part], ..Default::default() };
