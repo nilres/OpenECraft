@@ -2328,6 +2328,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	工作�
 The year of weather does not hold the 8760 hours of a year	气象年不含一年的 8760 小时
 There is no element at place {}	位置 {} 没有元素
 There is no mounting rail on the face of the device	设备所在面上没有安装导轨
+There is no write access to the folder {}	没有文件夹 {} 的写入权限
 Thermal overload relay	热过载继电器
 Thermal overload relay 1-pole	热过载继电器，1 极
 Thermal overload relay 2-pole	热过载继电器，2 极
@@ -2741,6 +2742,7 @@ yellow	黄色
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次
 {} is inside the region {} but has another structure	{} 位于区域 {} 内，但结构不同
+{} is joined with {}: the supply is grounded	{} 与 {} 相连：电源已接地
 {} is neither the protective device nor a device of the circuit of {}	{} 既不是保护设备，也不是 {} 回路中的设备
 {} is no ID: an ID is a whole number of a client and a counter	{} 不是 ID：ID 是由客户端和计数器组成的整数
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面

@@ -2463,6 +2463,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	Het werk
 The year of weather does not hold the 8760 hours of a year	Het weerjaar bevat niet de 8760 uren van een jaar
 There is no element at place {}	Er is geen element op positie {}
 There is no mounting rail on the face of the device	Er is geen montagerail op het vlak van het apparaat
+There is no write access to the folder {}	Geen schrijftoegang tot de map {}
 Thermal overload relay	Thermisch overbelastingsrelais
 Thermal overload relay 1-pole	Thermisch overbelastingsrelais 1-polig
 Thermal overload relay 2-pole	Thermisch overbelastingsrelais 2-polig
@@ -2892,6 +2893,7 @@ yellow	geel
 {} is declared twice	{} is twee keer gedeclareerd
 {} is defined twice	{} is twee keer gedefinieerd
 {} is inside the region {} but has another structure	{} ligt in het gebied {} maar heeft een andere structuur
+{} is joined with {}: the supply is grounded	{} is verbonden met {}: de voeding is geaard
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
 {} is no ID: an ID is a whole number of a client and a counter	{} is geen ID: een ID is een geheel getal uit een client en een teller
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
