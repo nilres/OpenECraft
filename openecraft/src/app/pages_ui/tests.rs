@@ -282,7 +282,7 @@ fn copying_the_cover_template_and_laying_out_a_cover_sheet_are_one_step_each() {
 /// Roadmap 3.7: the list shows every frame once under its paper size, the number beside a shipped one.
 #[test]
 fn the_list_of_plot_frames_shows_paper_sizes_and_numbers() {
-    let session = with_frames(vec![PlotFrame::new("Own", Paper::A3, true, 8, 6)]);
+    let session = with_frames(vec![PlotFrame { name: "Own".into(), paper: Paper::A3, landscape: true, ..Default::default() }]);
     let ctx = Context::default();
     let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(600.0, 900.0))), ..Default::default() };
     let mut clicked = None;

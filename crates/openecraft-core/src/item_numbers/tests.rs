@@ -65,8 +65,9 @@ fn numbers_unique_per_kind() {
 #[test]
 fn plot_frames_are_grouped_by_paper_with_the_own_ones_first() {
     use frame::{Paper, PlotFrame};
+    let own = |name: &str, paper: Paper, landscape: bool| PlotFrame { name: name.into(), paper, landscape, ..Default::default() };
     let mut prj = Project::default();
-    prj.forms.frames = vec![PlotFrame::new("Z own", Paper::A3, true, 8, 6), PlotFrame::new("A4 portrait", Paper::A4, false, 4, 6), PlotFrame::new("Long", Paper::Custom, true, 8, 6)];
+    prj.forms.frames = vec![own("Z own", Paper::A3, true), own("A4 portrait", Paper::A4, false), own("Long", Paper::Custom, true)];
     let groups = plot_frames(&prj);
     let shown = |paper: Paper, landscape: bool| -> Vec<(String, String)> {
         let g = groups.iter().find(|g| g.paper == paper && g.landscape == landscape).unwrap();
