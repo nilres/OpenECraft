@@ -345,7 +345,8 @@ símbolos de potencial con otros nombres también son un cortocircuito si las de
 no dicen si son el mismo; los puntos de interrupción no lo son. Los símbolos de potencial
 de una red que a menudo se unen por error dan una **advertencia**: N con PE o con DC -,
 dos conductores neutros, dos fuentes de corriente continua. No la hay para N y PE si la
-red tiene un conductor PEN, ni para DC - de varias fuentes unidos a PE.
+red tiene un conductor PEN, ni para DC - de varias fuentes unidos a PE. DC - unido a PE da
+una **nota**: la alimentación está puesta a tierra, un error solo donde no debe estarlo.
 **Gestión de mensajes** (en el espíritu de los esquemas de comprobación de EPLAN): cada
 mensaje tiene un código por tipo (`wires.3f9a1c`, el mismo en todos los idiomas) y una
 huella por aparición. Haga clic derecho en un mensaje del panel Mensajes para aceptarlo

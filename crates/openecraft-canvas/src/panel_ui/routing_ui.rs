@@ -1732,6 +1732,7 @@ fn rules(ui: &mut egui::Ui, prj: &mut Project) {
         ui.checkbox(&mut r.wires_3d, tr("Route wires in 3D")).on_hover_text(tr("Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate"));
         ui.checkbox(&mut r.fill_from_floor, tr("Fill cable ducts from the floor up")).on_hover_text(tr("The wires lie on the floor of the cable ducts, row on row; otherwise as high as they come through the walls"));
         ui.checkbox(&mut r.hinge_loop, tr("Work out the loop at the door hinge")).on_hover_text(tr("Wires to the door run straight out of their connection points and in a loop round the hinge, with its real length; otherwise the loop counts as 150 mm. Wires led by hand always do"));
+        ui.checkbox(&mut r.jumpers_in_ducts, tr("Lay jumpers through the cable ducts")).on_hover_text(tr("Wires between two connection points of one device, also of a terminal strip placed as a whole, run through the cable ducts like all others; otherwise from point to point at the device"));
         egui::Grid::new("rrulesgrid").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
             let row = |ui: &mut egui::Ui, label: &str, v: &mut f32, range: std::ops::RangeInclusive<f32>, suffix: &str, tip: &str| {
                 ui.label(label);

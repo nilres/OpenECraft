@@ -55,6 +55,8 @@ fn rules_paths_and_reservations() {
     let mut s = demo();
     let r = run(&mut s, "routing_rules", json!({ "grid": 20, "segregation": 150, "wires_3d": true })).unwrap();
     assert_eq!((r["grid"].as_f64(), r["segregation"].as_f64(), r["wires_3d"].as_bool()), (Some(20.0), Some(150.0), Some(true)));
+    let r = run(&mut s, "routing_rules", json!({ "jumpers_in_ducts": true })).unwrap();
+    assert_eq!((r["jumpers_in_ducts"].as_bool(), r["wires_3d"].as_bool()), (Some(true), Some(true)));
     let p = run(&mut s, "add_routing_path", json!({ "enclosure": "+CAB1", "points": [[300, 50], [300, 700]], "kind": "cables", "classes": "signal, control", "width": 40 })).unwrap();
     assert_eq!((p["kind"].as_str(), p["points"][0][2].as_f64()), (Some("Cables"), Some(70.0)));
     assert!(run(&mut s, "add_routing_path", json!({ "enclosure": "+CAB1", "points": [[1, 1]] })).unwrap_err().contains("2 points"));

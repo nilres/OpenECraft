@@ -2025,6 +2025,7 @@ Open a specific project	Deschide un anumit proiect
 Open and save shared projects, lock pages	Deschiderea și salvarea proiectelor partajate, blocarea paginilor
 Open archive…	Deschidere arhivă…
 Open arrow	Săgeată deschisă
+Open as copy	Deschide ca o copie
 Open as project	Deschidere ca proiect
 Open cable ducts	Deschide canalele de cabluri
 Open demo project	Deschidere proiect demonstrativ
@@ -2072,6 +2073,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} este omis
 OpenECraft {} is up to date	OpenECraft {} este actualizat
 Opened {}	S-a deschis {}
+Opened {} as a copy: Save asks where to put the project	{} deschis ca o copie: Salvare întreabă unde să fie pus proiectul
 Opened {} from Vault (version {})	{} a fost deschis din Vault (versiunea {})
 Opened {} from the project server	S-a deschis {} de pe serverul de proiecte
 Opening angle of the door in the 3D view	Unghiul de deschidere a ușii în vizualizarea 3D
@@ -3677,6 +3679,7 @@ Y axis	Axa Y
 YYYY-MM-DD	AAAA-LL-ZZ
 Year	An
 Year of weather of {} read	Anul meteorologic al lui {} citit
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Îl puteți deschide ca o copie: originalul rămâne neschimbat, iar Salvare întreabă unde să fie pus proiectul.
 You may only view this project.	Puteți doar vizualiza acest proiect.
 You may only view {}: nothing can be copied into it.	Puteți doar vizualiza {}: nu se poate copia nimic în el.
 You may review this project: comments, markup and approvals, no other changes.	Puteți examina acest proiect: comentarii, adnotări și avize, fără alte modificări.
@@ -3865,6 +3868,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} cabluri
 {} cables, {} %	{} cabluri, {} %
 {} cannot be repaired from its backup.	{} nu poate fi reparat din copia de rezervă.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nu poate fi convertit pe loc, deoarece originalul nu poate fi păstrat alături: {}.
 {} catalog parts added	S-au adăugat {} articole de catalog
 {} cells changed	{} celule modificate
 {} cells changed, {} problems: {}	{} celule modificate, {} probleme: {}
@@ -3943,6 +3947,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} nu este în imaginea de disc
 {} is not in the parts database yet: import it, then drag it here	{} nu este încă în baza de date a pieselor: importați-l, apoi trageți-l aici
 {} is not made for wall mounting: place it on a mounting rail	{} nu este destinat montajului pe perete: așezați-l pe o șină
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} nu este suprascris, deoarece originalul nu poate fi păstrat alături: {}. Salvați proiectul în alt loc cu Salvare ca
 {} is set off by hand; the next click lets it go	{} este dezactivat manual; următorul clic îl eliberează
 {} is set on by hand; the next click lets it go	{} este activat manual; următorul clic îl eliberează
 {} items copied	{} elemente copiate
@@ -4050,7 +4055,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	Avertismente: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Între timp, {} a fost modificat pe serverul de proiecte. Ce ați introdus se păstrează; creați din nou copia pentru a copia starea salvată curentă.
 {} was imported into the parts database; its page no longer exists	{} a fost importat în baza de date de articole; pagina sa nu mai există
-{} was not opened: the original could not be kept.	{} nu a fost deschis: originalul nu a putut fi păstrat.
 {} was repaired. The files as they were: {}	{} a fost reparat. Fișierele așa cum erau: {}
 {} was taken there and is now {}.	{} era deja folosit acolo și acum este {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} a fost scris fără modificările altui program, iar proiectul rămâne unde era: {}

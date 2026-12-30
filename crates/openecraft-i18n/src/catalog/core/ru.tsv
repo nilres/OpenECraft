@@ -2455,6 +2455,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	Рабо
 The year of weather does not hold the 8760 hours of a year	Год погоды не содержит 8760 часов года
 There is no element at place {}	На позиции {} нет элемента
 There is no mounting rail on the face of the device	На поверхности устройства нет монтажной рейки
+There is no write access to the folder {}	Нет доступа на запись в папку {}
 Thermal overload relay	Тепловое реле перегрузки
 Thermal overload relay 1-pole	Тепловое реле перегрузки 1-полюсное
 Thermal overload relay 2-pole	Тепловое реле перегрузки 2-полюсное
@@ -2883,6 +2884,7 @@ yellow	жёлтый
 {} is declared twice	{} объявлено дважды
 {} is defined twice	Имя {} определено дважды
 {} is inside the region {} but has another structure	{} находится в области {}, но имеет другую структуру
+{} is joined with {}: the supply is grounded	{} соединён с {}: питание заземлено
 {} is neither the protective device nor a device of the circuit of {}	{} не является ни защитным устройством, ни устройством цепи {}
 {} is no ID: an ID is a whole number of a client and a counter	{} не является ID: ID — целое число из клиента и счётчика
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов

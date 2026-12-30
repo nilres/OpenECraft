@@ -2454,6 +2454,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	A munkas
 The year of weather does not hold the 8760 hours of a year	Az időjárási év nem tartalmazza az év 8760 óráját
 There is no element at place {}	A(z) {}. helyen nincs elem
 There is no mounting rail on the face of the device	A készülék felületén nincs szerelősín
+There is no write access to the folder {}	Nincs írási hozzáférés a következő mappához: {}
 Thermal overload relay	Hőkioldós túlterhelésrelé
 Thermal overload relay 1-pole	Termikus túlterhelésrelé, 1 pólusú
 Thermal overload relay 2-pole	Termikus túlterhelésrelé, 2 pólusú
@@ -2882,6 +2883,7 @@ yellow	sárga
 {} is declared twice	A(z) {} kétszer van deklarálva
 {} is defined twice	A(z) {} kétszer van definiálva
 {} is inside the region {} but has another structure	{} a(z) {} tartományban van, de más a struktúrája
+{} is joined with {}: the supply is grounded	{} és {} össze van kötve: a tápellátás földelt
 {} is neither the protective device nor a device of the circuit of {}	A(z) {} se nem védőkészülék, se nem a(z) {} áramkörének készüléke
 {} is no ID: an ID is a whole number of a client and a counter	{} nem azonosító: az azonosító egy kliensből és egy számlálóból álló egész szám
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk

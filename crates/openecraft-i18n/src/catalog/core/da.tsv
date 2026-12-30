@@ -2458,6 +2458,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	Arbejdsp
 The year of weather does not hold the 8760 hours of a year	Vejråret indeholder ikke et års 8760 timer
 There is no element at place {}	Der er intet element på plads {}
 There is no mounting rail on the face of the device	Der er ingen monteringsskinne på apparatets flade
+There is no write access to the folder {}	Der er ingen skriveadgang til mappen {}
 Thermal overload relay	Termisk overbelastningsrelæ
 Thermal overload relay 1-pole	Termisk overbelastningsrelæ 1-polet
 Thermal overload relay 2-pole	Termisk overbelastningsrelæ 2-polet
@@ -2887,6 +2888,7 @@ yellow	gul
 {} is declared twice	{} er erklæret to gange
 {} is defined twice	{} er defineret to gange
 {} is inside the region {} but has another structure	{} ligger i området {}, men har en anden struktur
+{} is joined with {}: the supply is grounded	{} er forbundet med {}: forsyningen er jordet
 {} is neither the protective device nor a device of the circuit of {}	{} er hverken beskyttelsesenheden eller en enhed i gruppen for {}
 {} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner

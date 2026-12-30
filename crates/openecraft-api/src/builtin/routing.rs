@@ -75,6 +75,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("wires_3d", Kind::Bool, tr_const!("Route the wires in 3D as well (otherwise through the cable ducts)")),
             optional("fill_from_floor", Kind::Bool, tr_const!("Fill the cable ducts from their floor up (otherwise the wires lie as high as they come through the walls)")),
             optional("hinge_loop", Kind::Bool, tr_const!("Work out the loop of the wires round the hinge of a door (otherwise it counts as 150 mm; wires led by hand always have it)")),
+            optional("jumpers_in_ducts", Kind::Bool, tr_const!("Lay the wires between two connection points of one device through the cable ducts (otherwise from point to point at the device)")),
             optional("grid", Kind::Num, tr_const!("Edge length of the routing grid in mm")),
             optional("point_grid", Kind::Num, tr_const!("Grid in mm the control points of all routes snap to in the views; 0: none")),
             optional("clearance", Kind::Num, tr_const!("Distance from devices, rails and busbars in mm")),
@@ -539,7 +540,7 @@ fn rules_json(r: &routing3d::RoutingRules) -> Value {
 fn routing_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let r = &mut prj.layout.routing;
-        for (name, field) in [("wires_3d", &mut r.wires_3d), ("fill_from_floor", &mut r.fill_from_floor), ("hinge_loop", &mut r.hinge_loop)] {
+        for (name, field) in [("wires_3d", &mut r.wires_3d), ("fill_from_floor", &mut r.fill_from_floor), ("hinge_loop", &mut r.hinge_loop), ("jumpers_in_ducts", &mut r.jumpers_in_ducts)] {
             if let Some(v) = a.value(name).and_then(Value::as_bool) {
                 *field = v;
             }
