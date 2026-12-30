@@ -325,6 +325,7 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         eplan_macro,
         eplan_variants,
         eplan_choices,
+        symbols,
         native_macro,
         picture,
         accessories,
@@ -394,6 +395,7 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         eplan_macro: pick(eplan_macro, &base.eplan_macro, &d.eplan_macro),
         eplan_variants: pick(eplan_variants, &base.eplan_variants, &d.eplan_variants),
         eplan_choices: pick(eplan_choices, &base.eplan_choices, &d.eplan_choices),
+        symbols: symbols.clone(),
         native_macro: pick(native_macro, &base.native_macro, &d.native_macro),
         picture: pick(picture, &base.picture, &d.picture),
         accessories: pick(accessories, &base.accessories, &d.accessories),
@@ -422,6 +424,8 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
     };
     // Those the variant took away of its base.
     out.drop_removed_eplan_variants();
+    // The copies of the symbols it names, its own ones and those of its base.
+    out.keep_symbol_copies(base);
     out
 }
 

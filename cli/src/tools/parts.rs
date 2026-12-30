@@ -44,7 +44,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "parts_sign_in_access",
-        help: tr_const!("Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it"),
+        help: tr_const!("Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this user of the computer; OpenECraft, the command line and MCP use it"),
         params: &[optional("url", Kind::Str, tr_const!("Server URL, e.g. http://127.0.0.1:8090"))],
         needs_project: false,
         run: sign_in_access,
@@ -1127,6 +1127,7 @@ fn import_article(
 /// ([`openecraft_parts::merge::find_known`]): the data of its files.
 fn without_files(mut part: Part) -> Part {
     part.eplan_variants.clear();
+    part.symbols.clear();
     part.native_macro = None;
     part.model_3d = None;
     part.model_2d = None;

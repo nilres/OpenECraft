@@ -514,7 +514,8 @@ struct Nets {
     open: Netlist,
     /// The bridged nets of their connection points and wires, names only.
     nl: Netlist,
-    /// The potential passed on to each net of `nl` without one of its own.
+    /// The potential passed on to each net of `nl` without one of its own
+    /// ([`crate::potentials::own_potential`]).
     passed: HashMap<usize, Option<String>>,
     /// The pages they run over.
     pages: BTreeSet<usize>,
@@ -569,8 +570,8 @@ fn page_nets(db: &Db, owner: u64) -> Result<Nets, Error> {
             let net = &nl.nets[ni];
             out.nl.nets.push(bare(&Net { pins: Vec::new(), view_pins: Vec::new(), wires: Vec::new(), ..net.clone() }));
             let at = out.nl.nets.len() - 1;
-            if !net.named {
-                out.passed.insert(at, crate::potentials::passed_through(&rest, &nl, ni, &|n| nl.nets[n].named, &partner)?);
+            if !crate::potentials::own_potential(&rest, net) {
+                out.passed.insert(at, crate::potentials::passed_through(&rest, &nl, ni, &|n| crate::potentials::own_potential(&rest, &nl.nets[n]), true, &partner)?);
             }
             bridged.insert(ni, at);
             Ok(at)

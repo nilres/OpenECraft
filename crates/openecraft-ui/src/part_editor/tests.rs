@@ -712,3 +712,28 @@ fn the_front_view_is_drawn_from_the_3d_model() {
         assert_eq!(state.no_front, None);
     });
 }
+
+#[test]
+fn the_functions_tab_shows_where_a_symbol_of_the_part_was_copied_from() {
+    let copy = |date: &str| serde_json::json!({ "symbol": { "key": "user:v", "name": "Valve", "pins": [{ "label": "1" }] }, "copied_from": { "key": "user:v", "name": "Project valve", "date": date } });
+    let function = FunctionTemplate { symbol: "user:v".into(), ..FunctionTemplate::new(FnKind::Coil, "1") };
+    let texts = |date: &str, project_part: bool| {
+        let mut part = Part { number: "P".into(), functions: vec![function.clone()], symbols: vec![copy(date).into()], ..Default::default() };
+        let mut state = EditorState { tab: PartTab::Functions, project_part, ..Default::default() };
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 900.0))), ..Default::default() };
+        let ctx = egui::Context::default();
+        let mut shown = Vec::new();
+        for _ in 0..2 {
+            let mut out = ctx.run_ui(input.clone(), |ui| _ = with_lang(Lang::En, || part_editor(ui, &mut part, &mut state, &KnownParts::default(), false)));
+            shown = out.shapes.iter().filter_map(|s| if let Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect::<Vec<_>>();
+            out.textures_delta.clear();
+        }
+        shown
+    };
+    let shown = texts("2026-12-29", true);
+    for text in ["Valve", "Valve: copied from project symbol Project valve on 2026-12-29", "Copy symbols into the part", "Place the part with"] {
+        assert!(shown.iter().any(|t| t == text), "{text} in {shown:?}");
+    }
+    let shown = texts("", false);
+    assert!(shown.iter().any(|t| t == "Valve: copied from project symbol Project valve") && !shown.iter().any(|t| t == "Copy symbols into the part"), "{shown:?}");
+}

@@ -18,9 +18,9 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
 - *Configuration des flexibles* : par flexible, tube ou tuyau, le type de ligne,
   l'article (au mètre), les raccords d'extrémité, la pression maximale et le rayon de
   courbure ; la longueur de coupe ajoute la surlongueur de coupe du projet par
-  extrémité. Les tubes entre des appareils placés sur la même plaque de montage sont
-  routés par ses goulottes comme les fils, ce qui donne la longueur lorsqu'aucune
-  n'est fixée. La *liste des tubes / tuyauteries* totalise les pièces, les longueurs
+  extrémité. Les tubes entre des appareils placés sont routés en 3D, dans une armoire
+  comme dans un local, et la longueur de ce parcours compte lorsqu'aucune n'est fixée ;
+  sans parcours 3D, c'est leur chemin par les goulottes de la plaque de montage. La *liste des tubes / tuyauteries* totalise les pièces, les longueurs
   de coupe, les coudes et les raccords par type, diamètre et article.
 - *Groupes d'appareils fluidiques* : terminaux de distributeurs, unités de traitement,
   blocs de distribution et groupes hydrauliques avec leurs appareils dans l'ordre des

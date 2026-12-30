@@ -539,15 +539,15 @@ du portail sur un serveur d'articles partagé. OpenECraft n'est pas affilié à 
 - Seules la version de bureau et la ligne de commande atteignent le portail : il n'autorise
   aucune requête cross-origin des navigateurs, la version web aurait donc besoin d'un proxy.
 
-### PAT du Data Portal partagé sous Windows
+### PAT du Data Portal partagé sous Windows et macOS
 
 L'éditeur et la CLI/MCP peuvent utiliser le même PAT par le Gestionnaire d'identification de
-Windows. Saisissez le PAT dans le Data Portal de l'éditeur, sélectionnez **Mémoriser le
+Windows ou le trousseau de macOS. Saisissez le PAT dans le Data Portal de l'éditeur, sélectionnez **Mémoriser le
 jeton sur cet ordinateur** et utilisez **Tester la connexion**. La mémorisation est
 désactivée par défaut : sans ce choix explicite, le PAT reste dans la session. Seul un
 contrôle réussi du service protégé enregistre un remplacement.
 Une erreur de stockage est affichée à part et n'invalide pas la connexion. Le PAT est stocké
-pour l'utilisateur Windows courant sur cet ordinateur, non dans un projet, des paramètres
+pour l'utilisateur courant de cet ordinateur, non dans un projet, des paramètres
 JSON, un fichier d'environnement ou une réponse MCP.
 
 Laissez le champ du PAT vide pour utiliser automatiquement la valeur enregistrée. À la

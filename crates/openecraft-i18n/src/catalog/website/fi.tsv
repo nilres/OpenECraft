@@ -75,7 +75,7 @@ Add the motor cable and insert the cable diagram.	Lisää moottorikaapeli ja lii
 After IEC 60909-0 for a radial low-voltage network: the voltage factor is 1.1 for the highest and 0.95 for the lowest current.	IEC 60909-0:n mukaan säteittäiselle pienjänniteverkolle: jännitekerroin on 1,1 suurimmalle ja 0,95 pienimmälle virralle.
 After a power failure the relay stays off when the voltage returns: the machine does not start again by itself.	Sähkökatkon jälkeen rele pysyy pois päältä jännitteen palatessa: kone ei käynnisty uudelleen itsekseen.
 After the sign of the product come the letter of the class and a number: -Q1 is the first switching device of its plant and location.	Tuoteaspektin merkin jälkeen tulevat luokan kirjaintunnus ja numero: -Q1 on laitoksensa ja sijaintinsa ensimmäinen kytkinlaite.
-All documents in the repository	Kaikki dokumentit repositoriossa
+All documents in the repository	Kaikki dokumentit tietovarastossa
 All of it is in the current release and described in the documentation.	Kaikki tämä sisältyy nykyiseen versioon ja on kuvattu dokumentaatiossa.
 All videos	Kaikki videot
 All {} symbols as one KiCad symbol library, their connection points on the 100 mil grid of KiCad: add it in Preferences › Manage Symbol Libraries. Every symbol page has its symbol alone as well.	Kaikki {} symbolia yhtenä KiCad-symbolikirjastona, liitäntäpisteet KiCadin 100 mil -ruudukossa: lisää se kohdassa Asetukset › Hallitse symbolikirjastoja. Jokaisella symbolisivulla on myös oma symboli erikseen.
@@ -1005,7 +1005,7 @@ The {} symbols that come with OpenECraft: IEC 60617 for schematics, NFPA, GB, GO
 There is no page at this address. It may have moved, or the address has a typing error. These pages lead on.	Tässä osoitteessa ei ole sivua. Se on ehkä siirretty, tai osoitteessa on kirjoitusvirhe. Nämä sivut vievät eteenpäin.
 These are the commands of the command line and the MCP server, run on the project of the demo above.	Nämä ovat komentorivin ja MCP-palvelimen komennot, jotka suoritetaan yllä olevan demon projektiin.
 Third-party licenses	Kolmansien osapuolten lisenssit
-This document in the repository	Tämä dokumentti repositoriossa
+This document in the repository	Tämä dokumentti tietovarastossa
 This page is drawn right now by the editor's own code, running in your browser.	Tämän sivun piirtää juuri nyt editorin oma koodi, joka toimii selaimessasi.
 Three contactors and a timer start a motor in star and switch it to delta.	Kolme kontaktoria ja aikarele käynnistävät moottorin tähtikytkennässä ja vaihtavat sen kolmioon.
 Three-phase	Kolmivaiheinen

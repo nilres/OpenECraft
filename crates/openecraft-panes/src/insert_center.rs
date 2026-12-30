@@ -4,6 +4,7 @@
 //! with favorites and the recently used entries first. No UI
 //! code: `app/insert_center_ui.rs` draws it and places what is chosen.
 
+use openecraft_i18n::tr_const;
 use openecraft_core::{
     item_number::ItemNumber,
     item_schemes::Node,
@@ -13,6 +14,7 @@ use openecraft_core::{
     symbols::SymbolRef,
 };
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeSet;
 use std::sync::Arc;
 
 /// Storage key of the favorites and recently used entries.
@@ -20,6 +22,16 @@ pub const STORAGE_KEY: &str = "insert_center";
 
 /// At most this many recently used entries are kept.
 pub const RECENT: usize = 20;
+
+/// The sections of the pane from top to bottom: the key stored when one is hidden and its title.
+pub const SECTIONS: [(&str, &str); 6] = [
+    ("favorites", tr_const!("Favorites")),
+    ("recent", tr_const!("Recently used")),
+    ("symbols", tr_const!("Symbols")),
+    ("macros", tr_const!("Macros")),
+    ("devices", tr_const!("Devices")),
+    ("unplaced", tr_const!("Unplaced")),
+];
 
 /// A node of the symbol and macro trees: built-in symbols by the segments of their item
 /// numbers (`openecraft_core::item_schemes`), user symbols by their library.
@@ -341,6 +353,10 @@ pub struct InsertCenter {
     pub tiles: bool,
     /// After the main function of a device its other functions are placed by the next clicks.
     pub all_functions: bool,
+    /// The keys of the [`SECTIONS`] not shown.
+    pub hidden: BTreeSet<String>,
+    /// How many recently used entries are shown (`None`: all [`RECENT`]).
+    pub recent_shown: Option<usize>,
     #[serde(skip)]
     pub query: String,
     #[serde(skip)]
@@ -353,6 +369,16 @@ pub fn text_has(term: &openecraft_parts::search::Term, all: &str) -> bool {
 }
 
 impl InsertCenter {
+    /// Whether the section with the key is shown while nothing is searched.
+    pub fn shows(&self, section: &str) -> bool {
+        !self.hidden.contains(section)
+    }
+
+    /// How many recently used entries are shown.
+    pub fn recent_shown(&self) -> usize {
+        self.recent_shown.unwrap_or(RECENT).clamp(1, RECENT)
+    }
+
     /// An entry was inserted: it moves to the front of the recent list.
     pub fn used(&mut self, e: &Entry) {
         let k = e.key();

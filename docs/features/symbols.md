@@ -142,7 +142,7 @@ placeholders. The dialog also offers the **grid points** around the symbol, to a
 program: they are on the locked layer `OEC_GRID` and never read back. *Import…* reads such a drawing back,
 also after it was changed in a CAD program, and the drawing of any other program as the
 graphics of a new symbol; when the open symbol has objects, the editor asks whether to
-append the drawing to it. A drawing may have up to 5 MB and 50,000 objects.
+append the drawing to it. A drawing may have up to 20 MB and 50,000 objects.
 **SVG:** *Export… › The selected symbol as SVG drawing* writes the symbol for drawing programs and web
 pages, its pictures in the file. *Import… › Drawing or image (DXF, DWG, SVG, PNG, JPEG)…* reads such a drawing back as the whole symbol, with
 its connection points and settings, also after another program changed it. The texts beside a connection point are

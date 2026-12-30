@@ -162,7 +162,7 @@ grille** autour du symbole, pour aligner des points de connexion dans le program
 sur le calque verrouillé `OEC_GRID` et ne sont jamais relus. *Importer…*
 relit un tel dessin, même modifié dans un programme de CAO, et le dessin de tout autre
 programme comme graphique d'un nouveau symbole ; si le symbole ouvert contient des objets,
-l'éditeur demande s'il faut y ajouter le dessin. Un dessin peut avoir jusqu'à 5 Mo et
+l'éditeur demande s'il faut y ajouter le dessin. Un dessin peut avoir jusqu'à 20 Mo et
 50 000 objets.
 **SVG :** *Exporter… › Le symbole sélectionné en dessin SVG* écrit le symbole pour les programmes de dessin
 et les pages web, ses images dans le fichier. *Importer… › Dessin ou image (DXF, DWG, SVG, PNG, JPEG)…* relit un tel dessin comme symbole

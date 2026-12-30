@@ -775,7 +775,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   with the server (`parts_check_updates`) and share the company's forms
   (`parts_company_forms` (`publish`)). Behind Cloudflare Access,
   `parts_sign_in_access` signs in with the web browser and saves the sign-in for the
-  Windows user, which later requests use; `parts_sign_out_access` removes it.
+  user of the computer, which later requests use; `parts_sign_out_access` removes it.
 - Help and messages follow `--lang` or the system language; the MCP server answers in
   English unless `--lang` is given.
 

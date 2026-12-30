@@ -158,7 +158,7 @@ también los **puntos de la cuadrícula** alrededor del símbolo, para alinear p
 programa CAD: están en la capa bloqueada `OEC_GRID` y nunca se vuelven a leer.
 *Importar…* vuelve a leer un dibujo así, también tras cambiarlo en un programa CAD, y el
 dibujo de cualquier otro programa como gráfico de un símbolo nuevo; si el símbolo abierto
-tiene objetos, el editor pregunta si se añade a él. Un dibujo puede tener hasta 5 MB y
+tiene objetos, el editor pregunta si se añade a él. Un dibujo puede tener hasta 20 MB y
 50.000 objetos.
 **SVG:** *Exportar… › El símbolo seleccionado como dibujo SVG* escribe el símbolo para programas de dibujo
 y páginas web, con sus imágenes en el archivo. *Importar… › Dibujo o imagen (DXF, DWG, SVG, PNG, JPEG)…* vuelve a leer ese dibujo como símbolo

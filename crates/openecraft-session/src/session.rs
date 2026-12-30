@@ -728,8 +728,23 @@ struct Opening {
     /// Built without the checks: the worker of the front end runs them
     /// ([`Session::check_elsewhere`]).
     checks_elsewhere: bool,
+    /// Built without the checks: they run beside the window once the project is shown ([`Session::check_beside`]).
+    checks_after: bool,
     /// Where the build is and, once it is done, its result.
     shared: Arc<Mutex<Built>>,
+}
+
+/// What the checks after an open start from: the project the analysis was built from and what its folder kept.
+struct AfterOpen {
+    prj: Project,
+    kept: Option<KeptResults>,
+}
+
+/// The results a project folder kept, with the pages the build of the open scanned and who writes them.
+struct KeptResults {
+    adopted: crate::results::Adopted,
+    scanned: usize,
+    writer: Option<cache::Writer>,
 }
 
 /// What the checks of an analysis found on another thread, for the history revision `rev`
@@ -813,7 +828,16 @@ const CACHE_EVERY: u64 = 60_000;
 
 /// A finished analysis with its queries, and what the checks read besides the project
 /// (`results::around`; none when it changed meanwhile).
-type Analysed = (Analysis, QueryDb, Option<String>);
+type Analysed = (Analysis, QueryDb, Option<String>, Option<AfterOpen>);
+
+impl KeptResults {
+    /// Writes the results of the analysis in `cache` and of its checks, when they are not those kept.
+    fn write(self, cache: &mut QueryDb) {
+        if let Some(write) = self.adopted.keep(cache, self.scanned) {
+            cache::submit_to(self.writer.as_ref(), write);
+        }
+    }
+}
 
 struct Built {
     progress: Progress,
@@ -3163,7 +3187,7 @@ impl Session {
     pub fn refresh_analysis(&mut self, plugins: &Plugins) {
         self.removal_checks = plugins.removal_checks().cloned().collect();
         self.prevent_checks = openecraft_api::prevent::guarding(plugins.checks(), &self.prj).into_iter().cloned().collect();
-        self.take_opened();
+        self.take_opened(plugins);
         self.take_routed();
         phases::time("hand-over", || self.take_rebuilt(plugins));
         self.take_checked(plugins);
@@ -3512,7 +3536,7 @@ impl Session {
                 // No table is made beside the window for a build here.
                 self.analysis_rev = self.history.rev;
                 let checks = self.to_check(plugins, snapshot, committed, lang);
-                self.check_beside(runner, checks);
+                self.check_beside(runner, checks, None);
             }
         }
         self.analysis_rev = self.history.rev;
@@ -3998,8 +4022,9 @@ impl Session {
     }
 
     /// Starts the checks of the analysis shown ([`Session::to_check`]). They cancel the checks of the analysis
-    /// before and stop at their own next check once cancelled (a newer revision).
-    fn check_beside(&mut self, runner: &Runner, of: tables::ToCheck) {
+    /// before and stop at their own next check once cancelled (a newer revision). `kept`: the project was just opened, with
+    /// these results of its folder in the queries; what the checks find is written there.
+    fn check_beside(&mut self, runner: &Runner, of: tables::ToCheck, kept: Option<KeptResults>) {
         let tables::ToCheck { snapshot: (prj, mut cache, before), checks, reports, rev, lang, committed, .. } = of;
         let job = move |ctx: &Ctx| {
             let mut checked = Checked { issues: Vec::new(), queries: CheckQueries::default(), rev, lang, noted: None };
@@ -4012,11 +4037,14 @@ impl Session {
                     return;
                 }
                 let cancelled = || ctx.cancelled();
-                let watch = crate::results::watch(&mut cache);
+                let watch = kept.is_none().then(|| crate::results::watch(&mut cache));
                 let Some(mut issues) = openecraft_api::run_checks_until(cache.checks_mut(), &checks, &prj, &an, &cancelled) else { return };
                 issues.sort_by_key(|i| i.severity);
                 checked.issues = issues;
-                checked.noted = Some(watch.end(&mut cache, committed && !an.routes_pending));
+                checked.noted = watch.map(|watch| watch.end(&mut cache, committed && !an.routes_pending));
+                if let Some(kept) = kept {
+                    kept.write(&mut cache);
+                }
                 checked.queries = std::mem::take(cache.checks_mut());
             });
             checked
@@ -4141,11 +4169,13 @@ impl Session {
     fn open_in_background(&mut self, checks: Vec<Check>, reports: ReportList) {
         // Without threads the build waits for the loading screen; the worker of the front end runs the checks.
         let checks_elsewhere = self.checks_elsewhere && !self.threaded;
-        let checks = if checks_elsewhere { Vec::new() } else { checks };
+        // With threads they run beside the window: the pages do not wait for them.
+        let checks_after = self.threaded && self.runner.is_some();
+        let checks = if checks_elsewhere || checks_after { Vec::new() } else { checks };
         let shared = Arc::new(Mutex::new(Built { progress: STARTED, result: None }));
         let (rev, lang) = (self.history.rev, openecraft_i18n::lang());
         let prj = self.prj.clone();
-        let drawn = reports_drawn(&self.prj, self.page, &[]);
+        let mut drawn = reports_drawn(&self.prj, self.page, &[]);
         let mut cache = std::mem::take(&mut self.cache);
         // The results kept in the project folder (roadmap 2.11), read and written by the job; those
         // of the project after its edits are written when it leaves the folder (`results_write`). A
@@ -4169,12 +4199,18 @@ impl Session {
                         let around = crate::results::around();
                         let kept = place.and_then(|place| crate::results::adopt(place, &prj, &mut cache));
                         let mut an = analyse(&prj, &mut cache, None, reports.of(&prj), |p, a, q| openecraft_api::run_checks_in(q, &checks, p, a), &progress);
-                        if let Some(write) = kept.and_then(|kept| kept.keep(&mut cache)) {
-                            cache::submit_to(writer.as_ref(), write);
+                        let scanned = cache.scanned();
+                        let mut kept = kept.map(|adopted| KeptResults { adopted, scanned, writer });
+                        if checks_after {
+                            // The tables of the issues wait for the checks.
+                            drawn.retain(|id| !an.reports().iter().any(|r| r.name == id.as_str() && r.areas.contains(&Area::Issues)));
+                        } else if let Some(kept) = kept.take() {
+                            kept.write(&mut cache);
                         }
                         make_tables(&mut an, &prj, &drawn, || false);
                         let around = (around == crate::results::around()).then_some(around);
-                        (an, cache, around)
+                        let after = checks_after.then_some(AfterOpen { prj, kept });
+                        (an, cache, around, after)
                     })
                 }));
                 if let Ok(mut b) = shared.lock() {
@@ -4188,13 +4224,13 @@ impl Session {
             self.waiting = Some(Box::new(job));
             self.shown = false;
         }
-        self.opening = Some(Opening { rev, lang, checks_elsewhere, shared });
+        self.opening = Some(Opening { rev, lang, checks_elsewhere, checks_after, shared });
     }
 
     /// Takes the analysis built in the background once it is ready (or builds it,
     /// without threads, once the loading screen was shown). One built for an earlier
     /// state or language is dropped and the next `refresh` builds it again.
-    fn take_opened(&mut self) {
+    fn take_opened(&mut self, plugins: &Plugins) {
         if std::mem::take(&mut self.shown) {
             if let Some(job) = self.waiting.take() {
                 job();
@@ -4202,10 +4238,15 @@ impl Session {
         }
         let Some(o) = &self.opening else { return };
         let Some(result) = o.shared.lock().ok().and_then(|mut b| b.result.take()) else { return };
-        let (rev, lang, checks_elsewhere) = (o.rev, o.lang, o.checks_elsewhere);
+        let (rev, lang, checks_elsewhere, checks_after) = (o.rev, o.lang, o.checks_elsewhere, o.checks_after);
         self.opening = None;
         match result {
-            Ok((analysis, cache, around)) => {
+            Ok((analysis, mut cache, around, after)) => {
+                let queries = after.is_some().then(|| cache.clone());
+                if checks_after {
+                    // The findings the folder kept are those of the project as it was opened: only its own checks take them.
+                    cache.checks_mut().take_found();
+                }
                 self.cache = cache;
                 self.results = crate::results::Later::opened(around);
                 self.cache_rev = Some(rev);
@@ -4216,7 +4257,15 @@ impl Session {
                     self.analysis_lang = lang;
                     self.shown_shape = Some(shape::of(&self.prj));
                     self.replaced = false;
-                    if !checks_elsewhere {
+                    if let (Some(AfterOpen { prj, kept }), Some(mut queries), Some(runner)) = (after, queries, self.runner.clone()) {
+                        queries.set_changes(openecraft_core::changes::ChangeSet::default());
+                        let snapshot = (prj, queries, Some(self.analysis.routing.clone()));
+                        let checks = self.to_check(plugins, snapshot, false, lang);
+                        self.check_beside(&runner, checks, kept);
+                    } else if checks_after {
+                        // The runner went while the project was opened.
+                        self.check_here(plugins);
+                    } else if !checks_elsewhere {
                         self.issues_of = Some((rev, lang));
                     } else if self.checks_elsewhere {
                         self.checks_wanted = Some((rev, lang));

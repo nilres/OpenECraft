@@ -41,6 +41,7 @@ Connected: {} {} – {} parts, revision {}, {}	Csatlakozva: {} {} – {} alkatr�
 Connection designations	Összeköttetés-megnevezések
 Copy report	Jelentés másolása
 Copy screenshot	Képernyőkép másolása
+Copy symbols into the part	Szimbólumok másolása az alkatrészbe
 Could not save the screenshot: {}	A képernyőkép nem menthető: {}
 Create from the 3D model	Létrehozás a 3D-modellből
 Cut-out	Kivágás
@@ -130,6 +131,7 @@ Parts server: {}	Alkatrészszerver: {}
 Parts this part is assembled from; the bill of materials lists them under it	Alkatrészek, amelyekből ez az alkatrész össze van állítva; az anyagjegyzék alatta sorolja fel őket
 Personal access token	Személyes hozzáférési token
 Place by clicking into the view	Elhelyezés a nézetbe kattintással
+Place the part with	Az alkatrész elhelyezése ezzel
 Placing	Elhelyezés
 Prices / other	Árak / egyéb
 Product picture	Termékkép
@@ -155,7 +157,7 @@ Save screenshot…	Képernyőkép mentése…
 Save the file	A fájl mentése
 Saved part {}	A(z) {} alkatrész mentve
 Saved the library {}	{} könyvtár mentve
-Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Biztonságosan menti a bejelentkezést ehhez a Windows-felhasználóhoz; az OpenECraft, a parancssor és az MCP használja. A kijelentkezés törli.
+Saves the sign-in securely for this user of the computer; OpenECraft, the command line and MCP use it. Signing out removes it.	Biztonságosan menti a bejelentkezést a számítógép e felhasználójához; az OpenECraft, a parancssor és az MCP használja. A kijelentkezés törli.
 Saving favorites…	Kedvencek mentése…
 Saving {}…	{} mentése…
 Scale to the width of the part	Méretezés a cikk szélességére
@@ -171,7 +173,7 @@ Set as default	Beállítás alapértelmezettként
 Short name	Rövid név
 Show everything (Home)	Minden megjelenítése (Home)
 Signing out…	Kijelentkezés…
-Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Bejelentkezik a Cloudflare Access segítségével a webböngészőben, és menti a bejelentkezést ehhez a Windows-felhasználóhoz; az OpenECraft, a parancssor és az MCP ezt használja. A kijelentkezés eltávolítja.
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; OpenECraft, the command line and MCP use it. Signing out removes it.	Bejelentkezik a Cloudflare Access segítségével a webböngészőben, és menti a bejelentkezést a számítógép e felhasználójához; az OpenECraft, a parancssor és az MCP ezt használja. A kijelentkezés eltávolítja.
 Smallest conductor the clamp takes (0: not known)	A kapocs által befogadott legkisebb vezető (0: ismeretlen)
 Stands on the floor of a room	Egy helyiség padlóján áll
 Stands on the floor of a room, like pumps, tanks and compressors	Egy helyiség padlóján áll, mint a szivattyúk, tartályok és kompresszorok
@@ -179,12 +181,15 @@ Steps to reproduce (optional)	Az előidézés lépései (nem kötelező)
 Successor {}	Utód: {}
 Symbol variants	Szimbólumváltozatok
 Symbols already placed stay as they are; another import of the part does not bring the variant back	A már elhelyezett szimbólumok változatlanok maradnak; az alkatrész újbóli importálása nem hozza vissza a változatot
+Symbols in the part	Szimbólumok az alkatrészben
 Take {} values from the technical data	{} érték átvétele a műszaki adatokból
 Technical details	Műszaki adatok
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	A 2D elölnézet a szekrény elölnézetében és a szerelésiterv-oldalakon, a 3D-modell a 3D szekrénynézetben használatos. Mindkettő a szerelési adatokhoz (szélesség × magasság × mélység) igazodik.
 The 3D model has no surface that is visible from the front.	A 3D-modellnek nincs elölről látható felülete.
 The 3D model has too many edges for a drawing.	A 3D-modellnek túl sok éle van egy rajzhoz.
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	A szerver címe és az Ön beállításai a felhasználói mappájában találhatók ezen a számítógépen; a hozzáférési token és az Ön jelszava nem kerül tárolásra.
+The copy, as a further symbol	A másolat, további szimbólumként
+The copy, in place of the symbol of the project	A másolat, a projekt szimbóluma helyett
 The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	A rajz ({} × {} mm) eltér a szerelési adatoktól ({} × {} mm); a szerelési adatokra nyújtva jelenik meg.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	A szerkesztő csak az Ön által beállított szerverekhez csatlakozik: az alkatrészszerverek, a projektszerverek, az EPLAN Data Portal és az Autodesk Vault megkapják az Ön kéréseit, bejelentkezését és azt, amit rájuk ment. Üzemeltetőiknek saját adatvédelmi tájékoztatójuk van.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	A gyártó fájlja azzal a fénnyel, amelyet a lámpatest minden irányba kibocsát; a világítási számítás ezt használja
@@ -192,6 +197,7 @@ The long name is missing.	Hiányzik a hosszú név.
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	A modell ({} × {} × {}) eltér a szerelési adatoktól ({} × {} × {}); a szerelési adatokra nyújtjuk.
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	Az egyetlen kivétel az előre beállított alkatrészszerver: az OpenECraft projekt nyilvános alkatrészszervere, https://parts-server.openecraft.org, megkapja a kéréseit és az eszköze IP-címét, amikor a program csatlakozik hozzá. Adja meg egy másik alkatrészszerver címét, ha inkább azt szeretné használni.
 The part is placed with this function. Without a mark it is placed with its default symbol variant or its first function. Click again to take the mark away.	Az alkatrész ezzel a funkcióval kerül elhelyezésre. Jelölés nélkül az alapértelmezett szimbólumváltozatával vagy az első funkciójával. Újabb kattintás leveszi a jelölést.
+The part takes the project symbols its functions name along into other projects. A later change of the project symbol does not change the copy.	Az alkatrész magával viszi más projektekbe azokat a projektszimbólumokat, amelyeket a funkciói megneveznek. A projektszimbólum későbbi módosítása nem változtatja meg a másolatot.
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Az alkatrészkezelő nem helyez el sütiket. A szerver címét és az Ön beállításait a böngészője tárhelyén tartja; a böngészőben a webhelyadatok törlése eltávolítja őket. A hozzáférési token és az Ön jelszava nem kerül tárolásra.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Az alkatrészkezelő nem használ nyomkövetést és analitikát; az OpenECraft készítőinek semmi sem kerül elküldésre.
 The parts server has no library {} yet	Az alkatrészkiszolgálón még nincs {} könyvtár
@@ -200,6 +206,7 @@ The report includes the version, the system and counts of what the open project 
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	A képernyőkép nem csatolódik magától: másolja ki vagy mentse el, majd adja hozzá a GitHub issue-űrlapjához.
 The short name is missing.	Hiányzik a rövid név.
 The successor is not in this parts list	Az utód nem szerepel ebben az alkatrészlistában
+The symbol of the project	A projekt szimbóluma
 The symbol the function is placed with; by its kind: the built-in one	A szimbólum, amellyel a funkció elhelyezésre kerül; a fajtája szerint: a beépített
 The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	Az alkatrész EPLAN-makrójának szimbólumai. Ami itt be van állítva vagy el van távolítva, az alkatrész újbóli importálásakor is megmarad.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	A webes szerkesztő nem helyez el sütiket. Az Ön beállításait és a munkája visszaállításához szükséges adatokat a böngészője tárhelyén tartja; a böngészőben a webhelyadatok törlése eltávolítja őket.
@@ -227,6 +234,7 @@ Wall mounting	Falra szerelés
 What did you do just before the problem? A short list is enough	Mit csinált közvetlenül a probléma előtt? Elég egy rövid lista
 What did you expect to see?	Mit várt, mit fog látni?
 What happened?	Mi történt?
+When the project has another drawing of the symbol than the part	Ha a projektben más a szimbólum rajza, mint az alkatrészben
 Where the accessory sits on the part it fits, in the panel layout and the 3D view	Hol helyezkedik el a tartozék az illeszkedő cikken, a szekrényelrendezésben és a 3D-nézetben
 Where the cutouts are: the centre from the middle of the front view (x to the right, y down), the turn counter-clockwise.	A kivágások helye: a középpont az elölnézet közepétől (x jobbra, y lefelé), az elforgatás az óramutatóval ellentétesen.
 Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template.	A vezetékek bekötési helye a szekrényelrendezésben: a megnevezés a funkciósablon szerint, a pozíció az elölnézetben (x balról, y felülről, z a szerelőfelület fölött) és a vezeték kilépési iránya. A saját csatlakozási pontok nélküli alkatrészek a funkciósablonból kapják meg azokat.
@@ -278,6 +286,8 @@ up to {} mm²	legfeljebb {} mm²
 {}, {} wires per connection point	{}, {} vezeték csatlakozási pontonként
 {}: 2D front view with {} elements assigned to {}	{0}: 2D elölnézet {1} elemmel, hozzárendelve ehhez: {2}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{0}: 3D-modell {1} háromszöggel ({2} × {3} × {4} mm), hozzárendelve ehhez: {5}
+{}: copied from project symbol {}	{}: a(z) {} projektszimbólumból másolva
+{}: copied from project symbol {} on {}	{}: a(z) {} projektszimbólumból másolva, dátum: {}
 {}: light distribution with {} lm assigned to {}	{}: {} lm-es fényeloszlás hozzárendelve ehhez: {}
 {}: mounting plate of {} × {} mm for {}	{0}: {1} × {2} mm-es szerelőlap ehhez: {3}
 {}: product picture assigned to {}	{}: termékkép hozzárendelve ehhez: {}

@@ -525,15 +525,15 @@ gemeinsamen Artikelserver stellen. OpenECraft steht in keiner Verbindung zu EPLA
 - Nur die Desktop-Version und die Kommandozeile erreichen das Portal: Es erlaubt keine
   Cross-Origin-Anfragen von Browsern, sodass die Web-Version einen Proxy bräuchte.
 
-### Gemeinsames Data-Portal-PAT unter Windows
+### Gemeinsames Data-Portal-PAT unter Windows und macOS
 
 Der Editor und CLI/MCP können dasselbe PAT über die Windows-Anmeldeinformationsverwaltung
-verwenden. Geben Sie das PAT im Data Portal des Editors ein, wählen Sie **Token auf
+oder den macOS-Schlüsselbund verwenden. Geben Sie das PAT im Data Portal des Editors ein, wählen Sie **Token auf
 diesem Computer speichern** und verwenden Sie **Verbindung testen**. Das Speichern ist
 standardmäßig aus: Ohne diese Zustimmung bleibt das PAT in der Sitzung. Nur eine
 erfolgreiche Prüfung des geschützten Dienstes speichert einen Ersatz.
 Ein Speicherfehler wird gesondert gezeigt und macht die Verbindung nicht ungültig. Das PAT wird für
-den aktuellen Windows-Benutzer auf diesem Computer gespeichert, nicht in einem Projekt,
+den aktuellen Benutzer dieses Computers gespeichert, nicht in einem Projekt,
 in JSON-Einstellungen, einer Umgebungsdatei oder einer MCP-Antwort.
 
 Lassen Sie das PAT-Feld leer, um den gespeicherten Wert automatisch zu verwenden. Bei

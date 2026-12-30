@@ -1,4 +1,4 @@
-use super::super::testkit::{click, click_nth, frame};
+use super::super::testkit::{click, click_icon, click_nth, frame};
 use super::*;
 use openecraft_core::parts::Part;
 
@@ -107,4 +107,129 @@ fn a_symbol_with_one_drawing_has_no_variants_to_choose_and_a_retired_one_none_at
     prj.symbols[0].retired = true;
     let entries = Entries { prj: &prj, macro_lib: &macros, parts_db: &db, center: &center, placing: None };
     assert!(!entries.offered(&variant), "a variant used lately goes with its symbol");
+}
+
+/// The pane in a project without parts, whose list would push the sections below out of the frame.
+struct Kit {
+    session: Session,
+    center: InsertCenter,
+    catalog: CatalogCache,
+    unplaced: super::super::unplaced_pane::UnplacedPane,
+}
+
+impl Kit {
+    fn new(center: InsertCenter) -> Kit {
+        let mut prj = Project::new_default();
+        prj.parts.clear();
+        Kit { session: Session::new(prj, None), center, catalog: Default::default(), unplaced: Default::default() }
+    }
+
+    fn draw(&mut self, ui: &mut egui::Ui) -> InsertOut {
+        let mut st = InsertState { center: &mut self.center, catalog: &mut self.catalog, unplaced: &mut self.unplaced };
+        insert_center_pane(&self.session, &MacroLibrary::default(), &PartsDb::new(Vec::new()), &mut st, None, ui)
+    }
+
+    /// The texts once a section that opens or closes stands still.
+    fn texts(&mut self, ctx: &egui::Context) -> Vec<String> {
+        for _ in 0..3 {
+            frame(ctx, Vec::new(), &mut |ui| self.draw(ui));
+        }
+        frame(ctx, Vec::new(), &mut |ui| self.draw(ui)).1.into_iter().map(|(t, _)| t).collect()
+    }
+
+    /// Closes the symbols, whose long tree pushes the sections below out of the frame.
+    fn close_symbols(&mut self, ctx: &egui::Context) {
+        click(ctx, "Symbols", egui::Modifiers::NONE, &mut |ui| self.draw(ui));
+    }
+
+    /// The titles of the sections shown, in their order.
+    fn sections(&mut self, ctx: &egui::Context) -> Vec<&'static str> {
+        let texts = self.texts(ctx);
+        SECTIONS.iter().map(|(_, title)| *title).filter(|title| texts.iter().any(|t| t == title || t.starts_with(&format!("{title} (")))).collect()
+    }
+}
+
+fn hidden(keys: &[&str]) -> InsertCenter {
+    InsertCenter { favorites: vec!["symbol:coil".into()], recent: vec!["symbol:no".into()], hidden: keys.iter().map(|k| k.to_string()).collect(), ..Default::default() }
+}
+
+/// #2566: the menu of the pane hides a section and stays open for the next one.
+#[test]
+fn the_menu_chooses_the_sections_shown() {
+    let ctx = egui::Context::default();
+    let mut kit = Kit::new(hidden(&[]));
+    kit.close_symbols(&ctx);
+    let all = ["Favorites", "Recently used", "Symbols", "Macros", "Devices", "Unplaced"];
+    assert_eq!(kit.sections(&ctx), all);
+    click_icon(&ctx, "Sections and favorites", &mut |ui| kit.draw(ui));
+    for title in ["Favorites", "Macros"] {
+        // The section itself comes first, then its entry in the menu.
+        click_nth(&ctx, title, 1, egui::PointerButton::Primary, egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
+    }
+    assert_eq!(kit.center.hidden, ["favorites", "macros"].map(String::from).into());
+    egui::Popup::close_all(&ctx);
+    assert_eq!(kit.sections(&ctx), ["Recently used", "Symbols", "Devices", "Unplaced"]);
+}
+
+#[test]
+fn a_search_finds_the_entries_of_a_hidden_section() {
+    let ctx = egui::Context::default();
+    let mut kit = Kit::new(hidden(&["symbols", "macros"]));
+    assert_eq!(kit.sections(&ctx), ["Favorites", "Recently used", "Devices", "Unplaced"]);
+    kit.center.query = "series-wound".into();
+    // Nothing is found in the hidden macros.
+    assert_eq!(kit.sections(&ctx), ["Symbols", "Devices", "Unplaced"]);
+}
+
+#[test]
+fn with_all_sections_hidden_a_button_shows_them_again() {
+    let ctx = egui::Context::default();
+    let mut kit = Kit::new(hidden(&SECTIONS.map(|(key, _)| key)));
+    assert!(kit.sections(&ctx).is_empty());
+    click(&ctx, "Show all sections", egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
+    kit.close_symbols(&ctx);
+    assert_eq!(kit.sections(&ctx).len(), SECTIONS.len());
+    assert!(!kit.texts(&ctx).iter().any(|t| t == "Show all sections"));
+}
+
+/// The representations of a part chosen in the favorites are offered also when the devices are hidden.
+#[test]
+fn the_representations_of_a_part_show_in_the_hidden_devices() {
+    let ctx = egui::Context::default();
+    let mut kit = Kit::new(hidden(&["devices"]));
+    let variant = serde_json::json!({ "function_type": 1, "symbol": { "key": "user:v", "name": "Drawn" } });
+    let mut prj = Project::new_default();
+    prj.parts.push(Part { number: "P.1".into(), eplan_variants: vec![variant.into()], ..Default::default() });
+    kit.session = Session::new(prj, None);
+    kit.close_symbols(&ctx);
+    assert!(!kit.texts(&ctx).iter().any(|t| t.contains("Devices")));
+    kit.center.variant_part = Some("P.1".into());
+    let texts = kit.texts(&ctx);
+    assert!(texts.iter().any(|t| t == "Representations") && !texts.iter().any(|t| t == "P.1"), "{texts:?}");
+}
+
+#[test]
+fn as_many_recently_used_entries_show_as_set() {
+    let ctx = egui::Context::default();
+    let recent = ["coil", "no"].map(|k| format!("symbol:{k}"));
+    let mut kit = Kit::new(InsertCenter { recent: recent.to_vec(), ..hidden(&["favorites", "symbols", "macros", "devices", "unplaced"]) });
+    let shown = |kit: &mut Kit| ["Relay / contactor coil", "NO contact"].map(|name| kit.texts(&ctx).iter().any(|t| t == name));
+    assert_eq!(shown(&mut kit), [true, true]);
+    kit.center.recent_shown = Some(1);
+    assert_eq!(shown(&mut kit), [true, false]);
+}
+
+/// A collapsed section is kept with the state of the window, as the tree below.
+#[test]
+fn the_favorites_collapse_and_stay_so_after_a_restart() {
+    let ctx = egui::Context::default();
+    let mut kit = Kit::new(hidden(&["recent", "symbols", "macros", "devices", "unplaced"]));
+    let open = kit.texts(&ctx);
+    click(&ctx, "Favorites", egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
+    let closed = kit.texts(&ctx);
+    assert_eq!(closed.len() + 1, open.len(), "{open:?} {closed:?}");
+    let stored = ctx.data(|d| serde_json::to_string(d).unwrap());
+    let again = egui::Context::default();
+    again.data_mut(|d| *d = serde_json::from_str(&stored).unwrap());
+    assert_eq!(kit.texts(&again), closed);
 }

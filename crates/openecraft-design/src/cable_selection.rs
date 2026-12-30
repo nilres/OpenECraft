@@ -141,7 +141,7 @@ pub fn find(prj: &Project, need: &Need, list: &[CableChoice]) -> Option<Found> {
 pub fn apply(prj: &mut Project, conns: &[Connection], tag: &str, part: &Part) {
     let Some(index) = prj.cables.iter().position(|c| c.tag == tag) else { return };
     if !prj.parts.iter().any(|p| p.number == part.number) {
-        prj.parts.push(part.clone());
+        crate::parts::add_part(prj, part.clone());
     }
     let pe: HashSet<ConnectionKey> = conns.iter().filter(|k| k.cable == tag && protective(prj, k)).map(|k| k.key).collect();
     crate::ops::apply_project_cable_part(prj, index, part);

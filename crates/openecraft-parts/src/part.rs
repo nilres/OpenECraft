@@ -559,6 +559,9 @@ pub struct Part {
     /// The default and the removed ones of `eplan_variants`, which another import keeps.
     #[serde(skip_serializing_if = "EplanChoices::is_empty")]
     pub eplan_choices: EplanChoices,
+    /// Copies of the project symbols the part names ([`crate::symbol_copies`]), which a project without them takes.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub symbols: Vec<Shared<serde_json::Value>>,
     /// The maker's macro of the part (roadmap 4.5), a macro of this program (`openecraft_design::macros`)
     /// as JSON: what is drawn when the part is placed on a page and, as its panel layout
     /// representation, its 3D macro: the items that come with the part in an enclosure.
@@ -741,6 +744,7 @@ impl Default for Part {
             eplan_macro: String::new(),
             eplan_variants: Vec::new(),
             eplan_choices: EplanChoices::default(),
+            symbols: Vec::new(),
             native_macro: None,
             picture: String::new(),
             accessories: Vec::new(),

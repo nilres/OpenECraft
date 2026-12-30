@@ -301,11 +301,13 @@ pub fn potential_of(prj: &Project, nl: &Netlist, net: &Net) -> String {
 /// potential of each bridged net looked up.
 fn potential_and_passed(prj: &Project, nl: &Netlist, net: &Net, memo: &mut HashMap<usize, Option<String>>) -> (String, bool) {
     let Some(i) = net.wires.iter().find_map(|(_, id)| nl.wire_net.get(id).copied()) else { return Default::default() };
-    if nl.nets[i].named {
-        return (nl.nets[i].name.clone(), false);
+    let net = &nl.nets[i];
+    if own_potential(prj, net) {
+        return (net.name.clone(), false);
     }
     match memo.entry(i).or_insert_with(|| passed_potential(prj, nl, i)) {
         Some(name) => (name.clone(), true),
+        None if net.named => (net.name.clone(), false),
         None => Default::default(),
     }
 }
@@ -355,11 +357,19 @@ pub fn wrong_pairs(prj: &Project, nl: &Netlist) -> Vec<WrongPair> {
     out
 }
 
+/// The name of the net is a potential: drawn at a potential symbol, else at an interruption
+/// point with the name of a potential (`L1`, `+24V`). Another name of an interruption point
+/// (`3L1`) only joins the wire to its other end: the potential behind it is the one passed on.
+pub(crate) fn own_potential(prj: &Project, net: &Net) -> bool {
+    net.named && (net.labels.iter().any(|l| l.1) || prj.potential(&net.name).is_some() || net_kind(prj, &net.name) != PotentialKind::Other)
+}
+
 /// The potential of net `i` of the bridged netlist: its own, else the one passed on to it
-/// ([`passed_potential`]); none for a net with neither.
+/// ([`passed_potential`]), else the name of its interruption points; none for a net with none of them.
 pub fn potential_at(prj: &Project, nl: &Netlist, i: usize) -> Option<String> {
     let net = &nl.nets[i];
-    if net.named { Some(net.name.clone()) } else { passed_potential(prj, nl, i) }
+    let own = net.named.then(|| net.name.clone());
+    if own_potential(prj, net) { own } else { passed_potential(prj, nl, i).or(own) }
 }
 
 /// The name shown for net `i` of the bridged netlist: [`potential_at`], else the generated
@@ -371,20 +381,23 @@ pub fn name_at(prj: &Project, nl: &Netlist, i: usize) -> String {
 /// The potential net `start` of the bridged netlist takes through the poles of devices
 /// that pass it on ([`potential_partner`]), when it has none of its own: the nearest one
 /// across poles, through other nets without a potential; none where two different
-/// potentials are equally near. A protective conductor is never passed on: the N after
+/// potentials are equally near. Names of interruption points that are no potential
+/// ([`own_potential`]) are passed over; the nearest one is taken when there is no potential
+/// and the net has no name of its own. A protective conductor is never passed on: the N after
 /// the pole of a residual current device fed from a PEN is no PEN.
 pub fn passed_potential(prj: &Project, nl: &Netlist, start: usize) -> Option<String> {
-    passed_name(prj, nl, start, |n| nl.nets[n].named)
+    passed_name(prj, nl, start, |n| own_potential(prj, &nl.nets[n]), true)
 }
 
-/// [`passed_potential`] with the nets that `names_net` says have a name of their own.
-fn passed_name(prj: &Project, nl: &Netlist, start: usize, names_net: impl Fn(usize) -> bool) -> Option<String> {
+/// [`passed_potential`] with the nets that `own` says have a potential of their own; the name of an interruption point
+/// is taken for none only with `signals`.
+fn passed_name(prj: &Project, nl: &Netlist, start: usize, own: impl Fn(usize) -> bool, signals: bool) -> Option<String> {
     let partner = |p: crate::netlist::PinRef| {
         // Gone when the symbol was deleted since the netlist was built.
         let s = prj.pages.get(p.page)?.symbols.get(p.sym)?;
         Some((s.id, potential_partner(prj, s, p.pin)?))
     };
-    passed_through(prj, nl, start, &names_net, &|p| Ok::<_, std::convert::Infallible>(partner(p))).unwrap_or_default()
+    passed_through(prj, nl, start, &own, signals, &|p| Ok::<_, std::convert::Infallible>(partner(p))).unwrap_or_default()
 }
 
 /// The other side of the pole of a connection point: the ID of its symbol and the connection point there
@@ -392,9 +405,11 @@ fn passed_name(prj: &Project, nl: &Netlist, start: usize, names_net: impl Fn(usi
 pub(crate) type Partner<'a, E> = &'a dyn Fn(crate::netlist::PinRef) -> Result<Option<(u64, usize)>, E>;
 
 /// [`passed_name`] with the poles as `partner` gives them, for a reader that looks a page up only when it comes to it.
-pub(crate) fn passed_through<E>(prj: &Project, nl: &Netlist, start: usize, names_net: &dyn Fn(usize) -> bool, partner: Partner<E>) -> Result<Option<String>, E> {
+pub(crate) fn passed_through<E>(prj: &Project, nl: &Netlist, start: usize, own: &dyn Fn(usize) -> bool, signals: bool, partner: Partner<E>) -> Result<Option<String>, E> {
     let mut seen = HashSet::from([start]);
     let mut level = vec![start];
+    // The nearest name of an interruption point; `Some(None)`: several, or not asked for.
+    let mut signal: Option<Option<String>> = (!signals || nl.nets[start].named).then_some(None);
     while !level.is_empty() {
         let mut next = Vec::new();
         for &n in &level {
@@ -407,17 +422,27 @@ pub(crate) fn passed_through<E>(prj: &Project, nl: &Netlist, start: usize, names
                 }
             }
         }
-        let mut names: Vec<&str> = next.iter().filter(|&&m| names_net(m)).map(|&m| &nl.nets[m]).filter(|n| !is_protective(prj, &n.name)).map(|n| n.name.as_str()).collect();
-        names.sort_unstable();
-        names.dedup();
-        match names[..] {
+        let names = |potential: bool| {
+            let mut names: Vec<&str> = next.iter().filter(|&&m| own(m) == potential).map(|&m| &nl.nets[m]).filter(|n| n.named && !is_protective(prj, &n.name)).map(|n| n.name.as_str()).collect();
+            names.sort_unstable();
+            names.dedup();
+            names
+        };
+        if signal.is_none() {
+            signal = match names(false)[..] {
+                [] => None,
+                [name] => Some(Some(name.to_string())),
+                _ => Some(None),
+            };
+        }
+        match names(true)[..] {
             [] => {}
             [name] => return Ok(Some(name.to_string())),
             _ => return Ok(None),
         }
         level = next;
     }
-    Ok(None)
+    Ok(signal.flatten())
 }
 
 /// The connection point on the other side of the pole of `pin` that the potential continues
@@ -501,7 +526,7 @@ fn names_potential(prj: &Project, nl: &Netlist, n: usize) -> bool {
 pub fn track(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64, extent: Extent) -> Option<Tracked> {
     let (net, &start) = (open.net_of_wire(wire)?, nl.wire_net.get(&wire)?);
     let own = |n: usize| names_potential(prj, nl, n).then(|| nl.nets[n].name.clone());
-    let potential = own(start).or_else(|| passed_name(prj, nl, start, |n| names_potential(prj, nl, n)));
+    let potential = own(start).or_else(|| passed_name(prj, nl, start, |n| names_potential(prj, nl, n), false));
     let name = potential.clone().unwrap_or_default();
     let root = prj.potential_root(&name).to_string();
     let mut out = Tracked { signal: if root == name { String::new() } else { name }, potential: root, ..Default::default() };
@@ -670,7 +695,7 @@ pub fn tree(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<PotentialNode> {
         let Some(&at) = net.wires.first().and_then(|w| nl.wire_net.get(&w.1)) else { continue };
         let named = |n: usize| names_potential(prj, nl, n);
         let name = names.entry(at).or_insert_with(|| {
-            if named(at) { Some((nl.nets[at].name.clone(), true)) } else { passed_name(prj, nl, at, named).map(|n| (n, false)) }
+            if named(at) { Some((nl.nets[at].name.clone(), true)) } else { passed_name(prj, nl, at, named, false).map(|n| (n, false)) }
         });
         let Some((name, own)) = name else { continue };
         let node = signals.entry(name.clone()).or_insert_with(|| SignalNode { at: Places { name: name.clone(), ..Default::default() }, nets: Vec::new() });
