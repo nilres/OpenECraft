@@ -1400,7 +1400,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	프로젝트 내
 In the structure of the current page	현재 페이지의 구조로
 Include manually set numbers	수동으로 설정한 번호 포함
-Incoming point	들어오는 점
 Increment	증분
 Index	인덱스
 Indices	인덱스
@@ -3052,7 +3051,6 @@ Test connection	연결 테스트
 Test joints	시험 단자
 Text contrast	텍스트 대비
 Text height	문자 높이
-Text of a line	한 줄의 텍스트
 Text of the heading or of the sums	제목 또는 합계의 텍스트
 Text offset	텍스트 오프셋
 Text size	텍스트 크기

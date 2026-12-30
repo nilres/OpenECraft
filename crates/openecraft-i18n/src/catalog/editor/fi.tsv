@@ -2128,7 +2128,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	Projektissa
 In the structure of the current page	Nykyisen sivun rakenteessa
 Include manually set numbers	Sisällytä manuaalisesti asetetut numerot
-Incoming point	Tuleva piste
 Increment	Askel
 Index	Indeksi
 Index in file	Indeksi tiedostossa
@@ -4578,7 +4577,6 @@ Text height	Tekstin korkeus
 Text mode	Tekstitila
 Text mode works in the front view of an enclosure and in the floor plan of a room	Tekstitila toimii kotelon etunäkymässä ja tilan pohjapiirroksessa
 Text mode: click a symbol or a wire to frame its texts, click a text to drag, turn or format it · Ctrl+click adds · Tab steps through the texts · Esc or {} ends text mode	Tekstitila: napsauta symbolia tai johdinta kehystääksesi sen tekstit, napsauta tekstiä vetääksesi, kääntääksesi tai muotoillaksesi sitä · Ctrl+napsautus lisää · Tab käy tekstit läpi · Esc tai {} lopettaa tekstitilan
-Text of a line	Rivin teksti
 Text of the heading or of the sums	Otsikon tai summien teksti
 Text offset	Tekstin siirtymä
 Text size	Tekstin koko

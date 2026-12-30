@@ -1399,7 +1399,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	项目中
 In the structure of the current page	在当前页的结构中
 Include manually set numbers	包括手动设置的编号
-Incoming point	进入点
 Increment	步长
 Index	索引
 Indices	索引
@@ -3049,7 +3048,6 @@ Test connection	测试连接
 Test joints	测试接头
 Text contrast	文字对比度
 Text height	文字高度
-Text of a line	一行的文本
 Text of the heading or of the sums	标题或总和的文本
 Text offset	文本偏移
 Text size	文本大小

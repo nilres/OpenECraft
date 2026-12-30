@@ -1442,7 +1442,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	У проєкті
 In the structure of the current page	У структурі поточної сторінки
 Include manually set numbers	Враховувати вручну задані номери
-Incoming point	Вхідна точка
 Increment	Крок переміщення
 Index	Індекс
 Indices	Індекси
@@ -3159,7 +3158,6 @@ Test connection	Перевірити підключення
 Test joints	Контрольні з'єднання
 Text contrast	Контраст тексту
 Text height	Висота тексту
-Text of a line	Текст рядка
 Text of the heading or of the sums	Текст заголовка або сум
 Text offset	Зміщення тексту
 Text size	Розмір тексту
