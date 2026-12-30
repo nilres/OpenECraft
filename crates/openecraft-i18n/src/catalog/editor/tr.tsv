@@ -749,7 +749,7 @@ Cut length step	Kesim uzunluğu adımı
 Cut length step cables	Kesim uzunluğu adımı kablolar
 Cut length step tubes	Kesim uzunluğu adımı tüpler
 Cut length step wires	Kesim uzunluğu adımı teller
-Cutout {} × {} mm	Kesim {} × {} mm
+Cutout {}	Kesim {}
 Cutting allowance per end	Uç başına kesme payı
 Cycle time	Çevrim süresi
 DC leads	DC kabloları
@@ -878,6 +878,9 @@ Diameter of the rod	Çubuğun çapı
 Dictionary for translators: one column per language	Çevirmenler için sözlük: dil başına bir sütun
 Digits	Basamak
 Dimension	Ölçü
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Gösterilen yüzeyin iki noktası arasındaki yüksekliği ölçülendirir: ikisine, sonra çizginin yerine tıklayın; bir öğenin noktasındaki uç onu izler
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Gösterilen yüzeyin iki noktası arasındaki düz uzaklığı ölçülendirir: ikisine, sonra çizginin yerine tıklayın; bir öğenin noktasındaki uç onu izler
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Gösterilen yüzeyin iki noktası arasındaki genişliği ölçülendirir: ikisine, sonra çizginin yerine tıklayın; bir öğenin noktasındaki uç onu izler
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Yönlü T parçası: üç telin birleştiği yerde bağlantının iki telinin çıktığı cihazı ve hedeflerinin sırasını belirler
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Yönlü kesişme: orada kesişen iki teli bağlar; çizgisinin her ucu önce düz, sonra enine bağlanır
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Grid kuzeyinin yönü, üstten bakıldığında tesisin arkasından (-z) saat yönünün tersine
@@ -891,6 +894,7 @@ Distance	Mesafe
 Distance from devices, rails and busbars	Cihazlara, raylara ve baralara olan mesafe
 Distance in mm	Mesafe (mm)
 Distance of signals and fluids from power	Sinyallerin ve akışkanların güç hatlarına olan mesafesi
+Distance of the line	Çizginin uzaklığı
 Distance of the opening from the left end of the wall, seen from inside the room	Açıklığın, odanın içinden bakıldığında duvarın sol ucuna uzaklığı
 Distance of the points	Noktaların aralığı
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Sacın paralel olduğu yüzeye uzaklığı: bir plakanın mesafe parçalarının uzunluğu
@@ -1568,6 +1572,7 @@ Length inside an enclosure	Pano içi uzunluk
 Length of a shield pigtail where there is no shield clamp	Ekran kelepçesi olmayan yerlerde ekran pigtail uzunluğu
 Length of the rod	Kazığın uzunluğu
 Length of wires that are not routed in the panel layout	Pano yerleşiminde yönlendirilmemiş tellerin uzunluğu
+Length {}	Uzunluk {}
 Length {} mm	Uzunluk {} mm
 Let AI agents use the open project	Yapay zeka ajanlarının açık projeyi kullanmasına izin ver
 Let go	Serbest bırak
@@ -2243,7 +2248,7 @@ Pin-out	Pin dizilimi
 Pinned at the project's revision	Projenin revizyonuna sabitlendi
 Pipe run	Boru güzergâhı
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Odanın duvarında, tavanında veya zemininde, hortumların, boruların ve boru hatlarının boyunca döşendiği boru güzergâhı: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
-Pipe run {} mm – double-click or Enter to finish	Boru güzergâhı {} mm – bitirmek için çift tıklayın veya Enter'a basın
+Pipe run {} – double-click or Enter to finish	Boru güzergâhı {} – bitirmek için çift tıklayın veya Enter'a basın
 Piston speed: {} m/s	Piston hızı: {} m/s
 Pitch	Eğim
 Pitch X / Y	Aralık X / Y
@@ -2635,7 +2640,7 @@ Route wires in 3D	Telleri 3D olarak yönlendir
 Routed in {}: {} m, {} bends	{} içinde yönlendirildi: {} m, {} büküm
 Routing around symbols	Sembollerin etrafından yönlendirme
 Routing path	Yönlendirme yolu
-Routing path {} mm – double-click or Enter to finish	Yönlendirme yolu {} mm – bitirmek için çift tıklayın veya Enter'a basın
+Routing path {} – double-click or Enter to finish	Yönlendirme yolu {} – bitirmek için çift tıklayın veya Enter'a basın
 Routing paths	Yönlendirme yolları
 Routing the cables and wires again… the routes shown are from before the last change	Kablolar ve teller yeniden güzergahlanıyor… gösterilen güzergahlar son değişiklikten öncesine ait
 Row	Satır
@@ -3508,6 +3513,8 @@ Undo list	Geri alma listesi
 Undo {} steps	{} adımı geri al
 Unexpected answer of the service: {}	Hizmetten beklenmeyen yanıt: {}
 Ungroup	Gruplamayı kaldır
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	2B görünümlerde ve montaj yerleşimi sayfalarında gösterilen ölçülerin birimleri, tüm panolar için; ölçüler mm olarak girilir
+Units of the layout	Yerleşimin birimleri
 Unknown connection	Bilinmeyen bağlantı
 Unknown harness	Bilinmeyen kablo demeti
 Unlock all	Tümünün kilidini aç
@@ -3594,6 +3601,7 @@ Wall {}, {}	Duvar {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Duvar {}, {} m: taşımak için sürükleyin, donatmak için çift tıklayarak gösterin
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Duvar {}, {} m: duvar görünümünde gösterilen duvar (vurgulu); taşımak için sürükleyin
 Wall {}, {}, to another room	Duvar {}, {}, başka bir odaya
+Wall {}: moved by {}	Duvar {}: {} taşındı
 Wall-mounted part	Duvara monte parça
 Walls	Duvarlar
 Walls and ceiling	Duvarlar ve tavan
@@ -3706,7 +3714,7 @@ Writes the saved workspaces to a file for another computer	Kaydedilen çalışma
 Writing the cache of the project folder	Proje klasörünün önbelleği yazılıyor
 Writing…	Yazıyor…
 X axis	X ekseni
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Y ekseni
 YYYY-MM-DD	YYYY-AA-GG
 Year	Yıl
@@ -3834,6 +3842,7 @@ vertical	dikey
 with bus cables	bus kablolarıyla
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	temel noktadan x y · son noktadan @dx dy veya @uzunluk<açı · sayfada !x y (her zaman mm, ızgara biriminde de; saat yönünün tersine derece) · Boş alanda Enter şekli bitirir
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   referans noktasının {} m doğusu, {} m kuzeyi
 {}  (door)	{}  (kapı)
 {}  (free)	{}  (boş)
@@ -4127,6 +4136,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} adres değiştirildi
 {}: {} changes in the open project (not saved yet)	{}: açık projede {} değişiklik (henüz kaydedilmedi)
 {}: {} changes saved	{}: {} değişiklik kaydedildi
+{}: {} east, {} north, {}° from north	{}: {} doğu, {} kuzey, kuzeyden {}°
 {}: {} holes, {} cutouts	{}: {} delik, {} kesim
 {}: {} is on	{}: {} açık
 {}: {} slots, ports {}	{}: {} slot, portlar {}

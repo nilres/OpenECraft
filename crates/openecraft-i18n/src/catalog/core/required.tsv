@@ -1387,6 +1387,8 @@ In production	In Fertigung	En production	En producción
 In the ceiling, along the walls	In der Decke, entlang der Wände	Dans le plafond, le long des murs	En el techo, a lo largo de las paredes
 In the floor, along the walls	Im Fußboden, entlang der Wände	Dans le sol, le long des murs	En el suelo, a lo largo de las paredes
 InA (A)	InA (A)	InA (A)	InA (A)
+Inches, decimal	Zoll, dezimal	Pouces, décimaux	Pulgadas, decimales
+Inches, fractions	Zoll, Brüche	Pouces, fractions	Pulgadas, fracciones
 Incoming	Einspeisung	Arrivée	Entrada
 Incoming supply	Einspeisung	Arrivée	Acometida
 Indicator lamp	Meldeleuchte	Voyant lumineux	Piloto luminoso
@@ -1526,6 +1528,7 @@ Kilovolt-ampere	Kilovoltampere	Kilovoltampère	Kilovoltiamperio
 Kilowatt	Kilowatt	Kilowatt	Kilovatio
 Kilowatt-hour	Kilowattstunde	Kilowattheure	Kilovatio-hora
 Kitchen	Küche	Cuisine	Cocina
+L = {}	L = {}	L = {}	L = {}
 L = {} mm	L = {} mm	L = {} mm	L = {} mm
 LED	LED	LED	LED
 Labeling scheme (default: the scheme selected in the project)	Beschriftungsschema (Standard: das im Projekt gewählte Schema)	Schéma de repérage (par défaut : le schéma choisi dans le projet)	Esquema de marcado (por defecto: el esquema elegido en el proyecto)
@@ -1729,6 +1732,7 @@ Meters, current transformers and drives in the main circuit	Messgeräte, Stromwa
 Metric horsepower	Pferdestärke (metrisch)	Cheval-vapeur (métrique)	Caballo de vapor (métrico)
 Milliampere	Milliampere	Milliampère	Miliamperio
 Millibar	Millibar	Millibar	Milibar
+Millimetres	Millimeter	Millimètres	Milímetros
 Millisecond	Millisekunde	Milliseconde	Milisegundo
 Millivolt	Millivolt	Millivolt	Milivoltio
 Minimum	Minimum	Minimum	Mínimo
@@ -4647,6 +4651,7 @@ yellow	gelb	jaune	amarillo
 {} {}: the stretch to its end goes a long way round: on the short one the bend at its control point has no room for the bend radius of {} mm. Move the control point or add one.	{} {}: Das Teilstück bis zum Ende macht einen Umweg: Auf dem kurzen Weg hat der Bogen an seinem Stützpunkt keinen Platz für den Biegeradius von {} mm. Verschieben Sie den Stützpunkt oder fügen Sie einen hinzu.	{} {} : le tronçon jusqu'à la fin fait un détour : sur le chemin court, la courbure à son point de passage n'a pas la place pour le rayon de courbure de {} mm. Déplacez le point de passage ou ajoutez-en un.	{} {}: el tramo hasta el final da un rodeo: en el camino corto, la curva de su punto de paso no tiene sitio para el radio de curvatura de {} mm. Mueva el punto de paso o añada uno.
 {} × RDF {} = {}	{} × RDF {} = {}	{} × RDF {} = {}	{} × RDF {} = {}
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: im Übersichtsschaltplan verbunden, aber nicht im Stromlaufplan	{} – {} : reliés dans le schéma unifilaire mais pas dans le schéma développé	{} – {}: conectados en el esquema unifilar pero no en el esquema desarrollado
+{}, L = {}	{}, L = {}	{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-Tracker {}: seine Strings unterscheiden sich in der Spannung ({} V und {} V)	{}, tracker MPP {} : ses chaînes diffèrent en tension ({} V et {} V)	{}, seguidor MPP {}: sus strings difieren en tensión ({} V y {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-Tracker {}: die Strings liefern {} A, mehr als die {} A, die er nutzt (die Leistung wird begrenzt)	{}, tracker MPP {} : les chaînes fournissent {} A, plus que les {} A qu'il utilise (la puissance est limitée)	{}, seguidor MPP {}: los strings entregan {} A, más que los {} A que usa (la potencia se limita)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-Tracker {}: die Strings erreichen einen Kurzschlussstrom von {} A, mehr als die {} A, die er verträgt	{}, tracker MPP {} : les chaînes atteignent un courant de court-circuit de {} A, plus que les {} A qu'il supporte	{}, seguidor MPP {}: los strings alcanzan una corriente de cortocircuito de {} A, más que los {} A que admite

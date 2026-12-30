@@ -962,6 +962,8 @@ In engineering	In engineering
 In production	In productie
 In the ceiling, along the walls	In het plafond, langs de wanden
 In the floor, along the walls	In de vloer, langs de wanden
+Inches, decimal	Inch, decimaal
+Inches, fractions	Inch, breuken
 Incoming supply	Voeding
 Indicator lamp	Signaallamp
 Indicator lamp HL (GB)	Signaallamp HL (GB)
@@ -1066,6 +1068,7 @@ Kilovolt-ampere	Kilovoltampère
 Kilowatt	Kilowatt
 Kilowatt-hour	Kilowattuur
 Kitchen	Keuken
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Markeringsschema (standaard: het in het project geselecteerde schema)
 Labeling scheme {} comes from standard {}, further down the list than {}	Markeringsschema {} komt uit norm {}, verder omlaag in de lijst dan {}
@@ -1224,6 +1227,7 @@ Meters, current transformers and drives in the main circuit	Meetinstrumenten, st
 Metric horsepower	Paardenkracht (metrisch)
 Milliampere	Milliampère
 Millibar	Millibar
+Millimetres	Millimeter
 Millisecond	Milliseconde
 Millivolt	Millivolt
 Minimum	Minimum
@@ -2980,6 +2984,7 @@ yellow	geel
 {} {}: bends closer than the bend radius ({} mm)	{} {}: bochten krapper dan de buigradius ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: zijn steunpunten laten geen ruimte om met zijn radius van {} mm te buigen. Het wordt gelegd zonder zijn steunpunten; zet ze verder uit elkaar.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: verbonden in het eenlijnschema, maar niet in het schema
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-tracker {}: zijn strings verschillen in spanning ({} V en {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-tracker {}: de strings leveren {} A, meer dan de {} A die hij gebruikt (het vermogen wordt begrensd)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-tracker {}: de strings bereiken een kortsluitstroom van {} A, meer dan de {} A die hij verdraagt
