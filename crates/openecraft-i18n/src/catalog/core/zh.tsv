@@ -2328,6 +2328,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	工作�
 The year of weather does not hold the 8760 hours of a year	气象年不含一年的 8760 小时
 There is no element at place {}	位置 {} 没有元素
 There is no mounting rail on the face of the device	设备所在面上没有安装导轨
+There is no write access to the folder {}	没有文件夹 {} 的写入权限
 Thermal overload relay	热过载继电器
 Thermal overload relay 1-pole	热过载继电器，1 极
 Thermal overload relay 2-pole	热过载继电器，2 极

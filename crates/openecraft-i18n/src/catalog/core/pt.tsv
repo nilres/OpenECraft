@@ -2462,6 +2462,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	O plano 
 The year of weather does not hold the 8760 hours of a year	O ano de clima não contém as 8760 horas de um ano
 There is no element at place {}	Não há elemento na posição {}
 There is no mounting rail on the face of the device	Não há trilho de montagem na face do dispositivo
+There is no write access to the folder {}	Não há acesso de gravação à pasta {}
 Thermal overload relay	Relé térmico de sobrecarga
 Thermal overload relay 1-pole	Relé de sobrecarga térmico unipolar
 Thermal overload relay 2-pole	Relé de sobrecarga térmico bipolar

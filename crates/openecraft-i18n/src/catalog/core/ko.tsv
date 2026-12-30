@@ -2335,6 +2335,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	작업�
 The year of weather does not hold the 8760 hours of a year	연간 기상에 한 해 8760시간이 모두 있지 않습니다
 There is no element at place {}	위치 {}에 요소가 없습니다
 There is no mounting rail on the face of the device	기기의 면에 장착 레일이 없습니다
+There is no write access to the folder {}	폴더 {}에 대한 쓰기 권한이 없습니다
 Thermal overload relay	열동형 과부하 계전기
 Thermal overload relay 1-pole	열동형 과부하 릴레이 1극
 Thermal overload relay 2-pole	열동형 과부하 릴레이 2극

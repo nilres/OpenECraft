@@ -2026,6 +2026,7 @@ Open a specific project	Otwórz określony projekt
 Open and save shared projects, lock pages	Otwieraj i zapisuj projekty współdzielone, blokuj strony
 Open archive…	Otwórz archiwum…
 Open arrow	Strzałka otwarta
+Open as copy	Otwórz jako kopię
 Open as project	Otwórz jako projekt
 Open cable ducts	Otwórz korytka kablowe
 Open demo project	Otwórz projekt demonstracyjny
@@ -2073,6 +2074,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} jest pomijany
 OpenECraft {} is up to date	OpenECraft {} jest aktualny
 Opened {}	Otwarto {}
+Opened {} as a copy: Save asks where to put the project	Otwarto {} jako kopię: Zapisz zapyta, gdzie umieścić projekt
 Opened {} from Vault (version {})	Otwarto {} z Vault (wersja {})
 Opened {} from the project server	Otwarto {} z serwera projektów
 Opening angle of the door in the 3D view	Kąt otwarcia drzwi w widoku 3D
@@ -3680,6 +3682,7 @@ Y axis	Oś Y
 YYYY-MM-DD	RRRR-MM-DD
 Year	Rok
 Year of weather of {} read	Odczytano rok pogodowy dla {}
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Możesz otworzyć go jako kopię: oryginał pozostanie bez zmian, a Zapisz zapyta, gdzie umieścić projekt.
 You may only view this project.	Możesz tylko wyświetlać ten projekt.
 You may only view {}: nothing can be copied into it.	Możesz tylko wyświetlać {}: nie można do niego nic skopiować.
 You may review this project: comments, markup and approvals, no other changes.	Możesz recenzować ten projekt: komentarze, adnotacje i zatwierdzenia, bez innych zmian.
@@ -3871,6 +3874,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	Kable: {}
 {} cables, {} %	Kable: {}, {} %
 {} cannot be repaired from its backup.	Nie można naprawić {} z kopii zapasowej.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	Nie można przekonwertować {} w jego miejscu, ponieważ nie można zachować obok oryginału: {}.
 {} catalog parts added	Dodano artykuły katalogowe: {}
 {} cells changed	Zmienione komórki: {}
 {} cells changed, {} problems: {}	Zmienione komórki: {}, problemy: {}: {}
@@ -3949,6 +3953,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} nie ma w obrazie dysku
 {} is not in the parts database yet: import it, then drag it here	{} nie ma jeszcze w bazie części: zaimportuj go, a potem przeciągnij tutaj
 {} is not made for wall mounting: place it on a mounting rail	{} nie jest przeznaczony do montażu naściennego: umieść go na szynie
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} nie zostanie nadpisany, ponieważ nie można zachować obok oryginału: {}. Zapisz projekt w innym miejscu za pomocą Zapisz jako
 {} is set off by hand; the next click lets it go	{} ustawiono ręcznie na wył.; następne kliknięcie zwalnia
 {} is set on by hand; the next click lets it go	{} ustawiono ręcznie na wł.; następne kliknięcie zwalnia
 {} items copied	Skopiowane elementy: {}
@@ -4056,7 +4061,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	Ostrzeżenia: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	W międzyczasie {} zmieniono na serwerze projektów. Twoje wpisy zostały zachowane; utwórz kopię ponownie, aby skopiować aktualnie zapisany stan.
 {} was imported into the parts database; its page no longer exists	{} zaimportowano do bazy danych artykułów; jego strona już nie istnieje
-{} was not opened: the original could not be kept.	Nie otwarto {}: nie udało się zachować oryginału.
 {} was repaired. The files as they were: {}	Naprawiono {}. Pliki w poprzednim stanie: {}
 {} was taken there and is now {}.	{} było tam już zajęte i teraz to {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} zapisano bez zmian wprowadzonych przez inny program, a projekt pozostaje tam, gdzie był: {}

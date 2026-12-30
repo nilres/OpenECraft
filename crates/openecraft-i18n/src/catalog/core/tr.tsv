@@ -2466,6 +2466,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	Çalış
 The year of weather does not hold the 8760 hours of a year	Hava durumu yılı bir yılın 8760 saatini içermiyor
 There is no element at place {}	{} konumunda öğe yok
 There is no mounting rail on the face of the device	Cihazın yüzeyinde montaj rayı yok
+There is no write access to the folder {}	{} klasörüne yazma erişimi yok
 Thermal overload relay	Termik aşırı yük rölesi
 Thermal overload relay 1-pole	Termik aşırı yük rölesi 1 kutuplu
 Thermal overload relay 2-pole	Termik aşırı yük rölesi 2 kutuplu
