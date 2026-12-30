@@ -1185,7 +1185,7 @@ impl<'a> Search<'a> {
 pub(super) fn beyond(prj: &Project, s: &SymbolInst, p: PinRef) -> Vec<PinRef> {
     let changeover = prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Aux(ContactKind::Changeover));
     let joined = changeover || matches!(kind_of(prj, s), Some(FnKind::Changeover | FnKind::Sensor | FnKind::SensorNc));
-    match partner_pin(s, p.pin).filter(|_| !joined && s.pins.len() > 2) {
+    match partner_pin(prj, s, p.pin).filter(|_| !joined && s.pins.len() > 2) {
         Some(pin) => vec![PinRef { pin, ..p }],
         None => others(s, p).collect(),
     }

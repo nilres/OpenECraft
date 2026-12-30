@@ -230,7 +230,11 @@ Linien, Bögen, Kreisen, Polylinien, Splines, Blockreferenzen, gefüllten Fläch
 einem ausgeblendeten Layer liegt, entfällt. Enthält die Datei mehrere Ansichten (die Zeichnung, ihre
 Layouts, ihre Blöcke), wählt *Ansicht der Zeichnung* nach dem Import eine davon. *Um 90° drehen* dreht die
 Frontansicht. Eine Zeichnung mit anderer Größe als die Montagedaten wird auf diese gestreckt;
-*Auf die Breite des Artikels skalieren* ist für eine Zeichnung in einer anderen Einheit.
+*Auf die Breite des Artikels skalieren* ist für eine Zeichnung in einer anderen Einheit. Für einen
+Artikel mit 3D-Modell und ohne eigene Frontansicht zeichnet *Aus dem 3D-Modell erzeugen* die
+Frontansicht: die von vorn sichtbaren Kanten, Umrisse und Farbgrenzen des Modells, ohne die Linien
+zwischen den Facetten einer runden Fläche. Ein später gedrehtes 3D-Modell braucht eine neue: die
+Frontansicht entfernen und erneut erzeugen.
 
 **3D-Modell**:
 

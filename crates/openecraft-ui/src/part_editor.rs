@@ -11,7 +11,7 @@ use crate::view_cube::{Action, ViewCube};
 use openecraft_parts::vec3::{cross, dot, norm, quarter_turn, sub, view_from, Orbit};
 use openecraft_parts::{
     AccessoryList, default_connection_points, distinct_values, parse_mesh, parse_photometry, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionTemplate, Grouping,
-    CategoryOrder, Component, Cutout, Discrepancy, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
+    CategoryOrder, Component, Cutout, Discrepancy, LinkKind, Mesh3d, Model2d, MountingData, NoFrontView, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
 };
 use crate::portal::{group_text, stored_group};
 use openecraft_parts::portal::{Attachment, Lifecycle};
@@ -154,11 +154,14 @@ pub struct EditorState {
     pub edit_symbol: Option<String>,
     /// The views of the front view file read last ([`EditorState::offer_views`]).
     pub views: Option<OfferedViews>,
+    /// The part whose 3D model gave no front view, and why.
+    pub no_front: Option<(String, NoFrontView)>,
 }
 
 impl EditorState {
     /// Offers the views of `model`, which is assigned to the part `number`, on its Graphics tab.
     pub fn offer_views(&mut self, number: &str, model: &Model) {
+        self.no_front = None;
         if let Model::Front2d(read) = model {
             self.views = (read.views.len() > 1).then(|| OfferedViews { part: number.to_string(), views: read.views.clone(), chosen: 0 });
         }
@@ -175,7 +178,7 @@ impl EditorState {
 
 impl Default for EditorState {
     fn default() -> Self {
-        EditorState { tab: PartTab::General, model_scale: 25.4, point: None, front_view: None, read_only: false, variant_view: None, symbols: None, edit_symbol: None, views: None }
+        EditorState { tab: PartTab::General, model_scale: 25.4, point: None, front_view: None, read_only: false, variant_view: None, symbols: None, edit_symbol: None, views: None, no_front: None }
     }
 }
 
@@ -1538,16 +1541,35 @@ fn front_view_controls(ui: &mut egui::Ui, part: &mut Part, offered: Option<&mut 
     });
 }
 
+/// Draws the 2D front view of a part without one from its 3D model.
+fn front_view_from_model(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) {
+    let (None, Some(mesh)) = (&part.model_2d, &part.model_3d) else { return };
+    if ui.button(tr("Create from the 3D model")).on_hover_text(tr("Draws the edges of the 3D model that are visible from the front")).clicked() {
+        state.views = None;
+        state.no_front = None;
+        match openecraft_parts::front_view(mesh) {
+            Ok(front) => part.model_2d = Some(front.into()),
+            Err(why) => state.no_front = Some((part.number.clone(), why)),
+        }
+    }
+    if let Some((_, why)) = state.no_front.as_ref().filter(|(number, _)| *number == part.number) {
+        let text = match why {
+            NoFrontView::Empty => tr("The 3D model has no surface that is visible from the front."),
+            NoFrontView::TooFine => tr("The 3D model has too many edges for a drawing."),
+        };
+        ui.colored_label(Color32::from_rgb(220, 140, 0), text);
+    }
+}
+
 /// 2D front view and 3D model of a part.
 fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) -> Option<ModelKind> {
-    let (model_scale, front_view) = (&mut state.model_scale, state.front_view.as_ref());
     let mut request = picture_section(ui, part);
     ui.separator();
     ui.weak(tr("The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth)."));
     ui.add_space(4.0);
     ui.label(RichText::new(tr("2D front view")).strong());
     ui.horizontal(|ui| {
-        let front = front_view_of(part, front_view);
+        let front = front_view_of(part, state.front_view.as_ref());
         model_2d_preview(ui, front.as_deref(), vec2(180.0, 140.0));
         ui.vertical(|ui| {
             match (&part.model_2d, &front) {
@@ -1558,6 +1580,7 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) -> 
             if ui.button(tr("Import SVG / DXF…")).clicked() {
                 request = Some(ModelKind::Front2d);
             }
+            front_view_from_model(ui, part, state);
             if part.model_2d.is_some() && icons::text_button(ui, Icon::Delete, tr("Remove")).clicked() {
                 part.model_2d = None;
             }
@@ -1601,9 +1624,9 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) -> 
             }
             ui.separator();
             ui.label(tr("Scale ×"));
-            ui.add(egui::DragValue::new(model_scale).speed(0.01).range(0.001..=10000.0).clamp_existing_to_range(false));
+            ui.add(egui::DragValue::new(&mut state.model_scale).speed(0.01).range(0.001..=10000.0).clamp_existing_to_range(false));
             if ui.button(tr("Apply")).on_hover_text(tr("e.g. 25.4 for models in inch, 1000 for models in metres")).clicked() {
-                m.make_mut().scale(*model_scale);
+                m.make_mut().scale(state.model_scale);
             }
         });
         let s = m.size();
