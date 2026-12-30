@@ -149,3 +149,23 @@ fn count_fed(prj: &Project, nl: &Netlist) -> usize {
     fed_at_even(prj, nl);
     STEPS.with(Cell::get) - before
 }
+
+/// Which point of a supply is its output is told by its symbol, also by a copy of it in the project.
+#[test]
+fn copied_supplies_have_the_outputs_of_the_ones_they_are_copies_of() {
+    let mut prj = Project::new_default();
+    let mut other = Vec::new();
+    for d in crate::symbols::library().iter().filter(|d| crate::parts::kind_of_symbol(d.key) == Some(FnKind::PowerSupply)) {
+        let copy = crate::symlib::from_def(d, &prj.symbols);
+        let key = copy.key.clone();
+        prj.symbols.push(copy);
+        let outputs = |key: &str| {
+            let s = SymbolInst { id: 1, sym: key.into(), pins: d.pins.iter().map(|p| p.label.to_string()).collect(), ..Default::default() };
+            (0..s.pins.len()).filter(|&i| super::supply_output(&prj, &s, i)).collect::<Vec<_>>()
+        };
+        if outputs(d.key) != outputs(&key) {
+            other.push(d.key);
+        }
+    }
+    assert!(other.is_empty(), "{other:?}");
+}

@@ -837,6 +837,7 @@ Resistor	Vastus
 Resolution	Erottelukyky
 Resolution of the scan in dots per inch	Skannauksen tarkkuus pisteinä tuumaa kohden (DPI)
 Responsible for the content	Sisällöstä vastaa
+Restore	Palauta
 Result	Tulos
 Reviewer	Tarkastaja
 Revision	Revisio
@@ -1023,6 +1024,7 @@ The symbol is placed in the project	Symbolia käytetään projektissa
 The template has no parameter {}	Mallissa ei ole parametria {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli
 Thermal	Lämpö
+This cannot be undone.	Tätä ei voi kumota.
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tämä sivu ei aseta evästeitä, ei käytä seurantaa eikä lataa mitään muilta palvelimilta.
 This text cannot be typed into	Tähän tekstiin ei voi kirjoittaa
 Thyristor, triac, transistor	Tyristori, triac, transistori

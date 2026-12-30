@@ -180,7 +180,11 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Ältere Artikel mit diesen Werten als Zeilen `Key: value` in den technischen Daten
   funktionieren weiterhin; Importe und der mitgelieferte Katalog verschieben solche
   Zeilen in die typisierten Felder, der Artikeleditor bietet es für vorhandene Artikel
-  an.
+  an. Abstände darin und die `Stock length` von Kanälen, Schienen und Sammelschienen können in mm, cm, m, km, in
+  oder ft angegeben werden (`Stock length: 2 m`); eine Zahl ohne Einheit gilt in mm.
+  Die Verlustleistung wird in W, kW oder mW gelesen, `Plate load` und `Door load` eines Gehäuses in kg, g, t, lb, N
+  oder kN, `Max temperature` und `Operating temperature` eines Geräts in °C, °F oder K (ohne Einheit W, kg und °C).
+  Ein Wert in einer anderen Einheit gilt als fehlend; die Aufbauprüfungen nennen eine Last, die sie nicht lesen können.
 - **Montagepunkte und Platzierungsflächen** des Herstellers (Registerkarte *Montage*, *Montagepunkte*;
   CSV-Spalte `Mounting points`): `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. Ein `handle` ist ein
   Anfasspunkt, an dem der Artikel gehalten wird, ein `receiver` ein Montagepunkt, der den Anfasspunkt eines anderen
@@ -488,10 +492,29 @@ im Ordner `_`. Die Datei des Artikels ist `<prefix>/<rest>.json` unter dem Artik
 geschrieben und fasst höchstens 16 ASCII-Zeichen, sodass `sie.x` und `SIE.y` den Ordner
 `SIE` teilen. Gelesen wird die Nummer aus der Datei, nie aus ihrem Namen.
 
-Das Herstellerfeld eines Artikels aus einer EPLAN-Artikeldatei wird als EPLAN-Herstellercode
-geschrieben (`SIE` für Siemens). `MANUFACTURERS` und `ALIASES` in
-`crates/openecraft-parts/src/tidy.rs` halten diese Codes, die Namen, die die Suche findet,
-und andere Schreibweisen, die zum Code werden (`Moeller` und `Eaton` werden `MOE`). Ein
+EPLAN-Dateien geben Hersteller und Lieferant eines Artikels als Code an (`SIE`). Der Import
+schreibt den Namen eines bekannten Codes (`Siemens`), wie ihn die mitgelieferten Kataloge
+haben; ein unbekannter bleibt, wie er ist. Der Export nach EPLAN schreibt wieder den Code.
+Artikel, die eine frühere Version mit einem Code gespeichert hat, behalten ihn: Filter,
+Sortierung und der Artikelserver behandeln Code und Namen als einen Hersteller und zeigen
+den Namen, und die Suche findet einen Artikel über beide. `MANUFACTURERS` und `ALIASES` in
+`crates/openecraft-parts/src/tidy.rs` halten die eingebauten Codes, die Namen und andere
+Schreibweisen, die ein Import erkennt (`Moeller` und `Eaton` sind `MOE`).
+
+*Hersteller* in der Artikelverwaltung öffnet die Liste der Kurznamen (`SIE`) und Langnamen
+(`Siemens`), die auch für den Lieferanten gilt. Sie beginnt mit den eingebauten Codes;
+Einträge lassen sich hinzufügen, ändern und löschen, und *Eingebaute Einträge
+wiederherstellen* verwirft diese Änderungen. Ein Kurzname gehört zu einem Eintrag, ohne
+Rücksicht auf Groß- und Kleinschreibung. Der Import von Artikeldateien, der Export nach
+EPLAN, die Filter, die Suche und die Artikelbäume des Editors folgen der Liste; Artikel
+bleiben, wie sie gespeichert sind. Ein eingebauter Name, der nur anders geschrieben wurde
+(`Siemens AG`), gilt weiter für die als `Siemens` gespeicherten Artikel. Die Liste gehört
+zur Artikeldatenbank: Der Artikelordner hält die Änderungen in `manufacturers.json`
+(`{ "ACME": "Acme Controls", "GE": null }`, `null` für einen gelöschten Eintrag), sodass
+spätere eingebaute Codes dazukommen. Der Artikelserver, seine Rechte, die Befehlszeile und
+der Import von EPLAN-Projekten verwenden die eingebauten Codes.
+
+Ein
 BMEcat-Import baut eine neue Nummer aus dem ersten Wort des Hersteller- oder
 Lieferantennamens, nur ASCII-Buchstaben und Ziffern, in Großbuchstaben
 (`Phoenix Contact GmbH` ergibt `PHOENIX.2904600`). Ein Katalog, der zum Repository
@@ -520,7 +543,7 @@ beigetragen wird, verwendet das beanspruchte Präfix des Herstellers.
 | `GE` | General Electric |
 | `HELU` | Helukabel |
 | `ISK` | Iskra |
-| `JAN` | Janitza electronics |
+| `JAN` | Janitza |
 | `JFC` | Jinfeng Cable |
 | `KLM` | Klemsan |
 | `LAPP` | Lapp Kabel |
@@ -571,6 +594,7 @@ beigetragen wird, verwendet das beanspruchte Präfix des Herstellers.
 | Stahl | `STA` |
 | Lapp | `LAPP` |
 | Iskra MIS | `ISK` |
+| Janitza electronics | `JAN` |
 
 Die mitgelieferten Kataloge (`crates/openecraft-parts/catalogs/`) verwenden diese Präfixe
 in ihren Artikelnummern: `ABB`, `BECK`, `COSMO`, `DEH`, `GIRA`, `HAG`, `JAN`, `JINKO`,
