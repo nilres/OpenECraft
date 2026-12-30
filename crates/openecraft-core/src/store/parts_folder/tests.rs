@@ -692,6 +692,7 @@ fn a_variant_with_whole_numbers_in_its_symbols_stays_in_the_file_of_its_base() {
     let (fs, dir) = folder(&[base, variant]);
     assert!(!fs.exists(&dir.join("parts/ACME/K1-V2.json")));
     assert_eq!(read(&fs, dir).len(), 2);
+}
 
 #[test]
 fn the_copies_of_symbols_go_with_the_part_into_the_folder_and_from_there_into_another_project() {
