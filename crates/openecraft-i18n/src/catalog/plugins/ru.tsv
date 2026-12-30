@@ -316,6 +316,7 @@ Device tag: the accessories that can still be added to its parts	Обознач�
 Device tags (text)	Обозначения устройств (текст)
 Device tags of the members in slot order, separated by commas or blanks	Обозначения устройств участников в порядке мест через запятую или пробел
 Device {} already exists; with merge, {} joins it	Устройство {} уже существует; с merge {} объединяется с ним
+Device {} is not numbered: it is on a released page or not among the devices to number	Устройство {} не нумеруется: оно на выпущенном листе или не входит в число нумеруемых устройств
 Devices with parts that are phased out or discontinued, and their change to the successors	Устройства с изделиями, снимаемыми или снятыми с производства, и их перевод на преемников
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Устройства, провода, потенциалы, кабели, клеммные колодки, ПЛК, шкаф, гидропневматика, электрические расчёты, структура и переводы
 Diameter in mm	Диаметр в мм
@@ -945,6 +946,7 @@ Observer: its id as list_lighting shows it	Наблюдатель: его id, к
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Смещение обозначения кабеля у провода от его автоматического места, одна точка [dx, dy] в мм (без точки = автоматически)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Смещение обозначения жилы от его автоматического места, одна точка [dx, dy] в мм (без точки = автоматически)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	На листе шаблона проекта: OPTION=значение, OPTION!=значение, OPTION=a|b, соединённые через & (параметры и формулы из get_template); проект, созданный из шаблона, исключает лист, если условие не выполняется. Пусто: всегда
+One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Один счётчик для устройств с разными буквенными кодами (-K1, -KT2, -KA3) вместо отдельного для каждого кода
 One end of the connection, e.g. -K1:13	Один конец соединения, например -K1:13
 One end, e.g. -K1:A1	Один конец, например -K1:A1
 One row per printed label instead of a count	Одна строка на каждый печатаемый маркер вместо количества
@@ -962,6 +964,8 @@ Only schematic, overview and graphics pages keep a grid size	Шаг сетки �
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится
 Only the area around the items, in the middle	Только область вокруг элементов, по центру
+Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Только устройства этой структуры и того, что ниже неё, напр. =A1, +L1 или =A1+L1
+Only the devices pasted to be numbered later (-K1?); all others keep their tags	Только устройства, вставленные для последующей нумерации (-K1?); все остальные сохраняют свои обозначения
 Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only the items whose number starts with these segments, e.g. 1.10	Только элементы, номер которых начинается с этих сегментов, например, 1.10
 Only the objects of this work area	Только объекты этой рабочей области
@@ -969,6 +973,7 @@ Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Только ли
 Only the pages of this work area (list_structure)	Только листы этой рабочей области (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Только настройки этого уровня: default, company, workstation, user или project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Только символы этого устройства или определения кабеля этого кабеля (его обозначение)
+Only these devices (tags separated by commas)	Только эти устройства (обозначения через запятую)
 Only these identifying letters (separated by commas, e.g. K,Q)	Только эти буквенные коды (через запятую, например K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Только эти элементы, в виде <kind>:<key> через запятую (имена, которые перечисляет ответ). Элемент с пометкой uncertain отправляется, только если назван здесь: история не показывает, что его состояние получено из состояния в главной библиотеке, которое отправка перезапишет для всех
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Только эти виды, через запятую: page, device, function_text, text, wire_number, terminal, cable, part, description, property
@@ -996,6 +1001,7 @@ Other aspect filter (#)	Фильтр прочего аспекта (#)
 Other end of the wire, e.g. -X1:3: only this wire	Другой конец провода, напр. -X1:3: только этот провод
 Other end, e.g. -X1:3	Другой конец, например -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Другие основные функции (автоматы защиты двигателя, автоматические выключатели …) тоже рисуют зеркало своих вспомогательных контактов (по умолчанию false)
+Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it	Другие обозначения отдельных устройств вместо данных нумерацией: {\"-K1\": \"-K7\"}; остальные устройства считаются как без них
 Outer diameter in mm, 0 = estimated	Наружный диаметр в мм, 0 = оценивается
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Наружные длины прямых участков, мм, например 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Контуры на странице, объекты внутри которых получают обозначения структуры и значения свойств

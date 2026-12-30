@@ -327,6 +327,7 @@ Device tag: the accessories that can still be added to its parts	Cihaz etiketi: 
 Device tags (text)	Cihaz etiketleri (metin)
 Device tags of the members in slot order, separated by commas or blanks	Yer sırasına göre, virgül veya boşlukla ayrılmış üyelerin cihaz etiketleri
 Device {} already exists; with merge, {} joins it	{} cihazı zaten var; merge ile {} ona katılır
+Device {} is not numbered: it is on a released page or not among the devices to number	{} cihazı numaralandırılmıyor: yayımlanmış bir sayfada veya numaralandırılacak cihazlar arasında değil
 Devices with parts that are phased out or discontinued, and their change to the successors	Üretimden kalkan veya üretimi durdurulan parçalara sahip cihazlar ve bunların haleflere geçişi
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Cihazlar, teller, potansiyeller, kablolar, klemens şeritleri, PLC, pano, akışkan, elektriksel hesaplamalar, yapı ve çeviriler
 Diameter in mm	mm cinsinden çap
@@ -968,6 +969,7 @@ Observer: its id as list_lighting shows it	Gözlemci: list_lighting'in gösterdi
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Telde gösterilen kablo etiketinin otomatik yerinden kayması, bir nokta [dx, dy] mm cinsinden (nokta yok = otomatik)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Damar tanımının otomatik yerinden kayması, bir nokta [dx, dy] mm cinsinden (nokta yok = otomatik)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	Bir proje şablonunun sayfasında: & ile birleştirilen OPTION=değer, OPTION!=değer, OPTION=a|b (get_template parametreleri ve formülleri); şablondan başlatılan bir proje, koşul sağlanmadığında sayfayı dışarıda bırakır. Boş: her zaman
+One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Farklı tanıtıcı harfli cihazlar için harf başına bir sayaç yerine tek sayaç (-K1, -KT2, -KA3)
 One end of the connection, e.g. -K1:13	Bağlantının bir ucu, örn. -K1:13
 One end, e.g. -K1:A1	Bir uç, ör. -K1:A1
 One row per printed label instead of a count	Sayı yerine yazdırılan her etiket için bir satır
@@ -985,6 +987,8 @@ Only schematic, overview and graphics pages keep a grid size	Yalnızca şema, ge
 Only shows the package, no job is recorded	Yalnızca paketi gösterir, iş emri kaydedilmez
 Only shows what would change	Yalnızca nelerin değişeceğini gösterir
 Only the area around the items, in the middle	Yalnızca öğelerin çevresindeki alan, ortada
+Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Yalnızca bu yapının ve altındakilerin cihazları, örn. =A1, +L1 veya =A1+L1
+Only the devices pasted to be numbered later (-K1?); all others keep their tags	Yalnızca sonra numaralandırmak için yapıştırılan cihazlar (-K1?); diğerlerinin tümü etiketlerini korur
 Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only the items whose number starts with these segments, e.g. 1.10	Yalnızca numarası bu segmentlerle başlayan öğeler, ör. 1.10
 Only the nets of this potential, e.g. L1	Yalnızca bu potansiyelin ağları, örn. L1
@@ -994,6 +998,7 @@ Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Yalnızca bu yap�
 Only the pages of this work area (list_structure)	Yalnızca bu çalışma alanının sayfaları (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Yalnızca bu düzeyden gelen ayarlar: default, company, workstation, user veya project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Yalnızca bu cihazın sembolleri veya bu kablonun kablo tanımları (etiketi)
+Only these devices (tags separated by commas)	Yalnızca bu cihazlar (virgülle ayrılmış etiketler)
 Only these identifying letters (separated by commas, e.g. K,Q)	Yalnızca bu tanıtıcı harfler (virgülle ayrılmış, ör. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Yalnızca bu öğeler, virgülle ayrılmış <kind>:<key> olarak (yanıtın listelediği adlar). uncertain olarak işaretlenen bir öğe yalnızca burada belirtilirse gönderilir: geçmiş, durumunun ana kitaplıktakinden yapıldığını göstermiyor ve gönderim onu herkes için değiştirir
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Yalnızca bu türler, virgülle ayrılmış: page, device, function_text, text, wire_number, terminal, cable, part, description, property
@@ -1021,6 +1026,7 @@ Other aspect filter (#)	Diğer yön filtresi (#)
 Other end of the wire, e.g. -X1:3: only this wire	Telin diğer ucu, ör. -X1:3: yalnızca bu tel
 Other end, e.g. -X1:3	Diğer uç, ör. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Diğer ana işlevler (motor koruma şalterleri, devre kesiciler …) de yardımcı kontaklarının kontak görüntüsünü çizer (varsayılan false)
+Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it	Tek tek cihazlar için numaralandırmanın verdiğinden başka etiketler: {\"-K1\": \"-K7\"}; diğer cihazlar bunlar yokmuş gibi sayılır
 Outer diameter in mm, 0 = estimated	mm cinsinden dış çap, 0 = tahmin edilir
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Düz segmentlerin dış uzunlukları, mm, ör. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Nesneleri yapı tanımlayıcılarını ve özellik değerlerini alan sayfa üzerindeki dış hatlar

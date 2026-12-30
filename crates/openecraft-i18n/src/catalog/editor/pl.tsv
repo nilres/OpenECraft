@@ -698,6 +698,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeci
 Corner {}	Narożnik {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Narożnik: dwa przewody pod kątem prostym; przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone
 Correct the element in its field, or switch to the Text tab to drop it.	Popraw element w jego polu lub przejdź na kartę Tekst, aby go odrzucić.
+Correct the tags in red to number the devices.	Popraw oznaczenia na czerwono, aby ponumerować urządzenia.
 Counted as 0 kg, no part: {}	Liczone jako 0 kg, bez części: {}
 Counted as 0 kg, no weight: {}	Liczone jako 0 kg, bez masy: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Przeciwnie do ruchu wskazówek zegara, np. 90 dla tekstów biegnących w górę
@@ -876,6 +877,7 @@ Direction of view	Kierunek patrzenia
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Kierunek, w którym zwrócone są moduły, przeciwnie do ruchu wskazówek zegara patrząc z góry (0: do przodu)
 Dirt on the glass	Zabrudzenie szyby
 Discard draft	Odrzuć wersję roboczą
+Discard the corrected tags	Odrzuć poprawione oznaczenia
 Disconnection of distribution circuits	Wyłączenie obwodów rozdzielczych
 Disconnection of final circuits	Wyłączenie obwodów odbiorczych
 Distance	Odległość
@@ -1045,6 +1047,7 @@ End point	Punkt końcowy
 Enter a user name: other users see it on your locks.	Wprowadź nazwę użytkownika: inni użytkownicy widzą ją przy Twoich blokadach.
 Enter coordinates	Wprowadź współrzędne
 Enter coordinates…	Wprowadź współrzędne…
+Enter the structure whose devices are to be numbered.	Podaj strukturę, której urządzenia mają zostać ponumerowane.
 Entry	Wpis
 Equal centre distances horizontally	Równe odległości środków w poziomie
 Equal centre distances vertically	Równe odległości środków w pionie
@@ -2008,6 +2011,7 @@ On startup	Przy uruchomieniu
 On the centre line, straight from the luminaires that shine in emergency operation	Na osi, bezpośrednio od opraw świecących podczas pracy awaryjnej
 On the roof, joined to the air-termination conductors; move it to its place	Na dachu, połączona ze zwodami; przesuń ją na jej miejsce
 One category a line, shown first in this order	Jedna kategoria w wierszu, pokazywane najpierw w tej kolejności
+One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden licznik dla różnych liter kodu (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Jeden format na wiersz: obiekty równe we wszystkich dzielą wiersz
 One leaf	Jedno skrzydło
 One level down	Poziom niżej
@@ -2023,7 +2027,10 @@ Only of the same function category	Tylko z tej samej kategorii funkcji
 Only on pages of these types (none ticked: on all)	Tylko na stronach tych typów (żaden nie zaznaczony: na wszystkich)
 Only parts whose function template provides the device's main function	Tylko artykuły, których szablon funkcji zapewnia funkcję główną urządzenia
 Only rows that pass all filters are shown	Wyświetlane są tylko wiersze spełniające wszystkie filtry
+Only tags with a question mark (pasted to number later)	Tylko oznaczenia ze znakiem zapytania (wklejone do późniejszej numeracji)
+Only the devices of a structure	Tylko urządzenia struktury
 Only the largest body	Tylko największa bryła
+Only the selected devices ({})	Tylko wybrane urządzenia ({})
 Only when filled	Tylko gdy wypełnione
 Only while the messages are of an earlier state and the project as it is now is analysed	Tylko dopóki komunikaty pochodzą z wcześniejszego stanu, a projekt w obecnej postaci jest przeanalizowany
 Only within the structure	Tylko w obrębie struktury
@@ -2772,6 +2779,7 @@ Select device	Wybierz urządzenie
 Select none	Nie zaznaczaj niczego
 Select objects on the page first	Najpierw zaznacz obiekty na stronie
 Select on this page	Zaznacz na tej stronie
+Select the devices to number on the page.	Wybierz na stronie urządzenia do ponumerowania.
 Select wire	Wybierz przewód
 Select wires on this page	Zaznacz przewody na tej stronie
 Selection ({})	Zaznaczenie ({})
@@ -3614,6 +3622,7 @@ Whole building	Cały budynek
 Whole line-up	Cały szereg
 Whole page	Cała strona
 Whole page: {}	Cała strona: {}
+Whole project	Cały projekt
 Whole words	Całe wyrazy
 Width / going	Szerokość / stopień
 Width / height (mm)	Szerokość / wysokość (mm)
@@ -3655,6 +3664,7 @@ Wiring space between devices and ducts	Przestrzeń na okablowanie między urząd
 With a user account of the server; replaces the access token	Z kontem użytkownika serwera; zastępuje token dostępu
 With daylight	Ze światłem dziennym
 With everything below it	Wraz z całą zawartością poniżej
+With everything below it: =A1 takes the devices of =A1.P2 too	Ze wszystkim poniżej: =A1 obejmuje też urządzenia =A1.P2
 With its middle where the roof was clicked in the 3D view	Ze środkiem w miejscu kliknięcia dachu w widoku 3D
 With the current pages; the approvals so far become void	Z bieżącymi stronami; dotychczasowe zatwierdzenia tracą ważność
 With values only	Tylko z wartościami

@@ -698,6 +698,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fio
 Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
 Correct the element in its field, or switch to the Text tab to drop it.	Corrija o elemento no seu campo ou mude para a guia Texto para descartá-lo.
+Correct the tags in red to number the devices.	Corrija os identificadores em vermelho para numerar os dispositivos.
 Counted as 0 kg, no part: {}	Contados como 0 kg, sem peça: {}
 Counted as 0 kg, no weight: {}	Contadas como 0 kg, sem peso: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Sentido anti-horário, p. ex. 90 para textos que sobem
@@ -876,6 +877,7 @@ Direction of view	Direção do olhar
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Direção para a qual os módulos estão voltados, no sentido anti-horário visto de cima (0: para a frente)
 Dirt on the glass	Sujeira no vidro
 Discard draft	Descartar rascunho
+Discard the corrected tags	Descartar os identificadores corrigidos
 Disconnection of distribution circuits	Seccionamento de circuitos de distribuição
 Disconnection of final circuits	Seccionamento de circuitos terminais
 Distance	Distância
@@ -1045,6 +1047,7 @@ End point	Ponto final
 Enter a user name: other users see it on your locks.	Digite um nome de usuário: os outros usuários o veem em seus bloqueios.
 Enter coordinates	Inserir coordenadas
 Enter coordinates…	Inserir coordenadas…
+Enter the structure whose devices are to be numbered.	Informe a estrutura cujos dispositivos devem ser numerados.
 Entry	Entrada
 Equal centre distances horizontally	Distâncias iguais entre centros na horizontal
 Equal centre distances vertically	Distâncias iguais entre centros na vertical
@@ -2007,6 +2010,7 @@ On startup	Ao iniciar
 On the centre line, straight from the luminaires that shine in emergency operation	Na linha central, diretamente das luminárias que brilham em operação de emergência
 On the roof, joined to the air-termination conductors; move it to its place	No telhado, ligado aos condutores de captação; mova-o para o seu lugar
 One category a line, shown first in this order	Uma categoria por linha, mostradas primeiro nesta ordem
+One counter for different identifying letters (-K1, -KT2, -KA3)	Um só contador para letras de identificação diferentes (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Um formato por linha: objetos iguais em todos compartilham uma linha
 One leaf	Uma folha
 One level down	Um nível abaixo
@@ -2022,7 +2026,10 @@ Only of the same function category	Somente da mesma categoria de função
 Only on pages of these types (none ticked: on all)	Somente em páginas destes tipos (nenhum marcado: em todas)
 Only parts whose function template provides the device's main function	Apenas peças cujo modelo de função oferece a função principal do dispositivo
 Only rows that pass all filters are shown	Apenas as linhas que passam por todos os filtros são exibidas
+Only tags with a question mark (pasted to number later)	Somente identificadores com ponto de interrogação (colados para numerar depois)
+Only the devices of a structure	Somente os dispositivos de uma estrutura
 Only the largest body	Somente o maior corpo
+Only the selected devices ({})	Somente os dispositivos selecionados ({})
 Only when filled	Somente se preenchido
 Only while the messages are of an earlier state and the project as it is now is analysed	Somente enquanto as mensagens forem de um estado anterior e o projeto como está agora estiver analisado
 Only within the structure	Apenas dentro da estrutura
@@ -2771,6 +2778,7 @@ Select device	Selecionar dispositivo
 Select none	Não selecionar nada
 Select objects on the page first	Selecione primeiro objetos na página
 Select on this page	Selecionar nesta página
+Select the devices to number on the page.	Selecione na página os dispositivos a numerar.
 Select wire	Selecionar fio
 Select wires on this page	Selecionar fios nesta página
 Selection ({})	Seleção ({})
@@ -3612,6 +3620,7 @@ Whole building	Edifício inteiro
 Whole line-up	Fila inteira
 Whole page	Página inteira
 Whole page: {}	Página inteira: {}
+Whole project	Projeto inteiro
 Whole words	Palavras inteiras
 Width / going	Largura / piso
 Width / height (mm)	Largura / altura (mm)
@@ -3653,6 +3662,7 @@ Wiring space between devices and ducts	Espaço de fiação entre dispositivos e 
 With a user account of the server; replaces the access token	Com uma conta de usuário do servidor; substitui o token de acesso
 With daylight	Com luz do dia
 With everything below it	Com tudo abaixo dele
+With everything below it: =A1 takes the devices of =A1.P2 too	Com tudo o que está abaixo: =A1 inclui também os dispositivos de =A1.P2
 With its middle where the roof was clicked in the 3D view	Com o centro onde o telhado foi clicado na vista 3D
 With the current pages; the approvals so far become void	Com as páginas atuais; as aprovações até agora perdem a validade
 With values only	Somente com valores

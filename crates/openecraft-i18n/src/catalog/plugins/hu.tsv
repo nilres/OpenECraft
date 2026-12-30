@@ -316,6 +316,7 @@ Device tag: the accessories that can still be added to its parts	Készülékjel:
 Device tags (text)	Készülékazonosítók (szöveg)
 Device tags of the members in slot order, separated by commas or blanks	A tagok készülékazonosítói helysorrendben, vesszővel vagy szóközzel elválasztva
 Device {} already exists; with merge, {} joins it	A(z) {} készülék már létezik; a merge kapcsolóval {} összevonható vele
+Device {} is not numbered: it is on a released page or not among the devices to number	A(z) {} készülék nem kap számot: kiadott oldalon van, vagy nem tartozik a számozandó készülékek közé
 Devices with parts that are phased out or discontinued, and their change to the successors	Kifutó vagy megszűnt alkatrészeket használó készülékek és átállításuk az utódokra
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Készülékek, vezetékek, potenciálok, kábelek, sorkapocslécek, PLC, szekrény, fluid, villamos számítások, struktúra és fordítások
 Diameter in mm	Átmérő mm-ben
@@ -945,6 +946,7 @@ Observer: its id as list_lighting shows it	Megfigyelő: azonosítója, ahogy a l
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	A vezetéknél megjelenített kábelazonosító eltolása az automatikus helyétől, egy pont [dx, dy] mm-ben (nincs pont = automatikus)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Az érjelölés eltolása az automatikus helyétől, egy pont [dx, dy] mm-ben (nincs pont = automatikus)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	Egy projektsablon oldalán: OPTION=érték, OPTION!=érték, OPTION=a|b, & jellel összekapcsolva (a get_template paraméterei és képletei); a sablonból indított projekt kihagyja az oldalt, ha a feltétel nem teljesül. Üres: mindig
+One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Egy számláló a különböző kódbetűjű készülékekhez (-K1, -KT2, -KA3) betűnkénti számláló helyett
 One end of the connection, e.g. -K1:13	A kapcsolat egyik vége, pl. -K1:13
 One end, e.g. -K1:A1	Az egyik vég, pl. -K1:A1
 One row per printed label instead of a count	Nyomtatott címkénként egy sor darabszám helyett
@@ -962,6 +964,8 @@ Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási 
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
 Only the area around the items, in the middle	Csak az elemek körüli terület, középen
+Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Csak ennek a struktúrának és az alatta lévőknek a készülékei, pl. =A1, +L1 vagy =A1+L1
+Only the devices pasted to be numbered later (-K1?); all others keep their tags	Csak a későbbi számozásra beillesztett készülékek (-K1?); az összes többi megtartja az azonosítóját
 Only the items of this kind, e.g. part, symbol or title_block	Csak az ilyen fajtájú elemek, pl. part, symbol vagy title_block
 Only the items whose number starts with these segments, e.g. 1.10	Csak azok az elemek, amelyek száma ezekkel a szegmensekkel kezdődik, pl. 1.10
 Only the objects of this work area	Csak ennek a munkaterületnek az objektumai
@@ -969,6 +973,7 @@ Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Csak ennek a stru
 Only the pages of this work area (list_structure)	Csak ennek a munkaterületnek az oldalai (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Csak az erről a szintről származó beállítások: default, company, workstation, user vagy project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Csak ennek az eszköznek a szimbólumai vagy ennek a kábelnek a kábeldefiníciói (a jelölése)
+Only these devices (tags separated by commas)	Csak ezek a készülékek (vesszővel elválasztott azonosítók)
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Csak ezek az elemek, <kind>:<key> alakban, vesszővel elválasztva (a válaszban felsorolt nevek). Az uncertain jelölésű elem csak akkor kerül elküldésre, ha itt szerepel: az előzmények nem mutatják, hogy az állapota a törzskönyvtárban lévőből készült, amelyet a küldés mindenkinél felülír
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Csak ezek a típusok, vesszővel elválasztva: page, device, function_text, text, wire_number, terminal, cable, part, description, property
@@ -996,6 +1001,7 @@ Other aspect filter (#)	Egyébaspektus-szűrő (#)
 Other end of the wire, e.g. -X1:3: only this wire	A vezeték másik vége, pl. -X1:3: csak ez a vezeték
 Other end, e.g. -X1:3	A másik vég, pl. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Más fő funkciók (motorvédő kapcsolók, megszakítók …) is rajzolnak érintkezőtükröt segédérintkezőikről (alapértelmezés: false)
+Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it	Egyes készülékek számozástól eltérő azonosítói: {\"-K1\": \"-K7\"}; a többi készülék számozása olyan, mint ezek nélkül
 Outer diameter in mm, 0 = estimated	Külső átmérő mm-ben, 0 = becsült
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Az egyenes szakaszok külső hossza, mm, pl. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Körvonalak egy oldalon, amelyek objektumai átveszik a struktúrajelölőket és a tulajdonságértékeket

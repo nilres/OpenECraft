@@ -699,6 +699,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	1, 2, 3 … erek a kereszteze
 Corner {}	{}. sarok
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Sarok: két vezeték derékszögben; bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Correct the element in its field, or switch to the Text tab to drop it.	Javítsa az elemet a mezőjében, vagy váltson a Szöveg lapra az elvetéséhez.
+Correct the tags in red to number the devices.	Javítsa ki a piros azonosítókat a készülékek számozásához.
 Counted as 0 kg, no part: {}	0 kg-mal számolva, alkatrész nélkül: {}
 Counted as 0 kg, no weight: {}	0 kg-mal számolva, tömeg nélkül: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Az óramutató járásával ellentétesen, pl. 90 a felfelé futó szövegekhez
@@ -877,6 +878,7 @@ Direction of view	Látásirány
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Az irány, amerre a modulok néznek, felülről nézve az óramutató járásával ellentétesen (0: előre)
 Dirt on the glass	Az üveg szennyezettsége
 Discard draft	Piszkozat elvetése
+Discard the corrected tags	A javított azonosítók elvetése
 Disconnection of distribution circuits	Elosztó áramkörök lekapcsolása
 Disconnection of final circuits	Végáramkörök lekapcsolása
 Distance	Távolság
@@ -1048,6 +1050,7 @@ End point	Végpont
 Enter a user name: other users see it on your locks.	Adjon meg egy felhasználónevet: a többi felhasználó ezt látja az Ön zárolásain.
 Enter coordinates	Koordináták megadása
 Enter coordinates…	Koordináták megadása…
+Enter the structure whose devices are to be numbered.	Adja meg a struktúrát, amelynek készülékeit számozni kell.
 Entry	Bejegyzés
 Equal centre distances horizontally	Egyenlő középtávolságok vízszintesen
 Equal centre distances vertically	Egyenlő középtávolságok függőlegesen
@@ -2012,6 +2015,7 @@ On startup	Indításkor
 On the centre line, straight from the luminaires that shine in emergency operation	A középvonalon, közvetlenül a biztonsági üzemben világító lámpatestekből
 On the roof, joined to the air-termination conductors; move it to its place	A tetőn, a felfogó vezetőkhöz kötve; helyezze a helyére
 One category a line, shown first in this order	Soronként egy kategória, elsőként ebben a sorrendben
+One counter for different identifying letters (-K1, -KT2, -KA3)	Egy számláló a különböző kódbetűkhöz (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Soronként egy formátum: az összesben egyenlő objektumok egy sort osztanak meg
 One leaf	Egy szárny
 One level down	Egy szinttel lejjebb
@@ -2027,7 +2031,10 @@ Only of the same function category	Csak ugyanabból a funkciókategóriából
 Only on pages of these types (none ticked: on all)	Csak ilyen típusú oldalakon (nincs bejelölve: mindegyiken)
 Only parts whose function template provides the device's main function	Csak olyan alkatrészek, amelyek funkciósablonja biztosítja a készülék főfunkcióját
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
+Only tags with a question mark (pasted to number later)	Csak a kérdőjeles azonosítók (későbbi számozásra beillesztve)
+Only the devices of a structure	Csak egy struktúra készülékei
 Only the largest body	Csak a legnagyobb test
+Only the selected devices ({})	Csak a kijelölt készülékek ({})
 Only when filled	Csak ha ki van töltve
 Only while the messages are of an earlier state and the project as it is now is analysed	Csak amíg az üzenetek egy korábbi állapotból valók, és a projekt jelenlegi állapota elemezve van
 Only within the structure	Csak a struktúrán belül
@@ -2776,6 +2783,7 @@ Select device	Készülék kiválasztása
 Select none	Kijelölés megszüntetése
 Select objects on the page first	Először jelöljön ki objektumokat az oldalon
 Select on this page	Kijelölés ezen az oldalon
+Select the devices to number on the page.	Jelölje ki az oldalon a számozandó készülékeket.
 Select wire	Vezeték kiválasztása
 Select wires on this page	Vezetékek kijelölése ezen az oldalon
 Selection ({})	Kijelölés ({})
@@ -3617,6 +3625,7 @@ Whole building	Egész épület
 Whole line-up	Teljes sor
 Whole page	Teljes oldal
 Whole page: {}	Teljes oldal: {}
+Whole project	Teljes projekt
 Whole words	Csak teljes szavak
 Width / going	Szélesség / fellépő
 Width / height (mm)	Szélesség / magasság (mm)
@@ -3658,6 +3667,7 @@ Wiring space between devices and ducts	Huzalozási hely a készülékek és a cs
 With a user account of the server; replaces the access token	A szerver felhasználói fiókjával; felváltja a hozzáférési tokent
 With daylight	Nappali fénnyel
 With everything below it	Mindazzal együtt, ami alatta van
+With everything below it: =A1 takes the devices of =A1.P2 too	Mindennel, ami alatta van: az =A1 az =A1.P2 készülékeit is tartalmazza
 With its middle where the roof was clicked in the 3D view	A közepével ott, ahol a 3D nézetben a tetőre kattintottak
 With the current pages; the approvals so far become void	Az aktuális oldalakkal; az eddigi jóváhagyások érvényüket vesztik
 With values only	Csak értékkel rendelkezők

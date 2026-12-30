@@ -317,6 +317,7 @@ Device tag: the accessories that can still be added to its parts	Označení př�
 Device tags (text)	Označení přístrojů (text)
 Device tags of the members in slot order, separated by commas or blanks	Označení přístrojů členů v pořadí míst, oddělená čárkami nebo mezerami
 Device {} already exists; with merge, {} joins it	Přístroj {} již existuje; s merge se s ním {} sloučí
+Device {} is not numbered: it is on a released page or not among the devices to number	Přístroj {} se nečísluje: je na uvolněné stránce nebo nepatří mezi číslované přístroje
 Devices with parts that are phased out or discontinued, and their change to the successors	Přístroje s dobíhajícími artikly nebo artikly s ukončenou výrobou a jejich převedení na nástupce
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Přístroje, vodiče, potenciály, kabely, svorkovnice, PLC, rozváděč, tekutiny, elektrické výpočty, struktura a překlady
 Diameter in mm	Průměr v mm
@@ -946,6 +947,7 @@ Observer: its id as list_lighting shows it	Pozorovatel: jeho id, jak ho zobrazuj
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Posun označení kabelu u vodiče od jeho automatického místa, jeden bod [dx, dy] v mm (žádný bod = automaticky)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Posun označení žíly od jeho automatického místa, jeden bod [dx, dy] v mm (žádný bod = automaticky)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	Na stránce šablony projektu: OPTION=hodnota, OPTION!=hodnota, OPTION=a|b spojené pomocí & (parametry a vzorce z get_template); projekt založený ze šablony stránku vynechá, pokud podmínka neplatí. Prázdné: vždy
+One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Jeden čítač pro přístroje s různými identifikačními písmeny (-K1, -KT2, -KA3) místo jednoho na písmeno
 One end of the connection, e.g. -K1:13	Jeden konec spojení, např. -K1:13
 One end, e.g. -K1:A1	Jeden konec, např. -K1:A1
 One row per printed label instead of a count	Jeden řádek na každý vytištěný štítek místo počtu
@@ -963,6 +965,8 @@ Only schematic, overview and graphics pages keep a grid size	Velikost mřížky 
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
 Only shows what would change	Pouze zobrazí, co by se změnilo
 Only the area around the items, in the middle	Jen oblast kolem prvků, uprostřed
+Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Pouze přístroje této struktury a toho, co leží pod ní, např. =A1, +L1 nebo =A1+L1
+Only the devices pasted to be numbered later (-K1?); all others keep their tags	Pouze přístroje vložené k pozdějšímu očíslování (-K1?); všechny ostatní si ponechají svá označení
 Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only the items whose number starts with these segments, e.g. 1.10	Jen položky, jejichž číslo začíná těmito segmenty, např. 1.10
 Only the objects of this work area	Pouze objekty této pracovní oblasti
@@ -970,6 +974,7 @@ Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Jen stránky toho
 Only the pages of this work area (list_structure)	Jen stránky této pracovní oblasti (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Jen nastavení z této úrovně: default, company, workstation, user nebo project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Jen symboly tohoto zařízení nebo definice kabelu tohoto kabelu (jeho označení)
+Only these devices (tags separated by commas)	Pouze tyto přístroje (označení oddělená čárkami)
 Only these identifying letters (separated by commas, e.g. K,Q)	Pouze tato identifikační písmena (oddělená čárkami, např. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Jen tyto položky, jako <kind>:<key> oddělené čárkami (názvy, které vypisuje odpověď). Položka označená uncertain se odešle jen tehdy, je-li zde uvedena: historie neukazuje, že její stav vznikl ze stavu v hlavní knihovně, který odeslání všem přepíše
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Pouze tyto druhy, oddělené čárkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property
@@ -997,6 +1002,7 @@ Other aspect filter (#)	Filtr jiného aspektu (#)
 Other end of the wire, e.g. -X1:3: only this wire	Druhý konec vodiče, např. -X1:3: jen tento vodič
 Other end, e.g. -X1:3	Druhý konec, např. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Další hlavní funkce (motorové spouštěče, jističe …) také kreslí zrcadlo svých pomocných kontaktů (výchozí false)
+Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it	Jiná označení jednotlivých přístrojů, než dává číslování: {\"-K1\": \"-K7\"}; ostatní přístroje se počítají jako bez nich
 Outer diameter in mm, 0 = estimated	Vnější průměr v mm, 0 = odhadnuto
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Vnější délky rovných úseků, mm, např. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Obrysy na stránce, jejichž objekty přebírají označení struktury a hodnoty vlastností

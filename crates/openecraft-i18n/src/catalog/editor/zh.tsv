@@ -677,6 +677,7 @@ Core labels placed by hand	手动放置的芯线标注
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1、2、3 …，另加 GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	拐角：两条直角相交的连接线；开启自动连接时，正对其分支的连接点会接到它上
 Correct the element in its field, or switch to the Text tab to drop it.	请在字段中更正该元素，或切换到“文本”选项卡以放弃它。
+Correct the tags in red to number the devices.	请更正红色的标识符，然后才能对设备编号。
 Counted as 0 kg, no part: {}	按 0 kg 计，无部件：{}
 Counted as 0 kg, no weight: {}	按 0 kg 计，无重量：{}
 Counter-clockwise, e.g. 90 for texts running upwards	逆时针，例如 90 表示向上书写的文字
@@ -849,6 +850,7 @@ Direction of view	视线方向
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	组件朝向的方向，从上方看逆时针（0：朝前）
 Dirt on the glass	玻璃上的污垢
 Discard draft	放弃草稿
+Discard the corrected tags	放弃更正的标识符
 Disconnection of distribution circuits	配电电路的切断
 Disconnection of final circuits	终端电路的切断
 Distance	距离
@@ -1014,6 +1016,7 @@ End brackets and end plates from the tech data of the terminal parts (End bracke
 Enter a user name: other users see it on your locks.	输入用户名：其他用户会在你的锁定上看到该用户名。
 Enter coordinates	输入坐标
 Enter coordinates…	输入坐标…
+Enter the structure whose devices are to be numbered.	请输入要对其设备编号的结构。
 Entry	条目
 Equal centre distances horizontally	水平等中心距
 Equal centre distances vertically	垂直等中心距
@@ -1943,6 +1946,7 @@ On half of the working plane	工作面一半
 On startup	启动时
 On the centre line, straight from the luminaires that shine in emergency operation	在中心线上，直接来自应急运行时发光的灯具
 On the roof, joined to the air-termination conductors; move it to its place	在屋顶上，连接到接闪导体；将其移到所需位置
+One counter for different identifying letters (-K1, -KT2, -KA3)	不同标识字母共用一个计数器 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	每行一个格式：在所有格式中都相同的对象共用一行
 One leaf	单扇
 One level down	下移一级
@@ -1957,6 +1961,9 @@ Only messages of the current page	仅限当前页的消息
 Only on pages of these types (none ticked: on all)	仅在这些类型的页上（未勾选 = 所有页）
 Only parts whose function template provides the device's main function	仅限功能模板提供设备主功能的部件
 Only rows that pass all filters are shown	仅显示通过所有筛选的行
+Only tags with a question mark (pasted to number later)	仅限带问号的标识符（粘贴后稍后编号）
+Only the devices of a structure	仅限某一结构的设备
+Only the selected devices ({})	仅限所选设备 ({})
 Only when filled	仅在填写时
 Only while the messages are of an earlier state and the project as it is now is analysed	仅当消息属于先前状态且项目的当前状态已分析时
 Only within the structure	仅限此结构内
@@ -2678,6 +2685,7 @@ Select device	选择设备
 Select none	全部不选
 Select objects on the page first	请先在页上选择对象
 Select on this page	在此页上选择
+Select the devices to number on the page.	请在页上选择要编号的设备。
 Select wire	选择导线
 Select wires on this page	选择此页上的导线
 Selection ({})	选择（{}）
@@ -3493,6 +3501,7 @@ Whole building	整个建筑
 Whole line-up	整排
 Whole page	整页
 Whole page: {}	整页：{}
+Whole project	整个项目
 Whole words	全字匹配
 Width / going	宽度 / 踏步
 Width / height (mm)	宽度 / 高度 (mm)
@@ -3534,6 +3543,7 @@ Wiring space between devices and ducts	设备与线槽之间的接线空间
 With a user account of the server; replaces the access token	使用服务器的用户帐户；替代访问令牌
 With daylight	含日光
 With everything below it	包括其下的所有内容
+With everything below it: =A1 takes the devices of =A1.P2 too	包括其下的所有内容：=A1 也包括 =A1.P2 的设备
 With its middle where the roof was clicked in the 3D view	中心位于在 3D 视图中单击屋顶的位置
 With the current pages; the approvals so far become void	使用当前页；之前的审批将失效
 With values only	仅显示有值的

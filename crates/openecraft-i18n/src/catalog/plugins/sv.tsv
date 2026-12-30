@@ -317,6 +317,7 @@ Device tag: the accessories that can still be added to its parts	Enhetsbetecknin
 Device tags (text)	Apparatbeteckningar (text)
 Device tags of the members in slot order, separated by commas or blanks	Medlemmarnas apparatbeteckningar i platsordning, åtskilda med kommatecken eller blanksteg
 Device {} already exists; with merge, {} joins it	Apparaten {} finns redan; med merge slås {} ihop med den
+Device {} is not numbered: it is on a released page or not among the devices to number	Apparat {} numreras inte: den finns på en frisläppt sida eller hör inte till apparaterna som numreras
 Devices with parts that are phased out or discontinued, and their change to the successors	Apparater med artiklar som fasas ut eller har utgått, och deras byte till efterföljarna
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Apparater, ledningar, potentialer, kablar, plintrader, PLC, skåp, fluid, elektriska beräkningar, struktur och översättningar
 Diameter in mm	Diameter i mm
@@ -946,6 +947,7 @@ Observer: its id as list_lighting shows it	Observatör: dess id som list_lightin
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Förskjutning av kabelbeteckningen vid ledningen från dess automatiska plats, en punkt [dx, dy] i mm (ingen punkt = automatiskt)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Förskjutning av ledarbeteckningen från dess automatiska plats, en punkt [dx, dy] i mm (ingen punkt = automatiskt)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	På en sida i en projektmall: OPTION=värde, OPTION!=värde, OPTION=a|b sammanfogade med & (parametrar och formler från get_template); ett projekt som startas från mallen utelämnar sidan när villkoret inte är uppfyllt. Tomt: alltid
+One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	En räknare för apparater med olika kodbokstäver (-K1, -KT2, -KA3) i stället för en per bokstav
 One end of the connection, e.g. -K1:13	Ena änden av förbindelsen, t.ex. -K1:13
 One end, e.g. -K1:A1	En ände, t.ex. -K1:A1
 One row per printed label instead of a count	En rad per utskriven etikett i stället för ett antal
@@ -963,6 +965,8 @@ Only schematic, overview and graphics pages keep a grid size	Endast kretsschema-
 Only shows the package, no job is recorded	Visar bara paketet, ingen order registreras
 Only shows what would change	Visar bara vad som skulle ändras
 Only the area around the items, in the middle	Bara området runt objekten, i mitten
+Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Endast apparaterna i denna struktur och det som ligger under den, t.ex. =A1, +L1 eller =A1+L1
+Only the devices pasted to be numbered later (-K1?); all others keep their tags	Endast apparater inklistrade för senare numrering (-K1?); alla andra behåller sina beteckningar
 Only the items of this kind, e.g. part, symbol or title_block	Endast objekten av denna typ, t.ex. part, symbol eller title_block
 Only the items whose number starts with these segments, e.g. 1.10	Bara objekten vars nummer börjar med dessa segment, t.ex. 1.10
 Only the objects of this work area	Endast objekten i detta arbetsområde
@@ -970,6 +974,7 @@ Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Endast sidorna i 
 Only the pages of this work area (list_structure)	Endast sidorna i det här arbetsområdet (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Bara inställningarna som kommer från denna nivå: default, company, workstation, user eller project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Endast symbolerna för denna enhet eller kabeldefinitionerna för denna kabel (dess beteckning)
+Only these devices (tags separated by commas)	Endast dessa apparater (beteckningar åtskilda med kommatecken)
 Only these identifying letters (separated by commas, e.g. K,Q)	Endast de här kodbokstäverna (åtskilda med kommatecken, t.ex. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Endast dessa objekt, som <kind>:<key> åtskilda av kommatecken (namnen som svaret listar). Ett objekt markerat uncertain skickas bara när det anges här: historiken visar inte att dess läge gjordes av det i huvudbiblioteket, som sändningen skriver över för alla
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Endast de här typerna, åtskilda med kommatecken: page, device, function_text, text, wire_number, terminal, cable, part, description, property
@@ -997,6 +1002,7 @@ Other aspect filter (#)	Filter för annan aspekt (#)
 Other end of the wire, e.g. -X1:3: only this wire	Ledarens andra ände, t.ex. -X1:3: bara denna ledare
 Other end, e.g. -X1:3	Andra änden, t.ex. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Andra huvudfunktioner (motorskyddsbrytare, effektbrytare …) ritar också en kontaktavbildning av sina hjälpkontakter (standard false)
+Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it	Andra beteckningar för enskilda apparater än numreringen ger: {\"-K1\": \"-K7\"}; övriga apparater räknas som utan dem
 Outer diameter in mm, 0 = estimated	Ytterdiameter i mm, 0 = uppskattad
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Yttermått för de raka avsnitten, mm, t.ex. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Konturer på en sida vars objekt får sina strukturbeteckningar och egenskapsvärden

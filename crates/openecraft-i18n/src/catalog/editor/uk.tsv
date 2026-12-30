@@ -697,6 +697,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жили 1, 2, 3 … для �
 Corner {}	Кут {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Кут: два проводи під прямим кутом; за ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним
 Correct the element in its field, or switch to the Text tab to drop it.	Виправте елемент у його полі або перейдіть на вкладку «Текст», щоб відкинути його.
+Correct the tags in red to number the devices.	Виправте позначення, виділені червоним, щоб пронумерувати пристрої.
 Counted as 0 kg, no part: {}	Враховано як 0 кг, без виробу: {}
 Counted as 0 kg, no weight: {}	Враховано як 0 кг, без маси: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Проти годинникової стрілки, наприклад 90 для текстів, що йдуть угору
@@ -875,6 +876,7 @@ Direction of view	Напрямок погляду
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Напрямок, у який спрямовані модулі, проти годинникової стрілки при погляді згори (0: вперед)
 Dirt on the glass	Забруднення скла
 Discard draft	Відхилити чернетку
+Discard the corrected tags	Скасувати виправлені позначення
 Disconnection of distribution circuits	Вимкнення розподільних кіл
 Disconnection of final circuits	Вимкнення кінцевих кіл
 Distance	Відстань
@@ -1044,6 +1046,7 @@ End point	Кінцева точка
 Enter a user name: other users see it on your locks.	Введіть ім’я користувача: інші користувачі бачать його на ваших блокуваннях.
 Enter coordinates	Ввести координати
 Enter coordinates…	Ввести координати…
+Enter the structure whose devices are to be numbered.	Введіть структуру, пристрої якої треба пронумерувати.
 Entry	Запис
 Equal centre distances horizontally	Рівні відстані між центрами по горизонталі
 Equal centre distances vertically	Рівні відстані між центрами по вертикалі
@@ -2006,6 +2009,7 @@ On startup	Під час запуску
 On the centre line, straight from the luminaires that shine in emergency operation	На осьовій лінії, безпосередньо від світильників, які світять в аварійному режимі
 On the roof, joined to the air-termination conductors; move it to its place	На даху, з'єднаний з блискавкоприймальними провідниками; перемістіть його на місце
 One category a line, shown first in this order	Одна категорія на рядок, показуються першими в цьому порядку
+One counter for different identifying letters (-K1, -KT2, -KA3)	Один лічильник для різних літерних кодів (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Один формат на рядок: об'єкти, однакові в усіх, ділять рядок
 One leaf	Одна стулка
 One level down	На рівень нижче
@@ -2021,7 +2025,10 @@ Only of the same function category	Лише тієї самої категорі
 Only on pages of these types (none ticked: on all)	Лише на сторінках цих типів (нічого не позначено: на всіх)
 Only parts whose function template provides the device's main function	Лише вироби, шаблон функцій яких надає головну функцію пристрою
 Only rows that pass all filters are shown	Показано лише рядки, що відповідають усім фільтрам
+Only tags with a question mark (pasted to number later)	Лише позначення зі знаком питання (вставлені для пізнішої нумерації)
+Only the devices of a structure	Лише пристрої однієї структури
 Only the largest body	Лише найбільше тіло
+Only the selected devices ({})	Лише вибрані пристрої ({})
 Only when filled	Лише якщо заповнено
 Only while the messages are of an earlier state and the project as it is now is analysed	Лише поки повідомлення стосуються попереднього стану, а проєкт у нинішньому вигляді проаналізовано
 Only within the structure	Лише в межах структури
@@ -2770,6 +2777,7 @@ Select device	Вибрати пристрій
 Select none	Зняти виділення
 Select objects on the page first	Спершу виділіть об'єкти на сторінці
 Select on this page	Вибрати на цій сторінці
+Select the devices to number on the page.	Виберіть на сторінці пристрої для нумерації.
 Select wire	Вибрати провід
 Select wires on this page	Вибрати проводи на цій сторінці
 Selection ({})	Виділення ({})
@@ -3611,6 +3619,7 @@ Whole building	Уся будівля
 Whole line-up	Увесь ряд
 Whole page	Уся сторінка
 Whole page: {}	Уся сторінка: {}
+Whole project	Увесь проєкт
 Whole words	Цілі слова
 Width / going	Ширина / проступ
 Width / height (mm)	Ширина / висота (мм)
@@ -3652,6 +3661,7 @@ Wiring space between devices and ducts	Простір для монтажу мі
 With a user account of the server; replaces the access token	З обліковим записом користувача сервера; замінює маркер доступу
 With daylight	З денним світлом
 With everything below it	З усім, що під ним
+With everything below it: =A1 takes the devices of =A1.P2 too	З усім, що нижче: =A1 охоплює і пристрої =A1.P2
 With its middle where the roof was clicked in the 3D view	Серединою там, де у 3D-вигляді клацнули по даху
 With the current pages; the approvals so far become void	З поточними сторінками; наявні погодження втрачають чинність
 With values only	Лише зі значеннями

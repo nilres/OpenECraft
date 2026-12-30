@@ -316,6 +316,7 @@ Device tag: the accessories that can still be added to its parts	Позначе�
 Device tags (text)	Позначення пристроїв (текст)
 Device tags of the members in slot order, separated by commas or blanks	Позначення пристроїв членів у порядку місць, розділені комами або пробілами
 Device {} already exists; with merge, {} joins it	Пристрій {} уже існує; з merge {} об'єднується з ним
+Device {} is not numbered: it is on a released page or not among the devices to number	Пристрій {} не нумерується: він на затвердженій сторінці або не входить до пристроїв, що нумеруються
 Devices with parts that are phased out or discontinued, and their change to the successors	Пристрої з виробами, що знімаються або зняті з виробництва, і їх переведення на наступників
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Пристрої, проводи, потенціали, кабелі, клемні колодки, ПЛК, шафа, гідропневматика, електричні розрахунки, структура та переклади
 Diameter in mm	Діаметр у мм
@@ -945,6 +946,7 @@ Observer: its id as list_lighting shows it	Спостерігач: його id, 
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Зміщення позначення кабелю біля проводу від його автоматичного місця, одна точка [dx, dy] у мм (без точки = автоматично)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Зміщення позначення жили від його автоматичного місця, одна точка [dx, dy] у мм (без точки = автоматично)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	На сторінці шаблону проєкту: OPTION=значення, OPTION!=значення, OPTION=a|b, з’єднані через & (параметри та формули з get_template); проєкт, створений із шаблону, виключає сторінку, якщо умова не виконується. Порожньо: завжди
+One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Один лічильник для пристроїв із різними літерними кодами (-K1, -KT2, -KA3) замість окремого для кожного коду
 One end of the connection, e.g. -K1:13	Один кінець з'єднання, напр. -K1:13
 One end, e.g. -K1:A1	Один кінець, напр. -K1:A1
 One row per printed label instead of a count	Один рядок на кожну надруковану мітку замість кількості
@@ -962,6 +964,8 @@ Only schematic, overview and graphics pages keep a grid size	Крок сітки
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
 Only shows what would change	Лише показує, що буде змінено
 Only the area around the items, in the middle	Лише область навколо елементів, посередині
+Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Лише пристрої цієї структури і того, що нижче неї, напр. =A1, +L1 або =A1+L1
+Only the devices pasted to be numbered later (-K1?); all others keep their tags	Лише пристрої, вставлені для пізнішої нумерації (-K1?); усі інші зберігають свої позначення
 Only the items of this kind, e.g. part, symbol or title_block	Лише елементи цього виду, наприклад part, symbol або title_block
 Only the items whose number starts with these segments, e.g. 1.10	Лише елементи, номер яких починається з цих сегментів, напр. 1.10
 Only the objects of this work area	Лише об'єкти цієї робочої області
@@ -969,6 +973,7 @@ Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Лише стор
 Only the pages of this work area (list_structure)	Лише сторінки цієї робочої області (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Лише налаштування цього рівня: default, company, workstation, user або project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Лише символи цього пристрою або визначення кабелю цього кабелю (його позначення)
+Only these devices (tags separated by commas)	Лише ці пристрої (позначення через кому)
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Лише ці елементи, у вигляді <kind>:<key> через кому (імена, які перелічує відповідь). Елемент із позначкою uncertain надсилається, лише якщо названий тут: історія не показує, що його стан отримано зі стану в головній бібліотеці, який надсилання перезапише для всіх
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property
@@ -996,6 +1001,7 @@ Other aspect filter (#)	Фільтр іншого аспекту (#)
 Other end of the wire, e.g. -X1:3: only this wire	Інший кінець проводу, напр. -X1:3: лише цей провід
 Other end, e.g. -X1:3	Інший кінець, напр. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Інші основні функції (автомати захисту двигуна, автоматичні вимикачі …) теж відображають свої допоміжні контакти (за замовчуванням false)
+Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it	Інші позначення окремих пристроїв замість наданих нумерацією: {\"-K1\": \"-K7\"}; решта пристроїв рахується як без них
 Outer diameter in mm, 0 = estimated	Зовнішній діаметр у мм, 0 = оцінюється
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Зовнішні довжини прямих ділянок, мм, напр. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Контури на сторінці, об'єкти всередині яких отримують позначення структури та значення властивостей

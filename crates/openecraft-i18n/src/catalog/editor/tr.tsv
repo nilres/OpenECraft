@@ -707,6 +707,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3
 Corner {}	Köşe {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Köşe: dik açılı iki tel; otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır
 Correct the element in its field, or switch to the Text tab to drop it.	Öğeyi alanında düzeltin veya atmak için Metin sekmesine geçin.
+Correct the tags in red to number the devices.	Cihazları numaralandırmak için kırmızı etiketleri düzeltin.
 Counted as 0 kg, no part: {}	0 kg sayıldı, parçası yok: {}
 Counted as 0 kg, no weight: {}	0 kg sayıldı, ağırlığı yok: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Saat yönünün tersine, ör. yukarı doğru giden metinler için 90
@@ -885,6 +886,7 @@ Direction of view	Bakış yönü
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Modüllerin baktığı yön, yukarıdan bakıldığında saat yönünün tersine (0: öne doğru)
 Dirt on the glass	Camdaki kir
 Discard draft	Taslağı at
+Discard the corrected tags	Düzeltilen etiketleri at
 Disconnection of distribution circuits	Dağıtım devrelerinin açması
 Disconnection of final circuits	Son devrelerin açması
 Distance	Mesafe
@@ -1056,6 +1058,7 @@ End point	Bitiş noktası
 Enter a user name: other users see it on your locks.	Bir kullanıcı adı girin: diğer kullanıcılar bunu kilitlerinizde görür.
 Enter coordinates	Koordinat gir
 Enter coordinates…	Koordinat gir…
+Enter the structure whose devices are to be numbered.	Cihazları numaralandırılacak yapıyı girin.
 Entry	Giriş
 Equal centre distances horizontally	Yatayda eşit merkez aralığı
 Equal centre distances vertically	Dikeyde eşit merkez aralığı
@@ -2022,6 +2025,7 @@ On startup	Başlangıçta
 On the centre line, straight from the luminaires that shine in emergency operation	Orta çizgide, doğrudan acil durum işletiminde yanan armatürlerden
 On the roof, joined to the air-termination conductors; move it to its place	Çatıda, yakalama iletkenlerine bağlı; yerine taşıyın
 One category a line, shown first in this order	Satır başına bir kategori, bu sırayla önce gösterilir
+One counter for different identifying letters (-K1, -KT2, -KA3)	Farklı tanıtıcı harfler için tek sayaç (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Satır başına bir format: hepsinde eşit olan nesneler bir satırı paylaşır
 One leaf	Tek kanat
 One level down	Bir seviye aşağı
@@ -2037,7 +2041,10 @@ Only of the same function category	Yalnızca aynı işlev kategorisinden
 Only on pages of these types (none ticked: on all)	Yalnızca bu türdeki sayfalarda (hiçbiri işaretli değil: tümünde)
 Only parts whose function template provides the device's main function	Yalnızca fonksiyon şablonu cihazın ana fonksiyonunu sağlayan parçalar
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
+Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
+Only the devices of a structure	Yalnızca bir yapının cihazları
 Only the largest body	Yalnızca en büyük gövde
+Only the selected devices ({})	Yalnızca seçili cihazlar ({})
 Only when filled	Yalnızca doluysa
 Only while the messages are of an earlier state and the project as it is now is analysed	Yalnızca mesajlar önceki bir duruma aitken ve projenin şimdiki hali analiz edilmişken
 Only within the structure	Yalnızca yapı içinde
@@ -2792,6 +2799,7 @@ Select device	Cihaz seç
 Select none	Hiçbirini seçme
 Select objects on the page first	Önce sayfada nesneleri seçin
 Select on this page	Bu sayfada seç
+Select the devices to number on the page.	Numaralandırılacak cihazları sayfada seçin.
 Select wire	Teli seç
 Select wires on this page	Bu sayfadaki telleri seç
 Selection ({})	Seçim ({})
@@ -3644,6 +3652,7 @@ Whole building	Tüm bina
 Whole line-up	Tüm sıra
 Whole page	Sayfanın tamamı
 Whole page: {}	Sayfanın tamamı: {}
+Whole project	Tüm proje
 Whole words	Tam sözcükler
 Width / going	Genişlik / basamak
 Width / height (mm)	Genişlik / yükseklik (mm)
@@ -3685,6 +3694,7 @@ Wiring space between devices and ducts	Cihazlar ve kanallar arasındaki kablolam
 With a user account of the server; replaces the access token	Sunucunun bir kullanıcı hesabıyla; erişim belirtecinin yerini alır
 With daylight	Gün ışığıyla
 With everything below it	Altındaki her şeyle birlikte
+With everything below it: =A1 takes the devices of =A1.P2 too	Altındaki her şeyle birlikte: =A1, =A1.P2 cihazlarını da alır
 With its middle where the roof was clicked in the 3D view	Ortası 3B görünümde çatıya tıklanan yerde
 With the current pages; the approvals so far become void	Geçerli sayfalarla; şimdiye kadarki onaylar geçersiz olur
 With values only	Yalnızca değerli olanlar

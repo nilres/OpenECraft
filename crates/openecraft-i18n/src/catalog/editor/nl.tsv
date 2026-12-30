@@ -698,6 +698,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gek
 Corner {}	Hoek {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hoek: twee draden in een rechte hoek; met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden
 Correct the element in its field, or switch to the Text tab to drop it.	Corrigeer het element in zijn veld of ga naar het tabblad Tekst om het te verwerpen.
+Correct the tags in red to number the devices.	Corrigeer de rode aanduidingen om de apparaten te nummeren.
 Counted as 0 kg, no part: {}	Geteld als 0 kg, zonder onderdeel: {}
 Counted as 0 kg, no weight: {}	Geteld als 0 kg, zonder gewicht: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Tegen de klok in, bijv. 90 voor teksten die omhoog lopen
@@ -876,6 +877,7 @@ Direction of view	Kijkrichting
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Richting waarin de modules wijzen, tegen de klok in van boven gezien (0: naar voren)
 Dirt on the glass	Vuil op het glas
 Discard draft	Concept negeren
+Discard the corrected tags	Gecorrigeerde aanduidingen verwerpen
 Disconnection of distribution circuits	Uitschakeling van verdeelstroomkringen
 Disconnection of final circuits	Uitschakeling van eindgroepen
 Distance	Afstand
@@ -1045,6 +1047,7 @@ End point	Eindpunt
 Enter a user name: other users see it on your locks.	Voer een gebruikersnaam in: andere gebruikers zien deze bij je vergrendelingen.
 Enter coordinates	Coördinaten invoeren
 Enter coordinates…	Coördinaten invoeren…
+Enter the structure whose devices are to be numbered.	Voer de structuur in waarvan de apparaten genummerd moeten worden.
 Entry	Item
 Equal centre distances horizontally	Gelijke hartafstand horizontaal
 Equal centre distances vertically	Gelijke hartafstand verticaal
@@ -2007,6 +2010,7 @@ On startup	Bij het starten
 On the centre line, straight from the luminaires that shine in emergency operation	Op de hartlijn, rechtstreeks van de armaturen die in noodbedrijf branden
 On the roof, joined to the air-termination conductors; move it to its place	Op het dak, verbonden met de opvanggeleiders; verplaats hem naar zijn plaats
 One category a line, shown first in this order	Eén categorie per regel, eerst getoond in deze volgorde
+One counter for different identifying letters (-K1, -KT2, -KA3)	Eén teller voor verschillende kenletters (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Eén indeling per regel: objecten die in alle gelijk zijn, delen een rij
 One leaf	Eén vleugel
 One level down	Eén niveau omlaag
@@ -2022,7 +2026,10 @@ Only of the same function category	Alleen van dezelfde functiecategorie
 Only on pages of these types (none ticked: on all)	Alleen op pagina's van deze typen (geen aangevinkt: op alle)
 Only parts whose function template provides the device's main function	Alleen artikelen waarvan de functiesjabloon de hoofdfunctie van het apparaat biedt
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
+Only tags with a question mark (pasted to number later)	Alleen aanduidingen met een vraagteken (geplakt om later te nummeren)
+Only the devices of a structure	Alleen de apparaten van een structuur
 Only the largest body	Alleen het grootste lichaam
+Only the selected devices ({})	Alleen de geselecteerde apparaten ({})
 Only when filled	Alleen indien ingevuld
 Only while the messages are of an earlier state and the project as it is now is analysed	Alleen zolang de meldingen van een eerdere staat zijn en het project zoals het nu is geanalyseerd is
 Only within the structure	Alleen binnen de structuur
@@ -2771,6 +2778,7 @@ Select device	Apparaat selecteren
 Select none	Niets selecteren
 Select objects on the page first	Selecteer eerst objecten op de pagina
 Select on this page	Selecteren op deze pagina
+Select the devices to number on the page.	Selecteer op de pagina de apparaten die genummerd moeten worden.
 Select wire	Draad selecteren
 Select wires on this page	Draden op deze pagina selecteren
 Selection ({})	Selectie ({})
@@ -3612,6 +3620,7 @@ Whole building	Heel gebouw
 Whole line-up	Hele rij
 Whole page	Hele pagina
 Whole page: {}	Hele pagina: {}
+Whole project	Hele project
 Whole words	Hele woorden
 Width / going	Breedte / aantrede
 Width / height (mm)	Breedte / hoogte (mm)
@@ -3653,6 +3662,7 @@ Wiring space between devices and ducts	Bedradingsruimte tussen apparaten en gote
 With a user account of the server; replaces the access token	Met een gebruikersaccount van de server; vervangt het toegangstoken
 With daylight	Met daglicht
 With everything below it	Met alles eronder
+With everything below it: =A1 takes the devices of =A1.P2 too	Met alles eronder: =A1 neemt ook de apparaten van =A1.P2
 With its middle where the roof was clicked in the 3D view	Met het midden waar in de 3D-weergave op het dak is geklikt
 With the current pages; the approvals so far become void	Met de huidige pagina's; de goedkeuringen tot nu toe vervallen
 With values only	Alleen met waarden

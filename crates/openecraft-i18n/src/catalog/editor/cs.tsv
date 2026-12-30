@@ -698,6 +698,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Žíly 1, 2, 3 … pro přek�
 Corner {}	Roh {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Roh: dva vodiče v pravém úhlu; při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům
 Correct the element in its field, or switch to the Text tab to drop it.	Opravte prvek v jeho poli, nebo jej zahoďte přepnutím na kartu Text.
+Correct the tags in red to number the devices.	Opravte červená označení, aby bylo možné přístroje očíslovat.
 Counted as 0 kg, no part: {}	Počítáno jako 0 kg, bez dílu: {}
 Counted as 0 kg, no weight: {}	Počítáno jako 0 kg, bez hmotnosti: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Proti směru hodinových ručiček, např. 90 pro texty směřující nahoru
@@ -876,6 +877,7 @@ Direction of view	Směr pohledu
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Směr, kterým moduly míří, proti směru hodinových ručiček při pohledu shora (0: dopředu)
 Dirt on the glass	Znečištění skla
 Discard draft	Zahodit koncept
+Discard the corrected tags	Zahodit opravená označení
 Disconnection of distribution circuits	Odpojení distribučních obvodů
 Disconnection of final circuits	Odpojení koncových obvodů
 Distance	Vzdálenost
@@ -1045,6 +1047,7 @@ End point	Koncový bod
 Enter a user name: other users see it on your locks.	Zadejte uživatelské jméno: ostatní uživatelé je uvidí u vašich zámků.
 Enter coordinates	Zadat souřadnice
 Enter coordinates…	Zadat souřadnice…
+Enter the structure whose devices are to be numbered.	Zadejte strukturu, jejíž přístroje se mají očíslovat.
 Entry	Položka
 Equal centre distances horizontally	Stejné rozteče středů vodorovně
 Equal centre distances vertically	Stejné rozteče středů svisle
@@ -2007,6 +2010,7 @@ On startup	Při spuštění
 On the centre line, straight from the luminaires that shine in emergency operation	Na ose, přímo ze svítidel svítících v nouzovém provozu
 On the roof, joined to the air-termination conductors; move it to its place	Na střeše, spojená s jímacím vedením; přesuňte ji na její místo
 One category a line, shown first in this order	Jedna kategorie na řádek, zobrazené jako první v tomto pořadí
+One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden čítač pro různá identifikační písmena (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Jeden formát na řádek: objekty shodné ve všech sdílejí řádek
 One leaf	Jedno křídlo
 One level down	O úroveň níž
@@ -2022,7 +2026,10 @@ Only of the same function category	Pouze ze stejné kategorie funkcí
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
 Only parts whose function template provides the device's main function	Jen artikly, jejichž šablona funkce poskytuje hlavní funkci přístroje
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
+Only tags with a question mark (pasted to number later)	Pouze označení s otazníkem (vložená k pozdějšímu očíslování)
+Only the devices of a structure	Pouze přístroje jedné struktury
 Only the largest body	Jen největší těleso
+Only the selected devices ({})	Pouze vybrané přístroje ({})
 Only when filled	Jen když je vyplněno
 Only while the messages are of an earlier state and the project as it is now is analysed	Jen dokud jsou hlášení z dřívějšího stavu a projekt v nynější podobě je analyzován
 Only within the structure	Pouze v rámci struktury
@@ -2771,6 +2778,7 @@ Select device	Vybrat přístroj
 Select none	Nevybrat nic
 Select objects on the page first	Nejprve vyberte objekty na stránce
 Select on this page	Vybrat na této stránce
+Select the devices to number on the page.	Vyberte na stránce přístroje k očíslování.
 Select wire	Vybrat vodič
 Select wires on this page	Vybrat vodiče na této stránce
 Selection ({})	Výběr ({})
@@ -3612,6 +3620,7 @@ Whole building	Celá budova
 Whole line-up	Celá řada
 Whole page	Celá stránka
 Whole page: {}	Celá stránka: {}
+Whole project	Celý projekt
 Whole words	Celá slova
 Width / going	Šířka / stupeň
 Width / height (mm)	Šířka / výška (mm)
@@ -3653,6 +3662,7 @@ Wiring space between devices and ducts	Prostor pro zapojení mezi přístroji a 
 With a user account of the server; replaces the access token	S uživatelským účtem serveru; nahrazuje přístupový token
 With daylight	S denním světlem
 With everything below it	Se vším, co je pod ním
+With everything below it: =A1 takes the devices of =A1.P2 too	Se vším pod ní: =A1 zahrne i přístroje =A1.P2
 With its middle where the roof was clicked in the 3D view	Se středem tam, kde se ve 3D pohledu kliklo na střechu
 With the current pages; the approvals so far become void	S aktuálními stránkami; dosavadní schválení pozbudou platnosti
 With values only	Pouze s hodnotami

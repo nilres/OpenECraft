@@ -1086,6 +1086,7 @@ Corner {}	Kulma {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
 Corners	Kulmat
 Correct the element in its field, or switch to the Text tab to drop it.	Korjaa elementti sen kentässä tai hylkää se siirtymällä Teksti-välilehdelle.
+Correct the tags in red to number the devices.	Korjaa punaiset tunnukset, jotta laitteet voidaan numeroida.
 Could not acquire all locks. The cable was not renamed.	Kaikkia lukituksia ei saatu. Kaapelia ei nimetty uudelleen.
 Could not prepare the recovery data.	Palautustietoja ei voitu valmistella.
 Could not save the sign-in preference on this device.	Kirjautumisasetusta ei voitu tallentaa tälle laitteelle.
@@ -1342,6 +1343,7 @@ Disabled	Pois käytöstä
 Discard draft	Hylkää luonnos
 Discard the branch {} with its changes? This cannot be undone.	Hylätäänkö haara {} muutoksineen? Tätä ei voi kumota.
 Discard the changes made since text mode began	Hylkää tekstitilan alkamisen jälkeen tehdyt muutokset
+Discard the corrected tags	Hylkää korjatut tunnukset
 Disconnection of distribution circuits	Jakelupiirien poiskytkentä
 Disconnection of final circuits	Ryhmäjohtojen poiskytkentä
 Dismiss the suggestion	Hylkää ehdotus
@@ -1573,6 +1575,7 @@ Enter a user name and a valid HTTP or HTTPS server address to remember this sign
 Enter a user name: other users see it on your locks.	Kirjoita käyttäjänimi: muut käyttäjät näkevät sen lukituksissasi.
 Enter coordinates	Syötä koordinaatit
 Enter coordinates…	Syötä koordinaatit…
+Enter the structure whose devices are to be numbered.	Anna rakenne, jonka laitteet numeroidaan.
 Entries of a list	Luettelon tietueet
 Entry	Merkintä
 Equal centre distances horizontally	Yhtä suuret keskipistevälit vaakasuunnassa
@@ -2951,6 +2954,7 @@ On the centre line, straight from the luminaires that shine in emergency operati
 On the roof, joined to the air-termination conductors; move it to its place	Katolla, yhdistetty sieppausjohtimiin; siirrä se paikalleen
 One KBL file (VDA 4964) per harness	Yksi KBL-tiedosto (VDA 4964) johtosarjaa kohden
 One category a line, shown first in this order	Yksi luokka riviä kohti, näytetään ensin tässä järjestyksessä
+One counter for different identifying letters (-K1, -KT2, -KA3)	Yksi laskuri eri tunnuskirjaimille (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Yksi muoto riviä kohti: kohteet, jotka ovat kaikissa samat, jakavat rivin
 One leaf	Yksi lehti
 One level down	Taso alemmas
@@ -2970,8 +2974,11 @@ Only on pages of these types (none ticked: on all)	Vain näiden tyyppien sivuill
 Only parts whose function template provides the device's main function	Vain osat, joiden toimintomalli tarjoaa laitteen päätoiminnon
 Only rows that pass all filters are shown	Vain rivit, jotka läpäisevät kaikki suodattimet, näytetään
 Only suggest changes of safety checks and rule sets	Vain ehdota muutoksia turvallisuustarkistuksiin ja sääntöjoukkoihin
+Only tags with a question mark (pasted to number later)	Vain kysymysmerkilliset tunnukset (liitetty myöhemmin numeroitaviksi)
+Only the devices of a structure	Vain yhden rakenteen laitteet
 Only the devices wired directly (with cable and core)	Vain suoraan johdotetut laitteet (kaapelilla ja johtimella)
 Only the largest body	Vain suurin kappale
+Only the selected devices ({})	Vain valitut laitteet ({})
 Only when filled	Vain kun täytetty
 Only while the messages are of an earlier state and the project as it is now is analysed	Vain kun ilmoitukset ovat aiemmasta tilasta ja projekti nykyisessä muodossaan on analysoitu
 Only with {} connection points	Vain {} liitäntäpisteellä
@@ -4012,6 +4019,7 @@ Select none	Poista valinnat
 Select objects on the page first	Valitse ensin kohteita sivulta
 Select on this page	Valitse tällä sivulla
 Select one object on the page	Valitse yksi objekti sivulta
+Select the devices to number on the page.	Valitse sivulta numeroitavat laitteet.
 Select the next one to follow	Valitse seuraava seurattava
 Select the one to follow	Valitse seurattava
 Select wire	Valitse johdin
@@ -5411,6 +5419,7 @@ With a short-circuit protective device at or upstream of the incoming terminals;
 With a user account of the server; replaces the access token	Palvelimen käyttäjätilillä; korvaa käyttöoikeustokenin
 With daylight	Päivänvalon kanssa
 With everything below it	Kaikkine alla olevineen
+With everything below it: =A1 takes the devices of =A1.P2 too	Kaikki sen alla olevat mukaan lukien: =A1 ottaa myös rakenteen =A1.P2 laitteet
 With its middle where the roof was clicked in the 3D view	Keskikohta siinä, missä kattoa napsautettiin 3D-näkymässä
 With the current pages; the approvals so far become void	Nykyisillä sivuilla; tähänastiset hyväksynnät mitätöityvät
 With the wires and cables nothing is set for	Johdoille ja kaapeleille, joille ei ole asetettu mitään

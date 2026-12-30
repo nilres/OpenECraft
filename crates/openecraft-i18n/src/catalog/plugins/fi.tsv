@@ -612,6 +612,7 @@ Device type of the function, e.g. synchronous motor, converter, encoder (empty: 
 Device {} already exists; with merge, {} joins it	Laite {} on jo olemassa; valinnalla merge {} yhdistetään siihen
 Device {} has a bus port {} already	Laitteella {} on jo väyläportti {}
 Device {} has no bus port {}	Laitteella {} ei ole väyläporttia {}
+Device {} is not numbered: it is on a released page or not among the devices to number	Laitetta {} ei numeroida: se on vapautetulla sivulla tai ei kuulu numeroitaviin laitteisiin
 Device {} is the station {}, which has ports of its own	Laite {} on asema {}, jolla on omat porttinsa
 Devices with parts that are phased out or discontinued, and their change to the successors	Laitteet, joiden osat ovat poistumassa tai poistuneet valikoimasta, ja niiden vaihto seuraajiin
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Laitteet, johdot, potentiaalit, kaapelit, riviliitinrimat, PLC, kaappi, fluidi, sähkölaskelmat, rakenne ja käännökset
@@ -1831,6 +1832,7 @@ Offset of the core designation from its automatic place, one point [dx, dy] in m
 Offset to the right in mm	Siirtymä oikealle millimetreinä
 On a face or a duct: number of the control point it goes before, from 1 (after the last one if missing)	Pinnalla tai kourussa: ohjauspisteen numero, jota ennen se tulee, alkaen 1:stä (viimeisen jälkeen, jos puuttuu)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	Projektimallin sivulla: OPTION=arvo, OPTION!=arvo, OPTION=a|b yhdistettynä merkillä & (get_template-komennon parametrit ja kaavat); mallista aloitettu projekti jättää sivun pois, kun ehto ei täyty. Tyhjä: aina
+One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Yksi laskuri laitteille, joilla on eri tunnuskirjaimet (-K1, -KT2, -KA3), eikä yksi kirjainta kohti
 One end of the connection, e.g. -K1:13	Liitännän toinen pää, esim. -K1:13
 One end, e.g. -K1:A1	Ensimmäinen pää, esim. -K1:A1
 One pattern in mm, separated by spaces: above 0 a stroke, below 0 a gap, 0 a dot, e.g. 6 -1.2 0.4 -1.2	Yksi kuvio millimetreinä välilyönnein erotettuina: yli 0 on viiva, alle 0 on väli, 0 on piste, esim. 6 -1.2 0.4 -1.2
@@ -1879,6 +1881,8 @@ Only the changes that touch the object of this ID	Vain muutokset, jotka koskevat
 Only the changes up to this time, its end included (UTC, as since)	Vain muutokset tähän ajankohtaan saakka, sen loppu mukaan lukien (UTC, kuten since)
 Only the circuit of this protective device	Vain tämän suojalaitteen virtapiiri
 Only the devices not placed yet	Vain vielä sijoittamattomat laitteet
+Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Vain tämän rakenteen ja sen alla olevien laitteet, esim. =A1, +L1 tai =A1+L1
+Only the devices pasted to be numbered later (-K1?); all others keep their tags	Vain myöhemmin numeroitaviksi liitetyt laitteet (-K1?); kaikki muut säilyttävät tunnuksensa
 Only the entries of pin_labels and contact_image can be removed	Vain merkinnät pin_labels ja contact_image voidaan poistaa
 Only the items of this kind, e.g. part, symbol or title_block	Vain tämän lajin kohteet, esim. part, symbol tai title_block
 Only the items of this standard, e.g. general; default: of every standard, with key General's first	Vain tämän standardin kohteet, esim. general; oletus: kaikista standardeista, ja avaimella Generalin kohde ensin
@@ -1901,6 +1905,7 @@ Only the texts of these pages and of the devices and cables on them: names and r
 Only the texts of this symbol or wire	Vain tämän symbolin tai johdon tekstit
 Only the values of this property, by key or name	Vain tämän ominaisuuden arvot avaimen tai nimen perusteella
 Only these cards, separated by commas	Vain nämä kortit pilkuilla erotettuina
+Only these devices (tags separated by commas)	Vain nämä laitteet (tunnukset pilkuilla erotettuina)
 Only these groups of the first column (e.g. +UV1 or -X*, several separated by commas); empty: all	Vain nämä ensimmäisen sarakkeen ryhmät (esim. +UV1 tai -X*, useita pilkuin erotettuina); tyhjä: kaikki
 Only these identifying letters (separated by commas, e.g. K,Q)	Vain nämä tunnuskirjaimet (pilkuilla erotettuina, esim. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Vain nämä kohteet muodossa <kind>:<key> pilkuilla erotettuina (vastauksen luettelemat nimet). Kohde, jonka merkintä on uncertain, lähetetään vain, kun se nimetään tässä: historia ei osoita, että sen tila on tehty pääkirjaston tilasta, jonka lähetys korvaa kaikilta
@@ -1937,6 +1942,7 @@ Other end of the wire, e.g. -X1:3	Johdon toinen pää, esim. -X1:3
 Other end of the wire, e.g. -X1:3: only this wire	Johtimen toinen pää, esim. -X1:3: vain tämä johdin
 Other end, e.g. -X1:3	Toinen pää, esim. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Muut päätoiminnot (moottorinsuojakytkimet, katkaisijat …) piirtävät myös apukoskettimiensa kosketinkuvion (oletus false)
+Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it	Yksittäisille laitteille muut tunnukset kuin numerointi antaa: {\"-K1\": \"-K7\"}; muut laitteet lasketaan kuin ilman niitä
 Outer diameter in mm, 0 = estimated	Ulkohalkaisija millimetreinä, 0 = arvioitu
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Suorien osuuksien ulkomitat, mm, esim. 200, 150, 300
 Outline: dash_dot, dashed or solid	Ääriviiva: dash_dot, dashed tai solid

@@ -698,6 +698,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru condu
 Corner {}	Colțul {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
 Correct the element in its field, or switch to the Text tab to drop it.	Corectați elementul în câmpul său sau treceți la fila Text pentru a-l abandona.
+Correct the tags in red to number the devices.	Corectați identificatorii cu roșu pentru a numerota dispozitivele.
 Counted as 0 kg, no part: {}	Socotite 0 kg, fără piesă: {}
 Counted as 0 kg, no weight: {}	Socotite 0 kg, fără greutate: {}
 Counter-clockwise, e.g. 90 for texts running upwards	În sens antiorar, de ex. 90 pentru texte orientate în sus
@@ -876,6 +877,7 @@ Direction of view	Direcția privirii
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Direcția spre care sunt orientate modulele, în sens antiorar văzut de sus (0: spre față)
 Dirt on the glass	Murdărirea sticlei
 Discard draft	Renunțare la ciornă
+Discard the corrected tags	Renunțare la identificatorii corectați
 Disconnection of distribution circuits	Deconectarea circuitelor de distribuție
 Disconnection of final circuits	Deconectarea circuitelor finale
 Distance	Distanță
@@ -1045,6 +1047,7 @@ End point	Punct de sfârșit
 Enter a user name: other users see it on your locks.	Introduceți un nume de utilizator: ceilalți utilizatori îl văd la blocările dvs.
 Enter coordinates	Introduceți coordonate
 Enter coordinates…	Introduceți coordonate…
+Enter the structure whose devices are to be numbered.	Introduceți structura ale cărei dispozitive trebuie numerotate.
 Entry	Intrare
 Equal centre distances horizontally	Distanțe egale între centre pe orizontală
 Equal centre distances vertically	Distanțe egale între centre pe verticală
@@ -2007,6 +2010,7 @@ On startup	La pornire
 On the centre line, straight from the luminaires that shine in emergency operation	Pe axă, direct de la corpurile de iluminat care luminează în funcționare de siguranță
 On the roof, joined to the air-termination conductors; move it to its place	Pe acoperiș, legată de conductoarele de captare; mutați-o la locul ei
 One category a line, shown first in this order	O categorie pe linie, afișate primele în această ordine
+One counter for different identifying letters (-K1, -KT2, -KA3)	Un singur contor pentru litere de identificare diferite (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Un format pe linie: obiectele egale în toate împart un rând
 One leaf	Un canat
 One level down	Un nivel mai jos
@@ -2022,7 +2026,10 @@ Only of the same function category	Doar din aceeași categorie de funcții
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
 Only parts whose function template provides the device's main function	Doar articolele al căror șablon de funcție oferă funcția principală a dispozitivului
 Only rows that pass all filters are shown	Se afișează doar rândurile care trec de toate filtrele
+Only tags with a question mark (pasted to number later)	Numai identificatori cu semn de întrebare (lipiți pentru numerotare ulterioară)
+Only the devices of a structure	Numai dispozitivele unei structuri
 Only the largest body	Doar cel mai mare corp
+Only the selected devices ({})	Numai dispozitivele selectate ({})
 Only when filled	Doar dacă este completat
 Only while the messages are of an earlier state and the project as it is now is analysed	Doar cât timp mesajele sunt dintr-o stare anterioară și proiectul așa cum este acum este analizat
 Only within the structure	Numai în cadrul structurii
@@ -2771,6 +2778,7 @@ Select device	Selectare dispozitiv
 Select none	Deselectare totală
 Select objects on the page first	Selectați întâi obiecte pe pagină
 Select on this page	Selectare pe această pagină
+Select the devices to number on the page.	Selectați pe pagină dispozitivele de numerotat.
 Select wire	Selectează firul
 Select wires on this page	Selectare conductoare pe această pagină
 Selection ({})	Selecție ({})
@@ -3611,6 +3619,7 @@ Whole building	Întreaga clădire
 Whole line-up	Tot rândul
 Whole page	Pagină întreagă
 Whole page: {}	Pagină întreagă: {}
+Whole project	Întregul proiect
 Whole words	Cuvinte întregi
 Width / going	Lățime / treaptă
 Width / height (mm)	Lățime / înălțime (mm)
@@ -3652,6 +3661,7 @@ Wiring space between devices and ducts	Spațiu de cablare între dispozitive și
 With a user account of the server; replaces the access token	Cu un cont de utilizator al serverului; înlocuiește tokenul de acces
 With daylight	Cu lumină naturală
 With everything below it	Cu tot ce se află sub el
+With everything below it: =A1 takes the devices of =A1.P2 too	Cu tot ce se află dedesubt: =A1 include și dispozitivele din =A1.P2
 With its middle where the roof was clicked in the 3D view	Cu mijlocul unde s-a dat clic pe acoperiș în vederea 3D
 With the current pages; the approvals so far become void	Cu paginile curente; avizele de până acum devin nule
 With values only	Numai cu valori

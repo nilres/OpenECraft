@@ -678,6 +678,7 @@ Core labels placed by hand	수동으로 배치된 심선 레이블
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	교차된 전선에 심선 1, 2, 3 …, 그리고 GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	모서리: 직각으로 만나는 두 연결선. 자동 연결이 켜져 있으면 그 쪽을 마주하는 접속점이 여기에 배선됩니다
 Correct the element in its field, or switch to the Text tab to drop it.	필드에서 요소를 수정하거나 '텍스트' 탭으로 전환하여 버리십시오.
+Correct the tags in red to number the devices.	장치에 번호를 매기려면 빨간색 태그를 수정하세요.
 Counted as 0 kg, no part: {}	0 kg로 계산, 부품 없음: {}
 Counted as 0 kg, no weight: {}	0 kg로 계산, 무게 없음: {}
 Counter-clockwise, e.g. 90 for texts running upwards	시계 반대 방향, 예: 위쪽으로 쓰는 텍스트는 90
@@ -850,6 +851,7 @@ Direction of view	시선 방향
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	모듈이 향하는 방향, 위에서 보아 반시계 방향 (0: 앞쪽)
 Dirt on the glass	유리의 오염
 Discard draft	초안 취소
+Discard the corrected tags	수정한 태그 폐기
 Disconnection of distribution circuits	배전 회로의 차단
 Disconnection of final circuits	최종 회로의 차단
 Distance	거리
@@ -1014,6 +1016,7 @@ End brackets and end plates from the tech data of the terminal parts (End bracke
 Enter a user name: other users see it on your locks.	사용자 이름을 입력하세요. 다른 사용자가 내 잠금에서 이 이름을 봅니다.
 Enter coordinates	좌표 입력
 Enter coordinates…	좌표 입력…
+Enter the structure whose devices are to be numbered.	번호를 매길 장치의 구조를 입력하세요.
 Entry	항목
 Equal centre distances horizontally	가로 중심 거리 같게
 Equal centre distances vertically	세로 중심 거리 같게
@@ -1945,6 +1948,7 @@ On half of the working plane	작업면의 절반에서
 On startup	시작할 때
 On the centre line, straight from the luminaires that shine in emergency operation	중심선에서, 비상 운전 시 빛을 내는 조명기구로부터 직접
 On the roof, joined to the air-termination conductors; move it to its place	지붕 위에서 수뢰 도체에 연결됩니다. 제자리로 옮기세요
+One counter for different identifying letters (-K1, -KT2, -KA3)	서로 다른 식별 문자에 하나의 카운터 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	한 줄에 형식 하나: 모두에서 같은 객체는 한 행을 공유
 One leaf	한 날개
 One level down	한 레벨 아래로
@@ -1959,6 +1963,9 @@ Only messages of the current page	현재 페이지의 메시지만
 Only on pages of these types (none ticked: on all)	이 유형의 페이지에서만(선택 없음 = 모두)
 Only parts whose function template provides the device's main function	기능 템플릿이 장치의 주 기능을 제공하는 부품만
 Only rows that pass all filters are shown	모든 필터를 통과한 행만 표시됩니다
+Only tags with a question mark (pasted to number later)	물음표가 있는 태그만 (나중에 번호를 매기려고 붙여넣은 것)
+Only the devices of a structure	한 구조의 장치만
+Only the selected devices ({})	선택한 장치만 ({})
 Only when filled	채워진 경우에만
 Only while the messages are of an earlier state and the project as it is now is analysed	메시지가 이전 상태의 것이고 프로젝트의 현재 상태가 분석된 경우에만
 Only within the structure	이 구조 안에서만
@@ -2681,6 +2688,7 @@ Select device	장치 선택
 Select none	선택 안 함
 Select objects on the page first	먼저 페이지에서 개체를 선택하십시오
 Select on this page	이 페이지에서 선택
+Select the devices to number on the page.	번호를 매길 장치를 페이지에서 선택하세요.
 Select wire	전선 선택
 Select wires on this page	이 페이지에서 전선 선택
 Selection ({})	선택({})
@@ -3496,6 +3504,7 @@ Whole building	건물 전체
 Whole line-up	전체 열
 Whole page	페이지 전체
 Whole page: {}	페이지 전체: {}
+Whole project	전체 프로젝트
 Whole words	단어 단위로
 Width / going	폭 / 발판
 Width / height (mm)	너비 / 높이(mm)
@@ -3537,6 +3546,7 @@ Wiring space between devices and ducts	장치와 덕트 사이의 배선 공간
 With a user account of the server; replaces the access token	서버의 사용자 계정으로. 액세스 토큰을 대체합니다
 With daylight	주광 포함
 With everything below it	그 아래의 모든 항목 포함
+With everything below it: =A1 takes the devices of =A1.P2 too	아래에 있는 모든 것 포함: =A1은 =A1.P2의 장치도 포함합니다
 With its middle where the roof was clicked in the 3D view	3D 보기에서 지붕을 클릭한 위치에 중심을 둠
 With the current pages; the approvals so far become void	현재 페이지로 제출합니다. 지금까지의 승인은 무효가 됩니다
 With values only	값이 있는 항목만
