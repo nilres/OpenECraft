@@ -306,7 +306,7 @@ parts the project uses are imported too, with their data and their function temp
 each device gets the parts its functions name. A function of the terminal category is a
 terminal of its strip, labelled with the designation the export gives it there, so the
 strip keeps its terminals in the order of their designations; the cable definition lines
-become cables, while potentials follow in a later step.
+become cables, the potential definition points name and define their potentials.
 
 | In the export | In the project |
 | --- | --- |
@@ -316,6 +316,8 @@ become cables, while potentials follow in a later step.
 | Lines, polygons, circles and texts drawn on the page | lines, polygons, circles and texts of the page |
 | Cable definition line (a `SPECIAL/4` function with a line across wires) | a cable definition: the wires it crosses become the cores of its cable, which its designation names (`-W1`) and which takes the `=` and `+` texts of the structure box its line lies in; a line without a length stays a connection marker; a cable drawn on a further page keeps the cores of the first one and gets one for every wire it has left; a connection definition point where the line crosses a wire names the core by its number or colour; the cable takes its part and cross-section from the line and its spare cores from the part |
 | Connection definition point on a wire | a connection definition point: its wire gets the colour, cross-section, type, length and part it names, and its designation; a cross-section in a unit other than mm² keeps the plain number of the file |
+| Potential definition point on a wire | a potential definition point with the name of the potential, and the definition of the potential: type, value (as its voltage), frequency, superior potential, remark, and the colour, cross-section, type and part of its wires |
+| Interruption point | an interruption point with its complete name (`2L1`); points of one name under two functions stay apart; the cross references run from page to page |
 | Texts of a function (property placements) | the texts stand where the function has them, else where its symbol puts them: the device tag (only where it was entered, as EPLAN shows it), below it the data that has content, the designations at their connection points and the number of a terminal. Tag, designations and terminal number follow the device when it is edited; the other texts are drawn as they read in the file |
 | Object ID of a page, a placed function or a cable definition line (`A1`) | a foreign key of the system `eplan` |
 | Overview, cable overview, panel layout and model view pages | left out: the export holds no drawing for the overview pages, they are generated from the project; the panel layout follows in a later step |
@@ -324,7 +326,7 @@ The wires of a page are the automatic connections between connection points that
 the wires and wire numbers of the export are not read. The import says what it left out:
 the pages of each kind and those it could not read (one broken page does not stop the import), the
 placements whose symbol it cannot draw, connection markers, placeholders and transfers,
-and the records it did not understand. Potentials are not imported yet.
+and the records it did not understand.
 
 The report *Import report* (*Reports*, `report --kind import_report` on the command line) lists all of it
 one by one, and stays in the project: every page left out, each symbol, device, cable and connection or

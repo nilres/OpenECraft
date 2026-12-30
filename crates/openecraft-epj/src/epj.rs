@@ -5,8 +5,9 @@
 //! export itself defines (`symlib::ema::definitions`); step two reads the parts the project
 //! uses (`O117`) and gives each device the parts its functions name. One way only; the
 //! terminals of a terminal strip arrive as the terminals of their strips, ordered by their
-//! designation, the cable definition lines become cables of the wires they cross, while
-//! potentials and the panel layout come in later steps. Every
+//! designation, the cable definition lines become cables of the wires they cross, the
+//! potential definition points name and define their potentials, while the panel layout
+//! comes in a later step. Every
 //! function placement is a symbol of its own, tagged by its designation (the same tag on two pages
 //! of the same page structure is one device; a tag reused under another structure is left
 //! untagged, as the export does not name the structure texts); the wires are the automatic
@@ -36,6 +37,8 @@
 //! | `O117/S99x5` | `A1381` 4; `P11` `P21000_1` | a core of a cable part: its number or colour; a cable gets the cores of its part that no wire uses as spare ones |
 //! | `O17/P11` | `P20043` | cross-section of the cores of a cable definition line; its first part (`P20100_1`) is the part of the cable |
 //! | `O59/P11` | `P31004` | connection definition point where a cable definition line crosses a wire: the number or colour of the core |
+//! | `O93/P11` | `P33000`, `P31006`, `P33003`, `P33004`, `P33001`, `P20045` | a potential definition point: name, type, value, frequency, superior potential and remark of the potential; colour, cross-section, type and part of its wires as at `O59` |
+//! | `O70/P144` | `P20012` to `P20015` | prefix, identifier, counter and subcounter of an interruption point |
 //! | `O59/P11` | `P31000`, `P31002`, `P31004`, `P31009`, `P31011`, `P31048`, `P31059`, `P20100_1` | a connection definition point on another wire: length, cross-section, colour, description, designation, type, unit of the cross-section and part of the wire |
 //! | `O4`, `O17` | `A1` | the object ID in EPLAN: a page, a placement and a cable definition line keep it as a foreign key of the system `eplan` |
 //! | `O17/P11` | `P20100_1`, `P20101_1` … | the parts the function names: the part number and the count of each (`_2`, `_3` … the further ones); a device gets the parts of all its functions |
@@ -48,6 +51,7 @@ use crate::geom::p;
 use crate::macros::{self, MacroExt};
 use crate::model::Project;
 use crate::parts::{self, PartsDb};
+use crate::potentials::{PotentialDef, PotentialKind};
 use crate::routing;
 use crate::symlib::ema::{self, definitions, Source, Which};
 use crate::symlib::UserSymbol;
@@ -232,8 +236,12 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
 
 /// Makes a project of an [`Export`].
 fn apply(export: Export) -> Import {
-    let Export { name, parts, cores: part_cores, pages, left_out: not_read, notes: mut left_out, unread } = export;
+    let Export { name, parts, cores: part_cores, mut pages, left_out: not_read, notes: mut left_out, unread } = export;
     let mut project = Project::default();
+    if scope_interruptions(&mut pages) {
+        // As EPLAN shows them: from page to page.
+        project.xref.interruptions = crate::model::InterruptionMode::Chain;
+    }
     project.pages.clear();
     project.info.name = name;
     project.parts = parts;
@@ -267,7 +275,8 @@ fn apply(export: Export) -> Import {
         project.pages[at].name = page_name;
         project.pages[at].frame = frame_of(&mut project, d.sheet);
         let ids: BTreeSet<u64> = crate::ops::all_ids(&project.pages[at]).into_iter().collect();
-        let added = connect(&mut project, at, &ids);
+        // EPLAN's connections run through boxes and symbols: only connection points end them.
+        let added = routing::connect_through_symbols(&mut project, at, &ids);
         // Autoconnect does not connect across the break points the export places.
         let breaks: Vec<crate::geom::P> = v.connection_markers.iter().filter(|m| m.kind == ema::BREAK_POINT).map(|m| m.position).collect();
         let before = project.pages[at].wires.len();
@@ -291,6 +300,9 @@ fn apply(export: Export) -> Import {
     let points = place_points(&mut project, &pages, &naming);
     let given = points.len();
     naming.extend(points);
+    let potentials = place_potentials(&mut project, &pages);
+    let named = potentials.len();
+    naming.extend(potentials);
     openecraft_core::conndef::apply_all(&mut project);
     // The points that name cores or are on the page are used, so they are no markers left out.
     markers -= naming.len();
@@ -314,7 +326,10 @@ fn apply(export: Export) -> Import {
     if !cables.is_empty() {
         left_out.push(tr_fmt!("{} cables are defined by the cable definition lines; {} wires are their cores", cables.len(), cores));
     }
-    left_out.push(tr("Potentials and the panel layout of the export were not imported yet").into());
+    if named > 0 {
+        left_out.push(tr_fmt!("{} potential definition points were imported; {} potentials are defined", named, project.potentials.len()));
+    }
+    left_out.push(tr("The panel layout of the export was not imported yet").into());
     let mut entries = not_read.entries;
     entries.extend(unread::missing(&project, &pages, &naming));
     entries.extend(unread);
@@ -373,6 +388,93 @@ fn place_points(project: &mut Project, pages: &[ExportPage], naming: &BTreeSet<(
     placed
 }
 
+/// The structure an interruption point is in belongs to its name only where another function has points of the same name.
+/// Returns whether there are any.
+fn scope_interruptions(pages: &mut [ExportPage]) -> bool {
+    let mut scopes: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for point in pages.iter().flat_map(|d| &d.variant.connections.interruptions) {
+        scopes.entry(point.label.clone()).or_default().insert(point.values.connection_scope().to_string());
+    }
+    for point in pages.iter_mut().flat_map(|d| &mut d.variant.connections.interruptions) {
+        if point.values.connection_scope().is_empty() || scopes.get(&point.label).is_some_and(|all| all.len() < 2) {
+            point.values.remove(crate::functions::CONNECTION_SCOPE);
+        }
+    }
+    !scopes.is_empty()
+}
+
+/// Puts the potential definition points of the export that name a potential and lie on a wire on their pages, and defines
+/// the potentials. Points of one name define one potential: the first that names a value gives it. Returns the points by
+/// page and index.
+fn place_potentials(project: &mut Project, pages: &[ExportPage]) -> Vec<(usize, usize)> {
+    let mut placed = Vec::new();
+    for (at, page) in pages.iter().enumerate() {
+        for (i, m) in page.variant.connection_markers.iter().enumerate() {
+            let Some(found) = (m.kind == ema::POTENTIAL_POINT).then(|| potential(&m.properties)).flatten() else { continue };
+            if openecraft_core::conndef::wire_at(&project.pages[at], m.position).is_none() {
+                continue;
+            }
+            let id = project.new_id();
+            project.pages[at].symbols.push(crate::model::SymbolInst { id, sym: crate::symbols::POTENTIAL_POINT.into(), pos: m.position, label: found.name.clone(), pins: vec![String::new()], ..Default::default() });
+            keep_object_id(project, &m.object, id);
+            placed.push((at, i));
+            match project.potentials.iter_mut().find(|d| d.name == found.name) {
+                Some(d) => complete_potential(d, found),
+                None => project.potentials.push(found),
+            }
+        }
+    }
+    placed
+}
+
+/// The potential a definition point names (33000), as its properties define it: 31006 the type, 33003 the value, 33004 the
+/// frequency, 33001 the superior potential, 20045 the remark, and the values of its connections as [`take_values`] reads
+/// them. The numbers of the types are those of `PinPotentialType` in EPLAN's API reference; M is the reference point of a
+/// direct voltage and PEN a protective conductor.
+fn potential(properties: &BTreeMap<String, String>) -> Option<PotentialDef> {
+    let text = |name: &str| openecraft_parts::language_text(properties.get(name).map_or("", String::as_str)).trim().to_string();
+    let name = Some(text("P33000")).filter(|n| !n.is_empty())?;
+    let mut of_wires = crate::model::ConnDef::default();
+    take_values(&mut of_wires, properties);
+    let kind = match text("P31006").as_str() {
+        "1" => PotentialKind::L,
+        "2" => PotentialKind::N,
+        "3" | "8" => PotentialKind::Pe,
+        "4" => PotentialKind::DcPlus,
+        "5" | "6" => PotentialKind::DcMinus,
+        _ => PotentialKind::Other,
+    };
+    Some(PotentialDef {
+        kind,
+        // EPLAN gives the name as the value where nothing was entered.
+        voltage: Some(text("P33003")).filter(|v| *v != name).unwrap_or_default(),
+        frequency: text("P33004").replace(',', ".").parse().ok().filter(|f| (0.0..=crate::potentials::MAX_FREQUENCY).contains(f)).unwrap_or(0.),
+        signal_of: Some(text("P33001")).filter(|v| *v != name).unwrap_or_default(),
+        description: text("P20045"),
+        color: of_wires.color,
+        cross_section: of_wires.cross_section,
+        wire_type: of_wires.wire_type,
+        part: of_wires.part,
+        name,
+        ..Default::default()
+    })
+}
+
+/// Gives a potential what a further definition point names and the ones before did not.
+fn complete_potential(d: &mut PotentialDef, more: PotentialDef) {
+    if d.kind == PotentialKind::Other {
+        d.kind = more.kind;
+    }
+    if d.frequency == 0. {
+        d.frequency = more.frequency;
+    }
+    for (own, given) in [(&mut d.voltage, more.voltage), (&mut d.signal_of, more.signal_of), (&mut d.description, more.description), (&mut d.color, more.color), (&mut d.cross_section, more.cross_section), (&mut d.wire_type, more.wire_type), (&mut d.part, more.part)] {
+        if own.is_empty() {
+            *own = given;
+        }
+    }
+}
+
 /// Gives a connection definition point the values of its properties: 31004 the colour, or the number of a core, which is
 /// none of a wire; 31002 the cross-section and 31059 its unit, of which 0 (mm²) is known; 31048 the type, 31000 the length
 /// in metres, 31011 the designation, 31009 the description and 20100 the part. False: it has no value.
@@ -407,17 +509,6 @@ fn keep_object_id(project: &mut Project, foreign: &str, object: u64) {
     if !foreign.is_empty() {
         project.foreign_keys.put(SYSTEM, foreign, Some(object));
     }
-}
-
-/// Draws the automatic connections of a page. EPLAN's run through a box to the connection
-/// points on its outline and inside it, so the symbols without connection points are no
-/// obstacles here.
-fn connect(project: &mut Project, at: usize, ids: &BTreeSet<u64>) -> Vec<u64> {
-    let all = std::mem::take(&mut project.pages[at].symbols);
-    project.pages[at].symbols = all.iter().filter(|s| project.symbol(&s.sym).is_none_or(|d| !d.pins.is_empty())).cloned().collect();
-    let added = routing::apply_autoconnect_to(project, at, ids, Some(ids));
-    project.pages[at].symbols = all;
-    added
 }
 
 /// Draws a cable definition line on page `at`: the wires it crosses become cores of its

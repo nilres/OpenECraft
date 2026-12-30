@@ -333,8 +333,8 @@ sentido. Los artículos que usa el proyecto también se importan, con sus datos 
 de función, y cada dispositivo recibe los artículos que nombran sus funciones. Una función de la
 categoría borne se convierte en un borne de su regleta y recibe la designación que la
 exportación le da allí; la regleta conserva así sus bornes en el orden de sus designaciones.
-Las líneas de definición de cable se convierten en cables, mientras que los potenciales llegarán
-en un paso posterior.
+Las líneas de definición de cable se convierten en cables, y los puntos de definición de
+potencial nombran y definen sus potenciales.
 
 | En la exportación | En el proyecto |
 | --- | --- |
@@ -344,6 +344,8 @@ en un paso posterior.
 | Líneas, polígonos, círculos y textos dibujados en la página | líneas, polígonos, círculos y textos de la página |
 | Línea de definición de cable (una función `SPECIAL/4` con una línea a través de hilos) | una definición de cable: los hilos que cruza pasan a ser los conductores de su cable, que su designación nombra (`-W1`) y que toma los textos `=` y `+` del cuadro de estructura donde está su línea; una línea sin longitud sigue siendo una marca de conexión; un cable dibujado en una página posterior conserva los conductores del primero y toma uno por cada hilo que le falte; un punto de definición de conexión donde la línea cruza un hilo da al conductor su número o color; el cable toma el artículo y la sección de la línea y los conductores libres del artículo |
 | Punto de definición de conexión en un hilo | un punto de definición de conexión: su hilo recibe el color, la sección, el tipo, la longitud y el artículo que nombra, y su designación; una sección en otra unidad que mm² conserva el número sin más del archivo |
+| Punto de definición de potencial en un hilo | un punto de definición de potencial con el nombre del potencial, y la definición del potencial: tipo, valor (como su tensión), frecuencia, potencial superior, comentario, y el color, la sección, el tipo y el artículo de sus hilos |
+| Punto de interrupción | un punto de interrupción con su nombre completo (`2L1`); los puntos de un mismo nombre bajo dos funciones quedan separados; las referencias cruzadas van de página en página |
 | Textos de una función (colocaciones de propiedades) | los textos están donde los tiene la función, si no donde los dispone su símbolo: el identificador del aparato (solo donde se introdujo, como lo muestra EPLAN), debajo los datos que tienen contenido, las designaciones en sus puntos de conexión y el número de un borne. Identificador, designaciones y número de borne siguen al aparato cuando se edita; los demás textos se dibujan tal como están en el archivo |
 | ID de objeto de una página, de una función colocada o de una línea de definición de cable (`A1`) | una clave externa del sistema `eplan` |
 | Páginas de resumen, resumen de cables, disposición y vista del modelo | omitidas: la exportación no contiene dibujo de las páginas de resumen, se generan a partir del proyecto; la disposición llegará en un paso posterior |
@@ -352,7 +354,7 @@ Los hilos de una página son las conexiones automáticas entre puntos de conexi�
 los hilos y los números de hilo de la exportación no se leen. La importación indica lo que
 omitió: las páginas de cada clase y las que no pudo leer (una página defectuosa no detiene la
 importación), las colocaciones cuyo símbolo no puede dibujar, marcas de conexión, marcadores de
-posición y transferencias, y los registros que no entendió. Los potenciales aún no se importan.
+posición y transferencias, y los registros que no entendió.
 
 El informe *Informe de importación* (*Informes*, `report --kind import_report` en la línea de comandos)
 lo enumera todo uno a uno y permanece en el proyecto: cada página omitida, cada símbolo, aparato, cable y

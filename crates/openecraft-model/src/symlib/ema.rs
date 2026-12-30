@@ -62,6 +62,8 @@ pub struct BoundText {
 
 /// The kind of the connection marker that stops automatic connections.
 pub const BREAK_POINT: &str = "autoconnect break point";
+/// The kind of the marker of a potential definition point of a project page.
+pub const POTENTIAL_POINT: &str = "potential definition point";
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct ConnectionMarker {
@@ -669,6 +671,10 @@ impl Reader<'_> {
             let pin = &symbol.pins[i % k];
             let name = if label.is_empty() { pin.label.as_str() } else { label };
             let label = if plug.is_empty() { name.to_string() } else { format!("{plug}.{name}") };
+            // The wires of a project page leave a point where its symbol says; in a macro they are drawn by the user.
+            if let Some(mask) = symbol.pin_directions.get(&(i % k)).filter(|_| self.per_function) {
+                target.pin_directions.insert(target.pins.len(), connections::turned(*mask, f));
+            }
             target.pins.push(UserPin { pos: pt(pin.pos), label, internal: false, ..Default::default() });
         }
         for pole in 0..poles {
@@ -782,6 +788,8 @@ impl Reader<'_> {
                             self.unresolved(el, f, "visible connection-definition glyph unavailable");
                         }
                     }
+                    // On a page of a project the point is one of the page and drawn as such.
+                    ("O93", Some("SPECIAL"), Some("309")) if self.per_function => self.marker(el, f, POTENTIAL_POINT),
                     ("O93", Some("SPECIAL"), Some(id @ ("18" | "25"))) => {
                         self.marker(el, f, "potential connection point");
                         // The point lies on the wire: of its definition only the glyph is drawn.

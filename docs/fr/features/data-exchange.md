@@ -342,8 +342,8 @@ du dessin ; dans un seul sens. Les articles utilisés par le projet sont import�
 avec leurs données et leurs modèles de fonction, et chaque appareil reçoit les articles que
 ses fonctions nomment. Une fonction de la catégorie borne devient une borne de son bornier,
 avec la désignation que l'export lui donne là ; le bornier garde ainsi ses bornes dans l'ordre
-de leurs désignations. Les lignes de définition de câble deviennent des câbles, pendant que
-les potentiels viendront à une étape ultérieure.
+de leurs désignations. Les lignes de définition de câble deviennent des câbles, les
+points de définition de potentiel nomment et définissent leurs potentiels.
 
 | Dans l'export | Dans le projet |
 | --- | --- |
@@ -353,6 +353,8 @@ les potentiels viendront à une étape ultérieure.
 | Lignes, polygones, cercles et textes dessinés sur la page | lignes, polygones, cercles et textes de la page |
 | Ligne de définition de câble (une fonction `SPECIAL/4` avec une ligne à travers des fils) | une définition de câble : les fils qu'elle croise deviennent les conducteurs de son câble, que sa désignation nomme (`-W1`) et qui prend les textes `=` et `+` du cadre de structure où sa ligne se trouve ; une ligne sans longueur reste un repère de connexion ; un câble dessiné sur une page suivante garde les conducteurs du premier et en prend un pour chaque fil qui lui manque ; un point de définition de connexion là où la ligne croise un fil donne au conducteur son numéro ou sa couleur ; le câble prend l'article et la section de la ligne et les conducteurs libres de l'article |
 | Point de définition de connexion sur un fil | un point de définition de connexion : son fil reçoit la couleur, la section, le type, la longueur et l'article qu'il nomme, et sa désignation ; une section dans une autre unité que mm² garde le simple nombre du fichier |
+| Point de définition de potentiel sur un fil | un point de définition de potentiel avec le nom du potentiel, et la définition du potentiel : type, valeur (comme sa tension), fréquence, potentiel supérieur, remarque, ainsi que couleur, section, type et article de ses fils |
+| Point d'interruption | un point d'interruption avec son nom complet (`2L1`) ; les points d'un même nom sous deux fonctions restent séparés ; les renvois vont de page en page |
 | Textes d'une fonction (placements de propriétés) | les textes sont là où la fonction les a, sinon là où son symbole les dispose : le repère de l'appareil (seulement là où il a été saisi, comme EPLAN le montre), en dessous les données qui ont un contenu, les désignations à leurs points de connexion et le numéro d'une borne. Repère, désignations et numéro de borne suivent l'appareil quand il est modifié ; les autres textes sont dessinés tels qu'ils sont dans le fichier |
 | ID d'objet d'une page, d'une fonction placée ou d'une ligne de définition de câble (`A1`) | une clé étrangère du système `eplan` |
 | Pages de vue d'ensemble, de vue d'ensemble des câbles, d'implantation et de vue du modèle | omises : l'export ne contient aucun dessin des pages de vue d'ensemble, elles sont générées à partir du projet ; l'implantation viendra à une étape ultérieure |
@@ -361,8 +363,7 @@ Les fils d'une page sont les connexions automatiques entre les points de connexi
 rejoignent ; les fils et les numéros de fils de l'export ne sont pas lus. L'import indique ce
 qu'il a omis : les pages de chaque sorte et celles qu'il n'a pas pu lire (une page défectueuse
 n'arrête pas l'import), les placements dont il ne peut pas dessiner le symbole, les repères de
-connexion, espaces réservés et reports et les enregistrements qu'il n'a pas compris. Les
-potentiels ne sont pas encore importés.
+connexion, espaces réservés et reports et les enregistrements qu'il n'a pas compris.
 
 Le rapport *Rapport d'importation* (*Rapports*, `report --kind import_report` en ligne de commande)
 énumère le tout un par un et reste dans le projet : chaque page omise, chaque symbole, appareil, câble et

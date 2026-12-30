@@ -44,8 +44,16 @@ impl super::Reader<'_> {
         let c = &mut self.result.connections;
         match number {
             "8" => {
-                c.interruptions.push(interruption(el, f));
-                self.interruption_directions.push(def.and_then(|d| directions(&d, f)).unwrap_or_default());
+                let mut point = interruption(el, f);
+                if self.per_function {
+                    // Two points of one name under two functions are two; the import drops the scope where it tells nothing apart.
+                    point.values.insert("function.connection_scope".into(), super::structure_of(el).structure());
+                }
+                c.interruptions.push(point);
+                // Without the definition: the even variants connect sideways, the odd ones up and down.
+                let upright = el.attribute("A1263").and_then(|v| v.parse::<u32>().ok()).unwrap_or(0) % 2 == 1;
+                let usual = || if self.per_function { [if upright { 1 } else { 2 }, if upright { 4 } else { 8 }].into_iter().filter_map(|bit| direction(bit, f)).collect() } else { Vec::new() };
+                self.interruption_directions.push(def.and_then(|d| directions(&d, f)).unwrap_or_else(usual));
             }
             "45" => c.conn_defs.push(conn_def(f)),
             "2" => match structure_box(el, f) {
@@ -102,6 +110,17 @@ pub(super) fn resolves(el: &Element, number: &str, mappings: &[UserSymbol]) -> b
 /// interruption point, connection definition point without graphic, structure box.
 pub(super) fn native(number: &str) -> bool {
     matches!(number, "64" | "66" | "67" | "72" | "70" | "69" | "8" | "45" | "2")
+}
+
+/// The sides of [`UserSymbol::pin_directions`] of a definition placed in `f`.
+pub(super) fn turned(mask: u8, f: Frame) -> u8 {
+    let bit = |d| match d {
+        TeeDir::Up => 1,
+        TeeDir::Right => 2,
+        TeeDir::Down => 4,
+        TeeDir::Left => 8,
+    };
+    [1, 2, 4, 8].into_iter().filter(|b| mask & b != 0).filter_map(|b| direction(b, f)).fold(0, |all, d| all | bit(d))
 }
 
 /// The page direction of a direction of a definition (up 1, right 2, down 4, left 8)
@@ -166,11 +185,15 @@ pub fn junction(def: &UserSymbol, f: Frame) -> Option<Junction> {
     }
 }
 
-/// An interruption point at the origin of `f`, named by its identifier and counter;
-/// [`orient`] turns it.
+/// An interruption point at the origin of `f`, named by its prefix, identifier and counter, and behind a point its
+/// subcounter (`2L1`, `L1.2`); [`orient`] turns it.
 pub(super) fn interruption(el: &Element, f: Frame) -> SymbolInst {
     let props = el.child("P144").or_else(|| el.child("P150"));
-    let label: String = ["P20013", "P20014"].into_iter().filter_map(|k| props.and_then(|p| p.attribute(k))).collect();
+    let part = |k: &str| props.and_then(|p| p.attribute(k)).map(str::trim).filter(|t| !t.is_empty());
+    let mut label: String = ["P20012", "P20013", "P20014"].into_iter().filter_map(part).collect();
+    if let Some(sub) = part("P20015") {
+        label = format!("{label}.{sub}");
+    }
     SymbolInst { sym: "intr".into(), pos: f.origin, label, pins: vec![String::new()], ..Default::default() }
 }
 

@@ -330,7 +330,7 @@ mit ihren Daten und ihren Funktionsvorlagen importiert, und jedes Gerät erhält
 die seine Funktionen nennen. Eine Funktion der Kategorie Klemme wird eine Klemme ihrer
 Leiste und erhält die Bezeichnung, die der Export dort dafür gibt; so behält die Leiste
 ihre Klemmen in der Reihenfolge ihrer Bezeichnungen. Die Kabeldefinitionslinien werden zu
-Kabeln, während die Potenziale in einem späteren Schritt folgen.
+Kabeln, die Potenzialdefinitionspunkte benennen und definieren ihre Potenziale.
 
 | Im Export | Im Projekt |
 | --- | --- |
@@ -340,6 +340,8 @@ Kabeln, während die Potenziale in einem späteren Schritt folgen.
 | Auf der Seite gezeichnete Linien, Polygone, Kreise und Texte | Linien, Polygone, Kreise und Texte der Seite |
 | Kabeldefinitionslinie (eine `SPECIAL/4`-Funktion mit einer Linie über Leitungen) | eine Kabeldefinition: die gekreuzten Leitungen werden Adern ihres Kabels, das seine Bezeichnung nennt (`-W1`) und die `=`- und `+`-Texte des Strukturkastens erhält, in dem seine Linie liegt; eine Linie ohne Länge bleibt eine Verbindungsmarke; ein Kabel, das auf einer weiteren Seite gezeichnet ist, behält die Adern des ersten und bekommt eine für jede Leitung, die ihm noch fehlt; ein Verbindungsdefinitionspunkt, an dem die Linie eine Leitung kreuzt, gibt der Ader ihre Nummer oder Farbe; das Kabel übernimmt Artikel und Querschnitt der Linie und die freien Adern des Artikels |
 | Verbindungsdefinitionspunkt auf einer Leitung | ein Verbindungsdefinitionspunkt: seine Leitung erhält die Farbe, den Querschnitt, den Typ, die Länge und den Artikel, die er nennt, und seine Bezeichnung; ein Querschnitt in einer anderen Einheit als mm² behält die bloße Zahl der Datei |
+| Potenzialdefinitionspunkt auf einer Leitung | ein Potenzialdefinitionspunkt mit dem Namen des Potenzials und die Definition des Potenzials: Typ, Wert (als seine Spannung), Frequenz, übergeordnetes Potenzial, Bemerkung sowie Farbe, Querschnitt, Typ und Artikel seiner Leitungen |
+| Abbruchstelle | eine Abbruchstelle mit ihrem vollständigen Namen (`2L1`); Abbruchstellen eines Namens unter zwei Funktionen bleiben getrennt; die Querverweise laufen von Seite zu Seite |
 | Texte einer Funktion (Eigenschaftsplatzierungen) | die Texte stehen dort, wo die Funktion sie hat, sonst dort, wo ihr Symbol sie anordnet: das Betriebsmittelkennzeichen (nur wo es eingetragen wurde, wie EPLAN es zeigt), darunter die Angaben mit Inhalt, die Bezeichnungen an ihren Anschlusspunkten und die Nummer einer Klemme. Kennzeichen, Bezeichnungen und Klemmennummer folgen dem Gerät, wenn es bearbeitet wird; die übrigen Texte sind so gezeichnet, wie sie in der Datei stehen |
 | Objekt-ID einer Seite, einer platzierten Funktion oder einer Kabeldefinitionslinie (`A1`) | ein Fremdschlüssel des Systems `eplan` |
 | Übersichts-, Kabelübersichts-, Aufbau- und Modellansichtsseiten | ausgelassen: der Export enthält keine Zeichnung der Übersichtsseiten, sie werden aus dem Projekt erzeugt; der Aufbau folgt in einem späteren Schritt |
@@ -349,7 +351,7 @@ sich treffen; die Leitungen und Leitungsnummern des Exports werden nicht gelesen
 nennt, was er ausgelassen hat: die Seiten jeder Art und die, die er nicht lesen konnte (eine
 fehlerhafte Seite stoppt den Import nicht), die Platzierungen, deren Symbol er nicht zeichnen
 kann, Verbindungsmarken, Platzhalter und Übergaben und die Datensätze, die er nicht
-verstanden hat. Potenziale werden noch nicht importiert.
+verstanden hat.
 
 Der Bericht *Importbericht* (*Berichte*, `report --kind import_report` auf der Befehlszeile) führt
 alles einzeln auf und bleibt im Projekt: jede ausgelassene Seite, jedes Symbol, Gerät und Kabel und
