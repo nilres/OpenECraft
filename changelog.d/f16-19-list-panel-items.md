@@ -1,0 +1,1 @@
+- **Find items of the panel layout by filters:** the command `list_panel_items` lists what is mounted in the enclosures and rooms, chosen by kind, tag, part, face, assembly, the item that carries them (with everything on it) and a property of the part or device, such as `part.weight > 5 kg` (roadmap F16.19, #2656).

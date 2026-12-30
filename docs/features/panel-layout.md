@@ -564,6 +564,26 @@ otherwise with its part. The weight of a part sold by the metre is that of one m
 Nothing is estimated: wires and cables without a weight count as 0 kg, and their number
 and length are shown below the figure. What is not routed is not counted.
 
+## Find items by filters
+
+The command `list_panel_items` lists what is mounted in the enclosures and rooms, for scripts and AI
+agents. Every filter given has to hold; without one it lists everything:
+
+- `enclosure`, `face` and `kind` (`rail,duct`); `group`: the items of an assembly.
+- `tag` and `part` with `*` and `?`, whatever the case; an empty `part` finds the items without a part.
+- `mounted_on`: what is mounted on an item, such as the devices of a rail, with `nested` also what is
+  mounted on those; 0 finds what is mounted on the face itself.
+- `property`: a comparison with a property of the part (`part.weight > 5 kg`) or of the device
+  (`rated_power > 2 kW`). An item without the value is left out.
+
+The answer names the enclosure of each item, its place, its size and the item that carries it
+(`support`). With `details` it holds all data of the items, as `list_enclosures` gives them.
+
+```bash
+openecraft-cli -p plant.oecproj list_panel_items --kind device --mounted_on 14 --nested
+openecraft-cli -p plant.oecproj list_panel_items --enclosure +CAB1 --property "part.weight > 5 kg"
+```
+
 ## Line-ups
 
 Enclosures bayed side by side with cable passages between them (cutouts in the facing
