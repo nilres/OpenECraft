@@ -519,7 +519,7 @@ du portail sur un serveur d'articles partagé. OpenECraft n'est pas affilié à 
   articles marqués et le contrôle des mises à jour les chargent en une seule requête. Le
   contrôle des mises à jour ne compare que les articles venus du portail ; un numéro
   d'article isolé est trouvé par une recherche exacte.
-- Les fabricants sont filtrés par leur nom abrégé, les groupes de produits par
+- Les fabricants sont filtrés par leur nom abrégé (`SIE` ; un nom connu est affiché `Siemens`), les groupes de produits par
   l'identifiant de l'entrée du catalogue EPLAN : (groupe de produits générique + 1) · 10⁸ +
   (groupe de produits + 1) · 10⁴ + (sous-groupe + 1), p. ex. `200050000` pour
   électrotechnique / connecteurs.

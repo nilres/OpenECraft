@@ -2531,7 +2531,6 @@ Reset to automatic placement	Вернуть автоматическое раз�
 Reset to level above	Сбросить к уровню выше
 Reset to standard	Сбросить к стандартным
 Restart and update	Перезапустить и обновить
-Restore	Восстановить
 Restore down	Восстановить
 Restored as it was last saved	Восстановлено в последнем сохранённом виде
 Restored without the changes of the other side of the merge: the copy has both sides	Восстановлено без изменений другой стороны слияния: в копии есть обе стороны
@@ -3317,6 +3316,7 @@ The share of the light the glass lets through (light transmittance)	Доля с�
 The share of the light the slats reflect	Доля света, которую отражают ламели
 The share of the opening its frame and bars take	Доля проёма, которую занимают рама и переплёты
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Доля рабочей плоскости, где одного дневного света достаточно не менее чем в половине часов использования
+The short and long names of the manufacturers and suppliers	Краткие и полные названия производителей и поставщиков
 The side of {} is open	Сторона {} открыта
 The standard {} has a macro of this name: that one is inserted.	В стандарте {} есть макрос с этим именем: вставляется он.
 The standard {} has a template of this name: choose another name	В стандарте {} есть шаблон с этим именем: выберите другое имя

@@ -289,6 +289,10 @@ Parts server (the scope of a grant is a manufacturer, or one catalog as `catalog
 Built-in roles: `reader` (read), `manufacturer` and `editor` (read, edit_parts,
 delete_parts, edit_catalogs), `admin` (everything). An account's own role still works
 as before: a manufacturer user has the manufacturer role on their manufacturer only.
+The EPLAN code and the name of a manufacturer (`SIE` and `Siemens`,
+[codes in use](features/parts.md#codes-in-use)) are the same scope, for accounts and for
+grants. A grant with wildcards gives rights only on what it matches as written; a deny grant
+with wildcards applies when it matches the code or the name.
 
 The rights on a part or a catalog are those on its manufacturer together with those on
 its catalog (`catalog:siemens`): a grant on a catalog lets users and groups change the
