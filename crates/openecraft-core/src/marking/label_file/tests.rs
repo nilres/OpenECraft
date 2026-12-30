@@ -76,3 +76,15 @@ fn a_report_that_is_not_there_is_refused() {
     assert!(label_file(&prj, &an, &s, None).unwrap_err().contains("nope"));
     assert!(check(&Scheme { file: Box::new(LabelFile { report_scheme: "A".into(), ..Default::default() }), ..Default::default() }).is_err());
 }
+
+#[test]
+fn a_number_of_repetitions_no_memory_holds_is_refused() {
+    let (prj, an) = demo();
+    let scheme = builtin("Text, 4 x 10");
+    for repeat in [1_000_000, u32::MAX] {
+        assert!(label_file(&prj, &an, &scheme, Some(repeat)).unwrap_err().contains(&repeat.to_string()));
+        let stored = Scheme { file: Box::new(LabelFile { repeat, ..(*scheme.file).clone() }), ..scheme.clone() };
+        assert!(label_file(&prj, &an, &stored, None).is_err());
+    }
+    assert!(label_file(&prj, &an, &scheme, Some(1_000)).is_ok());
+}

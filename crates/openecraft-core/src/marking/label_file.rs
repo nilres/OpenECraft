@@ -10,6 +10,9 @@ use crate::params::Text;
 use crate::xml::esc;
 use openecraft_i18n::{tr, tr_fmt};
 
+/// The memory the labels of a file may take, in bytes: a mistyped number of repetitions would take all there is.
+const MAX_BYTES: usize = 256 << 20;
+
 /// The values of a label by the names of their columns.
 type Label = Vec<(Text, String)>;
 
@@ -108,7 +111,12 @@ pub fn label_file(prj: &Project, an: &Analysis, scheme: &Scheme, repeat: Option<
             _ => fill(&f.label, &|name| label.iter().find(|(header, _)| header_matches(header, name)).map(|(_, value)| value.clone()), prj, xml),
         }
     };
-    let texts: Vec<String> = labels.iter().flat_map(|l| std::iter::repeat_n(text(l), repeat)).collect();
+    let once: Vec<String> = labels.iter().map(text).collect();
+    // Each label takes more than its text while the file is put together.
+    if once.iter().map(|t| t.len() + 32).sum::<usize>().saturating_mul(repeat) > MAX_BYTES {
+        return Err(tr_fmt!("{} labels written {} times each make too large a file", once.len(), repeat));
+    }
+    let texts: Vec<String> = once.into_iter().flat_map(|t| std::iter::repeat_n(t, repeat)).collect();
     let between = if f.between.is_empty() { "\t" } else { &f.between };
     let rows: Vec<String> = texts.chunks(f.across.max(1) as usize).map(|row| side_by_side(row, between)).collect();
     let pages: Vec<&[String]> = match f.rows_per_page as usize {
