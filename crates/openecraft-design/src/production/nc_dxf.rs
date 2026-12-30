@@ -180,14 +180,18 @@ pub fn nc_dxf(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
     let pt = |out: &mut String, q: P| {
         let _ = write!(out, "10\n{:.3}\n20\n{:.3}\n30\n0.0\n", q.x, fh - q.y);
     };
-    let polygon = |out: &mut String, layer: &str, corners: &[P]| {
+    let polyline = |out: &mut String, layer: &str, corners: &[(P, f32)]| {
         let _ = write!(out, "0\nPOLYLINE\n8\n{layer}\n66\n1\n70\n1\n10\n0.0\n20\n0.0\n30\n0.0\n");
-        for q in corners {
+        for (q, bulge) in corners {
             let _ = write!(out, "0\nVERTEX\n8\n{layer}\n");
             pt(out, *q);
+            if *bulge != 0.0 {
+                let _ = write!(out, "42\n{bulge:.6}\n");
+            }
         }
         let _ = write!(out, "0\nSEQEND\n8\n{layer}\n");
     };
+    let polygon = |out: &mut String, layer: &str, corners: &[P]| polyline(out, layer, &corners.iter().map(|q| (*q, 0.0)).collect::<Vec<_>>());
     let rect = |r: R| [r.min, p(r.max.x, r.min.y), r.max, p(r.min.x, r.max.y)];
     let circle = |out: &mut String, layer: &str, c: P, r: f32| {
         let _ = write!(out, "0\nCIRCLE\n8\n{layer}\n");
@@ -205,6 +209,8 @@ pub fn nc_dxf(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
         } else if o.angle == 0.0 && o.radius == 0.0 && o.is_rect() {
             let half = p(o.w / 2.0, o.h / 2.0);
             polygon(&mut out, &cutout, &rect(R::from_points(o.center - half, o.center + half)));
+        } else if o.is_rect() && o.radius > 0.0 {
+            polyline(&mut out, &cutout, &o.rounded());
         } else {
             polygon(&mut out, &cutout, &o.outline());
         }

@@ -1362,7 +1362,6 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
-        // A connection goes on over other pages, whose wires take the values too.
         run: |c, a| c.edit(|p| place_definition_points(p, a)),
     },
     CtxSpec {
@@ -4637,13 +4636,20 @@ fn place_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String>
     let (from, to) = (on_paper(prj, i, *x0, *y0)?, on_paper(prj, i, *x1, *y1)?);
     let change = point_change(prj, a)?;
     let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let before = prj.clone();
     let (ids, changed) = conndef::place_across(prj, &open, i, from, to, &change);
     if ids.is_empty() {
         return Err(tr("The line crosses no wire").to_string());
     }
+    refuse_released(&before, prj)?;
     refuse_values(prj.pages[i].conn_defs.iter().any(|c| c.number_only && ids.contains(&c.id)), a)?;
     let points: Vec<Value> = prj.pages[i].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(|c| json!({ "id": c.id, "line": c.line, "x": c.pos.x, "y": c.pos.y })).collect();
     Ok(json!({ "ids": ids, "points": points, "wires_changed": changed }))
+}
+
+/// Refuses a change that reached a released page of `before`: a connection goes on on other pages than the one named.
+fn refuse_released(before: &Project, after: &Project) -> Result<(), String> {
+    refuse_locked(before, (0..before.pages.len()).filter(|&pi| before.pages[pi].locked && before.pages[pi] != after.pages[pi]))
 }
 
 fn refuse_locked(prj: &Project, pages: impl Iterator<Item = usize>) -> Result<(), String> {
@@ -4810,7 +4816,9 @@ fn update_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String
     }
     let change = point_change(prj, a)?;
     let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let before = prj.clone();
     let changed = conndef::change_points(prj, &open, i, &ids, &change);
+    refuse_released(&before, prj)?;
     refuse_values(prj.pages[i].conn_defs.iter().any(|c| c.number_only && ids.contains(&c.id)), a)?;
     Ok(json!({ "ids": ids, "wires_changed": changed }))
 }

@@ -47,6 +47,16 @@ impl RowDirection {
     fn forwards(self) -> bool {
         matches!(self, RowDirection::Right | RowDirection::Down)
     }
+
+    /// Where the item is along the row, growing in this direction.
+    fn along(self, it: &PanelItem) -> f32 {
+        match self {
+            RowDirection::Right => it.x,
+            RowDirection::Left => -it.x,
+            RowDirection::Down => it.y,
+            RowDirection::Up => -it.y,
+        }
+    }
 }
 
 /// How a row of devices is placed.
@@ -68,7 +78,8 @@ pub struct Row {
 
 /// The places of the devices `tags`: the first one with its top left corner at `at` (snapped
 /// onto a rail there), each other one beside the one before. Places taken by other devices are
-/// passed over. On a rail the row ends with the rail, else with the face.
+/// passed over. On a rail the row ends with the rail, else with the face; a row across its rail has
+/// room for one device there.
 pub fn row(prj: &Project, enc: usize, tags: &[String], at: P, face: Face, opt: RowOptions) -> Row {
     let Some(e) = prj.layout.enclosures.get(enc) else { return Row { left: tags.to_vec(), ..Default::default() } };
     let mut out = Row::default();
@@ -77,7 +88,13 @@ pub fn row(prj: &Project, enc: usize, tags: &[String], at: P, face: Face, opt: R
     // Where the next device begins, and the rail and the line across the row all of them keep to.
     let mut next: Option<f32> = None;
     let mut line: Option<(Option<u64>, P)> = None;
+    // A device on a rail goes back onto it when it is moved across.
+    let across = |rail: Option<u64>| rail.and_then(|id| e.item(id)).is_some_and(|r| r.kind == ItemKind::Rail && r.horizontal() != opt.direction.horizontal());
     for tag in tags {
+        if line.is_some_and(|(rail, _)| across(rail)) {
+            out.left = tags[out.items.len()..].to_vec();
+            break;
+        }
         let mut it = device_preview(prj, e, tag, at, face);
         if let (Some(start), Some((rail, first))) = (next, line) {
             // Beside the one before, not in the steps of the grid.
@@ -88,7 +105,7 @@ pub fn row(prj: &Project, enc: usize, tags: &[String], at: P, face: Face, opt: R
             let q = corner(&it, start);
             (it.x, it.y) = (q.x, q.y);
             sit(e, rail, &mut it);
-        } else if let Some(rail) = support(e, &it).filter(|s| s.kind == ItemKind::Rail) {
+        } else if let Some(rail) = support(e, &it).filter(|s| s.kind == ItemKind::Rail && !across(Some(s.id))) {
             // The first one put over the end of its rail begins at the end.
             let on = rail.rect();
             match opt.direction {
@@ -98,12 +115,16 @@ pub fn row(prj: &Project, enc: usize, tags: &[String], at: P, face: Face, opt: R
                 RowDirection::Up => it.y = it.y.min(on.max.y - it.h),
             }
         }
-        while let Some(other) = taken.iter().find(|o| overlap(o, &it)) {
+        let mut stuck = false;
+        while let Some(other) = taken.iter().find(|o| overlap(o, &it)).filter(|_| !stuck) {
+            let from = opt.direction.along(&it);
             shift_past(&mut it, other, opt);
             sit(e, line.map_or_else(|| support(e, &it).map(|r| r.id), |l| l.0), &mut it);
+            // Back on a rail across the row: there is no way past.
+            stuck = opt.direction.along(&it) <= from + 0.01;
         }
         let rail = support(e, &it).filter(|s| s.kind == ItemKind::Rail);
-        if !line.is_none_or(|(on, _)| on == rail.map(|r| r.id)) || !fits(e, rail, &it) {
+        if stuck || !line.is_none_or(|(on, _)| on == rail.map(|r| r.id)) || !fits(e, rail, &it) {
             // Those after it would only leave a gap in the row.
             out.left = tags[out.items.len()..].to_vec();
             break;
