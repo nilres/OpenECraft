@@ -318,7 +318,11 @@ als `catalog:<id>`):
 Eingebaute Rollen: `reader` (read), `manufacturer` und `editor` (read, edit_parts,
 delete_parts, edit_catalogs), `admin` (alles). Die eigene Rolle eines Kontos wirkt
 weiterhin wie bisher: Ein Herstellerbenutzer hat die Herstellerrolle nur für seinen
-Hersteller.
+Hersteller. Der EPLAN-Code und der Name eines Herstellers (`SIE` und `Siemens`,
+[verwendete Codes](features/parts.md#verwendete-codes)) sind derselbe Geltungsbereich, für
+Konten und für Zuweisungen. Eine Zuweisung mit Platzhaltern gibt Rechte nur auf das, was sie
+in der vorliegenden Schreibweise trifft; eine verweigernde Zuweisung mit Platzhaltern gilt,
+wenn sie den Code oder den Namen trifft.
 
 Die Rechte an einem Artikel oder einem Katalog sind die an seinem Hersteller zusammen
 mit denen an seinem Katalog (`catalog:siemens`): Eine Zuweisung auf einen Katalog lässt

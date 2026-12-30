@@ -599,6 +599,20 @@ fn the_graphics_tab_turns_and_scales_the_front_view() {
 }
 
 #[test]
+fn a_code_and_the_name_of_a_manufacturer_are_one_branch_of_the_tree() {
+    let part = |number: &str, maker: &str| Part { number: number.into(), manufacturer: maker.into(), supplier: maker.into(), ..Default::default() };
+    let parts = [part("K1", "SIE"), part("K2", "Siemens"), part("K3", "ABB")];
+    let refs: Vec<&Part> = parts.iter().collect();
+    for grouping in [Grouping::Manufacturer, Grouping::Supplier] {
+        let filter = PartFilter { grouping, ..Default::default() };
+        let tops = |order: &str| part_groups(&refs, &filter, &CategoryOrder::parse(order)).into_iter().map(|(t, _)| t).collect::<Vec<_>>();
+        assert_eq!(tops(""), ["ABB", "Siemens"]);
+        assert_eq!(tops("SIE"), ["Siemens", "ABB"]);
+        assert_eq!(tops("Siemens"), ["Siemens", "ABB"]);
+    }
+}
+
+#[test]
 fn the_front_view_is_drawn_from_the_3d_model() {
     with_lang(Lang::En, || {
         let mut mesh = Mesh3d::default();
