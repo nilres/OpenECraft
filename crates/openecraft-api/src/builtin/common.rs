@@ -2,7 +2,7 @@
 //! name, JSON of pages and symbols, reports by name.
 
 use crate::params::{optional, param, Args, Kind, Param};
-use crate::Plugins;
+use crate::{Ctx, Plugins};
 use openecraft_core::geom::P;
 use openecraft_core::model::*;
 use openecraft_core::structure;
@@ -161,6 +161,17 @@ pub fn editable(prj: &Project, name: &str) -> Result<usize, String> {
         return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", name)));
     }
     Ok(i)
+}
+
+/// [`Ctx::edit`] for a command that goes through the whole project: one that would change released pages is refused with
+/// those, so that `start_revision` can start the next revision for them.
+pub fn edit_unreleased<R>(ctx: &mut Ctx, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<R, String> {
+    let released: Vec<_> = ctx.project().pages.as_arcs().iter().filter(|pg| pg.locked).cloned().collect();
+    ctx.edit(|prj| {
+        let out = f(prj)?;
+        let changed: Vec<u64> = prj.pages.as_arcs().iter().filter(|pg| released.iter().any(|old| old.id == pg.id && !std::sync::Arc::ptr_eq(old, pg) && old != *pg)).map(|pg| pg.id).collect();
+        if changed.is_empty() { Ok(out) } else { Err(openecraft_core::model::released::Refusal::of(prj, changed).refuse()) }
+    })
 }
 
 /// A colour written `#RRGGBB` (the `#` may be left out).

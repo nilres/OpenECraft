@@ -1,7 +1,7 @@
 //! PLC hardware commands: stations with racks and modules, bus systems and their port
 //! connections, device descriptions, automatic configuration and AutomationML import.
 
-use crate::builtin::common::{int_in, NO_LIMIT};
+use crate::builtin::common::{edit_unreleased, int_in, NO_LIMIT};
 use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
@@ -1113,7 +1113,7 @@ fn address_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let r = if a.flag("dry_run") {
         run(&mut ctx.project().clone())?
     } else {
-        ctx.edit(|prj| run(prj).and_then(|r| if r.conflicts.is_empty() { Ok(r) } else { Err(r.conflicts.join("\n")) }))?
+        edit_unreleased(ctx, |prj| run(prj).and_then(|r| if r.conflicts.is_empty() { Ok(r) } else { Err(r.conflicts.join("\n")) }))?
     };
     let cards: Vec<Value> = r.cards.iter().map(|c| json!({ "card": c.card, "input_before": c.before[0], "input_after": c.after[0], "output_before": c.before[1], "output_after": c.after[1] })).collect();
     let points: Vec<Value> = r.points.iter().map(|p| json!({ "card": p.card, "symbol": p.symbol, "channel": p.channel, "terminal": p.terminal, "before": p.before, "after": p.after })).collect();

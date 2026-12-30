@@ -1,6 +1,7 @@
 //! Plug commands: plugs with their pins, both sides of each pin and unused pins, counterpart
 //! plugs, the definition of a plug with its pins and contacts, the pin-out on the mating face and flat cables on IDC connectors.
 
+use crate::builtin::common::edit_unreleased;
 use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::terminals::{numbered, numbering, target, MOVE_BEFORE, MOVE_STEPS, NUMBER_BY_PART, NUMBER_GAPS, NUMBER_KEEP_PLC, NUMBER_LETTERS, NUMBER_LIST, NUMBER_N, NUMBER_OPEN, NUMBER_PE, NUMBER_PREFIX, NUMBER_SCHEME, NUMBER_SORT, NUMBER_START, NUMBER_STEP, NUMBER_SUFFIX};
@@ -131,7 +132,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         ],
         run: |c, a| {
             let rule = numbering(c.project(), a)?;
-            c.edit(|prj| {
+            edit_unreleased(c, |prj| {
                 require_plug(prj, a.req("plug"))?;
                 let an = Analysis::build(prj);
                 let changes = member_numbers::number_pins(prj, &an.netlist, &an.connections, a.req("plug"), &a.ids("ids"), &rule)?;

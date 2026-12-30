@@ -2,7 +2,7 @@
 //! jumpers and accessories, change terminals (level, jumper), jumper kinds, spare
 //! terminals and the order.
 
-use crate::builtin::common::{int_in};
+use crate::builtin::common::{edit_unreleased, int_in};
 use crate::params::{optional, optional_values, param, param_values, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
@@ -755,7 +755,7 @@ fn sort_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn join_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let levels = int_in(a, "levels", 2, 9)?.map(|n| n as u8);
-    ctx.edit(|prj| {
+    edit_unreleased(ctx, |prj| {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         let n = panel::refitting(prj, &strip, |prj| terminal_join::join(prj, &strip, &a.ids("ids"), levels, a.flag("falling")))?;
@@ -766,7 +766,7 @@ fn join_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn split_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    ctx.edit(|prj| {
+    edit_unreleased(ctx, |prj| {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         let n = panel::refitting(prj, &strip, |prj| terminal_join::split(prj, &strip, &a.ids("ids")))?;
@@ -883,7 +883,7 @@ fn list_area_parts(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 fn set_terminals_open(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    ctx.edit(|prj| {
+    edit_unreleased(ctx, |prj| {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         strips::set_opened(prj, &strip, &a.ids("ids"), a.flag("open"))?;
@@ -892,7 +892,7 @@ fn set_terminals_open(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn swap_terminal_sides(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    ctx.edit(|prj| {
+    edit_unreleased(ctx, |prj| {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         strips::swap_sides(prj, &strip, &a.ids("ids"))?;
@@ -914,7 +914,7 @@ fn terminal_sides_by_location(ctx: &mut Ctx, a: &Args) -> Result<Value, String> 
     if a.flag("dry_run") || found.swap.is_empty() {
         return result(ctx.project());
     }
-    ctx.edit(|prj| {
+    edit_unreleased(ctx, |prj| {
         strips::swap_sides(prj, &strip, &found.swap)?;
         result(prj)
     })
@@ -933,7 +933,7 @@ fn renumber_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn number_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let rule = numbering(ctx.project(), a)?;
-    ctx.edit(|prj| {
+    edit_unreleased(ctx, |prj| {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         let an = Analysis::build(prj);
