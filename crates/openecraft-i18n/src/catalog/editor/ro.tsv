@@ -118,6 +118,7 @@ A row per element of	Un rând pentru fiecare element al
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Un scenariu acționează dispozitive, lasă timpul să treacă și spune ce se așteaptă; verificarea proiectului redă fiecare scenariu.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	O pagină de schemă 3.1, 3.2, … după pagina curentă, păstrată ca subpagină la renumerotare
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	O pagină de schemă pentru fiecare dispozitiv planificat cu macro care nu este încă în schemă (segmentul selectat, altfel toate)
+A search also finds the entries of hidden sections.	O căutare găsește și intrările secțiunilor ascunse.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Un set al fiecărui obiect, de exemplu connection_points sau device_parts; gol: un rând pe obiect
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Tablă care împarte dulapul: faceți clic în vederea 3D pe un perete, pe plafon sau pe bază (sau pe fața afișată) pentru a o așeza paralel cu aceasta, apoi glisați mânerele pentru a o muta
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Un proiect divizat (.oecp) este un dosar cu câte un fișier mic pentru fiecare pagină, dispozitiv, articol și fișier încorporat, pentru controlul versiunilor precum git: Fișier › Salvare ca proiect divizat.
@@ -235,6 +236,7 @@ Allow until the editor closes	Permite până la închiderea editorului
 Along:	Împreună cu:
 Also copy revisions, checkpoints and review records	Copiază și reviziile, punctele de control și înregistrările de revizuire
 Also for other devices with auxiliary contacts	Și pentru alte dispozitive cu contacte auxiliare
+Also taken back, as they were made after it: {}	Retrase și acestea, deoarece au fost făcute după aceea: {}
 Also the groups that do not fit the function definition	Inclusiv grupele care nu corespund definiției de funcție
 Alt+click follows this value in the timing diagram	Alt+clic urmărește această valoare în diagrama de timp
 Altitude	Altitudine
@@ -444,6 +446,7 @@ Changes	Modificări
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Modificările nu sunt încă salvate pe serverul de proiecte: modificările încheiate sunt salvate automat în cel mult {} s
 Changes not saved on the project server: save them when the server answers again.	Modificările nu sunt salvate pe serverul de proiecte: salvați-le când serverul răspunde din nou.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Modificările nu sunt salvate pe serverul de proiecte: vor fi salvate de îndată ce serverul răspunde din nou.
+Changes not sent	Modificări netrimise
 Changes not written	Modificări nescrise
 Changes of agents run without asking	Execută modificările agenților fără a întreba
 Changes since revision {}	Modificări de la revizia {}
@@ -1635,6 +1638,7 @@ Macro {} inserted as page {}	Macro-ul {} a fost inserat ca pagina {}
 Macro {} saved	Macro-ul {} a fost salvat
 Macros ({})	Macro-uri ({})
 Macros inserted from now on are recorded as macro boxes.	Macro-urile inserate de acum înainte sunt înregistrate ca casete macro.
+Macros not read ({})	Macro-uri necitite ({})
 Macros placed on the pages (not printed)	Macro-uri plasate pe pagini (netipărite)
 Macro…	Macro…
 Main earthing busbar	Bara principală de împământare
@@ -1968,10 +1972,12 @@ Nothing left in this list.	Nu a mai rămas nimic în această listă.
 Nothing to send: the target has every library item of the project as it is.	Nimic de trimis: destinația are fiecare element de bibliotecă al proiectului așa cum este.
 Nothing to show	Nimic de afișat
 Nothing to show.	Nimic de afișat.
+Nothing to show: the other sections are hidden.	Nimic de afișat: celelalte secțiuni sunt ascunse.
 Number contacts automatically (13/14, 21/22 …)	Numerotare automată a contactelor (13/14, 21/22 …)
 Number cores	Numerotare fire
 Number devices	Numerotare dispozitive
 Number of points	Numărul de puncte
+Number of recently used entries	Numărul intrărilor folosite recent
 Number prefix	Prefix număr
 Number wires	Numerotare conductoare
 Number within the section if the target is in the same section	Număr în secțiune dacă ținta este în aceeași secțiune
@@ -2530,6 +2536,7 @@ Report designer	Designer de rapoarte
 Report name (page heading)	Numele raportului (titlul paginii)
 Report with all harness wires	Raport cu toate conductoarele cablajului
 Representation	Reprezentare
+Representation type {}	Tip de reprezentare {}
 Representation {} added to macro {}	Reprezentarea {} a fost adăugată la macroul {}
 Representation {} of macro {} replaced	Reprezentarea {} a macroului {} a fost înlocuită
 Requester	Solicitant
@@ -2726,6 +2733,7 @@ Section properties	Proprietățile secțiunii
 Section properties…	Proprietățile secțiunii…
 Section {} is now section {}	Secțiunea {} este acum secțiunea {}
 Section, exploded view and dimensions below belong to view 1.	Secțiunea, vederea explodată și cotele de mai jos aparțin vederii 1.
+Sections and favorites	Secțiuni și favorite
 Sector	Sector
 See-through PV modules	Module PV transparente
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Văzut pe fețele de cuplare; culorile sunt cele ale firelor și conductorilor de cablu la pini.
@@ -2810,6 +2818,7 @@ Shortest profile	Cel mai scurt profil
 Show	Afișare
 Show a row of buttons for the view settings at the top of the 3D view	Afișează un rând de butoane pentru setările de vizualizare în partea de sus a vizualizării 3D
 Show all enclosures side by side at their places in the room	Afișați toate carcasele una lângă alta, la locurile lor din încăpere
+Show all sections	Afișează toate secțiunile
 Show as list	Afișare ca listă
 Show as tiles	Afișare ca dale
 Show connection point designations	Afișare denumiri puncte de conexiune
@@ -3026,6 +3035,7 @@ Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Bibliotecă de
 Symbol table import failed: {}	Importul tabelului de simboluri nu a reușit: {}
 Symbol to replace	Simbolul de înlocuit
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Simbolurile și conductoarele de pe această pagină sunt desenate, dar nu sunt evaluate (fără dispozitive, conexiuni sau rapoarte).
+Symbols in the JSON export	Simboluri în exportul JSON
 Symbols placed next get this device tag (contacts are numbered on)	Simbolurile plasate în continuare primesc acest identificator de dispozitiv (contactele se numerotează în continuare)
 Symbols using it go back to their built-in definition	Simbolurile care o folosesc revin la definiția lor integrată
 Symbols using it keep their placed properties	Simbolurile care o folosesc își păstrează proprietățile plasate
@@ -3069,6 +3079,7 @@ Target folder	Folder de destinație
 Target languages	Limbi țintă
 Target: {}	Destinație: {}
 Task area on it	Zonă de lucru pe el
+Technical notes of the import	Note tehnice ale importului
 Tell me of new releases, install them when I say so	Anunță-mă de versiunile noi, instalează-le când decid eu
 Temperature rise at the roof against the middle (IEC/TR 60890)	Creșterea temperaturii la plafon față de mijloc (IEC/TR 60890)
 Template	Șablon
@@ -3242,6 +3253,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Articolul simbolului plasat nu a putut fi atribuit.
 The part picture is no longer in the symbol	Imaginea articolului nu mai este în simbol
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
+The parts take the project symbols their functions name along, for projects that lack them	Articolele iau cu ele simbolurile de proiect pe care le numesc funcțiile lor, pentru proiectele care nu le au
 The plane C0 of its light distribution turns with it	Planul C0 al distribuției sale luminoase se rotește odată cu el
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
 The plastic covers of all panels of the field grid of this enclosure	Capacele din plastic ale tuturor câmpurilor grilei acestei carcase
@@ -3268,6 +3280,7 @@ The point's coordinates in the coordinate reference system	Coordonatele punctulu
 The post; its accessories are the table beams, rails and clamps	Stâlpul; accesoriile lui sunt grinzile mesei, șinele și clemele
 The pre-planning plugin is switched off	Pluginul de preplanificare este dezactivat
 The profile is not there any more	Profilul nu mai există
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Programul care are proiectul deschis nu a admis încă acest computer: modificările dvs. sunt doar în această fereastră și nu au fost trimise. Țineți-o deschisă până când acest computer este admis sau păstrați modificările în alt loc cu Salvare ca.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programul pe care PLC-ul îl rulează în simulare (Text structurat) și intrările, ieșirile și variabilele lui, de urmărit și de setat manual
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Proiectul nu mai poate fi păstrat în sistemul de fișiere al browserului; de acum este păstrat în baza de date a browserului.
 The project changed since the search.	Proiectul s-a modificat de la căutare.
@@ -3396,6 +3409,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Acest dos
 This project has changed since the check	Acest proiect s-a schimbat de la verificare
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Acest proiect este subproiectul {} al {} (extras la {}). Salvați-l și inserați-l în proiectul principal când lucrul este terminat.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Acest proiect a fost creat înainte ca dimensiunile textelor să fie înălțimi ale majusculelor (ISO 3098): textele sale se tipăresc acum cu aproximativ 11 % mai mari. Ce se întâmplă cu dimensiunile textelor sale?
+This representation has no drawing to place	Această reprezentare nu are un desen de plasat
 This value is no longer followed	Această valoare nu mai este urmărită
 This value is set by hand	Această valoare este setată manual
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Această fereastră afișează panouri din mai multe proiecte: plasați proiectul pe fereastra principală sau pe fereastra unui proiect
@@ -3510,6 +3524,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabilă
 Variable of the program	Variabilă a programului
 Variables	Variabile
+Variant {}	Varianta {}
 Variant {} of macro {} replaced	Varianta {} a macro-ului {} a fost înlocuită
 Variant {} of macro {} saved	Varianta {} a macro-ului {} a fost salvată
 Vault	Vault

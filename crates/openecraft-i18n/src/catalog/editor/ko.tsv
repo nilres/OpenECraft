@@ -117,6 +117,7 @@ A row per element of	다음의 요소마다 한 행
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	시나리오는 장치를 조작하고, 시간을 경과시키며, 예상 결과를 지정합니다. 프로젝트 검사는 모든 시나리오를 실행합니다.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	현재 페이지 다음의 회로도 페이지 3.1, 3.2, …(번호를 다시 매길 때 하위 페이지로 유지됨)
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	매크로가 있고 아직 회로도에 없는 계획된 장치마다 회로도 페이지 한 개(선택한 세그먼트, 없으면 모두)
+A search also finds the entries of hidden sections.	검색하면 숨긴 영역의 항목도 찾습니다.
 A set of each object, such as connection_points or device_parts; empty: a row per object	각 객체의 집합(예: connection_points 또는 device_parts). 비어 있음: 객체마다 한 행
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	캐비닛을 나누는 판: 3D 보기에서 벽, 지붕 또는 바닥(또는 표시된 면)을 클릭하여 평행하게 배치한 다음 그립을 끌어 이동하십시오
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	분할 프로젝트(.oecp)는 페이지, 장치, 부품 및 포함된 파일마다 작은 파일이 하나 있는 폴더로, git과 같은 버전 관리용입니다: 파일 › 분할 프로젝트로 저장.
@@ -230,6 +231,7 @@ Allow until the editor closes	편집기를 닫을 때까지 허용
 Along:	함께 보냄:
 Also copy revisions, checkpoints and review records	개정, 체크포인트 및 검토 기록도 복사
 Also for other devices with auxiliary contacts	보조 접점이 있는 다른 장치에도
+Also taken back, as they were made after it: {}	그 후에 만든 변경이므로 다음도 취소됨: {}
 Also the groups that do not fit the function definition	기능 정의에 맞지 않는 그룹도 포함
 Alt+click follows this value in the timing diagram	Alt+클릭하면 타임 차트에서 이 값을 추적합니다
 Altitude	고도
@@ -431,6 +433,7 @@ Changes	변경 내용
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	변경 내용이 아직 프로젝트 서버에 저장되지 않았습니다: 완료된 변경 내용은 {}초 안에 자동으로 저장됩니다
 Changes not saved on the project server: save them when the server answers again.	변경 내용이 프로젝트 서버에 저장되지 않았습니다: 서버가 다시 응답하면 저장하십시오.
 Changes not saved on the project server: they are saved as soon as the server answers again.	변경 내용이 프로젝트 서버에 저장되지 않았습니다: 서버가 다시 응답하면 바로 저장됩니다.
+Changes not sent	변경 내용이 전송되지 않음
 Changes not written	변경 내용이 기록되지 않음
 Changes of agents run without asking	에이전트의 변경을 묻지 않고 실행
 Changes since revision {}	개정 {} 이후 변경 내용
@@ -1587,6 +1590,7 @@ Macro {} inserted as page {}	매크로 {0}이(가) 페이지 {1}(으)로 삽입�
 Macro {} saved	매크로 {} 저장됨
 Macros ({})	매크로 ({})
 Macros inserted from now on are recorded as macro boxes.	지금부터 삽입되는 매크로는 매크로 박스로 기록됩니다.
+Macros not read ({})	읽지 못한 매크로 ({})
 Macros placed on the pages (not printed)	페이지에 배치된 매크로(인쇄되지 않음)
 Macro…	매크로…
 Main earthing busbar	주 접지 부스바
@@ -1908,10 +1912,12 @@ Nothing left in this list.	이 목록에 남은 항목이 없습니다.
 Nothing to send: the target has every library item of the project as it is.	보낼 것이 없습니다: 대상에 프로젝트의 모든 라이브러리 항목이 그대로 있습니다.
 Nothing to show	표시할 항목 없음
 Nothing to show.	표시할 내용이 없습니다.
+Nothing to show: the other sections are hidden.	표시할 항목이 없습니다. 다른 영역은 숨겨져 있습니다.
 Number contacts automatically (13/14, 21/22 …)	접점 자동 번호 지정(13/14, 21/22 …)
 Number cores	심선 번호 지정
 Number devices	장치 번호 지정
 Number of points	포인트 수
+Number of recently used entries	최근 사용 항목 수
 Number prefix	번호 접두사
 Number wires	전선 번호 지정
 Numbering	번호 지정
@@ -2447,6 +2453,7 @@ Report designer	보고서 디자이너
 Report name (page heading)	보고서 이름(페이지 제목)
 Report with all harness wires	모든 하네스 전선이 포함된 보고서
 Representation	표시
+Representation type {}	표현 유형 {}
 Representation {} added to macro {}	표현 {}이(가) 매크로 {}에 추가됨
 Representation {} of macro {} replaced	매크로 {1}의 표현 {0}을(를) 교체했습니다
 Requester	요청자
@@ -2639,6 +2646,7 @@ Section properties	구역 속성
 Section properties…	구역 속성…
 Section {} is now section {}	구역 {}은(는) 이제 구역 {}입니다
 Section, exploded view and dimensions below belong to view 1.	아래의 단면, 분해도 및 치수는 뷰 1에 속합니다.
+Sections and favorites	영역 및 즐겨찾기
 Sector	부채꼴
 See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
@@ -2719,6 +2727,7 @@ Shortest profile	최단 프로파일
 Show	표시
 Show a row of buttons for the view settings at the top of the 3D view	3D 보기 위쪽에 보기 설정 버튼 줄 표시
 Show all enclosures side by side at their places in the room	모든 외함을 공간 내 해당 위치에 나란히 표시
+Show all sections	모든 영역 표시
 Show as list	목록으로 표시
 Show as tiles	타일로 표시
 Show connection point designations	연결 지점 명칭 표시
@@ -2927,6 +2936,7 @@ Switches, push buttons and room thermostats	스위치, 푸시 버튼 및 실내 
 Symbol editor	심볼 편집기
 Symbol table import failed: {}	심볼 테이블 가져오기 실패: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	이 페이지의 심볼과 전선은 그려지지만 평가되지 않습니다(장치, 연결 또는 보고서 없음).
+Symbols in the JSON export	JSON 내보내기의 심볼
 Symbols placed next get this device tag (contacts are numbered on)	다음에 배치하는 심볼은 이 장치 태그를 받습니다(접점은 이어서 번호가 매겨짐)
 Symbols using it go back to their built-in definition	이를 사용하는 심볼은 기본 제공 정의로 되돌아갑니다
 Symbols using it keep their placed properties	이를 사용하는 심볼은 배치된 속성을 유지합니다
@@ -2970,6 +2980,7 @@ Target folder	대상 폴더
 Target languages	대상 언어
 Target: {}	대상: {}
 Task area on it	그 위의 작업 영역
+Technical notes of the import	가져오기 기술 정보
 Tell me of new releases, install them when I say so	새 릴리스를 알리고 내가 원할 때 설치
 Temperature rise at the roof against the middle (IEC/TR 60890)	중앙 대비 천장부 온도 상승(IEC/TR 60890)
 Template	템플릿
@@ -3137,6 +3148,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	배치한 기호의 부품을 할당할 수 없습니다.
 The part picture is no longer in the symbol	부품 이미지가 더 이상 심볼에 없습니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
+The parts take the project symbols their functions name along, for projects that lack them	부품은 기능이 사용하는 프로젝트 심볼을 해당 심볼이 없는 프로젝트를 위해 포함합니다
 The plane C0 of its light distribution turns with it	배광의 C0 평면이 함께 회전합니다
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
 The plastic covers of all panels of the field grid of this enclosure	이 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버
@@ -3163,6 +3175,7 @@ The point's coordinates in the coordinate reference system	좌표 참조계에�
 The post; its accessories are the table beams, rails and clamps	말뚝; 부속품은 가대 보, 레일과 클램프입니다
 The pre-planning plugin is switched off	사전 계획 플러그인이 꺼져 있습니다
 The profile is not there any more	프로필이 더 이상 없습니다
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	프로젝트를 열고 있는 프로그램이 아직 이 컴퓨터를 허용하지 않았습니다: 변경 내용은 이 창에만 있으며 전송되지 않았습니다. 이 컴퓨터가 허용될 때까지 창을 열어 두거나 저장 형식으로 변경 내용을 다른 위치에 저장하십시오.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	시뮬레이션에서 PLC가 실행하는 프로그램(구조화 텍스트)과 확인하고 수동으로 설정할 수 있는 입력, 출력 및 변수
 The project changed since the search.	검색 이후 프로젝트가 변경되었습니다.
 The project check	프로젝트 검사
@@ -3284,6 +3297,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	이 프�
 This project has changed since the check	검사 이후 이 프로젝트가 변경되었습니다
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	이 프로젝트는 {1}의 하위 프로젝트 {0}입니다({2}에 반출). 작업이 끝나면 저장한 후 주 프로젝트에 삽입하세요.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	이 프로젝트는 텍스트 크기가 대문자 높이(ISO 3098)가 되기 전에 만든 것입니다. 이제 텍스트가 약 11 % 더 크게 인쇄됩니다. 텍스트 크기 처리 방법을 선택하십시오.
+This representation has no drawing to place	이 표현에는 배치할 도면이 없습니다
 This value is no longer followed	이 값은 더 이상 추적되지 않습니다
 This value is set by hand	이 값은 수동으로 설정되었습니다
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	이 창에는 여러 프로젝트의 창이 표시됩니다: 프로젝트를 기본 창이나 프로젝트의 창에 놓으세요
@@ -3396,6 +3410,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	변수
 Variable of the program	프로그램의 변수
 Variables	변수 목록
+Variant {}	변형 {}
 Variant {} of macro {} replaced	매크로 {1}의 변형 {0} 교체됨
 Variant {} of macro {} saved	매크로 {1}의 변형 {0} 저장됨
 Vault	Vault

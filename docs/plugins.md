@@ -480,7 +480,7 @@ A company chooses plugins for all its computers in the file `plugins.json` besid
 
 For every request OpenECraft starts the program (`run`, in the plugin folder), writes
 one JSON object to its stdin and reads one JSON object from its stdout, both in UTF-8
-(Python is started with `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8`; where `python3` is
+(`LC_MESSAGES` holds the language of the editor, such as `de`; Python is started with `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8`; where `python3` is
 not installed, as on Windows, `python` is started instead). Every request
 has `"api": 2`, a `method` and `lang`, the code of the language the host writes its texts in (`en`, `de`, `fr`, …), for texts a plugin writes in the language of the user. An answer `{"error": "message"}` (or a non-zero exit
 code, with the message on stderr) is an error. An error answer may name its kind with an optional `code`, one of the codes of the [command line](command-line.md#error-codes-and-the-log-file) (`{"error": "No pump P9", "code": "not_found"}`); the host passes it on to the command line, the MCP server and the editor, and an unknown or missing code is `failed`. A Rust plugin names it with `openecraft_api::coded(ErrorKind::NotFound, message)`, a front end reads it with `openecraft_api::kind_of`; `API_VERSION` stays the same. `project` is the project as in a
@@ -509,7 +509,7 @@ project; using a separate updated CLI does not give an older editor these featur
 | `{"method": "before_removal", "name", "removed": {"<object>": [<id>, …]}, "project"}` | `{"refuse": "…"}` when the objects must not be deleted, anything else when they may |
 | `{"method": "apply", "name", "params": {…}, "project"}` | `{"records": [{"id", "kind", "fields": {…}}], "deleted_records": [<id>, …], "project": {…}, "result": <any JSON>}` – changes to records of its kinds and, if it changed more, the project; all of it optional |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (text; `changed` optional: the names the plugin changed because the target does not take them, as declared by `accepts` of `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); the front ends show them; `params` holds what the front end passed: by convention `page`, the name of one page, and `file`, the file name; `charset`, the characters of an export profile, to an exporter with `accepts`) |
-| `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not |
+| `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not; an element of a page (or a page) that cannot be read is left out and named there too, a project that cannot be read without its pages is refused |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – only asked of an importer described with `"notes": true`: what to know about the file before it is imported, in sentences; a sentence may be followed by lines of details (after `\n`), which the editor lists below it |
 | `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – only asked of a merger listed under `mergers`; `source` (optional): the columns of the record as the file names them, read by an import scheme; `left_out` (optional) as for `import`; a record whose `kind` is not `device` is listed as ambiguous and not imported |
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "the request for the model"}` – only asked of a prompt of `describe` |
@@ -1152,6 +1152,13 @@ moves, on the same face with what is mounted on it.
 built-in symbol, of one of the project or of a symbol variant of the part, with as many connection points; empty for
 the built-in one of its kind) and with `default` the function `place_part` places; it answers with the list.
 `open_templates` shows the `symbol` of a template that names one, and `place_open_template` places it.
+
+`copy_part_symbols` puts copies of the project symbols a part names into the part data (`symbols`), with the `date` given;
+`list_part_functions` lists them as `symbols` (`key`, `name`, `from_key`, `from_name`, `date`). `save_project_part` brings
+the copies of its part into the project. Where the project has another drawing under the key, `clash` decides: `rename`
+(the copy comes under a new key, which the part then names; the default, but for a part the project already has with its
+own symbol), `keep` or `replace`. `use_part_symbols` changes that answer later. `parts_save` stores the part data as given:
+call `copy_part_symbols` before a part of the project goes to the parts server that way.
 
 `list_part_variants` gives the symbol variants an EPLAN import put on a part of the project (`eplan_variants` of the
 part data): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`, `placeable`, `warnings`,

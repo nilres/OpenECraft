@@ -119,6 +119,7 @@ A row per element of	Egy sor a következő minden elemére:
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	A forgatókönyv készülékeket működtet, időt hagy eltelni, és megadja, mi az elvárt; a projektellenőrzés minden forgatókönyvet lejátszik.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Egy 3.1, 3.2, … kapcsolásirajz-oldal az aktuális oldal után, amely újraszámozáskor aloldal marad
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Makróval rendelkező, a kapcsolási rajzon még nem szereplő tervezett készülékenként egy kapcsolásirajz-oldal (a kijelölt szegmens, különben mind)
+A search also finds the entries of hidden sections.	A keresés a rejtett szakaszok bejegyzéseit is megtalálja.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Minden objektum egy halmaza, például connection_points vagy device_parts; üres: egy sor objektumonként
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	A szekrényt felosztó lemez: kattintson a 3D nézetben egy falra, a tetőre vagy a fenékre (vagy a megjelenített felületre), hogy azzal párhuzamosan kerüljön be, majd a fogantyúk húzásával mozgassa
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	A felosztott projekt (.oecp) egy mappa, amely oldalanként, készülékenként, cikkenként és beágyazott fájlonként egy kis fájlt tartalmaz, verziókezeléshez, például githez: Fájl › Mentés felosztott projektként.
@@ -236,6 +237,7 @@ Allow until the editor closes	Engedélyezés a szerkesztő bezárásáig
 Along:	Mellékelve:
 Also copy revisions, checkpoints and review records	A revíziók, ellenőrzőpontok és felülvizsgálati bejegyzések másolása is
 Also for other devices with auxiliary contacts	Más, segédérintkezős készülékekhez is
+Also taken back, as they were made after it: {}	Szintén visszavonva, mert utána készültek: {}
 Also the groups that do not fit the function definition	A funkciódefiníciónak nem megfelelő csoportok is
 Alt+click follows this value in the timing diagram	Az Alt+kattintás követi ezt az értéket az idődiagramon
 Altitude	Tengerszint feletti magasság
@@ -445,6 +447,7 @@ Changes	Változások
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	A módosítások még nincsenek mentve a projektszerverre: a befejezett módosítások {} mp-en belül automatikusan mentésre kerülnek
 Changes not saved on the project server: save them when the server answers again.	A módosítások nincsenek mentve a projektszerverre: mentse őket, amikor a szerver újra válaszol.
 Changes not saved on the project server: they are saved as soon as the server answers again.	A módosítások nincsenek mentve a projektszerverre: mentésre kerülnek, amint a szerver újra válaszol.
+Changes not sent	A módosítások nincsenek elküldve
 Changes not written	Módosítások nincsenek kiírva
 Changes of agents run without asking	Az ügynökök módosításainak végrehajtása kérdés nélkül
 Changes since revision {}	Változások a(z) {} revízió óta
@@ -1638,6 +1641,7 @@ Macro {} inserted as page {}	A(z) {} makró beszúrva {}. oldalként
 Macro {} saved	A(z) {} makró mentve
 Macros ({})	Makrók ({})
 Macros inserted from now on are recorded as macro boxes.	A mostantól beszúrt makrók makródobozként kerülnek rögzítésre.
+Macros not read ({})	Be nem olvasott makrók ({})
 Macros placed on the pages (not printed)	Az oldalakon elhelyezett makrók (nem nyomtatódnak)
 Macro…	Makró…
 Main earthing busbar	Fő földelősín
@@ -1973,10 +1977,12 @@ Nothing left in this list.	Ebben a listában nem maradt semmi.
 Nothing to send: the target has every library item of the project as it is.	Nincs mit küldeni: a cél a projekt minden könyvtárelemét úgy tartalmazza, ahogy van.
 Nothing to show	Nincs megjeleníthető elem
 Nothing to show.	Nincs megjeleníthető elem.
+Nothing to show: the other sections are hidden.	Nincs mit megjeleníteni: a többi szakasz rejtett.
 Number contacts automatically (13/14, 21/22 …)	Érintkezők automatikus számozása (13/14, 21/22 …)
 Number cores	Erek számozása
 Number devices	Készülékek számozása
 Number of points	Pontok száma
+Number of recently used entries	Legutóbb használt bejegyzések száma
 Number prefix	Számelőtag
 Number wires	Vezetékek számozása
 Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
@@ -2535,6 +2541,7 @@ Report designer	Kimutatástervező
 Report name (page heading)	A kimutatás neve (oldalcímsor)
 Report with all harness wires	Kimutatás a kábelköteg összes vezetékével
 Representation	Ábrázolás
+Representation type {}	Ábrázolástípus {}
 Representation {} added to macro {}	A(z) {} ábrázolás hozzáadva a(z) {} makróhoz
 Representation {} of macro {} replaced	A(z) {1} makró {0} ábrázolása lecserélve
 Requester	Kérelmező
@@ -2731,6 +2738,7 @@ Section properties	Szakasz tulajdonságai
 Section properties…	Szakasz tulajdonságai…
 Section {} is now section {}	A(z) {} szakasz most a(z) {} szakasz
 Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet, robbantott nézet és méretek az 1. nézethez tartoznak.
+Sections and favorites	Szakaszok és kedvencek
 Sector	Körcikk
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
@@ -2815,6 +2823,7 @@ Shortest profile	Legrövidebb profil
 Show	Megjelenítés
 Show a row of buttons for the view settings at the top of the 3D view	Gombsor megjelenítése a nézetbeállításokhoz a 3D nézet tetején
 Show all enclosures side by side at their places in the room	Az összes szekrény megjelenítése egymás mellett, a helyiségben elfoglalt helyükön
+Show all sections	Összes szakasz megjelenítése
 Show as list	Megjelenítés listaként
 Show as tiles	Megjelenítés csempékként
 Show connection point designations	Csatlakozásmegnevezések megjelenítése
@@ -3031,6 +3040,7 @@ Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Szimbólumkön
 Symbol table import failed: {}	Sikertelen szimbólumtábla-importálás: {}
 Symbol to replace	Cserélendő szimbólum
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Az oldal szimbólumai és vezetékei megjelennek, de nincsenek kiértékelve (nincsenek készülékek, összeköttetések vagy kimutatások).
+Symbols in the JSON export	Szimbólumok a JSON-exportban
 Symbols placed next get this device tag (contacts are numbered on)	A következőként elhelyezett szimbólumok ezt a készülékazonosítót kapják (az érintkezők számozása folytatódik)
 Symbols using it go back to their built-in definition	Az azt használó szimbólumok visszakapják beépített definíciójukat
 Symbols using it keep their placed properties	Az azt használó szimbólumok megtartják elhelyezett tulajdonságaikat
@@ -3074,6 +3084,7 @@ Target folder	Célmappa
 Target languages	Célnyelvek
 Target: {}	Cél: {}
 Task area on it	Látási feladat területe rajta
+Technical notes of the import	Az importálás technikai megjegyzései
 Tell me of new releases, install them when I say so	Új verziók jelzése, telepítés csak kérésre
 Temperature rise at the roof against the middle (IEC/TR 60890)	Hőmérséklet-emelkedés a tetőnél a középhez képest (IEC/TR 60890)
 Template	Sablon
@@ -3248,6 +3259,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Az elhelyezett szimbólum alkatrészét nem sikerült hozzárendelni.
 The part picture is no longer in the symbol	Az alkatrész képe már nincs a szimbólumban
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
+The parts take the project symbols their functions name along, for projects that lack them	Az alkatrészek magukkal viszik a funkcióik által megnevezett projektszimbólumokat azokba a projektekbe, amelyekből hiányoznak
 The plane C0 of its light distribution turns with it	Fényeloszlásának C0 síkja vele együtt forog
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
@@ -3274,6 +3286,7 @@ The point's coordinates in the coordinate reference system	A pont koordinátái 
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók
 The pre-planning plugin is switched off	Az előtervezési bővítmény ki van kapcsolva
 The profile is not there any more	A profil már nem létezik
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	A projektet megnyitva tartó program még nem engedte be ezt a számítógépet: a módosításai csak ebben az ablakban vannak, és nem lettek elküldve. Tartsa nyitva, amíg ezt a számítógépet be nem engedik, vagy mentse a módosításokat máshová a Mentés másként paranccsal.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	A program, amelyet a PLC a szimulációban futtat (strukturált szöveg), valamint a PLC bemenetei, kimenetei és változói megfigyeléshez és kézi beállításhoz
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	A projekt már nem tárolható a böngésző fájlrendszerében; mostantól a böngésző adatbázisában tárolódik.
 The project changed since the search.	A projekt a keresés óta megváltozott.
@@ -3402,6 +3415,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Ez a proj
 This project has changed since the check	Ez a projekt az ellenőrzés óta megváltozott
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Ez a projekt a(z) {} alprojekt, szülőprojekt: {} (kiemelve: {}). Mentse, és a munka végeztével illessze be a főprojektbe.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Ez a projekt azelőtt készült, hogy a szövegméretek a nagybetűk magasságai lettek volna (ISO 3098): szövegei most kb. 11 %-kal nagyobban nyomtatódnak. Mi legyen a szövegméreteivel?
+This representation has no drawing to place	Ennek az ábrázolásnak nincs elhelyezhető rajza
 This value is no longer followed	Ennek az értéknek a követése megszűnt
 This value is set by hand	Ez az érték kézzel van beállítva
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Ez az ablak több projekt paneljeit mutatja: húzza a projektet a főablakra vagy egy projekt ablakára
@@ -3516,6 +3530,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Változó
 Variable of the program	A program változója
 Variables	Változók
+Variant {}	Változat {}
 Variant {} of macro {} replaced	A(z) {1} makró {0} változata lecserélve
 Variant {} of macro {} saved	A(z) {1} makró {0} változata mentve
 Vault	Vault

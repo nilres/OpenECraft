@@ -452,7 +452,7 @@ pub fn hose_properties(session: &mut Session, ui: &mut egui::Ui, id: u64) {
     let Some(net) = session.analysis.open.net_of_wire(id).cloned() else { return };
     let (medium, size, color, length) = openecraft_core::fluid::props_of(&session.prj, &net);
     ui.label(RichText::new(tr_fmt!("Hose / pipe {}", net.name)).strong());
-    let hoses: Vec<fluid::Hose> = fluid::hoses(&session.prj, &session.analysis.open).into_iter().filter(|h| h.net == net.name).collect();
+    let hoses: Vec<fluid::Hose> = session.analysis.routing.hoses(&session.prj, &session.analysis.open).into_iter().filter(|h| h.net == net.name).collect();
     if !hoses.is_empty() {
         let lines: Vec<String> = hoses.iter().map(|h| format!("{} – {}", h.from, h.to)).collect();
         ui.label(RichText::new(lines.join("\n")).monospace());
