@@ -60,8 +60,8 @@ La *Vista general de conjuntos* (`assembly_overview`) lista los conjuntos usados
 profundidad: cuántos tiene un conjunto y cuántos necesita el proyecto. La *Vista general de tarjetas PLC*
 (`plc_card_overview`) lista las tarjetas por estación, bastidor y ranura con su artículo, las entradas y salidas dibujadas y
 los bytes que ocupan en la imagen de proceso. *Macros colocadas* (`placed_macros`) lista las macros de ventana de las
-páginas con su variante y los valores de sus marcadores de posición. La descripción y el conjunto de valores solo aparecen en
-las macros con parámetros, que el proyecto conserva; en las demás ambos quedan vacíos. *Página de título* (`title_page`) lista los datos del propio proyecto: sus propiedades con
+páginas con su variante, su versión y los valores de sus marcadores de posición. El conjunto de valores solo aparece en
+las macros con parámetros, que el proyecto conserva; la descripción es la de la macro al colocarla o actualizarla. *Página de título* (`title_page`) lista los datos del propio proyecto: sus propiedades con
 valor (nombre, cliente, planta, red, número de páginas …) y las suyas propias, sin los ajustes. La portada dibujada sigue
 siendo un tipo de página aparte.
 

@@ -12,9 +12,10 @@ use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
 use openecraft_core::structure::schemes::{DeviceKind, Naming};
-use openecraft_core::{device_schemes, letter_codes, structure_boxes, structure_edit, structure_file};
+use openecraft_core::{device_schemes, letter_codes, page_rename, structure_boxes, structure_edit, structure_file};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
+use std::collections::BTreeSet;
 
 pub struct Structure;
 
@@ -103,6 +104,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("levels_below", Kind::Bool, tr_const!("Rename the levels below it too (A1.1 with A1), the default; false: they stay")),
         ],
         run: rename_structure,
+    },
+    CtxSpec {
+        name: "rename_page_structure",
+        help: tr_const!("Gives some pages another structure identifier, with the functions on them: a device with functions on other pages too is separated. rename_structure renames in the whole project"),
+        params: &[
+            ASPECT,
+            param("id", Kind::Str, tr_const!("Identifier")),
+            param("new_id", Kind::Str, tr_const!("New identifier")),
+            param("pages", Kind::Str, tr_const!("The pages (names separated by commas); those with another identifier stay as they are")),
+            optional("whole_devices", Kind::Bool, tr_const!("Devices and cables that also lie on other pages go along as a whole; default: functions on other pages keep their tag, such a cable stays")),
+            optional("merge", Kind::Bool, tr_const!("Allow device tags that exist already: the devices become one")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list what would change")),
+        ],
+        run: rename_page_structure,
     },
     CtxSpec {
         name: "replace_in_structure",
@@ -485,6 +500,45 @@ fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 _ => rename_levels(ctx, aspect, &old, &new)?,
             };
             Ok(json!({ "renamed": n, "identifier": aspect.format(&new) }))
+        }
+    }
+}
+
+fn rename_page_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let pages: BTreeSet<u64> = crate::builtin::devices::page_list(ctx.project(), a.str("pages"))?.into_iter().map(|i| ctx.project().pages[i].id).collect();
+    let (dry, new) = (a.flag("dry_run"), a.req("new_id"));
+    let names = |prj: &Project, ids: &BTreeSet<u64>| prj.pages.iter().filter(|p| ids.contains(&p.id)).map(|p| prj.page_full_name(p)).collect::<Vec<_>>();
+    let level = level(a)?;
+    let nothing = |id: &str| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("None of the pages has the identifier {}", level.format(id)));
+    match level {
+        Level::Page(kind) => {
+            let old = structure::existing_code(kind, a.req("id"))?;
+            let ids: BTreeSet<u64> = ctx.project().pages.iter().filter(|p| pages.contains(&p.id) && kind.of(p) == old).map(|p| p.id).collect();
+            if ids.is_empty() {
+                return Err(nothing(&old));
+            }
+            if dry {
+                page_rename::rename_code(&mut ctx.project().clone(), &ids, kind, &old, new)?;
+            } else {
+                ctx.edit(|prj| page_rename::rename_code(prj, &ids, kind, &old, new))?;
+            }
+            Ok(json!({ "pages": names(ctx.project(), &ids), "changed": !dry }))
+        }
+        Level::Aspect(aspect) => {
+            let rename = page_rename::PageRename { pages, aspect, old: structure::existing_identifier(aspect, a.req("id"))?, new: new.to_string(), whole: a.flag("whole_devices") };
+            let plan = match dry {
+                true => page_rename::plan(ctx.project(), &rename)?,
+                false => ctx.edit(|prj| page_rename::apply(prj, &rename, a.flag("merge")))?,
+            };
+            if plan.pages.is_empty() && structure::clean_aspect(new) != rename.old {
+                return Err(nothing(&rename.old));
+            }
+            let pairs = |list: &[(String, String)]| list.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect::<Vec<_>>();
+            let cables: Vec<(String, String)> = plan.cables.iter().map(|(_, from, to)| (from.clone(), to.clone())).collect();
+            Ok(json!({
+                "pages": names(ctx.project(), &plan.pages), "devices": pairs(&plan.devices), "separated": pairs(&plan.separated),
+                "cables": pairs(&cables), "joined": plan.joins, "cables_kept": plan.kept, "changed": !dry,
+            }))
         }
     }
 }

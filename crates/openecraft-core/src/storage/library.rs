@@ -136,7 +136,7 @@ const PROPERTY_DB: &str = "data/property_db.json";
 const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 34] = [
+const KINDS: [Kind; 35] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true }, read: None, traced: false },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false }, read: None, traced: false },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" }, read: Some(read::<crate::model::forms::Form> as Read), traced: false },
@@ -171,6 +171,7 @@ const KINDS: [Kind; 34] = [
     Kind { name: "address_scheme", source: Source::Whole { file: INDEX, field: "address_schemes", key: "name" }, read: Some(read::<crate::model::address_schemes::AddressScheme> as Read), traced: false },
     Kind { name: "member_numbering", source: Source::Whole { file: INDEX, field: "member_numberings", key: "name" }, read: Some(read::<crate::model::member_numbering::MemberNumbering> as Read), traced: false },
     Kind { name: "plc_numbering_scheme", source: Source::Whole { file: INDEX, field: "plc_numbering_schemes", key: "name" }, read: Some(read::<crate::model::plc_hw::numbering::PointNumbering> as Read), traced: false },
+    Kind { name: "macro_update_scheme", source: Source::Whole { file: INDEX, field: "macro_update_schemes", key: "name" }, read: Some(read::<crate::model::macro_box::MacroUpdateScheme> as Read), traced: false },
 ];
 
 /// The kinds of a folder of layout 9 and before (the first slice of 3.4).
@@ -1224,6 +1225,7 @@ pub(crate) fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "address_scheme" => out.address_schemes = from.address_schemes.clone(),
         "member_numbering" => out.member_numberings = from.member_numberings.clone(),
         "plc_numbering_scheme" => out.plc_numbering_schemes = from.plc_numbering_schemes.clone(),
+        "macro_update_scheme" => out.macro_update_schemes = from.macro_update_schemes.clone(),
         _ => {
             debug_assert!(false, "a library sync does not take the kind {kind}");
             return;

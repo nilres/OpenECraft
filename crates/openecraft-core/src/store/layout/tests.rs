@@ -4513,7 +4513,7 @@ fn a_folder_of_layout_30_opens_with_its_comparison_schemes_and_symbols_of_standa
         fs.write(&path, text.as_bytes()).unwrap();
     }
     let folder = ProjectFolder::open_in(&fs, &dir.join("Plant.oecproj")).unwrap();
-    assert_eq!((folder.manifest.layout, FOLDER_LAYOUT, archive::ARCHIVE_VERSION), (30, 35, 26));
+    assert_eq!((folder.manifest.layout, FOLDER_LAYOUT, archive::ARCHIVE_VERSION), (30, 36, 27));
     let read = folder.load().unwrap().project;
     let check = |prj: &Project| {
         let schemes = |list: &[crate::model::comparison::ComparisonScheme]| list.iter().map(|s| (s.name.clone(), s.kinds.len(), s.kinds[0].added_removed)).collect::<Vec<_>>();

@@ -590,6 +590,16 @@ ventilateurs et les climatiseurs les atténuent.
 
 ![Carte thermique d'une plaque de montage à côté du calcul de climatisation de l'armoire](../../images/heat-map.png)
 
+Les contrôles de l'implantation comparent aussi la puissance dissipée des moitiés haute
+et basse de l'armoire, quelle que soit la face des appareils ; un appareil à cheval sur le
+milieu compte dans les deux selon sa hauteur. Un écart de 25 % de leur somme ou plus est
+signalé comme *Inégal*, avec les appareils de la moitié qui dissipe le plus, sauf si la puissance
+échauffe l'armoire de moins de 1 K. La limite est
+*Écart des moitiés inférieur à* sous *Contrôles d'implantation* (`panel_rules --loss_difference 30`,
+0 : non contrôlé). Sans puissance dissipée, avec des appareils sans données ou avec une
+puissance supplémentaire, qui n'a pas de place, le résultat est *Non vérifié* au lieu de
+*Régulier*. `panel_thermal` donne aussi ces valeurs.
+
 ## Poids
 
 Dans les propriétés de l'armoire, *Poids total* : le poids des pièces propres de

@@ -1948,6 +1948,9 @@ pub struct PanelRules {
     pub device_temperature: f32,
     /// Temperature rise at the roof against the middle (IEC/TR 60890 factor c).
     pub stratification: f32,
+    /// Difference of the power loss of the upper and the lower half of an enclosure from which it is unequal, % of
+    /// their sum; 0: not checked.
+    pub loss_difference: f32,
     /// Smallest web of sheet between holes and from holes to cutouts, mm.
     pub hole_web: f32,
     /// Smallest distance of a hole's edge from the edge of the sheet, mm.
@@ -2076,6 +2079,7 @@ impl Default for PanelRules {
             terminal_min: 200.0,
             device_temperature: 55.0,
             stratification: 1.4,
+            loss_difference: 25.0,
             hole_web: 3.0,
             hole_edge: 3.0,
             cutout_web: 5.0,

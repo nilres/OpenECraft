@@ -52,9 +52,8 @@ frame documentation* (`frame_overview`) and *Project options overview*
 The *Assembly overview* (`assembly_overview`) lists the assemblies used with their components at any depth: how many
 one assembly has, how many the project needs. The *PLC card overview* (`plc_card_overview`) lists the cards by station,
 rack and slot with their part, the inputs and outputs drawn and the bytes they take in the process image. *Placed macros*
-(`placed_macros`) lists the window macros on the pages with their variant and the values of their placeholders. The
-description and the value set are shown for macros with parameters only, which the project keeps; for the others both stay
-empty. *Title page* (`title_page`) lists the data of the project itself: its properties that have a value (name, customer,
+(`placed_macros`) lists the window macros on the pages with their variant, version and the values of their placeholders. The value set is given only for macros with parameters, which the project keeps; the description is
+that of the macro when it was placed or updated. *Title page* (`title_page`) lists the data of the project itself: its properties that have a value (name, customer,
 plant, mains, number of pages …) and your own ones, no settings. The drawn cover sheet stays a page type of its own.
 
 **Terminal diagram by connection point**: *Terminal diagram by connection point* (`terminal_points`) has a row for each

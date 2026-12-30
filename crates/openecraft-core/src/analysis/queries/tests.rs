@@ -87,6 +87,18 @@ fn a_field_network_is_planned_as_the_legacy_function_does() {
     assert_queries(&mut q, &prj, "field");
     let conns = conns_of(&prj);
     assert!(q.field(&prj, &conns).cable("-W1").is_some_and(|c| c.routed()));
+    let length = |prj: &mut Project, m: f32| prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().length = m;
+    let before = q.recomputed("field_plan");
+    length(&mut prj, 30.0);
+    assert_queries(&mut q, &prj, "length");
+    assert_eq!(q.recomputed("field_plan"), before, "a length nobody marked is not read");
+    // The mark is a property row: the plan follows it and the length it keeps.
+    prj.put_cable_value("-W1", crate::model::Cable::FIXED_LENGTH, "true");
+    for m in [30.0, 40.0] {
+        length(&mut prj, m);
+        assert_queries(&mut q, &prj, "known length");
+        assert_eq!(q.field(&prj, &conns).cable("-W1").unwrap().known, Some(m));
+    }
 }
 
 #[test]
