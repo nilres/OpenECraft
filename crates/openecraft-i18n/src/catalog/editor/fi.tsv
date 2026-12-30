@@ -1,6 +1,6 @@
+# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiaali {}
   (built-in)	  (sisäinen)
-# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(kuten tila)
 (choose a part)	(valitse osa)
 (choose)	(valitse)
@@ -4802,8 +4802,8 @@ The program goes on where it was paused	Ohjelma jatkaa siitä, mihin se keskeyte
 The program of the AI agent was stopped; it changed nothing.	Tekoälyagentin ohjelma pysäytettiin; se ei muuttanut mitään.
 The program reported an error.	Ohjelma ilmoitti virheestä.
 The program stopped with an error: {}	Ohjelma pysähtyi virheeseen: {}
-The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Ohjelma, jossa projekti on auki, ei ole vielä päästänyt tätä tietokonetta mukaan: muutoksesi ovat vain tässä ikkunassa, eikä niitä ole lähetetty. Pidä ikkuna auki, kunnes tämä tietokone päästetään mukaan, tai tallenna muutokset toiseen paikkaan toiminnolla Tallenna muodossa.
 The program that had the project open closed: this window writes the project folder now	Projektin avannut ohjelma suljettiin: tämä ikkuna kirjoittaa nyt projektikansioon
+The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Ohjelma, jossa projekti on auki, ei ole vielä päästänyt tätä tietokonetta mukaan: muutoksesi ovat vain tässä ikkunassa, eikä niitä ole lähetetty. Pidä ikkuna auki, kunnes tämä tietokone päästetään mukaan, tai tallenna muutokset toiseen paikkaan toiminnolla Tallenna muodossa.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Ohjelma, jota PLC suorittaa simulaatiossa (rakenteinen teksti), sekä sen tulot, lähdöt ja muuttujat seurattaviksi ja käsin asetettaviksi
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektia ei voi enää säilyttää selaimen tiedostojärjestelmässä; tästä lähtien se säilytetään selaimen tietokannassa.
 The project changed meanwhile; check the preview again	Projekti muuttui sillä välin; tarkista esikatselu uudelleen
