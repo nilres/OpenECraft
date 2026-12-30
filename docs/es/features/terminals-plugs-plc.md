@@ -256,7 +256,7 @@ descripción de dispositivo para arrastrarlos a la página.
 
 ## Resumen PLC
 
-Seleccione una vez la tarjeta importada en **Centro de inserción › Dispositivos** y después haga clic en la hoja para cada canal sucesivo. En una EL1008, los clics del uno al ocho comparten un identificador de tarjeta. El clic nueve inicia el canal 1 en otra tarjeta. Escape termina la colocación. Despliegue **Representaciones** cuando se requiera una variante de cableado concreta.
+Seleccione una vez la tarjeta importada en **Centro de inserción › Dispositivos** y después haga clic en la hoja para cada canal sucesivo. En una EL1008, los clics del uno al ocho comparten un identificador de tarjeta. El clic nueve inicia el canal 1 en otra tarjeta. Escape termina la colocación. Despliegue **Representaciones** cuando se requiera una variante de cableado concreta: las variantes se agrupan por tipo de representación, primero las que corresponden a la página abierta, y llevan el nombre de su descripción en la macro; una vista previa mayor aparece mientras el puntero está sobre una, y el icono de advertencia enumera lo que la importación no pudo asignar.
 
 Un EMA suelto con definiciones de canal reconocidas tiene una entrada en **Símbolos** y usa la misma secuencia de colocación. Importe su XML de artículo para obtener un artículo de catálogo, la asignación a la lista de materiales y las dimensiones para el armario.
 

@@ -33,7 +33,7 @@ pub(super) fn netlist(prj: &Project, open: &Netlist) -> Table {
     t
 }
 
-pub(super) fn configuration(prj: &Project, open: &Netlist) -> Table {
+pub(super) fn configuration(prj: &Project, open: &Netlist, routing: &openecraft_core::routing3d::Routing) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Hose no."), 0.6),
         (tr_const!("Type"), 0.6),
@@ -48,7 +48,7 @@ pub(super) fn configuration(prj: &Project, open: &Netlist) -> Table {
         (tr_const!("Max. pressure (bar)"), 0.7),
     ]);
     t.other_tag_columns = vec![2, 4];
-    for h in fluid::hoses(prj, open) {
+    for h in routing.hoses(prj, open) {
         let c = &h.config;
         let length = match &h.routed {
             Some(r) if h.length <= 0.0 => tr_fmt!("{} (routed)", length_text(r.length)),

@@ -45,6 +45,7 @@ Ambient temperature	Ympäristön lämpötila
 Angle	Kulma
 Another accessory list has the name {}	Toisella lisävarusteluettelolla on nimi {}
 Another program keeps changing the files of the project: the changes made here are in the operation journal and go into the files once it stops	Toinen ohjelma muuttaa jatkuvasti projektin tiedostoja: täällä tehdyt muutokset ovat toimintolokissa ja siirtyvät tiedostoihin, kun se lopettaa
+Another user has locked the page	Toinen käyttäjä on lukinnut sivun
 Applies to	Koskee kohdetta
 Apply	Käytä
 Approve	Hyväksy
@@ -306,6 +307,7 @@ Files	Tiedostot
 Files are left that are not merged here: resolve them with git first	Jäljellä on tiedostoja, joita ei yhdistetä täällä: ratkaise ne ensin gitillä
 Fill level	Täyttöaste
 Filter	Suodatin
+Filter channels…	Suodata kanavia…
 Filter circuits…	Suodata virtapiirejä…
 Filter connections…	Suodata yhteyksiä…
 Filter devices…	Suodata laitteita…

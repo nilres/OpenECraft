@@ -268,12 +268,16 @@ impl Session {
     /// another program changed: what is shown is saved, and what the user goes on typing is the next step.
     ///
     /// A session that follows a host writes nothing: the host folds, after the steps sent to it before. When it goes
-    /// meanwhile, this session saves as the next host, or asks that one.
+    /// meanwhile, this session saves as the next host, or asks that one. A host that has not let this computer in is not
+    /// asked: the Save is refused ([`Session::not_sent`]).
     pub fn save_beside(&mut self) -> bool {
         self.take_merged();
         if self.guest.is_some() && self.on_branch.is_none() && !self.files_held() && !self.lost {
             self.commit(true);
             self.feed_journal();
+            if self.refuse_unsent_save() {
+                return true;
+            }
             if let Some(joined) = &mut self.guest {
                 joined.ask_fold();
             }

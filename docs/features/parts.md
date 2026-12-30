@@ -179,12 +179,22 @@ used, so a large database opens quickly.
   points as the function; *(by its kind)* is the built-in symbol of its kind. *Default* marks the function the part is
   placed with; without a mark the default symbol variant is placed, else the first function. **Set as default** at a
   symbol variant takes the mark away, and a macro of the manufacturer goes before all of them. The open functions of a
-  device are placed with their symbols too; a symbol variant only once the part was placed in the project. A symbol the
-  project does not have, or one with another number of connection points, is not placed: the built-in one stands in for
+  device are placed with their symbols too; a symbol variant only once the part was placed in the project. A symbol
+  neither the project nor the part has, or one with another number of connection points, is not placed: the built-in one stands in for
   it, and the check `part_symbols` reports the part and the function. Before a symbol that parts name is
   deleted, the symbol editor lists these parts. Symbols and mark stay when the part is imported
   again or updated from the parts server. CSV column `Function symbols` (a JSON array of the keys, `*` before that of
   the default function). Commands: `list_part_functions`, `set_part_function`.
+- **Symbols that travel with a part** (tab *Functions*, *Symbols in the part*): a part takes a copy of the project symbols
+  it names along when it is transferred to the parts database, uploaded to the parts server or exported as JSON
+  (*Extras* › *Symbols in the JSON export*, on at first), and from there into parts folders and their ZIP files. **Copy
+  symbols into the part** does it at once. The tab shows the symbol and the day each copy was made from; editing the
+  project symbol does not change the copy, the part gets a new one when it leaves the project again. A project
+  without the symbol gets the copy with the part. If it has another drawing under the same key, its symbol stays and
+  the copy comes beside it under a new key; **Place the part with** then takes the symbol of the project, or puts the
+  copy in its place, as long as no placed symbol would get other connection points. CSV, EPLAN XML and copied pages do
+  not carry the drawings. A copy that cannot be read or is larger than any symbol made here is left out. Commands:
+  `copy_part_symbols`, `use_part_symbols`.
 - **Symbol variants** (tab *Graphics*): the symbols an EPLAN import (EDZ, article XML) put on the part, each with its
   drawing, key, function type, PLC channel, warnings and unresolved placements. **Set as default** makes one the main
   function, which is placed when no variant is chosen (a macro of the manufacturer goes before it). **Remove** takes

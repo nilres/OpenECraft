@@ -170,7 +170,7 @@ impl Part {
     }
 
     /// Takes the choices of `known`, the record this part replaces, over its own ones: among the symbol
-    /// variants, and the symbols and the mark of the functions both have (kind and connection points).
+    /// variants, and the symbols (with their copies) and the mark of the functions both have (kind and connection points).
     pub fn keep_eplan_choices(&mut self, known: &Part) {
         self.eplan_choices = known.eplan_choices.over(&self.eplan_choices);
         self.drop_removed_eplan_variants();
@@ -186,6 +186,7 @@ impl Part {
         if marked.is_some() {
             self.set_default_function(marked);
         }
+        self.keep_symbol_copies(known);
     }
 
     /// Leaves out the symbol variants that were taken away, after others came to the part.

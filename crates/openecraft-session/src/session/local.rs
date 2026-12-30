@@ -34,7 +34,7 @@ fn in_one_folder(file: &Path, manifests: &[Option<PathBuf>]) -> bool {
 
 /// The host a session follows ([`Session::follows_host`]).
 pub(crate) struct Joined {
-    guest: Guest,
+    pub(super) guest: Guest,
     /// The transactions sent that the host did not confirm yet, by the number of their step in the log.
     pub(super) unconfirmed: Vec<(u64, Txn)>,
     /// The highest number of the host's journal this session holds: the files read and the transactions after them, its own too.
@@ -60,6 +60,8 @@ pub(crate) struct Joined {
     waiting: Vec<Event>,
     /// Whether the session was told that the host does not take its changes ([`Event::NotAdmitted`]): told once.
     not_admitted: bool,
+    /// The host's user has not let this computer in, or not any more ([`Event::Waiting`], [`Event::Denied`]).
+    kept_out: bool,
     /// The transactions the host refused, until the files read again take them back.
     refused: Vec<Txn>,
     /// The names and commands of the last steps sent, to tell which of them the host left out later.
@@ -113,11 +115,28 @@ impl Joined {
         !open.flat_map(|txn| &txn.ops).any(|o| matches!(o, Op::Typed(o) if engine::meet(o, op)))
     }
 
-    /// Takes the transactions `ids`, which the host refused, out of those it has to confirm.
-    fn refuse(&mut self, ids: &[u64]) {
+    /// Notes what `event` says of whether the host lets this computer in.
+    fn heard(&mut self, event: &Event) {
+        match event {
+            Event::Waiting { .. } | Event::Denied(_) => self.kept_out = true,
+            Event::Applied { .. } | Event::Refused { .. } | Event::Txn { .. } | Event::Reload { .. } => self.kept_out = false,
+            _ => {}
+        }
+    }
+
+    /// The host is there and does not let this computer in: it takes nothing of this session.
+    fn is_kept_out(&self) -> bool {
+        self.kept_out && matches!(self.guest.client().since(0, 0), Err(local::Failed::Waiting(..) | local::Failed::Denied(_)))
+    }
+
+    /// Takes the transactions `ids`, which the host refused, out of those it has to confirm. Gives the commands of those
+    /// after the first, which were only sent after it.
+    fn refuse(&mut self, ids: &[u64]) -> Vec<String> {
         let (refused, open) = std::mem::take(&mut self.unconfirmed).into_iter().partition::<Vec<_>, _>(|(step, _)| ids.contains(step));
         self.unconfirmed = open;
+        let after = refused.iter().filter(|(step, _)| ids.first() != Some(step)).map(|(_, txn)| txn.command.clone()).collect();
         self.refused.extend(refused.into_iter().map(|(_, txn)| txn));
+        after
     }
 
     /// Ends the guest once its sender is through (at once when the host is of this program) and
@@ -126,6 +145,7 @@ impl Joined {
         self.guest.end();
         self.waiting.extend(self.guest.events());
         for event in std::mem::take(&mut self.waiting) {
+            self.heard(&event);
             match event {
                 Event::Applied { id, seq } => {
                     if let Some(i) = self.unconfirmed.iter().position(|(step, _)| *step == id) {
@@ -361,7 +381,7 @@ impl Session {
         // The same stay while the hosts of the folder change: this program is asked for once.
         self.stay.take_if(|stay| !stay.is_in(dir));
         self.stay.get_or_insert_with(|| share::Stay::new(dir)).keep_file = guest.is_in_process();
-        Ok(Box::new(Joined { guest, unconfirmed: resend, received: 0, seen: 0, after, own: 0, mine: BTreeMap::new(), held: VecDeque::new(), recent: VecDeque::new(), waiting: Vec::new(), not_admitted: false, refused: Vec::new(), folds: 0, not_folded: None, names }))
+        Ok(Box::new(Joined { guest, unconfirmed: resend, received: 0, seen: 0, after, own: 0, mine: BTreeMap::new(), held: VecDeque::new(), recent: VecDeque::new(), waiting: Vec::new(), not_admitted: false, kept_out: false, refused: Vec::new(), folds: 0, not_folded: None, names }))
     }
 
     /// This session could neither host its folder on a share nor join its host, for `why`: it
@@ -529,6 +549,7 @@ impl Session {
         let mut lines: Vec<Line> = Vec::new();
         let mut events = std::mem::take(&mut joined.waiting).into_iter();
         while let Some(event) = events.next() {
+            joined.heard(&event);
             match event {
                 Event::Applied { id, seq } => {
                     let txn = joined.unconfirmed.iter().position(|(step, _)| *step == id).map(|i| joined.unconfirmed.remove(i).1);
@@ -547,8 +568,11 @@ impl Session {
                     }
                 }
                 Event::Refused { ids, why } => {
-                    joined.refuse(&ids);
+                    let after = joined.refuse(&ids);
                     self.refused.push(tr_fmt!("{}: the project was read again from the program that has it open", why));
+                    if !after.is_empty() {
+                        self.refused.push(tr_fmt!("Also taken back, as they were made after it: {}", after.join(", ")));
+                    }
                     joined.sort_published(&mut lines);
                 }
                 // This program cannot write to the folder: its changes are taken back by the
@@ -625,11 +649,32 @@ impl Session {
             }
         }
         changed |= self.replay_lines(&lines, &|op| joined.later(op)).changed();
-        if joined.unconfirmed.is_empty() {
+        // Those refused are still shown until the files are read again.
+        if joined.unconfirmed.is_empty() && joined.refused.is_empty() {
             self.mark_saved();
         }
         self.guest = Some(joined);
+        if self.guest.as_ref().is_some_and(Joined::is_saving) {
+            self.refuse_unsent_save();
+        }
         changed
+    }
+
+    /// Why the changes made here are only in this window, for as long as that lasts: the host has not let this computer in.
+    pub fn not_sent(&self) -> Option<&'static str> {
+        let joined = self.guest.as_ref()?;
+        let unsent = !joined.unconfirmed.is_empty() || !joined.refused.is_empty();
+        (joined.kept_out && unsent).then(|| tr("The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as."))
+    }
+
+    /// Ends a Save whose changes wait for the host's user, perhaps for ever ([`Session::not_sent`]), and gives whether it did.
+    pub(super) fn refuse_unsent_save(&mut self) -> bool {
+        let Some(why) = self.not_sent() else { return false };
+        (self.saved_beside, self.save_refused) = (Some(false), Some(why.to_string()));
+        if let Some(joined) = &mut self.guest {
+            joined.folds = 0;
+        }
+        true
     }
 
     /// Makes `project` (the files read again, with what this session holds that they lack)
@@ -846,9 +891,12 @@ impl Session {
         if changed {
             out = redo::judged(&project, &mut lines, &|before, after, line| super::gate(&self.rights, before, after, line));
         }
+        // As on opening: what does not fit is asked for.
+        let mut found = engine_replay::Report::default();
         for line in &lines {
-            engine_replay::replay(&mut project, line, &mut engine_replay::Report::default());
+            engine_replay::replay(&mut project, line, &mut found);
         }
+        out.conflicts.extend(found.conflicts);
         let mut report = engine_replay::Report::default();
         if let Some(pending) = &pending {
             report = pending.replay_over(&mut self.prj.project.clone());
@@ -1215,7 +1263,7 @@ impl Session {
     /// that went never took is this session's to keep: it takes over, or hands it to the program
     /// that did, before it leaves. Where neither works (a program holds the folder and does not
     /// say where it listens, or takes nothing), it leaves its steps in a journal of its own for
-    /// the next open.
+    /// the next open. Not one the host's user has not let in: its steps go with it ([`Session::not_sent`]).
     fn leave_guest(&mut self) {
         if let Some(joined) = &mut self.guest {
             // The host folds what it has, and a host after it does on closing.
@@ -1239,7 +1287,7 @@ impl Session {
                 return;
             }
             joined.settle();
-            if joined.unconfirmed.is_empty() {
+            if joined.unconfirmed.is_empty() || joined.is_kept_out() {
                 return;
             }
             self.take_over_host(joined, ANNOUNCE_TRIES);
@@ -1249,7 +1297,7 @@ impl Session {
         }
         let Some(mut joined) = self.guest.take() else { return };
         joined.settle();
-        let Some(dir) = self.stored_at.as_deref().and_then(Path::parent).filter(|_| !joined.unconfirmed.is_empty()) else { return };
+        let Some(dir) = self.stored_at.as_deref().and_then(Path::parent).filter(|_| !joined.unconfirmed.is_empty() && !joined.kept_out) else { return };
         if let Ok(mut journal) = journal::Journal::open(openecraft_core::fsys::native(), dir, self.prj.client) {
             journal.set_author(&self.writer.author);
             journal.go_on_after(joined.seen + LEFT_GAP);
