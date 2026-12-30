@@ -3191,6 +3191,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Etiketleme 
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Son kayıt başarısız oldu: {}. Değişiklikleriniz proje sunucusuna kaydedilmedi; otomatik kayıt yeniden dener.
 The level whose rooms the lighting view shows, or all levels beside each other	Aydınlatma görünümünün odalarını gösterdiği seviye veya tüm seviyeler yan yana
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Yapıya göre gruplanmış sayfaların seviyeleri: gezgin, PDF yer işaretleri, içindekiler ve sıralama. Seviye yoksa sayfalar tam tanımlarına göre gruplanır.
+The library in {} was read. It is shown once the open dialog is closed	{} içindeki kitaplık okundu. Açık iletişim kutusu kapatılınca gösterilir
 The light distribution of its part	Parçasının ışık dağılımı
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Odaların ışığı arka planda hesaplanır; o zamana kadar aydınlatma görünümü önceki sonuçlarını gösterir.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Odaların ışığı değiştikçe hesaplanır; hesaplanırken bu onu durdurur ve dışarıda bırakılan odalar için yeniden başlatır

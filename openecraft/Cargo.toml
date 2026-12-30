@@ -34,6 +34,7 @@ openecraft-api = { path = "../crates/openecraft-api" }
 openecraft-assistant = { path = "../crates/openecraft-assistant" }
 openecraft-shell = { path = "../crates/openecraft-shell" }
 openecraft-session = { path = "../crates/openecraft-session" }
+openecraft-jobs = { path = "../crates/openecraft-jobs" }
 openecraft-canvas = { path = "../crates/openecraft-canvas" }
 openecraft-kicad = { path = "../crates/openecraft-kicad" }
 openecraft-integration = { path = "../crates/openecraft-integration" }
@@ -50,8 +51,6 @@ openecraft-remote = { path = "../crates/openecraft-remote", features = ["test-su
 openecraft-panes = { path = "../crates/openecraft-panes", features = ["test-support"] }
 # The stand-in for gh, and the project of a commit.
 openecraft-git = { path = "../crates/openecraft-git", features = ["test-support"] }
-# The deferred runner of the compare pane's job test.
-openecraft-jobs = { path = "../crates/openecraft-jobs" }
 # The time limits of the tests of a PLC outside the simulation.
 openecraft-base = { path = "../crates/openecraft-base" }
 # The conventions test of the editor's steps reads the source as a syntax tree (`conventions/steps.rs`).
