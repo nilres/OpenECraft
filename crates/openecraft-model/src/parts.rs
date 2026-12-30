@@ -4,7 +4,7 @@
 
 use crate::model::Project;
 use crate::symbols::{self, Func};
-pub use crate::model::part_symbols::{check_function_symbol, function_symbol, function_symbols, part_symbol_as, symbol_users, Mismatch, SymbolUser};
+pub use crate::model::part_symbols::{add_part, check_function_symbol, copy_symbols, function_symbol, function_symbols, part_symbol_as, rename_symbols, symbol_users, take_symbols, use_symbols, Mismatch, SymbolUser};
 pub use openecraft_parts::*;
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -107,12 +107,12 @@ fn ensure_with(prj: &mut Project, db: &PartsDb, number: &str, seen: &mut Vec<Str
         Some(p) => p.clone(),
         None => {
             let Some(p) = db.get(number).or_else(|| catalog().iter().find(|p| p.number == number)).cloned() else { return };
-            prj.parts.push(p.clone());
+            add_part(prj, p.clone());
             // Accessories come along so the BOM can resolve them later.
             for acc in &p.accessories {
                 if !prj.parts.iter().any(|x| &x.number == acc) {
                     if let Some(a) = db.get(acc) {
-                        prj.parts.push(a.clone());
+                        add_part(prj, a.clone());
                     }
                 }
             }
@@ -421,12 +421,13 @@ pub fn group_choices<'a>(project_parts: &'a [Part], db: Option<&'a PartsDb>, gro
 /// Updates all project parts from the database. Returns the number of updated parts.
 pub fn sync_project_from_db(prj: &mut Project, db: &PartsDb) -> usize {
     let mut n = 0;
-    for p in prj.parts.iter_mut() {
-        if let Some(src) = db.get(&p.number) {
-            if p != src {
-                *p = src.clone();
-                n += 1;
-            }
+    for i in 0..prj.parts.len() {
+        let Some(src) = db.get(&prj.parts[i].number).filter(|src| prj.parts[i] != **src) else { continue };
+        let mut new = src.clone();
+        let _ = take_symbols(prj, &mut new, None);
+        if prj.parts[i] != new {
+            prj.parts[i] = new;
+            n += 1;
         }
     }
     // Make sure every referenced part is present, with what the updated parts refer to.
@@ -438,12 +439,15 @@ pub fn sync_project_from_db(prj: &mut Project, db: &PartsDb) -> usize {
     n
 }
 
-/// Adds project parts that are unknown in the database. Returns the number added.
-pub fn transfer_project_to_db(prj: &Project, db: &mut PartsDb) -> usize {
+/// Adds project parts that are unknown in the database, with copies of the symbols they name ([`copy_symbols`]) made on
+/// the day `date`. Returns the number added.
+pub fn transfer_project_to_db(prj: &Project, db: &mut PartsDb, date: &str) -> usize {
     let mut n = 0;
     for p in &prj.parts {
         if db.get(&p.number).is_none() {
-            db.push(p.clone());
+            let mut part = p.clone();
+            copy_symbols(prj, &mut part, date);
+            db.push(part);
             n += 1;
         }
     }
@@ -640,7 +644,7 @@ pub fn add_accessory(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, c
     };
     if !prj.parts.iter().any(|p| p.number == number) {
         if let Some(p) = stored_part(prj, Some(db), number).cloned() {
-            prj.parts.push(p);
+            add_part(prj, p);
         }
     }
     add_to_device(prj, db, tag, number, count);

@@ -36,6 +36,7 @@ Connected: {} {} – {} parts, revision {}, {}	연결됨: {} {} – 부품 {}개
 Connection designations	연결 명칭
 Copy report	보고서 복사
 Copy screenshot	스크린샷 복사
+Copy symbols into the part	심볼을 부품에 복사
 Corner radius	모서리 반경
 Could not save the screenshot: {}	스크린샷을 저장할 수 없습니다: {}
 Create from the 3D model	3D 모델에서 만들기
@@ -124,6 +125,7 @@ Parts server: {}	부품 서버: {}
 Parts this part is assembled from; the bill of materials lists them under it	이 부품을 구성하는 부품. 부품 목록에는 이 부품 아래에 나열됩니다
 Personal access token	개인 액세스 토큰
 Place by clicking into the view	보기를 클릭하여 배치
+Place the part with	부품 배치에 사용할 심볼
 Placing	배치
 Prices / other	가격 / 기타
 Product picture	제품 이미지
@@ -171,12 +173,15 @@ Steps to reproduce (optional)	재현 단계(선택 사항)
 Successor {}	후속 제품 {}
 Symbol variants	심볼 변형
 Symbols already placed stay as they are; another import of the part does not bring the variant back	이미 배치된 심볼은 그대로 유지됩니다. 부품을 다시 가져와도 변형은 돌아오지 않습니다
+Symbols in the part	부품의 심볼
 Take {} values from the technical data	기술 데이터에서 값 {}개 가져오기
 Technical details	기술 정보
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D 정면도는 패널 정면도와 장착 레이아웃 페이지에서, 3D 모델은 3D 패널 보기에서 사용됩니다. 둘 다 장착 데이터(너비 × 높이 × 깊이)에 맞춰집니다.
 The 3D model has no surface that is visible from the front.	3D 모델에 정면에서 보이는 면이 없습니다.
 The 3D model has too many edges for a drawing.	3D 모델에 모서리가 너무 많아 도면으로 만들 수 없습니다.
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	서버 주소와 설정은 이 PC의 사용자 폴더에 보관됩니다. 액세스 토큰과 암호는 저장되지 않습니다.
+The copy, as a further symbol	복사본을 다른 심볼로 추가
+The copy, in place of the symbol of the project	프로젝트의 심볼을 복사본으로 바꾸기
 The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	도면({} × {} mm)이 장착 데이터({} × {} mm)와 다릅니다. 장착 데이터에 맞게 늘어납니다.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	편집기는 사용자가 설정한 서버에만 연결합니다. 부품 서버, 프로젝트 서버, EPLAN Data Portal 및 Autodesk Vault는 사용자의 요청, 로그인 정보 및 그곳에 저장하는 내용을 받습니다. 해당 운영자는 자체 개인정보 처리방침을 두고 있습니다.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	조명기구가 모든 방향으로 보내는 빛에 대한 제조사의 파일. 조명 계산이 이를 사용합니다
@@ -184,6 +189,7 @@ The long name is missing.	정식 명칭이 없습니다.
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	모델({} × {} × {})이 장착 데이터({} × {} × {})와 다릅니다. 장착 데이터에 맞게 늘어납니다.
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	유일한 예외는 미리 설정된 부품 서버입니다. 프로그램이 OpenECraft 프로젝트의 공개 부품 서버 https://parts-server.openecraft.org에 연결하면 해당 서버는 요청과 기기의 IP 주소를 받습니다. 다른 부품 서버를 사용하려면 그 주소를 입력하세요.
 The part is placed with this function. Without a mark it is placed with its default symbol variant or its first function. Click again to take the mark away.	부품이 이 기능으로 배치됩니다. 표시가 없으면 기본 심볼 변형 또는 첫 번째 기능으로 배치됩니다. 다시 클릭하면 표시가 제거됩니다.
+The part takes the project symbols its functions name along into other projects. A later change of the project symbol does not change the copy.	부품은 기능이 사용하는 프로젝트 심볼을 다른 프로젝트로 가져갑니다. 이후 프로젝트 심볼을 변경해도 복사본은 변경되지 않습니다.
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	부품 관리자는 쿠키를 설정하지 않습니다. 서버 주소와 설정은 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다. 액세스 토큰과 암호는 저장되지 않습니다.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	부품 관리자는 추적이나 분석을 사용하지 않으며, OpenECraft 제작자에게는 아무것도 전송되지 않습니다.
 The parts server has no library {} yet	부품 서버에 아직 라이브러리 {}이(가) 없습니다
@@ -192,6 +198,7 @@ The report includes the version, the system and counts of what the open project 
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	스크린샷은 자동으로 첨부되지 않습니다. 복사하거나 저장한 다음 GitHub 이슈 양식에 추가하세요.
 The short name is missing.	약칭이 없습니다.
 The successor is not in this parts list	후속 제품이 이 부품 목록에 없습니다
+The symbol of the project	프로젝트의 심볼
 The symbol the function is placed with; by its kind: the built-in one	기능을 배치할 때 사용하는 심볼; 종류에 따라: 내장 심볼
 The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	부품의 EPLAN 매크로에 있는 심볼입니다. 여기에서 설정하거나 제거한 내용은 부품을 다시 가져와도 유지됩니다.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	웹 편집기는 쿠키를 설정하지 않습니다. 설정과 작업 복원을 위한 데이터는 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다.
@@ -218,6 +225,7 @@ Wall mounting	벽 설치
 What did you do just before the problem? A short list is enough	문제 직전에 무엇을 했나요? 짧은 목록이면 충분합니다
 What did you expect to see?	무엇이 보일 것으로 예상했나요?
 What happened?	무슨 일이 있었나요?
+When the project has another drawing of the symbol than the part	프로젝트의 심볼 도면이 부품의 것과 다를 때
 Where the accessory sits on the part it fits, in the panel layout and the 3D view	호환 부품에서 액세서리가 위치하는 곳(패널 레이아웃과 3D 보기)
 Where the cutouts are: the centre from the middle of the front view (x to the right, y down), the turn counter-clockwise.	컷아웃 위치: 정면도 가운데에서 중심 (x는 오른쪽, y는 아래), 회전은 시계 반대 방향.
 Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template.	패널 레이아웃에서 전선이 연결되는 곳: 기능 템플릿과 같은 명칭, 정면도에서의 위치(x는 왼쪽부터, y는 위쪽부터, z는 장착면 위) 및 전선이 나가는 방향. 고유 연결 지점이 없는 부품은 기능 템플릿에서 연결 지점을 받습니다.
@@ -269,6 +277,8 @@ up to {} mm²	최대 {} mm²
 {}, {} wires per connection point	{}, 연결 지점당 전선 {}개
 {}: 2D front view with {} elements assigned to {}	{0}: 요소 {1}개의 2D 정면도가 {2}에 지정됨
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{0}: 삼각형 {1}개({2} × {3} × {4} mm)의 3D 모델이 {5}에 지정됨
+{}: copied from project symbol {}	{}: 프로젝트 심볼 {}에서 복사됨
+{}: copied from project symbol {} on {}	{}: 프로젝트 심볼 {}에서 복사됨, 날짜: {}
 {}: light distribution with {} lm assigned to {}	{}: {} lm의 배광이 {}에 지정됨
 {}: mounting plate of {} × {} mm for {}	{0}: {3}의 장착 플레이트 {1} × {2} mm
 {}: product picture assigned to {}	{}: 제품 이미지를 {}에 할당함

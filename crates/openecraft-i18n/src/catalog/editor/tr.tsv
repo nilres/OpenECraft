@@ -118,6 +118,7 @@ A row per element of	Şunun her öğesi için bir satır
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Senaryo cihazlara kumanda eder, zamanın geçmesini sağlar ve ne beklendiğini belirtir; proje kontrolü her senaryoyu oynatır.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Geçerli sayfadan sonra 3.1, 3.2, … şeklinde bir şema sayfası; yeniden numaralandırmada alt sayfa olarak kalır
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Makrosu olan ve henüz şemada bulunmayan her planlanmış cihaz için bir şema sayfası (seçili segment, aksi halde tümü)
+A search also finds the entries of hidden sections.	Arama, gizli bölümlerin girdilerini de bulur.
 A set of each object, such as connection_points or device_parts; empty: a row per object	Her nesnenin bir kümesi, örneğin connection_points veya device_parts; boş: nesne başına bir satır
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Panoyu bölen sac: paralel yerleştirmek için 3B görünümde bir duvara, üste veya tabana (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Bölünmüş proje (.oecp), git gibi sürüm denetimi için her sayfa, cihaz, parça ve gömülü dosya başına küçük bir dosya içeren bir klasördür: Dosya › Bölünmüş proje olarak kaydet.
@@ -1652,6 +1653,7 @@ Macro {} inserted as page {}	{} makrosu {} sayfası olarak eklendi
 Macro {} saved	{} makrosu kaydedildi
 Macros ({})	Makrolar ({})
 Macros inserted from now on are recorded as macro boxes.	Bundan sonra eklenen makrolar makro kutuları olarak kaydedilir.
+Macros not read ({})	Okunamayan makrolar ({})
 Macros placed on the pages (not printed)	Sayfalara yerleştirilen makrolar (yazdırılmaz)
 Macro…	Makro…
 Main earthing busbar	Ana topraklama barası
@@ -1985,10 +1987,12 @@ Nothing left in this list.	Bu listede bir şey kalmadı.
 Nothing to send: the target has every library item of the project as it is.	Gönderilecek bir şey yok: hedefte projenin her kütüphane öğesi olduğu gibi var.
 Nothing to show	Gösterilecek bir şey yok
 Nothing to show.	Gösterilecek bir şey yok.
+Nothing to show: the other sections are hidden.	Gösterilecek bir şey yok: diğer bölümler gizli.
 Number contacts automatically (13/14, 21/22 …)	Kontakları otomatik numaralandır (13/14, 21/22 …)
 Number cores	Damarları numaralandır
 Number devices	Cihazları numaralandır
 Number of points	Nokta sayısı
+Number of recently used entries	Son kullanılan girdi sayısı
 Number prefix	Numara öneki
 Number wires	Telleri numaralandır
 Number within the section if the target is in the same section	Hedef aynı bölümdeyse bölüm içindeki numara
@@ -2549,6 +2553,7 @@ Report designer	Rapor tasarımcısı
 Report name (page heading)	Rapor adı (sayfa başlığı)
 Report with all harness wires	Tüm kablo demeti tellerini içeren rapor
 Representation	Gösterim
+Representation type {}	Gösterim türü {}
 Representation {} added to macro {}	{} gösterimi {} makrosuna eklendi
 Representation {} of macro {} replaced	{1} makrosunun {0} gösterimi değiştirildi
 Requester	Talep eden
@@ -2747,6 +2752,7 @@ Section properties	Bölüm özellikleri
 Section properties…	Bölüm özellikleri…
 Section {} is now section {}	{} bölümü artık {} bölümü
 Section, exploded view and dimensions below belong to view 1.	Aşağıdaki kesit, patlatılmış görünüş ve ölçüler görünüş 1'e aittir.
+Sections and favorites	Bölümler ve sık kullanılanlar
 Sector	Daire dilimi
 See-through PV modules	Saydam PV modülleri
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Eşleşme yüzlerinden görünüm; renkler pinlerdeki tellerin ve kablo damarlarının renkleridir.
@@ -2831,6 +2837,7 @@ Shortest profile	En kısa profil
 Show	Göster
 Show a row of buttons for the view settings at the top of the 3D view	3B görünümün üstünde görünüm ayarları için bir düğme satırı göster
 Show all enclosures side by side at their places in the room	Tüm panoları odadaki yerlerinde yan yana göster
+Show all sections	Tüm bölümleri göster
 Show as list	Liste olarak göster
 Show as tiles	Döşeme olarak göster
 Show connection point designations	Bağlantı noktası tanımlarını göster
@@ -3049,6 +3056,7 @@ Symbol library file…	Sembol kütüphanesi dosyası…
 Symbol table import failed: {}	Sembol tablosu içe aktarma başarısız oldu: {}
 Symbol to replace	Değiştirilecek sembol
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Bu sayfadaki semboller ve teller çizilir ancak değerlendirilmez (cihaz, bağlantı veya rapor yok).
+Symbols in the JSON export	JSON dışa aktarımında semboller
 Symbols placed next get this device tag (contacts are numbered on)	Bundan sonra yerleştirilen semboller bu cihaz etiketini alır (kontaklar numaralandırılmaya devam eder)
 Symbols using it go back to their built-in definition	Bunu kullanan semboller yeniden yerleşik tanımlarına döner
 Symbols using it keep their placed properties	Bunu kullanan semboller yerleştirilmiş özelliklerini korur
@@ -3092,6 +3100,7 @@ Target folder	Hedef klasör
 Target languages	Hedef diller
 Target: {}	Hedef: {}
 Task area on it	Üzerinde görev alanı
+Technical notes of the import	İçe aktarmanın teknik notları
 Tell me of new releases, install them when I say so	Yeni sürümleri bildir, ben söyleyince yükle
 Temperature rise at the roof against the middle (IEC/TR 60890)	Tavandaki sıcaklık artışı, ortaya göre (IEC/TR 60890)
 Template	Şablon
@@ -3268,6 +3277,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Yerleştirilen sembolün parçası atanamadı.
 The part picture is no longer in the symbol	Parça resmi artık sembolde değil
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
+The parts take the project symbols their functions name along, for projects that lack them	Parçalar, fonksiyonlarının belirttiği proje sembollerini, bunların bulunmadığı projeler için yanlarında götürür
 The plane C0 of its light distribution turns with it	Işık dağılımının C0 düzlemi onunla birlikte döner
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Panelin plastik kapağı; kapak olmadan çerçeve, raylar ve arkasındaki kablolama görünür
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
@@ -3428,6 +3438,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Bu proje 
 This project has changed since the check	Bu proje denetimden sonra değişti
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Bu proje, {1} projesinin {0} alt projesidir ({2} tarihinde dışarı alındı). İş bittiğinde kaydedin ve ana projeye ekleyin.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Bu proje, metin boyutları büyük harf yükseklikleri olmadan önce oluşturuldu (ISO 3098): metinleri artık yaklaşık %11 daha büyük basılıyor. Metin boyutlarına ne olsun?
+This representation has no drawing to place	Bu gösterimin yerleştirilecek çizimi yok
 This value is no longer followed	Bu değer artık izlenmiyor
 This value is set by hand	Bu değer elle ayarlandı
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Bu pencere birden çok projenin panellerini gösterir: projeyi ana pencereye veya bir projenin penceresine bırakın
@@ -3543,6 +3554,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Değişken
 Variable of the program	Programın değişkeni
 Variables	Değişkenler
+Variant {}	Varyant {}
 Variant {} of macro {} replaced	{1} makrosunun {0} varyantı değiştirildi
 Variant {} of macro {} saved	{1} makrosunun {0} varyantı kaydedildi
 Vault	Vault

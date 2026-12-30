@@ -117,6 +117,7 @@ A row per element of	每个元素一行，元素来自
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	场景会操作设备、等待时间经过并说明预期结果；项目检查会运行每个场景。
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	当前页之后的原理图页 3.1、3.2 …，重新编号时保持为子页
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	为每个具有宏且尚未在原理图中的已规划设备生成一个原理图页（所选规划段，否则全部）
+A search also finds the entries of hidden sections.	搜索也会找到隐藏分区中的条目。
 A set of each object, such as connection_points or device_parts; empty: a row per object	每个对象的集合，如 connection_points 或 device_parts；留空：每个对象一行
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	分隔机柜的板：在 3D 视图中单击侧壁、顶板或底板（或当前显示的面），将其平行放置，然后拖动夹点移动
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	拆分项目（.oecp）是一个文件夹，每个页面、设备、部件和嵌入文件各有一个小文件，用于 git 等版本控制：文件 › 另存为拆分项目。
@@ -1588,6 +1589,7 @@ Macro {} inserted as page {}	已将宏 {} 插入为页 {}
 Macro {} saved	已保存宏 {}
 Macros ({})	宏 ({})
 Macros inserted from now on are recorded as macro boxes.	此后插入的宏将被记录为宏边框。
+Macros not read ({})	未读取的宏 ({})
 Macros placed on the pages (not printed)	页上放置的宏（不打印）
 Macro…	宏…
 Main earthing busbar	总接地母线
@@ -1908,10 +1910,12 @@ Nothing left in this list.	此列表中没有剩余项。
 Nothing to send: the target has every library item of the project as it is.	没有可发送的内容：目标中已有项目的所有库条目，且内容相同。
 Nothing to show	无可显示内容
 Nothing to show.	没有可显示的内容。
+Nothing to show: the other sections are hidden.	没有可显示的内容：其他分区已隐藏。
 Number contacts automatically (13/14, 21/22 …)	自动为触点编号（13/14、21/22 …）
 Number cores	为芯线编号
 Number devices	为设备编号
 Number of points	点数
+Number of recently used entries	最近使用条目的数量
 Number prefix	编号前缀
 Number wires	为导线编号
 Numbering	编号
@@ -2445,6 +2449,7 @@ Report designer	报表设计器
 Report name (page heading)	报表名称（页标题）
 Report with all harness wires	包含所有线束导线的报表
 Representation	表示方式
+Representation type {}	表示类型 {}
 Representation {} added to macro {}	已将表示 {} 添加到宏 {}
 Representation {} of macro {} replaced	已替换宏 {1} 的表示 {0}
 Requester	请求人
@@ -2636,6 +2641,7 @@ Section properties	分节属性
 Section properties…	分节属性…
 Section {} is now section {}	分节 {} 现在是分节 {}
 Section, exploded view and dimensions below belong to view 1.	下方的截面、分解视图和尺寸属于视图 1。
+Sections and favorites	分区和收藏
 Sector	扇形
 See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
@@ -2716,6 +2722,7 @@ Shortest profile	最短型材
 Show	显示
 Show a row of buttons for the view settings at the top of the 3D view	在 3D 视图顶部显示一排视图设置按钮
 Show all enclosures side by side at their places in the room	在房间中各自的位置并排显示所有机柜
+Show all sections	显示所有分区
 Show as list	以列表显示
 Show as tiles	以图块显示
 Show connection point designations	显示连接点标识
@@ -2924,6 +2931,7 @@ Switches, push buttons and room thermostats	开关、按钮和室内温控器
 Symbol editor	符号编辑器
 Symbol table import failed: {}	符号表导入失败：{}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	此页上的符号和导线会被绘制，但不评估（无设备、连接或报表）。
+Symbols in the JSON export	JSON 导出中的符号
 Symbols placed next get this device tag (contacts are numbered on)	接下来放置的符号将获得此设备标识符（触点继续编号）
 Symbols using it go back to their built-in definition	使用它的符号恢复为内置定义
 Symbols using it keep their placed properties	使用它的符号保留已放置的属性
@@ -2967,6 +2975,7 @@ Target folder	目标文件夹
 Target languages	目标语言
 Target: {}	目标：{}
 Task area on it	其上的任务区
+Technical notes of the import	导入的技术说明
 Tell me of new releases, install them when I say so	提示新版本，由我决定何时安装
 Temperature rise at the roof against the middle (IEC/TR 60890)	柜顶相对于中部的温升 (IEC/TR 60890)
 Template	模板
@@ -3134,6 +3143,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	无法分配已放置符号的部件。
 The part picture is no longer in the symbol	部件图片已不在符号中
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
+The parts take the project symbols their functions name along, for projects that lack them	部件会带上其功能所使用的项目符号，用于没有这些符号的项目
 The plane C0 of its light distribution turns with it	其配光的 C0 平面随之转动
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板
@@ -3283,6 +3293,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	此项目
 This project has changed since the check	此项目在检查后已更改
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	此项目是 {1} 的子项目 {0}（移出于 {2}）。完成工作后，请保存并将其插入主项目。
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	此项目创建于文本尺寸采用大写字母高度 (ISO 3098) 之前：其文本现在打印时约大 11 %。如何处理其文本尺寸？
+This representation has no drawing to place	此表示没有可放置的图形
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	此窗口显示多个项目的窗格：请将项目拖放到主窗口或某个项目的窗口上
@@ -3395,6 +3406,7 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	变量
 Variable of the program	程序的变量
 Variables	变量列表
+Variant {}	变体 {}
 Variant {} of macro {} replaced	已替换宏 {1} 的变体 {0}
 Variant {} of macro {} saved	已保存宏 {1} 的变体 {0}
 Vault	Vault

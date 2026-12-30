@@ -181,7 +181,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_part_functions",
-        help: tr_const!("Lists the functions of a part of the project in their order: number, kind, connection points, description, the symbol each names and which one is marked as the default"),
+        help: tr_const!("Lists the functions of a part of the project in their order: number, kind, connection points, description, the symbol each names and which one is marked as the default; and the copies of project symbols the part carries, with their origin"),
         params: &[param("part", Kind::Str, tr_const!("Part number"))],
         run: |c, a| list_part_functions(c.project(), a),
     },
@@ -195,6 +195,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("default", Kind::Bool, tr_const!("The part is placed with this function; false takes the mark away")),
         ],
         run: set_part_function,
+    },
+    CtxSpec {
+        name: "copy_part_symbols",
+        help: tr_const!("Puts copies of the project symbols a part of the project names into the part, so that a project without them places the part with them, and shows the functions. Editing the symbol of the project does not change the copy"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)"))],
+        run: copy_part_symbols,
+    },
+    CtxSpec {
+        name: "use_part_symbols",
+        help: tr_const!("Says which symbols a part of the project is placed with where the project has another drawing under the key of a copy in the part, and shows the functions"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), param("clash", Kind::Str, CLASH)],
+        run: use_part_symbols,
     },
     CtxSpec {
         name: "list_part_variants",
@@ -283,7 +295,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "save_project_part",
         help: tr_const!("Creates or replaces a part in the project itself (same JSON as parts_get; missing fields are empty); parts_save writes to the parts server"),
-        params: &[param("part", Kind::Object, tr_const!("Part data"))],
+        params: &[param("part", Kind::Object, tr_const!("Part data")), optional("clash", Kind::Str, CLASH)],
         run: |c, a| c.edit(|p| save_project_part(p, a)),
     },
     CtxSpec {
@@ -719,7 +731,39 @@ fn list_part_functions(prj: &Project, a: &Args) -> Result<Value, String> {
     let number = a.req("part").trim();
     let part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
     let functions: Vec<Value> = part.functions.iter().zip(1..).map(|(f, n)| json!({ "function": n, "kind": f.kind, "pins": f.pins, "description": f.description, "symbol": f.symbol, "default": f.default })).collect();
-    Ok(json!({ "part": number, "functions": functions }))
+    Ok(json!({ "part": number, "functions": functions, "symbols": parts::symbol_copies::list(&part) }))
+}
+
+const CLASH: &str = tr_const!("Where the project has another drawing under the key of a copy in the part: rename (the copy comes under a new key), keep (the project's symbol is placed) or replace (the project's symbol becomes the copy everywhere)");
+
+fn clash(a: &Args) -> Result<Option<parts::symbol_copies::Clash>, String> {
+    let read = |text: &str| serde_json::from_value(json!(text)).map_err(|_| tr_fmt!("{} takes one of {}, not {}", "clash", "rename, keep, replace", text));
+    a.str("clash").map(str::trim).filter(|t| !t.is_empty()).map(read).transpose()
+}
+
+fn copy_part_symbols(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    ctx.edit(|prj| {
+        let at = prj.parts.iter().position(|p| p.number == number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+        let mut part = prj.parts[at].clone();
+        parts::copy_symbols(prj, &mut part, a.str("date").unwrap_or_default().trim());
+        if prj.parts[at] != part {
+            prj.parts[at] = part;
+        }
+        list_part_functions(prj, a)
+    })
+}
+
+fn use_part_symbols(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    let answer = clash(a)?.unwrap_or(parts::symbol_copies::Clash::Rename);
+    ctx.edit(|prj| {
+        if !prj.parts.iter().any(|p| p.number == number) {
+            return Err(unknown_part(Some(prj), number, None));
+        }
+        parts::use_symbols(prj, number, answer)?;
+        list_part_functions(prj, a)
+    })
 }
 
 fn set_part_function(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -887,6 +931,7 @@ fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(tr("The part number must not be empty").to_string());
     }
     let number = part.number.clone();
+    parts::take_symbols(prj, &mut part, clash(a)?)?;
     let replaced = match prj.parts.iter_mut().find(|p| p.number == number) {
         Some(own) => {
             *own = part;
