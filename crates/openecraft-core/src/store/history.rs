@@ -831,6 +831,11 @@ pub fn schemes_changed_outside(fs: &dyn FileSystem, dir: &Path, prj: &crate::mod
 /// it holds: several partial copies of one line and the line itself add up. Read on demand
 /// (the pane, the tools), never at open.
 pub fn library(fs: &dyn FileSystem, dir: &Path) -> LibraryHistory {
+    library_until(fs, dir, &|| false)
+}
+
+/// [`library`], which stops before the next file once `cancelled` says so: what it gives then lacks the rest.
+pub(super) fn library_until(fs: &dyn FileSystem, dir: &Path, cancelled: &dyn Fn() -> bool) -> LibraryHistory {
     let mut out = LibraryHistory::default();
     let mut seen = BTreeSet::new();
     let mut found: BTreeMap<(String, String), Vec<Revision>> = BTreeMap::new();
@@ -846,6 +851,9 @@ pub fn library(fs: &dyn FileSystem, dir: &Path) -> LibraryHistory {
     };
     for client in listed(&dir.join(DIR), &mut out.unread).into_iter().filter(|e| e.stat.is_dir) {
         for segment in listed(&client.path, &mut out.unread).into_iter().filter(|e| !e.stat.is_dir && e.name.ends_with(".jsonl")) {
+            if cancelled() {
+                return out;
+            }
             let bytes = match fs.read(&segment.path) {
                 Ok(bytes) => bytes,
                 Err(e) => {

@@ -10,7 +10,7 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::model::{JumperKind, Project};
 use openecraft_core::panel;
 use openecraft_core::strips::{self, ElementKind};
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct Terminals;
@@ -65,6 +65,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("jumper", Kind::Int, tr_const!("Jumper number as get_strip shows it: the terminal joins that jumper, another number begins one; 0 takes it off its jumper")).range(0, u32::MAX as i64),
         ],
         run: set_terminal,
+    },
+    CtxSpec {
+        name: "set_terminal_part",
+        help: tr_const!("Gives terminals of a strip a part of their own, or the whole strip one part for all terminals; without a part they take the part of the strip again. The other terminals keep theirs"),
+        params: &[
+            STRIP,
+            optional("terminals", Kind::Str, tr_const!("Terminal designations separated by commas, or the keys of terminals on a level set on their symbols (3@2)")),
+            optional("ids", Kind::Ids, tr_const!("Ids of the terminal symbols (see get_strip), in place of or beside their designations")),
+            optional("whole_strip", Kind::Bool, tr_const!("For all terminals of the strip, in place of terminals or ids")),
+            optional("part", Kind::Str, tr_const!("Part number of the project or the built-in catalog; without it: the part of the strip again")),
+        ],
+        run: set_terminal_part,
     },
     CtxSpec {
         name: "set_jumper_kind",
@@ -168,6 +180,8 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let layout = strips::strip_layout(prj, strip);
     // The blocks on the rail by the keys of their terminals, bottom level first.
     let blocks: Vec<Vec<&str>> = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_))).map(|e| e.designations()).collect();
+    // The terminals stand on the rail in the order of the blocks.
+    let mut own = strips::own_parts::blocks(prj, strip).into_iter().map(|b| b.own);
     let rail: Vec<Value> = layout
         .iter()
         .map(|e| {
@@ -178,7 +192,7 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
                 ElementKind::EndPlate => "end_plate",
             };
             let block = matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)).then(|| e.kind.title());
-            json!({ "kind": kind, "block": block, "terminals": e.designations(), "part": e.part, "width_mm": e.width })
+            json!({ "kind": kind, "block": block, "terminals": e.designations(), "part": e.part, "own_part": matches!(e.kind, ElementKind::Terminal(_)) && own.next().unwrap_or_default(), "width_mm": e.width })
         })
         .collect();
     let jumpers: Vec<Value> = strips::strip_jumpers(prj, strip)
@@ -235,6 +249,36 @@ fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             Ok::<(), String>(())
         })?;
         get_strip(prj, a)
+    })
+}
+
+fn set_terminal_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let list = strips::terminals(prj, &strip);
+        let mut ids = a.ids("ids");
+        for name in a.str("terminals").unwrap_or_default().split(',').map(str::trim).filter(|n| !n.is_empty()) {
+            let before = ids.len();
+            ids.extend(list.iter().filter(|t| t.key == name).map(|t| t.id));
+            if ids.len() == before {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No terminal {} on strip {}", name, strip)));
+            }
+        }
+        let whole = a.flag("whole_strip");
+        if whole != ids.is_empty() {
+            return Err(tr("Name the terminals (terminals or ids) or set whole_strip, not both").into());
+        }
+        let db = super::devices::accessory_db();
+        let part = a.str("part").map(str::trim).filter(|p| !p.is_empty());
+        if let Some(number) = part.filter(|n| openecraft_core::parts::find_part(prj, Some(&db), n).is_none()) {
+            return Err(super::devices::unknown_part(Some(prj), number, None));
+        }
+        let others = panel::set_terminal_part(prj, &db, &strip, (!whole).then_some(&ids[..]), part)?;
+        let mut out = get_strip(prj, a)?;
+        // Terminals without a part of their own that took the new one as that of the strip.
+        out["also_changed"] = json!(others);
+        Ok(out)
     })
 }
 

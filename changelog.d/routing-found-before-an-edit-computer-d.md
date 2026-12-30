@@ -1,0 +1,1 @@
+- **3D routes in the browser after an edit:** routes that were searched in the background are no longer taken when the project was changed before they came. Until now the old routes could stay when the change left the wires as they were.
