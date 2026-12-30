@@ -1,11 +1,11 @@
-//! `list_panel_items`: the items of the panel layout chosen by filters ([`openecraft_core::panel::filter`]).
+//! `list_panel_items`: the items of the panel layout chosen by filters ([`openecraft_core::panel_items`]).
 
 use super::{face_arg, item_face_key, item_json, ENCLOSURE, FACE};
 use crate::builtin::common::enclosure_index;
 use crate::params::{optional, Args, Kind, Param};
 use openecraft_core::model::Project;
-use openecraft_core::panel::filter::{self, ItemFilter, PropertyFilter, Support};
 use openecraft_core::panel::{self, mounting, Enclosure, PanelItem};
+use openecraft_core::panel_items::{self, ItemFilter, PropertyFilter, Support};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -39,7 +39,7 @@ pub(super) fn list(prj: &Project, a: &Args) -> Result<Value, String> {
         _ => {}
     }
     let filter = ItemFilter {
-        kinds: a.str("kind").map(filter::kinds).transpose()?.unwrap_or_default(),
+        kinds: a.str("kind").map(panel_items::kinds).transpose()?.unwrap_or_default(),
         tag: a.str("tag").map(Into::into),
         part: a.str("part").map(Into::into),
         group: a.int("group").map(|g| u64::try_from(g).unwrap_or(u64::MAX)),

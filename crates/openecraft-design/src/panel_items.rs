@@ -1,9 +1,9 @@
 //! Choosing the items of the panel layout by what they are: their kind, tag, part, face, assembly,
 //! what they are mounted on and a property of their device or part. Every criterion given has to hold.
 
-use super::{mounting, types, Enclosure, Face, ItemKind, PanelItem};
 use crate::model::properties::ObjectClass;
 use crate::model::Project;
+use crate::panel::{mounting, types, Enclosure, Face, ItemKind, PanelItem};
 use crate::properties::Object;
 use crate::schema::path::{self, Comparison, Path};
 use openecraft_i18n::tr_fmt;

@@ -48,6 +48,7 @@ pub mod netlist;
 pub mod new_page;
 pub mod ops;
 pub mod panel;
+pub mod panel_items;
 pub mod placement_ops;
 pub mod placing;
 pub mod plc;
