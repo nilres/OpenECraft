@@ -625,6 +625,7 @@ pub fn remove_with_content(prj: &mut Project, name: &str) -> Result<usize, Strin
     prj.model_options.lost.retain_mut(&mut held);
     for pg in prj.whole_pages_mut_if(goes) {
         pg.switched_off.retain_mut(|s| !take(&mut s.item));
+        pg.groups = crate::model::page_groups::remapped(&pg.groups, |id| (!members.contains(&id)).then_some(id));
     }
     prj.model_options.options.retain(|o| o.name != name);
     for o in &mut prj.model_options.options {

@@ -185,7 +185,13 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
 pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
-/// The newest file format this version reads and writes. 2026.12.28 holds what came after 0.1.8, which writes
+/// The newest file format this version reads and writes. 2026.12.30 holds negated and switched-off filters of report
+/// forms ([`forms::RowFilter::negated`], roadmap F14.4), which the builds of 2026.12.28 would apply the plain way round,
+/// the groups of page items ([`Page::groups`], roadmap F02.8), the group a project option is a choice of
+/// ([`options::ModelOption::group`], roadmap F12.6) and the simultaneity factor of the climate settings
+/// ([`climate::Climate::simultaneity`], roadmap F16.18), which they would drop on a save.
+///
+/// 2026.12.28 holds what came after 0.1.8, which writes
 /// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
 /// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
 /// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, the rules for the wiring order of nets
@@ -244,8 +250,6 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// there ([`PlcCard::ports_at_head`]), which they would drop on a save. The
 /// project has schemes of the numbering with PLC data ([`plc_hw::numbering`], F10.11) and a format of its own for the wire numbers at PLC points
 /// ([`WireNumbering::plc_format`]), which they would drop too.
-/// A project option can be a choice of a group ([`options::ModelOption::group`], roadmap F12.6), which the builds before
-/// would drop on a save.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
 /// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), which the
 /// builds before cannot read, and exceptions, names of its programs, the strategy a next tool, holding tabs and their rework, a cutout a shape
@@ -254,15 +258,14 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`macros::MacroData`], roadmap F12.4), and the project has update schemes of macros
 /// ([`macro_box::MacroUpdateScheme`], roadmap F12.5), which the builds before would drop on a save.
 /// The rules of the panel layout checks have a limit for the difference of the power loss between the halves of an
-/// enclosure ([`panel::PanelRules::loss_difference`], roadmap F16.18), and the climate settings a simultaneity factor
-/// ([`climate::Climate::simultaneity`]), which the builds before would drop on a save.
+/// enclosure ([`panel::PanelRules::loss_difference`], roadmap F16.18), which the builds before would drop on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
 /// release renames it after the release's date (`docs/releasing.md`). Development builds thus
 /// write a format every later release reads (as older, upgraded with a backup) and no earlier
 /// one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 28);
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 30);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, the drawn IDs the source of the pages on disk read after the open, and the counters this program has for itself
 /// ([`crate::objectid::Numbers`]).

@@ -1238,3 +1238,25 @@ fn a_page_deleted_with_its_option_takes_what_other_options_hold_on_it() {
     remove_with_content(&mut prj, "Off").unwrap();
     assert_eq!(prj.lost_content().map(|(item, _)| item.id()).collect::<Vec<_>>(), [900]);
 }
+
+/// F02.8 with F12.6: no group names an object that was deleted with its option.
+#[test]
+fn an_option_removed_with_its_content_leaves_the_groups_of_its_page() {
+    use openecraft_core::model::page_groups::Group;
+    let (mut prj, id) = with_area();
+    let (page, members) = (prj.pages.iter().position(|pg| pg.id == id).unwrap(), prj.model_options.get("Off").unwrap().members.clone());
+    let going: Vec<u64> = members.iter().copied().take(2).collect();
+    let staying = || [9001, 9002];
+    for id in staying() {
+        prj.pages[page].texts.push(TextItem { id, text: "x".into(), ..Default::default() });
+    }
+    let of = |items: Vec<u64>| Group { items: items.into_iter().collect(), groups: Vec::new() };
+    prj.pages[page].groups = vec![of(vec![going[0], 9001, 9002]), of(going.clone())];
+    set_active(&mut prj, "Off", false).unwrap();
+    let mut back = prj.clone();
+    remove_with_content(&mut prj, "Off").unwrap();
+    assert_eq!(page_of(&prj, id).groups, [of(staying().to_vec())]);
+    // Switched on again instead, the option brings its objects back into their groups.
+    set_active(&mut back, "Off", true).unwrap();
+    assert_eq!(page_of(&back, id).groups.len(), 2);
+}
