@@ -593,6 +593,7 @@ impl Analysis {
 
 }
 
+pub mod given;
 mod queries;
 impl crate::harness::Wired for Analysis {
     fn connections(&self) -> &[Connection] {
