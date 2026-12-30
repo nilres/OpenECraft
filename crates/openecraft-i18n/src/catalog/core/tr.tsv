@@ -74,6 +74,7 @@ A text of {} runs into the title block	{} öğesinin bir metni antete giriyor
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kilitlemeli kontaktörlerle iki yönde çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Yıldızda kalkış yapan ve üçgende çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Doğrudan devreye alınan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı klemens şeması, bağlantı listesi, cihaz listesi ve malzeme listesi
+A ticked symbol goes into the project with all its variants: tick only the symbols you need of a large library.	İşaretlenen sembol tüm varyantlarıyla projeye girer: büyük bir kütüphaneden yalnızca gereken sembolleri işaretleyin.
 A title block needs a name	Bir antetin adı olmalıdır
 A value expected at the end of the program	Programın sonunda bir değer bekleniyor
 A value expected instead of {}	{} yerine bir değer bekleniyor
@@ -615,6 +616,7 @@ ECLASS class	ECLASS sınıfı
 EMC	EMC
 EMC cable gland	EMC kablo rakoru
 EMC environment	EMC ortamı
+EPLAN symbol library (.esl, .epj)	EPLAN sembol kütüphanesi (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP malzeme ana verileri ve malzeme listesi (CSV)
 ETIM class	ETIM sınıfı
@@ -2325,6 +2327,7 @@ The embedded copy of the reference drawing is damaged	Referans çiziminin gömü
 The embedded document {} is damaged	Gömülü belge {} hasarlı
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Dışa aktarma profili {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Bir gözlemcinin gözleri tabandan en az 300 mm yukarıda ve tavanın {} mm altındadır
+The file holds no symbols: export the symbol library itself in EPLAN	Dosyada sembol yok: EPLAN'da sembol kütüphanesinin kendisini dışa aktarın
 The file is damaged or not a project of Elektroplanung	Dosya bozuk veya bir Elektroplanung projesi değil
 The file is empty	Dosya boş
 The file is named after client {}, which has no file {}	Dosya, {1} dosyası olmayan {0} istemcisinin adını taşıyor
@@ -2958,8 +2961,11 @@ yellow	sarı
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} sayfa kat planı: {} oda, {} kapı ve {} cihaz içeriyor
 {} single part assignments converted to part lists	{} tekil parça ataması parça listelerine dönüştürüldü
 {} stands outside the plot boundary	{} arsa sınırının dışında
+{} symbol variants the parts of the project wait for are not in the file	Projedeki parçaların beklediği {} sembol varyantı dosyada yok
+{} symbols are drawn differently in the project and stay as they are there	{} sembol projede farklı çizilmiş ve orada olduğu gibi kalır
 {} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} sembol veya sembol varsayılanı, artık projenin hiçbir standardında olmayan bir özellik düzenini gösteriyor: başka birini atayın veya dosyasını geri yükleyin
 {} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} sembol, özellik düzeni {} tarafından yerleştirilenlerden farklı metinler gösteriyor: bunu kullanan tüm sembollere yeniden yerleştirin; sembolde değiştirilen metinler korunur
+{} symbols the parts of the project wait for are ticked. Import the parts again afterwards to use them.	Projedeki parçaların beklediği {} sembol işaretlendi. Kullanmak için ardından parçaları yeniden içe aktarın.
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
 {} takes a colour written #rrggbb, not {}	{} #rrggbb biçiminde bir renk alır, {} değil
 {} takes a number	{} bir sayı alır

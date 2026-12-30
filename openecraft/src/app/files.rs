@@ -1799,7 +1799,7 @@ impl App {
                 self.import_parts(ctx, &loaded.name, &loaded.bytes);
             }
             Purpose::Symbols if openecraft_core::symlib::ema::definitions::is_definitions_export(&openecraft_edz::decode_text(&loaded.bytes[..loaded.bytes.len().min(4096)])) => {
-                self.import_eplan_definitions(ctx, &loaded);
+                self.show_eplan_symbols(ctx, loaded);
             }
             Purpose::Symbols | Purpose::Macros if loaded.name.to_ascii_lowercase().ends_with(".ema") || openecraft_edz::is_macro(&loaded.bytes) => {
                 self.import_ema(ctx, &loaded);
@@ -2467,18 +2467,14 @@ impl App {
         self.notify(ctx, tr_fmt!("Added {} symbols. {} variants have unresolved graphics or functions.", n, issues));
     }
 
-    /// The definitions of the EPLAN symbols the project's parts could not map, from a project
-    /// export or the export of a symbol library (`.esl`).
-    fn import_eplan_definitions(&mut self, ctx: &egui::Context, loaded: &Loaded) {
-        let args = serde_json::json!({ "xml": openecraft_edz::decode_text(&loaded.bytes) });
-        let name = "import_eplan_symbol_definitions";
-        match self.command_on(name, tr("Drawing")).and_then(|()| super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args)) {
-            Ok(answer) => {
-                let count = |key: &str| answer[key].as_array().map_or(0, Vec::len);
-                self.notify(ctx, tr_fmt!("{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.", count("keys"), count("not_found")));
-            }
-            Err(e) => self.notify_error(ctx, e),
-        }
+    /// The symbols of the export of an EPLAN symbol library (`.esl`) or project in the import preview: a library holds
+    /// thousands to choose from.
+    fn show_eplan_symbols(&mut self, ctx: &egui::Context, loaded: Loaded) {
+        let Some(merger) = self.plugins.merger("eplan_symbols").cloned() else {
+            return self.notify_error(ctx, tr_fmt!("The plugin {} is switched off", tr("Project imports")));
+        };
+        self.import_preview.set_file(merger, io::short_name(&loaded.name), loaded.bytes);
+        self.show_pane(Pane::Tool(ToolPane::ImportPreview));
     }
 
     /// Whether the command `name` runs: refused, naming the `plugin` (its shown name), when that plugin is switched off.

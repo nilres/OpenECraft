@@ -5660,7 +5660,6 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} ({} of {})	{} ({} von {})	{} ({} sur {})	{} ({} de {})
 {} ({} open)	{} ({} offen)	{} ({} à traduire)	{} ({} pendientes)
 {} / {} mm  (column {})	{} / {} mm  (Spalte {})	{} / {} mm  (colonne {})	{} / {} mm  (columna {})
-{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.	{} EPLAN-Symboldefinitionen gelesen, {} nicht in der Datei. Importieren Sie die Artikel erneut, um sie zu verwenden.	{} définitions de symboles EPLAN lues, {} absentes du fichier. Importez à nouveau les articles pour les utiliser.	{} definiciones de símbolos EPLAN leídas, {} no están en el archivo. Importe de nuevo los artículos para usarlas.
 {} K at mid-height, {} K at the top	{} K auf halber Höhe, {} K oben	{} K à mi-hauteur, {} K en haut	{} K a media altura, {} K arriba
 {} PLC function texts updated	{} SPS-Funktionstexte aktualisiert	{} textes de fonction API mis à jour	{} textos de función PLC actualizados
 {} UTC	{} UTC	{} UTC	{} UTC

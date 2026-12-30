@@ -1033,3 +1033,17 @@ fn report_blocks_are_up_to_date_after_the_answer_of_an_event_handler_to_a_batch(
     assert!(s.undo().unwrap());
     assert!(*s.project().unwrap() == before);
 }
+
+#[test]
+fn a_whole_eplan_symbol_library_is_imported_into_the_open_project() {
+    let file = temp_dir("project-import-esl").join("lamps.esl");
+    let symbol = |n: u32| format!(r#"<O20 A1="20/{n}" A241="LMP" A242="{n}"><O45 A1="45/{n}"><S48x823 A861="0" A862="0/4"/></O45></O20>"#);
+    std::fs::write(&file, format!(r#"<EplanPxfRoot Name="LAMPS" Type="SymbolLibrary"><O46 A1="46/1">{}{}</O46></EplanPxfRoot>"#, symbol(5), symbol(6))).unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    assert!(refused(&mut s, "import_eplan_symbols", json!({ "path": path })).contains("give the symbols to read"), "the tool still asks for the symbols");
+    let done = run(&mut s, "import_into", json!({ "path": path, "dry_run": false })).unwrap();
+    assert_eq!((&done["merger"], &done["added"], &done["applied"]), (&json!("eplan_symbols"), &json!(2), &json!(true)));
+    assert_eq!(s.project().unwrap().symbols.len(), 2);
+}

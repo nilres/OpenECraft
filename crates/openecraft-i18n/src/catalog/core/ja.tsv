@@ -66,6 +66,7 @@ A text of {} runs into the title block	{} のテキストが表題欄に入っ�
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	インターロックした電磁接触器による正逆転の三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	スターで始動しデルタで運転する三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直入れ始動の三相モーター: 動力回路と制御回路はモーター出力から選定、端子図、接続リスト、デバイスリスト、部品表は任意
+A ticked symbol goes into the project with all its variants: tick only the symbols you need of a large library.	選択したシンボルはすべてのバリアントとともにプロジェクトに追加されます。大きなライブラリでは必要なシンボルだけを選択してください。
 A title block needs a name	表題欄には名前が必要です
 A value expected at the end of the program	プログラムの末尾に値が必要です
 A value expected instead of {}	{} ではなく値が必要です
@@ -581,6 +582,7 @@ ECLASS class	ECLASS クラス
 EMC	EMC
 EMC cable gland	EMC ケーブルグランド
 EMC environment	EMC 環境
+EPLAN symbol library (.esl, .epj)	EPLAN シンボルライブラリ (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 品目マスターと部品表 (CSV)
 ETIM class	ETIM クラス
@@ -2227,6 +2229,7 @@ The embedded copy of the reference drawing is damaged	参照図面の埋め込�
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	エクスポートプロファイル {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	観測者の目は床から300 mm以上、天井より下の {} mm にあります
+The file holds no symbols: export the symbol library itself in EPLAN	ファイルにシンボルがありません。EPLAN でシンボルライブラリ自体をエクスポートしてください
 The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
 The file is empty	ファイルが空です
 The file is named after client {}, which has no file {}	ファイルはクライアント {} にちなんで命名されていますが、ファイル {} がありません
@@ -2826,8 +2829,11 @@ yellow	黄
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} 枚のシートが平面図です: 部屋 {}、ドア {}、機器 {}
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります
+{} symbol variants the parts of the project wait for are not in the file	プロジェクトの部品に必要な {} 個のシンボルバリアントがファイルにありません
+{} symbols are drawn differently in the project and stay as they are there	{} 個のシンボルはプロジェクトでの図形が異なり、プロジェクトのまま変更されません
 {} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} 個のシンボルまたはシンボルの既定値が、プロジェクトのどの規格にもなくなったプロパティ配置を参照しています。別のものを割り当てるか、ファイルを復元してください
 {} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} 個のシンボルが、プロパティ配置 {} で配置されるものとは異なるテキストを表示しています。使用しているすべてのシンボルに再配置してください。シンボルで変更したテキストは保持されます
+{} symbols the parts of the project wait for are ticked. Import the parts again afterwards to use them.	プロジェクトの部品に必要な {} 個のシンボルを選択しました。使用するには、その後で部品を再度インポートしてください。
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
 {} takes a colour written #rrggbb, not {}	{} は #rrggbb 形式の色を受け取ります。{} ではありません
 {} takes a number from {} to {}	{} は {} から {} までの数値を取ります

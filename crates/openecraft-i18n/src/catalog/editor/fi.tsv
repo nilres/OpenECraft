@@ -1,6 +1,6 @@
+# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiaali {}
   (built-in)	  (sisäinen)
-# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(kuten tila)
 (choose a part)	(valitse osa)
 (choose)	(valitse)
@@ -5614,7 +5614,6 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} ({} of {})	{} ({} / {})
 {} ({} open)	{} ({} avoinna)
 {} / {} mm  (column {})	{} / {} mm  (sarake {})
-{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.	{} EPLAN-symbolimääritystä luettu, {} puuttuu tiedostosta. Tuo osat uudelleen käyttääksesi niitä.
 {} K at mid-height, {} K at the top	{} K keskikorkeudella, {} K yläosassa
 {} PLC function texts updated	{} PLC-toimintotekstiä päivitetty
 {} UTC	{} UTC
