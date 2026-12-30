@@ -966,6 +966,7 @@ impl PanelUi {
         let Some(it) = an.routing.item(&key) else { return };
         self.status = match &it.control_error {
             Some(e) => e.clone(),
+            None if it.partial && (it.follows.is_some() || !it.controls.is_empty()) => length_text(it),
             None if it.follows.is_some() => {
                 let leader = it.follows.as_ref().and_then(|l| an.routing.item(l)).map(|l| l.label.clone()).unwrap_or_default();
                 tr_fmt!("{} {} runs beside {}: {} mm", it.kind.title(), it.label, leader, format!("{:.0}", it.length))
@@ -981,7 +982,7 @@ impl PanelUi {
         if self.selected_route.as_deref() != Some(key) {
             self.hand.marker = None;
         }
-        self.status = an.routing.item(key).map(|i| format!("{} {}  {:.0} mm", i.kind.title(), i.label, i.length)).unwrap_or_default();
+        self.status = an.routing.item(key).map(length_text).unwrap_or_default();
         self.selected_route = Some(key.to_string());
         self.selected_wire = None;
         self.selection.clear();
@@ -1298,7 +1299,7 @@ impl PanelUi {
             let bundles = r.bundles.iter().filter(|b| b.items.iter().any(|i| here.contains(i))).count();
             let ties: usize = r.bundles.iter().filter(|b| b.items.iter().any(|i| here.contains(i))).map(|b| b.ties.len()).sum();
             ui.label(tr_fmt!("{} bundles, {} branch points, {} cable ties", bundles, r.branches.len(), ties));
-            for &i in here.iter().filter(|&&i| !r.items[i].routed() && (r.items[i].kind != RouteKind::Wire || r.items[i].core.is_some())) {
+            for &i in here.iter().filter(|&&i| !r.items[i].whole() && (r.items[i].kind != RouteKind::Wire || r.items[i].core.is_some())) {
                 ui.colored_label(Color32::from_rgb(220, 120, 0), format!("{} {}: {}", r.items[i].kind.title(), r.items[i].label, r.items[i].status_text()));
             }
             ui.separator();
@@ -1313,7 +1314,7 @@ impl PanelUi {
                         pick = Some(if selected { None } else { Some(it.key.clone()) });
                     }
                     ui.label(it.class.title());
-                    ui.label(if it.routed() { format!("{:.0} mm", it.length) } else { "–".into() });
+                    ui.label(if it.whole() { format!("{:.0} mm", it.length) } else { "–".into() });
                     ui.label(it.status_text());
                     ui.end_row();
                 }
@@ -1346,7 +1347,7 @@ impl PanelUi {
             ui.label(it.class.title());
             ui.end_row();
             ui.label(tr("Length"));
-            ui.label(tr_fmt!("{} mm (cut {} mm)", format!("{:.0}", it.length), format!("{:.0}", it.cut)));
+            ui.label(if it.whole() { tr_fmt!("{} mm (cut {} mm)", format!("{:.0}", it.length), format!("{:.0}", it.cut)) } else { "–".into() });
             ui.end_row();
             ui.label(tr("Free air"));
             ui.label(format!("{:.0} mm", it.free));
@@ -1769,4 +1770,10 @@ fn rules(ui: &mut egui::Ui, prj: &mut Project) {
             *r = Default::default();
         }
     });
+}
+
+/// A wire, cable or tube with its length, or why there is none for all of it.
+fn length_text(it: &routing3d::RoutedItem) -> String {
+    let length = if it.whole() { format!("{:.0} mm", it.length) } else { it.status_text() };
+    format!("{} {}  {length}", it.kind.title(), it.label)
 }

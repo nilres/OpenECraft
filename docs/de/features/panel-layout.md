@@ -1623,7 +1623,10 @@ erlaubt.
 
 Ein Kabel zwischen zwei Schränken, die in keinem gemeinsamen Raum stehen, wird in jedem
 von ihnen zu einer seiner Kabeleinführungen verlegt (ein Hinweis sagt, dass der Weg
-dazwischen nicht Teil des Layouts ist); jedes Kabel nimmt eine eigene Einführung, wo es
+dazwischen nicht Teil des Layouts ist). Es ist *teilweise verlegt*: Die Länge des bekannten
+Teils steht in seinem Status, und keine Liste gibt sie als Länge des Kabels an
+(`list_routing` und `show_route`: `length_mm` ist null, `part_length_mm` enthält sie), bis
+beide in einem Raum stehen. Das gilt ebenso für Schläuche. Jedes Kabel nimmt eine eigene Einführung, wo es
 genug passende gibt. Die Kabel durch einen Kabeleinführungsflansch gehen nebeneinander
 durch dessen Membran (Artikeldaten `Cutout`), jedes an einem eigenen Platz, um die
 Dicke des Kabels und einen Zentimeter auseinander: der freie Platz, der der Richtung
