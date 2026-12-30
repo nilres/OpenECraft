@@ -515,3 +515,50 @@ fn a_symbol_the_file_has_is_drawn_instead_of_a_ring() {
     };
     assert_eq!((drawn(&ring), drawn(&own)), ((1, true), (1, false)));
 }
+
+/// The texts of a function stand where its symbol puts them: the tag, below it what has content, the designations at their
+/// points, the number of a terminal; other arrangements and the places for the other direction are not drawn. Places of
+/// the function itself come before those of the symbol.
+#[test]
+fn texts_stand_where_the_symbol_or_the_function_puts_them() {
+    use crate::symbols::{FieldKind, Prim};
+    let place = |n: u32, id: &str, at: &str, more: &str| format!("<S53x5 A4=\"{n}\" A771=\"{id}\" A501=\"{at}\" {more}><S54x505 A961=\"2\" A966=\"6\"/></S53x5>");
+    let places = [
+        place(1, "20010", "-4/0", "A503=\"4\""),
+        place(2, "20300", "-9/-9", "A502=\"45/1/1\" A503=\"14\""),
+        place(3, "20027", "-9/-9", "A502=\"45/1/2\" A503=\"10\""),
+        place(4, "20011", "1/1", "A952=\"3\""),
+        place(5, "20028", "-1/0", "A772=\"2\" A503=\"16\" A953=\"1\""),
+        place(6, "20028", "2/0", "A772=\"2\" A503=\"16\" A953=\"2\""),
+        place(7, "20030", "3/0", ""),
+    ]
+    .concat();
+    let text = STRIP_EXPORT
+        .replace("A863=\"2\"/>\n   </O45>", &format!("A863=\"2\"/>{places}\n   </O45>"))
+        .replace("<P11 P20030=\"1\"/>", "<P11 P20030=\"1\" P20027=\"4 A\" P20011=\"Pump\"/><P144 P20013=\"X\" P20014=\"1\"/>")
+        .replace("<P11 P20030=\"2\"/>", &format!("<P11 P20030=\"2\" P20027=\"4 A\"/>{}", place(1, "20027", "5/5", "")));
+    let project = import(text.as_bytes()).unwrap().project;
+    let symbol = |n: usize| {
+        let placed = &project.pages[0].symbols[n];
+        project.symbols.iter().find(|d| d.key == placed.sym).unwrap()
+    };
+    let drawn = |n: usize| -> Vec<(String, f32, f32)> {
+        let round = |v: f32| (v * 100.).round() / 100.;
+        symbol(n).prims.iter().filter_map(|p| match p {
+            Prim::Field { kind, pos, .. } => Some((format!("{kind:?}"), round(pos.x), round(pos.y))),
+            Prim::Text { text, pos, .. } => Some((text.clone(), round(pos.x), round(pos.y))),
+            _ => None,
+        }).collect()
+    };
+    // Middle justified texts sit 0.1 heights lower; Y goes down on the page. The empty 20300 leaves no gap.
+    let middle = 0.2;
+    assert_eq!(drawn(0), [
+        (format!("{:?}", FieldKind::Tag), -4.0, middle), ("4 A".into(), -4.0, 2.8 + middle),
+        (format!("{:?}", FieldKind::Pin(1)), -1.0, -10.0 + middle), (format!("{:?}", FieldKind::Label), 3.0, middle),
+    ]);
+    assert!(!symbol(0).show_tag && !symbol(0).show_pin_labels);
+    assert_eq!(drawn(1), [("4 A".into(), 5.0, -5.0 + middle)]);
+    assert!(symbol(1).show_tag, "the function places no tag");
+    // The tag of the relay was not entered there: its place stays empty.
+    assert!(drawn(2).iter().all(|t| t.0 != format!("{:?}", FieldKind::Tag)) && !symbol(2).show_tag);
+}

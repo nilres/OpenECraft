@@ -165,6 +165,7 @@ fn every_size_of_the_model_is_known() {
         ("model/wiring.rs", 1),            // WireLabel
         ("props/layout.rs", 1),            // a laid out line, not stored
         ("symbols.rs", 3),                 // PropertyBlock, Prim::Text, Prim::Field
+        ("symlib/ema/texts.rs", 1),        // a text being placed, not stored
         ("text.rs", 1),                    // TextStyle, not stored
     ]
     .into();

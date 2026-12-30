@@ -365,7 +365,7 @@ fn a_cable_definition_line_of_a_macro_stays_a_connection_marker() {
 #[test]
 fn a_project_page_reads_its_cable_definition_lines() {
     let page = xml::parse(r#"<O4><O17 A1="17/1" A1261="0" A1262="4" A1263="0"><P150 P20013="W" P20014="1"/><S31x5 A531="90/180" A532="160/180"/></O17></O4>"#).unwrap();
-    let source = Source { name: "Page", identity: "epj", mappings: &[], single_measurement: false, per_function: true, libraries: BTreeMap::from([("0", "SPECIAL")]), layers: BTreeMap::new() };
+    let source = Source { name: "Page", identity: "epj", mappings: &[], texts: None, single_measurement: false, per_function: true, libraries: BTreeMap::from([("0", "SPECIAL")]), layers: BTreeMap::new() };
     let v = decode_variant(&page, &source, Which { function_type: 1, variant_id: 0, origin: p(0., 297.), description: String::new() }).unwrap();
     assert_eq!(v.cable_lines.len(), 1);
     let line = &v.cable_lines[0];

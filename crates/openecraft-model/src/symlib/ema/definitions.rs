@@ -13,7 +13,7 @@ use crate::symbols::Prim;
 use crate::symlib::{UserPin, UserSymbol};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::xml::{self, Element};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// A symbol to read: library, number and variant (none: all variants).
 pub type Wanted = (String, String, Option<usize>);
@@ -99,9 +99,17 @@ fn blocks(text: &str) -> impl Iterator<Item = usize> + '_ {
     text.match_indices("<O46").map(|(i, _)| i).filter(|&i| text[i + 4..].starts_with(|c: char| c.is_whitespace() || c == '>' || c == '/'))
 }
 
+/// The places of the texts of a symbol variant (`S53x5`) by the key of its definition.
+pub type Texts = BTreeMap<String, Vec<Element>>;
+
 /// The definitions of the symbols `wanted` (all of them when it is empty) in the
 /// project export `text`, and the wanted symbols that are not in it.
 pub fn read(text: &str, wanted: &[Wanted]) -> Result<(Vec<UserSymbol>, Vec<String>), String> {
+    read_with_texts(text, wanted).map(|(symbols, _, missing)| (symbols, missing))
+}
+
+/// [`read`] with the places the symbols have for the texts of a function.
+pub fn read_with_texts(text: &str, wanted: &[Wanted]) -> Result<(Vec<UserSymbol>, Texts, Vec<String>), String> {
     let first = blocks(text).next().ok_or_else(|| tr("No symbol libraries in the EPLAN project export"))?;
     let library = library_name(&text[..first]);
     let libraries: Vec<String> = text[..first]
@@ -125,7 +133,7 @@ pub fn read(text: &str, wanted: &[Wanted]) -> Result<(Vec<UserSymbol>, Vec<Strin
     if libraries.len() != sections.len() {
         return Err(tr_fmt!("The EPLAN project export lists {} symbol libraries but has {} library blocks", libraries.len(), sections.len()));
     }
-    let (mut out, mut found) = (Vec::new(), BTreeSet::new());
+    let (mut out, mut texts, mut found) = (Vec::new(), Texts::new(), BTreeSet::new());
     let mut at = first;
     while let Some(start) = text[at..].find("<O20 ").map(|i| at + i) {
         let head = start + text[start..].find('>').ok_or_else(|| tr("Unterminated symbol record"))?;
@@ -146,7 +154,9 @@ pub fn read(text: &str, wanted: &[Wanted]) -> Result<(Vec<UserSymbol>, Vec<Strin
         let variants: Vec<&Element> = symbol.all("O45").collect();
         for (index, v) in variants.iter().enumerate() {
             if wanted.is_empty() || asked.iter().any(|w| w.2.is_none_or(|n| n == index)) {
-                out.push(definition(library, &number, &symbol, index, v));
+                let definition = definition(library, &number, &symbol, index, v);
+                texts.insert(definition.key.clone(), v.all("S53x5").cloned().collect());
+                out.push(definition);
                 found.insert((library.clone(), number.clone(), Some(index)));
             }
         }
@@ -160,7 +170,7 @@ pub fn read(text: &str, wanted: &[Wanted]) -> Result<(Vec<UserSymbol>, Vec<Strin
             None => format!("{library}/{number}"),
         })
         .collect();
-    Ok((out, missing))
+    Ok((out, texts, missing))
 }
 
 /// Variant `index` of a symbol: EPLAN draws Y up, the definitions Y down.

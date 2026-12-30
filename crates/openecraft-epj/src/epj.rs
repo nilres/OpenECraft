@@ -39,6 +39,7 @@
 //! | `O59/P11` | `P31000`, `P31002`, `P31004`, `P31009`, `P31011`, `P31048`, `P31059`, `P20100_1` | a connection definition point on another wire: length, cross-section, colour, description, designation, type, unit of the cross-section and part of the wire |
 //! | `O4`, `O17` | `A1` | the object ID in EPLAN: a page, a placement and a cable definition line keep it as a foreign key of the system `eplan` |
 //! | `O17/P11` | `P20100_1`, `P20101_1` … | the parts the function names: the part number and the count of each (`_2`, `_3` … the further ones); a device gets the parts of all its functions |
+//! | `O17/S53x5`, `O45/S53x5` | `A771`, `A501`, … | the places of the texts of a function, of its own or of its symbol (`symlib::ema`, module `texts`) |
 //! | root | `Name` | project name |
 
 use crate::cabledef;
@@ -154,8 +155,8 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
     let forms = forms(text);
     let libraries: BTreeMap<&str, &str> = header.all("ESymLib").filter_map(|e| Some((e.attribute("ID")?, e.attribute("Name")?))).collect();
     let layers: BTreeMap<&str, &Element> = header.all("O76").filter_map(|e| Some((e.attribute("A1426")?, e))).collect();
-    let decode = |page: &Element, n: usize, height: f32, mappings: &[UserSymbol]| {
-        let source = Source { name: &name, identity: "epj", mappings, single_measurement: false, per_function: true, libraries: libraries.clone(), layers: layers.clone() };
+    let decode = |page: &Element, n: usize, height: f32, (mappings, texts): (&[UserSymbol], &definitions::Texts)| {
+        let source = Source { name: &name, identity: "epj", mappings, texts: Some(texts), single_measurement: false, per_function: true, libraries: libraries.clone(), layers: layers.clone() };
         ema::decode_variant(page, &source, Which { function_type: 1, variant_id: n as u32, origin: p(0., height), description: description(page) })
     };
     // The first pass names the symbols the placements need; the definitions are read
@@ -167,7 +168,7 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
         .map(|(n, page)| {
             let form = sheet(page, &forms);
             let size = form.unwrap_or(A3);
-            let variant = decode(page, n, size.1, &[]).ok()?;
+            let variant = decode(page, n, size.1, (&[], &definitions::Texts::new())).ok()?;
             Some(ExportPage {
                 object: page.attribute("A1").unwrap_or_default().to_string(),
                 number: page_number(page),
@@ -185,10 +186,10 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
     let mut notes = Vec::new();
     let mut wanted = wanted(decoded.iter().flatten().map(|d| &d.variant));
     wanted.extend(own_symbols(&schematic, &libraries));
-    let mut found = Vec::new();
+    let (mut found, mut texts) = (Vec::new(), definitions::Texts::new());
     if !wanted.is_empty() && text.contains("<O46") {
-        match definitions::read(text, &wanted) {
-            Ok((symbols, _)) => found = symbols,
+        match definitions::read_with_texts(text, &wanted) {
+            Ok((symbols, places, _)) => (found, texts) = (symbols, places),
             Err(reason) => notes.push(tr_fmt!("The symbol definitions of the export could not be read, so devices are not drawn: {}", reason)),
         }
     }
@@ -196,7 +197,7 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
         let Some(d) = slot else { continue };
         let mut size = d.sheet;
         if !found.is_empty() {
-            if let Ok(variant) = decode(page, n, size.1, &found) {
+            if let Ok(variant) = decode(page, n, size.1, (&found, &texts)) {
                 d.variant = variant;
             }
         }
@@ -207,7 +208,7 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
                 let (right, top) = (bounds.max.x, size.1 - bounds.min.y);
                 size = standard_sheets().into_iter().find(|s| right <= s.0 && top <= s.1).unwrap_or_else(|| standard_sheets().pop().unwrap_or(A3));
                 if size != d.sheet {
-                    if let Ok(variant) = decode(page, n, size.1, &found) {
+                    if let Ok(variant) = decode(page, n, size.1, (&found, &texts)) {
                         d.variant = variant;
                     }
                     d.sheet = size;
