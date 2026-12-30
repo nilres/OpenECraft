@@ -685,15 +685,21 @@ fn arrows_over_three_pages(names: [&str; 2], chained: bool) -> Project {
 
 #[test]
 fn arrows_of_one_name_on_three_pages_give_each_device_one_wire() {
-    for (names, chained) in [(["A", "A"], false), (["A", "A"], true), (["A", "B"], false), (["A", "B"], true)] {
-        let prj = arrows_over_three_pages(names, chained);
+    for (names, chained, policy) in [(["A", "A"], false), (["A", "A"], true), (["A", "B"], false), (["A", "B"], true)].into_iter().flat_map(|(names, chained)| ["", "wires", "page"].map(|policy| (names, chained, policy))) {
+        let mut prj = arrows_over_three_pages(names, chained);
+        // #2696: the drawn targets of explicit wires and pages gave 9 and 10 connections.
+        match policy {
+            "wires" => prj.pages.iter_mut().flat_map(|pg| &mut pg.wires).for_each(|w| w.explicit_junctions = Some(true)),
+            "page" => prj.pages[1].values.set_use_drawn_wire_targets(true),
+            _ => {}
+        }
         let got = pairs(&prj);
-        assert_eq!(got.len(), 5, "{names:?} {chained} {got:?}");
+        assert_eq!(got.len(), 5, "{names:?} {chained} {policy} {got:?}");
         let devices: BTreeSet<&str> = got.iter().flat_map(|(a, b)| [a.as_str(), b.as_str()]).collect();
-        assert_eq!(devices.len(), 6, "{names:?} {chained} {got:?}");
-        assert!(got.iter().all(|(a, b)| a == "-K1:A1" || b == "-K1:A1"), "-K1 feeds all of them: {names:?} {chained} {got:?}");
+        assert_eq!(devices.len(), 6, "{names:?} {chained} {policy} {got:?}");
+        assert!(got.iter().all(|(a, b)| a == "-K1:A1" || b == "-K1:A1"), "-K1 feeds all of them: {names:?} {chained} {policy} {got:?}");
         let msgs: Vec<String> = problems(&prj, &Netlist::build(&prj, false)).into_iter().map(|i| i.message()).collect();
-        assert!(msgs.iter().all(|m| !m.contains("in a loop")), "{names:?} {chained} {msgs:?}");
+        assert!(msgs.iter().all(|m| !m.contains("in a loop")), "{names:?} {chained} {policy} {msgs:?}");
     }
 }
 

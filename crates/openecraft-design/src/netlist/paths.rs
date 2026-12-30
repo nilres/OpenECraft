@@ -293,7 +293,7 @@ fn wire_key(sites: &[Site], page: usize, wire: u64, q: P, other: P) -> Key {
 }
 
 fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment], rows:&[(CoreName,[PinRef;2])]) -> TracedPaths {
-    let contacts::Graph {mut uf,nodes,mut edges,mut local_edges,interruptions}=contacts::build(prj,net,sites,attachments);
+    let contacts::Graph {mut uf,nodes,mut edges,mut local_edges,names}=contacts::build(prj,net,sites,attachments);
     let mut pins: HashMap<usize,Vec<PinRef>> = HashMap::new();
     let physical=chained_pins(prj,net);
     let mut pin_nodes:HashMap<usize,Vec<PinRef>>=HashMap::new();
@@ -325,7 +325,7 @@ fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment], ro
         others.sort_unstable();
         Some(((site,port),others))
     }).collect();
-    let context = Context { sites,reached,through };
+    let context = Context::new(sites,reached,through);
     for (i,site) in sites.iter().enumerate() {
         for &(a,b) in &site.links {
             if let (Some(a),Some(b))=(nodes.get(&site.key(i,a)),nodes.get(&site.key(i,b))) {
@@ -334,19 +334,25 @@ fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment], ro
         }
     }
     let mut collected=Collected::new(&physical);
+    let mut handed=Vec::new();
     for (i,site) in sites.iter().enumerate() {
         for &(a,b) in &site.links {
-            for from in context.beyond(i,a) {
-                for to in context.beyond(i,b) { collected.add(from,to,false); }
+            let targets=context.beyond(i,b);
+            for (from,from_handed) in context.beyond(i,a) {
+                for &(to,to_handed) in &targets {
+                    if from_handed || to_handed {handed.push([from,to]);} else {collected.add(from,to,false);}
+                }
             }
         }
     }
     let mut groups: Vec<_> = pins.values().collect();
     groups.sort_by_key(|p| (p[0].page,p[0].sym,p[0].pin));
-    local_edges.extend(interruptions);
+    local_edges.extend(names);
     let ContactGraph {graph:local_graph,pins:local_pins,..}=contact_graph(uf.parent.len(),&local_edges,&pin_nodes);
     for [a,b] in drawn_pairs(&local_graph,&local_pins) {collected.add(a,b,false);}
     for group in stretches(&local_graph,&local_pins,&physical) { for pair in group.windows(2) { collected.add(pair[0],pair[1],true); } }
+    // Between the targets of two sites with a common source there is only a wire where nothing else joins them.
+    for [a,b] in handed {collected.add(a,b,true);}
     for group in groups { for pair in group.windows(2) { collected.add(pair[0],pair[1],true); } }
     let pairs=collected.pairs;
     let graph=graph_of(uf.parent.len(),&edges);
@@ -507,24 +513,67 @@ struct Context<'a> {
     sites: &'a [Site],
     reached:HashMap<(usize,usize),Vec<PinRef>>,
     through:HashMap<(usize,usize),Vec<(usize,usize)>>,
+    /// The ports whose wires have a device to start from: one lies on them, or a site leads one there through a target port.
+    fed:HashSet<(usize,usize)>,
 }
 
-impl Context<'_> {
-    fn beyond(&self,site: usize,port: usize) -> Vec<PinRef> {
-        let mut out = Vec::new();
-        let mut stack=vec![(site,port)];
+impl<'a> Context<'a> {
+    fn new(sites:&'a [Site],reached:HashMap<(usize,usize),Vec<PinRef>>,through:HashMap<(usize,usize),Vec<(usize,usize)>>)->Self {
+        let mut context=Self {sites,reached,through,fed:HashSet::new()};
+        let feeding:HashSet<_>=context.through.keys().copied().filter(|&at|!context.is_source(at) && context.linked(at).any(|on|context.leads_to_device(on))).collect();
+        context.fed=context.through.iter().filter(|&(at,others)|context.has_pins(*at) || others.iter().any(|on|feeding.contains(on))).map(|(at,_)|*at).collect();
+        context
+    }
+
+    /// The ports linked with a port of the same site.
+    fn linked(&self,(site,port):(usize,usize))->impl Iterator<Item=(usize,usize)>+'_ {
+        self.sites[site].links.iter().filter_map(move |&(a,b)|if a==port {Some((site,b))} else if b==port {Some((site,a))} else {None})
+    }
+
+    /// Whether several links of its site meet at a port.
+    fn is_source(&self,at:(usize,usize))->bool {
+        self.linked(at).nth(1).is_some()
+    }
+
+    fn has_pins(&self,at:(usize,usize))->bool {
+        self.reached.get(&at).is_some_and(|pins|!pins.is_empty())
+    }
+
+    /// Whether a device lies beyond a port, over any other sites.
+    fn leads_to_device(&self,from:(usize,usize))->bool {
+        let mut stack=vec![from];
         let mut visited=HashSet::new();
         while let Some(at)=stack.pop() {
             if !visited.insert(at) {continue;}
-                for &pin in self.reached.get(&at).into_iter().flatten() {
-                    if !out.contains(&pin) {out.push(pin);}
-                }
-            for &(next,entry) in self.through.get(&at).into_iter().flatten() {
-                if next==at.0 {continue;}
-                for &(a,b) in &self.sites[next].links {
-                    if a==entry {stack.push((next,b));}
-                    else if b==entry {stack.push((next,a));}
-                }
+            if self.has_pins(at) {return true;}
+            for &entry in self.through.get(&at).into_iter().flatten().filter(|entry|entry.0!=at.0 && entry.0!=from.0) {stack.extend(self.linked(entry));}
+        }
+        false
+    }
+
+    /// The devices beyond a port. The flag tells that every way there leads from one source port into another one
+    /// beside the source both have, as in [`super::junctions::trace`].
+    fn beyond(&self,site: usize,port: usize) -> Vec<(PinRef,bool)> {
+        let mut out:Vec<(PinRef,bool)> = Vec::new();
+        let mut stack=vec![(site,port)];
+        // Those ways are followed after all others.
+        let (mut later,mut over)=(Vec::new(),false);
+        let mut visited=HashSet::new();
+        loop {
+            let Some(at)=stack.pop() else {
+                if later.is_empty() {break;}
+                (stack,over)=(std::mem::take(&mut later),true);
+                continue;
+            };
+            if !visited.insert(at) {continue;}
+            for &pin in self.reached.get(&at).into_iter().flatten() {
+                if !out.iter().any(|(found,_)|*found==pin) {out.push((pin,over));}
+            }
+            let shared=!over && self.fed.contains(&at) && self.is_source(at);
+            for &entry in self.through.get(&at).into_iter().flatten() {
+                if entry.0==at.0 {continue;}
+                let ways=if shared && self.is_source(entry) {&mut later} else {&mut stack};
+                ways.extend(self.linked(entry));
             }
         }
         out

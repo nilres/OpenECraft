@@ -31,12 +31,8 @@ fn a_loop_can_return_to_another_port_of_the_starting_junction() {
         Site {page:0,symbol:Some(100),points:vec![p(0.,0.);3],links:vec![(0,1),(1,2)],arms:Vec::new()},
         Site {page:0,symbol:Some(100),points:vec![p(0.,0.);2],links:vec![(0,1)],arms:Vec::new()},
     ];
-    let context=Context {
-        sites:&sites,
-        through:HashMap::from([((0,0),vec![(1,0)]),((1,1),vec![(0,1)])]),
-        reached:HashMap::from([((0,2),vec![pin])]),
-    };
-    assert_eq!(context.beyond(0,0),vec![pin]);
+    let context=Context::new(&sites,HashMap::from([((0,2),vec![pin])]),HashMap::from([((0,0),vec![(1,0)]),((1,1),vec![(0,1)])]));
+    assert_eq!(context.beyond(0,0),vec![(pin,false)]);
 }
 
 #[test]
@@ -84,7 +80,7 @@ fn a_chain_of_directed_junctions_keeps_the_common_source() {
 fn cyclic_target_paths_have_a_bounded_traversal() {
     let sites:Vec<_>=(0..16).map(|_|Site {page:0,symbol:Some(100),points:vec![p(0.,0.);3],links:vec![(0,1),(0,2)],arms:Vec::new()}).collect();
     let all:Vec<_>=(0..sites.len()).flat_map(|site|(0..3).map(move |port|(site,port))).collect();
-    let context=Context {sites:&sites,through:all.iter().map(|p|(*p,all.clone())).collect(),reached:HashMap::new()};
+    let context=Context::new(&sites,HashMap::new(),all.iter().map(|p|(*p,all.clone())).collect());
     assert!(context.beyond(0,0).is_empty());
 }
 
@@ -391,4 +387,53 @@ fn a_ring_over_two_pages_keeps_every_drawn_wire() {
     items.push(Draw::Wire(1,p(120.,200.),p(200.,200.)));
     assert_eq!(drawn_ends(&drawn(&items)),[(1,2),(1,3),(2,3)]);
     assert_eq!(drawn_ends(&drawn(&on_one_page(&items))),[(1,2),(1,3),(2,3)]);
+}
+
+/// #2696: device 1 on page 1 feeds the T-junctions of two pages through one name; their targets are no sources of each other.
+#[test]
+fn a_device_on_a_name_feeds_the_junctions_of_every_page_once() {
+    let mut items=vec![Device(1,0,p(0.,100.)),Draw::Wire(0,p(0.,100.),p(50.,100.)),Arrow("Z1",0,p(50.,100.))];
+    for page in 1..3 {
+        let id=page as u64*2;
+        items.extend([Arrow("Z1",page,p(20.,100.)),Draw::Wire(page,p(20.,100.),p(80.,100.)),Tee(page,p(80.,100.),TeeDir::Down),
+            Draw::Wire(page,p(80.,100.),p(80.,140.)),Device(id,page,p(80.,140.)),Draw::Wire(page,p(80.,100.),p(160.,100.)),Device(id+1,page,p(160.,100.))]);
+    }
+    let mut prj=drawn(&items);
+    assert_eq!(drawn_ends(&prj),[(1,2),(1,3),(1,4),(1,5)]);
+    prj.pages.reverse();
+    assert_eq!(drawn_ends(&prj),[(1,2),(1,3),(1,4),(1,5)],"pages in the other order");
+}
+
+/// The sources of two T-junctions face each other and no device feeds them: every pair across stays, on one page and over two.
+#[test]
+fn sources_facing_each_other_keep_their_pairs() {
+    let mut items=vec![];
+    for (page,x,dx) in [(0,100.,-1.),(1,100.,1.)] {
+        let id=page as u64*2+1;
+        items.extend([Tee(page,p(x,100.),TeeDir::Down),Draw::Wire(page,p(x,100.),p(x,140.)),Device(id,page,p(x,140.)),
+            Draw::Wire(page,p(x,100.),p(x+dx*50.,100.)),Device(id+1,page,p(x+dx*50.,100.)),Draw::Wire(page,p(x,100.),p(x-dx*50.,100.)),Arrow("Z1",page,p(x-dx*50.,100.))]);
+    }
+    let sources_inwards=|mut prj:Project| {
+        for (i,j) in prj.pages.iter_mut().flat_map(|pg|&mut pg.junctions).enumerate() {j.variant=if i==0 {2} else {1};}
+        prj
+    };
+    for items in [on_one_page(&items),items] {
+        assert_eq!(drawn_ends(&sources_inwards(drawn(&items))),[(1,3),(1,4),(2,3),(2,4)]);
+    }
+}
+
+/// A connection point shown again on two pages: a wire at a view ends at the point it shows.
+#[test]
+fn wires_at_the_pin_views_of_a_connection_point_end_there() {
+    let mut items=vec![Device(1,0,p(0.,0.))];
+    for page in 1..3 {items.extend([Draw::Wire(page,p(48.,36.),p(120.,36.)),Device(page as u64+1,page,p(120.,36.))]);}
+    let mut prj=drawn(&items);
+    prj.pages[0].symbols[0].pins=vec!["1".into()];
+    while prj.new_id()<2000 {}
+    for page in 1..3 {
+        let view=crate::device_boxes::add_box(&mut prj,page,p(40.,40.),p(80.,64.),"-A1","").unwrap();
+        prj.pages[page].symbols.iter_mut().find(|s|s.id==view).unwrap().box_role=crate::model::DeviceBoxRole::View;
+        crate::device_boxes::place_point(&mut prj,page,p(48.,40.),0,"-A1","1").unwrap();
+    }
+    assert_eq!(drawn_ends(&prj),[(1,2),(1,3)]);
 }
