@@ -205,7 +205,10 @@ circles, polylines, splines, block references, solid fills and texts; what lies 
 is left out. Where the file holds several views (the drawing, its layouts, its blocks), *View of the
 drawing* chooses one after the import. *Rotate 90°* turns the front view. A drawing of another size than the
 mounting data is stretched to it; *Scale to the width of the part* is for a drawing in another
-unit.
+unit. For a part with a 3D model and no front view of its own, *Create from the 3D model* draws the
+front view: the edges, outlines and colour borders of the model that are visible from the front,
+without the lines between the facets of a round surface. A 3D model turned later needs a new one:
+remove the front view and create it again.
 
 **3D model**:
 

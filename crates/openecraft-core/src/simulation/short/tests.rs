@@ -64,6 +64,25 @@ fn a_push_button_between_two_phases_is_a_short_circuit_while_it_is_pressed() {
     assert!(near(run.shorts()[1].time, 1.0), "{}", run.shorts()[1].time);
 }
 
+/// Issue #2559: the third potential of a group that is told already was compared with a mark instead of a potential.
+#[test]
+fn three_phases_joined_are_one_short_circuit() {
+    let mut k = Kit::new();
+    let [l1, l2, l3] = [("pot_l1", 20.0), ("pot_l2", 28.0), ("pot_l3", 36.0)].map(|(key, y)| k.sym(key, 20.0, y, "", ""));
+    let [s1, s2] = [("-S1", 100.0), ("-S2", 140.0)].map(|(tag, x)| k.sym("pb_no", x, 80.0, tag, ""));
+    k.wire((l1, ""), (s1, "13"));
+    k.wire((s1, "14"), (l2, ""));
+    k.wire((l2, ""), (s2, "13"));
+    k.wire((s2, "14"), (l3, ""));
+    let mut run = run_of(&k);
+    for tag in ["-S1", "-S2"] {
+        let device = dev(&run, tag);
+        run.operate(device, true);
+    }
+    assert_eq!(run.shorted().len(), 1, "{:?}", run.shorted());
+    assert_eq!(names(&run, &run.shorted()[0]), ("L1".into(), "L2".into()));
+}
+
 fn near(a: f64, b: f64) -> bool {
     (a - b).abs() < 1e-6
 }

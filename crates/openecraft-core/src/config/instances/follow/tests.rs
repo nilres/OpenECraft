@@ -879,6 +879,10 @@ fn a_cable_of_the_drawing_goes_with_its_page_only() {
     let all = prj.clone();
     let run = generate(&mut prj, id).unwrap();
     assert_eq!((run.deleted.len(), run.kept_devices.len(), tags(&prj)), (1, 0, vec![was[0].clone()]));
+    // With the configuration both go, with their devices.
+    let mut without = all.clone();
+    super::super::delete(&mut without, id, Some(super::super::Pages::Delete)).unwrap();
+    assert!(without.cables.is_empty() && without.devices.keys().all(|t| !t.ends_with("-M1")), "{:?}", tags(&without));
     by_hand.cables[1].cores = "1 2 3 4 5".into();
     set(&mut by_hand, id, &[("pumps", "1")]);
     let run = generate(&mut by_hand, id).unwrap();
