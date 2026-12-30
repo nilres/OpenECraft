@@ -6,7 +6,7 @@ mod tests;
 use crate::archive::Files;
 use crate::eod::{Kind, Kinds, Prop, Reader, Record, Stored, Table, Value};
 use crate::project::{Definition, Props, SymbolRef};
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::f64::consts::{PI, TAU};
 
 /// Properties of drawings: their kinds are known.
@@ -358,10 +358,4 @@ fn arc(p: &[Prop]) -> Option<Shape> {
     }
     let from = (axis.1.atan2(axis.0) + from).rem_euclid(TAU);
     Some(Shape::Arc { center, radius, from, to: from + span })
-}
-
-/// All variants functions and points of a project are drawn with.
-pub fn used(libraries: &Libraries, symbols: impl Iterator<Item = SymbolRef>) -> HashMap<SymbolRef, Variant> {
-    let all: HashSet<SymbolRef> = symbols.collect();
-    all.into_iter().filter_map(|s| Some((s, libraries.variant(s)?))).collect()
 }

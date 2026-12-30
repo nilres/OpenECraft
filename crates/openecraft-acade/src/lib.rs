@@ -12,6 +12,7 @@ mod sheet;
 mod wires;
 
 
+use openecraft_i18n::{tr, tr_fmt};
 use openecraft_import::sort::natural;
 use drawing::{Drawing, Insert, Pin};
 use openecraft_import::model::{Definition, Function, Loss, LossKind, Placement, Source};
@@ -253,7 +254,7 @@ pub fn read(files: Vec<(String, Vec<u8>)>, name: &str) -> Result<Source, String>
     let named = order.len();
     order.extend(paths.into_iter().filter(|p| !order.contains(p)).collect::<Vec<_>>());
     if order.is_empty() {
-        return Err("the archive holds no drawing (.dwg)".into());
+        return Err(tr("the archive holds no drawing (.dwg)").into());
     }
     let mut pages: Vec<(String, Drawing)> = Vec::new();
     let mut failed = Vec::new();
@@ -265,7 +266,7 @@ pub fn read(files: Vec<(String, Vec<u8>)>, name: &str) -> Result<Source, String>
         }
     }
     if pages.is_empty() {
-        return Err(format!("no drawing can be read: {}", failed.join("; ")));
+        return Err(tr_fmt!("no drawing can be read: {}", failed.join("; ")));
     }
     for f in failed {
         r.find(LossKind::Missing, "drawing that cannot be read: its page is missing", f);

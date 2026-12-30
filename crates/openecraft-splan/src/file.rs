@@ -3,6 +3,7 @@
 //! An uncompressed stream, little endian: numbers of 32 bits, texts as their length and UTF-16, names of fonts as
 //! Pascal strings. Tenths of a millimetre, the origin at the top left, y downwards.
 
+use openecraft_i18n::{tr, tr_fmt};
 use std::io::Read;
 
 pub type Point = (f64, f64);
@@ -115,7 +116,7 @@ struct Stream<'a> {
 
 impl<'a> Stream<'a> {
     fn raw(&mut self, n: usize) -> Result<&'a [u8], String> {
-        let found = self.at.checked_add(n).and_then(|end| self.bytes.get(self.at..end)).ok_or_else(|| format!("the file ends at byte {}", self.at))?;
+        let found = self.at.checked_add(n).and_then(|end| self.bytes.get(self.at..end)).ok_or_else(|| tr_fmt!("the file ends at byte {}", self.at))?;
         self.at += n;
         Ok(found)
     }
@@ -141,7 +142,7 @@ impl<'a> Stream<'a> {
     fn count(&mut self, most: i32) -> Result<usize, String> {
         let at = self.at;
         let n = self.i32()?;
-        usize::try_from(n).ok().filter(|_| n <= most).ok_or_else(|| format!("no count at byte {at}"))
+        usize::try_from(n).ok().filter(|_| n <= most).ok_or_else(|| tr_fmt!("no count at byte {}", at))
     }
 
     fn text(&mut self) -> Result<String, String> {
@@ -206,7 +207,7 @@ impl<'a> Stream<'a> {
             10 => Kind::TextBlock,
             11 => Kind::Contact,
             12 => Kind::Bezier,
-            t => return Err(format!("unknown kind {t} of object at byte {at}")),
+            t => return Err(tr_fmt!("unknown kind {} of object at byte {}", t, at)),
         };
         Ok(match kind {
             Kind::Line | Kind::Bezier => {
@@ -248,9 +249,9 @@ impl<'a> Stream<'a> {
                 o.points = self.points(4)?;
                 let mut packed = flate2::bufread::ZlibDecoder::new(&self.bytes[self.at..]);
                 let most = MAX_IMAGES - self.images;
-                std::io::Read::by_ref(&mut packed).take(most as u64 + 1).read_to_end(&mut o.bitmap).map_err(|e| format!("image at byte {at}: {e}"))?;
+                std::io::Read::by_ref(&mut packed).take(most as u64 + 1).read_to_end(&mut o.bitmap).map_err(|e| tr_fmt!("image at byte {}: {}", at, e))?;
                 if o.bitmap.len() > most {
-                    return Err(format!("image at byte {at}: the images of the file unpack to more than {} MB", MAX_IMAGES >> 20));
+                    return Err(tr_fmt!("image at byte {}: the images of the file unpack to more than {} MB", at, MAX_IMAGES >> 20));
                 }
                 self.images += o.bitmap.len();
                 self.raw(packed.total_in() as usize + 4)?;
@@ -273,7 +274,7 @@ impl<'a> Stream<'a> {
             }
             Kind::Group | Kind::Component => {
                 if depth > DEEPEST {
-                    return Err(format!("groups in groups at byte {at}"));
+                    return Err(tr_fmt!("groups in groups at byte {}", at));
                 }
                 let n = self.count(1_000_000)?;
                 let children = (0..=n).map(|_| self.object(depth + 1)).collect::<Result<_, _>>()?;
@@ -330,7 +331,7 @@ fn next_sheet(b: &[u8], from: usize) -> Option<usize> {
 
 pub fn read(bytes: &[u8]) -> Result<File, String> {
     if !bytes.starts_with(MAGIC) {
-        return Err("not an sPlan 8 file".into());
+        return Err(tr("not an sPlan 8 file").into());
     }
     let mut s = Stream { bytes, at: 17, images: 0 };
     s.text()?;

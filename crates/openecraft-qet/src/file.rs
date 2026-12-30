@@ -1,5 +1,6 @@
 //! What a project file says: its elements with their definitions, the conductors between them and the folios they are on.
 
+use openecraft_i18n::tr_fmt;
 use openecraft_core::xml::Element as Node;
 use std::collections::{BTreeMap, HashMap};
 use std::rc::Rc;
@@ -410,7 +411,7 @@ fn element<'a>(node: &'a Node, page: usize, key: String, known: &HashMap<String,
 impl<'a> File<'a> {
     pub fn read(root: &'a Node) -> Result<File<'a>, String> {
         if root.name != "project" {
-            return Err(format!("no QElectroTech project: its root element is <{}>", root.name));
+            return Err(tr_fmt!("no QElectroTech project: its root element is <{}>", root.name));
         }
         let mut known = HashMap::new();
         if let Some(collection) = root.child("collection") {

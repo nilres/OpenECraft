@@ -1,6 +1,7 @@
 //! Reads the tables of an SQLite database (<https://www.sqlite.org/fileformat2.html>), also in the browser, where the
 //! library itself does not run. Tables with row ids in UTF-8, with the write-ahead log beside the file; no indexes.
 
+use openecraft_i18n::tr;
 use std::collections::{HashMap, HashSet};
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -35,7 +36,7 @@ pub struct Database<'a> {
 const MAX_DEPTH: usize = 40;
 
 fn damaged() -> String {
-    "the database is damaged".into()
+    tr("the database is damaged").into()
 }
 
 fn be(b: &[u8], at: usize, n: usize) -> Result<usize, String> {
@@ -111,7 +112,7 @@ struct Unread {
 impl<'a> Database<'a> {
     pub fn open(file: &'a [u8], wal: Option<&'a [u8]>) -> Result<Self, String> {
         if !file.starts_with(b"SQLite format 3\0") || file.len() < 100 {
-            return Err("not an SQLite database".into());
+            return Err(tr("not an SQLite database").into());
         }
         let page = match be(file, 16, 2)? {
             1 => 65536,
@@ -123,7 +124,7 @@ impl<'a> Database<'a> {
             return Err(damaged());
         }
         if be(db.page(1)?, 56, 4)? > 1 {
-            return Err("the database is not in UTF-8".into());
+            return Err(tr("the database is not in UTF-8").into());
         }
         let mut rows = Vec::new();
         db.walk(1, 0, &mut db.whole(), &mut rows)?;
@@ -180,7 +181,7 @@ impl<'a> Database<'a> {
         let inner = match p[head] {
             5 => true,
             13 => false,
-            _ => return Err("a table without row ids is not read".into()),
+            _ => return Err(tr("a table without row ids is not read").into()),
         };
         for i in 0..cells {
             let mut at = be(p, head + if inner { 12 } else { 8 } + 2 * i, 2)?;

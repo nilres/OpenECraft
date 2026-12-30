@@ -6,6 +6,7 @@
 #[cfg(test)]
 mod tests;
 
+use openecraft_i18n::tr;
 use crate::report::Report;
 use openecraft_core::xml::{self, Element};
 use openecraft_import::model::{Cable, Core, LossKind, Source};
@@ -83,10 +84,10 @@ struct Export {
 }
 
 pub fn read(bytes: &[u8], name: &str) -> Result<Source, String> {
-    let text = std::str::from_utf8(bytes).map_err(|_| "it is not a text in UTF-8")?;
+    let text = std::str::from_utf8(bytes).map_err(|_| tr("it is not a text in UTF-8"))?;
     let root = xml::parse(text)?;
     if root.name != "CAEXFile" || !is_export(bytes) {
-        return Err("no AutomationML export of an EPLAN project".into());
+        return Err(tr("no AutomationML export of an EPLAN project").into());
     }
     let mut export = Export { out: Source { name: name.into(), format: "eplan_aml".into(), ..Default::default() }, ..Default::default() };
     let all = root.descendants("InternalElement");
@@ -95,7 +96,7 @@ pub fn read(bytes: &[u8], name: &str) -> Result<Source, String> {
         export.device(e, &mut cores);
     }
     if export.out.devices.is_empty() {
-        return Err("the AutomationML export has no devices".into());
+        return Err(tr("the AutomationML export has no devices").into());
     }
     export.links(&root, &cores);
     Ok(export.finish())

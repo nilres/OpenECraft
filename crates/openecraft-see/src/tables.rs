@@ -1,6 +1,7 @@
 //! The tables of a project: devices (`Component`), their connection points (`Connection`), the connections between them
 //! (`ConnectionTarget`) and the texts of all of these.
 
+use openecraft_i18n::tr;
 use openecraft_import::jet::{Database, Row};
 use serde_json::Value;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -110,7 +111,7 @@ impl Tables {
             unread,
         };
         if tables.contents.is_empty() {
-            return Err("no pages: not a project of SEE Electrical".into());
+            return Err(tr("no pages: not a project of SEE Electrical").into());
         }
         Ok(tables)
     }

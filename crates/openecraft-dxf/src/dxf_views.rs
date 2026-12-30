@@ -117,6 +117,13 @@ fn view(d: &Drawing, ents: &[Entity], hidden: &HashSet<String>, skipped: &mut BT
     Ok(Model2d::around(prims))
 }
 
+/// Elements of a drawing (y up) as a front view; `None` where they draw nothing with an extent.
+pub fn front_view(geo: impl IntoIterator<Item = Geo>) -> Option<Model2d> {
+    let mut prims = Vec::new();
+    geo.into_iter().for_each(|g| add(g, &mut prims));
+    Model2d::around(prims)
+}
+
 /// Adds an element of the drawing (y up) to a front view (y down).
 fn add(g: Geo, out: &mut Vec<Prim2d>) {
     let filled = g.look().fill;

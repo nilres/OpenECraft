@@ -1,5 +1,6 @@
 //! The files of a schematic: the tree of its sheets, the symbols drawn in them and their references.
 
+use openecraft_i18n::tr;
 use super::{given, num, point, property};
 use crate::sexpr::{self, Sexpr};
 use openecraft_import::model::Point;
@@ -95,7 +96,7 @@ impl Files {
             return Err(format!("{}: {}", e.0, e.1));
         }
         if out.trees.is_empty() {
-            return Err("no KiCad schematic".into());
+            return Err(tr("no KiCad schematic").into());
         }
         let used: Vec<String> = out.trees.iter().flat_map(|(name, tree)| tree.children("sheet").filter_map(|e| out.resolve(sheet_file(e), Some(name)))).collect();
         let given = root.and_then(|r| out.trees.iter().position(|t| t.0 == r));

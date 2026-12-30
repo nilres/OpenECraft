@@ -1,6 +1,7 @@
 //! Elements of a collection of their own (`.elmt`): each becomes a symbol of a project without pages, what it says of
 //! its manufacturer a part.
 
+use openecraft_i18n::tr;
 use crate::file::{below, definition, text, Element, File, Link};
 use crate::records::part_of;
 use crate::symbols::Scale;
@@ -29,7 +30,7 @@ pub fn read_elements(files: &[(String, Vec<u8>)], name: &str) -> Result<Source, 
         }
     }
     if roots.is_empty() {
-        return Err("no element of QElectroTech among the files".into());
+        return Err(tr("no element of QElectroTech among the files").into());
     }
     let mut src = of(&roots, name);
     if !refused.is_empty() {

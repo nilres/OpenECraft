@@ -1,5 +1,6 @@
 //! What TIA Portal exports, as the content of a project: the program and sheets that list the tags and the blocks.
 
+use openecraft_i18n::{tr, tr_fmt};
 use crate::blocks::{self, Block};
 use crate::network::{declare_instances, literal, statements, Around};
 use crate::tags::{self, Address, Tables, Tag};
@@ -42,7 +43,7 @@ impl Files {
     }
 
     fn xml(&mut self, bytes: &[u8]) -> Result<(), String> {
-        let text = std::str::from_utf8(bytes).map_err(|_| "it is not a text in UTF-8")?;
+        let text = std::str::from_utf8(bytes).map_err(|_| tr("it is not a text in UTF-8"))?;
         let root = xml::parse(text)?;
         let tables = tags::from_xml(&root);
         let any = tables.is_some() || !blocks::read(&root).is_empty();
@@ -50,7 +51,7 @@ impl Files {
             self.tables(t, "");
         }
         if !any {
-            return Err("it has neither a table of PLC tags nor a block of SimaticML".into());
+            return Err(tr("it has neither a table of PLC tags nor a block of SimaticML").into());
         }
         self.roots.push(root);
         Ok(())
@@ -82,7 +83,7 @@ fn read(bytes: &[u8]) -> Result<Files, String> {
         }
     }
     if files.roots.is_empty() && files.tables.tags.is_empty() {
-        return Err(unread.first().map_or("the archive is empty".into(), |l| format!("the archive has no table of PLC tags and no block of SimaticML; {}: {}", l.place, l.text)));
+        return Err(unread.first().map_or(tr("the archive is empty").into(), |l| tr_fmt!("the archive has no table of PLC tags and no block of SimaticML; {}: {}", l.place, l.text)));
     }
     files.losses.extend(unread);
     Ok(files)

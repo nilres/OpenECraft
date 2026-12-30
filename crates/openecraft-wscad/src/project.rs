@@ -3,6 +3,7 @@
 //! The database counts the connection points of a symbol as they stand in its page file, from 1. The nets come from
 //! its connections only; the drawn lines give their way over the page.
 
+use openecraft_i18n::tr;
 use openecraft_import::sort::natural;
 use openecraft_import::union::Union;
 use crate::graphics::{Counts, Pin, Point, Shape};
@@ -45,9 +46,9 @@ impl Files {
             n.strip_suffix(DATABASE).filter(|r| r.is_empty() || r.ends_with('/')).map(str::to_owned)
         }).collect();
         let mut roots = roots.into_iter();
-        let root = roots.next().ok_or("no WSCAD project in the archive (Database/WSCAD6.db is missing)")?;
+        let root = roots.next().ok_or(tr("no WSCAD project in the archive (Database/WSCAD6.db is missing)"))?;
         if roots.next().is_some() {
-            return Err("several WSCAD projects in the archive; import them one by one".into());
+            return Err(tr("several WSCAD projects in the archive; import them one by one").into());
         }
         let inside = files.into_iter().filter_map(|(n, d)| {
             let low = n.to_lowercase();
@@ -530,7 +531,7 @@ pub fn read_page(data: &[u8], name: &str) -> Result<Project, String> {
 
 /// Reads a project.
 pub fn read(files: &Files) -> Result<Project, String> {
-    let file = files.get("Database/WSCAD6.db").ok_or("no WSCAD project: Database/WSCAD6.db is missing")?;
+    let file = files.get("Database/WSCAD6.db").ok_or(tr("no WSCAD project: Database/WSCAD6.db is missing"))?;
     let db = Database::open(file, files.get("Database/WSCAD6.db-wal"))?;
     let mut r = Reader::new(files, db)?;
     r.pages()?;

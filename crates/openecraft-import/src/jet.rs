@@ -4,6 +4,7 @@
 //! Pages of 4096 bytes: kind 1 has rows, kind 2 the definition of a table. The rows of a table name the page of its
 //! definition; the catalogue is the table defined on page 2.
 
+use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
@@ -87,10 +88,10 @@ fn date(days: f64) -> Option<String> {
 impl<'a> Database<'a> {
     pub fn open(data: &'a [u8]) -> Result<Self, String> {
         if data.len() < 3 * PAGE || data.get(4..19) != Some(b"Standard Jet DB") {
-            return Err("not an Access database".into());
+            return Err(tr("not an Access database").into());
         }
         if data[0x14] != 1 {
-            return Err(format!("Access database of version {}, only that of Access 2000 to 2003 can be read", data[0x14]));
+            return Err(tr_fmt!("Access database of version {}, only that of Access 2000 to 2003 can be read", data[0x14]));
         }
         let mut pages: HashMap<u32, Vec<u32>> = HashMap::new();
         for (i, page) in data.chunks_exact(PAGE).enumerate().filter(|(_, p)| p.starts_with(&[1, 1])) {
@@ -136,13 +137,13 @@ impl<'a> Database<'a> {
 
     fn page(&self, n: u32) -> Result<&'a [u8], String> {
         let at = n as usize * PAGE;
-        self.data.get(at..at + PAGE).ok_or_else(|| format!("the database is damaged: it has no page {n}"))
+        self.data.get(at..at + PAGE).ok_or_else(|| tr_fmt!("the database is damaged: it has no page {}", n))
     }
 
     fn columns(&self, at: u32) -> Result<Vec<Column>, String> {
         let first = self.page(at)?;
         if first[0] != 2 {
-            return Err(format!("the database is damaged: page {at} does not define a table"));
+            return Err(tr_fmt!("the database is damaged: page {} does not define a table", at));
         }
         let (mut b, mut next, mut seen) = (first.to_vec(), u32_at(first, 4).unwrap_or(0), HashSet::from([at]));
         while next != 0 && seen.insert(next) {
@@ -150,7 +151,7 @@ impl<'a> Database<'a> {
             b.extend(&page[8..]);
             next = u32_at(page, 4).unwrap_or(0);
         }
-        self::columns(&b).ok_or_else(|| format!("the database is damaged: the table of page {at} is not readable"))
+        self::columns(&b).ok_or_else(|| tr_fmt!("the database is damaged: the table of page {} is not readable", at))
     }
 
     fn rows_of(&self, at: u32) -> Result<(Vec<Row>, usize), String> {

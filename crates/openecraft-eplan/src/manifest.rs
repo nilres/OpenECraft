@@ -6,6 +6,7 @@
 //! point, 173 a duct, 174 a busbar, 178 a rail, 179 a cabinet, 180 a placed part, 203 a way of the topology.
 //! Nothing is made up here: what the source leaves out stays empty.
 
+use openecraft_i18n::{tr, tr_fmt};
 use crate::archive::Files;
 use openecraft_import::sqlite::{Database, Table, Value};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -253,7 +254,7 @@ fn integer(v: &Value) -> Option<i64> {
 fn columns<'a, const N: usize>(t: &'a Table, names: [&str; N]) -> Result<impl Iterator<Item = [&'a Value; N]>, String> {
     let mut at = [0; N];
     for (at, name) in at.iter_mut().zip(names) {
-        *at = t.columns.iter().position(|c| c.eq_ignore_ascii_case(name)).ok_or_else(|| format!("manifest.db: the column {name} is missing"))?;
+        *at = t.columns.iter().position(|c| c.eq_ignore_ascii_case(name)).ok_or_else(|| tr_fmt!("manifest.db: the column {} is missing", name))?;
     }
     Ok(t.rows.iter().map(move |r| at.map(|c| &r[c])))
 }
@@ -462,13 +463,13 @@ fn numbered(seen: &mut HashMap<String, usize>, name: &str) -> String {
 impl Manifest {
     pub fn read(files: &Files) -> Result<Manifest, String> {
         let mut found = files.paths().filter(|p| p.rsplit('/').next() == Some("manifest.db"));
-        let path = found.next().ok_or("manifest.db is missing: not an EPLAN export archive (.epdz)")?;
+        let path = found.next().ok_or(tr("manifest.db is missing: not an EPLAN export archive (.epdz)"))?;
         if found.next().is_some() {
-            return Err("the archive has several EPLAN exports: import them one by one".into());
+            return Err(tr("the archive has several EPLAN exports: import them one by one").into());
         }
         let db = Database::open(files.get(path).unwrap_or_default(), None).map_err(|e| format!("manifest.db: {e}"))?;
         let table = |name: &str| db.table(name).map_err(|e| format!("manifest.db: {e}"));
-        let missing = |name| format!("manifest.db: the table {name} is missing");
+        let missing = |name| tr_fmt!("manifest.db: the table {} is missing", name);
         let mut rows = Rows { files, objects: BTreeMap::new(), items: HashMap::new(), ambiguous: BTreeSet::new() };
         for [row, kind, name] in columns(&table("package")?.ok_or_else(|| missing("package"))?, ["id", "type", "name"])? {
             if let Some(row) = integer(row) {

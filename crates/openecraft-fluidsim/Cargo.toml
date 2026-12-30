@@ -9,5 +9,6 @@ license = "MIT OR Apache-2.0"
 flate2 = "1"
 openecraft-base = { path = "../openecraft-base" }
 openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-import = { path = "../openecraft-import" }
 serde_json = { workspace = true }

@@ -10,5 +10,6 @@ base64 = { workspace = true }
 flate2 = "1"
 image = { workspace = true, features = ["bmp", "png"] }
 openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-import = { path = "../openecraft-import" }
 serde_json = { workspace = true }

@@ -237,6 +237,7 @@ Accept the finding ({}): {}	Die Meldung akzeptieren ({}): {}	Accepter le message
 Accept the finding ({}, page {}): {}	Die Meldung akzeptieren ({}, Seite {}): {}	Accepter le message ({}, page {}) : {}	Aceptar el mensaje ({}, página {}): {}
 Accept the finding {}: {}	Die Meldung {} akzeptieren: {}	Accepter le message {} : {}	Aceptar el mensaje {}: {}
 Accepted message	Akzeptierte Meldung	Message accepté	Mensaje aceptado
+Access database of version {}, only that of Access 2000 to 2003 can be read	Access-Datenbank der Version {}, nur die von Access 2000 bis 2003 ist lesbar	Base de données Access de version {}, seule celle d'Access 2000 à 2003 est lisible	Base de datos de Access de versión {}, solo se lee la de Access 2000 a 2003
 Accessory {} refers to the unknown cable {}	Zubehör {} verweist auf das unbekannte Kabel {}	L'accessoire {} fait référence au câble inconnu {}	El accesorio {} hace referencia al cable desconocido {}
 Accumulator	Hydrospeicher	Accumulateur	Acumulador
 Accuracy	Genauigkeit	Précision	Precisión
@@ -1984,6 +1985,7 @@ None of the schematic pages of the export could be read	Keine der Stromlaufplans
 Not a DWG file	Keine DWG-Datei	Pas un fichier DWG	No es un archivo DWG
 Not a DXF file	Keine DXF-Datei	Pas un fichier DXF	No es un archivo DXF
 Not a DXF file (binary DXF is not supported)	Keine DXF-Datei (binäres DXF wird nicht unterstützt)	Pas un fichier DXF (le DXF binaire n'est pas pris en charge)	No es un archivo DXF (el DXF binario no es compatible)
+Not a FluidSIM file	Keine FluidSIM-Datei	Pas un fichier FluidSIM	No es un archivo de FluidSIM
 Not a FreeCAD document (.FCStd)	Kein FreeCAD-Dokument (.FCStd)	Ce n'est pas un document FreeCAD (.FCStd)	No es un documento de FreeCAD (.FCStd)
 Not a KiCad board file (.kicad_pcb)	Keine KiCad-Platinendatei (.kicad_pcb)	Ce n'est pas un fichier de carte KiCad (.kicad_pcb)	No es un archivo de placa de KiCad (.kicad_pcb)
 Not a KiCad netlist (in KiCad: File › Export › Netlist, format KiCad)	Keine KiCad-Netzliste (in KiCad: Datei › Exportieren › Netzliste, Format KiCad)	Ce n'est pas une liste d'équipotentielles KiCad (dans KiCad : Fichier › Exporter › Netliste, format KiCad)	No es una lista de redes de KiCad (en KiCad: Archivo › Exportar › Lista de redes, formato KiCad)
@@ -3249,6 +3251,8 @@ The CPU or bus coupler of the station a PLC card is in, with its linked location
 The DXF file contains nothing that can be imported	Die DXF-Datei enthält nichts, was importiert werden kann	Le fichier DXF ne contient rien d'importable	El archivo DXF no contiene nada que se pueda importar
 The DXF file is incomplete: its end is missing	Die DXF-Datei ist unvollständig: Ihr Ende fehlt	Le fichier DXF est incomplet : sa fin manque	El archivo DXF está incompleto: falta su final
 The EPLAN project export lists {} symbol libraries but has {} library blocks	Der EPLAN-Projektexport führt {} Symbolbibliotheken auf, enthält aber {} Bibliotheksblöcke	L'export de projet EPLAN liste {} bibliothèques de symboles mais contient {} blocs de bibliothèque	La exportación de proyecto de EPLAN enumera {} bibliotecas de símbolos pero contiene {} bloques de biblioteca
+The FluidSIM file has no circuit	Die FluidSIM-Datei hat keinen Schaltkreis	Le fichier FluidSIM n'a pas de circuit	El archivo de FluidSIM no tiene circuito
+The FluidSIM file is damaged: {}	Die FluidSIM-Datei ist beschädigt: {}	Le fichier FluidSIM est endommagé : {}	El archivo de FluidSIM está dañado: {}
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Das FreeCAD-Dokument enthält keine Geräte aus OpenECraft (Objekte mit der Eigenschaft OEC_Tag)	Le document FreeCAD ne contient aucun appareil d'OpenECraft (objets avec la propriété OEC_Tag)	El documento de FreeCAD no contiene dispositivos de OpenECraft (objetos con la propiedad OEC_Tag)
 The ID {} ({}) is used more than once	Die ID {} ({}) wird mehrmals verwendet	L'ID {} ({}) est utilisé plusieurs fois	El ID {} ({}) se usa más de una vez
 The ID {} belongs to the device {} in the project	Die ID {} gehört im Projekt zum Betriebsmittel {}	L'ID {} appartient à l'appareil {} dans le projet	El ID {} pertenece al dispositivo {} en el proyecto
@@ -3274,6 +3278,7 @@ The answer of gh cannot be read. A newer version of gh can help	Die Antwort von 
 The answer of the program that has the project open cannot be read: {}	Die Antwort des Programms, das das Projekt geöffnet hat, kann nicht gelesen werden: {}	La réponse du programme qui a ouvert le projet ne peut pas être lue : {}	No se puede leer la respuesta del programa que tiene abierto el proyecto: {}
 The archive contains no project	Das Archiv enthält kein Projekt	L'archive ne contient aucun projet	El archivo comprimido no contiene ningún proyecto
 The archive contains no project folder	Das Archiv enthält keinen Projektordner	L'archive ne contient aucun dossier de projet	El archivo comprimido no contiene ninguna carpeta de proyecto
+The archive has no FluidSIM circuit	Das Archiv hat keinen FluidSIM-Schaltkreis	L'archive ne contient aucun circuit FluidSIM	El archivo comprimido no tiene ningún circuito de FluidSIM
 The archive has no manifest	Das Archiv hat kein Manifest	L'archive n'a pas de manifeste	El archivo comprimido no tiene manifiesto
 The archive holds a file outside its folder: {}	Das Archiv enthält eine Datei außerhalb seines Ordners: {}	L'archive contient un fichier hors de son dossier : {}	El archivo comprimido contiene un archivo fuera de su carpeta: {}
 The archive holds a file that is not part of a parts folder: {}	Das Archiv enthält eine Datei, die nicht zu einem Artikelordner gehört: {}	L'archive contient un fichier qui n'appartient pas à un dossier d'articles : {}	El archivo comprimido contiene un archivo que no pertenece a una carpeta de artículos: {}
@@ -4164,7 +4169,20 @@ XLPE / EPR (90 °C)	VPE / EPR (90 °C)	PR / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Baujahr	Année de construction	Año de fabricación
 Zener diode	Z-Diode	Diode Zener	Diodo Zener
 a TIA Portal export has neither devices nor connections	ein Export des TIA Portals hat weder Betriebsmittel noch Verbindungen	un export de TIA Portal n'a ni appareils ni connexions	una exportación de TIA Portal no tiene dispositivos ni conexiones
+a class that is not known	Eine unbekannte Klasse	Une classe inconnue	Una clase desconocida
+a count that cannot be	Eine unmögliche Anzahl	Un nombre impossible	Un número imposible
+a face with a corner that is not there	Eine Fläche mit einer fehlenden Ecke	Une face avec un sommet manquant	Una cara con un vértice que falta
+a key of {} bytes	Ein Schlüssel mit {} Bytes	Une clé de {} octets	Una clave de {} bytes
+a packed section is damaged	Ein gepackter Abschnitt ist beschädigt	Une section compressée est endommagée	Una sección comprimida está dañada
+a packed section is not a gzip stream: {}	Ein gepackter Abschnitt ist nicht lesbar: {}	Une section compressée est illisible : {}	Una sección comprimida no es legible: {}
+a packed section is too large	Ein gepackter Abschnitt ist zu groß	Une section compressée est trop volumineuse	Una sección comprimida es demasiado grande
 a part file with variants belongs in a parts folder, not in a project	eine Artikeldatei mit Varianten gehört in einen Artikelordner, nicht in ein Projekt	un fichier d'article avec variantes appartient à un dossier d'articles, pas à un projet	un archivo de artículo con variantes pertenece a una carpeta de artículos, no a un proyecto
+a reference to no class at {}	Ein Verweis auf keine Klasse bei {}	Une référence à aucune classe à {}	Una referencia a ninguna clase en {}
+a reference to no object at {}	Ein Verweis auf kein Objekt bei {}	Une référence à aucun objet à {}	Una referencia a ningún objeto en {}
+a table without row ids is not read	Eine Tabelle ohne Zeilennummern wird nicht gelesen	Une table sans numéros de ligne n'est pas lue	Una tabla sin números de fila no se lee
+a text that is too long	Ein zu langer Text	Un texte trop long	Un texto demasiado largo
+a texture without a size	Eine Textur ohne Größe	Une texture sans taille	Una textura sin tamaño
+a value of type {}	Ein Wert der unbekannten Art {}	Une valeur du type inconnu {}	Un valor del tipo desconocido {}
 above	oben	en haut	arriba
 accepted	angenommen	acceptée	aceptada
 accessory whose manufacturer the project does not say	Zubehör, dessen Hersteller das Projekt nicht nennt	accessoire dont le projet n'indique pas le fabricant	accesorio cuyo fabricante no indica el proyecto
@@ -4386,6 +4404,7 @@ exhaust	Entlüftung	échappement	escape
 exploded	Explosionsdarstellung	éclatée	explosionada
 file format version added	Dateiformatversion ergänzt	version du format de fichier ajoutée	versión del formato de archivo añadida
 file that fits several drawings of the project file	Datei, zu der mehrere Zeichnungen der Projektdatei passen	fichier correspondant à plusieurs dessins du fichier de projet	archivo que encaja con varios dibujos del archivo de proyecto
+file whose name is in several folders of the archive, none taken	Datei, deren Name in mehreren Ordnern des Archivs steht, keine übernommen	fichier dont le nom figure dans plusieurs dossiers de l'archive, aucun repris	archivo cuyo nombre está en varias carpetas del archivo comprimido, ninguno tomado
 filled arc of an ellipse, drawn without its filling	gefüllter Ellipsenbogen, ohne Füllung gezeichnet	arc d'ellipse rempli, dessiné sans remplissage	arco de elipse relleno, dibujado sin su relleno
 filter fan {} m³/h	Filterlüfter {} m³/h	ventilateur à filtre {} m³/h	ventilador con filtro {} m³/h
 first values that are no constants of the PLC program	Startwerte, die keine Konstanten des SPS-Programms sind	valeurs initiales qui ne sont pas des constantes du programme API	valores iniciales que no son constantes del programa PLC
@@ -4422,6 +4441,7 @@ green-yellow	grün-gelb	vert-jaune	verde-amarillo
 grey	grau	gris	gris
 ground symbols, one potential for each name	Massesymbole, ein Potenzial je Name	symboles de masse, un potentiel par nom	símbolos de masa, un potencial por nombre
 group with a place of its own	Gruppe mit eigener Lage	groupe avec une position propre	grupo con una posición propia
+groups in groups at byte {}	Zu tief verschachtelte Gruppen bei Byte {}	Groupes trop imbriqués à l'octet {}	Grupos demasiado anidados en el byte {}
 hatched area drawn as a filled one	schraffierte Fläche gefüllt gezeichnet	surface hachurée dessinée comme surface remplie	área rayada dibujada como rellena
 heat exchanger {} W/K	Wärmetauscher {} W/K	échangeur thermique {} W/K	intercambiador de calor {} W/K
 hidden ids added to {} devices	Versteckte IDs wurden {} Geräten hinzugefügt	identifiants cachés ajoutés à {} appareils	identificadores ocultos añadidos a {} aparatos
@@ -4433,6 +4453,8 @@ hidden text	verborgener Text	texte masqué	texto oculto
 high	hoch	haute	alta
 how many cores of its cable carry current is not known, all of them are counted	wie viele Adern des Kabels Strom führen, ist nicht bekannt, alle werden gezählt	le nombre de conducteurs actifs de son câble n'est pas connu, tous sont comptés	no se sabe cuántos hilos de su cable llevan corriente, se cuentan todos
 image	Bild	image	imagen
+image at byte {}: the images of the file unpack to more than {} MB	Bild bei Byte {}: Die Bilder der Datei sind entpackt größer als {} MB	Image à l'octet {} : les images du fichier dépassent {} Mo une fois décompressées	Imagen en el byte {}: las imágenes del archivo superan {} MB al descomprimirlas
+image at byte {}: {}	Bild bei Byte {}: {}	Image à l'octet {} : {}	Imagen en el byte {}: {}
 image that is not readable	Bild nicht lesbar	image illisible	imagen no legible
 image that lies in a file beside the project	Bild in einer Datei neben dem Projekt	image dans un fichier à côté du projet	imagen en un archivo junto al proyecto
 image without readable data	Bild ohne lesbare Daten	image sans données lisibles	imagen sin datos legibles
@@ -4459,6 +4481,8 @@ interruption without a reference, though just one other one has its name; not co
 interruptions of one name in several functions or locations the source does not join: a net for each	gleichnamige Unterbrechungspunkte in mehreren Funktionen oder Orten, die die Quelle nicht verbindet: je ein eigenes Netz	points d'interruption de même nom dans plusieurs fonctions ou emplacements que la source ne relie pas : un réseau pour chacun	puntos de interrupción del mismo nombre en varias funciones o ubicaciones que el origen no une: una red para cada uno
 interruptions of one name in several plants without a connection between them, kept apart	gleichnamige Unterbrechungspunkte in mehreren Anlagen ohne Verbindung dazwischen, getrennt gehalten	points d'interruption de même nom dans plusieurs installations sans connexion entre eux, gardés séparés	puntos de interrupción del mismo nombre en varias instalaciones sin conexión entre ellos, mantenidos separados
 intolerable	unerträglich	intolérable	intolerable
+invalid corner: {}	Ungültige Ecke: {}	Sommet non valable : {}	Vértice no válido: {}
+invalid face: {}	Ungültige Fläche: {}	Face non valable : {}	Cara no válida: {}
 ip (kA)	ip (kA)	ip (kA)	ip (kA)
 is	ist	est	es
 is at least	ist mindestens	est au moins	es al menos
@@ -4468,6 +4492,8 @@ is none of	ist keines von	n'est aucun de	no es ninguno de
 is not	ist nicht	n'est pas	no es
 is not empty	ist nicht leer	n'est pas vide	no está vacío
 is one of	ist eines von	est l'un de	es uno de
+it has neither a table of PLC tags nor a block of SimaticML	Darin ist weder eine Tabelle mit SPS-Variablen noch ein Baustein in SimaticML	Il n'y a ni table de variables API ni bloc SimaticML	No hay ni tabla de variables PLC ni bloque de SimaticML
+it is not a text in UTF-8	Es ist kein Text in UTF-8	Ce n'est pas un texte en UTF-8	No es un texto en UTF-8
 its size cannot be read: write it alone and with its unit, as 14 AWG, 250 kcmil or 2.5 mm²	die Größe ist nicht lesbar: allein und mit Einheit schreiben, wie 14 AWG, 250 kcmil oder 2.5 mm²	sa taille est illisible : l'écrire seule et avec son unité, comme 14 AWG, 250 kcmil ou 2.5 mm²	su tamaño no se puede leer: escríbalo solo y con su unidad, como 14 AWG, 250 kcmil o 2.5 mm²
 ivory	elfenbein	ivoire	marfil
 jumper at a terminal without a number, not made	Brücke an einer Klemme ohne Nummer, nicht gebildet	pont sur une borne sans numéro, non créé	puente en un borne sin número, no creado
@@ -4511,12 +4537,16 @@ linked image	verknüpftes Bild	image liée	imagen vinculada
 list of parts not readable	Artikelliste nicht lesbar	liste d'articles illisible	lista de artículos no legible
 logo of a title block that cannot be drawn	Logo eines Schriftfelds, das nicht gezeichnet werden kann	logo d'un cartouche qui ne peut pas être dessiné	logotipo de un cajetín que no se puede dibujar
 low	niedrig	basse	baja
+manifest.db is missing: not an EPLAN export archive (.epdz)	manifest.db fehlt: kein EPLAN-Exportarchiv (.epdz)	manifest.db manque : pas une archive d'export EPLAN (.epdz)	Falta manifest.db: no es un archivo de exportación de EPLAN (.epdz)
+manifest.db: the column {} is missing	manifest.db: Die Spalte {} fehlt	manifest.db : la colonne {} manque	manifest.db: falta la columna {}
+manifest.db: the table {} is missing	manifest.db: Die Tabelle {} fehlt	manifest.db : la table {} manque	manifest.db: falta la tabla {}
 manufacturer of a part	Hersteller eines Artikels	fabricant d'un article	fabricante de un artículo
 mark of a distance rule that is neither the first at the end nor at the start of a stroke	Marke eines Weglineals, die weder die erste am Ende noch am Anfang eines Hubs ist	repère d'une règle de distance qui n'est ni le premier à la fin ni au début d'une course	marca de una regla de distancia que no es la primera ni al final ni al inicio de una carrera
 mark of a distance rule without a switch of its name	Marke eines Weglineals ohne gleichnamigen Schalter	repère d'une règle de distance sans interrupteur de son nom	marca de una regla de distancia sin interruptor de su nombre
 mark of a pin that stays unconnected, drawn as a cross	Marke eines Anschlusses, der frei bleibt, als Kreuz gezeichnet	marque d'une broche laissée non connectée, dessinée comme une croix	marca de un pin que queda sin conectar, dibujada como una cruz
 markers that share memory in the PLC and do not here	Merker, die sich in der SPS Speicher teilen, hier aber nicht	mémentos partageant de la mémoire dans l'API, mais pas ici	marcas que comparten memoria en el PLC, pero aquí no
 measuring	Mess	mesure	medición
+more data than expected	Mehr Daten als erwartet	Plus de données que prévu	Más datos de lo esperado
 mounting plate of a layout space	Montageplatte eines Bauraums	plaque de montage d'un espace d'implantation	placa de montaje de un espacio de montaje
 mounting rail	Tragschiene	rail de montage	carril de montaje
 name of a connection at several places in different nets, left out	Verbindungsname an mehreren Stellen in verschiedenen Netzen, weggelassen	nom d'une connexion à plusieurs endroits dans des réseaux différents, omis	nombre de una conexión en varios lugares de redes distintas, omitido
@@ -4529,14 +4559,31 @@ net with several names of potentials, none taken over	Netz mit mehreren Potenzia
 net with several potentials, none taken over	Netz mit mehreren Potenzialen, keines übernommen	réseau avec plusieurs potentiels, aucun repris	red con varios potenciales, ninguno tomado
 networks without content in the file	Netzwerke ohne Inhalt in der Datei	réseaux de programme sans contenu dans le fichier	segmentos sin contenido en el archivo
 new	neu	nouvelle	nueva
+no AutomationML export of an EPLAN project	Kein AutomationML-Export eines EPLAN-Projekts	Pas un export AutomationML d'un projet EPLAN	No es una exportación AutomationML de un proyecto de EPLAN
+no EPLAN project in the archive (Function.eod is missing)	Kein EPLAN-Projekt im Archiv (Function.eod fehlt)	Aucun projet EPLAN dans l'archive (Function.eod manque)	Ningún proyecto de EPLAN en el archivo comprimido (falta Function.eod)
+no KiCad schematic	Kein KiCad-Schaltplan	Pas un schéma KiCad	No es un esquema de KiCad
+no QElectroTech project: its root element is <{}>	Kein QElectroTech-Projekt: Das Wurzelelement ist <{}>	Pas un projet QElectroTech : son élément racine est <{}>	No es un proyecto de QElectroTech: su elemento raíz es <{}>
+no WSCAD package in the archive	Kein WSCAD-Paket im Archiv	Aucun paquet WSCAD dans l'archive	Ningún paquete de WSCAD en el archivo comprimido
+no WSCAD project in the archive (Database/WSCAD6.db is missing)	Kein WSCAD-Projekt im Archiv (Database/WSCAD6.db fehlt)	Aucun projet WSCAD dans l'archive (Database/WSCAD6.db manque)	Ningún proyecto de WSCAD en el archivo comprimido (falta Database/WSCAD6.db)
+no WSCAD project: Database/WSCAD6.db is missing	Kein WSCAD-Projekt: Database/WSCAD6.db fehlt	Pas un projet WSCAD : Database/WSCAD6.db manque	No es un proyecto de WSCAD: falta Database/WSCAD6.db
+no count at byte {}	Keine gültige Anzahl bei Byte {}	Pas de nombre valable à l'octet {}	No hay un número válido en el byte {}
+no drawing can be read: {}	Keine Zeichnung ist lesbar: {}	Aucun dessin n'est lisible : {}	Ningún dibujo es legible: {}
+no element of QElectroTech among the files	Kein Element von QElectroTech unter den Dateien	Aucun élément de QElectroTech parmi les fichiers	Ningún elemento de QElectroTech entre los archivos
 no free cable gland	keine freie Kabelverschraubung	aucun presse-étoupe libre	ningún prensaestopas libre
 no header	keine Kopfzeile	pas d'en-tête	sin encabezado
 no list	keine Liste	pas de liste	sin lista
+no pages: not a project of SEE Electrical	Keine Seiten: kein Projekt von SEE Electrical	Pas de pages : pas un projet SEE Electrical	Sin páginas: no es un proyecto de SEE Electrical
 no path through the route network	kein Weg durch das Trassennetz	aucun chemin dans le réseau de cheminement	ningún camino por la red de recorridos
+no table of PLC tags: no sheet has the columns Name and Logical Address	Keine Tabelle mit SPS-Variablen: Kein Blatt hat die Spalten Name und Logical Address	Pas de table de variables API : aucune feuille n'a les colonnes Name et Logical Address	No hay tabla de variables PLC: ninguna hoja tiene las columnas Name y Logical Address
 no wall penetration leads from room to room	kein Wanddurchbruch führt von Raum zu Raum	aucune traversée de mur ne mène d'une salle à l'autre	ningún pasamuros lleva de una sala a otra
 no way through the enclosure	kein Weg durch den Schrank	aucun chemin à travers l'armoire	ningún camino a través del armario
 no way through the installation zones	kein Weg durch die Installationszonen	aucun chemin par les zones d'installation	ningún camino por las zonas de instalación
 normal	normal	normale	normal
+not a WSCAD file	Keine WSCAD-Datei	Pas un fichier WSCAD	No es un archivo de WSCAD
+not a readable archive: {}	Kein lesbares Archiv: {}	Archive illisible : {}	Archivo comprimido no legible: {}
+not an Access database	Keine Access-Datenbank	Pas une base de données Access	No es una base de datos de Access
+not an SQLite database	Keine SQLite-Datenbank	Pas une base de données SQLite	No es una base de datos SQLite
+not an sPlan 8 file	Keine Datei von sPlan 8	Pas un fichier sPlan 8	No es un archivo de sPlan 8
 not in the PLC program	nicht im SPS-Programm	absent du programme API	no está en el programa PLC
 not in the panel layout	nicht im Schaltschrankaufbau	pas dans l'implantation	no está en el montaje del armario
 not in the same line-up or room	nicht in derselben Anreihung oder demselben Raum	pas dans la même juxtaposition ni la même salle	no está en la misma alineación ni en la misma sala
@@ -4549,6 +4596,7 @@ object behind the end of the file, which was not saved whole	Objekt hinter dem E
 object of a drawing that cannot be shown	Zeichnungsobjekt, das nicht dargestellt werden kann	objet d'un dessin qui ne peut pas être affiché	objeto de un dibujo que no se puede mostrar
 object whose symbol the file does not have	Objekt, dessen Symbol die Datei nicht hat	objet dont le fichier n'a pas le symbole	objeto cuyo símbolo no tiene el archivo
 object without a fluid or electrical connection point	Objekt ohne Fluid- oder Elektroanschluss	objet sans point de connexion fluidique ou électrique	objeto sin punto de conexión fluídico o eléctrico
+objects nested too deep at {}	Zu tief verschachtelte Objekte bei {}	Des objets trop imbriqués à {}	Objetos demasiado anidados en {}
 olive	oliv	olive	oliva
 on page {}	auf Seite {}	sur la page {}	en la página {}
 on the door	auf der Tür	sur la porte	en la puerta
@@ -4658,12 +4706,17 @@ second row of a device: its type and quantity are those of the bill of the sourc
 second row of a device: the bill of the source has its type, without a quantity	zweite Zeile eines Betriebsmittels: Die Stückliste der Quelle hat seinen Typ ohne Menge	deuxième ligne d'un appareil : la nomenclature de la source a son type, sans quantité	segunda fila de un dispositivo: la lista de materiales del origen tiene su tipo, sin cantidad
 section at {} = {} mm	Schnitt bei {} = {} mm	coupe à {} = {} mm	corte en {} = {} mm
 section {}	Abschnitt {}	section {}	sección {}
+section {} reaches beyond the end of the file	Abschnitt {} reicht über das Ende der Datei hinaus	La section {} dépasse la fin du fichier	La sección {} sobrepasa el final del archivo
 segment {} of the harness {}	Segment {} des Kabelbaums {}	segment {} du faisceau {}	segmento {} del mazo {}
+several EPLAN projects in the archive ({}): one for each file	Mehrere EPLAN-Projekte im Archiv ({}): je Datei nur eines	Plusieurs projets EPLAN dans l'archive ({}) : un seul par fichier	Varios proyectos de EPLAN en el archivo comprimido ({}): uno por archivo
+several WSCAD projects in the archive; import them one by one	Mehrere WSCAD-Projekte im Archiv; bitte einzeln importieren	Plusieurs projets WSCAD dans l'archive ; importez-les un par un	Varios proyectos de WSCAD en el archivo comprimido; impórtelos uno por uno
 several cables of one name: the later ones numbered	mehrere Kabel gleichen Namens: die späteren nummeriert	plusieurs câbles de même nom : les suivants numérotés	varios cables del mismo nombre: los posteriores numerados
 several cables of one tag	mehrere Kabel mit demselben Kennzeichen	plusieurs câbles de même repère	varios cables con la misma designación
 several conductors of a cable with one name, kept apart as name, name#2 …	mehrere gleichnamige Adern eines Kabels, als Name, Name#2 … getrennt	plusieurs conducteurs d'un câble de même nom, distingués par nom, nom#2 …	varios conductores de un cable con el mismo nombre, separados como nombre, nombre#2 …
 several different numbers at one wire	mehrere verschiedene Nummern an einer Leitung	plusieurs numéros différents sur un fil	varios números distintos en un hilo
 several lists of parts in the package	mehrere Artikellisten im Paket	plusieurs listes d'articles dans le paquet	varias listas de artículos en el paquete
+several project backups in the archive ({}): one for each file	Mehrere Projektsicherungen im Archiv ({}): je Datei nur eine	Plusieurs sauvegardes de projet dans l'archive ({}) : une seule par fichier	Varias copias de seguridad de proyecto en el archivo comprimido ({}): una por archivo
+several project exports in the archive ({}): one for each file	Mehrere Projektexporte im Archiv ({}): je Datei nur einer	Plusieurs exports de projet dans l'archive ({}) : un seul par fichier	Varias exportaciones de proyecto en el archivo comprimido ({}): una por archivo
 several project files: order and descriptions of the pages are those of the first	mehrere Projektdateien: Reihenfolge und Beschreibungen der Seiten stammen aus der ersten	plusieurs fichiers de projet : l'ordre et les descriptions des pages sont ceux du premier	varios archivos de proyecto: el orden y las descripciones de las páginas son los del primero
 several steps at a transition without a double line	mehrere Schritte an einer Transition ohne Doppellinie	plusieurs étapes à une transition sans ligne double	varias etapas en una transición sin línea doble
 several tables on a folio: the first kept	mehrere Tabellen auf einem Folio: die erste bleibt	plusieurs tableaux sur un folio : le premier est conservé	varias tablas en un folio: se conserva la primera
@@ -4760,14 +4813,36 @@ text with a property the source does not show	Text mit einer Eigenschaft, die di
 text with a symbolic address whose format is not known	Text mit einer symbolischen Adresse unbekannten Formats	texte avec une adresse symbolique de format inconnu	texto con una dirección simbólica de formato desconocido
 text with a value of the main function that the source does not show	Text mit einem Wert der Hauptfunktion, den die Quelle nicht zeigt	texte avec une valeur de la fonction principale que la source n'affiche pas	texto con un valor de la función principal que el origen no muestra
 text with the names of several connection points	Text mit den Namen mehrerer Anschlüsse	texte avec les noms de plusieurs points de connexion	texto con los nombres de varios puntos de conexión
+the AutomationML export has no devices	Der AutomationML-Export hat keine Betriebsmittel	L'export AutomationML n'a pas d'appareils	La exportación AutomationML no tiene dispositivos
 the PLC program has an error	das SPS-Programm hat einen Fehler	le programme API contient une erreur	el programa PLC tiene un error
+the archive has no table of PLC tags and no block of SimaticML; {}: {}	Das Archiv hat keine Tabelle mit SPS-Variablen und keinen Baustein in SimaticML; {}: {}	L'archive n'a ni table de variables API ni bloc SimaticML ; {} : {}	El archivo comprimido no tiene tabla de variables PLC ni bloque de SimaticML; {}: {}
+the archive has several EPLAN exports: import them one by one	Das Archiv hat mehrere EPLAN-Exporte: bitte einzeln importieren	L'archive contient plusieurs exports EPLAN : importez-les un par un	El archivo comprimido tiene varias exportaciones de EPLAN: impórtelas una por una
+the archive holds no drawing (.dwg)	Das Archiv enthält keine Zeichnung (.dwg)	L'archive ne contient aucun dessin (.dwg)	El archivo comprimido no contiene ningún dibujo (.dwg)
+the archive holds no project.xml	Das Archiv enthält keine project.xml	L'archive ne contient pas de project.xml	El archivo comprimido no contiene project.xml
+the archive is empty	Das Archiv ist leer	L'archive est vide	El archivo comprimido está vacío
+the archive is too large	Das Archiv ist zu groß	L'archive est trop volumineuse	El archivo comprimido es demasiado grande
+the archive lacks {}	Im Archiv fehlt {}	Il manque {} dans l'archive	En el archivo comprimido falta {}
+the backup is not complete: {} is missing	Die Sicherung ist nicht vollständig: {} fehlt	La sauvegarde est incomplète : {} manque	La copia de seguridad está incompleta: falta {}
+the backup is not complete: {} of {} bytes; put all of its parts (.000.zw1, .001.zw1 …) into one ZIP file	Die Sicherung ist nicht vollständig: {} von {} Bytes; alle Teile (.000.zw1, .001.zw1 …) in eine ZIP-Datei legen	La sauvegarde est incomplète : {} octets sur {} ; mettez toutes ses parties (.000.zw1, .001.zw1 …) dans un seul fichier ZIP	La copia de seguridad está incompleta: {} de {} bytes; ponga todas sus partes (.000.zw1, .001.zw1 …) en un solo archivo ZIP
 the catalog cannot be read: {}	der Katalog kann nicht gelesen werden: {}	le catalogue ne peut pas être lu : {}	no se puede leer el catálogo: {}
+the content is not UTF-8: {}	Der Inhalt ist kein UTF-8: {}	Le contenu n'est pas en UTF-8 : {}	El contenido no está en UTF-8: {}
+the content is too short	Der Inhalt ist zu kurz	Le contenu est trop court	El contenido es demasiado corto
+the data ends too early	Die Daten enden zu früh	Les données se terminent trop tôt	Los datos terminan demasiado pronto
+the database is damaged	Die Datenbank ist beschädigt	La base de données est endommagée	La base de datos está dañada
+the database is damaged: it has no page {}	Die Datenbank ist beschädigt: Seite {} fehlt	La base de données est endommagée : la page {} manque	La base de datos está dañada: falta la página {}
+the database is damaged: page {} does not define a table	Die Datenbank ist beschädigt: Seite {} beschreibt keine Tabelle	La base de données est endommagée : la page {} ne définit pas de table	La base de datos está dañada: la página {} no define una tabla
+the database is damaged: the table of page {} is not readable	Die Datenbank ist beschädigt: Die Tabelle von Seite {} ist nicht lesbar	La base de données est endommagée : la table de la page {} est illisible	La base de datos está dañada: la tabla de la página {} no es legible
+the database is not in UTF-8	Die Datenbank ist nicht in UTF-8	La base de données n'est pas en UTF-8	La base de datos no está en UTF-8
 the file belongs to no part (a part file of the same name, or the folder of its files)	die Datei gehört zu keinem Artikel (einer Artikeldatei gleichen Namens oder dem Ordner ihrer Dateien)	le fichier n'appartient à aucun article (un fichier d'article du même nom ou le dossier de ses fichiers)	el archivo no pertenece a ningún artículo (un archivo de artículo del mismo nombre o la carpeta de sus archivos)
 the file cannot be read: {}	die Datei kann nicht gelesen werden: {}	le fichier ne peut pas être lu : {}	no se puede leer el archivo: {}
+the file ends at byte {}	Die Datei endet bei Byte {}	Le fichier se termine à l'octet {}	El archivo termina en el byte {}
+the file ends too early	Die Datei endet zu früh	Le fichier se termine trop tôt	El archivo termina demasiado pronto
+the file has no content	Die Datei hat keinen Inhalt	Le fichier n'a pas de contenu	El archivo no tiene contenido
 the file holds a part but has the name of the 3D model of the part beside it	die Datei enthält einen Artikel, hat aber den Namen des 3D-Modells des Artikels daneben	le fichier contient un article mais porte le nom du modèle 3D de l'article à côté	el archivo contiene un artículo pero tiene el nombre del modelo 3D del artículo de al lado
 the file holds no part	die Datei enthält keinen Artikel	le fichier ne contient aucun article	el archivo no contiene ningún artículo
 the file holds the variant ID {} twice	die Datei enthält die Varianten-ID {} zweimal	le fichier contient deux fois l'ID de variante {}	el archivo contiene dos veces la ID de variante {}
 the file is no 3D model: {}	die Datei ist kein 3D-Modell: {}	le fichier n'est pas un modèle 3D : {}	el archivo no es un modelo 3D: {}
+the file is no EPLAN project export	Die Datei ist kein EPLAN-Projektexport	Le fichier n'est pas un export de projet EPLAN	El archivo no es una exportación de proyecto de EPLAN
 the file is not read	die Datei wird nicht gelesen	le fichier n'est pas lu	el archivo no se lee
 the file is not written as a project writes it (one property per line)	die Datei ist nicht so geschrieben, wie ein Projekt sie schreibt (eine Eigenschaft pro Zeile)	le fichier n'est pas écrit comme un projet l'écrit (une propriété par ligne)	el archivo no está escrito como lo escribe un proyecto (una propiedad por línea)
 the file of the part '{}' is {}	die Datei des Artikels '{}' ist {}	le fichier de l'article '{}' est {}	el archivo del artículo '{}' es {}
@@ -4775,15 +4850,22 @@ the file of the part '{}' would have the name of a 3D model ({})	die Datei des A
 the file of the part would have the name of a 3D model: {}	die Datei des Artikels hätte den Namen eines 3D-Modells: {}	le fichier de l'article porterait le nom d'un modèle 3D : {}	el archivo del artículo tendría el nombre de un modelo 3D: {}
 the file {} of the operation journal cannot be read: {}	die Datei {} des Operationsjournals kann nicht gelesen werden: {}	le fichier {} du journal des transactions ne peut pas être lu : {}	no se puede leer el archivo {} del diario de operaciones: {}
 the file {} of the part '{}' is not in its folder {} of the parts folder	die Datei {} des Artikels '{}' liegt nicht in seinem Ordner {} des Artikelordners	le fichier {} de l'article '{}' n'est pas dans son dossier {} du dossier d'articles	el archivo {} del artículo '{}' no está en su carpeta {} de la carpeta de artículos
+the first part is not a 7-Zip archive	Der erste Teil ist kein 7-Zip-Archiv	La première partie n'est pas une archive 7-Zip	La primera parte no es un archivo 7-Zip
 the insulation is not suitable for the ambient temperature	die Isolierung ist für die Umgebungstemperatur nicht geeignet	l'isolant ne convient pas à la température ambiante	el aislamiento no es adecuado para la temperatura ambiente
+the page has no content	Die Seite hat keinen Inhalt	La page n'a pas de contenu	La página no tiene contenido
 the part '{}' cannot be written	der Artikel '{}' kann nicht geschrieben werden	l'article '{}' ne peut pas être écrit	el artículo '{}' no se puede escribir
 the part file names a file of the folder: the files of a part are found by its folder	die Artikeldatei nennt eine Datei des Ordners: die Dateien eines Artikels werden über seinen Ordner gefunden	le fichier d'article nomme un fichier du dossier : les fichiers d'un article sont trouvés par son dossier	el archivo del artículo nombra un archivo de la carpeta: los archivos de un artículo se encuentran por su carpeta
 the parts '{}' and '{}' would have the same file {}	die Artikel '{}' und '{}' hätten dieselbe Datei {}	les articles '{}' et '{}' auraient le même fichier {}	los artículos '{}' y '{}' tendrían el mismo archivo {}
 the picture of the part '{}' is no base64	das Bild des Artikels '{}' ist kein Base64	l'image de l'article '{}' n'est pas en base64	la imagen del artículo '{}' no está en base64
 the picture of the part is no base64	das Bild des Artikels ist kein Base64	l'image de l'article n'est pas en base64	la imagen del artículo no está en base64
 the picture or the 3D model is in the part file: it belongs in a file beside it	das Bild oder das 3D-Modell steht in der Artikeldatei: es gehört in eine Datei daneben	l'image ou le modèle 3D est dans le fichier de l'article : il doit être dans un fichier à côté	la imagen o el modelo 3D está en el archivo del artículo: debe estar en un archivo al lado
+the project export is not complete: {} has no end	Der Projektexport ist nicht vollständig: {} hat kein Ende	L'export de projet est incomplet : {} n'a pas de fin	La exportación del proyecto está incompleta: {} no tiene fin
+the project export is not readable: too many elements in each other	Der Projektexport ist nicht lesbar: zu tief verschachtelt	L'export de projet est illisible : trop d'éléments imbriqués	La exportación del proyecto no es legible: demasiados elementos anidados
+the project export is not text in UTF-8	Der Projektexport ist kein Text in UTF-8	L'export de projet n'est pas un texte en UTF-8	La exportación del proyecto no es un texto en UTF-8
+the project holds no folio	Das Projekt enthält keine Seite	Le projet ne contient aucun folio	El proyecto no contiene ninguna página
 the sizing table has no value for this size, material, installation or temperature	die Bemessungstabelle hat keinen Wert für diese Größe, dieses Material, diese Verlegung oder Temperatur	la table de dimensionnement n'a pas de valeur pour cette section, ce matériau, cette pose ou cette température	la tabla de dimensionado no tiene valor para este tamaño, material, instalación o temperatura
 the sizing tables the project names are not in this version	die im Projekt genannten Bemessungstabellen fehlen in dieser Version	les tables de dimensionnement nommées par le projet ne sont pas dans cette version	las tablas de dimensionado que nombra el proyecto no están en esta versión
+the symbol libraries (.sdb) have to be in one folder of the archive	Die Symbolbibliotheken (.sdb) müssen in einem Ordner des Archivs liegen	Les bibliothèques de symboles (.sdb) doivent être dans un seul dossier de l'archive	Las bibliotecas de símbolos (.sdb) deben estar en una sola carpeta del archivo comprimido
 the table of PLC tags as texts on sheets; the tags are variables of the PLC program	die Tabelle der SPS-Variablen als Texte auf Blättern; die Variablen stehen im SPS-Programm	la table des variables API en textes sur des feuilles ; les variables sont celles du programme API	la tabla de variables PLC como textos en hojas; las variables están en el programa PLC
 the variant {} of the file cannot be read: {}	die Variante {} der Datei kann nicht gelesen werden: {}	la variante {} du fichier ne peut pas être lue : {}	la variante {} del archivo no se puede leer: {}
 through cable passages into the neighbouring enclosure	durch Kabeldurchführungen in den Nachbarschrank	par des passages de câbles vers l'armoire voisine	a través de pasos de cables al armario vecino
@@ -4797,6 +4879,7 @@ turquoise	türkis	turquoise	turquesa
 two cables of one tag: one cable, its cores used twice	zwei Kabel mit demselben Kennzeichen: ein Kabel, seine Adern doppelt belegt	deux câbles de même repère : un seul câble, ses âmes utilisées deux fois	dos cables con la misma designación: un solo cable, sus núcleos usados dos veces
 type in the bill of the source only, at no device of the project: not in the bill of materials	Typ nur in der Stückliste der Quelle, an keinem Betriebsmittel des Projekts: nicht in der Stückliste	type présent seulement dans la nomenclature de la source, sur aucun appareil du projet : absent de la nomenclature	tipo solo en la lista de materiales del origen, en ningún dispositivo del proyecto: no está en la lista de materiales
 type twice with different data: the first is taken	Typ zweimal mit verschiedenen Daten: der erste gilt	type présent deux fois avec des données différentes : le premier est retenu	tipo dos veces con datos distintos: se toma el primero
+unknown kind {} of object at byte {}	Unbekannte Objektart {} bei Byte {}	Type d'objet {} inconnu à l'octet {}	Tipo de objeto {} desconocido en el byte {}
 unknown row {}	unbekannte Zeile {}	ligne inconnue {}	fila desconocida {}
 unlimited	unbegrenzt	illimité	ilimitado
 used: colour of the wire or core	belegt: Farbe der Ader oder Kabelader	utilisée : couleur du fil ou du conducteur	usado: color del cable o conductor
@@ -4804,6 +4887,7 @@ values for the simulation of FluidSIM without a property in the project, kept wi
 variables of the block of a type the PLC program does not have	Bausteinvariablen eines Typs, den das SPS-Programm nicht kennt	variables du bloc d'un type que le programme API n'a pas	variables del bloque de un tipo que el programa PLC no tiene
 variables without a type in the file; it is taken from their use	Variablen ohne Typ in der Datei; er ergibt sich aus ihrer Verwendung	variables sans type dans le fichier ; il est déduit de leur utilisation	variables sin tipo en el archivo; se toma de su uso
 variant of a part	Variante eines Artikels	variante d'un article	variante de un artículo
+version {} is not known	Version {} ist nicht bekannt	La version {} n'est pas connue	La versión {} no es conocida
 via cable ducts	über Kabelkanäle	par les goulottes	por las canaletas
 view of a device with several types in place of a part number	Ansicht eines Betriebsmittels mit mehreren Typen statt einer Artikelnummer	vue d'un appareil avec plusieurs types au lieu d'une référence d'article	vista de un dispositivo con varios tipos en lugar de un número de artículo
 violet	violett	violet	violeta

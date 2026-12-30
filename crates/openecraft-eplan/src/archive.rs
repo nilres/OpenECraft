@@ -1,5 +1,6 @@
 //! The files of a project: a backup (`.zw1`, 7-Zip) or a ZIP archive of the project folder.
 
+use openecraft_i18n::{tr, tr_fmt};
 use crate::eod::Table;
 use crate::pxf::{self, Export};
 use sevenz_rust2::{ArchiveReader, Password};
@@ -27,7 +28,7 @@ impl Files {
 
     fn read_with_limit(bytes: &[u8], limit: u64) -> Result<Files, String> {
         if bytes.starts_with(b"PK\x03\x04") {
-            let files = openecraft_core::zip::read_zip(bytes).map_err(|e| format!("not a readable archive: {e}"))?;
+            let files = openecraft_core::zip::read_zip(bytes).map_err(|e| tr_fmt!("not a readable archive: {}", e))?;
             let files: Vec<_> = files.into_iter().filter(|(name, _)| !name.ends_with(['/', '\\'])).collect();
             let whole = match parts(&files)? {
                 Some(whole) => Some(whole),
@@ -39,13 +40,13 @@ impl Files {
             };
         }
         if let Some(length) = stated_length(bytes).filter(|&l| l > bytes.len() as u64) {
-            return Err(format!("the backup is not complete: {} of {length} bytes; put all of its parts (.000.zw1, .001.zw1 …) into one ZIP file", bytes.len()));
+            return Err(tr_fmt!("the backup is not complete: {} of {} bytes; put all of its parts (.000.zw1, .001.zw1 …) into one ZIP file", bytes.len(), length));
         }
-        let mut reader = ArchiveReader::new(Cursor::new(bytes), Password::empty()).map_err(|e| format!("not a readable archive: {e}"))?;
+        let mut reader = ArchiveReader::new(Cursor::new(bytes), Password::empty()).map_err(|e| tr_fmt!("not a readable archive: {}", e))?;
         let files = &reader.archive().files;
         // The sizes the archive states, before anything is unpacked.
         if files.len() > MAX_FILES || files.iter().try_fold(0u64, |sum, f| sum.checked_add(f.size())).is_none_or(|sum| sum > limit) {
-            return Err("the archive is too large".into());
+            return Err(tr("the archive is too large").into());
         }
         let (mut out, mut left) = (Vec::new(), limit);
         reader
@@ -56,13 +57,13 @@ impl Files {
                 let mut content = Vec::new();
                 let n = data.take(left + 1).read_to_end(&mut content)? as u64;
                 if n > left {
-                    return Err(std::io::Error::other("the archive is too large").into());
+                    return Err(std::io::Error::other(tr("the archive is too large")).into());
                 }
                 left -= n;
                 out.push((entry.name().to_string(), content));
                 Ok(true)
             })
-            .map_err(|e| format!("not a readable archive: {e}"))?;
+            .map_err(|e| tr_fmt!("not a readable archive: {}", e))?;
         Ok(out.into_iter().collect())
     }
 
@@ -73,12 +74,12 @@ impl Files {
             return Ok(self);
         }
         let [path] = exports[..] else {
-            return Err(format!("several project exports in the archive ({}): one for each file", exports.iter().map(|p| p.as_str()).collect::<Vec<_>>().join(", ")));
+            return Err(tr_fmt!("several project exports in the archive ({}): one for each file", exports.iter().map(|p| p.as_str()).collect::<Vec<_>>().join(", ")));
         };
         let folders: BTreeSet<String> = self.paths().filter_map(|p| p.strip_suffix("/variant.eod")?.strip_suffix(".sdb")).map(|p| p.rfind('/').map_or("", |i| &p[..=i]).to_string()).collect();
         let mut folders = folders.into_iter();
         let (Some(folder), None) = (folders.next(), folders.next()) else {
-            return Err("the symbol libraries (.sdb) have to be in one folder of the archive".into());
+            return Err(tr("the symbol libraries (.sdb) have to be in one folder of the archive").into());
         };
         let export = pxf::read(&self.all[path])?;
         self.export = Some((folder, export));
@@ -130,7 +131,7 @@ impl Files {
                 return Ok(folder);
             }
         }
-        if folders.is_empty() { Err("no EPLAN project in the archive (Function.eod is missing)".into()) } else { Err(format!("several EPLAN projects in the archive ({}): one for each file", folders.iter().map(|f| of(f)).collect::<Vec<_>>().join(", "))) }
+        if folders.is_empty() { Err(tr("no EPLAN project in the archive (Function.eod is missing)").into()) } else { Err(tr_fmt!("several EPLAN projects in the archive ({}): one for each file", folders.iter().map(|f| of(f)).collect::<Vec<_>>().join(", "))) }
     }
 }
 
@@ -158,7 +159,7 @@ fn backup(files: &[(String, Vec<u8>)]) -> Result<Option<Vec<u8>>, String> {
     match backups[..] {
         [] => Ok(None),
         [(_, data)] => Ok(Some(data.clone())),
-        _ => Err(format!("several project backups in the archive ({}): one for each file", backups.iter().map(|(path, _)| path.as_str()).collect::<Vec<_>>().join(", "))),
+        _ => Err(tr_fmt!("several project backups in the archive ({}): one for each file", backups.iter().map(|(path, _)| path.as_str()).collect::<Vec<_>>().join(", "))),
     }
 }
 
@@ -172,8 +173,8 @@ fn parts(files: &[(String, Vec<u8>)]) -> Result<Option<Vec<u8>>, String> {
         parts.insert(number, data);
     }
     let Some(name) = names.pop_first().filter(|_| names.is_empty()) else { return Ok(None) };
-    let missing = |number: usize| format!("the backup is not complete: {name}.{number:03}.zw1 is missing");
-    let length = stated_length(parts.get(&0).ok_or_else(|| missing(0))?).ok_or("the first part is not a 7-Zip archive")?;
+    let missing = |number: usize| tr_fmt!("the backup is not complete: {} is missing", format!("{name}.{number:03}.zw1"));
+    let length = stated_length(parts.get(&0).ok_or_else(|| missing(0))?).ok_or(tr("the first part is not a 7-Zip archive"))?;
     let mut whole = Vec::new();
     for number in 0.. {
         if number > 0 && whole.len() as u64 >= length {

@@ -225,8 +225,36 @@ pub fn clean_entity_text(s: &str) -> String {
     clean_codes(s, true)
 }
 
+/// Whether the codes of a paragraph follow: indents, tabs, alignment and spacing up to a `;`.
+fn is_paragraph(chars: &[char]) -> bool {
+    let end = chars.iter().position(|c| !matches!(c, 'x' | 'q' | 'i' | 'l' | 'r' | 't' | 'c' | 'j' | 'd' | 's' | 'b' | 'a' | 'e' | 'm' | 'z' | '0'..='9' | '-' | '.' | ',' | '*'));
+    end.is_some_and(|i| i > 0 && chars[i] == ';')
+}
+
+/// `%%c`, `%%d` and `%%p` as their signs, `%%%` as a percent sign.
+pub fn signs(text: &str) -> String {
+    let (mut out, mut rest) = (String::new(), text);
+    while let Some((before, after)) = rest.split_once("%%") {
+        out.push_str(before);
+        let sign = match after.as_bytes().first().map(u8::to_ascii_lowercase) {
+            Some(b'c') => 'Ø',
+            Some(b'd') => '°',
+            Some(b'p') => '±',
+            Some(b'%') => '%',
+            _ => {
+                out.push_str("%%");
+                rest = after;
+                continue;
+            }
+        };
+        out.push(sign);
+        rest = &after[1..];
+    }
+    out + rest
+}
+
 fn clean_codes(s: &str, entity: bool) -> String {
-    let s = s.replace("%%c", "Ø").replace("%%C", "Ø").replace("%%d", "°").replace("%%D", "°").replace("%%p", "±").replace("%%P", "±");
+    let s = signs(s);
     let chars: Vec<char> = s.chars().collect();
     let mut out = String::new();
     let mut i = 0;
@@ -236,7 +264,12 @@ fn clean_codes(s: &str, entity: bool) -> String {
             '\\' if i + 1 < chars.len() => {
                 let c = chars[i + 1];
                 match c {
-                    'P' | 'p' => {
+                    'P' | 'N' => {
+                        out.push('\n');
+                        i += 2;
+                    }
+                    // `\pi2,l4;` is the form of a paragraph, a lone `\p` a line break.
+                    'p' if !is_paragraph(&chars[i + 2..]) => {
                         out.push('\n');
                         i += 2;
                     }
@@ -259,6 +292,19 @@ fn clean_codes(s: &str, entity: bool) -> String {
                     '\\' | '{' | '}' => {
                         out.push(c);
                         i += 2;
+                    }
+                    '~' => {
+                        out.push('\u{a0}');
+                        i += 2;
+                    }
+                    // A stacked text: the parts of a fraction or the limits of a tolerance.
+                    'S' if !entity => {
+                        i += 2;
+                        while i < chars.len() && chars[i] != ';' {
+                            out.push(if matches!(chars[i], '#' | '^') { '/' } else { chars[i] });
+                            i += 1;
+                        }
+                        i += 1;
                     }
                     // Formatting codes up to the next ';' (font, height, colour, …),
                     // single-letter switches (\L \l \O \o \K \k) without one.

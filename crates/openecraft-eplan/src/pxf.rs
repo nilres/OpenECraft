@@ -8,6 +8,7 @@
 #[cfg(test)]
 mod tests;
 
+use openecraft_i18n::{tr, tr_fmt};
 use crate::eod::{self, Kind, Kinds, Prop, Record, Table, Value};
 use crate::graphics;
 use crate::symbols;
@@ -144,7 +145,7 @@ enum Open<'a> {
 
 /// Reads an export.
 pub fn read(bytes: &[u8]) -> Result<Export, String> {
-    let text = std::str::from_utf8(bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes)).map_err(|_| "the project export is not text in UTF-8")?;
+    let text = std::str::from_utf8(bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes)).map_err(|_| tr("the project export is not text in UTF-8"))?;
     let mut kinds = eod::usual_kinds();
     kinds.extend(symbols::drawing_kinds().into_iter().chain(graphics::kinds()).chain(graphics::LAYER_KINDS));
     let mut out = Export::default();
@@ -200,16 +201,16 @@ pub fn read(bytes: &[u8]) -> Result<Export, String> {
         if tag.empty {
             out.close(element, &mut open);
         } else if open.len() >= DEPTH {
-            return Err("the project export is not readable: too many elements in each other".into());
+            return Err(tr("the project export is not readable: too many elements in each other").into());
         } else {
             open.push(element);
         }
     }
     if !is_export {
-        return Err("the file is no EPLAN project export".into());
+        return Err(tr("the file is no EPLAN project export").into());
     }
     match open.iter().rev().find_map(|o| if let Open::Other(name) = o { Some(name) } else { None }) {
-        Some(name) => Err(format!("the project export is not complete: {name} has no end")),
+        Some(name) => Err(tr_fmt!("the project export is not complete: {} has no end", name)),
         None => Ok(out),
     }
 }

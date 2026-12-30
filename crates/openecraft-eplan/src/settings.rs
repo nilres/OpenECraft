@@ -13,19 +13,9 @@ const VALUE: [u8; 2] = [0xE4, 0xFF];
 const TEXT: [u8; 2] = [0xF2, 0xFF];
 const TEXT_EMPTY: [u8; 2] = [0xF3, 0xFF];
 const DEFAULT: [u8; 2] = [0xE7, 0xFF];
-const SET: [u8; 2] = [0xE6, 0xFF];
 const NUMBER: [u8; 2] = [0xF0, 0xFF];
-const INTEGER: [u8; 2] = [0xEA, 0xFF];
 /// Levels of names, at most.
 const LEVELS: usize = 32;
-
-/// Whether and how deep assemblies of parts are taken apart in the parts list.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Assemblies {
-    /// `None`: the project does not tell.
-    pub apart: Option<bool>,
-    pub level: Option<u32>,
-}
 
 fn find(data: &[u8], what: &[u8], from: usize) -> Option<usize> {
     data.get(from..)?.windows(what.len()).position(|w| w == what).map(|i| from + i)
@@ -121,35 +111,4 @@ pub fn language(settings: &BTreeMap<String, String>) -> Option<String> {
     settings.get("TRANSLATEGUI.DISPLAYED_LANGUAGES")?.split(';').map(str::trim).find(|t| ok(t)).map(String::from)
 }
 
-/// The setting of the parts list.
-pub fn assemblies(files: &Files, folder: &str, settings: &BTreeMap<String, String>) -> Assemblies {
-    let Some(data) = files.get(&format!("{folder}{PATH}")) else { return Assemblies::default() };
-    if find(data, &START, 0).is_some() {
-        let apart = settings.get("PartsListGui.DissectAssemblies").and_then(|v| match v.as_str() {
-            "0" => Some(false),
-            "1" => Some(true),
-            _ => None,
-        });
-        let level = settings.get("PartsListGui.DissectAssembliesLevel").and_then(|v| v.parse().ok());
-        return Assemblies { apart, level: level.filter(|_| apart.is_some()) };
-    }
-    // The first setting of this name is that of the parts list, the others belong to its forms.
-    let value = |name: &[u8]| {
-        let mut from = 0;
-        while let Some(at) = find(data, name, from) {
-            let k = at + name.len();
-            if data[k..].starts_with(&VALUE) {
-                return data.get(k + 6..);
-            }
-            from = at + 1;
-        }
-        None
-    };
-    let apart = value(b"DissectAssemblies\0").and_then(|v| match v {
-        [a, b, c @ (b'0' | b'1'), ..] if [*a, *b] == SET => Some(*c == b'1'),
-        [a, b, ..] if [*a, *b] == DEFAULT => Some(text(v, 2) == "1"),
-        _ => None,
-    });
-    let level = value(b"DissectAssembliesLevel\0").filter(|v| v.starts_with(&INTEGER)).and_then(|v| Some(u32::from_le_bytes(v.get(2..6)?.try_into().ok()?)));
-    Assemblies { apart, level }
-}
+

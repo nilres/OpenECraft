@@ -4,6 +4,7 @@
 //! nothing: a device or a terminal in several circuits gets the name of its file as the location, the potentials of
 //! these circuits too.
 
+use openecraft_i18n::tr;
 use openecraft_import::sort::natural;
 use crate::file;
 use crate::source::{circuit, Shared};
@@ -52,7 +53,7 @@ fn circuits(roots: &[(String, Element)], name: &str, mut unread: Vec<String>) ->
         }
     }
     if read.is_empty() {
-        return Err(unread.first().cloned().unwrap_or("The archive has no FluidSIM circuit".into()));
+        return Err(unread.first().cloned().unwrap_or(tr("The archive has no FluidSIM circuit").into()));
     }
     let mut devices: BTreeMap<String, BTreeSet<usize>> = BTreeMap::new();
     let mut terminals: BTreeMap<(String, String), BTreeSet<usize>> = BTreeMap::new();

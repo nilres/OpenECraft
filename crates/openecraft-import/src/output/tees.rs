@@ -4,7 +4,7 @@
 //! of a sheet from that. For each group of junctions that hang together the variants are looked for with which exactly
 //! the connections of the source come out. A group without such variants keeps the usual one.
 
-use super::junctions::{direction, opposite, DIRECTIONS};
+use super::junctions::direction;
 use crate::union::Union;
 use super::path::inside;
 use super::{key, mm, At, Writer};
@@ -21,38 +21,6 @@ type Pair = (usize, usize);
 
 fn pair(a: usize, b: usize) -> Pair {
     (a.min(b), a.max(b))
-}
-
-/// The arms beside the stem.
-fn sides(stem: TeeDir) -> (TeeDir, TeeDir) {
-    match stem {
-        TeeDir::Up | TeeDir::Down => (TeeDir::Left, TeeDir::Right),
-        TeeDir::Left | TeeDir::Right => (TeeDir::Up, TeeDir::Down),
-    }
-}
-
-fn arms(j: &Junction) -> Vec<TeeDir> {
-    if j.kind == JunctionKind::Tee {
-        let (a, b) = sides(j.dir);
-        return vec![j.dir, a, b];
-    }
-    vec![TeeDir::Up, TeeDir::Down, TeeDir::Left, TeeDir::Right]
-}
-
-/// The arms a junction joins, from one to the other.
-fn links(j: &Junction, variant: u8) -> Vec<(TeeDir, TeeDir)> {
-    if j.kind == JunctionKind::Tee {
-        let (stem, (a, b)) = (j.dir, sides(j.dir));
-        return match variant {
-            1 => vec![(a, b), (a, stem)],
-            2 => vec![(b, a), (b, stem)],
-            4 => vec![(stem, b), (stem, a)],
-            _ => vec![(stem, a), (stem, b)],
-        };
-    }
-    let line = if matches!(j.dir, TeeDir::Up | TeeDir::Down) { TeeDir::Up } else { TeeDir::Left };
-    let (other, (a, b)) = (opposite(line), sides(line));
-    if variant == 1 { vec![(line, other), (line, b), (other, a)] } else { vec![(line, other), (line, a), (other, b)] }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
@@ -73,6 +41,11 @@ struct Traced<'a> {
 }
 
 impl Traced<'_> {
+    /// The arms a junction joins with the variant set, from one to the other.
+    fn links(&self, tee: usize) -> Vec<(TeeDir, TeeDir)> {
+        Junction { variant: self.variants[tee], ..self.tees[tee].clone() }.links()
+    }
+
     /// The connection points behind an arm.
     fn beyond(&self, tee: usize, arm: TeeDir, path: &mut Vec<usize>, out: &mut Vec<usize>) {
         let Some(piece) = self.piece.get(&(tee, arm)) else { return };
@@ -85,7 +58,7 @@ impl Traced<'_> {
                 continue;
             }
             path.push(next);
-            for (a, b) in links(&self.tees[next], self.variants[next]) {
+            for (a, b) in self.links(next) {
                 if a == entry {
                     self.beyond(next, b, path, out);
                 } else if b == entry {
@@ -100,7 +73,7 @@ impl Traced<'_> {
     fn wrong(&self, group: &[usize], chained: &BTreeSet<Pair>, wanted: &BTreeSet<Pair>, known: &HashSet<usize>) -> usize {
         let mut found = chained.clone();
         for &tee in group {
-            for (a, b) in links(&self.tees[tee], self.variants[tee]) {
+            for (a, b) in self.links(tee) {
                 let mut ends = [Vec::new(), Vec::new()];
                 for (arm, out) in [a, b].into_iter().zip(&mut ends) {
                     self.beyond(tee, arm, &mut vec![tee], out);
@@ -175,7 +148,7 @@ impl Writer<'_> {
             let numbers: HashMap<&Node, usize> = nodes.iter().enumerate().map(|(i, (_, n))| (n, i)).collect();
             let wanted: BTreeSet<Pair> = drawn.iter().filter_map(|(a, b)| Some(pair(*numbers.get(a)?, *numbers.get(b)?))).collect();
             for group in groups(&traced) {
-                let pieces: BTreeSet<usize> = group.iter().flat_map(|&i| DIRECTIONS.map(|d| (i, d))).filter_map(|arm| traced.piece.get(&arm).copied()).collect();
+                let pieces: BTreeSet<usize> = group.iter().flat_map(|&i| TeeDir::ALL.map(|d| (i, d))).filter_map(|arm| traced.piece.get(&arm).copied()).collect();
                 let chains: Vec<&Vec<usize>> = pieces.iter().filter_map(|p| traced.pins.get(p)).collect();
                 let pins: HashSet<usize> = chains.iter().copied().flatten().copied().collect();
                 let wanted: BTreeSet<Pair> = wanted.iter().copied().filter(|(a, b)| pins.contains(a) && pins.contains(b)).collect();
@@ -220,7 +193,7 @@ impl Writer<'_> {
         let at: HashMap<At, usize> = tees.iter().enumerate().map(|(i, j)| (key(j.pos), i)).collect();
         let lines: Vec<(At, At)> = self.pages[number].wires.iter().map(|w| (key(w.a), key(w.b))).collect();
         let spot = |q: At, to: At| match (at.get(&q), direction(q, to)) {
-            (Some(&i), Some(d)) if arms(&tees[i]).contains(&d) => Spot::Arm(i, d),
+            (Some(&i), Some(d)) if tees[i].arms().contains(&d) => Spot::Arm(i, d),
             _ => Spot::At(q),
         };
         let mut joined = Union::default();
@@ -242,7 +215,7 @@ impl Writer<'_> {
         }
         let mut traced = Traced { tees, variants: tees.iter().map(|j| j.variant).collect(), piece: HashMap::new(), arms: HashMap::new(), pins };
         for (i, j) in tees.iter().enumerate() {
-            for d in arms(j) {
+            for d in j.arms() {
                 if joined.knows(&Spot::Arm(i, d)) {
                     let piece = joined.root(Spot::Arm(i, d));
                     traced.piece.insert((i, d), piece);

@@ -17,6 +17,7 @@ mod title_block;
 mod wires;
 
 pub use element::read_elements;
+use openecraft_i18n::tr;
 use file::{Attributes, File, Link};
 use openecraft_import::model::{Definition, Loss, LossKind, Source};
 use openecraft_import::union::Union;
@@ -218,7 +219,7 @@ pub fn read(bytes: &[u8], name: &str) -> Result<Source, String> {
     }
     let file = File::read(&root)?;
     if file.folios.is_empty() {
-        return Err("the project holds no folio".into());
+        return Err(tr("the project holds no folio").into());
     }
     let mut r = Reader::new(&file);
     r.name_folios();

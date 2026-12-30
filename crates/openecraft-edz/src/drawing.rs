@@ -4,9 +4,8 @@
 
 use openecraft_core::dxf_geometry::{self as dxf, get, num, point, Entity, Geo, Tf};
 use openecraft_core::geom::{p, P};
-use openecraft_core::symbols::Anchor;
 use openecraft_i18n::{tr, tr_fmt};
-use openecraft_parts::{Model2d, Prim2d};
+use openecraft_parts::Model2d;
 use std::collections::{BTreeSet, HashMap};
 
 /// Attributes with the designation of the connection point a block stands for, and with its description.
@@ -323,30 +322,11 @@ impl Drawing {
 
     /// The drawing as the front view of a part.
     pub fn model(&self) -> Option<Model2d> {
-        let (a, b) = self.bounds()?;
+        let mut view = openecraft_dxf::dxf_views::front_view(self.geo.iter().cloned())?;
         let round = |v: f32| (v * 1000.0).round() / 1000.0;
-        let at = |q: P| [round(q.x - a.x), round(b.y - q.y)];
-        let prims = self.geo.iter().map(|g| {
-            let fill = g.look().fill;
-            match g.clone().plain() {
-                Geo::Line(p, q, _) => Prim2d::Line { a: at(p), b: at(q) },
-                Geo::Circle(c, r, _) => Prim2d::Circle { c: at(c), r: round(r), fill },
-                Geo::Text { pos, text, height, align, .. } => {
-                    // A front view writes to the right of its point only.
-                    let width = openecraft_core::text::drawn_width(&text, height, false);
-                    let left = match align {
-                        Anchor::Left => 0.0,
-                        Anchor::Center => width / 2.0,
-                        Anchor::Right => width,
-                    };
-                    Prim2d::Text { pos: at(p(pos.x - left, pos.y)), text, size: round(height) }
-                }
-                Geo::Poly(pts, closed, _) => Prim2d::Polyline { pts: pts.into_iter().map(at).collect(), closed, fill },
-                g => Prim2d::Polyline { pts: runs(&g).into_iter().map(at).collect(), closed: false, fill },
-            }
-        }).collect();
-        let (w, h) = size((a, b));
-        Some(Model2d { width: round(w), height: round(h), prims })
+        view.prims.iter_mut().for_each(|prim| prim.map_points(|p| p.map(round)));
+        (view.width, view.height) = (round(view.width), round(view.height));
+        Some(view)
     }
 
     /// The drawing is a sheet: as large as one, or with the texts of a title block.

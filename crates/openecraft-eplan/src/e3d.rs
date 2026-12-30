@@ -4,6 +4,8 @@
 //! Little endian: the view the model was stored in, its lights and textures, the meshes, then the parts. Each part has
 //! the number of the object it shows. Colours, edges, textures and texts are passed over.
 
+use openecraft_i18n::{tr, tr_fmt};
+
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
@@ -56,13 +58,13 @@ struct Bytes<'a>(&'a [u8]);
 
 impl<'a> Bytes<'a> {
     fn take(&mut self, n: usize) -> Result<&'a [u8], String> {
-        let (taken, rest) = self.0.split_at_checked(n).ok_or("the file ends too early")?;
+        let (taken, rest) = self.0.split_at_checked(n).ok_or(tr("the file ends too early"))?;
         self.0 = rest;
         Ok(taken)
     }
 
     fn array<const N: usize>(&mut self) -> Result<[u8; N], String> {
-        self.take(N)?.try_into().map_err(|_| "the file ends too early".into())
+        self.take(N)?.try_into().map_err(|_| tr("the file ends too early").into())
     }
 
     fn byte(&mut self) -> Result<u8, String> {
@@ -93,7 +95,7 @@ impl<'a> Bytes<'a> {
 
     /// How many of something follow, each of at least a byte.
     fn count(&mut self) -> Result<usize, String> {
-        usize::try_from(self.long()?).ok().filter(|&n| n <= self.0.len()).ok_or_else(|| "a count that cannot be".into())
+        usize::try_from(self.long()?).ok().filter(|&n| n <= self.0.len()).ok_or_else(|| tr("a count that cannot be").into())
     }
 }
 
@@ -120,10 +122,10 @@ fn elements(b: &mut Bytes, version: u8) -> Result<(u8, Vec<u32>), String> {
     let corners = match wide {
         0 => raw.iter().map(|&c| c.into()).collect(),
         1 => raw.as_chunks().0.iter().map(|&c| u16::from_le_bytes(c).into()).collect(),
-        _ => return Err("elements of a kind that is not known".into()),
+        _ => return Err(tr("elements of a kind that is not known").into()),
     };
     if mode > 6 {
-        return Err("elements of a kind that is not known".into());
+        return Err(tr("elements of a kind that is not known").into());
     }
     Ok((mode, corners))
 }
@@ -142,7 +144,7 @@ fn mesh(b: &mut Bytes, version: u8) -> Result<Mesh, String> {
         let (mode, corners) = elements(b, version)?;
         if has & 1 != 0 {
             if corners.iter().any(|&c| c as usize >= out.corners.len()) {
-                return Err("a face with a corner that is not there".into());
+                return Err(tr("a face with a corner that is not there").into());
             }
             out.triangles.extend(triangles(mode, &corners));
         }
@@ -181,7 +183,7 @@ pub fn read(bytes: &[u8]) -> Result<Model, String> {
     let mut b = Bytes(bytes);
     let version = b.byte()?;
     if !(1..=4).contains(&version) {
-        return Err(format!("version {version} is not known"));
+        return Err(tr_fmt!("version {} is not known", version));
     }
     // How the view was turned when it was stored: the parts are placed without it. Then its box and two colours.
     b.place()?;
@@ -197,14 +199,14 @@ pub fn read(bytes: &[u8]) -> Result<Model, String> {
     for _ in 0..b.count()? {
         b.byte()?;
         let (w, h) = (b.short()?, b.short()?);
-        let pixels = usize::try_from(w).ok().zip(usize::try_from(h).ok()).ok_or("a texture without a size")?;
+        let pixels = usize::try_from(w).ok().zip(usize::try_from(h).ok()).ok_or(tr("a texture without a size"))?;
         b.take(pixels.0 * pixels.1 * 4)?;
     }
     let meshes = (0..b.count()?).map(|_| mesh(&mut b, version)).collect::<Result<Vec<_>, _>>()?;
     let around: Vec<_> = meshes.iter().map(|m| bounds(m.triangles.iter().flatten().map(|&c| m.corners[c as usize]))).collect();
     let parts = (0..b.count()?).map(|_| part(&mut b, version, &around)).collect::<Result<Vec<_>, _>>()?;
     if !b.0.is_empty() {
-        return Err("more data than expected".into());
+        return Err(tr("more data than expected").into());
     }
     Ok(Model { meshes, parts })
 }

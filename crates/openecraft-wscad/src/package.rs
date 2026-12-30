@@ -3,6 +3,7 @@
 //! A ZIP archive with `info.xml`, `Data/part.json`, `Databases/article.mdb`, symbol libraries (`.wsLIB`) and 3D models
 //! (`.obj` with `.mtl`). The database counts first, the other file fills in what it leaves empty.
 
+use openecraft_i18n::{tr, tr_fmt};
 use crate::graphics::{self, Counts, Role, Shape, Style};
 use openecraft_import::jet::{self, Row};
 use crate::project::{pin_names, shown};
@@ -66,7 +67,7 @@ pub fn read(bytes: &[u8]) -> Result<Package, String> {
             out.lose(LossKind::Missing, "drawing beside the package, to be imported by itself", name);
         }
     }
-    if found { Ok(out) } else { Err("no WSCAD package in the archive".into()) }
+    if found { Ok(out) } else { Err(tr("no WSCAD package in the archive").into()) }
 }
 
 /// The files and tables of one package.
@@ -485,7 +486,7 @@ fn mesh(text: &str, materials: &str) -> Result<Mesh3d, String> {
         match words.next() {
             Some("v") => {
                 let c: Vec<f32> = words.take(3).filter_map(|w| w.parse().ok()).collect();
-                corners.push(c.try_into().map_err(|_| format!("invalid corner: {line}"))?);
+                corners.push(c.try_into().map_err(|_| tr_fmt!("invalid corner: {}", line))?);
             }
             Some("usemtl") => material = words.next().unwrap_or(""),
             Some("f") => {
@@ -494,7 +495,7 @@ fn mesh(text: &str, materials: &str) -> Result<Mesh3d, String> {
                     let i = if i < 0 { corners.len() as i64 + i } else { i - 1 };
                     corners.get(usize::try_from(i).ok()?).copied()
                 });
-                let face: Vec<[f32; 3]> = face.collect::<Option<_>>().ok_or_else(|| format!("invalid face: {line}"))?;
+                let face: Vec<[f32; 3]> = face.collect::<Option<_>>().ok_or_else(|| tr_fmt!("invalid face: {}", line))?;
                 let color = colors.get(material);
                 painted &= color.is_some();
                 for w in face.get(1..).unwrap_or_default().windows(2) {

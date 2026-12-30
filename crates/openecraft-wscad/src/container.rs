@@ -5,6 +5,7 @@
 //! lengths of key and IV, key and IV themselves, 3 check bytes, then a gzip stream in AES-CBC. The key stands in
 //! front of the data it packs. Unpacked: 4 bytes of version and XML in UTF-8.
 
+use openecraft_i18n::{tr, tr_fmt};
 use aes::cipher::{BlockCipherDecrypt, KeyInit};
 use std::io::Read;
 
@@ -25,14 +26,14 @@ pub fn is_container(data: &[u8]) -> bool {
 /// The used sections: kind and the bytes in the file, an error when one reaches beyond its end.
 fn sections(data: &[u8]) -> Result<Vec<(u8, &[u8])>, String> {
     if !is_container(data) {
-        return Err("not a WSCAD file".into());
+        return Err(tr("not a WSCAD file").into());
     }
     let u32_at = |e: &[u8], i: usize| u32::from_le_bytes([e[i], e[i + 1], e[i + 2], e[i + 3]]) as usize;
     let used = data[ENTRIES..].chunks_exact(ENTRY).take(5).filter(|e| e[0] != 0);
     used.map(|e| {
         let at = u32_at(e, 3);
         let bytes = at.checked_add(u32_at(e, 7)).and_then(|end| data.get(at..end));
-        bytes.map(|b| (e[2], b)).ok_or_else(|| format!("section {} reaches beyond the end of the file", e[2]))
+        bytes.map(|b| (e[2], b)).ok_or_else(|| tr_fmt!("section {} reaches beyond the end of the file", e[2]))
     })
     .collect()
 }
@@ -45,9 +46,9 @@ pub fn section(data: &[u8], kind: u8) -> Result<Option<Vec<u8>>, String> {
 
 /// The XML text of the page or library.
 pub fn content(data: &[u8]) -> Result<String, String> {
-    let bytes = section(data, CONTENT)?.ok_or("the file has no content")?;
-    let text = bytes.get(4..).ok_or("the content is too short")?;
-    String::from_utf8(text.to_vec()).map_err(|e| format!("the content is not UTF-8: {e}"))
+    let bytes = section(data, CONTENT)?.ok_or(tr("the file has no content"))?;
+    let text = bytes.get(4..).ok_or(tr("the content is too short"))?;
+    String::from_utf8(text.to_vec()).map_err(|e| tr_fmt!("the content is not UTF-8: {}", e))
 }
 
 fn unpack(section: &[u8]) -> Result<Vec<u8>, String> {
@@ -58,9 +59,9 @@ fn unpack(section: &[u8]) -> Result<Vec<u8>, String> {
     let (Some(key), Some(iv), Some(data)) = (section.get(10..iv_at), section.get(iv_at..end), section.get(end + 3..)) else { return Err(SHORT.into()) };
     let packed = decrypt(key, iv, data)?;
     let mut out = Vec::new();
-    flate2::read::GzDecoder::new(packed.as_slice()).take(MAX_UNPACKED + 1).read_to_end(&mut out).map_err(|e| format!("a packed section is not a gzip stream: {e}"))?;
+    flate2::read::GzDecoder::new(packed.as_slice()).take(MAX_UNPACKED + 1).read_to_end(&mut out).map_err(|e| tr_fmt!("a packed section is not a gzip stream: {}", e))?;
     if out.len() as u64 > MAX_UNPACKED {
-        return Err("a packed section is too large".into());
+        return Err(tr("a packed section is too large").into());
     }
     Ok(out)
 }
@@ -71,25 +72,25 @@ fn decrypt(key: &[u8], iv: &[u8], data: &[u8]) -> Result<Vec<u8>, String> {
         16 => cbc::<aes::Aes128>(key, iv, data),
         24 => cbc::<aes::Aes192>(key, iv, data),
         32 => cbc::<aes::Aes256>(key, iv, data),
-        n => Err(format!("a key of {n} bytes")),
+        n => Err(tr_fmt!("a key of {} bytes", n)),
     }
 }
 
 fn cbc<C: KeyInit + BlockCipherDecrypt>(key: &[u8], iv: &[u8], data: &[u8]) -> Result<Vec<u8>, String> {
     let cipher = C::new_from_slice(key).map_err(|e| e.to_string())?;
     if iv.len() != 16 || data.is_empty() || !data.len().is_multiple_of(16) {
-        return Err("a packed section is damaged".into());
+        return Err(tr("a packed section is damaged").into());
     }
     let mut out = data.to_vec();
     let mut before = iv;
     for (block, packed) in out.chunks_exact_mut(16).zip(data.chunks_exact(16)) {
-        cipher.decrypt_block(block.try_into().map_err(|_| "a packed section is damaged")?);
+        cipher.decrypt_block(block.try_into().map_err(|_| tr("a packed section is damaged"))?);
         block.iter_mut().zip(before).for_each(|(b, x)| *b ^= x);
         before = packed;
     }
     let pad = out[out.len() - 1] as usize;
     if pad == 0 || pad > 16 || out[out.len() - pad..].iter().any(|b| *b as usize != pad) {
-        return Err("a packed section is damaged".into());
+        return Err(tr("a packed section is damaged").into());
     }
     out.truncate(out.len() - pad);
     Ok(out)

@@ -174,11 +174,9 @@ fn texts_and_numbers() {
 fn properties_of_the_project_and_its_language() {
     let xml = br#"<?xml version="1.0"?><p><v id="10013" index="0">4711</v><v id="10013">x</v><v id="10014" index="1">no</v><g><v id="10015"> Works </v></g></p>"#;
     let setting = |name: &str, value: &str| [&[0xFF, 0xFF, 0x61, 0xEA, 1, 2, 0xDF, 0xFF][..], name.as_bytes(), &[0, 0xF2, 0xFF], value.as_bytes(), &[0]].concat();
-    let settings = [setting("TRANSLATEGUI.DISPLAYED_LANGUAGES", "x;es_ES;en_US;"), setting("PartsListGui.DissectAssemblies", "1")].concat();
+    let settings = [setting("TRANSLATEGUI.DISPLAYED_LANGUAGES", "x;es_ES;en_US;")].concat();
     let files: Files = [("a.edb/ProjectInfo.xml".to_string(), xml.to_vec()), ("a.edb/Settings.xdb/Setting.eod".into(), settings)].into_iter().collect();
     let p = Project::read(&files, "a.edb/");
     assert_eq!((p.info.get("10013").map(String::as_str), p.info.get("10014"), p.info.get("10015").map(String::as_str)), (Some("4711"), None, Some("Works")));
     assert_eq!(p.language.as_deref(), Some("es_ES"));
-    let s = settings::read(&files, "a.edb/");
-    assert_eq!(settings::assemblies(&files, "a.edb/", &s).apart, Some(true));
 }

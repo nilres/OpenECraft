@@ -36,7 +36,6 @@ const CABINETS: i64 = 55;
 const RAIL: (i64, i64) = (51, 140);
 /// Definitions of functions.
 const TERMINAL_STRIP: (i64, i64, i64) = (8, 1, 2);
-const PLATE: (i64, i64, i64) = (7, 1, 1);
 const DIMENSION: u16 = 97;
 const BLOCK: u16 = 144;
 /// How exactly the outline of a view has the size of the cabinet.
@@ -139,8 +138,6 @@ pub struct Layout {
     pub devices: Vec<Device>,
     pub refused: Vec<(u32, Refused)>,
     pub views: BTreeMap<u32, Vec<View>>,
-    /// Rails among the parts of plates: where they are is not stated.
-    pub rails_of_plates: usize,
     /// Functions placed in 3D, and those of them whose device is on no plate.
     pub in_3d: (usize, usize),
 }
@@ -251,7 +248,6 @@ impl Layout {
             out.place(page, devices, found.remove(&page).unwrap_or_default(), &sizes, &depths);
         }
         out.find_depths(&cabinets, &sizes);
-        out.rails_of_plates = places.iter().filter(|p| p.is(PLATE)).flat_map(|p| &p.f.part_numbers).filter(|n| is_rail(&sizes, n)).count();
         out.in_3d = in_3d(project, &out.devices);
         out
     }

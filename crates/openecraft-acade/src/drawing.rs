@@ -3,14 +3,13 @@
 use crate::geometry::{distance, Place};
 use crate::names;
 use acadrust::entities::{AttachmentPoint, BoundaryEdge};
-use acadrust::io::dwg::DwgReader;
 use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, DwgReadOptions, EntityType};
+use acadrust::{CadDocument, EntityType};
+use openecraft_core::dxf_geometry::{clean_text, signs};
 use openecraft_core::symbols::Anchor;
 use openecraft_import::model::Point;
 use std::collections::BTreeMap;
 use std::f64::consts::{PI, TAU};
-use std::io::Cursor;
 
 /// Copies of one block in rows and columns; more are damage.
 const COPIES: usize = 10_000;
@@ -133,52 +132,6 @@ fn id(handle: Handle) -> String {
     format!("{:x}", handle.value())
 }
 
-/// `%%c`, `%%d` and `%%p` as their signs.
-fn signs(text: &str) -> String {
-    let mut out = String::new();
-    let mut rest = text;
-    while let Some(i) = rest.find("%%") {
-        out.push_str(&rest[..i]);
-        let mut after = rest[i + 2..].chars();
-        match after.next().map(|c| c.to_ascii_lowercase()) {
-            Some('c') => out.push('Ø'),
-            Some('d') => out.push('°'),
-            Some('p') => out.push('±'),
-            Some('%') => out.push('%'),
-            _ => {
-                out.push_str("%%");
-                after = rest[i + 2..].chars();
-            }
-        }
-        rest = after.as_str();
-    }
-    out + rest
-}
-
-/// A formatted text without its codes.
-fn unformatted(text: &str) -> String {
-    let mut out = String::new();
-    let mut chars = text.chars();
-    while let Some(c) = chars.next() {
-        match c {
-            '{' | '}' => {}
-            '\\' => match chars.next() {
-                Some('P' | 'N') => out.push('\n'),
-                Some('~') => out.push('\u{a0}'),
-                Some(c @ ('\\' | '{' | '}')) => out.push(c),
-                Some('S') => out.extend(chars.by_ref().take_while(|&c| c != ';').map(|c| if matches!(c, '#' | '^') { '/' } else { c })),
-                Some('A' | 'C' | 'c' | 'F' | 'f' | 'H' | 'Q' | 'T' | 'W' | 'p') => {
-                    chars.by_ref().find(|&c| c == ';');
-                }
-                Some('L' | 'l' | 'O' | 'o' | 'K' | 'k' | 'X') | None => {}
-                Some(c) => out.extend(['\\', c]),
-            },
-            c => out.push(c),
-        }
-    }
-    out
-}
-
 /// Points of an ellipse with its half axes `u` and `v`, a circle too.
 fn ellipse(center: Point, u: Point, v: Point, from: f64, to: f64) -> Vec<Point> {
     let to = if to < from { to + TAU } else { to };
@@ -297,9 +250,9 @@ fn curves(e: &EntityType) -> Option<Vec<(Curve, Vec<Point>)>> {
 }
 
 fn label(e: &EntityType) -> Option<Label> {
-    let new = |at, text: String, height, angle, anchor, vertical| Label { at, text: signs(&text).trim().to_owned(), height, angle, anchor, vertical, tag: String::new() };
+    let new = |at, text: String, height, angle, anchor, vertical| Label { at, text: text.trim().to_owned(), height, angle, anchor, vertical, tag: String::new() };
     Some(match e {
-        EntityType::Text(t) => new(flat(t.insertion_point), t.value.clone(), t.height, t.rotation, None, ""),
+        EntityType::Text(t) => new(flat(t.insertion_point), signs(&t.value), t.height, t.rotation, None, ""),
         EntityType::MText(t) => {
             use AttachmentPoint::*;
             let anchor = match t.attachment_point {
@@ -312,7 +265,7 @@ fn label(e: &EntityType) -> Option<Label> {
                 MiddleLeft | MiddleCenter | MiddleRight => "Middle",
                 _ => "Bottom",
             };
-            new(flat(t.insertion_point), unformatted(&t.value), t.height, t.rotation, anchor, vertical)
+            new(flat(t.insertion_point), clean_text(&t.value), t.height, t.rotation, anchor, vertical)
         }
         _ => return None,
     })
@@ -345,11 +298,7 @@ fn unmasked(name: &str) -> String {
 
 impl Drawing {
     pub fn read(bytes: &[u8]) -> Result<Drawing, String> {
-        let read = DwgReader::from_stream(Cursor::new(bytes.to_vec())).read();
-        let doc = read.or_else(|e| match DwgReader::from_stream_with_options(Cursor::new(bytes.to_vec()), DwgReadOptions::failsafe()).read() {
-            Ok(doc) if doc.entities().next().is_some() => Ok(doc),
-            _ => Err(e.to_string()),
-        })?;
+        let doc = openecraft_dwg::dwg::read_dwg(bytes)?;
         let model = doc.block_records.iter().filter(|b| b.name.to_lowercase().starts_with("*model_space")).flat_map(|b| b.entity_handles.iter().copied()).collect();
         let mut out = Drawing { doc, model, inserts: Vec::new(), lines: Vec::new(), arcs: Vec::new(), wire_layers: None, settings: None, sequences: 0, unread: BTreeMap::new() };
         let sequence = out.doc.app_ids.get("VIA_WD_WSEQ").map(|a| a.handle.value());

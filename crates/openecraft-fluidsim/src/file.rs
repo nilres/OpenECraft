@@ -1,5 +1,6 @@
 //! A `.circ` file: XML, packed with gzip. Older versions write the points of lines as hexadecimal doubles.
 
+use openecraft_i18n::{tr, tr_fmt};
 use flate2::read::GzDecoder;
 use openecraft_base::xml::{self, Element};
 use std::collections::HashMap;
@@ -49,10 +50,10 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Element, String> {
     } else {
         plain = bytes.to_vec();
     }
-    let text = String::from_utf8(plain).map_err(|_| "Not a FluidSIM file")?;
-    let mut root = xml::parse(text.trim_start_matches('\u{feff}')).map_err(|e| format!("The FluidSIM file is damaged: {e}"))?;
+    let text = String::from_utf8(plain).map_err(|_| tr("Not a FluidSIM file"))?;
+    let mut root = xml::parse(text.trim_start_matches('\u{feff}')).map_err(|e| tr_fmt!("The FluidSIM file is damaged: {}", e))?;
     if !root.name.starts_with("fluidtools") {
-        return Err("Not a FluidSIM file".into());
+        return Err(tr("Not a FluidSIM file").into());
     }
     unpack(&mut root);
     if section(&root, "circuit-objects").is_none() {
@@ -142,7 +143,7 @@ impl<'a> Circuit<'a> {
             out.push(Object { e, group });
             e.children.iter().for_each(|c| walk(c, group, out));
         }
-        let all = section(root, "circuit-objects").ok_or("The FluidSIM file has no circuit")?;
+        let all = section(root, "circuit-objects").ok_or(tr("The FluidSIM file has no circuit"))?;
         let mut objects = Vec::new();
         for e in &all.children {
             walk(e, e.attr("logo-box-ref").filter(|r| !r.is_empty()), &mut objects);

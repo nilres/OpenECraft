@@ -5,17 +5,6 @@ use openecraft_core::geom::P;
 use openecraft_core::model::{Junction, JunctionKind, Page, TeeDir, Wire};
 use std::collections::HashMap;
 
-pub(super) const DIRECTIONS: [TeeDir; 4] = [TeeDir::Left, TeeDir::Right, TeeDir::Up, TeeDir::Down];
-
-pub(super) fn opposite(d: TeeDir) -> TeeDir {
-    match d {
-        TeeDir::Left => TeeDir::Right,
-        TeeDir::Right => TeeDir::Left,
-        TeeDir::Up => TeeDir::Down,
-        TeeDir::Down => TeeDir::Up,
-    }
-}
-
 /// The direction from `q` to `to`, where that is one along an axis.
 pub(super) fn direction(q: At, to: At) -> Option<TeeDir> {
     match (to.0 - q.0, to.1 - q.1) {
@@ -137,7 +126,7 @@ fn shaped(j: Junction, wires: &[Wire]) -> Option<Junction> {
             }
         }
     }
-    let alone = |d: &&TeeDir| !arms.contains(&opposite(**d));
+    let alone = |d: &&TeeDir| !arms.contains(&d.opposite());
     match arms.len() {
         _ if slanted => Some(j),
         3 => Some(Junction { kind: JunctionKind::Tee, dir: *arms.iter().find(alone)?, variant: 3, ..j }),

@@ -14,6 +14,7 @@ openecraft-base = { path = "../openecraft-base" }
 openecraft-core = { path = "../openecraft-core" }
 openecraft-dwg = { path = "../openecraft-dwg" }
 openecraft-dxf = { path = "../openecraft-dxf" }
+openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-import = { path = "../openecraft-import" }
 openecraft-model = { path = "../openecraft-model" }
 openecraft-parts = { path = "../openecraft-parts" }

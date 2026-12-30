@@ -93,5 +93,8 @@ impl Export<'_> {
             self.report.find_some(LossKind::Missing, "route of the topology, kept with the project", routes.len(), "");
             self.out.raw.insert("eplan:routes".into(), routes.into());
         }
+        for name in &m.ambiguous_files {
+            self.report.find(LossKind::Ambiguous, "file whose name is in several folders of the archive, none taken", name.clone());
+        }
     }
 }

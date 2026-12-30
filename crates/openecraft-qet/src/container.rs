@@ -1,6 +1,7 @@
 //! The document of a compressed project (`.qetz`). Its parts are files of their own, and from format 4 on the data of
 //! the folios, conductors and elements are in a database. Both go back to where the uncompressed file has them.
 
+use openecraft_i18n::{tr, tr_fmt};
 use base64::Engine;
 use openecraft_core::xml::{parse, Element};
 use openecraft_core::zip::read_zip;
@@ -23,7 +24,7 @@ pub(crate) fn document(bytes: &[u8]) -> Result<Element, String> {
         return xml(bytes);
     }
     let files: HashMap<String, Vec<u8>> = read_zip(bytes)?.into_iter().collect();
-    let project = files.get("project.xml").ok_or("the archive holds no project.xml")?;
+    let project = files.get("project.xml").ok_or(tr("the archive holds no project.xml"))?;
     let mut root = xml(project)?;
     for _ in 0..LEVELS {
         if !put_parts(&mut root, &files)? {
@@ -43,7 +44,7 @@ fn put_parts(node: &mut Element, files: &HashMap<String, Vec<u8>>) -> Result<boo
     for child in &mut node.children {
         if child.name == "qetz-part" {
             let name = child.attr("file").unwrap_or_default();
-            let part = files.get(name).ok_or_else(|| format!("the archive lacks {name}"))?;
+            let part = files.get(name).ok_or_else(|| tr_fmt!("the archive lacks {}", name))?;
             *child = xml(part)?;
             found = true;
         } else {

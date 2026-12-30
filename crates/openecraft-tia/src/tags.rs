@@ -1,5 +1,6 @@
 //! Tables of PLC tags.
 
+use openecraft_i18n::tr;
 use crate::{text, translated};
 use openecraft_base::{xlsx, xml::Element};
 
@@ -48,7 +49,7 @@ pub fn from_xlsx(bytes: &[u8]) -> Result<Tables, String> {
             out.left.push(name);
         }
     }
-    if found { Ok(out) } else { Err("no table of PLC tags: no sheet has the columns Name and Logical Address".into()) }
+    if found { Ok(out) } else { Err(tr("no table of PLC tags: no sheet has the columns Name and Logical Address").into()) }
 }
 
 /// The tables of a SimaticML file; `None` where it has none.

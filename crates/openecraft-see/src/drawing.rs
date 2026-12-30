@@ -4,6 +4,7 @@
 //! object of class `n`, a smaller number an object read before, `0x7fff` a longer one. What the objects of each class
 //! hold was found in example files: an unknown class, or bytes that are left, is an error, never half a page.
 
+use openecraft_i18n::{tr, tr_fmt};
 use std::rc::Rc;
 
 #[cfg(test)]
@@ -194,13 +195,13 @@ macro_rules! numbers {
 
 impl<'a> Reader<'a> {
     fn take(&mut self, n: usize) -> Res<&'a [u8]> {
-        let taken = self.at.checked_add(n).and_then(|end| self.data.get(self.at..end)).ok_or("the data ends too early")?;
+        let taken = self.at.checked_add(n).and_then(|end| self.data.get(self.at..end)).ok_or(tr("the data ends too early"))?;
         self.at += n;
         Ok(taken)
     }
 
     fn array<const N: usize>(&mut self) -> Res<[u8; N]> {
-        self.take(N)?.try_into().map_err(|_| "the data ends too early".into())
+        self.take(N)?.try_into().map_err(|_| tr("the data ends too early").into())
     }
 
     numbers!(u8: u8, u16: u16, i16: i16, u32: u32, i32: i32, f32: f32, f64: f64);
@@ -236,7 +237,7 @@ impl<'a> Reader<'a> {
             }
         };
         if wide {
-            return Ok(utf16(self.take(n.checked_mul(2).ok_or("a text that is too long")?)?));
+            return Ok(utf16(self.take(n.checked_mul(2).ok_or(tr("a text that is too long"))?)?));
         }
         Ok(self.take(n)?.iter().map(|&b| western(b)).collect())
     }
@@ -259,7 +260,7 @@ impl<'a> Reader<'a> {
             0x11 => self.u8()?.into(),
             0x12 => self.u16()?.into(),
             0x13 | 0x17 => self.u32()?.into(),
-            t => return Err(format!("a value of type {t}")),
+            t => return Err(tr_fmt!("a value of type {}", t)),
         }))
     }
 
@@ -277,12 +278,12 @@ impl<'a> Reader<'a> {
         if !class {
             return match self.known.get(number.unwrap_or_default()) {
                 Some(n) if !matches!(**n, Node::Class(_) | Node::Open) => Ok(n.clone()),
-                _ => Err(format!("a reference to no object at {start:#x}")),
+                _ => Err(tr_fmt!("a reference to no object at {}", format!("{start:#x}"))),
             };
         }
         let name = match number.map(|n| self.known.get(n).map(|k| &**k)) {
             Some(Some(Node::Class(name))) => name.clone(),
-            Some(_) => return Err(format!("a reference to no class at {start:#x}")),
+            Some(_) => return Err(tr_fmt!("a reference to no class at {}", format!("{start:#x}"))),
             None => {
                 let schema = self.u16()?;
                 // The first class says how old the file is.
@@ -299,7 +300,7 @@ impl<'a> Reader<'a> {
         self.known.push(Rc::new(Node::Open));
         self.depth += 1;
         if self.depth > MOST_NESTED {
-            return Err(format!("objects nested too deep at {start:#x}"));
+            return Err(tr_fmt!("objects nested too deep at {}", format!("{start:#x}")));
         }
         // The innermost object says where it is.
         let node = self.object(&name).map_err(|e| if e.contains(" (in ") { e } else { format!("{e} (in {name} from {start:#x}, at {:#x}, schema {:#x})", self.at, self.schema) })?;
@@ -544,7 +545,7 @@ impl<'a> Reader<'a> {
                 self.texts(2)?;
                 Ok(Node::Passed)
             }
-            _ => Err("a class that is not known".into()),
+            _ => Err(tr("a class that is not known").into()),
         }
     }
 }

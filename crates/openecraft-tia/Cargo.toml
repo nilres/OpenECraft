@@ -8,6 +8,7 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 openecraft-base = { path = "../openecraft-base" }
 openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-import = { path = "../openecraft-import" }
 
 [dev-dependencies]

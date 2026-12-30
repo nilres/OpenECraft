@@ -1,5 +1,6 @@
 //! The pages with their frames and graphics.
 
+use openecraft_i18n::tr;
 use super::wiring::{right_angled, Wiring};
 use super::{rows, Columns, Drawing, Files, Findings, Page, PageKind, Project, Reader, Revision, Row};
 use crate::container;
@@ -29,7 +30,7 @@ fn content(data: &[u8]) -> Result<Element, String> {
     if root.name == "File" {
         return Ok(root);
     }
-    root.descendants("File").first().map(|&f| f.clone()).ok_or_else(|| "the page has no content".into())
+    root.descendants("File").first().map(|&f| f.clone()).ok_or_else(|| tr("the page has no content").into())
 }
 
 impl Reader<'_> {

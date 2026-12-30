@@ -7,6 +7,7 @@ license = "MIT OR Apache-2.0"
 
 [dependencies]
 openecraft-core = { path = "../openecraft-core" }
+openecraft-dxf = { path = "../openecraft-dxf" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 serde_json = { workspace = true }
 openecraft-parts = { path = "../openecraft-parts" }

@@ -4180,6 +4180,8 @@ dependencies = [
  "acadrust",
  "encoding_rs",
  "openecraft-core",
+ "openecraft-dwg",
+ "openecraft-i18n",
  "openecraft-import",
  "serde_json",
 ]
@@ -4444,6 +4446,7 @@ version = "0.1.8"
 dependencies = [
  "image",
  "openecraft-core",
+ "openecraft-dxf",
  "openecraft-i18n",
  "openecraft-parts",
  "openecraft-step",
@@ -4468,6 +4471,7 @@ dependencies = [
  "base64",
  "flate2",
  "openecraft-core",
+ "openecraft-i18n",
  "openecraft-import",
  "openecraft-parts",
  "serde_json",
@@ -4491,6 +4495,7 @@ dependencies = [
  "flate2",
  "openecraft-base",
  "openecraft-core",
+ "openecraft-i18n",
  "openecraft-import",
  "serde_json",
 ]
@@ -4613,7 +4618,6 @@ dependencies = [
 name = "openecraft-kicad"
 version = "0.1.8"
 dependencies = [
- "crc32fast",
  "openecraft-core",
  "openecraft-i18n",
  "openecraft-import",
@@ -4842,6 +4846,7 @@ version = "0.1.8"
 dependencies = [
  "base64",
  "openecraft-core",
+ "openecraft-i18n",
  "openecraft-import",
  "serde_json",
 ]
@@ -4899,6 +4904,7 @@ dependencies = [
  "flate2",
  "image",
  "openecraft-core",
+ "openecraft-i18n",
  "openecraft-import",
  "serde_json",
 ]
@@ -4926,6 +4932,7 @@ version = "0.1.8"
 dependencies = [
  "openecraft-base",
  "openecraft-core",
+ "openecraft-i18n",
  "openecraft-import",
  "serde_json",
 ]
@@ -5048,6 +5055,7 @@ dependencies = [
  "openecraft-core",
  "openecraft-dwg",
  "openecraft-dxf",
+ "openecraft-i18n",
  "openecraft-import",
  "openecraft-model",
  "openecraft-parts",
