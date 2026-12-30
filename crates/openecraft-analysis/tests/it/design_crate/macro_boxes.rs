@@ -281,8 +281,7 @@ fn the_devices_of_an_updated_box_keep_their_ids_and_what_names_them() {
     use openecraft_core::model::connection::ConnectionKey;
     use openecraft_core::model::{electrofluid, process, Cable, SymbolInst, TextItem};
     use openecraft_core::properties::{set, Object};
-    let mut prj = Project::default();
-    prj.next_id = 1000;
+    let mut prj = Project { next_id: 1000, ..Default::default() };
     let sym = |id: u64, sym: &str, tag: &str, x: f32| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(x, 20.0), ..Default::default() };
     prj.pages[0].symbols = vec![sym(900, "coil", "-K1", 20.0), sym(901, "coil", "-K2", 60.0), sym(902, "terminal", "-X1", 100.0), sym(903, "coil", "-K9", 200.0)];
     let mut m = from_selection(&prj.pages[0], &BTreeSet::from([900, 901, 902]), "Unit");
