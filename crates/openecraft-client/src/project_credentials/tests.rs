@@ -146,7 +146,7 @@ fn failures_contain_only_the_operation_and_numeric_code() {
     }
 }
 
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "macos")))]
 #[test]
 fn unsupported_platforms_have_no_persistent_fallback() {
     let alice = account("https://server.test", "Alice");
@@ -156,7 +156,7 @@ fn unsupported_platforms_have_no_persistent_fallback() {
     assert!(!SystemCredentialStore.forget(&alice).unwrap());
 }
 
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "macos"))]
 #[test]
 fn windows_roundtrip_uses_only_unique_synthetic_entries_and_removes_them() {
     let unique = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
