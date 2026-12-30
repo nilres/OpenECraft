@@ -1037,6 +1037,9 @@ fn set_part_components(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let number = a.req("part").trim();
     let malformed = || tr("The components of a part are part numbers or objects with part, quantity and tag").to_string();
     let component = |v: &Value| -> Result<parts::Component, String> {
+        if v.as_object().is_some_and(|o| o.keys().any(|k| !["part", "quantity", "tag"].contains(&k.as_str()))) {
+            return Err(malformed());
+        }
         let part = v.as_str().or_else(|| v["part"].as_str()).map(str::trim).filter(|n| !n.is_empty()).ok_or_else(malformed)?;
         let quantity = match v.get("quantity") {
             None => 1.0,

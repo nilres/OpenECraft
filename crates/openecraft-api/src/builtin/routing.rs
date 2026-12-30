@@ -4,7 +4,7 @@
 //! installation zones).
 
 use openecraft_core::panel::{self, Enclosure, EnclosureExt, Face};
-use crate::builtin::common::{editable, enclosure_index, num_in, NO_MAX, PAGE};
+use crate::builtin::common::{editable, enclosure_index, num_in, settings_in, NO_MAX, PAGE};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
@@ -2616,6 +2616,9 @@ fn selection_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let mut set: CableSelection = ctx.project().wire_settings.cables.clone();
     if let Some(list) = a.value("list").and_then(Value::as_array) {
         set.list = list.iter().map(|v| {
+            if !v.is_string() {
+                settings_in(v, "list", &[("part", Kind::Str), ("max_voltage", Kind::Num)])?;
+            }
             let part = v.as_str().or_else(|| v["part"].as_str()).unwrap_or_default().trim().to_string();
             cable_part_named(ctx.project(), &part)?;
             let max_voltage = v["max_voltage"].as_f64().unwrap_or_default() as f32;
@@ -2653,6 +2656,7 @@ fn cable_end_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let mut rules = if a.flag("default") { EndRules::standard() } else { now.clone() };
     if let Some(list) = a.value("rules").and_then(Value::as_array) {
         rules.0 = list.iter().map(|v| {
+            settings_in(v, "rules", &[("by", Kind::Str), ("letters", Kind::Str), ("end", Kind::Str)])?;
             let text = |k: &str| v[k].as_str().unwrap_or_default().trim().to_string();
             let unknown = |e: String| crate::coded(crate::ErrorKind::NotFound, e);
             let by = EndBy::from_key(&text("by")).ok_or_else(|| unknown(tr_fmt!("Unknown rule for the ends of a cable: {}", text("by"))))?;
@@ -2806,6 +2810,7 @@ fn wiring_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let mut rules = now.clone();
     if let Some(list) = a.value("rules").and_then(Value::as_array) {
         rules.0 = list.iter().map(|v| {
+            settings_in(v, "rules", &[("kind", Kind::Str), ("potential", Kind::Str), ("shape", Kind::Str), ("first", Kind::Str), ("by_enclosure", Kind::Bool)])?;
             let text = |k: &str| v[k].as_str().unwrap_or_default().trim().to_string();
             let kind = Some(text("kind")).filter(|k| !k.is_empty()).map(|k| kind_of(&k)).transpose()?;
             let shape = match text("shape") {

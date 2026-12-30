@@ -8,7 +8,7 @@ use openecraft_core::model::*;
 use openecraft_core::structure;
 use openecraft_core::symlib::Symbols;
 use openecraft_i18n::{tr_const, tr_fmt};
-use serde_json::{json, Value};
+use serde_json::{json, Map, Value};
 
 pub const PAGE: Param = param("page", Kind::Str, tr_const!("Page name as shown by list_pages"));
 pub const SECTION: Param = param("section", Kind::Str, tr_const!("Section number as shown by list_sections, e.g. 2.3"));
@@ -108,6 +108,20 @@ pub fn unlocked(prj: &Project, name: &str) -> Result<usize, String> {
 /// kinds and classes contain none of them).
 pub fn words(text: &str) -> Vec<&str> {
     text.split(|c: char| c == ',' || c == ';' || c.is_whitespace()).filter(|w| !w.is_empty()).collect()
+}
+
+/// The settings of the object `v` inside the parameter `name`: one that is not among `known` or has another type is refused,
+/// as it would count as not given.
+pub fn settings_in<'a>(v: &'a Value, name: &str, known: &[(&str, Kind)]) -> Result<&'a Map<String, Value>, String> {
+    let wrong = |name: &str| tr_fmt!("Parameter {} has the wrong type", name);
+    let given = v.as_object().ok_or_else(|| wrong(name))?;
+    for (key, value) in given {
+        let (_, kind) = known.iter().find(|k| k.0 == key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", key)))?;
+        if !value.is_null() && !kind.fits(value) {
+            return Err(wrong(key));
+        }
+    }
+    Ok(given)
 }
 
 /// A wire colour of IEC 60757 or of the project (`BK`, `LBU`, also two colours such as

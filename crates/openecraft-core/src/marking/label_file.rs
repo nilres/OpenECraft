@@ -3,12 +3,16 @@
 
 use super::{by_material, markers, Encoding, FileFormat, Scheme};
 use crate::analysis::Analysis;
+use crate::error_kind::{coded, ErrorKind};
 use crate::forms;
 use crate::model::{Project, ReportId};
 use crate::table::header_matches;
 use crate::params::Text;
 use crate::xml::esc;
 use openecraft_i18n::{tr, tr_fmt};
+
+/// The most labels a file may have.
+const MAX_LABELS: usize = 1_000_000;
 
 /// The values of a label by the names of their columns.
 type Label = Vec<(Text, String)>;
@@ -98,6 +102,9 @@ pub fn label_file(prj: &Project, an: &Analysis, scheme: &Scheme, repeat: Option<
     let xml = f.format == FileFormat::Xml;
     let labels = labels(prj, an, scheme)?;
     let repeat = repeat.unwrap_or(f.repeat).max(1) as usize;
+    if repeat.saturating_mul(labels.len()) > MAX_LABELS {
+        return Err(coded(ErrorKind::OutOfRange, tr_fmt!("{}: {} is too large", "repeat", repeat)));
+    }
     let separator = if scheme.separator.is_empty() { ";" } else { scheme.separator.as_str() };
     let quoted = |s: &str| if s.contains(separator) || s.contains(['"', '\n']) { format!("\"{}\"", s.replace('"', "\"\"")) } else { s.to_string() };
     let text = |label: &Label| {
