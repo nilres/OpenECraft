@@ -78,11 +78,6 @@ impl Parts {
         let mut placed: HashSet<ObjectId> = parts.opening.iter().copied().collect();
         let mut bookmarks = below(&[b"Outlines"]);
         bookmarks.retain(|id| placed.insert(*id));
-        // What the catalog reaches beside the pages is no page's own.
-        let mut others = Vec::new();
-        references(&Object::Dictionary(catalog.clone()), &[b"Pages"], &mut others);
-        let others: HashSet<ObjectId> = reached(doc, others, &stop).into_iter().collect();
-
         let used: Vec<Vec<ObjectId>> = pages.iter().map(|&page| {
             let mut next = Vec::new();
             doc.objects.get(&page).into_iter().for_each(|o| references(o, &[b"Parent"], &mut next));
@@ -106,8 +101,8 @@ impl Parts {
                 if let Some(k) = number.get(id) {
                     uses.push(*k);
                 } else if users[id] == 1 {
-                    // What the catalog names too (a layer) stands with the rest.
-                    own.extend(Some(*id).filter(|id| !others.contains(id)));
+                    // Also what the catalog names too (a layer): the page is not whole without it.
+                    own.push(*id);
                 } else {
                     let k = number.len();
                     number.insert(*id, k);

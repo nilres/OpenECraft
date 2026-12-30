@@ -1,0 +1,1 @@
+- **NC data of rounded cutouts:** the rounded corners of cutouts and the ends of slots are arcs in the NC data (DXF, DWG); before, they were short straight lines up to 0.4 mm beside the arc.

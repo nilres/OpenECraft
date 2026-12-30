@@ -3986,6 +3986,33 @@ fn a_line_places_definition_points_on_several_wires() {
     assert!(run(&mut s, "update_definition_points", json!({"page": "1", "ids": ids, "color": "XX"})).is_err());
 }
 
+/// The connection goes on on another page: its wires there take the values in the same step, and a released page refuses them.
+#[test]
+fn a_line_across_a_connection_over_two_pages_changes_both_in_one_step() {
+    use crate::builtin::step_testing::{refused, Chain};
+    let mut prj = Project::new_default();
+    let mut second = prj.pages[0].clone();
+    (second.id, second.name) = (prj.new_id(), "2".into());
+    prj.pages.push(second);
+    let mut c = Chain::new(prj);
+    for page in ["1", "2"] {
+        c.prepare("place_symbol", json!({"page": page, "symbol": "intr", "x": 40, "y": 40, "label": "A"}));
+        c.prepare("add_wire", json!({"page": page, "points": [[40, 40], [80, 40]]}));
+    }
+    let place = json!({"page": "1", "points": [[60, 30], [60, 50]], "color": "BU"});
+    let mut released = c.prj.clone();
+    released.pages[1].locked = true;
+    refused(&c.plugins, &released, "place_definition_points", place.clone());
+    c.step("place_definition_points", place);
+    assert!(c.prj.pages.iter().all(|p| p.wires[0].color == "BU"), "both pages");
+    let update = json!({"page": "1", "ids": [c.prj.pages[0].conn_defs[0].id], "color": "RD"});
+    let mut released = c.prj.clone();
+    released.pages[1].locked = true;
+    refused(&c.plugins, &released, "update_definition_points", update.clone());
+    c.step("update_definition_points", update);
+    assert!(c.prj.pages.iter().all(|p| p.wires[0].color == "RD"), "both pages");
+}
+
 /// F06.7: values given to connections by one of their wires, as the Connections pane does.
 #[test]
 fn connections_take_values_on_their_points_or_a_new_one() {

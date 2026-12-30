@@ -1,5 +1,6 @@
 use super::*;
 use crate::panel::{Enclosure, Face, ItemKind, PanelItem};
+use crate::production::{CutoutShape, Opening};
 
 /// A cabinet with a rail (tapped holes) and two round cutouts, 6 and 60 mm, on the plate.
 fn cabinet() -> Project {
@@ -107,4 +108,27 @@ fn settings_no_reader_takes_are_refused() {
     for name in ["", "a/b", "{sheet}"] {
         assert!(!refused(&|s| s.file_name = name.into()).is_empty());
     }
+}
+
+#[test]
+fn rounded_corners_are_arcs_and_no_chords() {
+    let opening = |w, h, radius, angle| Opening { item: 1, center: p(100.0, 200.0), w, h, round: false, shape: CutoutShape::Rect, angle, radius, points: Vec::new() };
+    // The ends of a slot are two quarters each, a rounded rectangle has a side between them.
+    assert_eq!([opening(92.0, 40.0, 20.0, 30.0).rounded().len(), opening(92.0, 40.0, 5.0, 30.0).rounded().len(), opening(40.0, 40.0, 20.0, 0.0).rounded().len()], [6, 8, 4]);
+    for o in [opening(92.0, 40.0, 20.0, 0.0), opening(92.0, 40.0, 5.0, 30.0), opening(40.0, 92.0, 20.0, -70.0)] {
+        let points = o.rounded();
+        for (i, &(a, bulge)) in points.iter().enumerate().filter(|(_, q)| q.1 != 0.0) {
+            // The middle of the arc is its bulge to the right of the chord with y up, the way from `a` to `b`.
+            let b = points[(i + 1) % points.len()].0;
+            let half = (b - a) * 0.5;
+            let middle = a + half + p(half.y, -half.x) * -bulge;
+            let q = o.local(middle);
+            let corner = p(o.w / 2.0 - o.radius, o.h / 2.0 - o.radius);
+            assert!(((q.x.abs() - corner.x).hypot(q.y.abs() - corner.y) - o.radius).abs() < 1e-3 && q.x.abs() > corner.x && q.y.abs() > corner.y, "{o:?} {q:?}");
+        }
+    }
+    let mut prj = cabinet();
+    prj.layout.enclosures[0].items.push(PanelItem { id: 4, kind: ItemKind::Cutout, x: 100.0, y: 400.0, w: 92.0, h: 40.0, cutout: crate::model::panel::CutoutForm { shape: CutoutShape::Slot, ..Default::default() }, ..Default::default() });
+    let dxf = nc_dxf(&prj, 0, Face::Plate);
+    assert_eq!((dxf.matches("\n42\n-0.414214\n").count(), dxf.matches("0\nVERTEX\n").count()), (4, 4 + 6));
 }
