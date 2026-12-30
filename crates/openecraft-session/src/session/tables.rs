@@ -227,7 +227,7 @@ impl Session {
         let Some(waiting) = self.checks_waiting.take() else { return };
         // The front end took its runner back meanwhile: they run here.
         let runner = self.runner.clone().unwrap_or_else(Runner::inline);
-        self.check_beside(&runner, *waiting);
+        self.check_beside(&runner, *waiting, None);
     }
 
     /// How long until the checks that wait for tables start without them, for a front end that sleeps between events: it is

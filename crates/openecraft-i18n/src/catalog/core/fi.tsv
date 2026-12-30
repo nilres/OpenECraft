@@ -734,7 +734,7 @@ Cross reference display	Ristiviittausten näyttö
 Cross-section and cut length	Poikkipinta-ala ja katkaisupituus
 Cross-section of the motor circuit	Moottoripiirin poikkipinta-ala
 Cross-section {} carries {} A, less than the {} A of {}	Poikkipinta-ala {0} kestää {1} A, vähemmän kuin kohteen {3} {2} A
-Cross-section {} carries {} A, less than the {} A of {} ({})	Poikkipinta-ala {} kestää {} A, mikä on vähemmän kuin kohteen {} {} A ({})
+Cross-section {} carries {} A, less than the {} A of {} ({})	Poikkipinta-ala {0} kestää {1} A, mikä on vähemmän kuin kohteen {3} {2} A ({4})
 Cross-section {} carries {} A, {} behind {} needs {} A ({} {}; {})	Poikkipinta-ala {} kestää {} A, {} kohteen {} takana tarvitsee {} A ({} {}; {})
 Cross-section {} may be protected with {} A at most, {} has {} A ({} {})	Poikkipinta-ala {} saa olla suojattu enintään {} A:lla, kohteessa {} on {} A ({} {})
 Cross-section {} may feed {} A at most, {} behind {} takes {} A ({}, {})	Poikkipinta-ala {} saa syöttää enintään {} A, {} kohteen {} takana ottaa {} A ({}, {})
@@ -2005,7 +2005,7 @@ Not undone: another program or user changed {} since this step	Ei kumottu: toine
 Not undone: the project no longer holds what this step left	Ei kumottu: projekti ei enää sisällä sitä, minkä tämä vaihe jätti
 Not undone: the steps before {} were removed from the history of the project folder	Ei kumottu: vaiheet ennen {} on poistettu projektikansion historiasta
 Not undone: {} changed {} since this step	Ei kumottu: {} muutti kohdetta {} tämän vaiheen jälkeen
-Not verified, {}: it decides about {}	Ei todennettu, {}: se ratkaisee kohteen {}
+Not verified, {}: it decides about {}	Ei todennettu, {}: siitä riippuu {}
 Nothing can be sent: the master library cannot be read whole, and what is missing could be a newer state ({})	Mitään ei voi lähettää: pääkirjastoa ei voi lukea kokonaan, ja puuttuva osa voi olla uudempi tila ({})
 Nothing can be sent: the master library {} has an older file format, and older programs that still read it would misread the items. Open it with this version and save it first	Mitään ei voi lähettää: pääkirjastolla {} on vanhempi tiedostomuoto, ja sitä yhä lukevat vanhemmat ohjelmat lukisivat kohteet väärin. Avaa ja tallenna se ensin tällä versiolla
 Nothing can be sent: the master library {} was written by a newer version	Mitään ei voi lähettää: pääkirjaston {} on kirjoittanut uudempi versio
@@ -4238,7 +4238,7 @@ routed	reititetty
 routing path {} ({})	reitityspolku {} ({})
 section at {} = {} mm	leikkaus kohdassa {} = {} mm
 section {}	osio {}
-segment {} of the harness {}	johtosarjan {} segmentti {}
+segment {} of the harness {}	johtosarjan {1} segmentti {0}
 shield clamp ({} mm away)	suojavaipan kiinnitin ({} mm:n päässä)
 silver	hopea
 starts with	alkaa
@@ -4863,7 +4863,7 @@ yellow	keltainen
 {}: not verified, whether its {} A are right for the motors: the current of one after its table is not known	{}: ei todennettu, onko sen {} A oikein moottoreille: yhden moottorin taulukkovirta ei ole tiedossa
 {}: not verified, which current on the nameplate of the motor {} holds is not known: its overload protection	{}: ei todennettu, ei tiedetä mikä moottorin {} arvokilven virroista pätee: sen ylikuormitussuoja
 {}: not verified, which of the currents of its part holds for the voltage of its circuit is not known ({})	{}: ei todennettu, ei tiedetä mikä osan virroista pätee virtapiirin jännitteelle ({})
-{}: not verified, wires for less than its {} A branch off to protective devices or motors, the thinnest {}: a person has to check the rules for taps, the length, the capacity against the device, the protection from damage and the device at the end (NFPA 70, 240.4(E) and 430.53(D))	{}: ei todennettu, alle sen {} A kestävät johtimet haarautuvat suojalaitteille tai moottoreille, ohuin {}: suunnittelijan on tarkistettava haaroitussäännöt, pituus, virrankesto suojalaitteeseen nähden, mekaaninen suojaus ja pään laite (NFPA 70, 240.4(E) ja 430.53(D))
+{}: not verified, wires for less than its {} A branch off to protective devices or motors, the thinnest {}: a person has to check the rules for taps, the length, the capacity against the device, the protection from damage and the device at the end (NFPA 70, 240.4(E) and 430.53(D))	{}: ei todennettu, alle sen {} A kestävät johtimet haarautuvat suojalaitteille tai moottoreille, ohuin {}: ihmisen on tarkistettava haaroitussäännöt, pituus, virrankesto suojalaitteeseen nähden, mekaaninen suojaus ja pään laite (NFPA 70, 240.4(E) ja 430.53(D))
 {}: not verified, wires on its output without a protective device are not checked	{}: ei todennettu, sen lähdön johtimia ilman suojalaitetta ei tarkisteta
 {}: not verified, {}	{}: ei todennettu, {}
 {}: not verified, {} A for the motor group {}: the conditions of {}, {} are not checked	{}: ei todennettu, {} A moottoriryhmälle {}: ehtoja {}, {} ei tarkisteta
