@@ -122,6 +122,7 @@ impl App {
             Some(PartAsk::Show(number)) => self.parts_ui.show_part(&number, true),
             Some(PartAsk::Select(tag)) => self.parts_ui.select_for(&tag),
             Some(PartAsk::Replace(tag, number)) => self.parts_ui.replace_for(&tag, &number),
+            Some(PartAsk::Terminals(strip, terminals)) => self.parts_ui.terminals_for(&strip, terminals),
             None => {}
         }
         if let Some(tag) = out.focus_device {

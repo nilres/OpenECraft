@@ -797,6 +797,7 @@ fn without_threads_edits_and_languages_are_routed_elsewhere() {
     assert!(s.routing_wanted());
     s.routing_asked();
     s.routing_found(None);
+    assert!(!s.routing_wanted(), "the next analysis searches here");
     s.refresh(&plugins, false);
     assert!(!s.analysis.routes_pending && !s.routing());
     move_k1(&mut s);
@@ -1723,6 +1724,126 @@ mod tracked_changes {
         assert_eq!(small, large, "the pages and rows compared and copied follow the change, not the project");
         assert_eq!((small.projects_cloned, small.ids_synced), (0, 0), "{small:?}");
         assert!(small.pages_compared <= 2, "{small:?}");
+    }
+
+    /// The demo with its circuit pages copied until it has `pages` pages: a cable, an enclosure with its cable glands and
+    /// numbers on the wires. Every object has an id of its own.
+    fn wired(pages: usize) -> Session {
+        let mut prj = demo_project();
+        let circuits: Vec<Page> = prj.pages.iter().filter(|pg| !pg.symbols.is_empty()).cloned().collect();
+        for n in 0.. {
+            if prj.pages.len() >= pages {
+                break;
+            }
+            for of in &circuits {
+                let mut pg = of.clone();
+                (pg.id, pg.name) = (prj.new_id(), format!("{}.{n}", of.name));
+                openecraft_core::options::item_ids_mut(&mut pg, |id| *id = prj.new_id());
+                prj.pages.push(pg);
+            }
+        }
+        prj.normalize();
+        openecraft_core::routing3d::glands::add_missing(&mut prj);
+        Session::new(prj, None)
+    }
+
+    /// The ops of the editor that move the symbol `id` of the page at `page` by `d`, with the ends of the wires at it.
+    fn dragged(s: &Session, page: usize, id: u64, d: openecraft_core::geom::P) -> Option<Vec<Op>> {
+        let sel = std::collections::BTreeSet::from([id]);
+        let ends = openecraft_core::ops::attached_wire_ends(&s.prj.symbol_table(), &s.prj.pages[page], &sel);
+        openecraft_core::ops::emit::move_ops(&s.prj, page, &sel, &ends, d)
+    }
+
+    /// What a push button moved with its two wires costs the engine, then its undo, its redo and the next such move.
+    fn wired_move(pages: usize) -> [stats::Counts; 2] {
+        let mut s = wired(pages);
+        let page = s.prj.pages.iter().rposition(|pg| pg.symbols.iter().any(|x| x.tag == "-S4")).unwrap();
+        let button = s.prj.pages[page].symbols.iter().find(|x| x.tag == "-S4").unwrap().id;
+        // The first commit syncs the ids of the project just opened.
+        s.edit_ops(Origin::Editor, "move", vec![set_pos(&s, s.prj.pages[page].symbols[0].id, 31.0)]).unwrap();
+        let before: Project = (*s.prj).clone();
+        let ops = dragged(&s, page, button, p(0.0, 2.0)).unwrap();
+        assert!(ops.iter().filter(|op| matches!(op, Op::Typed(TypedOp::Update { after: Object::Wire(_), .. }))).count() == 2, "{ops:?}");
+        let built = openecraft_core::netlist::built();
+        stats::reset();
+        s.edit_ops(Origin::Editor, "move", ops).unwrap();
+        let moved = stats::counts();
+        assert_ne!(s.prj.pages[page].conn_defs, before.pages[page].conn_defs, "a number went with its wire");
+        let after: Project = (*s.prj).clone();
+        // The next move, from the project the redo brings back. Built before the count: `move_ops` looks at every page.
+        let next = dragged(&s, page, button, p(0.0, 2.0)).unwrap();
+        stats::reset();
+        s.undo();
+        assert!(s.prj == before);
+        s.redo();
+        assert!(s.prj == after);
+        // The next move after them walks nothing either.
+        s.edit_ops(Origin::Editor, "move", next).unwrap();
+        let back = stats::counts();
+        assert_eq!(openecraft_core::netlist::built(), built, "no netlist of the project");
+        [moved, back]
+    }
+
+    #[test]
+    fn a_symbol_moved_with_its_wires_walks_no_whole_project() {
+        let ([moved, back], large) = (wired_move(20), wired_move(80));
+        assert_eq!([moved, back], large, "the step follows the change, not the project");
+        assert_eq!((moved.ids_synced, moved.ids_counted, moved.refs_settled), (0, 0, 0), "{moved:?}");
+        assert_eq!((moved.steps_searched, moved.cores_searched, moved.projects_cloned), (0, 0, 0), "{moved:?}");
+        assert!(moved.pages_compared <= 2 && back.pages_compared <= 2, "{moved:?}, {back:?}");
+        assert_eq!((back.steps_searched, back.refs_settled, back.ids_synced, back.ids_counted, back.cores_searched), (0, 0, 0, 0, 0), "{back:?}");
+    }
+
+    /// Symbols dragged with their wires, torn off them and renamed, with undo and redo: a session that leaves the walks of
+    /// the project out has the project of one that syncs all of it every time, and misses no cable gland.
+    #[test]
+    fn random_moves_with_wires_give_the_project_of_the_whole_sync() {
+        let (mut part, mut whole) = (wired(14), wired(14));
+        let mut seed = 0x9e37_79b9_7f4a_7c15_u64;
+        let mut below = |n: usize| {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            (seed % n as u64) as usize
+        };
+        stats::reset();
+        let (mut walked, mut wires) = (0, 0);
+        for step in 0..150 {
+            let on: Vec<usize> = (0..part.prj.pages.len()).filter(|&i| !part.prj.pages[i].symbols.is_empty()).collect();
+            let page = on[below(on.len())];
+            let id = part.prj.pages[page].symbols[below(part.prj.pages[page].symbols.len())].id;
+            let d = [p(0.0, 2.0), p(4.0, 0.0), p(-2.0, 6.0), p(60.0, 0.0)][below(4)];
+            let (kind, undo) = (below(8), below(3) > 0);
+            let ops = match kind {
+                0..=4 => dragged(&part, page, id, d),
+                5 => Some(vec![set_pos(&part, id, 30.0 + step as f32)]),
+                6 => Some(vec![Op::Typed(TypedOp::set(&part.prj, id, PropRef::SymbolTag, Value::Text(format!("-K{}", 7000 + step % 5))).unwrap())]),
+                _ => None,
+            };
+            wires += usize::from(ops.iter().flatten().any(|op| matches!(op, Op::Typed(TypedOp::Update { after: Object::Wire(_), .. }))));
+            for (s, all) in [(&mut part, false), (&mut whole, true)] {
+                let before = stats::counts();
+                if all {
+                    (s.id_use, s.ids_synced_rev) = (None, None);
+                }
+                match &ops {
+                    Some(ops) => s.edit_ops(Origin::Editor, "edit", ops.clone()).unwrap(),
+                    None if kind < 7 => {}
+                    None if undo => s.undo(),
+                    None => s.redo(),
+                }
+                walked += if all { 0 } else { stats::counts().ids_synced - before.ids_synced };
+            }
+            assert!(*part.prj == *whole.prj, "step {step}: {ops:?}");
+            assert!(*part.prj == *part.history.committed(), "step {step}: the project committed");
+            assert_eq!(part.prj.peek_id(), whole.prj.peek_id(), "the counter of ids at step {step}");
+            assert_eq!(part.prj.project.clone().bound_ids(), whole.prj.project.clone().bound_ids(), "the holders at step {step}");
+            assert!(part.prj.device_ids_current(), "step {step}");
+            let missing = openecraft_core::routing3d::glands::add_missing(&mut part.prj.project.clone()).added;
+            assert!(missing.is_empty(), "step {step}: {ops:?}");
+        }
+        assert!(wires > 40, "{wires} moves with wires");
+        assert!(walked < 15, "{walked} syncs of the whole project");
     }
 
     #[test]
@@ -3409,6 +3530,88 @@ fn report_blocks_that_follow_without_a_change_do_not_hold_back_the_checks() {
     rename(&mut s, "Renamed");
     s.refresh(&plugins, false);
     assert!(s.check_request(&plugins).is_some(), "the block changed nothing: no write waits for a commit");
+}
+
+/// Only the wiring told whether a routing found by the worker of the page is of the project: after an edit that leaves the
+/// wiring as it is (here the reserve of the cables) the old routes were kept for good.
+#[test]
+fn a_routing_found_elsewhere_is_not_taken_for_a_project_edited_meanwhile() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let worker = |s: &Session| search_routing(&serde_json::to_string(&*s.prj).unwrap(), openecraft_i18n::lang().code(), "").unwrap();
+    let longer = |s: &mut Session| {
+        s.prj.test_edit().layout.routing.cable_reserve += 500.0;
+    };
+    let show = |s: &mut Session| {
+        for _ in 0..2 {
+            s.opening_shown();
+            s.refresh(&plugins, false);
+        }
+        assert!(s.opening().is_none());
+    };
+    let mut s = Session::new(demo_project(), None);
+    s.threaded = false;
+    s.search_routing_elsewhere(true);
+    show(&mut s);
+    // The routing of the project as it is now is asked for, found and taken.
+    let settle = |s: &mut Session, on: &str| {
+        assert!(s.analysis.routes_pending && s.routing_wanted(), "{on}: the project as it is now is to be searched");
+        let found = worker(s);
+        s.routing_asked();
+        s.routing_found(Some(&found));
+        assert!(!s.routing_wanted(), "{on}: not searched a second time before the analysis takes it");
+        s.refresh(&plugins, false);
+        assert!(!s.analysis.routes_pending && !s.routing(), "{on}");
+        assert_eq!(s.analysis.routing, Analysis::build(&s.prj).routing, "{on}: as routed at once");
+    };
+    let before = s.analysis.routing.clone();
+    longer(&mut s);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    settle(&mut s, "an edit");
+    assert_ne!(s.analysis.routing, before, "the reserve shows in the lengths");
+
+    // A gesture writes to the project and is not committed when the answer comes.
+    longer(&mut s);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    let found = worker(&s);
+    s.routing_asked();
+    longer(&mut s);
+    s.routing_found(Some(&found));
+    s.refresh(&plugins, true);
+    assert!(s.analysis.routes_pending && !s.routing_wanted(), "nothing is searched before the gesture ends");
+    s.commit(true);
+    s.refresh(&plugins, false);
+    settle(&mut s, "a gesture");
+
+    // An edit after the answer, before the analysis: the answer of a plugin to an event.
+    longer(&mut s);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    let found = worker(&s);
+    s.routing_asked();
+    s.routing_found(Some(&found));
+    longer(&mut s);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    settle(&mut s, "an edit after the answer");
+
+    // A project being opened that is edited while its routing is searched.
+    let mut s = Session::new(demo_project(), None);
+    s.threaded = false;
+    s.search_routing_elsewhere(true);
+    let found = worker(&s);
+    s.await_routing();
+    longer(&mut s);
+    s.commit(true);
+    s.routing_found(Some(&found));
+    assert!(s.routes_here(), "it is to be searched again");
+    let found = worker(&s);
+    s.await_routing();
+    s.routing_found(Some(&found));
+    assert!(!s.routes_here());
+    show(&mut s);
+    assert_eq!(s.analysis.routing, Analysis::build(&s.prj).routing, "the project opened");
 }
 
 #[test]

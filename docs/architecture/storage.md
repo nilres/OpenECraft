@@ -1721,6 +1721,17 @@ it runs at once on the calling thread; the command line and the servers do not u
   Changes
   without a line (a restored project, a line the journal refused) and a session without a runner are folded first, as before.
   After a fold or read that failed nothing is tried here: the copy stored has the changes.
+- **A library folder synchronized with** (`openecraft/src/app/library_sync_ui.rs`, `LibraryReads`), a master library or one the user
+  picks, may be on a slow share: a job reads it, for the sync and for what can be sent back (`Source::read`). The
+  window compares it with the project once the files have the last edits, between two edits. The masters of a project just
+  opened are read one after the other: what is taken from one is in the files before the next is read. A sync the user
+  asks for waits for none of them, and its dialog comes once its folder is read; while the dialog of another standard or
+  project is open it waits until that is closed (`LibrarySyncUi::show`), with a notice. When the project changed while it waited, its folder is read again as it is shown. When the project changed since the plan was
+  made, *Synchronize* has the folder read again too. The result is of the project it was read for: with another project or
+  branch shown there, or another master named, it is dropped. The status bar names the folder, with Cancel. A read given up
+  stops before its next file. While its thread still runs no other one reads that folder: the next read of it begins after it,
+  so a share that does not answer holds one thread, and no result is older than the click that asked for it. Nothing waits
+  for these jobs, closing the program neither.
 - **Who waits** (`Session::finish_fold`, `Session::wait_folded`): closing or replacing the project, the start of a Save as, the
   switch to a branch, an archive, a copy, a new project ID, the project database, a project read to compare or insert,
   the library sync, the assistant's reads of the folder, a fold another program asks for
@@ -1744,7 +1755,8 @@ What still runs on the window's thread:
   pause while a function waits for the files. They wait for the lock of the folder, up to 10 s;
 - one more try of a branch whose write failed, when it is left, and a job that holds the files while the project is left: a merge
   of git is asked to stop;
-- the read of a master library, which may be on a slow share;
+- sending library items back, which writes into the master library and compares with it again, and the comparison of a library
+  that was read with the project;
 - the second try of a Save whose job failed for another reason than the lock;
 - the claim of the folder, or the connection to its host, as a project is opened, and by a host on a share that lost its lease
   while the computer slept: it looks for the new host once on this thread, then beside the window;
