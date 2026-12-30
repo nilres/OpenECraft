@@ -149,6 +149,16 @@ pub fn enclosure_loss(prj: &Project, e: &Enclosure) -> (f32, Vec<String>) {
     (devices.iter().filter_map(|d| d.loss).map(|(l, _)| l).sum(), without)
 }
 
+/// Effective surface of an enclosure (m²).
+fn surface(e: &Enclosure) -> f32 {
+    e.climate.installation.surface(e.width / 1000.0, e.height / 1000.0, e.depth / 1000.0).max(0.01)
+}
+
+/// How much a power loss (W) warms the inside of an enclosure through its walls alone, K.
+pub(crate) fn rise_without_cooling(e: &Enclosure, loss: f32) -> f32 {
+    loss / (e.climate.material.k() * surface(e))
+}
+
 /// Climate calculation of an enclosure.
 pub fn calculate(prj: &Project, e: &Enclosure) -> ClimateResult {
     let c = &e.climate;
@@ -158,9 +168,9 @@ pub fn calculate(prj: &Project, e: &Enclosure) -> ClimateResult {
     if e.is_assembly() {
         return ClimateResult { surface: 0.0, loss, without_data, inside: c.ambient_max, cooling: Cooling::None, heating: 0.0, dew_point, open: true };
     }
-    let surface = c.installation.surface(e.width / 1000.0, e.height / 1000.0, e.depth / 1000.0).max(0.01);
+    let surface = surface(e);
     let ka = c.material.k() * surface;
-    let inside = c.ambient_max + loss / ka;
+    let inside = c.ambient_max + rise_without_cooling(e, loss);
     // Heat that the walls cannot give off at the highest inside temperature.
     let excess = loss - ka * (c.inside_max - c.ambient_max);
     let difference = c.inside_max - c.ambient_max;

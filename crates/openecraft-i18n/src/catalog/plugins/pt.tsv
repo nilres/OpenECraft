@@ -1546,7 +1546,6 @@ The width of the table must be from 20 to 1000 mm	A largura da tabela tem de ser
 The wire has no length	A ligação não tem comprimento
 The wire that jumps: vertical or horizontal	O fio que salta: vertical ou horizontal
 The wrap width must not be negative	A largura de quebra não pode ser negativa
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulação térmica da placa de montagem: temperaturas do ar, ponto quente, fontes de calor e a temperatura em cada dispositivo
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Espessura das paredes externas em mm, 0 a 2000 (padrão 300): as aberturas das janelas têm a mesma profundidade
 This format needs an output file (path)	Este formato requer um arquivo de saída (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Inclinação dos módulos num telhado plano ou das mesas no solo em graus

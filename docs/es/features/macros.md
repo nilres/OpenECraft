@@ -63,6 +63,21 @@ sustituye una actualización. El campo sobre la lista la filtra por macro, pági
 (`macro_box`, `add`, `release`) y `remove_macro_boxes` (`macro_box`, `name` o `all`), que elimina cajas y deja sus elementos, para un
 proyecto que se vaya a entregar sin ellas.
 
+**Datos de una macro**: la ficha de una macro tiene su **Versión**, su **Proyecto de origen** y su **Origen** (un número de plano, una hoja de datos).
+Cada caja de macro los contiene con la descripción de su macro, de modo que se conocen también sin la biblioteca. Una macro con otra versión
+está *modificada en la biblioteca*: la actualización escribe los datos nuevos y deja los elementos si el contenido es el mismo. *Datos* en la
+lista **Cajas de macro (n)** cambia los de una caja: en un proyecto de macros los recibe la macro generada a partir de ella, y guardar una caja en
+la biblioteca se los da a su macro. La actualización de una macro colocada los sustituye por los de su macro. Comandos: `set_macro_box_data`
+(`macro_box`, `version`, `source_project`, `reference`, `description`) y los mismos parámetros de `define_macro_box`, `make_macro`, `define_macro` y
+`save_macro`.
+
+**Esquemas de actualización**: un esquema guarda qué cajas de macro toma una actualización: los nombres de macros y de páginas, uno por
+línea, con `*` para cualquier carácter y `?` para uno solo, y *Solo macros con otra versión*. *Nuevo esquema…* y *Editar esquema…* en la
+lista **Cajas de macro (n)** lo abren; el esquema elegido allí decide qué toma la actualización de las macros modificadas, y *Todas las
+cajas de macro* actualiza cada caja modificada. Lo que un esquema deja fuera queda como está y conserva su estado. Los esquemas pertenecen
+al proyecto y pueden venir de una norma. Comandos: `list_macro_update_schemes`, `set_macro_update_scheme` (`name`, `macros`, `pages`,
+`new_version`, `new_name`, `remove`) y `scheme` de `update_macro` y `update_macro_boxes`.
+
 **Equipos que el proyecto ya tiene**: con *Identificadores nuevos* los equipos de una macro reciben los siguientes
 identificadores libres; con *Conservar los identificadores* sus funciones se unen al equipo del mismo identificador, una
 función principal más como función auxiliar, y el equipo conserva sus artículos y datos. Los cables reciben en ambos casos

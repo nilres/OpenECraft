@@ -1545,7 +1545,6 @@ The width of the table must be from 20 to 1000 mm	A táblázat szélessége 20 �
 The wire has no length	A kapcsolatnak nincs hossza
 The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy horizontal
 The wrap width must not be negative	A tördelési szélesség nem lehet negatív
-Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	A szerelőlap termikus szimulációja: léghőmérsékletek, forró pont, hőforrások és a hőmérséklet minden készüléknél
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	A külső falak vastagsága mm-ben, 0–2000 (alapérték 300): az ablakok nyílásai ilyen mélyek
 This format needs an output file (path)	Ehhez a formátumhoz kimeneti fájl szükséges (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	A modulok dőlésszöge lapostetőn vagy a szabadföldi asztaloké fokban

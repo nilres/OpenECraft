@@ -1654,6 +1654,7 @@ impl PropertiesState<'_> {
         // Picking a cable and numbering its cores assign the crossed wires too: they need the command.
         let switched_off = self.plugins.command("apply_cable_definition").is_none();
         let mut edits = Vec::new();
+        let mut shield = None;
         egui::Grid::new("cbdprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Cable"));
             ui.add_enabled_ui(!switched_off, |ui| {
@@ -1670,7 +1671,12 @@ impl PropertiesState<'_> {
             .on_disabled_hover_text(tr("The plugin of this command is switched off"));
             ui.end_row();
             ui.label(tr("Shield"));
-            ui.checkbox(&mut def.shield, "");
+            ui.horizontal(|ui| {
+                ui.checkbox(&mut def.shield, "");
+                if def.shield {
+                    shield = super::cables_ui::shield_name_input(ui, &before, self.plugins.command("show_shield").is_some());
+                }
+            });
             ui.end_row();
             ui.label(tr("Crossed wires"));
             ui.label(crossed.len().to_string());
@@ -1747,6 +1753,9 @@ impl PropertiesState<'_> {
             edits.insert(0, Step::OpenObject { page: pi, before: Object::CableDef(Box::new(before)), after: Object::CableDef(Box::new(def)) });
         }
         // The edits of the frame first, then the click.
+        if let Some((name, page)) = shield.zip(self.session.prj.pages.get(pi).map(|p| p.name.clone())) {
+            edits.push(Step::Run("show_shield", serde_json::json!({ "page": page, "id": id, "name": name })));
+        }
         if let Some(tag) = picked {
             edits.push(Step::PickCable(pi, id, tag));
         }

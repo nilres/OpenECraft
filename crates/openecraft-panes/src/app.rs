@@ -119,6 +119,7 @@ pub mod plug_sides_ui;
 pub mod plugs_ui;
 pub mod tables_ui;
 pub mod page_filter_ui;
+pub mod page_rename_ui;
 pub mod pages_ui;
 pub mod page_dnd;
 pub mod sections_ui;

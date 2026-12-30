@@ -22,6 +22,8 @@ pub(super) mod math;
 pub(super) mod text;
 pub(super) mod units;
 
+pub use text::wildcard;
+
 /// The code of a function: its values, evaluated.
 pub type Builtin = fn(&[Value]) -> Result<Value, String>;
 

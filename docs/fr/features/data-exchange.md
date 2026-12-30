@@ -18,7 +18,8 @@ pages ou par type de page (`bookmarks`) avec un texte de votre choix (`bookmark_
 toutes les pages une fois par langue, chaque langue avec ses propres signets), sur demande avec une page par appareil
 après les dessins (`device_pages` : ses propriétés, ses articles et un lien vers chaque endroit où il est dessiné ; sa
 fonction principale dans le dessin y mène ; `device_filter` ne prend que les appareils dont le repère correspond, p. ex.
-`*-K*, =A1*`), sur demande avec des liens à travers tous les endroits d'un appareil (`jump_chain` : un clic sur le tiers
+`*-K*, =A1*` ; `device_areas` choisit ses sections et leur ordre, `device_properties` et `part_properties` les propriétés
+qu'elles contiennent, chacune sous un nom de votre choix si demandé, p. ex. `device.description=Usage; device.width`), sur demande avec des liens à travers tous les endroits d'un appareil (`jump_chain` : un clic sur le tiers
 gauche d'un symbole mène à l'endroit suivant, sur le tiers droit au précédent, au milieu à la fonction principale),
 sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
 verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais)
@@ -351,6 +352,7 @@ les potentiels viendront à une étape ultérieure.
 | Placement de fonction | un symbole à part, dessiné avec le symbole que l'export définit, avec la désignation de son appareil (`-K11`) comme repère, précédée des textes `=` et `+` du cadre de structure où se trouve son emplacement (`=A+B-K11`) ; la même désignation sur deux pages est un seul appareil, sa première fonction la fonction principale, les autres des fonctions auxiliaires ; une fonction sans désignation numérotée n'a pas de repère |
 | Lignes, polygones, cercles et textes dessinés sur la page | lignes, polygones, cercles et textes de la page |
 | Ligne de définition de câble (une fonction `SPECIAL/4` avec une ligne à travers des fils) | une définition de câble : les fils qu'elle croise deviennent les conducteurs de son câble, que sa désignation nomme (`-W1`) et qui prend les textes `=` et `+` du cadre de structure où sa ligne se trouve ; une ligne sans longueur reste un repère de connexion ; un câble dessiné sur une page suivante garde les conducteurs du premier et en prend un pour chaque fil qui lui manque ; un point de définition de connexion là où la ligne croise un fil donne au conducteur son numéro ou sa couleur ; le câble prend l'article et la section de la ligne et les conducteurs libres de l'article |
+| Point de définition de connexion sur un fil | un point de définition de connexion : son fil reçoit la couleur, la section, le type, la longueur et l'article qu'il nomme, et sa désignation ; une section dans une autre unité que mm² garde le simple nombre du fichier |
 | ID d'objet d'une page, d'une fonction placée ou d'une ligne de définition de câble (`A1`) | une clé étrangère du système `eplan` |
 | Pages de vue d'ensemble, de vue d'ensemble des câbles, d'implantation et de vue du modèle | omises : l'export ne contient aucun dessin des pages de vue d'ensemble, elles sont générées à partir du projet ; l'implantation viendra à une étape ultérieure |
 

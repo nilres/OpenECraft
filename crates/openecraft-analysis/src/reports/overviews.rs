@@ -402,6 +402,7 @@ pub(super) fn placed_macros(prj: &Project) -> Table {
         (tr_const!("Macro"), 1.6),
         (tr_const!("Description"), 2.0),
         (tr_const!("Variant"), 0.8),
+        (tr_const!("Version"), 0.8),
         (tr_const!("Value set"), 1.2),
         (tr_const!("Values"), 2.4),
         (tr_const!("Page"), 0.8),
@@ -412,8 +413,10 @@ pub(super) fn placed_macros(prj: &Project) -> Table {
         let kept = macros::kept(prj, &b.name);
         let set = kept.and_then(|m| m.value_sets.iter().find(|preset| !preset.values.is_empty() && preset.values == b.values)).map(|preset| preset.name.clone());
         let values = b.values.iter().map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>().join("; ");
+        // A box placed by an older version does not hold it.
+        let description = if b.description.is_empty() { kept.map(|m| m.description.clone()).unwrap_or_default() } else { b.description.clone() };
         let item = macro_boxes::live_items(&prj.pages[page], b).first().copied().unwrap_or(0);
-        t.push(vec![b.name.clone(), kept.map(|m| m.description.clone()).unwrap_or_default(), b.variant.clone(), set.unwrap_or_default(), values, prj.pages[page].name.clone()], Some((page, item)));
+        t.push(vec![b.name.clone(), description, b.variant.clone(), b.data.version.clone(), set.unwrap_or_default(), values, prj.pages[page].name.clone()], Some((page, item)));
     }
     t
 }
