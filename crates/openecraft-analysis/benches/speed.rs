@@ -594,16 +594,15 @@ fn longest_report_frame(s: &mut Session, plugins: &Plugins, edits: usize, on_wor
 
 /// Turns to a page of each of [`REPORTS`] whose table nothing asked for yet, polled frame by frame until the page has
 /// its table. Gives the longest time the UI thread spent in one frame.
-fn longest_turn_frame(s: &mut Session, plugins: &Plugins) -> f64 {
+fn longest_turn_frame(s: &Session, plugins: &Plugins) -> f64 {
     let (first, count) = (s.prj.pages.len(), REPORTS.len());
-    s.edit(openecraft_core::engine::Origin::default(), "add_page", |p| {
-        for kind in REPORTS {
-            _ = ops::add_page(p, PageKind::Report(kind.into()), p.pages.len());
-        }
-    });
+    let mut prj = Project::clone(&s.prj);
+    for kind in REPORTS {
+        let at = prj.pages.len();
+        ops::add_page(&mut prj, PageKind::Report(kind.into()), at);
+    }
     // A session of its own: that one has the tables of the report runs.
-    let mut turned = Session::new(s.prj.clone(), None);
-    s.undo();
+    let mut turned = Session::new(prj, None);
     turned.wait_opened(plugins);
     turned.set_runner(Some(Runner::new(|work| drop(std::thread::spawn(work)), || {})));
     let mut longest = 0.0f64;
@@ -1249,7 +1248,7 @@ fn main() {
         ok &= report(pages, size, &EDIT_FRAME_WORKER, longest_frame(&mut session, &plugins, runs(5), true));
         ok &= report(pages, size, &EDIT_FRAME_INLINE, longest_frame(&mut session, &plugins, runs(3), false));
         ok &= report(pages, size, &REPORT_FRAME_WORKER, longest_report_frame(&mut session, &plugins, runs(5), true));
-        ok &= report(pages, size, &TURN_FRAME, longest_turn_frame(&mut session, &plugins));
+        ok &= report(pages, size, &TURN_FRAME, longest_turn_frame(&session, &plugins));
         ok &= report(pages, size, &EXPORT_FRAME, median_ms(runs(5), || drop((session.prj.clone(), session.analysis.copy()))));
         ok &= report(pages, size, &REPORT_FRAME_INLINE, longest_report_frame(&mut session, &plugins, runs(3), false));
         drop(session);
