@@ -548,7 +548,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 2 symbols
     // the shipped symbols are read as the symbol files of a project (`symlib::to_def`, roadmap 3.32)
     ("symbols", &["geom", "symlib"]),
-    ("symlib", &["geom", "model", "symbols", "text"]),
+    // item_number, item_schemes: a pinned symbol is found by its item number (roadmap 3.7).
+    ("symlib", &["geom", "item_number", "item_schemes", "model", "symbols", "text"]),
     // 3 the project file format (data only)
     ("model", &["finite", "geom", "graphics", "item_number", "objectid", "options", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "table", "units", "uuid"]),
     // 4 evaluation of the model
