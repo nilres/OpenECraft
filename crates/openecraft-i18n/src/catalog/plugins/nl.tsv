@@ -345,6 +345,7 @@ Doors and windows: left_in (default, hinged left seen from inside, opens into th
 Draw a circuit	Stroomkring tekenen
 Draw the contact image of coils and overload relays (default true)	De contactspiegel van spoelen en thermische relais tekenen (standaard true)
 Draw the junction as a connection dot; its routing stays	Het T-stuk als verbindingspunt tekenen; de routering blijft
+Draw the shield of the cable at the line	De afscherming van de kabel bij de lijn tekenen
 Draw wires in their colour	Draden in hun kleur tekenen
 Draw wires to the connection points facing its free arms	Draden tekenen naar de aansluitpunten tegenover zijn vrije armen
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tekenschaal: werkelijke lengte per millimeter op de pagina, bijv. 50 voor 1 : 50 (afmetingen van vormen, nieuwe maatvoeringen)
@@ -514,8 +515,10 @@ Hoses / pipes: length in m	Slangen / buizen: lengte in m
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Slangen / buizen: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; leeg = projectstandaard)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Slangen, fluïdumnetten en -groepen, elektro-fluïdumkoppelingen en PCT-lussen
 How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Hoe contactspiegels worden getekend: mirror (de contacten met hun aansluitpunten, standaard) of cross (de kruisverwijzingen onder een maakcontact en een verbreekcontact)
+How far below the middle of the line the shield is drawn, in mm	Hoe ver onder het midden van de lijn de afscherming wordt getekend, in mm
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hoe ver het onder het plafond hangt in mm (0: op het plafond)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hoe ver het is neergelaten vanaf de bovenkant van het raam, 0 (omhoog) tot 1 (helemaal omlaag)
+How far right of the middle of the line the shield is drawn, in mm	Hoe ver rechts van het midden van de lijn de afscherming wordt getekend, in mm
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	ID van het routeringspad
 IP address or bus address	IP-adres of busadres

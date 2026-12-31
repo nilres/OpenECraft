@@ -3652,3 +3652,22 @@ fn a_moved_cable_definition_text_is_drawn_where_it_is_picked() {
     }
     assert_eq!(moved.1.len(), 2);
 }
+
+#[test]
+fn a_moved_shield_is_drawn_and_found_at_its_place() {
+    let mut prj = Project::default();
+    prj.pages[0].cable_defs.push(CableDef { id: 20, a: p(40., 60.), b: p(80., 60.), shield: true, shield_offset: p(0., 30.), ..Default::default() });
+    let cd = &prj.pages[0].cable_defs[0];
+    let mut draw = Rec::default();
+    draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+    assert_eq!(draw.line_positions, [(p(40., 60.), p(80., 60.))], "the line stays");
+    let mut area = R::nothing();
+    cd.shield_outline().into_iter().for_each(|q| area.extend(q));
+    assert!(area.center().dist(p(60., 90.)) < 0.01 && (area.width() - 40. * 0.84).abs() < 0.01, "{area:?}");
+    assert!(CableDef { shield: false, ..cd.clone() }.shield_outline().is_empty());
+    let (moved, plain) = (crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0), {
+        prj.pages[0].cable_defs[0].shield_offset = P::default();
+        crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0)
+    });
+    assert_ne!(moved, plain, "the export shows the place too");
+}

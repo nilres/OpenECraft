@@ -24,6 +24,7 @@ pub enum Grip {
     Frame(i8, i8),
     /// End or corner point: 0 = `a`, 1 = `b` of lines, dimensions and cable definition lines, the start of an
     /// arc or a sector (1), corner `i` of polylines and polygons, point `i` of splines.
+    /// Of a cable definition line 2 is the middle of its shield.
     Point(usize),
     /// A point on a circle (right, bottom, left, top): its radius.
     Radius(u8),
@@ -47,8 +48,8 @@ enum Item {
     /// One with corners of its own.
     DeviceBoxOutline(device_boxes::Shape),
     Dimension(P, P),
-    /// A cable definition line.
-    CableDef(P, P),
+    /// A cable definition line and the middle of its shield, when it draws one.
+    CableDef(P, P, Option<P>),
 }
 
 /// A grip being dragged: the item and its grip at the start of the drag.
@@ -76,7 +77,7 @@ fn item(prj: &Project, page: &Page, id: u64) -> Option<Item> {
         return Some(Item::Dimension(d.a, d.b));
     }
     if let Some(c) = page.cable_defs.iter().find(|c| c.id == id) {
-        return Some(Item::CableDef(c.a, c.b));
+        return Some(Item::CableDef(c.a, c.b, c.shield.then(|| c.shield_middle())));
     }
     let s = page.symbols.iter().find(|s| s.id == id && device_boxes::is_box(s))?;
     if s.page_outline().is_some() {
@@ -151,7 +152,8 @@ pub fn grips(prj: &Project, page_i: usize, id: u64) -> Vec<(Grip, P)> {
         Some(Item::Shape(s)) => shape_grips(&s),
         Some(Item::Image(r, angle)) => turned(frame(r, false), r, angle),
         Some(Item::StructureBox(r) | Item::DeviceBox(r)) => frame(r, true),
-        Some(Item::Dimension(a, b) | Item::CableDef(a, b)) => vec![(Grip::Point(0), a), (Grip::Point(1), b)],
+        Some(Item::Dimension(a, b)) => vec![(Grip::Point(0), a), (Grip::Point(1), b)],
+        Some(Item::CableDef(a, b, shield)) => [Some(a), Some(b), shield].into_iter().enumerate().filter_map(|(i, q)| Some((Grip::Point(i), q?))).collect(),
         Some(Item::Region(poly) | Item::DeviceBoxOutline(device_boxes::Shape { corners: poly, .. })) => poly.into_iter().enumerate().map(|(i, q)| (Grip::Point(i), q)).collect(),
         None => Vec::new(),
     }
@@ -328,7 +330,12 @@ pub fn drag(prj: &mut Project, page_i: usize, g: &Grab, to: P) -> Result<(), Str
                 if i == 0 { d.a = to } else { d.b = to }
             }
         }
-        (Item::CableDef(a, b), Grip::Point(i)) => {
+        (Item::CableDef(a, b, _), Grip::Point(2)) => {
+            if let Some(c) = prj.pages[page_i].cable_defs.iter_mut().find(|c| c.id == g.id) {
+                c.shield_offset = to - (*a + *b) * 0.5;
+            }
+        }
+        (Item::CableDef(a, b, _), Grip::Point(i)) => {
             // An end on the other one would leave no line to cross wires with.
             if to.dist(if i == 0 { *b } else { *a }) < MIN_SIZE {
                 return Ok(());
@@ -346,7 +353,7 @@ pub fn drag(prj: &mut Project, page_i: usize, g: &Grab, to: P) -> Result<(), Str
 /// when it is drawn, those it no longer crosses keep theirs: what is assigned now. None for other
 /// items and for a line left as it was.
 pub fn finish(prj: &mut Project, page_i: usize, g: &Grab) -> Option<AssignmentPlan> {
-    let Item::CableDef(a, b) = g.from else { return None };
+    let Item::CableDef(a, b, _) = g.from else { return None };
     let line = |prj: &Project| prj.pages[page_i].cable_defs.iter().find(|c| c.id == g.id).cloned();
     let now = line(prj).filter(|c| (c.a, c.b) != (a, b))?;
     cabledef::apply(prj, page_i, g.id);

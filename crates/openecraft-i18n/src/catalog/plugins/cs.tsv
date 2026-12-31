@@ -345,6 +345,7 @@ Doors and windows: left_in (default, hinged left seen from inside, opens into th
 Draw a circuit	Nakreslit obvod
 Draw the contact image of coils and overload relays (default true)	Kreslit zrcadlo kontaktů cívek a tepelných relé (výchozí true)
 Draw the junction as a connection dot; its routing stays	Kreslit T-kus jako spojovací bod; jeho vedení zůstává
+Draw the shield of the cable at the line	Kreslit stínění kabelu u čáry
 Draw wires in their colour	Kreslit vodiče v jejich barvě
 Draw wires to the connection points facing its free arms	Nakreslit vodiče k připojovacím bodům naproti jeho volným ramenům
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Měřítko výkresu: skutečná délka na milimetr stránky, např. 50 pro 1 : 50 (velikosti tvarů, nové kóty)
@@ -514,8 +515,10 @@ Hoses / pipes: length in m	Hadice / potrubí: délka v m
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Hadice / potrubí: médium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; prázdné = výchozí nastavení projektu)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Hadice, tekutinové sítě a skupiny, elektro-tekutinová propojení a smyčky PCT
 How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Jak se kreslí zrcadla kontaktů: mirror (kontakty s jejich přípojnými body, výchozí) nebo cross (křížové odkazy pod spínacím a rozpínacím kontaktem)
+How far below the middle of the line the shield is drawn, in mm	Jak daleko pod středem čáry se kreslí stínění, v mm
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak hluboko visí pod stropem v mm (0: na stropě)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak daleko je spuštěno od horní hrany okna, 0 (nahoře) až 1 (zcela dole)
+How far right of the middle of the line the shield is drawn, in mm	Jak daleko vpravo od středu čáry se kreslí stínění, v mm
 Hyperlink (URL)	Hypertextový odkaz (URL)
 ID of the routing path	ID trasy vedení
 IP address or bus address	Adresa IP nebo adresa na sběrnici

@@ -288,9 +288,9 @@ fn the_line_shows_the_properties_chosen_for_it_in_their_order() {
 
 #[test]
 fn a_moved_text_turns_with_its_line_and_stays_when_the_line_is_moved() {
-    let mut def = CableDef { a: p(10., 20.), b: p(40., 20.), text_offset: p(6., -4.), ..Default::default() };
+    let mut def = CableDef { a: p(10., 20.), b: p(40., 20.), text_offset: p(6., -4.), shield: true, shield_offset: p(2., 8.), ..Default::default() };
     def.map(|q| q + p(3.3, 7.7));
     assert_eq!(def.text_offset, p(6., -4.));
     def.map(|q| p(-q.y, q.x));
-    assert!(def.text_offset.dist(p(4., 6.)) < 0.001, "{:?}", def.text_offset);
+    assert!(def.text_offset.dist(p(4., 6.)) < 0.001 && def.shield_offset.dist(p(-8., 2.)) < 0.001, "{def:?}");
 }

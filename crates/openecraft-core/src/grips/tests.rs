@@ -355,3 +355,19 @@ fn a_cable_definition_line_keeps_its_length_and_a_missing_core_changes_no_wire()
     let plan = finish(&mut prj, 0, &g).unwrap();
     assert_eq!((plan.missing, cores(&prj)), (vec![102], vec!["BN", "BU", ""]));
 }
+
+#[test]
+fn the_shield_of_a_cable_definition_line_is_moved_on_its_own() {
+    let (mut prj, id) = cable_line();
+    assert!(grab(&prj, 0, id, Grip::Point(2)).is_none(), "no shield, no grip");
+    prj.pages[0].cable_defs[0].shield = true;
+    let before = prj.clone();
+    let g = grab(&prj, 0, id, Grip::Point(2)).unwrap();
+    assert_eq!(grips(&prj, 0, id)[2].1, p(24.0, 48.0), "at the middle of the line");
+    drag(&mut prj, 0, &g, p(24.0, 60.0)).unwrap();
+    drag(&mut prj, 0, &g, p(28.0, 64.0)).unwrap();
+    assert!(finish(&mut prj, 0, &g).is_none(), "no wire is assigned");
+    assert_eq!(grips(&prj, 0, id)[2].1, p(28.0, 64.0));
+    assert_eq!(std::mem::take(&mut prj.pages[0].cable_defs[0].shield_offset), p(4.0, 16.0));
+    assert_eq!(prj, before, "nothing else changed");
+}

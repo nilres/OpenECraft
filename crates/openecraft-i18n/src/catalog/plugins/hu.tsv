@@ -344,6 +344,7 @@ Doors and windows: left_in (default, hinged left seen from inside, opens into th
 Draw a circuit	Áramkör rajzolása
 Draw the contact image of coils and overload relays (default true)	Tekercsek és hőkioldók érintkezőtükrének rajzolása (alapértelmezés: true)
 Draw the junction as a connection dot; its routing stays	A T-elemet csatlakozási pontként rajzolja; az útvonala megmarad
+Draw the shield of the cable at the line	A kábel árnyékolásának rajzolása a vonalnál
 Draw wires in their colour	Vezetékek rajzolása a saját színükben
 Draw wires to the connection points facing its free arms	Vezetékek rajzolása a szabad karjaival szemközti csatlakozási pontokhoz
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Rajz léptéke: valós hossz az oldal milliméterenként, pl. 50 az 1 : 50 léptékhez (alakzatok méretei, új méretezések)
@@ -513,8 +514,10 @@ Hoses / pipes: length in m	Tömlők / csövek: hossz m-ben
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Tömlők / csövek: közeg (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; üres = projekt alapértelmezése)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Tömlők, fluidhálózatok és -csoportok, elektro-fluid kapcsolatok és PCT-körök
 How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Hogyan rajzolódnak az érintkezőtükrök: mirror (az érintkezők a csatlakozási pontjaikkal, alapértelmezés) vagy cross (a kereszthivatkozások egy záró- és egy nyitóérintkező alatt)
+How far below the middle of the line the shield is drawn, in mm	Milyen messze a vonal közepe alatt rajzolódik az árnyékolás, mm-ben
 How far it hangs below the ceiling in mm (0: on the ceiling)	Milyen messze lóg a mennyezet alatt mm-ben (0: a mennyezeten)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Milyen messze van leengedve az ablak felső szélétől, 0 (fent) – 1 (teljesen lent)
+How far right of the middle of the line the shield is drawn, in mm	Milyen messze jobbra a vonal közepétől rajzolódik az árnyékolás, mm-ben
 Hyperlink (URL)	Hivatkozás (URL)
 ID of the routing path	A fektetési út azonosítója
 IP address or bus address	IP-cím vagy buszcím

@@ -313,3 +313,17 @@ fn a_cable_definition_chooses_what_it_shows() {
     kit.session.undo();
     assert_eq!(definition(&kit, line).0.shown_keys(), ["cable.type"]);
 }
+
+#[test]
+fn a_moved_shield_goes_back_to_its_line_by_a_click() {
+    let (mut kit, _, line) = with_definitions();
+    let mut prj = Project::clone(&kit.session.prj);
+    let page = kit.session.page;
+    let def = prj.pages[page].cable_defs.iter_mut().find(|c| c.id == line).unwrap();
+    (def.shield, def.shield_offset) = (true, p(0.0, 12.0));
+    kit = PropertiesKit::new(prj, page);
+    let rev = kit.session.history.rev;
+    let ctx = egui::Context::default();
+    click(&ctx, "Reset shield position", egui::Modifiers::NONE, &mut |ui| graphic(&mut kit, line, ui));
+    assert_eq!((definition(&kit, line).0.shield_offset, kit.session.history.rev), (Default::default(), rev + 1));
+}

@@ -661,6 +661,7 @@ Doors and windows: left_in (default, hinged left seen from inside, opens into th
 Draw a circuit	Piirrä virtapiiri
 Draw the contact image of coils and overload relays (default true)	Piirrä kelojen ja lämpöreleiden kosketinkuvio (oletus true)
 Draw the junction as a connection dot; its routing stays	Piirrä T-haara liitospisteenä; sen reititys säilyy
+Draw the shield of the cable at the line	Piirrä kaapelin suojavaippa viivan kohdalle
 Draw the texts of the box in the scale of the page, on schematic pages only (at 1 : 2 half as large)	Piirrä laatikon tekstit sivun mittakaavassa vain kytkentäkaaviosivuilla (mittakaavassa 1 : 2 puolet pienempinä)
 Draw wires in their colour	Piirrä johdot niiden värillä
 Draw wires to the connection points facing its free arms	Piirrä johtimet sen vapaita haaroja vastapäätä oleviin liitäntäpisteisiin
@@ -956,8 +957,10 @@ Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lu
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Letkut, fluidiverkot ja -ryhmät, sähkö-fluidilinkit ja PCT-piirit
 How a PLC outside the simulation keeps time: lockstep (each cycle of the simulation is one of the PLC; the default) or free (it runs on its own clock, the simulation follows the clock of the computer)	Miten simulaation ulkopuolinen PLC pitää aikaa: lockstep (jokainen simulaation kierto on yksi PLC:n kierto; oletus) tai free (se käy omalla kellollaan, simulaatio seuraa tietokoneen kelloa)
 How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Miten kosketinkuviot piirretään: mirror (koskettimet liitäntäpisteineen, oletus) tai cross (ristiviittaukset sulkeutuvan ja avautuvan koskettimen alla)
+How far below the middle of the line the shield is drawn, in mm	Kuinka kauas viivan keskikohdan alapuolelle suojavaippa piirretään, mm
 How far it hangs below the ceiling in mm (0: on the ceiling)	Kuinka alas se riippuu katosta mm:nä (0: katossa)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Kuinka alas kaihdin on laskettu ikkunan yläreunasta, 0 (ylhäällä) – 1 (aivan alhaalla)
+How far right of the middle of the line the shield is drawn, in mm	Kuinka kauas viivan keskikohdan oikealle puolelle suojavaippa piirretään, mm
 How lines are laid in rooms: surface, wall (flush-mounted in the walls) or floor	Linjojen asennustapa huoneissa: surface (pinta-asennus), wall (uppoasennus seinissä) tai floor (lattiassa)
 How many of the first texts docked to this one are centred on it (0 to 3)	Kuinka monta ensimmäisistä tähän telakoiduista teksteistä keskitetään siihen (0–3)
 How strongly it is shown, 0 (hidden) to 1	Näkyvyyden voimakkuus, 0 (piilotettu) – 1

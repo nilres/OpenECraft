@@ -760,22 +760,9 @@ fn draw_conn_def(d: &mut dyn Draw, page: &Page, cd: &ConnDef, ink: Ink) {
 /// Cable definition line, shield and the cable data at its end.
 fn draw_cable_def(d: &mut dyn Draw, prj: &Project, page: &Page, cd: &CableDef, ink: Ink) {
     d.line(cd.a, cd.b, SYMBOL_W, ink, false);
-    let v = cd.b - cd.a;
-    let len = v.len();
-    if len < 0.1 {
-        return;
-    }
-    let u = v * (1.0 / len);
-    if cd.shield {
-        let c = cd.a + v * 0.5;
-        let n = p(-u.y, u.x);
-        let pts: Vec<P> = (0..48)
-            .map(|i| {
-                let t = (i as f32 / 48.0) * std::f32::consts::TAU;
-                c + u * (t.cos() * len * 0.42) + n * (t.sin() * 1.6)
-            })
-            .collect();
-        d.poly(&pts, true, SYMBOL_W * 0.7, ink, false);
+    let shield = cd.shield_outline();
+    if !shield.is_empty() {
+        d.poly(&shield, true, SYMBOL_W * 0.7, ink, false);
     }
     let text_ink = if ink == Ink::Line { Ink::CrossRef } else { ink };
     for (t, q, size, anchor) in cable_def_texts(prj, page, cd) {

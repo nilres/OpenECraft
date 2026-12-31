@@ -147,6 +147,10 @@ même étape d'annulation. Les fils qu'elle ne croise plus gardent leur câble e
 conducteur. Les textes de la ligne se glissent seuls tant qu'elle est sélectionnée, ainsi
 qu'en mode texte ; *Réinitialiser la position du texte* les ramène au bout de la ligne.
 
+Une ligne qui montre le blindage de son câble a une troisième poignée, au milieu du
+blindage : elle déplace le blindage seul, par exemple le long des fils à côté d'autres
+textes. *Réinitialiser la position du blindage* le ramène au milieu de la ligne.
+
 Les propriétés de la ligne suivent l'ordre données, article et affichage : les données de
 son câble avec texte de fonction et description, l'article du câble, choisi comme dans
 *Liaisons › Câbles*, avec son fabricant, sa référence et sa description, et les propriétés du
@@ -182,6 +186,8 @@ ordonnés.
 la liste `shown` de clés de propriétés, ou les deux. `move_text` et `reset_text` avec le
 champ `cable_definition` déplacent les textes de la ligne ; `apply_cable_part` fixe
 l'article du câble, `set_properties` son texte de fonction (`cable.function_text`).
+Avec `shield`, `shield_dx` et `shield_dy`, `update_cable_definition` dessine le blindage et
+fixe sa distance au milieu de la ligne en mm.
 
 Un point de définition de liaison sur un fil fixe
 le numéro, la couleur et la section de toute la liaison et le conducteur de son fil ; une

@@ -340,6 +340,7 @@ Doors and windows: left_in (default, hinged left seen from inside, opens into th
 Draw a circuit	回路を描く
 Draw the contact image of coils and overload relays (default true)	コイルと熱動形過負荷継電器の接点イメージを描画 (既定 true)
 Draw the junction as a connection dot; its routing stays	分岐を接続点として描きます。経路は保たれます
+Draw the shield of the cable at the line	線にケーブルのシールドを描く
 Draw wires in their colour	電線を色付きで描画
 Draw wires to the connection points facing its free arms	空いている側に向き合う接続点へ接続線を描きます
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	図面の尺度: ページ上の 1 mm あたりの実長 (例: 1 : 50 では 50、図形のサイズと新しい寸法)
@@ -508,8 +509,10 @@ Hoses / pipes: length in m	ホース / 配管: 長さ (m)
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	ホース / 配管: 媒体 (compressed_air、vacuum、hydraulic_oil、water、coolant、lubricant、gas、steam、product。空 = プロジェクトの既定値)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	ホース、流体ネットと流体グループ、電気-流体リンク、計装ループ
 How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	接点イメージの描き方: mirror (接点とその接続ポイント、既定) または cross (a接点とb接点の下に相互参照)
+How far below the middle of the line the shield is drawn, in mm	シールドを線の中央から下へどれだけ離して描くか (mm)
 How far it hangs below the ceiling in mm (0: on the ceiling)	天井からどれだけ下がるか(mm)(0: 天井に付く)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	窓の上端からどこまで下ろすか、0(上げた状態)～1(いっぱいまで下げた状態)
+How far right of the middle of the line the shield is drawn, in mm	シールドを線の中央から右へどれだけ離して描くか (mm)
 Hyperlink (URL)	ハイパーリンク (URL)
 ID of the routing path	配線経路の ID
 IP address or bus address	IP アドレスまたはバスアドレス

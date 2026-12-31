@@ -340,6 +340,7 @@ Doors and windows: left_in (default, hinged left seen from inside, opens into th
 Draw a circuit	绘制回路
 Draw the contact image of coils and overload relays (default true)	绘制线圈和热过载继电器的触点映像（默认 true）
 Draw the junction as a connection dot; its routing stays	将节点绘制为连接点；其走向保持不变
+Draw the shield of the cable at the line	在线上绘制电缆的屏蔽
 Draw wires in their colour	按导线颜色绘制导线
 Draw wires to the connection points facing its free arms	向正对其空闲分支的连接点绘制连接线
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	图纸比例：页上每毫米对应的实际长度，例如 1 : 50 为 50（形状尺寸、新尺寸标注）
@@ -508,8 +509,10 @@ Hoses / pipes: length in m	软管 / 管道：长度 (m)
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	软管 / 管道：介质（compressed_air、vacuum、hydraulic_oil、water、coolant、lubricant、gas、steam、product；空 = 项目默认值）
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	软管、流体网络和组、电气-流体链接以及 PCT 回路
 How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	触点映像的绘制方式：mirror（触点及其连接点，默认）或 cross（常开触点和常闭触点下方的交叉引用）
+How far below the middle of the line the shield is drawn, in mm	屏蔽到线中点下方的距离，单位 mm
 How far it hangs below the ceiling in mm (0: on the ceiling)	其在天花板下悬挂的距离，单位 mm（0：在天花板上）
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	从窗上缘降下的距离，0（升起）到 1（一直降到底）
+How far right of the middle of the line the shield is drawn, in mm	屏蔽到线中点右侧的距离，单位 mm
 Hyperlink (URL)	超链接 (URL)
 ID of the routing path	布线路径的 ID
 IP address or bus address	IP 地址或总线地址

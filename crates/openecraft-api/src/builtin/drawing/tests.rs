@@ -43,7 +43,7 @@ fn drawing_commands_make_only_typed_ops() {
     go(&mut prj, "send_backward", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "add_cable_definition", json!({"page": pg, "points": [[50, 0], [50, 20]]}));
     let line = prj.pages[0].cable_defs.last().unwrap().id;
-    go(&mut prj, "update_cable_definition", json!({"page": pg, "id": line, "points": [[50, 0], [50, 24]], "shown": ["cable.tag"]}));
+    go(&mut prj, "update_cable_definition", json!({"page": pg, "id": line, "points": [[50, 0], [50, 24]], "shown": ["cable.tag"], "shield": true, "shield_dy": 8}));
     go(&mut prj, "move_text", json!({"page": pg, "id": line, "field": "cable_definition", "dx": 8, "dy": 4}));
     go(&mut prj, "reset_text", json!({"page": pg, "id": line, "field": "cable_definition"}));
     go(&mut prj, "add_connection_definition", json!({"page": pg, "x": 70, "y": 10}));
@@ -3998,6 +3998,8 @@ fn a_cable_definition_is_made_longer_and_shows_chosen_properties() {
     assert_eq!(cores(session.project().unwrap()), ["BN", "BU", "GNYE"]);
     let shown = run(&mut session, "update_cable_definition", json!({"page": "1", "id": id, "shown": ["cable.type", "cable.tag"]})).unwrap();
     assert_eq!(shown["text"], json!(["NYM-J", "-W1"]));
+    let shield = run(&mut session, "update_cable_definition", json!({"page": "1", "id": id, "shield": true, "shield_dy": 12})).unwrap();
+    assert_eq!((&shield["shield"], &shield["shield_offset"], &shield["text"]), (&json!(true), &json!([0.0, 12.0]), &json!(["NYM-J", "-W1"])));
     let before = session.project().unwrap().clone();
     for (args, says) in [
         (json!({"page": "1", "id": 5, "shown": []}), "No cable definition 5"),

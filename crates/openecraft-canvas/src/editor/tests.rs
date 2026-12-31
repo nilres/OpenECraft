@@ -5428,3 +5428,19 @@ fn dragging_the_end_of_a_cable_definition_line_assigns_the_wire_it_reaches() {
     assert_eq!((def.a, def.b), (p(36.0, 72.0), p(60.0, 72.0)));
     assert_eq!(prj.pages[0].wires.iter().map(|w| w.core.as_str()).collect::<Vec<_>>(), ["BN", "BU", "GNYE"]);
 }
+
+#[test]
+fn a_moved_shield_is_dragged_by_its_grip_and_clicked_at_its_outline() {
+    let (mut prj, mut ed, ctx) = cable_line();
+    prj.pages[0].cable_defs[0].shield = true;
+    ready(&mut ed, &ctx, &mut prj);
+    let before = prj.clone();
+    drag(&mut ed, &ctx, &mut prj, 0, p(44.0, 72.0), p(44.0, 88.0));
+    let def = prj.pages[0].cable_defs[0].clone();
+    assert_eq!((def.a, def.b, def.shield_offset), (p(36.0, 72.0), p(52.0, 72.0), p(0.0, 16.0)));
+    assert_eq!(prj.pages[0].wires, before.pages[0].wires);
+    // Beside the wires, where nothing but the shield is.
+    let at = def.shield_outline()[0];
+    assert_eq!(ed.hit(&prj, 0, at), Some(def.id));
+    assert_ne!(ed.hit(&before, 0, at), Some(def.id));
+}

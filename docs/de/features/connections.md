@@ -151,6 +151,11 @@ Rückgängig-Schritt. Nicht mehr gekreuzte Leitungen behalten Kabel und Ader. Di
 der Linie werden für sich gezogen, solange sie ausgewählt ist, und im Textmodus;
 *Textposition zurücksetzen* bringt sie an das Ende der Linie zurück.
 
+Eine Linie, die den Schirm ihres Kabels zeigt, hat einen dritten Griff in der Mitte des
+Schirms: Mit ihm wird der Schirm allein verschoben, zum Beispiel entlang der Leitungen an
+anderen Beschriftungen vorbei. *Schirmposition zurücksetzen* bringt ihn in die Mitte der
+Linie zurück.
+
 Die Eigenschaften der Linie stehen in der Reihenfolge Daten, Artikel und Darstellung: die
 Daten ihres Kabels mit Funktionstext und Beschreibung, der Artikel des Kabels, gewählt wie
 in *Verbindungen › Kabel*, mit Hersteller, Typnummer und Beschreibung, und die an der Linie
@@ -188,6 +193,8 @@ Leitungs-/Ader-Kandidaten.
 Liste `shown` von Eigenschaftsschlüsseln oder beidem. `move_text` und `reset_text` mit dem
 Feld `cable_definition` verschieben die Texte der Linie; `apply_cable_part` setzt den
 Artikel des Kabels, `set_properties` seinen Funktionstext (`cable.function_text`).
+Mit `shield`, `shield_dx` und `shield_dy` zeichnet `update_cable_definition` den Schirm und
+setzt seinen Abstand von der Mitte der Linie in mm.
 
 Ein Verbindungsdefinitionspunkt auf einer Leitung legt
 Nummer, Farbe und Querschnitt der ganzen Verbindung und die Ader seiner Leitung fest; eine

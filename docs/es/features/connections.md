@@ -145,6 +145,10 @@ deshacer. Los hilos que ya no cruza conservan su cable y su conductor. Los texto
 se arrastran por sí solos mientras está seleccionada, y en el modo de texto; *Restablecer la
 posición del texto* los devuelve al extremo de la línea.
 
+Una línea que muestra la pantalla de su cable tiene un tercer tirador, en el centro de la
+pantalla: con él se mueve solo la pantalla, por ejemplo a lo largo de los hilos junto a otros
+textos. *Restablecer la posición de la pantalla* la devuelve al centro de la línea.
+
 Las propiedades de la línea siguen el orden datos, artículo y presentación: los datos de su
 cable con texto de función y descripción, el artículo del cable, elegido como en
 *Conexiones › Cables*, con su fabricante, número de tipo y descripción, y las propiedades del
@@ -179,6 +183,8 @@ hilo/conductor.
 lista `shown` de claves de propiedades, o ambos. `move_text` y `reset_text` con el campo
 `cable_definition` mueven los textos de la línea; `apply_cable_part` establece el artículo
 del cable, `set_properties` su texto de función (`cable.function_text`).
+Con `shield`, `shield_dx` y `shield_dy`, `update_cable_definition` dibuja la pantalla y
+establece su distancia al centro de la línea en mm.
 
 Un punto de definición de conexión sobre un hilo fija
 el número, el color y la sección de toda la conexión y el conductor de su hilo; una

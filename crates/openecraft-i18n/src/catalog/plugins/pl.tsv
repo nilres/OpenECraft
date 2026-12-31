@@ -345,6 +345,7 @@ Doors and windows: left_in (default, hinged left seen from inside, opens into th
 Draw a circuit	Narysuj obwód
 Draw the contact image of coils and overload relays (default true)	Rysuj obraz styków cewek i przekaźników termicznych (domyślnie true)
 Draw the junction as a connection dot; its routing stays	Rysować trójnik jako punkt połączenia; jego prowadzenie pozostaje
+Draw the shield of the cable at the line	Rysuj ekran kabla przy linii
 Draw wires in their colour	Rysuj przewody w ich kolorze
 Draw wires to the connection points facing its free arms	Narysować przewody do punktów przyłączenia naprzeciw jego wolnych ramion
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Skala rysunku: rzeczywista długość na milimetr strony, np. 50 dla 1 : 50 (rozmiary kształtów, nowe wymiary)
@@ -515,8 +516,10 @@ Hoses / pipes: length in m	Węże / rury: długość w m
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	Węże / rury: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; puste = domyślne projektu)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	Węże, sieci i grupy płynowe, powiązania elektro-płynowe i pętle PCT
 How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	Jak rysowane są obrazy styków: mirror (styki z ich punktami połączeń, domyślnie) lub cross (odsyłacze pod stykiem zwiernym i rozwiernym)
+How far below the middle of the line the shield is drawn, in mm	Jak daleko poniżej środka linii rysowany jest ekran, w mm
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak nisko wisi pod sufitem w mm (0: przy suficie)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak nisko jest opuszczona od górnej krawędzi okna, od 0 (podniesiona) do 1 (całkowicie opuszczona)
+How far right of the middle of the line the shield is drawn, in mm	Jak daleko na prawo od środka linii rysowany jest ekran, w mm
 Hyperlink (URL)	Hiperłącze (URL)
 ID of the routing path	ID ścieżki prowadzenia
 IP address or bus address	Adres IP lub adres magistrali

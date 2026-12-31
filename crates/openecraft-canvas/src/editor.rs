@@ -1890,7 +1890,7 @@ impl Editor {
                 return Some(w.id);
             }
         }
-        if let Some(c) = near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]).find(|c| dist_to_segment(q, c.a, c.b) <= tol) {
+        if let Some(c) = near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]).find(|c| dist_to_segment(q, c.a, c.b) <= tol || device_boxes::outline_hit(&c.shield_outline(), q, tol)) {
             return Some(c.id);
         }
         if let Some((_, id)) = graphic {

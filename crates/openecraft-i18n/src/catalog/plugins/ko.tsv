@@ -340,6 +340,7 @@ Doors and windows: left_in (default, hinged left seen from inside, opens into th
 Draw a circuit	회로 그리기
 Draw the contact image of coils and overload relays (default true)	코일과 열동형 과부하 계전기의 접점 이미지 그리기(기본값 true)
 Draw the junction as a connection dot; its routing stays	분기점을 연결점으로 그립니다. 경로는 유지됩니다
+Draw the shield of the cable at the line	선에 케이블의 차폐 그리기
 Draw wires in their colour	전선을 해당 색상으로 그리기
 Draw wires to the connection points facing its free arms	비어 있는 가지를 마주하는 접속점까지 연결선을 그립니다
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	도면 배율: 페이지의 밀리미터당 실제 길이(예: 1 : 50은 50, 도형 크기와 새 치수)
@@ -508,8 +509,10 @@ Hoses / pipes: length in m	호스 / 배관: 길이(m)
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	호스 / 배관: 매체(compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product, 비우면 프로젝트 기본값)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	호스, 유체 네트 및 그룹, 전기-유체 링크 및 PCT 루프
 How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	접점 이미지를 그리는 방식: mirror(접점과 연결 지점, 기본값) 또는 cross(a접점과 b접점 아래의 상호 참조)
+How far below the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 아래로 얼마나 떨어져 그릴지 (mm)
 How far it hangs below the ceiling in mm (0: on the ceiling)	천장 아래로 매달린 정도(mm) (0: 천장에 붙음)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	창문 위쪽 가장자리에서 내려간 정도, 0(위) ~ 1(끝까지 아래)
+How far right of the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 오른쪽으로 얼마나 떨어져 그릴지 (mm)
 Hyperlink (URL)	하이퍼링크(URL)
 ID of the routing path	배선 경로의 ID
 IP address or bus address	IP 주소 또는 버스 주소

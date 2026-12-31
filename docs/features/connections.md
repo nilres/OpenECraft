@@ -129,6 +129,10 @@ longer crosses keep their cable and core. The texts at the line are dragged on t
 while it is selected, and in text mode; *Reset text position* takes them back to the end
 of the line.
 
+A line that shows the shield of its cable has a third grip, at the middle of the shield:
+drag it to move the shield alone, for example along the wires past other labels.
+*Reset shield position* takes it back to the middle of the line.
+
 The properties of the line are in the order data, part and display: the data of its cable
 with function text and description, the part of the cable, chosen as in
 *Connections › Cables*, with its manufacturer, type number and description, and the
@@ -160,6 +164,8 @@ including counts, free cores, conflicts and ordered wire/core candidates.
 list `shown` of property keys, or both. `move_text` and `reset_text` with the field
 `cable_definition` move the texts of the line; `apply_cable_part` sets the part of the
 cable, `set_properties` its function text (`cable.function_text`).
+With `shield`, `shield_dx` and `shield_dy`, `update_cable_definition` draws the shield and
+sets its distance from the middle of the line in mm.
 
 A connection definition point on a wire sets
 number, colour and cross-section of the whole connection and the core of its wire; a

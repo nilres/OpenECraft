@@ -1024,6 +1024,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("id", Kind::Int, tr_const!("Cable definition id")),
             optional("points", Kind::Points, tr_const!("Start and end point of the line")),
             optional("shown", Kind::List, tr_const!("Keys of the properties of the cable and its part shown at the line, in order; as a rule cable.tag, cable.type and cable.size, an empty list shows none")),
+            optional("shield", Kind::Bool, tr_const!("Draw the shield of the cable at the line")),
+            optional("shield_dx", Kind::Num, tr_const!("How far right of the middle of the line the shield is drawn, in mm")),
+            optional("shield_dy", Kind::Num, tr_const!("How far below the middle of the line the shield is drawn, in mm")),
         ],
         run: |c, a| c.edit(|p| update_cable_definition(p, a)),
     },
@@ -3630,13 +3633,15 @@ fn update_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String>
         }
         def.show(keys);
     }
+    def.shield = a.value("shield").and_then(Value::as_bool).unwrap_or(def.shield);
+    def.shield_offset = p(num(a, "shield_dx").map_or(def.shield_offset.x, |x| x as f32), num(a, "shield_dy").map_or(def.shield_offset.y, |y| y as f32));
     let longer = (def.a, def.b) != (prj.pages[i].cable_defs[at].a, prj.pages[i].cable_defs[at].b);
     prj.pages[i].cable_defs[at] = def.clone();
     if longer {
         cabledef::apply(prj, i, id);
     }
     let text: Vec<String> = cabledef::label(prj, &prj.pages[i], &def).into_iter().map(|l| l.text).collect();
-    Ok(json!({ "id": id, "cable": def.cable, "points": [xy(def.a), xy(def.b)], "shown": def.shown_keys(), "text": text, "assignment": assignment_json(&cabledef::plan(prj, i, def.a, def.b, &def.cable)) }))
+    Ok(json!({ "id": id, "cable": def.cable, "points": [xy(def.a), xy(def.b)], "shield": def.shield, "shield_offset": xy(def.shield_offset), "shown": def.shown_keys(), "text": text, "assignment": assignment_json(&cabledef::plan(prj, i, def.a, def.b, &def.cable)) }))
 }
 
 fn add_connection_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {

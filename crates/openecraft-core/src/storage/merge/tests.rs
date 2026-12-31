@@ -1909,12 +1909,14 @@ fn a_cable_definition_changed_on_both_sides_merges_by_field() {
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     let at = base.pages[1].cable_defs.len() - 1;
     ours.pages[1].cable_defs[at].text_offset = crate::geom::p(8.0, -4.0);
+    theirs.pages[1].cable_defs[at].shield_offset = crate::geom::p(0.0, 12.0);
     theirs.pages[1].cable_defs[at].show(vec!["cable.function_text".into(), "cable.tag".into()]);
     let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
     assert!(conflicts.is_empty(), "{conflicts:?}");
     let def = &merged.pages[1].cable_defs[at];
     assert_eq!((def.text_offset, def.shown_keys()), (crate::geom::p(8.0, -4.0), vec!["cable.function_text", "cable.tag"]));
+    assert_eq!(def.shield_offset, crate::geom::p(0.0, 12.0));
     assert_eq!(join(&split(&merged).unwrap()).unwrap().0, merged, "the folder keeps them");
     let text = String::from_utf8(split(&base).unwrap().iter().filter(|(k, _)| k.starts_with("pages/")).flat_map(|(_, v)| v.to_vec()).collect()).unwrap();
-    assert!(!text.contains("text_offset") && !text.contains("\"shown\""), "left out at their default");
+    assert!(!text.contains("text_offset") && !text.contains("shield_offset") && !text.contains("\"shown\""), "left out at their default");
 }

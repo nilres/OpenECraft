@@ -263,6 +263,9 @@ impl PropertiesState<'_> {
         if def.shown.is_some() && ui.button(tr("Default")).clicked() {
             (def.shown, asked.click) = (None, true);
         }
+        if def.shield && def.shield_offset != Default::default() && ui.button(tr("Reset shield position")).clicked() {
+            (def.shield_offset, asked.click) = (Default::default(), true);
+        }
         if def.text_offset != Default::default() && ui.button(tr("Reset text position")).clicked() {
             (def.text_offset, asked.click) = (Default::default(), true);
         }
