@@ -247,7 +247,7 @@ fn a_pin_no_standard_can_serve_is_listed_with_its_standard() {
 
 #[test]
 fn a_numbering_scheme_is_listed_like_every_held_kind() {
-    let scheme = |name: &str| ItemScheme { kind: "symbol".into(), segments: vec![Segment { key: "group".into(), name: name.into(), step: 1 }] };
+    let scheme = |name: &str| ItemScheme { kind: "symbol".into(), segments: vec![Segment { key: "group".into(), name: name.into(), step: 1 }], ..Default::default() };
     let mut prj = project();
     prj.numbering_schemes.push(scheme("House"));
     prj.standards.libraries.entry("acme".into()).or_default().numbering_scheme.push(scheme("Acme"));

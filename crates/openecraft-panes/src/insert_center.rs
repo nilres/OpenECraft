@@ -14,7 +14,7 @@ use openecraft_core::{
     symbols::SymbolRef,
 };
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 /// Storage key of the favorites and recently used entries.
@@ -51,6 +51,11 @@ impl CatalogNode {
     fn new(prefix: String, title: String, children: Vec<CatalogNode>, items: Vec<(Option<ItemNumber>, Entry)>, initially_open: bool) -> CatalogNode {
         let count = items.len() + children.iter().map(|c| c.count).sum::<usize>();
         CatalogNode { prefix, title, children, items, initially_open, count }
+    }
+
+    /// Whether it stands for the start of the numbers of shipped symbols: no library, symbol set or macro category.
+    pub fn is_symbol_group(&self) -> bool {
+        openecraft_core::item_schemes::is_symbol_node(&self.prefix)
     }
 
     /// A node of the tree of a scheme.
@@ -172,14 +177,16 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
             out.push(CatalogNode::new(format!("user:{lib}"), title, Vec::new(), items, initially_open));
         }
     }
-    out.extend(builtin_symbol_tree(center, &prj.symbols, &retired));
+    let order = schemes.iter().find(|s| s.kind == "symbol").map(|s| s.order.clone()).unwrap_or_default();
+    out.extend(builtin_symbol_tree(center, &prj.symbols, &retired, &order));
     out
 }
 
 /// The built-in symbols the search finds but the aliases, as the tree of their numbers of [`symbol_tree`], each followed by the
 /// symbols of `copies` that are copies of it ([`UserSymbol::based_on`](openecraft_core::symlib::UserSymbol::based_on)):
-/// the symbol editor offers the built-in ones to copy in the same places as the Insert center. The keys `retired` are left out.
-pub fn builtin_symbol_tree(center: &InsertCenter, copies: &[openecraft_core::symlib::UserSymbol], retired: &std::collections::HashSet<&str>) -> Vec<CatalogNode> {
+/// the symbol editor offers the built-in ones to copy in the same places as the Insert center. The keys `retired` are left out;
+/// `order` is the order the user gave the tree (`ItemScheme::order`).
+pub fn builtin_symbol_tree(center: &InsertCenter, copies: &[openecraft_core::symlib::UserSymbol], retired: &std::collections::HashSet<&str>, order: &BTreeMap<String, String>) -> Vec<CatalogNode> {
     use openecraft_core::item_schemes::{self, symbol_set, tree};
     use openecraft_core::symbols;
     use openecraft_i18n::tr;
@@ -214,15 +221,20 @@ pub fn builtin_symbol_tree(center: &InsertCenter, copies: &[openecraft_core::sym
         }
     }
     sets.sort_by_key(|(set, _)| item_schemes::SYMBOL_SETS.iter().position(|s| s == set));
+    let arranged = |items| {
+        let mut root = tree(scheme, items);
+        root.arrange(order);
+        CatalogNode::numbered(root)
+    };
     if let [(_, items)] = sets.as_mut_slice() {
-        let root = CatalogNode::numbered(tree(scheme, std::mem::take(items)));
+        let root = arranged(std::mem::take(items));
         out.extend(root.children);
         if !root.items.is_empty() {
             out.push(CatalogNode::new("symbols".into(), tr("Symbols").to_string(), Vec::new(), root.items, true));
         }
     } else {
         for (set, items) in sets {
-            let root = CatalogNode::numbered(tree(scheme, items));
+            let root = arranged(items);
             out.push(CatalogNode::new(format!("set:{set}"), set_title(set), root.children, root.items, set == "iec"));
         }
     }

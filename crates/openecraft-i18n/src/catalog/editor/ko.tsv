@@ -2858,6 +2858,7 @@ Some wires have no length: place their devices in the panel layout or set the fi
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	한 곳에서 한 방향을 바라보는 사람: 조명기구의 눈부심은 이제 가정한 좌석이 아니라 여기서 평가됩니다
 Sort	정렬
 Sort by designation	명칭순 정렬
+Sort by number	번호순으로 정렬
 Sort order	정렬 순서
 Sort pages by designation	식별자순으로 페이지 정렬
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	구역 내에서 페이지를 식별자순으로 정렬합니다: 페이지 트리의 레벨과 문서 종류의 순서(구조 관리)

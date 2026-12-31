@@ -95,16 +95,52 @@ tested.
 - **Slice 2, part 5 (3.7, built):** a macro can keep a number of its own (`Macro::number`), set in the Macros pane or with
   `set_macro_number` and unique in its library; its place in the tree stays that of its category, which the user reads there.
   No scheme applies to it: a library belongs to no project.
-- **Slice 2, part 6:** the project feature `item_numbers`; editing a scheme in the generic editor of the scheme kinds
+- **Slice 2, part 6:** the project feature `item_numbers` (built: an entry of `PROJECT_FEATURES`); left: editing a scheme in the generic editor of the scheme kinds
   (#1126).
 - **Slice 3, part 1 (built):** the plot frames in the Forms pane and in the page properties are listed by paper size and
   orientation (`item_numbers::plot_frames`), the number beside a shipped one. Title blocks and reports keep their order:
   their numbers (`title_block.1`, `<report kind>.1`) say no more than their names.
 - **Slice 3, part 2:** the device list by product group, once F04.13 (#2309) has built it.
-- **Slice 4:** sort keys for drag-to-reorder in the tree; the item number as the key 3.6 resolves by.
+- **Slice 4** ([#2822](https://github.com/nilres/OpenECraft/issues/2822)), designed in [Order of the tree](#order-of-the-tree):
+  part 1 (built) the order of the symbol tree; part 2 the same for the macro tree; part 3 the item number as the key
+  3.6 resolves by.
 - **Slice 5, part 1 (built):** a category page of the website groups its symbols by trade, area and
   category of their numbers, and the page of a symbol names its number. A group has an address
   (`symbols/contacts/#1.10.20`). The addresses of the pages stay.
-- **Slice 5, part 2 (open):** whether the pages themselves move to addresses by segment, with redirects from the old
-  ones. Against it: the folder of a symbol is its English name because people search for it, and search engines know
-  these addresses.
+- **Slice 5, part 2 (decided, nothing to build):** the pages keep their addresses. The folder of a symbol is its English
+  name because people search for it, and search engines know these addresses (review of
+  [#2754](https://github.com/nilres/OpenECraft/pull/2754)).
+
+## Order of the tree
+
+**What was there.** Manual order (2.15) keeps a sort key on the project's own symbols (`UserSymbol::sort_key`,
+`move_symbol`), by which the Insert center lists the symbols of a project library, and an order of the favorites. The
+shipped symbols, the nodes of the tree (trade, area, category) and the macros always stand in number order: a shipped item and a node
+have no record in the project that could hold a key.
+
+**Storage.** The keys are data of the numbering scheme of the kind, since the scheme already describes its tree:
+
+```json
+{"kind": "symbol", "order": {"1.10": "V", "1.10.20.10.2.0.1.A": "k"}}
+```
+
+- `ItemScheme::order` maps the number of an item, or the number a node stands for, to a sort key of
+  `openecraft_base::sort_key`. It is left out when empty.
+- A scheme without `segments` has those of the shipped scheme. So an order alone does not freeze the segments a later
+  version ships, and `set_numbering_scheme` changes the segments and keeps the order.
+- The order belongs to a library item, so a standard can hold it, a master library can hand it on, and it is
+  compared, merged and undone as the scheme is. A scheme that a standard in front shadows is not edited.
+- The file format is the one of the unreleased work; an older build refuses it and cannot drop the order.
+
+**Rules.**
+
+- Only the entries of one node are ordered among each other. Those with a key come first, by key; the others follow by
+  number. No move changes a number or leaves its node.
+- The first move in a node gives its entries keys in the order shown. After that a move changes the key of the entry moved
+  alone, and an entry put between two others gets a key between theirs (`sort_key::place`).
+- An entry a later version ships has no key yet: it comes after the ordered ones until it is moved.
+- The symbol sets (IEC, NFPA, …) share the numbers, so they share the order. A copy of a shipped symbol stays behind it.
+- *Sort by number* takes the keys of the node back.
+
+**Not in part 1.** Function definitions are chosen from lists by category, not from this tree, so their scheme has no
+order to show.

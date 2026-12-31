@@ -281,6 +281,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`
   sets it and names the items whose number no longer fits (`misfits`), `--remove` goes back
   to the shipped one.
+  `move_symbol_tree_entry --number 1.40 --before 1.10` puts a shipped symbol or a group of the symbol tree of the
+  Insert center at another place in its group (`--after`; `--reset` sorts the group by number again); no number changes.
 - **Standards**: a project lists its standards in order, and the plot frames, title blocks,
   report forms, report schemes, report definitions, 3D macros, page templates, the plot style table, global replacement tables, labeling schemes,
   import schemes, export profiles and numbering schemes are looked up by their key in the first

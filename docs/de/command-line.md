@@ -309,6 +309,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`
   legt es fest und nennt die Elemente, deren Nummer nicht mehr passt (`misfits`),
   `--remove` kehrt zum mitgelieferten zurück.
+  `move_symbol_tree_entry --number 1.40 --before 1.10` setzt ein mitgeliefertes Symbol oder eine Gruppe im Symbolbaum
+  des Einfügezentrums an eine andere Stelle ihrer Gruppe (`--after`; `--reset` sortiert die Gruppe wieder nach Nummer);
+  keine Nummer ändert sich.
 - **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und Plotrahmen,
   Schriftfelder, Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale
   Ersetzungstabellen, Beschriftungsschemata, Importschemata, Exportprofile und Nummerierungsschemata werden über ihren Schlüssel

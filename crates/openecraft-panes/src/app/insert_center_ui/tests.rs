@@ -103,6 +103,30 @@ fn hidden(keys: &[&str]) -> InsertCenter {
     InsertCenter { favorites: vec!["symbol:coil".into()], recent: vec!["symbol:no".into()], hidden: keys.iter().map(|k| k.to_string()).collect(), ..Default::default() }
 }
 
+/// The group of the symbol tree under the pointer moves by its context menu, and by a drag onto another one of its node.
+#[test]
+fn a_group_of_the_symbol_tree_is_moved_by_the_menu_and_by_a_drag() {
+    let ctx = egui::Context::default();
+    let mut kit = Kit::new(hidden(&["favorites", "recent"]));
+    kit.texts(&ctx);
+    let texts = frame(&ctx, Vec::new(), &mut |ui| kit.draw(ui)).1;
+    let of = |start: &str| texts.iter().find(|(t, _)| t.starts_with(start)).unwrap_or_else(|| panic!("{start}: {texts:?}")).clone();
+    // Nodes of one level, both closed or below each other.
+    let (upper, lower) = (of("Relays, contactors ("), of("Contacts ("));
+    click_nth(&ctx, &upper.0, 0, egui::PointerButton::Secondary, egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
+    let pick = click(&ctx, "Move down", egui::Modifiers::NONE, &mut |ui| kit.draw(ui)).pick;
+    assert!(matches!(&pick, Some(Pick::MoveInTree(n, TreeTo::After(onto))) if n == "1.10.10" && onto == "1.10.20"), "moved below the next group");
+    egui::Popup::close_all(&ctx);
+    let at = |p: egui::Pos2| p + egui::vec2(4.0, 2.0);
+    let (from, to) = (at(lower.1), at(upper.1));
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
+    let mut pick = None;
+    for events in [vec![egui::Event::PointerMoved(from)], vec![button(from, true)], vec![egui::Event::PointerMoved(from + egui::vec2(0.0, -8.0))], vec![egui::Event::PointerMoved(to)], vec![], vec![button(to, false)]] {
+        pick = frame(&ctx, events, &mut |ui| kit.draw(ui)).0.pick.or(pick);
+    }
+    assert!(matches!(&pick, Some(Pick::MoveInTree(n, _)) if n == "1.10.20"), "dropped onto the other group");
+}
+
 /// #2566: the menu of the pane hides a section and stays open for the next one.
 #[test]
 fn the_menu_chooses_the_sections_shown() {

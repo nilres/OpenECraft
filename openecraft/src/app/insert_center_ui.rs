@@ -21,6 +21,14 @@ impl App {
             Some(Pick::MoveSymbol(key, before)) => {
                 self.named_step(ctx, "move_symbol", super::plugins_ui::move_args(serde_json::json!({ "symbol": key }), before));
             }
+            Some(Pick::MoveInTree(number, to)) => {
+                let args = match to {
+                    TreeTo::Before(before) => serde_json::json!({ "number": number, "before": before }),
+                    TreeTo::After(after) => serde_json::json!({ "number": number, "after": after }),
+                    TreeTo::ByNumber => serde_json::json!({ "number": number, "reset": true }),
+                };
+                self.named_step(ctx, "move_symbol_tree_entry", args);
+            }
             Some(Pick::Variant(number, key)) => self.arm_part(ctx, &number, Some(&key)),
             Some(Pick::Unplaced(u)) => {
                 self.set_tool(Tool::Place(u.symbol));

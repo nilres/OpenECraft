@@ -521,11 +521,11 @@ fn builtin_tree_has_the_paths_of_the_insert_center() {
     let center = InsertCenter::default();
     let heater = Entry::Symbol("heater".into());
     let all = symbol_tree(&Project::default(), &no_parts(), &center);
-    let builtin = builtin_symbol_tree(&center, &[], &Default::default());
+    let builtin = builtin_symbol_tree(&center, &[], &Default::default(), &Default::default());
     assert_eq!(path_of(&builtin, &heater), path_of(&all, &heater));
     assert!(path_of(&builtin, &heater).is_some_and(|p| p.iter().any(|s| s == "1.180.10")));
     let center = InsertCenter { query: "heating".into(), ..Default::default() };
-    let found: Vec<Entry> = builtin_symbol_tree(&center, &[], &Default::default()).iter().flat_map(entries).collect();
+    let found: Vec<Entry> = builtin_symbol_tree(&center, &[], &Default::default(), &Default::default()).iter().flat_map(entries).collect();
     assert!(found.contains(&heater) && found.iter().all(|e| matches!(e, Entry::Symbol(_))));
 }
 
@@ -536,11 +536,11 @@ fn the_copy_of_a_built_in_symbol_is_listed_beside_it() {
     copy.name = "Heater 1 kW".into();
     let key = copy.key.clone();
     prj.symbols.push(copy);
-    let tree = builtin_symbol_tree(&InsertCenter::default(), &prj.symbols, &Default::default());
+    let tree = builtin_symbol_tree(&InsertCenter::default(), &prj.symbols, &Default::default(), &Default::default());
     let heater = Entry::Symbol("heater".into());
     assert_eq!(path_of(&tree, &Entry::Symbol(key.clone())), path_of(&tree, &heater));
     let center = InsertCenter { query: "1 kW".into(), ..Default::default() };
-    let found: Vec<Entry> = builtin_symbol_tree(&center, &prj.symbols, &Default::default()).iter().flat_map(entries).collect();
+    let found: Vec<Entry> = builtin_symbol_tree(&center, &prj.symbols, &Default::default(), &Default::default()).iter().flat_map(entries).collect();
     assert!(found.contains(&Entry::Symbol(key)));
 }
 
@@ -587,4 +587,19 @@ fn the_choice_of_the_sections_is_stored_and_an_older_storage_shows_all() {
     let stored: InsertCenter = serde_json::from_str(&serde_json::to_string(&ic).unwrap()).unwrap();
     assert_eq!((stored.shows("macros"), stored.shows("symbols"), stored.recent_shown()), (false, true, 3));
     assert_eq!(InsertCenter { recent_shown: Some(0), ..Default::default() }.recent_shown(), 1);
+}
+
+#[test]
+fn the_symbol_tree_stands_in_the_order_of_the_project_and_a_move_builds_it_again() {
+    use openecraft_core::item_numbers::{move_in_tree, TreePlace};
+    let (db, center, mut cache) = (no_parts(), InsertCenter::default(), CatalogCache::default());
+    let mut prj = Project::default();
+    let first = cache.get(&prj, &db, &center);
+    let electrical = |nodes: &[CatalogNode]| nodes.iter().find_map(|set| set.children.iter().find(|n| n.prefix == "1").cloned()).unwrap();
+    let prefixes = |n: &CatalogNode| n.children.iter().map(|c| c.prefix.clone()).collect::<Vec<_>>();
+    let before = prefixes(&electrical(&first));
+    move_in_tree(&mut prj, "symbol", &before[2], TreePlace::Before(&before[0])).unwrap();
+    let after = cache.get(&prj, &db, &center);
+    assert_eq!(prefixes(&electrical(&after))[..3], [before[2].clone(), before[0].clone(), before[1].clone()]);
+    assert_eq!(after.iter().map(|n| n.count).sum::<usize>(), first.iter().map(|n| n.count).sum::<usize>());
 }
