@@ -561,9 +561,19 @@ pub fn page_matches(page: &Page, dt: &Dt, codes: &BTreeMap<String, String>) -> b
 }
 
 /// Splits the device name of a tag (`-K12`, `-1CR2`) into the identifying letters
-/// (`K`, `CR`); None if it has none.
+/// (`K`, `CR`); None if it has none. A number before the letters may be that of a sub-page (`-2.12F`).
 pub fn letters_of(name: &str) -> Option<String> {
-    let s = name.trim_start_matches('-').trim_start_matches(|c: char| c.is_ascii_digit());
+    let number = |s: &str| s.len() - s.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+    let mut s = name.trim_start_matches('-');
+    let mut digits = number(s);
+    while digits > 0 {
+        s = &s[digits..];
+        // The next part of the page name: a point and a number.
+        digits = match s.strip_prefix('.').map_or(0, number) {
+            0 => 0,
+            n => n + 1,
+        };
+    }
     let l: String = s.chars().take_while(|c| c.is_alphabetic()).collect();
     (!l.is_empty()).then_some(l)
 }

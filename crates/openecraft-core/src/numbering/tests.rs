@@ -37,6 +37,24 @@ fn letters_of_device_names() {
     assert_eq!(letters_of("-KF3").as_deref(), Some("KF"));
     assert_eq!(letters_of("-1CR2").as_deref(), Some("CR"));
     assert_eq!(letters_of("-12"), None);
+    // Page first on a page with a sub-page (#2808).
+    assert_eq!(letters_of("-2.12F").as_deref(), Some("F"));
+    assert_eq!(letters_of("-2.1.12CR3").as_deref(), Some("CR"));
+    assert_eq!(letters_of("-2.12"), None);
+    assert_eq!(letters_of("-.F1"), None);
+}
+
+#[test]
+fn a_second_run_numbers_tags_that_begin_with_a_sub_page() {
+    // Issue #2808: `-2.13K` had no letters for the next run, which left it as it was.
+    let mut prj = project();
+    prj.pages[0].name = "2.1".into();
+    let by_page = DeviceNumbering { format: "page & column & letter".into(), ..Default::default() };
+    renumber_devices(&mut prj, &by_page);
+    assert!(tags(&prj).iter().any(|t| t.starts_with("-2.1") && t.ends_with('K')), "{:?}", tags(&prj));
+    assert_eq!(renumber_devices(&mut prj, &by_page), []);
+    renumber_devices(&mut prj, &DeviceNumbering::default());
+    assert_eq!(tags(&prj), ["-K1", "-K2", "-K3", "-X4", "=A2-K1"]);
 }
 
 #[test]
