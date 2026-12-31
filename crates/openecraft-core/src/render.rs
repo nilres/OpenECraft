@@ -387,15 +387,21 @@ pub fn text_shown(prj: &Project, page_i: usize, t: &TextItem) -> String {
 /// Area of a free text as shown (picking).
 pub fn text_bounds(prj: &Project, page_i: usize, t: &TextItem) -> R {
     let t = &graphics::Look::of(prj, &t.layer).text(t);
-    text::bounds(t, &text_shown(prj, page_i, t))
+    text::rows_bounds(t, text_shown(prj, page_i, t), &prj.pages[page_i].name)
 }
 
-/// Draws a free text: background and frame, its lines with rotation, alignment and
-/// style, and its hyperlink.
+/// Draws a free text, that of a ladder at each of its rungs.
 pub fn draw_text_item(d: &mut dyn Draw, prj: &Project, page_i: usize, t: &TextItem, ink: Ink) {
-    let shown = text_shown(prj, page_i, t);
+    for (t, shown) in text::rows(t, text_shown(prj, page_i, t), &prj.pages[page_i].name) {
+        draw_shown_text(d, &t, &shown, ink);
+    }
+}
+
+/// Draws a free text that shows `shown`: background and frame, its lines with rotation,
+/// alignment and style, and its hyperlink.
+fn draw_shown_text(d: &mut dyn Draw, t: &TextItem, shown: &str, ink: Ink) {
     if t.background || t.frame {
-        let c = text::corners(t, &shown, 0.25);
+        let c = text::corners(t, shown, 0.25);
         if t.background {
             d.poly(&c, true, 0.0, Ink::Paper, true);
         }
@@ -404,11 +410,11 @@ pub fn draw_text_item(d: &mut dyn Draw, prj: &Project, page_i: usize, t: &TextIt
         }
     }
     let style = TextStyle::of(t);
-    for (q, line) in text::lines(t, &shown) {
+    for (q, line) in text::lines(t, shown) {
         d.styled_text(q, &line, &style, ink);
     }
     if openecraft_parts::api::is_web_link(&t.link) {
-        let b = text::bounds(t, &shown);
+        let b = text::bounds(t, shown);
         d.link_url(b.min, b.max, &t.link);
     }
 }

@@ -1079,6 +1079,26 @@ fn texts_are_placed_one_after_the_other() {
 }
 
 #[test]
+fn a_ladder_is_placed_and_selected_at_any_of_its_rungs() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Text);
+    ed.text_proto = Some(TextItem { text: "{rung}".into(), rungs: Some(Default::default()), ..Default::default() });
+    click(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0));
+    ed.set_tool(Tool::Select);
+    let id = prj.pages[0].texts[0].id;
+    click(&mut ed, &ctx, &mut prj, 0, p(200.0, 200.0));
+    assert!(ed.selection.is_empty());
+    click(&mut ed, &ctx, &mut prj, 0, p(41.0, 180.0));
+    assert_eq!(ed.selection, BTreeSet::from([id]));
+    // A copy keeps its rungs.
+    let clip = ops::copy(&prj.pages[0], &ed.selection);
+    assert_eq!(clip.texts[0].rungs, prj.pages[0].texts[0].rungs);
+}
+
+#[test]
 fn paste_goes_to_the_cursor_then_to_the_last_click() {
     let mut ed = Editor::default();
     let corner = ed.paste_point();

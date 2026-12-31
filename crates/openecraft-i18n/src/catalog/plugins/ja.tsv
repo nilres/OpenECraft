@@ -321,6 +321,7 @@ Diameter of the rod, mm (default 16)	突針の直径、mm (既定 16)
 Direction of the stem: left, right, up or down (default: from the wires there)	軸の方向：left、right、up または down（既定：その位置の接続線から）
 Direction of view in degrees, clockwise on the plan: 0 looks along x	視線の向き(度)、平面図で時計回り: 0はx方向を向く
 Distance between power and signal or fluid in mm	動力と信号または流体の間の距離 (mm)
+Distance between two rungs in mm (1 to 500, default 20)	2 つのラングの間隔 (mm、1 ～ 500、既定値 20)
 Distance from devices, rails and busbars in mm	デバイス、レール、ブスバーからの距離 (mm)
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	陸屋根または野立てでの列間隔 (mm) (0：冬に影がかからない間隔)
 Distance from the face in mm (rails: standoff height)	面からの距離 (mm、レール: スタンドオフの高さ)
@@ -595,6 +596,7 @@ Kind: machining, punching or busbar	種類: machining、punching または busba
 Known length of the cable in m (taken instead of the 3D route)	ケーブルの既知の長さ m（3D ルートの代わりに使用）
 Label shown when the value is asked for	値の入力時に表示されるラベル
 Label shown with the value	値とともに表示されるラベル
+Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	ラダー: テキストがその位置から下へ番号を付けるラングの数 (1 ～ 999)。テキスト内の {rung} が番号です。右にあるシンボルは相互参照でラングで示されます。0: 通常のテキスト
 Landscape (true) or portrait (false)	横 (true) または縦 (false)
 Language of the project texts and reports (a project language, default the source language)	プロジェクトテキストとレポートの言語 (プロジェクト言語のいずれか、既定はソース言語)
 Language the project texts are written in, e.g. en	プロジェクトテキストの記述言語 (例: en)
@@ -1478,6 +1480,7 @@ The name of a view definition must be snake_case: {}	ビュー定義の名前は
 The name of that file	そのファイルの名前
 The number of copies must be between 1 and 100	コピー数は 1 から 100 の範囲である必要があります
 The number of cores must be from 1 to 60	心線数は 1 から 60 の間でなければなりません
+The number of the first rung of the ladder (default 1)	ラダーの最初のラングの番号 (既定値 1)
 The ordered standards of the project that library items are looked up in, first match down to General	ライブラリ項目を探すプロジェクトの順序付き規格。最初の一致から General まで
 The page is released	ページはリリース済みです
 The pages to move (names separated by commas)	移動するページ（名前をコンマ区切り）
@@ -1503,6 +1506,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	レポートスキーム {} は {} で使用されています。この変更後はプロジェクトのどの規格にも存在しなくなります
 The report {} has no column with device tags	レポート {} にはデバイスタグの列がありません
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
+The rung numbers start with the page name (page 20: 2001)	ラング番号はページ名で始まります (ページ 20: 2001)
 The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	順番どおりのセグメント: キー key (セグメント points は項目の接続点と比較されます)、表示名 name (既定: そのキーの同梱セグメントの名前)、新しい番号のステップ step (既定 1) を持つオブジェクト
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窓のガラスに汚れが残す昼光の割合、0より大きく1まで(初期値 0.9)
@@ -1517,6 +1521,7 @@ The standard; empty takes the pin back	規格。空なら固定を解除しま�
 The straight line of a crossing: vertical or horizontal (default vertical)	交差の直線：vertical または horizontal（既定 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	シンボル {} はページ {} で使われています。この変更後はプロジェクトのどの規格にもなくなります
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	シンボル {}（規格 {}）はプログラムに付属しています。プロジェクトにコピーし (copy_symbol_to_project)、コピーを変更してから as = {} で規格にコピーしてください
+The text has no ladder rungs: give rungs	テキストにラダーのラングがありません: rungs を指定してください
 The text height must be at least 0.5 mm	文字の高さは 0.5 mm 以上である必要があります
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	ビューの各入力のテキスト (入力の名前ごと)、例: {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	モーションの時間は 0.01 から 3600 s の範囲である必要があります

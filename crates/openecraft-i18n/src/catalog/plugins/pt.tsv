@@ -326,6 +326,7 @@ Diameter of the rod, mm (default 16)	Diâmetro da haste, mm (padrão 16)
 Direction of the stem: left, right, up or down (default: from the wires there)	Direção da haste: left, right, up ou down (padrão: conforme os fios no local)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Direção do olhar em graus, no sentido horário na planta: 0 olha ao longo de x
 Distance between power and signal or fluid in mm	Distância entre potência e sinal ou fluido em mm
+Distance between two rungs in mm (1 to 500, default 20)	Distância entre dois degraus em mm (1 a 500, padrão 20)
 Distance from devices, rails and busbars in mm	Distância de dispositivos, trilhos e barramentos em mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Distância entre fileiras num telhado plano ou no solo em mm (0: sem sombra no inverno)
 Distance from the face in mm (rails: standoff height)	Distância da face em mm (trilhos: altura do espaçador)
@@ -606,6 +607,7 @@ Kind: machining, punching or busbar	Tipo: machining, punching ou busbar
 Known length of the cable in m (taken instead of the 3D route)	Comprimento conhecido do cabo em m (usado em vez da rota 3D)
 Label shown when the value is asked for	Rótulo exibido quando o valor é solicitado
 Label shown with the value	Rótulo exibido com o valor
+Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Escada: quantos degraus o texto numera a partir da sua posição para baixo (1 a 999), {rung} no texto é o número; as referências cruzadas indicam os símbolos à sua direita pelo degrau; 0: um texto comum
 Landscape (true) or portrait (false)	Paisagem (true) ou retrato (false)
 Language of the project texts and reports (a project language, default the source language)	Idioma dos textos e relatórios do projeto (um idioma do projeto, padrão o idioma de origem)
 Language the project texts are written in, e.g. en	Idioma em que os textos do projeto são escritos, por exemplo, en
@@ -1501,6 +1503,7 @@ The name of a view definition must be snake_case: {}	O nome de uma definição d
 The name of that file	O nome desse arquivo
 The number of copies must be between 1 and 100	O número de cópias deve estar entre 1 e 100
 The number of cores must be from 1 to 60	O número de veias deve estar entre 1 e 60
+The number of the first rung of the ladder (default 1)	O número do primeiro degrau da escada (padrão 1)
 The ordered standards of the project that library items are looked up in, first match down to General	As normas ordenadas do projeto em que os itens de biblioteca são procurados, da primeira correspondência até General
 The page is released	A página está liberada
 The pages to move (names separated by commas)	As páginas a mover (nomes separados por vírgulas)
@@ -1529,6 +1532,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	O esquema de relatório {} é usado por {}: após esta alteração nenhuma norma do projeto o teria
 The report {} has no column with device tags	O relatório {} não tem coluna com identificadores de dispositivos
 The rotation must be 0, 90, 180 or 270	A rotação deve ser 0, 90, 180 ou 270
+The rung numbers start with the page name (page 20: 2001)	Os números dos degraus começam pelo nome da página (página 20: 2001)
 The scheme names columns the report does not have: {}	O esquema cita colunas que o relatório não tem: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Os segmentos na sua ordem: objetos com uma chave key (um segmento points é comparado com os pontos de conexão do item), um nome exibido name (padrão: o do segmento fornecido com essa chave) e o passo step dos novos números (padrão 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	A parcela da luz do dia que a sujeira deixa passar no vidro das janelas, acima de 0 até 1 (padrão 0,9)
@@ -1543,6 +1547,7 @@ The standard; empty takes the pin back	A norma; vazio retira a fixação
 The straight line of a crossing: vertical or horizontal (default vertical)	A linha reta de um cruzamento: vertical ou horizontal (padrão vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	O símbolo {} é usado pelas páginas {}: após esta alteração nenhuma norma do projeto o teria
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	O símbolo {} da norma {} é fornecido com o programa: copie-o para o projeto (copy_symbol_to_project), altere a cópia e copie-a para a norma com as = {}
+The text has no ladder rungs: give rungs	O texto não tem degraus de escada: indique rungs
 The text height must be at least 0.5 mm	A altura do texto deve ser de pelo menos 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	O texto digitado em cada entrada da vista, pelo seu nome, p. ex. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	O tempo de um movimento deve estar entre 0,01 e 3600 s

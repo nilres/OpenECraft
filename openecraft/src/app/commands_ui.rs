@@ -791,6 +791,10 @@ impl App {
                 self.set_tool(Tool::Text);
                 self.editor.text_proto = Some(TextItem { text: "Function text".into(), path_function: true, ..Default::default() });
             }
+            Cmd::LadderRungs => {
+                self.set_tool(Tool::Text);
+                self.editor.text_proto = Some(TextItem { text: openecraft_core::text::RUNG.into(), rungs: Some(Default::default()), ..Default::default() });
+            }
             Cmd::WireTool => self.set_tool(Tool::Wire),
             Cmd::TextTool => self.set_tool(Tool::Text),
             Cmd::ConnDefTool => self.set_tool(Tool::ConnDef),

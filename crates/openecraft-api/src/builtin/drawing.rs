@@ -537,6 +537,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("link", Kind::Str, tr_const!("Hyperlink (URL)")),
             optional("path_function", Kind::Bool, tr_const!("Path function text: function text of the functions in its column that have none")),
             optional("languages", Kind::Str, crate::builtin::languages::TEXT_LANGUAGES),
+            optional("rungs", Kind::Int, tr_const!("Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text")),
+            optional("rung_distance", Kind::Num, tr_const!("Distance between two rungs in mm (1 to 500, default 20)")),
+            optional("first_rung", Kind::Int, tr_const!("The number of the first rung of the ladder (default 1)")),
+            optional("rungs_after_page", Kind::Bool, tr_const!("The rung numbers start with the page name (page 20: 2001)")),
         ],
         run: |c, a| c.edit(|p| add_text(p, a)),
     },
@@ -563,6 +567,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("link", Kind::Str, tr_const!("Hyperlink (URL)")),
             optional("path_function", Kind::Bool, tr_const!("Path function text: function text of the functions in its column that have none")),
             optional("languages", Kind::Str, crate::builtin::languages::TEXT_LANGUAGES),
+            optional("rungs", Kind::Int, tr_const!("Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text")),
+            optional("rung_distance", Kind::Num, tr_const!("Distance between two rungs in mm (1 to 500, default 20)")),
+            optional("first_rung", Kind::Int, tr_const!("The number of the first rung of the ladder (default 1)")),
+            optional("rungs_after_page", Kind::Bool, tr_const!("The rung numbers start with the page name (page 20: 2001)")),
         ],
         run: |c, a| c.edit(|p| update_text(p, a)),
     },
@@ -2846,6 +2854,25 @@ fn text_style_args(t: &mut TextItem, a: &Args) -> Result<(), String> {
             l => l,
         };
     }
+    rung_args(t, a)
+}
+
+/// Takes the parameters of a ladder of `add_text` / `update_text` that are given.
+fn rung_args(t: &mut TextItem, a: &Args) -> Result<(), String> {
+    match int_in(a, "rungs", 0, frame::Rungs::MOST.into())? {
+        Some(0) => t.rungs = None,
+        Some(count) => t.rungs = Some(frame::Rungs { count: count as u32, ..t.rungs.unwrap_or_default() }),
+        None => {}
+    }
+    let (distance, first) = (num_in(a, "rung_distance", 1.0, 500.0)?, int_in(a, "first_rung", 0, 99_999)?);
+    let after = a.value("rungs_after_page").and_then(Value::as_bool);
+    if distance.is_none() && first.is_none() && after.is_none() {
+        return Ok(());
+    }
+    let r = t.rungs.as_mut().ok_or_else(|| tr("The text has no ladder rungs: give rungs").to_string())?;
+    r.distance = distance.unwrap_or(r.distance);
+    r.first = first.map_or(r.first, |n| n as u32);
+    r.page_prefix = after.unwrap_or(r.page_prefix);
     Ok(())
 }
 
@@ -2867,7 +2894,8 @@ fn text_json(t: &TextItem) -> Value {
     json!({
         "id": t.id, "x": t.pos.x, "y": t.pos.y, "text": t.text, "size": t.size, "angle": t.angle, "align": align, "valign": valign,
         "width": t.width, "width_factor": t.factor(), "bold": t.bold, "italic": t.italic, "underline": t.underline, "frame": t.frame, "background": t.background,
-        "link": t.link, "path_function": t.path_function, "languages": crate::builtin::languages::text_languages_name(&t.languages)
+        "link": t.link, "path_function": t.path_function, "languages": crate::builtin::languages::text_languages_name(&t.languages),
+        "rungs": t.rungs.map(|r| json!({ "count": r.count(), "distance": r.distance, "first_rung": r.first, "rungs_after_page": r.page_prefix }))
     })
 }
 

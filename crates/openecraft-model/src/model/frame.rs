@@ -80,6 +80,26 @@ impl Default for Ladder {
     }
 }
 
+/// The rungs of a ladder placed on a page: a free text that numbers them, one below the other
+/// from its place down ([`super::TextItem::rungs`]).
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Rungs {
+    /// The number of the first rung.
+    pub first: u32,
+    pub count: u32,
+    /// Distance between two rungs in mm.
+    pub distance: f32,
+    /// The rung numbers start with the page name (page 20: 2001): they name the page too.
+    pub page_prefix: bool,
+}
+
+impl Default for Rungs {
+    fn default() -> Self {
+        Rungs { first: 1, count: 10, distance: 20.0, page_prefix: true }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Paper {
     A0,

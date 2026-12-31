@@ -310,3 +310,65 @@ fn the_frame_of_a_page_read_in_place_is_the_one_found() {
         assert_eq!(*page_frame(&prj, 0), of_page(&prj, 0), "{name}");
     }
 }
+
+fn ladder(id: u64, pos: P, rungs: Rungs) -> crate::model::TextItem {
+    crate::model::TextItem { id, pos, text: crate::text::RUNG.into(), rungs: Some(rungs), ..Default::default() }
+}
+
+/// Two ladders side by side on a page of columns: 5 rungs from 1 at x 40, 3 from 6 at x 200.
+fn with_ladders() -> Project {
+    let mut prj = Project::default();
+    prj.pages[0].name = "20".into();
+    prj.pages[0].texts.push(ladder(1, p(40.0, 60.0), Rungs { count: 5, ..Default::default() }));
+    prj.pages[0].texts.push(ladder(2, p(200.0, 60.0), Rungs { first: 6, count: 3, ..Default::default() }));
+    prj
+}
+
+#[test]
+fn a_place_is_named_by_the_nearest_ladder_to_its_left_that_has_a_rung_there() {
+    let mut prj = with_ladders();
+    let at = |prj: &Project, x: f32, y: f32| reference(prj, 0, p(x, y));
+    assert_eq!((at(&prj, 60.0, 60.0), at(&prj, 60.0, 140.0)), ("/2001".to_string(), "/2005".to_string()));
+    assert_eq!((at(&prj, 200.0, 60.0), at(&prj, 300.0, 100.0)), ("/2006".to_string(), "/2008".to_string()));
+    // A rung reaches half the distance to the next one.
+    assert_eq!((at(&prj, 60.0, 69.9), at(&prj, 60.0, 70.0), at(&prj, 60.0, 50.0)), ("/2001".to_string(), "/2002".to_string(), "/2001".to_string()));
+    // Below the right ladder the left one still has a rung; beside and below both there is the column.
+    assert_eq!(at(&prj, 300.0, 120.0), "/2004");
+    assert_eq!((at(&prj, 30.0, 60.0), at(&prj, 60.0, 160.0)), ("/20.1".to_string(), "/20.2".to_string()));
+    assert_eq!((column_of(&prj, 0, p(60.0, 60.0)), column_at(&prj, 0, p(5.0, 60.0))), ("2001".to_string(), None));
+    assert!(rung_names_page(&prj, 0, p(60.0, 60.0)) && !rung_names_page(&prj, 0, p(30.0, 60.0)));
+    // Without the page in its number the page is named before it.
+    prj.pages[0].texts[0].rungs = Some(Rungs { first: 0, count: 5, page_prefix: false, ..Default::default() });
+    assert_eq!((at(&prj, 60.0, 60.0), at(&prj, 60.0, 140.0)), ("/20.0".to_string(), "/20.4".to_string()));
+    // Another page has none of it.
+    prj.pages.push(crate::model::Page::new(77, "21", "", crate::model::PageKind::Schematic));
+    assert_eq!(reference(&prj, 1, p(60.0, 60.0)), "/21.2");
+}
+
+#[test]
+fn a_placed_ladder_comes_before_the_ladder_of_the_frame() {
+    let mut prj = with_ladders();
+    prj.forms.default_frame = LADDER.into();
+    let f = of_page(&prj, 0);
+    let free = p(30.0, 60.0);
+    assert_eq!(reference(&prj, 0, free), format!("/{}", f.rung("20", free).unwrap()));
+    assert_eq!(reference(&prj, 0, p(60.0, 60.0)), "/2001");
+    assert_ne!(f.rung("20", p(60.0, 60.0)).as_deref(), Some("2001"));
+}
+
+#[test]
+fn the_rungs_of_a_damaged_file_stay_within_bounds() {
+    let odd = Rungs { first: u32::MAX, count: u32::MAX, distance: 0.0, page_prefix: false };
+    assert_eq!((odd.count(), odd.at(0.0), odd.label("1", 1)), (999, None, "4294967296".to_string()));
+    assert_eq!(Rungs { count: 0, ..Default::default() }.count(), 1);
+    assert_eq!(Rungs { distance: -5.0, ..Default::default() }.at(0.0), None);
+    assert_eq!(Rungs { count: 120, ..Default::default() }.label("20", 0), "20001", "as many digits as the last rung");
+}
+
+#[test]
+fn a_ladder_is_kept_in_the_file_and_an_ordinary_text_has_nothing_of_it() {
+    let prj = with_ladders();
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(back.pages[0].texts, prj.pages[0].texts);
+    assert!(!serde_json::to_string(&crate::model::TextItem::default()).unwrap().contains("rungs"));
+}

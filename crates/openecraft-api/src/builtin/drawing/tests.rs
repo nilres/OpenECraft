@@ -761,6 +761,29 @@ fn texts_with_style_placeholders_and_links() {
 }
 
 #[test]
+fn a_ladder_is_placed_and_changed_by_the_text_commands() {
+    let mut s = new_session();
+    s.project_mut().unwrap().pages[0].name = "20".into();
+    let t = run(&mut s, "add_text", json!({ "page": "20", "x": 40, "y": 60, "text": "{rung}", "rungs": 12, "first_rung": 0 })).unwrap();
+    assert_eq!(t["rungs"], json!({ "count": 12, "distance": 20.0, "first_rung": 0, "rungs_after_page": true }));
+    let id = t["id"].as_u64().unwrap();
+    let place = |s: &Session| openecraft_core::frame::reference(s.project().unwrap(), 0, p(60.0, 80.0));
+    assert_eq!(place(&s), "/2001");
+    // Only what is given changes.
+    let t = run(&mut s, "update_text", json!({ "page": "20", "id": id, "rung_distance": 10, "rungs_after_page": false })).unwrap();
+    assert_eq!(t["rungs"], json!({ "count": 12, "distance": 10.0, "first_rung": 0, "rungs_after_page": false }));
+    assert_eq!(place(&s), "/20.2");
+    for wrong in [json!({ "rungs": 1000 }), json!({ "rung_distance": 0 }), json!({ "first_rung": -1 })] {
+        let mut args = json!({ "page": "20", "id": id });
+        args.as_object_mut().unwrap().extend(wrong.as_object().unwrap().clone());
+        assert!(run(&mut s, "update_text", args).is_err(), "{wrong}");
+    }
+    let t = run(&mut s, "update_text", json!({ "page": "20", "id": id, "rungs": 0 })).unwrap();
+    assert!(t["rungs"].is_null());
+    assert!(run(&mut s, "update_text", json!({ "page": "20", "id": id, "first_rung": 3 })).unwrap_err().contains("rungs"));
+}
+
+#[test]
 fn arrow_heads_are_set_at_the_ends_of_open_shapes() {
     let mut s = new_session();
     let page = &mut s.project_mut().unwrap().pages[0];

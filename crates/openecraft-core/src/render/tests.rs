@@ -3650,3 +3650,26 @@ fn a_contact_with_a_symbol_of_the_project_is_no_reserve_as_well() {
     prj.pages[0].symbols[1].sym = "user:contact".into();
     assert_eq!(rows(&prj), expected);
 }
+
+#[test]
+fn a_ladder_is_drawn_at_every_rung_and_its_area_covers_them() {
+    let mut prj = Project::default();
+    prj.pages[0].name = "20".into();
+    let rungs = crate::frame::Rungs { first: 9, count: 3, ..Default::default() };
+    let t = TextItem { id: 7, pos: p(40., 60.), text: text::RUNG.into(), rungs: Some(rungs), ..Default::default() };
+    let drawn = |prj: &Project, t: &TextItem| {
+        let mut d = Rec::default();
+        draw_text_item(&mut d, prj, 0, t, Ink::Text);
+        d.texts.into_iter().map(|t| (t.0, t.1)).collect::<Vec<_>>()
+    };
+    assert_eq!(drawn(&prj, &t), [(p(40., 60.), "2009".to_string()), (p(40., 80.), "2010".to_string()), (p(40., 100.), "2011".to_string())]);
+    let area = text_bounds(&prj, 0, &t);
+    assert!(area.contains(p(41., 60.)) && area.contains(p(41., 100.)) && !area.contains(p(41., 105.)), "{area:?}");
+    // The number in a text, and after one that has no place for it.
+    let shown = |text: &str| drawn(&prj, &TextItem { text: text.into(), ..t.clone() })[0].1.clone();
+    assert_eq!((shown("<{rung}>"), shown("R")), ("<2009>".to_string(), "R2009".to_string()));
+    // Exports draw it as the screen does.
+    prj.pages[0].texts.push(t);
+    let svg = crate::svg::page_svg_with(&prj, &Analysis::build(&prj), 0);
+    assert!(["2009", "2010", "2011"].iter().all(|n| svg.contains(n)) && !svg.contains("{rung}"));
+}
