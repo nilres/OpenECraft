@@ -244,6 +244,20 @@ fn a_page_that_does_not_show_what_it_is_stays_a_drawing() {
 }
 
 #[test]
+fn crossing_lines_without_names_of_devices_are_no_circuit() {
+    // The numbers of parts and dimensions, as on the drawing of a machine.
+    let plain = |s: Sheet| {
+        let tags = [("(-F1)", "(12)"), ("(-F2)", "(13)"), ("(-F3)", "(14)"), ("(-K1)", "(21)"), ("(-K2)", "(22)"), ("(-H1)", "(35.5)"), ("(A1)", "(7)"), ("(A2)", "(8)")];
+        Sheet(tags.iter().fold(s.0, |s, (from, to)| s.replace(from, to)))
+    };
+    let wires = |sheets: &[Sheet]| -> Vec<usize> { read(&file(sheets, None), "").unwrap().pages.iter().map(|p| p.wires.len()).collect() };
+    assert!(wires(&[circuit(), circuit()]).iter().all(|n| *n > 0));
+    assert_eq!(wires(&[plain(circuit()), plain(circuit())]), [0, 0]);
+    // The names on the other sheets tell what the section is.
+    assert!(wires(&[circuit(), circuit(), plain(circuit())]).iter().all(|n| *n > 0));
+}
+
+#[test]
 fn a_page_without_a_circuit_is_a_drawing() {
     let mut s = Sheet::default();
     for k in 0..8 {

@@ -160,7 +160,21 @@ fn all_stretches(p: &Path) -> Vec<Stretch> {
 }
 
 fn touching(a: &[Stretch], b: &[Stretch], slack: f64) -> bool {
-    a.iter().any(|s| b.iter().any(|t| from_line(s.0, t.0, t.1) <= slack || from_line(s.1, t.0, t.1) <= slack || from_line(t.0, s.0, s.1) <= slack || from_line(t.1, s.0, s.1) <= slack))
+    let frame = |s: &Stretch| [s.0[0].min(s.1[0]), s.0[1].min(s.1[1]), s.0[0].max(s.1[0]), s.0[1].max(s.1[1])];
+    // Only what is close enough by its frame is measured.
+    let close = |a: Rect, b: Rect| (0..2).all(|k| a[k] - slack - TOUCH <= b[k + 2] && b[k] - slack - TOUCH <= a[k + 2]);
+    let (Some(whole_a), Some(whole_b)) = (a.iter().map(frame).reduce(union), b.iter().map(frame).reduce(union)) else { return false };
+    let a: Vec<(Rect, &Stretch)> = a.iter().map(|s| (frame(s), s)).filter(|s| close(s.0, whole_b)).collect();
+    let b: Vec<(Rect, &Stretch)> = b.iter().map(|t| (frame(t), t)).filter(|t| close(t.0, whole_a)).collect();
+    if a.len() * b.len() > MANY && slack < SQUARE {
+        // An end of one is close to the other.
+        let ends_on = |a: &[(Rect, &Stretch)], b: &[(Rect, &Stretch)]| {
+            let cells = Cells::new(b.iter().map(|t| *t.1));
+            a.iter().flat_map(|s| [s.1 .0, s.1 .1]).any(|p| cells.at(p).any(|k| from_line(p, b[k].1 .0, b[k].1 .1) <= slack))
+        };
+        return ends_on(&a, &b) || ends_on(&b, &a);
+    }
+    a.iter().any(|(r, s)| b.iter().filter(|t| close(*r, t.0)).any(|(_, t)| from_line(s.0, t.0, t.1) <= slack || from_line(s.1, t.0, t.1) <= slack || from_line(t.0, s.0, s.1) <= slack || from_line(t.1, s.0, s.1) <= slack))
 }
 
 /// Smallest distance of two stretches.
@@ -217,29 +231,28 @@ fn arrow(p: &Path) -> Option<(Point, [Point; 2])> {
 /// each line alone.
 pub fn join_arrows(page: &mut Page) {
     let slanted = |p: &Path| only_line(p).is_some_and(|(a, b)| (a[0] - b[0]).abs() > SKEW && (a[1] - b[1]).abs() > SKEW);
-    let mut k = 0;
-    while k + 1 < page.paths.len() {
-        let (p, q) = (&page.paths[k], &page.paths[k + 1]);
-        if q.z.abs_diff(p.z) == 1 && p.stroke == q.stroke && p.group == q.group && slanted(p) && slanted(q) {
-            let both = Path { segments: [&p.segments[..], &q.segments[..]].concat(), ..p.clone() };
-            if arrow(&both).is_some_and(|(tip, arms)| (0..2).any(|k| (arms[0][k] - arms[1][k]).abs() <= ARM_SKEW && (arms[0][1 - k] + arms[1][1 - k] - 2.0 * tip[1 - k]).abs() <= ARM_SKEW)) {
-                page.paths[k] = both;
-                page.paths.remove(k + 1);
+    let mut paths = std::mem::take(&mut page.paths).into_iter().peekable();
+    while let Some(mut p) = paths.next() {
+        let next = paths.next_if(|q| {
+            if q.z.abs_diff(p.z) != 1 || p.stroke != q.stroke || p.group != q.group || !slanted(&p) || !slanted(q) {
+                return false;
             }
-        }
-        k += 1;
+            let both = Path { segments: [&p.segments[..], &q.segments[..]].concat(), ..p.clone() };
+            arrow(&both).is_some_and(|(tip, arms)| (0..2).any(|k| (arms[0][k] - arms[1][k]).abs() <= ARM_SKEW && (arms[0][1 - k] + arms[1][1 - k] - 2.0 * tip[1 - k]).abs() <= ARM_SKEW))
+        });
+        p.segments.extend(next.into_iter().flat_map(|q| q.segments));
+        page.paths.push(p);
     }
 }
 
 /// Makes one path of a shape that a printer filled first and then drew its outline.
 pub fn join_fills(page: &mut Page) {
-    let mut k = 0;
-    while k + 1 < page.paths.len() {
-        let (p, q) = (&page.paths[k], &page.paths[k + 1]);
-        if q.z.abs_diff(p.z) == 1 && p.group == q.group && p.fill.is_some() && p.stroke.is_none() && q.fill.is_none() && q.stroke.is_some() && p.segments == q.segments {
-            page.paths[k].stroke = page.paths.remove(k + 1).stroke;
+    let mut paths = std::mem::take(&mut page.paths).into_iter().peekable();
+    while let Some(mut p) = paths.next() {
+        if let Some(q) = paths.next_if(|q| q.z.abs_diff(p.z) == 1 && p.group == q.group && p.fill.is_some() && p.stroke.is_none() && q.fill.is_none() && q.stroke.is_some() && p.segments == q.segments) {
+            p.stroke = q.stroke;
         }
-        k += 1;
+        page.paths.push(p);
     }
 }
 
@@ -256,10 +269,12 @@ fn one_line(p: &Path) -> Option<Stretch> {
 /// the conductors themselves; what lies on another line goes.
 pub fn join_nodes(page: &mut Page) {
     let lines: Vec<(usize, Stretch)> = page.paths.iter().enumerate().filter(|(_, p)| p.fill.is_none() && p.stroke.as_ref().is_some_and(|s| s.dash.is_empty())).filter_map(|(k, p)| Some((k, only_line(p)?))).collect();
+    let cells = Cells::new(lines.iter().map(|l| l.1));
+    let at = |p: Point| cells.at(p).map(|k| &lines[k]);
     let is_upright = |(a, b): Stretch| (a[0] - b[0]).abs() <= SKEW || (a[1] - b[1]).abs() <= SKEW;
     let short = |l: Stretch| (NODE.start() - SKEW..=NODE.end() + SKEW).contains(&dist(l.0, l.1));
     let mut gone: HashSet<usize> = HashSet::new();
-    let covered = |a: Point, b: Point, of: usize, gone: &HashSet<usize>| lines.iter().any(|&(k, (c, d))| k != of && !gone.contains(&k) && page.paths[k].stroke == page.paths[of].stroke && is_upright((c, d)) && from_line(a, c, d) <= SKEW && from_line(b, c, d) <= SKEW);
+    let covered = |a: Point, b: Point, of: usize, gone: &HashSet<usize>| at(a).any(|&(k, (c, d))| k != of && !gone.contains(&k) && page.paths[k].stroke == page.paths[of].stroke && is_upright((c, d)) && from_line(a, c, d) <= SKEW && from_line(b, c, d) <= SKEW);
     let mut made: Vec<(usize, Vec<Segment>)> = Vec::new();
     let mut nodes: Vec<(usize, Point)> = Vec::new();
     for &(k, (a, b)) in &lines {
@@ -268,7 +283,7 @@ pub fn join_nodes(page: &mut Page) {
             continue;
         }
         // Lines the slant goes on from: a level one at one end, a plumb one at the other, both towards one corner.
-        let touches = |p: Point, corner: Point| lines.iter().any(|&(i, (c, e))| i != k && is_upright((c, e)) && page.paths[i].stroke == page.paths[k].stroke && dist(c, e) > NODE.end() + SKEW && from_line(p, c, e) <= SKEW && from_line([2.0 * p[0] - corner[0], 2.0 * p[1] - corner[1]], c, e) <= SKEW);
+        let touches = |p: Point, corner: Point| at(p).any(|&(i, (c, e))| i != k && is_upright((c, e)) && page.paths[i].stroke == page.paths[k].stroke && dist(c, e) > NODE.end() + SKEW && from_line(p, c, e) <= SKEW && from_line([2.0 * p[0] - corner[0], 2.0 * p[1] - corner[1]], c, e) <= SKEW);
         let corners: Vec<Point> = [[b[0], a[1]], [a[0], b[1]]].into_iter().filter(|c| touches(a, *c) && touches(b, *c)).collect();
         let [corner] = corners[..] else { continue };
         nodes.push((k, corner));
@@ -276,7 +291,9 @@ pub fn join_nodes(page: &mut Page) {
     for &(k, corner) in &nodes {
         let Some((a, b)) = only_line(&page.paths[k]) else { continue };
         let near = |i: usize| page.paths[i].z.abs_diff(page.paths[k].z) <= NODE_ORDER;
-        for &(i, l) in &lines {
+        let mut there: Vec<(usize, Stretch)> = at(corner).copied().collect();
+        there.sort_by_key(|l| l.0);
+        for (i, l) in there {
             if near(i) && is_upright(l) && short(l) && dist(l.0, corner).min(dist(l.1, corner)) <= SKEW && covered(l.0, l.1, i, &gone) {
                 gone.insert(i);
             }
@@ -309,16 +326,22 @@ pub fn join_nodes(page: &mut Page) {
 pub fn join_boxes(page: &mut Page) {
     let corner = |a: Point, b: Point| dist(a, b) <= SKEW;
     let mut gone = HashSet::new();
-    for k in 0..page.paths.len() {
+    // The paths come in the drawing order; the parts of one that was taken apart have the same place in it.
+    let lines: Vec<(usize, Stretch)> = page.paths.iter().enumerate().filter(|p| wires::upright(&p.1.segments)).filter_map(|(k, p)| Some((k, only_line(p)?))).filter(|l| dist(l.1 .0, l.1 .1) > TOUCH).collect();
+    let cells = Cells::new(lines.iter().map(|l| l.1));
+    for &(k, (start, end)) in &lines {
         let p = &page.paths[k];
-        let Some((start, end)) = only_line(p).filter(|l| !gone.contains(&k) && p.fill.is_none() && wires::upright(&p.segments) && dist(l.0, l.1) > TOUCH) else { continue };
-        let near: Vec<(usize, Stretch)> = (k + 1..page.paths.len()).take_while(|j| page.paths[*j].z.abs_diff(p.z) <= BOX_ORDER).filter(|j| !gone.contains(j) && page.paths[*j].stroke == p.stroke && page.paths[*j].group == p.group && wires::upright(&page.paths[*j].segments)).filter_map(|j| Some((j, only_line(&page.paths[j])?))).filter(|l| dist(l.1 .0, l.1 .1) > TOUCH).collect();
+        if gone.contains(&k) || p.fill.is_some() {
+            continue;
+        }
+        let near = |j: usize| j > k && page.paths[j].z.abs_diff(p.z) <= BOX_ORDER && !gone.contains(&j) && page.paths[j].stroke == p.stroke && page.paths[j].group == p.group;
         // From corner to corner, each side square to the one before.
         let (mut ring, mut at) = (vec![(k, (start, end))], end);
         while ring.len() < 4 {
             let last = ring[ring.len() - 1].1;
             let level = |l: Stretch| (l.0[1] - l.1[1]).abs() <= SKEW;
-            let next = near.iter().filter(|(j, l)| ring.iter().all(|r| r.0 != *j) && level(*l) != level(last)).find_map(|&(j, (a, b))| if corner(a, at) { Some((j, (a, b))) } else { corner(b, at).then_some((j, (b, a))) });
+            let next = cells.at(at).map(|i| lines[i]).filter(|&(j, (a, b))| (corner(a, at) || corner(b, at)) && level((a, b)) != level(last) && ring.iter().all(|r| r.0 != j) && near(j)).min_by_key(|l| l.0);
+            let next = next.map(|(j, (a, b))| if corner(a, at) { (j, (a, b)) } else { (j, (b, a)) });
             let Some(next) = next else { break };
             at = next.1 .1;
             ring.push(next);
@@ -446,7 +469,7 @@ fn meets_slant(p: Point, dir: Dir, path: &Path) -> bool {
         })
 }
 
-fn meet(a: Rect, b: Rect) -> bool {
+pub fn meet(a: Rect, b: Rect) -> bool {
     a[0] - TOUCH <= b[2] && b[0] - TOUCH <= a[2] && a[1] - TOUCH <= b[3] && b[1] - TOUCH <= a[3]
 }
 
@@ -496,7 +519,8 @@ impl Sheet<'_> {
         let alone: Vec<bool> = (0..ids.len()).map(|k| is_run(path(k), self.widths) || wires::is_dot(path(k))).collect();
         let plain: Vec<bool> = (0..ids.len()).map(|k| could_be_wire(path(k), self.widths)).collect();
         let graphics: Vec<Vec<Stretch>> = (0..ids.len()).map(|k| all_stretches(path(k))).collect();
-        let mut hull: Vec<Rect> = (0..ids.len()).map(frame).collect();
+        let frames: Vec<Rect> = (0..ids.len()).map(frame).collect();
+        let mut hull = frames.clone();
         let mut same = Union::new(ids.len());
         for i in (0..ids.len()).filter(|i| !alone[*i]) {
             for j in i + 1..ids.len() {
@@ -504,8 +528,13 @@ impl Sheet<'_> {
                 if apart > ORDER {
                     break;
                 }
+                // What is farther apart than any gap within a symbol; most are.
+                let (a, b) = (frames[i], frames[j]);
+                if alone[j] || (0..2).any(|k| a[k] - NEIGHBOUR_GAP > b[k + 2] || b[k] - NEIGHBOUR_GAP > a[k + 2]) {
+                    continue;
+                }
                 let (ri, rj) = (same.find(i), same.find(j));
-                if alone[j] || ri == rj {
+                if ri == rj {
                     continue;
                 }
                 let both = union(hull[ri], hull[rj]);
@@ -514,7 +543,6 @@ impl Sheet<'_> {
                 }
                 // Lines of symbols touch exactly, conductors often end just before them.
                 let mut slack = if plain[i] || plain[j] { TOUCH } else { PATHS_TOUCH };
-                let (a, b) = (frame(i), frame(j));
                 if apart <= NEIGHBOUR_ORDER && size(a) <= NEIGHBOUR_SIZE && size(b) <= NEIGHBOUR_SIZE {
                     slack = NEIGHBOUR_GAP;
                 }
@@ -563,16 +591,27 @@ impl Sheet<'_> {
         groups
     }
 
+    /// The groups by the place of their paths in the drawing order.
+    fn by_order(&self, groups: &[Vec<usize>]) -> BTreeMap<usize, Vec<(usize, usize)>> {
+        let mut out: BTreeMap<usize, Vec<(usize, usize)>> = BTreeMap::new();
+        for (g, i) in groups.iter().enumerate().flat_map(|(g, ids)| ids.iter().map(move |i| (g, *i))) {
+            out.entry(self.z(i)).or_default().push((g, i));
+        }
+        out
+    }
+
     /// The bar a contact rests on: a short upright line drawn next to its blade, which passes through it.
     fn with_bars(&self, mut groups: Vec<Vec<usize>>) -> Vec<Vec<usize>> {
         let line = |i: usize| only_line(&self.page.paths[i]);
         let slanted = |(a, b): Stretch| (a[0] - b[0]).abs() > SKEW && (a[1] - b[1]).abs() > SKEW;
+        // Blades stay in their group.
+        let order = self.by_order(&groups);
         for g in 0..groups.len() {
             let [bar] = groups[g][..] else { continue };
             let Some((a, b)) = line(bar).filter(|l| !slanted(*l) && dist(l.0, l.1) <= BLADE) else { continue };
-            let near = |i: usize| self.z(i).abs_diff(self.z(bar)) <= BOX_ORDER;
-            let through = |i: usize| near(i) && line(i).is_some_and(|(c, d)| slanted((c, d)) && dist(c, d) <= BLADE && between(a, b, c, d) <= SKEW && [a, b].iter().all(|p| from_line(*p, c, d) > TOUCH) && [c, d].iter().all(|p| from_line(*p, a, b) > TOUCH));
-            if let Some(t) = (0..groups.len()).find(|t| *t != g && groups[*t].iter().any(|i| through(*i))) {
+            let near = order.range(self.z(bar).saturating_sub(BOX_ORDER)..=self.z(bar) + BOX_ORDER).flat_map(|o| o.1);
+            let through = |i: usize| line(i).is_some_and(|(c, d)| slanted((c, d)) && dist(c, d) <= BLADE && between(a, b, c, d) <= SKEW && [a, b].iter().all(|p| from_line(*p, c, d) > TOUCH) && [c, d].iter().all(|p| from_line(*p, a, b) > TOUCH));
+            if let Some(t) = near.filter(|(t, i)| *t != g && through(*i)).map(|(t, _)| *t).min() {
                 groups[g].clear();
                 groups[t].push(bar);
             }
@@ -584,24 +623,28 @@ impl Sheet<'_> {
     /// The line through the body of a fuse touches it with no end: drawn with the body and hardly longer, it is a part
     /// of the symbol.
     fn with_lines_through(&self, mut groups: Vec<Vec<usize>>) -> Vec<Vec<usize>> {
-        let through = |id: usize, (a, b): Stretch, g: &[usize]| {
-            let r = self.frame(g);
+        let mut frames: Vec<Rect> = groups.iter().map(|g| self.frame(g)).collect();
+        let through = |(a, b): Stretch, g: &[usize], r: Rect| {
             let k = usize::from((a[0] - b[0]).abs() <= SKEW);
             let (from, to) = (a[k].min(b[k]), a[k].max(b[k]));
             let ahead = [r[k] - from, to - r[k + 2]];
-            if size(r) > NEIGHBOUR_SIZE || !ahead.iter().all(|d| (0.0..=*LEG.end()).contains(d)) || !g.iter().any(|i| self.z(*i).abs_diff(self.z(id)) <= BOX_ORDER) {
+            if size(r) > NEIGHBOUR_SIZE || !ahead.iter().all(|d| (0.0..=*LEG.end()).contains(d)) {
                 return false;
             }
             let graphics = self.graphics(g);
             let crossed = |at: f64| graphics.iter().any(|s| (s.0[k] - at).abs() <= SKEW && (s.1[k] - at).abs() <= SKEW && between(a, b, s.0, s.1) == 0.0);
             crossed(r[k]) && crossed(r[k + 2])
         };
+        let mut order = self.by_order(&groups);
         for n in 0..groups.len() {
             let [id] = groups[n][..] else { continue };
             let path = &self.page.paths[id];
             let Some(line) = only_line(path).filter(|_| could_be_wire(path, self.widths)) else { continue };
-            if let Some(g) = groups.iter().position(|g| !g.is_empty() && g[..] != [id] && through(id, line, g)) {
+            let near: BTreeSet<usize> = order.range(self.z(id).saturating_sub(BOX_ORDER)..=self.z(id) + BOX_ORDER).flat_map(|o| o.1).map(|o| o.0).filter(|g| *g != n).collect();
+            if let Some(g) = near.into_iter().find(|g| through(line, &groups[*g], frames[*g])) {
+                order.entry(self.z(id)).or_default().iter_mut().filter(|o| o.1 == id).for_each(|o| o.0 = g);
                 groups[g].push(id);
+                frames[g] = self.frame(&groups[g]);
                 groups[n].clear();
             }
         }
@@ -1240,17 +1283,19 @@ struct Mark {
 
 /// Side of the squares lines are looked up by, and the longest line entered in them.
 const SQUARE: f64 = 2.0;
+/// From so many pairs of lines on they are looked up by their squares.
+const MANY: usize = 100_000;
 const LONGEST: f64 = 3000.0;
 
 /// Lines by the squares along them, with one more around.
-struct Cells {
+pub struct Cells {
     by: HashMap<(i64, i64), Vec<usize>>,
     /// Lines longer than any sheet: near everything.
     long: Vec<usize>,
 }
 
 impl Cells {
-    fn new(lines: impl Iterator<Item = (Point, Point)>) -> Cells {
+    pub fn new(lines: impl Iterator<Item = (Point, Point)>) -> Cells {
         let mut out = Cells { by: HashMap::new(), long: Vec::new() };
         for (k, (a, b)) in lines.enumerate() {
             if dist(a, b) <= LONGEST {
@@ -1262,7 +1307,8 @@ impl Cells {
         out
     }
 
-    fn at(&self, p: Point) -> impl Iterator<Item = usize> + '_ {
+    /// The lines that may be less than a square away.
+    pub fn at(&self, p: Point) -> impl Iterator<Item = usize> + '_ {
         self.by.get(&(square(p[0]), square(p[1]))).into_iter().flatten().chain(&self.long).copied()
     }
 }

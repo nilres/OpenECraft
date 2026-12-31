@@ -4,7 +4,7 @@
 
 use crate::page::{dist, union, Page, Path, Point, Rect, Segment};
 use crate::strokes::axis;
-use crate::symbols::{is_line, Stretch};
+use crate::symbols::{is_line, Cells, Stretch};
 use crate::wires::TOUCH;
 
 /// The gap of a contact, how far its blade ends beside its axis and from the other leg along it.
@@ -34,10 +34,11 @@ struct Piece {
 
 pub fn join(page: &mut Page) {
     let lines: Vec<Piece> = page.paths.iter().enumerate().filter(|(_, p)| plain(p)).flat_map(|(i, p)| p.segments.iter().enumerate().filter_map(move |(s, l)| Some(Piece { path: i, segment: s, line: is_line(l)? }))).collect();
+    let cells = Cells::new(lines.iter().map(|l| l.line));
     let mut taken = vec![Vec::new(); page.paths.len()];
     let mut joined: Vec<(usize, Vec<Segment>)> = Vec::new();
     for l in lines.iter().filter(|l| axis(l.line).is_none() && page.paths[l.path].segments.len() == 1) {
-        if let Some(parts) = contact(page, &lines, l) {
+        if let Some(parts) = contact(page, &lines, &cells, l) {
             joined.push((l.path, move_to(page, &mut taken, &parts)));
         }
     }
@@ -81,11 +82,11 @@ fn ends(l: Stretch) -> [(Point, Point); 2] {
 }
 
 /// The parts of the contact whose blade this is.
-fn contact(page: &Page, lines: &[Piece], blade: &Piece) -> Option<Vec<(usize, Option<usize>)>> {
+fn contact(page: &Page, lines: &[Piece], cells: &Cells, blade: &Piece) -> Option<Vec<(usize, Option<usize>)>> {
     let part = |l: &Piece| (l.path, Some(l.segment));
     // A leg at `p` that leads away in the direction `sign` along the axis `k`.
     let leg = |p: Point, k: usize, sign: f64| {
-        let mut it = lines.iter().filter(|l| axis(l.line) == Some(k)).filter(|l| ends(l.line).iter().any(|(a, b)| dist(*a, p) <= TOUCH && (b[k] - a[k]) * sign > 0.0));
+        let mut it = cells.at(p).map(|i| &lines[i]).filter(|l| axis(l.line) == Some(k)).filter(|l| ends(l.line).iter().any(|(a, b)| dist(*a, p) <= TOUCH && (b[k] - a[k]) * sign > 0.0));
         it.next().filter(|_| it.next().is_none())
     };
     for (foot, tip) in ends(blade.line) {
@@ -111,7 +112,7 @@ fn contact(page: &Page, lines: &[Piece], blade: &Piece) -> Option<Vec<(usize, Op
             // A leg that a conductor alone goes on from; at a joint the line may be one itself.
             let own = |l: &&Piece, at: Point| {
                 let outer = if dist(l.line.0, at) <= TOUCH { l.line.1 } else { l.line.0 };
-                let mut next = lines.iter().filter(|o| (o.path, o.segment) != (l.path, l.segment) && crate::labels::from_line(outer, o.line.0, o.line.1) <= TOUCH);
+                let mut next = cells.at(outer).map(|i| &lines[i]).filter(|o| (o.path, o.segment) != (l.path, l.segment) && crate::labels::from_line(outer, o.line.0, o.line.1) <= TOUCH);
                 let only = next.next().filter(|_| next.next().is_none());
                 LEG.contains(&dist(l.line.0, l.line.1)) && only.is_some_and(|o| axis(o.line) == Some(k) && ends(o.line).iter().any(|e| dist(e.0, outer) <= TOUCH) && dist(o.line.0, o.line.1) > dist(l.line.0, l.line.1))
             };

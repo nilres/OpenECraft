@@ -3,7 +3,7 @@
 //! one line with its conductors.
 
 use crate::page::{dist, union, Page, Path, Point, Rect, Segment};
-use crate::symbols::{is_line, only_line, Stretch};
+use crate::symbols::{is_line, meet, only_line, Stretch};
 use crate::wires::{SKEW, TOUCH};
 
 /// A dot of rings: its largest radius and the widest gap between two of them.
@@ -64,7 +64,7 @@ fn over_others(page: &mut Page) {
 /// Some programs write what lies end to end as one path: a conductor, the leg of a symbol and the symbol itself. It is
 /// taken apart where the line goes straight on.
 fn apart(page: &mut Page) {
-    for p in std::mem::take(&mut page.paths) {
+    for mut p in std::mem::take(&mut page.paths) {
         let lines: Option<Vec<Stretch>> = p.segments.iter().map(is_line).collect();
         let Some(lines) = lines.filter(|l| l.len() >= 2 && p.fill.is_none() && p.stroke.is_some()) else {
             page.paths.push(p);
@@ -80,6 +80,7 @@ fn apart(page: &mut Page) {
                 last.push(Segment::Line(l.0, l.1));
             }
         }
+        p.segments.clear();
         page.paths.extend(parts.into_iter().map(|segments| Path { segments, ..p.clone() }));
     }
 }
@@ -92,10 +93,11 @@ fn elements(page: &mut Page) {
         let r = p.bounds()?;
         (p.fill.is_none() && lines.len() == 4 && lines.iter().all(|l| axis(*l).is_some()) && dist(lines[0].0, lines[3].1) <= TOUCH && ELEMENT_BOX.contains(&(r[2] - r[0])) && ELEMENT_BOX.contains(&(r[3] - r[1]))).then_some((i, r))
     }).collect();
+    let mut frames: Vec<Option<Rect>> = page.paths.iter().map(Path::bounds).collect();
     for (i, r) in boxes {
         let inside = |p: Point| r[0] + TOUCH < p[0] && p[0] < r[2] - TOUCH && r[1] + TOUCH < p[1] && p[1] < r[3] - TOUCH;
         let stroke = page.paths[i].stroke.clone();
-        let near: Vec<(usize, Vec<Stretch>)> = page.paths.iter().enumerate().filter(|(j, p)| *j != i && p.fill.is_none() && p.stroke == stroke).filter_map(|(j, p)| {
+        let near: Vec<(usize, Vec<Stretch>)> = page.paths.iter().enumerate().filter(|(j, p)| *j != i && frames[*j].is_some_and(|f| meet(f, r)) && p.fill.is_none() && p.stroke == stroke).filter_map(|(j, p)| {
             let lines: Vec<Stretch> = p.segments.iter().map(is_line).collect::<Option<_>>()?;
             lines.iter().any(|(a, b)| inside(*a) || inside(*b)).then_some((j, lines))
         }).collect();
@@ -112,9 +114,11 @@ fn elements(page: &mut Page) {
                 outer.extend(out.into_iter().map(|l| Segment::Line(l.0, l.1)));
             }
             page.paths[j].segments = outer;
+            frames[j] = page.paths[j].bounds();
         }
         let at = 2.min(page.paths[i].segments.len());
         page.paths[i].segments.splice(at..at, inner);
+        frames[i] = page.paths[i].bounds();
     }
     page.paths.retain(|p| !p.segments.is_empty());
 }
