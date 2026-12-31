@@ -139,11 +139,12 @@ fn macros_and_categories_are_moved_by_the_menu() {
     // The categories are open from the start.
     click(&ctx, "Macros (3)", egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
     kit.texts(&ctx);
-    for (entry, title, expected) in [("Motors (2)", "Move up", Pick::MoveMacro("Motors".into(), TreeTo::Before("Lights".into()))), ("Fan", "Move down", Pick::MoveMacro("Motors.Fan".into(), TreeTo::After("Motors.Pump".into())))] {
-        click_nth(&ctx, entry, 0, egui::PointerButton::Secondary, egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
+    // The number of a macro is drawn before its name.
+    for (entry, n, title, expected) in [("Motors (2)", 0, "Move up", Pick::MoveMacro("Motors".into(), TreeTo::Before("Lights".into()))), ("Fan", 1, "Move down", Pick::MoveMacro("Motors.Fan".into(), TreeTo::After("Motors.Pump".into())))] {
+        click_nth(&ctx, entry, n, egui::PointerButton::Secondary, egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
         let pick = click(&ctx, title, egui::Modifiers::NONE, &mut |ui| kit.draw(ui)).pick;
         match (pick, expected) {
-            (Some(Pick::MoveMacro(n, to)), Pick::MoveMacro(number, there)) => assert_eq!((n, to), (number, there)),
+            (Some(Pick::MoveMacro(moved, to)), Pick::MoveMacro(number, there)) => assert_eq!((moved, to), (number, there)),
             _ => panic!("{entry} is not moved"),
         }
         egui::Popup::close_all(&ctx);
