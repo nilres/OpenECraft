@@ -692,6 +692,7 @@ Changes the cable tag and its references	Muuttaa kaapelitunnuksen ja sen viittau
 Changes the page order; the name stays	Muuttaa sivujärjestystä; nimi säilyy
 Changes the tag of all functions of this device	Muuttaa tämän laitteen kaikkien toimintojen tunnuksen
 Changing the address of the remote	Muutetaan etävaraston osoitetta
+Channels	Kanavat
 Chat with an AI model of your choice that reads the project and changes it with your approval	Keskustele valitsemasi tekoälymallin kanssa, joka lukee projektin ja muuttaa sitä hyväksynnälläsi
 ChatGPT subscription (Codex)	ChatGPT-tilaus (Codex)
 Chats	Keskustelut
@@ -2158,7 +2159,6 @@ It goes over to this route here	Se siirtyy tässä tähän reittiin
 It is no longer generated: no run lists, changes or draws it again	Sitä ei enää luoda: mikään ajo ei listaa, muuta tai piirrä sitä uudelleen
 It is the part of the strip now: these terminals without a part of their own take it too: {}	Se on nyt riman osa: myös nämä riviliittimet, joilla ei ole omaa osaa, ottavat sen käyttöön: {}
 It keeps its way as control points of its own	Se säilyttää reittinsä omina ohjauspisteinään
-It leaves the other route here; from there on it runs through control points of its own	Se eroaa tässä toisesta reitistä; siitä eteenpäin se kulkee omien ohjauspisteidensä kautta
 It leaves this route here; the automatic routing lays the way on	Se eroaa tässä tästä reitistä; automaattinen reititys jatkaa siitä eteenpäin
 It only reads the project.	Se vain lukee projektia.
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Se toimii sinun oikeuksillasi ja voi tavoittaa verkon koneita. Käynnistä se vain, jos luotat sen laajennukseen.

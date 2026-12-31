@@ -438,6 +438,7 @@ Changes of agents run without asking	不经询问执行智能体的更改
 Changes since revision {}	自修订 {} 以来的更改
 Changes the page order; the name stays	更改页顺序；名称不变
 Changes the tag of all functions of this device	更改此设备所有功能的标识符
+Channels	通道
 Chat with an AI model of your choice that reads the project and changes it with your approval	与您选择的 AI 模型对话，它会读取项目并在您批准后更改项目
 Chats	对话
 Check ({} errors)	检查（{} 个错误）

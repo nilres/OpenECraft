@@ -439,6 +439,7 @@ Changes of agents run without asking	에이전트의 변경을 묻지 않고 실
 Changes since revision {}	개정 {} 이후 변경 내용
 Changes the page order; the name stays	페이지 순서를 바꿉니다. 이름은 그대로입니다
 Changes the tag of all functions of this device	이 장치의 모든 기능의 태그를 변경합니다
+Channels	채널
 Chat with an AI model of your choice that reads the project and changes it with your approval	프로젝트를 읽고 승인을 받아 변경하는, 원하는 AI 모델과 채팅
 Chats	채팅
 Check ({} errors)	검사(오류 {}개)
