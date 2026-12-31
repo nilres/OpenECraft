@@ -149,6 +149,8 @@ pub struct App {
     docks: HashMap<Workspace, egui_tiles::Tree<Pane>>,
     /// Panes shown as windows (tools, pane menu › Float).
     floating: Vec<Pane>,
+    /// The panes shown when the frame began to draw (`open_requests`).
+    panes_before: Vec<Pane>,
     /// The floating pane to bring to the front.
     raise: Option<Pane>,
     /// The pane hidden to an edge shown over the dock (`edge_tabs_ui`).
@@ -737,6 +739,7 @@ impl App {
             dock,
             docks,
             floating: Vec::new(),
+            panes_before: Vec::new(),
             raise: None,
             peek: crate::dock::Peek::default(),
             dock_rect: egui::Rect::NOTHING,
@@ -2278,20 +2281,28 @@ impl App {
     }
 
     /// Tool windows asked for by a flag of the tools (`open = true`) become panes; a
-    /// flag follows whether its pane is shown.
-    fn open_requests(&mut self, before: bool) {
+    /// flag follows whether its pane is shown. Before the panes are drawn (`before`) the ones asked for open; after
+    /// that a flag set by a pane that was drawn stays for the next frame. Whether one does.
+    fn open_requests(&mut self, before: bool) -> bool {
         if std::mem::take(&mut self.replay_ui.close) {
             self.close_pane(Pane::Tool(ToolPane::ReplayConflicts));
         }
         let shown: Vec<Pane> = crate::dock::panes(&self.dock).into_iter().chain(self.floating.iter().copied()).chain(self.shell.windows.panes()).chain(self.shell.hidden.panes()).collect();
+        let was = std::mem::take(&mut self.panes_before);
         let mut show = Vec::new();
+        let mut asked = false;
         for (flag, pane) in self.request_flags() {
             let is = shown.contains(&pane);
             if before && *flag && !is {
                 show.push(pane);
+            } else if *flag && !is && !was.contains(&pane) {
+                asked = true;
             } else {
                 *flag = is;
             }
+        }
+        if before {
+            self.panes_before = shown.into_iter().chain(show.iter().copied()).collect();
         }
         for p in show {
             self.show_pane(p);
@@ -2308,6 +2319,7 @@ impl App {
                 self.settings.open_at(node);
             }
         }
+        asked
     }
 
     /// The flags of the tools with the pane each opens.
@@ -2585,7 +2597,9 @@ impl eframe::App for App {
         self.resize_edges(&ctx);
         self.forms_typed_left(&ctx);
         self.run_deferred(&ctx);
-        self.open_requests(false);
+        if self.open_requests(false) {
+            ctx.request_repaint();
+        }
         self.layout_requests(&ctx, &idx);
         self.run_delete_request(&ctx);
         self.cross_select_frame();
