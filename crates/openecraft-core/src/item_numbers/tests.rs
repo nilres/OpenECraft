@@ -360,6 +360,22 @@ fn a_move_in_the_tree_changes_one_sort_key_and_no_number() {
     assert!(prj.numbering_schemes.is_empty(), "a scheme that says nothing is taken out");
 }
 
+/// The macro tree: categories and macros by the places their names give, also a macro with a number of its own.
+#[test]
+fn macros_and_their_categories_are_moved_by_sort_keys_of_the_library() {
+    let m = |category: &str, name: &str| Macro { name: name.into(), category: category.into(), ..Default::default() };
+    let macros = [m("Motors", "A"), Macro { number: "7.1".into(), ..m("Motors", "B") }, m("Motors", "C"), m("Lights", "L"), m("Lights", "K")];
+    let all: Vec<&Macro> = macros.iter().collect();
+    let mut order = BTreeMap::new();
+    assert_eq!(move_macro_in_tree(&all, &mut order, "Motors.C", TreePlace::Before("Motors.A")).unwrap(), ["Motors.C", "Motors.A", "Motors.B"]);
+    assert_eq!(move_macro_in_tree(&all, &mut order, "Motors", TreePlace::Before("Lights")).unwrap(), ["Motors", "Lights"]);
+    assert_eq!(order.len(), 5);
+    assert!(move_macro_in_tree(&all, &mut order, "Motors.A", TreePlace::After("Lights.L")).is_err(), "it keeps its category");
+    assert_eq!(move_macro_in_tree(&all, &mut order, "Motors.B", TreePlace::ByNumber).unwrap(), ["Motors.A", "Motors.B", "Motors.C"]);
+    assert_eq!(move_macro_in_tree(&all, &mut order, "Lights", TreePlace::ByNumber).unwrap(), ["Lights", "Motors"]);
+    assert!(order.is_empty());
+}
+
 #[test]
 fn an_entry_stays_in_its_node() {
     let mut prj = Project::default();

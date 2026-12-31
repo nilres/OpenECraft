@@ -102,7 +102,7 @@ tested.
   their numbers (`title_block.1`, `<report kind>.1`) say no more than their names.
 - **Slice 3, part 2:** the device list by product group, once F04.13 (#2309) has built it.
 - **Slice 4** ([#2822](https://github.com/nilres/OpenECraft/issues/2822)), designed in [Order of the tree](#order-of-the-tree):
-  part 1 (built) the order of the symbol tree; part 2 the same for the macro tree; part 3 the item number as the key
+  part 1 (built) the order of the symbol tree; part 2 (built) the same for the macro tree; part 3 the item number as the key
   3.6 resolves by.
 - **Slice 5, part 1 (built):** a category page of the website groups its symbols by trade, area and
   category of their numbers, and the page of a symbol names its number. A group has an address
@@ -141,6 +141,11 @@ have no record in the project that could hold a key.
 - An entry a later version ships has no key yet: it comes after the ordered ones until it is moved.
 - The symbol sets (IEC, NFPA, …) share the numbers, so they share the order. A copy of a shipped symbol stays behind it.
 - *Sort by number* takes the keys of the node back.
+
+**Macros (part 2).** A macro library belongs to the user, not to a project, so its order is data of the library file
+(`MacroLibrary::order`), by the place a macro or category has in the tree: the category path, then the name. A number of its own
+(`Macro::number`) does not move a macro, so it is not the key. A renamed macro comes after the ordered ones again. A move is no undo
+step, as every change of the macro library. During a search nothing can be moved, since the tree leaves entries out.
 
 **Not in part 1.** Function definitions are chosen from lists by category, not from this tree, so their scheme has no
 order to show.

@@ -86,7 +86,7 @@ pub enum TreeTo {
     ByNumber,
 }
 
-/// A node of the symbol tree being dragged: the number it stands for.
+/// A node of the symbol or macro tree, or a macro, being dragged: the number it stands for.
 struct DraggedNode(String);
 
 /// What a row of the Insert center asks for.
@@ -99,6 +99,8 @@ pub enum Pick {
     MoveSymbol(String, Option<String>),
     /// An entry of the tree of the shipped symbols by its number, and where among those of its node.
     MoveInTree(String, TreeTo),
+    /// The same for the macro tree: a category by its path, a macro by the place its category and name give.
+    MoveMacro(String, TreeTo),
     Variant(String, String),
     Unplaced(openecraft_core::unplaced::Unplaced),
 }
@@ -281,7 +283,7 @@ impl Entries<'_> {
 
     /// A node of the symbol or macro tree (its id is its prefix): the nodes below it, then its
     /// entries with their item numbers; `path` holds the titles of the nodes above it.
-    fn catalog_node<'a>(&self, ui: &mut egui::Ui, siblings: &'a [CatalogNode], index: usize, path: &[&'a str], searching: bool, pick: &mut Option<Pick>) {
+    fn catalog_node<'a>(&self, ui: &mut egui::Ui, siblings: &'a [CatalogNode], index: usize, path: &[&'a str], searching: bool, macros: bool, pick: &mut Option<Pick>) {
         let node = &siblings[index];
         let mut path = path.to_vec();
         path.push(&node.title);
@@ -291,12 +293,13 @@ impl Entries<'_> {
             .open(searching.then_some(true))
             .show(ui, |ui| {
                 for child in 0..node.children.len() {
-                    self.catalog_node(ui, &node.children, child, &path, searching, pick);
+                    self.catalog_node(ui, &node.children, child, &path, searching, macros, pick);
                 }
                 self.numbered_rows(ui, &node.items, &path, pick);
             });
-        // The nodes of the numbers of the shipped symbols, not a library, a set or a macro category.
-        let movable = |n: &CatalogNode| n.is_symbol_group();
+        // The nodes of the numbers of the shipped symbols, not a library or a set; the macro categories while all are shown.
+        let movable = |n: &CatalogNode| if macros { !searching } else { n.is_symbol_group() };
+        let moved = |number: String, to: TreeTo| if macros { Pick::MoveMacro(number, to) } else { Pick::MoveInTree(number, to) };
         if !movable(node) {
             return;
         }
@@ -307,19 +310,19 @@ impl Entries<'_> {
             let after = drop_line(ui, r.rect);
             if let Some(d) = dropped::<DraggedNode>(&r) {
                 let onto = node.prefix.clone();
-                *pick = Some(Pick::MoveInTree(d.0.clone(), if after { TreeTo::After(onto) } else { TreeTo::Before(onto) }));
+                *pick = Some(moved(d.0.clone(), if after { TreeTo::After(onto) } else { TreeTo::Before(onto) }));
             }
         }
         let beside = |i: Option<usize>| i.and_then(|i| siblings.get(i)).filter(|n| movable(n)).map(|n| n.prefix.clone());
-        r.context_menu(|ui| self.tree_move_buttons(ui, &node.prefix, beside(index.checked_sub(1)), beside(Some(index + 1)), pick));
+        r.context_menu(|ui| self.tree_move_buttons(ui, &node.prefix, beside(index.checked_sub(1)), beside(Some(index + 1)), macros, pick));
     }
 
-    /// Move up, Move down and Sort by number for the entry `number` of the symbol tree between the entries shown `above` and `below`.
-    fn tree_move_buttons(&self, ui: &mut egui::Ui, number: &str, above: Option<String>, below: Option<String>, pick: &mut Option<Pick>) {
-        let ordered = self.prj.library_numbering_scheme("symbol").is_some_and(|s| !s.order.is_empty());
+    /// Move up, Move down and Sort by number for the entry `number` of the symbol or macro tree between the entries shown `above` and `below`.
+    fn tree_move_buttons(&self, ui: &mut egui::Ui, number: &str, above: Option<String>, below: Option<String>, macros: bool, pick: &mut Option<Pick>) {
+        let ordered = if macros { !self.macro_lib.order.is_empty() } else { self.prj.library_numbering_scheme("symbol").is_some_and(|s| !s.order.is_empty()) };
         for (title, to) in [(tr("Move up"), above.map(TreeTo::Before)), (tr("Move down"), below.map(TreeTo::After)), (tr("Sort by number"), ordered.then_some(TreeTo::ByNumber))] {
             if ui.add_enabled(to.is_some(), egui::Button::new(title)).clicked() {
-                *pick = to.map(|to| Pick::MoveInTree(number.to_string(), to));
+                *pick = to.map(|to| if macros { Pick::MoveMacro(number.to_string(), to) } else { Pick::MoveInTree(number.to_string(), to) });
                 ui.close();
             }
         }
@@ -424,6 +427,18 @@ impl Entries<'_> {
                         }
                     }
                 }
+                let macro_place = number.and_then(|_| self.macro_place(e));
+                if let Some(onto) = &macro_place {
+                    let r = lbl.interact(egui::Sense::click_and_drag());
+                    r.dnd_set_drag_payload(DraggedNode(onto.clone()));
+                    let fits = |d: &DraggedNode| d.0 != *onto && (0..len).any(|i| self.macro_place(entry(i).0).is_some_and(|n| n == d.0));
+                    if r.dnd_hover_payload::<DraggedNode>().is_some_and(|d| fits(&d)) {
+                        let after = drop_line(ui, r.rect);
+                        if let Some(d) = dropped::<DraggedNode>(&r) {
+                            *pick = Some(Pick::MoveMacro(d.0.clone(), if after { TreeTo::After(onto.clone()) } else { TreeTo::Before(onto.clone()) }));
+                        }
+                    }
+                }
                 if preview.clicked() || lbl.clicked() {
                     *pick = Some(Pick::Insert(e.clone()));
                 }
@@ -450,9 +465,22 @@ impl Entries<'_> {
         (moved != onto).then(|| Pick::MoveInTree(moved, if after { TreeTo::After(onto) } else { TreeTo::Before(onto) }))
     }
 
-    /// Move up and Move down in the context menu of `e`, a symbol of the project library or a shipped one of the tree: among the
+    /// The number the macro tree places the macro `e` by; none during a search, which leaves entries of its category out.
+    fn macro_place(&self, e: &Entry) -> Option<String> {
+        let Entry::Macro(name) = e else { return None };
+        let m = macros::find(self.prj, self.macro_lib, name).filter(|_| self.center.query.trim().is_empty())?;
+        openecraft_core::item_numbers::macro_number(&m.category, &m.name).map(|n| n.to_string())
+    }
+
+    /// Move up and Move down in the context menu of `e`, a macro, a symbol of the project library or a shipped one of the tree: among the
     /// `len` entries shown with it, all of its library or node.
     fn symbol_move_buttons<'a>(&self, ui: &mut egui::Ui, e: &Entry, len: usize, entry: impl Fn(usize) -> &'a Entry, pick: &mut Option<Pick>) {
+        if let Some(own) = self.macro_place(e) {
+            let places: Vec<String> = (0..len).filter_map(|i| self.macro_place(entry(i))).collect();
+            if let Some(at) = places.iter().position(|p| *p == own) {
+                self.tree_move_buttons(ui, &own, at.checked_sub(1).map(|i| places[i].clone()), places.get(at + 1).cloned(), true, pick);
+            }
+        }
         let Entry::Symbol(key) = e else { return };
         if !key.starts_with(openecraft_core::symlib::PREFIX) {
             let number = |i: usize| match entry(i) {
@@ -464,7 +492,7 @@ impl Entries<'_> {
             let own = openecraft_core::item_schemes::symbol_number(key).map(ToString::to_string);
             if let Some(at) = own.and_then(|own| numbers.iter().position(|n| *n == own)) {
                 let beside = |i: Option<usize>| i.and_then(|i| numbers.get(i)).cloned();
-                self.tree_move_buttons(ui, &numbers[at], beside(at.checked_sub(1)), beside(Some(at + 1)), pick);
+                self.tree_move_buttons(ui, &numbers[at], beside(at.checked_sub(1)), beside(Some(at + 1)), false, pick);
             }
             return;
         }
@@ -617,19 +645,19 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
                 empty = false;
                 egui::CollapsingHeader::new(RichText::new(tr("Symbols")).strong()).id_salt("ic_symbols").default_open(true).open(searching.then_some(true)).show(ui, |ui| {
                     for i in 0..groups.len() {
-                        entries.catalog_node(ui, &groups, i, &[], searching, &mut pick);
+                        entries.catalog_node(ui, &groups, i, &[], searching, false, &mut pick);
                     }
                 });
             }
         }
         // Macros of the project and of the macro library by their category paths.
-        let macros = st.catalog.macros(&macros::available(&session.prj, macro_lib), entries.center);
+        let macros = st.catalog.macros(&macros::available(&session.prj, macro_lib), &macro_lib.order, entries.center);
         let count = macros.count;
         if shows("macros", count) {
             empty = false;
             egui::CollapsingHeader::new(RichText::new(tr_fmt!("Macros ({})", count)).strong()).id_salt("ic_macros").open(searching.then_some(count > 0)).show(ui, |ui| {
                 for i in 0..macros.children.len() {
-                    entries.catalog_node(ui, &macros.children, i, &[], searching, &mut pick);
+                    entries.catalog_node(ui, &macros.children, i, &[], searching, true, &mut pick);
                 }
                 entries.numbered_rows(ui, &macros.items, &[], &mut pick);
                 if count == 0 {

@@ -291,6 +291,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_macro_number --macros macros.json --name Motor --number 1.10.20`
   da a una macro un número propio en lugar de ese, salvo que otra macro del archivo lo
   tenga; un `--number` vacío lo retira.
+  `move_macro_tree_entry --macros macros.json --entry Motors.Motor --before Motors.Fan`
+  mueve una macro o una categoría entre las entradas de su categoría en el árbol de macros (`--after`,
+  `--reset`: de nuevo por nombre); el orden se guarda en el archivo y ningún número cambia.
   Los números de los elementos suministrados
   se derivan. Un símbolo o una definición de función del proyecto guarda un número propio:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` lo asigna

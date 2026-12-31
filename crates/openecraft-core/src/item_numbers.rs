@@ -230,12 +230,33 @@ pub fn move_in_tree(prj: &mut Project, kind: &str, number: &str, to: TreePlace) 
     };
     prj.refuse_shadowed(KIND, kind)?;
     let mut order = applying.order;
+    let entries = move_entry(scheme, &shipped(kind).into_iter().map(|(_, n)| n).collect::<Vec<_>>(), &mut order, number, to)?;
+    match prj.numbering_schemes.iter().position(|s| s.kind == kind) {
+        Some(i) => prj.numbering_schemes[i].order = order,
+        None if order.is_empty() => {}
+        None => prj.numbering_schemes.push(ItemScheme { kind: kind.to_string(), order, ..Default::default() }),
+    }
+    drop_empty_scheme(prj, kind);
+    Ok(entries)
+}
+
+/// Moves the entry `number` of the tree of `macros`, a macro by the place its category and name give ([`macro_number`]) or a
+/// category by its path, among the entries of its category: only sort keys of `order` (`MacroLibrary::order`) change. Gives the
+/// entries of the category in their new order.
+pub fn move_macro_in_tree(macros: &[&Macro], order: &mut BTreeMap<String, String>, number: &str, to: TreePlace) -> Result<Vec<String>, String> {
+    let Some(scheme) = item_schemes::scheme("macro") else { return Ok(Vec::new()) };
+    move_entry(scheme, &macros.iter().filter_map(|m| macro_number(&m.category, &m.name)).collect::<Vec<_>>(), order, number, to)
+}
+
+/// The move of [`move_in_tree`] in the tree of `numbers`; gives the entries of the node in their new order.
+fn move_entry(scheme: &item_schemes::NumberingScheme, numbers: &[ItemNumber], order: &mut BTreeMap<String, String>, number: &str, to: TreePlace) -> Result<Vec<String>, String> {
+    use openecraft_i18n::tr_fmt;
     let listed = |order: &BTreeMap<String, String>| {
-        let mut tree = item_schemes::tree(scheme, shipped(kind).into_iter().map(|(_, n)| (n, ())).collect());
+        let mut tree = item_schemes::tree(scheme, numbers.iter().map(|n| (n.clone(), ())).collect());
         tree.arrange(order);
         tree.listed_with(number)
     };
-    let entries = listed(&order).ok_or_else(|| tr_fmt!("No entry {} in the tree", number))?;
+    let entries = listed(order).ok_or_else(|| tr_fmt!("No entry {} in the tree", number))?;
     if to == TreePlace::ByNumber {
         entries.iter().for_each(|n| _ = order.remove(n));
     } else {
@@ -251,13 +272,7 @@ pub fn move_in_tree(prj: &mut Project, kind: &str, number: &str, to: TreePlace) 
         crate::sort_key::place(&mut keys, at(number)?, before);
         order.extend(entries.iter().cloned().zip(keys).filter(|(_, key)| !key.is_empty()));
     }
-    match prj.numbering_schemes.iter().position(|s| s.kind == kind) {
-        Some(i) => prj.numbering_schemes[i].order = order.clone(),
-        None if order.is_empty() => {}
-        None => prj.numbering_schemes.push(ItemScheme { kind: kind.to_string(), order: order.clone(), ..Default::default() }),
-    }
-    drop_empty_scheme(prj, kind);
-    Ok(listed(&order).unwrap_or_default())
+    Ok(listed(order).unwrap_or_default())
 }
 
 /// Takes the project's scheme of `kind` out when it says nothing any more: the shipped one applies.

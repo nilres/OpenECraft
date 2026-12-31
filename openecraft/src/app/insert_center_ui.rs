@@ -29,6 +29,20 @@ impl App {
                 };
                 self.named_step(ctx, "move_symbol_tree_entry", args);
             }
+            Some(Pick::MoveMacro(number, to)) => {
+                use openecraft_core::item_numbers::{move_macro_in_tree, TreePlace};
+                let to = match &to {
+                    TreeTo::Before(n) => TreePlace::Before(n),
+                    TreeTo::After(n) => TreePlace::After(n),
+                    TreeTo::ByNumber => TreePlace::ByNumber,
+                };
+                // The macro library belongs to the application, so this is no step of the project.
+                let mut order = self.macro_lib.order.clone();
+                match move_macro_in_tree(&openecraft_core::macros::available(&self.session.prj, &self.macro_lib), &mut order, &number, to) {
+                    Ok(_) => self.macro_lib.order = order,
+                    Err(e) => self.notify_error(ctx, e),
+                }
+            }
             Some(Pick::Variant(number, key)) => self.arm_part(ctx, &number, Some(&key)),
             Some(Pick::Unplaced(u)) => {
                 self.set_tool(Tool::Place(u.symbol));
@@ -61,7 +75,7 @@ impl App {
                 // The choice of the variant, the only parameter of a macro that has none of its own.
                 if !m.is_class() && m.parameter_list().iter().any(|p| p.name == "variant") {
                     if let Some(variant) = values.remove("variant") {
-                        m = match (MacroLibrary { macros: vec![m] }).pick(None, &variant) {
+                        m = match (MacroLibrary { macros: vec![m], ..Default::default() }).pick(None, &variant) {
                             Ok(m) => m,
                             Err(e) => {
                                 self.notify_warning(ctx, e);

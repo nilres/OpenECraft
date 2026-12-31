@@ -5,7 +5,7 @@ use openecraft_core::parts::Part;
 #[test]
 fn a_preset_the_library_has_no_more_is_not_offered() {
     let value_sets = vec![macros::ValueSet { name: "Triple".into(), ..Default::default() }];
-    let macro_lib = MacroLibrary { macros: vec![Macro { name: "Socket".into(), value_sets, ..Default::default() }] };
+    let macro_lib = MacroLibrary { macros: vec![Macro { name: "Socket".into(), value_sets, ..Default::default() }], ..Default::default() };
     let (mut prj, parts_db, center) = (Project::default(), PartsDb::default(), InsertCenter::default());
     let title = |prj: &Project, preset: &str| {
         let entries = Entries { prj, macro_lib: &macro_lib, parts_db: &parts_db, center: &center, placing: None };
@@ -65,18 +65,19 @@ struct Kit {
     center: InsertCenter,
     catalog: CatalogCache,
     unplaced: super::super::unplaced_pane::UnplacedPane,
+    macros: MacroLibrary,
 }
 
 impl Kit {
     fn new(center: InsertCenter) -> Kit {
         let mut prj = Project::new_default();
         prj.parts.clear();
-        Kit { session: Session::new(prj, None), center, catalog: Default::default(), unplaced: Default::default() }
+        Kit { session: Session::new(prj, None), center, catalog: Default::default(), unplaced: Default::default(), macros: MacroLibrary::default() }
     }
 
     fn draw(&mut self, ui: &mut egui::Ui) -> InsertOut {
         let mut st = InsertState { center: &mut self.center, catalog: &mut self.catalog, unplaced: &mut self.unplaced };
-        insert_center_pane(&self.session, &MacroLibrary::default(), &PartsDb::new(Vec::new()), &mut st, None, ui)
+        insert_center_pane(&self.session, &self.macros, &PartsDb::new(Vec::new()), &mut st, None, ui)
     }
 
     /// The texts once a section that opens or closes stands still.
@@ -125,6 +126,30 @@ fn a_group_of_the_symbol_tree_is_moved_by_the_menu_and_by_a_drag() {
         pick = frame(&ctx, events, &mut |ui| kit.draw(ui)).0.pick.or(pick);
     }
     assert!(matches!(&pick, Some(Pick::MoveInTree(n, _)) if n == "1.10.20"), "dropped onto the other group");
+}
+
+/// A category of the macro tree and a macro in it move by their context menus.
+#[test]
+fn macros_and_categories_are_moved_by_the_menu() {
+    let ctx = egui::Context::default();
+    let mut kit = Kit::new(hidden(&["favorites", "recent", "symbols"]));
+    for (category, name) in [("Lights", "Lamp"), ("Motors", "Fan"), ("Motors", "Pump")] {
+        kit.macros.upsert(Macro { name: name.into(), category: category.into(), ..Default::default() });
+    }
+    for header in ["Macros (3)", "Motors (2)"] {
+        click(&ctx, header, egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
+        kit.texts(&ctx);
+    }
+    for (entry, title, expected) in [("Motors (2)", "Move up", Pick::MoveMacro("Motors".into(), TreeTo::Before("Lights".into()))), ("Fan", "Move down", Pick::MoveMacro("Motors.Fan".into(), TreeTo::After("Motors.Pump".into())))] {
+        click_nth(&ctx, entry, 0, egui::PointerButton::Secondary, egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
+        let pick = click(&ctx, title, egui::Modifiers::NONE, &mut |ui| kit.draw(ui)).pick;
+        match (pick, expected) {
+            (Some(Pick::MoveMacro(n, to)), Pick::MoveMacro(number, there)) => assert_eq!((n, to), (number, there)),
+            _ => panic!("{entry} is not moved"),
+        }
+        egui::Popup::close_all(&ctx);
+        kit.texts(&ctx);
+    }
 }
 
 /// #2566: the menu of the pane hides a section and stays open for the next one.

@@ -106,17 +106,21 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 ];
 
 fn move_entry(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let order = item_numbers::move_in_tree(prj, "symbol", a.req("number").trim(), tree_place(a)?)?;
+    Ok(json!({ "order": order }))
+}
+
+/// Where the parameters `before`, `after` and `reset` of a command put an entry of a tree.
+pub fn tree_place<'a>(a: &'a Args) -> Result<item_numbers::TreePlace<'a>, String> {
     use item_numbers::TreePlace;
     let given = |name| a.str(name).map(str::trim).filter(|n| !n.is_empty());
-    let to = match (given("before"), given("after"), a.flag("reset")) {
-        (None, None, true) => TreePlace::ByNumber,
-        (None, None, false) => TreePlace::End,
-        (Some(n), None, false) => TreePlace::Before(n),
-        (None, Some(n), false) => TreePlace::After(n),
-        _ => return Err(tr("Give only one of before, after and reset").to_string()),
-    };
-    let order = item_numbers::move_in_tree(prj, "symbol", a.req("number").trim(), to)?;
-    Ok(json!({ "order": order }))
+    match (given("before"), given("after"), a.flag("reset")) {
+        (None, None, true) => Ok(TreePlace::ByNumber),
+        (None, None, false) => Ok(TreePlace::End),
+        (Some(n), None, false) => Ok(TreePlace::Before(n)),
+        (None, Some(n), false) => Ok(TreePlace::After(n)),
+        _ => Err(tr("Give only one of before, after and reset").to_string()),
+    }
 }
 
 fn stored_kind(kind: &str) -> Result<&'static str, String> {

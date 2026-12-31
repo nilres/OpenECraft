@@ -215,7 +215,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                 egui::ScrollArea::vertical().id_salt("macrolist").auto_shrink([false, false]).show(ui, |ui| {
                     // The tree of the Insert center: category levels split at " / ", the same search.
                     let search = crate::insert_center::InsertCenter { query: st.macro_filter.clone(), ..Default::default() };
-                    let tree = st.macro_tree.macros(&lib.macros.iter().collect::<Vec<_>>(), &search);
+                    let tree = st.macro_tree.macros(&lib.macros.iter().collect::<Vec<_>>(), &lib.order, &search);
                     let searching = !search.query.trim().is_empty();
                     for node in &tree.children {
                         macro_node(ui, lib, st.macro_sel.as_deref(), node, searching, &mut pick);
