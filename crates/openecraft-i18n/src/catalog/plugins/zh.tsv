@@ -327,6 +327,7 @@ Dimension id	尺寸标注的 ID
 Direction of the stem: left, right, up or down (default: from the wires there)	主干方向：left、right、up 或 down（默认：按该处的连接线）
 Direction of view in degrees, clockwise on the plan: 0 looks along x	视线方向，单位为度，在平面图上顺时针：0 沿 x 方向看
 Distance between power and signal or fluid in mm	动力与信号或流体之间的距离 (mm)
+Distance between two rungs in mm (1 to 500, default 20)	两个梯级的间距 (mm，1 到 500，默认 20)
 Distance from devices, rails and busbars in mm	与设备、导轨和母线的距离 (mm)
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	平屋顶或地面安装时的行间距，单位 mm（0：冬季无遮挡）
 Distance from the face in mm (rails: standoff height)	距面的距离 (mm)（导轨：支撑高度）
@@ -497,6 +498,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	高度，单位 mm
 Height in mm; the image keeps its aspect ratio inside	高度（毫米）；图像在其中保持原比例
 Height in mm; the logo keeps its aspect ratio inside	高度（毫米）；标志在其中保持原比例
 Height of its lower edge above the floor in mm (0: it stands on the floor)	其下缘距地面的高度，单位 mm（0：立于地面）
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	列条的高度 (mm，2 到 20)；未给出 row_strip 时也是行条的宽度
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	眼睛距地面的高度，单位 mm：坐姿 1200（默认），站姿 1700
 Height of the rod above the covering, mm (default 1500)	接闪杆高出屋面的高度，mm（默认 1500）
 Height of the test joints above the ground, mm (default 1000)	测试接头距地面的高度，mm（默认 1000）
@@ -610,6 +612,7 @@ Kind: machining, punching or busbar	类型：machining, punching 或 busbar
 Known length of the cable in m (taken instead of the 3D route)	电缆的已知长度，单位 m（代替 3D 路径）
 Label shown when the value is asked for	询问该值时显示的标签
 Label shown with the value	与值一起显示的标签
+Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	梯形图：文本从其位置向下编号的梯级数（1 到 999），文本中的 {rung} 是编号；交叉引用以梯级表示其右侧的符号；0：普通文本
 Landscape (true) or portrait (false)	横向 (true) 或纵向 (false)
 Language of the project texts and reports (a project language, default the source language)	项目文本和报表的语言（项目语言之一，默认为源语言）
 Language the project texts are written in, e.g. en	编写项目文本所用的语言，例如 en
@@ -1511,6 +1514,7 @@ The name of a view definition must be snake_case: {}	视图定义的名称必须
 The name of that file	该文件的名称
 The number of copies must be between 1 and 100	副本数必须介于 1 和 100 之间
 The number of cores must be from 1 to 60	芯数必须在 1 到 60 之间
+The number of the first rung of the ladder (default 1)	梯形图第一个梯级的编号（默认 1）
 The ordered standards of the project that library items are looked up in, first match down to General	项目中查找库项的有序标准，从第一个匹配直到 General
 The pages to move (names separated by commas)	要移动的页面（名称以逗号分隔）
 The plinth height must not be negative	底座高度不能为负数
@@ -1535,6 +1539,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	报表方案 {} 被 {} 使用：此更改后项目的任何标准都不再有它
 The report {} has no column with device tags	报表 {} 没有包含设备标识的列
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
+The rung numbers start with the page name (page 20: 2001)	梯级编号以页名开头（第 20 页：2001）
 The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	按顺序排列的分段：带有键 key（分段 points 会与条目的连接点比较）、显示名称 name（默认：该键的随附分段的名称）和新编号步长 step（默认 1）的对象
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窗玻璃上污垢留下的日光占比，大于 0 至 1（默认 0.9）
@@ -1549,6 +1554,7 @@ The standard; empty takes the pin back	标准；留空则取消固定
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	符号 {} 被页 {} 使用：此更改后项目的标准中将不再有它
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	符号 {}（标准 {}）随程序提供：请将其复制到项目中 (copy_symbol_to_project)，更改副本，然后用 as = {} 将其复制到标准中
+The text has no ladder rungs: give rungs	文本没有梯形图梯级：请给出 rungs
 The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	在视图的每个输入中输入的文本，按输入名称，例如 {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	运动的时间必须在 0.01 到 3600 s 之间
@@ -1705,6 +1711,7 @@ Width in mm	宽度 (mm)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	字母宽度与常规宽度之比，0.1 … 10（0.8：紧凑字体；默认 1）
 Width of the path in mm (default 50)	路径宽度 (mm)（默认 50）
 Width of the route in mm, 500 to 2000 (default 1000)	路线宽度，单位 mm，500 到 2000（默认 1000）
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	行条的宽度 (mm，2 到 20)；null 或等于 strip：与列条相同
 Width, depth and height of a room are at least {} mm	房间的宽度、深度和高度至少为 {} mm
 Width, height and depth of an enclosure are at least {} mm	机柜的宽度、高度和深度至少为 {} mm
 Window: its id as list_lighting shows it	窗：其 id，如 list_lighting 所示

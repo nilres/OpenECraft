@@ -2652,8 +2652,8 @@ impl Editor {
         // Status line
         self.status = match world {
             Some(w) => {
-                let mut s = match self.frame.rung(&prj.pages[page_i].name, w) {
-                    Some(rung) => tr_fmt!("Rung {}", rung),
+                let mut s = match openecraft_core::frame::rung_at(prj, &self.frame, page_i, &prj.pages[page_i].name, w) {
+                    Some((rung, _)) => tr_fmt!("Rung {}", rung),
                     None => tr_fmt!("Column {}  Row {}", self.frame.column_label(self.frame.column_index(w), openecraft_core::frame::column_offset(prj, page_i, self.frame.column_numbering)), self.frame.row_of(w)),
                 };
                 if let Some(id) = pointer_hit {

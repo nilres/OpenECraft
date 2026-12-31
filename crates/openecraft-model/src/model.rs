@@ -198,6 +198,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
+/// A free text can number the rungs of a ladder ([`TextItem::rungs`], #2766), left out when it does not.
 /// The enclosures can have dimensions on their faces ([`panel::Enclosure::face_dimensions`]) and the layout units it is shown
 /// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
@@ -3430,6 +3431,10 @@ pub struct TextItem {
     /// Which languages of the project the text shows.
     #[serde(skip_serializing_if = "is_zero")]
     pub languages: PropLanguages,
+    /// The text numbers the rungs of a ladder: it is drawn at each of them, `{rung}` in it is the
+    /// number.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rungs: Option<frame::Rungs>,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -3457,6 +3462,7 @@ impl Default for TextItem {
             link: String::new(),
             path_function: false,
             languages: PropLanguages::Source,
+            rungs: None,
             extra: Default::default(),
         }
     }

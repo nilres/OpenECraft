@@ -427,7 +427,7 @@ pub fn place_scheme_again(prj: &Project, s: &mut SymbolInst) {
 /// Area of a text as written (placeholders not filled in; `render::text_bounds`
 /// knows the project).
 pub fn text_bounds(t: &TextItem) -> R {
-    crate::text::bounds(t, &t.text)
+    crate::text::rows_bounds(t, t.text.clone(), "")
 }
 
 /// Bounding box of any item on a page.
