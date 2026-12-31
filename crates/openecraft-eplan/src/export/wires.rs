@@ -114,7 +114,7 @@ impl Export<'_> {
         for (a, next) in &ways.next {
             next.keys().for_each(|b| hang.join(a, b));
         }
-        let mut joined = |a: Key, b: Key| a != b && (nets.root(&a) == nets.root(&b) || (hang.knows(&a) && hang.knows(&b) && hang.root(&a) == hang.root(&b)));
+        let mut joined = |a: Key, b: Key| a != b && (nets.root(a) == nets.root(b) || (hang.knows(&a) && hang.knows(&b) && hang.root(a) == hang.root(b)));
         let mut places: Places = HashMap::new();
         for p in placed {
             if let Some(name) = &p.name {

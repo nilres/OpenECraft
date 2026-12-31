@@ -4448,6 +4448,7 @@ dependencies = [
  "openecraft-core",
  "openecraft-dxf",
  "openecraft-i18n",
+ "openecraft-import",
  "openecraft-parts",
  "openecraft-step",
  "openecraft-wscad",

@@ -5,8 +5,9 @@
 use openecraft_core::dxf_geometry::{self as dxf, get, num, point, Entity, Geo, Tf};
 use openecraft_core::geom::{p, P};
 use openecraft_i18n::{tr, tr_fmt};
+use openecraft_import::union::Groups;
 use openecraft_parts::Model2d;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// Attributes with the designation of the connection point a block stands for, and with its description.
 const PIN_NAMES: [&str; 3] = ["Connection_Name", "17_20036", "17_20183"];
@@ -359,14 +360,7 @@ fn is_sheet(b: Area) -> bool {
 fn connected(mut pieces: Vec<Area>) -> Vec<Area> {
     const NEAR: f32 = 0.3;
     pieces.sort_by(|a, b| a.0.x.total_cmp(&b.0.x));
-    let mut parent: Vec<usize> = (0..pieces.len()).collect();
-    fn root(parent: &mut [usize], mut i: usize) -> usize {
-        while parent[i] != i {
-            parent[i] = parent[parent[i]];
-            i = parent[i];
-        }
-        i
-    }
+    let mut groups = Groups::new(pieces.len());
     for i in 0..pieces.len() {
         let a = pieces[i];
         for (j, b) in pieces.iter().enumerate().skip(i + 1) {
@@ -374,14 +368,13 @@ fn connected(mut pieces: Vec<Area>) -> Vec<Area> {
                 break;
             }
             if b.0.y <= a.1.y + NEAR && b.1.y >= a.0.y - NEAR {
-                let (r, s) = (root(&mut parent, i), root(&mut parent, j));
-                parent[r] = s;
+                groups.join(i, j);
             }
         }
     }
-    let mut out: HashMap<usize, Area> = HashMap::new();
+    let mut out: BTreeMap<usize, Area> = BTreeMap::new();
     for (i, b) in pieces.iter().enumerate() {
-        let a = out.entry(root(&mut parent, i)).or_insert(*b);
+        let a = out.entry(groups.root(i)).or_insert(*b);
         *a = (p(a.0.x.min(b.0.x), a.0.y.min(b.0.y)), p(a.1.x.max(b.1.x), a.1.y.max(b.1.y)));
     }
     out.into_values().collect()

@@ -14,7 +14,7 @@ fn sets_come_in_the_order_their_things_were_named_in() {
     let mut u: Union<&str> = Union::default();
     u.root("c");
     u.join("b", "a");
-    u.join(&"d", &"c");
+    u.join("d", "c");
     assert_eq!(u.sets(), [vec!["c", "d"], vec!["b", "a"]]);
     assert_eq!((u.find(&"d"), u.find(&"x"), u.knows(&"x")), (Some(0), None, false));
 }

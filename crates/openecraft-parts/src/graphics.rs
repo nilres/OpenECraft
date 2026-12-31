@@ -641,7 +641,7 @@ fn arc_numbers(s: &str) -> Vec<f64> {
 }
 
 /// The points of an arc of a path behind its start `from`, by its `rx ry turn large sweep` and its end.
-fn arc_points(from: [f64; 2], arc: &[f64], end: [f64; 2]) -> Vec<[f64; 2]> {
+fn arc_points(from: [f64; 2], arc: &[f64], end: [f64; 2], step: f64) -> Vec<[f64; 2]> {
     let (mut rx, mut ry) = (arc[0].abs(), arc[1].abs());
     if rx == 0.0 || ry == 0.0 || from == end {
         return vec![end];
@@ -665,7 +665,7 @@ fn arc_points(from: [f64; 2], arc: &[f64], end: [f64; 2]) -> Vec<[f64; 2]> {
     } else if arc[4] == 0.0 && sweep > 0.0 {
         sweep -= std::f64::consts::TAU;
     }
-    let steps = (sweep.abs() / 7.5f64.to_radians()).ceil().max(1.0) as usize;
+    let steps = (sweep.abs() / step.to_radians()).ceil().max(1.0) as usize;
     let point = |i: usize| {
         let (s, c) = (first + sweep * i as f64 / steps as f64).sin_cos();
         [centre[0] + cos * rx * c - sin * ry * s, centre[1] + sin * rx * c + cos * ry * s]
@@ -673,8 +673,8 @@ fn arc_points(from: [f64; 2], arc: &[f64], end: [f64; 2]) -> Vec<[f64; 2]> {
     (1..steps).map(point).chain([end]).collect()
 }
 
-/// Path data → polylines (Bézier curves and arcs as short lines) with whether each is closed.
-pub fn path_lines(d: &str) -> Vec<(Vec<[f64; 2]>, bool)> {
+/// Path data → polylines (Bézier curves as short lines, arcs as lines of at most `degrees`) with whether each is closed.
+pub fn path_lines(d: &str, degrees: f64) -> Vec<(Vec<[f64; 2]>, bool)> {
     let mut out = Vec::new();
     let mut cur: Vec<[f64; 2]> = Vec::new();
     let (mut x, mut y) = (0.0f64, 0.0f64);
@@ -773,7 +773,7 @@ pub fn path_lines(d: &str) -> Vec<(Vec<[f64; 2]>, bool)> {
                         'V' => y = chunk[0] + oy,
                         'A' => {
                             let end = [chunk[5] + ox, chunk[6] + oy];
-                            cur.extend(arc_points([x, y], chunk, end));
+                            cur.extend(arc_points([x, y], chunk, end, degrees));
                             [x, y] = end;
                             continue;
                         }
@@ -796,7 +796,7 @@ pub fn path_lines(d: &str) -> Vec<(Vec<[f64; 2]>, bool)> {
 }
 
 fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
-    path_lines(d).into_iter().map(|(points, closed)| (points.into_iter().map(|p| p.map(|v| v as f32)).collect(), closed)).collect()
+    path_lines(d, 15.0).into_iter().map(|(points, closed)| (points.into_iter().map(|p| p.map(|v| v as f32)).collect(), closed)).collect()
 }
 
 /// For every line of a filled path the rings its fill leaves out (their indices), none for such a ring itself: it is

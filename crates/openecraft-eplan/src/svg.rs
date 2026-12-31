@@ -151,7 +151,7 @@ fn matrix(transform: &str) -> Matrix {
 
 /// The strokes of a path and whether each is closed; a closed one ends where it starts.
 fn path(d: &str) -> Vec<(Vec<Point>, bool)> {
-    let mut strokes = openecraft_parts::path_lines(d);
+    let mut strokes = openecraft_parts::path_lines(d, 7.5);
     for (points, _) in strokes.iter_mut().filter(|s| s.1 && s.0.first() != s.0.last()) {
         points.push(points[0]);
     }

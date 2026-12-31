@@ -328,7 +328,7 @@ impl Export<'_> {
             for ((device, name, net), same) in &alike {
                 let there = |p: &Named| {
                     let other = short(&p.1);
-                    let beside = || alike.get(&(device.clone(), Some(other.to_string()), net.clone())).map_or(0, Vec::len);
+                    let beside = || alike.get(&(device.clone(), Some(other.to_string()), *net)).map_or(0, Vec::len);
                     nets.get(p).is_some_and(|n| n.contains(net)) || (p.0 == *device && beside() > usize::from(name.as_deref() == Some(other)))
                 };
                 let names: Vec<&String> = self.listed[device].iter().filter(|n| name.as_ref().is_none_or(|short| behind_plug(n, short))).filter(|n| {
