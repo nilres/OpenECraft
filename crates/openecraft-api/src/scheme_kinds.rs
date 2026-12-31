@@ -16,8 +16,8 @@ pub type Choice = (&'static str, &'static str);
 pub enum Edit {
     Text,
     Flag,
-    /// A whole number of 0 or more.
-    Count,
+    /// A whole number of 0 or more, with the one a file that leaves it out means.
+    Count(u64),
     /// One of these texts.
     Choice(&'static [Choice]),
     /// A list of texts.
@@ -89,14 +89,14 @@ const COMPARED_KINDS: &[Field] = &[
 const SEGMENTS: &[Field] = &[
     field("key", tr_const!("Key"), tr_const!("The segment points is compared with the connection points of the item"), Edit::Text),
     field("name", tr_const!("Name"), tr_const!("Empty: that of the shipped segment of the key"), Edit::Text),
-    field("step", tr_const!("Step"), tr_const!("The step of new numbers"), Edit::Count),
+    field("step", tr_const!("Step"), tr_const!("The step of new numbers"), Edit::Count(1)),
 ];
 const NUMBERED: &[Choice] = &[("symbol", tr_const!("Symbols")), ("function_definition", tr_const!("Function definitions"))];
 const ELEMENTS: &[Field] = &[
     field("kind", tr_const!("Kind"), "", Edit::Choice(&[("separator", tr_const!("Separator")), ("counter", tr_const!("Counter"))])),
     field("text", tr_const!("Text"), tr_const!("Of a separator"), Edit::Text),
     field("characters", tr_const!("Characters"), tr_const!("Of a counter, in their order; empty: numeric"), Edit::Text),
-    field("width", tr_const!("Width"), tr_const!("The fewest characters of the counter"), Edit::Count),
+    field("width", tr_const!("Width"), tr_const!("The fewest characters of the counter"), Edit::Count(0)),
     field("filler", tr_const!("Filler"), tr_const!("Fills a shorter value up to the width"), Edit::Text),
 ];
 const DEVICE_FIELDS: &[Field] = &[field("field", tr_const!("Field"), "", Edit::Choice(&[("description", tr_const!("Description")), ("part", tr_const!("Part"))])), COLUMN, CONVERT];
@@ -105,7 +105,7 @@ const CHARSET: &[Field] = &[
     field("extra", tr_const!("Characters"), tr_const!("Characters accepted besides letters and digits"), Edit::Text),
     field("replacement", tr_const!("Replacement"), tr_const!("What a character that is not accepted becomes"), Edit::Text),
     field("unicode", tr_const!("Letters of any script"), "", Edit::Flag),
-    field("max_len", tr_const!("Longest name"), tr_const!("0: any length"), Edit::Count),
+    field("max_len", tr_const!("Longest name"), tr_const!("0: any length"), Edit::Count(0)),
     field("no_leading_digit", tr_const!("No digit at the start"), "", Edit::Flag),
     field("collapse", tr_const!("No two replacements in a row"), "", Edit::Flag),
 ];
@@ -180,7 +180,7 @@ pub fn initial(edit: Edit) -> Value {
     match edit {
         Edit::Text => json!(""),
         Edit::Flag => json!(false),
-        Edit::Count => json!(0),
+        Edit::Count(n) => json!(n),
         Edit::Choice(all) => json!(all[0].0),
         Edit::Texts | Edit::List(_) => json!([]),
         Edit::Map => json!({}),

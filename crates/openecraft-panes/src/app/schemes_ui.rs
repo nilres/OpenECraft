@@ -6,6 +6,7 @@ use crate::session::Session;
 use egui::RichText;
 use openecraft_api::scheme_kinds::{self, Edit, Field, SchemeKind, KINDS};
 use openecraft_api::Plugins;
+use openecraft_core::model::standards::GENERAL;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::ui_kit;
@@ -91,8 +92,10 @@ pub fn schemes_pane(session: &mut Session, plugins: &Plugins, st: &mut SchemesUi
     let Some((of, at, listed)) = st.listed.take() else { return out };
     let kind = st.kind();
     let chosen = st.draft.as_ref().and_then(|d| d.of.clone());
-    let own = listed.iter().any(|(s, standard)| Some(kind.name_of(s)) == chosen.as_deref() && standard.as_deref() == Some(openecraft_core::model::standards::GENERAL));
-    let (mut apply, mut delete) = (false, false);
+    let own = listed.iter().any(|(s, standard)| Some(kind.name_of(s)) == chosen.as_deref() && standard.as_deref() == Some(GENERAL));
+    // A kind whose names are fixed has one scheme of each.
+    let named = !matches!(kind.name.edit, Edit::Choice(_));
+    let (mut apply, mut delete) = (false, None);
     ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             let before = st.kind;
@@ -107,18 +110,15 @@ pub fn schemes_pane(session: &mut Session, plugins: &Plugins, st: &mut SchemesUi
             if icons::text_button(ui, Icon::Plus, tr("New")).clicked() {
                 st.draft = Some(Draft { chosen: Value::Null, scheme: kind.new_scheme(), of: None });
             }
-            // A kind whose names are fixed has one scheme of each.
-            if !matches!(kind.name.edit, Edit::Choice(_)) && ui.add_enabled_ui(st.draft.is_some(), |ui| icons::text_button(ui, Icon::Copy, tr("Copy"))).inner.clicked() {
-                if let Some(d) = &mut st.draft {
-                    let name = tr_fmt!("{} (copy)", kind.name_of(&d.scheme));
-                    d.scheme[kind.name.key] = json!(name);
-                    (d.of, d.chosen) = (None, Value::Null);
-                }
+            if named && ui.add_enabled_ui(st.draft.is_some(), |ui| icons::text_button(ui, Icon::Copy, tr("Copy"))).inner.clicked() {
+                st.draft = st.draft.as_ref().map(|d| copy_of(kind, &d.scheme));
             }
-            delete = ui.add_enabled_ui(own, |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.clicked();
+            if ui.add_enabled_ui(own, |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.clicked() {
+                delete.clone_from(&chosen);
+            }
             out.import = icons::text_button(ui, Icon::FolderOpen, tr("Import…")).clicked();
             if ui.add_enabled_ui(st.draft.is_some(), |ui| icons::text_button(ui, Icon::Save, tr("Export…"))).inner.clicked() {
-                out.export = st.draft.as_ref().map(|d| (format!("{}.json", kind.name_of(&d.scheme)), kind.to_file(&d.scheme)));
+                out.export = st.draft.as_ref().map(|d| file_of(kind, &d.scheme));
             }
         });
     });
@@ -130,11 +130,26 @@ pub fn schemes_pane(session: &mut Session, plugins: &Plugins, st: &mut SchemesUi
                     Edit::Choice(all) => all.iter().find(|(v, _)| *v == name).map_or(name, |(_, title)| tr(title)),
                     _ => name,
                 };
-                let r = ui.selectable_label(chosen.as_deref() == Some(name), shown);
-                if r.on_hover_text(standard.as_deref().unwrap_or(tr("built-in"))).clicked() {
+                let r = ui.selectable_label(chosen.as_deref() == Some(name), shown).on_hover_text(standard.as_deref().unwrap_or(tr("built-in")));
+                if r.clicked() {
                     st.draft = Some(Draft { scheme: scheme.clone(), chosen: scheme.clone(), of: Some(name.to_string()) });
                     st.said = None;
                 }
+                r.context_menu(|ui| {
+                    if named && ui.button(tr("Copy")).clicked() {
+                        st.draft = Some(copy_of(kind, scheme));
+                        st.said = None;
+                        ui.close();
+                    }
+                    if ui.button(tr("Export…")).clicked() {
+                        out.export = Some(file_of(kind, scheme));
+                        ui.close();
+                    }
+                    if ui.add_enabled(standard.as_deref() == Some(GENERAL), egui::Button::new(tr("Delete"))).clicked() {
+                        delete = Some(name.to_string());
+                        ui.close();
+                    }
+                });
             }
             if listed.is_empty() {
                 ui.weak(tr("(no entries)"));
@@ -166,12 +181,24 @@ pub fn schemes_pane(session: &mut Session, plugins: &Plugins, st: &mut SchemesUi
     if apply {
         st.apply(session, plugins);
     }
-    if let (true, Some(name)) = (delete, chosen) {
-        if st.run(session, plugins, kind.remove(&name), tr_fmt!("Scheme {} deleted", name)) {
+    if let Some(name) = delete {
+        if st.run(session, plugins, kind.remove(&name), tr_fmt!("Scheme {} deleted", name)) && chosen == Some(name) {
             st.draft = None;
         }
     }
     out
+}
+
+/// A new scheme with what `scheme` says.
+fn copy_of(kind: &SchemeKind, scheme: &Value) -> Draft {
+    let mut copy = scheme.clone();
+    copy[kind.name.key] = json!(tr_fmt!("{} (copy)", kind.name_of(scheme)));
+    Draft { scheme: copy, chosen: Value::Null, of: None }
+}
+
+/// The file `scheme` is exported to: its name and its text.
+fn file_of(kind: &SchemeKind, scheme: &Value) -> (String, String) {
+    (format!("{}.json", kind.name_of(scheme)), kind.to_file(scheme))
 }
 
 /// The form of an object: a row for each field.
@@ -216,9 +243,9 @@ fn fields_ui(ui: &mut egui::Ui, fields: &[Field], v: &mut Value) {
 /// The field of a single value.
 fn value_ui(ui: &mut egui::Ui, f: &Field, v: &mut Value) -> egui::Response {
     match f.edit {
-        Edit::Count => {
+        Edit::Count(_) => {
             let mut n = v.as_u64().unwrap_or_default();
-            let r = ui.add(egui::DragValue::new(&mut n).range(0..=1_000_000));
+            let r = ui.add(egui::DragValue::new(&mut n).range(0..=1_000_000).clamp_existing_to_range(false));
             if r.changed() {
                 *v = json!(n);
             }
