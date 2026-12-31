@@ -17,7 +17,6 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	Spara även projektet i den här lokala filen
 Also take over values changed on both sides since the last export	Överför även värden som ändrats på båda sidor sedan den senaste exporten
 Also verify each project (slower)	Verifiera även varje projekt (långsammare)
-Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Tillämpar en CSV- eller Excel-fil (.xlsx) som exporterats med table_get (och ändrats i ett kalkylprogram): de ändrade cellerna anges
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Tillämpar en strukturmall: sidornas aspekter, dess beteckningar och koderna för dess sidaspekter (dokumentslag)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Godkänner en användare som har registrerat sig på artikelservern så att den kan logga in (endast administratörer)
 Archive file (.oecz)	Arkivfil (.oecz)
@@ -294,7 +293,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Överför de inställningar som en inställningsschemafil innehåller
 Target folder id (root for the top folder); default the folder the project was opened from	Målmappens ID (root för den översta mappen); standard är mappen som projektet öppnades från
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Tekniska data som måste matcha, t.ex. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Mallfil skriven av export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Text i nummer, typ, tillverkare, beskrivning, grupper eller katalog; varje ord måste förekomma
 Text to replace	Text som ska ersättas
 Text to search for	Text att söka efter
@@ -305,8 +303,10 @@ The parts server has no form library yet	Artikelservern har inget formulärbibli
 The project has no file yet: pass a path	Projektet har ingen fil ännu: ange en sökväg
 The project has no title blocks, report schemes or plot frames of its own	Projektet har inga egna namnrutor, rapportscheman eller ritningsramar
 The project server has no project {} for this user	Projektservern har inget projekt {} för den här användaren
+The scheme {} is of the table {}	Schemat {} hör till tabellen {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Den pågående simuleringens tillstånd: apparater med spänning, ström och effekt, potentialer och tillståndsändringarna hittills
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabellen som en panel i ett plugin visar för det öppna projektet (panelerna: plugins)
+The table scheme (export profile) the file was written with	Tabellschemat (exportprofilen) som filen skrevs med
 The value; empty removes the value of the level	Värdet; tomt tar bort nivåns värde
 This command needs a project: --project <file>	Det här kommandot kräver ett projekt: --project <fil>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Det här projektet är från tiden innan textstorlekar var versalhöjder (ISO 3098): dess texter skrivs ut cirka 11 % större. upgrade_text_heights --mode scale behåller deras utskrivna höjd, scale_round avrundar den till 0,1 mm, keep lämnar talen
@@ -342,7 +342,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Skriver projektet till ett arkiv (.oecz: projekt, manifest, inbäddade filer, valfritt en PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Skriver projektets egenskapsdefinitioner, funktionsdefinitioner och scheman som en biblioteksfil
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Skriver projektets inställningar (ledningsnumrering, potentialer, standardvärden och färger för ledningar, märkning, standardvärden för slangar, korsreferenser, kontrollschema) till en fil
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Skriver strukturhanteringen (aspekter, beteckningar, koder för sidaspekterna, sidträd, arbetsområden) som en mallfil
 Writes workspaces of a workspace file to another workspace file	Skriver arbetsytor i en fil med arbetsytor till en annan fil med arbetsytor
 csv (default) or eplan_xml	csv (standard) eller eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad eller freecad

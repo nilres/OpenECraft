@@ -76,7 +76,7 @@ pub(super) fn bare_supply(prj: &Project, nl: &Netlist, at: (usize, usize), turne
     });
     let bare = plus.filter(|n| !fed(n)).flat_map(|&n| &nl.nets[n].pins).any(|p| {
         let other = &prj.pages[p.page].symbols[p.sym];
-        let consumer = prj.symbol(&other.sym).is_none_or(|d| other.func(&d).has_tag() && !other.func(&d).is_feedthrough());
+        let consumer = prj.symbol(&other.sym).is_none_or(|d| other.func(&d).has_tag() && !other.passes_on(&d));
         other.id != s.id && consumer && !is_protective(prj, other)
     });
     bare.then(|| IssueText::new(tr_const!("{}: not verified, wires on its output without a protective device are not checked"), &[&s.tag]))

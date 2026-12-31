@@ -1,0 +1,1 @@
+- **Interruption points pane:** *Connections › Navigators › Interruption points* lists the names of all interruption points with their points in order, what each refers to and which have no counterpart; a click shows one, the arrows sort them, and a name is placed again with the next click on the page.

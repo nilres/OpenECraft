@@ -1,0 +1,1 @@
+- **Wiring order of a net:** the properties of a wire set which connection points of a net are wired one after the other or all from the first; it is kept at a definition point and counts in the connection list, the wire lists and the panel layout, unless its targets are drawn (`set_wiring_order`).

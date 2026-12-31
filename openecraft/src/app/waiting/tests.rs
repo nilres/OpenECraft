@@ -134,3 +134,58 @@ fn without_threads_a_command_runs_at_once() {
     app.request_report_block(&ctx, 0);
     assert!(app.waiting.is_empty() && block_pages(&app) > 0);
 }
+
+/// The scheme a cable takes of its own, the sheet number supplement of a block and the printed page names are the same in
+/// pages generated beside the window as in those generated at once.
+#[test]
+fn pages_of_the_workers_have_the_schemes_and_numbers_of_the_project() {
+    use openecraft_core::properties::{get, set, Object};
+    let set_up = |app: &mut App| {
+        app.session.edit(Origin::Editor, "set_up", |p| {
+            let form = openecraft_core::model::forms::ReportForm { title: "Workshop".into(), ..Default::default() };
+            p.forms.schemes.push(openecraft_core::model::forms::ReportScheme { name: "Workshop".into(), kind: ReportKind::CableDiagram.into(), form });
+            let cable = Object::Cable(p.cables[0].tag.clone());
+            set(p, &cable, "cable.report_scheme", "Workshop").unwrap();
+            p.structures.page_name_length = 4;
+            p.report_blocks[0] = ReportBlock { name: "Cables".into(), kind: ReportKind::CableDiagram.into(), per_group: true, sheet_start: Some(5), ..Default::default() };
+        });
+    };
+    let generated = |app: &App| -> Vec<_> {
+        let prj = &app.session.prj;
+        let pages = report_blocks::report_pages(prj, Some("Cables"));
+        let of = |i: usize, key: &str| get(prj, &Object::Page(prj.pages[i].id), key);
+        pages.into_iter().map(|i| (of(i, "page.printed_name"), of(i, "page.sheet_supplement"), prj.pages[i].report.as_ref().map(|r| (r.scheme.clone(), r.group.clone(), r.first)))).collect()
+    };
+    let (mut at_once, ctx, _) = app();
+    at_once.session.set_runner(None);
+    set_up(&mut at_once);
+    at_once.request_report_block(&ctx, 0);
+    let (mut app, ctx, queue) = app();
+    set_up(&mut app);
+    app.request_report_block(&ctx, 0);
+    assert!(generated(&app).is_empty());
+    for _ in 0..20 {
+        frame(&mut app, &ctx, &queue);
+    }
+    let pages = generated(&app);
+    assert_eq!(pages, generated(&at_once));
+    assert!(pages.iter().any(|p| p.2.as_ref().is_some_and(|r| r.0 == "Workshop")) && pages[0].1 == "5", "{pages:?}");
+    assert!(pages.iter().all(|p| p.0.len() >= 4), "{pages:?}");
+}
+
+/// Printing waits for the table of a report placed on a drawing page too.
+#[test]
+fn a_table_placed_on_a_page_is_made_by_the_workers_before_it_is_printed() {
+    let (mut app, ctx, queue) = app();
+    let kind = openecraft_core::model::ReportId::from(ReportKind::BillOfMaterials);
+    let page = app.session.prj.pages.iter().position(|p| !p.texts.is_empty()).unwrap();
+    app.session.edit(Origin::Editor, "place", |p| p.pages[page].texts[0].table = Some(Box::new(openecraft_core::model::report_blocks::PlacedReport { report: kind, ..Default::default() })));
+    let reports = app.reports_on(&[page]);
+    assert_eq!(reports, [kind]);
+    app.when_analysed(&ctx, "print", reports, |app, _| app.session.probe.tag = Some("printed".into()));
+    assert!(app.session.probe.tag.is_none());
+    for _ in 0..20 {
+        frame(&mut app, &ctx, &queue);
+    }
+    assert_eq!(app.session.probe.tag.as_deref(), Some("printed"));
+}

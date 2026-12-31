@@ -2,10 +2,11 @@
 //! terminal, plug pin and device connection point, and at the ends of each core.
 
 use super::{measured, text_value, DerivedRows, Target};
-use crate::reports::{cable_connections, pin_place, sorted_cables};
+use crate::reports::{pin_place, sorted_cables};
+use openecraft_core::cable_ends::{connections_of, Shown};
 use openecraft_core::format_lang::Value;
-use openecraft_core::model::{natural_cmp, Project};
-use openecraft_core::netlist::{pin_designation, Connection, PinRef};
+use openecraft_core::model::{natural_cmp, Project, StripReport};
+use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
 use openecraft_core::properties::DerivedKind;
 use openecraft_core::symbols::{Func, PinKind};
 use openecraft_core::units::UnitGroup;
@@ -21,6 +22,7 @@ struct Points<'a> {
     prj: &'a Project,
     /// The connections at each connection point with their other end, in the order of the connection list.
     at: HashMap<PinRef, Vec<(PinRef, &'a Connection)>>,
+    shown: Shown<'a>,
     rows: Vec<(Vec<Value>, Target)>,
 }
 
@@ -33,34 +35,42 @@ impl<'a> Points<'a> {
                 at.entry(c.b).or_default().push((c.a, c));
             }
         }
-        Points { kind, prj, at, rows: Vec::new() }
+        Points { kind, prj, at, shown: Shown::new(prj, conns), rows: Vec::new() }
     }
 
     /// The rows of one connection point with the cells `lead`; `sides` are its pins, each with its side if the kind
-    /// has sides.
-    fn push(&mut self, lead: &[Value], sides: &[(PinRef, Option<Side>)]) {
+    /// has sides; `tail` are the last cells, which a point without a connection has too.
+    fn push(&mut self, lead: &[Value], sides: &[(PinRef, Option<Side>)], tail: &[Value]) {
         let prj = self.prj;
         let target = |pin: PinRef| Some((pin.page, prj.pages[pin.page].symbols[pin.sym].id));
         let before = self.rows.len();
         for (pin, side) in sides {
             for (other, c) in self.at.get(pin).into_iter().flatten() {
+                let ends = self.shown.end(&c.cable, *other);
+                let joined = |name: fn(&Project, PinRef) -> String| {
+                    let mut v: Vec<String> = ends.iter().map(|at| name(prj, *at)).collect();
+                    v.dedup();
+                    v.join(", ")
+                };
                 let mut cells = lead.to_vec();
                 cells.extend(side.iter().flat_map(|(name, code)| [text_value(name), text_value(code)]));
                 cells.extend([
-                    text_value(&pin_designation(prj, *other)),
+                    text_value(&joined(pin_designation)),
                     text_value(&c.number),
                     text_value(&c.cable),
                     text_value(&c.core),
                     text_value(&c.color),
                     text_value(&c.cross_section),
-                    text_value(&pin_place(prj, *other)),
+                    text_value(&joined(pin_place)),
                 ]);
+                cells.extend_from_slice(tail);
                 self.rows.push((cells, target(*pin)));
             }
         }
         if self.rows.len() == before {
             let mut cells = lead.to_vec();
-            cells.resize(self.kind.names().len(), Value::Empty);
+            cells.resize(self.kind.names().len() - tail.len(), Value::Empty);
+            cells.extend_from_slice(tail);
             self.rows.push((cells, sides.first().and_then(|(p, _)| target(*p))));
         }
     }
@@ -70,27 +80,39 @@ impl<'a> Points<'a> {
     }
 }
 
+/// The PLC address behind the symbol with an id: that of the points on its net.
+fn addresses<'a>(prj: &Project, nl: &'a Netlist) -> impl Fn(u64) -> Value + 'a {
+    let of_net = crate::reports::addresses_by_net(prj, nl);
+    move |id| text_value(nl.pin_net.get(&(id, 0)).and_then(|n| of_net.get(n)).map_or("", String::as_str))
+}
+
 /// The terminals of the strips with the connections on their external and internal side; `page` is that of the target.
-/// A terminal with nothing connected has one row without a side and a target.
-pub(super) fn terminals(prj: &Project, conns: &[Connection]) -> DerivedRows {
+/// A terminal with nothing connected has one row without a side and a target. `listed`: the terminal connection diagram
+/// shows the strip.
+pub(super) fn terminals(prj: &Project, conns: &[Connection], nl: &Netlist) -> DerivedRows {
+    let address = addresses(prj, nl);
     let mut points = Points::new(DerivedKind::Terminal, prj, conns);
-    for strip in openecraft_core::strips::strip_tags(prj) {
-        let below = prj.strips.get(&strip).is_some_and(|d| d.external_below);
-        for term in openecraft_core::strips::terminals(prj, &strip) {
-            let def = prj.symbol(&prj.pages[term.page].symbols[term.sym].sym);
+    let tags = openecraft_core::strips::strip_tags(prj);
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
+    for strip in &tags {
+        let listed = prj.strip_listed(strip, StripReport::TerminalConnections);
+        for term in openecraft_core::strips::terminals(prj, strip) {
+            let symbol = &prj.pages[term.page].symbols[term.sym];
+            let (def, below) = (prj.symbol(&symbol.sym), openecraft_core::strips::external_below(prj, symbol));
             let side = |bottom: bool, side: Side| {
                 let pins = def.as_ref().map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
                 pins.into_iter().map(move |pin| (PinRef { page: term.page, sym: term.sym, pin }, Some(side)))
             };
             let sides: Vec<_> = side(below, (tr("External"), "external")).chain(side(!below, (tr("Internal"), "internal"))).collect();
-            points.push(&[text_value(&strip), text_value(&term.key)], &sides);
+            points.push(&[text_value(strip), text_value(&term.key)], &sides, &[address(term.id), Value::Bool(listed), text_value(tr(openecraft_core::strips::terminal_type(prj, &prj.pages[term.page].symbols[term.sym])))]);
         }
     }
     points.rows()
 }
 
 /// The pins of the plugs with the connections on their socket and pin side, as [`terminals`] has those of terminals.
-pub(super) fn plug_pins(prj: &Project, conns: &[Connection]) -> DerivedRows {
+pub(super) fn plug_pins(prj: &Project, conns: &[Connection], nl: &Netlist) -> DerivedRows {
+    let address = addresses(prj, nl);
     let plugs = openecraft_core::plugs::plug_tags(prj);
     let mut points = Points::new(DerivedKind::PlugPin, prj, if plugs.is_empty() { &[] } else { conns });
     let (socket, male) = (Some((tr("Socket side"), "socket")), Some((tr("Pin side"), "pin")));
@@ -106,7 +128,8 @@ pub(super) fn plug_pins(prj: &Project, conns: &[Connection]) -> DerivedRows {
                     PinKind::Male => sides.push((pin(0), male)),
                 }
             }
-            points.push(&[text_value(&plug), text_value(&label)], &sides);
+            let id = pins.iter().find(|p| p.label == label).map_or(0, |p| p.id);
+            points.push(&[text_value(&plug), text_value(&label)], &sides, &[address(id)]);
         }
     }
     points.rows()
@@ -136,7 +159,7 @@ pub(super) fn connection_points(prj: &Project, conns: &[Connection]) -> DerivedR
                 let at = PinRef { page, sym, pin };
                 let full = pin_designation(prj, at);
                 let point = full.strip_prefix(tag).map_or(full.as_str(), |p| p.trim_start_matches(':'));
-                points.push(&[text_value(tag), text_value(point), text_value(tr(def.name)), text_value(symbol)], &[(at, None)]);
+                points.push(&[text_value(tag), text_value(point), text_value(tr(def.name)), text_value(symbol)], &[(at, None)], &[]);
             }
         }
     }
@@ -144,15 +167,18 @@ pub(super) fn connection_points(prj: &Project, conns: &[Connection]) -> DerivedR
 }
 
 /// The cores of the cables with both ends, `length` and `length_text` (as the report shows it) those of the cable. A
-/// core without a connection is a `reserve`; its `potential` says so in the language of the run, as in the report.
+/// core without a drawn connection is a `reserve`, with the ends of its spare terminals if it has some; its `potential` says so in the language of the run, as in the report.
 pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
     let mut of_cable: HashMap<&str, Vec<&Connection>> = HashMap::new();
     for c in conns {
         of_cable.entry(&c.cable).or_default().push(c);
     }
     let mut rows = Vec::new();
+    let shown = Shown::new(prj, conns);
+    let unplaced = openecraft_core::line::unplaced(prj);
     for cable in sorted_cables(prj) {
-        let used = cable_connections(prj, of_cable.get(cable.tag.as_str()).into_iter().flatten().copied(), &cable.tag);
+        let used = connections_of(prj, of_cable.get(cable.tag.as_str()).into_iter().flatten().copied(), &cable.tag);
+        let spares = openecraft_core::spare_ends::ends_of(prj, &unplaced, &cable.tag, &used);
         let length = measured(cable.length, UnitGroup::Length, "m");
         let length_text = if cable.length > 0.0 { cable.length.to_string() } else { String::new() };
         let mut cores = cable.core_list();
@@ -175,6 +201,7 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
                     text_value(potential),
                     text_value(if cross_section.is_empty() { &cable.cross_section } else { cross_section }),
                     Value::Bool(reserve),
+                    text_value(cable.pair_of(&core)),
                 ];
                 rows.push((cells, leads));
             };
@@ -182,10 +209,11 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
             for c in used.iter().filter(|c| c.core == core) {
                 reserve = false;
                 let leads = Some((c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id));
-                push(&pin_designation(prj, c.a), &pin_designation(prj, c.b), &c.number, &c.potential, &c.cross_section, false, leads);
+                push(&shown.designation(&c.cable, c.a), &shown.designation(&c.cable, c.b), &c.number, &c.potential, &c.cross_section, false, leads);
             }
             if reserve {
-                push("", "", "", tr("Reserve"), "", true, None);
+                let (source, target) = spares.iter().find(|s| s.0 == core).map_or(("", ""), |(_, [a, b])| (a, b));
+                push(source, target, "", tr("Reserve"), "", true, None);
             }
         }
     }

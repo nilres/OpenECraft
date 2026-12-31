@@ -263,6 +263,23 @@ fn every_click_and_choice_of_the_page_properties_is_one_named_step() {
 }
 
 #[test]
+fn a_view_is_frozen_refreshed_and_released_in_a_step_each() {
+    let mut prj = rich_project(false);
+    let id = prj.layout.enclosures[0].id;
+    prj.pages.push(openecraft_core::model::Page::new(987_001, "MV", "", PageKind::Model(id)));
+    let mut session = Session::new(prj, None);
+    let pi = session.prj.pages.len() - 1;
+    let page = PageAt::of(&session.prj, pi);
+    one_step(&mut session, "set_model_view", |s| page_step(s, page, PageStep::Freeze { view: 0, on: true }));
+    assert!(session.prj.pages[pi].model.frozen.is_some());
+    one_step(&mut session, "set_model_view", |s| page_step(s, page, PageStep::Freeze { view: 0, on: false }));
+    assert!(session.prj.pages[pi].model.frozen.is_none());
+    refused(&mut session, |s| page_step(s, page, PageStep::Freeze { view: 3, on: true }));
+    let schematic = PageAt::of(&session.prj, 1);
+    refused(&mut session, |s| page_step(s, schematic, PageStep::Freeze { view: 0, on: true }));
+}
+
+#[test]
 fn a_failing_page_step_is_refused_and_changes_nothing() {
     let mut session = Session::new(rich_project(false), None);
     analyse(&mut session, &plugins());
@@ -289,6 +306,7 @@ fn a_stale_page_is_refused_and_changes_nothing() {
             PageStep::Scale(2.0),
             PageStep::Grid(8.0),
             PageStep::Generated(false),
+            PageStep::Labels(openecraft_panes::app::label_schemes_ui::LabelStep::Choose(String::new())),
             PageStep::Structure(openecraft_core::structure::Dt { function: "B1".into(), ..Default::default() }, true),
             PageStep::Aspect(&openecraft_core::structure::PAGE_ASPECTS[0], "EFS".into()),
             PageStep::Report { action: ReportAction::Continue(false), before: Box::new(None), after: Box::new(None) },
@@ -522,13 +540,30 @@ fn the_accessories_chosen_with_a_part_come_in_its_step() {
     let mut db = PartsDb::default();
     let numbers = |n: &[&str]| n.iter().map(|n| n.to_string()).collect::<Vec<_>>();
     db.upsert(Part { number: "T.M".into(), accessories: numbers(&["LIST.1", "T.C"]), ..Default::default() });
-    db.upsert(Part { components: ["T.A", "T.B"].map(|n| Component { number: n.into(), quantity: 1.0 }).to_vec(), ..accessory::new_list("LIST.1".into(), "Contacts") });
+    db.upsert(Part { components: ["T.A", "T.B"].map(|n| Component { number: n.into(), quantity: 1.0, ..Default::default() }).to_vec(), ..accessory::new_list("LIST.1".into(), "Contacts") });
     ["T.A", "T.B", "T.C"].into_iter().for_each(|n| db.upsert(Part { number: n.into(), accessory: true, ..Default::default() }));
     let tag = session.prj.all_tags().into_iter().next().unwrap();
     let had = session.prj.devices.get(&tag).map_or(0, |d| d.parts.len());
     one_step(&mut session, "assign_part", |s| assign_part(s, &db, &tag, "T.M", &numbers(&["LIST.1", "T.A", "T.C"])));
     let added: Vec<&str> = session.prj.devices[&tag].parts[had..].iter().map(|r| r.number.as_str()).collect();
     assert_eq!(added, ["T.M", "T.A", "T.B", "T.C"]);
+}
+
+/// Roadmap F08.5: the part chosen for an area comes from the parts database with the points of its templates.
+#[test]
+fn a_part_chosen_for_an_area_is_the_step_set_area_part() {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part, PartsDb};
+    use openecraft_core::strips;
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "OWN.TB".into(), functions: vec![FunctionTemplate::new(FnKind::Terminal, "7 8")], ..Default::default() });
+    let id = strips::all_terminals(&session.prj, "-X1")[1].id;
+    one_step(&mut session, "set_area_part", |s| set_area_part(s, &db, "-X1", id, "OWN.TB", true));
+    let area = strips::areas::areas(&session.prj, "-X1").into_iter().find(|a| a.main == Some(id)).unwrap();
+    assert_eq!((area.part.as_str(), strips::symbol_of(&session.prj, &area.terminals[0]).pins.join(" ")), ("OWN.TB", "7 8".to_string()));
+    assert!(session.prj.parts.iter().any(|p| p.number == "OWN.TB"));
+    // The terminal is gone by the time of the choice: nothing changes.
+    refused(&mut session, |s| set_area_part(s, &db, "-X1", 999_999, "OWN.TB", true));
 }
 
 #[test]

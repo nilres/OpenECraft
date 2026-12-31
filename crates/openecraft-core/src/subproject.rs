@@ -3,7 +3,8 @@
 //! there (by a colleague or a subcontractor) and inserted again. While a subproject
 //! is out its pages are locked in the main project; inserting replaces them with the
 //! edited pages. Ids created in the subproject come from a range reserved for it, so
-//! they cannot collide with ids created in the main project meanwhile.
+//! they cannot collide with ids created in the main project meanwhile. The cross references to
+//! pages that stay in the main project go along as texts (`references::external`).
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
@@ -67,7 +68,7 @@ fn keep_used(sub: &mut Project, prj: &Project) {
     sub.field = Default::default();
     let ids: BTreeSet<u64> = sub.pages.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
     for o in &mut sub.model_options.options {
-        o.members.retain(|id| ids.contains(id));
+        o.retain(|id| ids.contains(&id));
     }
     sub.model_options.options.retain(|o| !o.members.is_empty());
 }
@@ -98,13 +99,14 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
         }
     }
 
+    let references = crate::references::external::collect(prj, &chosen);
     let mut sub = prj.clone();
     sub.pages.retain(|p| chosen.contains(&p.id));
     // The switched-off pages stay here; what is switched off on the chosen ones goes along with its data.
     sub.drop_switched_off_pages();
     sub.with_all_options(|sub| keep_used(sub, prj));
     sub.subprojects = Subprojects {
-        parent: Some(Parent { project: prj.info.name.clone(), name: name.into(), pages: pages.to_vec(), exported: date.into() }),
+        parent: Some(Parent { project: prj.info.name.clone(), name: name.into(), pages: pages.to_vec(), exported: date.into(), references }),
         ..Default::default()
     };
     sub.info.name = name.into();
@@ -229,7 +231,7 @@ fn insert_whole(prj: &mut Project, sub: &Project, off: &[String], child: Child, 
     let on_sub: BTreeSet<u64> = sub.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.id)).collect();
     let renamed = |id: u64| Some(if on_sub.contains(&id) { moved.get(&id).copied().unwrap_or(id) } else { id });
     for (t, d) in &sub.strips {
-        prj.strips.insert(t.clone(), StripData { links: crate::model::jumper_links::remapped(&d.links, renamed), ..d.clone() });
+        prj.strips.insert(t.clone(), StripData { links: crate::model::jumper_links::remapped(&d.links, renamed), accessories: crate::model::strip_accessories::remapped(&d.accessories, renamed), ..d.clone() });
     }
     for (t, d) in &sub.plugs {
         prj.plugs.insert(t.clone(), d.clone());
@@ -271,16 +273,20 @@ fn insert_whole(prj: &mut Project, sub: &Project, off: &[String], child: Child, 
 
     // Option assignments of the inserted pages.
     for o in &mut prj.model_options.options {
-        o.members.retain(|id| !removed_objects.contains(id));
+        o.retain(|id| !removed_objects.contains(&id));
     }
     for so in &sub.model_options.options {
-        let members: BTreeSet<u64> = so.members.iter().filter(|id| inserted_objects.contains(id)).map(|id| moved.get(id).copied().unwrap_or(*id)).collect();
-        if members.is_empty() {
+        let new = |id: u64| inserted_objects.contains(&id).then(|| moved.get(&id).copied().unwrap_or(id));
+        if !so.members.iter().any(|id| new(*id).is_some()) {
             continue;
         }
         match prj.model_options.options.iter_mut().find(|o| o.name == so.name) {
-            Some(o) => o.members.extend(members),
-            None => prj.model_options.options.push(crate::options::ModelOption { active: !off.contains(&so.name), members, ..so.clone() }),
+            Some(o) => o.take_members(so, new),
+            None => {
+                let mut o = crate::options::ModelOption { active: !off.contains(&so.name), members: Default::default(), sections: Default::default(), ..so.clone() };
+                o.take_members(so, new);
+                prj.model_options.options.push(o);
+            }
         }
     }
 

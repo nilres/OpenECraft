@@ -163,7 +163,7 @@ impl PlcPoint {
 pub fn plc_points(prj: &Project, an: &Analysis) -> Vec<(PlcPoint, std::sync::Arc<CardPlace>)> {
     // Linked channels are read by the ids and tags of their symbols.
     let _kept = keep_device_symbols(prj);
-    let placed = plc::points(prj, &an.netlist).into_iter().map(|p| PlcPoint::Placed(Box::new(p)));
+    let placed = plc::points(prj, an.drawn(prj)).into_iter().map(|p| PlcPoint::Placed(Box::new(p)));
     let mut all: Vec<(AddressKey, PlcPoint)> = placed.chain(unplaced::plc_channels(prj).into_iter().map(PlcPoint::Free)).map(|p| (address_key(p.address()), p)).collect();
     let with: BTreeSet<&str> = all.iter().map(|(_, p)| p.card()).collect();
     let empty: Vec<PlcPoint> = plc::cards(prj).into_iter().filter(|c| !with.contains(c.as_str())).map(PlcPoint::Card).collect();
@@ -189,6 +189,8 @@ pub struct StripTerminal {
     pub place: Option<(usize, u64)>,
     /// Not in the schematic.
     pub spare: bool,
+    /// The id and symbol of a terminal of the strip that is on no page yet, to place it.
+    pub stored: Option<(u64, &'static str)>,
 }
 
 /// The names a view of terminals reads: strip, designation (all levels of a block), whether it is
@@ -202,7 +204,9 @@ impl StripTerminal {
     }
 
     pub fn title(&self) -> String {
-        if self.spare {
+        if self.stored.is_some() {
+            tr_fmt!("{} (not placed)", self.levels)
+        } else if self.spare {
             tr_fmt!("{} (spare)", self.levels)
         } else {
             self.levels.clone()
@@ -210,7 +214,8 @@ impl StripTerminal {
     }
 }
 
-/// The terminals and spare terminals of the strips of `prj`, strip by strip in rail order.
+/// The terminals and spare terminals of the strips of `prj`, strip by strip in rail order; of a block
+/// each terminal on no page yet by itself, as they are placed one by one.
 pub fn strip_terminals(prj: &Project) -> Vec<StripTerminal> {
     let tags = strips::strip_tags(prj);
     let _kept = strips::keep_strips(prj, &tags.iter().map(String::as_str).collect::<BTreeSet<&str>>());
@@ -223,15 +228,30 @@ pub fn strip_terminals(prj: &Project) -> Vec<StripTerminal> {
     }
     let mut out = Vec::new();
     for tag in &tags {
+        let unplaced = strips::unplaced_terminals(prj, tag);
         for e in strips::strip_layout(prj, tag) {
             let (label, spare) = match &e.kind {
                 ElementKind::Terminal(l) => (l.clone(), false),
                 ElementKind::Spare(l) => (l.clone(), true),
                 _ => continue,
             };
+            let names = e.designations();
+            let waiting: Vec<&strips::Terminal> = unplaced.iter().filter(|t| names.contains(&t.key.as_str())).collect();
+            if !waiting.is_empty() {
+                let drawn: Vec<&str> = names.iter().copied().filter(|n| !waiting.iter().any(|t| t.key == *n)).collect();
+                if let Some(first) = drawn.first() {
+                    let place = drawn.iter().find_map(|n| places.get(&(tag.as_str(), *n))).copied();
+                    out.push(StripTerminal { strip: tag.clone(), label: first.to_string(), levels: drawn.join(" / "), place, spare: false, stored: None });
+                }
+                for t in waiting {
+                    let symbol = prj.unplaced_functions().find(|s| s.id == t.id).and_then(|s| table.get(&s.sym)).map_or("term", |d| d.key);
+                    out.push(StripTerminal { strip: tag.clone(), label: t.key.clone(), levels: t.key.clone(), place: None, spare: true, stored: Some((t.id, symbol)) });
+                }
+                continue;
+            }
             let place = if spare { None } else { places.get(&(tag.as_str(), label.as_str())).copied() };
             let levels = if e.levels.is_empty() { label.clone() } else { e.designations().join(" / ") };
-            out.push(StripTerminal { strip: tag.clone(), label, levels, place, spare });
+            out.push(StripTerminal { strip: tag.clone(), label, levels, place, spare, stored: None });
         }
     }
     out
@@ -278,7 +298,7 @@ pub fn plug_contacts(prj: &Project, an: &Analysis) -> Vec<PlugContact> {
         let connected = [r.socket.as_str(), r.pin.as_str()].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(" | ");
         PlugContact { plug: plug.to_string(), label: r.label, connected, place: r.pins.first().map(|p| (p.page, p.id)), symbol: plugs::pin_symbol(r.open.unwrap_or_default()) }
     };
-    plugs::all_rows(prj, &an.netlist, &an.open).into_iter().flat_map(|(plug, rows)| rows.into_iter().map(move |r| contact(&plug, r)).collect::<Vec<_>>()).collect()
+    plugs::all_rows(prj, an.drawn(prj), &an.open).into_iter().flat_map(|(plug, rows)| rows.into_iter().map(move |r| contact(&plug, r)).collect::<Vec<_>>()).collect()
 }
 
 /// One side of a pin of a plug.
@@ -343,12 +363,12 @@ pub fn side_title(side: PinSide) -> &'static str {
 
 /// The sides of the pins of the plugs `keep` takes, plug by plug in plug order ([`plugs::sides`]).
 pub fn plug_sides(prj: &Project, an: &Analysis, keep: impl Fn(&str) -> bool) -> Vec<PlugSide> {
-    with_cores(prj, an, plugs::sides(prj, &an.netlist, &an.open, keep))
+    with_cores(prj, an, plugs::sides(prj, an.drawn(prj), &an.open, keep))
 }
 
 /// The sides of the pins of `plug` and of the plug coupled with it, those of one designation together.
 pub(crate) fn pair_sides(prj: &Project, an: &Analysis, plug: &str) -> Vec<PlugSide> {
-    with_cores(prj, an, plugs::pair_sides(prj, &an.netlist, &an.open, plug))
+    with_cores(prj, an, plugs::pair_sides(prj, an.drawn(prj), &an.open, plug))
 }
 
 fn with_cores(prj: &Project, an: &Analysis, rows: Vec<plugs::SideRow>) -> Vec<PlugSide> {
@@ -361,6 +381,8 @@ fn with_cores(prj: &Project, an: &Analysis, rows: Vec<plugs::SideRow>) -> Vec<Pl
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum UnplacedKind {
     PlcChannel,
+    /// A function the project keeps unplaced with its data.
+    Stored,
     /// A function of a part of a device, or a pin defined on a plug.
     Function,
     Potential,
@@ -371,6 +393,7 @@ impl UnplacedKind {
     pub fn key(self) -> &'static str {
         match self {
             UnplacedKind::PlcChannel => "plc_channel",
+            UnplacedKind::Stored => "stored",
             UnplacedKind::Function => "function",
             UnplacedKind::Potential => "potential",
         }
@@ -384,7 +407,7 @@ pub struct UnplacedRow {
     pub item: Unplaced,
 }
 
-/// The names a view of what is not placed reads: kind (`plc_channel`, `function`, `potential`),
+/// The names a view of what is not placed reads: kind (`plc_channel`, `stored`, `function`, `potential`),
 /// device, title, label (address, potential) and symbol.
 pub const UNPLACED_NAMES: [&str; 5] = ["unplaced.kind", "unplaced.device", "unplaced.title", "unplaced.label", "unplaced.symbol"];
 
@@ -401,6 +424,7 @@ impl UnplacedRow {
         let u = &self.item;
         match self.kind {
             UnplacedKind::PlcChannel => keys.object("plc", &u.tag, &u.label),
+            UnplacedKind::Stored => keys.object("stored", &u.tag, &u.id.to_string()),
             UnplacedKind::Function => keys.object("function", &u.tag, &format!("{} {}", u.symbol, if u.label.is_empty() { u.pins.join("-") } else { u.label.clone() })),
             UnplacedKind::Potential => keys.object("potential", &u.tag, &u.label),
         }
@@ -413,7 +437,7 @@ pub fn unplaced_rows(prj: &Project, db: Option<&PartsDb>) -> Vec<UnplacedRow> {
     // Linked channels are read by the ids and tags of their symbols.
     let _kept = keep_device_symbols(prj);
     let of = |kind, items: Vec<Unplaced>| items.into_iter().map(move |item| UnplacedRow { kind, item });
-    of(UnplacedKind::PlcChannel, unplaced::plc_channels(prj)).chain(of(UnplacedKind::Function, unplaced::device_functions(prj, db))).chain(of(UnplacedKind::Function, unplaced::plug_pins(prj))).chain(of(UnplacedKind::Potential, unplaced::potentials(prj))).collect()
+    of(UnplacedKind::PlcChannel, unplaced::plc_channels(prj)).chain(of(UnplacedKind::Stored, unplaced::stored(prj))).chain(of(UnplacedKind::Function, unplaced::device_functions(prj, db))).chain(of(UnplacedKind::Function, unplaced::plug_pins(prj))).chain(of(UnplacedKind::Potential, unplaced::potentials(prj))).collect()
 }
 
 /// Gives the objects of the rows of places by their keys ([`Object::Place`]); the second place of

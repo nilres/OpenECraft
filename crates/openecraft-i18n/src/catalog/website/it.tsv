@@ -36,7 +36,6 @@ Before you switch	Prima di passare
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Distinta base, schemi di morsetti, cavi e connettori come pagine sempre aggiornate, moduli disegnati in proprio e una verifica del progetto che segue ogni modifica.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Entrambi sono gratuiti e open source. QElectroTech è un programma affermato da tempo per disegnare schemi elettrici. OpenECraft è più giovane e orientato ai dispositivi: lo schema è un modello che scrive i report, si verifica da solo e prosegue nel layout del quadro.
 Browse the symbols	Sfoglia i simboli
-Building installation	Impianti negli edifici
 Built for scripts and AI agents	Fatto per script e agenti IA
 Cable diagrams	Schemi cavi
 Cable length and voltage drop	Lunghezza dei cavi e caduta di tensione
@@ -258,7 +257,6 @@ News	Novità
 No messages. The project passes the check.	Nessun messaggio. Il progetto supera la verifica.
 No screenshots: this is the page editor of OpenECraft. Select and move symbols, draw wires, place a contact and watch cross references, checks and reports follow.	Niente screenshot: questo è l'editor di pagine di OpenECraft. Selezionate e spostate simboli, disegnate conduttori, inserite un contatto e osservate come riferimenti incrociati, verifiche e report seguono.
 No. There is one OpenECraft, and everything this site describes is in it.	No. Esiste un solo OpenECraft, e tutto ciò che questo sito descrive è al suo interno.
-Not imported	Non importato
 Not public	Non pubblico
 Not yet. Projects of EPLAN Electric P8 and AutoCAD Electrical cannot be imported. Parts from EDZ files and EPLAN parts XML are imported with their data, symbols and 3D models, and DXF and DWG drawings as graphics.	Non ancora. I progetti di EPLAN Electric P8 e di AutoCAD Electrical non possono essere importati. Gli articoli dei file EDZ e dell'XML degli articoli EPLAN vengono importati con i loro dati, simboli e modelli 3D, e i disegni DXF e DWG come grafica.
 Number the connections with Connections › Wire numbering.	Numerate i collegamenti con Collegamenti › Numerazione conduttori.
@@ -517,7 +515,6 @@ Why people look at OpenECraft	Perché si guarda a OpenECraft
 Width × height × depth (mm)	Larghezza × altezza × profondità (mm)
 Windows, Linux and macOS	Windows, Linux e macOS
 Windows, Linux, macOS and the web browser	Windows, Linux, macOS e il browser web
-Wire list	Lista conduttori
 Wire lists with routed lengths, stripping lengths and ferrules after DIN 46228-4, wires sorted for wire processing machines, drilling patterns and NC data of the mounting plates.	Liste dei conduttori con lunghezze instradate, lunghezze di spelatura e puntalini secondo DIN 46228-4, conduttori ordinati per le macchine di lavorazione dei conduttori, schemi di foratura e dati CNC delle piastre di montaggio.
 Wires, cables, potentials	Conduttori, cavi, potenziali
 Wiring and harnesses	Cablaggio e fasci di cavi

@@ -370,6 +370,10 @@ pub struct FunctionTemplate {
     /// Data type of a PLC point, which sets its data length (BOOL, WORD, ...).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub data_type: String,
+    /// Designation of a terminal (`U1`, `PE`), given to the one that fills the template (F08.13). A pin of a plug has it
+    /// in `pins`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub designation: String,
     /// Key of the symbol the function is placed with: a built-in one, one of the project or a symbol
     /// variant of the part ([`Part::eplan_variants`]); empty: the built-in one of its kind.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -410,43 +414,60 @@ struct StoredTemplate {
     signal_type: String,
     signal_range: String,
     data_type: String,
+    designation: String,
     symbol: String,
     default: bool,
 }
 
 impl From<StoredTemplate> for FunctionTemplate {
     fn from(t: StoredTemplate) -> FunctionTemplate {
-        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type, symbol, default } = t;
-        FunctionTemplate { description, channel, signal_type, signal_range, data_type, symbol, default, ..FunctionTemplate::new(kind, &pins) }
+        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type, designation, symbol, default } = t;
+        FunctionTemplate { description, channel, signal_type, signal_range, data_type, designation, symbol, default, ..FunctionTemplate::new(kind, &pins) }
     }
 }
 
-/// A part of an assembly with its quantity per assembly.
+/// A part of an assembly with its quantity per assembly. One that names a device makes the assembly a module
+/// (roadmap F04.13): the part is that of a device nested in the device of the module.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Component {
     pub number: String,
     pub quantity: f32,
+    /// The tag of the device within the module that has the part (`-K1` for `-A1-K1`); empty: a part of the assembly alone.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub tag: String,
 }
 
 impl Default for Component {
     fn default() -> Self {
-        Component { number: String::new(), quantity: 1.0 }
+        Component { number: String::new(), quantity: 1.0, tag: String::new() }
     }
 }
 
-/// `NUM:2|NUM2:1` (quantity 1 may be left out).
+impl Component {
+    /// The same component as the part of the device `tag` of the module.
+    pub fn with_tag(self, tag: String) -> Self {
+        Component { tag, ..self }
+    }
+}
+
+/// `NUM:2|NUM2:1` (quantity 1 may be left out); the part of a device of a module with its tag: `NUM:2@-K1`.
 pub fn components_to_text(c: &[Component]) -> String {
-    c.iter().map(|c| if c.quantity == 1.0 { c.number.clone() } else { format!("{}:{}", c.number, c.quantity) }).collect::<Vec<_>>().join("|")
+    let count = |c: &Component| if c.quantity == 1.0 { c.number.clone() } else { format!("{}:{}", c.number, c.quantity) };
+    c.iter().map(|c| if c.tag.is_empty() { count(c) } else { format!("{}@{}", count(c), c.tag) }).collect::<Vec<_>>().join("|")
 }
 
 pub fn components_from_text(s: &str) -> Vec<Component> {
     s.split('|')
         .map(str::trim)
         .filter(|x| !x.is_empty())
-        .map(|x| match x.rsplit_once(':') {
-            Some((n, q)) if q.trim().replace(',', ".").parse::<f32>().is_ok_and(f32::is_finite) => Component { number: n.trim().to_string(), quantity: q.trim().replace(',', ".").parse().unwrap_or(1.0) },
-            _ => Component { number: x.to_string(), quantity: 1.0 },
+        .map(|x| {
+            // The tag starts with its dash, so that a part number with an @ stays whole.
+            let (x, tag) = x.rsplit_once("@-").map_or((x, String::new()), |(x, tag)| (x.trim(), format!("-{}", tag.trim())));
+            match x.rsplit_once(':') {
+                Some((n, q)) if q.trim().replace(',', ".").parse::<f32>().is_ok_and(f32::is_finite) => Component { number: n.trim().to_string(), quantity: q.trim().replace(',', ".").parse().unwrap_or(1.0), tag },
+                _ => Component { number: x.to_string(), quantity: 1.0, tag },
+            }
         })
         .collect()
 }
@@ -846,6 +867,19 @@ impl Part {
     /// other way (`Siemens` for `SIE`, `SIE` for `Siemens`).
     pub fn searched_texts(&self) -> impl Iterator<Item = &str> {
         self.text_fields().into_iter().chain(crate::tidy::other_manufacturer(&self.manufacturer))
+    }
+
+    /// Whether a search finds the part: a word or quoted text as [`Part::matches_text`] looks for it, `*` and `?` in a
+    /// word as placeholders within one field. `makers` are the manufacturers of the parts database.
+    pub fn matches_query(&self, q: &crate::search::Query, makers: &crate::Manufacturers) -> bool {
+        q.matches(|t| {
+            if t.quoted || !t.text.contains(['*', '?']) {
+                return self.matches_text_with(&t.text, makers);
+            }
+            let pattern = format!("*{}*", t.text.to_lowercase());
+            let maker = makers.shown(&self.manufacturer);
+            self.text_fields().into_iter().chain([maker]).chain(makers.other(maker)).any(|s| crate::text::wildcard(&pattern, &s.to_lowercase()))
+        })
     }
 
     /// The fields [`Part::matches_text`] looks in (and the search index of the parts), named

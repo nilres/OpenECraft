@@ -313,7 +313,7 @@ fn status(prj: &Project, _: &Args) -> Result<Value, String> {
         .pages
         .iter()
         .zip(i.links_of_pages(&prj.pages))
-        .filter_map(|(p, d)| d.map(|d| json!({"page": openecraft_core::structure::page_full_name(p), "page_id": p.id, "number": d.number, "revision": d.revision, "state": d.state})))
+        .filter_map(|(p, d)| d.map(|d| json!({"page": prj.page_full_name(p), "page_id": p.id, "number": d.number, "revision": d.revision, "state": d.state})))
         .collect();
     let unplaced: Vec<Value> = i
         .unplaced_links(&prj.pages)

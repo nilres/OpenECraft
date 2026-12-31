@@ -8,7 +8,10 @@ use crate::model::*;
 use crate::issue::{Issue, Severity};
 use openecraft_i18n::{tr_const, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-pub use crate::model::plc_hw::{Address, AddressArea, AreaSpace, BusConnection, CardPoint, BusPort, BusSystem, Configuration, Hardware, PointGroup, PortRef, Rack, Scheme, Station, StationKind, Subdevice, signal_functions, MAX_DRIVES, MAX_SUBDEVICES};
+pub mod schemes;
+pub mod space;
+
+pub use crate::model::plc_hw::{Address, AddressArea, AreaSpace, BusConnection, CardPoint, BusPort, BusSystem, PortNet, Configuration, Hardware, PointGroup, PortRef, Rack, Scheme, Station, StationKind, Subdevice, signal_functions, MAX_DRIVES, MAX_SUBDEVICES};
 
 /// Parses `I1.7`, `E1.7`, `%IX1.7`, `Q0.0`, `A0.0`, `%QX0.0`, `Local:3:I.Data.5`.
 pub fn parse_address(addr: &str) -> Option<Address> {
@@ -134,7 +137,7 @@ pub fn used(prj: &Project, card: &str) -> (u32, u32) {
 /// (Placed points, digitally addressed points, bytes of single analog points) for each
 /// direction. Analog channel names of modules do not allocate bits in the estimated
 /// process image.
-fn point_counts(prj: &Project, card: &str) -> [(u32, u32, u32); 2] {
+pub(crate) fn point_counts(prj: &Project, card: &str) -> [(u32, u32, u32); 2] {
     let mut counts = [(0, 0, 0); 2];
     let mut seen=std::collections::HashSet::new();
     for s in prj.pages.iter().filter(|p|prj.analysed(p)).flat_map(|p| &p.symbols).filter(|s| s.tag == card && !s.is_placement()) {
@@ -154,7 +157,7 @@ fn point_counts(prj: &Project, card: &str) -> [(u32, u32, u32); 2] {
                 count.0 += 1;
                 count.1 += u32::from(digital.is_some());
                 if analog.is_some() {
-                    count.2 += parse_word_address(&s.label).map_or(2, |(prefix, _)| word_width(&prefix));
+                    count.2 += parse_word_address(&standard(prj, card, &s.label)).map_or(2, |(prefix, _)| word_width(&prefix));
                 }
             }
         }
@@ -194,6 +197,14 @@ fn module(prj: &Project, card: &str, data: &PlcCard) -> Module {
     }
 }
 
+/// The module of the card `card`, also of one without structure data.
+pub fn card_module(prj: &Project, card: &str) -> Module {
+    match prj.plc_cards.get(card) {
+        Some(data) => module(prj, card, data),
+        None => module(prj, card, &PlcCard::default()),
+    }
+}
+
 /// Modules of the station of ID `station` (0: of no station), by rack and slot.
 pub fn modules(prj: &Project, station: u64) -> Vec<Module> {
     let mut v: Vec<Module> = prj.plc_cards.iter().filter(|(_, c)| c.station == station).map(|(t, c)| module(prj, t, c)).collect();
@@ -210,6 +221,12 @@ pub fn head_slot(st: &Station) -> u32 {
 /// Station of a card (if assigned to an existing one).
 pub fn station_of<'a>(prj: &'a Project, card: &str) -> Option<&'a Station> {
     prj.plc_cards.get(card).and_then(|c| prj.plc.station_by_id(c.station))
+}
+
+/// Whether `card` is on the station `station` or on a remote station it controls; without a station every card is.
+pub fn on_station(prj: &Project, card: &str, station: Option<u64>) -> bool {
+    let Some(id) = station else { return true };
+    station_of(prj, card).is_some_and(|s| s.id == id || s.kind != StationKind::Controller && s.controller == id)
 }
 
 /// Name of the address space a station's addresses are in: its controller's.
@@ -235,15 +252,23 @@ pub fn scheme_of(prj: &Project, card: &str) -> Scheme {
 pub use crate::model::plc_hw::{card_address, sub_address, sub_word_address};
 
 /// Analog (word) addresses of a card.
-pub use crate::model::plc_hw::{card_word_address, parse_word_address, word_width};
+pub use crate::model::plc_hw::{card_word_address, own_prefix, parse_word_address, word_at, word_width};
+
+/// An address of a card as the built-in formats write it, whatever the scheme of its station (F10.4).
+pub use crate::model::address_schemes::{self, standard};
 
 /// Converts the addresses of all points to the schemes of their stations (same
 /// channel). Returns the number of changed addresses.
 pub fn convert_addresses(prj: &mut Project) -> usize {
+    convert(prj, &|_| true)
+}
+
+/// [`convert_addresses`] of the cards `of`.
+fn convert(prj: &mut Project, of: &dyn Fn(&str) -> bool) -> usize {
     let mut changes = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| !s.is_placement() && prj.symbol(&s.sym).is_some_and(|d|d.plc_channels.is_empty() && d.digital_input().is_some())) {
-            let Some(a) = parse_address(&s.label) else { continue };
+        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| !s.is_placement() && of(&s.tag) && prj.symbol(&s.sym).is_some_and(|d|d.plc_channels.is_empty() && d.digital_input().is_some())) {
+            let Some(a) = parse_address(&standard(prj, &s.tag, &s.label)) else { continue };
             let data = prj.plc_cards.get(&s.tag).cloned().unwrap_or_default();
             // Rockwell addresses count from the module already, others from the start byte of the card or subdevice.
             let sub = if a.slot.is_some() { 0 } else { crate::plc::counted_subdevice(prj, s, a.input) };
@@ -259,7 +284,7 @@ pub fn convert_addresses(prj: &mut Project) -> usize {
     for (pi, si, a) in changes {
         prj.pages[pi].symbols[si].label = a;
     }
-    n + crate::plc::channels::convert_addresses(prj) + crate::plc::convert_analog(prj)
+    n + crate::plc::channels::convert_addresses(prj, of) + crate::plc::convert_analog(prj, of)
 }
 
 /// Next address of a card for a new single point: the bit after its highest one; for
@@ -269,28 +294,35 @@ pub fn next_address(prj: &Project, card: &str, input: bool, analog: bool) -> Str
     let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
     let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
     let symbols = prj.symbol_table();
-    let label = |&(pi, si): &(usize, usize)| prj.pages[pi].symbols[si].label.clone();
+    let label = |&(pi, si): &(usize, usize)| standard(prj, card, &prj.pages[pi].symbols[si].label).into_owned();
+    let rockwell = scheme_of(prj, card) == Scheme::Rockwell;
+    let reuse = !rockwell && space::reuses(prj);
+    if !analog && reuse {
+        let from = u64::from(start) * 8;
+        return card_address(prj, card, input, (space::first_free(prj, card, (input, false), from, 1) - from) as u32);
+    }
     if !analog {
         let max = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == card && !s.is_placement())
-            .filter_map(|s| parse_address(&s.label))
+            .filter_map(|s| parse_address(&standard(prj, card, &s.label)))
             .filter(|a| a.input == input)
             .map(|a| if a.slot.is_some() { a.byte * 8 + a.bit } else { a.byte.saturating_sub(start) * 8 + a.bit })
             .max();
         return card_address(prj, card, input, max.map_or(0, |m| m + 1));
     }
     let labels: Vec<String> = crate::plc::single_points(prj, &symbols, card, input, true).iter().map(label).collect();
-    let rockwell = scheme_of(prj, card) == Scheme::Rockwell;
     if let Some((prefix, byte)) = labels.iter().filter_map(|l| parse_word_address(l)).max_by_key(|(_, b)| *b).filter(|_| !rockwell) {
-        return format!("{prefix}{}", byte + word_width(&prefix));
+        let width = word_width(&prefix);
+        // From the first word on, where digital points have no bytes before it.
+        let first = labels.iter().filter_map(|l| parse_word_address(l)).map(|(_, b)| b).min().unwrap_or(start);
+        let from = if crate::plc::digital_end(prj, &symbols, card, input).is_none() && start % width == first % width { start.min(first) } else { first };
+        let free = |of| (space::first_free(prj, card, of, u64::from(from) * 8, u64::from(width) * 8) / 8) as u32;
+        let next = space::region(&prefix).filter(|_| reuse).map_or(byte + width, free);
+        return if own_prefix(&prefix) || address_schemes::of_card(prj, card).is_none() { format!("{prefix}{next}") } else { word_at(prj, card, input, next) };
     }
     if let Some(n) = labels.iter().filter_map(|l| crate::plc::rockwell_channel(l)).max() {
         return card_word_address(prj, card, input, n + 1, None);
     }
-    let digital_end = crate::plc::single_points(prj, &symbols, card, input, false).iter()
-        .filter_map(|p| parse_address(&label(p)).filter(|a| a.slot.is_none()))
-        .map(|a| a.byte + 1)
-        .max();
-    let n = digital_end.map_or(0, |end| end.saturating_sub(start).div_ceil(2));
+    let n = crate::plc::digital_end(prj, &symbols, card, input).map_or(0, |end| end.saturating_sub(start).div_ceil(2));
     card_word_address(prj, card, input, n, None)
 }
 
@@ -305,16 +337,16 @@ fn used_ends(prj: &Project) -> [u32; 2] {
     for s in prj.pages.iter().flat_map(|p| &p.symbols) {
         let Some(def) = symbols.get(&s.sym).filter(|_| crate::plc::is_plc(&symbols, s)) else { continue };
         if let Some(input) = def.analog_input() {
-            if let Some((prefix, byte)) = parse_word_address(&s.label) {
+            if let Some((prefix, byte)) = parse_word_address(&standard(prj, &s.tag, &s.label)) {
                 add(input, byte + word_width(&prefix));
             }
-        } else if let Some(a) = parse_address(&s.label).filter(|a| a.slot.is_none()) {
+        } else if let Some(a) = parse_address(&standard(prj, &s.tag, &s.label)).filter(|a| a.slot.is_none()) {
             add(a.input, a.byte + 1);
         }
     }
     for (pi, si, index) in crate::model::plc_hw::bindings::placed(prj) {
         let s = &prj.pages[pi].symbols[si];
-        if let Some(a) = parse_address(&crate::plc::channels::value(s, "address", index)).filter(|a| a.slot.is_none()) {
+        if let Some(a) = parse_address(&standard(prj, &s.tag, &crate::plc::channels::value(s, "address", index))).filter(|a| a.slot.is_none()) {
             add(a.input, a.byte + 1);
         }
     }
@@ -322,13 +354,21 @@ fn used_ends(prj: &Project) -> [u32; 2] {
 }
 
 /// A new card (no settings, no points yet) starts after the bytes the other cards use,
-/// so that its addresses do not collide with theirs; an `analog` one on a word boundary.
+/// so that its addresses do not collide with theirs; an `analog` one on a word boundary. Where the project reuses free
+/// addresses ([`space::REUSE`]) and the size of the card is known, it takes the first gap it fits.
 pub fn claim_start_bytes(prj: &mut Project, card: &str, analog: bool) {
     let symbols = prj.symbol_table();
     if card.is_empty() || prj.plc_cards.contains_key(card) || prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.tag == card && crate::plc::is_plc(&symbols, s)) {
         return;
     }
-    let [inputs, outputs] = used_ends(prj).map(|end| if analog { end.next_multiple_of(2) } else { end });
+    let [mut inputs, mut outputs] = used_ends(prj).map(|end| if analog { end.next_multiple_of(2) } else { end });
+    if let Some(d) = description_of(prj, card).filter(|_| space::reuses(prj)) {
+        for (at, input, size) in [(&mut inputs, true, d.input_bytes), (&mut outputs, false, d.output_bytes)] {
+            if let Some(gap) = (size > 0).then(|| space::gap(prj, input, size, analog)).flatten() {
+                *at = gap;
+            }
+        }
+    }
     if inputs > 0 || outputs > 0 {
         prj.plc_cards.insert(card.into(), PlcCard { start_byte: inputs, output_byte: (outputs != inputs).then_some(outputs), ..Default::default() });
     }
@@ -336,7 +376,9 @@ pub fn claim_start_bytes(prj: &mut Project, card: &str, analog: bool) {
 
 /// Removes a station; its cards become unassigned, its connections are removed.
 pub fn remove_station(prj: &mut Project, name: &str) {
+    let held = schemes::Held::new(prj);
     prj.plc.remove_station(&mut prj.plc_cards, name);
+    held.show(prj);
 }
 
 /// Removes a bus system with its connections.
@@ -663,6 +705,28 @@ fn network_problems(hw: &Hardware, v: &mut Vec<Issue>) {
     }
 }
 
+/// The network data of stations and ports that cannot be right: a subnet mask that is none, two masters of one logical
+/// network of a bus system.
+fn port_net_problems(hw: &Hardware) -> Vec<Issue> {
+    let stations = hw.stations.iter().map(|s| (s.name.clone(), s.bus, &s.net));
+    let ports = hw.ports.iter().map(|p| (format!("{}:{}", p.device, p.name), p.bus, &p.net));
+    let mut v = Vec::new();
+    let mut masters = BTreeMap::<(u64, &str), String>::new();
+    for (name, bus, net) in stations.chain(ports) {
+        if !net.subnet_mask.is_empty() && !PortNet::is_mask(&net.subnet_mask) {
+            v.push(crate::issue!(Severity::Error, None, "{}: {} is no subnet mask", name, net.subnet_mask));
+        }
+        if !net.master || bus == 0 || net.logical_network.is_empty() {
+            continue;
+        }
+        match masters.get(&(bus, net.logical_network.as_str())) {
+            Some(other) => v.push(crate::issue!(Severity::Warning, None, "{} and {} are both master of the logical network {}", other, name, net.logical_network)),
+            None => _ = masters.insert((bus, net.logical_network.as_str()), name),
+        }
+    }
+    v
+}
+
 /// Consistency of the hardware configuration.
 pub fn problems(prj: &Project) -> Vec<Issue> {
     let hw = &prj.plc;
@@ -683,11 +747,15 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         } else if st.bus != 0 && hw.bus(st.bus).is_none() {
             v.push(crate::issue!(Severity::Error, None, "Station {}: its bus system was deleted", st.name));
         }
+        if !st.address_scheme.is_empty() && prj.library_address_scheme(&st.address_scheme).is_none() {
+            v.push(crate::issue!(Severity::Error, None, "Station {}: address scheme {} does not exist", st.name, st.address_scheme));
+        }
         // A controller named by an older file that no station has is no controller either.
         if st.kind == StationKind::IoDevice && hw.station_by_id(st.controller).is_none() {
             v.push(crate::issue!(Severity::Warning, None, "Remote I/O {} has no controller", st.name));
         }
     }
+    v.extend(port_net_problems(hw));
     for card in crate::plc::cards(prj) {
         if !hw.stations.is_empty() && prj.plc_cards.get(&card).is_none_or(|d| d.station == 0 && d.station_name.is_empty()) {
             v.push(crate::issue!(Severity::Warning, None, "PLC card {} is not assigned to a station", card));
@@ -747,6 +815,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             }
         }
     }
+    v.extend(crate::plc::marks::problems(prj, &prj.symbol_table()));
     structure_problems(prj, &mut v);
     device_port_problems(prj, &mut v);
     network_problems(hw, &mut v);
@@ -866,6 +935,22 @@ pub fn rack_rows(prj: &Project, rack: u64) -> Vec<RackRow> {
         .collect()
 }
 
+/// The device the bus ports of `device` are managed at (F10.3): the head of the rack a card is plugged into, if the card
+/// says so.
+pub fn superior<'a>(prj: &'a Project, device: &str) -> Option<&'a str> {
+    let c = prj.plc_cards.get(device).filter(|c| c.ports_at_head && c.on_head && !c.is_head() && c.rack != 0)?;
+    prj.plc_cards.iter().find(|(_, o)| o.rack == c.rack && o.is_head()).map(|(tag, _)| tag.as_str())
+}
+
+/// The port `owner`:`port`, as [`Hardware::find_port`]; a port managed at the superior device also by the tag of that
+/// device, while only one plugged into it has a port of the name.
+pub fn find_port(prj: &Project, owner: &str, port: &str) -> Option<PortRef> {
+    prj.plc.find_port(owner, port).or_else(|| {
+        let mut found = prj.plc.ports.iter().filter(|p| p.name == port && superior(prj, p.device.as_str()) == Some(owner));
+        found.next().filter(|_| found.next().is_none()).map(|p| PortRef::of_device(p.id))
+    })
+}
+
 /// The roles of the structure data of a card (E-10-109), untranslated.
 pub fn roles(c: &PlcCard) -> Vec<&'static str> {
     [
@@ -874,6 +959,7 @@ pub fn roles(c: &PlcCard) -> Vec<&'static str> {
         (c.power_supply, tr_const!("Power supply")),
         (c.bus_distributor, tr_const!("Bus distributor")),
         (c.on_head, tr_const!("On the head station")),
+        (c.ports_at_head, tr_const!("Bus ports at the superior device")),
     ]
     .into_iter()
     .filter(|(on, _)| *on)
@@ -957,6 +1043,9 @@ fn structure_problems(prj: &Project, v: &mut Vec<Issue>) {
     for (tag, c) in &prj.plc_cards {
         if c.on_head && !c.is_head() && (c.rack == 0 || !prj.plc_cards.values().any(|o| o.rack == c.rack && o.is_head())) {
             v.push(crate::issue!(Severity::Warning, None, "PLC card {} is placed on a head station its rack does not have", tag));
+        }
+        if c.ports_at_head && (!c.on_head || c.is_head()) {
+            v.push(crate::issue!(Severity::Warning, None, "PLC card {}: its bus ports are to be managed at the superior device, but it is not placed on a head station", tag));
         }
         for (i, s) in c.subdevices.iter().enumerate() {
             if !(1..=MAX_SUBDEVICES).contains(&s.index) {

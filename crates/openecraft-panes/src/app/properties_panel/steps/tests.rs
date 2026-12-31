@@ -368,7 +368,7 @@ fn every_kind_of_open_edit_is_one_step_with_exact_undo_and_redo() {
 fn a_device_box_is_edited_by_id_in_open_edits() {
     let mut session = session();
     let page = 2;
-    let name = openecraft_core::structure::page_full_name(&session.prj.pages[page]);
+    let name = session.prj.page_full_name(&session.prj.pages[page]);
     let answer = run_named(&mut session, &plugins(), "add_device_box", serde_json::json!({ "page": name, "x": 100.0, "y": 100.0, "width": 40.0, "height": 30.0, "tag": "-A9" })).unwrap();
     let (page, id) = (PageRef::of(&session.prj, page), answer["id"].as_u64().unwrap());
     let r = device_boxes::rect(&session.prj, session.prj.pages[page.index].symbols.iter().find(|s| s.id == id).unwrap()).unwrap();
@@ -382,7 +382,7 @@ fn a_device_box_is_edited_by_id_in_open_edits() {
 fn a_refused_change_of_a_device_box_reaches_the_messages_and_changes_nothing() {
     let mut session = session();
     let index = 2;
-    let name = openecraft_core::structure::page_full_name(&session.prj.pages[index]);
+    let name = session.prj.page_full_name(&session.prj.pages[index]);
     let answer = run_named(&mut session, &plugins(), "add_device_box", serde_json::json!({ "page": name, "x": 100.0, "y": 100.0, "width": 40.0, "height": 30.0, "tag": "-A9" })).unwrap();
     let (page, id) = (PageRef::of(&session.prj, index), answer["id"].as_u64().unwrap());
     // The box without a tag cannot extend or show a device, and a box that is no pin view shows no pins.
@@ -612,6 +612,14 @@ fn the_value_of_a_symbol_input_is_one_step_of_the_command() {
     assert_eq!(find_symbol(&session, page, sid).sym, "user:inputs");
 }
 
+#[test]
+fn a_function_adopts_a_tag_by_the_command_and_says_why_it_cannot() {
+    let mut session = session();
+    let (_, id) = symbol_of(&session, "-K1");
+    let e = refused(&mut session, |s| step(s, Step::AdoptTag { symbol: id }));
+    assert!(e.contains("search direction"), "{e}");
+}
+
 /// A terminal keeps the number the insertion gave it: the values of the macro say another one, so it is named.
 #[test]
 fn what_does_not_follow_the_values_of_a_macro_is_named() {
@@ -633,7 +641,7 @@ fn what_does_not_follow_the_values_of_a_macro_is_named() {
     let id = prj.pages[1].macro_boxes.last().unwrap().id;
     let mut session = Session::new(prj, None);
     let values = [("first".to_string(), Some("10".to_string()))].into();
-    let note = step(&mut session, Step::MacroValues { macro_box: id, values }).unwrap().expect("a notice");
+    let note = step(&mut session, Step::MacroValues { macro_box: id, values, library: None }).unwrap().expect("a notice");
     assert_eq!(session.prj.pages[1].symbols.last().unwrap().label, kept.label);
     assert!(note.contains(&format!("{}:{}", kept.tag, kept.label)), "{note}");
 }

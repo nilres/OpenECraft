@@ -21,6 +21,8 @@ pub(super) struct NewEnclosure {
     pub(super) depth: f32,
     /// The room the enclosure goes into (index).
     pub(super) room: Option<usize>,
+    /// The enclosure (ID) that takes the part chosen, instead of a new one.
+    pub(super) exchange: Option<u64>,
 }
 
 /// A part dropped into the navigator that none of the parts lists of the editor has:
@@ -81,6 +83,7 @@ impl PanelUi {
             height: 800.0,
             depth: 250.0,
             room: room.filter(|&r| prj.layout.enclosures.get(r).is_some_and(|e| e.is_room())),
+            exchange: None,
         };
         apply_part_size(&mut ne, prj, db);
         self.new_enclosure = Some(ne);
@@ -91,7 +94,22 @@ impl PanelUi {
         self.new_enclosure_dialog_in(prj, db, None);
     }
 
-    /// The dialog of a new enclosure (shown while it is open).
+    /// Opens the dialog to choose another part for the enclosure `ei`.
+    pub(super) fn exchange_part_dialog(&mut self, prj: &Project, ei: usize) {
+        let e = &prj.layout.enclosures[ei];
+        self.new_enclosure = Some(NewEnclosure {
+            name: e.name.clone(),
+            part: e.part.clone(),
+            filter: self.enclosure_filter.clone().unwrap_or_default(),
+            width: e.width,
+            height: e.height,
+            depth: e.depth,
+            room: None,
+            exchange: Some(e.id),
+        });
+    }
+
+    /// The dialog of a new enclosure, or of another part for one (shown while it is open).
     pub(super) fn new_enclosure_window(&mut self, ctx: &egui::Context, prj: &mut Project, db: &PartsDb) {
         let Some(ne) = &mut self.new_enclosure else { return };
         let mut all: Vec<&Part> = Vec::new();
@@ -107,7 +125,10 @@ impl PanelUi {
         let mut create = false;
         let mut cancel = false;
         let before = ne.part.clone();
-        egui::Window::new(tr("New enclosure"))
+        let exchange = ne.exchange;
+        let title = if exchange.is_some() { tr_fmt!("Exchange the part of {}", ne.name) } else { tr("New enclosure").to_string() };
+        egui::Window::new(title)
+            .id(egui::Id::unique("newencwindow"))
             .open(&mut open)
             .resizable(true)
             .collapsible(false)
@@ -115,24 +136,26 @@ impl PanelUi {
             .pivot(egui::Align2::CENTER_CENTER)
             .default_pos(ctx.content_rect().center())
             .show(ctx, |ui| {
-                egui::Grid::new("newenc").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
-                    ui.label(tr("Location"));
-                    ui.text_edit_singleline(&mut ne.name);
-                    ui.end_row();
-                    if !rooms.is_empty() {
-                        ui.label(tr("Room"));
-                        let name = |r: usize| prj.layout.enclosures[r].name.clone();
-                        let title = ne.room.map_or_else(|| tr("(none)").to_string(), name);
-                        egui::ComboBox::from_id_salt("newencroom").selected_text(title).width(220.0).show_ui(ui, |ui| {
-                            ui.selectable_value(&mut ne.room, None, tr("(none)"));
-                            for &r in &rooms {
-                                ui.selectable_value(&mut ne.room, Some(r), name(r));
-                            }
-                        });
+                if exchange.is_none() {
+                    egui::Grid::new("newenc").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
+                        ui.label(tr("Location"));
+                        ui.text_edit_singleline(&mut ne.name);
                         ui.end_row();
-                    }
-                });
-                ui.separator();
+                        if !rooms.is_empty() {
+                            ui.label(tr("Room"));
+                            let name = |r: usize| prj.layout.enclosures[r].name.clone();
+                            let title = ne.room.map_or_else(|| tr("(none)").to_string(), name);
+                            egui::ComboBox::from_id_salt("newencroom").selected_text(title).width(220.0).show_ui(ui, |ui| {
+                                ui.selectable_value(&mut ne.room, None, tr("(none)"));
+                                for &r in &rooms {
+                                    ui.selectable_value(&mut ne.room, Some(r), name(r));
+                                }
+                            });
+                            ui.end_row();
+                        }
+                    });
+                    ui.separator();
+                }
                 filters(ui, &mut ne.filter, &all, found.len());
                 ui.separator();
                 if parts_list(ui, ne, &found) {
@@ -141,16 +164,17 @@ impl PanelUi {
                 ui.separator();
                 ui.horizontal(|ui| {
                     ui.label(tr("Width × height × depth"));
-                    ui.add_enabled_ui(ne.part.is_empty(), |ui| {
+                    ui.add_enabled_ui(ne.part.is_empty() && exchange.is_none(), |ui| {
                         ui.add(egui::DragValue::new(&mut ne.width).speed(5.0).range(100.0..=5000.0).clamp_existing_to_range(false));
                         ui.add(egui::DragValue::new(&mut ne.height).speed(5.0).range(100.0..=5000.0).clamp_existing_to_range(false));
                         ui.add(egui::DragValue::new(&mut ne.depth).speed(5.0).range(60.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
                     });
                 });
                 ui.horizontal(|ui| {
-                    if icons::text_button(ui, Icon::Check, tr("Create")).clicked() {
-                        create = true;
-                    }
+                    let action = if exchange.is_some() { tr("Exchange") } else { tr("Create") };
+                    ui.add_enabled_ui(exchange.is_none() || !ne.part.is_empty(), |ui| {
+                        create |= icons::text_button(ui, Icon::Check, action).clicked();
+                    });
                     if ui.button(tr("Cancel")).clicked() {
                         cancel = true;
                     }
@@ -168,9 +192,27 @@ impl PanelUi {
         self.enclosure_filter = Some(ne.filter.clone());
         if create {
             let ne = self.new_enclosure.take().unwrap();
-            self.create_enclosure(prj, db, ne);
+            match ne.exchange {
+                Some(id) => self.exchange_with(prj, db, id, &ne.part),
+                None => {
+                    self.create_enclosure(prj, db, ne);
+                }
+            }
         } else if !open || cancel {
             self.new_enclosure = None;
+        }
+    }
+
+    /// Gives the enclosure `id` the part chosen in the dialog.
+    fn exchange_with(&mut self, prj: &mut Project, db: &PartsDb, id: u64, part: &str) {
+        let Some(ei) = prj.layout.enclosures.iter().position(|e| e.id == id) else { return };
+        if part.is_empty() {
+            return;
+        }
+        let known = prj.parts.len();
+        adopt_part(prj, db, part);
+        if !self.exchange_part(prj, ei, part) {
+            prj.parts.truncate(known);
         }
     }
 
@@ -212,6 +254,7 @@ impl PanelUi {
             height: p.height,
             depth: p.depth,
             room,
+            exchange: None,
         };
         Ok(make_enclosure(prj, db, ne))
     }
@@ -375,11 +418,13 @@ fn parts_list(ui: &mut egui::Ui, ne: &mut NewEnclosure, found: &[&Part]) -> bool
         }
     });
     let mut create = false;
+    // An enclosure that is there takes a part, not a size.
+    let custom = usize::from(ne.exchange.is_none());
     let row_h = ui.spacing().interact_size.y + ui.spacing().item_spacing.y;
     // Of a fixed height, so that the window keeps its size while the filters change.
-    egui::ScrollArea::vertical().id_salt("newencparts").max_height(row_h * 12.0).auto_shrink([false, false]).show_rows(ui, row_h, found.len() + 1, |ui, rows| {
+    egui::ScrollArea::vertical().id_salt("newencparts").max_height(row_h * 12.0).auto_shrink([false, false]).show_rows(ui, row_h, found.len() + custom, |ui, rows| {
         for i in rows {
-            let p = i.checked_sub(1).map(|k| found[k]);
+            let p = i.checked_sub(custom).map(|k| found[k]);
             let number = p.map_or("", |p| p.number.as_str());
             let r = ui
                 .horizontal(|ui| {

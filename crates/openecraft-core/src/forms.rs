@@ -6,9 +6,11 @@
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{p, P};
+use crate::model::report_blocks::{RowKind, RowMark};
 use crate::model::standards::scheme_key;
 use crate::model::{PageKind, Project, ReportId};
 use crate::params::Text;
+use crate::properties::{self, Object};
 use crate::render::{Draw, Ink, VAnchor};
 use crate::table::{header_matches, Table};
 use crate::symbols::Anchor;
@@ -18,7 +20,7 @@ use std::collections::BTreeMap;
 pub use crate::graphics::{fitted_image, picture, picture_id};
 pub use crate::model::forms::PLACEHOLDERS;
 pub use crate::model::forms::{
-    Aggregate, FilterOp, Form, FormItem, FormLayout, Forms, LevelKey, Picture, ReportColumn, ReportDef, ReportForm, ReportRoot, ReportScheme, ReportSort, RowFilter, Show, SortKey, Stamp, ViewDef, ViewInput,
+    Aggregate, FilterOp, Form, FormItem, FormLayout, Forms, LevelKey, Picture, ReportColumn, ReportDef, ReportForm, ReportRoot, ReportScheme, ReportSort, RowDrawing, RowFilter, Show, SortKey, Stamp, ViewDef, ViewInput,
     ViewLevel,
 };
 
@@ -155,6 +157,29 @@ fn scheme_refs(prj: &mut Project, kind: ReportId) -> impl Iterator<Item = &mut S
     prj.report_blocks.iter_mut().filter(move |b| b.kind == kind).map(|b| &mut b.scheme).chain(pages)
 }
 
+/// The report scheme a device or cable has of its own (`device.report_scheme`, `cable.report_scheme`); empty: none.
+pub fn own_scheme(prj: &Project, tag: &str) -> String {
+    match prj.cables.iter().any(|c| c.tag == tag) {
+        true => properties::get(prj, &Object::Cable(tag.into()), "cable.report_scheme"),
+        false => properties::get(prj, &Object::Device(tag.into()), "device.report_scheme"),
+    }
+}
+
+/// The devices and cables that name the scheme `old` take `new`, unless another report still has a scheme of that
+/// name: one name can stand for the schemes of several reports.
+fn follow_own_schemes(prj: &mut Project, old: &str, new: &str) {
+    if schemes(prj).iter().any(|s| s.name == old) {
+        return;
+    }
+    let device = |tag: &&str| properties::own_device_keys(prj, tag).iter().any(|k| k == "device.report_scheme") && own_scheme(prj, tag) == old;
+    let devices = prj.names.keys().map(|t| -> &str { t }).filter(device).map(|tag| (Object::Device(tag.to_string()), "device.report_scheme"));
+    let cables = prj.cables.iter().filter(|c| c.own(prj, "cable.report_scheme").is_some_and(|v| v == old)).map(|c| (Object::Cable(c.tag.clone()), "cable.report_scheme"));
+    let named: Vec<_> = devices.chain(cables).collect();
+    for (object, key) in named {
+        properties::put(prj, &object, key, new);
+    }
+}
+
 /// Renames a scheme of the project together with the report blocks and pages that use it and its pin to General.
 /// Refuses, saying why, empty names, names the report already has and a scheme a standard shadows
 /// ([`Project::refuse_shadowed`]).
@@ -172,6 +197,7 @@ pub fn rename_scheme(prj: &mut Project, kind: impl Into<ReportId>, old: &str, ne
     s.name = new.to_string();
     prj.move_pin("report_scheme", &scheme_key(kind, old), &scheme_key(kind, new));
     scheme_refs(prj, kind).filter(|r| *r == old).for_each(|r| *r = new.to_string());
+    follow_own_schemes(prj, old, new);
     Ok(())
 }
 
@@ -190,6 +216,7 @@ pub fn delete_scheme(prj: &mut Project, kind: impl Into<ReportId>, name: &str) -
     prj.drop_general_pin("report_scheme", &key);
     if prj.shadowed("report_scheme", &key).is_none() {
         scheme_refs(prj, kind).filter(|r| *r == name).for_each(String::clear);
+        follow_own_schemes(prj, name, "");
     }
     Ok(())
 }
@@ -392,7 +419,7 @@ pub fn height(form: &Form) -> f32 {
 }
 
 fn structure_description(prj: &Project, aspect: crate::structure::Aspect, id: &str) -> String {
-    prj.structures.entry(aspect, id).map(|e| e.description.clone()).unwrap_or_default()
+    prj.structures.entry(aspect, id).map(|e| prj.languages.shown(&e.description)).unwrap_or_default()
 }
 
 /// Value of one placeholder (without braces); `None` for unknown names.
@@ -400,6 +427,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
     let info = &prj.info;
     let page = &prj.pages[page_i];
     let rev = crate::revision::last_released(prj);
+    let page_revision = |of: fn(&crate::revision::PageRevision) -> &String| page.revision_data.last().map(of).cloned().unwrap_or_default();
     let langs = &prj.languages;
     let v = match name {
         "project" => info.name.clone(),
@@ -409,9 +437,15 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "creator" => info.creator.clone(),
         "date" => info.date.clone(),
         "revision" => info.revision.clone(),
+        "revision.highest" => crate::revision::pages::highest(prj),
+        "page.revision" => page_revision(|r| &r.index),
+        "page.revision.description" => page_revision(|r| &r.description),
+        "page.revision.reason" => page_revision(|r| &r.reason),
+        "page.revision.date" => page_revision(|r| &r.date),
+        "page.revision.user" => page_revision(|r| &r.user),
         "software" => "OpenECraft".into(),
-        "page" => crate::structure::page_full_name(page),
-        "page.name" => page.name.clone(),
+        "page" => prj.printed_page_name(page_i, &prj.page_full_name(page)),
+        "page.name" => prj.printed_page_name(page_i, &page.name),
         "page.description" => langs.shown(&page.description),
         "page.structure" => crate::structure::page_structure(page),
         "page.function" => page.function.clone(),
@@ -420,7 +454,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "page.product" => page.product.clone(),
         "page.function.description" => structure_description(prj, crate::structure::Aspect::Function, &page.function),
         "page.location.description" => structure_description(prj, crate::structure::Aspect::Location, &page.location),
-        "page.designation" => crate::structure::page_designation(page),
+        "page.designation" => prj.page_designation(page),
         "page.type" => match page.kind {
             PageKind::Schematic => tr("Schematic"),
             PageKind::Cover => tr("Cover"),
@@ -443,8 +477,8 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "frame.column.last" => crate::frame::column_range(prj, page_i).1,
         "sheet" => (page_i + 1).to_string(),
         "sheets" => prj.pages.len().to_string(),
-        "page.previous" => page_i.checked_sub(1).map(|i| crate::structure::page_full_name(&prj.pages[i])).unwrap_or_default(),
-        "page.next" => prj.pages.get(page_i + 1).map(crate::structure::page_full_name).unwrap_or_default(),
+        "page.previous" => page_i.checked_sub(1).map(|i| prj.printed_page_name(i, &prj.page_full_name(&prj.pages[i]))).unwrap_or_default(),
+        "page.next" => prj.pages.get(page_i + 1).map(|p| prj.printed_page_name(page_i + 1, &prj.page_full_name(p))).unwrap_or_default(),
         "rev.name" => rev.map(|r| r.name.clone()).unwrap_or_default(),
         "rev.date" => rev.map(|r| r.date.clone()).unwrap_or_default(),
         "rev.author" => rev.map(|r| r.author.clone()).unwrap_or_default(),
@@ -522,8 +556,21 @@ pub fn stamp_text(prj: &Project) -> Option<&str> {
 /// Draws the stamp across the drawing area of a page (below its content).
 pub fn draw_stamp(d: &mut dyn Draw, prj: &Project, page_i: usize) {
     let Some(text) = stamp_text(prj) else { return };
-    let text = fill(text, prj, page_i);
-    let s = &prj.forms.stamp;
+    draw_diagonal(d, prj, page_i, &fill(text, prj, page_i), &prj.forms.stamp);
+}
+
+/// The watermark of a page that is a draft ([`crate::revision::pages`]), across the diagonal the stamp of the
+/// project leaves free.
+pub fn draw_draft_mark(d: &mut dyn Draw, prj: &Project, page_i: usize) {
+    // Small and pale enough to read the drawing through it, on the smallest frame too.
+    let area = crate::frame::of_page(prj, page_i).area();
+    let stamp = Stamp { size: (area.width().min(area.height()) * 0.2).min(45.0), color: [244, 208, 208], ..Stamp::default() };
+    let angle = if stamp_text(prj).is_some() && prj.forms.stamp.angle > 0.0 { -stamp.angle } else { stamp.angle };
+    draw_diagonal(d, prj, page_i, tr("DRAFT"), &Stamp { angle, ..stamp });
+}
+
+/// `text` across the page, in the angle, the size and the colour of `s`.
+fn draw_diagonal(d: &mut dyn Draw, prj: &Project, page_i: usize, text: &str, s: &Stamp) {
     let area = crate::frame::of_page(prj, page_i).area();
     let longest = text.lines().map(|l| l.chars().count()).max().unwrap_or(1).max(1) as f32;
     let lines = text.lines().count().max(1) as f32;
@@ -587,6 +634,23 @@ fn fill_with(text: &str, prj: &Project, page_i: usize, extra: &dyn Fn(&str) -> O
         let c = rest.chars().next().unwrap_or(' ');
         out.push(c);
         i += c.len_utf8();
+    }
+    out
+}
+
+/// The names of the placeholders of a text that [`fill`] looks up, in their order.
+pub fn placeholder_names(text: &str) -> Vec<&str> {
+    let (mut out, mut rest) = (Vec::new(), text);
+    while let Some(at) = rest.find(['{', '}']) {
+        rest = &rest[at..];
+        rest = match (rest.starts_with("{{") || rest.starts_with("}}"), rest.starts_with('{').then(|| rest.find('}')).flatten()) {
+            (true, _) => &rest[2..],
+            (false, Some(end)) => {
+                out.push(rest[1..end].trim());
+                &rest[end + 1..]
+            }
+            (false, None) => &rest[1..],
+        };
     }
     out
 }
@@ -703,7 +767,7 @@ pub fn page_pictures(prj: &Project, page_i: usize) -> Vec<Picture> {
     if let PageKind::Report(kind) = page.kind {
         let scheme = page.report.as_ref().map(|r| r.scheme.as_str()).unwrap_or("");
         if let Some(l) = report_form(prj, kind, scheme).and_then(|f| f.layout.as_ref()) {
-            items.extend(l.header.iter().chain(&l.row).cloned());
+            items.extend(l.items().cloned());
         }
     }
     let from_items = items.iter().filter_map(|it| match it {
@@ -801,7 +865,7 @@ pub fn fill_row(text: &str, keys: &[String], headers: &[String], row: &[String])
             return out;
         };
         let name = after[1..end].trim();
-        let col = keys.iter().position(|k| k == name).or_else(|| headers.iter().position(|h| h == name));
+        let col = keys.iter().position(|k| k == name).or_else(|| headers.iter().position(|h| h == name)).or_else(|| keys.iter().position(|k| crate::table::other_unit(k).is_some_and(|o| header_matches(&Text::Borrowed(o), name))));
         match col {
             Some(i) => out.push_str(&row.get(i).map(|c| c.replace('{', "{{").replace('}', "}}")).unwrap_or_default()),
             None => out.push_str(&after[..=end]),
@@ -821,13 +885,42 @@ pub fn draw_layout(d: &mut dyn Draw, layout: &FormLayout, t: &crate::model::repo
     let first = |text: &str| prj.languages.first(&|_| page_value(text));
     draw_items(d, &in_languages(&layout.header, prj, &page_value), o, 1.0, &Context { logo, page_type, value: &first });
     let bounds = items_bounds(&layout.row);
-    for (ri, row) in t.rows.iter().enumerate() {
-        let at = o + layout.first_row + layout.step * ri as f32;
-        draw_items(d, &layout.row, at, 1.0, &Context { logo, page_type, value: &|text| prj.languages.one_line(&|_| page_value(&fill_row(text, &t.keys, &t.headers, row))) });
-        if let (Some(Some((page, _))), Some((a, b))) = (t.targets.get(ri), bounds) {
+    let origins = row_origins(layout, t, o);
+    // The total row and the carried sums come after the rows of the page.
+    let total = (!t.totals.is_empty()).then_some((&t.totals, RowMark { kind: RowKind::Sum, level: 0 }));
+    let rows = t.rows.iter().enumerate().map(|(ri, row)| (row, t.marks.get(ri).copied().unwrap_or_default()));
+    for (ri, ((row, mark), at)) in rows.chain(total).zip(origins).enumerate() {
+        let own = own_drawing(layout, mark);
+        // The text of a heading or of sums stands after the cells of the columns.
+        let fill_row = |text: &str| match (own, row.get(t.keys.len())) {
+            (Some(_), Some(heading)) => fill_row(&text.replace("{heading}", &heading.replace('{', "{{").replace('}', "}}")), &t.keys, &t.headers, row),
+            _ => fill_row(text, &t.keys, &t.headers, row),
+        };
+        draw_items(d, own.map_or(&layout.row, |r| &r.items), at, 1.0, &Context { logo, page_type, value: &|text| prj.languages.one_line(&|_| page_value(&fill_row(text))) });
+        if let (Some(Some((page, _))), Some((a, b)), None) = (t.targets.get(ri), bounds, own) {
             d.link(at + a, at + b, *page);
         }
     }
+}
+
+/// What a form draws for a heading or sums in place of its row.
+fn own_drawing(layout: &FormLayout, mark: RowMark) -> Option<&RowDrawing> {
+    match mark.kind {
+        RowKind::Row => None,
+        kind => layout.drawing(kind == RowKind::Sum, mark.level),
+    }
+}
+
+/// Where [`draw_layout`] draws each row of the table, and the total row behind them.
+pub fn row_origins(layout: &FormLayout, t: &crate::model::report_blocks::PageTable, o: P) -> Vec<P> {
+    let mut at = o + layout.first_row;
+    let mut out = vec![at];
+    for ri in 0..t.rows.len() {
+        let own = own_drawing(layout, t.marks.get(ri).copied().unwrap_or_default());
+        at = at + own.and_then(|r| r.step).unwrap_or(layout.step);
+        out.push(at);
+    }
+    out
 }
 
 /// Smallest rectangle around form items (texts by their estimated width).
@@ -883,7 +976,20 @@ pub fn starting_layout(keys: &[&str], titles: &[&str], widths: &[f32], width: f3
     }
     row.push(FormItem::line(p(0.0, 0.0), p(0.0, row_h), 0.3));
     row.push(FormItem::line(p(width, 0.0), p(width, row_h), 0.3));
-    FormLayout { header, row, first_row: p(0.0, top + row_h), step: p(0.0, row_h) }
+    FormLayout { header, row, first_row: p(0.0, top + row_h), step: p(0.0, row_h), ..Default::default() }
+}
+
+/// A drawing to start from for a heading of `level` or for sums of a form `width` mm wide whose rows are `row_h` high: its
+/// text on a band across the table, in sums the columns `sums` at their places `x` too.
+pub fn starting_row(level: usize, width: f32, row_h: f32, sums: &[(f32, &str)]) -> RowDrawing {
+    let mut items = vec![FormItem::rect(p(0.0, 0.0), p(width, row_h), 0.25, false)];
+    let mut text = FormItem::text(p(1.2 + 3.0 * level as f32, row_h / 2.0), "{heading}", 2.4, Anchor::Left);
+    if let FormItem::Text { bold, .. } = &mut text {
+        *bold = true;
+    }
+    items.push(text);
+    items.extend(sums.iter().map(|(x, key)| FormItem::text(p(x + 1.2, row_h / 2.0), &format!("{{{key}}}"), 2.2, Anchor::Left)));
+    RowDrawing { items, step: None }
 }
 
 /// The part data the bill of materials can show besides its own columns, when a form names
@@ -931,6 +1037,8 @@ pub fn named_columns(form: &ReportForm) -> Vec<&str> {
     out.extend(form.sort.iter().map(|k| k.column.as_str()));
     out.extend(std::iter::once(form.group.as_str()).filter(|g| !g.is_empty()));
     out.extend(form.totals.iter().map(String::as_str));
+    out.extend(form.headings.iter().map(String::as_str));
+    out.extend(form.new_page.iter().map(String::as_str));
     out.extend(form.widths.keys().map(String::as_str));
     out.extend(form.align.keys().map(String::as_str));
     let mut seen = std::collections::BTreeSet::new();

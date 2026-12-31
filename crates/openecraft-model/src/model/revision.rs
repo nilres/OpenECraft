@@ -33,6 +33,10 @@ pub struct Revision {
     /// Review round: counts the submissions; approvals of earlier rounds are void.
     #[serde(skip_serializing_if = "is_zero")]
     pub round: u32,
+    /// The connection points of each net without drawn targets and without an order of its own in the order the release wired
+    /// them (decision D-H8): it counts while the pages of the net are released. None in a revision released before.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub wiring: Vec<Vec<super::connection::PinKey>>,
     /// The snapshot of a project folder that holds the pages (`revisions/<snapshot>.json`, plan 3.19):
     /// its record on disk has no pages then. Empty until a save of a folder takes it, and while
     /// the pages are those of [`Revision::project`] (#1178).
@@ -67,6 +71,51 @@ impl Repaired {
     pub fn is_empty(&self) -> bool {
         self.pages.is_empty() && self.lines.is_empty()
     }
+}
+
+/// A page completed for a revision (roadmap F19.3): what the title block shows of it.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PageRevision {
+    /// The index of the revision the page is completed for.
+    pub index: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub description: String,
+    /// Why the page was changed.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub reason: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub date: String,
+    /// Who completed the page.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub user: String,
+    /// The fingerprint of the page as it was completed: with another content it is a draft again.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub content: u64,
+    #[serde(flatten, skip_serializing_if = "super::extra::Extra::is_empty")]
+    pub extra: super::extra::Extra,
+}
+
+/// A page deleted since the revision before `index` (roadmap F19.3): what stays of it in the project.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeletedPage {
+    /// The hidden ID the page had.
+    pub page: u64,
+    /// Its full name and its description.
+    pub name: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub description: String,
+    /// The index of the revision without the page.
+    pub index: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub reason: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub date: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub user: String,
+    #[serde(flatten, skip_serializing_if = "super::extra::Extra::is_empty")]
+    pub extra: super::extra::Extra,
 }
 
 pub(crate) fn is_released(s: &State) -> bool {

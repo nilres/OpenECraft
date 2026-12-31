@@ -11,8 +11,10 @@ use crate::ext::{Export, Exported, Exporter, Registry};
 use crate::netlist::Netlist;
 use crate::model::Project;
 use crate::params::{optional, param, Args, Kind, Param};
+use crate::plc::Selection;
 use crate::render::lighting_report;
 use crate::analysis::Analysis;
+use crate::tables::scheme;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::collections::HashSet;
 
@@ -21,15 +23,27 @@ pub const PAGE_OPT: Param = optional("page", Kind::Str, tr_const!("Page name as 
 pub const PAGES: Param = optional("pages", Kind::Str, tr_const!("Pages: names and ranges, e.g. 1-3, 5 (default: all pages)"));
 pub const WORKING_SECTION: Param = optional("working_section", Kind::Str, tr_const!("Only the pages of this working section (list_working_sections): its pages, or those its devices or cables are drawn on"));
 pub const OUTPUT: Param = optional("output", Kind::Str, tr_const!("Output mode: colour (default), grey or bw (black and white); the plot style table of the project applies"));
+/// For an exporter that translates by itself ([`crate::ext::Registry::own_languages`]); read by [`languages`].
+pub const LANGUAGES: Param = optional(crate::ext::LANGUAGES, Kind::Str, tr_const!("Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)"));
+const STATION: Param = optional("station", Kind::Str, tr_const!("Only the points of this PLC station and its remote stations (default: all)"));
 const HARNESS: Param = param("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1"));
 const SYSTEM: Param = optional("system", Kind::Str, tr_const!("System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)"));
 pub const HARNESSES: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"));
 const SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Labeling scheme (default: the scheme selected in the project)"));
+const REPEAT: Param = optional("repeat", Kind::Int, tr_const!("Every label this often (default: as the scheme says)"));
+const TABLE: Param = optional("table", Kind::Str, tr_const!("devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects"));
+const TABLE_COLUMNS: Param = optional("columns", Kind::Str, tr_const!("Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)"));
+const TABLE_INFORMATION: Param = optional("information", Kind::Str, tr_const!("Columns that only inform, separated by ;: a change of them in the file is not applied"));
+const TABLE_FILTER: Param = optional("filter", Kind::Str, tr_const!("Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW"));
 const PLUGS: Param = optional("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10 (default: all plugs)"));
 const HANDOVER_ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room"));
 pub const REVISION_STYLE: Param = optional("style", Kind::Str, tr_const!("Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)"));
 pub const REVISION_SINCE: Param = optional("since", Kind::Str, tr_const!("Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)"));
 pub const ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1; default: all rooms with luminaires or a required illuminance)"));
+
+fn table_params() -> Vec<Param> {
+    vec![TABLE, TABLE_COLUMNS, TABLE_INFORMATION, TABLE_FILTER]
+}
 
 fn marking_scheme(prj: &Project, a: &Args) -> Result<crate::marking::Scheme, String> {
     let name = a.str("scheme").filter(|s| !s.trim().is_empty());
@@ -85,6 +99,19 @@ pub fn fix_section(prj: &Project, args: &mut serde_json::Map<String, serde_json:
     Ok(())
 }
 
+/// The languages of the argument [`LANGUAGES`], each once, in their order; none without it.
+pub fn languages(prj: &Project, a: &Args) -> Result<Vec<String>, String> {
+    let known = prj.languages.all();
+    let mut out = Vec::new();
+    for l in a.str(crate::ext::LANGUAGES).unwrap_or_default().split([',', ';', ' ']).filter(|l| !l.trim().is_empty()) {
+        let code = crate::translation::normalize_code(l).filter(|c| known.contains(c)).ok_or_else(|| tr_fmt!("{} is not a language of the project", l))?;
+        if !out.contains(&code) {
+            out.push(code);
+        }
+    }
+    Ok(out)
+}
+
 /// Runs the drawing export `f` with the revision marking of its arguments `style` and `since` ([`REVISION_STYLE`],
 /// [`REVISION_SINCE`]): on a copy of the project that marks the changes so, with the changes of the copy. Without
 /// them on the project as it is; the project and the screen never change.
@@ -106,6 +133,29 @@ pub fn with_layout(prj: &Project) -> Result<(), String> {
     Ok(())
 }
 
+/// The enclosures a list of names separated by commas chooses, by index in the order of the project; `None` for an empty
+/// list: all. A name may hold a comma itself; enclosures of the same name are chosen together.
+pub fn chosen_enclosures(prj: &Project, names: &str) -> Result<Option<Vec<usize>>, String> {
+    let all = &prj.layout.enclosures;
+    let mut chosen = vec![false; all.len()];
+    let mut rest = names.trim_matches(|c: char| c == ',' || c.is_whitespace());
+    if rest.is_empty() {
+        return Ok(None);
+    }
+    while !rest.is_empty() {
+        // The longest name the list goes on with, up to a comma or the end.
+        let named = |name: &str| !name.is_empty() && rest.strip_prefix(name).is_some_and(|r| r.is_empty() || r.trim_start().starts_with(','));
+        let Some(name) = all.iter().map(|e| e.name.trim()).filter(|n| named(n)).max_by_key(|n| n.len()) else {
+            return Err(tr_fmt!("No enclosure named {}", rest.split(',').next().unwrap_or(rest).trim()));
+        };
+        for (e, on) in all.iter().zip(&mut chosen) {
+            *on |= e.name.trim() == name;
+        }
+        rest = rest[name.len()..].trim_start_matches(|c: char| c == ',' || c.is_whitespace());
+    }
+    Ok(Some(chosen.iter().enumerate().filter(|(_, on)| **on).map(|(i, _)| i).collect()))
+}
+
 /// The harness exports have nothing to write without harnesses (like `kbl`).
 pub fn with_harnesses(prj: &Project) -> Result<(), String> {
     if prj.harnesses.is_empty() {
@@ -123,13 +173,19 @@ pub fn text(f: impl Fn(&Project, &Analysis, &Args) -> Result<String, String> + S
     move |prj, an, a| f(prj, an, a).map(Export::Text)
 }
 
-/// A text export of the PLC points with the tag names in the characters of the argument
-/// `charset` (an export profile), else in `charset`: the content of `f`, which names them
-/// in the same characters, and the symbolic names that changed.
-fn plc(charset: Charset, f: fn(&Project, &Netlist, &Charset) -> String) -> impl Fn(&Project, &Analysis, &Args) -> Result<Exported, String> + Send + Sync + 'static {
+/// The names in the characters of the argument `charset` (an export profile), else in `charset`, and the points of the
+/// argument `station`.
+fn selection(prj: &Project, a: &Args, charset: Charset) -> Result<Selection, String> {
+    let name = a.str("station").map(str::trim).filter(|n| !n.is_empty());
+    let station = name.map(|n| prj.plc.station(n).map(|s| s.id).ok_or_else(|| tr_fmt!("No station {}", n))).transpose()?;
+    Ok(Selection { charset: crate::interchange::charset_of(a, charset), station })
+}
+
+/// A text export of the PLC points ([`selection`]): the content of `f` and the symbolic names that changed.
+fn plc(charset: Charset, f: fn(&Project, &Netlist, &Selection) -> String) -> impl Fn(&Project, &Analysis, &Args) -> Result<Exported, String> + Send + Sync + 'static {
     move |prj, an, a| {
-        let charset = crate::interchange::charset_of(a, charset.clone());
-        Ok(Exported { content: Export::Text(f(prj, &an.netlist, &charset)), changed: crate::plc::changed_tags(prj, &an.netlist, &charset) })
+        let what = selection(prj, a, charset.clone())?;
+        Ok(Exported { content: Export::Text(f(prj, &an.netlist, &what)), changed: crate::plc::changed_tags(prj, &an.netlist, &what), left_out: Vec::new() })
     }
 }
 
@@ -145,26 +201,26 @@ pub fn builtin() -> Vec<Exporter> {
         marked(prj, an, a, |prj, an| Ok(crate::svg::print_document_pages(prj, an, &pages, output(a)?)))
     }))
     .exporter_with("wire_list", tr_const!("Production wire list (CSV)"), "csv", false, vec![], text(|prj, an, _| Ok(wire_list::production_wire_list(prj, an).to_csv_bom())))
-    .exporter_with("plc_table", tr_const!("PLC symbol table (CSV)"), "csv", false, vec![], plc(crate::plc::identifier(), crate::plc::symbol_table_in))
+    .exporter_with("plc_table", tr_const!("PLC symbol table (CSV)"), "csv", false, vec![STATION], plc(crate::plc::identifier(), crate::plc::symbol_table_in))
     .accepts(crate::plc::identifier())
-    .exporter_with("plc_variables", tr_const!("PLC global variables (IEC 61131-3)"), "st", false, vec![], plc(crate::plc::identifier(), crate::plc::global_variables_in))
+    .exporter_with("plc_variables", tr_const!("PLC global variables (IEC 61131-3)"), "st", false, vec![STATION], plc(crate::plc::identifier(), crate::plc::global_variables_in))
     .accepts(crate::plc::identifier())
-    .exporter_with("plc_tia", tr_const!("PLC tag table for Siemens TIA Portal (Excel)"), "xlsx", true, vec![], |prj, an, a| {
-        let charset = crate::interchange::charset_of(a, crate::plc::tia_charset());
-        let content = Export::Binary(crate::xlsx::write(&[("PLC Tags".into(), crate::plc::tia_tags_in(prj, &an.netlist, &charset))]));
-        Ok(Exported { content, changed: crate::plc::changed_tags(prj, &an.netlist, &charset) })
+    .exporter_with("plc_tia", tr_const!("PLC tag table for Siemens TIA Portal (Excel)"), "xlsx", true, vec![STATION], |prj, an, a| {
+        let what = selection(prj, a, crate::plc::tia_charset())?;
+        let content = Export::Binary(crate::xlsx::write(&[("PLC Tags".into(), crate::plc::tia_tags_in(prj, &an.netlist, &what))]));
+        Ok(Exported { content, changed: crate::plc::changed_tags(prj, &an.netlist, &what), left_out: Vec::new() })
     })
     .accepts(crate::plc::tia_charset())
-    .exporter_with("plc_rockwell", tr_const!("PLC tags for Rockwell Studio 5000 (CSV)"), "csv", false, vec![], plc(crate::plc::rockwell_charset(), crate::plc::rockwell_tags_in))
+    .exporter_with("plc_rockwell", tr_const!("PLC tags for Rockwell Studio 5000 (CSV)"), "csv", false, vec![STATION], plc(crate::plc::rockwell_charset(), crate::plc::rockwell_tags_in))
     .accepts(crate::plc::rockwell_charset())
-    .exporter_with("plc_step7", tr_const!("PLC symbol table for Siemens STEP 7 classic (SDF)"), "sdf", false, vec![], plc(crate::plc::step7_charset(), crate::plc::step7_sdf_in))
+    .exporter_with("plc_step7", tr_const!("PLC symbol table for Siemens STEP 7 classic (SDF)"), "sdf", false, vec![STATION], plc(crate::plc::step7_charset(), crate::plc::step7_sdf_in))
     .accepts(crate::plc::step7_charset())
-    .exporter_with("plc_twincat", tr_const!("PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)"), "TcGVL", false, vec![], plc(crate::plc::identifier(), crate::plc::twincat_gvl_in))
+    .exporter_with("plc_twincat", tr_const!("PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)"), "TcGVL", false, vec![STATION], plc(crate::plc::identifier(), crate::plc::twincat_gvl_in))
     .accepts(crate::plc::identifier())
-    .exporter_with("plc_mitsubishi", tr_const!("PLC device comments for Mitsubishi GX Works (CSV)"), "csv", false, vec![], text(|prj, an, _| Ok(crate::plc::mitsubishi_comments(prj, &an.netlist))))
-    .exporter_with("plc_schneider", tr_const!("PLC variables for Schneider Control Expert (XSY)"), "xsy", false, vec![], plc(crate::plc::schneider_charset(), crate::plc::schneider_xsy_in))
+    .exporter_with("plc_mitsubishi", tr_const!("PLC device comments for Mitsubishi GX Works (CSV)"), "csv", false, vec![STATION], text(|prj, an, a| Ok(crate::plc::mitsubishi_comments_in(prj, &an.netlist, &selection(prj, a, crate::plc::identifier())?))))
+    .exporter_with("plc_schneider", tr_const!("PLC variables for Schneider Control Expert (XSY)"), "xsy", false, vec![STATION], plc(crate::plc::schneider_charset(), crate::plc::schneider_xsy_in))
     .accepts(crate::plc::schneider_charset())
-    .exporter_with("plc_plcnext", tr_const!("PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)"), "xml", false, vec![], plc(crate::plc::identifier(), crate::plc::plcnext_xml_in))
+    .exporter_with("plc_plcnext", tr_const!("PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)"), "xml", false, vec![STATION], plc(crate::plc::identifier(), crate::plc::plcnext_xml_in))
     .accepts(crate::plc::identifier())
     .exporter_with("nailboard", tr_const!("Harness nailboard drawing to scale (SVG)"), "svg", false, vec![HARNESS], text(|prj, an, a| {
         let tag = a.req("harness");
@@ -175,7 +231,7 @@ pub fn builtin() -> Vec<Exporter> {
         if let Some(p) = plugs.first().filter(|p| !crate::plugs::plug_tags(prj).contains(p)) {
             return Err(tr_fmt!("No plug {}", p));
         }
-        Ok(crate::pinout::svg(prj, &an.netlist, &an.open, &plugs))
+        Ok(crate::pinout::svg(prj, an.drawn(prj), &an.open, &plugs))
     }))
     .exporter_with("lighting_report", tr_const!("Lighting report: a sheet per room with the map of its illuminance (SVG)"), "svg", false, vec![ROOM], text(|prj, _, a| {
         let sheets = lighting_report::sheets_of(prj, a.str("room"))?;
@@ -193,6 +249,17 @@ pub fn builtin() -> Vec<Exporter> {
         let scheme = marking_scheme(prj, a)?;
         Ok(Export::Binary(crate::marking::xlsx(&crate::marking::markers(prj, &an.index, &an.connections), &scheme)))
     })
+    .exporter_with("labeling", tr_const!("Labeling file of a scheme (text or XML)"), "txt", true, vec![SCHEME, REPEAT], |prj, an, a| {
+        let scheme = marking_scheme(prj, a)?;
+        let repeat = a.value("repeat").and_then(serde_json::Value::as_i64).map(|n| u32::try_from(n).map_err(|_| tr_fmt!("Parameter {} has the wrong type", "repeat"))).transpose()?;
+        Ok(Export::Binary(crate::marking::encode(&crate::marking::label_file(prj, an, &scheme, repeat)?, &scheme)?))
+    })
+    .exporter_with(scheme::XLSX, tr_const!("Table to edit in a spreadsheet (Excel), columns by a scheme"), "xlsx", true, table_params(), |prj, an, a| {
+        Ok(Export::Binary(crate::xlsx::write_exact(&[scheme::file(prj, &an.netlist, &an.open, a)?])))
+    })
+    .exporter_with(scheme::CSV, tr_const!("Table to edit in a spreadsheet (CSV), columns by a scheme"), "csv", false, table_params(), text(|prj, an, a| {
+        Ok(crate::tables::csv(&scheme::file(prj, &an.netlist, &an.open, a)?.1))
+    }))
     .exporter_with("device_list", tr_const!("Device list (CSV): tag, ID, description, part"), "csv", false, vec![SYSTEM], text(|prj, _, a| Ok(crate::interchange::device_list_csv(prj, a.str("system").unwrap_or_default()))))
     .exporter_with("dictionary", tr_const!("Translation dictionary (CSV)"), "csv", false, vec![], text(|prj, _, _| Ok(crate::translation::to_csv(prj))))
     .exporter_with("missing_words", tr_const!("Missing words for a translator (CSV)"), "csv", false, vec![missing_words::TARGET, PAGES, WORKING_SECTION], text(|prj, _, a| Ok(missing_words::csv(&missing_words::rows(prj, a)?))))

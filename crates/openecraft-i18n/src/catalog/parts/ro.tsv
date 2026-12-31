@@ -59,18 +59,15 @@ Block ball valves	Robinete cu bilă bloc
 Body	Corp
 Brake motor	Motor cu frână
 Built into the part	Integrat în articol
-Built-in	Încorporat
 Bundled catalogs	Cataloage incluse
 Bunker	Buncăr
 Busbar cover	Capac pentru bare colectoare
-Busbars	Bare colectoare
 C horizontal rails	Șine profil C orizontale
 CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (cu numele de coloane ale exportului), JSON, BMEcat sau EPLAN XML. Articolele cu același număr sunt înlocuite; fișierele lor sunt păstrate.
 Cable / tubing clamp	Fixare cablu / furtun
 Cable / tubing protection	Protecție cablu / furtun
 Cable / tubing tie	Colier cablu / furtun
 Cable clamp rails	Șine de fixare a cablurilor
-Cable ducts	Canale de cablu
 Capacitors	Condensatoare
 Catalog {} exists already. Change it?	Catalogul {} există deja. Îl modificați?
 Catalogs	Cataloage
@@ -282,7 +279,6 @@ Measurement system	Sistem de măsurare
 Measuring connection points	Puncte de conexiune pentru măsurare
 Measuring couplings	Cuplaje de măsurare
 Measuring instruments, test devices	Aparate de măsură, dispozitive de testare
-Mechanics	Mecanică
 Members	Membri
 Metering hopper	Dozator
 Miscellaneous	Diverse
@@ -362,7 +358,6 @@ PV rail connector	Conector de șină fotovoltaică
 Part (source)	Articol (sursă)
 Part (target)	Articol (țintă)
 Part files (documents, images, models, macros)	Fișiere de articol (documente, imagini, modele, macro-uri)
-Part {} exists already	Articolul {} există deja
 Part {} not found	Articolul {} nu a fost găsit
 Parts import failed: {}	Importul articolelor nu a reușit: {}
 Parts per catalog	Articole pe catalog

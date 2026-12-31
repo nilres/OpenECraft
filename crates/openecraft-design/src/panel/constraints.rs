@@ -8,7 +8,7 @@ use crate::issue::{Issue, Severity};
 use crate::model::panel::{Axis, Constraint, ConstraintKind, ConstraintRef};
 use crate::model::Project;
 use crate::parts::Part;
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 
 /// Key of the point every item has: its left top corner on its mounting surface.
 pub const ORIGIN: &str = "origin";
@@ -38,12 +38,107 @@ pub fn point(prj: &Project, e: &Enclosure, item: &PanelItem, key: &str) -> Optio
     Some(face_point(e, item.face, point_on(&prj.parts, item, key)?))
 }
 
-/// [`point`] in the coordinates of the item's face.
+/// [`point`] on the face of the item: x to the right, y down, z away from it.
+pub fn point_on_face(prj: &Project, item: &PanelItem, key: &str) -> Option<[f32; 3]> {
+    point_on(&prj.parts, item, key)
+}
+
+/// [`point_on_face`] with the parts of the project alone.
 pub(super) fn point_on(parts: &[Part], item: &PanelItem, key: &str) -> Option<[f32; 3]> {
-    if key == ORIGIN {
-        return Some([item.x, item.y, item.z]);
+    match key {
+        ORIGIN => Some([item.x, item.y, item.z]),
+        _ => points_of(parts, item).find(|m| m.key == key).map(|m| m.at),
     }
-    pairs::handles(item, item.rail_vertical, parts).into_iter().chain(pairs::receivers(item, parts)).find(|m| m.key == key && m.to.is_none()).map(|m| m.at)
+}
+
+fn points_of(parts: &[Part], item: &PanelItem) -> impl Iterator<Item = pairs::MountPoint> {
+    pairs::handles(item, item.rail_vertical, parts).into_iter().chain(pairs::receivers(item, parts)).filter(|m| m.to.is_none())
+}
+
+/// The points of an item to choose from: their keys and places on its face, of several at one place the first.
+pub fn choices(prj: &Project, item: &PanelItem) -> Vec<(String, [f32; 3])> {
+    let mut out: Vec<(String, [f32; 3])> = Vec::new();
+    for m in points_of(&prj.parts, item) {
+        let at = |o: &[f32; 3]| o.iter().zip(&m.at).all(|(a, b)| (a - b).abs() < TOLERANCE);
+        if !out.iter().any(|(key, place)| *key == m.key || at(place)) {
+            out.push((m.key.into_owned(), m.at));
+        }
+    }
+    out
+}
+
+/// Whether constraints of the kind have a value.
+pub fn measures(kind: ConstraintKind) -> bool {
+    matches!(kind, ConstraintKind::Distance | ConstraintKind::Offset | ConstraintKind::Angle)
+}
+
+/// Whether constraints of the kind can have an axis; [`needs_axis`]: they are nothing without one.
+pub fn takes_axis(kind: ConstraintKind) -> bool {
+    kind == ConstraintKind::Distance || needs_axis(kind)
+}
+
+pub fn needs_axis(kind: ConstraintKind) -> bool {
+    matches!(kind, ConstraintKind::Align | ConstraintKind::Offset)
+}
+
+/// What is to change at a constraint; `None` stays as it is.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Change {
+    pub value: Option<f32>,
+    pub axis: Option<Axis>,
+    pub driving: Option<bool>,
+}
+
+/// Changes a constraint as its kind allows it, or says why not and leaves it.
+pub fn change(c: &mut Constraint, to: Change) -> Result<(), String> {
+    let mut new = c.clone();
+    if let Some(value) = to.value {
+        if !measures(c.kind) {
+            return Err(tr("Only distance, offset and angle have a value").into());
+        }
+        if c.kind == ConstraintKind::Distance && value < 0.0 {
+            return Err(tr("A distance is not negative").into());
+        }
+        new.value = if c.kind == ConstraintKind::Angle { value.rem_euclid(360.0) } else { value };
+    }
+    if to.axis.is_some() {
+        if !takes_axis(c.kind) {
+            return Err(tr("Only align, distance and offset have an axis").into());
+        }
+        new.axis = to.axis;
+    }
+    if new.axis.is_none() && needs_axis(c.kind) {
+        return Err(tr("align and offset need an axis").into());
+    }
+    new.driving = to.driving.unwrap_or(c.driving);
+    *c = new;
+    Ok(())
+}
+
+/// Adds a constraint of `kind` between the points `refs` of the enclosure `ei`; without a value it takes what is
+/// measured now. Gives the constraint with its id.
+pub fn add(prj: &mut Project, ei: usize, kind: ConstraintKind, refs: Vec<ConstraintRef>, to: Change) -> Result<Constraint, String> {
+    let e = prj.layout.enclosures.get(ei).ok_or_else(|| tr("Choose a cabinet first").to_string())?;
+    for r in &refs {
+        let item = e.item(r.item).ok_or_else(|| tr_fmt!("No item {}", r.item))?;
+        point(prj, e, item, &r.point).ok_or_else(|| tr_fmt!("Item {} has no point {}", r.item, r.point))?;
+    }
+    let mut c = Constraint { kind, ..Default::default() };
+    match (kind, refs.as_slice()) {
+        (ConstraintKind::Fix, [r]) => c.at = e.item(r.item).and_then(|i| point(prj, e, i, &r.point)),
+        (ConstraintKind::Fix, _) => return Err(tr("fix takes one item").into()),
+        (_, [a, b]) if a.item == b.item => return Err(tr("A constraint relates two different items").into()),
+        (_, [_, _]) => {}
+        _ => return Err(tr("The constraint needs a second item").into()),
+    }
+    c.refs = refs;
+    change(&mut c, to)?;
+    if measures(kind) && to.value.is_none() {
+        c.value = evaluate(prj, e, &c).map_or(0.0, |f| f.measured);
+    }
+    c.id = prj.new_id();
+    prj.layout.enclosures[ei].constraints.push(c.clone());
+    Ok(c)
 }
 
 /// How an item is turned on its face, degrees; a rail, duct or busbar that runs down is turned by 90,

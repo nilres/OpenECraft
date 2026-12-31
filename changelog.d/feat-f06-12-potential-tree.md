@@ -1,0 +1,1 @@
+- **Potentials as a tree:** the card *Places in the drawing* of the Potentials pane has the signals of a potential below it and lists the nets each name reaches, also through fuses and main contacts, with wire number and connection points; a click shows a net, a button tracks it. The command `list_potential_nets` gives the same.

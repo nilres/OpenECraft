@@ -365,6 +365,7 @@ pub fn copy_settings(prj: &mut Project, page_i: usize, from: u64, to: &BTreeSet<
         s.xref_place = placed(FieldKey::Intr(IntrText::Xref), src.xref_place);
         s.contact_image_offset = src.contact_image_offset.map(|o| place(FieldKey::ContactImage, o));
         s.contact_text = src.contact_text.clone();
+        s.contact_image_style = src.contact_image_style.clone();
         for (i, pp) in src.props.iter().enumerate() {
             if let Some(x) = s.props.iter_mut().filter(|x| x.key == pp.key).nth(rank(&src.props, i)) {
                 let offset = place(FieldKey::Prop(i), pp.offset);

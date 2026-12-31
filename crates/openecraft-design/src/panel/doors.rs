@@ -150,7 +150,7 @@ pub fn set(e: &mut Enclosure, text: &str) -> bool {
 }
 
 /// Gives the door other leaves; its crossings go along with their hinges.
-fn change(e: &mut Enclosure, new: Vec<DoorLeaf>) {
+pub(super) fn change(e: &mut Enclosure, new: Vec<DoorLeaf>) {
     let old = leaves(e);
     e.door_leaves = new;
     crossings::carry(e, &old);

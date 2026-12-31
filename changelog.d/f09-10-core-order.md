@@ -1,0 +1,1 @@
+- **Order of the cores of cables:** *Connections › Wire crossings…* sets whether connections take the cores of a cable in the order of the drawing, of the terminals and devices at the source, or of the pins of the plug at the target; it counts for generated cables and wherever cores are given by rule. On the command line and over MCP: `core_order` of `cable_end_rules` (#2435).

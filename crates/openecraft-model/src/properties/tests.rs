@@ -81,3 +81,60 @@ fn no_channel_of_a_plc_card_walks_the_project_while_its_symbols_are_kept() {
     let _kept = keep_device_symbols(&prj);
     assert_eq!(read(), (plain, 0));
 }
+
+#[test]
+fn shared_properties_are_those_of_every_kind_with_the_value_all_have() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols = vec![
+        SymbolInst { id: 1, sym: "coil".into(), tag: "-K1".into(), ..Default::default() },
+        SymbolInst { id: 2, sym: "term".into(), tag: "-X1".into(), label: "1".into(), ..Default::default() },
+    ];
+    let def = |key: &str, class| PropDef { key: key.into(), name: key.into(), class, ..Default::default() };
+    define(&mut prj, def("user.bay", ObjectClass::Function)).unwrap();
+    define(&mut prj, def("user.clamp", ObjectClass::Terminal)).unwrap();
+    let objects = [Object::Function(1), Object::Function(2)];
+    let value = |prj: &Project, key: &str| shared(prj, &objects).into_iter().find(|s| s.key == key).map(|s| s.value);
+    assert_eq!(value(&prj, "user.bay"), Some(Some(String::new())), "none has one yet");
+    assert_eq!(value(&prj, "user.clamp"), None, "only terminals have it");
+    assert_eq!(value(&prj, "function.label"), None, "it names one of them");
+    set(&mut prj, &objects[0], "user.bay", "B1").unwrap();
+    assert_eq!(value(&prj, "user.bay"), Some(None), "it differs");
+    set(&mut prj, &objects[1], "user.bay", "B1").unwrap();
+    assert_eq!(value(&prj, "user.bay"), Some(Some("B1".into())));
+    assert!(shared(&prj, &[]).is_empty());
+}
+
+/// As typing the cores: renamed ones keep their pairs by their places, another number of cores has none.
+#[test]
+fn another_number_of_cores_has_no_pairs() {
+    let mut prj = Project::default();
+    prj.cables.push(crate::model::Cable { tag: "-W1".into(), cores: "WH BN GN YE".into(), core_pairs: "1 1 2 2".into(), ..Default::default() });
+    let cable = Object::Cable("-W1".into());
+    set(&mut prj, &cable, "cable.cores", "1 2 3 4").unwrap();
+    assert_eq!(prj.cables[0].core_pairs, "1 1 2 2");
+    set(&mut prj, &cable, "cable.cores", "1 2 3").unwrap();
+    assert_eq!((prj.cables[0].cores.as_str(), prj.cables[0].core_pairs.as_str()), ("1 2 3", ""));
+}
+
+/// The data of the bus ports a function shows can be written beside it (F10.3).
+#[test]
+fn a_function_has_the_data_of_the_bus_ports_it_shows() {
+    use crate::model::devdesc::BusKind;
+    use crate::model::plc_hw::{BusPort, BusSystem, PortNet, Station};
+    use crate::model::{Page, SymbolInst};
+    let mut prj = Project { pages: vec![Page::default()].into(), ..Default::default() };
+    for (id, sym, tag, pin) in [(11, "coil", "-T1", "A1"), (12, "no", "-T1", "X1 P2"), (13, "no", "-T1", "13"), (14, "coil", "-A0", "A1")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), pins: vec![pin.into()], ..Default::default() });
+    }
+    prj.plc.networks.push(BusSystem { id: 1, name: "PN".into(), kind: BusKind::Profinet, ..Default::default() });
+    let port = |id: u64, name: &str, address: &str| BusPort { id, device: "-T1".into(), name: name.into(), kind: BusKind::Profinet, bus: 1, address: address.into(), net: PortNet { subnet_mask: "255.255.255.0".into(), ..Default::default() }, ..Default::default() };
+    prj.plc.ports = vec![port(2, "X1 P1", "10.0.0.1"), port(3, "X1 P2", "10.0.0.2")];
+    prj.plc.stations.push(Station { id: 4, name: "CPU".into(), tag: "-A0".into(), bus: 1, address: "10.0.0.9".into(), ..Default::default() });
+    let of = |id: u64, key: &str| get(&prj, &Object::Function(id), key);
+    assert_eq!(of(11, "function.bus_address"), "10.0.0.1; 10.0.0.2", "a main function that names no port shows all");
+    assert_eq!((of(11, "function.bus_network").as_str(), of(11, "function.bus_subnet_mask").as_str()), ("PN", "255.255.255.0"), "each value once");
+    assert_eq!(of(12, "function.bus_address"), "10.0.0.2");
+    assert_eq!(of(12, "function.bus_system"), BusKind::Profinet.title());
+    assert_eq!(of(13, "function.bus_address"), "", "a contact that is no port shows none");
+    assert_eq!((of(14, "function.bus_address").as_str(), of(14, "function.bus_network").as_str()), ("10.0.0.9", "PN"));
+}

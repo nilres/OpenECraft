@@ -1,13 +1,13 @@
 use openecraft_core::shortcircuit::*;
 // uses of the module
 use openecraft_core::electrical::{circuits, Circuit};
+use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::*;
 use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_core::parts::FnKind;
 use openecraft_core::protection::Protection;
 use openecraft_core::parts::Part;
 use openecraft_core::analysis::Analysis;
-use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::testkit::Kit;
 
 /// L1 → -F1 → cable -W1 (one core) → heater -E1.

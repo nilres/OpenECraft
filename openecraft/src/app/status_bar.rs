@@ -181,7 +181,12 @@ impl App {
                     ui.separator();
                 }
                 if self.assistant.programs.is_running() {
-                    ui.label(RichText::new(tr("Program of the AI agent")).small()).on_hover_text(tr("An AI agent runs a program on a copy of the project; you can go on working. What it changes joins your edits as one undo step when it ends."));
+                    let (title, tip) = if self.assistant.programs.runs_for_user() {
+                        (tr("Script"), tr("The script runs on a copy of the project; you can go on working. What it changes joins your edits as one undo step when it ends."))
+                    } else {
+                        (tr("Program of the AI agent"), tr("An AI agent runs a program on a copy of the project; you can go on working. What it changes joins your edits as one undo step when it ends."))
+                    };
+                    ui.label(RichText::new(title).small()).on_hover_text(tip);
                     let paused = self.assistant.programs.is_paused();
                     if paused {
                         ui.label(RichText::new(tr("Paused")).small().weak());

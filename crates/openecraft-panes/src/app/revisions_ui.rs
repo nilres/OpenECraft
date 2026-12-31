@@ -8,7 +8,8 @@ use crate::session::Session;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::model::revision_style::MarkerLook;
 use openecraft_core::model::checks::CheckScheme;
-use openecraft_core::revision::{self, Status};
+use openecraft_core::model::{Page, Project};
+use openecraft_core::revision::{self, pages::Completion, Status};
 use openecraft_core::signoff::{self, Weak, SHOWN};
 use openecraft_jobs::{Handle, Outcome, Runner};
 use egui::{Color32, RichText};
@@ -37,7 +38,17 @@ pub struct RevisionsUi {
     pub outside: Outside,
     /// The revision (index) to delete once confirmed.
     pub deleting: Option<usize>,
+    /// What draft pages are completed with.
+    pub page_description: String,
+    pub page_reason: String,
+    /// Why pages were deleted.
+    pub deleted_reason: String,
+    /// The released revisions to merge (the first and the last) and the name of the merged one.
+    pub merge_from: String,
+    pub merge_to: String,
+    pub merge_name: String,
 }
+
 
 /// The fields of a revision being corrected in the pane.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -90,6 +101,14 @@ pub enum Step {
     Edit(RevisionEdit),
     /// Deletes the revision (index), a released one too.
     Delete(usize),
+    /// Shows the watermark on draft pages, or not.
+    Drafts(bool),
+    /// Completes the pages (ids) with the description and the reason of the form.
+    CompletePages(Vec<u64>),
+    /// Gives the pages (ids) deleted since the last release the reason of the form.
+    ExplainDeleted(Vec<u64>),
+    /// Merges the released revisions of the merge form into one.
+    Merge,
 }
 
 /// What the pane asks of the app after drawing.
@@ -125,6 +144,8 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
         let locked = session.prj.pages.iter().filter(|p| p.locked).count();
         let open_rev = revision::open_revision(&session.prj);
         let mut marking = None;
+        let mut drafts = None;
+        let (mut pages_gone, mut merged) = (None, None);
         let mut edited = None;
         let mut look = None;
         ui.scope(|ui| {
@@ -320,6 +341,9 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                         out.overview = icons::text_button(ui, Icon::Report, tr("Revision overview")).clicked();
                     });
                     marking = marking_choice(&session.prj, ui);
+                    drafts = draft_pages(session, &mut *st, ui, &mut out);
+                    pages_gone = deleted_pages(&session.prj, &mut *st, ui);
+                    merged = merge_form(&session.prj, &mut *st, ui);
                     look = marker_look(&session.prj.revision_marking.marker, ui);
                     for pc in &session.analysis.changes {
                         let title = match pc.page {
@@ -369,6 +393,9 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
             steps.push(Step::LockAll(l));
         }
         steps.extend(marking);
+        steps.extend(drafts);
+        steps.extend(pages_gone);
+        steps.extend(merged);
         for s in steps {
             if let Some(notice) = revisions_step(session, st, user, s) {
                 out.notice = Some(notice);
@@ -556,6 +583,42 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
                 tr_fmt!("Revision {} deleted", name)
             }))
         }
+        Step::Drafts(shown) => super::edit_copy(session, "set_revision_marking", |prj| {
+            prj.revision_marking.drafts = shown;
+            Ok(())
+        })
+        .err()
+        .map(Err),
+        Step::CompletePages(ids) => {
+            let with = Completion { description: st.page_description.clone(), reason: st.page_reason.clone(), date: openecraft_ui::io::today(), user: user.to_string() };
+            let mut index = String::new();
+            let result = super::edit_copy(session, "complete_pages", |prj| revision::pages::complete(prj, &ids, &with).map(|i| index = i));
+            Some(result.map(|_| {
+                st.page_description.clear();
+                st.page_reason.clear();
+                tr_fmt!("Pages completed for revision {}: {}", index, ids.len())
+            }))
+        }
+        Step::ExplainDeleted(ids) => {
+            let result = super::edit_copy(session, "explain_deleted_pages", |prj| revision::deleted::explain(prj, &ids, &st.deleted_reason, &openecraft_ui::io::today(), user));
+            Some(result.map(|_| {
+                st.deleted_reason.clear();
+                tr_fmt!("Reason kept for {} deleted pages", ids.len())
+            }))
+        }
+        Step::Merge => {
+            let mut name = String::new();
+            let result = super::edit_copy(session, "merge_revisions", |prj| {
+                revision::merge::merge(prj, &st.merge_from, &st.merge_to, &st.merge_name, "", &openecraft_ui::io::today(), user).map(|n| name = n)
+            });
+            Some(result.map(|_| {
+                (st.merge_from, st.merge_to, st.merge_name) = Default::default();
+                // The form suggests the index after the revisions left.
+                st.name.clear();
+                st.warned.clear();
+                tr_fmt!("Revisions merged into {}", name)
+            }))
+        }
         Step::Since(name) => super::edit_copy(session, "set_revision_marking", |prj| {
             prj.revision_marking.since = name;
             Ok(())
@@ -721,6 +784,110 @@ fn revision_edit_row(prj: &openecraft_core::model::Project, ui: &mut egui::Ui, e
             }
         });
     }
+}
+
+/// The pages changed since the last release that are not completed: the switch of their watermark, and the description
+/// and the reason they are completed with.
+fn draft_pages(session: &Session, st: &mut RevisionsUi, ui: &mut egui::Ui, out: &mut RevisionsOut) -> Option<Step> {
+    let mut step = None;
+    let mut shown = session.prj.revision_marking.drafts;
+    if ui.checkbox(&mut shown, tr("Watermark on draft pages")).on_hover_text(tr("Pages changed since the last released revision show DRAFT until they are completed, on screen and in the exports")).changed() {
+        step = Some(Step::Drafts(shown));
+    }
+    let drafts = &session.analysis.drafts;
+    if drafts.is_empty() {
+        return step;
+    }
+    let pages: Vec<(usize, &Page)> = session.prj.pages.iter().enumerate().filter(|(_, p)| drafts.contains(&p.id)).collect();
+    egui::CollapsingHeader::new(tr_fmt!("Draft pages ({})", pages.len())).id_salt("draft_pages").show(ui, |ui| {
+        egui::Grid::new("complete_pages").num_columns(2).show(ui, |ui| {
+            ui.label(tr("Description"));
+            ui.text_edit_singleline(&mut st.page_description);
+            ui.end_row();
+            ui.label(tr("Reason for the change"));
+            ui.text_edit_singleline(&mut st.page_reason);
+            ui.end_row();
+        });
+        let ready = !(st.page_description.trim().is_empty() && st.page_reason.trim().is_empty());
+        if ui.add_enabled(ready, egui::Button::new(tr("Complete all draft pages"))).clicked() {
+            step = Some(Step::CompletePages(pages.iter().map(|(_, p)| p.id).collect()));
+        }
+        for (i, page) in &pages {
+            ui.horizontal_wrapped(|ui| {
+                if ui.link(session.prj.page_full_name(page)).clicked() {
+                    out.jump = Some((*i, 0));
+                }
+                if ui.add_enabled(ready, egui::Button::new(tr("Complete page"))).clicked() {
+                    step = Some(Step::CompletePages(vec![page.id]));
+                }
+            });
+        }
+    });
+    step
+}
+
+/// The pages deleted since the last release, with their reason or the field for it, and those of the revisions before.
+fn deleted_pages(prj: &Project, st: &mut RevisionsUi, ui: &mut egui::Ui) -> Option<Step> {
+    let pages = revision::deleted::all(prj);
+    if pages.is_empty() {
+        return None;
+    }
+    let mut step = None;
+    egui::CollapsingHeader::new(tr_fmt!("Deleted pages ({})", pages.len())).id_salt("deleted_pages").show(ui, |ui| {
+        let open: Vec<u64> = revision::deleted::pending(prj).iter().filter(|d| d.reason.is_empty()).map(|d| d.page).collect();
+        if !open.is_empty() {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(tr("Reason for deleting"));
+                ui.text_edit_singleline(&mut st.deleted_reason);
+                if ui.add_enabled(!st.deleted_reason.trim().is_empty(), egui::Button::new(tr_fmt!("Keep for {} pages without a reason", open.len()))).clicked() {
+                    step = Some(Step::ExplainDeleted(open));
+                }
+            });
+        }
+        egui::Grid::new("deleted_pages_list").striped(true).num_columns(5).show(ui, |ui| {
+            for h in [tr("Index"), tr("Page"), tr("Description"), tr("Reason"), tr("Date")] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for d in &pages {
+                for text in [&d.index, &d.name, &d.description, &d.reason, &d.date] {
+                    ui.label(text);
+                }
+                ui.end_row();
+            }
+        });
+    });
+    step
+}
+
+/// The released revisions to merge into one.
+fn merge_form(prj: &Project, st: &mut RevisionsUi, ui: &mut egui::Ui) -> Option<Step> {
+    let released: Vec<&str> = prj.revisions.iter().filter(|r| r.state == revision::State::Released).map(|r| r.name.as_str()).collect();
+    if released.len() < 2 {
+        return None;
+    }
+    let mut step = None;
+    egui::CollapsingHeader::new(tr("Merge revisions")).id_salt("merge_revisions").show(ui, |ui| {
+        ui.weak(tr("Released revisions that follow each other become one with the state of the last; the states between are lost."));
+        ui.horizontal_wrapped(|ui| {
+            for (id, label, value) in [("merge_from", tr("First revision"), &mut st.merge_from), ("merge_to", tr("Last revision"), &mut st.merge_to)] {
+                ui.label(label);
+                egui::ComboBox::from_id_salt(id).selected_text(value.as_str()).show_ui(ui, |ui| {
+                    for name in &released {
+                        ui.selectable_value(value, name.to_string(), *name);
+                    }
+                });
+            }
+            ui.label(tr("Name"));
+            ui.add(egui::TextEdit::singleline(&mut st.merge_name).hint_text(st.merge_to.as_str()).desired_width(80.0));
+            let at = |name: &str| released.iter().position(|r| *r == name);
+            let ready = at(&st.merge_from).zip(at(&st.merge_to)).is_some_and(|(a, b)| a < b);
+            if ui.add_enabled(ready, egui::Button::new(tr("Merge"))).clicked() {
+                step = Some(Step::Merge);
+            }
+        });
+    });
+    step
 }
 
 /// The look of the revision triangles: shown, own colour, size; the look as changed.

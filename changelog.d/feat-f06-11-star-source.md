@@ -1,0 +1,1 @@
+- **Source of a star per interruption point:** an interruption point can be made the source of the star of its name (*Source of the star* in the *Display* tab, property `function.interruption_star`): it refers to all other points of the name and they refer to it, while the other names keep the mode of the project. `list_interruption_points` gives `star_source`.

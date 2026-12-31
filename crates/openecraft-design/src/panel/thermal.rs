@@ -137,9 +137,24 @@ pub fn plume_rise(it: &PanelItem, loss: f32) -> f32 {
     (AIR_SHARE * loss / (SURFACE_H * surface)).min(PLUME_MAX)
 }
 
-/// Power loss of the devices in an enclosure (W) by tag, of those with data.
+/// Power loss of the devices in an enclosure (W) by tag, of those with data, each switched on: the air beside a
+/// device is as hot as while it runs, so its simultaneity factor only counts in the mean temperature.
 fn losses<'a>(prj: &'a Project, e: &'a Enclosure) -> std::collections::BTreeMap<&'a str, f32> {
     climate::placed_losses(prj, e).into_iter().filter_map(|d| Some((d.tag, d.loss?.0))).collect()
+}
+
+fn area(i: &PanelItem) -> f32 {
+    (i.w * i.h).max(1.0)
+}
+
+/// The size of all placements of each device: one placed several times (a strip and some of its terminals) gives off
+/// its heat once, shared by the size of the placements.
+fn placed_areas(e: &Enclosure) -> std::collections::BTreeMap<&str, f32> {
+    let mut areas = std::collections::BTreeMap::new();
+    for i in e.items.iter().filter(|i| i.kind == ItemKind::Device) {
+        *areas.entry(i.tag.as_str()).or_default() += area(i);
+    }
+    areas
 }
 
 /// Heat map of the mounting plate of an enclosure.
@@ -152,13 +167,7 @@ pub fn heat_map(prj: &Project, e: &Enclosure) -> HeatMap {
     let k = prj.layout.checks.stratification.clamp(1.0, 2.0);
     let (pw, ph) = e.plate_size();
     let forced = if result.cooling == Cooling::None { 1.0 } else { FORCED };
-    // A device placed several times (a strip and some of its terminals) gives off its heat once,
-    // shared by the size of the placements.
-    let area = |i: &PanelItem| (i.w * i.h).max(1.0);
-    let mut areas = std::collections::BTreeMap::<&str, f32>::new();
-    for i in e.items.iter().filter(|i| i.kind == ItemKind::Device) {
-        *areas.entry(i.tag.as_str()).or_default() += area(i);
-    }
+    let areas = placed_areas(e);
     let sources: Vec<Source> = e
         .items
         .iter()
@@ -267,6 +276,107 @@ pub fn device_temperatures(prj: &Project, e: &Enclosure, map: &HeatMap) -> Vec<D
             DeviceTemperature { id: i.id, tag: i.tag.clone(), temperature, limit, loss: losses.get(i.tag.as_str()).copied() }
         })
         .collect()
+}
+
+/// Least warming of the enclosure by its devices from which unequal halves matter, K.
+pub const BALANCE_RISE: f32 = 1.0;
+
+/// Power loss of the upper and the lower half of an enclosure. A half that gives off much more than the other makes a
+/// hot spot.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Balance {
+    /// Power loss of the devices in each half, with their simultaneity factors, W.
+    pub upper: f32,
+    pub lower: f32,
+    /// Devices without power loss data, in neither half.
+    pub without_data: Vec<String>,
+    /// Devices whose simultaneity factor is no number from 0 to 1; they count with their whole loss.
+    pub bad_factors: Vec<String>,
+    /// Extra loss of the climate settings, which has no place, W.
+    pub without_place: f32,
+    /// How much the loss of both halves warms the enclosure without cooling, K.
+    pub rise: f32,
+    /// Items with at least half their loss in the half that has more.
+    pub items: Vec<u64>,
+}
+
+/// Result of [`Balance::state`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BalanceState {
+    Even,
+    Unequal,
+    /// Unequal, but the loss is too small to warm the enclosure ([`BALANCE_RISE`]).
+    Negligible,
+    /// Even as far as known, but some of the power loss is unknown or has no place, or there is none at all.
+    NotVerified,
+    /// The limit is 0.
+    NotChecked,
+}
+
+impl BalanceState {
+    pub fn key(self) -> &'static str {
+        match self {
+            BalanceState::Even => "even",
+            BalanceState::Unequal => "unequal",
+            BalanceState::Negligible => "negligible",
+            BalanceState::NotVerified => "not_verified",
+            BalanceState::NotChecked => "not_checked",
+        }
+    }
+}
+
+impl Balance {
+    /// Difference of the halves in % of their sum; `None` without any power loss.
+    pub fn difference(&self) -> Option<f32> {
+        let sum = self.upper + self.lower;
+        (sum > 0.0).then(|| (self.upper - self.lower).abs() / sum * 100.0)
+    }
+
+    /// The state against a limit in % ([`super::PanelRules::loss_difference`]).
+    pub fn state(&self, limit: f32) -> BalanceState {
+        let known = self.without_data.is_empty() && self.bad_factors.is_empty() && self.without_place <= 0.0;
+        match self.difference() {
+            _ if limit <= 0.0 => BalanceState::NotChecked,
+            Some(d) if d >= limit && self.rise >= BALANCE_RISE => BalanceState::Unequal,
+            Some(d) if known => if d >= limit { BalanceState::Negligible } else { BalanceState::Even },
+            _ => BalanceState::NotVerified,
+        }
+    }
+}
+
+/// Power loss of the halves of an enclosure, of the devices on all its faces; one across the middle counts in both by
+/// its height. `None` for a room and an open mounting assembly, which hold no air.
+pub fn balance(prj: &Project, e: &Enclosure) -> Option<Balance> {
+    if e.is_room() || e.is_assembly() || e.height <= 0.0 {
+        return None;
+    }
+    let mut out = Balance { upper: 0.0, lower: 0.0, without_data: Vec::new(), bad_factors: Vec::new(), without_place: e.climate.extra_loss.max(0.0), rise: 0.0, items: Vec::new() };
+    let mut losses = std::collections::BTreeMap::new();
+    for d in climate::placed_losses(prj, e) {
+        if d.simultaneity.is_err() {
+            out.bad_factors.push(d.tag.to_string());
+        }
+        match d.reduced() {
+            Some(l) => {
+                losses.insert(d.tag, l);
+            }
+            None => out.without_data.push(d.tag.to_string()),
+        }
+    }
+    let areas = placed_areas(e);
+    let mut placed = Vec::new();
+    for i in e.items.iter().filter(|i| i.kind == ItemKind::Device) {
+        let Some(loss) = losses.get(i.tag.as_str()).map(|l| l * area(i) / areas[i.tag.as_str()]).filter(|l| *l > 0.0) else { continue };
+        let (min, max) = super::item_box(e, i);
+        let above = ((e.height / 2.0 - min[1]) / (max[1] - min[1]).max(0.001)).clamp(0.0, 1.0);
+        out.upper += loss * above;
+        out.lower += loss * (1.0 - above);
+        placed.push((i.id, above));
+    }
+    out.rise = climate::rise_without_cooling(e, out.upper + out.lower);
+    let up = out.upper > out.lower;
+    out.items = placed.into_iter().filter(|(_, above)| if up { *above >= 0.5 } else { *above <= 0.5 }).map(|(id, _)| id).collect();
+    Some(out)
 }
 
 #[cfg(test)]

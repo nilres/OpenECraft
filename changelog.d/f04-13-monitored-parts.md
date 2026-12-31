@@ -1,0 +1,1 @@
+- **Monitored parts:** a project can have a list of the parts it is meant to use. The pane *Monitored parts* (tab *Devices*) shows how many of each are allowed, used and left, and which parts are used without being on the list; a check names the parts used too often. For scripts: `list_monitored_parts`, `set_monitored_part` and `remove_monitored_part`.

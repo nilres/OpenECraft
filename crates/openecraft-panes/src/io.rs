@@ -69,12 +69,16 @@ pub enum Purpose {
     DeviceDescription,
     /// Structure template (JSON) to apply to the project.
     StructureTemplate,
+    /// A CNC machine with its tools (JSON) for the machining of the panel layout.
+    CncMachine,
     /// A file to embed as a document page.
     Document,
     /// A bitmap to place on a page.
     Image,
     /// A DXF or DWG drawing to place on a page.
     InsertDrawing,
+    /// A DXF or DWG drawing whose outline is the shape of a cutout of the panel layout (its item id).
+    CutoutOutline(u64),
     /// A bitmap for the selected image element of a title block or report form.
     FormImage,
     /// The fallback image of the part picture selected in the symbol editor.
@@ -93,8 +97,12 @@ pub enum Purpose {
     PdfComments,
     /// Pre-planning segments and devices (CSV, Excel).
     Preplanning,
+    /// Entries of the list of monitored parts (CSV, Excel): added to it, or (`true`) in its place.
+    MonitoredParts(bool),
     /// Check scheme (JSON): checks switched off and message levels.
     CheckScheme,
+    /// Filter schemes (JSON) of the navigators.
+    FilterSchemes,
     /// Settings scheme (JSON) of a project.
     SettingsScheme,
     /// Plot style table (.ctb, .stb) of AutoCAD.
@@ -145,16 +153,19 @@ impl FileKind for Purpose {
             Purpose::ChangeRequests => (tr("Change requests (CSV, JSON)"), &["csv", "json", "txt"]),
             Purpose::PdfComments => (tr("PDF with comments"), &["pdf"]),
             Purpose::Preplanning => (tr("Pre-planning (CSV, Excel)"), &["csv", "xlsx", "txt"]),
+            Purpose::MonitoredParts(_) => (tr("Monitored parts (CSV, Excel)"), &["csv", "xlsx", "txt"]),
             Purpose::CheckScheme => (tr("Check scheme (JSON)"), &["json"]),
+            Purpose::FilterSchemes => (tr("Filter schemes (JSON)"), &["json"]),
             Purpose::SettingsScheme => (tr("Settings scheme (JSON)"), &["json"]),
             Purpose::PlotStyles => (tr("Plot style table (CTB, STB)"), &["ctb", "stb"]),
             Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)"), &["csv", "json", "xml", "txt", "edz", "zip"]),
             Purpose::Model(kind) => kind.filter(),
             Purpose::Macros => (tr("Macros (JSON, EMA, EDZ)"), &["json", "ema", "ems", "edz"]),
-            Purpose::PlcTable => ("PLC symbol table (CSV)", &["csv", "txt"]),
+            Purpose::PlcTable => ("PLC assignment list (CSV, SDF)", &["csv", "txt", "sdf"]),
             Purpose::Symbols => (tr("Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)"), &["json", "ema", "ems", "edz", "kicad_sym", "esl", "epj", "dxf", "dwg"]),
             Purpose::Forms => (tr("Title blocks and report schemes (JSON, DXF, DWG, SVG)"), &["json", "dxf", "dwg", "svg"]),
             Purpose::StructureTemplate => (tr("OpenECraft structure template (JSON)"), &["json"]),
+            Purpose::CncMachine => (tr("CNC machine (JSON)"), &["json"]),
             Purpose::PageTemplates => (tr("OpenECraft page templates (JSON)"), &["json"]),
             Purpose::RuleSets => (tr("OpenECraft rule sets (JSON)"), &["json"]),
             Purpose::PropertyLibrary => (tr("OpenECraft property library (JSON)"), &["json"]),
@@ -166,7 +177,7 @@ impl FileKind for Purpose {
             // The importers of plugins read further files.
             Purpose::ImportProject => (tr("Project of another program"), &["epr", "epj", "*"]),
             Purpose::ImportInto => (tr("File of another system (device list)"), &["csv", "xlsx", "json", "net", "FCStd", "fcstd", "*"]),
-            Purpose::Drawing | Purpose::InsertDrawing | Purpose::RefDrawing(_) => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
+            Purpose::Drawing | Purpose::InsertDrawing | Purpose::RefDrawing(_) | Purpose::CutoutOutline(_) => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
             Purpose::KicadBoard => (tr("KiCad netlist"), &["net"]),
             Purpose::FloorPlan(_) => (tr("Floor plan (PDF, PNG, JPEG, TIFF)"), &["pdf", "png", "jpg", "jpeg", "tif", "tiff", "gif", "webp", "bmp"]),
             Purpose::Aml => ("AutomationML", &["aml", "xml"]),

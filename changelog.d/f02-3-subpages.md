@@ -1,0 +1,1 @@
+- **Names of sub-pages:** the project says how sub-pages are named: `3.a`, `3.A`, `3.1` or no sub-pages (*Structure management › Sub-pages*, `set_subpages`). A change renames the sub-pages there are in one undo step, without moving a page. New command `add_subpage` ([#1239](https://github.com/nilres/OpenECraft/issues/1239)).

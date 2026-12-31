@@ -1,12 +1,20 @@
 use openecraft_core::ops::ClipExt;
 use openecraft_core::macro_boxes::*;
 // uses of the module
-use openecraft_core::geom::p;
-use openecraft_core::macros::{Macro, MacroExt, MacroLibrary};
-use openecraft_core::model::Project;
-use openecraft_core::ops::{self, Clip};
-
-
+use openecraft_core::geom::p;
+
+use openecraft_core::macro_class::MacroClassExt;
+use openecraft_core::macros::{Macro, MacroData, MacroExt, MacroLibrary};
+
+use openecraft_core::model::macro_box::MacroUpdateScheme;
+use openecraft_core::model::Project;
+
+use openecraft_core::ops::{self, Clip};
+
+
+
+
+
 use std::collections::{BTreeMap, BTreeSet};
 use openecraft_core::macros::from_selection;
 use openecraft_core::sample::demo_project;
@@ -128,6 +136,31 @@ fn renamed_devices_keep_their_tags_when_updated() {
 }
 
 #[test]
+fn functions_placed_with_their_tags_stay_on_the_device_when_updated() {
+    let (mut prj, mut lib) = setup();
+    let pi = prj.pages.len() - 1;
+    // The coil: a second main function of its device.
+    let (src, coil) = prj.pages.iter().enumerate().find_map(|(i, pg)| Some((i, pg.symbols.iter().find(|s| s.tag == "-K1" && s.sym == "coil")?.id))).unwrap();
+    let m = from_selection(&prj.pages[src], &[coil].into(), "Coil");
+    lib.upsert(m.clone());
+    let tag = m.clip.symbols[0].tag.clone();
+    let clip = m.placed(&prj, &BTreeMap::new()).unwrap().clip;
+    let ids = openecraft_core::ops::paste_as(&mut prj, pi, &clip, p(50.0, 50.0), openecraft_core::ops::PasteTags::Keep).items;
+    record(&mut prj, pi, &m, &BTreeMap::new(), &ids);
+    let drawn = |prj: &Project| {
+        let b = prj.pages[pi].macro_boxes.last().unwrap();
+        prj.pages[pi].symbols.iter().filter(|s| b.items.contains(&s.id)).map(|s| (s.tag.clone(), s.auxiliary)).collect::<Vec<_>>()
+    };
+    let before = drawn(&prj);
+    assert!(before.contains(&(tag, true)), "joined as an auxiliary function: {before:?}");
+    let mut changed = m.clone();
+    changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+    lib.upsert(changed);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    assert_eq!(drawn(&prj), before);
+}
+
+#[test]
 fn updates_keep_the_content_in_place() {
     // A box of a single symbol: its drawing reaches beyond its insertion point.
     let mut prj = demo_project();
@@ -239,6 +272,104 @@ fn a_cable_core_follows_the_symbols_of_an_updated_box() {
     let new = prj.pages[pi].symbols.iter().find(|s| items.contains(&s.id) && !s.tag.is_empty()).unwrap().id;
     assert_ne!(new, sym);
     assert_eq!(prj.cable(&tag).unwrap().core_row(&core).unwrap().connection, Some(ConnectionKey::new((new, 0), (other, 1))));
+}
+
+/// The items of an updated box stay in the group and in the section of the option the box was in, new ones with them.
+#[test]
+fn an_updated_box_stays_in_its_group_and_its_option() {
+    use openecraft_core::{item_groups, options};
+    use openecraft_core::model::TextItem;
+    let (prj, lib) = setup();
+    let m = lib.get("Unit").unwrap().clone();
+    let newer = |grouped: bool| {
+        let mut m = m.clone();
+        m.clip.texts.push(TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+        if grouped {
+            m.clip.groups = vec![openecraft_core::model::page_groups::Group { items: [1, m.clip.symbols[0].id].into(), groups: Vec::new() }];
+        }
+        MacroLibrary { macros: vec![m] }
+    };
+    for (outside, grouped) in [(true, false), (true, true), (false, false), (false, true)] {
+        let (mut prj, pi) = (prj.clone(), prj.pages.len() - 1);
+        let ids = place(&mut prj, pi, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
+        let text = prj.new_id();
+        prj.pages[pi].texts.push(TextItem { id: text, text: "beside".into(), ..Default::default() });
+        let mut sel = ids.clone();
+        if outside {
+            sel.insert(text);
+        }
+        item_groups::group(&mut prj.pages[pi], &sel).unwrap();
+        options::define(&mut prj, "Heater", "", "").unwrap();
+        options::assign_to_section(&mut prj, "Heater", "Power", &ids.iter().copied().collect::<Vec<_>>()).unwrap();
+        assert_eq!(update(&mut prj, &newer(grouped)).updated, 1);
+        let pg = &prj.pages[pi];
+        let items: BTreeSet<u64> = pg.macro_boxes[0].items.iter().copied().collect();
+        assert_eq!(items.len(), 3);
+        assert_eq!(pg.groups.len(), 1, "{outside} {grouped}: {:?}", pg.groups);
+        let all = pg.groups[0].all();
+        assert_eq!(all.contains(&text), outside);
+        assert!(all.iter().all(|id| *id == text || items.contains(id)), "{all:?}");
+        if outside || !grouped {
+            assert!(all.is_superset(&items), "{outside} {grouped}: {all:?} of {items:?}");
+        }
+        assert_eq!(pg.groups[0].groups.len(), usize::from(outside && grouped));
+        let o = prj.model_options.get("Heater").unwrap();
+        assert_eq!((&o.members, &o.sections["Power"]), (&items, &items));
+        let mut off = prj.clone();
+        options::set_active(&mut off, "Heater", false).unwrap();
+        assert!(off.pages[pi].symbols.is_empty() && off.pages[pi].texts.len() == 1);
+    }
+}
+
+/// Regression: the devices of a box keep their ids and the properties set for them when the tags of the macro are free, and
+/// what names them by id (loops, groups, a cable core, a terminal strip) still names them.
+#[test]
+fn the_devices_of_an_updated_box_keep_their_ids_and_what_names_them() {
+    use openecraft_core::model::connection::ConnectionKey;
+    use openecraft_core::model::{electrofluid, process, Cable, SymbolInst, TextItem};
+    use openecraft_core::properties::{set, Object};
+    let mut prj = Project { next_id: 1000, ..Default::default() };
+    let sym = |id: u64, sym: &str, tag: &str, x: f32| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(x, 20.0), ..Default::default() };
+    prj.pages[0].symbols = vec![sym(900, "coil", "-K1", 20.0), sym(901, "coil", "-K2", 60.0), sym(902, "terminal", "-X1", 100.0), sym(903, "coil", "-K9", 200.0)];
+    let mut m = from_selection(&prj.pages[0], &BTreeSet::from([900, 901, 902]), "Unit");
+    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let ids = place(&mut prj, 0, &m, &BTreeMap::new(), p(20.0, 100.0)).unwrap();
+    ops::delete(&mut prj.pages[0], &BTreeSet::from([900, 901, 902]));
+    prj.sync_device_ids();
+    let tags: Vec<String> = prj.pages[0].symbols.iter().filter(|s| ids.contains(&s.id)).map(|s| s.tag.clone()).collect();
+    let [first, second, strip] = &tags[..] else { panic!("{tags:?}") };
+    assert!(tags.iter().all(|t| !["-K1", "-K2"].contains(&t.as_str())), "{tags:?}");
+    set(&mut prj, &Object::Device(first.clone()), "device.rated_power", "5.5 kW").unwrap();
+    set(&mut prj, &Object::Device(second.clone()), "device.material_owner", first).unwrap();
+    set(&mut prj, &Object::Device(strip.clone()), "device.material_owner", second).unwrap();
+    prj.pct_loops.push(process::PctLoop { name: "101".into(), devices: vec![first.as_str().into(), strip.as_str().into()], ..Default::default() });
+    prj.fluid.groups.push(electrofluid::DeviceGroup { tag: "-QM1".into(), members: vec![second.as_str().into()], ..Default::default() });
+    let symbol = |prj: &Project, tag: &str| prj.pages[0].symbols.iter().find(|s| s.tag == tag).unwrap().id;
+    let row = prj.new_id();
+    let mut cable = Cable { id: 2000, tag: "-W1".into(), cores: "1".into(), ..Default::default() };
+    cable.core_row_mut("1", || row).unwrap().connection = Some(ConnectionKey::new((symbol(&prj, second), 0), (symbol(&prj, strip), 0)));
+    prj.cables.push(cable);
+    prj.sync_device_ids();
+    prj.format = prj.file_format();
+    let stored = |prj: &Project| serde_json::from_str::<serde_json::Value>(&prj.to_json()).unwrap();
+    let before = prj.clone();
+    m.clip.texts.push(TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+    lib.upsert(m);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    for tag in &tags {
+        assert_eq!((prj.device_id(tag), prj.pages[0].symbols.iter().filter(|s| s.tag == *tag).count()), (before.device_id(tag), 1), "{tag}");
+        for key in ["device.rated_power", "device.material_owner"] {
+            assert_eq!(prj.device_own(tag, key), before.device_own(tag, key), "{tag} {key}");
+        }
+        assert_eq!(prj.pages[0].symbols.iter().find(|s| s.tag == *tag).unwrap().device.0, prj.device_id(tag).unwrap());
+    }
+    assert!(prj.side_refs_agree() && prj.device_tables_agree() && prj.device_ids_current());
+    for table in ["pct_loops", "fluid", "property_rows"] {
+        assert_eq!(stored(&prj)[table], stored(&before)[table], "{table}");
+    }
+    assert_eq!(prj.cable("-W1").unwrap().core_row("1").unwrap().connection, Some(ConnectionKey::new((symbol(&prj, second), 0), (symbol(&prj, strip), 0))));
+    let read = Project::from_json(&prj.to_json()).unwrap();
+    assert!(read.names == prj.names && read.property_rows == prj.property_rows && read.side_refs_agree());
 }
 
 /// Regression: an update keeps the device of a box together and uses up no number (roadmap 2.31).
@@ -358,4 +489,105 @@ fn the_box_of_a_generated_page_is_left_to_the_generator() {
     assert!(save_to_library(&mut prj, pi, id, &mut lib).is_err() && !remove(&mut prj, pi, id));
     assert_eq!(remove_empty(&mut prj), 0);
     assert!(prj == before && lib == library);
+}
+
+#[test]
+fn a_box_holds_the_version_and_the_source_of_its_macro() {
+    let (mut prj, mut lib) = setup();
+    let pi = prj.pages.len() - 1;
+    let data = |version: &str| MacroData { version: version.into(), source_project: "Standards".into(), reference: "D-17".into() };
+    let mut m = lib.get("Unit").unwrap().clone();
+    (m.data, m.description) = (data("1.0"), "Contactor".into());
+    lib.upsert(m.clone());
+    let ids = place(&mut prj, pi, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
+    let b = prj.pages[pi].macro_boxes[0].clone();
+    assert_eq!((&b.data, b.description.as_str()), (&data("1.0"), "Contactor"));
+    assert_eq!(state(&prj, &lib, &b), State::Current);
+    // Another version of the same content: the update writes it and leaves the items, also one changed by hand.
+    let symbol = prj.pages[pi].symbols.iter().position(|s| ids.contains(&s.id)).unwrap();
+    prj.pages[pi].symbols[symbol].function_text = "By hand".into();
+    (m.data, m.description) = (data("1.1"), "Contactor, new".into());
+    lib.upsert(m.clone());
+    assert_eq!(state(&prj, &lib, &b), State::Outdated);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    let b = prj.pages[pi].macro_boxes[0].clone();
+    assert_eq!((&b.data, b.description.as_str()), (&data("1.1"), "Contactor, new"));
+    assert_eq!(b.items.iter().copied().collect::<BTreeSet<_>>(), ids);
+    assert_eq!(prj.pages[pi].symbols[symbol].function_text, "By hand");
+    assert_eq!(state(&prj, &lib, &b), State::Current);
+    // New content comes with its version.
+    m.clip.symbols[0].function_text = "New".into();
+    m.data = data("2.0");
+    lib.upsert(m);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    assert_eq!(prj.pages[pi].macro_boxes[0].data, data("2.0"));
+    // Saved back, the macro takes what the box states and keeps the rest.
+    let id = prj.pages[pi].macro_boxes[0].id;
+    set_data(&mut prj, pi, id, MacroData { version: "2.1".into(), ..Default::default() }, "Contactor".into()).unwrap();
+    save_to_library(&mut prj, pi, id, &mut lib).unwrap();
+    assert_eq!(lib.get("Unit").unwrap().data, data("2.1"));
+    assert_eq!(prj.pages[pi].macro_boxes[0].data, data("2.1"));
+    assert_eq!(state(&prj, &lib, &prj.pages[pi].macro_boxes[0]), State::Current);
+}
+
+/// Two macros on two pages, both changed in the library, one of them with a new version.
+fn two_outdated() -> (Project, MacroLibrary) {
+    let (mut prj, mut lib) = setup();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "100", "Second", openecraft_core::model::PageKind::Schematic));
+    let unit = lib.get("Unit").unwrap().clone();
+    let mut other = unit.clone();
+    other.name = "Drive 5".into();
+    lib.upsert(other.clone());
+    let n = prj.pages.len();
+    for (page, m) in [(n - 2, &unit), (n - 1, &unit), (n - 1, &other)] {
+        place(&mut prj, page, m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
+    }
+    for m in &mut lib.macros {
+        m.clip.symbols[0].function_text = "New".into();
+    }
+    lib.macros.iter_mut().find(|m| m.name == "Drive 5").unwrap().data.version = "2".into();
+    (prj, lib)
+}
+
+#[test]
+fn an_update_by_a_scheme_takes_only_the_chosen_boxes() {
+    let (start, lib) = two_outdated();
+    let states = |prj: &Project| all(prj).into_iter().map(|(_, b)| state(prj, &lib, b) == State::Current).collect::<Vec<_>>();
+    assert_eq!(states(&start), [false, false, false]);
+    let names = |list: &[&str]| list.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+    let scheme = |macros: &[&str], pages: &[&str], new_version| MacroUpdateScheme { name: "S".into(), macros: names(macros), pages: names(pages), new_version };
+    let cases = [
+        (scheme(&[], &[], false), [true, true, true]),
+        (scheme(&["drive*"], &[], false), [false, false, true]),
+        (scheme(&["Unit"], &["100"], false), [false, true, false]),
+        (scheme(&[], &["9?"], false), [true, false, false]),
+        (scheme(&[], &[], true), [false, false, true]),
+        (scheme(&["Unit"], &[], true), [false, false, false]),
+    ];
+    for (scheme, updated) in cases {
+        let mut prj = start.clone();
+        let done = update_except(&mut prj, &lib, Choice { name: None, scheme: Some(&scheme) }, &BTreeSet::new());
+        assert_eq!(states(&prj), updated, "{scheme:?}");
+        assert_eq!((done.updated, done.held), (updated.iter().filter(|u| **u).count(), 0));
+        // What is not chosen stays as it was.
+        for (page, (a, b)) in start.pages.iter().zip(&prj.pages).enumerate() {
+            assert!(a.macro_boxes.is_empty() || a != b || done.pages.iter().all(|p| *p != a.name), "page {page}");
+        }
+    }
+    // The name of a macro and a scheme together.
+    let mut prj = start.clone();
+    let pages = scheme(&[], &["100"], false);
+    update_except(&mut prj, &lib, Choice { name: Some("Unit"), scheme: Some(&pages) }, &BTreeSet::new());
+    assert_eq!(states(&prj), [false, true, false]);
+}
+
+#[test]
+fn a_scheme_for_some_pages_leaves_the_macros_the_project_keeps() {
+    let (kept, new) = (Macro { name: "Drive".into(), ..Default::default() }, Macro { name: "Drive".into(), data: MacroData { version: "2".into(), ..Default::default() }, ..Default::default() });
+    let takes = |scheme: &MacroUpdateScheme| Choice { name: None, scheme: Some(scheme) }.takes_macro(&kept, &new);
+    assert!(takes(&MacroUpdateScheme::default()));
+    assert!(takes(&MacroUpdateScheme { new_version: true, ..Default::default() }));
+    assert!(!takes(&MacroUpdateScheme { macros: vec!["Pump".into()], ..Default::default() }));
+    assert!(!takes(&MacroUpdateScheme { pages: vec!["1".into()], ..Default::default() }));
 }

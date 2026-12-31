@@ -526,6 +526,27 @@ fn the_graphics_tab_sets_the_default_symbol_variant_and_removes_others() {
 }
 
 #[test]
+fn the_tag_of_a_device_of_a_module_gets_its_dash() {
+    assert_eq!(["K1", " -K1 ", "--F1-X2", "K 1:2|", "", "-"].map(module_tag), ["-K1", "-K1", "-F1-X2", "-K12", "", ""]);
+}
+
+/// The tag typed at a component is kept as it is typed and gets its dash when the field is left.
+#[test]
+fn a_component_takes_the_tag_typed_for_its_device() {
+    let mut typist = Typist::new("", "");
+    typist.state.tab = PartTab::Accessories;
+    typist.part.components = vec![Component { number: "T.K".into(), quantity: 2.0, tag: "-Q1".into() }];
+    typist.enter("-Q1");
+    for (typed, expected) in [("K", "K"), ("1", "K1")] {
+        typist.frame(vec![egui::Event::Text(typed.into())]);
+        assert_eq!(typist.part.components[0].tag, expected);
+    }
+    typist.click(egui::pos2(990.0, 1190.0));
+    typist.frame(Vec::new());
+    assert_eq!(typist.part.components, [Component { number: "T.K".into(), quantity: 2.0, tag: "-K1".into() }]);
+}
+
+#[test]
 fn the_functions_tab_sets_the_symbol_and_the_default_unless_the_part_is_only_looked_at() {
     let entry = serde_json::json!({ "function_type": 1, "symbol": { "key": "user:ema:K:1:0", "name": "Imported coil", "pins": [{ "label": "A1" }, { "label": "A2" }] } });
     let mut part = Part { number: "P.1".into(), functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2"), FunctionTemplate::new(FnKind::No, "13 14")], eplan_variants: vec![entry.into()], ..Default::default() };

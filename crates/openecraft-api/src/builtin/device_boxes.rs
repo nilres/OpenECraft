@@ -8,6 +8,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::device_boxes as boxes;
 use openecraft_core::geom::{p, P, R, GRID};
 use openecraft_core::model::{DeviceBoxRole, PinLabel, Project, SymbolInst};
+use openecraft_core::structure::schemes::DeviceKind;
 use openecraft_core::symbols::Anchor;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -280,7 +281,7 @@ fn update_device_box(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(tag) = a.str("tag") {
             openecraft_core::ops::check_tag(tag)?;
             let pos = find(prj, i, id).map_or(p(0.0, 0.0), |s| s.pos);
-            let tag = openecraft_core::structure::scope(&prj.pages[i], pos).complete(tag.trim());
+            let tag = prj.entered_tag(&openecraft_core::structure::scope(&prj.pages[i], pos), DeviceKind::DeviceBox, tag.trim());
             boxes::set_tag(prj, i, id, &tag);
         }
         if let Some(t) = a.str("function_text") {

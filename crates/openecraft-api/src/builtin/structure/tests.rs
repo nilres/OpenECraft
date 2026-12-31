@@ -2,6 +2,7 @@ use super::*;
 use crate::builtin::step_testing::{changes, setup, step};
 use crate::builtin::TYPED;
 use openecraft_core::changes::Input;
+use openecraft_core::model::{PageKind, SymbolInst};
 use openecraft_core::sample::demo_project;
 
 /// A project with a defined function identifier, a code and a work area.
@@ -527,4 +528,137 @@ fn an_identifier_with_a_sign_of_the_notation_is_refused() {
     let run = |work: &mut Project, id: &str| p.run(p.command("define_structure").unwrap(), work, json!({ "aspect": "location", "id": id }).as_object().unwrap());
     assert!(run(&mut work, "CAB@1").unwrap_err().contains('@'));
     assert!(run(&mut work, "CAB1").is_ok());
+}
+
+/// Roadmap F03.1: an aspect that only describes a page leaves its full name, and stays on it and its devices.
+#[test]
+fn a_describing_aspect_leaves_the_page_name_and_a_clash_is_refused() {
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    for (i, location) in ["CAB1", "CAB2"].into_iter().enumerate() {
+        if i > 0 {
+            openecraft_core::ops::add_page(&mut prj, PageKind::Schematic, i);
+        }
+        (prj.pages[i].function, prj.pages[i].location, prj.pages[i].name) = ("A1".into(), location.into(), (i + 1).to_string());
+    }
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: "=A1+CAB1-K1".into(), ..Default::default() });
+    let args = json!({ "aspects": "function,location", "describing": "location" });
+    let after = step(&p, &prj, "set_structure_aspects", args.clone(), true, &[]);
+    assert_eq!(after.structures.describing, ["location"]);
+    assert_eq!((after.page_full_name(&after.pages[0]).as_str(), after.pages[0].location.as_str(), after.pages[0].symbols[0].tag.as_str()), ("=A1/1", "CAB1", "=A1+CAB1-K1"));
+    assert_eq!(structure::find_page(&after, "=A1/2").unwrap(), Some(1));
+    let read = Project::from_json(&after.to_json()).unwrap();
+    assert_eq!(read.structures.describing, ["location"]);
+    // Two pages that only the location tells apart.
+    prj.pages[1].name = "1".into();
+    let mut work = prj.clone();
+    let e = p.run(p.command("set_structure_aspects").unwrap(), &mut work, args.as_object().unwrap()).unwrap_err();
+    assert!(e.contains("=A1+CAB1/1") && e.contains("=A1+CAB2/1"), "{e}");
+    // An aspect the pages do not use, and one no longer used.
+    assert!(p.run(p.command("set_structure_aspects").unwrap(), &mut work, json!({ "aspects": "function", "describing": "location" }).as_object().unwrap()).is_err());
+    let less = step(&p, &after, "set_structure_aspects", json!({ "aspects": "function" }), true, &[]);
+    assert!(less.structures.describing.is_empty());
+}
+
+/// Pages of one number that a describing aspect told apart before are no new clash.
+#[test]
+fn page_numbers_per_designation_leave_out_describing_aspects() {
+    let mut prj = Project::new_default();
+    prj.structures.page_numbers = PageNumbers::PerDesignation;
+    (prj.pages[0].location, prj.pages[0].name) = ("CAB1".into(), "1".into());
+    openecraft_core::ops::add_page(&mut prj, PageKind::Schematic, 1);
+    prj.pages[1].location = "CAB2".into();
+    let taken = |prj: &Project| structure::name_taken(prj, Some(1), "1", &prj.page_designation(&prj.pages[1]));
+    assert!(!taken(&prj));
+    prj.structures.describing = vec!["location".into()];
+    assert!(taken(&prj));
+}
+
+#[test]
+fn replacing_in_the_structure_lists_the_changes_first_and_is_one_step() {
+    let (p, _) = setup();
+    let mut prj = with_structure();
+    prj.pages[0].function = "Pump1".into();
+    let args = json!({ "aspect": "function", "find": "pump", "replace": "P", "in": "designations" });
+    let after = step(&p, &prj, "replace_in_structure", args, true, &[prj.pages[0].id]);
+    assert_eq!(after.pages[0].function, "P1");
+    let run = |name: &str, args: serde_json::Value| {
+        let mut copy = prj.clone();
+        let answer = p.run(p.command(name).unwrap(), &mut copy, args.as_object().unwrap());
+        (answer, copy)
+    };
+    let (answer, copy) = run("replace_in_structure", json!({ "find": "Pump1", "replace": "ZZ", "dry_run": true }));
+    let answer = answer.unwrap();
+    assert_eq!((&answer["changes"][0]["new_identifier"], &answer["changes"][0]["joins"]), (&json!("=ZZ"), &json!(true)));
+    assert_eq!(copy.pages[0].function, "Pump1");
+    assert!(run("replace_in_structure", json!({ "find": "Pump1", "replace": "ZZ" })).0.unwrap_err().contains("exists already"));
+    assert!(run("replace_in_structure", json!({ "find": "", "replace": "ZZ" })).0.is_err());
+    assert_eq!(run("upper_case_structure", json!({ "aspect": "function" })).1.pages[0].function, "PUMP1");
+    let (answer, copy) = run("paste_structure", json!({ "aspect": "location", "rows": "N1\tNorth\nN2" }));
+    assert_eq!(answer.unwrap(), json!({ "rows": 2, "new": 2 }));
+    assert_eq!(copy.structures.entry(Aspect::Location, "N1").unwrap().description, "North");
+}
+
+#[test]
+fn a_rename_can_leave_the_levels_below() {
+    let (p, _) = setup();
+    let mut prj = with_structure();
+    (prj.pages[0].function, prj.pages[1].function) = ("QQ".into(), "QQ.1".into());
+    let after = step(&p, &prj, "rename_structure", json!({ "aspect": "function", "id": "QQ", "new_id": "YY", "levels_below": false }), true, &[prj.pages[0].id]);
+    assert_eq!((after.pages[0].function.as_str(), after.pages[1].function.as_str()), ("YY", "QQ.1"));
+}
+
+/// Roadmap F03.1: the scheme of a kind of device renames its devices in one step that undoes.
+#[test]
+fn the_scheme_of_a_kind_of_device_is_one_step() {
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    (prj.pages[0].function, prj.pages[0].location) = ("A1".into(), "CAB1".into());
+    for (sym, tag) in [("coil", "=A1+CAB1-K1"), ("term", "=A1+CAB1-X1")] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), ..Default::default() });
+    }
+    prj.sync_device_ids();
+    prj.sync_structure_ids();
+    let after = step(&p, &prj, "set_device_scheme", json!({ "kind": "terminal_strip", "describing": "location" }), true, &[]);
+    let tags: Vec<&str> = after.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect();
+    assert_eq!(tags, ["=A1+CAB1-K1", "=A1-X1"]);
+    let run = |args: Value| p.run(p.command("set_device_scheme").unwrap(), &mut after.clone(), args.as_object().unwrap());
+    // What is left out stays; an unknown kind or aspect and one in both lists are refused.
+    let kept = run(json!({ "kind": "terminal_strip", "unavailable": "function" })).unwrap();
+    assert_eq!(kept["device_schemes"]["terminal_strip"], json!({ "describing": ["location"], "unavailable": ["function"] }));
+    for bad in [json!({ "kind": "motor" }), json!({ "kind": "cable", "describing": "colour" }), json!({ "kind": "cable", "describing": "location", "unavailable": "location" })] {
+        assert!(run(bad).is_err());
+    }
+}
+
+#[test]
+fn rename_page_structure_changes_the_pages_given_and_their_functions() {
+    let (p, _) = setup();
+    let mut prj = Project { pages: Vec::<openecraft_core::model::Page>::new().into(), ..Default::default() };
+    for (id, function) in [(1, "A1"), (2, "A1"), (3, "B1")] {
+        let mut page = openecraft_core::model::Page::new(id, &id.to_string(), "", PageKind::Schematic);
+        page.function = function.into();
+        page.symbols.push(SymbolInst { id: 10 + id, sym: "no".into(), tag: "=A1-K1".into(), ..Default::default() });
+        prj.pages.push(page);
+    }
+    prj.sync_structure_ids();
+    let args = json!({ "aspect": "function", "id": "A1", "new_id": "A3", "pages": "1,3" });
+    let run_on = |prj: &Project, name: &str, args: Value| {
+        let (mut h, mut work) = (openecraft_core::history::History::new(prj), prj.clone());
+        p.run_txn(p.command(name).unwrap(), &mut h, &mut work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).map(|answer| (answer, work, h.log().entries().len()))
+    };
+    // A command that only reads settles the ids of the new project: what changes from here on is the rename's.
+    let prj = run_on(&prj, "list_structure", json!({})).unwrap().1;
+    let run = |args: Value| run_on(&prj, "rename_page_structure", args);
+    let (answer, after, _) = run(args.clone()).unwrap();
+    let answer = serde_json::to_value(answer).unwrap().to_string();
+    assert!(answer.contains(r#""from":"=A1-K1""#) && answer.contains(r#""to":"=A3-K1""#), "{answer}");
+    assert_eq!(after.pages.iter().map(|p| (p.function.as_str(), p.symbols[0].tag.as_str())).collect::<Vec<_>>(), [("A3", "=A3-K1"), ("A1", "=A1-K1"), ("B1", "=A1-K1")]);
+    let mut dry = args;
+    dry["dry_run"] = json!(true);
+    let (_, after, steps) = run(dry).unwrap();
+    assert_eq!((after, steps), (prj.clone(), 0), "a dry run changes nothing");
+    assert!(run(json!({ "aspect": "function", "id": "A1", "new_id": "A3", "pages": "3" })).unwrap_err().contains("=A1"));
 }

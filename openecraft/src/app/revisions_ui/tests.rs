@@ -290,6 +290,45 @@ fn the_marker_look_is_one_undo_step() {
     assert_eq!(project(&session), before);
 }
 
+/// Roadmap F19.3: the watermark and completing a page are one undo step each, the form is empty afterwards.
+#[test]
+fn draft_pages_are_completed_in_one_step() {
+    let mut prj = openecraft_core::sample::demo_project();
+    revision::create(&mut prj, "A", "", "", "", false);
+    prj.pages[1].description.push('!');
+    let id = prj.pages[1].id;
+    let mut s = Session::new(prj, None);
+    let mut st = RevisionsUi::default();
+    assert!(one_step(&mut s, &mut st, "Ann", Step::Drafts(true)).is_none());
+    assert!(s.prj.revision_marking.drafts);
+    assert!(revisions_step(&mut s, &mut st, "Ann", Step::CompletePages(vec![id])).unwrap().is_err(), "without a reason");
+    st.page_reason = "Request 7".into();
+    let message = one_step(&mut s, &mut st, "Ann", Step::CompletePages(vec![id])).unwrap().unwrap();
+    assert_eq!(message, tr_fmt!("Pages completed for revision {}: {}", "B", 1));
+    let data = &s.prj.pages[1].revision_data[0];
+    assert_eq!((data.user.as_str(), data.reason.as_str()), ("Ann", "Request 7"));
+    assert!(!data.date.is_empty() && st.page_reason.is_empty());
+}
+
+/// Roadmap F19.3: the reason for deleted pages and the merge of revisions are one undo step each.
+#[test]
+fn deleted_pages_are_explained_and_revisions_merged_in_one_step_each() {
+    let mut prj = openecraft_core::sample::demo_project();
+    revision::create(&mut prj, "A", "", "", "", false);
+    let id = prj.pages.last().unwrap().id;
+    prj.pages.pop();
+    let mut s = Session::new(prj, None);
+    let mut st = RevisionsUi { deleted_reason: "Not needed".into(), ..Default::default() };
+    one_step(&mut s, &mut st, "Ann", Step::ExplainDeleted(vec![id])).unwrap().unwrap();
+    assert_eq!((s.prj.revision_marking.deleted[0].reason.as_str(), s.prj.revision_marking.deleted[0].user.as_str(), st.deleted_reason.as_str()), ("Not needed", "Ann", ""));
+    st.name = "B".into();
+    one_step(&mut s, &mut st, "Ann", Step::Create);
+    (st.merge_from, st.merge_to) = ("A".into(), "B".into());
+    let message = one_step(&mut s, &mut st, "Ann", Step::Merge).unwrap().unwrap();
+    assert_eq!(message, tr_fmt!("Revisions merged into {}", "B"));
+    assert!(s.prj.revisions.len() == 1 && st.merge_from.is_empty());
+}
+
 /// The texts drawn in `shape`.
 fn texts(shape: &egui::Shape, out: &mut Vec<String>) {
     match shape {

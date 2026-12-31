@@ -61,15 +61,23 @@ pub struct Plan {
 }
 
 /// The objects with property rows that lie within `filter`: pages, symbols, devices and cables. Others, such as the
-/// project itself, have no place in the structure of their own.
+/// project itself, have no place in the structure of their own. A device whose tag leaves out an aspect of the filter
+/// that does not identify devices of its kind lies where its symbols are.
 fn objects_within(prj: &Project, filter: &Dt) -> BTreeSet<u64> {
     let tagged = |tag: &str| filter.accepts(&Dt::parse(tag));
+    let left_out = prj.structures.device_schemes.values().any(|s| s.describing.iter().chain(&s.unavailable).any(|a| !filter.get(*a).is_empty()));
     let mut out = BTreeSet::new();
+    let mut drawn = BTreeSet::new();
     for pg in &prj.pages {
         out.extend(filter.accepts(&Dt::of_page(pg)).then_some(pg.id));
-        out.extend(pg.symbols.iter().filter(|s| tagged(&complete_at(pg, s.pos, &s.tag))).map(|s| s.id));
+        for s in pg.symbols.iter().filter(|s| tagged(&complete_at(pg, s.pos, &s.tag))) {
+            out.insert(s.id);
+            if left_out {
+                drawn.insert(s.tag.as_str());
+            }
+        }
     }
-    out.extend(prj.devices.keys().filter(|tag| tagged(tag)).filter_map(|tag| prj.device_id(tag)));
+    out.extend(prj.devices.keys().filter(|tag| tagged(tag) || drawn.contains(tag.as_str())).filter_map(|tag| prj.device_id(tag)));
     out.extend(prj.cables.iter().filter(|c| tagged(&c.tag)).map(|c| c.id));
     out
 }

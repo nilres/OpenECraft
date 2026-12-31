@@ -1,0 +1,1 @@
+- **Place connections from their pane:** *Place on a wire* puts the data of the chosen connections, unplaced ones too, onto the wires clicked or crossed by a drag (`place_connection`).

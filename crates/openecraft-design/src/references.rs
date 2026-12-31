@@ -1,9 +1,12 @@
 //! Live function references shared by property fields, drawing and extension queries.
 
+pub mod external;
+
 use crate::index::{DeviceEntry, Index, Loc, PlugPins};
-use crate::model::{ContactImageForm, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
+use crate::model::{CableDef, ContactImageForm, ContactImagePlace, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
 use crate::netlist::PinRef;
 use crate::representation;
+use openecraft_i18n::{tr, tr_fmt};
 use crate::symbols::{BlockRow, ContactKind, Func, PinKind, Prim, SymbolDef};
 use std::cell::OnceCell;
 
@@ -17,6 +20,19 @@ pub const TEXT_PROPERTY: &str = "function.cross_reference_text";
 /// [`crate::model::InterruptionMode::Chain`]: `Incoming`, `Outgoing`, or none to take it from
 /// the direction of its arrow.
 pub const DIRECTION_PROPERTY: &str = "function.interruption_direction";
+
+/// An interruption point that is the source of a star for its name, whatever
+/// [`crate::model::InterruptionMode`] the project has: it refers to all other points of the
+/// name and they refer to it.
+pub const STAR_PROPERTY: &str = "function.interruption_star";
+
+/// The points of `all` that [`STAR_PROPERTY`] makes the source of a star, in the same order.
+/// Read from the rows of the property alone: a name can have a point on every page.
+pub fn star_sources(prj: &Project, all: &[Loc]) -> Vec<Loc> {
+    let Some(d) = crate::properties::def(prj, STAR_PROPERTY) else { return Vec::new() };
+    let star = |l: &&Loc| prj.property_rows.get(l.sym_id, d.id, 0) == Some(&crate::model::prop_value::PropValue::Bool(true));
+    all.iter().filter(star).copied().collect()
+}
 
 /// The direction an interruption point is given by [`DIRECTION_PROPERTY`]: `Some(true)`
 /// outgoing, `Some(false)` incoming, `None` from its arrow.
@@ -32,9 +48,156 @@ pub fn chain_direction(prj: &Project, symbol: &SymbolInst) -> Option<bool> {
     }
 }
 
+/// Puts the interruption points `ids`, all of one name, in this order for the pairs, the star
+/// and the chain of [`crate::model::InterruptionMode`], the other points of the name after them.
+/// An empty list of a name takes the order by hand away ([`clear_order`]).
+pub fn set_order(prj: &mut Project, ids: &[u64]) -> Result<(), String> {
+    let key = |id: u64| {
+        let s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id)?;
+        let def = prj.symbol(&s.sym)?;
+        (s.func(&def) == Func::Interruption).then(|| s.interruption_key())
+    };
+    let mut name = None;
+    for &id in ids {
+        let of = key(id).ok_or_else(|| tr_fmt!("No interruption point with id {}", id))?;
+        if name.get_or_insert_with(|| of.clone()) != &of {
+            return Err(tr("The interruption points do not have the same name").to_string());
+        }
+    }
+    let Some(name) = name else { return Ok(()) };
+    if ids.iter().collect::<std::collections::HashSet<_>>().len() != ids.len() {
+        return Err(tr("An interruption point is named twice").to_string());
+    }
+    clear_order(prj, &name);
+    let keys = openecraft_model::sort_key::spread(ids.len());
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols) {
+        if let Some(i) = ids.iter().position(|id| *id == s.id) {
+            s.sort_key.clone_from(&keys[i]);
+        }
+    }
+    Ok(())
+}
+
+/// Gives the interruption points `ids` the name `name`. They come after those with an order by hand of that name; what else
+/// they have stays.
+pub fn name_points(prj: &mut Project, ids: &[u64], name: &str) -> Result<(), String> {
+    let symbols = prj.symbol_table();
+    let is_point = |s: &crate::model::SymbolInst| symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Interruption);
+    if let Some(id) = ids.iter().find(|id| !prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.id == **id && is_point(s))) {
+        return Err(tr_fmt!("No interruption point with id {}", id));
+    }
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| ids.contains(&s.id) && s.label != name) {
+        s.label = name.to_string();
+        s.sort_key.clear();
+    }
+    Ok(())
+}
+
+/// Gives the interruption points `ids` the name of the point `like` and the data it has: its function text and its
+/// properties but those that say how it is drawn or sorted and that it is the source of a star.
+pub fn take_over_point(prj: &mut Project, ids: &[u64], like: u64) -> Result<(), String> {
+    use crate::properties::{keys_of, put, set, Object};
+    let found = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == like).map(|s| (s.label.clone(), prj.function_of(s).function_text.clone()));
+    let (name, text) = found.ok_or_else(|| tr_fmt!("No interruption point with id {}", like))?;
+    let drawn = [STAR_PROPERTY, DIRECTION_PROPERTY, TEXT_PROPERTY, DISPLAY_PROPERTY];
+    let from = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == like);
+    let keys: Vec<String> = keys_of(prj, &Object::Function(like), false, true).into_iter().map(|k| k.0).filter(|k| !drawn.contains(&k.as_str())).collect();
+    let values: Vec<(String, String)> = keys.into_iter().filter_map(|k| Some((from?.own(prj, &k)?.into_owned(), k))).map(|(v, k)| (k, v)).collect();
+    let ids: Vec<u64> = ids.iter().copied().filter(|id| *id != like).collect();
+    name_points(prj, &[ids.as_slice(), &[like]].concat(), &name)?;
+    for id in &ids {
+        set(prj, &Object::Function(*id), "function.function_text", &text)?;
+        for (key, value) in &values {
+            put(prj, &Object::Function(*id), key, value);
+        }
+    }
+    Ok(())
+}
+
+/// Takes the order by hand of the interruption points of a name away: schematic order again.
+pub fn clear_order(prj: &mut Project, name: &str) {
+    let symbols = prj.symbol_table();
+    for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| !s.sort_key.is_empty()) {
+        if symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Interruption) && s.interruption_key() == name {
+            s.sort_key.clear();
+        }
+    }
+}
+
 /// The value of [`DIRECTION_PROPERTY`] of an outgoing or an incoming point.
 pub fn direction_value(outgoing: bool) -> &'static str {
     if outgoing { "Outgoing" } else { "Incoming" }
+}
+
+/// A text typed as a cross reference of a function, in one or several lines before the automatic ones ([`manual`]).
+pub const MANUAL_PROPERTY: &str = "function.manual_cross_reference";
+
+/// Gives where the mounting layout pages of a project show each device, by its tag and in the order of the pages; `sym_id`
+/// is the item of the layout. Only the crate that draws these pages knows it.
+pub type PanelPlaces = fn(&Project) -> std::collections::HashMap<String, Vec<Loc>>;
+
+static PANEL_PLACES: std::sync::OnceLock<PanelPlaces> = std::sync::OnceLock::new();
+
+/// Lets the cross references find the places on mounting layout pages; the first one set stays.
+pub fn set_panel_places(f: PanelPlaces) {
+    let _ = PANEL_PLACES.set(f);
+}
+
+/// Where the mounting layout pages show the device `tag`; none while the project does not refer to them
+/// ([`crate::model::CrossRefs::panel_places`]).
+pub fn panel_places(prj: &Project, idx: &Index, tag: &str) -> Vec<Loc> {
+    let Some(find) = PANEL_PLACES.get().filter(|_| prj.xref.panel_places && !tag.is_empty()) else { return Vec::new() };
+    let mut kept = idx.panel_places.0.lock().unwrap_or_else(|e| e.into_inner());
+    kept.entry(()).or_insert_with(|| find(prj)).get(tag).cloned().unwrap_or_default()
+}
+
+/// Keeps in `idx` where the device tag lists show each device, by its tag and in the order of the pages, unless it has the
+/// places: `find` reads the reports, which the index knows nothing of. References that read an index without them name none.
+pub fn keep_list_places(idx: &Index, find: impl FnOnce() -> std::collections::HashMap<String, Vec<Loc>>) {
+    let kept = || idx.list_places.0.lock().unwrap_or_else(|e| e.into_inner());
+    if kept().is_empty() {
+        // Not while it is locked: a report can ask for cross references.
+        let found = find();
+        kept().entry(()).or_insert(found);
+    }
+}
+
+/// Where the device tag lists show the device of `symbol`: at its main functions, and at its auxiliary ones where the
+/// project wants it ([`crate::model::CrossRefs::device_lists`]).
+fn list_places(prj: &Project, idx: &Index, def: &SymbolDef, symbol: &SymbolInst) -> Vec<Loc> {
+    let wanted = match symbol.func(def) {
+        Func::Main { .. } => prj.xref.device_lists,
+        Func::Aux(_) | Func::Auxiliary => prj.xref.device_lists && prj.xref.device_lists_auxs,
+        _ => false,
+    };
+    if !wanted || symbol.tag.is_empty() {
+        return Vec::new();
+    }
+    let kept = idx.list_places.0.lock().unwrap_or_else(|e| e.into_inner());
+    let places = kept.get(&()).and_then(|places| places.get(&symbol.tag)).into_iter().flatten();
+    // A page deleted since the index was built is no longer there.
+    places.filter(|l| l.page < prj.pages.len()).copied().collect()
+}
+
+/// The places of the main functions of the device `tag`, which a mounting layout page (`page_i`) refers to; none while the
+/// project does not want them ([`crate::model::CrossRefs::panel_mains`]).
+pub fn of_mounted(prj: &Project, idx: &Index, page_i: usize, tag: &str) -> Vec<Reference> {
+    let Some(device) = idx.devices.get(tag).filter(|_| prj.xref.panel_mains && !tag.is_empty()) else { return Vec::new() };
+    // A device drawn as a box alone, such as a PLC card, is found at its box.
+    let places = if device.mains.is_empty() { &device.boxes } else { &device.mains };
+    once(prj, page_i, &per_type(prj, places.iter()))
+}
+
+/// The references to `places`; places beside each other read the same and are named once.
+fn once(prj: &Project, page_i: usize, places: &[&Loc]) -> Vec<Reference> {
+    let mut shown: Vec<Reference> = Vec::new();
+    for loc in places {
+        let text = loc.reference_from(prj, page_i);
+        if !shown.iter().any(|r| r.text == text) {
+            shown.push(Reference { text, page: Some(loc.page), sym_id: loc.sym_id });
+        }
+    }
+    shown
 }
 
 /// Whether a function shows its cross references: `Automatic`, `Never` or `Always`
@@ -101,13 +264,24 @@ pub fn per_type<'a>(prj: &Project, locs: impl Iterator<Item = &'a Loc>) -> Vec<&
     }
 }
 
-/// The cross references a function shows ([`of_symbol`]), none where its display switch
-/// says never; what the drawing, the reference fields and `list_cross_references` show.
-pub fn shown(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst) -> Vec<Reference> {
-    if display(prj, symbol) == Display::Never {
+/// The cross references typed at a function ([`MANUAL_PROPERTY`]), one per line, leading nowhere. An interruption point
+/// has none: its text is a pattern of its own ([`TEXT_PROPERTY`]).
+pub fn manual(prj: &Project, def: &SymbolDef, symbol: &SymbolInst) -> Vec<Reference> {
+    if symbol.func(def).is_interruption() {
         return Vec::new();
     }
-    of_symbol(prj, idx, page_i, def, symbol)
+    let Some(text) = symbol.own(prj, MANUAL_PROPERTY) else { return Vec::new() };
+    prj.languages.shown(&text).lines().filter(|l| !l.trim().is_empty()).map(|l| Reference { text: l.trim_end().into(), page: None, sym_id: 0 }).collect()
+}
+
+/// The cross references a function shows: those typed, then the automatic ones ([`of_symbol`]), without these where its
+/// display switch says never; what the drawing, the reference fields and `list_cross_references` show.
+pub fn shown(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst) -> Vec<Reference> {
+    let mut refs = manual(prj, def, symbol);
+    if display(prj, symbol) != Display::Never {
+        refs.extend(of_symbol(prj, idx, page_i, def, symbol));
+    }
+    refs
 }
 
 /// The auxiliary functions `auxs` of device `tag` in the order of its cross references
@@ -262,6 +436,29 @@ fn shows_io_points(prj: &Project, symbol: &SymbolInst) -> bool {
     !symbol.tag.is_empty() && prj.symbol(&symbol.sym).is_some_and(|def| def.plc_channels.is_empty() && matches!(symbol.func(&def), Func::Main { .. } | Func::Overview))
 }
 
+/// Whether the page is an overview page, whose symbols are no functions of the devices.
+fn on_overview(prj: &Project, page: usize) -> bool {
+    let page = &prj.pages[page];
+    page.kind == crate::model::PageKind::Overview && prj.device_scope(page) == crate::model::page_types::DeviceScope::Overviews
+}
+
+/// The PLC connection points a point refers to (roadmap F07.5): one of the schematic to those on overview pages and the
+/// reverse, with the same card, function definition and connection point designation. The address says nothing.
+fn same_points<'a>(prj: &Project, idx: &'a Index, page_i: usize, symbol: &SymbolInst) -> Vec<&'a Loc> {
+    if symbol.tag.is_empty() || symbol.pins.iter().all(|p| p.trim().is_empty()) {
+        return Vec::new();
+    }
+    let others = if on_overview(prj, page_i) {
+        idx.devices.get(&symbol.tag).map(|d| &d.plc_points)
+    } else {
+        idx.plc_overviews.get(&symbol.tag)
+    };
+    let definition = |s: &SymbolInst| crate::functions::of_symbol(prj, s).map(|d| d.key.clone());
+    let own = definition(symbol);
+    let same = |l: &&Loc| point_symbol(prj, l).is_some_and(|s| s.pins == symbol.pins && definition(s) == own);
+    others.into_iter().flatten().filter(same).collect()
+}
+
 fn point_symbol<'a>(prj: &'a Project, loc: &Loc) -> Option<&'a SymbolInst> {
     prj.pages.get(loc.page)?.symbols.iter().find(|s| s.id == loc.sym_id)
 }
@@ -317,14 +514,20 @@ fn located_points(prj: &Project, idx: &Index, def: &SymbolDef, symbol: &SymbolIn
 /// The cross references in the tag block of a symbol ([`shown`]): the contacts of a coil are in its contact image,
 /// an interruption point writes its own beside it and the graphics of a card can show the locations of its points.
 pub fn in_tag_block(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst) -> Vec<Reference> {
-    if has_field(def, symbol) || symbol.func(def) == Func::Interruption || display(prj, symbol) == Display::Never {
+    if has_field(def, symbol) || symbol.func(def) == Func::Interruption {
         return Vec::new();
     }
-    let contacts = !matches!(symbol.func(def), Func::Main { mirror: true });
+    let mut shown = manual(prj, def, symbol);
+    if display(prj, symbol) == Display::Never {
+        return shown;
+    }
+    // A device whose contact image is switched off lists its contacts instead.
+    let contacts = !matches!(symbol.func(def), Func::Main { mirror: true }) || symbol.contact_image_place == Some(ContactImagePlace::None);
     let located = located_points(prj, idx, def, symbol);
     let mut refs = references(prj, idx, page_i, def, symbol, contacts);
     refs.retain(|r| !located.contains(&r.sym_id));
-    refs
+    shown.append(&mut refs);
+    shown
 }
 
 /// References follow the current device index, section names and reference settings.
@@ -335,6 +538,21 @@ pub fn of_symbol(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sym
 /// [`of_symbol`]; without `contacts` the main function of a device leaves out its contacts
 /// and the other functions its contact image shows ([`in_contact_image`]), keeping the rest, PLC points and boxes.
 fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst, contacts: bool) -> Vec<Reference> {
+    let mut refs = all_references(prj, idx, page_i, def, symbol, contacts);
+    // Only functions are chosen by their representation types: an interruption point refers to its counterparts.
+    if !prj.xref.unreferred.is_empty() && !symbol.func(def).is_interruption() {
+        let own = representation::placed_type(prj, page_i, symbol);
+        refs.retain(|r| {
+            let target = r.page.and_then(|page| Some((page, prj.pages.get(page)?.symbols.iter().find(|s| s.id == r.sym_id)?)));
+            target.is_none_or(|(page, s)| representation::refers(prj, own, representation::placed_type(prj, page, s)))
+        });
+    }
+    external::add(prj, symbol, contacts, &mut refs);
+    refs
+}
+
+/// [`references`] between all representation types.
+fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst, contacts: bool) -> Vec<Reference> {
     let mut refs = Vec::new();
     let mut add = |loc: &Loc| {
         if loc.sym_id != symbol.id { refs.push(Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }); }
@@ -352,8 +570,17 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
                 for loc in per_type(prj, device.mains.iter()) { add(loc); }
             } else { refs.push(Reference::missing()); }
         }
-        Func::Overview | Func::Plc => {
+        Func::Overview => {
             if let Some(device) = device { for loc in per_type(prj, device.mains.iter()) { add(loc); } }
+        }
+        Func::Plc => {
+            let same = same_points(prj, idx, page_i, symbol);
+            // A point on an overview page leads to its point in the schematic, one without to its card.
+            let overview = on_overview(prj, page_i);
+            if let Some(device) = device.filter(|_| !overview || same.is_empty()) {
+                for loc in per_type(prj, device.mains.iter()) { add(loc); }
+            }
+            for loc in per_type(prj, same.into_iter()) { add(loc); }
         }
         Func::Main { .. } if !symbol.box_role.is_device() => {
             if let Some(device) = device { for loc in per_type(prj, device.mains.iter().filter(|l| l.page != page_i)) { add(loc); } }
@@ -361,7 +588,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
         Func::Main { .. } => {
             if let Some(device) = device {
                 for loc in &main_auxs(prj, &symbol.tag, device) {
-                    if contacts || !image_shows(prj, loc) {
+                    if contacts || !image_shows(prj, symbol, loc) {
                         add(loc);
                     }
                 }
@@ -376,16 +603,74 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
             if refs.is_empty() { refs.push(Reference::missing()); }
         }
         Func::Plug(kind) => refs.extend(mating_pins(prj, idx, page_i, symbol, kind, true)),
+        Func::Busbar => {
+            if let Some(device) = device { for loc in per_type(prj, bar_points(prj, device, page_i, symbol.id).into_iter()) { add(loc); } }
+        }
         _ => {}
     }
     if matches!(symbol.func(def), Func::Main { .. }) && !symbol.tag.is_empty() {
         refs.extend(fluid(prj, idx, page_i, &symbol.tag).into_iter().map(|(text, page)| Reference { text, page, sym_id: 0 }));
+    }
+    if matches!(symbol.func(def), Func::Main { .. }) && !symbol.is_placement() {
+        let places = panel_places(prj, idx, &symbol.tag);
+        refs.extend(once(prj, page_i, &per_type(prj, places.iter())));
+    }
+    if !symbol.is_placement() {
+        refs.extend(once(prj, page_i, &per_type(prj, list_places(prj, idx, def, symbol).iter())));
     }
     if let Some(device) = device.filter(|_| !symbol.is_placement()) {
         let placed = placed(prj, device, symbol.id);
         refs.extend(placed.into_iter().map(|loc| Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }));
     }
     refs
+}
+
+/// The points of the busbar `device` that its point `id` on page `page_i` refers to: the first of the bar in schematic
+/// order to the first point on each other page, every other point to that first one if it is on another page. Like a main
+/// function and its auxiliary ones, so that a bar with many points does not list all of them at each.
+fn bar_points<'a>(prj: &Project, device: &'a DeviceEntry, page_i: usize, id: u64) -> Vec<&'a Loc> {
+    let is_point = |l: &&Loc| point_symbol(prj, l).is_some_and(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Busbar));
+    let mut all: Vec<&Loc> = device.others.iter().collect();
+    all.sort_by_cached_key(|l| l.order(prj));
+    let Some(first) = all.iter().copied().find(is_point) else { return Vec::new() };
+    if first.sym_id != id {
+        return if first.page == page_i { Vec::new() } else { vec![first] };
+    }
+    let mut pages = std::collections::BTreeSet::from([page_i]);
+    all.into_iter().filter(|l| is_point(l) && pages.insert(l.page)).collect()
+}
+
+/// The other definition lines of the cable of the line `def` on page `page_i`, on the other pages, in
+/// schematic order (roadmap F09.1); with [`crate::model::CrossRefs::first_only`] the first of them. Lines whose
+/// references read the same are named once.
+pub fn cable_lines(prj: &Project, idx: &Index, page_i: usize, def: &CableDef) -> Vec<Reference> {
+    let Some(lines) = idx.cable_lines.get(&def.cable).filter(|_| !def.cable.is_empty()) else { return Vec::new() };
+    let mut others = per_type(prj, lines.iter().filter(|l| l.page != page_i));
+    others.sort_by_cached_key(|l| l.order(prj));
+    let mut refs: Vec<Reference> = Vec::new();
+    for loc in others {
+        let text = loc.reference_from(prj, page_i);
+        if refs.iter().all(|r| r.text != text || r.page != Some(loc.page)) {
+            refs.push(Reference { text, page: Some(loc.page), sym_id: loc.sym_id });
+        }
+    }
+    refs
+}
+
+/// Can the symbol draw a contact image, whatever the project and the device say: a main function of a device.
+pub fn may_show_contact_image(def: &SymbolDef, symbol: &SymbolInst) -> bool {
+    matches!(symbol.func(def), Func::Main { .. }) && symbol.box_role.is_device()
+}
+
+/// Does the symbol draw a contact image: where the device has a place of its own by that one, else coils and overload
+/// relays (symbols with a contact image) and, if the project says so, every other main function of a device.
+pub fn shows_contact_image(prj: &Project, def: &SymbolDef, symbol: &SymbolInst) -> bool {
+    let Func::Main { mirror } = symbol.func(def) else { return false };
+    let wanted = match symbol.contact_image_place {
+        Some(place) => place != ContactImagePlace::None,
+        None => !prj.xref.hide_contact_image && (mirror || prj.xref.contact_image_devices),
+    };
+    wanted && may_show_contact_image(def, symbol) && display(prj, symbol) != Display::Never
 }
 
 /// The pins a plug pin mates with in the counterpart plug of another tag (E-08-100): the tag of the counterpart and the
@@ -421,7 +706,12 @@ pub fn at_pin<'a>(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
     }
     let drawn = |s: &SymbolInst, named| if display(prj, s) == Display::Never { Vec::new() } else { mating_pins(prj, idx, page_i, s, kind, named) };
     let refs = drawn(symbol, true);
-    if !refs.is_empty() && before().is_some_and(|b| !drawn(b, true).is_empty()) { drawn(symbol, false) } else { refs }
+    let outside = if display(prj, symbol) == Display::Never { Vec::new() } else { external::shown(prj, symbol) };
+    let before = if refs.is_empty() && outside.is_empty() { None } else { before() };
+    let refs = if !refs.is_empty() && before.is_some_and(|b| !drawn(b, true).is_empty()) { drawn(symbol, false) } else { refs };
+    let named = before.is_some_and(|b| !external::shown(prj, b).is_empty());
+    let outside = outside.into_iter().map(|r| if named { external::without_tag(r) } else { r });
+    manual(prj, def, symbol).into_iter().chain(refs).chain(outside).collect()
 }
 
 /// The placed pins of a plug by designation: its pages are read once for all pins that refer to it.
@@ -443,14 +733,15 @@ fn placed_pins(prj: &Project, idx: &Index, plug: &str) -> PlugPins {
 /// Whether the contact image of a main function with one (`mirror`) has a row for the auxiliary function `symbol`: for
 /// each contact, and for a function that is none (a shunt trip, a motor operator) in the form that has room for its own
 /// symbol. The others are in the tag block of the main function.
-pub fn in_contact_image(prj: &Project, def: &SymbolDef, symbol: &SymbolInst) -> bool {
-    let own_symbol = || !symbol.auxiliary && !prj.xref.hide_contact_image && prj.xref.contact_image_form == ContactImageForm::Mirror;
+pub fn in_contact_image(prj: &Project, main: &SymbolInst, def: &SymbolDef, symbol: &SymbolInst) -> bool {
+    let drawn = || prj.symbol(&main.sym).is_some_and(|def| shows_contact_image(prj, &def, main));
+    let own_symbol = || !symbol.auxiliary && main.contact_image_form(prj) == ContactImageForm::Mirror && drawn();
     def.contact_kind().is_some() || own_symbol()
 }
 
-fn image_shows(prj: &Project, loc: &Loc) -> bool {
+fn image_shows(prj: &Project, main: &SymbolInst, loc: &Loc) -> bool {
     let symbol = prj.pages.get(loc.page).and_then(|p| p.symbols.iter().find(|s| s.id == loc.sym_id));
-    symbol.is_some_and(|s| prj.symbol(&s.sym).is_some_and(|def| in_contact_image(prj, &def, s)))
+    symbol.is_some_and(|s| prj.symbol(&s.sym).is_some_and(|def| in_contact_image(prj, main, &def, s)))
 }
 
 pub fn text(refs: &[Reference]) -> String {

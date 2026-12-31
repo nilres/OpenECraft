@@ -539,6 +539,27 @@
                             "clearance_top": {
                               "type": "number"
                             },
+                            "door_cutouts": {
+                              "items": {
+                                "properties": {
+                                  "shape": {
+                                    "properties": {
+                                      "round": {
+                                        "properties": {
+                                          "d": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "type": "object"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
                             "outside": {
                               "type": "number"
                             },
@@ -1344,6 +1365,27 @@
                               },
                               "mounting_data": {
                                 "properties": {
+                                  "door_cutouts": {
+                                    "items": {
+                                      "properties": {
+                                        "shape": {
+                                          "properties": {
+                                            "round": {
+                                              "properties": {
+                                                "d": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "type": "object"
+                                            }
+                                          },
+                                          "type": "object"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  },
                                   "outside": {
                                     "type": "number"
                                   },

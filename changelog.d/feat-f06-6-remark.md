@@ -1,0 +1,1 @@
+- **Description of a connection:** set in the Connections pane for one or several connections; reports, `list_connections` and plugins read it (`description`).

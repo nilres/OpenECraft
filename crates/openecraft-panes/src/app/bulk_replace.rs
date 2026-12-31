@@ -200,7 +200,7 @@ pub fn bulk_replace_step(session: &mut Session, plugins: &Plugins, st: &BulkRepl
     let batch: openecraft_api::Batch = targets
         .iter()
         .map(|(page, id)| {
-            let page = openecraft_core::structure::page_full_name(&session.prj.pages[*page]);
+            let page = session.prj.page_full_name(&session.prj.pages[*page]);
             (command.clone(), json!({ "page": page, "id": id, "symbol": key }).as_object().cloned().unwrap_or_default())
         })
         .collect();

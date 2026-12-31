@@ -14,7 +14,7 @@ disconnectors, disconnectors and switch-disconnectors, circuit breakers, RCDs, m
 protection switches, overload relays, AC / DC / EC motors and fans, signal lamps,
 luminaires (L, N, PE), beacons, sirens, indicating, recording and integrating meters, current transformers,
 1- and 3-phase transformers (vector groups) and autotransformers, rectifiers and
-converters, terminals, PLC inputs/outputs, potentials, interruption points, and
+converters, terminals, splices and line connectors, busbar connection points, PLC inputs/outputs, potentials, interruption points, and
 electronics: resistors, capacitors (also polarized), diodes, Zener and photodiodes, LEDs,
 NPN / PNP transistors, N-channel MOSFET, thyristor, triac, NTC thermistor,
 photoresistor, optocoupler and bridge rectifier.
@@ -63,6 +63,31 @@ symbol show its inputs as fields (command `set_symbol_inputs`). A change keeps t
 the wires; one that would take away a connection point with a wire is refused and names the
 wire. The installation symbol *Socket outlet, 1 to 4 outlets* draws single to quadruple with
 and without USB and IP44 this way. The check *Inputs of symbols* lists inputs without a value.
+
+A symbol of the project can have up to eight drawn **variants**, A to H, with the same connection
+points. In the symbol editor *New variant* copies the one shown as drawn, turned or mirrored; it is
+then changed on its own, and new graphics belong to the variant shown. While a symbol is placed the
+Tab key (changed in *Keyboard shortcuts…*) runs through its variants, and the variant of a placed symbol is a
+field of its properties: tag, designations and wires stay. Commands: `make_symbol_variant` and
+`remove_symbol_variant`.
+
+With Ctrl held the symbol to place stays where it is, and the pointer around it chooses the variant: the first above it, the
+others clockwise. *Make default* in the symbol editor says which variant a new placement starts with; the symbols placed keep
+the one they are drawn with. Command: `set_default_symbol_variant`. *Make
+default in the library* does it for every symbol of the library that has the variant (`set_default_library_variant`). A right click on the symbol in the Insert center
+shows its variants, and a click on one places the symbol in it. The symbol editor shows the next symbol in the same variant,
+or says that it has none.
+
+A symbol can also have a variant for **contact images** (*New variant › Contact image*). The contact image of a coil or
+another main function draws the contact with it in place of the usual sign: lying as it was drawn (its first connection point on the left: *Turned by 270°* for an upright contact), the middle between its
+connection points in the row, smaller where it is too large. An auxiliary function that is no contact takes it too.
+It is none of the eight, is never placed, and its texts are left out: the designations come from the contact. A contact of a part that is
+not placed keeps the usual sign. Commands: `make_symbol_variant` and `remove_symbol_variant` with `image` as the variant.
+
+Each variant can have a **property arrangement** of its own (symbol editor, *Property arrangement*; in the properties of a
+placed symbol *Default for variant*), without one it has that of the symbol. A new placement gets it. A placed symbol with the
+default arrangement of its variant takes that of the other one when its variant changes, and keeps the texts changed at it; one arranged
+otherwise stays as it is. Command: `set_default_property_scheme` with the variant in the key (`user:lamp?variant=B`).
 
 The project's list of standards decides how the shipped symbols are drawn (command
 `set_standards`, also for symbols alone with `--kind symbol`): with `ch` in front every

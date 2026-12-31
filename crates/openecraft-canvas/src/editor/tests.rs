@@ -1,4 +1,5 @@
 use openecraft_core::ops::ClipExt;
+use openecraft_core::macros::MacroExt;
 use super::*;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::sample::demo_project;
@@ -296,12 +297,12 @@ fn a_window_over_the_canvas_hides_the_crosshair() {
 }
 
 /// Runs one editor frame on page `page` with the given input events.
-fn frame(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, events: Vec<Event>) -> CanvasOutput {
+pub(super) fn frame(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, events: Vec<Event>) -> CanvasOutput {
     frame_with(ed, ctx, prj, page, events, Modifiers::default())
 }
 
 /// A frame with the modifier keys `modifiers` held.
-fn frame_with(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, events: Vec<Event>, modifiers: Modifiers) -> CanvasOutput {
+pub(super) fn frame_with(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, events: Vec<Event>, modifiers: Modifiers) -> CanvasOutput {
     let idx = Index::build(prj);
     let an = Analysis::build(prj);
     let input = RawInput {
@@ -317,7 +318,7 @@ fn frame_with(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usi
     canvas
 }
 
-fn button(pos: Pos2, pressed: bool) -> Event {
+pub(super) fn button(pos: Pos2, pressed: bool) -> Event {
     Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::default() }
 }
 
@@ -391,6 +392,40 @@ fn macro_insertion_waits_for_the_click() {
 }
 
 #[test]
+fn a_macro_is_placed_until_esc_or_a_right_click_and_the_hint_names_its_variant() {
+    let mut prj = demo_project();
+    let coil: BTreeSet<u64> = prj.pages[1].symbols.iter().filter(|s| s.tag == "-K1").map(|s| s.id).collect();
+    let mut m = openecraft_core::macros::capture(&prj, 1, Some(&coil), "Starter").unwrap();
+    let clip = m.clip.clone();
+    m.set_variant("B", String::new(), clip, String::new());
+    let boxes = prj.pages[1].macro_boxes.len();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    frame(&mut ed, &ctx, &mut prj, 1, vec![]);
+    ed.start_macro(&prj, 1, m.clone(), "", Default::default(), Default::default()).unwrap();
+    click(&mut ed, &ctx, &mut prj, 1, p(60.0, 60.0));
+    // Turning and deleting are for what is selected, not for the macro just placed.
+    let before = prj.clone();
+    frame(&mut ed, &ctx, &mut prj, 1, vec![key(Key::R), key(Key::Delete)]);
+    assert_eq!(prj, before);
+    // The window takes Tab before egui moves the focus with it (`App::raw_input_hook`).
+    ed.next_variant(&prj, 1);
+    assert!(ed.hint().contains("(variant B)"), "{}", ed.hint());
+    click(&mut ed, &ctx, &mut prj, 1, p(120.0, 60.0));
+    let placed: Vec<&str> = prj.pages[1].macro_boxes[boxes..].iter().map(|b| b.variant.as_str()).collect();
+    assert_eq!(placed, ["", "B"]);
+    frame(&mut ed, &ctx, &mut prj, 1, vec![key(Key::Escape)]);
+    assert!(ed.tool == Tool::Select && ed.insert.is_none());
+    assert_eq!(ed.selection.len(), coil.len(), "the macro placed last is selected");
+    ed.start_macro(&prj, 1, m, "", Default::default(), Default::default()).unwrap();
+    let at = ed.w2s(SCREEN, p(60.0, 120.0));
+    frame(&mut ed, &ctx, &mut prj, 1, vec![Event::PointerMoved(at), secondary_button(at, true, Modifiers::default())]);
+    frame(&mut ed, &ctx, &mut prj, 1, vec![secondary_button(at, false, Modifiers::default())]);
+    assert_eq!(ed.tool, Tool::Select);
+    assert_eq!(prj.pages[1].macro_boxes.len(), boxes + 2);
+}
+
+#[test]
 fn released_pages_are_not_edited() {
     let mut prj = demo_project();
     let page = 1;
@@ -458,10 +493,10 @@ fn review_tools_work_on_released_pages() {
     }
 }
 
-const SCREEN: Rect = Rect { min: pos2(0.0, 0.0), max: pos2(1200.0, 800.0) };
+pub(super) const SCREEN: Rect = Rect { min: pos2(0.0, 0.0), max: pos2(1200.0, 800.0) };
 
 /// Clicks at the page point `q`.
-fn click(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, q: P) {
+pub(super) fn click(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, q: P) {
     let at = ed.w2s(SCREEN, q);
     frame(ed, ctx, prj, page, vec![Event::PointerMoved(at)]);
     frame(ed, ctx, prj, page, vec![button(at, true)]);
@@ -470,7 +505,7 @@ fn click(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, q
     frame(ed, ctx, prj, page, vec![Event::PointerMoved(at + vec2(300.0, 0.0))]);
 }
 
-fn ready(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project) {
+pub(super) fn ready(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project) {
     frame(ed, ctx, prj, 0, vec![]);
     frame(ed, ctx, prj, 0, vec![]);
 }
@@ -771,12 +806,12 @@ fn interruption_name_and_cross_reference_are_dragged_on_their_own() {
     }
 }
 
-fn key(key: Key) -> Event {
+pub(super) fn key(key: Key) -> Event {
     Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::default() }
 }
 
 /// Drags with the primary button from page point `a` to `b`.
-fn drag(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, a: P, b: P) {
+pub(super) fn drag(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usize, a: P, b: P) {
     drag_with(ed, ctx, prj, page, a, b, Modifiers::default());
 }
 
@@ -1063,6 +1098,77 @@ fn typed_points_place_connection_definitions() {
     assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next point");
 }
 
+/// F06.5: the tool dragged across wires places a point on each and selects them.
+#[test]
+fn a_drag_across_wires_places_a_definition_point_on_each() {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 60.0, 80.0].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(40.0, y), b: p(120.0, y), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::ConnDef);
+    drag(&mut ed, &ctx, &mut prj, 0, p(80.0, 30.0), p(80.0, 90.0));
+    let points = &prj.pages[0].conn_defs;
+    assert_eq!(points.iter().map(|c| (c.line, c.pos)).collect::<Vec<_>>(), [(1, p(80.0, 40.0)), (2, p(80.0, 60.0)), (3, p(80.0, 80.0))]);
+    assert_eq!(ed.selection, points.iter().map(|c| c.id).collect());
+    assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next line");
+    // Beside the wires nothing is placed.
+    drag(&mut ed, &ctx, &mut prj, 0, p(140.0, 30.0), p(140.0, 90.0));
+    assert_eq!(prj.pages[0].conn_defs.len(), 3);
+}
+
+/// F06.8: connections chosen in their pane go onto the wires clicked, one after the other, or crossed by a drag.
+#[test]
+fn chosen_connections_are_placed_on_the_wires_clicked() {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 60.0, 80.0, 100.0, 120.0].into_iter().enumerate() {
+        let color = ["RD", "BU", "BK", "", ""][i];
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(40.0, y), b: p(120.0, y), color: color.into(), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.place_connections(vec![1]);
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 140.0));
+    assert!(prj.pages[0].conn_defs.is_empty() && ed.tool == Tool::ConnDef, "beside a wire it waits");
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 100.0));
+    assert_eq!((prj.pages[0].wires[3].color.as_str(), ed.tool.clone()), ("RD", Tool::Select));
+    ed.place_connections(vec![2, 3]);
+    drag(&mut ed, &ctx, &mut prj, 0, p(100.0, 90.0), p(100.0, 130.0));
+    assert_eq!([3, 4].map(|i: usize| prj.pages[0].wires[i].color.clone()), ["RD", "BK"], "the point placed first counts on");
+    assert_eq!((prj.pages[0].conn_defs.len(), ed.selection.len(), ed.tool.clone()), (3, 2, Tool::Select));
+}
+
+/// F06.12: a potential definition point goes onto a wire only, takes the name of its net or a free one, and a drag
+/// places one on each wire crossed.
+#[test]
+fn a_potential_definition_point_goes_onto_a_wire() {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 60.0, 80.0].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(40.0, y), b: p(120.0, y), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let tool = Tool::Place(openecraft_core::symbols::POTENTIAL_POINT);
+    ed.set_tool(tool.clone());
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 120.0));
+    assert!(prj.pages[0].symbols.is_empty(), "not beside a wire");
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 40.0));
+    let placed = |prj: &Project| prj.pages[0].symbols.iter().map(|s| (s.label.clone(), s.pos)).collect::<Vec<_>>();
+    assert_eq!(placed(&prj), [("P1".to_string(), p(80.0, 40.0))]);
+    assert_eq!((ed.tool.clone(), prj.pages[0].wires.len()), (tool, 3), "the tool stays, the wire is not cut");
+    drag(&mut ed, &ctx, &mut prj, 0, p(100.0, 30.0), p(100.0, 90.0));
+    let names: Vec<String> = placed(&prj)[1..].iter().map(|s| s.0.clone()).collect();
+    assert_eq!(names, ["P1", "P2", "P3"], "the net named already keeps its name");
+    assert_eq!(ed.selection.len(), 3);
+}
+
 #[test]
 fn texts_are_placed_one_after_the_other() {
     let mut prj = Project::default();
@@ -1317,6 +1423,75 @@ fn the_corner_tool_wires_facing_pins_in_with_autoconnect() {
     assert_eq!(ed.tool, Tool::Junction(JunctionKind::Corner));
 }
 
+/// F06.9: two diagonal connections change the places of two wires; they cross without joining.
+#[test]
+fn diagonal_connections_run_straight_between_two_points() {
+    let mut prj = Project::default();
+    for (i, (x, y)) in [(100.0, 20.0), (120.0, 20.0), (100.0, 80.0), (120.0, 80.0)].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(x, y), b: p(x, y + 40.0), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Diagonal);
+    for q in [p(100.0, 60.0), p(120.0, 80.0), p(120.0, 60.0), p(100.0, 80.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    assert_eq!(prj.pages[0].wires.len(), 6);
+    assert_eq!(ed.tool, Tool::Diagonal, "the tool stays for the next one");
+    let open = openecraft_core::netlist::Netlist::build(&prj, false);
+    assert_eq!((open.wire_net[&1], open.wire_net[&2]), (open.wire_net[&4], open.wire_net[&3]));
+    assert_ne!(open.wire_net[&1], open.wire_net[&2]);
+    click(&mut ed, &ctx, &mut prj, 0, p(160.0, 60.0));
+    click(&mut ed, &ctx, &mut prj, 0, p(160.0, 60.0));
+    assert_eq!(prj.pages[0].wires.len(), 6, "no wire without length");
+}
+
+/// F06.9: the tools begin with the dot where the user's settings say so; what is chosen since counts for all of them.
+#[test]
+fn new_connection_symbols_are_dots_where_the_user_says_so() {
+    use openecraft_core::settings::{with_levels, Levels, JUNCTIONS_AS_DOTS};
+    let dot = |ed: &mut Editor, kind| {
+        ed.set_tool(Tool::Junction(kind));
+        ed.symbol_proto.dot
+    };
+    let mut ed = Editor::default();
+    assert!(!dot(&mut ed, JunctionKind::Tee));
+    let user = Levels { user: [(JUNCTIONS_AS_DOTS.to_string(), "true".to_string())].into(), ..Levels::default() };
+    with_levels(user, || {
+        assert!(dot(&mut ed, JunctionKind::Tee) && dot(&mut ed, JunctionKind::Bridge) && !dot(&mut ed, JunctionKind::Corner));
+        ed.dots = Some(false);
+        assert!(!dot(&mut ed, JunctionKind::Crossing));
+    });
+}
+
+/// F06.9: the T-junction tool on a corner replaces it, with the wire to the connection point its new arm faces.
+#[test]
+fn the_tee_tool_replaces_a_corner() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "no".into(), pos: p(60.0, 40.0), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: "coil".into(), pos: p(120.0, 80.0), rot: 1, ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Junction(JunctionKind::Corner));
+    ed.symbol_proto = Junction::corner(P::default(), TeeDir::Up, TeeDir::Right);
+    ed.typed = Some(p(60.0, 80.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let corner = prj.pages[0].junctions[0].id;
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(60.0, 120.0), ..Default::default() });
+    ed.set_tool(Tool::Junction(JunctionKind::Tee));
+    ed.typed = Some(p(60.0, 80.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let js = &prj.pages[0].junctions;
+    assert_eq!((js.len(), js[0].id, js[0].kind, js[0].dir), (1, corner, JunctionKind::Tee, TeeDir::Right), "{:?}", out.message);
+    assert_eq!(prj.pages[0].wires.len(), 3);
+    assert!(junctions::fits(&prj, &prj.pages[0], &js[0]));
+}
+
 #[test]
 fn the_crossing_tool_connects_crossing_wires_and_turns_with_r() {
     let mut prj = Project::default();
@@ -1341,6 +1516,23 @@ fn the_crossing_tool_connects_crossing_wires_and_turns_with_r() {
     assert_eq!((ed.symbol_proto.kind, ed.symbol_proto.dir), (JunctionKind::Bridge, TeeDir::Up));
 }
 
+/// F06.1: the tool removes the connection drawn through the point clicked.
+#[test]
+fn the_break_point_tool_interrupts_a_wire() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 5, a: p(40.0, 60.0), b: p(120.0, 60.0), ..Default::default() });
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Junction(JunctionKind::Break));
+    ed.typed = Some(p(80.0, 60.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert!(prj.pages[0].wires.is_empty());
+    assert_eq!(prj.pages[0].junctions.iter().map(|j| (j.kind, j.pos)).collect::<Vec<_>>(), [(JunctionKind::Break, p(80.0, 60.0))]);
+    assert!(out.message.is_some());
+}
+
 #[test]
 fn a_placed_connection_symbol_keeps_its_routing_when_the_next_one_changes() {
     // Regression (#96): changing the orientation after a placement changed the
@@ -1360,7 +1552,7 @@ fn a_placed_connection_symbol_keeps_its_routing_when_the_next_one_changes() {
     assert!(out.open_properties, "the properties with the next symbol are shown again");
     let first = prj.pages[0].junctions.last().cloned().unwrap();
     assert!(ed.selection.is_empty(), "the placed symbol is not selected while the tool stays");
-    ed.next_routing();
+    ed.next_routing(&prj);
     ed.symbol_proto.turn();
     click(&mut ed, &mut prj, pos2(700.0, 400.0));
     let page = &prj.pages[0];
@@ -1369,7 +1561,7 @@ fn a_placed_connection_symbol_keeps_its_routing_when_the_next_one_changes() {
     assert_ne!(page.junctions[1].links(), first.links(), "the second one has the new arms");
     // The next routing only changes the tool's symbol.
     let before = ed.symbol_proto.clone();
-    ed.next_routing();
+    ed.next_routing(&prj);
     assert_ne!(ed.symbol_proto.links(), before.links());
     assert_eq!(prj.pages[0].junctions[0], first);
 }
@@ -1728,7 +1920,7 @@ fn a_dropped_symbol_is_placed_once_and_the_tool_stays() {
     let ctx = egui::Context::default();
     let mut prj = demo_project();
     let page = 1;
-    let payload = || PlacePayload { symbol: "term", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let payload = || PlacePayload { symbol: "term", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
     let terminals = |prj: &Project| prj.pages[page].symbols.iter().filter(|s| s.sym == "term").count();
     // Regression: the snapping took the released payload, so the drop placed nothing.
     let mut ed = Editor::default();
@@ -4593,7 +4785,7 @@ fn a_click_asks_for_the_armed_function_in_another_representation() {
     ed.place_at(&mut prj, 1, "sl_cb", &[p(60.0, 60.0)], &mut out);
     assert!(out.place_function.is_none() && out.message.is_some_and(|m| m.contains("-K1")));
     assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Place("sl_cb"), Some(100)));
-    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
     let mut out = CanvasOutput::default();
     ed.drop_at(&mut prj, 1, &payload, None, p(120.0, 60.0), &mut out);
     assert!(out.place_function.is_none() && prj.pages[1].symbols.iter().any(|s| s.sym == "coil"), "a drop places what is dropped");
@@ -4885,6 +5077,31 @@ fn a_minus_typed_over_the_page_opens_the_field() {
 }
 
 #[test]
+fn functions_placed_in_sequence_follow_each_other_and_a_drop_between_leaves_them() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().position(|p| p.is_editable() && !p.symbols.is_empty()).unwrap();
+    let mut ed = Editor { autoconnect: false, ..Default::default() };
+    let of = |symbol: &'static str, pins: &str| PlacePayload { symbol, tag: "-K77".into(), label: String::new(), pins: pins.split('-').map(String::from).collect(), stored: 0 };
+    ed.place_in_sequence(vec![of("coil", "A1-A2"), of("no", "13-14"), of("nc", "21-22")]);
+    let mut placed = Vec::new();
+    for n in 0..3 {
+        let Tool::Place(key) = ed.tool.clone() else { panic!("{n} are placed, the tool ended") };
+        let mut out = CanvasOutput::default();
+        ed.place_at(&mut prj, page, key, &[p(40.0 + 20.0 * n as f32, 200.0)], &mut out);
+        placed.push(out.placed.unwrap());
+        if n == 0 {
+            // A symbol dropped in between is no part of the sequence.
+            ed.drop_at(&mut prj, page, &PlacePayload { symbol: "lamp", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 }, None, p(40.0, 240.0), &mut CanvasOutput::default());
+            assert_eq!(ed.queued(), 1);
+        }
+    }
+    assert_eq!(ed.tool, Tool::Select);
+    let found: Vec<(String, String, String)> = placed.iter().map(|id| prj.pages[page].symbols.iter().find(|s| s.id == *id).unwrap()).map(|s| (s.tag.clone(), s.sym.clone(), s.pins.join("-"))).collect();
+    let want = [("-K77", "coil", "A1-A2"), ("-K77", "no", "13-14"), ("-K77", "nc", "21-22")].map(|(a, b, c)| (a.to_string(), b.to_string(), c.to_string()));
+    assert_eq!(found, want);
+}
+
+#[test]
 fn the_corner_tool_draws_a_device_box_of_any_shape() {
     let mut prj = Project::default();
     let ctx = egui::Context::default();
@@ -4929,6 +5146,122 @@ fn spikes_on_an_outline_do_not_fill_its_notch() {
         ((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)).abs() / 2.0
     }).sum();
     assert!((filled - 4344.0).abs() < 1.0, "{filled}");
+}
+
+#[test]
+fn a_cross_reference_of_a_cable_line_leads_to_the_line_on_the_other_page() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Schematic));
+    prj.cables.push(openecraft_core::model::Cable { id: 90, tag: "-W1".into(), cores: "1 2".into(), ..Default::default() });
+    for (page, id) in [(0, 7), (1, 8)] {
+        prj.pages[page].cable_defs.push(openecraft_core::model::CableDef { id, a: p(60., 100.), b: p(100., 100.), cable: "-W1".into(), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let idx = Index::build(&prj);
+    let area = render::cable_reference_targets(&prj, &idx, 0, &prj.pages[0].cable_defs[0])[0].0;
+    assert_eq!(ed.link_at(&prj, &idx, 0, area.center()), Some((1, 8)));
+}
+
+#[test]
+fn the_key_of_the_next_routing_places_the_next_variant_of_a_symbol() {
+    let mut prj = Project::new_default();
+    let line = openecraft_core::symbols::Prim::Line { a: p(0.0, -8.0), b: p(0.0, 8.0), dashed: false.into(), color: None, width: 0.0 };
+    let pin = |y: f32| openecraft_core::symlib::UserPin { pos: p(0.0, y), label: y.to_string(), ..Default::default() };
+    prj.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:lamp".into(), name: "Lamp".into(), prims: vec![line], pins: vec![pin(-8.0), pin(8.0)], ..Default::default() });
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    let lamp = prj.symbol("user:lamp").unwrap().key;
+    ed.set_tool(Tool::Place(lamp));
+    assert!(!ed.has_next_routing(&prj) && ed.variant_hint(&prj).is_none());
+    openecraft_core::symbol_inputs::make_symbol_variant(&mut prj, "user:lamp", None, None, 1, false).unwrap();
+    ed.place_mirror = true;
+    assert!(ed.variant_hint(&prj).unwrap().contains("A B"));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(pos2(500.0, 400.0))]);
+    ed.next_routing(&prj);
+    assert_eq!(ed.tool, Tool::Place("user:lamp?variant=B"));
+    assert!(ed.place_mirror, "the turn of the placement stays");
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(pos2(500.0, 400.0), true)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(pos2(500.0, 400.0), false)]);
+    assert_eq!(prj.pages[0].symbols.last().unwrap().sym, "user:lamp?variant=B");
+    ed.next_routing(&prj);
+    assert_eq!(ed.tool, Tool::Place("user:lamp"), "the first one follows the last");
+    ed.set_tool(Tool::Place("coil"));
+    ed.next_routing(&prj);
+    assert_eq!(ed.tool, Tool::Place("coil"));
+}
+
+#[test]
+fn ctrl_and_the_pointer_around_the_symbol_choose_its_variant() {
+    let mut prj = Project::new_default();
+    let line = openecraft_core::symbols::Prim::Line { a: p(0.0, -8.0), b: p(0.0, 8.0), dashed: false.into(), color: None, width: 0.0 };
+    let pin = |y: f32| openecraft_core::symlib::UserPin { pos: p(0.0, y), label: y.to_string(), ..Default::default() };
+    prj.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:lamp".into(), name: "Lamp".into(), prims: vec![line], pins: vec![pin(-8.0), pin(8.0)], ..Default::default() });
+    for rot in 1..4 {
+        openecraft_core::symbol_inputs::make_symbol_variant(&mut prj, "user:lamp", None, Some("A"), rot, false).unwrap();
+    }
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ed.set_tool(Tool::Place(prj.symbol("user:lamp").unwrap().key));
+    let start = pos2(500.0, 400.0);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(start)]);
+    let ctrl = Modifiers { ctrl: true, command: true, ..Default::default() };
+    frame_with(&mut ed, &ctx, &mut prj, 0, vec![], ctrl);
+    let at = ed.variant_turn.expect("the symbol stays");
+    for (dx, dy, key) in [(200.0, 0.0, "user:lamp?variant=B"), (0.0, 200.0, "user:lamp?variant=C"), (-200.0, 0.0, "user:lamp?variant=D"), (0.0, -200.0, "user:lamp"), (200.0, 0.0, "user:lamp?variant=B")] {
+        frame_with(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(start + vec2(dx, dy))], ctrl);
+        assert_eq!(ed.tool, Tool::Place(key));
+    }
+    // A click places it where it stayed, not under the pointer.
+    let end = start + vec2(200.0, 0.0);
+    for pressed in [true, false] {
+        let press = Event::PointerButton { pos: end, button: PointerButton::Primary, pressed, modifiers: ctrl };
+        frame_with(&mut ed, &ctx, &mut prj, 0, vec![press], ctrl);
+    }
+    let placed = prj.pages[0].symbols.last().unwrap();
+    assert_eq!((placed.sym.as_str(), placed.pos), ("user:lamp?variant=B", at));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(end)]);
+    assert!(ed.variant_turn.is_none() && ed.tool == Tool::Place("user:lamp?variant=B"), "without Ctrl it follows the pointer again");
+}
+
+/// F04.4: only the place of the drop counts, not the rows passed on the way.
+#[test]
+fn a_dragged_terminal_adopts_the_strip_where_it_is_dropped() {
+    let mut prj = Project::default();
+    for (id, tag, x, y) in [(1, "-X1", 40.0, 40.0), (2, "-X2", 40.0, 80.0), (3, "-X3", 40.0, 120.0), (7, "-X1", 100.0, 40.0)] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: id.to_string(), pos: p(x, y), adopted: id == 7, ..Default::default() });
+    }
+    prj.fix_next_id();
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, "Left").unwrap();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let to_row = |ed: &mut Editor, prj: &mut Project, from: f32, to: f32| {
+        drag(ed, &ctx, prj, 0, p(100.0, from), p(100.0, to));
+        let s = prj.pages[0].symbols.iter().find(|s| s.id == 7).unwrap();
+        (s.pos.y, s.tag.clone())
+    };
+    assert_eq!(to_row(&mut ed, &mut prj, 40.0, 160.0), (160.0, "-X1".into()), "no strip there: it keeps its own");
+    assert_eq!(to_row(&mut ed, &mut prj, 160.0, 120.0), (120.0, "-X3".into()));
+}
+
+#[test]
+fn shift_at_the_drop_keeps_the_tag_of_a_dragged_terminal() {
+    let mut prj = Project::default();
+    for (id, tag, x, y) in [(1, "-X1", 40.0, 40.0), (2, "-X2", 40.0, 120.0), (7, "-X1", 100.0, 40.0)] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: id.to_string(), pos: p(x, y), adopted: id == 7, ..Default::default() });
+    }
+    prj.fix_next_id();
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, "Left").unwrap();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    drag_with(&mut ed, &ctx, &mut prj, 0, p(100.0, 40.0), p(100.0, 120.0), Modifiers::SHIFT);
+    let s = prj.pages[0].symbols.iter().find(|s| s.id == 7).unwrap();
+    assert_eq!((s.pos.y, s.tag.as_str(), s.adopted), (120.0, "-X1", false));
 }
 
 /// Outside text mode the tag and the number of a selected terminal are dragged like the tag of a coil.
@@ -5216,7 +5549,7 @@ fn a_pump_dropped_on_a_pipe_turns_to_its_flow() {
     prj.pages[0].wires.push(Wire { id, a: p(68.0, 100.0), b: p(240.0, 100.0), ..Default::default() });
     let mut ed = Editor::default();
     let mut out = CanvasOutput::default();
-    ed.drop_at(&mut prj, 0, &PlacePayload { symbol: "pid_pump", tag: String::new(), label: String::new(), pins: Vec::new() }, None, p(160.0, 100.0), &mut out);
+    ed.drop_at(&mut prj, 0, &PlacePayload { symbol: "pid_pump", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 }, None, p(160.0, 100.0), &mut out);
     let s = prj.pages[0].symbols.last().unwrap();
     assert_eq!((Some(s.id), s.rot), (out.placed, 2));
     assert_eq!(prj.pages[0].wires.len(), 3, "cut, with the step to the outlet: {:?}", prj.pages[0].wires);
@@ -5226,6 +5559,58 @@ fn a_pump_dropped_on_a_pipe_turns_to_its_flow() {
     ed.set_tool(Tool::Place("pid_check_valve"));
     click(&mut ed, &ctx, &mut prj, 0, p(108.0, 100.0));
     assert_eq!(prj.pages[0].symbols.last().unwrap().rot, 2);
+}
+
+/// Each click on a wire asks for the core at the cursor; the key for the next variant goes on to the next core.
+#[test]
+fn the_cores_tool_asks_for_the_core_at_the_cursor() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 100, a: p(40.0, 40.0), b: p(40.0, 100.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::CableCores);
+    (ed.cable_target, ed.cores) = ("-W1".into(), vec!["1".into(), "2".into()]);
+    assert!(ed.hint().contains("core 1 of cable -W1"), "{}", ed.hint());
+    let mut clicked = |ed: &mut Editor, q: P, m: Modifiers| {
+        let at = ed.w2s(SCREEN, q);
+        frame_with(ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)], m);
+        frame_with(ed, &ctx, &mut prj, 0, vec![Event::PointerButton { pos: at, button: PointerButton::Primary, pressed: true, modifiers: m }], m);
+        let out = frame_with(ed, &ctx, &mut prj, 0, vec![Event::PointerButton { pos: at, button: PointerButton::Primary, pressed: false, modifiers: m }], m);
+        frame_with(ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at + vec2(300.0, 0.0))], m);
+        out
+    };
+    let req = clicked(&mut ed, p(40.0, 60.0), Modifiers::default()).place_core.unwrap();
+    assert_eq!((req.cable.as_str(), req.core.as_str(), req.at, req.replace), ("-W1", "1", p(40.0, 60.0), false));
+    assert!(clicked(&mut ed, p(40.0, 80.0), Modifiers::SHIFT).place_core.unwrap().replace);
+    let out = clicked(&mut ed, p(80.0, 60.0), Modifiers::default());
+    assert!(out.place_core.is_none() && out.message.is_some(), "no wire there");
+}
+
+/// The line drawn for a cable part is handed on: the application makes the cable.
+#[test]
+fn the_definition_line_of_a_cable_part_is_asked_for() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 100, a: p(40.0, 40.0), b: p(40.0, 100.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::CableDef);
+    ed.cable_part = Some("GEN.CBL-5G2.5".into());
+    assert!(ed.hint().contains("GEN.CBL-5G2.5"), "{}", ed.hint());
+    let mut asked = None;
+    for q in [p(36.0, 60.0), p(52.0, 60.0)] {
+        let at = ed.w2s(SCREEN, q);
+        for ev in [Event::PointerMoved(at), button(at, true), button(at, false), Event::PointerMoved(at + vec2(300.0, 0.0))] {
+            asked = asked.or(frame_with(&mut ed, &ctx, &mut prj, 0, vec![ev], Modifiers::default()).insert_cable);
+        }
+    }
+    assert_eq!(asked, Some(InsertCable { part: "GEN.CBL-5G2.5".into(), points: [p(36.0, 60.0), p(52.0, 60.0)] }));
+    assert!(prj.cables.is_empty() && prj.pages[0].cable_defs.is_empty());
+    ed.set_tool(Tool::CableDef);
+    assert!(ed.cable_part.is_none(), "the tool chosen again draws an ordinary line");
 }
 
 #[test]
@@ -5260,11 +5645,11 @@ fn incoming_and_outgoing_points_with_arrows_to_the_right_connect() {
     editor.place_rot = 2;
     editor.set_tool(Tool::Place(interruption::POINT));
     assert!(editor.places_point() && editor.place_outgoing);
-    editor.next_routing();
+    editor.next_routing(&prj);
     assert!(!editor.place_outgoing);
     let mut out = CanvasOutput::default();
     editor.place_at(&mut prj, page, interruption::POINT, &[p(40.0, 40.0)], &mut out);
-    editor.next_routing();
+    editor.next_routing(&prj);
     editor.place_at(&mut prj, page, interruption::POINT, &[p(200.0, 40.0)], &mut out);
     let types: Vec<_> = prj.pages[page].symbols.iter().map(|s| references::chain_direction(&prj, s)).collect();
     assert_eq!(types, [Some(false), Some(true)]);
@@ -5272,6 +5657,76 @@ fn incoming_and_outgoing_points_with_arrows_to_the_right_connect() {
     assert!(away[0] < -0.5 && away[1] > 0.5, "{away:?}");
     let [wire] = &prj.pages[page].wires[..] else { panic!("{:?}", prj.pages[page].wires) };
     assert_eq!((wire.a.x.min(wire.b.x), wire.a.x.max(wire.b.x)), (40.0, 200.0));
+}
+
+/// Two coils (7, 8) and a wire (9) in a group, a coil (6) beside it.
+fn grouped() -> Project {
+    let mut prj = Project::default();
+    prj.pages[0].symbols = vec![coil(6, p(60.0, 160.0), "-K6"), coil(7, p(100.0, 100.0), "-K7"), coil(8, p(180.0, 100.0), "-K8")];
+    prj.pages[0].wires.push(Wire { id: 9, a: p(220.0, 60.0), b: p(280.0, 60.0), ..Default::default() });
+    prj.fix_next_id();
+    item_groups::group(&mut prj.pages[0], &BTreeSet::from([7, 8, 9])).unwrap();
+    prj
+}
+
+#[test]
+fn a_click_on_a_member_selects_its_group_and_alt_or_the_switch_the_member_alone() {
+    let mut prj = grouped();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let group = BTreeSet::from([7, 8, 9]);
+    click(&mut ed, &ctx, &mut prj, 0, p(180.0, 100.0));
+    assert_eq!(ed.selection, group);
+    assert_eq!(ed.object(&prj, 0), BTreeSet::from([8]), "its properties are those of the coil clicked");
+    ed.selection.clear();
+    for pressed in [true, false] {
+        let at = ed.w2s(SCREEN, p(100.0, 100.0));
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at), secondary_button(at, pressed, Modifiers::NONE)]);
+    }
+    assert_eq!((&ed.selection, ed.object(&prj, 0)), (&group, BTreeSet::from([7])), "a right click picks as a click does");
+    click_with(&mut ed, &ctx, &mut prj, p(60.0, 160.0), Modifiers::SHIFT);
+    assert_eq!(ed.selection, BTreeSet::from([6, 7, 8, 9]));
+    assert_eq!(ed.object(&prj, 0), ed.selection, "more than the group");
+    click_with(&mut ed, &ctx, &mut prj, p(100.0, 100.0), Modifiers::SHIFT);
+    assert_eq!(ed.selection, BTreeSet::from([6]), "the group leaves the selection as a whole");
+    click_with(&mut ed, &ctx, &mut prj, p(100.0, 100.0), Modifiers::ALT);
+    assert_eq!(ed.selection, BTreeSet::from([7]));
+    ed.grouping = false;
+    click(&mut ed, &ctx, &mut prj, 0, p(180.0, 100.0));
+    assert_eq!(ed.selection, BTreeSet::from([8]));
+}
+
+#[test]
+fn a_window_over_a_member_selects_its_group_but_nothing_on_a_locked_layer() {
+    let mut prj = grouped();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    drag(&mut ed, &ctx, &mut prj, 0, p(240.0, 50.0), p(230.0, 70.0));
+    assert_eq!(ed.selection, BTreeSet::from([7, 8, 9]));
+    prj.layers.push(openecraft_core::graphics::Layer { name: "Held".into(), locked: true, ..Default::default() });
+    let shape = Shape { id: 20, a: p(20.0, 20.0), b: p(30.0, 20.0), layer: "Held".into(), ..Default::default() };
+    prj.pages[0].graphics_mut().shapes_mut().push(shape);
+    item_groups::group(&mut prj.pages[0], &BTreeSet::from([7, 20])).unwrap();
+    click(&mut ed, &ctx, &mut prj, 0, p(180.0, 100.0));
+    assert_eq!(ed.selection, BTreeSet::from([7, 8, 9]));
+}
+
+#[test]
+fn dragging_a_member_moves_its_group() {
+    let mut prj = grouped();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    drag(&mut ed, &ctx, &mut prj, 0, p(100.0, 100.0), p(100.0, 120.0));
+    let at = |prj: &Project, id: u64| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pos;
+    assert_eq!((at(&prj, 6), at(&prj, 7), at(&prj, 8)), (p(60.0, 160.0), p(100.0, 120.0), p(180.0, 120.0)));
+    assert_eq!(prj.pages[0].wires[0].a, p(220.0, 80.0));
+    ed.selection.clear();
+    drag_with(&mut ed, &ctx, &mut prj, 0, p(100.0, 120.0), p(100.0, 140.0), Modifiers::ALT);
+    assert_eq!((at(&prj, 7), at(&prj, 8)), (p(100.0, 140.0), p(180.0, 120.0)), "alone, and still in its group");
+    assert!(prj.pages[0].groups[0].contains(7));
 }
 
 /// #2567: with the whole page in view the grid was too fine to be drawn at all.

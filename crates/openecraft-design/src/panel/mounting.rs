@@ -1,5 +1,6 @@
 //! Explicit physical mounting relationships in a common enclosure frame.
 use super::{Enclosure,ItemKind,PanelItem};
+use crate::geom::P;
 use std::collections::{BTreeMap,BTreeSet,VecDeque};
 
 fn parents(items:&[PanelItem])->BTreeMap<u64,u64> {
@@ -63,7 +64,26 @@ pub fn remove_items(e:&mut Enclosure,ids:&[u64])->usize {
     for item in &mut e.items {
         if ids.contains(&item.mounted_on) {item.mounted_on=0;item.mounting_explicit=true;item.seated_on_rail=false;item.pair=Default::default();}
     }
+    super::item_surfaces::drop_orphans(e);
     old-e.items.len()
+}
+
+/// Moves items by `d` mm from where they stood in `from` (the items of the enclosure before the
+/// move, which a drag keeps while it goes on), with what is mounted on them. A device moved
+/// without its rail snaps onto a rail, one moved alone also beside its neighbour.
+pub fn move_items(e:&mut Enclosure,from:&[PanelItem],ids:&[u64],d:P) {
+    e.items=from.to_vec();
+    let held:BTreeSet<_>=ids.iter().copied().collect();
+    for it in e.items.iter_mut().filter(|i|held.contains(&i.id)) {it.x+=d.x;it.y+=d.y;}
+    let supports=parents(from);
+    for i in 0..e.items.len() {
+        let id=e.items[i].id;
+        if !held.contains(&id) || supports.get(&id).is_some_and(|s|held.contains(s)) {continue;}
+        let mut it=e.items[i].clone();
+        if held.len()==1 {super::snap_device(e,&mut it);} else {super::snap_to_rail(e,&mut it);}
+        e.items[i]=it;
+    }
+    carry_mounts(e,from,ids);
 }
 
 /// Carry descendants after moving their parents; explicitly moved children keep

@@ -10,12 +10,16 @@ use super::remote_ui::{kept, Answers};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::collab::ReadOnly;
+use openecraft_core::model::integration::ExportProfile;
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::tables::{self, Imported, TableKind};
 use egui::RichText;
 use std::collections::HashMap;
 use std::sync::Arc;
+
+mod scheme_ui;
+pub use scheme_ui::*;
 
 pub struct TablesUi {
     pub open: bool,
@@ -28,13 +32,18 @@ pub struct TablesUi {
     pub replace: String,
     /// Unit of the quantity columns of defined properties, by property key.
     pub units: tables::ViewUnits,
+    /// The scheme chosen (an export profile); empty: all columns.
+    pub scheme: String,
+    /// The scheme a file being chosen was written with.
+    pub importing: String,
+    pub edit: Option<SchemeEdit>,
     /// What working sections keep of the rows drawn.
     pub answers: Answers,
 }
 
 impl Default for TablesUi {
     fn default() -> Self {
-        TablesUi { open: false, kind: TableKind::Devices, filter: String::new(), buffer: HashMap::new(), column: 0, find: String::new(), replace: String::new(), units: tables::ViewUnits::new(), answers: Answers::default() }
+        TablesUi { open: false, kind: TableKind::Devices, filter: String::new(), buffer: HashMap::new(), column: 0, find: String::new(), replace: String::new(), units: tables::ViewUnits::new(), scheme: String::new(), importing: String::new(), edit: None, answers: Answers::default() }
     }
 }
 
@@ -42,6 +51,7 @@ pub enum Action {
     Export,
     ExportXlsx,
     Import,
+    Scheme(SchemeAsk),
     Jump(usize, u64),
 }
 
@@ -59,7 +69,10 @@ impl TablesUi {
     pub fn show(&mut self, kind: TableKind, filter: &str) {
         if self.kind != kind {
             self.buffer.clear();
+            self.edit = None;
         }
+        // The rows asked for are not to be hidden by a scheme.
+        self.scheme.clear();
         self.kind = kind;
         self.filter = filter.to_string();
     }
@@ -74,6 +87,8 @@ pub struct TablesOut {
     pub csv: Option<(String, String)>,
     /// The table as a workbook to save (file name, bytes).
     pub xlsx: Option<(String, Vec<u8>)>,
+    /// The scheme to export the table by.
+    pub profile: Option<ExportProfile>,
     /// Ask for a file to import into this table.
     pub import: Option<TableKind>,
     /// Select the item (page, id).
@@ -127,21 +142,36 @@ fn row_start(ui: &mut egui::Ui, r: &tables::Row, kept: Option<&str>, actions: &m
 
 /// `sections`: what working sections keep off the project; their cells are shown read only and left out of a change of
 /// many rows.
+#[allow(clippy::too_many_lines)]
 pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> TablesOut {
     let kind = st.kind;
     let all = {
         let values = session.values();
         tables::rows_with(&session.prj, &|o, k| values.get(o, k), &session.analysis.netlist, &session.analysis.open, &session.analysis.connections, kind, &st.units)
     };
+    let profiles: Vec<ExportProfile> = tables::scheme::schemes(&session.prj, kind).into_iter().cloned().collect();
+    let profile = profiles.iter().find(|p| p.name == st.scheme);
+    let (scheme, scheme_error) = match profile.map(|p| tables::scheme::Scheme::of_profile(&session.prj, p)) {
+        Some(Ok(s)) => (Some(s), None),
+        Some(Err(e)) => (None, Some(e)),
+        None => (None, None),
+    };
+    let (all, all_error) = match scheme.as_ref().filter(|s| !s.filter.is_empty()) {
+        Some(s) => tables::filter_rows(&session.prj, kind, &all, &s.filter).map_or_else(|e| (Vec::new(), Some(e)), |rows| (rows.into_iter().cloned().collect(), None)),
+        None => (all, None),
+    };
     let (rows, filter_error) = tables::filter_rows(&session.prj, kind, &all, &st.filter).map_or_else(|e| (Vec::new(), Some(e)), |rows| (rows, None));
+    let filter_error = scheme_error.or(all_error).or(filter_error);
     let columns = kind.columns();
     let prop_columns = tables::property_columns(&session.prj, kind, &st.units);
     let total = columns.len() + prop_columns.len();
     let name_of = |c: usize| -> String { columns.get(c).map_or_else(|| prop_columns[c - columns.len()].name.clone(), |col| tr(col.name).to_string()) };
     let column_editable = |c: usize| columns.get(c).map_or_else(|| prop_columns.get(c - columns.len()).is_some_and(|p| p.editable), |col| col.editable);
-    let editable: Vec<usize> = (0..total).filter(|&c| column_editable(c)).collect();
+    let shown: Vec<usize> = scheme.as_ref().map_or_else(|| (0..total).collect(), |s| s.columns.iter().map(|c| c.index).collect());
+    let informs = |c: usize| scheme.as_ref().is_some_and(|s| s.columns.iter().any(|x| x.index == c && x.information));
+    let editable: Vec<usize> = shown.iter().copied().filter(|&c| column_editable(c) && !informs(c)).collect();
     if !editable.contains(&st.column) {
-        st.column = editable[0];
+        st.column = editable.first().copied().unwrap_or(shown[0]);
     }
     let mut actions: Vec<Action> = Vec::new();
     let mut fill = None;
@@ -153,6 +183,7 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
         openecraft_ui::ui_kit::segmented_tabs(ui, "tables_tabs", &tabs, &mut st.kind);
         if st.kind != prev {
             st.buffer.clear();
+            st.edit = None;
         }
         ui.add_space(4.0);
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
@@ -171,6 +202,18 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
                 if ui.button(tr("Import CSV / Excel…")).on_hover_text(tr("Changed cells of a CSV or Excel file exported here (rows by their key)")).clicked() {
                     actions.push(Action::Import);
                 }
+                ui.separator();
+                ui.label(tr("Scheme"));
+                let none = tr("(none)");
+                egui::ComboBox::from_id_salt("tbl_scheme_choice").selected_text(profile.map_or(none, |p| p.name.as_str())).show_ui(ui, |ui| {
+                    ui.selectable_value(&mut st.scheme, String::new(), none);
+                    for p in &profiles {
+                        ui.selectable_value(&mut st.scheme, p.name.clone(), &p.name);
+                    }
+                }).response.on_hover_text(tr("The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with"));
+                if ui.selectable_label(st.edit.is_some(), tr("Edit scheme…")).clicked() {
+                    st.edit = if st.edit.is_some() { None } else { Some(SchemeEdit::new(&session.prj, kind, profile)) };
+                }
             });
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Column"));
@@ -188,21 +231,25 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
                     ui.label(text);
                     rows_told(session, st, kind, &mut answers, &rows, find, sections).iter().for_each(|t| drop(ui.label(t)));
                 };
-                if ui.add_enabled(!st.find.is_empty(), egui::Button::new(tr("Replace"))).on_hover_ui(|ui| tip(ui, tr("In the filtered rows"), &st.find)).clicked() {
+                if ui.add_enabled(!st.find.is_empty() && !editable.is_empty(), egui::Button::new(tr("Replace"))).on_hover_ui(|ui| tip(ui, tr("In the filtered rows"), &st.find)).clicked() {
                     fill = Some(false);
                 }
-                if ui.button(tr("Fill")).on_hover_ui(|ui| tip(ui, tr("Sets the column of all filtered rows to the replacement"), "")).clicked() {
+                if ui.add_enabled(!editable.is_empty(), egui::Button::new(tr("Fill"))).on_hover_ui(|ui| tip(ui, tr("Sets the column of all filtered rows to the replacement"), "")).clicked() {
                     fill = Some(true);
                 }
             });
+            if let Some(ask) = st.edit.as_mut().and_then(|edit| scheme_editor(ui, &session.prj, kind, edit)) {
+                actions.push(Action::Scheme(ask));
+            }
         });
         egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new(("tbl", kind.key())).striped(true).num_columns(total + 1).spacing([8.0, 3.0]).show(ui, |ui| {
+            egui::Grid::new(("tbl", kind.key())).striped(true).num_columns(shown.len() + 1).spacing([8.0, 3.0]).show(ui, |ui| {
                 ui.label("");
-                for c in columns {
-                    ui.label(RichText::new(tr(c.name)).strong());
-                }
-                for c in &prop_columns {
+                for &c in &shown {
+                    let Some(c) = c.checked_sub(columns.len()).and_then(|c| prop_columns.get(c)) else {
+                        ui.label(RichText::new(name_of(c)).strong());
+                        continue;
+                    };
                     ui.horizontal(|ui| {
                         ui.label(RichText::new(&c.name).strong());
                         if c.units.len() > 1 {
@@ -222,8 +269,8 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
                     let whys = kept_cells(session, &mut answers, kind, r, &editable, sections);
                     let why = |c: usize| whys.get(c).and_then(Option::as_deref);
                     row_start(ui, r, editable.iter().find_map(|&c| why(c)), &mut actions);
-                    for (c, cell) in r.cells.iter().enumerate() {
-                        if !column_editable(c) || r.locked {
+                    for (c, cell) in shown.iter().filter_map(|&c| Some((c, r.cells.get(c)?))) {
+                        if !column_editable(c) || informs(c) || r.locked {
                             ui.label(cell.replace('\n', " "));
                             continue;
                         }
@@ -262,9 +309,17 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
     run_steps(session, &st.units, kind, steps, sections, &mut out, &mut problems);
     for a in actions {
         match a {
+            Action::Export | Action::ExportXlsx if profile.is_some() => {
+                let exporter = if matches!(a, Action::Export) { tables::scheme::CSV } else { tables::scheme::XLSX };
+                out.profile = profile.map(|p| ExportProfile { exporter: exporter.to_string(), ..p.clone() });
+            }
             Action::Export => out.csv = Some((format!("{}.csv", kind.key()), tables::to_csv(&session.prj, kind, &all))),
             Action::ExportXlsx => out.xlsx = Some((format!("{}.xlsx", kind.key()), tables::to_xlsx(&session.prj, kind, &all))),
-            Action::Import => out.import = Some(kind),
+            Action::Import => {
+                st.importing.clone_from(&st.scheme);
+                out.import = Some(kind);
+            }
+            Action::Scheme(ask) => problems.extend(scheme_step(session, st, kind, ask).err()),
             Action::Jump(page, id) => out.jump = Some((page, id)),
         }
     }
@@ -272,6 +327,29 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
         out.notices.push(if problems.len() > 1 { tr_fmt!("{} (and {} more)", p, problems.len() - 1) } else { p.clone() });
     }
     out
+}
+
+/// Saves, deletes or closes the scheme being edited; a saved one is the one chosen.
+pub fn scheme_step(session: &mut Session, st: &mut TablesUi, kind: TableKind, ask: SchemeAsk) -> Result<(), String> {
+    let Some(edit) = &st.edit else { return Ok(()) };
+    match ask {
+        SchemeAsk::Save => {
+            let p = edit.profile(&session.prj, kind)?;
+            let name = p.name.clone();
+            edit_copy(session, "set_export_profile", |prj| openecraft_core::interchange::put_profile(prj, p))?;
+            st.scheme = name;
+        }
+        SchemeAsk::Delete => {
+            let name = st.scheme.clone();
+            if !name.is_empty() {
+                edit_copy(session, "remove_export_profile", |prj| openecraft_core::interchange::remove_profile(prj, &name).map(|_| ()))?;
+                st.scheme.clear();
+            }
+        }
+        SchemeAsk::Close => {}
+    }
+    st.edit = None;
+    Ok(())
 }
 
 /// The replacement in the rows of `rows` that are on no released page.
@@ -316,17 +394,29 @@ pub fn tables_step(session: &mut Session, kind: TableKind, units: &tables::ViewU
 }
 
 /// Applies the CSV or Excel file `file` to the table `kind` it was exported from (`tables::apply_file`) as one undo step named
-/// `import_table`, from the analysis as it is now, without the cells `sections` keep.
+/// `import_table`, from the analysis as it is now, without the cells `sections` keep. Gives the number of changed cells, the
+/// new objects and the problems of single rows.
+/// `scheme`: the name of the scheme the file was written with (empty: none).
 /// A file that is refused as a whole (empty, no key column) changes nothing and makes no step.
-pub fn import_csv(session: &mut Session, plugins: &Plugins, kind: TableKind, file: impl AsRef<[u8]>, sections: &[Arc<ReadOnly>]) -> Result<Imported, String> {
+pub fn import_csv(session: &mut Session, plugins: &Plugins, kind: TableKind, scheme: &str, file: impl AsRef<[u8]>, sections: &[Arc<ReadOnly>]) -> Result<Imported, String> {
     session.analysis_now(plugins);
     let (netlist, open) = (session.analysis.netlist.clone(), session.analysis.open.clone());
     let mut done = Imported::default();
     edit_copy(session, "import_table", |prj| {
-        done = tables::apply_file(prj, &netlist, &open, kind, file.as_ref(), &|prj, row, column, value| entry(sections, prj, &open, kind, row, column, value))?;
+        done = import(prj, &netlist, &open, kind, scheme, file.as_ref(), sections)?;
         Ok(())
     })?;
     Ok(done)
+}
+
+/// Reads `file` into the table `kind` of `prj`, by the scheme it was written with, without what `sections` keep.
+fn import(prj: &mut Project, netlist: &Netlist, open: &Netlist, kind: TableKind, scheme: &str, file: &[u8], sections: &[Arc<ReadOnly>]) -> Result<Imported, String> {
+    let keeps = |prj: &Project, row: &tables::Row, column: usize, value: &str| entry(sections, prj, open, kind, row, column, value);
+    if scheme.is_empty() {
+        return tables::apply_file(prj, netlist, open, kind, file, &keeps);
+    }
+    let scheme = tables::scheme::Scheme::of_profile(prj, openecraft_core::interchange::profile(prj, scheme)?)?;
+    tables::apply_scheme(prj, netlist, open, &scheme, file, &keeps)
 }
 
 fn entry(sections: &[Arc<ReadOnly>], prj: &Project, open: &Netlist, kind: TableKind, row: &tables::Row, column: usize, value: &str) -> Option<String> {
@@ -335,14 +425,12 @@ fn entry(sections: &[Arc<ReadOnly>], prj: &Project, open: &Netlist, kind: TableK
 
 /// What [`import_csv`] would leave out of `file`, to be told before it is applied: the number of cells and why. Nothing is
 /// read without `sections`; a file that is refused tells nothing.
-pub fn import_kept(session: &mut Session, plugins: &Plugins, kind: TableKind, file: &[u8], sections: &[Arc<ReadOnly>]) -> Option<String> {
+pub fn import_kept(session: &mut Session, plugins: &Plugins, kind: TableKind, scheme: &str, file: &[u8], sections: &[Arc<ReadOnly>]) -> Option<String> {
     if sections.is_empty() {
         return None;
     }
     session.analysis_now(plugins);
-    let open = &session.analysis.open;
-    let keeps = |prj: &Project, row: &tables::Row, column: usize, value: &str| entry(sections, prj, open, kind, row, column, value);
-    let done = tables::apply_file(&mut Project::clone(&session.prj), &session.analysis.netlist, open, kind, file, &keeps).ok()?;
+    let done = import(&mut Project::clone(&session.prj), &session.analysis.netlist, &session.analysis.open, kind, scheme, file, sections).ok()?;
     done.kept.map(|(n, why)| tr_fmt!("{} cells are read only and stay as they are: {}", n, why))
 }
 

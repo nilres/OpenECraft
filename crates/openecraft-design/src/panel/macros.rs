@@ -134,7 +134,7 @@ pub fn macro_from_items(e: &super::Enclosure, ids: &[u64], name: &str) -> Option
     let out = items
         .into_iter()
         .map(|i| {
-            let mut it = PanelItem { id: if has_mounts {local[&i.id]} else {0}, group: 0, ..i.clone() };
+            let mut it = PanelItem { id: if has_mounts {local[&i.id]} else {0}, group: 0, legend_number: 0, ..i.clone() };
             it.set_tag("");
             it.set_owner_device("");
             if it.mounted_on!=0 {it.mounted_on=local.get(&it.mounted_on).copied().unwrap_or(0);it.mounting_explicit=true;}
@@ -162,7 +162,7 @@ pub fn insert_macro(prj: &mut Project, enc: usize, m: &PanelMacro, face: Face, a
         return Vec::new();
     }
     let group = prj.new_id();
-    prj.layout.enclosures[enc].groups.push(ItemGroup { id: group, name: m.title().to_string(), source: m.name.clone() });
+    prj.layout.enclosures[enc].groups.push(ItemGroup { id: group, name: m.title().to_string(), source: m.name.clone(), ..Default::default() });
     fill(prj, enc, m, face, at, group, &[])
 }
 
@@ -201,7 +201,7 @@ pub fn insert_around(prj: &mut Project, enc: usize, id: u64, m: &PanelMacro) -> 
     }
     rest.face = main.face;
     let group = prj.new_id();
-    prj.layout.enclosures[enc].groups.push(ItemGroup { id: group, name: m.name.clone(), source: String::new() });
+    prj.layout.enclosures[enc].groups.push(ItemGroup { id: group, name: m.name.clone(), source: String::new(), handle: None });
     let ids = fill(prj, enc, &rest, placed.face, P { x: placed.x - main.x, y: placed.y - main.y }, group, &[]);
     for it in &mut prj.layout.enclosures[enc].items {
         if it.id == id {

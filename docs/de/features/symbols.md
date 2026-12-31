@@ -16,7 +16,7 @@ Leistungsschalter, Fehlerstromschutzschalter, Motorschutzschalter, Überlastrela
 DC- / EC-Motoren und Lüfter, Meldeleuchten, Leuchten (L, N, PE), Signalleuchten, Sirenen,
 anzeigende, schreibende und zählende Messgeräte, Stromwandler,
 1- und 3-phasige Transformatoren (Schaltgruppen) und Spartransformatoren, Gleichrichter
-und Umrichter, Klemmen, SPS-Ein-/Ausgänge, Potenziale, Unterbrechungspunkte sowie
+und Umrichter, Klemmen, Verbindungsverteiler und Leitungsverbinder, Sammelschienenanschlüsse, SPS-Ein-/Ausgänge, Potenziale, Unterbrechungspunkte sowie
 Elektronik: Widerstände, Kondensatoren (auch gepolt), Dioden, Z- und Fotodioden, LEDs,
 NPN- / PNP-Transistoren, N-Kanal-MOSFET, Thyristor, Triac, NTC-Thermistor,
 Fotowiderstand, Optokoppler und Brückengleichrichter.
@@ -70,6 +70,31 @@ platzierten Symbols zeigen seine Eingaben als Felder (Befehl `set_symbol_inputs`
 entfernen würde, wird abgelehnt und nennt die Leitung. Das Installationssymbol *Steckdose, 1-
 bis 4-fach* zeichnet so einfach bis vierfach mit und ohne USB und IP44. Die Prüfung *Eingaben
 von Symbolen* listet Eingaben ohne Wert.
+
+Ein Symbol des Projekts kann bis zu acht gezeichnete **Varianten** haben, A bis H, mit denselben
+Anschlusspunkten. Im Symboleditor kopiert *Neue Variante* die angezeigte wie gezeichnet, gedreht oder
+gespiegelt; danach wird sie für sich geändert, und neue Grafik gehört zur angezeigten Variante. Beim
+Platzieren läuft die Tabulatortaste (änderbar unter *Tastenkürzel…*) durch die Varianten, und die Variante
+eines platzierten Symbols ist ein Feld seiner Eigenschaften: Kennzeichen, Bezeichnungen und Leitungen
+bleiben. Befehle: `make_symbol_variant` und `remove_symbol_variant`.
+
+Bei gedrückter Strg-Taste bleibt das zu platzierende Symbol stehen, und der Zeiger um es herum wählt die Variante: die erste
+über ihm, die anderen im Uhrzeigersinn. *Als Standard* im Symboleditor bestimmt, mit welcher Variante eine neue Platzierung
+beginnt; die platzierten Symbole behalten die, mit der sie gezeichnet sind. Befehl: `set_default_symbol_variant`. *Als Standard
+in der Bibliothek* tut es für alle Symbole der Bibliothek mit dieser Variante (`set_default_library_variant`). Ein Rechtsklick
+auf das Symbol im Einfügezentrum zeigt seine Varianten, und ein Klick auf eine platziert das Symbol darin. Der Symboleditor zeigt
+das nächste Symbol in derselben Variante oder meldet, dass es sie nicht hat.
+
+Ein Symbol kann außerdem eine Variante für **Kontaktspiegel** haben (*Neue Variante › Kontaktspiegel*). Der Kontaktspiegel einer
+Spule oder einer anderen Hauptfunktion zeichnet den Kontakt damit statt mit dem üblichen Zeichen: liegend, wie sie gezeichnet
+ist (der erste Anschlusspunkt links: *Um 270° gedreht* für einen stehenden Kontakt), die Mitte zwischen ihren Anschlusspunkten in der Zeile, verkleinert, wo sie zu groß ist. Auch eine Hilfsfunktion, die kein Kontakt ist,
+übernimmt sie. Sie zählt nicht zu den acht, wird nie platziert, und ihre Texte entfallen: Die Bezeichnungen kommen vom Kontakt. Ein nicht
+platzierter Kontakt eines Artikels behält das übliche Zeichen. Befehle: `make_symbol_variant` und `remove_symbol_variant` mit `image` als Variante.
+
+Jede Variante kann eine eigene **Eigenschaftsanordnung** haben (Symboleditor, *Eigenschaftsanordnung*; in den Eigenschaften eines
+platzierten Symbols *Standard für Variante*), ohne eigene hat sie die des Symbols. Eine neue Platzierung erhält sie. Ein platziertes
+Symbol mit der Standardanordnung seiner Variante übernimmt beim Wechsel der Variante die der anderen und behält die an ihm geänderten Texte;
+ein anders angeordnetes bleibt, wie es ist. Befehl: `set_default_property_scheme` mit der Variante im Schlüssel (`user:lamp?variant=B`).
 
 Die Liste der Normen des Projekts entscheidet, wie die mitgelieferten Symbole gezeichnet
 werden (Befehl `set_standards`, mit `--kind symbol` auch nur für Symbole): mit `ch` vorn

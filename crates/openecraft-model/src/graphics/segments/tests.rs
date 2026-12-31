@@ -152,3 +152,44 @@ fn shapes_of_a_later_version_have_no_table() {
     let s = shape(ShapeKind::Other("cloud"));
     assert!(points(&s).is_empty() && segments(&s).is_empty());
 }
+
+/// A polyline over (0, 0), (10, 0), (10, 10) whose first segment bends by half a turn.
+fn bent() -> Shape {
+    Shape { pts: vec![p(0.0, 0.0), p(10.0, 0.0), p(10.0, 10.0)], arcs: vec![180.0], ..shape(ShapeKind::Polyline) }
+}
+
+#[test]
+fn a_bent_segment_is_an_arc_counter_clockwise_from_its_start() {
+    let mut s = bent();
+    assert!(crate::graphics::shape_hit(&s, p(5.0, 5.0), 0.05), "from the left to the right round below");
+    let r = crate::graphics::shape_bounds(&s);
+    assert!((r.max.y - 10.0).abs() < 0.01 && r.min.y > -0.01);
+    s.arcs = vec![-180.0];
+    assert!(crate::graphics::shape_hit(&s, p(5.0, -5.0), 0.05));
+    s.spline = true;
+    assert!(!crate::graphics::has_arcs(&s), "a spline has no arcs");
+}
+
+#[test]
+fn a_new_point_halves_an_arc_and_a_removed_one_leaves_a_straight_way() {
+    let mut s = bent();
+    let before = crate::graphics::shape_size(&s).1;
+    assert_eq!(insert_point(&mut s, 0), Some(1));
+    assert!(s.pts[1].dist(p(5.0, 5.0)) < 1e-3, "{:?}", s.pts);
+    assert_eq!(s.arcs, [90.0, 90.0]);
+    assert!((crate::graphics::shape_size(&s).1 - before).abs() < 0.05, "the same way");
+    assert!(remove_point(&mut s, 1));
+    assert!(s.arcs.is_empty());
+    let mut s = Shape { kind: ShapeKind::Polygon, pts: vec![p(0.0, 0.0), p(10.0, 0.0), p(10.0, 10.0), p(0.0, 10.0)], arcs: vec![0.0, 90.0, 0.0, 45.0], ..Default::default() };
+    assert!(remove_point(&mut s, 0));
+    assert_eq!(s.arcs, [90.0], "the arcs stay with their segments");
+}
+
+#[test]
+fn only_segments_of_polylines_and_polygons_bend() {
+    let mut s = bent();
+    assert!(set_arc(&mut s, 1, 45.0) && segments(&s)[1].sweep == 45.0);
+    assert!(!set_arc(&mut s, 2, 45.0) && !set_arc(&mut s, 0, 360.0));
+    assert!(set_arc(&mut s, 0, 0.0) && set_arc(&mut s, 1, 0.0) && s.arcs.is_empty());
+    assert!(!set_arc(&mut shape(ShapeKind::Rect), 0, 45.0));
+}

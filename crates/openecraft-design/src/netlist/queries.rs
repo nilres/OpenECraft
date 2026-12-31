@@ -122,10 +122,19 @@ pub fn rest(prj: &Project) -> Project {
     r.numbering_schemes.clear();
     r.comparison_schemes.clear();
     r.component_classes.clear();
+    r.panel_label_schemes.clear();
+    r.address_schemes.clear();
+    r.member_numberings.clear();
+    r.plc_numbering_schemes.clear();
+    r.macro_update_schemes.clear();
     r.collected_files.clear();
+    r.bill_numbers = Default::default();
+    r.monitored_parts.clear();
     r.forms = Default::default();
     r.report_blocks.clear();
-    r.revisions.clear();
+    // Of the releases only the wiring order the nets on released pages keep.
+    let wiring = prj.revisions.iter().rev().find(|r| r.state == crate::model::revision::State::Released && !r.wiring.is_empty()).map(|r| r.wiring.clone());
+    r.revisions = wiring.map(|wiring| crate::model::revision::Revision { wiring, ..Default::default() }).into_iter().collect();
     r.review = Default::default();
     r.workflow = Default::default();
     r.template = Default::default();
@@ -172,7 +181,7 @@ fn page_scan(db: &Db, (key, bridge): (u64, u64)) -> Result<PageScan, Error> {
     let host = db.get(&HOST, ())?;
     // Only a page with terminals on the block of another reads their bottom terminals.
     let bases: Arc<BlockBases> = if page.symbols.iter().any(on_block) { db.input("block_bases", &key)? } else { Arc::default() };
-    Ok(PageScan::new(&host.0, &page, bridge == 1, &bases))
+    Ok(PageScan::new(&host.0, &page, if bridge == 1 { Sides::Joined } else { Sides::Apart }, &bases))
 }
 
 /// The scans of the schematic pages (page index, scan), equal while a netlist joins them alike: one kept for an equal one
@@ -406,8 +415,24 @@ fn place_host(db: &Db, (): ()) -> Result<PlaceHost, Error> {
 fn page_places(db: &Db, key: u64) -> Result<Vec<Place>, Error> {
     let (page, host) = (page(db, key)?, db.get(&PLACE_HOST, ())?);
     let prj = &host.prj;
+    // A piece stands where its terminal does, which can be on any page.
+    let mut terminals: HashMap<u64, SymbolInst> = HashMap::new();
+    let pieces: HashSet<u64> = page.symbols.iter().filter(|s| s.is_piece()).map(|s| s.function).collect();
+    if !pieces.is_empty() {
+        for &(key, _) in db.input::<(), Pages>("pages", &())?.iter() {
+            for s in crate::netlist::queries::page(db, key)?.symbols.iter().filter(|s| pieces.contains(&s.id)) {
+                terminals.entry(s.id).or_insert_with(|| s.clone());
+            }
+        }
+    }
     let tagged = |s: &SymbolInst| !s.is_placement() && prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag());
-    Ok(page.symbols.iter().map(|s| if tagged(s) { place_of(prj, &host.pos, host.items.locate(prj, s)) } else { (usize::MAX, None) }).collect())
+    let at = |s: &SymbolInst| place_of(prj, &host.pos, host.items.locate(prj, s));
+    let place = |s: &SymbolInst| match terminals.get(&s.function).filter(|f| s.is_piece() && !f.is_placement() && f.tag == s.tag) {
+        Some(terminal) => at(terminal),
+        None if s.is_piece() || tagged(s) => at(s),
+        None => (usize::MAX, None),
+    };
+    Ok(page.symbols.iter().map(place).collect())
 }
 
 /// The indexes of the pages a net runs over, each as often as it has something there.
@@ -533,7 +558,7 @@ fn page_nets(db: &Db, owner: u64) -> Result<Nets, Error> {
     let mut bridged: HashMap<usize, usize> = HashMap::new();
     for (at, &ni) in owned.iter().enumerate() {
         let net = &open.nets[ni];
-        let far = net.pins.iter().chain(&net.view_pins).any(|p| on_block(symbol(p)));
+        let far = net.pins.iter().chain(&net.view_pins).any(|p| on_block(symbol(p)) || symbol(p).is_piece());
         let repeated = net.wires.iter().any(|(_, id)| open.wire_net.get(id) != Some(&ni)) || net.pins.iter().any(|p| open.pin_net.get(&(symbol(p).id, p.pin)) != Some(&ni));
         if far || repeated || net.wires.iter().any(|(pi, _)| pages[pi].values.cable_per_connection()) {
             return Ok(Nets { whole: true, ..Nets::default() });
@@ -546,7 +571,7 @@ fn page_nets(db: &Db, owner: u64) -> Result<Nets, Error> {
             out.nl.nets.push(bare(&Net { pins: Vec::new(), view_pins: Vec::new(), wires: Vec::new(), ..net.clone() }));
             let at = out.nl.nets.len() - 1;
             if !crate::potentials::own_potential(&rest, net) {
-                out.passed.insert(at, crate::potentials::passed_through(&rest, &nl, ni, &partner)?);
+                out.passed.insert(at, crate::potentials::passed_through(&rest, &nl, ni, &|n| crate::potentials::own_potential(&rest, &nl.nets[n]), true, &partner)?);
             }
             bridged.insert(ni, at);
             Ok(at)
@@ -674,7 +699,10 @@ fn connections_on(prj: &Project, nl: &Netlist, open: &Netlist, nets: &[usize], c
     let runs: BTreeSet<usize> = nets.iter().flat_map(|&ni| open.nets[ni].wires.iter().map(|w| w.0)).collect();
     let (tees, points) = (junctions::Tees::of_pages(prj, &runs), crate::model::connection::Index::new(prj, runs.iter().copied()));
     let place = |p: PinRef| places[&(p.page, p.sym)];
-    let cx = Ctx { prj, nl, open, assigned, tees: &tees, paths, points: &points, joints, place: &place, rows: &paths.rows };
+    let orders = runs.iter().any(|&pi| prj.pages[pi].conn_defs.iter().any(|c| !c.order.is_empty()));
+    // Nothing lies where it is drawn on the pages of known chains, whose nets pass through no device ([`page_ends`]).
+    let passed_devices = if chains.is_empty() { passed_on(prj, runs.iter().copied()) } else { HashMap::new() };
+    let cx = Ctx { prj, nl, open, assigned, tees: &tees, paths, points: &points, joints, orders, released: &order::Released::new(prj), place: &place, rows: &paths.rows, passed: &passed_devices };
     let mut out = Vec::new();
     for (at, &ni) in nets.iter().enumerate() {
         let mut conns = Vec::new();
@@ -744,6 +772,8 @@ pub struct NetQueries {
     blocks: HashMap<u64, std::collections::BTreeSet<u64>>,
     /// The keys of the pages in project order at the last sync.
     order: Vec<u64>,
+    /// Tag and designation of the functions on no page yet at the last sync: one can be the bottom terminal of a block.
+    unplaced: BlockBases,
     /// The ids of the device rows held as inputs; `None` before the first sync.
     devices: Option<BTreeSet<u64>>,
 }
@@ -790,9 +820,13 @@ impl NetQueries {
         // The device table is an input of its own (`sync_devices`): an edit of it alone leaves the rest alone.
         if changes.is_none_or(ChangeSet::beyond_devices) {
             let mut rest = rest(prj);
-            // The spare terminals and end brackets of a strip and the thickness of a cable take room in the panel only,
-            // and which side of a terminal is external is a matter of the reports.
-            rest.strips.values_mut().for_each(|d| (d.spares, d.manual_accessories, d.external_below) = (0, false, false));
+            // The spare terminals and accessories of a strip and the thickness of a cable take room in the panel only,
+            // and which side of a terminal is external and which reports show the strip are matters of the reports.
+            rest.strips.values_mut().for_each(|d| {
+                (d.spares, d.manual_accessories, d.external_below, d.no_main_terminals) = (0, false, false, false);
+                d.accessories.clear();
+                d.left_out.clear();
+            });
             rest.cables.iter_mut().for_each(|c| c.diameter = 0.0);
             self.db.set_input("rest", &(), rest, Durability::High);
             let members: Vec<Harness> = prj.harnesses.iter().map(|h| Harness { tag: h.tag.clone(), lines: h.lines.clone(), wires: h.wires.clone(), ..Harness::default() }).collect();
@@ -843,7 +877,7 @@ impl NetQueries {
             }
             self.blocks.remove(key);
         }
-        self.sync_blocks(&list, &left, &fresh);
+        self.sync_blocks(prj, &list, &left, &fresh);
         self.db.set_input("pages", &(), list, Durability::Low);
     }
 
@@ -877,7 +911,7 @@ impl NetQueries {
     /// ([`block_bases`] restricted to them): the pages that changed or came (`fresh`) and those whose
     /// blocks name a symbol of a page that changed, came or left (`left`: as it was), all of them when
     /// the order of the pages changed.
-    fn sync_blocks(&mut self, list: &Pages, left: &[(u64, Arc<Page>)], fresh: &HashSet<u64>) {
+    fn sync_blocks(&mut self, prj: &Project, list: &Pages, left: &[(u64, Arc<Page>)], fresh: &HashSet<u64>) {
         for key in fresh {
             let refs: std::collections::BTreeSet<u64> = self.pages[key].symbols.iter().filter(|s| on_block(s)).map(|s| s.block).collect();
             if refs.is_empty() {
@@ -891,12 +925,14 @@ impl NetQueries {
         let order: Vec<u64> = list.iter().map(|&(key, _)| key).collect();
         let reordered = order != self.order;
         self.order = order;
+        let unplaced: BlockBases = prj.unplaced_functions().map(|s| (s.id, (s.tag.clone(), s.label.clone()))).collect();
+        let before = std::mem::replace(&mut self.unplaced, unplaced);
         if self.blocks.is_empty() {
             // No page stands on a block: nothing to look up.
             self.holders = None;
             return;
         }
-        let mut touched = HashSet::new();
+        let mut touched: HashSet<u64> = before.keys().chain(self.unplaced.keys()).filter(|id| before.get(id) != self.unplaced.get(id)).copied().collect();
         let all = if let Some(holders) = self.holders.as_mut() {
             for (key, old) in left {
                 note_holders(holders, *key, old, false, &mut touched);
@@ -927,9 +963,12 @@ impl NetQueries {
             let bases: BlockBases = refs
                 .iter()
                 .filter_map(|b| {
-                    let holder = holders.get(b)?.iter().min_by_key(|k| at.get(*k).copied().unwrap_or(usize::MAX))?;
-                    let s = self.pages.get(holder)?.symbols.iter().find(|s| s.id == *b)?;
-                    Some((*b, (s.tag.clone(), s.label.clone())))
+                    let placed = || {
+                        let holder = holders.get(b)?.iter().min_by_key(|k| at.get(*k).copied().unwrap_or(usize::MAX))?;
+                        let s = self.pages.get(holder)?.symbols.iter().find(|s| s.id == *b)?;
+                        Some((s.tag.clone(), s.label.clone()))
+                    };
+                    Some((*b, placed().or_else(|| self.unplaced.get(b).cloned())?))
                 })
                 .collect();
             self.db.set_input("block_bases", key, bases, Durability::Low);

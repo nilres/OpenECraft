@@ -1,0 +1,2 @@
+- **Connections grouped in the navigator:** *Choose view* in the menu of the Connections pane groups the connections by source and target, potential, class, cable or page.
+- **Next free wire number:** a button behind the field *Wire number* counts the number on to the next one no connection has. Command `next_wire_number`.

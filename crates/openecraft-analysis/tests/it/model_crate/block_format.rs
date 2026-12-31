@@ -926,7 +926,7 @@ fn a_format_with_sets_is_checked_and_its_cost_grows_with_the_project() {
     let unknown = check(&prj, ObjectClass::Device, "count(connection_pointz)");
     assert_eq!(unknown.errors.len(), 1, "{:?}", unknown.errors);
     // A set weighs by the largest one of the project.
-    let (small, big) = (SetSizes { functions: 1, connection_points: 1, target: 1, device_parts: 1, channels: 1, station_cards: 1 }, SetSizes::of(&prj));
+    let (small, big) = (SetSizes { functions: 1, page_functions: 1, connection_points: 1, target: 1, device_parts: 1, channels: 1, station_cards: 1 }, SetSizes::of(&prj));
     assert!(big.connection_points >= 6 && big.functions >= 1, "{big:?}");
     let program = program("sum(connection_points.target.cross_section)", &[]).unwrap();
     assert!(estimate_sets(&program, &big) > estimate_sets(&program, &small));

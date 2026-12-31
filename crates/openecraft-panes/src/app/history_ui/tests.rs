@@ -98,3 +98,27 @@ fn broken_segments_and_a_clean_up_are_told() {
     assert_eq!((l.matched, l.broken, l.cleaned_before.as_deref()), (3, 1, Some("2026-11-01")));
     assert_eq!((l.rows[0].ops.clone(), l.rows[0].objects.clone()), (vec!["create".to_string()], vec![5]));
 }
+
+#[test]
+fn a_right_click_on_a_change_shows_its_object() {
+    use crate::test_steps::{choose, row_menu};
+    use openecraft_core::store::{layout, ProjectFolder};
+    let dir = std::env::temp_dir().join(format!("openecraft-history-pane-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let (mut prj, _, page, other, symbol) = plant();
+    prj.info.id = Project::new_with_id().info.id;
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace(ProjectFolder::open(&manifest).unwrap().load().unwrap().project, Some(manifest.display().to_string()), None);
+    let lines = [rename(1, symbol, page, 0, "Ann", "move"), rename(2, other, PROJECT, 1, "Bob", "rename_page"), rename(3, u64::MAX, PROJECT, 2, "Bob", "delete")];
+    journal_history::keep(&*s.file_system(), &dir.join("plant"), &lines).unwrap();
+    let wanted = target(&s.prj, &[symbol, page]);
+    let (mut st, ctx) = (HistoryUi::default(), egui::Context::default());
+    let mut pane = |ui: &mut egui::Ui| history_pane(&mut s, &mut st, None, ui);
+    assert!(row_menu(&ctx, "move", 0, &mut pane).iter().any(|t| t == "Show"));
+    let jumps: Vec<_> = choose(&ctx, "Show", &mut pane).into_iter().filter_map(|out| out.jump).collect();
+    assert_eq!(jumps, [wanted.unwrap()]);
+    assert!(!row_menu(&ctx, "delete", 0, &mut pane).iter().any(|t| t == "Show"), "its object is gone");
+    let _ = std::fs::remove_dir_all(&dir);
+}

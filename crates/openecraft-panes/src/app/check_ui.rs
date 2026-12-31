@@ -19,7 +19,12 @@ use openecraft_view::{IssueRow, ViewParams};
 use openecraft_ui::icons::{self, Icon};
 use egui::RichText;
 use serde_json::json;
-use std::collections::BTreeSet;
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeSet, HashMap};
+
+pub mod columns;
+
+use columns::{Column, Facts};
 
 pub struct CheckUi {
     pub show_settings: bool,
@@ -29,16 +34,100 @@ pub struct CheckUi {
     pub accepted: bool,
     pub current_page: bool,
     pub filter: String,
-    /// Column sorted by and descending.
+    /// Only messages about what is selected on the page: its objects and the devices of its symbols.
+    pub selection: bool,
+    /// Only messages of the checks of this trade and of those of no trade; none: of all.
+    pub trade: Option<String>,
+    /// The message gone to last (its finding key): the next and the previous one are counted from it.
+    pub current: Option<String>,
+    /// The next (`true`) or previous message is asked for; the pane goes to it once it has the messages.
+    pub step: Option<bool>,
+    /// Column sorted by (0: the severity, else [`Column::number`]) and descending.
     pub sort: (usize, bool),
+    /// The columns chosen, in their order ([`columns::shown`]).
+    pub columns: Vec<Column>,
     /// The reason typed for accepting a message (its context menu).
     pub reason: String,
     pub view: MessagesView,
 }
 
+/// The switches of the pane kept from one start of the editor to the next.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MessageFilter {
+    pub errors: bool,
+    pub warnings: bool,
+    pub notes: bool,
+    pub accepted: bool,
+    pub current_page: bool,
+    pub trade: Option<String>,
+    /// The columns shown and the one sorted by.
+    pub columns: Vec<Column>,
+    pub sort: (usize, bool),
+}
+
+impl Default for MessageFilter {
+    fn default() -> Self {
+        MessageFilter { errors: true, warnings: true, notes: true, accepted: false, current_page: false, trade: None, columns: Column::DEFAULT.to_vec(), sort: (0, false) }
+    }
+}
+
+/// What the selection of the page and the checks say about a message ([`CheckUi::limited`]).
+pub struct Limits<'a> {
+    /// The items selected and the tags of the selected symbols.
+    pub selected: &'a BTreeSet<u64>,
+    pub tags: BTreeSet<String>,
+    /// The trade of each check by its name.
+    pub trades: HashMap<&'a str, &'a str>,
+    /// What the columns say beyond the rows, for sorting by them.
+    pub facts: Facts,
+}
+
+impl Limits<'_> {
+    /// The message is about something selected: its object, another object it names, or the device of a selected symbol.
+    fn selects(&self, m: &IssueRow) -> bool {
+        m.issue.target.is_some_and(|t| t.1 != 0 && self.selected.contains(&t.1)) || m.issue.objects.iter().any(|id| self.selected.contains(id)) || (!m.object.is_empty() && self.tags.contains(&m.object))
+    }
+
+    fn of_trade(&self, m: &IssueRow, trade: &str) -> bool {
+        self.trades.get(m.issue.check.as_str()).is_none_or(|t| t.is_empty() || *t == trade)
+    }
+}
+
+/// The title of a trade the checks name ([`openecraft_core::ext::Check::trade`]).
+pub fn trade_title(trade: &str) -> String {
+    match trade {
+        "electrical" => tr("Electrical engineering").into(),
+        "fluid" => tr("Fluid power").into(),
+        "mechanical" => tr("Mechanics").into(),
+        "process" => tr("Process engineering").into(),
+        "installation" => tr("Building installation").into(),
+        other => other.into(),
+    }
+}
+
+/// The other objects a message names that are on a page: page, item and how they are named in a menu.
+pub fn further_places(prj: &openecraft_core::model::Project, issue: &Issue) -> Vec<(usize, u64, String)> {
+    let mut places = Vec::new();
+    for id in issue.objects.iter().filter(|id| issue.target.is_none_or(|t| t.1 != **id)) {
+        for (pi, page) in prj.pages.iter().enumerate() {
+            let name = prj.page_full_name(page);
+            if page.id == *id {
+                places.push((pi, 0, tr_fmt!("Page {}", name)));
+            } else if let Some(s) = page.symbols.iter().find(|s| s.id == *id) {
+                let what = if s.tag.is_empty() { s.label.clone() } else { s.tag.to_string() };
+                places.push((pi, *id, tr_fmt!("{} on page {}", what, name)));
+            } else if openecraft_core::options::item_ids(page).contains(id) {
+                places.push((pi, *id, tr_fmt!("Object on page {}", name)));
+            }
+        }
+    }
+    places
+}
+
 impl Default for CheckUi {
     fn default() -> Self {
-        CheckUi { show_settings: false, errors: true, warnings: true, notes: true, accepted: false, current_page: false, filter: String::new(), sort: (0, false), reason: String::new(), view: MessagesView::default() }
+        CheckUi { show_settings: false, errors: true, warnings: true, notes: true, accepted: false, current_page: false, filter: String::new(), selection: false, trade: None, current: None, step: None, sort: (0, false), columns: Column::DEFAULT.to_vec(), reason: String::new(), view: MessagesView::default() }
     }
 }
 
@@ -55,9 +144,34 @@ impl CheckUi {
         self.view.asked.as_ref().is_some_and(|(generation, filter)| *generation == session.prj.generation() && *filter == self.filter)
     }
 
+    /// The switches of the pane to keep for the next start.
+    pub fn kept(&self) -> MessageFilter {
+        MessageFilter { errors: self.errors, warnings: self.warnings, notes: self.notes, accepted: self.accepted, current_page: self.current_page, trade: self.trade.clone(), columns: self.columns.clone(), sort: self.sort }
+    }
+
+    /// The pane with the switches of the last start.
+    pub fn with_filter(f: &MessageFilter) -> CheckUi {
+        CheckUi { errors: f.errors, warnings: f.warnings, notes: f.notes, accepted: f.accepted, current_page: f.current_page, trade: f.trade.clone(), columns: columns::shown(&f.columns), sort: f.sort, ..Default::default() }
+    }
+
+    /// [`CheckUi::shown`], limited to the selection and the trade the pane is switched to.
+    pub fn limited(&mut self, page: usize, limits: &Limits) -> Vec<(&str, Vec<&IssueRow>)> {
+        let (selection, trade) = (self.selection, self.trade.clone());
+        let mut groups = self.sorted(page, &limits.facts);
+        for (_, rows) in &mut groups {
+            rows.retain(|m| (!selection || limits.selects(m)) && trade.as_ref().is_none_or(|t| limits.of_trade(m, t)));
+        }
+        groups.retain(|g| !g.1.is_empty());
+        groups
+    }
+
     /// The messages the switches of the pane keep, by category, each group sorted by the column
     /// chosen; `page`: the page shown. Marks the pane drawn.
     pub fn shown(&mut self, page: usize) -> Vec<(&str, Vec<&IssueRow>)> {
+        self.sorted(page, &Facts::default())
+    }
+
+    fn sorted(&mut self, page: usize, facts: &Facts) -> Vec<(&str, Vec<&IssueRow>)> {
         self.view.shown = true;
         let kept = |i: &&IssueRow| {
             let severity = match i.issue.severity {
@@ -69,7 +183,7 @@ impl CheckUi {
         };
         let mut groups: Vec<(&str, Vec<&IssueRow>)> = self.view.groups.iter().map(|(c, rows)| (c.as_str(), rows.iter().filter(kept).collect())).filter(|g: &(&str, Vec<&IssueRow>)| !g.1.is_empty()).collect();
         for (_, rows) in &mut groups {
-            sort_messages(rows, self.sort);
+            sort_messages(rows, self.sort, facts);
         }
         groups
     }
@@ -101,9 +215,9 @@ impl MessagesView {
         // Asked in every frame drawn: the session makes the rows again only when the messages, the
         // project or the language changed, a check run of a part changes no generation.
         self.asked = Some((session.prj.generation(), filter.to_string()));
-        self.def = views.shown(plugins, &session.prj, ReportRoot::Issue);
+        self.def = views.drawn(plugins, &session.prj, ReportRoot::Issue);
         let params = ViewParams { inputs: pane_views::inputs(&self.def, filter), ..Default::default() };
-        match session.view(plugins, &self.def.name, &params) {
+        match session.view_as(plugins, &self.def, &params) {
             Ok((tree, rows)) => {
                 let messages = |at: Vec<usize>| at.into_iter().filter_map(|i| rows.rows[i].issue().cloned()).collect();
                 self.groups = pane_views::groups(&self.def, &tree, &[]).into_iter().map(|(heading, at)| (heading, messages(at))).collect();
@@ -121,9 +235,17 @@ impl MessagesView {
     }
 }
 
-/// Sorts the messages of a group by the column `sort.0` of the pane (0: severity, 1 or 5: check,
-/// 2: message, 3: page, 4: object), descending when `sort.1`; equal ones keep their order.
-pub fn sort_messages(rows: &mut [&IssueRow], sort: (usize, bool)) {
+/// Sorts the messages of a group by the column `sort.0` of the pane (0: severity, else [`Column::number`]),
+/// descending when `sort.1`; equal ones keep their order.
+pub fn sort_messages(rows: &mut [&IssueRow], sort: (usize, bool), facts: &Facts) {
+    let column = Column::ALL.into_iter().find(|c| c.number() == sort.0);
+    if let Some(column) = column.filter(|c| c.number() > Column::Code.number()) {
+        rows.sort_by(|a, b| {
+            let o = natural_cmp(&facts.text(column, a), &facts.text(column, b));
+            if sort.1 { o.reverse() } else { o }
+        });
+        return;
+    }
     rows.sort_by(|a, b| {
         let o = match sort.0 {
             1 | 5 => a.check.cmp(&b.check).then_with(|| a.issue.code().cmp(&b.issue.code())),
@@ -138,6 +260,34 @@ pub fn sort_messages(rows: &mut [&IssueRow], sort: (usize, bool)) {
             o
         }
     });
+}
+
+/// The message after (`forward`) or before the one with the key `current` in the order shown, from the end again at the
+/// start; without a current one the first or the last.
+pub fn next_message<'a>(rows: &[&'a IssueRow], current: Option<&str>, forward: bool) -> Option<&'a IssueRow> {
+    let n = rows.len();
+    let at = current.and_then(|key| rows.iter().position(|m| m.issue.finding_key() == key));
+    let next = match (at, forward) {
+        (Some(i), true) => (i + 1) % n,
+        (Some(i), false) => (i + n - 1) % n,
+        (None, true) => 0,
+        (None, false) => n.checked_sub(1)?,
+    };
+    rows.get(next).copied()
+}
+
+/// The trade the messages are limited to, among those the checks have.
+fn trade_choice(ui: &mut egui::Ui, plugins: &Plugins, trade: &mut Option<String>) {
+    let trades: BTreeSet<&str> = plugins.checks().map(|c| c.trade.as_str()).filter(|t| !t.is_empty()).collect();
+    let shown = trade.as_deref().map_or_else(|| tr("All trades").to_string(), trade_title);
+    egui::ComboBox::from_id_salt("message_trade").selected_text(shown).show_ui(ui, |ui| {
+        ui.selectable_value(trade, None, tr("All trades"));
+        for t in trades {
+            ui.selectable_value(trade, Some(t.to_string()), trade_title(t));
+        }
+    })
+    .response
+    .on_hover_text(tr("Only messages of this trade and of those that belong to none, such as pages and texts"));
 }
 
 pub fn level_title(l: Level) -> &'static str {
@@ -185,6 +335,8 @@ pub enum Step {
     ReopenChanged(bool),
     /// What programs and AI agents may change of the check settings.
     Agents(AgentPolicy),
+    /// Whether programs and AI agents may check the wiring.
+    WiringAgents(bool),
     /// Confirms or dismisses the suggestion of a program with the number `id`, by the user on the date.
     Decide { id: u64, confirm: bool, user: String, date: String },
     /// Runs the quick fix of a message: the command of the plugins with its arguments.
@@ -246,6 +398,11 @@ pub fn agents_section(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, 
                 step = Some(Step::Agents(policy));
             }
         }
+        let mut agents_check = !settings.person_checks_wiring;
+        let wiring = egui::Checkbox::new(&mut agents_check, tr("May say whether a wired wire is correct"));
+        if ui.add_enabled(commands, wiring).on_hover_text(tr("In the wiring check of the workshop. Who checked a wire is recorded: a program or AI agent under its own name")).on_disabled_hover_text(plugin_off()).changed() {
+            step = Some(Step::WiringAgents(agents_check));
+        }
         ui.weak(tr("Releases, safety findings and the signature of the inspection report are left to a person with every choice."));
         if !settings.suggestions.is_empty() {
             ui.label(RichText::new(tr_fmt!("Suggestions ({})", settings.suggestions.len())).strong());
@@ -288,7 +445,7 @@ pub fn agents_section(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, 
 
 /// The commands of the check settings plugin are there (the plugin is switched on).
 pub fn commands_on(plugins: &Plugins) -> bool {
-    ["accept_message", "set_message_level", "set_check", "use_check_scheme", "reopen_changed_messages", "set_agent_check_policy", "decide_check_suggestion"].iter().all(|c| plugins.command(c).is_some())
+    ["accept_message", "set_message_level", "set_check", "use_check_scheme", "reopen_changed_messages", "set_agent_check_policy", "set_wiring_check_policy", "decide_check_suggestion"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks that run its commands are unavailable.
@@ -301,7 +458,7 @@ pub fn plugin_off() -> &'static str {
 /// switched off they give [`plugin_off`] and change nothing (the pane disables them); taking back what no check reports any more and
 /// importing a check scheme have no command and are steps of the pane.
 pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<(), String> {
-    let command_step = matches!(step, Step::Accept { .. } | Step::Level(..) | Step::Check(..) | Step::UseScheme(..) | Step::ReopenChanged(..) | Step::Agents(..) | Step::Decide { .. });
+    let command_step = matches!(step, Step::Accept { .. } | Step::Level(..) | Step::Check(..) | Step::UseScheme(..) | Step::ReopenChanged(..) | Step::Agents(..) | Step::WiringAgents(..) | Step::Decide { .. });
     if command_step && !commands_on(plugins) {
         return Err(plugin_off().to_string());
     }
@@ -327,6 +484,7 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
         Step::UseScheme(name) => plugins_ui::run_named(session, plugins, "use_check_scheme", json!({ "name": name })).map(|_| ()),
         Step::ReopenChanged(on) => plugins_ui::run_named(session, plugins, "reopen_changed_messages", json!({ "enabled": on })).map(|_| ()),
         Step::Agents(policy) => plugins_ui::run_named(session, plugins, "set_agent_check_policy", json!({ "policy": policy.key() })).map(|_| ()),
+        Step::WiringAgents(on) => plugins_ui::run_named(session, plugins, "set_wiring_check_policy", json!({ "agents": on })).map(|_| ()),
         Step::Decide { id, confirm, user, date } => plugins_ui::run_named(session, plugins, "decide_check_suggestion", json!({ "id": id, "confirm": confirm, "user": user, "date": date })).map(|_| ()),
         Step::Fix { command, args, check } => as_check(session, plugins, &check, |session| plugins_ui::run_named(session, plugins, &command, args).map(|_| ())),
         Step::FixAll { fixes, check } => as_check(session, plugins, &check, |session| fix_all(session, plugins, &fixes)),
@@ -447,6 +605,14 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
             }
             ui.toggle_value(&mut st.accepted, tr_fmt!("Accepted ({})", accepted)).on_hover_text(tr("Show the messages accepted as checked"));
             ui.toggle_value(&mut st.current_page, tr("This page")).on_hover_text(tr("Only messages of the current page"));
+            ui.toggle_value(&mut st.selection, tr("Selection")).on_hover_text(tr("Only messages about what is selected on the page and its devices"));
+            openecraft_ui::ui_kit::wrap_before(ui, 110.0);
+            trade_choice(ui, plugins, &mut st.trade);
+            for (icon, forward, hint) in [(Icon::ChevronUp, false, tr("Previous message")), (Icon::ChevronDown, true, tr("Next message"))] {
+                if icons::button(ui, icon, hint).clicked() {
+                    st.step = Some(forward);
+                }
+            }
             ui.add_enabled(pane_views::takes_filter(&st.view.def), egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(140.0));
             let why = tr("Only while the messages are of an earlier state and the project as it is now is analysed");
             ui.menu_button(tr("Check part of the project"), |ui| {
@@ -467,6 +633,7 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                     scoped = Some(run(openecraft_api::RunScope::Project));
                 }
             });
+            openecraft_ui::ui_kit::wrap_before(ui, 150.0);
             ui.add_enabled_ui(commands, |ui| {
                 let shown = if in_use.is_empty() { tr("No check scheme").to_string() } else { in_use.clone() };
                 egui::ComboBox::from_id_salt("check_scheme").selected_text(shown).show_ui(ui, |ui| {
@@ -483,6 +650,8 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
             .response
             .on_hover_text(tr("The check scheme the project uses: which checks run, the level and the category of their messages"))
             .on_disabled_hover_text(plugin_off());
+            let button = ui.button(tr("Columns"));
+            egui::Popup::menu(&button).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| columns::columns_menu(ui, &mut st.columns));
             settings = icons::button(ui, Icon::Settings, tr("Check settings: checks, message levels, accepted messages")).clicked();
             export = ui.add_enabled_ui(!outdated, |ui| icons::button(ui, Icon::Download, tr("Export the messages as CSV"))).inner.on_disabled_hover_text(tr("The messages are those of an earlier state: check the project again before exporting them")).clicked();
         });
@@ -514,16 +683,32 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
     if let Some(e) = &st.view.error {
         ui.label(e.as_str());
     }
-    let groups = st.shown(page);
     let prj = &session.prj;
+    let tags = prj.pages.get(page).into_iter().flat_map(|p| &p.symbols).filter(|s| selected.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.to_string()).collect();
+    let columns = columns::shown(&st.columns);
+    let facts = Facts::of(&columns, prj, &session.analysis, plugins, st.view.groups.iter().flat_map(|g| &g.1));
+    let limits = Limits { selected, tags, facts, trades: plugins.checks().map(|c| (c.name.as_str(), c.trade.as_str())).collect() };
+    let step = if st.is_current(session) { st.step.take() } else { None };
+    let mut current = st.current.clone();
+    let limited = st.selection || st.trade.is_some();
+    let groups = st.limited(page, &limits);
+    let went = step.and_then(|forward| {
+        let rows: Vec<&IssueRow> = groups.iter().flat_map(|g| g.1.iter().copied()).collect();
+        next_message(&rows, current.as_deref(), forward).cloned()
+    });
+    if let Some(m) = &went {
+        current = Some(m.issue.finding_key());
+        out.jump = m.issue.target;
+    }
     let on = commands_on(plugins);
     let fixes: std::collections::HashSet<&str> = issues.iter().filter_map(|i| i.fix.as_ref()).map(|f| f.command.as_str()).filter(|c| plugins.command(c).is_some()).collect();
     let headings = groups.len() > 1 || groups.first().is_some_and(|g| !g.0.is_empty());
     let mut action = None;
     let mut sort_by = None;
+    let mut clicked = None;
     egui::ScrollArea::both().id_salt("messages").auto_shrink([false, false]).show(ui, |ui| {
-        egui::Grid::new("messages_table").striped(true).num_columns(5).spacing([12.0, 3.0]).show(ui, |ui| {
-            for (c, title) in [(0, ""), (1, tr("Check")), (2, tr("Message")), (3, tr("Page")), (4, tr("Object"))] {
+        egui::Grid::new("messages_table").striped(true).num_columns(columns.len() + 1).spacing([12.0, 3.0]).show(ui, |ui| {
+            for (c, title) in std::iter::once((0, "")).chain(columns.iter().map(|c| (c.number(), c.title()))) {
                 let arrow = if sort.0 == c { if sort.1 { " ⏶" } else { " ⏷" } } else { "" };
                 if ui.add(egui::Button::new(RichText::new(format!("{title}{arrow}")).strong()).frame(false)).clicked() {
                     sort_by = Some(c);
@@ -538,19 +723,37 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                     ui.end_row();
                 }
                 for m in rows {
-                    let (issue, pg, obj, check) = (&m.issue, &m.page, &m.object, &m.check);
+                    let (issue, check) = (&m.issue, &m.check);
                     let (icon, color) = match issue.severity {
                         Severity::Error => (Icon::Error, crate::style::error()),
                         Severity::Warning => (Icon::Warning, crate::style::warning()),
                         Severity::Info => (Icon::Info, ui.visuals().weak_text_color()),
                     };
                     let (rect, _) = ui.allocate_exact_size(egui::vec2(16.0, 16.0), egui::Sense::hover());
+                    let at = current.as_ref().is_some_and(|key| *key == issue.finding_key());
+                    if at {
+                        ui.painter().rect_filled(rect.expand(2.0), 3.0, ui.visuals().selection.bg_fill);
+                        if went.is_some() {
+                            ui.scroll_to_rect(rect, None);
+                        }
+                    }
                     icons::paint(ui.painter(), rect, if issue.accepted { Icon::Check } else { icon }, color);
-                    ui.label(check.as_str()).on_hover_text(tr_fmt!("Code: {}", issue.code()));
-                    let msg = if issue.accepted { RichText::new(issue.message()).weak() } else { RichText::new(issue.message()) };
-                    let r = ui.add(egui::Label::new(msg).sense(egui::Sense::click()));
-                    ui.label(pg);
-                    ui.monospace(obj);
+                    let mut clickable: Option<egui::Response> = None;
+                    for column in &columns {
+                        let text = limits.facts.text(*column, m);
+                        let text = match column {
+                            Column::Object | Column::Code | Column::Source | Column::Target => RichText::new(text).monospace(),
+                            Column::Message if issue.accepted => RichText::new(text).weak(),
+                            _ => RichText::new(text),
+                        };
+                        let text = if at && *column == Column::Message { text.strong() } else { text };
+                        let r = ui.add(egui::Label::new(text).sense(egui::Sense::click()));
+                        clickable = Some(match clickable {
+                            Some(all) => all.union(r),
+                            None => r,
+                        });
+                    }
+                    let Some(r) = clickable else { continue };
                     ui.end_row();
                     // The full text too: the column may be narrower than the message.
                     let layout = issue.target.is_none() && issue.check == "panel_layout";
@@ -563,10 +766,17 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                     let accepted = acceptance_text(&prj.check_settings, issue).map(|t| format!("\n\n{t}")).unwrap_or_default();
                     // Looked up under the pointer only: the list may have thousands of rows.
                     let r = r.on_hover_ui(|ui| {
-                        let explained = plugins.explanation(issue).map(|t| format!("\n\n{t}")).unwrap_or_default();
-                        ui.label(format!("{}{explained}{accepted}\n\n{}", issue.message(), how));
+                        let explained = plugins.explanation(issue).map(|t| format!("
+
+{t}")).unwrap_or_default();
+                        let code = tr_fmt!("Code: {}", issue.code());
+                        ui.label(format!("{}{explained}{accepted}
+
+{code}
+{how}", issue.message()));
                     });
                     if r.clicked() {
+                        clicked = Some(issue.finding_key());
                         action = show;
                     }
                     r.context_menu(|ui| {
@@ -576,6 +786,21 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                                 None => issue.parts.first().cloned().map(Action::Part),
                             };
                             ui.close();
+                        }
+                        if !issue.objects.is_empty() {
+                            ui.menu_button(tr("Go to the other objects"), |ui| {
+                                let places = further_places(prj, issue);
+                                for (pg, id, title) in &places {
+                                    if ui.button(title).clicked() {
+                                        clicked = Some(issue.finding_key());
+                                        action = Some(Action::Jump(*pg, *id));
+                                        ui.close();
+                                    }
+                                }
+                                if places.is_empty() {
+                                    ui.weak(tr("They are on no page"));
+                                }
+                            });
                         }
                         if let Some(fix) = issue.fix.as_ref().filter(|_| !issue.accepted) {
                             let known = fixes.contains(fix.command.as_str());
@@ -634,9 +859,10 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
             }
         });
         if groups.is_empty() {
-            ui.label(tr("✔ No problems found."));
+            ui.label(if limited { tr("No messages with these limits") } else { tr("✔ No problems found.") });
         }
     });
+    st.current = clicked.or(current);
     st.reason = std::mem::take(&mut reason);
     if let Some(c) = sort_by {
         st.sort = if st.sort.0 == c { (c, !st.sort.1) } else { (c, false) };

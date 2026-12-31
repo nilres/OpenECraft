@@ -662,6 +662,11 @@ impl Plugins {
         self.enabled().flat_map(|r| &r.checks)
     }
 
+    /// The plugin a check comes from; none for a built-in one.
+    pub fn maker_of_check(&self, check: &str) -> Option<&Info> {
+        self.loaded.iter().filter(|l| l.enabled && l.origin != Origin::BuiltIn).find(|l| l.registry.checks.iter().any(|c| c.name == check)).map(|l| &l.info)
+    }
+
     /// The explanation of an issue in the current language: that of its kind of message, else that of the
     /// check that found it, with the reason why it has no quick fix when it has none (roadmap 6.10).
     pub fn explanation(&self, issue: &Issue) -> Option<String> {

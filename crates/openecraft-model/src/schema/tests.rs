@@ -363,6 +363,24 @@ fn rename_follows_into_the_comparison_schemes() {
 }
 
 #[test]
+fn rename_follows_into_the_label_schemes_of_the_panel_pages() {
+    use crate::model::panel_labels::{LabelRule, Labelled, PanelLabelScheme};
+    let mut prj = project();
+    define(&mut prj, user("user.asset_code", ObjectClass::Device)).unwrap();
+    let id = Schema::of(&prj).by_name("user.asset_code").unwrap().id;
+    let rule = |item, format: &str| LabelRule { format: format.into(), ..LabelRule::new(item) };
+    // A duct has no properties of a device: its format does not name this one.
+    let scheme = PanelLabelScheme { name: "assets".into(), rules: vec![rule(Labelled::Device, "item.tag & user.asset_code"), rule(Labelled::Duct, "item.length")] };
+    prj.panel_label_schemes = vec![scheme.clone()];
+    prj.standards.order = vec!["acme".into()];
+    prj.standards.libraries.entry("acme".into()).or_default().panel_label_scheme = vec![scheme];
+    rename(&mut prj, id, "user.asset_no").unwrap();
+    for s in [&prj.panel_label_schemes[0], &prj.standards.libraries["acme"].panel_label_scheme[0]] {
+        assert_eq!(s.rules, [rule(Labelled::Device, "item.tag & user.asset_no"), rule(Labelled::Duct, "item.length")]);
+    }
+}
+
+#[test]
 fn rename_follows_into_the_set_of_a_report_definition_and_the_formats_at_its_elements() {
     use crate::model::forms::{ReportColumn, ReportDef, ReportRoot};
     let mut prj = project();

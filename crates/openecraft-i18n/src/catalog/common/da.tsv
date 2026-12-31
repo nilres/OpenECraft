@@ -11,6 +11,7 @@
 3D routing	3D-føring
 3D view	3D-visning
 A connection class needs a name	En forbindelsesklasse skal have et navn
+A heading cannot contain {}: {}	En overskrift må ikke indeholde {}: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	En armatur beregnes kun ud fra sin lysstrøm: giv dens artikel en lysfordeling
 A motion named {} already exists	En bevægelse med navnet {} findes allerede
 A routing path needs {} points at least	En føringsvej kræver mindst {} punkter
@@ -21,6 +22,7 @@ Above {} V: no SELV or PELV	Over {} V: hverken SELV eller PELV
 Access token	Adgangstoken
 Accessories	Tilbehør
 Accessory	Tilbehør
+Active	Aktiv
 Actuated	Aktiveret
 Add	Tilføj
 Add a PDF of all pages	Tilføj en PDF med alle sider
@@ -59,10 +61,14 @@ Breaking capacity	Brydeevne
 Breaking capacity of {} below the fault current at the origin	Brydeevne for {} under fejlstrømmen ved forsyningspunktet
 Bridge	Bro
 Building	Bygning
+Building installation	Elinstallation i bygninger
 Buildings	Bygninger
+Built-in	Indbygget
 Built-in scheme: copy it to change it.	Indbygget skema: kopiér det for at ændre det.
+Bundle	Bundt
 Bundles	Bundter
 Bus coupler	Buskobler
+Bus system	Bussystem
 Busbar	Samleskinne
 Busbar holder	Samleskinneholder
 CPU	CPU
@@ -117,6 +123,8 @@ Coding: {}	Kodning: {}
 Coil voltage	Spolespænding
 Collision class	Kollisionsklasse
 Colour	Farve
+Column numbering	Kolonnenummerering
+Columns	Kolonner
 Comment	Kommentar
 Commercial data	Kommercielle data
 Compacting the database…	Komprimerer databasen…
@@ -133,6 +141,7 @@ Connected to	Forbundet med
 Connecting…	Opretter forbindelse…
 Connection class	Forbindelsesklasse
 Connection class {} already exists	Forbindelsesklassen {} findes allerede
+Connection definition point	Forbindelsesdefinitionspunkt
 Connection point	Tilslutningspunkt
 Connection point {}	Tilslutningspunkt {}
 Connection points	Tilslutningspunkter
@@ -153,6 +162,7 @@ Copper bars	Kobberskinner
 Core	Leder
 Cores	Ledere
 Corner	Hjørne
+Corner radius	Hjørneradius
 Cost of running closer than the segregation distance	Omkostning ved at løbe tættere end adskillelsesafstanden
 Count	Antal
 Counterpart	Modstykke
@@ -166,9 +176,11 @@ Currency	Valuta
 Current	Strøm
 Current (A)	Strøm (A)
 Custom	Brugerdefineret
+Cut threads on the machine	Skær gevind på maskinen
 Cutout	Udskæring
 Cutouts	Udskæringer
 DCavg (%)	DCavg (%)
+DRAFT	UDKAST
 DWG drawing	DWG-tegning
 DXF drawing	DXF-tegning
 Dark	Mørk
@@ -189,10 +201,12 @@ Depth	Dybde
 Descending	Faldende
 Description	Beskrivelse
 Description (for a whole page: default the page description)	Beskrivelse (for en hel side: standard er sidebeskrivelsen)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivelse af de genererede sider; {report}, {group}, {from}, {to}, {page}, {pages} og kolonnenavne i krøllede parenteser erstattes; tom: rapportens titel med gruppen
 Designation	Betegnelse
 Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten
 Device box	Enhedsboks
+Device boxes	Enhedsbokse
 Device connection point	Enhedstilslutningspunkt
 Device description	Enhedsbeskrivelse
 Device tag	Enhedsmærkning
@@ -222,6 +236,7 @@ Downloading {}…	Downloader {}…
 Drag to turn the model	Træk for at dreje modellen
 Drawing	Tegning
 Drawings	Tegninger
+Drill	Bor
 Drive	Drev
 Drives	Drev
 EMC clearance	EMC-afstand
@@ -233,11 +248,13 @@ Editor	Redaktør
 Electrical engineering	Elektroteknik
 Electrical separation	Elektrisk adskillelse
 Electro-fluid cross reference	Elektro-fluid-krydsreference
+Elements	Elementer
 Email	E-mail
 Emergency stop	Nødstop
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Tom: standardværdien. Angiv andre værdier, hvor udgaven af standarden, som installationen kontrolleres efter, afviger.
 Enclosure	Kapsling
 Enclosures	Kapslinger
+End mill	Endefræser
 Engineering	Engineering
 Enterprise integration	Virksomhedsintegration
 Entire project	Hele projektet
@@ -275,8 +292,11 @@ Floor plan	Plantegning
 Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
+Fluid power	Fluidteknik
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat, der siger, om blokken gælder, f.eks. project.name = \"Line 1\"; en blok, der ikke gælder, har ingen sider; tom: den gælder
 Frame	Ramme
+Free	Fri
 Frequency	Frekvens
 Frequency converter	Frekvensomformer
 From	Fra
@@ -288,6 +308,7 @@ Function definitions	Funktionsdefinitioner
 Function template	Funktionsskabelon
 Function test	Funktionsafprøvning
 Function text	Funktionstekst
+Functional assignment (==)	Funktionel tilordning (==)
 Functional safety	Funktionel sikkerhed
 Functions	Funktioner
 Fuse	Sikring
@@ -301,6 +322,7 @@ Glare rating	Blændingsvurdering
 Graphics	Grafik
 Grid	Gitter
 Group	Gruppe
+Group by	Gruppér efter
 Group the pages by structure	Gruppér siderne efter struktur
 Groups	Grupper
 Harness	Ledningsnet
@@ -328,12 +350,14 @@ Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA P
 Inch	Tomme
 Incomplete	Ufuldstændig
 Input	Indgang
+Input bytes	Indgangsbytes
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
 Inspection and test report	Eftersyns- og afprøvningsrapport
 Inspector	Kontrollant
 Install	Installér
 Installation	Opstilling
 Installation site	Opstillingssted
+Installation site (++)	Anlæg (++)
 Installer	Installatør
 Insulating floors and walls (kΩ)	Isolerende gulve og vægge (kΩ)
 Insulation	Isolering
@@ -363,11 +387,14 @@ Kind	Type
 Label	Etiket
 Language	Sprog
 Languages	Sprog
+Larger round holes are milled, mm	Større runde huller fræses, mm
+Largest difference between hole and tool, mm	Største forskel mellem hul og værktøj, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Største tilladte blændingsvurdering (UGR), 10 til 40; 0: den for anvendelsen
 Largest illuminance	Største belysningsstyrke
 Last change	Seneste ændring
 Last changed	Sidst ændret
 Last changed by	Sidst ændret af
+Last revision	Seneste revision
 Layer	Lag
 Layers	Lag
 Leave out checkpoints, release projects and wiring marks	Udelad kontrolpunkter, frigivelsesprojekter og ledningsmarkeringer
@@ -377,10 +404,12 @@ Legal and privacy	Juridisk information og privatliv
 Legal notice	Juridisk information
 Legal notice of the operator, disclaimer and privacy notice	Operatørens juridiske information, ansvarsfraskrivelse og privatlivsmeddelelse
 Length	Længde
+Length (m)	Længde (m)
 Length counted for what runs along it, in mm (0: as drawn)	Længde i mm, der regnes for alt, der føres ad den (0: som tegnet)
 Letter-code class	Bogstavkodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bogstaverne A til Z, yderligere tilladte koder efter | (QA|FC); tom: symbolernes bogstaver
 Level	Niveau
+Library	Bibliotek
 Library items	Bibliotekselementer
 Lifecycle	Livscyklus
 Light	Lys
@@ -437,6 +466,7 @@ Metal carriers meeting at a node are connected	Metalliske kabelbærere, der mød
 Metre	Meter
 Millimetre	Millimeter
 Minimum digits of the counter (leading zeros)	Mindste antal cifre i tælleren (foranstillede nuller)
+Mirrored	Spejlvendt
 Missing parameter: {}	Manglende parameter: {}
 Missing value for --{}	Manglende værdi for --{}
 Model import failed: {}	Modelimporten mislykkedes: {}
@@ -460,12 +490,14 @@ Name (default: the name of the file)	Navn (standard: filens navn)
 Name of the copy	Navn på kopien
 Name of the plot, e.g. the cadastral parcel	Grundens navn, f.eks. matriklen
 Name of the point, e.g. a survey point	Punktets navn, f.eks. et målepunkt
+Name of the scheme	Skemaets navn
 Name of the template	Skabelonens navn
 Name of the title block	Tegningshovedets navn
 Net	Net
 Never	Aldrig
 New accessory list	Ny tilbehørsliste
 New group	Ny gruppe
+New identifier	Ny betegnelse
 New installation	Ny installation
 New name	Nyt navn
 New part number	Nyt artikelnummer
@@ -479,8 +511,10 @@ No circuit {}	Ingen kreds {}
 No circuits found	Ingen kredse fundet
 No connection point {}	Intet tilslutningspunkt {}
 No connection {}	Ingen forbindelse {}
+No copper bar {}	Ingen kobberskinne {}
 No core {} on cable {}	Ingen leder {} i kabel {}
 No device {}	Ingen enhed {}
+No enclosure named {}	Ingen kapsling med navnet {}
 No enclosure {}	Ingen kapsling {}
 No escape route {}	Ingen flugtvej {}
 No fixing {}	Ingen fastgørelse {}
@@ -535,6 +569,7 @@ Nominal size	Nominel størrelse
 None	Ingen
 Not OK	Ikke OK
 Not a check scheme: {}	Ikke et kontrolskema: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Ikke et tværsnit: {} (f.eks. 1.5 mm²)
 Not a language code: {}	Ikke en sprogkode: {}
 Not a macro file: {}	Ikke en makrofil: {}
 Not a settings file: {}	Ikke en indstillingsfil: {}
@@ -543,6 +578,7 @@ Not a title block file: {}	Ikke en tegningshovedfil: {}
 Not a valid part: {}	Ikke en gyldig artikel: {}
 Not a valid rule set file: {}	Ikke en gyldig regelsætfil: {}
 Not applicable	Ikke relevant
+Not imported	Ikke importeret
 Not in the schematic	Ikke i diagrammet
 Not passed	Ikke godkendt
 Not placed	Ikke placeret
@@ -554,6 +590,7 @@ Note	Bemærkning
 Notes	Noter
 Number	Nummer
 Number of cables	Antal kabler
+Number of devices	Antal enheder
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledere (0: så mange som klassen kræver for væggene)
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 OK	OK
@@ -562,6 +599,8 @@ Off	Fra
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ældre versioner af OpenECraft, også kollegers, kan ikke åbne det konverterede projekt.
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Kun grupper, der passer til disse mønstre, f.eks. -X* (adskilt af kommaer); tom: alle
+Only the rows that lead to an item of this page	Kun de rækker, der fører til et element på denne side
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 Open	Åben
 Open link	Åbn link
@@ -570,14 +609,18 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft leveres uden garanti. Dets beregninger og kontroller understøtter projekteringen; en kvalificeret person skal kontrollere resultaterne mod de gældende standarder og forskrifter.
 Opening	Åbning
 Operating pressure	Driftstryk
+Operations	Operationer
+Option	Indstilling
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
 Orientation	Retning
 Other	Andet
 Other aspect	Andet aspekt
+Other aspect (#)	Andet aspekt (#)
 Outer diameter	Udvendig diameter
 Outline	Omrids
 Output	Udgang
+Output bytes	Udgangsbytes
 Output file; without it the content is returned	Outputfil; uden den returneres indholdet
 Output voltage (V)	Udgangsspænding (V)
 Overview	Oversigt
@@ -597,6 +640,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakningsstørrelse
 Page	Side
 Page description	Sidebeskrivelse
+Page name	Sidenavn
 Page name as shown by list_pages	Sidenavn som vist af list_pages
 Page name as shown by list_pages (default: all pages)	Sidenavn som vist af list_pages (standard: alle sider)
 Page name {} is used more than once: cross references are ambiguous	Sidenavnet {} bruges mere end én gang: krydsreferencer er tvetydige
@@ -623,6 +667,7 @@ Part number already exists	Artikelnummeret findes allerede
 Part number of the luminaire	Armaturens artikelnummer
 Part picture	Artikelbillede
 Part {}	Artikel {}
+Part {} exists already	Artiklen {} findes allerede
 Partition	Skillevæg
 Parts	Artikler
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -719,6 +764,7 @@ Rear wall	Bagvæg
 Reason for the test	Årsag til afprøvningen
 Rectangle	Rektangel
 Rectangular	Rektangulær
+Rectangular punch	Rektangulært stempel
 Redo	Annuller fortryd
 Reference drawings	Referencetegninger
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referencer (J1) eller referencepræfikser (J) for de komponenter, hvis ben bliver tilslutningspunkter, adskilt af kommaer (standard: stikkene)
@@ -775,12 +821,16 @@ Roles	Roller
 Roof	Tag
 Room	Rum
 Room (location, e.g. +ROOM1); without: every room	Rum (placering, f.eks. +ROOM1); uden: alle rum
+Room for so many rows; more of them are counted below the table	Plads til så mange rækker; flere tælles under tabellen
 Rooms	Rum
+Rotation	Rotation
 Round	Rund
+Round punch	Rundt stempel
 Route	Før
 Routing	Føring
 Routing rules	Føringsregler
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Række for række (fra venstre mod højre, derefter ned) i stedet for kolonne for kolonne (oppefra og ned, derefter mod højre)
+Rows	Rækker
 Rows of modules (east-west: rows of pairs)	Modulrækker (øst-vest: rækker af par)
 Rule	Regel
 Rule set	Regelsæt
@@ -806,15 +856,16 @@ Segment {} already exists	Segment {} findes allerede
 Select	Vælg
 Select a part in the tree or create a new one.	Vælg en artikel i træet, eller opret en ny.
 Selection list	Valgliste
-Sensor	Sensor
 Sensors, switches, pushbuttons	Sensorer, afbrydere, trykknapper
 Server	Server
 Service space	Serviceområde
 Settings	Indstillinger
 Shape	Form
 Sheets	Ark
+Shield	Skærm
 Short-circuit current	Kortslutningsstrøm
 Short-circuit voltage	Kortslutningsspænding
+Shortest path between the hits of a tool	Korteste vej mellem et værktøjs slag
 Show history	Vis historik
 Show the logos of the catalogs	Vis katalogernes logoer
 Show the page that was open last in the reopened project	Vis den side, der sidst var åben, i det genåbnede projekt
@@ -863,6 +914,7 @@ Stored scripts	Gemte scripts
 String	Streng
 Strip	Klemrække
 Structure	Struktur
+Subnet mask	Undernetmaske
 Subproject name	Delprojektets navn
 Subsystem	Delsystem
 Successor	Efterfølger
@@ -881,6 +933,7 @@ T-junction	T-stykke
 Table of contents	Indholdsfortegnelse
 Tables	Tabeller
 Tag	Betegnelse
+Tap	Gevindtap
 Target	Mål
 Task area	Synsopgaveområde
 Technical data	Tekniske data
@@ -901,10 +954,13 @@ Text height in mm	Teksthøjde i mm
 Text to find	Tekst, der skal søges efter
 Texts	Tekster
 The PLC plugin is switched off	PLC-pluginet er slået fra
+The cable definition line crosses no wire	Kabeldefinitionslinjen krydser ingen ledning
+The cable definition line has no length	Kabeldefinitionslinjen har ingen længde
 The change could not be made an undo step and was not made	Ændringen kunne ikke blive et fortryd-trin og blev ikke foretaget
 The changes are listed as files only: {}	Ændringerne vises kun som filer: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Kommandoerne i deres rækkefølge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
+The export profile {} is no scheme of a table	Eksportprofilen {} er ikke et skema for en tabel
 The first {} of {} rows	De første {} af {} rækker
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Blændingen vurderes på antagne siddepladser: i et gitter, siddende, med blik langs rummets to akser
@@ -914,6 +970,7 @@ The long side of the modules along the rows	Modulernes lange side langs rækkern
 The macro needs a name	Makroen skal have et navn
 The month is 1 to 12 and the day one of that month	Måneden er 1 til 12, og dagen en dag i denne måned
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Den samlede bredde og højde målsat (dybden i en visning ovenfra; ikke i en isometrisk visning)
+The pages of a group take the function and location of its device tag instead of those of the block	Siderne i en gruppe får funktion og placering fra gruppens betegnelse i stedet for blokkens
 The part number must not be empty	Artikelnummeret må ikke være tomt
 The plugin Project management is switched off	Pluginet Projektstyring er slået fra
 The plugin Sheets is switched off	Pluginet Ark er slået fra
@@ -930,13 +987,17 @@ The reference drawing {} has no linked file	Referencetegningen {} har ingen tilk
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Grundens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The required values are not reached	De krævede værdier nås ikke
 The required values are reached	De krævede værdier nås
+The scheme needs a column	Skemaet skal have en kolonne
 The sign-in was cancelled	Login blev annulleret
 The symbol is placed in the project	Symbolet bruges i projektet
 The template has no parameter {}	Skabelonen har ingen parameter {}
 There is a connection symbol at this point already	Der er allerede et forbindelsessymbol i dette punkt
 Thermal	Termik
+Thickest sheet or bar, mm	Tykkeste plade eller skinne, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Denne side sætter ingen cookies, bruger ingen sporing og indlæser intet fra andre servere.
+Tightening torque	Tilspændingsmoment
 Time	Tid
+Title	Titel
 Title block	Tegningshoved
 Title blocks	Tegningshoveder
 To	Til
@@ -945,6 +1006,7 @@ Tools	Værktøjer
 Top	Øverst
 Total	I alt
 Total weight	Samlet vægt
+Trade	Fagområde
 Transformer	Transformer
 Tutorial	Selvstudium
 Type	Type
@@ -977,6 +1039,7 @@ Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
 Unknown part: {}	Ukendt artikel: {}
 Unknown property: {}	Ukendt egenskab: {}
+Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown report step: {}	Ukendt rapporttrin: {}
 Unknown report: {}	Ukendt rapport: {}
 Unknown representation type: {}	Ukendt repræsentationstype: {}
@@ -986,6 +1049,7 @@ Unknown segment: {}	Ukendt afsnit: {}
 Unknown setting: {}	Ukendt indstilling: {}
 Unknown symbol {}	Ukendt symbol {}
 Unknown symbol: {}	Ukendt symbol: {}
+Unknown table: {}	Ukendt tabel: {}
 Unknown view: {}	Ukendt visning: {}
 Unplaced	Ikke placeret
 Update	Opdater
@@ -997,6 +1061,8 @@ User name	Brugernavn
 Users	Brugere
 VAT ID	Momsnummer
 Value	Værdi
+Value set	Værdisæt
+Values	Værdier
 Variant	Variant
 Variant of the macro (default: its first)	Makroens variant (standard: den første)
 Version	Version
@@ -1016,11 +1082,13 @@ Weight	Vægt
 White	Hvid
 Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
+Width (mm)	Bredde (mm)
 Width and height must be greater than 0	Bredde og højde skal være større end 0
 Window	Vindue
 Wire	Ledning
 Wire colour code {} is used {} times (wires, potentials, wire default)	Ledningsfarvekoden {} bruges {} gange (ledninger, potentialer, standard)
 Wire colours	Ledningsfarver
+Wire list	Ledningsliste
 Wire number	Ledningsnummer
 Wire numbering	Ledningsnummerering
 Wired	Trukket
@@ -1072,8 +1140,10 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage
 {} exists already	{} findes allerede
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
+{} has nothing to manufacture	{} har intet at producere
 {} is missing at this revision	{} mangler i denne revision
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
+{} is not a language of the project	{} er ikke et sprog i projektet
 {} is not a number	{} er ikke et tal
 {} is not defined	{} er ikke defineret
 {} is used by: {}	{} bruges af: {}

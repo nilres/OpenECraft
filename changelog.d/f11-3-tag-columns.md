@@ -1,0 +1,1 @@
+- **The device tag in columns:** *Add tag column* in the table of objects shows the identifiers, letters, counter and the other parts of the tag each in a column that can be edited and filled in one step; a double click names a column. On the command line and MCP: `set_tag_part`, and `list_property_table` with `tag.letters` and the like.

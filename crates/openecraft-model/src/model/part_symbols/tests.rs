@@ -195,13 +195,13 @@ fn a_part_of_the_project_updated_from_the_database_keeps_the_symbol_it_has_there
     // The one it names by the user's choice, edited since.
     let mut prj = with_symbol(5.0);
     prj.parts.push(Part { symbols: Vec::new(), ..part.clone() });
-    crate::parts::sync_project_from_db(&mut prj, &db);
+    crate::parts::sync_with_db(&mut prj, &db, |_, _| true);
     assert_eq!((prj.symbols.len(), &prj.parts[0]), (1, &part));
     // The one it came with under a new key, edited since.
     let mut prj = with_symbol(5.0);
     add_part(&mut prj, part);
     prj.symbols[1].prims = drawn("", 7.0).prims;
-    assert_eq!(crate::parts::sync_project_from_db(&mut prj, &db), 0);
+    assert!(crate::parts::sync_with_db(&mut prj, &db, |_, _| true).is_empty());
     assert_eq!((prj.symbols.len(), prj.parts[0].functions[0].symbol.as_str()), (2, "user:valve_import_1"));
 }
 
@@ -236,4 +236,25 @@ fn broken_and_huge_copies_are_left_out() {
         add_part(&mut prj, part.clone());
         assert!(prj.symbols.is_empty() && prj.parts == [part], "{shown}");
     }
+}
+
+/// Taking only the functions of a part from the database brings the symbols they name along.
+#[test]
+fn single_fields_taken_from_the_database_bring_their_symbols() {
+    let (_, part) = source(3.0);
+    let db = PartsDb::new(vec![part]);
+    let only = |field: &'static str| move |_: &str, f: &str| f == field;
+    for (mut prj, key) in [(Project::default(), "user:valve"), (with_symbol(3.0), "user:valve"), (with_symbol(5.0), "user:valve_import_1")] {
+        prj.parts.push(Part { number: "P".into(), description: "ours".into(), ..Default::default() });
+        assert_eq!(crate::parts::sync_with_db(&mut prj, &db, only("functions")), ["P"]);
+        assert_eq!(prj.parts[0].functions[0].symbol, key);
+        assert_eq!(prj.symbols.iter().find(|u| u.key == key).unwrap().prims, drawn("", 3.0).prims, "the drawing of the part");
+        let left: Vec<String> = crate::parts::compare_with_db(&prj, &db).changes.into_iter().flat_map(|c| c.fields).map(|f| f.field).collect();
+        assert_eq!(left, ["description"]);
+    }
+    // Another field leaves the symbol the project's own record names alone.
+    let mut prj = with_symbol(5.0);
+    prj.parts.push(Part { number: "P".into(), description: "ours".into(), functions: vec![function("user:valve")], ..Default::default() });
+    crate::parts::sync_with_db(&mut prj, &db, only("description"));
+    assert_eq!((prj.symbols.len(), prj.parts[0].symbols.len()), (1, 0));
 }

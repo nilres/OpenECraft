@@ -121,7 +121,7 @@ fn stations_named_with_a_colon_connect() {
 fn the_scheme_of_a_station_named_with_spaces_changes_that_station() {
     let (ctx, mut app) = configured();
     act(&mut app, &ctx, Action::Rename("PLC1".into(), "PLC_1 ".into()));
-    act(&mut app, &ctx, Action::Scheme(0, Scheme::Iec));
+    act(&mut app, &ctx, Action::Scheme(0, Scheme::Iec.key().into()));
     let stations = &app.session.prj.plc.stations;
     assert_eq!(stations.len(), 1, "no new station");
     assert_eq!((stations[0].name.as_str(), stations[0].scheme), ("PLC_1 ", Scheme::Iec));
@@ -150,7 +150,7 @@ fn the_pane_edits_the_hardware_with_the_plugin_switched_off() {
     assert_eq!((hw.stations.len(), hw.networks.len(), hw.connections.len()), (2, networks + 1, 1));
     assert_eq!(hw.connections[0].b.station, hw.station_id("ET1"));
     // What changes more than the hardware needs the plugin: the pane says so.
-    act(&mut app, &ctx, Action::Scheme(0, Scheme::Iec));
+    act(&mut app, &ctx, Action::Scheme(0, Scheme::Iec.key().into()));
     assert_eq!(app.session.prj.plc, hw);
     assert_eq!(app.messages.last().unwrap().text, tr("The PLC plugin is switched off"));
     act(&mut app, &ctx, Action::RemoveStation("ET1".into()));

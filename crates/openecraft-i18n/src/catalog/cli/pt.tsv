@@ -17,7 +17,6 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	Salvar também o projeto neste arquivo local
 Also take over values changed on both sides since the last export	Adotar também valores alterados em ambos os lados desde a última exportação
 Also verify each project (slower)	Verificar também cada projeto (mais lento)
-Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Aplica um arquivo CSV ou Excel (.xlsx) exportado com table_get (e alterado em uma planilha): as células alteradas são definidas
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Aplica um modelo de estrutura: os aspectos das páginas, seus identificadores e os códigos de seus aspectos de página (tipos de documento)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Aprova um usuário que se cadastrou no servidor de peças, para que possa entrar (somente administradores)
 Archive file (.oecz)	Arquivo compactado (.oecz)
@@ -294,7 +293,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Adota as configurações contidas em um arquivo de esquema de configurações
 Target folder id (root for the top folder); default the folder the project was opened from	ID da pasta de destino (root para a pasta superior); padrão: a pasta da qual o projeto foi aberto
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Dados técnicos que devem corresponder, por exemplo, {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Arquivo de modelo gravado por export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Texto no número, tipo, fabricante, descrição, grupos ou catálogo; cada palavra deve ocorrer
 Text to replace	Texto a substituir
 Text to search for	Texto a pesquisar
@@ -305,8 +303,10 @@ The parts server has no form library yet	O servidor de peças ainda não tem bib
 The project has no file yet: pass a path	O projeto ainda não tem arquivo: informe um caminho
 The project has no title blocks, report schemes or plot frames of its own	O projeto não tem selos, esquemas de relatório ou molduras próprios
 The project server has no project {} for this user	O servidor de projetos não tem nenhum projeto {} para este usuário
+The scheme {} is of the table {}	O esquema {} é da tabela {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	O estado da simulação em andamento: dispositivos com tensão, corrente e potência, potenciais e as mudanças de estado até o momento
 The table a pane of a plugin shows of the open project (the panes: plugins)	A tabela que um painel de um plug-in mostra do projeto aberto (os painéis: plugins)
+The table scheme (export profile) the file was written with	O esquema de tabela (perfil de exportação) com que o ficheiro foi escrito
 The value; empty removes the value of the level	O valor; vazio remove o valor do nível
 This command needs a project: --project <file>	Este comando requer um projeto: --project <arquivo>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Este projeto é de antes de os tamanhos dos textos serem alturas das maiúsculas (ISO 3098): os seus textos são impressos cerca de 11 % maiores. upgrade_text_heights --mode scale mantém a altura impressa, scale_round arredonda-a para 0,1 mm, keep deixa os números
@@ -342,7 +342,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Grava o projeto em um arquivo compactado (.oecz: projeto, manifesto, arquivos incorporados, opcionalmente um PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Grava as definições de propriedade, definições de função e esquemas do projeto como arquivo de biblioteca
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Grava as configurações do projeto (numeração de fios, potenciais, padrões e cores de fios, marcação, padrões de mangueira, referências cruzadas, esquema de verificação) em um arquivo
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Grava o gerenciamento de estruturas (aspectos, identificadores, códigos dos aspectos de página, árvore de páginas, áreas de trabalho) como arquivo de modelo
 Writes workspaces of a workspace file to another workspace file	Grava espaços de trabalho de um arquivo de espaços de trabalho em outro arquivo de espaços de trabalho
 csv (default) or eplan_xml	csv (padrão) ou eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad ou freecad

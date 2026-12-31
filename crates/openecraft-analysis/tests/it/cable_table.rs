@@ -29,7 +29,8 @@ struct Circuit {
     /// `-F1:2 -M1:U1 -W1.1`: from, to and the core of a cable, if it is one; `~` is the second side of a terminal.
     wires: Vec<&'static str>,
     want: Vec<(&'static str, Want)>,
-    /// What differs from the preset project: the voltages of its potentials, a rating of a device.
+    /// What differs from the preset project: the voltages of its potentials, a rating of a device, a terminal drawn `open`,
+    /// one that is the `piece of` another.
     set: Vec<(&'static str, &'static str)>,
 }
 
@@ -62,7 +63,7 @@ fn placed(c: &Circuit, seed: usize) -> Option<Project> {
         (ids[i], pin.to_string())
     };
     // The other side of a terminal has no designation of its own: named for the drawing, then as it was.
-    let terminals: Vec<usize> = (0..k.prj.pages[0].symbols.len()).filter(|&i| k.prj.pages[0].symbols[i].sym == "term").collect();
+    let terminals: Vec<usize> = (0..k.prj.pages[0].symbols.len()).filter(|&i| ["term", "term_disc"].contains(&k.prj.pages[0].symbols[i].sym.as_str())).collect();
     terminals.iter().for_each(|&i| k.prj.pages[0].symbols[i].pins[1] = "~".into());
     for wire in &c.wires {
         let f: Vec<&str> = wire.split(' ').collect();
@@ -72,12 +73,25 @@ fn placed(c: &Circuit, seed: usize) -> Option<Project> {
             None => k.wire((a.0, &a.1), (b.0, &b.1)),
         };
     }
+    // A piece of a terminal, drawn as a device of its own until it is wired.
+    for (name, terminal) in &c.set {
+        let Some(terminal) = terminal.strip_prefix("piece of ") else { continue };
+        let at = |name: &str| c.devices.iter().position(|d| d.0 == name).unwrap();
+        let (id, tag, label) = { let s = &k.prj.pages[0].symbols[at(terminal)]; (s.id, s.tag.clone(), s.label.clone()) };
+        let s = &mut k.prj.pages[0].symbols[at(name)];
+        (s.function, s.piece, s.tag, s.label) = (id, true, tag, label);
+    }
     for (cable, _) in &c.want {
         k.cable(cable, "1 2 3 4 5", "10 mm²", 5.0);
     }
     terminals.iter().for_each(|&i| k.prj.pages[0].symbols[i].pins[1] = String::new());
     for (name, value) in &c.set {
-        if name.starts_with('-') {
+        if *value == "open" {
+            let i = c.devices.iter().position(|d| d.0 == *name).unwrap();
+            k.prj.pages[0].symbols[i].opened = true;
+        } else if value.starts_with("piece of ") {
+            continue;
+        } else if name.starts_with('-') {
             openecraft_core::properties::set(&mut k.prj, &openecraft_core::properties::Object::Device(name.to_string()), "device.rated_power", value).unwrap();
         } else if *name == "supply" {
             k.prj.electrical.supply.voltage = value.parse().unwrap();
@@ -465,6 +479,39 @@ fn voltages() -> Vec<Circuit> {
         vec!["-X1/1 -A1/3:1 -W1.1"],
         vec![("-W1", Amps(15.0))],
     );
+    // An opened terminal is calculated as closed: 1150 / 230 = 5 on both cables, and what is missing behind it is named.
+    let behind = |e: Device| vec![("L1", "pot_l1", None), ("N", "pot_n", None), ("-F1", "cb1", breaker("16 A")), ("-X1/1", "term", None), e];
+    let over = || vec!["L1 -F1:1", "-F1:2 -X1/1 -W1.1", "-X1/1:~ -E1:1 -W2.1", "-E1:2 N"];
+    for (name, set) in [("load behind a closed terminal", vec![]), ("load behind an opened terminal", vec![("-X1/1", "open")])] {
+        add(name, set, behind(heater("1150 W", "")), over(), vec![("-W1", Amps(5.0)), ("-W2", Amps(5.0))]);
+    }
+    for (name, set) in [("load without data behind a closed terminal", vec![]), ("load without data behind an opened terminal", vec![("-X1/1", "open")])] {
+        let missing = || NotVerified("rated current of the load -E1 missing");
+        add(name, set, behind(("-E1", "heater", load(Heater, "", ""))), over(), vec![("-W1", missing()), ("-W2", missing())]);
+    }
+    // The load hangs on a piece of the terminal the cable ends at, or the cable comes to the piece.
+    let piece = || vec![("L1", "pot_l1", None), ("N", "pot_n", None), ("-F1", "cb1", breaker("16 A")), ("-X1/1", "term", None), ("-X1/1#2", "term", None), heater("1150 W", ""), ("-E2", "heater", load(Heater, "7 A", "230 V AC"))];
+    let one = || vec![("-W1", Amps(5.0)), ("-W2", Amps(5.0))];
+    let to_piece = || vec!["L1 -F1:1", "-F1:2 -X1/1 -W1.1", "-X1/1#2:~ -E1:1 -W2.1", "-E1:2 N"];
+    let from_piece = || vec!["L1 -F1:1", "-F1:2 -X1/1#2 -W1.1", "-X1/1:~ -E1:1 -W2.1", "-E1:2 N"];
+    let same_side = || vec!["L1 -F1:1", "-F1:2 -X1/1 -W1.1", "-X1/1#2 -E1:1 -W2.1", "-E1:2 N"];
+    let both = || vec!["L1 -F1:1", "-F1:2 -X1/1 -W1.1", "-X1/1#2:~ -E1:1 -W2.1", "-E1:2 N", "-X1/1:~ -E2:1", "-E2:2 N"];
+    for (open, set) in [("", None), (", opened", Some(("-X1/1", "open")))] {
+        let set = || [("-X1/1#2", "piece of -X1/1")].into_iter().chain(set).collect::<Vec<_>>();
+        for (name, wires, want) in [("load at a piece of the terminal", to_piece(), one()), ("cable at a piece of the terminal", from_piece(), one()), ("load at the same side of a piece", same_side(), one()), ("loads at a terminal and its piece", both(), vec![("-W1", Amps(12.0)), ("-W2", Amps(5.0))])] {
+            add(Box::leak(format!("{name}{open}").into_boxed_str()), set(), piece(), wires, want);
+        }
+    }
+    // Two loads at other points of the busbar the cable feeds: 5 + 7 = 12; without its data the one of them is named.
+    for (name, a, want) in [("loads at a busbar", "7 A", Amps(12.0)), ("load without data at a busbar", "", NotVerified("rated current of the load -E2 missing"))] {
+        add(
+            name,
+            vec![],
+            vec![("L1", "pot_l1", None), ("-F1", "cb1", breaker("16 A")), ("-WC1/1", "busbar_point", None), ("-WC1/2", "busbar_point", None), ("-WC1/3", "busbar_point", None), ("-E1", "heater", load(Heater, "5 A", "230 V AC")), ("-E2", "heater", load(Heater, a, "230 V AC"))],
+            vec!["L1 -F1:1", "-F1:2 -WC1/1 -W1.1", "-WC1/2 -E1:1", "-WC1/3 -E2:1"],
+            vec![("-W1", want)],
+        );
+    }
     all
 }
 
@@ -500,6 +547,27 @@ fn us_table() -> Vec<(Circuit, Vec<f32>)> {
                 wires: [&infeed[..], &["-F1:2 -Q1:1 -W1.1", "-F1:4 -Q1:3 -W1.2", "-F1:6 -Q1:5 -W1.3", "-Q1:2 -F2:1", "-Q1:4 -F2:3", "-Q1:6 -F2:5", "-F2:2 -M1:U1 -W2.1", "-F2:4 -M1:V1 -W2.2", "-F2:6 -M1:W1 -W2.3"]].concat(),
                 want: vec![("-W1", Amps(14.0)), ("-W2", Amps(14.0))],
                 set: volts(),
+            },
+            vec![17.5, 17.5],
+        ),
+        // Opened disconnect terminals are calculated as closed.
+        (
+            Circuit {
+                name: "motor behind disconnect terminals",
+                devices: [phases(), vec![("-X1/1", "term_disc", None), ("-X1/2", "term_disc", None), ("-X1/3", "term_disc", None), ("-M1", "motor3", motor("10 hp"))]].concat(),
+                wires: [&infeed[..], &["-F1:2 -X1/1 -W1.1", "-F1:4 -X1/2 -W1.2", "-F1:6 -X1/3 -W1.3", "-X1/1:~ -M1:U1 -W2.1", "-X1/2:~ -M1:V1 -W2.2", "-X1/3:~ -M1:W1 -W2.3"]].concat(),
+                want: vec![("-W1", Amps(14.0)), ("-W2", Amps(14.0))],
+                set: volts(),
+            },
+            vec![17.5, 17.5],
+        ),
+        (
+            Circuit {
+                name: "motor behind opened disconnect terminals",
+                devices: [phases(), vec![("-X1/1", "term_disc", None), ("-X1/2", "term_disc", None), ("-X1/3", "term_disc", None), ("-M1", "motor3", motor("10 hp"))]].concat(),
+                wires: [&infeed[..], &["-F1:2 -X1/1 -W1.1", "-F1:4 -X1/2 -W1.2", "-F1:6 -X1/3 -W1.3", "-X1/1:~ -M1:U1 -W2.1", "-X1/2:~ -M1:V1 -W2.2", "-X1/3:~ -M1:W1 -W2.3"]].concat(),
+                want: vec![("-W1", Amps(14.0)), ("-W2", Amps(14.0))],
+                set: [volts(), vec![("-X1/1", "open"), ("-X1/2", "open"), ("-X1/3", "open")]].concat(),
             },
             vec![17.5, 17.5],
         ),

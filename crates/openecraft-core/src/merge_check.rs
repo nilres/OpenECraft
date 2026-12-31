@@ -9,7 +9,6 @@ use crate::model::connection::Index;
 use crate::model::{NumberScheme, Project};
 use crate::netlist::{Net, Netlist};
 use crate::store::journal_history::{ordered, Segment};
-use crate::structure::page_full_name;
 use crate::wirenum;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -48,11 +47,11 @@ fn apart(objects: impl Iterator<Item = (u64, [bool; 2])>) -> Option<[Vec<u64>; 2
 
 /// The page numbers (with their structure) that the two sides give to different pages of `merged`.
 pub fn pages(merged: &Project, ours: &Project, theirs: &Project) -> Vec<Clash> {
-    let names = |prj: &Project| prj.pages.iter().map(|pg| (pg.id, page_full_name(pg))).collect::<HashMap<u64, String>>();
+    let names = |prj: &Project| prj.pages.iter().map(|pg| (pg.id, prj.page_full_name(pg))).collect::<HashMap<u64, String>>();
     let sides = [names(ours), names(theirs)];
     let mut by_number: BTreeMap<String, Vec<u64>> = BTreeMap::new();
     for pg in merged.pages.iter().filter(|pg| !pg.name.is_empty()) {
-        by_number.entry(page_full_name(pg)).or_default().push(pg.id);
+        by_number.entry(merged.page_full_name(pg)).or_default().push(pg.id);
     }
     let clash = |(number, ids): (String, Vec<u64>)| {
         let named = |id: &u64| sides.each_ref().map(|side| side.get(id) == Some(&number));

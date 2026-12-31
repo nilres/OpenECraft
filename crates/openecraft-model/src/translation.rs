@@ -106,6 +106,16 @@ impl Languages {
             .join("\n")
     }
 
+    /// A text in `lang` alone: its lines that have a translation or need none; `None` when there is no such line.
+    pub fn in_language(&self, text: &str, lang: &str) -> Option<String> {
+        let source = self.source_of(text);
+        if lang == self.source {
+            return Some(source);
+        }
+        let lines: Vec<Cow<str>> = source.split('\n').filter_map(|line| if line.chars().any(char::is_alphabetic) { self.lookup(line, lang) } else { Some(Cow::Borrowed(line.trim())) }).collect();
+        lines.iter().any(|l| !l.is_empty()).then(|| lines.join("\n"))
+    }
+
     /// `text` with every line that is a translation replaced by its source line ([`Languages::origin`]).
     fn source_of(&self, text: &str) -> String {
         let line = |l: &str| self.origin.get(l.trim()).map_or_else(|| l.to_string(), |s| format!("{}{s}", &l[..l.len() - l.trim_start().len()]));
@@ -292,7 +302,7 @@ pub fn language_name(code: &str) -> String {
 }
 
 /// Where a translatable text of the project is: the kind of its object (`project`, `page`, `symbol`, `text`,
-/// `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop`, `revision`), its page, its id or tag and the
+/// `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop`, `revision`, `structure`: an identifier or a code of a page aspect), its page, its id or tag and the
 /// field (`description`, `function_text`, `text` or the key of a property with the Translate flag).
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Place {
@@ -378,8 +388,20 @@ fn visit(prj: &mut Project, f: &mut dyn FnMut(&mut String, Place)) {
     prj.plc_cards.update(|tag, c| f(&mut c.description, place("plc_card", None, tag, "description")));
     prj.harnesses.iter_mut().for_each(|h| f(&mut h.description, place("harness", None, h.id, "description")));
     prj.potentials.iter_mut().for_each(|p| f(&mut p.description, place("potential", None, &p.name, "description")));
+    prj.wire_defaults.colors.iter_mut().for_each(|c| f(&mut c.name, place("color_code", None, &c.code, "name")));
     prj.pct_loops.iter_mut().for_each(|l| f(&mut l.description, place("pct_loop", None, &l.name, "description")));
     prj.revisions.iter_mut().for_each(|r| f(&mut r.description, place("revision", None, &r.name, "description")));
+    for s in prj.structures.segments.iter_mut().filter(|s| s.defined) {
+        let object = s.aspect.format(&s.identifier);
+        f(&mut s.description, place("structure", None, object, "description"));
+    }
+    for p in &mut prj.structures.page_aspects {
+        let sign = crate::structure::page_aspect(&p.key).map_or("", |k| k.prefix);
+        for c in &mut p.entries {
+            let object = format!("{sign}{}", c.id);
+            f(&mut c.description, place("structure", None, object, "description"));
+        }
+    }
 }
 
 /// The translated lines of a text: those with letters, trimmed.

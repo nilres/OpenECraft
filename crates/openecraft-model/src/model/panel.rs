@@ -178,6 +178,9 @@ pub struct WireTermination {
     /// The ferrule is shortened: what is left of the metal sleeve, mm (0: all of it).
     #[serde(default, skip_serializing_if = "not_set")]
     pub cut: f32,
+    /// Stripping length set by hand, mm (0: the one of the termination).
+    #[serde(default, skip_serializing_if = "not_set")]
+    pub strip: f32,
 }
 
 fn not_set(v: &f32) -> bool {
@@ -972,6 +975,9 @@ pub struct Enclosure {
     /// (see `crate::panel::planes`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub planes: Vec<MountingPlane>,
+    /// Cabinets: sides of items that carry items (see `crate::panel::item_surfaces`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub item_surfaces: Vec<ItemSurface>,
     /// Relations between points of the items that the user states (see
     /// `crate::panel::constraints`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1076,6 +1082,19 @@ pub struct ItemGroup {
     /// Macro it was inserted from.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub source: String,
+    /// The point it is moved by (`crate::panel::group_handle`): a handle of one of its items, with the item 0 one
+    /// of the box around it; none: the left top corner of that.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub handle: Option<ConstraintRef>,
+}
+
+impl ItemGroup {
+    /// Its handle in a copy, where `new` gives the ID of the copy of an item; none on an item not copied.
+    pub fn handle_among(&self, new: &dyn Fn(u64) -> Option<u64>) -> Option<ConstraintRef> {
+        let r = self.handle.as_ref()?;
+        let item = if r.item == 0 { 0 } else { new(r.item)? };
+        Some(ConstraintRef { item, point: r.point.clone() })
+    }
 }
 
 /// Place of a line-up in the room, floor plan in mm like the 3D view (x to the right,
@@ -1151,6 +1170,12 @@ pub struct PanelItem {
     /// Round cutout (diameter = width).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub round: bool,
+    /// The shape of a cutout that is not round.
+    #[serde(skip_serializing_if = "CutoutForm::is_upright")]
+    pub cutout: CutoutForm,
+    /// The corners of a cutout of the shape [`CutoutShape::Free`], as parts of its width and height from the top left.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub outline: Vec<[f32; 2]>,
     #[serde(skip_serializing_if = "is_plate")]
     pub face: Face,
     #[serde(skip_serializing_if = "Fastening::is_auto")]
@@ -1159,6 +1184,10 @@ pub struct PanelItem {
     /// turned); empty: the part's own holes and cutouts.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub pattern: String,
+    /// Left out of the drilling pattern and the programs of the machines: its holes and
+    /// cutouts are made by hand or are there already.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub not_machined: bool,
     /// Parametric position relative to the edges of its face.
     #[serde(skip_serializing_if = "Anchor::is_free")]
     pub anchor: Anchor,
@@ -1184,6 +1213,10 @@ pub struct PanelItem {
     /// Cable ducts: the routing takes a longer way through it.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub preferred: bool,
+    /// Position number in the legend of the enclosure, 0 while it is counted
+    /// (`crate::panel::legend`).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub legend_number: u32,
     /// Place and look of the item's label (the tag of a device, the cross-section and cut
     /// length of a rail, duct or busbar, the part number of an accessory) where the user set
     /// them; by default the drawing places and sizes it.
@@ -1588,8 +1621,35 @@ pub enum Face {
     /// seen from above like the ceiling; `z` upwards.
     RoofTop,
     /// Side 0 or 1 of the mounting plane of a cabinet with this id ([`MountingPlane`]),
-    /// seen onto that side (cabinets only, not in `Face::ALL`); `z` away from the sheet.
+    /// seen onto that side (cabinets only, not in `Face::ALL`); `z` away from the sheet. Side 0 with the id of an
+    /// [`ItemSurface`]: that side of an item.
     Plane(u64, u8),
+}
+
+/// A surface named for good (roadmap F16.4): the object it belongs to by ID and its name there. What
+/// stores one resolves it with `crate::panel::surfaces::find`, which finds nothing once the object
+/// or the surface is gone. As text `12/plate`.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SurfaceRef {
+    /// An enclosure, a mounting plane, an inner wall of a room or an item.
+    pub owner: u64,
+    /// `plate`, `door`, `wall1`, … of an enclosure; `a` or `b` of a plane or an inner wall; `front`,
+    /// `left`, `right`, `top` or `bottom` of an item.
+    pub surface: String,
+}
+
+impl std::fmt::Display for SurfaceRef {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}/{}", self.owner, self.surface)
+    }
+}
+
+impl SurfaceRef {
+    pub fn parse(text: &str) -> Option<SurfaceRef> {
+        let (owner, surface) = text.trim().split_once('/')?;
+        Some(SurfaceRef { owner: owner.parse().ok()?, surface: surface.to_lowercase() })
+    }
 }
 
 /// A relation between points of panel items of one enclosure (ADR 0011): stored and checked,
@@ -1750,6 +1810,46 @@ pub struct MountingPlane {
     pub hinge: DoorHinge,
 }
 
+/// A side of an item in a cabinet that carries other items (see `crate::panel::item_surfaces`): its place and
+/// size follow from the item, and what is on it goes along with that.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ItemSurface {
+    pub id: u64,
+    pub item: u64,
+    pub side: Side,
+}
+
+/// A side of an item, as the item itself is turned: `Left` stays the same side of the part.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Side {
+    #[default]
+    Front,
+    Left,
+    Right,
+    Top,
+    Bottom,
+}
+
+impl Side {
+    pub const ALL: [Side; 5] = [Side::Front, Side::Left, Side::Right, Side::Top, Side::Bottom];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Side::Front => "front",
+            Side::Left => "left",
+            Side::Right => "right",
+            Side::Top => "top",
+            Side::Bottom => "bottom",
+        }
+    }
+
+    pub fn from_key(key: &str) -> Option<Side> {
+        Side::ALL.into_iter().find(|s| s.key() == key)
+    }
+}
+
 /// What a [`MountingPlane`] is.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -1902,6 +2002,9 @@ pub struct PanelRules {
     pub device_temperature: f32,
     /// Temperature rise at the roof against the middle (IEC/TR 60890 factor c).
     pub stratification: f32,
+    /// Difference of the power loss of the upper and the lower half of an enclosure from which it is unequal, % of
+    /// their sum; 0: not checked.
+    pub loss_difference: f32,
     /// Smallest web of sheet between holes and from holes to cutouts, mm.
     pub hole_web: f32,
     /// Smallest distance of a hole's edge from the edge of the sheet, mm.
@@ -2009,6 +2112,7 @@ impl Default for Enclosure {
             plan_texts: Vec::new(),
             level: 0,
             planes: Vec::new(),
+            item_surfaces: Vec::new(),
             constraints: Vec::new(),
             face_dimensions: Vec::new(),
             ratings: Default::default(),
@@ -2031,6 +2135,7 @@ impl Default for PanelRules {
             terminal_min: 200.0,
             device_temperature: 55.0,
             stratification: 1.4,
+            loss_difference: 25.0,
             hole_web: 3.0,
             hole_edge: 3.0,
             cutout_web: 5.0,
@@ -2076,7 +2181,116 @@ impl PanelRules {
     }
 }
 
+/// The shape of a cutout within its width and height, and how it is turned about its middle.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CutoutForm {
+    pub shape: CutoutShape,
+    /// Degrees counter-clockwise, seen from the front.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub angle: f32,
+    /// Radius of the corners of a rectangle, mm.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub radius: f32,
+}
+
+impl CutoutForm {
+    /// A rectangle along the axes with sharp corners, as every cutout was before.
+    pub fn is_upright(&self) -> bool {
+        *self == CutoutForm::default()
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CutoutShape {
+    #[default]
+    Rect,
+    /// Both short ends are half circles.
+    Slot,
+    /// Flat sides at the top and the bottom: the height is the size across the flats.
+    Hexagon,
+    /// Flat sides at the top, the bottom, the left and the right.
+    Octagon,
+    /// Its own outline ([`PanelItem::outline`]).
+    #[serde(rename = "outline")]
+    Free,
+}
+
+impl CutoutShape {
+    pub const ALL: [CutoutShape; 5] = [CutoutShape::Rect, CutoutShape::Slot, CutoutShape::Hexagon, CutoutShape::Octagon, CutoutShape::Free];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            CutoutShape::Rect => "rect",
+            CutoutShape::Slot => "slot",
+            CutoutShape::Hexagon => "hexagon",
+            CutoutShape::Octagon => "octagon",
+            CutoutShape::Free => "outline",
+        }
+    }
+
+    pub fn from_key(s: &str) -> Option<CutoutShape> {
+        CutoutShape::ALL.into_iter().find(|c| c.key() == s.trim())
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            CutoutShape::Rect => tr("Rectangular"),
+            CutoutShape::Slot => tr("Slot"),
+            CutoutShape::Hexagon => tr("Hexagon"),
+            CutoutShape::Octagon => tr("Octagon"),
+            CutoutShape::Free => tr("Free outline"),
+        }
+    }
+
+    /// A regular shape, given by one size: that across its flats.
+    pub fn is_regular(self) -> bool {
+        matches!(self, CutoutShape::Hexagon | CutoutShape::Octagon)
+    }
+
+    /// The width and height of a regular shape of the size `across` its flats.
+    pub fn size(self, across: f32) -> (f32, f32) {
+        if self == CutoutShape::Hexagon { (across * 2.0 / 3.0_f32.sqrt(), across) } else { (across, across) }
+    }
+}
+
 impl PanelItem {
+    /// Gives a cutout another shape (`None`: round) about the same middle, a regular one the size of its height.
+    pub fn set_cutout_shape(&mut self, shape: Option<CutoutShape>) {
+        self.round = shape.is_none();
+        let shape = shape.unwrap_or_default();
+        let radius = if shape == CutoutShape::Rect && !self.round { self.cutout.radius } else { 0.0 };
+        self.cutout = CutoutForm { shape, angle: if self.round { 0.0 } else { self.cutout.angle }, radius };
+        if shape != CutoutShape::Free {
+            self.outline.clear();
+        }
+        if self.round || shape.is_regular() {
+            self.set_across_flats(self.h);
+        }
+    }
+
+    /// Gives a cutout its own outline through `corners` (mm, y down) and the size of it, about the same middle.
+    pub fn set_cutout_outline(&mut self, corners: &[P]) {
+        let c = self.center();
+        let r = corners.iter().fold(R::nothing(), |mut r, q| {
+            r.extend(*q);
+            r
+        });
+        self.set_cutout_shape(Some(CutoutShape::Free));
+        (self.w, self.h) = (r.width().max(0.0), r.height().max(0.0));
+        (self.x, self.y) = (c.x - self.w / 2.0, c.y - self.h / 2.0);
+        let part = |v: f32, size: f32| if size > 0.0 { v / size } else { 0.0 };
+        self.outline = corners.iter().map(|q| [part(q.x - r.min.x, self.w), part(q.y - r.min.y, self.h)]).collect();
+    }
+
+    /// The size of a round or regular cutout, about the same middle.
+    pub fn set_across_flats(&mut self, across: f32) {
+        let c = self.center();
+        (self.w, self.h) = self.cutout.shape.size(across);
+        (self.x, self.y) = (c.x - self.w / 2.0, c.y - self.h / 2.0);
+    }
+
     pub fn rect(&self) -> R {
         R::from_points(p(self.x, self.y), p(self.x + self.w, self.y + self.h))
     }

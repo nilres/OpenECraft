@@ -184,7 +184,7 @@ pub fn place_cell(ui: &mut egui::Ui, s: &PlugSide, shown: &str, shut: Option<&st
         (_, PinSide::Male) => PinKind::Male,
         (_, PinSide::Female) => PinKind::Female,
     });
-    let payload = PlacePayload { symbol: plugs::pin_symbol(kind), tag: r.plug.clone(), label: r.label.clone(), pins: Vec::new() };
+    let payload = PlacePayload { symbol: plugs::pin_symbol(kind), tag: r.plug.clone(), label: r.label.clone(), pins: Vec::new(), stored: 0 };
     let shown = if !shown.is_empty() {
         shown.to_string()
     } else if r.open.is_some() {
@@ -192,7 +192,7 @@ pub fn place_cell(ui: &mut egui::Ui, s: &PlugSide, shown: &str, shut: Option<&st
     } else {
         tr("spare").to_string()
     };
-    if free_entry(ui, (r.side.name(), &r.plug, &r.label), payload.clone(), shown, shut) {
+    if free_entry(ui, (r.side.name(), &r.plug, &r.label), payload.clone(), shown, shut).is_some_and(|r| r.clicked()) {
         out.place = Some(payload);
     }
 }
@@ -230,7 +230,7 @@ impl SidesList {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let def = views.shown(plugins, &session.prj, ReportRoot::PlugSide);
+        let def = views.drawn(plugins, &session.prj, ReportRoot::PlugSide);
         self.can_store = can_store(plugins, &session.prj, &def);
         let inputs: BTreeMap<String, String> = self.inputs.iter().filter(|(name, _)| def.inputs.iter().any(|i| i.name == **name)).map(|(n, t)| (n.clone(), t.clone())).collect();
         let asked = Some((session.prj.generation(), session.analysis.id, openecraft_i18n::lang(), inputs.clone()));
@@ -241,7 +241,7 @@ impl SidesList {
             self.sort = None;
         }
         (self.columns, self.asked) = (columns_of(&def), asked);
-        let found = session.view(plugins, &def.name, &ViewParams { inputs, ..Default::default() }).map(|(tree, rows)| {
+        let found = session.view_as(plugins, &def, &ViewParams { inputs, ..Default::default() }).map(|(tree, rows)| {
             let of = |at: Vec<usize>| at.into_iter().map(|i| rows.rows[i].clone()).collect::<Vec<Row>>();
             (pane_views::groups(&def, &tree, &[]).into_iter().map(|(heading, at)| (heading, of(at))).collect::<Vec<_>>(), rows.error.clone())
         });

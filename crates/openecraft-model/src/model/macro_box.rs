@@ -1,6 +1,6 @@
 //! Data of `crate::macro_boxes` that the project file holds (see `docs/architecture.md`).
 
-use super::{macro_class::Children, options::Item, Page};
+use super::{macro_class::Children, macros::MacroData, options::Item, Page};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -42,6 +42,12 @@ pub struct MacroBox {
     /// Fingerprint of the macro content when it was placed or updated.
     #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub source: u64,
+    /// Version and source of the macro when it was placed or updated; in a macro project what the macro made of the box gets.
+    #[serde(skip_serializing_if = "MacroData::is_empty")]
+    pub data: MacroData,
+    /// The description of the macro, likewise.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub description: String,
     /// The box of a generated page: its page macro with all its items. Only the generator changes it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub made_by: Option<MadeBy>,
@@ -119,6 +125,27 @@ pub struct Print {
     /// The same of its cable.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub cable: String,
+}
+
+/// The library kind of [`MacroUpdateScheme`].
+pub const UPDATE_SCHEME: &str = "macro_update_scheme";
+
+/// Which placed macros an update takes, kept by a name (roadmap F12.5). In the names `*` stands for any characters and
+/// `?` for one; upper and lower case are the same.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MacroUpdateScheme {
+    /// Its key as a library item ([`UPDATE_SCHEME`]).
+    pub name: String,
+    /// The names of the macros; empty: every macro.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub macros: Vec<String>,
+    /// The names of the pages, with their structure or without; empty: every page.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub pages: Vec<String>,
+    /// Only the boxes whose macro has another version than they have ([`MacroData::version`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub new_version: bool,
 }
 
 impl Page {

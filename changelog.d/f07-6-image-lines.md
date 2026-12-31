@@ -1,0 +1,1 @@
+- **Contact image:** it can show the place of its own symbol above it, and the numbers and types of the first two parts of the device above or below it, in every form, for the project or one device (`set_contact_image` with `own_reference`, `first_part`, `second_part`, `first_type`, `second_type`) ([#1909](https://github.com/nilres/OpenECraft/issues/1909)).

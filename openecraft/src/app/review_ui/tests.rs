@@ -360,7 +360,7 @@ fn former_comments(prj: &Project, st: &ReviewUi, page: usize) -> Vec<(usize, Sta
             continue;
         }
         let at = prj.pages.iter().position(|p| p.id == c.page);
-        let page_name = at.map(|i| openecraft_core::structure::page_full_name(&prj.pages[i])).unwrap_or_default();
+        let page_name = at.map(|i| prj.page_full_name(&prj.pages[i])).unwrap_or_default();
         out.push((n, c.status, page_name, c.author.clone(), c.text.lines().next().unwrap_or("").to_string(), row));
     }
     out

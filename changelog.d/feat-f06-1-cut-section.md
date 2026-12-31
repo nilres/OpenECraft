@@ -1,0 +1,1 @@
+- **Cut a section with its connections kept:** *Home › Cut section* gives every wire that leaves the selection an interruption point with the next free number, on the page and in the section, so that the section pasted on another page is connected as before. Command `move_circuit_section`.

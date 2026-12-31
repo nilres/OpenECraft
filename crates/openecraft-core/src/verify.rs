@@ -212,6 +212,9 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
             push(Severity::Info, tr_fmt!("Option {} is inactive: its content is hidden", o.name), None, false);
         }
     }
+    for (group, names) in crate::options::crowded_groups(prj) {
+        push(Severity::Warning, tr_fmt!("Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off", group, names.join(", ")), None, false);
+    }
     for (item, page) in prj.lost_content() {
         let name = match item {
             Item::Symbol(s) if !s.tag.is_empty() => s.tag.clone(),
@@ -298,6 +301,7 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         let kept: BTreeSet<u64> = crate::options::item_ids(pg).into_iter().collect();
         let own = |id: u64| own.get(&id).copied().filter(|_| !kept.contains(&id)).unwrap_or(id);
         pg.moved_lines.iter_mut().for_each(|l| (l.wire, l.symbol) = (own(l.wire), own(l.symbol)));
+        pg.groups = crate::model::page_groups::remapped(&pg.groups, |id| Some(own(id)));
         for (old, s) in old.into_iter().zip(&pg.symbols).filter(|(old, s)| *old != s.id) {
             new.entry(old).or_insert(s.id);
         }
@@ -366,8 +370,7 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         .map(|o| o.members.iter().copied().filter(|id| off.contains(id) || crate::options::in_pages(prj, *id)).collect())
         .collect();
     for (o, keep) in prj.model_options.options.iter_mut().zip(exists) {
-        members += o.members.len() - keep.len();
-        o.members = keep;
+        members += o.retain(|id| keep.contains(&id));
     }
     if members > 0 {
         done.push(tr_fmt!("{} option assignments of deleted objects removed", members));

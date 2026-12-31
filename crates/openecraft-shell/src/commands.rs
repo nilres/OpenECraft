@@ -52,12 +52,17 @@ pub enum Cmd {
     Quit,
     // Home
     Cut,
+    CutSection,
     Copy,
     Paste,
+    PasteNewTags,
+    PasteKeepTags,
+    PasteNumberLater,
     MultipleCopy,
     CopyToProject,
     NewSchematicPage,
     NewPage,
+    NewPageWithProperties,
     NewSubPage,
     NewSection,
     NewDocumentPage,
@@ -70,6 +75,7 @@ pub enum Cmd {
     DuplicatePage,
     CopyPages,
     PastePages,
+    PastePagesAdapted,
     SavePageAsTemplate,
     Undo,
     Redo,
@@ -84,15 +90,25 @@ pub enum Cmd {
     SendToBack,
     Align,
     Distribute,
+    GroupItems,
+    UngroupItems,
+    CutOffTool,
+    LengthTool,
+    FilletTool,
+    ChamferTool,
     AlignCoreLabels,
     MoveBy,
     Find,
+    NextHit,
+    PreviousHit,
     CommandSearch,
     CommandLine,
     SelectAll,
+    SelectSameType,
     SelectTool,
     // Insert
     SpecialText,
+    ReportTable,
     PathFunctionText,
     WireTool,
     TextTool,
@@ -104,8 +120,11 @@ pub enum Cmd {
     CornerTool,
     CrossingTool,
     BridgeTool,
+    BreakPointTool,
+    DiagonalTool,
     InterruptionPoint,
     PotentialPoint,
+    PotentialDefPoint,
     DeviceBoxTool,
     DeviceBoxOutlineTool,
     DeviceConnectionTool,
@@ -132,6 +151,7 @@ pub enum Cmd {
     // Edit
     AutoConnect,
     KeepConnections,
+    Grouping,
     Route,
     SnapEndpoint,
     SnapMidpoint,
@@ -154,11 +174,17 @@ pub enum Cmd {
     ActiveLayer,
     Properties,
     RenameDevice,
+    ExchangeDeviceTags,
+    FunctionTexts,
     RenameCable,
+    GenerateCables,
+    NumberCables,
+    SelectCableParts,
     PartSelection,
     ShowInLayout,
     ShowIn3d,
     ShowInSchematic,
+    GoTo,
     CrossSelect,
     // View
     FitPage,
@@ -170,6 +196,8 @@ pub enum Cmd {
     PreviousPage,
     NextPage,
     NextPane,
+    NextMessage,
+    PreviousMessage,
     PreviousPane,
     HidePane,
     DockPane,
@@ -186,9 +214,13 @@ pub enum Cmd {
     ConnectionPoints,
     RevisionMarks,
     MacroBoxes,
+    MessageTexts,
     SwitchedOffOptions,
     WireColours,
     HighlightDevice,
+    TrackNet,
+    TrackSignal,
+    TrackPotential,
     Panes,
     WorkspaceSchematic,
     WorkspacePanel,
@@ -250,12 +282,17 @@ pub enum Cmd {
     InsertCenter,
     PropertiesPane,
     ReportsPane,
+    BillOfMaterials,
+    MonitoredParts,
     TablesPane,
+    ObjectTable,
     FindPane,
     CableEditor,
     Potentials,
     ConnectionClasses,
+    InterruptionPoints,
     TerminalStrips,
+    NewDevice,
     NewTerminalStrip,
     Plugs,
     PlcOverview,
@@ -294,6 +331,7 @@ pub enum Cmd {
     ReplaceSymbol,
     BulkReplaceSymbols,
     PlaceInAnotherRepresentation,
+    UnplaceFunction,
     CopySymbolToProject,
     Forms,
     LibraryItems,
@@ -310,6 +348,7 @@ pub enum Cmd {
     KnownComputers,
     Vault,
     ManagePlugins,
+    Scripts,
     PluginCommands,
     PluginPanes,
     AddPluginSymbols,
@@ -353,6 +392,7 @@ pub enum Cmd {
     LayoutReservation,
     LayoutRouteByHand,
     LayoutFollowRoute,
+    LayoutConstraint,
     LayoutSlantRoute,
     LayoutRouteAutomatically,
     LayoutAccessory,
@@ -403,6 +443,7 @@ pub enum Cmd {
     LayoutCoversOff,
     LayoutFit,
     LayoutNcData,
+    Machining,
     LayoutReports,
     LayoutMountingPage,
     LayoutDrillingPage,
@@ -511,7 +552,11 @@ pub fn changes_page(cmd: Cmd) -> bool {
     matches!(
         cmd,
         Cmd::Cut
+            | Cmd::CutSection
             | Cmd::Paste
+            | Cmd::PasteNewTags
+            | Cmd::PasteKeepTags
+            | Cmd::PasteNumberLater
             | Cmd::ReplaceSymbol
             | Cmd::CopySymbolToProject
             | Cmd::Delete
@@ -525,10 +570,17 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::MultipleCopy
             | Cmd::Align
             | Cmd::Distribute
+            | Cmd::GroupItems
+            | Cmd::UngroupItems
+            | Cmd::CutOffTool
+            | Cmd::LengthTool
+            | Cmd::FilletTool
+            | Cmd::ChamferTool
             | Cmd::AlignCoreLabels
             | Cmd::AutoConnectSelection
             | Cmd::JoinCollinear
             | Cmd::SpecialText
+            | Cmd::ReportTable
             | Cmd::PathFunctionText
             | Cmd::WireTool
             | Cmd::TextTool
@@ -542,8 +594,11 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CornerTool
             | Cmd::CrossingTool
             | Cmd::BridgeTool
+            | Cmd::BreakPointTool
+            | Cmd::DiagonalTool
             | Cmd::InterruptionPoint
             | Cmd::PotentialPoint
+            | Cmd::PotentialDefPoint
             | Cmd::DeviceBoxTool
             | Cmd::DeviceBoxOutlineTool
             | Cmd::DeviceConnectionTool
@@ -713,13 +768,24 @@ pub static ALL: &[Def] = &[
     d(C::Quit, "quit", tr_const!("Quit"), I::Quit),
     // ---------------------------------------------------------------- home
     d(C::Cut, "cut", tr_const!("Cut"), I::Cut),
+    d(C::CutSection, "cut_section", tr_const!("Cut section"), I::Interruption)
+        .tip(tr_const!("Cuts the selection out with its connections kept: each wire cut gets an interruption point of the same new number here and in the section, ready to paste on another page")),
     d(C::Copy, "copy", tr_const!("Copy"), I::Copy),
-    d(C::Paste, "paste", tr_const!("Paste"), I::Paste).tip(tr_const!("Copy / cut / paste (devices get new tags)")),
+    d(C::Paste, "paste", tr_const!("Paste"), I::Paste).tip(tr_const!("Pasted devices the project has already get new tags, or what Device tags… sets for pasting")),
+    d(C::PasteNewTags, "paste_new_tags", tr_const!("Paste with new tags"), I::Paste)
+        .tip(tr_const!("The pasted devices are new ones with the next free tags, whatever the project sets for pasting")),
+    d(C::PasteKeepTags, "paste_keep_tags", tr_const!("Paste and keep tags"), I::Paste)
+        .keys("Shift+V")
+        .tip(tr_const!("The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one")),
+    d(C::PasteNumberLater, "paste_number_later", tr_const!("Paste to number later"), I::Paste)
+        .tip(tr_const!("The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers")),
     d(C::MultipleCopy, "multiple_copy", tr_const!("Multiple copy…"), I::MultiCopy),
     d(C::CopyToProject, "copy_to_project", tr_const!("Copy to project"), I::Copy).menu()
         .tip(tr_const!("Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)")),
     d(C::NewSchematicPage, "new_schematic_page", tr_const!("New schematic page"), I::SchematicPage),
     d(C::NewPage, "new_page", tr_const!("New page"), I::FileNew).menu().tip(tr_const!("Cover sheet, overview, graphics, report, mounting layout or a page template")),
+    d(C::NewPageWithProperties, "new_page_with_properties", tr_const!("New page with properties…"), I::PageProperties)
+        .tip(tr_const!("Asks for name, structure, type, plot frame and the other properties of the new page, filled in like the current page; several pages can be created in a row")),
     d(C::NewSubPage, "new_sub_page", tr_const!("New sub-page"), I::FileNew)
         .tip(tr_const!("A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering")),
     d(C::NewSection, "new_section", tr_const!("New section"), I::FolderOpen)
@@ -737,6 +803,8 @@ pub static ALL: &[Def] = &[
     d(C::CopyPages, "copy_pages", tr_const!("Copy pages"), I::Copy).tip(tr_const!("Copies the selected pages of the page list (Ctrl+C there)")),
     d(C::PastePages, "paste_pages", tr_const!("Paste pages"), I::Paste)
         .tip(tr_const!("Inserts the copied pages after the current page (Ctrl+V in the page list): the copies get free page names and their devices new tags")),
+    d(C::PastePagesAdapted, "paste_pages_adapted", tr_const!("Paste pages adapted…"), I::Paste)
+        .tip(tr_const!("Inserts the copied pages after the current page and first shows their structure, names, descriptions and device tags to change them on the way")),
     d(C::SavePageAsTemplate, "save_page_as_template", tr_const!("Save page as template…"), I::Template),
     d(C::Undo, "undo", tr_const!("Undo"), I::Undo).keys("Ctrl+Z"),
     d(C::Redo, "redo", tr_const!("Redo"), I::Redo).keys("Ctrl+Y|Ctrl+Shift+Z"),
@@ -757,17 +825,33 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes under the others of their kind")),
     d(C::Align, "align", tr_const!("Align"), I::Align).menu(),
     d(C::Distribute, "distribute", tr_const!("Distribute"), I::Distribute).menu(),
+    d(C::GroupItems, "group_items", tr_const!("Group objects"), I::Group)
+        .tip(tr_const!("The selected objects are moved, copied and deleted together from now on; groups among them stay inside the new one")),
+    d(C::UngroupItems, "ungroup_items", tr_const!("Ungroup"), I::Ungroup).tip(tr_const!("Breaks up the outer groups of the selection; the groups inside them stay")),
+    d(C::CutOffTool, "cut_off_tool", tr_const!("Cut off section"), I::CutOff)
+        .tip(tr_const!("Removes a section of a line, arc or outline up to the next crossing, corner or end on both sides")),
+    d(C::LengthTool, "length_tool", tr_const!("Change length"), I::ChangeLength).tip(tr_const!("Moves an end of a line or an arc along it: to a crossing, a point or by a typed length")),
+    d(C::FilletTool, "fillet_tool", tr_const!("Round corners"), I::Fillet)
+        .tip(tr_const!("Rounds the corner of a rectangle, polyline or polygon, or of two lines whose ends meet; the radius stays for the next corners")),
+    d(C::ChamferTool, "chamfer_tool", tr_const!("Chamfer corners"), I::Chamfer)
+        .tip(tr_const!("Bevels the corner of a rectangle, polyline or polygon, or of two lines whose ends meet; the width stays for the next corners")),
     d(C::AlignCoreLabels, "align_core_labels", tr_const!("Align core labels…"), I::Align),
     d(C::MoveBy, "move_by", tr_const!("Move selection by…"), I::Move),
     d(C::Find, "find", tr_const!("Find…"), I::Find).keys("Ctrl+F").tip(tr_const!("Find and replace in the whole project")),
+    d(C::NextHit, "next_hit", tr_const!("Next hit"), I::Next).keys("Ctrl+G").tip(tr_const!("Shows the next hit of the last search on its page")),
+    d(C::PreviousHit, "previous_hit", tr_const!("Previous hit"), I::Previous).keys("Ctrl+Shift+G").tip(tr_const!("Shows the previous hit of the last search on its page")),
     d(C::CommandSearch, "command_search", tr_const!("Find a command…"), I::Find).keys("Ctrl+Shift+P|F3").tip(tr_const!("Every command of the editor and of the plugins by name")),
     d(C::CommandLine, "command_line", tr_const!("Command line"), I::Keyboard).keys("Ctrl+Shift+K").tip(tr_const!("Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter")),
+    d(C::SelectSameType, "select_same_type", tr_const!("Select same type"), I::SelectAll).tip(tr_const!("Selects everything of the page of the types selected: the same symbols, wires, texts, shapes …")),
     d(C::SelectAll, "select_all", tr_const!("Select all"), I::SelectAll).keys("Ctrl+A").canvas(),
     d(C::SelectTool, "select_tool", tr_const!("Select"), I::Select).tip(tr_const!("Select / move (Esc)")),
     // ---------------------------------------------------------------- insert
     d(C::SpecialText, "special_text", tr_const!("Special text"), I::SpecialText)
         .menu()
         .tip(tr_const!("Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn")),
+    d(C::ReportTable, "report_table", tr_const!("Report table"), I::Report)
+        .menu()
+        .tip(tr_const!("Places the table of a report on the page; it follows the project")),
     d(C::PathFunctionText, "path_function_text", tr_const!("Path function text"), I::PathText)
         .tip(tr_const!("Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)")),
     d(C::WireTool, "wire_tool", tr_const!("Wire"), I::Wire).keys("W").tip(tr_const!("Draw connections")),
@@ -788,8 +872,14 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second")),
     d(C::BridgeTool, "bridge", tr_const!("Bridge"), I::Bridge)
         .tip(tr_const!("Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first")),
+    d(C::BreakPointTool, "break_point", tr_const!("Break point"), I::BreakPoint)
+        .tip(tr_const!("Break point: automatic connections do not run across it; a connection drawn there is removed")),
+    d(C::DiagonalTool, "diagonal_connection", tr_const!("Diagonal connection"), I::Diagonal)
+        .tip(tr_const!("A connection straight between two points, also at an angle, e.g. where two phases change places")),
     d(C::InterruptionPoint, "interruption_point", tr_const!("Interruption point"), I::Interruption),
     d(C::PotentialPoint, "potential_point", tr_const!("Potential"), I::Potential),
+    d(C::PotentialDefPoint, "potential_definition_point", tr_const!("Potential definition point"), I::Potential)
+        .tip(tr_const!("A point on a wire that names the potential of its net; type, voltage, colour and the other values are set in its properties")),
     d(C::DeviceBoxTool, "device_box", tr_const!("Device box"), I::DeviceBox)
         .tip(tr_const!("Device box: draw a box of any size as a device (power supply, measuring instrument, control module)")),
     d(C::DeviceBoxOutlineTool, "device_box_outline", tr_const!("Device box with corners"), I::DeviceBox)
@@ -824,6 +914,9 @@ pub static ALL: &[Def] = &[
     d(C::KeepConnections, "keep_connections", tr_const!("Keep connections"), I::KeepConnections)
         .toggle()
         .tip(tr_const!("Moved symbols pull their wires along and moved wires stay on the connection points they end at. Alt held while dragging reverses it; drag an end of a selected wire to disconnect it")),
+    d(C::Grouping, "grouping", tr_const!("Grouping"), I::Grouping)
+        .toggle()
+        .tip(tr_const!("On: a click on an object selects its whole group, while its properties are those of one object. Off: every object is on its own. Alt held at the click picks one object alone")),
     d(C::Route, "route", tr_const!("Route"), I::Route).toggle().tip(tr_const!("The wire tool routes around symbols and other wires")),
     d(C::SnapEndpoint, "snap_endpoint", tr_const!("Endpoint"), I::SnapEndpoint).toggle().tip(tr_const!("Snap to the ends of wires, lines and arcs and to connection points")),
     d(C::SnapMidpoint, "snap_midpoint", tr_const!("Midpoint"), I::SnapMidpoint).toggle().tip(tr_const!("Snap to the middle of wires, lines and arcs")),
@@ -861,8 +954,14 @@ pub static ALL: &[Def] = &[
     d(C::ActiveLayer, "active_layer", tr_const!("Layer"), I::Layer).menu(),
     d(C::Properties, "properties", tr_const!("Properties…"), I::Properties).keys("F2").tip(tr_const!("The properties of the selection in a window beside the page")),
     d(C::RenameDevice, "rename_device", tr_const!("Rename device…"), I::Device),
+    d(C::FunctionTexts, "function_texts", tr_const!("Function texts of the device…"), I::PathText).tip(tr_const!("Lists the function texts of all functions of the selected device, placed or not, and carries one over to the others")),
+    d(C::ExchangeDeviceTags, "exchange_device_tags", tr_const!("Exchange device tags"), I::Device).tip(tr_const!("Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections")),
+    d(C::GenerateCables, "generate_cables", tr_const!("Generate cables…"), I::Cable),
+    d(C::SelectCableParts, "select_cable_parts", tr_const!("Select cable parts…"), I::Cable),
+    d(C::NumberCables, "number_cables", tr_const!("Number cables…"), I::Numbering),
     d(C::RenameCable, "rename_cable", tr_const!("Rename cable…"), I::CableDef),
     d(C::PartSelection, "part_selection", tr_const!("Part selection…"), I::Parts),
+    d(C::GoTo, "go_to", tr_const!("Go to"), I::CrossRef).menu().tip(tr_const!("Every place of the selected device: its functions on the pages, its items in the panel layout")),
     d(C::ShowInLayout, "show_in_layout", tr_const!("Show in panel layout"), I::Enclosure).tip(tr_const!("The selected device in the layout of its cabinet or room")),
     d(C::ShowIn3d, "show_in_3d", tr_const!("Show in 3D view"), I::Cube).keys("Ctrl+Shift+D").tip(tr_const!("The selected device in the 3D view of its cabinet or room, seen from close by")),
     d(C::ShowInSchematic, "show_in_schematic", tr_const!("Show in schematic"), I::Symbol)
@@ -883,6 +982,8 @@ pub static ALL: &[Def] = &[
     d(C::ViewForward, "view_forward", tr_const!("View forward"), I::ChevronRight).keys("Alt+Right").tip(tr_const!("Goes forward to the view left by View back")),
     d(C::PreviousPage, "previous_page", tr_const!("Previous page"), I::Previous).keys("PageUp"),
     d(C::NextPage, "next_page", tr_const!("Next page"), I::Next).keys("PageDown"),
+    d(C::NextMessage, "next_message", tr_const!("Next message"), I::ChevronDown).keys("Shift+F4").tip(tr_const!("Goes to the object of the next message the Messages pane shows")),
+    d(C::PreviousMessage, "previous_message", tr_const!("Previous message"), I::ChevronUp).tip(tr_const!("Goes to the object of the message before in the Messages pane")),
     d(C::NextPane, "next_pane", tr_const!("Next pane"), I::Panes).keys("F6"),
     d(C::PreviousPane, "previous_pane", tr_const!("Previous pane"), I::Panes).keys("Shift+F6"),
     d(C::HidePane, "hide_pane", tr_const!("Hide pane to edge"), I::ChevronLeft).tip(tr_const!("Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab")),
@@ -904,6 +1005,7 @@ pub static ALL: &[Def] = &[
     d(C::ConnectionPoints, "connection_points", tr_const!("Connection points"), I::Pins).toggle(),
     d(C::RevisionMarks, "revision_marks", tr_const!("Revision marks"), I::RevisionMarks).toggle(),
     d(C::MacroBoxes, "macro_boxes", tr_const!("Macro boxes"), I::MacroBoxes).toggle().tip(tr_const!("Macros placed on the pages (not printed)")),
+    d(C::MessageTexts, "message_texts", tr_const!("Message texts"), I::Warning).toggle().tip(tr_const!("Errors and warnings of the check beside the objects on the page (not printed)")),
     d(C::SwitchedOffOptions, "switched_off_options", tr_const!("Switched-off options"), I::SwitchedOffOptions)
         .toggle()
         .tip(tr_const!("Draws what switched-off options keep on the pages faint, else it is hidden; it is never printed")),
@@ -913,6 +1015,15 @@ pub static ALL: &[Def] = &[
     d(C::HighlightDevice, "highlight_device", tr_const!("Highlight device"), I::Eye)
         .toggle()
         .tip(tr_const!("The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device")),
+    d(C::TrackNet, "track_net", tr_const!("Track net"), I::Wire)
+        .toggle()
+        .tip(tr_const!("Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off")),
+    d(C::TrackSignal, "track_signal", tr_const!("Track signal"), I::FollowRoute)
+        .toggle()
+        .tip(tr_const!("Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off")),
+    d(C::TrackPotential, "track_potential", tr_const!("Track potential"), I::Potential)
+        .toggle()
+        .tip(tr_const!("Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off")),
     d(C::Panes, "panes", tr_const!("Panes"), I::Panes).menu().tip(tr_const!("Show or hide panes; drag a tab to dock it elsewhere")),
     d(C::WorkspaceSchematic, "workspace_schematic", tr_const!("Schematic"), I::File).toggle(),
     d(C::WorkspacePanel, "workspace_panel", tr_const!("Panel layout"), I::Enclosure).toggle(),
@@ -1004,16 +1115,29 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Symbols, macros, devices and unplaced functions: search, favorites, recently used")),
     d(C::PropertiesPane, "properties_pane", tr_const!("Properties pane"), I::Properties).pane(Pane::Properties),
     d(C::ReportsPane, "reports", tr_const!("Reports"), I::Report).tool(ToolPane::Reports),
+    d(C::MonitoredParts, "monitored_parts", tr_const!("Monitored parts"), I::Parts)
+        .tool(ToolPane::MonitoredParts)
+        .tip(tr_const!("The parts the project is meant to use, with how many of each are allowed, used and left")),
+    d(C::BillOfMaterials, "bill_of_materials", tr_const!("Bill of materials"), I::Parts)
+        .tool(ToolPane::BillOfMaterials)
+        .tip(tr_const!("Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts")),
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
         .tip(tr_const!("Devices, connections and terminals: filter, fill, find and replace, CSV")),
+    d(C::ObjectTable, "object_table", tr_const!("Table of objects"), I::Table)
+        .tool(ToolPane::ObjectTable)
+        .tip(tr_const!("Functions, devices and cables of several selections in one table, with the properties you pick as columns")),
     d(C::FindPane, "find_results", tr_const!("Find results"), I::Find).tool(ToolPane::Find),
     d(C::CableEditor, "cables", tr_const!("Cables"), I::Cable).tool(ToolPane::Cables),
     d(C::Potentials, "potentials", tr_const!("Potentials"), I::Potential).tool(ToolPane::Potentials),
     d(C::ConnectionClasses, "connection_classes", tr_const!("Connection classes"), I::Wire)
         .tool(ToolPane::ConnectionClasses)
         .tip(tr_const!("Colour, cross-section and wire type that wires take by class, without joining their nets")),
+    d(C::InterruptionPoints, "interruption_points", tr_const!("Interruption points"), I::Interruption)
+        .tool(ToolPane::InterruptionPoints)
+        .tip(tr_const!("The names of the interruption points with their points in order, those without a counterpart, and a name to place again")),
     d(C::TerminalStrips, "terminal_strips", tr_const!("Terminal strips"), I::Terminal).tool(ToolPane::TerminalStrips),
+    d(C::NewDevice, "new_device", tr_const!("New device…"), I::Device).tip(tr_const!("Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later")),
     d(C::NewTerminalStrip, "new_terminal_strip", tr_const!("New terminal strip…"), I::Terminal).tip(tr_const!("A terminal strip without terminals: add spare terminals to it, or place terminals with its tag")),
     d(C::Plugs, "plugs", tr_const!("Plugs"), I::Plug).tool(ToolPane::Plugs),
     d(C::PlcOverview, "plc_overview", tr_const!("PLC overview"), I::Plc).tool(ToolPane::PlcOverview),
@@ -1089,6 +1213,7 @@ pub static ALL: &[Def] = &[
     d(C::BulkReplaceSymbols, "bulk_replace_symbols", tr_const!("Bulk replace symbols"), I::ReplaceSymbol)
         .tool(ToolPane::BulkReplace)
         .tip(tr_const!("Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages")),
+    d(C::UnplaceFunction, "unplace_function", tr_const!("Take off the page"), I::Unplaced).tip(tr_const!("The functions of the selected symbols leave the page and stay in the Unplaced pane with their tags, texts and properties, to be placed again")),
     d(C::PlaceInAnotherRepresentation, "place_in_another_representation", tr_const!("Place in another representation"), I::SingleLine)
         .tip(tr_const!("Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data")),
     d(C::CopySymbolToProject, "copy_symbol_to_project", tr_const!("Copy symbol into project and edit"), I::SymbolEditor)
@@ -1122,6 +1247,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::Vault)
         .tip(tr_const!("Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault")),
     d(C::ManagePlugins, "manage_plugins", tr_const!("Manage plugins"), I::Plugin).tool(ToolPane::Plugins),
+    d(C::Scripts, "scripts", tr_const!("Scripts"), I::Plugin)
+        .tool(ToolPane::Scripts)
+        .tip(tr_const!("Write JavaScript programs that call the commands of the project, preview what they change and run them as one undo step")),
     d(C::PluginCommands, "plugin_commands", tr_const!("Plugin commands"), I::Plugin)
         .tool(ToolPane::PluginCommands)
         .tip(tr_const!("The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab")),
@@ -1199,6 +1327,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutRouteByHand, "layout_route_by_hand", tr_const!("Route by hand"), I::RouteByHand)
         .toggle()
         .tip(tr_const!("Lay the route selected through points: click the surfaces it is to pass, one after the other")),
+    d(C::LayoutConstraint, "layout_constraint", tr_const!("Constraint"), I::Dimension)
+        .toggle()
+        .tip(tr_const!("Relate two items: click a point of each, in the front view or the 3D view. The relation is measured, drawn and checked; no item moves by it. Its kind is chosen under Constraints in the properties")),
     d(C::LayoutFollowRoute, "layout_follow_route", tr_const!("Follow a route"), I::FollowRoute)
         .toggle()
         .tip(tr_const!("The route selected follows the course of another one: set the start and end point of following on that one")),
@@ -1332,6 +1463,9 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all")),
     d(C::LayoutFit, "layout_fit", tr_const!("Fit"), I::Fit),
     d(C::LayoutNcData, "layout_nc_data", tr_const!("NC data"), I::Drill).menu().tip(tr_const!("Drilling pattern of the face shown as DXF, DWG or CSV")),
+    d(C::Machining, "machining", tr_const!("Machining"), I::Settings)
+        .tool(ToolPane::Machining)
+        .tip(tr_const!("The machine of every sheet of an enclosure with its operations and time, what is left out and why, the tools of the machines and the CNC programs to save")),
     d(C::LayoutReports, "layout_reports", tr_const!("Panel wiring report"), I::Report),
     d(C::LayoutMountingPage, "layout_mounting_page", tr_const!("New mounting layout page"), I::FileNew),
     d(C::LayoutDrillingPage, "layout_drilling_page", tr_const!("New drilling pattern page"), I::FileNew),
@@ -1439,6 +1573,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutReservation
             | C::LayoutRouteByHand
             | C::LayoutFollowRoute
+            | C::LayoutConstraint
             | C::LayoutSlantRoute
             | C::LayoutRouteAutomatically
             | C::LayoutFloorPlan

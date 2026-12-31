@@ -13,18 +13,21 @@ pub use queries::NetQueries;
 pub mod shorts;
 pub mod landing;
 pub use landing::landings;
+pub mod order;
 mod page_edit;
 mod page_ends;
 mod read_alike;
 pub use read_alike::pages_read_alike;
 mod supply;
+pub(crate) use supply::{name_given, on_definition_point};
 pub use supply::supply_connections;
 pub(crate) use page_edit::{same_connections, same_cored};
 
 use crate::geom::P;
 use crate::device_boxes;
-use crate::model::{MovedLine, Page, Project, SymbolInst};
+use crate::model::{ConnDef, MovedLine, Page, Project, SymbolInst};
 pub use crate::model::connection::ConnectionKey;
+pub use crate::potentials::WireEnds;
 use crate::model::connection::KeptPages;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -252,10 +255,27 @@ pub fn block_bases(prj: &Project) -> BlockBases {
         return BlockBases::new();
     }
     let mut out = BlockBases::new();
-    for b in symbols().filter(|b| blocks.contains(&b.id)) {
+    for b in symbols().chain(prj.unplaced_functions()).filter(|b| blocks.contains(&b.id)) {
         out.entry(b.id).or_insert_with(|| (b.tag.clone(), b.label.clone()));
     }
     out
+}
+
+/// How the sides of terminals and plug pins are joined.
+#[derive(Clone, Copy, PartialEq)]
+enum Sides {
+    /// Each side is a net of its own.
+    Apart,
+    /// Every terminal is closed.
+    Joined,
+    /// As [`Sides::Joined`], but terminals drawn open ([`SymbolInst::opened`]) are open.
+    AsDrawn,
+}
+
+impl Sides {
+    fn joins(self, s: &SymbolInst) -> bool {
+        self == Sides::Joined || self == Sides::AsDrawn && !s.opened
+    }
 }
 
 #[derive(Clone, Default, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -265,11 +285,15 @@ struct PageScan {
     /// (symbol index, symbol id, pin, node, fluid port, touches nothing else)
     pins: Vec<(usize, u64, usize, usize, bool, bool)>,
     connection_points: Vec<(u64, usize, usize)>,
+    /// (symbol index, symbol id, pin) where a conductor that runs through a device ([`passed`]) meets nothing.
+    passed_open: Vec<(usize, u64, usize)>,
     /// (wire id, node)
     wires: Vec<(u64, usize)>,
     /// (strip, terminal designation) -> node
     terminals: Vec<((String, String), usize)>,
-    /// (plug, pin designation) -> node
+    /// The connection points of the pieces of distributed terminals: (terminal, pin) -> node
+    pieces: Vec<((u64, usize), usize)>,
+    /// (plug, pin designation) -> node; the points of a busbar under its tag and [`BAR`]
     plug_pins: Vec<((String, String), usize)>,
     /// `pot:` / `int:` names -> node
     named: Vec<(String, usize)>,
@@ -282,26 +306,45 @@ struct PageScan {
     unused: Vec<(usize, usize)>,
 }
 
+/// In place of a pin designation: the points of a busbar, which are one conductor.
+const BAR: &str = "\0bar";
+
+/// The connection points a symbol joins inside: the bridges of its definition, those of a terminal or plug pin only where
+/// `sides_join`, and the pairs a conductor runs through ([`crate::model::SymbolInst::passages`]).
+pub(crate) fn inner_links<'a>(def: &'a crate::symbols::SymbolDef, s: &crate::model::SymbolInst, sides_join: bool) -> impl Iterator<Item = (usize, usize)> + 'a {
+    let bridges = if sides_join || !def.func.is_feedthrough() { def.bridges.as_slice() } else { &[] };
+    bridges.iter().copied().chain(s.passages(def))
+}
+
+/// The connection point `pin` only shows where a conductor runs through its symbol: no wire ends at it.
+fn passed(passages: &[(usize, usize)], pin: usize) -> bool {
+    passages.iter().any(|(a, b)| pin == *a || pin == *b)
+}
+
+/// Whether the connection point `pin` is left free on purpose (`function.unused_pins`, the spare traveller of a two-way
+/// switch): it is not open.
+pub(crate) fn left_free(s: &crate::model::SymbolInst, pin: usize) -> bool {
+    s.pins.get(pin).is_some_and(|d| s.values.unused_pins().split_whitespace().any(|u| u == d))
+}
+
 impl PageScan {
-    fn new(prj: &Project, page: &Page, bridge_terminals: bool, bases: &BlockBases) -> PageScan {
-        let mut scan = if contacts::enabled(prj, page) { contacts::scan(prj, page, bridge_terminals, bases) } else { PageScan::by_points(prj, page, bridge_terminals, bases) };
-        let unused = |si: usize, pin: usize| {
-            let s = &page.symbols[si];
-            s.pins.get(pin).is_some_and(|d| s.values.unused_pins().split_whitespace().any(|u| u == d))
-        };
-        scan.unused = scan.pins.iter().filter(|p| p.5 && unused(p.0, p.2)).map(|p| (p.0, p.2)).collect();
+    fn new(prj: &Project, page: &Page, sides: Sides, bases: &BlockBases) -> PageScan {
+        let mut scan = if contacts::enabled(prj, page) { contacts::scan(prj, page, sides, bases) } else { PageScan::by_points(prj, page, sides, bases) };
+        scan.unused = scan.pins.iter().filter(|p| p.5 && left_free(&page.symbols[p.0], p.2)).map(|p| (p.0, p.2)).collect();
+        scan.passed_open.retain(|&(si, _, pin)| !left_free(&page.symbols[si], pin));
         scan
     }
 
     /// Whether a netlist joins this scan as it joins `now`: the same but for the tags and designations of devices, which
-    /// only pin views join by ([`Views`]), and, with the sides of terminals apart, the terminals and plugs.
+    /// only pin views join by ([`Views`]), and, with the sides of terminals apart, the terminals, their pieces and plugs.
     fn joins_alike(&self, now: &PageScan, bridge_terminals: bool) -> bool {
-        let PageScan { nodes, pins, connection_points, wires, terminals, plug_pins, named, shown, device_pins: _, unused } = self;
+        let PageScan { nodes, pins, connection_points, passed_open, wires, terminals, pieces, plug_pins, named, shown, device_pins: _, unused } = self;
         *nodes == now.nodes
             && *pins == now.pins
             && *connection_points == now.connection_points
+            && *passed_open == now.passed_open
             && *wires == now.wires
-            && (!bridge_terminals || *terminals == now.terminals && *plug_pins == now.plug_pins)
+            && (!bridge_terminals || *terminals == now.terminals && *pieces == now.pieces && *plug_pins == now.plug_pins)
             && *named == now.named
             && shown.len() == now.shown.len()
             && shown.iter().zip(&now.shown).all(|(a, b)| (a.sym, a.id, a.pin, a.node) == (b.sym, b.id, b.pin, b.node))
@@ -309,7 +352,7 @@ impl PageScan {
     }
 
     /// The scan of a page whose wires join by the points they share; [`contacts::scan`] has the pages with rules of their own.
-    fn by_points(prj: &Project, page: &Page, bridge_terminals: bool, bases: &BlockBases) -> PageScan {
+    fn by_points(prj: &Project, page: &Page, sides: Sides, bases: &BlockBases) -> PageScan {
         let mut uf = Uf { parent: Vec::new() };
         let mut points: HashMap<(i64, i64), usize> = HashMap::new();
         let mut point = |uf: &mut Uf, q: P| *points.entry(q.key()).or_insert_with(|| uf.add());
@@ -317,6 +360,7 @@ impl PageScan {
         let mut degree: HashMap<usize, usize> = HashMap::new();
         let mut pins = Vec::new();
         let mut wires = Vec::new();
+        let mut passed_pins = Vec::new();
         let mut scan = PageScan::default();
         let mut ends = wire_ends(page);
         // Crossings and bridges connect the wires passing through their point.
@@ -324,13 +368,13 @@ impl PageScan {
             ends.entry(j.pos.key()).or_insert((j.pos, 0)).1 += 1;
         }
         // An internal attachment point joins a conductor passing through it (e.g. a
-        // terminal jumper rail); other pins need a wire end.
+        // terminal jumper rail), as a potential definition point does; other pins need a wire end.
         for s in &page.symbols {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
+            if s.unwired(&def) {
                 continue;
             }
-            for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal) {
+            for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal || s.sym == crate::symbols::POTENTIAL_POINT) {
                 let q = def.pin_world(i, s.pos, s.rot, s.mirror);
                 ends.entry(q.key()).or_insert((q, 0));
             }
@@ -353,18 +397,19 @@ impl PageScan {
         }
         for (si, s) in page.symbols.iter().enumerate() {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
+            if s.unwired(&def) {
                 continue;
             }
             let mut nodes = Vec::new();
             let view = device_boxes::is_view_point(prj, page, s);
+            let passages = s.passages(&def);
             for i in 0..def.pins.len() {
                 let q = def.pin_world(i, s.pos, s.rot, s.mirror);
                 let n = point(&mut uf, q);
                 *degree.entry(n).or_default() += 1;
                 nodes.push(n);
                 scan.connection_points.push((s.id, i, n));
-                if def.func != Func::Junction && !def.pins[i].internal {
+                if def.func != Func::Junction && !def.pins[i].internal && !passed(&passages, i) {
                     match device_pin_key(&def, s, i) {
                         Some(key) if view => scan.shown.push(ShownPin { key, sym: si, id: s.id, pin: i, node: n, wired: false }),
                         key => {
@@ -374,17 +419,24 @@ impl PageScan {
                     }
                 }
             }
-            if bridge_terminals || !def.func.is_feedthrough() {
-                for &(x, y) in &def.bridges {
-                    uf.union(nodes[x], nodes[y]);
-                }
+            // A piece is joined to its terminal, which joins its sides, when the scans are joined.
+            if s.is_piece() {
+                scan.pieces.extend(nodes.iter().enumerate().map(|(i, &n)| ((s.function, i), n)));
+                continue;
             }
+            for (x, y) in inner_links(&def, s, sides.joins(s)) {
+                uf.union(nodes[x], nodes[y]);
+            }
+            passed_pins.extend(passages.iter().flat_map(|(a, b)| [*a, *b]).map(|i| (si, s.id, i, nodes[i])));
             if def.func == Func::Terminal && !nodes.is_empty() {
                 let base = bases.get(&s.block).filter(|(tag, _)| s.block != s.id && *tag == s.tag).map(|(_, label)| label.as_str());
                 scan.terminals.push(((s.tag.clone(), crate::model::terminal_blocks::key(s, base)), nodes[0]));
             }
             if matches!(def.func, Func::Plug(_)) && !nodes.is_empty() && !s.tag.is_empty() {
                 scan.plug_pins.push(((s.tag.clone(), s.label.clone()), nodes[0]));
+            }
+            if def.func == Func::Busbar && !nodes.is_empty() && !s.tag.is_empty() {
+                scan.plug_pins.push(((s.tag.clone(), BAR.into()), nodes[0]));
             }
             // A user symbol may have no pin at all.
             match (def.func, nodes.first()) {
@@ -393,6 +445,7 @@ impl PageScan {
                 _ => {}
             }
         }
+        scan.passed_open = passed_pins.into_iter().filter(|(.., n)| degree.get(n).copied().unwrap_or(0) <= 1).map(|(si, id, i, _)| (si, id, i)).collect();
         // Local nodes: one per group of connected points.
         let mut local: HashMap<usize, usize> = HashMap::new();
         let mut node = |uf: &mut Uf, n: usize| {
@@ -405,6 +458,9 @@ impl PageScan {
         for (_, _, n) in &mut scan.connection_points {
             *n = node(&mut uf, *n);
         }
+        for (_, n) in &mut scan.pieces {
+            *n = node(&mut uf, *n);
+        }
         for n in scan.terminals.iter_mut().chain(&mut scan.plug_pins).chain(&mut scan.device_pins).map(|(_, n)| n).chain(scan.named.iter_mut().map(|(_, n)| n)) {
             *n = node(&mut uf, *n);
         }
@@ -414,6 +470,29 @@ impl PageScan {
         }
         scan.nodes = local.len();
         scan
+    }
+}
+
+/// Joins the connection points of the pieces of distributed terminals to those of their terminals: each to the same
+/// one, a further one to the last.
+fn join_pieces(uf: &mut Uf, scans: &[(usize, &Arc<PageScan>, usize)]) {
+    let wanted: HashSet<u64> = scans.iter().flat_map(|(_, s, _)| s.pieces.iter().map(|((terminal, _), _)| *terminal)).collect();
+    if wanted.is_empty() {
+        return;
+    }
+    let mut of: HashMap<u64, BTreeMap<usize, usize>> = HashMap::new();
+    for (_, scan, first) in scans {
+        for &(id, pin, node) in scan.connection_points.iter().filter(|(id, ..)| wanted.contains(id)) {
+            of.entry(id).or_default().insert(pin, first + node);
+        }
+    }
+    for (_, scan, first) in scans {
+        for ((terminal, pin), node) in &scan.pieces {
+            let point = of.get(terminal).and_then(|pins| pins.get(pin).or_else(|| pins.values().last()));
+            if let Some(&point) = point {
+                uf.union(first + node, point);
+            }
+        }
     }
 }
 
@@ -474,7 +553,7 @@ pub fn junctions(prj: &Project, page: &Page) -> Vec<P> {
 
 /// Connection points of a page that touch nothing (symbol id, pin).
 pub fn open_points(prj: &Project, page: &Page) -> HashSet<(u64, usize)> {
-    PageScan::new(prj, page, false, &BlockBases::new()).pins.into_iter().filter(|p| p.5).map(|(_, id, pin, ..)| (id, pin)).collect()
+    PageScan::new(prj, page, Sides::Apart, &BlockBases::new()).pins.into_iter().filter(|p| p.5).map(|(_, id, pin, ..)| (id, pin)).collect()
 }
 
 /// The lines a move left ([`Page::moved_lines`]) that are not done with, each with the connection point it was at (the
@@ -520,7 +599,7 @@ fn device_points(prj: &Project, page: &Page) -> HashSet<(i64, i64)> {
     let mut points = HashSet::new();
     for s in &page.symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
-        if matches!(s.func(&def), Func::Overview) || !def.func.has_tag() {
+        if s.unwired(&def) || !def.func.has_tag() {
             continue;
         }
         for (i, pin) in def.pins.iter().enumerate() {
@@ -581,7 +660,8 @@ fn end_counts(prj: &Project, page: &Page) -> HashMap<(i64, i64), (P, usize)> {
             }
         }
     }
-    for s in &page.symbols {
+    // A potential definition point lies on its wire: nothing branches off there.
+    for s in page.symbols.iter().filter(|s| s.sym != crate::symbols::POTENTIAL_POINT) {
         if let Some(def) = prj.symbol(&s.sym) {
             for i in 0..def.pins.len() {
                 let q = def.pin_world(i, s.pos, s.rot, s.mirror);
@@ -603,15 +683,55 @@ pub fn built() -> usize {
     BUILT.get()
 }
 
+/// The terminals drawn open ([`SymbolInst::opened`]) with their page indices.
+pub fn opened_terminals(prj: &Project) -> impl Iterator<Item = (usize, &SymbolInst)> {
+    let open = |s: &&SymbolInst| s.opened && prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Terminal);
+    prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(move |(pi, p)| p.symbols.iter().filter(open).map(move |s| (pi, s)))
+}
+
+/// The nets as they are drawn: `nl`, the netlist of `prj` with the terminals bridged, with those open that are drawn
+/// open. The one place that decides who sees a terminal open: windows, lists of nets and potentials, terminal and
+/// connection reports ask for it, pane, export and report of one thing alike. What names something does not: the numbers
+/// and data of wires, the labels on the sheets and the tags of a PLC stay when a terminal is opened. The calculations of protection, cable sizing, loads and short circuit do not: they
+/// reckon with every terminal closed (roadmap F08.8).
+pub fn as_drawn<'a>(prj: &Project, nl: &'a Netlist) -> std::borrow::Cow<'a, Netlist> {
+    match opened_terminals(prj).next() {
+        None => std::borrow::Cow::Borrowed(nl),
+        Some(_) => std::borrow::Cow::Owned(Netlist::build_with(prj, Sides::AsDrawn)),
+    }
+}
+
+/// The connections `conns` of `prj` with the potentials of the nets [`as_drawn`]. Their numbers, colours, cross-sections
+/// and parts stay: a wire is the same one when a terminal is opened.
+pub fn connections_as_drawn<'a>(prj: &Project, conns: &'a [Connection]) -> std::borrow::Cow<'a, [Connection]> {
+    match opened_terminals(prj).next() {
+        None => std::borrow::Cow::Borrowed(conns),
+        Some(_) => {
+            let drawn = connections(prj, &Netlist::build_with(prj, Sides::AsDrawn), &Netlist::build(prj, false));
+            let potentials: HashMap<ConnectionKey, String> = drawn.into_iter().map(|c| (c.key, c.potential)).collect();
+            let shown = |c: &Connection| Connection { potential: potentials.get(&c.key).unwrap_or(&c.potential).clone(), ..c.clone() };
+            std::borrow::Cow::Owned(conns.iter().map(shown).collect())
+        }
+    }
+}
+
 impl Netlist {
     /// Builds the netlist. With `bridge_terminals == false` the two sides of a terminal
     /// are kept as separate nets (used for terminal diagrams and wire numbers); with
     /// `true` the jumpers of terminal strips connect their terminals as well.
+    ///
+    /// Terminals drawn open are closed here, so that a calculation sees what is live in operation, whoever forgets
+    /// about them; what shows nets takes [`as_drawn`].
     pub fn build(prj: &Project, bridge_terminals: bool) -> Netlist {
+        Netlist::build_with(prj, if bridge_terminals { Sides::Joined } else { Sides::Apart })
+    }
+
+    fn build_with(prj: &Project, sides: Sides) -> Netlist {
+        let bridge_terminals = sides != Sides::Apart;
         BUILT.set(BUILT.get() + 1);
         let bases = block_bases(prj);
         let pages: Vec<(usize, Arc<PageScan>)> =
-            prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals, &bases)))).collect();
+            prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, sides, &bases)))).collect();
         let jumpers = if bridge_terminals { crate::strips::jumper_groups(prj) } else { Vec::new() };
         let rails = if bridge_terminals { crate::strips::rail_groups(prj) } else { Vec::new() };
         let mates = if bridge_terminals { crate::model::plugs::coupled(prj) } else { Vec::new() };
@@ -631,7 +751,7 @@ impl Netlist {
         let mut offsets = Vec::with_capacity(pages.len());
         // (strip, terminal designation) -> node, for jumpers
         let mut terminals: HashMap<(String, String), usize> = HashMap::new();
-        // (plug, pin designation) -> nodes of its pins (male and female are mated)
+        // (plug, pin designation) -> nodes of its pins (male and female are mated), and those of a busbar
         let mut plug_pins: HashMap<(String, String), Vec<usize>> = HashMap::new();
         for (pi, scan) in pages {
             let first = uf.parent.len();
@@ -672,6 +792,7 @@ impl Netlist {
                     uf.union(w[0], w[1]);
                 }
             }
+            join_pieces(&mut uf, &offsets);
             // PE terminals on the mounting rail of a board.
             for group in rails {
                 let nodes: Vec<usize> = group.iter().filter_map(|k| terminals.get(k).copied()).collect();
@@ -710,6 +831,7 @@ impl Netlist {
                     nl.unconnected.push((*pi, sym_id, pin));
                 }
             }
+            nl.unconnected.extend(scan.passed_open.iter().map(|&(_, id, pin)| (*pi, id, pin)));
         }
         for (pi, scan, first) in &offsets {
             for v in &scan.shown {
@@ -835,6 +957,15 @@ pub struct Connection {
     pub color: String,
     pub cross_section: String,
     pub wire_type: String,
+    /// Part number of the wire, set on a definition point.
+    pub part: String,
+    /// Length set by hand on a definition point, in metres; 0: none.
+    pub length: f32,
+    /// Remark on it, set on a definition point.
+    pub description: String,
+    /// The devices its conductor runs through in one piece ([`crate::model::SymbolInst::conductor_passes`]), by tag; none where
+    /// several connections share the wires.
+    pub feedthroughs: Vec<String>,
     pub number: String,
     /// Cable tag and core, if the wires are a cable core.
     pub cable: String,
@@ -844,10 +975,45 @@ pub struct Connection {
     /// What joins its ends instead of a wire: the code of the jumper between two terminals
     /// ([`crate::model::JumperKind::code`], [`crate::model::JumperKind::RAIL`]); empty: a wire.
     pub joint: &'static str,
+    /// How its ends are terminated where nothing is chosen at them ([`crate::production::Ends`]).
+    pub ends: WireEnds,
     /// Native wire segments on this physical route (page index, wire ID).
     /// Shared by the connections of a net without traced routes.
     pub wires: Arc<[(usize,u64)]>,
     pub route_traced: bool,
+    /// Not drawn: a definition point plans it.
+    pub planned: bool,
+}
+
+impl Connection {
+    /// What joins its ends, as a code: `wire`, `cable` (a core), `jumper` (plug-in), `saddle_jumper`,
+    /// `wire_jumper`, `busbar` or `rail`.
+    pub fn kind(&self) -> &'static str {
+        use crate::model::JumperKind as K;
+        match self.joint {
+            j if j == K::PlugIn.code() => "jumper",
+            j if j == K::Saddle.code() => "saddle_jumper",
+            j if j == K::Wire.code() => "wire_jumper",
+            j if j == K::Busbar.code() => "busbar",
+            K::RAIL => "rail",
+            _ if !self.cable.is_empty() => "cable",
+            _ => "wire",
+        }
+    }
+
+    /// How the project holds it, as a code: `unplaced` (planned, not drawn), `jumper` (between two
+    /// terminals), `placed` (drawn with wires) or `direct` (its connection points touch).
+    pub fn administration(&self) -> &'static str {
+        if self.planned {
+            "unplaced"
+        } else if !self.joint.is_empty() {
+            "jumper"
+        } else if self.wires.is_empty() {
+            "direct"
+        } else {
+            "placed"
+        }
+    }
 }
 
 /// Point-to-point connections: the device connection points of each connection of
@@ -1069,6 +1235,9 @@ struct Reader<'a> {
     items: crate::panel::DeviceItems<'a>,
     points: crate::model::connection::Index<'a>,
     joints: crate::strips::Joints,
+    orders: bool,
+    released: order::Released<'a>,
+    passed: Passed<'a>,
 }
 
 impl<'a> Reader<'a> {
@@ -1086,6 +1255,9 @@ impl<'a> Reader<'a> {
             items: crate::panel::DeviceItems::new(&prj.layout),
             points: crate::model::connection::Index::all(prj),
             joints: crate::strips::Joints::new(prj),
+            orders: prj.pages.iter().any(|p| p.conn_defs.iter().any(|c| !c.order.is_empty())),
+            released: order::Released::new(prj),
+            passed: passed_on(prj, 0..prj.pages.len()),
         }
     }
 
@@ -1094,7 +1266,7 @@ impl<'a> Reader<'a> {
         let (prj, nl, open) = (self.prj, self.nl, self.open);
         let rows = if self.read { &self.paths.rows } else { &self.unread };
         let place = |p: PinRef| place_of(prj, &self.pos, self.items.locate(prj, &prj.pages[p.page].symbols[p.sym]));
-        let cx = Ctx { prj, nl, open, assigned: &self.assigned, tees: &self.tees, paths: &self.paths, points: &self.points, joints: &self.joints, place: &place, rows };
+        let cx = Ctx { prj, nl, open, assigned: &self.assigned, tees: &self.tees, paths: &self.paths, points: &self.points, joints: &self.joints, orders: self.orders, released: &self.released, place: &place, rows, passed: &self.passed };
         let (mut out, mut passed) = (Vec::new(), HashMap::new());
         for (_, net) in open.nets.iter().enumerate().filter(|(i, n)| !n.fluid && keep(*i)) {
             net_connections(&cx, net, None, &mut passed, &mut out);
@@ -1102,6 +1274,24 @@ impl<'a> Reader<'a> {
         out.extend(planned(prj, nl, &self.joints, &self.assigned, &out));
         out
     }
+}
+
+/// The orders a release keeps ([`crate::model::revision::Revision::wiring`]): the nets of three or more connection points whose
+/// order neither drawn targets nor a definition point say, as they are wired now.
+pub fn wiring_to_release(prj: &Project) -> Vec<Vec<crate::model::connection::PinKey>> {
+    let open = Netlist::build(prj, false);
+    let r = Reader::new(prj, &open, &open, false);
+    let place = |p: PinRef| place_of(prj, &r.pos, r.items.locate(prj, &prj.pages[p.page].symbols[p.sym]));
+    let keys = |chain: Vec<PinRef>| chain.into_iter().map(|p| crate::model::connection::PinKey(prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+    let free = |net: &&Net| {
+        let on = r.tees.on_net(prj, net);
+        !net.fluid && !net.wires.is_empty() && on.is_empty() && r.paths.trace(prj, &open, net, &on).is_none() && sourced_pairs(prj, net).is_none() && order::point_of(prj, &r.points, net).is_none()
+    };
+    let chain = |net: &Net| match r.released.of(prj, net) {
+        Some(order) => order::ordered(prj, order, chained_pins(prj, net)),
+        None => chained_order(prj, &r.assigned, net, chained_pins(prj, net), &place),
+    };
+    open.nets.iter().filter(|n| n.pins.len() > 2).filter(free).map(chain).filter(|c| c.len() > 2).map(keys).collect()
 }
 
 /// `wires` (in their order) by the pages `inside` has them on, found without a scan of
@@ -1149,9 +1339,34 @@ struct Ctx<'a> {
     points: &'a crate::model::connection::Index<'a>,
     /// The jumpers, busbars and mounting rails that join terminals.
     joints: &'a crate::strips::Joints,
+    /// Some definition point has a wiring order ([`order`]).
+    orders: bool,
+    released: &'a order::Released<'a>,
     place: &'a dyn Fn(PinRef) -> Place,
     /// The core rows the pairs read ([`connections_with`]); none for the wires' reading.
     rows: &'a Rows,
+    passed: &'a Passed<'a>,
+}
+
+/// The devices conductors run through in one piece by page, those of the pages with one only: tag and both sides.
+type Passed<'a> = HashMap<usize, Vec<(&'a str, P, P)>>;
+
+fn passed_on(prj: &Project, pages: impl Iterator<Item = usize>) -> Passed<'_> {
+    pages.map(|pi| (pi, junctions::passed_devices(prj, &prj.pages[pi]))).filter(|(_, v)| !v.is_empty()).collect()
+}
+
+/// The devices the wires `wires` run through, by tag; none without wires of its own.
+fn feedthroughs(cx: &Ctx, wires: Option<&Vec<(usize, u64)>>) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for (pi, id) in wires.into_iter().flatten() {
+        let Some(devices) = cx.passed.get(pi) else { continue };
+        let Some(w) = cx.prj.pages[*pi].wires.iter().find(|w| w.id == *id) else { continue };
+        let on = |q: P| w.a.same(q) || w.b.same(q) || w.contact_inside(q);
+        out.extend(devices.iter().filter(|(_, a, b)| on(*a) || on(*b)).map(|d| d.0.to_string()));
+    }
+    out.sort();
+    out.dedup();
+    out
 }
 
 /// The connections of `net` of `open` ([`connections`]), added to `out`; `passed` keeps the passed potentials looked up,
@@ -1161,13 +1376,21 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
     let on = cx.tees.on_net(prj, net);
     let traced = cx.paths.trace(prj, open, net, &on);
     let sourced = if traced.is_none() && on.is_empty() { sourced_pairs(prj, net) } else { None };
-    let pairs: Vec<[PinRef; 2]> = if let Some(traced) = &traced {
+    // Drawn targets win ([`order::drawn`]).
+    let by_hand = if cx.orders && traced.is_none() && on.is_empty() && sourced.is_none() { order::point_of(prj, points, net) } else { None };
+    let chained = || chain.map_or_else(|| chained_pins(prj, net), <[PinRef]>::to_vec);
+    let pairs: Vec<[PinRef; 2]> = if let Some(point) = by_hand {
+        order::pairs(&order::ordered(prj, &point.order, chained()), point.star)
+    } else if let Some(traced) = &traced {
         traced.pairs.clone()
     } else if let Some((pairs, _)) = &sourced {
         pairs.clone()
     } else if on.is_empty() {
-        let pins = chain.map_or_else(|| chained_pins(prj, net), <[PinRef]>::to_vec);
-        chained_order(prj, cx.assigned, net, pins, cx.place).windows(2).map(|w| [w[0], w[1]]).collect()
+        let order = match cx.released.of(prj, net) {
+            Some(order) => order::ordered(prj, order, chained()),
+            None => chained_order(prj, cx.assigned, net, chained(), cx.place),
+        };
+        order.windows(2).map(|w| [w[0], w[1]]).collect()
     } else {
         junctions::trace(prj, net, &on).pairs
     };
@@ -1177,7 +1400,7 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
     let values: HashMap<u64, crate::potentials::WireProps> = crate::potentials::net_values(prj, nl, net, passed).into_iter().collect();
     // Traced routes, directed T-junctions and the cables of a page with a cable per
     // connection state the source of their pairs.
-    let stated = traced.is_some() || sourced.is_some() || !on.is_empty();
+    let stated = by_hand.is_some() || traced.is_some() || sourced.is_some() || !on.is_empty();
     let first = pairs[0][0];
     let potential = nl
         .pin_net
@@ -1192,8 +1415,9 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
     let net_core = net_wires.iter().copied().find(|w| !w.cable.is_empty());
     let net_list: Arc<[(usize, u64)]> = net.wires.as_slice().into();
     let net_props = std::cell::OnceCell::new();
-    let net_type = std::cell::OnceCell::new();
+    let net_data = std::cell::OnceCell::new();
     let net_number = std::cell::OnceCell::new();
+    let net_points = std::cell::OnceCell::new();
     let ways = if traced.is_none() && sourced.is_none() && net_core.is_some() { clear_ways(prj, net, &net_wires, &pairs) } else { None };
     let own = match sourced {
         Some((_, own)) => Some(own),
@@ -1248,6 +1472,7 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
             Some((cable, core)) => crate::potentials::core_props(prj, cable, core, from, props),
             None => props,
         };
+        let named = if props.potential.is_empty() { potential.clone() } else { props.potential.clone() };
         let shown = if props.passed { props.potential } else { potential.clone() };
         let (color,cross_section) = if joint.is_empty() { (props.color,props.cross_section) } else { Default::default() };
         let part = parts.as_ref().and_then(|v| v.iter().find(|u| u.pins.contains(&pair[0]) && u.pins.contains(&pair[1])));
@@ -1259,6 +1484,33 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
             crate::model::connection::effective(&given.number, number).text
         };
         let number = if std::ptr::eq(unit, net) && held.is_none() { net_number.get_or_init(number_of).clone() } else { number_of() };
+        let route_points;
+        let given: &Vec<&ConnDef> = if scoped.is_some() {
+            route_points = crate::wirenum::points_in(prj, points, physical);
+            &route_points
+        } else {
+            net_points.get_or_init(|| crate::wirenum::points_in(prj, points, net))
+        };
+        let given = if joint.is_empty() { given.as_slice() } else { &[] };
+        // A length is that of one connection: on a wire several share, or on a net whose wires are not traced
+        // to its several connections, it says nothing about each of them.
+        let alone = |line: u64| match &traced {
+            Some(t) if scoped.is_some() => t.wire_routes.iter().filter(|r| r.iter().any(|w| w.1 == line)).count() == 1,
+            _ => pairs.len() == 1,
+        };
+        let length = given.iter().find(|c| c.length > 0.0 && alone(c.line)).map_or(0.0, |c| c.length);
+        let data = || crate::potentials::WireData::of(prj, wires, given);
+        let mut data = if scoped.is_some() || !joint.is_empty() { data() } else { net_data.get_or_init(data).clone() };
+        if let Some(own) = core_wire.filter(|w| !w.wire_type.is_empty()) {
+            data.wire_type.clone_from(&own.wire_type);
+        }
+        // A single wire takes the defaults of its class, potential and project; a core and a jumper are material of their own.
+        if cored || !joint.is_empty() {
+            data.part = if data.part_source == crate::potentials::Source::Manual { data.part } else { String::new() };
+        } else {
+            data = data.or_defaults(prj, &named);
+        }
+        let wire_ends = if joint.is_empty() { WireEnds::of(prj, wires.iter().map(|w| w.class.as_str()), &named) } else { WireEnds::default() };
         let [a, b] = ends::orient(prj, *pair, stated);
         out.push(Connection {
             key: connection_key(prj, a, b),
@@ -1268,21 +1520,26 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
             b,
             color: color.clone(),
             cross_section: [pair[0], pair[1]].into_iter().filter(|_| joint.is_empty()).filter_map(at_pin).min_by(|a, b| crate::harness::outer_diameter(a).total_cmp(&crate::harness::outer_diameter(b))).unwrap_or_else(|| cross_section.clone()),
-            wire_type: core_wire.filter(|w|!w.wire_type.is_empty()).map(|w|w.wire_type.as_str()).unwrap_or_else(||if scoped.is_some() {crate::potentials::wire_type_of(prj,wires)} else {net_type.get_or_init(||crate::potentials::wire_type_of(prj,wires))}).to_string(),
+            wire_type: data.wire_type,
+            part: data.part,
+            length,
+            feedthroughs: feedthroughs(cx, route.or_else(|| ways.as_ref().map(|w| &w[i])).or((pairs.len() == 1).then_some(&net.wires)).filter(|_| joint.is_empty())),
+            description: given.iter().find(|c| !c.description.is_empty()).map(|c| c.description.clone()).unwrap_or_default(),
             number,
             cable,
             core,
             harness,
             joint,
+            ends: wire_ends,
             wires: route.or_else(|| ways.as_ref().map(|w| &w[i])).map_or_else(|| net_list.clone(), |r| r.as_slice().into()),
             route_traced: traced.is_some(),
+            planned: false,
         });
     }
 }
 
 /// The connections not drawn yet that pre-planned definition points name (F06.8): no
 /// wires, the values of the point. The first point of a connection names it.
-// shortcut: a drawn connection does not take the values of a point planned for it; read them through the point once 2.20 is followed up.
 fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned: &HashMap<ConnectionKey, String>, drawn: &[Connection]) -> Vec<Connection> {
     if !prj.pages.iter().flat_map(|pg| &pg.conn_defs).any(|cd| cd.planned().is_some()) {
         return Vec::new();
@@ -1300,13 +1557,18 @@ fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned
         let net = nl.pin_net.get(&(from.0, from.1)).map(|&n| nl.nets[n].name.clone()).unwrap_or_default();
         out.push(Connection {
             key,
+            ends: WireEnds::of(prj, [cd.class.as_str()], &net),
             potential: net.clone(),
             net,
             a,
             b,
             color: cd.color.clone(),
             cross_section: cd.cross_section.clone(),
-            wire_type: String::new(),
+            wire_type: cd.wire_type.clone(),
+            part: cd.part.clone(),
+            length: cd.length,
+            description: cd.description.clone(),
+            feedthroughs: Vec::new(),
             number: cd.number.clone(),
             cable: cd.cable.clone(),
             core: cd.core.clone(),
@@ -1314,6 +1576,7 @@ fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned
             joint: joints.between(prj, a, b).unwrap_or_default(),
             wires: Arc::new([]),
             route_traced: false,
+            planned: true,
         });
     }
     out
@@ -1591,8 +1854,12 @@ fn authored_targets(prj: &Project, page: &Page) -> bool {
 /// Human readable designation of a pin: `-K1:A1`, `=L1`, `-X1:3`; a terminal's connection
 /// point with a designation of its own adds it (`-X1:3:a`).
 pub fn pin_designation(prj: &Project, pin: PinRef) -> String {
-    let s = &prj.pages[pin.page].symbols[pin.sym];
-    pin_text(prj.symbol(&s.sym).as_deref(), s, pin.pin, || prj.terminal_key(s))
+    point_designation(prj, &prj.pages[pin.page].symbols[pin.sym], pin.pin)
+}
+
+/// [`pin_designation`] of the connection point `pin` of `s`, which need not be on a page.
+pub fn point_designation(prj: &Project, s: &SymbolInst, pin: usize) -> String {
+    pin_text(prj.symbol(&s.sym).as_deref(), s, pin, || prj.terminal_key(s))
 }
 
 /// [`pin_designation`] for many connection points of `prj`, with the `keys` of its terminals.

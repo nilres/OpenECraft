@@ -8,7 +8,6 @@ use super::edit_copy;
 use crate::session::Session;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::review::{self, ChangeRequest, Hit, Priority, Record, RequestStatus};
-use openecraft_core::structure;
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
 
@@ -283,7 +282,7 @@ pub fn request_details(session: &Session, st: &mut RequestsUi, user: &str, out: 
                     let menu = row_menu::begin(ui, ("page", r.id, pg.id));
                     let mut on = e.pages.contains(&pg.id);
                     ui.horizontal(|ui| {
-                        if ui.checkbox(&mut on, format!("{} {}", structure::page_full_name(pg), pg.description)).changed() {
+                        if ui.checkbox(&mut on, format!("{} {}", session.prj.page_full_name(pg), pg.description)).changed() {
                             if on {
                                 e.pages.push(pg.id);
                             } else {

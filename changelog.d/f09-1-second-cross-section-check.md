@@ -1,0 +1,1 @@
+- **Alternative cross-section of a cable:** the check of the two cross-sections did not see a value entered in the editor or set by a command; now it does.

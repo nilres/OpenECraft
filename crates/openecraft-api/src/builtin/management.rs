@@ -111,8 +111,54 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("marker", Kind::Bool, tr_const!("Whether the revision markers are drawn at all (false hides them, also where the style puts them)")),
             optional("marker_color", Kind::Str, tr_const!("Colour of the revision markers as #rrggbb; empty: that of the style's marks")),
             optional("marker_size", Kind::Num, tr_const!("Height of the revision markers in mm (1.5 to 20); 0: the default of 3.8 mm")),
+            optional("drafts", Kind::Bool, tr_const!("Whether pages changed since the last released revision show a watermark until they are completed (complete_pages); only a person switches it off")),
         ],
         run: set_revision_marking,
+    },
+    CtxSpec {
+        name: "page_revisions",
+        help: tr_const!("Lists the revision data of the pages: for each page that has some or is a draft, whether it is a draft (changed since the last released revision and not completed) and the revisions it was completed for with description, reason, date and user"),
+        params: &[],
+        run: |c, _| Ok(page_revisions(c.project())),
+    },
+    CtxSpec {
+        name: "complete_pages",
+        help: tr_const!("Completes draft pages for the revision being prepared, else for the next one, with a description and a reason for the change; the watermark goes and the title block can show the data. Left to a person. A page changed afterwards is a draft again"),
+        params: &[
+            optional("pages", Kind::List, tr_const!("Page names as shown by list_pages (default: all draft pages)")),
+            optional("description", Kind::Str, tr_const!("What was changed")),
+            optional("reason", Kind::Str, tr_const!("Reason for the change (a description or a reason is needed)")),
+            optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)")),
+        ],
+        run: complete_pages,
+    },
+    CtxSpec {
+        name: "deleted_pages",
+        help: tr_const!("Lists the pages deleted from one released revision to the next and since the last one: page, description, the index of the revision without the page, reason, date and user"),
+        params: &[],
+        run: |c, _| Ok(json!({ "pages": openecraft_core::revision::deleted::all(c.project()).iter().map(deleted_json).collect::<Vec<_>>() })),
+    },
+    CtxSpec {
+        name: "explain_deleted_pages",
+        help: tr_const!("Gives the reason why pages were deleted since the last released revision; it stays in the list of deleted pages (deleted_pages). Left to a person"),
+        params: &[
+            param("reason", Kind::Str, tr_const!("Why the pages were deleted")),
+            optional("pages", Kind::List, tr_const!("Page names as shown by deleted_pages (default: all without a reason)")),
+            optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)")),
+        ],
+        run: explain_deleted_pages,
+    },
+    CtxSpec {
+        name: "merge_revisions",
+        help: tr_const!("Merges released revisions that follow each other into one, which keeps the state of the last of them; the states between are lost and the changes since the revision before stay comparable. The entries of the pages and of the deleted pages go to the merged revision, checkpoints stay. Left to a person"),
+        params: &[
+            param("from", Kind::Str, tr_const!("Name of the first revision")),
+            param("to", Kind::Str, tr_const!("Name of the last revision")),
+            optional("name", Kind::Str, tr_const!("Name of the merged revision (default: that of the last one)")),
+            optional("description", Kind::Str, tr_const!("Description (default: those of the merged revisions, one below the other)")),
+            optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)")),
+        ],
+        run: merge_revisions,
     },
     CtxSpec {
         name: "edit_revision",
@@ -182,9 +228,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "define_model_option",
-        help: tr_const!("Adds a project option or changes its description and condition"),
+        help: tr_const!("Adds a project option or changes its description, condition and group; what is not given stays"),
         params: &[
             param("name", Kind::Str, tr_const!("Option name")),
+            optional("group", Kind::Str, tr_const!("Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off")),
             optional("description", Kind::Str, tr_const!("Description")),
             optional("condition", Kind::Str, tr_const!("Configurator condition, e.g. HEATER=yes (empty: switched by hand)")),
         ],
@@ -192,8 +239,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "remove_model_option",
-        help: tr_const!("Removes a project option; its content stays in the project"),
-        params: &[param("name", Kind::Str, tr_const!("Option name"))],
+        help: tr_const!("Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Option name")),
+            optional("content", Kind::Bool, tr_const!("true: delete the pages and objects of the option too; it has to be switched off")),
+        ],
         run: remove_model_option,
     },
     CtxSpec {
@@ -203,8 +253,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Option name")),
             optional("ids", Kind::Ids, tr_const!("Ids of page items")),
             optional("pages", Kind::Str, tr_const!("Page names, separated by ','")),
+            optional("section", Kind::Str, tr_const!("Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)")),
         ],
         run: assign_model_option,
+    },
+    CtxSpec {
+        name: "set_model_option_section",
+        help: tr_const!("Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Option name")),
+            param("section", Kind::Str, tr_const!("Section of the option")),
+            optional("new_name", Kind::Str, tr_const!("New name of the section (without it the section is dissolved)")),
+        ],
+        run: set_model_option_section,
     },
     CtxSpec {
         name: "unassign_model_option",
@@ -220,7 +281,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_model_option",
-        help: tr_const!("Activates (shows) or deactivates (hides) the content of a project option"),
+        help: tr_const!("Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group"),
         params: &[param("name", Kind::Str, tr_const!("Option name")), param("active", Kind::Bool, tr_const!("Show the content"))],
         run: set_model_option,
     },
@@ -450,7 +511,7 @@ fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let styles: Vec<&str> = prj.resolved_items("revision_style", |s| s.revision_style.as_slice()).into_iter().map(|s| s.name.as_str()).collect();
         let look = &prj.revision_marking.marker;
         let marker = json!({ "shown": !look.hidden, "color": look.color.map(|[r, g, b]| format!("#{r:02x}{g:02x}{b:02x}")), "size": (f64::from(look.height()) * 100.0).round() / 100.0 });
-        json!({ "style": prj.revision_style().name, "since": revision::marked_index(prj).map(|i| prj.revisions[i].name.clone()), "styles": styles, "marker": marker })
+        json!({ "style": prj.revision_style().name, "since": revision::marked_index(prj).map(|i| prj.revisions[i].name.clone()), "styles": styles, "marker": marker, "drafts": prj.revision_marking.drafts })
     };
     let (style, since) = (a.str("style").map(str::trim), a.str("since").map(str::trim));
     let color = match a.str("marker_color").map(str::trim) {
@@ -462,11 +523,14 @@ fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if size.is_some_and(|s| s != 0.0 && !MarkerLook::SIZES.contains(&s)) {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The size of the revision marker is 1.5 to 20 mm, or 0 for the default").to_string()));
     }
-    if style.is_none() && since.is_none() && a.value("marker").is_none() && color.is_none() && size.is_none() {
+    if style.is_none() && since.is_none() && a.value("marker").is_none() && color.is_none() && size.is_none() && a.value("drafts").is_none() {
         return Ok(report(ctx.project()));
     }
     ctx.beside_pages().edit(|prj| {
         revision::set_marking(prj, style, since).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+        if let Some(drafts) = a.value("drafts").and_then(Value::as_bool) {
+            prj.revision_marking.drafts = drafts;
+        }
         let look = &mut prj.revision_marking.marker;
         if let Some(shown) = a.value("marker").and_then(Value::as_bool) {
             look.hidden = !shown;
@@ -478,6 +542,67 @@ fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             look.size = size;
         }
         Ok(report(prj))
+    })
+}
+
+fn page_revisions(prj: &Project) -> Value {
+    use openecraft_core::revision::pages;
+    let drafts = pages::drafts(prj);
+    let listed = prj.pages.iter().filter(|p| !p.revision_data.is_empty() || drafts.contains(&p.id));
+    let pages: Vec<Value> = listed
+        .map(|p| {
+            let revisions: Vec<Value> = p.revision_data.iter().map(|r| json!({ "revision": r.index, "description": r.description, "reason": r.reason, "date": r.date, "user": r.user })).collect();
+            json!({ "page": prj.page_full_name(p), "draft": drafts.contains(&p.id), "revisions": revisions })
+        })
+        .collect();
+    json!({ "watermark": prj.revision_marking.drafts, "highest": pages::highest(prj), "pages": pages })
+}
+
+fn deleted_json(d: &openecraft_core::model::revision::DeletedPage) -> Value {
+    json!({ "page": d.name, "id": d.page, "description": d.description, "revision": d.index, "reason": d.reason, "date": d.date, "user": d.user })
+}
+
+fn explain_deleted_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::revision::deleted;
+    let prj = ctx.project();
+    let pending = deleted::pending(prj);
+    let ids: Vec<u64> = match a.value("pages").and_then(Value::as_array) {
+        Some(names) => {
+            let find = |n: &str| pending.iter().find(|d| d.name == n.trim()).map(|d| d.page).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Page {} was not deleted since the last released revision", n)));
+            names.iter().map(|n| find(n.as_str().unwrap_or_default())).collect::<Result<_, String>>()?
+        }
+        None => pending.iter().filter(|d| d.reason.is_empty()).map(|d| d.page).collect(),
+    };
+    let user = openecraft_core::settings::signer(&[], &prj.info.creator);
+    ctx.beside_pages().edit(|prj| {
+        deleted::explain(prj, &ids, a.req("reason"), a.str("date").unwrap_or_default(), &user)?;
+        Ok(json!({ "pages": deleted::pending(prj).iter().filter(|d| ids.contains(&d.page)).map(deleted_json).collect::<Vec<_>>() }))
+    })
+}
+
+fn merge_revisions(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let author = openecraft_core::settings::signer(&[], &ctx.project().info.creator);
+    let text = |name: &str| a.str(name).unwrap_or_default();
+    ctx.edit(|prj| {
+        let name = openecraft_core::revision::merge::merge(prj, a.req("from"), a.req("to"), text("name"), text("description"), text("date"), &author)?;
+        let i = revision_named(prj, &name)?;
+        Ok(revision_json(&prj.revisions[i]))
+    })
+}
+
+fn complete_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::revision::pages;
+    let prj = ctx.project();
+    let ids: Vec<u64> = match a.value("pages").and_then(Value::as_array) {
+        Some(names) => names.iter().map(|n| Ok(prj.pages[crate::builtin::common::page_index(prj, n.as_str().unwrap_or_default())?].id)).collect::<Result<_, String>>()?,
+        None => pages::drafts(prj),
+    };
+    let text = |name: &str| a.str(name).unwrap_or_default().to_string();
+    let with = pages::Completion { description: text("description"), reason: text("reason"), date: text("date"), user: openecraft_core::settings::signer(&[], &prj.info.creator) };
+    ctx.edit(|prj| {
+        let index = pages::complete(prj, &ids, &with)?;
+        let names: Vec<String> = prj.pages.iter().filter(|p| ids.contains(&p.id)).map(|p| prj.page_full_name(p)).collect();
+        Ok(json!({ "revision": index, "pages": names }))
     })
 }
 
@@ -674,7 +799,7 @@ fn options_json(prj: &Project) -> Value {
         .model_options
         .options
         .iter()
-        .map(|o| json!({ "name": o.name, "description": o.description, "condition": o.condition, "active": o.active, "members": o.members.len(), "pages": options::page_count(prj, o) }))
+        .map(|o| json!({ "name": o.name, "group": o.group, "description": o.description, "condition": o.condition, "active": o.active, "members": o.members.len(), "pages": options::page_count(prj, o), "sections": o.sections.iter().map(|(name, ids)| (name, ids.len())).collect::<std::collections::BTreeMap<_, _>>() }))
         .collect::<Vec<_>>())
 }
 
@@ -682,7 +807,7 @@ fn list_model_options(prj: &Project, _: &Args) -> Result<Value, String> {
     let mut out = options_json(prj);
     let content = prj.option_content();
     for (v, o) in out.as_array_mut().into_iter().flatten().zip(&prj.model_options.options) {
-        let members = o.members.iter().filter_map(|id| content.get(id).map(|(kind, page)| json!({ "id": id, "kind": kind, "page": page.map(|pg| &pg.name) })));
+        let members = o.members.iter().filter_map(|id| content.get(id).map(|(kind, page)| json!({ "id": id, "kind": kind, "page": page.map(|pg| &pg.name), "section": o.section_of(*id) })));
         v["content"] = members.collect();
     }
     Ok(out)
@@ -706,12 +831,24 @@ fn define_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let description = a.str("description").map(String::from).or_else(|| old.map(|o| o.description.clone())).unwrap_or_default();
         let condition = a.str("condition").map(String::from).or_else(|| old.map(|o| o.condition.clone())).unwrap_or_default();
         options::define(prj, a.req("name"), &description, &condition)?;
-        Ok(options_json(prj))
-    })
+        if let Some(group) = a.str("group") {
+            options::set_group(prj, a.req("name").trim(), group)?;
+        }
+        Ok(())
+    })?;
+    let name = a.req("name").trim();
+    if a.str("group").is_some() && !options::rivals(ctx.project(), name).is_empty() {
+        switch_option(ctx, name, false)?;
+    }
+    Ok(options_json(ctx.project()))
 }
 
 fn remove_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
+        if a.flag("content") {
+            let n = options::remove_with_content(prj, a.req("name"))?;
+            return Ok(json!({ "deleted": n, "options": options_json(prj) }));
+        }
         options::remove(prj, a.req("name"))?;
         Ok(options_json(prj))
     })
@@ -733,7 +870,10 @@ fn assign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ids = targets(prj, a)?;
         let skipped = options::regions_among(prj, &ids).len();
-        let n = options::assign(prj, a.req("name"), &ids)?;
+        let n = match a.str("section") {
+            Some(section) => options::assign_to_section(prj, a.req("name"), section, &ids)?,
+            None => options::assign(prj, a.req("name"), &ids)?,
+        };
         let mut v = json!({ "assigned": n, "options": options_json(prj) });
         if let Some(note) = options::regions_left_out(skipped) {
             v["skipped_regions"] = json!(skipped);
@@ -743,12 +883,19 @@ fn assign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn set_model_option_section(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        options::set_section(prj, a.req("name"), a.req("section"), a.str("new_name"))?;
+        Ok(options_json(prj))
+    })
+}
+
 fn unassign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let mut ids = a.ids("ids");
         // Pages of inactive options are not in the page list: look them up among the switched-off ones.
         for n in page_list(a) {
-            let off = prj.whole_pages().skip(prj.pages.len()).find(|pg| pg.name == n || openecraft_core::structure::page_full_name(pg) == n).map(|pg| pg.id);
+            let off = prj.whole_pages().skip(prj.pages.len()).find(|pg| pg.name == n || prj.page_full_name(pg) == n).map(|pg| pg.id);
             ids.push(openecraft_core::structure::find_page(prj, &n)?.map(|i| prj.pages[i].id).or(off).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No page {}", n)))?);
         }
         if ids.is_empty() {
@@ -784,8 +931,13 @@ fn switch_option(ctx: &mut Ctx, name: &str, active: bool) -> Result<usize, Strin
 }
 
 fn set_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let moved = switch_option(ctx, a.req("name"), a.flag("active"))?;
-    Ok(json!({ "moved": moved, "options": options_json(ctx.project()) }))
+    let (name, active) = (a.req("name"), a.flag("active"));
+    let mut moved = switch_option(ctx, name, active)?;
+    let others = if active { options::rivals(ctx.project(), name) } else { Vec::new() };
+    for other in &others {
+        moved += switch_option(ctx, other, false)?;
+    }
+    Ok(json!({ "moved": moved, "switched_off": others, "options": options_json(ctx.project()) }))
 }
 
 fn set_accept_properties_from_macros(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

@@ -4,7 +4,7 @@ Les borniers avec bornes à étages et accessoires, les connecteurs, les cartes 
 
 Une nouvelle borne rejoint avec le numéro suivant le bornier de la dernière borne placée ou sélectionnée ; sans celle-ci, elle commence au numéro 1 un nouveau bornier avec le prochain repère libre (`-X2` quand `-X1` existe), nommé selon le format des repères d'appareil du projet.
 
-Avec un **sens de recherche** (Gauche, Droite, Haut ou Bas), une nouvelle borne rejoint plutôt le bornier de la borne la plus proche dans ce sens depuis l'endroit où elle est placée, et un contact ou une autre fonction sans repère propre prend le repère de l'appareil le plus proche portant sa lettre ; s'il n'y en a aucun dans ce sens, elle commence un nouveau bornier ou un nouvel appareil, et tant qu'elle est attachée au curseur elle affiche le repère qu'elle prendra ou `-X?`. Le projet le définit avec le paramètre *Sens de recherche de la reprise du bornier et du repère* (`set_setting search_direction Left`, aussi au niveau de l'entreprise, du poste de travail ou de l'utilisateur), une page le remplace par la propriété du même nom (`set_properties` avec `page.search_direction` ; vide : comme le projet). Sans sens de recherche, les bornes et les contacts rejoignent comme avant le dernier bornier ou appareil placé.
+Avec un **sens de recherche** (Gauche, Droite, Haut ou Bas), une nouvelle borne rejoint plutôt le bornier de la borne la plus proche dans ce sens depuis l'endroit où elle est placée, et un contact ou une autre fonction sans repère propre prend le repère de l'appareil le plus proche portant sa lettre ; s'il n'y en a aucun dans ce sens, elle commence un nouveau bornier ou un nouvel appareil, et tant qu'elle est attachée au curseur elle affiche le repère qu'elle prendra ou `-X?`. Le projet le définit avec le paramètre *Sens de recherche de la reprise du bornier et du repère* (`set_setting search_direction Left`, aussi au niveau de l'entreprise, du poste de travail ou de l'utilisateur), une page le remplace par la propriété du même nom (`set_properties` avec `page.search_direction` ; vide : comme le projet). Sans sens de recherche, les bornes et les contacts rejoignent comme avant le dernier bornier ou appareil placé. Un repère repris est déterminé de nouveau quand la fonction est déplacée : déposée dans la rangée d'un autre bornier, une borne le rejoint, avec le prochain numéro libre si le sien y est pris. Un repère saisi lui est propre et reste ; *Reprendre le repère* dans les propriétés (`adopt_device_tag`) revient au repère repris. Les bornes des blocs à étages gardent leur bornier. Dans une boîte d'appareil, une fonction ne reprend le repère que des fonctions de la même boîte, sinon celui de la boîte. La propriété *Sens de recherche de la reprise du repère* (`function.tag_search_direction`) fait chercher une fonction en travers du sens de sa page (*Autre sens* : en haut au lieu de gauche, en bas au lieu de droite) ou prendre son repère *Seulement des boîtes*. Maj maintenue à la fin d'un déplacement (*Raccourcis clavier…* ; `keep_tags` de `move_items`) laisse les repères tels quels. La vérification *Repères repris* (`tag_adoption`) nomme les fonctions sans voisin et celles dont le voisin a maintenant un autre repère.
 
 ## Éditeur de borniers
 
@@ -78,8 +78,8 @@ filaire), sur une barre ou sur le rail de montage sont déjà reliées ; une lig
 d'entre elles figure donc dans la liste des connexions comme ce pont et n'est ni câblée,
 ni coupée, ni repérée, et une chaîne d'appareils ne reçoit pas de second fil vers elles ;
 un conducteur de câble reste un conducteur. Un fil entre deux bornes d'un même bornier (un pont filaire, ou une ligne sans pont) est câblé : il figure avec sa longueur dans la liste de contrôle du câblage, comme liaison interne au bornier qui ne passe pas par les goulottes. Commandes :
-`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `renumber_strip`, `renumber_jumpers`.
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
+`move_terminal`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `optimize_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `set_terminals_open`, `swap_terminal_sides`, `terminal_sides_by_location`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Article d'une borne** : une borne peut avoir un article propre au lieu de celui du bornier. Dans l'onglet *Articles* d'une borne, *S'applique à* indique si un article choisi vaut pour cette borne, les bornes sélectionnées ou le bornier entier, et *Revenir à l'article du bornier* retire à la borne son article propre ; plusieurs bornes sélectionnées affichent la même carte. Les autres bornes gardent leur article ; seules les bornes sans aucun article prennent le premier que reçoit le bornier, ce qu'un message indique. Commande : `set_terminal_part`, avec `terminals`, `ids` ou `whole_strip`, et `part` (sans lui : de nouveau l'article du bornier).
 
@@ -119,6 +119,48 @@ plus de points de raccordement, un pont ou un embout double). Le symbole *Borne 
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
 
+**Numérotation selon une règle** (fenêtre des borniers et fenêtre des connecteurs, *Numéroter selon une règle…* ; `number_terminals`, `number_plug_pins`) : valeur de départ, pas, préfixe et suffixe, l'ordre (dans l'ordre affiché, page par page, étage par étage, par câbles externes et leurs conducteurs) et ce que deviennent les désignations avec lettres : elles restent, gardent leurs lettres avec un nouveau numéro ou cèdent la place au numéro. Un numéro par bloc change les étages `3`, `4+`, `5-` en `1`, `1+`, `1-`. Les bornes N et PE peuvent rester, avec ou sans numéro omis pour elles. On peut ne numéroter que les lignes marquées, ou que les désignations avec un `?` à la place d'un numéro ; les numéros de toutes les autres sont omis. La fenêtre montre chaque changement avant qu'il soit fait. Les ponts et les blocs restent sur leurs bornes, tout garde sa place sauf si le tri est choisi, et les broches d'un contre-connecteur couplé suivent, de sorte qu'elles s'enfichent toujours.
+
+**Désignations des articles** (*Désignations des articles* ; `by_part` des commandes) donne aux bornes les désignations que nomment les modèles de fonction de leur article (article, *Fonctions*, colonne *Borne*) : dans une zone les modèles de son article, sinon ceux du premier article de borne du bornier qui en nomme, l'un après l'autre dans l'ordre du bornier. Les broches d'un connecteur prennent les repères de raccordement des fonctions de broche de ses boîtiers. Une borne sans modèle nommé reste telle quelle ; si deux zones donnaient la même désignation, la numérotation est refusée et les lignes d'une zone peuvent être marquées. L'import d'articles EPLAN apporte les désignations.
+
+**Une liste de désignations** (*Désignations d'une liste*, une par ligne, par exemple collée depuis la colonne d'un tableur ; `designations` des commandes) donne les désignations elles-mêmes au lieu de numéros, comme `U1`, `V1`, `W1`, `PE` : la première va à la première borne ou broche numérotée, dans l'ordre choisi, quoi qu'il y ait eu avant ; celles après la dernière restent telles quelles. Une liste avec deux fois la même désignation, ou avec celle d'une borne ou broche qui n'est pas numérotée, est refusée. Un schéma peut aussi garder une liste.
+
+Une règle qui resservira se garde comme **schéma de numérotation**, un élément de bibliothèque avec un nom : *Enregistrer le schéma* dans la carte, *Schéma* en reprend un (`set_member_numbering`, `list_member_numberings` ; `number_terminals` et `number_plug_pins` avec `scheme`, les autres paramètres donnés modifient sa règle). Il sert aux borniers comme aux connecteurs, une norme du projet peut l'apporter, et enregistrer ou retirer un schéma ne renumérote rien.
+
+**Déplacer et trier** (fenêtre des borniers et fenêtre des connecteurs) : les flèches d'une ligne marquée déplacent toutes les lignes marquées d'une place, avec les intervalles entre elles ; *Lignes marquées au début* et *Lignes marquées à la fin* les réunissent (`move_terminals`, `move_plug_pins`). *Trier* ordonne une fois le bornier ou le connecteur par désignation, par numéro, alphanumériquement, page par page, par les câbles externes et leurs conducteurs ou par ponts, de sorte que les bornes d'un pont se trouvent côte à côte (`sort_strip`, `sort_plug_pins`). Les étages d'un bloc restent ensemble, un déplacement est une seule étape d'annulation et rien n'est renuméroté.
+
+**Réunir et séparer des étages** (fenêtre des borniers, *Niveaux* pour les lignes marquées) : les bornes marquées deviennent les étages d'un bloc, ou de blocs de deux, trois ou quatre étages ; huit bornes par trois donnent deux bornes à trois étages et deux bornes simples. La première borne est en bas, ou en haut avec *Première borne à l’étage supérieur*. Un bloc est réuni avec tous ses étages, *Séparer en bornes simples* les remet côte à côte ; les désignations et les ponts restent. Les étages qui partagent une désignation sont numérotés avant d'être séparés. Commandes : `join_terminals`, `split_terminals`.
+
+**Ponts à partir du dessin** (fenêtre des borniers, *Lignes dessinées entre bornes*) : une ligne dessinée entre deux bornes d'un bornier qui se trouvent côte à côte au même étage et ont le même article devient un pont à cavalier, un pont enfichable ou une barre de cuivre avec *Faire des ponts de ces lignes* (`jumpers_from_drawing`). La fenêtre nomme chaque ligne qui reste un fil et pourquoi : d'autres bornes ou un flasque d'extrémité entre les deux, des étages différents, des articles différents ou une borne qui n'accepte pas ce type de pont. Les lignes restent dans le dessin et sont alors listées comme ce pont.
+
+**Type d'une borne** (propriété *Type de borne* : traversée, sectionnement, fusible, commutation, diode, PE, N …) : la fenêtre des borniers l'a dans
+la colonne *Type*, le plan de bornes dans *Type de borne* quand le formulaire de rapport la nomme, les définitions de rapport sur les bornes comme `type` et
+`get_strip` comme `type`. Si aucun n'est saisi, il vient du symbole (bornes PE, N, de sectionnement et à fusible), sinon des données techniques
+`Terminal type` de l'article, sinon c'est une borne de traversée. Le contrôle du bornier nomme aussi une borne dont les points sont reliés à l'intérieur
+mais ont des types de potentiel différents (attribut `potential_type` des points).
+
+**Bornes dessinées en parties** (menu contextuel d'une borne, *Placer dans une autre représentation*, puis un clic sur une page de schéma ; `place_function`) : le nouveau symbole est une partie de la même borne. Il est câblé là où il se trouve et relié au potentiel de la borne ; un potentiel est ainsi disponible sur chaque page sans points d'interruption. Le bornier, les rapports et la nomenclature ont une seule borne, avec les appareils raccordés à toutes ses parties ; la désignation est celle de la borne, et une nouvelle partie montre les prochains points de raccordement libres de l'article (modèle de fonction, *Désignations des liaisons*) ; ils se modifient dans les propriétés. Le contrôle du bornier nomme un point de raccordement dessiné deux fois et un point que l'article n'a pas. Les références croisées mènent de la borne à ses parties et inversement. Une borne ouverte sépare ses parties comme ses propres côtés, et chaque partie est dessinée ouverte. L'outil reste pour la partie suivante tant que l'article a des points de raccordement pas encore dessinés ; `distribute_terminal` les dessine tous en rangée, ou un nombre donné de parties. Si la borne est supprimée, une partie prend sa place. `get_strip` donne les parties (`pieces`) de chaque borne.
+
+**Optimiser les parties** (fenêtre du bornier, *Optimiser les parties…* ; `optimize_terminals`) réunit les représentations d'un bornier reliées entre elles en bornes complètes : jusqu'à ce qu'autant de points de raccordement soient raccordés que l'article en a. Ces points reçoivent les désignations de l'article. Cela vaut pour les lignes marquées, aussi pour des bornes dessinées une seule fois, ou pour toutes celles du bornier dessinées en parties. Les bornes normales, N, PE et de blindage peuvent recevoir chacune un article ; sans lui elles gardent le leur. Avec *Garder les désignations des bornes*, seules des bornes de même désignation sont réunies et aucune n'est divisée ; sans cela toutes sont réunies à nouveau et numérotées : huit représentations reliées et un article à trois points donnent les bornes 1, 2 et 3. Aucun potentiel n'est séparé : là où une borne en devient plusieurs, elles reçoivent un pont. Les bornes reliées sont placées côte à côte sur le bornier, les bornes PE seulement sur demande. Les étages d'une borne à plusieurs étages, les bornes ouvertes, celles placées seules dans l'implantation de l'armoire et celles de pages diffusées restent telles quelles et sont nommées avec la raison. Les bornes reliées à des canaux différents de fonctions de sécurité, ou l'une à un canal et l'autre à aucun, ne sont jamais réunies, ni une borne ouverte avec une fermée. La boîte de dialogue énumère ce qui va changer avant de le faire, `dry_run` le fait pour la commande. Les réseaux avant et après sont comparés : une exécution après laquelle un potentiel serait séparé ou deux seraient reliés est refusée et ne change rien. Les pages diffusées et les ordres de câblage définis à la main restent.
+
+**Bornes principales et zones** (fenêtre des borniers, *En faire des bornes principales* pour les lignes marquées ; `set_main_terminals`) : une borne principale commence une zone du bornier qui va jusqu'à la borne principale suivante, un appareil sur le rail qui peut avoir son propre article (*Bornier sur le rail*, la liste des zones ; `set_area_part`). L'article compte une fois dans la nomenclature, et les bornes de la zone remplissent ses modèles de fonction dans l'ordre du bornier : un par fonction de borne, ou un par étage d'un article qui n'en a qu'une. Une borne au-delà du dernier modèle n'a pas d'article, est nommée par la vérification et n'en prend jamais un de la zone suivante ; `get_strip` liste les zones avec ce qui est libre. *Choisir un article…* dans la liste des zones ouvre la sélection d'articles avec les articles de borne qui conviennent : un modèle par borne de la zone avec assez de points de raccordement, et PE pour une borne PE (`list_area_parts`). Avec *Reprendre les désignations des points de raccordement* (`designations` de `set_area_part`), les bornes reçoivent celles des modèles qu'elles occupent ; une borne avec un autre nombre de points garde les siennes. Ce qui précède la première borne principale, et une zone sans article, a les articles du bornier. Un bloc est dans une seule zone, donc seule sa première borne peut être une borne principale. Sans *Utiliser les bornes principales* (`set_strip` avec `main_terminals`), le bornier est un seul appareil avec ses propres articles. Avec le réglage de projet *Les nouvelles bornes sont des bornes principales* (`project.new_main_terminals`, désactivé par défaut), chaque borne placée ou générée commence sa propre zone, comme dans EPLAN ; celles réunies en un bloc forment une seule zone.
+
+**Bornes ouvertes et fermées** (fenêtre des borniers, *Ouvrir les bornes* / *Fermer les bornes* pour les lignes marquées ; `set_terminals_open`) : une borne de
+sectionnement, de commutation ou à fusible peut être ouverte. Ses deux côtés sont alors des réseaux séparés : quand un fil est mis en évidence, quand une
+connexion est suivie sur les pages, dans les fenêtres des borniers, des connecteurs, de l'API et des connexions, les tables, les brochages des connecteurs et les rapports et
+définitions de rapport sur les mêmes objets. **Ce qui nomme quelque chose reste** : les numéros de fil, les couleurs et les sections, le potentiel écrit à un fil sur la
+feuille et les variables d'un export API ne changent pas. La fenêtre des potentiels, la simulation, l'inspection et les fichiers d'échange voient la borne fermée. Le dessin la marque d'une croix, le plan de bornes de *(ouvert)* après le texte de fonction.
+**Les calculs la considèrent fermée**, comme en service : protection, dimensionnement des câbles, charges, court-circuit, sélectivité et circuits de
+l'installation. Leurs rapports nomment les bornes ouvertes dans une ligne à part, et le contrôle du projet liste chacune d'elles.
+
+**Adresse API derrière une borne ou une broche** : le plan de bornes et le plan de connecteurs ont la colonne *Adresse API* avec les adresses des points API auxquels mène une borne ou une broche, aussi à travers d'autres bornes, ponts et connecteurs. La forme tableau la montre quand le formulaire de rapport la nomme ; les définitions de rapport sur les bornes et les broches l'ont comme `plc_address`. Les potentiels d'alimentation ne nomment aucune adresse.
+
+**Accessoires saisis sur un bornier** (fenêtre des borniers, *Ajouter un accessoire…* ; `add_strip_accessory`, `move_strip_accessory`, `remove_strip_accessory`) : un article sur le rail à côté d'une borne, p. ex. une cloison, un flasque d'extrémité ou un porte-étiquette, après ou avant elle, ou à une extrémité du bornier. Il suit sa borne quand elle est déplacée, triée ou renumérotée, et reste à la fin du bornier quand la borne est supprimée. Il figure sur le rail, dans la nomenclature, dans le plan de bornes avec une ligne à lui, dans l'implantation et dans la longueur du bornier. À côté d'un flasque ou d'une butée automatique du même article, il en prend la place, de sorte que l'article est là une fois. Un pont enfichable ou à cavalier qui le traverserait est signalé. Le menu propose les articles du projet et du catalogue intégré du groupe *Bornes* qui ne sont pas des bornes.
+
+**Rapports d'un bornier** (fenêtre des borniers, *Rapports* ; `set_strip left_out_of=…`) : un bornier peut être laissé hors du plan de bornes, du plan de raccordement des bornes, de la vue d'ensemble des borniers ou de l'alignement des bornes, chacun pour soi. Partout ailleurs il reste un bornier : sur le rail, dans la nomenclature, dans la liste des réseaux et dans les contrôles. Les blocs de rapport perdent les pages d'un bornier laissé hors du rapport à leur prochaine génération. Vos propres définitions de rapport sur les bornes, les borniers et les éléments de bornier montrent chaque bornier ; le nom `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) dit si le rapport intégré le montre, aussi comme filtre.
+
+**Constats d'un bornier** : la fenêtre des borniers liste ce que le contrôle du projet a trouvé sur les bornes du bornier, dont les ponts et les étages qui ne conviennent pas ; un clic mène à la borne. Tant que les constats sont d'un état antérieur, la fenêtre le dit, et *Contrôler ce bornier* met à jour ceux de ce bornier. En ligne de commande et via MCP : `check` avec `device` et le repère du bornier.
+
 **Même numéro de fil des deux côtés** (fenêtre du bornier, `set_strip same_number=true`) :
 les bornes du bornier sont des bornes de passage pour les numéros de fil. Lors de la
 numérotation des liaisons, les fils des deux côtés d'une borne reçoivent un seul numéro,
@@ -132,6 +174,16 @@ l'option et avant une nouvelle numérotation des liaisons.
 d'une borne est son côté externe dans le plan de bornes et les liaisons des bornes. Pour un
 bornier dessiné entre les appareils de l'armoire au-dessus et le terrain en dessous, c'est le
 côté inférieur.
+
+**Inverser les côtés de bornes** (fenêtre des borniers, *Inverser les côtés* pour les lignes
+marquées ; `swap_terminal_sides`) : le côté externe et le côté interne de ces bornes sont à
+l'inverse de ce que dit leur bornier, p. ex. pour une borne dont le câble de terrain arrive de
+l'autre côté. Le plan de bornes, le plan de raccordement des bornes et l'ordre par câbles externes
+suivent, et la fenêtre signale une telle borne. Une seconde fois l'annule ; le dessin ne change pas.
+*Côté externe selon l'emplacement* (`terminal_sides_by_location`) le fait une fois pour tout le bornier : le côté dont les appareils
+raccordés directement se trouvent à un autre emplacement que le bornier devient le côté externe. L'emplacement est celui du repère,
+sinon celui de la page. Les bornes où les emplacements ne décident pas (aucun indiqué, ou un autre d'aucun côté ou des deux)
+restent telles quelles ; la commande les liste comme `undecided`.
 
 Les **désignations des points de connexion** d'une borne (p. ex. `a` / `b`, `a` … `d` sur la
 borne à quatre points de connexion) se saisissent dans *Propriétés › Points de connexion*
@@ -149,7 +201,7 @@ des liaisons distinctes (numéros de fils, câbles). Un connecteur peut être co
 nomme le contre-connecteur) : leurs broches de même désignation sont accouplées de la même façon, et la vérification
 signale un contre-connecteur qui n'est pas un connecteur, qui n'existe plus ou qui n'est pas couplé en retour. Les broches sont numérotées par
 connecteur lors du placement ; la fenêtre des connecteurs et le rapport *plan des
-connecteurs* listent les broches dans l'ordre du connecteur (`move_plug_pin`, `sort_plug_pins` ; une nouvelle broche prend sa place selon sa désignation) avec le côté douilles, le
+connecteurs* listent les broches dans l'ordre du connecteur (`move_plug_pin`, `move_plug_pins`, `number_plug_pins`, `sort_plug_pins` ; une nouvelle broche prend sa place selon sa désignation) avec le côté douilles, le
 côté broches et le potentiel ; les articles avec des fonctions `Plug pin` donnent le
 nombre de broches (les broches inutilisées sont listées comme réserve). La vérification
 signale les broches placées deux fois et plus de broches que les articles du connecteur
@@ -249,6 +301,8 @@ borniers de la fenêtre des borniers) crée un bornier sans bornes ; **Ajouter u
 de réserve** dans le menu d'un bornier en ajoute une à sa fin, prête à être glissée
 dans la page.
 
+**Bornes selon un modèle** (**Générer des bornes…** dans le menu d'un bornier du navigateur et dans la fenêtre des borniers ; `generate_terminals`) : les désignations de la première borne, séparées par des virgules et avec l'étage du bas en premier, et le nombre de bornes. Le premier nombre de chaque désignation est incrémenté : 1, 1+, 1-, 1PE pour cinq bornes donne 20 désignations sur cinq bornes à quatre étages. Une plage à la fin dit la même chose en une ligne (`1,1+,1-,1PE,2-5PE`, ou `1-10` pour dix bornes). Avec *Chaque désignation est une borne à part* elles se trouvent côte à côte. Une désignation avec PE est une borne de terre. Le dialogue liste ce qui est créé, et une désignation que le bornier a déjà est refusée. Les bornes sont aussitôt sur leur bornier, sur le rail, dans la nomenclature et comme bornes de réserve dans le plan de bornes, mais encore sur aucune page. Le navigateur liste chacune comme *non placée* : glissée dans une page ou placée avec `place_unplaced_function`, elle reste la même borne sur son bloc, et **Supprimer la borne** dans son menu l'enlève. La numérotation, le déplacement, le tri et le regroupement des bornes d'un bornier comprennent celles qui ne sont pas encore placées, et la fenêtre des borniers les liste là où elles se trouvent sur le rail ; page par page, elles viennent en dernier. Les ponts et les étages se règlent une fois la borne placée.
+
 *Afficher en liste* à côté de *Connecteurs* liste les côtés des broches de tous les connecteurs au lieu de l'arborescence :
 le champ au-dessus les filtre, un clic sur un en-tête trie, *Colonnes* choisit les colonnes et *Choisir la vue* prend une
 autre vue de la racine `plug_side`, avec son filtre, son tri et ses groupes. La liste et la fenêtre des connecteurs
@@ -295,6 +349,19 @@ quelle, et comme elle est `qualified_only`, le programme nomme ses variables ave
 liste, `GVL_IO.Start`. La simulation peut tourner avec TwinCAT lui-même ([Un automate
 externe](simulation.md#un-automate-externe)).
 
+*Importer la table de symboles…* reprend une liste modifiée dans l'outil d'automate : un
+fichier CSV avec un en-tête ou la table de symboles de STEP 7 (SDF). Un aperçu montre chaque
+point avec ses anciennes et nouvelles valeurs, à cocher une par une. Les lignes trouvent
+leurs points par l'adresse et apportent les noms et les commentaires, ou par le nom et
+apportent les adresses et les commentaires, pour toutes les stations ou une seule. Une
+cellule vide ne change rien. Un point absent de la liste est indiqué *Absent du fichier* et
+reste ; une ligne sans point, avec une adresse que son point ne peut pas avoir ou qui
+convient à plusieurs points est indiquée avec la raison. Les lignes cochées forment une
+seule étape à annuler.
+
+Avec plusieurs stations, chaque export d'automate demande la station : la liste contient alors
+ses points et ceux de ses stations décentralisées, tous sous les noms de la liste du projet entier.
+
 ## Marquage
 
 **Marquage** (*Liaisons › Marquage…* : texte des repères de fil, matériel par type avec
@@ -314,4 +381,18 @@ PRO, Brady, Murrplastik et Partex (points de départ – à copier et à adapter
 du programme), les schémas personnels sont enregistrés dans le projet ; celui d'une norme du projet passe avant et se copie pour être modifié (commandes
 `marking_schemes`,
 `set_marking_scheme`, `move_marking_column`, exporteurs `marking` / `marking_xlsx` avec
-`scheme`).
+`scheme`). Un schéma peut aussi montrer l'article de ce qui est repéré – l'article principal de l'appareil, l'article
+de la borne, du fil ou du câble : `PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`.
+**Fichiers d'étiquetage** : un schéma peut aussi écrire un fichier d'après ses propres textes
+(*Fichier d'étiquetage* dans le volet de repérage, export `labeling`, `set_marking_scheme`
+avec `file`) : un en-tête, une étiquette et un pied avec des paramètres pour les colonnes
+(`{Text}`, `{Enclosure}`, `{PartNumber}` …), le projet (`{project}`, `{date}`), le nombre d'étiquettes
+(`{labels}`) et la page du fichier (`{file.page}`, `{file.pages}`). Les étiquettes sont les
+repères ou les lignes d'un rapport quelconque, filtrées et triées par un schéma de rapport
+(`{Device tag}`, `{Function text}` …) ; elles se suivent l'une sous l'autre ou côte à côte,
+en pages limitées en lignes, chacune aussi souvent que voulu (`repeat` de l'export a la
+priorité). Sans texte d'étiquette, un fichier texte a les colonnes du schéma et, sans
+en-tête, sa première ligne porte les noms des colonnes si le schéma le demande. Le fichier
+est en texte ou en XML, en UTF-8, UTF-16 ou Windows-1252 ; un caractère absent du jeu arrête
+l'export et est nommé. La langue est celle de l'export (`language`). Les schémas intégrés
+*XML* et *Text, 4 x 10* sont des exemples à copier.

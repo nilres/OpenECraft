@@ -8,8 +8,8 @@ use super::checks::{item_name, CheckKind};
 use super::{part_by_number, Enclosure, Face, ItemKind};
 use crate::geom::R;
 use crate::model::Project;
-use crate::production::{holes_on, openings, Hole, Opening};
-use crate::issue::Severity;
+use crate::production::{holes_on, openings, Hole, Opening, SheetExt};
+use crate::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
 use std::collections::BTreeSet;
 
@@ -19,6 +19,14 @@ fn opening_distance(o: &Opening, q: crate::geom::P) -> f32 {
         return q.dist(o.center) - o.w / 2.0;
     }
     let l = o.local(q);
+    if !o.is_rect() {
+        // The nearest side; outside its corners the distance to the corner.
+        let c: Vec<_> = o.corners().into_iter().map(|[x, y]| crate::geom::p(x as f32, -y as f32)).collect();
+        let sides = || c.iter().enumerate().map(|(i, a)| (*a, c[(i + 1) % c.len()]));
+        let off = sides().map(|(a, b)| crate::geom::dist_to_segment(l, a, b)).fold(f32::INFINITY, f32::min);
+        let inside = crate::geom::inside_polygon(&c, l);
+        return if inside { -off } else { off };
+    }
     let dx = l.x.abs() - o.w / 2.0;
     let dy = l.y.abs() - o.h / 2.0;
     if dx > 0.0 && dy > 0.0 {
@@ -87,6 +95,24 @@ pub(super) fn missing_patterns(prj: &Project, e: &Enclosure, push: &mut impl FnM
             );
         }
     }
+}
+
+/// The check of the drilling data: the items of the cabinets whose holes or door cutouts are
+/// assumed, one issue a sheet.
+pub fn drilling_problems(prj: &Project) -> Vec<Issue> {
+    let mut v = Vec::new();
+    for e in prj.layout.enclosures.iter().filter(|e| !e.is_room()) {
+        for sheet in crate::production::sheets(e) {
+            let ids = crate::production::unsure(e, &prj.parts, sheet).assumed;
+            if ids.is_empty() {
+                continue;
+            }
+            let names: Vec<String> = ids.iter().map(|id| item_name(e, *id)).collect();
+            let issue = crate::issue!(Severity::Warning, None, "{}: no drilling data, holes or cutouts on the {} are assumed: {}", e.name, sheet.title(e), names.join(", "));
+            v.push(issue.about(std::iter::once(e.id).chain(ids)).discriminated(sheet.key(e)));
+        }
+    }
+    v
 }
 
 pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {

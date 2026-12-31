@@ -178,6 +178,64 @@ fn devices_drawn_with_symbols_of_the_project_are_calculated_alike() {
     }
 }
 
+/// The [`starter`] with a gap between contactor and relay: on the one side ends `ends.0`, on the other `ends.1`.
+fn starter_over(with: (&str, &str, &str, &str), ends: impl Fn(&mut Kit) -> [(u64, &'static str); 2]) -> Kit {
+    let mut k = starter(with.0, with.1, with.2, with.3);
+    let id = |k: &Kit, tag: &str| k.prj.pages[0].symbols.iter().find(|s| s.tag == tag).unwrap().id;
+    let (k1, f2) = (id(&k, "-K1"), id(&k, "-F2"));
+    k.prj.pages[0].wires.remove(2);
+    let [from, to] = ends(&mut k);
+    for (a, b) in [((k1, "2"), from), (to, (f2, "1"))] {
+        k.wire(a, b);
+        k.prj.pages[0].wires.last_mut().unwrap().cross_section = with.3.into();
+    }
+    k
+}
+
+/// Roadmap F08.9 and F06.10 beside symbols of the project: a motor, a breaker and an overload relay count behind a terminal
+/// drawn in two pieces and behind a bundle, whether shipped symbols or copies of them are drawn.
+#[test]
+fn copied_symbols_count_behind_pieces_and_bundles() {
+    let pieces = |k: &mut Kit| {
+        let x1 = k.sym("term", 160.0, 60.0, "-X1", "1");
+        let piece = openecraft_core::placement_ops::place(&mut k.prj, x1, 0, "term", p(160.0, 100.0), 0, false).unwrap().id;
+        k.prj.pages[0].symbols.iter_mut().filter(|s| s.tag == "-X1").for_each(|s| s.pins = vec!["1".into(), "2".into()]);
+        [(x1, "1"), (piece, "2")]
+    };
+    let bundle = |k: &mut Kit| {
+        [60.0, 100.0].map(|y| {
+            let id = k.sym("bundle_point", 160.0, y, "", "1");
+            let s = k.prj.pages[0].symbols.iter_mut().find(|s| s.id == id).unwrap();
+            s.set_bundle("B1".into());
+            s.pins = vec!["1".into()];
+            (id, "1")
+        })
+    };
+    let whole = |k: &mut Kit| {
+        let x1 = k.sym("term", 160.0, 80.0, "-X1", "1");
+        k.prj.pages[0].symbols.last_mut().unwrap().pins = vec!["1".into(), "2".into()];
+        [(x1, "1"), (x1, "2")]
+    };
+    let own = |k: Kit, keys: &[&str]| keys.iter().fold(k, |k, key| copied(k, key, true));
+    for with in [("63 A", "25 - 40 A", "4.8 A", "10 mm²"), ("35 A", "2.8 - 4 A", "3.5 A", "0.75 mm²"), ("35 A", "16 - 24 A", "20 A", "1.5 mm²")] {
+        // As behind one terminal drawn whole, and as without a bundle.
+        let (terminal, plain) = (errors(&starter_over(with, whole)), errors(&starter(with.0, with.1, with.2, with.3)));
+        assert!(!terminal.is_empty() && !plain.is_empty(), "{with:?}");
+        for (k, alike) in [
+            (starter_over(with, pieces), &terminal),
+            (own(starter_over(with, pieces), &["cb1", "ol3", "motor3", "term"]), &terminal),
+            (starter_over(with, bundle), &plain),
+            (own(starter_over(with, bundle), &["cb1", "ol3", "motor3"]), &plain),
+        ] {
+            assert_eq!(&errors(&k), alike, "{with:?}");
+            assert_eq!(motor_overloads(&k.prj, &Netlist::build(&k.prj, true)).len(), 1);
+            assert_eq!(of_unknown_kind(&k), Vec::<String>::new());
+        }
+        // One nothing tells the kind of is named there too.
+        assert_eq!(of_unknown_kind(&copied(starter_over(with, pieces), "ol3", false)), ["-F2"]);
+    }
+}
+
 #[test]
 fn wires_that_rely_on_a_relay_have_to_withstand_the_short_circuit() {
     // k²S² of 0.75 mm²: 7439 A²s, below what the breaker lets through at 10 kA.
@@ -307,6 +365,50 @@ fn conductors_in_parallel_count_together_where_they_are_alike() {
     let two = sizing(&parallel(&[("-W1", "16 mm²", 10.0), ("-W2", "16 mm²", 25.0)]));
     assert!(two.iter().any(|m| m.starts_with("-F1: not verified, conductors of 16 mm² in parallel")), "{two:?}");
     assert!(["-W1", "-W2"].iter().all(|w| two.contains(&format!("{w}: not verified, the drawing does not tell which connections it has"))), "{two:?}");
+}
+
+/// -F1 over splice -X1 to heater -E1 (10 A), with heater -E2 (12 A) over -W2 at the third point of the splice; -W1 is the
+/// wire before the splice or the one behind it. `through`: the conductor to -E1 runs through the splice in one piece.
+fn tapped(before: bool, through: bool) -> Kit {
+    let mut k = Kit::new();
+    let l1 = k.sym("pot_l1", 100.0, 20.0, "", "L1");
+    let f1 = k.sym("cb1", 100.0, 50.0, "-F1", "");
+    let x1 = k.sym("splice", 100.0, 120.0, "-X1", "");
+    let e1 = k.sym("heater", 100.0, 220.0, "-E1", "");
+    let e2 = k.sym("heater", 104.0, 220.0, "-E2", "");
+    k.wire((l1, ""), (f1, "1"));
+    if before {
+        k.core((f1, "2"), (x1, "1"), "-W1", "1");
+        k.wire((x1, "2"), (e1, "1"));
+    } else {
+        k.wire((f1, "2"), (x1, "1"));
+        k.core((x1, "2"), (e1, "1"), "-W1", "1");
+    }
+    k.core((x1, "3"), (e2, "1"), "-W2", "1");
+    for (tag, current) in [("-E1", "10 A"), ("-E2", "12 A")] {
+        k.part(tag, FnKind::Heater, "1 2", |p| (p.current, p.voltage) = (current.into(), "230 V AC".into()));
+    }
+    k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "32 A".into());
+    ["-W1", "-W2"].into_iter().for_each(|tag| k.cable(tag, "1 2 GNYE", "2.5 mm²", 40.0));
+    if through {
+        k.prj.pages[0].symbols.iter_mut().find(|s| s.id == x1).unwrap().values.insert("function.continuous_points".into(), "1:2".into());
+    }
+    k
+}
+
+/// A cable whose conductor runs through a splice feeds what is tapped there too: 22 A, not the 10 A at its end.
+#[test]
+fn a_load_tapped_at_a_splice_counts_for_the_cable_that_runs_through_it() {
+    let currents = |before: bool, through: bool| {
+        let k = tapped(before, through);
+        let drops = cable_drops(&k.prj, &openecraft_core::analysis::Analysis::build(&k.prj).connections);
+        drops.iter().map(|d| (d.cable.clone(), d.current, d.carries)).collect::<Vec<_>>()
+    };
+    let of = |first: f32, carries: bool| vec![("-W1".to_string(), Some(first), Some(carries)), ("-W2".to_string(), Some(12.0), Some(true))];
+    for through in [false, true] {
+        assert_eq!(currents(true, through), of(22.0, false), "the cable before the splice, through: {through}");
+        assert_eq!(currents(false, through), of(10.0, true), "the cable behind the splice, through: {through}");
+    }
 }
 
 #[test]

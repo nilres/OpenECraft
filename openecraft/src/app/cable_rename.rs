@@ -5,7 +5,7 @@ pub(crate) use openecraft_panes::app::cable_rename::*;
 
 impl App {
     pub(super) fn selected_cable(&self) -> Option<u64> {
-        selected(&self.session.prj, self.session.page, &self.editor.selection)
+        selected(&self.session.prj, self.session.page, &self.selected_object())
     }
 
     /// Whether a cable can be renamed: the command of the properties plugin is there.

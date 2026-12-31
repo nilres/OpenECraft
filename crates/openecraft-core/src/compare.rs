@@ -84,6 +84,11 @@ pub enum Section {
     Scripts,
     NumberingSchemes,
     ComparisonSchemes,
+    PanelLabelSchemes,
+    AddressSchemes,
+    MemberNumberings,
+    PlcNumberingSchemes,
+    MacroUpdateSchemes,
     CollectedFiles,
     Macros,
     Records,
@@ -93,7 +98,7 @@ pub enum Section {
 }
 
 impl Section {
-    const ALL: [Section; 25] = [
+    const ALL: [Section; 30] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
@@ -113,6 +118,11 @@ impl Section {
         Section::Scripts,
         Section::NumberingSchemes,
         Section::ComparisonSchemes,
+        Section::PanelLabelSchemes,
+        Section::AddressSchemes,
+        Section::MemberNumberings,
+        Section::PlcNumberingSchemes,
+        Section::MacroUpdateSchemes,
         Section::CollectedFiles,
         Section::Macros,
         Section::Records,
@@ -142,6 +152,11 @@ impl Section {
             Section::Scripts => tr("Stored scripts"),
             Section::NumberingSchemes => tr("Numbering schemes of the library items"),
             Section::ComparisonSchemes => tr("Comparison schemes"),
+            Section::PanelLabelSchemes => tr("Label schemes of the mounting layouts"),
+            Section::AddressSchemes => tr("PLC address schemes"),
+            Section::MemberNumberings => tr("Numbering schemes of terminals and pins"),
+            Section::PlcNumberingSchemes => tr("Schemes of the numbering with PLC data"),
+            Section::MacroUpdateSchemes => tr("Update schemes of macros"),
             Section::CollectedFiles => tr("Collected files"),
             Section::Macros => tr("Macros"),
             Section::Records => tr("Records of plugins"),
@@ -173,6 +188,11 @@ impl Section {
             Section::Scripts => a.scripts == b.scripts,
             Section::NumberingSchemes => a.numbering_schemes == b.numbering_schemes,
             Section::ComparisonSchemes => a.comparison_schemes == b.comparison_schemes,
+            Section::PanelLabelSchemes => a.panel_label_schemes == b.panel_label_schemes,
+            Section::AddressSchemes => a.address_schemes == b.address_schemes,
+            Section::MemberNumberings => a.member_numberings == b.member_numberings,
+            Section::PlcNumberingSchemes => a.plc_numbering_schemes == b.plc_numbering_schemes,
+            Section::MacroUpdateSchemes => a.macro_update_schemes == b.macro_update_schemes,
             Section::CollectedFiles => a.collected_files == b.collected_files,
             Section::Macros => a.component_classes == b.component_classes,
             Section::Records => a.record_kinds == b.record_kinds && a.records == b.records,
@@ -298,6 +318,11 @@ impl Section {
             Section::Scripts => to.scripts = from.scripts.clone(),
             Section::NumberingSchemes => to.numbering_schemes = from.numbering_schemes.clone(),
             Section::ComparisonSchemes => to.comparison_schemes = from.comparison_schemes.clone(),
+            Section::PanelLabelSchemes => to.panel_label_schemes = from.panel_label_schemes.clone(),
+            Section::AddressSchemes => to.address_schemes = from.address_schemes.clone(),
+            Section::MemberNumberings => to.member_numberings = from.member_numberings.clone(),
+            Section::PlcNumberingSchemes => to.plc_numbering_schemes = from.plc_numbering_schemes.clone(),
+            Section::MacroUpdateSchemes => to.macro_update_schemes = from.macro_update_schemes.clone(),
             Section::CollectedFiles => to.collected_files = from.collected_files.clone(),
             Section::Macros => to.component_classes = from.component_classes.clone(),
             Section::Records => {
@@ -649,7 +674,9 @@ impl Links {
         }
         for tag in &self.strips {
             if let Some(data) = to.strips.get_mut(tag.as_str()) {
-                data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
+                let mapped = |id| Some(self.symbols.get(&id).copied().unwrap_or(id));
+                data.links = crate::model::jumper_links::remapped(&data.links, mapped);
+                data.accessories = crate::model::strip_accessories::remapped(&data.accessories, mapped);
             }
         }
         for c in to.cables.iter_mut().filter(|c| self.cables.contains(&c.id)) {

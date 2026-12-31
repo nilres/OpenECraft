@@ -614,6 +614,12 @@ fn report_blocks_and_schemes_are_set_and_generated_in_typed_steps_that_undo() {
     assert_eq!((scheme.forms.schemes.len(), scheme.forms.schemes[0].form.rows), (1, 2));
     let again = step(&p, &scheme, "set_report_scheme", json!({ "name": "Short", "kind": "cable-connections", "form": { "rows": 3 } }), true, &[]);
     assert_eq!((again.forms.schemes.len(), again.forms.schemes[0].form.rows), (1, 3), "replaced");
+    // A negated filter: no core of -W1 is left.
+    let filter = json!({ "column": "Cable", "op": "Equals", "value": "-W1", "negated": true });
+    let others = step(&p, &scheme, "set_report_scheme", json!({ "name": "Short", "kind": "cable_connections", "form": { "filters": [filter] } }), true, &[]);
+    let others = step(&p, &others, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short" }), true, &[]);
+    let others = step(&p, &others, "generate_report_blocks", json!({ "name": "Cables" }), true, &[]);
+    assert!(pages_of(&others, "Cables").is_empty(), "a page set per cable, and the project has only that one");
     let block = step(&p, &scheme, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short", "function": "=A1" }), true, &[]);
     assert_eq!((block.report_blocks[0].scheme.as_str(), block.report_blocks[0].function.as_str()), ("Short", "A1"));
     let both = step(&p, &block, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "per_group": false }), true, &[]);
@@ -628,6 +634,20 @@ fn report_blocks_and_schemes_are_set_and_generated_in_typed_steps_that_undo() {
     assert!(none.report_blocks[0].empty_page && !block.report_blocks[0].empty_page);
     let empty = step(&p, &none, "generate_report_blocks", json!({ "name": "Cables" }), true, &[]);
     assert_eq!(pages_of(&empty, "Cables").len(), 1);
+    // Descriptions, structure and page numbers of the generated pages.
+    let pages = json!({ "name": "Cables", "description": "Cable {group}", "own_structure": true, "numbering": { "round": 100, "subpages": true } });
+    let numbered = step(&p, &block, "set_report_block", pages, true, &[]);
+    let numbered = step(&p, &numbered, "generate_report_blocks", json!({ "name": "Cables" }), true, &[]);
+    let of = pages_of(&numbered, "Cables");
+    assert_eq!(numbered.pages.iter().filter(|pg| pg.report.as_ref().is_some_and(|r| r.block == "Cables")).map(|pg| (pg.name.as_str(), pg.description.as_str())).collect::<Vec<_>>(), [("100", "Cable -W1"), ("100.1", "Cable -W1")]);
+    assert_eq!(of.len(), 2);
+    let off = step(&p, &numbered, "set_report_block", json!({ "name": "Cables", "numbering": { "on": false } }), true, &[]);
+    assert_eq!(off.report_blocks[0].numbering, None);
+    // Only the blocks of one report, and of them those whose condition is met.
+    let conditional = step(&p, &both, "set_report_block", json!({ "name": "Parts", "kind": "device_list", "per_group": false, "condition": "project.name = \"Nobody\"" }), true, &[]);
+    let lists = step(&p, &conditional, "generate_report_blocks", json!({ "kind": "device_list" }), true, &[]);
+    assert_eq!((pages_of(&lists, "Cables").len(), pages_of(&lists, "Parts").len()), (0, 0));
+    assert!(!pages_of(&lists, "Devices").is_empty());
     // Another report: its schemes are not those of the one before.
     let changed = step(&p, &block, "set_report_block", json!({ "name": "Cables", "kind": "device_list" }), true, &[]);
     assert_eq!(changed.report_blocks[0].scheme, "");
@@ -649,6 +669,8 @@ fn a_scheme_names_its_unknown_columns_and_refused_report_block_commands_change_n
         ("set_report_block", json!({ "name": "A", "kind": "nope" }), "Unknown report: nope"),
         ("set_report_block", json!({ "name": "A", "kind": "device_list", "scheme": "Nope" }), "Unknown report scheme: Nope"),
         ("set_report_block", json!({ "name": "A", "kind": "device_list", "section": "Q" }), "Q"),
+        ("set_report_block", json!({ "name": "A", "kind": "device_list", "numbering": { "step": 2 } }), "Invalid page numbering"),
+        ("set_report_block", json!({ "name": "A", "kind": "device_list", "condition": "nothing_known = 1" }), "nothing_known"),
         ("generate_report_blocks", json!({ "name": "Nope" }), "No report block named Nope"),
     ] {
         let e = refused(&p, &prj, name, args);
@@ -889,4 +911,19 @@ fn detaching_the_pages_of_a_frozen_block_is_one_step() {
     let free = step(&p, &frozen, "detach_report_pages", json!({ "name": "List" }), true, &[]);
     assert!(pages_of(&free, "List").is_empty());
     assert_eq!(free.pages.len(), frozen.pages.len());
+}
+
+#[test]
+fn the_standard_form_of_a_report_is_set_and_reset_in_typed_steps() {
+    let (p, prj) = setup();
+    let kind = openecraft_core::model::ReportId::from(openecraft_core::model::ReportKind::DeviceList);
+    let form = json!({ "title": "Devices", "headings": [device_list_headers(&prj)[1]] });
+    let set = step(&p, &prj, "set_report_form", json!({ "kind": "device_list", "form": form }), true, &[]);
+    assert_eq!((set.forms.reports[&kind].title.as_str(), set.forms.reports[&kind].headings.len()), ("Devices", 1));
+    let reset = step(&p, &set, "set_report_form", json!({ "kind": "device_list" }), true, &[]);
+    assert!(!reset.forms.reports.contains_key(&kind));
+    let command = p.command("set_report_form").unwrap();
+    let mut copy = prj.clone();
+    assert!(p.run(command, &mut copy, json!({ "kind": "rockets" }).as_object().unwrap()).is_err());
+    assert!(p.run(command, &mut copy, json!({ "kind": "device_list", "form": { "headings": 3 } }).as_object().unwrap()).is_err());
 }

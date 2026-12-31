@@ -326,6 +326,10 @@ pub struct CheckSettings {
     /// What programs may change here. Builds without it drop it, and what is below, when they save.
     #[serde(skip_serializing_if = "AgentPolicy::is_default")]
     pub agents: AgentPolicy,
+    /// Only a person says whether a wired wire is correct or wrong (`openecraft_core::wiring::set_check`); else programs
+    /// and AI agents may too, under their own name. Only a person changes it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub person_checks_wiring: bool,
     /// What programs changed here, oldest first.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub agent_changes: Vec<AgentChange>,
@@ -353,7 +357,7 @@ pub struct UnknownValue {
 
 impl CheckSettings {
     pub fn is_default(&self) -> bool {
-        self.disabled.is_empty() && self.levels.is_empty() && self.scheme_id.is_empty() && self.scheme_name.is_empty() && self.schemes.is_empty() && self.accepted.is_empty() && !self.reopen_changed && self.agents.is_default() && self.agent_changes.is_empty() && self.suggestions.is_empty() && self.unknown_values.is_empty()
+        self.disabled.is_empty() && self.levels.is_empty() && self.scheme_id.is_empty() && self.scheme_name.is_empty() && self.schemes.is_empty() && self.accepted.is_empty() && !self.reopen_changed && self.agents.is_default() && !self.person_checks_wiring && self.agent_changes.is_empty() && self.suggestions.is_empty() && self.unknown_values.is_empty()
     }
 
     /// The acceptance stored for the finding of the key `id` or the key `former` it had before

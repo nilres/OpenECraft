@@ -53,6 +53,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("inside_max", Kind::Num, tr_const!("Highest inside temperature in °C")),
             optional("inside_min", Kind::Num, tr_const!("Lowest inside temperature in °C")),
             optional("extra_loss", Kind::Num, tr_const!("Additional power loss in W")),
+            optional("simultaneity", Kind::Num, tr_const!("Share of the power loss its devices give off at the same time, 0.01 to 1 (1: all of them are switched on); a device can have its own in the property device.simultaneity_factor")),
             optional("altitude", Kind::Num, tr_const!("Altitude of the site in m")),
             optional("sealed", Kind::Bool, tr_const!("Keep the degree of protection: heat exchanger or cooling unit instead of filter fans")),
             optional("humidity", Kind::Num, tr_const!("Relative humidity of the ambient air in % (0: no condensation check)")),
@@ -112,6 +113,9 @@ fn enclosure_climate(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
             num_in(a, "humidity", 0.0, 100.0)?;
             num_in(a, "extra_loss", 0.0, NO_MAX)?;
+            if let Some(v) = num_in(a, "simultaneity", 0.01, 1.0)? {
+                c.simultaneity = v;
+            }
             if let Some(n) = int_in(a, "partitions", 0, 3)? {
                 c.partitions = n as u8;
             }
@@ -161,6 +165,9 @@ fn enclosure_climate(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                     "open_assembly": r.open,
                     "surface_m2": r.surface,
                     "power_loss_w": r.loss,
+                    "simultaneity": c.simultaneity,
+                    "power_loss_all_on_w": r.whole_loss,
+                    "invalid_simultaneity": r.bad_factors.iter().map(|(tag, value)| json!({ "device": tag, "value": value })).collect::<Vec<_>>(),
                     "inside_without_cooling": r.inside,
                     "altitude_m": c.altitude,
                     "sealed": c.sealed,

@@ -1,0 +1,1 @@
+- **Tree of the macro boxes:** the list of the placed macros in the *Macros* pane groups them by macro or by page, with the number of boxes at each level, and shows those of one state only (current, changed in the library, not in the library).

@@ -1,0 +1,1 @@
+- **Marks on faulty pages and devices:** the *Pages* and *Devices* panes mark what has open errors or warnings of the project check with a coloured `!`; the pointer over it shows how many ([#1956](https://github.com/nilres/OpenECraft/issues/1956)).

@@ -1,0 +1,1 @@
+- **A step on several cables:** *All cables shown* in the cable navigator reassigns the cores, collects connections or connects free cores to terminals on every cable of the list, in one undo step; a cable it cannot be done on is left out and named. On the command line and over MCP: `run_on_cables` (#2352).

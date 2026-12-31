@@ -1,0 +1,1 @@
+- **Functions from a numbering pattern:** *Generate functions…* in the context menu of a device makes its functions from the connection points of the first one, e.g. 13, 14, 23-44 for four contacts, with a list before and without duplicates. They are placed from the Unplaced pane later. On the command line and MCP: `generate_functions`.

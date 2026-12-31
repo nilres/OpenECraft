@@ -1,7 +1,7 @@
 //! Table commands: devices, connections, terminals, cables, plug pins, PLC points, pages and parts as rows to read and change in bulk,
 //! and the CSV round trip.
 
-use crate::params::{optional, param, Args, Kind, Param};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::common::page_index;
 use super::{add_ctx_commands, info, CtxSpec};
@@ -26,6 +26,10 @@ impl Plugin for Tables {
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
+
+const FIND_MODE: Param = optional_values("mode", tr_const!("How the text is read: text (default), wildcard (* any characters but blanks, ? one; begins and ends at a word, e.g. M1*) or regex (a regular expression; $1 in a replacement is its first group)"), &search::Mode::KEYS);
+const FIND_PAGES: Param = optional("pages", Kind::Str, tr_const!("Only on these pages, comma-separated (default: all)"));
+const FIND_STRUCTURE: Param = optional("structure", Kind::Str, tr_const!("Only in this structure node, e.g. =A1+L1: devices, terminals and cables by their tag, the rest by its page"));
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
@@ -53,6 +57,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_nets(c.project(), a),
     },
     CtxSpec {
+        name: "track_connection",
+        help: tr_const!("Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too"),
+        params: &[
+            param("wire", Kind::Int, tr_const!("Id of the wire")),
+            optional("extent", Kind::Str, tr_const!("net, signal or potential (default)")),
+        ],
+        run: |c, a| track_connection(c.project(), a),
+    },
+    CtxSpec {
         name: "find_shorts",
         help: tr_const!("Finds what joins potentials in the wiring (the check reports \"Short circuit between potentials\"): the wires, symbols and jumpers without which the potentials are apart. With together false each of them joins the potentials alone; with together true there are several ways and all of them have to go"),
         params: &[],
@@ -65,9 +78,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("text", Kind::Str, tr_const!("Text to find (not needed with compare)")),
             optional("case_sensitive", Kind::Bool, tr_const!("Match case")),
             optional("whole_word", Kind::Bool, tr_const!("Whole words only")),
-            optional("kinds", Kind::Str, tr_const!("Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property")),
+            optional("kinds", Kind::Str, tr_const!("Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro")),
             optional("property", Kind::Str, tr_const!("Only the values of this property, by key or name")),
             optional("compare", Kind::Str, tr_const!("With property: operator and value in a unit of the property instead of the text, e.g. \"> 2 kW\"")),
+            FIND_MODE,
+            FIND_PAGES,
+            FIND_STRUCTURE,
             optional("switched_off", Kind::Bool, tr_const!("Also what inactive project options switch off; these hits name their option")),
         ],
         run: |c, a| find(c.project(), a),
@@ -81,6 +97,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("case_sensitive", Kind::Bool, tr_const!("Match case")),
             optional("whole_word", Kind::Bool, tr_const!("Whole words only")),
             optional("kinds", Kind::Str, tr_const!("Only these kinds, separated by commas: page, function_text, text, description")),
+            FIND_MODE,
+            FIND_PAGES,
+            FIND_STRUCTURE,
+            optional("hits", Kind::Str, tr_const!("Only these hits: their keys as find gives them, comma-separated")),
         ],
         run: replace_text,
     },
@@ -112,9 +132,9 @@ fn list_connections(prj: &Project, _: &Args) -> Result<Value, String> {
     let endpoint = |pin: openecraft_core::netlist::PinRef| {
         json!({"symbol":prj.pages[pin.page].symbols[pin.sym].id,"pin":pin.pin})
     };
-    Ok(Value::Array(openecraft_core::netlist::connections(prj, &potentials, &open).iter().map(|c| {
+    Ok(Value::Array(openecraft_core::netlist::connections_as_drawn(prj, &openecraft_core::netlist::connections(prj, &potentials, &open)).iter().map(|c| {
         json!({"key":c.key.to_string(),"from":endpoint(c.a),"to":endpoint(c.b),"potential":c.potential,"number":c.number,
-               "color":c.color,"cross_section":c.cross_section,"wire_type":c.wire_type,"cable":c.cable,"core":c.core,"route_traced":c.route_traced,"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
+               "color":c.color,"color_name":openecraft_core::potentials::Palette::of(prj).name(&c.color),"cross_section":c.cross_section,"wire_type":c.wire_type,"part":c.part,"length":c.length,"description":c.description,"feedthroughs":c.feedthroughs,"pair":prj.cable(&c.cable).map_or("", |cable| cable.pair_of(&c.core)),"pair_asked":openecraft_core::core_rules::pair_asked(prj,c),"signal":openecraft_core::potentials::signal_name(prj,&c.potential),"cable":c.cable,"core":c.core,"route_traced":c.route_traced,"kind":c.kind(),"administration":c.administration(),"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
     }).collect()))
 }
 
@@ -139,8 +159,28 @@ fn trace_wire_routes(prj:&Project,a:&Args)->Result<Value,String> {
     }).collect::<Result<Vec<_>,_>>().map(Value::Array)
 }
 
+fn track_connection(prj: &Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::potentials::{track, Extent};
+    let extent = match a.str("extent") {
+        None => Extent::Potential,
+        Some(s) => Extent::from_code(s).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown extent {}: net, signal or potential", s)))?,
+    };
+    let id = a.int("wire").unwrap_or_default() as u64;
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let found = track(prj, &openecraft_core::netlist::as_drawn(prj, &nl), &open, id, extent).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", id)))?;
+    let pages: Vec<Value> = found.wires.chunk_by(|x, y| x.0 == y.0)
+        .map(|w| json!({ "page": openecraft_core::structure::page_full_name(&prj.pages[w[0].0]), "wires": w.iter().map(|w| w.1).collect::<Vec<_>>() }))
+        .collect();
+    let mut points: Vec<String> = found.pins.iter().map(|&q| openecraft_core::netlist::pin_designation(prj, q)).collect();
+    points.sort_by(|x, y| openecraft_core::model::natural_cmp(x, y));
+    points.dedup();
+    Ok(json!({ "extent": extent.code(), "potential": found.potential, "signal": found.signal, "pages": pages, "points": points }))
+}
+
 fn list_nets(prj: &Project, a: &Args) -> Result<Value, String> {
-    let netlist = Netlist::build(prj, a.value("bridge_terminals").and_then(Value::as_bool).unwrap_or(true));
+    let bridged = a.value("bridge_terminals").and_then(Value::as_bool).unwrap_or(true);
+    let netlist = Netlist::build(prj, bridged);
+    let netlist = if bridged { openecraft_core::netlist::as_drawn(prj, &netlist) } else { std::borrow::Cow::Borrowed(&netlist) };
     let on_page: Option<BTreeSet<usize>> = match a.str("page") {
         Some(name) => {
             let ids: BTreeSet<u64> = prj.pages[page_index(prj, name)?].symbols.iter().map(|s| s.id).collect();
@@ -229,7 +269,7 @@ fn table_replace(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn query(a: &Args) -> Result<Query, String> {
+fn query(prj: &Project, a: &Args) -> Result<Query, String> {
     let mut kinds = Vec::new();
     for code in crate::builtin::common::words(a.str("kinds").unwrap_or_default()) {
         kinds.push(search::Kind::from_code(code).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown kind: {}", code)))?);
@@ -243,26 +283,43 @@ fn query(a: &Args) -> Result<Query, String> {
     if compare.is_empty() && text.is_empty() {
         return Err(tr_fmt!("Missing parameter: {}", if a.value("find").is_some() { "find" } else { "text" }));
     }
-    Ok(Query { text: text.to_string(), case_sensitive: a.flag("case_sensitive"), whole_word: a.flag("whole_word"), kinds, property, compare })
+    let pages = super::devices::page_list(prj, a.str("pages"))?.into_iter().map(|i| prj.pages[i].id).collect();
+    Ok(Query {
+        text: text.to_string(),
+        mode: a.str("mode").and_then(search::Mode::from_key).unwrap_or_default(),
+        case_sensitive: a.flag("case_sensitive"),
+        whole_word: a.flag("whole_word"),
+        kinds,
+        property,
+        compare,
+        pages,
+        structure: a.str("structure").unwrap_or_default().trim().to_string(),
+    })
 }
 
 fn find(prj: &Project, a: &Args) -> Result<Value, String> {
-    let q = query(a)?;
-    search::check(prj, &q)?;
-    let mut hits = search::find(prj, &q);
-    let off = if a.flag("switched_off") { search::find_switched_off(prj, &q) } else { Vec::new() };
+    let q = query(prj, a)?;
+    let mut hits = search::find(prj, &q)?;
+    let off = if a.flag("switched_off") { search::find_switched_off(prj, &q)? } else { Vec::new() };
     // The data of a device that is on switched-off content alone: the hit with the place says more.
     hits.retain(|h| h.page.is_some() || !off.iter().any(|o| o.kind == h.kind && o.text == h.text));
     let id = |item: u64| Some(item).filter(|i| *i != 0);
-    let shown = hits.into_iter().map(|h| json!({ "kind": h.kind.code(), "page": h.page.map(|p| prj.pages[p].name.clone()), "id": id(h.item), "text": h.text }));
+    let shown = hits.into_iter().map(|h| json!({ "kind": h.kind.code(), "page": h.page.map(|p| prj.pages[p].name.clone()), "id": id(h.item), "text": h.text, "key": Some(h.key).filter(|k| !k.is_empty()) }));
     Ok(Value::Array(shown.chain(off.into_iter().map(|h| json!({ "kind": h.kind.code(), "page": h.page, "id": id(h.item), "text": h.text, "option": h.option }))).collect()))
 }
 
 fn replace_text(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let q = query(a)?;
-        let n = search::replace(prj, &q, a.req("replace"));
-        Ok(json!({ "changed": n }))
+        let q = query(prj, a)?;
+        let Some(hits) = a.str("hits") else {
+            return Ok(json!({ "changed": search::replace(prj, &q, a.req("replace"))? }));
+        };
+        let chosen: BTreeSet<String> = hits.split(',').map(str::trim).filter(|k| !k.is_empty()).map(String::from).collect();
+        let known: BTreeSet<String> = search::find(prj, &q)?.into_iter().map(|h| h.key).filter(|k| !k.is_empty()).collect();
+        if let Some(key) = chosen.iter().find(|k| !known.contains(*k)) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No hit {}", key)));
+        }
+        Ok(json!({ "changed": search::replace_chosen(prj, &q, a.req("replace"), &chosen)? }))
     })
 }
 

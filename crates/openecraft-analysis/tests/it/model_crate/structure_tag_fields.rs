@@ -21,6 +21,7 @@ const NOT_VISITED: &[(&str, &str)] = &[
     ("ObjectName.name", "the own part of a tag in the store form only: rows made when a project is written, never in memory"),
     ("ObjectName.verbatim", "a tag in the store form only: rows made when a project is written, never in memory"),
     ("Rowless.devices", "tags of ids without a row, made while a file is read and never kept"),
+    ("WiringRule.first", "patterns of tags with `*`; the check of the wiring order names a net no device fits any more"),
     ("PlcCard.device", "description of the module, not a device tag"),
     ("Print.device", "the place of a device in the box of a generated page, a number as text"),
     ("Print.cable", "the place of a cable in the box of a generated page, a number as text"),
@@ -38,6 +39,8 @@ const NOT_VISITED: &[(&str, &str)] = &[
     ("Bond.a", "bonding point by name (earth terminal, enclosure, outline, carrier), not a device"),
     ("Bond.b", "bonding point by name (earth terminal, enclosure, outline, carrier), not a device"),
     ("PlannedDevice.tag", "tag within the structure of a planned segment, not a device of the project (roadmap 2.2a PR 4)"),
+    ("DeviceTags.member_scheme", "name of a numbering scheme of the library (roadmap F08.13), not a device tag"),
+    ("ExternalReferences.name", "the tag a function had when its subproject was taken out; one that has another now no longer shows these references"),
 ];
 
 /// The fields [`visit`] reaches that the guard test looks for by name.

@@ -1,0 +1,1 @@
+- **Saved searches:** *Saved searches* in *Find* keeps a search under a name with everything set for it: text, wildcards or regular expression, case, kinds, structure and *Only the current page*. One click runs it again, in every project and after a restart.

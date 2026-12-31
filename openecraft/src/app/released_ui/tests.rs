@@ -54,7 +54,7 @@ fn renaming_a_level_of_released_pages_offers_the_next_revision_and_one_undo_take
     app.replace_project(prj, None);
     let (aspect, old) = used_level(&app.session.prj);
     let before = app.session.prj.clone();
-    app.rename_level(&ctx, aspect, old.clone(), "ZZ9".into());
+    app.structure_action(&ctx, crate::app::structure_ui::Action::Edit(crate::app::structure_ui::Step::Rename(aspect, old.clone(), "ZZ9".into(), false)));
     assert!(app.released.is_some(), "no prompt");
     assert_eq!(app.session.prj, before);
     // Yes: the next revision takes the rename, as one undo step.

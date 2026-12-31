@@ -152,6 +152,22 @@ fn a_macro_with_the_older_key_of_a_dxf_symbol_places_the_repaired_one() {
 }
 
 #[test]
+fn the_same_type_is_the_symbol_definition_the_form_of_a_shape_or_the_kind() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.symbols = [(1, "no"), (2, "nc"), (3, "no")].map(|(id, sym)| SymbolInst { id, sym: sym.into(), tag: format!("-K{id}"), ..Default::default() }).to_vec();
+    for id in [10, 11] {
+        pg.wires.push(Wire { id, a: crate::geom::p(0., id as f32), b: crate::geom::p(50., id as f32), ..Default::default() });
+    }
+    pg.texts = vec![TextItem { id: 20, text: "a".into(), ..Default::default() }];
+    let of = |sel: &[u64]| same_type(&prj.pages[0], &sel.iter().copied().collect()).into_iter().collect::<Vec<_>>();
+    assert_eq!(of(&[1]), [1, 3]);
+    assert_eq!(of(&[2, 10]), [2, 10, 11]);
+    assert_eq!(of(&[20]), [20]);
+    assert!(of(&[]).is_empty());
+}
+
+#[test]
 fn the_offered_replacements_have_no_more_points_and_none_is_retired() {
     use crate::symlib::{UserPin, UserSymbol};
     let mut prj = Project::default();
@@ -251,9 +267,16 @@ fn a_copied_device_takes_the_devices_nested_in_it_along() {
     let mut prj = nested_devices();
     // Data of the nested device comes to its copy.
     prj.devices.entry("-A1-K1".into()).or_default().description = "Pump".into();
+    prj.sync_device_ids();
+    crate::properties::set(&mut prj, &crate::properties::Object::Device("-A1-K1".into()), "device.rated_power", "5.5 kW").unwrap();
+    let (power, id) = (prj.device_own("-A1-K1", "device.rated_power").map(|v| v.into_owned()), prj.device_id("-A1-K1"));
+    assert!(power.is_some() && id.is_some());
     let first = prj.pages[0].symbols.clone();
     assert_eq!(tags_of_copy(&mut prj, &[]), ["-A2", "-A2-K1", "-A2-K1", "-A2-X1"]);
     assert_eq!(prj.devices["-A2-K1"].description, "Pump");
+    assert_eq!(prj.device_own("-A2-K1", "device.rated_power"), prj.device_own("-A1-K1", "device.rated_power"));
+    assert_eq!((prj.device_own("-A1-K1", "device.rated_power").as_deref(), prj.device_id("-A1-K1")), (power.as_deref(), id));
+    assert!(prj.device_id("-A2-K1").is_some_and(|new| Some(new) != id));
     assert_eq!(prj.pages[0].symbols[..4], first[..], "the copied ones stay as they are");
 
     // A number whose nested devices are there already is left out.

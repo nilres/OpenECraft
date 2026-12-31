@@ -59,18 +59,15 @@ Block ball valves	Блочные шаровые краны
 Body	Каркас
 Brake motor	Двигатель с тормозом
 Built into the part	Встроено в изделие
-Built-in	Встроенная
 Bundled catalogs	Поставляемые каталоги
 Bunker	Бункер
 Busbar cover	Защитная крышка сборных шин
-Busbars	Сборные шины
 C horizontal rails	Горизонтальные C-профили
 CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (с именами столбцов экспорта), JSON, BMEcat или EPLAN XML. Изделия с тем же номером заменяются; их файлы сохраняются.
 Cable / tubing clamp	Крепление кабелей / шлангов
 Cable / tubing protection	Защита кабелей / шлангов
 Cable / tubing tie	Стяжка для кабелей / шлангов
 Cable clamp rails	Рейки для крепления кабелей
-Cable ducts	Кабельные каналы
 Capacitors	Конденсаторы
 Catalog {} exists already. Change it?	Каталог {} уже существует. Изменить его?
 Catalogs	Каталоги
@@ -282,7 +279,6 @@ Measurement system	Измерительное устройство
 Measuring connection points	Точки подключения измерений
 Measuring couplings	Измерительные муфты
 Measuring instruments, test devices	Измерительные приборы, испытательное оборудование
-Mechanics	Механика
 Members	Участники
 Metering hopper	Дозатор
 Miscellaneous	Разное
@@ -362,7 +358,6 @@ PV rail connector	Соединитель реек для ФЭМ
 Part (source)	Изделие (источник)
 Part (target)	Изделие (цель)
 Part files (documents, images, models, macros)	Файлы изделия (документы, изображения, модели, макросы)
-Part {} exists already	Изделие {} уже существует
 Part {} not found	Артикул {} не найден
 Parts import failed: {}	Ошибка импорта изделий: {}
 Parts per catalog	Изделия по каталогам

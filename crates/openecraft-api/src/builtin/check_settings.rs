@@ -89,6 +89,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_policy,
     },
     CtxSpec {
+        name: "set_wiring_check_policy",
+        help: tr_const!("Sets whether programs and AI agents may say that a wired wire is correct or wrong (check_wire); they are recorded under their own name. Only a person sets it"),
+        params: &[param("agents", Kind::Bool, tr_const!("true: programs and AI agents may check too (default); false: only a person"))],
+        run: |ctx, a| {
+            ctx.edit(|prj| {
+                prj.check_settings.person_checks_wiring = !a.flag("agents");
+                show(prj, a)
+            })
+        },
+    },
+    CtxSpec {
         name: "suggest_check_change",
         help: tr_const!("Suggests a change of the check settings or the acceptance of a message, which a person confirms in the check settings: for what a program may not do itself"),
         params: &[
@@ -203,6 +214,7 @@ fn show(prj: &Project, _: &Args) -> Result<Value, String> {
         "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date, "content": a.content })).collect::<Vec<_>>(),
         "reopen_changed": s.reopen_changed,
         "agents": s.agents.key(),
+        "agents_check_wiring": !s.person_checks_wiring,
         "agent_changes": s.agent_changes,
         "suggestions": s.suggestions,
         "limits": {

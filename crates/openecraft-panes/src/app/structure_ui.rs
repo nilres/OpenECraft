@@ -6,12 +6,17 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_i18n::{tr, tr_fmt};
+use super::structure_bulk_ui::{bulk_section, BulkUi};
 use super::{edit_copy, plugins_ui};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::letter_codes::{self, LetterScheme};
 use openecraft_core::page_tree::{self, Level};
+use openecraft_core::model::structure::SubpageStyle;
+use openecraft_core::structure_edit::{self, Edit};
+use openecraft_core::structure_file;
+use openecraft_core::structure::schemes::{DeviceKind, Naming};
 use openecraft_core::structure::{self, Aspect, PageAspectKind, PageNumbers, Structures, PAGE_ASPECTS, TEMPLATES};
 use egui::RichText;
 use serde_json::json;
@@ -26,6 +31,15 @@ pub struct StructureUi {
     pub new_description: String,
     /// Identifier being renamed and the new name.
     pub renaming: Option<(Aspect, String, String)>,
+    /// The rename leaves the levels below the identifier as they are.
+    pub rename_alone: bool,
+    /// Find and replace, upper case and pasted rows.
+    pub bulk: BulkUi,
+    /// The project window the pane shows.
+    pub project: u32,
+    /// The identifiers as the pane first showed them, by the project window and the ids of their rows
+    /// ([`StructureUi::original`]).
+    pub originals: HashMap<(u32, u64), String>,
     /// Identifiers whose levels below are hidden.
     pub collapsed: BTreeSet<(Aspect, String)>,
     /// Code of a page aspect being renamed and the new name.
@@ -47,6 +61,10 @@ impl Default for StructureUi {
             new_id: String::new(),
             new_description: String::new(),
             renaming: None,
+            rename_alone: false,
+            bulk: BulkUi::default(),
+            project: 0,
+            originals: HashMap::new(),
             collapsed: BTreeSet::new(),
             renaming_code: None,
             new_code: String::new(),
@@ -54,6 +72,26 @@ impl Default for StructureUi {
             letter_code: None,
             letter_filter: String::new(),
         }
+    }
+}
+
+impl StructureUi {
+    /// Remembers the identifiers the pane has not shown yet: a rename keeps the id of the row.
+    pub fn remember(&mut self, structures: &Structures) {
+        for s in structures.segments.iter().filter(|s| s.id > 0) {
+            self.originals.entry((self.project, s.id)).or_insert_with(|| s.identifier.clone());
+        }
+    }
+
+    /// Forgets the identifiers of a window that shows another project now.
+    pub fn forget_project(&mut self, project: u32) {
+        self.originals.retain(|(p, _), _| *p != project);
+    }
+
+    /// The identifier a renamed row had when the pane first showed it; none: it has it still.
+    pub fn original(&self, structures: &Structures, aspect: Aspect, id: &str) -> Option<String> {
+        let row = structures.segment(aspect, id)?;
+        self.originals.get(&(self.project, row.id)).filter(|o| *o != id).map(|o| aspect.format(o))
     }
 }
 
@@ -77,14 +115,22 @@ pub enum Step {
     Aspects(Vec<Aspect>),
     /// Switches a page aspect on or off (off removes its codes).
     PageAspect(&'static PageAspectKind, bool),
+    /// The keys of the aspects and page aspects that only describe a page.
+    Describing(Vec<&'static str>),
+    /// What an aspect does for the devices of a kind.
+    DeviceScheme(DeviceKind, Aspect, Naming),
     /// Defines an identifier with the description, or gives a defined one the description.
     Define(Aspect, String, String),
     /// Removes the definition of an identifier.
     Remove(Aspect, String),
     /// Moves an identifier before another one of its level (None: to its end).
     Move(Aspect, String, Option<String>),
-    /// Renames an identifier and the levels below it in the whole project.
-    Rename(Aspect, String, String),
+    /// Renames an identifier in the whole project, with the levels below it or (true) alone.
+    Rename(Aspect, String, String, bool),
+    /// Changes many identifiers of an aspect (none: of all), joining those that get the same text when allowed.
+    Bulk(Option<Aspect>, Edit, bool),
+    /// Defines the identifiers of rows copied from a spreadsheet.
+    Paste(Aspect, String),
     /// Chooses the letter codes (none: the letters of the symbols).
     Letters(Option<LetterScheme>),
     /// Renames the devices whose letters do not fit the scheme.
@@ -103,6 +149,10 @@ pub enum Step {
     PageTree(Vec<Level>),
     /// What page numbers count in.
     PageNumbers(PageNumbers),
+    /// How sub-pages are named; those there are are renamed.
+    Subpages(SubpageStyle),
+    /// The characters page names are printed with at least.
+    PageNameLength(u8),
     /// A new work area with a free name.
     AddWorkArea,
     /// Deletes the work area of the row and the name.
@@ -126,6 +176,11 @@ pub fn open_structures(session: &mut Session, after: Structures) -> Result<(), S
     // Made from the project's own field: the op fits.
     let op = TypedOp::set_field(FieldValue::structures(session.prj.structures.clone()), FieldValue::structures(after));
     session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// Renames a level with the levels below it or alone.
+pub fn rename(prj: &mut openecraft_core::model::Project, aspect: Aspect, old: &str, new: &str, alone: bool) -> Result<usize, String> {
+    if alone { structure_edit::rename_alone(prj, aspect, old, new) } else { openecraft_core::ops::rename_level(prj, aspect, old, new) }
 }
 
 /// Runs the click `step` as one undo step; gives the message to show, if any. A step refused (a rename onto
@@ -164,15 +219,48 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
             let keys: Vec<&str> = s.aspects.iter().map(|a| a.key()).chain(pages.map(|k| k.key)).collect();
             set_aspects(session, plugins, keys)
         }
+        Step::Describing(keys) => {
+            let args = json!({ "aspects": session.prj.structures.aspect_keys().join(","), "describing": keys.join(",") });
+            plugins_ui::run_named(session, plugins, "set_structure_aspects", args).map(|_| None)
+        }
+        Step::DeviceScheme(kind, aspect, naming) => {
+            let mut scheme = session.prj.structures.device_schemes.get(&kind).cloned().unwrap_or_default();
+            scheme.set(aspect, naming);
+            let keys = |list: &[Aspect]| list.iter().map(|a| a.key()).collect::<Vec<_>>().join(",");
+            let args = json!({ "kind": kind.key(), "describing": keys(&scheme.describing), "unavailable": keys(&scheme.unavailable) });
+            let answer = plugins_ui::run_named(session, plugins, "set_device_scheme", args)?;
+            let count = |key: &str| answer[key].as_array().map_or(0, Vec::len);
+            Ok(match (count("renamed"), count("lost_values")) {
+                (0, _) => None,
+                (n, 0) => Some(tr_fmt!("Devices renamed: {}", n)),
+                (n, lost) => Some(tr_fmt!("Devices renamed: {}. With an identifier of their own, not that of their place: {}", n, lost)),
+            })
+        }
         Step::Define(aspect, id, description) => plugins_ui::run_named(session, plugins, "define_structure", json!({ "aspect": aspect.key(), "id": id, "description": description })).map(|_| None),
         Step::Remove(aspect, id) => plugins_ui::run_named(session, plugins, "remove_structure", json!({ "aspect": aspect.key(), "id": id })).map(|_| None),
         Step::Move(aspect, id, before) => plugins_ui::run_named(session, plugins, "move_structure", plugins_ui::move_args(json!({ "aspect": aspect.key(), "id": id }), before)).map(|_| None),
-        Step::Rename(aspect, old, new) => {
+        Step::Rename(aspect, old, new, alone) => {
             edit_copy(session, "rename_structure", |prj| {
-                n = openecraft_core::ops::rename_level(prj, aspect, &old, &new)?;
+                n = rename(prj, aspect, &old, &new, alone)?;
                 Ok(())
             })?;
             Ok(Some(tr_fmt!("{} renamed: {} pages and devices", aspect.format(&old), n)))
+        }
+        Step::Bulk(aspect, edit, merge) => {
+            let changes = structure_edit::plan(&session.prj, aspect, &edit);
+            let change = |prj: &mut openecraft_core::model::Project| {
+                n = structure_edit::apply(prj, &changes, merge)?;
+                Ok(())
+            };
+            match edit {
+                Edit::Replace { .. } => edit_copy(session, "replace_in_structure", change)?,
+                Edit::UpperCase => edit_copy(session, "upper_case_structure", change)?,
+            }
+            Ok(Some(tr_fmt!("{} identifiers changed, on {} pages and devices", changes.len(), n)))
+        }
+        Step::Paste(aspect, rows) => {
+            let answer = plugins_ui::run_named(session, plugins, "paste_structure", json!({ "aspect": aspect.key(), "rows": rows }))?;
+            Ok(Some(tr_fmt!("{} structure identifiers added", answer["new"].as_u64().unwrap_or(0))))
         }
         Step::Letters(scheme) => edit_copy(session, "set_letter_codes", |prj| {
             prj.structures.letters = scheme.as_ref().map(letter_codes::stored);
@@ -209,17 +297,26 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
             };
             plugins_ui::run_named(session, plugins, "set_page_tree", json!({ "numbers": numbers })).map(|_| None)
         }
+        Step::Subpages(style) => {
+            let answer = plugins_ui::run_named(session, plugins, "set_subpages", json!({ "style": style.key() }))?;
+            Ok(answer["renamed"].as_u64().filter(|n| *n > 0).map(|n| tr_fmt!("{} pages renamed", n)))
+        }
+        Step::PageNameLength(length) => plugins_ui::run_named(session, plugins, "set_page_name_length", json!({ "length": length })).map(|_| None),
         Step::AddWorkArea => {
             let s = &session.prj.structures;
             let name = (1..).map(|n| tr_fmt!("Work area {}", n)).find(|n| s.work_area(n).is_none()).unwrap_or_default();
             plugins_ui::run_named(session, plugins, "set_work_area", json!({ "name": name })).map(|_| None)
         }
         Step::MergeTemplate(file) => {
+            let mut done = structure_file::Merged::default();
             edit_copy(session, "apply_structure_template", |prj| {
-                n = prj.structures.merge(&file);
+                done = structure_file::merge(prj, &file)?;
                 Ok(())
             })?;
-            Ok(Some(tr_fmt!("{} structure identifiers added", n)))
+            if done.pages + done.devices.len() > 0 {
+                return Ok(Some(tr_fmt!("{} structure identifiers added, {} pages and {} devices renamed", done.added, done.pages, done.devices.len())));
+            }
+            Ok(Some(tr_fmt!("{} structure identifiers added", done.added)))
         }
         // Not the command delete_work_area: it deletes every work area of the name, and old files may repeat names.
         Step::DeleteWorkArea(i, name) => edit_copy(session, "delete_work_area", |prj| {
@@ -367,7 +464,7 @@ pub fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut Struc
 }
 
 /// The levels of the page tree, what page numbers count in and the sorting.
-pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, action: &mut Option<Action>) {
+pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, subpages: SubpageStyle, action: &mut Option<Action>) {
     ui.label(RichText::new(tr("Page tree")).strong());
     ui.weak(tr("The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation."));
     let mut levels = page_tree::levels(structures);
@@ -429,6 +526,40 @@ pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, action: &m
             *action = Some(Action::SortPages);
         }
     });
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Sub-pages"));
+        let mut style = subpages;
+        egui::ComboBox::from_id_salt("subpage_style")
+            .selected_text(style.title())
+            .show_ui(ui, |ui| {
+                for s in SubpageStyle::ALL {
+                    ui.selectable_value(&mut style, s, s.title());
+                }
+            })
+            .response
+            .on_hover_text(tr("The sub-pages there are are renamed; their order and the references to them stay"));
+        if style != subpages {
+            *action = Some(Action::Edit(Step::Subpages(style)));
+        }
+        ui.label(tr("Minimum length of page names"));
+        let text = |n: u8| if n == 0 { tr("as they are").to_string() } else { format!("{n} ({:0>1$})", 7, usize::from(n)) };
+        let mut length = structures.page_name_length;
+        egui::ComboBox::from_id_salt("page_name_length")
+            .selected_text(text(length))
+            .show_ui(ui, |ui| {
+                for n in 0..=9 {
+                    // One character is what every name has.
+                    if n != 1 {
+                        ui.selectable_value(&mut length, n, text(n));
+                    }
+                }
+            })
+            .response
+            .on_hover_text(tr("Reports, cross references and title blocks print page names with zeros in front up to this number of characters, the sub-page included; the pages keep their names"));
+        if length != structures.page_name_length {
+            *action = Some(Action::Edit(Step::PageNameLength(length)));
+        }
+    });
 }
 
 /// What the pane asks of the editor after drawing.
@@ -443,6 +574,7 @@ pub struct StructureOut {
 #[allow(clippy::too_many_lines)]
 pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut StructureUi, ui: &mut egui::Ui) -> StructureOut {
     let mut action = None;
+    st.remember(&session.prj.structures);
     let rows = structure::overview(&session.prj);
     let schemes: Vec<LetterScheme> = plugins.letter_schemes().cloned().collect();
     // From the analysis, which the check keeps up to date (not recomputed every frame).
@@ -469,7 +601,7 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                     if ui.button(tr("Load template…")).clicked() {
                         action = Some(Action::LoadTemplate);
                     }
-                    if ui.button(tr("Save as template…")).on_hover_text(tr("Aspects, identifiers and work areas as a file for other projects")).clicked() {
+                    if ui.button(tr("Save as template…")).on_hover_text(tr("Aspects, identifiers, separators, schemes of the device tags and work areas as a file for other projects. Loading it renames the pages and devices that follow from them")).clicked() {
                         action = Some(Action::SaveTemplate);
                     }
                 });
@@ -499,6 +631,25 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                         }
                     }
                 });
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(tr("Only describe the page")).on_hover_text(tr("These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out"));
+                    let used = structures.aspect_keys();
+                    for key in &used {
+                        let title = match (Aspect::ALL.into_iter().find(|a| a.key() == *key), PAGE_ASPECTS.iter().find(|k| k.key == *key)) {
+                            (Some(a), _) => format!("{} {}", a.title(), a.prefix()),
+                            (None, Some(k)) => format!("{} {}", k.title(), k.prefix),
+                            (None, None) => continue,
+                        };
+                        let mut on = structures.describes(key);
+                        if ui.checkbox(&mut on, title).changed() {
+                            let keys = used.iter().copied().filter(|k| if k == key { on } else { structures.describes(k) }).collect();
+                            action = Some(Action::Edit(Step::Describing(keys)));
+                        }
+                    }
+                });
+                if let Some(step) = device_schemes_section(ui, structures) {
+                    action = Some(Action::Edit(step));
+                }
                 ui.horizontal_wrapped(|ui| {
                     ui.label(tr("Letter codes"));
                     let current = structures.letters.as_ref().map(letter_codes::resolve);
@@ -547,11 +698,12 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                 });
                 let f = st.filter.to_lowercase();
                 egui::ScrollArea::both().id_salt("structure_ids").max_height(260.0).auto_shrink([false, true]).show(ui, |ui| {
-                    egui::Grid::new("structure_grid").num_columns(5).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
+                    egui::Grid::new("structure_grid").num_columns(6).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
                         ui.strong(tr("Identifier"));
                         ui.strong(tr("Description"));
                         ui.strong(tr("Pages"));
                         ui.strong(tr("Devices"));
+                        ui.strong(tr("Original")).on_hover_text(tr("The identifier before it was renamed, as this table first showed it"));
                         ui.label("");
                         ui.end_row();
                         // The identifiers as a tree of their levels (A1 › .P2); a filter lists the matches flat.
@@ -591,6 +743,10 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                                     ui.horizontal(|ui| {
                                         ui.label(aspect.prefix());
                                         ui.add(egui::TextEdit::singleline(new).desired_width(90.0));
+                                        let to = structure::clean_aspect(new);
+                                        if to != *old && tree.iter().any(|(_, a, id, _)| *a == aspect && *id == to) {
+                                            ui.colored_label(crate::style::lock(), tr("Joins the identifier that exists")).on_hover_text(tr("Another identifier has this text: both become one"));
+                                        }
                                     });
                                 }
                                 _ => {
@@ -622,7 +778,11 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                             }
                             match structures.segments.iter_mut().find(|e| e.defined && e.aspect == aspect && e.identifier == *id) {
                                 Some(e) => {
-                                    ui.add(egui::TextEdit::singleline(&mut e.description).min_size(egui::vec2(220.0, 0.0)));
+                                    // Enter starts a new line.
+                                    let lines = e.description.split('\n').count();
+                                    // Sized: in a grid the field would take the width of the heading.
+                                    let height = lines as f32 * ui.text_style_height(&egui::TextStyle::Body) + 2.0 * ui.spacing().button_padding.y;
+                                    ui.add_sized([220.0, height], egui::TextEdit::multiline(&mut e.description).desired_rows(lines));
                                 }
                                 None => {
                                     ui.colored_label(crate::style::lock(), tr("not defined"));
@@ -630,12 +790,19 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                             }
                             ui.label(r.map(|r| r.pages.to_string()).unwrap_or_default());
                             ui.label(r.map(|r| r.devices.to_string()).unwrap_or_default());
+                            ui.label(RichText::new(st.original(structures, aspect, id).unwrap_or_default()).monospace().weak());
                             ui.horizontal(|ui| {
                                 let renaming = st.renaming.as_ref().is_some_and(|(a, old, _)| *a == aspect && old == id);
                                 if renaming {
-                                    if ui.button(tr("Rename")).on_hover_text(tr("Renames the identifier and the levels below it on all pages and in all device tags")).offered(tr("Rename")).clicked() {
+                                    let below = tree.iter().any(|(_, a, s, _)| *a == aspect && s != id && structure::at_or_below(aspect, s, id));
+                                    if below {
+                                        let mut with = !st.rename_alone;
+                                        ui.checkbox(&mut with, tr("With the levels below")).on_hover_text(tr("On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays"));
+                                        st.rename_alone = !with;
+                                    }
+                                    if ui.button(tr("Rename")).on_hover_text(tr("Renames the identifier on all pages and in all device tags")).offered(tr("Rename")).clicked() {
                                         if let Some((a, old, new)) = st.renaming.take() {
-                                            action = Some(Action::Edit(Step::Rename(a, old, new)));
+                                            action = Some(Action::Edit(Step::Rename(a, old, new, below && st.rename_alone)));
                                         }
                                     }
                                     if icons::button(ui, Icon::Close, tr("Cancel")).clicked() {
@@ -644,6 +811,7 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                                 } else {
                                     if icons::button(ui, Icon::Markup, tr("Rename in the whole project")).clicked() {
                                         st.renaming = Some((aspect, id.clone(), id.clone()));
+                                        st.rename_alone = false;
                                     }
                                     let level = siblings.get(&(aspect, parent(aspect, id))).map_or(&[][..], Vec::as_slice);
                                     let at = level.iter().position(|s| *s == id).unwrap_or(0);
@@ -689,6 +857,9 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                         st.new_description.clear();
                     }
                 });
+                if let Some(step) = bulk_section(ui, &session.prj, &mut st.bulk) {
+                    action = Some(Action::Edit(step));
+                }
                 if structures.entries().next().is_some() {
                     ui.weak(tr("Identifiers in use that are not defined are reported by the check."));
                 }
@@ -702,7 +873,7 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                 ui.add_space(6.0);
             }
             openecraft_ui::ui_kit::card(ui, |ui| {
-                page_tree_settings(ui, structures, &mut action);
+                page_tree_settings(ui, structures, openecraft_core::subpages::style(&session.prj), &mut action);
             });
             ui.add_space(6.0);
 
@@ -740,3 +911,35 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
     let error = open_structures(session, std::mem::take(structures)).err();
     StructureOut { error, action }
 }
+/// What each aspect does for the devices of each kind: the scheme of the kind, a row of choices.
+fn device_schemes_section(ui: &mut egui::Ui, structures: &Structures) -> Option<Step> {
+    let mut step = None;
+    let used = structures.page_aspects();
+    let shown: Vec<Aspect> = Aspect::ALL.into_iter().filter(|a| used.contains(a) || DeviceKind::ALL.into_iter().any(|k| structures.naming(k, *a) != Naming::Identifying)).collect();
+    egui::CollapsingHeader::new(tr("Device tags")).id_salt("device_schemes").show(ui, |ui| {
+        ui.label(tr("Identifying aspects are part of the tag. A describing one is not: the device has that of its place."));
+        egui::Grid::new("device_schemes").num_columns(shown.len() + 1).spacing([10.0, 4.0]).show(ui, |ui| {
+            ui.label("");
+            for a in &shown {
+                ui.strong(format!("{} {}", a.title(), structures.notation.prefix(*a)));
+            }
+            ui.end_row();
+            for kind in DeviceKind::ALL {
+                ui.label(kind.title());
+                for a in &shown {
+                    let now = structures.naming(kind, *a);
+                    egui::ComboBox::from_id_salt(("device_scheme", kind.key(), a.key())).selected_text(now.title()).width(110.0).show_ui(ui, |ui| {
+                        for n in Naming::ALL {
+                            if ui.selectable_label(n == now, n.title()).clicked() && n != now {
+                                step = Some(Step::DeviceScheme(kind, *a, n));
+                            }
+                        }
+                    });
+                }
+                ui.end_row();
+            }
+        });
+    });
+    step
+}
+

@@ -1,0 +1,1 @@
+- **Syntax rules for device tags:** settings say which characters the structure identifiers, the letters and the counter of a tag may have, whether digits stand before the letters, and which further characters are allowed. A tag typed against them is flagged part by part in the properties, and the check *Syntax of the device tags* lists the tags there are.

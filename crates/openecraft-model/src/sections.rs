@@ -131,6 +131,11 @@ pub fn local_name(prj: &Project, page: usize) -> &str {
     pg.name.strip_prefix(prefix.as_str()).unwrap_or(&pg.name)
 }
 
+/// The page number at the start of the name of a page in its section (`1.12a`: 12); none without one.
+pub fn page_number(prj: &Project, page: usize) -> Option<u64> {
+    local_name(prj, page).chars().take_while(char::is_ascii_digit).collect::<String>().parse().ok()
+}
+
 /// Name for a new page of a section (0: top level): one more than the highest page
 /// number in it, not used by another page.
 pub fn next_page_name(prj: &Project, section: u64) -> String {
@@ -146,8 +151,8 @@ fn next_name(prj: &Project, section: u64, skip: Option<usize>) -> String {
 fn next_name_in(prj: &Project, section: u64, skip: Option<usize>, like: &Page) -> String {
     let prefix = prefix(prj, section);
     let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
-    let counted = |i: &usize| Some(*i) != skip && (!per || same_designation(&prj.pages[*i], like));
-    let max = (0..prj.pages.len()).filter(counted).filter(|&i| of_page(prj, i) == section).filter_map(|i| local_name(prj, i).chars().take_while(char::is_ascii_digit).collect::<String>().parse::<u64>().ok()).max().unwrap_or(0);
+    let counted = |i: &usize| Some(*i) != skip && (!per || same_designation(prj, &prj.pages[*i], like));
+    let max = (0..prj.pages.len()).filter(counted).filter(|&i| of_page(prj, i) == section).filter_map(|i| page_number(prj, i)).max().unwrap_or(0);
     let used: HashSet<&str> = (0..prj.pages.len()).filter(counted).map(|i| prj.pages[i].name.as_str()).collect();
     (max.checked_add(1).unwrap_or(1)..).map(|n| format!("{prefix}{n}")).find(|n| !used.contains(n.as_str())).unwrap_or_default()
 }
@@ -168,12 +173,12 @@ pub fn next_page_name_like(prj: &Project, section: u64, like: &Page) -> String {
 /// designation, the designation of `like`: the name `like` could not take.
 pub fn name_taken(prj: &Project, name: &str, like: &Page) -> bool {
     let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
-    prj.pages.iter().any(|p| p.name == name && (!per || same_designation(p, like)))
+    prj.pages.iter().any(|p| p.name == name && (!per || same_designation(prj, p, like)))
 }
 
 /// Same structure and page aspects (what page numbers count in per designation).
-fn same_designation(a: &Page, b: &Page) -> bool {
-    (&a.function, &a.installation, &a.location, &a.product, &a.designation) == (&b.function, &b.installation, &b.location, &b.product, &b.designation)
+pub fn same_designation(prj: &Project, a: &Page, b: &Page) -> bool {
+    prj.page_designation(a) == prj.page_designation(b)
 }
 
 /// Sorts the pages by the tree; pages of the same section keep their order.
@@ -371,7 +376,7 @@ fn moved(prj: &Project, page: usize, section: u64) -> (String, bool) {
     };
     let name = format!("{prefix}{local}");
     let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
-    let taken = local.is_empty() || prj.pages.iter().enumerate().any(|(i, p)| i != page && p.name == name && (!per || same_designation(p, &prj.pages[page])));
+    let taken = local.is_empty() || prj.pages.iter().enumerate().any(|(i, p)| i != page && p.name == name && (!per || same_designation(prj, p, &prj.pages[page])));
     if taken { (next_name_in(prj, section, Some(page), &prj.pages[page]), true) } else { (name, false) }
 }
 

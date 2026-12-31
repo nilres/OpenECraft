@@ -70,7 +70,7 @@ pub const EXAMPLES: [Example; 20] = [
         level: 4,
         title: tr_const!("4 · Conveyor with PLC and control cabinet"),
         description: tr_const!("The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable."),
-        build: demo_project,
+        build: conveyor,
     },
     Example {
         key: "pneumatic_press",
@@ -236,7 +236,7 @@ pub(crate) fn bare_large_conductors(prj: &mut Project) {
         if c.cross_section.trim_end_matches("mm²").trim().parse::<f32>().is_ok_and(|cs| cs > 16.0) {
             let (a, b) = (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b));
             for (at, to) in [(a.clone(), b.clone()), (b, a)] {
-                prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind: Termination::Bare, sleeve: 0.0, cut: 0.0 });
+                prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind: Termination::Bare, sleeve: 0.0, cut: 0.0, strip: 0.0 });
             }
         }
     }
@@ -387,6 +387,16 @@ pub(crate) fn control_rails(g: &mut Pg) {
     // The cross reference of +24V above its name: the circuits drop from the rail.
     g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").xref_at(0.0, -5.0).w(20.0, 24.0, 400.0, 24.0);
     g.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 400.0, 236.0);
+}
+
+/// The demo with the bent and drilled copper bar that joins the PE bar of its enclosure to the mounting plate.
+fn conveyor() -> Project {
+    use crate::model::manufacturing::{Bend, CopperBar};
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    let bend = |angle: f32| Bend { angle, ..Default::default() };
+    prj.layout.manufacturing.bars.push(CopperBar { id, enclosure: "+CAB1".into(), name: "PE".into(), width: 20.0, thickness: 5.0, count: 1, segments: vec![60.0, 50.0, 60.0], bends: vec![bend(90.0), bend(-90.0)], end_holes: 9.0, ..Default::default() });
+    prj
 }
 
 pub fn demo_project() -> Project {

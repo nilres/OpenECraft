@@ -71,6 +71,8 @@ pub enum Dep {
     Hop(Node, String),
     /// The name a set shows of one of its elements.
     Label(Node),
+    /// The translation of a text into a language.
+    Translation(String, String),
     /// The classes of an object, which decide what its names mean.
     Classes(Object),
 }
@@ -225,11 +227,12 @@ pub fn compiled() -> usize {
 pub const EXPENSIVE_STEPS: u64 = format_lang::DEFAULT_BUDGET / 5;
 
 /// The most elements the sets a step of a path names may have, by name: the set hops of
-/// `schema::path` (the functions of a device, the connection points of a function or a
+/// `schema::path` (the functions of a device or on a page, the connection points of a function or a
 /// device, what a connection point is wired to). Every other name leads to one value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct SetSizes {
     pub functions: u64,
+    pub page_functions: u64,
     pub connection_points: u64,
     pub target: u64,
     pub device_parts: u64,
@@ -241,7 +244,7 @@ impl Default for SetSizes {
     /// What a definition alone is estimated with: a device of some functions with a few
     /// connection points each, each wired to a few others.
     fn default() -> SetSizes {
-        SetSizes { functions: 8, connection_points: 16, target: 4, device_parts: 4, channels: 16, station_cards: 16 }
+        SetSizes { functions: 8, page_functions: 64, connection_points: 16, target: 4, device_parts: 4, channels: 16, station_cards: 16 }
     }
 }
 
@@ -302,13 +305,15 @@ impl SetSizes {
         let channels = channels_of.into_values().max().unwrap_or(1).max(1);
         let device_parts = prj.devices.values().map(|d| d.parts.len() as u64).max().unwrap_or(1).max(1);
         let station_cards = (prj.plc_cards.len() as u64).max(1);
-        SetSizes { functions, connection_points: device_pins, target: most_wires, device_parts, channels, station_cards }
+        let page_functions = prj.pages.iter().map(|p| p.symbols.len() as u64).max().unwrap_or(1).max(1);
+        SetSizes { functions, page_functions, connection_points: device_pins, target: most_wires, device_parts, channels, station_cards }
     }
 
     /// The most elements the set of a name may have, 1 for a name that is no set.
     fn of_name(&self, name: &str) -> u64 {
         match name {
             "device_functions" => self.functions,
+            "page_functions" => self.page_functions,
             "connection_points" => self.connection_points,
             "target" | "signal_target" => self.target,
             "device_parts" => self.device_parts,
@@ -407,6 +412,11 @@ pub fn check_report_format(prj: &Project, root: &ReportRoot, text: &str) -> Chec
     check_names(prj, &root_classes(root), root.derived(), text, &SetSizes::default())
 }
 
+/// [`check_def`] for a text evaluated at a row of an analysis beside an object of `class` ([`evaluate_beside`]).
+pub fn check_beside(prj: &Project, class: ObjectClass, row: DerivedKind, text: &str) -> Checked {
+    check_names(prj, &classes_of(&PropDef { class, ..Default::default() }), Some(row), text, &SetSizes::default())
+}
+
 fn check_names(prj: &Project, classes: &[ObjectClass], derived: Option<DerivedKind>, text: &str, sizes: &SetSizes) -> Checked {
     let parsed = match Parsed::new(text) {
         Ok(p) => p,
@@ -439,9 +449,10 @@ fn check_names(prj: &Project, classes: &[ObjectClass], derived: Option<DerivedKi
         if derived.is_some_and(|k| k.property(&names).is_some()) {
             continue;
         }
-        // A row of the analysis has no other relation than the project.
+        // A row of the analysis has no other relation than the project, unless it is read beside an object.
+        let alone = derived.is_some() && classes.is_empty();
         let found = match derived {
-            Some(_) if names[0] != "project" => Ok(None),
+            Some(_) if alone && names[0] != "project" => Ok(None),
             _ => path::naming(prj, classes, &names),
         };
         match found {
@@ -452,7 +463,7 @@ fn check_names(prj: &Project, classes: &[ObjectClass], derived: Option<DerivedKi
             }
             Ok(None) if matches!(names.as_slice(), [n] if n == "pi" || n == "e") => {}
             // A set, a relation or a property of a connection point: no property of the schema.
-            Ok(None) if path::navigates(&names) && (derived.is_none() || names[0] == "project") => {}
+            Ok(None) if path::navigates(&names) && (!alone || names[0] == "project") => {}
             Ok(None) => {
                 let m = tr_fmt!("Unknown property {} in the format", names.join("."));
                 if !errors.contains(&m) {
@@ -854,6 +865,13 @@ pub fn evaluate_at(prj: &Project, obj: &Object, element: &Node, text: &str) -> R
     Ok(run(prj, None, obj, Some(element), None, &program, &[]))
 }
 
+/// [`evaluate_text`] at a row of an analysis beside an object: the names are read at the row first ([`DerivedKind::names`]),
+/// then at the object.
+pub fn evaluate_beside(prj: &Project, derived: &dyn Derived, row: (DerivedKind, u32), obj: &Object, text: &str) -> Result<Computed, FormatError> {
+    let program = program(text, &[])?;
+    Ok(run(prj, Some(derived), obj, Some(&Node::Object(Object::Derived(row.0, row.1))), None, &program, &[]))
+}
+
 /// The elements of a set of an object (`connection_points[kind = "PE"]`); a text that gives no set is refused.
 pub fn elements(prj: &Project, obj: &Object, text: &str) -> Result<Vec<Node>, String> {
     let expr = parse(text).map_err(|e| describe(text, &e))?;
@@ -1247,6 +1265,11 @@ impl Resolve for Reader<'_> {
 
     fn replacement(&mut self, table: &str, key: &str) -> Result<Option<String>, ResolveError> {
         tables::lookup(self.prj, table, key).map_err(|tables::NoTable| ResolveError::Unknown)
+    }
+
+    fn translation(&mut self, text: &str, language: &str) -> Option<String> {
+        self.depend(Dep::Translation(text.into(), language.into()));
+        self.prj.languages.in_language(text, language)
     }
 
     fn members(&mut self, from: Option<Elem>, steps: &[Step]) -> Result<Option<Vec<Elem>>, ResolveError> {

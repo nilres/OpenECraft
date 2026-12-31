@@ -1,7 +1,7 @@
 use openecraft_core::placement_ops;
 use openecraft_core::ops::{self, ClipExt};
 use openecraft_i18n::{tr, tr_fmt};
-use super::App;
+use super::{App, LeftTab, Pane};
 use crate::editor::Tool;
 use openecraft_core::graphics::{self};
 use crate::io::Loaded;
@@ -26,7 +26,7 @@ pub(super) struct DrawingInsert {
 
 impl App {
     /// Runs the steps a frame of a drawing property collected and shows their messages (`drawing_steps`).
-    fn drawing_steps(&mut self, ctx: &egui::Context, steps: Vec<Step>) -> Vec<Done> {
+    pub(super) fn drawing_steps(&mut self, ctx: &egui::Context, steps: Vec<Step>) -> Vec<Done> {
         let mut told = Vec::new();
         let made = drawing_steps(&mut self.session, &self.plugins, steps, &mut told);
         for message in told {
@@ -154,6 +154,20 @@ impl App {
         if let Some(wires) = out.select {
             self.editor.selection = wires.iter().filter(|w| w.0 == self.session.page).map(|w| w.1).collect();
         }
+        if let Some(ids) = out.place {
+            self.editor.place_connections(ids);
+            self.show_pane(Pane::Page);
+        }
+        if let Some(step) = out.plan {
+            self.drawing_steps(ctx, vec![Step::Unplaced(step)]);
+        }
+        if let Some((wires, change)) = out.change {
+            self.drawing_steps(ctx, vec![Step::Connections(wires, change)]);
+        }
+        if let Some((from, to)) = out.carry {
+            let (name, args) = openecraft_panes::app::carry_over::command(&from, &to);
+            self.drawing_steps(ctx, vec![Step::Run(name, args)]);
+        }
         if let Some((pg, wid)) = out.define {
             if let Some(Done::Id(id)) = self.drawing_steps(ctx, vec![Step::NewConnDef(pg, wid)]).pop() {
                 self.goto(pg, id);
@@ -176,28 +190,169 @@ impl App {
             self.editor.cable_target = tag;
             self.editor.set_tool(Tool::CableDef);
         }
+        if let Some(tag) = out.place_cores {
+            let cores = openecraft_core::core_rules::free_cores(&self.session.prj, &self.session.analysis.connections, &tag);
+            if cores.is_empty() {
+                self.notify(ctx, tr_fmt!("Cable {} has no free core", tag));
+            } else {
+                self.editor.set_tool(Tool::CableCores);
+                (self.editor.cable_target, self.editor.cores) = (tag, cores);
+            }
+        }
         if let Some(id) = out.rename { self.open_cable_rename(id); }
         let step = out.moved.and_then(|(tag, i, up)| Some((ops::core_step(&self.session.prj.cable(&tag)?.core_list(), i, up)?, tag)));
         if let Some(((core, before), cable)) = step {
             self.named_step(ctx, "move_cable_core", super::plugins_ui::move_args(serde_json::json!({ "cable": cable, "core": core }), before));
         }
         if let Some((name, args)) = out.command {
-            self.named_step(ctx, name, args);
+            let free = args["free_terminals"] == true;
+            let answer = self.named_step(ctx, name, args);
+            let text = answer.and_then(|answer| match name {
+                "reassign_cores" => Some(openecraft_panes::app::cables_pane::reassigned(&self.session.prj, &self.session.analysis.connections, &answer)),
+                "collect_cable_connections" => Some(openecraft_panes::app::cables_pane::collected(&self.session.prj, &self.session.analysis.connections, &answer)),
+                "run_on_cables" => Some(openecraft_panes::app::cables_pane::ran_on_cables(&answer)),
+                "connect_spare_cores" => Some(openecraft_panes::app::cables_pane::spares_connected(&answer, free)),
+                _ => None,
+            });
+            if let Some(text) = text {
+                self.notify(ctx, text);
+            }
         }
         if let Some((pg, id)) = out.jump {
             self.goto(pg, id);
         }
     }
 
-    pub(super) fn device_action(&mut self, tag: &str, action: DeviceAction) {
+    /// Makes the cable of a part with the definition line drawn; the cores left are placed one by one then.
+    pub(super) fn insert_cable(&mut self, ctx: &egui::Context, page: usize, req: crate::editor::InsertCable) {
+        match insert_cable_step(&mut self.session, &self.parts_db, page, &req) {
+            Ok((id, tag, placed)) => {
+                self.editor.selection = [id].into();
+                let mut text = tr_fmt!("Cable {} made, connections on its cores: {}.", tag, placed);
+                let cores = free_cores_now(&self.session.prj, &tag);
+                if cores.is_empty() {
+                    self.editor.set_tool(Tool::Select);
+                } else {
+                    text = format!("{text}\n{}", tr_fmt!("Click the wires for the cores left: {}", cores.join(" ")));
+                    self.editor.set_tool(Tool::CableCores);
+                    (self.editor.cable_target, self.editor.cores) = (tag, cores);
+                }
+                self.notify(ctx, text);
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Puts a core on the wire clicked, as the canvas asks; after the last one the tool ends.
+    pub(super) fn place_core(&mut self, ctx: &egui::Context, page: usize, req: crate::editor::PlaceCore) {
+        let Some(page) = self.session.prj.pages.get(page).map(structure::page_full_name) else { return };
+        let args = serde_json::json!({ "page": page, "x": req.at.x, "y": req.at.y, "cable": req.cable, "core": req.core, "replace": req.replace });
+        if self.named_step(ctx, "place_cable_core", args).is_none() {
+            return;
+        }
+        self.editor.cores.retain(|c| *c != req.core);
+        if self.editor.cores.is_empty() {
+            self.editor.set_tool(Tool::Select);
+            self.notify(ctx, tr_fmt!("All cores of cable {} are placed", req.cable));
+        }
+    }
+
+    pub(super) fn device_action(&mut self, ctx: &egui::Context, tag: &str, action: DeviceAction) {
         match action {
             DeviceAction::Select => {
                 self.editor.selection = self.session.prj.pages[self.session.page].symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect();
             }
-            DeviceAction::Place => self.editor.place_tag = Some(tag.to_string()),
+            DeviceAction::Place => self.place_device(ctx, tag),
+            DeviceAction::PlaceAll => {
+                if !self.place_open_functions(tag) {
+                    self.notify(ctx, tr_fmt!("The parts of {} have no open function to place", tag));
+                }
+            }
+            DeviceAction::Generate => self.eng.functions = Some(openecraft_panes::app::function_gen_ui::GenerateFunctions::new(tag)),
             DeviceAction::StopPlacing => self.editor.place_tag = None,
             DeviceAction::Rename => self.rename_device = Some((tag.to_string(), tag.to_string())),
+            DeviceAction::SelectPart => self.parts_ui.select_for(tag),
+            DeviceAction::Delete => _ = self.named_step(ctx, "delete_device", serde_json::json!({ "tag": tag })),
         }
+    }
+
+    /// Exchanges the tags of the devices `a` and `b`; with functions on released pages the next revision is asked
+    /// for first. Gives whether the exchange was made or asked for.
+    pub(super) fn exchange_device_tags(&mut self, ctx: &egui::Context, a: &str, b: &str) -> bool {
+        let released = placement_ops::exchange_released(&self.session.prj, a, b);
+        let problem = placement_ops::exchange_problem(&self.session.prj, a, b);
+        if problem.is_none() && released.can_start_revision() && self.remote.shared.is_none() {
+            let (a, b) = (a.to_string(), b.to_string());
+            self.ask_next_revision("exchange_device_tags", released, move |prj| {
+                placement_ops::exchange_tags(prj, &a, &b);
+                openecraft_core::netlist::ends::align_routes(prj);
+                Ok(())
+            });
+            return true;
+        }
+        let done = self.named_step(ctx, "exchange_device_tags", serde_json::json!({ "tag": a, "other": b })).is_some();
+        if done {
+            self.notify_ok(ctx, tr_fmt!("{} and {} exchanged their tags", a, b));
+        }
+        done
+    }
+
+    /// The symbols placed next are functions of the device `tag`; one without a symbol hangs at the
+    /// pointer with the symbol of its part.
+    fn place_device(&mut self, ctx: &egui::Context, tag: &str) {
+        if !self.session.index.devices.contains_key(tag) {
+            let main = openecraft_core::parts::main_part(&self.session.prj, Some(&self.parts_db), tag).map(String::from);
+            if let Some(number) = main {
+                self.editor.set_tool(Tool::Select);
+                self.arm_part(ctx, &number, None);
+                // The device has the part already.
+                self.editor.place_part = None;
+            }
+            if !matches!(self.editor.tool, Tool::Place(_)) {
+                self.notify(ctx, tr_fmt!("Choose a symbol in the Insert center: it gets the tag {}", tag));
+            }
+        }
+        self.editor.place_tag = Some(tag.to_string());
+    }
+
+    /// The next clicks place the open functions of the device `tag`, one each. Gives whether it has any.
+    pub(super) fn place_open_functions(&mut self, tag: &str) -> bool {
+        let open = openecraft_core::unplaced::open_functions(&self.session.prj, Some(&self.parts_db), tag);
+        self.editor.place_in_sequence(open.iter().map(openecraft_panes::app::unplaced_pane::payload).collect());
+        !open.is_empty()
+    }
+
+    /// Opens the dialog for new devices, with the next free tag in the structure of the page.
+    pub(super) fn open_new_device(&mut self) {
+        let structure = structure::page_structure(&self.session.prj.pages[self.session.page]);
+        self.new_device = Some(NewDevice::new(&self.session.prj, &self.parts_db, structure));
+    }
+
+    /// Dialog for new devices without a symbol.
+    pub(super) fn new_device_window(&mut self, ctx: &egui::Context) {
+        let Some(mut new) = self.new_device.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("New device"), "new_device", None);
+        let mut open = true;
+        let mut asked = NewDeviceAsk::Nothing;
+        window.open(&mut open).resizable(false).show(ctx, |ui| asked = new.ui(ui, &self.session.prj));
+        match asked {
+            // Esc closes the part selection first.
+            NewDeviceAsk::Nothing if open && (!esc || new.picking) => {}
+            NewDeviceAsk::Nothing | NewDeviceAsk::Cancel => return,
+            NewDeviceAsk::SelectPart => {
+                self.parts_ui.select_for(new.spec.first.trim());
+                new.picking = true;
+            }
+            NewDeviceAsk::Create => match create_devices(&mut self.session, &self.parts_db, &new.spec) {
+                Ok(tags) => {
+                    self.show_pane(Pane::Navigator(LeftTab::Devices));
+                    self.notify_ok(ctx, tr_fmt!("Created without a symbol: {}", tags.join(", ")));
+                    return;
+                }
+                Err(e) => self.notify_error(ctx, e),
+            },
+        }
+        self.new_device = Some(new);
     }
 
     /// Dialog to rename a device (all its functions).
@@ -209,7 +364,9 @@ impl App {
         let mut asked = None;
         let mut renamed = None;
         let can_rename = self.plugins.command("rename_device").is_some();
+        let can_exchange = self.plugins.command("exchange_device_tags").is_some();
         let mut merge = false;
+        let mut exchange = false;
         let may_start = self.remote.shared.is_none();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(tr_fmt!("New tag for {}", old));
@@ -233,6 +390,7 @@ impl App {
             if merge && problem.is_none() {
                 ui.colored_label(crate::style::warning(), tr_fmt!("Device {} exists: {} joins it with its functions, parts and places.", new.trim(), old));
                 ui.weak(tr("The description and the values of the existing device stay; only missing ones are filled in."));
+                self.device_merge.show(ui, &self.session.prj, &old, new.trim());
             }
             let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
             let ok = problem.is_none() && can_rename;
@@ -247,21 +405,29 @@ impl App {
                         done = true;
                     }
                 }
+                // The other answer to a tag in use: both devices stay.
+                if merge && can_exchange && placement_ops::exchange_problem(&self.session.prj, &old, new.trim()).is_none() && ui.button(tr("Exchange tags")).on_hover_text(tr_fmt!("{} gets the tag {}, and the other way round", new.trim(), old)).clicked() {
+                    exchange = true;
+                }
                 if ui.button(tr("Cancel")).clicked() {
                     done = true;
                 }
             });
         });
+        if exchange {
+            done = self.exchange_device_tags(ctx, &old, new.trim());
+        }
         // A rename that fails leaves the dialog open with what was typed.
+        let take = if merge { self.device_merge.taken(&old, new.trim()) } else { Vec::new() };
         if let Some(text) = renamed {
-            if !self.drawing_steps(ctx, vec![if merge { Step::MergeDevice(old.clone(), text) } else { Step::RenameDevice(old.clone(), text) }]).is_empty() {
+            if !self.drawing_steps(ctx, vec![if merge { Step::MergeDevice(old.clone(), text, take.clone()) } else { Step::RenameDevice(old.clone(), text) }]).is_empty() {
                 done = true;
             }
         }
         if let Some((old, new, released)) = asked {
             self.ask_next_revision("rename_device", released, move |prj| {
                 if merge {
-                    placement_ops::merge_device(prj, &old, &new);
+                    openecraft_core::device_merge::merge(prj, &old, &new, &take)?;
                 } else {
                     ops::rename_device(prj, &old, &new);
                 }
@@ -273,6 +439,37 @@ impl App {
             self.rename_device = Some((old, new));
         }
     }
+}
+
+/// The connections of `prj` as they are drawn now.
+fn connections_now(prj: &Project) -> Vec<openecraft_core::netlist::Connection> {
+    use openecraft_core::netlist::{connections, Netlist};
+    connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false))
+}
+
+/// The free cores of a cable just made, before the analysis knows it.
+fn free_cores_now(prj: &Project, tag: &str) -> Vec<String> {
+    openecraft_core::core_rules::free_cores(prj, &connections_now(prj), tag)
+}
+
+/// One undo step: the part comes into the project, a new cable takes it, and its definition line is drawn. Gives
+/// the id of the line, the tag of the cable and how many connections got a core.
+fn insert_cable_step(session: &mut crate::session::Session, db: &openecraft_core::parts::PartsDb, page: usize, req: &crate::editor::InsertCable) -> Result<(u64, String, usize), String> {
+    use openecraft_core::{cabledef, core_rules, parts};
+    let part = parts::lookup(&session.prj, Some(db), &req.part).cloned().ok_or_else(|| tr_fmt!("Unknown part: {}", req.part))?;
+    let [a, b] = req.points;
+    if a.same(b) {
+        return Err(tr("The cable definition line has no length").to_string());
+    }
+    if cabledef::crossed_wires(&session.prj.pages[page], a, b).is_empty() {
+        return Err(tr("The cable definition line crosses no wire").to_string());
+    }
+    super::edit_step(session, "insert_cable_part", |prj| {
+        parts::ensure_in_project(prj, db, &part.number);
+        let conns = connections_now(prj);
+        let made = core_rules::insert(prj, &conns, page, req.points, &part, "");
+        Ok((made.id, made.cable, made.places.iter().filter(|p| p.moves()).count()))
+    })
 }
 
 #[cfg(test)]

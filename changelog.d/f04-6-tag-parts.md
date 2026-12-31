@@ -1,0 +1,1 @@
+- **Parts of a device tag:** *Parts of the tag…* in the properties of a function opens a dialog with a field for each structure identifier and for the digits, letters, counter and subcounter of the device and of the devices above it. What is against the syntax rules of the project is named beside its part. The command `change_tag_parts` changes single parts for scripts.

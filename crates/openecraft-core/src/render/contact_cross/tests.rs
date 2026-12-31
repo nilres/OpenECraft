@@ -58,7 +58,7 @@ fn in_image<'a>(d: &'a Rec, image: &ContactImage) -> Vec<&'a (P, String, Ink)> {
 fn a_cross_lists_the_references_below_the_contacts_without_connection_points() {
     let prj = contactor(ContactImageForm::Cross);
     let image = image(&prj);
-    assert_eq!(image.form, ContactImageForm::Cross);
+    assert_eq!(image.style.form, ContactImageForm::Cross);
     let reference = |pin: &str| image.rows.iter().find(|r| r.left == pin || r.left.starts_with(&format!("{pin} "))).and_then(|r| r.reference.clone()).unwrap().0;
     let (main, no, nc, co) = (reference("1"), reference("13"), reference("21"), reference("31"));
     assert_eq!([&main, &no, &nc, &co].iter().collect::<BTreeSet<_>>().len(), 4, "{main} {no} {nc} {co}");
@@ -113,16 +113,16 @@ fn a_cross_stays_clear_of_the_conductors_of_its_symbol() {
 
 #[test]
 fn reserve_contacts_have_no_place_in_the_cross_and_two_columns_suffice_without_main_contacts() {
-    let row = |kind, reference: Option<&str>| ContactRow { kind, symbol: None, left: "13".into(), right: "14".into(), reference: reference.map(|r| (r.to_string(), 0, 0)) };
+    let row = |kind, reference: Option<&str>| ContactRow { kind, symbol: None, drawn: None, left: "13".into(), right: "14".into(), reference: reference.map(|r| (r.to_string(), 0, 0)) };
     let rows = [row(ContactKind::No, Some("/1.2")), row(ContactKind::NcOnDelay, Some("/1.3")), row(ContactKind::No, None), row(ContactKind::MainNo, None)];
-    let cross = Cross::of(&rows, SMALL_SIZE);
+    let cross = Cross::of(&rows, &ContactImageOptions::default(), SMALL_SIZE);
     assert_eq!(cross.columns.iter().map(|c| (c.kind, c.rows.len())).collect::<Vec<_>>(), [(ContactKind::No, 1), (ContactKind::Nc, 1)]);
     let b = cross.bounds(p(0.0, 0.0));
     assert_eq!((b.min.x, b.max.x, b.max.y), (-MIN_COLUMN, MIN_COLUMN, CONTACT_ROW));
 
     // Long references widen the columns, a larger text spaces the rows.
     let long = [row(ContactKind::Nc, Some("=PLANT+CABINET/12.3"))];
-    let wide = Cross::of(&long, SMALL_SIZE * 2.0);
+    let wide = Cross::of(&long, &ContactImageOptions::default(), SMALL_SIZE * 2.0);
     assert!(wide.width > text_width("=PLANT+CABINET/12.3", SMALL_SIZE * 2.0));
     assert_eq!(wide.pitch, CONTACT_ROW * 2.0);
 }
@@ -136,5 +136,5 @@ fn the_form_is_kept_in_the_project_file_only_when_it_is_not_the_default() {
     assert!(text.contains("\"contact_image_form\":\"cross\""), "{text}");
     assert_eq!(serde_json::from_str::<CrossRefs>(&text).unwrap().contact_image_form, ContactImageForm::Cross);
     assert_eq!(ContactImageForm::from_code("cross"), Some(ContactImageForm::Cross));
-    assert_eq!(ContactImageForm::from_code("table"), None);
+    assert_eq!(ContactImageForm::from_code("circle"), None);
 }

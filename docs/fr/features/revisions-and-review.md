@@ -41,6 +41,28 @@ qu'une révision libérée conservait sont perdues, la révision du projet revie
 libérée restante et les modifications sont marquées depuis celle-ci. Les commandes sont
 `edit_revision` et `delete_revision`.
 
+**Pages brouillon** : une page modifiée depuis la dernière révision diffusée est un brouillon jusqu'à ce qu'elle soit
+terminée. *Filigrane sur les pages brouillon* du volet *Révisions* écrit BROUILLON en travers de ces pages, à l'écran et dans
+les exports (désactivé par défaut). *Pages brouillon* les énumère : indiquez une *Description* ou un *Motif de la modification*
+et terminez une page ou toutes. La page garde alors l'indice de révision, les deux textes, la date et l'utilisateur, une
+entrée par révision. Une page terminée puis modifiée redevient un brouillon. Un cartouche affiche les données de la dernière
+entrée avec `{page.revision}`, `{page.revision.description}`, `{page.revision.reason}`, `{page.revision.date}` et
+`{page.revision.user}`, et l'indice le plus élevé de toutes les pages avec `{revision.highest}`. Les pages sont terminées avant
+que la révision soit soumise à la vérification, et la diffusion ne les attend pas. Le contenu des pages de rapport découle du
+projet et n'est pas examiné. Commandes : `page_revisions` énumère les pages, `complete_pages` les termine,
+`set_revision_marking` avec `drafts` règle le filigrane.
+
+**Pages supprimées** du volet *Révisions* énumère les pages supprimées depuis la dernière révision diffusée et celles des
+révisions précédentes, chacune avec l'indice de la révision sans la page. Indiquez un *Motif de la suppression* et gardez-le
+pour les pages sans motif ; une diffusion enregistre aussi les autres, sans motif. Une page revenue n'est plus énumérée.
+Commandes : `deleted_pages` et `explain_deleted_pages`.
+
+**Fusionner des révisions** fait une seule révision de révisions diffusées qui se suivent (*Première révision*, *Dernière révision*, un *Nom*, par défaut celui
+de la dernière). Elle garde l'état de la dernière ; les états intermédiaires sont perdus, et l'annulation les ramène tant que
+le projet est ouvert. Les modifications depuis la révision précédente restent comparables. Les descriptions sont réunies, les
+entrées des pages et des pages supprimées passent à la révision fusionnée, les points de contrôle et les approbations
+enregistrées restent. Commande : `merge_revisions`.
+
 Une modification qui changerait des pages libérées (renommer un appareil ou un câble, un
 identifiant de la structure, une cellule d'un tableau, un symbole sur une page, les codes
 lettres) n'est pas simplement refusée : l'éditeur indique quelles pages sont libérées et
@@ -58,6 +80,8 @@ Les diffusions et les validations de sécurité reviennent à une personne. Un s
 est refusé quand une étape en achèverait une, quelle que soit la commande :
 
 - diffuser une révision, modifier ou supprimer une révision diffusée, les approbations et les approbateurs ;
+- terminer des pages brouillon, modifier leurs données de révision et désactiver le filigrane des pages brouillon ;
+- indiquer le motif des pages supprimées et fusionner des révisions ;
 - accepter un message d'une vérification de sécurité (fonctions de sécurité, court-circuit, valeurs assignées des jeux de
   barres et de l'ensemble) ;
 - le vérificateur, le testeur, les réponses OK et Non conforme, les limites et la signature du rapport de vérification, et
@@ -75,7 +99,9 @@ vérification : tout (par défaut), seulement des propositions pour les vérific
 sécurité supprimée et les jeux de règles, ou seulement des propositions. Quand un programme abaisse un tel niveau, les messages acceptés de cette fonction comptent de nouveau. Un programme ne peut pas modifier ce réglage. Chaque modification d'un programme est enregistrée avec la date, le
 programme et la valeur précédente ; le volet *Révisions* liste celles faites depuis la dernière diffusion à côté du bouton qui diffuse
 et montre toujours le réglage en vigueur. Il est enregistré dans le projet ; une version plus ancienne d'OpenECraft qui enregistre le
-projet le remet à sa valeur par défaut.
+projet le remet à sa valeur par défaut. À côté figure s'ils peuvent dire qu'un fil câblé est correct
+([contrôle du câblage](workshop.md#assistant-de-câblage)) ; ils le peuvent par défaut, toujours sous leur propre nom
+(`set_wiring_check_policy`).
 
 Avant une diffusion, une personne voit quelles vérifications de sécurité sont désactivées ou abaissées à ce moment, avec le nombre
 de leurs messages, quels qu'en soient l'auteur et la date : dans le volet *Révisions*, dans la question qui commence la révision
@@ -173,7 +199,7 @@ autre visionneuse : notes, zones de texte, surlignages, formes, réponses) sont 
 dans le calque de revue (*Révision › Importer des commentaires PDF…*, commande
 `import_pdf_comments`) ; les rectangles et les lignes deviennent aussi des annotations
 redline, les commentaires déjà importés sont ignorés. Un commentaire va sur la page où il a été fait, même
-si seules certaines pages ont été exportées, ou si des pages ont été déplacées depuis.
+si seules certaines pages ou plusieurs langues ont été exportées, ou si des pages ont été déplacées depuis.
 
 Le nom des commentaires, réponses, annotations, approbations et nouvelles révisions, qui
 est aussi le nom comparé aux approbateurs, est un nom que le serveur de projets connaît

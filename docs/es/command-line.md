@@ -57,6 +57,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `OPENECRAFT_MCP_ROOT`). El valor de su última expresión es la respuesta, con lo que escribió con
   `console.log`. `--dry_run` revierte los cambios y responde con ellos, como en `batch`.
   `describe_tool` muestra la firma TypeScript de cada comando (`tsSignature`).
+  En el editor, *Plugins › Scripts* guarda estos programas, los previsualiza y los ejecuta.
 - **Ejecuciones sin supervisión:** `run_script` ejecuta los mismos pasos en varios proyectos
   uno tras otro: `--files "a.oec;b.oecproj"` o `--folder <carpeta>` (con sus subcarpetas) los
   elige, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -206,7 +207,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.new_object_color` (escritos `#rrggbb`) pintan lo seleccionado, lo resaltado y
   la vista previa de lo que se coloca en el editor de páginas, el diseño del armario y la
   vista 3D en lugar de los colores del tema; `project.hide_axis_triad` oculta el triedro
-  de ejes de la vista 3D. Son ajustes de este equipo, como `project.recent_projects`:
+  de ejes de la vista 3D y con `project.junctions_as_dots` las herramientas de los símbolos
+  de conexión empiezan con el punto. Son ajustes de este equipo, como `project.recent_projects`:
   `set_setting_level --level user --key handle_size --value 12` guarda uno, y *Ajustes ›
   Entorno 2D y 3D* del editor escribe el mismo archivo.
 - **Rutas, árbol de categorías y copia de seguridad del usuario**:

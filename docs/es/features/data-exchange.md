@@ -11,17 +11,32 @@ referencias cruzadas y filas de informes en las que se puede hacer clic (los enl
 páginas omitidas se descartan); los textos más allá de Latin-1, como el polaco, el checo,
 el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de la fuente
 Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato de papel con margen (opciones de exportación
-`paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), **DXF** y **DWG**
+`paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), con enlaces que se
+abren con el zoom elegido (`zoom`: `page` o un porcentaje) y marcadores según el árbol de páginas o por tipo de página
+(`bookmarks`) con un texto a su elección (`bookmark_text`, p. ej. `{sheet} {page.description}`), en varios idiomas del proyecto en un archivo (`languages`, p. ej. `de, en`: todas las páginas una vez por
+idioma, cada idioma con sus propios marcadores), si se desea con una página por dispositivo tras los dibujos
+(`device_pages`: sus propiedades, sus artículos y un enlace a cada lugar donde está dibujado; su función principal en el
+dibujo lleva allí; `device_filter` toma solo los dispositivos cuyo identificador coincide, p. ej. `*-K*, =A1*`;
+`device_areas` elige sus secciones y su orden, `device_properties` y `part_properties` las propiedades en ellas, cada una con
+un nombre propio si se desea, p. ej. `device.description=Uso; device.width`),
+si se desea con enlaces por todos los lugares de un dispositivo (`jump_chain`: un clic en el tercio izquierdo de un símbolo
+lleva al lugar siguiente, en el derecho al anterior, en el centro a la función principal), si se desea de solo lectura
+(`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
+(`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva) o para la
+vista rápida en la web (`fast_web_view`: un lector muestra las páginas de un archivo en un servidor web antes de cargarlo
+entero), **DXF** y **DWG**
 (AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
 discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
 página, con el nombre de la página y su formato de papel, en un DXF o DWG de AutoCAD 2004,
 o las páginas elegidas como un archivo cada una en un archivo ZIP (`dxf_zip`, `dwg_zip`), con el
 nombre de la página, a petición en una carpeta por identificador de estructura del árbol de
-páginas (`folders`);
+páginas (`folders`) o con nombres propios
+(`file_name`, en cada archivo de páginas: los marcadores de los cajetines, `/` entre carpetas, p. ej.
+`{page.function}/{page.name} {page.description}`);
 cada símbolo es una referencia de bloque con su designación de dispositivo, su texto de
 función y sus designaciones de conexión como atributos (opción de exportación *Explode*,
-`explode`: líneas y textos sueltos en su lugar), SVG por página (`svg_zip`: las páginas elegidas como un archivo cada una en un archivo ZIP), páginas como imágenes (**PNG**, **JPG**, **BMP**, **GIF** o **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` una página, `png_zip` un archivo por página con su nombre, del tipo de archivo `type`; de 100 a
+`explode`: líneas y textos sueltos en su lugar), SVG o PDF por página (`svg_zip`, `pdf_zip`: las páginas elegidas como un archivo cada una en un archivo ZIP), páginas como imágenes (**PNG**, **JPG**, **BMP**, **GIF** o **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` una página, `png_zip` un archivo por página con su nombre, del tipo de archivo `type`; de 100 a
 10000 píxeles de ancho, en color, gris o blanco y negro; `depth`: 24 bits color, 8 bits gris o 1 bit, `quality` de un JPG), las páginas como dibujo de **Visio** (`vsdx`, una página del dibujo por página, cada símbolo un grupo con el nombre de su equipo, los repetidos colocados desde un patrón común; `explode`: formas sueltas; *Archivo › Importación* lee dibujos `.vsdx` y `.vdx` con sus patrones (plantillas) como páginas de esquema, `visio`), HTML imprimible, lista de hilos para producción (CSV con números de hilo,
 extremos, color, sección, longitud tendida, longitud de pelado y terminación de
 ambos extremos (puntera según DIN 46228-4, puntera doble, terminal de anillo, de
@@ -48,7 +63,11 @@ abiertas un cuerpo de superficie) y **SolidCraft** (`.sc`, los diseños del CAD
 paramétrico SolidCraft; un componente por envolvente con un cuerpo de malla por
 elemento, colores, milímetros, z hacia arriba) –
 paredes, puerta, placa de montaje, carriles, canaletas, barras y dispositivos con los
-modelos 3D de sus artículos.
+modelos 3D de sus artículos. En un proyecto con varias envolventes, la exportación pregunta cuáles se escriben (*Envolventes*,
+`enclosures`: sus nombres, separados por comas; sin indicación todas): las elegidas conservan su posición entre sí
+y empiezan en el origen, y el archivo lleva dentro su nombre en lugar del nombre del proyecto (no en IFC). *Diseño del armario en 3D, un
+archivo por envolvente (ZIP)* (`layout_3d_zip`) escribe cada envolvente en un archivo propio, en el origen y con su
+nombre, del tipo de archivo `type` (`step`, por defecto, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **Importación DXF / DWG** (*Archivo › Importación › Importar DXF / DWG como página…*): dibujos antiguos como gráficos
 en una nueva página de esquema – líneas, polilíneas, círculos, arcos, elipses, splines,
 textos, MTEXT, referencias de bloque y cotas, en sus unidades, reducidos a escala hasta
@@ -63,6 +82,18 @@ las capas del proyecto de las que vienen. Los archivos DWG de AutoCAD R12 … 20
 (y se escriben) con el crate [acadrust](https://crates.io/crates/acadrust), escrito en
 Rust puro, también en el navegador. Los archivos EDZ del EPLAN Data Portal se leen como artículos (véase [gestión de artículos](parts.md)); sus macros de ventana 2D se convierten en símbolos y sus macros 3D en los modelos 3D
 de los artículos.
+
+**Perfiles de exportación**: la fila *Perfil de exportación* de la ventana de exportación guarda sus ajustes en el
+proyecto con un nombre (*Guardar*), los vuelve a tomar de la lista y los elimina. *Archivo › Exportación* muestra los
+perfiles en *Perfiles de exportación del proyecto* y la línea de comandos ejecuta uno con
+`export --profile Customer --path plan.pdf`. Un perfil solo nombra una página si se indica otra distinta de la abierta;
+una página vacía significa todas las páginas. Una contraseña nunca se guarda.
+
+Los archivos que nombran los enlaces del proyecto acompañan a la exportación *Documento PDF con sus documentos enlazados (ZIP)*
+(`pdf_documents`): el PDF y junto a él una carpeta `documents` con los archivos recopilados en el proyecto
+(`collect_referenced_files`), a los que llevan los enlaces de los textos; los archivos del disco no se leen. Si hay archivos
+enlazados sin recopilar, la exportación los nombra y no crea ningún archivo; con `skip_missing` los omite y dice cuáles. Una
+contraseña protege el PDF, no los documentos que están junto a él.
 
 **Un dibujo en la página abierta** (*Insertar › Gráficos › DXF / DWG…*): un archivo DXF o DWG
 se coloca como una imagen, con el siguiente clic. Un diálogo muestra primero su tamaño y toma
@@ -218,6 +249,23 @@ openecraft-cli -p plant.oec integration_export --connector freecad --path plant.
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
 
+## Propiedades de un archivo IFC
+
+Los conjuntos de propiedades de un archivo IFC (`.ifc`, IFC2x3 a IFC4.3), por ejemplo un modelo de edificio de
+otra disciplina, se leen en los dispositivos del proyecto abierto: *Archivo › Importación › Importar en el proyecto abierto*, en la línea de
+comandos y por MCP `import_into --merger ifc_properties`. La vista previa de la importación muestra primero cada
+cambio; se aplica como un solo paso que se puede deshacer.
+
+- **Qué dispositivo:** un elemento se encuentra por su GlobalId, el de una exportación de OpenECraft o el que
+  conservó una importación anterior, de modo que se vuelve a encontrar un dispositivo renombrado. Solo un ID desconocido se asocia por el
+  identificador o el nombre del elemento (o por la propiedad que nombra el parámetro `tag`), y entonces se conserva su ID. No se crea ningún dispositivo:
+  un elemento con un identificador que el proyecto no tiene se enumera; los demás solo se cuentan.
+- **Qué propiedad:** una del archivo rellena la propiedad del mismo nombre definida en el proyecto. El
+  parámetro `map` asigna otras: `Pset_Motor.Efficiency=user.class`, varias separadas por punto y coma.
+- **Valores:** los valores simples del elemento y de su tipo, con sus unidades. Un número cuya unidad no indica el
+  archivo, o que no es una unidad SI, y un valor que la propiedad no acepta se enumeran y no se toman. No se leen listas,
+  tablas ni conjuntos de cantidades, tampoco geometría, espacios ni recorridos de cables.
+
 ## Proyectos de Elektroplanung
 
 Los proyectos del programa gratuito *Elektroplanung* (`.epr`) se abren como un proyecto
@@ -285,8 +333,8 @@ sentido. Los artículos que usa el proyecto también se importan, con sus datos 
 de función, y cada dispositivo recibe los artículos que nombran sus funciones. Una función de la
 categoría borne se convierte en un borne de su regleta y recibe la designación que la
 exportación le da allí; la regleta conserva así sus bornes en el orden de sus designaciones.
-Las líneas de definición de cable se convierten en cables, mientras que los potenciales llegarán
-en un paso posterior.
+Las líneas de definición de cable se convierten en cables, y los puntos de definición de
+potencial nombran y definen sus potenciales.
 
 | En la exportación | En el proyecto |
 | --- | --- |
@@ -295,6 +343,10 @@ en un paso posterior.
 | Colocación de función | un símbolo propio, dibujado con el símbolo que define la exportación, con la designación de su aparato (`-K11`) como identificador, precedida de los textos `=` y `+` del cuadro de estructura donde está su lugar (`=A+B-K11`); la misma designación en dos páginas es un solo aparato, su primera función la función principal y las demás funciones auxiliares; una función sin designación numerada no tiene identificador |
 | Líneas, polígonos, círculos y textos dibujados en la página | líneas, polígonos, círculos y textos de la página |
 | Línea de definición de cable (una función `SPECIAL/4` con una línea a través de hilos) | una definición de cable: los hilos que cruza pasan a ser los conductores de su cable, que su designación nombra (`-W1`) y que toma los textos `=` y `+` del cuadro de estructura donde está su línea; una línea sin longitud sigue siendo una marca de conexión; un cable dibujado en una página posterior conserva los conductores del primero y toma uno por cada hilo que le falte; un punto de definición de conexión donde la línea cruza un hilo da al conductor su número o color; el cable toma el artículo y la sección de la línea y los conductores libres del artículo |
+| Punto de definición de conexión en un hilo | un punto de definición de conexión: su hilo recibe el color, la sección, el tipo, la longitud y el artículo que nombra, y su designación; una sección en otra unidad que mm² conserva el número sin más del archivo |
+| Punto de definición de potencial en un hilo | un punto de definición de potencial con el nombre del potencial, y la definición del potencial: tipo, valor (como su tensión), frecuencia, potencial superior, comentario, y el color, la sección, el tipo y el artículo de sus hilos |
+| Punto de interrupción | un punto de interrupción con su nombre completo (`2L1`); los puntos de un mismo nombre bajo dos funciones quedan separados; las referencias cruzadas van de página en página |
+| Textos de una función (colocaciones de propiedades) | los textos están donde los tiene la función, si no donde los dispone su símbolo: el identificador del aparato (solo donde se introdujo, como lo muestra EPLAN), debajo los datos que tienen contenido, las designaciones en sus puntos de conexión y el número de un borne. Identificador, designaciones y número de borne siguen al aparato cuando se edita; los demás textos se dibujan tal como están en el archivo |
 | ID de objeto de una página, de una función colocada o de una línea de definición de cable (`A1`) | una clave externa del sistema `eplan` |
 | Páginas de resumen, resumen de cables, disposición y vista del modelo | omitidas: la exportación no contiene dibujo de las páginas de resumen, se generan a partir del proyecto; la disposición llegará en un paso posterior |
 
@@ -302,15 +354,41 @@ Los hilos de una página son las conexiones automáticas entre puntos de conexi�
 los hilos y los números de hilo de la exportación no se leen. La importación indica lo que
 omitió: las páginas de cada clase y las que no pudo leer (una página defectuosa no detiene la
 importación), las colocaciones cuyo símbolo no puede dibujar, marcas de conexión, marcadores de
-posición y transferencias, y los registros que no entendió. Los potenciales aún no se importan.
+posición y transferencias, y los registros que no entendió.
 
-Los números delante del número de página de un identificador de página (`1 2:5`) no son textos de
-estructura, y la exportación no los vincula con los textos; por eso la estructura de las páginas no
-se importa: las páginas conservan sus números y los aparatos sus identificadores simples. Solo un
-aparato o un cable en un cuadro de estructura de la página toma los textos `=` y `+` del cuadro. Un
-identificador bajo dos números de estructura distintos no se puede distinguir: el primero lo
+El informe *Informe de importación* (*Informes*, `report --kind import_report` en la línea de comandos)
+lo enumera todo uno a uno y permanece en el proyecto: cada página omitida, cada símbolo, aparato, cable y
+punto de conexión o de potencial con su página y su ID en el archivo, cada propiedad que la importación no
+lee (por su número, con su frecuencia y su primer valor, de modo que se ve un texto de función perdido) y
+los registros fuera de las páginas por su nombre. Una fila lleva a su objeto o a su página. Los atributos
+de los propios registros no se enumeran.
+
+Un aparato o un cable tiene la estructura que nombra su función (`=A1+CAB1.X1-K1`), si no los textos `=` y `+` del cuadro de
+estructura de la página donde está su lugar. Los números delante del número de página de un identificador de página (`1 2:5`)
+no son textos de estructura, y la exportación no los vincula con los textos; sus páginas conservan por eso solo sus números. Un
+identificador sin estructura bajo dos números de estructura distintos no se puede distinguir: el primero lo
 conserva, los siguientes quedan sin identificador, y la importación los cuenta. Un cable entre ellos no se importa. No se dibujan hilos
 a través de un punto de interrupción de conexión automática de la exportación.
+
+## Proyectos de EPLAN abiertos directamente
+
+Una copia de seguridad de un proyecto de EPLAN (`.zw1`) se abre sin exportación: *Archivo › Abrir*, *Archivo › Importar ›
+Importar proyecto de otro programa…*, o `import_project --path plant.zw1` en la línea de comandos. OpenECraft lee la base de
+datos del proyecto que contiene y hace de ella un proyecto propio como en la sección anterior, con la misma tabla y el mismo
+informe *Informe de importación*. El proyecto de EPLAN solo se lee, nunca se modifica. Frente a una exportación se añaden:
+
+- **La estructura de las páginas:** función, lugar y tipo de documento (`=A1+CAB1&EFS`). Los números de página cuentan dentro
+  de ella; dos páginas 1 con estructuras distintas conservan ambas su número.
+- **Los símbolos.** Los aparatos están dibujados con las bibliotecas de símbolos guardadas en el proyecto, también donde una
+  exportación se guardó sin sus datos maestros. Solo se toman los símbolos que usan sus páginas y se quedan en el proyecto
+  abierto.
+- **Las hojas.** Una página tiene el tamaño de su formulario; una sin formulario tiene el que nombran los ajustes del proyecto.
+- **Las imágenes** de las páginas, hasta 1 MB cada una.
+
+La base de datos describe ella misma sus tablas y campos, por lo que no se pregunta por ninguna versión de EPLAN; se ha
+probado con EPLAN 2026. Un proyecto que no encaja con su propia descripción, o protegido con contraseña, se rechaza con un
+mensaje, nunca se lee en parte. Una copia puede tener hasta 2 GB descomprimida. Un símbolo con menos puntos de conexión que
+su función muestra los primeros.
 
 ## Autodesk Vault
 

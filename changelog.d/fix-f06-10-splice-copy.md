@@ -1,0 +1,1 @@
+- **Copied splices:** a copied or pasted splice, or one of a macro, is a device of its own with the next free tag and the parts of the original, as every other device; it kept the tag of the original before.

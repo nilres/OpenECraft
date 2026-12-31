@@ -23,7 +23,7 @@ fn sheets_of_all_pages_from_the_export_form() {
     let (mut app, ctx) = app();
     let e = app.plugins.exporter("dxf").cloned().unwrap();
     app.run_exporter(&ctx, &e, None);
-    let (e, lang, mut texts) = app.export_form.take().expect("the form of the DXF export");
+    let ExportForm { exporter: e, lang, mut texts, .. } = app.export_form.take().expect("the form of the DXF export");
     let current = app.session.prj.pages[1].name.clone();
     let field = |name: &str| e.params.iter().position(|p| p.name == name).unwrap();
     assert_eq!(texts[field("page")], current, "the form starts with the current page");
@@ -751,8 +751,6 @@ fn every_file_import_is_one_named_step_with_exact_undo_and_redo() {
     let mut other = prj.clone();
     other.check_settings.disabled.push("imported_check".into());
     let settings = openecraft_core::settings_scheme::export(&other);
-    let point = openecraft_core::plc::points(&prj, &app.session.analysis.netlist).into_iter().find(|p| !p.address.is_empty()).expect("the demo has PLC points");
-    let plc = format!("Address;Comment\n{};Imported comment\n", point.address);
     let dxf = openecraft_dwg::dwg::sheets_dxf(&prj, &app.session.analysis, &[1], false, Default::default()).unwrap();
     let styles = "PIAFILEVERSION_2.0,STBVER1\nlineweight_table{\n 0=0.0\n}\nplot_style{\n 0{\n  name=\"Normal\"\n  color=-1006632961\n  screen=100\n  lineweight=0\n }\n}\n";
     let imports = [
@@ -763,7 +761,6 @@ fn every_file_import_is_one_named_step_with_exact_undo_and_redo() {
         (file(Purpose::ChangeRequests, "requests.json", requests), "import_change_requests"),
         (file(Purpose::PdfComments, "project.pdf", commented_pdf()), "import_pdf_comments"),
         (file(Purpose::SettingsScheme, "scheme.json", settings), "import_settings"),
-        (file(Purpose::PlcTable, "symbols.csv", plc), "import_plc_symbol_table"),
         (file(Purpose::PlotStyles, "styles.stb", styles), "import_plot_styles"),
         (file(Purpose::Logo, "logo.png", png()), "set_logo"),
         (file(Purpose::Drawing, "drawing.dxf", dxf), "import_dxf"),
@@ -796,7 +793,6 @@ fn file_imports_that_fail_change_nothing() {
         file(Purpose::ChangeRequests, "requests.json", requests),
         file(Purpose::PdfComments, "project.pdf", "no pdf"),
         file(Purpose::SettingsScheme, "scheme.json", "[1]"),
-        file(Purpose::PlcTable, "symbols.csv", ""),
         file(Purpose::PlotStyles, "styles.ctb", "no table"),
         file(Purpose::Drawing, "drawing.dxf", "no drawing"),
         file(Purpose::KicadBoard, "board.net", "(export)"),
@@ -1202,7 +1198,7 @@ fn the_export_form_gives_the_revision_marking_chosen_in_it() {
     let (mut app, ctx) = app();
     let e = app.plugins.exporter("pdf").cloned().unwrap();
     app.run_exporter(&ctx, &e, None);
-    let (e, lang, mut texts) = app.export_form.take().expect("the form of the PDF export");
+    let ExportForm { exporter: e, lang, mut texts, .. } = app.export_form.take().expect("the form of the PDF export");
     let field = |name: &str| e.params.iter().position(|p| p.name == name).unwrap();
     let (_, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();
     assert!(!args.contains_key("style") && !args.contains_key("since"), "as in the project: {args:?}");
@@ -1284,6 +1280,27 @@ fn a_dropped_device_list_opens_the_import_preview_of_the_open_project() {
     assert!(app.import_preview.source.is_none());
     assert!(app.messages.last().unwrap().text.contains("open or start a project first"));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// An assignment list opened in the PLC pane is compared first, also beside imports that read the extension too.
+#[test]
+fn a_plc_list_opens_the_import_preview() {
+    let (mut app, ctx) = app();
+    let before = app.session.prj.clone();
+    let point = openecraft_core::plc::points(&before, &app.session.analysis.netlist).into_iter().find(|p| !p.address.is_empty()).expect("the demo has PLC points");
+    app.file_loaded(&ctx, file(Purpose::PlcTable, "symbols.csv", format!("Address;Comment\n{};Imported comment\n", point.address)));
+    assert_eq!(app.import_preview.merger_name(), Some("plc_list"));
+    assert_eq!(app.session.prj, before, "nothing is imported before the preview is applied");
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(60);
+    while !app.session.analysis_current() {
+        app.session.refresh(&app.plugins, false);
+        assert!(std::time::Instant::now() < until, "the project is analysed");
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    app.import_preview.refresh(&app.session);
+    one_named_step(&mut app, "import_into", |app| _ = app.import_preview.apply(&mut app.session).unwrap());
+    let after = openecraft_core::plc::points(&app.session.prj, &openecraft_core::netlist::Netlist::build(&app.session.prj, true));
+    assert_eq!(after.into_iter().find(|p| p.id == point.id).unwrap().function_text, "Imported comment");
 }
 
 #[test]
@@ -2532,14 +2549,14 @@ fn the_variants_of_a_window_macro_are_one_macro_of_the_library() {
     assert_eq!(drive, [("drive (1)", vec!["A".to_string(), "B".to_string()])]);
 }
 
-/// An editor with the project file `file` open, as its dialog opens it.
-fn editor_on(file: &std::path::Path) -> (App, egui::Context) {
+/// An editor with the project file `file` open, as its dialog opens it; boxed, as two of them fill the stack of a test.
+fn editor_on(file: &std::path::Path) -> (Box<App>, egui::Context) {
     let (mut app, ctx) = app();
     let (name, bytes) = (file.display().to_string(), std::fs::read(file).unwrap());
     let opened = io::open_project(&name, &bytes);
     app.opened_project(&ctx, name, AfterReading::Loaded { handle: None, bytes, new_window: false, target: None }, opened);
     assert_eq!(app.session.file_name.as_deref(), Some(file.to_str().unwrap()));
-    (app, ctx)
+    (Box::new(app), ctx)
 }
 
 fn rename_project(app: &mut App, name: &str) {
@@ -2560,7 +2577,7 @@ fn a_file_changed_between_two_runs_of_the_editor_is_asked_about() {
     rename_project(&mut app, "First run");
     app.save(&ctx, false);
     let mut kept = crate::app::tests::Memory::default();
-    eframe::App::save(&mut app, &mut kept);
+    eframe::App::save(&mut *app, &mut kept);
     // The copy of the project, which the editor keeps in a store of its own.
     eframe::Storage::set_string(&mut kept, "project_packed", openecraft_core::archive::pack(&app.session.prj));
     let mut theirs = openecraft_core::sample::demo_project();
@@ -2910,4 +2927,26 @@ fn a_save_while_the_files_of_others_are_read_follows_the_read() {
     assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
     drop(app);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_3d_export_asks_for_the_enclosures_where_there_are_several() {
+    let (mut app, ctx) = app();
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layout.enclosures.truncate(1);
+    let name = prj.layout.enclosures[0].name.clone();
+    app.session = crate::session::Session::new(prj.clone(), None);
+    let e = app.plugins.exporter("step").cloned().unwrap();
+    app.run_exporter(&ctx, &e, None);
+    assert!(app.export_form.is_none(), "one enclosure is no choice");
+    let second = openecraft_core::panel::new_enclosure(&mut prj, "", "+CAB9");
+    prj.layout.enclosures.push(second);
+    app.session = crate::session::Session::new(prj, None);
+    app.run_exporter(&ctx, &e, None);
+    let mut form = app.export_form.take().expect("the form of the STEP export");
+    let field = form.exporter.params.iter().position(|p| p.name == "enclosures").unwrap();
+    assert!(!app.export_form_args(&form.exporter, form.lang.as_deref(), &form.texts).unwrap().1.contains_key("enclosures"), "all of them at first");
+    form.texts[field] = format!("{name}, +CAB9");
+    let (_, args) = app.export_form_args(&form.exporter, form.lang.as_deref(), &form.texts).unwrap();
+    assert_eq!(args["enclosures"], format!("{name}, +CAB9"));
 }

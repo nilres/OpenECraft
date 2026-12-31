@@ -289,7 +289,7 @@ impl PlotFrame {
     }
 
     /// Whether a position lies inside the border of the frame (on it counts as inside).
-    fn inside(&self, pos: P) -> bool {
+    pub fn inside(&self, pos: P) -> bool {
         let b = self.border();
         pos.x >= b.min.x && pos.x <= b.max.x && pos.y >= b.min.y && pos.y <= b.max.y
     }
@@ -629,31 +629,48 @@ pub fn reference(prj: &Project, page_i: usize, pos: P) -> String {
 
 /// [`reference`] with `page` in place of the page name.
 pub fn reference_named(prj: &Project, page_i: usize, page: &str, pos: P) -> String {
-    reference_in(prj, &page_frame(prj, page_i), page_i, page, pos)
+    let (names_page, place) = place_behind(prj, &page_frame(prj, page_i), page_i, page, pos);
+    let page = if names_page { String::new() } else { prj.printed_page_name(page_i, page) };
+    format!("{}{page}{place}", prj.xref.prefix)
 }
 
-/// [`reference_named`] with the frame of the page.
-fn reference_in(prj: &Project, frame: &PlotFrame, page_i: usize, page: &str, pos: P) -> String {
+/// What a reference has behind the page: column and row with their separators, or a rung; whether that names the page
+/// itself (a rung numbered after its page). `frame` is that of the page.
+fn place_behind(prj: &Project, frame: &PlotFrame, page_i: usize, page: &str, pos: P) -> (bool, String) {
     let x = &prj.xref;
     // A rung names its place alone (and the page, if numbered after it): no row.
     match (frame.rung(page, pos), frame.ladder) {
-        (Some(rung), Some(l)) if l.page_prefix => return format!("{}{rung}", x.prefix),
-        (Some(rung), _) => return format!("{}{page}{}{rung}", x.prefix, x.separator),
+        (Some(rung), Some(l)) if l.page_prefix => return (true, rung),
+        (Some(rung), _) => return (false, format!("{}{rung}", x.separator)),
         _ => {}
     }
-    let row = if x.row { format!("{}{}", x.effective_row_separator(), frame.row_of(pos)) } else { String::new() };
     let column = frame.column_label(frame.column_index(pos), column_offset(prj, page_i, frame.column_numbering));
-    format!("{}{page}{}{column}{row}", x.prefix, x.separator)
+    let place = match (x.row, x.format.row_first) {
+        (false, _) => column,
+        (true, false) => format!("{column}{}{}", x.effective_row_separator(), frame.row_of(pos)),
+        (true, true) => format!("{}{}{column}", frame.row_of(pos), x.effective_row_separator()),
+    };
+    (false, format!("{}{place}", x.separator))
 }
 
-/// [`reference_named`] as a cross reference shows it: a position outside the plot frame
-/// has no column (nor row), `/3`. Lists of locations keep the column of the nearest one.
-/// `frame` is that of the page.
-pub fn cross_reference_in(prj: &Project, frame: &PlotFrame, page_i: usize, page: &str, pos: P) -> String {
+/// [`reference_named`] as a cross reference shows it: a position outside the plot frame has no column (nor row), `/3`,
+/// lists of locations keep the column of the nearest one; the prefix is that of the class of the page. `same_page`: the
+/// reference stands on the page itself, which it can leave out ([`crate::model::ReferenceFormat::omit_same_page`]).
+pub fn cross_reference_named(prj: &Project, page_i: usize, page: &str, pos: P, same_page: bool) -> String {
+    cross_reference_in(prj, &page_frame(prj, page_i), page_i, page, pos, same_page)
+}
+
+/// [`cross_reference_named`] with the frame of the page.
+pub fn cross_reference_in(prj: &Project, frame: &PlotFrame, page_i: usize, page: &str, pos: P, same_page: bool) -> String {
+    let prefix = prj.xref.prefix_to(prj.pages[page_i].kind);
     if !frame.inside(pos) {
-        return format!("{}{page}", prj.xref.prefix);
+        return format!("{prefix}{}", prj.printed_page_name(page_i, page));
     }
-    reference_in(prj, frame, page_i, page, pos)
+    match place_behind(prj, frame, page_i, page, pos) {
+        (true, rung) => format!("{prefix}{rung}"),
+        (false, place) if same_page && prj.xref.format.omit_same_page => place,
+        (false, place) => format!("{prefix}{}{place}", prj.printed_page_name(page_i, page)),
+    }
 }
 
 #[cfg(test)]

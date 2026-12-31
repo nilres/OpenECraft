@@ -68,12 +68,13 @@ pub fn copy_items(e: &Enclosure, ids: &[u64]) -> PanelClip {
             0 => 0,
             g => *groups.entry(g).or_insert_with(|| {
                 let id = clip.groups.len() as u64 + 1;
-                let name = e.groups.iter().find(|x| x.id == g).map(|x| x.name.clone()).unwrap_or_default();
-                clip.groups.push(ItemGroup { id, name, source: String::new() });
+                let from = e.groups.iter().find(|x| x.id == g);
+                let handle = from.and_then(|x| x.handle_among(&|item| local.get(&item).copied()));
+                clip.groups.push(ItemGroup { id, name: from.map(|x| x.name.clone()).unwrap_or_default(), source: String::new(), handle });
                 id
             }),
         };
-        let mut it = PanelItem { id: local[&i.id], x: i.x - min_x, y: i.y - min_y, anchor: Default::default(), group, ..i.clone() };
+        let mut it = PanelItem { id: local[&i.id], x: i.x - min_x, y: i.y - min_y, anchor: Default::default(), group, legend_number: 0, ..i.clone() };
         if it.mounted_on != 0 {
             it.mounted_on = local.get(&it.mounted_on).copied().unwrap_or(0);
             it.mounting_explicit = true;
@@ -94,7 +95,7 @@ pub fn paste_items(prj: &mut Project, enc: usize, clip: &PanelClip, face: Face, 
     let groups: HashMap<u64, u64> = clip.groups.iter().map(|g| (g.id, prj.new_id())).collect();
     let e = &mut prj.layout.enclosures[enc];
     for g in &clip.groups {
-        e.groups.push(ItemGroup { id: groups[&g.id], ..g.clone() });
+        e.groups.push(ItemGroup { id: groups[&g.id], handle: g.handle_among(&|item| mapping.get(&item).copied()), ..g.clone() });
     }
     let mut ids = Vec::new();
     for src in &clip.items {

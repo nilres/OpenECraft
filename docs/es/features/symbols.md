@@ -17,7 +17,7 @@ interruptores-seccionadores, interruptores automáticos, diferenciales, guardamo
 relés de sobrecarga, motores y ventiladores CA / CC / EC, lámparas de señalización,
 luminarias (L, N, PE), balizas, sirenas, aparatos de medida indicadores, registradores e
 integradores, transformadores de corriente, transformadores monofásicos y trifásicos
-(grupos de conexión) y autotransformadores, rectificadores y convertidores, bornes,
+(grupos de conexión) y autotransformadores, rectificadores y convertidores, bornes, empalmes y conectores de hilo, conexiones de embarrado,
 entradas/salidas de PLC, potenciales, puntos de interrupción, y electrónica:
 resistencias, condensadores (también polarizados), diodos, diodos Zener y fotodiodos,
 LED, transistores NPN / PNP, MOSFET de canal N, tiristor, triac, termistor NTC,
@@ -74,6 +74,31 @@ combinación. Las propiedades de un símbolo colocado muestran sus entradas como
 de conexión con un hilo se rechaza y nombra el hilo. El símbolo de instalación *Toma de
 corriente, de 1 a 4 tomas* dibuja así de una a cuatro tomas, con y sin USB e IP44. La
 comprobación *Entradas de símbolos* enumera las entradas sin valor.
+
+Un símbolo del proyecto puede tener hasta ocho **variantes** dibujadas, de la A a la H, con los mismos
+puntos de conexión. En el editor de símbolos, *Nueva variante* copia la mostrada tal como está, girada
+o reflejada; después se modifica por separado, y los gráficos nuevos pertenecen a la variante mostrada.
+Al colocar un símbolo, la tecla Tab (se cambia en *Atajos de teclado…*) recorre sus variantes, y la variante
+de un símbolo colocado es un campo de sus propiedades: identificador, designaciones e hilos se
+conservan. Comandos: `make_symbol_variant` y `remove_symbol_variant`.
+
+Con Ctrl pulsado, el símbolo por colocar se queda en su sitio y el puntero alrededor elige la variante: la primera encima, las
+demás en sentido horario. *Predeterminar* en el editor de símbolos indica con qué variante empieza una nueva colocación; los
+símbolos colocados conservan aquella con la que están dibujados. Comando: `set_default_symbol_variant`. *Predeterminar
+en la biblioteca* lo hace para todos los símbolos de la biblioteca que tienen la variante (`set_default_library_variant`). Un clic derecho en el
+símbolo en el Centro de inserción muestra sus variantes, y un clic en una coloca el símbolo con ella. El editor de símbolos muestra el
+siguiente símbolo en la misma variante o avisa de que no la tiene.
+
+Un símbolo también puede tener una variante para **imágenes de contactos** (*Nueva variante › Imagen de contactos*). La imagen de contactos
+de una bobina u otra función principal dibuja el contacto con ella en lugar del signo habitual: tumbada, tal como se dibujó (su primer punto de conexión a la izquierda: *Girada 270°* para un contacto vertical), con el
+centro entre sus puntos de conexión en la fila y reducida donde es demasiado grande. Una función auxiliar que no es un contacto también la toma.
+No cuenta entre las ocho, nunca se coloca y sus textos se omiten: las designaciones vienen del contacto. Un contacto no colocado de un
+artículo conserva el signo habitual. Comandos: `make_symbol_variant` y `remove_symbol_variant` con `image` como variante.
+
+Cada variante puede tener su propia **disposición de propiedades** (editor de símbolos, *Disposición de propiedades*; en las propiedades de un
+símbolo colocado *Predeterminado para la variante*); sin una propia tiene la del símbolo. Una colocación nueva la recibe. Un símbolo colocado
+con la disposición predeterminada de su variante toma la de la otra al cambiar de variante y conserva los textos modificados en él; uno dispuesto
+de otro modo queda como está. Comando: `set_default_property_scheme` con la variante en la clave (`user:lamp?variant=B`).
 
 La lista de normas del proyecto decide cómo se dibujan los símbolos que se entregan
 (comando `set_standards`, también solo para los símbolos con `--kind symbol`): con `ch`

@@ -1,0 +1,1 @@
+- **Wire type, part and length on a definition point:** a connection definition point also sets the wire type, the part number and the length of its connection; `list_connections` and report definitions (`connection.part`, `connection.length`) read them, and the check for contradicting definition points compares them.

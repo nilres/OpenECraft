@@ -17,7 +17,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::io as fs;
 use openecraft_ui::row_menu::{self, Offered};
 use serde_json::json;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum Tab {
@@ -70,6 +70,18 @@ pub struct ProjectsUi {
     pub sub_structure: String,
     pub sub_pages: BTreeSet<u64>,
     pub new_option: String,
+    /// The group typed for an option, until the field is left: its name and the group.
+    pub option_group: Option<(String, String)>,
+    /// The switched-off option the pane asks about: what becomes of its content.
+    pub option_leaving: Option<String>,
+    /// The section assigned content goes into (empty: none), and the name typed for one until the field is left:
+    /// its option, the section and the name.
+    pub option_section: String,
+    pub section_name: Option<(String, String, String)>,
+    /// The name or group the options are filtered by, the state shown (none: both) and the groups folded.
+    pub option_filter: String,
+    pub option_state: Option<bool>,
+    pub closed_groups: BTreeSet<String>,
     pub comment: String,
     pub pdf: bool,
     pub compact: bool,
@@ -114,7 +126,7 @@ pub fn severity_icon(ui: &egui::Ui, s: Severity) -> RichText {
 }
 
 /// The commands of the project management plugin the pane runs.
-const COMMANDS: [&str; 8] = ["check_project_data", "discard_subproject", "define_model_option", "remove_model_option", "assign_model_option", "unassign_model_option", "set_model_option", "apply_model_options"];
+const COMMANDS: [&str; 9] = ["check_project_data", "discard_subproject", "define_model_option", "remove_model_option", "assign_model_option", "unassign_model_option", "set_model_option", "set_model_option_section", "apply_model_options"];
 
 /// The commands of the project management plugin are there (the plugin is switched on).
 pub fn commands_on(plugins: &Plugins) -> bool {
@@ -138,6 +150,8 @@ pub enum Step {
     Insert(Box<Project>, String),
     /// Adds the model option of the name (an option of the name keeps its description and condition).
     Define(String),
+    /// Puts the option of the name into the group, or out of its group (empty).
+    Group(String, String),
     /// Shows or hides the content of the option of the name.
     SetActive(String, bool),
     /// Makes the pages or page items of the ids content of the option of the name.
@@ -146,6 +160,12 @@ pub enum Step {
     Unassign(Vec<u64>),
     /// Removes the option of the name; its content stays in the project.
     Remove(String),
+    /// Into a section of the option: the option, the section and the ids.
+    AssignSection(String, String, Vec<u64>),
+    /// A section of an option gets another name, or is dissolved (none).
+    Section(String, String, Option<String>),
+    /// Removes a switched-off option and deletes its content.
+    RemoveContent(String),
     /// Switches the options with a condition by the configurator options.
     ApplyConditions,
     /// Repairs the repairable findings of the verification.
@@ -172,7 +192,7 @@ pub enum Done {
 /// plugin switched off they give [`plugin_off`] and change nothing (the pane disables them). The batch and taking out
 /// and inserting a subproject have no command of their own and are steps of the pane. A step refused changes nothing.
 pub fn projects_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Done, String> {
-    let command_step = matches!(step, Step::Discard(_) | Step::Define(_) | Step::SetActive(..) | Step::Assign(..) | Step::Unassign(_) | Step::Remove(_) | Step::ApplyConditions | Step::Repair);
+    let command_step = matches!(step, Step::Discard(_) | Step::Define(_) | Step::Group(..) | Step::SetActive(..) | Step::Assign(..) | Step::Unassign(_) | Step::Remove(_) | Step::RemoveContent(_) | Step::AssignSection(..) | Step::Section(..) | Step::ApplyConditions | Step::Repair);
     if command_step && !commands_on(plugins) {
         return Err(plugin_off().to_string());
     }
@@ -180,10 +200,20 @@ pub fn projects_step(session: &mut Session, plugins: &Plugins, step: Step) -> Re
     match step {
         Step::Discard(name) => run("discard_subproject", json!({ "name": name })).map(|_| Done::Nothing),
         Step::Define(name) => run("define_model_option", json!({ "name": name.trim() })).map(|_| Done::Nothing),
+        Step::Group(name, group) => run("define_model_option", json!({ "name": name, "group": group.trim() })).map(|_| Done::Nothing),
         Step::SetActive(name, active) => run("set_model_option", json!({ "name": name, "active": active })).map(|_| Done::Nothing),
         Step::Assign(name, ids) => run("assign_model_option", json!({ "name": name, "ids": ids })).map(|a| a["note"].as_str().map_or(Done::Nothing, |note| Done::Note(note.into()))),
+        Step::AssignSection(name, section, ids) => run("assign_model_option", json!({ "name": name, "section": section.trim(), "ids": ids })).map(|a| a["note"].as_str().map_or(Done::Nothing, |note| Done::Note(note.into()))),
+        Step::Section(name, section, new) => {
+            let mut args = json!({ "name": name, "section": section });
+            if let Some(new) = new {
+                args["new_name"] = json!(new.trim());
+            }
+            run("set_model_option_section", args).map(|_| Done::Nothing)
+        }
         Step::Unassign(ids) => run("unassign_model_option", json!({ "ids": ids })).map(|_| Done::Nothing),
         Step::Remove(name) => run("remove_model_option", json!({ "name": name })).map(|_| Done::Nothing),
+        Step::RemoveContent(name) => run("remove_model_option", json!({ "name": name, "content": true })).map(|_| Done::Nothing),
         Step::ApplyConditions => run("apply_model_options", json!({})).map(|a| Done::Switched(a["switched"].as_array().map_or(0, Vec::len))),
         Step::Batch(b) => {
             let mut n = 0;
@@ -551,7 +581,7 @@ fn subprojects_tab(prj: &Project, plugins: &Plugins, st: &mut ProjectsUi, ui: &m
                     continue;
                 }
                 let mut on = st.sub_pages.contains(&pg.id);
-                let label = format!("{} {}", openecraft_core::structure::page_full_name(pg), pg.description);
+                let label = format!("{} {}", prj.page_full_name(pg), pg.description);
                 if ui.add_enabled(!pg.locked || on, egui::Checkbox::new(&mut on, label)).changed() {
                     if on {
                         st.sub_pages.insert(pg.id);
@@ -567,6 +597,57 @@ fn subprojects_tab(prj: &Project, plugins: &Plugins, st: &mut ProjectsUi, ui: &m
         }
     });
     (action, discard.map(Step::Discard))
+}
+
+/// The options the pane lists, by their place in the project: those without a group, then each group by its name.
+/// `text` is looked for in the name and the group; `state` leaves only the active or the inactive ones.
+pub fn option_rows(prj: &Project, text: &str, state: Option<bool>) -> Vec<(String, Vec<usize>)> {
+    let text = text.trim().to_lowercase();
+    let mut groups: Vec<(String, Vec<usize>)> = Vec::new();
+    for (i, o) in prj.model_options.options.iter().enumerate() {
+        if state.is_some_and(|s| s != o.active) || ![&o.name, &o.group].iter().any(|t| t.to_lowercase().contains(&text)) {
+            continue;
+        }
+        match groups.iter_mut().find(|(name, _)| *name == o.group) {
+            Some((_, rows)) => rows.push(i),
+            None => groups.push((o.group.clone(), vec![i])),
+        }
+    }
+    groups.sort_by(|(a, _), (b, _)| b.is_empty().cmp(&a.is_empty()).then_with(|| openecraft_core::model::natural_cmp(a, b)));
+    groups
+}
+
+/// The rows of the sections of the option `o`, below its own; `here` are the objects of the open page.
+fn section_rows(ui: &mut egui::Ui, st: &mut ProjectsUi, o: &options::ModelOption, here: &BTreeSet<u64>, selected: &mut BTreeSet<u64>, plugins: &Plugins) -> Option<Step> {
+    let (on, off) = (commands_on(plugins), plugin_off());
+    let mut step = None;
+    for (section, ids) in &o.sections {
+        let of = |s: &(String, String, String)| s.0 == o.name && s.1 == *section;
+        ui.label("");
+        let mut name = st.section_name.as_ref().filter(|s| of(s)).map_or_else(|| section.clone(), |s| s.2.clone());
+        let r = ui.add_enabled(on, openecraft_ui::ui_kit::text_field(ui, &mut name, 100.0)).on_hover_text(tr("Section of the option")).on_disabled_hover_text(off);
+        if r.changed() {
+            st.section_name = Some((o.name.clone(), section.clone(), name.clone()));
+        }
+        if r.lost_focus() && st.section_name.take_if(|s| of(s)).is_some() && !name.trim().is_empty() && name.trim() != section {
+            step = Some(Step::Section(o.name.clone(), section.clone(), Some(name)));
+        }
+        for _ in 0..3 {
+            ui.label("");
+        }
+        ui.label(tr_fmt!("{} objects", ids.len()));
+        ui.horizontal(|ui| {
+            let on_page: BTreeSet<u64> = ids.intersection(here).copied().collect();
+            if ui.add_enabled(!on_page.is_empty(), egui::Button::new(tr("Select"))).on_hover_text(tr("Selects the objects of the section on the open page")).clicked() {
+                *selected = on_page;
+            }
+            if ui.add_enabled(on, egui::Button::new(tr("Dissolve"))).on_hover_text(tr("Removes the section; its objects stay in the option")).on_disabled_hover_text(off).clicked() {
+                step = Some(Step::Section(o.name.clone(), section.clone(), None));
+            }
+        });
+        ui.end_row();
+    }
+    step
 }
 
 /// Draws the model options; the descriptions and conditions as typed go to `typed`, applied after drawing.
@@ -585,23 +666,73 @@ fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, select
             ui.label(tr_fmt!("The current page belongs to option {}.", o.name));
         }
         let config = &prj.configuration;
+        // One option needs no filter, and one typed before does not hide it.
+        let several = prj.model_options.options.len() > 1;
+        if several {
+            ui.horizontal_wrapped(|ui| {
+                ui.add(egui::TextEdit::singleline(&mut st.option_filter).hint_text(tr("Filter…")).desired_width(160.0)).on_hover_text(tr("Name or group"));
+                for (state, label) in [(None, tr("All")), (Some(true), tr("Switched on")), (Some(false), tr("Switched off"))] {
+                    ui.selectable_value(&mut st.option_state, state, label);
+                }
+            });
+        }
+        let groups = if several { option_rows(prj, &st.option_filter, st.option_state) } else { option_rows(prj, "", None) };
+        if several && groups.is_empty() {
+            ui.weak(tr("No option fits the filter."));
+        }
+        let into = st.option_section.trim().to_string();
+        let assign = |option: String, ids: Vec<u64>| if into.is_empty() { Step::Assign(option, ids) } else { Step::AssignSection(option, into.clone(), ids) };
+        let here: BTreeSet<u64> = prj.pages.get(session.page).map(options::item_ids).unwrap_or_default().into_iter().collect();
+        // A search looks into the folded groups too.
+        let searching = several && !st.option_filter.trim().is_empty();
         egui::ScrollArea::horizontal().id_salt("model_options_scroll").auto_shrink([false, true]).show(ui, |ui| {
-            egui::Grid::new("model_options").striped(true).num_columns(6).spacing([10.0, 4.0]).show(ui, |ui| {
-                for h in [tr("Active"), tr("Name"), tr("Description"), tr("Condition"), tr("Content"), ""] {
+            egui::Grid::new("model_options").striped(true).num_columns(7).spacing([10.0, 4.0]).show(ui, |ui| {
+                for h in [tr("Active"), tr("Name"), tr("Group"), tr("Description"), tr("Condition"), tr("Content"), ""] {
                     ui.strong(h);
                 }
                 ui.end_row();
-                for (i, o) in prj.model_options.options.iter().enumerate() {
+                let mut rows: Vec<usize> = Vec::new();
+                let mut heads: BTreeMap<usize, (&str, usize)> = BTreeMap::new();
+                for (group, held) in &groups {
+                    if !group.is_empty() {
+                        heads.insert(held[0], (group, held.len()));
+                    }
+                    rows.extend(held);
+                }
+                for (i, o) in rows.into_iter().map(|i| (i, &prj.model_options.options[i])) {
+                    let open = searching || !st.closed_groups.contains(&o.group);
+                    if let Some((group, n)) = heads.get(&i) {
+                        ui.label("");
+                        if ui.selectable_label(false, egui::RichText::new(format!("{} {group} ({n})", if open { "⏷" } else { "▶" })).strong()).clicked() && !searching && !st.closed_groups.remove(*group) {
+                            st.closed_groups.insert(group.to_string());
+                        }
+                        ui.end_row();
+                    }
+                    if !open && !o.group.is_empty() {
+                        continue;
+                    }
                     let menu = row_menu::begin(ui, ("option", &o.name));
                     let pages = options::page_count(prj, o);
                     let mut fields = OptionFields { row: i, name: o.name.clone(), description: o.description.clone(), condition: o.condition.clone() };
-                    let mut active = o.active;
                     let by_hand = o.condition.trim().is_empty();
-                    let r = ui.add_enabled(by_hand && on, egui::Checkbox::new(&mut active, ""));
-                    if r.on_disabled_hover_text(if on { tr("Follows its condition: use Apply conditions") } else { off }).changed() {
-                        step = Some(Step::SetActive(o.name.clone(), active));
+                    // The one choice of a group shows as such; a click on the chosen one switches it off.
+                    let r = if o.group.is_empty() {
+                        ui.add_enabled(by_hand && on, egui::Checkbox::without_text(&mut o.active.clone()))
+                    } else {
+                        ui.add_enabled(by_hand && on, egui::RadioButton::new(o.active, "")).on_hover_text(tr("Switches the other options of its group off"))
+                    };
+                    if r.on_disabled_hover_text(if on { tr("Follows its condition: use Apply conditions") } else { off }).clicked() {
+                        step = Some(Step::SetActive(o.name.clone(), !o.active));
                     }
                     ui.label(&o.name);
+                    let mut group = st.option_group.as_ref().filter(|(name, _)| *name == o.name).map_or_else(|| o.group.clone(), |(_, group)| group.clone());
+                    let r = why(ui.add_enabled(on, openecraft_ui::ui_kit::text_field(ui, &mut group, 100.0)).on_hover_text(tr("Only one option of a group is active")));
+                    if r.changed() {
+                        st.option_group = Some((o.name.clone(), group.clone()));
+                    }
+                    if r.lost_focus() && st.option_group.take_if(|(name, _)| *name == o.name).is_some() && group.trim() != o.group {
+                        step = Some(Step::Group(o.name.clone(), group));
+                    }
                     why(ui.add_enabled(on, openecraft_ui::ui_kit::text_field(ui, &mut fields.description, 180.0)));
                     ui.horizontal(|ui| {
                         let r = why(ui.add_enabled(on, egui::TextEdit::singleline(&mut fields.condition).hint_text(tr("HEATER=yes")).desired_width(140.0)));
@@ -615,27 +746,50 @@ fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, select
                     ui.label(tr_fmt!("{} objects, {} pages", o.members.len(), pages));
                     ui.horizontal(|ui| {
                         if why(ui.add_enabled(on && !selection.is_empty(), egui::Button::new(tr("Assign selection"))).offered(tr("Assign selection"))).clicked() {
-                            step = Some(Step::Assign(o.name.clone(), selection.clone()));
+                            step = Some(assign(o.name.clone(), selection.clone()));
                         }
                         if ui.add_enabled(on, egui::Button::new(tr("Assign page"))).on_hover_text(tr("Makes the current page content of the option")).offered(tr("Assign page")).refused(off).clicked() {
-                            step = Some(Step::Assign(o.name.clone(), vec![page_id]));
+                            step = Some(assign(o.name.clone(), vec![page_id]));
                         }
                         if ui.add_enabled_ui(on, |ui| icons::button(ui, Icon::Delete, tr("Removes the option; its content stays in the project"))).inner.refused(off).clicked() {
-                            step = Some(Step::Remove(o.name.clone()));
+                            // A switched-off option may take its content with it: the pane asks.
+                            if o.active || o.members.is_empty() {
+                                step = Some(Step::Remove(o.name.clone()));
+                            } else {
+                                st.option_leaving = Some(o.name.clone());
+                            }
                         }
                     });
                     typed.push(fields);
                     ui.end_row();
                     menu.end(ui);
+                    step = section_rows(ui, st, o, &here, selected, plugins).or(step.take());
                 }
             });
         });
+        let leaving = st.option_leaving.take().and_then(|name| prj.model_options.get(&name)).filter(|o| !o.active);
+        if let Some(o) = leaving {
+            openecraft_ui::ui_kit::hairline(ui);
+            ui.label(tr_fmt!("Remove the switched-off option {}? It has {} objects, {} of them pages.", o.name, o.members.len(), options::page_count(prj, o)));
+            ui.horizontal_wrapped(|ui| {
+                let delete = ui.add_enabled(on, egui::Button::new(tr("Delete its content too"))).on_hover_text(tr("Deletes the pages and objects of the option from the project")).on_disabled_hover_text(off);
+                let keep = ui.add_enabled(on, egui::Button::new(tr("Keep its content"))).on_hover_text(tr("Puts the pages and objects of the option back into the project")).on_disabled_hover_text(off);
+                if delete.clicked() {
+                    step = Some(Step::RemoveContent(o.name.clone()));
+                } else if keep.clicked() {
+                    step = Some(Step::Remove(o.name.clone()));
+                } else if !ui.button(tr("Cancel")).clicked() {
+                    st.option_leaving = Some(o.name.clone());
+                }
+            });
+        }
         openecraft_ui::ui_kit::hairline(ui);
         ui.horizontal_wrapped(|ui| {
             ui.add(egui::TextEdit::singleline(&mut st.new_option).hint_text(tr("New option")).desired_width(160.0));
             if why(ui.add_enabled_ui(on && !st.new_option.trim().is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Add"))).inner).clicked() {
                 step = Some(Step::Define(st.new_option.clone()));
             }
+            ui.add(egui::TextEdit::singleline(&mut st.option_section).hint_text(tr("Section")).desired_width(120.0)).on_hover_text(tr("Assigned objects and pages go into this section of the option; empty: those in a section stay there"));
             if why(ui.add_enabled(on && !selection.is_empty(), egui::Button::new(tr("Take selection out of its option")))).clicked() {
                 step = Some(Step::Unassign(selection.clone()));
             }

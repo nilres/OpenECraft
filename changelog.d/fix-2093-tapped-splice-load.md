@@ -1,0 +1,1 @@
+- **Loads tapped at a splice:** a cable whose conductor runs through a splice in one piece (`function.continuous_points`) is sized with the loads tapped there too. They were left out before, so a cable too thin for them was found to be right.

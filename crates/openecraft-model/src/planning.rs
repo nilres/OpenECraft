@@ -4,6 +4,7 @@
 
 use crate::model::preplanning::{PlannedDevice, PlanningKind, Segment};
 use crate::model::Project;
+use crate::structure::schemes::DeviceKind;
 use crate::structure::Dt;
 use std::collections::{BTreeSet, HashMap};
 
@@ -51,10 +52,15 @@ pub fn structure(prj: &Project, id: u64) -> (String, String) {
     (function, location)
 }
 
-/// Complete device tag of a planned device (`=A1+L1-M1`).
-pub fn full_tag(prj: &Project, seg: u64, d: &PlannedDevice) -> String {
+/// The designation of a planned device with every aspect of its place, also those that do not identify it.
+fn designation(prj: &Project, seg: u64, d: &PlannedDevice) -> String {
     let (function, location) = structure(prj, seg);
     Dt { function, location, ..Default::default() }.complete(&d.tag)
+}
+
+/// Complete device tag of a planned device (`=A1+L1-M1`).
+pub fn full_tag(prj: &Project, seg: u64, d: &PlannedDevice) -> String {
+    prj.structures.identity(DeviceKind::General, &designation(prj, seg, d))
 }
 
 /// The tag of the device a planned device was refined into, while that device exists: it
@@ -149,7 +155,7 @@ pub fn completed(prj: &Project, within: &dyn Fn(&Dt) -> bool) -> Completed {
     let segments = &prj.preplanning.segments;
     let mut out = Completed::default();
     for (si, s) in segments.iter().enumerate() {
-        let mut open: Vec<usize> = (0..s.devices.len()).filter(|&i| within(&Dt::parse(&full_tag(prj, s.id, &s.devices[i])))).collect();
+        let mut open: Vec<usize> = (0..s.devices.len()).filter(|&i| within(&Dt::parse(&designation(prj, s.id, &s.devices[i])))).collect();
         let children = |d: &PlannedDevice| -> Vec<usize> { (0..s.devices.len()).filter(|&i| d.id != 0 && s.devices[i].parent == d.id).collect() };
         // From the innermost objects outwards, so that a container goes after what it holds.
         loop {

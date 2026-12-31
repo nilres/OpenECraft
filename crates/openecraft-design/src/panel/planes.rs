@@ -10,7 +10,7 @@
 //! and from below, the front at the bottom and at the top.
 
 use crate::panel::EnclosureExt;
-use super::{face_frame, in_frame, item_box, item_name, CheckKind, DoorHinge, Enclosure, Face, ItemKind, PLATE_MARGIN, PLATE_THICKNESS};
+use super::{face_frame, in_frame, item_surfaces, item_box, item_name, CheckKind, DoorHinge, Enclosure, Face, ItemKind, PLATE_MARGIN, PLATE_THICKNESS};
 use crate::geom::{p, P};
 use crate::issue::Severity;
 use crate::model::Project;
@@ -67,7 +67,7 @@ fn base_of(pl: &MountingPlane) -> Face {
 /// Title of a side of a plane: its name and where the side is seen from.
 pub fn plane_face_title(e: &Enclosure, face: Face) -> String {
     let Face::Plane(id, side) = face else { return face.title().to_string() };
-    let Some(pl) = plane(e, id) else { return face.title().to_string() };
+    let Some(pl) = plane(e, id) else { return item_surfaces::title(e, face).unwrap_or_else(|| face.title().to_string()) };
     let n = plane_normal(e, pl, side);
     let name = &pl.name;
     if n[2] > 0.5 {
@@ -85,8 +85,12 @@ pub fn plane_face_title(e: &Enclosure, face: Face) -> String {
     }
 }
 
-/// Key of a side of a plane on the command line: `plane1a`, `plane1b`, `plane2a`, ….
+/// Key of a side of a plane on the command line: `plane1a`, `plane1b`, `plane2a`, …; of the side of an item
+/// `item12_left`.
 pub fn plane_face_key(e: &Enclosure, face: Face) -> String {
+    if let Some(key) = item_surfaces::key(e, face) {
+        return key;
+    }
     match face {
         Face::Plane(id, s) => format!("plane{}{}", e.planes.iter().position(|x| x.id == id).map_or(0, |k| k + 1), if s == 0 { "a" } else { "b" }),
         f => f.key().into(),
@@ -96,6 +100,9 @@ pub fn plane_face_key(e: &Enclosure, face: Face) -> String {
 /// A side of a plane from its key (`plane1a`; `plane1`: its side a).
 pub fn plane_face_from_key(e: &Enclosure, key: &str) -> Option<Face> {
     let k = key.trim().to_lowercase();
+    if let Some(face) = item_surfaces::from_key(e, &k) {
+        return Some(face);
+    }
     let rest = k.strip_prefix("plane")?;
     let (num, side) = match rest.chars().last() {
         Some('a') => (&rest[..rest.len() - 1], 0),
@@ -334,7 +341,7 @@ fn seen_onto(n: V3) -> (V3, V3) {
 /// Frame of a side of a plane (see `super::face_frame`); the frame of the mounting
 /// plate for a plane the cabinet does not have.
 pub(super) fn frame(e: &Enclosure, face: Face) -> [V3; 4] {
-    let (Face::Plane(_, side), Some(pl)) = (face, plane_of(e, face)) else { return face_frame(e, Face::Plate) };
+    let (Face::Plane(_, side), Some(pl)) = (face, plane_of(e, face)) else { return item_surfaces::shape(e, face).map_or_else(|| face_frame(e, Face::Plate), |s| s.0) };
     let (lo, hi) = sheet_box(e, pl);
     let n = plane_normal(e, pl, side);
     let (u, v) = seen_onto(n);
@@ -347,13 +354,13 @@ pub(super) fn frame(e: &Enclosure, face: Face) -> [V3; 4] {
 
 /// Size of a side of a plane: its sheet.
 pub(super) fn face_size(e: &Enclosure, face: Face) -> (f32, f32) {
-    plane_of(e, face).map_or((0.0, 0.0), |x| (x.w, x.h))
+    plane_of(e, face).map(|x| (x.w, x.h)).or_else(|| item_surfaces::shape(e, face).map(|s| s.1)).unwrap_or((0.0, 0.0))
 }
 
 /// How far items may stand out of a side of a plane: up to the wall, the mounting plate
 /// or the door it faces.
 pub(super) fn face_room(e: &Enclosure, face: Face) -> f32 {
-    let (Face::Plane(_, side), Some(pl)) = (face, plane_of(e, face)) else { return 0.0 };
+    let (Face::Plane(_, side), Some(pl)) = (face, plane_of(e, face)) else { return item_surfaces::room(e, face).unwrap_or(0.0) };
     let (lo, hi) = sheet_box(e, pl);
     let n = plane_normal(e, pl, side);
     let t = e.wall();

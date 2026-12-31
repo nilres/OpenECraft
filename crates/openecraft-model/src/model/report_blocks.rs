@@ -43,6 +43,53 @@ pub struct ReportPart {
     pub view: ReportView,
 }
 
+/// A report table placed on a drawing page (`TextItem::table`). It takes a fixed area, whatever the report holds:
+/// title, column names and `rows` rows.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PlacedReport {
+    pub report: ReportId,
+    /// Report scheme; empty: the form of the report.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub scheme: String,
+    /// Only the groups matching these patterns, as [`ReportPart::groups`].
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub groups: String,
+    /// Only the rows that lead to an item of the page the table is on.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub this_page: bool,
+    /// The rows there is room for.
+    pub rows: usize,
+}
+
+impl Default for PlacedReport {
+    fn default() -> Self {
+        PlacedReport { report: ReportKind::DeviceList.into(), scheme: String::new(), groups: String::new(), this_page: false, rows: 10 }
+    }
+}
+
+impl PlacedReport {
+    /// Width of a table without a width of its own (mm).
+    pub const WIDTH: f32 = 180.0;
+    pub const MAX_ROWS: usize = 200;
+    /// Height of the title, of the column names (two lines) and of the note below the rows (mm).
+    pub const TITLE_H: f32 = 7.0;
+    pub const HEAD_H: f32 = 8.0;
+    pub const NOTE_H: f32 = 6.0;
+
+    /// Height of a row with texts of the height `size`.
+    pub fn row_height(size: f32) -> f32 {
+        size * 2.0
+    }
+
+    /// Width and height of the area of the table of the text `t`.
+    pub fn extent(&self, t: &super::TextItem) -> (f32, f32) {
+        let width = if t.width > 0.0 { t.width } else { Self::WIDTH };
+        // One more: the row of the total.
+        (width, Self::TITLE_H + Self::HEAD_H + (self.rows + 1) as f32 * Self::row_height(t.size) + Self::NOTE_H)
+    }
+}
+
 impl ReportPart {
     /// The page belongs to the report block `b`: not a page the user made nor one output from another project.
     pub fn is_of(&self, b: &ReportBlock) -> bool {
@@ -147,6 +194,9 @@ pub struct PageTable {
     /// Total row below the last row (a cell per column); empty: none.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub totals: Vec<String>,
+    /// What each row is when some are not rows of the report; empty: all are.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub marks: Vec<RowMark>,
     /// Every second row shaded.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shade_rows: bool,
@@ -189,6 +239,29 @@ impl PageTable {
     }
 }
 
+/// What a row of a [`PageTable`] is.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RowMark {
+    pub kind: RowKind,
+    /// The level of a heading and of the sums below its rows; the outermost has 0.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub level: u8,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RowKind {
+    /// The heading of the rows below it, its text in the first cell.
+    Heading,
+    /// Sums of rows above it.
+    Sum,
+    /// A row of the report; also a kind of a newer version.
+    #[default]
+    #[serde(other)]
+    Row,
+}
+
 /// One element of the terminal line-up drawing.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -199,6 +272,34 @@ pub struct LineupBox {
     /// End bracket or end plate.
     pub accessory: bool,
     pub spare: bool,
+}
+
+/// The page numbers of a report block: they count on from the last page before the block.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BlockNumbering {
+    /// Distance of the first page from the page before it; 1: the next number.
+    pub offset: u32,
+    /// The first page takes the next multiple of this number (page 47 and an offset of 10 give 60 for 10); 0 or 1: any.
+    pub round: u32,
+    /// Offset and rounding for the first page of every group, not only for the first page of the block.
+    pub every_group: bool,
+    /// The further pages of a group are subpages of its first one (`60.1`, `60.2`).
+    pub subpages: bool,
+}
+
+impl Default for BlockNumbering {
+    fn default() -> Self {
+        BlockNumbering { offset: 1, round: 0, every_group: false, subpages: false }
+    }
+}
+
+impl BlockNumbering {
+    /// The number of a first page after the page numbered `last`.
+    pub fn next(&self, last: u64) -> u64 {
+        let n = last.saturating_add(u64::from(self.offset.max(1)));
+        n.checked_next_multiple_of(u64::from(self.round.max(1))).unwrap_or(n)
+    }
 }
 
 /// A set of report pages generated together.
@@ -243,6 +344,25 @@ pub struct ReportBlock {
     /// Not generated again: its pages keep the content they had when it was frozen ([`ReportPart::held`]).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub frozen: bool,
+    /// Description of the generated pages with placeholders (`crate::report_blocks::describe`); empty: the title of the
+    /// report with the group.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub description: String,
+    /// The pages of a group take the structure of its device tag (`=A1+CAB1-X1`: function A1, location CAB1) instead of
+    /// that of the block, which stands for a tag without one.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub own_structure: bool,
+    /// How its pages are numbered with every generation; none: they keep the names they have.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub numbering: Option<BlockNumbering>,
+    /// The sheet number supplement of its first page (`page.sheet_supplement`), counting up on the others with every
+    /// generation; none: the pages keep theirs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sheet_start: Option<u32>,
+    /// A format of the project that says whether the block applies (`project.name = "Line 1"`); one that does
+    /// not has no pages. Empty: it applies.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub condition: String,
     /// The report the pages were last generated from, as `language:hash` (the rows are texts of a language); empty: not
     /// known (never generated, by an older version, or a block that follows the project). Derived, so it raises no file format.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -257,15 +377,20 @@ impl Default for ReportBlock {
             kind: ReportKind::TerminalDiagram.into(),
             scheme: String::new(),
             per_group: true,
-            empty_page: false,
             groups: String::new(),
             group_rows: 0,
+            empty_page: false,
             function: String::new(),
             location: String::new(),
             section: 0,
             view: Default::default(),
             auto: false,
             frozen: false,
+            description: String::new(),
+            own_structure: false,
+            numbering: None,
+            sheet_start: None,
+            condition: String::new(),
             result: String::new(),
         }
     }

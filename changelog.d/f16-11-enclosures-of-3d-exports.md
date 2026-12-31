@@ -1,0 +1,1 @@
+- **Enclosures of the 3D exports:** the exports of the panel layout as glTF, STEP, IGES, IFC, JT, Parasolid and SolidCraft take the enclosures to write (`enclosures`); the chosen ones keep their places to each other and start at the origin. The new export `layout_3d_zip` writes a file per enclosure into a ZIP archive, in the file type chosen (roadmap F16.11, #2574).

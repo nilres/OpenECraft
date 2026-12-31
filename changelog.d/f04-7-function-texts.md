@@ -1,0 +1,1 @@
+- **Function texts of a device:** *Function texts of the device…* lists the function texts of all functions of a device, placed or not, in one dialog and carries one over to the others in one step. For scripts: `list_function_texts` and `set_function_texts`.

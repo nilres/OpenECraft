@@ -1,0 +1,1 @@
+- **Message texts on the page:** *View › Message texts* writes the errors and warnings of the project check beside the objects they are about, on the screen only. A text disappears with its message ([#1956](https://github.com/nilres/OpenECraft/issues/1956)).

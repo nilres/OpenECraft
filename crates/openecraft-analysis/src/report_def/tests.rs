@@ -368,6 +368,16 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
     assert!(cables.targets.contains(&Some((last, id))));
 }
 
+/// F09.10: a report definition names the cables in short.
+#[test]
+fn a_cable_row_shows_the_cable_in_short() {
+    let mut prj = openecraft_core::model::Project::new_default();
+    let id = prj.new_id();
+    prj.cables.push(openecraft_core::model::Cable { id, tag: "-W1".into(), cable_type: "NYM-J".into(), cores: "BN BU GNYE".into(), cross_section: "2.5 mm²".into(), length: 12.0, ..Default::default() });
+    let def = ReportDef { root: ReportRoot::Cable, columns: vec![col("Size", "cable.size", 1.0), col("Cable", "cable.type_size_length", 1.0)], ..ReportDef::default() };
+    assert_eq!(run_alone(&prj, &def).unwrap().rows, vec![vec!["3G2.5 mm²".to_string(), "NYM-J 3G2.5 mm² 12 m".into()]]);
+}
+
 #[test]
 fn a_device_row_leads_where_the_row_of_the_device_list_leads() {
     let def = ReportDef { root: ReportRoot::Device, columns: vec![col("Device", "device.tag", 1.0)], ..ReportDef::default() };
@@ -890,6 +900,7 @@ fn lineup_table(prj: &Project) -> Table {
                 openecraft_core::strips::ElementKind::Spare(l) => (tr("Spare terminal"), l.clone(), None),
                 openecraft_core::strips::ElementKind::EndBracket => (tr("End bracket"), String::new(), None),
                 openecraft_core::strips::ElementKind::EndPlate => (tr("End plate"), String::new(), None),
+                openecraft_core::strips::ElementKind::Accessory(_) => (tr("Accessory"), String::new(), None),
             };
             let jumper = e.at_level(1).and_then(|l| numbers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
             let row = vec![
@@ -1222,7 +1233,7 @@ fn cable_table(prj: &Project, conns: &[Connection]) -> Table {
         ("Cross-section", 0.8),
     ]);
     for cable in crate::reports::sorted_cables(prj) {
-        let used = crate::reports::cable_connections(prj, conns, &cable.tag);
+        let used = openecraft_core::cable_ends::connections_of(prj, conns, &cable.tag);
         let length = if cable.length > 0.0 { format!("{}", cable.length) } else { String::new() };
         let mut cores = cable.core_list();
         for c in &used {
@@ -1792,10 +1803,10 @@ fn every_report_of_a_code_step_gives_the_table_of_its_function_and_reads_only_wh
             without_rows.push(k);
         }
     }
-    assert_eq!(without_rows, [ReportKind::InstallationCircuits], "the others have rows on some project");
+    assert_eq!(without_rows, [ReportKind::InstallationCircuits, ReportKind::OptionsOverview], "the others have rows on some project");
 }
 
-/// The demo with a copper bar and two KNX devices, which no example has.
+/// The demo with a copper bar, two KNX devices, an assembly and a placed macro, which no example has.
 fn bars_and_bus() -> Project {
     use openecraft_core::model::{DeviceData, PartRef};
     let mut prj = demo_project();
@@ -1805,6 +1816,13 @@ fn bars_and_bus() -> Project {
         prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: number.into(), count: 1, ..Default::default() }], ..Default::default() });
         openecraft_core::properties::set(&mut prj, &Object::Device(tag.to_string()), openecraft_core::knx::ADDRESS, address).unwrap();
     }
+    let components = vec![openecraft_core::parts::Component { number: "GEN.KNX-PS-320".into(), quantity: 2.0, ..Default::default() }];
+    prj.parts.push(openecraft_core::parts::Part { number: "SET".into(), description: "Two in a set".into(), components, ..Default::default() });
+    prj.devices.get_mut("-M1").unwrap().parts.push(PartRef { number: "SET".into(), count: 1, ..Default::default() });
+    let page = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    let items = vec![prj.pages[page].symbols[0].id];
+    prj.component_classes.push(openecraft_core::macros::Macro { name: "Pump".into(), description: "Pump drive".into(), ..Default::default() }.into());
+    prj.pages[page].macro_boxes.push(openecraft_core::model::macro_box::MacroBox { id: 900_001, name: "Pump".into(), values: [("KW".to_string(), "1.5".to_string())].into(), items, ..Default::default() });
     prj
 }
 
@@ -2472,6 +2490,41 @@ fn a_grouped_row_lists_its_values_with_their_links() {
     assert!(cell.targets.len() > 1);
 }
 
+/// F06.3: what joins the ends of a connection and how the project holds it, as columns and filters.
+#[test]
+fn connections_are_filtered_by_kind_and_administration() {
+    use openecraft_core::model::connection::PinKey;
+    use openecraft_core::model::{ConnDef, JumperKind};
+    use openecraft_core::netlist::Connection;
+    let mut prj = demo_project();
+    let ends: Vec<u64> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == "lamp").map(|s| s.id).take(2).collect();
+    prj.pages[0].conn_defs.push(ConnDef { id: 999_999, from: Some(PinKey(ends[0], 0)), to: Some(PinKey(ends[1], 1)), number: "U1".into(), part: "LAPP.4520".into(), length: 2.5, ..Default::default() });
+    let an = Analysis::build(&prj);
+    let list = |filter: &str| {
+        let def = ReportDef { filter: filter.into(), columns: ["number", "connection.kind", "administration"].map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+        run(&prj, &an, &def).unwrap().rows
+    };
+    assert_eq!(list("administration = \"unplaced\""), [["U1", "wire", "unplaced"]]);
+    let def = ReportDef { filter: "length > 2 m".into(), columns: ["number", "connection.part", "connection.length"].map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+    assert_eq!(run(&prj, &an, &def).unwrap().rows, [["U1", "LAPP.4520", "2.5 m"]]);
+    let cores = list("kind = \"cable\"");
+    assert_eq!(cores.len(), an.connections.iter().filter(|c| c.joint.is_empty() && !c.cable.is_empty()).count());
+    assert!(!cores.is_empty());
+    // One of each value.
+    let c = |joint: &'static str, cable: &str, wires: &[(usize, u64)], planned: bool| {
+        let c = Connection { joint, cable: cable.into(), wires: wires.into(), planned, ..an.connections[0].clone() };
+        (c.kind(), c.administration())
+    };
+    assert_eq!(c("", "", &[(0, 1)], false), ("wire", "placed"));
+    assert_eq!(c("", "-W1", &[(0, 1)], false), ("cable", "placed"));
+    assert_eq!(c("", "", &[], false), ("wire", "direct"));
+    assert_eq!(c("", "", &[], true), ("wire", "unplaced"));
+    for (kind, name) in [(JumperKind::PlugIn, "jumper"), (JumperKind::Saddle, "saddle_jumper"), (JumperKind::Wire, "wire_jumper"), (JumperKind::Busbar, "busbar")] {
+        assert_eq!(c(kind.code(), "", &[], false), (name, "jumper"));
+    }
+    assert_eq!(c(JumperKind::RAIL, "", &[], false), ("rail", "jumper"));
+}
+
 /// Roadmap F13.4: an accessory list is stored among the parts, but a report about the parts does not list it.
 #[test]
 fn a_report_of_the_parts_leaves_out_the_accessory_lists() {
@@ -2483,6 +2536,59 @@ fn a_report_of_the_parts_leaves_out_the_accessory_lists() {
     assert_eq!(run(&prj, &Analysis::build(&prj), &def).unwrap().rows, before);
 }
 
+/// F06.4: a report in another language has the names of the wire colours in it, those of the project by its dictionary.
+#[test]
+fn the_colour_of_a_connection_is_named_in_the_language_of_the_report() {
+    let mut prj = demo_project();
+    prj.wire_defaults.colors.push(openecraft_core::potentials::ColorCode { code: "LBU".into(), name: "light blue".into(), rgb: [120, 190, 240] });
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into()];
+    assert!(openecraft_core::translation::missing_words(&prj, "de").iter().any(|w| w.text == "light blue" && w.places[0].object == "LBU"));
+    prj.languages.dictionary.entry("light blue".into()).or_default().insert("de".into(), "hellblau".into());
+    let mut an = Analysis::build(&prj);
+    for (i, c) in Arc::make_mut(&mut an.connections).iter_mut().enumerate() {
+        c.color = ["LBU", "BK"][i % 2].into();
+    }
+    let def = ReportDef { columns: vec![col("Colour", "color_name", 1.0)], ..connection_list() };
+    let first = |prj: &Project| run(prj, &an, &def).unwrap().rows[..2].concat();
+    assert_eq!(first(&prj), ["light blue", "black"]);
+    assert_eq!(openecraft_core::translation::with_language(&prj, "de", first), ["hellblau", "schwarz"]);
+}
+
+/// F06.6, F06.13: a format reads how the two ends of a connection are made and its place in its net.
+#[test]
+fn a_connection_gives_its_wire_ends_and_its_place_in_the_net() {
+    let mut prj = demo_project();
+    (prj.layout.ferrules, prj.layout.twin_ferrules) = (true, false);
+    let an = Analysis::build(&prj);
+    let (i, c) = an.connections.iter().enumerate().find(|(_, c)| c.joint.is_empty() && c.cable.is_empty() && openecraft_core::production::cross_section_mm2(&c.cross_section) == Some(2.5)).unwrap();
+    let [from, to] = [c.a, c.b].map(|p| pin_designation(&prj, p));
+    prj.layout.terminations.push(openecraft_core::production::WireTermination { at: from.as_str().into(), to: to.as_str().into(), kind: openecraft_core::production::Termination::Ring, sleeve: 0.0, cut: 0.0, strip: 9.0 });
+    let change = openecraft_core::conndef::Change { description: Some("Twist with W2".into()), ..Default::default() };
+    assert!(openecraft_core::conndef::set_values(&mut prj, &an.open, c.wires[0].1, &change));
+    let an = Analysis::build(&prj);
+    let columns = ["from_termination", "from_termination_code", "to_termination_code", "from_strip", "net", "net_index", "from_end_part", "description", "from_torque"];
+    let def = ReportDef { columns: columns.map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+    let rows = run(&prj, &an, &def).unwrap().rows;
+    assert_eq!(rows[i][..5], ["Ring terminal", "ring", "ferrule", "9 mm", an.connections[i].net.as_str()]);
+    let before = an.connections[..=i].iter().filter(|c| c.net == an.connections[i].net).count();
+    assert_eq!(rows[i][5], before.to_string());
+    assert!(!rows[i][6].is_empty());
+    assert_eq!(rows[i][7..], ["Twist with W2", ""], "no part tells the torque");
+}
+
+/// F06.12: a net gives the frequency and the counter potentials of its potential.
+#[test]
+fn a_net_gives_the_frequency_and_the_counter_potentials() {
+    let mut prj = demo_project();
+    let l1 = prj.potentials.iter_mut().find(|p| p.name == "L1").unwrap();
+    (l1.frequency, l1.counters) = (50.0, vec!["N".into(), "L2".into()]);
+    let an = Analysis::build(&prj);
+    let def = ReportDef { root: ReportRoot::Net, filter: "name = \"L1\"".into(), columns: ["frequency", "counter_potentials", "signal_of"].map(|f| col("X", f, 1.0)).to_vec(), ..ReportDef::default() };
+    let rows = run(&prj, &an, &def).unwrap().rows;
+    assert_eq!(rows, [["50 Hz", "N, L2", ""]]);
+}
+
 /// The rows of the terminal strips as they were before issue #2342, which went through all pages several times for every
 /// strip and through the whole net for every connection point.
 fn strips_before(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<(Vec<Value>, Target)> {
@@ -2492,14 +2598,14 @@ fn strips_before(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<(Vec<Value>
     for strip in of::strip_tags(prj) {
         let terms = of::terminals(prj, &strip);
         let layout = of::strip_layout(prj, &strip);
-        let spares = prj.strips.get(&strip).map(|d| d.spares).unwrap_or(0);
+        let spares = prj.strips.get(&strip).map_or(0, |d| d.spares as usize) + of::unplaced_terminals(prj, &strip).len();
         let connected = of::rows(prj, &strip, nl, open).iter().filter(|r| r.terminal.is_some() && !(r.external.is_empty() && r.internal.is_empty())).count();
         let mut parts: BTreeMap<&str, usize> = BTreeMap::new();
         for e in layout.iter().filter(|e| !e.part.is_empty()) {
             *parts.entry(e.part.as_str()).or_default() += 1;
         }
         let parts: Vec<String> = parts.iter().map(|(p, n)| if *n > 1 { format!("{n}× {p}") } else { p.to_string() }).collect();
-        let mut pages: Vec<String> = terms.iter().map(|t| prj.pages[t.page].name.clone()).collect();
+        let mut pages: Vec<String> = terms.iter().map(|t| prj.printed_page_name(t.page, &prj.pages[t.page].name)).collect();
         pages.dedup();
         let enclosure = prj.layout.find_device(&strip).map(|(e, _)| prj.layout.enclosures[e].name.clone()).unwrap_or_default();
         let length: f32 = layout.iter().map(|e| e.width).sum();
@@ -2508,13 +2614,14 @@ fn strips_before(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<(Vec<Value>
             text_value(&prj.devices.get(&strip).map(|d| d.description.clone()).unwrap_or_default()),
             text_value(&enclosure),
             count(terms.len()),
-            Value::Num(f64::from(spares)),
+            count(spares),
             count(connected),
             count(of::strip_jumpers(prj, &strip).len()),
             measured(length, UnitGroup::Length, "mm"),
             text_value(&format!("{length:.1}")),
             text_value(&parts.join(", ")),
             text_value(&pages.join(", ")),
+            Value::Bool(prj.strip_listed(&strip, openecraft_core::model::StripReport::TerminalStripOverview)),
         ];
         rows.push((values, terms.first().map(|t| (t.page, t.id))));
     }
@@ -2542,4 +2649,18 @@ fn the_terminal_strips_go_through_the_pages_as_often_for_many_strips_as_for_few(
     let ((few, small), (many, large)) = (walks(12), walks(48));
     assert!(many > 2 * few, "{few} and {many} strips");
     assert_eq!((small, large), (2, 2));
+}
+
+/// The connections of the terminals went through all pages for the type of every terminal.
+#[test]
+fn the_connections_of_terminals_go_through_the_pages_as_often_for_many_as_for_few() {
+    let walks = |pages: usize| {
+        let prj = openecraft_core::sample::scale_project(pages);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let conns = openecraft_core::netlist::connections(&prj, &nl, &open);
+        let before = openecraft_core::strips::walks();
+        assert!(!points::terminals(&prj, &conns, &nl).rows.is_empty());
+        openecraft_core::strips::walks() - before
+    };
+    assert_eq!((walks(12), walks(48)), (2, 2));
 }

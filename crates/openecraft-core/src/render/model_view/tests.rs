@@ -176,3 +176,29 @@ fn new_view_settings_are_kept_and_old_pages_stay_as_they_were() {
     assert_eq!(old.places(), vec![ViewPlace { dir: ViewDir::Front, ..ViewPlace::default() }]);
     assert_eq!(serde_json::to_value(ModelView::default()).unwrap(), serde_json::json!({ "dir": "iso", "explode_axis": "y" }));
 }
+
+#[test]
+fn a_frozen_view_keeps_its_picture_while_the_others_follow_the_layout() {
+    let mut prj = demo_project();
+    let id = prj.layout.enclosures[0].id;
+    let at = crate::ops::add_page(&mut prj, PageKind::Model(id), 0);
+    prj.pages[at].scale = 10.0;
+    prj.pages[at].model = ModelView { views: vec![ViewPlace::default()], ..ModelView::default() };
+    let svg = |prj: &Project| crate::svg::page_svg_with(prj, &Analysis::build(prj), at);
+    let live = svg(&prj);
+    prj.pages[at].model.frozen = Some(crate::modelview::freeze(&prj, &prj.pages[at], 0).unwrap());
+    let frozen = svg(&prj);
+    assert_eq!(polygons(&frozen), polygons(&live));
+    assert!(frozen.contains("frozen") && !live.contains("frozen"));
+    let half = |s: &str| s.matches("<polygon").count();
+    let device = prj.layout.enclosures[0].items.iter().position(|i| i.kind == crate::panel::ItemKind::Device).unwrap();
+    let gone = prj.layout.enclosures[0].items.remove(device);
+    let after = svg(&prj);
+    assert!(half(&after) < half(&frozen), "the live view lost {}", gone.tag);
+    prj.pages[at].model.views[0].frozen = Some(crate::modelview::freeze(&prj, &prj.pages[at], 1).unwrap());
+    let both = svg(&prj);
+    prj.layout.enclosures[0].items.clear();
+    assert_eq!(svg(&prj), both, "both frozen: nothing of the layout is read");
+    prj.pages[at].model.frozen = Some(crate::model::document::Document::default());
+    assert!(svg(&prj).contains("cannot be read"));
+}

@@ -6,7 +6,6 @@ use openecraft_core::geom::{Cubic, P};
 use openecraft_core::model::{Project, PropFont, SymbolInst, VAnchor};
 use openecraft_core::plotstyle::{OutputMode, PlotDraw};
 use openecraft_core::render::{draw_page, Draw, Ink, Opts, TextStyle};
-use openecraft_core::structure;
 use openecraft_core::symbols::{Anchor, SymbolDef};
 use openecraft_core::xml::esc;
 use openecraft_core::zip::ZipWriter;
@@ -780,7 +779,7 @@ pub fn export_pages_with(prj: &Project, an: &Analysis, sel: &[usize], mode: Outp
         }
 
         let base_name = {
-            let full = structure::page_full_name(page);
+            let full = prj.page_full_name(page);
             if full.trim().is_empty() { format!("Page {}", idx + 1) } else { full }
         };
         let mut name = base_name.clone();

@@ -10,51 +10,123 @@ use std::collections::HashMap;
 pub use crate::model::devdesc::BusKind;
 pub use crate::model::devdesc::{DescPort, DeviceDescription, ModuleKind};
 
-impl BusKind {
-    pub const ALL: [BusKind; 6] = [BusKind::Profinet, BusKind::EtherCat, BusKind::EthernetIp, BusKind::ProfibusDp, BusKind::ModbusTcp, BusKind::CanOpen];
+/// How the devices of a bus system are joined.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Wiring {
+    /// Over Ethernet, each device with an IP address.
+    Ip,
+    /// From device to device, with an incoming and an outgoing port.
+    Chain,
+    /// On one line: the incoming and the outgoing cable share a connector.
+    Line,
+    /// Two devices, one port each.
+    Point,
+}
 
-    /// Product name (not translated).
-    pub fn title(self) -> &'static str {
-        match self {
-            BusKind::Profinet => "PROFINET",
-            BusKind::EtherCat => "EtherCAT",
-            BusKind::EthernetIp => "EtherNet/IP",
-            BusKind::ProfibusDp => "PROFIBUS DP",
-            BusKind::ModbusTcp => "Modbus TCP",
-            BusKind::CanOpen => "CANopen",
+/// The bus systems with their name (a product's is not translated) and their key in files and commands. The first six
+/// are the ones with a default cable; the last stands for all others.
+const BUS_KINDS: [(BusKind, &str, &str, Wiring); 52] = [
+    (BusKind::Profinet, "PROFINET", "profinet", Wiring::Ip),
+    (BusKind::EtherCat, "EtherCAT", "ethercat", Wiring::Chain),
+    (BusKind::EthernetIp, "EtherNet/IP", "ethernet_ip", Wiring::Ip),
+    (BusKind::ProfibusDp, "PROFIBUS DP", "profibus_dp", Wiring::Line),
+    (BusKind::ModbusTcp, "Modbus TCP", "modbus_tcp", Wiring::Ip),
+    (BusKind::CanOpen, "CANopen", "canopen", Wiring::Line),
+    (BusKind::AsInterface, "AS-Interface", "as_interface", Wiring::Line),
+    (BusKind::Axioline, "Axioline", "axioline", Wiring::Chain),
+    (BusKind::Bacnet, "BACnet", "bacnet", Wiring::Line),
+    (BusKind::CanBus, "CANbus", "canbus", Wiring::Line),
+    (BusKind::CcLink, "CC-Link", "cc_link", Wiring::Line),
+    (BusKind::CcLinkIe, "CC-Link IE", "cc_link_ie", Wiring::Chain),
+    (BusKind::CcLinkIeControl, "CC-Link IE Control", "cc_link_ie_control", Wiring::Chain),
+    (BusKind::CcLinkIeField, "CC-Link IE Field", "cc_link_ie_field", Wiring::Chain),
+    (BusKind::CcLinkIeFieldBasic, "CC-Link IE Field Basic", "cc_link_ie_field_basic", Wiring::Ip),
+    (BusKind::ControlNet, "ControlNet", "controlnet", Wiring::Line),
+    (BusKind::Dali, "DALI", "dali", Wiring::Line),
+    (BusKind::DeviceNet, "DeviceNet", "devicenet", Wiring::Line),
+    (BusKind::DioBus, "DIOBus", "diobus", Wiring::Chain),
+    (BusKind::DriveCliq, "DRIVE-CLiQ", "drive_cliq", Wiring::Chain),
+    (BusKind::ErioBus, "ERIOBus", "eriobus", Wiring::Chain),
+    (BusKind::EtConnection, "ET-Connection", "et_connection", Wiring::Chain),
+    (BusKind::EtherCatG, "EtherCAT G", "ethercat_g", Wiring::Chain),
+    (BusKind::EtherCatP, "EtherCAT P", "ethercat_p", Wiring::Chain),
+    (BusKind::Ethernet, "Ethernet", "ethernet", Wiring::Ip),
+    (BusKind::Fipio, "FIPIO", "fipio", Wiring::Line),
+    (BusKind::FoundationFieldbus, "Foundation Fieldbus", "foundation_fieldbus", Wiring::Line),
+    (BusKind::Interbus, "Interbus", "interbus", Wiring::Chain),
+    (BusKind::IoLink, "IO-Link", "io_link", Wiring::Point),
+    (BusKind::IpLink, "IPLink", "iplink", Wiring::Chain),
+    (BusKind::Knx, "KNX", "knx", Wiring::Line),
+    (BusKind::Lightbus, "Lightbus", "lightbus", Wiring::Chain),
+    (BusKind::LocalBus, tr_const!("Local bus of a rack"), "local_bus", Wiring::Chain),
+    (BusKind::LocalBusExtension, tr_const!("Extension of a local bus"), "local_bus_extension", Wiring::Chain),
+    (BusKind::Lon, "LON", "lon", Wiring::Line),
+    (BusKind::MdiIoBus, "MDI I/O bus", "mdi_io_bus", Wiring::Chain),
+    (BusKind::MelsecnetH, "MELSECNET/H", "melsecnet_h", Wiring::Chain),
+    (BusKind::Modbus, "Modbus", "modbus", Wiring::Line),
+    (BusKind::Mpi, "MPI", "mpi", Wiring::Line),
+    (BusKind::PortToPort, tr_const!("Port to port"), "port_to_port", Wiring::Point),
+    (BusKind::Powerlink, "POWERLINK", "powerlink", Wiring::Chain),
+    (BusKind::RioBus, "RIOBus", "riobus", Wiring::Chain),
+    (BusKind::RioDioBus, "RIO/DIO bus", "rio_dio_bus", Wiring::Chain),
+    (BusKind::Rs485, "RS232/RS485", "rs485", Wiring::Line),
+    (BusKind::Sercos, "SERCOS", "sercos", Wiring::Chain),
+    (BusKind::SercosIii, "SERCOS III", "sercos_iii", Wiring::Chain),
+    (BusKind::Ssi, "SSI", "ssi", Wiring::Point),
+    (BusKind::SscnetIii, "SSCNET III", "sscnet_iii", Wiring::Chain),
+    (BusKind::Usb, "USB", "usb", Wiring::Point),
+    (BusKind::Varan, "VARAN", "varan", Wiring::Chain),
+    (BusKind::X2x, "X2X", "x2x", Wiring::Chain),
+    (BusKind::Other, tr_const!("Other bus system"), "other", Wiring::Chain),
+];
+
+impl BusKind {
+    pub const ALL: [BusKind; 52] = {
+        let mut all = [BusKind::Profinet; 52];
+        let mut i = 0;
+        while i < all.len() {
+            all[i] = BUS_KINDS[i].0;
+            i += 1;
         }
+        all
+    };
+
+    fn row(self) -> &'static (BusKind, &'static str, &'static str, Wiring) {
+        // The table is in the order of the kinds, which a test holds.
+        &BUS_KINDS[self as usize]
+    }
+
+    /// The name of the product, or what the kind is.
+    pub fn title(self) -> &'static str {
+        tr(self.row().1)
     }
 
     /// Key for files and the command line (`profinet`, `ethercat`, …).
     pub fn key(self) -> &'static str {
-        match self {
-            BusKind::Profinet => "profinet",
-            BusKind::EtherCat => "ethercat",
-            BusKind::EthernetIp => "ethernet_ip",
-            BusKind::ProfibusDp => "profibus_dp",
-            BusKind::ModbusTcp => "modbus_tcp",
-            BusKind::CanOpen => "canopen",
-        }
+        self.row().2
     }
 
     /// From a key or a product name.
     pub fn parse(s: &str) -> Option<BusKind> {
-        let n: String = s.chars().filter(|c| c.is_ascii_alphanumeric()).collect::<String>().to_ascii_lowercase();
-        BusKind::ALL.into_iter().find(|k| {
-            let key: String = k.key().chars().filter(|c| c.is_ascii_alphanumeric()).collect();
-            key == n || k.title().chars().filter(|c| c.is_ascii_alphanumeric()).collect::<String>().eq_ignore_ascii_case(&n)
-        })
+        let plain = |s: &str| s.chars().filter(|c| c.is_ascii_alphanumeric()).collect::<String>().to_ascii_lowercase();
+        let n = plain(s);
+        match n.as_str() {
+            "profibus" => Some(BusKind::ProfibusDp),
+            "asi" => Some(BusKind::AsInterface),
+            "eib" => Some(BusKind::Knx),
+            _ => BUS_KINDS.iter().find(|k| plain(k.2) == n || plain(k.1) == n).map(|k| k.0),
+        }
     }
 
     /// Ethernet based: devices have an IP address.
     pub fn ethernet(self) -> bool {
-        matches!(self, BusKind::Profinet | BusKind::EthernetIp | BusKind::ModbusTcp)
+        self.row().3 == Wiring::Ip
     }
 
     /// Line bus: the incoming and the outgoing cable share one connector, so a port
     /// takes two cables.
     pub fn line_bus(self) -> bool {
-        matches!(self, BusKind::ProfibusDp | BusKind::CanOpen)
+        self.row().3 == Wiring::Line
     }
 
     /// Cables a port can take.
@@ -66,24 +138,25 @@ impl BusKind {
         }
     }
 
-    /// Default cable: type, cores and cross-section.
+    /// Default cable: type, cores and cross-section; blank where the kind says nothing of its cable.
     pub fn cable(self) -> (&'static str, &'static str, &'static str) {
         match self {
             BusKind::Profinet => ("PROFINET cable type A 2x2, green", "TD+ TD- RD+ RD-", "0.34 mm²"),
             BusKind::EtherCat => ("EtherCAT cable Cat 5e 2x2", "TD+ TD- RD+ RD-", "0.34 mm²"),
-            BusKind::EthernetIp | BusKind::ModbusTcp => ("Industrial Ethernet cable Cat 5e 2x2", "TD+ TD- RD+ RD-", "0.34 mm²"),
             BusKind::ProfibusDp => ("PROFIBUS cable type A 1x2, violet", "A B", "0.34 mm²"),
-            BusKind::CanOpen => ("CAN bus cable 2x2 120 Ohm", "CAN_H CAN_L CAN_GND", "0.25 mm²"),
+            BusKind::CanOpen | BusKind::CanBus => ("CAN bus cable 2x2 120 Ohm", "CAN_H CAN_L CAN_GND", "0.25 mm²"),
+            _ if self.ethernet() => ("Industrial Ethernet cable Cat 5e 2x2", "TD+ TD- RD+ RD-", "0.34 mm²"),
+            _ => ("", "", ""),
         }
     }
 
     /// Port names of a device without description: two ports for line topologies.
     pub fn default_ports(self) -> &'static [&'static str] {
-        match self {
-            BusKind::Profinet => &["X1 P1", "X1 P2"],
-            BusKind::EtherCat => &["IN", "OUT"],
-            BusKind::EthernetIp | BusKind::ModbusTcp => &["P1", "P2"],
-            BusKind::ProfibusDp | BusKind::CanOpen => &["X1"],
+        match (self, self.row().3) {
+            (BusKind::Profinet, _) => &["X1 P1", "X1 P2"],
+            (BusKind::EtherCat | BusKind::EtherCatP | BusKind::EtherCatG, _) => &["IN", "OUT"],
+            (_, Wiring::Ip | Wiring::Chain) => &["P1", "P2"],
+            (_, Wiring::Line | Wiring::Point) => &["X1"],
         }
     }
 }

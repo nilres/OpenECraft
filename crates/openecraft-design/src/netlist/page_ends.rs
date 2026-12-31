@@ -1,6 +1,6 @@
 //! What the connections of a net read of where things are drawn, page by page ([`super::queries`]).
 //!
-//! Most nets have no cable, no value set on a wire, no directed junction and no drawn target. Their connections read two
+//! Most nets have no cable, no value set on a wire, no directed junction, no drawn target and no device a conductor runs through. Their connections read two
 //! things of the drawing only: the order of the connection points on each page, and which definition points lie on their
 //! wire. [`PageEnds`] has the first, [`undrawn`] keeps the second. Both stay equal when a symbol is moved with its wires,
 //! so that a potential over every page is not collected again for it.
@@ -52,6 +52,14 @@ impl PageEnds {
         // More than those that fit their wires (`junctions::fits`): the others only cost the short way.
         for j in page.junctions.iter().filter(|j| !j.is_corner()) {
             for w in page.wires.iter().filter(|w| junctions::touches(w, j.pos)) {
+                if let Some(&i) = out.of.get(&w.id) {
+                    out.parts[i].drawn = true;
+                }
+            }
+        }
+        // The devices a conductor runs through are those that lie on its wires.
+        for (_, a, b) in junctions::passed_devices(prj, page) {
+            for w in page.wires.iter().filter(|w| junctions::touches(w, a) || junctions::touches(w, b)) {
                 if let Some(&i) = out.of.get(&w.id) {
                     out.parts[i].drawn = true;
                 }

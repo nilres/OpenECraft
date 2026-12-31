@@ -634,6 +634,9 @@ struct ExporterDesc {
     /// lists what it changed under `changed` of its answer.
     #[serde(default)]
     accepts: Option<Charset>,
+    /// The plugin translates by itself into the languages of its parameter `languages`.
+    #[serde(default)]
+    own_languages: bool,
 }
 
 #[derive(Deserialize)]
@@ -1298,10 +1301,17 @@ impl Plugin for External {
                     None | Some(Value::Null) => Vec::new(),
                     Some(v) => serde_json::from_value(v.clone()).map_err(|_| tr_fmt!("Invalid answer of the plugin: {}", "changed"))?,
                 };
-                Ok(Exported { content, changed })
+                let left_out = match answer.get("left_out") {
+                    None | Some(Value::Null) => Vec::new(),
+                    Some(v) => serde_json::from_value(v.clone()).map_err(|_| tr_fmt!("Invalid answer of the plugin: {}", "left_out"))?,
+                };
+                Ok(Exported { content, changed, left_out })
             });
             if let Some(charset) = e.accepts {
                 reg.accepts(charset);
+            }
+            if e.own_languages {
+                reg.own_languages();
             }
         }
         for i in desc.importers {

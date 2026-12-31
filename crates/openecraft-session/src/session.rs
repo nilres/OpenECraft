@@ -83,8 +83,9 @@ fn reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportI
         PageKind::Report(kind) => Some(kind),
         _ => None,
     });
+    let placed = prj.pages.get(page).into_iter().flat_map(|p| &p.texts).filter_map(|t| Some(t.table.as_ref()?.report));
     let following = prj.report_blocks.iter().filter(|b| b.auto).map(|b| b.kind);
-    following.chain(shown).chain(wanted.iter().copied()).collect()
+    following.chain(shown).chain(placed).chain(wanted.iter().copied()).collect()
 }
 
 fn next_generation() -> u64 {
@@ -2591,6 +2592,13 @@ impl Session {
         }
     }
 
+    /// Has a command that only reads the project take the weights of the analysis while the result lives, so that the
+    /// window does not wait for another routing; none while the analysis is not of the project as it is.
+    pub fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        let current = self.analysis_current() && self.prj.open.is_empty() && self.analysis.id != 0;
+        current.then(|| openecraft_core::analysis::given::give_weights(self.analysis.weights.clone()))
+    }
+
     /// Runs a command of `plugins` as one transaction (see `Plugins::run_txn`): when it fails
     /// the project is as it was; the fixups of structure boxes and cable glands are part of
     /// its undo step. An edit still open or written but not committed is committed first, as a step of its own, so that
@@ -2602,7 +2610,10 @@ impl Session {
         self.history.set_known(self.prj.open.is_empty());
         self.prj.changed();
         let before = self.history.state();
+        // A command that changes the project changes its weights.
+        let given = if command.effect == openecraft_api::Effect::Read { self.give_weights() } else { None };
         let ran = plugins.run_txn(command, &mut self.history, &mut self.prj.project, origin, true, args);
+        drop(given);
         self.history.set_known(false);
         let (value, kept) = ran?;
         // A stored script is a batch of its commands.
@@ -3010,13 +3021,22 @@ impl Session {
     /// (the numbering units) reads the analysis of the moment and is built again once per analysis;
     /// a view of the messages when they changed.
     pub fn view(&mut self, plugins: &Plugins, name: &str, params: &openecraft_view::ViewParams) -> Result<(openecraft_view::TreeNode, &openecraft_view::ViewRows), String> {
-        self.refresh_index(false);
         let def = plugins.view_of(&self.prj, name).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown view: {}", name).to_string())?;
+        self.view_as(plugins, &def, params)
+    }
+
+    /// [`Session::view`] of `def`, a view of the plugins or the project with another filter: what the
+    /// user typed into its quick inputs.
+    pub fn view_as(&mut self, plugins: &Plugins, def: &openecraft_core::forms::ViewDef, params: &openecraft_view::ViewParams) -> Result<(openecraft_view::TreeNode, &openecraft_view::ViewRows), String> {
+        self.refresh_index(false);
+        if plugins.view_of(&self.prj, &def.name).is_none() {
+            return Err(openecraft_i18n::tr_fmt!("Unknown view: {}", def.name));
+        }
         let open = openecraft_core::changes::ChangeSet::of_ops(&self.prj.open);
         let history = &self.history;
         let checks = || plugins.checks().map(|c| (c.name.clone(), openecraft_api::params::text(&c.title).to_string())).collect();
         let rows = self.views.rows(&self.prj, &self.index, &self.analysis, checks, def.clone(), params.parts, history.rev, |rev| history.changes_since(rev), open)?;
-        let tree = openecraft_view::tree(&self.prj, &def, rows, params)?;
+        let tree = openecraft_view::tree(&self.prj, def, rows, params)?;
         Ok((tree, rows))
     }
 

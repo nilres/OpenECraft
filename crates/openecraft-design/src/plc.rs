@@ -209,10 +209,28 @@ pub(crate) fn counted_subdevice(prj: &Project, s: &SymbolInst, input: bool) -> u
     if own.is_some() && crate::plc_hw::scheme_of(prj, &s.tag) != crate::plc_hw::Scheme::Rockwell { sub } else { 0 }
 }
 
+/// A PLC point left out of addressing (`plc.not_addressed`, E-10-143): it keeps the address typed for it.
+pub fn not_addressed(prj: &Project, s: &SymbolInst) -> bool {
+    s.own(prj, "plc.not_addressed").is_some_and(|v| v.trim() == "true")
+}
+
+/// The ordinals behind `start` that the points left out of addressing hold, so that no other point gets them.
+fn held(prj: &Project, list: &[(usize, usize)], start: u32, analog: bool) -> Vec<u32> {
+    list.iter().map(|&(pi, si)| &prj.pages[pi].symbols[si]).filter(|s| not_addressed(prj, s)).flat_map(|s| {
+        if analog {
+            let word = crate::plc_hw::parse_word_address(&crate::plc_hw::standard(prj, &s.tag, &s.label)).and_then(|(p, b)| Some((b.checked_sub(start)?, crate::plc_hw::word_width(&p))));
+            return word.map_or(0..0, |(b, w)| b / w..b / w + 1);
+        }
+        let bit = crate::plc_hw::parse_address(&crate::plc_hw::standard(prj, &s.tag, &s.label)).and_then(|a| Some(if a.slot.is_some() { a.byte * 8 + a.bit } else { a.byte.checked_sub(start)? * 8 + a.bit }));
+        bit.map_or(0..0, |n| n..n + 1)
+    }).collect()
+}
+
 /// Takes the address of a supply point away, which has none; tells whether it had one.
 pub fn clear_supply_address(prj: &mut Project, page: usize, sym: usize) -> bool {
     let s = &prj.pages[page].symbols[sym];
-    let addressed = crate::plc_hw::parse_address(&s.label).is_some() || word_address(&s.label);
+    let label = crate::plc_hw::standard(prj, &s.tag, &s.label);
+    let addressed = crate::plc_hw::parse_address(&label).is_some() || word_address(&label);
     if !addressed || !point_group(prj, s).is_supply() {
         return false;
     }
@@ -326,7 +344,7 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
                     text
                 })
                 .unwrap_or_default();
-            let analog_type = analog.map(|a| a.data_type.clone()).or_else(|| def.analog_input().map(|_| word_type(&s.label)));
+            let analog_type = analog.map(|a| a.data_type.clone()).or_else(|| def.analog_input().map(|_| word_type(&crate::plc_hw::standard(prj, &s.tag, &s.label))));
             let input = channel.map(|c| c.input).or_else(|| def.digital_input()).or_else(|| def.analog_input()).unwrap_or(false);
             let group = point_group(prj, s);
             let terminal = s.pins.get(signal_pin).cloned().unwrap_or_default();
@@ -368,8 +386,13 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
         }
     }
     supply_channels(prj, &mut v, &untyped_supplies);
-    v.sort_by(|a, b| natural_cmp(&a.card, &b.card).then_with(|| address_key(&a.address).cmp(&address_key(&b.address))));
+    v.sort_by(|a, b| natural_cmp(&a.card, &b.card).then_with(|| address_key(&standard(prj, a)).cmp(&address_key(&standard(prj, b)))));
     v
+}
+
+/// The address of a point as the built-in formats write it, which the exports take.
+pub fn standard<'p>(prj: &Project, p: &'p Point) -> std::borrow::Cow<'p, str> {
+    crate::plc_hw::standard(prj, &p.card, &p.address)
 }
 
 /// Whether PLC points are determined a symbolic address by target tracking (E-10-037).
@@ -417,12 +440,6 @@ pub fn word_type(address: &str) -> String {
     .into()
 }
 
-/// A prefix of word addresses no scheme writes (`AIW`, `AID`, `PIW`): kept when the
-/// card is readdressed; `IW` / `%QW` follow the scheme of the station.
-fn own_prefix(prefix: &str) -> bool {
-    !matches!(prefix.trim_start_matches('%').to_ascii_uppercase().as_str(), "IW" | "QW" | "EW" | "AW")
-}
-
 /// An analog address in the process image (`IW64`, `AID4`, `Local:3:I.Ch2Data`), not
 /// the name of a channel (`U1`).
 fn word_address(addr: &str) -> bool {
@@ -440,19 +457,19 @@ pub(crate) fn rockwell_channel(addr: &str) -> Option<u32> {
 /// Converts the word addresses of single analog points to the schemes of their stations
 /// (same channel); addresses with a prefix of their own stay. Returns the number of
 /// changed addresses.
-pub(crate) fn convert_analog(prj: &mut Project) -> usize {
+pub(crate) fn convert_analog(prj: &mut Project, of: &dyn Fn(&str) -> bool) -> usize {
     let symbols = prj.symbol_table();
     let mut changes = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for (si, s) in pg.symbols.iter().enumerate() {
-            let Some(input) = symbols.get(&s.sym).filter(|d| d.plc_channels.is_empty()).and_then(|d| d.analog_input()) else { continue };
+            let Some(input) = symbols.get(&s.sym).filter(|d| d.plc_channels.is_empty()).and_then(|d| d.analog_input()).filter(|_| of(&s.tag)) else { continue };
             let data = prj.plc_cards.get(&s.tag).cloned().unwrap_or_default();
             let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
             let scheme = crate::plc_hw::scheme_of(prj, &s.tag);
-            let new = match crate::plc_hw::parse_word_address(&s.label) {
-                Some((prefix, _)) if own_prefix(&prefix) => continue,
+            let new = match crate::plc_hw::parse_word_address(&crate::plc_hw::standard(prj, &s.tag, &s.label)) {
+                Some((prefix, _)) if crate::plc_hw::own_prefix(&prefix) => continue,
                 // Words keep their byte (odd ones too).
-                Some((_, byte)) if scheme != crate::plc_hw::Scheme::Rockwell => scheme.format_word(input, byte, 0, 0),
+                Some((_, byte)) if scheme != crate::plc_hw::Scheme::Rockwell => crate::plc_hw::word_at(prj, &s.tag, input, byte),
                 Some((_, byte)) => crate::plc_hw::card_word_address(prj, &s.tag, input, byte.saturating_sub(start) / 2, None),
                 None => match rockwell_channel(&s.label) {
                     Some(n) => crate::plc_hw::card_word_address(prj, &s.tag, input, n, None),
@@ -485,18 +502,34 @@ pub(crate) fn single_points(prj: &Project, symbols: &crate::symlib::Symbols, car
     list
 }
 
+/// The first byte after the digital points of a card in one direction; none without any.
+pub(crate) fn digital_end(prj: &Project, symbols: &crate::symlib::Symbols, card: &str, input: bool) -> Option<u32> {
+    single_points(prj, symbols, card, input, false).iter()
+        .filter_map(|&(pi, si)| crate::plc_hw::parse_address(&crate::plc_hw::standard(prj, card, &prj.pages[pi].symbols[si].label)).filter(|a| a.slot.is_none()))
+        .map(|a| a.byte + 1)
+        .max()
+}
+
 /// Stores the settings of a card; a new start byte (or slot, for Rockwell addresses
 /// that name it) readdresses it. Returns the number of changed addresses.
 pub fn set_card(prj: &mut Project, card: &str, data: PlcCard) -> usize {
     let old = prj.plc_cards.get(card).cloned().unwrap_or_default();
     let mut data = data;
+    let held = (old.station != data.station).then(|| {
+        // Its points without a symbol, too, are in the scheme of the station it leaves.
+        for p in &mut data.points {
+            p.address = crate::plc_hw::standard(prj, card, &p.address).into_owned();
+        }
+        crate::plc_hw::schemes::Held::new(prj)
+    });
     if data.areas == old.areas {
         data.follow_starts(&old);
     }
     prj.plc_cards.insert(card.into(), data.clone());
+    let shown = held.map_or(0, |h| h.show(prj));
     let rockwell = crate::plc_hw::scheme_of(prj, card) == crate::plc_hw::Scheme::Rockwell;
     let moved = (old.start_byte, old.output_byte) != (data.start_byte, data.output_byte) || (rockwell && old.slot != data.slot);
-    if moved { readdress(prj, card) } else { 0 }
+    if moved { readdress(prj, card) } else { shown }
 }
 
 /// Gives the points of a card consecutive addresses from its start byte (inputs and
@@ -527,15 +560,15 @@ pub fn readdress(prj: &mut Project, card: &str) -> usize {
             }
             // Channel names (`U1`) are no addresses to renumber.
             list.retain(|&(pi, si)| {
-                let label = &prj.pages[pi].symbols[si].label;
-                label.trim().is_empty() || word_address(label)
+                let label = crate::plc_hw::standard(prj, card, &prj.pages[pi].symbols[si].label);
+                label.trim().is_empty() || word_address(&label)
             });
         }
         list.sort_by(|a, b| {
             let (sa, sb) = (&prj.pages[a.0].symbols[a.1], &prj.pages[b.0].symbols[b.1]);
             a.0.cmp(&b.0).then(sa.pos.x.total_cmp(&sb.pos.x)).then(sa.pos.y.total_cmp(&sb.pos.y))
         });
-        let prefix = list.iter().find_map(|&(pi, si)| crate::plc_hw::parse_word_address(&prj.pages[pi].symbols[si].label)).map(|(p, _)| p).filter(|p| own_prefix(p));
+        let prefix = list.iter().find_map(|&(pi, si)| crate::plc_hw::parse_word_address(&crate::plc_hw::standard(prj, card, &prj.pages[pi].symbols[si].label))).map(|(p, _)| p).filter(|p| crate::plc_hw::own_prefix(p));
         // The points of a subdevice count from its own start byte (E-10-157).
         let points: Vec<((usize, usize), u8)> = list.into_iter().map(|(pi, si)| ((pi, si), counted_subdevice(prj, &prj.pages[pi].symbols[si], input))).collect();
         let mut subs: Vec<u8> = points.iter().map(|p| p.1).collect();
@@ -543,10 +576,13 @@ pub fn readdress(prj: &mut Project, card: &str) -> usize {
         subs.dedup();
         for sub in subs {
             let list: Vec<(usize, usize)> = points.iter().filter(|p| p.1 == sub).map(|p| p.0).collect();
-            let reserved: HashSet<_> = list.iter().filter_map(|&(pi, si)| {
+            let start = prj.plc_cards.get(card).map_or(0, |c| c.sub_start(sub, input));
+            let held = held(prj, &list, start, analog);
+            let list: Vec<(usize, usize)> = list.into_iter().filter(|&(pi, si)| !not_addressed(prj, &prj.pages[pi].symbols[si])).collect();
+            let reserved: HashSet<_> = held.into_iter().chain(list.iter().filter_map(|&(pi, si)| {
                 let def = symbols.get(&prj.pages[pi].symbols[si].sym)?;
                 def.plc_channel.as_ref().map(|c| u32::from(c.index))
-            }).collect();
+            })).collect();
             let mut next = (0..).filter(|n| !reserved.contains(n));
             for (pi, si) in list {
                 let def = symbols.get(&prj.pages[pi].symbols[si].sym);
@@ -619,9 +655,31 @@ pub fn tags_in(prj: &Project, nl: &Netlist, charset: &Charset) -> (Vec<(String, 
     (v, names.into_changed())
 }
 
-/// The symbolic names an export in `charset` changes.
-pub fn changed_tags(prj: &Project, nl: &Netlist, charset: &Charset) -> Vec<Changed> {
-    tags_in(prj, nl, charset).1
+/// What an export writes: the characters of its names (an export profile) and the points.
+#[derive(Clone, Debug)]
+pub struct Selection {
+    pub charset: Charset,
+    /// Only the points of this station and of the remote stations it controls.
+    pub station: Option<u64>,
+}
+
+impl From<Charset> for Selection {
+    fn from(charset: Charset) -> Selection {
+        Selection { charset, station: None }
+    }
+}
+
+/// The points of [`Selection`] with their names. A point has the name it has in the list of all stations.
+fn listed(prj: &Project, nl: &Netlist, what: &Selection) -> Vec<(String, Point)> {
+    let mut tags = tags_in(prj, nl, &what.charset).0;
+    tags.retain(|(_, p)| crate::plc_hw::on_station(prj, &p.card, what.station));
+    tags
+}
+
+/// The symbolic names an export of `what` changes.
+pub fn changed_tags(prj: &Project, nl: &Netlist, what: &Selection) -> Vec<Changed> {
+    let written: HashSet<String> = listed(prj, nl, what).into_iter().map(|(name, _)| name).collect();
+    tags_in(prj, nl, &what.charset).1.into_iter().filter(|c| written.contains(&c.to)).collect()
 }
 
 /// Comment of a tag: card and function text.
@@ -631,16 +689,20 @@ pub fn tag_comment(p: &Point) -> String {
 
 /// Symbol table for PLC programming tools: `Name;Data Type;Logical Address;Comment`.
 pub fn symbol_table(prj: &Project, nl: &Netlist) -> String {
-    symbol_table_in(prj, nl, &identifier())
+    symbol_table_in(prj, nl, &identifier().into())
 }
 
-/// [`symbol_table`] with the tag names in `charset` (an export profile).
-pub fn symbol_table_in(prj: &Project, nl: &Netlist, charset: &Charset) -> String {
+/// [`symbol_table`] of the points and with the names of `what`.
+pub fn symbol_table_in(prj: &Project, nl: &Netlist, what: &Selection) -> String {
     let mut out = String::from("Name;Data Type;Logical Address;Comment\n");
-    for (name, p) in tags_in(prj, nl, charset).0 {
+    for (name, p) in listed(prj, nl, what) {
         let comment = tag_comment(&p).replace(';', ",");
-        if let Some(ty) = &p.analog_type {
-            out.push_str(&format!("{name};{ty};{};{comment}\n", iec_word(&p.address).unwrap_or_else(|| p.address.clone())));
+        // Addresses in a scheme of the library read as the PLC tool has them.
+        if crate::plc_hw::address_schemes::of_card(prj, &p.card).is_some() {
+            let ty = p.analog_type.as_deref().unwrap_or("Bool");
+            out.push_str(&format!("{name};{ty};{};{comment}\n", p.address));
+        } else if let Some(ty) = &p.analog_type {
+            out.push_str(&format!("{name};{ty};{};{comment}\n", iec_word(&standard(prj, &p)).unwrap_or_else(|| p.address.clone())));
         } else {
             out.push_str(&format!("{name};Bool;%{};{comment}\n", p.address.trim_start_matches('%')));
         }
@@ -651,16 +713,16 @@ pub fn symbol_table_in(prj: &Project, nl: &Netlist, charset: &Charset) -> String
 /// IEC 61131-3 global variable list (CODESYS, TwinCAT, …): one `VAR_GLOBAL` block per
 /// address space with direct addresses (`%IX0.0`).
 pub fn global_variables(prj: &Project, nl: &Netlist) -> String {
-    global_variables_in(prj, nl, &identifier())
+    global_variables_in(prj, nl, &identifier().into())
 }
 
-/// [`global_variables`] with the tag names in `charset` (an export profile).
-pub fn global_variables_in(prj: &Project, nl: &Netlist, charset: &Charset) -> String {
+/// [`global_variables`] of the points and with the names of `what`.
+pub fn global_variables_in(prj: &Project, nl: &Netlist, what: &Selection) -> String {
     let mut groups: BTreeMap<String, Vec<String>> = BTreeMap::new();
-    for (name, p) in tags_in(prj, nl, charset).0 {
+    for (name, p) in listed(prj, nl, what) {
         if let Some(ty) = &p.analog_type {
             if !ty.is_empty() {
-                let at = iec_word(&p.address).map(|a| format!(" AT {a}")).unwrap_or_default();
+                let at = iec_word(&standard(prj, &p)).map(|a| format!(" AT {a}")).unwrap_or_default();
                 groups.entry(crate::plc_hw::card_domain(prj, &p.card)).or_default().push(format!("    {name}{at} : {ty};"));
             }
             continue;
@@ -690,7 +752,7 @@ pub fn global_variables_in(prj: &Project, nl: &Netlist, charset: &Charset) -> St
 /// addresses (Rockwell) are placed at the card's start byte.
 pub fn absolute(prj: &Project, p: &Point) -> Option<(bool, u32, u32)> {
     if p.analog_type.is_some() { return None; }
-    let a = crate::plc_hw::parse_address(&p.address)?;
+    let a = crate::plc_hw::parse_address(&standard(prj, p))?;
     let data = prj.plc_cards.get(&p.card).cloned().unwrap_or_default();
     let byte = match a.slot {
         Some(_) => a.byte + if a.input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) },
@@ -703,16 +765,16 @@ pub fn absolute(prj: &Project, p: &Point) -> Option<(bool, u32, u32)> {
 /// name, path (tag table), data type, logical address (`%I0.0`), comment and the HMI
 /// flags.
 pub fn tia_tags(prj: &Project, nl: &Netlist) -> Vec<Vec<String>> {
-    tia_tags_in(prj, nl, &tia_charset())
+    tia_tags_in(prj, nl, &tia_charset().into())
 }
 
-/// [`tia_tags`] with the tag names in `charset` (an export profile).
-pub fn tia_tags_in(prj: &Project, nl: &Netlist, charset: &Charset) -> Vec<Vec<String>> {
+/// [`tia_tags`] of the points and with the names of `what`.
+pub fn tia_tags_in(prj: &Project, nl: &Netlist, what: &Selection) -> Vec<Vec<String>> {
     let header = ["Name", "Path", "Data Type", "Logical Address", "Comment", "Hmi Visible", "Hmi Accessible", "Hmi Writeable", "Typeobject ID", "Version ID"];
     let mut rows = vec![header.iter().map(|h| h.to_string()).collect::<Vec<_>>()];
-    for (name, p) in tags_in(prj, nl, charset).0 {
+    for (name, p) in listed(prj, nl, what) {
         let (ty, addr) = match (&p.analog_type, absolute(prj, &p)) {
-            (Some(ty), _) => match iec_word(&p.address) {
+            (Some(ty), _) => match iec_word(&standard(prj, &p)) {
                 Some(addr) => (ty.clone(), addr),
                 None => continue,
             },
@@ -743,7 +805,7 @@ fn iec_word(addr: &str) -> Option<String> {
 /// with a byte / bit address.
 fn channel(prj: &Project, p: &Point) -> Option<(bool, u32, u32)> {
     if p.analog_type.is_some() { return None; }
-    let a = crate::plc_hw::parse_address(&p.address)?;
+    let a = crate::plc_hw::parse_address(&standard(prj, p))?;
     let data = prj.plc_cards.get(&p.card).cloned().unwrap_or_default();
     let start = if a.input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
     let slot: u32 = data.slot.trim().parse().unwrap_or(1);
@@ -753,17 +815,17 @@ fn channel(prj: &Project, p: &Point) -> Option<(bool, u32, u32)> {
 /// Rockwell Studio 5000 tag import (CSV): every point as an alias of its module
 /// channel (`Local:3:I.Data.5`; the slot from the card, otherwise 1).
 pub fn rockwell_tags(prj: &Project, nl: &Netlist) -> String {
-    rockwell_tags_in(prj, nl, &rockwell_charset())
+    rockwell_tags_in(prj, nl, &rockwell_charset().into())
 }
 
-/// [`rockwell_tags`] with the tag names in `charset` (an export profile).
-pub fn rockwell_tags_in(prj: &Project, nl: &Netlist, charset: &Charset) -> String {
+/// [`rockwell_tags`] of the points and with the names of `what`.
+pub fn rockwell_tags_in(prj: &Project, nl: &Netlist, what: &Selection) -> String {
     let q = |s: &str| format!("\"{}\"", s.replace('"', "\"\""));
     let mut out = String::from("remark,\"CSV-Import-Export\"\nremark,\"Generated by OpenECraft\"\n0.3\nTYPE,SCOPE,NAME,DESCRIPTION,DATATYPE,SPECIFIER,ATTRIBUTES\n");
-    for (name, p) in tags_in(prj, nl, charset).0 {
-        let Some(a) = crate::plc_hw::parse_address(&p.address) else { continue };
+    for (name, p) in listed(prj, nl, what) {
+        let Some(a) = crate::plc_hw::parse_address(&standard(prj, &p)) else { continue };
         let specifier = if a.slot.is_some() {
-            p.address.trim().trim_start_matches('%').to_string()
+            standard(prj, &p).trim().trim_start_matches('%').to_string()
         } else {
             let Some((input, slot, channel)) = channel(prj, &p) else { continue };
             format!("Local:{slot}:{}.Data.{channel}", if input { 'I' } else { 'O' })
@@ -777,17 +839,17 @@ pub fn rockwell_tags_in(prj: &Project, nl: &Netlist, charset: &Charset) -> Strin
 /// per point the quoted, blank padded fields symbol (24), address (12), data type (10)
 /// and comment (80).
 pub fn step7_sdf(prj: &Project, nl: &Netlist) -> String {
-    step7_sdf_in(prj, nl, &step7_charset())
+    step7_sdf_in(prj, nl, &step7_charset().into())
 }
 
-/// [`step7_sdf`] with the tag names in `charset` (an export profile).
-pub fn step7_sdf_in(prj: &Project, nl: &Netlist, charset: &Charset) -> String {
+/// [`step7_sdf`] of the points and with the names of `what`.
+pub fn step7_sdf_in(prj: &Project, nl: &Netlist, what: &Selection) -> String {
     let field = |s: &str, w: usize| {
         let t: String = s.replace('"', "'").chars().take(w).collect();
         format!("\"{t:<w$}\"")
     };
     let mut out = String::new();
-    for (name, p) in tags_in(prj, nl, charset).0 {
+    for (name, p) in listed(prj, nl, what) {
         let Some((input, byte, bit)) = absolute(prj, &p) else { continue };
         let addr = format!("{:<4}{byte:>4}.{bit}", if input { "I" } else { "Q" });
         out.push_str(&[field(&name, 24), field(&addr, 12), field("BOOL", 10), field(&tag_comment(&p), 80)].join(","));
@@ -799,9 +861,14 @@ pub fn step7_sdf_in(prj: &Project, nl: &Netlist, charset: &Charset) -> String {
 /// Mitsubishi GX Works device comments (CSV): inputs `X` and outputs `Y` numbered in
 /// octal (byte · 8 + bit), the comment from card and function text.
 pub fn mitsubishi_comments(prj: &Project, nl: &Netlist) -> String {
+    mitsubishi_comments_in(prj, nl, &identifier().into())
+}
+
+/// [`mitsubishi_comments`] of the points of `what`.
+pub fn mitsubishi_comments_in(prj: &Project, nl: &Netlist, what: &Selection) -> String {
     let q = |s: &str| format!("\"{}\"", s.replace('"', "\"\""));
     let mut out = String::from("\"Device Name\",\"Comment\"\r\n");
-    for (_, p) in tags(prj, nl) {
+    for (_, p) in listed(prj, nl, what) {
         let Some((input, byte, bit)) = absolute(prj, &p) else { continue };
         let device = format!("{}{:o}", if input { 'X' } else { 'Y' }, byte * 8 + bit);
         let comment: String = tag_comment(&p).chars().take(32).collect();
@@ -813,13 +880,13 @@ pub fn mitsubishi_comments(prj: &Project, nl: &Netlist) -> String {
 /// Beckhoff TwinCAT 3 global variable list (`.TcGVL`): the points as `AT %I*` /
 /// `AT %Q*` variables, linked to the terminals in the I/O configuration.
 pub fn twincat_gvl(prj: &Project, nl: &Netlist) -> String {
-    twincat_gvl_in(prj, nl, &identifier())
+    twincat_gvl_in(prj, nl, &identifier().into())
 }
 
-/// [`twincat_gvl`] with the tag names in `charset` (an export profile).
-pub fn twincat_gvl_in(prj: &Project, nl: &Netlist, charset: &Charset) -> String {
+/// [`twincat_gvl`] of the points and with the names of `what`.
+pub fn twincat_gvl_in(prj: &Project, nl: &Netlist, what: &Selection) -> String {
     let mut decl = String::from("{attribute 'qualified_only'}\nVAR_GLOBAL\n");
-    for (name, p) in tags_in(prj, nl, charset).0 {
+    for (name, p) in listed(prj, nl, what) {
         if p.analog_type.is_none() && absolute(prj, &p).is_none() { continue; }
         let comment = tag_comment(&p).replace('\n', " ");
         let ty = p.analog_type.as_deref().unwrap_or("BOOL");
@@ -840,15 +907,15 @@ fn xml_attr(s: &str) -> String {
 /// Schneider Electric Control Expert (Unity Pro) variables (`.xsy`): `EBOOL` variables
 /// with the topological address `%I0.<slot>.<channel>` of their card.
 pub fn schneider_xsy(prj: &Project, nl: &Netlist) -> String {
-    schneider_xsy_in(prj, nl, &schneider_charset())
+    schneider_xsy_in(prj, nl, &schneider_charset().into())
 }
 
-/// [`schneider_xsy`] with the tag names in `charset` (an export profile).
-pub fn schneider_xsy_in(prj: &Project, nl: &Netlist, charset: &Charset) -> String {
+/// [`schneider_xsy`] of the points and with the names of `what`.
+pub fn schneider_xsy_in(prj: &Project, nl: &Netlist, what: &Selection) -> String {
     let mut out = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<VariablesExchangeFile>\n");
     out.push_str("<fileHeader company=\"OpenECraft\" product=\"OpenECraft\" content=\"Variable source file\" DTDVersion=\"41\"></fileHeader>\n");
     out.push_str(&format!("<contentHeader name=\"{}\" version=\"0.0.000\"></contentHeader>\n<dataBlock>\n", xml_attr(&prj.info.name)));
-    for (name, p) in tags_in(prj, nl, charset).0 {
+    for (name, p) in listed(prj, nl, what) {
         let Some((input, slot, ch)) = channel(prj, &p) else { continue };
         out.push_str(&format!(
             "<variables name=\"{}\" typeName=\"EBOOL\" topologicalAddress=\"%{}0.{slot}.{ch}\"><comment>{}</comment></variables>\n",
@@ -867,16 +934,16 @@ pub fn schneider_xsy_in(prj: &Project, nl: &Netlist, charset: &Charset) -> Strin
 /// (station), digital points are `BOOL` with `%IX` / `%QX`, analog ones their data type
 /// with the word address.
 pub fn plcnext_xml(prj: &Project, nl: &Netlist) -> String {
-    plcnext_xml_in(prj, nl, &identifier())
+    plcnext_xml_in(prj, nl, &identifier().into())
 }
 
-/// [`plcnext_xml`] with the tag names in `charset` (an export profile).
-pub fn plcnext_xml_in(prj: &Project, nl: &Netlist, charset: &Charset) -> String {
+/// [`plcnext_xml`] of the points and with the names of `what`.
+pub fn plcnext_xml_in(prj: &Project, nl: &Netlist, what: &Selection) -> String {
     let mut groups: BTreeMap<String, String> = BTreeMap::new();
-    for (name, p) in tags_in(prj, nl, charset).0 {
+    for (name, p) in listed(prj, nl, what) {
         let (ty, addr) = match &p.analog_type {
             Some(t) if t.is_empty() => continue,
-            Some(t) => (plcopen_type(t), iec_word(&p.address)),
+            Some(t) => (plcopen_type(t), iec_word(&standard(prj, &p))),
             None => {
                 let Some((input, byte, bit)) = absolute(prj, &p) else { continue };
                 ("<BOOL/>".to_string(), Some(format!("%{}X{byte}.{bit}", if input { 'I' } else { 'Q' })))
@@ -946,32 +1013,6 @@ pub fn plcopen_type(ty: &str) -> String {
     format!("<{element}/>")
 }
 
-/// Takes the comments (or names) of a PLC symbol table as function texts of the
-/// points with the same address. Columns are found by their header (`Address` /
-/// `Logical Address`, `Comment`, `Name`); `;`, `,` or tab separated. Returns the
-/// number of updated points.
-pub fn import_symbol_table(prj: &mut Project, text: &str) -> Result<usize, String> {
-    let mut lines = text.lines().filter(|l| !l.trim().is_empty());
-    let header = lines.next().ok_or("empty file")?;
-    let sep = [';', '\t', ','].into_iter().max_by_key(|c| header.matches(*c).count()).unwrap_or(';');
-    let cols: Vec<String> = header.split(sep).map(|c| c.trim().trim_matches('"').to_lowercase()).collect();
-    let find = |names: &[&str]| cols.iter().position(|c| names.contains(&c.as_str()));
-    let addr_col = find(&["logical address", "address", "adresse"]).ok_or("no address column")?;
-    let comment_col = find(&["comment", "kommentar"]);
-    let name_col = find(&["name", "symbol"]);
-    let mut texts = Vec::new();
-    let mut channel_rows=Vec::new();
-    for line in lines {
-        let cells: Vec<&str> = line.split(sep).map(|c| c.trim().trim_matches('"')).collect();
-        let Some(addr) = cells.get(addr_col).filter(|a| !a.is_empty()) else { continue };
-        let comment = comment_col.and_then(|i| cells.get(i)).filter(|c| !c.is_empty());
-        let text = comment.or(name_col.and_then(|i| cells.get(i))).map(|t| t.to_string()).unwrap_or_default();
-        channel_rows.push((addr.to_string(),name_col.and_then(|i|cells.get(i)).map(|s|s.to_string()).unwrap_or_default(),comment.map(|s|s.to_string()).unwrap_or_default()));
-        texts.push((addr.to_string(), text));
-    }
-    Ok(channels::import_rows(prj,&channel_rows)+apply_legacy_texts(prj,None,&texts))
-}
-
 /// Sets the function texts of the points by address (only on the cards of address
 /// space `domain` if given). A leading card tag (as in exported comments) is dropped.
 /// Returns the number of changed points.
@@ -1003,12 +1044,15 @@ fn apply_legacy_texts(prj:&mut Project,domain:Option<&str>,texts:&[(String,Strin
             global.insert(address_key(address), text.as_str());
         }
     }
+    let plain: HashMap<u64, String> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| cards.contains(&s.tag))
+        .filter_map(|s| match crate::plc_hw::standard(prj, &s.tag, &s.label) { std::borrow::Cow::Owned(t) => Some((s.id, t)), _ => None })
+        .collect();
     let mut n = 0;
     for s in prj.pages.iter_mut().filter(|p| p.symbols.iter().any(|s| cards.contains(&s.tag))).flat_map(|p| &mut p.symbols).filter(|s| cards.contains(&s.tag) && is_plc(&symbols, s) && symbols.get(&s.sym).is_some_and(|d|d.plc_channels.is_empty())) {
         let text = if analog(s) {
             local.get(&(local_key(&s.label), s.tag.clone())).copied()
         } else {
-            global.get(&address_key(&s.label)).map(|t| t.strip_prefix(&format!("{} ", s.tag)).unwrap_or(t))
+            global.get(&address_key(&s.label)).or_else(|| global.get(&address_key(plain.get(&s.id)?))).map(|t| t.strip_prefix(&format!("{} ", s.tag)).unwrap_or(t))
         };
         if let Some(t) = text.map(str::trim).filter(|t| !t.is_empty() && *t != s.function_text) {
             s.function_text = t.to_owned();
@@ -1024,8 +1068,8 @@ pub fn duplicate_addresses(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Poin
     let mut by: BTreeMap<(String, AddressKey), Vec<Point>> = BTreeMap::new();
     for p in points(prj, nl) {
         // Analog channels named locally (`U1`) allocate no process-image address.
-        if (p.analog_type.is_some() && !word_address(&p.address)) || p.direction.is_none() || p.address.trim().is_empty() { continue; }
-        by.entry((crate::plc_hw::card_domain(prj, &p.card), address_key(&p.address))).or_default().push(p);
+        if (p.analog_type.is_some() && !word_address(&standard(prj, &p))) || p.direction.is_none() || p.address.trim().is_empty() { continue; }
+        by.entry((crate::plc_hw::card_domain(prj, &p.card), address_key(&standard(prj, &p)))).or_default().push(p);
     }
     by.into_values().filter(|v| v.len() > 1).map(|v| (v[0].address.clone(), v)).collect()
 }
@@ -1073,4 +1117,9 @@ pub fn edit_point(prj:&mut Project,point:&Point,address:&str,symbolic:&str,comme
     Ok(changed)
 }
 
+pub mod addressing;
+pub mod bus;
 pub mod channels;
+pub mod lists;
+pub mod marks;
+pub mod moving;

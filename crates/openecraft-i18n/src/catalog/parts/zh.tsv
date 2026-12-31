@@ -58,18 +58,15 @@ Bind name of a user without service account; {user} is replaced	没有服务帐�
 Block ball valves	块式球阀
 Body	柜体
 Brake motor	制动电机
-Built-in	内置
 Bundled catalogs	随附目录
 Bunker	料仓
 Busbar cover	母线防护罩
-Busbars	母线
 C horizontal rails	C 型水平导轨
 CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV（使用导出的列名）、JSON、BMEcat 或 EPLAN XML。编号相同的部件将被替换；其文件将保留。
 Cable / tubing clamp	电缆 / 软管固定件
 Cable / tubing protection	电缆 / 软管保护
 Cable / tubing tie	电缆 / 软管扎带
 Cable clamp rails	电缆夹紧导轨
-Cable ducts	线槽
 Capacitors	电容器
 Catalog {} exists already. Change it?	目录 {} 已存在。是否更改？
 Catalogs	目录
@@ -281,7 +278,6 @@ Measurement system	测量系统
 Measuring connection points	测量接口
 Measuring couplings	测压接头
 Measuring instruments, test devices	测量仪器、测试装置
-Mechanics	机械
 Members	成员
 Metering hopper	计量料斗
 Miscellaneous	其他
@@ -361,7 +357,6 @@ PV rail connector	光伏导轨连接件
 Part (source)	部件（源）
 Part (target)	部件（目标）
 Part files (documents, images, models, macros)	部件文件（文档、图像、模型、宏）
-Part {} exists already	部件 {} 已存在
 Part {} not found	未找到部件 {}
 Parts import failed: {}	部件导入失败：{}
 Parts per catalog	按目录统计部件

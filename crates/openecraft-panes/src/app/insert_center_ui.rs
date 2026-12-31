@@ -10,9 +10,10 @@ use crate::insert_center::{CatalogCache, CatalogNode, Entry, InsertCenter, RECEN
 use openecraft_core::item_number::ItemNumber;
 use openecraft_core::macro_class::MacroClassExt;
 use openecraft_core::macros::{self, Macro, MacroKind, MacroLibrary};
+use openecraft_core::ops::PasteRule;
 use openecraft_core::parts::PartsDb;
 use openecraft_core::properties::PropDef;
-use openecraft_core::symlib::ema;
+use openecraft_core::symlib::{self, ema, variants};
 use std::collections::BTreeMap;
 
 mod representations;
@@ -42,11 +43,11 @@ pub enum Pick {
 /// A click of the Insert center that changes the project: one undo step each ([`insert_center_step`]).
 pub enum Step {
     /// A macro entry: the property definitions it brings along are taken over as the project setting says; a page macro
-    /// is inserted after page `after` (the values fill its placeholders).
-    Macro(usize, Macro, BTreeMap<String, String>),
+    /// is inserted after page `after` (the values fill its placeholders; the tags of the devices there already).
+    Macro(usize, Macro, BTreeMap<String, String>, PasteRule),
     /// A page macro as a new page after page `after`, when the question about its definitions is answered: with `true` they
     /// are taken over in the same step.
-    InsertPage(usize, Macro, BTreeMap<String, String>, bool),
+    InsertPage(usize, Macro, BTreeMap<String, String>, PasteRule, bool),
     /// The property definitions of a window macro, after the question about them was answered with yes.
     TakeProperties(Macro),
     /// The symbols of the representations of a part, put in the project for the previews or the window macro.
@@ -75,14 +76,14 @@ pub enum Done {
 /// definitions over), so they are steps of the pane; nothing changes when there is nothing to put in, or when it fails.
 pub fn insert_center_step(session: &mut Session, step: Step) -> Result<Done, String> {
     match step {
-        Step::Macro(after, m, values) => {
+        Step::Macro(after, m, values, tags) => {
             let mut done = Done::Window;
             edit_copy(session, "insert_macro", |prj| {
                 let missing = macros::import_properties(prj, &m, true);
                 done = if !missing.is_empty() {
                     Done::Missing(missing)
                 } else if m.kind == MacroKind::Page {
-                    Done::Page(macros::insert_page(prj, after, &m, &values)?)
+                    Done::Page(macros::insert_page_as(prj, after, &m, &values, tags)?)
                 } else {
                     m.placed(prj, &values)?;
                     Done::Window
@@ -96,7 +97,7 @@ pub fn insert_center_step(session: &mut Session, step: Step) -> Result<Done, Str
             Ok(())
         })
         .map(|()| Done::Window),
-        Step::InsertPage(after, m, values, accept) => {
+        Step::InsertPage(after, m, values, tags, accept) => {
             let mut at = 0;
             edit_copy(session, "insert_macro", |prj| {
                 if m.kind != MacroKind::Page {
@@ -105,7 +106,7 @@ pub fn insert_center_step(session: &mut Session, step: Step) -> Result<Done, Str
                 if accept {
                     macros::accept_properties(prj, &m);
                 }
-                at = macros::insert_page(prj, after, &m, &values)?;
+                at = macros::insert_page_as(prj, after, &m, &values, tags)?;
                 Ok(())
             })?;
             Ok(Done::Page(at))
@@ -194,7 +195,7 @@ struct Entries<'a> {
 impl Entries<'_> {
     /// Whether a favorite or a recently used entry is still offered: not a retired symbol.
     fn offered(&self, e: &Entry) -> bool {
-        !matches!(e, Entry::Symbol(k) if openecraft_core::symlib::project_symbol(self.prj, k).is_some_and(|u| u.retired))
+        !matches!(e, Entry::Symbol(k) if symlib::library_symbol(self.prj, k).is_some_and(|u| u.retired))
     }
 
     /// The values of a preset of a macro.
@@ -284,6 +285,10 @@ impl Entries<'_> {
                     full = format!("{full}
 {}", tr_fmt!("Keywords: {}", keywords));
                 }
+                let drawn = self.variants(e);
+                if !drawn.is_empty() {
+                    full = format!("{full}\n{}", tr_fmt!("Variants: {} (right click to choose one)", drawn.join(" ")));
+                }
                 // Below its macro a preset needs no name of it.
                 let text = if let Entry::Preset(_, preset) = e { preset.clone() } else { title.clone() };
                 let selected = active.as_ref() == Some(e);
@@ -308,7 +313,7 @@ impl Entries<'_> {
                                 let lbl = if let Entry::Part(number) = e {
                                     openecraft_ui::part_editor::drag_row(ui, true, number, label)
                                 } else if let Some(symbol) = e.symbol_key(self.prj) {
-                                    let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins: Vec::new() };
+                                    let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
                                     drag_source(ui, ui.make_persistent_id(("ic_drag", symbol)), payload, label)
                                 } else {
                                     label(ui)
@@ -334,6 +339,7 @@ impl Entries<'_> {
                         ui.close();
                     }
                     self.symbol_move_buttons(ui, e, len, |i| entry(i).0, pick);
+                    self.variant_tiles(ui, e, pick);
                 });
             });
         });
@@ -362,6 +368,38 @@ impl Entries<'_> {
         }
     }
 
+    /// The letters of the drawn variants to choose from; none for a symbol with one drawing.
+    fn variants(&self, e: &Entry) -> &[String] {
+        let Entry::Symbol(key) = e else { return &[] };
+        symlib::library_symbol(self.prj, key).map(variants::letters).filter(|all| all.len() > 1).unwrap_or_default()
+    }
+
+    /// The drawn variants of the symbol `e` in its context menu: a click places the symbol in that one.
+    fn variant_tiles(&self, ui: &mut egui::Ui, e: &Entry, pick: &mut Option<Pick>) {
+        let (Entry::Symbol(key), all) = (e, self.variants(e)) else { return };
+        let Some(u) = symlib::library_symbol(self.prj, key).filter(|_| !all.is_empty()) else { return };
+        ui.separator();
+        ui.weak(tr("Variants"));
+        for row in all.chunks(4) {
+            ui.horizontal(|ui| {
+                for letter in row {
+                    let key = variants::key_of(u, key, letter);
+                    ui.vertical(|ui| {
+                        ui.set_width(56.0);
+                        let picture = symbol_icon(ui, self.prj, &key, egui::vec2(56.0, 40.0));
+                        let default = variants::default_letter(u) == Some(letter.as_str());
+                        let name = ui.selectable_label(default, letter);
+                        let name = if default { name.on_hover_text(tr("New placements start with this variant")) } else { name };
+                        if picture.clicked() || name.clicked() {
+                            *pick = Some(Pick::Insert(Entry::Symbol(key)));
+                            ui.close();
+                        }
+                    });
+                }
+            });
+        }
+    }
+
     /// Entries as tiles (favorites, recently used, tile view); the favorites and the symbols of a
     /// project library move up and down in their context menu.
     fn entry_tiles<'a>(&self, ui: &mut egui::Ui, len: usize, entry: impl Fn(usize) -> &'a Entry, moves: Moves, pick: &mut Option<Pick>) {
@@ -379,7 +417,7 @@ impl Entries<'_> {
                     let r = match e {
                         Entry::Symbol(k) => match e.symbol_key(self.prj) {
                             Some(symbol) => {
-                                let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins: Vec::new() };
+                                let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
                                 drag_source(ui, ui.make_persistent_id(("ic_drag", symbol)), payload, |ui| symbol_icon(ui, self.prj, k, egui::vec2(56.0, 40.0)))
                             }
                             None => symbol_icon(ui, self.prj, k, egui::vec2(56.0, 40.0)),
@@ -404,6 +442,7 @@ impl Entries<'_> {
                         if moves == Moves::Symbols {
                             self.symbol_move_buttons(ui, e, len, &entry, pick);
                         }
+                        self.variant_tiles(ui, e, pick);
                         if moves == Moves::Favorites {
                             for (up, title) in [(true, tr("Move up")), (false, tr("Move down"))] {
                                 let step = openecraft_core::model::list_step(&keys, index, up);
@@ -430,6 +469,8 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
         openecraft_ui::ui_kit::row_from_right(ui, |ui| {
             let r = icons::button(ui, Icon::Dots, tr("Sections and favorites"));
             egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+                ui.checkbox(&mut st.center.all_functions, tr("Place all functions of a device")).on_hover_text(tr("After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it"));
+                ui.separator();
                 for (key, title) in SECTIONS {
                     let mut on = st.center.shows(key);
                     if ui.checkbox(&mut on, tr(title)).on_hover_text(tr("A search also finds the entries of hidden sections.")).changed() {
@@ -464,7 +505,7 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
             ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                 icons::show(ui, Icon::Find, 16.0);
                 let w = ui.available_width().max(60.0);
-                ui.add(egui::TextEdit::singleline(&mut st.center.query).hint_text(tr("Search (* and ? as placeholders)…")).desired_width(w));
+                ui.add(egui::TextEdit::singleline(&mut st.center.query).hint_text(tr("Search (* and ? as placeholders)…")).desired_width(w)).on_hover_text(tr("All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders"));
             });
         });
     });
@@ -570,8 +611,8 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
                 ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
                 visible_rows(ui, ui.spacing().interact_size.y, unplaced.len(), |ui, index| {
                     let u = unplaced[index];
-                    let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                    let r = drag_source(ui, ui.make_persistent_id(("ic_unplaced", &u.tag, &u.title)), payload, |ui| ui.link(format!("{}  {}", u.tag, u.title)));
+                    let payload = super::unplaced_pane::payload(u);
+                    let r = drag_source(ui, ui.make_persistent_id(("ic_unplaced", &u.tag, &u.title, u.id)), payload, |ui| ui.link(format!("{}  {}", u.tag, u.title)));
                     if r.clicked() {
                         pick = Some(Pick::Unplaced(u.clone()));
                     }

@@ -132,6 +132,38 @@ fn pages_are_renumbered_with_subpages_and_structures() {
     assert_eq!(plan, [(1, "2".to_string())], "released pages keep their name");
 }
 
+/// The names a numbering gives pages of these names.
+fn numbered(names: &[&str], opts: PageNumbering) -> Vec<String> {
+    let mut prj = Project::default();
+    prj.pages.clear();
+    for name in names {
+        let id = prj.new_id();
+        prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+    }
+    renumber_pages(&mut prj, &opts);
+    prj.pages.iter().map(|p| p.name.clone()).collect()
+}
+
+/// Roadmap F02.3 (E-02-025).
+#[test]
+fn a_numbering_keeps_the_distances_and_the_text() {
+    let interval = PageNumbering { start: 2, step: 5, keep_interval: true, ..Default::default() };
+    assert_eq!(numbered(&["1", "2", "3", "8"], interval.clone()), ["2", "3", "4", "9"]);
+    assert_eq!(numbered(&["5", "3", "3.a"], interval.clone()), ["4", "2", "2.a"], "the lowest gets the start number");
+    assert_eq!(numbered(&["5.b", "6"], interval.clone()), ["2.b", "3"], "a run can start with a sub-page");
+    // Sub-pages that become pages push the others on.
+    assert_eq!(numbered(&["1", "1.a", "2", "5"], PageNumbering { subpages: false, ..interval }), ["2", "3", "4", "7"]);
+    let text = PageNumbering { start: 5, keep_text: true, ..Default::default() };
+    assert_eq!(numbered(&["Cover", "E12b", "E13", "7.a"], text), ["Cover", "E5b", "E6", "E6.a"]);
+    assert_eq!(numbered(&["Cover", "E12b"], PageNumbering::default()), ["1", "2"], "the text goes");
+}
+
+#[test]
+fn sub_pages_are_counted_again_for_every_page() {
+    let opts = PageNumbering { count_subpages: true, ..Default::default() };
+    assert_eq!(numbered(&["3", "3.c", "3.f", "7", "7.b"], opts), ["1", "1.1", "1.2", "2", "2.1"]);
+}
+
 #[test]
 fn pages_are_numbered_per_section_after_the_section_number() {
     let mut prj = Project::default();
@@ -239,6 +271,111 @@ fn devices_are_numbered_by_the_types_of_their_pages() {
     // The drafts keep their tags, and no other device takes them.
     assert_eq!(renumber_devices(&mut prj, &DeviceNumbering::default()), [("-K8".to_string(), "-K3".to_string())]);
     assert_eq!(tags(&prj), ["-K1", "-K2", "-K3"]);
+}
+
+#[test]
+fn a_numbering_names_the_pages_that_would_share_a_name() {
+    let mut prj = Project::default();
+    for (i, name) in ["1", "2", "5"].into_iter().enumerate() {
+        if i > 0 {
+            let id = prj.new_id();
+            prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+        }
+        prj.pages[i].name = name.into();
+    }
+    // The third page alone would become page 2, which stays.
+    let one = PageNumbering { start: 2, pages: vec![2], ..Default::default() };
+    assert_eq!(page_clashes(&prj, &one), [(2, 1)]);
+    assert!(page_clashes(&prj, &PageNumbering::default()).is_empty());
+    // A released page keeps its name in the way of another.
+    prj.pages[2].locked = true;
+    assert_eq!(page_clashes(&prj, &PageNumbering { start: 4, ..Default::default() }), [(1, 2)]);
+    // Pages of another structure may share a number.
+    prj.pages[2].function = "A2".into();
+    assert!(page_clashes(&prj, &PageNumbering { start: 4, ..Default::default() }).is_empty());
+}
+
+#[test]
+fn devices_placed_without_a_tag_get_theirs_from_the_run() {
+    use crate::allocation::Insertion;
+    let mut prj = project();
+    prj.device_tags.insertion = Insertion::Empty;
+    let (coil, no) = (prj.symbol("coil").unwrap(), prj.symbol("no").unwrap());
+    let col = |prj: &Project, c: usize| { let f = crate::frame::of_page(prj, 0); f.area().min.x + f.column_width() * c as f32 + 8.0 };
+    let mut ctx = ops::PlaceCtx::default();
+    ctx.last_main.insert(coil.letter.into(), "-K3".into());
+    let at = col(&prj, 2);
+    for (def, y) in [(&coil, 120.0), (&no, 160.0)] {
+        let s = ops::new_symbol(&mut prj, 0, &ctx, def, p(at, y), 0, false);
+        assert!(s.tag.is_empty(), "nor the tag of the device placed last");
+        prj.pages[0].symbols.push(s);
+    }
+    let bare = untagged(&prj);
+    assert_eq!(bare.len(), 1, "a contact without a tag is no device");
+    let given = prj.numbering.clone();
+    // A run without the option leaves it.
+    assert!(plan_devices(&prj, &DeviceNumbering::default()).iter().all(|(old, _)| !old.is_empty()));
+    // Only the new one, with the first number no device has.
+    let how = DeviceNumbering { only_open: true, untagged: true, ..Default::default() };
+    assert_eq!(plan_devices(&prj, &how), [(String::new(), "-K2".to_string())]);
+    assert!(plan_devices(&prj, &DeviceNumbering { letters: vec!["Q".into()], ..how.clone() }).is_empty());
+    assert!(plan_devices(&prj, &DeviceNumbering { pages: vec![1], ..how.clone() }).is_empty());
+    // A structure that is not its own leaves it, and so do devices chosen by their tags.
+    assert!(plan_devices(&prj, &DeviceNumbering { structure: "=NONE".into(), ..how.clone() }).is_empty());
+    assert!(plan_devices(&prj, &DeviceNumbering { devices: ["-K3".to_string()].into(), untagged: true, ..Default::default() }).iter().all(|(old, _)| old == "-K3"));
+    // With the others it takes its place in schematic order: after -K3 and before -K7.
+    let all = plan_devices(&prj, &DeviceNumbering { untagged: true, ..Default::default() });
+    assert!(all.contains(&(String::new(), "-K2".into())) && all.contains(&("-K3".into(), "-K1".into())) && all.contains(&("-K7".into(), "-K3".into())), "{all:?}");
+    assert_eq!(prj.numbering, given);
+    renumber_devices(&mut prj, &how);
+    assert_eq!(prj.pages[0].symbols.iter().find(|s| s.id == bare[0].1).unwrap().tag, "-K2");
+    assert!(untagged(&prj).is_empty());
+    // On a released page it stays without one.
+    prj.pages[0].symbols.iter_mut().find(|s| s.id == bare[0].1).unwrap().set_tag("");
+    prj.pages[0].locked = true;
+    assert!(plan_devices(&prj, &how).is_empty());
+}
+
+/// F02.3: a name given by hand takes the place of the one the numbering gives, and may end or make a clash.
+#[test]
+fn names_given_by_hand_replace_those_of_the_numbering() {
+    let mut prj = Project::default();
+    prj.pages.clear();
+    for (i, name) in ["1", "2", "3", "4"].into_iter().enumerate() {
+        prj.pages.push(Page::new(i as u64 + 1, name, "", PageKind::Schematic));
+    }
+    let named = |names: &[(u64, &str)], opts: PageNumbering| PageNumbering { names: names.iter().map(|(id, n)| (*id, n.to_string())).collect(), ..opts };
+    // Page 2 alone from 3 meets page 3; another name for it ends that.
+    let one = PageNumbering { start: 3, pages: vec![1], ..Default::default() };
+    assert_eq!(page_clashes(&prj, &one), [(1, 2)]);
+    let right = named(&[(2, " 7 ")], one.clone());
+    assert_eq!((plan_pages(&prj, &right), page_clashes(&prj, &right), name_errors(&prj, &right)), (vec![(1, "7".to_string())], vec![], vec![]));
+    // The pages after it are counted as without it; a name of today is no change.
+    let all = named(&[(2, "2"), (3, "2")], PageNumbering { start: 10, ..Default::default() });
+    assert_eq!(plan_pages(&prj, &all), [(0, "10".to_string()), (2, "2".to_string()), (3, "13".to_string())]);
+    assert_eq!(page_clashes(&prj, &all), [(2, 1)]);
+    // Not for a page that is not numbered or released.
+    assert!(plan_pages(&prj, &named(&[(4, "9")], one.clone())).iter().all(|(i, _)| *i == 1));
+    let wrong = named(&[(1, ""), (2, "3/4"), (3, "3.")], PageNumbering::default());
+    assert_eq!(name_errors(&prj, &wrong).iter().map(|(i, _)| *i).collect::<Vec<_>>(), [0, 1, 2]);
+    prj.pages[1].locked = true;
+    assert!(plan_pages(&prj, &right).is_empty() && right.corrected(&prj, 1).is_none());
+    prj.pages[1].locked = false;
+    assert_eq!(renumber_pages(&mut prj, &right), 1);
+    assert_eq!(prj.pages[1].name, "7");
+}
+
+#[test]
+fn devices_numbered_with_plc_data_can_keep_their_tags() {
+    let mut prj = project();
+    let opts = DeviceNumbering { start: 50, ..Default::default() };
+    let all = plan_devices(&prj, &opts);
+    let kept = all[0].0.clone();
+    let id = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == kept).unwrap().id;
+    prj.put_function_value(id, crate::model::plc_hw::numbering::NUMBERED, "true");
+    assert_eq!(plan_devices(&prj, &opts), all, "without the option it is numbered as ever");
+    let left = plan_devices(&prj, &DeviceNumbering { keep_plc: true, ..opts });
+    assert!(left.len() + 1 == all.len() && left.iter().all(|(old, new)| *old != kept && *new != kept));
 }
 
 /// One page with a coil for every tag, side by side.

@@ -506,7 +506,7 @@ fn mentions(prj: &Project, a: &Assistant, text: &str) -> Vec<String> {
         .filter(|w| !w.is_empty())
         .filter_map(|w| {
             if let Ok(Some(p)) = openecraft_core::structure::find_page(prj, w) {
-                Some(format!("page {} (index {p})", openecraft_core::structure::page_full_name(&prj.pages[p])))
+                Some(format!("page {} (index {p})", prj.page_full_name(&prj.pages[p])))
             } else {
                 a.tags.1.iter().any(|t| t == w).then(|| format!("device {w}"))
             }

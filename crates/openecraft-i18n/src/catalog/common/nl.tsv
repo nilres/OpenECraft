@@ -11,6 +11,7 @@
 3D routing	3D-routering
 3D view	3D-weergave
 A connection class needs a name	Een verbindingsklasse heeft een naam nodig
+A heading cannot contain {}: {}	Een kop mag geen {} bevatten: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Een armatuur wordt alleen uit zijn lichtstroom berekend: geef zijn artikel een lichtverdeling
 A motion named {} already exists	Er bestaat al een beweging met de naam {}
 A routing path needs {} points at least	Een routeringspad heeft minstens {} punten nodig
@@ -21,6 +22,7 @@ Above {} V: no SELV or PELV	Boven {} V: geen SELV of PELV
 Access token	Toegangstoken
 Accessories	Toebehoren
 Accessory	Toebehoren
+Active	Actief
 Actuated	Bediend
 Add	Toevoegen
 Add a PDF of all pages	Een PDF van alle pagina's toevoegen
@@ -59,10 +61,14 @@ Breaking capacity	Uitschakelvermogen
 Breaking capacity of {} below the fault current at the origin	Uitschakelvermogen van {} lager dan de foutstroom bij de oorsprong
 Bridge	Brug
 Building	Gebouw
+Building installation	Gebouwinstallatie
 Buildings	Gebouwen
+Built-in	Ingebouwd
 Built-in scheme: copy it to change it.	Ingebouwd schema: kopieer het om het te wijzigen.
+Bundle	Bundel
 Bundles	Bundels
 Bus coupler	Buskoppelaar
+Bus system	Bussysteem
 Busbar	Stroomrail
 Busbar holder	Stroomrailhouder
 CPU	CPU
@@ -117,6 +123,8 @@ Coding: {}	Codering: {}
 Coil voltage	Spoelspanning
 Collision class	Botsingsklasse
 Colour	Kleur
+Column numbering	Kolomnummering
+Columns	Kolommen
 Comment	Commentaar
 Commercial data	Commerciële gegevens
 Compacting the database…	Database wordt gecomprimeerd…
@@ -133,6 +141,7 @@ Connected to	Verbonden met
 Connecting…	Verbinden…
 Connection class	Verbindingsklasse
 Connection class {} already exists	Verbindingsklasse {} bestaat al
+Connection definition point	Verbindingsdefinitiepunt
 Connection point	Aansluitpunt
 Connection point {}	Aansluitpunt {}
 Connection points	Aansluitpunten
@@ -153,6 +162,7 @@ Copper bars	Koperrails
 Core	Ader
 Cores	Aders
 Corner	Hoek
+Corner radius	Hoekradius
 Cost of running closer than the segregation distance	Kosten van een verloop dichter dan de scheidingsafstand
 Count	Aantal
 Counterpart	Tegenstuk
@@ -166,9 +176,11 @@ Currency	Valuta
 Current	Stroom
 Current (A)	Stroom (A)
 Custom	Aangepast
+Cut threads on the machine	Schroefdraad op de machine tappen
 Cutout	Uitsparing
 Cutouts	Uitsparingen
 DCavg (%)	DCavg (%)
+DRAFT	CONCEPT
 DWG drawing	DWG-tekening
 DXF drawing	DXF-tekening
 Dark	Donker
@@ -189,10 +201,12 @@ Depth	Diepte
 Descending	Aflopend
 Description	Beschrijving
 Description (for a whole page: default the page description)	Beschrijving (voor een hele pagina: standaard de paginabeschrijving)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Omschrijving van de gegenereerde pagina's; {report}, {group}, {from}, {to}, {page}, {pages} en kolomnamen tussen accolades worden vervangen; leeg: de titel van het rapport met de groep
 Designation	Benaming
 Device	Apparaat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Apparaat (PV-generator) waartoe de modules behoren; zijn artikelen tellen ze dan in de stuklijst
 Device box	Apparaatbox
+Device boxes	Apparaatboxen
 Device connection point	Apparaataansluitpunt
 Device description	Apparaatbeschrijving
 Device tag	Apparaataanduiding
@@ -222,6 +236,7 @@ Downloading {}…	{} downloaden…
 Drag to turn the model	Sleep om het model te draaien
 Drawing	Tekening
 Drawings	Tekeningen
+Drill	Boor
 Drive	Aandrijving
 Drives	Aandrijvingen
 EMC clearance	EMC-afstand
@@ -233,11 +248,13 @@ Editor	Bewerker
 Electrical engineering	Elektrotechniek
 Electrical separation	Elektrische scheiding
 Electro-fluid cross reference	Elektro-fluïdum-kruisverwijzingen
+Elements	Elementen
 Email	E-mail
 Emergency stop	Noodstop
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Leeg: de standaard. Stel andere waarden in waar de editie van de norm waartegen de installatie wordt geverifieerd afwijkt.
 Enclosure	Behuizing
 Enclosures	Behuizingen
+End mill	Vingerfrees
 Engineering	Engineering
 Enterprise integration	Bedrijfsintegratie
 Entire project	Volledig project
@@ -275,8 +292,11 @@ Floor plan	Plattegrond
 Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
+Fluid power	Fluïdtechniek
 Format	Indeling
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formaat van het project dat zegt of het blok geldt, bijv. project.name = \"Line 1\"; een blok dat niet geldt heeft geen pagina's; leeg: het geldt
 Frame	Kader
+Free	Vrij
 Frequency	Frequentie
 Frequency converter	Frequentieomvormer
 From	Van
@@ -288,6 +308,7 @@ Function definitions	Functiedefinities
 Function template	Functiesjabloon
 Function test	Functietest
 Function text	Functietekst
+Functional assignment (==)	Functionele toewijzing (==)
 Functional safety	Functionele veiligheid
 Functions	Functies
 Fuse	Zekering
@@ -301,6 +322,7 @@ Glare rating	Verblindingswaarde
 Graphics	Grafiek
 Grid	Raster
 Group	Groep
+Group by	Groeperen op
 Group the pages by structure	De pagina's groeperen op structuur
 Groups	Groepen
 Harness	Kabelboom
@@ -328,12 +350,14 @@ Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA P
 Inch	Inch
 Incomplete	Onvolledig
 Input	Ingang
+Input bytes	Ingangsbytes
 Insert after this page (default: at the end)	Invoegen na deze pagina (standaard: aan het einde)
 Inspection and test report	Inspectie- en testrapport
 Inspector	Inspecteur
 Install	Installeren
 Installation	Opstelling
 Installation site	Installatieplaats
+Installation site (++)	Installatie (++)
 Installer	Installateur
 Insulating floors and walls (kΩ)	Isolerende vloeren en wanden (kΩ)
 Insulation	Isolatie
@@ -363,11 +387,14 @@ Kind	Soort
 Label	Label
 Language	Taal
 Languages	Talen
+Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
+Largest difference between hole and tool, mm	Grootste verschil tussen gat en gereedschap, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Grootste toegestane verblindingswaarde (UGR), 10 tot 40; 0: die van het gebruik
 Largest illuminance	Grootste verlichtingssterkte
 Last change	Laatste wijziging
 Last changed	Laatst gewijzigd
 Last changed by	Laatst gewijzigd door
+Last revision	Laatste revisie
 Layer	Laag
 Layers	Lagen
 Leave out checkpoints, release projects and wiring marks	Controlepunten, projecten van vrijgaven en bedradingsmarkeringen weglaten
@@ -377,10 +404,12 @@ Legal and privacy	Juridisch en privacy
 Legal notice	Colofon
 Legal notice of the operator, disclaimer and privacy notice	Colofon van de exploitant, disclaimer en privacyverklaring
 Length	Lengte
+Length (m)	Lengte (m)
 Length counted for what runs along it, in mm (0: as drawn)	Lengte in mm die telt voor alles wat erlangs loopt (0: zoals getekend)
 Letter-code class	Lettercodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letters A tot en met Z, verdere toegestane codes na | (QA|FC); leeg: de letters van de symbolen
 Level	Niveau
+Library	Bibliotheek
 Library items	Bibliotheekitems
 Lifecycle	Levenscyclus
 Light	Licht
@@ -437,6 +466,7 @@ Metal carriers meeting at a node are connected	Metalen kabeldragers die bij een 
 Metre	Meter
 Millimetre	Millimeter
 Minimum digits of the counter (leading zeros)	Minimumaantal cijfers van de teller (voorloopnullen)
+Mirrored	Gespiegeld
 Missing parameter: {}	Ontbrekende parameter: {}
 Missing value for --{}	Ontbrekende waarde voor --{}
 Model import failed: {}	Model importeren mislukt: {}
@@ -460,12 +490,14 @@ Name (default: the name of the file)	Naam (standaard: de naam van het bestand)
 Name of the copy	Naam van de kopie
 Name of the plot, e.g. the cadastral parcel	Naam van het perceel, bijv. het kadastrale perceel
 Name of the point, e.g. a survey point	Naam van het punt, bijv. een meetpunt
+Name of the scheme	Naam van het schema
 Name of the template	Naam van de sjabloon
 Name of the title block	Naam van het titelblok
 Net	Net
 Never	Nooit
 New accessory list	Nieuwe accessoirelijst
 New group	Nieuwe groep
+New identifier	Nieuwe aanduiding
 New installation	Nieuwe installatie
 New name	Nieuwe naam
 New part number	Nieuw artikelnummer
@@ -479,8 +511,10 @@ No circuit {}	Geen stroomkring {}
 No circuits found	Geen stroomkringen gevonden
 No connection point {}	Geen aansluitpunt {}
 No connection {}	Geen verbinding {}
+No copper bar {}	Geen koperrail {}
 No core {} on cable {}	Geen ader {} op kabel {}
 No device {}	Geen apparaat {}
+No enclosure named {}	Geen behuizing met de naam {}
 No enclosure {}	Geen behuizing {}
 No escape route {}	Geen vluchtroute {}
 No fixing {}	Geen bevestiging {}
@@ -535,6 +569,7 @@ Nominal size	Nominale diameter
 None	Geen
 Not OK	Niet OK
 Not a check scheme: {}	Geen controleschema: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Geen doorsnede: {} (bijv. 1.5 mm²)
 Not a language code: {}	Geen taalcode: {}
 Not a macro file: {}	Geen macrobestand: {}
 Not a settings file: {}	Geen instellingenbestand: {}
@@ -542,7 +577,9 @@ Not a symbol id: {}	Geen symbool-ID: {}
 Not a title block file: {}	Geen titelblokbestand: {}
 Not a valid part: {}	Geen geldig artikel: {}
 Not a valid rule set file: {}	Geen geldig regelsetbestand: {}
+Not a voltage in V: {}	Geen spanning in V: {}
 Not applicable	Niet van toepassing
+Not imported	Niet geïmporteerd
 Not in the schematic	Niet in het schema
 Not passed	Afgekeurd
 Not placed	Niet geplaatst
@@ -554,6 +591,7 @@ Note	Opmerking
 Notes	Notities
 Number	Nummer
 Number of cables	Aantal kabels
+Number of devices	Aantal apparaten
 Number of down conductors (0: as many as the class needs for the walls)	Aantal afleidingen (0: zoveel als de klasse voor de muren nodig heeft)
 Number the sections 1, 2, 3 … on every level first	Eerst de secties op elk niveau nummeren met 1, 2, 3 …
 OK	OK
@@ -562,6 +600,8 @@ Off	Uit
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Oudere versies van OpenECraft, ook die van collega's, kunnen het geconverteerde project niet openen.
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Alleen de groepen die aan deze patronen voldoen, bijv. -X* (gescheiden door komma's); leeg: alle
+Only the rows that lead to an item of this page	Alleen de rijen die naar een item van deze pagina leiden
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
 Open	Open
 Open link	Koppeling openen
@@ -570,14 +610,18 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wordt zonder garantie geleverd. De berekeningen en controles ondersteunen het ontwerp; een gekwalificeerd persoon moet de resultaten toetsen aan de geldende normen en voorschriften.
 Opening	Opening
 Operating pressure	Werkdruk
+Operations	Bewerkingen
+Option	Optie
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
 Orientation	Oriëntatie
 Other	Overig
 Other aspect	Ander aspect
+Other aspect (#)	Ander aspect (#)
 Outer diameter	Buitendiameter
 Outline	Contour
 Output	Uitgang
+Output bytes	Uitgangsbytes
 Output file; without it the content is returned	Uitvoerbestand; zonder dit bestand wordt de inhoud geretourneerd
 Output voltage (V)	Uitgangsspanning (V)
 Overview	Overzicht
@@ -597,6 +641,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpakkingseenheid
 Page	Pagina
 Page description	Paginabeschrijving
+Page name	Paginanaam
 Page name as shown by list_pages	Paginanaam zoals weergegeven door list_pages
 Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
 Page name {} is used more than once: cross references are ambiguous	Paginanaam {} wordt meer dan eens gebruikt: kruisverwijzingen zijn niet eenduidig
@@ -623,6 +668,7 @@ Part number already exists	Artikelnummer bestaat al
 Part number of the luminaire	Artikelnummer van het armatuur
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
+Part {} exists already	Artikel {} bestaat al
 Partition	Scheidingswand
 Parts	Artikelen
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
@@ -719,6 +765,7 @@ Rear wall	Achterwand
 Reason for the test	Reden van de test
 Rectangle	Rechthoek
 Rectangular	Rechthoekig
+Rectangular punch	Rechthoekige stempel
 Redo	Opnieuw
 Reference drawings	Referentietekeningen
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referenties (J1) of referentievoorvoegsels (J) van de componenten waarvan de pennen aansluitpunten worden, gescheiden door komma's (standaard: de connectoren)
@@ -775,12 +822,16 @@ Roles	Rollen
 Roof	Dak
 Room	Ruimte
 Room (location, e.g. +ROOM1); without: every room	Ruimte (locatie, bijv. +ROOM1); zonder: elke ruimte
+Room for so many rows; more of them are counted below the table	Ruimte voor zoveel rijen; de overige worden onder de tabel geteld
 Rooms	Ruimtes
+Rotation	Draaiing
 Round	Rond
+Round punch	Ronde stempel
 Route	Routeren
 Routing	Routering
 Routing rules	Routeringsregels
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Rij voor rij (van links naar rechts, dan omlaag) in plaats van kolom voor kolom (van boven naar beneden, dan naar rechts)
+Rows	Rijen
 Rows of modules (east-west: rows of pairs)	Rijen modules (oost-west: rijen van paren)
 Rule	Regel
 Rule set	Regelset
@@ -806,15 +857,16 @@ Segment {} already exists	Segment {} bestaat al
 Select	Selecteren
 Select a part in the tree or create a new one.	Selecteer een artikel in de structuur of maak een nieuw artikel.
 Selection list	Keuzelijst
-Sensor	Sensor
 Sensors, switches, pushbuttons	Sensoren, schakelaars, drukknoppen
 Server	Server
 Service space	Serviceruimte
 Settings	Instellingen
 Shape	Vorm
 Sheets	Bladen
+Shield	Afscherming
 Short-circuit current	Kortsluitstroom
 Short-circuit voltage	Kortsluitspanning
+Shortest path between the hits of a tool	Kortste weg tussen de slagen van een gereedschap
 Show history	Geschiedenis weergeven
 Show the logos of the catalogs	De logo's van de catalogi weergeven
 Show the page that was open last in the reopened project	De laatst geopende pagina in het heropende project tonen
@@ -863,6 +915,7 @@ Stored scripts	Opgeslagen scripts
 String	String
 Strip	Klemmenstrook
 Structure	Structuur
+Subnet mask	Subnetmasker
 Subproject name	Naam van het deelproject
 Subsystem	Subsysteem
 Successor	Opvolger
@@ -881,6 +934,7 @@ T-junction	T-stuk
 Table of contents	Inhoudsopgave
 Tables	Tabellen
 Tag	Aanduiding
+Tap	Draadtap
 Target	Doel
 Task area	Taakgebied
 Technical data	Technische gegevens
@@ -901,10 +955,13 @@ Text height in mm	Teksthoogte in mm
 Text to find	Te zoeken tekst
 Texts	Teksten
 The PLC plugin is switched off	De PLC-plugin is uitgeschakeld
+The cable definition line crosses no wire	De kabeldefinitielijn kruist geen draad
+The cable definition line has no length	De kabeldefinitielijn heeft geen lengte
 The change could not be made an undo step and was not made	De wijziging kon geen stap voor ongedaan maken worden en is niet uitgevoerd
 The changes are listed as files only: {}	De wijzigingen worden alleen als bestanden vermeld: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	De opdrachten in hun volgorde: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	De deuren gesloten getoond (anders worden ze weggelaten en is de binnenkant te zien)
+The export profile {} is no scheme of a table	Het exportprofiel {} is geen schema van een tabel
 The first {} of {} rows	De eerste {} van {} rijen
 The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV-veld {} staat buiten de perceelgrens
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	De verblinding wordt beoordeeld op aangenomen zitplaatsen: op een raster, zittend, kijkend langs beide assen van de ruimte
@@ -914,6 +971,7 @@ The long side of the modules along the rows	De lange zijde van de modules langs 
 The macro needs a name	De macro heeft een naam nodig
 The month is 1 to 12 and the day one of that month	De maand is 1 tot 12 en de dag een dag van die maand
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	De totale breedte en hoogte bemaat (de diepte in een bovenaanzicht; niet in een isometrisch aanzicht)
+The pages of a group take the function and location of its device tag instead of those of the block	De pagina's van een groep krijgen de functie en locatie van hun apparaatcodering in plaats van die van het blok
 The part number must not be empty	Het artikelnummer mag niet leeg zijn
 The plugin Project management is switched off	De plugin Projectbeheer is uitgeschakeld
 The plugin Sheets is switched off	De plugin Bladen is uitgeschakeld
@@ -930,13 +988,17 @@ The reference drawing {} has no linked file	De referentietekening {} heeft geen 
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Het referentiepunt van het perceel heeft geen breedtegraad en lengtegraad: de zon kan niet worden geplaatst
 The required values are not reached	De vereiste waarden worden niet gehaald
 The required values are reached	De vereiste waarden worden gehaald
+The scheme needs a column	Het schema heeft een kolom nodig
 The sign-in was cancelled	De aanmelding is geannuleerd
 The symbol is placed in the project	Het symbool wordt in het project gebruikt
 The template has no parameter {}	De sjabloon heeft geen parameter {}
 There is a connection symbol at this point already	Op dit punt is al een verbindingssymbool
 Thermal	Thermisch
+Thickest sheet or bar, mm	Dikste plaat of rail, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
+Tightening torque	Aanhaalmoment
 Time	Tijd
+Title	Titel
 Title block	Titelblok
 Title blocks	Titelblokken
 To	Naar
@@ -945,6 +1007,7 @@ Tools	Gereedschappen
 Top	Boven
 Total	Totaal
 Total weight	Totaal gewicht
+Trade	Vakgebied
 Transformer	Transformator
 Tutorial	Tutorial
 Type	Type
@@ -977,6 +1040,7 @@ Unknown option {}	Onbekende optie {}
 Unknown parameter: {}	Onbekende parameter: {}
 Unknown part: {}	Onbekend artikel: {}
 Unknown property: {}	Onbekende eigenschap: {}
+Unknown report scheme: {}	Onbekend rapportschema: {}
 Unknown report step: {}	Onbekende rapportstap: {}
 Unknown report: {}	Onbekend rapport: {}
 Unknown representation type: {}	Onbekend weergavetype: {}
@@ -986,6 +1050,7 @@ Unknown segment: {}	Onbekend segment: {}
 Unknown setting: {}	Onbekende instelling: {}
 Unknown symbol {}	Onbekend symbool {}
 Unknown symbol: {}	Onbekend symbool: {}
+Unknown table: {}	Onbekende tabel: {}
 Unknown view: {}	Onbekende weergave: {}
 Unplaced	Niet geplaatst
 Update	Bijwerken
@@ -997,6 +1062,8 @@ User name	Gebruikersnaam
 Users	Gebruikers
 VAT ID	Btw-nummer
 Value	Waarde
+Value set	Waardenset
+Values	Waarden
 Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie
@@ -1016,11 +1083,13 @@ Weight	Gewicht
 White	Wit
 Why the message is accepted	Waarom de melding is geaccepteerd
 Width	Breedte
+Width (mm)	Breedte (mm)
 Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan 0
 Window	Raam
 Wire	Draad
 Wire colour code {} is used {} times (wires, potentials, wire default)	Draadkleurcode {} wordt {} keer gebruikt (draden, potentialen, standaard)
 Wire colours	Draadkleuren
+Wire list	Draadlijst
 Wire number	Draadnummer
 Wire numbering	Draadnummering
 Wired	Bedraad
@@ -1072,8 +1141,10 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
 {} exists already	{} bestaat al
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
+{} has nothing to manufacture	{} heeft niets te produceren
 {} is missing at this revision	{} ontbreekt in deze revisie
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
+{} is not a language of the project	{} is geen taal van het project
 {} is not a number	{} is geen getal
 {} is not defined	{} is niet gedefinieerd
 {} is used by: {}	{} wordt gebruikt door: {}

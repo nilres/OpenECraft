@@ -42,6 +42,83 @@ fn a_strip_can_have_its_external_side_below() {
     assert_eq!(wired, [wired_internal, wired_external], "the columns of the graphic");
 }
 
+/// Roadmap F08.3: a terminal with swapped sides has them the other way round than its strip in every report, the others not.
+#[test]
+fn a_terminal_can_have_its_sides_swapped() {
+    let mut prj = demo_project();
+    let list = openecraft_core::strips::terminals(&prj, "-X1");
+    let id = list.iter().find(|t| t.label == "1").unwrap().id;
+    let sides = |prj: &Project, label: &str| {
+        let an = crate::checked_analysis(prj);
+        let connections = an.report(prj, ReportKind::TerminalConnections).unwrap();
+        let by_side: Vec<String> = rows(&connections, "-X1").into_iter().filter(|r| r[1] == label).map(|r| format!("{} {}", r[2], r[3])).collect();
+        let diagram = an.report(prj, ReportKind::TerminalDiagram).unwrap();
+        let row = rows(&diagram, "-X1").into_iter().find(|r| r[1] == label).unwrap().clone();
+        (by_side, [row[4].clone(), row[5].clone()], [row[11].clone(), row[12].clone()])
+    };
+    let (before, other) = (sides(&prj, "1"), sides(&prj, "2"));
+    openecraft_core::strips::swap_sides(&mut prj, "-X1", &[id]).unwrap();
+    let swapped = sides(&prj, "1");
+    assert_ne!(swapped.0, before.0);
+    let turned = |[a, b]: [String; 2]| [b, a];
+    assert_eq!((swapped.1, swapped.2), (turned(before.1.clone()), turned(before.2.clone())));
+    assert_eq!(sides(&prj, "2"), other);
+    // In a strip with its external side below it is the upper one.
+    prj.strips.entry("-X1".into()).or_default().external_below = true;
+    assert_eq!(sides(&prj, "1"), before);
+}
+
+/// Roadmap F08.14: a terminal with four connection points has a row for each pair, with what is connected at each point.
+#[test]
+fn a_terminal_with_several_points_has_a_row_for_each_pair() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let x = k.sym("term_4", 80.0, 80.0, "-X1", "1");
+    let one = k.sym("term", 160.0, 80.0, "-X1", "2");
+    let lamps: Vec<u64> = (0..3).map(|i| k.sym("lamp", 40.0 + 40.0 * i as f32, 140.0, &format!("-H{}", i + 1), "")).collect();
+    let (top, bottom) = {
+        let def = k.prj.symbol("term_4").unwrap();
+        (def.side_pins(false), def.side_pins(true))
+    };
+    for (at, lamp) in [((x, bottom[0]), lamps[0]), ((x, bottom[1]), lamps[1]), ((one, 1), lamps[2])] {
+        k.wire_at(at, (lamp, 0));
+    }
+    let s = k.prj.pages[0].symbols.iter_mut().find(|s| s.id == x).unwrap();
+    s.pins = vec![String::new(); 4];
+    for (pin, name) in [(top[0], "a"), (top[1], "b"), (bottom[0], "c"), (bottom[1], "d")] {
+        s.pins[pin] = name.into();
+    }
+    // Terminal, external target and point, internal point and target.
+    let points = |prj: &Project| -> Vec<[String; 5]> {
+        let t = crate::checked_analysis(prj).report(prj, ReportKind::TerminalPoints).unwrap();
+        assert!(t.targets.iter().all(Option::is_some));
+        t.rows.iter().map(|r| [1, 4, 6, 7, 9].map(|i| r[i].clone())).collect()
+    };
+    let found = points(&k.prj);
+    assert_eq!(found, [["1", "", "a", "c", "-H1:X1"], ["1", "", "b", "d", "-H2:X1"], ["2", "", "1", "2", "-H3:X1"]].map(|r| r.map(String::from)));
+    // With its sides swapped the points change their columns.
+    openecraft_core::strips::swap_sides(&mut k.prj, "-X1", &[x]).unwrap();
+    assert_eq!(points(&k.prj)[0], ["1", "-H1:X1", "c", "a", ""].map(String::from));
+    // The switch of the terminal diagram leaves the strip out here too.
+    k.prj.strips.entry("-X1".into()).or_default().left_out.insert(StripReport::TerminalDiagram);
+    assert!(points(&k.prj).is_empty());
+}
+
+/// Cables stand at their point; a jumper is a number and no target.
+#[test]
+fn the_points_of_the_demo_name_the_cables_and_no_jumpers() {
+    let mut prj = demo_project();
+    let table = |prj: &Project| crate::checked_analysis(prj).report(prj, ReportKind::TerminalPoints).unwrap();
+    let before = table(&prj);
+    let one = rows(&before, "-X1").into_iter().find(|r| r[1] == "1").unwrap().clone();
+    assert!([(4, 5), (9, 8)].into_iter().any(|(target, cable)| one[target] == "-M1:U1" && one[cable] == "-W1 BN"), "{one:?}");
+    for key in ["1", "2"] {
+        openecraft_core::strips::set_jumper(&mut prj, "-X1", key, 1);
+    }
+    let after = table(&prj);
+    let one_after = rows(&after, "-X1").into_iter().find(|r| r[1] == "1").unwrap().clone();
+    assert_eq!((one_after[3].as_str(), &one_after[4..10]), ("1", &one[4..10]));
+}
+
 #[test]
 fn cable_connections_show_every_core() {
     let prj = demo_project();
@@ -51,6 +128,96 @@ fn cable_connections_show_every_core() {
     let cores: Vec<(&str, &str, &str)> = w1.iter().map(|r| (r[3].as_str(), r[4].as_str(), r[5].as_str())).collect();
     assert_eq!(cores, vec![("-X1:1", "BN", "-M1:U1"), ("-X1:2", "BK", "-M1:V1"), ("-X1:3", "GY", "-M1:W1"), ("-X1:PE", "GNYE", "-M1:PE")]);
     assert!(w1.iter().all(|r| r[2] == "15"), "cable length");
+}
+
+/// F09.6: a changed rule table turns the cables round in the reports after the next analysis.
+#[test]
+fn cable_reports_follow_the_rules_for_the_ends() {
+    use openecraft_core::model::cable_ends::{EndBy, EndRule, EndRules};
+    let mut prj = demo_project();
+    prj.wire_settings.cable_ends = EndRules(vec![EndRule::new(EndBy::Terminal, "", ConnectionEnd::Target)]);
+    let an = crate::checked_analysis(&prj);
+    let t = an.report(&prj, ReportKind::CableConnections).unwrap();
+    assert!(rows(&t, "-W1").iter().all(|r| r[3].starts_with("-M1:") && r[5].starts_with("-X1:")), "{:?}", rows(&t, "-W1"));
+    let t = an.report(&prj, ReportKind::CableOverview).unwrap();
+    assert_eq!(rows(&t, "-W1")[0][5..7], ["-M1", "-X1"]);
+}
+
+/// F09.10: the three cable reports name the device behind the plug of a cable that asks for it.
+#[test]
+fn cable_reports_show_the_devices_behind_a_plug() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2", "1.5 mm²", 5.0);
+    let (strip, plug, coil) = (k.sym("term", 60.0, 40.0, "-T1", "1"), k.sym("plug_pair", 60.0, 80.0, "-XP1", "1"), k.sym("coil", 60.0, 120.0, "-K1", ""));
+    let w = k.wire_at((strip, 1), (plug, 0));
+    let wire = k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap();
+    wire.set_cable("-W1");
+    wire.core = "1".into();
+    k.wire_at((plug, 1), (coil, 0));
+    let to = |prj: &Project| {
+        let an = crate::checked_analysis(prj);
+        [(ReportKind::CableOverview, 6), (ReportKind::CableDiagram, 3), (ReportKind::CableConnections, 5)].map(|(kind, column)| rows(&an.report(prj, kind).unwrap(), "-W1")[0][column].clone())
+    };
+    assert_eq!(to(&k.prj), ["-XP1", "-XP1:1", "-XP1:1"]);
+    k.prj.cables[0].connected_devices = true;
+    assert_eq!(to(&k.prj), ["-K1", "-K1:A1", "-K1:A1"]);
+}
+
+/// F09.10: the overview names the boxes at the ends of a cable, the diagram the connection points as before.
+#[test]
+fn the_cable_overview_names_the_superior_devices() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2", "1.5 mm²", 5.0);
+    for (x, core, top, bottom) in [(60.0, "1", "-U1-X1", "-U2-X3"), (90.0, "2", "-U1-X2", "-U2-X4")] {
+        let (a, b) = (k.sym("term", x, 60.0, top, "1"), k.sym("term", x, 150.0, bottom, "1"));
+        let w = k.wire_at((a, 1), (b, 0));
+        let wire = k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap();
+        wire.set_cable("-W1");
+        wire.core = core.into();
+    }
+    let read = |prj: &Project| {
+        let an = crate::checked_analysis(prj);
+        let row = |kind| rows(&an.report(prj, kind).unwrap(), "-W1")[0].clone();
+        (row(ReportKind::CableOverview)[5..7].to_vec(), row(ReportKind::CableDiagram)[2..4].to_vec())
+    };
+    let cells = |a: &str, b: &str| vec![a.to_string(), b.to_string()];
+    assert_eq!(read(&k.prj), (cells("-U1-X1, -U1-X2", "-U2-X3, -U2-X4"), cells("-U1-X1:1", "-U2-X3:1")));
+    k.prj.wire_settings.superior_ends = true;
+    assert_eq!(read(&k.prj), (cells("-U1", "-U2"), cells("-U1-X1:1", "-U2-X3:1")));
+}
+
+/// F09.10: the terminal and plug reports follow the switch of the cable too; a wire that is no core keeps the plug pin.
+#[test]
+fn terminal_and_plug_reports_show_the_devices_behind_a_plug() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    for (cable, x, from, to) in [("-W1", 60.0, "term", "-K1"), ("-W2", 100.0, "plug_pair", "-K2")] {
+        k.cable(cable, "1 2", "1.5 mm²", 5.0);
+        let start = k.sym(from, x, 40.0, if from == "term" { "-T1" } else { "-XP2" }, "1");
+        let (plug, coil) = (k.sym("plug_pair", x, 80.0, if from == "term" { "-XP1" } else { "-XP3" }, "1"), k.sym("coil", x, 120.0, to, ""));
+        let w = k.wire_at((start, 1), (plug, 0));
+        k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap().set_cable(cable);
+        k.wire_at((plug, 1), (coil, 0));
+    }
+    let shown = |prj: &Project, kind, tag: &str| {
+        let an = crate::checked_analysis(prj);
+        let table = an.report(prj, kind).unwrap();
+        let cells: Vec<String> = rows(&table, tag).into_iter().flatten().flat_map(|c| c.split([',', ' '])).map(str::to_string).collect();
+        ["-XP1:1", "-K1:A1", "-XP3:1", "-K2:A1"].map(|end| cells.iter().any(|c| c == end))
+    };
+    let kinds = [
+        (ReportKind::TerminalDiagram, "-T1"),
+        (ReportKind::TerminalPoints, "-T1"),
+        (ReportKind::TerminalConnections, "-T1"),
+        (ReportKind::PlugDiagram, "-XP2"),
+    ];
+    let all = |prj: &Project| kinds.map(|(kind, tag)| shown(prj, kind, tag));
+    let (pin, far) = ([true, false, false, false], [false, false, true, false]);
+    assert_eq!(all(&k.prj), [pin, pin, pin, far]);
+    k.prj.cables.iter_mut().for_each(|c| c.connected_devices = true);
+    let (coil, second) = ([false, true, false, false], [false, false, false, true]);
+    assert_eq!(all(&k.prj), [coil, coil, coil, second]);
+    // The coil is wired to the plug without a cable: it keeps the pin.
+    assert_eq!(shown(&k.prj, ReportKind::DeviceConnections, "-K1"), pin);
 }
 
 #[test]
@@ -130,6 +297,19 @@ fn panel_legend_numbers_the_devices() {
 }
 
 #[test]
+fn panel_legend_lists_the_items_by_the_numbers_given() {
+    use openecraft_core::panel::legend;
+    let mut prj = demo_project();
+    legend::renumber(&mut prj.layout.enclosures[0], legend::Numbering { start: 100, step: 10, order: legend::NumberOrder::Tag, same: false });
+    let an = crate::checked_analysis(&prj);
+    let t = &an.report(&prj, ReportKind::PanelLegend).unwrap();
+    let cab = rows(t, "+CAB1");
+    assert_eq!(cab.iter().map(|r| r[1].clone()).collect::<Vec<_>>(), (0..cab.len()).map(|n| (100 + 10 * n).to_string()).collect::<Vec<_>>());
+    let tags: Vec<&str> = cab.iter().map(|r| r[2].as_str()).take_while(|t| !t.is_empty()).collect();
+    assert!(tags.len() > 2 && tags.windows(2).all(|w| openecraft_core::model::natural_cmp(w[0], w[1]).is_le()), "{tags:?}");
+}
+
+#[test]
 fn panel_legend_lists_profiles_with_section_and_cut_length() {
     let prj = demo_project();
     let an = crate::checked_analysis(&prj);
@@ -156,7 +336,7 @@ fn terminal_diagram_names_wired_ends_conductor_and_jumper_kind() {
     }
     let an = crate::checked_analysis(&prj);
     let t = &an.report(&prj, ReportKind::TerminalDiagram).unwrap();
-    assert_eq!(t.headers.len(), 13);
+    assert_eq!(t.headers.len(), 15);
     assert!(t.rows.iter().all(|r| r.len() == t.headers.len()));
     let x1 = rows(t, "-X1");
     let row = |label: &str| x1.iter().find(|r| r[1] == label).unwrap_or_else(|| panic!("{label}: {x1:?}"));
@@ -239,7 +419,7 @@ fn a_terminal_with_four_connection_points_has_two_clamps_a_side() {
         let mut k = Kit::new();
         k.sym(sym, 100.0, 100.0, "-X2", "1");
         if twin {
-            k.prj.layout.terminations.push(openecraft_core::model::panel::WireTermination { at: "-X2:1".into(), to: Default::default(), kind: openecraft_core::production::Termination::TwinFerrule, sleeve: 0.0, cut: 0.0 });
+            k.prj.layout.terminations.push(openecraft_core::model::panel::WireTermination { at: "-X2:1".into(), to: Default::default(), kind: openecraft_core::production::Termination::TwinFerrule, sleeve: 0.0, cut: 0.0, strip: 0.0 });
         }
         for (tag, x, y) in [("-E1", 60.0, 40.0), ("-E2", 140.0, 40.0), ("-E3", 100.0, 160.0)] {
             k.sym("lamp", x, y, tag, "");
@@ -356,19 +536,19 @@ fn terminal_diagram_treats_swiss_terminals_like_iec_ones() {
 /// terminal and the whole net for every connection point: what the report has to go on giving.
 mod before {
     use super::*;
-    use openecraft_core::netlist::Netlist;
+    use openecraft_core::netlist::{pin_designation, Netlist};
     use openecraft_core::strips::{self, ElementKind, Row};
     use std::collections::BTreeMap;
 
-    fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usize)) -> String {
+    fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usize), shown: &Shown) -> String {
         let Some(ni) = net else { return String::new() };
-        let mut v: Vec<String> = nl.nets[ni].pins.iter().filter(|p| (p.page, p.sym) != exclude).map(|p| pin_designation(prj, *p)).collect();
+        let mut v: Vec<String> = nl.nets[ni].pins.iter().filter(|p| (p.page, p.sym) != exclude).flat_map(|p| shown.on_net(*p, &[exclude])).map(|p| pin_designation(prj, p)).collect();
         v.sort_by(|a, b| natural_cmp(a, b));
         v.dedup();
         v.join(", ")
     }
 
-    fn strip_rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row> {
+    fn strip_rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist, shown: &Shown) -> Vec<Row> {
         let data = prj.strips.get(strip).cloned().unwrap_or_default();
         let numbers = strips::jumper_numbers(prj, strip);
         let mut out = Vec::new();
@@ -376,10 +556,11 @@ mod before {
         for t in strips::terminals(prj, strip) {
             let s = &prj.pages[t.page].symbols[t.sym];
             max = max.max(t.label.parse().unwrap_or(0));
+            let below = strips::external_below(prj, s);
             let side = |bottom: bool| {
                 let pins = prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
                 let mut all: Vec<String> = Vec::new();
-                for v in pins.iter().map(|&i| targets(prj, open, open.pin_net.get(&(s.id, i)).copied(), (t.page, t.sym))) {
+                for v in pins.iter().map(|&i| targets(prj, open, open.pin_net.get(&(s.id, i)).copied(), (t.page, t.sym), shown)) {
                     all.extend(v.split(", ").filter(|x| !x.is_empty() && !all.iter().any(|a| a == x)).map(str::to_string).collect::<Vec<_>>());
                 }
                 all.join(", ")
@@ -388,8 +569,8 @@ mod before {
                 level: t.level,
                 label: t.label.clone(),
                 jumper: numbers.get(&t.key).copied().unwrap_or(0),
-                external: side(data.external_below),
-                internal: side(!data.external_below),
+                external: side(below),
+                internal: side(!below),
                 potential: nl.pin_net.get(&(s.id, 0)).map(|&n| openecraft_core::potentials::name_at(prj, nl, n)).unwrap_or_default(),
                 location: openecraft_core::frame::reference(prj, t.page, s.pos),
                 function_text: openecraft_core::text::function_text(prj, t.page, s).replace('\n', " "),
@@ -421,7 +602,7 @@ mod before {
         out
     }
 
-    fn terminal_extras(prj: &Project, conns: &[Connection], strip: &str, r: &Row, jumpers: &[strips::Jumper], phase: Option<&str>) -> [String; 4] {
+    fn terminal_extras(prj: &Project, shown: &Shown, conns: &[Connection], strip: &str, r: &Row, jumpers: &[strips::Jumper], phase: Option<&str>) -> [String; 4] {
         let kind = match jumpers.iter().find(|j| r.jumper > 0 && j.number == r.jumper) {
             Some(j) => j.kind.code().to_string(),
             None if r.terminal.as_ref().is_some_and(|t| strips::on_rail(prj, strip, &t.key)) => JumperKind::RAIL.to_string(),
@@ -436,13 +617,13 @@ mod before {
                 .iter()
                 .filter_map(|c| if ats.contains(&c.a) { Some((c.b, c)) } else if ats.contains(&c.b) { Some((c.a, c)) } else { None })
                 .filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym))
-                .map(|(other, c)| [pin_designation(prj, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
+                .map(|(other, c)| [shown.designation(&c.cable, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
                 .collect::<Vec<_>>()
                 .join(", ")
         };
         let named = conductor(prj, sym, &r.potential);
         let conductor = if named.is_empty() { phase.unwrap_or("").to_string() } else { named.to_string() };
-        let below = prj.strips.get(strip).is_some_and(|d| d.external_below);
+        let below = strips::external_below(prj, &prj.pages[term.page].symbols[term.sym]);
         [kind, conductor, side(below), side(!below)]
     }
 
@@ -452,14 +633,15 @@ mod before {
     /// The rows and where each leads.
     pub fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Vec<LedRow> {
         let mut out = Vec::new();
-        let phases = phases_by_net(prj, nl);
-        for strip in strips::strip_tags(prj) {
-            let mut rows = strip_rows(prj, &strip, nl, open);
+        let shown = Shown::new(prj, conns);
+        let (phases, addresses) = (phases_by_net(prj, nl), crate::reports::addresses_by_net(prj, nl));
+        for strip in strips::strip_tags(prj).into_iter().filter(|s| prj.strip_listed(s, openecraft_core::model::StripReport::TerminalDiagram)) {
+            let mut rows = strip_rows(prj, &strip, nl, open, &shown);
             let strip_jumpers = strips::strip_jumpers(prj, &strip);
             for e in strips::strip_layout(prj, &strip) {
                 let accessory = |title: &str| {
                     let mut v = vec![strip.clone(), title.to_string(), String::new(), String::new(), e.part.clone()];
-                    v.resize(13, String::new());
+                    v.resize(15, String::new());
                     v
                 };
                 match &e.kind {
@@ -472,18 +654,23 @@ mod before {
                             let level = if e.levels.is_empty() { String::new() } else { r.level.to_string() };
                             let name = r.terminal.as_ref().map_or(r.label.clone(), |t| t.key.clone());
                             let net = r.terminal.as_ref().and_then(|t| nl.pin_net.get(&(prj.pages[t.page].symbols[t.sym].id, 0)));
-                            let [kind, conductor, ext_wired, int_wired] = terminal_extras(prj, conns, &strip, &r, &strip_jumpers, net.and_then(|n| phases.get(n)).map(String::as_str));
-                            out.push((vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, r.function_text, kind, conductor, ext_wired, int_wired], target));
+                            let [kind, conductor, ext_wired, int_wired] = terminal_extras(prj, &shown, conns, &strip, &r, &strip_jumpers, net.and_then(|n| phases.get(n)).map(String::as_str));
+                            let address = target.map(|(_, id)| crate::reports::address_at(&addresses, nl, id)).unwrap_or_default();
+                            let symbol = r.terminal.as_ref().map(|t| &prj.pages[t.page].symbols[t.sym]);
+                            assert!(!symbol.is_some_and(|s| s.opened), "none is open in these projects");
+                            let terminal_type = symbol.map(|s| openecraft_i18n::tr(strips::terminal_type(prj, s)).to_string()).unwrap_or_default();
+                            out.push((vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, r.function_text, kind, conductor, ext_wired, int_wired, address, terminal_type], target));
                         }
                     }
                     ElementKind::EndBracket => out.push((accessory(openecraft_i18n::tr("End bracket")), None)),
                     ElementKind::EndPlate => out.push((accessory(openecraft_i18n::tr("End plate")), None)),
+                    ElementKind::Accessory(_) => out.push((accessory(openecraft_i18n::tr("Accessory")), None)),
                 }
             }
             for j in strip_jumpers {
                 let level = if j.level > 1 { j.level.to_string() } else { String::new() };
                 let mut row = vec![strip.clone(), strips::jumper_kind_title(j.kind).into(), level, j.number.to_string(), j.part.clone(), j.length_text(), String::new(), j.broken_text(), j.span_text()];
-                row.resize(13, String::new());
+                row.resize(15, String::new());
                 out.push((row, None));
             }
         }
@@ -499,13 +686,14 @@ fn wired(prj: &Project) -> (openecraft_core::netlist::Netlist, openecraft_core::
     (nl, open, conns)
 }
 
-/// Compares the terminal diagram of `prj` with the one before, also with the external side of every other strip changed and
-/// with spare terminals. Gives the number of rows.
+/// Compares the terminal diagram of `prj` with the one before, also with the external side of every other strip changed,
+/// with spare terminals and with cables that show the devices behind their plugs. Gives the number of rows.
 fn same_as_before(name: &str, mut prj: Project) -> usize {
     let (nl, open, conns) = wired(&prj);
     let mut rows = 0;
-    for changed in [false, true] {
-        if changed {
+    for (changed, behind_plugs) in [(false, false), (true, false), (true, true)] {
+        prj.cables.iter_mut().for_each(|c| c.connected_devices = behind_plugs);
+        if changed && !behind_plugs {
             for strip in openecraft_core::strips::strip_tags(&prj).into_iter().step_by(2) {
                 let data = prj.strips.entry(strip).or_default();
                 data.external_below = !data.external_below;
@@ -516,7 +704,7 @@ fn same_as_before(name: &str, mut prj: Project) -> usize {
         let then = before::terminal_diagram(&prj, &nl, &open, &conns);
         assert_eq!((now.rows.len(), now.targets.len()), (then.len(), then.len()), "{name}: rows");
         for (i, (row, target)) in then.iter().enumerate() {
-            assert_eq!((&now.rows[i], &now.targets[i]), (row, target), "{name}: row {i}, changed: {changed}");
+            assert_eq!((&now.rows[i], &now.targets[i]), (row, target), "{name}: row {i}, changed: {changed}, devices behind plugs: {behind_plugs}");
         }
         rows += then.len();
     }
@@ -612,6 +800,30 @@ fn the_terminal_diagram_goes_through_the_pages_as_often_for_many_strips_as_for_f
     assert_eq!(small, large);
     // Once for what the strips are, once for their terminals.
     assert_eq!(large, 2);
+}
+
+/// Every terminal went through all pages for the main terminal before it.
+#[test]
+fn the_reports_and_checks_of_terminals_go_through_the_pages_as_often_for_many_as_for_few() {
+    let walks = |pages: usize| {
+        let prj = openecraft_core::sample::scale_project(pages);
+        let (nl, open, conns) = wired(&prj);
+        let an = openecraft_core::analysis::Analysis::build(&prj);
+        let all = crate::checks::builtin();
+        let count = |run: &dyn Fn()| {
+            let before = openecraft_core::strips::walks();
+            run();
+            openecraft_core::strips::walks() - before
+        };
+        let check = |name: &str| count(&|| drop((all.iter().find(|c| c.name == name).unwrap().run)(&prj, &an)));
+        [
+            count(&|| assert!(!super::terminal_points(&prj, &nl, &open, &conns).rows.is_empty())),
+            check("clamp_wires"),
+            check("terminal_clamps"),
+        ]
+    };
+    // Once for what the strips are, once for their terminals.
+    assert_eq!([walks(12), walks(48)], [[2; 3]; 2]);
 }
 
 /// N and PE terminals drawn with a copy of the symbol in the project carry their conductor too.

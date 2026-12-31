@@ -1,0 +1,1 @@
+- **Paste and keep tags:** *Home › Clipboard › Paste and keep tags* (`Shift+V`) pastes the copied functions with their device tags: they join the device of the same tag, a further coil or motor as an auxiliary function, instead of becoming a new device. *Paste* gives new tags as before. Command line and AI agents: `copy_items` with `tags` (`new` or `keep`) and `to_page`.

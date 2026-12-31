@@ -228,6 +228,28 @@ pub fn conditions(u: &UserSymbol) -> Vec<&str> {
     out
 }
 
+/// Gives a graphic the condition `when`; none when it is empty.
+pub fn set_condition(prim: &mut Prim, when: &str) {
+    let draw = prim.plain().clone();
+    *prim = match when.trim() {
+        "" => draw,
+        when => Prim::When { when: when.to_string(), draw: Box::new(draw) },
+    };
+}
+
+/// The condition of a graphic; empty for one that is always there. Nested conditions hold together.
+pub fn condition(prim: &Prim) -> String {
+    let (mut all, mut prim) = (Vec::new(), prim);
+    while let Prim::When { when, draw } = prim {
+        all.push(when.as_str());
+        prim = draw;
+    }
+    match all[..] {
+        [one] => one.to_string(),
+        _ => all.iter().map(|when| format!("({when})")).collect::<Vec<_>>().join(" and "),
+    }
+}
+
 /// Whether what `u` draws can depend on values.
 pub fn is_conditional(u: &UserSymbol) -> bool {
     u.pins.iter().any(|pin| !pin.when.is_empty()) || u.prims.iter().any(|prim| matches!(prim, Prim::When { .. }))
@@ -235,6 +257,8 @@ pub fn is_conditional(u: &UserSymbol) -> bool {
 
 /// Which connection points and which graphics of `u` are there with `values`.
 pub fn shown(u: &UserSymbol, values: &Values) -> (Vec<bool>, Vec<bool>) {
+    let settled = super::variants::settled(u, values);
+    let values = settled.as_ref().unwrap_or(values);
     // Elements often share a condition: each is decided once.
     let mut decided: BTreeMap<&str, bool> = BTreeMap::new();
     let mut holds = |when| *decided.entry(when).or_insert_with(|| holds(&u.inputs, when, values).unwrap_or(true));
@@ -308,10 +332,13 @@ pub fn moved_fields(prim: &Prim, at: &impl Fn(usize) -> Option<usize>) -> Option
 }
 
 /// The values `values` of a placement of a symbol with `inputs`, checked: each as its input keeps
-/// it, refused for a name that is no input.
+/// it, refused for a name that is no input and for the variant that is drawn in contact images only.
 pub fn checked(inputs: &[SymbolInput], values: &Values) -> Result<Values, String> {
     if inputs.is_empty() && !values.is_empty() {
         return Err(tr("The symbol has no inputs").to_string());
+    }
+    if let Some(why) = super::variants::refused(inputs, values) {
+        return Err(why);
     }
     let input = |name: &String| inputs.iter().find(|i| i.name == *name).ok_or_else(|| tr_fmt!("{} is no input of the symbol", name));
     values.iter().map(|(name, value)| Ok((name.clone(), input(name)?.check(value)?))).collect()

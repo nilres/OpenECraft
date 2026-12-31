@@ -14,7 +14,7 @@ fn replacing_a_project_discards_page_references_but_keeps_find_criteria() {
         open: true, query: Query { text: "Previous project marker".into(), case_sensitive: true, ..Default::default() },
         with: "Replacement marker".into(), searched: true, rev: 0, ..Default::default()
     };
-    st.hits = search::find(&old, &st.query);
+    st.hits = search::find(&old, &st.query).unwrap();
     assert!(st.hits.iter().any(|h| h.page == Some(5)));
     let next = openecraft_core::model::Project::default();
     assert!(st.hits.iter().any(|h| h.page.is_some_and(|p| p >= next.pages.len())));
@@ -26,7 +26,7 @@ fn replacing_a_project_discards_page_references_but_keeps_find_criteria() {
     assert!(st.query.case_sensitive);
     assert_eq!(st.query.text, "Previous project marker");
     assert_eq!(st.with, "Replacement marker");
-    assert!(search::find(&next, &st.query).is_empty());
+    assert!(search::find(&next, &st.query).unwrap().is_empty());
 }
 
 #[test]
@@ -105,4 +105,47 @@ fn a_replacement_commits_an_edit_still_open_as_a_step_of_its_own() {
     find_step(&mut session, Step::ReplaceAll(query, "Other".into())).unwrap();
     assert_eq!(session.history.rev, rev + 2);
     assert!(!session.has_open_ops());
+}
+
+#[test]
+fn the_chosen_hits_alone_are_replaced_in_one_step() {
+    let mut prj = openecraft_core::sample::demo_project();
+    for i in 0..5 {
+        prj.pages[i].description = format!("Zeta {i}");
+    }
+    let mut session = Session::new(prj, None);
+    let query = Query { kinds: vec![Kind::Page], ..Query::new("Zeta") };
+    let hits = search::find(&session.prj, &query).unwrap();
+    assert_eq!(hits.len(), 5);
+    let chosen = [0, 2, 4].map(|i: usize| hits[i].key.clone()).into();
+    let before = project(&session);
+    let rev = session.history.rev;
+    assert_eq!(find_step(&mut session, Step::ReplaceChosen(query, "Eta".into(), chosen)), Ok(3));
+    assert_eq!(session.history.rev, rev + 1);
+    let now: Vec<String> = (0..5).map(|i| session.prj.pages[i].description.clone()).collect();
+    assert_eq!(now, ["Eta 0", "Zeta 1", "Eta 2", "Zeta 3", "Eta 4"]);
+    session.undo();
+    assert_eq!(project(&session), before);
+}
+
+#[test]
+fn next_and_previous_go_round_the_hits_on_pages() {
+    let hit = |page: Option<usize>, item| search::Hit { kind: Kind::Text, page, item, text: "x".into(), key: String::new() };
+    let mut st = FindUi { hits: vec![hit(Some(0), 1), hit(None, 2), hit(Some(9), 3), hit(Some(1), 4)], ..Default::default() };
+    // The hit without a page and the one on a page that is gone are passed over.
+    assert_eq!([st.step(true, 2), st.step(true, 2), st.step(true, 2)], [Some((0, 1)), Some((1, 4)), Some((0, 1))]);
+    assert_eq!([st.step(false, 2), st.step(false, 2)], [Some((1, 4)), Some((0, 1))]);
+    st.clear_results();
+    assert_eq!((st.step(true, 2), st.step(false, 2)), (None, None));
+}
+
+#[test]
+fn hits_on_a_page_deleted_since_are_drawn_without_it() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut st = FindUi { searched: true, hits: vec![search::Hit { kind: Kind::Text, page: Some(session.prj.pages.len()), item: 1, text: "gone".into(), key: "text:1".into() }], ..Default::default() };
+    let ctx = egui::Context::default();
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), ..Default::default() }, |ui| {
+        find_pane(&mut session, &mut st, ui);
+    })
+    .drop_without_applying_deltas();
 }

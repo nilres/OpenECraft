@@ -10,6 +10,7 @@ use openecraft_core::format_lang::Value as FormatValue;
 use openecraft_core::functions::{self, FnCategory, FunctionDef};
 use openecraft_core::model::{ArrangedKind, Project};
 use openecraft_core::parts::FnKind;
+use openecraft_core::tag_form;
 use openecraft_core::properties::{self, DataType, FormatDef, Group, Object, ObjectClass, Origin, OverrideLevel, PropDef, PropId, PropValue, Protection, Replacement, ReplacementTable};
 use openecraft_core::schema::path::{self, Comparison, Path};
 use openecraft_core::schema::{self, Schema};
@@ -192,9 +193,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| get_properties(c.project(), a),
     },
     CtxSpec {
+        name: "list_property_table",
+        help: tr_const!("Lists chosen properties of several objects as a table, a row per object; null where an object has no such property"),
+        params: &[
+            param("objects", Kind::Str, tr_const!("The objects, comma-separated: device:<tag>, function:<symbol id>, cable:<tag>, page:<name>")),
+            param("keys", Kind::Str, tr_const!("Property keys separated by commas; tag.letters, tag.counter, tag.location, ... show the parts of the tag set_tag_part takes")),
+        ],
+        run: |c, a| list_property_table(c.project(), a),
+    },
+    CtxSpec {
         name: "set_properties",
         help: tr_const!("Sets property values of an object; an empty value removes it"),
-        params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}"))],
+        params: &[
+            optional("object", Kind::Str, OBJECT_HELP),
+            optional("objects", Kind::Str, tr_const!("Several objects instead of one, comma-separated; the values are set on all of them or on none")),
+            param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}")),
+        ],
         run: |c, a| c.edit(|prj| set_properties(prj, a)),
     },
     CtxSpec {
@@ -330,7 +344,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_default_property_scheme",
         help: tr_const!("Makes a placement scheme the default of a symbol variant: new symbols of it get its properties (empty scheme: none)"),
-        params: &[param("symbol", Kind::Str, tr_const!("Symbol library key")), optional("scheme", Kind::Str, tr_const!("Name of the scheme"))],
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol library key, for one drawn variant alone with it (user:lamp?variant=B); without its own it has that of the symbol")), optional("scheme", Kind::Str, tr_const!("Name of the scheme"))],
         run: |c, a| c.edit(|prj| set_default_scheme(prj, a)),
     },
     CtxSpec {
@@ -373,7 +387,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-const OBJECT: super::Param = param("object", Kind::Str, tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>"));
+const OBJECT_HELP: &str = tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>");
+const OBJECT: super::Param = param("object", Kind::Str, OBJECT_HELP);
 
 fn class_of(text: &str) -> Result<ObjectClass, String> {
     ObjectClass::from_key(text).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown object class: {}", text)))
@@ -633,6 +648,21 @@ fn origin_key(o: Origin) -> &'static str {
     }
 }
 
+fn list_property_table(prj: &Project, a: &Args) -> Result<Value, String> {
+    let words = |name| a.req(name).split(',').map(str::trim).filter(|w| !w.is_empty()).collect::<Vec<_>>();
+    let keys: Vec<String> = words("keys").into_iter().map(String::from).collect();
+    if let Some(k) = keys.iter().find(|k| tag_form::Part::of_column(k).is_none() && properties::valid_key(prj, k).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown property: {}", k)));
+    }
+    let names = words("objects");
+    let objects = names.iter().map(|o| Object::parse(prj, o)).collect::<Result<Vec<_>, _>>()?;
+    let rows = names.iter().zip(tag_form::table(prj, &objects, &keys)).map(|(name, cells)| {
+        let values: Map<String, Value> = keys.iter().zip(cells).map(|(k, c)| (k.clone(), c.map_or(Value::Null, |c| c.value.into()))).collect();
+        json!({ "object": name, "values": values })
+    });
+    Ok(rows.collect())
+}
+
 fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
     let obj = Object::parse(prj, a.req("object"))?;
     let f = a.str("filter").unwrap_or_default().to_lowercase();
@@ -662,9 +692,19 @@ fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn set_properties(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let values: Map<String, Value> = a.value("values").and_then(Value::as_object).cloned().unwrap_or_default();
-    let obj = Object::parse(prj, a.req("object"))?;
+    let given = |name| a.str(name).map(str::trim).filter(|t| !t.is_empty());
+    match (given("object"), given("objects")) {
+        (Some(one), None) => set_values(prj, one, &values),
+        (None, Some(all)) => all.split(',').map(str::trim).filter(|o| !o.is_empty()).map(|o| set_values(prj, o, &values)).collect(),
+        (None, None) => Err(tr_fmt!("Missing parameter: {}", "object")),
+        _ => Err(tr_fmt!("Give only one of {}", "object, objects")),
+    }
+}
+
+fn set_values(prj: &mut Project, object: &str, values: &Map<String, Value>) -> Result<Value, String> {
+    let obj = Object::parse(prj, object)?;
     let mut set = Map::new();
-    for (k, v) in &values {
+    for (k, v) in values {
         let text = match v {
             Value::String(t) => t.clone(),
             Value::Null => String::new(),
@@ -894,7 +934,8 @@ fn assign_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn scheme_json(prj: &Project, sc: &Scheme, used: usize) -> Value {
     let entries: Vec<Value> = sc.entries.iter().map(|e| json!({ "key": e.key, "dx": e.offset.x, "dy": e.offset.y, "size": e.size, "name": e.name, "settings": placement::settings_json(e) })).collect();
-    json!({ "id": props::scheme_id(prj, sc), "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "standard": if sc.builtin { None } else { prj.resolve(props::KIND, &sc.name).map(|r| r.standard) }, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
+    let default_of: Vec<&String> = prj.property_db.symbol_schemes.iter().filter(|(_, r)| props::scheme(prj, r).is_some_and(|x| x.name == sc.name)).map(|(symbol, _)| symbol).collect();
+    json!({ "default_of": default_of, "id": props::scheme_id(prj, sc), "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "standard": if sc.builtin { None } else { prj.resolve(props::KIND, &sc.name).map(|r| r.standard) }, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
 }
 
 fn list_unused_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
@@ -1021,8 +1062,8 @@ fn arrange_symbol_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn set_default_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbol = a.req("symbol").trim();
     let scheme = a.str("scheme").map(str::trim).unwrap_or_default();
-    props::set_default(prj, symbol, scheme)?;
-    Ok(json!({ "symbol": symbol, "scheme": scheme }))
+    let kept = props::set_default(prj, symbol, scheme)?;
+    Ok(json!({ "symbol": kept, "scheme": scheme }))
 }
 
 fn list_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
@@ -1211,7 +1252,7 @@ fn on_symbol_page(c: &mut Ctx, a: &Args, f: fn(&mut Project, &Args) -> Result<Va
 }
 
 /// Why the symbols of page `pi` cannot change: a released page is refused with the pages the next revision unlocks.
-fn not_editable(prj: &Project, pi: usize) -> String {
+pub(super) fn not_editable(prj: &Project, pi: usize) -> String {
     match prj.pages[pi].locked {
         true => openecraft_core::model::released::Refusal::of(prj, [prj.pages[pi].id]).refuse(),
         false => tr("The page is released").into(),

@@ -193,10 +193,10 @@ fn analog_pair_is_one_symbolic_channel_even_when_the_reference_comes_first() {
         let net = Netlist::build(&prj, true);
         let table = plc::symbol_table(&prj, &net);
         for s in &mut prj.pages[0].symbols { s.function_text.clear(); }
-        assert_eq!(plc::import_symbol_table(&mut prj, &table).unwrap(), 2);
+        assert_eq!(crate::design_crate::plc::take_over(&mut prj, &table), 2);
         assert_eq!(prj.pages[0].symbols[0].function_text, "Temperature");
         assert_eq!(prj.pages[0].symbols[1].function_text, "Pressure");
-        assert_eq!(plc::import_symbol_table(&mut prj, "Address;Comment\nU1;Unqualified").unwrap(), 0);
+        assert_eq!(crate::design_crate::plc::take_over(&mut prj, "Address;Comment\nU1;Unqualified"), 0);
     }
     let different = source.replacen("Channel 1.Value", "Channel 2.Value", 1);
     assert!(decode(&different).unwrap()[0].symbol.plc_channel.is_none());
@@ -365,7 +365,7 @@ fn a_cable_definition_line_of_a_macro_stays_a_connection_marker() {
 #[test]
 fn a_project_page_reads_its_cable_definition_lines() {
     let page = xml::parse(r#"<O4><O17 A1="17/1" A1261="0" A1262="4" A1263="0"><P150 P20013="W" P20014="1"/><S31x5 A531="90/180" A532="160/180"/></O17></O4>"#).unwrap();
-    let source = Source { name: "Page", identity: "epj", mappings: &[], single_measurement: false, per_function: true, libraries: BTreeMap::from([("0", "SPECIAL")]), layers: BTreeMap::new() };
+    let source = Source { name: "Page", identity: "epj", mappings: &[], texts: None, single_measurement: false, per_function: true, libraries: BTreeMap::from([("0", "SPECIAL")]), layers: BTreeMap::new() };
     let v = decode_variant(&page, &source, Which { function_type: 1, variant_id: 0, origin: p(0., 297.), description: String::new() }).unwrap();
     assert_eq!(v.cable_lines.len(), 1);
     let line = &v.cable_lines[0];
@@ -717,6 +717,23 @@ fn omitted_zero_coordinates_are_drawn_inside_embedded_blocks() {
     let v = decode(&MACRO.replace("<S31x5", &format!("{graphics}<S31x5"))).unwrap();
     assert!(matches!(&v[0].symbol.prims[0], Prim::Poly { pts, closed: true, .. } if pts[0] == p(2., 2.)));
     assert!(matches!(&v[0].symbol.prims[1], Prim::Poly { pts, closed: false, .. } if pts[0] == p(4., 2.)));
+}
+
+/// A rectangle is turned around its first corner; its corners are those before that. `A1656` fills it.
+#[test]
+fn a_turned_rectangle_lies_where_eplan_draws_it() {
+    let corners = |attributes: &str| {
+        let v = decode(&MACRO.replace("<S31x5", &format!("<S89x5 {attributes}/><S31x5"))).unwrap();
+        let Prim::Poly { pts, fill, .. } = v[0].symbol.prims[0].clone() else { panic!("{:?}", v[0].symbol.prims) };
+        let x = pts.iter().map(|q| q.x);
+        let y = pts.iter().map(|q| q.y);
+        let round = |v: f32| (v * 100.).round() / 100.;
+        ([x.clone().fold(f32::MAX, f32::min), y.clone().fold(f32::MAX, f32::min), x.fold(f32::MIN, f32::max), y.fold(f32::MIN, f32::max)].map(round), fill)
+    };
+    // The drawing of the macro is placed at 2, 2 and has Y up.
+    assert_eq!(corners(r#"A1651="32/12" A1652="72/16""#), ([34., -14., 74., -10.], false));
+    assert_eq!(corners(r#"A1651="32/12" A1652="72/16" A1653="3.14159265358979" A1656="1""#), ([-6., -10., 34., -6.], true));
+    assert_eq!(corners(r#"A1651="46/8" A1652="50/48" A1653="1.5707963267949""#), ([8., -10., 48., -6.], false));
 }
 
 #[test]

@@ -59,18 +59,15 @@ Block ball valves	Blok küresel vanalar
 Body	Gövde
 Brake motor	Frenli motor
 Built into the part	Parçaya yerleşik
-Built-in	Yerleşik
 Bundled catalogs	Birlikte gelen kataloglar
 Bunker	Bunker
 Busbar cover	Bara kapağı
-Busbars	Baralar
 C horizontal rails	C profil rayları
 CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (dışa aktarmanın sütun adlarıyla), JSON, BMEcat veya EPLAN XML. Aynı numaralı parçalar değiştirilir; dosyaları korunur.
 Cable / tubing clamp	Kablo / hortum sabitleme
 Cable / tubing protection	Kablo / hortum koruması
 Cable / tubing tie	Kablo / hortum bağı
 Cable clamp rails	Kablo tutma rayları
-Cable ducts	Kablo kanalları
 Capacitors	Kondansatörler
 Catalog {} exists already. Change it?	{} kataloğu zaten var. Değiştirilsin mi?
 Catalogs	Kataloglar
@@ -282,7 +279,6 @@ Measurement system	Ölçüm sistemi
 Measuring connection points	Ölçüm bağlantı noktaları
 Measuring couplings	Ölçüm kaplinleri
 Measuring instruments, test devices	Ölçü aletleri, test cihazları
-Mechanics	Mekanik
 Members	Üyeler
 Metering hopper	Dozaj haznesi
 Miscellaneous	Çeşitli
@@ -362,7 +358,6 @@ PV rail connector	PV ray bağlantısı
 Part (source)	Parça (kaynak)
 Part (target)	Parça (hedef)
 Part files (documents, images, models, macros)	Parça dosyaları (belgeler, görüntüler, modeller, makrolar)
-Part {} exists already	{} parçası zaten var
 Part {} not found	{} parçası bulunamadı
 Parts import failed: {}	Parça içe aktarma başarısız oldu: {}
 Parts per catalog	Kataloğa göre parçalar

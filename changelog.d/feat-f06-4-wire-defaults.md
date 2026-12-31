@@ -1,0 +1,1 @@
+- **Defaults for wire type and wire part:** a connection class, a potential and the project default can name the wire type and the part of the wires, in the same order as colour and cross-section; an empty field shows the value in effect and where it comes from. The bill of materials counts the parts.

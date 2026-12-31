@@ -152,7 +152,7 @@ fn the_panes_draw_a_view_of_the_project_with_its_groups() {
         review.update(&mut s, &p, &views);
         draw(&ctx, |ui| {
             connections.ui(ui, &s, true);
-            cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", sections: &[] });
+            cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", device: None, sections: &[] });
             plc.ui(ui, &s, &[]);
             strips.ui(ui, &s, true, &[]);
             unplaced.ui(ui, &s, &db, &[]);
@@ -197,7 +197,7 @@ fn the_headings_follow_the_language() {
             for _ in 0..2 {
                 let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() };
                 let out = ctx.run_ui(input, |ui| {
-                    cables.ui(ui, &s, &super::super::cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", sections: &[] });
+                    cables.ui(ui, &s, &super::super::cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", device: None, sections: &[] });
                 });
                 texts = out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect();
                 out.drop_without_applying_deltas();
@@ -250,9 +250,9 @@ fn a_pane_shows_why_a_format_of_its_view_failed() {
             texts.push(out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect::<Vec<_>>().join("\n"));
             out.drop_without_applying_deltas();
         };
-        draw(&mut |ui| drop(devices.ui(ui, &s, &s.index, "", None, None, false, &[])));
+        draw(&mut |ui| drop(devices.ui(ui, &s, &s.index, "", None, None, false, &[], &Default::default(), true)));
         draw(&mut |ui| drop(connections.ui(ui, &s, true)));
-        draw(&mut |ui| drop(cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", sections: &[] })));
+        draw(&mut |ui| drop(cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", device: None, sections: &[] })));
         draw(&mut |ui| drop(plc.ui(ui, &s, &[])));
         draw(&mut |ui| drop(strips.ui(ui, &s, true, &[])));
         draw(&mut |ui| drop(unplaced.ui(ui, &s, &db, &[])));

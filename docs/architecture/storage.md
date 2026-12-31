@@ -319,6 +319,27 @@ another standard the kinds that belong to a standard ([plan 3.6](../roadmap/plan
   of it by the archive version 22. Those of the other standards (plan 3.6 PR 9) are the files
   `library/<standard>/component_class/<stem>.json` of the same layout and archive version: no release and no build of
   layout 31 wrote any before, and one that finds them leaves them alone.
+- Fourteenth slice (folder layout 32): the label schemes of the mounting layout pages (`Project::panel_label_schemes`,
+  roadmap F16.9) are the kind `panel_label_scheme`, keyed by their names, taken out of the index (`panel_label_schemes`).
+  No earlier version knew them: the first save or commit of an older folder only raises its layout. Older builds refuse a
+  folder of layout 32 by its layout and an archive of it by the archive version 23.
+- Fifteenth slice (folder layout 33): the PLC address schemes (`Project::address_schemes`, roadmap F10.4) are the kind
+  `address_scheme`, keyed by their names, taken out of the index (`address_schemes`). No earlier version knew them: the
+  first save or commit of an older folder only raises its layout. Older builds refuse a folder of layout 33 by its
+  layout and an archive of it by the archive version 24. A station names its scheme (`address_scheme`).
+- Sixteenth slice (folder layout 34): the numbering schemes of terminals and pins (`Project::member_numberings`, roadmap
+  F08.13) are the kind `member_numbering`, keyed by their names, taken out of the index (`member_numberings`). No earlier
+  version knew them: the first save or commit of an older folder only raises its layout. Older builds refuse a folder of
+  layout 34 by its layout and an archive of it by the archive version 25. Nothing in the project names a scheme: a
+  numbering takes its rule when it is made.
+- Seventeenth slice (folder layout 35): the schemes of the numbering with PLC data (`Project::plc_numbering_schemes`, roadmap F10.11) are the kind
+  `plc_numbering_scheme`, keyed by their names, taken out of the index (`plc_numbering_schemes`). No earlier version knew them: the
+  first save or commit of an older folder only raises its layout. Older builds refuse a folder of layout 35 by its
+  layout and an archive of it by the archive version 26.
+- Eighteenth slice (folder layout 36): the update schemes of macros (`Project::macro_update_schemes`, roadmap F12.5) are the kind
+  `macro_update_scheme`, keyed by their names, taken out of the index (`macro_update_schemes`). No earlier version knew them: the
+  first save or commit of an older folder only raises its layout. Older builds refuse a folder of layout 36 by its
+  layout and an archive of it by the archive version 27.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds and the pinned items are the field
   `Project::standards`, kept in the index
   (`project.json`; none while General is alone); General's items stay the project's own

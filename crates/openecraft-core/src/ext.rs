@@ -101,11 +101,13 @@ impl Export {
 pub struct Exported {
     pub content: Export,
     pub changed: Vec<Changed>,
+    /// What the file lacks of what it was to hold, in sentences: shown by the front ends too.
+    pub left_out: Vec<String>,
 }
 
 impl From<Export> for Exported {
     fn from(content: Export) -> Exported {
-        Exported { content, changed: Vec::new() }
+        Exported { content, changed: Vec::new(), left_out: Vec::new() }
     }
 }
 
@@ -524,17 +526,37 @@ pub struct Exporter {
     pub title: Text,
     /// File extension without the dot.
     pub extension: String,
-    /// The export is binary (it can only be written to a file).
+    /// The export is binary (it can only be written to a file). One of text may be so too with some arguments (a PDF with a password).
     pub binary: bool,
     pub params: Vec<Param>,
     /// The characters the target accepts in the names the export writes (PLC tags,
     /// block names); `None` if it takes every name as it is. The export maps the rest
     /// and lists every name it changed ([`Exported::changed`]).
     pub accepts: Option<Charset>,
+    /// The export translates by itself when its argument [`LANGUAGES`] names languages: the host then
+    /// hands it the project as it is written ([`Exporter::text_language`]).
+    pub own_languages: bool,
     /// The export reads the project texts in their source language: a host gives it the project untranslated whatever
     /// language is asked for.
     pub source_texts: bool,
     pub run: Arc<ExportFn>,
+}
+
+/// The argument of an exporter with [`Exporter::own_languages`]: the languages of its texts.
+pub const LANGUAGES: &str = "languages";
+
+impl Exporter {
+    /// Does a run with `args` read the project texts in their source language: the export always does, or it makes
+    /// the languages its arguments name?
+    pub fn reads_source_texts(&self, args: &serde_json::Map<String, serde_json::Value>) -> bool {
+        self.source_texts || (self.own_languages && args.get(LANGUAGES).and_then(|v| v.as_str()).is_some_and(|l| !l.trim().is_empty()))
+    }
+
+    /// The language the host translates the project into for a run with `args`: `lang`, or that of the project
+    /// itself when the export reads its source texts.
+    pub fn text_language<'a>(&self, prj: &'a Project, args: &serde_json::Map<String, serde_json::Value>, lang: &'a str) -> &'a str {
+        if self.reads_source_texts(args) { &prj.languages.source } else { lang }
+    }
 }
 
 /// Reads the project file of another program as a new project (editor: File › Open,
@@ -1118,7 +1140,7 @@ impl Registry {
         run: impl Fn(&Project, &Analysis, &Args) -> Result<R, String> + Send + Sync + 'static,
     ) -> &mut Self {
         let run = move |prj: &Project, an: &Analysis, args: &Args| run(prj, an, args).map(Into::into);
-        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, accepts: None, source_texts: false, run: Arc::new(run) });
+        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, accepts: None, own_languages: false, source_texts: false, run: Arc::new(run) });
         self
     }
 
@@ -1126,6 +1148,14 @@ impl Registry {
     pub fn accepts(&mut self, charset: Charset) -> &mut Self {
         if let Some(e) = self.exporters.last_mut() {
             e.accepts = Some(charset);
+        }
+        self
+    }
+
+    /// The exporter added last translates by itself into the languages of its parameter [`LANGUAGES`].
+    pub fn own_languages(&mut self) -> &mut Self {
+        if let Some(e) = self.exporters.last_mut() {
+            e.own_languages = true;
         }
         self
     }

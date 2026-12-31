@@ -59,6 +59,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   réponse, avec ce qu'il a écrit avec `console.log`. `--dry_run` annule les modifications et répond
   avec elles, comme pour `batch`. `describe_tool` montre la signature TypeScript de chaque commande
   (`tsSignature`).
+  Dans l'éditeur, *Plugins › Scripts* conserve ces programmes, les prévisualise et les exécute.
 - **Exécutions sans surveillance :** `run_script` exécute les mêmes étapes sur plusieurs projets
   l'un après l'autre : `--files "a.oec;b.oecproj"` ou `--folder <dossier>` (avec ses
   sous-dossiers) les choisit, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -209,7 +210,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   et `project.new_object_color` (écrits `#rrggbb`) colorent ce qui est sélectionné, ce
   qui est mis en évidence et l'aperçu de ce qui est placé dans l'éditeur de pages,
   l'implantation d'armoire et la vue 3D à la place des couleurs du thème ;
-  `project.hide_axis_triad` masque le trièdre des axes de la vue 3D. Ce sont des
+  `project.hide_axis_triad` masque le trièdre des axes de la vue 3D et avec
+  `project.junctions_as_dots` les outils des symboles de liaison commencent par le point. Ce sont des
   réglages de cet ordinateur, comme `project.recent_projects` : `set_setting_level
   --level user --key handle_size --value 12` en garde un, et *Paramètres ›
   Environnement 2D et 3D* de l'éditeur écrit le même fichier.

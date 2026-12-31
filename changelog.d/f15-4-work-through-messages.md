@@ -1,0 +1,1 @@
+- **Working through the messages:** the Messages pane can be limited to the selection or to a trade, *Next message* (`Shift+F4`) and *Previous message* go through the messages shown and show each object, *Go to the other objects* leads to the further objects of a message, and the filters are kept after a restart ([#1956](https://github.com/nilres/OpenECraft/issues/1956)).

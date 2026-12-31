@@ -4,6 +4,7 @@ use super::super::test_steps::{one_step_of_any_name, project};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::parts::PartsDb;
+use openecraft_core::wirenum::{Overwrite, Remove};
 
 #[test]
 fn the_pane_lists_the_cables_without_writing() {
@@ -132,7 +133,7 @@ fn the_numbering_settings_are_one_step_when_the_typing_ends() {
 fn removing_and_numbering_the_wires_are_one_step_each() {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut session = Session::new(openecraft_core::sample::demo_project(), None);
-    let removed = one_step_of_any_name(&mut session, |s| remove_numbers(s, false)).unwrap();
+    let removed = one_step_of_any_name(&mut session, |s| WireRun::default().step(s, &plugins, &[], RunStep::Remove(Remove::Automatic))).unwrap();
     assert!(removed > 0);
     assert!(session.prj.pages.iter().flat_map(|p| &p.conn_defs).all(|c| c.number.is_empty() || c.fixes_number()));
     // Settings still being typed become a step of their own before the numbering.
@@ -140,7 +141,7 @@ fn removing_and_numbering_the_wires_are_one_step_each() {
     s.prefix = "N".into();
     open_numbering(&mut session, s).unwrap();
     let rev = session.history.rev;
-    let numbered = number_wires(&mut session, &plugins, false).unwrap();
+    let numbered = WireRun::default().step(&mut session, &plugins, &[], RunStep::Number).unwrap();
     assert_eq!(session.history.rev, rev + 2);
     assert!(numbered > 0);
     let numbers = |s: &Session| openecraft_core::wirenum::wire_numbers(&s.prj, &openecraft_core::netlist::Netlist::build(&s.prj, false), None);
@@ -156,11 +157,35 @@ fn number_wires_with_the_wiring_plugin_switched_off_is_refused_and_changes_nothi
     plugins.set_enabled("wiring", false);
     assert!(plugins.command("renumber_wires").is_none());
     let mut session = Session::new(openecraft_core::sample::demo_project(), None);
-    remove_numbers(&mut session, false).unwrap();
     let (before, rev) = (project(&session), session.history.rev);
-    assert!(number_wires(&mut session, &plugins, false).is_err());
+    assert!(WireRun::default().step(&mut session, &plugins, &[], RunStep::Remove(Remove::All)).is_err());
+    assert!(WireRun::default().step(&mut session, &plugins, &[], RunStep::Number).is_err());
     assert_eq!(project(&session), before);
     assert_eq!(session.history.rev, rev);
+}
+
+#[test]
+fn a_run_on_the_selection_is_previewed_and_changes_only_its_connections() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.page = session.prj.pages.iter().position(|p| !p.wires.is_empty()).unwrap();
+    let numbers = |s: &Session| openecraft_core::wirenum::wire_numbers(&s.prj, &openecraft_core::netlist::Netlist::build(&s.prj, false), None);
+    let before = numbers(&session);
+    let wire = session.prj.pages[session.page].wires.iter().map(|w| w.id).find(|id| before.contains_key(id)).unwrap();
+    let selected = wires_of_selection(&session.prj, session.page, &std::collections::BTreeSet::from([wire]));
+    assert_eq!(selected, [wire]);
+    let mut run = WireRun { scope: RunFor::Selection, overwrite: Overwrite::All, own_start: true, start: 900, ..Default::default() };
+    assert!(run.step(&mut session, &plugins, &[], RunStep::Number).is_err(), "no selection is not the whole project");
+    let (rev, project_before) = (session.history.rev, project(&session));
+    assert_eq!(run.step(&mut session, &plugins, &selected, RunStep::Preview).unwrap(), 1);
+    assert_eq!((session.history.rev, project(&session)), (rev, project_before), "the preview changes nothing");
+    assert!(run.preview(&session, &selected).unwrap()[0].ends_with("900"));
+    run.start = 901;
+    assert!(run.preview(&session, &selected).is_none(), "a preview of other settings is not shown");
+    one_step_of_any_name(&mut session, |s| run.step(s, &plugins, &selected, RunStep::Number)).unwrap();
+    let after = numbers(&session);
+    assert!(after[&wire].ends_with("901"));
+    assert!(before.iter().all(|(id, n)| *n == before[&wire] || after.get(id) == Some(n)));
 }
 
 /// The demo with a second cable -W2 that shares the id 0 with -W1, as old or hand-written files may have it; -W2 has
@@ -201,6 +226,7 @@ fn cables_sharing_an_id_are_told_apart_by_their_row() {
 
 #[test]
 fn a_cable_length_that_is_not_a_number_does_not_stop_the_edits() {
+    let plugins = Plugins::new(Vec::<String>::new());
     let mut prj = openecraft_core::sample::demo_project();
     prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().length = f32::NAN;
     let mut session = Session::new(prj, None);
@@ -222,14 +248,47 @@ fn a_cable_length_that_is_not_a_number_does_not_stop_the_edits() {
     assert_eq!(cable(&session, "-W1").description, "Feed");
     cables_step(&mut session, &PartsDb::default(), Step::Add(String::new())).unwrap();
     assert_eq!(session.history.rev, rev + 2);
-    remove_numbers(&mut session, false).unwrap();
+    WireRun::default().step(&mut session, &plugins, &[], RunStep::Remove(Remove::Automatic)).unwrap();
     assert_eq!(session.history.rev, rev + 3);
     // Nothing left to remove: no step, the length that is not a number is no change.
-    assert_eq!(remove_numbers(&mut session, false).unwrap(), 0);
+    assert_eq!(WireRun::default().step(&mut session, &plugins, &[], RunStep::Remove(Remove::Automatic)).unwrap(), 0);
     assert_eq!(session.history.rev, rev + 3);
     session.undo();
     session.undo();
     session.undo();
     assert_eq!(cable(&session, "-W1").description, "Conveyor motor");
     assert!(cable(&session, "-W1").length.is_nan());
+}
+
+/// F09.10: cores typed as a notation are one step with the cross-section and the wires; a wrong one changes nothing.
+#[test]
+fn cores_typed_as_a_notation_are_one_step() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let i = session.prj.cables.iter().position(|c| c.tag == "-W1").unwrap();
+    let (id, before) = (session.prj.cables[i].id, project(&session));
+    cables_step(&mut session, &PartsDb::default(), Step::Cores(i, id, "0x1".into())).unwrap_err();
+    assert_eq!(project(&session), before);
+    one_step_of_any_name(&mut session, |s| cables_step(s, &PartsDb::default(), Step::Cores(i, id, "4G2.5".into()))).unwrap();
+    let c = cable(&session, "-W1");
+    assert_eq!((c.cores.as_str(), c.cross_section.as_str()), ("1 2 3 GNYE", "2.5 mm²"));
+    let mut carried: Vec<&str> = c.core_rows.iter().filter(|r| r.connection.is_some()).map(|r| r.name.as_str()).collect();
+    carried.sort_unstable();
+    assert!(carried.iter().all(|n| ["1", "2", "3", "GNYE"].contains(n)), "{carried:?}");
+}
+
+/// The rated voltage typed in the row is the property of the cable: the Properties pane shows it, and the row what is entered there.
+#[test]
+fn the_rated_voltage_of_a_row_is_the_property_of_the_cable() {
+    use openecraft_core::cable_voltage::{rating, PROPERTY};
+    use openecraft_core::properties::{get, Object};
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let i = session.prj.cables.iter().position(|c| c.tag == "-W1").unwrap();
+    let id = session.prj.cables[i].id;
+    let shown = |s: &Session| (get(&s.prj, &Object::Cable("-W1".into()), PROPERTY), rating(&s.prj, cable(s, "-W1")).0.into_owned());
+    let before = shown(&session);
+    one_step_of_any_name(&mut session, |s| cables_step(s, &PartsDb::default(), Step::Voltage(i, id, " 300 V ".into()))).unwrap();
+    assert_eq!(shown(&session), ("300 V".to_string(), "300 V".to_string()));
+    assert!(cable(&session, "-W1").values.is_empty(), "a row, as opening leaves it");
+    one_step_of_any_name(&mut session, |s| cables_step(s, &PartsDb::default(), Step::Voltage(i, id, String::new()))).unwrap();
+    assert_eq!(shown(&session), before);
 }

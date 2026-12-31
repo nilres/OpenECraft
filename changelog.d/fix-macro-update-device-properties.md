@@ -1,0 +1,2 @@
+- **Properties of devices in updated macros:** updating the macro of a macro box no longer loses the properties set for a device in it, its material owner for example; they were dropped when the tag of the device in the macro was free in the project.
+- **Groups and options of updated macros:** what an update of a macro box draws anew stays in the group of the page and in the project option, with its section, the box was in; what the macro brings beside it comes in too.

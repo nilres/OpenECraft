@@ -43,6 +43,15 @@ fn readdressing_uses_the_card_start_byte() {
     assert_eq!(readdress(&mut prj, "-A2"), 0, "nothing left to change");
 }
 
+/// Takes over every change a list has for the project; how many points it changed.
+pub(crate) fn take_over(prj: &mut Project, list: &str) -> usize {
+    use openecraft_core::plc::lists::{apply, plan, read, Outcome};
+    let nl = Netlist::build(prj, true);
+    let chosen: Vec<_> = plan(prj, &nl, &read(list).unwrap(), Default::default(), None).entries.into_iter()
+        .filter_map(|e| match e.outcome { Outcome::Change { after, .. } => Some((e.key, after.map(Some))), _ => None }).collect();
+    apply(prj, &nl, None, &chosen).unwrap()
+}
+
 #[test]
 fn symbol_table_round_trip() {
     let mut prj = demo_project();
@@ -56,12 +65,14 @@ fn symbol_table_round_trip() {
     assert_eq!(names.len(), 5);
 
     let import = "\"Name\",\"Data Type\",\"Logical Address\",\"Comment\"\nX,Bool,%I0.1,Reset button\nY,Bool,%Q0.1,\n";
-    assert_eq!(import_symbol_table(&mut prj, import).unwrap(), 2);
+    assert_eq!(take_over(&mut prj, import), 2);
     let pts = points(&prj, &nl(&prj));
     let text = |a: &str| pts.iter().find(|p| p.address == a).unwrap().function_text.clone();
     assert_eq!(text("I0.1"), "Reset button");
-    assert_eq!(text("Q0.1"), "Y", "name when there is no comment");
-    assert!(import_symbol_table(&mut prj, "Name;Comment\nx;y\n").is_err());
+    let named = |a: &str| pts.iter().find(|p| p.address == a).unwrap().symbolic.clone();
+    assert_eq!([named("I0.1"), named("Q0.1")], ["X", "Y"]);
+    assert_eq!(text("Q0.1"), "Fault", "a blank comment takes no text away");
+    assert!(lists::read("Name;Comment\nx;y\n").is_err());
 }
 
 #[test]
@@ -76,7 +87,7 @@ fn iec_global_variables_per_address_space() {
     assert!(gvl.starts_with("(* PLC1 *)\nVAR_GLOBAL\n") && gvl.ends_with("END_VAR\n\n"), "{gvl}");
     // Exported comments carry the card; importing them gives the plain text again.
     let table = symbol_table(&prj, &nl(&prj));
-    assert_eq!(import_symbol_table(&mut prj, &table).unwrap(), 0);
+    assert_eq!(take_over(&mut prj, &table), 0);
 }
 
 #[test]
@@ -450,7 +461,7 @@ fn symbolic_names_a_tool_does_not_accept_are_mapped_and_listed() {
     let sdf = step7_sdf(&prj, &net);
     assert!(sdf.contains("\"Stoerung_Hauptschalter_S\"") && sdf.contains("\"Stoerung_Hauptschalter_2\""), "{sdf}");
     // Rockwell takes 40: the whole name in its characters.
-    let rockwell = changed_tags(&prj, &net, &rockwell_charset());
+    let rockwell = changed_tags(&prj, &net, &rockwell_charset().into());
     assert_eq!(rockwell[0].to, "Stoerung_Hauptschalter_Schrank_1_offen");
     assert_eq!(rockwell[1].to, "Stoerung_Hauptschalter_Schrank_1_offen_2");
     assert!(rockwell_tags(&prj, &net).contains("\"Stoerung_Hauptschalter_Schrank_1_offen_2\""));
@@ -460,7 +471,7 @@ fn symbolic_names_a_tool_does_not_accept_are_mapped_and_listed() {
 fn names_from_function_texts_are_not_listed() {
     let prj = demo_project();
     let net = nl(&prj);
-    assert!(changed_tags(&prj, &net, &step7_charset()).is_empty());
+    assert!(changed_tags(&prj, &net, &step7_charset().into()).is_empty());
     assert_eq!(tags(&prj, &net)[0].0, "Part_present");
 }
 
@@ -519,4 +530,64 @@ fn the_channels_of_a_module_count_by_the_type_of_their_page() {
     prj.page_types[0].analysed = true;
     prj.page_types[1].analysed = false;
     assert_eq!(used(&prj), [2, 0]);
+}
+
+/// -A1 on PLC1, -A2 on its remote station ET1; a second controller PLC2 has no cards.
+fn on_stations() -> Project {
+    use openecraft_core::plc_hw::{Station, StationKind};
+    let mut prj = demo_project();
+    prj.plc.stations = vec![
+        Station { id: 901, name: "PLC1".into(), ..Default::default() },
+        Station { id: 902, name: "ET1".into(), kind: StationKind::IoDevice, controller: 901, ..Default::default() },
+        Station { id: 903, name: "PLC2".into(), ..Default::default() },
+    ];
+    for (card, station) in [("-A1", 901), ("-A2", 902)] {
+        prj.plc_cards.entry(card.into()).or_default().station = station;
+    }
+    prj
+}
+
+#[test]
+fn a_list_of_one_station_has_its_points_and_those_of_its_remote_stations() {
+    let prj = on_stations();
+    let net = nl(&prj);
+    let of = |station| Selection { station, ..identifier().into() };
+    let all = symbol_table(&prj, &net);
+    assert_eq!(symbol_table_in(&prj, &net, &of(Some(901))), all);
+    let remote = symbol_table_in(&prj, &net, &of(Some(902)));
+    assert_eq!(remote.lines().count(), 3, "{remote}");
+    // A point has the same name in every list.
+    assert!(remote.lines().all(|l| all.lines().any(|a| a == l)), "{remote}");
+    assert_eq!(symbol_table_in(&prj, &net, &of(Some(903))).lines().count(), 1);
+    assert_eq!(mitsubishi_comments_in(&prj, &net, &of(Some(902))).lines().count(), 3);
+    // Taken over again for the same station, the list changes and misses nothing.
+    use lists::Outcome;
+    let plan = lists::plan(&prj, &net, &lists::read(&all).unwrap(), Default::default(), Some(901));
+    assert!(plan.entries.len() == 5 && plan.entries.iter().all(|e| e.outcome == Outcome::Unchanged), "{plan:?}");
+}
+
+#[test]
+fn only_the_changed_names_of_the_station_are_listed() {
+    let mut prj = on_stations();
+    let net = nl(&prj);
+    for p in points(&prj, &net) {
+        assert!(edit_point(&mut prj, &p, &p.address, &format!("Ventil {}", p.address), &p.function_text).unwrap());
+    }
+    let changed = |station| changed_tags(&prj, &net, &Selection { station, ..identifier().into() }).len();
+    assert_eq!([changed(None), changed(Some(902)), changed(Some(903))], [5, 2, 0]);
+}
+
+#[test]
+fn every_plc_export_takes_a_station_and_refuses_an_unknown_one() {
+    use openecraft_core::ext::Export;
+    let prj = on_stations();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let exports: Vec<_> = openecraft_core::exporters::builtin().into_iter().filter(|e| e.name.starts_with("plc_")).collect();
+    assert_eq!(exports.len(), 9);
+    for e in exports {
+        let run = |station: &str| (e.run)(&prj, &an, &openecraft_core::params::Args(serde_json::json!({ "station": station }).as_object().unwrap()));
+        assert!(e.params.iter().any(|p| p.name == "station") && run("PLC9").is_err(), "{}", e.name);
+        let size = |x: Export| match x { Export::Text(t) => t.len(), Export::Binary(b) => b.len() };
+        assert!(size(run("ET1").unwrap().content) < size(run("").unwrap().content), "{}", e.name);
+    }
 }

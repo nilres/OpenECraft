@@ -11,7 +11,6 @@ use openecraft_core::fsys::{display_path, FileSystem, Native};
 use openecraft_core::model::Project;
 use openecraft_core::plotstyle::OutputMode;
 use openecraft_core::store::{is_split_index, layout};
-use openecraft_core::structure::page_full_name;
 use openecraft_core::xml::esc;
 use openecraft_formats::page_image;
 use openecraft_git::pages::{compare, Drawn};
@@ -97,10 +96,10 @@ fn changed_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let (mut changed, mut removed, mut pictures) = (Vec::new(), Vec::new(), String::new());
     for pair in compare(&old, &new, |_| true) {
         let Some(page) = pair.after else {
-            removed.extend(pair.before.map(|page| page_full_name(&before.pages[page])));
+            removed.extend(pair.before.map(|page| before.page_full_name(&before.pages[page])));
             continue;
         };
-        let name = page_full_name(&new.project().pages[page]);
+        let name = new.project().page_full_name(&new.project().pages[page]);
         if output.is_some() {
             let title = esc(&name);
             // A page that cannot be drawn does not take the others with it.

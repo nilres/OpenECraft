@@ -43,8 +43,10 @@
 //!   route network that hang together, with their cables; `field_part(node)`: one of them,
 //!   by its smallest node; `field_routes(node)`: the routes and the fill in it. An edit of a
 //!   part lays the cables of that part only.
-//! - `field_plan`: those parts joined, with the problems ([`field::plan`]).
-//! - `ends`: [`Ends::new`] from `wire_texts` and `depths`, the depths of the openings, which read nothing else while no
+//! - `field_plan`: those parts joined, with the problems ([`field::plan`]) and the lengths marked as known
+//!   (`known_lengths`) and the extra lengths of the devices (`extra_lengths`); the length of any other cable
+//!   and the other values of a device are no input.
+//! - `ends`: [`Ends::new`] from `wire_texts` and `clamps`, what is known of the clamps, which read nothing else while no
 //!   part of the project has one. `pending(revision)`: [`revision::pending_since`]. `field_plan` and `pending` read
 //!   nothing else without a field network or a released revision.
 //! - `duct_fill(enclosure)`: the fill of the ducts of one enclosure from the wires and
@@ -115,7 +117,7 @@ const WIRING_OF: Query<u64, Raw> = Query { name: "wiring_of", run: wiring_of };
 const REROUTED: Query<u64, Vec<RoutedWire>> = Query { name: "rerouted", run: rerouted };
 const WIRING: Query<(), Vec<RoutedWire>> = Query { name: "wiring", run: wiring };
 const OPEN_WIRES: Query<(), Vec<OpenWire>> = Query { name: "open_wires", run: open_wires };
-const DEPTHS: Query<(), HashMap<String, f32>> = Query { name: "depths", run: depths };
+const CLAMPS: Query<(), HashMap<String, panel::Clamp>> = Query { name: "clamps", run: clamps };
 const ENDS: Query<(), Ends> = Query { name: "ends", run: ends };
 const FIELD_TAGS: Query<(), Vec<String>> = Query { name: "field_tags", run: field_tags };
 const FIELD_JOBS: Query<(), Vec<Job>> = Query { name: "field_jobs", run: field_jobs };
@@ -181,8 +183,10 @@ fn project(db: &Db, pages: &BTreeSet<usize>, real: Option<&dyn Fn(usize) -> bool
     let page = |i: usize| if pages.contains(&i) { Ok(Arc::clone(&*db.input::<u64, Arc<Page>>("symbols", &(i as u64))?)) } else { Ok(empty.clone()) };
     let mut held = (0..count(db, "pages")?).map(page).collect::<Result<Vec<_>, Error>>()?;
     // An upper level of a terminal block stands where its base does (`panel::locate_symbol`), also one on another page.
-    let ids: BTreeSet<u64> = held.iter().flat_map(|p| &p.symbols).map(|s| s.id).collect();
-    if held.iter().flat_map(|p| &p.symbols).any(|s| s.block != 0 && !ids.contains(&s.block)) {
+    // The base can be on no page yet, and a piece of a distributed terminal is placed by its terminal.
+    let ids: BTreeSet<u64> = held.iter().flat_map(|p| &p.symbols).chain(prj.unplaced_functions()).map(|s| s.id).collect();
+    let missing = |id: u64| id != 0 && !ids.contains(&id);
+    if held.iter().flat_map(|p| &p.symbols).any(|s| missing(s.block) || s.is_piece() && missing(s.function)) {
         for i in (0..held.len()).filter(|i| !pages.contains(i)) {
             held[i] = Arc::clone(&*db.input::<u64, Arc<Page>>("symbols", &(i as u64))?);
         }
@@ -305,7 +309,12 @@ fn first_page(db: &Db, id: u64) -> Result<Option<usize>, Error> {
 /// of. The first symbol of the project with this ID counts, as in `Project::terminal_key` and `Project::function_of`: a
 /// file can hold an ID twice, which opening it does not heal.
 fn of_device(db: &Db, s: &SymbolInst, id: u64) -> Result<Option<SymbolInst>, Error> {
-    let Some(i) = *db.get(&FIRST_PAGE, id)? else { return Ok(None) };
+    let Some(i) = *db.get(&FIRST_PAGE, id)? else {
+        // The bottom terminal of a block can be on no page yet (`terminal_blocks::base`).
+        let rest = db.input::<(), Project>("rest", &())?;
+        let found = rest.unplaced_functions().find(|x| x.id == id && x.tag == s.tag && s.block == id).cloned();
+        return Ok(found);
+    };
     let page = db.input::<u64, Arc<Page>>("symbols", &(i as u64))?;
     Ok(page.symbols.iter().find(|x| x.id == id).filter(|x| x.tag == s.tag).cloned())
 }
@@ -395,6 +404,9 @@ fn wire_texts(db: &Db, chunk: u64) -> Result<Vec<WireText>, Error> {
     // `netlist::pin_designation`, the terminal at the bottom of a block found by its ID (`Project::terminal_key`).
     let text = |p: PinRef| -> Result<String, Error> {
         let s = symbol(p);
+        // A piece has the key of its terminal.
+        let terminal = if s.is_piece() { of_device(db, s, s.function)?.filter(|f| !f.is_placement()) } else { None };
+        let s = terminal.as_ref().unwrap_or(s);
         let on_block = s.block != 0 && s.block != s.id && s.own_level().is_some();
         let base = if on_block { of_device(db, s, s.block)? } else { None };
         let key = || crate::model::terminal_blocks::key(s, base.as_ref().map(|b| b.label.as_str()));
@@ -460,13 +472,18 @@ fn wire_conns(db: &Db, k: u64) -> Result<Wires, Error> {
             color: c.color.clone(),
             cross_section: c.cross_section.clone(),
             wire_type: String::new(),
+            part: String::new(),
+            length: 0.0,
+            description: String::new(), feedthroughs: Vec::new(),
             number: c.number.clone(),
             cable: c.cable.clone(),
             core: String::new(),
             harness: if designed.contains_key(&c.harness) { c.harness.clone() } else { String::new() },
             joint: c.joint,
+            ends: Default::default(),
             wires: Arc::new([]),
             route_traced: false,
+            planned: c.planned,
         }
     });
     Ok((sub.collect(), at.iter().flat_map(|&n| [placed[n].0, placed[n].1]).flatten().collect()))
@@ -631,20 +648,22 @@ fn open_wires(db: &Db, (): ()) -> Result<Vec<OpenWire>, Error> {
 }
 
 fn ends(db: &Db, (): ()) -> Result<Ends, Error> {
-    let (conns, texts, depths) = (db.input::<(), Conns>("conns", &())?, all_wire_texts(db)?, db.get(&DEPTHS, ())?);
-    let wires = in_order(&texts).into_iter().map(|t| (t.from.clone(), t.to.clone(), conns[t.n].cross_section.clone()));
-    Ok(Ends::of(wires).with_depths(HashMap::clone(&depths)))
+    let (conns, texts, clamps) = (db.input::<(), Conns>("conns", &())?, all_wire_texts(db)?, db.get(&CLAMPS, ())?);
+    let texts = in_order(&texts);
+    let wires = texts.iter().map(|t| (t.from.clone(), t.to.clone(), conns[t.n].cross_section.clone()));
+    let given = texts.iter().filter(|t| !conns[t.n].ends.given.is_unset()).map(|t| (t.from.clone(), t.to.clone(), conns[t.n].ends.clone()));
+    Ok(Ends::of(wires).with_clamps(HashMap::clone(&clamps)).with_given(given))
 }
 
-/// [`panel::opening_depths`]: of the connection points of the parts of the devices.
-fn depths(db: &Db, (): ()) -> Result<HashMap<String, f32>, Error> {
-    if !panel::has_openings(&*db.input::<(), Project>("rest", &())?) {
+/// [`panel::clamps`]: of the connection points of the parts of the devices.
+fn clamps(db: &Db, (): ()) -> Result<HashMap<String, panel::Clamp>, Error> {
+    if !panel::has_clamps(&*db.input::<(), Project>("rest", &())?) {
         return Ok(HashMap::new());
     }
     let conns = db.input::<(), Conns>("conns", &())?;
     let mut prj = project(db, &device_pages(db, &conns)?, None)?;
     all_rows(db, &mut prj)?;
-    Ok(panel::opening_depths(&prj, &conns))
+    Ok(panel::clamps(&prj, &conns))
 }
 
 /// The tags of the places: all the cables read of the field.
@@ -690,6 +709,13 @@ fn field_plan(db: &Db, (): ()) -> Result<Plan, Error> {
     // The problems read no page.
     let mut prj = project(db, &BTreeSet::new(), Some(&|_| true))?;
     add_cables(db, &mut prj)?;
+    let known = db.input::<(), BTreeMap<String, f32>>("known_lengths", &())?;
+    for c in &mut prj.cables {
+        c.length = known.get(&c.tag).copied().unwrap_or_default();
+    }
+    for (tag, length) in &*db.input::<(), BTreeMap<String, String>>("extra_lengths", &())? {
+        prj.put_device_value(tag, field::EXTRA_LENGTH, length);
+    }
     prj.field = (*f).clone();
     Ok(field::joined(&prj, &jobs, &split, &laid))
 }
@@ -773,6 +799,12 @@ impl PanelQueries {
             self.db.remove_inputs(name, &gone(shape.1, held.1));
         }
         self.sync_devices(prj, changes.filter(|_| self.shape.is_some()));
+        // Beside the parts: an edit of a device value names no more than the device.
+        if self.shape.is_none() || changes.is_none_or(ChangeSet::beyond_pages) {
+            let tags = prj.names.keys().chain(prj.devices.keys()).filter(|_| !prj.field.is_empty());
+            let extra = tags.filter_map(|t| Some((t.to_string(), prj.device_own(t, field::EXTRA_LENGTH)?.into_owned())));
+            self.db.set_input("extra_lengths", &(), extra.collect::<BTreeMap<_, _>>(), low);
+        }
         // A database that holds nothing yet takes everything.
         let known = changes.filter(|_| self.shape == Some(shape));
         self.shape = Some(shape);
@@ -789,6 +821,8 @@ impl PanelQueries {
             self.db.set_input("rest", &(), rest, low);
             self.db.set_input("route_rules", &(), prj.layout.route_rules.clone(), low);
             self.db.set_input("field", &(), prj.field.clone(), low);
+            let known = prj.cables.iter().filter(|c| !prj.field.is_empty() && c.length_known(prj)).map(|c| (c.tag.clone(), c.length));
+            self.db.set_input("known_lengths", &(), known.collect::<BTreeMap<_, _>>(), low);
             // Of two with the same ID or tag (an older file) the last one counts here.
             let designed: Designed = prj.harnesses.iter().filter(|h| bundles::designed(h)).map(|h| (h.tag.clone(), h.id)).collect();
             let gone: Vec<u64> = self.harnesses.difference(&designed.values().copied().collect()).copied().collect();
@@ -936,6 +970,11 @@ impl PanelQueries {
     /// [`crate::revision::pending`] of the project last synced.
     pub fn changes(&self, prj: &Project) -> Vec<PageChanges> {
         crate::revision::marked_index(prj).map(|i| self.changes_since(prj, i)).unwrap_or_default()
+    }
+
+    /// [`crate::revision::pages::drafts`] of the project last synced.
+    pub fn drafts(&self, prj: &Project) -> Vec<u64> {
+        crate::revision::last_released_index(prj).map(|i| crate::revision::pages::among(prj, &self.changes_since(prj, i))).unwrap_or_default()
     }
 
     /// [`crate::revision::pending_since`] revision `i` of the project last synced.

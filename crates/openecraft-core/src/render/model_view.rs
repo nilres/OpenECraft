@@ -5,7 +5,7 @@
 
 use super::*;
 use crate::model::{Page, ViewPlace};
-use crate::modelview::{length, project, shown, Shown};
+use crate::modelview::{flat, length, picture, thawed, Picture};
 
 /// Room around the drawing for the title and the dimensions (mm on the page).
 const LEFT: f32 = 25.0;
@@ -24,7 +24,7 @@ const CAPTION: f32 = 8.0;
 /// down), with and without the hand dimensions.
 struct View {
     place: ViewPlace,
-    parts: Vec<Shown>,
+    picture: Picture,
     solid: R,
     bounds: R,
 }
@@ -45,20 +45,6 @@ impl View {
     }
 }
 
-/// A point of the model in a view, flat (mm, y down).
-fn flat(dir: ViewDir, q: [f32; 3]) -> P {
-    let v = project(dir, q);
-    p(v[0], -v[1])
-}
-
-fn bounds_of(pts: impl Iterator<Item = P>) -> R {
-    let mut b = R::nothing();
-    for q in pts {
-        b.extend(q);
-    }
-    b
-}
-
 pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, id: u64, page: &Page, frame: &crate::frame::PlotFrame) {
     let a = frame.area();
     let Some(e) = prj.layout.enclosures.iter().find(|e| e.id == id) else {
@@ -67,25 +53,34 @@ pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, id: u64, page: &Page, f
         return;
     };
     let model = &page.model;
-    let all = crate::export3d::lineup_solids(prj, e, model.lineup);
-    // Only the first view is cut open and exploded.
-    let plain = ModelView::default();
-    let views: Vec<View> = model
-        .places()
+    let places = model.places();
+    // A page with frozen views alone needs nothing of the layout.
+    let scene = if places.iter().all(|v| v.frozen.is_some()) { Vec::new() } else { crate::export3d::lineup_sources(prj, e, model.lineup) };
+    let mut damaged = false;
+    let views: Vec<View> = places
         .into_iter()
         .enumerate()
         .map(|(i, place)| {
-            let parts = shown(&all, if i == 0 { model } else { &plain }, place.doors);
-            let solid = bounds_of(parts.iter().flat_map(|s| s.triangles.iter().flatten()).map(|q| flat(place.dir, *q)));
+            let picture = match &place.frozen {
+                Some(kept) => thawed(kept).unwrap_or_else(|| {
+                    damaged = true;
+                    Picture::default()
+                }),
+                None => picture(prj, &scene, model, i, &place),
+            };
+            let solid = picture.bounds();
             let mut bounds = solid;
             if i == 0 {
                 for q in model.dimensions.iter().flat_map(|m| [m.a, m.b]) {
                     bounds.extend(flat(place.dir, q));
                 }
             }
-            View { place, parts, solid, bounds }
+            View { place, picture, solid, bounds }
         })
         .collect();
+    if damaged {
+        d.text(a.min + p(15.0, 18.0), tr("The picture of a frozen view cannot be read: release the view or freeze it again"), 4.0, Anchor::Left, VAnchor::Middle, Ink::Error);
+    }
     if views.iter().all(|v| !v.bounds.is_valid()) {
         d.text(a.min + p(15.0, 25.0), tr("Nothing to show in this model view"), 4.0, Anchor::Left, VAnchor::Middle, Ink::Text);
         return;
@@ -158,28 +153,13 @@ fn arrange(views: &[View], which: &[usize], space: &R) -> (f32, Vec<Vec<usize>>)
 /// hand dimensions of the first view (`first`), the overall dimensions and the caption.
 fn draw_view(d: &mut dyn Draw, v: &View, first: Option<&ModelView>, corner: P, k: f32) {
     let dir = v.place.dir;
-    let at = |q: [f32; 3]| project(dir, q);
     let page = |q: P| p(corner.x + (q.x - v.bounds.min.x) * k, corner.y + (q.y - v.bounds.min.y) * k);
     let place = |q: [f32; 3]| page(flat(dir, q));
-    // Painter's algorithm, furthest first; a face is lit the more it faces the viewer.
-    let mut faces: Vec<(f32, [P; 3], [u8; 3])> = Vec::new();
-    for s in &v.parts {
-        for t in &s.triangles {
-            let q = t.map(at);
-            let u = [q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]];
-            let w = [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]];
-            let nz = (u[0] * w[1] - u[1] * w[0]).abs();
-            let len = ((u[1] * w[2] - u[2] * w[1]).powi(2) + (u[2] * w[0] - u[0] * w[2]).powi(2) + nz * nz).sqrt();
-            let light = if len > 0.0 { 0.55 + 0.45 * nz / len } else { 1.0 };
-            faces.push(((q[0][2] + q[1][2] + q[2][2]) / 3.0, t.map(place), s.color.map(|c| (c as f32 * light) as u8)));
-        }
+    for (t, color) in &v.picture.faces {
+        d.poly(&t.map(page), true, 0.05, Ink::Color(*color), true);
     }
-    faces.sort_by(|x, y| x.0.total_cmp(&y.0));
-    for (_, pts, color) in &faces {
-        d.poly(pts, true, 0.05, Ink::Color(*color), true);
-    }
-    for c in v.parts.iter().flat_map(|s| &s.cuts) {
-        d.line(place(c[0]), place(c[1]), 0.35, Ink::Line, false);
+    for c in &v.picture.cuts {
+        d.line(page(c[0]), page(c[1]), 0.35, Ink::Line, false);
     }
     let mut caption = tr(dir.title()).to_string();
     if let Some(m) = first {
@@ -192,6 +172,9 @@ fn draw_view(d: &mut dyn Draw, v: &View, first: Option<&ModelView>, corner: P, k
         if m.explode != 0.0 {
             caption = format!("{caption}, {}", tr("exploded"));
         }
+    }
+    if v.place.frozen.is_some() {
+        caption = format!("{caption}, {}", tr("frozen"));
     }
     let s = v.solid;
     let bottom = page(p(s.min.x, v.bounds.max.y)).y;

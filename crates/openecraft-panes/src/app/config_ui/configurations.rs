@@ -138,7 +138,7 @@ fn shown(ui: &mut egui::Ui, session: &Session, i: &ConfigInstance, st: &mut Stat
         st.plan = Some((of.clone(), pages::plan(prj, i.id, &of.held, &BTreeSet::new())));
     }
     if let Some(m) = macros::of_project(prj, &i.macro_name) {
-        if let Some(values) = macro_values_ui::value_rows(ui, i.id, m, &i.values) {
+        if let Some(values) = macro_values_ui::value_rows(ui, i.id, m, &i.values, &[]) {
             asked.values = Some(Act::Values(i.id, values));
         }
     }

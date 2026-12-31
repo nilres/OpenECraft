@@ -1,0 +1,1 @@
+- **Cross references by representation type:** *Connections › Cross references…* has a table of the representation types that switches the references of one to another off, such as from single-line to multi-line functions, in one direction at a time (`set_cross_references --no_references`, [#1961](https://github.com/nilres/OpenECraft/issues/1961)).

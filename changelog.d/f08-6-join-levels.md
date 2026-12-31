@@ -1,0 +1,1 @@
+- **Joining terminals into multi-level terminals:** *Levels* in the terminal strip window joins the marked terminals into one block or into blocks of two, three or four levels, rising or falling, and splits blocks into single terminals again. Designations and jumpers stay. On the command line and MCP: `join_terminals` and `split_terminals`.

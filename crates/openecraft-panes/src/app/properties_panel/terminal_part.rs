@@ -54,14 +54,15 @@ impl PropertiesState<'_> {
             });
             let shown: Vec<_> = blocks.iter().filter(|b| whole || chosen.contains(&b.id)).collect();
             // Each part once, a terminal's own apart from that of the strip.
-            let mut parts: Vec<(&str, bool, usize)> = Vec::new();
+            let mut parts: Vec<(&str, &str, usize)> = Vec::new();
             for b in &shown {
-                match parts.iter_mut().find(|(n, own, _)| *n == b.part && *own == b.own) {
+                let from = if b.area { tr("part of the area") } else if b.own { tr("own part") } else { tr("part of the strip") };
+                match parts.iter_mut().find(|(n, f, _)| *n == b.part && *f == from) {
                     Some(p) => p.2 += 1,
-                    None => parts.push((&b.part, b.own, 1)),
+                    None => parts.push((&b.part, from, 1)),
                 }
             }
-            for (number, own, count) in parts {
+            for (number, from, count) in parts {
                 ui.horizontal_wrapped(|ui| {
                     if number.is_empty() {
                         ui.weak(tr("No part"));
@@ -72,7 +73,7 @@ impl PropertiesState<'_> {
                         ui.label(format!("× {count}"));
                     }
                     if !number.is_empty() {
-                        ui.weak(if own { tr("own part") } else { tr("part of the strip") });
+                        ui.weak(from);
                     }
                 });
             }

@@ -36,7 +36,6 @@ Before you switch	Înainte de a trece
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Listă de materiale, scheme de borne, de cabluri și de conectori ca pagini mereu actualizate, formulare desenate de dvs. și o verificare a proiectului care urmărește fiecare modificare.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Ambele sunt gratuite și open source. QElectroTech este un program consacrat de mult timp pentru desenarea schemelor electrice. OpenECraft este mai tânăr și orientat pe dispozitive: schema este un model care scrie rapoartele, se verifică singur și continuă în amplasarea în tablou.
 Browse the symbols	Răsfoiți simbolurile
-Building installation	Instalații în clădiri
 Built for scripts and AI agents	Creat pentru scripturi și agenți IA
 Cable diagrams	Scheme de cabluri
 Cable length and voltage drop	Lungimea cablului și căderea de tensiune
@@ -259,7 +258,6 @@ News	Noutăți
 No messages. The project passes the check.	Niciun mesaj. Proiectul trece verificarea.
 No screenshots: this is the page editor of OpenECraft. Select and move symbols, draw wires, place a contact and watch cross references, checks and reports follow.	Fără capturi de ecran: acesta este editorul de pagini al OpenECraft. Selectați și mutați simboluri, desenați conductoare, plasați un contact și urmăriți cum se actualizează referințele încrucișate, verificările și rapoartele.
 No. There is one OpenECraft, and everything this site describes is in it.	Nu. Există un singur OpenECraft și tot ce descrie acest site se află în el.
-Not imported	Neimportat
 Not public	Nepublic
 Not yet. Projects of EPLAN Electric P8 and AutoCAD Electrical cannot be imported. Parts from EDZ files and EPLAN parts XML are imported with their data, symbols and 3D models, and DXF and DWG drawings as graphics.	Încă nu. Proiectele din EPLAN Electric P8 și AutoCAD Electrical nu pot fi importate. Articolele din fișiere EDZ și din XML de articole EPLAN sunt importate cu datele, simbolurile și modelele lor 3D, iar desenele DXF și DWG ca grafică.
 Number the connections with Connections › Wire numbering.	Numerotați conexiunile cu Conexiuni › Numerotare conductoare.
@@ -518,7 +516,6 @@ Why people look at OpenECraft	De ce se uită lumea la OpenECraft
 Width × height × depth (mm)	Lățime × înălțime × adâncime (mm)
 Windows, Linux and macOS	Windows, Linux și macOS
 Windows, Linux, macOS and the web browser	Windows, Linux, macOS și browserul web
-Wire list	Listă de conductoare
 Wire lists with routed lengths, stripping lengths and ferrules after DIN 46228-4, wires sorted for wire processing machines, drilling patterns and NC data of the mounting plates.	Liste de conductoare cu lungimi rutate, lungimi de dezizolare și manșoane de capăt conform DIN 46228-4, conductoare sortate pentru automatele de prelucrare a conductoarelor, modele de găurire și date CNC ale plăcilor de montaj.
 Wires, cables, potentials	Conductoare, cabluri, potențiale
 Wiring and harnesses	Cablare și fascicule de cabluri

@@ -1,0 +1,2 @@
+- **Replace only the chosen hits:** tick hits in the Find results and *Replace chosen* changes only those, as one undo step; *Choose all* ticks every hit whose text can be replaced. *Next hit* and *Previous hit* (`Ctrl+G`, `Ctrl+Shift+G`) go through the results on their pages. Command line and AI agents: `find` gives the key of a hit, `replace_text` takes them as `hits`.
+- **Find results after a page was deleted:** the results of a search no longer stop the editor when a page of a hit is gone.

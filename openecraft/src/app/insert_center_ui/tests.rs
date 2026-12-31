@@ -126,7 +126,7 @@ fn drawing_the_pane_writes_nothing() {
 fn a_page_macro_is_one_step_and_a_new_page() {
     let mut s = session();
     let (m, pages) = (page_macro(&s), s.prj.pages.len());
-    let done = one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::Macro(1, m, BTreeMap::new()))).unwrap();
+    let done = one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::Macro(1, m, BTreeMap::new(), Default::default()))).unwrap();
     assert!(matches!(done, Done::Page(2)));
     assert_eq!(s.prj.pages.len(), pages + 1);
 }
@@ -134,7 +134,7 @@ fn a_page_macro_is_one_step_and_a_new_page() {
 #[test]
 fn a_macro_takes_its_definitions_over_as_the_project_says() {
     let m = with_definition(window_macro(&session()));
-    let run = |s: &mut Session| insert_center_step(s, Step::Macro(1, m.clone(), BTreeMap::new()));
+    let run = |s: &mut Session| insert_center_step(s, Step::Macro(1, m.clone(), BTreeMap::new(), Default::default()));
     let mut s = session_with(AcceptProperties::Never);
     assert!(matches!(no_step(&mut s, run), Ok(Done::Window)));
     assert_eq!(definitions(&s), 0);
@@ -148,7 +148,7 @@ fn a_macro_takes_its_definitions_over_as_the_project_says() {
     // A page macro with definitions: the definitions and the page are one step.
     let mut s = session_with(AcceptProperties::Always);
     let m = with_definition(page_macro(&s));
-    let done = one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::Macro(0, m, BTreeMap::new()))).unwrap();
+    let done = one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::Macro(0, m, BTreeMap::new(), Default::default()))).unwrap();
     assert!(matches!(done, Done::Page(1)));
     assert_eq!(definitions(&s), 1);
 }
@@ -158,10 +158,10 @@ fn a_page_macro_after_the_question_is_one_step_and_a_window_macro_is_refused() {
     let mut s = session();
     let m = page_macro(&s);
     let values = BTreeMap::from([("NAME".to_string(), "pump".to_string())]);
-    let done = one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m, values, false))).unwrap();
+    let done = one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m, values, Default::default(), false))).unwrap();
     assert!(matches!(done, Done::Page(1)));
     let window = window_macro(&s);
-    let error = no_step(&mut s, |s| insert_center_step(s, Step::InsertPage(0, window.clone(), BTreeMap::new(), true)));
+    let error = no_step(&mut s, |s| insert_center_step(s, Step::InsertPage(0, window.clone(), BTreeMap::new(), Default::default(), true)));
     assert_eq!(error.err(), Some(tr_fmt!("The macro {} does not hold a whole page", "Contactor")));
 }
 
@@ -191,13 +191,13 @@ fn taking_the_definitions_over_after_the_question_is_one_step_with_the_page() {
     // The default setting asks, the click changes nothing; the answer yes is one step with the page.
     let mut s = session_with(AcceptProperties::Ask);
     let m = with_definition(page_macro(&s));
-    assert!(matches!(no_step(&mut s, |s| insert_center_step(s, Step::Macro(0, m.clone(), BTreeMap::new()))), Ok(Done::Missing(_))));
-    let done = one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m.clone(), BTreeMap::new(), true))).unwrap();
+    assert!(matches!(no_step(&mut s, |s| insert_center_step(s, Step::Macro(0, m.clone(), BTreeMap::new(), Default::default()))), Ok(Done::Missing(_))));
+    let done = one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m.clone(), BTreeMap::new(), Default::default(), true))).unwrap();
     assert!(matches!(done, Done::Page(1)));
     assert_eq!(definitions(&s), 1);
     // The answer no leaves them out.
     let mut s = session_with(AcceptProperties::Ask);
-    one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m, BTreeMap::new(), false))).unwrap();
+    one_step_of_any_name(&mut s, |s| insert_center_step(s, Step::InsertPage(0, m, BTreeMap::new(), Default::default(), false))).unwrap();
     assert_eq!(definitions(&s), 0);
     // A window macro: the definitions alone are one step.
     let mut s = session_with(AcceptProperties::Ask);
@@ -286,7 +286,7 @@ fn the_accessories_of_a_part_come_with_its_macro_after_the_question_about_its_pr
     part_macros::set(part, Some(m)).unwrap();
     app.replace_project(prj, None);
     app.arm_part(&ctx, "Card", None);
-    let (m, _) = app.eng.accepting.take().expect("the question is open");
+    let (m, ..) = app.eng.accepting.take().expect("the question is open");
     assert!(m.clip.devices.values().any(|d| d.parts.iter().any(|r| r.number == "Cap")));
 }
 
@@ -329,7 +329,7 @@ fn a_preset_inserts_its_macro_with_its_values_also_after_the_question() {
     let preset = Entry::Preset("Socket".into(), "Triple".into());
     app.insert_entry(&ctx, preset.clone());
     assert_eq!(app.editor.insert.as_ref().unwrap().symbols[0].sym, "inst_socket_outlet?outlets=3");
-    assert_eq!(app.editor.insert_macro.as_ref().unwrap().1["outlets"], "3");
+    assert_eq!(app.editor.insert_macro.as_ref().unwrap().values()["outlets"], "3");
     assert_eq!(app.insert_center.recent(), std::slice::from_ref(&preset));
     // Of one the library has no more nothing is inserted.
     app.editor.insert = None;
@@ -342,8 +342,8 @@ fn a_preset_inserts_its_macro_with_its_values_also_after_the_question() {
     app.insert_entry(&ctx, preset);
     assert!(app.editor.insert.is_none());
     assert_eq!(app.eng.macro_sel.as_deref(), Some("Socket"), "the values are not those of the macro shown before");
-    let (m, _) = app.eng.accepting.take().expect("the question");
-    app.insert_macro_now(&ctx, m, true);
+    let (m, _, tags) = app.eng.accepting.take().expect("the question");
+    app.insert_macro_now(&ctx, m, true, tags);
     assert_eq!(app.editor.insert.as_ref().unwrap().symbols[0].sym, "inst_socket_outlet?outlets=3");
 }
 
@@ -362,7 +362,7 @@ fn a_preset_of_a_macro_without_parameters_chooses_its_variant() {
     app.macro_lib.macros = vec![m];
     app.insert_entry(&ctx, Entry::Preset("Motor".into(), "Star-delta".into()));
     assert_eq!(app.editor.insert.as_ref().unwrap().symbols[0].sym, "lamp");
-    assert_eq!(app.editor.insert_macro.as_ref().unwrap().0.variant, "SD");
+    assert_eq!(app.editor.insert_macro.as_ref().unwrap().placing().variant, "SD");
     // One whose variant is gone inserts nothing instead of another drawing.
     app.editor.insert = None;
     app.insert_entry(&ctx, Entry::Preset("Motor".into(), "Gone".into()));

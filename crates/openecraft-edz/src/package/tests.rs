@@ -100,7 +100,7 @@ fn the_bill_of_materials_gives_the_parts() {
     assert_eq!(p.tech_value("Enclosure system"), Some("compact"));
     assert_eq!(p.tech_value("GTIN"), Some("4028177813168"));
     assert_eq!(p.tech_value("Configuration"), Some("R136000AX01T9K6KQ0"));
-    assert_eq!(p.components, vec![Component { number: "RIT.2500100".into(), quantity: 2.0 }]);
+    assert_eq!(p.components, vec![Component { number: "RIT.2500100".into(), quantity: 2.0, ..Default::default() }]);
     assert!(!p.picture.is_empty(), "the preview of the macro");
     assert!(p.model_3d.is_none(), "no STEP reader");
     assert_eq!(p.source_data.as_ref().unwrap()["configuration"], "R136000AX01T9K6KQ0");
@@ -230,7 +230,7 @@ fn a_quantity_that_is_no_finite_number_counts_as_one() {
         zip.add("CSV_article_list\\bill-of-material.csv", bom.as_bytes());
         zip.add("EPLAN_Pro_Panel_data\\Configurated_Enclosure_1_1360000.ema", ema().as_bytes());
         let edz = read(&zip.finish(), None, &BUILT_IN).unwrap();
-        assert_eq!(edz.parts[0].components, vec![Component { number: "RIT.2500100".into(), quantity: 1.0 }], "{bad}");
+        assert_eq!(edz.parts[0].components, vec![Component { number: "RIT.2500100".into(), quantity: 1.0, ..Default::default() }], "{bad}");
     }
 }
 

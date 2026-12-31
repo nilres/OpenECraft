@@ -15,6 +15,7 @@ use crate::geom::{dist_to_segment, p, P, R, GRID};
 use crate::model::region::{self, Fault};
 use crate::model::{DeviceBoxRole, Page, Project, SymbolInst};
 use crate::ops;
+use crate::structure::schemes::DeviceKind;
 use crate::symbols::{Func, DEVICE_BOX, DEVICE_POINT};
 use std::collections::BTreeSet;
 
@@ -228,7 +229,7 @@ pub fn add_box(prj: &mut Project, page_i: usize, a: P, b: P, tag: &str, function
         return Err(tr("A device box needs a width and a height of at least one grid step (4 mm)").into());
     }
     let def = prj.symbol(DEVICE_BOX).ok_or("devbox")?;
-    let tag = Some(tag.trim()).filter(|t| !t.is_empty()).map(|t| crate::structure::scope(&prj.pages[page_i], r.min).complete(t));
+    let tag = Some(tag.trim()).filter(|t| !t.is_empty()).map(|t| prj.entered_tag(&crate::structure::scope(&prj.pages[page_i], r.min), DeviceKind::DeviceBox, t));
     let ctx = tag.as_deref().map(|t| ops::PlaceCtx::of_tag(&def, t)).unwrap_or_default();
     let mut s = ops::new_symbol(prj, page_i, &ctx, &def, r.min, 0, false);
     if let Some(tag) = tag {
@@ -252,7 +253,7 @@ pub fn place_point(prj: &mut Project, page_i: usize, pos: P, rot: u8, tag: &str,
     let pos = pos.snap(GRID);
     let tag = match tag.trim() {
         "" => tag_at(prj, page_i, pos).ok_or_else(|| tr("There is no device box at this point: give the device tag").to_string())?,
-        t => crate::structure::scope(&prj.pages[page_i], pos).complete(t),
+        t => prj.entered_tag(&crate::structure::scope(&prj.pages[page_i], pos), DeviceKind::DeviceBox, t),
     };
     let def = prj.symbol(DEVICE_POINT).ok_or("devconn")?;
     let mut s = ops::new_symbol(prj, page_i, &ops::PlaceCtx::of_tag(&def, &tag), &def, pos, rot % 4, false);
@@ -403,9 +404,10 @@ pub fn split_point(entered: &str, exists: impl Fn(&str) -> bool) -> (&str, &str)
 pub fn entered_point(prj: &Project, page_i: usize, at: P, entered: &str) -> Option<(String, String)> {
     let here = crate::structure::scope(&prj.pages[page_i], at);
     let tags = prj.all_tags();
-    let (tag, designation) = split_point(entered, |t| tags.contains(&here.complete(t)));
+    let full = |t: &str| prj.entered_tag(&here, DeviceKind::DeviceBox, t);
+    let (tag, designation) = split_point(entered, |t| tags.contains(&full(t)));
     let names_device = tag.starts_with(['-', '=', '+', '#']) && !crate::structure::Dt::parse(tag).name.is_empty();
-    (names_device && !designation.is_empty()).then(|| (here.complete(tag), designation.to_string()))
+    (names_device && !designation.is_empty()).then(|| (full(tag), designation.to_string()))
 }
 
 /// The smallest box of another device the box lies in; not one of a device nested in its own.

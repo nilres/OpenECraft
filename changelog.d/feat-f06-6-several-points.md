@@ -1,0 +1,1 @@
+- **Several connections at once:** wire type, part, length and layer are set for several connection definition points in their properties and for the connections chosen in the Connections pane.

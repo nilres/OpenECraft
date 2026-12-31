@@ -1,0 +1,1 @@
+- **Copied terminal symbols:** a terminal drawn with a copy of the PE, N, disconnect or fuse terminal symbol in the project has the type of that symbol: optimising pieces gives it the part of its type, it can be opened like the original, and numbering treats its conductor alike

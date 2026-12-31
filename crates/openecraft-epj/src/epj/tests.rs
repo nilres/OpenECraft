@@ -122,14 +122,14 @@ const STRIP_EXPORT: &str = r#"<?xml version="1.0" encoding="utf-8" ?>
  <O46 A1="46/1">
   <O20 A1="20/1" A241="Terminal" A242="20">
    <O45 A1="45/1">
-    <S48x823 A861="0" A862="0/0" A863="1"/>
-    <S48x823 A861="1" A862="0/10" A863="2"/>
+    <S48x823 A861="0" A862="0/0" A863="4"/>
+    <S48x823 A861="1" A862="0/10" A863="1"/>
    </O45>
   </O20>
   <O20 A1="20/2" A241="Relay" A242="21">
    <O45 A1="45/2">
-    <S48x823 A861="0" A862="0/0" A863="1"/>
-    <S48x823 A861="1" A862="0/10" A863="2"/>
+    <S48x823 A861="0" A862="0/0" A863="4"/>
+    <S48x823 A861="1" A862="0/10" A863="1"/>
    </O45>
   </O20>
  </O46>
@@ -173,8 +173,8 @@ const CABLE_HEAD: &str = r#"<?xml version="1.0" encoding="utf-8" ?>
  <O46 A1="46/2">
   <O20 A1="20/1" A241="Lamp" A242="20">
    <O45 A1="45/1">
-    <S48x823 A861="0" A862="0/0" A863="1"/>
-    <S48x823 A861="1" A862="0/10" A863="2"/>
+    <S48x823 A861="0" A862="0/0" A863="4"/>
+    <S48x823 A861="1" A862="0/10" A863="1"/>
    </O45>
   </O20>
  </O46>
@@ -267,7 +267,10 @@ fn the_points_on_a_cable_definition_line_name_its_cores() {
     let cores = |points: &str| {
         let text = cable_export(&cable_page(1, "1 1:1", &format!("{}{points}", cable_lamps("H", &[100., 200., 300.], line))));
         let Import { project, left_out } = import(text.as_bytes()).unwrap();
-        let mut wires: Vec<_> = project.pages[0].wires.iter().map(|w| (w.a.x.round() as i32, w.core.clone())).collect();
+        // The core a wire shows, wherever it is stored: a point on the wire moves it onto its connection.
+        let shown = crate::line::cores_of(&project, "-W1");
+        let core = |id: u64| shown.iter().find(|s| s.1 == id).map(|s| s.2.clone()).unwrap_or_default();
+        let mut wires: Vec<_> = project.pages[0].wires.iter().map(|w| (w.a.x.round() as i32, core(w.id))).collect();
         wires.sort();
         (project.cables[0].cores.clone(), wires.into_iter().map(|w| w.1).collect::<Vec<_>>(), left_out.iter().any(|s| s.contains("connection markers")))
     };
@@ -401,7 +404,7 @@ fn a_cable_keeps_the_structure_texts_of_the_box_its_line_lies_in() {
     let line = r#"<S31x5 A531="60/180" A532="240/180"/>"#;
     // A structure box of every page (the export does not link the page identifier to the
     // structure texts) sets the function and the mounting location of the page.
-    let box_of = |function: &str, location: &str| format!("  <O88 A1=\"88/1\" A1261=\"0\" A1262=\"2\" A1631=\"40/250\" A1632=\"380/60\"><P150 P1200=\"{function}\" P1400=\"{location}\"/></O88>\n");
+    let box_of = |function: &str, location: &str| format!("  <O88 A1=\"88/1\" A1261=\"0\" A1262=\"2\" A1631=\"40/250\" A1632=\"380/60\"><P150 P1100=\"{function}\" P1200=\"{location}\"/></O88>\n");
     let pages = format!(
         "{}{}",
         cable_page(1, "1 1:1", &format!("{}{}", box_of("A1", "CAB1"), cable_lamps("H", &[100., 200.], line))),
@@ -442,4 +445,226 @@ fn a_segment_touches_a_point_on_it_only() {
     assert!(touches(q(0., 0.), q(0., 10.), q(0.3, 5.)));
     assert!(!touches(q(0., 0.), q(0., 10.), q(2., 5.)));
     assert!(!touches(q(0., 0.), q(0., 10.), q(0., 11.)));
+}
+
+/// A function names its complete structure and a page its own: pages with the same number and devices with the same
+/// designation under different structures keep both, however the identifiers of the pages look.
+#[test]
+fn pages_and_devices_have_the_structure_the_file_names() {
+    let lamp = |n: u32, structure: &str| format!("  <O17 A1=\"17/{n}\" A1261=\"1\" A1262=\"20\" A1263=\"0\" A185=\"1;2\"><P150 {structure} P20013=\"H\" P20014=\"1\"/><S40x1201 A762=\"100/200\"/></O17>\n");
+    let page = |n: u32, own: &str, structure: &str| cable_page(n, &format!("{n} {n}:1"), &format!("<P150 {own}/>{}", lamp(n, structure)));
+    let pages = format!(
+        "{}{}",
+        page(1, r#"P1100="A1" P1200="CAB1" P1500="EFS""#, r#"P1100="A1" P1200="CAB1" P1201="X1""#),
+        page(2, r#"P1100="B2" P1300="PLANT""#, r#"P1100="B2""#));
+    let imported = import(cable_export(&pages).as_bytes()).unwrap();
+    let project = &imported.project;
+    assert_eq!(project.pages.iter().map(|p| (p.name.clone(), crate::structure::page_designation(p))).collect::<Vec<_>>(), [("1".into(), "=A1+CAB1&EFS".to_string()), ("1".into(), "==PLANT=B2".to_string())]);
+    let tags: Vec<&str> = project.pages.iter().flat_map(|p| &p.symbols).map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
+    assert_eq!(tags, ["=A1+CAB1.X1-H1", "=B2-H1"]);
+    assert!(!imported.left_out.iter().any(|s| s.contains("structure numbers") || s.contains("number of another page")), "{:?}", imported.left_out);
+}
+
+/// A connection definition point gives its wire what it names; the file has the symbol of a PLC connection point, so it
+/// is drawn with that one.
+#[test]
+fn a_connection_definition_point_gives_its_wire_its_values() {
+    let point = |n: u32, at: &str, values: &str| format!("  <O59 A1=\"59/{n}\" A1261=\"0\" A1262=\"308\" A1263=\"0\"><S40x1201 A762=\"{at}\"/><P11 {values}/></O59>\n");
+    let body = cable_lamps("H", &[100., 200.], "")
+        + &point(1, "100/180", r#"P31004="GNYE" P31002="0,75" P31059="0" P31048="H05V-K" P20100_1="ACME.1" P31000="1.5""#)
+        + &point(2, "200/180", r#"P31004="7" P31002="18" P31059="1""#)
+        + &point(3, "300/180", r#"P31004="BK""#)
+        + &point(4, "100/170", r#"P31005="-16002""#);
+    let imported = import(cable_export(&cable_page(1, "1 1:1", &body)).as_bytes()).unwrap();
+    let page = &imported.project.pages[0];
+    assert_eq!(page.conn_defs.len(), 2, "the third lies on no wire, the fourth names nothing");
+    let c = &page.conn_defs[0];
+    assert_eq!((c.color.as_str(), c.cross_section.as_str(), c.wire_type.as_str(), c.part.as_str(), c.length), ("GNYE", "0,75 mm²", "H05V-K", "ACME.1", 1.5));
+    let wire = page.wires.iter().find(|w| w.id == c.line).unwrap();
+    assert_eq!((wire.color.as_str(), wire.cross_section.as_str(), wire.wire_type.as_str()), ("GNYE", "0,75 mm²", "H05V-K"));
+    // A number is no colour, and a unit that is not known is not made up.
+    assert_eq!((page.conn_defs[1].color.as_str(), page.conn_defs[1].cross_section.as_str()), ("", "18"));
+    assert!(imported.left_out.iter().any(|s| s.starts_with("2 connection definition points")), "{:?}", imported.left_out);
+    assert_eq!(imported.project.foreign_keys.object(SYSTEM, "59/1"), Some(c.id));
+}
+
+/// A potential definition point names the net of its wire and defines the potential; a further point of the name adds what
+/// the first left out. A point on no wire or without a name stays in the import report.
+#[test]
+fn a_potential_definition_point_names_and_defines_its_potential() {
+    use crate::potentials::PotentialKind;
+    let point = |n: u32, at: &str, values: &str| format!("  <O93 A1=\"93/{n}\" A1261=\"0\" A1262=\"309\" A1263=\"0\"><S40x1201 A762=\"{at}\"/><P11 {values}/></O93>\n");
+    let body = cable_lamps("H", &[100., 200., 300.], "")
+        + &point(1, "100/180", r#"P33000="PE" P33003="PE" P31006="3" P31004="GNYE" P31002="6" P31059="0""#)
+        + &point(2, "200/180", r#"P33000="U1" P33003="24 V DC" P31006="4" P33001="U0" P20045="en_US@Supply;""#)
+        + &point(3, "300/180", r#"P33000="PE" P33004="50" P31004="BU""#)
+        + &point(4, "350/180", r#"P33000="X9""#)
+        + &point(5, "100/170", r#"P31006="1""#);
+    let imported = import(cable_export(&cable_page(1, "1 1:1", &body)).as_bytes()).unwrap();
+    let project = &imported.project;
+    let page = &project.pages[0];
+    let placed: Vec<&str> = page.symbols.iter().filter(|s| s.sym == crate::symbols::POTENTIAL_POINT).map(|s| s.label.as_str()).collect();
+    assert_eq!(placed, ["PE", "U1", "PE"]);
+    assert_eq!(project.potentials.len(), 2);
+    let (pe, u1) = (&project.potentials[0], &project.potentials[1]);
+    assert_eq!((pe.kind, pe.voltage.as_str(), pe.color.as_str(), pe.cross_section.as_str(), pe.frequency), (PotentialKind::Pe, "", "GNYE", "6 mm²", 50.));
+    assert_eq!((u1.kind, u1.voltage.as_str(), u1.signal_of.as_str(), u1.description.as_str()), (PotentialKind::DcPlus, "24 V DC", "U0", "Supply"));
+    let nets = openecraft_core::netlist::Netlist::build(project, false);
+    let of = |x: f32| page.wires.iter().find(|w| w.a.x == x).and_then(|w| nets.net_of_wire(w.id)).map(|n| n.name.clone());
+    assert_eq!((of(100.), of(200.), of(300.)), (Some("PE".into()), Some("U1".into()), Some("PE".into())));
+    assert!(imported.left_out.iter().any(|s| s.starts_with("3 potential definition points")), "{:?}", imported.left_out);
+    assert!(project.foreign_keys.object(SYSTEM, "93/1").is_some() && project.foreign_keys.object(SYSTEM, "93/4").is_none());
+}
+
+/// The prefix and the subcounter belong to the name of an interruption point; its function only where another one has a
+/// point of the same name.
+#[test]
+fn interruption_points_keep_their_complete_name() {
+    let point = |n: u32, x: u32, name: &str, function: &str| format!("  <O70 A1=\"70/{n}\" A1261=\"0\" A1262=\"8\" A1263=\"0\"><P144 {name}/><P150 P1100=\"{function}\" {name}/><S40x1201 A762=\"{x}/250\"/></O70>\n");
+    let l1 = |prefix: u32| format!("P20012=\"{prefix}\" P20013=\"L\" P20014=\"1\"");
+    let sub = r#"P20013="T" P20014="1" P20015="9""#;
+    let page = |n: u32, function: &str| cable_page(n, &format!("{n} {n}:1"), &(point(n * 10, 50, &l1(1), "A1") + &point(n * 10 + 1, 60, &l1(2), "A1") + &point(n * 10 + 2, 70, sub, function)));
+    let project = import(cable_export(&(page(1, "B1") + &page(2, "B2"))).as_bytes()).unwrap().project;
+    let names = |at: usize| project.pages[at].symbols.iter().filter(|s| s.sym == "intr").map(|s| (s.label.clone(), s.values.connection_scope().to_string())).collect::<Vec<_>>();
+    assert_eq!(names(0), [("1L1".into(), String::new()), ("2L1".into(), String::new()), ("T1.9".into(), "=B1".to_string())]);
+    assert_eq!(names(1)[2], ("T1.9".to_string(), "=B2".to_string()));
+    assert_eq!(project.xref.interruptions, crate::model::InterruptionMode::Chain);
+}
+
+/// A connection point beside its symbol connects upwards, as its symbol says, although its side is nearer.
+#[test]
+fn a_connection_point_connects_in_the_direction_of_its_symbol() {
+    let text = STRIP_EXPORT.replace("</O46>", r#"<O20 A1="20/9" A241="Ct" A242="99"><O45 A1="45/9"><S48x823 A861="0" A862="4/3.75" A863="1"/><O31 A531="-2/-8" A532="4/8"/></O45></O20></O46>"#);
+    let place = |n: u32, at: &str, turn: &str| format!(r#"<O17 A1="17/{n}" A1261="1" A1262="99" A1263="0" A185="l"><P150 P20013="T" P20014="{n}"/><S40x1201 A762="{at}">{turn}</S40x1201></O17>"#);
+    let text = text.replacen("</O4>", &format!("{}{}</O4>", place(901, "300/200", ""), place(902, "300/250", r#"<S39x761 A751="-1" A752="0" A753="0" A754="-1"/>"#)), 1);
+    let project = import(text.as_bytes()).unwrap().project;
+    let mask = |tag: &str| {
+        let sym = &project.pages[0].symbols.iter().find(|s| s.tag == tag).unwrap().sym;
+        project.symbols.iter().find(|d| d.key == *sym).unwrap().pin_directions.clone()
+    };
+    assert_eq!((mask("-T901"), mask("-T902")), ([(0, 1)].into(), [(0, 4)].into()), "up, and turned by half a turn down");
+}
+
+/// Two supply lines run across the page close below each other: their points join sideways, not to the nearer one below.
+/// An odd variant connects upright.
+#[test]
+fn interruption_points_connect_in_the_directions_of_their_variant() {
+    let mut n = 0;
+    let mut point = |at: &str, name: &str, variant: u32| {
+        n += 1;
+        format!("  <O70 A1=\"70/{n}\" A1261=\"0\" A1262=\"8\" A1263=\"{variant}\"><P144 P20013=\"L\" P20014=\"{name}\"/><S40x1201 A762=\"{at}\"/></O70>\n")
+    };
+    let body = [("50/250", "1", 0), ("300/250", "1", 0), ("50/246", "2", 0), ("300/246", "2", 0), ("350/240", "3", 1), ("350/200", "3", 1), ("354/240", "4", 1), ("354/200", "4", 1)].map(|(at, name, variant)| point(at, name, variant)).concat();
+    let project = import(cable_export(&cable_page(1, "1 1:1", &body)).as_bytes()).unwrap().project;
+    let mut wires: Vec<_> = project.pages[0].wires.iter().map(|w| (w.a.x.min(w.b.x), w.a.x.max(w.b.x), w.a.y.min(w.b.y), w.a.y.max(w.b.y))).collect();
+    wires.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    assert_eq!(wires, [(50., 300., 47., 47.), (50., 300., 51., 51.), (350., 350., 57., 97.), (354., 354., 57., 97.)]);
+}
+
+/// The defaults of the project fill what a point leaves open, and nothing it names.
+#[test]
+fn the_wire_defaults_of_the_project_stay_behind_an_imported_point() {
+    use openecraft_core::{netlist::Netlist, potentials::data_of_wire};
+    let point = |n: u32, x: u32, values: &str| format!("  <O59 A1=\"59/{n}\" A1261=\"0\" A1262=\"308\" A1263=\"0\"><S40x1201 A762=\"{x}/180\"/><P11 {values}/></O59>\n");
+    let body = cable_lamps("H", &[100., 200.], "") + &point(1, 100, r#"P31048="H05V-K" P20100_1="ACME.1""#) + &point(2, 200, r#"P31004="BK""#);
+    let mut prj = import(cable_export(&cable_page(1, "1 1:1", &body)).as_bytes()).unwrap().project;
+    (prj.wire_defaults.wire_type, prj.wire_defaults.part) = ("H07V-K".into(), "OWN.1".into());
+    openecraft_core::conndef::apply_all(&mut prj);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let data = |i: usize| data_of_wire(&prj, &nl, &open, prj.pages[0].conn_defs[i].line);
+    let given = [0, 1].map(data).map(|d| (d.wire_type, d.part));
+    assert_eq!(given, [("H05V-K".to_string(), "ACME.1".to_string()), ("H07V-K".to_string(), "OWN.1".to_string())]);
+}
+
+/// Two supplies `1L1` and `2L1` over two pages are two nets, each with the data of its own points and the defaults of the
+/// project for what they leave open.
+#[test]
+fn two_supplies_told_apart_by_their_prefix_keep_their_wire_data() {
+    use openecraft_core::{netlist::Netlist, potentials::data_of_wire};
+    let mut n = 0;
+    let mut supply = |prefix: u32, y: u32| {
+        [50, 300].map(|x| {
+            n += 1;
+            format!("  <O70 A1=\"70/{n}\" A1261=\"0\" A1262=\"8\" A1263=\"0\"><P144 P20012=\"{prefix}\" P20013=\"L\" P20014=\"1\"/><S40x1201 A762=\"{x}/{y}\"/></O70>\n")
+        }).concat()
+    };
+    let potential = |n: u32, y: u32, values: &str| format!("  <O93 A1=\"93/{n}\" A1261=\"0\" A1262=\"309\" A1263=\"0\"><S40x1201 A762=\"100/{y}\"/><P11 {values}/></O93>\n");
+    let point = r#"  <O59 A1="59/1" A1261="0" A1262="308" A1263="0"><S40x1201 A762="150/246"/><P11 P31048="H05V-K"/></O59>"#.to_string() + "\n";
+    let first = supply(1, 250) + &supply(2, 246) + &potential(1, 250, r#"P33000="1L1" P31006="1" P31004="BK""#) + &potential(2, 246, r#"P33000="2L1" P31006="1" P31004="BN""#) + &point;
+    let second = supply(1, 250) + &supply(2, 246);
+    let mut prj = import(cable_export(&(cable_page(1, "1 1:1", &first) + &cable_page(2, "1 1:2", &second))).as_bytes()).unwrap().project;
+    // Without it the defaults stay off the wires of defined potentials.
+    (prj.wire_defaults.wire_type, prj.wire_defaults.through_potentials) = ("H07V-K".into(), true);
+    openecraft_core::conndef::apply_all(&mut prj);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let colors = openecraft_core::potentials::wire_colors(&prj, &nl, &open, None);
+    let of = |page: usize, y: f32| {
+        let w = prj.pages[page].wires.iter().find(|w| w.a.y == y).unwrap().id;
+        let d = data_of_wire(&prj, &nl, &open, w);
+        (nl.net_of_wire(w).unwrap().name.clone(), colors.get(&w).cloned().unwrap_or_default(), d.wire_type)
+    };
+    let data = |name: &str, color: &str, ty: &str| (name.to_string(), color.to_string(), ty.to_string());
+    assert_eq!([of(0, 47.0), of(1, 47.0)], [data("1L1", "BK", "H07V-K"), data("1L1", "BK", "H07V-K")]);
+    assert_eq!(of(0, 51.0), data("2L1", "BN", "H05V-K"));
+    assert_eq!((of(1, 51.0).0, of(1, 51.0).1), ("2L1".to_string(), "BN".to_string()));
+}
+
+#[test]
+fn a_symbol_the_file_has_is_drawn_instead_of_a_ring() {
+    let ring = STRIP_EXPORT.replace(r#"A1262="21" A1263="0" A185="1;2">"#, r#"A1262="22" A1263="0" A185="3" A1381="300"><S61x183 A1061="1"/>"#).replace("Name=\"LIB\"", "Name=\"IEC_symbol\"");
+    let own = ring.replace(" </O46>", "  <O20 A1=\"20/3\" A241=\"Plc\" A242=\"22\"><O45 A1=\"45/3\"><S48x823 A861=\"0\" A862=\"0/0\" A863=\"1\"/><O31 A531=\"0/0\" A532=\"0/8\"/></O45></O20>\n </O46>");
+    let drawn = |text: &str| {
+        let project = import(text.as_bytes()).unwrap().project;
+        let placed = project.pages[0].symbols.iter().find(|s| s.tag == "-R1").unwrap().sym.clone();
+        let symbol = project.symbols.iter().find(|d| d.key == placed).unwrap();
+        (symbol.pins.len(), symbol.prims.iter().any(|p| matches!(p, crate::symbols::Prim::Circle { .. })))
+    };
+    assert_eq!((drawn(&ring), drawn(&own)), ((1, true), (1, false)));
+}
+
+/// The texts of a function stand where its symbol puts them: the tag, below it what has content, the designations at their
+/// points, the number of a terminal; other arrangements and the places for the other direction are not drawn. Places of
+/// the function itself come before those of the symbol.
+#[test]
+fn texts_stand_where_the_symbol_or_the_function_puts_them() {
+    use crate::symbols::{FieldKind, Prim};
+    let place = |n: u32, id: &str, at: &str, more: &str| format!("<S53x5 A4=\"{n}\" A771=\"{id}\" A501=\"{at}\" {more}><S54x505 A961=\"2\" A966=\"6\"/></S53x5>");
+    let places = [
+        place(1, "20010", "-4/0", "A503=\"4\""),
+        place(2, "20300", "-9/-9", "A502=\"45/1/1\" A503=\"14\""),
+        place(3, "20027", "-9/-9", "A502=\"45/1/2\" A503=\"10\""),
+        place(4, "20011", "1/1", "A952=\"3\""),
+        place(5, "20028", "-1/0", "A772=\"2\" A503=\"16\" A953=\"1\""),
+        place(6, "20028", "2/0", "A772=\"2\" A503=\"16\" A953=\"2\""),
+        place(7, "20030", "3/0", ""),
+    ]
+    .concat();
+    let text = STRIP_EXPORT
+        .replace("A863=\"1\"/>\n   </O45>", &format!("A863=\"1\"/>{places}\n   </O45>"))
+        .replace("<P11 P20030=\"1\"/>", "<P11 P20030=\"1\" P20027=\"4 A\" P20011=\"Pump\"/><P144 P20013=\"X\" P20014=\"1\"/>")
+        .replace("<P11 P20030=\"2\"/>", &format!("<P11 P20030=\"2\" P20027=\"4 A\"/>{}", place(1, "20027", "5/5", "")));
+    let project = import(text.as_bytes()).unwrap().project;
+    let symbol = |n: usize| {
+        let placed = &project.pages[0].symbols[n];
+        project.symbols.iter().find(|d| d.key == placed.sym).unwrap()
+    };
+    let drawn = |n: usize| -> Vec<(String, f32, f32)> {
+        let round = |v: f32| (v * 100.).round() / 100.;
+        symbol(n).prims.iter().filter_map(|p| match p {
+            Prim::Field { kind, pos, .. } => Some((format!("{kind:?}"), round(pos.x), round(pos.y))),
+            Prim::Text { text, pos, .. } => Some((text.clone(), round(pos.x), round(pos.y))),
+            _ => None,
+        }).collect()
+    };
+    // Middle justified texts sit 0.1 heights lower; Y goes down on the page. The empty 20300 leaves no gap.
+    let middle = 0.2;
+    assert_eq!(drawn(0), [
+        (format!("{:?}", FieldKind::Tag), -4.0, middle), ("4 A".into(), -4.0, 2.8 + middle),
+        (format!("{:?}", FieldKind::Pin(1)), -1.0, -10.0 + middle), (format!("{:?}", FieldKind::Label), 3.0, middle),
+    ]);
+    assert!(!symbol(0).show_tag && !symbol(0).show_pin_labels);
+    assert_eq!(drawn(1), [("4 A".into(), 5.0, -5.0 + middle)]);
+    assert!(symbol(1).show_tag, "the function places no tag");
+    // The tag of the relay was not entered there: its place stays empty.
+    assert!(drawn(2).iter().all(|t| t.0 != format!("{:?}", FieldKind::Tag)) && !symbol(2).show_tag);
 }

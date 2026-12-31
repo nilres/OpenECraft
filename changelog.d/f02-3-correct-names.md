@@ -1,0 +1,1 @@
+- **Correct names while numbering pages:** the preview of *Renumber pages* lets single names be changed before the pages are numbered, also to end a clash with another page (`renumber_pages` with `names`) ([#1239](https://github.com/nilres/OpenECraft/issues/1239)).

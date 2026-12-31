@@ -352,3 +352,27 @@ fn the_slot_of_a_wire_laid_by_hand_goes_along_with_a_dragged_device_in_both_view
         assert!((at[0] - 80.0 - went).abs() <= step && at[0] > 80.0 && at[1] == 280.0, "3D {three_d}: {went} {at:?}");
     }
 }
+
+#[test]
+fn a_group_is_dragged_by_its_handle_onto_the_corner_of_a_plate_in_both_views() {
+    for three_d in [false, true] {
+        let mut prj = cabinet();
+        let e = &mut prj.layout.enclosures[0];
+        let member = |id: u64, x: f32| PanelItem { id, kind: ItemKind::Accessory, x, y: 600.0, w: 50.0, h: 50.0, d: 20.0, group: 30, ..Default::default() };
+        e.items.extend([member(21, 100.0), member(22, 170.0)]);
+        e.items.push(PanelItem { id: PLATE, kind: ItemKind::MountingPlate, x: 400.0, y: 500.0, w: 200.0, h: 200.0, d: 3.0, ..Default::default() });
+        e.groups.push(panel::ItemGroup { id: 30, name: "Pair".into(), ..Default::default() });
+        let mut b = Bench::new(prj, three_d);
+        b.ui.selection = [21, 22].into();
+        // The left top corner of the group 3 mm right of that of the plate and 2 mm over it.
+        let to = b.take(21, [0.0; 2], 303.0, -102.0);
+        let title = point_title("top_left");
+        assert!(b.ui.status.contains(&title), "3D {three_d}: {}", b.ui.status);
+        b.button(to, false);
+        for (id, x) in [(21, 400.0), (22, 470.0)] {
+            let it = b.item(id);
+            assert!((it.x - x).abs() < 1e-3 && (it.y - 500.0).abs() < 1e-3, "3D {three_d}: {} {}", it.x, it.y);
+            assert_eq!((it.mounted_on, it.z), (PLATE, 3.0), "3D {three_d}");
+        }
+    }
+}

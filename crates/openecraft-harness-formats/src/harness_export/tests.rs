@@ -1,4 +1,5 @@
 use super::*;
+use crate::netlist::pin_designation;
 use crate::sample::demo_project;
 
 #[test]
@@ -88,6 +89,37 @@ fn a_harness_wire_shows_the_core_of_the_row_that_carries_it() {
     let doc = document(&prj, &Analysis::build(&prj), Some("-WH1")).unwrap();
     let cored: Vec<_> = doc["harnesses"][0]["wires"].as_array().unwrap().iter().filter(|x| x["cable"] == "-W90").map(|x| (x["number"].clone(), x["core"].clone())).collect();
     assert_eq!(cored, [(json!(w.number), json!("2"))]);
+}
+
+#[test]
+fn the_single_wires_of_the_panel_are_listed_once_with_length_and_ends() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let harness = rows_of(&prj, &an, Source::Harness(None)).unwrap();
+    let panel = rows_of(&prj, &an, Source::Panel(None)).unwrap();
+    let ends = |r: &Vec<String>| (r[8].clone(), r[12].clone());
+    // One row per routed wire that is no cable core and in no harness.
+    let in_harness = |w: &crate::panel::RoutedWire| an.connections.iter().any(|c| !c.harness.is_empty() && { let e = [pin_designation(&prj, c.a), pin_designation(&prj, c.b)]; e.contains(&w.from) && e.contains(&w.to) });
+    let expected: Vec<_> = an.wiring.iter().filter(|w| w.cable.is_empty() && w.length > 0.0 && !in_harness(w)).collect();
+    assert!(!expected.is_empty());
+    assert_eq!(panel.len(), expected.len());
+    for w in expected {
+        let row = panel.iter().find(|r| ends(r) == (w.from.clone(), w.to.clone())).unwrap();
+        assert!(row[0].is_empty() && row[2].is_empty());
+        assert_eq!(row[6], format!("{}", r1(w.length)));
+        assert!(row[7].parse::<f32>().unwrap() >= row[6].parse::<f32>().unwrap());
+        assert_eq!((&row[1], &row[4]), (&w.number, &w.color));
+        let end = an.ends.end(&prj, &w.from, &w.to, &w.cross_section).unwrap();
+        assert_eq!(row[9], format!("{}", r1(end.strip)));
+    }
+    // Together: every wire of either list, none twice.
+    let all = rows_of(&prj, &an, Source::All).unwrap();
+    assert_eq!(all.len(), harness.len() + panel.len());
+    assert!(!panel.iter().any(|r| harness.iter().any(|h| ends(h) == ends(r))));
+    // Of one enclosure, and the list as a file.
+    let one = rows_of(&prj, &an, Source::Panel(Some(0))).unwrap();
+    assert!(!one.is_empty() && one.len() <= panel.len());
+    assert_eq!(processing_list_of(&prj, &an, Source::Panel(None)).unwrap().lines().count(), panel.len() + 1);
 }
 
 /// The demo project with a stored topology of -WH1 and with protections, fixings and a part on its segments and nodes.

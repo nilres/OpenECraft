@@ -383,7 +383,7 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("list_examples", MACHINE), ("import_into", MACHINE), ("generate_pages", MACHINE), ("export_settings", MACHINE), ("import_settings", MACHINE),
     ("set_setting_level", MACHINE), ("import_plot_styles", MACHINE), ("export_check_scheme", MACHINE), ("import_check_scheme", MACHINE),
     ("update_macro_boxes", MACHINE), ("save_macro", MACHINE), ("list_macros", MACHINE), ("set_macro_number", MACHINE), ("delete_macro", MACHINE), ("insert_library_macro", MACHINE),
-    ("import_preplanning", MACHINE), ("generate_preplanning_pages", MACHINE), ("fmt", MACHINE), ("check_files", MACHINE), ("merge_check", MACHINE), ("check_merged", MACHINE), ("git_status", MACHINE), ("file_schemas", MACHINE), ("check_parts", MACHINE), ("show_file", MACHINE),
+    ("import_preplanning", MACHINE), ("import_monitored_parts", MACHINE), ("generate_preplanning_pages", MACHINE), ("fmt", MACHINE), ("check_files", MACHINE), ("merge_check", MACHINE), ("check_merged", MACHINE), ("git_status", MACHINE), ("file_schemas", MACHINE), ("check_parts", MACHINE), ("show_file", MACHINE),
     ("find_device", MACHINE), ("integration_connectors", MACHINE), ("integration_export", MACHINE), ("integration_import", MACHINE),
     ("import_kicad", MACHINE), ("import_dictionary", MACHINE), ("index_projects", MACHINE), ("search_projects", MACHINE),
     ("batch_project_properties", MACHINE), ("run_script", MACHINE), ("archive_info", MACHINE), ("extract_subproject", MACHINE), ("insert_subproject", MACHINE),
@@ -406,6 +406,12 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
 /// undo step named after its tool.
 pub trait Workspace {
     fn project(&self) -> &Project;
+
+    /// What a command that only reads takes from the analysis of the application while the result lives
+    /// (`openecraft_core::analysis::given`).
+    fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        None
+    }
 
     /// Runs a tool that only reads.
     fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
@@ -741,6 +747,7 @@ impl Host for ProjectHost<'_> {
         }
         let command = &plugins.command_of(self.work.project(), name).ok_or_else(|| format!("unknown tool: {name}"))?;
         if command.effect == Effect::Read {
+            let _given = self.work.give_weights();
             return plugins.run_read(command, self.work.project(), args);
         }
         let result = self.work.run_command(plugins, command, args);
@@ -855,11 +862,11 @@ impl<'a> EditorHost<'a> {
         let id = prj.pages[page].id;
         let name = |id: &u64| prj.pages.iter().find(|p| p.id == *id).map(openecraft_core::structure::page_full_name);
         if !self.tabs.contains(&id) {
-            return Err(coded(ErrorKind::NotFound, format!("Page {} has no open tab in the editor", openecraft_core::structure::page_full_name(&prj.pages[page]))));
+            return Err(coded(ErrorKind::NotFound, format!("Page {} has no open tab in the editor", prj.page_full_name(&prj.pages[page]))));
         }
         let close: Vec<u64> = if a.flag("others") { self.tabs.iter().copied().filter(|t| *t != id).collect() } else { vec![id] };
         if close.is_empty() || close.len() == self.tabs.len() {
-            return Err(coded(ErrorKind::Refused, format!("The tab of page {} is the only one open: the editor keeps one page tab open", openecraft_core::structure::page_full_name(&prj.pages[page]))));
+            return Err(coded(ErrorKind::Refused, format!("The tab of page {} is the only one open: the editor keeps one page tab open", prj.page_full_name(&prj.pages[page]))));
         }
         let closed: Vec<String> = close.iter().filter_map(name).collect();
         let shown = prj.pages.get(self.page).map(|p| p.id).filter(|s| close.contains(s));
@@ -922,7 +929,7 @@ fn items_to_select(prj: &Project, page: usize, a: &Args) -> Result<Vec<u64>, Str
         Some(tag) => {
             let ids: Vec<u64> = pg.symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect();
             if ids.is_empty() {
-                return Err(coded(ErrorKind::NotFound, format!("Device {tag} has no function on page {}: open_page with device opens the page of its main function", openecraft_core::structure::page_full_name(pg))));
+                return Err(coded(ErrorKind::NotFound, format!("Device {tag} has no function on page {}: open_page with device opens the page of its main function", prj.page_full_name(pg))));
             }
             Ok(ids)
         }
@@ -930,7 +937,7 @@ fn items_to_select(prj: &Project, page: usize, a: &Args) -> Result<Vec<u64>, Str
             let all = openecraft_core::ops::all_ids(pg);
             let ids = a.ids("ids");
             match ids.iter().find(|id| !all.contains(id)) {
-                Some(id) => Err(coded(ErrorKind::NotFound, format!("No item with id {id} on page {}", openecraft_core::structure::page_full_name(pg)))),
+                Some(id) => Err(coded(ErrorKind::NotFound, format!("No item with id {id} on page {}", prj.page_full_name(pg)))),
                 None => Ok(ids),
             }
         }
@@ -1000,7 +1007,7 @@ pub fn selection_json(prj: &Project, page: usize, ids: &[u64]) -> Value {
             None => json!({ "id": id }),
         })
         .collect();
-    json!({ "page": openecraft_core::structure::page_full_name(pg), "description": pg.description, "selected": items })
+    json!({ "page": prj.page_full_name(pg), "description": pg.description, "selected": items })
 }
 
 impl Host for EditorHost<'_> {

@@ -1,0 +1,1 @@
+- **Wire ends in report formats:** a connection gives the termination, the stripping length and the part of both ends, its net and its place in it; a net gives the frequency and the counter potentials of its potential.

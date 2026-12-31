@@ -1,11 +1,11 @@
 use super::*;
-use super::super::test_steps::{one_step_of_any_name, project};
+use super::super::test_steps::{one_step, one_step_of_any_name, project};
 // uses of the module
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::Level;
-use openecraft_core::structure::{Dt, PageAspectKind, PageNumbers, WorkArea, PAGE_ASPECTS};
+use openecraft_core::structure::{Aspect, Dt, PageAspectKind, PageNumbers, WorkArea, PAGE_ASPECTS};
 
 /// The demo with the functions A1 and A2 on its first pages and the document kind EFS on the first, which no page
 /// aspect of the structures defines.
@@ -156,7 +156,7 @@ fn work_areas_sharing_a_name_are_told_apart_by_their_row() {
 #[test]
 fn renames_are_one_step_and_a_refused_one_changes_nothing() {
     let mut session = session();
-    let text = one_step_of_any_name(&mut session, |s| step(s, Step::Rename(Aspect::Function, "A1".into(), "B1".into()))).unwrap();
+    let text = one_step_of_any_name(&mut session, |s| step(s, Step::Rename(Aspect::Function, "A1".into(), "B1".into(), false))).unwrap();
     assert!(text.is_some());
     assert_eq!(session.prj.pages[0].function, "B1");
     one_step_of_any_name(&mut session, |s| step(s, Step::RenameCode(document(), "EFS".into(), "EFX".into()))).unwrap();
@@ -269,4 +269,37 @@ fn a_click_is_given_back_and_writes_nothing_itself() {
     assert!(matches!(clicked(tr("Save as template…")), Some(Action::SaveTemplate)));
     assert!(matches!(clicked(tr("Apply template")), Some(Action::Edit(Step::Template(0)))));
     assert_eq!(project(&session), before);
+}
+
+#[test]
+fn replacing_and_pasting_identifiers_is_one_step_each() {
+    let mut session = session();
+    let edit = structure_edit::Edit::Replace { find: "a".into(), with: "B".into(), match_case: false, designations: true, descriptions: false };
+    one_step(&mut session, "replace_in_structure", |s| step(s, Step::Bulk(Some(Aspect::Function), edit.clone(), false))).unwrap();
+    assert_eq!(session.prj.pages[0].function, "B1");
+    one_step(&mut session, "paste_structure", |s| step(s, Step::Paste(Aspect::Location, "NEW1\tNew cabinet".into()))).unwrap();
+    assert_eq!(session.prj.structures.entry(Aspect::Location, "NEW1").unwrap().description, "New cabinet");
+    // A refused one changes nothing.
+    let before = project(&session);
+    assert!(step(&mut session, Step::Paste(Aspect::Location, "OK\nNOT OK".into())).is_err());
+    assert_eq!(project(&session), before);
+}
+
+#[test]
+fn a_renamed_identifier_shows_what_it_was_called_in_its_window() {
+    let mut prj = demo();
+    prj.structures.define(Aspect::Function, "A1", "");
+    prj.sync_structure_ids();
+    let mut session = Session::new(prj, None);
+    let mut st = StructureUi::default();
+    st.remember(&session.prj.structures);
+    assert_eq!(st.original(&session.prj.structures, Aspect::Function, "A1"), None);
+    step(&mut session, Step::Rename(Aspect::Function, "A1".into(), "B1".into(), false)).unwrap();
+    st.remember(&session.prj.structures);
+    assert_eq!(st.original(&session.prj.structures, Aspect::Function, "B1").as_deref(), Some("=A1"));
+    st.project = 1;
+    assert_eq!(st.original(&session.prj.structures, Aspect::Function, "B1"), None, "another window");
+    st.forget_project(0);
+    st.project = 0;
+    assert_eq!(st.original(&session.prj.structures, Aspect::Function, "B1"), None);
 }

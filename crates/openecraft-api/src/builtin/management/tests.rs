@@ -286,7 +286,7 @@ fn set_revision_marking_chooses_the_style_and_the_revision_the_changes_are_marke
     let run = |prj: &openecraft_core::model::Project, args: serde_json::Value| p.run(p.command("set_revision_marking").unwrap(), &mut prj.clone(), args.as_object().unwrap());
     // Without parameters: the setting, nothing changed.
     let report = run(&prj, json!({})).unwrap();
-    assert_eq!(report, json!({ "style": "", "since": "B", "styles": ["Red"], "marker": { "shown": true, "color": null, "size": 3.8 } }));
+    assert_eq!(report, json!({ "style": "", "since": "B", "styles": ["Red"], "marker": { "shown": true, "color": null, "size": 3.8 }, "drafts": false }));
     let styled = step(&p, &prj, "set_revision_marking", json!({ "style": "Red" }), true, &[]);
     assert_eq!(styled.revision_style().name, "Red");
     assert_eq!(step(&p, &styled, "set_revision_marking", json!({ "style": "" }), true, &[]).revision_style().name, "");
@@ -654,4 +654,116 @@ fn a_comparison_scheme_of_a_standard_decides() {
     assert_eq!(same["changes"], json!([]));
     let refused = run("set_comparison_scheme", json!({ "name": "Client", "remove": true })).unwrap_err();
     assert!(refused.starts_with("The comparison scheme Client comes from the standard acme"), "{refused}");
+}
+
+/// Roadmap F19.3: the pages changed since the release are listed and completed.
+#[test]
+fn draft_pages_are_listed_and_completed() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::revision;
+    let (p, mut prj) = setup();
+    revision::create(&mut prj, "A", "", "", "", false);
+    let pages = [prj.pages[0].id, prj.pages[1].id];
+    for i in 0..2 {
+        prj.pages[i].description.push('!');
+    }
+    let names: Vec<String> = prj.pages[..2].iter().map(|pg| prj.page_full_name(pg)).collect();
+    let list = |prj: &openecraft_core::model::Project| p.run(p.command("page_revisions").unwrap(), &mut prj.clone(), &Default::default()).unwrap();
+    assert_eq!(list(&prj)["pages"].as_array().unwrap().iter().map(|x| (x["page"].as_str().unwrap(), x["draft"].as_bool().unwrap())).collect::<Vec<_>>(), [(names[0].as_str(), true), (names[1].as_str(), true)]);
+    let on = step(&p, &prj, "set_revision_marking", json!({ "drafts": true }), true, &[]);
+    assert!(on.revision_marking.drafts);
+    let one = step(&p, &on, "complete_pages", json!({ "pages": [names[1]], "reason": "Request 7", "date": "2026-12-27" }), true, &[pages[1]]);
+    assert_eq!(revision::pages::drafts(&one), [pages[0]]);
+    let answer = list(&one);
+    assert_eq!((answer["highest"].as_str(), answer["watermark"].as_bool()), (Some("B"), Some(true)));
+    assert_eq!((&answer["pages"][1]["draft"], &answer["pages"][1]["revisions"][0]["reason"]), (&json!(false), &json!("Request 7")));
+    let all = step(&p, &one, "complete_pages", json!({ "description": "Texts" }), true, &[pages[0]]);
+    assert!(revision::pages::drafts(&all).is_empty());
+    let run = |prj: &openecraft_core::model::Project, args: serde_json::Value| p.run(p.command("complete_pages").unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    assert!(run(&all, json!({ "reason": "x" })).is_err(), "no draft is left");
+    assert!(run(&on, json!({})).is_err(), "without a reason");
+}
+
+/// Roadmap F19.3: deleted pages get a reason and released revisions are merged by commands.
+#[test]
+fn deleted_pages_are_explained_and_revisions_merged_by_commands() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::revision;
+    let (p, mut prj) = setup();
+    revision::create(&mut prj, "A", "", "", "first", false);
+    let gone = prj.page_full_name(prj.pages.last().unwrap());
+    prj.pages.pop();
+    let list = |prj: &openecraft_core::model::Project| p.run(p.command("deleted_pages").unwrap(), &mut prj.clone(), &Default::default()).unwrap()["pages"].clone();
+    assert_eq!((list(&prj)[0]["page"].as_str(), list(&prj)[0]["reason"].as_str()), (Some(gone.as_str()), Some("")));
+    let told = step(&p, &prj, "explain_deleted_pages", json!({ "pages": [gone], "reason": "Not needed" }), true, &[]);
+    assert_eq!((list(&told)[0]["reason"].as_str(), list(&told)[0]["revision"].as_str()), (Some("Not needed"), Some("B")));
+    let run = |prj: &openecraft_core::model::Project, name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    assert!(run(&told, "explain_deleted_pages", json!({ "reason": "again" })).is_err(), "none without a reason is left");
+    assert!(run(&told, "explain_deleted_pages", json!({ "pages": ["nope"], "reason": "x" })).is_err());
+    let mut two = told.clone();
+    revision::create(&mut two, "B", "", "", "second", true);
+    let one = step(&p, &two, "merge_revisions", json!({ "from": "A", "to": "B", "name": "1", "date": "2026-12-27" }), true, &[]);
+    assert_eq!((one.revisions.len(), one.revisions[0].name.as_str(), one.revisions[0].description.as_str(), one.info.revision.as_str()), (1, "1", "first\nsecond", "1"));
+    assert_eq!(list(&one)[0]["revision"], "1");
+    assert!(run(&two, "merge_revisions", json!({ "from": "B", "to": "A" })).is_err());
+}
+
+#[test]
+fn one_option_of_a_group_is_active() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, mut prj) = setup();
+    let active = |prj: &Project| prj.model_options.options.iter().filter(|o| o.active).map(|o| o.name.clone()).collect::<Vec<_>>();
+    // The first of the group stays on, those that join it are switched off.
+    for (name, page) in [("230 V", "2"), ("400 V", "3"), ("690 V", "4")] {
+        prj = step(&p, &prj, "define_model_option", json!({ "name": name }), true, &[]);
+        prj = step(&p, &prj, "assign_model_option", json!({ "name": name, "pages": page }), true, &[]);
+        prj = step(&p, &prj, "define_model_option", json!({ "name": name, "group": "Voltage" }), true, &[]);
+    }
+    assert_eq!(active(&prj), ["230 V"]);
+    let pages = prj.pages.len();
+    prj = step(&p, &prj, "set_model_option", json!({ "name": "690 V", "active": true }), true, &[]);
+    assert_eq!((active(&prj), prj.pages.len()), (vec!["690 V".to_string()], pages));
+    // What is not given stays; none needs to be active.
+    prj = step(&p, &prj, "define_model_option", json!({ "name": "690 V", "description": "Three-phase" }), true, &[]);
+    assert_eq!(prj.model_options.get("690 V").unwrap().group, "Voltage");
+    prj = step(&p, &prj, "set_model_option", json!({ "name": "690 V", "active": false }), true, &[]);
+    assert!(active(&prj).is_empty());
+}
+
+#[test]
+fn a_switched_off_option_is_removed_with_its_content_in_one_step() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, prj) = setup();
+    let with = |prj: &Project, name: &str, args: serde_json::Value| step(&p, prj, name, args, true, &[]);
+    let text = prj.pages.iter().flat_map(|pg| &pg.symbols).next().unwrap().id;
+    let mut on = with(&prj, "define_model_option", json!({ "name": "PLC" }));
+    on = with(&on, "assign_model_option", json!({ "name": "PLC", "pages": "4", "ids": [text] }));
+    refused(&p, &on, "remove_model_option", json!({ "name": "PLC", "content": true }));
+    let off = with(&on, "set_model_option", json!({ "name": "PLC", "active": false }));
+    let gone = with(&off, "remove_model_option", json!({ "name": "PLC", "content": true }));
+    assert!(gone.model_options.is_empty() && gone.switched_off().next().is_none());
+    assert_eq!(gone.pages.len(), prj.pages.len() - 1);
+    // Without it the content comes back.
+    let kept = with(&off, "remove_model_option", json!({ "name": "PLC" }));
+    assert_eq!(kept.pages.len(), prj.pages.len());
+}
+
+#[test]
+fn the_sections_of_an_option_are_assigned_renamed_and_dissolved_in_steps() {
+    use crate::builtin::step_testing::{read, refused, setup, step};
+    let (p, prj) = setup();
+    let with = |prj: &Project, name: &str, args: serde_json::Value| step(&p, prj, name, args, true, &[]);
+    let id = prj.pages.iter().flat_map(|pg| &pg.symbols).next().unwrap().id;
+    let made = with(&prj, "define_model_option", json!({ "name": "PLC" }));
+    let made = with(&made, "assign_model_option", json!({ "name": "PLC", "pages": "4", "ids": [id], "section": "Inputs" }));
+    let listed = read(&p, &made, "list_model_options", json!({})).unwrap();
+    assert_eq!(listed[0]["sections"], json!({ "Inputs": 2 }));
+    assert!(listed[0]["content"].as_array().unwrap().iter().all(|c| c["section"] == "Inputs"));
+    let named = with(&made, "set_model_option_section", json!({ "name": "PLC", "section": "Inputs", "new_name": "Outputs" }));
+    assert_eq!(named.model_options.options[0].sections.keys().collect::<Vec<_>>(), ["Outputs"]);
+    refused(&p, &named, "set_model_option_section", json!({ "name": "PLC", "section": "Inputs" }));
+    let taken = with(&named, "assign_model_option", json!({ "name": "PLC", "ids": [id], "section": "" }));
+    assert_eq!(taken.model_options.options[0].sections["Outputs"].len(), 1);
+    let gone = with(&named, "set_model_option_section", json!({ "name": "PLC", "section": "Outputs" }));
+    assert_eq!((gone.model_options.options[0].sections.len(), gone.model_options.options[0].members.len()), (0, 2));
 }

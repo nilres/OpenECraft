@@ -10,15 +10,27 @@ print dialog of the system, in the browser in its print dialog) with bookmarks p
 references and report rows (links to pages left out are dropped); texts beyond Latin-1 such as Polish, Czech, Turkish,
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
 and copyable, on request scaled to a paper format with a margin (export options `paper` and `margin`, e.g. an A3
-project on A4; comments made on it are read back at their place), **DXF** and **DWG** (AutoCAD 2004 in
+project on A4; comments made on it are read back at their place), links that open with a zoom of your choice
+(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`) with a text of your choice (`bookmark_text`, e.g. `{sheet} {page.description}`), in several languages of the project in one file
+(`languages`, e.g. `de, en`: all pages once per language, each language with its own bookmarks), on request with a page
+for every device after the drawings (`device_pages`: its properties, its parts and a link to every place it is drawn at; its
+main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`;
+`device_areas` chooses its sections and their order, `device_properties` and `part_properties` the properties in them, each
+under a name of its own on request, e.g. `device.description=Purpose; device.width`),
+on request with links through all places of a device (`jump_chain`: a click on the left third of a symbol leads to the next place,
+on the right third to the one before, in the middle to the main function), on request read-only (`read_only`: readers refuse changes and comments, a rule and no lock) or with a password
+to open it (`password`: encrypted with AES-256; a saved export profile never keeps it) or for fast web view (`fast_web_view`:
+a viewer shows the pages of a file on a web server before it has loaded all of it), **DXF** and **DWG** (AutoCAD 2004 in
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
 paper size, in a DXF or DWG of AutoCAD 2004, or the chosen pages as a file each in a ZIP archive
 (`dxf_zip`, `dwg_zip`), named after the page, on request in a folder per structure
-identifier of the page tree (`folders`); every symbol is a block reference with its device
+identifier of the page tree (`folders`) or with names of your choice
+(`file_name`, in every archive of pages: the placeholders of title blocks, `/` between folders, e.g.
+`{page.function}/{page.name} {page.description}`); every symbol is a block reference with its device
 tag, function text and connection point designations as attributes (export option
-*Explode*, `explode`: single lines and texts instead), SVG per page (`svg_zip`: the chosen pages as a file each in a ZIP archive), pages as pictures (**PNG**, **JPG**, **BMP**, **GIF** or **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` one page, `png_zip` a file per page named after it, of the file type `type`; 100 to 10000
+*Explode*, `explode`: single lines and texts instead), SVG or PDF per page (`svg_zip`, `pdf_zip`: the chosen pages as a file each in a ZIP archive), pages as pictures (**PNG**, **JPG**, **BMP**, **GIF** or **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` one page, `png_zip` a file per page named after it, of the file type `type`; 100 to 10000
 pixels wide, in colour, grey or black and white; `depth`: 24 bit colour, 8 bit grey or 1 bit, `quality` of a JPG), the pages as a **Visio** drawing (`vsdx`, a page of the drawing per page, every symbol a group named after its device, repeated ones placed from a shared master; `explode`: single shapes; *File › Import* reads `.vsdx` and `.vdx` drawings with their masters (stencils) as schematic pages, `visio`), printable HTML, production wire list (CSV with wire numbers,
 ends, colour, cross-section, routed length, stripping length and termination of
 both ends (ferrule per DIN 46228-4, twin ferrule, ring, fork, pin, flat plug or
@@ -42,7 +54,11 @@ triangles are merged into planar faces, open meshes a sheet body) and **SolidCra
 (`.sc`, the designs of the parametric CAD SolidCraft; a component per enclosure with
 a mesh body per item, colours, millimetres, z up) –
 walls, door, mounting plate, rails, ducts, busbars and devices with the 3D models of
-their parts.
+their parts. In a project with several enclosures the export asks which of them to write (*Enclosures*,
+`enclosures`: their names, separated by commas; without it all): the chosen ones keep their places to each
+other and start at the origin, and the file is named after them inside instead of after the project (not in IFC). *Panel layout in 3D, a
+file per enclosure (ZIP)* (`layout_3d_zip`) writes each enclosure into a file of its own, at the origin and
+named after it, in the file type `type` (`step`, the default, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **DXF / DWG import** (*File › Import › Import DXF / DWG as page…*): old drawings as graphics
 on a new schematic page – lines, polylines, circles, arcs, ellipses, splines, texts,
 MTEXT, block references and dimensions, in their units, scaled down to the drawing
@@ -56,6 +72,17 @@ OpenECraft brings its elements back to the layers of the project they came from.
 with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in the
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.
+
+**Export profiles**: the row *Export profile* of the export window keeps its settings in the project under a name
+(*Save*), takes them back from the list and deletes them. *File › Export* lists the profiles under *Export profiles of
+the project* and the command line runs one with `export --profile Customer --path plan.pdf`. A profile names a page only
+when another one than the page open is entered; a page left empty means all pages. A password is never kept.
+
+The files the links of the project name go along with the export *PDF document with its linked documents (ZIP)*
+(`pdf_documents`): the PDF and beside it a folder `documents` with the files collected into the project
+(`collect_referenced_files`), which the links of texts lead to; the files on the disk are not read. When linked files are not collected,
+the export names them and makes no file; with `skip_missing` it leaves them out and says which. A password protects the PDF,
+not the documents beside it.
 
 **A drawing on the open page** (*Insert › Graphics › DXF / DWG…*): a DXF or DWG file is
 placed like a picture, at the next click. A dialog shows its size first and takes the scale,
@@ -198,6 +225,23 @@ openecraft-cli -p plant.oec integration_export --connector freecad --path plant.
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
 
+## Properties of an IFC file
+
+The property sets of an IFC file (`.ifc`, IFC2x3 to IFC4.3), such as a building model of another
+discipline, are read onto the devices of the open project: *File › Import › Import into open project*, on the
+command line and over MCP `import_into --merger ifc_properties`. The import preview shows every change
+first; it is applied as one undo step.
+
+- **Which device:** an element is found by its GlobalId, that of an export of OpenECraft or the one a former
+  import kept, so a device renamed since is found again. Only an unknown ID is matched by the tag or the name of
+  the element (or by the property the parameter `tag` names), and its ID is kept then. No device is created:
+  an element with a tag the project does not have is listed, others are only counted.
+- **Which property:** one of the file fills the property defined in the project with the same name. The
+  parameter `map` assigns others: `Pset_Motor.Efficiency=user.class`, several separated by semicolons.
+- **Values:** single values of the element and of its type, with their units. A number whose unit the file does not
+  state, or that is no SI unit, and a value the property does not accept are listed and not taken. Lists,
+  tables and quantity sets are not read, neither are geometry, spaces and cable routes.
+
 ## Projects of Elektroplanung
 
 Projects of the freeware program *Elektroplanung* (`.epr`) are opened as a project of
@@ -262,7 +306,7 @@ parts the project uses are imported too, with their data and their function temp
 each device gets the parts its functions name. A function of the terminal category is a
 terminal of its strip, labelled with the designation the export gives it there, so the
 strip keeps its terminals in the order of their designations; the cable definition lines
-become cables, while potentials follow in a later step.
+become cables, the potential definition points name and define their potentials.
 
 | In the export | In the project |
 | --- | --- |
@@ -271,6 +315,10 @@ become cables, while potentials follow in a later step.
 | Function placement | a symbol of its own, drawn with the symbol the export defines, tagged by the designation of its device (`-K11`), with the `=` and `+` texts of the structure box its place lies in, if any (`=A+B-K11`); the same tag on two pages is one device, its first function the main function and the others auxiliary functions; a function without a numbered designation has no tag |
 | Lines, polygons, circles and texts drawn on the page | lines, polygons, circles and texts of the page |
 | Cable definition line (a `SPECIAL/4` function with a line across wires) | a cable definition: the wires it crosses become the cores of its cable, which its designation names (`-W1`) and which takes the `=` and `+` texts of the structure box its line lies in; a line without a length stays a connection marker; a cable drawn on a further page keeps the cores of the first one and gets one for every wire it has left; a connection definition point where the line crosses a wire names the core by its number or colour; the cable takes its part and cross-section from the line and its spare cores from the part |
+| Connection definition point on a wire | a connection definition point: its wire gets the colour, cross-section, type, length and part it names, and its designation; a cross-section in a unit other than mm² keeps the plain number of the file |
+| Potential definition point on a wire | a potential definition point with the name of the potential, and the definition of the potential: type, value (as its voltage), frequency, superior potential, remark, and the colour, cross-section, type and part of its wires |
+| Interruption point | an interruption point with its complete name (`2L1`); points of one name under two functions stay apart; the cross references run from page to page |
+| Texts of a function (property placements) | the texts stand where the function has them, else where its symbol puts them: the device tag (only where it was entered, as EPLAN shows it), below it the data that has content, the designations at their connection points and the number of a terminal. Tag, designations and terminal number follow the device when it is edited; the other texts are drawn as they read in the file |
 | Object ID of a page, a placed function or a cable definition line (`A1`) | a foreign key of the system `eplan` |
 | Overview, cable overview, panel layout and model view pages | left out: the export holds no drawing for the overview pages, they are generated from the project; the panel layout follows in a later step |
 
@@ -278,15 +326,39 @@ The wires of a page are the automatic connections between connection points that
 the wires and wire numbers of the export are not read. The import says what it left out:
 the pages of each kind and those it could not read (one broken page does not stop the import), the
 placements whose symbol it cannot draw, connection markers, placeholders and transfers,
-and the records it did not understand. Potentials are not imported yet.
+and the records it did not understand.
 
-The numbers in front of the page number of a page identifier (`1 2:5`) are not structure
-texts, and the export holds no link from them to the texts, so the structure of the pages
-is not imported: pages keep their numbers and devices their plain tags. Only a device or a
-cable in a structure box of the page takes the box's `=` and `+` texts. A tag under two different
-structure numbers cannot be told apart: the first keeps it, the later ones are left without
+The report *Import report* (*Reports*, `report --kind import_report` on the command line) lists all of it
+one by one, and stays in the project: every page left out, each symbol, device, cable and connection or
+potential point with its page and its ID in the file, each property the import does not read (by
+its number, with how often it occurs and its first value, so a lost function text shows) and the records
+beside the pages by their name. A row jumps to its object or its page. The attributes of the records
+themselves are not listed.
+
+A device or cable has the structure its function names (`=A1+CAB1.X1-K1`), else the `=` and `+` texts of the structure
+box of the page its place lies in. The numbers in front of the page number of a page identifier (`1 2:5`) are not structure
+texts, and the export holds no link from them to the texts, so its pages keep their numbers only. A tag without a structure
+under two different structure numbers cannot be told apart: the first keeps it, the later ones are left without
 a tag, and the import counts them. A cable among them is not imported at all. Wires are not drawn across an autoconnect break point of
 the export.
+
+## EPLAN projects opened directly
+
+A backup of an EPLAN project (`.zw1`) is opened without an export: *File › Open*, *File › Import › Import project of
+another program…*, or `import_project --path plant.zw1` on the command line. OpenECraft reads the database of the project
+in it and makes a project of its own as in the section above, with the same table and the same report *Import report*. The
+EPLAN project is only read, never changed. Beyond an export it brings:
+
+- **The structure of the pages:** function, location and document type (`=A1+CAB1&EFS`). Page numbers count within them, so
+  two pages 1 under different structures both keep their number.
+- **The symbols.** The devices are drawn with the symbol libraries stored in the project, also where an export was saved
+  without its master data. Only the symbols its pages use are taken, and they stay in the opened project.
+- **The sheets.** A page has the size of its form; one that names no form has the one the settings of the project name.
+- **The pictures** of the pages, up to 1 MB each.
+
+The database describes its own tables and fields, so no version of EPLAN is asked for; it was tried with EPLAN 2026. A
+project that does not fit its own description, or that is protected by a password, is refused with a message, never read in
+part. A backup may have up to 2 GB unpacked. A symbol with fewer connection points than its function shows the first ones.
 
 ## Autodesk Vault
 

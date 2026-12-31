@@ -155,8 +155,8 @@ fn the_number_of_a_point_beats_the_wires_and_follows_a_number_typed() {
     crate::wirenum::set(&mut prj, &net, "W8", true);
     assert_eq!((prj.pages[0].conn_defs[0].number.as_str(), crate::wirenum::number_of(&prj, &net).as_str()), ("W8", "W8"));
     assert_eq!(prj.pages[0].conn_defs[1].number, "W9", "not on the connection");
-    assert_eq!(crate::wirenum::clear(&mut prj, false), 0, "W8 is set by hand");
-    crate::wirenum::clear(&mut prj, true);
+    assert!(crate::wirenum::remove(&mut prj, &open, None, crate::wirenum::Remove::Automatic).is_empty(), "W8 is set by hand");
+    crate::wirenum::remove(&mut prj, &open, None, crate::wirenum::Remove::All);
     assert_eq!(crate::wirenum::number_of(&prj, &net), "", "the wire's own, of a project not normalized, went with W8");
 }
 
@@ -171,9 +171,9 @@ fn clearing_takes_a_number_left_on_a_wire() {
     for w in &mut prj.pages[0].wires {
         (w.number, w.number_fixed) = ("7".into(), true);
     }
-    assert_eq!(crate::wirenum::clear(&mut prj, false), 0, "set by hand");
+    assert!(crate::wirenum::remove(&mut prj, &open, None, crate::wirenum::Remove::Automatic).is_empty(), "set by hand");
     assert_eq!(crate::wirenum::number_of(&prj, &net), "7");
-    assert!(crate::wirenum::clear(&mut prj, true) > 0);
+    assert!(!crate::wirenum::remove(&mut prj, &open, None, crate::wirenum::Remove::All).is_empty());
     assert_eq!(crate::wirenum::number_of(&prj, &net), "");
 }
 

@@ -77,6 +77,13 @@ dispositivo `-A1` con la designación `L`. Los primeros dos puntos terminan el i
 que exista un dispositivo cuyo identificador contenga dos puntos. Un texto sin identificador de
 dispositivo antes de los dos puntos (`+24V:1`) sigue siendo una designación.
 
+*…* junto a *Pertenece al dispositivo* abre *Asignar a un dispositivo existente* con los dispositivos a los que
+puede pertenecer la función: un contacto, por ejemplo, solo a uno con función principal. El campo de búsqueda
+reduce la lista, y también un filtro: uno de sus esquemas de filtro para dispositivos o una vista de
+dispositivos filtrada del proyecto, con un campo para cada una de sus entradas rápidas. *Elegir vista › Filtro…* del
+navegador de dispositivos los crea ([informes y comprobaciones](reports-and-checks.md)). Un clic en un dispositivo mueve la función a
+él en un solo paso de deshacer.
+
 *Textos a la escala de la página* en las propiedades de una caja (`scale_texts`) dibuja su
 identificador, su texto de función y sus demás textos a la escala de la página en las páginas de
 esquema: a 1 : 2 la mitad de grandes. En las demás páginas, y en las cajas de proyectos
@@ -186,6 +193,15 @@ códigos de letras se escriben en el formato de archivo 3. Las plantillas empiez
 una línea de fabricación, un sistema de suministro eléctrico o un edificio con
 identificadores de ejemplo.
 
+**Estructura para otro proyecto.** *Gestión de identificadores de estructura › Guardar como plantilla…* escribe
+la estructura en un archivo: aspectos, prefijos y separadores, los esquemas de los
+identificadores de los equipos, letras de identificación, identificadores, códigos de los tipos de
+documento y áreas de trabajo. *Cargar plantilla…* la toma en otro proyecto en un solo paso
+que deshacer revierte: las páginas y los equipos que dependen de ella cambian de nombre, los
+identificadores que ya existen conservan su descripción y lo que el archivo no fija se
+queda. El archivo se rechaza, nombrándolos, si dos páginas o dos equipos recibieran el
+mismo nombre. Línea de comandos: `export_structure_template`, `apply_structure_template`.
+
 **Códigos de letras.** *Gestión de identificadores de estructura › Códigos de letras*
 elige cómo se escriben las letras de los identificadores de dispositivo: IEC
 81346-2:2009 con una letra (`-K1` relé, `-Q1` contactor) o dos letras (`-KF1`, `-QA1`),
@@ -245,6 +261,43 @@ modo que existan `&EFS/1` y `&EMA/1`, y *Ordenar páginas por designación* orde
 páginas según ella. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
 `set_page_tree`, `sort_pages`.
 
+**Aspectos que solo describen una página.** *Solo describen la página* en la gestión de la estructura marca los
+aspectos que permanecen en la página y que heredan sus dispositivos, pero que su nombre completo omite: con la
+ubicación marcada, la página 3 de `=F1+MC` es `=F1/3` en las referencias cruzadas, los informes y los números de
+página. Mientras dos páginas tuvieran entonces un mismo nombre completo, el cambio se rechaza y las nombra, diez como
+máximo. Comando: `set_structure_aspects --describing`.
+
+**Qué aspectos nombran un dispositivo.** *Identificadores de los equipos* en la gestión de la estructura indica, para
+los dispositivos generales, las regletas de bornes, los cables y las cajas de dispositivo, qué hace cada aspecto: uno
+*Identificativo* forma parte del identificador, uno *Descriptivo* no y es el del lugar del dispositivo, y uno *No
+disponible* no lo tienen los dispositivos. Si la ubicación describe las regletas, `=F1+MC-X1` pasa a ser `=F1-X1` y las
+regletas nuevas se nombran igual; su propiedad Ubicación sigue diciendo `MC`. Los dispositivos cambian de nombre en un
+paso. Mientras dos tuvieran entonces un mismo identificador, o cambiara una página liberada, se rechaza. La
+comprobación *Aspectos de los identificadores de los equipos* encuentra los que llegaron de otro modo. Comando:
+`set_device_scheme`.
+
+**Varios identificadores a la vez.** *Editar varios identificadores* en la gestión de la estructura reemplaza un
+texto en los identificadores y sus descripciones, pasa los identificadores a mayúsculas o define las filas
+copiadas de una hoja de cálculo (identificador, descripción). Antes muestra lo que cambia; un carácter no
+permitido se rechaza, y los identificadores que reciben el mismo texto pasan a ser uno solo si *Unir los
+identificadores que reciben el mismo texto* está activado. Al cambiar un nombre se pregunta si los niveles
+inferiores lo siguen (`A1.1` con `A1`). Un cambio que daría a dos páginas un mismo nombre completo se rechaza y
+las nombra. Comandos: `replace_in_structure`, `upper_case_structure`, `paste_structure`,
+`rename_structure --levels_below`.
+La tabla muestra junto a un identificador renombrado cómo se llamaba cuando la tabla lo
+mostró por primera vez. Una descripción puede tener varias líneas (Intro).
+
+**Otro identificador para las páginas de un nodo.** En el panel Páginas, ordenado por estructura, un doble clic en un
+nodo o *Renombrar…* en su menú da a las páginas que contiene otro identificador, con las funciones que hay en ellas;
+el resto del proyecto conserva el antiguo. Un dispositivo que también tiene funciones en otras páginas se separa:
+estas conservan su identificador. Con *También las funciones en otras páginas* pasa entero. El diálogo muestra
+antes lo que cambia y solo une a petición los dispositivos cuyo nuevo identificador ya existe. Comando:
+`rename_page_structure`.
+
+**Descripciones en varios idiomas.** Las descripciones de los identificadores y de los códigos del tipo de
+documento son textos del proyecto: el diccionario (*Datos de proyecto › Idiomas del proyecto…*) las lista y las
+traduce, y una exportación en otro idioma las escribe en él, en cajetines e informes.
+
 ## Referencias cruzadas en vivo
 
 Los contactos muestran dónde está su bobina (`/3.4`), las bobinas muestran una
@@ -268,7 +321,10 @@ un ajuste de usuario: el nombre de página de los proyectos creados con *Nuevo p
 Las entradas y salidas del PLC remiten a la función principal de su tarjeta, la caja PLC
 o caja negra con el mismo identificador (`/2.1`), y esa función principal las enumera,
 como una función principal enumera sus contactos; los puntos sin una caja así no
-remiten a nada.
+remiten a nada. Un punto de una página de vista general y el punto del esquema con el
+mismo identificador de tarjeta, la misma definición de función y la misma designación de
+conexión se remiten uno al otro; la dirección no cuenta. La tabla de los tipos de
+representación desactiva estas referencias (multifilar y vista general).
 
 Una función principal enumera sus contactos auxiliares, y su imagen de contactos los
 muestra, en el orden de la definición del dispositivo: primero los contactos que definen
@@ -290,6 +346,48 @@ proyecto). *Nunca* omite también la imagen de contactos de una función princip
 referencia cruzada de un punto de interrupción. Comandos: `set_cross_references --first_only`,
 `set_properties`.
 
+*Las funciones principales remiten a sus dispositivos en el diseño del armario* añade a las referencias de una función
+principal la página y la columna del dispositivo en las páginas de distribución de montaje; desactivado en un proyecto
+nuevo. El prefijo de las páginas del diseño del armario (*Prefijo según el tipo de la página de destino*) marca estas
+referencias, por ejemplo `%8.3`. Ctrl + clic lleva a la página de distribución de montaje. Comando:
+`set_cross_references --panel_layout true`.
+
+*El diseño del armario remite a las funciones principales* es el sentido contrario: la leyenda de las páginas de
+distribución de montaje lista cada dispositivo con identificador, los que no tienen número tras los numerados, con la
+página y la columna de sus funciones principales. Las columnas de la leyenda son entonces más anchas y las vistas pueden
+quedar a una escala menor. Comando: `set_cross_references --panel_legend true`.
+
+*Las funciones principales remiten a sus dispositivos en la lista de dispositivos* añade a las referencias cruzadas de una
+función principal la página y la columna de la fila del dispositivo en las páginas de informe con la lista de
+dispositivos, con *También las funciones auxiliares* también a las de una función auxiliar; desactivado en un proyecto
+nuevo. Un dispositivo se nombra una vez por lista, en su primera fila. El prefijo de las páginas de informe marca estas
+referencias, por ejemplo `>7.1`. La lista muestra el camino de vuelta en su columna *Ubicación*. Comando:
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
+*Referencia cruzada manual* (`function.manual_cross_reference`) en la pestaña *Propiedades* de una función es un texto
+de una o varias líneas escrito antes de las referencias automáticas, por ejemplo el lugar en un documento fuera del
+proyecto. También se muestra donde estas están desactivadas con *Nunca*; un punto de interrupción tiene en su lugar su
+propio texto. Comando: `set_properties`.
+
+*Qué tipos de representación se refieren entre sí* es una tabla de las formas de dibujar una función: una casilla
+vacía desactiva las referencias cruzadas de las funciones dibujadas como su fila (unifilar, por ejemplo) a las
+dibujadas como su columna (multifilar), solo en ese sentido. Comando:
+`set_cross_references --no_references single_line>multi_line`.
+
+Otras opciones escriben las referencias *Entre paréntesis* (`(/3.4)`), con la *Fila antes de la columna* (`/3.B.4`),
+*Sin la página en la misma página* (`.4`) o con *Solo los aspectos distintos de otra página*: en una página de
+`=A1+CAB1`, un destino en `=A1+CAB2` es entonces `+CAB2/3.4`. *Prefijo según el tipo de la página de destino* da a
+las referencias a vistas generales, informes o al diseño del armario una marca propia. Todas cambian a la vez
+cada referencia del proyecto.
+
+**Subproyectos.** En un subproyecto las funciones y los puntos de interrupción siguen nombrando sus contrapartes en las
+páginas que quedaron en el proyecto principal, como lo hacían allí: un contacto su bobina, una bobina sus contactos en
+su imagen de contactos, un punto de interrupción los puntos a los que pertenece. Estas referencias son textos, porque las
+páginas a las que llevan no están en el archivo; el prefijo *Proyecto principal de un subproyecto* las marca, y la
+comprobación no avisa de que falte una contraparte así. Muestran el estado en el momento de extraer las páginas y
+desaparecen en cuanto se inserta el subproyecto. Las de la lista de dispositivos no se incluyen.
+`list_cross_references` las nombra `external`; prefijo: `set_cross_references --prefixes '{"external":"^"}'`.
+
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
 polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para
@@ -306,6 +404,22 @@ los hay) y debajo las referencias cruzadas de los contactos en sus columnas, un 
 conmutado en ambas. Comandos:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+*Tabla con referencias cruzadas* es una tabla con líneas y una columna por tipo de contacto;
+sus encabezados son los propios contactos o textos suyos, y un contacto del artículo que aún
+no está colocado figura allí con sus puntos de conexión. Otras opciones ponen las referencias
+cruzadas a la izquierda, disponen los contactos en vertical uno junto a otro, subrayan las
+referencias de los contactos que abren, reducen los textos, ocultan la primera o la segunda
+designación y omiten los contactos no colocados. *Referencia cruzada propia* escribe el lugar
+del propio símbolo encima de la imagen; los números y los tipos de los dos primeros artículos del
+dispositivo pueden estar encima o debajo, y la imagen les hace sitio. La imagen puede girarse 90, 180 o 270 grados; sus textos siguen siendo
+legibles desde abajo o desde la derecha. Una cruz o una tabla puede tener una anchura y una altura
+mínimas; 0 las ajusta a sus entradas. *Imagen de contactos con ajustes propios* en
+*Colocación de propiedades* da a un dispositivo su propia forma y opciones, que prevalecen
+sobre las del proyecto; *Sin imagen de contactos* como posición lista sus contactos como
+referencias cruzadas junto a su identificador, y cualquier otra posición dibuja una aunque el
+proyecto no dibuje ninguna. Un esquema de colocación guardado desde el símbolo lleva estos
+ajustes. Comando: `set_contact_image` (con `id` para un dispositivo).
+
 Además del punto de interrupción con flecha abierta, la biblioteca tiene uno compacto (*Punto de interrupción, compacto*, `intr_compact`): un vástago corto con una pequeña flecha rellena y su nombre junto a la punta, para esquemas de distribución densos. Se comporta en todo como el otro: la dirección, las cadenas y las referencias cruzadas vienen de su función, no de su dibujo, y sustituir uno por otro las conserva.
 
 En una cadena, un punto de interrupción saliente (su flecha apunta a la derecha o hacia
@@ -316,6 +430,22 @@ anterior en lugar de una larga lista. Si el conductor entra por varios puntos de
 página siguiente, el punto saliente los nombra todos y cada uno remite a él. La primera
 página remite hacia delante, la última hacia atrás; los puntos de una sola página
 remiten entre sí.
+
+*Puntos con este nombre* en la pestaña *Presentación* de un punto de interrupción lista los puntos de su nombre en su orden, muestra uno con
+un clic y los mueve hacia arriba y hacia abajo: el orden decide los pares, el origen de la estrella y el recorrido de la cadena. Sin un
+orden manual es el del esquema (*Orden del esquema* vuelve a él); un punto colocado más tarde va después de los
+ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que no tienen contraparte. Comandos:
+`list_interruption_points`, `sort_interruption_points`.
+
+El panel *Puntos de interrupción* (*Conexiones › Navegadores*) lista todos los nombres con sus puntos en orden: a qué remite cada uno, los
+puntos sin contraparte (también solo esos nombres), y los mismos movimientos hacia arriba y hacia abajo. El botón junto a un nombre coloca un
+punto más con él con el próximo clic en la página.
+Con puntos de interrupción seleccionados en la página, el botón de flecha junto a un nombre les da ese nombre, y el botón de copiar junto a un punto les da su
+nombre, texto de función y propiedades, pero no cómo se dibuja u ordena. Comando: `name_interruption_points`.
+
+*Origen de la estrella* en el mismo lugar (propiedad `function.interruption_star`, comando `set_properties`) convierte un nombre en
+estrella en cualquier modo: su origen remite a todos los demás puntos del nombre y estos a él; los demás nombres siguen el
+ajuste del proyecto. Con varios orígenes, cada uno de los demás puntos remite a todos ellos.
 
 El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
 cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`
@@ -446,6 +576,13 @@ solapa con ellos (`bring_forward`, `send_backward`). El menú contextual de la p
 *Propiedades…* (F2) en el mismo menú abre las propiedades de lo seleccionado, y *Capa* muestra las capas con una marca en la
 actual y pone todos los textos, formas, cotas e imágenes seleccionados en la que se pulsa, en un solo paso de deshacer.
 
+**Grupos** (*Inicio › Agrupar objetos*, *Desagrupar*): un clic en uno de los objetos agrupados de una página los
+selecciona todos, y se mueven, copian y borran juntos. Los grupos se anidan, y *Desagrupar* deshace solo el exterior. Las
+propiedades y funciones de un solo objeto siguen siendo las del objeto pulsado; en un texto o gráfico son las de la función
+del grupo, multifilar antes que unifilar. Alt pulsada al hacer clic toma un objeto solo; al moverlo sigue en su grupo. Con
+*Agrupación* desactivada cada objeto va por su cuenta y las copias no están en ningún grupo. Comandos: `group_items`,
+`ungroup_items`.
+
 **Coordenadas** (*Edición › Coordenadas*): *Introducir coordenadas…* (F8) abre una
 pequeña ventana mientras una herramienta de colocar o dibujar, o *Fijar punto base*,
 espera un punto en la página en uso: `x y` y `longitud<ángulo` parten del punto base,
@@ -503,6 +640,72 @@ panel de la página. Mover o pulsar el ratón sobre la página devuelve la pági
 puntero; F9 muestra u oculta el cursor. Las teclas se quedan con un campo de texto que
 tiene el teclado; se cambian en *Archivo › Ajustes › Teclas y gestos*.
 
+Con varios símbolos seleccionados, el panel *Propiedades* lista las propiedades que sus
+dispositivos y sus funciones tienen en común. Un valor compartido se muestra, *(varios)*
+aparece donde difieren, y una entrada vale para todos en un solo paso, o para ninguno si uno
+la rechaza. *Inicio › Buscar › Seleccionar el mismo tipo* amplía la selección a los mismos
+símbolos, hilos, textos o formas de la página. Comando: `set_properties` con `objects`.
+
+*Tabla de objetos* (*Datos del proyecto › Tablas*) reúne objetos de varias páginas en una tabla:
+*Añadir la selección* toma las funciones seleccionadas con sus dispositivos y los cables de los
+hilos seleccionados, página tras página. *Añadir columna* elige las propiedades; un guion indica
+que un objeto no tiene la propiedad. La flecha de una columna escribe su primer valor en todas
+las filas que tienen la propiedad, como un paso de deshacer. Comandos: `list_property_table`,
+`set_properties` con `objects`.
+
+*Añadir columna del identificador* divide el identificador del dispositivo: la función, la ubicación y
+los demás identificadores, el dispositivo superior, las cifras, las letras, el contador y el
+subcontador, cada uno en su columna. Una celda cambia el nombre del dispositivo o del cable; en una
+función, solo esta pasa al dispositivo de su nuevo identificador, como con *Partes del
+identificador…*. La flecha da la parte a todas las filas, o a ninguna si una no puede tenerla: un
+dispositivo nunca se une así a otro. Un doble clic en un encabezado da nombre a la columna, y las flechas de al lado la mueven a la izquierda o a la derecha. Comando: `set_tag_part`; `list_property_table` admite `tag.letters` y las demás.
+
+*Guardar esquema* conserva en el proyecto las columnas de la tabla y sus nombres con el nombre escrito;
+*Esquema* las recupera, *Eliminar esquema* las quita. Las filas no forman parte. Un esquema es un perfil de
+exportación como los de *Editar en tabla*, con `objects` como tabla, y pasa como tal a otros proyectos: con la
+biblioteca de la empresa o una plantilla de proyecto. Su exportación escribe todos los dispositivos, cables y
+funciones colocadas que tienen una de las columnas; el archivo no se vuelve a leer. Comandos:
+`set_export_profile`, `remove_export_profile`.
+
+*Pegar* convierte los dispositivos copiados en nuevos con los siguientes identificadores
+libres. *Pegar conservando los identificadores* (`Shift+V`) los deja como están: las funciones
+se unen al dispositivo del mismo identificador, una función principal más como función
+auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
+`tags` y `to_page`.
+
+*Pegar y numerar después* da a los dispositivos pegados identificadores con un signo de
+interrogación (`-K1?`) y no gasta ningún número. La numeración de dispositivos con *Solo
+identificadores con signo de interrogación* los numera de una vez y deja todos los demás. Hasta
+entonces los nombra la comprobación `open_tags`, igual que los cables con un identificador así.
+Comandos: `copy_items` con `tags` `later`, `renumber_devices` con `only_open`.
+
+*Identificadores de los equipos…* fija para el proyecto qué hacen *Pegar*, *Copia múltiple…* y las macros con los
+dispositivos que ya tiene: identificadores nuevos (predeterminado), conservar los identificadores o identificadores para
+numerar después. *Pegar con identificadores nuevos* y los dos comandos anteriores tienen prioridad. Comandos:
+`device_tags` con `paste`; `copy_items` e `insert_macro` sin `tags` lo siguen.
+
+Con *Preguntar en cada pegado, con esta opción primero*, *Pegar* y `Ctrl+V` preguntan qué identificadores reciben los
+dispositivos antes de pegar nada. *Pegar siempre así en este proyecto* toma la respuesta como opción del proyecto y pone
+fin a la pregunta. *Copia múltiple…* y las macros, también las del centro de inserción, preguntan
+igual, salvo que se elijan identificadores junto a la macro. Comando: `device_tags` con `paste_ask`; los comandos
+nunca preguntan.
+
+Las bornas numeradas siguen la misma elección: con identificadores nuevos toman los siguientes números libres de su
+regleta, o los del esquema de numeración elegido en *Bornas y pines pegados*, que numera también los pines de un conector
+nuevo; si se conservan los identificadores, conservan sus designaciones; para numerar después reciben un `?` en lugar del
+número, que la numeración por regla sustituye con *Solo designaciones con ?*. Comando: `device_tags` con `member_scheme`.
+
+El mismo diálogo desactiva la numeración automática de grupos de dispositivos: dispositivos generales, dispositivos de
+fluidos, cajas de dispositivo, regletas de bornes, conectores y tarjetas PLC. Un dispositivo de un grupo así conserva
+su identificador al pegarlo y recibe uno para numerar después (`-K1?`) al colocarlo. *Pegar con identificadores
+nuevos* y los identificadores elegidos junto a una macro o en un comando tienen prioridad. Comando: `device_tags` con
+`not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Cuando los identificadores llevan un número delante de las letras (`-3M1`, `-1CR`), el mismo cuadro de diálogo puede
+hacer que las copias con identificadores nuevos cuenten ese número: `-3M1` pasa a `-4M1` y `-3M2` a su lado a `-4M2`, en
+lugar del siguiente identificador `-M` sin él. Los identificadores sin ese número se numeran como antes. Comando:
+`device_tags` con `paste_prefix`.
+
 ## Textos
 
 Textos libres con giro (0 … 359°, p. ej. para leer hacia arriba a lo largo de una
@@ -526,6 +729,15 @@ giran con una selección girada; la importación DXF / DWG conserva el giro, la
 alineación y el factor de anchura de los textos. Los textos de un símbolo también tienen
 un factor de anchura, que se ajusta en las propiedades del editor de símbolos. Línea de comandos /
 MCP: `add_text`, `update_text`.
+
+*Textos de función del dispositivo…* (*Dispositivos*, o el menú de un símbolo seleccionado) muestra todas las funciones de un
+dispositivo, colocadas o no, con sus textos de función. *Usar para todas* traslada un texto a las demás, traducciones
+incluidas; *Aplicar* introduce lo editado en un paso. Una función de una página liberada conserva su texto. Línea de
+comandos / MCP: `list_function_texts`, `set_function_texts`.
+
+*Renombrar dispositivo…* hacia un identificador ya usado ofrece combinar los dos dispositivos y muestra lo que no encaja: los
+valores distintos, con la elección del que se mantiene, dos artículos principales o funciones principales y los puntos de
+conexión que ambos tienen. Línea de comandos / MCP: `list_merge_conflicts`, `rename_device` con `merge` y `take`.
 
 ## Gráficos del esquema
 
@@ -581,6 +793,18 @@ allí. Los arcos y los sectores toman un *Ángulo inicial* y un *Ángulo final* 
 `get_shape_segments`, `set_shape_point`, `set_shape_segment`, `set_arc_angles`,
 `insert_shape_point` y `remove_shape_point`.
 
+**Herramientas de recorte** (*Edición › Gráficos*): cambian las líneas y los contornos de una página. *Quitar sección*
+elimina la sección en la que se hace clic, hasta el cruce con otra forma, la esquina o el extremo más próximo a ambos
+lados: un círculo pasa a ser un arco, un rectángulo una polilínea, y una forma que nada cruza desaparece. *Cambiar
+longitud* mueve un extremo de una línea, un arco o una polilínea abierta a lo largo de su recorrido, hasta un clic, hasta
+un cruce bajo el puntero o una longitud escrita (menos de 0: se acorta). *Redondear esquinas* y *Achaflanar esquinas*
+actúan sobre las esquinas de rectángulos, polilíneas y polígonos y sobre dos líneas cuyos extremos se tocan, que reciben
+un arco o una línea entre ellas; el radio o el ancho, con un clic o escrito, se mantiene para las siguientes esquinas
+hasta que termina la herramienta. Una forma de un grupo se recorta sola, y lo que se añade entra en su grupo. Las splines
+quedan fuera. Los segmentos de polilíneas y polígonos pueden ser arcos (*Arco* en la tabla de segmentos, en grados en
+sentido antihorario); las versiones anteriores los dibujan rectos. Comandos: `cut_off_shape`, `change_shape_length`,
+`fillet_corner`, `chamfer_corner` y `sweep` de `set_shape_segment`.
+
 Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma al
 arrastrarlos, sobre la rejilla: las esquinas y los centros de los bordes de rectángulos,
 elipses, recuadros de estructura y cajas de dispositivo, las esquinas de las imágenes (se
@@ -615,9 +839,13 @@ cruce. *Conexiones › Cruces de cables…* fija ambos con una vista previa; el 
 guarda con el proyecto y en los esquemas de ajustes y se aplica por igual al lienzo y a
 la exportación PDF, SVG y DXF. Línea de comandos / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
 diálogo fija qué extremo de una conexión es su origen ([Origen y
 destino](connections.md#origen-y-destino)).
+
+El mismo diálogo fija la **marca de los puntos de definición de conexión**: un rombo, un trazo corto, un punto o ninguna marca,
+solo los valores junto al hilo. Un punto que no muestra ningún valor siempre tiene marca, y también uno seleccionado, para que
+se pueda encontrar.
 
 Un hilo que termina en el punto de conexión de un dispositivo pertenece a ese punto: un
 hilo que pasa por encima del punto no está conectado allí (ninguna conexión en T, ningún
@@ -794,11 +1022,28 @@ con opciones de mayúsculas y de palabra completa, salta a los resultados y reem
 texto en los textos libres, los textos de función y las descripciones (las páginas
 liberadas se quedan como están). Comandos: `find`, `replace_text`.
 
+El texto se lee tal como está escrito, con comodines (`*` cualquier carácter salvo espacios,
+`?` uno de ellos: `M1*` encuentra `-M1` y `-M12`, no `-KM1`) o como una expresión regular, cuyo
+primer grupo es `$1` en el reemplazo. *Solo la página actual* y *En la estructura* (`=A1+L1`:
+dispositivos, bornes y cables según su identificador, el resto según su página) limitan la
+búsqueda y el reemplazo. Los potenciales y las macros colocadas se encuentran por su nombre.
+
+*Reemplazar los elegidos* reemplaza solo los resultados marcados en la lista; *Resultado
+siguiente* y *Resultado anterior* (`Ctrl+G`, `Ctrl+Shift+G`) recorren los resultados en sus
+páginas.
+
+*Búsquedas guardadas* guarda una búsqueda con todos sus ajustes bajo un nombre y la repite con
+un clic, en cada proyecto; las búsquedas se guardan en los ajustes del usuario.
+
+*Ir a* (*Inicio › Buscar*, también con un clic derecho en un dispositivo) lista todos los lugares
+del dispositivo seleccionado: sus funciones en las páginas y sus elementos en el diseño del
+armario, en la vista 2D y en la 3D. Un clic lleva allí. Comando: `list_placements`.
+
 ## Navegadores
 
 Páginas (opcionalmente agrupadas por estructura con las descripciones de la
 gestión de identificadores de estructura), dispositivos (seleccionar en la página,
-colocar más funciones, renombrar), conexiones (filtrar, mostrar, seleccionar, añadir una
+colocar más funciones, renombrar, seleccionar un artículo), conexiones (filtrar, mostrar, seleccionar, añadir una
 definición de conexión), cables (conductores en su orden con sus hilos, *Subir* / *Bajar*, definiciones de cable,
 dibujar una definición de cable), capas y la comprobación.
 La pestaña *No colocados* lista lo que los datos del proyecto tienen y el esquema no:
@@ -809,6 +1054,34 @@ definidos en el proyecto que ningún punto de conexión de potencial lleva todav
 arrastre uno a la página (o haga clic en él y después en la página) para colocarlo con
 identificador, dirección y designaciones. Comando:
 `list_unplaced`.
+
+La pestaña *Dispositivos* lista también los dispositivos sin símbolo, marcados con *(sin símbolo)*: los
+previstos de antemano y aquellos cuyos símbolos se eliminaron mientras sus datos quedaron.
+*Nuevo dispositivo…* (el botón de la pestaña y *Dispositivos › Dispositivos* de la cinta) los crea con identificador,
+artículo y descripción, uno o una serie cuyo último número se sigue contando (`-K08`, `-K09`, `-K10`). Su menú contextual
+coloca el dispositivo con el símbolo de su artículo, selecciona un artículo o elimina el dispositivo con
+sus datos. Comandos: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Quitar de la página* (menú contextual de un símbolo) conserva una función de un dispositivo en la
+pestaña *No colocados*, en *Conservadas con sus datos*: identificador, texto de función, puntos de
+conexión, propiedades e id quedan, y un clic o un arrastre vuelve a colocar la misma función. Los
+bornes, los pines de conector y los puntos de PLC quedan con su regletero, conector o tarjeta. Con varios símbolos seleccionados, todas sus funciones dejan la página en un paso; lo que no se puede
+conservar queda en ella, aún seleccionado; al apuntar al mensaje se ve por qué. Las propiedades de una función conservada se editan una vez colocada. Eliminar
+un símbolo sigue eliminando su función. Comandos: `unplace_function`, `place_unplaced_function`,
+`create_unplaced_function`, `delete_unplaced_function`.
+
+*Generar funciones…* (menú contextual de un dispositivo en la pestaña *Dispositivos*) crea funciones de un
+dispositivo según un patrón de numeración y las enumera antes. El patrón da los puntos de conexión de la
+primera función, `13, 14`, y un rango al final los continúa: `13, 14, 23-44` da cuatro contactos, `1-6`
+tres. Un punto de conexión que el dispositivo ya tiene, en una página o sin colocar, se rechaza, igual
+que unas designaciones que no se reparten exactamente. Las funciones están en la pestaña *No colocados*
+hasta que se colocan. Comando: `generate_functions`.
+
+*Colocar todas las funciones abiertas en secuencia* (menú contextual de un dispositivo) y *Colocar todos en
+secuencia* (en un dispositivo de la pestaña *No colocados*, también para los canales libres de una tarjeta
+de PLC) colocan una función con cada clic, con su identificador y sus designaciones; Esc lo termina y el
+resto queda sin colocar. Con *Colocar todas las funciones de un dispositivo* en el menú del Centro de
+inserción, un dispositivo colocado desde allí continúa con sus demás funciones.
 
 El comando `list_placements` enumera dónde aparece un dispositivo: sus símbolos en las
 páginas y sus elementos en el diseño del armario, cada uno con su tipo de representación

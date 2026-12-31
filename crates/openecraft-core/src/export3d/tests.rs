@@ -201,3 +201,22 @@ fn the_walls_of_a_room_are_told_apart() {
     roles.sort_unstable();
     assert_eq!(roles, ["ceiling", "wall 0", "wall 1", "wall 2", "wall 3"]);
 }
+
+#[test]
+fn chosen_enclosures_keep_their_places_and_start_at_the_origin() {
+    let mut prj = demo_project();
+    prj.layout.enclosures.truncate(1);
+    for name in ["+CAB2", "+CAB3"] {
+        let e = panel::new_enclosure(&mut prj, "", name);
+        prj.layout.enclosures.push(e);
+    }
+    panel::bay_right_of(&mut prj, 2, 1);
+    let all = scene(&prj);
+    let offsets = |only: &[usize]| chosen_sources(&prj, Some(only)).into_iter().map(|(i, es, _)| (i, es.offset)).collect::<Vec<_>>();
+    let moved = |i: usize, left: f32| (i, [all[i].offset[0] - left, all[i].offset[1], all[i].offset[2]]);
+    assert!(all[1].offset[0] > 0.0);
+    assert_eq!(offsets(&[1, 2]), [moved(1, all[1].offset[0]), moved(2, all[1].offset[0])]);
+    assert_eq!(offsets(&[0, 2]), [moved(0, 0.0), moved(2, 0.0)], "the gap of the one left out stays");
+    assert_eq!(chosen_sources(&prj, Some(&[2]))[0].1.solids, all[2].solids);
+    assert!(offsets(&[]).is_empty());
+}

@@ -2,6 +2,7 @@
 (any)	(bármely)
 (missing main function)	(hiányzik a főfunkció)
 (no part)	(nincs alkatrész)
+(part not in project – synchronize parts)	(a cikk nincs a projektben – szinkronizálja a cikkeket)
 // branch not to scale	// az elágazás nem méretarányos
 1 · First circuit: push buttons and lamps	1 · Első áramkör: nyomógombok és jelzőlámpák
 10 · Pump room	10 · Szivattyúhelyiség
@@ -26,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Sorolt kapcsolószekrények
 9 · Electrical room	9 · Villamos helyiség
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	A PDF/A dokumentum sem jelszót, sem csak olvasható kimenetet nem enged
 A blind is lowered by 0 to 1 of its window	Az árnyékoló az ablakának 0–1 részéig van leengedve
 A checkpoint needs a name	Az ellenőrzőpontnak nevet kell adni
 A column of a view has only a header, a format and a width	Egy nézet oszlopának csak fejléce, formátuma és szélessége van
@@ -45,6 +47,7 @@ A luminaire turns in steps of 90°	A lámpatest 90°-os lépésekben forog
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Egyesítés, rebase vagy cherry-pick van folyamatban: előbb szakítsa meg (git merge --abort, git rebase --abort vagy git cherry-pick --abort), majd futtassa a resolve_client_clash parancsot
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
+A new row needs a value in the column {}	Az új sorhoz érték kell a(z) {} oszlopban
 A page named {} already exists	Már létezik {} nevű oldal
 A page needs a name	Az oldalnak nevet kell adni
 A pair the current passes through joins connection point {} to itself	Egy pár, amelyen át az áram folyik, a(z) {} csatlakozási pontot önmagával köti össze
@@ -56,6 +59,7 @@ A reflectance lies between 0 and 1	A reflexiós tényező 0 és 1 között van
 A region cannot belong to a model option	Egy tartomány nem tartozhat modellopcióhoz
 A region has at most {} corners	Egy tartománynak legfeljebb {} sarka lehet
 A region needs at least 3 corners	Egy tartománynak legalább 3 sarok kell
+A report scheme needs a report	A kimutatássémához kimutatás kell
 A room goes before or after another room	Egy helyiség csak egy másik helyiség elé vagy mögé kerülhet
 A room needs at least four walls	Egy helyiségnek legalább négy fal kell
 A save of the project was stopped: open the project once, which finishes it	A projekt mentése megszakadt: nyissa meg egyszer a projektet, ez befejezi
@@ -118,6 +122,7 @@ Align top	Igazítás felülre
 All aspects (with product)	Minden aspektus (termékkel)
 All devices of page {} are in the schematic already	A(z) {} oldal összes készüléke már szerepel a kapcsolási rajzon
 All symbols of the library instead of those the project uses	A könyvtár összes szimbóluma a projekt által használtak helyett
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Akkor is, ha a hivatkozott fájlok nincsenek összegyűjtve a projektben: ezek kimaradnak (alapértelmezés: az exportálás elutasítva)
 Ammeter	Árammérő
 Ammeter, reactive current	Árammérő, meddő áram
 Ampere	Amper
@@ -128,6 +133,7 @@ An address expected instead of {}	{} helyett cím várható
 An enclosure or panel item shows a tag other than the name of its device	Egy szekrény vagy elrendezési elem a készüléke nevétől eltérő azonosítót mutat
 An escape route has at least two points	A menekülési útvonalnak legalább két pontja van
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	A menekülési útvonal {}–{} mm széles; a szélesebb nyílt terület vagy több útvonal
+An export profile cannot keep a password: everyone who opens the project could read it	Az exportprofil nem őrizhet jelszót: bárki elolvashatná, aki megnyitja a projektet
 An observer has to stand in the floor plan of {}	A megfigyelőnek a(z) {} alaprajzán kell állnia
 An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
 Analog input module	Analóg bemeneti modul
@@ -198,6 +204,7 @@ Bonding conductor {} refers to the unknown bonding point {}	A(z) {} potenciálki
 Bonding conductor {} – {} has no cross-section	A(z) {} – {} potenciálkiegyenlítő vezetőnek nincs keresztmetszete
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	A(z) {} – {} potenciálkiegyenlítő vezető {} mm², legalább {} mm² szükséges
 Bonding {}	Potenciálkiegyenlítés {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Könyvjelzők az oldalfa szerint (structure, alapértelmezés) vagy oldaltípusonként csoportban (page_type)
 Both ends	Mindkét vég
 Bounce time	Pergési idő
 Brake (electromagnetic)	Fék (elektromágneses)
@@ -213,11 +220,11 @@ Bridge rectifier block	Hídegyenirányító (blokk)
 Bridge rectifier, form B	Hídegyenirányító, B forma
 Bridge rectifier, form C	Hídegyenirányító, C forma
 Bridge rectifier, form D	Hídegyenirányító, D forma
+Brought forward	Áthozat
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	A lapok alaprajzainak felépítése épületként, szintekkel és helyiségekkel a szerelési térben, ajtóikkal és készülékeikkel; az ilyen lap a szintje telepítési terv oldala lesz
 Building (levels and rooms as locations)	Épület (szintek és helyiségek mint szerelési helyek)
 Building 1	1. épület
 Buildings, levels and shafts	Épületek, szintek és aknák
-Bundle	Köteg
 Bundle list	Kötegek listája
 Bundle {}	Köteg {}
 Bundle Ø {} mm	Köteg-Ø {} mm
@@ -233,6 +240,7 @@ Buzzer	Zümmer
 Buzzer BZ (JIS)	Zümmer BZ (JIS)
 By cross-section (thickest first)	Keresztmetszet szerint (először a legvastagabb)
 By device	Készülék szerint
+By device tag	Készülékjelölés szerint
 By position (top left first)	Pozíció szerint (először bal felül)
 By wire number	Vezetékszám szerint
 CH (Switzerland)	CH (Svájc)
@@ -281,6 +289,7 @@ Capacitive sensor, 2-wire	Kapacitív érzékelő, 2 vezetékes
 Capacitive sensor, 3-wire	Kapacitív érzékelő, 3 vezetékes
 Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizált
+Carried forward	Átvitel
 Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
@@ -349,8 +358,11 @@ Colour of highlighted objects	A kiemelt objektumok színe
 Colour of new objects being placed	Az elhelyezés alatt álló új objektumok színe
 Colour of selected objects	A kijelölt objektumok színe
 Column Segment is missing	Hiányzik a Segment oszlop
+Column by column	Oszlopról oszlopra
 Column of the main function	A fő funkció oszlopa
 Column {} cannot be changed	A(z) {} oszlop nem módosítható
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Oszlopok sorrendben, ; jellel elválasztva, név vagy tulajdonságkulcs szerint, mindegyik saját fejléccel az = után (alapértelmezés: minden oszlop)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Csak tájékoztató oszlopok, ; jellel elválasztva: a fájlbeli módosításuk nem érvényesül
 Commercial kitchen	Közületi konyha
 Commissioning date	Üzembe helyezés dátuma
 Communication	Kommunikáció
@@ -371,12 +383,14 @@ Conduit	Védőcső
 Connected	Foglalt
 Connection definition point on page {} is not on a wire	A(z) {}. oldalon lévő összeköttetés-definíciós pont nincs vezetéken
 Connection list	Összeköttetéslista
+Connection path	Kapcsolati út
 Connection point descriptions	Csatlakozási pontok leírásai
 Connection point {} is in more than one pair the current passes through	A(z) {} csatlakozási pont egynél több olyan párban szerepel, amelyen át az áram folyik
 Connection point {} is not on the {} mm grid.	A(z) {} csatlakozási pont nincs a(z) {} mm-es rácson.
 Connection point {} lies on another one.	A(z) {} csatlakozási pont egy másikon fekszik.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	A(z) {}. lapon lévő kapcsolati szimbólum hurokban vezetékezi a kapcsolatát: a kapcsolat szimbólumai több vezetéket adnak neki, mint amennyire a készülékeinek szüksége van
 Connection symbols	Kapcsolati szimbólumok
+Connection tracking	Kapcsolatok követése
 Connection type	Csatlakozás típusa
 Connection {}	{} összeköttetés
 Connection {} has contradicting connection definition points	A(z) {} összeköttetésnek ellentmondó összeköttetés-definíciós pontjai vannak
@@ -592,11 +606,13 @@ Door leaf {} (front view)	Ajtószárny {} (elölnézet)
 Double socket outlet with PE	Kettős dugaszolóaljzat védőérintkezővel
 Downstream	Utána kapcsolt
 Downward shift of the connection point designations	A csatlakozásmegnevezések eltolása lefelé
+Downwards	Lefelé
 Drag chain	Energialánc
 Drawing number	Rajzszám
-Drill	Fúró
+Drawn	Rajzolt
 Drilling	Fúrás
 Drilling and milling centre	Fúró-maró megmunkálóközpont
+Drilling data	Fúrási adatok
 Drive type	Hajtás típusa
 Driven by	Meghajtja
 Driven machine	Hajtott gép
@@ -660,7 +676,6 @@ Enclosures and panel items bound to the device of their tag	Szekrények és elre
 Encoder	Jeladó
 End bracket	Végbak
 End customer	Végügyfél
-End mill	Ujjmaró
 End of a suite, free-standing	Sor vége, szabadon álló
 End of a suite, wall mounted	Sor vége, falra szerelt
 End plate	Zárófedél
@@ -690,6 +705,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Menekülési útvonal {}: {} lx a középső sávjának legsötétebb pontján biztonsági üzemben, előírt {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Menekülési útvonal {}: {} m-e a szintje helyiségein kívül vagy bútorban fekszik, és nincs kiszámítva
 Estimated	Becsült
+Every label this often (default: as the scheme says)	Minden címke ennyiszer (alapértelmezés: a séma szerint)
 Every page and all data of the project	A projekt minden oldala és minden adata
 Every page but the report pages; the report blocks stay to generate them again	Minden oldal a kimutatásoldalak kivételével; a kimutatásblokkok megmaradnak, hogy újra elő lehessen állítani őket
 Excel workbook	Excel-munkafüzet
@@ -711,6 +727,7 @@ Fail-safe	Hibabiztos
 Fan 1-phase	Ventilátor, egyfázisú
 Fan 3-phase	Ventilátor, háromfázisú
 Fan 3-phase, 6 terminals	Ventilátor, háromfázisú, 6 csatlakozós
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Gyors webes megjelenítés: a megjelenítő a webkiszolgálón lévő PDF oldalait a teljes fájl előzetes betöltése nélkül mutatja
 Feeder 1	1. leágazás
 Feeder 2	2. leágazás
 Ferrule	Érvéghüvely
@@ -762,7 +779,6 @@ Flow switch NO (NFPA)	Áramláskapcsoló, záróérintkező (NFPA)
 Fluid	Fluid
 Fluid component	Fluidkomponens
 Fluid port connected to an electrical connection point: {}	Fluidcsatlakozás elektromos csatlakozási ponttal összekötve: {}
-Fluid power	Fluidtechnika
 Fluid power (ISO 1219)	Fluidtechnika (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Folyadék- és gáztechnika és villamosság egy projektben: pneumatikus kapcsolás tápegységgel, szelepszigettel, 5/2-es szelepekkel, fojtó-visszacsapó szelepekkel és hengerekkel; a mágnestekercsek és a helyzetkapcsolók a szelepekhez és hengerekhez kapcsolódnak.
 Fluid power and process	Fluidtechnika és folyamattechnika
@@ -774,11 +790,13 @@ Foot switch NO	Lábkapcsoló, záróérintkező
 Foot switch NO (NFPA)	Lábkapcsoló, záróérintkező (NFPA)
 Force	Erő
 Fork terminal	Villás saru
+Form of the report {}: nothing fills in the placeholder {}	A jelentés űrlapja {}: semmi sem tölti ki a helyőrzőt: {}
+Form of the report {}: the report has no column {}	A jelentés űrlapja {}: a jelentésnek nincs ilyen oszlopa: {}
 Form {}	{} forma
 Format (placeholders)	Formátum (helyőrzők)
+Forms documentation	Űrlapdokumentáció
 Foundation earth electrode	Alapföldelő
 Frame size	Építési méret
-Free	Szabad
 Free air (mm)	Szabad vezetés (mm)
 Free run	Szabad fektetés
 FreeCAD panel layout (macro, .FCStd)	FreeCAD szekrényelrendezés (makró, .FCStd)
@@ -799,7 +817,6 @@ Function of the page	Az oldal funkciója
 Function text shown	Megjelenített funkciószöveg
 Function, installation site and location	Funkció, telepítési hely és szerelési hely
 Functional assignment	Funkcionális hozzárendelés
-Functional assignment (==)	Funkcionális hozzárendelés (==)
 Functional bonding	Funkcionális potenciálkiegyenlítés
 Furniture is at least 10 mm wide, deep and high	A bútor legalább 10 mm széles, mély és magas
 Furniture stands between the floor and the ceiling at {} mm	A bútor a padló és a mennyezet között áll, {} mm magasságban
@@ -891,6 +908,7 @@ Heating element three-phase	Háromfázisú fűtőelem
 Heating, ventilation and air conditioning	Fűtés, szellőzés és légkondicionálás
 Height of the room	A helyiség magassága
 Hertz	Hertz
+Hexagon	Hatszög
 Hide the axis triad of the 3D view	A 3D nézet tengelykeresztjének elrejtése
 High-risk task area	Fokozott veszélyű látási feladat területe
 Higher-level product (-)	Felettes termék (-)
@@ -996,7 +1014,6 @@ Installation devices	Installációs készülékek
 Installation method	Fektetési mód
 Installation of {}	{} szerelése
 Installation plan (IEC 60617-11)	Installációs terv (IEC 60617-11)
-Installation site (++)	Telepítési hely (++)
 Installation site and location	Telepítési hely és szerelési hely
 Installation site of the page	Az oldal telepítési helye
 Installation switch	Installációs kapcsoló
@@ -1070,6 +1087,8 @@ Kilowatt-hour	Kilowattóra
 Kitchen	Konyha
 L = {}	L = {}
 LED	LED
+Label schemes of the mounting layouts	Szerelési rajzok címkesémái
+Labeling file of a scheme (text or XML)	Egy séma feliratfájlja (szöveg vagy XML)
 Labeling scheme (default: the scheme selected in the project)	Feliratozási séma (alapértelmezés: a projektben kiválasztott séma)
 Labeling scheme {} comes from standard {}, further down the list than {}	A(z) {} feliratozási séma a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Labeling schemes	Feliratozási sémák
@@ -1079,7 +1098,6 @@ Larger than 20 MB	Nagyobb, mint 20 MB
 Last column of the page	Az oldal utolsó oszlopa
 Last edited by	Utoljára szerkesztette
 Last inspection	Utolsó felülvizsgálat
-Last revision	Utolsó revízió
 Latching	Reteszelő
 Latitude is within ±90° and longitude within ±180°	A szélesség ±90°, a hosszúság ±180° között van
 Layout {}	Elrendezés {}
@@ -1091,7 +1109,6 @@ Left door leaf	Bal ajtószárny
 Left door leaf (front view)	Bal ajtószárny (elölnézet)
 Left side panel	Bal oldalfal
 Legend plate text	Jelölőtábla szövege
-Length (m)	Hossz (m)
 Length (mm)	Hossz (mm)
 Length known (not calculated)	Hossz ismert (nem számított)
 Letter codes of the device tags	A készülékazonosítók betűkódjai
@@ -1114,6 +1131,7 @@ Limit switch NO (NFPA)	Végálláskapcsoló, záróérintkező (NFPA)
 Line reactor	Hálózati fojtó
 Linear motor 3-phase	Lineáris motor, háromfázisú
 Lines of the type {} are drawn dashed.	A(z) {} típusú vonalak szaggatottan jelennek meg.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	A projektben nem összegyűjtött hivatkozott fájlok: {}. Előbb gyűjtse össze őket, vagy exportáljon nélkülük (skip_missing)
 List of values	Értékek listája
 Lists of devices outside the pages bound to the device of their tag	Az oldalakon kívüli készüléklisták az azonosítójuk készülékéhez kötve
 Literal braces	Kapcsos zárójelek (szó szerint)
@@ -1181,11 +1199,13 @@ Maker's enclosure models	A gyártó szekrénymodelljei
 Manage project access	Projekthozzáférés kezelése
 Manifold	Elosztóblokk
 Manual	Kézikönyv
+Manual cross reference	Kézi kereszthivatkozás
 Manual switch NC	Kézi kapcsoló, nyitóérintkező
 Manual switch NC, latching	Kézi kapcsoló, nyitóérintkező, reteszelő
 Manual switch NO	Kézi kapcsoló, záróérintkező
 Manual switch NO, latching	Kézi kapcsoló, záróérintkező, reteszelő
 Manufacturer's table	Gyártói táblázat
+Manufacturers and suppliers	Gyártók és szállítók
 Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
 Marker {}	{}. felirat
 Marking (CSV)	Feliratozás (CSV)
@@ -1239,7 +1259,6 @@ Minimum height of the texts on the pages	Az oldalak szövegeinek legkisebb magas
 Minimum operating temperature	Minimális üzemi hőmérséklet
 Minute	Perc
 Mirror contacts	Tükörérintkezők
-Mirrored	Tükrözött
 Mission time	Használati idő
 Moisture	Nedvesség
 Moment of inertia	Tehetetlenségi nyomaték
@@ -1320,6 +1339,7 @@ NO contact, on-delay KT (GOST)	Záróérintkező, meghúzáskésleltetett KT (GO
 NO contact, on-delay TLR (JIS)	Záróérintkező, meghúzáskésleltetett TLR (JIS)
 NO contact, timed closing (NFPA)	Záróérintkező, késleltetett zárás (NFPA)
 Nailboard {}	Szögestábla: {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Minden fájl neve a szövegmezők helyőrzőivel, / a mappák között, pl. {page.function}/{page.name} {page.description}; {prop:…} az oldal vagy a projekt bármely tulajdonságához (alapértelmezés: az oldal teljes neve)
 Name written as creator and editor	Létrehozóként és szerkesztőként írt név
 Names building level {}, which the files do not have	A fájlokban nem szereplő {} szintre hivatkozik
 Names enclosure {}, which the files do not have	A fájlokban nem szereplő {} szekrényre hivatkozik
@@ -1339,6 +1359,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	A nullavezetőknek v
 New own item of the visual inspection	A szemrevételezés új saját pontja
 No blind is \"{}\": {}	Nincs ilyen árnyékoló: \"{}\": {}
 No client number is left for this working copy	Ennek a munkapéldánynak nem maradt szabad kliensszám
+No column of the file belongs to the table: read a file written with a scheme with that scheme	A fájl egyik oszlopa sem tartozik a táblázathoz: a sémával írt fájlt azzal a sémával olvassa be
 No connection between {} and {}	Nincs kapcsolat {} és {} között
 No devices to add to the single-line diagram	Nincs az egyvonalas rajzhoz hozzáadandó készülék
 No document embedded - choose a file in the page properties	Nincs beágyazott dokumentum – válasszon fájlt az oldaltulajdonságokban
@@ -1422,7 +1443,6 @@ Number of auxiliary functions	Segédfunkciók száma
 Number of changeover contacts	Váltóérintkezők száma
 Number of columns of the plot frame	A rajzkeret oszlopainak száma
 Number of cores	Erek száma
-Number of devices	Készülékek száma
 Number of functions	Funkciók száma
 Number of motor poles	Motor pólusszáma
 Number of pages	Oldalak száma
@@ -1440,6 +1460,7 @@ Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektumok csak kapcsolási rajz, áttekintő vagy grafikus oldalra másolhatók; a(z) {} oldal egyik sem ezek közül
 Observer {}	Megfigyelő {}
+Octagon	Nyolcszög
 Office	Iroda
 Ohm	Ohm
 Ohmmeter	Ellenállásmérő
@@ -1476,7 +1497,6 @@ Optocoupler	Optocsatoló
 Order numbers	Rendelési számok
 Order status	Rendelés állapota
 Ordered	Megrendelve
-Other aspect (#)	Egyéb aspektus (#)
 Other bus device	Egyéb buszrésztvevő
 Other module	Egyéb modul
 Other properties	Egyéb tulajdonságok
@@ -1522,6 +1542,7 @@ PCT loop {}: devices not in the schematic yet: {}	{} PCT-kör: még nem a kapcso
 PCT loops	PCT-körök
 PDF document	PDF-dokumentum
 PDF document (bookmarks, linked cross references)	PDF-dokumentum (könyvjelzők, csatolt kereszthivatkozások)
+PDF document with its linked documents (ZIP)	PDF-dokumentum a hivatkozott dokumentumokkal (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-dokumentumok és metaadatok (JSON)
 PE	PE
@@ -1560,13 +1581,13 @@ PV strings	PV-stringek
 Page / column (3.4.1)	Oldal / oszlop (3.4.1)
 Page designation	Oldaljelölés
 Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
-Page name	Oldalnév
 Page number	Oldalszám
 Page numbers used more than once	Többször használt oldalszámok
 Page order	Oldalsorrend
 Page property of the property database (by key)	Oldal tulajdonsága a tulajdonság-adatbázisból (kulcs alapján)
 Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
 Page types	Oldaltípusok
+Page {} already exists	A(z) {} oldal már létezik
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
 Page {} is locked	A(z) {} oldal zárolva van
 Page {} is no schematic, overview or graphics page: it takes no objects	A(z) {} oldal nem kapcsolási rajz, áttekintő vagy grafikai oldal: nem fogad objektumokat
@@ -1579,6 +1600,7 @@ Page {}: its enclosure no longer exists	{}. oldal: a szekrénye már nem létezi
 Page {}: mounting layout pages stay in the main project	{} oldal: a szerelési terv oldalai a főprojektben maradnak
 Page {}: pages of the panel layout and of buildings stay in their project	{} oldal: a szekrényelrendezés és az épületek oldalai a saját projektjükben maradnak
 Page {}: unknown symbol {}	{} oldal: ismeretlen szimbólum: {}
+Pages as PDF documents (ZIP)	Oldalak PDF-dokumentumként (ZIP)
 Pages of subproject {} cannot be taken out again	A(z) {} alprojekt oldalai nem emelhetők ki újra
 Panel 1	1. kapcsolószekrény
 Panel 2	2. kapcsolószekrény
@@ -1607,12 +1629,14 @@ Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-
 Partial	Részleges
 Partition {}	Válaszfal {}
 Partly cloudy sky	Részben felhős ég
+Parts list (per device)	Cikklista (készülékenként)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	A melegedés igazolásához az alkatrészeknek veszteségi teljesítmény adatokra van szükségük (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Impulzus-záróérintkező, mindkét irányban
 Passing NO contact, on actuation	Impulzus-záróérintkező, működtetéskor
 Passing NO contact, on release	Impulzus-záróérintkező, elengedéskor
 Passive components	Passzív alkatelemek
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Jelszó, amelyet az olvasóprogram a PDF megnyitása előtt kér, az angol billentyűzet betűiből, számjegyeiből és jeleiből; a fájl AES-256 titkosítású (pdfa mellett nem)
 Performance level (PL)	Teljesítményszint (PL)
 Permitted (s)	Megengedett (s)
 Phase (L)	Fázisvezető (L)
@@ -1635,9 +1659,12 @@ Pin side	Tűoldal
 Pin side (male)	Tüske oldal (apa)
 Pin terminal	Csapos saru
 Pin {} of plug {} has only the other side	A(z) {} érintkezőtűnek a(z) {} csatlakozódugón csak a másik oldala van meg
+Pins	Érintkezők
 Pipe	Csővezeték
 Piston diameter	Dugattyúátmérő
 Piston rod diameter	Dugattyúrúd-átmérő
+Placed macros	Elhelyezett makrók
+Placeholders and columns of the forms	Az űrlapok helyőrzői és oszlopai
 Planned	Tervezett
 Plant	Létesítmény
 Plant number	Létesítményszám
@@ -1646,12 +1673,15 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Műanyag
 Plastic enclosure	Műanyag szekrény
 Plate {}	Lap {}
+Plot frame documentation	Rajzkeret-dokumentáció
 Plot frame of the page	Az oldal rajzkerete
 Plot frame {} comes from standard {}, further down the list than {}	A(z) {} rajzkeret a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
+Plot frame {}: nothing fills in the placeholder {}	Rajzkeret {}: semmi sem tölti ki a helyőrzőt: {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Csatlakozók az alkatrészeikkel: egy érzékelő M12-n és egy szelep M8-on, egy ventilátor és termosztátja GX16 és GX12 csatlakozókon, egy berregő D-sub 9-en és egy kezelőpanel szalagkábelen két IDC aljzat között; a csatlakozók ablaka minden csatlakozó lábkiosztását mutatja a csatlakozó felületein a vezetékek és erek színeivel.
 Plug data of {} without pins	{} csatlakozódugó-adatai érintkezőtűk nélkül
 Plug female socket	Csatlakozódugó-hüvely
 Plug male pin	Csatlakozódugó-tű
+Plug overview	Csatlakozódugó-áttekintés
 Plug pin and socket	Csatlakozódugó tűvel és hüvellyel
 Plug pin {}	{}. csatlakozódugó-érintkező
 Plug pins	Csatlakozódugó-érintkezők
@@ -1746,11 +1776,14 @@ Program default	Program alapértéke
 Project description	Projektleírás
 Project description on one line	Projektleírás egy sorban
 Project number	Projektszám
+Project options overview	Projektopciók áttekintése
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projekttulajdonságok, beállítások, űrlapok, szimbólumok és alkatrészek; egy üres oldal, készülékek és kábelek nélkül
 Project property of the property database (by key)	Projekt tulajdonsága a tulajdonság-adatbázisból (kulcs alapján)
 Project revision	Projektrevízió
 Project symbols	Projektszimbólumok
 Proof test interval	Ellenőrző vizsgálat időköze
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egy eszköz tulajdonságai az oldalán sorrendben, ; jellel elválasztva, név vagy tulajdonságkulcs szerint, mindegyik saját névvel az = után, pl. device.description=Cél (alapértelmezés: az eszköznél megadottak)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Minden cikk tulajdonságai egy eszköz oldalán (mint a device_properties), pl. part.manufacturer; part.price (alapértelmezés: a műszaki adatok, árak és szállítók nélkül)
 Prospective short-circuit current	Várható zárlati áram
 Protection against electric shock: the measures and their components	Áramütés elleni védelem: az intézkedések és elemeik
 Protection class	Érintésvédelmi osztály
@@ -1822,7 +1855,6 @@ Rated speed	Névleges fordulatszám
 Rated torque	Névleges nyomaték
 Reached	Elérve
 Reception	Recepció
-Rectangular punch	Négyszögletes lyukasztó
 Rectifier	Egyenirányító
 Rectifier / inverter AC/DC, bidirectional	Egyenirányító / inverter AC/DC, kétirányú
 Redline	Redline
@@ -1863,11 +1895,13 @@ Replacement part number	Helyettesítő cikkszám
 Replacement table {} comes from standard {}, further down the list than {}	A(z) {} helyettesítési táblázat a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Replacement tables	Helyettesítési táblázatok
 Report block {} stays out of date: {}	A(z) {} kimutatásblokk elavult marad: {}
+Report definition	Kimutatás-definíció
 Report definition {} comes from standard {}, further down the list than {}	A(z) {} kimutatásdefiníció a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Report definitions	Jelentésdefiníciók
 Report form	Kimutatás-űrlap
 Report kind	Kimutatás fajtája
 Report pages	Kimutatásoldalak
+Report scheme	Kimutatásséma
 Report scheme {} comes from standard {}, further down the list than {}	A(z) {} kimutatásséma a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Report schemes	Jelentéssémák
 Report {} is not available: the plugin that provides it is not loaded	A(z) {} kimutatás nem érhető el: az azt biztosító bővítmény nincs betöltve
@@ -1932,14 +1966,13 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Helyiségek és lámpatestek DIALuxhoz és Reluxhoz (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Helyiségek és lámpatestek DIALuxhoz és Reluxhoz (STF)
 Rooms without a level	Szint nélküli helyiségek
-Rotation	Elforgatás
-Round punch	Kerek lyukasztó
 Route {}	Nyomvonal {}
 Route {} has no control point {}	A(z) {} nyomvonalnak nincs {}. támpontja
 Routing list (3D)	Nyomvonallista (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	{}. nyomvonalvezetési szabály: semmi, amire vonatkozik, nem halad át azon a zsanéron, ahol ez van: {}. A(z) {}. lépés kimarad
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	{}. nyomvonalvezetési szabály: a(z) {}. lépés kábelcsatornája, fektetési útja vagy ajtóátvezetése már nem létezik, a lépés kimarad
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	{}. nyomvonalvezetési szabály: a(z) {} vezeték nem halad át azon a zsanéron, ahol ez van: {}. A(z) {}. lépés kimarad
+Row by row	Sorról sorra
 Row {} not found	A(z) {} sor nem található
 Row {}: no job	{}. sor: nincs megbízás
 Row {}: unknown status {}	{}. sor: ismeretlen állapot: {}
@@ -1984,10 +2017,13 @@ Scenario	Forgatókönyv
 Scenario step	Forgatókönyv lépése
 Schematic (multi-line)	Kapcsolási rajz (többvonalas)
 Schematic A4 portrait	Kapcsolási rajz, A4 álló
+Scheme {} of the report {}: nothing fills in the placeholder {}	Séma {}, jelentés {}: semmi sem tölti ki a helyőrzőt: {}
+Scheme {} of the report {}: the report has no column {}	Séma {}, jelentés {}: a jelentésnek nincs ilyen oszlopa: {}
 Screen fabric, 5 % open	Screen szövet, 5 % nyitott
 Second	Másodperc
 Second end only	Csak a második vég
 Secondary voltage	Szekunder feszültség
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Az eszközök oldalainak szakaszai sorrendben, vesszővel elválasztva: properties, parts, placements (alapértelmezés: mind)
 Segment definitions	Szegmensdefiníciók
 Segregation: {} run together with power conductors over {} mm	Elkülönítés: {} {} mm hosszon erősáramú vezetőkkel együtt halad
 Selective up to (A)	Szelektív eddig (A)
@@ -2023,6 +2059,7 @@ Semiconductor contactor 3-pole	Félvezetős mágneskapcsoló, 3 pólusú
 Sending stopped and the master library was changed: {} cannot be written ({})	A küldés leállt, és a törzskönyvtár megváltozott: {} nem írható ({})
 Sensing distance	Kapcsolási távolság
 Sensing principle	Érzékelési elv
+Sensor	Érzékelő
 Sensor and measurement	Érzékelés és mérés
 Sensor, measuring transducer	Érzékelő, mérőátalakító
 Sensors	Érzékelők
@@ -2129,6 +2166,7 @@ Square metre	Négyzetméter
 Square millimetre	Négyzetmilliméter
 Stainless steel	Rozsdamentes acél
 Stainless steel V4A	Rozsdamentes acél V4A
+Stamp: nothing fills in the placeholder {}	Bélyegző: semmi sem tölti ki a helyőrzőt: {}
 Star	Csillag
 Star contactor	Csillag mágneskapcsoló
 Star time	Csillagkapcsolási idő
@@ -2148,6 +2186,7 @@ Station {} is not connected to bus {}	A(z) {} állomás nincs csatlakoztatva a(z
 Station {}: bus system {} does not exist	{} állomás: a(z) {} buszrendszer nem létezik
 Steam	Gőz
 Steel, hot-dip galvanised	Tűzihorganyzott acél
+Step no.	Lépés sz.
 Stock	Készlet
 Stock length (mm)	Szálhossz (mm)
 Stop category	Leállítási kategória
@@ -2174,7 +2213,6 @@ Structure identifiers	Struktúraazonosítók
 Structure overview	Struktúraáttekintés
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	A 2009-es kiadás alosztályai: -KF1 relé, -QA1 mágneskapcsoló, -SF1 nyomógomb
 Subgroup	Alcsoport
-Subnet mask	Alhálózati maszk
 Subproject {} is already out	A(z) {} alprojekt már ki van emelve
 Subproject {} is being edited outside (since {})	A(z) {} alprojektet külsőleg szerkesztik ({} óta)
 Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	A(z) {} alprojekt az ütköző kliensszám azonosítóival van kivéve: előbb illessze vissza, majd oldja fel az ütközést
@@ -2223,6 +2261,7 @@ Switches, pushbuttons	Kapcsolók, nyomógombok
 Switchgear assembly {}	{}. kapcsolóberendezés
 Switching frequency	Kapcsolási gyakoriság
 Switching output	Kapcsolókimenet
+Symbol overview	Szimbólumáttekintés
 Symbol {} belongs to no device: it is no placement of a function	A(z) {} szimbólum nem tartozik készülékhez: nem egy funkció elhelyezése
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	A(z) {} szimbólumnak a(z) {} szabványban más a funkciója, mint a programmal szállítottnak, amelyet helyettesít: oldalainak hálózatai eltérhetnek
 Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	A(z) {} szimbólumnak a(z) {} szabványban más csatlakozási pontjai vannak, mint a programmal szállítottnak, amelyet helyettesít: a vezetékek talán már nem érik el
@@ -2231,11 +2270,12 @@ Symbols as single lines and texts instead of blocks with their device tags and c
 Symbols {} and {} have the same item number {}	A(z) {} és {} szimbólumnak azonos a tételszáma: {}
 Syntax error in the formula at {}	Szintaktikai hiba a képletben itt: {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A(z) {}. lapon lévő T-elem nem illik a vezetékeihez: egy vezeték kell az irányában, kettő keresztben, és nem lehet ott csatlakozási pont
+Table to edit in a spreadsheet (CSV), columns by a scheme	Táblázatkezelőben szerkeszthető táblázat (CSV), oszlopok séma szerint
+Table to edit in a spreadsheet (Excel), columns by a scheme	Táblázatkezelőben szerkeszthető táblázat (Excel), oszlopok séma szerint
 Tabloid landscape	Tabloid fekvő
 Tachometer	Fordulatszámmérő
 Tank	Tartály
 Tanks	Tartályok
-Tap	Menetfúró
 Tapped hole	Menetes furat
 Task area {}	Látási feladat területe {}
 Task areas	Látási feladatok területei
@@ -2270,6 +2310,7 @@ Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
 Tessellation quality of imported 3D models	Importált 3D-modellek tesszellációs minősége
 Text file	Szövegfájl
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Minden oldal könyvjelzőjének szövege a szövegmezők helyőrzőivel, pl. {sheet} {page.description}; {prop:…} az oldal vagy a projekt bármely tulajdonságához (alapértelmezés: az oldal teljes neve és a leírás)
 Text sizes are heights of the capitals (ISO 3098)	A szövegméretek a nagybetűk magasságai (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	További elhelyezések szövegei elvetve, mert a funkcióiknak más szövegük van: {}
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
@@ -2279,6 +2320,7 @@ The DXF file is incomplete: its end is missing	A DXF-fájl hiányos: a vége hi�
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	A FreeCAD-dokumentum nem tartalmaz OpenECraft-készülékeket (OEC_Tag tulajdonságú objektumokat)
 The ID {} ({}) is used more than once	A(z) {} ({}) azonosítót többször használják
 The KiCad symbol library has no symbols	A KiCad szimbólumkönyvtár nem tartalmaz szimbólumokat
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	A PDF olvasható, nyomtatható és másolható, de nem módosítható és nem látható el megjegyzéssel; az olvasóprogramok betartják ezt a szabályt, nem zár (pdfa mellett nem)
 The PDF has no pages that can be read	A PDF-ben nincsenek olvasható oldalak
 The PLC has no input or output {}	A PLC-nek nincs {} bemenete vagy kimenete
 The SolidCraft design has no bodies	A SolidCraft-tervben nincsenek testek
@@ -2296,12 +2338,14 @@ The board has no outline on the layer Edge.Cuts	A NYÁK-nak nincs körvonala az 
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	A szekrénysor a helyiségében: L alakú alaprajz, belső fal, ajtó és ablak, a szekrénysor a helyén, egy sín dugaszolóaljzattal a falon, falra szerelt vészvilágító lámpa és kábeltálca a mennyezet alatt.
 The cable of {} needs at least {} cores	A(z) {} kábelének legalább {} érre van szüksége
 The change would change what {} stands for in another element	A módosítás megváltoztatná, mit jelent {} egy másik elemben
+The character set {} does not have: {}	A(z) {} karakterkészletben nincs: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	A választott ellenőrzési séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The codes set class by class for this project; a project template passes them on	Az ehhez a projekthez osztályonként megadott kódok; a projektsablon továbbadja őket
 The comment does not end	A megjegyzés nincs lezárva
 The comparison scheme {} has more than one rule for the kind {}	A(z) {} összehasonlítási sémának egynél több szabálya van ehhez a fajtához: {}
 The comparison scheme {} has no usable matching key for the kind {}	A(z) {} összehasonlítási sémának nincs használható párosítási kulcsa ehhez a fajtához: {}
 The computer ID does not belong to project {}	A számítógép azonosítója nem tartozik a(z) {} projekthez
+The condition of the report block {} fails: {}	A(z) {} kimutatásblokk feltétele hibás: {}
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
 The connection point at {} has no name.	A(z) {} helyen lévő csatlakozási pontnak nincs neve.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	A szállítószalag az első kiadás után: kiadott és zárolt revízió, az azóta jelölt változások, ellenőrzési megjegyzések piros jelölésekkel, egy módosítási kérelem, a B revízió a jóváhagyási folyamatban és egy összehasonlítási alapállapot.
@@ -2310,6 +2354,7 @@ The coordinates of the reference point {} are not valid	A(z) {} referenciapont k
 The corners of the plot boundary must be numbers	A telekhatár sarkainak számoknak kell lenniük
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	A telek nappali fénye egy időpontra van állítva, és a vonatkoztatási pontjának nincs szélessége és hosszúsága: a nap nem helyezhető el
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	A bemutató projekt: PLC be- és kimenetek, a szekrény elrendezése sínekkel, kábelcsatornákkal és ajtókészülékekkel, ajtókábelköteg és motorkábel.
+The device pages have the property {} twice	Az eszközök oldalain a(z) {} tulajdonság kétszer szerepel
 The drawing has more than one symbol (block OEC_SYMBOL)	A rajzban egynél több szimbólum van (OEC_SYMBOL blokk)
 The drawing has more than {} MB	A rajz nagyobb, mint {} MB
 The drawing has more than {} objects	A rajzban több mint {} objektum van
@@ -2319,6 +2364,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The drawing refers to the block {}, which it does not define	A rajz a(z) {} blokkra hivatkozik, amelyet nem definiál
 The embedded copy of the reference drawing is damaged	A referenciarajz beágyazott másolata sérült
 The embedded document {} is damaged	A(z) {} beágyazott dokumentum sérült
+The export lacks the linked file {}: it is not collected in the project	Az exportból hiányzik a hivatkozott {} fájl: nincs összegyűjtve a projektben
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} exportálási profil a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	A megfigyelő szeme legalább 300 mm-rel van a padló felett és a mennyezet alatt {} mm-nél
 The file holds no symbols: export the symbol library itself in EPLAN	A fájl nem tartalmaz szimbólumot: magát a szimbólumkönyvtárat exportáld az EPLAN-ban
@@ -2398,6 +2444,7 @@ The pages were changed after the submission; submit the revision again	Az oldala
 The pairs the current passes through name connection point {}, which the definition does not have	Az áram által átjárt párok a(z) {} csatlakozási pontot nevezik meg, amely a definícióban nincs
 The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The part {} belongs in {}	A(z) {} alkatrész helye: {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	A PDF jelszava legfeljebb 127 betű, számjegy és jel az angol billentyűzetről
 The plot boundary crosses itself	A telekhatár önmagát metszi
 The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van
@@ -2409,6 +2456,7 @@ The project does not open: {}	A projekt nem nyitható meg: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}
 The project folder is too large for the daily backup (more than {} MB)	A projektmappa túl nagy a napi biztonsági mentéshez (több mint {} MB)
+The project has no linked files collected in it	A projektben nincsenek összegyűjtött hivatkozott fájlok
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	A projekt {} fájlformátumú, az OpenECraft egy újabb verziója írta; ez a verzió ({}) legfeljebb a(z) {} fájlformátumot nyitja meg. Frissítse az OpenECraftot a megnyitásához.
@@ -2439,6 +2487,7 @@ The revision is not in review	A revízió nincs véleményezés alatt
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	A választott revízióstílus már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
+The scheme has the column {} twice	A sémában a(z) {} oszlop kétszer szerepel
 The scheme needs a name	A sémához név szükséges
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A szimuláció {} s-nál megállt a(z) {} lépésben: az áramkörnek és a PLC-programnak túl sok a számítanivalója. Várjon rövidebb ideig, vagy adjon a PLC-nek hosszabb ciklust
@@ -2482,6 +2531,8 @@ This computer keeps no record of its working copies	Ez a számítógép nem tart
 This format needs a page	Ehhez a formátumhoz oldal szükséges
 This is subproject {} of {}	Ez a(z) {} alprojekt, szülőprojekt: {}
 This project is not a subproject	Ez a projekt nem alprojekt
+Threads	Menetek
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Három hivatkozás minden szimbólumon: balra a készülék következő helyére, jobbra az előzőre, középen a főfunkcióra, onnan a készülék oldalára (device_pages esetén)
 Through hole	Átmenő furat
 Through hole with nut	Átmenő furat anyával
 Through-beam receiver, 3-wire	Egyutas fénysorompó vevője, 3 vezetékes
@@ -2490,7 +2541,6 @@ Through-beam sensor, 3-wire	Egyutas fénysorompó, 3 vezetékes
 Through-beam sensor, 4-wire	Egyutas fénysorompó, 4 vezetékes
 Through-beam transmitter	Egyutas fénysorompó adója
 Thyristor	Tirisztor
-Tightening torque	Meghúzási nyomaték
 Tilted on a flat roof	Döntve lapostetőn
 Time a key point stays marked after the pointer left it	Az idő, ameddig egy kulcspont jelölve marad, miután a mutató elhagyta
 Time function	Időfunkció
@@ -2510,15 +2560,19 @@ Timer coil, on-delay	Időrelé-tekercs, meghúzáskésleltetett
 Timer relay coil, off-delay	Időrelé tekercse, elengedéskésleltetett
 Timer relay coil, on-delay	Időrelé tekercse, meghúzáskésleltetett
 Title block {} comes from standard {}, further down the list than {}	A(z) {} szövegmező a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
+Title block {}: nothing fills in the placeholder {}	Szövegmező {}: semmi sem tölti ki a helyőrzőt: {}
 Title blocks and report forms	Szövegmezők és kimutatás-űrlapok
+Title page	Címlap
 To order	Rendelendő
+To the left	Balra
+To the right	Jobbra
 Tonne	Tonna
 Total length (m)	Teljes hossz (m)
 Total length (mm)	Teljes hossz (mm)
 Total price	Összár
+Total {}	Összesen {}
 Touch sensor, 2-wire	Érintésérzékelő, 2 vezetékes
 Touch sensor, 3-wire	Érintésérzékelő, 3 vezetékes
-Trade	Szakág
 Transformation ratio	Áttételi arány
 Transformer (single-line)	Transzformátor (egyvonalas)
 Transformer 1	1. transzformátor
@@ -2561,6 +2615,7 @@ Twin ferrule with (from)	Iker érvéghüvely ezzel (honnan)
 Twin ferrule with (to)	Iker érvéghüvely ezzel (hová)
 Twin ferrule {} mm² {}	Iker érvéghüvely {} mm² {}
 Twin ferrules	Iker érvéghüvelyek
+Two columns of the scheme have the heading {}	A séma két oszlopának fejléce {}
 Two connection points are named {}.	Két csatlakozási pont neve {}.
 Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapcsolati szimbólum ugyanazon a ponton fekszik
 Two devices of this run would get the tag {}	A számozás két készüléke kapná a(z) {} azonosítót
@@ -2592,16 +2647,22 @@ Unknown kind of furniture: {}	A bútor ismeretlen fajtája: {}
 Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown mounting point: {}	Ismeretlen szerelési pont: {}
 Unknown object: {}	Ismeretlen objektum: {}
+Unknown order of the bookmarks: {}	A könyvjelzők ismeretlen elrendezése: {}
+Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
+Unknown placeholder {} in the text of the bookmarks	Ismeretlen helyőrző a könyvjelzők szövegében: {}
 Unknown revision	Ismeretlen revízió
+Unknown section of the device pages: {}, use properties, parts or placements	Az eszközök oldalainak ismeretlen szakasza: {}, használható: properties, parts vagy placements
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'
 Unknown tool {}	Ismeretlen szerszám: {}
 Unknown type {}	Ismeretlen típus: {}
 Unknown use of a room: {}	A helyiség ismeretlen használata: {}
 Unknown variable {}	Ismeretlen változó: {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Ismeretlen nagyítás {}: keep, page vagy 10–1600 százalék
 Unused connection points	Nem használt csatlakozási pontok
 Upper limit of the setting range	A beállítási tartomány felső határa
 Upstream	Előtte kapcsolt
+Upwards	Felfelé
 User defined	Felhasználó által definiált
 User symbols	Felhasználói szimbólumok
 Utilisation (%)	Kihasználtság (%)
@@ -2662,14 +2723,15 @@ Wattmeter, recording	Teljesítményíró
 Wavemeter	Hullámhosszmérő
 Wearing part	Kopóalkatrész
 Weld stud	Hegesztőcsap
+Weld studs	Hegesztett csapok
 Wetted material	Közeggel érintkező anyag
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Mit mutat egy oldal egy helyére vezető hivatkozás: keep (a megjelenítő nagyítása, alapértelmezés), page (a teljes oldal) vagy a rajz méretének százaléka, pl. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Amit a szennyeződés a nappali fényből az üvegen meghagy, 0 fölött van és legfeljebb 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Amit az alaprajzlapok a helyiségeik mellé rajzolnak, például jelmagyarázatok és megjegyzések
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hol folytatódik {} hivatkozáson végződő vezeték: a másik lap egyik hivatkozása sem mutat vissza
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Melyik hivatkozás folytat egy vezetéket a másik lapon: {} hivatkozáspár a sorrendje szerint lett összekötve
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Ki hagyta jóvá az utolsó revíziót (ellenőrzés); {rev.2.approved_by}: az azt megelőzőt
 Whole drawing	Teljes rajz
-Width (mm)	Szélesség (mm)
 Winding connection	Tekercskapcsolás
 Wire assigned to unknown cable {}	A vezeték ismeretlen kábelhez van rendelve: {}
 Wire colour GNYE is reserved for protective conductors ({})	A GNYE érszín a védővezetők számára van fenntartva ({})
@@ -2728,6 +2790,7 @@ coding key	kódoló kulcs
 contains	tartalmazza
 cooling unit {} W	hűtőegység {} W
 cut from {} to {} poles	rövidítve {} pólusról {} pólusra
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (alapértelmezés), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data vagy objects
 direct (no ducts)	közvetlen (csatornák nélkül)
 disturbing	zavaró
 does not contain	nem tartalmazza
@@ -2865,7 +2928,7 @@ yellow	sárga
 {} has no input or output {}	{}: nincs {} bemenet vagy kimenet
 {} has no input {}	{}: nincs {} bemenet
 {} has no part {}	{} nem tartalmazza a(z) {} alkatrészt
-{} has nothing to manufacture	{} esetén nincs mit gyártani
+{} has no symbol for a function text	{} nem rendelkezik szimbólummal a funkciószöveghez
 {} has three phases: it needs a three-phase protective device	A(z) {} háromfázisú: háromfázisú védőkészülékre van szüksége
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} git-egyesítési ütközést tartalmaz: két munkapéldány ugyanazt a kliensszámot vette fel. Szakítsa meg az egyesítést (git merge --abort), futtassa a resolve_client_clash parancsot a két ág egyikének egy példányában, véglegesítsen, és egyesítsen újra (egyesítés, nem rebase: git pull --no-rebase); állítsa be az egyesítési illesztőt; az egyik változat megtartása kétszer használt azonosítókat hagyna
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	A(z) {} feloldatlan git egyesítési ütközést tartalmaz: a fájl szövegként lett egyesítve. Vegye át a fájl egyik verzióját (git checkout --ours vagy --theirs), majd az újabb egyesítés előtt állítsa be a felosztott projektek egyesítő illesztőjét (merge_project_file)
@@ -2997,6 +3060,7 @@ yellow	sárga
 {}: PV arrays {} and {} lie over each other	{}: a(z) {} és {} PV-mezők egymásra fekszenek
 {}: \"{}\" is not one of {}	{}: \"{}\" nem szerepel ezek között: {}
 {}: a TT system needs a residual current device	{}: a TT-rendszerhez áram-védőkapcsoló szükséges
+{}: a new row cannot make a page of the type {}	{}: új sor nem hozhat létre {} típusú oldalt
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: a szinttel megadott sorkapocsszámot a set_terminal, a sorkapocstábla vagy a szerkesztő tulajdonságai állítják be
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: egy {} mm²-es vezeték vastagabb, mint amit a csatlakozási pont befogad (legfeljebb {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: egy {} mm²-es vezeték vékonyabb, mint amit a csatlakozási pont befogad (legalább {} mm²)
@@ -3014,6 +3078,7 @@ yellow	sárga
 {}: category {} needs a DCavg of at least 60 %	{}: a(z) {} kategóriához legalább 60 %-os DCavg szükséges
 {}: category {} needs measures against common cause failure	{}: a(z) {} kategóriához közös okú meghibásodás elleni intézkedések szükségesek
 {}: column {} holds a formula without a value: {}	{}: a(z) {} oszlop érték nélküli képletet tartalmaz: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: a(z) {} oszlop fordítás: a projekt szótárában módosítsa
 {}: compression method not supported	{}: a tömörítési módszer nem támogatott
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: a szimbólum {} csatlakozási pontjai be vannak kötve; csak vezetékek nélküli rajz lehet páros kereszthivatkozás
 {}: connection points {} used by {} functions (pages {})	{}: a(z) {} csatlakozási pontokat {} funkció használja (lapok {})
@@ -3061,9 +3126,11 @@ yellow	sárga
 {}: mounting planes {} and {} run into each other	{}: a(z) {} és a(z) {} szerelősík átmetszi egymást
 {}: mounting problem {}: {}	{}: {} szerelési probléma: {}
 {}: no consumption data for {}	{}: nincs fogyasztási adat ehhez: {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: nincs fúrási adat, a furatok vagy kivágások itt: {} feltételezettek: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nincs áthidaló-alkatrész a(z) {} áthidaláshoz (a sorkapocs-alkatrész Jumper műszaki adata)
 {}: no light	{}: nincs fény
 {}: no part assigned	{}: nincs hozzárendelt alkatrész
+{}: no report has a scheme {}, so its pages take that of the report block	{}: egyik jelentésnek sincs {} sémája, ezért az oldalai a jelentésblokk sémáját veszik
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nincs {} mm szervizterület a(z) {} előtt (az ajtó túl közel van)
 {}: none for this cross-section	{}: ehhez a keresztmetszethez nincs
 {}: not in the single-line diagram	{}: nincs az egyvonalas rajzon
@@ -3208,3 +3275,4 @@ yellow	sárga
 {}{} has to be reworked: {}	{}{} utómunkát igényel: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
+… {} more rows	… további {} sor

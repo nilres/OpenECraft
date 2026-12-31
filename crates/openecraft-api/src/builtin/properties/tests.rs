@@ -449,6 +449,8 @@ fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
     run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Idle" })).unwrap();
     assert!(run(&mut s, "list_unused_property_schemes", json!({})).unwrap().as_array().unwrap().is_empty());
     assert!(run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Nope" })).is_err());
+    let listed = run(&mut s, "list_property_schemes", json!({})).unwrap();
+    assert_eq!(listed.as_array().unwrap().iter().find(|x| x["name"] == "Idle").unwrap()["default_of"], json!(["motor3"]));
     run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" })).unwrap();
 
     // A symbol placed now gets the default; the check lists what is left over.
@@ -722,6 +724,7 @@ fn the_property_commands_make_typed_steps_that_undo() {
         ("check_format", json!({ "text": "user.label" })),
         ("query_property", json!({ "path": "device.rated_power" })),
         ("get_properties", json!({ "object": "device:-M1" })),
+        ("list_property_table", json!({ "objects": "device:-M1", "keys": "device.description" })),
         ("list_function_definitions", json!({ "filter": "motor" })),
         ("list_property_schemes", json!({})),
         ("list_unused_property_schemes", json!({})),
@@ -1091,4 +1094,31 @@ fn a_list_property_is_defined_read_and_placed_as_a_whole() {
     let shown = run(&mut s, "eval_format", json!({ "object": "device:-M1", "text": text })).unwrap();
     assert_eq!(shown["text"].as_str().unwrap().lines().count(), list.len());
     assert_eq!(run(&mut s, "check_format", json!({ "text": text })).unwrap()["ok"], true);
+}
+
+#[test]
+fn set_properties_writes_several_objects_or_none() {
+    let mut s = demo_session();
+    let get = |s: &Session, tag: &str| openecraft_core::properties::get(s.project().unwrap(), &Object::Device(tag.into()), "device.rated_voltage");
+    let done = run(&mut s, "set_properties", json!({ "objects": "device:-K1, device:-Q1", "values": { "device.rated_voltage": "230" } })).unwrap();
+    assert_eq!(done.as_array().unwrap().len(), 2);
+    assert_eq!(get(&s, "-K1"), get(&s, "-Q1"));
+    assert!(!get(&s, "-K1").is_empty());
+    // One of them is refused: the other keeps its value.
+    let before = get(&s, "-K1");
+    assert!(run(&mut s, "set_properties", json!({ "objects": "device:-K1,device:-NOPE", "values": { "device.rated_voltage": "400" } })).is_err());
+    assert_eq!(get(&s, "-K1"), before);
+    assert!(run(&mut s, "set_properties", json!({ "values": {} })).unwrap_err().contains("object"));
+    assert!(run(&mut s, "set_properties", json!({ "object": "device:-K1", "objects": "device:-Q1", "values": {} })).is_err());
+}
+
+#[test]
+fn a_property_table_tells_a_missing_property_from_an_empty_value() {
+    let mut s = demo_session();
+    let id = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == "-K1").unwrap().id;
+    let rows = run(&mut s, "list_property_table", json!({ "objects": format!("device:-K1, function:{id}"), "keys": "device.description,function.function_text" })).unwrap();
+    assert_eq!((rows[0]["object"].as_str(), rows[0]["values"]["function.function_text"].is_null()), (Some("device:-K1"), true));
+    assert!(rows[0]["values"]["device.description"].is_string() && rows[1]["values"]["function.function_text"].is_string());
+    assert!(run(&mut s, "list_property_table", json!({ "objects": "device:-K1", "keys": "nope.nope" })).is_err());
+    assert!(run(&mut s, "list_property_table", json!({ "objects": "device:-NOPE1", "keys": "device.description" })).is_err());
 }

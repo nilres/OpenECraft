@@ -62,8 +62,8 @@ pub fn harness_data(prj: &Project, an: &Analysis, h: &Harness) -> Value {
     let (ws, t) = (an.harness_wires(prj, h), an.harness_topology(prj, h));
     let cons = harness::connectors(&ws);
     let plugs = crate::plugs::plug_tags(prj);
-    let end = |dev: &str, pin: &str, cs: &str| {
-        let (terminal, seal, strip) = harness::end_parts(prj, h, dev, pin, cs);
+    let end = |(dev, pin): &(String, String), w: &harness::HarnessWire| {
+        let (terminal, seal, strip) = harness::end_parts(prj, h, (dev, pin), &w.cross_section, &w.ends);
         json!({ "device": dev, "pin": pin, "terminal": terminal, "seal": seal, "strip_mm": r1(strip) })
     };
     let connectors: Vec<Value> = cons
@@ -74,8 +74,8 @@ pub fn harness_data(prj: &Project, an: &Analysis, h: &Harness) -> Value {
                 .pins
                 .iter()
                 .map(|(pin, number, other)| {
-                    let cs = ws.iter().find(|w| w.number == *number).map(|w| w.cross_section.as_str()).unwrap_or("");
-                    let (terminal, seal, strip) = harness::end_parts(prj, h, &c.device, pin, cs);
+                    let (cs, ends) = ws.iter().find(|w| w.number == *number).map(|w| (w.cross_section.as_str(), w.ends.clone())).unwrap_or_default();
+                    let (terminal, seal, strip) = harness::end_parts(prj, h, (&c.device, pin), cs, &ends);
                     json!({ "pin": pin, "wire": number, "to": other, "terminal": terminal, "seal": seal, "strip_mm": r1(strip) })
                 })
                 .collect();
@@ -109,8 +109,8 @@ pub fn harness_data(prj: &Project, an: &Analysis, h: &Harness) -> Value {
                 "length_source": length_source(w, &t, i),
                 "dmu_length_mm": t.wire_length(i).map(r1),
                 "cut_length_mm": r1(cut_length(prj, w.length)),
-                "from": end(&w.from.0, &w.from.1, &w.cross_section),
-                "to": end(&w.to.0, &w.to.1, &w.cross_section),
+                "from": end(&w.from, w),
+                "to": end(&w.to, w),
                 "segments": segments,
             })
         })
@@ -172,16 +172,27 @@ type ProcessingRow = (f32, String, (String, String, String, String), f32, Vec<St
 /// The wire processing list: one row per wire for cutting, stripping and crimping
 /// machines, in processing order (cross-section, colour, terminals, longest first).
 pub fn processing_list(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<String, String> {
+    processing_list_of(prj, an, Source::Harness(tag))
+}
+
+/// [`processing_list`] of the wires of `source`.
+pub fn processing_list_of(prj: &Project, an: &Analysis, source: Source) -> Result<String, String> {
+    Ok(processing_text(&rows_of(prj, an, source)?))
+}
+
+/// The rows of [`rows_of`] as the processing list.
+pub fn processing_text(rows: &[Vec<String>]) -> String {
     let mut out = PROCESSING_COLUMNS.join(";") + "\n";
-    for (i, row) in processing_rows(prj, an, tag)?.iter().enumerate() {
+    for (i, row) in rows.iter().enumerate() {
         out.push_str(&(i + 1).to_string());
-        for f in row {
+        // Without the ID, the last field.
+        for f in &row[..row.len() - 1] {
             out.push(';');
             out.push_str(&openecraft_parts::csv_escape(f));
         }
         out.push('\n');
     }
-    Ok(out)
+    out
 }
 
 /// The fields of [`PROCESSING_COLUMNS`] after `sequence`, one row per wire in processing
@@ -211,14 +222,82 @@ pub fn wire_id(prj: &Project, w: &HarnessWire) -> String {
     prj.guid(text.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x100_0000_01b3)))
 }
 
+/// Whose wires a processing list holds.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Source<'a> {
+    /// The wires of the harness named, all harnesses without one.
+    Harness(Option<&'a str>),
+    /// The single wires routed in the panel layout that belong to no harness: of an enclosure
+    /// (its row), or of all.
+    Panel(Option<usize>),
+    /// Those of all harnesses and of the whole panel layout.
+    All,
+}
+
 /// [`processing_rows`] with the stable ID of each wire ([`wire_id`]) as a last field; the wire
 /// machine formats ([`crate::wire_machines`]) are built on them.
 pub fn processing_rows_with_ids(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<Vec<String>>, String> {
+    rows_of(prj, an, Source::Harness(tag))
+}
+
+/// The rows of the wires of `source` with the stable ID of each as a last field.
+pub fn rows_of(prj: &Project, an: &Analysis, source: Source) -> Result<Vec<Vec<String>>, String> {
+    let mut rows = match source {
+        Source::Harness(tag) => harness_rows(prj, an, tag)?,
+        Source::Panel(enclosure) => panel_rows(prj, an, enclosure),
+        Source::All => {
+            let mut rows = harness_rows(prj, an, None)?;
+            rows.extend(panel_rows(prj, an, None));
+            rows
+        }
+    };
+    rows.sort_by(|x, y| x.0.total_cmp(&y.0).then_with(|| natural_cmp(&x.1, &y.1)).then_with(|| x.2.cmp(&y.2)).then(y.3.total_cmp(&x.3)).then_with(|| natural_cmp(&x.4[1], &y.4[1])));
+    Ok(rows.into_iter().map(|r| r.4).collect())
+}
+
+/// The single wires of the panel layout. Not in the list: cable cores, the wires of a harness
+/// (they are in its list) and the connections the layout could not route, which have no length.
+/// A twin ferrule is at the first of its two wires; the other one is only stripped there.
+fn panel_rows(prj: &Project, an: &Analysis, enclosure: Option<usize>) -> Vec<ProcessingRow> {
+    let mut rows = Vec::new();
+    for (w, key) in harness::panel_wires(prj, an).into_iter().filter(|(w, _)| w.length > 0.0 && enclosure.is_none_or(|e| w.in_enclosure(e))) {
+        let end = |at: &str, to: &str| an.ends.end(prj, at, to, &w.cross_section).map_or((String::new(), 0.0), |e| (if e.shared { String::new() } else { e.part() }, e.strip));
+        let (a, b) = (end(&w.from, &w.to), end(&w.to, &w.from));
+        let cs = crate::production::cross_section_mm2(&w.cross_section).unwrap_or(0.0);
+        let cut = cut_length(prj, w.length);
+        let id = wire_id(prj, &HarnessWire { key, ..Default::default() });
+        let none = String::new;
+        let fields = vec![
+            none(),
+            w.number.clone(),
+            none(),
+            none(),
+            w.color.clone(),
+            format!("{}", r3(cs)),
+            format!("{}", r1(w.length)),
+            format!("{}", r1(cut)),
+            w.from.clone(),
+            format!("{}", r1(a.1)),
+            a.0.clone(),
+            none(),
+            w.to.clone(),
+            format!("{}", r1(b.1)),
+            b.0.clone(),
+            none(),
+            w.number.clone(),
+            id,
+        ];
+        rows.push((cs, w.color.clone(), (a.0, none(), b.0, none()), cut, fields));
+    }
+    rows
+}
+
+fn harness_rows(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<ProcessingRow>, String> {
     let mut rows: Vec<ProcessingRow> = Vec::new();
     for h in selected(prj, tag)? {
         for w in an.harness_wires(prj, h).iter() {
-            let a = harness::end_parts(prj, h, &w.from.0, &w.from.1, &w.cross_section);
-            let b = harness::end_parts(prj, h, &w.to.0, &w.to.1, &w.cross_section);
+            let a = harness::end_parts(prj, h, (&w.from.0, &w.from.1), &w.cross_section, &w.ends);
+            let b = harness::end_parts(prj, h, (&w.to.0, &w.to.1), &w.cross_section, &w.ends);
             let cs = crate::production::cross_section_mm2(&w.cross_section).unwrap_or(0.0);
             let cut = cut_length(prj, w.length);
             let fields = vec![
@@ -244,8 +323,7 @@ pub fn processing_rows_with_ids(prj: &Project, an: &Analysis, tag: Option<&str>)
             rows.push((cs, w.color.clone(), (a.0, a.1, b.0, b.1), cut, fields));
         }
     }
-    rows.sort_by(|x, y| x.0.total_cmp(&y.0).then_with(|| natural_cmp(&x.1, &y.1)).then_with(|| x.2.cmp(&y.2)).then(y.3.total_cmp(&x.3)).then_with(|| natural_cmp(&x.4[1], &y.4[1])));
-    Ok(rows.into_iter().map(|r| r.4).collect())
+    Ok(rows)
 }
 
 // ---------------------------------------------------------------------- 3D

@@ -124,7 +124,10 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
         taken.push(tr_const!("Potentials"));
     }
     if let Some(v) = s.wire_defaults {
-        prj.wire_defaults = v;
+        // Whether they pass on through the potentials stays as the project has it: a scheme stored before
+        // does not know, and switching it changes connections nobody looked at.
+        let through_potentials = prj.wire_defaults.through_potentials;
+        prj.wire_defaults = WireDefaults { through_potentials, ..v };
         taken.push(tr_const!("Wire defaults"));
     }
     if let Some(v) = s.wire_colors {

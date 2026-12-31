@@ -82,6 +82,7 @@ impl App {
             session: &mut self.session,
             plugins: &self.plugins,
             parts_db: &self.parts_db,
+            macro_lib: &self.macro_lib,
             editor: &mut self.editor,
             tab: &mut self.props_tab,
             grids: &mut self.properties_ui,
@@ -108,6 +109,12 @@ impl App {
         }
         if let Some(cable) = out.rename_cable {
             self.open_cable_rename(cable);
+        }
+        if let Some(id) = out.choose_device {
+            self.device_choice = device_choice_ui::DeviceChoice::new(&self.session.prj, id);
+        }
+        if let Some(id) = out.tag_parts {
+            self.tag_parts = tag_parts_ui::Draft::new(&self.session.prj, id);
         }
         if let Some(tags) = out.rename_device {
             self.rename_device = Some(tags);

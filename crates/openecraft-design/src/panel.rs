@@ -25,6 +25,9 @@ pub mod buildings;
 pub mod copper;
 pub mod busbars;
 pub mod doors;
+pub mod enclosure_part;
+pub mod group_handle;
+pub mod item_surfaces;
 pub mod clipboard;
 pub mod checks;
 pub mod drives;
@@ -37,6 +40,7 @@ pub mod mounting;
 pub mod placement;
 pub mod earthing;
 pub mod fit;
+pub mod legend;
 pub mod floorplan;
 pub mod lightning;
 pub mod modules;
@@ -54,17 +58,22 @@ pub mod rack;
 pub mod route_rules;
 pub mod crossings;
 pub mod separation;
+pub mod shorten;
+pub mod similar;
 pub mod roofs;
 pub mod solar;
 pub mod rooms;
+pub mod row;
 pub mod stairs;
+pub mod surfaces;
 pub mod system;
 pub mod thermal;
 pub mod types;
 pub mod weight;
 pub use assembly::{assembly, mounted, Assembly, Piece};
 pub use clipboard::{copy_items, paste_items, PanelClip};
-pub use mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items, support};
+pub use manufacturing::drilling_problems;
+pub use mounting::{can_mount, carry_mounts, mounted_items, mounting_height, move_items, remove_items, support};
 pub use checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
 pub use drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
 pub use fastening::{fastening_material, Fastening};
@@ -76,7 +85,7 @@ pub use crossings::Crosser;
 pub use network::{Carried, Drawn, Network, Networks, PREFERRED};
 pub use route_rules::{Ruled, RuledWire, WireRules};
 pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-pub use points::{device_points, has_openings, nearest_exit, nozzles, opening_depths, point_of, PlacedPoint};
+pub use points::{clamps, device_points, has_clamps, nearest_exit, nozzles, point_of, Clamp, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 pub use rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
@@ -256,44 +265,49 @@ pub fn free_name(layout: &Layout, prefix: &str) -> String {
 pub fn new_enclosure(prj: &mut Project, part: &str, name: &str) -> Enclosure {
     let mut e = Enclosure { id: prj.new_id(), name: name.into(), part: part.into(), ..Default::default() };
     if let Some(pd) = part_by_number(prj, part) {
-        if pd.width > 0.0 && pd.height > 0.0 {
-            e.width = pd.width;
-            e.height = pd.height;
-            e.depth = if pd.depth > 0.0 { pd.depth } else { e.depth };
-        }
-        if let Some(s) = system_of_part(&pd) {
-            apply_system(&mut e, s.id(), None);
-        }
-        // An enclosure delivered with its plinth (part data `Plinth: 200`).
-        if let Some(h) = pd.tech_value("Plinth").and_then(|v| v.trim().trim_end_matches("mm").trim().parse::<f32>().ok()).filter(|h| *h > 0.0) {
-            e.build.plinth = h;
-            e.build.plinth_included = true;
-        }
-        // The mounting plate of the maker's enclosure (part data `Mounting origin:
-        // 25/12.5/20`: its top left front corner from the left, top and rear, mm).
-        // The door of the maker's enclosure hinged on the right (`Door hinge: right`).
-        if let Some(hinge) = pd.tech_value("Door hinge").and_then(DoorHinge::from_key) {
-            e.door_hinge = hinge;
-        }
-        // A double door (`Door leaves: 275 + 525`: the widths of its leaves from the left).
-        if let Some(leaves) = pd.tech_value("Door leaves").and_then(|v| doors::parse(v, e.width)) {
-            e.door_leaves = leaves;
-        }
-        // A terminal box without a mounting plate (`Mounting plate: no`).
-        if pd.tech_value("Mounting plate").is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "no" | "false" | "0")) {
-            e.no_implicit_plate = true;
-        }
-        // Its size (`Mounting size: 550 x 575`); without its place it is centred.
-        let size = pd.tech_value("Mounting size").and_then(mounting_size);
-        if let Some(origin) = pd.tech_value("Mounting origin").and_then(mounting_origin) {
-            e.mounting_origin = Some(origin);
-            e.mounting_size = size;
-        } else if let Some([w, h]) = size.filter(|[w, h]| *w <= e.width && *h <= e.height) {
-            e.mounting_origin = Some([(e.width - w) / 2.0, (e.height - h) / 2.0, PLATE_Z]);
-            e.mounting_size = Some([w, h]);
-        }
+        take_part(&mut e, &pd);
     }
     e
+}
+
+/// Gives an enclosure what its part states: size, system, plinth, door and mounting plate.
+fn take_part(e: &mut Enclosure, pd: &crate::parts::Part) {
+    if pd.width > 0.0 && pd.height > 0.0 {
+        e.width = pd.width;
+        e.height = pd.height;
+        e.depth = if pd.depth > 0.0 { pd.depth } else { e.depth };
+    }
+    if let Some(s) = system_of_part(pd) {
+        apply_system(e, s.id(), None);
+    }
+    // An enclosure delivered with its plinth (part data `Plinth: 200`).
+    if let Some(h) = pd.tech_value("Plinth").and_then(|v| v.trim().trim_end_matches("mm").trim().parse::<f32>().ok()).filter(|h| *h > 0.0) {
+        e.build.plinth = h;
+        e.build.plinth_included = true;
+    }
+    // The mounting plate of the maker's enclosure (part data `Mounting origin:
+    // 25/12.5/20`: its top left front corner from the left, top and rear, mm).
+    // The door of the maker's enclosure hinged on the right (`Door hinge: right`).
+    if let Some(hinge) = pd.tech_value("Door hinge").and_then(DoorHinge::from_key) {
+        e.door_hinge = hinge;
+    }
+    // A double door (`Door leaves: 275 + 525`: the widths of its leaves from the left).
+    if let Some(leaves) = pd.tech_value("Door leaves").and_then(|v| doors::parse(v, e.width)) {
+        e.door_leaves = leaves;
+    }
+    // A terminal box without a mounting plate (`Mounting plate: no`).
+    if pd.tech_value("Mounting plate").is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "no" | "false" | "0")) {
+        e.no_implicit_plate = true;
+    }
+    // Its size (`Mounting size: 550 x 575`); without its place it is centred.
+    let size = pd.tech_value("Mounting size").and_then(mounting_size);
+    if let Some(origin) = pd.tech_value("Mounting origin").and_then(mounting_origin) {
+        e.mounting_origin = Some(origin);
+        e.mounting_size = size;
+    } else if let Some([w, h]) = size.filter(|[w, h]| *w <= e.width && *h <= e.height) {
+        e.mounting_origin = Some([(e.width - w) / 2.0, (e.height - h) / 2.0, PLATE_Z]);
+        e.mounting_size = Some([w, h]);
+    }
 }
 
 /// The restricted areas of `kind` of the enclosure's part on a face (its maker's
@@ -1302,6 +1316,27 @@ pub fn allowed_faces(part: &crate::parts::Part) -> Vec<Face> {
     }
 }
 
+/// Whether a cutout can be made in a face: not in the side of an item, which is no sheet of the enclosure.
+pub fn takes_cutouts(e: &Enclosure, face: Face) -> bool {
+    !matches!(face, Face::Plane(..)) || plane_of(e, face).is_some()
+}
+
+/// A cutout item over `area` of a face, through its sheet.
+pub fn new_cutout(prj: &mut Project, ei: usize, face: Face, area: R) -> PanelItem {
+    let e = &prj.layout.enclosures[ei];
+    let (z, d) = match face {
+        Face::Plate => (-PLATE_THICKNESS, PLATE_THICKNESS),
+        Face::Door => (0.0, 2.0),
+        // Through the sheet of a mounting plane.
+        Face::Plane(..) => {
+            let sheet = plane_of(e, face).map_or(PLATE_THICKNESS, |pl| pl.thickness);
+            (-sheet, sheet)
+        }
+        _ => (-e.wall(), e.wall()),
+    };
+    PanelItem { id: prj.new_id(), kind: ItemKind::Cutout, x: area.min.x, y: area.min.y, w: area.width(), h: area.height(), z, d, face, ..Default::default() }
+}
+
 /// An accessory (fan, gland, light, …) of a part with its top left corner at `at` on
 /// a face: its size from the part, sticking out of the face as far as the part data
 /// `Outside` says.
@@ -1498,8 +1533,9 @@ pub fn collisions(e: &Enclosure, parts: &[crate::parts::Part]) -> Vec<(u64, u64)
     let mut v = Vec::new();
     for (i, a) in e.items.iter().enumerate() {
         for b in &e.items[i + 1..] {
-            let ra = a.rect();
-            let rb = b.rect();
+            // A turned cutout reaches over its width and height.
+            let area = |i: &PanelItem| if i.kind == ItemKind::Cutout && i.cutout.angle != 0.0 { crate::production::item_opening(i).bounds() } else { i.rect() };
+            let (ra, rb) = (area(a), area(b));
             let eps = 0.01;
             let xy = ra.min.x < rb.max.x - eps && rb.min.x < ra.max.x - eps && ra.min.y < rb.max.y - eps && rb.min.y < ra.max.y - eps;
             if a.kind == ItemKind::Cutout || b.kind == ItemKind::Cutout {
@@ -2373,7 +2409,7 @@ pub fn links(table: &crate::symlib::Symbols, c: &Connection, sa: &crate::model::
     if same || bridged {
         return Links::Never;
     }
-    let terminal = |s: &crate::model::SymbolInst| table.get(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
+    let terminal = |s: &crate::model::SymbolInst| s.is_piece() || table.get(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
     if terminal(sa) && terminal(sb) { Links::Always } else { Links::Once }
 }
 
@@ -2900,7 +2936,7 @@ pub fn cut_pieces(prj: &Project) -> Vec<(String, String, f32, usize)> {
 pub fn stock_length(prj: &Project, part: &str) -> f32 {
     let pd = part_by_number(prj, part);
     let pd = pd.as_deref();
-    pd.and_then(|p| data_number(p, "Stock length"))
+    pd.and_then(|p| p.stock_length_mm(1.0).or_else(|| data_number(p, "Stock length")))
         .or_else(|| pd.filter(|p| p.quantity_unit != "m" && p.width > 0.0).map(|p| p.width))
         .unwrap_or(prj.layout.checks.stock_length)
 }
@@ -3136,7 +3172,7 @@ impl EnclosureExt for Enclosure {
         else if self.is_room() {
             room_faces(self)
         } else {
-            Face::ALL.into_iter().chain(plane_faces(self)).collect()
+            Face::ALL.into_iter().chain(plane_faces(self)).chain(item_surfaces::faces(self)).collect()
         }
     }
 

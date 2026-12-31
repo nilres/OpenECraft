@@ -79,7 +79,7 @@ pub fn upgrade(prj: &mut Project, how: Upgrade) {
 /// tag blocks set by hand and wire labels of the pages (and of the pages and items of inactive options), the frozen
 /// report tables, the project's own symbols, title blocks, report forms, plot frames and stamp,
 /// the layers, the content of the page templates, the placement schemes, also of the standards, and the plot frames, title
-/// blocks and page templates of the standards, the labels of panel items, the texts of the floor plans of
+/// blocks and page templates of the standards, the labels of panel items and their schemes, the texts of the floor plans of
 /// rooms and the names of the plant layout set by hand.
 pub fn each(prj: &mut Project, f: &mut dyn FnMut(&mut f32)) {
     prj.pages.update(|pg| page(pg, f));
@@ -96,8 +96,7 @@ pub fn each(prj: &mut Project, f: &mut dyn FnMut(&mut f32)) {
     let report = |form: &mut ReportForm, f: &mut dyn FnMut(&mut f32)| {
         f(&mut form.text_size);
         if let Some(layout) = &mut form.layout {
-            items(&mut layout.header, f);
-            items(&mut layout.row, f);
+            layout.drawings_mut().for_each(|drawing| items(drawing, f));
         }
     };
     let forms = &mut prj.forms;
@@ -125,6 +124,8 @@ pub fn each(prj: &mut Project, f: &mut dyn FnMut(&mut f32)) {
         lib.report_form.values_mut().chain(lib.report_scheme.iter_mut().map(|s| &mut s.form)).for_each(|r| report(r, f));
         lib.page_template.iter_mut().for_each(|t| clip(&mut t.content, f));
     }
+    let schemes = prj.panel_label_schemes.iter_mut().chain(prj.standards.libraries.values_mut().flat_map(|l| l.panel_label_scheme.iter_mut()));
+    schemes.flat_map(|s| s.rules.iter_mut()).flat_map(|r| r.size.iter_mut().chain(r.min_size.iter_mut())).for_each(&mut *f);
     prj.layout.enclosures.update(|e| {
         e.items.iter_mut().filter_map(|i| i.label.size.as_mut()).for_each(&mut *f);
         e.plan_texts.iter_mut().filter_map(|t| t.label.size.as_mut()).for_each(&mut *f);

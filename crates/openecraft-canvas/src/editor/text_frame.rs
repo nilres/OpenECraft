@@ -58,7 +58,7 @@ impl Editor {
     /// no free text of the page.
     pub fn edit_text_in_place(&mut self, prj: &Project, page_i: usize, id: u64) -> bool {
         let Some(pg) = prj.pages.get(page_i) else { return false };
-        let Some(t) = pg.texts.iter().find(|t| t.id == id) else { return false };
+        let Some(t) = pg.texts.iter().find(|t| t.id == id && t.table.is_none()) else { return false };
         self.text_frame = Some(TextFrame { page: pg.id, id, field: None, text: t.text.clone(), fresh: true });
         self.selection = BTreeSet::from([id]);
         true

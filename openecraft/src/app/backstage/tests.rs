@@ -41,6 +41,10 @@ fn an_export_profile_runs_its_export_with_its_settings_and_is_listed_under_expor
     assert!(profile_run(&board, &nailboard).unwrap_err().contains("harness"));
     let board = ExportProfile { options: [("harness".to_string(), "-WH1".to_string())].into(), ..board };
     assert_eq!(profile_run(&board, &nailboard).unwrap().1["harness"], "-WH1");
+    // The page open, unless the profile says all pages; an export of one page always takes it.
+    let dxf = app.plugins.exporter("dxf").cloned().unwrap();
+    let all = |exporter: &str| ExportProfile { name: "All".into(), exporter: exporter.into(), options: [("page".to_string(), String::new())].into(), ..Default::default() };
+    assert!(takes_open_page(&ExportProfile::default(), &dxf) && !takes_open_page(&all("dxf"), &dxf) && takes_open_page(&all("svg"), &svg));
     // File › Export lists the profiles of the project.
     let mut prj = sample::demo_project();
     prj.integration.export_profiles.push(p);

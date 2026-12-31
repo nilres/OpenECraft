@@ -195,7 +195,7 @@ fn usage_from_the_placed_kinds_of_all_devices() {
 #[test]
 fn assemblies_resolve_nested_components() {
     let mut prj = openecraft_core::sample::demo_project();
-    let comp = |n: &str, q: f32| openecraft_core::parts::Component { number: n.into(), quantity: q };
+    let comp = |n: &str, q: f32| openecraft_core::parts::Component { number: n.into(), quantity: q, ..Default::default() };
     prj.parts.push(Part { number: "ASM.TOP".into(), components: vec![comp("ASM.SUB", 2.0), comp("P.A", 1.0)], ..Default::default() });
     prj.parts.push(Part { number: "ASM.SUB".into(), components: vec![comp("P.A", 3.0), comp("ASM.TOP", 1.0)], ..Default::default() });
     let c = assembly_components(&prj, "ASM.TOP", 2.0);
@@ -346,7 +346,7 @@ fn a_part_imported_again_keeps_the_chosen_and_removed_symbol_variants() {
     assert_eq!((left, part.eplan_choices.default.as_str()), (vec![("c", "New")], "c"));
     // The way back: the part imported afresh into the database, the project's copy then taken from there.
     let db = PartsDb::new(vec![import("New")]);
-    assert_eq!(sync_project_from_db(&mut prj, &db), 1);
+    assert_eq!(sync_with_db(&mut prj, &db, |_, _| true), ["P.1"]);
     assert_eq!(prj.parts[0], import("New"));
 }
 

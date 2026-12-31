@@ -1,15 +1,70 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::allocation::Reuse;
-use openecraft_core::numbering::{self, DEVICE_FORMATS};
+use openecraft_core::allocation::{DeviceGroup, Insertion, PasteRule, PasteTags, Reuse};
+use openecraft_core::numbering::DEVICE_FORMATS;
+use openecraft_core::macros::{Macro, MacroKind};
+use openecraft_core::model::PageKind;
 use egui::RichText;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 pub(crate) use openecraft_panes::app::numbering_ui::*;
 
 impl App {
     pub(super) fn numbering_windows(&mut self, ctx: &egui::Context) {
         self.device_numbering_window(ctx);
         self.page_numbering_window(ctx);
+        self.paste_question_window(ctx);
+    }
+
+    /// The question at a paste: which tags the pasted devices get.
+    fn paste_question_window(&mut self, ctx: &egui::Context) {
+        let Some(mut question) = self.numbering_ui.paste.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Tags of the pasted devices"), "paste_question", None);
+        let mut open = !esc;
+        let mut answer = None;
+        window.open(&mut open).resizable(false).show(ctx, |ui| answer = question.ui(ui));
+        match answer {
+            Some(true) => self.answer_paste(ctx, &question),
+            None if open => self.numbering_ui.paste = Some(question),
+            _ => {}
+        }
+    }
+
+    /// Pastes as answered on the page the paste was asked for; nothing when that page is gone.
+    pub(super) fn answer_paste(&mut self, ctx: &egui::Context, question: &PasteQuestion) {
+        let Some(page) = self.session.prj.pages.iter().position(|p| p.id == question.page) else { return };
+        if question.always {
+            if let Err(e) = always_paste(&mut self.session, question.tags) {
+                self.notify_error(ctx, e);
+                return;
+            }
+        }
+        if page != self.session.page {
+            self.goto_page(page, 0);
+        }
+        let rule = PasteRule { tags: question.tags, ..self.session.prj.device_tags.paste_rule() };
+        match question.what.clone() {
+            Asked::Clip { clip, at } => self.paste_clip(ctx, page, &clip, at, rule),
+            Asked::Macro { m, values, listed: true } => self.insert_macro_as(ctx, *m, values, rule),
+            Asked::Macro { m, values, listed: false } => {
+                self.arm_macro_as(ctx, *m, values, rule);
+            }
+            Asked::Copies { items, count, by } if self.page_editable() => self.multiple_copy(ctx, page, items, count, by, rule),
+            Asked::Copies { .. } => {}
+        }
+    }
+
+    /// Asks for the tags before the macro is inserted when the project says so; false when there is nothing to ask.
+    /// A mounting layout takes the panel layout of a window macro, which brings no tags.
+    pub(super) fn ask_macro_tags(&mut self, m: &Macro, values: &BTreeMap<String, String>, listed: bool) -> bool {
+        let page = self.session.page;
+        let Some(pg) = self.session.prj.pages.get(page) else { return false };
+        let panel = matches!(pg.kind, PageKind::Mounting(_)) && m.kind != MacroKind::Page;
+        if panel || !openecraft_core::macros::asks_for_tags(&self.session.prj, m) {
+            return false;
+        }
+        let what = Asked::Macro { m: Box::new(m.clone()), values: values.clone(), listed };
+        self.numbering_ui.paste = Some(PasteQuestion::new(&self.session.prj, page, what));
+        true
     }
 
     /// Opens the device numbering: the run starts from the format new devices get their tags by.
@@ -17,6 +72,7 @@ impl App {
         if self.session.prj.device_tags.by_format {
             self.numbering_ui.devices.format = self.session.prj.device_tags.format.clone();
         }
+        self.numbering_ui.devices.untagged |= self.session.prj.device_tags.insertion == Insertion::Empty;
         self.numbering_ui.show_devices = true;
     }
 
@@ -70,9 +126,11 @@ impl App {
                 device_scope(ui, prj, st, selected.len());
                 ui.end_row();
             });
-            ui.checkbox(&mut st.devices.only_open, tr("Only tags with a question mark (pasted to number later)"));
             ui.checkbox(&mut st.devices.group, tr("One counter for different identifying letters (-K1, -KT2, -KA3)"));
             ui.checkbox(&mut st.devices.by_rows, tr("Row by row (left to right, then down) instead of column by column (top to bottom, then right)"));
+            ui.checkbox(&mut st.devices.only_open, tr("Only tags with a question mark (pasted to number later)"));
+            ui.add_enabled(st.scope != DeviceScope::Selected, egui::Checkbox::new(&mut st.devices.untagged, tr("Devices without a tag too")));
+            ui.checkbox(&mut st.devices.keep_plc, tr("Keep what is numbered with PLC data"));
             ui.add_enabled(!st.devices.only_open, egui::Checkbox::new(&mut st.devices.skip_terminals, tr("Terminal strips, plugs and PLC cards keep their tags")));
             ui.label(RichText::new(tr("Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &")).weak());
             ui.label(RichText::new(tr("pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.")).weak());
@@ -109,29 +167,26 @@ impl App {
         let mut apply = false;
         let mut cancel = false;
         let can = self.plugins.command("renumber_pages").is_some();
+        let chosen: Vec<usize> = self.page_marks.chosen(self.session.page, self.session.prj.pages.len(), self.page_stamp()).into_iter().collect();
         let st = &mut self.numbering_ui;
-        let plan = numbering::plan_pages(&self.session.prj, &st.pages);
-        let sectioned = !self.session.prj.sections.is_empty();
+        st.pages.pages = if st.chosen_pages { chosen.clone() } else { Vec::new() };
+        let plan = PagePlan::new(&self.session.prj, &st.pages);
+        let prj = &self.session.prj;
+        let sectioned = !prj.sections.is_empty();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
-            egui::Grid::new("pagenum").num_columns(2).show(ui, |ui| {
-                ui.label(tr("Start at"));
-                ui.add(egui::DragValue::new(&mut st.pages.start).range(0..=100_000).clamp_existing_to_range(false));
-                ui.end_row();
-                ui.label(tr("Step"));
-                ui.add(egui::DragValue::new(&mut st.pages.step).range(1..=1000).clamp_existing_to_range(false));
-                ui.end_row();
-            });
+            count_fields(ui, &mut st.pages);
+            ui.checkbox(&mut st.chosen_pages, tr_fmt!("Only the pages chosen in the navigator ({})", chosen.len()));
             ui.checkbox(&mut st.pages.per_structure, tr("Start again when the page structure changes"));
-            ui.checkbox(&mut st.pages.subpages, tr("Keep sub-pages (3.a, 3.1) with the page before"));
             if sectioned {
                 ui.checkbox(&mut st.pages.sections, tr("Number the sections 1, 2, 3 … on every level first"));
                 ui.label(RichText::new(tr("In every section counting starts again after the section number (2.3.1).")).weak());
             }
             ui.label(RichText::new(tr("Released pages keep their name.")).weak());
             ui.separator();
-            ui.label(if plan.len() == 1 { tr("1 page gets a new name").to_string() } else { tr_fmt!("{} pages get a new name", plan.len()) });
+            ui.label(if plan.renamed == 1 { tr("1 page gets a new name").to_string() } else { tr_fmt!("{} pages get a new name", plan.renamed) });
+            page_plan(ui, prj, &plan, &mut st.pages);
             ui.horizontal(|ui| {
-                let button = ui.add_enabled(can && !plan.is_empty(), egui::Button::new(tr("Renumber pages")));
+                let button = ui.add_enabled(can && plan.is_ready(), egui::Button::new(tr("Renumber pages")));
                 apply = if can { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Pages"))) }.clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });
@@ -139,11 +194,17 @@ impl App {
         if apply {
             let opts = self.numbering_ui.pages.clone();
             match number_pages(&mut self.session, &self.plugins, &opts) {
-                Ok(n) => self.notify(ctx, if n == 1 { tr("1 page renamed").to_string() } else { tr_fmt!("{} pages renamed", n) }),
+                Ok(n) => {
+                    self.numbering_ui.pages.names.clear();
+                    self.notify(ctx, if n == 1 { tr("1 page renamed").to_string() } else { tr_fmt!("{} pages renamed", n) });
+                }
                 Err(e) => self.notify_error(ctx, e),
             }
         }
         self.numbering_ui.show_pages = open && !cancel;
+        if !self.numbering_ui.show_pages {
+            self.numbering_ui.pages.names.clear();
+        }
     }
 
     /// The settings of the tags new devices get: by a format with their place, or by letters and a counter.
@@ -154,6 +215,36 @@ impl App {
             Ok(tag) => ui.label(RichText::new(tr_fmt!("e.g. {}", tag)).weak()),
             Err(e) => ui.colored_label(ui.visuals().error_fg_color, e),
         };
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            ui.label(tr("When a symbol is placed"));
+            ui.radio_value(&mut t.draft.insertion, Insertion::Number, tr("Number the device"));
+            ui.radio_value(&mut t.draft.insertion, Insertion::Later, tr("Give a tag to be numbered later (-K1?)"));
+            ui.radio_value(&mut t.draft.insertion, Insertion::Empty, tr("Leave the device without a tag"));
+            ui.label(RichText::new(tr("Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.")).weak());
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            ui.label(tr("When devices the project has already are pasted or come with a macro"));
+            for tags in PasteTags::ALL {
+                ui.radio_value(&mut t.draft.paste, tags, openecraft_panes::app::engineering::paste_tags_name(tags));
+            }
+            ui.checkbox(&mut t.draft.paste_ask, tr("Ask at each paste, with this choice first"));
+            ui.label(RichText::new(tr("The other paste commands and the choice beside a macro go before this setting.")).weak());
+            openecraft_ui::ui_kit::hairline(ui);
+            ui.checkbox(&mut t.draft.paste_prefix, tr("Count the number in front of the letters (-3M1 becomes -4M1)"));
+            ui.label(RichText::new(tr("For copies with new tags. Tags without such a number are numbered as before.")).weak());
+            // The answer to the question can be new tags whatever comes first.
+            ui.add_enabled_ui(t.draft.paste == PasteTags::New || t.draft.paste_ask, |ui| openecraft_panes::app::member_numbers_ui::paste_scheme(ui, &self.session.prj, &mut t.draft.member_scheme));
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            ui.label(tr("Groups of devices numbered automatically"));
+            for group in DeviceGroup::ALL {
+                let mut on = !t.draft.not_numbered.contains(&group);
+                if ui.checkbox(&mut on, group.name()).changed() {
+                    if on { t.draft.not_numbered.remove(&group) } else { t.draft.not_numbered.insert(group) };
+                }
+            }
+            ui.label(RichText::new(tr("Devices of the other groups keep their tag when pasted and get one to be numbered later (-K1?) when placed.")).weak());
+        });
         openecraft_ui::ui_kit::card(ui, |ui| {
             ui.checkbox(&mut t.draft.by_format, tr("Tag new devices by format"));
             ui.label(RichText::new(tr("Off: identifying letters and a counter per structure (-K1, -K2).")).weak());

@@ -71,6 +71,12 @@ device `-A1` with the designation `L`. The first colon ends the tag, unless a de
 tag holds a colon exists. Text without a device tag before the colon (`+24V:1`) stays a
 designation.
 
+*…* beside *Belongs to device* opens *Assign to existing device* with the devices the function
+can belong to: a contact, for example, only to one with a main function. The search field narrows
+the list, and so does a filter: one of your filter schemes for devices or a filtered device view of the
+project, with a box for each of its quick inputs. *Choose view › Filter…* of the devices navigator
+makes them ([reports and checks](reports-and-checks.md)). A click on a device moves the function to it in one undo step.
+
 *Texts in the page scale* in the properties of a box (`scale_texts`) draws its tag, function
 text and other texts in the scale of the page on schematic pages: at 1 : 2 half as large. On
 other pages, and for the boxes of older projects, they keep their size. The readability check
@@ -164,6 +170,14 @@ nothing is renumbered, and an identifier added later to a reordered level goes t
 use these aspects or letter codes are written in the file format 3. Templates start the structure of a machine, a process plant,
 a manufacturing line, a power supply system or a building with example identifiers.
 
+**Structure for another project.** *Structure management › Save as template…* writes the
+structure as a file: aspects, prefixes and separators, the schemes of the device tags,
+letter codes, identifiers, codes of the document kinds and work areas. *Load template…*
+takes it into another project in one undo step: the pages and devices that follow from it
+are renamed, identifiers the project has already keep their descriptions, and what the file
+does not set stays. The file is refused, naming them, when two pages or two devices would
+get one name. Command line: `export_structure_template`, `apply_structure_template`.
+
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
 contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or
@@ -217,6 +231,40 @@ of contents (a column per level); page numbers can count per designation, so tha
 it. Commands: `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspects that only describe a page.** *Only describe the page* in the structure management marks aspects that
+stay on the page and that its devices inherit, but that its full name leaves out: with the location
+marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numbers. While two pages would
+then have one full name, the change is refused and names them, ten at most. Command:
+`set_structure_aspects --describing`.
+
+**Which aspects name a device.** *Device tags* in the structure management says for general devices, terminal strips,
+cables and device boxes what each aspect does: *Identifying* aspects are part of the tag, a *Describing* one is not
+and is that of the place of the device, one that is *Not available* the devices do not have. With the location
+describing the terminal strips, `=F1+MC-X1` becomes `=F1-X1` and new strips are named like that; its property
+Location still says `MC`. The devices are renamed in one step. While two of them would then have one tag, or a
+released page would change, it is refused. The check *Aspects of device tags* finds tags that came in another way.
+Command: `set_device_scheme`.
+
+**Several identifiers at once.** *Edit several identifiers* in the structure management replaces a text in the
+identifiers and their descriptions, turns identifiers into upper case or defines the rows copied from a
+spreadsheet (identifier, description). It shows what changes before; a character that is not allowed is
+refused, and identifiers that get the same text become one only when *Join identifiers that get the same text*
+is on. A rename asks whether the levels below follow (`A1.1` with `A1`). A rename that would give two pages one
+full name is refused and names them. Commands: `replace_in_structure`, `upper_case_structure`,
+`paste_structure`, `rename_structure --levels_below`.
+The table shows beside a renamed identifier what it was called when the table
+first showed it. A description can have several lines (Enter).
+
+**Another identifier for the pages of a node.** In the Pages pane, listed by structure, a double-click on a node
+or *Rename…* in its menu gives the pages below it another identifier, with the functions on them; the rest of
+the project keeps the old one. A device that also has functions on other pages is separated: they keep their tag.
+With *Functions on other pages too* it goes along as a whole. The dialog shows what changes before, and joins
+devices whose new tag exists already only on request. Command: `rename_page_structure`.
+
+**Descriptions in several languages.** The descriptions of the identifiers and of the codes of the document kind
+are texts of the project: the dictionary (*Project data › Project languages…*) lists and translates them, and an
+export in another language writes them in it, in title blocks and reports.
+
 ## Live cross references
 
 Contacts show where their coil is (`/3.4`), coils show a
@@ -236,7 +284,10 @@ created with *New project* (a project template carries its own).
 
 PLC inputs and outputs refer to the main function of their card, the PLC box or black
 box with the same tag (`/2.1`), and that main function lists them, as a main function
-lists its contacts; points without such a box refer to nothing.
+lists its contacts; points without such a box refer to nothing. A point on an overview page
+and the point of the schematic with the same card tag, function definition and connection
+point designation refer to each other; the address does not count. The table of the
+representation types switches these references off (multi-line and overview).
 
 A main function lists its auxiliary contacts, and its contact image shows them, in the
 order of the device definition: first the contacts the function templates of its parts
@@ -256,6 +307,44 @@ function definition or the project). *Never* also leaves out the contact image o
 function and the cross reference of an interruption point. Commands:
 `set_cross_references --first_only`, `set_properties`.
 
+*Main functions refer to their devices in the panel layout* adds the page and column of the device on the mounting
+layout pages to the cross references of a main function; off in a new project. The prefix for pages of the panel layout
+(*Prefix by the kind of the target page*) marks these references, for example `%8.3`. Ctrl + click leads to the
+mounting layout page. Command: `set_cross_references --panel_layout true`.
+
+*The panel layout refers to the main functions* is the other direction: the legend of the mounting layout pages lists
+every device with a tag, those without a number after the numbered ones, each with page and column of its main
+functions. The columns of the legend are wider then, so the views can get a smaller scale. Command:
+`set_cross_references --panel_legend true`.
+
+*Main functions refer to their devices in the device list* adds the page and column of the row of the device on the report
+pages with the device list to the cross references of a main function, with *Auxiliary functions too* also to those of an
+auxiliary one; off in a new project. A device is named once in each list, at its first row. The prefix for report pages
+marks these references, for example `>7.1`. The list shows the way back in its column *Location*. Command:
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
+*Manual cross reference* (`function.manual_cross_reference`) in the *Properties* tab of a function is a text of one or
+several lines written before the automatic cross references, for example the place in a document outside the project.
+It also shows where these are switched off with *Never*; an interruption point has its own text instead. Command:
+`set_properties`.
+
+*Which representation types refer to each other* is a table of the ways a function is drawn: a cleared box
+switches the cross references of functions drawn as its row (single-line, say) to those drawn as its column
+(multi-line) off, in that direction only. Command: `set_cross_references --no_references single_line>multi_line`.
+
+Further switches write references *In parentheses* (`(/3.4)`), with the *Row before the column* (`/3.B.4`),
+*Without the page on the same page* (`.4`) or with *Only the differing aspects of another page*: on a page of
+`=A1+CAB1` a target in `=A1+CAB2` is then `+CAB2/3.4`. *Prefix by the kind of the target page* gives references to
+overviews, reports or the panel layout a mark of their own. All change every reference of the project at once.
+
+**Subprojects.** In a subproject the functions and interruption points keep naming their counterparts on the pages that
+stayed in the main project, as they did there: a contact its coil, a coil its contacts in its contact image, an
+interruption point the points it belongs to. These references are texts, because the pages they lead to are not in the
+file; the prefix *Main project of a subproject* marks them, and the check does not report such a counterpart as missing.
+They show the state at the time the pages were taken out and are gone once the subproject is inserted. Those to
+the device list are left out. `list_cross_references` names them as `external`; prefix:
+`set_cross_references --prefixes '{"external":"^"}'`.
+
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
 image of coils and overload relays* switches it off; *Also for other devices with
@@ -271,6 +360,22 @@ if there are any) and the cross references of the contacts below it in their col
 changeover contact in both. Commands:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+*Table with cross references* is a ruled table with a column per kind of contact; its
+headings are the contacts themselves or texts of your own, and a contact of the part that
+is not placed yet stands there by its connection points. Further options put the cross
+references on the left, arrange the contacts vertically side by side, underline the cross
+references of the contacts that open, make the texts smaller, hide the first or second
+designation and leave out the contacts that are not placed. *Own cross reference* writes the
+place of the symbol itself above the image; the numbers and types of the first two parts of the
+device can stand above or below it, and the image makes room for them. The image can be turned by 90, 180 or 270 degrees; its texts
+stay readable from below or from the right. A cross or table can have a least width and height;
+0 fits it to its entries. *Contact image with settings of
+its own* in *Property placement* gives one device its own form and options, which win over
+those of the project; *No contact image* as its place lists its contacts as cross references
+beside its tag instead, and any other place draws one although the project draws none. A
+placement scheme saved from the symbol carries these settings. Command: `set_contact_image`
+(with `id` for one device).
+
 Besides the interruption point with its open arrow the library has a compact one (*Interruption point, compact*, `intr_compact`): a short stem with a small filled arrow and its name beside the tip, for dense distribution drawings. It behaves as the other in every way: direction, chains and cross references come from its function, not from its drawing, and replacing one by the other keeps them.
 
 In a chain an outgoing interruption point (its arrow points right or down) refers only
@@ -280,6 +385,22 @@ running over many pages shows the next and the previous page instead of a long l
 When the conductor comes in at several points of the next page, the outgoing point
 lists them all, and each of them refers back to it. The first page refers on, the last
 back; points all on one page refer to each other.
+
+*Points with this name* in the *Display* tab of an interruption point lists the points of its name in their order, shows one with a
+click and moves them up and down: the order decides the pairs, the source of the star and the way of the chain. Without an
+order by hand it is the schematic order (*Schematic order* returns to it); a point placed later comes after the sorted
+ones. *Names* beside the name offers the names in use, those without a counterpart first. Commands:
+`list_interruption_points`, `sort_interruption_points`.
+
+The pane *Interruption points* (*Connections › Navigators*) lists all names with their points in order: what each refers to, the points without
+a counterpart (also those names alone), and the same moves up and down. The button beside a name places one more point of it with the next
+click on the page.
+With interruption points selected on the page, the arrow button beside a name gives them this name, and the copy button beside a point gives them its
+name, function text and properties, but not how it is drawn or sorted. Command: `name_interruption_points`.
+
+*Source of the star* in the same place (property `function.interruption_star`, command `set_properties`) makes one name a
+star in every mode: its source refers to all other points of the name and they refer to it, and the other names go on as
+the project sets. With several sources each of the other points refers to all of them.
 
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
 in the same dialog: `{ref}` the reference as above (the default), `{page}` and
@@ -399,6 +520,12 @@ forward* and *Send backward* pass only the next one that overlaps them (`bring_f
 *Properties…* (F2) in the same menu opens the properties of whatever is selected, and *Layer* lists the layers with a check
 mark at the current one and puts all selected texts, shapes, dimensions and images onto the one clicked, in one undo step.
 
+**Groups** (*Home › Group objects*, *Ungroup*): the grouped objects of a page are selected by a click on one of them
+and moved, copied and deleted together; groups nest, and *Ungroup* breaks up the outer one only. Properties and
+functions of one object stay those of the object clicked; for a text or graphic they are those of the function of the
+group, multi-line before single-line. Alt held at the click picks one object alone; it stays in its group when it is moved. With
+*Grouping* off every object is on its own, and copies are in no group. Commands: `group_items`, `ungroup_items`.
+
 **Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (F8) opens a small
 window while a placing or drawing tool, or *Set base point*, waits for a point on the page
 worked in: `x y` and `length<angle` start from the base point, `@dx dy` and
@@ -452,6 +579,63 @@ pressing the mouse over the page gives the page back to the pointer; F9 shows or
 the cursor. The keys stay with a text field that has the keyboard; they can be changed in
 *File › Settings › Keys and gestures*.
 
+With several symbols selected, the *Properties* pane lists the properties their devices and
+their functions have in common. A value they share is shown, *(several)* stands where they
+differ, and an entry goes to all of them as one undo step, or to none when one refuses it.
+*Home › Find › Select same type* extends the selection to the same symbols, wires, texts or
+shapes of the page. Command: `set_properties` with `objects`.
+
+*Table of objects* (*Project data › Tables*) collects objects of several pages in one table: *Add
+the selection* adds the selected functions with their devices and the cables of the selected
+wires, page after page. *Add column* picks the properties; a dash stands where an object has no
+such property. The arrow of a column writes its first value to all rows that have the property,
+as one undo step. Commands: `list_property_table`, `set_properties` with `objects`.
+
+*Add tag column* splits the device tag: the function, the location and the other identifiers, the
+device above, digits, letters, counter and subcounter each in a column of its own. A cell renames
+the device or the cable; at a function it moves that function alone to the device of its new tag, as
+*Parts of the tag…* does. The arrow gives all rows the part, or none when one of them cannot have
+it: a device never joins another one this way. A double click on a heading names the column, and the arrows beside it move it to the left or right. Command: `set_tag_part`; `list_property_table` takes `tag.letters` and the like.
+
+*Save scheme* keeps the columns of the table and their names in the project under the name typed; *Scheme*
+brings them back, *Delete scheme* removes them. The rows are not part of it. A scheme is an export profile
+like those of *Edit in table*, with `objects` as its table, and gets into other projects as one: with the
+company library or a project template. Its export writes all devices, cables and placed functions that have one
+of the columns; the file is not read back. Commands: `set_export_profile`, `remove_export_profile`.
+
+*Paste* makes the copied devices new ones with the next free tags. *Paste and keep tags*
+(`Shift+V`) leaves their tags as they are: the functions join the device of the same tag, a
+further main function of it as an auxiliary one; cables get tags of their own either way.
+Command: `copy_items` with `tags` and `to_page`.
+
+*Paste to number later* gives the pasted devices tags with a question mark (`-K1?`) and uses up
+no number. *Device numbering…* with *Only tags with a question mark* numbers them in one run and
+leaves all other tags. Until then the check `open_tags` names them, and cables with such a tag.
+Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
+
+*Device tags…* sets for the project what *Paste*, *Multiple copy…* and macros do with devices it already has: new tags
+(the default), keep the tags, or tags to be numbered later. *Paste with new tags* and the two commands above go before
+it. Commands: `device_tags` with `paste`; `copy_items` and `insert_macro` without `tags` follow it.
+
+With *Ask at each paste, with this choice first* there, *Paste* and `Ctrl+V` ask which tags the devices get before
+anything is pasted. *Always paste this way in this project* takes the answer as the project's choice and ends the
+question. *Multiple copy…* and macros, those of the insert center too, ask in the same way, unless tags are chosen
+beside the macro. Command: `device_tags` with `paste_ask`; commands never ask.
+
+Terminals numbered with digits follow the same choice: with new tags they take the next free numbers of their strip, or
+those of the numbering scheme chosen under *Pasted terminals and pins*, which numbers the pins of a new plug too; with
+the tags kept they keep their designations; to be numbered later they get a `?` in place of the number, which *Number by
+rule…* with *Only designations with ?* numbers. Command: `device_tags` with `member_scheme`.
+
+The same dialog switches the automatic numbering off for groups of devices: general devices, fluid devices, device
+boxes, terminal strips, plugs and PLC cards. A device of such a group keeps its tag when it is pasted and gets one to
+be numbered later (`-K1?`) when it is placed. *Paste with new tags* and the tags chosen beside a macro or in a command
+go before it. Command: `device_tags` with `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Where tags carry a number in front of the letters (`-3M1`, `-1CR`), the same dialog can let copies with new tags count
+that number: `-3M1` becomes `-4M1` and `-3M2` beside it `-4M2`, instead of the next `-M` tag without it. Tags without
+such a number are numbered as before. Command: `device_tags` with `paste_prefix`.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal
@@ -473,6 +657,15 @@ own; the device list, terminal, plug and PLC diagrams use it. Texts turn with a
 rotated selection; DXF / DWG import keeps text rotation, alignment and width factor. The texts of a symbol
 have a width factor too, set in the properties of the symbol editor. Command line /
 MCP: `add_text`, `update_text`.
+
+*Function texts of the device…* (*Devices*, or the menu of a selected symbol) lists all functions of a device, placed
+or not, with their function texts. *Use for all* carries one text over to the others, translations included; *Apply*
+enters what was edited as one step. A function on a released page keeps its text. Command line / MCP:
+`list_function_texts`, `set_function_texts`.
+
+*Rename device…* onto a tag that is taken offers to merge the two devices and lists what does not go together: values
+that differ, with a choice of the one that stays, two main parts or main functions and connection points both have.
+Command line / MCP: `list_merge_conflicts`, `rename_device` with `merge` and `take`.
 
 ## Schematic graphics
 
@@ -525,6 +718,17 @@ sectors take a typed *Start angle* and *End angle*; angles count counter-clockwi
 pointing right. Command line / MCP: `get_shape_segments`, `set_shape_point`,
 `set_shape_segment`, `set_arc_angles`, `insert_shape_point` and `remove_shape_point`.
 
+**Trim tools** (*Edit › Graphics*) change the lines and outlines on a page. *Cut off section* removes the
+section clicked, up to the next crossing with another shape, corner or end on both sides: a circle becomes an arc, a
+rectangle a polyline, and a shape nothing crosses is gone. *Change length* moves an end of a line, arc or open
+polyline along it, to a click, to a crossing under the pointer or by a typed length (below 0: shorter). *Round
+corners* and *Chamfer corners* work on the corners of rectangles, polylines and polygons and on two lines whose ends
+meet, which get an arc or a line between them; the radius or width, clicked or typed, stays for the next corners until
+the tool ends. A shape of a group is trimmed alone, and what is added joins its group. Splines are left out. Segments of
+polylines and polygons can be arcs (*Arc* in the segment table, degrees counter-clockwise); older versions draw them
+straight. Commands: `cut_off_shape`, `change_shape_length`, `fillet_corner`, `chamfer_corner`, and `sweep` of
+`set_shape_segment`.
+
 A selected item shows **grips** that change its size or shape while dragged, on the
 grid: the corners and edge middles of rectangles, ellipses, structure boxes and device
 boxes, the corners of images (the aspect ratio is kept), the ends and corner points of
@@ -556,9 +760,12 @@ dot, so that it never looks like a crossing. *Connections › Wire crossings…*
 both with a preview; the setting is saved with the project and in settings schemes
 and applies to the canvas and the PDF, SVG and DXF export alike. Command line / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). The same
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). The same
 dialog sets which end of a connection is its source ([Source and
 target](connections.md#source-and-target)).
+
+The same dialog sets the **mark of the connection definition points**: a diamond, a short stroke, a dot or no mark, only the
+values beside the wire. A point that shows no value always has a mark, and a selected point too, so that it can be found.
 
 A wire that ends on the connection point of a device belongs to that point: a wire
 running across the point is not connected there (no T-connection, no dot) unless a
@@ -714,10 +921,26 @@ pins, cables, part numbers, descriptions) with case and whole-word options, jump
 to the hits and replaces text in free texts, function texts and descriptions
 (released pages stay). Commands: `find`, `replace_text`.
 
+The text is read as it is written, with wildcards (`*` any characters but blanks, `?` one of
+them: `M1*` finds `-M1` and `-M12`, not `-KM1`) or as a regular expression, whose first group
+is `$1` in the replacement. *Only the current page* and *In the structure* (`=A1+L1`: devices,
+terminals and cables by their tag, the rest by its page) limit the search and the replacement.
+Potentials and placed macros are found by name.
+
+Hits ticked in the list are replaced alone with *Replace chosen*; *Next hit* and *Previous
+hit* (`Ctrl+G`, `Ctrl+Shift+G`) go through the results on their pages.
+
+*Saved searches* keeps a search under a name with everything set for it and runs it again with
+one click, in every project; the searches are kept in the settings of the user.
+
+*Go to* (*Home › Find*, also with a right click on a device) lists every place of the selected
+device: its functions on the pages and its items in the panel layout, there in the 2D and the 3D
+view. A click goes there. Command: `list_placements`.
+
 ## Navigators
 
 Pages (optionally grouped by structure with the descriptions of the
-structure management), devices (select on page, place further functions, rename),
+structure management), devices (select on page, place further functions, rename, select a part),
 connections (filter, show, select, add a connection definition), cables (cores in
 their order with their wires, *Move up* / *Move down*, cable definitions, draw a cable definition), layers and the check.
 The *Unplaced* tab lists what the project data has but the schematic does not: the
@@ -727,6 +950,33 @@ channels of PLC cards with a device description that have no input / output symb
 that no potential connection point carries yet; drag one into the page (or click it, then
 into the page) to place it with tag, address and designations. Command:
 `list_unplaced`.
+
+The *Devices* tab lists the devices without a symbol too, marked *(no symbol)*: those planned
+ahead and those whose symbols were deleted while their data stayed. *New device…* (the button
+of the tab and *Devices › Devices* of the ribbon) creates them with tag, part and description, one or a
+row whose last number is counted on (`-K08`, `-K09`, `-K10`). Their context menu places
+the device with the symbol of its part, selects a part or deletes the device with its data.
+Commands: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
+under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a
+click or a drag places the same function again. Terminals, plug pins and PLC points stay with their
+strip, plug or card. With several symbols selected all their functions leave the page in one step; what cannot be kept
+stays there, still selected; pointing at the message shows why. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
+`place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
+
+*Generate functions…* (context menu of a device in the *Devices* tab) makes functions of a device from
+a numbering pattern and lists them before. The pattern gives the connection points of the first function,
+`13, 14`, and a range at the end goes on with them: `13, 14, 23-44` gives four contacts, `1-6` three.
+A connection point the device has already, on a page or kept unplaced, is refused, as are designations
+that do not divide evenly. The functions are in the *Unplaced* tab until they are placed. Command:
+`generate_functions`.
+
+*Place all open functions in sequence* (context menu of a device) and *Place all in sequence*
+(at a device of the *Unplaced* tab, also for the free channels of a PLC card) place one
+function with every click, each with its tag and designations; Esc ends it and the rest stays
+unplaced. With *Place all functions of a device* in the menu of the Insert center a device
+placed from there goes on with its other functions.
 
 Where a device appears, the command `list_placements` lists: its symbols on the pages and
 its items in the panel layout, each with its representation type (`multi_line`,

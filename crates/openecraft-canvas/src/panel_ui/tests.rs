@@ -4219,6 +4219,203 @@ fn the_context_menu_of_a_cable_duct_hides_the_covers_of_all_ducts() {
     assert!(items.iter().all(|i| PanelUi::covered_duct(&prj, (0, i.id)) == (i.kind == openecraft_core::panel::ItemKind::Duct)));
 }
 
+/// The shapes of a cutout in its properties: a click changes the shape about the same middle.
+#[test]
+fn the_shape_of_a_cutout_is_chosen_in_its_properties() {
+    fn text_at(shapes: &[egui::epaint::ClippedShape], text: &str) -> Option<egui::Pos2> {
+        fn find(s: &egui::Shape, text: &str) -> Option<egui::Pos2> {
+            match s {
+                egui::Shape::Text(t) if t.galley.text() == text => Some(t.pos + t.galley.rect.center().to_vec2()),
+                egui::Shape::Vec(v) => v.iter().find_map(|s| find(s, text)),
+                _ => None,
+            }
+        }
+        shapes.iter().find_map(|c| find(&c.shape, text))
+    }
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, name: "+CAB1".into(), width: 800.0, height: 1000.0, depth: 300.0, ..Default::default() });
+    let mut it = panel::new_cutout(&mut prj, 0, Face::Plate, R::from_points(p(100.0, 200.0), p(160.0, 230.0)));
+    it.cutout.radius = 4.0;
+    let id = it.id;
+    prj.layout.enclosures[0].items.push(it);
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi::default();
+    ui.select_item(id);
+    let ctx = egui::Context::default();
+    let mut time = 0.0;
+    let mut frame = |prj: &mut Project, events: Vec<egui::Event>| {
+        time += 0.1;
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 3000.0))), time: Some(time), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui_| ui.properties(ui_, prj, &an, &PartsDb::default()));
+        out.textures_delta.clear();
+        out.shapes
+    };
+    let before = prj.clone();
+    frame(&mut prj, Vec::new());
+    let shapes = frame(&mut prj, Vec::new());
+    assert!(text_at(&shapes, tr("Corner radius")).is_some() && text_at(&shapes, tr("Turn")).is_some());
+    assert_eq!(prj, before, "drawing changes nothing");
+    let mut choose = |prj: &mut Project, title: &str| {
+        let at = text_at(&frame(prj, Vec::new()), title).expect("the shape is offered");
+        let click = |pressed| egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+        frame(prj, vec![egui::Event::PointerMoved(at), click(true)]);
+        frame(prj, vec![click(false)]);
+        frame(prj, Vec::new())
+    };
+    let shapes = choose(&mut prj, CutoutShape::Hexagon.title());
+    assert!(text_at(&shapes, tr("Across flats")).is_some() && text_at(&shapes, tr("Corner radius")).is_none());
+    let it = prj.layout.enclosures[0].item(id).unwrap().clone();
+    assert_eq!((it.cutout.shape, it.cutout.radius, it.h), (CutoutShape::Hexagon, 0.0, 30.0));
+    assert!(it.center().dist(p(130.0, 215.0)) < 1e-3 && (it.w - 34.641).abs() < 1e-2);
+    let shapes = choose(&mut prj, tr("Round"));
+    assert!(text_at(&shapes, tr("Diameter")).is_some() && text_at(&shapes, tr("Turn")).is_none());
+    let it = prj.layout.enclosures[0].item(id).unwrap();
+    assert!(it.round && it.cutout.is_upright() && it.w == 30.0 && it.center().dist(p(130.0, 215.0)) < 1e-3);
+}
+
+/// The equipment of the demo's cabinet in the 3D view of the assistants: solid items, items as glass.
+fn solid_and_glass(s: &scene3d::Scene3d) -> [std::collections::BTreeSet<u64>; 2] {
+    let items = |glass: bool| s.faces.iter().filter(|f| f.side().is_none_or(|k| s.sides[k].glass)).filter(|f| f.side().is_some() == glass).filter_map(|f| f.item()).map(|(_, id)| id).collect();
+    [items(false), items(true)]
+}
+
+#[test]
+fn the_assistants_show_the_rest_see_through_or_not_at_all() {
+    let prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let w = an.wiring.iter().find(|w| w.enclosure == 0 && w.items.0 != w.items.1).unwrap();
+    let mut ui = PanelUi { look_only: true, ..Default::default() };
+    ui.focus_wire(&prj, w);
+    let scene = |ui: &mut PanelUi| {
+        let shown = ui.shown_3d(&prj, 0);
+        ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown)
+    };
+    let all = solid_and_glass(&scene(&mut ui))[0].clone();
+    let ends = std::collections::BTreeSet::from([w.items.0, w.items.1]);
+    assert!(ends.is_subset(&all) && all.len() > ends.len());
+    ui.others = Others::SeeThrough;
+    let s = scene(&mut ui);
+    let [solid, glass] = solid_and_glass(&s);
+    assert_eq!((&solid, solid.union(&glass).cloned().collect()), (&ends, all.clone()));
+    assert!(!s.wires.is_empty(), "the wire");
+    // The current item of the mounting assistant.
+    let item = *all.iter().find(|id| !ends.contains(id)).unwrap();
+    ui.focus_item(&prj, 0, item);
+    assert_eq!(solid_and_glass(&scene(&mut ui))[0], [item].into());
+    ui.others = Others::Hidden;
+    assert_eq!(solid_and_glass(&scene(&mut ui)), [[item].into(), Default::default()]);
+    // The panel layout itself shows everything.
+    ui.look_only = false;
+    assert_eq!(solid_and_glass(&scene(&mut ui)), [all, Default::default()]);
+}
+
+#[test]
+fn a_held_view_stays_from_item_to_item() {
+    let mut prj = Project::default();
+    for (k, name) in ["+A", "+B"].into_iter().enumerate() {
+        let items = [100.0, 1800.0].into_iter().enumerate().map(|(i, y)| PanelItem { id: (10 * k + i + 1) as u64, x: 100.0, y, w: 40.0, h: 80.0, ..Default::default() }).collect::<Vec<_>>();
+        prj.layout.enclosures.push(Enclosure { id: 100 + k as u64, name: name.into(), width: 800.0 + 400.0 * k as f32, height: 2000.0, items, ..Default::default() });
+    }
+    let mut ui = PanelUi { hold_view: true, ..Default::default() };
+    ui.focus_item(&prj, 0, 1);
+    let cam = ui.cam.as_mut().expect("a new view frames the enclosure");
+    (cam.yaw, cam.dist) = (1.0, cam.dist / 3.0);
+    let seen = |ui: &PanelUi| ui.cam.as_ref().map(|c| (c.yaw, c.pitch, c.dist, c.target)).unwrap();
+    let held = seen(&ui);
+    ui.focus_item(&prj, 0, 2);
+    assert_eq!((seen(&ui), ui.selection.contains(&2)), (held, true));
+    // Another enclosure: seen from the same side, as a whole.
+    ui.focus_item(&prj, 1, 11);
+    let full = view3d::default_cam(&prj, &ui.shown_3d(&prj, 1));
+    assert_eq!(seen(&ui), (1.0, held.1, full.dist, full.target));
+    // Both are shown at once: nothing moves.
+    ui.show_site = true;
+    ui.reset_camera();
+    ui.focus_item(&prj, 1, 11);
+    let held = seen(&ui);
+    ui.focus_item(&prj, 0, 1);
+    assert_eq!(seen(&ui), held);
+    // Let go: the view turns to the item again.
+    ui.hold_view = false;
+    ui.cam.as_mut().unwrap().dist /= 3.0;
+    ui.focus_item(&prj, 0, 2);
+    assert_ne!(seen(&ui).3, held.3);
+}
+
+/// Pack, one length and Fit in of the layout properties, each used with the pointer.
+#[test]
+fn rails_are_packed_lengthened_and_fitted_in_from_their_properties() {
+    fn text_at(shapes: &[egui::epaint::ClippedShape], text: &str) -> Option<egui::Rect> {
+        fn find(s: &egui::Shape, text: &str) -> Option<egui::Rect> {
+            match s {
+                egui::Shape::Text(t) if t.galley.text() == text => Some(t.galley.rect.translate(t.pos.to_vec2())),
+                egui::Shape::Vec(v) => v.iter().find_map(|s| find(s, text)),
+                _ => None,
+            }
+        }
+        shapes.iter().find_map(|c| find(&c.shape, text))
+    }
+    let mut prj = Project::default();
+    let item = |id, kind, x, y, w, h| PanelItem { id, kind, x, y, w, h, d: 10.0, ..Default::default() };
+    let items = vec![item(1, ItemKind::Duct, 0.0, 0.0, 40.0, 600.0), item(2, ItemKind::Rail, 200.0, 300.0, 100.0, 35.0), item(3, ItemKind::Rail, 500.0, 300.0, 120.0, 35.0)];
+    prj.layout.enclosures.push(Enclosure { id: 1, name: "+CAB1".into(), width: 800.0, height: 1000.0, depth: 300.0, items, ..Default::default() });
+    let an = Analysis::build(&prj);
+    let ctx = egui::Context::default();
+    ctx.all_styles_mut(|s| s.animation_time = 0.0);
+    let mut time = 0.0;
+    let mut frame = |ui: &mut PanelUi, prj: &mut Project, events: Vec<egui::Event>| {
+        time += 0.2;
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 3000.0))), time: Some(time), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |x| ui.properties(x, prj, &an, &PartsDb::default()));
+        out.textures_delta.clear();
+        out.shapes
+    };
+    let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    let place = |prj: &Project, id| prj.layout.enclosures[0].item(id).map(|i| (i.x, i.w)).unwrap();
+
+    let mut ui = PanelUi { selection: [2, 3].into(), ..Default::default() };
+    let before = prj.clone();
+    frame(&mut ui, &mut prj, Vec::new());
+    let shapes = frame(&mut ui, &mut prj, Vec::new());
+    assert_eq!(prj, before, "drawing changes nothing");
+
+    // The first button behind the word packs to the left.
+    let at = text_at(&shapes, tr("Pack")).expect("packing is offered").right_center() + egui::vec2(18.0, 0.0);
+    for events in [vec![egui::Event::PointerMoved(at)], vec![button(at, true)], vec![button(at, false)]] {
+        frame(&mut ui, &mut prj, events);
+    }
+    assert_eq!([place(&prj, 2), place(&prj, 3)], [(200.0, 100.0), (300.0, 120.0)]);
+
+    // One length for both, from the longest on.
+    let shapes = frame(&mut ui, &mut prj, Vec::new());
+    let at = text_at(&shapes, "120").expect("the longest length is shown").center();
+    for events in [vec![egui::Event::PointerMoved(at)], vec![button(at, true)], vec![egui::Event::PointerMoved(at + egui::vec2(30.0, 0.0))], vec![button(at + egui::vec2(30.0, 0.0), false)]] {
+        frame(&mut ui, &mut prj, events);
+    }
+    let (a, b) = (place(&prj, 2).1, place(&prj, 3).1);
+    assert!(a == b && a > 120.0, "{a} {b}");
+
+    // One rail between the duct and the edge of the plate; a second time there is nothing to do.
+    ui.selection = [2].into();
+    let mut fit = |ui: &mut PanelUi, prj: &mut Project| {
+        let at = text_at(&frame(ui, prj, Vec::new()), tr("Fit in")).expect("fitting in is offered").center();
+        for events in [vec![egui::Event::PointerMoved(at)], vec![button(at, true)], vec![button(at, false)]] {
+            frame(ui, prj, events);
+        }
+    };
+    fit(&mut ui, &mut prj);
+    let wide = prj.layout.enclosures[0].plate_size().0;
+    assert_eq!(place(&prj, 2), (40.0, wide - 40.0));
+    assert!(ui.status.is_empty());
+    let fitted = prj.clone();
+    fit(&mut ui, &mut prj);
+    assert!(prj == fitted && !ui.status.is_empty());
+    // A device has no length to fit in.
+    prj.layout.enclosures[0].items.push(item(4, ItemKind::Device, 400.0, 500.0, 50.0, 80.0));
+    ui.selection = [4].into();
+    assert!(text_at(&frame(&mut ui, &mut prj, Vec::new()), tr("Fit in")).is_none());
+}
+
 /// #2567: on the canvas of the light theme the grid had the colour of the canvas.
 #[test]
 fn the_grid_of_the_floor_plan_is_seen_on_what_lies_under_it() {

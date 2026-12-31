@@ -123,3 +123,91 @@ fn an_open_assembly_stands_in_the_room_air() {
     let hot = f.iter().find(|f| f.kind == crate::panel::CheckKind::Thermal && f.items.is_empty()).expect("hot spot");
     assert!(hot.message.contains("room air"), "{}", hot.message);
 }
+
+/// The plate project with a second device of 40 W, both at given heights of the door.
+fn halves(a: f32, b: f32) -> Project {
+    let mut prj = project();
+    let mut second = prj.devices["-T1"].clone();
+    second.parts[0].number = "PS".into();
+    prj.devices.insert("-T2".into(), second);
+    prj.devices.remove("-A1");
+    let items = [device(1, "-T1", "PS", 100.0, a), device(2, "-T2", "PS", 300.0, b)];
+    prj.layout.enclosures[0].items = items.into_iter().map(|i| PanelItem { face: Face::Door, ..i }).collect();
+    prj
+}
+
+fn balance_of(prj: &Project) -> Balance {
+    balance(prj, &prj.layout.enclosures[0]).unwrap()
+}
+
+#[test]
+fn the_halves_of_an_enclosure_are_compared() {
+    // 800 mm high: one device in each half.
+    let b = balance_of(&halves(100.0, 600.0));
+    assert_eq!((b.upper, b.lower, b.difference(), b.state(25.0)), (40.0, 40.0, Some(0.0), BalanceState::Even));
+    // Both above the middle.
+    let b = balance_of(&halves(100.0, 200.0));
+    assert_eq!((b.upper, b.lower, b.difference(), b.state(25.0)), (80.0, 0.0, Some(100.0), BalanceState::Unequal));
+    assert_eq!(b.items, vec![1, 2]);
+    // A quarter of the second one above the middle: 50 W against 30 W, exactly 25 % apart.
+    let b = balance_of(&halves(100.0, 375.0));
+    assert!((b.upper - 50.0).abs() < 1e-3 && (b.lower - 30.0).abs() < 1e-3, "{b:?}");
+    assert_eq!((b.state(25.0), b.state(26.0), b.state(0.0)), (BalanceState::Unequal, BalanceState::Even, BalanceState::NotChecked));
+    assert_eq!(b.items, vec![1], "the one in the half that has more");
+}
+
+#[test]
+fn a_loss_too_small_to_warm_the_enclosure_is_not_reported() {
+    let mut prj = halves(100.0, 200.0);
+    prj.parts.iter_mut().find(|p| p.number == "PS").unwrap().tech_data = "Power loss: 2 W".into();
+    let b = balance_of(&prj);
+    assert!(b.rise > 0.0 && b.rise < BALANCE_RISE, "{b:?}");
+    assert_eq!((b.difference(), b.state(25.0)), (Some(100.0), BalanceState::Negligible));
+    assert!(!crate::panel::validate(&prj, &prj.layout.enclosures[0]).iter().any(|f| f.message.contains("unequal power loss")));
+    prj.layout.enclosures[0].climate.extra_loss = 5.0;
+    assert_eq!(balance_of(&prj).state(25.0), BalanceState::NotVerified);
+}
+
+#[test]
+fn unknown_power_loss_is_never_even() {
+    let mut prj = halves(100.0, 600.0);
+    prj.layout.enclosures[0].climate.extra_loss = 5.0;
+    assert_eq!(balance_of(&prj).state(25.0), BalanceState::NotVerified, "a loss without a place");
+    prj.layout.enclosures[0].climate.extra_loss = 0.0;
+    prj.layout.enclosures[0].items.push(device(3, "-A1", "", 400.0, 100.0));
+    let b = balance_of(&prj);
+    assert_eq!((b.state(25.0), b.without_data), (BalanceState::NotVerified, vec!["-A1".to_string()]));
+    prj.layout.enclosures[0].items = Default::default();
+    assert_eq!(balance_of(&prj).state(25.0), BalanceState::NotVerified, "no power loss at all");
+    prj.layout.enclosures[0].kind = crate::panel::EnclosureKind::Assembly;
+    assert_eq!(balance(&prj, &prj.layout.enclosures[0]), None, "an open assembly");
+}
+
+#[test]
+fn the_layout_check_reports_unequal_halves_by_its_limit() {
+    let found = |prj: &Project| crate::panel::validate(prj, &prj.layout.enclosures[0]).into_iter().find(|f| f.message.contains("unequal power loss"));
+    let mut prj = halves(100.0, 200.0);
+    let f = found(&prj).unwrap();
+    assert_eq!((f.kind, f.items), (crate::panel::CheckKind::Thermal, vec![1, 2]));
+    assert!(f.message.contains("80 W in the upper half and 0 W in the lower half (100 % apart, limit 25 %): move devices down"), "{}", f.message);
+    prj.layout.checks.loss_difference = 0.0;
+    assert!(found(&prj).is_none());
+    assert!(found(&halves(100.0, 600.0)).is_none());
+    let mut low = halves(500.0, 600.0);
+    low.layout.enclosures[0].items.push(device(3, "-A1", "", 400.0, 100.0));
+    let text = found(&low).unwrap().message;
+    assert!(text.contains("move devices up") && text.ends_with("no power loss data: -A1"), "{text}");
+}
+
+#[test]
+fn the_halves_are_compared_with_the_simultaneity_factors() {
+    use crate::properties::{set, Object};
+    let mut prj = halves(100.0, 600.0);
+    let t2 = Object::Device("-T2".into());
+    set(&mut prj, &t2, "device.simultaneity_factor", "0.5").unwrap();
+    let b = balance_of(&prj);
+    assert_eq!((b.upper, b.lower, b.state(25.0)), (40.0, 20.0, BalanceState::Unequal));
+    set(&mut prj, &t2, "device.simultaneity_factor", "2").unwrap();
+    let b = balance_of(&prj);
+    assert_eq!((b.lower, b.state(25.0), b.bad_factors), (40.0, BalanceState::NotVerified, vec!["-T2".to_string()]));
+}

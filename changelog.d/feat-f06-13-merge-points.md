@@ -1,0 +1,1 @@
+- **Merge definition points:** several connection definition points on one connection are joined in one, which takes the values the others give; the connection keeps its values (`merge_definition_points`).

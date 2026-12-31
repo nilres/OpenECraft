@@ -135,6 +135,14 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   lui-même par ses ensembles. Les fichiers XML EPLAN et EDZ donnent les composants à partir
   de `<assemblyposition>` et `<moduleposition>` (`count`) ; l'export XML EPLAN les écrit
   comme `<assemblyposition>`.
+- **Modules** : un ensemble dont les composants nomment des appareils est un module. À côté d'un
+  composant de l'onglet *Accessoires* figure le repère de son appareil dans le module (`-K1` ; CSV
+  `NUM:2@-K1`, commande `set_part_components`). La macro de l'article contient l'appareil du module
+  (une boîte d'appareil `-A1`) et les appareils imbriqués (`-A1-K1`). Au placement, chacun reçoit son
+  article, aussi dans un module à l'intérieur du module. La nomenclature compte ces articles une fois,
+  comme composants du module. La vérification `module_devices` nomme un appareil imbriqué qui manque,
+  n'a pas d'article ou en a un autre ; sa correction rapide (commande `distribute_module`) donne le
+  leur aux appareils sans article.
 - **Variantes** : un article peut être une variante d'un autre (*Variante de* dans l'onglet
   *Portail de données*, `variant_of` dans les données de l'article, avec l'*ID de variante*
   `variant`). Le fichier de l'article de base contient toutes ses variantes, chacune avec son
@@ -260,6 +268,10 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   aussi. *Ouverture* est la profondeur où entre le conducteur : la longueur des embouts la
   suit. Dans la colonne CSV, ces valeurs sont derrière les limites des fils :
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  La *Longueur de dénudage* est celle du conducteur pour la borne : une extrémité nue est dénudée
+  ainsi, et là où l'ouverture n'est pas connue, un embout est au plus aussi long. Le plus petit et le
+  plus grand *Couple de serrage* de sa vis, en Nm, sont affichés par l'assistant de câblage. Les deux viennent avec
+  les articles d'EPLAN ; dans la colonne CSV, ils sont en dernier : `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Graphiques et modèles 3D
 
@@ -325,8 +337,9 @@ pièce.
 ## Articles dans le projet
 
 - **Articles du projet** : les articles sont copiés dans le projet lors de l'affectation ;
-  synchroniser le projet à partir de la base de données, transférer du projet vers la
-  base de données, supprimer les articles du projet inutilisés.
+  *Extras › Comparer les articles du projet avec la base…* liste les différences champ par
+  champ et reprend les champs cochés (commandes `list_project_part_differences`,
+  `sync_project_parts`) ; transférer du projet vers la base de données, supprimer les articles du projet inutilisés.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
   appareil avec quantité (contacteur + bloc auxiliaire).
@@ -382,6 +395,38 @@ pièce.
   leur successeur (`part_lifecycle`). Le schéma de contrôle dit lesquels sont exécutés et à quel niveau, et un message
   accepté comme contrôlé le reste à l'exécution suivante. L'arborescence des articles du projet marque ceux qui ont
   des messages ouverts, et un clic sur le message dans le volet Messages ouvre l'article.
+
+Le volet *Nomenclature* liste chaque article avec sa quantité telle que le rapport la compte,
+non groupé ou par fabricant, groupe de produits, structure ou emplacement des appareils. Un
+article s'ouvre sur ses appareils : on y change la quantité, on remplace l'article, et un clic
+sur le repère mène à l'appareil. Les câbles, les enveloppes, le matériel de câblage et de
+repérage sont nommés sans quantité modifiable. Commande : `list_bill_of_materials`.
+
+*Numéros de position* dans ce volet donne à chaque article un numéro qui reste quand des
+articles sont ajoutés ou supprimés : avec départ, pas, ordre et un comptage qui recommence par
+fabricant ou groupe de produits. *Conserver les numéros attribués* ne numérote que les articles
+sans numéro, un numéro isolé se change à son article. Le rapport montre les numéros comme
+position. Un article sans numéro n'y a pas de position, et le contrôle `bill_numbers` le nomme,
+ainsi qu'un numéro attribué deux fois. Commandes : `number_bill_of_materials`,
+`set_bill_position`, `remove_bill_positions`.
+
+*Articles sans appareil* à la fin du volet liste ce que le projet contient sans l'utiliser.
+Glissé sur une page de schéma, un article y devient un appareil. Commandes :
+`list_parts_without_device`, `place_part`.
+
+**Articles surveillés** (onglet *Appareils*, un volet) : les articles que le projet doit utiliser, saisis avant ou pendant
+le dessin du schéma, chacun avec le nombre autorisé, la partie de l'installation et une description. Un article peut avoir
+plusieurs entrées ; leurs nombres s'additionnent. Le volet montre combien sont utilisés et combien il en reste, comptés
+comme dans la nomenclature, et liste les articles utilisés absents de la liste. Le contrôle `monitored_parts` avertit
+d'un article utilisé plus souvent qu'autorisé et signale ce qui reste à utiliser. La liste ne modifie ni les appareils ni
+la nomenclature.
+*Placer l'appareil* sur une entrée accroche l'article au pointeur : le prochain clic sur une page place un appareil avec
+lui. Un article utilisé qui n'est pas dans la liste peut aussi être glissé sur une page. *Importer CSV / Excel* lit des
+entrées d'un fichier CSV ou d'un classeur Excel avec les colonnes `Part`, `Allowed`, `Section` et `Description`, ajoutées
+à la liste ou à sa place ; l'export les écrit avec les quantités utilisées et restantes. Une ligne illisible fait refuser
+le fichier.
+Commandes : `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part` ; de la ligne de commande
+`import_monitored_parts` ; exports `monitored_parts_csv` et `monitored_parts_xlsx`.
 
 ## Import et export
 

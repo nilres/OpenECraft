@@ -67,7 +67,7 @@ fn a_function_keeps_its_template_before_its_designations() {
 #[test]
 fn a_part_brings_its_assembly_into_the_project() {
     let mut db = PartsDb::default();
-    let part = |number: &str, of: &[&str]| Part { number: number.into(), components: of.iter().map(|n| Component { number: n.to_string(), quantity: 2.0 }).collect(), ..Default::default() };
+    let part = |number: &str, of: &[&str]| Part { number: number.into(), components: of.iter().map(|n| Component { number: n.to_string(), quantity: 2.0, ..Default::default() }).collect(), ..Default::default() };
     // A cycle (T.C names T.A again) ends where a part is already there.
     for p in [part("T.A", &["T.B"]), part("T.B", &["T.C"]), part("T.C", &["T.A"]), part("T.OTHER", &[])] {
         db.upsert(p);
@@ -174,7 +174,7 @@ fn the_channels_of_a_plc_card_pair_by_their_index() {
 #[test]
 fn a_part_already_in_the_project_still_brings_its_assembly() {
     let mut db = PartsDb::default();
-    let part = |number: &str, of: &[&str]| Part { number: number.into(), components: of.iter().map(|n| Component { number: n.to_string(), quantity: 2.0 }).collect(), ..Default::default() };
+    let part = |number: &str, of: &[&str]| Part { number: number.into(), components: of.iter().map(|n| Component { number: n.to_string(), quantity: 2.0, ..Default::default() }).collect(), ..Default::default() };
     for p in [part("T.B", &["T.C"]), part("T.C", &[])] {
         db.upsert(p);
     }
@@ -359,7 +359,7 @@ fn selecting_a_part_adds_its_required_accessories_unless_told_not_to() {
 /// Roadmap 2.22 PR 4: the components of an assembly at any depth, each with its way down.
 #[test]
 fn assembly_rows_name_the_assemblies_a_component_is_in() {
-    let part = |number: &str, of: &[(&str, f32)]| Part { number: number.into(), components: of.iter().map(|(n, q)| Component { number: n.to_string(), quantity: *q }).collect(), ..Default::default() };
+    let part = |number: &str, of: &[(&str, f32)]| Part { number: number.into(), components: of.iter().map(|(n, q)| Component { number: n.to_string(), quantity: *q, ..Default::default() }).collect(), ..Default::default() };
     let mut prj = Project::default();
     // Deeper than the eight levels the expansion used to stop at.
     for i in 0..12 {
@@ -505,6 +505,22 @@ fn the_reserve_of_all_devices_reads_the_pages_a_fixed_number_of_times() {
     }
     assert_eq!(walks(&prj), one);
     assert_eq!(all_reserve_functions(&prj, None)[4].1, vec![FunctionTemplate::new(FnKind::Nc, "21 22")]);
+}
+
+#[test]
+fn the_comparison_with_a_database_names_changed_missing_and_own_parts() {
+    let part = |number: &str, description: &str, current: &str| Part { number: number.into(), description: description.into(), current: current.into(), ..Default::default() };
+    let mut prj = Project { parts: vec![part("A.1", "Mine", "10 A"), part("OWN.1", "", "")], ..Default::default() };
+    prj.devices.insert("-K1".into(), crate::model::DeviceData { parts: vec![PartRef { number: "B.1".into(), count: 1, ..Default::default() }], ..Default::default() });
+    let db = PartsDb::new(vec![part("A.1", "Theirs", "12 A"), part("B.1", "New", ""), part("C.1", "", "")]);
+    let found = compare_with_db(&prj, &db);
+    assert_eq!(found.changes.iter().map(|c| (c.number.as_str(), c.fields.len(), c.missing)).collect::<Vec<_>>(), [("A.1", 2, false), ("B.1", 0, true)]);
+    assert_eq!(found.only_in_project, ["OWN.1"]);
+    assert_eq!(sync_with_db(&mut prj, &db, |_, field| field != "description"), ["A.1", "B.1"]);
+    let a = prj.parts.iter().find(|p| p.number == "A.1").unwrap();
+    assert_eq!((a.description.as_str(), a.current.as_str()), ("Mine", "12 A"));
+    assert!(prj.parts.iter().any(|p| p.number == "B.1"));
+    assert_eq!(compare_with_db(&prj, &db).changes.len(), 1, "the description still differs");
 }
 
 /// A contact on pins of a plug (roadmap F08.15) is no main part: the housing chosen gets a row of its own.

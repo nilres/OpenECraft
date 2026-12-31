@@ -59,18 +59,15 @@ Block ball valves	Блокові кульові крани
 Body	Корпус-основа
 Brake motor	Двигун із гальмом
 Built into the part	Вбудовано у виріб
-Built-in	Вбудована
 Bundled catalogs	Вбудовані каталоги
 Bunker	Бункер
 Busbar cover	Кожух збірних шин
-Busbars	Збірні шини
 C horizontal rails	Горизонтальні C-профілі
 CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (з назвами стовпців експорту), JSON, BMEcat або EPLAN XML. Вироби з тим самим номером замінюються; їхні файли зберігаються.
 Cable / tubing clamp	Кріплення кабелів / шлангів
 Cable / tubing protection	Захист кабелів / шлангів
 Cable / tubing tie	Стяжка для кабелів / шлангів
 Cable clamp rails	Рейки для кріплення кабелів
-Cable ducts	Кабельні канали
 Capacitors	Конденсатори
 Catalog {} exists already. Change it?	Каталог {} уже існує. Змінити його?
 Catalogs	Каталоги
@@ -282,7 +279,6 @@ Measurement system	Вимірювальна система
 Measuring connection points	Вимірювальні приєднання
 Measuring couplings	Вимірювальні муфти
 Measuring instruments, test devices	Вимірювальні прилади, випробувальні пристрої
-Mechanics	Механіка
 Members	Учасники
 Metering hopper	Дозатор
 Miscellaneous	Різне
@@ -362,7 +358,6 @@ PV rail connector	З'єднувач рейок для ФЕМ
 Part (source)	Виріб (джерело)
 Part (target)	Виріб (ціль)
 Part files (documents, images, models, macros)	Файли виробу (документи, зображення, моделі, макроси)
-Part {} exists already	Виріб {} вже існує
 Part {} not found	Артикул {} не знайдено
 Parts import failed: {}	Помилка імпорту виробів: {}
 Parts per catalog	Вироби за каталогами

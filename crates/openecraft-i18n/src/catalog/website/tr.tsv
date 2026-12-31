@@ -36,7 +36,6 @@ Before you switch	Geçiş yapmadan önce
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Malzeme listesi, klemens, kablo ve fiş şemaları güncel kalan sayfalar olarak, kendi çizdiğiniz formlar ve her değişikliği izleyen bir proje kontrolü.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Her ikisi de ücretsiz ve açık kaynaklıdır. QElectroTech, elektrik şemaları çizmek için uzun süredir kullanılan bir programdır. OpenECraft daha genç ve cihaz odaklıdır: şema, raporları yazan, kendini denetleyen ve pano yerleşiminde devam eden bir modeldir.
 Browse the symbols	Sembollere göz atın
-Building installation	Bina tesisatı
 Built for scripts and AI agents	Betikler ve yapay zeka ajanları için tasarlandı
 Cable diagrams	Kablo şemaları
 Cable length and voltage drop	Kablo uzunluğu ve gerilim düşümü
@@ -259,7 +258,6 @@ News	Haberler
 No messages. The project passes the check.	Mesaj yok. Proje kontrolden geçiyor.
 No screenshots: this is the page editor of OpenECraft. Select and move symbols, draw wires, place a contact and watch cross references, checks and reports follow.	Ekran görüntüsü değil: bu, OpenECraft'ın sayfa düzenleyicisidir. Sembolleri seçip taşıyın, tel çizin, bir kontak yerleştirin ve çapraz referansların, kontrollerin ve raporların bunu izlemesini görün.
 No. There is one OpenECraft, and everything this site describes is in it.	Hayır. Tek bir OpenECraft vardır ve bu sitenin anlattığı her şey onun içindedir.
-Not imported	İçe aktarılmadı
 Not public	Herkese açık değil
 Not yet. Projects of EPLAN Electric P8 and AutoCAD Electrical cannot be imported. Parts from EDZ files and EPLAN parts XML are imported with their data, symbols and 3D models, and DXF and DWG drawings as graphics.	Henüz değil. EPLAN Electric P8 ve AutoCAD Electrical projeleri içe aktarılamaz. EDZ dosyalarındaki ve EPLAN parça XML'indeki parçalar verileri, sembolleri ve 3D modelleriyle, DXF ve DWG çizimleri ise grafik olarak içe aktarılır.
 Number the connections with Connections › Wire numbering.	Bağlantıları Bağlantılar › Tel numaralandırma ile numaralandırın.
@@ -518,7 +516,6 @@ Why people look at OpenECraft	İnsanlar neden OpenECraft'a bakıyor
 Width × height × depth (mm)	Genişlik × yükseklik × derinlik (mm)
 Windows, Linux and macOS	Windows, Linux ve macOS
 Windows, Linux, macOS and the web browser	Windows, Linux, macOS ve web tarayıcısı
-Wire list	Tel listesi
 Wire lists with routed lengths, stripping lengths and ferrules after DIN 46228-4, wires sorted for wire processing machines, drilling patterns and NC data of the mounting plates.	Yönlendirilmiş uzunluklar, soyma uzunlukları ve DIN 46228-4'e göre kablo yüksükleriyle tel listeleri, kablo işleme makineleri için sıralanmış teller, delik desenleri ve montaj plakalarının NC verileri.
 Wires, cables, potentials	Teller, kablolar, potansiyeller
 Wiring and harnesses	Kablolama ve kablo demetleri

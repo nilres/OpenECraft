@@ -57,11 +57,12 @@ const DRAW_NOTHING: [(FnKind, &str); 7] = [
 ];
 
 /// The same for symbols of other kinds.
-const SYMBOLS_DRAW_NOTHING: [(&str, &str); 4] = [
+const SYMBOLS_DRAW_NOTHING: [(&str, &str); 5] = [
     ("kwh3_ct", "takes the secondary currents of its transformers"),
     ("plug_m", "nothing is plugged into it"),
     ("plug_f", "nothing is plugged into it"),
     ("earth_electrode", "leads to earth"),
+    ("busbar_point", "leads to the other points of its bar"),
 ];
 
 #[test]

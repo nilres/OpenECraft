@@ -51,6 +51,44 @@ página)** coloca una macro de ventana con el ratón, **➕ Insertar como págin
 inserta una macro de página después de la página abierta, y **Eliminar macro** quita la
 macro de la biblioteca.
 
+Una macro de ventana permanece en el cursor tras un clic, para colocarla varias veces: cada colocación es una caja de macro
+con identificadores propios y un paso de deshacer propio. Tab (*Ajustes › Atajos de teclado*) cambia la vista previa a la variante
+siguiente, cuyo nombre aparece en la indicación; las variantes que no aceptan los valores dados se saltan. Esc o un clic
+derecho termina y selecciona la macro colocada en último lugar.
+
+**Objetos de una caja de macro**: con algo seleccionado en la página abierta, *Incluir la selección* en la lista **Cajas de macro (n)**
+lo incluye en una caja, y *Sacar la selección* lo libera; nada se mueve en la página. Un objeto está como máximo en una caja, y una
+caja nunca queda vacía. Lo que contiene una caja es lo que selecciona *Mostrar*, lo que toma al guardarla en la biblioteca y lo que
+sustituye una actualización. El campo sobre la lista la filtra por macro, página o estado. Comandos: `set_macro_box_items`
+(`macro_box`, `add`, `release`) y `remove_macro_boxes` (`macro_box`, `name` o `all`), que elimina cajas y deja sus elementos, para un
+proyecto que se vaya a entregar sin ellas.
+
+**Árbol de las cajas de macro**: la lista **Cajas de macro (n)** muestra las cajas *Por macro* o *Por página*, cada nivel con el número de sus cajas. Los
+botones debajo del filtro muestran solo las de un estado: actual, modificada en la biblioteca o no está en la biblioteca.
+
+**Datos de una macro**: la ficha de una macro tiene su **Versión**, su **Proyecto de origen** y su **Origen** (un número de plano, una hoja de datos).
+Cada caja de macro los contiene con la descripción de su macro, de modo que se conocen también sin la biblioteca. Una macro con otra versión
+está *modificada en la biblioteca*: la actualización escribe los datos nuevos y deja los elementos si el contenido es el mismo. *Datos* en la
+lista **Cajas de macro (n)** cambia los de una caja: en un proyecto de macros los recibe la macro generada a partir de ella, y guardar una caja en
+la biblioteca se los da a su macro. La actualización de una macro colocada los sustituye por los de su macro. Comandos: `set_macro_box_data`
+(`macro_box`, `version`, `source_project`, `reference`, `description`) y los mismos parámetros de `define_macro_box`, `make_macro`, `define_macro` y
+`save_macro`.
+
+**Esquemas de actualización**: un esquema guarda qué cajas de macro toma una actualización: los nombres de macros y de páginas, uno por
+línea, con `*` para cualquier carácter y `?` para uno solo, y *Solo macros con otra versión*. *Nuevo esquema…* y *Editar esquema…* en la
+lista **Cajas de macro (n)** lo abren; el esquema elegido allí decide qué toma la actualización de las macros modificadas, y *Todas las
+cajas de macro* actualiza cada caja modificada. Lo que un esquema deja fuera queda como está y conserva su estado. Los esquemas pertenecen
+al proyecto y pueden venir de una norma. Comandos: `list_macro_update_schemes`, `set_macro_update_scheme` (`name`, `macros`, `pages`,
+`new_version`, `new_name`, `remove`) y `scheme` de `update_macro` y `update_macro_boxes`.
+
+**Equipos que el proyecto ya tiene**: con *Identificadores nuevos* los equipos de una macro reciben los siguientes
+identificadores libres; con *Conservar los identificadores* sus funciones se unen al equipo del mismo identificador, una
+función principal más como función auxiliar, y el equipo conserva sus artículos y datos. Los cables reciben en ambos casos
+identificadores propios. Con *Identificadores para numerar después* reciben identificadores como `-K1?`. La elección está
+junto a *➕ Insertar* en el panel Macros y vale para las macros de ventana y de página en páginas de esquema. Con otra
+macro vuelve a lo que *Identificadores de los equipos…* fija para el proyecto, que el centro de inserción también
+sigue. Comandos: `insert_macro` e `insert_library_macro` con `tags` (`new`, `keep` o `later`).
+
 **Macros 3D** de la disposición del armario: un conjunto insertado a partir de una macro
 3D la recuerda. Guardar de nuevo una macro 3D con su nombre (*Guardar como macro 3D…*) o un *Sincronizar biblioteca* que la cambia
 (*Actualizar las macros 3D colocadas*) da a cada uno de sus conjuntos los nuevos
@@ -189,6 +227,13 @@ igual cuando la macro cambia; una caja cuyos valores la macro ya no acepta, o cu
 impiden, queda como está y se nombra. Una entrada que la macro da a un símbolo se cambia en la
 macro, no en el símbolo. La comprobación *Valores de macros colocadas* (`macro_values`) lista las
 macros cuyos valores ya no encajan y aquellas cuyos símbolos se borraron.
+
+Esto vale también para las macros que solo tienen marcadores de posición. El proyecto no conserva una macro así, por lo que sus
+valores se cambian con la macro de la biblioteca de macros (`macro` del comando), mientras sea aquella con la que se colocó la
+caja; una *cambiada en la biblioteca* se actualiza primero. También se puede elegir un **conjunto de valores** (`preset`): ocupa
+el lugar de los parámetros indicados, y un marcador de posición que no nombra se conserva. Solo se ofrecen los conjuntos de
+valores que encajan con la variante y las combinaciones, aquí y en *Insertar con*; el puntero sobre *no encajan* nombra los
+demás con el motivo.
 
 *Propiedades* muestra estos valores como campos cuando está seleccionado algo de una macro
 colocada, o nada en una página hecha con una macro. Solo se ofrecen los valores que tienen una
@@ -350,7 +395,18 @@ consigo sus datos de regleta, de conector y de tarjeta de PLC.
 El viaje de ida y vuelta funciona también con archivos **Excel** (`.xlsx`: exportar,
 cambiar, importar), y sin el editor: `table_get --table devices --path devices.xlsx`
 escribe una tabla, `table_import` aplica el archivo cambiado (CSV o Excel, reconocido por
-su contenido); las tablas de informe se exportan como libros de Excel desde la
+su contenido). Una **fila nueva** crea un objeto nuevo: una fila sin clave, o una fila copiada
+con un identificador, nombre o número nuevo, se convierte en un aparato sin símbolo (queda en
+la tabla y se puede colocar más tarde), un cable, una página después de la página de la fila
+anterior o un artículo, con los valores de sus celdas; una fila cuyo objeto se borró entre
+tanto se notifica y no se aplica. Todo es un solo paso de deshacer.
+Un **esquema** (*Esquema* en la tabla) elige las columnas mostradas y escritas en un archivo, su orden, encabezados
+propios, un filtro y el idioma del archivo; las columnas *solo informativas* se escriben, pero un cambio en el archivo no
+se aplica. El archivo se lee con el esquema con el que se escribió. Un texto que el archivo tiene en una traducción no lo
+cambia el archivo: eso se hace en el diccionario. Un esquema es un perfil de exportación de las exportaciones `table`
+(Excel) y `table_csv`: `export --profile List --path list.xlsx`, y después
+`table_import --table devices --path list.xlsx --scheme List`.
+Las tablas de informe se exportan como libros de Excel desde la
 ventana Informes y con `report --format xlsx --path …` (negrita, fila de encabezado
 inmovilizada con filtro, los números como números, los códigos como `007` conservados
 como texto).

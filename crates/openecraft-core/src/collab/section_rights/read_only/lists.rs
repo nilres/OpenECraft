@@ -16,11 +16,12 @@ fn places(list: &[Terminal]) -> Vec<Place> {
 
 impl ReadOnly {
     fn shut(&self, prj: &Project, place: Place) -> Option<&str> {
-        self.page(prj.pages[place.0].id)
+        prj.pages.get(place.0).map_or_else(|| self.unplaced(), |p| self.page(p.id))
     }
 
-    fn texts_at(&self, prj: &Project, (page, sym): Place) -> Option<&str> {
-        self.texts(prj.pages[page].id, &prj.pages[page].symbols[sym])
+    /// Why the texts of the symbol at `place` ([`Terminal::page`] and [`Terminal::sym`]) may not change.
+    pub fn texts_at(&self, prj: &Project, (page, sym): Place) -> Option<&str> {
+        prj.pages.get(page).map_or_else(|| self.unplaced(), |p| self.texts(p.id, &p.symbols[sym]))
     }
 
     /// Why the designation of the terminal `t` may not change.
@@ -28,9 +29,19 @@ impl ReadOnly {
         self.texts_at(prj, (t.page, t.sym))
     }
 
+    /// Why the terminal `t` may not be opened or closed.
+    pub fn opening(&self, prj: &Project, t: &Terminal) -> Option<&str> {
+        self.shut(prj, (t.page, t.sym))
+    }
+
+    /// Why the sides of the terminal `t` may not be swapped.
+    pub fn sides(&self, prj: &Project, t: &Terminal) -> Option<&str> {
+        self.shut(prj, (t.page, t.sym))
+    }
+
     /// Why the level of the terminal `t` of the strip `list` may not change, which others drawn as the same terminal get too.
     pub fn level(&self, prj: &Project, list: &[Terminal], t: &Terminal) -> Option<&str> {
-        strips::level_symbols(list, t).into_iter().find_map(|at| self.shut(prj, at))
+        strips::level_symbols(list, t).into_iter().filter(|at| at.0 != strips::OFF_PAGE).find_map(|at| self.shut(prj, at))
     }
 
     /// Why the spare terminals of `strip` may not change: a strip placed with the length of its blocks follows them.
@@ -45,7 +56,7 @@ impl ReadOnly {
         if shut.iter().all(Option::is_none) {
             return shut;
         }
-        let keys: Vec<&str> = list.iter().map(|&(page, sym)| prj.pages[page].symbols[sym].sort_key.as_str()).collect();
+        let keys: Vec<&str> = list.iter().map(|&(page, sym)| strips::symbol_at(prj, page, sym).sort_key.as_str()).collect();
         // Keys that are not in order are all given anew.
         let in_order = |unit: Option<usize>| {
             let kept: Vec<&str> = keys.iter().zip(units).filter(|(k, u)| !k.is_empty() && Some(**u) != unit).map(|(k, _)| *k).collect();
@@ -74,7 +85,7 @@ impl ReadOnly {
 
     /// Why the terminals or pins `list` may not go back to the order of their designations: their keys go.
     pub fn sorts(&self, prj: &Project, list: &[Place]) -> Option<&str> {
-        list.iter().filter(|&&(page, sym)| !prj.pages[page].symbols[sym].sort_key.is_empty()).find_map(|at| self.shut(prj, *at))
+        list.iter().filter(|&&(page, sym)| !strips::symbol_at(prj, page, sym).sort_key.is_empty()).find_map(|at| self.shut(prj, *at))
     }
 
     /// [`ReadOnly::sorts`] for the terminals `list` of `strip`, whose settings are made with it.
@@ -82,9 +93,10 @@ impl ReadOnly {
         self.sorts(prj, &places(list)).or_else(|| self.device(strip).filter(|_| !prj.strips.contains_key(strip)))
     }
 
-    /// Why the terminals `list` of a strip may not be numbered 1 … n: those without a key among others with one get it first.
+    /// Why the terminals `list` of a strip ([`strips::all_terminals`]) may not be numbered 1 … n: those without a key among
+    /// others with one get it first.
     pub fn renumbers(&self, prj: &Project, list: &[Terminal]) -> Option<&str> {
-        let keyless = |t: &&Terminal| prj.pages[t.page].symbols[t.sym].sort_key.is_empty();
+        let keyless = |t: &&Terminal| strips::symbol_of(prj, t).sort_key.is_empty();
         let pinned = list.iter().filter(keyless).filter(|_| !list.iter().all(|t| keyless(&t))).find_map(|t| self.shut(prj, (t.page, t.sym)));
         pinned.or_else(|| strips::renumbered(list).into_iter().find_map(|(at, _)| self.texts_at(prj, at)))
     }

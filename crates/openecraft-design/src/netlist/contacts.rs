@@ -5,7 +5,7 @@ pub(super) fn enabled(prj:&Project,page:&Page)->bool {
     page.values.explicit_wire_junctions() || page.wires.iter().any(|w|w.explicit_junctions.is_some()) || page.symbols.iter().any(|s|prj.symbol(&s.sym).is_some_and(|d|!d.pin_directions.is_empty()))
 }
 
-pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBases)->PageScan {
+pub(super) fn scan(prj:&Project,page:&Page,sides:Sides,bases:&BlockBases)->PageScan {
     let mut uf=Uf {parent:Vec::new()};
     let wire_nodes:Vec<_>=page.wires.iter().map(|_|uf.add()).collect();
     let pins_only=device_points(prj,page);
@@ -15,17 +15,17 @@ pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBas
             let ends=[a.a,a.b].iter().any(|p|p.same(b.a)||p.same(b.b));
             let interior=!a.requires_explicit_junctions(page) && !b.requires_explicit_junctions(page)
                 && ([a.a,a.b].iter().any(|p|inside(b,*p)) || [b.a,b.b].iter().any(|p|inside(a,*p)));
-            let junction=page.junctions.iter().any(|p|touches(p.pos,a) && touches(p.pos,b));
+            let junction=page.junctions.iter().any(|p|!p.is_break() && touches(p.pos,a) && touches(p.pos,b));
             if ends||interior||junction {uf.union(wire_nodes[i],wire_nodes[j]);}
         }
     }
-    let mut pins=Vec::new();let mut wires=Vec::new();let mut scan=PageScan::default();let mut bridges=Vec::new();
+    let mut pins=Vec::new();let mut wires=Vec::new();let mut scan=PageScan::default();let mut bridges=Vec::new();let mut passed_pins=Vec::new();
     let mut contacts:Vec<(P,u8,u64,usize)>=Vec::new();
     for (si,s) in page.symbols.iter().enumerate() {
         let Some(def)=prj.symbol(&s.sym) else {continue;};
-        if matches!(s.func(&def),Func::Overview|Func::Graphic) {continue;}
+        if s.unwired(&def) {continue;}
         let mut nodes=Vec::new();
-        let view=device_boxes::is_view_point(prj,page,s);
+        let view=device_boxes::is_view_point(prj,page,s);let passages=s.passages(&def);
         for (i,pin) in def.pins.iter().enumerate() {
             let q=def.pin_world(i,s.pos,s.rot,s.mirror);
             let mask=def.pin_connection_directions(i,s.rot,s.mirror);
@@ -41,22 +41,26 @@ pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBas
             }
             contacts.push((q,mask,s.id,n));nodes.push(n);
             scan.connection_points.push((s.id,i,n));
-            if def.func!=Func::Junction && !pin.internal {
+            if super::passed(&passages,i) {passed_pins.push((si,s.id,i,n,attached));}
+            if def.func!=Func::Junction && !pin.internal && !super::passed(&passages,i) {
                 match device_pin_key(&def,s,i) {
                     Some(key) if view=>scan.shown.push(ShownPin {key,sym:si,id:s.id,pin:i,node:n,wired:attached}),
                     key=>{scan.device_pins.extend(key.map(|key|(key,n)));pins.push((si,s.id,i,n,def.is_fluid(),!attached));}
                 }
             }
         }
-        if bridge_terminals || !def.func.is_feedthrough() {
-            for &(a,b) in &def.bridges {bridges.push((nodes[a],nodes[b]));}
+        if s.is_piece() {
+            scan.pieces.extend(nodes.iter().enumerate().map(|(i,&n)|((s.function,i),n)));
+            continue;
         }
+        bridges.extend(super::inner_links(&def,s,sides.joins(s)).map(|(a,b)|(nodes[a],nodes[b])));
         if let Some(&n)=nodes.first() {
             if def.func==Func::Terminal {
                 let base=bases.get(&s.block).filter(|(tag,_)| s.block!=s.id && *tag==s.tag).map(|(_,label)| label.as_str());
                 scan.terminals.push(((s.tag.clone(),crate::model::terminal_blocks::key(s,base)),n));
             }
             if matches!(def.func,Func::Plug(_)) && !s.tag.is_empty() {scan.plug_pins.push(((s.tag.clone(),s.label.clone()),n));}
+            if def.func==Func::Busbar && !s.tag.is_empty() {scan.plug_pins.push(((s.tag.clone(),super::BAR.into()),n));}
             match def.func {
                 Func::Potential if !s.label.is_empty()=>scan.named.push((format!("pot:{}",s.label),n)),
                 Func::Interruption if !s.label.is_empty()=>scan.named.push((format!("int:{}",s.interruption_key()),n)),
@@ -66,6 +70,7 @@ pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBas
     }
     let wired:std::collections::HashSet<_>=wire_nodes.iter().map(|n|uf.find(*n)).collect();
     for (_,_,_,n,_,open) in &mut pins {if wired.contains(&uf.find(*n)) {*open=false;}}
+    scan.passed_open=passed_pins.into_iter().filter(|(_,_,_,n,attached)|!attached && !wired.contains(&uf.find(*n))).map(|(si,id,i,_,_)|(si,id,i)).collect();
     for v in &mut scan.shown {v.wired|=wired.contains(&uf.find(v.node));}
     for (a,b) in bridges {uf.union(a,b);}
     wires.extend(page.wires.iter().zip(wire_nodes).map(|(w,n)|(w.id,n)));
@@ -74,6 +79,7 @@ pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBas
     scan.pins=pins.into_iter().map(|(si,id,pin,n,fluid,open)|(si,id,pin,node(&mut uf,n),fluid,open)).collect();
     scan.wires=wires.into_iter().map(|(id,n)|(id,node(&mut uf,n))).collect();
     for (_,_,n) in &mut scan.connection_points {*n=node(&mut uf,*n);}
+    for (_,n) in &mut scan.pieces {*n=node(&mut uf,*n);}
     for (_,n) in &mut scan.terminals {*n=node(&mut uf,*n);}
     for (_,n) in &mut scan.plug_pins {*n=node(&mut uf,*n);}
     for (_,n) in &mut scan.named {*n=node(&mut uf,*n);}
@@ -111,7 +117,7 @@ struct PointCounts {
 /// does not branch off to the wires ending there ([`device_points`]).
 fn point_counts(page:&Page,q:P,at:&[(u64,u8,bool)],pins_only:bool)->PointCounts {
     let mut uf=Uf {parent:Vec::new()};let mut wires:Vec<(&crate::model::Wire,usize,bool)>=Vec::new();let mut sizes=Vec::new();
-    let junction=page.junctions.iter().any(|j|j.pos.same(q));
+    let junction=page.junctions.iter().any(|j|!j.is_break() && j.pos.same(q));
     for w in &page.wires {
         if !touches(q,w) {continue;}
         let endpoint=q.same(w.a)||q.same(w.b);let n=uf.add();sizes.push((n,if endpoint {1}else{2}));
@@ -143,7 +149,7 @@ fn pins_at(prj:&Project,page:&Page)->PinsAt {
     let mut at:HashMap<_,Vec<_>>=HashMap::new();
     for s in &page.symbols {
         let Some(def)=prj.symbol(&s.sym) else {continue;};
-        if matches!(s.func(&def),Func::Graphic|Func::Overview) {continue;}
+        if s.unwired(&def) {continue;}
         for i in 0..def.pins.len() {
             let side_contact=def.pins[i].internal || !def.func.has_tag();
             at.entry(def.pin_world(i,s.pos,s.rot,s.mirror).key()).or_default().push((s.id,def.pin_connection_directions(i,s.rot,s.mirror),side_contact));
@@ -153,10 +159,13 @@ fn pins_at(prj:&Project,page:&Page)->PinsAt {
 }
 
 fn all_counts(prj:&Project,page:&Page)->HashMap<(i64,i64),PointCounts> {
-    let pins=pins_at(prj,page);
+    let mut pins=pins_at(prj,page);
+    // A potential definition point lies on its wire: nothing branches off there.
+    let on_wire=|id:u64|page.symbols.iter().any(|s|s.id==id && s.sym==crate::symbols::POTENTIAL_POINT);
+    if page.symbols.iter().any(|s|s.sym==crate::symbols::POTENTIAL_POINT) {pins.values_mut().for_each(|v|v.retain(|p|!on_wire(p.0)));}
     let pins_only=device_points(prj,page);
     let mut points:HashMap<_,_>=page.wires.iter().flat_map(|w|[w.a,w.b]).map(|q|(q.key(),q)).collect();
-    for j in &page.junctions {points.insert(j.pos.key(),j.pos);}
+    for j in page.junctions.iter().filter(|j|!j.is_break()) {points.insert(j.pos.key(),j.pos);}
     points.into_iter().map(|(key,q)|(key,point_counts(page,q,pins.get(&key).map(Vec::as_slice).unwrap_or_default(),pins_only.contains(&key)))).collect()
 }
 

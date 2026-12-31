@@ -220,7 +220,7 @@ fn the_lists_of_a_branch_mark_what_is_outside_its_section() {
     assert!(devices.iter().any(|t| t.contains("-K9")), "{devices:?}");
     assert!(!devices.iter().any(|t| t.contains("-K1")), "{devices:?}");
     assert!(cables.iter().any(|t| t.contains("-W1")), "{cables:?}");
-    // Parts and panel layout are data of the whole project; -K5 is placed nowhere, so it is in no section and no list.
+    // Parts and panel layout are data of the whole project; -K5 is placed nowhere, so it is in no section.
     let limits = app.sections();
     assert!(limits[0].device("-K5").is_some());
     assert!(limits[0].parts().is_some() && app.layout_outside().is_some());
@@ -315,7 +315,8 @@ fn filling_many_rows_leaves_out_the_kept_ones() {
     let sections = app.sections();
     let fill = openecraft_panes::app::tables_ui::Step::Replace { rows: rows.clone(), column: 2, find: String::new(), replace: "Filled".into() };
     let told = openecraft_panes::app::tables_ui::kept_rows(&app.session.prj, &app.session.analysis.open, TableKind::Devices, &ViewUnits::new(), &fill, &sections).unwrap();
-    assert!(rows.len() == 2 && told.starts_with("1 rows are read only") && told.contains("Cabinet A"), "{told}");
+    // -K9 of the other cabinet and -K5, which is placed nowhere.
+    assert!(rows.len() == 3 && told.starts_with("2 rows are read only") && told.contains("Cabinet A"), "{told}");
     // Filled from the pane: one step, with what stayed told.
     let mut st = openecraft_panes::app::tables_ui::TablesUi { column: 2, replace: "Filled".into(), ..Default::default() };
     let steps = app.session.history.undo_steps();
@@ -323,7 +324,7 @@ fn filling_many_rows_leaves_out_the_kept_ones() {
     assert!(out.notices.contains(&told), "{:?}", out.notices);
     assert_eq!(app.session.history.undo_steps(), steps + 1);
     let description = |tag: &str| app.session.prj.devices.get(tag).map_or("", |d| d.description.as_str());
-    assert_eq!((description("-K1"), description("-K9")), ("Filled", ""));
+    assert_eq!((description("-K1"), description("-K9"), description("-K5")), ("Filled", "", "Spare"));
 }
 
 /// [`listed`] with the terminal strip `-X1` on both pages, a PLC card and a plug outside the section, and a potential.
@@ -387,8 +388,11 @@ fn a_kept_strip_is_neither_sorted_nor_renumbered() {
         let (mut app, ctx) = app(prj);
         app.session.analysis_now(&app.plugins);
         let sections = app.sections();
-        let out = crate::app::test_steps::click(&ctx, "Sort by designation", |ui| strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui));
-        assert_eq!(out.steps.len(), steps);
+        let mut out = None;
+        for button in ["Sort", "By designation"] {
+            out = Some(crate::app::test_steps::click(&ctx, button, |ui| strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui)));
+        }
+        assert_eq!(out.unwrap().steps.len(), steps);
     }
 }
 
@@ -436,7 +440,7 @@ fn a_file_read_into_a_table_leaves_out_the_kept_cells_after_asking() {
     let steps = app.session.history.undo_steps();
     let description = |app: &App, tag: &str| app.session.prj.devices.get(tag).map_or(String::new(), |d| d.description.clone());
     app.import_table(&ctx, TableKind::Devices, file.as_bytes());
-    let told = app.import_kept.as_ref().map(|(_, _, told)| told.clone()).expect("a question");
+    let told = app.import_kept.as_ref().map(|k| k.told.clone()).expect("a question");
     assert!(told.starts_with("1 cells are read only") && told.contains("Cabinet A"), "{told}");
     assert_eq!((app.session.history.undo_steps(), description(&app, "-K1")), (steps, String::new()));
     crate::app::test_steps::click(&ctx, "Import the other cells", |ui| app.import_kept_window(ui.ctx()));
@@ -510,6 +514,68 @@ fn a_station_with_a_held_card_is_neither_removed_nor_silently_kept() {
                 assert!(matches!(&out.told[..], [Err(why)] if why.contains("Card (sub)")), "{:?}", out.told);
             }
             assert_eq!(app.session.prj.plc.stations[0].racks.len(), 1);
+        }
+    }
+}
+
+/// The exchange of the equipment of two mounting surfaces and of the part of an enclosure in the panel layout: a branch
+/// limited to a section makes no such step, however the change came about.
+#[test]
+fn a_branch_exchanges_no_surfaces_and_no_enclosure_part() {
+    use openecraft_core::panel::{enclosure_part, surfaces, Face};
+    let open = listed();
+    let mut kept = open.clone();
+    kept.subprojects.limit = Some(held::take(&open, "sub", "Cabinet A").unwrap());
+    let part = openecraft_core::parts::catalog().iter().find(|p| openecraft_core::parts::is_enclosure(p) && p.depth > 100.0).unwrap().number.clone();
+    for (prj, may) in [(open, true), (kept, false)] {
+        for exchange_part in [false, true] {
+            let (mut app, _) = app(prj.clone());
+            let before = app.session.prj.layout.clone();
+            app.layout_view_as(true, |_, p, _, _| match exchange_part {
+                true => _ = enclosure_part::exchange(p, 0, &part).unwrap(),
+                false => _ = surfaces::exchange(p, 0, Face::Plate, Face::Left, false).unwrap(),
+            });
+            app.session.commit(true);
+            assert_eq!(app.session.prj.layout != before, may, "part: {exchange_part}");
+        }
+    }
+}
+
+/// The accessories of a terminal strip: added, moved and removed neither with the controls of the strip nor by their steps.
+#[test]
+fn a_kept_strip_keeps_its_accessories() {
+    use openecraft_panes::app::engineering::{steps::engineering_step, steps::Step, strips_pane};
+    use openecraft_core::model::strip_accessories::StripAccessory;
+    let mut open = engineered();
+    let part = openecraft_core::parts::group_choices(&open.parts, None, "Terminals").into_iter().find(|p| !openecraft_core::strips::is_terminal_part(p)).unwrap().number.clone();
+    open.strips.entry("-X1".into()).or_default().accessories.push(StripAccessory { part: part.clone(), ..Default::default() });
+    open.forms.view_defs.push(ViewDef { name: "Strip".into(), root: ReportRoot::Device, filter: "device.tag = \"-X1\"".into(), working_section: true, ..Default::default() });
+    let limit = held::take(&open, "sub", "Strip").unwrap();
+    // Held by a branch in the project, and outside the section of a branch.
+    let (mut main, mut branch) = (open.clone(), open.clone());
+    held::hold(&mut main.subprojects, limit);
+    branch.forms.view_defs.push(ViewDef { name: "Other".into(), root: ReportRoot::Device, filter: "device.tag = \"-K1\"".into(), working_section: true, ..Default::default() });
+    branch.subprojects.limit = Some(held::take(&branch, "sub", "Other").unwrap());
+    for (prj, kept) in [(open, ""), (main, "Strip (sub)"), (branch, "Other")] {
+        let (mut app, ctx) = app(prj);
+        app.session.analysis_now(&app.plugins);
+        app.eng.strip = "-X1".into();
+        let sections = app.sections();
+        // The menus of the controls do not open; that of the place is in one row with Remove.
+        for (control, choice) in [("at the end of the strip", "at the start of the strip"), ("Add accessory…", part.as_str())] {
+            crate::app::test_steps::click(&ctx, control, |ui| _ = strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui));
+            let shown = texts(&ctx, |ui| _ = strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui));
+            assert_eq!(shown.iter().any(|t| t.starts_with(choice) && (control != "Add accessory…" || t.len() > choice.len())), kept.is_empty(), "{control} {kept}: {shown:?}");
+        }
+        let strip = || "-X1".to_string();
+        let steps = [Step::AddAccessory { strip: strip(), part: part.clone() }, Step::MoveAccessory { strip: strip(), index: 0, terminal: None, before: true }, Step::RemoveAccessory { strip: strip(), index: 0 }];
+        for step in steps {
+            let before = app.session.prj.strips.clone();
+            let done = engineering_step(&mut app.session, &app.plugins, &app.parts_db, &mut app.macro_lib, step);
+            match kept {
+                "" => assert!(done.is_ok() && app.session.prj.strips != before, "{done:?}"),
+                _ => assert!(done.unwrap_err().contains(kept) && app.session.prj.strips == before),
+            }
         }
     }
 }

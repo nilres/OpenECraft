@@ -78,6 +78,30 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   et dans la vue 3D, où l'élément sélectionné est glissé sur sa face et où un appareil à
   placer va sur la face cliquée. Les propriétés affichent et modifient *Point d'accroche* et
   *Point de montage* ; choisir un point y déplace l'élément.
+- **Point d'accroche d'un ensemble.** Les éléments réunis par *Grouper en ensemble* se déplacent
+  par un point, marqué en rouge quand l'ensemble entier est sélectionné : le coin supérieur gauche
+  du cadre qui l'entoure, ou le point choisi sous *Point d'accroche* dans les propriétés, un autre
+  du cadre ou d'un de ses éléments. Tiré près d'un point de montage, l'ensemble s'y place dans les
+  deux vues ; les éléments dont le milieu se trouve sur un autre élément y sont montés. *X* et *Y*
+  à côté du point d'accroche déplacent l'ensemble par des nombres. Le point reste quand des
+  éléments arrivent ou partent, et les copies l'ont aussi ; quand l'élément du point part, le coin
+  du cadre prend sa place. Commandes : `set_group_handle`, `move_panel_group`.
+- **Contraintes.** *Dessiner › Contrainte* fixe la position de deux éléments d'une armoire l'un
+  par rapport à l'autre : cliquez un point du premier et un du deuxième, en vue de face ou en vue
+  3D ; les points proches du pointeur sont marqués. Le type se choisit sous *Contraintes* dans
+  les propriétés : points superposés, alignés, distance, décalage, angle, ou un élément qui reste
+  à sa place. Les deux vues dessinent chaque contrainte avec la valeur mesurée : en vert quand
+  elle est respectée, en rouge avec la valeur demandée quand elle ne l'est pas. Les propriétés de
+  l'armoire et d'un élément les énumèrent, changent la valeur et l'axe et les suppriment ; sans
+  *doit être respectée*, une contrainte mesure seulement. Aucun élément ne bouge à cause d'une
+  contrainte, et le contrôle `layout_constraints` signale celle qui n'est pas respectée.
+  Commandes : `add_constraint`, `edit_constraint`, `delete_constraint`, `list_constraints`.
+- Plusieurs appareils en une fois : Ctrl+clic ou Maj+clic les choisit dans la liste, *Placer
+  … appareils en rangée* prend tous ceux qu'elle montre (le filtre la réduit). Un clic pose
+  le premier et chaque autre à côté du précédent : dans la direction et à la *Distance*
+  réglées au-dessus de la vue (`R` tourne la direction), sur le rail où se trouve le premier
+  ou sur la face, au-delà des appareils déjà là. Ceux qui ne trouvent pas de place sur le
+  rail ou la face restent à placer au clic suivant. Commande : `place_devices_in_row`.
 - Couper, copier et coller dans la vue de face : cliquez du bouton droit sur un élément
   pour *Couper*, *Copier*, *Coller*, *Propriétés* et *Retirer* (les appareils
   retournent dans les appareils à placer), ou `Ctrl+X` / `Ctrl+C` / `Ctrl+V`. Les
@@ -219,12 +243,43 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   fois) ; les armoires à la pièce. La légende de l'armoire liste chaque rail, goulotte
   et jeu de barres après les appareils avec sa référence d'article, sa section
   (largeur × hauteur) et sa longueur de coupe.
+- Numéros de position de la légende : les éléments comptent à partir de 1 tant qu'aucun
+  numéro n'est donné. *Numéros de légende* dans les propriétés d'une armoire numérote ses
+  appareils, rails, goulottes et jeux de barres à partir d'une valeur de départ et d'un pas,
+  rangée par rangée, colonne par colonne ou par repère d'appareil, et donne au besoin un
+  même numéro aux mêmes articles ; *Numéro de légende* dans les propriétés d'un élément en
+  change un seul. Les numéros restent quand des éléments sont déplacés ou ajoutés (un
+  nouveau reçoit le suivant), et les pages d'implantation nomment les appareils dont le
+  repère ne tient pas par le même numéro que la légende de l'armoire. Commandes :
+  `number_panel_legend`, `set_panel_item` avec `legend_number`.
+- Les éléments se modifient aussi sur la page d'implantation : avec l'outil de sélection,
+  faites glisser un appareil, un rail ou une goulotte pour le déplacer par pas de 5 mm (ce
+  qui est monté dessus suit, un appareil s'enclenche sur le rail où il arrive),
+  déplacez-le avec les touches fléchées, pivotez-le ou supprimez-le. La page ne garde pas
+  de copie : la vue 3D et toutes les autres pages de l'armoire montrent aussitôt la
+  modification. Un clic sélectionne aussi l'élément dans l'implantation d'armoire, où s'affichent ses
+  propriétés ; un double-clic l'y ouvre. Une page validée reste telle quelle. Commandes :
+  `move_panel_items`, `delete_panel_items`.
 - Une page d'implantation peut montrer une seule face (`set_page --mounting_face door`,
   `all` pour toutes les faces) : seulement la partie de la face qu'occupent ses
   appareils, avec 40 mm autour, tracée en tirets à la plus grande échelle qui tient, et
   sous chaque appareil son porte-étiquette avec le texte de la propriété *Texte de
   l'étiquette* (`device.legend`, lignes séparées par `|`), pour imprimer une porte
   avec ses voyants et commutateurs et des étiquettes lisibles.
+- Une page d'implantation prend un **schéma d'étiquettes** (*Propriétés de la page ›
+  Schéma d'étiquettes*, `set_page --label_scheme`) : ce que montrent les étiquettes des
+  appareils, rails de montage, goulottes, jeux de barres et accessoires et comment elles
+  sont dessinées, une règle pour chacun. Le texte est un format, lu à l'élément et à son
+  appareil ou article (`item.short_tag & " " & device.function_text` sur les appareils,
+  `"L = " & item.length` sur les goulottes). Une règle fixe aussi la hauteur du texte ou
+  la plus petite, la couleur, le fond, la direction, le coin, le bord ou le milieu où se tient l'étiquette,
+  avec sa distance et son décalage, ou aucune étiquette. *Vertical là où il ne tient
+  qu'ainsi* imprime les repères des relais étroits debout sur les appareils ; un repère
+  qui ne tient d'aucune façon reçoit son numéro et la légende, sauf si le schéma dit autre
+  chose. Ce qui est réglé à la main à une étiquette passe avant le schéma, et sans schéma
+  la page est dessinée comme avant. Les schémas sont des éléments de bibliothèque : du
+  projet ou d'une norme de l'entreprise, qui passe avant. Commandes :
+  `list_panel_label_schemes`, `set_panel_label_scheme`.
 - Pages de vue du modèle (*Nouvelle page de vue du modèle*) : l'armoire, ou avec
   *Juxtaposition entière* les armoires juxtaposées avec elle, dessinée en 3D en polygones
   à ombrage plat, pour que le PDF, le SVG et le DXF montrent l'armoire construite. Une
@@ -233,9 +288,28 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   chacune avec les portes fermées ou omises (*Portes fermées*), la largeur et la hauteur
   hors tout cotées (*Cotes hors tout*) et, si on le souhaite, placée en un point de la
   page (*Placé*). La première vue peut être coupée, éclatée et porter des cotes
-  manuelles. Commandes : `add_page --kind model_view`, `set_page --view --lineup --scale`,
-  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  manuelles.
+  Une vue peut ne montrer que ce qui est sur une surface de montage, certains types
+  d'élément ou des éléments seuls avec ce qui est monté dessus, avec ou sans l'armoire
+  autour. Une vue *figée* garde son image et ne suit plus l'implantation, même quand un
+  article change ; *figé* est écrit sous le dessin, ce qu'elle montre est verrouillé
+  jusqu'à ce qu'elle soit libérée, et le contrôle signale quand l'implantation a changé
+  depuis. *Actualiser* prend l'image actuelle.
+  Commandes : `add_page --kind model_view`, `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove --only_face
+  --only_kinds --only_items --with_enclosure --freeze`.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
+
+## Disposer, serrer et insérer
+
+Les propriétés d'implantation de plusieurs éléments sélectionnés les alignent, les répartissent
+régulièrement et les **serrent** : côte à côte vers la gauche, la droite, le haut ou le bas, avec un
+écart. L'élément extrême de ce côté reste en place, et les éléments de rangées différentes sont serrés
+rangée par rangée. *Insérer entre* allonge ou raccourcit les rails, goulottes et jeux de barres
+sélectionnés, aux deux extrémités, jusqu'à la goulotte la plus proche sur leur chemin, sinon jusqu'au bord,
+avec un écart ; ce qui est monté dessus reste où il est. *Longueur* donne à tous une seule longueur. La
+commande est `arrange_panel_items` avec les actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`,
+`fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (une seule extrémité) et `length`.
 
 ## Cotations et unités
 
@@ -367,6 +441,13 @@ par armoire et par face en DXF ou DWG (contour, un calque par diamètre de trou,
 découpes, celles qui sont tournées ou arrondies par leur contour) ou CSV (avec la
 rotation et le rayon d'angle de chaque découpe).
 
+Un article sans trous de fixation, ou sans découpe pour la porte, est percé par supposition :
+deux trous dans des coins opposés, une découpe selon son contour. Le contrôle *Données de
+perçage* nomme ces éléments, et `machining_plan` et `cnc_program` les listent (`assumed`).
+*Usinage* dans les propriétés d'un élément, désactivé (`set_panel_item machining=false`),
+omet ses trous et découpes du plan de perçage et des programmes, pour ce qui est fait à la
+main ou déjà présent ; ses vis restent dans la nomenclature (`left_out` liste l'élément).
+
 Un rail de montage est toujours vissé ou riveté (*Fixation* dans ses propriétés : trou
 taraudé, trou de passage avec écrou, écrou à sertir, rivet aveugle ou goujon soudé ;
 `set_panel_item fastening=rivet`) : ses points de fixation se trouvent dans les trous
@@ -378,7 +459,9 @@ opération ; un trou d'un diamètre lisse (`Mounting holes: Ø6: …`) là où l
 reçoit des trous taraudés est un *Trou de passage*. Une page *Plan de perçage* d'une armoire (*Nouvelle page de plan de
 perçage*, `add_page kind=drilling enclosure=+CAB1`) dessine ses faces avec leurs trous
 et découpes à une même échelle, cotées depuis ce coin, avec à côté les types de trous et
-de découpes et leur nombre.
+de découpes et leur nombre. Le rapport *Légende des découpes* (`cutout_legend`)
+ne liste que les découpes, chacune avec sa lettre sur cette page, sa forme, son milieu depuis le coin inférieur gauche de la
+face, sa largeur et sa hauteur avant la rotation, le rayon d'angle, la rotation et l'élément auquel elle sert ; un contour libre a la taille de son rectangle englobant.
 
 Une porte double (voir [Porte de l'armoire](#porte-de-larmoire)) est percée vantail par
 vantail : le rapport, la page et les *Données CN* prennent chaque vantail comme une tôle
@@ -390,6 +473,91 @@ ronde ou tournée reste sur le vantail sous son milieu et est faite à la main. 
 configuration pour le fabricant de l'armoire (`export_enclosure_configuration`) liste
 les vantaux (`door_leaves`) et, pour tout ce qui est sur la porte, son vantail et sa
 place sur lui (`leaf`, `leaf_x`) ; l'import les relit.
+
+*Espace de montage › Usinage* ouvre l'usinage d'une enveloppe : chaque face usinée avec sa
+machine, ses opérations, son temps et son programme, et dessous ce qui est omis ou supposé,
+avec la raison. La machine d'une face et la stratégie s'y choisissent, et *Machines et
+outils* modifie les outils, la zone de travail et le format de programme d'une machine ou
+la copie comme machine du projet. *Enregistrer les programmes…* écrit tous les programmes de
+l'enveloppe dans un fichier ZIP, un clic sur un programme seulement celui-ci ; *Transmettre
+comme ordre* les enregistre, et le contrôle nomme les programmes modifiés ensuite. Les
+commandes sont `machining_strategy`, `set_cnc_machine` et `manufacturing_handoff`.
+
+Une découpe dans l'implantation est un rectangle, ronde, une fente, un hexagone ou un octogone
+(*Forme* dans ses propriétés). Un rectangle peut avoir un *Rayon d'angle*, et toute découpe sauf
+une ronde une *Rotation* autour de son milieu ; un hexagone et un octogone prennent leur taille
+*Sur plats*. La page d'implantation, le plan de perçage, les données CN et les programmes
+montrent la forme ; la vue 3D ne montre que la largeur et la hauteur. Les commandes sont
+`place_cutout` (par son milieu) et `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
+*Depuis un dessin…* prend le plus grand contour fermé d'un dessin DXF ou DWG comme forme : une
+polyligne fermée, un cercle ou des lignes et des arcs qui se rejoignent. Les commandes le
+prennent par `dxf`, ou les sommets par `outline` (`0,0; 60,0; 60,40; 20,40`, y vers le bas). Le
+contour est fraisé avec l'outil le plus épais qui le suit en entier. Là où chaque outil laisse
+quelque chose dans un angle aigu ou un endroit étroit, le plan dit combien ; une découpe dont
+aucun outil ne fait le tour est laissée au travail manuel.
+
+Un perçage sans foret ou poinçon de sa taille est fraisé ou grignoté, ou laissé au travail
+manuel. *Perçages sans outil de leur taille* dans la stratégie prend à la place l'outil plus
+petit ou plus grand suivant (`machining_strategy next_tool=bigger next_limit=0.3`), mais pas pour
+l'avant-trou d'un filetage ni pour les découpes. Les *Exceptions* d'une machine disent quel foret
+ou poinçon rond fait un diamètre (`set_cnc_machine exceptions="4.1 T4"`), un avant-trou aussi. Le
+plan nomme chaque perçage fait avec une autre taille (`other_size`).
+
+Les découpes tournées et celles aux angles arrondis sont fraisées le long de leur contour,
+avec l'outil le plus épais qui entre dans les angles ; une poinçonneuse les grignote avec un
+poinçon rond ou prend le poinçon rectangulaire de la taille. Si chaque outil est trop épais
+pour le rayon d'angle, le plan et le contrôle disent quel rayon les angles reçoivent.
+
+La chute d'une découpe fraisée se détache à la fin de la coupe et peut coincer l'outil. Les
+*Attaches* de la stratégie la retiennent dans la tôle : indiquez leur largeur et les longueurs à
+partir desquelles un bord en reçoit une, deux ou trois (`machining_strategy tab_width=2 one_tab_from=100`).
+L'outil est relevé au-dessus de chaque attache, qui a donc l'épaisseur de la tôle. Un quart de cercle
+compte comme un bord. Si une ou deux attaches seulement retenaient une chute, chacun de leurs bords en reçoit une de plus, pour qu'elle ne bascule pas. Le plan et le volet comptent les attaches (`tabs`), qui s'enlèvent à la main, et
+nomment une découpe qui n'a pas de place pour une attache. Les découpes grignotées n'en reçoivent pas.
+
+*Programme de reprise* fait un second programme pour chacun qui laisse des attaches (`machining_strategy
+rework=true`, `cnc_program rework=true`). Il ne fraise que là où étaient les attaches, de sorte qu'aucun
+reste n'est à limer. **Il coupe les attaches, donc une pièce encore dans la tôle se libère :
+détachez-la ou tenez-la d'abord.** Le programme s'arrête pour cela avant de commencer, et le volet le dit. Son nom se termine par `_rework`, ou comme vous le fixez. Un modèle a besoin d'une section
+`[rework]` avec l'arrêt, et le plan dit quand il n'en a pas. Les poinçonneuses et les listes CSV n'ont pas
+de reprise.
+
+Une machine dont la commande demande autre chose reçoit son propre format de programme : *Modèle
+propre* comme format (`set_cnc_machine dialect=template template="…"`), qui commence par le format ISO
+en exemple. Le modèle est un texte : des réglages (`extension`, `decimals`, `trailing_zeros`,
+`whole_point`, `plus_sign`, `line_end`, `line_numbers`, `line_prefix`), puis une section de lignes pour
+chaque étape, comme `[tool]`, `[drill]`, `[line]` ou `[footer]`, avec des variables comme `{x}`. Le
+volet montre les sections et leurs variables. Ce pour quoi un modèle n'a pas de section est laissé au
+travail manuel, et le plan le nomme. Rien ne vérifie si la machine comprend les lignes : essayez
+d'abord un nouveau modèle sans pièce.
+
+*Enregistrer la machine…* écrit une machine avec ses outils, ses exceptions et son format de programme
+dans un fichier, et *Charger une machine…* la reprend dans un autre projet. La machine chargée est
+d'abord montrée ; elle est dans le projet une fois appliquée. Si le projet a une autre machine du même
+identifiant, elle est remplacée, ou *Ajouter comme nouvelle machine* garde les deux. Les commandes sont
+l'export `cnc_machine` et `import_cnc_machine`, qui ne remplace une machine qu'avec `replace=true`. Les
+réglages que cette version ne connaît pas sont nommés et omis.
+
+*Noms des programmes* d'une machine dit comment ses fichiers sont nommés, pour une commande qui ne
+prend que des noms courts ou des numéros (`set_cnc_machine program_name="{enclosure_number}{number:3}"`).
+Les variables sont `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` et
+`{number}`, la place de la tôle dans son armoire ; `{number:3}` a trois chiffres. Un nom doit distinguer
+les armoires et les tôles. Un programme Heidenhain porte le même nom dans son texte,
+et un modèle l'a comme `{program}`.
+
+Pour une machine qui lit un dessin, *Données CN en DXF et DWG* dans la même fenêtre fixe le
+calque et la couleur du contour, des perçages, des filetages, des goujons soudés et des
+découpes. Un nom de calque peut contenir `{face}`, `{diameter}` et `{thread}` :
+`HOLE_D{diameter}` donne un calque par diamètre. *Diamètre limite* décide de ce qui est percé :
+les perçages et découpes ronds jusqu'à ce diamètre sont écrits comme perçages, les plus grands
+comme découpes, mais un trou taraudé est toujours un perçage. Un trou taraudé reçoit son
+avant-trou et son diamètre nominal, ou un seul des deux, alors sur le calque des filetages.
+*Nom du fichier* accepte `{project}`, `{enclosure}` et `{face}`. *Enregistrer toutes les tôles
+en DXF…* et *… en DWG…* écrivent chaque tôle avec un perçage ou une découpe dans un fichier
+ZIP. La commande est `nc_dxf_settings`, les exports sont `nc_dxf`, `nc_dwg` et `nc_csv`
+(`enclosure`, `face`) et `nc_zip` (`files=dxf`, `dwg` ou `csv`). Les développés des barres de
+cuivre gardent leurs propres calques.
 
 ## Câblage virtuel et taux de remplissage des goulottes
 
@@ -429,7 +597,7 @@ IEC/TR 60890, dans les propriétés de l'armoire : puissance dissipée des appar
 placés d'après les données de montage ou techniques de leurs articles (`Power loss: 7.5 W`), ou la
 *Puissance dissipée* saisie dans les propriétés de l'appareil (p. ex. une alimentation à
 mi-charge), chaque borne d'un bornier une fois, dans l'armoire où elle est placée, plus une
-dissipation supplémentaire, surface effective selon le type d'installation (seule,
+dissipation supplémentaire (celle des appareils multipliée par le facteur de simultanéité, voir ci-dessous), surface effective selon le type d'installation (seule,
 dans une rangée, isolée, murale, toit couvert), matériau (coefficient de transmission
 thermique), températures ambiante et intérieure admissible
 → température intérieure, débit d'air du ventilateur à filtre (corrigé selon
@@ -437,7 +605,18 @@ l'altitude du site), échangeur de chaleur air/air (W/K, lorsque le degré de pr
 doit être conservé) ou puissance du climatiseur, puissance de chauffage qui maintient
 aussi l'intérieur au-dessus du point de rosée de l'air ambiant (humidité relative) ;
 rapport *Climatisation des armoires*, le contrôle avertit lorsqu'un refroidissement
-est nécessaire. Le panneau *Estimation du refroidissement (CEI 60890)* dimensionne
+est nécessaire.
+
+Les appareils d'une armoire fonctionnent rarement tous à la fois : *Facteur de simultanéité* dans
+les propriétés de l'armoire (`enclosure_climate --enclosure +CAB1 --simultaneity 0.75`) est la part
+de la puissance dissipée qu'ils dégagent en même temps, et un appareil peut avoir le sien dans la
+propriété *Facteur de simultanéité* (0 à 1). Le rapport donne aussi la puissance dissipée avec tous
+les appareils en marche. Un facteur qui n'est pas un nombre de 0 à 1 est signalé par le contrôle, et
+l'appareil compte avec toute sa puissance dissipée. La dissipation supplémentaire, l'air chaud
+au-dessus d'un appareil dans la carte thermique et la vérification de l'échauffement ne sont pas
+réduits.
+
+Le panneau *Estimation du refroidissement (CEI 60890)* dimensionne
 ventilateurs et climatiseurs avec un bilan thermique linéaire ; ce n'est pas la
 vérification de l'échauffement selon la CEI 61439-1, 10.10.
 Celle-ci est le panneau *Vérification de l'échauffement (IEC 61439-1)* à côté, avec
@@ -453,6 +632,16 @@ ventilateurs et les climatiseurs les atténuent.
 
 ![Carte thermique d'une plaque de montage à côté du calcul de climatisation de l'armoire](../../images/heat-map.png)
 
+Les contrôles de l'implantation comparent aussi la puissance dissipée des moitiés haute
+et basse de l'armoire, quelle que soit la face des appareils ; un appareil à cheval sur le
+milieu compte dans les deux selon sa hauteur. Un écart de 25 % de leur somme ou plus est
+signalé comme *Inégal*, avec les appareils de la moitié qui dissipe le plus, sauf si la puissance
+échauffe l'armoire de moins de 1 K. La limite est
+*Écart des moitiés inférieur à* sous *Contrôles d'implantation* (`panel_rules --loss_difference 30`,
+0 : non contrôlé). Sans puissance dissipée, avec des appareils sans données ou avec une
+puissance supplémentaire, qui n'a pas de place, le résultat est *Non vérifié* au lieu de
+*Régulier*. `panel_thermal` donne aussi ces valeurs.
+
 ## Poids
 
 Dans les propriétés de l'armoire, *Poids total* : le poids des pièces propres de
@@ -467,8 +656,35 @@ poids et les éléments sans article comptent pour 0 kg et sont listés sous la 
 de même qu'une armoire sans article. Le
 poids est recalculé quand un article d'un appareil de l'armoire change. La commande
 `enclosure_weight` donne la même valeur. La visserie, les entretoises des rails, les
-supports de jeux de barres ainsi que les fils et câbles à l'intérieur ne sont pas comptés, et un appareil placé dans plusieurs
+supports de jeux de barres et les tuyaux ne sont pas comptés, et un appareil placé dans plusieurs
 armoires compte entièrement dans chacune.
+
+Les barres de cuivre fabriquées pour l'armoire comptent avec leur volume, sans
+leurs trous. Les fils et câbles routés comptent avec leur longueur dans l'armoire :
+un fil avec le poids de l'article que nomme son point de définition, un câble avec sa
+propriété *Poids du câble* (kg/km), sinon avec son article. Le poids d'un article vendu au mètre est
+celui d'un mètre. Rien n'est estimé : les fils et câbles sans poids comptent pour 0 kg, leur
+nombre et leur longueur figurent sous la valeur. Ce qui n'est pas routé n'est pas compté.
+
+## Trouver des éléments par filtres
+
+La commande `list_panel_items` liste ce qui est monté dans les enveloppes et les salles, pour les scripts et
+les agents IA. Tous les filtres donnés doivent être satisfaits ; sans filtre, elle liste tout :
+
+- `enclosure`, `face` et `kind` (`rail,duct`) ; `group` : les éléments d'un ensemble.
+- `tag` et `part` avec `*` et `?`, sans tenir compte de la casse ; un `part` vide trouve les éléments sans article.
+- `mounted_on` : ce qui est monté sur un élément, par exemple les appareils d'un rail, avec `nested` aussi
+  ce qui est monté sur ceux-ci ; 0 trouve ce qui est monté sur la face elle-même.
+- `property` : une comparaison avec une propriété de l'article (`part.weight > 5 kg`) ou de l'appareil
+  (`rated_power > 2 kW`). Un élément sans cette valeur est omis.
+
+La réponse indique pour chaque élément son enveloppe, sa position, sa taille et l'élément qui le porte
+(`support`). Avec `details`, elle contient toutes les données des éléments, comme les donne `list_enclosures`.
+
+```bash
+openecraft-cli -p plant.oecproj list_panel_items --kind device --mounted_on 14 --nested
+openecraft-cli -p plant.oecproj list_panel_items --enclosure +CAB1 --property "part.weight > 5 kg"
+```
 
 ## Armoires juxtaposées
 
@@ -1413,6 +1629,71 @@ montage ouverts n'en ont pas. Un projet avec des plans de montage est écrit dan
 format de fichier le plus récent, que les versions antérieures ne peuvent pas lire.
 L'exemple *Armoire avec une plaque sur entretoises* montre un relais sur une
 plaque devant la plaque de montage, avec les fils entre les deux niveaux.
+
+## Échanger des surfaces de montage
+
+*Surfaces de montage* dans les propriétés d'une enveloppe énumère les surfaces qui
+portent quelque chose ; un clic en affiche une. *Échanger* permute tout ce qui est sur
+la surface affichée avec tout ce qui est sur l'*Autre surface*, par exemple ce que porte
+la plaque de montage avec ce que porte une plaque sur entretoises ; *Déplacer là-bas*
+l'y emmène et laisse ce que l'autre porte. Les découpes et les barres de cuivre suivent,
+les appareils restent sur leur rail, et chaque élément garde sa distance au coin
+supérieur gauche. C'est une seule étape d'annulation.
+
+Rien n'est refusé par manque de place. Ce qui ne tient pas à sa nouvelle place est
+énuméré avec la raison : hors de la surface, en collision, dans une zone interdite, trop
+près des voisins, ou un accessoire dont l'article n'est pas prévu pour cette surface. Un
+clic sélectionne les éléments, et ce qui a été corrigé quitte la liste. Commande :
+`exchange_mounting_surfaces`.
+
+## Monter sur les côtés d'un élément
+
+*Monter sur ses côtés* dans les propriétés d'un élément d'une armoire fait de sa face avant, de son
+côté gauche ou droit, de son dessus ou de son dessous une surface de montage et l'affiche : une
+étiquette sur le côté d'une goulotte, une borne sur le côté d'un transformateur. Ce qui s'y trouve
+suit l'élément quand il est déplacé, tourné ou redimensionné. Le côté est une face comme les autres
+dans *Monté sur*, dans les vues, dans le routage des fils et dans l'échange des surfaces de montage ;
+en ligne de commande, elle se nomme `item12_left`. Un élément ne va pas sur un de ses propres côtés
+ni sur un côté de ce qu'il porte.
+
+Le côté d'un élément n'est pas une tôle de l'armoire : il ne figure dans aucune nomenclature, aucun
+plan de perçage ni aucun programme de machine, si bien que les trous de ce qui y est vissé ne sont pas
+listés non plus. Supprimer l'élément, ou la surface par *Retirer*, supprime ce qui y est monté. Les
+éléments sur la porte, les découpes et les appareils posés sur le fond n'ont pas de tels côtés, les
+pièces non plus. Commandes : `add_item_surface`, `remove_item_surface`.
+
+## Échanger l'article d'une enveloppe
+
+*Échanger…* à côté de l'article dans les propriétés d'une enveloppe ouvre la recherche des
+articles d'enveloppe. L'article choisi donne à l'enveloppe sa taille, son système et sa
+platine de montage, ainsi que son socle, sa charnière et ses vantaux là où il les indique.
+Tout ce qui est dans l'enveloppe reste : chaque élément garde sa distance au coin
+supérieur gauche de sa surface, ou aux bords auxquels il est ancré. C'est une seule étape
+d'annulation, et l'appareil de l'enveloppe reçoit aussi le nouvel article.
+
+Ce qui ne convient plus est énuméré avec la raison, y compris un plan de montage qui
+dépasse et un accessoire prévu pour l'article précédent mais pas pour celui-ci. Ce qui ne
+convenait déjà pas avant l'échange n'y est pas répété. Un article sans largeur, hauteur et
+profondeur est refusé. Commande : `exchange_enclosure_part`.
+
+## Reprendre d'une enveloppe semblable
+
+*Enveloppes semblables* dans les propriétés d'une armoire la compare aux autres armoires du projet et
+énumère les dix plus semblables, la meilleure d'abord, avec un pourcentage. Un quart en est la taille
+de l'armoire, le reste ses éléments : un élément compte avec sa taille, sa place sur sa surface et son
+article, ou les mots de la description de l'article quand c'en est un autre. Un élément sans
+équivalent ne compte pas.
+
+*Reprendre* donne à l'armoire ce que l'autre a et qui lui manque : plans de montage, surface de la
+plaque de montage, côtés d'éléments qui portent des éléments, ainsi que la fixation, le plan de
+perçage, la classe de collision et les réglages de goulotte des éléments qui ont un équivalent. Les
+plans gardent leurs distances aux bords quand les armoires n'ont pas la même taille ; une tôle qui
+change de taille perd son article. Ce que l'armoire indique elle-même reste, aucun élément n'est
+ajouté ni déplacé, et la porte reste telle quelle. Un élément que la machine laisse de côté dans
+l'autre armoire ne l'est pas dans celle-ci.
+
+Les éléments sans équivalent sont énumérés sous *À régler à la main*, un clic les sélectionne. C'est
+une seule étape d'annulation. Commandes : `similar_enclosures`, `take_over_enclosure`.
 
 ## Séparation interne (IEC 61439-2)
 

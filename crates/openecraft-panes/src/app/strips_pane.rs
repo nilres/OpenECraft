@@ -53,6 +53,8 @@ pub struct StripsOut {
     pub new_strip: bool,
     /// The strip that gets a spare terminal.
     pub spare: Option<String>,
+    /// The strip the dialog Generate terminals opens for.
+    pub generate: Option<String>,
     /// The view of the list of plugs with other columns.
     pub columns: Option<(ViewDef, Vec<ReportColumn>)>,
 }
@@ -69,7 +71,7 @@ impl StripsPane {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let defs = [ReportRoot::StripTerminal, ReportRoot::PlugContact].map(|root| views.shown(plugins, &session.prj, root));
+        let defs = [ReportRoot::StripTerminal, ReportRoot::PlugContact].map(|root| views.drawn(plugins, &session.prj, root));
         if self.defs == defs && self.is_current(session) {
             return;
         }
@@ -116,9 +118,15 @@ impl StripsPane {
                             for t in terminals {
                                 let menu = row_menu::begin(ui, ("terminal", tag, &t.label, t.place));
                                 if t.spare {
-                                    let payload = PlacePayload { symbol: "term", tag: tag.clone(), label: t.label.clone(), pins: Vec::new() };
-                                    if free_entry(ui, ("strip_free", tag, &t.label), payload.clone(), t.title(), shut) {
+                                    let (stored, symbol) = t.stored.unwrap_or((0, "term"));
+                                    let kept = shut.or_else(|| why_kept(sections, ReadOnly::unplaced).filter(|_| stored != 0));
+                                    let payload = PlacePayload { symbol, tag: tag.clone(), label: t.label.clone(), pins: Vec::new(), stored };
+                                    let entry = free_entry(ui, ("strip_free", tag, &t.label), payload.clone(), t.title(), kept);
+                                    if entry.as_ref().is_some_and(|r| r.clicked()) {
                                         places.place = Some(payload);
+                                    }
+                                    if stored != 0 && entry.is_some_and(|r| r.chosen(tr("Delete terminal"))) {
+                                        places.delete = Some(stored);
                                     }
                                 } else if t.place.is_none() {
                                     ui.weak(t.title());
@@ -132,6 +140,10 @@ impl StripsPane {
                             let shut = why_kept(sections, |l| l.spares(&session.prj, tag));
                             if ui.add_enabled(can_add && shut.is_none(), egui::Button::new(tr("Add a spare terminal"))).on_disabled_hover_text(shut.unwrap_or_default()).clicked() {
                                 out.spare = Some(tag.clone());
+                                ui.close();
+                            }
+                            if ui.add_enabled(can_add, egui::Button::new(tr("Generate terminals…"))).clicked() {
+                                out.generate = Some(tag.clone());
                                 ui.close();
                             }
                         });
@@ -162,8 +174,8 @@ impl StripsPane {
                             for p in pins {
                                 let menu = row_menu::begin(ui, ("pin", plug, &p.label, p.place));
                                 if p.place.is_none() {
-                                    let payload = PlacePayload { symbol: p.symbol, tag: plug.clone(), label: p.label.clone(), pins: Vec::new() };
-                                    if free_entry(ui, ("plug_free", plug, &p.label), payload.clone(), p.title(), shut) {
+                                    let payload = PlacePayload { symbol: p.symbol, tag: plug.clone(), label: p.label.clone(), pins: Vec::new(), stored: 0 };
+                                    if free_entry(ui, ("plug_free", plug, &p.label), payload.clone(), p.title(), shut).is_some_and(|r| r.clicked()) {
                                         places.place = Some(payload);
                                     }
                                 } else if ui.selectable_label(false, p.title()).offered(tr("Show")).clicked() {
@@ -184,11 +196,11 @@ impl StripsPane {
 /// takes spare terminals, and a plug is defined before it has a pin: they are listed empty
 /// ([`with_empty`]). With them the first message of a format that failed.
 fn kept(session: &mut Session, plugins: &Plugins, [of_strips, of_plugs]: &[ViewDef; 2]) -> Result<(Kept, Option<String>), String> {
-    let (tree, rows) = session.view(plugins, &of_strips.name, &ViewParams::default())?;
+    let (tree, rows) = session.view_as(plugins, of_strips, &ViewParams::default())?;
     let groups = pane_views::groups(of_strips, &tree, &["strip.tag"]);
     let mut strips: Groups<_> = groups.into_iter().map(|(heading, at)| (heading, by_tag(at.into_iter().filter_map(|i| rows.rows[i].strip_terminal().cloned()), |t: &StripTerminal| &t.strip))).collect();
     let failed = rows.error.clone();
-    let (tree, rows) = session.view(plugins, &of_plugs.name, &ViewParams::default())?;
+    let (tree, rows) = session.view_as(plugins, of_plugs, &ViewParams::default())?;
     let groups = pane_views::groups(of_plugs, &tree, &["plug.tag"]);
     let mut plugs: Groups<_> = groups.into_iter().map(|(heading, at)| (heading, by_tag(at.into_iter().filter_map(|i| rows.rows[i].plug_contact().cloned()), |p: &PlugContact| &p.plug))).collect();
     let failed = failed.or_else(|| rows.error.clone());

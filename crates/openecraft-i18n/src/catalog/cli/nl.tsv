@@ -17,7 +17,6 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	Het project ook in dit lokale bestand opslaan
 Also take over values changed on both sides since the last export	Ook waarden overnemen die sinds de laatste export aan beide kanten zijn gewijzigd
 Also verify each project (slower)	Elk project ook controleren (langzamer)
-Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Past een CSV- of Excel-bestand (.xlsx) toe dat met table_get is geëxporteerd (en in een spreadsheet is gewijzigd): de gewijzigde cellen worden ingesteld
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Past een structuursjabloon toe: de aspecten van de pagina's, de aanduidingen ervan en de codes van de pagina-aspecten (documentsoorten)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Keurt een gebruiker goed die zich op de artikelserver heeft geregistreerd, zodat die zich kan aanmelden (alleen beheerders)
 Archive file (.oecz)	Archiefbestand (.oecz)
@@ -294,7 +293,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Neemt de instellingen uit een instellingenschemabestand over
 Target folder id (root for the top folder); default the folder the project was opened from	ID van de doelmap (root voor de bovenste map); standaard de map waaruit het project is geopend
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Technische gegevens die moeten overeenkomen, bijv. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Sjabloonbestand geschreven door export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Tekst in nummer, type, fabrikant, beschrijving, groepen of catalogus; elk woord moet voorkomen
 Text to replace	Te vervangen tekst
 Text to search for	Te zoeken tekst
@@ -305,8 +303,10 @@ The parts server has no form library yet	De onderdelenserver heeft nog geen form
 The project has no file yet: pass a path	Het project heeft nog geen bestand: geef een pad op
 The project has no title blocks, report schemes or plot frames of its own	Het project heeft geen eigen titelblokken, rapportschema's of plotkaders
 The project server has no project {} for this user	De projectserver heeft geen project {} voor deze gebruiker
+The scheme {} is of the table {}	Het schema {} hoort bij de tabel {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	De toestand van de lopende simulatie: apparaten met spanning, stroom en vermogen, potentialen en de toestandswisselingen tot nu toe
 The table a pane of a plugin shows of the open project (the panes: plugins)	De tabel die een paneel van een plug-in van het geopende project toont (de panelen: plugins)
+The table scheme (export profile) the file was written with	Het tabelschema (exportprofiel) waarmee het bestand is geschreven
 The value; empty removes the value of the level	De waarde; leeg verwijdert de waarde van het niveau
 This command needs a project: --project <file>	Deze opdracht heeft een project nodig: --project <bestand>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Dit project is van voordat tekstgrootten hoogten van de hoofdletters waren (ISO 3098): de teksten worden ongeveer 11 % groter afgedrukt. upgrade_text_heights --mode scale behoudt de afgedrukte hoogte, scale_round rondt die af op 0,1 mm, keep laat de getallen staan
@@ -342,7 +342,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Schrijft het project naar een archief (.oecz: project, manifest, ingesloten bestanden, optioneel een PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Schrijft de eigenschapsdefinities, functiedefinities en schema's van het project naar een bibliotheekbestand
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Schrijft de instellingen van het project (draadnummering, potentialen, standaardwaarden en kleuren van draden, markering, standaardwaarden voor slangen, kruisverwijzingen, controleschema) naar een bestand
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Schrijft het structuurbeheer (aspecten, aanduidingen, codes van de pagina-aspecten, paginaboom, werkgebieden) als sjabloonbestand
 Writes workspaces of a workspace file to another workspace file	Schrijft werkruimten van een werkruimtebestand naar een ander werkruimtebestand
 csv (default) or eplan_xml	csv (standaard) of eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad of freecad

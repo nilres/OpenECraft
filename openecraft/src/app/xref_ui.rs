@@ -1,6 +1,6 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::model::{ContactImageForm, ContactImagePlace, InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
+use openecraft_core::model::{ContactImagePlace, InterruptionMode, XrefPage, XrefStructure, DEFAULT_INTERRUPTION_TEXT};
 use openecraft_core::references;
 use egui::RichText;
 pub(crate) use openecraft_panes::app::xref_ui::*;
@@ -34,6 +34,13 @@ impl App {
                 ui.label(RichText::new(tr_fmt!("Example: {}", sample)).monospace());
                 ui.checkbox(&mut x.first_only, tr("Show only the first cross reference to each representation type"))
                     .on_hover_text(tr("The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed"));
+                ui.checkbox(&mut x.panel_places, tr("Main functions refer to their devices in the panel layout"))
+                    .on_hover_text(tr("Page and column of the device on the mounting layout pages; the prefix for pages of the panel layout marks these references"));
+                ui.checkbox(&mut x.panel_mains, tr("The panel layout refers to the main functions"))
+                    .on_hover_text(tr("The legend of the mounting layout pages lists every device with page and column of its main functions"));
+                ui.checkbox(&mut x.device_lists, tr("Main functions refer to their devices in the device list"))
+                    .on_hover_text(tr("Page and column of the device on the report pages with the device list; the prefix for report pages marks these references"));
+                ui.add_enabled(x.device_lists, egui::Checkbox::new(&mut x.device_lists_auxs, tr("Auxiliary functions too")));
             });
             openecraft_ui::ui_kit::card(ui, |ui| {
                 openecraft_ui::ui_kit::card_header(ui, tr("Structure of the target page"));
@@ -94,15 +101,11 @@ impl App {
                     ui.checkbox(&mut x.contact_image_devices, tr("Also for other devices with auxiliary contacts"))
                         .on_hover_text(tr("Motor protection switches, circuit breakers and other main functions list their auxiliary contacts"));
                     ui.horizontal_wrapped(|ui| {
-                        for p in ContactImagePlace::ALL {
+                        for p in ContactImagePlace::PROJECT {
                             ui.radio_value(&mut x.contact_image_place, p, contact_image_place_title(p));
                         }
                     });
-                    ui.horizontal_wrapped(|ui| {
-                        for f in ContactImageForm::ALL {
-                            ui.radio_value(&mut x.contact_image_form, f, contact_image_form_title(f));
-                        }
-                    });
+                    contact_image_style_ui(ui, "project", &mut x.contact_image_form, &mut x.contact_image_options);
                     ui.label(RichText::new(tr("Drag the contact image of a selected symbol to place it by hand.")).small().weak());
                 });
             });

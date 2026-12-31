@@ -61,7 +61,7 @@ fn the_pane_lists_the_cables_and_cores_of_before_on_every_sample() {
 fn frame(ctx: &egui::Context, pane: &mut CablesPane, s: &mut Session) {
     pane.update(s, &plugins(), &PaneViews::default());
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() }, |ui| {
-        pane.ui(ui, s, &CablesCan { add: true, rename: true, cores: true, target: "", sections: &[] });
+        pane.ui(ui, s, &CablesCan { add: true, rename: true, cores: true, target: "", device: None, sections: &[] });
     })
     .textures_delta
     .clear();
@@ -189,4 +189,107 @@ fn a_core_of_a_hose_line_is_offered_hoses() {
     assert_eq!(s.prj.cable("-H1").unwrap().core_row("1").unwrap().connection, Some(key));
     assert!(hose_choices(&s.prj, &hoses, "-H1", "1").iter().any(|h| h.0 == key), "its own stays offered");
     assert!(hose_choices(&s.prj, &hoses, "-H1", "2").iter().all(|h| h.0 != key), "another core carries it");
+}
+
+/// F09.10: the text of the filter box keeps the cables whose tag, type or part contains it, in the grouped views too.
+#[test]
+fn the_filter_box_keeps_the_cables_that_contain_its_text() {
+    let mut s = Session::new(sample::demo_project(), None);
+    for args in [json!({ "tag": "=T1-W901", "cable_type": "XYZ-J 5x1.5" }), json!({ "tag": "=T1-W902" }), json!({ "tag": "=T2-W903" })] {
+        super::super::plugins_ui::run_named(&mut s, &plugins(), "add_cable", args).unwrap();
+    }
+    s.edit(Origin::default(), "part", |p| p.cables.iter_mut().find(|c| c.tag == "=T1-W902").unwrap().part = "MAKER.xyz".into());
+    let expected = std::collections::BTreeSet::from(["=T1-W901", "=T1-W902"].map(String::from));
+    let mut pane = CablesPane { filter: "xyz".into(), ..Default::default() };
+    let shown = |pane: &mut CablesPane, s: &mut Session, views: &PaneViews| {
+        pane.shown = true;
+        pane.update(s, &plugins(), views);
+        assert!(pane.error.is_none(), "{:?}", pane.error);
+        pane.tags().cloned().collect::<std::collections::BTreeSet<_>>()
+    };
+    let mut views = PaneViews::default();
+    for name in ["cables", "cables_by_structure", "cables_by_type", "cables_by_part"] {
+        views.choose(&ReportRoot::Cable, name);
+        assert_eq!(shown(&mut pane, &mut s, &views), expected, "{name}");
+    }
+    pane.filter = "w903".into();
+    assert!(!pane.is_current(&s), "another text asks the view again");
+    assert_eq!(shown(&mut pane, &mut s, &views), std::collections::BTreeSet::from(["=T2-W903".to_string()]));
+    pane.filter.clear();
+    assert_eq!(shown(&mut pane, &mut s, &views).len(), s.prj.cables.len());
+}
+
+#[test]
+fn the_message_of_spare_cores_names_what_stays_free() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let answer = json!({ "connected": [{ "core": "3" }, { "core": "4" }], "shields_left": ["SH"] });
+        assert_eq!(spares_connected(&answer, false), "Cores connected: 2, new spare terminals: 4.\nShield cores left free: SH");
+        assert_eq!(spares_connected(&json!({ "connected": [], "shields_left": [] }), false), "The cable has no free core to connect.");
+        let some = json!({ "connected": [{ "core": "3" }], "without_terminal": ["4", "GNYE"] });
+        assert_eq!(spares_connected(&some, true), "Cores connected to free terminals: 1.\nNo free terminal or connection point of their kind at both ends for the cores 4 GNYE");
+    });
+}
+
+#[test]
+fn the_message_of_collected_connections_counts_them_and_names_the_rest() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let prj = Project::default();
+        let key = ConnectionKey::new((1, 0), (2, 0)).to_string();
+        let told = |answer: Value| collected(&prj, &[], &answer);
+        assert_eq!(told(json!({ "collected": [], "not_fitting": [] })), "There is no other connection between the devices of the cable.");
+        assert_eq!(told(json!({ "collected": [{ "core": "1" }], "not_fitting": [] })), "Connections added to the cable: 1.");
+        let left = told(json!({ "collected": [], "not_fitting": [{ "connection": key, "reason": "none_free" }] }));
+        assert_eq!(left, format!("No connection fits a free core of the cable.\n{key}: the cores that fit are in use"));
+    });
+}
+
+/// The menu asks for the two strips in the order they were picked.
+#[test]
+fn laying_a_cable_names_both_strips() {
+    let (name, args) = lay("-W1", ["-X2", "-X1"], true);
+    assert_eq!((name, args), ("connect_spare_cores", json!({ "cable": "-W1", "from": "-X2", "to": "-X1", "free_terminals": true })));
+}
+
+#[test]
+fn the_message_of_a_run_counts_the_cables_and_names_those_left_out() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let skipped: Vec<Value> = (1..=10).map(|i| json!({ "cable": format!("-W{i}"), "reason": format!("-W{i}: no") })).collect();
+        let answer = json!({ "cables": [{ "changed": true, "not_fitting": [{}] }, { "changed": false, "without_terminal": ["3"] }], "skipped": skipped });
+        let text = ran_on_cables(&answer);
+        assert!(text.starts_with("Cables changed: 1, nothing to do: 1, left out: 10.\nConnections or cores without a match: 2\n-W1: no\n"), "{text}");
+        assert!(text.ends_with("-W8: no\nFurther cables left out: 2"), "{text}");
+    });
+}
+
+/// F09.10: a part that states no cores is said to be not verified; one the cable matches says nothing.
+#[test]
+fn the_pane_names_what_the_cable_lacks_of_its_part() {
+    assert_eq!(part_text(Some(&AgainstPart { in_part: vec![true], missing: Vec::new() })), None);
+    let (text, open) = part_text(Some(&AgainstPart { in_part: vec![false], missing: vec!["BU".into(), "GNYE".into()] })).unwrap();
+    assert!(!open && text.ends_with(": BU GNYE"), "{text}");
+    let (text, open) = part_text(None).unwrap();
+    assert!(open && text.contains("not verified"), "{text}");
+    // Kept for the cables with a part, anew after an edit.
+    let ctx = egui::Context::default();
+    let mut s = Session::new(sample::demo_project(), None);
+    let mut pane = CablesPane::default();
+    frame(&ctx, &mut pane, &mut s);
+    frame(&ctx, &mut pane, &mut s);
+    let with_part = s.prj.cables.iter().filter(|c| !c.part.is_empty()).count();
+    assert!(with_part > 0 && pane.drawn.parts.len() == with_part);
+    assert!(pane.drawn.parts.values().flatten().all(|a| a.missing.is_empty()), "the demo has the cores of its parts");
+}
+
+/// F09.10: missing data reads as not verified, never as enough.
+#[test]
+fn the_pane_says_whether_the_rated_voltage_suffices() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let carried = cable_voltage::Carried { stated: Some(400.0), between: Some(400.0), connections: 1, ..Default::default() };
+        let of = |rated: Option<f32>, open: usize| CableVoltage { cable: 1, tag: "-W1".into(), text: "U".into(), of_part: false, rated, carried: cable_voltage::Carried { open, ..carried.clone() } };
+        assert_eq!(voltage_text(&of(Some(500.0), 0)).unwrap(), "Rated voltage U: enough for 400 V");
+        assert_eq!(voltage_text(&of(Some(300.0), 1)).unwrap(), "Rated voltage U: too low for 400 V");
+        assert!(voltage_text(&of(Some(500.0), 1)).unwrap().contains("not verified"));
+        assert!(voltage_text(&of(None, 0)).unwrap().contains("not verified"));
+        assert_eq!(voltage_text(&CableVoltage { carried: Default::default(), ..of(None, 0) }), None);
+    });
 }

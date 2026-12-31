@@ -10,6 +10,7 @@ use openecraft_api::Plugins;
 use openecraft_core::forms::{LevelKey, ReportColumn, ReportRoot, ViewDef};
 use openecraft_core::model::Project;
 use openecraft_i18n::tr_fmt;
+use openecraft_view::quick_inputs::with_typed;
 use openecraft_view::TreeNode;
 use std::collections::BTreeMap;
 
@@ -36,7 +37,12 @@ pub fn roots(tab: LeftTab) -> impl Iterator<Item = ReportRoot> {
 /// The views chosen, by the name of the shipped view they stand in for.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(transparent)]
-pub struct PaneViews(BTreeMap<String, String>);
+pub struct PaneViews {
+    chosen: BTreeMap<String, String>,
+    /// What is typed into the quick inputs of each view, until the editor ends.
+    #[serde(skip)]
+    typed: BTreeMap<String, BTreeMap<String, String>>,
+}
 
 impl PaneViews {
     fn shipped(root: &ReportRoot) -> &'static str {
@@ -49,15 +55,35 @@ impl PaneViews {
     pub fn shown(&self, plugins: &Plugins, prj: &Project, root: ReportRoot) -> ViewDef {
         let shipped = Self::shipped(&root);
         let find = |name: &str| plugins.view_of(prj, name).filter(|v| v.root == root);
-        self.0.get(shipped).and_then(|name| find(name)).or_else(|| find(shipped)).unwrap_or_else(|| ViewDef { name: shipped.into(), root, ..Default::default() })
+        self.chosen.get(shipped).and_then(|name| find(name)).or_else(|| find(shipped)).unwrap_or_else(|| ViewDef { name: shipped.into(), root, ..Default::default() })
+    }
+
+    /// [`PaneViews::shown`] with what is typed into its quick inputs, for the rows of the pane; not to
+    /// be stored in the project.
+    pub fn drawn(&self, plugins: &Plugins, prj: &Project, root: ReportRoot) -> ViewDef {
+        let mut def = self.shown(plugins, prj, root);
+        if let Some(typed) = self.typed.get(&def.name) {
+            def.filter = with_typed(&def.filter, typed);
+        }
+        def
+    }
+
+    /// Types `value` into the quick input `input` of the view `view`.
+    pub fn type_into(&mut self, view: &str, input: &str, value: String) {
+        self.typed.entry(view.into()).or_default().insert(input.into(), value);
+    }
+
+    /// The quick inputs of `view` have the values of its filter again.
+    pub fn forget_typed(&mut self, view: &str) {
+        self.typed.remove(view);
     }
 
     pub fn choose(&mut self, root: &ReportRoot, name: &str) {
         let shipped = Self::shipped(root);
         if name == shipped {
-            self.0.remove(shipped);
+            self.chosen.remove(shipped);
         } else {
-            self.0.insert(shipped.into(), name.into());
+            self.chosen.insert(shipped.into(), name.into());
         }
     }
 }
@@ -91,7 +117,9 @@ pub fn copy_to_project(session: &mut Session, plugins: &Plugins, def: &ViewDef) 
 /// as it is and a copy in the project gets them, as a working section does. Gives the name of the view with them.
 pub fn set_columns(session: &mut Session, plugins: &Plugins, def: &ViewDef, columns: Vec<ReportColumn>) -> Result<String, String> {
     let Some(at) = session.prj.forms.view_defs.iter().position(|d| d.name == def.name && !d.working_section) else {
-        return copy_to_project(session, plugins, &ViewDef { columns, working_section: false, ..def.clone() });
+        // `def` may be the view as drawn: what is typed into its quick inputs stays out of the project.
+        let filter = plugins.view_of(&session.prj, &def.name).map_or_else(|| def.filter.clone(), |v| v.filter);
+        return copy_to_project(session, plugins, &ViewDef { columns, filter, working_section: false, ..def.clone() });
     };
     super::edit_copy(session, "define_view", |prj| {
         prj.forms.view_defs[at].columns = columns;

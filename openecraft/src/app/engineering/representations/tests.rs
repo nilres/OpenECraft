@@ -75,7 +75,7 @@ fn the_macros_pane_takes_three_further_types_and_places_the_macro_on_four() {
         app.session.page = page;
         app.editor.insert_macro = None;
         app.insert_listed_macro(&ctx, 0);
-        let (placing, _) = app.editor.insert_macro.as_ref().expect("placing");
+        let placing = app.editor.insert_macro.as_ref().expect("placing").placing();
         assert_eq!(placing.representation_key(), key);
     }
 

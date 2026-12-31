@@ -5,10 +5,11 @@ use super::kept::Changed;
 use super::Table;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
-use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
+use openecraft_core::cable_ends::Shown;
+use openecraft_core::netlist::{Connection, Netlist, PinRef};
 use openecraft_core::panel::ItemKind;
 use openecraft_core::sizing::{self, FeedSides};
-use openecraft_i18n::tr_const;
+use openecraft_i18n::{tr, tr_const};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// The conductor a terminal carries: `PE` and `N` for PE and N terminals (also those of
@@ -149,7 +150,7 @@ impl<'a> Wired<'a> {
 /// `PE` …) and the device and connection point wired directly to its external and
 /// internal side with cable and core (`-F11:2 -W1 BN`, not every device of the
 /// potential). These columns are read by the graphic, the table form leaves them out.
-pub(super) fn terminal_extras(prj: &Project, conns: &Wired, strip: &str, r: &openecraft_core::strips::Row, jumpers: &[openecraft_core::strips::Jumper], phase: Option<&str>) -> [String; 4] {
+pub(super) fn terminal_extras(prj: &Project, shown: &Shown, conns: &Wired, strip: &str, r: &openecraft_core::strips::Row, jumpers: &[openecraft_core::strips::Jumper], phase: Option<&str>) -> [String; 4] {
     let kind = match jumpers.iter().find(|j| r.jumper > 0 && j.number == r.jumper) {
         Some(j) => j.kind.code().to_string(),
         None if r.terminal.as_ref().is_some_and(|t| openecraft_core::strips::on_rail(prj, strip, &t.key)) => JumperKind::RAIL.to_string(),
@@ -166,14 +167,93 @@ pub(super) fn terminal_extras(prj: &Project, conns: &Wired, strip: &str, r: &ope
             .into_iter()
             .filter_map(|c| if ats.contains(&c.a) { Some((c.b, c)) } else if ats.contains(&c.b) { Some((c.a, c)) } else { None })
             .filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym))
-            .map(|(other, c)| [pin_designation(prj, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
+            .map(|(other, c)| [shown.designation(&c.cable, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
             .collect::<Vec<_>>()
             .join(", ")
     };
     let named = conductor(prj, sym, &r.potential);
     let conductor = if named.is_empty() { phase.unwrap_or("").to_string() } else { named.to_string() };
-    let below = prj.strips.get(strip).is_some_and(|d| d.external_below);
+    let below = openecraft_core::strips::external_below(prj, &prj.pages[term.page].symbols[term.sym]);
     [kind, conductor, side(below), side(!below)]
+}
+
+/// The terminal diagram by connection point: a row for each pair of an external and an internal connection point, so
+/// that a terminal with more than two has several. A point is named by its designation, else by its place in the
+/// symbol; one without a connection has no target. Jumpers are no targets: the first row of a terminal has their number.
+pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
+    let drawn = openecraft_core::netlist::as_drawn(prj, nl);
+    let nl = &*drawn;
+    let mut t = Table::with_widths(&[
+        (tr_const!("Strip"), 0.8),
+        (tr_const!("Terminal"), 0.7),
+        (tr_const!("Level"), 0.4),
+        (tr_const!("Jumper"), 0.5),
+        (tr_const!("External target"), 1.6),
+        (tr_const!("External cable"), 1.0),
+        (tr_const!("External point"), 0.6),
+        (tr_const!("Internal point"), 0.6),
+        (tr_const!("Internal cable"), 1.0),
+        (tr_const!("Internal target"), 1.6),
+        (tr_const!("Potential"), 1.0),
+        (tr_const!("PLC address"), 0.8),
+        (tr_const!("Function text"), 1.6),
+        (tr_const!("Location"), 0.8),
+    ]);
+    t.other_tag_columns = vec![0, 4, 5, 8, 9];
+    let addresses = super::addresses_by_net(prj, nl);
+    let shown = Shown::new(prj, conns);
+    let mut at: std::collections::HashMap<PinRef, Vec<(PinRef, &Connection)>> = Default::default();
+    for c in conns.iter().filter(|c| c.joint.is_empty()) {
+        at.entry(c.a).or_default().push((c.b, c));
+        at.entry(c.b).or_default().push((c.a, c));
+    }
+    let listed = |strip: &String| prj.strip_listed(strip, openecraft_core::model::StripReport::TerminalDiagram);
+    let strips: Vec<String> = openecraft_core::strips::strip_tags(prj).into_iter().filter(listed).collect();
+    let _kept = openecraft_core::strips::keep_strips(prj, &strips.iter().map(String::as_str).collect());
+    let mut targets = openecraft_core::strips::NetTargets::showing(prj, open, &shown);
+    for strip in &strips {
+        for r in openecraft_core::strips::rows_of(strip, nl, &mut targets) {
+            let mut row = vec![String::new(); t.headers.len()];
+            row[0].clone_from(strip);
+            row[1].clone_from(&r.label);
+            row[2] = if r.level > 1 { r.level.to_string() } else { String::new() };
+            row[3] = if r.jumper > 0 { r.jumper.to_string() } else { String::new() };
+            let Some(term) = &r.terminal else {
+                (row[4], row[9], row[12]) = (r.external, r.internal, r.function_text);
+                t.push(row, None);
+                continue;
+            };
+            let s = &prj.pages[term.page].symbols[term.sym];
+            row[1].clone_from(&term.key);
+            // Designation, targets and cables with their cores of a connection point.
+            let point = |pin: usize| -> [String; 3] {
+                let ends = at.get(&PinRef { page: term.page, sym: term.sym, pin }).into_iter().flatten().filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym));
+                let (targets, cables): (Vec<String>, Vec<String>) = ends.map(|(other, c)| (shown.designation(&c.cable, *other), format!("{} {}", c.cable, c.core).trim().to_string())).unzip();
+                let name = s.pins.get(pin).filter(|d| !d.is_empty()).cloned().unwrap_or_else(|| (pin + 1).to_string());
+                [name, targets.join(", "), cables.into_iter().filter(|c| !c.is_empty()).collect::<Vec<_>>().join(", ")]
+            };
+            let below = openecraft_core::strips::external_below(prj, s);
+            let side = |bottom: bool| -> Vec<[String; 3]> { prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom)).into_iter().map(point).collect() };
+            let (external, internal) = (side(below), side(!below));
+            for i in 0..external.len().max(internal.len()).max(1) {
+                let mut row = row.clone();
+                if i > 0 {
+                    row[3].clear();
+                }
+                [row[6], row[4], row[5]] = external.get(i).cloned().unwrap_or_default();
+                [row[7], row[9], row[8]] = internal.get(i).cloned().unwrap_or_default();
+                row[10].clone_from(&r.potential);
+                row[11] = super::address_at(&addresses, nl, term.id);
+                row[12].clone_from(&r.function_text);
+                if s.opened {
+                    row[12] = format!("{} {}", row[12], tr("(open)")).trim().to_string();
+                }
+                row[13].clone_from(&r.location);
+                t.push(row, Some((term.page, term.id)));
+            }
+        }
+    }
+    t
 }
 
 /// Legend of the panel layout: the devices of every enclosure numbered top to bottom,
@@ -187,15 +267,10 @@ pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
     cols.extend([(tr_const!("Mounting"), 0.8), (tr_const!("Position (mm)"), 0.9), (tr_const!("Size (mm)"), 0.9), (tr_const!("Length (mm)"), 0.7)]);
     let mut t = Table::with_widths(&cols);
     t.other_tag_columns = vec![2];
-    let order = |a: &&openecraft_core::panel::PanelItem, b: &&openecraft_core::panel::PanelItem| a.face.order().cmp(&b.face.order()).then(a.y.round().total_cmp(&b.y.round())).then(a.x.total_cmp(&b.x));
     for e in &prj.layout.enclosures {
         // The devices, then the rails, ducts and busbars to cut to length with their
-        // cross-section (width × height) and cut length.
-        let mut devices: Vec<_> = e.items.iter().filter(|i| i.kind == ItemKind::Device).collect();
-        devices.sort_by(order);
-        let mut profiles: Vec<_> = e.items.iter().filter(|i| i.kind.is_profile()).collect();
-        profiles.sort_by(|a, b| a.kind.layer().cmp(&b.kind.layer()).then(order(a, b)));
-        for (n, it) in devices.into_iter().chain(profiles).enumerate() {
+        // cross-section (width × height) and cut length; in the order of their numbers.
+        for (number, it) in openecraft_core::panel::legend::numbered(e) {
             let part = find(&it.part);
             let part = part.as_deref();
             let part_text = || part.map(|p| p.description_in(&prj.languages.source).to_string()).filter(|d| !d.is_empty());
@@ -207,7 +282,7 @@ pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
             } else {
                 (part_text().unwrap_or_else(|| it.kind.title().into()), None, it.profile_section(), openecraft_core::panel::mm_text(it.length()))
             };
-            let mut row = vec![e.name.clone(), (n + 1).to_string(), it.tag.clone(), description, it.part.clone()];
+            let mut row = vec![e.name.clone(), number.to_string(), it.tag.clone(), description, it.part.clone()];
             row.extend(part_cols.iter().map(|c| part.map(|p| (c.2)(p).to_string()).unwrap_or_default()));
             row.extend([it.face.title().into(), format!("{:.0} / {:.0}", it.x, it.y), size, length]);
             t.push(row, target);

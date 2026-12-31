@@ -1,0 +1,1 @@
+- **Copper bars as DXF:** the exports `copper_bar_dxf` (one bar) and `copper_bar_dxf_zip` (all, or those of one enclosure) write the flat pattern at 1:1 with outline, holes, slots and the bend lines with angle and radius, each kind on its own layer (roadmap F16.17, #2007).

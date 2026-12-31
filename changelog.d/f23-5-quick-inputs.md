@@ -1,0 +1,1 @@
+- **Quick inputs in the filters of the navigators:** a line of *Choose view › Filter…* with *Quick input* gets a box above the list of the navigator, where its value is typed or chosen without changing the project. AI agents and the command line: `quick` in the criteria of `set_view_filter`, and `inputs` of `run_view`.

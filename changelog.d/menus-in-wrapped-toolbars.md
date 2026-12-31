@@ -1,0 +1,1 @@
+- **Toolbars and fields at every width:** *Sort* and the other menus of the *Terminal strips* pane, and the check scheme in the *Messages* pane, go to the next line where they do not fit. Before, *Sort* was squeezed to one letter per line and the check scheme was cut off. The fields for the formats of the PLC numbering schemes and for the wiring rules are wide enough to read.

@@ -48,6 +48,31 @@ coupe, longueurs de dénudage, contacts et joints), aussi aux formats de Komax
 topologie, les protections, les fixations, le traitement d'extrémité et les autres
 pièces depuis la ligne de commande et MCP.
 
+Les fils simples d'une armoire entrent aussi dans ces quatre listes : `source` choisit
+`harness`, `panel` (les fils routés dans l'implantation d'armoire qui n'appartiennent à aucun
+faisceau et ne sont pas des conducteurs de câble) ou `all`, `enclosure` une armoire. Sans
+eux, les listes contiennent les faisceaux, et les fils d'armoire dans un projet qui n'en a
+pas. Les longueurs sont celles du routage, les longueurs de dénudage et les embouts ceux des
+extrémités ; d'un embout double, la liste nomme l'article au premier de ses deux fils. Les
+liaisons que l'implantation n'a pas pu router n'ont pas de longueur et n'y figurent pas :
+vérifiez d'abord les fils ouverts.
+
+**Textes sur les fils :** une machine qui imprime sur les fils reçoit un texte pour le début, la fin et le milieu de chaque
+fil (`text_from`, `text_to`, `text_middle` des listes pour Komax, Schleuniger et Rittal). `{wire}`, `{from}`, `{to}`,
+`{harness}`, `{color}` et `{section}` représentent les valeurs du fil : `{wire} {to}` imprime son numéro et sa destination.
+La liste a alors les colonnes `TextFrom`, `TextTo` et `TextMiddle` ; un profil d'exportation garde les textes d'une machine.
+
+**Seulement le nouveau :** le projet peut retenir quels fils la machine a reçus.
+*Enregistrer les nouveaux fils…* dans *Espace de montage › Usinage* enregistre les fils
+nouveaux ou modifiés depuis la dernière liste et les note (paramètre `scope=new` des quatre
+listes, puis `mark_wires_exported`). Un fil est modifié quand son numéro, sa couleur, sa
+section, sa longueur de coupe, ses longueurs de dénudage, ses contacts ou ses joints
+diffèrent, pas quand un appareil est renommé. `wire_removals` liste les fils exportés qui ne
+servent plus : `deleted` (supprimé), `changed` (l'état fabriqué avant) et `not_routed`
+(encore relié, mais sans chemin dans l'implantation). *Retirés* (`forget_exported_wires`)
+enlève les supprimés et les modifiés, `wire_export_status` les compte tous. La liste de fils
+de production (`wire_list`) contient toujours chaque fil.
+
 ## Plans de clouage
 
 Planches à l'échelle : le toron sous forme de branches allant d'un noeud commun aux

@@ -10,16 +10,30 @@ Seite im Druckdialog des Systems an, im Browser in dessen Druckdialog) mit Lesez
 Querverweisen und Auswertungszeilen (Links auf ausgelassene Seiten entfallen); Texte jenseits von Latin-1 wie Polnisch, Tschechisch, Türkisch,
 Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift Ubuntu
 geschrieben, durchsuchbar und kopierbar, auf Wunsch auf ein Papierformat mit Rand skaliert (Exportoptionen `paper` und
-`margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), **DXF** und **DWG**
+`margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), mit Links, die mit
+einem gewählten Zoom öffnen (`zoom`: `page` oder ein Prozentwert), und Lesezeichen nach dem Seitenbaum oder je Seitentyp
+(`bookmarks`) mit einem Text nach Wahl (`bookmark_text`, z. B. `{sheet} {page.description}`), in mehreren Sprachen des Projekts in einer Datei (`languages`, z. B. `de, en`: alle Seiten einmal je
+Sprache, jede Sprache mit eigenen Lesezeichen), auf Wunsch mit einer Seite je Betriebsmittel hinter den Zeichnungen
+(`device_pages`: seine Eigenschaften, seine Artikel und ein Link zu jeder Stelle, an der es gezeichnet ist; seine
+Hauptfunktion in der Zeichnung führt dorthin; `device_filter` nimmt nur die Betriebsmittel mit passendem Kennzeichen, z. B.
+`*-K*, =A1*`; `device_areas` wählt ihre Abschnitte und deren Reihenfolge, `device_properties` und `part_properties` die
+Eigenschaften darin, auf Wunsch jede unter eigenem Namen, z. B. `device.description=Zweck; device.width`), auf Wunsch mit Links durch alle Stellen eines Betriebsmittels (`jump_chain`: ein Klick auf das linke Drittel
+eines Symbols führt zur nächsten Stelle, auf das rechte zur vorherigen, in der Mitte zur Hauptfunktion), auf Wunsch schreibgeschützt
+(`read_only`: Leseprogramme lehnen Änderungen und Kommentare ab, eine Regel und kein Schloss) oder mit einem Passwort zum
+Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf) oder für die
+schnelle Webanzeige (`fast_web_view`: ein Leseprogramm zeigt die Seiten einer Datei auf einem Webserver, bevor es sie ganz
+geladen hat), **DXF** und **DWG**
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
 Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004, oder die gewählten Seiten als je eine Datei in
 einem ZIP-Archiv (`dxf_zip`, `dwg_zip`), nach der Seite benannt, auf Wunsch in einem Ordner
-je Strukturkennzeichen des Seitenbaums (`folders`); jedes Symbol
+je Strukturkennzeichen des Seitenbaums (`folders`) oder mit eigenen Namen
+(`file_name`, in jedem Archiv von Seiten: die Platzhalter der Schriftfelder, `/` zwischen Ordnern, z. B.
+`{page.function}/{page.name} {page.description}`); jedes Symbol
 ist eine Blockreferenz mit Betriebsmittelkennzeichen, Funktionstext und
 Anschlussbezeichnungen als Attributen (Exportoption *Explode*, `explode`: einzelne
-Linien und Texte stattdessen), SVG je Seite (`svg_zip`: die gewählten Seiten als je eine Datei in einem ZIP-Archiv), Seiten als Bilder (**PNG**, **JPG**, **BMP**, **GIF** oder **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen, vom Dateityp `type`; 100 bis 10000
+Linien und Texte stattdessen), SVG oder PDF je Seite (`svg_zip`, `pdf_zip`: die gewählten Seiten als je eine Datei in einem ZIP-Archiv), Seiten als Bilder (**PNG**, **JPG**, **BMP**, **GIF** oder **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen, vom Dateityp `type`; 100 bis 10000
 Pixel breit, in Farbe, Grau oder Schwarzweiß; `depth`: 24 Bit Farbe, 8 Bit Grau oder 1 Bit, `quality` eines JPG), die Seiten als **Visio**-Zeichnung (`vsdx`, ein Zeichenblatt je Seite, jedes Symbol eine Gruppe mit dem Namen seines Geräts, wiederholte aus einem gemeinsamen Master; `explode`: einzelne Formen; *Datei › Import* liest `.vsdx`- und `.vdx`-Zeichnungen mit ihren Mastern (Schablonen) als Stromlaufplanseiten, `visio`), druckbares HTML, Fertigungs-Leitungsliste (CSV mit Drahtnummern,
 Enden, Farbe, Querschnitt, verlegter Länge, Abisolierlänge und Anschlussart beider
 Enden (Aderendhülse nach DIN 46228-4, Zwillingsaderendhülse, Ring-, Gabel-,
@@ -46,7 +60,11 @@ Netze ein Flächenkörper) und **SolidCraft** (`.sc`, die Konstruktionen des par
 CAD SolidCraft; eine Komponente je Gehäuse mit einem Netzkörper je Element, Farben,
 Millimeter, z nach oben) –
 Wände, Tür, Montageplatte, Schienen, Kanäle, Sammelschienen und Betriebsmittel mit den
-3D-Modellen ihrer Artikel.
+3D-Modellen ihrer Artikel. In einem Projekt mit mehreren Gehäusen fragt der Export, welche davon geschrieben werden (*Gehäuse*,
+`enclosures`: ihre Namen, durch Kommas getrennt; ohne Angabe alle): Die gewählten behalten ihre Lage zueinander
+und beginnen im Ursprung, und die Datei nennt innen sie statt des Projekts (nicht bei IFC). *Schaltschrankaufbau in 3D, eine
+Datei je Gehäuse (ZIP)* (`layout_3d_zip`) schreibt jedes Gehäuse in eine eigene, nach ihm benannte Datei, im Ursprung und
+im Dateityp `type` (`step`, der Standard, `gltf`, `iges`, `ifc`, `jt`, `parasolid`, `solidcraft`).
 **DXF- / DWG-Import** (*Datei › Import › DXF / DWG als Seite importieren…*): alte Zeichnungen als Grafik
 auf einer neuen Schaltplanseite – Linien, Polylinien, Kreise, Bögen, Ellipsen, Splines,
 Texte, MTEXT, Blockreferenzen und Bemaßungen, in ihren Einheiten, auf die
@@ -61,6 +79,18 @@ Zeichnung bringt ihre Elemente auf die Layer des Projekts zurück, von denen sie
 werden mit dem reinen Rust-Crate [acadrust](https://crates.io/crates/acadrust) gelesen
 (und geschrieben), auch im Browser. EDZ-Dateien des EPLAN Data Portal werden als Artikel gelesen (siehe [Artikelverwaltung](parts.md)); ihre 2D-Fenstermakros werden zu Symbolen und ihre 3D-Makros zu den
 3D-Modellen der Artikel.
+
+**Exportprofile**: Die Zeile *Exportprofil* des Exportfensters bewahrt dessen Einstellungen unter einem Namen im Projekt
+auf (*Speichern*), übernimmt sie wieder aus der Liste und löscht sie. *Datei › Export* listet die Profile unter
+*Exportprofile des Projekts* auf, und die Kommandozeile führt eines mit `export --profile Customer --path plan.pdf` aus.
+Ein Profil nennt eine Seite nur, wenn eine andere als die geöffnete eingetragen ist; eine leer gelassene Seite bedeutet
+alle Seiten. Ein Passwort wird nie aufbewahrt.
+
+Die Dateien, die die Links des Projekts nennen, gehen mit dem Export *PDF-Dokument mit seinen verlinkten Dokumenten (ZIP)*
+(`pdf_documents`) mit: das PDF und daneben ein Ordner `documents` mit den ins Projekt gesammelten Dateien
+(`collect_referenced_files`), zu denen die Links der Texte führen; die Dateien auf dem Datenträger werden nicht gelesen. Sind
+verlinkte Dateien nicht gesammelt, nennt der Export sie und erzeugt keine Datei; mit `skip_missing` lässt er sie weg und sagt,
+welche. Ein Passwort schützt das PDF, nicht die Dokumente daneben.
 
 **Eine Zeichnung auf der offenen Seite** (*Einfügen › Grafik › DXF / DWG…*): Eine DXF- oder
 DWG-Datei wird wie ein Bild mit dem nächsten Klick platziert. Ein Dialog zeigt zuerst ihre
@@ -214,6 +244,23 @@ openecraft-cli -p plant.oec integration_export --connector freecad --path plant.
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
 
+## Eigenschaften einer IFC-Datei
+
+Die Eigenschaftssätze einer IFC-Datei (`.ifc`, IFC2x3 bis IFC4.3), etwa eines Gebäudemodells eines anderen
+Gewerks, werden auf die Betriebsmittel des offenen Projekts gelesen: *Datei › Import › In offenes Projekt importieren*, auf der
+Befehlszeile und über MCP `import_into --merger ifc_properties`. Die Importvorschau zeigt zuerst jede
+Änderung; angewendet wird sie als ein Schritt, der sich rückgängig machen lässt.
+
+- **Welches Betriebsmittel:** Ein Element wird über seine GlobalId gefunden, die eines Exports von OpenECraft oder die, die ein
+  früherer Import behalten hat, sodass ein inzwischen umbenanntes Betriebsmittel wiedergefunden wird. Nur eine unbekannte ID wird über das
+  Kennzeichen oder den Namen des Elements zugeordnet (oder über die Eigenschaft, die der Parameter `tag` nennt); ihre ID wird dann behalten. Es wird kein Betriebsmittel angelegt:
+  Ein Element mit einem Kennzeichen, das das Projekt nicht hat, wird aufgeführt, andere werden nur gezählt.
+- **Welche Eigenschaft:** Eine der Datei füllt die im Projekt definierte Eigenschaft gleichen Namens. Der
+  Parameter `map` ordnet andere zu: `Pset_Motor.Efficiency=user.class`, mehrere durch Semikolons getrennt.
+- **Werte:** Einzelwerte des Elements und seines Typs mit ihren Einheiten. Eine Zahl, deren Einheit die Datei nicht
+  nennt oder die keine SI-Einheit ist, und ein Wert, den die Eigenschaft nicht annimmt, werden aufgeführt und nicht übernommen. Listen,
+  Tabellen und Mengensätze werden nicht gelesen, ebenso wenig Geometrie, Räume und Kabelwege.
+
 ## Projekte von Elektroplanung
 
 Projekte des Freeware-Programms *Elektroplanung* (`.epr`) werden als eigenes Projekt
@@ -283,7 +330,7 @@ mit ihren Daten und ihren Funktionsvorlagen importiert, und jedes Gerät erhält
 die seine Funktionen nennen. Eine Funktion der Kategorie Klemme wird eine Klemme ihrer
 Leiste und erhält die Bezeichnung, die der Export dort dafür gibt; so behält die Leiste
 ihre Klemmen in der Reihenfolge ihrer Bezeichnungen. Die Kabeldefinitionslinien werden zu
-Kabeln, während die Potenziale in einem späteren Schritt folgen.
+Kabeln, die Potenzialdefinitionspunkte benennen und definieren ihre Potenziale.
 
 | Im Export | Im Projekt |
 | --- | --- |
@@ -292,6 +339,10 @@ Kabeln, während die Potenziale in einem späteren Schritt folgen.
 | Funktionsplatzierung | ein eigenes Symbol, mit dem Symbol gezeichnet, das der Export definiert, und mit der Bezeichnung seines Geräts (`-K11`) als Kennzeichen, davor die `=`- und `+`-Texte des Strukturkastens, in dem sein Platz liegt (`=A+B-K11`); dieselbe Bezeichnung auf zwei Seiten ist ein Gerät, seine erste Funktion die Hauptfunktion, die anderen Hilfsfunktionen; eine Funktion ohne nummerierte Bezeichnung hat kein Kennzeichen |
 | Auf der Seite gezeichnete Linien, Polygone, Kreise und Texte | Linien, Polygone, Kreise und Texte der Seite |
 | Kabeldefinitionslinie (eine `SPECIAL/4`-Funktion mit einer Linie über Leitungen) | eine Kabeldefinition: die gekreuzten Leitungen werden Adern ihres Kabels, das seine Bezeichnung nennt (`-W1`) und die `=`- und `+`-Texte des Strukturkastens erhält, in dem seine Linie liegt; eine Linie ohne Länge bleibt eine Verbindungsmarke; ein Kabel, das auf einer weiteren Seite gezeichnet ist, behält die Adern des ersten und bekommt eine für jede Leitung, die ihm noch fehlt; ein Verbindungsdefinitionspunkt, an dem die Linie eine Leitung kreuzt, gibt der Ader ihre Nummer oder Farbe; das Kabel übernimmt Artikel und Querschnitt der Linie und die freien Adern des Artikels |
+| Verbindungsdefinitionspunkt auf einer Leitung | ein Verbindungsdefinitionspunkt: seine Leitung erhält die Farbe, den Querschnitt, den Typ, die Länge und den Artikel, die er nennt, und seine Bezeichnung; ein Querschnitt in einer anderen Einheit als mm² behält die bloße Zahl der Datei |
+| Potenzialdefinitionspunkt auf einer Leitung | ein Potenzialdefinitionspunkt mit dem Namen des Potenzials und die Definition des Potenzials: Typ, Wert (als seine Spannung), Frequenz, übergeordnetes Potenzial, Bemerkung sowie Farbe, Querschnitt, Typ und Artikel seiner Leitungen |
+| Abbruchstelle | eine Abbruchstelle mit ihrem vollständigen Namen (`2L1`); Abbruchstellen eines Namens unter zwei Funktionen bleiben getrennt; die Querverweise laufen von Seite zu Seite |
+| Texte einer Funktion (Eigenschaftsplatzierungen) | die Texte stehen dort, wo die Funktion sie hat, sonst dort, wo ihr Symbol sie anordnet: das Betriebsmittelkennzeichen (nur wo es eingetragen wurde, wie EPLAN es zeigt), darunter die Angaben mit Inhalt, die Bezeichnungen an ihren Anschlusspunkten und die Nummer einer Klemme. Kennzeichen, Bezeichnungen und Klemmennummer folgen dem Gerät, wenn es bearbeitet wird; die übrigen Texte sind so gezeichnet, wie sie in der Datei stehen |
 | Objekt-ID einer Seite, einer platzierten Funktion oder einer Kabeldefinitionslinie (`A1`) | ein Fremdschlüssel des Systems `eplan` |
 | Übersichts-, Kabelübersichts-, Aufbau- und Modellansichtsseiten | ausgelassen: der Export enthält keine Zeichnung der Übersichtsseiten, sie werden aus dem Projekt erzeugt; der Aufbau folgt in einem späteren Schritt |
 
@@ -300,15 +351,41 @@ sich treffen; die Leitungen und Leitungsnummern des Exports werden nicht gelesen
 nennt, was er ausgelassen hat: die Seiten jeder Art und die, die er nicht lesen konnte (eine
 fehlerhafte Seite stoppt den Import nicht), die Platzierungen, deren Symbol er nicht zeichnen
 kann, Verbindungsmarken, Platzhalter und Übergaben und die Datensätze, die er nicht
-verstanden hat. Potenziale werden noch nicht importiert.
+verstanden hat.
 
-Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine Strukturtexte, und der
-Export verknüpft sie nicht mit den Texten; die Struktur der Seiten wird deshalb nicht importiert:
-Seiten behalten ihre Nummern, Geräte ihre einfachen Kennzeichen. Nur ein Gerät oder Kabel in einem
-Strukturkasten der Seite erhält dessen `=`- und `+`-Texte. Ein Kennzeichen unter zwei verschiedenen
-Strukturnummern lässt sich nicht unterscheiden: das erste behält es, die späteren bleiben ohne
+Der Bericht *Importbericht* (*Berichte*, `report --kind import_report` auf der Befehlszeile) führt
+alles einzeln auf und bleibt im Projekt: jede ausgelassene Seite, jedes Symbol, Gerät und Kabel und
+jeden Verbindungs- oder Potenzialpunkt mit Seite und ID in der Datei, jede Eigenschaft, die der Import
+nicht liest (mit ihrer Nummer, ihrer Häufigkeit und ihrem ersten Wert, sodass ein verlorener Funktionstext
+auffällt), und die Datensätze neben den Seiten mit ihrem Namen. Eine Zeile springt zu ihrem Objekt oder
+ihrer Seite. Die Attribute der Datensätze selbst werden nicht aufgeführt.
+
+Ein Gerät oder Kabel hat die Struktur, die seine Funktion nennt (`=A1+CAB1.X1-K1`), sonst die `=`- und `+`-Texte des
+Strukturkastens der Seite, in dem sein Platz liegt. Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine
+Strukturtexte, und der Export verknüpft sie nicht mit den Texten; seine Seiten behalten daher nur ihre Nummern. Ein
+Kennzeichen ohne Struktur unter zwei verschiedenen Strukturnummern lässt sich nicht unterscheiden: das erste behält es, die späteren bleiben ohne
 Kennzeichen, und der Import zählt sie. Ein Kabel darunter wird gar nicht importiert. Über einen Unterbrechungspunkt der automatischen Verbindung
 des Exports werden keine Leitungen gezogen.
+
+## EPLAN-Projekte direkt öffnen
+
+Eine Sicherung eines EPLAN-Projekts (`.zw1`) wird ohne Export geöffnet: *Datei › Öffnen*, *Datei › Import › Projekt eines
+anderen Programms importieren…* oder `import_project --path plant.zw1` auf der Kommandozeile. OpenECraft liest die Datenbank
+des Projekts darin und macht daraus ein eigenes Projekt wie im Abschnitt oben, mit derselben Tabelle und demselben Bericht
+*Importbericht*. Das EPLAN-Projekt wird nur gelesen, nie geändert. Gegenüber einem Export kommen hinzu:
+
+- **Die Struktur der Seiten:** Funktion, Ort und Dokumentart (`=A1+CAB1&EFS`). Seitennummern zählen innerhalb davon; zwei
+  Seiten 1 unter verschiedenen Strukturen behalten also beide ihre Nummer.
+- **Die Symbole.** Die Geräte sind mit den Symbolbibliotheken gezeichnet, die im Projekt gespeichert sind, auch wo ein
+  Export ohne seine Stammdaten gespeichert wurde. Übernommen werden nur die Symbole, die seine Seiten verwenden; sie bleiben
+  im geöffneten Projekt.
+- **Die Blätter.** Eine Seite hat die Größe ihres Formulars; eine ohne Formular hat das, das die Einstellungen des Projekts nennen.
+- **Die Bilder** der Seiten, bis je 1 MB.
+
+Die Datenbank beschreibt ihre Tabellen und Felder selbst, daher wird nach keiner EPLAN-Version gefragt; erprobt ist EPLAN
+2026. Ein Projekt, das nicht zu seiner eigenen Beschreibung passt oder mit einem Passwort geschützt ist, wird mit einer
+Meldung abgelehnt, nie teilweise gelesen. Eine Sicherung darf entpackt bis zu 2 GB haben. Ein Symbol mit weniger
+Anschlusspunkten als seine Funktion zeigt die ersten.
 
 ## Autodesk Vault
 

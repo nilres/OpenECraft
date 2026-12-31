@@ -64,6 +64,9 @@ const POLLUTION: &[&str] = &["1", "2", "3", "4"];
 const SEARCH_DIRECTIONS: &[&str] = &["Left", "Right", "Up", "Down"];
 /// Sides of the lead; beside a horizontal one left is above it and right below it.
 const PIN_LABEL_SIDES: &[&str] = &["Left", "Right"];
+/// The values of the syntax rules of device tags, read by `tag_syntax`.
+const TAG_CHARACTERS: &[&str] = &["Digits only", "Capitals and digits", "Letters and digits"];
+const TAG_PREFIX_DIGITS: &[&str] = &["Forbidden", "Required"];
 const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface", "KNX"];
 
 pub(super) const ROWS: &[Row] = &[
@@ -468,7 +471,7 @@ pub(super) const ROWS: &[Row] = &[
     r("terminal.strip", tr_const!("Terminal strip"), Terminal, General, Text, "").ro(),
     r("terminal.number", tr_const!("Terminal number"), Terminal, General, Text, "").field(),
     r("terminal.description", tr_const!("Terminal description"), Terminal, General, Text, ""),
-    r("terminal.type", tr_const!("Terminal type"), Terminal, General, Choice, "").of(&["Feed-through", "PE", "N", "Disconnect", "Fuse", "Sensor", "Actuator", "Multi-level", "Shield"]),
+    r("terminal.type", tr_const!("Terminal type"), Terminal, General, Choice, "").of(&["Feed-through", "PE", "N", "Disconnect", "Fuse", "Sensor", "Actuator", "Multi-level", "Shield", "Switching", "Diode"]),
     r("terminal.level", tr_const!("Level"), Terminal, General, Integer, ""),
     r("terminal.sort", tr_const!("Sort code"), Terminal, General, Integer, ""),
     r("terminal.spare", tr_const!("Spare terminal"), Terminal, General, Bool, ""),
@@ -658,4 +661,65 @@ pub(super) const ROWS: &[Row] = &[
     // Read by the sizing after the NFPA (`sizing::together`): the netlist does not tell whether motors are interlocked.
     r("device.motors_together", tr_const!("The motors behind it run together"), Device, Protection, Bool, ""),
     r("project.motors_together", tr_const!("The motors behind a protective device run together"), Project, Electrical, Bool, ""),
+    r("function.interruption_star", tr_const!("Source of the star"), Function, General, Bool, ""),
+    // The report scheme the pages of this device or cable take in a block with pages per group (F14.4).
+    r("device.report_scheme", tr_const!("Report scheme"), Device, General, Text, ""),
+    r("cable.report_scheme", tr_const!("Report scheme"), Cable, General, Text, ""),
+    // The name of a page where it is printed (`Project::printed_page_name`) and its place among the pages.
+    r("page.printed_name", tr_const!("Page number as printed"), Page, General, Text, "").ro(),
+    r("page.counter", tr_const!("Page counter"), Page, General, Integer, "").ro(),
+    // Where a function looks for the tag it adopts, other than its page (F04.4, `ops::SearchMode`).
+    r("function.tag_search_direction", tr_const!("Search direction of tag adoption"), Function, General, Choice, "").of(&["Alternative", "Only from boxes"]),
+    // The syntax rules of device tags (F04.6, `tag_syntax`).
+    r("project.tag_identifier_characters", tr_const!("Identifier characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
+    r("project.tag_letter_characters", tr_const!("Letter characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
+    r("project.tag_counter_characters", tr_const!("Counter characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
+    r("project.tag_prefix_digits", tr_const!("Digits before the letters of tags"), Project, General, Choice, "").of(TAG_PREFIX_DIGITS).setting(),
+    r("project.tag_special_characters", tr_const!("Further characters allowed in tags"), Project, General, Text, "").setting(),
+    // A second number of a page, typed or given by a report block (`ReportBlock::sheet_start`).
+    r("page.sheet_supplement", tr_const!("Sheet number supplement"), Page, General, Text, ""),
+    // The pages with the same value of a property (`properties::pages_alike`).
+    r("project.pages_alike_by", tr_const!("Property that counts pages with the same value"), Project, General, Text, ""),
+    r("page.alike_count", tr_const!("Number of pages with the same value"), Page, General, Integer, "").ro(),
+    r("page.alike_names", tr_const!("Names of the pages with the same value"), Page, General, Text, "").ro(),
+    r("page.alike_counter", tr_const!("Counter among the pages with the same value"), Page, General, Integer, "").ro(),
+    // A point that keeps the address typed for it when its card or station is addressed (F10.4).
+    r("plc.not_addressed", tr_const!("Leave out of addressing"), PlcPoint, Plc, Bool, ""),
+    r("project.junctions_as_dots", tr_const!("New T-junctions, crossings and bridges are drawn as a dot"), Project, General, Bool, "").setting(),
+    // New PLC points and cards take addresses freed between the others (F10.5, `plc_hw::space`).
+    r("project.plc_reuse_addresses", tr_const!("New PLC points and cards take free addresses between the others"), Project, Plc, Bool, ""),
+    r("project.plc_manual_addresses", tr_const!("PLC points are placed without an address"), Project, Plc, Bool, ""),
+    // A current transformer the conductor of its primary runs through in one piece (F06.10).
+    r("function.conductor_passes", tr_const!("The conductor passes through"), Function, Electrical, Bool, ""),
+    // The pairs of connection points of a splice a conductor runs through uncut (F06.10).
+    r("function.continuous_points", tr_const!("Continuous connections"), Function, Electrical, Text, ""),
+    // Numbering with the data of PLC points (F10.11, `plc_numbering`).
+    r("function.plc_numbered", tr_const!("Numbered with PLC data"), Function, Plc, Bool, ""),
+    r("function.plc_numbering_beyond", tr_const!("Number with PLC data beyond this function"), Function, Plc, Bool, ""),
+    r("plc.no_numbering", tr_const!("Number nothing with the data of this point"), PlcPoint, Plc, Bool, ""),
+    r("project.new_main_terminals", tr_const!("New terminals are main terminals"), Project, General, Bool, "").setting(),
+    // The cores of a cable twisted with each other (F06.6, `Cable::pair_of`).
+    r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
+    // A text typed before the automatic cross references of a function (F07.5, `references::manual`).
+    r("function.manual_cross_reference", tr_const!("Manual cross reference"), Function, General, MultiLine, ""),
+    // What the last import of the PLC tool's data did not have any more (F10.7, `plc::marks`).
+    r("plc.marked_for_deletion", tr_const!("Marked for deletion"), PlcPoint, Plc, Bool, ""),
+    r("device.marked_for_deletion", tr_const!("Marked for deletion"), Device, Plc, Bool, ""),
+    // The data of the bus ports a function shows, to be written beside it (F10.3, `plc_hw::ports_shown`).
+    r("function.bus_system", tr_const!("Bus system"), Function, Plc, Text, "").ro(),
+    r("function.bus_network", tr_const!("Physical network"), Function, Plc, Text, "").ro(),
+    r("function.bus_address", tr_const!("Bus address"), Function, Plc, Text, "").ro(),
+    r("function.bus_subnet_mask", tr_const!("Subnet mask"), Function, Plc, Text, "").ro(),
+    r("function.bus_interface", tr_const!("Bus interface"), Function, Plc, Text, "").ro(),
+    r("function.bus_logical_network", tr_const!("Logical network"), Function, Plc, Text, "").ro(),
+    // A second cross-section in another unit, typed in beside the first, and the cable in short (F09.1, F09.10).
+    r("cable.alternative_cross_section", tr_const!("Alternative cross-section"), Cable, General, Text, ""),
+    r("cable.size", tr_const!("Cores and cross-section"), Cable, General, Text, "").ro(),
+    r("cable.type_size", tr_const!("Type, cores and cross-section"), Cable, General, Text, "").ro(),
+    r("cable.size_length", tr_const!("Cores, cross-section and length"), Cable, General, Text, "").ro(),
+    r("cable.type_size_length", tr_const!("Type, cores, cross-section and length"), Cable, General, Text, "").ro(),
+    // The share of its power loss a device gives off while the others do (F16.18, `climate::simultaneity`).
+    r("device.simultaneity_factor", tr_const!("Simultaneity factor"), Device, Electrical, Real, ""),
+    // What a device adds to the field cables at their end at it (F09.13, `field::extra_length`).
+    r("device.field_cable_extra_length", tr_const!("Extra length of field cables"), Device, General, Real, "m"),
 ];

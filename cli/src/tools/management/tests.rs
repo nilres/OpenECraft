@@ -962,6 +962,34 @@ fn archiving_copying_and_converting_a_project_folder_name_the_links_left_out() {
     assert_eq!(run(&mut s, "convert_project", json!({ "path": file, "format": "oecz", "output": to("converted.oecz") })).unwrap()["left_out"], left_out);
 }
 
+/// F02.4: pages of a project with other structure settings come without the aspects this one lacks,
+/// and a second copy replaces the first.
+#[test]
+fn copy_pages_from_project_fits_the_structure_and_replaces_pages() {
+    let mut from = openecraft_core::sample::demo_project();
+    let i = from.pages.iter().position(|p| !p.symbols.is_empty() && transfer::copies(p.kind)).unwrap();
+    let name = from.page_full_name(&from.pages[i]);
+    from.pages[i].description = "First".into();
+    let dir = temp_dir("mgmt-adapt-pages");
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("demo.oec");
+    std::fs::write(&path, from.to_json()).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let args = json!({ "path": path.display().to_string(), "pages": name, "fit_structure": true, "function": "PLANT", "adapt": [{ "page": name, "name": "50" }] });
+    run(&mut s, "copy_pages_from_project", args.clone()).unwrap();
+    let count = s.project().unwrap().pages.len();
+    assert_eq!(s.project().unwrap().pages[count - 1].function, "PLANT");
+    from.pages[i].description = "Second".into();
+    std::fs::write(&path, from.to_json()).unwrap();
+    assert!(run(&mut s, "copy_pages_from_project", args.clone()).is_err(), "page 50 exists");
+    let mut again = args;
+    again["overwrite"] = true.into();
+    run(&mut s, "copy_pages_from_project", again).unwrap();
+    let pages = &s.project().unwrap().pages;
+    assert_eq!((pages.len(), pages[count - 1].description.as_str(), pages[count - 1].name.as_str()), (count, "Second", "50"));
+}
+
 #[test]
 fn copied_pages_take_new_tags_and_leave_parts_behind() {
     let dir = temp_dir("mgmt-copy-tags");
@@ -1128,11 +1156,12 @@ fn no_output_is_written_over_a_project() {
     std::fs::write(&single, openecraft_core::sample::demo_project().checked_json().unwrap()).unwrap();
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true, "path": manifest })).unwrap();
+    run(&mut s, "set_view_filter", json!({ "name": "devices_by_type", "save_as": "relays", "filter": "ilike(device.tag, \"-K*\")" })).unwrap();
     let plant = manifest.parent().unwrap();
     let read = |p: &std::path::Path| std::fs::read(p).ok();
     for path in [manifest.clone(), plant.join("project.json"), plant.join("pages").join("x.json"), plant.join("data/../project.json"), single] {
         let before = read(&path);
-        for (name, a) in [("export", json!({ "format": "wire_list", "path": path })), ("export_settings", json!({ "path": path })), ("export_check_scheme", json!({ "path": path }))] {
+        for (name, a) in [("export", json!({ "format": "wire_list", "path": path })), ("export_settings", json!({ "path": path })), ("export_check_scheme", json!({ "path": path })), ("view_filter_scheme", json!({ "view": "relays", "path": path }))] {
             let e = run(&mut s, name, a).unwrap_err();
             assert_eq!(openecraft_api::kind_of(&e), openecraft_api::ErrorKind::Refused, "{name} {}: {e}", path.display());
             assert!(read(&path) == before, "{name} {}", path.display());

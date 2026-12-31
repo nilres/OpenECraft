@@ -6,6 +6,7 @@
 
 use crate::session::Session;
 use openecraft_api::Plugins;
+use openecraft_core::potentials::PotentialDef;
 use openecraft_core::geom::{P, R};
 use openecraft_core::model::wiring::WireLabel;
 use openecraft_core::model::*;
@@ -225,6 +226,8 @@ pub enum Open {
     Property { object: properties::Object, key: String, value: String },
     /// The value of a property frozen as a value of its own (it followed a format).
     Freeze { object: properties::Object, key: String },
+    /// The definition of a potential, from `before` to `after` (of the same name).
+    Potential { before: Box<PotentialDef>, after: Box<PotentialDef> },
     /// The value of a property for the whole project (empty: none).
     ProjectValue { key: String, value: String },
 }
@@ -245,8 +248,8 @@ pub enum Step {
     /// drawing plugin.
     SymbolInput { symbol: u64, name: String, value: Option<String> },
     /// Changes the values of a placed macro in place (none: not given any more) by the command `set_macro_values` of
-    /// the drawing plugin.
-    MacroValues { macro_box: u64, values: BTreeMap<String, Option<String>> },
+    /// the drawing plugin; `library` (JSON) has the macro when the project does not keep it.
+    MacroValues { macro_box: u64, values: BTreeMap<String, Option<String>>, library: Option<String> },
     /// Moves the function to the device with the complete tag.
     MoveToDevice { page: PageRef, symbol: u64, tag: String },
     RenumberContact { page: PageRef, symbol: u64 },
@@ -259,8 +262,13 @@ pub enum Step {
     ApplyDesignations { tag: String },
     /// Runs the command `rename_symbol_device` of the devices plugin.
     RenameDevice { symbol: u64, tag: String },
+    /// Runs the command `adopt_device_tag`.
+    AdoptTag { symbol: u64 },
     /// Runs the command `assign_function_definition` of the properties plugin.
     FunctionDefinition { symbol: u64, key: String },
+    /// Sets the value of a property on several objects, on all of them or on none, by the command
+    /// `set_properties` of the properties plugin.
+    Shared { objects: Vec<String>, key: String, value: String },
     /// Runs the command `name` of a plugin with `args`, as the PLC tab does with those of the plugin `plc`.
     Command { name: &'static str, args: serde_json::Value },
     /// A suggestion of the dictionaries chosen under a text field: `text` sets the field, the translations of
@@ -415,6 +423,10 @@ impl Open {
             }
             Open::Property { object, key, value } => tables::set_property(prj, &object, &key, &value)?,
             Open::Freeze { object, key } => properties::freeze(prj, &object, &key).map(|_| ())?,
+            Open::Potential { before, after } => {
+                let d = prj.potentials.iter_mut().find(|d| **d == *before).ok_or_else(|| changed().to_string())?;
+                *d = PotentialDef { name: before.name, ..*after };
+            }
             Open::ProjectValue { key, value } => properties::set_project_default(prj, &key, &value)?,
         }
         Ok(())
@@ -436,6 +448,10 @@ pub fn open_edit(session: &mut Session, open: Open) -> Result<(), String> {
 /// message to show for it, if any; a step that is refused gives the reason and changes nothing.
 pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &PartsDb, step: Step) -> Result<Option<String>, String> {
     match step {
+        Step::Shared { objects, key, value } => {
+            super::super::plugins_ui::run_named(session, plugins, "set_properties", serde_json::json!({ "objects": objects.join(","), "values": { key: value } }))?;
+            Ok(None)
+        }
         Step::AssignCores { page, wires, cable } => {
             let total = wires.len();
             let mut n = 0;
@@ -523,8 +539,8 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         })
         .map(|()| None),
         Step::SymbolInput { symbol, name, value } => run_named(session, plugins, "set_symbol_inputs", serde_json::json!({ "id": symbol, "values": { name: value } })).map(|_| None),
-        Step::MacroValues { macro_box, values } => {
-            let done = run_named(session, plugins, "set_macro_values", serde_json::json!({ "macro_box": macro_box, "values": values }))?;
+        Step::MacroValues { macro_box, values, library } => {
+            let done = run_named(session, plugins, "set_macro_values", serde_json::json!({ "macro_box": macro_box, "values": values, "macro": library.unwrap_or_default() }))?;
             let title = |key: &str| properties::valid_key(&session.prj, key).map_or(key.to_string(), |d| d.title().to_string());
             let text = |o: &serde_json::Value, key: &str| o[key].as_str().unwrap_or_default().to_string();
             let lost: Vec<String> = done["overwritten"].as_array().into_iter().flatten().map(|o| format!("{} {}: {}", text(o, "device"), title(&text(o, "property")), text(o, "value")).trim().to_string()).collect();
@@ -539,6 +555,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
             Ok((!notes.is_empty()).then(|| notes.join("\n")))
         }
         Step::RenameDevice { symbol, tag } => run_named(session, plugins, "rename_symbol_device", serde_json::json!({ "id": symbol, "new_tag": tag })).map(|_| None),
+        Step::AdoptTag { symbol } => run_named(session, plugins, "adopt_device_tag", serde_json::json!({ "id": symbol })).map(|_| None),
         Step::FunctionDefinition { symbol, key } => run_named(session, plugins, "assign_function_definition", serde_json::json!({ "id": symbol, "function": key })).map(|_| None),
         Step::Command { name, args } => run_named(session, plugins, name, args).map(|_| None),
         Step::Suggestion { text, chosen } => edit_copy(session, "take_translation_suggestion", |prj| {

@@ -447,6 +447,9 @@ impl PanelUi {
                     return;
                 }
             }
+            if !self.look_only && self.constraints_3d(&resp, &painter, prj, ei, &seen, picking) {
+                return;
+            }
         }
         // An accessory dragged from the parts management: where it fits.
         if let Some(pose) = shown.iter().find(|s| s.0 == ei).map(|s| s.1) {

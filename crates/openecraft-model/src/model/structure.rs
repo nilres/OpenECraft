@@ -1,7 +1,8 @@
 //! Data of `crate::structure` that the project file holds (see `docs/architecture.md`).
 
 use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, HashSet};
+use crate::structure::schemes::{DeviceKind, DeviceScheme};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// Structure management of the project. In memory `segments` holds every identifier
 /// with its full text; the file holds one row per level with a permanent hidden id
@@ -12,6 +13,14 @@ pub struct Structures {
     /// Aspects the pages use; empty = function and location.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub aspects: Vec<Aspect>,
+    /// Keys of the aspects and page aspects (`location`, `document`) that only describe a page: they
+    /// stay on it and its devices inherit them, but its full name leaves them out (roadmap F03.1).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub describing: Vec<String>,
+    /// The aspects that do not name the devices of a kind; none: all name them
+    /// ([`crate::structure::schemes`]).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub device_schemes: BTreeMap<DeviceKind, DeviceScheme>,
     /// The identifiers of the project, defined (with a description) or only in use or
     /// above one in use, each with its hidden id. [`crate::structure`] keeps them in
     /// step with the pages and devices (`Project::sync_structure_ids`).
@@ -38,6 +47,14 @@ pub struct Structures {
     /// `.` ([`crate::sections::page_separator`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub page_separator: Option<String>,
+    /// How sub-pages are named; none: numbers, letters once the project has sections
+    /// ([`crate::subpages::style`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub subpages: Option<SubpageStyle>,
+    /// Characters page names have at least where they are printed (`007`), the name stays `7`; 0: as they are
+    /// ([`crate::model::Project::printed_page_name`]).
+    #[serde(skip_serializing_if = "no_length")]
+    pub page_name_length: u8,
     /// Prefixes and level separators that differ from the default
     /// (`crate::structure::notation`); tags are stored in the default.
     pub notation: crate::structure::notation::Notation,
@@ -73,6 +90,10 @@ pub struct Stored {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     more_aspects: Vec<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
+    describing: Vec<String>,
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    device_schemes: BTreeMap<DeviceKind, DeviceScheme>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     segments: Vec<Row>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     entries: Vec<OldEntry>,
@@ -90,6 +111,10 @@ pub struct Stored {
     page_numbers: PageNumbers,
     #[serde(skip_serializing_if = "Option::is_none")]
     page_separator: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    subpages: Option<SubpageStyle>,
+    #[serde(skip_serializing_if = "no_length")]
+    page_name_length: u8,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     notation: Vec<NotationRow>,
 }
@@ -126,6 +151,10 @@ struct Row {
     defined: bool,
     #[serde(skip_serializing_if = "String::is_empty")]
     sort_key: String,
+}
+
+fn no_length(n: &u8) -> bool {
+    *n == 0
 }
 
 fn is_zero(n: &u64) -> bool {
@@ -403,7 +432,7 @@ impl From<Stored> for Structures {
             // Back in the order of the aspects, as the structure management keeps them.
             segments.sort_by_key(|e| e.aspect);
         }
-        let mut read = Structures { aspects, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator, notation: Default::default() };
+        let mut read = Structures { aspects, describing: s.describing, device_schemes: s.device_schemes, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator, subpages: s.subpages, page_name_length: s.page_name_length, notation: Default::default() };
         for r in s.notation {
             if let Some(a) = r.aspect.aspect() {
                 read.notation.set(a, Some(&r.prefix), Some(&r.separator));
@@ -430,6 +459,8 @@ impl From<Structures> for Stored {
     fn from(s: Structures) -> Stored {
         Stored {
             aspects: s.aspects,
+            describing: s.describing,
+            device_schemes: s.device_schemes,
             segments: write_rows(s.segments),
             work_areas: s.work_areas,
             letters: s.letters,
@@ -437,6 +468,8 @@ impl From<Structures> for Stored {
             page_tree: s.page_tree,
             page_numbers: s.page_numbers,
             page_separator: s.page_separator,
+            subpages: s.subpages,
+            page_name_length: s.page_name_length,
             notation: notation_rows(&s.notation),
             ..Stored::default()
         }
@@ -454,6 +487,7 @@ impl Structures {
         let (more_entries, entries): (Vec<&StructureSegment>, Vec<&StructureSegment>) = defined.partition(|s| more_key(s.aspect).is_some());
         Stored {
             aspects,
+            describing: self.describing.clone(),
             more_aspects: more.into_iter().filter_map(more_key).map(String::from).collect(),
             entries: entries.into_iter().map(|e| OldEntry { aspect: Some(e.aspect), id: e.identifier.clone(), description: e.description.clone(), sort_key: e.sort_key.clone() }).collect(),
             more_entries: more_entries
@@ -465,11 +499,22 @@ impl Structures {
             page_aspects: self.page_aspects.clone(),
             page_tree: self.page_tree.clone(),
             page_numbers: self.page_numbers,
-            // Changing it renames pages (`crate::sections::set_page_separator`): no template sets it.
+            // Changing them renames pages (`crate::sections::set_page_separator`, `crate::subpages::set_style`): only
+            // the file of a structure has them ([`Structures::file`]).
             page_separator: None,
+            subpages: None,
+            // It renames devices (`openecraft_design::device_schemes`).
+            device_schemes: BTreeMap::new(),
+            page_name_length: self.page_name_length,
             notation: notation_rows(&self.notation),
             segments: Vec::new(),
         }
+    }
+
+    /// [`Structures::template`] with what renames pages and devices where it is read: the page separator, the names of
+    /// sub-pages and the schemes of the devices.
+    pub fn file(&self) -> Stored {
+        Stored { page_separator: self.page_separator.clone(), subpages: self.subpages, device_schemes: self.device_schemes.clone(), ..self.template() }
     }
 }
 
@@ -494,6 +539,21 @@ pub struct Code {
     pub id: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
+}
+
+/// What follows the period in the name of a sub-page.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SubpageStyle {
+    /// The project has no sub-pages: none can be added.
+    None,
+    /// `3.A`
+    UpperCase,
+    /// `3.1`
+    Numbers,
+    /// `3.a`; also for values of newer versions.
+    #[serde(other)]
+    LowerCase,
 }
 
 /// What a new page number counts in.

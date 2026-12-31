@@ -821,7 +821,7 @@ fn on_duct_wall(d: &panel::PanelItem, side: u8, at: V3) -> V3 {
 /// The face exists on the enclosure.
 fn has_face(e: &Enclosure, face: Face) -> bool {
     match face {
-        Face::Plane(..) => panel::plane_of(e, face).is_some(),
+        Face::Plane(..) => panel::plane_of(e, face).is_some() || panel::item_surfaces::is_there(e, face),
         Face::Wall(_) | Face::Inner(..) | Face::Outside(_) | Face::RoofTop => e.is_room(),
         Face::Door => !e.is_room(),
         _ => true,

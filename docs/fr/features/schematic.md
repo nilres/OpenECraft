@@ -79,6 +79,13 @@ l'appareil `-A1` avec la désignation `L`. Le premier deux-points termine le rep
 existe un appareil dont le repère contient un deux-points. Un texte sans repère d'appareil devant
 le deux-points (`+24V:1`) reste une désignation.
 
+*…* à côté de *Appartient à l'appareil* ouvre *Affecter à un appareil existant* avec les appareils auxquels la
+fonction peut appartenir : un contact, par exemple, seulement à un appareil qui a une fonction principale. Le
+champ de recherche réduit la liste, un filtre aussi : un de vos schémas de filtre pour les appareils ou une vue
+d'appareils filtrée du projet, avec un champ pour chacune de ses saisies rapides. *Choisir la vue › Filtre…* du
+navigateur des appareils les crée ([rapports et vérifications](reports-and-checks.md)). Un clic sur un appareil y déplace la
+fonction en une seule étape d'annulation.
+
 *Textes à l'échelle de la page* dans les propriétés d'une boîte (`scale_texts`) dessine son
 repère, son texte de fonction et ses autres textes à l'échelle de la page sur les pages de
 schéma : à 1 : 2 deux fois plus petits. Sur les autres pages, et pour les boîtes des projets plus
@@ -189,6 +196,15 @@ commencent la structure d'une machine, d'une installation de procédé, d'une li
 fabrication, d'un réseau d'alimentation électrique ou d'un bâtiment avec des
 identifiants d'exemple.
 
+**Structure pour un autre projet.** *Gestion des identificateurs de structure › Enregistrer comme modèle…* écrit
+la structure dans un fichier : aspects, préfixes et séparateurs, schémas des repères
+des appareils, lettres de repérage, identificateurs, codes des types de document et zones de
+travail. *Charger un modèle…* la reprend dans un autre projet en une seule étape d'annulation :
+les pages et les appareils qui en dépendent sont renommés, les identificateurs déjà
+présents gardent leur description, et ce que le fichier ne fixe pas reste. Le fichier est
+refusé, en les nommant, si deux pages ou deux appareils recevaient le même nom. Ligne de
+commande : `export_structure_template`, `apply_structure_template`.
+
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
 lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC
@@ -249,6 +265,43 @@ et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les 
 selon elle. Commandes : `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspects qui ne font que décrire une page.** *Décrivent seulement la page* dans la gestion de la structure marque
+les aspects qui restent sur la page et dont ses appareils héritent, mais que son nom complet omet : avec
+l'emplacement marqué, la page 3 de `=F1+MC` est `=F1/3` dans les renvois, les rapports et les numéros de page.
+Tant que deux pages auraient alors un même nom complet, le changement est refusé et les nomme, dix au plus.
+Commande : `set_structure_aspects --describing`.
+
+**Les aspects qui nomment un appareil.** *Repères des appareils* dans la gestion de la structure indique, pour les
+appareils généraux, les borniers, les câbles et les boîtes d'appareil, ce que fait chaque aspect : un aspect
+*Identifiant* fait partie du repère, un aspect *Descriptif* n'en fait pas partie et est celui de la place de
+l'appareil, un aspect *Non disponible* manque aux appareils. Si l'emplacement décrit les borniers, `=F1+MC-X1`
+devient `=F1-X1` et les nouveaux borniers sont nommés de même ; leur propriété Emplacement dit toujours `MC`. Les
+appareils sont renommés en une étape. Tant que deux d'entre eux auraient alors un même repère, ou qu'une page
+validée changerait, c'est refusé. Le contrôle *Aspects des repères des appareils* trouve les repères arrivés
+autrement. Commande : `set_device_scheme`.
+
+**Plusieurs identificateurs à la fois.** *Modifier plusieurs identificateurs* dans la gestion de la structure
+remplace un texte dans les identificateurs et leurs descriptions, met les identificateurs en majuscules ou
+définit les lignes copiées d'un tableur (identificateur, description). Il montre d'abord ce qui change ; un
+caractère non autorisé est refusé, et les identificateurs qui reçoivent le même texte n'en font plus qu'un
+seulement si *Réunir les identificateurs qui reçoivent le même texte* est activé. Un renommage demande si les
+niveaux en dessous suivent (`A1.1` avec `A1`). Un renommage qui donnerait à deux pages un même nom complet est
+refusé et les nomme. Commandes : `replace_in_structure`, `upper_case_structure`, `paste_structure`,
+`rename_structure --levels_below`.
+Le tableau montre à côté d'un identificateur renommé son nom d'origine, celui que le tableau
+a montré en premier. Une description peut avoir plusieurs lignes (Entrée).
+
+**Un autre identificateur pour les pages d'un nœud.** Dans le volet Pages, classé par structure, un double-clic sur
+un nœud ou *Renommer…* dans son menu donne aux pages en dessous un autre identificateur, avec les fonctions qui s'y
+trouvent ; le reste du projet garde l'ancien. Un appareil qui a aussi des fonctions sur d'autres pages est séparé :
+celles-ci gardent leur repère. Avec *Aussi les fonctions sur d'autres pages*, il suit en entier. Le dialogue montre
+d'abord ce qui change et ne réunit les appareils dont le nouveau repère existe déjà que sur demande. Commande :
+`rename_page_structure`.
+
+**Descriptions en plusieurs langues.** Les descriptions des identificateurs et des codes du type de document sont
+des textes du projet : le dictionnaire (*Données de projet › Langues du projet…*) les liste et les traduit, et un
+export dans une autre langue les écrit dans celle-ci, dans les cartouches et les rapports.
+
 ## Renvois en direct
 
 Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent une
@@ -270,7 +323,10 @@ avec *Nouveau projet* (un modèle de projet apporte le sien).
 Les entrées et sorties API renvoient à la fonction principale de leur carte, le boîtier
 API ou la boîte noire portant le même repère (`/2.1`), et cette fonction principale les
 liste, comme une fonction principale liste ses contacts ; les points sans un tel boîtier
-ne renvoient à rien.
+ne renvoient à rien. Un point sur une page de vue d'ensemble et le point du schéma ayant
+le même repère de carte, la même définition de fonction et la même désignation de
+connexion renvoient l'un à l'autre ; l'adresse ne compte pas. Le tableau des types de
+représentation désactive ces renvois (multifilaire et vue d'ensemble).
 
 Une fonction principale liste ses contacts auxiliaires, et son image de contacts les
 montre, dans l'ordre de la définition d'appareil : d'abord les contacts que définissent
@@ -291,6 +347,47 @@ valeur de la définition de fonction ou du projet). *Jamais* omet aussi l'image 
 contacts d'une fonction principale et le renvoi d'un point d'interruption.
 Commandes : `set_cross_references --first_only`, `set_properties`.
 
+*Les fonctions principales renvoient à leurs appareils dans l'implantation d'armoire* ajoute aux renvois d'une fonction
+principale la page et la colonne de l'appareil sur les pages d'implantation ; désactivé dans un nouveau projet. Le
+préfixe des pages d'implantation d'armoire (*Préfixe selon le type de la page cible*) marque ces renvois, par exemple
+`%8.3`. Ctrl + clic mène à la page d'implantation. Commande : `set_cross_references --panel_layout true`.
+
+*L'implantation d'armoire renvoie aux fonctions principales* est le sens inverse : la légende des pages d'implantation
+liste chaque appareil repéré, ceux sans numéro après les numérotés, avec la page et la colonne de ses fonctions
+principales. Les colonnes de la légende sont alors plus larges et les vues peuvent prendre une échelle plus petite.
+Commande : `set_cross_references --panel_legend true`.
+
+*Les fonctions principales renvoient à leurs appareils dans la liste des appareils* ajoute aux renvois d'une fonction
+principale la page et la colonne de la ligne de l'appareil sur les pages de rapport de la liste des appareils, avec
+*Aussi les fonctions auxiliaires* également à ceux d'une fonction auxiliaire ; désactivé dans un nouveau projet. Un
+appareil est nommé une fois par liste, à sa première ligne. Le préfixe des pages de rapport marque ces renvois, par
+exemple `>7.1`. La liste montre le chemin inverse dans sa colonne *Emplacement*. Commande :
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
+*Renvoi manuel* (`function.manual_cross_reference`) dans l'onglet *Propriétés* d'une fonction est un texte d'une ou de
+plusieurs lignes écrit avant les renvois automatiques, par exemple l'endroit dans un document hors du projet. Il
+s'affiche aussi là où ceux-ci sont désactivés par *Jamais* ; un point d'interruption a son propre texte à la place.
+Commande : `set_properties`.
+
+*Quels types de représentation se renvoient l'un à l'autre* est un tableau des façons de dessiner une fonction : une
+case vide désactive les renvois des fonctions dessinées comme sa ligne (unifilaire, par exemple) vers celles
+dessinées comme sa colonne (multifilaire), dans ce sens seulement. Commande :
+`set_cross_references --no_references single_line>multi_line`.
+
+D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la *Ligne avant la colonne* (`/3.B.4`),
+*Sans la page sur la même page* (`.4`) ou avec *Seulement les aspects différents d'une autre page* : sur une page de
+`=A1+CAB1`, une cible dans `=A1+CAB2` est alors `+CAB2/3.4`. *Préfixe selon le type de la page cible* donne aux
+renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Toutes changent
+chaque renvoi du projet d'un coup.
+
+**Sous-projets.** Dans un sous-projet, les fonctions et les points d'interruption continuent de nommer leurs
+correspondants sur les pages restées dans le projet principal, comme ils le faisaient là-bas : un contact sa bobine, une
+bobine ses contacts dans son image de contacts, un point d'interruption les points dont il fait partie. Ces renvois sont des
+textes, car les pages auxquelles ils mènent ne sont pas dans le fichier ; le préfixe *Projet principal d'un sous-projet*
+les marque, et la vérification ne signale pas un tel correspondant comme manquant. Ils montrent l'état au moment de
+l'extraction des pages et disparaissent dès que le sous-projet est inséré. Ceux vers la liste des appareils sont
+omis. `list_cross_references` les nomme `external` ; préfixe : `set_cross_references --prefixes '{"external":"^"}'`.
+
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
 les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi
@@ -308,6 +405,22 @@ ligne (les contacts principaux à leur gauche, s'il y en a) et, en dessous, les 
 contacts dans leurs colonnes, un contact inverseur dans les deux. Commandes :
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+*Tableau avec renvois* est un tableau quadrillé avec une colonne par type de contact ; ses
+en-têtes sont les contacts eux-mêmes ou vos propres textes, et un contact de l'article qui
+n'est pas encore placé y figure par ses points de connexion. D'autres options mettent les
+renvois à gauche, disposent les contacts verticalement côte à côte, soulignent les renvois
+des contacts qui s'ouvrent, réduisent les textes, masquent la première ou la seconde
+désignation et omettent les contacts non placés. *Renvoi propre* écrit la place du symbole
+lui-même au-dessus de l'image ; les numéros et les types des deux premiers articles de l'appareil
+peuvent figurer au-dessus ou au-dessous, et l'image leur fait de la place. L'image peut être tournée de 90, 180 ou 270 degrés ; ses textes
+restent lisibles d'en bas ou de la droite. Une croix ou un tableau peut avoir une largeur et une
+hauteur minimales ; 0 les adapte à leurs entrées. *Image de contacts avec ses propres
+réglages* dans *Placement des propriétés* donne à un appareil sa propre forme et ses propres
+options, qui l'emportent sur celles du projet ; *Pas d'image de contacts* comme emplacement
+liste ses contacts comme renvois près de son repère, et tout autre emplacement en dessine
+une même si le projet n'en dessine pas. Un schéma de placement enregistré à partir du
+symbole porte ces réglages. Commande : `set_contact_image` (avec `id` pour un appareil).
+
 Outre le point d'interruption à flèche ouverte, la bibliothèque en a un compact (*Point d'interruption, compact*, `intr_compact`) : une tige courte avec une petite flèche pleine et son nom à côté de la pointe, pour les schémas de distribution denses. Il se comporte en tout comme l'autre : la direction, les chaînes et les renvois viennent de sa fonction, non de son dessin, et remplacer l'un par l'autre les conserve.
 
 En chaîne, un point d'interruption sortant (sa flèche pointe à droite ou vers le bas) ne
@@ -317,6 +430,22 @@ sur de nombreuses pages montre la page suivante et la précédente au lieu d'une
 liste. Si le conducteur arrive en plusieurs points de la page suivante, le point sortant
 les cite tous et chacun renvoie à lui. La première page renvoie à la suite, la dernière
 en arrière ; des points sur une seule page renvoient les uns aux autres.
+
+*Points de ce nom* dans l'onglet *Affichage* d'un point d'interruption liste les points de son nom dans leur ordre, en montre un d'un
+clic et les déplace vers le haut et le bas : l'ordre décide des paires, de la source de l'étoile et du parcours de la chaîne. Sans ordre
+manuel, c'est l'ordre du schéma (*Ordre du schéma* y revient) ; un point placé plus tard vient après ceux
+triés. *Noms* à côté du nom propose les noms utilisés, ceux sans contrepartie d'abord. Commandes :
+`list_interruption_points`, `sort_interruption_points`.
+
+Le volet *Points d'interruption* (*Liaisons › Navigateurs*) liste tous les noms avec leurs points dans l'ordre : ce à quoi chacun renvoie, les
+points sans contrepartie (aussi ces noms seuls), et les mêmes déplacements vers le haut et le bas. Le bouton à côté d'un nom en place un point
+de plus au prochain clic sur la page.
+Avec des points d'interruption sélectionnés sur la page, le bouton fléché à côté d'un nom leur donne ce nom, et le bouton de copie à côté d'un point leur
+donne son nom, son texte de fonction et ses propriétés, mais pas la façon dont il est dessiné ou trié. Commande : `name_interruption_points`.
+
+*Source de l'étoile* au même endroit (propriété `function.interruption_star`, commande `set_properties`) fait d'un nom une étoile
+dans tous les modes : sa source renvoie à tous les autres points du nom et ceux-ci renvoient à elle ; les autres noms suivent
+toujours le réglage du projet. Avec plusieurs sources, chacun des autres points renvoie à toutes.
 
 Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
 même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}` et
@@ -449,6 +578,13 @@ prochain qui les chevauche (`bring_forward`, `send_backward`). Le menu contextue
 *Propriétés…* (F2) dans le même menu ouvre les propriétés de ce qui est sélectionné, et *Calque* montre les calques avec une coche au
 calque actuel et met tous les textes, formes, cotes et images sélectionnés sur celui qui est cliqué, en une seule étape d'annulation.
 
+**Groupes** (*Accueil › Grouper les objets*, *Dissocier*) : un clic sur l'un des objets groupés d'une page les
+sélectionne tous ; ils sont déplacés, copiés et supprimés ensemble. Les groupes s'imbriquent, et *Dissocier* ne défait
+que le groupe extérieur. Les propriétés et les fonctions d'un seul objet restent celles de l'objet cliqué ; pour un
+texte ou un graphique, ce sont celles de la fonction du groupe, multifilaire avant unifilaire. Alt maintenu au clic prend
+un objet seul ; déplacé, il reste dans son groupe. Avec *Regroupement* désactivé, chaque objet est indépendant et les
+copies ne sont dans aucun groupe. Commandes : `group_items`, `ungroup_items`.
+
 **Coordonnées** (*Édition › Coordonnées*) : *Saisir des coordonnées…* (F8) ouvre une
 petite fenêtre pendant qu'un outil de placement ou de dessin, ou *Définir le point de
 base*, attend un point sur la page en cours : `x y` et `longueur<angle` partent du point
@@ -507,6 +643,74 @@ quitte le volet de la page. Bouger ou appuyer la souris sur la page rend la page
 pointeur ; F9 affiche ou masque le curseur. Les touches restent à un champ de texte qui a
 le clavier ; elles se changent dans *Fichier › Paramètres › Touches et gestes*.
 
+Quand plusieurs symboles sont sélectionnés, le volet *Propriétés* liste les propriétés que
+leurs appareils et leurs fonctions ont en commun. Une valeur partagée est montrée,
+*(plusieurs)* figure là où elles diffèrent, et une saisie vaut pour tous en une seule étape,
+ou pour aucun si l'un la refuse. *Accueil › Rechercher › Sélectionner le même type* étend la
+sélection aux mêmes symboles, fils, textes ou formes de la page. Commande : `set_properties`
+avec `objects`.
+
+*Tableau d'objets* (*Données de projet › Tableaux*) réunit des objets de plusieurs pages dans un
+tableau : *Ajouter la sélection* prend les fonctions sélectionnées avec leurs appareils et les
+câbles des fils sélectionnés, page après page. *Ajouter une colonne* choisit les propriétés ; un
+tiret indique qu'un objet n'a pas la propriété. La flèche d'une colonne écrit sa première valeur
+dans toutes les lignes qui ont la propriété, en une étape d'annulation. Commandes :
+`list_property_table`, `set_properties` avec `objects`.
+
+*Ajouter une colonne du repère* divise le repère d'appareil : la fonction, l'emplacement et les autres
+identifiants, l'appareil supérieur, les chiffres, les lettres, le compteur et le sous-compteur ont
+chacun leur colonne. Une cellule renomme l'appareil ou le câble ; pour une fonction, elle seule passe à
+l'appareil de son nouveau repère, comme avec *Parties du repère…*. La flèche donne la partie à toutes
+les lignes, ou à aucune si l'une ne peut pas l'avoir : un appareil ne se fond jamais ainsi dans un
+autre. Un double clic sur un en-tête nomme la colonne, et les flèches à côté la déplacent à gauche ou à droite. Commande :
+`set_tag_part` ; `list_property_table` accepte `tag.letters` et les autres.
+
+*Enregistrer le schéma* garde dans le projet les colonnes du tableau et leurs noms sous le nom saisi ;
+*Schéma* les rappelle, *Supprimer le schéma* les retire. Les lignes n'en font pas partie. Un schéma est un
+profil d'exportation comme ceux de *Modifier dans un tableau*, avec `objects` comme tableau, et passe comme tel
+dans d'autres projets : avec la bibliothèque de l'entreprise ou un modèle de projet. Son exportation écrit tous
+les appareils, câbles et fonctions placées qui ont une des colonnes ; le fichier n'est pas relu. Commandes :
+`set_export_profile`, `remove_export_profile`.
+
+*Coller* fait des appareils copiés de nouveaux appareils avec les prochains repères libres.
+*Coller en gardant les repères* (`Shift+V`) laisse les repères tels quels : les fonctions
+rejoignent l'appareil du même repère, une fonction principale de plus comme fonction
+auxiliaire ; les câbles reçoivent dans les deux cas leurs propres repères. Commande :
+`copy_items` avec `tags` et `to_page`.
+
+*Coller, numéroter plus tard* donne aux appareils collés des repères avec un point
+d'interrogation (`-K1?`) et ne consomme aucun numéro. La numérotation des appareils avec
+*Seulement les repères avec un point d'interrogation* les numérote en une fois et laisse tous les
+autres repères. D'ici là, le contrôle `open_tags` les nomme, ainsi que les câbles avec un tel
+repère. Commandes : `copy_items` avec `tags` `later`, `renumber_devices` avec `only_open`.
+
+*Repères des appareils…* fixe pour le projet ce que *Coller*, *Copie multiple…* et les macros font des appareils qu'il a
+déjà : de nouveaux repères (par défaut), garder les repères, ou des repères à numéroter plus tard. *Coller avec de
+nouveaux repères* et les deux commandes ci-dessus passent avant ce réglage. Commandes : `device_tags` avec `paste` ;
+`copy_items` et `insert_macro` sans `tags` le suivent.
+
+Avec *Demander à chaque collage, avec ce choix en premier*, *Coller* et `Ctrl+V` demandent quels repères les appareils
+reçoivent avant de coller quoi que ce soit. *Toujours coller ainsi dans ce projet* reprend la réponse comme choix du
+projet et met fin à la question. *Copie multiple…* et les macros, aussi celles du centre
+d'insertion, demandent de même, sauf si des repères sont choisis à côté de la macro. Commande : `device_tags` avec
+`paste_ask` ; les commandes ne demandent jamais.
+
+Les bornes numérotées suivent le même choix : avec de nouveaux repères, elles prennent les prochains numéros libres de
+leur bornier, ou ceux du schéma de numérotation choisi sous *Bornes et broches collées*, qui numérote aussi les broches
+d'un nouveau connecteur ; si les repères sont gardés, elles gardent leurs désignations ; à numéroter plus tard, elles
+reçoivent un `?` à la place du numéro, que la numérotation par règle remplace avec *Seulement les désignations avec ?*.
+Commande : `device_tags` avec `member_scheme`.
+
+La même boîte de dialogue désactive la numérotation automatique de groupes d'appareils : appareils généraux, appareils
+fluidiques, boîtes d'appareil, borniers, connecteurs et cartes API. Un appareil d'un tel groupe garde son repère lors
+du collage et en reçoit un à numéroter plus tard (`-K1?`) lors du placement. *Coller avec de nouveaux repères* et les
+repères choisis à côté d'une macro ou dans une commande passent avant. Commande : `device_tags` avec `not_numbered`
+(`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Lorsque les repères ont un nombre devant les lettres (`-3M1`, `-1CR`), la même boîte de dialogue peut faire compter ce
+nombre aux copies avec de nouveaux repères : `-3M1` devient `-4M1` et `-3M2` à côté `-4M2`, au lieu du prochain repère
+`-M` sans lui. Les repères sans un tel nombre sont numérotés comme avant. Commande : `device_tags` avec `paste_prefix`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un
@@ -530,6 +734,15 @@ tournent avec une sélection pivotée ; l'import DXF / DWG conserve la rotation,
 l'alignement et le facteur de largeur des textes. Les textes d'un symbole ont eux aussi un
 facteur de largeur, réglé dans les propriétés de l'éditeur de symboles. Ligne de commande /
 MCP : `add_text`, `update_text`.
+
+*Textes de fonction de l'appareil…* (*Appareils*, ou le menu d'un symbole sélectionné) liste toutes les fonctions d'un
+appareil, placées ou non, avec leurs textes de fonction. *Utiliser pour toutes* reporte un texte sur les autres,
+traductions comprises ; *Appliquer* inscrit les modifications en une étape. Une fonction d'une page libérée garde son
+texte. Ligne de commande / MCP : `list_function_texts`, `set_function_texts`.
+
+*Renommer l'appareil…* vers un repère déjà pris propose de fusionner les deux appareils et liste ce qui ne va pas ensemble :
+les valeurs différentes, avec le choix de celle qui reste, deux articles principaux ou fonctions principales et les points
+de connexion communs aux deux. Ligne de commande / MCP : `list_merge_conflicts`, `rename_device` avec `merge` et `take`.
 
 ## Graphiques de schéma
 
@@ -587,6 +800,19 @@ antihoraire à partir de 0 vers la droite. Ligne de commande / MCP : `get_shape_
 `set_shape_point`, `set_shape_segment`, `set_arc_angles`, `insert_shape_point` et
 `remove_shape_point`.
 
+**Outils d'ajustement** (*Édition › Graphiques*) : ils modifient les lignes et les contours d'une page. *Supprimer
+une section* enlève la section cliquée jusqu'au croisement avec une autre forme, au coin ou à l'extrémité la plus proche
+des deux côtés : un cercle devient un arc, un rectangle une polyligne, et une forme que rien ne croise disparaît.
+*Modifier la longueur* déplace une extrémité d'une ligne, d'un arc ou d'une polyligne ouverte dans son prolongement,
+jusqu'à un clic, jusqu'à un croisement sous le pointeur ou d'une longueur tapée (moins de 0 : raccourcir). *Arrondir les
+coins* et *Chanfreiner les coins* agissent sur les coins des rectangles, polylignes et polygones et sur deux lignes dont
+les extrémités se touchent, qui reçoivent un arc ou une ligne entre elles ; le rayon ou la largeur, cliqué ou tapé,
+reste pour les coins suivants jusqu'à la fin de l'outil. Une forme d'un groupe est ajustée seule, et ce qui s'ajoute
+rejoint son groupe. Les splines sont exclues. Les segments des polylignes et des polygones peuvent être des arcs (*Arc*
+dans le tableau des segments, en degrés dans le sens antihoraire) ; les versions plus anciennes les dessinent droits.
+Commandes : `cut_off_shape`, `change_shape_length`, `fillet_corner`, `chamfer_corner` et `sweep` de
+`set_shape_segment`.
+
 Un élément sélectionné montre des **poignées** qui changent sa taille ou sa forme quand on
 les fait glisser, sur la grille : les coins et milieux des bords des rectangles, ellipses,
 cadres de structure et boîtes d'appareil, les coins des images (le rapport d'aspect est
@@ -622,9 +848,13 @@ un croisement. *Liaisons › Croisements de fils…* règle les deux avec un ape
 réglage est enregistré avec le projet et dans les schémas de paramètres et s'applique de
 la même façon à la zone de dessin et à l'export PDF, SVG et DXF. Ligne de commande / MCP :
 `wire_settings` (`jump` : none, arc, bridge, gap ; `jump_wire` : vertical, horizontal ;
-`tee` : dot, large_dot, none ; `reroute` ; `source_by` : placement, tag_order). La même
+`tee` : dot, large_dot, none ; `point_mark` : diamond, stroke, dot, none ; `reroute` ; `source_by` : placement, tag_order). La même
 boîte de dialogue fixe l'extrémité d'une liaison qui en est la source ([Source et
 cible](connections.md#source-et-cible)).
+
+La même boîte de dialogue règle la **marque des points de définition de liaison** : un losange, un trait court, un point ou
+aucune marque, seulement les valeurs à côté du fil. Un point qui n'affiche aucune valeur a toujours une marque, un point
+sélectionné aussi, afin qu'on le trouve.
 
 Un fil qui se termine sur le point de raccordement d'un appareil appartient à ce point :
 un fil qui passe sur ce point n'y est pas connecté (pas de connexion en T, pas de point),
@@ -797,11 +1027,28 @@ casse et de mots entiers, saute aux résultats et remplace du texte dans les tex
 libres, les textes de fonction et les descriptions (les pages validées restent telles
 quelles). Commandes : `find`, `replace_text`.
 
+Le texte est lu tel qu'il est écrit, avec des caractères génériques (`*` des caractères
+quelconques sauf l'espace, `?` un seul : `M1*` trouve `-M1` et `-M12`, pas `-KM1`) ou comme une
+expression régulière, dont le premier groupe est `$1` dans le remplacement. *Seulement la page
+actuelle* et *Dans la structure* (`=A1+L1` : appareils, bornes et câbles selon leur repère, le
+reste selon sa page) limitent la recherche et le remplacement. Les potentiels et les macros
+placées se trouvent par leur nom.
+
+*Remplacer les choisis* ne remplace que les résultats cochés dans la liste ; *Résultat suivant*
+et *Résultat précédent* (`Ctrl+G`, `Ctrl+Shift+G`) parcourent les résultats sur leurs pages.
+
+*Recherches enregistrées* garde une recherche sous un nom avec tous ses réglages et la relance
+d'un clic, dans chaque projet ; les recherches sont gardées dans les réglages de l'utilisateur.
+
+*Aller à* (*Accueil › Rechercher*, aussi d'un clic droit sur un appareil) liste tous les endroits
+de l'appareil sélectionné : ses fonctions sur les pages et ses éléments dans l'implantation
+d'armoire, en vue 2D et en vue 3D. Un clic y mène. Commande : `list_placements`.
+
 ## Navigateurs
 
 Pages (au choix regroupées par structure avec les descriptions de la
 gestion des identificateurs de structure), appareils (sélectionner sur la page, placer
-d'autres fonctions, renommer), liaisons (filtrer, montrer, sélectionner, ajouter une
+d'autres fonctions, renommer, sélectionner un article), liaisons (filtrer, montrer, sélectionner, ajouter une
 définition de liaison), câbles (conducteurs dans leur ordre avec leurs fils, *Monter* / *Descendre*, définitions de câble,
 tracer une définition de câble), calques et le contrôle.
 L'onglet *Non placés* liste ce que les données du projet possèdent mais pas le schéma :
@@ -812,6 +1059,35 @@ dans le projet qu'aucun point de connexion de potentiel ne porte encore ; faites
 glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer avec
 repère, adresse et désignations. Commande :
 `list_unplaced`.
+
+L'onglet *Appareils* liste aussi les appareils sans symbole, marqués *(sans symbole)* : ceux prévus
+à l'avance et ceux dont les symboles ont été supprimés alors que leurs données sont restées.
+*Nouvel appareil…* (le bouton de l'onglet et *Appareils › Appareils* du ruban) les crée avec repère, article et
+description, un seul ou une série dont le dernier numéro est incrémenté (`-K08`, `-K09`, `-K10`). Leur menu contextuel
+place l'appareil avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
+ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
+*Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
+propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et
+points API restent avec leur bornier, connecteur ou carte. Si plusieurs symboles sont sélectionnés, toutes leurs fonctions quittent la page en une étape ;
+ce qui ne peut pas être conservé y reste, toujours sélectionné ; pointer le message montre pourquoi. Les propriétés d'une fonction conservée se modifient une fois
+qu'elle est placée. Supprimer un symbole supprime toujours sa
+fonction. Commandes : `unplace_function`, `place_unplaced_function`, `create_unplaced_function`,
+`delete_unplaced_function`.
+
+*Générer des fonctions…* (menu contextuel d'un appareil dans l'onglet *Appareils*) crée des fonctions d'un
+appareil selon un modèle de numérotation et les énumère avant. Le modèle donne les points de connexion de
+la première fonction, `13, 14`, et une plage à la fin les continue : `13, 14, 23-44` donne quatre
+contacts, `1-6` trois. Un point de connexion que l'appareil a déjà, sur une page ou non placé, est
+refusé, de même que des désignations qui ne se répartissent pas exactement. Les fonctions restent dans
+l'onglet *Non placés* jusqu'à leur placement. Commande : `generate_functions`.
+
+*Placer toutes les fonctions ouvertes à la suite* (menu contextuel d'un appareil) et *Tout placer à la
+suite* (sur un appareil de l'onglet *Non placés*, aussi pour les canaux libres d'une carte API)
+placent une fonction à chaque clic, avec son repère et ses désignations ; Échap y met fin et le reste
+demeure non placé. Avec *Placer toutes les fonctions d'un appareil* dans le menu du Centre d'insertion,
+un appareil placé depuis celui-ci continue avec ses autres fonctions.
 
 La commande `list_placements` liste où un appareil apparaît : ses symboles sur les pages et
 ses éléments dans l'implantation d'armoire, chacun avec son type de représentation

@@ -557,6 +557,20 @@ fn a_project_symbol_shows_its_item_number_and_is_found_by_it() {
 }
 
 #[test]
+fn search_takes_operators_quotes_and_item_numbers_together() {
+    let found = |query: &str, texts: &[&str], number: Option<&str>| {
+        let number = number.map(|n| ItemNumber::parse(n).unwrap());
+        InsertCenter { query: query.into(), ..Default::default() }.matches_entry(texts, number.as_ref())
+    };
+    assert!(found("contact NOT nc", &["Contact NO"], None) && !found("contact NOT nc", &["Contact NC"], None));
+    assert!(found("coil OR motor", &["Motor 3-phase"], None));
+    assert!(found("\"relay coil\"", &["Relay coil, slow"], None) && !found("\"coil relay\"", &["Relay coil"], None));
+    assert!(!found("\"re*y\"", &["Relay coil"], None) && found("re*y", &["Relay coil"], None), "no placeholders in quotes");
+    assert!(found("RCD NOT 2-pole", &["Residual current device 4-pole"], None), "synonyms");
+    assert!(found("1.10 NOT nc", &["Contact NO"], Some("1.10.20")) && !found("NOT 1.10", &["Contact NO"], Some("1.10.20")));
+}
+
+#[test]
 fn a_retired_symbol_is_not_offered_also_by_its_exact_name() {
     let mut prj = user_project();
     let mut copy = openecraft_core::symlib::from_def(openecraft_core::symbols::builtin("heater").unwrap(), &prj.symbols);

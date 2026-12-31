@@ -28,6 +28,10 @@ impl Workspace for Tools<'_> {
         &self.0.prj
     }
 
+    fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        self.0.give_weights()
+    }
+
     fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
         f(&mut Project::clone(&self.0.prj))
     }
@@ -433,7 +437,11 @@ impl App {
     pub(super) fn stop_program(&mut self, ctx: &egui::Context) {
         if let Some((from, ran)) = self.assistant.programs.stop() {
             let mut view = self.agent_view();
+            let user = matches!(from, Asker::User);
             self.program_ended(ctx, from, ran, &mut view);
+            if user {
+                return;
+            }
             self.notify(ctx, tr("The program of the AI agent was stopped; it changed nothing."));
             ctx.request_repaint();
         }
@@ -449,8 +457,49 @@ impl App {
         self.session.history.program = openecraft_core::history::Program { name, person: String::new(), today: Some(openecraft_ui::io::today), ..Default::default() };
     }
 
+    /// What the Scripts pane asked for: a run beside the window, or its stop.
+    pub(super) fn script_asked(&mut self, ctx: &egui::Context, ask: openecraft_panes::app::programs_ui::Ask) {
+        use openecraft_panes::app::programs_ui::{Ask, Outcome};
+        match ask {
+            Ask::Run { code, dry_run } => {
+                self.programs_ui.outcome = Some(Outcome::Running);
+                self.assistant.programs.push(Program { from: Asker::User, project: self.current, code, dry_run });
+            }
+            Ask::Stop => {
+                self.programs_ui.outcome = None;
+                if let Some((_, ran)) = self.assistant.programs.stop_user() {
+                    self.script_ended(ctx, ran);
+                }
+            }
+        }
+        ctx.request_repaint();
+    }
+
+    /// The script of the user ended: what it changed is one undo step of the editor, its answer is shown in the pane.
+    fn script_ended(&mut self, ctx: &egui::Context, ran: Ran) {
+        let end = match ran.result {
+            Err((_, e)) => Err(e),
+            Ok((value, None)) => Ok(value),
+            Ok((_, Some(_))) if self.session.prj.generation() != ran.generation => Err(tr("The project changed while the script ran: run it again").to_string()),
+            Ok((value, Some(made))) => {
+                let next = made.next;
+                super::edit_copy(&mut self.session, RUN_CODE.name, |prj| {
+                    *prj = next;
+                    Ok(())
+                })
+                .map(|()| value)
+            }
+        };
+        self.programs_ui.outcome = Some(openecraft_panes::app::programs_ui::Outcome::Ended(end));
+        ctx.request_repaint();
+    }
+
     /// Applies what the program changed, answers its agent and tells the user.
     fn program_ended(&mut self, ctx: &egui::Context, from: Asker, ran: Ran, view: &mut (usize, Vec<u64>)) {
+        if matches!(from, Asker::User) {
+            self.script_ended(ctx, ran);
+            return;
+        }
         let changes = ran.result.as_ref().ok().filter(|(_, next)| next.is_some()).and_then(|(value, _)| value["changes_count"].as_u64());
         let before = self.session.prj.generation();
         match from {
@@ -467,6 +516,7 @@ impl App {
                 self.assistant_changed(ctx, changed, wanted);
                 ctx.request_repaint();
             }
+            Asker::User => {}
         }
         if let Some(changes) = changes.filter(|_| self.session.prj.generation() != before) {
             self.notify_ok(ctx, tr_fmt!("A program of the AI agent made {} changes; Undo takes them back in one step.", changes));

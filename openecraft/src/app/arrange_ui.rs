@@ -1,7 +1,9 @@
-use std::collections::BTreeSet;
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
+use super::numbering_ui::{Asked, PasteQuestion};
 use crate::commands::Cmd;
+use openecraft_core::ops;
+use std::collections::BTreeSet;
 pub(crate) use openecraft_panes::app::arrange_ui::*;
 
 impl App {
@@ -233,33 +235,49 @@ impl App {
                     cancel = ui.button(tr("Cancel")).clicked();
                 });
             });
-            if apply && !self.editor.selection.is_empty() && self.page_editable() {
-                let (count, by) = (self.arrange_ui.count, self.arrange_ui.copy_by);
-                let items = self.editor.items(&self.session.prj, page);
-                if self.shell.copy_with_mouse {
-                    self.hang_copies(items, count);
-                } else {
-                    self.multiple_copy(ctx, items, count, by);
-                }
+            if apply {
+                self.copy_selection(ctx);
             }
             self.arrange_ui.show_copy = open && !apply && !cancel;
+        }
+    }
+    /// Copies the selection as the window of Multiple copy says, or lets the copies hang at the pointer.
+    pub(super) fn copy_selection(&mut self, ctx: &egui::Context) {
+        if self.editor.selection.is_empty() || !self.page_editable() {
+            return;
+        }
+        let page = self.session.page;
+        let (count, by) = (self.arrange_ui.count, self.arrange_ui.copy_by);
+        let items = self.editor.items(&self.session.prj, page);
+        if self.shell.copy_with_mouse {
+            self.hang_copies(items, count);
+        } else {
+            self.ask_and_copy(ctx, page, items, count, by);
         }
     }
 
     /// The `count` copies of the `items` of the page hang at the pointer until a click gives their distance.
     pub(super) fn hang_copies(&mut self, items: BTreeSet<u64>, count: usize) {
-        let clip = openecraft_core::ops::copy(&self.session.prj.pages[self.session.page], &items);
+        let clip = ops::copy(&self.session.prj.pages[self.session.page], &items);
         self.set_tool(crate::editor::Tool::Insert);
         self.editor.insert = Some(clip);
         self.editor.insert_macro = None;
         self.editor.insert_copies = Some((items, count));
     }
 
-    /// Copies the `items` of the page `count` times, each copy `by` further, and selects the copies.
-    pub(super) fn multiple_copy(&mut self, ctx: &egui::Context, items: BTreeSet<u64>, count: usize, by: (f32, f32)) {
-        let page = self.session.page;
+    /// Copies the `items` of the page `count` times, each copy `by` further, after the question for the tags when the project asks.
+    pub(super) fn ask_and_copy(&mut self, ctx: &egui::Context, page: usize, items: BTreeSet<u64>, count: usize, by: (f32, f32)) {
+        if ops::asks_for_tags(&self.session.prj, &ops::copy_with_data(&self.session.prj, page, &items)) {
+            self.numbering_ui.paste = Some(PasteQuestion::new(&self.session.prj, page, Asked::Copies { items, count, by }));
+        } else {
+            self.multiple_copy(ctx, page, items, count, by, self.session.prj.device_tags.paste_rule());
+        }
+    }
+
+    /// Copies the items of the page `count` times, selects the copies and says how many came.
+    pub(super) fn multiple_copy(&mut self, ctx: &egui::Context, page: usize, items: BTreeSet<u64>, count: usize, by: (f32, f32), tags: ops::PasteRule) {
         let page_id = self.session.prj.pages[page].id;
-        match arrange_step(&mut self.session, Step::MultipleCopy { page, page_id, items, count, by }) {
+        match arrange_step(&mut self.session, Step::MultipleCopy { page, page_id, items, count, by, tags }) {
             Ok(Done::Copied(ids)) => {
                 self.notify(ctx, if ids.len() == 1 { tr("1 item copied").to_string() } else { tr_fmt!("{} items copied", ids.len()) });
                 self.editor.selection = ids;

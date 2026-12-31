@@ -496,9 +496,16 @@ fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
     prj.pages[last].symbols[0].label = "B".into();
     assert_same(&prj, &mut q, "the bottom terminal renamed");
     assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
-    prj.pages[last].symbols.clear();
+    // Kept on no page (roadmap F08.10) it still names the block, and no longer once it is deleted.
+    let bottom = prj.pages[last].symbols.remove(0);
+    let id = bottom.id;
+    prj.keep_unplaced(bottom, 0);
+    assert_same(&prj, &mut q, "the bottom terminal on no page");
+    let (nl, _, _) = queried(&mut q, &prj);
+    assert_eq!(node(&prj, &nl, "1+"), node(&prj, &nl, "PE"), "the jumper joins 1+ and PE without 1 on a page");
+    prj.take_unplaced(id);
     assert_same(&prj, &mut q, "the bottom terminal deleted");
-    assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
+    assert_eq!(q.scanned(), 2, "the page standing on its block, not every page");
     assert_eq!(q.entries(), fresh_entries(&prj));
 }
 
@@ -1331,6 +1338,248 @@ fn a_device_placed_part_by_part_later_has_its_parts_read() {
     assert_eq!(q.entries(), fresh_entries(&prj));
 }
 
+/// F06.13: the wiring order of a net set and taken off gives the connections of a full computation each time.
+#[test]
+fn a_wiring_order_reaches_the_connections_of_its_net() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let open = Netlist::build(&prj, false);
+    let net = open.nets.iter().find(|n| !n.fluid && !n.wires.is_empty() && openecraft_core::netlist::chained_pins(&prj, n).len() > 2).unwrap();
+    let (page, wire) = net.wires[0];
+    let mut order: Vec<_> = openecraft_core::netlist::chained_pins(&prj, net).iter().map(|p| openecraft_core::model::connection::PinKey(prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+    order.reverse();
+    let hub = order[0].0;
+    openecraft_core::conndef::set_order(&mut prj, &open, page, wire, order, true, false).unwrap();
+    assert_same(&prj, &mut q, "ordered");
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let all = openecraft_core::netlist::connections(&prj, &nl, &open);
+    let own = all.iter().filter(|c| c.wires.contains(&(page, wire)));
+    assert!(own.clone().count() > 1 && own.clone().all(|c| [c.a, c.b].iter().any(|p| prj.pages[p.page].symbols[p.sym].id == hub)), "all from the first");
+    openecraft_core::conndef::set_order(&mut prj, &open, page, wire, Vec::new(), false, false).unwrap();
+    assert_same(&prj, &mut q, "as drawn");
+}
+
+/// D-H8: a release keeps the order of a net nobody set one for: a device moved to another enclosure does not rewire it while
+/// its pages are released, by a full computation and by the queries; a changed page follows the layout again.
+#[test]
+fn a_release_keeps_the_wiring_order_of_its_nets() {
+    let coils = [("-K1", 60.0), ("-K2", 80.0), ("-K3", 100.0)];
+    let mut k = openecraft_core::testkit::Kit::new();
+    let ids = coils.map(|(tag, x)| k.sym("coil", x, 80.0, tag, ""));
+    k.wire_at((ids[0], 0), (ids[1], 0));
+    k.wire_at((ids[1], 0), (ids[2], 0));
+    let mut prj = k.prj;
+    let item = |i: usize| openecraft_core::panel::PanelItem { id: 900 + i as u64, kind: openecraft_core::panel::ItemKind::Device, tag: coils[i].0.into(), x: 100.0 * (i + 1) as f32, y: 200.0, w: 40.0, h: 40.0, d: 40.0, ..Default::default() };
+    let enclosure = |name: &str, items| openecraft_core::panel::Enclosure { name: name.into(), items, ..Default::default() };
+    prj.layout.enclosures = vec![enclosure("+C1", vec![item(0), item(1), item(2)]), enclosure("+C2", Vec::new())].into();
+    let pairs = |prj: &Project| {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        let tag = |p: openecraft_core::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag.clone();
+        openecraft_core::netlist::connections(prj, &nl, &open).iter().map(|c| format!("{}{}", tag(c.a), tag(c.b))).collect::<Vec<_>>()
+    };
+    let move_first = |prj: &mut Project| {
+        let first = prj.layout.enclosures[0].items.remove(0);
+        prj.layout.enclosures[1].items.push(first);
+    };
+    let before = pairs(&prj);
+    let mut moved = prj.clone();
+    move_first(&mut moved);
+    assert_ne!(pairs(&moved), before, "the enclosures order an open net");
+
+    let page = prj.pages[0].clone();
+    openecraft_core::revision::create(&mut prj, "A", "2026-12-28", "Kim", "", true);
+    assert_eq!((prj.revisions[0].wiring.len(), &prj.pages[0].conn_defs), (1, &page.conn_defs), "kept with the release, not on the page");
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "released");
+    move_first(&mut prj);
+    assert_eq!(pairs(&prj), before);
+    assert_same(&prj, &mut q, "released and moved");
+    let open = Netlist::build(&prj, false);
+    assert!(openecraft_core::conndef::changed_released(&prj, &open).is_empty());
+
+    // A connection point that is gone is named; the rest keeps its order.
+    let mut lost = prj.clone();
+    lost.pages[0].symbols.retain(|s| s.tag != "-K2");
+    let open = Netlist::build(&lost, false);
+    assert_eq!(openecraft_core::conndef::changed_released(&lost, &open).len(), 1);
+    assert_eq!(pairs(&lost), ["-K1-K3"]);
+
+    let id = prj.pages[0].id;
+    openecraft_core::revision::start_next(&mut prj, &[id], "2026-12-28", "Kim").unwrap();
+    assert_eq!(pairs(&prj), pairs(&moved), "the page is changed: as the layout says");
+    assert_same(&prj, &mut q, "next revision");
+    // The next release keeps the order of now, not the one before.
+    openecraft_core::revision::create(&mut prj, "C", "2026-12-28", "Kim", "", true);
+    assert_eq!(pairs(&prj), pairs(&moved));
+}
+
+/// F06.10: a conductor that starts or stops passing through a current transformer gives the connections of a full computation.
+#[test]
+fn a_conductor_through_a_transformer_reaches_the_connections() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (q, ct, coil) = (k.sym("cb1", 100.0, 60.0, "-Q1", ""), k.sym("ct", 100.0, 100.0, "-T1", ""), k.sym("coil", 100.0, 140.0, "-K1", ""));
+    k.wire_at((q, 1), (ct, 0));
+    k.wire_at((ct, 1), (coil, 0));
+    let mut prj = k.prj;
+    let mut queries = NetQueries::default();
+    assert_same(&prj, &mut queries, "wired to the transformer");
+    for (value, count) in [("true", 1), ("", 2)] {
+        prj.pages[0].symbols.iter_mut().find(|s| s.id == ct).unwrap().values.insert(openecraft_core::functions::CONDUCTOR_PASSES.into(), value.into());
+        assert_same(&prj, &mut queries, value);
+        assert_eq!(legacy(&prj).2.len(), count);
+    }
+}
+
+/// F06.10, F08.8: a terminal drawn open parts the net as drawn also where the conductor runs on through a current
+/// transformer; the calculations go through both.
+#[test]
+fn an_open_terminal_parts_a_net_with_a_conductor_through_a_transformer() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (q, x) = (k.sym("cb1", 100.0, 60.0, "-Q1", ""), k.sym("term", 100.0, 100.0, "-X1", "1"));
+    let (ct, coil) = (k.sym("ct", 100.0, 140.0, "-T1", ""), k.sym("coil", 100.0, 180.0, "-K1", ""));
+    k.wire_at((q, 1), (x, 0));
+    k.wire_at((x, 1), (ct, 0));
+    k.wire_at((ct, 1), (coil, 0));
+    let mut prj = k.prj;
+    let mut queries = NetQueries::default();
+    for opened in [false, true] {
+        for s in &mut prj.pages[0].symbols {
+            s.opened = opened && s.id == x;
+            if s.id == ct {
+                s.values.insert(openecraft_core::functions::CONDUCTOR_PASSES.into(), "true".into());
+            }
+        }
+        assert_same(&prj, &mut queries, "opened or closed");
+        let nl = Netlist::build(&prj, true);
+        let drawn = as_drawn(&prj, &nl);
+        let joined = |nl: &Netlist, a: (u64, usize), b: (u64, usize)| nl.pin_net[&a] == nl.pin_net[&b];
+        assert!(joined(&nl, (q, 1), (coil, 0)), "the calculations reckon with it closed");
+        assert_eq!(joined(&drawn, (q, 1), (coil, 0)), !opened);
+        assert!(joined(&drawn, (x, 1), (coil, 0)), "through the transformer");
+        // From terminal to coil in one piece, whether the terminal is open or not.
+        let all = legacy(&prj).2;
+        assert_eq!(all.iter().map(|c| c.feedthroughs.as_slice()).collect::<Vec<_>>(), [&[][..], &["-T1".to_string()][..]]);
+    }
+}
+
+/// An opened terminal before a splice parts what is drawn there only: the wires of the splice stay on one potential,
+/// whether its conductors end at it or one runs through it uncut.
+#[test]
+fn an_opened_terminal_parts_a_net_with_a_splice() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (q, x) = (k.sym("cb1", 100.0, 60.0, "-Q1", ""), k.sym("term", 100.0, 100.0, "-X1", "1"));
+    let (splice, k1, k2) = (k.sym("splice", 100.0, 140.0, "-X7", ""), k.sym("coil", 100.0, 180.0, "-K1", ""), k.sym("coil", 180.0, 180.0, "-K2", ""));
+    k.wire_at((q, 1), (x, 0));
+    k.wire_at((x, 1), (splice, 0));
+    k.wire_at((splice, 1), (k1, 0));
+    k.wire_at((splice, 2), (k2, 0));
+    let mut prj = k.prj;
+    let mut queries = NetQueries::default();
+    for (opened, through) in [(false, false), (true, false), (true, true), (false, true)] {
+        for s in &mut prj.pages[0].symbols {
+            s.opened = opened && s.id == x;
+            if s.id == splice {
+                s.values.insert("function.continuous_points".into(), if through { "1:2" } else { "" }.into());
+            }
+        }
+        assert_same(&prj, &mut queries, "opened or closed, cut or not");
+        let nl = Netlist::build(&prj, true);
+        let drawn = as_drawn(&prj, &nl);
+        let joined = |nl: &Netlist, a: (u64, usize), b: (u64, usize)| nl.pin_net[&a] == nl.pin_net[&b];
+        for coil in [k1, k2] {
+            assert!(joined(&nl, (q, 1), (coil, 0)), "the calculations reckon with it closed");
+            assert_eq!(joined(&drawn, (q, 1), (coil, 0)), !opened);
+            assert!(joined(&drawn, (x, 1), (coil, 0)), "the splice joins its wires");
+        }
+        // The same connections whether the terminal is open or not; the uncut conductor is one of them.
+        let all = legacy(&prj).2;
+        assert_eq!(all.len(), if through { 3 } else { 4 });
+        assert_eq!(all.iter().filter(|c| c.feedthroughs == ["-X7"]).count(), usize::from(through));
+    }
+}
+
+/// The points of a busbar hand its potential on, over pages too, and each wire at the bar is a connection of its own
+/// (roadmap F06.10).
+#[test]
+fn the_points_of_a_busbar_are_one_potential_with_a_connection_each() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (supply, main) = (k.sym("pot", 100.0, 40.0, "", "L1"), k.sym("busbar_point", 100.0, 60.0, "-W1", ""));
+    let (first, a) = (k.sym("busbar_point", 140.0, 60.0, "-W1", ""), k.sym("coil", 140.0, 100.0, "-K1", ""));
+    let (other, b) = (k.sym("busbar_point", 180.0, 60.0, "-W2", ""), k.sym("coil", 180.0, 100.0, "-K2", ""));
+    let (second, c) = (k.sym("busbar_point_2", 220.0, 60.0, "-W1", ""), k.sym("coil", 220.0, 100.0, "-K3", ""));
+    k.wire_at((supply, 0), (main, 0));
+    k.wire_at((first, 0), (a, 0));
+    k.wire_at((other, 0), (b, 0));
+    k.wire_at((second, 1), (c, 0));
+    let mut prj = k.prj;
+    let mut queries = NetQueries::default();
+    for apart in [false, true] {
+        if apart {
+            // The last point and its coil go to a page of their own.
+            let id = prj.new_id();
+            let mut page = Page::new(id, "2", "", openecraft_core::model::PageKind::Schematic);
+            let moved = |id: u64| [second, c].contains(&id);
+            page.symbols = prj.pages[0].symbols.iter().filter(|s| moved(s.id)).cloned().collect();
+            page.wires = vec![prj.pages[0].wires.last().unwrap().clone()];
+            prj.pages[0].symbols.retain(|s| !moved(s.id));
+            prj.pages[0].wires.pop();
+            prj.pages.push(page);
+        }
+        assert_same(&prj, &mut queries, "one page or two");
+        let nl = Netlist::build(&prj, true);
+        let name = |at: (u64, usize)| nl.nets[nl.pin_net[&at]].name.as_str();
+        assert_eq!([(first, 0), (a, 0), (second, 0), (c, 0)].map(name), ["L1"; 4]);
+        assert_ne!(name((b, 0)), "L1", "another bar");
+        let open = Netlist::build(&prj, false);
+        assert_ne!(open.pin_net[&(a, 0)], open.pin_net[&(c, 0)], "each point is a connection of its own");
+        let mut ends: Vec<[u64; 2]> = legacy(&prj).2.iter().map(|k| [k.a, k.b].map(|p| prj.pages[p.page].symbols[p.sym].id)).map(|mut e| { e.sort_unstable(); e }).collect();
+        ends.sort_unstable();
+        for pair in [[first, a], [other, b], [second, c]] {
+            assert!(ends.contains(&pair), "{pair:?} in {ends:?}");
+        }
+        assert!(!ends.iter().any(|e| e.iter().filter(|i| [a, b, c].contains(i)).count() > 1), "no wire from coil to coil: {ends:?}");
+    }
+    // Without a tag a point belongs to no bar.
+    prj.pages[0].symbols.iter_mut().filter(|s| s.id == first).for_each(|s| s.set_tag(String::new()));
+    let nl = Netlist::build(&prj, true);
+    assert_ne!(nl.pin_net[&(first, 0)], nl.pin_net[&(second, 0)]);
+}
+
+/// A bar behind an opened terminal: its points stay one conductor in the drawn nets too, and only the calculations go on to
+/// what lies before the terminal.
+#[test]
+fn an_opened_terminal_parts_a_net_with_a_busbar() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (q, x) = (k.sym("cb1", 100.0, 60.0, "-Q1", ""), k.sym("term", 100.0, 100.0, "-X1", "1"));
+    let bar = |k: &mut openecraft_core::testkit::Kit, at: f32| k.sym("busbar_point", at, 140.0, "-W1", "");
+    let (fed, first, second) = (bar(&mut k, 100.0), bar(&mut k, 140.0), bar(&mut k, 180.0));
+    let (y, a, b) = (k.sym("term", 140.0, 180.0, "-X2", "1"), k.sym("coil", 140.0, 220.0, "-K1", ""), k.sym("coil", 180.0, 180.0, "-K2", ""));
+    k.wire_at((q, 1), (x, 0));
+    k.wire_at((x, 1), (fed, 0));
+    k.wire_at((first, 0), (y, 0));
+    k.wire_at((y, 1), (a, 0));
+    k.wire_at((second, 0), (b, 0));
+    let mut prj = k.prj;
+    let mut queries = NetQueries::default();
+    for (before, behind) in [(false, false), (true, false), (false, true), (true, true)] {
+        for s in &mut prj.pages[0].symbols {
+            s.opened = before && s.id == x || behind && s.id == y;
+        }
+        assert_same(&prj, &mut queries, "opened before or behind the bar");
+        let nl = Netlist::build(&prj, true);
+        let drawn = as_drawn(&prj, &nl);
+        let joined = |nl: &Netlist, a: (u64, usize), b: (u64, usize)| nl.pin_net[&a] == nl.pin_net[&b];
+        for point in [first, second] {
+            assert!(joined(&nl, (fed, 0), (point, 0)) && joined(&drawn, (fed, 0), (point, 0)), "one conductor");
+        }
+        assert!(joined(&nl, (q, 1), (a, 0)) && joined(&nl, (q, 1), (b, 0)), "the calculations reckon with them closed");
+        assert_eq!(joined(&drawn, (q, 1), (b, 0)), !before);
+        assert_eq!(joined(&drawn, (b, 0), (a, 0)), !behind);
+        assert_eq!(joined(&drawn, (q, 1), (a, 0)), !before && !behind);
+    }
+}
+
 /// `prj` with the symbol `si` of page `at` moved by `d`, the ends of the wires at it with it.
 fn moved_with_wires(prj: &Project, at: usize, si: usize, d: P) -> Project {
     let mut after = prj.clone();
@@ -1473,6 +1722,53 @@ fn the_pages_as_drawn_are_held_only_while_a_net_needs_them() {
             assert_eq!(q.recomputed("conn_project") - ran, usize::from(on == "true"), "{flag} {on}: the pages as drawn");
         }
     }
+}
+
+/// What a net keeps of its wiring beside the drawing, and what its wires run through, stay when a symbol is moved with its
+/// wires: the order set by hand, the order of a release and the devices a conductor passes.
+#[test]
+fn moves_with_wires_keep_set_orders_and_passed_devices() {
+    use openecraft_core::model::connection::PinKey;
+    let mut k = openecraft_core::testkit::Kit::new();
+    // Drawn against the order of the page, so that a chain found on undrawn pages would show.
+    let ids = [("-K1", 140.0), ("-K2", 60.0), ("-K3", 100.0), ("-K4", 20.0)].map(|(tag, x)| k.sym("coil", x, 80.0, tag, ""));
+    for w in ids.windows(2) {
+        k.wire_at((w[0], 0), (w[1], 0));
+    }
+    let (q, t, m) = (k.sym("cb1", 200.0, 60.0, "-Q1", ""), k.sym("ct", 200.0, 100.0, "-T1", ""), k.sym("coil", 200.0, 140.0, "-K5", ""));
+    k.wire_at((q, 1), (t, 0));
+    k.wire_at((t, 1), (m, 0));
+    let mut drawn = k.prj;
+    drawn.pages[0].symbols.iter_mut().filter(|s| s.id == t).for_each(|s| drop(s.values.insert(openecraft_core::functions::CONDUCTOR_PASSES.into(), "true".into())));
+    let by_hand = {
+        let mut prj = drawn.clone();
+        let open = Netlist::build(&prj, false);
+        let wire = prj.pages[0].wires[0].id;
+        openecraft_core::conndef::set_order(&mut prj, &open, 0, wire, [ids[2], ids[0], ids[3], ids[1]].map(|id| PinKey(id, 0)).to_vec(), false, false).unwrap();
+        prj
+    };
+    let released = {
+        let mut prj = drawn.clone();
+        openecraft_core::revision::create(&mut prj, "A", "2026-12-28", "Kim", "", true);
+        // The connection points it leaves out follow in the order of the page.
+        prj.revisions[0].wiring = vec![[ids[2], ids[0]].map(|id| PinKey(id, 0)).to_vec()];
+        prj
+    };
+    let passed = |prj: &Project| legacy_connections(prj).iter().filter(|c| c.feedthroughs == ["-T1"]).count();
+    for (what, mut prj) in [("drawn", drawn), ("by hand", by_hand), ("released", released)] {
+        let mut q = NetQueries::default();
+        assert_same(&prj, &mut q, what);
+        assert_eq!(passed(&prj), 1, "{what}: a conductor runs through the transformer");
+        for si in 0..prj.pages[0].symbols.len() {
+            let after = moved_with_wires(&prj, 0, si, p(0.0, 2.0));
+            becomes_same(&mut prj, after, &mut q, &format!("{what}, symbol {si}"));
+            assert_eq!(passed(&prj), 1, "{what}, symbol {si}");
+        }
+    }
+}
+
+fn legacy_connections(prj: &Project) -> Vec<openecraft_core::netlist::Connection> {
+    openecraft_core::netlist::connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false))
 }
 
 /// The queries that go over all pages for the netlists.

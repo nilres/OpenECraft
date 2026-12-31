@@ -384,3 +384,34 @@ fn a_drawing_whose_places_are_not_finite_is_refused() {
     assert!(e.contains("not a finite number"), "{e}");
     assert!(*s.project().unwrap() == before && !s.can_undo());
 }
+
+/// F02.3: single names given with a numbering, refused for a page it does not number or a name that is none.
+#[test]
+fn a_page_numbering_takes_other_names_for_single_pages() {
+    let mut s = new_session();
+    for _ in 0..2 {
+        run(&mut s, "add_page", json!({ "kind": "schematic" })).unwrap();
+    }
+    let plan = run(&mut s, "renumber_pages", json!({ "start": 10, "names": { "2": "7" }, "dry_run": true })).unwrap();
+    assert_eq!(plan["plan"].as_array().unwrap().iter().map(|r| r["name"].clone()).collect::<Vec<_>>(), [json!("10"), json!("7"), json!("12")]);
+    for bad in [json!({ "names": { "2": "3/4" } }), json!({ "names": { "2": "" } }), json!({ "names": { "9": "7" } }), json!({ "names": { "2": "7" }, "pages": "1" }), json!({ "names": { "2": "1" } }), json!({ "names": ["7"] })] {
+        assert!(run(&mut s, "renumber_pages", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(run(&mut s, "renumber_pages", json!({ "start": 10, "names": { "2": "7" } })).unwrap()["pages"], json!(["10", "7", "12"]));
+}
+
+/// F02.3: copies numbered while they are made; a name given for one stays, an unknown setting is refused.
+#[test]
+fn copied_pages_are_numbered_on_the_way() {
+    let mut s = new_session();
+    for _ in 0..2 {
+        run(&mut s, "add_page", json!({ "kind": "schematic" })).unwrap();
+    }
+    for bad in [json!({ "begin": 3 }), json!({ "step": 0 }), json!({ "start": 2 }), json!(5)] {
+        assert!(run(&mut s, "duplicate_pages", json!({ "pages": "1,2", "number": bad.clone() })).is_err(), "{bad}");
+    }
+    let out = run(&mut s, "duplicate_pages", json!({ "pages": "1,2,3", "number": { "step": 10 }, "adapt": [{ "page": "2", "name": "X" }] })).unwrap();
+    assert_eq!(out["pages"], json!(["4", "X", "24"]));
+    let out = run(&mut s, "duplicate_pages", json!({ "pages": "1,3", "number": { "start": 100, "keep_interval": true } })).unwrap();
+    assert_eq!(out["pages"], json!(["100", "102"]));
+}

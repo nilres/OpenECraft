@@ -164,6 +164,11 @@ fn row_placeholders_take_the_cells_by_key_or_title() {
     assert_eq!(fill_row("{Tag}: {Artikel}", &keys, &headers, &row), "-K1: {{odd}}");
     assert_eq!(fill_row("{project} {Missing} {{x}}", &keys, &headers, &row), "{project} {Missing} {{x}}");
     assert_eq!(fill_row("open {", &keys, &headers, &row), "open {");
+    // A form made with lengths in metres, in a project that shows feet.
+    let (keys, headers) = (vec!["Length (ft)".to_string()], vec!["Länge (ft)".to_string()]);
+    for name in ["Length (m)", "Länge (m)", "Length (ft)", "Länge (ft)"] {
+        assert_eq!(fill_row(&format!("{{{name}}}"), &keys, &headers, &["49.2".to_string()]), "49.2", "{name}");
+    }
 }
 
 #[test]
@@ -289,7 +294,7 @@ fn texts_are_drawn_bold_italic_and_rotated() {
 fn neighbour_pages_and_revision_tables() {
     use crate::revision::{Revision, State};
     let mut prj = demo_project();
-    let full = |i: usize| crate::structure::page_full_name(&prj.pages[i]);
+    let full = |i: usize| prj.page_full_name(&prj.pages[i]);
     assert_eq!(fill("{page.previous}|{page.next}", &prj, 0), format!("|{}", full(1)));
     assert_eq!(fill("{page.previous}", &prj, 1), full(0));
     let last = prj.pages.len() - 1;
@@ -940,6 +945,13 @@ fn a_shadowed_title_block_is_not_edited_and_a_pin_follows_its_name() {
     assert_eq!(delete_title_block(&mut prj, "Client"), Ok(true));
     assert!(prj.standards.pins.is_empty());
     assert_eq!((prj.pages[1].title_block.as_str(), text_of(&title_block(&prj, 1))), ("Client", "acme"));
+}
+
+#[test]
+fn placeholder_names_are_those_a_text_is_filled_with() {
+    assert_eq!(placeholder_names("{project} {{no}} { page } a}b {rev.1.name}"), ["project", "page", "rev.1.name"]);
+    assert_eq!(placeholder_names("{open"), Vec::<&str>::new());
+    assert_eq!(placeholder_names("{{{sheet}}}"), ["sheet"]);
 }
 
 #[test]

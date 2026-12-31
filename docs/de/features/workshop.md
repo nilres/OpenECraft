@@ -19,6 +19,22 @@ Prüfung gemeldet werden. Die Web-Version öffnet den Assistenten direkt mit `�
 (Desktop: `--wiring`), was ein Tablet in der Werkstatt zu einem günstigen
 Verdrahtungsplatz macht; Checkliste mit Status als CSV.
 
+Ein Draht lässt sich auch **ein Ende nach dem anderen** anschließen: Die Schaltflächen mit
+den beiden Anschlusspunkten markieren ein Ende, das zweite macht den Draht verdrahtet; bis
+dahin zählt er im Fortschritt halb. *Sperren* hält einen Draht vorerst von der Verdrahtung
+zurück, mit dem Grund in der Notiz; ein gesperrter Draht wird übergangen, und nur
+*Zurücksetzen* öffnet ihn wieder. Der Filter *Geändert* zeigt die seit der Verdrahtung
+geänderten Drähte und die nicht mehr im Projekt vorhandenen. Der Befehl ist `mark_wire` mit
+dem Status `from`, `to` oder `locked`.
+
+**Prüfung:** Die Registerkarte *Prüfung* geht die verdrahteten Drähte durch: *Richtig* oder
+*Falsch* (mit dem, was zu korrigieren ist, in der Notiz), gefiltert nach *Zu prüfen*,
+*Geprüft* und *Korrektur nötig*. Wer einen Draht wann geprüft hat, wird bei ihm festgehalten.
+Ein falscher Draht ist unter *Verdrahtung* wieder zu erledigen und eine Meldung der
+Projektprüfung; erneut verdrahtet oder im Schaltplan geändert, ist er wieder zu prüfen. Auch
+Programme und KI-Agenten dürfen prüfen, immer unter ihrem eigenen Namen (`check_wire`), außer
+*Prüfeinstellungen › Programme und KI-Agenten* überlässt es einer Person.
+
 ## Montageassistent
 
 **Montageassistent** (im Sinne von EPLAN Smart Mounting): Der Schalter *Montage* des
@@ -34,3 +50,21 @@ Checkliste mit Status als CSV.
 Ein in der 2D- oder 3D-Ansicht angeklickter Draht oder ein Element wird in seiner
 Checkliste ins Bild geblättert; Einstellungen › Erscheinungsbild › *Zum ausgewählten Draht oder
 Betriebsmittel blättern* schaltet dies ab.
+
+## Die 3D-Ansicht der Assistenten
+
+Die Ansicht wendet sich jedem Draht oder Element zu, das das aktuelle wird; *Ansicht halten* behält
+stattdessen Winkel, Zoom und Ort, und *Einpassen* zeigt das aktuelle wieder ganz. Die Ausrüstung ist
+undurchsichtig, durchscheinend oder ausgeblendet: das aktuelle Element oder die Betriebsmittel an beiden
+Enden des aktuellen Drahts bleiben immer undurchsichtig. Der aktuelle Draht ist auf seinem ganzen Weg in
+der Farbe der Auswahl gezeichnet, welche Farbe er selbst auch hat.
+
+## Über einen gescannten Code finden
+
+Beide Assistenten haben ein Feld für einen **gescannten oder eingegebenen Code**. Ein Barcode- oder
+QR-Scanner, der wie eine Tastatur arbeitet, gibt den Code ein und sendet Enter, und das Feld ist für den
+nächsten bereit. Im Verdrahtungsassistenten ist ein Code die ID eines Drahts in den Listen für
+Drahtmaschinen, eine Leitungsnummer, ein Anschluss (`-K1:A1`) oder ein Betriebsmittel (`-K1`); im
+Montageassistenten ein Betriebsmittelkennzeichen oder eine Artikelnummer. Ein Kennzeichen wird auch ohne
+seine Struktur gefunden. Bei mehreren Treffern kommt zuerst der erste, an dem noch etwas zu tun ist, und
+Enter oder derselbe Code noch einmal geht zum nächsten. Der Befehl ist `find_by_code`.

@@ -138,9 +138,10 @@ fn pin_name(plug: Option<&str>, name: &str) -> String {
 
 /// Function of an EPLAN function definition (category / group / id). PLC connection
 /// points (category 300, group 1): 2 digital input, 3 digital output, 4 analog input,
-/// 5 analog output; the multi-function ones (6) by their name (`I1`, `Q2`, `AI1`).
+/// 5 analog output; the multi-function ones (6) by their name (`I1`, `Q2`, `AI1`). Category 100 is a terminal.
 fn function_kind(category: u32, group: u32, id: u32, description: &str) -> FnKind {
     match (category, group, id) {
+        (100, ..) => FnKind::Terminal,
         (300, 1, 2) => FnKind::PlcInput,
         (300, 1, 3) => FnKind::PlcOutput,
         (300, 1, 4) => FnKind::PlcAnalogInput,
@@ -212,10 +213,12 @@ fn function_template(el: &Element) -> Option<FunctionTemplate> {
     let description = attr(el, "connectiondescription").map(language_text).unwrap_or_default();
     let n = |name: &str| num(attr(el, name)) as u32;
     let kind = function_kind(n("functiondefcategory"), n("functiondefgroup"), n("functiondefid"), &description);
-    // Several connection points are one designation per line, all of the same plug.
-    let plug = attr(el, "terminalNr");
+    // Several connection points are one designation per line, all of the same plug, or of the same terminal, whose
+    // designation it is.
+    let number = attr(el, "terminalNr");
+    let (own, plug) = if kind == FnKind::Terminal { (number, None) } else { (None, number) };
     let pins: Vec<String> = designation.split_whitespace().map(|name| pin_name(plug, name)).collect();
-    Some(FunctionTemplate { kind, pins: pins.join(" "), description, ..Default::default() })
+    Some(FunctionTemplate { kind, pins: pins.join(" "), description, designation: own.unwrap_or_default().trim().into(), ..Default::default() })
 }
 
 /// Cross-section in mm² of an AWG size (0 for 1/0, -1 for 2/0, …), rounded to 0.01 mm².
@@ -226,7 +229,8 @@ pub fn awg_mm2(awg: f32) -> f32 {
 
 /// Connection points of a `<terminal>` definition in EPLAN coordinates (y up from the
 /// lower edge) with the direction of their wires; the points carry their name and the
-/// wires the clamp takes (cross-sections in mm², otherwise converted from AWG).
+/// wires the clamp takes (cross-sections in mm², otherwise converted from AWG), how far they are stripped (mm) and how
+/// its screw is tightened (Nm).
 fn terminal_points(el: &Element) -> Vec<([f32; 3], [f32; 3], ConnectionPoint)> {
     el.all("terminalPosition")
         .filter_map(|t| {
@@ -242,6 +246,9 @@ fn terminal_points(el: &Element) -> Vec<([f32; 3], [f32; 3], ConnectionPoint)> {
                 min_cross_section: mm2("mincrosssection", "mincrosssectionawg"),
                 max_cross_section: mm2("maxcrosssection", "maxcrosssectionawg"),
                 max_wires: v("maxwirecount").max(0.0) as u32,
+                strip: v("strippinglength").max(0.0),
+                min_torque: v("mintighteningtorque").max(0.0),
+                max_torque: v("maxtighteningtorque").max(0.0),
                 ..Default::default()
             };
             Some(([v("xpos"), v("ypos"), v("zpos")], [v("xdir"), v("ydir"), v("zdir")], point))
@@ -759,7 +766,7 @@ fn read_components(part: &mut Part, el: &Element, variant: Option<&Element>, num
             .filter_map(|p| {
                 let number = number_of(numbers, attr(p, "partnr")?.trim(), attr(p, "variant").unwrap_or_default());
                 let count = num(attr(p, "count"));
-                Some(Component { number, quantity: if count > 0.0 { count } else { 1.0 } })
+                Some(Component { number, quantity: if count > 0.0 { count } else { 1.0 }, ..Default::default() })
             })
             .filter(|c| !c.number.is_empty())
             .collect()

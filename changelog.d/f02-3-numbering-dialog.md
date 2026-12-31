@@ -1,0 +1,1 @@
+- **Page numbering:** it can take only the pages chosen in the navigator, keep the distances between their numbers, keep the text around the numbers, and count the sub-pages of every page from 1. `renumber_pages` has the same choices and a `dry_run` that lists the new names and clashes without changing anything ([#1239](https://github.com/nilres/OpenECraft/issues/1239)).

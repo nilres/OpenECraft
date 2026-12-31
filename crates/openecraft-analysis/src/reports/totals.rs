@@ -2,10 +2,11 @@
 //! ducts and mounting rails (and, if the panel rules say so, the busbar systems) per
 //! part.
 
+use super::in_unit;
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::panel::{self, ItemKind};
 use openecraft_core::table::Table;
-use openecraft_i18n::{tr, tr_const};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 
 /// A length with the cables that have none: `12.5 + ?`, `?` without any.
 fn uncertain(sum: f32, unknown: bool) -> String {
@@ -17,18 +18,51 @@ fn uncertain(sum: f32, unknown: bool) -> String {
     }
 }
 
-/// The cables summed per part, those without a part per type, cores and cross-section;
-/// a total row below.
+/// The length a cable part is sold in, in metres: its data `Stock length` (`100 m`, `500 ft`, a number
+/// without a unit in metres).
+fn drum_length(prj: &Project, part: &str) -> Option<f32> {
+    panel::part_by_number(prj, part)?.stock_length_mm(1000.0).map(|mm| mm / 1000.0)
+}
+
+/// The cables of a row of [`cable_totals`].
+#[derive(Default)]
+struct Group {
+    part: String,
+    cable_type: String,
+    /// Cores × cross-section.
+    size: String,
+    cables: usize,
+    /// The lengths entered, in metres.
+    lengths: Vec<f32>,
+    /// A cable has no length.
+    unknown: bool,
+}
+
+impl Group {
+    /// The drums of `drum` metres its cables are cut from, no cable in two pieces: a cable that is
+    /// longer than a drum is named, as it cannot be cut from any.
+    fn drums(&self, drum: f32) -> String {
+        let n = panel::bars_needed(&self.lengths, drum);
+        let n = if self.unknown { format!("{n} + ?") } else { n.to_string() };
+        if self.lengths.iter().any(|l| *l > drum + 1e-3) { tr_fmt!("{} (a cable is longer than the drum)", n) } else { n }
+    }
+}
+
+/// The cables summed per part, those without a part per type, cores and cross-section, with the
+/// drums to order for a part sold in a fixed length; a total row below.
 pub(super) fn cable_totals(prj: &Project) -> Table {
+    let unit = prj.wire_settings.cable_length_unit;
     let mut t = Table::with_widths(&[
         (tr_const!("Part number"), 1.4),
         (tr_const!("Type"), 1.8),
         (tr_const!("Cores × cross-section"), 1.2),
         (tr_const!("Cables"), 0.6),
-        (tr_const!("Total length (m)"), 0.9),
+        (in_unit(unit, "Total length (m)"), 0.9),
+        (in_unit(unit, "Longest cable (m)"), 0.9),
+        (in_unit(unit, "Drum length (m)"), 0.8),
+        (tr_const!("Drums needed"), 0.8),
     ]);
-    // (part, type, cores × cross-section, cables, length, without length)
-    let mut groups: Vec<(String, String, String, usize, f32, bool)> = Vec::new();
+    let mut groups: Vec<Group> = Vec::new();
     for c in &prj.cables {
         let cores = c.core_list().len();
         let size = match (cores, c.cross_section.trim()) {
@@ -41,37 +75,51 @@ pub(super) fn cable_totals(prj: &Project) -> Table {
         } else {
             openecraft_core::parts::shown_part(prj, &c.part).map(|p| if p.type_number.is_empty() { p.description.clone() } else { p.type_number.clone() }).unwrap_or_default()
         };
-        let same = |g: &(String, String, String, usize, f32, bool)| if c.part.is_empty() { g.0.is_empty() && g.1 == ty && g.2 == size } else { g.0 == c.part };
+        let same = |g: &Group| if c.part.is_empty() { g.part.is_empty() && g.cable_type == ty && g.size == size } else { g.part == c.part };
         let i = match groups.iter().position(same) {
             Some(i) => i,
             None => {
-                groups.push((c.part.clone(), ty, size, 0, 0.0, false));
+                groups.push(Group { part: c.part.clone(), cable_type: ty, size, ..Default::default() });
                 groups.len() - 1
             }
         };
         let g = &mut groups[i];
-        g.3 += 1;
+        g.cables += 1;
         if c.length.is_finite() && c.length > 0.0 {
-            g.4 += c.length;
+            g.lengths.push(c.length);
         } else {
-            g.5 = true;
+            g.unknown = true;
         }
     }
-    groups.sort_by(|a, b| a.0.is_empty().cmp(&b.0.is_empty()).then_with(|| natural_cmp(&a.0, &b.0)).then_with(|| natural_cmp(&a.1, &b.1)).then_with(|| natural_cmp(&a.2, &b.2)));
-    for (part, ty, size, n, length, unknown) in &groups {
-        t.push(vec![part.clone(), ty.clone(), size.clone(), n.to_string(), uncertain(*length, *unknown)], None);
+    groups.sort_by(|a, b| a.part.is_empty().cmp(&b.part.is_empty()).then_with(|| natural_cmp(&a.part, &b.part)).then_with(|| natural_cmp(&a.cable_type, &b.cable_type)).then_with(|| natural_cmp(&a.size, &b.size)));
+    for g in &groups {
+        let longest = g.lengths.iter().copied().fold(0.0, f32::max);
+        let drum = drum_length(prj, &g.part);
+        t.push(vec![
+            g.part.clone(),
+            g.cable_type.clone(),
+            g.size.clone(),
+            g.cables.to_string(),
+            uncertain(unit.from_metres(g.lengths.iter().sum()), g.unknown),
+            if longest > 0.0 { format!("{:.1}", unit.from_metres(longest)) } else { "?".into() },
+            drum.map_or("–".into(), |d| format!("{:.1}", unit.from_metres(d))),
+            drum.map_or("–".into(), |d| g.drums(d)),
+        ], None);
     }
     if !groups.is_empty() {
-        let n: usize = groups.iter().map(|g| g.3).sum();
-        let length: f32 = groups.iter().map(|g| g.4).sum();
-        t.push(vec![String::new(), String::new(), tr("Total").into(), n.to_string(), uncertain(length, groups.iter().any(|g| g.5))], None);
+        let n: usize = groups.iter().map(|g| g.cables).sum();
+        let length: f32 = groups.iter().flat_map(|g| &g.lengths).sum();
+        let mut row = vec![String::new(), String::new(), tr("Total").into(), n.to_string(), uncertain(unit.from_metres(length), groups.iter().any(|g| g.unknown))];
+        row.resize(8, String::new());
+        t.push(row, None);
     }
     t
 }
 
 /// The wiring ducts and mounting rails of the panel layout summed per part (cut
 /// lengths of all enclosures), with the bars of their stock length needed for them;
-/// the busbar systems too with [`openecraft_core::panel::PanelRules::busbars_in_totals`].
+/// the busbar systems too with [`openecraft_core::panel::PanelRules::busbars_in_totals`]; below them the
+/// cable carriers of the plant layout ([`openecraft_core::field::carriers`]).
 pub(super) fn ducts_rails_totals(prj: &Project) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Part number"), 1.4),
@@ -104,6 +152,12 @@ pub(super) fn ducts_rails_totals(prj: &Project) -> Table {
         let total: f32 = pieces.iter().sum();
         let stock = if stock > 0.0 { panel::mm_text(stock) } else { "–".into() };
         t.push(vec![part, description, pieces.len().to_string(), panel::mm_text(total), stock, bars], None);
+    }
+    for c in openecraft_core::field::carriers(prj) {
+        let description = openecraft_core::parts::shown_part(prj, &c.part).map(|p| p.description.clone()).unwrap_or_default();
+        let stock = c.stock.map_or("–".into(), panel::mm_text);
+        let bars = c.pieces().map_or("–".into(), |n| n.to_string());
+        t.push(vec![c.part.clone(), description, c.lengths.len().to_string(), panel::mm_text(c.lengths.iter().sum()), stock, bars], None);
     }
     t
 }

@@ -9,6 +9,8 @@ use crate::ops;
 use crate::symlib::Symbols;
 use crate::symbols::{Func, SymbolDef};
 use crate::model::*;
+use openecraft_i18n::{tr, tr_fmt};
+use std::borrow::Cow;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet};
 
@@ -42,6 +44,11 @@ pub(crate) fn pins_of(def: &SymbolDef, s: &SymbolInst) -> Vec<(P, P)> {
     for i in 0..def.pins.len() {
         if def.pins[i].internal {continue;}
         let q = def.pin_world(i, s.pos, s.rot, s.mirror);
+        // It goes onto a wire, no wire is drawn to it.
+        if s.sym == crate::symbols::POTENTIAL_POINT {
+            v.push((q, p(0.0, 0.0)));
+            continue;
+        }
         if def.pin_directions.contains_key(&i) {
             let mask=def.pin_connection_directions(i,s.rot,s.mirror);
             if mask==0 {v.push((q,p(0.,0.)));}
@@ -85,7 +92,7 @@ fn pin_used(symbols:&Symbols,page: &Page, all: &[(u64, P, P)], sym: u64, q: P, d
 /// Can a wire run from `a` to `b` without touching anything but its end points? A
 /// pin end must not lie on a wire; a connection symbol may sit on a wire running
 /// through it (a T-junction on a rail).
-fn clear(symbols: &Symbols, page: &Page, all: &[(u64, P, P)], a: P, b: P, ends: [u64; 2]) -> bool {
+fn clear(symbols: &Symbols, page: &Page, all: &[(u64, P, P)], a: P, b: P, ends: [u64; 2], bodies: Bodies) -> bool {
     let junction = |id: u64| page.junctions.iter().any(|j| j.id == id);
     let blocked = page.wires.iter().any(|w| {
         let d = w.b - w.a;
@@ -93,14 +100,31 @@ fn clear(symbols: &Symbols, page: &Page, all: &[(u64, P, P)], a: P, b: P, ends: 
         let along = (d.x * route.y - d.y * route.x).abs() < 0.01;
         [(a, ends[0]), (b, ends[1])].into_iter().any(|(q, id)| on_segment_interior(q, w.a, w.b) && (along || !(junction(id) || w.requires_explicit_junctions(page))))
     });
-    !blocked && unobstructed(symbols, page, all, a, b, &ends)
+    !blocked
+        && match bodies {
+            Bodies::Block => unobstructed(symbols, page, all, a, b, &ends),
+            Bodies::Crossed => !points_between(page, all, a, b),
+        }
 }
 
-/// Is the way from `a` to `b` free of connection points, wire ends and symbols other
+/// Whether the graphics of a symbol stand in the way of an automatic connection.
+#[derive(Clone, Copy)]
+enum Bodies {
+    Block,
+    /// Only connection points stop a connection: it runs on through a symbol that has none in its way.
+    Crossed,
+}
+
+/// Whether a connection point, a wire end or a break point lies between `a` and `b`.
+fn points_between(page: &Page, all: &[(u64, P, P)], a: P, b: P) -> bool {
+    let inner = |q: P| on_segment_interior(q, a, b);
+    page.junctions.iter().any(|j| j.is_break() && inner(j.pos)) || all.iter().any(|(_, q, _)| inner(*q)) || page.wires.iter().any(|w| inner(w.a) || inner(w.b))
+}
+
+/// Is the way from `a` to `b` free of connection points, wire ends, break points and symbols other
 /// than `ends`? Its end points may lie on wires.
 fn unobstructed(symbols: &Symbols, page: &Page, all: &[(u64, P, P)], a: P, b: P, ends: &[u64]) -> bool {
-    let inner = |q: P| on_segment_interior(q, a, b);
-    if all.iter().any(|(_, q, _)| inner(*q)) || page.wires.iter().any(|w| inner(w.a) || inner(w.b)) {
+    if points_between(page, all, a, b) {
         return false;
     }
     for s in page.symbols.iter().filter(|s| !ends.contains(&s.id)) {
@@ -132,6 +156,10 @@ pub fn autoconnect(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>, max_len:
 /// [`autoconnect`] with the other ends at the items `targets` only (`None`: any item of
 /// the page).
 pub fn autoconnect_to(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>, targets: Option<&BTreeSet<u64>>, max_len: f32) -> Vec<(P, P)> {
+    facing(symbols, page, sel, targets, max_len, Bodies::Block)
+}
+
+fn facing(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>, targets: Option<&BTreeSet<u64>>, max_len: f32, bodies: Bodies) -> Vec<(P, P)> {
     let all = pins(symbols, page);
     let mut out: Vec<(P, P)> = Vec::new();
     // (position, direction) of the points wired already.
@@ -160,7 +188,7 @@ pub fn autoconnect_to(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>, targe
         let Some((_, osym, o, odir)) = best else { continue };
         let is_arm = |id: u64| page.junctions.iter().any(|j| j.id == id);
         // A pin gets one wire; the arms of a connection symbol share its point.
-        if clear(symbols, page, &all, *q, o, [*sym, osym]) && (is_arm(*sym) || !out.iter().any(|(a, b)| dist_to_segment(*q, *a, *b) < 0.01)) {
+        if clear(symbols, page, &all, *q, o, [*sym, osym], bodies) && (is_arm(*sym) || !out.iter().any(|(a, b)| dist_to_segment(*q, *a, *b) < 0.01)) {
             out.push((*q, o));
             // A symbol's pin is taken as a whole, an arm only in its direction.
             let whole = |id: u64, d: P| if is_arm(id) { d } else { p(0.0, 0.0) };
@@ -196,6 +224,17 @@ pub fn apply_autoconnect(prj: &mut Project, page: usize, sel: &BTreeSet<u64>) ->
 /// Adds the wires found by [`autoconnect_to`]. Returns their ids.
 pub fn apply_autoconnect_to(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, targets: Option<&BTreeSet<u64>>) -> Vec<u64> {
     let segs = autoconnect_to(&prj.symbol_table(), &prj.pages[page], sel, targets, AUTOCONNECT_REACH);
+    add_wires(prj, page, segs)
+}
+
+/// Adds the wires between the items `sel` of a page that comes from a program whose connections run through the graphics
+/// of symbols, such as a conductor through a current transformer: only connection points end them. Returns their ids.
+pub fn connect_through_symbols(prj: &mut Project, page: usize, sel: &BTreeSet<u64>) -> Vec<u64> {
+    let segs = facing(&prj.symbol_table(), &prj.pages[page], sel, Some(sel), AUTOCONNECT_REACH, Bodies::Crossed);
+    add_wires(prj, page, segs)
+}
+
+fn add_wires(prj: &mut Project, page: usize, segs: Vec<(P, P)>) -> Vec<u64> {
     let mut ids = Vec::new();
     for (a, b) in segs {
         let id = prj.new_id();
@@ -203,6 +242,66 @@ pub fn apply_autoconnect_to(prj: &mut Project, page: usize, sel: &BTreeSet<u64>,
         ids.push(id);
     }
     ids
+}
+
+/// Takes away the connections drawn through `at`, where a break point goes: of every straight
+/// wire running through, the piece between the nearest places on both sides where something
+/// connects to it, and the wires that led on from there to nothing else, round bends. What is left of a wire
+/// keeps its id at its end `a`. Definition points on what goes go with it. Returns the number
+/// of wires cut or removed.
+pub fn break_wires(prj: &mut Project, page: usize, at: P) -> usize {
+    let symbols = prj.symbol_table();
+    let pg = &prj.pages[page];
+    let all = pins(&symbols, pg);
+    let mut held: Vec<P> = all.iter().map(|x| x.1).collect();
+    held.extend(pg.junctions.iter().filter(|j| !j.is_break()).map(|j| j.pos));
+    let through: Vec<Wire> = pg.wires.iter().filter(|w| w.contact_inside(at)).cloned().collect();
+    let mut changed = 0;
+    for w in through {
+        let along = |q: P| w.a.dist(q);
+        let others = prj.pages[page].wires.iter().filter(|o| o.id != w.id).flat_map(|o| [o.a, o.b]);
+        let on: Vec<P> = held.iter().copied().chain(others).filter(|q| w.contact_inside(*q) && !q.same(at)).chain([w.a, w.b]).collect();
+        let from = on.iter().copied().filter(|q| along(*q) < along(at)).max_by(|x, y| along(*x).total_cmp(&along(*y))).unwrap_or(w.a);
+        let to = on.iter().copied().filter(|q| along(*q) > along(at)).min_by(|x, y| along(*x).total_cmp(&along(*y))).unwrap_or(w.b);
+        let second = (!w.a.same(from) && !to.same(w.b)).then(|| prj.new_id());
+        let pg = &mut prj.pages[page];
+        pg.conn_defs.retain(|c| c.line != w.id || !(along(c.pos) > along(from) && along(c.pos) < along(to)));
+        let Some(i) = pg.wires.iter().position(|x| x.id == w.id) else { continue };
+        match (w.a.same(from), to.same(w.b)) {
+            (true, true) => {
+                pg.wires.remove(i);
+            }
+            (true, false) => pg.wires[i].a = to,
+            (false, _) => pg.wires[i].b = from,
+        }
+        if let Some(id) = second {
+            pg.wires.push(Wire { id, a: to, b: w.b, labels: Vec::new(), ..w.clone() });
+        }
+        bind_points(&mut pg.conn_defs, &pg.wires);
+        changed += 1 + drop_ends(pg, &held, from) + drop_ends(pg, &held, to);
+    }
+    changed
+}
+
+/// Removes the wire that ends at `at` and nowhere leads on to: nothing of `held`, no other wire
+/// there; then the one it came from. Returns the number of wires removed.
+fn drop_ends(page: &mut Page, held: &[P], mut at: P) -> usize {
+    let mut n = 0;
+    while !held.iter().any(|q| q.same(at)) {
+        let mut there = page.wires.iter().filter(|w| dist_to_segment(at, w.a, w.b) < TOUCH);
+        let (Some(w), None) = (there.next(), there.next()) else { break };
+        let far = if w.a.same(at) { w.b } else if w.b.same(at) { w.a } else { break };
+        let id = w.id;
+        // A wire running past others stays up to the last of them.
+        if page.wires.iter().any(|o| o.id != id && [o.a, o.b].iter().any(|q| on_segment_interior(*q, at, far))) || held.iter().any(|q| on_segment_interior(*q, at, far)) {
+            break;
+        }
+        page.wires.retain(|x| x.id != id);
+        page.conn_defs.retain(|c| c.line != id);
+        n += 1;
+        at = far;
+    }
+    n
 }
 
 /// Inserts the symbols of `ids` put onto a straight wire into it: a wire running across
@@ -317,6 +416,11 @@ pub fn autoconnect_junction(symbols: &Symbols, page: &Page, j: &Junction) -> Vec
 /// among turns that connect as many; crossings and bridges stay as they are.
 pub fn orient_junction(symbols: &Symbols, page: &Page, j: Junction, connect: bool) -> Junction {
     let Some(have) = crate::netlist::junctions::arms(page, j.pos) else { return j };
+    // The symbol it replaces does not connect any more.
+    let mut page = Cow::Borrowed(page);
+    if page.junctions.iter().any(|o| o.id != j.id && o.pos.same(j.pos)) {
+        page.to_mut().junctions.retain(|o| !o.pos.same(j.pos));
+    }
     let mut turns = vec![j.clone()];
     for _ in 0..3 {
         let mut c = turns.last().cloned().unwrap_or_default();
@@ -324,11 +428,11 @@ pub fn orient_junction(symbols: &Symbols, page: &Page, j: Junction, connect: boo
             // The stem turns; the source and the order of the targets stay as chosen.
             JunctionKind::Tee => c.dir = c.dir.turned(),
             JunctionKind::Corner => c.turn(),
-            JunctionKind::Crossing | JunctionKind::Bridge => return j,
+            JunctionKind::Crossing | JunctionKind::Bridge | JunctionKind::Break => return j,
         }
         turns.push(c);
     }
-    let mut trial = page.clone();
+    let mut trial = page.into_owned();
     trial.junctions.push(Junction { id: u64::MAX, ..j.clone() });
     let mut best: Option<(usize, Junction)> = None;
     for c in turns.into_iter().filter(|c| have.iter().all(|d| c.arms().contains(d))) {
@@ -344,6 +448,24 @@ pub fn orient_junction(symbols: &Symbols, page: &Page, j: Junction, connect: boo
         }
     }
     best.map_or(j, |(_, c)| c)
+}
+
+/// Puts the connection symbol `j` in the place of the one at its point, which keeps its id, so that a T-junction goes onto a
+/// corner. Refused where that is the same symbol, and where a wire ends at the point that `j` has no arm for: it would no
+/// longer be connected there. None: no symbol is at the point.
+pub fn replace_junction(prj: &mut Project, page: usize, j: &Junction) -> Option<Result<u64, String>> {
+    use crate::netlist::junctions::{arms, kind_name};
+    let at = prj.pages[page].junctions.iter().position(|o| o.pos.same(j.pos))?;
+    let was = &prj.pages[page].junctions[at];
+    let id = was.id;
+    if was.kind == j.kind && was.links() == j.links() && was.dot == j.dot {
+        return Some(Err(tr("There is a connection symbol at this point already").to_string()));
+    }
+    if !arms(&prj.pages[page], j.pos).is_some_and(|have| have.iter().all(|d| j.arms().contains(d))) {
+        return Some(Err(tr_fmt!("The wires that meet here do not fit this symbol: {}", kind_name(j.kind))));
+    }
+    prj.pages[page].junctions[at] = Junction { id, ..j.clone() };
+    Some(Ok(id))
 }
 
 /// A connection definition point on a wire: where it is and how far along the wire,
@@ -928,7 +1050,7 @@ fn connection(page: &Page, all: &[(u64, P, P)], before: &Before, skip: u64, from
     let (mut ids, mut course, mut last) = (Vec::new(), vec![from], skip);
     loop {
         let at = course[course.len() - 1];
-        if all.iter().any(|(_, q, _)| q.same(at)) || page.junctions.iter().any(|j| j.pos.same(at)) {
+        if all.iter().any(|(_, q, _)| q.same(at)) || page.junctions.iter().any(|j| !j.is_break() && j.pos.same(at)) {
             break;
         }
         let mut touching = page.wires.iter().filter(|x| x.id != last && x.id != skip && dist_to_segment(at, x.a, x.b) < TOUCH);

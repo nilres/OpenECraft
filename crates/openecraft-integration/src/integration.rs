@@ -9,7 +9,7 @@
 use crate::model::{natural_cmp, Project};
 use crate::analysis::Analysis;
 use crate::issue::{Issue, Severity};
-use crate::wiring::{self, Mark};
+use crate::wiring::{self, Mark, WiringMarkExt};
 use openecraft_core::interchange::{Action, FieldChange, Kind, Matched, Proposal, Row};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
@@ -454,7 +454,8 @@ pub fn current(prj: &Project, an: &Analysis, target: Target, key: &str, field: F
         Target::Wire => {
             let w = find_wire(an, key)?;
             match field {
-                Field::Status => match wiring::mark_of(prj, w).map(|m| m.mark) {
+                // A wire at one end or locked is not wired yet.
+                Field::Status => match wiring::mark_of(prj, w).filter(|m| m.step.is_whole()).map(|m| m.mark) {
                     None => "open",
                     Some(Mark::Done) => "wired",
                     Some(Mark::Problem) => "problem",
@@ -507,7 +508,7 @@ impl PageIndex {
         let mut ix = PageIndex { names: HashMap::new(), full: HashMap::new() };
         for (i, p) in prj.pages.iter().enumerate() {
             ix.names.entry(p.name.clone()).or_default().push(i);
-            ix.full.entry(crate::structure::page_full_name(p)).or_default().push(i);
+            ix.full.entry(prj.page_full_name(p)).or_default().push(i);
         }
         ix
     }
@@ -549,7 +550,7 @@ pub fn export(prj: &mut Project, an: &Analysis, c: &Connector, date: &str) -> St
     let mut base = BTreeMap::new();
     let count = if c.target == Target::Document {
         let links = prj.integration.links_of_pages(&prj.pages);
-        let pages = prj.pages.iter().zip(links).map(|(p, l)| (crate::structure::page_full_name(p), Some(p.id), l));
+        let pages = prj.pages.iter().zip(links).map(|(p, l)| (prj.page_full_name(p), Some(p.id), l));
         let docs: Vec<_> = std::iter::once((String::new(), None, Some(&prj.integration.project))).chain(pages).collect();
         for (k, id, link) in &docs {
             let target = document_target(k);
@@ -682,7 +683,7 @@ pub fn import(prj: &Project, an: &Analysis, c: &Connector, text: &str, mapping: 
         let page_by_guid = by_guid.filter(|_| documents).and_then(|id| prj.pages.iter().position(|p| p.id == id));
         let tag_by_guid = by_guid.filter(|_| matches!(c.target, Target::Device | Target::Placement)).and_then(|id| prj.names.tag_of(id)).map(str::to_string);
         let by_key = record_key(prj, an, c.target, r);
-        let Some(key) = by_key.or_else(|| tag_by_guid.clone()).or_else(|| page_by_guid.map(|i| crate::structure::page_full_name(&prj.pages[i]))) else { continue };
+        let Some(key) = by_key.or_else(|| tag_by_guid.clone()).or_else(|| page_by_guid.map(|i| prj.page_full_name(&prj.pages[i]))) else { continue };
         let target = if documents { document_target(&key) } else { c.target };
         // The object the changes are made to: by GUID, else by the key of the file; the baseline
         // keeps the values under the key of the export, which the file names.
@@ -712,7 +713,7 @@ pub fn import(prj: &Project, an: &Analysis, c: &Connector, text: &str, mapping: 
         };
         // Changes name the object as it is called now.
         let changed = match page {
-            Some(i) => crate::structure::page_full_name(&prj.pages[i]),
+            Some(i) => prj.page_full_name(&prj.pages[i]),
             None => object.clone(),
         };
         let mut matched = false;
@@ -826,6 +827,7 @@ fn set(prj: &mut Project, an: &Analysis, ch: &Change, priced: (Option<&str>, boo
             let note = wiring::mark_of(prj, w).map(|m| m.note.clone()).unwrap_or_default();
             let mark = wiring::mark_of(prj, w).map(|m| m.mark);
             match ch.field {
+                Field::Status if wiring::status(prj, w) == wiring::Status::Locked => return false,
                 Field::Status => {
                     let mark = match ch.new.as_str() {
                         "wired" => Some(Mark::Done),
@@ -835,6 +837,11 @@ fn set(prj: &mut Project, an: &Analysis, ch: &Change, priced: (Option<&str>, boo
                     wiring::set_mark(prj, w, mark, &note);
                 }
                 Field::Note => match mark {
+                    // The step of the wire stays.
+                    Some(_) if wiring::mark_of(prj, w).is_some_and(|m| !m.step.is_whole()) => {
+                        let Some(i) = prj.wiring_marks.iter().position(|m| m.matches(w)) else { return false };
+                        prj.wiring_marks[i].note = ch.new.trim().to_string();
+                    }
                     Some(m) => wiring::set_mark(prj, w, Some(m), &ch.new),
                     None => return false,
                 },

@@ -313,7 +313,7 @@ fn the_filters_and_sorts_of_the_messages_equal_those_before_the_view() {
     issues.sort_by_key(|i| i.severity);
     assert!(issues.len() > 10, "{}", issues.len());
     let tag = issues[3].message().rsplit(' ').next().unwrap().to_lowercase();
-    let page_name = issues.iter().find_map(|i| i.target).map(|(p, _)| openecraft_core::structure::page_full_name(&session.prj.pages[p])).unwrap();
+    let page_name = issues.iter().find_map(|i| i.target).map(|(p, _)| session.prj.page_full_name(&session.prj.pages[p])).unwrap();
     session.analysis.issues = issues;
     let mut st = CheckUi::default();
     let mut compared = 0;

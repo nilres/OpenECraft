@@ -152,6 +152,16 @@ fn a_component_has_no_quantity_that_is_not_finite() {
 }
 
 #[test]
+fn a_component_of_a_module_keeps_the_tag_of_its_device() {
+    let text = "ACME.K:2@-K1|ACME.F@-F1-X2|A@B:3";
+    let read = components_from_text(text);
+    assert_eq!(read.iter().map(|c| (c.number.as_str(), c.quantity, c.tag.as_str())).collect::<Vec<_>>(), [("ACME.K", 2.0, "-K1"), ("ACME.F", 1.0, "-F1-X2"), ("A@B", 3.0, "")]);
+    assert_eq!(components_to_text(&read), text);
+    // A part of an assembly alone is written as before.
+    assert_eq!(serde_json::to_string(&read[2]).unwrap(), r#"{"number":"A@B","quantity":3.0}"#);
+}
+
+#[test]
 fn a_function_keeps_its_symbol_and_mark_and_one_without_is_written_as_before() {
     let t = FunctionTemplate { symbol: "user:coil".into(), default: true, ..FunctionTemplate::new(FnKind::Coil, "A1 A2") };
     assert_eq!(serde_json::from_str::<FunctionTemplate>(&serde_json::to_string(&t).unwrap()).unwrap(), t);

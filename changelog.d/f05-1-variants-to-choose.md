@@ -1,0 +1,1 @@
+- **Symbol variants to choose from:** a right click on a symbol in the Insert center shows its drawn variants, and a click on one places the symbol in it. The symbol editor marks the default variant, keeps the variant shown when another symbol is chosen and says when that one does not have it.

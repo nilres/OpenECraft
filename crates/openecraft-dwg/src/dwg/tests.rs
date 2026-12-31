@@ -43,6 +43,17 @@ fn nc_data_as_dwg() {
 }
 
 #[test]
+fn rounded_cutouts_keep_their_arcs_as_dwg() {
+    use openecraft_core::model::panel::{CutoutForm, CutoutShape};
+    use openecraft_core::panel::{ItemKind, PanelItem};
+    let mut demo = demo_project();
+    let slot = PanelItem { id: 9000, kind: ItemKind::Cutout, x: 100.0, y: 400.0, w: 92.0, h: 40.0, cutout: CutoutForm { shape: CutoutShape::Slot, ..Default::default() }, ..Default::default() };
+    demo.layout.enclosures[0].items.push(slot);
+    let dxf = to_dxf(&nc_dwg(&demo, 0, Face::Plate).unwrap()).unwrap();
+    assert_eq!(dxf.matches("\n 42\n-0.414").count() + dxf.matches("\n42\n-0.414").count(), 4);
+}
+
+#[test]
 fn drawings_are_told_apart_by_content() {
     let demo = demo_project();
     let page = k1_page(&demo);

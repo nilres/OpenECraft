@@ -17,7 +17,7 @@ interrupteurs-sectionneurs, disjoncteurs, DDR, disjoncteurs-moteurs, relais de s
 moteurs et ventilateurs AC / DC / EC, voyants de signalisation, luminaires (L, N, PE),
 balises, sirènes, appareils de mesure indicateurs, enregistreurs et intégrateurs,
 transformateurs de courant, transformateurs monophasés et triphasés (couplages) et
-autotransformateurs, redresseurs et convertisseurs, bornes, entrées/sorties API,
+autotransformateurs, redresseurs et convertisseurs, bornes, épissures et raccords de fil, raccordements de jeu de barres, entrées/sorties API,
 potentiels, points d'interruption, et électronique : résistances, condensateurs (aussi
 polarisés), diodes, diodes Zener et photodiodes, LED, transistors NPN / PNP, MOSFET à
 canal N, thyristor, triac, thermistance CTN, photorésistance, optocoupleur et pont
@@ -76,6 +76,31 @@ repère et les fils ; celle qui supprimerait un point de connexion avec un fil e
 nomme le fil. Le symbole d'installation *Prise, 1 à 4 postes* dessine ainsi de une à quatre
 prises, avec et sans USB et IP44. Le contrôle *Entrées des symboles* liste les entrées sans
 valeur.
+
+Un symbole du projet peut avoir jusqu'à huit **variantes** dessinées, de A à H, avec les mêmes points
+de connexion. Dans l'éditeur de symboles, *Nouvelle variante* copie celle affichée telle quelle,
+tournée ou en miroir ; elle se modifie ensuite seule, et les nouveaux graphismes appartiennent à la
+variante affichée. Pendant le placement, la touche Tab (modifiable dans *Raccourcis clavier…*) parcourt les
+variantes, et la variante d'un symbole placé est un champ de ses propriétés : repère, désignations et
+fils restent. Commandes : `make_symbol_variant` et `remove_symbol_variant`.
+
+Avec Ctrl enfoncé, le symbole à placer reste en place et le pointeur autour de lui choisit la variante : la première au-dessus,
+les autres dans le sens horaire. *Par défaut* dans l'éditeur de symboles dit par quelle variante commence un nouveau placement ;
+les symboles placés gardent celle avec laquelle ils sont dessinés. Commande : `set_default_symbol_variant`. *Par défaut
+dans la bibliothèque* le fait pour tous les symboles de la bibliothèque qui ont la variante (`set_default_library_variant`). Un clic droit sur
+le symbole dans le Centre d'insertion montre ses variantes, et un clic sur l'une d'elles place le symbole ainsi. L'éditeur de symboles
+montre le symbole suivant dans la même variante, ou signale qu'il ne l'a pas.
+
+Un symbole peut aussi avoir une variante pour les **images de contacts** (*Nouvelle variante › Image de contacts*). L'image de contacts
+d'une bobine ou d'une autre fonction principale dessine le contact avec elle à la place du signe habituel : couchée, telle qu'elle est
+dessinée (son premier point de connexion à gauche : *Tournée de 270°* pour un contact debout), le milieu entre ses points de connexion sur la ligne, réduite là où elle est trop grande. Une fonction auxiliaire qui n'est pas un contact
+la prend aussi. Elle ne compte pas parmi les huit, n'est jamais placée, et ses textes sont omis : les désignations viennent du contact. Un contact
+non placé d'un article garde le signe habituel. Commandes : `make_symbol_variant` et `remove_symbol_variant` avec `image` comme variante.
+
+Chaque variante peut avoir sa propre **disposition des propriétés** (éditeur de symboles, *Disposition des propriétés* ; dans les
+propriétés d'un symbole placé *Par défaut pour la variante*), sinon elle a celle du symbole. Un nouveau placement la reçoit. Un symbole placé
+avec la disposition par défaut de sa variante prend celle de l'autre quand sa variante change et garde les textes modifiés sur lui ; un symbole
+disposé autrement reste tel quel. Commande : `set_default_property_scheme` avec la variante dans la clé (`user:lamp?variant=B`).
 
 La liste des normes du projet décide de la façon dont les symboles livrés sont dessinés
 (commande `set_standards`, aussi pour les seuls symboles avec `--kind symbol`) : avec `ch`

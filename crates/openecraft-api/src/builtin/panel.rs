@@ -4,14 +4,15 @@
 
 use openecraft_core::panel::EnclosureExt;
 use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::panel::placement::{AnchorExt, End};
 use openecraft_core::panel::macros::PanelMacroExt;
 use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::geom::p;
+use openecraft_core::geom::{p, P, R};
 use openecraft_core::model::Project;
+use openecraft_core::production::CutoutShape;
 use openecraft_core::routing3d::manual;
 use openecraft_core::panel::{self, Align, AlignTo, Anchor, Enclosure, Face, Fastening, ItemGroup, ItemKind, PanelItem};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -19,6 +20,9 @@ use serde_json::{json, Value};
 
 mod constraints;
 mod dimensions;
+mod groups;
+mod items;
+mod surfaces;
 
 const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them");
 const AXIS: &str = tr_const!("Direction in the enclosure: x (to the right), y (down) or z (towards the door)");
@@ -58,8 +62,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_enclosures(c.project(), a),
     },
     CtxSpec {
+        name: "list_panel_items",
+        help: tr_const!("Lists the items mounted in the enclosures and rooms (devices, rails, ducts, busbars, cutouts, accessories, mounting plates) that satisfy every filter given: id, kind, tag, part, face, place, size and what carries them"),
+        params: items::PARAMS,
+        run: |c, a| items::list(c.project(), a),
+    },
+    CtxSpec {
         name: "enclosure_weight",
-        help: tr_const!("Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed"),
+        help: tr_const!("Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the routed wires and cables in them; parts without a weight and items, wires and cables without a part count as 0 kg and are listed or counted"),
         params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
         run: |c, a| enclosure_weight(c.project(), a),
     },
@@ -83,6 +93,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the 3D macros: the project's own and the built-in ones"),
         params: &[],
         run: |c, a| list_panel_macros(c.project(), a),
+    },
+    CtxSpec {
+        name: "list_surfaces",
+        help: tr_const!("Lists the surfaces of the enclosures and of the items in them with the key each is stored under, its frame and its size"),
+        params: &[
+            optional("enclosure", Kind::Str, ENCLOSURE),
+            optional("key", Kind::Str, tr_const!("Only the surface with this key (12/plate); an error where it is no longer there")),
+            optional("items", Kind::Bool, tr_const!("The sides of the items too")),
+        ],
+        run: |c, a| surfaces::list(c.project(), a),
+    },
+    CtxSpec {
+        name: "similar_enclosures",
+        help: tr_const!("Lists the cabinets most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE)],
+        run: |c, a| surfaces::similar(c.project(), a),
     },
     CtxSpec {
         name: "list_mounting_planes",
@@ -120,6 +146,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("y",Kind::Num,tr_const!("Top edge on the face in mm")),
         ],
         run:place_cabinet_device,
+    },
+    CtxSpec {
+        name: "place_devices_in_row",
+        help: tr_const!("Places several devices of the schematic in one go, each beside the one before it, on the rail the first one lies on or on the face; places taken by other devices are passed over, devices that find no room are listed (left)"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("tags", Kind::List, tr_const!("Device tags in their order")),
+            optional("face", Kind::Str, FACE),
+            optional("x", Kind::Num, tr_const!("Left edge of the first device on the face in mm")),
+            optional("y", Kind::Num, tr_const!("Top edge of the first device on the face in mm")),
+            optional("direction", Kind::Str, tr_const!("right (default), left, down or up")),
+            optional("distance", Kind::Num, tr_const!("Free space between two devices in mm (0 by default)")),
+        ],
+        run: place_devices_in_row,
     },
     CtxSpec {
         name: "set_auto_glands",
@@ -247,6 +287,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: place_accessory,
     },
     CtxSpec {
+        name: "place_cutout",
+        help: tr_const!("Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("x", Kind::Num, tr_const!("Middle of the cutout from the left edge of the face in mm")),
+            param("y", Kind::Num, tr_const!("Middle of the cutout from the top edge of the face in mm")),
+            optional("face", Kind::Str, FACE),
+            CUTOUT_SHAPE,
+            optional("width", Kind::Num, tr_const!("Width in mm")),
+            optional("height", Kind::Num, tr_const!("Height in mm")),
+            CUTOUT_DIAMETER,
+            CUTOUT_ANGLE,
+            CUTOUT_RADIUS,
+            CUTOUT_OUTLINE,
+            CUTOUT_DXF,
+        ],
+        run: place_cutout,
+    },
+    CtxSpec {
         name: "place_profile",
         help: tr_const!("Places a mounting rail, a cable duct or a busbar system, as its part says, with a length on a face"),
         params: &[
@@ -342,6 +401,55 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| remove_mounting_plane(p, a)),
     },
     CtxSpec {
+        name: "exchange_mounting_surfaces",
+        help: tr_const!("Exchanges everything mounted on two surfaces of an enclosure, each item keeping its place from the left top corner, and lists what does not fit there"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("face", Kind::Str, FACE),
+            param("other", Kind::Str, FACE),
+            optional("one_way", Kind::Bool, tr_const!("Only what is on `face` goes over to `other`")),
+        ],
+        run: surfaces::exchange,
+    },
+    CtxSpec {
+        name: "add_item_surface",
+        help: tr_const!("Makes a side of an item in a cabinet a surface other items can be mounted on; what is on it goes along with the item. The answer gives its face"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("item", Kind::Int, tr_const!("Item id")),
+            param("side", Kind::Str, tr_const!("Side of the item, as it is turned: front, left, right, top or bottom")),
+        ],
+        run: surfaces::add_item_surface,
+    },
+    CtxSpec {
+        name: "remove_item_surface",
+        help: tr_const!("Takes the surface on a side of an item away with everything mounted on it"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("item", Kind::Int, tr_const!("Item id")),
+            param("side", Kind::Str, tr_const!("Side of the item, as it is turned: front, left, right, top or bottom")),
+        ],
+        run: surfaces::remove_item_surface,
+    },
+    CtxSpec {
+        name: "exchange_enclosure_part",
+        help: tr_const!("Gives an enclosure another part with its size, system, door and mounting plate; everything in it stays at its place on its surface, and what does not fit any more is listed"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("part", Kind::Str, tr_const!("Number of an enclosure part of the project or the built-in catalogs")),
+        ],
+        run: surfaces::exchange_part,
+    },
+    CtxSpec {
+        name: "take_over_enclosure",
+        help: tr_const!("Gives a cabinet the mounting planes, the area of the mounting plate, the sides of items that carry items and the fastening of items that another cabinet has and it lacks; items without a counterpart there are listed"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("template", Kind::Str, tr_const!("The cabinet to take over from (see similar_enclosures)")).no_file(),
+        ],
+        run: surfaces::take_over,
+    },
+    CtxSpec {
         name: "set_panel_item",
         help: tr_const!("Changes position, face, fastening or anchors of a panel item"),
         params: &[
@@ -361,6 +469,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("anchor_y", Kind::Str, ANCHOR),
             optional("fastening", Kind::Str, tr_const!("auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)")),
             optional("pattern", Kind::Str, tr_const!("Drilling pattern of the part the item is fitted with (patterns of the item); empty for the part's own")),
+            optional("machining", Kind::Bool, tr_const!("The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)")),
             optional("mounted_on",Kind::Int,tr_const!("Mounting parent item id; 0 detaches without moving the item")),
             optional("rail_mount_override",Kind::Bool,tr_const!("Keep the instance mounting datum instead of refreshing it from its part")),
             optional("rail_vertical",Kind::Bool,tr_const!("Mounting rail runs vertically")),
@@ -373,6 +482,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("cover",Kind::Bool,tr_const!("Panel of a field grid: with its plastic cover (false: taken off)")),
             optional("closed", Kind::Bool, tr_const!("Closed: nothing is routed along it")),
             optional("preferred", Kind::Bool, tr_const!("Preferred: the routing takes a longer way along it")),
+            optional("legend_number",Kind::Int,tr_const!("Position number in the legend; 0: counted")),
+            CUTOUT_SHAPE,
+            CUTOUT_DIAMETER,
+            CUTOUT_ANGLE,
+            CUTOUT_RADIUS,
+            CUTOUT_OUTLINE,
+            CUTOUT_DXF,
         ],
         run: set_panel_item,
     },
@@ -493,20 +609,61 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: dimensions::set_units,
     },
     CtxSpec {
-        name: "arrange_panel_items",
-        help: tr_const!("Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern"),
+        name: "move_panel_items",
+        help: tr_const!("Moves items by a distance on their face with everything mounted on them; a device moved without its rail snaps onto the rail it comes to lie on"),
         params: &[
             param("enclosure", Kind::Str, ENCLOSURE),
             param("ids", Kind::Ids, IDS),
-            param("action", Kind::Str, tr_const!("left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail or pattern")),
+            optional("dx", Kind::Num, tr_const!("Distance to the right in mm")),
+            optional("dy", Kind::Num, tr_const!("Distance downwards in mm")),
+        ],
+        run: move_panel_items,
+    },
+    CtxSpec {
+        name: "arrange_panel_items",
+        help: tr_const!("Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts between their neighbours, lines devices up on a rail or copies items in a pattern"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("ids", Kind::Ids, IDS),
+            param("action", Kind::Str, tr_const!("left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side to that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them), rotate, rail or pattern")),
             optional("rail", Kind::Int, tr_const!("Rail id (action rail)")),
-            optional("gap", Kind::Num, tr_const!("Gap between the devices on the rail in mm")),
+            optional("gap", Kind::Num, tr_const!("Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to")),
+            optional("length", Kind::Num, tr_const!("Length in mm (action length)")),
             optional("columns", Kind::Int, tr_const!("Columns of the pattern")),
             optional("rows", Kind::Int, tr_const!("Rows of the pattern")),
             optional("pitch_x", Kind::Num, tr_const!("Horizontal pitch of the pattern in mm")),
             optional("pitch_y", Kind::Num, tr_const!("Vertical pitch of the pattern in mm")),
         ],
         run: arrange_panel_items,
+    },
+    CtxSpec {
+        name: "list_panel_label_schemes",
+        help: tr_const!("Lists the label schemes of the mounting layout pages, those of the project and of its standards: the rules of each, the standard it comes from (general: the project's own) and the pages that use it"),
+        params: &[],
+        run: |c, _| Ok(label_schemes(c.project())),
+    },
+    CtxSpec {
+        name: "set_panel_label_scheme",
+        help: tr_const!("Adds or replaces a label scheme of the mounting layout pages, a library item: what the labels of devices, rails, ducts, busbars and accessories show and how they are drawn; with remove it removes the scheme of the name. A page takes it with set_page --label_scheme"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("rules", Kind::List, LABEL_RULES),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: |c, a| c.beside_pages().edit(|p| set_label_scheme(p, a)),
+    },
+    CtxSpec {
+        name: "number_panel_legend",
+        help: tr_const!("Numbers the items of the legend of an enclosure (devices, rails, cable ducts and busbars) anew and stores the numbers: the panel legend and the mounting layout pages show them"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            optional("start", Kind::Int, tr_const!("First number (1 by default)")),
+            optional("step", Kind::Int, tr_const!("Step from one number to the next (1 by default)")),
+            optional("order", Kind::Str, tr_const!("rows (row by row from the top, default), columns (column by column from the left) or tag (by device tag)")),
+            optional("same", Kind::Bool, tr_const!("Items of the same part get the same number")),
+            optional("clear", Kind::Bool, tr_const!("Take the numbers away: the legend counts its items again")),
+        ],
+        run: number_panel_legend,
     },
     CtxSpec {
         name: "copy_panel_items",
@@ -526,6 +683,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies"),
         params: &[param("enclosure", Kind::Str, ENCLOSURE), param("ids", Kind::Ids, IDS), optional("name", Kind::Str, tr_const!("Name of the assembly"))],
         run: group_panel_items,
+    },
+    CtxSpec {
+        name: "set_group_handle",
+        help: tr_const!("Chooses the handle of an assembly, the point it is moved by; nothing moves"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("group", Kind::Int, tr_const!("Id of the assembly (list_enclosures)")),
+            param("handle", Kind::Str, tr_const!("top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of the box around the assembly; with item a handle of that item (list_mounting_points)")),
+            optional("item", Kind::Int, tr_const!("Item of the assembly the handle is on")),
+        ],
+        run: groups::set_handle,
+    },
+    CtxSpec {
+        name: "move_panel_group",
+        help: tr_const!("Moves an assembly with everything mounted on it so that its handle comes to lie at x and y, or on a mounting point of the face or of another item"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("group", Kind::Int, tr_const!("Id of the assembly (list_enclosures)")),
+            optional("x", Kind::Num, tr_const!("Place of the handle from the left edge of the face in mm")),
+            optional("y", Kind::Num, tr_const!("Place of the handle from the top edge of the face in mm")),
+            optional("support", Kind::Int, tr_const!("Id of the item with the mounting point, 0 for the face (default)")),
+            optional("receiver", Kind::Str, tr_const!("Mounting point the handle goes on, instead of x and y (list_mounting_points)")),
+        ],
+        run: groups::move_group,
     },
     CtxSpec {
         name: "save_panel_macro",
@@ -558,6 +739,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
+const LABEL_RULES: &str = tr_const!("The rules, one object per kind of item: item (device, rail, duct, busbar or accessory) and what it changes: hidden (no labels), format (the text in the format language: item.label, item.tag, item.short_tag, item.part, item.enclosure, item.cross_section, item.length, item.width, item.height and item.depth in mm, for devices also device.… and part.…, for the others part.…), size (text height in mm on the page), min_size (the smallest where the drawing chooses the height), color ([red, green, blue]), ground (as_drawn, none or {color: [red, green, blue]}), turn (as_drawn, horizontal, vertical or fit: vertical where the text fits only so), anchor (top_left, top, top_right, left, centre, right, bottom_left, bottom, bottom_right), padding (mm from the edges there), offset ({x, y} in mm on the page) and no_numbers (print a tag that does not fit too, instead of a number and the legend); a kind left out is drawn as without a scheme. Left out: the rules stay as they are");
 pub(super) const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
 
 const IDS: &str = tr_const!("Item ids");
@@ -731,7 +913,7 @@ fn bool_arg(a: &Args, name: &str) -> Option<bool> {
 pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
     let part = openecraft_core::parts::find_part(prj, None, &it.part);
     let part = part.as_deref();
-    json!({
+    let mut v = json!({
         "id": it.id,
         "kind": panel::types::item_type(it.kind).key,
         "tag": it.tag,
@@ -752,7 +934,19 @@ pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "handle":it.pair.handle,"receiver":it.pair.receiver,
         "uncovered":it.uncovered,
         "closed":it.closed,"preferred":it.preferred,
-    })
+        "machining":!it.not_machined,
+        "legend_number":it.legend_number,
+    });
+    if it.kind == ItemKind::Cutout && it.opening.is_cutout() {
+        v["shape"] = if it.round { "round" } else { it.cutout.shape.key() }.into();
+        v["angle"] = it.cutout.angle.into();
+        v["radius"] = it.cutout.radius.into();
+        if !it.outline.is_empty() {
+            // From the left and top edge of the cutout.
+            v["outline"] = it.outline.iter().map(|[x, y]| json!([x * it.w, y * it.h])).collect::<Vec<_>>().into();
+        }
+    }
+    v
 }
 
 /// Line-up of an enclosure: neighbours and the cable passages to the right one.
@@ -804,7 +998,7 @@ fn enclosure_json(prj: &Project, e: &Enclosure) -> Value {
         "planes": e.planes.iter().map(|pl| plane_json(e, pl)).collect::<Vec<_>>(),
         "separation": e.separation.map(|f| f.code()),
         "faces": faces,
-        "assemblies": e.groups.iter().map(|g| json!({ "id": g.id, "name": g.name, "items": panel::group_members(e, g.id) })).collect::<Vec<_>>(),
+        "assemblies": e.groups.iter().map(|g| groups::group_json(prj, e, g.id)).collect::<Vec<_>>(),
         "problems": panel::problem_items(prj, e).into_iter().collect::<Vec<_>>(),
     })
 }
@@ -1151,6 +1345,95 @@ fn place_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+const CUTOUT_SHAPE: Param = optional("shape", Kind::Str, tr_const!("Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)"));
+const CUTOUT_DIAMETER: Param = optional("diameter", Kind::Num, tr_const!("Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm"));
+const CUTOUT_ANGLE: Param = optional("angle", Kind::Num, tr_const!("Turn of a cutout about its middle in degrees, counter-clockwise"));
+const CUTOUT_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Corner radius of a rectangular cutout in mm"));
+const CUTOUT_OUTLINE: Param = optional("outline", Kind::Str, tr_const!("Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40"));
+const CUTOUT_DXF: Param = optional("dxf", Kind::Str, tr_const!("Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)"));
+
+/// The corners `0,0; 60,0; 60,40` of an outline.
+fn corners(text: &str) -> Result<Vec<P>, String> {
+    let corner = |t: &str| {
+        let (x, y) = t.split_once(',')?;
+        let (x, y): (f32, f32) = (x.trim().parse().ok()?, y.trim().parse().ok()?);
+        (x.is_finite() && y.is_finite()).then_some(p(x, y))
+    };
+    text.split(';').map(str::trim).filter(|t| !t.is_empty()).map(|t| corner(t).ok_or_else(|| tr_fmt!("\"{}\" is no corner: two numbers with a comma, e.g. 60,40", t))).collect()
+}
+
+/// The free outline given by its corners or a drawing.
+fn outline_arg(a: &Args) -> Result<Option<Vec<P>>, String> {
+    match (a.str("outline"), a.str("dxf")) {
+        (Some(_), Some(_)) => Err(tr("Give the corners of the outline or a drawing, not both").into()),
+        (Some(text), None) => corners(text).map(Some),
+        // A drawing has y up.
+        (None, Some(text)) => Ok(Some(openecraft_core::dxf_geometry::largest_outline(text)?.into_iter().map(|q| p(q.x, -q.y)).collect())),
+        (None, None) => Ok(None),
+    }
+}
+
+/// Takes the shape, turn, corner radius and diameter of a cutout from the arguments.
+fn cutout_args(it: &mut PanelItem, a: &Args) -> Result<(), String> {
+    let given = ["shape", "diameter", "angle", "radius", "outline", "dxf"].iter().any(|n| a.value(n).is_some());
+    if it.kind != ItemKind::Cutout || !it.opening.is_cutout() {
+        return if given { Err(tr("Only a cutout has a shape, a diameter, a turn and a corner radius").into()) } else { Ok(()) };
+    }
+    if let Some(key) = a.str("shape") {
+        let shape = if key == "round" { None } else { Some(CutoutShape::from_key(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shape {}: rect, round, slot, hexagon or octagon", key)))?) };
+        it.set_cutout_shape(shape);
+    }
+    if let Some(corners) = outline_arg(a)? {
+        if a.value("shape").is_some() || a.value("width").is_some() || a.value("height").is_some() {
+            return Err(tr("An outline is the shape and the size of the cutout").into());
+        }
+        it.set_cutout_outline(&corners);
+    }
+    if let Some(d) = num_in(a, "diameter", 0.1, NO_MAX)? {
+        if !it.round && !it.cutout.shape.is_regular() {
+            return Err(tr("Only a round cutout, a hexagon and an octagon have a diameter").into());
+        }
+        it.set_across_flats(d);
+    }
+    if let Some(v) = a.num("angle") {
+        it.cutout.angle = v % 360.0;
+    }
+    if let Some(v) = a.num("radius") {
+        it.cutout.radius = v;
+    }
+    if given || a.value("width").is_some() || a.value("height").is_some() {
+        openecraft_core::production::check_cutout(it)?;
+    }
+    Ok(())
+}
+
+fn cuttable(e: &Enclosure, face: Face) -> Result<(), String> {
+    if panel::takes_cutouts(e, face) { Ok(()) } else { Err(tr("The side of an item takes no cutout: it is no sheet of the enclosure").into()) }
+}
+
+fn place_cutout(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        if prj.layout.enclosures[ei].is_room() {
+            return Err(tr("The walls of a room have doors and windows, no cutouts").into());
+        }
+        let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or_default();
+        cuttable(&prj.layout.enclosures[ei], face)?;
+        let single = num_in(a, "diameter", 0.1, NO_MAX)?;
+        // A free outline brings its size.
+        let single = single.or(outline_arg(a)?.map(|_| 1.0));
+        let side = |name| num_in(a, name, 0.1, NO_MAX).map(|v| v.or(single));
+        let (Some(w), Some(h)) = (side("width")?, side("height")?) else { return Err(tr("A cutout needs a width and a height").into()) };
+        let c = p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0));
+        let half = p(w / 2.0, h / 2.0);
+        let mut it = panel::new_cutout(prj, ei, face, R::from_points(c - half, c + half));
+        cutout_args(&mut it, a)?;
+        let answer = item_json(prj, &it);
+        prj.layout.enclosures[ei].items.push(it);
+        Ok(answer)
+    })
+}
+
 fn place_profile(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei = enclosure_index(prj, a.req("enclosure"))?;
@@ -1229,6 +1512,37 @@ fn place_panel_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn place_devices_in_row(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use panel::row::{place_row, RowDirection, RowOptions};
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or_default();
+        if !prj.layout.enclosures[ei].faces().contains(&face) {
+            return Err(tr("Open assemblies support only the mounting face").into());
+        }
+        let mut tags: Vec<String> = Vec::new();
+        for tag in a.value("tags").and_then(Value::as_array).into_iter().flatten() {
+            let tag = tag.as_str().unwrap_or_default().trim();
+            let known = prj.devices.contains_key(tag) || prj.pages.iter().any(|pg| pg.symbols.iter().any(|s| s.tag == tag));
+            if tag.is_empty() || !known {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown device or part: {}", tag)));
+            }
+            if !tags.iter().any(|t| t == tag) {
+                tags.push(tag.to_string());
+            }
+        }
+        let direction = match a.str("direction").filter(|d| !d.trim().is_empty()) {
+            Some(d) => RowDirection::from_key(d).ok_or_else(|| tr_fmt!("Unknown direction: {}", d))?,
+            None => RowDirection::default(),
+        };
+        let distance = num_in(a, "distance", 0.0, NO_MAX)?.unwrap_or(0.0);
+        let at = p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0));
+        let (ids, left) = place_row(prj, ei, &tags, at, face, RowOptions { direction, distance });
+        let e = &prj.layout.enclosures[ei];
+        Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>(), "left": left }))
+    })
+}
+
 /// The enclosures a command names: the one of `enclosure`, else every one that is no room.
 fn named_or_all(prj: &Project, a: &Args) -> Result<Vec<usize>, String> {
     match a.str("enclosure") {
@@ -1239,17 +1553,21 @@ fn named_or_all(prj: &Project, a: &Args) -> Result<Vec<usize>, String> {
 
 fn enclosure_weight(prj: &Project, a: &Args) -> Result<Value, String> {
     let kg = |v: f32| (v as f64 * 1000.0).round() / 1000.0;
-    let out: Vec<Value> = named_or_all(prj, a)?
+    let named = named_or_all(prj, a)?;
+    let weights = openecraft_core::analysis::given::weights(prj);
+    let out: Vec<Value> = named
         .into_iter()
         .map(|ei| {
-            let e = &prj.layout.enclosures[ei];
-            let w = panel::enclosure_weight(prj, e);
+            let (e, w) = (&prj.layout.enclosures[ei], &weights[ei]);
             json!({
                 "enclosure": e.name,
                 "unit": "kg",
                 "total": kg(w.total()),
                 "own": kg(w.own),
                 "mounted": kg(w.mounted),
+                "copper_bars": kg(w.bars),
+                "wires_and_cables": kg(w.connections),
+                "wires_and_cables_without_weight": { "count": w.unweighed.0, "metres": kg(w.unweighed.1) },
                 "parts_without_weight": w.without_weight,
                 "without_part": w.without_part,
             })
@@ -1329,6 +1647,11 @@ fn place_cabinet_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// A value of a clamp as the commands give it: nothing where it is not known, without the noise of a number kept in 32 bits.
+pub(super) fn known(v: f32) -> Option<f64> {
+    (v > 0.0).then(|| (f64::from(v) * 1000.0).round() / 1000.0)
+}
+
 fn get_panel_points(prj:&Project,a:&Args)->Result<Value,String> {
     let selected=a.str("enclosure").map(|name|enclosure_index(prj,name)).transpose()?;
     let id=a.int("id").map(|id|id as u64);
@@ -1336,7 +1659,7 @@ fn get_panel_points(prj:&Project,a:&Args)->Result<Value,String> {
     for (_,e) in prj.layout.enclosures.iter().enumerate().filter(|(ei,_)|selected.is_none_or(|i|i==*ei)) {
         for it in e.items.iter().filter(|it|id.is_none_or(|id|it.id==id)) {
             out.push(json!({"enclosure":e.name,"id":it.id,"tag":it.tag,"terminal":it.terminal,"single_part":it.single_part,
-                "points":panel::device_points(prj,it).into_iter().map(|p|json!({"pin":p.pin,"terminal":p.terminal,"pos":p.pos,"exit":p.exit,"direction":p.dir,"depth":(p.depth>0.0).then_some(p.depth),"exact":p.exact})).collect::<Vec<_>>()}));
+                "points":panel::device_points(prj,it).into_iter().map(|p|json!({"pin":p.pin,"terminal":p.terminal,"pos":p.pos,"exit":p.exit,"direction":p.dir,"depth":known(p.clamp.depth),"strip":known(p.clamp.strip),"min_torque":known(p.clamp.torque[0]),"max_torque":known(p.clamp.torque[1]),"exact":p.exact})).collect::<Vec<_>>()}));
         }
     }
     Ok(json!(out))
@@ -1387,7 +1710,12 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     let idx = e.items.iter().position(|i| i.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", id)))?;
     let mut it = e.items[idx].clone();
     if turned {
-        std::mem::swap(&mut it.w, &mut it.h);
+        if matches!(it.cutout.shape, CutoutShape::Hexagon | CutoutShape::Free) {
+            // On its side it is not the same shape of the swapped size.
+            it.cutout.angle -= 90.0;
+        } else {
+            std::mem::swap(&mut it.w, &mut it.h);
+        }
     }
     if a.flag("infer_rotation") && a.int("rotation").is_some() {
         return Err(tr("Choose explicit rotation or dimension inference").into());
@@ -1410,6 +1738,8 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     }
     it.closed = closed.unwrap_or(it.closed);
     it.preferred = preferred.unwrap_or(it.preferred);
+    if let Some(machining)=bool_arg(a,"machining") {it.not_machined = !machining;}
+    if let Some(n)=int_in(a,"legend_number",0,NUMBER_MAX)? {it.legend_number=n as u32;}
     if let Some(parent)=a.int("mounted_on") {
         if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}
         it.mounted_on=parent as u64;
@@ -1429,7 +1759,14 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     for (name,field) in [("width",&mut it.w),("height",&mut it.h),("depth",&mut it.d)] {
         if let Some(value)=num_in(a,name,0.,NO_MAX)? {*field=value;}
     }
+    cutout_args(&mut it, a)?;
     if let Some(f) = face {
+        if it.kind == ItemKind::Cutout {
+            cuttable(e, f)?;
+        }
+        if !panel::item_surfaces::can_go_on(e, id, f) {
+            return Err(tr_fmt!("{} cannot go on a side of itself", panel::item_name(e, id)));
+        }
         it.face = f;
     }
     if let Some(f) = fastening {
@@ -1530,6 +1867,31 @@ fn mount_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The items `ids` names, which are all in the enclosure.
+fn known_items(e: &Enclosure, a: &Args) -> Result<Vec<u64>, String> {
+    let ids = a.ids("ids");
+    match ids.iter().find(|id| e.item(**id).is_none()) {
+        Some(id) => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", id))),
+        None => Ok(ids),
+    }
+}
+
+fn move_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let ids = known_items(&prj.layout.enclosures[ei], a)?;
+        let d = p(a.num("dx").unwrap_or(0.0), a.num("dy").unwrap_or(0.0));
+        moving(prj, ei, |prj| {
+            let e = &mut prj.layout.enclosures[ei];
+            let from = e.items.clone();
+            panel::move_items(e, &from, &ids, d);
+            let e = &prj.layout.enclosures[ei];
+            let moved = e.items.iter().filter(|i| from.iter().any(|f| f.id == i.id && f != *i));
+            Ok(json!({ "items": moved.map(|i| item_json(prj, i)).collect::<Vec<_>>() }))
+        })
+    })
+}
+
 fn arrange_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei = enclosure_index(prj, a.req("enclosure"))?;
@@ -1545,6 +1907,18 @@ fn arranged(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
     let e = &mut prj.layout.enclosures[ei];
     match action.as_str() {
         "rotate" => panel::rotate_items(e,&ids),
+        "length" => {
+            let length = num_in(a, "length", 1.0, NO_MAX)?.ok_or_else(|| tr("Give the length").to_string())?;
+            panel::placement::set_lengths(e, &ids, length);
+        }
+        other if other.starts_with("pack_") || other == "fit" || other.starts_with("fit_") => {
+            let gap = num_in(a, "gap", 0.0, 1000.0)?.unwrap_or(0.0);
+            let end = other.split_once('_').map(|(_, key)| End::ALL.into_iter().find(|x| x.key() == key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown action: {}", other)))).transpose()?;
+            match end {
+                Some(end) if other.starts_with("pack_") => panel::placement::pack(e, &ids, end, gap),
+                _ => drop(panel::placement::fit(e, &ids, &end.map_or(End::ALL.to_vec(), |x| vec![x]), gap)),
+            }
+        }
         "distribute_x" => panel::distribute(e, &ids, true),
         "distribute_y" => panel::distribute(e, &ids, false),
         "rail" => {
@@ -1570,6 +1944,30 @@ fn arranged(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
     Ok(json!({ "items": items, "created": created }))
 }
 
+/// The largest position number that can be entered.
+const NUMBER_MAX: i64 = 99_999;
+
+fn number_panel_legend(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use panel::legend::{self, NumberOrder, Numbering};
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let number = |name: &str| Ok::<_, String>(int_in(a, name, 1, NUMBER_MAX)?.map_or(1, |n| n as u32));
+        let order = match a.str("order").filter(|o| !o.trim().is_empty()) {
+            Some(o) => NumberOrder::from_key(o).ok_or_else(|| tr_fmt!("Unknown order: {}", o))?,
+            None => NumberOrder::default(),
+        };
+        let how = Numbering { start: number("start")?, step: number("step")?, order, same: a.flag("same") };
+        let e = &mut prj.layout.enclosures[ei];
+        if a.flag("clear") {
+            legend::clear(e);
+        } else {
+            legend::renumber(e, how);
+        }
+        let rows: Vec<Value> = legend::numbered(e).into_iter().map(|(n, i)| json!({ "number": n, "id": i.id, "tag": i.tag, "part": i.part })).collect();
+        Ok(json!({ "enclosure": e.name, "legend": rows }))
+    })
+}
+
 fn copy_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei = enclosure_index(prj, a.req("enclosure"))?;
@@ -1592,7 +1990,7 @@ fn group_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let group = match a.str("name").filter(|n| !n.trim().is_empty()) {
             Some(name) => {
                 let id = prj.new_id();
-                prj.layout.enclosures[ei].groups.push(ItemGroup { id, name: name.trim().into(), source: String::new() });
+                prj.layout.enclosures[ei].groups.push(ItemGroup { id, name: name.trim().into(), ..Default::default() });
                 id
             }
             None => 0,
@@ -1651,6 +2049,35 @@ fn insert_panel_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let e = &prj.layout.enclosures[ei];
         Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>() }))
     })
+}
+
+fn label_schemes(prj: &Project) -> Value {
+    let list = openecraft_core::panel_labels::schemes(prj).into_iter().map(|s| {
+        let mut out = json!(s);
+        out["standard"] = json!(prj.resolve(openecraft_core::model::panel_labels::KIND, &s.name).map(|r| r.standard));
+        out["pages"] = json!(openecraft_core::panel_labels::pages_with(prj, &s.name));
+        out
+    });
+    json!({ "schemes": list.collect::<Vec<_>>() })
+}
+
+fn set_label_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::panel_labels::PanelLabelScheme;
+    let name = a.req("name").trim();
+    if a.flag("remove") {
+        openecraft_core::panel_labels::remove(prj, name)?;
+    } else {
+        let mut scheme = prj.library_panel_label_scheme(name).cloned().unwrap_or_else(|| PanelLabelScheme { name: name.into(), ..Default::default() });
+        if let Some(rules) = a.value("rules").filter(|v| !v.is_null()) {
+            scheme.rules = serde_json::from_value(rules.clone()).map_err(|e| tr_fmt!("Rules of the label scheme: {}", e))?;
+            const KNOWN: [&str; 12] = ["item", "hidden", "format", "size", "min_size", "color", "ground", "turn", "anchor", "padding", "offset", "no_numbers"];
+            if let Some(key) = rules.as_array().into_iter().flatten().filter_map(Value::as_object).flat_map(|r| r.keys()).find(|k| !KNOWN.contains(&k.as_str())) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", key)));
+            }
+        }
+        openecraft_core::panel_labels::set(prj, scheme)?;
+    }
+    Ok(label_schemes(prj))
 }
 
 #[cfg(test)]

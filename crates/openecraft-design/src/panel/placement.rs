@@ -8,7 +8,7 @@ use super::{snap_to_rail, Enclosure, ItemKind, PanelItem, SNAP};
 use crate::geom::R;
 use crate::model::Project;
 use openecraft_i18n::tr;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 pub use crate::model::panel::{Align, Anchor};
 
 /// Places one item by its anchor on its face.
@@ -68,13 +68,15 @@ pub fn pattern_copy(prj: &mut Project, enc: usize, ids: &[u64], nx: usize, ny: u
                     0 => 0,
                     g => *new_groups.entry(g).or_insert_with(|| {
                         let id = prj.new_id();
-                        let name = groups.iter().find(|x| x.id == g).map(|x| x.name.clone()).unwrap_or_default();
-                        prj.layout.enclosures[enc].groups.push(super::ItemGroup { id, name: format!("{name} ({})", row * nx.max(1) + col + 1), source: String::new() });
+                        let from = groups.iter().find(|x| x.id == g);
+                        let name = from.map(|x| x.name.clone()).unwrap_or_default();
+                        let handle = from.and_then(|x| x.handle_among(&|item| mapping.get(&item).copied()));
+                        prj.layout.enclosures[enc].groups.push(super::ItemGroup { id, name: format!("{name} ({})", row * nx.max(1) + col + 1), source: String::new(), handle });
                         id
                     }),
                 };
                 let id = mapping[&o.id];
-                let mut copy = PanelItem { id, x: o.x + px * col as f32, y: o.y + py * row as f32, anchor: Default::default(), group, ..o.clone() };
+                let mut copy = PanelItem { id, x: o.x + px * col as f32, y: o.y + py * row as f32, anchor: Default::default(), group, legend_number: 0, ..o.clone() };
                 if copy.mounted_on!=0 {copy.mounted_on=mapping.get(&copy.mounted_on).copied().unwrap_or(0);copy.mounting_explicit=true;}
                 copy.unpair_loose();
                 prj.layout.enclosures[enc].items.push(copy);
@@ -173,6 +175,168 @@ pub fn distribute(e: &mut Enclosure, ids: &[u64], horizontal: bool) {
     }
     capture_anchors(e, ids);
     super::carry_mounts(e,&before,ids);
+}
+
+/// An end of a row of items, or of a rail or duct.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum End {
+    Left,
+    Right,
+    Top,
+    Bottom,
+}
+
+impl End {
+    pub const ALL: [End; 4] = [End::Left, End::Right, End::Top, End::Bottom];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            End::Left => "left",
+            End::Right => "right",
+            End::Top => "top",
+            End::Bottom => "bottom",
+        }
+    }
+
+    pub fn pack_title(self) -> &'static str {
+        match self {
+            End::Left => tr("Pack to the left"),
+            End::Right => tr("Pack to the right"),
+            End::Top => tr("Pack upwards"),
+            End::Bottom => tr("Pack downwards"),
+        }
+    }
+
+    fn horizontal(self) -> bool {
+        matches!(self, End::Left | End::Right)
+    }
+
+    /// The end x or y grows towards.
+    fn far(self) -> bool {
+        matches!(self, End::Right | End::Bottom)
+    }
+}
+
+/// Where an item begins and ends along x or y.
+fn span(it: &PanelItem, horizontal: bool) -> (f32, f32) {
+    if horizontal { (it.x, it.x + it.w) } else { (it.y, it.y + it.h) }
+}
+
+/// Whether two spans share more than an edge.
+fn overlap(a: (f32, f32), b: (f32, f32)) -> bool {
+    a.0 < b.1 - 0.01 && b.0 < a.1 - 0.01
+}
+
+/// Pushes items together, `gap` apart: the outermost one at the end `to` stays, the others follow it in their order.
+/// Items beside each other across that direction, and those of each face, are rows of their own, and so are those on
+/// each item that is packed too: they go along with it first.
+pub fn pack(e: &mut Enclosure, ids: &[u64], to: End, gap: f32) {
+    let on: BTreeMap<u64, u64> = e.items.iter().filter_map(|i| Some((i.id, super::support(e, i)?.id))).collect();
+    // What is packed too and carries the item, the nearest first.
+    let carriers = |id: u64| {
+        let (mut out, mut at) = (Vec::new(), id);
+        while let Some(&next) = on.get(&at).filter(|n| **n != id && !out.contains(*n)) {
+            out.push(next);
+            at = next;
+        }
+        out.retain(|x| ids.contains(x));
+        out
+    };
+    let mut levels: BTreeMap<usize, Vec<(u64, u64)>> = BTreeMap::new();
+    for &id in ids {
+        let by = carriers(id);
+        levels.entry(by.len()).or_default().push((id, by.first().copied().unwrap_or(0)));
+    }
+    for level in levels.values() {
+        pack_level(e, level, to, gap);
+    }
+}
+
+/// Packs items with what of the packed ones carries each (0: none), which is in its place already.
+fn pack_level(e: &mut Enclosure, items: &[(u64, u64)], to: End, gap: f32) {
+    let ids: Vec<u64> = items.iter().map(|(id, _)| *id).collect();
+    let carrier = |it: &PanelItem| items.iter().find(|(id, _)| *id == it.id).map(|(_, by)| *by);
+    let before = e.items.clone();
+    let horizontal = to.horizontal();
+    let mut sel: Vec<PanelItem> = before.iter().filter(|i| ids.contains(&i.id)).cloned().collect();
+    sel.sort_by(|a, b| span(a, !horizontal).0.total_cmp(&span(b, !horizontal).0));
+    let mut rows: Vec<Vec<PanelItem>> = Vec::new();
+    for it in sel {
+        let across = span(&it, !horizontal);
+        match rows.iter_mut().find(|r| r[0].face == it.face && carrier(&r[0]) == carrier(&it) && r.iter().any(|i| overlap(span(i, !horizontal), across))) {
+            Some(row) => row.push(it),
+            None => rows.push(vec![it]),
+        }
+    }
+    for mut row in rows {
+        row.sort_by(|a, b| span(a, horizontal).0.total_cmp(&span(b, horizontal).0));
+        if to.far() {
+            row.reverse();
+        }
+        // Where the next item goes: its start, or its end when they are packed to the far end.
+        let first = span(&row[0], horizontal);
+        let mut at = if to.far() { first.1 } else { first.0 };
+        for it in &row {
+            let (from, end) = span(it, horizontal);
+            let start = if to.far() { at - (end - from) } else { at };
+            if let Some(i) = e.items.iter_mut().find(|i| i.id == it.id) {
+                *(if horizontal { &mut i.x } else { &mut i.y }) = start;
+            }
+            at = if to.far() { start - gap } else { start + (end - from) + gap };
+        }
+    }
+    capture_anchors(e, &ids);
+    super::carry_mounts(e, &before, &ids);
+}
+
+/// Lengthens or shortens rails, cable ducts and busbars at the ends `ends` to the nearest cable duct in their way, else
+/// to the edge of their face, `gap` before it. What is on them stays where it is. Returns the ids of the items changed.
+pub fn fit(e: &mut Enclosure, ids: &[u64], ends: &[End], gap: f32) -> Vec<u64> {
+    let mut changed = Vec::new();
+    for n in 0..e.items.len() {
+        let it = e.items[n].clone();
+        if !ids.contains(&it.id) || !it.kind.is_profile() {
+            continue;
+        }
+        let horizontal = it.horizontal();
+        let (from, to) = span(&it, horizontal);
+        let middle = (from + to) / 2.0;
+        let (w, h) = e.face_size(it.face);
+        let across = span(&it, !horizontal);
+        let ducts = e.items.iter().filter(|d| d.id != it.id && d.kind == ItemKind::Duct && d.face == it.face && overlap(span(d, !horizontal), across)).map(|d| span(d, horizontal));
+        let (mut low, mut high) = (0.0f32, if horizontal { w } else { h });
+        for (a, b) in ducts {
+            // A duct over the middle of the item leaves no side to go to.
+            if b <= middle {
+                low = low.max(b);
+            } else if a >= middle {
+                high = high.min(a);
+            }
+        }
+        let has = |far: bool| ends.iter().any(|end| end.horizontal() == horizontal && end.far() == far);
+        let start = if has(false) { low + gap } else { from };
+        let end = if has(true) { high - gap } else { to };
+        if end - start < it.min_length() || ((start - from).abs() < 0.01 && (end - to).abs() < 0.01) {
+            continue;
+        }
+        let i = &mut e.items[n];
+        if horizontal {
+            (i.x, i.w) = (start, end - start);
+        } else {
+            (i.y, i.h) = (start, end - start);
+        }
+        changed.push(it.id);
+    }
+    capture_anchors(e, &changed);
+    changed
+}
+
+/// Gives rails, cable ducts and busbars one length; they keep their left or upper end.
+pub fn set_lengths(e: &mut Enclosure, ids: &[u64], length: f32) {
+    for it in e.items.iter_mut().filter(|i| ids.contains(&i.id) && i.kind.is_profile()) {
+        it.set_length(length);
+    }
+    capture_anchors(e, ids);
 }
 
 /// Lines devices up along a rail, `gap` apart. Returns false if they do not fit.

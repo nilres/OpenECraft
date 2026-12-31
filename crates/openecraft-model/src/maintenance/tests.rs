@@ -85,7 +85,7 @@ fn resolved_state_drops_only_orphaned_accepted_messages() {
 fn compress_keeps_parts_an_used_assembly_names() {
     let mut prj = Project::default();
     let comp = |n: &str| crate::model::Part { number: n.into(), ..Default::default() };
-    let asm = crate::model::Part { number: "ASM".into(), components: vec![openecraft_parts::Component { number: "C1".into(), quantity: 1.0 }], ..Default::default() };
+    let asm = crate::model::Part { number: "ASM".into(), components: vec![openecraft_parts::Component { number: "C1".into(), quantity: 1.0, ..Default::default() }], ..Default::default() };
     let c1 = crate::model::Part { number: "C1".into(), accessories: vec!["ACC".into()], successor: "C2".into(), ..Default::default() };
     prj.parts.extend([asm, c1, comp("ACC"), comp("C2"), comp("OLD")]);
     prj.report_blocks.push(Default::default());
@@ -238,4 +238,40 @@ fn compress_keeps_planning_data_that_is_still_open() {
         devices.push(other);
     });
     assert!(circle.is_empty(), "{circle:?}");
+}
+
+/// A device whose location only describes it has no location in its tag: it lies where it is drawn or planned.
+#[test]
+fn compress_within_an_aspect_that_only_describes_finds_the_devices_there() {
+    use crate::structure::schemes::{DeviceKind, Naming};
+    let mut prj = planned();
+    prj.preplanning.segments[1].location = "L1".into();
+    prj.structures.device_schemes.entry(DeviceKind::General).or_default().set(Aspect::Location, Naming::Describing);
+    let unknown = crate::model::properties::PropId(0xFFFF_0001);
+    for (id, location, tag) in [(11, "L1", "=A1-M1"), (12, "L2", "=A1-M2")] {
+        let mut page = Page::default();
+        page.id = id;
+        page.function = "A1".into();
+        page.location = location.into();
+        page.symbols.push(crate::model::SymbolInst { id: id + 10, tag: tag.into(), ..Default::default() });
+        prj.pages.push(page);
+    }
+    for id in [1, 2] {
+        prj.property_rows.set(id, unknown, 0, Some(crate::model::prop_value::PropValue::Text("x".into())));
+    }
+    assert!(plan(&prj, &within("+L2")).remove.planning.is_empty());
+    let done = compress(&mut prj, &within("+L1"));
+    assert_eq!(done.remove.planning, ["Plant/Area: =A1-U1", "Plant/Area: =A1-M1", "Plant/Area: =A1-M2", "Plant/Area"]);
+    assert_eq!(done.unknown, 1, "the device drawn on the page of +L1");
+    assert_eq!(prj.property_rows.unknown_of(|_| false, |o| o == 2), 1);
+}
+
+/// A function taken off its page keeps what it names (roadmap F04.12).
+#[test]
+fn compress_keeps_what_an_unplaced_function_uses() {
+    let mut prj = cluttered();
+    let scheme = prj.property_db.schemes[0].name.clone();
+    prj.keep_unplaced(crate::model::SymbolInst { id: 5, tag: "+SPARE-K1".into(), function_text: "Old text".into(), scheme, ..Default::default() }, 0);
+    let p = plan(&prj, &Opts::default());
+    assert!(p.remove.structure.is_empty() && p.remove.translations.is_empty() && p.remove.schemes.is_empty(), "{p:?}");
 }

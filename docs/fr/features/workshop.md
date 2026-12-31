@@ -19,6 +19,21 @@ version web ouvre l'assistant directement avec `…/#wiring` (bureau : `--wiring
 qui fait d'une tablette dans l'atelier un poste de câblage bon marché ; liste de
 contrôle avec état en CSV.
 
+Un fil peut aussi être raccordé **une extrémité après l'autre** : les boutons portant les
+deux points de connexion marquent une extrémité, la seconde rend le fil câblé ; d'ici là il
+compte pour moitié dans l'avancement. *Verrouiller* retient un fil pour l'instant, avec la raison
+dans la note ; un fil verrouillé est sauté et seul *Réinitialiser* le rouvre. Le filtre *Modifié*
+montre les fils modifiés depuis leur câblage et ceux qui ne sont plus dans le projet. La
+commande est `mark_wire` avec l'état `from`, `to` ou `locked`.
+
+**Contrôle :** l'onglet *Contrôle* parcourt les fils câblés : *Correct* ou *Incorrect* (avec ce
+qui est à corriger dans la note), filtrés par *À vérifier*, *Vérifiés* et *Correction
+nécessaire*. Qui a vérifié un fil et quand reste noté avec lui. Un fil incorrect est à refaire
+dans *Câblage* et devient un message de la vérification du projet ; câblé de nouveau, ou modifié
+dans le schéma, il est de nouveau à vérifier. Les programmes et agents IA peuvent aussi
+vérifier, toujours sous leur propre nom (`check_wire`), sauf si *Réglages de vérification ›
+Programmes et agents IA* le réserve à une personne.
+
 ## Assistant de montage
 
 **Assistant de montage** (dans l'esprit d'EPLAN Smart Mounting) : le commutateur
@@ -33,3 +48,21 @@ dotés d'un autre article après leur montage sont signalés par le contrôle. C
 Un fil ou un élément cliqué dans la vue 2D ou 3D est rendu visible dans sa liste de
 contrôle ; Paramètres › Apparence › *Faire défiler jusqu'au fil ou composant sélectionné*
 désactive ce comportement.
+
+## La vue 3D des assistants
+
+La vue se tourne vers chaque fil ou élément qui devient l'actuel ; *Garder la vue* conserve plutôt son
+angle, son zoom et sa place, et *Ajuster* cadre de nouveau l'actuel. L'équipement est opaque,
+transparent ou masqué : l'élément actuel, ou les appareils aux deux extrémités du fil actuel, restent
+toujours opaques. Le fil actuel est dessiné dans la couleur de la sélection sur tout son chemin, quelle
+que soit sa propre couleur.
+
+## Trouver par un code scanné
+
+Les deux assistants ont un champ pour un **code scanné ou saisi**. Un lecteur de codes-barres ou de codes
+QR qui fonctionne comme un clavier saisit le code et envoie Entrée, et le champ est prêt pour le suivant.
+Dans l'assistant de câblage, un code est l'identifiant d'un fil dans les listes pour machines à fils, un
+numéro de fil, un point de raccordement (`-K1:A1`) ou un appareil (`-K1`) ; dans l'assistant de montage, un repère
+d'appareil ou un numéro d'article. Un repère est trouvé aussi sans sa structure. Parmi plusieurs
+résultats vient d'abord le premier qui demande encore du travail, et Entrée ou le même code encore une
+fois passe au suivant. La commande est `find_by_code`.

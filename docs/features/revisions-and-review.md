@@ -37,6 +37,26 @@ a draft as well as a released revision after asking: the pages a released one ke
 the project's revision goes back to the last released one left and the changes are marked since
 it. The commands are `edit_revision` and `delete_revision`.
 
+**Draft pages**: a page changed since the last released revision is a draft until it is completed. *Watermark on draft
+pages* in the *Revisions* pane writes DRAFT across these pages, on screen and in the exports (off by default). *Draft pages*
+lists them: give a *Description* or a *Reason for the change* and complete one page or all of them. The page then keeps the
+revision index, both texts, the date and the user, one entry per revision. A completed page that is changed again is a draft
+again. A title block shows the data of the latest entry with `{page.revision}`, `{page.revision.description}`,
+`{page.revision.reason}`, `{page.revision.date}` and `{page.revision.user}`, and the highest index of all pages with
+`{revision.highest}`. Pages are completed before the revision is submitted for review, and releasing does not wait for them.
+The content of report pages follows from the project and is not looked at. Commands: `page_revisions` lists the pages,
+`complete_pages` completes them, `set_revision_marking` with `drafts` switches the watermark.
+
+**Deleted pages** in the *Revisions* pane lists the pages deleted since the last released revision and those of the revisions
+before, each with the index of the revision without the page. Give a *Reason for deleting* and keep it for the pages without
+one; a release records the others too, without a reason. A page that is back is no longer listed. Commands: `deleted_pages`
+and `explain_deleted_pages`.
+
+**Merge revisions** makes one of released revisions that follow each other (*First revision*, *Last revision*, a *Name*, by default that of the last
+one). It keeps the state of the last; the states between are lost, and undo brings them back while the project is open. The
+changes since the revision before stay comparable. The descriptions are joined, the entries of the pages and of the deleted
+pages go to the merged revision, and checkpoints and recorded approvals stay. Command: `merge_revisions`.
+
 A change that would edit released pages (renaming a device or cable, an identifier of the
 structure, a cell of a table, a symbol on a page, the letter codes) is not just refused: the
 editor says which pages are released and offers to start the next revision. Yes keeps what the
@@ -53,6 +73,8 @@ Releases and safety sign-offs are left to a person. A script, a plugin or an AI 
 step would complete one, by whatever command:
 
 - releasing a revision, changing or deleting a released one, approvals and approvers;
+- completing draft pages, changing their revision data and switching the watermark of draft pages off;
+- giving the reason for deleted pages and merging revisions;
 - accepting a finding of a safety check (safety functions, short circuit, busbar and assembly ratings);
 - the inspector, the tester, the answers OK and Not OK, the limits and the signature of the inspection report, and any
   change of a signed report;
@@ -68,7 +90,8 @@ only suggestions for the safety checks, for a lower required performance level o
 suggestions. Where a program lowers such a level, the accepted messages of that safety function count again. A program cannot change this setting. Each
 change a program makes is recorded with its date, the program and the value before; the *Revisions* pane lists those since the last
 release beside the button that releases, and always shows the setting in force. The setting is saved in the project; an older version
-of OpenECraft that saves the project resets it to the default.
+of OpenECraft that saves the project resets it to the default. Beside it stands whether they may say that a wired wire is correct
+([wiring check](workshop.md#wiring-assistant)); they may by default, always under their own name (`set_wiring_check_policy`).
 
 Before a release a person sees which safety checks are off or lowered now, with the number of their findings, whoever changed
 them and whenever: in the *Revisions* pane, in the question that starts the next revision and in the question at a terminal. A
@@ -154,7 +177,7 @@ locked. On the project server they are merged record by record without locks.
 text boxes, highlights, shapes, replies) are imported into the review layer
 (*Review › Import PDF comments…*, command `import_pdf_comments`); rectangles and
 lines also become redline markup, comments imported before are skipped. A comment goes to the page it was made on, also when
-only some pages were exported, or pages were moved since.
+only some pages or several languages were exported, or pages were moved since.
 
 The name on comments, replies, markups, approvals and new revisions, which is also the
 name checked against the approvers, is a name the project server knows (the user of the

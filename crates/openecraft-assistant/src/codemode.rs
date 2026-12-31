@@ -31,6 +31,12 @@ pub fn command_specs(tools: &[ToolInfo], offer: &Offer) -> Vec<CommandSpec> {
         .collect()
 }
 
+/// The commands a program can call with their TypeScript signatures, by name.
+pub fn command_help(plugins: &Plugins) -> Vec<(String, String)> {
+    let specs = command_specs(&crate::host::project_tools(plugins), &Offer::core());
+    specs.iter().map(|spec| (spec.name.clone(), openecraft_codemode::render_command_ts(spec))).collect()
+}
+
 /// Converts structured project diffs into bounded [`ChangeSummary`] rows plus the total count.
 pub fn diff_summaries(before: &Project, after: &Project, limit: usize) -> (usize, Vec<ChangeSummary>) {
     let all: Vec<ObjectChange> = changes::changes(before, after);

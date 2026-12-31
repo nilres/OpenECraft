@@ -5,7 +5,7 @@
 //! ([`settle`], PR 3b-2), so that the rows are what the core of a connection is read from.
 
 use crate::model::connection::ConnectionKey;
-use crate::model::{Page, PageList, Project, Wire};
+use crate::model::{Page, PageList, Project, SymbolInst, Wire};
 use crate::netlist::{Connection, Netlist};
 use crate::potentials::WireProps;
 use std::borrow::Cow;
@@ -109,6 +109,43 @@ pub fn migrate_harnesses(prj: &mut Project) -> bool {
         h.connections = kept;
     }
     moved
+}
+
+/// A core whose connection runs to a terminal that is on no page yet, so that no netlist has it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Unplaced {
+    pub key: ConnectionKey,
+    pub cable: String,
+    pub core: String,
+    /// The two connection points: the symbol id and the pin.
+    pub ends: [(u64, usize); 2],
+    /// The device tags of the ends.
+    pub tags: [String; 2],
+    /// Their designations, as [`crate::netlist::pin_designation`] writes them.
+    pub names: [String; 2],
+}
+
+/// The cores on connections with an end that is on no page ([`Project::unplaced_functions`]), in the order of the
+/// cables; one with an end that is gone is not among them.
+pub fn unplaced(prj: &Project) -> Vec<Unplaced> {
+    let off: HashMap<u64, &SymbolInst> = prj.unplaced_functions().map(|s| (s.id, s)).collect();
+    if off.is_empty() {
+        return Vec::new();
+    }
+    let find = |id: u64| off.get(&id).copied().or_else(|| prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == id));
+    let mut out = Vec::new();
+    for c in &prj.cables {
+        for (r, key) in c.core_rows.iter().filter_map(|r| Some((r, r.connection?))) {
+            let ends = key.ends();
+            if !ends.iter().any(|e| off.contains_key(&e.0)) {
+                continue;
+            }
+            let (Some(a), Some(b)) = (find(ends[0].0), find(ends[1].0)) else { continue };
+            let names = [(a, ends[0].1), (b, ends[1].1)].map(|(s, pin)| crate::netlist::point_designation(prj, s, pin));
+            out.push(Unplaced { key, cable: c.tag.clone(), core: r.name.clone(), ends, tags: [a.tag.clone(), b.tag.clone()], names });
+        }
+    }
+    out
 }
 
 /// The wires of cable `tag` (page index, wire id, core) with the core each shows: that of the

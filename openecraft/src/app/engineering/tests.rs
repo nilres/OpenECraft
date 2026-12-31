@@ -69,10 +69,64 @@ fn the_values_typed_in_the_macro_list_survive_the_question_about_the_definitions
     app.insert_listed_macro(&ctx, 0);
     assert_eq!(app.session.history.rev, rev, "asking changes nothing");
     assert_eq!(app.eng.macro_values.get("NAME").map(String::as_str), Some("pump"));
-    let (m, _) = app.eng.accepting.take().expect("the question");
-    app.insert_macro_now(&ctx, m, true);
+    let (m, _, tags) = app.eng.accepting.take().expect("the question");
+    app.insert_macro_now(&ctx, m, true, tags);
     assert_eq!(app.session.history.rev, rev + 1, "definitions and page are one step");
     assert_eq!(app.session.prj.pages[app.session.page].description, "Control pump");
+}
+
+#[test]
+fn a_listed_macro_brings_its_other_variants_to_the_cursor() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.session.page = 1;
+    let mut m = macros::from_page(&app.session.prj.pages[1], "Feeder");
+    m.kind = MacroKind::Window;
+    for name in ["B", "C"] {
+        let clip = m.clip.clone();
+        m.set_variant(name, String::new(), clip, String::new());
+    }
+    app.macro_lib.macros = vec![m];
+    app.eng.macro_variant = "B".into();
+    app.insert_listed_macro(&ctx, 0);
+    let shown = |app: &App| app.editor.insert_macro.as_ref().and_then(|m| m.variant()).map(str::to_string);
+    assert_eq!(shown(&app).as_deref(), Some("B"));
+    // Tab changes the variant instead of moving the focus.
+    let tab = egui::Event::Key { key: egui::Key::Tab, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    let mut raw = egui::RawInput { events: vec![tab], ..Default::default() };
+    eframe::App::raw_input_hook(&mut app, &ctx, &mut raw);
+    assert!(raw.events.is_empty());
+    assert_eq!(shown(&app).as_deref(), Some("C"));
+}
+
+#[test]
+fn the_tags_chosen_in_the_macro_list_go_with_a_window_and_a_page_macro() {
+    use openecraft_core::ops::PasteTags;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.session.page = 1;
+    let page = macros::from_page(&app.session.prj.pages[1], "Page");
+    let window = macros::Macro { name: "Window".into(), kind: MacroKind::Window, ..page.clone() };
+    app.macro_lib.macros = vec![window, page];
+    for (tags, keeps) in [(PasteTags::New, false), (PasteTags::Keep, true)] {
+        app.eng.macro_tags = Some(tags);
+        app.insert_listed_macro(&ctx, 0);
+        assert_eq!(app.editor.insert_macro.as_ref().unwrap().keeps_tags(), keeps);
+        app.insert_listed_macro(&ctx, 1);
+        let coil = app.session.prj.pages[app.session.page].symbols.iter().any(|s| s.tag == "-K1");
+        assert_eq!(coil, keeps);
+        app.session.page = 1;
+    }
+    // A macro of the Insert center has no list with the choice: what the project sets for pasting.
+    app.ask_macro_properties(app.macro_lib.macros[0].clone(), Vec::new(), Default::default(), Default::default());
+    assert_eq!(app.macro_tags().tags, PasteTags::New);
+    app.session.prj.test_edit().device_tags.paste = PasteTags::Keep;
+    assert_eq!(app.macro_tags().tags, PasteTags::Keep);
+    app.session.page = 1;
+    app.insert_listed_macro(&ctx, 0);
+    assert!(app.editor.insert_macro.as_ref().unwrap().keeps_tags());
 }
 
 /// One frame of `pane` in a window wide and high enough for the whole of it.
@@ -280,7 +334,7 @@ fn a_macro_with_parameters_is_armed_with_the_values_of_the_list_or_refused() {
     app.replace_project(prj, None);
     app.eng.macro_values.insert("outlets".into(), "3".into());
     app.insert_listed_macro(&ctx, 0);
-    assert_eq!(app.editor.insert_macro.as_ref().unwrap().0.combinations, acme.combinations);
+    assert_eq!(app.editor.insert_macro.as_ref().unwrap().placing().combinations, acme.combinations);
     assert_eq!(app.editor.insert.as_ref().unwrap().devices["-X90"].parts[0].number, "SO-A");
 }
 
@@ -476,4 +530,163 @@ fn a_listed_variant_the_macro_of_the_standard_lacks_is_not_replaced_by_another_d
     let told = app.messages.len();
     app.insert_listed_macro(&ctx, 0);
     assert_eq!((app.editor.insert.is_none(), app.messages.len()), (true, told + 1));
+}
+
+#[test]
+fn a_macro_asks_for_the_tags_when_the_project_says_so() {
+    use super::super::numbering_ui::{Asked, PasteQuestion};
+    use openecraft_core::ops::PasteTags;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.session.prj.test_edit().device_tags.paste_ask = true;
+    app.session.commit(true);
+    app.session.page = 1;
+    let page = macros::from_page(&app.session.prj.pages[1], "Page");
+    let window = macros::Macro { name: "Window".into(), kind: MacroKind::Window, ..page.clone() };
+    app.macro_lib.macros = vec![window.clone(), page];
+    let before = app.session.prj.clone();
+    let keep = |app: &mut App| PasteQuestion { tags: PasteTags::Keep, ..app.numbering_ui.paste.take().expect("asked") };
+    // A window macro of the list and one of the insert center hang at the pointer with the answer.
+    for listed in [true, false] {
+        app.editor.insert_macro = None;
+        if listed { app.insert_listed_macro(&ctx, 0) } else { assert!(app.arm_macro(&ctx, window.clone(), Default::default())) }
+        assert!(app.editor.insert_macro.is_none() && app.session.prj == before, "nothing before the answer");
+        let question = keep(&mut app);
+        assert!(matches!(&question.what, Asked::Macro { listed: l, .. } if *l == listed));
+        app.answer_paste(&ctx, &question);
+        assert!(app.editor.insert_macro.as_ref().unwrap().keeps_tags());
+    }
+    // A page macro goes in as answered.
+    app.insert_listed_macro(&ctx, 1);
+    assert!(app.session.prj == before);
+    let question = keep(&mut app);
+    app.answer_paste(&ctx, &question);
+    assert_eq!(app.session.prj.pages.len(), before.pages.len() + 1);
+    assert!(app.session.prj.pages[app.session.page].symbols.iter().any(|s| s.tag == "-K1"));
+    // The tags chosen beside the macro are the answer, and a macro without devices has nothing to ask.
+    app.eng.macro_tags = Some(PasteTags::New);
+    app.insert_listed_macro(&ctx, 0);
+    assert!(app.numbering_ui.paste.is_none() && !app.editor.insert_macro.as_ref().unwrap().keeps_tags());
+    app.eng.macro_tags = None;
+    app.macro_lib.macros[0].clip.symbols.iter_mut().for_each(|s| s.tag.clear());
+    app.insert_listed_macro(&ctx, 0);
+    assert!(app.numbering_ui.paste.is_none());
+}
+
+#[test]
+fn the_list_of_macro_boxes_stays_open_while_its_filter_is_typed() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let items: Vec<u64> = prj.pages[1].symbols.iter().take(2).map(|s| s.id).collect();
+    for (name, item) in ["Pump", "Lamp"].into_iter().zip(items) {
+        let id = prj.new_id();
+        prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { id, name: name.into(), items: vec![item], ..Default::default() });
+    }
+    let page = prj.pages[1].name.clone();
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (2)");
+    let row = |name: &str| format!("Page {page}: {name}");
+    assert!(!p.frame(Vec::new(), &row("Pump")).is_empty());
+    p.retype("Filter…", "lamp");
+    assert_eq!(p.app.eng.boxes_filter, "lamp");
+    assert!(p.frame(Vec::new(), &row("Pump")).is_empty());
+    assert!(!p.frame(Vec::new(), &row("Lamp")).is_empty(), "the list is still open");
+}
+
+#[test]
+fn the_data_of_a_macro_box_are_changed_in_the_list() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let (id, item) = (prj.new_id(), prj.pages[1].symbols[0].id);
+    let data = macros::MacroData { version: "1.0".into(), ..Default::default() };
+    prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { id, name: "Pump".into(), items: vec![item], data, ..Default::default() });
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (1)");
+    p.click("Data");
+    p.click("1.0");
+    p.type_in("1.1");
+    p.click("Apply");
+    assert_eq!(p.app.session.prj.pages[1].macro_boxes[0].data.version, "1.1");
+    assert!(p.app.eng.box_data.is_none());
+    p.app.undo(1);
+    assert_eq!(p.app.session.prj.pages[1].macro_boxes[0].data.version, "1.0");
+}
+
+#[test]
+fn an_update_scheme_is_made_in_the_list_of_the_macro_boxes_and_chooses_what_is_updated() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let lib = ["Pump", "Drive"].map(|name| macros::Macro { name: name.into(), data: macros::MacroData { version: "2".into(), ..Default::default() }, ..Default::default() });
+    for (m, item) in lib.iter().zip([0, 1]) {
+        let (id, item) = (prj.new_id(), prj.pages[1].symbols[item].id);
+        let b = macro_boxes::MacroBox { id, items: vec![item], ..macro_boxes::of_page(m, &Default::default(), Default::default()) };
+        prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { made_by: None, source: macro_boxes::fingerprint(&m.clip), ..b });
+    }
+    app.macro_lib.macros = lib.to_vec();
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (2)");
+    p.click("New scheme…");
+    p.app.eng.scheme_form = Some(SchemeForm { name: "Drives".into(), macros: "Dr*\n".into(), ..Default::default() });
+    p.frame(Vec::new(), "");
+    p.click("Save scheme");
+    assert_eq!(p.app.session.prj.macro_update_schemes[0].macros, ["Dr*"]);
+    assert!(p.app.eng.scheme_form.is_none());
+    assert_eq!(p.app.eng.update_scheme, "Drives");
+    // A new one does not write over the scheme of its name.
+    p.app.eng.scheme_form = Some(SchemeForm { name: "Drives".into(), ..Default::default() });
+    p.click("Save scheme");
+    assert!(p.app.eng.scheme_form.take().is_some());
+    assert_eq!(p.app.session.prj.macro_update_schemes[0].macros, ["Dr*"]);
+    p.click("Update 1 changed macros");
+    let versions = |p: &Pane| p.app.session.prj.pages[1].macro_boxes.iter().map(|b| b.data.version.clone()).collect::<Vec<_>>();
+    assert_eq!(versions(&p), ["", "2"]);
+    p.app.undo(1);
+    assert_eq!(versions(&p), ["", ""]);
+    // Without a choice every box is updated.
+    p.app.eng.update_scheme.clear();
+    p.click("Macro boxes (2)");
+    p.click("Update 2 changed macros");
+    assert_eq!(versions(&p), ["2", "2"]);
+}
+
+#[test]
+fn the_macro_boxes_are_a_tree_by_macro_or_page_filtered_by_state() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    for (page, name) in [(2, "Pump"), (1, "Pump"), (1, "Lamp")] {
+        let id = prj.new_id();
+        prj.pages[page].macro_boxes.push(macro_boxes::MacroBox { id, name: name.into(), ..Default::default() });
+    }
+    let lamp = macros::Macro { name: "Lamp".into(), ..Default::default() };
+    prj.pages[1].macro_boxes[1].source = macro_boxes::fingerprint(&lamp.clip);
+    app.macro_lib.macros = vec![lamp];
+    let row = |page: usize, name: &str| format!("Page {}: {name}", prj.pages[page].name);
+    let rows = [row(1, "Pump"), row(2, "Pump"), row(1, "Lamp")];
+    let page = format!("Page {} (2)", prj.page_full_name(&prj.pages[1]));
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (3)");
+    for level in ["Pump (2)", "Lamp (1)"] {
+        assert!(!p.frame(Vec::new(), level).is_empty(), "{level}");
+    }
+    p.click("By page");
+    assert!(p.app.eng.boxes_by_page);
+    assert!(!p.frame(Vec::new(), &page).is_empty());
+    let shown = |p: &mut Pane| rows.iter().map(|r| !p.frame(Vec::new(), r).is_empty()).collect::<Vec<_>>();
+    assert_eq!(shown(&mut p), [true, true, true]);
+    // The button above the two rows that say the same.
+    p.click_at("not in the library", 2, 0.0);
+    assert_eq!(p.app.eng.boxes_state, Some(macro_boxes::State::Missing));
+    assert_eq!(shown(&mut p), [true, true, false]);
+    p.app.eng.boxes_state = Some(macro_boxes::State::Outdated);
+    assert_eq!(shown(&mut p), [false, false, false]);
+    assert!(!p.frame(Vec::new(), "No macro box fits the filter.").is_empty());
 }

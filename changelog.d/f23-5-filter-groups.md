@@ -1,0 +1,1 @@
+- **Filters of the navigators with brackets:** *Choose view › Filter… › Add bracket* puts further lines in the place of one, with a choice of all or one of their own (`A and (B or C)`), as deep as needed. A check box switches a line or a bracket off without deleting it. Command line and AI agents: brackets and `off` in the `criteria` of `set_view_filter`.

@@ -158,3 +158,10 @@ fn collected_files_are_stored_with_the_project() {
     assert!(!path(&dir.join("plant")).exists());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_link_to_a_path_or_to_a_file_the_project_lacks_is_missing() {
+    let mut prj = project(&["a.pdf", "document:x.pdf", "document:y.pdf", "https://example.com"]);
+    prj.collected_files.push(Document::new("x.pdf", b"X"));
+    assert_eq!(missing(&prj), ["a.pdf", "document:y.pdf"]);
+}

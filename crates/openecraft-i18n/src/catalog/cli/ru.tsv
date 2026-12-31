@@ -17,7 +17,6 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	Также сохранить проект в этот локальный файл
 Also take over values changed on both sides since the last export	Также принимать значения, изменённые с обеих сторон после последнего экспорта
 Also verify each project (slower)	Также проверять каждый проект (медленнее)
-Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Применяет файл CSV или Excel (.xlsx), экспортированный с помощью table_get (и изменённый в электронной таблице): изменённые ячейки записываются
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Применяет шаблон структуры: аспекты листов, его идентификаторы и коды его аспектов листа (виды документов)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Одобряет пользователя, зарегистрировавшегося на сервере изделий, чтобы он мог войти (только администраторы)
 Archive file (.oecz)	Файл архива (.oecz)
@@ -294,7 +293,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Принимает настройки из файла схемы настроек
 Target folder id (root for the top folder); default the folder the project was opened from	ID целевой папки (root для верхней папки); по умолчанию папка, из которой был открыт проект
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Технические данные, которые должны совпадать, например {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Файл шаблона, записанный export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Текст в номере, типе, производителе, описании, группах или каталоге; должно встречаться каждое слово
 Text to replace	Заменяемый текст
 Text to search for	Искомый текст
@@ -305,8 +303,10 @@ The parts server has no form library yet	На сервере изделий ещ
 The project has no file yet: pass a path	У проекта ещё нет файла: укажите путь
 The project has no title blocks, report schemes or plot frames of its own	У проекта нет собственных основных надписей, схем отчётов или рамок
 The project server has no project {} for this user	На сервере проектов нет проекта {} для этого пользователя
+The scheme {} is of the table {}	Схема {} относится к таблице {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Состояние запущенной симуляции: устройства с напряжением, током и мощностью, потенциалы и произошедшие изменения состояния
 The table a pane of a plugin shows of the open project (the panes: plugins)	Таблица, которую панель плагина показывает по открытому проекту (панели: plugins)
+The table scheme (export profile) the file was written with	Схема таблицы (профиль экспорта), с которой записан файл
 The value; empty removes the value of the level	Значение; пустое удаляет значение уровня
 This command needs a project: --project <file>	Этой команде нужен проект: --project <файл>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Этот проект создан до того, как размеры текстов стали высотами прописных букв (ISO 3098): его тексты печатаются примерно на 11 % крупнее. upgrade_text_heights --mode scale сохраняет их высоту при печати, scale_round округляет её до 0,1 мм, keep оставляет числа
@@ -342,7 +342,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Записывает проект в архив (.oecz: проект, манифест, внедрённые файлы, при необходимости PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Записывает определения свойств, определения функций и схемы проекта в файл библиотеки
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Записывает настройки проекта (нумерация проводов, потенциалы, параметры и цвета проводов по умолчанию, маркировка, параметры шлангов по умолчанию, перекрёстные ссылки, схема проверки) в файл
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Записывает управление структурой (аспекты, идентификаторы, коды аспектов листа, дерево листов, рабочие области) в файл шаблона
 Writes workspaces of a workspace file to another workspace file	Записывает рабочие пространства из файла рабочих пространств в другой файл рабочих пространств
 csv (default) or eplan_xml	csv (по умолчанию) или eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad или freecad

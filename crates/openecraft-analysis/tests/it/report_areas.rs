@@ -412,3 +412,92 @@ fn a_property_with_a_format_makes_every_move_another_page() {
     shift(&mut prj, page, lamp.1, p(1.0, 0.0), false);
     assert_eq!(kept.compared(&prj, "a format may read any place"), 4);
 }
+
+/// Every report, the wiring and its routes in 3D follow what a terminal, a splice, a busbar and an interruption point say
+/// of the nets and the material: after each edit, and after a small move beside it, they are those from nothing.
+#[test]
+fn nothing_is_old_after_edits_of_terminal_areas_opened_terminals_splices_and_busbars() {
+    use openecraft_core::parts::Part;
+    use openecraft_core::strips::{self, areas};
+    let mut prj = openecraft_core::sample::demo_project();
+    let reports = builtin();
+    let mut cache = QueryDb::default();
+    let mut compared = |prj: &Project, what: &str| {
+        let (kept, fresh) = (analysis(prj, &mut cache, &reports), analysis(prj, &mut QueryDb::default(), &reports));
+        assert!(kept.wiring == fresh.wiring && kept.routing == fresh.routing, "{what}: the wiring");
+        assert!(kept.connections == fresh.connections, "{what}: the connections");
+        for k in ReportKind::ALL {
+            assert!(kept.report(prj, k) == fresh.report(prj, k), "{k:?} is old: {what}");
+        }
+        let text = |k| format!("{:?}", fresh.report(prj, k).unwrap().rows);
+        (text(ReportKind::BillOfMaterials), text(ReportKind::TerminalDiagram))
+    };
+    let moved = wired(&prj)[0];
+    let d = step(&prj, moved);
+    let mut last = compared(&prj, "the demo");
+    // Whether the edit changed the bill of materials and the terminal diagram, which says that it does something here.
+    let mut edit = |prj: &mut Project, what: &str, change: &mut dyn FnMut(&mut Project)| {
+        change(prj);
+        prj.sync_device_ids();
+        let now = compared(prj, what);
+        let changed = [now.0 != last.0, now.1 != last.1];
+        last = now;
+        shift(prj, moved.0, moved.1, d, true);
+        compared(prj, &format!("{what}, then a small move"));
+        shift(prj, moved.0, moved.1, p(-d.x, -d.y), true);
+        changed
+    };
+
+    let strip = "-X1".to_string();
+    let ids: Vec<u64> = strips::terminals(&prj, &strip).iter().map(|t| t.id).collect();
+    let terminal = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.id == ids[0]).map(|s| (i, s.id))).unwrap();
+    assert!(edit(&mut prj, "a terminal is opened", &mut |prj| symbol(prj, terminal).opened = true)[1]);
+    let template = openecraft_core::parts::FunctionTemplate::new(openecraft_core::parts::FnKind::Terminal, "1 2");
+    prj.parts.push(Part { number: "AREA.1".into(), group: "Terminals".into(), functions: vec![template], ..Default::default() });
+    edit(&mut prj, "a main terminal", &mut |prj| areas::set_main(prj, &strip, &ids[..1], true).unwrap());
+    assert!(edit(&mut prj, "the part of an area", &mut |prj| areas::set_part(prj, &strip, ids[0], "AREA.1").unwrap())[0]);
+    assert!(edit(&mut prj, "the part of the area described otherwise", &mut |prj| prj.parts.last_mut().unwrap().description = "Other".into())[0]);
+    assert!(edit(&mut prj, "the area without a part", &mut |prj| areas::set_part(prj, &strip, ids[0], "").unwrap())[0]);
+
+    // A bar and a splice on a page of their own, each between coils.
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "900", "", PageKind::Schematic));
+    let page = prj.pages.len() - 1;
+    let join = |prj: &mut Project, a: (usize, u64), pin_a: usize, b: (usize, u64), pin_b: usize| {
+        let at = |prj: &Project, (page, id): (usize, u64), pin| {
+            let s = prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap();
+            prj.symbol(&s.sym).unwrap().pin_world(pin, s.pos, s.rot, s.mirror)
+        };
+        let (a, b, id) = (at(prj, a, pin_a), at(prj, b, pin_b), prj.new_id());
+        prj.pages[page].wires.push(Wire { id, a, b, ..Default::default() });
+    };
+    let mut placed = Vec::new();
+    edit(&mut prj, "a busbar with two coils", &mut |prj| {
+        for (x, coil) in [(100.0, "-K901"), (140.0, "-K902")] {
+            let (point, coil) = (place(prj, page, "busbar_point", "-W900", p(x, 60.0)), place(prj, page, "coil", coil, p(x, 100.0)));
+            join(prj, point, 0, coil, 0);
+            placed.push(point);
+        }
+    });
+    edit(&mut prj, "a point goes to another bar", &mut |prj| symbol(prj, placed[1]).set_tag("-W901"));
+    edit(&mut prj, "a point is moved", &mut |prj| shift(prj, page, placed[1].1, p(0.0, 2.0), true));
+    let mut splice = (page, 0);
+    edit(&mut prj, "a splice between two coils", &mut |prj| {
+        splice = place(prj, page, "splice", "-X900", p(200.0, 60.0));
+        for (x, pin, coil) in [(200.0, 1, "-K903"), (240.0, 2, "-K904")] {
+            let coil = place(prj, page, "coil", coil, p(x, 100.0));
+            join(prj, splice, pin, coil, 0);
+        }
+    });
+    edit(&mut prj, "a conductor uncut at the splice", &mut |prj| {
+        symbol(prj, splice).values.insert("function.continuous_points".into(), "1:2".into());
+    });
+    let points: Vec<(usize, u64)> = prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.symbols.iter().filter(|s| s.sym == "intr").map(move |s| (i, s.id))).collect();
+    assert!(points.len() > 1);
+    edit(&mut prj, "interruption points in an order by hand", &mut |prj| {
+        for (n, at) in points.iter().rev().enumerate() {
+            symbol(prj, *at).sort_key = format!("{n:04}");
+        }
+    });
+    assert!(edit(&mut prj, "the terminal is closed", &mut |prj| symbol(prj, terminal).opened = false)[1]);
+}

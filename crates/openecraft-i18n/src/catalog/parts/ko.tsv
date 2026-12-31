@@ -58,18 +58,15 @@ Bind name of a user without service account; {user} is replaced	서비스 계정
 Block ball valves	블록 볼 밸브
 Body	본체
 Brake motor	브레이크 모터
-Built-in	기본 제공
 Bundled catalogs	포함된 카탈로그
 Bunker	벙커
 Busbar cover	부스바 커버
-Busbars	부스바
 C horizontal rails	C형 수평 레일
 CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV(내보내기의 열 이름 사용), JSON, BMEcat 또는 EPLAN XML. 번호가 같은 부품은 대체되며 해당 파일은 유지됩니다.
 Cable / tubing clamp	케이블 / 튜브 클램프
 Cable / tubing protection	케이블 / 튜브 보호재
 Cable / tubing tie	케이블 / 튜브 타이
 Cable clamp rails	케이블 고정 레일
-Cable ducts	케이블 덕트
 Capacitors	커패시터
 Catalog {} exists already. Change it?	카탈로그 {}이(가) 이미 있습니다. 변경하시겠습니까?
 Catalogs	카탈로그
@@ -281,7 +278,6 @@ Measurement system	측정 시스템
 Measuring connection points	측정 연결점
 Measuring couplings	측정 커플링
 Measuring instruments, test devices	계측기, 시험 장치
-Mechanics	기계
 Members	구성원
 Metering hopper	정량 호퍼
 Miscellaneous	기타
@@ -361,7 +357,6 @@ PV rail connector	태양광 레일 연결구
 Part (source)	부품(소스)
 Part (target)	부품(대상)
 Part files (documents, images, models, macros)	부품 파일(문서, 이미지, 모델, 매크로)
-Part {} exists already	부품 {}이(가) 이미 있습니다
 Part {} not found	부품 {}을(를) 찾을 수 없습니다
 Parts import failed: {}	부품 가져오기 실패: {}
 Parts per catalog	카탈로그별 부품

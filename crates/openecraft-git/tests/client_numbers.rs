@@ -84,6 +84,8 @@ fn two_work_trees_take_different_client_numbers() {
     // The number is in a new file, which `commit -a` would leave out.
     git(&repo, &["add", "-A"], None).unwrap();
     git(&repo, &["commit", "-q", "-m", "the number of this computer"], None).unwrap();
+    let committed = git(&repo, &["show", "--name-only", "--format=", "HEAD"], None).unwrap();
+    assert!(String::from_utf8_lossy(&committed).lines().any(|file| file.ends_with(&format!("data/clients/{}.json", main.client))));
     working_copy::install_file(Some(top.0.join("other computer").join(FILE))).unwrap();
     let there = open(&copy("there"), &entry).1.client;
     assert!(there != 0 && there != main.client, "{there}");

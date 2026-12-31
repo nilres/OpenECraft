@@ -36,6 +36,12 @@ fn cabinet(depth: f32) -> (Project, Vec<Connection>) {
         joint: "",
         wires: Arc::new([]),
         route_traced: false,
+        part: String::new(),
+        length: 0.0,
+        description: String::new(),
+        feedthroughs: Vec::new(),
+        ends: Default::default(),
+        planned: false,
     };
     let conns = vec![conn(0, 1), conn(2, 3)];
     (prj, conns)

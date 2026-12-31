@@ -22,12 +22,13 @@ fn unblocked(s: &SymbolInst) -> bool {
 }
 
 /// The terminal whose block terminal `s` stands on: a symbol of the same strip with the ID
-/// of its [`SymbolInst::block`].
+/// of its [`SymbolInst::block`], also one that is on no page yet.
 pub fn base<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a SymbolInst> {
     if s.block == 0 || s.block == s.id {
         return None;
     }
-    crate::properties::find_symbol(prj, s.block).map(|(_, b)| b).filter(|b| b.tag == s.tag)
+    let unplaced = || prj.unplaced_functions().find(|b| b.id == s.block);
+    crate::properties::find_symbol(prj, s.block).map(|(_, b)| b).or_else(unplaced).filter(|b| b.tag == s.tag)
 }
 
 /// The key of terminal `s` ([`Project::terminal_key`]) when the terminal its block names has
@@ -54,8 +55,12 @@ impl<'a> Keys<'a> {
 
     /// The key of terminal `s` of the project.
     pub fn key(&self, s: &SymbolInst) -> String {
+        // A piece has the key of its terminal.
+        let terminal = if s.is_piece() { self.symbols().get(&s.function).copied().filter(|f| !f.is_placement() && f.tag == s.tag) } else { None };
+        let s = terminal.unwrap_or(s);
         let on_block = s.block != 0 && s.block != s.id && s.own_level().is_some();
-        let bottom = if on_block { self.symbols().get(&s.block).filter(|b| b.tag == s.tag) } else { None };
+        let unplaced = || self.prj.unplaced_functions().find(|b| b.id == s.block);
+        let bottom = if on_block { self.symbols().get(&s.block).copied().or_else(unplaced).filter(|b| b.tag == s.tag) } else { None };
         key(s, bottom.map(|b| b.label.as_str()))
     }
 

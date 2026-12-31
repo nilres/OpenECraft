@@ -1,11 +1,17 @@
 use openecraft_core::production::*;
 // uses of the module
-use openecraft_core::panel::EnclosureExt;
-use openecraft_core::geom::p;
-use openecraft_core::model::Project;
-use openecraft_core::panel::{Enclosure, Face, ItemKind, PanelItem, PanelRotation, Sheet};
-use openecraft_core::parts::{Cutout, Part, PlacedCutout};
-use openecraft_core::model::panel::{FerruleCode, Termination};
+use openecraft_core::panel::EnclosureExt;
+
+use openecraft_core::geom::p;
+
+use openecraft_core::model::Project;
+
+use openecraft_core::panel::{Enclosure, Face, ItemKind, PanelItem, PanelRotation, Sheet};
+
+use openecraft_core::parts::{Cutout, Part, PlacedCutout};
+
+use openecraft_core::model::panel::{FerruleCode, Termination};
+
 use openecraft_core::panel::collisions;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::sample::demo_project;
@@ -499,7 +505,7 @@ CUTOUT
 
 #[test]
 fn rounded_outlines_stay_inside_their_rectangle() {
-    let o = Opening { item: 1, center: p(0.0, 0.0), w: 40.0, h: 20.0, round: false, angle: 0.0, radius: 5.0 };
+    let o = Opening { item: 1, center: p(0.0, 0.0), w: 40.0, h: 20.0, round: false, shape: Default::default(), angle: 0.0, radius: 5.0, points: Vec::new() };
     let pts = o.outline();
     assert_eq!(pts.len(), 4 * 7);
     assert!(pts.iter().all(|q| q.x.abs() <= 20.0 + 1e-4 && q.y.abs() <= 10.0 + 1e-4));
@@ -739,6 +745,37 @@ fn a_ferrule_is_chosen_for_the_opening_it_goes_into() {
     assert!(prj.layout.terminations.is_empty(), "{:?}", prj.layout.terminations);
 }
 
+/// F06.15: a part tells how far a conductor is stripped for its clamp and how the clamp is tightened. A bare conductor is
+/// stripped as it says, a ferrule as long as it fits in; what is set by hand at the end wins, a default does not.
+#[test]
+fn a_clamp_says_how_far_a_conductor_is_stripped() {
+    use openecraft_core::production::{choose_termination, set_strip};
+    let mut prj = demo_project();
+    prj.layout.ferrules = false;
+    let w = Analysis::build(&prj).wiring.iter().find(|w| w.from.starts_with("-K1:")).unwrap().clone();
+    let mut p = openecraft_core::panel::part_by_number(&prj, &prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-K1").unwrap().part.clone()).unwrap().into_owned();
+    p.connection_points = openecraft_core::parts::default_connection_points(&p);
+    p.connection_points.iter_mut().for_each(|c| (c.strip, c.min_torque, c.max_torque) = (10.0, 0.8, 1.2));
+    prj.parts.retain(|x| x.number != p.number);
+    prj.parts.push(p);
+    let end = |prj: &openecraft_core::model::Project| Analysis::build(prj).ends.end(prj, &w.from, &w.to, "1.5 mm²").unwrap();
+    let ends = Analysis::build(&prj).ends;
+    assert_eq!((ends.clamp(&w.from).torque_text(), ends.clamp(&w.to).torque_text()), ("0.8 – 1.2".to_string(), String::new()));
+    assert_eq!((end(&prj).kind, end(&prj).strip), (Termination::Bare, 10.0));
+    assert_eq!(ends.end(&prj, &w.to, &w.from, "1.5 mm²").unwrap().strip, 8.0, "nothing is known of the other end");
+    // The project's own default says less about this clamp than its part.
+    prj.wire_defaults.ends.strip = 14.0;
+    assert_eq!(end(&prj).strip, 10.0);
+    prj.wire_defaults.ends.strip = 0.0;
+    // The ferrule that goes in as far.
+    choose_termination(&mut prj, &ends, &w.from, &w.to, Some(Termination::Ferrule));
+    assert_eq!((end(&prj).part(), end(&prj).strip), ("GEN.FER-1.5-10".to_string(), 10.0));
+    choose_termination(&mut prj, &ends, &w.from, &w.to, Some(Termination::Bare));
+    assert_eq!(end(&prj).strip, 10.0);
+    set_strip(&mut prj, &ends, &w.from, &w.to, 7.0).unwrap();
+    assert_eq!(end(&prj).strip, 7.0);
+}
+
 #[test]
 fn the_cutout_of_a_resized_accessory_follows_its_size() {
     let fan = |w, h| PanelItem { id: 1, kind: ItemKind::Accessory, part: "GEN.FAN-OUTLET-120".into(), face: Face::Door, x: 100.0, y: 100.0, w, h, ..Default::default() };
@@ -750,4 +787,137 @@ fn the_cutout_of_a_resized_accessory_follows_its_size() {
     assert_eq!(cutout(fan(204.0, 204.0)), (177.0, 177.0));
     let (w, h) = cutout(fan(250.0, 100.0));
     assert!((w - 177.0 * 250.0 / 204.0).abs() < 0.1 && (h - 177.0 * 100.0 / 204.0).abs() < 0.1, "{w} x {h}");
+}
+
+#[test]
+fn an_item_that_is_not_machined_leaves_the_program_but_keeps_its_screws() {
+    use openecraft_core::panel::fastening::fastening_material;
+    let part = Part { number: "BOX".into(), width: 80.0, height: 80.0, tech_data: "Mounting holes: M4: 5,5; 75,75".into(), ..Default::default() };
+    let device = |id: u64, x: f32| PanelItem { part: "BOX".into(), tag: format!("-T{id}"), ..item(id, ItemKind::Device, x, 100.0, 80.0, 80.0) };
+    let mut prj = Project::default();
+    prj.parts.push(part);
+    let items = vec![device(1, 100.0), device(2, 300.0), item(3, ItemKind::Cutout, 100.0, 300.0, 50.0, 50.0)];
+    prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items, ..Default::default() });
+    let made = |prj: &Project| {
+        let e = &prj.layout.enclosures[0];
+        (holes(e, &prj.parts).len(), openings(e, &prj.parts, Face::Plate).len())
+    };
+    let screws = fastening_material(&prj);
+    assert_eq!(made(&prj), (4, 1));
+    for i in [1, 2] {
+        prj.layout.enclosures[0].items[i].not_machined = true;
+    }
+    assert_eq!(made(&prj), (2, 0));
+    assert!(!screws.is_empty());
+    assert_eq!(fastening_material(&prj), screws);
+    let e = &prj.layout.enclosures[0];
+    assert_eq!(unsure(e, &prj.parts, Face::Plate), Unsure { assumed: vec![], left_out: vec![2, 3] });
+    assert!(!drilling(e, &prj.parts)[0].features.iter().any(|f| f.item != 1));
+}
+
+#[test]
+fn items_without_drilling_data_are_reported() {
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "BOX".into(), width: 80.0, height: 80.0, ..Default::default() });
+    let device = |id: u64, face: Face| PanelItem { part: "BOX".into(), tag: format!("-T{id}"), face, ..item(id, ItemKind::Device, 100.0 * id as f32, 100.0, 80.0, 80.0) };
+    // Screwed onto the plate, in the door, and one on a rail, which needs no hole.
+    let rail = PanelItem { d: 7.5, ..item(9, ItemKind::Rail, 50.0, 400.0, 400.0, 35.0) };
+    let mut clipped = device(3, Face::Plate);
+    clipped.seat_on(&rail);
+    prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items: vec![device(1, Face::Plate), device(2, Face::Door), rail, clipped], ..Default::default() });
+    let found: Vec<String> = openecraft_core::panel::drilling_problems(&prj).iter().map(|i| i.message()).collect();
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert!(found.iter().any(|m| m.ends_with("-T1")) && found.iter().any(|m| m.ends_with("-T2")), "{found:?}");
+    // The maker's holes, or drilled by hand: nothing is assumed any more.
+    prj.parts[0].tech_data = "Mounting holes: M4: 5,5; 75,75".into();
+    prj.layout.enclosures[0].items[1].not_machined = true;
+    assert!(openecraft_core::panel::drilling_problems(&prj).is_empty());
+}
+
+/// The opening of a cutout item has its shape, its turn and its corners.
+#[test]
+fn cutout_items_have_shapes() {
+    let cut = |shape, w, h, angle, radius| PanelItem { cutout: CutoutForm { shape, angle, radius }, ..item(1, ItemKind::Cutout, 100.0, 200.0, w, h) };
+    let text = |it: &PanelItem| item_opening(it).size_text();
+    assert_eq!(text(&cut(CutoutShape::Rect, 60.0, 40.0, 0.0, 0.0)), "60 x 40");
+    assert_eq!(text(&cut(CutoutShape::Rect, 60.0, 40.0, 30.0, 5.0)), "60 x 40 R5 30°");
+    // A quarter turn is a rectangle of the swapped size.
+    assert_eq!(text(&cut(CutoutShape::Rect, 60.0, 40.0, 90.0, 0.0)), "40 x 60");
+    assert_eq!(text(&cut(CutoutShape::Slot, 60.0, 20.0, 0.0, 0.0)), "60 x 20 R10");
+    let (w, h) = CutoutShape::Hexagon.size(30.0);
+    let hexagon = cut(CutoutShape::Hexagon, w, h, 0.0, 0.0);
+    assert_eq!((text(&hexagon), text(&cut(CutoutShape::Octagon, 40.0, 40.0, 0.0, 0.0))), ("HEX 30".to_string(), "OCT 40".to_string()));
+    // All sides of the regular shapes are as long.
+    for it in [&hexagon, &cut(CutoutShape::Octagon, 40.0, 40.0, 15.0, 0.0)] {
+        let pts = item_opening(it).outline();
+        let sides: Vec<f32> = (0..pts.len()).map(|i| pts[i].dist(pts[(i + 1) % pts.len()])).collect();
+        assert!(sides.iter().all(|s| (s - sides[0]).abs() < 0.01), "{sides:?}");
+    }
+    let b = item_opening(&hexagon).bounds();
+    assert!((b.width() - w).abs() < 0.01 && (b.height() - 30.0).abs() < 0.01);
+
+    let refused = |it: &PanelItem| check_cutout(it).unwrap_err();
+    check_cutout(&hexagon).unwrap();
+    assert!(refused(&cut(CutoutShape::Rect, 60.0, 40.0, 0.0, 21.0)).contains("20 mm"));
+    assert!(refused(&cut(CutoutShape::Slot, 60.0, 40.0, 0.0, 5.0)).contains("rectangular"));
+    assert!(refused(&PanelItem { round: true, ..cut(CutoutShape::Rect, 40.0, 40.0, 10.0, 0.0) }).contains("round"));
+    assert!(check_cutout(&cut(CutoutShape::Rect, 60.0, 40.0, f32::NAN, 0.0)).is_err());
+}
+
+/// The shapes reach the drilling list, the DXF and the program of the machine.
+#[test]
+fn shapes_reach_the_nc_data_and_the_program() {
+    let mut prj = Project::default();
+    let (w, h) = CutoutShape::Hexagon.size(30.0);
+    let cut = |id, x, shape, w, h, angle| PanelItem { cutout: CutoutForm { shape, angle, radius: 0.0 }, ..item(id, ItemKind::Cutout, x, 300.0, w, h) };
+    let items = vec![cut(1, 100.0, CutoutShape::Hexagon, w, h, 0.0), cut(2, 200.0, CutoutShape::Octagon, 40.0, 40.0, 0.0), cut(3, 300.0, CutoutShape::Slot, 60.0, 20.0, 45.0)];
+    prj.layout.enclosures.push(Enclosure { items, ..Default::default() });
+    let csv = nc_csv(&prj, 0, Face::Plate);
+    assert!(csv.contains(";Cutout hexagonal;") && csv.contains(";Cutout octagonal;") && csv.contains(";45.0;10.0"), "{csv}");
+    let dxf = nc_dxf(&prj, 0, Face::Plate);
+    // The outline of the plate, 6 + 8 corners and the slot, whose ends are arcs.
+    assert_eq!(dxf.matches("0\nVERTEX\n").count(), 4 + 6 + 8 + 6);
+    let m = openecraft_core::manufacturing::machines::builtin().remove(0);
+    let plan = openecraft_core::manufacturing::strategy::plan(&prj, 0, Face::Plate, &m, &Default::default());
+    assert_eq!((plan.count("mill_contour"), plan.ops.len()), (3, 3), "{:?}", plan.problems);
+    let d = drilling(&prj.layout.enclosures[0], &prj.parts);
+    let sizes: Vec<String> = d[0].kinds.iter().map(|k| k.size()).collect();
+    assert_eq!(sizes, ["HEX 30", "OCT 40", "60 x 20 R10 45°"]);
+}
+
+/// A free outline reaches the NC data and the program, and one that cannot be cut is refused.
+#[test]
+fn a_free_outline_is_cut_along_its_corners() {
+    let corners = |v: &[(f32, f32)]| v.iter().map(|(x, y)| p(*x, *y)).collect::<Vec<_>>();
+    let cut = |v: &[(f32, f32)]| {
+        let mut it = item(1, ItemKind::Cutout, 100.0, 200.0, 40.0, 40.0);
+        it.set_cutout_outline(&corners(v));
+        it
+    };
+    // An L, y down; its middle stays where the cutout was.
+    let shape = cut(&[(0.0, 0.0), (80.0, 0.0), (80.0, 30.0), (30.0, 30.0), (30.0, 60.0), (0.0, 60.0)]);
+    check_cutout(&shape).unwrap();
+    assert_eq!((shape.w, shape.h, shape.center()), (80.0, 60.0, p(120.0, 220.0)));
+    let o = item_opening(&shape);
+    assert_eq!(o.size_text(), "OUTLINE 80 x 60");
+    for (x, y) in [(80.0, 190.0), (160.0, 190.0), (160.0, 220.0), (110.0, 220.0), (110.0, 250.0), (80.0, 250.0)] {
+        assert!(o.outline().iter().any(|q| q.dist(p(x, y)) < 1e-3), "{x} {y}: {:?}", o.outline());
+    }
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { items: vec![shape.clone()], ..Default::default() });
+    assert!(nc_csv(&prj, 0, Face::Plate).contains(";Cutout outline;"));
+    assert_eq!(nc_dxf(&prj, 0, Face::Plate).matches("0\nVERTEX\n").count(), 4 + 6);
+    let m = openecraft_core::manufacturing::machines::builtin().remove(0);
+    let plan = openecraft_core::manufacturing::strategy::plan(&prj, 0, Face::Plate, &m, &Default::default());
+    assert_eq!((plan.count("mill_contour"), plan.problems.len()), (1, 0), "{:?}", plan.problems);
+    let program = openecraft_core::manufacturing::post::program(&plan, &m);
+    assert_eq!(program.matches("\nG2 X").count(), 1, "{program}");
+    // A neck no tool gets through is left to the hand, and the plan says so.
+    prj.layout.enclosures[0].items = vec![cut(&[(0.0, 0.0), (30.0, 0.0), (30.0, 18.0), (60.0, 18.0), (60.0, 0.0), (90.0, 0.0), (90.0, 40.0), (60.0, 40.0), (60.0, 21.0), (30.0, 21.0), (30.0, 40.0), (0.0, 40.0)])];
+    let plan = openecraft_core::manufacturing::strategy::plan(&prj, 0, Face::Plate, &m, &Default::default());
+    assert_eq!((plan.count("manual"), plan.problems.len()), (1, 1), "{:?}", plan.problems);
+
+    for bad in [&[(0.0, 0.0), (10.0, 0.0)][..], &[(0.0, 0.0), (10.0, 0.0), (20.0, 0.0)], &[(0.0, 0.0), (20.0, 20.0), (20.0, 0.0), (0.0, 20.0)], &[(0.0, 0.0), (40.0, 0.0), (40.0, 20.0), (20.0, 0.0), (0.0, 20.0)]] {
+        assert!(check_cutout(&cut(bad)).is_err(), "{bad:?}");
+    }
 }

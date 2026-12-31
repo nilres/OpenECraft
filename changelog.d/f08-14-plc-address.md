@@ -1,0 +1,1 @@
+- **PLC address behind a terminal or plug pin:** the terminal diagram and the plug diagram have a column *PLC address* with the addresses of the PLC points a terminal or pin leads to, also through further terminals, jumpers and plugs. A report form shows it by naming the column; report definitions over terminals and plug pins have it as `plc_address`.

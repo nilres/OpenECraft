@@ -9,8 +9,9 @@ use openecraft_core::device_boxes;
 use openecraft_core::model::{ConnectionEnd, PinLabel};
 use openecraft_core::netlist::{pin_designation, PinRef};
 use openecraft_core::parts::PartsDb;
+use openecraft_core::structure::schemes::DeviceKind;
 use openecraft_core::symbols::{Anchor, Func};
-use openecraft_core::{ops, placements, potentials, properties, structure, wirenum};
+use openecraft_core::{ops, placements, potentials, properties, wirenum};
 use openecraft_ui::ui_kit;
 use openecraft_ui::row_menu::{self, Offered};
 use super::remote_ui::PageLimits;
@@ -33,6 +34,8 @@ pub struct PropertiesState<'a> {
     pub session: &'a mut Session,
     pub plugins: &'a Plugins,
     pub parts_db: &'a PartsDb,
+    /// Has the macros of the boxes the project does not keep.
+    pub macro_lib: &'a openecraft_core::macros::MacroLibrary,
     pub editor: &'a mut Editor,
     /// The tab of a symbol's properties shown.
     pub tab: &'a mut PropTab,
@@ -73,6 +76,10 @@ pub struct PropertiesOut {
     pub rename_cable: Option<u64>,
     /// The dialog to rename a device opens with the new tag.
     pub rename_device: Option<(String, String)>,
+    /// The dialog with the parts of the tag of the symbol with the id opens.
+    pub tag_parts: Option<u64>,
+    /// The dialog to choose the device of the symbol with the id opens.
+    pub choose_device: Option<u64>,
     /// The picker of Replace symbol opens.
     pub replace_symbol: Option<super::replace_symbol::Picker>,
     /// The device is shown in the panel layout.
@@ -142,6 +149,14 @@ pub fn wire_labels_ui(ui: &mut egui::Ui, labels: &mut Vec<openecraft_core::model
         if let Some(index) = remove {labels.remove(index);}
         if ui.button(tr("Add row")).clicked() {labels.push(WireLabel::default());}
     });
+}
+
+/// The button behind the field of a wire number: the next one no connection has.
+pub fn next_number_button(ui: &mut egui::Ui, prj: &Project, open: &openecraft_core::netlist::Netlist, number: &mut String) {
+    let tip = tr("Next free number: the last digits counted on; for an empty field the first free one of the wire numbering");
+    if icons::button(ui, Icon::Next, tip).clicked() {
+        *number = wirenum::next_free(prj, open, number);
+    }
 }
 
 /// The tabs of a symbol's properties.
@@ -237,7 +252,16 @@ pub fn pin_column_widths(texts: &[f32], padding: f32, cap: f32) -> Vec<f32> {
 /// open edits and named steps (`steps::apply`).
 pub fn properties_pane(mut st: PropertiesState<'_>, idx: &Index, ui: &mut egui::Ui) -> PropertiesOut {
     let mut edits = Edits::default();
+    // Of a selected group the properties of one object are shown; the group stays selected.
+    let object = st.editor.object(&st.session.prj, st.session.page);
+    let group = (object != st.editor.selection).then(|| std::mem::replace(&mut st.editor.selection, object.clone()));
+    if let Some(group) = &group {
+        ui.weak(tr_fmt!("One object of the selected group of {} objects", group.len()));
+    }
     st.properties_draw(ui, idx, &mut edits);
+    if let Some(group) = group.filter(|_| st.editor.selection == object) {
+        st.editor.selection = group;
+    }
     let changed_macro = edits.steps.iter().find_map(|s| if let Step::MacroValues { macro_box, .. } = s { Some(*macro_box) } else { None });
     let done = steps::apply(st.session, st.plugins, st.parts_db, edits);
     if let Some(id) = changed_macro.filter(|_| !st.editor.selection.is_empty()) {
@@ -267,6 +291,46 @@ impl PropertiesState<'_> {
         }
     }
 
+    /// The properties the devices and the functions of the symbols `shown` share.
+    fn shared_properties(&mut self, ui: &mut egui::Ui, pi: usize, shown: &std::collections::BTreeSet<u64>, out: &mut Edits) {
+        let prj = &self.session.prj;
+        let symbols: Vec<&SymbolInst> = prj.pages[pi].symbols.iter().filter(|s| shown.contains(&s.id)).collect();
+        if symbols.len() < 2 {
+            return;
+        }
+        let held = symbols.iter().find_map(|s| function_held(prj, &self.limits, pi, s));
+        let mut tags: Vec<&str> = symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
+        tags.sort_unstable();
+        tags.dedup();
+        let devices = tags.into_iter().map(|t| properties::Object::Device(t.into())).collect::<Vec<_>>();
+        let mut ids: Vec<u64> = symbols.iter().filter_map(|s| prj.function_id(s.id).ok()).collect();
+        ids.sort_unstable();
+        ids.dedup();
+        let functions = ids.into_iter().map(properties::Object::Function).collect::<Vec<_>>();
+        let grids = &mut *self.grids;
+        let sets = [
+            (tr_fmt!("Properties of {} devices", devices.len()), devices, &mut grids.device_grid, "shared_devices"),
+            (tr_fmt!("Properties of {} functions", functions.len()), functions, &mut grids.function_grid, "shared_functions"),
+        ];
+        for (title, objects, grid, id) in sets {
+            if objects.len() < 2 {
+                continue;
+            }
+            ui.add_space(6.0);
+            ui_kit::card(ui, |ui| {
+                ui_kit::card_header(ui, &title);
+                if let Some(reason) = &held {
+                    ui.weak(reason);
+                }
+                ui.add_enabled_ui(held.is_none(), |ui| {
+                    if let Some((key, value)) = properties_ui::shared_grid(ui, prj, prj.generation(), &objects, grid, id) {
+                        out.steps.push(Step::Shared { objects: objects.iter().map(object_key).collect(), key, value });
+                    }
+                });
+            });
+        }
+    }
+
     #[allow(clippy::too_many_lines)]
     fn properties_draw(&mut self, ui: &mut egui::Ui, idx: &Index, out: &mut Edits) {
         // The pane's tab and the window are titled Properties already.
@@ -284,15 +348,14 @@ impl PropertiesState<'_> {
                 ui.disable();
             }
         }
-        if let Some((b, m)) = super::macro_values_ui::placed_macro(&self.session.prj, pi, &self.editor.selection) {
-            if let Some(values) = super::macro_values_ui::values_card(ui, &self.session.prj, b, m) {
-                out.steps.push(Step::MacroValues { macro_box: b.id, values });
+        if let Some((b, m)) = super::macro_values_ui::placed_macro(&self.session.prj, self.macro_lib, pi, &self.editor.selection) {
+            if let Some(values) = super::macro_values_ui::values_card(ui, &self.session.prj, self.session.prj.generation(), b, m) {
+                out.steps.push(Step::MacroValues { macro_box: b.id, values, library: super::macro_values_ui::to_hand(&self.session.prj, b, m) });
             }
-            ui.add_space(6.0);
         }
         if sel.is_empty() {
             let pg = &self.session.prj.pages[pi];
-            let page_name = structure::page_full_name(pg);
+            let page_name = self.session.prj.page_full_name(pg);
             let page_kind = pg.kind.label();
             let mut description = pg.description.clone();
             let mut open_page_props = false;
@@ -323,6 +386,9 @@ impl PropertiesState<'_> {
                 ui.add_space(6.0);
             }
             ui.weak(self.editor.hint());
+            if let Some(variant) = self.editor.variant_hint(&self.session.prj) {
+                ui.label(variant);
+            }
             return;
         }
         if sel.len() > 1 {
@@ -369,6 +435,8 @@ impl PropertiesState<'_> {
                     self.interruption_texts(ui, pi, &interruptions);
                 });
             }
+            // Last: the table is long.
+            self.shared_properties(ui, pi, &shown, out);
             return;
         }
         let id = sel[0];
@@ -581,7 +649,7 @@ impl PropertiesState<'_> {
             };
             return;
         };
-        let name = structure::page_full_name(&self.session.prj.pages[page]);
+        let name = self.session.prj.page_full_name(&self.session.prj.pages[page]);
         if ui.link(tr_fmt!("Further placement of the function on page {}", name)).on_hover_text(tr("Its label, function text and properties are those of the function; editing them here changes the function.")).clicked() {
             self.asked.jump = Some((page, function));
         }
@@ -595,7 +663,10 @@ impl PropertiesState<'_> {
             return;
         };
         let page = &self.session.prj.pages[pi];
-        let here = openecraft_core::structure::scope(page, s.pos);
+        // What names a device here: the aspects its scheme leaves in the tag.
+        let prj = &self.session.prj;
+        let kind = if prj.structures.device_schemes.is_empty() { DeviceKind::General } else { prj.device_kind(&s.tag) };
+        let here = prj.naming_scope(kind, page, s.pos);
         let sym_icon = if device_boxes::is_box(&s) {
             Icon::DeviceBox
         } else {
@@ -679,6 +750,7 @@ impl PropertiesState<'_> {
                 (a.format(&v), from)
             })
             .collect();
+        let mut tag_typed: Option<String> = None;
         let mut tag_note: Option<(String, bool)> = None;
         // A device box takes its connection points to another device.
         let box_points = if device_boxes::is_box(&s) { device_boxes::points_of(&self.session.prj, &self.session.prj.pages[pi], s.id) } else { Vec::new() };
@@ -721,11 +793,15 @@ impl PropertiesState<'_> {
                                     let esc = ui.input(|i| i.key_pressed(egui::Key::Escape));
                                     let (tag, designation) = entered(&typed);
                                     if let TagEdit::Move(tag) = typed_tag_edit(&notation, &tag, &edited.tag, &here, esc) {
-                                        edited.set_tag(tag);
+                                        let prj = &self.session.prj;
+                                        edited.set_tag(prj.entered_tag(&openecraft_core::structure::scope(&prj.pages[pi], s.pos), kind, &tag));
                                     }
                                     if !esc && !designation.is_empty() && edited.pins.len() == 1 {
                                         edited.pins[0] = designation;
                                     }
+                                }
+                                if let (true, TagEdit::Move(tag)) = (r.has_focus(), typed_tag_edit(&notation, &entered(&typed).0, &edited.tag, &here, false)) {
+                                    tag_typed = Some(tag);
                                 }
                                 tag_note = if r.has_focus() { tag_note_of(&notation, &entered(&typed).0, &edited.tag, &here, idx) } else { None };
                                 if r.has_focus() {
@@ -733,22 +809,17 @@ impl PropertiesState<'_> {
                                 } else {
                                     ui.data_mut(|d| d.remove::<String>(key));
                                 }
+                                let known = self.plugins.command("change_tag_parts").is_some();
+                                // The tag of a cable symbol is the cable's.
+                                let button = |ui: &mut egui::Ui| ui.add_enabled_ui(known, |ui| icons::button(ui, Icon::Table, tr("Parts of the tag…"))).inner;
+                                // An icon: a text would push the list beside it out of a panel of the default width.
+                                if !s.is_cable_symbol() && button(ui).on_hover_text(tr("The structure identifiers, letters and counters of the tag, each in a field of its own")).on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
+                                    self.asked.tag_parts = Some(s.id);
+                                }
                                 // Assign to an existing device (e.g. contact → coil)
-                                egui::ComboBox::from_id_salt("assign").selected_text("…").width(30.0).show_ui(ui, |ui| {
-                                    for tag in idx.sorted_tags() {
-                                        let dev = &idx.devices[tag];
-                                        let fits = match def.func {
-                                            Func::Aux(_) => !dev.mains.is_empty(),
-                                            Func::Terminal | Func::Plc | Func::Plug(_) => !dev.others.is_empty(),
-                                            _ => true,
-                                        };
-                                        if fits && ui.selectable_label(*tag == edited.tag, notation.show(tag)).clicked() {
-                                            edited.set_tag(tag.clone());
-                                        }
-                                    }
-                                })
-                                .response
-                                .on_hover_text(tr("Assign to existing device"));
+                                if ui.button("…").on_hover_text(tr("Assign to existing device")).clicked() {
+                                    self.asked.choose_device = Some(s.id);
+                                }
                             });
                         });
                         ui.end_row();
@@ -758,6 +829,24 @@ impl PropertiesState<'_> {
                                 ui.colored_label(crate::style::error(), text);
                             } else {
                                 ui.weak(text);
+                            }
+                            ui.end_row();
+                        }
+                        // The syntax rules of the project, part by part: the typed tag is taken all the same.
+                        let faults = openecraft_core::tag_syntax::Rules::of(&self.session.prj).faults(tag_typed.as_deref().unwrap_or(&edited.tag));
+                        for fault in faults {
+                            ui.label("");
+                            ui.colored_label(crate::style::warning(), fault.reason);
+                            ui.end_row();
+                        }
+                        if (ops::search_direction(&self.session.prj, pi).is_some() || ops::SearchMode::of(&self.session.prj, &s) == ops::SearchMode::BoxesOnly) && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
+                            ui.label("");
+                            if openecraft_core::adoption::finds_none(&self.session.prj, pi, &s) {
+                                ui.colored_label(crate::style::warning(), tr("No neighbour to adopt the tag from; it keeps the one it had"));
+                            } else if s.adopted {
+                                ui.weak(tr("Adopted from the neighbour")).on_hover_text(tr("The tag of the nearest function in the search direction; moved, it adopts again. A typed tag is its own and stays."));
+                            } else if ui.small_button(tr("Adopt tag")).on_hover_text(tr("Takes the tag of the nearest function in the search direction, now and whenever it is moved")).clicked() {
+                                out.steps.push(Step::AdoptTag { symbol: s.id });
                             }
                             ui.end_row();
                         }
@@ -779,6 +868,7 @@ impl PropertiesState<'_> {
                         Func::Plug(_) => Some(tr("Pin")),
                         Func::Plc => Some(tr("Address")),
                         Func::Potential => Some(tr("Potential name")),
+                        Func::Interruption if s.bundle().is_some() => Some(tr("Number in the bundle")),
                         Func::Interruption => Some(tr("Name")),
                         _ => None,
                     };
@@ -789,7 +879,18 @@ impl PropertiesState<'_> {
                                 // The key of the terminal (`3`, `3@2`); one with `@` waits for Enter.
                                 typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.terminal_key(self.session.prj.function_of(&s)), 120.0);
                             } else {
-                                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut edited.label, 120.0)).on_disabled_hover_text(&why);
+                                ui.horizontal(|ui| {
+                                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut edited.label, 120.0)).on_disabled_hover_text(&why);
+                                    if intr {
+                                        ui.menu_button(tr("Names"), |ui| {
+                                            if let Some(name) = super::drawing_ui::interruption_names(ui, &self.session.prj, idx) {
+                                                edited.label = name;
+                                            }
+                                        })
+                                        .response
+                                        .on_hover_text(tr("The names of the interruption points of the project, those without a counterpart first"));
+                                    }
+                                });
                             }
                         });
                         ui.end_row();
@@ -819,6 +920,22 @@ impl PropertiesState<'_> {
                         out.steps.push(Step::FunctionDefinition { symbol: s.id, key });
                     }
                     ui.end_row();
+                    if openecraft_core::functions::primary_partner(&self.session.prj, &s, 0).is_some() {
+                        ui.label(tr("Primary"));
+                        let mut passes = self.session.prj.function_of(&s).conductor_passes();
+                        let hint = tr("The conductor runs through the current transformer in one piece: the connection goes from the device before it to the device behind it, and no wire ends at P1 and P2");
+                        if ui.add_enabled(can_assign, egui::Checkbox::new(&mut passes, tr("The conductor passes through"))).on_hover_text(hint).changed() {
+                            let values = serde_json::json!({ openecraft_core::functions::CONDUCTOR_PASSES: if passes { "true" } else { "" } });
+                            out.steps.push(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) });
+                        }
+                        ui.end_row();
+                    }
+                    if let Some(step) = bundle_field(ui, &s, held.is_none()) {
+                        out.steps.push(step);
+                    }
+                    if let Some(step) = continuous_points(ui, &self.session.prj, &s, &def, can_assign) {
+                        out.steps.push(step);
+                    }
                     if def.show_pin_labels {
                         ui.label(tr("Connection points"));
                         // Fixed rows of four: a wrapping row in a grid cell would overlap the
@@ -902,6 +1019,13 @@ impl PropertiesState<'_> {
                     self.device_box_fields(ui, pi, &edited, box_points.len(), out);
                 } else if def.func == Func::Connection {
                     self.device_point_fields(ui, pi, &mut edited, out);
+                } else if def.func == Func::Potential && edited.label == s.label {
+                    ui_kit::hairline(ui);
+                    match potentials_ui::definition_at_symbol(ui, &self.session.prj, &s.label) {
+                        Some(potentials_ui::AtSymbol::Define(name)) => out.steps.push(Step::Command { name: "set_potential", args: serde_json::json!({ "name": name }) }),
+                        Some(potentials_ui::AtSymbol::Change(before, after)) => out.opens.push(Open::Potential { before, after }),
+                        None => {}
+                    }
                 }
             });
         }
@@ -1184,7 +1308,8 @@ impl PropertiesState<'_> {
                     for i in 0..def.pins.len() {
                         let pin = PinRef { page: pi, sym: si, pin: i };
                         ui.label(RichText::new(pin_designation(&self.session.prj, pin)).monospace());
-                        let net = self.session.analysis.netlist.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, &self.session.analysis.netlist, n));
+                        let nets = self.session.analysis.drawn(&self.session.prj);
+                        let net = nets.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, nets, n));
                         let unconnected = self.session.analysis.netlist.unconnected.iter().any(|&(_, id, p)| id == s.id && p == i);
                         if unconnected {
                             ui.label(RichText::new(tr("open")).color(crate::style::lock()));
@@ -1203,6 +1328,7 @@ impl PropertiesState<'_> {
                 }
                 if intr {
                     self.interruption_texts(ui, pi, &[si]);
+                    self.interruption_order(ui, idx, pi, s.id);
                 }
             });
         }
@@ -1211,7 +1337,7 @@ impl PropertiesState<'_> {
     /// The wire `wi` of page `pi` with the id `id`: its potential, its fields and the harnesses of its connections.
     #[allow(clippy::too_many_lines)]
     pub fn wire_properties(&mut self, ui: &mut egui::Ui, pi: usize, wi: usize, id: u64, out: &mut Edits) {
-        let nl = &self.session.analysis.netlist;
+        let nl = self.session.analysis.drawn(&self.session.prj);
         if let Some(&n) = nl.wire_net.get(&id) {
             let net = &nl.nets[n];
             ui_kit::card(ui, |ui| {
@@ -1278,8 +1404,10 @@ impl PropertiesState<'_> {
             egui::Grid::new("wprops1").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 ui.label(tr("Wire number"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
+                    let r = ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
                         .on_hover_text(tr("Applies to all wires of this connection; automatic numbering keeps manual numbers"));
+                    next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut number);
+                    super::carry_over::follow(ui, id, &number_now, &number, &r);
                     if manual {
                         ui.weak(tr("manual"));
                     }
@@ -1365,11 +1493,26 @@ impl PropertiesState<'_> {
         if !w_after.same(&w_before) {
             out.opens.push(Open::Wire { page: page_id, wire: id, before: Box::new(w_before), after: Box::new(w_after) });
         }
+        if let Some((name, args)) = super::carry_over::offer(ui, self.session, id, &number_now) {
+            out.steps.push(Step::Command { name, args });
+        }
         if number != number_now {
             if let Some(net) = &numbered {
                 let wires = net.wires.iter().filter_map(|&(page, wire)| self.session.prj.pages.get(page).map(|_| (PageRef::of(&self.session.prj, page), wire))).collect();
                 out.opens.push(Open::WireNumber { wires, number: number.trim().to_string() });
             }
+        }
+        if let Some(connection) = super::drawing_ui::existing_connection(ui, self.session, id) {
+            let (page, line, t) = openecraft_core::conndef::data_place(&self.session.prj, &self.session.analysis.open, self.session.page, id);
+            let args = serde_json::json!({ "connection": connection, "page": self.session.prj.pages[page].name, "line": line, "t": t });
+            out.steps.push(Step::Command { name: "place_connection", args });
+        }
+        if let Some((name, args)) = super::drawing_ui::wiring_order(ui, self.session, id) {
+            out.steps.push(Step::Command { name, args });
+        }
+        for change in super::drawing_ui::wire_ends(ui, self.session, id) {
+            let (name, args) = change.as_command();
+            out.steps.push(Step::Command { name, args });
         }
         if !conns.is_empty() {
             ui.add_space(6.0);
@@ -1445,6 +1588,15 @@ pub fn function_held(prj: &Project, limits: &PageLimits<'_>, page: usize, s: &Sy
 }
 
 /// The open edits for what the user did in a property grid.
+/// The object as the commands name it.
+fn object_key(object: &properties::Object) -> String {
+    match object {
+        properties::Object::Device(tag) => format!("device:{tag}"),
+        properties::Object::Function(id) => format!("function:{id}"),
+        _ => String::new(),
+    }
+}
+
 fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) -> Vec<Open> {
     edits
         .into_iter()
@@ -1540,6 +1692,50 @@ fn function_name(prj: &Project, s: &SymbolInst) -> String {
     let f = prj.function_of(s);
     let pins = if s.pins.iter().all(String::is_empty) { &f.pins } else { &s.pins };
     if f.label.is_empty() { pins.join("-") } else { f.label.clone() }
+}
+
+/// The name of the bundle of a bundle connection point, taken on Enter.
+fn bundle_field(ui: &mut egui::Ui, s: &SymbolInst, can_change: bool) -> Option<Step> {
+    let bundle = s.bundle()?;
+    ui.label(tr("Bundle")).on_hover_text(tr("The point is connected with the one of the same number in this bundle, on any page"));
+    let typed = ui.add_enabled_ui(can_change, |ui| super::engineering::number_field(ui, egui::Id::unique("bundle_name"), s.id, bundle, 120.0)).inner;
+    ui.end_row();
+    let values = serde_json::json!({ openecraft_core::functions::CONNECTION_SCOPE: typed?.trim() });
+    Some(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) })
+}
+
+/// The choice which connection points of the splice `s` a conductor runs through uncut: none, one pair, or two of a splice of
+/// four connections.
+fn continuous_points(ui: &mut egui::Ui, prj: &Project, s: &SymbolInst, def: &openecraft_core::symbols::SymbolDef, can_assign: bool) -> Option<Step> {
+    if s.func(def) != Func::Splice {
+        return None;
+    }
+    let n = s.pins.len().min(def.pins.len());
+    let pairs: Vec<(usize, usize)> = (0..n).flat_map(|a| (a + 1..n).map(move |b| (a, b))).collect();
+    let name = |(a, b): (usize, usize)| format!("{}:{}", s.pins[a], s.pins[b]);
+    let apart = |x: (usize, usize), y: (usize, usize)| x < y && [x.0, x.1].iter().all(|p| ![y.0, y.1].contains(p));
+    let two = pairs.iter().flat_map(|x| pairs.iter().filter(|y| apart(*x, **y)).map(|y| vec![*x, *y]));
+    let choices: Vec<Vec<(usize, usize)>> = pairs.iter().map(|p| vec![*p]).chain(two).collect();
+    let text = |c: &[(usize, usize)]| c.iter().map(|p| name(*p)).collect::<Vec<_>>().join(" ");
+    let now = prj.function_of(s).passages(def);
+    let shown = if now.is_empty() { tr("None: every wire ends here").to_string() } else { text(&now) };
+    ui.label(tr("Continuous connections"));
+    let mut chosen = None;
+    ui.add_enabled_ui(can_assign, |ui| {
+        egui::ComboBox::from_id_salt("continuous_points").selected_text(shown).show_ui(ui, |ui| {
+            if ui.selectable_label(now.is_empty(), tr("None: every wire ends here")).clicked() {
+                chosen = Some(String::new());
+            }
+            for c in &choices {
+                if ui.selectable_label(now == *c, text(c)).clicked() {
+                    chosen = Some(text(c));
+                }
+            }
+        }).response.on_hover_text(tr("The conductor between these connection points runs through the splice uncut and is one connection"));
+    });
+    ui.end_row();
+    let values = serde_json::json!({ openecraft_core::functions::CONTINUOUS_POINTS: chosen? });
+    Some(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) })
 }
 
 #[cfg(test)]

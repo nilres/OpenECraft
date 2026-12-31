@@ -4,7 +4,6 @@
 
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::Project;
-use openecraft_core::structure::page_full_name;
 
 /// Errors and warnings named, at most.
 const ISSUES: usize = 8;
@@ -16,7 +15,7 @@ pub fn context(prj: &Project, page: Option<usize>, selection: &[u64], issues: Op
     let pg = page.and_then(|p| prj.pages.get(p));
     if let Some(pg) = pg {
         let desc = if pg.description.trim().is_empty() { String::new() } else { format!(" (\"{}\")", pg.description.trim()) };
-        out.push(format!("The editor shows page {}{desc}.", page_full_name(pg)));
+        out.push(format!("The editor shows page {}{desc}.", prj.page_full_name(pg)));
     }
     if let (Some(pg), false) = (pg, selection.is_empty()) {
         let named: Vec<String> = pg.symbols.iter().filter(|s| selection.contains(&s.id)).map(|s| if s.tag.is_empty() { format!("{} (id {})", s.sym, s.id) } else { format!("{} {} (id {})", s.tag, s.sym, s.id) }).collect();
@@ -38,7 +37,7 @@ pub fn context(prj: &Project, page: Option<usize>, selection: &[u64], issues: Op
             text += " These are the messages of an earlier state: the project changed since it was last checked.";
         }
         for i in open.iter().take(ISSUES) {
-            let place = i.target.and_then(|(p, _)| prj.pages.get(p)).map(|p| format!(" (page {})", page_full_name(p))).unwrap_or_default();
+            let place = i.target.and_then(|(p, _)| prj.pages.get(p)).map(|p| format!(" (page {})", prj.page_full_name(p))).unwrap_or_default();
             text += &format!("\n- {}: {}{place}", i.severity.key(), i.message());
         }
         if open.len() > ISSUES {

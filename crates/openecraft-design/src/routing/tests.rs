@@ -31,6 +31,32 @@ fn the_wires_of_a_replaced_symbol_stay_square() {
     check(&prj, &[104.0, 116.0, 164.0, 176.0]);
 }
 
+/// The conductor through a current transformer: its connection points lie beside it, its graphics on it. The editor stops
+/// there, a page of a program that connects through symbols does not; a connection point on the way ends it in both.
+#[test]
+fn connections_run_through_symbols_only_where_asked() {
+    let user = |key: &str, pins: &[(f32, f32, u8)], half: f32| UserSymbol {
+        key: key.into(),
+        pins: pins.iter().map(|(x, y, _)| UserPin { pos: p(*x, *y), label: "1".into(), ..Default::default() }).collect(),
+        pin_directions: pins.iter().enumerate().map(|(i, q)| (i, q.2)).collect(),
+        prims: vec![crate::symbols::Prim::Line { a: p(-half, -half), b: p(half, half), dashed: Default::default(), color: None, width: 0.0 }],
+        ..Default::default()
+    };
+    let mut start = Project::default();
+    start.symbols.extend([user("user:up", &[(0.0, 0.0, 1)], 1.0), user("user:down", &[(0.0, 0.0, 4)], 1.0), user("user:beside", &[(8.0, 0.0, 2)], 4.0)]);
+    for (id, sym, y) in [(1, "user:down", 40.0), (2, "user:beside", 80.0), (3, "user:up", 120.0)] {
+        start.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), pos: p(100.0, y), pins: vec!["1".into()], ..Default::default() });
+    }
+    start.fix_next_id();
+    let ids: BTreeSet<u64> = [1, 2, 3].into();
+    let mut prj = start.clone();
+    assert!(apply_autoconnect_to(&mut prj, 0, &ids, Some(&ids)).is_empty());
+    assert_eq!(connect_through_symbols(&mut prj, 0, &ids).len(), 1);
+    assert_eq!((prj.pages[0].wires[0].a, prj.pages[0].wires[0].b), (p(100.0, 40.0), p(100.0, 120.0)));
+    start.pages[0].symbols.push(SymbolInst { id: 4, sym: "user:beside".into(), pos: p(92.0, 60.0), pins: vec!["1".into()], ..Default::default() });
+    assert!(connect_through_symbols(&mut start, 0, &[1, 2, 3, 4].into()).is_empty(), "the point of the fourth lies on the way");
+}
+
 /// [`merge_collinear_where`] as it was: every wire compared with every other one.
 fn merge_by_pairs(symbols: &Symbols, page: &mut Page, pick: impl Fn(&Wire) -> bool) -> Vec<(u64, u64)> {
     let mut removed = Vec::new();

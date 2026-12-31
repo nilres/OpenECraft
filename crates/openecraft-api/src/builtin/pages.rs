@@ -9,9 +9,12 @@ use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::structure::{self, Aspect, Dt};
 use openecraft_core::numbering::{self, PageNumbering};
-use openecraft_core::{frame, ops, potentials, sections};
+use openecraft_core::model::structure::SubpageStyle;
+use openecraft_core::{frame, ops, potentials, sections, subpages};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
+
+pub mod adapt;
 
 pub struct Pages;
 
@@ -34,7 +37,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_pages",
         help: tr_const!("Lists the pages of the project"),
-        params: &[optional("work_area", Kind::Str, tr_const!("Only the pages of this work area (list_structure)"))],
+        params: &[optional("work_area", Kind::Str, tr_const!("Only the pages of this work area (list_structure)")), optional("working_section", Kind::Str, tr_const!("Only the pages of this working section (list_working_sections)"))],
         run: |c, a| list_pages(c.project(), a),
     },
     CtxSpec {
@@ -72,9 +75,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("interruption_text", Kind::Str, tr_const!("Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}")),
             optional("contact_image", Kind::Bool, tr_const!("Draw the contact image of coils and overload relays (default true)")),
             optional("contact_image_devices", Kind::Bool, tr_const!("Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)")),
-            optional_values("contact_image_place", tr_const!("Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)"), &ContactImagePlace::KEYS),
-            optional_values("contact_image_form", tr_const!("How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)"), &ContactImageForm::KEYS),
+            optional_values("contact_image_place", tr_const!("Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)"), &ContactImagePlace::PROJECT_KEYS),
+            optional_values("contact_image_form", tr_const!("How contact images are drawn: mirror (the contacts with their connection points, default), cross (the cross references below a normally open and a normally closed contact) or table (a ruled table with a column per kind of contact)"), &ContactImageForm::KEYS),
+            optional("parentheses", Kind::Bool, tr_const!("Cross references in parentheses: (/3.4) (default false)")),
+            optional("row_first", Kind::Bool, tr_const!("The row before the column where both are shown: /3.B.4 (default false)")),
+            optional("omit_same_page", Kind::Bool, tr_const!("A target on the same page is named by its place alone: .4 (default false)")),
+            optional("differing_aspects", Kind::Bool, tr_const!("Of the structure of another page only the aspects that differ: +CAB2/3.4 (default false)")),
+            optional("prefixes", Kind::Object, tr_const!("Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel, external}, external for the main project of a subproject; null or missing: the usual prefix")),
+            optional("no_references", Kind::Str, tr_const!("Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)")),
             optional("first_only", Kind::Bool, tr_const!("Show only the first cross reference to each representation type: the first main function, device box (default false)")),
+            optional("panel_layout", Kind::Bool, tr_const!("A main function refers to the places of its device on the mounting layout pages too (default false; their prefix: prefixes, panel)")),
+            optional("panel_legend", Kind::Bool, tr_const!("The legend of the mounting layout pages lists every device with the places of its main functions (default false)")),
+            optional("device_list", Kind::Bool, tr_const!("A main function refers to the rows of its device in the device lists too (default false; their prefix: prefixes, report)")),
+            optional("device_list_auxiliaries", Kind::Bool, tr_const!("With device_list: the auxiliary functions refer to them as well (default false)")),
         ],
         run: set_cross_references,
     },
@@ -112,6 +125,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow"),
         params: &[param("separator", Kind::Str, tr_const!(". (default), empty for none or another character such as -"))],
         run: set_section_separator,
+    },
+    CtxSpec {
+        name: "set_subpages",
+        help: tr_const!("Sets how sub-pages are named (3.a, 3.A, 3.1) or that the project has none; the sub-pages there are are renamed, their order stays"),
+        params: &[param("style", Kind::Str, tr_const!("lower_case, upper_case, numbers or none (no new sub-pages, the names of those there are stay)"))],
+        run: set_subpages,
+    },
+    CtxSpec {
+        name: "set_page_name_length",
+        help: tr_const!("Sets how many characters page names have at least in reports, cross references and title blocks, with zeros in front (3: page 7 is printed 007, 3.a stays); the pages keep their names"),
+        params: &[param("length", Kind::Int, tr_const!("0 (as they are, the default) to 9"))],
+        run: set_page_name_length,
+    },
+    CtxSpec {
+        name: "add_subpage",
+        help: tr_const!("Adds a schematic sub-page after a page and its sub-pages (3.a after 3), in the structure of the page"),
+        params: &[PAGE],
+        run: add_subpage,
     },
     CtxSpec {
         name: "set_page",
@@ -157,12 +188,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("dimension", Kind::Str, tr_const!("Model view: adds a dimension between two points of the model in mm: x1,y1,z1,x2,y2,z2; none: removes all dimensions")),
             optional("lineup", Kind::Bool, tr_const!("Model view: the whole line-up the enclosure is bayed in instead of the enclosure alone")),
             optional("mounting_face", Kind::Str, tr_const!("Mounting layout: the one face shown alone, larger and with the legend plates of its devices (plate, door, left, right, rear, roof or bottom); all: every face that carries items")),
+            optional("label_scheme", Kind::Str, tr_const!("Mounting layout: the label scheme its labels follow (list_panel_label_schemes); none: the drawing chooses the labels")),
         ],
         run: set_page,
     },
     CtxSpec {
         name: "set_model_view",
-        help: tr_const!("Changes, adds or removes a view of a model view page: direction, doors, overall dimensions and place on the page (all views at the scale of the page, set_page --scale)"),
+        help: tr_const!("Changes, adds or removes a view of a model view page: direction, doors, overall dimensions, what it shows, whether it is frozen and place on the page (all views at the scale of the page, set_page --scale)"),
         params: &[
             PAGE,
             optional("view", Kind::Int, tr_const!("Number of the view: 1 is the first one, with the section, the explosion and the hand dimensions; none: a new view")),
@@ -170,6 +202,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("doors", Kind::Bool, tr_const!("The doors shown closed (otherwise they are left out and the inside shows)")),
             optional("overall_dimensions", Kind::Bool, tr_const!("The overall width and height dimensioned (the depth in a top view; not in an isometric view)")),
             optional("at", Kind::Str, tr_const!("The middle of the view on the page in mm from the top left corner of the drawing area: x,y; auto: beside the other views")),
+            optional("only_face", Kind::Str, tr_const!("Shows only what is on this mounting surface (list_enclosures); all: every surface")),
+            optional("only_kinds", Kind::Str, tr_const!("Shows only items of these kinds, comma separated: device, rail, duct, busbar, accessory, mounting_plate; all: every kind")),
+            optional("only_items", Kind::Ids, tr_const!("Shows only these items with what is mounted on them; an empty list: every item")),
+            optional("with_enclosure", Kind::Bool, tr_const!("Shows the enclosure itself too where the view shows only some items")),
+            optional("freeze", Kind::Bool, tr_const!("true: keeps the picture of the view as the layout is now, a view already frozen takes the present one; false: the view follows the layout again. What a frozen view shows cannot be changed")),
             optional("remove", Kind::Bool, tr_const!("Removes the view (not the first one)")),
         ],
         run: set_model_view,
@@ -197,6 +234,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("pages", Kind::Str, tr_const!("The pages to copy (names separated by commas)")),
             optional("after", Kind::Str, tr_const!("Inserts the copies after this page (default: after the last of the pages copied)")),
+            adapt::ASSIGNMENT, adapt::FUNCTION, adapt::INSTALLATION, adapt::LOCATION, adapt::OTHER, adapt::DOCUMENT,
+            adapt::ADAPT, adapt::TAGS, adapt::AUTOMATIC_NAMES, adapt::NUMBER,
         ],
         run: duplicate_pages,
     },
@@ -214,14 +253,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "renumber_pages",
-        help: tr_const!("Numbers the pages with a start value and step; released pages keep their name"),
+        help: tr_const!("Numbers the pages with a start value and step; released pages keep their name. Refused when a page would get a name another page of its designation has"),
         params: &[
             optional("start", Kind::Int, tr_const!("First page number (default 1)")),
             optional("step", Kind::Int, tr_const!("Counting step (default 1)")),
             optional("per_structure", Kind::Bool, tr_const!("Start again on every page whose designation (structure and document kind) differs from the page before")),
             optional("subpages", Kind::Bool, tr_const!("Pages with a suffix (3.a) stay sub-pages of the page before (default true)")),
+            optional("count_subpages", Kind::Bool, tr_const!("Count the sub-pages of every page from 1 again, as the project names them")),
+            optional("keep_interval", Kind::Bool, tr_const!("Keep the distances between the page numbers: the lowest gets the start number, the step does not count (1, 2, 3, 8 from 2: 2, 3, 4, 9)")),
+            optional("keep_text", Kind::Bool, tr_const!("Keep the text around the numbers (E12b becomes E5b); pages without a number keep their name")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the new names and the pages that would have the name of another one, change nothing")),
             optional("sections", Kind::Bool, tr_const!("Number the sections 1, 2, 3 … on every level first")),
             optional("pages", Kind::Str, tr_const!("Only these pages (names separated by commas)")),
+            optional("names", Kind::Object, tr_const!("Other names for single pages than the numbering gives: {\"page\": \"new name\"}; the pages after them are counted as without it")),
         ],
         run: renumber_pages,
     },
@@ -360,13 +404,46 @@ fn set_section_separator(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn set_subpages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let style = SubpageStyle::from_key(a.req("style").trim()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", a.req("style"))))?;
+    ctx.edit(|prj| {
+        let renamed = subpages::set_style(prj, style)?;
+        Ok(json!({ "style": style.key(), "renamed": renamed }))
+    })
+}
+
+fn set_page_name_length(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let length = a.value("length").and_then(Value::as_u64).filter(|n| *n <= 9).ok_or_else(|| crate::coded(crate::ErrorKind::OutOfRange, tr("The length is 0 to 9 characters").into()))?;
+    ctx.edit(|prj| {
+        prj.structures.page_name_length = length as u8;
+        Ok(json!({ "length": length }))
+    })
+}
+
+fn add_subpage(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let page = page_index(ctx.project(), a.req("page"))?;
+    subpages::allowed(ctx.project())?;
+    ctx.edit(|prj| {
+        let at = openecraft_core::ops::add_subpage(prj, page);
+        Ok(page_json(prj, &prj.pages[at]))
+    })
+}
+
 fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
     let area = match a.str("work_area") {
         Some(name) => Some(prj.structures.work_area(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No work area named {}", name)))?),
         None => None,
     };
-    let pages = prj.pages.iter().enumerate().filter(|(_, pg)| area.is_none_or(|w| w.shows_page(pg))).map(|(i, pg)| {
-        let mut v = page_json(pg);
+    let section = match a.str("working_section") {
+        Some(name) => {
+            let def = openecraft_core::working_sections::find(prj, name).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+            Some(openecraft_core::working_sections::members(prj, def)?.pages(prj))
+        }
+        None => None,
+    };
+    let shown = |i: usize, pg: &Page| area.is_none_or(|w| w.shows_page(pg)) && section.as_ref().is_none_or(|s| s.binary_search(&i).is_ok());
+    let pages = prj.pages.iter().enumerate().filter(|(i, pg)| shown(*i, pg)).map(|(i, pg)| {
+        let mut v = page_json(prj, pg);
         v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
         v["symbols"] = pg.symbols.len().into();
         v["wires"] = pg.wires.len().into();
@@ -381,7 +458,7 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
     let pg = &prj.pages[pi];
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let numbers = openecraft_core::wirenum::wire_numbers(prj, &open, Some(pi));
-    let mut v = page_json(pg);
+    let mut v = page_json(prj, pg);
     let symbols = prj.symbol_table();
     v["symbols"] = pg
         .symbols
@@ -425,6 +502,9 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
         .collect();
     v["texts"] = pg.texts.iter().map(|t| json!({ "id": t.id, "x": t.pos.x, "y": t.pos.y, "text": t.text, "size": t.size })).collect();
     v["shapes"] = serde_json::to_value(pg.graphics().shapes()).unwrap_or_default();
+    if !pg.groups.is_empty() {
+        v["groups"] = serde_json::to_value(&pg.groups).unwrap_or_default();
+    }
     if !pg.structure_boxes.is_empty() {
         v["structure_boxes"] = serde_json::to_value(&pg.structure_boxes).unwrap_or_default();
     }
@@ -542,6 +622,7 @@ fn model_of(prj: &Project, i: usize, a: &Args) -> Result<Option<ModelView>, Stri
             m.dimensions.push(HandDim { a: [v[0], v[1], v[2]], b: [v[3], v[4], v[5]] });
         }
     }
+    openecraft_core::modelview::check_frozen(&prj.pages[i].model, &m)?;
     Ok(Some(m))
 }
 
@@ -568,7 +649,7 @@ fn set_model_view(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
     } else {
         let mut v = match m.places().get(n - 1) {
-            Some(v) => *v,
+            Some(v) => v.clone(),
             None => ViewPlace { dir: view_dir(a.str("dir").ok_or_else(|| tr("A new view needs its direction (dir)").to_string())?)?, ..ViewPlace::default() },
         };
         if let Some(t) = a.str("dir") {
@@ -592,15 +673,56 @@ fn set_model_view(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 }
             };
         }
+        view_content(ctx.project(), i, a, &mut v.content)?;
+        let freeze = a.value("freeze").and_then(Value::as_bool);
+        if freeze.is_some() {
+            v.frozen = None;
+        }
         if n > count {
             m.views.push(v);
         } else {
             m.set_place(n - 1, v);
         }
+        if freeze == Some(true) {
+            let mut page = ctx.project().pages[i].clone();
+            page.model = m.clone();
+            let mut v = m.places().swap_remove(n - 1);
+            v.frozen = Some(openecraft_core::modelview::freeze(ctx.project(), &page, n - 1)?);
+            m.set_place(n - 1, v);
+        }
     }
+    openecraft_core::modelview::check_frozen(&ctx.project().pages[i].model, &m)?;
     let views = model_views_json(&m);
     ctx.set(id, PropRef::PageModel, Prop::Model(Box::new(m)))?;
     Ok(json!({ "page": ctx.project().pages[i].name, "views": views }))
+}
+
+/// What a view shows, as far as the arguments say it.
+fn view_content(prj: &Project, page: usize, a: &Args, c: &mut openecraft_core::model::ViewContent) -> Result<(), String> {
+    use openecraft_core::panel::Face;
+    let all = |t: &str| matches!(t.trim().to_ascii_lowercase().as_str(), "" | "all");
+    if let Some(t) = a.str("only_face") {
+        c.face = match all(t) {
+            true => None,
+            false => Some(Face::from_key(&t.trim().to_ascii_lowercase()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown face: {}", t)))?),
+        };
+    }
+    if let Some(t) = a.str("only_kinds") {
+        let kind = |k: &str| super::common::VIEW_KINDS.iter().find(|(key, _)| key.eq_ignore_ascii_case(k.trim())).map(|(_, kind)| *kind).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown kind of item: {}", k.trim())));
+        c.kinds = if all(t) { Vec::new() } else { t.split(',').map(kind).collect::<Result<_, _>>()? };
+    }
+    if a.value("only_items").is_some_and(|v| !v.is_null()) {
+        let ids = a.ids("only_items");
+        let shown = openecraft_core::modelview::enclosures(prj, &prj.pages[page]);
+        if let Some(id) = ids.iter().find(|id| !shown.iter().any(|e| e.items.iter().any(|x| x.id == **id))) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item with id {} in the enclosure", id)));
+        }
+        c.items = ids;
+    }
+    if let Some(on) = a.value("with_enclosure").and_then(Value::as_bool) {
+        c.enclosure = on;
+    }
+    Ok(())
 }
 
 fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -608,7 +730,7 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let id = ctx.project().pages[i].id;
     if let Some(name) = a.str("name") {
         let prj = ctx.project();
-        let name = structure::page_name::check(prj, Some(i), name, &structure::page_designation(&prj.pages[i]))?;
+        let name = structure::page_name::check(prj, Some(i), name, &prj.page_designation(&prj.pages[i]))?;
         ctx.set(id, PropRef::PageName, Prop::Text(name))?;
     }
     if let Some(d) = a.str("description") {
@@ -659,6 +781,17 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             },
         };
         ctx.set(id, PropRef::PageMountingFace, Prop::Text(key))?;
+    }
+    if let Some(name) = a.str("label_scheme").map(str::trim) {
+        if !matches!(ctx.project().pages[i].kind, PageKind::Mounting(_)) {
+            return Err(tr_fmt!("Page {} is no mounting layout", ctx.project().pages[i].name));
+        }
+        // A scheme can have the name none.
+        let known = ctx.project().library_panel_label_scheme(name).is_some();
+        if !known && !name.is_empty() && !name.eq_ignore_ascii_case("none") {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no label scheme {}", name)));
+        }
+        ctx.set(id, PropRef::PageLabelScheme, Prop::Text(if known { name.into() } else { String::new() }))?;
     }
     if let Some(plan) = plan_of(ctx.project(), i, a)? {
         ctx.set(id, PropRef::PagePlan, Prop::Plan(Box::new(plan)))?;
@@ -711,7 +844,7 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         (None, None) => {}
     }
     let prj = ctx.project();
-    let mut v = page_json(&prj.pages[i]);
+    let mut v = page_json(prj, &prj.pages[i]);
     v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
     Ok(v)
 }
@@ -740,8 +873,43 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.value("first_only").and_then(Value::as_bool) {
             x.first_only = v;
         }
+        if let Some(v) = a.value("panel_layout").and_then(Value::as_bool) {
+            x.panel_places = v;
+        }
+        if let Some(v) = a.value("panel_legend").and_then(Value::as_bool) {
+            x.panel_mains = v;
+        }
+        if let Some(v) = a.value("device_list").and_then(Value::as_bool) {
+            x.device_lists = v;
+        }
+        if let Some(v) = a.value("device_list_auxiliaries").and_then(Value::as_bool) {
+            x.device_lists_auxs = v;
+        }
+        for (name, field) in ReferenceFormat::FLAGS {
+            if let Some(on) = a.value(name).and_then(Value::as_bool) {
+                *field(&mut x.format) = on;
+            }
+        }
+        if let Some(prefixes) = a.value("prefixes").filter(|v| !v.is_null()) {
+            x.format.prefixes = settings_in(prefixes, "prefixes", &ReferenceFormat::CLASSES.map(|c| (c, Kind::Str)))?.iter().filter_map(|(k, v)| Some((k.clone(), v.as_str()?.to_string()))).collect();
+        }
+        if let Some(v) = a.str("no_references") {
+            let known = |key: &str| {
+                let key = key.trim();
+                openecraft_core::representation::referring_types().find(|t| t.key == key).map(|t| t.key.to_string()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown representation type: {}", key)))
+            };
+            let mut pairs = Vec::new();
+            for pair in v.split(',').map(str::trim).filter(|p| !p.is_empty()) {
+                let (from, to) = pair.split_once('>').ok_or_else(|| tr_fmt!("{} is no pair from>to of representation types", pair))?;
+                let pair = (known(from)?, known(to)?);
+                if !pairs.contains(&pair) {
+                    pairs.push(pair);
+                }
+            }
+            x.unreferred = pairs;
+        }
         if let Some(v) = a.str("contact_image_place") {
-            x.contact_image_place = ContactImagePlace::from_code(v.trim()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", v)))?;
+            x.contact_image_place = ContactImagePlace::from_code(v.trim()).filter(|p| ContactImagePlace::PROJECT.contains(p)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", v)))?;
         }
         if let Some(v) = a.str("contact_image_form") {
             x.contact_image_form = ContactImageForm::from_code(v.trim()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", v)))?;
@@ -776,25 +944,56 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             XrefPage::Full => "full",
             XrefPage::LocalInSection => "local",
         };
-        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": x.interruptions.code(), "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "first_only": x.first_only }))
+        let f = &x.format;
+        Ok(json!({ "parentheses": f.parentheses, "row_first": f.row_first, "omit_same_page": f.omit_same_page, "differing_aspects": f.differing_aspects, "prefixes": f.prefixes, "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": x.interruptions.code(), "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "no_references": x.unreferred.iter().map(|(a, b)| format!("{a}>{b}")).collect::<Vec<_>>().join(","), "first_only": x.first_only, "panel_layout": x.panel_places, "panel_legend": x.panel_mains, "device_list": x.device_lists, "device_list_auxiliaries": x.device_lists_auxs }))
     })
 }
 
 fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {
     let selected_page = a.str("page").map(|name| page_index(prj, name)).transpose()?;
     let selected_id = a.int("id").map(|id| u64::try_from(id).map_err(|_| tr_fmt!("Not a symbol id: {}", id))).transpose()?;
+    openecraft_core::render::mounting_page::install();
     let idx = openecraft_core::index::Index::build(prj);
+    if prj.xref.device_lists {
+        openecraft_core::render::list_places::keep(prj, &idx, &openecraft_analysis::builtin_analysis(prj));
+    }
+    let row = |id: u64, page: &str, tag: &str, refs: &[openecraft_core::references::Reference]| json!({"id":id,"page":page,"tag":tag,
+        "text":openecraft_core::references::text(refs),
+        "references":refs.iter().map(|r|json!({"text":r.text,"page":r.page.map(|p|prj.pages[p].name.as_str()),"id":(r.sym_id != 0).then_some(r.sym_id)})).collect::<Vec<_>>() });
     let mut rows = Vec::new();
     for (pi, page) in prj.pages.iter().enumerate().filter(|(pi, _)| selected_page.is_none_or(|p| p == *pi)) {
         for symbol in page.symbols.iter().filter(|s| selected_id.is_none_or(|id| id == s.id)) {
             let Some(def) = prj.symbol(&symbol.sym) else { continue };
             let refs = openecraft_core::references::shown(prj, &idx, pi, &def, symbol);
-            rows.push(json!({"id":symbol.id,"page":page.name,"tag":symbol.tag,
-                "text":openecraft_core::references::text(&refs),
-                "references":refs.iter().map(|r|json!({"text":r.text,"page":r.page.map(|p|prj.pages[p].name.as_str()),"id":(r.sym_id != 0).then_some(r.sym_id)})).collect::<Vec<_>>() }));
+            let mut row = row(symbol.id, &page.name, &symbol.tag, &refs);
+            let outside: Vec<String> = openecraft_core::references::external::shown(prj, symbol).into_iter().map(|r| r.text).collect();
+            if !outside.is_empty() {
+                row["external"] = outside.into();
+            }
+            rows.push(row);
+        }
+        for line in page.cable_defs.iter().filter(|c| selected_id.is_none_or(|id| id == c.id)) {
+            rows.push(row(line.id, &page.name, &line.cable, &openecraft_core::references::cable_lines(prj, &idx, pi, line)));
+        }
+        for (id, tag, refs) in openecraft_core::render::mounting_page::references(prj, &idx, pi).iter().filter(|r| selected_id.is_none_or(|id| id == r.0)) {
+            rows.push(row(*id, &page.name, tag, refs));
         }
     }
     Ok(rows.into())
+}
+
+/// The names the arguments give single pages in place of those of the numbering.
+fn correct_names(prj: &Project, a: &Args, opts: &mut PageNumbering) -> Result<(), String> {
+    let Some(names) = a.value("names") else { return Ok(()) };
+    for (page, name) in names.as_object().ok_or_else(|| tr_fmt!("{} must be an object", "names"))? {
+        let i = page_index(prj, page)?;
+        let name = structure::page_name::form(prj, name.as_str().unwrap_or_default())?;
+        opts.names.insert(prj.pages[i].id, name);
+        if opts.corrected(prj, i).is_none() {
+            return Err(tr_fmt!("Page {} is not numbered: it is released or not among the pages to number", page));
+        }
+    }
+    Ok(())
 }
 
 fn renumber_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -812,23 +1011,35 @@ fn renumber_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn renumber_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let defaults = PageNumbering::default();
-    let start = a.int("start").unwrap_or(defaults.start.into());
-    let step = a.int("step").unwrap_or(defaults.step.into());
-    if !(0..=u32::MAX as i64).contains(&start) {
-        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The first page number must not be negative").to_string()));
+    let mut opts = adapt::numbering_of(a, PageNumbering::default().start)?;
+    opts.sections = a.flag("sections");
+    opts.pages = crate::builtin::devices::page_list(ctx.project(), a.str("pages"))?;
+    correct_names(ctx.project(), a, &mut opts)?;
+    let clashes = numbering::page_clashes(ctx.project(), &opts);
+    if a.flag("dry_run") {
+        let prj = ctx.project();
+        let full = |i: usize| prj.page_full_name(&prj.pages[i]);
+        let plan: Vec<Value> = numbering::plan_pages(prj, &opts)
+            .into_iter()
+            .map(|(i, name)| {
+                let mut row = json!({ "page": full(i), "name": name });
+                if let Some((_, other)) = clashes.iter().find(|(c, _)| *c == i) {
+                    row["clash"] = full(*other).into();
+                }
+                row
+            })
+            .collect();
+        return Ok(json!({ "plan": plan, "clashes": clashes.len() }));
     }
-    if !(1..=u32::MAX as i64).contains(&step) {
-        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The counting step must be at least 1").to_string()));
+    if !clashes.is_empty() {
+        const SHOWN: usize = 10;
+        let prj = ctx.project();
+        let mut pages: Vec<String> = clashes.iter().take(SHOWN).map(|&(i, other)| tr_fmt!("{} as page {}", prj.page_full_name(&prj.pages[i]), prj.page_full_name(&prj.pages[other]))).collect();
+        if clashes.len() > SHOWN {
+            pages.push("…".into());
+        }
+        return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("The numbering would give {} pages a name another page has: {}", clashes.len(), pages.join(", "))));
     }
-    let opts = PageNumbering {
-        start: start as u32,
-        step: step as u32,
-        per_structure: a.flag("per_structure"),
-        subpages: a.value("subpages").and_then(Value::as_bool).unwrap_or(defaults.subpages),
-        sections: a.flag("sections"),
-        pages: crate::builtin::devices::page_list(ctx.project(), a.str("pages"))?,
-    };
     let n = ctx.edit(|p| Ok(numbering::renumber_pages(p, &opts)))?;
     let prj = ctx.project();
     let mut out = json!({ "renamed": n, "pages": prj.pages.iter().map(|pg| pg.name.clone()).collect::<Vec<_>>() });
@@ -868,7 +1079,10 @@ fn duplicate_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let prj = ctx.project();
     let pages = crate::builtin::devices::page_list(prj, a.str("pages"))?;
     let at = a.str("after").map(str::trim).filter(|s| !s.is_empty()).map(|after| page_index(prj, after).map(|i| i + 1)).transpose()?;
-    let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages(p, &pages, at))?;
+    let mut adapt = adapt::adapt_of(prj, &pages, a, Default::default())?;
+    let place = at.unwrap_or_else(|| pages.iter().max().map_or(prj.pages.len(), |i| i + 1));
+    adapt::number(&mut adapt, prj, &pages, prj, place, a)?;
+    let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages_adapted(p, &pages, at, &adapt))?;
     let prj = ctx.project();
     let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|pg| pg.id == *id)).map(structure::page_full_name).collect();
     let renamed: Vec<Value> = r.renamed.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();

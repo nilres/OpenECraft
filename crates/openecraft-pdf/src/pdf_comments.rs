@@ -496,6 +496,9 @@ pub fn read(pdf: &[u8]) -> Result<Vec<Annotation>, String> {
     if !pdf.starts_with(b"%PDF") {
         return Err(tr("Not a PDF file").into());
     }
+    if pdf.windows(9).any(|w| w == b"/Encrypt ") {
+        return Err(tr("Encrypted PDF files cannot be read").into());
+    }
     let doc = Doc::parse(pdf);
     let pages = doc.pages();
     if pages.is_empty() {

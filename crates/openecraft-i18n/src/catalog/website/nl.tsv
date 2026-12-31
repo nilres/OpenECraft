@@ -36,7 +36,6 @@ Before you switch	Voordat u overstapt
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Stuklijst, klemmen-, kabel- en stekkerplannen als pagina's die meelopen, zelf getekende formulieren en een projectcontrole die elke wijziging volgt.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Beide zijn gratis en open source. QElectroTech is een al lang bestaand programma voor het tekenen van elektrische schema's. OpenECraft is jonger en apparaatgericht: het schema is een model dat de rapporten schrijft, zichzelf controleert en doorloopt tot in de kastlay-out.
 Browse the symbols	De symbolen bekijken
-Building installation	Gebouwinstallatie
 Built for scripts and AI agents	Gemaakt voor scripts en AI-agents
 Cable diagrams	Kabelschema's
 Cable length and voltage drop	Kabellengte en spanningsval
@@ -258,7 +257,6 @@ News	Nieuws
 No messages. The project passes the check.	Geen meldingen. Het project doorstaat de controle.
 No screenshots: this is the page editor of OpenECraft. Select and move symbols, draw wires, place a contact and watch cross references, checks and reports follow.	Geen screenshots: dit is de pagina-editor van OpenECraft. Selecteer en verplaats symbolen, teken draden, plaats een contact en zie hoe kruisverwijzingen, controles en rapporten volgen.
 No. There is one OpenECraft, and everything this site describes is in it.	Nee. Er is één OpenECraft, en alles wat deze site beschrijft zit erin.
-Not imported	Niet geïmporteerd
 Not public	Niet openbaar
 Not yet. Projects of EPLAN Electric P8 and AutoCAD Electrical cannot be imported. Parts from EDZ files and EPLAN parts XML are imported with their data, symbols and 3D models, and DXF and DWG drawings as graphics.	Nog niet. Projecten van EPLAN Electric P8 en AutoCAD Electrical kunnen niet worden geïmporteerd. Artikelen uit EDZ-bestanden en EPLAN-artikel-XML worden geïmporteerd met hun gegevens, symbolen en 3D-modellen, en DXF- en DWG-tekeningen als grafische elementen.
 Number the connections with Connections › Wire numbering.	Nummer de verbindingen met Verbindingen › Draadnummering.
@@ -517,7 +515,6 @@ Why people look at OpenECraft	Waarom mensen naar OpenECraft kijken
 Width × height × depth (mm)	Breedte × hoogte × diepte (mm)
 Windows, Linux and macOS	Windows, Linux en macOS
 Windows, Linux, macOS and the web browser	Windows, Linux, macOS en de webbrowser
-Wire list	Draadlijst
 Wire lists with routed lengths, stripping lengths and ferrules after DIN 46228-4, wires sorted for wire processing machines, drilling patterns and NC data of the mounting plates.	Draadlijsten met gerouteerde lengtes, striplengtes en adereindhulzen volgens DIN 46228-4, draden gesorteerd voor draadbewerkingsmachines, boorpatronen en NC-gegevens van de montageplaten.
 Wires, cables, potentials	Draden, kabels, potentialen
 Wiring and harnesses	Bedrading en kabelbomen

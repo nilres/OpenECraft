@@ -4,7 +4,7 @@
 
 use crate::model::Project;
 use crate::symbols::{self, Func};
-pub use crate::model::part_symbols::{add_part, check_function_symbol, copy_symbols, function_symbol, function_symbols, part_symbol_as, rename_symbols, symbol_users, take_symbols, use_symbols, Mismatch, SymbolUser};
+pub use crate::model::part_symbols::{add_named_copies, add_part, check_function_symbol, copy_symbols, function_symbol, function_symbols, part_symbol_as, rename_symbols, symbol_users, symbols_taken, take_symbols, use_symbols, Mismatch, SymbolUser};
 pub use openecraft_parts::*;
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -12,6 +12,8 @@ use std::sync::OnceLock;
 
 mod lists;
 pub use lists::*;
+mod modules;
+pub use modules::*;
 
 /// The built-in catalog, built once (reports look up wiring material in it).
 pub fn catalog() -> &'static [Part] {
@@ -418,25 +420,86 @@ pub fn group_choices<'a>(project_parts: &'a [Part], db: Option<&'a PartsDb>, gro
     choices.into_values().filter(|p|p.group==group).collect()
 }
 
-/// Updates all project parts from the database. Returns the number of updated parts.
-pub fn sync_project_from_db(prj: &mut Project, db: &PartsDb) -> usize {
-    let mut n = 0;
-    for i in 0..prj.parts.len() {
-        let Some(src) = db.get(&prj.parts[i].number).filter(|src| prj.parts[i] != **src) else { continue };
-        let mut new = src.clone();
-        let _ = take_symbols(prj, &mut new, None);
-        if prj.parts[i] != new {
-            prj.parts[i] = new;
-            n += 1;
+/// A part of the project that is not as in the database.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PartChange {
+    pub number: String,
+    /// The fields that differ; empty for a part devices name that the project has no data of.
+    pub fields: Vec<openecraft_parts::compare::Difference>,
+    /// The project has no data of the part: it comes from the database whole.
+    pub missing: bool,
+}
+
+/// The project parts compared with a database ([`compare_with_db`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PartsComparison {
+    pub changes: Vec<PartChange>,
+    /// Project parts the database does not have.
+    pub only_in_project: Vec<String>,
+}
+
+/// The part of the database with its symbols under the keys the project took them under ([`take_symbols`]).
+fn as_taken<'a>(prj: &Project, src: &'a Part) -> Cow<'a, Part> {
+    if src.symbols.is_empty() {
+        return Cow::Borrowed(src);
+    }
+    let mut part = src.clone();
+    symbols_taken(prj, &mut part);
+    Cow::Owned(part)
+}
+
+/// Compares the parts of the project with those of the database, both in natural order of their numbers.
+pub fn compare_with_db(prj: &Project, db: &PartsDb) -> PartsComparison {
+    let mut out = PartsComparison::default();
+    for p in &prj.parts {
+        match db.get(&p.number) {
+            None => out.only_in_project.push(p.number.clone()),
+            Some(src) => {
+                let fields = openecraft_parts::compare::differences(p, &as_taken(prj, src));
+                if !fields.is_empty() {
+                    out.changes.push(PartChange { number: p.number.clone(), fields, missing: false });
+                }
+            }
         }
     }
-    // Make sure every referenced part is present, with what the updated parts refer to.
-    let refs: Vec<String> =
-        prj.devices.values().flat_map(|d| d.parts.iter().map(|r| r.number.clone())).collect();
-    for r in refs {
-        ensure_in_project(prj, db, &r);
+    let named: BTreeSet<&String> = prj.devices.values().flat_map(|d| d.parts.iter().map(|r| &r.number)).collect();
+    for number in named.into_iter().filter(|n| !prj.parts.iter().any(|p| p.number == **n) && db.get(n).is_some()) {
+        out.changes.push(PartChange { number: number.clone(), fields: Vec::new(), missing: true });
     }
-    n
+    out.changes.sort_by(|a, b| natural_cmp(&a.number, &b.number));
+    out.only_in_project.sort_by(|a, b| natural_cmp(a, b));
+    out
+}
+
+/// Takes from the database what `take` says of a part and a field (an empty field name: the whole part
+/// the project has no data of). Returns the numbers of the parts that changed.
+pub fn sync_with_db(prj: &mut Project, db: &PartsDb, take: impl Fn(&str, &str) -> bool) -> Vec<String> {
+    let mut done = Vec::new();
+    for change in compare_with_db(prj, db).changes {
+        if change.missing {
+            if take(&change.number, "") {
+                ensure_in_project(prj, db, &change.number);
+                done.push(change.number);
+            }
+            continue;
+        }
+        let fields: BTreeSet<String> = change.fields.into_iter().map(|f| f.field).filter(|f| take(&change.number, f)).collect();
+        if fields.is_empty() {
+            continue;
+        }
+        if let (Some(at), Some(src)) = (prj.parts.iter().position(|p| p.number == change.number), db.get(&change.number)) {
+            let (old, src) = (&prj.parts[at], as_taken(prj, src));
+            let mut new = openecraft_parts::compare::taken(old, &src, &fields);
+            add_named_copies(&mut new, old, &src);
+            // It fails only for an answer that replaces symbols.
+            let _ = take_symbols(prj, &mut new, None);
+            prj.parts[at] = new;
+            // What the updated part refers to is there too.
+            ensure_in_project(prj, db, &change.number);
+            done.push(change.number);
+        }
+    }
+    done
 }
 
 /// Adds project parts that are unknown in the database, with copies of the symbols they name ([`copy_symbols`]) made on

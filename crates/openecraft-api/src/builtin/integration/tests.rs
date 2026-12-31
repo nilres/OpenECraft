@@ -260,7 +260,7 @@ fn changed_file(prj: &openecraft_core::model::Project, an: &openecraft_core::ana
     let part = &prj.parts[0].number;
     let placed = prj.layout.enclosures.iter().flat_map(|e| &e.items).find(|i| i.kind == openecraft_core::panel::ItemKind::Device && !i.tag.is_empty()).unwrap();
     let wire = &an.wiring[0];
-    let page = openecraft_core::structure::page_full_name(&prj.pages[0]);
+    let page = prj.page_full_name(&prj.pages[0]);
     let tag = prj.devices.keys().next().unwrap();
     match id {
         "erp" => json!([{ "part_number": part, "erp_number": "100-200", "price": "12,5" }, { "part_number": "NOT-HERE", "price": "1" }]),

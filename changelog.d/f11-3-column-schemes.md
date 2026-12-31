@@ -1,0 +1,1 @@
+- **Column schemes of the table of objects:** the columns of the table and their names are saved as a scheme in the project and chosen again there or in another project. A scheme is an export profile like those of *Edit in table*; its export writes all devices, cables and functions with one of the columns.

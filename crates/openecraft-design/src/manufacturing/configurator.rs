@@ -12,9 +12,10 @@
 
 use crate::production::SheetExt;
 use crate::panel::EnclosureExt;
+use crate::geom::{p, P};
 use crate::model::Project;
 use crate::panel::{self, doors, Enclosure, Face, Fastening, ItemKind, PanelItem, Sheet, PLATE_MARGIN, PLATE_THICKNESS, PLATE_Z, SYSTEMS};
-use crate::production::{sheet_from_key, sheet_holes, sheet_openings, sheets};
+use crate::production::{check_cutout, CutoutForm, CutoutShape, sheet_from_key, sheet_holes, sheet_openings, sheets};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Map, Value};
 
@@ -72,6 +73,13 @@ pub fn export(prj: &Project, enc: usize) -> Value {
                 }
                 if o.radius > 0.0 {
                     c["radius"] = json!(r(o.radius));
+                }
+                if !o.is_rect() {
+                    c["shape"] = json!(o.shape.key());
+                }
+                if !o.points.is_empty() {
+                    // Millimetres from the middle, y down as `y` of the panel layout, before the turn.
+                    c["outline"] = json!(o.points.iter().map(|[x, y]| [r(*x as f32), r(-*y as f32)]).collect::<Vec<_>>());
                 }
                 c
             };
@@ -232,7 +240,21 @@ pub fn import(prj: &mut Project, text_in: &str) -> Result<Imported, String> {
         let item = match number(c, &["diameter", "d"]) {
             Some(dia) => PanelItem { kind: ItemKind::Cutout, face, w: dia, h: dia, round: true, ..Default::default() },
             None => match (number(c, &["w", "width"]), number(c, &["h", "height"])) {
-                (Some(w), Some(h)) => PanelItem { kind: ItemKind::Cutout, face, w, h, ..Default::default() },
+                (Some(w), Some(h)) => {
+                    let shape = text(c, &["shape"]).and_then(CutoutShape::from_key).unwrap_or_default();
+                    let cutout = CutoutForm { shape, angle: number(c, &["angle"]).unwrap_or(0.0), radius: number(c, &["radius"]).unwrap_or(0.0) };
+                    let mut item = PanelItem { kind: ItemKind::Cutout, face, w, h, cutout, ..Default::default() };
+                    if shape == CutoutShape::Free {
+                        let point = |q: &Value| Some(p(q.get(0)?.as_f64()? as f32, q.get(1)?.as_f64()? as f32));
+                        let corners: Vec<P> = c.get("outline").and_then(Value::as_array).into_iter().flatten().filter_map(point).collect();
+                        item.set_cutout_outline(&corners);
+                    }
+                    if check_cutout(&item).is_err() {
+                        out.skipped.push(format!("{c:?}"));
+                        continue;
+                    }
+                    item
+                }
                 _ => {
                     out.skipped.push(format!("{c:?}"));
                     continue;

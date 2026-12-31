@@ -329,7 +329,7 @@ pub fn sheets(prj: &Project, an: &openecraft_core::analysis::Analysis, pages: &[
         }
         doc.assign_table_entry_handles();
         copy_blocks(&mut doc, &page).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
-        let name = layout_name(&openecraft_core::structure::page_full_name(&prj.pages[i]), &names);
+        let name = layout_name(&prj.page_full_name(&prj.pages[i]), &names);
         if names.is_empty() {
             // The first page takes the layout every drawing has.
             rename_layout(&mut doc, "Layout1", &name);

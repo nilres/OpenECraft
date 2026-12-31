@@ -97,7 +97,7 @@ fn wire_markers_by_number_or_destination() {
 
 #[test]
 fn csv_grouped_by_material() {
-    let m = |category, material: &str, text: &str| Marker { category, material: material.into(), text: text.into(), count: 1, enclosure: "+CAB1".into(), group: "g".into() };
+    let m = |category, material: &str, text: &str| Marker { category, material: material.into(), text: text.into(), count: 1, enclosure: "+CAB1".into(), group: "g".into(), part: PartData::default() };
     let markers = [m(Category::Device, "DEV", "-K1"), m(Category::Wire, "WIRE", "1;2"), m(Category::Device, "DEV", "-K2")];
     let csv = csv(&markers);
     assert!(csv.starts_with("\u{feff}Material;Category;Text;Count;Enclosure;Group\n"));
@@ -130,7 +130,7 @@ fn schemes_choose_columns_rows_and_markers() {
     let (prj, an) = demo();
     let markers = markers(&prj, &an.index, &an.connections);
     let labels: u32 = markers.iter().filter(|m| m.category == Category::Wire).map(|m| m.count).sum();
-    let s = Scheme { name: "Wires".into(), columns: vec![Column::Number, Column::Text], separator: "\t".into(), header: false, bom: false, one_row_per_label: true, categories: vec![Category::Wire] };
+    let s = Scheme { name: "Wires".into(), columns: vec![Column::Number, Column::Text], separator: "\t".into(), header: false, bom: false, one_row_per_label: true, categories: vec![Category::Wire], ..Default::default() };
     let rows = rows(&markers, &s);
     assert_eq!(rows.len() as u32, labels, "one row per printed label");
     assert_eq!(rows[0][0], "1");
@@ -157,7 +157,7 @@ fn project_schemes_replace_builtin_ones_of_the_same_name() {
 
 #[test]
 fn cells_with_the_separator_are_quoted() {
-    let m = vec![Marker { category: Category::Wire, material: "A,B".into(), text: "x".into(), count: 1, enclosure: String::new(), group: String::new() }];
+    let m = vec![Marker { category: Category::Wire, material: "A,B".into(), text: "x".into(), count: 1, enclosure: String::new(), group: String::new(), part: PartData::default() }];
     let s = Scheme { columns: vec![Column::Material, Column::Text], separator: ",".into(), header: false, bom: false, ..Scheme::default() };
     assert_eq!(text(&m, &s), "\"A,B\",x\n");
     let xlsx = xlsx(&m, &s);
@@ -219,44 +219,87 @@ fn marking_files_take_the_columns_of_a_standard() {
     assert_eq!(text.trim_start_matches('\u{feff}').lines().next().unwrap().split(';').count(), 2, "{text}");
 }
 
+#[test]
+fn a_label_shows_the_part_of_what_it_marks() {
+    use crate::parts::Part;
+    let (mut prj, an) = demo();
+    let own = |number: &str| Part { number: number.into(), type_number: format!("T-{number}"), order_number: format!("O-{number}"), manufacturer: "Maker".into(), description: format!("About {number}"), ..Default::default() };
+    prj.parts.extend(["WIRE-1", "CABLE-1"].map(own));
+    let mut conns = an.connections.to_vec();
+    let wire = conns.iter_mut().find(|c| c.cable.is_empty() && c.joint.is_empty()).unwrap();
+    wire.part = "WIRE-1".into();
+    let number = wire.number.clone();
+    prj.cables[0].part = "CABLE-1".into();
+    prj.cables[1..].iter_mut().for_each(|c| c.part = "NOT-KNOWN".into());
+    let markers = markers(&prj, &an.index, &conns);
+    let part = |c: Category, group: &str, text: &str| markers.iter().find(|m| m.category == c && m.group == group && (text.is_empty() || m.text == text)).unwrap().part.clone();
+
+    let k1 = part(Category::Device, "-K1", "");
+    let main = crate::parts::main_part(&prj, None, "-K1").unwrap();
+    let data = crate::parts::find_part(&prj, None, main).unwrap();
+    assert!(!k1.type_number.is_empty() && !k1.description.is_empty());
+    assert_eq!((k1.number.as_str(), &k1.type_number, &k1.order_number, &k1.manufacturer, &k1.description), (main, &data.type_number, &data.order_number, &data.manufacturer, &data.description));
+    // The terminals of a strip differ in their parts; its own marker has none.
+    let (terminal, pe) = (part(Category::Terminal, "-X1", "1"), part(Category::Terminal, "-X1", "PE"));
+    assert!(!terminal.number.is_empty() && !pe.number.is_empty() && terminal != pe);
+    assert_eq!(part(Category::Terminal, "-X1", "-X1"), PartData::default());
+    assert_eq!(part(Category::Wire, &number, "").type_number, "T-WIRE-1");
+    assert_eq!(part(Category::Cable, &prj.cables[0].tag, "").order_number, "O-CABLE-1");
+    // Without data of the part only its number is known, without a part nothing.
+    if let Some(c) = prj.cables.get(1) {
+        assert_eq!(part(Category::Cable, &c.tag, ""), PartData { number: "NOT-KNOWN".into(), ..Default::default() });
+    }
+    assert!(markers.iter().any(|m| m.category == Category::Wire && m.part == PartData::default()));
+
+    let scheme = Scheme { columns: vec![Column::Text, Column::PartNumber, Column::Manufacturer, Column::Description], categories: vec![Category::Cable], ..Default::default() };
+    let written = rows(&markers, &scheme);
+    assert_eq!(written[0], ["Text", "PartNumber", "Manufacturer", "Description"]);
+    assert_eq!(written[1], [prj.cables[0].tag.as_str(), "CABLE-1", "Maker", "About CABLE-1"]);
+    assert!(Column::ALL.into_iter().all(|c| Column::parse(c.code()) == Some(c)));
+}
+
 /// [`markers`] as it was before issue #2342, which went through all pages for every strip.
 fn markers_before(prj: &Project, idx: &Index, conns: &[Connection]) -> Vec<Marker> {
     let s = &prj.marking;
     let strip_tags = strips::strip_tags(prj);
     let mut out = Vec::new();
-    let mut push = |category, material: &str, text: String, count, enclosure: &str, group: &str| {
+    // Many terminals and wires have the same part.
+    let mut known: HashMap<String, PartData> = HashMap::new();
+    let mut push = |category, material: &str, text: String, count, enclosure: &str, group: &str, part: &str| {
         if !text.is_empty() {
-            out.push(Marker { category, material: material.into(), text, count, enclosure: enclosure.into(), group: group.into() });
+            let part = known.entry(part.to_string()).or_insert_with(|| PartData::of(prj, part)).clone();
+            out.push(Marker { category, material: material.into(), text, count, enclosure: enclosure.into(), group: group.into(), part });
         }
     };
     for tag in idx.sorted_tags().into_iter().filter(|t| !strip_tags.contains(t)) {
         let (enclosure, door) = placement(prj, tag);
         let material = if door { &s.door_material } else { &s.device_material };
-        push(Category::Device, material, marked_tag(tag, &enclosure), 1, &enclosure, tag);
+        push(Category::Device, material, marked_tag(tag, &enclosure), 1, &enclosure, tag, crate::parts::main_part(prj, None, tag).unwrap_or_default());
     }
     for strip in &strip_tags {
         let (enclosure, _) = placement(prj, strip);
-        push(Category::Terminal, &s.terminal_material, marked_tag(strip, &enclosure), 1, &enclosure, strip);
+        push(Category::Terminal, &s.terminal_material, marked_tag(strip, &enclosure), 1, &enclosure, strip, "");
         for e in strips::strip_layout(prj, strip) {
             if let ElementKind::Terminal(label) | ElementKind::Spare(label) = e.kind {
-                push(Category::Terminal, &s.terminal_material, label, 1, &enclosure, strip);
+                push(Category::Terminal, &s.terminal_material, label, 1, &enclosure, strip, &e.part);
             }
         }
     }
     for c in conns.iter().filter(|c| c.cable.is_empty() && c.joint.is_empty()) {
         let (from, to) = (pin_designation(prj, c.a), pin_designation(prj, c.b));
-        let (enclosure, _) = placement(prj, &prj.pages[c.a.page].symbols[c.a.sym].tag);
+        let tag = &prj.pages[c.a.page].symbols[c.a.sym].tag;
+        let (enclosure, _) = placement(prj, tag);
         match s.wire_text {
-            WireText::Number => push(Category::Wire, &s.wire_material, c.number.clone(), 2, &enclosure, &c.number),
+            WireText::Number => push(Category::Wire, &s.wire_material, c.number.clone(), 2, &enclosure, &c.number, &c.part),
             WireText::Destination => {
                 let group = format!("{from} – {to}");
-                push(Category::Wire, &s.wire_material, to.clone(), 1, &enclosure, &group);
-                push(Category::Wire, &s.wire_material, from.clone(), 1, &enclosure, &group);
+                push(Category::Wire, &s.wire_material, to.clone(), 1, &enclosure, &group, &c.part);
+                push(Category::Wire, &s.wire_material, from.clone(), 1, &enclosure, &group, &c.part);
             }
         }
     }
     for c in &prj.cables {
-        push(Category::Cable, &s.cable_material, c.tag.clone(), 2, "", &c.tag);
+        push(Category::Cable, &s.cable_material, c.tag.clone(), 2, "", &c.tag, &c.part);
     }
     out
 }

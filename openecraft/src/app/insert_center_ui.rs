@@ -1,6 +1,5 @@
 use super::*;
 use openecraft_core::macro_class::MacroClassExt;
-use openecraft_core::macros::MacroExt;
 use crate::insert_center::Entry;
 use openecraft_core::macros::{Macro, MacroLibrary};
 use openecraft_core::part_macros;
@@ -22,11 +21,7 @@ impl App {
                 self.named_step(ctx, "move_symbol", super::plugins_ui::move_args(serde_json::json!({ "symbol": key }), before));
             }
             Some(Pick::Variant(number, key)) => self.arm_part(ctx, &number, Some(&key)),
-            Some(Pick::Unplaced(u)) => {
-                self.set_tool(Tool::Place(u.symbol));
-                self.editor.place_tag = Some(u.tag.clone());
-                self.editor.place_once = Some((u.label, u.pins));
-            }
+            Some(Pick::Unplaced(u)) => self.editor.place_in_sequence(vec![openecraft_panes::app::unplaced_pane::payload(&u)]),
             Some(Pick::Favorite(_) | Pick::MoveFavorite(..)) | None => {}
         }
     }
@@ -91,32 +86,28 @@ impl App {
     }
 
     /// Puts a macro into the project or gets its window ready to be placed; `false` when it cannot be.
-    fn arm_macro(&mut self, ctx: &egui::Context, m: Macro, values: BTreeMap<String, String>) -> bool {
+    pub(super) fn arm_macro(&mut self, ctx: &egui::Context, m: Macro, values: BTreeMap<String, String>) -> bool {
+        self.ask_macro_tags(&m, &values, false) || self.arm_macro_as(ctx, m, values, self.session.prj.device_tags.paste_rule())
+    }
+
+    /// [`App::arm_macro`] with the tags as `tags` says.
+    pub(super) fn arm_macro_as(&mut self, ctx: &egui::Context, m: Macro, values: BTreeMap<String, String>, tags: openecraft_core::ops::PasteRule) -> bool {
         let page = self.session.page;
-        match insert_center_step(&mut self.session, Step::Macro(page, m.clone(), values.clone())) {
+        match insert_center_step(&mut self.session, Step::Macro(page, m.clone(), values.clone(), tags)) {
             Err(e) => {
                 self.notify_warning(ctx, e);
                 return false;
             }
             // The dialog asks, then inserts the macro like the macro list does.
-            Ok(Done::Missing(missing)) => self.ask_macro_properties(m, missing, values),
+            Ok(Done::Missing(missing)) => self.ask_macro_properties(m, missing, values, tags),
             Ok(Done::Page(at)) => self.goto_page(at, 0),
             Ok(_) if self.place_on_mounting(ctx, &m, &values) => {}
             Ok(_) => {
-                let m = match self.session.prj.pages.get(page) {
-                    Some(page) => m.for_page(page),
-                    None => m,
-                };
-                let placed = match m.placed(&self.session.prj, &values) {
-                    Ok(placed) => placed,
-                    Err(e) => {
-                        self.notify_warning(ctx, e);
-                        return false;
-                    }
-                };
+                if let Err(e) = self.editor.start_macro(&self.session.prj, page, m, "", values, tags) {
+                    self.notify_warning(ctx, e);
+                    return false;
+                }
                 self.set_tool(Tool::Insert);
-                self.editor.insert = Some(placed.clip);
-                self.editor.insert_macro = Some((m, values));
             }
         }
         true
@@ -133,6 +124,13 @@ impl App {
             return;
         }
         let Some(p) = parts::lookup(&self.session.prj, Some(&self.parts_db), number).cloned() else { return };
+        // A cable starts with its definition line.
+        if key.is_none() && p.group == "Cables" && p.tech_value("Cores").is_some() {
+            self.set_tool(Tool::CableDef);
+            self.editor.cable_target.clear();
+            self.editor.cable_part = Some(number.into());
+            return;
+        }
         let window = match key {
             Some(_) => p.eplan_variants.iter().find(|v| v["symbol"]["key"].as_str() == key).and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref())),
             None => openecraft_core::macros::chosen_window(&p),
@@ -145,10 +143,10 @@ impl App {
                     return;
                 }
             }
-            let values = Default::default();
-            self.set_tool(Tool::Insert);
-            self.editor.insert = Some(m.resolve(&values));
-            self.editor.insert_macro = Some((m, values));
+            match self.editor.start_macro(&self.session.prj, self.session.page, m, "", Default::default(), Default::default()) {
+                Ok(()) => self.set_tool(Tool::Insert),
+                Err(e) => self.notify_warning(ctx, e),
+            }
             return;
         }
         // Only a definition to put in is a step; the project is not copied for a symbol it has.

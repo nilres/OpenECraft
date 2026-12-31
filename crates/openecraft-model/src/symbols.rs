@@ -83,6 +83,11 @@ pub enum PinKind {
 pub const DEVICE_BOX: &str = "devbox";
 /// Symbol of a device connection point.
 pub const DEVICE_POINT: &str = "devconn";
+/// Symbol of a potential definition point: it sits on a wire and names the potential of its net.
+pub const POTENTIAL_POINT: &str = "pot_def";
+/// Symbol of a bundle connection point: an interruption point whose name is a number in a bundle
+/// ([`crate::model::SymbolInst::bundle`]).
+pub const BUNDLE_POINT: &str = "bundle_point";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Func {
@@ -115,6 +120,13 @@ pub enum Func {
     /// sits on), its connection point designation names the connection (`-A1:L`).
     /// Neither a main nor an auxiliary function; its connections are not joined.
     Connection,
+    /// Splice or line connector: a device wires end at, joined inside; each point is a connection of its own that the
+    /// potential passes through, but for those a conductor runs through uncut
+    /// ([`crate::model::SymbolInst::passages`], roadmap F06.10).
+    Splice,
+    /// Connection point of a busbar: every point with the tag of the bar, on any page, is joined with the others; each is a
+    /// connection of its own that the potential passes through (roadmap F06.10).
+    Busbar,
 }
 
 impl Func {
@@ -127,14 +139,14 @@ impl Func {
         matches!(self, Func::Interruption)
     }
 
-    /// Terminals and plug pins: their sides are separate connections that the
+    /// Terminals, plug pins, splices and busbar points: their sides are separate connections that the
     /// potential passes through.
     pub fn is_feedthrough(self) -> bool {
-        matches!(self, Func::Terminal | Func::Plug(_))
+        matches!(self, Func::Terminal | Func::Plug(_) | Func::Splice | Func::Busbar)
     }
 
     /// All functions a symbol can have (symbol editor).
-    pub const ALL: [Func; 22] = [
+    pub const ALL: [Func; 24] = [
         Func::Main { mirror: false },
         Func::Main { mirror: true },
         Func::Aux(ContactKind::No),
@@ -157,6 +169,8 @@ impl Func {
         Func::Junction,
         Func::Graphic,
         Func::Connection,
+        Func::Splice,
+        Func::Busbar,
     ];
 
     pub fn title(self) -> &'static str {
@@ -183,6 +197,8 @@ impl Func {
             Func::Junction => tr("Junction"),
             Func::Graphic => tr("Graphic (no electrical function)"),
             Func::Connection => tr("Device connection point"),
+            Func::Splice => tr("Splice or line connector"),
+            Func::Busbar => tr("Busbar connection point"),
         }
     }
 }
@@ -292,6 +308,17 @@ pub enum Anchor {
     Left,
     Center,
     Right,
+}
+
+impl Anchor {
+    /// The other side of the text.
+    pub fn opposite(self) -> Anchor {
+        match self {
+            Anchor::Left => Anchor::Right,
+            Anchor::Right => Anchor::Left,
+            Anchor::Center => Anchor::Center,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -718,6 +745,45 @@ impl LabelSide {
     }
 }
 
+/// The sides of [`SymbolDef::pin_directions`] on a symbol turned by `rot` and mirrored.
+pub fn turned_directions(mask: u8, rot: u8, mirror: bool) -> u8 {
+    [(1, p(0., -1.)), (2, p(1., 0.)), (4, p(0., 1.)), (8, p(-1., 0.))].into_iter().filter(|(bit, _)| mask & bit != 0).fold(0, |out, (_, vector)| {
+        let q = vector.transform(rot, mirror);
+        out | if q.x.abs() > q.y.abs() { if q.x > 0. { 2 } else { 8 } } else if q.y > 0. { 4 } else { 1 }
+    })
+}
+
+/// Text stays horizontal when a symbol is rotated, so left/right anchors follow the
+/// side the text ends up on. A centred text above or below the graphics (`graphics`, the
+/// symbol's own bounds) ends up beside them when the symbol is turned by 90°: it then
+/// runs away from them instead of across them, like the name of a potential.
+pub fn turned_anchor(a: Anchor, rot: u8, mirror: bool, pos: P, graphics: impl Fn() -> R) -> Anchor {
+    if rot.is_multiple_of(2) {
+        if a == Anchor::Center || (rot.is_multiple_of(4) && !mirror) {
+            return a;
+        }
+    } else if a == Anchor::Center {
+        let b = graphics();
+        let dir = if pos.y < b.min.y && pos.x >= b.min.x && pos.x <= b.max.x {
+            p(0.0, -1.0)
+        } else if pos.y > b.max.y && pos.x >= b.min.x && pos.x <= b.max.x {
+            p(0.0, 1.0)
+        } else {
+            return a;
+        };
+        return if dir.transform(rot, mirror).x > 0.0 { Anchor::Left } else { Anchor::Right };
+    }
+    let dir = if a == Anchor::Left { p(1.0, 0.0) } else { p(-1.0, 0.0) };
+    let w = dir.transform(rot, mirror);
+    if w.x > 0.5 {
+        Anchor::Left
+    } else if w.x < -0.5 {
+        Anchor::Right
+    } else {
+        Anchor::Center
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct SymbolDef {
     pub key: &'static str,
@@ -801,11 +867,7 @@ impl SymbolDef {
 
     pub fn pin_connection_directions(&self, idx:usize, rot:u8, mirror:bool)->u8 {
         let Some(&mask)=self.pin_directions.get(&idx) else {return 15;};
-        [(1,p(0.,-1.)),(2,p(1.,0.)),(4,p(0.,1.)),(8,p(-1.,0.))].into_iter()
-            .filter(|(bit,_)|mask&bit!=0).fold(0,|out,(_,vector)| {
-                let q=vector.transform(rot,mirror);
-                out | if q.x.abs()>q.y.abs() {if q.x>0. {2}else{8}} else if q.y>0. {4}else{1}
-            })
+        turned_directions(mask, rot, mirror)
     }
 
     /// The connection point of an arrow symbol (interruption point) and the direction of

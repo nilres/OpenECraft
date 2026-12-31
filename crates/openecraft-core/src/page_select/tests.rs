@@ -26,7 +26,7 @@ fn designations_select_all_their_pages() {
     assert_eq!(parse(&prj, "&EFS").unwrap(), vec![1, 2]);
     assert_eq!(parse(&prj, "&EMA, =F1").unwrap(), vec![2, 3]);
     assert_eq!(parse(&prj, "=F1&EFS").unwrap(), vec![2]);
-    let full = crate::structure::page_full_name(&prj.pages[3]);
+    let full = prj.page_full_name(&prj.pages[3]);
     assert!(full.starts_with("&EMA/"), "{full}");
     assert_eq!(parse(&prj, &full).unwrap(), vec![3]);
     assert!(parse(&prj, "&EXX").is_err());

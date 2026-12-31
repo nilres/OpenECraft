@@ -650,11 +650,13 @@ pub fn builtin_def(key: &str) -> Option<&'static PropDef> {
     crate::schema::builtin_by_name(key)
 }
 
-/// The scheme a new symbol of the variant `symbol` (library key) gets, by ID or name: the default
-/// of the variant, else the one of the first project function definition of that
+/// The scheme a new symbol placed as `symbol` gets, by ID or name: the default
+/// of its drawn variant, else that of the symbol, else the one of the first project function definition of that
 /// symbol that names a scheme (built-in definitions have none).
 pub fn default_scheme<'a>(prj: &'a Project, symbol: &str) -> Option<&'a crate::props::Scheme> {
-    let named = prj.property_db.symbol_schemes.get(symbol).and_then(|n| crate::props::scheme(prj, n));
+    let of = |key: &str| prj.property_db.symbol_schemes.get(key).and_then(|n| crate::props::scheme(prj, n));
+    let (variant, symbol) = prj.variant_and_library_key(symbol);
+    let named = variant.and_then(|key| of(&key)).or_else(|| of(symbol));
     let own = || prj.property_db.functions.iter().filter(|d| d.symbol == symbol && !d.scheme.is_empty()).find_map(|d| crate::props::scheme(prj, &d.scheme));
     named.or_else(own)
 }
@@ -665,7 +667,7 @@ pub fn apply_default_scheme(prj: &Project, s: &mut SymbolInst) -> bool {
     if !s.scheme.is_empty() || !s.props.is_empty() {
         return false;
     }
-    let Some(scheme) = default_scheme(prj, s.library_key()) else { return false };
+    let Some(scheme) = default_scheme(prj, &s.sym) else { return false };
     crate::props::apply_scheme(&prj.symbol_table(), s, scheme, &crate::props::scheme_id(prj, scheme));
     true
 }
@@ -1302,6 +1304,8 @@ pub enum DerivedKind {
     FieldCable,
     /// A bonding conductor or a bonding point.
     Bonding,
+    /// An item of a panel layout whose label a scheme writes (`model::panel_labels`).
+    Item,
 }
 
 impl DerivedKind {
@@ -1333,6 +1337,7 @@ impl DerivedKind {
             DerivedKind::Bundle => "bundle",
             DerivedKind::FieldCable => "field_cable",
             DerivedKind::Bonding => "bonding",
+            DerivedKind::Item => "item",
         }
     }
 
@@ -1340,7 +1345,7 @@ impl DerivedKind {
     /// A check of a definition takes the names from here.
     pub fn names(self) -> &'static [&'static str] {
         match self {
-            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages"],
+            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages", "signal_of", "frequency", "counter_potentials"],
             DerivedKind::PlcChannel => &[
                 "card", "address", "type", "function_text", "connected", "location", "symbolic", "data_type", "channel", "terminal", "station", "controller", "rack",
                 "slot", "byte", "bit",
@@ -1354,16 +1359,18 @@ impl DerivedKind {
             DerivedKind::Marker => &["material", "category", "category_code", "text", "count", "enclosure", "group"],
             DerivedKind::Connection => &[
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
-                "harness", "route_traced",
+                "harness", "route_traced", "kind", "administration", "part", "length", "signal", "signal_potential", "color_name",
+                "net", "net_index", "from_termination", "to_termination", "from_termination_code", "to_termination_code", "from_strip", "to_strip", "from_end_part", "to_end_part", "description", "feedthroughs", "pair",
+                "from_torque", "to_torque",
             ],
-            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
-            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address", "listed", "type"],
+            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
             DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
             DerivedKind::CableCore => &[
-                "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
+                "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve", "pair",
             ],
-            DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
-            DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
+            DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages", "listed"],
+            DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place", "listed"],
             DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met", "missing", "verdict"],
             DerivedKind::RuleCheck => &["set", "rule", "checked", "violations", "items"],
             // The cells of the report in its order (the tests by the keys of their fields), then the data behind them.
@@ -1393,6 +1400,7 @@ impl DerivedKind {
                 "cable", "from", "to", "class", "route", "network", "length", "cut_length", "network_text", "length_text", "cut_length_text", "routed", "status",
             ],
             DerivedKind::Bonding => &["from", "to", "kind", "cross_section", "length", "length_text", "part", "point", "bonded", "state"],
+            DerivedKind::Item => &["label", "kind", "tag", "short_tag", "part", "enclosure", "cross_section", "length", "width", "height", "depth"],
         }
     }
 
@@ -1452,6 +1460,7 @@ impl Object {
             Object::Derived(DerivedKind::Bundle, i) => tr_fmt!("Bundle {}", i + 1),
             Object::Derived(DerivedKind::FieldCable, i) => tr_fmt!("Field cable {}", i + 1),
             Object::Derived(DerivedKind::Bonding, i) => tr_fmt!("Bonding {}", i + 1),
+            Object::Derived(DerivedKind::Item, i) => tr_fmt!("Item {}", i + 1),
         }
     }
 
@@ -1779,13 +1788,15 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut dyn Valu
 /// cable of a symbol, the scope of an interruption point, the pins left free on purpose)
 /// and the values the views of a PLC channel share (`plc_hw::bindings`): fields of the values
 /// of a page or a symbol ([`PageValues`], [`SymbolValues`]), written under `values` as before.
-pub const MODEL_KEYS: [&str; 10] = [
+pub const MODEL_KEYS: [&str; 12] = [
     "page.explicit_wire_junctions",
     "page.use_drawn_wire_targets",
     "page.cable_per_connection",
     "function.cable",
     "function.connection_scope",
     "function.unused_pins",
+    "function.conductor_passes",
+    "function.continuous_points",
     "function.plc_address",
     "function.plc_symbol",
     "function.plc_comment",
@@ -2406,6 +2417,59 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
     out
 }
 
+/// A property several objects have in common ([`shared`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Shared<'a> {
+    pub key: String,
+    pub def: &'a PropDef,
+    /// The value all of them have (empty: none has one); `None` when it differs.
+    pub value: Option<String>,
+}
+
+/// Values that name one object, so that several never take the same.
+const NAMING: [&str; 3] = ["function.label", "terminal.number", "terminal.level"];
+
+/// The properties that all of `objects` have and that can be changed there, in the order of the
+/// definitions, with the value they share. Lists and what names an object ([`NAMING`]) are left out.
+pub fn shared<'a>(prj: &'a Project, objects: &[Object]) -> Vec<Shared<'a>> {
+    let Some((first, rest)) = objects.split_first() else { return Vec::new() };
+    let _kept = keep_device_symbols(prj);
+    let others: Vec<std::collections::HashSet<String>> = rest.iter().map(|o| keys_of(prj, o, true, false).into_iter().map(|k| k.0).collect()).collect();
+    let fits = |k: &str, d: &PropDef| {
+        d.class != ObjectClass::Part && !d.setting && !d.is_list() && d.editable() && (d.field || d.allows(OverrideLevel::Object)) && !NAMING.contains(&k) && others.iter().all(|o| o.contains(k))
+    };
+    keys_of(prj, first, true, false)
+        .into_iter()
+        .filter(|(k, d)| fits(k, d))
+        .map(|(key, def)| {
+            let value = get(prj, first, &key);
+            let same = rest.iter().all(|o| get(prj, o, &key) == value);
+            Shared { value: same.then_some(value), key, def }
+        })
+        .collect()
+}
+
+/// A cell of [`table`].
+#[derive(Clone, Debug, PartialEq)]
+pub struct TableCell {
+    pub value: String,
+    /// A value can be entered at the object.
+    pub editable: bool,
+}
+
+/// The values of the properties `keys` at each of `objects`, a row per object; none where the object has no such
+/// property.
+pub fn table(prj: &Project, objects: &[Object], keys: &[String]) -> Vec<Vec<Option<TableCell>>> {
+    let _kept = keep_device_symbols(prj);
+    let of = |obj: &Object| {
+        let has: HashMap<String, &PropDef> = keys_of(prj, obj, true, false).into_iter().filter(|(k, _)| keys.contains(k)).collect();
+        keys.iter()
+            .map(|k| has.get(k).map(|d| TableCell { value: get(prj, obj, k), editable: d.class != ObjectClass::Part && !d.setting && !d.is_list() && d.editable() && (d.field || d.allows(OverrideLevel::Object)) }))
+            .collect()
+    };
+    objects.iter().map(of).collect()
+}
+
 /// Stored values of the object whose keys are not defined (e.g. from a library
 /// that was removed).
 pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {
@@ -2637,6 +2701,62 @@ fn device_price(prj: &Project, parts: Vec<(std::borrow::Cow<crate::parts::Part>,
     parts.into_iter().map(price).sum()
 }
 
+/// The key of the property whose value [`pages_alike`] compares.
+pub const PAGES_ALIKE_BY: &str = "project.pages_alike_by";
+
+thread_local! {
+    /// Whether [`pages_alike`] reads the pages: a property that asks for them again finds none.
+    static COMPARING_PAGES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// The pages with the value the page has of the property [`PAGES_ALIKE_BY`] names, in the order of the project, the
+/// page itself included; none while the project names no property or the page has no value of it.
+pub fn pages_alike(prj: &Project, page: usize) -> Vec<usize> {
+    let key = get(prj, &Object::Project, PAGES_ALIKE_BY);
+    let key = key.trim();
+    if key.is_empty() || COMPARING_PAGES.replace(true) {
+        return Vec::new();
+    }
+    let value = |i: usize| get(prj, &Object::Page(prj.pages[i].id), key);
+    let own = value(page);
+    let alike = if own.is_empty() { Vec::new() } else { (0..prj.pages.len()).filter(|&i| i == page || value(i) == own).collect() };
+    COMPARING_PAGES.set(false);
+    alike
+}
+
+/// What the property `key` of a page says about the pages of its section.
+fn section_text(prj: &Project, page_i: usize, key: &str) -> String {
+    match key {
+        "page.section_pages" => {
+            let section=crate::sections::of_page(prj,page_i);
+            prj.pages.iter().enumerate().filter(|(i,_)|crate::sections::of_page(prj,*i)==section).count().to_string()
+        }
+        "page.section_last_number" => {
+            let section=crate::sections::of_page(prj,page_i);
+            (0..prj.pages.len()).filter(|&i|crate::sections::of_page(prj,i)==section)
+                .map(|i|crate::sections::local_name(prj,i)).max_by(|a,b|crate::model::natural_cmp(a,b))
+                .unwrap_or_default().to_owned()
+        }
+        _ => {
+            let section=crate::sections::of_page(prj,page_i);
+            let same=|i:&usize|crate::sections::of_page(prj,*i)==section;
+            let other=if key=="page.previous_local_name" {(0..page_i).rev().find(same)} else {(page_i+1..prj.pages.len()).find(same)};
+            other.map(|i|crate::sections::local_name(prj,i).to_owned()).unwrap_or_default()
+        }
+    }
+}
+
+/// What the property `key` of a page says about the [`pages_alike`].
+fn alike_text(prj: &Project, page: usize, key: &str) -> String {
+    let alike = pages_alike(prj, page);
+    match key {
+        "page.alike_names" => alike.iter().map(|&i| prj.printed_page_name(i, &prj.page_full_name(&prj.pages[i]))).collect::<Vec<_>>().join(", "),
+        _ if alike.is_empty() => String::new(),
+        "page.alike_count" => alike.len().to_string(),
+        _ => alike.iter().position(|&i| i == page).map_or_else(String::new, |n| (n + 1).to_string()),
+    }
+}
+
 pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
     let yes_no = |b: bool| if b { "true".to_string() } else { "false".to_string() };
     match obj {
@@ -2661,27 +2781,15 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
             Some(match key {
                 "page.name" => pg.name.clone(),
                 "page.description" => pg.description.clone(),
-                "page.full_name" => format!("{}/{}", crate::structure::page_designation(pg), pg.name),
-                "page.designation" => crate::structure::page_designation(pg),
+                "page.full_name" => format!("{}/{}", prj.page_designation(pg), pg.name),
+                "page.printed_name" => prj.printed_page_name(page_i, &pg.name),
+                "page.counter" => (page_i + 1).to_string(),
+                "page.designation" => prj.page_designation(pg),
                 "page.document" => pg.designation.get("document").cloned().unwrap_or_default(),
                 "page.document.description" => prj.structures.code_description("document", pg.designation.get("document").map_or("", String::as_str)).to_string(),
                 "page.local_name" => crate::sections::local_name(prj,page_i).to_owned(),
-                "page.section_pages" => {
-                    let section=crate::sections::of_page(prj,page_i);
-                    prj.pages.iter().enumerate().filter(|(i,_)|crate::sections::of_page(prj,*i)==section).count().to_string()
-                }
-                "page.section_last_number" => {
-                    let section=crate::sections::of_page(prj,page_i);
-                    (0..prj.pages.len()).filter(|&i|crate::sections::of_page(prj,i)==section)
-                        .map(|i|crate::sections::local_name(prj,i)).max_by(|a,b|crate::model::natural_cmp(a,b))
-                        .unwrap_or_default().to_owned()
-                }
-                "page.previous_local_name"|"page.next_local_name" => {
-                    let section=crate::sections::of_page(prj,page_i);
-                    let same=|i:&usize|crate::sections::of_page(prj,*i)==section;
-                    let other=if key=="page.previous_local_name" {(0..page_i).rev().find(same)} else {(page_i+1..prj.pages.len()).find(same)};
-                    other.map(|i|crate::sections::local_name(prj,i).to_owned()).unwrap_or_default()
-                }
+                "page.alike_count" | "page.alike_names" | "page.alike_counter" => alike_text(prj, page_i, key),
+                "page.section_pages" | "page.section_last_number" | "page.previous_local_name" | "page.next_local_name" => section_text(prj, page_i, key),
                 "page.function_designation"=>format!("={}",pg.function.trim_start_matches('=')),
                 "page.location_designation"=>format!("+{}",pg.location.trim_start_matches('+')),
                 "page.type" => pg.kind.label(),
@@ -2711,12 +2819,12 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "device.description" => dev.map(|d| d.description.clone()).unwrap_or_default(),
                 "device.function_text" => syms.first().map(|(_, s)| s.function_text.clone()).or_else(|| crate::model::plugs::definition(prj, tag).map(|d| d.text.clone())).unwrap_or_default(),
                 "device.letter" => dt.name.trim_start_matches('-').chars().take_while(|c| c.is_alphabetic()).collect(),
-                "device.structure" => dt.structure(),
-                "device.assignment" => dt.assignment.clone(),
-                "device.function" => dt.function.clone(),
-                "device.installation" => dt.installation.clone(),
-                "device.location" => dt.location.clone(),
-                "device.other" => dt.other.clone(),
+                "device.structure" => prj.device_structure(tag).structure(),
+                "device.assignment" => prj.device_structure(tag).assignment,
+                "device.function" => prj.device_structure(tag).function,
+                "device.installation" => prj.device_structure(tag).installation,
+                "device.location" => prj.device_structure(tag).location,
+                "device.other" => prj.device_structure(tag).other,
                 "device.part_type" => crate::structure::part_type(prj, tag).unwrap_or_default(),
                 "device.main_position" => syms.first().map(|(pi, s)| position(prj, *pi, s)).unwrap_or_default(),
                 "device.functions" => syms.len().to_string(),
@@ -2767,6 +2875,12 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "function.category" => functions::of_symbol(prj, s).map(|f| f.category.title().to_string()).unwrap_or_default(),
                 "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| f.func(&d)), Some(Func::Main { .. }))),
                 "terminal.strip" | "plc.card" => s.tag.clone(),
+                "function.bus_system" => bus_data(prj, s, |p| p.kind.title().to_string()),
+                "function.bus_network" => bus_data(prj, s, |p| if p.network_name.is_empty() { prj.plc.bus_name(p.bus).to_string() } else { p.network_name.clone() }),
+                "function.bus_address" => bus_data(prj, s, |p| p.address.clone()),
+                "function.bus_subnet_mask" => bus_data(prj, s, |p| p.net.subnet_mask.clone()),
+                "function.bus_interface" => bus_data(prj, s, |p| p.net.interface.clone()),
+                "function.bus_logical_network" => bus_data(prj, s, |p| p.net.logical_network.clone()),
                 _ => return None,
             })
         }
@@ -2777,16 +2891,32 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "cable.type" => c.cable_type.clone(),
                 "cable.description" => c.description.clone(),
                 "cable.cores" => c.cores.clone(),
+                "cable.core_pairs" => c.core_pairs.clone(),
                 "cable.core_count" => c.core_list().len().to_string(),
                 "cable.cross_section" => c.cross_section.clone(),
                 "cable.length" => if c.length == 0.0 { String::new() } else { num(c.length as f64) },
                 "cable.part" => c.part.clone(),
                 "cable.diameter" => if c.diameter == 0.0 { String::new() } else { num(c.diameter as f64) },
+                "cable.size" => cable_size::size(c),
+                "cable.type_size" => cable_size::type_and_size(c),
+                "cable.size_length" => cable_size::with_length(&cable_size::size(c), c, prj.wire_settings.cable_length_unit),
+                "cable.type_size_length" => cable_size::with_length(&cable_size::type_and_size(c), c, prj.wire_settings.cable_length_unit),
                 _ => return None,
             })
         }
         Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Place(_) | Object::Derived(..) => None,
     }
+}
+
+/// What `of` gives for the bus ports the symbol shows, each value once.
+fn bus_data(prj: &Project, s: &SymbolInst, of: impl Fn(&crate::model::plc_hw::BusPort) -> String) -> String {
+    let mut out: Vec<String> = Vec::new();
+    for value in crate::model::plc_hw::ports_shown(prj, s).iter().map(|p| of(p)).filter(|v| !v.is_empty()) {
+        if !out.contains(&value) {
+            out.push(value);
+        }
+    }
+    out.join("; ")
 }
 
 /// What a placed symbol is to its device in the project index, the device list and the cross references.
@@ -2819,7 +2949,7 @@ pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Optio
         Func::Main { .. } => DeviceRole::Main,
         Func::Aux(_) | Func::Auxiliary => DeviceRole::Aux,
         Func::Plc => DeviceRole::Plc,
-        Func::Terminal | Func::Plug(_) | Func::Connection => DeviceRole::Other,
+        Func::Terminal | Func::Plug(_) | Func::Connection | Func::Splice | Func::Busbar => DeviceRole::Other,
         Func::Overview => DeviceRole::Overview,
         Func::Interruption | Func::Potential | Func::Junction | Func::Graphic => return None,
     })
@@ -2916,7 +3046,7 @@ pub struct PositionsFrom<'a> {
 
 impl<'a> PositionsFrom<'a> {
     pub fn new(prj: &'a Project, from: usize) -> Self {
-        let here = (prj.xref.structure == crate::model::XrefStructure::Different).then(|| crate::structure::page_designation(&prj.pages[from]));
+        let here = (prj.xref.structure == crate::model::XrefStructure::Different).then(|| prj.page_designation(&prj.pages[from]));
         PositionsFrom { prj, from, here, frames: Default::default(), asked: false, names: None }
     }
 
@@ -2927,7 +3057,7 @@ impl<'a> PositionsFrom<'a> {
         let there = &prj.pages[page];
         let designation = match prj.xref.structure {
             XrefStructure::Never => None,
-            XrefStructure::Always | XrefStructure::Different => Some(crate::structure::page_designation(there)).filter(|d| self.here.as_ref() != Some(d)),
+            XrefStructure::Always | XrefStructure::Different => Some(prj.page_designation(there)).filter(|d| self.here.as_ref() != Some(d)),
         };
         let mut name = there.name.as_str();
         if prj.xref.page == XrefPage::LocalInSection && crate::sections::of_page(prj, page) == crate::sections::of_page(prj, self.from) {
@@ -2936,11 +3066,13 @@ impl<'a> PositionsFrom<'a> {
                 name = local;
             }
         }
-        let reference = crate::frame::cross_reference_in(prj, self.frames.of(prj, page), page, name, pos);
-        match designation {
-            Some(d) => d + &reference,
+        let reference = crate::frame::cross_reference_in(prj, self.frames.of(prj, page), page, name, pos, page == self.from);
+        let text = match designation {
             None => reference,
-        }
+            Some(_) if prj.xref.format.differing_aspects => prj.differing_designation(there, &prj.pages[self.from]) + &reference,
+            Some(d) => d + &reference,
+        };
+        if prj.xref.format.parentheses { format!("({text})") } else { text }
     }
 
     /// Whether a page has the full name `name`.
@@ -2962,7 +3094,7 @@ fn short_position(prj: &Project, page: usize, s: &SymbolInst) -> String {
 }
 
 fn position(prj: &Project, page_i: usize, s: &SymbolInst) -> String {
-    format!("{}{}", crate::structure::page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
+    format!("{}{}", prj.page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
 }
 
 fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), String> {
@@ -3058,8 +3190,13 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                 "cable.cores" => {
                     let old = c.core_list();
                     c.cores = v.clone();
+                    // As typed in the editor (`enter_cores`): renamed cores keep their pairs, by their places.
+                    if c.core_list().len() != old.len() {
+                        c.core_pairs.clear();
+                    }
                     c.rename_core_rows(&old);
                 }
+                "cable.core_pairs" => c.set_pairs(v.split_whitespace()),
                 "cable.cross_section" => c.cross_section = v.clone(),
                 "cable.length" => c.length = f(),
                 "cable.part" => c.part = v.clone(),

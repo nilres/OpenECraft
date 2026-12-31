@@ -5,7 +5,7 @@ fn acc(number: &str) -> Part {
 }
 
 fn component(number: &str, quantity: f32) -> Component {
-    Component { number: number.into(), quantity }
+    Component { number: number.into(), quantity, ..Default::default() }
 }
 
 /// Two main parts that require the same list, which holds two of `A`.
@@ -179,7 +179,7 @@ fn an_update_from_the_database_brings_a_list_the_part_got_later() {
     let mut old = Project::default();
     old.parts.push(Part { number: "M1".into(), ..Default::default() });
     assign_part(&mut old, &PartsDb::default(), "-K1", "M1", 1).unwrap();
-    super::super::sync_project_from_db(&mut old, &db);
+    super::super::sync_with_db(&mut old, &db, |_, _| true);
     assert!([key.as_str(), "A"].iter().all(|n| old.parts.iter().any(|p| p.number == *n)));
     assert_eq!(rows(&old, "-K1"), [row("M1", 1)], "the device gains no part");
 }

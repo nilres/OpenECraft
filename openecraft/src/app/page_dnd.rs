@@ -220,7 +220,7 @@ impl App {
         let Some(pos) = ctx.pointer_latest_pos() else { return };
         let prj = &self.session.prj;
         let title = match dragged {
-            Dragged::Page(p) => prj.pages.get(p).map(|pg| format!("{}   {}", structure::page_full_name(pg), pg.description)).unwrap_or_default(),
+            Dragged::Page(p) => prj.pages.get(p).map(|pg| format!("{}   {}", prj.page_full_name(pg), pg.description)).unwrap_or_default(),
             Dragged::Section(id) => sections::title(prj, id),
         };
         let kind = match dragged {

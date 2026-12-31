@@ -169,6 +169,9 @@ fn electrical_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = int_in(a, "grouped", 1, u32::MAX.into())? {
             el.conditions.grouped = v as u32;
         }
+        if let Some(v) = num_in(a, "earth_resistance", 0.0, NO_MAX)? {
+            el.supply.earth_resistance = v;
+        }
         if let Some(v) = a.str("sizing_tables") {
             if !v.is_empty() && conductors::by_id(v).is_none() {
                 return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown sizing tables: {}", v)));
@@ -188,9 +191,6 @@ fn electrical_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(v) = a.value("free_air").and_then(Value::as_bool) {
             el.conditions.nfpa.free_air = v;
-        }
-        if let Some(v) = num_in(a, "earth_resistance", 0.0, NO_MAX)? {
-            el.supply.earth_resistance = v;
         }
         if let Some(v) = num_in(a, "rx", 0.0, NO_MAX)? {
             el.supply.rx = v;

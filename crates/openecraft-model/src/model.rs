@@ -23,7 +23,10 @@ pub const ISO_TEXT_HEIGHTS: &str = "project.iso_text_heights";
 
 /// Version of the project file format written by this program (see
 /// [`crate::archive::convert`]).
+pub mod address_schemes;
+pub mod member_numbering;
 pub mod allocation;
+mod station_cards;
 pub mod translation;
 pub mod wiring;
 pub mod marking;
@@ -37,8 +40,14 @@ pub mod page_types;
 pub mod records;
 pub mod numbering_schemes;
 pub mod scripts;
+pub mod bill_numbers;
+pub mod monitored;
 pub mod graphics;
 pub mod potentials;
+pub mod cable_ends;
+pub mod wiring_rules;
+pub mod cable_selection;
+pub mod cable_size;
 pub mod checks;
 pub mod mounting;
 pub mod preplanning;
@@ -49,6 +58,7 @@ pub mod plugs;
 pub mod terminal_blocks;
 pub mod terminal_order;
 pub mod jumper_links;
+pub mod strip_accessories;
 pub mod part_refs;
 pub mod harness;
 pub mod config;
@@ -83,7 +93,6 @@ pub mod grid;
 pub mod integration;
 pub mod field;
 pub mod plc_hw;
-mod station_cards;
 pub mod devdesc;
 pub mod symlib;
 pub mod forms;
@@ -91,6 +100,7 @@ pub mod report_blocks;
 pub mod document;
 pub mod routing3d;
 pub mod panel;
+pub mod panel_labels;
 pub mod ops;
 pub mod functions;
 pub mod safety;
@@ -103,17 +113,23 @@ pub mod climate;
 pub mod lighting;
 pub mod props;
 pub mod arrangement;
+pub mod contact_image;
+pub mod reference_format;
 pub mod standards;
 pub mod ref_drawing;
 pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
+pub use contact_image::*;
+pub use reference_format::*;
 pub mod extra;
 pub mod page_graphics;
+pub mod page_groups;
 pub mod unreadable;
 pub mod file_format;
 pub mod part_symbols;
 pub use file_format::FileFormat;
 pub use jumper_links::{JumperEnd, JumperLink};
+pub use strip_accessories::StripAccessory;
 pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 pub use shared_list::{EnclosureList, PageList, SharedList};
 /// The file format this version writes and the newest it reads: 3 has the hidden
@@ -170,13 +186,29 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
 pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
-/// The newest file format this version reads and writes. 2026.12.28 holds what came after 0.1.8, which writes
+/// The newest file format this version reads and writes. 2026.12.30 holds negated and switched-off filters of report
+/// forms ([`forms::RowFilter::negated`], roadmap F14.4), which the builds of 2026.12.28 would apply the plain way round,
+/// arc segments of polylines ([`Shape::arcs`], roadmap F02.8), which they would draw straight, the groups of page items
+/// ([`Page::groups`], roadmap F02.8), the group a project option is a choice of and its sections
+/// ([`options::ModelOption::group`], [`options::ModelOption::sections`], roadmap F12.6), the columns of a report form that
+/// start a new page ([`forms::ReportForm::new_page`], roadmap F14.4), the device a component of a module belongs to
+/// ([`crate::parts::Component::tag`], roadmap F04.13), the extra length of the field cables at a device (the built-in property
+/// `device.field_cable_extra_length`, roadmap F09.13) and the simultaneity factors of the climate settings and of a device
+/// ([`climate::Climate::simultaneity`], the built-in property `device.simultaneity_factor`, roadmap F16.18), all of which
+/// they would drop on a save.
+///
+/// 2026.12.28 holds what came after 0.1.8, which writes
 /// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
 /// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
-/// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, which it
-/// would drop on a save, as it would the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
-/// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
-/// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
+/// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, the rules for the wiring order of nets
+/// ([`wiring_rules`]), the order a release keeps ([`revision::Revision::wiring`]) and what cables show as their ends
+/// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]), the standard cable
+/// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]), the unit of cable lengths
+/// ([`WireSettings::cable_length_unit`]), the colour of cable cores ([`WireSettings::core_colors`]), the mark of the connection
+/// definition points ([`WireSettings::point_mark`]) and the names of drawn shields ([`CableDef::shield_name`]), which it would
+/// drop on a save, as it would the earth resistance of the supply
+/// ([`electrical::Supply::earth_resistance`]). A safety subsystem can be without a category and state an identical second
+/// channel ([`safety::Subsystem`]), both left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
 /// set, which 0.1.8 would drop on a save. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
@@ -192,14 +224,51 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A text of a symbol can have a width factor ([`crate::symbols::Prim::Text`], roadmap 1.22), left out when it is 1.
 /// The project can hold files collected from its links ([`Project::collected_files`], roadmap 3.23), which the builds
 /// before would drop on a save, as they would the definition of a plug ([`plugs::PlugData::definition`]) and the pins a
-/// part is on ([`crate::parts::PartRef::pins`], roadmap F08.15).
+/// part is on ([`crate::parts::PartRef::pins`], roadmap F08.15). A page can have break points ([`JunctionKind::Break`], roadmap F06.1), a kind the
+/// builds before cannot read.
 /// A symbol can be retired ([`symlib::UserSymbol::retired`], F05.4), left out when it is not.
 /// A report block can keep a page for an empty result ([`report_blocks::ReportBlock::empty_page`], roadmap 2.33).
+/// The parts can have position numbers of the bill of materials ([`Project::bill_numbers`], roadmap F13.13), which the
+/// builds before would drop on a save.
+/// It can have a list of monitored parts ([`Project::monitored_parts`], roadmap F04.13), which they would drop too.
+/// Functions can be kept unplaced ([`Project::unplaced_functions`], roadmap F04.12), which the builds before would drop on
+/// a save.
+/// A terminal strip can be left out of reports ([`StripData::left_out`], roadmap F08.1), which the builds before would
+/// drop on a save.
+/// A terminal strip can have entered accessories ([`StripData::accessories`], roadmap F08.4), which the builds before
+/// would drop on a save.
+/// A terminal can be drawn open ([`SymbolInst::opened`], roadmap F08.8), which the builds before would drop on a save.
+/// A terminal can be a main terminal with a part for its area ([`SymbolInst::area_start`], roadmap F08.5), which the
+/// builds before would drop on a save.
+/// A terminal can have its sides swapped ([`SymbolInst::sides_swapped`], roadmap F08.3), which the builds before would
+/// drop on a save.
+/// A terminal can be drawn in pieces ([`SymbolInst::piece`], roadmap F08.9), whose wires the builds before would take
+/// for open.
+/// A definition point can set the wire type, the part and the length of its connection ([`ConnDef`], roadmap F06.6),
+/// which the builds before would drop on a save, as they would the wire type and the part of a potential, a connection
+/// class and the project default ([`potentials::WireDefaults`], roadmap F06.4), that the default passes on
+/// through the potentials, and the potential a name is a signal of ([`potentials::PotentialDef::signal_of`],
+/// roadmap F06.12). A potential and a definition point also name the layer their connections are drawn as
+/// (roadmap F06.6), and the project one per type of potential (F06.12). A potential has a frequency and counter
+/// potentials.
 /// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
+/// The bus systems have further kinds ([`devdesc::BusKind`], roadmap F10.3), which the builds before cannot read, and a
+/// station and a bus port network data ([`plc_hw::PortNet`]), and a card plugged into its head station bus ports managed
+/// there ([`PlcCard::ports_at_head`]), which they would drop on a save. The
+/// project has schemes of the numbering with PLC data ([`plc_hw::numbering`], F10.11) and a format of its own for the wire numbers at PLC points
+/// ([`WireNumbering::plc_format`]), which they would drop too.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
 /// The enclosures can have dimensions on their faces ([`panel::Enclosure::face_dimensions`]) and the layout units it is shown
 /// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
+/// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), which the
+/// builds before cannot read, and exceptions, names of its programs, the strategy a next tool, holding tabs and their rework, a cutout a shape
+/// ([`panel::CutoutForm`]), which they would drop on a save.
+/// A macro can have a version and a source, and a macro box holds them with the description of its macro
+/// ([`macros::MacroData`], roadmap F12.4), and the project has update schemes of macros
+/// ([`macro_box::MacroUpdateScheme`], roadmap F12.5), which the builds before would drop on a save.
+/// The rules of the panel layout checks have a limit for the difference of the power loss between the halves of an
+/// enclosure ([`panel::PanelRules::loss_difference`], roadmap F16.18), which the builds before would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -208,7 +277,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// release renames it after the release's date (`docs/releasing.md`). Development builds thus
 /// write a format every later release reads (as older, upgraded with a backup) and no earlier
 /// one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 28);
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 30);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, the drawn IDs the source of the pages on disk read after the open, and the counters this program has for itself
 /// ([`crate::objectid::Numbers`]).
@@ -357,6 +426,21 @@ pub struct Project {
     /// (`openecraft_core::compare::matching::scheme`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub comparison_schemes: Vec<comparison::ComparisonScheme>,
+    /// The labelling schemes of the mounting layout pages (roadmap F16.9), named by [`Page::label_scheme`].
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub panel_label_schemes: Vec<panel_labels::PanelLabelScheme>,
+    /// The PLC address schemes of the project (roadmap F10.4), named by [`plc_hw::Station::address_scheme`].
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub address_schemes: Vec<address_schemes::AddressScheme>,
+    /// The numbering rules of terminals and plug pins kept by a name (roadmap F08.13).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub member_numberings: Vec<member_numbering::MemberNumbering>,
+    /// The schemes of the numbering with the data of PLC points (roadmap F10.11).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub plc_numbering_schemes: Vec<plc_hw::numbering::PointNumbering>,
+    /// Which placed macros an update takes, kept by a name (roadmap F12.5).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub macro_update_schemes: Vec<macro_box::MacroUpdateScheme>,
     /// The files collected from the links of the project (roadmap 3.23), each name once: a link `document:<name>`
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -366,6 +450,12 @@ pub struct Project {
     /// can contain ([`config::ConfigInstance`]), with parameters or not.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub component_classes: Vec<openecraft_parts::Shared<macros::Macro>>,
+    /// The position numbers of the bill of materials (roadmap F13.13).
+    #[serde(skip_serializing_if = "bill_numbers::BillNumbers::is_empty")]
+    pub bill_numbers: bill_numbers::BillNumbers,
+    /// The parts the project is meant to use, with their number (roadmap F04.13).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub monitored_parts: Vec<monitored::MonitoredPart>,
     /// The kinds of the records of plugins (roadmap 2.47), by their key `<plugin>.<name>`.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub record_kinds: BTreeMap<String, records::RecordKind>,
@@ -488,7 +578,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, panel_label_schemes, address_schemes, member_numberings, plc_numbering_schemes, macro_update_schemes, collected_files, monitored_parts, bill_numbers, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -532,8 +622,15 @@ impl Project {
             scripts: scripts.clone(),
             numbering_schemes: numbering_schemes.clone(),
             comparison_schemes: comparison_schemes.clone(),
+            panel_label_schemes: panel_label_schemes.clone(),
+            address_schemes: address_schemes.clone(),
+            member_numberings: member_numberings.clone(),
+            plc_numbering_schemes: plc_numbering_schemes.clone(),
+            macro_update_schemes: macro_update_schemes.clone(),
             collected_files: collected_files.clone(),
             component_classes: component_classes.clone(),
+            bill_numbers: bill_numbers.clone(),
+            monitored_parts: monitored_parts.clone(),
             record_kinds: record_kinds.clone(),
             records: records.clone(),
             layers: layers.clone(),
@@ -618,8 +715,15 @@ impl Default for Project {
             scripts: Vec::new(),
             numbering_schemes: Vec::new(),
             comparison_schemes: Vec::new(),
+            panel_label_schemes: Vec::new(),
+            address_schemes: Vec::new(),
+            member_numberings: Vec::new(),
+            plc_numbering_schemes: Vec::new(),
+            macro_update_schemes: Vec::new(),
             collected_files: Vec::new(),
             component_classes: Vec::new(),
+            bill_numbers: Default::default(),
+            monitored_parts: Vec::new(),
             record_kinds: Default::default(),
             records: Default::default(),
             layers: Vec::new(),
@@ -784,6 +888,8 @@ pub enum ReportKind {
     TerminalLineup,
     TerminalStripOverview,
     TerminalConnections,
+    /// The terminal diagram with a row for each pair of an external and an internal connection point.
+    TerminalPoints,
     PlugDiagram,
     PinConnections,
     ConnectionList,
@@ -801,6 +907,8 @@ pub enum ReportKind {
     PanelLegend,
     /// Holes and cutouts of the faces of the enclosures with their dimensions.
     DrillingPattern,
+    /// Every cutout of the sheets with its shape, place and size.
+    CutoutLegend,
     Climate,
     /// Temperature-rise verification of the enclosures by calculation (IEC 61439-1,
     /// 10.10.4: permissible power loss, IEC/TR 60890).
@@ -849,20 +957,42 @@ pub enum ReportKind {
     AssemblyRatings,
     /// The KNX devices with their individual addresses, lines and bus current.
     KnxDevices,
+    /// Every part where it is used, not summed (the bill of materials sums them).
+    DevicePartsList,
+    PlugOverview,
+    PartCompanies,
+    SymbolOverview,
+    /// Title blocks, report forms and report definitions with the pages that use them.
+    FormsOverview,
+    FrameOverview,
+    OptionsOverview,
+    ConnectionTracking,
+    /// The assemblies the project uses with their components.
+    AssemblyOverview,
+    /// The PLC cards with their place, the points used and the addresses they take.
+    PlcCardOverview,
+    /// The macros placed on the pages with their variant and the values of their placeholders.
+    PlacedMacros,
+    /// The data of the project itself, for a title page.
+    TitlePage,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 57] = [
+    pub const ALL: [ReportKind; 71] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
         ReportKind::BillOfMaterials,
+        ReportKind::DevicePartsList,
+        ReportKind::PartCompanies,
         ReportKind::TerminalDiagram,
         ReportKind::TerminalLineup,
         ReportKind::TerminalStripOverview,
         ReportKind::TerminalConnections,
+        ReportKind::TerminalPoints,
         ReportKind::PlugDiagram,
         ReportKind::PinConnections,
+        ReportKind::PlugOverview,
         ReportKind::ConnectionList,
         ReportKind::DeviceConnections,
         ReportKind::PlcAssignment,
@@ -880,6 +1010,7 @@ impl ReportKind {
         ReportKind::CopperBars,
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
+        ReportKind::CutoutLegend,
         ReportKind::Climate,
         ReportKind::TemperatureRise,
         ReportKind::Marking,
@@ -910,6 +1041,15 @@ impl ReportKind {
         ReportKind::BoardOverview,
         ReportKind::AssemblyRatings,
         ReportKind::KnxDevices,
+        ReportKind::SymbolOverview,
+        ReportKind::FormsOverview,
+        ReportKind::FrameOverview,
+        ReportKind::OptionsOverview,
+        ReportKind::ConnectionTracking,
+        ReportKind::AssemblyOverview,
+        ReportKind::PlcCardOverview,
+        ReportKind::PlacedMacros,
+        ReportKind::TitlePage,
     ];
 
     /// English catalog key of the title.
@@ -922,6 +1062,7 @@ impl ReportKind {
             ReportKind::TerminalLineup => tr_const!("Terminal line-up"),
             ReportKind::TerminalStripOverview => tr_const!("Terminal strip overview"),
             ReportKind::TerminalConnections => tr_const!("Terminal connection diagram"),
+            ReportKind::TerminalPoints => tr_const!("Terminal diagram by connection point"),
             ReportKind::PlugDiagram => tr_const!("Plug diagram"),
             ReportKind::PinConnections => tr_const!("Pin connection diagram"),
             ReportKind::DeviceConnections => tr_const!("Device connection diagram"),
@@ -938,6 +1079,7 @@ impl ReportKind {
             ReportKind::HarnessData => tr_const!("Harness data"),
             ReportKind::DuctFill => tr_const!("Duct fill levels"),
             ReportKind::DrillingPattern => tr_const!("Drilling pattern"),
+            ReportKind::CutoutLegend => tr_const!("Cutout legend"),
             ReportKind::Climate => tr_const!("Enclosure climate"),
             ReportKind::TemperatureRise => tr_const!("Temperature-rise verification (IEC 61439-1)"),
             ReportKind::Marking => tr_const!("Marking"),
@@ -972,6 +1114,18 @@ impl ReportKind {
             ReportKind::CopperBars => tr_const!("Copper bars"),
             ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
             ReportKind::KnxDevices => tr_const!("KNX devices (individual addresses, bus current)"),
+            ReportKind::DevicePartsList => tr_const!("Parts list (per device)"),
+            ReportKind::PlugOverview => tr_const!("Plug overview"),
+            ReportKind::PartCompanies => tr_const!("Manufacturers and suppliers"),
+            ReportKind::SymbolOverview => tr_const!("Symbol overview"),
+            ReportKind::FormsOverview => tr_const!("Forms documentation"),
+            ReportKind::FrameOverview => tr_const!("Plot frame documentation"),
+            ReportKind::OptionsOverview => tr_const!("Project options overview"),
+            ReportKind::ConnectionTracking => tr_const!("Connection tracking"),
+            ReportKind::AssemblyOverview => tr_const!("Assembly overview"),
+            ReportKind::PlcCardOverview => tr_const!("PLC card overview"),
+            ReportKind::PlacedMacros => tr_const!("Placed macros"),
+            ReportKind::TitlePage => tr_const!("Title page"),
         }
     }
 
@@ -990,6 +1144,7 @@ impl ReportKind {
             ReportKind::TerminalLineup => "terminal_lineup",
             ReportKind::TerminalStripOverview => "terminal_strip_overview",
             ReportKind::TerminalConnections => "terminal_connections",
+            ReportKind::TerminalPoints => "terminal_points",
             ReportKind::PlugDiagram => "plug_diagram",
             ReportKind::PinConnections => "pin_connections",
             ReportKind::ConnectionList => "connection_list",
@@ -1006,6 +1161,7 @@ impl ReportKind {
             ReportKind::DuctFill => "duct_fill",
             ReportKind::PanelLegend => "panel_legend",
             ReportKind::DrillingPattern => "drilling_pattern",
+            ReportKind::CutoutLegend => "cutout_legend",
             ReportKind::Climate => "climate",
             ReportKind::TemperatureRise => "temperature_rise",
             ReportKind::Marking => "marking",
@@ -1040,6 +1196,18 @@ impl ReportKind {
             ReportKind::CopperBars => "copper_bars",
             ReportKind::AssemblyRatings => "assembly_ratings",
             ReportKind::KnxDevices => "knx_devices",
+            ReportKind::DevicePartsList => "device_parts_list",
+            ReportKind::PlugOverview => "plug_overview",
+            ReportKind::PartCompanies => "part_companies",
+            ReportKind::SymbolOverview => "symbol_overview",
+            ReportKind::FormsOverview => "forms_overview",
+            ReportKind::FrameOverview => "frame_overview",
+            ReportKind::OptionsOverview => "options_overview",
+            ReportKind::ConnectionTracking => "connection_tracking",
+            ReportKind::AssemblyOverview => "assembly_overview",
+            ReportKind::PlcCardOverview => "plc_card_overview",
+            ReportKind::PlacedMacros => "placed_macros",
+            ReportKind::TitlePage => "title_page",
         }
     }
 
@@ -1209,6 +1377,9 @@ pub struct Page {
     /// all faces that carry items side by side.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mounting_face: Option<panel::Face>,
+    /// The labelling scheme of a mounting layout page (roadmap F16.9); empty: the drawing chooses the labels.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub label_scheme: String,
     /// Report pages: what part of the report the page shows (report blocks, pages
     /// output from other projects); none: the first rows of the whole report.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1257,6 +1428,12 @@ pub struct Page {
     /// check "Lines left by a move" lists those whose connection point is still open.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub moved_lines: Vec<MovedLine>,
+    /// The groups of the items of the page (roadmap F02.8).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub groups: Vec<page_groups::Group>,
+    /// The revisions the page was completed for, the latest last (roadmap F19.3).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub revision_data: Vec<revision::PageRevision>,
     /// The items of the page that belong to inactive options (roadmap 2.23): the lists above hold
     /// only what is in effect, so that no reader takes these by mistake
     /// ([`Page::switched_off_items`]).
@@ -1358,9 +1535,38 @@ impl ViewDir {
     }
 }
 
+/// What of the enclosure a model view shows (roadmap F16.9): everything, or the items that meet every condition set.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ViewContent {
+    /// Only what is on this mounting surface.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub face: Option<panel::Face>,
+    /// Only items of these kinds; empty: every kind.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub kinds: Vec<panel::ItemKind>,
+    /// Only these items with what is mounted on them; empty: every item.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub items: Vec<u64>,
+    /// The enclosure itself (body, plates, doors) around the chosen items too.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub enclosure: bool,
+}
+
+impl ViewContent {
+    /// Nothing is chosen: the view shows everything.
+    pub fn is_all(&self) -> bool {
+        self.face.is_none() && self.kinds.is_empty() && self.items.is_empty()
+    }
+}
+
+fn whole(c: &ViewContent) -> bool {
+    *c == ViewContent::default()
+}
+
 /// One view of a model view page: the direction it looks from, the doors, the overall
-/// dimensions and where it stands on the page.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+/// dimensions, what it shows and where it stands on the page.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ViewPlace {
     pub dir: ViewDir,
@@ -1375,6 +1581,11 @@ pub struct ViewPlace {
     /// area; `None`: beside the other views.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub at: Option<[f32; 2]>,
+    #[serde(skip_serializing_if = "whole")]
+    pub content: ViewContent,
+    /// The picture of a frozen view, which no longer follows the layout (`openecraft_core::modelview::freeze`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frozen: Option<document::Document>,
 }
 
 /// The plane a model view is cut at: what lies beyond `at` (mm, along `axis`) is left
@@ -1421,13 +1632,17 @@ pub struct ModelView {
     pub explode_axis: Axis3,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub dimensions: Vec<HandDim>,
-    /// The first view: doors, overall dimensions and place as in [`ViewPlace`].
+    /// The first view: doors, overall dimensions, place, content and frozen picture as in [`ViewPlace`].
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub doors: bool,
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub overall: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub at: Option<[f32; 2]>,
+    #[serde(skip_serializing_if = "whole")]
+    pub content: ViewContent,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frozen: Option<document::Document>,
     /// The views after the first one.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub views: Vec<ViewPlace>,
@@ -1460,17 +1675,17 @@ impl ModelView {
 
     /// The views of the page, the first one first.
     pub fn places(&self) -> Vec<ViewPlace> {
-        std::iter::once(self.first()).chain(self.views.iter().copied()).collect()
+        std::iter::once(self.first()).chain(self.views.iter().cloned()).collect()
     }
 
     pub fn first(&self) -> ViewPlace {
-        ViewPlace { dir: self.dir, doors: self.doors, overall: self.overall, at: self.at }
+        ViewPlace { dir: self.dir, doors: self.doors, overall: self.overall, at: self.at, content: self.content.clone(), frozen: self.frozen.clone() }
     }
 
     /// Changes view `i` (0: the first one).
     pub fn set_place(&mut self, i: usize, v: ViewPlace) {
         if i == 0 {
-            (self.dir, self.doors, self.overall, self.at) = (v.dir, v.doors, v.overall, v.at);
+            (self.dir, self.doors, self.overall, self.at, self.content, self.frozen) = (v.dir, v.doors, v.overall, v.at, v.content, v.frozen);
         } else if let Some(x) = self.views.get_mut(i - 1) {
             *x = v;
         }
@@ -1733,6 +1948,7 @@ impl Page {
             plan: PlanView::default(),
             model: ModelView::default(),
             mounting_face: None,
+            label_scheme: String::new(),
             report: None,
             symbols: Vec::new(),
             wires: Vec::new(),
@@ -1749,6 +1965,8 @@ impl Page {
             structure_boxes: Vec::new(),
             regions: Vec::new(),
             moved_lines: Vec::new(),
+            groups: Vec::new(),
+            revision_data: Vec::new(),
             switched_off: Vec::new(),
             extra: Default::default(),
             disk: None,
@@ -1842,6 +2060,9 @@ pub struct SymbolInst {
     /// or the point where its lines cross (a cross) relative to `pos`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub contact_image_offset: Option<P>,
+    /// Form and options of the contact image of this device; None: those of the project.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contact_image_style: Option<ContactImageStyle>,
     /// Connection point designations placed by hand, one per symbol pin (missing or
     /// default ones are placed automatically).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1867,7 +2088,8 @@ pub struct SymbolInst {
     pub level: Option<u8>,
     /// Terminals and plug pins: place among the terminals of the strip or the pins of the plug,
     /// a key of [`crate::sort_key`]; empty: by designation among the keyed ones
-    /// ([`terminal_order`], roadmap 2.21).
+    /// ([`terminal_order`], roadmap 2.21). Interruption points: place among those of the name, as
+    /// set by hand; empty: after the keyed ones, in schematic order (roadmap F06.11).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
     /// Terminals on an upper level: the hidden ID of the terminal whose block they stand on (0:
@@ -1875,6 +2097,21 @@ pub struct SymbolInst {
     /// leaves the blocks as they are ([`terminal_blocks`], roadmap 2.21).
     #[serde(skip_serializing_if = "stored_default")]
     pub block: u64,
+    /// Terminals: drawn open, so that its sides are not connected. What
+    /// shows nets sees it open; the calculations reckon with it closed (roadmap F08.8, `netlist::as_drawn`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub opened: bool,
+    /// Terminals: a main terminal, which begins an area of its strip that reaches to the next one (roadmap F08.5,
+    /// `strips::areas`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub area_start: bool,
+    /// Main terminals: number of the part of their area; empty: the parts of the strip.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub area_part: String,
+    /// Terminals: external and internal side are the other way round than its strip says
+    /// ([`StripData::external_below`], roadmap F08.3).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub sides_swapped: bool,
     /// The function template of its device's parts it was paired with: its place in the
     /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
     #[serde(skip_serializing_if = "is_zero")]
@@ -1905,10 +2142,18 @@ pub struct SymbolInst {
     /// 2.19, [`crate::placements`]); 0: the symbol is a function itself.
     #[serde(skip_serializing_if = "is_zero")]
     pub function: u64,
+    /// A further placement of a terminal that shows some of its connection points at another place, wired there
+    /// (roadmap F08.9, [`SymbolInst::is_piece`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub piece: bool,
     /// A symbol of a main function that is not the main function of its device (roadmap 2.19,
     /// `set_main_function`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub auxiliary: bool,
+    /// The tag was adopted from the neighbour in the search direction (roadmap F04.4) and is
+    /// derived again when the symbol is moved; a tag set by hand ([`SymbolInst::set_tag`]) is its own.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub adopted: bool,
     /// Function, terminal and PLC connection point property values.
     #[serde(skip_serializing_if = "properties::SymbolValues::is_empty")]
     pub values: properties::SymbolValues,
@@ -1985,6 +2230,7 @@ impl SymbolInst {
     /// every commit runs) looks the tag up: a tag that exists joins that device.
     pub fn set_tag(&mut self, tag: impl Into<String>) {
         self.tag = tag.into();
+        self.adopted = false;
         self.device = Default::default();
         self.cable_ref = Default::default();
     }
@@ -2157,6 +2403,7 @@ impl Default for SymbolInst {
             tag_offset: None,
             contact_image_place: None,
             contact_image_offset: None,
+            contact_image_style: None,
             pin_placements: Vec::new(),
             text_side: TextSide::Auto,
             label_place: None,
@@ -2165,6 +2412,11 @@ impl Default for SymbolInst {
             level: None,
             sort_key: String::new(),
             block: 0,
+            opened: false,
+            area_start: false,
+            area_part: String::new(),
+            sides_swapped: false,
+            piece: false,
             template: 0,
             props: Vec::new(),
             scheme: String::new(),
@@ -2175,6 +2427,7 @@ impl Default for SymbolInst {
             function_def: String::new(),
             function: 0,
             auxiliary: false,
+            adopted: false,
             values: Default::default(),
             plc_bindings: BTreeMap::new(),
             size: None,
@@ -2533,6 +2786,22 @@ impl Wire {
         self.drawn_points().windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
     }
 
+    /// Where the line `a`–`b` crosses the drawn wire first: the parameter on the line and the one on
+    /// the wire, both 0 to 1.
+    pub fn crossed_by(&self, a: P, b: P) -> Option<(f32, f32)> {
+        use crate::geom::segment_crossing;
+        if self.bend.is_none() {
+            return Some((segment_crossing(a, b, self.a, self.b)?, segment_crossing(self.a, self.b, a, b)?));
+        }
+        let points = self.drawn_points();
+        let segments = (points.len() - 1) as f32;
+        points.windows(2).enumerate().filter_map(|(i, s)| {
+            let on_line = segment_crossing(a, b, s[0], s[1])?;
+            let on_piece = segment_crossing(s[0], s[1], a, b)?;
+            Some((on_line, (i as f32 + on_piece) / segments))
+        }).min_by(|left, right| left.0.total_cmp(&right.0))
+    }
+
     /// The share of its drawn length from its end `a` at the place nearest to `q`, 0 to 1.
     pub fn share_at(&self, q: P) -> f32 {
         if self.bend.is_none() {
@@ -2621,6 +2890,10 @@ pub struct Cable {
     /// Core designations separated by blanks, e.g. "BN BK GY GNYE" or "1 2 3 GNYE".
     #[serde(skip_serializing_if = "stored_default")]
     pub cores: String,
+    /// The twisted pair (or triple, or quad) of each core in the order of [`Self::cores`], separated by blanks, `-` for
+    /// a core of none, e.g. "1 1 2 2" ([`Self::pair_of`]).
+    #[serde(skip_serializing_if = "stored_default")]
+    pub core_pairs: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub cross_section: String,
     /// Length in metres.
@@ -2650,15 +2923,40 @@ pub struct Cable {
     /// `shielded` and `shield_ends` of older files were (`Cable::migrate_shield`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub shields: Vec<line::Shield>,
+    /// Made by the automatic cable generation, whose next run may replace it; off for a cable
+    /// made or taken over by hand.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub generated: bool,
+    /// Its part is chosen by hand only: the automatic selection leaves it alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub manual_part: bool,
+    /// Source and target are the other way round than the rules say ([`WireSettings::cable_ends`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub exchange_ends: bool,
+    /// Its reports show the devices behind the plugs at its ends instead of the plug pins.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub connected_devices: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
 }
 
 impl Cable {
+    /// Property of the rated voltage where it is not that of the part.
+    pub const RATED_VOLTAGE: &str = "cable.voltage_rating";
+    /// Property of its second cross-section, in another unit; no calculation reads it.
+    pub const ALTERNATIVE_CROSS_SECTION: &str = "cable.alternative_cross_section";
+    /// Property of a cable whose length is known (measured, given or bought ready-made): no planning writes over it.
+    pub const FIXED_LENGTH: &str = "cable.fixed_length";
+
     /// The own text of a property of the cable ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)
+    }
+
+    /// Whether its length is marked as known ([`Cable::FIXED_LENGTH`]).
+    pub fn length_known(&self, prj: &Project) -> bool {
+        self.own(prj, Cable::FIXED_LENGTH).is_some_and(|v| v == "true")
     }
 
     pub fn core_list(&self) -> Vec<String> {
@@ -2768,6 +3066,9 @@ pub struct StripData {
     /// Spare terminals (not in the schematic) at the end of the strip.
     #[serde(skip_serializing_if = "stored_default")]
     pub spares: u32,
+    /// Accessories entered at their place on the rail, those beside one terminal in this order.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub accessories: Vec<StripAccessory>,
     /// End brackets and end plates are not placed automatically.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub manual_accessories: bool,
@@ -2792,6 +3093,44 @@ pub struct StripData {
     /// The lower side of the terminals is the external one in the reports instead of the upper side.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub external_below: bool,
+    /// The strip is one device: its main terminals ([`SymbolInst::area_start`]) begin no areas, and the parts are those of
+    /// the strip alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub no_main_terminals: bool,
+    /// The reports the strip is left out of.
+    #[serde(skip_serializing_if = "std::collections::BTreeSet::is_empty")]
+    pub left_out: std::collections::BTreeSet<StripReport>,
+}
+
+/// A report on terminal strips one can be left out of ([`StripData::left_out`], roadmap F08.1).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StripReport {
+    TerminalDiagram,
+    TerminalConnections,
+    TerminalStripOverview,
+    TerminalLineup,
+}
+
+impl StripReport {
+    pub const ALL: [StripReport; 4] = [StripReport::TerminalDiagram, StripReport::TerminalConnections, StripReport::TerminalStripOverview, StripReport::TerminalLineup];
+
+    /// The built-in report it is; its name is the one of the switch in files and commands.
+    pub fn report(self) -> ReportKind {
+        match self {
+            StripReport::TerminalDiagram => ReportKind::TerminalDiagram,
+            StripReport::TerminalConnections => ReportKind::TerminalConnections,
+            StripReport::TerminalStripOverview => ReportKind::TerminalStripOverview,
+            StripReport::TerminalLineup => ReportKind::TerminalLineup,
+        }
+    }
+}
+
+impl Project {
+    /// Whether the report `report` shows the terminal strip `strip`.
+    pub fn strip_listed(&self, strip: &str, report: StripReport) -> bool {
+        !self.strips.get(strip).is_some_and(|d| d.left_out.contains(&report))
+    }
 }
 
 /// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed
@@ -2961,6 +3300,9 @@ pub struct PlcCard {
     /// Placed on or integrated in the head station of its rack, not beside it.
     #[serde(skip_serializing_if = "is_zero")]
     pub on_head: bool,
+    /// The bus ports of a card plugged into its head station are managed there, with those of the head (F10.3).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub ports_at_head: bool,
     /// Key of the card in the manual order of its rack (`sort_key`); empty: after the keyed ones, by slot.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
@@ -3107,10 +3449,32 @@ pub struct CrossRefs {
     /// How contact images are drawn: rows of contacts or a cross of references.
     #[serde(skip_serializing_if = "is_zero")]
     pub contact_image_form: ContactImageForm,
+    /// Further options of the contact images unless a device has its own.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub contact_image_options: ContactImageOptions,
     /// A function lists only the first cross reference to the functions of each
     /// representation type (the first main function, device box), not all.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub first_only: bool,
+    /// The pairs of representation types (their keys, from and to) between which functions show no
+    /// cross references (roadmap F07.1); empty: all that count for cross references do.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unreferred: Vec<(String, String)>,
+    /// Main functions refer to the places of their device on the mounting layout pages (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub panel_places: bool,
+    /// The mounting layout pages list their devices with the places of the main functions (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub panel_mains: bool,
+    /// Main functions refer to the rows of their device in the device tag lists (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub device_lists: bool,
+    /// With [`Self::device_lists`]: the auxiliary functions too.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub device_lists_auxs: bool,
+    /// Further settings of how a reference is written (roadmap F07.4).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub format: ReferenceFormat,
 }
 
 impl Default for CrossRefs {
@@ -3128,7 +3492,14 @@ impl Default for CrossRefs {
             contact_image_devices: false,
             contact_image_place: ContactImagePlace::Symbol,
             contact_image_form: ContactImageForm::Mirror,
+            contact_image_options: ContactImageOptions::default(),
             first_only: false,
+            unreferred: Vec::new(),
+            panel_places: false,
+            panel_mains: false,
+            device_lists: false,
+            device_lists_auxs: false,
+            format: ReferenceFormat::default(),
         }
     }
 }
@@ -3142,16 +3513,23 @@ pub enum ContactImagePlace {
     Symbol,
     /// At the bottom of the page, above the title block, in the column of the symbol.
     PageBottom,
+    /// Nowhere: the device lists its contacts among its cross references instead. Only a
+    /// device has it; the project switches its contact images off ([`CrossRefs::hide_contact_image`]).
+    None,
 }
 
 impl ContactImagePlace {
-    pub const ALL: [ContactImagePlace; 2] = [ContactImagePlace::Symbol, ContactImagePlace::PageBottom];
+    pub const ALL: [ContactImagePlace; 3] = [ContactImagePlace::Symbol, ContactImagePlace::PageBottom, ContactImagePlace::None];
+    /// The places the project can set for all devices.
+    pub const PROJECT: [ContactImagePlace; 2] = [ContactImagePlace::Symbol, ContactImagePlace::PageBottom];
+    pub const PROJECT_KEYS: [&'static str; 2] = [ContactImagePlace::Symbol.code(), ContactImagePlace::PageBottom.code()];
 
     /// Name in the command line and MCP.
     pub const fn code(self) -> &'static str {
         match self {
             ContactImagePlace::Symbol => "symbol",
             ContactImagePlace::PageBottom => "bottom",
+            ContactImagePlace::None => "none",
         }
     }
 
@@ -3177,16 +3555,20 @@ pub enum ContactImageForm {
     /// A cross: the cross references below a normally open and a normally closed contact
     /// (and the main contacts, if there are any), without connection points.
     Cross,
+    /// A ruled table: a column per kind of contact with its heading and the cross
+    /// references below it, contacts not placed by their connection points.
+    Table,
 }
 
 impl ContactImageForm {
-    pub const ALL: [ContactImageForm; 2] = [ContactImageForm::Mirror, ContactImageForm::Cross];
+    pub const ALL: [ContactImageForm; 3] = [ContactImageForm::Mirror, ContactImageForm::Cross, ContactImageForm::Table];
 
     /// Name in the command line and MCP.
     pub const fn code(self) -> &'static str {
         match self {
             ContactImageForm::Mirror => "mirror",
             ContactImageForm::Cross => "cross",
+            ContactImageForm::Table => "table",
         }
     }
 
@@ -3253,6 +3635,18 @@ pub enum TeeStyle {
     None,
 }
 
+/// Mark of a connection definition point on its wire.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum PointMark {
+    #[default]
+    Diamond,
+    /// A short stroke across the wire.
+    Stroke,
+    Dot,
+    /// Its values alone; a point that shows none keeps the diamond.
+    None,
+}
+
 /// How wires cross and connect on the pages, and whether moving rearranges them.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -3263,6 +3657,9 @@ pub struct WireSettings {
     pub jump_wire: JumpWire,
     #[serde(skip_serializing_if = "is_zero")]
     pub tee: TeeStyle,
+    /// How connection definition points are marked (roadmap F06.5).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub point_mark: PointMark,
     /// A moved item's connections are routed anew (shortest way with the fewest bends
     /// and crossings) instead of stretching the wires.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -3276,6 +3673,31 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// The preselection list of the automatic cable selection.
+    #[serde(skip_serializing_if = "cable_selection::CableSelection::is_default")]
+    pub cables: cable_selection::CableSelection,
+    /// Which end of a cable is its source: the first rule that tells its ends apart decides,
+    /// without one the source of its first connection.
+    #[serde(skip_serializing_if = "cable_ends::EndRules::is_empty")]
+    pub cable_ends: cable_ends::EndRules,
+    /// A cable leads to the outermost device its end is nested in (`-U1` for the strip `-U1-X1`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub superior_ends: bool,
+    /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub standard_cable: String,
+    /// The order in which the connections of a cable take its cores where they are given by rule.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub core_order: CoreOrder,
+    /// The unit the lengths of cables are entered and reported in; they are stored in metres.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub cable_length_unit: CableLengthUnit,
+    /// The colour the cores of cables are drawn in while wires are drawn in their colour ([`Project::wire_colors`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub core_colors: CoreColors,
+    /// How nets without drawn targets are wired when the software works out their order: the first rule for a net counts.
+    #[serde(skip_serializing_if = "wiring_rules::WiringRules::is_empty")]
+    pub wiring_rules: wiring_rules::WiringRules,
 }
 
 /// How the source of a connection is chosen.
@@ -3287,6 +3709,64 @@ pub enum SourceBy {
     Placement,
     /// The end whose device tag (with its structure identifiers) comes first.
     TagOrder,
+}
+
+/// The order in which the connections of a cable take its cores.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CoreOrder {
+    /// As they are drawn: page, then left to right, top to bottom.
+    #[default]
+    Drawing,
+    /// Device by device at the source of the cable, a terminal strip or plug in its own order.
+    Source,
+    /// As [`CoreOrder::Source`], but in the order of the plug at the target where the source is none.
+    PlugPins,
+}
+
+/// The colour the lines of cable cores are drawn in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CoreColors {
+    /// That of the core.
+    #[default]
+    Cable,
+    /// That of the connection, as at a wire of no cable: by its potential.
+    Potential,
+}
+
+/// The unit the lengths of cables are shown in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CableLengthUnit {
+    #[default]
+    Metre,
+    Foot,
+}
+
+impl CableLengthUnit {
+    const METRES_PER_FOOT: f64 = 0.3048;
+
+    /// A length in metres in this unit; feet to a thousandth, so that a length entered in feet is shown as it was typed.
+    pub fn from_metres(self, metres: f32) -> f32 {
+        match self {
+            CableLengthUnit::Metre => metres,
+            CableLengthUnit::Foot => ((f64::from(metres) / Self::METRES_PER_FOOT * 1000.0).round() / 1000.0) as f32,
+        }
+    }
+
+    pub fn to_metres(self, length: f32) -> f32 {
+        match self {
+            CableLengthUnit::Metre => length,
+            CableLengthUnit::Foot => (f64::from(length) * Self::METRES_PER_FOOT) as f32,
+        }
+    }
+
+    /// The length of a cable as its reports show it: metres as entered, feet to a tenth; empty without one.
+    pub fn text(self, metres: f32) -> String {
+        match self {
+            _ if metres.is_nan() || metres <= 0.0 => String::new(),
+            CableLengthUnit::Metre => metres.to_string(),
+            CableLengthUnit::Foot => ((self.from_metres(metres) * 10.0).round() / 10.0).to_string(),
+        }
+    }
 }
 
 /// The end of a connection a connection point presets.
@@ -3322,7 +3802,11 @@ macro_rules! keyed {
 keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap" });
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
+keyed!(PointMark { Diamond => "diamond", Stroke => "stroke", Dot => "dot", None => "none" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
+keyed!(CoreColors { Cable => "cable", Potential => "potential" });
+keyed!(CableLengthUnit { Metre => "m", Foot => "ft" });
+keyed!(CoreOrder { Drawing => "drawing", Source => "source", PlugPins => "plug_pins" });
 keyed!(ConnectionEnd { Source => "source", Target => "target" });
 
 /// Settings of the automatic wire numbering.
@@ -3351,6 +3835,13 @@ pub struct WireNumbering {
     /// Connections of potentials of these kinds get no number (e.g. PE).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub skip_kinds: Vec<potentials::PotentialKind>,
+    /// Format of the connections at PLC inputs and outputs, whatever the scheme (roadmap F10.11): the placeholders
+    /// of the PLC point ([`plc_hw::numbering::FIELDS`]) and `{n}`; empty: they are numbered like all others.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub plc_format: String,
+    /// The format is also for the connections behind terminals, not only for the one at the PLC point.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub plc_net: bool,
 }
 
 fn one() -> u32 {
@@ -3363,7 +3854,7 @@ fn is_one(v: &u32) -> bool {
 
 impl Default for WireNumbering {
     fn default() -> Self {
-        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, skip_kinds: Vec::new() }
+        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, skip_kinds: Vec::new(), plc_format: String::new(), plc_net: false }
     }
 }
 
@@ -3427,6 +3918,10 @@ pub struct TextItem {
     /// have none of their own.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub path_function: bool,
+    /// A report table drawn live in place of the text, which is its title; `width` is that of the table (0:
+    /// [`report_blocks::PlacedReport::WIDTH`]) and `size` the text height of its rows.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub table: Option<Box<report_blocks::PlacedReport>>,
     /// Which languages of the project the text shows.
     #[serde(skip_serializing_if = "is_zero")]
     pub languages: PropLanguages,
@@ -3456,6 +3951,7 @@ impl Default for TextItem {
             background: false,
             link: String::new(),
             path_function: false,
+            table: None,
             languages: PropLanguages::Source,
             extra: Default::default(),
         }
@@ -3715,6 +4211,10 @@ pub struct Shape {
     /// Corner points of polylines and polygons.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub pts: Vec<P>,
+    /// Polylines and polygons: by how many degrees the segment from point `i` to the next bends, counter-clockwise
+    /// (negative: clockwise); 0 or none: straight. Versions before this field show its chord.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub arcs: Vec<f32>,
     /// Arc angle in degrees.
     #[serde(skip_serializing_if = "is_zero")]
     pub sweep: f32,
@@ -3873,6 +4373,19 @@ pub struct ConnDef {
     /// The target end of that connection.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub to: Option<connection::PinKey>,
+    /// How the net it sits on is wired: its connection points in the order they are joined, instead of the order of the
+    /// drawing (roadmap F06.13). Those left out follow in the usual order; empty: this point says nothing.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub order: Vec<connection::PinKey>,
+    /// With `order`: every other connection point is joined to the first one, not one to the next.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub star: bool,
+    /// With `order`: the software worked it out ([`wiring_rules`]) and may do so again; one set by hand it leaves alone.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub worked_out: bool,
+    /// It gives the number of its connection only and holds no other value ([`ConnDef::keep_number_only`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub number_only: bool,
     /// The number is set by hand: automatic numbering keeps it.
     #[serde(skip_serializing_if = "is_zero")]
     pub fixed: bool,
@@ -3890,6 +4403,21 @@ pub struct ConnDef {
     /// Connection class the wires of the connection take.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub class: String,
+    /// Wire type (conductor construction) the wires of the connection take, e.g. `H07V-K`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub wire_type: String,
+    /// Part number of the wire.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub part: String,
+    /// Length of the connection set by hand in metres (0: not set).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub length: f32,
+    /// Layer whose colour, line type and line weight the connection is drawn with.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub layer: String,
+    /// Pair index of the cable cores the connection may be on ([`Cable::pair_of`]); empty: any.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub pair: String,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,
@@ -3986,6 +4514,8 @@ pub enum JunctionKind {
     /// Four wires: a star from the side the connection comes from to the three others,
     /// the opposite side first, then the left / upper, then the right / lower.
     Bridge,
+    /// No wires: a break point, which automatic connections do not run across.
+    Break,
 }
 
 /// Connection symbol: a directed T-junction (target tracing) or a corner.
@@ -4004,6 +4534,9 @@ pub enum JunctionKind {
 /// line (`dir`) to the right / lower arm and the other end to the left / upper one,
 /// `variant` 2 the other way round. A bridge has four arms as well: `dir` is the side
 /// the connection comes from, wired to the three others.
+///
+/// A break point has no arms and connects nothing: it keeps two connection points that
+/// face each other apart.
 ///
 /// Automatic connections draw wires to connection points facing the free arms of
 /// every kind.
@@ -4039,6 +4572,7 @@ impl Junction {
             JunctionKind::Corner => (TeeDir::Down, 2),
             JunctionKind::Crossing => (TeeDir::Up, 2),
             JunctionKind::Bridge => (TeeDir::Up, 1),
+            JunctionKind::Break => (TeeDir::default(), 0),
         };
         Junction { id: 0, pos, kind, dir, variant, dot: false }
     }
@@ -4052,6 +4586,11 @@ impl Junction {
 
     pub fn is_corner(&self) -> bool {
         self.kind == JunctionKind::Corner
+    }
+
+    /// A break point: it joins no wires at its point.
+    pub fn is_break(&self) -> bool {
+        self.kind == JunctionKind::Break
     }
 
     /// Connects the wires that pass through its point (crossings and bridges).
@@ -4077,6 +4616,7 @@ impl Junction {
                 vec![vertical, if self.variant == 1 { TeeDir::Left } else { TeeDir::Right }]
             }
             JunctionKind::Crossing | JunctionKind::Bridge => TeeDir::ALL.to_vec(),
+            JunctionKind::Break => Vec::new(),
         }
     }
 
@@ -4109,6 +4649,7 @@ impl Junction {
                 let [a, b] = self.dir.arms();
                 vec![(self.dir, self.dir.opposite()), (self.dir, a), (self.dir, b)]
             }
+            JunctionKind::Break => Vec::new(),
         }
     }
 
@@ -4143,6 +4684,7 @@ impl Junction {
                 self.variant = if to_first == Some(self.dir) { 2 } else { 1 };
                 return;
             }
+            JunctionKind::Break => return,
             JunctionKind::Tee => {}
         }
         let first = map(self.dir.arms()[0]);
@@ -4190,6 +4732,12 @@ pub struct CableDef {
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+    /// The shield of the cable the drawn one stands for, by its name ([`line::Shield::name`]); empty: none in particular.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub shield_name: String,
+    /// Drawn by the automatic cable generation, whose next run may replace it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub generated: bool,
 }
 
 device_ref::ref_pairs!(CableDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {
@@ -4201,6 +4749,17 @@ impl ConnDef {
     pub fn set_cable(&mut self, tag: impl Into<String>) {
         self.cable = tag.into();
         self.cable_ref = Default::default();
+    }
+
+    /// Makes it a point for the number only: every other value of its connection goes (a wiring order stays: it is of the net).
+    pub fn keep_number_only(&mut self) {
+        let c = std::mem::take(self);
+        *self = ConnDef {
+            id: c.id, pos: c.pos, line: c.line, t: c.t, targets: c.targets, from: c.from, to: c.to,
+            order: c.order, star: c.star, worked_out: c.worked_out,
+            number: c.number, fixed: c.fixed, hidden: c.hidden, number_only: true,
+            ..Default::default()
+        };
     }
 
     /// Binds the point to the wire of `wires` under its place: its own line while it lies
@@ -4793,6 +5352,8 @@ impl Project {
     /// designation alone for one on the block of a terminal with another designation
     /// (`1`, `1+`, `1-`), which it names alone.
     pub fn terminal_key(&self, s: &SymbolInst) -> String {
+        // A piece has the key of its terminal.
+        let s = if s.is_piece() { self.function_of(s) } else { s };
         let base = if s.block != 0 && s.own_level().is_some() { terminal_blocks::base(self, s) } else { None };
         terminal_blocks::key(s, base.map(|b| b.label.as_str()))
     }

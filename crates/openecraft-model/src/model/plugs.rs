@@ -98,6 +98,23 @@ pub fn rename_defined(prj: &mut Project, tag: &str, old: &str, new: &str) -> boo
     true
 }
 
+/// Gives the pins of the definition of plug `tag` the designations of `renamed` (new by old) at once, so
+/// that two may change places, with the parts on them.
+pub fn rename_all_defined(prj: &mut Project, tag: &str, renamed: &BTreeMap<String, String>) {
+    if !definition(prj, tag).is_some_and(|d| d.pins.keys().any(|l| renamed.contains_key(l))) {
+        return;
+    }
+    let new = |l: &String| renamed.get(l).unwrap_or(l).clone();
+    if let Some(d) = prj.plugs.get_mut(tag).and_then(|p| p.definition.as_mut()) {
+        d.pins = d.pins.iter().map(|(l, kind)| (new(l), *kind)).collect();
+    }
+    if prj.devices.get(tag).is_some_and(|d| d.parts.iter().any(|r| r.pins.iter().any(|l| renamed.contains_key(l)))) {
+        for r in prj.devices.get_mut(tag).into_iter().flat_map(|d| &mut d.parts) {
+            r.pins = r.pins.iter().map(new).collect();
+        }
+    }
+}
+
 /// The symbol `id`, which had the designation `old`, got another one: the pin of the definition it
 /// stands for is renamed with it, unless another symbol still shows that pin.
 pub fn relabelled(prj: &mut Project, id: u64, old: &str) {

@@ -77,6 +77,30 @@ los muestran.
   la vista frontal y en la vista 3D, donde el elemento seleccionado se arrastra en su cara y
   un dispositivo por colocar va a la cara en la que se hace clic. Las propiedades muestran y
   cambian *Punto de agarre* y *Punto de montaje*; elegir un punto mueve el elemento allí.
+- **Punto de agarre de un conjunto.** Los elementos unidos con *Agrupar como conjunto* se mueven por
+  un punto, marcado en rojo cuando está seleccionado el conjunto entero: la esquina superior
+  izquierda del marco que lo rodea, o el punto elegido en *Punto de agarre* en las propiedades, otro
+  del marco o de uno de sus elementos. Arrastrado cerca de un punto de montaje, el conjunto se coloca
+  sobre él en ambas vistas; los elementos cuyo centro queda sobre otro elemento se montan en él. *X* e
+  *Y* junto al punto de agarre mueven el conjunto con números. El punto se mantiene cuando entran o
+  salen elementos, y las copias también lo tienen; cuando sale el elemento del punto, la esquina del
+  marco ocupa su lugar. Comandos: `set_group_handle`, `move_panel_group`.
+- **Restricciones.** *Dibujar › Restricción* establece cómo quedan dos elementos de un armario
+  entre sí: haga clic en un punto del primero y en uno del segundo, en la vista frontal o en la
+  vista 3D; los puntos cercanos al puntero se marcan. El tipo se elige en *Restricciones*, en las
+  propiedades: puntos superpuestos, alineados, distancia, desplazamiento, ángulo o un elemento
+  que permanece en su sitio. Ambas vistas dibujan cada restricción con el valor medido: en verde
+  cuando se cumple, en rojo con el valor pedido cuando no. Las propiedades del armario y de un
+  elemento las enumeran, cambian el valor y el eje y las eliminan; sin *debe cumplirse*, una
+  restricción solo mide. Ningún elemento se mueve por una restricción, y la comprobación
+  `layout_constraints` avisa de la que no se cumple. Comandos: `add_constraint`,
+  `edit_constraint`, `delete_constraint`, `list_constraints`.
+- Varios aparatos de una vez: Ctrl+clic o Mayús+clic los elige en la lista, *Colocar …
+  aparatos en fila* toma todos los que muestra (el filtro la reduce). Un clic coloca el
+  primero y cada uno de los demás junto al anterior: en la dirección y a la *Distancia*
+  ajustadas sobre la vista (`R` gira la dirección), en el carril donde está el primero o en
+  la cara, saltando los aparatos que ya hay. Los que no caben en el carril o la cara quedan
+  para el siguiente clic. Comando: `place_devices_in_row`.
 - Cortar, copiar y pegar en la vista frontal: haga clic con el botón derecho en un
   elemento para *Cortar*, *Copiar*, *Pegar*, *Propiedades* y *Quitar* (los dispositivos
   vuelven a los dispositivos por colocar), o `Ctrl+X` / `Ctrl+C` / `Ctrl+V`. Los
@@ -216,12 +240,43 @@ los muestran.
   vez); las envolventes, por unidad. La leyenda del armario enumera, después de los
   dispositivos, cada carril, canaleta y sistema de barras con su número de artículo, su
   sección (anchura × altura) y su longitud de corte.
+- Números de posición de la leyenda: los elementos cuentan desde 1 hasta que se dan números.
+  *Números de leyenda* en las propiedades de un armario numera sus aparatos, carriles,
+  canaletas y sistemas de barras desde un valor inicial y con un paso, fila por fila,
+  columna por columna o por identificador de aparato, y da si se desea un mismo número a los
+  artículos iguales; *Número de leyenda* en las propiedades de un elemento cambia uno solo.
+  Los números se conservan al mover o añadir elementos (uno nuevo recibe el siguiente), y
+  las páginas de distribución de montaje nombran los aparatos cuyo identificador no cabe con
+  el mismo número que la leyenda del armario. Comandos: `number_panel_legend`,
+  `set_panel_item` con `legend_number`.
+- Los elementos también se editan en la página de distribución de montaje: con la
+  herramienta de selección arrastre un aparato, un carril o una canaleta para moverlo en
+  pasos de 5 mm (lo montado en él lo acompaña, un aparato encaja en el carril sobre el que
+  queda), muévalo con las teclas de flecha, gírelo o bórrelo. La página no guarda copia: la
+  vista 3D y las demás páginas del armario muestran el cambio al instante. Un clic
+  selecciona el elemento también en el diseño del armario, donde se ven sus
+  propiedades; un doble clic lo abre allí. Una página liberada queda como está. Comandos:
+  `move_panel_items`, `delete_panel_items`.
 - Una página de distribución de montaje puede mostrar una sola cara
   (`set_page --mounting_face door`, `all` para todas de nuevo): solo la parte de la cara
   que ocupan sus aparatos, con 40 mm alrededor, en trazos y a la mayor escala que cabe,
   y bajo cada aparato su placa de rotulación con el texto de la propiedad *Texto de la
   placa* (`device.legend`, líneas separadas por `|`), para imprimir una
   puerta con sus pilotos y conmutadores y rótulos legibles.
+- Una página de distribución de montaje toma un **esquema de etiquetas** (*Propiedades de
+  la página › Esquema de etiquetas*, `set_page --label_scheme`): qué muestran las
+  etiquetas de aparatos, carriles de montaje, conductos, embarrados y accesorios y cómo
+  se dibujan, una regla para cada uno. El texto es un formato, leído en el elemento y en
+  su aparato o artículo (`item.short_tag & " " & device.function_text` en los aparatos,
+  `"L = " & item.length` en los conductos). Una regla fija también la altura del texto o
+  la menor, el color, el fondo, la dirección, la esquina, el borde o el centro donde está la etiqueta, con su
+  distancia y desplazamiento, o ninguna etiqueta. *Vertical donde solo así cabe* imprime
+  las marcas de los relés estrechos en vertical sobre los aparatos; una marca que no cabe
+  de ningún modo recibe su número y la leyenda, salvo que el esquema diga otra cosa. Lo
+  que se fija a mano en una etiqueta va antes que el esquema, y sin esquema la página se
+  dibuja como antes. Los esquemas son elementos de biblioteca: del proyecto o de una
+  norma de la empresa, que va antes. Órdenes: `list_panel_label_schemes`,
+  `set_panel_label_scheme`.
 - Páginas de vista del modelo (*Nueva página de vista del modelo*): la envolvente, o con
   *Fila completa* las envolventes acopladas a ella, dibujada en 3D como polígonos de
   sombreado plano, para que el PDF, el SVG y el DXF muestren el armario construido. Una
@@ -230,9 +285,28 @@ los muestran.
   una con las puertas cerradas u omitidas (*Puertas cerradas*), el ancho y el alto
   totales acotados (*Dimensiones totales*) y, si se quiere, colocada en un punto de la
   página (*Colocado*). La primera vista puede seccionarse, explosionarse y llevar cotas
-  manuales. Comandos: `add_page --kind model_view`, `set_page --view --lineup --scale`,
-  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  manuales.
+  Una vista puede mostrar solo lo que está en una superficie de montaje, algunos tipos de
+  elemento o elementos sueltos con lo que está montado en ellos, con o sin la envolvente
+  alrededor. Una vista *congelada* conserva su imagen y ya no sigue el montaje, tampoco
+  cuando cambia un artículo; bajo el dibujo pone *congelado*, lo que muestra está bloqueado
+  hasta que se libera, y la comprobación avisa cuando el montaje ha cambiado desde
+  entonces. *Actualizar* toma la imagen actual.
+  Comandos: `add_page --kind model_view`, `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove --only_face
+  --only_kinds --only_items --with_enclosure --freeze`.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
+
+## Disponer, juntar y encajar
+
+Las propiedades del montaje de varios elementos seleccionados los alinean, los reparten por igual y los
+**juntan**: uno al lado del otro hacia la izquierda, la derecha, arriba o abajo, con una separación. El
+elemento más exterior de ese lado se queda, y los elementos de filas distintas se juntan fila por fila.
+*Encajar entre* alarga o acorta los carriles, canaletas y barras seleccionados en ambos extremos hasta la
+canaleta más cercana en su camino, o si no hasta el borde, con una separación; lo que está montado en ellos
+se queda donde está. *Longitud* da a todos una sola longitud. El comando es `arrange_panel_items` con las
+acciones `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`,
+`fit_bottom` (un solo extremo) y `length`.
 
 ## Cotas y unidades
 
@@ -361,6 +435,14 @@ de artículo (`Mounting holes: M5: 9,12; 69,72`) o dos taladros predeterminados;
 de taladro, recortes, los girados o redondeados como su contorno) o CSV (con el giro y el
 radio de esquina de cada recorte).
 
+Un artículo sin taladros de fijación, o sin recorte para la puerta, se taladra por
+suposición: dos taladros en esquinas opuestas, un recorte según su contorno. La comprobación
+*Datos de taladrado* nombra estos elementos, y `machining_plan` y `cnc_program` los enumeran
+(`assumed`). *Mecanizado* en las propiedades de un elemento, desactivado
+(`set_panel_item machining=false`), omite sus taladros y recortes del patrón de taladrado y
+de los programas, para lo que se hace a mano o ya existe; sus tornillos siguen en la lista de
+materiales (`left_out` enumera el elemento).
+
 Un carril de montaje siempre se atornilla o se remacha (*Fijación* en sus propiedades:
 agujero roscado, agujero pasante con tuerca, tuerca remachable, remache ciego o
 espárrago soldado; `set_panel_item fastening=rivet`): sus puntos de fijación están en los
@@ -374,7 +456,9 @@ pasante*. Una página *Patrón de taladrado* de una
 envolvente (*Nueva página de patrón de taladrado*,
 `add_page kind=drilling enclosure=+CAB1`) dibuja sus caras con sus taladros y recortes a
 una misma escala, acotados desde esa esquina, y al lado los tipos de taladros y recortes
-con su número.
+con su número. El informe *Leyenda de recortes* (`cutout_legend`)
+lista solo los recortes, cada uno con su letra en esa página, su forma, su centro desde la esquina inferior izquierda de la
+cara, su ancho y su alto antes del giro, el radio de esquina, el giro y el elemento para el que es; un contorno libre tiene el tamaño de su rectángulo envolvente.
 
 Una puerta doble (ver [Puerta del armario](#puerta-del-armario)) se taladra hoja por
 hoja: el informe, la página y los *Datos CN* toman cada hoja como una chapa propia,
@@ -386,6 +470,91 @@ hoja bajo su centro y se hace a mano. La configuración para el fabricante de la
 envolvente (`export_enclosure_configuration`) lista las hojas (`door_leaves`) y, para
 todo lo que está en la puerta, su hoja y su posición en ella (`leaf`, `leaf_x`); la
 importación las vuelve a leer.
+
+*Espacio de montaje › Mecanizado* abre el mecanizado de una envolvente: cada cara mecanizada
+con su máquina, sus operaciones, su tiempo y su programa, y debajo lo que se omite o se
+supone, con el motivo. Allí se eligen la máquina de una cara y la estrategia, y *Máquinas y
+herramientas* cambia las herramientas, el área de trabajo y el formato de programa de una
+máquina o la copia como una del proyecto. *Guardar programas…* escribe todos los programas
+de la envolvente en un archivo ZIP, un clic en un programa solo ese; *Entregar como orden*
+los registra, y la comprobación nombra los programas que cambian después. Las órdenes son
+`machining_strategy`, `set_cnc_machine` y `manufacturing_handoff`.
+
+Un recorte en el montaje es un rectángulo, redondo, una ranura, un hexágono o un octógono
+(*Forma* en sus propiedades). Un rectángulo puede tener un *Radio de esquina*, y todo recorte
+menos uno redondo un *Giro* alrededor de su centro; un hexágono y un octógono toman su medida
+*Entre caras*. La página de montaje, el patrón de taladrado, los datos NC y los programas
+muestran la forma; la vista 3D solo muestra el ancho y la altura. Las órdenes son
+`place_cutout` (por su centro) y `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
+*Desde un dibujo…* toma como forma el mayor contorno cerrado de un dibujo DXF o DWG: una
+polilínea cerrada, un círculo o líneas y arcos que se unen. Las órdenes lo toman con `dxf`, o las
+esquinas con `outline` (`0,0; 60,0; 60,40; 20,40`, y hacia abajo). El contorno se fresa con la
+herramienta más gruesa que lo recorre entero. Donde todas las herramientas dejan algo en una
+esquina aguda o un lugar estrecho, el plan dice cuánto; un recorte que ninguna herramienta
+rodea se deja al trabajo manual.
+
+Un taladro sin broca o punzón de su tamaño se fresa o se mordisquea, o se deja al trabajo
+manual. *Taladros sin herramienta de su tamaño* en la estrategia toma en su lugar la herramienta
+menor o mayor siguiente (`machining_strategy next_tool=bigger next_limit=0.3`), pero no para el
+taladro previo de una rosca ni para los recortes. Las *Excepciones* de una máquina dicen qué broca
+o punzón redondo hace un diámetro (`set_cnc_machine exceptions="4.1 T4"`), también un taladro
+previo. El plan nombra cada taladro hecho con otro tamaño (`other_size`).
+
+Los recortes girados y los de esquinas redondeadas se fresan a lo largo de su contorno, con la
+herramienta más gruesa que entra en las esquinas; una punzonadora los mordisquea con un punzón
+redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado
+gruesas para el radio de esquina, el plan y la comprobación dicen qué radio reciben.
+
+La pieza de un recorte fresado se suelta al final del corte y puede atascar la herramienta. Los
+*Puentes de sujeción* de la estrategia la mantienen en la chapa: indique su anchura y las longitudes a
+partir de las cuales un borde recibe uno, dos o tres (`machining_strategy tab_width=2 one_tab_from=100`).
+La herramienta se levanta sobre cada puente, que tiene por tanto el grosor de la chapa. Un cuarto de
+círculo cuenta como un borde. Si solo uno o dos puentes sujetaran una pieza, cada uno de sus bordes recibe uno más, para que no se incline. El plan y el panel cuentan los puentes (`tabs`), que se quitan a mano, y
+nombran un recorte que no tiene sitio para uno. Los recortes punzonados no reciben ninguno.
+
+*Programa de repaso* hace un segundo programa para cada uno que deja puentes (`machining_strategy
+rework=true`, `cnc_program rework=true`). Fresa solo donde estaban los puentes, de modo que no queda
+ningún resto que limar. **Corta los puentes, así que una pieza que aún está en la chapa se suelta:
+sáquela o sujétela antes.** El programa se detiene para ello antes de empezar, y el panel lo dice. Su nombre termina en `_rework`, o como usted lo fije. Una plantilla necesita una sección
+`[rework]` con la parada, y el plan dice cuándo no la tiene. Las punzonadoras y las listas CSV no tienen
+repaso.
+
+Una máquina cuyo control pide otra cosa recibe su propio formato de programa: *Plantilla propia* como
+formato (`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo.
+La plantilla es un texto: ajustes (`extension`, `decimals`, `trailing_zeros`, `whole_point`,
+`plus_sign`, `line_end`, `line_numbers`, `line_prefix`) y después una sección de líneas para cada paso,
+como `[tool]`, `[drill]`, `[line]` o `[footer]`, con marcadores como `{x}`. El panel muestra las
+secciones y sus marcadores. Aquello para lo que una plantilla no tiene sección se deja para hacer a
+mano, y el plan lo nombra. Nada comprueba si la máquina entiende las líneas: pruebe primero una
+plantilla nueva sin pieza.
+
+*Guardar máquina…* escribe una máquina con sus herramientas, excepciones y formato de programa en un
+archivo, y *Cargar máquina…* la toma en otro proyecto. La máquina cargada se muestra primero y está en
+el proyecto cuando se aplica. Si el proyecto tiene otra máquina del mismo id, se sustituye, o *Añadir
+como máquina nueva* conserva ambas. Los comandos son la exportación `cnc_machine` e
+`import_cnc_machine`, que solo sustituye una máquina con `replace=true`. Los ajustes que esta versión no
+conoce se nombran y se omiten.
+
+*Nombres de los programas* de una máquina dice cómo se llaman sus archivos, para un control que solo
+admite nombres cortos o números (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). Los
+marcadores son `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` y `{number}`,
+el lugar de la chapa en su armario; `{number:3}` tiene tres cifras. Un nombre debe distinguir los
+armarios y las chapas. Un programa Heidenhain lleva el mismo nombre en su texto, y una
+plantilla lo tiene como `{program}`.
+
+Para una máquina que lee un dibujo, *Datos CN en DXF y DWG* en la misma ventana fija la capa y
+el color del contorno, los taladros, las roscas, los espárragos soldados y los recortes. Un
+nombre de capa puede contener `{face}`, `{diameter}` y `{thread}`: `HOLE_D{diameter}` da una
+capa por diámetro. *Diámetro límite* decide qué se taladra: los taladros y recortes redondos
+hasta ese diámetro se escriben como taladros, los mayores como recortes, pero un agujero
+roscado es siempre un taladro. Un agujero roscado recibe su taladro previo y su diámetro
+nominal, o solo uno de los dos, entonces en la capa de las roscas. *Nombre del archivo* acepta
+`{project}`, `{enclosure}` y `{face}`. *Guardar todas las chapas en DXF…* y *… en DWG…*
+escriben cada chapa con un taladro o un recorte en un archivo ZIP. La orden es
+`nc_dxf_settings`, las exportaciones son `nc_dxf`, `nc_dwg` y `nc_csv` (`enclosure`, `face`) y
+`nc_zip` (`files=dxf`, `dwg` o `csv`). Los desarrollos de las pletinas de cobre conservan sus
+propias capas.
 
 ## Cableado virtual y grados de llenado de las canaletas
 
@@ -424,7 +593,7 @@ IEC/TR 60890, en las propiedades de la envolvente: potencia disipada de los disp
 colocados a partir de los datos de montaje o técnicos de sus artículos (`Power loss: 7.5 W`), o la
 *Potencia disipada* indicada en las propiedades del dispositivo (p. ej. una fuente a media
 carga), cada borne de una regleta una vez, en la envolvente donde está colocado, más una
-pérdida adicional, superficie efectiva según el tipo de instalación (individual, en
+pérdida adicional (la de los dispositivos por el factor de simultaneidad, véase más abajo), superficie efectiva según el tipo de instalación (individual, en
 fila, exenta, mural, con el techo cubierto), material (coeficiente de transmisión
 térmica), temperatura ambiente y temperatura interior admisible
 → temperatura interior, caudal de aire del ventilador con filtro (corregido según la
@@ -432,7 +601,17 @@ altitud del emplazamiento), intercambiador de calor aire/aire (W/K, cuando hay q
 mantener el grado de protección) o potencia del equipo de refrigeración, potencia de la
 calefacción que además mantiene el interior por encima del punto de rocío del aire
 ambiente (humedad relativa); informe *Climatización de armarios*, la comprobación
-advierte cuando se necesita refrigeración. El panel *Estimación de la refrigeración
+advierte cuando se necesita refrigeración.
+
+Los dispositivos de una envolvente rara vez funcionan todos a la vez: *Factor de simultaneidad* en
+las propiedades de la envolvente (`enclosure_climate --enclosure +CAB1 --simultaneity 0.75`) es la
+parte de la potencia disipada que ceden al mismo tiempo, y un dispositivo puede tener el suyo en la
+propiedad *Factor de simultaneidad* (0 a 1). El informe da también la potencia disipada con todos
+los dispositivos conectados. La comprobación avisa de un factor que no es un número de 0 a 1, y el
+dispositivo cuenta con toda su potencia disipada. La pérdida adicional, el aire caliente encima de un
+dispositivo en el mapa térmico y la verificación del calentamiento no se reducen.
+
+El panel *Estimación de la refrigeración
 (IEC 60890)* dimensiona ventiladores y equipos de refrigeración con un balance térmico
 lineal; no es la verificación del calentamiento según IEC 61439-1, 10.10.
 Esa es el panel *Verificación del calentamiento (IEC 61439-1)* de al lado, con las
@@ -448,6 +627,16 @@ los equipos de refrigeración los debilitan.
 
 ![Mapa térmico de una placa de montaje junto al cálculo de climatización de la envolvente](../../images/heat-map.png)
 
+Las comprobaciones de la disposición comparan también la potencia disipada de las mitades
+superior e inferior de la envolvente, sea cual sea la cara de los aparatos; un aparato
+sobre el centro cuenta en ambas según su altura. Una diferencia del 25 % de su suma o más
+se notifica como *Desigual*, con los aparatos de la mitad que disipa más, salvo si la potencia
+calienta la envolvente menos de 1 K. El límite es
+*Diferencia de las mitades menor que* en *Comprobaciones de disposición* (`panel_rules --loss_difference 30`,
+0: no comprobado). Sin potencia disipada, con aparatos sin datos o con una potencia
+adicional, que no tiene lugar, el resultado es *No verificado* en lugar de *Uniforme*.
+`panel_thermal` da también estos valores.
+
 ## Peso
 
 En las propiedades de la envolvente, *Peso total*: el peso de las piezas propias de la
@@ -461,9 +650,36 @@ para un artículo que se vende por metros, si no en piezas de la longitud del ar
 Los artículos sin peso y los elementos sin artículo cuentan como 0 kg y se enumeran bajo
 el valor, igual que una envolvente sin artículo. El peso se vuelve a calcular cuando cambia un artículo de un dispositivo de la
 envolvente. El comando `enclosure_weight` da el mismo valor. La tornillería, los
-separadores de los carriles, los soportes de las barras colectoras y los hilos y cables
-de su interior no se cuentan, y un
+separadores de los carriles, los soportes de las barras colectoras y los tubos
+no se cuentan, y un
 dispositivo colocado en varias envolventes cuenta entero en cada una.
+
+Las barras de cobre fabricadas para la envolvente cuentan con su volumen, sin sus
+taladros. Los hilos y cables tendidos cuentan con su longitud en la envolvente:
+un hilo con el peso del artículo que nombra su punto de definición, un cable con su propiedad
+*Peso del cable* (kg/km), si no con su artículo. El peso de un artículo que se vende por metros es el de
+un metro. Nada se estima: los hilos y cables sin peso cuentan como 0 kg, y su número y su
+longitud se muestran bajo el valor. Lo que no está tendido no se cuenta.
+
+## Encontrar elementos con filtros
+
+El comando `list_panel_items` enumera lo que está montado en las envolventes y salas, para scripts y agentes
+de IA. Deben cumplirse todos los filtros indicados; sin filtros lo enumera todo:
+
+- `enclosure`, `face` y `kind` (`rail,duct`); `group`: los elementos de un conjunto.
+- `tag` y `part` con `*` y `?`, sin distinguir mayúsculas; un `part` vacío encuentra los elementos sin artículo.
+- `mounted_on`: lo montado sobre un elemento, como los dispositivos de un carril, con `nested` también lo
+  montado sobre estos; 0 encuentra lo montado sobre la propia cara.
+- `property`: una comparación con una propiedad del artículo (`part.weight > 5 kg`) o del dispositivo
+  (`rated_power > 2 kW`). Un elemento sin el valor se omite.
+
+La respuesta indica de cada elemento su envolvente, su posición, su tamaño y el elemento que lo lleva
+(`support`). Con `details` contiene todos los datos de los elementos, como los da `list_enclosures`.
+
+```bash
+openecraft-cli -p plant.oecproj list_panel_items --kind device --mounted_on 14 --nested
+openecraft-cli -p plant.oecproj list_panel_items --enclosure +CAB1 --property "part.weight > 5 kg"
+```
 
 ## Alineaciones
 
@@ -1385,6 +1601,70 @@ Los planos son paralelos a una cara del armario; las salas y los conjuntos de mo
 abiertos no tienen ninguno. Un proyecto con planos de montaje se escribe en el formato
 de archivo más reciente, que las versiones anteriores no pueden leer. El ejemplo *Armario con una placa sobre separadores* muestra
 un relé en una placa delante de la placa de montaje, con los hilos entre los dos niveles.
+
+## Intercambiar superficies de montaje
+
+*Superficies de montaje* en las propiedades de una envolvente enumera las superficies
+que llevan algo; un clic muestra una. *Intercambiar* cambia todo lo de la superficie
+mostrada por todo lo de la *Otra superficie*, por ejemplo lo que lleva la placa de
+montaje por lo que lleva una placa sobre separadores; *Pasar al otro lado* lo lleva allí
+y deja lo que la otra tiene. Los recortes y las barras de cobre van con ello, los
+dispositivos siguen en su carril y cada elemento conserva su distancia a la esquina
+superior izquierda. Es un solo paso de deshacer.
+
+Nada se rechaza por falta de espacio. Lo que no cabe en su nuevo lugar se enumera con el
+motivo: fuera de la superficie, en colisión, en una zona restringida, demasiado cerca de
+sus vecinos, o un accesorio cuyo artículo no está hecho para esa superficie. Un clic
+selecciona los elementos, y lo que se corrigió sale de la lista. Comando:
+`exchange_mounting_surfaces`.
+
+## Montar en los lados de un elemento
+
+*Montar en sus lados* en las propiedades de un elemento de un armario convierte su frente, su lado
+izquierdo o derecho, su parte superior o su parte inferior en una superficie de montaje y la muestra:
+una etiqueta en el lado de una canaleta, un borne en el lado de un transformador. Lo que se pone allí
+se mueve con el elemento cuando este se mueve, se gira o cambia de tamaño. El lado es una cara como las
+demás en *Montado en*, en las vistas, en el trazado de los hilos y en el intercambio de superficies de
+montaje; en la línea de comandos se llama `item12_left`. Un elemento no va en uno de sus propios lados
+ni en uno de lo que lleva.
+
+El lado de un elemento no es una chapa del armario: no está en ninguna lista de materiales, plantilla
+de taladrado ni programa de máquina, por lo que tampoco se enumeran los agujeros de lo que se atornilla
+en él. Al borrar el elemento, o la superficie con *Quitar*, se borra lo que está montado en ella. Los
+elementos de la puerta, los recortes y los aparatos apoyados en el fondo no tienen tales lados, y las
+salas tampoco. Comandos: `add_item_surface`, `remove_item_surface`.
+
+## Intercambiar el artículo de una envolvente
+
+*Intercambiar…* junto al artículo en las propiedades de una envolvente abre la búsqueda de
+artículos de envolvente. El artículo elegido da a la envolvente su tamaño, su sistema y su
+placa de montaje, y su zócalo, bisagra y hojas de puerta cuando los indica. Todo lo que hay
+en la envolvente se queda: cada elemento conserva su distancia a la esquina superior
+izquierda de su superficie, o a los bordes a los que está anclado. Es un solo paso de
+deshacer, y el aparato de la envolvente recibe también el artículo nuevo.
+
+Lo que ya no cabe se enumera con el motivo, también un plano de montaje que sobresale y un
+accesorio hecho para el artículo anterior pero no para este. Lo que ya no cabía antes del
+intercambio no se repite allí. Un artículo sin anchura, altura y profundidad se rechaza.
+Comando: `exchange_enclosure_part`.
+
+## Adoptar de una envolvente parecida
+
+*Envolventes parecidas* en las propiedades de un armario lo compara con los demás armarios del
+proyecto y enumera los diez más parecidos, el mejor primero, con un porcentaje. Una cuarta parte es el
+tamaño del armario, el resto sus elementos: un elemento cuenta con su tamaño, su lugar en la
+superficie y su artículo, o las palabras de la descripción del artículo cuando es otro. Un elemento
+sin equivalente no cuenta nada.
+
+*Adoptar* da al armario lo que el otro tiene y a él le falta: planos de montaje, el área de la placa
+de montaje, lados de elementos que llevan elementos, y la fijación, el patrón de taladrado, la
+clase de colisión y los ajustes de canaleta de los elementos con equivalente. Los planos conservan sus
+distancias a los bordes cuando los armarios tienen distinto tamaño; una chapa que cambia de tamaño
+pierde su artículo. Lo que el propio armario indica se queda, no se añade ni se mueve ningún elemento
+y la puerta queda como está. Un elemento que la máquina omite en el otro armario no se omite en este.
+
+Los elementos sin equivalente se enumeran en *Por ajustar a mano*, un clic los selecciona. Es un solo
+paso de deshacer. Comandos: `similar_enclosures`, `take_over_enclosure`.
 
 ## Separación interna (IEC 61439-2)
 

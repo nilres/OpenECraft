@@ -17,7 +17,6 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	Uložit projekt také do tohoto místního souboru
 Also take over values changed on both sides since the last export	Převzít také hodnoty, které se od posledního exportu změnily na obou stranách
 Also verify each project (slower)	Také ověřit každý projekt (pomalejší)
-Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Použije soubor CSV nebo Excel (.xlsx) exportovaný pomocí table_get (a změněný v tabulkovém procesoru): nastaví se změněné buňky
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Použije šablonu struktury: aspekty stránek, její identifikátory a kódy jejích aspektů stránek (druhy dokumentů)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Schválí uživatele registrovaného na serveru artiklů, aby se mohl přihlásit (jen správci)
 Archive file (.oecz)	Soubor archivu (.oecz)
@@ -294,7 +293,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Převezme nastavení obsažená v souboru schématu nastavení
 Target folder id (root for the top folder); default the folder the project was opened from	ID cílové složky (root pro nejvyšší složku); výchozí je složka, ze které byl projekt otevřen
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Technické údaje, které se musí shodovat, např. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Soubor šablony zapsaný pomocí export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Text v čísle, typu, výrobci, popisu, skupinách nebo katalogu; každé slovo se musí vyskytovat
 Text to replace	Text k nahrazení
 Text to search for	Hledaný text
@@ -305,8 +303,10 @@ The parts server has no form library yet	Server dílů zatím nemá knihovnu for
 The project has no file yet: pass a path	Projekt zatím nemá soubor: zadejte cestu
 The project has no title blocks, report schemes or plot frames of its own	Projekt nemá vlastní razítka, schémata sestav ani rámečky
 The project server has no project {} for this user	Projektový server nemá pro tohoto uživatele projekt {}
+The scheme {} is of the table {}	Schéma {} patří k tabulce {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stav běžící simulace: přístroje s napětím, proudem a výkonem, potenciály a dosavadní změny stavu
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabulka, kterou panel pluginu zobrazuje z otevřeného projektu (panely: plugins)
+The table scheme (export profile) the file was written with	Schéma tabulky (profil exportu), se kterým byl soubor zapsán
 The value; empty removes the value of the level	Hodnota; prázdná odstraní hodnotu úrovně
 This command needs a project: --project <file>	Tento příkaz vyžaduje projekt: --project <soubor>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Tento projekt pochází z doby, kdy velikosti textů ještě nebyly výšky velkých písmen (ISO 3098): jeho texty se tisknou asi o 11 % větší. upgrade_text_heights --mode scale zachová jejich tištěnou výšku, scale_round ji zaokrouhlí na 0,1 mm, keep ponechá čísla
@@ -342,7 +342,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Zapíše projekt do archivu (.oecz: projekt, manifest, vložené soubory, volitelně PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Zapíše definice vlastností, definice funkcí a schémata projektu jako soubor knihovny
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Zapíše nastavení projektu (číslování vodičů, potenciály, výchozí hodnoty a barvy vodičů, popisování, výchozí hodnoty hadic, křížové odkazy, schéma kontroly) do souboru
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Zapíše správu struktury (aspekty, identifikátory, kódy aspektů stránek, strom stránek, pracovní oblasti) jako soubor šablony
 Writes workspaces of a workspace file to another workspace file	Zapíše pracovní prostory ze souboru pracovních prostorů do jiného souboru pracovních prostorů
 csv (default) or eplan_xml	csv (výchozí) nebo eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad nebo freecad

@@ -290,3 +290,14 @@ fn mounting_points_round_trip_through_text_json_and_csv() {
     assert!(!old.contains("points") && !old.contains("native_macro"));
     assert!(m.set("Mounting points", "") && m.points.is_empty());
 }
+
+#[test]
+fn the_length_a_part_is_sold_in_is_read_with_its_unit() {
+    let stock = |text: &str, bare: f32| Part { tech_data: format!("Stock length: {text}"), ..Default::default() }.stock_length_mm(bare);
+    assert_eq!((stock("3 m", 1.0), stock("2000 mm", 1.0), stock("2000", 1.0), stock("100", 1000.0)), (Some(3000.0), Some(2000.0), Some(2000.0), Some(100_000.0)));
+    assert_eq!(stock("0,5 km", 1.0), Some(500_000.0));
+    for text in ["100 yd", "0", "", "long"] {
+        assert_eq!(stock(text, 1.0), None, "{text}");
+    }
+    assert_eq!(Part::default().stock_length_mm(1.0), None);
+}

@@ -17,7 +17,6 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	Salvează proiectul și în acest fișier local
 Also take over values changed on both sides since the last export	Preia și valorile modificate pe ambele părți de la ultimul export
 Also verify each project (slower)	Validează și fiecare proiect (mai lent)
-Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Aplică un fișier CSV sau Excel (.xlsx) exportat cu table_get (și modificat într-o foaie de calcul): se setează celulele modificate
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Aplică un șablon de structură: aspectele paginilor, identificatorii săi și codurile aspectelor sale de pagină (tipuri de document)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Aprobă un utilizator înregistrat pe serverul de articole, ca să se poată conecta (doar administratori)
 Archive file (.oecz)	Fișier arhivă (.oecz)
@@ -294,7 +293,6 @@ Takes the checks switched off and the message levels of a check scheme file into
 Takes the settings a settings scheme file carries	Preia setările conținute într-un fișier de schemă de setări
 Target folder id (root for the top folder); default the folder the project was opened from	ID-ul folderului țintă (root pentru folderul de nivel superior); implicit folderul din care a fost deschis proiectul
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Date tehnice care trebuie să corespundă, de ex. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
-Template file written by export_structure_template	Fișier de șablon scris de export_structure_template
 Text in number, type, manufacturer, description, groups or catalog; every word must occur	Text în număr, tip, producător, descriere, grupe sau catalog; fiecare cuvânt trebuie să apară
 Text to replace	Text de înlocuit
 Text to search for	Text de căutat
@@ -305,8 +303,10 @@ The parts server has no form library yet	Serverul de piese nu are încă o bibli
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
 The project has no title blocks, report schemes or plot frames of its own	Proiectul nu are cartușe, scheme de rapoarte sau chenare proprii
 The project server has no project {} for this user	Serverul de proiecte nu are niciun proiect {} pentru acest utilizator
+The scheme {} is of the table {}	Schema {} este a tabelului {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Starea simulării în curs: dispozitive cu tensiune, curent și putere, potențiale și schimbările de stare de până acum
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabelul pe care un panou al unui plugin îl arată despre proiectul deschis (panourile: plugins)
+The table scheme (export profile) the file was written with	Schema de tabel (profilul de export) cu care a fost scris fișierul
 The value; empty removes the value of the level	Valoarea; goală elimină valoarea nivelului
 This command needs a project: --project <file>	Această comandă necesită un proiect: --project <fișier>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Acest proiect este de dinainte ca dimensiunile textelor să fie înălțimi ale majusculelor (ISO 3098): textele sale se tipăresc cu aproximativ 11 % mai mari. upgrade_text_heights --mode scale păstrează înălțimea lor tipărită, scale_round o rotunjește la 0,1 mm, keep lasă numerele
@@ -342,7 +342,6 @@ Writes the files of a project folder or split project in the form the editor wri
 Writes the project into an archive (.oecz: project, manifest, embedded files, optionally a PDF)	Scrie proiectul într-o arhivă (.oecz: proiect, manifest, fișiere încorporate, opțional un PDF)
 Writes the project's property definitions, function definitions and schemes as a library file	Scrie definițiile de proprietăți, definițiile de funcție și schemele proiectului ca fișier bibliotecă
 Writes the settings of the project (wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme) to a file	Scrie setările proiectului (numerotarea conductoarelor, potențiale, valori implicite și culori ale conductoarelor, marcare, valori implicite ale furtunurilor, referințe încrucișate, schemă de verificare) într-un fișier
-Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file	Scrie gestionarea structurii (aspecte, identificatori, coduri ale aspectelor de pagină, arborele paginilor, zone de lucru) ca fișier de șablon
 Writes workspaces of a workspace file to another workspace file	Scrie spații de lucru dintr-un fișier de spații de lucru în alt fișier de spații de lucru
 csv (default) or eplan_xml	csv (implicit) sau eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad sau freecad

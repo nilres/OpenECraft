@@ -31,8 +31,8 @@ const EXPORT: &str = r#"<?xml version="1.0" encoding="utf-8" ?>
  <O46 A1="46/2">
   <O20 A1="20/1" A241="Lamp" A242="20">
    <O45 A1="45/1">
-    <S48x823 A861="0" A862="0/0" A863="1"/>
-    <S48x823 A861="1" A862="0/10" A863="2"/>
+    <S48x823 A861="0" A862="0/0" A863="4"/>
+    <S48x823 A861="1" A862="0/10" A863="1"/>
     <S31x5 A531="0/0" A532="0/10"/>
    </O45>
   </O20>
@@ -48,7 +48,7 @@ const EXPORT: &str = r#"<?xml version="1.0" encoding="utf-8" ?>
  <O4 A1="4/2" A47="3" A1101="1 1:2"><P11/></O4>
  <O4 A1="4/3" A47="1" A1101="1 1:3" A1102="a">
   <P11 P11011="??_??@Control;" P11016="Form" P11048="1.2"/>
-  <O88 A1="88/1" A1261="0" A1262="2" A1631="40/40" A1632="80/80"><P144 P1200="BX" P1400="LC"/></O88>
+  <O88 A1="88/1" A1261="0" A1262="2" A1631="40/40" A1632="80/80"><P144 P1100="BX" P1200="LC"/></O88>
   <O17 A1="17/6" A1261="1" A1262="20" A1263="0" A185="1;2"><P150 P20013="H" P20014="1"/><S40x1201 A762="60/60"/></O17>
   <O17 A1="17/10" A1261="1" A1262="20" A1263="0" A185="1;2"><P150 P20013="H" P20014="1"/><S40x1201 A762="200/60"/></O17>
   <S31x5 A531="400/340" A532="480/340"/>
@@ -165,6 +165,7 @@ fn the_wires_are_the_automatic_connections_except_across_a_break_point() {
     assert_eq!((w.a.y.min(w.b.y), w.a.y.max(w.b.y)), (97.0, 137.0));
     // The same two lamps with a break point between them are not connected.
     assert!(pages[3].wires.is_empty(), "{:?}", pages[3].wires);
+    assert_eq!(pages[3].junctions.iter().filter(|j| j.is_break()).count(), 1, "the break point is on the page");
     let without = EXPORT.replace(r#"<O42 A1="42/1" A1261="0" A1262="255" A1263="0"><S40x1201 A762="100/175"/></O42>"#, "");
     assert_eq!(import_export(&without).unwrap().project.pages[3].wires.len(), 1);
     // A break point on the end of the wire (a connection point) stops nothing.
@@ -334,4 +335,28 @@ fn only_project_exports_are_read() {
     let macro_file = EXPORT.replace("Type=\"Project\"", "Type=\"WindowMacro\"");
     assert!(import_export(&macro_file).is_err());
     assert!(import_export("not xml").is_err());
+}
+
+/// A backup of an EPLAN project opens as a project: its pages in their order on their sheet, the devices drawn with the
+/// symbols the project itself has, the wire between them, and the terminal although its symbol draws two of its four points.
+#[test]
+fn an_eplan_backup_opens_with_its_own_symbols() {
+    use openecraft_core::symbols::Func;
+    use openecraft_eplan_db::testing;
+    let all = builtin();
+    let zw1 = all.iter().find(|i| i.reads("Plant.ZW1")).unwrap();
+    let got = (zw1.run)(&testing::backup(&testing::project()), &Args(&Map::new())).unwrap();
+    let prj = &got.project;
+    assert_eq!((prj.info.name.as_str(), prj.pages.len(), prj.parts.len()), ("Plant", 2, 1));
+    assert_eq!(prj.pages.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["1", "2"]);
+    let page = &prj.pages[0];
+    assert_eq!(page.function, "A.F1");
+    let tags: BTreeSet<&str> = page.symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
+    assert_eq!(tags, BTreeSet::from(["-P1", "-Q1", "-X1"]), "-R1 has no symbol in the library: {:?}", got.left_out);
+    assert_eq!(page.wires.len(), 1, "the lamps above each other are connected");
+    let terminal = page.symbols.iter().find(|s| s.tag == "-X1").unwrap();
+    let symbol = prj.symbols.iter().find(|d| d.key == terminal.sym).unwrap();
+    assert_eq!((symbol.func, symbol.pins.len(), terminal.label.as_str()), (Func::Terminal, 2, "7"));
+    assert!(got.left_out.iter().any(|s| s.starts_with("1 placements")), "{:?}", got.left_out);
+    assert!((zw1.run)(b"no backup", &Args(&Map::new())).is_err());
 }

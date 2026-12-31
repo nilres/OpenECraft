@@ -1,0 +1,1 @@
+- **Terminals not placed yet count along:** numbering by rule, moving, sorting, joining and splitting the terminals of a strip and accessories beside them include generated terminals that are on no page yet, so no designation is given twice. The terminal strip window and the terminal diagram list them where they stand on the rail instead of after the placed ones.

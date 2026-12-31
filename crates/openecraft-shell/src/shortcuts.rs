@@ -130,7 +130,7 @@ impl Action {
             Action::JumpRight => tr_const!("Keyboard cursor to the next point on the right"),
             Action::JumpUp => tr_const!("Keyboard cursor to the next point above"),
             Action::JumpDown => tr_const!("Keyboard cursor to the next point below"),
-            Action::NextRouting => tr_const!("Next routing of the connection symbol to place"),
+            Action::NextRouting => tr_const!("Next routing of the connection symbol, or next variant of the symbol or macro, to place"),
             Action::NextHandle => tr_const!("Next handle of the layout item being moved or placed"),
             Action::FlyForward => tr_const!("Move ahead in the 3D view (held)"),
             Action::FlyBack => tr_const!("Move back in the 3D view (held)"),

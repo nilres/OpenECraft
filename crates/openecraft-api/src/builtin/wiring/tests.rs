@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::wiring::Mark;
 use crate::builtin::testing::*;
 
 fn demo() -> Session {
@@ -72,6 +73,37 @@ fn numbering_of_wires_devices_and_pages() {
 }
 
 #[test]
+fn a_numbering_run_is_previewed_limited_and_removed() {
+    let mut s = demo();
+    run(&mut s, "set_wire_numbering", json!({ "prefix": "W" })).unwrap();
+    let pages: Vec<String> = s.project().unwrap().pages.iter().filter(|p| !p.wires.is_empty()).map(openecraft_core::structure::page_full_name).collect();
+    let before = s.project().unwrap().clone();
+    let args = json!({ "pages": pages[0], "start": 500, "dry_run": true });
+    let changes = run(&mut s, "renumber_wires", args).unwrap()["changes"].as_array().unwrap().clone();
+    assert!(!changes.is_empty() && changes.iter().any(|c| c["new"] == "W500"), "{changes:?}");
+    assert_eq!(*s.project().unwrap(), before, "a dry run changes nothing");
+    run(&mut s, "renumber_wires", json!({ "pages": pages[0], "start": 500 })).unwrap();
+    let numbers = |s: &Session| {
+        let prj = s.project().unwrap();
+        wirenum::wire_numbers(prj, &openecraft_core::netlist::Netlist::build(prj, false), None)
+    };
+    let now = numbers(&s);
+    for c in &changes {
+        assert_eq!(now.get(&c["wire"].as_u64().unwrap()).map(String::as_str), c["new"].as_str());
+    }
+    // One connection alone loses its number and is filled again; the others stay.
+    let wire = changes[0]["wire"].as_u64().unwrap();
+    assert_eq!(run(&mut s, "remove_wire_numbers", json!({ "wires": wire.to_string(), "which": "all" })).unwrap()["removed"], 1);
+    assert!(!numbers(&s).contains_key(&wire));
+    run(&mut s, "renumber_wires", json!({ "overwrite": "none" })).unwrap();
+    let filled = numbers(&s);
+    assert!(filled.contains_key(&wire));
+    assert!(now.iter().filter(|(id, n)| **n != now[&wire] && filled[id] != **n).count() == 0);
+    assert!(run(&mut s, "renumber_wires", json!({ "wires": "1,x" })).unwrap_err().contains("No wire"));
+    assert!(run(&mut s, "renumber_wires", json!({ "overwrite": "some" })).is_err());
+}
+
+#[test]
 fn cross_reference_settings() {
     let mut s = demo();
     let x = run(&mut s, "set_cross_references", json!({ "row": true, "interruptions": "pairs", "contact_image": false })).unwrap();
@@ -94,8 +126,16 @@ fn cross_reference_settings() {
     assert_eq!(x["contact_image_form"].as_str(), Some("mirror"));
     let x = run(&mut s, "set_cross_references", json!({ "contact_image_form": "cross" })).unwrap();
     assert_eq!(x["contact_image_form"].as_str(), Some("cross"));
-    assert!(run(&mut s, "set_cross_references", json!({ "contact_image_form": "table" })).is_err());
+    assert!(run(&mut s, "set_cross_references", json!({ "contact_image_form": "circle" })).is_err());
     assert_eq!(s.project().unwrap().xref.contact_image_form, openecraft_core::model::ContactImageForm::Cross);
+    let x = run(&mut s, "set_cross_references", json!({ "no_references": "single_line>multi_line, overview > multi_line, single_line>multi_line" })).unwrap();
+    assert_eq!(x["no_references"].as_str(), Some("single_line>multi_line,overview>multi_line"));
+    assert!(run(&mut s, "set_cross_references", json!({ "no_references": "single_line" })).is_err());
+    assert!(run(&mut s, "set_cross_references", json!({ "no_references": "single_line>panel_2d" })).is_err());
+    assert_eq!(run(&mut s, "set_cross_references", json!({ "no_references": "" })).unwrap()["no_references"].as_str(), Some(""));
+    let x = run(&mut s, "set_cross_references", json!({ "parentheses": true, "omit_same_page": true, "prefixes": { "overview": "O/" } })).unwrap();
+    assert_eq!((x["parentheses"].as_bool(), x["omit_same_page"].as_bool(), x["row_first"].as_bool(), x["prefixes"]["overview"].as_str()), (Some(true), Some(true), Some(false), Some("O/")));
+    assert!(run(&mut s, "set_cross_references", json!({ "prefixes": { "cellar": "x" } })).is_err());
 }
 
 #[test]
@@ -151,6 +191,14 @@ fn labeling_schemes_are_listed_added_selected_and_removed() {
     assert_eq!(shop["separator"], "tab");
     assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Bad", "columns": "Colour" })).is_err());
     assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Bad", "categories": "plug" })).is_err());
+    // The labeling file: only the given settings change.
+    run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "file": { "label": "{Text}", "across": 2 } })).unwrap();
+    let out = run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "file": { "format": "xml", "encoding": "utf16" } })).unwrap();
+    let shop = out["schemes"].as_array().unwrap().iter().find(|x| x["name"] == "Shop").unwrap().clone();
+    assert_eq!(shop["file"], json!({ "label": "{Text}", "across": 2, "format": "xml", "encoding": "utf16" }));
+    for (file, error) in [(json!({ "colour": 1 }), "colour"), (json!({ "format": "pdf" }), "Invalid labeling file"), (json!({ "report_scheme": "A" }), "needs a report")] {
+        assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "file": file })).unwrap_err().contains(error));
+    }
     let out = run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "remove": true })).unwrap();
     assert_eq!(out["selected"], "Standard");
     assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "remove": true })).is_err());
@@ -237,7 +285,7 @@ fn ferrule_colour_code_is_set() {
 }
 
 /// The wiring commands that change the project through typed ops.
-const TYPED_HERE: [&str; 11] = ["set_ferrule_length", "renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
+const TYPED_HERE: [&str; 14] = ["check_wire", "carry_over_wire_number", "set_ferrule_length", "renumber_wires", "remove_wire_numbers", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
 
 #[test]
 fn the_typed_wiring_commands_are_listed_and_have_a_context_body() {
@@ -260,7 +308,9 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
     let cases = [
         ("set_wire_numbering", json!({ "scheme": "format", "format": "{page}.{n}", "digits": 2 }), "wire_numbering"),
         ("renumber_wires", json!({ "overwrite_fixed": true }), "pages"),
+        ("remove_wire_numbers", json!({ "which": "all" }), "pages"),
         ("mark_wire", json!({ "from": from, "to": to, "state": "problem", "note": "short" }), "wiring_marks"),
+        ("check_wire", json!({ "from": to, "to": from, "verdict": "wrong", "note": "swapped" }), "wiring_marks"),
         ("set_marking_scheme", json!({ "name": "Mine", "columns": "Text,Count", "select": true }), "marking"),
         ("mark_mounted", json!({ "item": item, "state": "mounted" }), "mounting_marks"),
         ("set_termination", json!({ "at": from, "to": to, "kind": "ring" }), "any"),
@@ -270,8 +320,17 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
     // The demo is numbered already: a new prefix gives the wires new numbers.
     let mut prefixed = prj.clone();
     prefixed.wire_numbering.prefix = "W".into();
+    // Only a wired wire is checked.
+    let mut wired = prj.clone();
+    let an = Analysis::build(&prj);
+    let w = an.wiring.iter().find(|w| w.from == from && w.to == to).unwrap();
+    wiring::set_state(&mut wired, w, State::Wired, "").unwrap();
     for (name, args, area) in cases {
-        let base = if name == "renumber_wires" { &prefixed } else { &prj };
+        let base = match name {
+            "renumber_wires" => &prefixed,
+            "check_wire" => &wired,
+            _ => &prj,
+        };
         step(&p, base, name, args.clone(), true, &[]);
         let set = changes(&p, base, name, args);
         if area == "pages" {
@@ -284,7 +343,7 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
     }
     // Removing the marks of wires that are gone.
     let mut stale = prj.clone();
-    stale.wiring_marks.push(openecraft_core::wiring::WiringMark { from: "-Z1:1".into(), to: "-Z1:2".into(), mark: Mark::Done, note: String::new(), color: String::new(), cross_section: String::new(), number: String::new() });
+    stale.wiring_marks.push(openecraft_core::wiring::WiringMark { from: "-Z1:1".into(), to: "-Z1:2".into(), mark: Mark::Done, note: String::new(), color: String::new(), cross_section: String::new(), ..Default::default() });
     let after = step(&p, &stale, "remove_old_wiring_marks", json!({}), true, &[]);
     assert!(after.wiring_marks.is_empty());
 }
@@ -487,4 +546,168 @@ fn a_ferrule_is_shortened_and_made_whole_again() {
     assert!(r["shortened_to_mm"].is_null() && r["ferrule_mm"].is_number(), "{r}");
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": to, "length": 9 })).unwrap_err().contains("there are"));
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": "-Z9:1" })).unwrap_err().contains("No wire"));
+}
+
+#[test]
+fn a_wire_is_connected_end_by_end_and_locked() {
+    let mut s = demo();
+    let wire = run(&mut s, "wiring_list", json!({})).unwrap()["wires"][0].clone();
+    // The ends as given, here the other way round than the wire is routed.
+    let (from, to) = (wire["to"].clone(), wire["from"].clone());
+    let r = run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "from" })).unwrap();
+    assert_eq!(r["status"], "one_end");
+    let list = run(&mut s, "wiring_list", json!({ "status": "one_end" })).unwrap();
+    assert_eq!((list["wires"].as_array().unwrap().len(), &list["wires"][0]["connected"], &list["progress"]["one_end"]), (1, &from, &json!(1)));
+    assert_eq!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "to" })).unwrap()["status"], "wired");
+    assert_eq!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "locked", "note": "waits for the fan" })).unwrap()["status"], "locked");
+    assert!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "wired" })).unwrap_err().contains("locked"));
+    assert_eq!(run(&mut s, "wiring_list", json!({ "status": "locked" })).unwrap()["wires"][0]["note"], "waits for the fan");
+    assert_eq!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "open" })).unwrap()["status"], "open");
+    assert!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "both" })).is_err());
+}
+
+#[test]
+fn the_next_wire_number_is_given_and_not_set() {
+    let mut s = new_session();
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "number": "101" })).unwrap();
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    assert_eq!(run(&mut s, "next_wire_number", json!({ "after": "101" })).unwrap()["number"], "102");
+    assert_eq!(run(&mut s, "next_wire_number", json!({})).unwrap()["number"], "1");
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
+}
+
+/// The check by an agent: under its own name, and refused where the project leaves it to a person.
+#[test]
+fn an_agent_checks_a_wire_unless_a_person_does() {
+    use crate::Plugins;
+    use openecraft_core::engine::Origin;
+    use openecraft_core::history::History;
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.today = Some(|| "2026-12-27".to_string());
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.normalize();
+    let mut h = History::new(&prj);
+    h.program.name = "MCP (test)".into();
+    let run = |h: &mut History, prj: &mut Project, origin, name: &str, a: Value| p.run_txn(p.command(name).unwrap(), h, prj, origin, true, a.as_object().unwrap()).map(|(v, _)| v);
+    let wires = run(&mut h, &mut prj, Origin::Mcp, "wiring_list", json!({})).unwrap()["wires"].as_array().unwrap().clone();
+    let ends = |i: usize| (wires[i]["from"].clone(), wires[i]["to"].clone());
+    let (from, to) = ends(0);
+    assert!(run(&mut h, &mut prj, Origin::Mcp, "check_wire", json!({ "from": from, "to": to, "verdict": "correct" })).is_err(), "not wired yet");
+    for i in 0..2 {
+        let (from, to) = ends(i);
+        run(&mut h, &mut prj, Origin::Mcp, "mark_wire", json!({ "from": from, "to": to, "state": "wired" })).unwrap();
+    }
+    let r = run(&mut h, &mut prj, Origin::Mcp, "check_wire", json!({ "from": from, "to": to, "verdict": "correct", "user": "Anna" })).unwrap();
+    assert_eq!((&r["check"], &r["checked"]), (&json!("correct"), &json!(1)));
+    let list = run(&mut h, &mut prj, Origin::Mcp, "wiring_list", json!({ "check": "correct" })).unwrap();
+    let w = &list["wires"][0];
+    assert!(w["checked_by"].as_str().unwrap().starts_with("MCP"), "{w}");
+    // Left to a person: refused, by whatever name.
+    run(&mut h, &mut prj, Origin::Editor, "set_wiring_check_policy", json!({ "agents": false })).unwrap();
+    let (from, to) = ends(1);
+    let args = json!({ "from": from, "to": to, "verdict": "wrong", "user": "Anna" });
+    let e = run(&mut h, &mut prj, Origin::Mcp, "check_wire", args.clone()).unwrap_err();
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+    assert_eq!(run(&mut h, &mut prj, Origin::Editor, "check_wire", args).unwrap()["check"], "wrong");
+    assert_eq!(run(&mut h, &mut prj, Origin::Mcp, "wiring_list", json!({ "check": "wrong" })).unwrap()["wires"][0]["checked_by"], "Anna");
+}
+
+/// F06.6: a stripping length set by hand is in the wire list data, stays with another ferrule length, and goes again; one out of
+/// bounds or at a wire that is not there is refused.
+#[test]
+fn a_stripping_length_is_set_by_hand() {
+    let mut s = demo();
+    let mut run = |name: &str, args: serde_json::Value| crate::builtin::testing::run(&mut s, name, args);
+    run("set_ferrules", json!({ "ferrules": true, "twin_ferrules": false })).unwrap();
+    let wire = run("wiring_list", json!({})).unwrap()["wires"][0].clone();
+    let (at, to) = (wire["from"].as_str().unwrap().to_string(), wire["to"].as_str().unwrap().to_string());
+    let strip = |v: &serde_json::Value| v["strip_mm"].as_f64().unwrap();
+    let auto = strip(&run("set_stripping_length", json!({ "at": at, "to": to })).unwrap());
+    assert!(auto > 0.0);
+    assert_eq!(strip(&run("set_stripping_length", json!({ "at": at, "to": to, "length": 17 })).unwrap()), 17.0);
+    assert_eq!(strip(&run("set_ferrule_length", json!({ "at": at, "to": to, "length": 0 })).unwrap()), 17.0, "the ferrule keeps it");
+    let chosen = run("terminations", json!({})).unwrap();
+    assert!(chosen["chosen"].as_array().unwrap().iter().any(|t| t["strip_mm"] == 17.0), "{chosen}");
+    for (at, to, length) in [(&at, &to, 500.0), (&at, &to, 0.5), (&at, &"-X99:9".to_string(), 9.0)] {
+        assert!(run("set_stripping_length", json!({ "at": at, "to": to, "length": length })).is_err(), "{at} {to} {length}");
+    }
+    assert_eq!(strip(&run("set_stripping_length", json!({ "at": at, "to": to, "length": 0 })).unwrap()), auto);
+}
+
+#[test]
+fn a_code_finds_its_wires_and_items() {
+    let mut s = demo();
+    let list = run(&mut s, "wiring_list", json!({})).unwrap();
+    let wire = list["wires"].as_array().unwrap().iter().find(|w| w["number"] != "").unwrap().clone();
+    let found = run(&mut s, "find_by_code", json!({ "code": wire["number"] })).unwrap();
+    let found = found["wires"].as_array().unwrap();
+    assert!(found.iter().any(|w| w["from"] == wire["from"] && w["to"] == wire["to"] && w["status"] == "open"));
+    assert!(found.iter().all(|w| w["number"] == wire["number"]));
+    let item = run(&mut s, "find_by_code", json!({ "code": "-S1" })).unwrap()["items"][0].clone();
+    run(&mut s, "mark_mounted", json!({ "item": item["item"], "state": "mounted" })).unwrap();
+    assert_eq!(run(&mut s, "find_by_code", json!({ "code": "-s1" })).unwrap()["items"][0]["state"], "mounted");
+    assert_eq!(run(&mut s, "find_by_code", json!({ "code": "no such code" })).unwrap(), json!({ "wires": [], "items": [] }));
+}
+
+/// F06.15: the wire list data give the tightening torque the part tells for the connection point of an end, nothing for the
+/// others.
+#[test]
+fn the_wire_list_gives_the_torque_of_a_clamp() {
+    let mut s = demo();
+    let prj = s.project_mut().unwrap();
+    let mut part = openecraft_core::panel::part_by_number(prj, &prj.devices["-K1"].parts[0].number).unwrap().into_owned();
+    part.connection_points = part.connection_points_or_default().0;
+    part.connection_points.iter_mut().for_each(|c| (c.min_torque, c.max_torque) = (0.8, 1.2));
+    prj.parts.retain(|p| p.number != part.number);
+    prj.parts.push(part);
+    let list = crate::builtin::testing::run(&mut s, "wiring_list", json!({})).unwrap();
+    let ends: Vec<_> = list["wires"].as_array().unwrap().iter().flat_map(|w| w["ends"].as_array().unwrap().clone()).collect();
+    let given = |e: &serde_json::Value| [&e["min_torque_nm"], &e["max_torque_nm"]].map(serde_json::Value::as_f64);
+    // 53 to 84 are contacts of the auxiliary contact block, a part of its own that tells nothing
+    let of = |pins: &[&str]| ends.iter().filter(|e| e["at"].as_str().unwrap().strip_prefix("-K1:").is_some_and(|p| pins.contains(&p))).map(given).collect::<Vec<_>>();
+    let (own, block) = (of(&["1", "2", "13", "A1"]), of(&["53", "54", "83", "84"]));
+    assert!(own.len() >= 4 && own.iter().all(|t| *t == [Some(0.8), Some(1.2)]), "{own:?}");
+    assert!(block.len() >= 4 && block.iter().all(|t| *t == [None, None]), "{block:?}");
+}
+
+/// F06.7: a number changed at one connection is carried over to those that still have the old one, but not onto a released
+/// page nor to a potential kind the numbering leaves out; one undo takes it back.
+#[test]
+fn a_changed_wire_number_is_carried_over() {
+    let mut s = new_session();
+    let wire = |s: &mut Session, y: i32, number: &str| {
+        let id = run(s, "add_wire", json!({ "page": "1", "points": [[40, y], [80, y]] })).unwrap()["ids"][0].as_u64().unwrap();
+        run(s, "update_wire", json!({ "page": "1", "id": id, "number": number })).unwrap();
+        id
+    };
+    let ids = [(40, "12"), (60, "12"), (80, "12"), (100, "7")].map(|(y, n)| wire(&mut s, y, n));
+    let numbers = |s: &Session| {
+        let prj = s.project().unwrap();
+        let all = wirenum::wire_numbers(prj, &openecraft_core::netlist::Netlist::build(prj, false), None);
+        ids.map(|id| all[&id].clone())
+    };
+    run(&mut s, "update_connections", json!({ "wires": [ids[0]], "number": "15" })).unwrap();
+    let carry = |s: &mut Session, more: Value| {
+        let mut a = json!({ "from": "12", "to": "15" });
+        a.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        run(s, "carry_over_wire_number", a)
+    };
+    let dry = carry(&mut s, json!({ "dry_run": true })).unwrap();
+    assert_eq!((dry["changes"].as_array().unwrap().len(), &dry["released"]), (2, &json!(0)));
+    assert_eq!(numbers(&s), ["15", "12", "12", "7"]);
+    // Only the wires named.
+    assert_eq!(carry(&mut s, json!({ "wires": ids[1].to_string() })).unwrap()["changes"][0]["wire"], ids[1]);
+    assert_eq!(numbers(&s), ["15", "15", "12", "7"]);
+    s.project_mut().unwrap().pages[0].locked = true;
+    let kept = carry(&mut s, json!({})).unwrap();
+    assert_eq!((&kept["changes"], &kept["released"]), (&json!([]), &json!(1)));
+    s.project_mut().unwrap().pages[0].locked = false;
+    carry(&mut s, json!({})).unwrap();
+    assert_eq!(numbers(&s), ["15", "15", "15", "7"]);
+    // Set by hand: the next numbering keeps them.
+    run(&mut s, "renumber_wires", json!({})).unwrap();
+    assert_eq!(numbers(&s)[..3], ["15", "15", "15"]);
+    assert!(run(&mut s, "carry_over_wire_number", json!({ "from": "15", "to": "15" })).is_err());
+    assert!(run(&mut s, "carry_over_wire_number", json!({ "from": "15", "to": " " })).is_err());
 }

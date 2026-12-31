@@ -936,6 +936,7 @@ impl Page {
             plan,
             model,
             mounting_face,
+            label_scheme,
             report,
             symbols,
             wires,
@@ -952,6 +953,8 @@ impl Page {
             structure_boxes,
             regions,
             moved_lines,
+            groups,
+            revision_data,
             switched_off,
             extra,
             disk: _,
@@ -980,6 +983,7 @@ impl Page {
             && *plan == other.plan
             && *model == other.model
             && *mounting_face == other.mounting_face
+            && *label_scheme == other.label_scheme
             && *report == other.report
             && *symbols == other.symbols
             && *wires == other.wires
@@ -992,6 +996,8 @@ impl Page {
             && *structure_boxes == other.structure_boxes
             && *regions == other.regions
             && *moved_lines == other.moved_lines
+            && *groups == other.groups
+            && *revision_data == other.revision_data
             && *switched_off == other.switched_off
             && *extra == other.extra
     }

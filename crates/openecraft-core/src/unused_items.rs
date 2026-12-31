@@ -18,7 +18,7 @@ use serde_json::Value;
 use std::collections::{BTreeMap, HashSet};
 
 /// The kinds whose use the project records: a page, an object, a format or a setting names the item.
-pub const JUDGED: [&str; 15] = [
+pub const JUDGED: [&str; 17] = [
     "symbol",
     "title_block",
     "plot_frame",
@@ -29,6 +29,8 @@ pub const JUDGED: [&str; 15] = [
     "layer",
     "rule_set",
     "labeling_scheme",
+    "panel_label_scheme",
+    "address_scheme",
     "page_type",
     "check_scheme",
     "revision_style",
@@ -38,8 +40,8 @@ pub const JUDGED: [&str; 15] = [
 
 /// The kinds a person starts by hand, which leaves no trace of the item in the project: one nothing
 /// mentions may be in use all the same. It stays and is named.
-pub const BY_HAND: [&str; 10] =
-    ["macro", "component_class", "page_template", "report_form", "report_definition", "view_definition", "import_scheme", "export_profile", "script", "comparison_scheme"];
+pub const BY_HAND: [&str; 13] =
+    ["macro", "component_class", "page_template", "report_form", "report_definition", "view_definition", "import_scheme", "export_profile", "script", "comparison_scheme", "member_numbering", "plc_numbering_scheme", "macro_update_scheme"];
 
 /// The kinds this module leaves alone: [`crate::maintenance::compress`] judges the parts, the property
 /// arrangements and the dictionary; the plot style table is in effect for every page, a numbering scheme for
@@ -96,6 +98,11 @@ pub fn title(kind: &str) -> &'static str {
         "layer" => tr("Layers"),
         "rule_set" => tr("Rule sets"),
         "labeling_scheme" => tr("Labeling schemes"),
+        "panel_label_scheme" => tr("Label schemes of the mounting layouts"),
+        "address_scheme" => tr("PLC address schemes"),
+        "member_numbering" => tr("Numbering schemes of terminals and pins"),
+        "plc_numbering_scheme" => tr("Schemes of the numbering with PLC data"),
+        "macro_update_scheme" => tr("Update schemes of macros"),
         "page_type" => tr("Page types"),
         "check_scheme" => tr("Check schemes"),
         "revision_style" => tr("Revision styles"),
@@ -173,6 +180,9 @@ fn items(prj: &Project) -> Result<Vec<Item>, String> {
         }
     }
     prj.marking.schemes.iter().try_for_each(|x| l.add("labeling_scheme", &x.name, &[], marking::is_builtin(&x.name), x))?;
+    prj.panel_label_schemes.iter().try_for_each(|x| l.add("panel_label_scheme", &x.name, &[], false, x))?;
+    prj.address_schemes.iter().try_for_each(|x| l.add("address_scheme", &x.name, &[], false, x))?;
+    prj.member_numberings.iter().try_for_each(|x| l.add("member_numbering", &x.name, &[], false, x))?;
     prj.page_types.iter().try_for_each(|x| l.add("page_type", &x.key, &[], page_types::builtin(&x.key).is_some(), x))?;
     prj.check_settings.schemes.iter().try_for_each(|x| l.add("check_scheme", &x.name, &[&x.id], false, x))?;
     prj.revision_marking.styles.iter().try_for_each(|x| l.add("revision_style", &x.name, &[], false, x))?;
@@ -189,6 +199,8 @@ fn items(prj: &Project) -> Result<Vec<Item>, String> {
     prj.integration.export_profiles.iter().try_for_each(|x| l.add("export_profile", &x.name, &[], false, x))?;
     prj.scripts.iter().try_for_each(|x| l.add("script", &x.name, &[], false, x))?;
     prj.comparison_schemes.iter().try_for_each(|x| l.add("comparison_scheme", &x.name, &[], false, x))?;
+    prj.plc_numbering_schemes.iter().try_for_each(|x| l.add("plc_numbering_scheme", &x.name, &[], false, x))?;
+    prj.macro_update_schemes.iter().try_for_each(|x| l.add("macro_update_scheme", &x.name, &[], false, x))?;
     Ok(l.items)
 }
 
@@ -221,6 +233,11 @@ fn without_items(prj: &mut Project) {
     prj.integration.export_profiles.clear();
     prj.scripts.clear();
     prj.comparison_schemes.clear();
+    prj.panel_label_schemes.clear();
+    prj.address_schemes.clear();
+    prj.member_numberings.clear();
+    prj.plc_numbering_schemes.clear();
+    prj.macro_update_schemes.clear();
 }
 
 /// Texts of a project, in lower case, that may name items.
@@ -389,6 +406,11 @@ pub fn remove(prj: &mut Project, wanted: &dyn Fn(&str) -> bool) -> Result<Plan, 
             "layer" => prj.layers.retain(|x| !gone(&x.name)),
             "rule_set" => prj.electrical.rule_sets.retain(|x| !gone(&x.name)),
             "labeling_scheme" => prj.marking.schemes.retain(|x| !gone(&x.name)),
+            "panel_label_scheme" => prj.panel_label_schemes.retain(|x| !gone(&x.name)),
+            "address_scheme" => prj.address_schemes.retain(|x| !gone(&x.name)),
+            "member_numbering" => prj.member_numberings.retain(|x| !gone(&x.name)),
+            "plc_numbering_scheme" => prj.plc_numbering_schemes.retain(|x| !gone(&x.name)),
+            "macro_update_scheme" => prj.macro_update_schemes.retain(|x| !gone(&x.name)),
             "page_type" => prj.page_types.retain(|x| !gone(&x.key)),
             "check_scheme" => prj.check_settings.schemes.retain(|x| !gone(&x.name)),
             "revision_style" => prj.revision_marking.styles.retain(|x| !gone(&x.name)),

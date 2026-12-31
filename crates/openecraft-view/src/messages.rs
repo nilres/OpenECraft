@@ -142,7 +142,7 @@ pub fn comment_rows(prj: &Project) -> Vec<CommentRow> {
                 row,
                 number: n + 1,
                 page,
-                page_name: page.map(|i| structure::page_full_name(&prj.pages[i])).unwrap_or_default(),
+                page_name: page.map(|i| prj.page_full_name(&prj.pages[i])).unwrap_or_default(),
                 status: c.status,
                 author: c.author.clone(),
                 date: c.date.clone(),

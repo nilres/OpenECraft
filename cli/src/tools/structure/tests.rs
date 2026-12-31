@@ -184,3 +184,15 @@ fn the_letter_scheme_and_structure_templates_are_named_steps() {
     std::fs::write(&file, "{ not json").unwrap();
     refused(&mut other, "apply_structure_template", json!({ "path": file.to_str().unwrap() }));
 }
+
+#[test]
+fn a_structure_file_brings_the_schemes_of_the_device_tags() {
+    let mut s = new_session();
+    run(&mut s, "set_device_scheme", json!({ "kind": "general", "describing": "location" })).unwrap();
+    let file = temp_dir("structure-schemes").join("schemes.json");
+    run(&mut s, "export_structure_template", json!({ "path": file.to_str().unwrap() })).unwrap();
+    let mut other = structured_session();
+    run(&mut other, "place_symbol", json!({ "page": "2", "symbol": "lamp", "x": 40, "y": 40, "tag": "+FIELD-H77" })).unwrap();
+    let r = one_step(&mut other, "apply_structure_template", json!({ "path": file.to_str().unwrap() }), "apply_structure_template");
+    assert_eq!(r["renamed"], json!([{ "from": "=A2++HALL1+FIELD-U1-H77", "to": "=A2++HALL1-U1-H77" }]));
+}

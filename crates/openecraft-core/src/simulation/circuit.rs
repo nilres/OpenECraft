@@ -314,8 +314,8 @@ fn signal_pin(def: &symbols::SymbolDef, p: &crate::plc::Point) -> Option<usize> 
 
 /// Voltage of a potential fed from outside and whether it alternates.
 fn potential(prj: &Project, name: &str, kind: PotentialKind) -> Option<(Phasor, bool)> {
-    let text = prj.potential(name).map(|d| d.voltage.as_str()).unwrap_or("");
-    let given = parse_voltage(text).map(f64::from);
+    let text = prj.potential(name).map(|d| d.voltage.clone()).unwrap_or_default();
+    let given = parse_voltage(&text).map(f64::from);
     match kind {
         PotentialKind::Pe | PotentialKind::N | PotentialKind::DcMinus => Some((Phasor::ZERO, false)),
         PotentialKind::DcPlus => Some((Phasor::real(given.unwrap_or(24.0)), false)),
@@ -508,7 +508,7 @@ impl Builder<'_> {
                     (false, false) => FnKind::PlcAnalogOutput,
                 };
                 let branch = self.branch(element, node, EARTH, (pin, None), path);
-                self.c.points.push(Point { name, address: p.address, card: p.card, input: p.input, ty, symbol: id, pin, node, branch, rated: volts });
+                self.c.points.push(Point { name, address: crate::plc::standard(self.prj, &p).into_owned(), card: p.card, input: p.input, ty, symbol: id, pin, node, branch, rated: volts });
             }
             self.notes.push(Note { drive: Drive::None, latching: false, trip: false, timer: None, contact: false, power: None, voltage: None });
             self.c.by_symbol.insert(id, element);

@@ -1,0 +1,1 @@
+- **Lay a predefined cable to a device:** *Lay from terminal strip* in the cable navigator offers the device selected on the page as a target: the free cores go from the strip to its free connection points, a protective core only to PE, and what finds no point is named. On the command line and over MCP: `from` or `to` of `connect_spare_cores` can be a device (#2274).

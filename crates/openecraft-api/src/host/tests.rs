@@ -697,6 +697,37 @@ mod released_pages {
     }
 
     #[test]
+    fn terminals_and_addresses_of_released_pages_change_only_in_the_next_revision() {
+        let p = Plugins::new(Vec::<String>::new());
+        let mut prj = demo_project();
+        for (name, a) in [("set_station", json!({ "name": "PLC1" })), ("set_plc_card", json!({ "card": "-A1", "station": "PLC1" }))] {
+            p.run(p.command(name).unwrap(), &mut prj, &args(a)).unwrap();
+        }
+        revision::create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+        let id = openecraft_core::strips::terminals(&prj, "-X1")[0].id;
+        let before = prj.clone();
+        for (name, a) in [
+            ("number_terminals", json!({ "strip": "-X1", "start": 50 })),
+            ("swap_terminal_sides", json!({ "strip": "-X1", "ids": [id] })),
+            ("address_station", json!({ "station": "PLC1", "input_start": 42 })),
+        ] {
+            let mut h = History::new(&prj);
+            let run = |prj: &mut Project, h: &mut History, start: bool| {
+                let mut a = args(a.clone());
+                a.insert("start_revision".into(), json!(start));
+                p.run_txn(p.command(name).unwrap(), h, prj, EngineOrigin::Mcp, true, &a).map(|_| ())
+            };
+            let e = run(&mut prj, &mut h, false).expect_err(name);
+            assert!(e.contains("start_revision") && crate::kind_of(&e) == crate::ErrorKind::Locked, "{name}: {e}");
+            assert!(prj == before && h.undo_steps() == 0, "{name}");
+            run(&mut prj, &mut h, true).unwrap_or_else(|e| panic!("{name}: {e}"));
+            assert!(prj != before && prj.pages.iter().any(|pg| !pg.locked), "{name}");
+            h.undo(&mut prj);
+            assert!(prj == before, "{name}");
+        }
+    }
+
+    #[test]
     fn a_page_locked_without_a_revision_gets_its_snapshot_first() {
         let (p, mut prj, tag, on) = released();
         prj.revisions.clear();
@@ -2540,6 +2571,7 @@ mod sign_offs {
             ("delete_revision", json!({ "revision": "A" })),
             ("set_agent_check_policy", json!({ "policy": "none" })),
             ("set_agent_check_policy", json!({ "policy": "suggest_safety" })),
+            ("set_wiring_check_policy", json!({ "agents": false })),
         ]
     }
 
@@ -2568,6 +2600,39 @@ mod sign_offs {
             let (p, mut prj, mut h) = setup();
             run(&p, &mut h, &mut prj, EngineOrigin::Editor, name, a.clone()).unwrap_or_else(|e| panic!("{name} {a}: {e}"));
             assert!(prj.check_settings.agent_changes.is_empty(), "{name}");
+        }
+    }
+
+    /// Completing pages, the watermark of the others, the reason for a deleted page and the merge of revisions
+    /// (roadmap F19.3) go through the same gate.
+    #[test]
+    fn a_program_completes_no_page_and_merges_no_revisions() {
+        let (p, mut prj, _) = setup();
+        revision::create(&mut prj, "B", "2026-11-01", "Anna", "Second release", true);
+        prj.revision_marking.drafts = true;
+        prj.pages.iter_mut().for_each(|page| page.locked = false);
+        prj.pages[0].description.push('!');
+        let gone = prj.page_full_name(prj.pages.last().unwrap());
+        prj.pages.pop();
+        let page = prj.page_full_name(&prj.pages[0]);
+        let before = prj.clone();
+        let calls = [
+            ("complete_pages", json!({ "pages": [page], "reason": "Request 7" })),
+            ("complete_pages", json!({ "reason": "Request 7" })),
+            ("set_revision_marking", json!({ "drafts": false })),
+            ("explain_deleted_pages", json!({ "pages": [gone], "reason": "Not needed" })),
+            ("merge_revisions", json!({ "from": "A", "to": "B" })),
+        ];
+        for (name, a) in calls {
+            for origin in [EngineOrigin::Mcp, EngineOrigin::Plugin, EngineOrigin::Cli] {
+                let mut h = History::new(&prj);
+                let e = run(&p, &mut h, &mut prj, origin, name, a.clone()).expect_err(name);
+                assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{name} {a}: {e}");
+                assert!(prj == before && h.undo_steps() == 0, "{name} {a} left something");
+            }
+            let (mut mine, mut h) = (prj.clone(), History::new(&prj));
+            run(&p, &mut h, &mut mine, EngineOrigin::Editor, name, a.clone()).unwrap_or_else(|e| panic!("{name} {a}: {e}"));
+            assert!(mine != before, "{name}: a person");
         }
     }
 

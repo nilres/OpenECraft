@@ -1,4 +1,5 @@
 use super::*;
+use crate::editor::LayoutItems;
 use crate::panel_ui::View;
 use openecraft_core::cross_select::{self, LayoutPick};
 use std::collections::BTreeSet;
@@ -42,7 +43,7 @@ impl App {
 
     /// Show in panel layout / Show in 3D view: what is selected on the page.
     pub(super) fn show_selection_in_layout(&mut self, three_d: bool) {
-        let pick = self.page_pick();
+        let pick = if self.mounted_picked() { self.mounted_pick() } else { self.page_pick() };
         if self.panel_ui.show_pick(&self.session.prj, &self.session.analysis, &pick, three_d) {
             self.bring_layout_view();
             self.cross_in_step();
@@ -64,7 +65,68 @@ impl App {
     /// worked in, otherwise the one of the page (its devices with their functions on
     /// all pages and their places; the other items of the page as Delete does).
     pub(super) fn delete_completely(&mut self, ctx: &egui::Context) {
-        self.delete_completely_in(ctx, self.active_doc == Pane::LayoutView);
+        let mounted = self.mounted_picked();
+        if mounted {
+            // The layout view may have picked something else since.
+            let pick = self.mounted_pick();
+            self.panel_ui.cross_select(&self.session.prj, &self.session.analysis, &pick);
+        }
+        self.delete_completely_in(ctx, mounted || self.active_doc == Pane::LayoutView);
+    }
+
+    /// Whether items are picked on the mounting layout page worked in.
+    pub(super) fn mounted_picked(&self) -> bool {
+        self.active_doc.is_page() && !self.closed && !self.editor.mounted_selection(&self.session.prj, self.session.page).is_empty()
+    }
+
+    /// Picks the items the panel layout has selected on the page shown when it is a mounting layout
+    /// page of their enclosure; false on any other page.
+    fn layout_on_mounting_page(&mut self, layout: &LayoutPick) -> bool {
+        let prj = &self.session.prj;
+        let Some(PageKind::Mounting(id)) = prj.pages.get(self.session.page).map(|p| p.kind) else { return false };
+        let ids: BTreeSet<u64> = layout.items.iter().filter(|i| prj.layout.enclosures.get(i.0).is_some_and(|e| e.id == id)).map(|i| i.1).collect();
+        let here = !ids.is_empty();
+        if here {
+            self.editor.pick_mounted(prj, self.session.page, ids);
+        }
+        here
+    }
+
+    /// The items picked on the mounting layout page, as the panel layout selects them.
+    fn mounted_pick(&self) -> LayoutPick {
+        let prj = &self.session.prj;
+        let shown = prj.pages.get(self.session.page).and_then(|p| p.kind.enclosure());
+        let Some(ei) = prj.layout.enclosures.iter().position(|e| Some(e.id) == shown) else { return LayoutPick::default() };
+        LayoutPick { items: self.editor.mounted_selection(prj, self.session.page).into_iter().map(|id| (ei, id)).collect(), ..Default::default() }
+    }
+
+    /// Items were picked on the mounting layout page: the panel layout selects them too, so that
+    /// its properties show them; a double-click brings its view to the front.
+    pub(super) fn picked_on_mounting_page(&mut self, items: LayoutItems) {
+        let pick = LayoutPick { items: items.ids.iter().map(|id| (items.enclosure, *id)).collect(), ..Default::default() };
+        self.panel_ui.cross_select(&self.session.prj, &self.session.analysis, &pick);
+        if items.open {
+            if self.panel_ui.view == View::ThreeD {
+                self.panel_ui.view = View::Front;
+            }
+            self.bring_layout_view();
+        }
+        self.cross_in_step();
+    }
+
+    /// Takes the items picked on the mounting layout page out of the enclosure (`remove`) or turns
+    /// them by a quarter turn, by the commands that do so.
+    pub(super) fn change_mounted(&mut self, ctx: &egui::Context, remove: bool) {
+        let pick = self.mounted_pick();
+        let Some(e) = pick.items.first().and_then(|i| self.session.prj.layout.enclosures.get(i.0)) else { return };
+        let mut args = serde_json::json!({ "enclosure": e.name, "ids": pick.items.iter().map(|i| i.1).collect::<Vec<_>>() });
+        let command = if remove { "delete_panel_items" } else { "arrange_panel_items" };
+        if !remove {
+            args["action"] = "rotate".into();
+        }
+        if let Err(e) = super::commands_ui::command_step(&mut self.session, &self.plugins, command, args) {
+            self.notify_error(ctx, e);
+        }
     }
 
     /// The context menus of the layout and the 3D view only ask for Delete completely; the deletion is the one of the
@@ -226,6 +288,8 @@ impl App {
                 let pick = self.page_pick();
                 self.panel_ui.cross_select(&self.session.prj, &self.session.analysis, &pick);
             }
+            // The mounting layout page of the enclosure shows them itself.
+            Changed::Layout if self.layout_on_mounting_page(&layout) => {}
             Changed::Layout => {
                 let found = cross_select::in_schematic(&self.session.prj, &self.session.analysis, &layout, self.session.page);
                 match cross_select::on_one_page(&found, self.session.page) {

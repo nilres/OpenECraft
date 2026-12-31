@@ -81,6 +81,9 @@ pub fn carries(support: &PanelItem, on: PointKind, item: &PanelItem) -> bool {
 
 /// Whether items can be mounted on a face: not on a barrier.
 pub fn takes_items(e: &Enclosure, face: Face) -> bool {
+    if matches!(face, Face::Plane(..)) && plane_of(e, face).is_none() {
+        return super::item_surfaces::is_there(e, face);
+    }
     plane_of(e, face).is_none_or(|pl| PLANE_TYPES.iter().any(|t| t.kind == pl.kind && t.carries))
 }
 

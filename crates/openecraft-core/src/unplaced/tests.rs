@@ -119,6 +119,70 @@ fn the_time_for_the_channels_grows_with_the_number_of_cards_only() {
     assert!(start.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(3)), "{:?}", start.elapsed());
 }
 
+fn create(prj: &mut Project, tag: &str, count: u32, part: &str) -> Result<Vec<String>, String> {
+    let new = NewDevices { first: tag.into(), count, description: "Pump".into(), part: part.into() };
+    create_devices(prj, &PartsDb::new(crate::parts::default_catalog()), &new, true)
+}
+
+#[test]
+fn devices_without_a_symbol_are_listed_until_they_are_placed() {
+    let mut prj = demo_project();
+    let listed = |prj: &Project| devices(prj, &Index::build(prj)).into_iter().cloned().collect::<Vec<_>>();
+    let before = listed(&prj);
+    assert_eq!(create(&mut prj, "-Q90", 2, "GEN.LMP-GN-24").unwrap(), ["-Q90", "-Q91"]);
+    let mut now = listed(&prj);
+    now.retain(|t| !before.contains(t));
+    assert_eq!(now, ["-Q90", "-Q91"]);
+    assert_eq!((prj.devices["-Q91"].description.as_str(), prj.devices["-Q91"].parts[0].number.as_str()), ("Pump", "GEN.LMP-GN-24"));
+    let first = &open_functions(&prj, None, "-Q90")[0];
+    assert_eq!((first.tag.as_str(), first.pins.len()), ("-Q90", 2));
+    // A symbol with the tag, on any page, takes it off the list; without it the device is back with its data.
+    let mut s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == "-K1").unwrap().clone();
+    s.id = prj.new_id();
+    s.set_tag("-Q90");
+    let id = s.id;
+    prj.pages[0].symbols.push(s);
+    assert!(!listed(&prj).contains(&"-Q90".to_string()));
+    prj.pages[0].symbols.retain(|s| s.id != id);
+    assert!(listed(&prj).contains(&"-Q90".to_string()));
+}
+
+#[test]
+fn a_row_of_tags_counts_on_the_last_number_and_keeps_its_zeros() {
+    let prj = demo_project();
+    assert_eq!(new_tags(&prj, "=A1-K08", 3).unwrap(), ["=A1-K08", "=A1-K09", "=A1-K10"]);
+    assert_eq!(new_tags(&prj, " -MAIN ", 1).unwrap(), ["-MAIN"]);
+    for (tag, count) in [("-MAIN", 2), ("K90", 1), ("-K90", 0), ("-K90", MAX_NEW + 1), ("-K4294967295", 2), ("-K99999999999", 2)] {
+        assert!(new_tags(&prj, tag, count).is_err(), "{tag} x {count}");
+    }
+}
+
+#[test]
+fn nothing_is_created_when_a_tag_or_the_part_does_not_fit() {
+    let mut prj = demo_project();
+    let before = prj.to_json();
+    // -K1 is placed: a row that meets it is refused as a whole.
+    assert!(create(&mut prj, "-K0", 2, "").unwrap_err().contains("-K1"));
+    assert!(create(&mut prj, "-K90", 1, "NO.SUCH.PART").is_err());
+    assert_eq!(prj.to_json(), before);
+}
+
+#[test]
+fn a_function_kept_unplaced_stands_for_its_template_and_goes_with_its_device() {
+    let mut prj = demo_project();
+    let open = |prj: &Project| open_functions(prj, None, "-K1").len();
+    let before = (open(&prj), device_functions(&prj, None).len());
+    let first = open_functions(&prj, None, "-K1").remove(0);
+    let id = crate::placement_ops::create_unplaced(&mut prj, "-K1", first.symbol, &first.pins, "").unwrap();
+    assert_eq!((open(&prj), device_functions(&prj, None).len()), (before.0 - 1, before.1 - 1), "listed once, not as a function of the part too");
+    assert_eq!(stored(&prj).iter().map(|u| (u.id, u.pins.clone())).collect::<Vec<_>>(), [(id, first.pins)]);
+    // A device with nothing but kept functions has no symbol.
+    crate::placement_ops::create_unplaced(&mut prj, "-K90", "coil", &[], "").unwrap();
+    assert!(devices(&prj, &Index::build(&prj)).iter().any(|t| *t == "-K90"));
+    crate::cross_select::delete_device(&mut prj, "-K90");
+    assert!(prj.unplaced_functions().all(|s| s.tag != "-K90") && !prj.devices.contains_key("-K90"));
+}
+
 /// The pins of a plug's definition are unplaced functions until a symbol shows them; the plug is no
 /// leftover of the data check, and goes with its device alone.
 #[test]

@@ -3,8 +3,9 @@
 //! the editor (4 mm on a page without a grid size of its own).
 
 use crate::builtin::common::*;
-use crate::params::{optional, param, Args, Kind, Param};
-use crate::{Info, Plugin, Registry};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::properties::not_editable;
 use super::{add_ctx_commands, info, CtxSpec};
 
 use openecraft_core::fluid::Medium;
@@ -14,13 +15,16 @@ use openecraft_core::ops::{self, PlaceCtx};
 use openecraft_core::panel::{self, PanelItem};
 use openecraft_core::parts;
 use openecraft_core::settings;
+use openecraft_core::structure::schemes::DeviceKind;
+use openecraft_core::trim::{self, End, Rounding};
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::snap_lines::{self, SnapLines};
-use openecraft_core::symlib::{Order, Symbols};
+use openecraft_core::symlib::{inputs, variants, Order, Symbols};
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
 use openecraft_core::store::library_sync::macro_diff;
-use openecraft_core::{cabledef, conndef, flow, graphics, macro_boxes, placement_ops, placing, render, representation, routing, symbol_inputs, translation};
+use openecraft_core::model::macro_box::{MacroUpdateScheme, UPDATE_SCHEME};
+use openecraft_core::{cabledef, conndef, device_kinds, flow, function_gen, graphics, macro_boxes, placement_ops, placing, references, render, representation, routing, symbol_inputs, translation};
 use openecraft_core::macro_class::{components, MacroClassExt};
 use openecraft_core::macros::{self, MacroExt, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -39,10 +43,14 @@ macro_rules! on_its_page {
     }};
 }
 const JUNCTION_POLICY:Param=optional("junction_policy",Kind::Str,tr_const!("Wire junction policy: inherit, explicit or implicit"));
+const UNPLACED_ID: Param = param("id", Kind::Int, tr_const!("Id of the unplaced function (list_unplaced)"));
 const MACRO_OR_NAME: &str = tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name");
 const NAME_OF_MACRO: &str = tr_const!("Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first");
 const PLACEMENT_ID: Param = param("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)"));
 const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more");
+const CORNER_X: Param = param("x", Kind::Num, tr_const!("X position of the corner in mm (within 1 mm)"));
+const CORNER_Y: Param = param("y", Kind::Num, tr_const!("Y position of the corner in mm, downwards (within 1 mm)"));
+const CORNER_OF: Param = optional("id", Kind::Int, tr_const!("Only a corner of this rectangle, polyline or polygon"));
 const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
 const SHAPE_SWEEP: Param = optional("sweep", Kind::Num, tr_const!("Arcs and sectors: angle in degrees, counter-clockwise from the start (negative: clockwise)"));
 const SHAPE_ANGLE: Param = optional("angle", Kind::Num, tr_const!("Rectangles and ellipses: rotation about their middle in degrees, counter-clockwise"));
@@ -128,6 +136,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("jump", Kind::Str, tr_const!("Wires crossing without connection: none, arc, bridge or gap")),
             optional("jump_wire", Kind::Str, tr_const!("The wire that jumps: vertical or horizontal")),
             optional("tee", Kind::Str, tr_const!("T-connections: dot, large_dot or none")),
+            optional("point_mark", Kind::Str, tr_const!("Mark of connection definition points: diamond, stroke, dot or none (only their values)")),
             optional("reroute", Kind::Bool, tr_const!("Route the connections of moved items anew: shortest way with the fewest bends and crossings")),
             optional("warn_moved", Kind::Bool, tr_const!("Moving a device leaves its lines and lists a warning per line instead of reconnecting them with corners")),
             optional("source_by", Kind::Str, tr_const!("Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)")),
@@ -147,6 +156,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("preset", Kind::Str, tr_const!("Value set of the macro; values given too come first")),
             optional("x", Kind::Num, tr_const!("X position in mm (not for a whole page)")),
             optional("y", Kind::Num, tr_const!("Y position in mm, downwards (not for a whole page)")),
+            optional_values("tags", tr_const!("Devices the project has already, by default as device_tags has it in paste: new (the macro brings devices with tags of their own), keep (its functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open); on pages of the schematic"), &ops::PasteTags::KEYS),
         ],
         run: |c, a| c.edit(|p| insert_macro(p, a)),
     },
@@ -156,18 +166,72 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("macro", Kind::Str, MACRO_OR_NAME),
             optional("name", Kind::Str, NAME_OF_MACRO),
+            optional("scheme", Kind::Str, tr_const!("Only the boxes this update scheme takes")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the update would change")),
         ],
         run: |c, a| if a.flag("dry_run") { update_macro(&mut c.project().clone(), a) } else { c.edit(|p| update_macro(p, a)) },
     },
     CtxSpec {
         name: "set_macro_values",
-        help: tr_const!("Changes values of a placed macro with parameters in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point"),
+        help: tr_const!("Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point"),
         params: &[
             param("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
-            param("values", Kind::Object, tr_const!("Values by the name of the parameter or placeholder, variant for the drawing; null takes a value back, the others stay")),
+            optional("values", Kind::Object, tr_const!("Values by the name of the parameter or placeholder, variant for the drawing; null takes a value back, the others stay")),
+            optional("preset", Kind::Str, tr_const!("Value set of the macro; values given too come first")),
+            optional("macro", Kind::Str, tr_const!("The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep")),
         ],
         run: |c, a| c.edit(|p| set_macro_values(p, a)),
+    },
+    CtxSpec {
+        name: "set_macro_box_items",
+        help: tr_const!("Takes items of the page into a macro box, out of another one they are in, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then"),
+        params: &[
+            param("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
+            optional("add", Kind::Ids, tr_const!("Item ids to take into the box")),
+            optional("release", Kind::Ids, tr_const!("Item ids to release from the box")),
+        ],
+        run: |c, a| c.edit(|p| set_macro_box_items(p, a)),
+    },
+    CtxSpec {
+        name: "set_macro_box_data",
+        help: tr_const!("Changes the version, the source and the description a macro box holds; what is not given stays. In a macro project the macro generated from the box gets them; an update of a placed macro writes those of its macro"),
+        params: &[
+            param("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
+            optional("description", Kind::Str, tr_const!("Description of the macro")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
+        ],
+        run: |c, a| c.edit(|p| set_macro_box_data(p, a)),
+    },
+    CtxSpec {
+        name: "remove_macro_boxes",
+        help: tr_const!("Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated and of released pages stay"),
+        params: &[
+            optional("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
+            optional("name", Kind::Str, tr_const!("The boxes of the macro of this name")),
+            optional("all", Kind::Bool, tr_const!("Every macro box of the project")),
+        ],
+        run: |c, a| c.edit(|p| remove_macro_boxes(p, a)),
+    },
+    CtxSpec {
+        name: "list_macro_update_schemes",
+        help: tr_const!("Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes of the project its names fit, and the standard it comes from (general: the project's own)"),
+        params: &[],
+        run: |c, _| Ok(macro_update_schemes(c.project())),
+    },
+    CtxSpec {
+        name: "set_macro_update_scheme",
+        help: tr_const!("Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("new_name", Kind::Str, tr_const!("New name of the scheme")),
+            optional("macros", Kind::List, tr_const!("Names of the macros, e.g. [\"Drive*\"] (empty: every macro)")),
+            optional("pages", Kind::List, tr_const!("Names of the pages, with their structure or without (empty: every page)")),
+            optional("new_version", Kind::Bool, tr_const!("Only macros that have another version than the box")),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: |c, a| c.beside_pages().edit(|p| set_macro_update_scheme(p, a)),
     },
     CtxSpec {
         name: "make_macro",
@@ -178,6 +242,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
             optional("description", Kind::Str, tr_const!("Description (for a whole page: default the page description)")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
         ],
         run: |c, a| make_macro(c.project(), a),
     },
@@ -190,6 +257,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("variant", Kind::Str, tr_const!("Variant of the macro (default: its first)")),
             optional("representation", Kind::Str, tr_const!("Representation type: multi_line or single_line (default: that of the page)")),
+            optional("description", Kind::Str, tr_const!("Description of the macro")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
         ],
         run: |c, a| on_its_page!(c, a, define_macro_box),
     },
@@ -212,6 +283,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("components", Kind::Object, tr_const!("All macros it contains in an items array: key, macro (a name, or {name} of a parameter of the kind macro), count, enable, values and structure (identifiers by aspect), expressions over the parameters and index, the number of the component; macro then has to be the library with these macros, unless the project keeps them")),
             optional("children", Kind::Object, tr_const!("Keys of symbols and texts of a variant: key to id; null removes the key")),
             optional("variant", Kind::Str, tr_const!("Variant of the children (default: the first)")),
+            optional("description", Kind::Str, tr_const!("Description of the macro")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
         ],
         run: |c, a| define_macro(c.project(), a),
     },
@@ -252,7 +327,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "list_symbols",
         help: tr_const!("Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name"),
         params: &[
-            optional("query", Kind::Str, tr_const!("Text in the key or name")),
+            optional("query", Kind::Str, tr_const!("Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes")),
             optional("category", Kind::Str, tr_const!("Category, e.g. coils, contacts, terminals, plc")),
         ],
         run: |c, a| list_symbols(c.project(), a),
@@ -272,6 +347,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             LABEL,
             FUNCTION_TEXT,
             PINS,
+            optional("bundle", Kind::Str, tr_const!("Bundle of a bundle connection point, e.g. B1; without it that of the last point of the page. The point takes the next number of the bundle")),
             optional("count", Kind::Int, tr_const!("Places a row of so many symbols, each with the next tag, terminal or contact number; a tag names the strip or the device of contacts. The answer lists them as symbols. Not with label or pins; autoconnect joins them")),
             optional("pitch", Kind::Num, tr_const!("Spacing of the row in mm, in steps of 4 mm; without it the width of the symbol in steps of 8 mm")),
             optional("down", Kind::Bool, tr_const!("The row runs down the page instead of to the right")),
@@ -280,7 +356,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "place_function",
-        help: tr_const!("Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout"),
+        help: tr_const!("Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout"),
         params: &[
             param("id", Kind::Int, tr_const!("Item id of the symbol of the function or of one of its placements (list_placements)")),
             optional("page", Kind::Str, tr_const!("Page name as shown by list_pages")),
@@ -294,6 +370,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("face", Kind::Str, super::panel::FACE),
         ],
         run: |c, a| c.edit(|p| place_function(p, a)),
+    },
+    CtxSpec {
+        name: "distribute_terminal",
+        help: tr_const!("Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Item id of the terminal or of one of its pieces (get_strip)")),
+            param("page", Kind::Str, tr_const!("Page name as shown by list_pages")),
+            param("x", Kind::Num, tr_const!("X position of the first piece in mm")),
+            param("y", Kind::Num, tr_const!("Y position of the first piece in mm (downwards)")),
+            optional("dx", Kind::Num, tr_const!("Distance to the next piece to the right in mm (default 20)")),
+            optional("dy", Kind::Num, tr_const!("Distance to the next piece downwards in mm (default 0)")),
+            optional("count", Kind::Int, tr_const!("Number of pieces (default: until all connection points of the part are drawn)")).range(1, placement_ops::MAX_PIECES as i64),
+        ],
+        run: |c, a| c.edit(|p| distribute_terminal(p, a)),
     },
     CtxSpec {
         name: "move_placement",
@@ -311,6 +401,57 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout"),
         params: &[param("id", Kind::Int, tr_const!("Item id of the symbol or the panel item (list_placements)"))],
         run: |c, a| c.edit(|p| remove_placement(p, a)),
+    },
+    CtxSpec {
+        name: "unplace_function",
+        help: tr_const!("Takes a function of a device off its page and keeps it unplaced with its id, tag, text, connection points and properties, to be placed again with place_unplaced_function; its wires stay with open ends. With ids several at once: what cannot be kept unplaced stays on its page and is listed under left with the reason"),
+        params: &[
+            optional("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)")),
+            optional("ids", Kind::Ids, tr_const!("Item ids of several symbols, instead of id")),
+        ],
+        run: |c, a| c.edit(|p| unplace_function(p, a)),
+    },
+    CtxSpec {
+        name: "place_unplaced_function",
+        help: tr_const!("Places a function the project keeps unplaced (kind stored in list_unplaced) on a page: it keeps its id and data"),
+        params: &[
+            UNPLACED_ID,
+            crate::builtin::common::PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            ROTATION,
+            MIRROR,
+            optional("exact", Kind::Bool, tr_const!("Keep the position as given instead of rounding it to 4 mm")),
+        ],
+        run: |c, a| c.edit(|p| place_unplaced_function(p, a)),
+    },
+    CtxSpec {
+        name: "create_unplaced_function",
+        help: tr_const!("Creates a function of a device without placing it, drawn by a symbol when place_unplaced_function places it; the device is made when it is missing"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")),
+            optional("pins", Kind::Str, tr_const!("Connection point designations separated by commas, e.g. 13,14 (default: those of the symbol)")),
+            optional("function_text", Kind::Str, tr_const!("Function text")),
+        ],
+        run: |c, a| c.edit(|p| create_unplaced_function(p, a)),
+    },
+    CtxSpec {
+        name: "generate_functions",
+        help: tr_const!("Generates functions of a device from a numbering pattern without placing them; the device is made when it is missing. Each is placed later with place_unplaced_function and stays the same function"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")),
+            param("designations", Kind::Str, tr_const!("Connection point designations separated by commas, divided into functions by the connection points of the symbol; a range at the end goes on: 13,14,23-44 gives four contacts, 1-6 three")),
+            optional("dry_run", Kind::Bool, tr_const!("Only lists the designations, nothing is changed")),
+        ],
+        run: generate_functions,
+    },
+    CtxSpec {
+        name: "delete_unplaced_function",
+        help: tr_const!("Deletes a function the project keeps unplaced, with its data; the device stays"),
+        params: &[UNPLACED_ID],
+        run: |c, a| c.edit(|p| delete_unplaced_function(p, a)),
     },
     CtxSpec {
         name: "link_placement",
@@ -396,6 +537,36 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| define_symbol_inputs(p, a)),
     },
     CtxSpec {
+        name: "make_symbol_variant",
+        help: tr_const!("Makes a drawn variant (A to H) of a user symbol as a turned or mirrored copy of another one, with the same connection points; the drawing of a symbol without variants becomes variant A. A symbol is placed with it by its key, e.g. user:lamp?variant=B, and changed to it with set_symbol_inputs. The variant image is drawn for the symbol in contact images, lying as a contact there, and is not placed"),
+        params: &[
+            param("symbol", Kind::Str, tr_const!("Symbol key")),
+            optional("variant", Kind::Str, tr_const!("Letter of the new variant (default: the next free one), or image: the one for contact images")),
+            optional("from", Kind::Str, tr_const!("Letter of the variant to copy, or image (default: the default variant)")),
+            ROTATION,
+            MIRROR,
+        ],
+        run: |c, a| c.edit(|p| make_symbol_variant(p, a)),
+    },
+    CtxSpec {
+        name: "set_default_symbol_variant",
+        help: tr_const!("Makes a drawn variant of a user symbol its default, the one a new placement starts with; the symbols placed keep the variant they are drawn with"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key")), param("variant", Kind::Str, tr_const!("Letter of the variant"))],
+        run: |c, a| c.edit(|p| set_default_symbol_variant(p, a)),
+    },
+    CtxSpec {
+        name: "set_default_library_variant",
+        help: tr_const!("Makes a drawn variant the default of every user symbol of a library that has it; the symbols placed keep the variant they are drawn with. Tells the symbols changed and those with other variants only"),
+        params: &[param("library", Kind::Str, tr_const!("Name of the symbol library")), param("variant", Kind::Str, tr_const!("Letter of the variant"))],
+        run: |c, a| c.edit(|p| set_default_library_variant(p, a)),
+    },
+    CtxSpec {
+        name: "remove_symbol_variant",
+        help: tr_const!("Removes a drawn variant of a user symbol; the symbols placed with it are drawn with the default variant, their wires follow. The default variant stays"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key")), param("variant", Kind::Str, tr_const!("Letter of the variant, or image"))],
+        run: |c, a| c.edit(|p| remove_symbol_variant(p, a)),
+    },
+    CtxSpec {
         name: "place_part",
         help: tr_const!("Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to with its required accessories, or the schematic macro of the part when it has one and neither variant nor tag is given; lists the accessories still to choose (project parts and the example catalog)"),
         params: &[
@@ -459,6 +630,35 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Drops a logic attribute set on a connection point, so that the default of its symbol applies again"),
         params: &[PAGE, param("id", Kind::Int, tr_const!("Item id")), POINT, param("attribute", Kind::Str, tr_const!("Attribute name, see list_points"))],
         run: |c, a| c.edit(|p| set_point_property(p, a, "")),
+    },
+    CtxSpec {
+        name: "set_contact_image",
+        help: tr_const!("Sets how the contact images are drawn, for the project or with id for one device, whose settings win over those of the project; only the given settings change"),
+        params: &[
+            optional("id", Kind::Int, tr_const!("Id of the coil or other main function whose device gets settings of its own (default: the project)")),
+            optional("as_project", Kind::Bool, tr_const!("Drops the settings of the device, so that those of the project apply again")),
+            optional_values("place", tr_const!("symbol (below the symbol), bottom (at the bottom of the page); for a device also none (no contact image, its contacts are listed as cross references)"), &ContactImagePlace::KEYS),
+            optional_values("form", tr_const!("mirror (the contacts with their connection points), cross (the cross references below a normally open and a normally closed contact) or table (a ruled table with a column per kind of contact)"), &ContactImageForm::KEYS),
+            optional("references_left", Kind::Bool, tr_const!("The cross references stand left of the contacts")),
+            optional("upright", Kind::Bool, tr_const!("The contacts stand upright side by side; a table has its headings on the left")),
+            optional("underline_nc", Kind::Bool, tr_const!("Underlines the cross references of normally closed and changeover contacts")),
+            optional("small_texts", Kind::Bool, tr_const!("Smaller cross references and connection point designations")),
+            optional("hide_first_pin", Kind::Bool, tr_const!("Leaves out the first connection point designation of each contact")),
+            optional("hide_second_pin", Kind::Bool, tr_const!("Leaves out the second connection point designation of each contact")),
+            optional("placed_only", Kind::Bool, tr_const!("Leaves out the contacts of the parts that are not placed")),
+            optional("own_reference", Kind::Bool, tr_const!("Writes the place of the symbol itself above the image")),
+            optional_values("first_part", tr_const!("Where the number of the first part of the device stands at the image"), &ContactImageLine::KEYS),
+            optional_values("second_part", tr_const!("Where the number of the second part of the device stands at the image"), &ContactImageLine::KEYS),
+            optional_values("first_type", tr_const!("Where the type of the first part of the device stands at the image"), &ContactImageLine::KEYS),
+            optional_values("second_type", tr_const!("Where the type of the second part of the device stands at the image"), &ContactImageLine::KEYS),
+            optional("rotation", Kind::Int, tr_const!("Turns the image counter-clockwise by 0, 90, 180 or 270 degrees; its texts stay readable from below or from the right")),
+            optional("table_width", Kind::Num, tr_const!("Width a cross or table has at least, in mm (0: as its entries need)")),
+            optional("table_height", Kind::Num, tr_const!("Height a cross or table has at least, in mm (0: as its entries need)")),
+            optional("main_heading", Kind::Str, tr_const!("Heading of the main contacts in a table (empty: the contact itself)")),
+            optional("no_heading", Kind::Str, tr_const!("Heading of the normally open contacts in a table (empty: the contact itself)")),
+            optional("nc_heading", Kind::Str, tr_const!("Heading of the normally closed contacts in a table (empty: the contact itself)")),
+        ],
+        run: |c, a| c.edit(|p| set_contact_image(p, a)),
     },
     CtxSpec {
         name: "place_contact_image",
@@ -619,6 +819,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("segment", Kind::Int, tr_const!("Number of the segment as get_shape_segments lists it, from 1")),
             optional("length", Kind::Num, tr_const!("Length in mm on the page")),
             optional("angle", Kind::Num, tr_const!("Angle in degrees, counter-clockwise, 0 pointing right")),
+            optional("sweep", Kind::Num, tr_const!("Polylines and polygons: the segment as an arc of this many degrees, counter-clockwise (negative: clockwise; 0: straight)")),
         ],
         run: |c, a| on_its_page!(c, a, set_shape_segment),
     },
@@ -632,6 +833,40 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("end", Kind::Num, tr_const!("End angle in degrees, counter-clockwise, 0 pointing right")),
         ],
         run: |c, a| on_its_page!(c, a, set_arc_angles),
+    },
+    CtxSpec {
+        name: "cut_off_shape",
+        help: tr_const!("Removes the section of a line, arc or outline at a point, up to the next crossing with another shape, corner or end on both sides; returns the ids of what is left (none: the shape is gone)"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+        ],
+        run: |c, a| on_its_page!(c, a, cut_off_shape),
+    },
+    CtxSpec {
+        name: "change_shape_length",
+        help: tr_const!("Makes a line, an arc or an open polyline longer or shorter at one end, along its way"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            optional_values("end", tr_const!("End that moves (default end)"), &["start", "end"]),
+            param("by", Kind::Num, tr_const!("Length in mm to add; below 0: to take away")),
+        ],
+        run: |c, a| on_its_page!(c, a, change_shape_length),
+    },
+    CtxSpec {
+        name: "fillet_corner",
+        help: tr_const!("Rounds a corner of a rectangle, polyline or polygon, or of two lines whose ends meet, with an arc; returns the ids of the shapes changed and added"),
+        params: &[PAGE, CORNER_X, CORNER_Y, param("radius", Kind::Num, tr_const!("Radius in mm")), CORNER_OF],
+        run: |c, a| on_its_page!(c, a, fillet_corner),
+    },
+    CtxSpec {
+        name: "chamfer_corner",
+        help: tr_const!("Bevels a corner of a rectangle, polyline or polygon, or of two lines whose ends meet; returns the ids of the shapes changed and added"),
+        params: &[PAGE, CORNER_X, CORNER_Y, param("width", Kind::Num, tr_const!("Distance in mm from the corner to the bevel, on both lines")), CORNER_OF],
+        run: |c, a| on_its_page!(c, a, chamfer_corner),
     },
     CtxSpec {
         name: "insert_shape_point",
@@ -817,6 +1052,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("dx", Kind::Num, tr_const!("Distance in X (mm)")),
             param("dy", Kind::Num, tr_const!("Distance in Y (mm)")),
             optional("keep_connections", Kind::Bool, tr_const!("Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them")),
+            optional("keep_tags", Kind::Bool, tr_const!("Functions with an adopted tag keep it instead of adopting that of their new neighbour")),
         ],
         run: |c, a| on_its_page!(c, a, move_items),
     },
@@ -847,6 +1083,31 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Distributes symbols, texts and graphics evenly between the first and the last one"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids")), optional("vertical", Kind::Bool, tr_const!("Distribute vertically (default horizontally)"))],
         run: |c, a| on_its_page!(c, a, distribute_items),
+    },
+    CtxSpec {
+        name: "list_interruption_points",
+        help: tr_const!("Lists the interruption points by name in their order, each with its page, its reference and the points it refers to; a name without a counterpart has one point"),
+        params: &[optional("name", Kind::Str, tr_const!("Only the points of this name"))],
+        run: |c, a| list_interruption_points(c.project(), a),
+    },
+    CtxSpec {
+        name: "name_interruption_points",
+        help: tr_const!("Gives interruption points on the pages a name, or the name and the data of another point (its function text and properties, not how it is drawn or sorted)"),
+        params: &[
+            param("ids", Kind::Ids, tr_const!("Ids of interruption points")),
+            optional("name", Kind::Str, tr_const!("The name")),
+            optional("like", Kind::Int, tr_const!("Id of the interruption point whose name and data they take, instead of a name")),
+        ],
+        run: |c, a| c.edit(|p| name_interruption_points(p, a)),
+    },
+    CtxSpec {
+        name: "sort_interruption_points",
+        help: tr_const!("Puts the interruption points of a name in the order given, which decides the pairs, the source of a star and the chain; points left out follow in schematic order"),
+        params: &[
+            param("ids", Kind::Ids, tr_const!("Ids of interruption points")),
+            optional("schematic", Kind::Bool, tr_const!("Take the order by hand of their name away: schematic order again")),
+        ],
+        run: |c, a| c.edit(|p| sort_interruption_points(p, a)),
     },
     CtxSpec {
         name: "place_interruption_texts",
@@ -890,14 +1151,41 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("count", Kind::Int, tr_const!("Number of copies (default 1)")),
             param("dx", Kind::Num, tr_const!("Distance in X (mm)")),
             param("dy", Kind::Num, tr_const!("Distance in Y (mm)")),
+            optional("to_page", Kind::Str, tr_const!("Page the copies go to (default: the same page)")),
+            optional_values("tags", tr_const!("Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)"), &ops::PasteTags::KEYS),
         ],
         run: |c, a| c.edit(|p| copy_items(p, a)),
+    },
+    CtxSpec {
+        name: "move_circuit_section",
+        help: tr_const!("Moves a section of a page to another page with its connections kept: each wire cut gets an interruption point of the same new number on both pages"),
+        params: &[
+            PAGE,
+            param("ids", Kind::Ids, tr_const!("Item ids")),
+            param("to_page", Kind::Str, tr_const!("Page the section goes to")),
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            optional("prefix", Kind::Str, tr_const!("Put in front of the numbers of the interruption points")),
+        ],
+        run: |c, a| c.edit(|p| move_circuit_section(p, a)),
     },
     CtxSpec {
         name: "delete_items",
         help: tr_const!("Deletes symbols, wires, texts and shapes"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
         run: |c, a| c.edit(|p| delete_items(p, a)),
+    },
+    CtxSpec {
+        name: "group_items",
+        help: tr_const!("Groups items of a page, which the editor then selects, moves, copies and deletes together; the groups they are in come whole and stay inside the new one"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| c.edit(|p| group_items(p, a)),
+    },
+    CtxSpec {
+        name: "ungroup_items",
+        help: tr_const!("Breaks up the outer groups of items of a page; the groups inside them stay"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| c.edit(|p| ungroup_items(p, a)),
     },
     CtxSpec {
         name: "bring_to_front",
@@ -1026,6 +1314,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
+            CORE_PAIR,
+            LINE_LAYER,
+            NUMBER_ONLY,
         ],
         run: |c, a| c.edit(|p| add_connection_definition(p, a)),
     },
@@ -1042,8 +1336,132 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
+            CORE_PAIR,
+            LINE_LAYER,
+            NUMBER_ONLY,
         ],
         run: |c, a| c.edit(|p| place_definition_point(p, a)),
+    },
+    CtxSpec {
+        name: "place_definition_points",
+        help: tr_const!("Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given"),
+        params: &[
+            PAGE,
+            param("points", Kind::Points, tr_const!("Start and end point of the line")),
+            optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
+            optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
+            CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
+            CORE_PAIR,
+            LINE_LAYER,
+            NUMBER_ONLY,
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: |c, a| c.edit(|p| place_definition_points(p, a)),
+    },
+    CtxSpec {
+        name: "update_connections",
+        help: tr_const!("Changes the values given of connections, each named by one of its wires (an unplaced one by the id of its connection definition point), as the Connections pane does: on their connection definition points, placing one where a connection has none; an empty value is taken off again"),
+        params: &[
+            param("wires", Kind::Ids, tr_const!("Ids of wires, one of each connection")),
+            optional("number", Kind::Str, tr_const!("Wire number, for one connection")),
+            optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
+            optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
+            CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
+            CORE_PAIR,
+            LINE_LAYER,
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: |c, a| c.edit(|p| update_connections(p, a)),
+    },
+    CtxSpec {
+        name: "merge_definition_points",
+        help: tr_const!("Joins the connection definition points of a connection in the one that counts first: it takes the values only the others give, so that the connection keeps its values, and the others are deleted. A point with data of its own wire (a cable core, a length on a shared net) stays, points on released pages too"),
+        params: &[
+            optional("wires", Kind::Ids, tr_const!("Ids of wires, one of each connection (default: every connection)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the points, change nothing")),
+        ],
+        run: merge_definition_points,
+    },
+    CtxSpec {
+        name: "add_unplaced_connection",
+        help: tr_const!("Makes a connection between two connection points without drawing it: it is in the lists and reports, and the connection drawn between them later takes its values"),
+        params: &[
+            param("from", Kind::Str, tr_const!("Connection point, e.g. -K1:A1")),
+            param("to", Kind::Str, tr_const!("Connection point, e.g. -X1:3")),
+            optional("number", Kind::Str, tr_const!("Wire number")),
+            optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
+            optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
+            CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
+            CORE_PAIR,
+            LINE_LAYER,
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: |c, a| c.edit(|p| add_unplaced_connection(p, a)),
+    },
+    CtxSpec {
+        name: "delete_unplaced_connection",
+        help: tr_const!("Deletes an unplaced connection by the id of its connection definition point"),
+        params: &[param("id", Kind::Int, tr_const!("Id of the connection definition point"))],
+        run: |c, a| c.edit(|p| delete_unplaced_connection(p, a)),
+    },
+    CtxSpec {
+        name: "place_connection",
+        help: tr_const!("Places a connection definition point with what is set on a connection on a wire, whose connection takes it, as Place in the Connections pane does: an unplaced connection is drawn then; a drawn one keeps its number and length to itself where the wire belongs to another connection"),
+        params: &[
+            param("connection", Kind::Int, tr_const!("Id of a wire of the connection, or of the connection definition point of an unplaced one")),
+            PAGE,
+            param("line", Kind::Int, tr_const!("Id of the wire")),
+            optional("t", Kind::Num, tr_const!("Share of the wire's length from its start, 0 to 1 (default: its middle)")),
+        ],
+        run: |c, a| c.edit(|p| place_connection(p, a)),
+    },
+    CtxSpec {
+        name: "set_wiring_order",
+        help: tr_const!("Sets how a net of three or more connection points is wired: one after the other in the order given, or all from the first; it is kept at a connection definition point on the net; targets drawn with connection symbols win, a net with them is refused"),
+        params: &[
+            param("wire", Kind::Int, tr_const!("Id of a wire of the net")),
+            optional("points", Kind::List, tr_const!("Connection points in their order, e.g. [\"-X1:1\", \"-K1:A1\"] (or <symbol id>:<pin index> where several share a designation); those left out follow as drawn (empty: wired as drawn again)")),
+            optional("star", Kind::Bool, tr_const!("Every other connection point is wired to the first one")),
+        ],
+        run: |c, a| c.edit(|p| set_wiring_order(p, a)),
+    },
+    CtxSpec {
+        name: "unplace_connection",
+        help: tr_const!("Deletes the drawing of the connection of a wire: it stays as an unplaced connection between its two connection points, with its values"),
+        params: &[param("wire", Kind::Int, tr_const!("Id of the wire"))],
+        run: |c, a| c.edit(|p| unplace_connection(p, a)),
+    },
+    CtxSpec {
+        name: "update_definition_points",
+        help: tr_const!("Changes the values given of connection definition points; their connections take them"),
+        params: &[
+            PAGE,
+            param("ids", Kind::Ids, tr_const!("Ids of the connection definition points")),
+            optional("number", Kind::Str, tr_const!("Wire number")),
+            optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
+            optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
+            CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
+            CORE_PAIR,
+            LINE_LAYER,
+            NUMBER_ONLY,
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: |c, a| c.edit(|p| update_definition_points(p, a)),
     },
     CtxSpec {
         name: "add_t_junction",
@@ -1056,6 +1474,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             VARIANT,
             DOT,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_t_junction(p, a)),
     },
@@ -1068,6 +1487,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
             ARMS,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_corner(p, a)),
     },
@@ -1082,6 +1502,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("variant", Kind::Int, tr_const!("1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)")),
             DOT,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_crossing(p, a)),
     },
@@ -1095,8 +1516,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("direction", Kind::Str, tr_const!("Side the connection comes from: left, right, up or down (default up)")),
             DOT,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_bridge(p, a)),
+    },
+    CtxSpec {
+        name: "add_break_point",
+        help: tr_const!("Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides"),
+        params: &[
+            PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+        ],
+        run: |c, a| on_its_page!(c, a, add_break_point),
     },
     CtxSpec {
         name: "update_connection_symbol",
@@ -1124,6 +1556,7 @@ const POINT: Param = param("point", Kind::Str, tr_const!("Connection point: its 
 
 const ARMS: Param = optional("arms", Kind::Str, tr_const!("The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)"));
 
+const REPLACE: Param = optional("replace", Kind::Bool, tr_const!("Take the place of the connection symbol at this point, if there is one that differs and every wire there fits (default: refused)"));
 const AUTOCONNECT: Param = optional("autoconnect", Kind::Bool, tr_const!("Draw wires to the connection points facing its free arms"));
 
 const LINE: Param = optional("line", Kind::Str, tr_const!("The straight line of a crossing: vertical or horizontal (default vertical)"));
@@ -1143,6 +1576,11 @@ const MIRROR: Param = optional("mirror", Kind::Bool, tr_const!("Mirror the symbo
 const TAG: Param = optional("tag", Kind::Str, tr_const!("Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)"));
 
 const CLASS: Param = optional("class", Kind::Str, tr_const!("Connection class (empty = none): colour, cross-section and wire type where none is set"));
+const CORE_PAIR: Param = optional("pair", Kind::Str, tr_const!("Pair index of the cable cores the connection may be on (set_core_pairs), e.g. 2; empty: any core"));
+const NUMBER_ONLY: Param = optional("number_only", Kind::Bool, tr_const!("The point gives the wire number only: it holds no other value and refuses them"));
+const WIRE_TYPE: Param = optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K"));
+const WIRE_PART: Param = optional("part", Kind::Str, tr_const!("Part number of the wire"));
+const WIRE_LENGTH: Param = optional("length", Kind::Num, tr_const!("Length of the connection in metres (0: not set)"));
 /// The value of the parameter `class` when given: a connection class of the project or empty.
 fn class_arg(prj: &Project, a: &Args) -> Result<Option<String>, String> {
     let Some(v) = a.str("class").map(str::trim) else { return Ok(None) };
@@ -1171,10 +1609,15 @@ fn func_name(f: Func) -> &'static str {
         Func::Junction => "junction",
         Func::Graphic => "graphic",
         Func::Connection => "device_connection",
+        Func::Splice => "splice",
+        Func::Busbar => "busbar_point",
     }
 }
 
 fn symbol_def(prj: &Project, key: &str) -> Result<SymbolRef, String> {
+    if let Some(why) = variants::not_placeable(prj, key) {
+        return Err(why);
+    }
     prj.symbol(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown symbol: {}", key)))
 }
 
@@ -1197,7 +1640,7 @@ fn mm(v: f64) -> String {
 
 /// The position `x` / `y` as given (mm) on the paper of the page, snapped as the editor does: to
 /// the grid size the page keeps and its invisible grid lines; to 4 mm where it keeps none.
-fn on_page(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
+pub(super) fn on_page(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
     let q = on_paper(prj, page, x, y)?;
     let pg = &prj.pages[page];
     Ok(pg.own_grid().map_or_else(|| q.snap(GRID), |grid| SnapLines::of_page(prj, pg, grid).snap(q, grid)))
@@ -1238,7 +1681,7 @@ fn on_paper(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
 }
 
 /// A number parameter as sent (not rounded to `f32`).
-fn num(a: &Args, name: &str) -> Option<f64> {
+pub(super) fn num(a: &Args, name: &str) -> Option<f64> {
     a.value(name).and_then(Value::as_f64)
 }
 
@@ -1406,7 +1849,8 @@ fn selection(pg: &Page, a: &Args) -> Result<BTreeSet<u64>, String> {
 }
 
 fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
-    let query = a.str("query").unwrap_or_default().to_lowercase();
+    let query = openecraft_core::parts::search::Query::parse(a.str("query").unwrap_or_default());
+    let exact = a.str("query").unwrap_or_default().to_lowercase();
     let category = a.str("category").map(|c| c.trim().to_ascii_lowercase());
     let own = prj.own_symbols();
     let function_texts: std::collections::HashMap<&str, &str> = own.iter().map(|u| (u.key.as_str(), u.default_function_text.as_str())).collect();
@@ -1420,9 +1864,9 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
         .iter()
         .filter_map(|d| prj.symbol(d.key))
         .chain(user)
-        .filter(|d| query.is_empty() || d.key.to_lowercase().contains(&query) || d.name.to_lowercase().contains(&query))
+        .filter(|d| query.matches(|t| [d.key, d.name].iter().any(|s| s.to_lowercase().contains(&t.text.to_lowercase()))))
         .filter(|d| category.as_ref().is_none_or(|c| snake(d.category) == *c))
-        .filter(|d| !retired.contains(d.key) || query == d.key.to_lowercase() || query == d.name.to_lowercase())
+        .filter(|d| !retired.contains(d.key) || [d.key, d.name].iter().any(|t| t.to_lowercase() == exact))
         .map(|d| {
             let pins: Vec<Value> = d.pins.iter().map(|pd| json!({ "pin": pd.label, "x": pd.pos.x, "y": pd.pos.y })).collect();
             let mut v = json!({
@@ -1463,10 +1907,10 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
 /// The tag given to a function at `pos`, completed with the structure in effect there
 /// like a tag typed in the editor (`-F2` on a page at `+MP` is `+MP-F2`); `None` when
 /// it is missing or empty.
-fn entered_tag(prj: &Project, page: usize, pos: P, a: &Args) -> Result<Option<String>, String> {
+fn entered_tag(prj: &Project, page: usize, pos: P, kind: DeviceKind, a: &Args) -> Result<Option<String>, String> {
     let Some(tag) = a.str("tag").filter(|t| !t.trim().is_empty()) else { return Ok(None) };
     ops::check_tag_in(&prj.structures.notation, tag)?;
-    Ok(Some(openecraft_core::structure::complete_at(&prj.pages[page], pos, tag.trim())))
+    Ok(Some(prj.entered_tag(&openecraft_core::structure::scope(&prj.pages[page], pos), kind, tag.trim())))
 }
 
 /// `place_symbol` with its row: one symbol, or `count` of them, all or none.
@@ -1553,7 +1997,7 @@ fn place_symbol_at(prj: &mut Project, a: &Args, pos: P) -> Result<Value, String>
     let def = symbol_def(prj, a.req("symbol"))?;
     let new = placed_as(prj, i, &def, a, pos)?;
     // An empty tag means the next free one, as without the parameter.
-    let tag = entered_tag(prj, i, pos, a)?;
+    let tag = entered_tag(prj, i, pos, device_kinds::of_new(&def), a)?;
     let untagged = a.flag("untagged");
     if untagged && tag.is_some() {
         return Err(tr("Give a tag or untagged, not both").to_string());
@@ -1562,8 +2006,18 @@ fn place_symbol_at(prj: &mut Project, a: &Args, pos: P) -> Result<Value, String>
         return Err(why);
     }
     let tag = tag.as_deref();
-    let ctx = tag.map(|tag| PlaceCtx::of_tag(&def, tag)).unwrap_or_default();
+    let mut ctx = tag.map(|tag| PlaceCtx::of_tag(&def, tag)).unwrap_or_default();
+    if let Some(bundle) = a.str("bundle").map(str::trim).filter(|b| !b.is_empty()) {
+        if def.key != openecraft_core::symbols::BUNDLE_POINT {
+            return Err(tr("Only a bundle connection point is in a bundle").to_string());
+        }
+        ctx.last_bundle = Some(bundle.into());
+    }
     let mut sym = ops::new_symbol(prj, i, &ctx, &def, pos, new.rot, new.mirror);
+    if def.key == openecraft_core::symbols::POTENTIAL_POINT {
+        let wire = conndef::wire_at(&prj.pages[i], pos).map(|w| w.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire at {} / {} mm", mm(pos.x.into()), mm(pos.y.into()))))?;
+        sym.label = openecraft_core::potentials::point_name(prj, &openecraft_core::netlist::Netlist::build(prj, false), wire);
+    }
     if let Some(tag) = tag.filter(|_| def.func.has_tag()) {
         if def.func == Func::Connection && sym.tag != tag {
             sym.pins = vec![openecraft_core::device_boxes::next_designation(prj, tag)];
@@ -1672,6 +2126,22 @@ fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
+fn distribute_terminal(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = placed_id(prj, a)?;
+    let page = editable(prj, a.req("page"))?;
+    let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
+    let (dx, dy) = (num(a, "dx").unwrap_or(20.0), num(a, "dy").unwrap_or_default());
+    if dx == 0.0 && dy == 0.0 {
+        return Err(tr("The pieces would lie on one another: give dx or dy").into());
+    }
+    let count = int_in(a, "count", 1, placement_ops::MAX_PIECES as i64)?.map(|n| n as usize);
+    let paper = prj.clone();
+    let made = placement_ops::distribute(prj, id, page, count, |i| on_page(&paper, page, x + dx * i as f64, y + dy * i as f64))?;
+    let cut: usize = made.iter().map(|m| m.wires_cut).sum();
+    let pieces = made.iter().map(|m| placement_json(prj, m.id)).collect::<Result<Vec<_>, _>>()?;
+    Ok(json!({ "terminal": prj.function_id(id)?, "pieces": pieces, "wires_cut": cut }))
+}
+
 fn move_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let (from, id) = placed(prj, a)?;
     let page = match a.str("page") {
@@ -1699,6 +2169,67 @@ fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let tag = prj.pages[page].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone());
     let function = placement_ops::remove(prj, id)?;
     Ok(json!({ "removed": id, "tag": tag, "function": function }))
+}
+
+fn unplace_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
+    if !ids.is_empty() {
+        let done = placement_ops::unplace_all(prj, &ids)?;
+        let tag = |id: u64| prj.unplaced_functions().find(|s| s.id == id).or_else(|| openecraft_core::properties::find_symbol(prj, id).map(|f| f.1)).map(|s| s.tag.clone());
+        let functions: Vec<Value> = done.functions.iter().map(|&id| json!({ "id": id, "tag": tag(id) })).collect();
+        let left: Vec<Value> = done.left.iter().map(|(id, why)| json!({ "id": id, "tag": tag(*id), "reason": why })).collect();
+        return Ok(json!({ "functions": functions, "left": left }));
+    }
+    if a.int("id").is_none() {
+        return Err(tr("Give the symbol (id) or several (ids)").to_string());
+    }
+    let (_, id) = placed(prj, a)?;
+    placement_ops::unplace(prj, id)?;
+    let tag = prj.unplaced_functions().find(|s| s.id == id).map(|s| s.tag.clone());
+    Ok(json!({ "id": id, "tag": tag }))
+}
+
+fn place_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    let i = editable(prj, a.req("page"))?;
+    let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
+    let pos = if a.flag("exact") { on_paper(prj, i, x, y)? } else { on_page(prj, i, x, y)? };
+    let cut = placement_ops::place_unplaced(prj, id, i, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"))?;
+    let symbols = prj.symbol_table();
+    let mut out = symbol_json(prj, &symbols, prj.pages[i].symbols.last().expect("placed"));
+    if cut > 0 {
+        out["wires_cut"] = json!(cut);
+    }
+    Ok(out)
+}
+
+fn create_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let pins: Vec<String> = a.str("pins").unwrap_or_default().split(',').map(str::trim).filter(|p| !p.is_empty()).map(String::from).collect();
+    let tag = a.req("tag").trim();
+    let id = placement_ops::create_unplaced(prj, tag, a.req("symbol").trim(), &pins, a.str("function_text").unwrap_or_default().trim())?;
+    Ok(json!({ "id": id, "tag": tag }))
+}
+
+fn generate_functions(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let (tag, symbol, pattern) = (a.req("tag").trim(), a.req("symbol").trim(), a.req("designations"));
+    if a.flag("dry_run") {
+        return Ok(json!({ "tag": tag, "generated": function_gen::plan(ctx.project(), tag, symbol, pattern)? }));
+    }
+    ctx.edit(|prj| {
+        let made = function_gen::generate(prj, tag, symbol, pattern)?;
+        let (ids, pins): (Vec<u64>, Vec<Vec<String>>) = made.into_iter().unzip();
+        Ok(json!({ "tag": tag, "generated": pins, "ids": ids }))
+    })
+}
+
+fn delete_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    let Some(tag) = prj.unplaced_functions().find(|s| s.id == id).map(|s| s.tag.clone()) else {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No unplaced function with id {}", id)));
+    };
+    // A strip placed whole in the panel layout takes the length without the terminal.
+    panel::refitting(prj, &tag, |prj| placement_ops::delete_unplaced(prj, id))?;
+    Ok(json!({ "deleted": id, "tag": tag }))
 }
 
 fn link_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1897,6 +2428,40 @@ fn define_symbol_inputs(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "symbol": key, "inputs": u.inputs, "pins": pins, "graphics": graphics }))
 }
 
+/// The variants of the user symbol `key`, for the answer of a command.
+fn variants_json(prj: &Project, key: &str) -> Value {
+    let u = prj.symbols.iter().find(|u| u.key == key);
+    json!({ "symbol": key, "variants": u.map(variants::letters), "default": u.and_then(variants::default_letter), "contact_image": u.is_some_and(variants::has_contact_image) })
+}
+
+fn make_symbol_variant(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    let letter = symbol_inputs::make_symbol_variant(prj, key, a.str("variant"), a.str("from"), rotation(a)?.unwrap_or_default(), a.flag("mirror"))?;
+    let mut out = variants_json(prj, key);
+    if letter != variants::CONTACT_IMAGE {
+        out["key"] = inputs::with_values(key, &[(variants::INPUT.to_string(), letter.clone())].into()).into();
+    }
+    out["variant"] = letter.into();
+    Ok(out)
+}
+
+fn set_default_symbol_variant(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_inputs::set_default_symbol_variant(prj, key, a.req("variant"))?;
+    Ok(variants_json(prj, key))
+}
+
+fn set_default_library_variant(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let done = symbol_inputs::set_default_library_variant(prj, a.req("library"), a.req("variant"))?;
+    Ok(json!({"changed": done.changed, "without": done.without}))
+}
+
+fn remove_symbol_variant(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_inputs::remove_symbol_variant(prj, key, a.req("variant"))?;
+    Ok(variants_json(prj, key))
+}
+
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
     let items=a.value("definitions").and_then(|v|v.get("items")).filter(|v|v.is_array())
         .ok_or_else(||tr("Symbol definitions need an items array").to_string())?;
@@ -2013,13 +2578,19 @@ fn insert_found_macro(prj: &mut Project, a: &Args, whole: macros::Macro) -> Resu
     }
     let m = MacroLibrary { macros: vec![whole] }.pick(None, &variant)?;
     let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
+    let tags = a.str("tags").and_then(ops::PasteTags::from_key).map_or_else(|| prj.device_tags.paste_rule(), Into::into);
+    let schematic_only = || if a.str("tags") == Some(ops::PasteTags::Keep.key()) { Err(tr("Device tags are kept on pages of the schematic only").to_string()) } else { Ok(()) };
     let page = match (a.str("page").filter(|s| !s.trim().is_empty()), a.str("segment").filter(|s| !s.trim().is_empty())) {
         (Some(_), Some(_)) | (None, None) => return Err(tr("Give either a page or a segment").into()),
-        (None, Some(segment)) => return plan_macro(prj, &m, &m.texts(&values)?, segment),
+        (None, Some(segment)) => {
+            schematic_only()?;
+            return plan_macro(prj, &m, &m.texts(&values)?, segment);
+        }
         (Some(page), None) => page,
     };
     if m.kind != MacroKind::Page {
         if let PageKind::Mounting(enclosure) = prj.pages[page_index(prj, page)?].kind {
+            schematic_only()?;
             return place_panel_macro(prj, &m, &m.texts(&values)?, enclosure, at);
         }
     }
@@ -2028,21 +2599,21 @@ fn insert_found_macro(prj: &mut Project, a: &Args, whole: macros::Macro) -> Resu
         let definitions = m.clip.symbol_defs.len();
         let after = page_index(prj, page)?;
         let variant = m.placed(prj, &values)?.variant;
-        let at = macros::insert_page(prj, after, &m, &values)?;
+        let at = macros::insert_page_as(prj, after, &m, &values, tags)?;
         let macro_box = prj.pages[at].macro_boxes.first().map(|b| b.id);
         return Ok(json!({ "page": prj.pages[at].name, "macro_box": macro_box, "variant": variant, "symbol_definitions": definitions }));
     }
     let page = editable(prj, page)?;
-    place_window(prj, page, &m, &values, at, |_| ())
+    place_window(prj, page, &m, &values, at, tags, |_| ())
 }
 
 /// A window macro put on the page at `at` as a macro box, its drawing changed by `edit`.
-fn place_window(prj: &mut Project, page: usize, m: &macros::Macro, values: &std::collections::BTreeMap<String, String>, at: P, edit: impl FnOnce(&mut ops::Clip)) -> Result<Value, String> {
+fn place_window(prj: &mut Project, page: usize, m: &macros::Macro, values: &std::collections::BTreeMap<String, String>, at: P, tags: ops::PasteRule, edit: impl FnOnce(&mut ops::Clip)) -> Result<Value, String> {
     let m = m.for_page(&prj.pages[page]);
     let mut placed = m.placed(prj, values)?;
     edit(&mut placed.clip);
     let definitions = placed.clip.symbol_defs.len();
-    let ids = ops::paste(prj, page, &placed.clip, at);
+    let ids = ops::paste_as(prj, page, &placed.clip, at, tags).items;
     let macro_box = macro_boxes::record(prj, page, &m, values, &ids);
     let wires = macro_boxes::connect(prj, page, macro_box, &m, &ids, false);
     Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": placed.variant, "representation": m.representation_key(), "symbol_definitions": definitions, "wires": wires }))
@@ -2128,13 +2699,127 @@ fn set_macro_values(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
     }
     placement_ops::released(prj, [page])?;
-    let done = macro_boxes::set_values(prj, page, id, &given_values(a, "values")?)?;
+    let lib = match a.str("macro").filter(|m| !m.trim().is_empty()) {
+        Some(text) => MacroLibrary::from_json(text)?,
+        None => MacroLibrary::default(),
+    };
+    let mut set = given_values(a, "values")?;
+    match a.str("preset").map(str::trim).filter(|p| !p.is_empty()) {
+        Some(name) => {
+            let b = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).cloned().unwrap_or_default();
+            let found = macro_boxes::to_change(prj, &lib, &b).map(|m| (m, m.value_sets.iter().find(|v| v.name == name)));
+            // Without a macro the change says so.
+            if let Some((m, preset)) = found {
+                let preset = preset.ok_or_else(|| tr_fmt!("Macro {} has no value set {}", m.name, name))?;
+                let now = openecraft_core::macro_class::choice::with_set(m, &b.values, preset);
+                let gone = b.values.keys().filter(|n| !now.contains_key(*n)).map(|n| (n.clone(), None));
+                let more: Vec<_> = gone.chain(now.iter().map(|(n, v)| (n.clone(), Some(v.clone())))).collect();
+                more.into_iter().for_each(|(name, value)| _ = set.entry(name).or_insert(value));
+            }
+        }
+        None if a.value("values").is_none() => return Err(tr("Give values or a value set").into()),
+        None => {}
+    }
+    let done = macro_boxes::set_values_from(prj, &lib, page, id, &set)?;
     let b = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).cloned().unwrap_or_default();
     let overwritten: Vec<Value> = done.overwritten.iter().map(|o| json!({ "id": (o.item != 0).then_some(o.item), "device": o.device, "property": o.property, "value": o.value })).collect();
     Ok(json!({
         "macro_box": id, "macro": b.name, "variant": done.variant, "values": b.values, "ids": b.items,
         "added": done.added, "removed": done.removed, "removed_devices": done.removed_devices, "overwritten": overwritten, "left": done.left,
     }))
+}
+
+fn set_macro_box_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("macro_box").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
+    let page = prj.pages.iter().position(|pg| pg.macro_boxes.iter().any(|b| b.id == id)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
+    placement_ops::released(prj, [page])?;
+    let [add, release] = ["add", "release"].map(|name| a.ids(name).into_iter().collect::<BTreeSet<u64>>());
+    if add.is_empty() && release.is_empty() {
+        return Err(tr("Give items to add or to release").into());
+    }
+    let changed = macro_boxes::set_items(prj, page, id, &add, &release)?;
+    let items = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).map(|b| macro_boxes::live_items(&prj.pages[page], b)).unwrap_or_default();
+    Ok(json!({ "macro_box": id, "page": prj.pages[page].name, "changed": changed, "ids": items }))
+}
+
+/// The version and source given in `a` over those of `data`.
+fn macro_data(a: &Args, data: &mut macros::MacroData) {
+    for (name, field) in [("version", &mut data.version), ("source_project", &mut data.source_project), ("reference", &mut data.reference)] {
+        if let Some(v) = a.str(name) {
+            *field = v.trim().to_string();
+        }
+    }
+}
+
+fn set_macro_box_data(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("macro_box").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
+    let page = prj.pages.iter().position(|pg| pg.macro_boxes.iter().any(|b| b.id == id)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
+    let name = prj.pages[page].name.clone();
+    editable(prj, &name)?;
+    let (mut data, mut description) = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).map(|b| (b.data.clone(), b.description.clone())).unwrap_or_default();
+    macro_data(a, &mut data);
+    if let Some(d) = a.str("description") {
+        description = d.trim().to_string();
+    }
+    let out = json!({ "macro_box": id, "page": name, "version": data.version, "source_project": data.source_project, "reference": data.reference, "description": description });
+    macro_boxes::set_data(prj, page, id, data, description)?;
+    Ok(out)
+}
+
+fn remove_macro_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.str("name").map(str::trim).filter(|n| !n.is_empty());
+    let one = a.int("macro_box").and_then(|id| u64::try_from(id).ok());
+    if one.is_none() && name.is_none() && !a.flag("all") {
+        return Err(tr("Give a macro box, the name of a macro or all").into());
+    }
+    let asked = |b: &openecraft_core::macro_boxes::MacroBox| one.map_or_else(|| name.is_none_or(|n| b.name == n), |id| b.id == id);
+    let found: Vec<(usize, u64)> = macro_boxes::all(prj).into_iter().filter(|(_, b)| asked(b)).map(|(page, b)| (page, b.id)).collect();
+    if one.is_some() {
+        let (page, _) = found.first().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
+        placement_ops::released(prj, [*page])?;
+    }
+    let (mut removed, mut locked) = (Vec::new(), 0);
+    for (page, id) in found {
+        if placement_ops::released(prj, [page]).is_err() {
+            locked += 1;
+        } else if macro_boxes::remove(prj, page, id) {
+            removed.push(id);
+        }
+    }
+    Ok(json!({ "removed": removed, "locked": locked }))
+}
+
+fn macro_update_schemes(prj: &Project) -> Value {
+    let schemes = macro_boxes::schemes::schemes(prj).into_iter().map(|s| {
+        // Whether the versions differ is known only with the library of the update.
+        let of_names = MacroUpdateScheme { new_version: false, ..s.clone() };
+        let choice = macro_boxes::Choice { name: None, scheme: Some(&of_names) };
+        let boxes = macro_boxes::all(prj).into_iter().filter(|(page, b)| choice.takes(prj, &macros::MacroLibrary::default(), &prj.pages[*page], b)).count();
+        json!({ "name": s.name, "macros": s.macros, "pages": s.pages, "new_version": s.new_version, "boxes": boxes, "standard": prj.resolve(UPDATE_SCHEME, &s.name).map(|r| r.standard) })
+    });
+    json!({ "schemes": schemes.collect::<Vec<_>>() })
+}
+
+fn set_macro_update_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.req("name").trim();
+    if a.flag("remove") {
+        macro_boxes::schemes::remove_scheme(prj, name)?;
+        return Ok(macro_update_schemes(prj));
+    }
+    let mut scheme = prj.library_macro_update_scheme(name).cloned().unwrap_or_else(|| MacroUpdateScheme { name: name.into(), ..Default::default() });
+    for (key, list) in [("macros", &mut scheme.macros), ("pages", &mut scheme.pages)] {
+        if let Some(given) = a.value(key).filter(|v| !v.is_null()) {
+            *list = serde_json::from_value(given.clone()).map_err(|_| tr_fmt!("{} needs a list of names", key))?;
+        }
+    }
+    if a.value("new_version").is_some_and(|v| !v.is_null()) {
+        scheme.new_version = a.flag("new_version");
+    }
+    if let Some(new) = a.str("new_name").map(str::trim).filter(|n| !n.is_empty()) {
+        scheme.name = new.into();
+    }
+    macro_boxes::schemes::set_scheme(prj, name, scheme)?;
+    Ok(macro_update_schemes(prj))
 }
 
 fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -2149,9 +2834,14 @@ fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     };
     let differences = had.map(|had| macro_diff(&had, &whole)).unwrap_or_default();
     let name = m.name;
+    let scheme = match a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(scheme) => Some(macro_boxes::schemes::scheme(prj, scheme)?.clone()),
+        None => None,
+    };
+    let choice = macro_boxes::Choice { name: Some(&name), scheme: scheme.as_ref() };
     let limits = openecraft_core::collab::held::read_only(prj);
-    let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, Some(&name), &[&limits]);
-    let done = macro_boxes::update_except(prj, &lib, Some(&name), &kept);
+    let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, choice, &[&limits]);
+    let done = macro_boxes::update_except(prj, &lib, choice, &kept);
     let mut told = json!({ "macro": name, "standard": standard, "differences": differences, "updated": done.updated, "locked": done.locked, "refused": done.refused, "pages": done.pages, "kept_by_working_sections": done.held });
     if let Some((_, why)) = left {
         told["kept_because"] = why.into();
@@ -2206,6 +2896,10 @@ fn define_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     }
     if let Some(list) = macro_items(a, "components")? {
         m.components = list;
+    }
+    macro_data(a, &mut m.data);
+    if let Some(d) = a.str("description") {
+        m.description = d.trim().to_string();
     }
     let wanted = a.str("variant").map(str::trim).filter(|v| !v.is_empty() && *v != m.main_variant()).map(str::to_string);
     let (clip, children) = match wanted {
@@ -2269,6 +2963,8 @@ fn define_macro_box(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mut m = macros::capture(prj, i, Some(&ids), name)?;
     m.variant = a.str("variant").map(str::trim).filter(|v| *v != macros::FIRST_VARIANT).unwrap_or_default().to_string();
     m.representation = representation;
+    macro_data(a, &mut m.data);
+    m.description = a.str("description").unwrap_or_default().trim().to_string();
     let id = macro_boxes::record(prj, i, &m, &Default::default(), &ids);
     Ok(json!({ "macro_box": id, "page": prj.pages[i].name, "macro": m.name, "variant": m.main_variant() }))
 }
@@ -2292,6 +2988,7 @@ fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     if let Some(d) = a.str("description") {
         m.description = d.to_string();
     }
+    macro_data(a, &mut m.data);
     Ok(json!({ "macro": m, "kind": if m.kind == MacroKind::Page { "page" } else { "window" }, "placeholders": m.placeholders() }))
 }
 
@@ -2304,13 +3001,13 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     let key = a.str("variant");
     let rot = rotation(a)?.unwrap_or(0);
-    let tag = entered_tag(prj, i, pos, a)?;
+    let tag = entered_tag(prj, i, pos, DeviceKind::General, a)?;
     let tag = tag.as_deref();
     // The maker's macro has its own tags: with a tag the function of that device is placed.
     if let Some(m) = (key.is_none() && tag.is_none()).then(|| openecraft_core::part_macros::schematic(prj, &db, &number)).flatten() {
         openecraft_core::macros::import_properties(prj, &m, false);
         let note = macro_boxes::other_in_standard(prj, &m);
-        let mut out = place_window(prj, i, &m, &Default::default(), pos, |clip| clip.transform(rot, a.flag("mirror")))?;
+        let mut out = place_window(prj, i, &m, &Default::default(), pos, Default::default(), |clip| clip.transform(rot, a.flag("mirror")))?;
         if let Some(note) = note {
             out["note"] = json!(note);
         }
@@ -2320,6 +3017,9 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         if let Some(device) = device {
             out["accessories"] = json!(super::devices::accessories_added(prj, &device, &[]));
             out["offered_accessories"] = json!(super::devices::offered(prj, &db, &device));
+            if let Some(open) = super::devices::open_module_positions(prj, &db, &device) {
+                out["open_module_parts"] = open;
+            }
             out["tag"] = json!(device);
         }
         return Ok(out);
@@ -2409,7 +3109,8 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let tag = match a.str("tag") {
         Some(t) => {
             ops::check_tag_in(&prj.structures.notation, t)?;
-            Some(openecraft_core::structure::complete_at(&prj.pages[i], to, t.trim()))
+            let kind = prj.pages[i].symbols.iter().find(|x| x.id == id).and_then(|x| prj.symbol(&x.sym)).map_or(DeviceKind::General, |d| device_kinds::of_new(&d));
+            Some(prj.entered_tag(&openecraft_core::structure::scope(&prj.pages[i], to), kind, t.trim()))
         }
         None => None,
     };
@@ -2440,6 +3141,9 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     if !to.same(old) {
         routing::move_selection(prj, i, &BTreeSet::from([id]), to - old);
+        if tag.is_none() {
+            openecraft_core::adoption::after_move(prj, i, &BTreeSet::from([id]));
+        }
     }
     // Turned and mirrored with its wires.
     let s = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
@@ -2448,7 +3152,14 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = if a.value("scale").is_some() { prj.symbol_table() } else { symbols };
     // The function moves to the device of the tag with what is set on it (issue #1132).
     let retagged = match tag {
-        Some(tag) => placement_ops::retag(prj, id, &tag)?,
+        Some(tag) => {
+            let renamed = placement_ops::retag(prj, id, &tag)?;
+            // Also one that is the adopted one: typed, it stays.
+            if let Some(s) = prj.pages[i].symbols.iter_mut().find(|s| s.id == id) {
+                s.adopted = false;
+            }
+            renamed
+        }
         None => false,
     };
     let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
@@ -2568,6 +3279,90 @@ fn set_point_property(prj: &mut Project, a: &Args, value: &str) -> Result<Value,
     Ok(json!({ "function": s.id, "id": s.point_id(pin), "attribute": attribute, "value": s.point_value(&def, pin, attribute) }))
 }
 
+fn set_contact_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let unknown = |v: &str| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", v));
+    let id = a.int("id").map(|id| id as u64);
+    let at = id.map(|id| {
+        let at = prj.pages.iter().enumerate().find_map(|(pi, page)| page.symbols.iter().position(|s| s.id == id).map(|si| (pi, si)));
+        at.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))
+    }).transpose()?;
+    if let Some((pi, si)) = at {
+        if !prj.pages[pi].is_editable() {
+            return Err(not_editable(prj, pi));
+        }
+        let s = &prj.pages[pi].symbols[si];
+        if !prj.symbol(&s.sym).is_some_and(|def| references::may_show_contact_image(&def, s)) {
+            return Err(tr_fmt!("Symbol {} draws no contact image", s.id));
+        }
+    }
+    let place = a.str("place").map(|v| ContactImagePlace::from_code(v).filter(|p| at.is_some() || ContactImagePlace::PROJECT.contains(p)).ok_or_else(|| unknown(v))).transpose()?;
+    let form = a.str("form").map(|v| ContactImageForm::from_code(v).ok_or_else(|| unknown(v))).transpose()?;
+    let mut style = match at {
+        Some((pi, si)) if !a.flag("as_project") => prj.pages[pi].symbols[si].contact_image_style(prj),
+        _ => prj.xref.contact_image_style(),
+    };
+    let inherited = style.clone();
+    style.form = form.unwrap_or(style.form);
+    for (name, field) in ContactImageOptions::FLAGS {
+        if let Some(on) = a.value(name).and_then(Value::as_bool) {
+            *field(&mut style.options) = on;
+        }
+    }
+    for (name, field) in ContactImageOptions::LINES {
+        if let Some(v) = a.str(name) {
+            *field(&mut style.options) = ContactImageLine::from_code(v).ok_or_else(|| unknown(v))?;
+        }
+    }
+    if let Some(degrees) = a.int("rotation") {
+        style.options.rotation = ContactImageOptions::ROTATIONS.into_iter().find(|r| i64::from(*r) == degrees).ok_or_else(|| crate::coded(crate::ErrorKind::OutOfRange, tr("The contact image turns by 0, 90, 180 or 270 degrees").to_string()))?;
+    }
+    let max = ContactImageOptions::MAX_TABLE;
+    if let Some(width) = num_in(a, "table_width", 0.0, max)? {
+        style.options.table_width = width;
+    }
+    if let Some(height) = num_in(a, "table_height", 0.0, max)? {
+        style.options.table_height = height;
+    }
+    for (name, field) in ContactImageOptions::HEADINGS {
+        if let Some(text) = a.str(name) {
+            *field(&mut style.options) = text.trim().to_string();
+        }
+    }
+    let project = match at {
+        Some((pi, si)) => {
+            let s = &mut prj.pages[pi].symbols[si];
+            if a.flag("as_project") {
+                (s.contact_image_style, s.contact_image_place) = (None, None);
+            }
+            s.contact_image_place = place.or(s.contact_image_place);
+            if style != inherited {
+                s.contact_image_style = Some(style.clone());
+            }
+            s.contact_image_style.is_none() && s.contact_image_place.is_none()
+        }
+        None => {
+            prj.xref.contact_image_place = place.unwrap_or(prj.xref.contact_image_place);
+            (prj.xref.contact_image_form, prj.xref.contact_image_options) = (style.form, style.options.clone());
+            true
+        }
+    };
+    let place = at.and_then(|(pi, si)| prj.pages[pi].symbols[si].contact_image_place).unwrap_or(prj.xref.contact_image_place);
+    let mut shown = json!({ "id": id, "as_project": project, "place": place.code(), "form": style.form.code() });
+    for (name, field) in ContactImageOptions::FLAGS {
+        shown[name] = (*field(&mut style.options)).into();
+    }
+    for (name, field) in ContactImageOptions::LINES {
+        shown[name] = field(&mut style.options).code().into();
+    }
+    shown["rotation"] = style.options.rotation.into();
+    shown["table_width"] = style.options.table_width.into();
+    shown["table_height"] = style.options.table_height.into();
+    for (name, field) in ContactImageOptions::HEADINGS {
+        shown[name] = field(&mut style.options).as_str().into();
+    }
+    Ok(shown)
+}
+
 fn place_contact_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
@@ -2579,7 +3374,7 @@ fn place_contact_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let place = match a.str("place").map(str::trim) {
         None => None,
         Some("auto") => Some(None),
-        Some(code) => Some(Some(ContactImagePlace::from_code(code).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", code)))?)),
+        Some(code) => Some(Some(ContactImagePlace::from_code(code).filter(|p| ContactImagePlace::PROJECT.contains(p)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", code)))?)),
     };
     let (x, y) = (num_in(a, "x", -500.0, 500.0)?, num_in(a, "y", -500.0, 500.0)?);
     let s = &mut prj.pages[i].symbols[si];
@@ -3049,7 +3844,13 @@ fn segments_json(s: &Shape) -> Value {
     let segs: Vec<Value> = segments::segments(s)
         .into_iter()
         .enumerate()
-        .map(|(i, g)| json!({ "segment": i + 1, "from": g.from + 1, "to": g.to + 1, "length": r(g.length), "angle": r(g.angle), "editable": g.editable }))
+        .map(|(i, g)| {
+            let mut row = json!({ "segment": i + 1, "from": g.from + 1, "to": g.to + 1, "length": r(g.length), "angle": r(g.angle), "editable": g.editable });
+            if g.sweep != 0.0 {
+                row["sweep"] = json!(r(g.sweep));
+            }
+            row
+        })
         .collect();
     let mut out = json!({ "id": s.id, "kind": s.kind.name(), "points": points, "segments": segs });
     if let Some((start, end)) = segments::arc_angles(s) {
@@ -3073,9 +3874,18 @@ fn set_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn set_shape_segment(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let length = num_in(a, "length", 0.0, NO_MAX)?;
     let angle = num_in(a, "angle", -NO_MAX, NO_MAX)?;
+    let sweep = num_in(a, "sweep", -359.0, 359.0)?;
     let s = shape_mut(prj, a)?;
     let segs = graphics::segments::segments(s);
     let i = table_index(a, "segment", segs.len())?;
+    if let Some(v) = sweep {
+        if !graphics::segments::set_arc(s, i, v) {
+            return Err(tr_fmt!("{} does not apply to this kind of shape", "sweep"));
+        }
+        if length.is_none() && angle.is_none() {
+            return Ok(segments_json(s));
+        }
+    }
     if !segs[i].editable {
         return Err(tr("This segment follows its points: move them instead").to_string());
     }
@@ -3090,6 +3900,55 @@ fn set_arc_angles(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(tr("Only arcs and sectors have a start and an end angle").to_string());
     }
     Ok(segments_json(s))
+}
+
+/// Whether the shape lies on page `i`.
+fn shape_inside(prj: &Project, i: usize, s: &Shape) -> bool {
+    let (w, h) = openecraft_core::frame::of_page(prj, i).size();
+    let r = graphics::shape_bounds(s);
+    let ok = |v: f32, max: f32| v.is_finite() && (-1e-3..=max + 1e-3).contains(&v);
+    ok(r.min.x, w) && ok(r.max.x, w) && ok(r.min.y, h) && ok(r.max.y, h)
+}
+
+fn cut_off_shape(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let at = on_paper(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let ids = trim::cut_off(prj, i, a.int("id").unwrap_or_default() as u64, at)?;
+    Ok(json!({ "ids": ids }))
+}
+
+fn change_shape_length(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let end = match a.str("end").unwrap_or("end").trim().to_ascii_lowercase().as_str() {
+        "start" => End::Start,
+        "end" => End::End,
+        other => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown end: {} (start or end)", other))),
+    };
+    let by = num_in(a, "by", -NO_MAX, NO_MAX)?.unwrap_or_default();
+    if trim::stretched(shape_of(&prj.pages[i], a)?, end, by).is_some_and(|s| !shape_inside(prj, i, &s)) {
+        return Err(tr("The shape would leave the page").to_string());
+    }
+    trim::change_length(prj, i, a.int("id").unwrap_or_default() as u64, end, by)?;
+    Ok(segments_json(shape_of(&prj.pages[i], a)?))
+}
+
+/// Rounds or bevels the corner at `x`, `y` by the argument `size`.
+fn change_corner(prj: &mut Project, a: &Args, how: Rounding, size: &str) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let at = on_paper(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let size = num_in(a, size, 0.0, NO_MAX)?.unwrap_or_default();
+    let of = a.int("id").map(|v| v as u64);
+    let shapes = trim::shown(prj, &prj.pages[i]).filter(|s| of.is_none_or(|id| s.id == id));
+    let corner = trim::corner_at(shapes, at, 1.0).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("No corner of two straight lines there").to_string()))?;
+    Ok(json!({ "ids": trim::round_corner(prj, i, &corner, how, size)? }))
+}
+
+fn fillet_corner(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    change_corner(prj, a, Rounding::Fillet, "radius")
+}
+
+fn chamfer_corner(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    change_corner(prj, a, Rounding::Chamfer, "width")
 }
 
 fn insert_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -3211,7 +4070,13 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
                 match s.kind {
                     ShapeKind::Polygon if v.len() < 3 => return Err(tr("A polygon needs at least three points").to_string()),
                     _ if v.len() < 2 => return Err(tr("A polyline needs at least two points").to_string()),
-                    _ => s.pts = v,
+                    _ => {
+                        // The arcs belong to the segments between the points before.
+                        if v.len() != s.pts.len() {
+                            s.arcs.clear();
+                        }
+                        s.pts = v;
+                    }
                 }
             }
         }
@@ -3234,13 +4099,8 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
     if let Some(v) = angle {
         s.angle = v;
     }
-    if reshaped || angle.is_some() {
-        let (w, h) = openecraft_core::frame::of_page(prj, i).size();
-        let r = graphics::shape_bounds(s);
-        let ok = |v: f32, max: f32| v.is_finite() && (-1e-3..=max + 1e-3).contains(&v);
-        if !(ok(r.min.x, w) && ok(r.max.x, w) && ok(r.min.y, h) && ok(r.max.y, h)) {
-            return Err(tr("The shape would leave the page").to_string());
-        }
+    if (reshaped || angle.is_some()) && !shape_inside(prj, i, s) {
+        return Err(tr("The shape would leave the page").to_string());
     }
     if let Some(t) = a.str("line_type") {
         s.dashed = match t.trim().to_ascii_lowercase().as_str() {
@@ -3292,7 +4152,18 @@ fn move_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
         prj.pages[i] = before;
         return Err(tr("The items would leave the page").to_string());
     }
-    Ok(json!({ "moved": sel.len(), "dx": d.x, "dy": d.y }))
+    let adopted = match a.flag("keep_tags") {
+        true => {
+            openecraft_core::adoption::keep_tags(prj, i, &sel);
+            Vec::new()
+        }
+        false => openecraft_core::adoption::after_move(prj, i, &sel),
+    };
+    let mut out = json!({ "moved": sel.len(), "dx": d.x, "dy": d.y });
+    if !adopted.is_empty() {
+        out["adopted"] = prj.pages[i].symbols.iter().filter(|s| adopted.contains(&s.id)).map(|s| json!({ "id": s.id, "tag": s.tag })).collect();
+    }
+    Ok(out)
 }
 
 fn move_wire_end(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -3327,6 +4198,9 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(k) = a.str("tee") {
         s.tee = TeeStyle::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown T-connection style: {}", k)))?;
     }
+    if let Some(k) = a.str("point_mark") {
+        s.point_mark = PointMark::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown mark of definition points: {}", k)))?;
+    }
     if let Some(v) = a.value("reroute").and_then(Value::as_bool) {
         s.reroute = v;
     }
@@ -3335,7 +4209,26 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
         openecraft_core::netlist::ends::align_routes(prj);
     }
     let s = &prj.wire_settings;
-    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "reroute": s.reroute, "warn_moved": warn_moved, "source_by": s.source_by.key() }))
+    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "point_mark": s.point_mark.key(), "reroute": s.reroute, "warn_moved": warn_moved, "source_by": s.source_by.key() }))
+}
+
+fn move_circuit_section(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let to = editable(prj, a.req("to_page"))?;
+    if i == to {
+        return Err(tr("The section goes to another page").to_string());
+    }
+    let sel = selection(&prj.pages[i], a)?;
+    if sel.is_empty() {
+        return Err(tr("Nothing is selected").to_string());
+    }
+    let at = on_page(prj, to, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let (clip, names) = openecraft_core::section_cut::cut(prj, i, &sel, a.str("prefix").unwrap_or_default().trim());
+    let ids = ops::paste_as(prj, to, &clip, at, ops::PasteTags::Keep).items;
+    if !inside_page(prj, to) {
+        return Err(tr("The section does not fit on the page there").to_string());
+    }
+    Ok(json!({ "ids": ids, "interruption_points": names }))
 }
 
 fn align_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -3353,6 +4246,69 @@ fn distribute_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "moved": n }))
 }
 
+fn list_interruption_points(prj: &Project, a: &Args) -> Result<Value, String> {
+    let idx = openecraft_core::index::Index::build(prj);
+    let mut list = Vec::new();
+    for key in idx.interruptions.keys() {
+        let all = idx.interruption_points(prj, key);
+        let symbol = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id);
+        let Some(name) = all.first().and_then(symbol).map(|s| s.label.as_str()) else { continue };
+        if a.str("name").is_some_and(|n| n.trim() != name) {
+            continue;
+        }
+        let sources = openecraft_core::references::star_sources(prj, &all);
+        let points: Vec<Value> = all.iter().map(|l| {
+            let targets: Vec<u64> = idx.interruption_targets(prj, key, l.sym_id).iter().map(|t| t.sym_id).collect();
+            let mut point = json!({ "id": l.sym_id, "page": openecraft_core::structure::page_full_name(&prj.pages[l.page]), "reference": l.reference(prj), "star_source": sources.iter().any(|s| s.sym_id == l.sym_id), "targets": targets });
+            let outside: Vec<String> = symbol(l).map(|s| openecraft_core::references::external::shown(prj, s)).into_iter().flatten().map(|r| r.text).collect();
+            if !outside.is_empty() {
+                point["external"] = outside.into();
+            }
+            point
+        }).collect();
+        list.push(json!({ "name": name, "sorted": all.iter().filter_map(symbol).any(|s| !s.sort_key.is_empty()), "points": points }));
+    }
+    Ok(Value::Array(list))
+}
+
+fn name_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ids: Vec<u64> = a.ids("ids").into_iter().collect();
+    if ids.is_empty() {
+        return Err(tr("Give the interruption points to name").to_string());
+    }
+    let mut locked: Vec<u64> = prj.pages.iter().filter(|p| p.locked && p.symbols.iter().any(|s| ids.contains(&s.id))).map(|p| p.id).collect();
+    locked.dedup();
+    if !locked.is_empty() {
+        return Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse());
+    }
+    match (a.str("name").map(str::trim).filter(|n| !n.is_empty()), a.int("like")) {
+        (Some(name), None) => openecraft_core::references::name_points(prj, &ids, name)?,
+        (None, Some(like)) => openecraft_core::references::take_over_point(prj, &ids, like as u64)?,
+        _ => return Err(tr("Give a name or the point to take the data of, not both").to_string()),
+    }
+    let name = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| ids.contains(&s.id)).map_or(String::new(), |s| s.label.clone());
+    Ok(json!({ "name": name, "named": ids.len() }))
+}
+
+fn sort_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ids: Vec<u64> = a.ids("ids").into_iter().collect();
+    let first = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| Some(&s.id) == ids.first()).map(|s| (s.interruption_key(), s.label.clone()));
+    let Some((key, name)) = first else { return Err(tr("Give the interruption points to sort").to_string()) };
+    let points = |prj: &Project| openecraft_core::index::Index::build(prj).interruption_points(prj, &key);
+    // The order is that of all points of the name: one on a released page would refer to others.
+    let mut locked: Vec<u64> = points(prj).iter().map(|l| &prj.pages[l.page]).filter(|p| p.locked).map(|p| p.id).collect();
+    locked.dedup();
+    if !locked.is_empty() {
+        return Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse());
+    }
+    if a.flag("schematic") {
+        openecraft_core::references::clear_order(prj, &key);
+    } else {
+        openecraft_core::references::set_order(prj, &ids)?;
+    }
+    Ok(json!({ "name": name, "order": points(prj).iter().map(|l| l.sym_id).collect::<Vec<_>>() }))
+}
+
 /// The interruption points among the `ids` of the page `i`.
 fn interruption_points(prj: &Project, i: usize, a: &Args) -> Result<Vec<u64>, String> {
     let symbols = prj.symbol_table();
@@ -3368,14 +4324,13 @@ fn interruption_points(prj: &Project, i: usize, a: &Args) -> Result<Vec<u64>, St
 fn rename_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = editable(prj, a.req("page"))?;
     let ids = interruption_points(prj, i, a)?;
+    let mut functions = Vec::new();
     for &id in &ids {
         // The name of a further placement is that of its function.
         let placement = prj.pages[i].symbols.iter().any(|s| s.id == id && s.is_placement());
-        let function = if placement { prj.editable_function(id)? } else { id };
-        if let Some(s) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == function) {
-            s.label = a.req("name").trim().to_string();
-        }
+        functions.push(if placement { prj.editable_function(id)? } else { id });
     }
+    openecraft_core::references::name_points(prj, &functions, a.req("name").trim())?;
     Ok(json!({ "points": ids }))
 }
 
@@ -3466,9 +4421,11 @@ fn copy_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The number of copies must be between 1 and 100").to_string()));
     }
     let d = p(a.num("dx").unwrap_or_default(), a.num("dy").unwrap_or_default());
+    let to = a.str("to_page").map(str::trim).filter(|t| !t.is_empty()).map(|t| editable(prj, t)).transpose()?.unwrap_or(i);
+    let tags = a.str("tags").and_then(ops::PasteTags::from_key).map_or_else(|| prj.device_tags.paste_rule(), Into::into);
     let before = prj.clone();
-    let ids = arrange::multiple_copy(prj, i, &sel, count as usize, d);
-    if !inside_page(prj, i) {
+    let ids = arrange::copy_to(prj, i, &sel, to, count as usize, d, tags);
+    if !inside_page(prj, to) {
         *prj = before;
         return Err(tr("The copies would leave the page").to_string());
     }
@@ -3480,6 +4437,18 @@ fn delete_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let sel = openecraft_core::device_boxes::with_points(prj, i, &selection(&prj.pages[i], a)?);
     ops::delete(&mut prj.pages[i], &sel);
     Ok(json!({ "deleted": sel.len() }))
+}
+
+fn group_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let sel = openecraft_core::device_boxes::with_points(prj, i, &selection(&prj.pages[i], a)?);
+    Ok(json!({ "ids": openecraft_core::item_groups::group(&mut prj.pages[i], &sel)? }))
+}
+
+fn ungroup_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let sel = selection(&prj.pages[i], a)?;
+    Ok(json!({ "groups": openecraft_core::item_groups::ungroup(&mut prj.pages[i], &sel)? }))
 }
 
 fn restack(prj: &mut Project, a: &Args, to: Order) -> Result<Value, String> {
@@ -3537,7 +4506,7 @@ fn align_core_labels(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({"applied":applied, "preview":core_label_json(&preview)}))
 }
 
-fn cable_definition_input(prj: &Project, a: &Args) -> Result<(usize, P, P), String> {
+pub(super) fn cable_definition_input(prj: &Project, a: &Args) -> Result<(usize, P, P), String> {
     let i = page_index(prj, a.req("page"))?;
     let pts = raw_points(a, "points");
     let [[x0, y0], [x1, y1]] = pts.as_slice() else {
@@ -3565,7 +4534,15 @@ fn assignment_json(plan: &cabledef::AssignmentPlan) -> Value {
 
 fn preview_cable_definition(prj: &Project, a: &Args) -> Result<Value, String> {
     let (i, from, to) = cable_definition_input(prj, a)?;
-    Ok(assignment_json(&cabledef::plan(prj, i, from, to, a.str("cable").unwrap_or_default())))
+    let cable = a.str("cable").unwrap_or_default();
+    if prj.cable(cable).is_none() && openecraft_core::core_rules::standard_cable(prj).is_some() {
+        // The cores of the standard cable go by its rules: what the line would give on a copy.
+        let mut copy = prj.clone();
+        let id = openecraft_core::core_rules::draw(&mut copy, i, [from, to], cable);
+        let tag = copy.pages[i].cable_defs.iter().find(|c| c.id == id).map(|c| c.cable.clone()).unwrap_or_default();
+        return Ok(assignment_json(&cabledef::plan(&copy, i, from, to, &tag)));
+    }
+    Ok(assignment_json(&cabledef::plan(prj, i, from, to, cable)))
 }
 
 fn apply_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -3583,7 +4560,7 @@ fn add_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
     editable(prj, a.req("page"))?;
     let (i, from, to) = cable_definition_input(prj, a)?;
     let cable = a.str("cable").unwrap_or_default();
-    let id = cabledef::add(prj, i, from, to, cable);
+    let id = openecraft_core::core_rules::draw(prj, i, [from, to], cable);
     let def = prj.pages[i].cable_defs.iter().find(|c| c.id == id).cloned().unwrap_or_default();
     // The core each wire shows: its row's (plan 2.29 PR 3b-2), else its own field.
     let shown = if def.cable.is_empty() { Vec::new() } else { openecraft_core::line::cores_of(prj, &def.cable) };
@@ -3616,6 +4593,236 @@ fn place_definition_point(prj: &mut Project, a: &Args) -> Result<Value, String> 
     define_point(prj, i, line, pos, a)
 }
 
+/// The values of `a` for several definition points, checked.
+fn point_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
+    Ok(conndef::Change {
+        number: a.str("number").map(|v| v.trim().to_string()),
+        color: a.str("color").map(|v| wire_color(prj, v)).transpose()?,
+        cross_section: a.str("cross_section").map(cross_section).transpose()?,
+        class: class_arg(prj, a)?,
+        description: a.str("description").map(str::to_string),
+        ..wire_change(prj, a)?
+    })
+}
+
+/// Refuses values beside the number in `a` for a point that gives the number only.
+fn refuse_values(number_only: bool, a: &Args) -> Result<(), String> {
+    let given = ["color", "cross_section", "class", "wire_type", "part", "line_layer", "pair", "description"].iter().any(|n| a.str(n).is_some_and(|v| !v.trim().is_empty())) || num(a, "length").is_some_and(|l| l > 0.0);
+    if number_only && given { Err(tr("A connection definition point for the wire number only takes no other values").to_string()) } else { Ok(()) }
+}
+
+/// The wire type, the part, the length and the layer `a` gives, checked.
+fn wire_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
+    let length = num(a, "length").map(|l| l as f32);
+    if length.is_some_and(|l| !(0.0..=conndef::MAX_LENGTH).contains(&l)) {
+        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("The length of a connection is from 0 to {} m", conndef::MAX_LENGTH)));
+    }
+    let number_only = a.value("number_only").and_then(Value::as_bool);
+    refuse_values(number_only == Some(true), a)?;
+    let text = |name: &str| a.str(name).map(|v| v.trim().to_string());
+    if text("pair").is_some_and(|p| p == line::NO_PAIR || p.contains(char::is_whitespace)) {
+        return Err(tr("A pair index is one word, e.g. 2").to_string());
+    }
+    Ok(conndef::Change { pair: text("pair"), number_only, wire_type: text("wire_type"), part: text("part"), length, layer: line_layer_arg(prj, a)?, ..Default::default() })
+}
+
+fn place_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let pts = raw_points(a, "points");
+    let [[x0, y0], [x1, y1]] = pts.as_slice() else {
+        return Err(tr("The line needs a start and an end point").to_string());
+    };
+    // As given, not on the grid: a line between two wires has to stay there.
+    let (from, to) = (on_paper(prj, i, *x0, *y0)?, on_paper(prj, i, *x1, *y1)?);
+    let change = point_change(prj, a)?;
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let before = prj.clone();
+    let (ids, changed) = conndef::place_across(prj, &open, i, from, to, &change);
+    if ids.is_empty() {
+        return Err(tr("The line crosses no wire").to_string());
+    }
+    refuse_released(&before, prj)?;
+    refuse_values(prj.pages[i].conn_defs.iter().any(|c| c.number_only && ids.contains(&c.id)), a)?;
+    let points: Vec<Value> = prj.pages[i].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(|c| json!({ "id": c.id, "line": c.line, "x": c.pos.x, "y": c.pos.y })).collect();
+    Ok(json!({ "ids": ids, "points": points, "wires_changed": changed }))
+}
+
+/// Refuses a change that reached a released page of `before`: a connection goes on on other pages than the one named.
+fn refuse_released(before: &Project, after: &Project) -> Result<(), String> {
+    refuse_locked(before, (0..before.pages.len()).filter(|&pi| before.pages[pi].locked && before.pages[pi] != after.pages[pi]))
+}
+
+fn refuse_locked(prj: &Project, pages: impl Iterator<Item = usize>) -> Result<(), String> {
+    let mut locked: Vec<u64> = pages.map(|pi| &prj.pages[pi]).filter(|p| p.locked).map(|p| p.id).collect();
+    locked.sort_unstable();
+    locked.dedup();
+    if locked.is_empty() { Ok(()) } else { Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse()) }
+}
+
+fn merge_definition_points(ctx: &mut crate::Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let wires = a.value("wires").map(|_| a.ids("wires"));
+    if let Some(lost) = wires.iter().flatten().find(|w| open.net_of_wire(**w).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", lost)));
+    }
+    let mut found = conndef::merged(prj, &open, wires.as_deref());
+    let pages = |m: &conndef::Merge| m.gone.iter().map(|g| g.0).chain([m.page]).collect::<Vec<_>>();
+    if wires.is_some() {
+        refuse_locked(prj, found.iter().flat_map(pages))?;
+    }
+    found.retain(|m| !pages(m).iter().any(|pi| prj.pages[*pi].locked));
+    let list: Vec<Value> = found.iter().map(|m| json!({ "id": m.point.id, "page": prj.pages[m.page].name, "merged": m.gone.iter().map(|g| g.1).collect::<Vec<_>>() })).collect();
+    if !a.flag("dry_run") && !found.is_empty() {
+        ctx.edit(|prj| {
+            conndef::merge(prj, &found);
+            Ok(())
+        })?;
+    }
+    Ok(json!({ "points": list }))
+}
+
+fn add_unplaced_connection(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let change = point_change(prj, a)?;
+    let (from, to) = (a.req("from").trim().to_string(), a.req("to").trim().to_string());
+    // The points in the order given: the key names them in that of their ids.
+    let find = |name: &str| {
+        prj.pages.iter().enumerate().find_map(|(page, pg)| {
+            pg.symbols.iter().enumerate().find_map(|(sym, s)| {
+                let pins = prj.symbol(&s.sym)?.pins.len();
+                (0..pins).find(|&pin| openecraft_core::netlist::pin_designation(prj, openecraft_core::netlist::PinRef { page, sym, pin }) == name).map(|pin| (page, conndef::PinKey(s.id, pin)))
+            })
+        }).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection point {}", name)))
+    };
+    let ((page, a_end), (_, b_end)) = (find(&from)?, find(&to)?);
+    if a_end == b_end {
+        return Err(tr("A connection needs two different connection points").to_string());
+    }
+    let key = connection::ConnectionKey::new(a_end.into(), b_end.into());
+    let (nl, open) = (openecraft_core::netlist::Netlist::build(prj, true), openecraft_core::netlist::Netlist::build(prj, false));
+    if openecraft_core::netlist::connections(prj, &nl, &open).iter().any(|c| c.key == key) {
+        return Err(tr_fmt!("There is a connection from {} to {} already", from, to));
+    }
+    refuse_locked(prj, std::iter::once(page))?;
+    let id = prj.new_id();
+    let mut cd = ConnDef { id, from: Some(a_end), to: Some(b_end), ..Default::default() };
+    change.put(&mut cd);
+    cd.fixed = !cd.number.is_empty();
+    prj.pages[page].conn_defs.push(cd);
+    Ok(json!({ "id": id, "key": key.to_string() }))
+}
+
+/// The page of the planned point `id`.
+fn planned_page(prj: &Project, id: u64) -> Option<usize> {
+    prj.pages.iter().position(|p| p.conn_defs.iter().any(|c| c.id == id && c.planned().is_some()))
+}
+
+fn delete_unplaced_connection(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    let page = planned_page(prj, id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No unplaced connection {}", id)))?;
+    refuse_locked(prj, std::iter::once(page))?;
+    prj.pages[page].conn_defs.retain(|c| c.id != id);
+    Ok(json!({ "deleted": id }))
+}
+
+fn place_connection(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let (connection, line) = (a.int("connection").unwrap_or_default() as u64, a.int("line").unwrap_or_default() as u64);
+    let t = num(a, "t").unwrap_or(0.5);
+    if !(0.0..=1.0).contains(&t) {
+        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The share of the wire's length must be from 0 to 1").to_string()));
+    }
+    let pos = prj.pages[i].wires.iter().find(|w| w.id == line).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", line)))?.at_share(t as f32);
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let pages: Vec<usize> = planned_page(prj, connection).into_iter().chain(open.net_of_wire(line).into_iter().flat_map(|n| &n.wires).map(|w| w.0)).collect();
+    refuse_locked(prj, pages.into_iter())?;
+    let id = conndef::place(prj, &open, connection, i, line, pos)?;
+    Ok(json!({ "id": id }))
+}
+
+fn set_wiring_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::netlist::{connections, order, pin_designation, Netlist};
+    let wire = a.int("wire").unwrap_or_default() as u64;
+    let open = Netlist::build(prj, false);
+    let net = open.net_of_wire(wire).cloned().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", wire)))?;
+    let mut points = Vec::new();
+    for v in a.value("points").and_then(Value::as_array).into_iter().flatten() {
+        let name = v.as_str().unwrap_or_default().trim();
+        let key = order::named(prj, &net, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The net has no connection point {}", name)))?;
+        if points.contains(&key) {
+            return Err(tr_fmt!("Connection point {} is given twice", name));
+        }
+        points.push(key);
+    }
+    refuse_locked(prj, net.wires.iter().map(|w| w.0))?;
+    let page = net.wires.iter().find(|w| w.1 == wire).map_or(0, |w| w.0);
+    let id = conndef::set_order(prj, &open, page, wire, points, a.flag("star"), false)?;
+    let nl = Netlist::build(prj, true);
+    let conns = connections(prj, &nl, &open);
+    let wires: Vec<Value> = conns.iter().filter(|c| c.wires.iter().any(|w| net.wires.contains(w))).map(|c| json!({ "from": pin_designation(prj, c.a), "to": pin_designation(prj, c.b) })).collect();
+    Ok(json!({ "id": id, "wires": wires }))
+}
+
+fn unplace_connection(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let wire = a.int("wire").unwrap_or_default() as u64;
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    refuse_locked(prj, open.net_of_wire(wire).into_iter().flat_map(|n| &n.wires).map(|w| w.0))?;
+    let id = conndef::unplace(prj, wire)?;
+    Ok(json!({ "id": id }))
+}
+
+fn update_connections(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let change = point_change(prj, a)?;
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    // One wire of each numbering unit.
+    let mut units: Vec<openecraft_core::netlist::Net> = Vec::new();
+    let mut plans: Vec<(usize, u64)> = Vec::new();
+    for id in a.ids("wires") {
+        if let Some(page) = planned_page(prj, id) {
+            plans.push((page, id));
+            continue;
+        }
+        if units.iter().any(|u| u.wires.iter().any(|w| w.1 == id)) {
+            continue;
+        }
+        let unit = openecraft_core::wirenum::unit_of_wire(prj, &open, id);
+        units.push(unit.filter(|u| !u.wires.is_empty()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", id)))?);
+    }
+    if units.len() + plans.len() > 1 && change.number.is_some() {
+        return Err(tr("A wire number is given to one connection").to_string());
+    }
+    // A connection is changed on all its pages or not at all.
+    let pages = units.iter().flat_map(|u| &u.wires).filter_map(|w| open.net_of_wire(w.1)).flat_map(|n| &n.wires).map(|w| w.0);
+    refuse_locked(prj, pages.chain(plans.iter().map(|p| p.0)))?;
+    let mut changed = 0;
+    for &(page, id) in &plans {
+        if let Some(cd) = prj.pages[page].conn_defs.iter_mut().find(|c| c.id == id) {
+            refuse_values(cd.number_only, a)?;
+            let was = cd.clone();
+            change.put(cd);
+            cd.fixed = !cd.number.is_empty();
+            changed += usize::from(*cd != was);
+        }
+    }
+    changed += units.iter().filter(|u| conndef::set_values(prj, &open, u.wires[0].1, &change)).count();
+    Ok(json!({ "connections": units.len() + plans.len(), "changed": changed }))
+}
+
+fn update_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let ids: Vec<u64> = a.ids("ids").into_iter().collect();
+    if let Some(id) = ids.iter().find(|id| !prj.pages[i].conn_defs.iter().any(|c| c.id == **id && !c.hidden)) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection definition point {}", id)));
+    }
+    let change = point_change(prj, a)?;
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let before = prj.clone();
+    let changed = conndef::change_points(prj, &open, i, &ids, &change);
+    refuse_released(&before, prj)?;
+    refuse_values(prj.pages[i].conn_defs.iter().any(|c| c.number_only && ids.contains(&c.id)), a)?;
+    Ok(json!({ "ids": ids, "wires_changed": changed }))
+}
+
 /// A point on no line for the connection from `from` to `to` (pre-planned, F06.8): it
 /// gives that connection its values while it is not drawn. A connection planned already
 /// keeps its point, which takes the values given.
@@ -3631,6 +4838,7 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
     a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
     let class = class_arg(prj, a)?.unwrap_or_default();
+    let wire = wire_change(prj, a)?;
     let text = |name: &str| a.str(name).unwrap_or_default().to_string();
     let fixed = a.str("number").is_some_and(|n| !n.is_empty());
     let key = connection::ConnectionKey::new(from.into(), to.into());
@@ -3640,6 +4848,7 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
             return Err(openecraft_core::model::released::Refusal::of(prj, [prj.pages[pi].id]).refuse());
         }
         let cd = prj.pages[pi].conn_defs.iter_mut().find(|c| same(c)).expect("found above");
+        refuse_values(wire.number_only.unwrap_or(cd.number_only), a)?;
         for (name, field) in [("number", &mut cd.number), ("color", &mut cd.color), ("cross_section", &mut cd.cross_section)] {
             if a.str(name).is_some() {
                 *field = text(name);
@@ -3651,10 +4860,13 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
         if a.str("class").is_some() {
             cd.class = class;
         }
+        wire.put(cd);
         return Ok(json!({ "id": cd.id, "wires_changed": 0 }));
     }
     let id = prj.new_id();
-    prj.pages[i].conn_defs.push(ConnDef { id, from: Some(from), to: Some(to), fixed, number: text("number"), color: text("color"), cross_section: text("cross_section"), class, ..Default::default() });
+    let mut cd = ConnDef { id, from: Some(from), to: Some(to), fixed, number: text("number"), color: text("color"), cross_section: text("cross_section"), class, ..Default::default() };
+    wire.put(&mut cd);
+    prj.pages[i].conn_defs.push(cd);
     Ok(json!({ "id": id, "wires_changed": 0 }))
 }
 
@@ -3665,8 +4877,10 @@ fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Res
     a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
     let class = class_arg(prj, a)?;
+    let wire = wire_change(prj, a)?;
     let open = openecraft_core::netlist::Netlist::build(prj, false);
     let mut cd = conndef::adopt_on(prj, &open, i, line, pos);
+    wire.put(&mut cd);
     if let Some(c) = class {
         cd.class = c;
     }
@@ -3674,6 +4888,9 @@ fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Res
         if let Some(v) = a.str(name) {
             *field = v.to_string();
         }
+    }
+    if cd.number_only {
+        cd.keep_number_only();
     }
     cd.id = prj.new_id();
     let id = cd.id;
@@ -3694,6 +4911,7 @@ fn tee_json(prj: &Project, page: usize, j: &Junction) -> Value {
         JunctionKind::Corner => "corner",
         JunctionKind::Crossing => "crossing",
         JunctionKind::Bridge => "bridge",
+        JunctionKind::Break => "break_point",
     };
     let mut v = json!({
         "id": j.id,
@@ -3717,6 +4935,7 @@ fn tee_json(prj: &Project, page: usize, j: &Junction) -> Value {
             v["direction"] = json!(j.dir.name());
             v["dot"] = json!(j.dot);
         }
+        JunctionKind::Break => {}
         JunctionKind::Tee => {
             v["direction"] = json!(j.dir.name());
             v["variant"] = json!(j.variant);
@@ -3757,6 +4976,21 @@ fn add_bridge(prj: &mut Project, a: &Args) -> Result<Value, String> {
     add_symbol(prj, a, i, j)
 }
 
+fn add_break_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
+    let pos = on_page(prj, i, x, y)?;
+    if prj.pages[i].junctions.iter().any(|o| o.pos.same(pos)) {
+        return Err(tr("There is a connection symbol at this point already").to_string());
+    }
+    let removed = routing::break_wires(prj, i, pos);
+    let j = Junction { id: prj.new_id(), ..Junction::new(JunctionKind::Break, pos) };
+    prj.pages[i].junctions.push(j.clone());
+    let mut v = tee_json(prj, i, &j);
+    v["wires_changed"] = json!(removed);
+    Ok(v)
+}
+
 /// The arms of a corner as given: a vertical and a horizontal direction.
 fn corner_arms(a: &Args) -> Result<Option<(TeeDir, TeeDir)>, String> {
     let Some(text) = a.str("arms") else { return Ok(None) };
@@ -3766,12 +5000,15 @@ fn corner_arms(a: &Args) -> Result<Option<(TeeDir, TeeDir)>, String> {
 
 /// Adds a connection symbol and, when asked, the automatic connections to its arms.
 fn add_symbol(prj: &mut Project, a: &Args, page: usize, mut j: Junction) -> Result<Value, String> {
-    if prj.pages[page].junctions.iter().any(|o| o.pos.same(j.pos)) {
+    let replaced = if a.flag("replace") { routing::replace_junction(prj, page, &j).transpose()? } else { None };
+    if replaced.is_none() && prj.pages[page].junctions.iter().any(|o| o.pos.same(j.pos)) {
         return Err(tr("There is a connection symbol at this point already").to_string());
     }
-    j.id = prj.new_id();
+    j.id = replaced.unwrap_or_else(|| prj.new_id());
     let id = j.id;
-    prj.pages[page].junctions.push(j.clone());
+    if replaced.is_none() {
+        prj.pages[page].junctions.push(j.clone());
+    }
     let drawn = if a.flag("autoconnect") { routing::apply_autoconnect(prj, page, &BTreeSet::from([id])) } else { 0 };
     let mut v = tee_json(prj, page, &j);
     v["wires_drawn"] = json!(drawn);
@@ -3810,6 +5047,11 @@ fn add_t_junction(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let pos = on_page(prj, i, x, y)?;
     let dir = match tee_direction(a)? {
         Some(d) => d,
+        // On a corner the third wire is still to come.
+        None if a.flag("replace") && prj.pages[i].junctions.iter().any(|o| o.pos.same(pos)) => {
+            let tee = Junction { variant: tee_variant(a)?.unwrap_or(3), ..Junction::new(JunctionKind::Tee, pos) };
+            routing::orient_junction(&prj.symbol_table(), &prj.pages[i], tee, a.flag("autoconnect")).dir
+        }
         None => junctions::arms(&prj.pages[i], pos)
             .as_deref()
             .and_then(junctions::stem_of)
@@ -3831,6 +5073,7 @@ fn update_connection_symbol(prj: &mut Project, a: &Args) -> Result<Value, String
         JunctionKind::Corner => &["arms"],
         JunctionKind::Crossing => &["line", "variant", "dot"],
         JunctionKind::Bridge => &["direction", "dot"],
+        JunctionKind::Break => return Err(tr("A break point has nothing to change").to_string()),
     };
     for name in ["direction", "variant", "dot", "arms", "line"] {
         if a.value(name).is_some() && !allowed.contains(&name) {

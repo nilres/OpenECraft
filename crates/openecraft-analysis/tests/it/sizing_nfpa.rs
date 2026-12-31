@@ -412,6 +412,32 @@ fn the_voltage_drop_recommended_is_no_requirement() {
     assert!(about(&k).iter().any(|i| i.0 == Severity::Error && i.1.starts_with("-W1: 14 AWG carries 15 A, the load -M1 of 14 A needs 17.5 A")));
 }
 
+/// Motors of 10 and 5 hp at 460 V behind one cable: 14 + 7.6 = 21.6 A, the conductors for 1.25 × 14 + 7.6 = 25.1 A
+/// (430.24): 12 AWG (20 A) are too thin, 10 AWG carry 30 A.
+#[test]
+fn the_motors_behind_one_cable_are_added() {
+    let mut k = us();
+    let q = k.sym("cb3", 100.0, 40.0, "-Q1", "");
+    let motors = [("-M1", "10 hp", 100.0), ("-M2", "5 hp", 180.0)].map(|(tag, hp, x)| {
+        let id = k.sym("motor3", x, 140.0, tag, "");
+        k.part(tag, FnKind::Motor3, "U1 V1 W1", |p| (p.power, p.voltage) = (hp.into(), "460 V".into()));
+        id
+    });
+    for (i, ((_, load), u)) in POLES.into_iter().zip(["U1", "V1", "W1"]).enumerate() {
+        let x = k.sym("term", 100.0 + 8.0 * i as f32, 90.0, "-X1", &(i + 1).to_string());
+        k.prj.pages[0].symbols.last_mut().unwrap().pins = vec!["a".into(), "b".into()];
+        k.core((q, load), (x, "a"), "-W1", &(i + 1).to_string());
+        motors.iter().for_each(|m| _ = k.wire((x, "b"), (*m, u)));
+    }
+    k.cable("-W1", "1 2 3 GNYE", "12 AWG", 10.0);
+    let drops = |k: &Kit| cable_drops(&k.prj, &connections(&k.prj, &Netlist::build(&k.prj, true), &Netlist::build(&k.prj, false))).remove(0);
+    let near = |a: Option<f32>, b: f32| a.is_some_and(|a| (a - b).abs() < 0.01);
+    let d = drops(&k);
+    assert!(near(d.current, 21.6) && near(d.need, 25.1) && d.carries == Some(false), "{:?} {:?} {:?}", d.current, d.need, d.missing());
+    k.prj.cables[0].cross_section = "10 AWG".into();
+    assert_eq!((drops(&k).ampacity, drops(&k).carries), (Some(30.0), Some(true)));
+}
+
 /// What the next steps bring is said, once for each drive and transformer, however large the wires are.
 #[test]
 fn drives_and_transformers_never_pass_silently() {
@@ -438,6 +464,8 @@ fn drives_and_transformers_never_pass_silently() {
 fn an_iec_circuit_does_not_change() {
     let mut k = Kit::new();
     branch(&mut k, 1, 100.0, 40.0, "10 hp", "16 A");
+    // Without the tables of NFPA the horsepower gives no current.
+    set_current(&mut k, "-M1", "14 A");
     size_all(&mut k, "1.5 mm²");
     let found = |k: &Kit| found(k).into_iter().filter(|i| !i.1.starts_with("-F1: not verified, rated current of the motor -M1 missing")).collect::<Vec<_>>();
     assert!(found(&k).iter().all(|i| *i == (Severity::Error, "Cross-section 1.5 mm² carries 13.5 A, less than the 16 A of -Q1".into())));
@@ -507,6 +535,20 @@ fn an_overload_relay_set_too_high_protects_nothing() {
     assert!(about("5.8 - 8 A")[0].1.contains("with a service factor of 1.15"));
     assert_eq!(about("25 - 40 A"), [(Severity::Error, "-F1: set to 25 A or more, above the 6.7 A for the overload protection of -M1 with 4.8 A (NFPA 70:2026, 430.32)".into())]);
     assert_eq!(about(""), [(Severity::Warning, "-F1: not verified, setting range or current setting missing: the overload protection of -M1".into())]);
+}
+
+/// The rules of NFPA are read from the protective device: a relay without one in front of it is told all the same.
+#[test]
+fn an_overload_relay_without_a_protective_device_is_told() {
+    let mut k = us();
+    let f = k.sym("ol3", 100.0, 40.0, "-F1", "");
+    let m = k.sym("motor3", 100.0, 80.0, "-M1", "");
+    for ((_, load), u) in POLES.into_iter().zip(["U1", "V1", "W1"]) {
+        k.wire((f, load), (m, u));
+    }
+    k.part("-F1", FnKind::Overload, "1 2 3 4 5 6", |p| p.current = "25 - 40 A".into());
+    k.part("-M1", FnKind::Motor3, "U1 V1 W1", |p| p.power = "10 hp".into());
+    assert!(found(&k).iter().any(|i| i.1.starts_with("-F1: not verified")), "{:?}", found(&k));
 }
 
 /// A motor protection switch alone: its setting counts, and it needs a listing of its own.
@@ -675,6 +717,42 @@ fn the_cores_of_a_cable_count() {
     // Nor are its cores single conductors in free air.
     k.prj.electrical.conditions.nfpa.free_air = true;
     assert!(open(&found(&k)), "{:?}", found(&k));
+}
+
+/// An ammeter in the circuit, a voltmeter across it and motor branches: copies of their symbols in the project change no
+/// finding under either standard. What lies behind the ammeter is not followed under NFPA 79, which is said.
+#[test]
+fn copied_symbols_are_judged_like_the_ones_they_are_copies_of() {
+    for standards in [vec!["nfpa79".to_string()], Vec::new()] {
+        let mut k = us();
+        k.prj.electrical.standards = standards.clone();
+        let l = k.sym("pot_l1", 100.0, 10.0, "", "L1");
+        let f = k.sym("cb1", 100.0, 40.0, "-F1", "");
+        let a = k.sym("ammeter", 100.0, 80.0, "-P1", "");
+        let e = k.sym("heater", 100.0, 120.0, "-E1", "");
+        let v = k.sym("voltmeter", 140.0, 120.0, "-P2", "");
+        let n = k.sym("pot_n", 100.0, 160.0, "", "N");
+        k.wire((l, ""), (f, "1"));
+        k.wire((f, "2"), (a, "1"));
+        k.wire((a, "2"), (e, "1"));
+        k.wire((e, "1"), (v, "1"));
+        k.wire((e, "2"), (n, ""));
+        k.wire((v, "2"), (n, ""));
+        k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "25 A".into());
+        k.part("-E1", FnKind::Heater, "1 2", |p| p.current = "24 A".into());
+        size_all(&mut k, "14 AWG");
+        let shipped = all_found(&k);
+        if !standards.is_empty() {
+            assert!(shipped.iter().any(|i| i.1.contains("behind -P1 carries 15 A, less than its 25 A")), "{shipped:?}");
+        }
+        k.prj = crate::cable_table::drawn_with_copies(&k.prj);
+        assert_eq!(all_found(&k), shipped, "{standards:?}");
+    }
+    let mut k = feeder(3);
+    size_all(&mut k, "14 AWG");
+    let shipped = all_found(&k);
+    k.prj = crate::cable_table::drawn_with_copies(&k.prj);
+    assert_eq!(all_found(&k), shipped);
 }
 
 /// 200 heaters along one wire: the loads beyond each piece in one pass of the net.

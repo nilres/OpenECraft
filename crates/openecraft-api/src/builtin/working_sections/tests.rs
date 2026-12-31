@@ -204,3 +204,65 @@ fn a_held_section_is_listed_with_its_branch_and_released_as_a_step() {
     let free = step(&p, &prj, "release_working_section", json!({ "name": "contactor" }), true, &[]);
     assert_eq!(listed(&p, &free)[0]["held_by"], Value::Null);
 }
+
+#[test]
+fn list_pages_is_limited_to_a_section() {
+    let (p, prj) = with_sections();
+    let pages = |args: Value| p.run(p.command("list_pages").unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    assert_eq!(pages(json!({})).unwrap().as_array().unwrap().len(), prj.pages.len());
+    let of = pages(json!({ "working_section": "first_page" })).unwrap();
+    assert_eq!(of.as_array().unwrap().len(), 1);
+    assert_eq!(crate::kind_of(&pages(json!({ "working_section": "none" })).unwrap_err()), crate::ErrorKind::NotFound);
+}
+
+/// The project with a mounting layout page in the section `layout`, an enclosure with an item on its plate, and a label scheme.
+fn with_layout() -> (Plugins, Project) {
+    use openecraft_core::model::PageKind;
+    use openecraft_core::panel::{Enclosure, ItemKind, PanelItem};
+    let (p, mut prj) = with_sections();
+    let item = PanelItem { id: 9_001, kind: ItemKind::Accessory, x: 100.0, y: 100.0, w: 60.0, h: 40.0, d: 20.0, ..Default::default() };
+    prj.layout.enclosures.push(Enclosure { id: 9_000, name: "+HELD".into(), width: 600.0, height: 800.0, depth: 300.0, items: vec![item], ..Default::default() });
+    prj.pages.push(openecraft_core::model::Page::new(9_002, "LAYOUT", "", PageKind::Mounting(9_000)));
+    prj.next_id = prj.next_id.max(9_100);
+    let prj = define(&p, &prj, json!({ "name": "layout", "filter": "page.name = \"LAYOUT\"" }));
+    let prj = step(&p, &prj, "set_panel_label_scheme", json!({ "name": "Workshop", "rules": [{ "item": "duct", "hidden": true }] }), true, &[]);
+    (p, prj)
+}
+
+/// The panel layout and the label schemes are data of the whole project: a branch limited to a section changes neither, by
+/// the exchange of surfaces and of the part of an enclosure and by the schemes; the scheme of a page is the page's.
+#[test]
+fn a_section_keeps_the_layout_and_the_label_schemes() {
+    let (p, prj) = with_layout();
+    let part = openecraft_core::parts::catalog().iter().find(|p| openecraft_core::parts::is_enclosure(p) && p.depth > 100.0 && p.width < 450.0).unwrap().number.clone();
+    let of_project = [
+        ("exchange_mounting_surfaces", json!({ "enclosure": "+HELD", "face": "plate", "other": "left" })),
+        ("exchange_mounting_surfaces", json!({ "enclosure": "+HELD", "face": "plate", "other": "left", "one_way": true })),
+        ("exchange_enclosure_part", json!({ "enclosure": "+HELD", "part": part })),
+        ("set_panel_label_scheme", json!({ "name": "Workshop", "rules": [] })),
+        ("set_panel_label_scheme", json!({ "name": "Other", "rules": [] })),
+        ("set_panel_label_scheme", json!({ "name": "Workshop", "remove": true })),
+    ];
+    let choose = |page: &str| json!({ "page": page, "label_scheme": "Workshop" });
+    let locked = |prj: &Project, name: &str, args: Value, section: &str| {
+        let e = refused(&p, prj, name, args);
+        assert!(crate::kind_of(&e) == crate::ErrorKind::Locked && e.contains(section), "{name}: {e}");
+    };
+    // Without a section each of them is a step.
+    of_project.iter().for_each(|(name, args)| _ = step(&p, &prj, name, args.clone(), true, &[]));
+    // On a branch, whether the page of the enclosure is in its section or not.
+    for (section, inside) in [("contactor", false), ("layout", true)] {
+        let mut branch = prj.clone();
+        branch.subprojects.limit = Some(held::take(&prj, "sub", section).unwrap());
+        of_project.iter().for_each(|(name, args)| locked(&branch, name, args.clone(), section));
+        match inside {
+            true => _ = step(&p, &branch, "set_page", choose("LAYOUT"), true, &[9_002]),
+            false => locked(&branch, "set_page", choose("LAYOUT"), section),
+        }
+    }
+    // In the project the page is the branch's; the layout and the schemes, which no branch changes, stay the project's.
+    let mut main = prj.clone();
+    held::hold(&mut main.subprojects, held::take(&prj, "sub", "layout").unwrap());
+    locked(&main, "set_page", choose("LAYOUT"), "layout (sub)");
+    of_project.iter().for_each(|(name, args)| _ = step(&p, &main, name, args.clone(), true, &[]));
+}

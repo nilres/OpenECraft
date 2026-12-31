@@ -74,6 +74,17 @@ fn options_keep_the_commas_of_page_lists() {
 }
 
 #[test]
+fn options_never_shorten_a_password() {
+    let password = |text: &str| split_options(text).map(|o| o.into_iter().find(|(k, _)| k == "password").unwrap().1);
+    assert_eq!(password("password=a, b=1,pages=1").as_deref(), Ok("a"));
+    assert_eq!(password("pages=1,password=a b,c").as_deref(), Ok("a b,c"));
+    assert_eq!(password("password=,pages=1").as_deref(), Ok(""));
+    for text in ["password=a,", "password=a,,b", "password= a", "password=a ,pages=1", "password= "] {
+        assert!(password(text).is_err(), "{text}");
+    }
+}
+
+#[test]
 fn pages_of_report_kinds_are_added() {
     let mut prj = demo_project();
     let pages = prj.pages.len();
@@ -81,6 +92,27 @@ fn pages_of_report_kinds_are_added() {
     assert_eq!(page["kind"], "device_list");
     assert_eq!(prj.pages.len(), pages + 1);
     assert!(run("add_page", Some(&mut prj), json!({ "kind": "bogus" }), &mut NoFiles).unwrap_err().starts_with("Unknown page type: bogus"));
+}
+
+/// Roadmap F02.3: a page takes the properties of another, what is given beside them goes first.
+#[test]
+fn a_new_page_is_like_another_page() {
+    let mut prj = Project::new_default();
+    let template = page_templates::all(&prj)[0].name.clone();
+    let mut add = |args: Value| {
+        let page = run("add_page", Some(&mut prj), args, &mut NoFiles)?;
+        Ok::<_, String>(prj.pages.iter().find(|p| p.name == page["name"].as_str().unwrap()).unwrap().clone())
+    };
+    add(json!({ "name": "5", "function": "=A1", "location": "CAB1", "description": "Pumps", "document": "EFS", "kind": "overview" })).unwrap();
+    let page = add(json!({ "like": "5", "location": "CAB2" })).unwrap();
+    assert_eq!((page.name.as_str(), page.function.as_str(), page.location.as_str(), page.description.as_str()), ("6", "A1", "CAB2", "Pumps"));
+    assert_eq!((page.kind, page.designation["document"].as_str()), (PageKind::Overview, "EFS"));
+    let page = add(json!({ "like": "5", "kind": "schematic", "description": "", "name": "9" })).unwrap();
+    assert_eq!((page.name.as_str(), page.kind, page.description.as_str()), ("9", PageKind::Schematic, ""));
+    assert_eq!(openecraft_core::error_kind::kind_of(&add(json!({ "like": "5", "name": "9" })).unwrap_err()), openecraft_core::error_kind::ErrorKind::NameConflict);
+    assert!(add(json!({ "like": "77" })).unwrap_err().contains("77"));
+    assert!(add(json!({ "title_block": "none such" })).unwrap_err().contains("none such"));
+    assert!(add(json!({ "like": "5", "template": template })).is_err());
 }
 
 #[test]
@@ -114,18 +146,19 @@ fn an_export_profile_gives_the_export_its_language_parameters_and_characters() {
 #[test]
 fn a_structure_node_holds_the_pages_of_its_identifiers() {
     let page = |s: &str| structure::Dt::parse_structure(s);
+    let holds = |dt: &structure::Dt, node: &str| dt.lies_in(&page(node));
     let full = page("==PRD=A1++P1+CAB1-U1");
     for node in ["=A1", "+CAB1", "=A1+CAB1", "++P1", "==PRD", "==PRD=A1", "-U1", "+CAB1-U1"] {
-        assert!(in_structure_node(&full, node), "{node}");
+        assert!(holds(&full, node), "{node}");
     }
     for node in ["=PRD", "+P1", "=A1+CAB2", "-U2", "==A1"] {
-        assert!(!in_structure_node(&full, node), "{node}");
+        assert!(!holds(&full, node), "{node}");
     }
-    assert!(in_structure_node(&page("=A1.2+L1"), "=A1"));
-    assert!(in_structure_node(&page("+L1-U1-A2"), "-U1"));
-    assert!(!in_structure_node(&page("=A10+L1"), "=A1"));
-    assert!(!in_structure_node(&page(""), "=A1"));
-    assert!(!in_structure_node(&full, ""));
+    assert!(holds(&page("=A1.2+L1"), "=A1"));
+    assert!(holds(&page("+L1-U1-A2"), "-U1"));
+    assert!(!holds(&page("=A10+L1"), "=A1"));
+    assert!(!holds(&page(""), "=A1"));
+    assert!(!holds(&full, ""));
 }
 
 /// The scope of a device is its symbols on every page; an issue of one of them is in it, one of
@@ -511,4 +544,90 @@ fn the_page_of_an_export_of_several_pages_counts() {
     let one = export("1").unwrap();
     assert!(one >= 1 && export("1, 2").unwrap() == 2 * one, "{one}");
     assert!(export("no such page").unwrap_err().contains("no such page"));
+}
+
+/// Roadmap F08.11: a check of one strip finds its jumpers and levels that do not fit, and none of another strip.
+#[test]
+fn a_check_of_one_strip_names_its_jumpers_and_levels() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.normalize();
+    let terminals = openecraft_core::strips::terminals(&prj, "-X1");
+    // A second strip with the same faults.
+    for (n, t) in terminals.iter().take(2).enumerate() {
+        let mut s = prj.pages[t.page].symbols[t.sym].clone();
+        (s.id, s.tag, s.level, s.block) = (prj.new_id(), "-X77".into(), None, 0);
+        s.pos.x += 300.0 + n as f32 * 20.0;
+        prj.pages[t.page].symbols.push(s);
+    }
+    for strip in ["-X1", "-X77"] {
+        let list = openecraft_core::strips::terminals(&prj, strip);
+        openecraft_core::strips::set_symbol_level(&mut prj, strip, list[1].page, list[1].sym, 3).unwrap();
+        for t in openecraft_core::strips::terminals(&prj, strip).iter().take(2) {
+            openecraft_core::strips::set_jumper(&mut prj, strip, &t.key, 1);
+        }
+    }
+    let run = |tag: &str| {
+        let args = json!({ "device": tag }).as_object().unwrap().clone();
+        let found = check_run_json(&p, &prj, &check_run_of(&prj, &Args(&args)).unwrap());
+        found["issues"].as_array().unwrap().iter().map(|i| (i["message"].as_str().unwrap().to_string(), i["id"].is_u64())).collect::<Vec<_>>()
+    };
+    for (strip, other) in [("-X1", "-X77"), ("-X77", "-X1")] {
+        let found = run(strip);
+        assert!(found.iter().any(|(m, placed)| m.contains("different levels") && *placed), "{found:?}");
+        assert!(found.iter().any(|(m, placed)| m.contains("uses 3 levels") && *placed), "{found:?}");
+        assert!(found.iter().all(|(m, _)| !m.starts_with(&format!("{other}:"))), "{found:?}");
+    }
+}
+
+#[test]
+fn the_values_of_a_property_are_listed_for_the_objects_of_a_view() {
+    let mut prj = demo_project();
+    let all = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.tag" }), &mut NoFiles).unwrap();
+    let values = all["values"].as_array().unwrap().clone();
+    assert!(values.contains(&json!({ "value": "-Q1", "count": 1 })) && all["total"] == values.len(), "{all}");
+    let some = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.tag", "offset": 1, "limit": 2 }), &mut NoFiles).unwrap();
+    assert_eq!((some["values"].as_array().unwrap().as_slice(), &some["total"]), (&values[1..3], &all["total"]));
+    let unknown = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.nope" }), &mut NoFiles);
+    assert!(unknown.is_err());
+    assert!(run("list_view_values", Some(&mut prj), json!({ "view": "nope", "property": "device.tag" }), &mut NoFiles).unwrap_err().contains("nope"));
+    // In a language of the project, from its dictionary.
+    openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Device("-Q1".into()), "device.description", "Feed pump").unwrap();
+    prj.languages.targets = vec!["de".into()];
+    prj.languages.set("Feed pump", "de", "Speisepumpe");
+    let mut german = |language: &str| run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.description", "language": language }), &mut NoFiles);
+    assert_eq!(german("de").unwrap()["values"].as_array().unwrap().iter().filter(|v| v["value"] == "Speisepumpe").count(), 1);
+    assert!(german("fr").unwrap_err().contains("fr"), "no language of the project");
+}
+
+#[test]
+fn the_filter_of_a_view_goes_into_another_project_as_a_scheme() {
+    let (p, mut prj) = (Plugins::new(Vec::<String>::new()), demo_project());
+    assert!(run("view_filter_scheme", Some(&mut prj), json!({ "view": "devices_by_type" }), &mut NoFiles).is_err(), "no filter, no scheme");
+    let command = |prj: &mut openecraft_core::model::Project, args: serde_json::Value| (p.command("set_view_filter").unwrap().run)(prj, &Args(args.as_object().unwrap()));
+    command(&mut prj, json!({ "name": "devices_by_type", "save_as": "relays", "title": "Relays", "filter": "ilike(device.tag, \"-K*\")" })).unwrap();
+    let given = run("view_filter_scheme", Some(&mut prj), json!({ "view": "relays" }), &mut NoFiles).unwrap();
+    assert_eq!(given["name"], "Relays");
+    let mut other = demo_project();
+    command(&mut other, json!({ "name": "devices_by_structure", "save_as": "mine", "scheme": given["content"] })).unwrap();
+    assert_eq!(other.forms.view_defs[0].filter, prj.forms.view_defs[0].filter);
+    assert!(command(&mut other, json!({ "name": "pages", "save_as": "no", "scheme": given["content"] })).is_err(), "a scheme of devices");
+    assert!(command(&mut other, json!({ "name": "devices_by_type", "save_as": "no", "scheme": given["content"], "filter": "true" })).is_err());
+}
+
+#[test]
+fn a_quick_input_of_a_filter_is_listed_and_typed_with_the_inputs_of_the_view() {
+    let (p, mut prj) = (Plugins::new(Vec::<String>::new()), demo_project());
+    let lines = json!([{ "property": "device.tag", "operator": "is", "value": "-*1" }, { "property": "device.tag", "operator": "is", "quick": true }]);
+    (p.command("set_view_filter").unwrap().run)(&mut prj, &Args(json!({ "name": "devices_by_type", "save_as": "ones", "criteria": lines }).as_object().unwrap())).unwrap();
+    let views = run("list_views", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let inputs = views.as_array().unwrap().iter().find(|v| v["name"] == "ones").unwrap()["inputs"].as_array().unwrap().clone();
+    assert_eq!(inputs.last().unwrap(), &json!({ "name": "device.tag", "property": "device.tag", "operator": "is", "not": false, "value": "" }));
+    let mut count = |inputs: serde_json::Value| run("run_view", Some(&mut prj), json!({ "view": "ones", "inputs": inputs }), &mut NoFiles).map(|r| r["total"].as_u64().unwrap() + r["groups"].as_array().unwrap().iter().map(|g| g["count"].as_u64().unwrap()).sum::<u64>());
+    let all = count(json!({})).unwrap();
+    assert!(all > 1);
+    assert_eq!(count(json!({ "device.tag": "-K1" })), Ok(1));
+    assert_eq!(count(json!({ "device.tag": "" })), Ok(all));
+    assert_eq!(count(json!({ "text": "-k1", "device.tag": "-Q1" })), Ok(0), "beside the box of the view");
+    assert!(count(json!({ "device.location": "x" })).is_err());
 }

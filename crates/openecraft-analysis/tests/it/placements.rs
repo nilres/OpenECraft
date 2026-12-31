@@ -110,7 +110,7 @@ fn lists_name_a_function_once() {
     assert_eq!(openecraft_core::parts::placed_kinds(&prj)["-Q1"].len(), 1);
     assert_eq!(openecraft_core::functions::usage(&prj).values().sum::<usize>(), 1);
     let query = openecraft_core::search::Query { text: "Feed pump".into(), ..Default::default() };
-    assert_eq!(openecraft_core::search::find(&prj, &query).len(), 1);
+    assert_eq!(openecraft_core::search::find(&prj, &query).unwrap().len(), 1);
     // A second drawing adds no finding the function alone does not have.
     let mut alone = prj.clone();
     alone.pages[1].symbols.clear();
@@ -816,4 +816,22 @@ fn a_device_without_a_main_function_by_nature_is_not_listed() {
     assert_eq!(not_placed(&prj), Vec::new());
     prj.devices.insert("-Q1".into(), breaker());
     assert_eq!(not_placed(&prj).len(), 1);
+}
+
+/// Roadmap F07.1: the project chooses which representation types refer to each other.
+#[test]
+fn the_reference_table_switches_references_between_representation_types_off() {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    let refs = |prj: &Project, page: usize, id: u64| {
+        let idx = Index::build(prj);
+        let s = prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap();
+        openecraft_core::references::shown(prj, &idx, page, &prj.symbol(&s.sym).unwrap(), s).iter().map(|r| r.sym_id).collect::<Vec<_>>()
+    };
+    let at = |prj: &Project, id: u64| prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.id == id)).unwrap();
+    let (function, placement) = (at(&prj, FUNCTION), at(&prj, PLACEMENT));
+    assert_eq!((refs(&prj, function, FUNCTION), refs(&prj, placement, PLACEMENT)), (vec![PLACEMENT], vec![FUNCTION]));
+    prj.xref.unreferred = vec![("multi_line".into(), "single_line".into())];
+    assert_eq!((refs(&prj, function, FUNCTION), refs(&prj, placement, PLACEMENT)), (vec![], vec![FUNCTION]), "one direction only");
+    prj.xref.unreferred.push(("single_line".into(), "multi_line".into()));
+    assert!(refs(&prj, placement, PLACEMENT).is_empty());
 }

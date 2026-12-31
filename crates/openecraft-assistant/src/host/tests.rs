@@ -70,7 +70,7 @@ fn the_editor_host_tells_and_shows_what_the_user_looks_at() {
     let id = prj.pages[p].symbols[0].id;
     let tag = prj.pages[p].symbols[0].tag.clone();
     let other = (p + 1) % prj.pages.len();
-    let second = openecraft_core::structure::page_full_name(&prj.pages[other]);
+    let second = prj.page_full_name(&prj.pages[other]);
     let mut host = EditorHost::new(&plugins, &mut prj, p, vec![id, 999_999]);
     let names: Vec<String> = listed(&host, &editor_offer()).into_iter().map(|t| t.name).collect();
     assert!(names.contains(&"get_selection".to_string()) && names.contains(&"place_symbol".to_string()));
@@ -224,7 +224,7 @@ fn the_editor_host_opens_pages_selects_and_previews() {
     let index = openecraft_core::index::Index::build(&prj);
     let (tag, main) = index.devices.iter().find_map(|(tag, d)| d.mains.first().map(|m| (tag.clone(), *m))).unwrap();
     let functions: Vec<u64> = prj.pages[main.page].symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect();
-    let name = openecraft_core::structure::page_full_name(&prj.pages[1]);
+    let name = prj.page_full_name(&prj.pages[1]);
     let pages = prj.pages.len();
     let mut host = EditorHost::new(&plugins, &mut prj, 0, Vec::new());
     for tool in ["open_page", "set_selection", "preview"] {

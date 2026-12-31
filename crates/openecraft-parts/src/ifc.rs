@@ -9,6 +9,9 @@
 use crate::graphics::{Mesh3d, MeshBuilder};
 use std::collections::HashMap;
 
+mod properties;
+pub use properties::{parse_properties, IfcElement, IfcProperty};
+
 #[derive(Clone, Debug, PartialEq)]
 enum Value {
     Ref(u64),
@@ -53,6 +56,41 @@ impl Value {
             _ => "",
         }
     }
+}
+
+/// A text of a STEP file (ISO 10303-21): `\X2\…\X0\` and `\X4\…\X0\` hold UTF-16 and UTF-32,
+/// `\X\hh` and `\S\c` a character of ISO 8859-1, a doubled backslash is one.
+fn decoded(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    let mut rest = raw;
+    while let Some(i) = rest.find('\\') {
+        out.push_str(&rest[..i]);
+        rest = &rest[i..];
+        let coded = |digits: usize| -> Option<(String, usize)> {
+            let end = rest[4..].find("\\X0\\")? + 4;
+            let units: Vec<u32> = rest.as_bytes()[4..end].chunks(digits).map(|c| u32::from_str_radix(std::str::from_utf8(c).ok()?, 16).ok()).collect::<Option<_>>()?;
+            let text = if digits == 4 { String::from_utf16_lossy(&units.iter().map(|u| *u as u16).collect::<Vec<_>>()) } else { units.iter().map(|u| char::from_u32(*u).unwrap_or('\u{FFFD}')).collect() };
+            Some((text, end + 4))
+        };
+        let one = if rest.starts_with("\\X2\\") {
+            coded(4)
+        } else if rest.starts_with("\\X4\\") {
+            coded(8)
+        } else if rest.starts_with("\\X\\") {
+            rest.get(3..5).and_then(|h| u8::from_str_radix(h, 16).ok()).map(|b| (char::from(b).to_string(), 5))
+        } else if let Some(shifted) = rest.strip_prefix("\\S\\") {
+            shifted.chars().next().filter(char::is_ascii).map(|c| (char::from(c as u8 | 0x80).to_string(), 4))
+        } else if rest.starts_with("\\\\") {
+            Some(("\\".to_string(), 2))
+        } else {
+            None
+        };
+        let (text, used) = one.unwrap_or_else(|| ("\\".to_string(), 1));
+        out.push_str(&text);
+        rest = &rest[used..];
+    }
+    out.push_str(rest);
+    out
 }
 
 struct Parser<'a> {
@@ -123,7 +161,7 @@ impl Parser<'_> {
                     }
                     out.push(c);
                 }
-                Ok(Value::Str(String::from_utf8_lossy(&out).into_owned()))
+                Ok(Value::Str(decoded(&String::from_utf8_lossy(&out))))
             }
             b'(' => Ok(Value::List(self.list()?)),
             b'"' => {

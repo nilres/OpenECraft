@@ -328,7 +328,7 @@ pub(super) fn relay_ahead(prj: &Project, nl: &Netlist, p: PinRef, turned: &FeedS
     let mut most: Option<f32> = None;
     for q in &nl.nets[n].pins {
         let other = &prj.pages[q.page].symbols[q.sym];
-        let joint = prj.symbol(&other.sym).is_none_or(|d| other.func(&d).is_feedthrough() || !other.func(&d).has_tag());
+        let joint = prj.symbol(&other.sym).is_none_or(|d| other.passes_on(&d) || !other.func(&d).has_tag());
         // Terminals, and the load side of the contacts beside it (reversing contactors).
         if joint || (passes_current(prj, other) && on_line_side(other, q.pin, turned) == Some(false)) {
             continue;

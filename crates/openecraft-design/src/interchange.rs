@@ -20,6 +20,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub use openecraft_base::import_conversion::Conversion;
 
+pub mod left_out;
+
 /// The fields of a device record an import sets.
 pub const DEVICE_FIELDS: [&str; 2] = ["description", "part"];
 
@@ -72,10 +74,14 @@ pub enum Kind {
     PlcStation,
     /// A bus system of the PLC hardware, by name.
     PlcNetwork,
+    /// A bus port of a device that is no station.
+    PlcBusPort,
     /// A PLC card, by device tag.
     PlcModule,
     /// A line of the project texts with its translations, by the line; the fields are the language codes.
     Text,
+    /// An input or output of a PLC, by card and address.
+    PlcPoint,
 }
 
 /// What an import would do with one record.
@@ -347,16 +353,28 @@ pub fn scheme<'a>(prj: &'a Project, name: &str) -> Result<&'a ImportScheme, Stri
     prj.library_import_scheme(name).ok_or_else(|| openecraft_i18n::tr_fmt!("No import scheme named {}", name))
 }
 
+/// The options of an export profile that say something when they are empty: the built-in revision style, the last released
+/// revision and all pages.
+const EMPTY_COUNTS: [&str; 3] = ["style", "since", "page"];
+
 /// Adds the export profile to the project, or replaces the one of its name; options
-/// without a value are dropped.
+/// without a value are dropped, except those of [`EMPTY_COUNTS`].
 pub fn put_profile(prj: &mut Project, mut profile: ExportProfile) -> Result<(), String> {
     profile.name = profile.name.trim().to_string();
-    profile.options.retain(|_, v| !v.trim().is_empty());
+    profile.options.retain(|k, v| {
+        if v.trim().is_empty() {
+            v.clear();
+        }
+        !v.is_empty() || EMPTY_COUNTS.contains(&k.as_str())
+    });
     if profile.name.is_empty() {
         return Err(openecraft_i18n::tr("An export profile needs a name").to_string());
     }
     if profile.exporter.trim().is_empty() {
         return Err(openecraft_i18n::tr("An export profile needs an export").to_string());
+    }
+    if profile.options.contains_key("password") {
+        return Err(openecraft_i18n::tr("An export profile cannot keep a password: everyone who opens the project could read it").to_string());
     }
     if let Some(c) = &profile.charset {
         if !c.extra.contains(c.replacement) {
@@ -398,6 +416,10 @@ pub fn profile_args(profile: &ExportProfile, params: &[Param]) -> Result<Map<Str
     let mut out = Map::new();
     for (k, v) in &profile.options {
         let p = params.iter().find(|p| p.name == k.as_str()).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown parameter: {}", k))?;
+        // All pages: what the export does without the parameter.
+        if k == "page" && v.is_empty() {
+            continue;
+        }
         let value = p.kind.parse(v).ok_or_else(|| openecraft_i18n::tr_fmt!("Parameter {} has the wrong type", k))?;
         out.insert(k.clone(), value);
     }

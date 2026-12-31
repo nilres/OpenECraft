@@ -23,6 +23,8 @@ pub enum Asker {
     ChatProgram(Incoming),
     /// An agent connected over MCP.
     Agent(Incoming),
+    /// The user, in the Scripts pane.
+    User,
 }
 
 pub struct Program {
@@ -103,6 +105,22 @@ impl Programs {
     /// The program the chat asked for waits, runs or has its end still to be taken.
     pub fn of_chat(&self) -> bool {
         self.askers().any(|a| matches!(a, Asker::Chat))
+    }
+
+    /// A program of the user waits, runs or has its end still to be taken.
+    pub fn of_user(&self) -> bool {
+        self.askers().any(|a| matches!(a, Asker::User))
+    }
+
+    /// The program that runs is one of the user.
+    pub fn runs_for_user(&self) -> bool {
+        self.running.as_ref().is_some_and(|r| matches!(r.from, Asker::User))
+    }
+
+    /// The user stops the program of the Scripts pane, whether it runs or waits.
+    pub fn stop_user(&mut self) -> Option<(Asker, Ran)> {
+        self.waiting.retain(|p| !matches!(p.from, Asker::User));
+        if self.runs_for_user() { self.stop() } else { None }
     }
 
     fn askers(&self) -> impl Iterator<Item = &Asker> {
@@ -207,7 +225,7 @@ impl Programs {
 
     /// The request of the chat was stopped: so are its programs.
     pub fn stop_chat(&mut self) {
-        let chat = |a: &Asker| !matches!(a, Asker::Agent(_));
+        let chat = |a: &Asker| matches!(a, Asker::Chat | Asker::ChatProgram(_));
         let mut gone: Vec<Asker> = Vec::new();
         for p in std::mem::take(&mut self.waiting) {
             if chat(&p.from) { gone.push(p.from) } else { self.waiting.push_back(p) }

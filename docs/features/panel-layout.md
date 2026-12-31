@@ -60,6 +60,12 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   "devices to place" list with their real dimensions from the parts data (contactor +
   auxiliary block add up in depth, terminal strips are as long as their terminals and
   spares) and snapped onto rails; rotate, delete.
+- Several devices in one go: Ctrl+click or Shift+click chooses them in the list, *Place …
+  devices in a row* takes all it shows (the filter narrows it). One click puts the first one
+  down and each other one beside the one before it: in the direction and at the *Distance*
+  set above the view (`R` turns the direction), on the rail the first one lies on or on the
+  face, past devices already there. Those that find no room on the rail or face stay to be
+  placed with the next click. Command: `place_devices_in_row`.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
   corners, edge middles and middle of its back, or the drill holes and handles of its part. `A` takes the next
@@ -69,6 +75,23 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   front view and in the 3D view, where the selected item is dragged on its face and a device to place
   goes on the face clicked. The properties show *Handle* and *Mounting point* and change them;
   choosing a point moves the item there.
+- **Handle of an assembly.** Items joined with *Group as assembly* move by one point, marked red
+  when the whole assembly is selected: the left top corner of the box around it, or the point
+  chosen under *Handle* in the properties, another point of the box or one of its items. Dragged
+  near a mounting point the assembly goes onto that in both views; items that come to lie on
+  another item with their middle are mounted on it. *X* and *Y* beside the handle move the
+  assembly by numbers. Its handle stays when items join or leave it, and copies have it too; when
+  the item of the handle leaves, the corner of the box takes its place. Commands:
+  `set_group_handle`, `move_panel_group`.
+- **Constraints.** *Draw › Constraint* states how two items of an enclosure lie to each other:
+  click a point of the first and one of the second, in the front view or the 3D view; the points
+  next to the pointer are marked. The kind is chosen under *Constraints* in the properties:
+  points on each other, in line, distance, offset, angle, or an item that stays in its place.
+  Both views draw each constraint with what is measured: green when it holds, red with the value
+  it should have when it is broken. The properties of the enclosure and of an item list them,
+  change value and axis and delete them; without *is to hold* a constraint only measures. No item
+  moves by a constraint, and the check `layout_constraints` reports a broken one. Commands:
+  `add_constraint`, `edit_constraint`, `delete_constraint`, `list_constraints`.
 - Cut, copy and paste in the front view: right click an item for *Cut*, *Copy*,
   *Paste*, *Properties* and *Remove* (devices go back to the devices to place), or
   `Ctrl+X` / `Ctrl+C` / `Ctrl+V`. Rails, ducts, busbars, cutouts and accessories are
@@ -188,12 +211,40 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   count the material once); enclosures per piece. The panel legend lists every rail,
   duct and busbar system after the devices with its part number, cross-section
   (width × height) and cut length.
+- Position numbers of the legend: the items count from 1 until numbers are given. *Legend
+  numbers* in the properties of an enclosure numbers its devices, rails, ducts and busbar
+  systems from a start value in steps, row by row, column by column or by device tag, and
+  gives equal parts one number if wanted; *Legend number* in the properties of an item
+  changes a single one. The numbers are kept when items move or are added (a new one gets
+  the next number), and the mounting layout pages name the devices whose tag does not fit
+  by the same number as the panel legend. Commands: `number_panel_legend`,
+  `set_panel_item` with `legend_number`.
+- The items are edited on the mounting layout page too: with the select tool drag a
+  device, rail or duct to move it in steps of 5 mm (what is mounted on it goes along, a
+  device snaps onto the rail it comes to lie on), move it with the arrow keys, turn or
+  delete it. The page keeps no copy: the 3D view and every other page of the enclosure
+  show the change at once. A click selects the item in the panel layout too, so its
+  properties show there; a double-click opens it in the panel layout. A released page
+  stays as it is. Commands: `move_panel_items`, `delete_panel_items`.
 - A mounting layout page can show one face alone (`set_page --mounting_face door`,
   `all` for every face again): only the part of the face its devices take, with 40 mm
   around them, drawn dashed and at the larger scale that fits, and under each device
   its legend plate with the text of the device property *Legend plate text*
   (`device.legend`, lines separated by `|`), so a door with its lamps and switches can
   be printed with readable labels.
+- A mounting layout page takes a **label scheme** (*Page properties › Label scheme*,
+  `set_page --label_scheme`): what the labels of devices, mounting rails, cable ducts,
+  busbars and accessories show and how they are drawn, a rule for each. The text is a
+  format, read at the item and at its device or part (`item.short_tag & " " &
+  device.function_text` on devices, `"L = " & item.length` on ducts). A rule also sets
+  the text height, fixed or the least one, the colour, the background, the direction, the corner, edge or middle
+  the label stands at with its distance and offset, or no labels at all. *Vertical where
+  it fits only so* prints the tags of narrow relays upright on the devices; a tag that
+  fits no way gets its number and the legend, unless the scheme says otherwise. What is
+  set at a single label by hand goes before the scheme, and without a scheme the page is
+  drawn as before. The schemes are library items: of the project or of a company
+  standard, which goes before it. Commands: `list_panel_label_schemes`,
+  `set_panel_label_scheme`.
 - Model view pages (*New model view page*): the enclosure, or with *Whole line-up* the
   enclosures bayed with it, drawn in 3D as flat-shaded polygons, so the PDF, SVG and DXF
   show the built panel. A page holds several views side by side at one scale (that of
@@ -201,9 +252,25 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   isometric, each with the doors closed or left out (*Doors closed*), the overall width
   and height dimensioned (*Overall dimensions*) and, if wanted, placed at a point of the
   page (*Placed*). The first view can be cut open, exploded and carry hand dimensions.
+  A view can show only what is on one mounting surface, some kinds of item or single items
+  with what is mounted on them, with or without the enclosure around them. A view that is
+  *Frozen* keeps its picture and no longer follows the layout, also when a part changes;
+  it says *frozen* below the drawing, what it shows is locked until it is released, and
+  the check tells when the layout has changed since. *Refresh* takes the present picture.
   Commands: `add_page --kind model_view`, `set_page --view --lineup --scale`,
-  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove --only_face
+  --only_kinds --only_items --with_enclosure --freeze`.
 - Jump between a device in the schematic and its place in the panel layout.
+
+## Arrange, pack and fit
+
+The layout properties of several selected items align them, space them evenly and **pack** them: side by
+side to the left, the right, the top or the bottom, with a gap. The outermost item at that end stays,
+and items in different rows are packed row by row. *Fit in* lengthens or shortens the selected rails,
+cable ducts and busbars at both ends to the nearest cable duct in their way, else to the edge, with a
+gap; what is mounted on them stays where it is. *Length* gives all of them one length. The command is
+`arrange_panel_items` with the actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`,
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom` (one end only) and `length`.
 
 ## Dimensions and units
 
@@ -319,6 +386,13 @@ default holes; **NC export** per enclosure and face as DXF or DWG (outline, one 
 per hole diameter, cutouts, turned or rounded ones as their outline) or CSV (with the
 turn and corner radius of each cutout).
 
+A part without mounting holes, or without a cutout for the door, is drilled by assumption:
+two holes in opposite corners, a cutout of its outline. The check *Drilling data* names
+these items, and `machining_plan` and `cnc_program` list them (`assumed`). *Machining* in
+the properties of an item, switched off (`set_panel_item machining=false`), leaves its holes
+and cutouts out of the drilling pattern and the programs, for what is made by hand or is
+there already; its screws stay in the bill of materials (`left_out` lists the item).
+
 A mounting rail is always screwed or riveted (*Fastening* in its properties: tapped
 hole, through hole with nut, rivet nut, blind rivet or weld stud;
 `set_panel_item fastening=rivet`): its fixing points lie in the slots of a perforated
@@ -329,7 +403,9 @@ of every face with its letter, its dimensions from the bottom left corner of the
 (`Mounting holes: Ø6: …`) where the plate takes tapped holes is a *Through hole*. A page *Drilling pattern* of an enclosure
 (*New drilling pattern page*, `add_page kind=drilling enclosure=+CAB1`) draws its faces
 with their holes and cutouts at one scale, dimensioned from that corner, with the kinds
-of holes and cutouts and their counts beside them.
+of holes and cutouts and their counts beside them. The report *Cutout legend* (`cutout_legend`)
+lists the cutouts alone, each with its letter on that page, its shape, its middle from the bottom left corner of the face,
+its width and height before it is turned, corner radius, turn and the item it is for; a free outline has the size of its bounding box.
 
 A double door (see [Enclosure door](#enclosure-door)) is drilled leaf by leaf: the
 report, the page and the *NC data* take each leaf as a sheet of its own, dimensioned
@@ -341,6 +417,88 @@ is left to the hand. The configuration for the enclosure maker
 (`export_enclosure_configuration`) lists the leaves (`door_leaves`) and, for everything
 on the door, its leaf and its place across it (`leaf`, `leaf_x`); the import reads them
 back.
+
+*Layout space › Machining* opens the machining of an enclosure: every machined face with
+the machine that makes it, its operations, its time and its program, and below it what is
+left out or assumed, with the reason. The machine of a face and the strategy are chosen
+there, and *Machines and tools* changes the tools, the working area and the program format
+of a machine or copies it as one of the project. *Save programs…* writes all programs of the
+enclosure into one ZIP file, a click on a program only that one; *Hand off as a job* records
+them, and the check names programs that change afterwards. The commands are
+`machining_strategy`, `set_cnc_machine` and `manufacturing_handoff`.
+
+A cutout in the panel layout is a rectangle, round, a slot, a hexagon or an octagon (*Shape*
+in its properties). A rectangle may have a *Corner radius*, and every cutout but a round one a
+*Turn* about its middle; a hexagon and an octagon take their size *Across flats*. The mounting
+layout page, the drilling pattern, the NC data and the programs show the shape; the 3D view
+shows the width and height only. The commands are `place_cutout` (by its middle) and
+`set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
+*From a drawing…* takes the largest closed outline of a DXF or DWG drawing as the shape: a
+closed polyline, a circle, or lines and arcs that meet. The commands take it as `dxf`, or the
+corners as `outline` (`0,0; 60,0; 60,40; 20,40`, y down). The outline is milled with the
+thickest tool that gets along all of it. Where every tool leaves something in a sharp corner or
+a narrow place, the plan says how much; a cutout no tool gets round is left to the hand.
+
+A hole without a drill or punch of its size is milled or nibbled, or left to the hand.
+*Holes without a tool of their size* in the strategy takes the next smaller or the next bigger
+tool instead (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of
+a thread and not for cutouts. *Exceptions* of a machine say which drill or round punch makes a
+diameter (`set_cnc_machine exceptions="4.1 T4"`), a tap drill too. The plan names every hole made
+with another size (`other_size`).
+
+Turned cutouts and those with rounded corners are milled along their contour, with the
+thickest tool that gets into the corners; a punching machine nibbles them with a round
+punch, or takes the rectangular punch of the size. Where every tool is too thick for the
+corner radius, the plan and the check say which radius the corners get.
+
+A milled cutout comes loose at the end of its cut and can catch the tool. *Holding tabs* in the
+strategy keep it in the sheet: give their width, and the lengths from which an edge gets one, two
+or three (`machining_strategy tab_width=2 one_tab_from=100`). The tool is lifted over each tab, so
+that it is as thick as the sheet. A quarter of a circle counts as an edge.
+Where only one or two tabs would hold a piece, each of their edges gets one more, so that it does not tilt. The plan and the pane count
+the tabs (`tabs`), which are removed by hand, and name a cutout that has no room for one. Nibbled
+cutouts get none.
+
+*Rework program* makes a second program for each one that leaves tabs (`machining_strategy
+rework=true`, `cnc_program rework=true`). It mills only where the tabs were, so that no rest of them has
+to be filed off. **It cuts the tabs, so a piece that is still in the
+sheet comes loose: break it out or hold it first.** The program stops for that before it starts, and the
+pane says it. Its
+name ends with `_rework`, or as you set it. A template needs a section `[rework]` with the stop, and the
+plan says when it has none. Punching machines and CSV lists have no rework.
+
+A machine whose control wants something else gets a program format of its own: *Own template* as its
+format (`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an
+example. The template is a text: settings (`extension`, `decimals`, `trailing_zeros`, `whole_point`,
+`plus_sign`, `line_end`, `line_numbers`, `line_prefix`), then a section of lines for each step, such
+as `[tool]`, `[drill]`, `[line]` or `[footer]`, with placeholders such as `{x}`. The pane lists the
+sections and their placeholders. What a template has no section for is left to the hand, and the plan
+names it. Nothing checks whether the machine understands the lines: try a new template without a
+workpiece first.
+
+*Save machine…* writes a machine with its tools, exceptions and program format as a file, and *Load
+machine…* takes it into another project. The loaded machine is shown first and is in the project once
+it is applied. If the project has another machine of the same id, it is replaced, or *Add as a new
+machine* keeps both. The commands are the export `cnc_machine` and `import_cnc_machine`, which replaces
+a machine only with `replace=true`. Settings that this version does not know are named and left out.
+
+*Names of the programs* of a machine say how its files are named, for a control that takes only short
+names or numbers (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). The placeholders are
+`{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` and `{number}`, the place of
+the sheet in its enclosure; `{number:3}` has three digits. A name has to tell enclosures and sheets
+apart. A Heidenhain program holds the same name inside, and a template has it as `{program}`.
+
+For a machine that takes a drawing, *NC data as DXF and DWG* in the same pane sets the layer
+and the colour of the outline, the holes, the threads, the weld studs and the cutouts. A
+layer name may hold `{face}`, `{diameter}` and `{thread}`: `HOLE_D{diameter}` makes a layer
+per diameter. *Limit diameter* decides what is drilled: round holes and cutouts up to it are
+written as holes, larger ones as cutouts, but a tapped hole is always a hole. A tapped hole
+gets its tap drill and its nominal diameter, or only one of them, then on the layer of the
+threads. *File name* takes `{project}`, `{enclosure}` and `{face}`. *Save all sheets as DXF…*
+and *… as DWG…* write every sheet with a hole or a cutout into one ZIP file. The command is
+`nc_dxf_settings`, the exports are `nc_dxf`, `nc_dwg` and `nc_csv` (`enclosure`, `face`) and
+`nc_zip` (`files=dxf`, `dwg` or `csv`). The flat patterns of copper bars keep their own layers.
 
 ## Virtual wiring and duct fill levels
 
@@ -374,13 +532,22 @@ like *Open cable ducts* in the row of buttons and in the ribbon.
 IEC/TR 60890, in the enclosure properties: power loss of the placed devices from the
 mounting or tech data of their parts (`Power loss: 7.5 W`), or the *Power loss* set in the
 properties of the single device (e.g. a power supply at half load), every terminal of a strip once, in the
-enclosure it is placed in, plus an additional loss, effective
+enclosure it is placed in, times the simultaneity factor (see below), plus an additional loss, effective
 surface by installation type (single, in a suite, free-standing, wall mounted, roof
 covered), material (heat transfer coefficient), ambient and allowed inside temperatures
 → inside temperature, filter fan air flow (corrected for the altitude of the site),
 air/air heat exchanger (W/K, when the degree of protection must be kept) or cooling unit
 output, heater output that also keeps the inside above the dew point of the ambient air
 (relative humidity); report *Enclosure climate*, the check warns when cooling is needed.
+
+The devices of an enclosure rarely all run at once: *Simultaneity factor* in the enclosure
+properties (`enclosure_climate --enclosure +CAB1 --simultaneity 0.75`) is the share of the
+power loss they give off at the same time, and a device can have its own in the property
+*Simultaneity factor* (0 to 1). The report also gives the loss with all devices switched on. A
+factor that is not a number from 0 to 1 is reported by the check, and the device counts with its
+whole loss. The additional loss, the warm air above a device in the heat map and the
+temperature-rise verification are not reduced.
+
 The panel *Cooling estimate (IEC 60890)* sizes fans and coolers with a linear heat
 balance; it is not the temperature-rise verification of IEC 61439-1, 10.10. That one
 is the panel *Temperature-rise verification (IEC 61439-1)* beside it, with the
@@ -395,6 +562,14 @@ gathers below them), fans and cooling units weaken them.
 
 ![Heat map of a mounting plate beside the climate calculation of the enclosure](../images/heat-map.png)
 
+The layout checks also compare the power loss of the upper and the lower half of the
+enclosure, whatever face the devices are on; a device across the middle counts in both by
+its height. A difference of 25 % of their sum or more is reported as *Unequal*, with the
+devices of the half that has more, unless the loss warms the enclosure by less than 1 K. The limit is *Halves apart by less than* under
+*Layout checks* (`panel_rules --loss_difference 30`, 0: not checked). Without a power
+loss, with devices that have no data or with an extra loss, which has no place, the result
+is *Not verified* instead of *Even*. `panel_thermal` gives the figures too.
+
 ## Weight
 
 In the enclosure properties, *Total weight*: the weight of the enclosure's own parts
@@ -407,8 +582,35 @@ length (by the metre for a part sold by the metre, otherwise in pieces of the pa
 length). Parts without a weight and items without a part count as 0 kg and are listed
 below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
 enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
-hardware, rail standoffs, busbar holders and the wires and cables inside are not
-counted, and a device placed in several enclosures counts in full in each.
+hardware, rail standoffs, busbar holders and tubes are not counted, and a device placed
+in several enclosures counts in full in each.
+
+Copper bars made for the enclosure count with their volume, less the holes.
+Routed wires and cables count with their length in the enclosure: a wire with the weight
+of the part its definition point names, a cable with its property *Cable weight* (kg/km),
+otherwise with its part. The weight of a part sold by the metre is that of one metre.
+Nothing is estimated: wires and cables without a weight count as 0 kg, and their number
+and length are shown below the figure. What is not routed is not counted.
+
+## Find items by filters
+
+The command `list_panel_items` lists what is mounted in the enclosures and rooms, for scripts and AI
+agents. Every filter given has to hold; without one it lists everything:
+
+- `enclosure`, `face` and `kind` (`rail,duct`); `group`: the items of an assembly.
+- `tag` and `part` with `*` and `?`, whatever the case; an empty `part` finds the items without a part.
+- `mounted_on`: what is mounted on an item, such as the devices of a rail, with `nested` also what is
+  mounted on those; 0 finds what is mounted on the face itself.
+- `property`: a comparison with a property of the part (`part.weight > 5 kg`) or of the device
+  (`rated_power > 2 kW`). An item without the value is left out.
+
+The answer names the enclosure of each item, its place, its size and the item that carries it
+(`support`). With `details` it holds all data of the items, as `list_enclosures` gives them.
+
+```bash
+openecraft-cli -p plant.oecproj list_panel_items --kind device --mounted_on 14 --nested
+openecraft-cli -p plant.oecproj list_panel_items --enclosure +CAB1 --property "part.weight > 5 kg"
+```
 
 ## Line-ups
 
@@ -1223,6 +1425,67 @@ none. A project with mounting planes is written in the newest file format, which
 versions before them cannot read. The example
 *Cabinet with a plate on stand-offs* shows a relay on a plate in front of the mounting
 plate with the wires between the two levels.
+
+## Exchange mounting surfaces
+
+*Mounting surfaces* in the properties of an enclosure lists the surfaces that carry
+something; a click shows one. *Exchange* swaps everything on the surface shown with
+everything on the *Other surface*, for example what is on the mounting plate with what
+is on a plate on stand-offs; *Move over* takes it there and leaves what the other one
+carries. Cutouts and copper bars go along, devices stay on their rail, and each item
+keeps its distance from the left top corner. It is one undo step.
+
+Nothing is refused for want of room. What does not fit in its new place is listed with
+the reason: outside the surface, in collision, in a restricted area, too close to its
+neighbours, or an accessory whose part is not made for that surface. A click selects the
+items, and what was put right leaves the list. Command: `exchange_mounting_surfaces`.
+
+## Mount on the sides of an item
+
+*Mount on its sides* in the properties of an item in a cabinet makes its front, its left or right
+side, its top or its bottom a mounting surface and shows it: a label on the side of a duct, a
+terminal block on the side of a transformer. What is put there goes along when the item is moved,
+turned or resized. The side is a face like the others in *Mounted on*, in the views, in the
+routing of the wires and in the exchange of mounting surfaces; a face with that name on the command
+line is `item12_left`. An item does not go on a side of itself or of what it carries.
+
+The side of an item is no sheet of the cabinet: it is in no parts list, no drilling pattern and no
+program of a machine, so the holes of what is screwed onto it are not listed either. Deleting the
+item, or the surface with *Remove*, deletes what is mounted on it. Items on the door, cutouts and
+devices standing on the bottom have no such sides, nor do rooms. Commands: `add_item_surface`,
+`remove_item_surface`.
+
+## Exchange the part of an enclosure
+
+*Exchange…* beside the part in the properties of an enclosure opens the search of the
+enclosure parts. The part chosen gives the enclosure its size, system and mounting plate,
+and its plinth, hinge and door leaves where it states them. Everything in the enclosure
+stays: each item keeps its distance from the left top corner of its surface, or from the
+edges it is anchored to. It is one undo step, and the device of the enclosure gets the new
+part too.
+
+What does not fit any more is listed with the reason, also a mounting plane that reaches
+outside and an accessory made for the part before but not for this one. What did not fit
+before the exchange either is not repeated there. A part without a width, height and depth
+is refused. Command: `exchange_enclosure_part`.
+
+## Take over from a similar enclosure
+
+*Similar enclosures* in the properties of a cabinet compares it with the other cabinets of the
+project and lists the ten most similar, best first, with a percentage. A quarter of it is the size
+of the cabinet, the rest its items: an item counts with its size, its place on its surface and its
+part, or the words of the part's description where that is another one. An item without a
+counterpart counts nothing.
+
+*Take over* gives the cabinet what the other one has and it lacks: mounting planes, the area of the
+mounting plate, sides of items that carry items, and the fastening, drilling pattern, collision class
+and duct settings of the items with a counterpart. Planes keep their distances to the edges when
+the cabinets differ in size; a sheet that changes its size loses its part. What the cabinet states
+itself stays, no item is added or moved, and the door stays as it is. An item the machine leaves out
+in the other cabinet is not left out in this one.
+
+The items without a counterpart are listed under *To be set by hand*, a click selects them. It is
+one undo step. Commands: `similar_enclosures`, `take_over_enclosure`.
 
 ## Internal separation (IEC 61439-2)
 

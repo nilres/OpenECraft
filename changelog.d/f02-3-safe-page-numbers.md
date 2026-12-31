@@ -1,0 +1,1 @@
+- **Page numbering without clashes:** *Renumber pages…* lists the old and new names and shows a name another page of the same designation would have too in red; it and `renumber_pages` refuse such a numbering instead of giving two pages one name ([#1239](https://github.com/nilres/OpenECraft/issues/1239)).

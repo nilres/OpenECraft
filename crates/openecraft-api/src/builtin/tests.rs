@@ -709,6 +709,40 @@ fn model_view_pages_take_further_views_with_doors_dimensions_and_places() {
     assert!(model(&s).views.is_empty());
 }
 
+#[test]
+fn a_model_view_shows_chosen_items_and_is_frozen_and_released() {
+    use crate::builtin::testing::*;
+    use openecraft_core::model::PageKind;
+    use serde_json::json;
+    let mut s = with_project(demo_project());
+    let e = &s.project().unwrap().layout.enclosures[0];
+    let (id, rail) = (e.id, e.items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Rail).unwrap().id);
+    let pid = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(pid, "MV1", "", PageKind::Model(id)));
+    let v = run(&mut s, "set_model_view", json!({ "page": "MV1", "view": 1, "only_face": "plate", "only_kinds": "rail, device", "only_items": [rail], "with_enclosure": true })).unwrap();
+    assert_eq!(v["views"][0]["content"], json!({ "face": "plate", "kinds": ["device", "rail"], "items": [rail], "enclosure": true }));
+    let v = run(&mut s, "set_model_view", json!({ "page": "MV1", "view": 1, "freeze": true })).unwrap();
+    assert_eq!(v["views"][0]["frozen"], true);
+    let before = s.project().unwrap().to_json();
+    for (args, why) in [
+        (json!({ "page": "MV1", "view": 1, "only_kinds": "duct" }), "frozen"),
+        (json!({ "page": "MV1", "view": 1, "dir": "top" }), "frozen"),
+        (json!({ "page": "MV1", "dir": "top", "only_items": [987_654_321] }), "no such item"),
+        (json!({ "page": "MV1", "dir": "top", "only_kinds": "screw" }), "no such kind"),
+        (json!({ "page": "MV1", "dir": "top", "only_face": "inside" }), "no such surface"),
+        (json!({ "page": "MV1", "dir": "top", "only_face": "roof", "freeze": true }), "nothing there"),
+    ] {
+        assert!(run(&mut s, "set_model_view", args.clone()).is_err(), "{why}: {args}");
+    }
+    assert!(run(&mut s, "set_page", json!({ "page": "MV1", "explode": 1 })).is_err());
+    assert_eq!(s.project().unwrap().to_json(), before);
+    // Released with other settings in one go, and frozen again so.
+    let v = run(&mut s, "set_model_view", json!({ "page": "MV1", "view": 1, "freeze": false, "only_kinds": "all", "only_items": [], "only_face": "all", "with_enclosure": false })).unwrap();
+    assert_eq!((v["views"][0].get("frozen"), v["views"][0].get("content")), (None, None));
+    let v = run(&mut s, "set_model_view", json!({ "page": "MV1", "view": 1, "freeze": true, "dir": "top" })).unwrap();
+    assert_eq!((&v["views"][0]["frozen"], &v["views"][0]["dir"]), (&json!(true), &json!("top")));
+}
+
 /// Runs `command` on the demo project as a transaction and checks the history: a failure
 /// changes nothing, a change is one step named after the command that undo and redo take back.
 /// Returns whether the command changed the project.
@@ -841,7 +875,7 @@ fn bring_to_front_and_send_to_back_order_the_placements_and_keep_their_order() {
     let p = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();
     let page = prj.pages.iter().position(|pg| pg.symbols.len() >= 3).unwrap();
-    let name = openecraft_core::structure::page_full_name(&prj.pages[page]);
+    let name = prj.page_full_name(&prj.pages[page]);
     let ids = |prj: &openecraft_core::model::Project| prj.pages[page].symbols.iter().map(|s| s.id).collect::<Vec<u64>>();
     let report = |prj: &mut openecraft_core::model::Project| {
         let tool = crate::output::find("report").unwrap();
@@ -877,6 +911,26 @@ fn every_built_in_check_explains_its_messages() {
     for c in p.checks().filter_map(|c| c.explanation.as_ref().map(|e| (c.name.as_str(), e))) {
         assert!(c.1.contains("Fix: "), "{}: {}", c.0, c.1);
     }
+}
+
+#[test]
+fn the_import_report_lists_what_an_eplan_export_lost_also_after_a_save() {
+    let p = Plugins::new(Vec::<String>::new());
+    let export = r#"<EplanPxfRoot Name="Demo" Type="Project"><O21 A902="Form"><P11 P12033="420" P12034="297"/></O21>
+ <O4 A1="4/1" A47="1" A1101="1 1:3"><P11 P11016="Form" P11020="NN"/></O4>
+ <O4 A1="4/2" A47="8" A1101="1 1:4"><P11 P11011="Plate"/></O4></EplanPxfRoot>"#;
+    let got = (p.importer_for("plant.epj").unwrap().run)(export.as_bytes(), &crate::Args(&serde_json::Map::new())).unwrap();
+    assert!(got.left_out.iter().any(|s| s == "The report Import report lists what was left out, in 2 entries"), "{:?}", got.left_out);
+    let project: Project = serde_json::from_str(&serde_json::to_string(&got.project).unwrap()).unwrap();
+    let report = p.report("import_report").unwrap();
+    let analysis = openecraft_analysis::builtin_analysis(&project);
+    let table = (report.run)(&project, &analysis).unwrap();
+    assert_eq!(table.rows, [
+        ["4", "Panel layout or model view page", "Plate", "", "1", "4/2"],
+        ["", "Property not read", "O4 11020", "NN", "1", "4/1"],
+    ]);
+    // A project that was not imported has none.
+    assert!((report.run)(&Project::default(), &analysis).unwrap().rows.is_empty());
 }
 
 #[test]
@@ -996,6 +1050,13 @@ fn projects_with_a_quick_fix() -> Vec<(&'static str, &'static str, openecraft_co
         let id = prj.new_id();
         prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(PartRef { number: "ZZ.K".into(), id, ..Default::default() });
     });
+    add("a device of a module without its part", "module_devices", &|prj| {
+        let of = openecraft_core::parts::Component { number: "ZZ.R".into(), tag: "-K1".into(), ..Default::default() };
+        prj.parts.extend([Part { components: vec![of], ..part("ZZ.M") }, part("ZZ.R")]);
+        let id = prj.new_id();
+        prj.devices.entry("-ZZ1".into()).or_default().parts.push(PartRef { number: "ZZ.M".into(), id, ..Default::default() });
+        prj.devices.entry("-ZZ1-K1".into()).or_default().description = "Relay".into();
+    });
     add("a wiring mark without its wire", "wiring_marks", &|prj| {
         prj.wiring_marks.push(openecraft_core::model::wiring::WiringMark { from: "-ZZ1:1".into(), to: "-ZZ2:1".into(), ..Default::default() });
     });
@@ -1064,4 +1125,36 @@ fn a_repair_that_is_the_users_choice_is_no_quick_fix() {
     let id = prj.new_id();
     prj.devices.entry("-ZZ-K2".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "zz.k1".into(), id, ..Default::default() });
     assert_eq!(fixes(&prj, "part_number_case"), [false]);
+}
+
+/// A misspelt or mistyped setting inside an object or a list is refused: it would count as not given, and a rule for one kind
+/// of net would become one for every net.
+#[test]
+fn settings_inside_a_parameter_are_checked() {
+    let p = Plugins::new(Vec::<String>::new());
+    let before = demo_project();
+    let mut prj = before.clone();
+    let page = prj.page_full_name(&prj.pages[2]);
+    let cable = "GEN.CBL-5G2.5";
+    for (name, args) in [
+        ("wiring_rules", serde_json::json!({ "rules": [null] })),
+        ("wiring_rules", serde_json::json!({ "rules": ["star"] })),
+        ("wiring_rules", serde_json::json!({ "rules": [{ "kinds": "pe", "shape": "star" }] })),
+        ("wiring_rules", serde_json::json!({ "rules": [{ "kind": 5 }] })),
+        ("cable_selection", serde_json::json!({ "list": [{ "part": cable, "max_voltage": "300" }] })),
+        ("cable_selection", serde_json::json!({ "list": [{ "part": cable, "voltage": 300 }] })),
+        ("cable_end_rules", serde_json::json!({ "rules": [{ "by": "tag", "end": "source", "letter": "M" }] })),
+        ("duplicate_pages", serde_json::json!({ "pages": page, "adapt": [{ "page": page, "name": 5 }] })),
+        ("duplicate_pages", serde_json::json!({ "pages": page, "adapt": [{ "page": page, "title": "Copy" }] })),
+        ("duplicate_pages", serde_json::json!({ "pages": page, "number": { "start": "20" } })),
+        ("set_cross_references", serde_json::json!({ "prefixes": { "schematic": 5 } })),
+        ("set_panel_label_scheme", serde_json::json!({ "name": "S", "rules": [{ "item": "device", "hide": true }] })),
+        ("set_part_components", serde_json::json!({ "part": "GEN.SV-24DC", "components": [{ "part": "GEN.CB-1NC", "count": 3 }] })),
+    ] {
+        let why = p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap()).expect_err(&format!("{name} {args}"));
+        assert!(!why.trim().is_empty() && prj == before, "{name} {args}");
+    }
+    // Null counts as not given.
+    let rule = serde_json::json!({ "rules": [{ "kind": "pe", "shape": "star", "first": null }] });
+    p.run(p.command("wiring_rules").unwrap(), &mut prj, rule.as_object().unwrap()).unwrap();
 }

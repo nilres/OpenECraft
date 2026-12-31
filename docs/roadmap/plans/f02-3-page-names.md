@@ -55,7 +55,7 @@ them; in tests.
    designation)`; `find_page` returns it; `set_page` and `add_page` use the check. Done when: a name several pages
    have fails with `Ambiguous` naming their full names, a taken name with `Taken` naming the page, both with the kind
    `name_conflict`, and `.a`, `3.` and `3/4` are refused with their own kind, in tests.
-2. **Subpage setting.** The four-way setting, `add_subpage` and `plan_pages` follow it; a command and a page of the
+2. **Subpage setting (built).** The four-way setting, `add_subpage` and `plan_pages` follow it; a command and a page of the
    project settings change it and convert the pages in one undo step. Done when: switching from letters to numbers
    renames `3.a` `3.b` to `3.1` `3.2` without moving a page, and undo restores the names, in a test.
 3. **Name output.** Minimum length with leading zeros, the identifying page name (the aspects marked identifying in

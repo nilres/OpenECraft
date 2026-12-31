@@ -1,0 +1,1 @@
+- **Texts of EPLAN devices:** in an opened EPLAN project the device tags, technical data, designations, terminal numbers and PLC addresses stand where EPLAN has them.

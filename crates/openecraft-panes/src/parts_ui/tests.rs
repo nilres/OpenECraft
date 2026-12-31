@@ -211,6 +211,19 @@ fn the_confirmation_of_a_bulk_delete_is_drawn_in_the_pane() {
 }
 
 #[test]
+fn the_comparison_takes_only_what_is_listed_and_ticked() {
+    let part = |description: &str, current: &str| Part { number: "A.1".into(), description: description.into(), current: current.into(), ..Default::default() };
+    let mut prj = Project { parts: vec![part("Mine", "10 A")], ..Default::default() };
+    let mut compare = compare::Compare::new(&prj, &PartsDb::new(vec![part("Theirs", "12 A")]));
+    compare.kept.insert(("A.1".into(), "description".into()));
+    // The database changed after the list was made: the note was never shown.
+    let later = PartsDb::new(vec![Part { note: "late".into(), ..part("Theirs", "16 A") }]);
+    assert_eq!(compare.apply(&mut prj, &later), ["A.1"]);
+    let a = &prj.parts[0];
+    assert_eq!((a.description.as_str(), a.current.as_str(), a.note.as_str()), ("Mine", "16 A", ""));
+}
+
+#[test]
 fn the_tree_marks_the_parts_of_the_project_with_findings() {
     use openecraft_core::issue::Severity;
     let part = |number: &str| Part { number: number.into(), group: "Relays, contactors".into(), ..Default::default() };
@@ -294,6 +307,25 @@ fn the_menu_of_a_part_of_the_data_portal_selects_it_and_goes_to_its_successor() 
     assert_eq!(busy.last(), Some(&true));
     assert_eq!((b.text.as_str(), b.selected.as_deref()), ("B.2", Some("B.2")));
     assert_eq!(client.status, tr("Searching…"));
+}
+
+/// Roadmap F08.5: opened for an area the selection offers no part to replace, and closes once the area is gone.
+#[test]
+fn the_part_selection_of_an_area_closes_with_the_area() {
+    let (mut prj, db) = (demo_project(), PartsDb::new(parts::default_catalog()));
+    let id = strips::all_terminals(&prj, "-X1")[1].id;
+    strips::areas::set_main(&mut prj, "-X1", &[id], true).unwrap();
+    let wish = area_wish(&prj, "-X1", id).unwrap();
+    assert!(wish.title.contains('2') && wish.title.contains("PE"), "{}", wish.title);
+    let mut parts_ui = PartsUi::default();
+    parts_ui.select_for_area("-X1", id);
+    let ctx = egui::Context::default();
+    let mut draw = |prj: &Project| ctx.run_ui(egui::RawInput::default(), |ui| assert!(parts_ui.selector(&ui.ctx().clone(), &db, prj).is_none())).drop_without_applying_deltas();
+    draw(&prj);
+    draw(&prj);
+    prj.strips.entry("-X1".into()).or_default().no_main_terminals = true;
+    draw(&prj);
+    assert!(!parts_ui.selector_open());
 }
 
 #[test]

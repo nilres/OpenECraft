@@ -16,6 +16,7 @@ use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::panel::MountPair;
 use openecraft_core::model::Project;
+use openecraft_core::panel::group_handle;
 use openecraft_core::panel::pairs::{self, Candidate};
 use openecraft_core::panel::part_points;
 use openecraft_core::panel::types::{self, PointKind};
@@ -80,7 +81,7 @@ fn next_key(item: &PanelItem, parts: &[Part], now: &str) -> String {
 }
 
 /// A handle in words.
-fn handle_title(key: &str) -> String {
+pub(super) fn handle_title(key: &str) -> String {
     match key {
         pairs::START => tr("Rail clip, left or top edge").into(),
         pairs::CENTER => tr("Rail clip, middle").into(),
@@ -90,7 +91,7 @@ fn handle_title(key: &str) -> String {
 }
 
 /// A mounting point in words.
-fn point_title(key: &str) -> String {
+pub(super) fn point_title(key: &str) -> String {
     match key {
         pairs::LINE => tr("Anywhere along the rail"),
         pairs::START => tr("Left or top end"),
@@ -208,6 +209,10 @@ impl MoveDrag {
             let item = PanelItem { x: origin.0 + raw.0, y: origin.1 + raw.1, ..e.item(*id)?.clone() };
             Some(aim(e, parts, &item, handle, None, scale, &self.ids()))
         });
+        if let Some((_, from, handle)) = &self.group {
+            let item = PanelItem { x: from.x + raw.0, y: from.y + raw.1, ..from.clone() };
+            aimed = Some(aim(e, parts, &item, handle, None, scale, &self.ids()));
+        }
         let (dx, dy) = (panel::snap(raw.0), panel::snap(raw.1));
         put(e, dx, dy);
         snap_moved(e, &self.originals.iter().map(|o| o.0).collect::<Vec<u64>>());
@@ -216,6 +221,9 @@ impl MoveDrag {
             if let Some(c) = &a.caught {
                 put(e, c.place[0] - origin.0, c.place[1] - origin.1);
             }
+        }
+        if let (Some(c), Some((_, from, _))) = (aimed.as_ref().and_then(|a| a.caught.as_ref()), &self.group) {
+            put(e, c.place[0] - from.x, c.place[1] - from.y);
         }
         for (id, on, from) in &self.carried {
             let Some(on) = e.item(*on).map(|s| [s.x, s.y, s.z + s.d]) else { continue };
@@ -226,11 +234,23 @@ impl MoveDrag {
         self.aim = aimed;
     }
 
-    /// Ends the move: the item is mounted on the point that caught it.
+    /// What is moved by a handle, where it is now.
+    fn held_item(&self, e: &Enclosure, parts: &[Part]) -> Option<PanelItem> {
+        match &self.group {
+            Some((id, ..)) => group_handle::held(e, parts, *id).map(|h| h.0),
+            None => e.item(self.held.as_ref()?.0).cloned(),
+        }
+    }
+
+    /// Ends the move: the item is mounted on the point that caught it. A group only lies there.
     pub(super) fn finish(&self, e: &mut Enclosure, parts: &[Part]) -> Result<(), String> {
         let caught = self.aim.as_ref().and_then(|a| Some((a.handle.as_str(), a.caught.as_ref()?)));
         if let (Some(from), None) = (&self.taken, caught) {
             pairs::leave_support(e, parts, from.id, from.center());
+        }
+        if let Some((group, ..)) = &self.group {
+            let was: Vec<(u64, P)> = self.originals.iter().filter_map(|&(id, x, y)| e.item(id).map(|i| (id, p(x + i.w / 2.0, y + i.h / 2.0)))).collect();
+            group_handle::settle(e, parts, *group, &was, self.aim.as_ref().and_then(|a| a.caught.as_ref()).map_or(0, |c| c.support));
         }
         let changed = self.resize.as_ref().map_or_else(|| self.ids(), |r| vec![r.id]);
         panel::capture_anchors(e, &changed);
@@ -271,6 +291,11 @@ impl Seen3d<'_> {
 
     fn view(&self, e: &Enclosure, face: Face, v: V3) -> Option<(Pos2, f32)> {
         let q = panel::face_point(e, face, v);
+        (self.screen)(self.pose.apply([q[0], e.height - q[1], q[2]]))
+    }
+
+    /// Where a point of the enclosure (x to the right, y down, z towards the door) is on the screen, and its depth.
+    pub(super) fn at(&self, e: &Enclosure, q: V3) -> Option<(Pos2, f32)> {
         (self.screen)(self.pose.apply([q[0], e.height - q[1], q[2]]))
     }
 
@@ -440,9 +465,10 @@ impl PanelUi {
     }
 
     /// The handle and what it is on, for the status bar.
-    fn aim_text(&self, ctx: &egui::Context, e: &Enclosure, face: Face, aim: &Aim) -> String {
+    fn aim_text(&self, ctx: &egui::Context, e: &Enclosure, face: Face, aim: &Aim, group: bool) -> String {
         match &aim.caught {
             Some(c) => tr_fmt!("{} on {}: {}", handle_title(&aim.handle), support_title(e, face, c.support), point_title(&c.receiver)),
+            None if group => tr_fmt!("Handle of the assembly: {}", handle_title(&aim.handle)),
             None => tr_fmt!("Handle: {} · {}: next handle", handle_title(&aim.handle), crate::shortcuts::get(ctx).text(Action::NextHandle.id())),
         }
     }
@@ -453,15 +479,22 @@ impl PanelUi {
         let e = &prj.layout.enclosures[ei];
         let dragged = || {
             let drag = self.drag.as_ref()?;
-            Some((e.item(drag.held.as_ref()?.0)?, drag.aim.as_ref()?))
+            Some((drag.held_item(e, &prj.parts)?, drag.aim.as_ref()?))
         };
-        let (item, aim) = hung.map(|h| (&h.item, &h.aim)).or_else(dragged)?;
-        draw(painter, aim, handle_at(item, &prj.parts, &aim.handle)?, &|q| Some(to_screen(p(q[0], q[1]))));
-        Some(self.aim_text(painter.ctx(), e, self.face, aim))
+        if hung.is_none() && self.drag.is_none() {
+            // The handle of the group selected, while nothing is moved.
+            let (_, item, handle) = super::group_ui::taken(e, &prj.parts, &self.selection).filter(|t| t.1.face == self.face)?;
+            let at = handle_at(&item, &prj.parts, &handle)?;
+            draw(painter, &Aim { handle, points: Vec::new(), caught: None }, at, &|q| Some(to_screen(p(q[0], q[1]))));
+            return None;
+        }
+        let (item, aim) = hung.map(|h| (h.item.clone(), &h.aim)).or_else(dragged)?;
+        draw(painter, aim, handle_at(&item, &prj.parts, &aim.handle)?, &|q| Some(to_screen(p(q[0], q[1]))));
+        Some(self.aim_text(painter.ctx(), e, self.face, aim, hung.is_none() && self.drag.as_ref().is_some_and(|d| d.group.is_some())))
     }
 
     /// Whether what is on a face is drawn where it is: not on an open door or a frame swung out.
-    fn in_place_3d(&self, e: &Enclosure, face: Face) -> bool {
+    pub(super) fn in_place_3d(&self, e: &Enclosure, face: Face) -> bool {
         match face {
             Face::Door => self.door_angle.abs() < 1e-3,
             f => self.frame_angle.abs() < 1e-3 || panel::plane_of(e, f).is_none_or(|pl| pl.kind != PlaneKind::SwingFrame),
@@ -485,7 +518,8 @@ impl PanelUi {
         // Items on another face than the one taken stay.
         let ids: BTreeSet<u64> = self.selection.iter().copied().filter(|id| e.item(*id).is_some_and(|i| i.face == item.face)).collect();
         let held = if self.selection.len() == 1 { self.held(e, &prj.parts, item.id) } else { None };
-        self.drag_3d = Some(Drag3d { drag: MoveDrag { before: manual::Before::of(prj, ei), ..MoveDrag::of_items(e, start, &with_rail_devices(e, ids), held) }, z });
+        let group = super::group_ui::taken(e, &prj.parts, &self.selection);
+        self.drag_3d = Some(Drag3d { drag: MoveDrag { before: manual::Before::of(prj, ei), group, ..MoveDrag::of_items(e, start, &with_rail_devices(e, ids), held) }, z });
     }
 
     /// The item dragged in the 3D view: shown see-through where it goes, written when the
@@ -513,7 +547,7 @@ impl PanelUi {
             d.drag.place(e, &project.parts, raw, scale);
             ui.ctx().request_repaint();
             let failed = d.drag.finish(e, &project.parts).err();
-            go_along(prj, an, &d.drag);
+            go_along(prj, an, d.drag.before.as_ref());
             return failed;
         }
         let mut there = e.clone();
@@ -524,9 +558,9 @@ impl PanelUi {
         for item in d.drag.ids().into_iter().filter_map(|id| there.item(id)) {
             draw_ghost(painter, prj, ei, item, &seen.pose, seen.screen);
         }
-        let text = aim.zip(d.drag.held.as_ref().and_then(|(id, _)| there.item(*id))).and_then(|(aim, item)| {
-            draw(painter, &aim, handle_at(item, &prj.parts, &aim.handle)?, &|q| seen.view(e, face, q).map(|s| s.0));
-            Some(self.aim_text(ui.ctx(), e, face, &aim))
+        let text = aim.zip(d.drag.held_item(&there, &prj.parts)).and_then(|(aim, item)| {
+            draw(painter, &aim, handle_at(&item, &prj.parts, &aim.handle)?, &|q| seen.view(e, face, q).map(|s| s.0));
+            Some(self.aim_text(ui.ctx(), e, face, &aim, d.drag.group.is_some()))
         });
         self.drag_3d = Some(d);
         text
@@ -557,7 +591,7 @@ impl PanelUi {
         }
         draw_ghost(painter, prj, ei, &hung.item, &seen.pose, seen.screen);
         draw(painter, &hung.aim, handle_at(&hung.item, &prj.parts, &hung.aim.handle)?, &|q| seen.view(e, face, q).map(|s| s.0));
-        Some(format!("{tag} · {} · {}", e.face_title(face), self.aim_text(ui.ctx(), e, face, &hung.aim)))
+        Some(format!("{tag} · {} · {}", e.face_title(face), self.aim_text(ui.ctx(), e, face, &hung.aim, false)))
     }
 
     /// The rows of the item's handle and mounting point in its properties; what the user asked

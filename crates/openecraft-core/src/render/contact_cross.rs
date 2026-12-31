@@ -20,13 +20,15 @@ pub(super) struct Cross<'a> {
     columns: Vec<Column<'a>>,
     width: f32,
     pitch: f32,
+    /// Length the vertical lines below the horizontal one have at least.
+    depth: f32,
 }
 
 impl<'a> Cross<'a> {
     /// Main contacts (only if there are any), normally open and normally closed contacts;
     /// a changeover contact is listed in both of the last two. Reserve contacts have no
     /// cross reference and are left out.
-    pub(super) fn of(rows: &'a [ContactRow], size: f32) -> Cross<'a> {
+    pub(super) fn of(rows: &'a [ContactRow], o: &ContactImageOptions, size: f32) -> Cross<'a> {
         let placed = || rows.iter().filter(|r| r.reference.is_some());
         let column = |kind: ContactKind, of: &dyn Fn(ContactKind) -> bool| Column { kind, rows: placed().filter(|r| of(r.kind.base())).collect() };
         let main = column(ContactKind::MainNo, &|k| k == ContactKind::MainNo);
@@ -35,7 +37,8 @@ impl<'a> Cross<'a> {
         let columns = if main.rows.is_empty() { vec![no, nc] } else { vec![main, no, nc] };
         let scale = (size / SMALL_SIZE).max(1.0);
         let widest = placed().filter_map(|r| r.reference.as_ref()).map(|(t, ..)| text_width(t, size)).fold(0.0, f32::max);
-        Cross { columns, width: (widest + 1.5 * scale).max(MIN_COLUMN), pitch: CONTACT_ROW * scale }
+        let width = (widest + 1.5 * scale).max(MIN_COLUMN).max(o.table_width / columns.len() as f32);
+        Cross { columns, width, pitch: CONTACT_ROW * scale, depth: o.table_height - HEAD }
     }
 
     /// The columns left of the vertical line through the origin (between the normally
@@ -46,7 +49,7 @@ impl<'a> Cross<'a> {
 
     /// Length of the vertical lines below the horizontal one.
     fn depth(&self) -> f32 {
-        self.pitch * self.columns.iter().map(|c| c.rows.len()).max().unwrap_or(0).max(1) as f32
+        (self.pitch * self.columns.iter().map(|c| c.rows.len()).max().unwrap_or(0).max(1) as f32).max(self.depth)
     }
 
     /// Middle of the column `i` at the height of the horizontal line.
@@ -64,11 +67,11 @@ impl<'a> Cross<'a> {
 /// symbol, right of its connection points so that it stays clear of its conductors; below
 /// the middle of a turned one; at the bottom of the page in the column of the symbol,
 /// with the line between normally open and normally closed contacts below its middle.
-pub(super) fn origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &SymbolInst, rows: &[ContactRow]) -> P {
-    let cross = Cross::of(rows, SMALL_SIZE);
+pub(super) fn origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &SymbolInst, rows: &[ContactRow], o: &ContactImageOptions) -> P {
+    let cross = Cross::of(rows, o, SMALL_SIZE);
     let bounds = s.bounds(def);
     match s.contact_image_place.unwrap_or(prj.xref.contact_image_place) {
-        ContactImagePlace::Symbol => {
+        ContactImagePlace::Symbol | ContactImagePlace::None => {
             let x = if s.rot.is_multiple_of(2) { pins_right(def, s) + 1.5 + cross.left() } else { bounds.center().x };
             p(x, bounds.max.y + 1.5 + HEAD)
         }
@@ -79,11 +82,10 @@ pub(super) fn origin(prj: &Project, page_i: usize, def: &SymbolDef, s: &SymbolIn
     }
 }
 
-/// Draws the cross with its origin at `o` (shifted by the arrangement entry `at` already)
-/// at text size `size`.
-#[allow(clippy::too_many_arguments)]
-pub(super) fn draw(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&ArrangedText>, o: P, rows: &[ContactRow], size: f32, ink: Ink) {
-    let cross = Cross::of(rows, size);
+/// Draws the cross in the settings of its arrangement entry `at`.
+pub(super) fn draw(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&ArrangedText>, image: &ContactImage, ink: Ink) {
+    let (o, size) = (image.origin + image.shift, image.size);
+    let cross = Cross::of(&image.rows, &image.style.options, size);
     let layer = at.map(|a| a.text.layer.as_str()).filter(|l| !l.is_empty());
     let line_ink = if ink == Ink::Text { Ink::Line } else { ink };
     let w = 0.18;
@@ -95,19 +97,15 @@ pub(super) fn draw(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&Ar
         d.line(p(x, o.y - HEAD * 0.8), p(x, o.y + depth), w, line_ink, false);
     }
     for (i, column) in cross.columns.iter().enumerate() {
-        mirror_glyph(d, cross.column_at(o, i) + p(0.0, -1.8), column.kind, line_ink);
+        contact_rows::mirror_glyph(d, cross.column_at(o, i) + p(0.0, -1.8), column.kind, false, line_ink);
     }
     d.layer(None);
     for (i, column) in cross.columns.iter().enumerate() {
         let c = cross.column_at(o, i);
         for (j, row) in column.rows.iter().enumerate() {
-            let Some((r, page, id)) = &row.reference else { continue };
+            let Some(reference) = &row.reference else { continue };
             let q = c + p(0.0, cross.pitch * (j as f32 + 0.6));
-            arranged_text(d, prj, export, at, q, r, size, Anchor::Center, VAnchor::Middle, Ink::CrossRef);
-            d.layer(layer);
-            d.link_symbol(*id);
-            link_text(d, q, r, size, Anchor::Center, *page);
-            d.layer(None);
+            contact_rows::draw_reference(d, prj, export, contact_rows::underlined(at, row, &image.style.options).as_ref(), q, reference, size, Anchor::Center);
         }
     }
 }

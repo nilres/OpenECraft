@@ -3,15 +3,16 @@
 //! (`symbol_editor::attrs`, `drawing_ui::attrs`).
 
 use super::drawing_ui::{anchor_title, arrow_title, dim_title, junction_preview, line_type_title, paint_button, side_title, valign_title};
-use super::potentials_ui::{class_values, color_field};
+use super::potentials_ui::{class_values, color_field, cross_section_field, line_layer_menu};
 use super::symbol_editor::{field_kind_edit, picture_source_edit, point_edit};
+use openecraft_core::conndef;
 use openecraft_core::fluid::PortKind;
 use openecraft_core::geom::P;
 use openecraft_core::graphics::{self, LineTypeDef};
 use openecraft_core::model::arrangement::PropLanguages;
 use openecraft_core::model::{DimKind, Junction, JunctionKind, LineEnd, TeeDir, VAnchor};
 use openecraft_core::netlist::junctions;
-use openecraft_core::potentials::{Palette, Source, WireProps};
+use openecraft_core::potentials::{Palette, Source, WireData, WireProps};
 use openecraft_core::render;
 use openecraft_core::symbols::{Anchor, BlockAlign, Dash, FieldKind, LabelSide, PictureSource};
 use openecraft_core::translation::Suggestion;
@@ -95,6 +96,13 @@ pub enum Attr {
     CrossSection(String),
     WireType(String),
     Class(String),
+    /// The part number of a wire.
+    WirePart(String),
+    /// The length of a connection in metres; 0: not set.
+    WireLength(f32),
+    /// The layer whose line type and weight a connection is drawn with; empty: none.
+    LineLayer(String),
+    Description(String),
     DimDirection(DimKind),
     Scale(f32),
     Decimals(u8),
@@ -219,6 +227,8 @@ pub struct PageEnv<'a> {
     pub prj: &'a crate::session::Prj,
     /// What the first wire gets where it has no value of its own.
     pub auto: WireProps,
+    /// The same for its wire type and its part.
+    pub data: WireData,
     /// Why the function text cannot be changed now.
     pub held: Option<String>,
     /// The line of a dictionary taken for the function text.
@@ -288,6 +298,7 @@ impl Section {
             Attr::Internal(_) | Attr::Directions(_) | Attr::Side(_) | Attr::Port(_) => Section::Connection,
             Attr::Direction(_) | Attr::Routing(_) | Attr::Dot(_) => Section::Connection,
             Attr::WireColor(_) | Attr::CrossSection(_) | Attr::WireType(_) | Attr::Class(_) => Section::Connection,
+            Attr::WirePart(_) | Attr::WireLength(_) | Attr::LineLayer(_) | Attr::Description(_) => Section::Connection,
             Attr::FunctionText(_) | Attr::Languages(_) => Section::Text,
             Attr::Mirror(_) | Attr::DimDirection(_) | Attr::Scale(_) | Attr::Decimals(_) | Attr::Unit(_) | Attr::DimText(_) | Attr::Distance(_) => Section::Geometry,
         }
@@ -568,6 +579,10 @@ fn row_name(attr: &Attr, env: &Env<'_>) -> &'static str {
         Attr::CrossSection(_) => tr("Cross-section"),
         Attr::WireType(_) => tr("Wire type"),
         Attr::Class(_) => tr("Connection class"),
+        Attr::WirePart(_) => tr("Part"),
+        Attr::WireLength(_) => tr("Length"),
+        Attr::LineLayer(_) => tr("Layer"),
+        Attr::Description(_) => tr("Description"),
         Attr::DimDirection(_) => tr("Direction"),
         Attr::Scale(_) => tr("Scale"),
         Attr::Decimals(_) => tr("Decimals"),
@@ -585,10 +600,10 @@ fn value(ui: &mut egui::Ui, attr: &mut Attr, varies: bool, dir: Option<TeeDir>, 
         Attr::StartAngle(v) | Attr::EndAngle(v) => number(ui, v, varies, 0.0..=360.0, |d| d.speed(1.0).suffix(" °")),
         Attr::Radius(r) if env.page.is_some() => number(ui, r, varies, 0.01..=1_000_000.0, |d| d.speed(0.1).suffix(" mm")),
         Attr::Radius(r) => number(ui, r, varies, 0.1..=100.0, |d| d.speed(0.1)),
-        Attr::Text(text) | Attr::WireType(text) => typed(ui, text, varies, "", 160.0).changed(),
+        Attr::Text(text) | Attr::Description(text) => typed(ui, text, varies, "", 160.0).changed(),
         Attr::Unit(unit) => typed(ui, unit, varies, "mm", 60.0).changed(),
         Attr::DimText(text) => typed(ui, text, varies, tr("Measured"), 120.0).on_hover_text(tr("Shown instead of the measured value")).changed(),
-        Attr::FunctionText(_) | Attr::WireColor(_) | Attr::CrossSection(_) | Attr::Class(_) => wire_value(ui, attr, varies, env),
+        Attr::FunctionText(_) | Attr::WireColor(_) | Attr::CrossSection(_) | Attr::WireType(_) | Attr::WirePart(_) | Attr::WireLength(_) | Attr::Class(_) | Attr::LineLayer(_) => wire_value(ui, attr, varies, env),
         Attr::DimDirection(kind) => choice(ui, "dimkind", kind, varies, [DimKind::Aligned, DimKind::Horizontal, DimKind::Vertical], |k| dim_title(*k).to_string()),
         Attr::Scale(scale) => {
             let part = ui.scope(|ui| number(ui, scale, varies, 0.001..=10000.0, |d| d.speed(0.1).prefix("× ")));
@@ -793,13 +808,37 @@ fn wire_value(ui: &mut egui::Ui, attr: &mut Attr, varies: bool, env: &Env<'_>) -
         }
         Attr::CrossSection(section) => {
             let Some(page) = &env.page else { return false };
-            let hint = automatic(&page.auto.cross_section, &page.auto.cross_section_source, tr("e.g. 1.5 mm²"), varies);
-            let field = typed(ui, section, varies, &hint, 120.0);
-            let chosen = field.changed();
-            if section.is_empty() {
-                field.on_hover_text(hint);
+            if varies {
+                section.clear();
             }
-            chosen
+            ui.horizontal(|ui| {
+                let hint = automatic(&page.auto.cross_section, &page.auto.cross_section_source, tr("e.g. 1.5 mm²"), varies);
+                cross_section_field(ui, page.prj, "wire", section, &hint, 100.0);
+                let undo = ui.add_enabled_ui(varies || !section.is_empty(), |ui| icons::button(ui, Icon::Undo, tr("Automatic (from the potential definition)"))).inner.clicked();
+                if undo {
+                    section.clear();
+                }
+                undo || !section.is_empty()
+            })
+            .inner
+                && varies
+        }
+        Attr::WireType(text) => {
+            let hint = env.page.as_ref().map(|page| automatic(&page.data.wire_type, &page.data.wire_type_source, "", varies)).unwrap_or_default();
+            typed(ui, text, varies, &hint, 160.0).changed()
+        }
+        Attr::WirePart(text) => {
+            let hint = env.page.as_ref().map(|page| automatic(&page.data.part, &page.data.part_source, "", varies)).unwrap_or_default();
+            typed(ui, text, varies, &hint, 160.0).on_hover_text(tr("Part number of the wire")).changed()
+        }
+        Attr::WireLength(length) => {
+            let part = ui.scope(|ui| number(ui, length, varies, 0.0..=conndef::MAX_LENGTH, |d| d.speed(0.1).max_decimals(3).suffix(" m")));
+            part.response.on_hover_text(tr("Length of the connection in metres (0: not set)"));
+            part.inner
+        }
+        Attr::LineLayer(layer) => {
+            let Some(page) = &env.page else { return false };
+            line_layer_menu(ui, "line_layer", layer, page.prj, varies)
         }
         Attr::Class(class) => {
             let classes = env.page.as_ref().map_or(&[][..], |page| &page.prj.connection_classes);

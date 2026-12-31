@@ -761,7 +761,7 @@ impl Rights {
     /// Why the change from `before` to `after` is not allowed: a page needs [`ProjectRight::EditPages`], everything
     /// else [`ProjectRight::EditProject`]; review records and inspection results need one of them or
     /// [`ProjectRight::Review`], as on the project server. A revision started, released, renamed or removed, the
-    /// revision marking (style, since, marker), the approval workflow and the protection need
+    /// revision marking (style, since, marker, draft watermark), the revision data of a page, the approval workflow and the protection need
     /// [`FunctionRight::Release`], whatever did it (an open gesture too); a checkpoint is none. Coded as
     /// [`ErrorKind::Refused`].
     pub fn refused(&self, before: &Project, after: &Project) -> Option<String> {
@@ -771,9 +771,14 @@ impl Rights {
         }
         let marking = |a: &Project, b: &Project| {
             let (a, b) = (&a.revision_marking, &b.revision_marking);
-            a.style != b.style || a.since != b.since || a.marker != b.marker
+            a.style != b.style || a.since != b.since || a.marker != b.marker || a.drafts != b.drafts || a.deleted != b.deleted
         };
-        let released = || !revisions(before).eq(revisions(after)) || marking(before, after) || before.workflow != after.workflow || before.protection != after.protection;
+        // The revision data of a page that was there: completing it is part of the release (roadmap F19.3).
+        let completed = || {
+            let was: BTreeMap<u64, &Page> = before.pages.iter().map(|p| (p.id, p)).collect();
+            after.pages.iter().any(|p| was.get(&p.id).is_some_and(|w| w.revision_data != p.revision_data))
+        };
+        let released = || !revisions(before).eq(revisions(after)) || marking(before, after) || completed() || before.workflow != after.workflow || before.protection != after.protection;
         if !self.may_function(FunctionRight::Release) && released() {
             return Some(refusal(FunctionRight::Release.title()));
         }
@@ -1179,6 +1184,7 @@ fn data_clone(prj: &Project) -> Project {
 
 /// Sets the project-wide data of `out` to that of `src` (all but pages, review and
 /// `next_id`).
+#[allow(clippy::too_many_lines)]
 fn with_data(out: &mut Project, src: &Project) {
     let Project {
         info,
@@ -1220,8 +1226,15 @@ fn with_data(out: &mut Project, src: &Project) {
         scripts,
         numbering_schemes,
         comparison_schemes,
+        panel_label_schemes,
+        address_schemes,
+        member_numberings,
+        plc_numbering_schemes,
+        macro_update_schemes,
         collected_files,
         component_classes,
+        bill_numbers,
+        monitored_parts,
         record_kinds,
         records,
         layers,
@@ -1300,8 +1313,15 @@ fn with_data(out: &mut Project, src: &Project) {
     out.scripts = scripts.clone();
     out.numbering_schemes = numbering_schemes.clone();
     out.comparison_schemes = comparison_schemes.clone();
+    out.panel_label_schemes = panel_label_schemes.clone();
+    out.address_schemes = address_schemes.clone();
+    out.member_numberings = member_numberings.clone();
+    out.plc_numbering_schemes = plc_numbering_schemes.clone();
+    out.macro_update_schemes = macro_update_schemes.clone();
     out.collected_files = collected_files.clone();
     out.component_classes = component_classes.clone();
+    out.bill_numbers = bill_numbers.clone();
+    out.monitored_parts = monitored_parts.clone();
     out.record_kinds = record_kinds.clone();
     out.records = records.clone();
     out.layers = layers.clone();
@@ -1378,8 +1398,13 @@ fn same_data(a: &Project, b: &Project) -> bool {
         scripts,
         numbering_schemes,
         comparison_schemes,
+        panel_label_schemes,
+        address_schemes,
+        member_numberings, plc_numbering_schemes, macro_update_schemes,
         collected_files,
         component_classes,
+        bill_numbers,
+        monitored_parts,
         record_kinds,
         records,
         layers,
@@ -1450,17 +1475,16 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *fluid == b.fluid
         && *pct_loops == b.pct_loops
         && *languages == b.languages
-        && *wiring_marks == b.wiring_marks
+        && *wiring_marks == b.wiring_marks && *mounting_marks == b.mounting_marks
         && structures.same_content(&b.structures)
         && *page_templates == b.page_templates
         && *page_types == b.page_types
         && *scripts == b.scripts
-        && *numbering_schemes == b.numbering_schemes
-        && *comparison_schemes == b.comparison_schemes
-        && *collected_files == b.collected_files
-        && *component_classes == b.component_classes
-        && *record_kinds == b.record_kinds
-        && *records == b.records
+        && (numbering_schemes, comparison_schemes) == (&b.numbering_schemes, &b.comparison_schemes)
+        && (panel_label_schemes, address_schemes, member_numberings, plc_numbering_schemes, macro_update_schemes) == (&b.panel_label_schemes, &b.address_schemes, &b.member_numberings, &b.plc_numbering_schemes, &b.macro_update_schemes)
+        && (collected_files, component_classes) == (&b.collected_files, &b.component_classes)
+        && (bill_numbers, monitored_parts) == (&b.bill_numbers, &b.monitored_parts)
+        && (record_kinds, records) == (&b.record_kinds, &b.records)
         && *layers == b.layers
         && *line_types == b.line_types
         && *default_layers == b.default_layers
@@ -1479,11 +1503,9 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *extra == b.extra
         && *standards == b.standards
         && *check_settings == b.check_settings
-        && *revision_marking == b.revision_marking
-        && *protection == b.protection
+        && *revision_marking == b.revision_marking && *protection == b.protection
         && *simulation == b.simulation
         && *xref == b.xref
-        && *mounting_marks == b.mounting_marks
         && *preplanning == b.preplanning
 }
 

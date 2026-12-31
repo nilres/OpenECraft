@@ -4,7 +4,7 @@ Regletas de bornes con bornes de varios niveles y accesorios, conectores, tarjet
 
 Un borne nuevo se añade con el número siguiente a la regleta del último borne colocado o seleccionado; sin él comienza con el número 1 una regleta nueva con el siguiente identificador libre (`-X2` cuando existe `-X1`), nombrada según el formato de los identificadores de dispositivo del proyecto.
 
-Con una **dirección de búsqueda** (Izquierda, Derecha, Arriba o Abajo), un borne nuevo se añade en cambio a la regleta del borne más cercano en esa dirección desde donde se coloca, y un contacto u otra función sin identificador propio toma el identificador del dispositivo más cercano con su letra; si no hay ninguno en esa dirección comienza una regleta o un dispositivo nuevo, y mientras cuelga del cursor muestra el identificador que tomará o `-X?`. El proyecto la fija con el ajuste *Dirección de búsqueda de la adopción de regleta y identificador* (`set_setting search_direction Left`, también en el nivel de la empresa, del puesto de trabajo o del usuario), una página la sustituye con la propiedad del mismo nombre (`set_properties` con `page.search_direction`; vacía: como el proyecto). Sin dirección de búsqueda, los bornes y los contactos se añaden como antes a la última regleta o dispositivo colocado.
+Con una **dirección de búsqueda** (Izquierda, Derecha, Arriba o Abajo), un borne nuevo se añade en cambio a la regleta del borne más cercano en esa dirección desde donde se coloca, y un contacto u otra función sin identificador propio toma el identificador del dispositivo más cercano con su letra; si no hay ninguno en esa dirección comienza una regleta o un dispositivo nuevo, y mientras cuelga del cursor muestra el identificador que tomará o `-X?`. El proyecto la fija con el ajuste *Dirección de búsqueda de la adopción de regleta y identificador* (`set_setting search_direction Left`, también en el nivel de la empresa, del puesto de trabajo o del usuario), una página la sustituye con la propiedad del mismo nombre (`set_properties` con `page.search_direction`; vacía: como el proyecto). Sin dirección de búsqueda, los bornes y los contactos se añaden como antes a la última regleta o dispositivo colocado. Un identificador adoptado se determina de nuevo al mover la función: soltado en la fila de otra regleta, un borne se une a ella, con el siguiente número libre si el suyo está ocupado. Un identificador escrito es propio y se conserva; *Adoptar identificador* en las propiedades (`adopt_device_tag`) vuelve al adoptado. Los bornes de bloques de varios niveles conservan su regleta. En una caja de dispositivo una función adopta solo de las funciones de la misma caja; si no, el identificador de la caja. La propiedad *Dirección de búsqueda de la adopción del identificador* (`function.tag_search_direction`) hace que una función busque a través de la dirección de su página (*Alternativa*: arriba en lugar de izquierda, abajo en lugar de derecha) o tome su identificador *Solo de cajas*. Mayús pulsada al final de un movimiento (*Atajos de teclado…*; `keep_tags` de `move_items`) deja los identificadores como están. La comprobación *Identificadores adoptados* (`tag_adoption`) nombra las funciones sin vecino y aquellas cuyo vecino tiene ahora otro identificador.
 
 ## Editor de regletas de bornes
 
@@ -76,8 +76,8 @@ donde hay un puente**: los bornes en un puente (que no sea de cable), en una bar
 carril de montaje ya están unidos; una línea entre dos de ellos figura por eso en la lista
 de conexiones como ese puente y no se cablea, corta ni marca, y una cadena de dispositivos
 no recibe un segundo cable hacia ellos; un conductor de cable sigue siendo un conductor. Un cable entre dos bornas de una misma regleta (un puente de cable, o una línea sin puente) se cablea: figura con su longitud en la lista de control del cableado, como unión dentro de la regleta que no se tiende por los canales. Comandos:
-`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `renumber_strip`, `renumber_jumpers`.
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
+`move_terminal`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `optimize_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `set_terminals_open`, `swap_terminal_sides`, `terminal_sides_by_location`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Artículo de un borne**: un borne puede tener un artículo propio en lugar del de la regleta. En la pestaña *Artículos* de un borne, *Se aplica a* indica si un artículo elegido es para este borne, los bornes seleccionados o la regleta completa, y *Volver al artículo de la regleta* quita al borne su artículo propio; varios bornes seleccionados muestran la misma ficha. Los demás bornes conservan su artículo; solo los bornes sin ningún artículo toman el primero que recibe la regleta, lo que indica un mensaje. Comando: `set_terminal_part`, con `terminals`, `ids` o `whole_strip`, y `part` (sin él: de nuevo el artículo de la regleta).
 
@@ -118,6 +118,48 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Numeración según una regla** (ventana de regletas y ventana de conectores, *Numerar según una regla…*; `number_terminals`, `number_plug_pins`): valor inicial, paso, prefijo y sufijo, el orden (en el orden mostrado, página por página, nivel por nivel, por cables externos y sus hilos) y qué ocurre con las designaciones con letras: se conservan, mantienen sus letras con un número nuevo o ceden su lugar al número. Un número por bloque convierte los niveles `3`, `4+`, `5-` en `1`, `1+`, `1-`. Los bornes N y PE pueden conservarse, con o sin un número omitido para ellos. Se pueden numerar solo las filas marcadas, o solo las designaciones con un `?` en lugar de un número; los números de todas las demás se omiten. La ventana muestra cada cambio antes de hacerlo. Los puentes y los bloques se quedan en sus bornes, todo conserva su lugar salvo que se elija ordenar, y los pines de un conector complementario acoplado los siguen, de modo que siguen encajando.
+
+**Designaciones de los artículos** (*Designaciones de los artículos*; `by_part` de los comandos) da a las bornas las designaciones que nombran las plantillas de función de su artículo (artículo, *Funciones*, columna *Borne*): en un área las plantillas de su artículo, si no las del primer artículo de borna de la regleta que nombre alguna, una tras otra en el orden de la regleta. Los pines de un conector toman las designaciones de conexión de las funciones de pin de sus carcasas. Una borna sin plantilla con nombre queda como está; si dos áreas dieran la misma designación, la numeración se rechaza y se pueden marcar las filas de un área. La importación de artículos de EPLAN trae las designaciones.
+
+**Una lista de designaciones** (*Designaciones de una lista*, una por línea, por ejemplo pegada de la columna de una hoja de cálculo; `designations` de los comandos) da las designaciones mismas en lugar de números, como `U1`, `V1`, `W1`, `PE`: la primera va a la primera borna o pin que se numera, en el orden elegido, sea lo que fuere lo que hubiera; las que siguen a la última quedan como están. Una lista con una designación dos veces, o con la de una borna o un pin que no se numera, se rechaza. Un esquema también puede guardar una lista.
+
+Una regla que se volverá a usar se guarda como **esquema de numeración**, un elemento de biblioteca con nombre: *Guardar esquema* en la tarjeta, *Esquema* toma uno (`set_member_numbering`, `list_member_numberings`; `number_terminals` y `number_plug_pins` con `scheme`, los demás parámetros indicados cambian su regla). Sirve para regletas y conectores, una norma del proyecto puede aportarlo, y guardar o quitar un esquema no vuelve a numerar nada.
+
+**Mover y ordenar** (ventana de regletas y ventana de conectores): las flechas de una fila marcada mueven todas las filas marcadas un lugar, con los huecos entre ellas; *Filas marcadas al principio* y *Filas marcadas al final* las juntan (`move_terminals`, `move_plug_pins`). *Ordenar* ordena una vez la regleta o el conector por designación, por número, alfanuméricamente, página por página, por los cables externos y sus hilos o por puentes, de modo que los bornes de un puente quedan uno junto a otro (`sort_strip`, `sort_plug_pins`). Los niveles de un bloque permanecen juntos, un movimiento es un solo paso de deshacer y no se renumera nada.
+
+**Unir y separar niveles** (ventana de regletas, *Niveles* para las filas marcadas): los bornes marcados pasan a ser los niveles de un bloque, o de bloques de dos, tres o cuatro niveles; ocho bornes de tres en tres dan dos bornes de tres niveles y dos individuales. El primer borne está abajo, o arriba con *Primer borne en el nivel superior*. Un bloque se une con todos sus niveles, *Separar en bornes individuales* los vuelve a poner uno junto a otro; las designaciones y los puentes se conservan. Los niveles que comparten una designación se numeran antes de separarlos. Comandos: `join_terminals`, `split_terminals`.
+
+**Puentes a partir del dibujo** (ventana de regletas, *Líneas dibujadas entre bornes*): una línea dibujada entre dos bornes de una regleta que están uno junto a otro en un mismo nivel y tienen el mismo artículo pasa a ser un puente de montura, un puente enchufable o una pletina con *Convertir las líneas en puentes* (`jumpers_from_drawing`). La ventana nombra cada línea que sigue siendo un hilo y por qué: otros bornes o una tapa final entre los dos, niveles diferentes, artículos diferentes o un borne que no admite este tipo de puente. Las líneas se quedan en el dibujo y se listan entonces como ese puente.
+
+**Tipo de un borne** (propiedad *Tipo de borne*: paso, seccionamiento, fusible, conmutación, diodo, PE, N …): la ventana de regletas lo tiene en la
+columna *Tipo*, el plano de bornes en *Tipo de borne* cuando el formulario de informe la nombra, las definiciones de informe sobre bornes como `type` y
+`get_strip` como `type`. Si no se ha introducido ninguno, viene del símbolo (bornes PE, N, de seccionamiento y con fusible), si no de los datos técnicos
+`Terminal type` del artículo, y si no es un borne de paso. La comprobación de la regleta nombra también un borne cuyos puntos están unidos por dentro
+pero tienen tipos de potencial distintos (atributo `potential_type` de los puntos).
+
+**Bornes dibujados en partes** (menú contextual de un borne, *Colocar en otra representación*, luego un clic en una página de esquema; `place_function`): el nuevo símbolo es una parte del mismo borne. Se cablea donde está y queda unido al potencial del borne; así un potencial está disponible en cada página sin puntos de interrupción. La regleta, los informes y la lista de materiales tienen un solo borne, con los equipos conectados en todas sus partes; la designación es la del borne, y una parte nueva muestra los siguientes puntos de conexión libres del artículo (plantilla de función, *Designaciones de conexión*); se pueden cambiar en las propiedades. La comprobación de la regleta nombra un punto de conexión dibujado dos veces y uno que el artículo no tiene. Las referencias cruzadas llevan del borne a sus partes y de vuelta. Un borne abierto separa sus partes como sus propios lados, y cada parte se dibuja abierta. La herramienta se queda para la parte siguiente mientras el artículo tenga puntos de conexión sin dibujar; `distribute_terminal` los dibuja todos en fila, o un número dado de partes. Si se borra el borne, una parte ocupa su lugar. `get_strip` nombra las partes (`pieces`) de cada borne.
+
+**Optimizar partes** (ventana de la regleta, *Optimizar partes…*; `optimize_terminals`) reúne las representaciones de una regleta conectadas entre sí en bornes completos: hasta que estén conectados tantos puntos de conexión como tiene el artículo. Estos puntos reciben las designaciones del artículo. Vale para las filas marcadas, también para bornes dibujados una sola vez, o para todos los de la regleta dibujados en partes. Los bornes normales, N, PE y de pantalla pueden recibir un artículo cada uno; sin él conservan el suyo. Con *Conservar las designaciones de los bornes* solo se reúnen bornes de una misma designación y ninguno se divide; sin ello todos se reúnen de nuevo y se numeran: ocho representaciones conectadas y un artículo con tres puntos dan los bornes 1, 2 y 3. Ningún potencial se separa: donde un borne pasa a ser varios, reciben un puente. Los bornes conectados se colocan juntos en la regleta, los bornes PE solo si se pide. Los niveles de un borne de varios niveles, los bornes abiertos, los colocados solos en el diseño del armario y los de páginas liberadas quedan como están y se nombran con el motivo. Los bornes conectados a canales distintos de funciones de seguridad, o uno a un canal y otro a ninguno, nunca se reúnen, ni uno abierto con uno cerrado. El diálogo enumera lo que va a cambiar antes de hacerlo, `dry_run` lo hace para el comando. Las redes de antes y después se comparan: una ejecución tras la que un potencial quedaría separado o dos conectados se rechaza y no cambia nada. Las páginas liberadas y los órdenes de cableado puestos a mano se conservan.
+
+**Bornes principales y zonas** (ventana de regletas, *Convertir en bornes principales* para las filas marcadas; `set_main_terminals`): un borne principal empieza una zona de la regleta que llega hasta el siguiente borne principal, un aparato en el carril que puede tener su propio artículo (*Regleta en el carril*, la lista de zonas; `set_area_part`). El artículo cuenta una vez en la lista de materiales, y los bornes de la zona llenan sus plantillas de función en el orden de la regleta: una por función de borne, o una por nivel de un artículo con una sola. Un borne más allá de la última plantilla no tiene artículo, lo nombra la comprobación y nunca toma una de la zona siguiente; `get_strip` lista las zonas con lo que queda libre. *Elegir un artículo…* en la lista de zonas abre la selección de artículos con los artículos de borne que se ajustan: una plantilla por borne de la zona con suficientes puntos de conexión, y PE para un borne PE (`list_area_parts`). Con *Adoptar las designaciones de los puntos de conexión* (`designations` de `set_area_part`), los bornes reciben las de las plantillas que ocupan; uno con otro número de puntos conserva las suyas. Lo que está antes del primer borne principal, y una zona sin artículo, tiene los artículos de la regleta. Un bloque está en una sola zona, por eso solo su primer borne puede ser un borne principal. Sin *Usar bornes principales* (`set_strip` con `main_terminals`), la regleta es un solo aparato con sus propios artículos. Con el ajuste de proyecto *Los bornes nuevos son bornes principales* (`project.new_main_terminals`, desactivado por defecto), cada borne colocado o generado empieza su propia zona, como en EPLAN; los unidos en un bloque forman una sola zona.
+
+**Bornes abiertos y cerrados** (ventana de regletas, *Abrir los bornes* / *Cerrar los bornes* para las filas marcadas; `set_terminals_open`): un borne de
+seccionamiento, de conmutación o con fusible puede estar abierto. Sus dos lados son entonces redes separadas: al resaltar un hilo, al seguir una
+conexión por las páginas, en las ventanas de regletas, conectores, PLC y conexiones, las tablas, los pinouts de los conectores y los informes y definiciones de
+informe sobre lo mismo. **Lo que nombra algo se conserva**: los números de hilo, los colores y las secciones, el potencial escrito junto a un hilo en la hoja y las
+variables de una exportación de PLC no cambian. La ventana de potenciales, la simulación, la inspección y los archivos de intercambio ven el borne cerrado. El dibujo lo marca con una cruz, el plano de bornes con *(abierto)* tras el texto de función.
+**Los cálculos lo toman como cerrado**, como en servicio: protección, dimensionado de cables, cargas, cortocircuito, selectividad y los circuitos de
+la instalación. Sus informes nombran los bornes abiertos en una fila propia, y la comprobación del proyecto lista cada uno.
+
+**Dirección de PLC detrás de un borne o pin**: el plano de bornes y el plano de conectores tienen la columna *Dirección de PLC* con las direcciones de los puntos de PLC a los que lleva un borne o pin, también a través de otros bornes, puentes y conectores. La forma de tabla la muestra cuando el formulario de informe la nombra; las definiciones de informe sobre bornes y pines la tienen como `plc_address`. Los potenciales de alimentación no nombran ninguna dirección.
+
+**Accesorios introducidos en una regleta** (ventana de regletas, *Añadir accesorio…*; `add_strip_accessory`, `move_strip_accessory`, `remove_strip_accessory`): un artículo en el carril junto a un borne, p. ej. una placa separadora, una tapa final o un portaetiquetas, después o antes de él, o en un extremo de la regleta. Va con su borne cuando este se mueve, se ordena o se renumera, y queda al final de la regleta cuando el borne se elimina. Está en el carril, en la lista de materiales, en el plano de bornes con una línea propia, en la disposición del armario y en la longitud de la regleta. Junto a una tapa o un soporte final automático del mismo artículo ocupa su lugar, de modo que el artículo está una vez. Se avisa de un puente enchufable o de montura que lo cruzaría. El menú ofrece los artículos del proyecto y del catálogo integrado del grupo *Bornes* que no son bornes.
+
+**Informes de una regleta** (ventana de regletas, *Informes*; `set_strip left_out_of=…`): una regleta se puede dejar fuera del diagrama de bornes, del esquema de conexión de bornes, de la vista general de regletas o de la disposición de bornes, de cada uno por separado. En todo lo demás sigue siendo una regleta: en el carril, en la lista de materiales, en la lista de redes y en las comprobaciones. Los bloques de informe pierden las páginas de una regleta excluida con su próxima generación. Las definiciones de informe propias sobre bornes, regletas y elementos de regleta muestran todas las regletas; el nombre `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) dice si el informe integrado la muestra, también como filtro.
+
+**Hallazgos de una regleta**: la ventana de regletas lista lo que la comprobación del proyecto encontró sobre los bornes de la regleta, entre ello puentes y niveles que no encajan; un clic lleva al borne. Mientras los hallazgos son de un estado anterior, la ventana lo dice, y *Comprobar esta regleta* actualiza los de esta regleta. En la línea de comandos y MCP: `check` con `device` y la identificación de la regleta.
+
 **Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
 los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
 conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de
@@ -129,6 +171,16 @@ distintos, p. ej. tras activar la opción y antes de volver a numerar las conexi
 **Lado externo abajo** (ventana de la regleta, `set_strip external_side=bottom`): el lado superior
 de un borne es el externo en el plano de bornes y en las conexiones de bornes. En una regleta
 dibujada entre los aparatos del armario arriba y el campo abajo es el lado inferior.
+
+**Intercambiar los lados de bornes** (ventana de regletas, *Intercambiar los lados* para las filas
+marcadas; `swap_terminal_sides`): el lado externo y el interno de estos bornes están al revés de lo
+que dice su regleta, p. ej. en un borne cuyo cable de campo llega por el otro lado. El plano de
+bornes, el esquema de conexión de bornes y el orden por cables externos lo siguen, y la ventana
+señala un borne así. Una segunda vez lo deshace; el dibujo no cambia.
+*Lado externo según la ubicación* (`terminal_sides_by_location`) lo hace una vez para toda la regleta: pasa a ser externo el lado cuyos
+aparatos conectados directamente están en otra ubicación que la regleta. La ubicación es la de la identificación, si no la de la
+página. Los bornes en los que las ubicaciones no deciden (ninguna indicada, u otra en ningún lado o en ambos) se quedan como están;
+el comando los lista como `undecided`.
 
 Las **designaciones de los puntos de conexión** de una borna (p. ej. `a` / `b`, `a` … `d` en
 la borna con cuatro puntos de conexión) se introducen en *Propiedades › Puntos de conexión*
@@ -146,7 +198,7 @@ conexiones distintas (números de hilo, cables). Un conector puede acoplarse a u
 `get_plug` nombra el complementario): sus pines de la misma designación se acoplan igual, y la comprobación notifica un
 complementario que no es un conector, ya no existe o no está acoplado de vuelta. Los pines se numeran por conector al
 colocarlos; la ventana de conectores y el informe *esquema de conectores* listan los
-pines en el orden del conector (`move_plug_pin`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
+pines en el orden del conector (`move_plug_pin`, `move_plug_pins`, `number_plug_pins`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
 artículos con funciones `Plug pin` dan el número de pines (los pines no usados se listan
 como reserva). La comprobación notifica los pines colocados dos veces y más pines de los
 que tienen los artículos del conector; la exportación KBL nombra el artículo de carcasa
@@ -242,6 +294,8 @@ pines no usados se arrastran a la página. El botón junto a *Regletas de bornes
 ventana de regletas) crea una regleta sin bornes; **Añadir un borne de reserva** en el
 menú de una regleta añade uno al final, listo para arrastrarlo a la página.
 
+**Bornes según un patrón** (**Generar bornes…** en el menú de una regleta del navegador y en la ventana de regletas; `generate_terminals`): las designaciones del primer borne, separadas por comas y con el nivel inferior primero, y el número de bornes. El primer número de cada designación se incrementa: 1, 1+, 1-, 1PE para cinco bornes da 20 designaciones en cinco bornes de cuatro niveles. Un rango al final dice lo mismo en una línea (`1,1+,1-,1PE,2-5PE`, o `1-10` para diez bornes). Con *Cada designación es un borne propio* quedan uno junto a otro. Una designación con PE es un borne de tierra. El diálogo lista lo que se crea, y se rechaza una designación que la regleta ya tiene. Los bornes están enseguida en su regleta, en el carril, en la lista de materiales y como bornes de reserva en el plano de bornes, pero todavía en ninguna página. El navegador lista cada uno como *sin colocar*: arrastrado a una página o colocado con `place_unplaced_function` sigue siendo el mismo borne en su bloque, y **Eliminar borne** en su menú lo quita. La numeración, el desplazamiento, la ordenación y la unión de los bornes de una regleta incluyen los que aún no están colocados, y la ventana de regletas los lista donde están en el carril; página por página van al final. Los puentes y niveles se ajustan una vez colocado el borne.
+
 *Mostrar como lista* junto a *Conectores* muestra los lados de los pines de todos los conectores en lugar del árbol: el
 campo de arriba los filtra, un clic en un encabezado ordena, *Columnas* elige las columnas y *Elegir vista* toma otra
 vista de la raíz `plug_side`, con su propio filtro, orden y grupos. La lista y la ventana de conectores muestran las
@@ -287,6 +341,18 @@ Elemento existente* la toma sin cambios, y como es `qualified_only`, el programa
 variables con el nombre de la lista, `GVL_IO.Start`. La simulación puede funcionar con el
 propio TwinCAT ([Un PLC externo](simulation.md#un-plc-externo)).
 
+*Importar tabla de símbolos…* toma una lista cambiada en la herramienta de PLC: un archivo
+CSV con encabezado o la tabla de símbolos de STEP 7 (SDF). Una vista previa muestra cada
+punto con sus valores antiguos y nuevos, para marcarlos uno a uno. Las filas encuentran sus
+puntos por la dirección y traen nombres y comentarios, o por el nombre y traen direcciones y
+comentarios, para todas las estaciones o una. Una celda vacía no cambia nada. Un punto que
+falta en la lista aparece como *No está en el archivo* y se queda; una fila sin punto, con una
+dirección que su punto no puede tener o que vale para varios puntos aparece con el motivo.
+Las filas marcadas son un solo paso para deshacer.
+
+Con varias estaciones, cada exportación de PLC pregunta por la estación: la lista tiene entonces
+sus puntos y los de sus estaciones remotas, todos con los nombres de la lista del proyecto entero.
+
 ## Marcado
 
 **Marcado** (*Conexiones › Marcado…*: texto del marcador de hilo, material por tipo con
@@ -304,4 +370,18 @@ separador, el encabezado y una fila por etiqueta impresa, para la exportación C
 texto y Excel; tablas de importación integradas para Phoenix Contact CLIP PROJECT,
 Weidmüller M-Print PRO, Brady, Murrplastik y Partex (puntos de partida – cópielos y
 ajústelos a la versión del programa), los esquemas propios se guardan en el proyecto; el de una norma del proyecto tiene prioridad y se copia para cambiarlo (comandos `marking_schemes`, `set_marking_scheme`, `move_marking_column`,
-exportadores `marking` / `marking_xlsx` con `scheme`).
+exportadores `marking` / `marking_xlsx` con `scheme`). Un esquema también puede mostrar el artículo de lo rotulado – el artículo principal del
+dispositivo, el artículo del borne, del hilo o del cable: `PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`.
+**Archivos de rotulación**: un esquema también puede escribir un archivo con textos propios
+(*Archivo de rotulación* en el panel de rotulación, exportación `labeling`,
+`set_marking_scheme` con `file`): una cabecera, una etiqueta y un pie con marcadores para las
+columnas (`{Text}`, `{Enclosure}`, `{PartNumber}` …), el proyecto (`{project}`, `{date}`), el número de
+etiquetas (`{labels}`) y la página del archivo (`{file.page}`, `{file.pages}`). Las etiquetas
+son los rótulos o las filas de cualquier informe, filtradas y ordenadas por un esquema de
+informe (`{Device tag}`, `{Function text}` …); van una debajo de otra o una junto a otra, en
+páginas con un límite de filas, cada una tantas veces como se quiera (`repeat` de la
+exportación tiene prioridad). Sin texto de etiqueta, un archivo de texto tiene las columnas
+del esquema y, sin encabezado, su primera fila son los nombres de las columnas si el esquema
+los pide. El archivo es texto o XML, en UTF-8, UTF-16 o Windows-1252; un carácter que el
+juego no tiene detiene la exportación y se nombra. El idioma es el de la exportación
+(`language`). Los esquemas integrados *XML* y *Text, 4 x 10* son ejemplos para copiar.

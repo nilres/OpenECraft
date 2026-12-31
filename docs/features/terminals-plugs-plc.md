@@ -4,7 +4,7 @@ Terminal strips with multi-level terminals and accessories, plugs, PLC cards wit
 
 A new terminal joins the strip of the terminal placed or selected last with the next number; without one it starts a new strip with number 1 at the next free tag (`-X2` when `-X1` exists), named by the device tag format of the project.
 
-With a **search direction** (Left, Right, Up or Down) a new terminal instead joins the strip of the nearest terminal in that direction from where it is placed, and a contact or other function without a tag of its own takes the tag of the nearest device with its letter; where none lies that way it starts a new strip or device, and while it hangs on the cursor it shows the tag it will take or `-X?`. The project sets it with the setting *Search direction of strip and tag adoption* (`set_setting search_direction Left`, also at the company, workstation or user level), a page overrides it with the property of the same name (`set_properties` with `page.search_direction`; empty: as the project). Without one, terminals and contacts join the strip or device placed last as before.
+With a **search direction** (Left, Right, Up or Down) a new terminal instead joins the strip of the nearest terminal in that direction from where it is placed, and a contact or other function without a tag of its own takes the tag of the nearest device with its letter; where none lies that way it starts a new strip or device, and while it hangs on the cursor it shows the tag it will take or `-X?`. The project sets it with the setting *Search direction of strip and tag adoption* (`set_setting search_direction Left`, also at the company, workstation or user level), a page overrides it with the property of the same name (`set_properties` with `page.search_direction`; empty: as the project). Without one, terminals and contacts join the strip or device placed last as before. An adopted tag is derived again when the function is moved: dropped in the row of another strip a terminal joins that one, with the next free number where its own is taken. A typed tag is its own and stays; *Adopt tag* in the properties (`adopt_device_tag`) goes back to the adopted one. Terminals of multi-level blocks keep their strip. In a device box a function adopts only from the functions in the same box, else the tag of the box. The property *Search direction of tag adoption* (`function.tag_search_direction`) lets one function look across the direction of its page (*Alternative*: up instead of left, down instead of right) or take its tag *Only from boxes*. Shift held at the end of a move (*Keyboard shortcuts…*; `keep_tags` of `move_items`) leaves the tags as they are. The check *Adopted tags* (`tag_adoption`) names functions that find no neighbour, and those whose neighbour has another tag now.
 
 ## Terminal strip editor
 
@@ -72,8 +72,8 @@ level, no part); plug-in and saddle jumpers must stay on one level. **No wires w
 a busbar or on the mounting rail are connected already, so a line drawn between two of them is
 listed in the connection list as that jumper and not wired, cut or marked, and a chain of devices
 takes no second wire to them; a cable core stays a core. A wire between two terminals of one strip (a wire jumper, or a line without a jumper) is wired: it is in the wiring checklist with its length, as a link of the strip that is not laid through the ducts. Commands:
-`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `renumber_strip`, `renumber_jumpers`.
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
+`move_terminal`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `optimize_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `set_terminals_open`, `swap_terminal_sides`, `terminal_sides_by_location`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Part of one terminal**: a terminal can have a part of its own instead of that of the strip. On the *Parts* tab of a terminal *Applies to* says whether a chosen part is for this terminal, the selected terminals or the whole strip, and *Back to the part of the strip* takes the terminal's own part away; several selected terminals show the same card. The other terminals keep their part, except that terminals without any part take the first one the strip gets, which a message says. Command: `set_terminal_part`, with `terminals`, `ids` or `whole_strip`, and `part` (without it: the part of the strip again).
 
@@ -109,6 +109,48 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
+**Numbering by rule** (strip window and plug window, *Number by rule…*; `number_terminals`, `number_plug_pins`): start value, step, prefix and suffix, the sequence (in the order shown, page by page, level by level, by external cables and their cores) and what becomes of designations with letters: they stay, keep their letters with a new number, or give way to the number. One number per block turns the levels `3`, `4+`, `5-` into `1`, `1+`, `1-`. N and PE terminals can stay, with or without a number left out for them. Only marked rows, or only designations with a `?` in place of a number, can be numbered; the numbers of all others are left out. The window lists every change before it is made. Jumpers and blocks stay on their terminals, everything keeps its place unless sorting is chosen, and the pins of a coupled counterpart plug follow, so that they still mate.
+
+**Designations of the parts** (*Designations of the parts*; `by_part` of the commands) gives the terminals the designations the function templates of their part name (part, *Functions*, column *Terminal*): in an area the templates of its part, else those of the first terminal part of the strip that names any, one after the other in strip order. Pins of a plug take the connection designations of the pin functions of its housings. A terminal without a named template stays as it is; when two areas would give the same designation, the numbering is refused and the rows of one area can be marked. The import of EPLAN parts brings the designations along.
+
+**A list of designations** (*Designations from a list*, one per line, for example pasted from a column of a spreadsheet; `designations` of the commands) gives the designations themselves instead of numbers, such as `U1`, `V1`, `W1`, `PE`: the first goes to the first one numbered, in the sequence chosen, whatever stood there before; those after the last stay as they are. A list with a designation twice, or with that of a terminal or pin that is not numbered, is refused. A scheme can keep a list too.
+
+A rule used again is kept as a **numbering scheme**, a library item with a name: *Save scheme* in the card, *Scheme* takes one (`set_member_numbering`, `list_member_numberings`; `number_terminals` and `number_plug_pins` with `scheme`, the other parameters given change its rule). It serves strips and plugs alike, a standard of the project can bring it, and saving or removing one renumbers nothing.
+
+**Moving and sorting** (strip window and plug window): the arrows of a marked row move all marked rows one place, with the gaps between them; *Marked rows to the start* and *Marked rows to the end* put them together (`move_terminals`, `move_plug_pins`). *Sort* orders the strip or plug once by designation, by number, alphanumerically, page by page, by the external cables and their cores or by jumpers, so that the terminals of a jumper stand side by side (`sort_strip`, `sort_plug_pins`). The levels of a block stay together, a move is one undo step, and nothing is renumbered.
+
+**Joining and splitting levels** (strip window, *Levels* for the marked rows): marked terminals become the levels of one block, or of blocks of two, three or four levels; eight terminals in threes give two three-level terminals and two single ones. The first terminal is at the bottom, or on the top level with *First terminal on the top level*. A block joins with all its levels, *Split into single terminals* puts them side by side again; designations and jumpers stay. Levels that share a designation are numbered before they are split. Commands: `join_terminals`, `split_terminals`.
+
+**Jumpers from the drawing** (strip window, *Lines drawn between terminals*): a line drawn between two terminals of one strip that stand side by side on one level and have the same part becomes a saddle jumper, a plug-in jumper or a busbar with *Make jumpers of the lines* (`jumpers_from_drawing`). The window names every line that stays a wire and why: other terminals or an end plate between the two, different levels, different parts, or a terminal that does not take this kind of jumper. The lines stay in the drawing and are then listed as that jumper.
+
+**Type of a terminal** (property *Terminal type*: feed-through, disconnect, fuse, switching, diode, PE, N …): the strip window has it in
+the column *Type*, the terminal diagram in *Terminal type* when the report form names it, report definitions over terminals as `type` and
+`get_strip` as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data
+`Terminal type` of the part, else it is a feed-through terminal. The strip check also names a terminal whose connection points are connected inside
+it but have different potential types (attribute `potential_type` of the points).
+
+**Terminals drawn in pieces** (right-click menu of a terminal, *Place in another representation*, then a click on a schematic page; `place_function`): the new symbol is a piece of the same terminal. It is wired where it stands and is joined to the potential of the terminal, so a potential is at hand on every page without interruption points. The strip, the reports and the bill of materials have one terminal, with the devices connected at all its pieces; the designation is that of the terminal, and a new piece shows the next connection points of the part that are free (function template, *Connection designations*); they can be changed in the properties. The strip check names a connection point drawn twice and one the part does not have. The cross references lead from the terminal to its pieces and back. An open terminal parts its pieces like its own sides, and every piece is drawn open. The tool stays for the next piece while the part has connection points that are not drawn yet; `distribute_terminal` draws all of them in a row, or a given number of pieces. When the terminal is deleted, a piece takes its place. `get_strip` lists the `pieces` of each terminal.
+
+**Optimising pieces** (strip window, *Optimize pieces…*; `optimize_terminals`) collects the drawings of a strip that are connected with one another into complete terminals: until as many connection points are connected as the part has. These points get the designations of the part. It works on the marked rows, also on terminals drawn once, or on all of the strip that are drawn in pieces. Normal, N, PE and shield terminals can get a part each; without one they keep theirs. With *Keep the terminal designations* only terminals of one designation are put together and none is taken apart; without it all are collected anew and numbered: eight connected drawings and a part with three points give terminals 1, 2 and 3. No potential is parted: where one terminal becomes several, they get a jumper. Connected terminals are put side by side on the strip, PE terminals only when asked. Levels of a multi-level terminal, open terminals, terminals placed by themselves in the panel layout and those on released pages stay as they are and are named with the reason. Terminals wired to different channels of safety functions, or to one and to none, are never put together, nor is an open one with a closed one. The dialog lists what will change before it is done, `dry_run` does so for the command. The nets before and after are compared: a run after which a potential would be parted or two would be connected is refused and changes nothing. Released pages and wiring orders set by hand stay.
+
+**Main terminals and areas** (strip window, *Make main terminals* for the marked rows; `set_main_terminals`): a main terminal begins an area of the strip that reaches to the next main terminal, a device on the rail that can have a part of its own (*Strip on the rail*, the list of areas; `set_area_part`). The part counts once in the bill of materials, and the terminals of the area fill its function templates in strip order: one per terminal function, or one per level of a part with a single one. A terminal beyond the last template has no part, is named by the check and never takes one of the next area; `get_strip` lists the areas with what is open. *Choose a part…* in the list of areas opens the part selection with the terminal parts that fit: a template for each terminal of the area with enough connection points, and PE for a PE terminal (`list_area_parts`). With *Take over the connection point designations* (`designations` of `set_area_part`) the terminals get those of the templates they fill; one with another number of points keeps its own. What stands before the first main terminal, and an area without a part, has the parts of the strip. A block stands in one area, so only its first terminal can be a main terminal. Without *Use main terminals* (`set_strip` with `main_terminals`) the strip is one device with its own parts. With the project setting *New terminals are main terminals* (`project.new_main_terminals`, off by default) every terminal placed or generated begins an area of its own, as in EPLAN; those joined into a block are one area.
+
+**Open and closed terminals** (strip window, *Open terminals* / *Close terminals* for the marked rows; `set_terminals_open`): a disconnect,
+switching or fuse terminal can be open. Its two sides are then separate nets: when a wire is highlighted, when a connection is
+followed over the pages, in the strip, plug, PLC and connections windows, the tables, the plug pin-outs and the reports and report definitions about
+the same things. **What names something stays**: wire numbers, colours and cross-sections, the potential written at a wire on the sheet and the tags
+of a PLC export do not change. The potentials window, the simulation, the inspection and the exchange files see the terminal closed. The drawing marks it with a cross, the terminal diagram with *(open)* after the function text.
+**The calculations reckon with it closed**, as in operation: protection, cable sizing, loads, short circuit, selectivity and the circuits of
+the installation. Their reports name the opened terminals in a row of their own, and the project check lists each of them.
+
+**PLC address behind a terminal or pin**: the terminal diagram and the plug diagram have the column *PLC address* with the addresses of the PLC points a terminal or pin leads to, also through further terminals, jumpers and plugs. The table form shows it when the report form names it; report definitions over terminals and plug pins have it as `plc_address`. Supply potentials name no address.
+
+**Accessories entered on a strip** (strip window, *Add accessory…*; `add_strip_accessory`, `move_strip_accessory`, `remove_strip_accessory`): a part on the rail beside a terminal, such as a partition, an end plate or a label holder, after it or before it, or at an end of the strip. It goes with its terminal when that is moved, sorted or renumbered, and stays at the end of the strip when the terminal is deleted. It is on the rail, in the bill of materials, in the terminal diagram with a line of its own, in the panel layout and in the length of the strip. Next to an automatic end plate or end bracket of the same part it takes the place of that one, so the part is there once. A plug-in or saddle jumper that would cross it is reported. The menu offers the parts of the project and of the built-in catalog of the group *Terminals* that are no terminals.
+
+**Reports of a strip** (strip window, *Reports*; `set_strip left_out_of=…`): a strip can be left out of the terminal diagram, the terminal connection diagram, the terminal strip overview or the terminal line-up, each by itself. It stays a strip everywhere else: on the rail, in the bill of materials, in the netlist and in the checks. Report blocks lose the pages of a strip left out with their next generation. Report definitions of your own over terminals, terminal strips and strip elements show every strip; the name `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) tells whether the built-in report shows it, also as a filter.
+
+**Findings of a strip**: the terminal strip window lists what the project check found about the terminals of the strip, jumpers and levels that do not fit among them; a click leads to the terminal. While the findings are of an earlier state the window says so, and *Check this strip* brings those of this strip up to date. On the command line and MCP: `check` with `device` and the tag of the strip.
+
 **Same wire number on both sides** (strip window, `set_strip same_number=true`): the
 terminals of the strip are feed-through terminals for the wire numbers. When the
 connections are numbered, the wires on both sides of a terminal get one number, that of the
@@ -120,6 +162,16 @@ e.g. after the option was switched on and before the connections are numbered ag
 **External side at the bottom** (strip window, `set_strip external_side=bottom`): the upper side
 of a terminal is its external one in the terminal diagram and the terminal connections. For a
 strip drawn between the devices of the cabinet above and the field below it is the lower one.
+
+**Swapping the sides of terminals** (strip window, *Swap sides* for the marked rows;
+`swap_terminal_sides`): the external and the internal side of these terminals are the other way
+round than their strip says, e.g. for a terminal whose field cable arrives from the other side.
+The terminal diagram, the terminal connection diagram and the order by external cables follow, and
+the window marks such a terminal. A second time takes it back; the drawing stays as it is.
+*External side by location* (`terminal_sides_by_location`) does it for the whole strip once: the side whose directly connected
+devices are at another location than the strip becomes the external one. The location is that of the tag, else that of the page.
+Terminals where the locations do not decide (none given, or another one at neither side or both) stay as they are; the command
+lists them as `undecided`.
 
 **Connection point designations** of a terminal (e.g. `a` / `b`, `a` … `d` on the
 terminal with four connection points) are entered in *Properties › Connection points*
@@ -136,7 +188,7 @@ potential passes through, the two sides are separate connections (wire numbers,
 cables). A plug can be coupled to a counterpart plug with another tag (`couple_plugs`, `uncouple_plugs`; `get_plug` names the
 counterpart): their pins of the same designation mate in the same way, and the check reports a counterpart that is no
 plug, is gone or is not coupled back. Pins are numbered per plug when placed; the plug window and the *plug
-diagram* report list the pins in plug order (`move_plug_pin`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
+diagram* report list the pins in plug order (`move_plug_pin`, `move_plug_pins`, `number_plug_pins`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
 the potential; parts with `Plug pin` functions give the pin count (unused pins are
 listed as spare). The check reports pins placed twice and more pins than the plug
 parts have; the KBL export names the housing part of plug connectors with all
@@ -223,6 +275,8 @@ strips* (or **New terminal strip…** in Devices › Terminals and in the strip 
 terminal strip window) makes a strip without terminals; **Add a spare terminal** in the
 menu of a strip adds one at its end, ready to be dragged into the page.
 
+**Terminals by a pattern** (**Generate terminals…** in the menu of a strip in the navigator and in the terminal strip window; `generate_terminals`): the designations of the first terminal, separated by commas and with the bottom level first, and how many terminals. The first number of every designation counts up: 1, 1+, 1-, 1PE for five terminals gives 20 designations on five terminals with four levels. A range at the end says the same in one line (`1,1+,1-,1PE,2-5PE`, or `1-10` for ten terminals). With *Every designation is a terminal of its own* they stand side by side. A designation with PE is a protective earth terminal. The dialog lists what is made, and a designation the strip already has is refused. The terminals are on their strip at once, on the rail, in the bill of materials and as spare ones in the terminal diagram, but on no page yet. The navigator lists each as *not placed*: dragged into a page or placed with `place_unplaced_function` it stays the same terminal on its block, and **Delete terminal** in its menu removes it. Numbering, moving, sorting and joining the terminals of a strip include those not placed yet, and the terminal strip window lists them where they stand on the rail; page by page they come last. Jumpers and levels are set once a terminal is placed.
+
 *Show as list* beside *Plugs* lists the sides of the pins of all plugs instead of the tree: the box above it filters
 them, a click on a header sorts, *Columns* chooses the columns, and *Choose view* takes another view of the root
 `plug_side`, with a filter, sorting and groups of its own. The list and the plug window show the same columns.
@@ -264,6 +318,17 @@ symbolic name it changed after the export. The TwinCAT 3 list was tested with Tw
 its variables with the list's name, `GVL_IO.Start`. The simulation can run with TwinCAT
 itself ([An external PLC](simulation.md#an-external-plc)).
 
+*Import symbol table…* takes over a list changed in the PLC tool: a CSV file with a header
+or the symbol table of STEP 7 (SDF). A preview shows every point with its old and new
+values, to tick one by one. The rows find their points by the address and bring names and
+comments, or by the name and bring addresses and comments, for all stations or one. A blank
+cell changes nothing. A point the list lacks is listed as *Not in the file* and stays; a row
+without a point, with an address its point cannot have or one that fits several points is
+listed with the reason. The ticked rows are one undo step.
+
+With several stations every PLC export asks for the station: the list then has its points and
+those of its remote stations, all under the names they have in the list of the whole project.
+
 ## Marking
 
 **Marking** (*Connections › Marking…*: wire marker text, material per kind with piece
@@ -280,4 +345,17 @@ import tables for Phoenix Contact CLIP PROJECT, Weidmüller M-Print PRO, Brady,
 Murrplastik and Partex (starting points – copy and adjust to the program version),
 own schemes are stored in the project; one of a standard of the project comes first and is copied to change it (commands `marking_schemes`,
 `set_marking_scheme`, `move_marking_column`, exporters `marking` / `marking_xlsx` with
-`scheme`).
+`scheme`). A scheme can also show the part of what is marked – the main part of the device, the part of the
+terminal, the wire or the cable: `PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`.
+**Labeling files**: a scheme can also write a file by texts of its own (*Labeling file* in
+the marking pane, exporter `labeling`, `set_marking_scheme` with `file`): a header, a
+label and a footer with placeholders for the columns (`{Text}`, `{Enclosure}`, `{PartNumber}` …), the
+project (`{project}`, `{date}`), the number of labels (`{labels}`) and the page of the file
+(`{file.page}`, `{file.pages}`). The labels are the markers or the rows of any report,
+filtered and sorted by a report scheme (`{Device tag}`, `{Function text}` …); they stand one
+below the other or side by side, in pages with a limit of rows, each as often as wanted
+(`repeat` of the export goes before the scheme). Without a label text a text file has the
+columns of the scheme, and without a header its first row are the column names if the scheme
+asks for them. The file is text or XML, in UTF-8, UTF-16 or Windows-1252; a character the
+set does not have stops the export and is named. The language is that of the export
+(`language`). The built-in schemes *XML* and *Text, 4 x 10* are examples to copy.

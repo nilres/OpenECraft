@@ -114,6 +114,13 @@ used, so a large database opens quickly.
   `assembly_cycle` reports a part that contains itself through its assemblies. EPLAN XML
   and EDZ files give the components from `<assemblyposition>` and `<moduleposition>`
   (`count`); the EPLAN XML export writes them as `<assemblyposition>`.
+- **Modules**: an assembly whose components name devices is a module. Beside a component on the tab
+  *Accessories* stands the tag of its device within the module (`-K1`; CSV `NUM:2@-K1`, command
+  `set_part_components`). The macro of the part holds the device of the module (a device box `-A1`)
+  and the devices nested in it (`-A1-K1`). Placing the part gives each of them its part, also in a
+  module inside the module. The bill of materials counts these parts once, as components of the
+  module. The check `module_devices` names a nested device that is missing, has no part or has another
+  one; its quick fix (command `distribute_module`) gives the devices without a part theirs.
 - **Variants**: a part can be a variant of another (*Variant of* on the tab *Data portal*,
   `variant_of` in the part data, with the *Variant ID* `variant`). The file of the base part
   holds all its variants, each with its ID, its part number and only the fields that differ;
@@ -223,6 +230,10 @@ used, so a large database opens quickly.
   door too. *Opening* is how deep the conductor goes in: the length of the ferrules
   follows it. In the CSV column they stand behind the wire limits:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  The *Stripping length* is how far a conductor is stripped for the clamp: a bare end is stripped
+  so, and where the opening is not known a ferrule is as long as it at most. The least and
+  greatest *Tightening torque* of its screw, in Nm, is shown in the wiring assistant. Both come with
+  the parts of EPLAN; in the CSV column they stand last: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Graphics and 3D models
 
@@ -281,8 +292,10 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 
 ## Parts in the project
 
-- **Project parts**: parts are copied into the project when assigned; synchronize
-  project ← database, transfer project → database, remove unused project parts.
+- **Project parts**: parts are copied into the project when assigned;
+  *Extras › Compare project parts with the database…* lists what differs field by field and
+  takes over the fields you tick (commands `list_project_part_differences`,
+  `sync_project_parts`); transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
   main function); several parts per device with quantity (contactor + aux block).
 - **Replacing a part:** *Part selection…* in the context menu of a device replaces its
@@ -332,6 +345,35 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   scheme says which of them run and at what level, and a message accepted as checked stays accepted in the next run.
   The part tree of the project parts marks the parts with open messages, and a click on the message in the
   Messages pane opens the part.
+
+The pane *Bill of materials* lists every part with its quantity as the report counts it, not
+grouped or by manufacturer, product group, structure or location of the devices. A part
+opens to its devices: their quantity is changed there, the part replaced, and a click on the
+tag goes to the device. Cables, enclosures, wiring and marking material are named without a
+quantity of their own to edit. Command: `list_bill_of_materials`.
+
+*Position numbers* in that pane gives every part a number that stays when parts are added or
+removed: with start, step, order and a count that begins again per manufacturer or product
+group. *Keep the numbers given* numbers only the parts without one, a single number is changed at
+its part. The report shows the numbers as position. A part without one has no position there,
+and the check `bill_numbers` names it, as well as a number given twice. Commands:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Parts without a device* at the end of the pane lists what the project holds without using it.
+Dragged onto a schematic page, a part becomes a device there. Commands:
+`list_parts_without_device`, `place_part`.
+
+**Monitored parts** (tab *Devices*, a pane): the parts the project is meant to use, entered before or while the
+schematic is drawn, each with the number allowed, the part of the plant and a description. A part can have several
+entries; their numbers are added up. The pane shows how many are used and how many remain, counted as the bill of
+materials does, and lists the parts used without being on the list. The check `monitored_parts` warns of a part used more
+often than allowed and notes what is still to be used. The list changes neither devices nor the bill of materials.
+*Place device* at an entry hangs the part at the pointer: the next click on a page places a device with it. A part the
+project uses without being on the list can be dragged onto a page as well. *Import CSV / Excel* reads entries from a CSV file or an
+Excel workbook with the columns `Part`, `Allowed`, `Section` and `Description`, added to the list or in its place;
+the export writes them with the quantities used and remaining. A row that cannot be read refuses the file.
+Commands: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; of the command line
+`import_monitored_parts`; exports `monitored_parts_csv` and `monitored_parts_xlsx`.
 
 ## Import and export
 

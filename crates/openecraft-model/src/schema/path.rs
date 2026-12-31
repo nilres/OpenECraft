@@ -296,7 +296,7 @@ pub struct Hopped {
 }
 
 /// The names of the relations a path follows, besides `part` and `device`: the functions of
-/// a device (`device_functions`), the connection points of a function or a device
+/// a device (`device_functions`) or on a page (`page_functions`), the connection points of a function or a device
 /// (`connection_points`), what a connection point is wired to (`target`: the functions at
 /// the other ends of its wires, through junctions), what its signal leads to (`signal_target`: the same, but
 /// through terminals, plugs and interruption points, also on other pages), the parts of a device or of the device of
@@ -304,7 +304,7 @@ pub struct Hopped {
 /// has all of them (`channels`), the cards of the station a CPU or bus coupler heads, in the order of
 /// their racks, or at a card the head of its station (`station_cards`), the function of a connection point
 /// (`function`), the page of a function (`page`) and the project (`project`).
-pub const HOPS: &[&str] = &["part", "device", "device_functions", "connection_points", "target", "signal_target", "device_parts", "channels", "station_cards", "function", "page", "project"];
+pub const HOPS: &[&str] = &["part", "device", "device_functions", "page_functions", "connection_points", "target", "signal_target", "device_parts", "channels", "station_cards", "function", "page", "project"];
 
 /// The properties a connection point has: its designation, its number (the position of its
 /// pin), its kind (`PE`, `N` or `L` by its designation, empty for any other), its stable id
@@ -336,7 +336,7 @@ pub fn is_element_property(hop: &str, name: &str) -> bool {
 
 /// The relations that lead to a set. `device_functions` is not called `functions`: that is
 /// the built-in property `device.functions` (the number of functions), which stays what it is.
-pub const SET_HOPS: &[&str] = &["device_functions", "connection_points", "target", "signal_target", "device_parts", "channels", "station_cards"];
+pub const SET_HOPS: &[&str] = &["device_functions", "page_functions", "connection_points", "target", "signal_target", "device_parts", "channels", "station_cards"];
 
 /// The classes of the objects a hop leads to (none for a connection point).
 pub fn hop_classes(name: &str) -> Option<Vec<ObjectClass>> {
@@ -344,7 +344,7 @@ pub fn hop_classes(name: &str) -> Option<Vec<ObjectClass>> {
     Some(match name {
         "part" | "device_parts" => vec![Part],
         "device" => vec![Device, Part],
-        "device_functions" | "function" | "target" | "signal_target" => vec![Function, Terminal, PlcPoint, Part],
+        "device_functions" | "page_functions" | "function" | "target" | "signal_target" => vec![Function, Terminal, PlcPoint, Part],
         "page" => vec![Page],
         "project" => vec![Project],
         "connection_points" | "channels" | "station_cards" => Vec::new(),
@@ -370,6 +370,12 @@ fn function_symbols(prj: &Project, tag: &str) -> Vec<Node> {
         .filter(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag()))
         .map(|s| Node::Object(Object::Function(s.id)))
         .collect()
+}
+
+/// The functions placed on a page, in their stored order.
+fn page_functions(prj: &Project, page: u64) -> Vec<Node> {
+    let page = prj.pages.iter().find(|p| p.id == page);
+    page.into_iter().flat_map(|p| p.symbols.iter()).filter(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag())).map(|s| Node::Object(Object::Function(s.id))).collect()
 }
 
 /// The connection points of the symbol: the pins that are not inside it.
@@ -490,10 +496,10 @@ fn signal_targets(prj: &Project, symbol: u64, pin: usize) -> Vec<Node> {
             let Some(d) = prj.symbol(&t.sym) else { continue };
             let func = t.func(&d);
             if func.is_feedthrough() || func == Func::Junction {
-                // To the other side of it, and to where the same terminal or the mated pin is drawn.
+                // To the other side of it, and to where the same terminal, the mated pin or another point of the busbar is drawn.
                 let mut sides = vec![(pi, ti, tp)];
-                if func.is_feedthrough() && !t.tag.is_empty() && !t.label.is_empty() {
-                    let same = |o: &crate::model::SymbolInst| o.label == t.label && prj.symbol(&o.sym).is_some_and(|d| std::mem::discriminant(&o.func(&d)) == std::mem::discriminant(&func));
+                if func.is_feedthrough() && !t.tag.is_empty() && (func == Func::Busbar || !t.label.is_empty()) {
+                    let same = |o: &crate::model::SymbolInst| (o.label == t.label || func == Func::Busbar) && prj.symbol(&o.sym).is_some_and(|d| std::mem::discriminant(&o.func(&d)) == std::mem::discriminant(&func));
                     for o in properties::placed_symbols(prj, &t.tag).into_iter().filter(|o| o.id != t.id && o.block == t.block && same(o)) {
                         if let Some((opi, _)) = properties::find_symbol(prj, o.id).filter(|(opi, _)| prj.analysed(&prj.pages[*opi])) {
                             let oi = prj.pages[opi].symbols.iter().position(|x| x.id == o.id).unwrap_or_default();
@@ -608,6 +614,7 @@ pub fn hop(prj: &Project, node: &Node, name: &str) -> Option<Hopped> {
             Some((_, s)) if !s.tag.is_empty() => many(function_symbols(prj, &s.tag)),
             _ => many(vec![Node::Object(Object::Function(*id))]),
         },
+        (Node::Object(Object::Page(id)), "page_functions") => many(page_functions(prj, *id)),
         (Node::Object(Object::Function(id)), "connection_points") => many(pins_of(prj, *id)),
         (Node::Object(Object::Device(tag)), "device_parts") => many(parts_of(prj, tag)),
         (Node::Object(Object::Device(tag)), "station_cards") => many(cards_of(prj, tag)),

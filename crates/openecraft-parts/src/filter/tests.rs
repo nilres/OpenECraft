@@ -229,6 +229,20 @@ fn the_category_tree_ranks_the_categories_it_names_first_in_its_order() {
 }
 
 #[test]
+fn the_text_of_the_filter_takes_words_operators_and_placeholders() {
+    let part = |number: &str, manufacturer: &str, description: &str| Part { number: number.into(), manufacturer: manufacturer.into(), description: description.into(), ..Default::default() };
+    let parts = [part("SIE.3RT2015", "SIE", "Contactor 24 V DC"), part("SIE.3RT2016", "SIE", "Contactor 230 V AC"), part("ABB.AF09", "ABB", "Contactor 24 V DC")];
+    let found = |text: &str| {
+        let f = PartFilter { text: text.into(), ..Default::default() };
+        parts.iter().filter(|p| f.matches(p)).map(|p| p.number.as_str()).collect::<Vec<_>>()
+    };
+    assert_eq!(found("dc siemens"), ["SIE.3RT2015"], "words of several fields, in any order");
+    assert_eq!(found("contactor NOT 230"), ["SIE.3RT2015", "ABB.AF09"]);
+    assert_eq!(found("af09 OR 3rt*16"), ["SIE.3RT2016", "ABB.AF09"]);
+    assert_eq!(found("\"24 V DC\""), ["SIE.3RT2015", "ABB.AF09"]);
+}
+
+#[test]
 fn a_code_and_the_name_of_a_manufacturer_are_one_filter_entry() {
     let parts = [
         part("SIE.K1", "SIE", "PXC", TopGroup::Electrical, ""),

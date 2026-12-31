@@ -1,0 +1,1 @@
+- **Rules for the wiring order:** a table in *Connections › Wire crossings…* says how nets without drawn targets are wired: one after the other or all from the first, from which device, enclosure by enclosure or as drawn; a check reports a net whose order cannot be worked out (`wiring_rules`, `order_wiring`).

@@ -43,7 +43,7 @@ fn the_rows_of_messages_carry_their_texts_and_lead_to_their_target() {
     let (page, sym) = an.issues[0].target.unwrap();
     let tag = prj.pages[page].symbols.iter().find(|s| s.id == sym).unwrap().tag.clone();
     assert_eq!(first.object, Object::Issue(an.issues[0].finding_key()));
-    assert_eq!(cells(&prj, &def, first), ["Wires".to_string(), "Short circuit".into(), structure::page_full_name(&prj.pages[page]), tag.clone()]);
+    assert_eq!(cells(&prj, &def, first), ["Wires".to_string(), "Short circuit".into(), prj.page_full_name(&prj.pages[page]), tag.clone()]);
     assert_eq!(row_title(&prj, &def, first, false), "Short circuit");
     assert_eq!(target(&idx, &CableWires::new(), first), Some((page, sym)));
     // A check with an empty title shows the code, one without a title its name.
@@ -83,8 +83,8 @@ fn the_comments_are_numbered_among_those_not_deleted() {
     let listed: Vec<(Object, usize, usize, Option<usize>)> = found.rows.iter().map(|r| r.comment().unwrap()).map(|c| (Object::Comment(c.id), c.row, c.number, c.page)).collect();
     assert_eq!(listed, [(Object::Comment(a), 0, 1, Some(0)), (Object::Comment(b), 2, 2, Some(1)), (Object::Comment(whole), 3, 3, None)]);
     let row = &found.rows[0];
-    assert_eq!(cells(&prj, &def, row), ["1".to_string(), "open".into(), structure::page_full_name(&prj.pages[0]), "ann".into(), "Check the fuse\nand the cable".into()]);
-    assert_eq!(row_title(&prj, &def, row, false), format!("#1 • {} {} · ann: Check the fuse", Status::Open.title(), structure::page_full_name(&prj.pages[0])));
+    assert_eq!(cells(&prj, &def, row), ["1".to_string(), "open".into(), prj.page_full_name(&prj.pages[0]), "ann".into(), "Check the fuse\nand the cable".into()]);
+    assert_eq!(row_title(&prj, &def, row, false), format!("#1 • {} {} · ann: Check the fuse", Status::Open.title(), prj.page_full_name(&prj.pages[0])));
     assert_eq!(found.rows[1].comment().unwrap().value("comment.done"), Some(Value::Bool(true)));
     // An object of the command line.
     assert_eq!(Object::parse(&prj, &format!("comment:{b}")), Ok(Object::Comment(b)));

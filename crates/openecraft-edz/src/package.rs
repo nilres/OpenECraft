@@ -301,7 +301,7 @@ pub(crate) fn read(bytes: &[u8], step: Option<StepReader>, makers: &Manufacturer
     let mut parts: Vec<Part> = rows.iter().map(part).collect();
     let main_number = parts[0].number.clone();
     let first = &mut parts[0];
-    first.components = rows[1..].iter().map(|r| Component { number: number(&r.number), quantity: r.quantity }).collect();
+    first.components = rows[1..].iter().map(|r| Component { number: number(&r.number), quantity: r.quantity, ..Default::default() }).collect();
     if let Some(id) = &configuration {
         let sep = if first.tech_data.is_empty() { "" } else { "\n" };
         first.tech_data = format!("{}{sep}Configuration: {id}", first.tech_data);

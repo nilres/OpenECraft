@@ -2,7 +2,7 @@
 //! runs them after the frame: typing, dragging, combos and checkboxes as an edit that stays open (one undo step when the
 //! gesture ends), a click as one named undo step.
 
-use super::super::{edit_copy, plugins_ui::run_named};
+use super::super::{connections_pane::PlanStep, edit_copy, plugins_ui::run_named};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::engine::{self, EngineError, FieldValue, Object, Op, TypedOp};
@@ -41,10 +41,16 @@ pub enum Step {
     AddLayer,
     /// The wires of the connection of the point at page row and id take its values again.
     ReapplyConnDef(usize, u64),
+    /// The values of the connections of these wires, as changed in the Connections pane.
+    Connections(Vec<u64>, conndef::Change),
+    /// An unplaced connection made or deleted, or the drawing of one taken away.
+    Unplaced(PlanStep),
     /// A connection definition point in the middle of the wire at page row and id.
     NewConnDef(usize, u64),
     /// The cable definition at page row and id takes the cable (a tag), and its crossed wires get cores of it.
     PickCable(usize, u64, String),
+    /// The cable (a tag) gets the cores typed.
+    Cores(String, String),
     /// The cores of the cable of the definition at page row and id are numbered after its wires and assigned.
     NumberCores(usize, u64),
     /// The crossed wires of the cable definition at page row and id get cores.
@@ -56,6 +62,19 @@ pub enum Step {
     /// Interruption points made incoming or outgoing in a chain (`Incoming`, `Outgoing`), or with an empty value taken
     /// from their arrows again (page row, symbol rows and ids).
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
+    /// The interruption points of a name in the order given, or with `true` in schematic order again.
+    InterruptionOrder(Vec<u64>, bool),
+    /// The interruption points take a name, or the name and data of the point given.
+    NamePoints(Vec<u64>, Result<String, u64>),
+    /// The termination, the ferrule or the stripping length of a wire end, by its command.
+    WireEnd(crate::panel_ui::terminations::EndChange),
+    /// A command and its arguments: how a net is wired ([`super::wiring_order`]), its points joined in one.
+    Run(&'static str, serde_json::Value),
+    /// The connection of the wire `line` takes the data of `connection` ([`openecraft_core::conndef::place`]) at the share
+    /// `t` of the wire.
+    UseConnection { connection: u64, page: usize, line: u64, t: f32 },
+    /// The interruption point with the id made the source of the star of its name, or no longer.
+    InterruptionStar(u64, bool),
     /// What the interruption points of the whole project refer to.
     InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
@@ -75,7 +94,7 @@ pub enum Step {
     /// The device renamed.
     RenameDevice(String, String),
     /// The device joined with the device of the second tag.
-    MergeDevice(String, String),
+    MergeDevice(String, String, Vec<String>),
     /// The value of a property (key, value; empty removes it) the region at page row and id gives, through `update_region`.
     RegionValue { page: usize, id: u64, key: String, value: String },
     /// The own value of a property of the symbol of that id (key, value; empty removes it).
@@ -135,7 +154,7 @@ fn symbol_ids(prj: &Project, page: usize, rows: &[(usize, u64)]) -> Result<Vec<u
 /// The full name of the page at the row `page`, as the commands take it: it must name that page and no other.
 fn page_name(prj: &Project, page: usize) -> Result<String, String> {
     let pg = prj.pages.get(page).ok_or_else(|| EngineError::Missing(0).to_string())?;
-    let full = structure::page_full_name(pg);
+    let full = prj.page_full_name(pg);
     if structure::find_page(prj, &full) != Ok(Some(page)) {
         return Err(tr_fmt!("Page name {} is used more than once: cross references are ambiguous", full));
     }
@@ -280,6 +299,27 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             })?;
             Ok(Done::Nothing)
         }
+        Step::Connections(wires, change) => {
+            let mut args = json!({ "wires": wires });
+            for (name, value) in [("number", change.number), ("color", change.color), ("cross_section", change.cross_section), ("class", change.class), ("wire_type", change.wire_type), ("part", change.part), ("line_layer", change.layer), ("description", change.description)] {
+                if let Some(v) = value {
+                    args[name] = json!(v);
+                }
+            }
+            if let Some(length) = change.length {
+                args["length"] = json!(length);
+            }
+            run_named(session, plugins, "update_connections", args)?;
+            Ok(Done::Nothing)
+        }
+        Step::Unplaced(step) => {
+            match step {
+                PlanStep::Add(from, to) => run_named(session, plugins, "add_unplaced_connection", json!({ "from": from, "to": to }))?,
+                PlanStep::Delete(id) => run_named(session, plugins, "delete_unplaced_connection", json!({ "id": id }))?,
+                PlanStep::Unplace(wire) => run_named(session, plugins, "unplace_connection", json!({ "wire": wire }))?,
+            };
+            Ok(Done::Nothing)
+        }
         Step::NewConnDef(page, wire) => {
             let pg = session.prj.pages.get(page).ok_or_else(|| EngineError::Missing(wire).to_string())?;
             let w = pg.wires.iter().find(|w| w.id == wire).ok_or_else(|| EngineError::Missing(wire).to_string())?;
@@ -297,6 +337,13 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
                 Ok(())
             })?;
             Ok(assignment(&session.prj, page, id))
+        }
+        Step::Cores(cable, text) => {
+            edit_copy(session, "set_cable", |prj| {
+                let index = prj.cables.iter().position(|c| c.tag == cable).ok_or_else(|| tr_fmt!("No cable {}", cable))?;
+                cabledef::set_cores(prj, index, &text).map(|_| ())
+            })?;
+            Ok(Done::Nothing)
         }
         Step::NumberCores(page, id) => {
             edit_copy(session, "number_cable_cores", |prj| {
@@ -344,6 +391,41 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
             Ok(Done::Nothing)
         }
+        Step::NamePoints(ids, what) => {
+            let args = match what {
+                Ok(name) => json!({ "ids": ids, "name": name }),
+                Err(like) => json!({ "ids": ids, "like": like }),
+            };
+            run_named(session, plugins, "name_interruption_points", args)?;
+            Ok(Done::Nothing)
+        }
+        Step::Run(name, args) => {
+            run_named(session, plugins, name, args)?;
+            Ok(Done::Nothing)
+        }
+        Step::UseConnection { connection, page, line, t } => {
+            run_named(session, plugins, "place_connection", json!({ "connection": connection, "page": page_name(&session.prj, page)?, "line": line, "t": t }))?;
+            Ok(Done::Nothing)
+        }
+        Step::WireEnd(change) => {
+            let (name, args) = change.as_command();
+            run_named(session, plugins, name, args)?;
+            Ok(Done::Nothing)
+        }
+        Step::InterruptionOrder(ids, schematic) => {
+            run_named(session, plugins, "sort_interruption_points", json!({ "ids": ids, "schematic": schematic }))?;
+            Ok(Done::Nothing)
+        }
+        Step::InterruptionStar(id, star) => {
+            edit_copy(session, "set_interruption_star", |prj| {
+                if !prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.id == id) {
+                    return Err(EngineError::Missing(id).to_string());
+                }
+                openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Function(id), openecraft_core::references::STAR_PROPERTY, if star { "true" } else { "" });
+                Ok(())
+            })?;
+            Ok(Done::Nothing)
+        }
         Step::ApplyScheme(id, name) => {
             run_named(session, plugins, "apply_property_scheme", json!({ "name": name, "ids": [id] }))?;
             Ok(Done::Nothing)
@@ -389,8 +471,8 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new }))?;
             Ok(Done::Nothing)
         }
-        Step::MergeDevice(old, new) => {
-            run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new, "merge": true }))?;
+        Step::MergeDevice(old, new, take) => {
+            run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new, "merge": true, "take": take }))?;
             Ok(Done::Nothing)
         }
         Step::RegionValue { page, id, key, value } => region_value(session, plugins, page, id, key, value),

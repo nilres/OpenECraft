@@ -209,6 +209,71 @@ fn blocks_generate_one_page_set_per_group_and_replace_them() {
     assert_eq!(prj.pages.len(), before + 2);
 }
 
+/// The scheme and the number of rows of the pages of a block.
+fn schemes_of(prj: &Project, name: &str) -> Vec<(String, usize)> {
+    let an = openecraft_analysis::checked_analysis(prj);
+    block_pages_of(prj, name).into_iter().map(|i| (prj.pages[i].report.as_ref().unwrap().scheme.clone(), page_table(prj, &an, i).unwrap().rows.len())).collect()
+}
+
+#[test]
+fn a_cable_with_a_scheme_of_its_own_is_reported_with_it() {
+    let mut prj = demo_project();
+    let scheme = |name: &str, rows: usize| ReportScheme { name: name.into(), kind: ReportKind::CableConnections.into(), form: ReportForm { rows, title: format!("Cable {name}"), ..Default::default() } };
+    prj.forms.schemes = vec![scheme("Short", 3), scheme("Pair", 2)];
+    prj.report_blocks.push(ReportBlock { scheme: "Short".into(), auto: true, description: "{report} {group}".into(), ..block("Cables", ReportKind::CableConnections) });
+    let an = openecraft_analysis::checked_analysis(&prj);
+    generate(&mut prj, &an, 0).unwrap();
+    assert_eq!(schemes_of(&prj, "Cables"), [("Short".to_string(), 3), ("Short".to_string(), 1)]);
+    let own = |prj: &mut Project, name: &str| openecraft_core::properties::set(prj, &openecraft_core::properties::Object::Cable("-W1".into()), "cable.report_scheme", name).unwrap();
+    // The block follows the project: the pages take the scheme with the next analysis.
+    own(&mut prj, "Pair");
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert!(outdated(&prj, &an));
+    assert_eq!(follow(&mut prj, &an), 1);
+    assert_eq!(schemes_of(&prj, "Cables"), [("Pair".to_string(), 2), ("Pair".to_string(), 2)]);
+    assert_eq!(prj.pages[block_pages_of(&prj, "Cables")[0]].description, "Cable Pair -W1");
+    assert!(!outdated(&prj, &openecraft_analysis::checked_analysis(&prj)));
+    // A rename takes the name of the cable along.
+    openecraft_core::forms::rename_scheme(&mut prj, ReportKind::CableConnections, "Pair", "Two").unwrap();
+    assert_eq!(openecraft_core::forms::own_scheme(&prj, "-W1"), "Two");
+    assert!(!outdated(&prj, &openecraft_analysis::checked_analysis(&prj)));
+    // One this report does not have leaves the scheme of the block.
+    own(&mut prj, "Nowhere");
+    let an = openecraft_analysis::checked_analysis(&prj);
+    follow(&mut prj, &an);
+    assert_eq!(schemes_of(&prj, "Cables"), [("Short".to_string(), 3), ("Short".to_string(), 1)]);
+    // So does one that groups by another column.
+    prj.forms.schemes[1].form.group = "Core".into();
+    own(&mut prj, "Two");
+    let an = openecraft_analysis::checked_analysis(&prj);
+    follow(&mut prj, &an);
+    assert_eq!(schemes_of(&prj, "Cables")[0].0, "Short");
+    openecraft_core::forms::delete_scheme(&mut prj, ReportKind::CableConnections, "Two").unwrap();
+    assert_eq!(openecraft_core::forms::own_scheme(&prj, "-W1"), "");
+}
+
+#[test]
+fn a_strip_with_a_scheme_of_its_own_makes_a_block_out_of_date() {
+    let mut prj = demo_project();
+    let kind = ReportKind::TerminalDiagram;
+    prj.forms.schemes.push(ReportScheme { name: "Pair".into(), kind: kind.into(), form: ReportForm { rows: 2, ..Default::default() } });
+    prj.report_blocks.push(block("Strips", kind));
+    let an = openecraft_analysis::checked_analysis(&prj);
+    generate(&mut prj, &an, 0).unwrap();
+    let state = |prj: &Project| out_of_date_blocks(prj, || openecraft_analysis::checked_analysis(prj));
+    assert_eq!(state(&prj), [Some(false)]);
+    let page = block_pages_of(&prj, "Strips")[0];
+    let strip = prj.pages[page].report.as_ref().unwrap().group.clone().unwrap();
+    openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Device(strip.clone()), "device.report_scheme", "Pair").unwrap();
+    assert_eq!(state(&prj), [Some(true)]);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    generate(&mut prj, &an, 0).unwrap();
+    assert_eq!(state(&prj), [Some(false)]);
+    for p in prj.pages.iter().filter_map(|p| p.report.as_ref()).filter(|r| r.block == "Strips") {
+        assert_eq!(p.scheme, if p.group.as_ref() == Some(&strip) { "Pair" } else { "" });
+    }
+}
+
 #[test]
 fn report_tables_get_totals_shading_and_alignment() {
     let mut prj = demo_project();
@@ -274,7 +339,7 @@ fn schemes_filter_and_sort_the_rows() {
     let an = openecraft_analysis::checked_analysis(&prj);
     let table = &an.report(&prj, ReportKind::ConnectionList).unwrap();
     let form = ReportForm {
-        filters: vec![RowFilter { column: "Cable".into(), op: FilterOp::Equals, value: "-w1".into() }],
+        filters: vec![RowFilter { column: "Cable".into(), op: FilterOp::Equals, value: "-w1".into(), ..Default::default() }],
         sort: vec![SortKey { column: "Core".into(), descending: true }],
         ..Default::default()
     };
@@ -282,8 +347,13 @@ fn schemes_filter_and_sort_the_rows() {
     let cores: Vec<&str> = t.rows.iter().map(|r| r[8].as_str()).collect();
     assert_eq!(cores, vec!["GY", "GNYE", "BN", "BK"]);
     assert_eq!(t.rows.len(), t.targets.len());
+    // Negated: all the others; switched off: all rows.
+    let shown = |f: RowFilter| scheme_table(table, Some(&ReportForm { filters: vec![f], ..Default::default() })).rows.len();
+    let negated = RowFilter { negated: true, ..form.filters[0].clone() };
+    assert_eq!(shown(negated.clone()), table.rows.len() - 4);
+    assert_eq!(shown(RowFilter { inactive: true, ..negated }), table.rows.len());
     // Unknown columns are ignored.
-    let form = ReportForm { filters: vec![RowFilter { column: "Nope".into(), op: FilterOp::Empty, value: String::new() }], ..Default::default() };
+    let form = ReportForm { filters: vec![RowFilter { column: "Nope".into(), op: FilterOp::Empty, ..Default::default() }], ..Default::default() };
     assert_eq!(scheme_table(table, Some(&form)).rows.len(), table.rows.len());
     assert!(RowFilter { op: FilterOp::NotEmpty, ..Default::default() }.passes("x"));
     assert!(RowFilter { op: FilterOp::StartsWith, value: "-K".into(), ..Default::default() }.passes("-k1:A1"));
@@ -499,6 +569,7 @@ fn the_pages_of_a_block_stay_together_in_one_section() {
         sections::move_page(&mut prj, i, a).unwrap();
     }
     prj.report_blocks.push(ReportBlock { scheme: "Short".into(), ..block("Cables", ReportKind::CableConnections) });
+    prj.settle_report_blocks();
     let an = openecraft_analysis::checked_analysis(&prj);
     let in_order = |prj: &Project, s: u64| {
         let pages = block_pages_of(prj, "Cables");
@@ -658,4 +729,369 @@ fn a_block_is_generated_again_in_the_language_of_its_pages() {
     let done = with_lang(Lang::En, || regenerate_outdated(&mut prj, openecraft_analysis::checked_analysis));
     assert_eq!(done, Regenerated { blocks: vec!["Devices".into()], refused: Vec::new() });
     assert!(prj.report_blocks[0].result.starts_with("de:"), "{}", prj.report_blocks[0].result);
+}
+
+/// The demo with the cores of its cable three a page and that report as a block.
+fn with_cables(b: ReportBlock) -> Project {
+    let mut prj = demo_project();
+    prj.forms.schemes.push(ReportScheme { name: "Short".into(), kind: ReportKind::CableConnections.into(), form: ReportForm { rows: 3, ..Default::default() } });
+    prj.report_blocks.push(ReportBlock { name: "Cables".into(), kind: ReportKind::CableConnections.into(), scheme: "Short".into(), ..b });
+    prj
+}
+
+fn names_of(prj: &Project, block: &str) -> Vec<String> {
+    block_pages_of(prj, block).iter().map(|&i| prj.pages[i].name.clone()).collect()
+}
+
+#[test]
+fn page_descriptions_come_from_the_text_of_the_block() {
+    let mut prj = with_cables(ReportBlock { description: "{report}: {group} {Core}, {page}/{pages} {nothing} {".into(), ..Default::default() });
+    let generate = |prj: &mut Project| {
+        let an = openecraft_analysis::checked_analysis(prj);
+        generate(prj, &an, 0).unwrap();
+    };
+    let texts = |prj: &Project| block_pages_of(prj, "Cables").iter().map(|&i| prj.pages[i].description.clone()).collect::<Vec<_>>();
+    generate(&mut prj);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let cores: Vec<String> = block_pages_of(&prj, "Cables").iter().map(|&i| page_table(&prj, &an, i).unwrap().rows[0][4].clone()).collect();
+    assert_eq!(texts(&prj), [format!("Cable connection diagram: -W1 {}, 1/2 {{nothing}} {{", cores[0]), format!("Cable connection diagram: -W1 {}, 2/2 {{nothing}} {{", cores[1])]);
+    // A new text is given to the pages there are; an empty one leaves them.
+    prj.report_blocks[0].description = "Cable {group}".into();
+    generate(&mut prj);
+    assert_eq!(texts(&prj), ["Cable -W1", "Cable -W1"]);
+    prj.report_blocks[0].description.clear();
+    generate(&mut prj);
+    assert_eq!(texts(&prj), ["Cable -W1", "Cable -W1"]);
+    // Without groups: the first and the last row of the page.
+    prj.report_blocks.push(ReportBlock { per_group: false, description: "{from} – {to}".into(), ..block("Devices", ReportKind::DeviceList) });
+    let an = openecraft_analysis::checked_analysis(&prj);
+    openecraft_core::report_blocks::generate(&mut prj, &an, 1).unwrap();
+    let rows = &an.report(&prj, ReportKind::DeviceList).unwrap().rows;
+    assert_eq!(prj.pages[block_pages_of(&prj, "Devices")[0]].description, format!("{} – {}", rows[0][0], rows.last().unwrap()[0]));
+}
+
+#[test]
+fn page_numbers_count_on_from_the_page_before_the_block() {
+    // The example of E-14-011: the last page 47 gives 60.
+    assert_eq!(BlockNumbering { offset: 10, round: 10, ..Default::default() }.next(47), 60);
+    assert_eq!((BlockNumbering::default().next(47), BlockNumbering { round: 10, ..Default::default() }.next(40)), (48, 50));
+    let numbering = |offset, round, subpages| Some(BlockNumbering { offset, round, subpages, every_group: false });
+    let mut prj = with_cables(ReportBlock { numbering: numbering(10, 10, false), ..Default::default() });
+    let last = prj.pages.len() - 1;
+    prj.pages[last].name = "47".into();
+    let run = |prj: &mut Project, n| {
+        prj.report_blocks[0].numbering = n;
+        let an = openecraft_analysis::checked_analysis(prj);
+        generate(prj, &an, 0).unwrap();
+        names_of(prj, "Cables")
+    };
+    assert_eq!(run(&mut prj, numbering(10, 10, false)), ["60", "61"]);
+    assert_eq!(run(&mut prj, numbering(10, 10, true)), ["60", "60.1"]);
+    assert_eq!(run(&mut prj, numbering(1, 0, false)), ["48", "49"]);
+    // Numbers other pages have are passed over; without a numbering the names stay.
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "48", "After the block", PageKind::Schematic));
+    assert_eq!(run(&mut prj, numbering(1, 0, false)), ["49", "50"]);
+    assert_eq!(run(&mut prj, None), ["49", "50"]);
+}
+
+#[test]
+fn the_pages_of_a_block_count_their_sheet_number_supplement() {
+    let mut prj = with_cables(ReportBlock { sheet_start: Some(7), ..Default::default() });
+    let run = |prj: &mut Project, start| {
+        prj.report_blocks[0].sheet_start = start;
+        let an = openecraft_analysis::checked_analysis(prj);
+        generate(prj, &an, 0).unwrap();
+        block_pages_of(prj, "Cables").into_iter().map(|i| openecraft_core::properties::get(prj, &openecraft_core::properties::Object::Page(prj.pages[i].id), "page.sheet_supplement")).collect::<Vec<_>>()
+    };
+    assert_eq!(run(&mut prj, Some(7)), ["7", "8"]);
+    // Without a start number the pages keep theirs.
+    assert_eq!(run(&mut prj, None), ["7", "8"]);
+    assert_eq!(run(&mut prj, Some(20)), ["20", "21"]);
+}
+
+#[test]
+fn every_group_can_start_at_a_round_number() {
+    let mut prj = demo_project();
+    let numbering = Some(BlockNumbering { round: 10, every_group: true, ..Default::default() });
+    prj.report_blocks.push(ReportBlock { groups: "-K*,-Q*".into(), numbering, ..block("Devices", ReportKind::DeviceConnections) });
+    let an = openecraft_analysis::checked_analysis(&prj);
+    generate(&mut prj, &an, 0).unwrap();
+    let names = names_of(&prj, "Devices");
+    assert!(names.len() > 1, "{names:?}");
+    let first: u32 = names[0].parse().unwrap();
+    assert!(first.is_multiple_of(10));
+    assert_eq!(names, (0..names.len() as u32).map(|i| (first + 10 * i).to_string()).collect::<Vec<_>>());
+}
+
+#[test]
+fn pages_take_the_structure_of_their_group() {
+    let mut prj = demo_project();
+    openecraft_core::ops::rename_device(&mut prj, "-X1", "=A1+CAB1-X1");
+    let id = prj.new_id();
+    prj.report_blocks.push(ReportBlock { id, own_structure: true, function: "DOC".into(), location: "X".into(), ..block("Strips", ReportKind::TerminalDiagram) });
+    let an = openecraft_analysis::checked_analysis(&prj);
+    generate(&mut prj, &an, 0).unwrap();
+    let page = |prj: &Project| {
+        let pg = &prj.pages[block_pages_of(prj, "Strips")[0]];
+        (pg.function.clone(), pg.location.clone())
+    };
+    assert_eq!(page(&prj), ("A1".into(), "CAB1".into()));
+    // A tag without a structure leaves the pages that of the block.
+    openecraft_core::ops::rename_device(&mut prj, "=A1+CAB1-X1", "-X1");
+    let an = openecraft_analysis::checked_analysis(&prj);
+    generate(&mut prj, &an, 0).unwrap();
+    assert_eq!(page(&prj), ("DOC".into(), "X".into()));
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(back.report_blocks, prj.report_blocks);
+}
+
+#[test]
+fn changed_page_settings_make_a_block_out_of_date() {
+    let mut prj = with_cables(ReportBlock::default());
+    let an = openecraft_analysis::checked_analysis(&prj);
+    generate(&mut prj, &an, 0).unwrap();
+    let stale = |prj: &Project| out_of_date_blocks(prj, || openecraft_analysis::checked_analysis(prj))[0];
+    assert_eq!(stale(&prj), Some(false));
+    prj.report_blocks[0].numbering = Some(BlockNumbering::default());
+    assert_eq!(stale(&prj), Some(true));
+    let an = openecraft_analysis::checked_analysis(&prj);
+    generate(&mut prj, &an, 0).unwrap();
+    assert_eq!(stale(&prj), Some(false));
+    // Generated again, nothing changes.
+    let before = prj.to_json();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    generate(&mut prj, &an, 0).unwrap();
+    assert_eq!(prj.to_json(), before);
+}
+
+/// A parts list of three manufacturers, sorted and summed by the form `form`, as block "Parts".
+fn with_parts_list(form: ReportForm) -> Project {
+    let mut prj = demo_project();
+    for (i, part) in prj.parts.iter_mut().enumerate() {
+        part.manufacturer = ["Acme", "Bolt", ""][i % 3].into();
+    }
+    let kind = ReportId::from(ReportKind::BillOfMaterials);
+    prj.forms.schemes.push(ReportScheme { name: "Headings".into(), kind, form });
+    prj.report_blocks.push(ReportBlock { per_group: false, scheme: "Headings".into(), ..block("Parts", ReportKind::BillOfMaterials) });
+    generate_all(&mut prj).unwrap();
+    prj
+}
+
+fn tables_of(prj: &Project, name: &str) -> Vec<PageTable> {
+    let an = openecraft_analysis::checked_analysis(prj);
+    block_pages_of(prj, name).into_iter().map(|i| page_table(prj, &an, i).unwrap()).collect()
+}
+
+fn number(cell: &str) -> f64 {
+    cell_number(cell).map_or(0.0, |n| n.0)
+}
+
+#[test]
+fn headings_group_the_rows_with_subtotals_below_them() {
+    let form = ReportForm { columns: vec!["Part number".into(), "Qty".into()], totals: vec!["Qty".into()], headings: vec!["Manufacturer".into(), "Unit".into()], subtotals: true, hide_sums: true, rows: 500, ..Default::default() };
+    let prj = with_parts_list(form);
+    let pages = tables_of(&prj, "Parts");
+    let [t] = pages.as_slice() else { panic!("{} pages", pages.len()) };
+    assert_eq!((t.marks.len(), t.targets.len()), (t.rows.len(), t.rows.len()));
+    let texts = |kind, level| t.rows.iter().zip(&t.marks).filter(|(_, m)| **m == RowMark { kind, level }).map(|(r, _)| r[0].as_str()).collect::<Vec<_>>();
+    let outer = texts(RowKind::Heading, 0);
+    assert_eq!(outer, ["Manufacturer: –", "Manufacturer: Acme", "Manufacturer: Bolt", "Manufacturer: Generic"].into_iter().filter(|h| outer.contains(h)).collect::<Vec<_>>());
+    assert!(outer.len() > 1 && texts(RowKind::Heading, 1).len() >= outer.len());
+    assert_eq!(texts(RowKind::Sum, 0).iter().map(|s| s.replace("Total ", "Manufacturer: ")).collect::<Vec<_>>(), outer);
+    // The subtotals of each level add up to the total, as the rows do.
+    let sum = |kind, level| t.rows.iter().zip(&t.marks).filter(|(_, m)| **m == RowMark { kind, level }).map(|(r, _)| number(&r[1])).sum::<f64>();
+    let total = number(&t.totals[1]);
+    assert!(total > 0.0);
+    for s in [sum(RowKind::Row, 0), sum(RowKind::Sum, 0), sum(RowKind::Sum, 1)] {
+        assert!((s - total).abs() < 0.01, "{s} {total}");
+    }
+    let svg = page_svg(&prj, block_pages_of(&prj, "Parts")[0]);
+    assert!(svg.contains(">Manufacturer: Acme<") && svg.contains(">Total Acme<"));
+}
+
+#[test]
+fn a_new_page_starts_where_a_column_of_the_form_changes() {
+    let form = |new_page: &[&str], rows| ReportForm {
+        columns: vec!["Manufacturer".into(), "Part number".into()],
+        sort: vec![SortKey { column: "Manufacturer".into(), descending: false }],
+        new_page: new_page.iter().map(|c| c.to_string()).collect(),
+        hide_sums: true,
+        rows,
+        ..Default::default()
+    };
+    let shown = |f: ReportForm| tables_of(&with_parts_list(f), "Parts");
+    let makers = |t: &PageTable| t.rows.iter().map(|r| r[0].clone()).collect::<std::collections::BTreeSet<_>>();
+    let one = shown(form(&["Nowhere"], 500));
+    assert_eq!(one.len(), 1, "an unknown column starts no page");
+    let all = makers(&one[0]);
+    assert!(all.len() > 1);
+
+    let pages = shown(form(&["Manufacturer"], 500));
+    assert_eq!(pages.len(), all.len(), "a page per manufacturer");
+    assert_eq!(pages.iter().flat_map(|t| &t.rows).collect::<Vec<_>>(), one[0].rows.iter().collect::<Vec<_>>(), "every row once");
+    let short = shown(form(&["Manufacturer"], 2));
+    assert!(short.len() > pages.len() && short.iter().all(|t| t.rows.len() <= 2 && makers(t).len() == 1));
+    assert_eq!(short.iter().map(|t| t.rows.len()).sum::<usize>(), one[0].rows.len());
+
+    // The heading of the row goes with it, the sums stay with the rows above.
+    let grouped = ReportForm { headings: vec!["Manufacturer".into()], subtotals: true, totals: vec!["Qty".into()], columns: vec!["Part number".into(), "Qty".into()], ..form(&["Manufacturer"], 500) };
+    for t in shown(grouped) {
+        assert_eq!((t.marks[0].kind, t.marks.last().unwrap().kind), (RowKind::Heading, RowKind::Sum));
+        assert_eq!(t.marks.iter().filter(|m| m.kind == RowKind::Heading).count(), 1);
+    }
+}
+
+#[test]
+fn sums_are_carried_over_and_headings_repeated_on_the_next_page() {
+    let form = ReportForm { columns: vec!["Part number".into(), "Qty".into()], totals: vec!["Qty".into()], headings: vec!["Manufacturer".into()], carry: true, hide_sums: true, rows: 4, ..Default::default() };
+    let prj = with_parts_list(form);
+    let pages = tables_of(&prj, "Parts");
+    assert!(pages.len() > 2);
+    let mut so_far = 0.0;
+    let mut rows = 0;
+    for (i, t) in pages.iter().enumerate() {
+        let brought = (i > 0).then(|| &t.rows[0]);
+        if let Some(b) = brought {
+            assert_eq!((b[0].as_str(), t.marks[0].kind), ("Brought forward", RowKind::Sum));
+            assert!((number(&b[1]) - so_far).abs() < 0.01);
+        }
+        assert_eq!(t.marks[usize::from(i > 0)].kind, RowKind::Heading, "every page starts with its heading");
+        assert_eq!(t.marks.last().unwrap().kind, RowKind::Row, "no heading alone at the end");
+        let own: Vec<_> = t.rows.iter().zip(&t.marks).filter(|(_, m)| m.kind == RowKind::Row).map(|(r, _)| number(&r[1])).collect();
+        so_far += own.iter().sum::<f64>();
+        rows += own.len();
+        assert_eq!(t.totals[0], if i + 1 == pages.len() { "Total" } else { "Carried forward" });
+        assert!((number(&t.totals[1]) - so_far).abs() < 0.01);
+    }
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let report = an.report(&prj, ReportKind::BillOfMaterials).unwrap();
+    assert_eq!(rows, report.rows.len() - report.sum_rows, "every row once");
+}
+
+#[test]
+fn a_form_without_headings_and_carry_draws_the_pages_as_before() {
+    let prj = with_parts_list(ReportForm { rows: 5, ..Default::default() });
+    let pages = tables_of(&prj, "Parts");
+    assert!(pages.len() > 1 && pages.iter().all(|t| t.marks.is_empty()));
+    assert!(pages[..pages.len() - 1].iter().all(|t| t.rows.len() == 5 && t.totals.is_empty() && t.continued));
+}
+
+#[test]
+fn of_two_blocks_with_conditions_only_the_one_that_applies_has_pages() {
+    let mut prj = demo_project();
+    prj.info.name = "Line 1".into();
+    for (name, line) in [("One", "Line 1"), ("Two", "Line 2")] {
+        prj.report_blocks.push(ReportBlock { per_group: false, condition: format!("project.name = \"{line}\""), ..block(name, ReportKind::DeviceList) });
+    }
+    let pages = |prj: &Project| (report_pages(prj, Some("One")).len(), report_pages(prj, Some("Two")).len());
+    assert_eq!(generate_all(&mut prj).unwrap(), 1);
+    assert_eq!(pages(&prj), (1, 0));
+    // Another project: the block that applied is out of date and loses its pages.
+    prj.info.name = "Line 2".into();
+    assert_eq!(out_of_date_blocks(&prj, || openecraft_analysis::checked_analysis(&prj)), [Some(true), Some(true)]);
+    assert_eq!(generate_all(&mut prj).unwrap(), 1);
+    assert_eq!(pages(&prj), (0, 1));
+    assert_eq!(out_of_date_blocks(&prj, || openecraft_analysis::checked_analysis(&prj)), [Some(false), Some(false)]);
+    // One that fails says so and keeps the pages there are.
+    prj.report_blocks[1].condition = "project.name = ".into();
+    assert!(applies(&prj, &prj.report_blocks[1]).unwrap_err().contains("Two"));
+    assert!(generate_all(&mut prj).is_err());
+    assert_eq!(pages(&prj), (0, 1));
+}
+
+/// The parts list by manufacturer drawn by an own form with rows of 6 mm, headings of 12 mm and sums.
+fn drawn_parts_form(rows: usize) -> ReportForm {
+    let mut layout = forms::starting_layout(&["Part number", "Qty"], &["Part number", "Qty"], &[3.0, 1.0], 160.0);
+    layout.headings = vec![forms::RowDrawing { step: Some(openecraft_core::geom::p(0.0, 12.0)), ..forms::starting_row(0, 160.0, 12.0, &[]) }];
+    layout.sums = vec![forms::starting_row(0, 160.0, 6.0, &[(120.0, "Qty")])];
+    ReportForm { totals: vec!["Qty".into()], headings: vec!["Manufacturer".into()], subtotals: true, carry: true, hide_sums: true, rows, layout: Some(layout), ..Default::default() }
+}
+
+#[test]
+fn a_drawn_form_draws_headings_and_sums_by_drawings_of_their_own() {
+    let prj = with_parts_list(drawn_parts_form(12));
+    let pages = tables_of(&prj, "Parts");
+    assert!(pages.len() > 1);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let report = an.report(&prj, ReportKind::BillOfMaterials).unwrap();
+    let mut rows = 0;
+    for (i, t) in pages.iter().enumerate() {
+        // The heights of the rows: headings count twice; the total or the carried sums included.
+        let height: usize = t.marks.iter().map(|m| if m.kind == RowKind::Heading { 2 } else { 1 }).sum::<usize>() + usize::from(!t.totals.is_empty());
+        assert!(height <= 12, "page {i}: {height}");
+        rows += t.marks.iter().filter(|m| m.kind == RowKind::Row).count();
+        let first = t.marks.iter().position(|m| m.kind != RowKind::Sum).unwrap();
+        assert_eq!(t.marks[first].kind, RowKind::Heading, "the heading is repeated on page {i}");
+    }
+    assert_eq!(rows, report.rows.len() - report.sum_rows);
+    let svg: Vec<String> = block_pages_of(&prj, "Parts").into_iter().map(|i| page_svg(&prj, i)).collect();
+    assert!(svg.iter().any(|s| s.contains(">Manufacturer: Acme<")) && svg.iter().any(|s| s.contains(">Total Acme<")));
+    assert!(svg[0].contains(">Carried forward<") && svg[1].contains(">Brought forward<") && svg.last().unwrap().contains(">Total<"));
+}
+
+#[test]
+fn a_drawn_form_without_these_drawings_has_plain_rows() {
+    let mut form = drawn_parts_form(12);
+    let layout = form.layout.as_mut().unwrap();
+    (layout.headings, layout.sums) = (Vec::new(), Vec::new());
+    let json = serde_json::to_value(form.layout.as_ref().unwrap()).unwrap();
+    assert!(json.get("headings").is_none() && json.get("sums").is_none(), "older versions read the form");
+    let prj = with_parts_list(form);
+    for t in tables_of(&prj, "Parts") {
+        assert!(t.marks.is_empty() && t.totals.is_empty() && t.rows.len() <= 12);
+        assert!(t.rows.iter().all(|r| r.len() == t.keys.len()));
+    }
+}
+
+/// A device list placed on the first schematic page of the demo.
+fn with_placed_list(this_page: bool, rows: usize) -> (Project, usize) {
+    use openecraft_core::report_blocks::PlacedReport;
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.symbols.is_empty()).unwrap();
+    let id = prj.new_id();
+    let table = PlacedReport { report: ReportKind::DeviceList.into(), this_page, rows, ..Default::default() };
+    prj.pages[page].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::p(20.0, 20.0), size: 2.2, table: Some(Box::new(table)), ..Default::default() });
+    (prj, page)
+}
+
+fn placed(prj: &Project, page: usize) -> openecraft_core::report_blocks::PageTable {
+    let t = prj.pages[page].texts.iter().find_map(|t| t.table.as_deref()).unwrap();
+    openecraft_core::report_blocks::placed_table(prj, &openecraft_analysis::builtin_analysis(prj), page, t).unwrap()
+}
+
+#[test]
+fn a_placed_report_table_follows_the_project_and_counts_what_has_no_room() {
+    let (mut prj, page) = with_placed_list(false, 200);
+    let all = placed(&prj, page).rows.len();
+    prj.devices.entry("-K901".into()).or_default().description = "Spare".into();
+    let mut like = prj.pages[page].symbols.iter().find(|s| s.tag.starts_with("-K")).unwrap().clone();
+    (like.id, like.tag) = (prj.new_id(), "-K901".into());
+    prj.pages[page].symbols.push(like);
+    assert_eq!(placed(&prj, page).rows.len(), all + 1);
+
+    let (prj, page) = with_placed_list(false, 2);
+    let t = placed(&prj, page);
+    assert_eq!((t.rows.len(), t.more), (2, all - 2));
+}
+
+#[test]
+fn a_placed_report_table_can_show_only_its_page() {
+    let (prj, page) = with_placed_list(true, 200);
+    let t = placed(&prj, page);
+    let all = with_placed_list(false, 200);
+    assert!(!t.rows.is_empty() && t.rows.len() < placed(&all.0, all.1).rows.len());
+    assert!(t.targets.iter().all(|to| to.is_some_and(|(p, _)| p == page)));
+}
+
+#[test]
+fn a_placed_report_table_is_drawn_on_its_page_with_its_own_title() {
+    let (mut prj, page) = with_placed_list(false, 3);
+    let plain = openecraft_analysis::page_svg(&prj, page);
+    assert!(plain.contains("more rows"), "what has no room is told");
+    prj.pages[page].texts.last_mut().unwrap().text = "Devices of {page}".into();
+    let named = openecraft_analysis::page_svg(&prj, page);
+    assert!(named.contains(&format!("Devices of {}", prj.pages[page].name)), "placeholders of the title are filled in");
+    prj.pages[page].texts.last_mut().unwrap().table.as_mut().unwrap().report = openecraft_core::model::ReportId::new("no_such_report");
+    assert!(openecraft_analysis::page_svg(&prj, page).contains("no_such_report"), "a missing report says so");
 }

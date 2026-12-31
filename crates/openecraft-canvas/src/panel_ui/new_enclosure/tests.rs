@@ -91,3 +91,39 @@ fn a_custom_size_takes_the_system_chosen() {
     assert_eq!((e.width, e.height, e.depth, e.part.as_str()), (800.0, 2000.0, 600.0, "GEN.TS-800X2000X600"));
     assert_eq!(e.system().map(|s| s.id()), Some("baying"));
 }
+
+#[test]
+fn another_part_is_chosen_for_an_enclosure_and_what_does_not_fit_is_listed() {
+    let (mut prj, db) = (Project::default(), PartsDb::default());
+    let mut ui = PanelUi::default();
+    let ei = ui.drop_part(&mut prj, &db, CABINET, None).unwrap();
+    let item = panel::PanelItem { id: 900, kind: panel::ItemKind::Device, x: 650.0, y: 100.0, w: 40.0, h: 80.0, d: 60.0, ..Default::default() };
+    prj.layout.enclosures[ei].items.push(item);
+    let small = parts::catalog().iter().find(|p| parts::is_enclosure(p) && p.width < 650.0 && p.depth > 100.0).unwrap().number.clone();
+    ui.exchange_part_dialog(&prj, ei);
+    let ne = ui.new_enclosure.take().unwrap();
+    assert_eq!((ne.part.as_str(), ne.exchange), (CABINET, Some(prj.layout.enclosures[ei].id)));
+    // The part it has already changes nothing and brings no part into the project.
+    let was = prj.clone();
+    ui.exchange_with(&mut prj, &db, ne.exchange.unwrap(), CABINET);
+    assert_eq!(prj, was);
+    ui.exchange_with(&mut prj, &db, ne.exchange.unwrap(), &small);
+    assert_eq!((prj.layout.enclosures.len(), prj.layout.enclosures[ei].part.as_str()), (1, small.as_str()));
+    assert!(prj.parts.iter().any(|p| p.number == small));
+    // The list is drawn with the properties, and a click selects the item.
+    let ctx = egui::Context::default();
+    let draw = |ui: &mut PanelUi, events: Vec<egui::Event>| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 600.0))), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |x| ui.misfits_list(x, &prj, ei));
+        out.textures_delta.clear();
+        out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some((t.galley.text().to_string(), t.pos + egui::vec2(4.0, 4.0))) } else { None }).collect::<Vec<_>>()
+    };
+    let texts = draw(&mut ui, Vec::new());
+    assert_eq!(texts[0].0, "Does not fit after the exchange:");
+    let pos = texts[1].1;
+    draw(&mut ui, vec![egui::Event::PointerMoved(pos)]);
+    for pressed in [true, false] {
+        draw(&mut ui, vec![egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }]);
+    }
+    assert_eq!(ui.selection, [900].into());
+}

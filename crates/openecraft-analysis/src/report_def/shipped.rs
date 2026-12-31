@@ -91,7 +91,7 @@ pub fn shipped(k: ReportKind) -> ReportDef {
         ),
         ReportKind::TerminalConnections => (
             ReportRoot::Terminal,
-            "",
+            "listed",
             connected(vec![tags(tr_const!("Strip"), "strip", 0.7), col(tr_const!("Terminal"), "terminal", 0.6), col(tr_const!("Side"), "side", 0.7)]),
         ),
         ReportKind::PinConnections => (
@@ -121,7 +121,7 @@ pub fn shipped(k: ReportKind) -> ReportDef {
         ),
         ReportKind::TerminalStripOverview => (
             ReportRoot::TerminalStrip,
-            "",
+            "listed",
             vec![
                 tags(tr_const!("Strip"), "strip", 0.7),
                 col(tr_const!("Description"), "description", 1.5),
@@ -137,7 +137,7 @@ pub fn shipped(k: ReportKind) -> ReportDef {
         ),
         ReportKind::TerminalLineup => (
             ReportRoot::StripElement,
-            "",
+            "listed",
             vec![
                 tags(tr_const!("Strip"), "strip", 0.7),
                 col(tr_const!("Pos"), "number", 0.4),

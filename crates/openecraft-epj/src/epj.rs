@@ -5,8 +5,9 @@
 //! export itself defines (`symlib::ema::definitions`); step two reads the parts the project
 //! uses (`O117`) and gives each device the parts its functions name. One way only; the
 //! terminals of a terminal strip arrive as the terminals of their strips, ordered by their
-//! designation, the cable definition lines become cables of the wires they cross, while
-//! potentials and the panel layout come in later steps. Every
+//! designation, the cable definition lines become cables of the wires they cross, the
+//! potential definition points name and define their potentials, while the panel layout
+//! comes in a later step. Every
 //! function placement is a symbol of its own, tagged by its designation (the same tag on two pages
 //! of the same page structure is one device; a tag reused under another structure is left
 //! untagged, as the export does not name the structure texts); the wires are the automatic
@@ -36,8 +37,12 @@
 //! | `O117/S99x5` | `A1381` 4; `P11` `P21000_1` | a core of a cable part: its number or colour; a cable gets the cores of its part that no wire uses as spare ones |
 //! | `O17/P11` | `P20043` | cross-section of the cores of a cable definition line; its first part (`P20100_1`) is the part of the cable |
 //! | `O59/P11` | `P31004` | connection definition point where a cable definition line crosses a wire: the number or colour of the core |
+//! | `O93/P11` | `P33000`, `P31006`, `P33003`, `P33004`, `P33001`, `P20045` | a potential definition point: name, type, value, frequency, superior potential and remark of the potential; colour, cross-section, type and part of its wires as at `O59` |
+//! | `O70/P144` | `P20012` to `P20015` | prefix, identifier, counter and subcounter of an interruption point |
+//! | `O59/P11` | `P31000`, `P31002`, `P31004`, `P31009`, `P31011`, `P31048`, `P31059`, `P20100_1` | a connection definition point on another wire: length, cross-section, colour, description, designation, type, unit of the cross-section and part of the wire |
 //! | `O4`, `O17` | `A1` | the object ID in EPLAN: a page, a placement and a cable definition line keep it as a foreign key of the system `eplan` |
 //! | `O17/P11` | `P20100_1`, `P20101_1` … | the parts the function names: the part number and the count of each (`_2`, `_3` … the further ones); a device gets the parts of all its functions |
+//! | `O17/S53x5`, `O45/S53x5` | `A771`, `A501`, … | the places of the texts of a function, of its own or of its symbol (`symlib::ema`, module `texts`) |
 //! | root | `Name` | project name |
 
 use crate::cabledef;
@@ -46,13 +51,17 @@ use crate::geom::p;
 use crate::macros::{self, MacroExt};
 use crate::model::Project;
 use crate::parts::{self, PartsDb};
+use crate::potentials::{PotentialDef, PotentialKind};
 use crate::routing;
 use crate::symlib::ema::{self, definitions, Source, Which};
 use crate::symlib::UserSymbol;
+use openecraft_core::interchange::left_out::{self, Entry, Kind};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::xml::{self, Element};
 use openecraft_parts::{from_project_properties, function_templates_from_export, Part, PartRef};
 use std::collections::{BTreeMap, BTreeSet};
+
+mod unread;
 
 /// A project read from an export.
 #[derive(Clone, Debug, PartialEq)]
@@ -88,6 +97,8 @@ struct LeftOut {
     unreadable: usize,
     /// Schematic pages whose records could not be drawn.
     undrawable: usize,
+    /// Each of these pages, for the import report.
+    entries: Vec<Entry>,
 }
 
 /// What [`read`] takes from an export, in the terms of the export: no project yet, so
@@ -102,6 +113,8 @@ struct Export {
     left_out: LeftOut,
     /// What could not be read besides pages, for the user.
     notes: Vec<String>,
+    /// The records and properties the import does not read, for the import report.
+    unread: Vec<Entry>,
 }
 
 /// A schematic page of the export.
@@ -112,6 +125,9 @@ struct ExportPage {
     number: String,
     /// The structure of the page ([`structure_key`]).
     structure: String,
+    /// The function, location … of the page, and its document type, where the file links them ([`ema::structure_in`]).
+    designation: crate::structure::Dt,
+    document_type: String,
     variant: ema::Variant,
     sheet: (f32, f32),
     /// The export names no form with a size for the page.
@@ -143,8 +159,8 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
     let forms = forms(text);
     let libraries: BTreeMap<&str, &str> = header.all("ESymLib").filter_map(|e| Some((e.attribute("ID")?, e.attribute("Name")?))).collect();
     let layers: BTreeMap<&str, &Element> = header.all("O76").filter_map(|e| Some((e.attribute("A1426")?, e))).collect();
-    let decode = |page: &Element, n: usize, height: f32, mappings: &[UserSymbol]| {
-        let source = Source { name: &name, identity: "epj", mappings, single_measurement: false, per_function: true, libraries: libraries.clone(), layers: layers.clone() };
+    let decode = |page: &Element, n: usize, height: f32, (mappings, texts): (&[UserSymbol], &definitions::Texts)| {
+        let source = Source { name: &name, identity: "epj", mappings, texts: Some(texts), single_measurement: false, per_function: true, libraries: libraries.clone(), layers: layers.clone() };
         ema::decode_variant(page, &source, Which { function_type: 1, variant_id: n as u32, origin: p(0., height), description: description(page) })
     };
     // The first pass names the symbols the placements need; the definitions are read
@@ -156,11 +172,13 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
         .map(|(n, page)| {
             let form = sheet(page, &forms);
             let size = form.unwrap_or(A3);
-            let variant = decode(page, n, size.1, &[]).ok()?;
+            let variant = decode(page, n, size.1, (&[], &definitions::Texts::new())).ok()?;
             Some(ExportPage {
                 object: page.attribute("A1").unwrap_or_default().to_string(),
                 number: page_number(page),
                 structure: structure_key(page),
+                designation: ema::structure_of(page),
+                document_type: page.child("P150").and_then(|p| p.attribute("P1500")).map(crate::structure::clean_aspect).unwrap_or_default(),
                 variant,
                 sheet: size,
                 guessed: form.is_none(),
@@ -170,11 +188,12 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
         })
         .collect();
     let mut notes = Vec::new();
-    let wanted = wanted(decoded.iter().flatten().map(|d| &d.variant));
-    let mut found = Vec::new();
+    let mut wanted = wanted(decoded.iter().flatten().map(|d| &d.variant));
+    wanted.extend(own_symbols(&schematic, &libraries));
+    let (mut found, mut texts) = (Vec::new(), definitions::Texts::new());
     if !wanted.is_empty() && text.contains("<O46") {
-        match definitions::read(text, &wanted) {
-            Ok((symbols, _)) => found = symbols,
+        match definitions::read_with_texts(text, &wanted) {
+            Ok((symbols, places, _)) => (found, texts) = (symbols, places),
             Err(reason) => notes.push(tr_fmt!("The symbol definitions of the export could not be read, so devices are not drawn: {}", reason)),
         }
     }
@@ -182,7 +201,7 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
         let Some(d) = slot else { continue };
         let mut size = d.sheet;
         if !found.is_empty() {
-            if let Ok(variant) = decode(page, n, size.1, &found) {
+            if let Ok(variant) = decode(page, n, size.1, (&found, &texts)) {
                 d.variant = variant;
             }
         }
@@ -193,7 +212,7 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
                 let (right, top) = (bounds.max.x, size.1 - bounds.min.y);
                 size = standard_sheets().into_iter().find(|s| right <= s.0 && top <= s.1).unwrap_or_else(|| standard_sheets().pop().unwrap_or(A3));
                 if size != d.sheet {
-                    if let Ok(variant) = decode(page, n, size.1, &found) {
+                    if let Ok(variant) = decode(page, n, size.1, (&found, &texts)) {
                         d.variant = variant;
                     }
                     d.sheet = size;
@@ -202,23 +221,32 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
         }
     }
     left_out.undrawable = decoded.iter().filter(|d| d.is_none()).count();
+    left_out.entries.extend(schematic.iter().zip(&decoded).filter(|(_, d)| d.is_none()).map(|(page, _)| unread::page(Kind::UnreadablePage, page)));
     let pages: Vec<ExportPage> = decoded.into_iter().flatten().collect();
     if pages.is_empty() {
         return Err(tr("None of the schematic pages of the export could be read").into());
     }
     let (parts, cores) = parts(text);
-    Ok(Export { name: name.trim().to_string(), parts, cores, pages, left_out, notes })
+    let mut properties = unread::Properties::default();
+    let mut unread = unread::records(text, &mut properties);
+    schematic.iter().for_each(|page| properties.add(page));
+    unread.extend(properties.entries());
+    Ok(Export { name: name.trim().to_string(), parts, cores, pages, left_out, notes, unread })
 }
 
 /// Makes a project of an [`Export`].
 fn apply(export: Export) -> Import {
-    let Export { name, parts, cores: part_cores, pages, left_out: not_read, notes: mut left_out } = export;
+    let Export { name, parts, cores: part_cores, mut pages, left_out: not_read, notes: mut left_out, unread } = export;
     let mut project = Project::default();
+    if scope_interruptions(&mut pages) {
+        // As EPLAN shows them: from page to page.
+        project.xref.interruptions = crate::model::InterruptionMode::Chain;
+    }
     project.pages.clear();
     project.info.name = name;
     project.parts = parts;
     let parts_added = project.parts.len();
-    let mut used = BTreeSet::new();
+    let mut used: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let (mut renamed, mut scaled, mut guessed, mut structured, mut wires) = (0, 0, 0, 0, 0);
     // The cables of the export by their tags (one cable can be drawn on several pages).
     let mut cables: BTreeSet<String> = BTreeSet::new();
@@ -238,15 +266,17 @@ fn apply(export: Export) -> Import {
         (markers, placeholders, transfers, unresolved) = (markers + v.connection_markers.iter().filter(|m| m.kind != ema::BREAK_POINT).count(), placeholders + v.placeholders.len(), transfers + v.transfers.len(), unresolved + v.unresolved.len());
         scaled += usize::from(d.scaled);
         guessed += usize::from(d.guessed);
-        structured += usize::from(!key.is_empty());
+        structured += usize::from(!key.is_empty() && v.devices.iter().all(|d| d.structure.is_empty()));
         let after = project.pages.len().saturating_sub(1);
         let at = insert_page(&mut project, after, v, key, &mut owners, &mut clashes, &mut undrawn);
-        let (page_name, taken) = page_name(&d.number, &mut used);
+        give_designation(&mut project, at, d);
+        let (page_name, taken) = page_name(&d.number, used.entry(crate::structure::page_designation(&project.pages[at])).or_default());
         renamed += usize::from(taken);
         project.pages[at].name = page_name;
         project.pages[at].frame = frame_of(&mut project, d.sheet);
         let ids: BTreeSet<u64> = crate::ops::all_ids(&project.pages[at]).into_iter().collect();
-        let added = connect(&mut project, at, &ids);
+        // EPLAN's connections run through boxes and symbols: only connection points end them.
+        let added = routing::connect_through_symbols(&mut project, at, &ids);
         // Autoconnect does not connect across the break points the export places.
         let breaks: Vec<crate::geom::P> = v.connection_markers.iter().filter(|m| m.kind == ema::BREAK_POINT).map(|m| m.position).collect();
         let before = project.pages[at].wires.len();
@@ -267,7 +297,14 @@ fn apply(export: Export) -> Import {
         let used = add_cable_line(&mut project, at, line, &d.structure, &d.variant, &mut owners, &mut clashes, &mut cables);
         naming.extend(used.into_iter().map(|i| (at, i)));
     }
-    // The points that name cores are used, so they are no markers left out.
+    let points = place_points(&mut project, &pages, &naming);
+    let given = points.len();
+    naming.extend(points);
+    let potentials = place_potentials(&mut project, &pages);
+    let named = potentials.len();
+    naming.extend(potentials);
+    openecraft_core::conndef::apply_all(&mut project);
+    // The points that name cores or are on the page are used, so they are no markers left out.
     markers -= naming.len();
     let cores = project.pages.iter().flat_map(|p| &p.wires).filter(|w| !w.cable.is_empty()).count();
     // A placement the export draws no symbol for still names parts of its device, when the
@@ -283,11 +320,188 @@ fn apply(export: Export) -> Import {
     let linked = project.devices.values().filter(|d| !d.parts.is_empty()).count();
     let terminals = project.symbols.iter().filter(|d| d.func == crate::symbols::Func::Terminal).count();
     left_out.extend(summary(&Summary { pages: &not_read, parts: parts_added, linked, terminals, renamed, scaled, guessed, structured, clashes: clashes.len(), wires, warnings: warnings.len(), markers, placeholders, transfers, unresolved }));
+    if given > 0 {
+        left_out.push(tr_fmt!("{} connection definition points were imported; their wires have the colour, cross-section, type and part they name", given));
+    }
     if !cables.is_empty() {
         left_out.push(tr_fmt!("{} cables are defined by the cable definition lines; {} wires are their cores", cables.len(), cores));
     }
-    left_out.push(tr("Potentials and the panel layout of the export were not imported yet").into());
+    if named > 0 {
+        left_out.push(tr_fmt!("{} potential definition points were imported; {} potentials are defined", named, project.potentials.len()));
+    }
+    left_out.push(tr("The panel layout of the export was not imported yet").into());
+    let mut entries = not_read.entries;
+    entries.extend(unread::missing(&project, &pages, &naming));
+    entries.extend(unread);
+    if !entries.is_empty() {
+        left_out.push(tr_fmt!("The report Import report lists what was left out, in {} entries", entries.len()));
+    }
+    left_out::keep(&mut project, SYSTEM, entries);
     Import { project, left_out }
+}
+
+/// Gives a page the structure and the document type the file names for it; page numbers then count within them.
+fn give_designation(project: &mut Project, at: usize, page: &ExportPage) {
+    page.designation.apply_to(&mut project.pages[at]);
+    if !page.document_type.is_empty() {
+        project.pages[at].designation.insert(crate::structure::PAGE_ASPECTS[0].key.to_string(), page.document_type.clone());
+    }
+    if !crate::structure::page_designation(&project.pages[at]).is_empty() {
+        project.structures.page_numbers = crate::model::structure::PageNumbers::PerDesignation;
+    }
+}
+
+/// The complete tag of a device or cable at `q` of a page: with its own structure where the file names it, else with the
+/// texts of the structure box there. The key tells tags of different structures apart that have none in the text.
+fn complete<'a>(page: &crate::model::Page, q: crate::geom::P, structure: &str, tag: &str, key: &'a str) -> (String, &'a str) {
+    match structure {
+        "" => (crate::structure::complete_at(page, q, tag), key),
+        own => (format!("{own}{tag}"), ""),
+    }
+}
+
+/// Places the connection definition points on the wires of their pages, but those that name a core (`naming`), those without
+/// a value and those on no wire. One on a cable definition line that names no core is left out: it names a core twice. Returns the points placed, by page and index.
+fn place_points(project: &mut Project, pages: &[ExportPage], naming: &BTreeSet<(usize, usize)>) -> Vec<(usize, usize)> {
+    const NEAR: f32 = 0.5;
+    let mut placed = Vec::new();
+    let open = openecraft_core::netlist::Netlist::build(project, false);
+    for (at, page) in pages.iter().enumerate() {
+        for (i, m) in page.variant.connection_markers.iter().enumerate() {
+            if m.kind != "connection definition point" || naming.contains(&(at, i)) || openecraft_core::conndef::wire_at(&project.pages[at], m.position).is_none() {
+                continue;
+            }
+            if page.variant.cable_lines.iter().any(|l| crate::geom::dist_to_segment(m.position, l.a, l.b) <= NEAR) {
+                continue;
+            }
+            // What the point does not name stays as the wire has it, such as its cable and core.
+            let mut point = openecraft_core::conndef::adopt(project, &open, at, m.position);
+            if !take_values(&mut point, &m.properties) {
+                continue;
+            }
+            point.id = project.new_id();
+            keep_object_id(project, &m.object, point.id);
+            project.pages[at].conn_defs.push(point);
+            placed.push((at, i));
+        }
+    }
+    placed
+}
+
+/// The structure an interruption point is in belongs to its name only where another function has points of the same name.
+/// Returns whether there are any.
+fn scope_interruptions(pages: &mut [ExportPage]) -> bool {
+    let mut scopes: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for point in pages.iter().flat_map(|d| &d.variant.connections.interruptions) {
+        scopes.entry(point.label.clone()).or_default().insert(point.values.connection_scope().to_string());
+    }
+    for point in pages.iter_mut().flat_map(|d| &mut d.variant.connections.interruptions) {
+        if point.values.connection_scope().is_empty() || scopes.get(&point.label).is_some_and(|all| all.len() < 2) {
+            point.values.remove(crate::functions::CONNECTION_SCOPE);
+        }
+    }
+    !scopes.is_empty()
+}
+
+/// Puts the potential definition points of the export that name a potential and lie on a wire on their pages, and defines
+/// the potentials. Points of one name define one potential: the first that names a value gives it. Returns the points by
+/// page and index.
+fn place_potentials(project: &mut Project, pages: &[ExportPage]) -> Vec<(usize, usize)> {
+    let mut placed = Vec::new();
+    for (at, page) in pages.iter().enumerate() {
+        for (i, m) in page.variant.connection_markers.iter().enumerate() {
+            let Some(found) = (m.kind == ema::POTENTIAL_POINT).then(|| potential(&m.properties)).flatten() else { continue };
+            if openecraft_core::conndef::wire_at(&project.pages[at], m.position).is_none() {
+                continue;
+            }
+            let id = project.new_id();
+            project.pages[at].symbols.push(crate::model::SymbolInst { id, sym: crate::symbols::POTENTIAL_POINT.into(), pos: m.position, label: found.name.clone(), pins: vec![String::new()], ..Default::default() });
+            keep_object_id(project, &m.object, id);
+            placed.push((at, i));
+            match project.potentials.iter_mut().find(|d| d.name == found.name) {
+                Some(d) => complete_potential(d, found),
+                None => project.potentials.push(found),
+            }
+        }
+    }
+    placed
+}
+
+/// The potential a definition point names (33000), as its properties define it: 31006 the type, 33003 the value, 33004 the
+/// frequency, 33001 the superior potential, 20045 the remark, and the values of its connections as [`take_values`] reads
+/// them. The numbers of the types are those of `PinPotentialType` in EPLAN's API reference; M is the reference point of a
+/// direct voltage and PEN a protective conductor.
+fn potential(properties: &BTreeMap<String, String>) -> Option<PotentialDef> {
+    let text = |name: &str| openecraft_parts::language_text(properties.get(name).map_or("", String::as_str)).trim().to_string();
+    let name = Some(text("P33000")).filter(|n| !n.is_empty())?;
+    let mut of_wires = crate::model::ConnDef::default();
+    take_values(&mut of_wires, properties);
+    let kind = match text("P31006").as_str() {
+        "1" => PotentialKind::L,
+        "2" => PotentialKind::N,
+        "3" | "8" => PotentialKind::Pe,
+        "4" => PotentialKind::DcPlus,
+        "5" | "6" => PotentialKind::DcMinus,
+        _ => PotentialKind::Other,
+    };
+    Some(PotentialDef {
+        kind,
+        // EPLAN gives the name as the value where nothing was entered.
+        voltage: Some(text("P33003")).filter(|v| *v != name).unwrap_or_default(),
+        frequency: text("P33004").replace(',', ".").parse().ok().filter(|f| (0.0..=crate::potentials::MAX_FREQUENCY).contains(f)).unwrap_or(0.),
+        signal_of: Some(text("P33001")).filter(|v| *v != name).unwrap_or_default(),
+        description: text("P20045"),
+        color: of_wires.color,
+        cross_section: of_wires.cross_section,
+        wire_type: of_wires.wire_type,
+        part: of_wires.part,
+        name,
+        ..Default::default()
+    })
+}
+
+/// Gives a potential what a further definition point names and the ones before did not.
+fn complete_potential(d: &mut PotentialDef, more: PotentialDef) {
+    if d.kind == PotentialKind::Other {
+        d.kind = more.kind;
+    }
+    if d.frequency == 0. {
+        d.frequency = more.frequency;
+    }
+    for (own, given) in [(&mut d.voltage, more.voltage), (&mut d.signal_of, more.signal_of), (&mut d.description, more.description), (&mut d.color, more.color), (&mut d.cross_section, more.cross_section), (&mut d.wire_type, more.wire_type), (&mut d.part, more.part)] {
+        if own.is_empty() {
+            *own = given;
+        }
+    }
+}
+
+/// Gives a connection definition point the values of its properties: 31004 the colour, or the number of a core, which is
+/// none of a wire; 31002 the cross-section and 31059 its unit, of which 0 (mm²) is known; 31048 the type, 31000 the length
+/// in metres, 31011 the designation, 31009 the description and 20100 the part. False: it has no value.
+fn take_values(point: &mut crate::model::ConnDef, properties: &BTreeMap<String, String>) -> bool {
+    let text = |name: &str| Some(openecraft_parts::language_text(properties.get(name)?).trim().to_string()).filter(|t| !t.is_empty());
+    let number = |name: &str| text(name)?.replace(',', ".").parse::<f32>().ok().filter(|n| n.is_finite() && *n > 0.);
+    let millimetres = text("P31059").is_none_or(|unit| unit == "0") && number("P31002").is_some();
+    let cross_section = text("P31002").map(|c| if millimetres { format!("{c} mm²") } else { c });
+    let mut any = false;
+    for (field, value) in [
+        (&mut point.color, text("P31004").filter(|c| c.chars().any(char::is_alphabetic))),
+        (&mut point.cross_section, cross_section),
+        (&mut point.wire_type, text("P31048")),
+        (&mut point.number, text("P31011")),
+        (&mut point.description, text("P31009")),
+        (&mut point.part, text("P20100_1")),
+    ] {
+        if let Some(value) = value {
+            *field = value;
+            any = true;
+        }
+    }
+    if let Some(length) = number("P31000") {
+        point.length = length;
+        any = true;
+    }
+    any
 }
 
 /// Keeps the object ID a record has in EPLAN as the foreign key of what it became.
@@ -297,17 +511,6 @@ fn keep_object_id(project: &mut Project, foreign: &str, object: u64) {
     }
 }
 
-/// Draws the automatic connections of a page. EPLAN's run through a box to the connection
-/// points on its outline and inside it, so the symbols without connection points are no
-/// obstacles here.
-fn connect(project: &mut Project, at: usize, ids: &BTreeSet<u64>) -> Vec<u64> {
-    let all = std::mem::take(&mut project.pages[at].symbols);
-    project.pages[at].symbols = all.iter().filter(|s| project.symbol(&s.sym).is_none_or(|d| !d.pins.is_empty())).cloned().collect();
-    let added = routing::apply_autoconnect_to(project, at, ids, Some(ids));
-    project.pages[at].symbols = all;
-    added
-}
-
 /// Draws a cable definition line on page `at`: the wires it crosses become cores of its
 /// cable. Returns the connection definition points that name one, by their index.
 #[allow(clippy::too_many_arguments)]
@@ -315,7 +518,7 @@ fn add_cable_line(project: &mut Project, at: usize, line: &ema::CableLine, key: 
     // The cable has the structure texts of the box its line lies in, as a device has; the
     // same designation under another structure is another cable.
     let mid = (line.a + line.b) * 0.5;
-    let tag = if line.cable.is_empty() { String::new() } else { crate::structure::complete_at(&project.pages[at], mid, &line.cable) };
+    let (tag, key) = if line.cable.is_empty() { (String::new(), key) } else { complete(&project.pages[at], mid, &line.structure, &line.cable, key) };
     // A cable the export names twice under another structure is a second cable the import
     // cannot tell apart: the first keeps the tag, this line is left out.
     if !tag.is_empty() && *owners.entry(tag.clone()).or_insert_with(|| key.to_string()) != key {
@@ -458,7 +661,7 @@ fn insert_page(project: &mut Project, after: usize, variant: &ema::Variant, key:
         let device = devices.get(symbol.sym.as_str());
         // A terminal keeps the designation it has on its strip as its label.
         let label = device.filter(|d| d.symbol.func == crate::symbols::Func::Terminal).map_or("", |d| d.symbol.default_label.as_str()).to_string();
-        placed.push((symbol.tag.clone(), label, device.map(|d| d.parts.clone()).unwrap_or_default()));
+        placed.push((symbol.tag.clone(), label, device.map(|d| d.parts.clone()).unwrap_or_default(), device.map_or("", |d| d.structure.as_str())));
         objects.push(device.map_or("", |d| d.object.as_str()));
         symbol.set_tag("");
     }
@@ -468,14 +671,14 @@ fn insert_page(project: &mut Project, after: usize, variant: &ema::Variant, key:
     let page = &mut project.pages[at];
     let first = page.symbols.len().saturating_sub(placed.len());
     let objects: Vec<(&str, u64)> = objects.into_iter().zip(page.symbols[first..].iter().map(|s| s.id)).collect();
-    let full: Vec<(usize, String, String, Vec<PartRef>)> = placed
+    let full: Vec<_> = placed
         .into_iter()
         .enumerate()
-        .filter(|(_, (tag, _, _))| !tag.is_empty())
-        .map(|(i, (tag, label, parts))| (first + i, crate::structure::complete_at(page, page.symbols[first + i].pos, &tag), label, parts))
+        .filter(|(_, (tag, ..))| !tag.is_empty())
+        .map(|(i, (tag, label, parts, structure))| (first + i, complete(page, page.symbols[first + i].pos, structure, &tag, key), label, parts))
         .collect();
     let mut linked = Vec::new();
-    for (i, tag, label, parts) in full {
+    for (i, (tag, key), label, parts) in full {
         // The same tag under another structure key is another device the import cannot
         // tell apart: the first keeps the tag, the later ones are left without.
         if owners.entry(tag.clone()).or_insert_with(|| key.to_string()) == key {
@@ -491,7 +694,8 @@ fn insert_page(project: &mut Project, after: usize, variant: &ema::Variant, key:
         }
     }
     for d in variant.devices.iter().filter(|d| !d.tag.is_empty() && !d.parts.is_empty() && d.symbol.prims.is_empty() && d.symbol.pins.is_empty()) {
-        undrawn.push((crate::structure::complete_at(page, d.position, &d.tag), key.to_string(), d.parts.clone()));
+        let (tag, key) = complete(page, d.position, &d.structure, &d.tag, key);
+        undrawn.push((tag, key.to_string(), d.parts.clone()));
     }
     for (tag, parts) in linked {
         add_parts(project, &tag, &parts);
@@ -744,17 +948,34 @@ fn pages(text: &str) -> Pages {
                 let end = if empty { Some(at) } else { text[at..].find("</O4>").map(|i| at + i + "</O4>".len()) };
                 let Some(end) = end else {
                     out.left_out.unreadable += 1;
+                    out.left_out.entries.push(unread::page(Kind::UnreadablePage, &tag));
                     break;
                 };
                 match xml::parse(&text[start..end]) {
                     Ok(page) => out.schematic.push(page),
-                    Err(_) => out.left_out.unreadable += 1,
+                    Err(_) => {
+                        out.left_out.unreadable += 1;
+                        out.left_out.entries.push(unread::page(Kind::UnreadablePage, &tag));
+                    }
                 }
                 at = end;
             }
-            Some("3" | "21") => out.left_out.generated += 1,
-            Some("8" | "40") => out.left_out.layout += 1,
-            _ => out.left_out.other += 1,
+            kind => {
+                let kind = match kind {
+                    Some("3" | "21") => Kind::GeneratedPage,
+                    Some("8" | "40") => Kind::LayoutPage,
+                    _ => Kind::OtherPage,
+                };
+                match kind {
+                    Kind::GeneratedPage => out.left_out.generated += 1,
+                    Kind::LayoutPage => out.left_out.layout += 1,
+                    _ => out.left_out.other += 1,
+                }
+                // Of its properties only the description is of use.
+                let props = text[at..].trim_start().strip_prefix("<P11").filter(|_| !empty).and_then(|p| p.split('>').next());
+                let props = props.and_then(|p| xml::parse(&format!("<P11{}/>", p.trim_end_matches('/'))).ok());
+                out.left_out.entries.push(unread::page(kind, &Element { children: props.into_iter().collect(), ..tag }));
+            }
         }
     }
     out
@@ -771,6 +992,21 @@ fn wanted<'a>(variants: impl Iterator<Item = &'a ema::Variant>) -> Vec<definitio
         })
         .collect();
     all.into_iter().collect()
+}
+
+/// The symbols of the function placements that the reader also draws without a definition, with a ring at the connection
+/// point: the file can have the symbol itself. Those of `SPECIAL` stay with the reader, which knows what they mean.
+fn own_symbols(pages: &[Element], libraries: &BTreeMap<&str, &str>) -> BTreeSet<definitions::Wanted> {
+    let mut out = BTreeSet::new();
+    let mut open: Vec<&Element> = pages.iter().collect();
+    while let Some(el) = open.pop() {
+        open.extend(&el.children);
+        let number = el.attribute("A1262").filter(|n| el.name == "O17" && !n.starts_with('-'));
+        if let (Some(library), Some(number)) = (el.attribute("A1261").and_then(|l| libraries.get(l)).filter(|l| **l != "SPECIAL"), number) {
+            out.insert((library.to_string(), number.to_string(), Some(el.attribute("A1263").and_then(|v| v.parse().ok()).unwrap_or(0))));
+        }
+    }
+    out
 }
 
 /// The page description: the language texts of `P11011`.

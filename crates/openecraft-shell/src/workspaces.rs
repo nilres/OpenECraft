@@ -165,6 +165,7 @@ pub fn window_panes(layout: &Layout) -> Vec<crate::dock::ToolPane> {
                 "library_items" => T::LibraryItems,
                 "report_blocks" => T::ReportBlocks,
                 "harnesses" => T::Harnesses,
+                "machining" => T::Machining,
                 "field_wiring" => T::FieldWiring,
                 "buildings" => T::Buildings,
                 "plugs" => T::Plugs,

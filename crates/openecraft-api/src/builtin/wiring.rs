@@ -1,19 +1,20 @@
 //! Wiring assistant commands: the routed wires of the panel layout as a checklist with
 //! the wiring state, marking wires as wired or as a problem.
 
-use crate::builtin::common::{check_placeholders, int_in};
-use crate::params::{optional, optional_values, param, Args, Kind};
+use crate::builtin::common::{check_placeholders, int_in, words};
+use crate::params::{optional, optional_values, param, param_values, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::potentials::PotentialKind;
 use openecraft_core::model::{ConnectionEnd, NumberPer, NumberScheme, Project};
 use openecraft_core::production::{self, EndTreatment, FerruleCode, Termination, Twin};
-use openecraft_core::wiring::{self, Mark, Order, Status};
+use openecraft_core::wiring::{self, Order, Side, State, Status, Verdict};
 use openecraft_core::marking;
-use openecraft_core::wirenum;
+use openecraft_core::wirenum::{self, Overwrite, Remove};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
+use std::collections::HashSet;
 
 pub struct Wiring;
 
@@ -27,6 +28,9 @@ impl Plugin for Wiring {
     }
 }
 
+const RUN_PAGES: Param = optional("pages", Kind::Str, tr_const!("Only connections with a wire on these pages, comma-separated (default: all)"));
+const RUN_WIRES: Param = optional("wires", Kind::Str, tr_const!("Only the connections of the wires with these IDs, comma-separated; added to those of the pages"));
+
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
@@ -36,7 +40,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("enclosure", Kind::Str, tr_const!("Enclosure name (all if missing)")),
             optional_values("order", tr_const!("device (default), position, cross_section or number"), &Order::KEYS),
-            optional("status", Kind::Str, tr_const!("Only wires with this state: open, wired, changed or problem")),
+            optional("status", Kind::Str, tr_const!("Only wires with this state: open, one_end, locked, wired, changed, problem or wrong")),
+            optional_values("check", tr_const!("Only wires whose check is here: not_wired, to_check, correct or wrong"), &["not_wired", "to_check", "correct", "wrong"]),
         ],
         run: |c, a| wiring_list(c.project(), a),
     },
@@ -59,6 +64,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| mounting_list(c.project(), a),
     },
     CtxSpec {
+        name: "find_by_code",
+        help: tr_const!("Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number"),
+        params: &[param("code", Kind::Str, tr_const!("The scanned or typed code"))],
+        run: |c, a| Ok(find_by_code(c.project(), a.req("code"))),
+    },
+    CtxSpec {
         name: "terminations",
         help: tr_const!("Lists the terminations chosen for wire ends and the kinds there are"),
         params: &[],
@@ -67,8 +78,48 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "renumber_wires",
         help: tr_const!("Numbers the wires by the numbering scheme of the project"),
-        params: &[optional("overwrite_fixed", Kind::Bool, tr_const!("Also renumber wires with a fixed number"))],
+        params: &[
+            optional("overwrite_fixed", Kind::Bool, tr_const!("Also renumber wires with a fixed number")),
+            optional_values("overwrite", tr_const!("Which numbers are replaced: automatic (default; those set by hand stay), all, or none (only connections without a number get one)"), &Overwrite::KEYS),
+            RUN_PAGES,
+            RUN_WIRES,
+            optional("start", Kind::Int, tr_const!("First counter of this run (default: the project's setting)")),
+            optional("step", Kind::Int, tr_const!("Step of the counter in this run (default: the project's setting)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the old and new numbers, change nothing")),
+        ],
         run: renumber_wires,
+    },
+    CtxSpec {
+        name: "next_wire_number",
+        help: tr_const!("Gives the next wire number that no connection has, without setting it: after a number its last digits counted on, else the first free counted number of the numbering"),
+        params: &[optional("after", Kind::Str, tr_const!("Wire number to count on from, e.g. W102"))],
+        run: |c, a| {
+            let open = openecraft_core::netlist::Netlist::build(c.project(), false);
+            Ok(json!({ "number": openecraft_core::wirenum::next_free(c.project(), &open, a.str("after").unwrap_or_default()) }))
+        },
+    },
+    CtxSpec {
+        name: "carry_over_wire_number",
+        help: tr_const!("Gives the connections that still have a wire number the new one, set by hand, after the number of one of them was changed; connections on released pages keep theirs, as do those of a potential kind the wire numbering leaves out"),
+        params: &[
+            param("from", Kind::Str, tr_const!("The old wire number")),
+            param("to", Kind::Str, tr_const!("The new wire number")),
+            RUN_PAGES,
+            RUN_WIRES,
+            optional("dry_run", Kind::Bool, tr_const!("Only list the old and new numbers, change nothing")),
+        ],
+        run: carry_over_wire_number,
+    },
+    CtxSpec {
+        name: "remove_wire_numbers",
+        help: tr_const!("Removes the numbers of wires; connections on released pages keep theirs"),
+        params: &[
+            optional_values("which", tr_const!("Which numbers go: automatic (default), manual (set by hand) or all"), &Remove::KEYS),
+            RUN_PAGES,
+            RUN_WIRES,
+            optional("dry_run", Kind::Bool, tr_const!("Only list the old and new numbers, change nothing")),
+        ],
+        run: remove_wire_numbers,
     },
     CtxSpec {
         name: "set_wire_numbering",
@@ -77,6 +128,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional_values("scheme", tr_const!("sequential, page_column, potential or format"), &NumberScheme::KEYS),
             optional_values("per", tr_const!("connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)"), &NumberPer::KEYS),
             optional("format", Kind::Str, tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}")),
+            optional("plc_format", Kind::Str, tr_const!("Format of the connections at PLC inputs and outputs, whatever the scheme: the placeholders of the point (list_plc_numbering), e.g. {address}, and {n}; empty: they are numbered like all others")),
+            optional_values("plc_extent", tr_const!("Which connections plc_format is for: connection (at the PLC point; default) or net (also behind terminals)"), &["connection", "net"]),
             optional("prefix", Kind::Str, tr_const!("Put in front of the numbers, e.g. W")),
             optional("start", Kind::Int, tr_const!("First counter value (default 1)")).range(0, u32::MAX as i64),
             optional("step", Kind::Int, tr_const!("Counting step (default 1)")).range(1, u32::MAX as i64),
@@ -87,25 +140,39 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "mark_wire",
-        help: tr_const!("Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends"),
+        help: tr_const!("Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends"),
         params: &[
             param("from", Kind::Str, tr_const!("One end, e.g. -K1:A1")),
             param("to", Kind::Str, tr_const!("Other end, e.g. -X1:3")),
-            param("state", Kind::Str, tr_const!("wired, problem or open")),
+            param("state", Kind::Str, tr_const!("wired, from or to (only this end is connected), locked (not to be wired for now), problem or open")),
             optional("note", Kind::Str, tr_const!("Note, e.g. what the problem is")),
         ],
         run: mark_wire,
+    },
+    CtxSpec {
+        name: "check_wire",
+        help: tr_const!("Records whether a wired wire is correct or wrong, or takes the verdict back; the wire is given by its two ends. A program is recorded under its own name; the project can leave the check to a person (set_wiring_check_policy)"),
+        params: &[
+            param("from", Kind::Str, tr_const!("One end, e.g. -K1:A1")),
+            param("to", Kind::Str, tr_const!("Other end, e.g. -X1:3")),
+            param_values("verdict", tr_const!("correct, wrong (to be corrected) or none (to be checked again)"), &["correct", "wrong", "none"]),
+            optional("note", Kind::Str, tr_const!("Note, e.g. what is to be corrected")),
+            optional("user", Kind::Str, tr_const!("Who checked it")),
+            optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)")),
+        ],
+        run: check_wire,
     },
     CtxSpec {
         name: "set_marking_scheme",
         help: tr_const!("Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export"),
         params: &[
             param("name", Kind::Str, tr_const!("Name of the scheme")),
-            optional("columns", Kind::Str, tr_const!("Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No")),
+            optional("columns", Kind::Str, tr_const!("Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description")),
             optional("separator", Kind::Str, tr_const!("Separator: semicolon, comma or tab")),
             optional("header", Kind::Bool, tr_const!("First row with the column names")),
             optional("one_row_per_label", Kind::Bool, tr_const!("One row per printed label instead of a count")),
             optional("categories", Kind::Str, tr_const!("Markers, comma separated: device, terminal, wire, cable (empty: all)")),
+            optional("file", Kind::Object, tr_const!("Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)")),
             optional("select", Kind::Bool, tr_const!("Use this scheme for the marking export")),
             optional("remove", Kind::Bool, tr_const!("Remove the scheme from the project")),
         ],
@@ -116,7 +183,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Moves a column of a labeling scheme before another column; the order is the one of the exported marking"),
         params: &[
             optional("name", Kind::Str, tr_const!("Name of the scheme (empty: the selected one)")),
-            param("column", Kind::Str, tr_const!("Column to move: Material, Category, Text, Count, Enclosure, Group, No")),
+            param("column", Kind::Str, tr_const!("Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description")),
             optional("before", Kind::Str, tr_const!("Column to put it before; without it: at the end")),
         ],
         run: move_marking_column,
@@ -146,6 +213,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("to", Kind::Str, tr_const!("Other end of the wire, e.g. -X1:3: only this wire")),
         ],
         run: set_termination,
+    },
+    CtxSpec {
+        name: "set_stripping_length",
+        help: tr_const!("Sets the stripping length of a wire end by hand; without it the length follows from the termination"),
+        params: &[
+            param("at", Kind::Str, tr_const!("Connection point, e.g. -K1:13")),
+            param("to", Kind::Str, tr_const!("Other end of the wire, e.g. -X1:3")),
+            optional("length", Kind::Num, tr_const!("Stripping length in mm (0 or left out: that of the termination)")),
+        ],
+        run: set_stripping_length,
     },
     CtxSpec {
         name: "set_ferrule_length",
@@ -195,12 +272,93 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
+/// The wires the parameters `pages` and `wires` name; `None` without both: the whole project.
+fn run_wires(prj: &Project, a: &Args) -> Result<Option<HashSet<u64>>, String> {
+    let given = |name| a.str(name).is_some_and(|v| !v.trim().is_empty());
+    if !given("pages") && !given("wires") {
+        return Ok(None);
+    }
+    let mut wires = wirenum::wires_on_pages(prj, &super::devices::page_list(prj, a.str("pages"))?);
+    for word in words(a.str("wires").unwrap_or_default()) {
+        let id = word.parse::<u64>().ok().filter(|id| prj.pages.iter().any(|pg| pg.wires.iter().any(|w| w.id == *id)));
+        wires.insert(id.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire {}", word)))?);
+    }
+    Ok(Some(wires))
+}
+
+/// The changes of a run: each connection by its first wire with page, old and new number.
+fn number_changes(prj: &Project, changes: &[wirenum::Change]) -> Value {
+    changes
+        .iter()
+        .filter_map(|c| {
+            let &(page, wire) = c.wires.iter().min()?;
+            Some(json!({ "page": prj.page_full_name(&prj.pages[page]), "wire": wire, "old": c.old, "new": c.new }))
+        })
+        .collect()
+}
+
 fn renumber_wires(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let overwrite = match a.str("overwrite") {
+        Some(key) => Overwrite::from_key(key).unwrap_or_default(),
+        None if a.flag("overwrite_fixed") => Overwrite::All,
+        None => Overwrite::Automatic,
+    };
+    let run = wirenum::Run {
+        wires: run_wires(ctx.project(), a)?,
+        overwrite,
+        start: int_in(a, "start", 0, 1_000_000)?.map(|v| v as u32),
+        step: int_in(a, "step", 1, 1000)?.map(|v| v as u32),
+        keep_released: true,
+    };
+    if a.flag("dry_run") {
+        let prj = ctx.project();
+        let an = Analysis::build(prj);
+        let changes = wirenum::plan(prj, &an.open, &an.netlist, &run).changes(prj);
+        return Ok(json!({ "dry_run": true, "changes": number_changes(prj, &changes) }));
+    }
     ctx.edit(|prj| {
         let an = Analysis::build(prj);
-        let n = wirenum::renumber(prj, &an.open, &an.netlist, a.flag("overwrite_fixed"));
+        let n = wirenum::plan(prj, &an.open, &an.netlist, &run).apply(prj);
         Ok(json!({ "renumbered": n }))
     })
+}
+
+fn carry_over_wire_number(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let (from, to) = (a.req("from").trim(), a.req("to").trim());
+    if from.is_empty() || to.is_empty() {
+        return Err(tr("The old and the new wire number are needed").to_string());
+    }
+    if from == to {
+        return Err(tr("The old and the new wire number are the same").to_string());
+    }
+    let prj = ctx.project();
+    let wires = run_wires(prj, a)?;
+    let an = Analysis::build(prj);
+    let (changes, released) = wirenum::carried(prj, &an.open, &an.netlist, from, to, wires.as_ref());
+    let answer = json!({ "dry_run": a.flag("dry_run"), "changes": number_changes(prj, &changes), "released": released });
+    if !a.flag("dry_run") && !changes.is_empty() {
+        ctx.edit(|prj| {
+            let numbers: Vec<(&[(usize, u64)], &str)> = changes.iter().map(|c| (c.wires.as_slice(), c.new.as_str())).collect();
+            openecraft_core::model::connection::set_numbers(prj, &numbers, true);
+            Ok(())
+        })?;
+    }
+    Ok(answer)
+}
+
+fn remove_wire_numbers(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let which = a.str("which").and_then(Remove::from_key).unwrap_or_default();
+    let wires = run_wires(ctx.project(), a)?;
+    let remove = |prj: &mut Project| {
+        let open = openecraft_core::netlist::Netlist::build(prj, false);
+        wirenum::remove(prj, &open, wires.as_ref(), which)
+    };
+    if a.flag("dry_run") {
+        let mut prj = ctx.project().clone();
+        let changes = remove(&mut prj);
+        return Ok(json!({ "dry_run": true, "changes": number_changes(&prj, &changes) }));
+    }
+    ctx.edit(|prj| Ok(json!({ "removed": remove(prj).len() })))
 }
 
 fn scheme_code(s: NumberScheme) -> &'static str {
@@ -246,6 +404,15 @@ fn set_wire_numbering(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             check_placeholders(v, &["n", "page", "column", "row", "potential", "kind", "color", "cross_section"])?;
             s.format = v.trim().to_string();
         }
+        if let Some(v) = a.str("plc_format").map(str::trim) {
+            if !v.is_empty() {
+                openecraft_core::plc_numbering::wire_format(v)?;
+            }
+            s.plc_format = v.to_string();
+        }
+        if let Some(v) = a.str("plc_extent") {
+            s.plc_net = v.trim() == "net";
+        }
         if let Some(v) = a.str("prefix") {
             s.prefix = v.trim().to_string();
         }
@@ -266,7 +433,7 @@ fn set_wire_numbering(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             s.skip_kinds = kinds;
         }
         Ok(json!({
-            "scheme": scheme_code(s.scheme), "per": per_code(s.per), "format": s.format, "prefix": s.prefix, "start": s.start, "step": s.step, "digits": s.digits,
+            "scheme": scheme_code(s.scheme), "per": per_code(s.per), "format": s.format, "plc_format": s.plc_format, "plc_extent": if s.plc_net { "net" } else { "connection" }, "prefix": s.prefix, "start": s.start, "step": s.step, "digits": s.digits,
             "skip_kinds": s.skip_kinds.iter().map(|k| kind_code(*k)).collect::<Vec<_>>()
         }))
     })
@@ -295,7 +462,7 @@ fn scheme_json(prj: &Project, s: &marking::Scheme) -> Value {
     };
     json!({
         "name": s.name, "builtin": marking::is_builtin(&s.name), "standard": prj.resolve("labeling_scheme", &s.name).map(|r| r.standard), "columns": s.columns.iter().map(|c| c.code()).collect::<Vec<_>>(), "separator": separator,
-        "header": s.header, "one_row_per_label": s.one_row_per_label, "categories": s.categories.iter().map(|c| c.code()).collect::<Vec<_>>()
+        "header": s.header, "one_row_per_label": s.one_row_per_label, "categories": s.categories.iter().map(|c| c.code()).collect::<Vec<_>>(), "file": s.file
     })
 }
 
@@ -324,7 +491,7 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return marking_schemes(prj, a);
         }
         let known = marking::scheme(prj, Some(&name));
-        let changes = known.is_none() || ["columns", "separator", "header", "one_row_per_label", "categories"].iter().any(|k| a.value(k).is_some());
+        let changes = known.is_none() || ["columns", "separator", "header", "one_row_per_label", "categories", "file"].iter().any(|k| a.value(k).is_some());
         if changes {
             prj.refuse_shadowed("labeling_scheme", &name)?;
         }
@@ -357,6 +524,10 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(cats) = a.str("categories") {
             s.categories = crate::builtin::common::words(cats).into_iter().map(|c| marking::Category::parse(c).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown marker category: {}", c)))).collect::<Result<_, _>>()?;
         }
+        if let Some(v) = a.value("file") {
+            *s.file = label_file(&s.file, v)?;
+            marking::check(&s)?;
+        }
         // One only chosen stays as it is.
         if changes {
             match prj.marking.schemes.iter_mut().find(|x| x.name == name) {
@@ -369,6 +540,20 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         marking_schemes(prj, a)
     })
+}
+
+/// The settings `v` gives in place of those of `now`; a name that is none is refused.
+fn label_file(now: &marking::LabelFile, v: &Value) -> Result<marking::LabelFile, String> {
+    const KEYS: [&str; 11] = ["report", "report_scheme", "header", "label", "footer", "across", "between", "rows_per_page", "repeat", "format", "encoding"];
+    let given = v.as_object().ok_or_else(|| tr_fmt!("Parameter {} has the wrong type", "file"))?;
+    if let Some(key) = given.keys().find(|k| !KEYS.contains(&k.as_str())) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", key)));
+    }
+    let mut all = serde_json::to_value(now).map_err(|e| e.to_string())?;
+    if let Some(all) = all.as_object_mut() {
+        all.extend(given.clone());
+    }
+    serde_json::from_value(all).map_err(|e| tr_fmt!("Invalid labeling file: {}", e))
 }
 
 /// The labeling scheme `raw` names: a scheme of the project or its standards of that name as stored (one with blanks
@@ -401,12 +586,6 @@ fn mounting_list(prj: &Project, a: &Args) -> Result<Value, String> {
         Some(name) => Some(prj.layout.enclosures.iter().position(|e| e.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?),
         None => None,
     };
-    let code = |s: mounting::Status| match s {
-        mounting::Status::Open => "open",
-        mounting::Status::Done => "mounted",
-        mounting::Status::Changed => "changed",
-        mounting::Status::Problem => "problem",
-    };
     let steps: Vec<Value> = mounting::steps(prj, enclosure)
         .into_iter()
         .map(|s| {
@@ -414,7 +593,7 @@ fn mounting_list(prj: &Project, a: &Args) -> Result<Value, String> {
             let it = &e.items[s.item];
             json!({
                 "enclosure": e.name, "item": it.id, "title": mounting::item_title(it), "phase": s.phase.title(), "part": it.part,
-                "face": format!("{:?}", it.face).to_lowercase(), "x": it.x, "y": it.y, "width": it.w, "height": it.h, "state": code(s.status), "note": s.note
+                "face": format!("{:?}", it.face).to_lowercase(), "x": it.x, "y": it.y, "width": it.w, "height": it.h, "state": mounted_code(s.status), "note": s.note
             })
         })
         .collect();
@@ -442,10 +621,27 @@ fn remove_old_mounting_marks(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     ctx.edit(|prj| Ok(json!({ "removed": openecraft_core::mounting::remove_stale(prj) })))
 }
 
-fn status_code(s: Status) -> &'static str {
+fn find_by_code(prj: &Project, code: &str) -> Value {
+    use openecraft_core::mounting;
+    use openecraft_harness_formats::workshop_code;
+    let an = Analysis::build(prj);
+    let wires = workshop_code::wires(prj, &an, code).into_iter().map(|i| {
+        let w = &an.wiring[i];
+        json!({ "enclosure": w.enclosure_names(&prj.layout), "from": w.from, "to": w.to, "number": w.number, "status": wiring::status(prj, w).code(), "check": wiring::check(prj, w).code() })
+    });
+    let items = workshop_code::items(prj, code).into_iter().filter_map(|(e, id)| {
+        let e = &prj.layout.enclosures[e];
+        let it = e.item(id)?;
+        Some(json!({ "enclosure": e.name, "item": id, "title": mounting::item_title(it), "part": it.part, "state": mounted_code(mounting::status(prj, it)) }))
+    });
+    json!({ "wires": wires.collect::<Vec<_>>(), "items": items.collect::<Vec<_>>() })
+}
+
+fn mounted_code(s: openecraft_core::mounting::Status) -> &'static str {
+    use openecraft_core::mounting::Status;
     match s {
         Status::Open => "open",
-        Status::Done => "wired",
+        Status::Done => "mounted",
         Status::Changed => "changed",
         Status::Problem => "problem",
     }
@@ -464,10 +660,15 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
     let filter = a.str("status").map(|s| s.trim().to_ascii_lowercase());
     let steps: Vec<Value> = wiring::steps(prj, &an.ends, &an.wiring, enclosure, order)
         .into_iter()
-        .filter(|st| filter.as_deref().is_none_or(|f| status_code(st.status) == f))
+        .filter(|st| filter.as_deref().is_none_or(|f| st.status.code() == f))
+        .filter(|st| a.str("check").is_none_or(|c| wiring::check(prj, &an.wiring[st.wire]).code() == c.trim()))
         .map(|st| {
             let w = &an.wiring[st.wire];
-            let ends = [end_json(&w.from, st.ends[0], st.twins[0].as_ref()), end_json(&w.to, st.ends[1], st.twins[1].as_ref())];
+            let mut ends = [end_json(&w.from, st.ends[0], st.twins[0].as_ref()), end_json(&w.to, st.ends[1], st.twins[1].as_ref())];
+            for (end, at) in ends.iter_mut().zip([&w.from, &w.to]) {
+                let [min, max] = an.ends.clamp(at).torque.map(super::panel::known);
+                (end["min_torque_nm"], end["max_torque_nm"]) = (json!(min), json!(max));
+            }
             json!({
                 "enclosure": w.enclosure_names(&prj.layout),
                 "from": w.from,
@@ -480,7 +681,11 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
                 "strip_mm": st.ends[0].map(|e| e.strip),
                 "ferrule": st.ends[0].and_then(|e| e.ferrule).map(|f| f.part),
                 "ends": ends,
-                "status": status_code(st.status),
+                "status": st.status.code(),
+                "check": wiring::check(prj, w).code(),
+                "checked_by": wiring::verdict_of(prj, w).map(|c| c.by.as_str()),
+                "checked_on": wiring::verdict_of(prj, w).map(|c| c.date.as_str()),
+                "connected": if let Status::OneEnd(side) = st.status { Some(side.of(w)) } else { None },
                 "note": st.note,
             })
         })
@@ -493,6 +698,10 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
             "wired": p.done - p.changed,
             "changed": p.changed,
             "problems": p.problems,
+            "wrong": p.wrong,
+            "checked": p.checked,
+            "one_end": p.one_end,
+            "locked": p.locked,
             "percent": (p.fraction() * 1000.0).round() / 10.0,
             "length_wired_m": (p.length_done / 10.0).round() / 100.0,
             "length_total_m": (p.length_total / 10.0).round() / 100.0,
@@ -503,10 +712,13 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn mark_wire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let mark = match a.req("state").trim().to_ascii_lowercase().as_str() {
-            "wired" | "done" => Some(Mark::Done),
-            "problem" => Some(Mark::Problem),
-            "open" => None,
+        let mut state = match a.req("state").trim().to_ascii_lowercase().as_str() {
+            "wired" | "done" => State::Wired,
+            "problem" => State::Problem,
+            "open" => State::Open,
+            "from" => State::End(Side::From),
+            "to" => State::End(Side::To),
+            "locked" => State::Locked,
             x => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown state: {}", x))),
         };
         let an = Analysis::build(prj);
@@ -516,9 +728,31 @@ fn mark_wire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             .iter()
             .find(|w| ends_match(w, from, to))
             .ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No routed wire {} – {}", from, to)))?;
-        wiring::set_mark(prj, w, mark, a.str("note").unwrap_or_default());
+        // The ends as given, not as the wire is routed.
+        if let State::End(side) = &mut state {
+            let point = if *side == Side::From { from } else { to };
+            *side = if w.from.trim() == point { Side::From } else { Side::To };
+        }
+        wiring::set_state(prj, w, state, a.str("note").unwrap_or_default())?;
         let p = wiring::progress(prj, &an.wiring, None);
-        Ok(json!({ "from": w.from, "to": w.to, "status": status_code(wiring::status(prj, w)), "wired": p.done - p.changed, "total": p.total }))
+        Ok(json!({ "from": w.from, "to": w.to, "status": wiring::status(prj, w).code(), "wired": p.done - p.changed, "total": p.total }))
+    })
+}
+
+fn check_wire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let verdict = match a.req("verdict").trim() {
+            "correct" => Some(Verdict::Correct),
+            "wrong" => Some(Verdict::Wrong),
+            _ => None,
+        };
+        let an = Analysis::build(prj);
+        let (from, to) = (a.req("from").trim(), a.req("to").trim());
+        let w = an.wiring.iter().find(|w| ends_match(w, from, to)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No routed wire {} – {}", from, to)))?;
+        let text = |name: &str| a.str(name).unwrap_or_default();
+        wiring::set_check(prj, w, verdict, text("user"), text("date"), text("note"))?;
+        let p = wiring::progress(prj, &an.wiring, None);
+        Ok(json!({ "from": w.from, "to": w.to, "check": wiring::check(prj, w).code(), "checked": p.checked, "wrong": p.wrong, "total": p.total }))
     })
 }
 
@@ -622,8 +856,18 @@ fn set_ferrule_length(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn set_stripping_length(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (at, to) = (a.req("at").trim().to_string(), a.req("to").trim().to_string());
+        let ends = Analysis::build(prj).ends;
+        production::set_strip(prj, &ends, &at, &to, a.num("length").unwrap_or(0.0))?;
+        let cs = ends.wires_at(&at).iter().find(|(other, _)| *other == to).map_or(String::new(), |(_, cs)| cs.clone());
+        Ok(end_json(&at, ends.end(prj, &at, &to, &cs), ends.twin(prj, &at, &to).as_ref()))
+    })
+}
+
 fn terminations(prj: &Project, _: &Args) -> Result<Value, String> {
-    let chosen: Vec<Value> = prj.layout.terminations.iter().map(|t| json!({ "at": t.at, "to": t.to, "termination": t.kind.key(), "ferrule_mm": (t.sleeve > 0.0).then_some(t.sleeve), "shortened_to_mm": (t.cut > 0.0).then_some(t.cut) })).collect();
+    let chosen: Vec<Value> = prj.layout.terminations.iter().map(|t| json!({ "at": t.at, "to": t.to, "termination": t.kind.key(), "ferrule_mm": (t.sleeve > 0.0).then_some(t.sleeve), "shortened_to_mm": (t.cut > 0.0).then_some(t.cut), "strip_mm": (t.strip > 0.0).then_some(t.strip) })).collect();
     let kinds: Vec<Value> = Termination::ALL.iter().map(|k| json!({ "key": k.key(), "name": k.title() })).collect();
     let codes: Vec<Value> = FerruleCode::ALL.iter().map(|c| json!({ "key": c.key(), "name": c.title() })).collect();
     Ok(json!({ "ferrules": prj.layout.ferrules, "twin_ferrules": prj.layout.twin_ferrules, "color_code": prj.layout.ferrule_code.key(), "chosen": chosen, "kinds": kinds, "color_codes": codes }))

@@ -1,0 +1,1 @@
+- **Manual cross reference:** a text typed at a function is written before its automatic cross references, in one or several lines (*Manual cross reference* in the *Properties* tab, `function.manual_cross_reference`) ([#2445](https://github.com/nilres/OpenECraft/issues/2445)).

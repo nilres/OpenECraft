@@ -1,0 +1,1 @@
+- **Cross-sections to choose from:** the cross-section fields of wires, definition points, potentials, classes and defaults offer the usual metric, AWG and kcmil sizes or the list of the project, and show a size in the other measure (`list_cross_sections`, `set_cross_sections`).

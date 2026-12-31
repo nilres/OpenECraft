@@ -10,7 +10,7 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::forms::{self, ReportDef, ReportForm, ReportScheme};
 use openecraft_core::model::standards::scheme_key;
 use openecraft_core::model::{Page, PageKind, Project};
-use openecraft_core::report_blocks::{self, BlockLevel, ReportBlock};
+use openecraft_core::report_blocks::{self, BlockLevel, BlockNumbering, ReportBlock};
 use openecraft_core::structure::Aspect;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -71,6 +71,11 @@ impl Plugin for ReportBlocks {
                 optional("function", Kind::Str, tr_const!("Function (=) of the generated pages")),
                 optional("location", Kind::Str, tr_const!("Location (+) of the generated pages")),
                 optional("section", Kind::Str, tr_const!("Section of the generated pages (list_sections); empty: the section of the block's first page")),
+                optional("description", Kind::Str, tr_const!("Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group")),
+                optional("own_structure", Kind::Bool, tr_const!("The pages of a group take the function and location of its device tag instead of those of the block")),
+                optional("numbering", Kind::Object, tr_const!("Numbers the pages with every generation: offset (from the page before the block, 1: the next number), round (the next multiple of this number), every_group (offset and rounding for every group), subpages (further pages of a group as 60.1, 60.2); on false: the pages keep their names")),
+                optional("sheet_start", Kind::Int, tr_const!("Sheet number supplement of the first page, counting up on the others with every generation; -1: the pages keep theirs")),
+                optional("condition", Kind::Str, tr_const!("Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies")),
                 optional("frozen", Kind::Bool, tr_const!("The block is not generated again and its pages keep the content they show now; false: they follow the report again")),
             ],
             move |c, a| set_report_block(c, a, &current(&r)),
@@ -81,6 +86,7 @@ impl Plugin for ReportBlocks {
             tr_const!("Generates the pages of the report blocks again: pages that still fit stay as they are, others are added or removed; frozen blocks are left alone"),
             vec![
                 optional("name", Kind::Str, tr_const!("Only this block")),
+                optional("kind", Kind::Str, tr_const!("Only the blocks of this report, e.g. terminal_diagram")),
                 optional("out_of_date", Kind::Bool, tr_const!("Only the blocks that are out of date, without those that have a locked or protected page (named in the answer); as the last step of a batch it brings the reports up to date with it")),
             ],
             move |c, a| generate_report_blocks(c, a, &current(&r)),
@@ -92,9 +98,21 @@ impl Plugin for ReportBlocks {
             vec![
                 param("name", Kind::Str, tr_const!("Name of the scheme")),
                 param("kind", Kind::Str, tr_const!("Report the scheme belongs to")),
-                param("form", Kind::Object, tr_const!("Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}")),
+                param("form", Kind::Object, tr_const!("Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, headings [columns], subtotals, carry, new_page [columns], align {column: Left, Center or Right}")),
             ],
             move |c, a| set_report_scheme(c, a, &current(&r)),
+        );
+        let r = self.reports.clone();
+        super::placed_reports::register(reg, move || current(&r));
+        let r = self.reports.clone();
+        reg.command_ctx(
+            "set_report_form",
+            tr_const!("Sets the standard form of a report, which its pages and blocks without a scheme use"),
+            vec![
+                param("kind", Kind::Str, tr_const!("Report the form belongs to")),
+                optional("form", Kind::Object, tr_const!("The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again")),
+            ],
+            move |c, a| set_report_form(c, a, &current(&r)),
         );
         Ok(())
     }
@@ -345,6 +363,12 @@ pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Val
         "section": openecraft_core::sections::get(prj, b.section).map(|s| openecraft_core::sections::full_number(prj, s.id)).unwrap_or_default(),
         "auto": b.auto,
         "frozen": b.frozen,
+        "description": b.description,
+        "own_structure": b.own_structure,
+        "numbering": b.numbering,
+        "sheet_start": b.sheet_start,
+        "condition": b.condition,
+        "applies": report_blocks::applies(prj, b).ok(),
         "pages": pages,
     })
 }
@@ -410,6 +434,26 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
         if let Some(id) = section {
             b.section = id;
         }
+        if let Some(v) = a.str("description") {
+            b.description = v.trim().to_string();
+        }
+        if a.value("own_structure").is_some() {
+            b.own_structure = a.flag("own_structure");
+        }
+        if let Some(v) = a.str("condition") {
+            let errors = if v.trim().is_empty() { Vec::new() } else { openecraft_core::block_format::check(prj, openecraft_core::properties::ObjectClass::Project, v.trim()).errors };
+            if !errors.is_empty() {
+                return Err(errors.join(" "));
+            }
+            prj.report_blocks[index].condition = v.trim().to_string();
+        }
+        let b = &mut prj.report_blocks[index];
+        if let Some(v) = a.value("numbering") {
+            b.numbering = numbering(v)?;
+        }
+        if let Some(n) = a.value("sheet_start").and_then(Value::as_i64) {
+            b.sheet_start = if n == -1 { None } else { Some(u32::try_from(n).map_err(|_| tr_fmt!("{} is no start number", n))?) };
+        }
         let b = prj.report_blocks[index].clone();
         if !b.scheme.is_empty() && !forms::scheme_names(prj, b.kind).contains(&b.scheme) {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report scheme: {}", b.scheme)));
@@ -422,8 +466,20 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
     })
 }
 
+/// The numbering a caller gives: an object with some of its values, `on` false for none.
+fn numbering(v: &Value) -> Result<Option<BlockNumbering>, String> {
+    match v {
+        Value::Null => Ok(None),
+        Value::Object(o) if o.get("on").is_some_and(|on| on == false) => Ok(None),
+        Value::Object(o) if o.keys().all(|k| ["on", "offset", "round", "every_group", "subpages"].contains(&k.as_str())) => serde_json::from_value(v.clone()).map(Some).map_err(|e| tr_fmt!("Invalid page numbering: {}", e)),
+        _ => Err(tr_fmt!("Invalid page numbering: {}", v)),
+    }
+}
+
 fn generate_report_blocks(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {
     let reports = list.of(ctx.project());
+    let kind = a.str("kind").map(|k| report_named(&reports, k).map(|r| openecraft_core::model::ReportId::new(&r.name))).transpose()?;
+    let of_kind = kind.map(|k| report_blocks::blocks_of(ctx.project(), k));
     if a.flag("out_of_date") {
         let (mut names, mut locked) = report_blocks::stale_blocks(ctx.project(), || analysis_with(ctx.project(), reports.clone()));
         if let Some(name) = a.str("name") {
@@ -432,12 +488,21 @@ fn generate_report_blocks(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<
             }
             [&mut names, &mut locked].into_iter().for_each(|list| list.retain(|n| n == name));
         }
+        if let Some(of_kind) = &of_kind {
+            [&mut names, &mut locked].into_iter().for_each(|list| list.retain(|n| of_kind.contains(n)));
+        }
         if names.is_empty() {
             return Ok(json!({ "pages": 0, "blocks": names, "locked": locked }));
         }
         return ctx.edit(|prj| {
             let done = report_blocks::generate_blocks(prj, &analysis_with(prj, reports), &names)?;
             Ok(json!({ "pages": done.blocks.iter().map(|(_, n)| n).sum::<usize>(), "blocks": names, "locked": locked }))
+        });
+    }
+    if let (Some(names), None) = (&of_kind, a.str("name")) {
+        return ctx.edit(|prj| {
+            let done = report_blocks::generate_blocks(prj, &analysis_with(prj, reports), names)?;
+            Ok(json!({ "pages": done.blocks.iter().map(|(_, n)| n).sum::<usize>(), "blocks": done.blocks.into_iter().map(|(name, _)| name).collect::<Vec<_>>() }))
         });
     }
     ctx.edit(|prj| {
@@ -466,15 +531,39 @@ fn set_report_scheme(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value
         }
         Ok(json!({ "name": name, "kind": kind.as_str() }))
     })?;
-    // The names that are no column of the report (with the part data the scheme adds to a bill of materials).
-    let mut an = Analysis::build(ctx.project());
+    warn_unknown_columns(ctx.project(), reports, kind, &form, &mut out);
+    Ok(out)
+}
+
+fn set_report_form(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {
+    let reports = list.of(ctx.project());
+    let kind = openecraft_core::model::ReportId::new(&report_named(&reports, a.req("kind"))?.name);
+    let given = a.value("form").cloned().filter(|f| !f.is_null()).unwrap_or_else(|| json!({}));
+    let form: ReportForm = serde_json::from_value(given).map_err(|e| tr_fmt!("Invalid form: {}", e))?;
+    let standard = form == ReportForm::default();
+    let mut out = ctx.edit(|prj| {
+        prj.refuse_shadowed("report_form", kind.as_str())?;
+        if standard {
+            prj.forms.reports.remove(&kind);
+        } else {
+            prj.forms.reports.insert(kind, form.clone());
+        }
+        Ok(json!({ "kind": kind.as_str(), "standard": standard }))
+    })?;
+    warn_unknown_columns(ctx.project(), reports, kind, &form, &mut out);
+    Ok(out)
+}
+
+/// Names in the answer the columns of the form that are none of the report (with the part data the form adds to a
+/// bill of materials).
+fn warn_unknown_columns(prj: &Project, reports: Vec<crate::Report>, kind: openecraft_core::model::ReportId, form: &ReportForm, out: &mut Value) {
+    let mut an = Analysis::build(prj);
     an.set_reports(reports);
-    let unknown: Vec<&str> = an.report(ctx.project(), kind).map(|t| forms::unknown_columns(&form, &t)).unwrap_or_default();
+    let unknown: Vec<&str> = an.report(prj, kind).map(|t| forms::unknown_columns(form, &t)).unwrap_or_default();
     if !unknown.is_empty() {
         out["warnings"] = json!([tr_fmt!("The scheme names columns the report does not have: {}", unknown.join(", "))]);
         out["unknown_columns"] = json!(unknown);
     }
-    Ok(out)
 }
 
 fn remove_report_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

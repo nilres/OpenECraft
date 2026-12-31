@@ -6,6 +6,7 @@ use super::{edit_copy, optional, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::letter_codes;
 use openecraft_core::structure::{self, Structures};
+use openecraft_core::structure_file::{self, Merged};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -34,14 +35,14 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)"),
         params: &[
             optional("template", Kind::Str, tr_const!("Name of a built-in template (list_structure_templates)")).no_file(),
-            optional("path", Kind::Str, tr_const!("Template file written by export_structure_template")),
+            optional("path", Kind::Str, tr_const!("Template file written by export_structure_template; its separators and schemes of the device tags rename pages and devices")),
         ],
         needs_project: true,
         run: apply_template,
     },
     Tool {
         name: "export_structure_template",
-        help: tr_const!("Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas) as a template file"),
+        help: tr_const!("Writes the structure management (aspects, identifiers, codes of the page aspects, page tree, work areas, separators, letter codes, schemes of the device tags) as a template file"),
         params: &[optional("path", Kind::Str, tr_const!("Output file; without it the content is returned"))],
         needs_project: true,
         run: export_template,
@@ -117,20 +118,22 @@ fn list_templates(_: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn apply_template(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let added = match (a.str("template"), a.str("path")) {
+    let done = match (a.str("template"), a.str("path")) {
         (Some(name), None) => {
             let t = structure::template(name).ok_or_else(|| tr_fmt!("Unknown structure template: {}", name))?;
-            edit_copy(s, "apply_structure_template", |prj| Ok(structure::apply_template(&mut prj.structures, t)))?
+            let added = edit_copy(s, "apply_structure_template", |prj| Ok(structure::apply_template(&mut prj.structures, t)))?;
+            Merged { added, ..Default::default() }
         }
         (None, Some(path)) => {
             let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
             let file = Structures::from_json(&text)?;
-            edit_copy(s, "apply_structure_template", |prj| Ok(prj.structures.merge(&file)))?
+            edit_copy(s, "apply_structure_template", |prj| structure_file::merge(prj, &file))?
         }
         _ => return Err(tr("Give either template or path").into()),
     };
     let prj = s.project()?;
-    Ok(json!({ "added": added, "aspects": prj.structures.aspect_keys() }))
+    let renamed: Vec<Value> = done.devices.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
+    Ok(json!({ "added": done.added, "aspects": prj.structures.aspect_keys(), "pages_renamed": done.pages, "renamed": renamed, "lost": done.lost }))
 }
 
 fn export_template(s: &mut Session, a: &Args) -> Result<Value, String> {

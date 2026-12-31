@@ -659,6 +659,108 @@ fn the_pages_messages_and_review_panes_show_why_a_format_of_their_view_failed() 
     }
 }
 
+/// F25.8: Ctrl+V on the page gives the pasted devices their tags by the setting of the project, as Home › Paste does.
+#[test]
+fn the_paste_key_follows_the_setting_of_the_project() {
+    use openecraft_core::{allocation::DeviceGroup, ops, ops::PasteTags};
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.session.page = page;
+    app.editor.keys_active = true;
+    let text = ops::copy_with_data(&app.session.prj, page, &std::collections::BTreeSet::from([id])).to_text();
+    // The last one: devices of a group the project does not number keep their tag.
+    for (paste, group, name) in [(PasteTags::New, None, "new"), (PasteTags::Keep, None, "kept"), (PasteTags::Later, None, "later"), (PasteTags::New, Some(DeviceGroup::General), "kept")] {
+        app.session.prj.test_edit().device_tags.paste = paste;
+        app.session.prj.test_edit().device_tags.not_numbered = group.into_iter().collect();
+        let rev = app.session.history.rev;
+        frame(&mut app, &ctx, vec![egui::Event::Paste(text.clone())]);
+        app.session.commit(true);
+        assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+        let new = *app.editor.selection.first().expect("pasted");
+        let tag = app.session.prj.pages[page].symbols.iter().find(|s| s.id == new).unwrap().tag.clone();
+        assert_eq!(if tag == "-Q1" { "kept" } else if tag.ends_with('?') { "later" } else { "new" }, name, "{tag}");
+        app.session.undo();
+    }
+}
+
+/// F25.8: with the question on, Ctrl+V and Paste change nothing until it is answered; the answer pastes where the paste
+/// was asked for, and "always" writes it into the project as a step of its own.
+#[test]
+fn a_paste_asks_for_the_tags_when_the_project_says_so() {
+    use openecraft_core::{ops, ops::PasteTags};
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.session.page = page;
+    app.active_doc = Pane::Page;
+    app.editor.keys_active = true;
+    app.session.prj.test_edit().device_tags.paste_ask = true;
+    app.session.commit(true);
+    let text = ops::copy_with_data(&app.session.prj, page, &std::collections::BTreeSet::from([id])).to_text();
+    let tag = |app: &App| {
+        let new = *app.editor.selection.first().expect("pasted");
+        app.session.prj.pages[page].symbols.iter().find(|s| s.id == new).unwrap().tag.clone()
+    };
+    let (before, rev) = (app.session.prj.clone(), app.session.history.rev);
+    frame(&mut app, &ctx, vec![egui::Event::Paste(text)]);
+    assert!(!app.session.commit(true) && app.session.prj == before, "nothing pasted yet");
+    let mut question = app.numbering_ui.paste.take().expect("asked");
+    assert_eq!((question.tags, question.always, question.page), (PasteTags::New, false, before.pages[page].id));
+    question.tags = PasteTags::Keep;
+    // Another page was opened meanwhile: the paste goes where it was asked for.
+    app.session.page = 0;
+    app.answer_paste(&ctx, &question);
+    assert_eq!((app.session.page, app.session.history.rev, tag(&app).as_str()), (page, rev + 1, "-Q1"), "one undo step");
+    app.session.undo();
+    assert!(app.session.prj == before && before.device_tags.paste_ask, "it asks again");
+    // Paste asks too; answered for good, the next one does not.
+    app.exec(&ctx, Cmd::Paste);
+    let question = numbering_ui::PasteQuestion { tags: PasteTags::Later, always: true, ..app.numbering_ui.paste.take().expect("asked") };
+    app.numbering_ui.paste = Some(question.clone());
+    let window = |app: &mut App, events: Vec<egui::Event>| ctx.run_ui(egui::RawInput { events, ..Default::default() }, |ui| app.numbering_windows(ui.ctx())).drop_without_applying_deltas();
+    window(&mut app, vec![]);
+    assert!(app.numbering_ui.paste.is_some(), "open until it is answered");
+    // Enter pastes: a step for the setting, one for the paste.
+    let rev = app.session.history.rev;
+    window(&mut app, vec![egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE }]);
+    assert!(app.numbering_ui.paste.is_none());
+    assert!(tag(&app).ends_with('?'));
+    assert_eq!((app.session.prj.device_tags.paste, app.session.prj.device_tags.paste_ask, app.session.history.rev), (PasteTags::Later, false, rev + 2));
+    app.exec(&ctx, Cmd::Paste);
+    assert!(app.numbering_ui.paste.is_none() && tag(&app).ends_with('?'));
+    // The commands that name the tags never ask, nor does a clip without devices.
+    app.session.prj.test_edit().device_tags.paste_ask = true;
+    app.exec(&ctx, Cmd::PasteKeepTags);
+    assert!(app.numbering_ui.paste.is_none() && tag(&app) == "-Q1");
+    assert!(!ops::asks_for_tags(&app.session.prj, &ops::Clip::default()));
+    // A page deleted meanwhile: nothing is pasted.
+    let rev = app.session.history.rev;
+    app.answer_paste(&ctx, &numbering_ui::PasteQuestion { page: u64::MAX, ..question });
+    assert_eq!(app.session.history.rev, rev);
+}
+
+#[test]
+fn a_multiple_copy_asks_for_the_tags_when_the_project_says_so() {
+    use super::super::numbering_ui::{Asked, PasteQuestion};
+    use openecraft_core::ops::PasteTags;
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.session.page = page;
+    app.active_doc = Pane::Page;
+    app.session.prj.test_edit().device_tags.paste_ask = true;
+    app.session.commit(true);
+    app.editor.selection = [id].into();
+    (app.arrange_ui.count, app.arrange_ui.copy_by) = (2, (0., 300.));
+    let (before, rev) = (app.session.prj.clone(), app.session.history.rev);
+    app.copy_selection(&ctx);
+    assert!(app.session.prj == before, "nothing copied before the answer");
+    let question = app.numbering_ui.paste.take().expect("asked");
+    assert!(matches!(question.what, Asked::Copies { count: 2, .. }));
+    app.answer_paste(&ctx, &PasteQuestion { tags: PasteTags::Keep, ..question });
+    assert_eq!((app.editor.selection.len(), app.session.history.rev), (2, rev + 1), "one undo step");
+    let copies = app.session.prj.pages[page].symbols.iter().filter(|s| app.editor.selection.contains(&s.id));
+    assert!(copies.map(|s| s.tag.as_str()).eq(["-Q1", "-Q1"]));
+}
+
 /// A frame of 0.4 s of `pane` alone in the window with `events`.
 fn pane_frame(app: &mut App, ctx: &egui::Context, pane: Pane, events: Vec<egui::Event>) -> Vec<String> {
     app.session.commit(true);
@@ -754,6 +856,7 @@ fn app_with_rows(pane: Pane) -> (egui::Context, App) {
             let room = prj.layout.enclosures.iter_mut().find(|e| e.is_room()).unwrap();
             room.task_areas.push(model::lighting::TaskArea { id, ..Default::default() });
         }
+        Pane::Tool(T::MonitoredParts) => prj.monitored_parts.push(model::monitored::MonitoredPart { part: name(), ..Default::default() }),
         Pane::Tool(T::PropertyDatabase) => {
             let own = openecraft_core::properties::PropDef { key: "user.menu_test".into(), name: name(), ..Default::default() };
             openecraft_core::properties::merge_library(&mut prj, openecraft_core::properties::Library { properties: vec![own], ..Default::default() });
@@ -772,8 +875,9 @@ fn app_with_rows(pane: Pane) -> (egui::Context, App) {
         Pane::Tool(T::PropertyDatabase) => app.properties_ui.filter = name(),
         Pane::Tool(T::Find) => {
             let query = openecraft_core::search::Query { text: "a".into(), ..Default::default() };
-            (app.find_ui.hits, app.find_ui.searched) = (openecraft_core::search::find(prj, &query), true);
+            (app.find_ui.hits, app.find_ui.searched) = (openecraft_core::search::find(prj, &query).unwrap(), true);
         }
+        Pane::Tool(T::ObjectTable) => app.object_table.rows.extend(symbols.first().map(|s| object_table_ui::RowOf::Function(s.id))),
         Pane::Tool(T::Macros) => app.macro_lib.macros = vec![openecraft_core::macros::Macro { name: name(), ..Default::default() }],
         Pane::Tool(T::Compare) => {
             app.compare_ui.runner = Some(openecraft_jobs::Runner::inline());
@@ -805,6 +909,7 @@ fn no_menu(pane: Pane) -> Option<&'static str> {
         T::Timing => Some("a diagram: a click on the name of a probe takes it away"),
         T::Assistant => Some("the messages of a chat; the rows need a service that answers"),
         T::PluginPanes => Some("a plugin draws it"),
+        T::Scripts => Some("one script and its text, chosen in a list; no rows"),
         T::PlcProgram => Some("rows (with a menu) only while the simulation runs"),
         T::ImportPreview => Some("rows (with a menu) only once a file is read"),
         T::ReplayConflicts => Some("rows (with a menu) only for conflicts of the operation journal"),

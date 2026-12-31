@@ -1,15 +1,18 @@
 //! The labels of the items of a layout view: the tag of a device, the cross-section and cut
 //! length of a rail, duct or busbar and the part number of an accessory. The drawing places
 //! and sizes each one; what the user set in [`PanelItem::label`] (place, angle, height, box
-//! width, bold, italic) goes before that.
+//! width, bold, italic) goes before that. On a mounting layout page a labelling scheme says
+//! it for each kind of item, before the drawing and after what the user set (`label_schemes`).
 
 use super::*;
+use super::label_schemes::{angle, height, label_height, on_device, widest};
 use crate::model::panel::ItemLabel;
+use crate::model::panel_labels::{LabelGround, LabelRule};
 
 /// Narrowest empty label, in letters, so that it can be picked.
 const EMPTY_LETTERS: f32 = 3.0;
 /// Distance of the lines of a wrapped label, in text heights.
-const LINE_PITCH: f32 = 1.3;
+pub(super) const LINE_PITCH: f32 = 1.3;
 
 /// What a label of an item shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,7 +42,10 @@ pub struct PlacedItemLabel {
     pub width: f32,
     /// Drawn on a small background (over the drawing of the part).
     pub plate: bool,
-    /// The drawing chose the place and the look (nothing set by the user).
+    /// Colour of the background and of the text, where a labelling scheme gives one.
+    pub ground: Option<[u8; 3]>,
+    pub color: Option<[u8; 3]>,
+    /// The drawing chose the place and the look (nothing set by the user or a scheme).
     pub auto: bool,
     /// Scale of the drawing (drawing units per mm of the enclosure).
     pub k: f32,
@@ -75,6 +81,13 @@ struct Auto {
     angle: f32,
     plate: bool,
     kind: ItemLabelKind,
+    /// The number of a device, whose place a scheme does not change.
+    number: bool,
+}
+
+/// The part number of an accessory as its label shows it.
+pub(super) fn accessory_text(it: &PanelItem) -> String {
+    it.part.trim_start_matches("GEN.").to_string()
 }
 
 /// The label of an item on `face` (`inside`: the door seen from inside), drawn by `tf` at
@@ -82,8 +95,14 @@ struct Auto {
 #[allow(clippy::too_many_arguments)]
 pub(super) fn item_label(prj: &Project, e: &Enclosure, it: &PanelItem, face: Face, inside: bool, tags: &PageTags, tf: &dyn Fn(f32, f32) -> P, k: f32) -> Option<PlacedItemLabel> {
     let item_centre = tf(it.x + it.w / 2.0, it.y + it.h / 2.0);
+    let rule = tags.rule(it.kind);
+    if rule.is_some_and(|r| r.hidden) {
+        return None;
+    }
     let auto = auto_label(prj, e, it, face, inside, tags, tf, k)?;
-    Some(placed(it, &it.label, auto, item_centre, tags, k))
+    let (a, b) = (tf(it.x, it.y), tf(it.x + it.w, it.y + it.h));
+    let half = p((b.x - a.x).abs(), (b.y - a.y).abs()) * 0.5;
+    Some(placed(it, auto, item_centre, half, rule, tags, k))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -91,16 +110,24 @@ fn auto_label(prj: &Project, e: &Enclosure, it: &PanelItem, face: Face, inside: 
     let centre = tf(it.x + it.w / 2.0, it.y + it.h / 2.0);
     match it.kind {
         ItemKind::Device if inside => {
-            let size = tags.size((it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * k);
-            Some(Auto { centre, text: tags.text(prj, e, it), size, angle: 0.0, plate: false, kind: ItemLabelKind::Tag })
+            let (rule, text) = (tags.rule(it.kind), tags.label(prj, e, it));
+            let wanted = (it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * k;
+            let (size, angle) = if rule.is_some() { let (size, angle, _) = on_device(it, &text, rule, wanted, k); (size, angle) } else { (tags.size(wanted), 0.0) };
+            Some(Auto { centre, text, size, angle, plate: false, kind: ItemLabelKind::Tag, number: false })
         }
         ItemKind::Device => {
             let model = panel::project_part(prj, &it.part).and_then(|x| prj.symbol_cache.front_view(&x));
             let on_bars = panel::busbars::terminals_on_bars(prj, it).is_some();
             let labelled = model.is_some() || on_bars;
-            let size = tags.size(tag_size(it, k, labelled));
+            let rule = tags.rule(it.kind);
+            let wanted = tag_size(it, k, labelled);
             let number = tags.numbers.and_then(|n| n.get(&it.id)).copied();
-            let text = number.map_or_else(|| tags.text(prj, e, it), |n| n.number.to_string());
+            let text = number.map_or_else(|| tags.label(prj, e, it), |n| n.number.to_string());
+            let (size, angle) = match rule {
+                Some(_) if number.is_none() => { let (size, angle, _) = on_device(it, &text, rule, wanted, k); (size, angle) }
+                Some(_) => (height(rule, wanted, tags.min_size), 0.0),
+                None => (tags.size(wanted), 0.0),
+            };
             let lift = p(0.0, number.map_or(0.0, |n| number_lift(it, n.rank, &text, size, k)));
             // Accessories on the main part: the tag over the main part.
             let centre = match panel::mounted(prj, it) {
@@ -110,23 +137,39 @@ fn auto_label(prj: &Project, e: &Enclosure, it: &PanelItem, face: Face, inside: 
                 }
                 _ => centre,
             };
-            Some(Auto { centre: centre + lift, text, size, angle: 0.0, plate: labelled, kind: ItemLabelKind::Tag })
+            Some(Auto { centre: centre + lift, text, size, angle, plate: labelled, kind: ItemLabelKind::Tag, number: number.is_some() })
         }
         ItemKind::Accessory => {
-            let size = (it.w.min(it.h) * 0.18).clamp(2.0, 7.0) * k;
-            Some(Auto { centre, text: it.part.trim_start_matches("GEN.").to_string(), size, angle: 0.0, plate: false, kind: ItemLabelKind::Part })
+            let rule = tags.rule(it.kind);
+            let text = scheme_text(tags, it).unwrap_or_else(|| accessory_text(it));
+            let size = height(rule, (it.w.min(it.h) * 0.18).clamp(2.0, 7.0) * k, 0.0);
+            let angle = angle(rule, 0.0, widest(&text, size), it.w * k);
+            Some(Auto { centre, text, size, angle, plate: false, kind: ItemLabelKind::Part, number: false })
         }
         _ if it.kind.is_profile() && !(it.kind == ItemKind::Duct && face == Face::Door && !inside) => {
-            let angle = if it.horizontal() { 0.0 } else { 90.0 };
-            match profile_label_place(e, it, k, prj.layout.units) {
+            let along = if it.horizontal() { 0.0 } else { 90.0 };
+            let rule = tags.rule(it.kind);
+            let texts = scheme_text(tags, it).map_or_else(|| profile_texts(it, prj.layout.units), |t| vec![t]);
+            if let Some(r) = rule {
+                let wanted = height(rule, (it.w.min(it.h) * 0.5).min(30.0) * k, 0.0);
+                let turned = angle(rule, along, widest(&texts[0], wanted), it.w * k);
+                // Across the item or at an edge of it: the free stretch along it does not bound the text.
+                if turned != along || r.anchor.is_some() {
+                    let (from, to) = panel::free_stretch(e, it);
+                    let t = if to > from { (from + to) / 2.0 } else if it.horizontal() { it.x + it.w / 2.0 } else { it.y + it.h / 2.0 };
+                    let centre = if it.horizontal() { tf(t, it.y + it.h / 2.0) } else { tf(it.x + it.w / 2.0, t) };
+                    return Some(Auto { centre, text: texts[0].clone(), size: wanted, angle: turned, plate: true, kind: ItemLabelKind::Profile, number: false });
+                }
+            }
+            match profile_label_place_by(e, it, k, &texts, rule) {
                 Some((t, text, size)) => {
                     let centre = if it.horizontal() { tf(t, it.y + it.h / 2.0) } else { tf(it.x + it.w / 2.0, t) };
-                    Some(Auto { centre, text, size, angle, plate: true, kind: ItemLabelKind::Profile })
+                    Some(Auto { centre, text, size, angle: along, plate: true, kind: ItemLabelKind::Profile, number: false })
                 }
                 // No room on it or beside it: only a place the user set shows it.
                 None if !it.label.is_auto() => {
-                    let size = (it.w.min(it.h) * 0.5).min(30.0) * k;
-                    Some(Auto { centre, text: it.profile_label(prj.layout.units), size, angle, plate: true, kind: ItemLabelKind::Profile })
+                    let size = height(rule, (it.w.min(it.h) * 0.5).min(30.0) * k, 0.0);
+                    Some(Auto { centre, text: texts[0].clone(), size, angle: along, plate: true, kind: ItemLabelKind::Profile, number: false })
                 }
                 None => None,
             }
@@ -135,10 +178,28 @@ fn auto_label(prj: &Project, e: &Enclosure, it: &PanelItem, face: Face, inside: 
     }
 }
 
-fn placed(it: &PanelItem, set: &ItemLabel, auto: Auto, item_centre: P, tags: &PageTags, k: f32) -> PlacedItemLabel {
+/// The text a labelling scheme gives an item.
+fn scheme_text(tags: &PageTags, it: &PanelItem) -> Option<String> {
+    tags.scheme.and_then(|s| s.text(it.id)).cloned()
+}
+
+/// Where a scheme puts a label of `size` (width and height as it reads) turned by `angle`: at the anchor inside
+/// the item, `half` its half width and height on the page, else at the place the drawing chose.
+fn anchored(rule: &LabelRule, drawn: P, item_centre: P, half: P, (w, h): (f32, f32), angle: f32) -> P {
+    let place = rule.anchor.map_or(drawn, |a| {
+        let (sin, cos) = angle.to_radians().sin_cos();
+        let label = p((w * cos).abs() + (h * sin).abs(), (w * sin).abs() + (h * cos).abs()) * 0.5;
+        let side = a.side();
+        item_centre + p(side.x * (half.x - label.x - rule.padding), side.y * (half.y - label.y - rule.padding))
+    });
+    place + rule.offset
+}
+
+/// The label with what the user set at the item first, then the rule of the scheme, then what the drawing chose.
+fn placed(it: &PanelItem, auto: Auto, item_centre: P, half: P, rule: Option<&LabelRule>, tags: &PageTags, k: f32) -> PlacedItemLabel {
+    let set: &ItemLabel = &it.label;
     let size = set.size.map_or(auto.size, |s| tags.size(s * k));
     let angle = set.angle.unwrap_or(auto.angle);
-    let centre = set.offset.map_or(auto.centre, |o| item_centre + o * k);
     let width = set.width.max(0.0) * k;
     let style = TextStyle {
         size,
@@ -151,14 +212,27 @@ fn placed(it: &PanelItem, set: &ItemLabel, auto: Auto, item_centre: P, tags: &Pa
         width: set.text.factor(),
         font: set.text.font,
     };
-    let wrapped = if width > 0.0 { crate::props::layout::wrap(&auto.text, size, set.text.factor(), width, true) } else { vec![auto.text.clone()] };
+    let wrapped = if width > 0.0 { crate::props::layout::wrap(&auto.text, size, set.text.factor(), width, true) } else if rule.is_some() { auto.text.lines().map(str::to_string).collect() } else { vec![auto.text.clone()] };
     let n = wrapped.len() as f32;
+    let centre = match (set.offset, rule.filter(|_| !auto.number)) {
+        (Some(o), _) => item_centre + o * k,
+        (None, Some(r)) => {
+            let covered = wrapped.iter().map(|l| text::drawn_width(l, size, style.bold)).fold(width, f32::max) + size * 0.4;
+            anchored(r, auto.centre, item_centre, half, (covered, label_height(wrapped.len()) * size), angle)
+        }
+        _ => auto.centre,
+    };
     let lines = wrapped
         .into_iter()
         .enumerate()
         .map(|(i, l)| (centre + text::rotate(p(0.0, (i as f32 - (n - 1.0) / 2.0) * size * LINE_PITCH), angle), l))
         .collect();
-    PlacedItemLabel { item: it.id, kind: auto.kind, text: auto.text, centre, item_centre, lines, style, width, plate: auto.plate, auto: set.is_auto(), k }
+    let (plate, ground) = match rule.map_or(LabelGround::AsDrawn, |r| r.ground) {
+        LabelGround::AsDrawn => (auto.plate, None),
+        LabelGround::None => (false, None),
+        LabelGround::Color(c) => (true, Some(c)),
+    };
+    PlacedItemLabel { item: it.id, kind: auto.kind, text: auto.text, centre, item_centre, lines, style, width, plate, ground, color: rule.and_then(|r| r.color), auto: set.is_auto() && rule.is_none(), k }
 }
 
 /// Draws a label: as the drawing places it where nothing is set, else at its place, turned,
@@ -182,8 +256,10 @@ pub(super) fn draw(d: &mut dyn Draw, l: &PlacedItemLabel, ink: Ink) -> R {
     }
     let corners = l.corners();
     if l.plate {
-        d.poly(&corners, true, 0.0, Ink::Plate, true);
+        d.poly(&corners, true, 0.0, l.ground.map_or(Ink::Plate, Ink::Color), true);
     }
+    // Selected items and those with an error keep their colour.
+    let ink = l.color.filter(|_| ink == Ink::Text).map_or(ink, Ink::Color);
     for (q, line) in &l.lines {
         d.styled_text(*q, line, &l.style, ink);
     }

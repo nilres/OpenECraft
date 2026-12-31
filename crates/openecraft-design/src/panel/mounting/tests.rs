@@ -106,3 +106,30 @@ fn a_device_moved_off_a_vertical_rail_loses_its_rail_orientation() {
     super::super::snap_to_rail(&e,&mut item);
     assert!(!item.rail_vertical);
 }
+
+#[test]
+fn moved_items_take_along_what_is_mounted_on_them_and_snap_onto_rails() {
+    use crate::geom::p;
+    let device=|id,x| PanelItem {id,tag:format!("-K{id}"),x,y:77.5,w:20.,h:80.,d:60.,z:7.5,mounted_on:1,seated_on_rail:true,..Default::default()};
+    let mut e=Enclosure {width:600.,height:800.,items:vec![
+        PanelItem {id:1,kind:ItemKind::Rail,x:50.,y:100.,w:400.,h:35.,d:7.5,..Default::default()},
+        PanelItem {id:2,kind:ItemKind::Rail,x:50.,y:300.,w:400.,h:35.,d:7.5,..Default::default()},
+        device(3,100.),device(4,200.),
+    ],..Default::default()};
+    let from=e.items.clone();
+    let at=|e:&Enclosure,id| e.item(id).map(|i|(i.x,i.y)).unwrap();
+    // The rail with its devices, whether they are named too or not.
+    for ids in [vec![1],vec![1,3,4]] {
+        move_items(&mut e,&from,&ids,p(10.,40.));
+        assert_eq!((at(&e,1),at(&e,3),at(&e,4)),((60.,140.),(110.,117.5),(210.,117.5)),"{ids:?}");
+        assert_eq!(e.item(3).unwrap().mounted_on,1);
+    }
+    // Counted from where the drag began, not from where the last step left them. A device put
+    // near another rail is clipped onto its middle and belongs to it.
+    move_items(&mut e,&from,&[3],p(30.,190.));
+    assert_eq!((at(&e,1),at(&e,3),at(&e,4)),((50.,100.),(130.,277.5),(200.,77.5)));
+    assert!(e.item(3).unwrap().seated_on(e.item(2).unwrap()));
+    // Off every rail it lies on the plate.
+    move_items(&mut e,&from,&[3],p(0.,400.));
+    assert_eq!((at(&e,3),e.item(3).unwrap().z),((100.,477.5),0.));
+}

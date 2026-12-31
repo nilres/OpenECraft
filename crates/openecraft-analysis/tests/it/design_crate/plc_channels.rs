@@ -89,7 +89,7 @@ fn plc_configuration_import_fills_names_without_baking_library_defaults() {
     let mut prj=module();
     prj.plc_cards.insert("-A1".into(),PlcCard {start_byte:12,..Default::default()});
     openecraft_core::plc::readdress(&mut prj,"-A1");
-    assert_eq!(openecraft_core::plc::import_symbol_table(&mut prj,"Name;Data Type;Logical Address;Comment\nReady;Bool;%I12.3;Drive ready\n").unwrap(),1);
+    assert_eq!(super::plc::take_over(&mut prj,"Name;Data Type;Logical Address;Comment\nReady;Bool;%I12.3;Drive ready\n"),1);
     let points=openecraft_core::plc::points(&prj,&Netlist::build(&prj,true));
     assert_eq!(points[3].symbolic,"Ready");
     assert_eq!(points[3].function_text,"Drive ready");

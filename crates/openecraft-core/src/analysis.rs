@@ -48,18 +48,22 @@ pub struct Analysis {
     pub open_wires: Arc<Vec<OpenWire>>,
     /// Changes since the last revision (revision marks).
     pub changes: Vec<crate::revision::PageChanges>,
+    /// The pages (ids) changed since the last released revision and not completed ([`crate::revision::pages::drafts`]).
+    pub drafts: Vec<u64>,
     /// Point-to-point connections: the same `Arc` from analysis to analysis of one [`QueryDb`] while they stay
     /// equal.
     pub connections: Arc<Vec<Connection>>,
     /// The cable and core of the wires of each page as the connections read them, read out of them at the first
     /// page drawn ([`Analysis::wire_cores`]); shared by the analyses of one [`QueryDb`] with the same connections.
     cores: PageCores,
+    /// The nets with the terminals drawn open, where there are any ([`Analysis::drawn`]).
+    drawn: OnceLock<Option<Box<Netlist>>>,
     /// The wires at each connection point, for the termination of their ends (twin
     /// ferrules).
     pub ends: Arc<crate::production::Ends>,
     /// Fill levels of the cable ducts the wiring runs through.
     pub duct_fill: Vec<panel::DuctFill>,
-    /// The weight of each enclosure, by index ([`panel::enclosure_weight`]).
+    /// The weight of each enclosure, by index ([`panel::enclosure_weight`] with its wires and cables).
     pub weights: Vec<panel::Weight>,
     /// 3D routing of wires, cables and tubes.
     pub routing: crate::routing3d::Routing,
@@ -321,7 +325,8 @@ impl Analysis {
         let (mut wiring, open_wires) = panels.wiring(prj, &conns);
         crate::routing3d::over_door::wires_beside_cables(prj, &mut wiring, &conns, &open);
         // The queries are not shared between threads: these run before the routing.
-        let (field, changes, weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
+        let (field, changes, mut weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
+        let drafts = panels.drafts(prj);
         step(Step::Routing);
         let (routing, routes_pending) = match before {
             None => (crate::routing3d::analyse_cached(prj, &mut wiring, &conns, &open, kept, &|done, total| progress(Progress { step: Step::Routing, done, total })), false),
@@ -332,6 +337,7 @@ impl Analysis {
                 None => (crate::routing3d::rerouted(prj, &mut wiring, &conns, &open, kept).unwrap_or_else(|| before.interim(prj.layout.enclosures.len())), true),
             },
         };
+        crate::routing3d::weight::add(prj, &conns, &wiring, &routing, &mut weights);
         step(Step::Ducts);
         let fill = panels.duct_fill(prj, &wiring, &crate::routing3d::duct_contents(prj, &routing));
         Analysis {
@@ -343,7 +349,9 @@ impl Analysis {
             wiring,
             open_wires,
             changes,
+            drafts,
             cores,
+            drawn: OnceLock::new(),
             ends: panels.ends(prj, &conns),
             connections: conns,
             duct_fill: fill,
@@ -376,8 +384,10 @@ impl Analysis {
             wiring: self.wiring.clone(),
             open_wires: self.open_wires.clone(),
             changes: self.changes.clone(),
+            drafts: self.drafts.clone(),
             connections: self.connections.clone(),
             cores: self.cores.clone(),
+            drawn: OnceLock::new(),
             ends: self.ends.clone(),
             duct_fill: self.duct_fill.clone(),
             weights: self.weights.clone(),
@@ -394,6 +404,16 @@ impl Analysis {
             layout: Mutex::default(),
             sent: Default::default(),
         }
+    }
+
+    /// The nets as they are drawn, for what shows them ([`crate::netlist::as_drawn`]); `prj` is the project of the analysis.
+    /// [`Analysis::netlist`] has every terminal closed, as the calculations take it.
+    pub fn drawn(&self, prj: &Project) -> &Netlist {
+        let drawn = self.drawn.get_or_init(|| match crate::netlist::as_drawn(prj, &self.netlist) {
+            std::borrow::Cow::Borrowed(_) => None,
+            std::borrow::Cow::Owned(nl) => Some(Box::new(nl)),
+        });
+        drawn.as_deref().unwrap_or(&self.netlist)
     }
 
     /// This analysis with the revision marks `changes` of a copy of its project that marks them otherwise (an export
@@ -573,6 +593,7 @@ impl Analysis {
 
 }
 
+pub mod given;
 mod queries;
 impl crate::harness::Wired for Analysis {
     fn connections(&self) -> &[Connection] {

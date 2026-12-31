@@ -51,6 +51,16 @@ pub struct GridState {
     pub error: Option<String>,
     /// Unit symbol the value of a quantity property is shown and typed in, by value key.
     pub units: std::collections::HashMap<String, String>,
+    /// The properties several objects share, with the state of the project and the objects they are of.
+    pub shared: Option<(u64, Vec<Object>, Vec<SharedRow>)>,
+}
+
+/// A property several objects share, as the grid shows it.
+#[derive(Clone, Debug)]
+pub struct SharedRow {
+    pub key: String,
+    pub def: PropDef,
+    pub value: Option<String>,
 }
 
 #[derive(Default)]
@@ -1061,6 +1071,100 @@ pub fn property_grid_edits(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, 
         });
     }
     edits
+}
+
+/// The properties all of `objects` have: one value for all, "(several)" where they differ. Gives the
+/// key and the text to set on every one of them.
+pub fn shared_grid(ui: &mut egui::Ui, prj: &Project, generation: u64, objects: &[Object], st: &mut GridState, id_source: &str) -> Option<(String, String)> {
+    if st.shared.as_ref().is_none_or(|(g, of, _)| *g != generation || of != objects) {
+        let rows = properties::shared(prj, objects).into_iter().map(|s| SharedRow { key: s.key, def: s.def.clone(), value: s.value }).collect();
+        if st.shared.as_ref().is_some_and(|(_, of, _)| of != objects) {
+            st.editing = None;
+        }
+        st.shared = Some((generation, objects.to_vec(), rows));
+    }
+    ui.horizontal_wrapped(|ui| {
+        ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(110.0));
+        ui.checkbox(&mut st.filled, tr("With values only"));
+    });
+    let filter = st.filter.to_lowercase();
+    let rows = st.shared.as_ref().map(|s| s.2.as_slice()).unwrap_or_default();
+    let mut done = None;
+    let mut any = false;
+    for g in Group::ALL {
+        let shown: Vec<&SharedRow> = rows
+            .iter()
+            .filter(|r| r.def.group == g && (!st.filled || r.value.as_ref().is_none_or(|v| !v.is_empty())))
+            .filter(|r| filter.is_empty() || r.def.title_of(&r.key).to_lowercase().contains(&filter) || r.key.contains(&filter))
+            .collect();
+        if shown.is_empty() {
+            continue;
+        }
+        any = true;
+        let narrowed = !filter.is_empty() || st.filled;
+        egui::CollapsingHeader::new(format!("{} ({})", g.title(), shown.len())).id_salt((id_source, g)).open(narrowed.then_some(true)).default_open(matches!(g, Group::General)).show(ui, |ui| {
+            egui::Grid::new((id_source, "grid", g)).num_columns(2).striped(true).show(ui, |ui| {
+                for r in shown {
+                    ui.label(r.def.title_of(&r.key)).on_hover_text(&r.key);
+                    if let Some(text) = shared_field(ui, r, &mut st.editing) {
+                        done = Some((r.key.clone(), text));
+                    }
+                    ui.end_row();
+                }
+            });
+        });
+    }
+    if !any {
+        ui.weak(tr("The selected objects have no such property in common."));
+    }
+    done
+}
+
+/// The field of one shared property; the text once it is chosen or the field is left.
+pub(super) fn shared_field(ui: &mut egui::Ui, r: &SharedRow, editing: &mut Option<(String, String)>) -> Option<String> {
+    let d = &r.def;
+    let own = r.value.clone().unwrap_or_default();
+    if matches!(d.ty, DataType::Bool | DataType::Choice) {
+        let options: Vec<(String, String)> = if d.ty == DataType::Bool {
+            vec![("true".into(), tr("Yes").into()), ("false".into(), tr("No").into())]
+        } else {
+            d.choices.iter().map(|c| (c.clone(), d.choice_title(c))).collect()
+        };
+        let shown = match &r.value {
+            None => tr("(several)").to_string(),
+            Some(v) => options.iter().find(|o| o.0 == *v).map_or_else(|| v.clone(), |o| o.1.clone()),
+        };
+        let mut chosen = None;
+        egui::ComboBox::from_id_salt(("shared", &r.key)).selected_text(shown).width(150.0).show_ui(ui, |ui| {
+            for (value, title) in std::iter::once((String::new(), "–".to_string())).chain(options) {
+                if ui.selectable_label(r.value.as_ref() == Some(&value), title).clicked() {
+                    chosen = Some(value);
+                }
+            }
+        });
+        return chosen.filter(|c| r.value.as_ref() != Some(c));
+    }
+    let mut text = editing.as_ref().filter(|(k, _)| *k == r.key).map_or_else(|| d.edit_text(&own, ""), |(_, t)| t.clone());
+    let hint = if r.value.is_none() { tr("(several)").to_string() } else { d.unit.clone() };
+    let mut done = None;
+    ui.horizontal(|ui| {
+        let edit = if d.ty == DataType::MultiLine { egui::TextEdit::multiline(&mut text).desired_rows(2) } else { egui::TextEdit::singleline(&mut text) };
+        let field = ui.add(edit.hint_text(hint).desired_width(150.0));
+        if field.changed() {
+            *editing = Some((r.key.clone(), text.clone()));
+        }
+        if field.lost_focus() {
+            // Escape leaves the values as they are.
+            let left = ui.input(|i| i.key_pressed(egui::Key::Escape));
+            done = editing.take_if(|(k, _)| *k == r.key).filter(|(_, t)| !left && (r.value.is_none() || *t != d.edit_text(&own, ""))).map(|(_, t)| d.entry_text(&t, ""));
+        }
+        ui.weak(d.view_unit("").map_or(d.unit.as_str(), |u| u.symbol));
+        // An empty field of values that differ says nothing: they are removed by a button.
+        if (r.value.is_none() || !own.is_empty()) && icons::button(ui, Icon::Delete, tr("Remove the value")).clicked() {
+            done = Some(String::new());
+        }
+    });
+    done
 }
 
 /// A list in one line that opens to its entries, a row for each with a column for every part.

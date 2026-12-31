@@ -87,6 +87,26 @@ fn a_field_network_is_planned_as_the_legacy_function_does() {
     assert_queries(&mut q, &prj, "field");
     let conns = conns_of(&prj);
     assert!(q.field(&prj, &conns).cable("-W1").is_some_and(|c| c.routed()));
+    prj.put_device_value("-M1", field::EXTRA_LENGTH, "1.5");
+    assert_queries(&mut q, &prj, "extra length");
+    assert_eq!(q.field(&prj, &conns).cable("-W1").unwrap().extra.iter().sum::<f32>(), 1.5);
+    // The extra length of a device, a property row that is no part of the rows of the device table.
+    let length = |prj: &mut Project, m: f32| prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().length = m;
+    let before = q.recomputed("field_plan");
+    length(&mut prj, 30.0);
+    assert_queries(&mut q, &prj, "length");
+    assert_eq!(q.recomputed("field_plan"), before, "a length nobody marked is not read");
+    // The mark is a property row: the plan follows it and the length it keeps.
+    prj.put_cable_value("-W1", crate::model::Cable::FIXED_LENGTH, "true");
+    for m in [30.0, 40.0] {
+        length(&mut prj, m);
+        assert_queries(&mut q, &prj, "known length");
+        assert_eq!(q.field(&prj, &conns).cable("-W1").unwrap().known, Some(m));
+    }
+    let before = q.recomputed("field_plan");
+    prj.put_device_value("-M1", "device.function_text", "Pump");
+    assert_queries(&mut q, &prj, "other value");
+    assert_eq!(q.recomputed("field_plan"), before, "no other value of a device is read");
 }
 
 #[test]
@@ -432,6 +452,10 @@ fn the_depth_of_an_opening_follows_the_parts_of_the_device() {
     after.devices.get_mut("-K1").unwrap().parts[0].number = "DEEP".into();
     assert_becomes(&mut q, &mut prj, after, "deep openings");
     assert!(q.ends(&prj, &[]) != before, "the depths are read");
+    let (deep, mut after) = (q.ends(&prj, &[]), prj.clone());
+    after.parts.iter_mut().find(|p| p.number == "DEEP").unwrap().connection_points.iter_mut().for_each(|c| (c.depth, c.min_torque) = (0.0, 0.8));
+    assert_becomes(&mut q, &mut prj, after, "torques alone");
+    assert!(q.ends(&prj, &[]) != deep, "the torques are read");
 }
 
 /// A strip weighs its end brackets unless they are left to the parts list, and only the terminals of analysed pages.
@@ -931,6 +955,43 @@ fn a_block_whose_base_is_on_a_page_without_connections_is_wired() {
     let conns = conns_of(&prj);
     assert!(!pages_of(&conns).contains(&(prj.pages.len() - 1)));
     assert_queries(&mut PanelQueries::default(), &prj, "base on a page of its own");
+}
+
+/// A strip whose terminal is placed by its designation, wired at a piece alone: the terminal is on a page without any
+/// connection, as is or as the upper level of a block whose base is on no page.
+#[test]
+fn a_piece_whose_terminal_is_on_a_page_without_connections_is_wired() {
+    for level in [false, true] {
+        let mut prj = crate::sample::demo_project();
+        let (ei, whole) = prj.layout.find_device("-X1").map(|(ei, it)| (ei, it.clone())).unwrap();
+        let t = crate::strips::terminals(&prj, "-X1")[0].clone();
+        let mut own = prj.pages[t.page].symbols[t.sym].clone();
+        own.id = prj.new_id();
+        own.label = "OWN".into();
+        let mut placed = "OWN";
+        if level {
+            let mut base = own.clone();
+            base.id = prj.new_id();
+            base.label = "BASE".into();
+            (own.level, own.block) = (Some(2), base.id);
+            placed = "BASE";
+            prj.keep_unplaced(base, 0);
+        }
+        prj.layout.enclosures[ei].items.retain(|i| i.id != whole.id);
+        let id = prj.new_id();
+        prj.layout.enclosures[ei].items.push(PanelItem { id, terminal: placed.into(), ..whole });
+        let s = &mut prj.pages[t.page].symbols[t.sym];
+        (s.function, s.piece) = (own.id, true);
+        let piece = s.clone();
+        let page = prj.new_id();
+        let mut page = crate::model::Page::new(page, "OWN", "", crate::model::PageKind::Schematic);
+        page.symbols.push(own);
+        prj.pages.push(page);
+        assert!(piece.is_piece());
+        assert_eq!(panel::locate_symbol(&prj, &piece).map(|(_, i)| i.id), Some(id), "upper level: {level}");
+        assert!(!pages_of(&conns_of(&prj)).contains(&(prj.pages.len() - 1)));
+        assert_queries(&mut PanelQueries::default(), &prj, "terminal of a piece on a page of its own");
+    }
 }
 
 /// The demo with -WH1 laid out in the enclosure of its devices.

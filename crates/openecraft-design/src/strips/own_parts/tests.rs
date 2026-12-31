@@ -158,6 +158,26 @@ fn what_is_no_terminal_or_no_terminal_part_is_refused() {
     assert_eq!(prj.to_json(), before);
 }
 
+/// An area with a part (roadmap F08.5) comes before the part of a terminal: its terminals keep it.
+#[test]
+fn terminals_in_an_area_with_a_part_keep_that_one() {
+    let mut prj = strip();
+    super::super::areas::set_part(&mut prj, "-X1", 3, GREY).unwrap();
+    let area = |prj: &Project| blocks(prj, "-X1").iter().map(|b| (b.area, b.own)).collect::<Vec<_>>();
+    let before = prj.to_json();
+    let err = set_part(&mut prj, &PartsDb::default(), "-X1", Some(&[3]), Some(BLUE)).unwrap_err();
+    assert!(err.contains('3') && err.contains(GREY), "{err}");
+    assert_eq!(prj.to_json(), before);
+    set(&mut prj, Some(&[1]), Some(BLUE));
+    let in_area: Vec<bool> = area(&prj).iter().map(|a| a.0).collect();
+    assert!(in_area[2] && !in_area[0] && area(&prj)[0].1);
+    // The whole strip: what stands in no such area.
+    set(&mut prj, None, Some(PE));
+    assert_eq!((&on_rail(&prj)[..2], on_rail(&prj)[2].as_str()), (&[PE.to_string(), PE.to_string()][..], GREY));
+    let part = |i: usize| super::super::part_of(&prj, &prj.pages[0].symbols[i], false).map(|p| p.number.clone());
+    assert_eq!((part(0).as_deref(), part(2).as_deref()), (Some(PE), Some(GREY)));
+}
+
 /// A copy of the symbol `of` in the library of the project.
 fn copied(prj: &mut Project, of: &str) -> String {
     let copy = crate::symlib::from_def(&prj.symbol(of).unwrap(), &prj.symbols);
@@ -194,4 +214,17 @@ fn copied_pe_terminals_are_joined_by_the_mounting_rail() {
     prj.strips.entry("-X1".into()).or_default().pe_rail = true;
     assert_eq!(super::super::rail_groups(&prj), [[("-X1".to_string(), "3".to_string()), ("-X1".into(), "4".into())]]);
     assert!(super::super::on_rail(&prj, "-X1", "4") && !super::super::on_rail(&prj, "-X1", "1"));
+}
+
+#[test]
+fn a_copied_symbol_shows_the_type_of_the_terminal() {
+    let mut prj = bare();
+    for (of, kind) in [("term", "Feed-through"), ("term_pe", "PE"), ("term_n", "N"), ("term_disc", "Disconnect"), ("term_fuse", "Fuse")] {
+        let copy = copied(&mut prj, of);
+        prj.pages[0].symbols[1].sym = copy;
+        assert_eq!(super::super::terminal_type(&prj, &prj.pages[0].symbols[1]), kind, "{of}");
+        // Only a terminal that can be opened is.
+        assert_eq!(super::super::set_opened(&mut prj, "-X1", &[2], true).is_ok(), ["Disconnect", "Fuse"].contains(&kind), "{of}");
+        super::super::set_opened(&mut prj, "-X1", &[2], false).unwrap();
+    }
 }

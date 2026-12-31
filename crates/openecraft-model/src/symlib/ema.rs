@@ -2,6 +2,7 @@
 //! Embedded O5 drawings are definitions; O144/S144x5 objects instantiate them.
 use super::{UserPin, UserSymbol};
 use crate::geom::{p, P};
+use crate::model::structure::Dt;
 use crate::symbols::{Anchor, Prim};
 use openecraft_parts::eplan_variants::first_placed;
 use openecraft_parts::xml::{self, Element};
@@ -14,6 +15,7 @@ mod contact;
 pub mod definitions;
 pub mod placeholder;
 pub use placeholder::Placeholder;
+mod texts;
 pub mod transfer;
 pub use transfer::Transfer;
 
@@ -60,6 +62,8 @@ pub struct BoundText {
 
 /// The kind of the connection marker that stops automatic connections.
 pub const BREAK_POINT: &str = "autoconnect break point";
+/// The kind of the marker of a potential definition point of a project page.
+pub const POTENTIAL_POINT: &str = "potential definition point";
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct ConnectionMarker {
@@ -80,6 +84,9 @@ pub struct CableLine {
     pub a: P,
     pub b: P,
     pub cable: String,
+    /// The structure of the cable ([`structure_of`]), as a text such as `=A1+CAB1`.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub structure: String,
     /// The parts the cable names ([`part_refs`]).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub parts: Vec<PartRef>,
@@ -127,6 +134,9 @@ pub struct Device {
     /// The object ID of the function, for a page of a project export.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub object: String,
+    /// The structure of the device ([`structure_of`]) on a page of a project, as a text such as `=A1+CAB1`.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub structure: String,
     /// The parts the device's functions name ([`part_refs`]), each part once.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub parts: Vec<PartRef>,
@@ -178,6 +188,26 @@ pub fn designation_of(el: &Element) -> String {
         }
     }
     String::new()
+}
+
+/// The structure texts of a set of properties (`P150` the complete ones, `P144` those entered): 1100 the function,
+/// 1200 the location, 1300 the functional assignment, 1400 the installation site, 1600 the user-defined identifier;
+/// 1101 to 1109 and so on hold the levels below them.
+pub fn structure_in(props: &Element) -> Dt {
+    let of = |first: u32| {
+        let levels: Vec<&str> = (first..first + 10)
+            .filter_map(|n| props.attribute(&format!("P{n}")))
+            .map(str::trim)
+            .filter(|t| !t.is_empty())
+            .collect();
+        levels.join(".")
+    };
+    Dt { function: of(1100), location: of(1200), assignment: of(1300), installation: of(1400), other: of(1600), ..Default::default() }.cleaned()
+}
+
+/// The complete structure of an object of a project page, from its `P150`.
+pub fn structure_of(el: &Element) -> Dt {
+    el.child("P150").map(structure_in).unwrap_or_default()
 }
 
 /// A function of the terminal category (`A1381` 100) is a terminal: its designation on
@@ -258,6 +288,7 @@ struct Reader<'a> {
     libraries: BTreeMap<&'a str, &'a str>,
     layers: BTreeMap<&'a str, &'a Element>,
     mappings: &'a [UserSymbol],
+    texts: Option<&'a definitions::Texts>,
     split_devices: bool,
     /// Project pages: every function is a device of its own, tagged by its designation
     /// when it has one; functions are never merged by tag.
@@ -338,8 +369,12 @@ impl Reader<'_> {
             }
             "S89x5" | "O89" => {
                 let a = local_point("A1651")?;
-                let b = local_point("A1652")?;
-                Some(Prim::Poly { pts: [a, p(b.x, a.y), b, p(a.x, b.y)].map(|q| f.at(q)).to_vec(), closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() })
+                let side = local_point("A1652")? - a;
+                // The corners are those before the rectangle is turned around the first one.
+                let (sin, cos) = number(el.attribute("A1653").unwrap_or("0"))?.sin_cos();
+                let turned = |q: P| f.at(a + p(q.x * cos - q.y * sin, q.x * sin + q.y * cos));
+                let pts = [P::default(), p(side.x, 0.), side, p(0., side.y)].map(turned).to_vec();
+                Some(Prim::Poly { pts, closed: true, fill: el.attribute("A1656") == Some("1"), color: None, width: 0.0, dashed: Default::default(), paint: Default::default() })
             }
             "S34x5" | "O34" => {
                 let pts = el
@@ -522,7 +557,7 @@ impl Reader<'_> {
             return;
         }
         let cross_section = el.child("P11").and_then(|p| p.attribute("P20043")).unwrap_or("").trim().to_string();
-        self.result.cable_lines.push(CableLine { object: el.attribute("A1").unwrap_or("").into(), a, b, cable: designation_of(el), parts: part_refs(el), cross_section });
+        self.result.cable_lines.push(CableLine { object: el.attribute("A1").unwrap_or("").into(), a, b, cable: designation_of(el), structure: structure_of(el).structure(), parts: part_refs(el), cross_section });
     }
 
     fn marker(&mut self, el: &Element, f: Frame, kind: &str) {
@@ -604,7 +639,15 @@ impl Reader<'_> {
             };
             target.prims.push(transformed);
         }
-        let labels: Vec<_> = el.attribute("A185").map(|s| s.split(';').collect()).unwrap_or_else(|| vec![""; symbol.pins.len()]);
+        let mut labels: Vec<_> = el.attribute("A185").map(|s| s.split(';').collect()).unwrap_or_else(|| vec![""; symbol.pins.len()]);
+        // On a project page a function can have more connection points than its symbol draws (a terminal of four
+        // points drawn with two): the symbol shows the first ones.
+        if self.per_function && !symbol.pins.is_empty() && labels.len() > symbol.pins.len() {
+            if labels[symbol.pins.len()..].iter().any(|s| !s.trim().is_empty()) {
+                self.result.warnings.insert(format!("connection points not drawn {}", symbol.key));
+            }
+            labels.truncate(symbol.pins.len());
+        }
         if symbol.pins.is_empty()
             && (labels.iter().any(|s| !s.trim().is_empty()) || el.child("S61x183").is_some_and(|r| r.child("S16x1062").is_some()))
         {
@@ -628,6 +671,10 @@ impl Reader<'_> {
             let pin = &symbol.pins[i % k];
             let name = if label.is_empty() { pin.label.as_str() } else { label };
             let label = if plug.is_empty() { name.to_string() } else { format!("{plug}.{name}") };
+            // The wires of a project page leave a point where its symbol says; in a macro they are drawn by the user.
+            if let Some(mask) = symbol.pin_directions.get(&(i % k)).filter(|_| self.per_function) {
+                target.pin_directions.insert(target.pins.len(), connections::turned(*mask, f));
+            }
             target.pins.push(UserPin { pos: pt(pin.pos), label, internal: false, ..Default::default() });
         }
         for pole in 0..poles {
@@ -664,7 +711,8 @@ impl Reader<'_> {
                             ..Default::default()
                         };
                         let object = if self.per_function { el.attribute("A1").unwrap_or_default().to_string() } else { String::new() };
-                        Device { tag, position: frame.local(el).unwrap_or(frame).origin, symbol, object, parts: Vec::new() }
+                        let structure = if self.per_function { structure_of(el).structure() } else { String::new() };
+                        Device { tag, position: frame.local(el).unwrap_or(frame).origin, symbol, object, structure, parts: Vec::new() }
                     }
                 };
                 for part in part_refs(el) {
@@ -735,10 +783,13 @@ impl Reader<'_> {
                     ("O59", Some("SPECIAL"), Some("311")) => self.marker(el, f, "connection definition point"),
                     ("O59", Some("SPECIAL"), Some("308")) => {
                         self.marker(el, f, "connection definition point");
-                        if el.attribute("R9").is_none() && el.child("S31x5").is_none() {
+                        // On a page of a project the point is one of the page and drawn as such.
+                        if !self.per_function && el.attribute("R9").is_none() && el.child("S31x5").is_none() {
                             self.unresolved(el, f, "visible connection-definition glyph unavailable");
                         }
                     }
+                    // On a page of a project the point is one of the page and drawn as such.
+                    ("O93", Some("SPECIAL"), Some("309")) if self.per_function => self.marker(el, f, POTENTIAL_POINT),
                     ("O93", Some("SPECIAL"), Some(id @ ("18" | "25"))) => {
                         self.marker(el, f, "potential connection point");
                         // The point lies on the wire: of its definition only the glyph is drawn.
@@ -807,10 +858,16 @@ impl Reader<'_> {
                 return Ok(());
             }
         }
+        if self.per_function && el.name == "O17" {
+            self.arranged_texts(el, f, initial_pins);
+        }
         for c in &el.children {
             if c.name == "S53x5" {
+                if self.per_function && el.name == "O17" {
+                    continue;
+                }
                 let pins = if el.name == "O17" { initial_pins..self.result.symbol.pins.len() } else { 0..0 };
-                self.property(el, c, f, pins);
+                self.property(el, c, c.attribute("A501").and_then(xy), f, pins);
             } else {
                 self.walk(c, f, depth + 1)?;
             }
@@ -825,7 +882,7 @@ impl Reader<'_> {
         }
     }
 
-    fn property(&mut self, owner: &Element, field: &Element, f: Frame, pins: std::ops::Range<usize>) {
+    fn property(&mut self, owner: &Element, field: &Element, pos: Option<P>, f: Frame, pins: std::ops::Range<usize>) {
         let native_pins = !pins.is_empty();
         if field.attribute("A406") == Some("1") {
             return;
@@ -833,8 +890,7 @@ impl Reader<'_> {
         let id = field.attribute("A771").unwrap_or("");
         let sub = field.attribute("A772").unwrap_or("0");
         let key = if sub == "0" { format!("P{id}") } else { format!("P{id}_{sub}") };
-        let pos = field.attribute("A501").and_then(xy);
-        let size = field.child("S54x505").and_then(|s| s.attribute("A961")).and_then(number).filter(|v| *v > 0.).unwrap_or(2.);
+        let size = self.text_size(field);
         // Native pin labels follow the instance and stay editable after placement, on the
         // side of the field (20036: the designation beside the point, as Festo's macros have it).
         if matches!(id, "20038" | "20036" | "20028") && native_pins && self.result.symbol.show_pin_labels {
@@ -951,6 +1007,7 @@ pub fn decode_source(text: &str, source: Option<&str>, mappings: &[UserSymbol]) 
             name,
             identity: &identity,
             mappings,
+            texts: None,
             single_measurement: measurements.len() == 1,
             per_function: false,
             libraries: v.all("ESymLib").filter_map(|e| Some((e.attribute("ID")?, e.attribute("Name")?))).collect(),
@@ -972,6 +1029,8 @@ pub struct Source<'a> {
     pub name: &'a str,
     pub identity: &'a str,
     pub mappings: &'a [UserSymbol],
+    /// Where the symbols of `mappings` put the texts of a function that has no places of its own for them.
+    pub texts: Option<&'a definitions::Texts>,
     pub single_measurement: bool,
     /// A project page: each function is a device of its own.
     pub per_function: bool,
@@ -1030,6 +1089,7 @@ pub fn decode_variant(v: &Element, source: &Source, which: Which) -> Result<Vari
         libraries: libraries.clone(),
         layers: source.layers.clone(),
         mappings,
+        texts: source.texts,
         split_devices: source.per_function || tags.len() > 1 || (native && !tags.is_empty()),
         per_function: source.per_function,
         result: Variant {

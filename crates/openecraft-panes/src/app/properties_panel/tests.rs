@@ -136,6 +136,14 @@ fn a_further_placement_is_listed_with_the_name_of_its_function() {
     assert_eq!(names, ["7", "13-14", "7", "13-14", "13"]);
 }
 
+#[test]
+fn the_button_beside_the_tag_asks_for_the_choice_of_a_device() {
+    let (mut kit, _, _, id) = contactor();
+    let rev = kit.session.history.rev;
+    let out = click(&egui::Context::default(), "…", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    assert_eq!((out.choose_device, kit.session.history.rev), (Some(id), rev));
+}
+
 /// Clicks the icon button whose name begins with `label`.
 fn click_icon(ctx: &egui::Context, label: &str, kit: &mut PropertiesKit) -> PropertiesOut {
     super::super::testkit::click_icon(ctx, label, &mut |ui| pane(kit, ui))
@@ -183,6 +191,62 @@ fn the_page_asks_for_its_properties_and_a_locked_page_is_not_edited() {
     let rev = kit.session.history.rev;
     click(&ctx, "Mirror", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
     assert_eq!((kit.session.history.rev, kit.session.has_open_ops()), (rev, false));
+}
+
+#[test]
+fn a_property_of_several_devices_is_one_step_and_shows_where_they_differ() {
+    let prj = openecraft_core::sample::demo_project();
+    let (pi, ids, tags) = prj.pages.iter().enumerate().find_map(|(i, pg)| {
+        let mut seen: Vec<(u64, String)> = Vec::new();
+        for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
+            if seen.iter().all(|(_, t)| *t != s.tag) {
+                seen.push((s.id, s.tag.clone()));
+            }
+        }
+        (seen.len() > 1).then(|| (i, [seen[0].0, seen[1].0], [seen[0].1.clone(), seen[1].1.clone()]))
+    }).expect("a page with two devices");
+    let mut kit = PropertiesKit::new(prj, pi);
+    kit.editor.selection = ids.into();
+    let ctx = egui::Context::default();
+    let rev = kit.session.history.rev;
+    for _ in 0..2 {
+        frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    }
+    assert_eq!((kit.session.history.rev, kit.session.has_open_ops()), (rev, false), "drawing writes nothing");
+    let key = "device.rated_voltage";
+    let row = |kit: &PropertiesKit| kit.grids.device_grid.shared.as_ref().unwrap().2.iter().find(|r| r.key == key).unwrap().value.clone();
+    let objects = tags.iter().map(|t| format!("device:{t}")).collect::<Vec<_>>();
+    let set = |kit: &mut PropertiesKit, objects: Vec<String>, value: &str| {
+        let edits = Edits { steps: vec![Step::Shared { objects, key: key.into(), value: value.into() }], ..Default::default() };
+        let done = steps::apply(&mut kit.session, &kit.plugins, &kit.parts_db, edits);
+        assert!(done.errors.is_empty(), "{:?}", done.errors);
+    };
+    set(&mut kit, objects.clone(), "123");
+    assert_eq!(kit.session.history.rev, rev + 1);
+    frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert!(row(&kit).is_some_and(|v| !v.is_empty()));
+    set(&mut kit, vec![objects[0].clone()], "48");
+    frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert_eq!(row(&kit), None, "they differ");
+}
+
+/// F06.12: the properties of a potential symbol define its potential.
+#[test]
+fn a_potential_is_defined_at_its_symbol() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "pot".into(), pos: openecraft_core::geom::p(100.0, 96.0), label: "X9".into(), ..Default::default() });
+    let mut kit = PropertiesKit::new(prj, 0);
+    kit.editor.selection = [id].into();
+    let ctx = egui::Context::default();
+    let out = click(&ctx, "Define this potential", egui::Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    assert!(out.messages.is_empty(), "{:?}", out.messages);
+    let def = kit.session.prj.potentials.iter().find(|d| d.name == "X9").expect("defined").clone();
+    let after = openecraft_core::potentials::PotentialDef { voltage: "24 V DC".into(), ..def.clone() };
+    steps::open_edit(&mut kit.session, Open::Potential { before: Box::new(def.clone()), after: Box::new(after.clone()) }).unwrap();
+    assert_eq!(kit.session.prj.potential("X9").unwrap().voltage, "24 V DC");
+    let gone = openecraft_core::potentials::PotentialDef { name: "none".into(), ..def };
+    assert!(steps::open_edit(&mut kit.session, Open::Potential { before: Box::new(gone), after: Box::new(after) }).is_err());
 }
 
 /// The demo project with the terminals of -X1 called `labels` selected, on the Parts tab; their ids.

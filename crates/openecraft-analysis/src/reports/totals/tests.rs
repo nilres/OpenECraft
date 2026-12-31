@@ -1,5 +1,5 @@
 use super::*;
-use openecraft_core::model::Cable;
+use openecraft_core::model::{Cable, CableLengthUnit};
 use openecraft_core::panel::{Enclosure, PanelItem};
 use openecraft_core::parts::Part;
 
@@ -19,20 +19,53 @@ fn cable_lengths_are_summed_per_part_and_type() {
         cable(5, "", "LIYCY 2x0.75", "WH BN", "0.75", 3.0),
     ];
     let t = cable_totals(&prj);
-    assert_eq!(t.header_texts(), ["Part number", "Type", "Cores × cross-section", "Cables", "Total length (m)"]);
+    assert_eq!(t.header_texts(), ["Part number", "Type", "Cores × cross-section", "Cables", "Total length (m)", "Longest cable (m)", "Drum length (m)", "Drums needed"]);
     let rows: Vec<Vec<&str>> = t.rows.iter().map(|r| r.iter().map(String::as_str).collect()).collect();
     assert_eq!(
         rows,
         [
-            ["CAB-5G2.5", "ÖLFLEX 5G2.5", "5 × 2.5", "2", "19.5"],
-            ["", "H05VV-F 3G1.5", "3 × 1.5", "2", "4.0 + ?"],
-            ["", "LIYCY 2x0.75", "2 × 0.75", "1", "3.0"],
-            ["", "", "Total", "5", "26.5 + ?"],
+            ["CAB-5G2.5", "ÖLFLEX 5G2.5", "5 × 2.5", "2", "19.5", "12.5", "–", "–"],
+            ["", "H05VV-F 3G1.5", "3 × 1.5", "2", "4.0 + ?", "4.0", "–", "–"],
+            ["", "LIYCY 2x0.75", "2 × 0.75", "1", "3.0", "3.0", "–", "–"],
+            ["", "", "Total", "5", "26.5 + ?", "", "", ""],
         ]
     );
     prj.cables[3].length = 1.0;
     assert_eq!(cable_totals(&prj).rows.last().unwrap()[4], "27.5");
     assert!(cable_totals(&Project::default()).rows.is_empty());
+}
+
+/// F09.11: 120 m of a part sold on drums of 100 m are two drums, and three cables of 57 m are
+/// three, as no cable is made of two pieces.
+#[test]
+fn the_drums_to_order_are_counted_from_the_single_cables() {
+    let drums = |data: &str, lengths: &[f32]| {
+        let mut prj = Project::default();
+        prj.parts.push(Part { number: "CAB".into(), quantity_unit: "m".into(), tech_data: data.into(), ..Default::default() });
+        prj.cables = lengths.iter().enumerate().map(|(i, l)| cable(i as u64 + 1, "CAB", "", "1 2", "1.5", *l)).collect();
+        cable_totals(&prj).rows[0][5..].to_vec()
+    };
+    assert_eq!(drums("Stock length: 100 m", &[60.0, 60.0]), ["60.0", "100.0", "2"]);
+    assert_eq!(drums("Stock length: 100", &[57.0, 57.0, 57.0]), ["57.0", "100.0", "3"]);
+    assert_eq!(drums("Stock length: 100000 mm", &[40.0, 60.0]), ["60.0", "100.0", "1"]);
+    assert_eq!(drums("Stock length: 0,5 km", &[60.0, 0.0]), ["60.0", "500.0", "1 + ?"], "a cable without a length is no zero");
+    assert_eq!(drums("Stock length: 100 m", &[0.0]), ["?", "100.0", "0 + ?"]);
+    assert_eq!(drums("Stock length: 100 m", &[120.0]), ["120.0", "100.0", "2 (a cable is longer than the drum)"]);
+    assert_eq!(drums("Stock length: 100 yd", &[60.0]), ["60.0", "–", "–"]);
+    assert_eq!(drums("Stock length: 500 ft", &[60.0, 100.0]), ["100.0", "152.4", "2"]);
+}
+
+/// F09.10: the totals in feet; what has no length stays open.
+#[test]
+fn the_totals_are_given_in_the_unit_of_the_project() {
+    let mut prj = Project::default();
+    prj.wire_settings.cable_length_unit = CableLengthUnit::Foot;
+    prj.parts.push(Part { number: "CAB".into(), quantity_unit: "m".into(), tech_data: "Stock length: 500 ft".into(), ..Default::default() });
+    prj.cables = [30.48, 60.96, 0.0].iter().enumerate().map(|(i, l)| cable(i as u64 + 1, "CAB", "", "1 2", "1.5", *l)).collect();
+    let t = cable_totals(&prj);
+    assert_eq!(t.header_texts()[4..7], ["Total length (ft)", "Longest cable (ft)", "Drum length (ft)"]);
+    assert_eq!(t.rows[0][4..], ["300.0 + ?", "200.0", "500.0", "1 + ?"]);
+    assert_eq!(t.rows[1][4], "300.0 + ?");
 }
 
 fn profile(id: u64, kind: ItemKind, part: &str, length: f32) -> PanelItem {

@@ -4,6 +4,7 @@ use super::pane_windows_ui::viewport_id;
 use openecraft_core::geom::P;
 use openecraft_core::transfer::{self, Copied};
 use crate::projects::{PageDrop, Projects};
+use openecraft_panes::app::adapt_ui::{self, AdaptPages};
 
 impl App {
     /// The other open projects a page or the selection can be copied into, with their names:
@@ -98,7 +99,7 @@ impl App {
         if pages.is_empty() {
             return self.notify_error(ctx, tr("Pages of the panel layout and of buildings stay in their project"));
         }
-        let names: Vec<String> = pages.iter().map(|&i| structure::page_full_name(&self.session.prj.pages[i])).collect();
+        let names: Vec<String> = pages.iter().map(|&i| self.session.prj.page_full_name(&self.session.prj.pages[i])).collect();
         let text = names.join("\n");
         ctx.copy_text(text.clone());
         let n = pages.len();
@@ -125,6 +126,11 @@ impl App {
         }
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let here = project_folder(&self.session);
+        // Pages of another project with aspects this one does not use: first the dialog, which leaves them out.
+        if clip.folder != here && !transfer::Adapt::fitting(&clip.source, &clip.pages, &self.session.prj).is_plain() {
+            self.page_clip = Some(clip);
+            return self.open_adapt_pages(ctx);
+        }
         let folders = (clip.folder != here).then_some(transfer::Folders { from: clip.folder.as_deref(), to: here.as_deref() });
         let foreign = folders.is_some();
         let mut copied = Copied::default();
@@ -134,6 +140,54 @@ impl App {
         });
         self.page_clip = Some(clip);
         self.pages_added(ctx, result.map(|()| copied), false, foreign);
+    }
+
+    /// Opens the dialog that changes structure, names, descriptions and device tags of the
+    /// copied pages while they are pasted.
+    pub(super) fn open_adapt_pages(&mut self, ctx: &egui::Context) {
+        let Some(clip) = &self.page_clip else { return };
+        if let Some(e) = self.copy_refused(self.current, None) {
+            return self.notify_error(ctx, e);
+        }
+        let here = project_folder(&self.session);
+        let folders = (clip.folder != here).then(|| (clip.folder.clone(), here));
+        self.adapt_pages = Some(AdaptPages::new(clip.source.clone(), clip.pages.clone(), folders, &self.session.prj));
+    }
+
+    pub(super) fn adapt_pages_window(&mut self, ctx: &egui::Context) {
+        let Some(mut state) = self.adapt_pages.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Paste pages adapted"), "adapt_pages", None);
+        let (mut open, mut action) = (!esc, None);
+        let at = (self.session.page + 1).min(self.session.prj.pages.len());
+        window.open(&mut open).resizable(true).default_width(760.0).show(ctx, |ui| {
+            action = adapt_ui::adapt_pages(ui, &mut state, &self.session.prj, self.session.history.rev, at);
+        });
+        match action {
+            None if open => self.adapt_pages = Some(state),
+            None | Some(adapt_ui::Action::Cancel) => {}
+            Some(adapt_ui::Action::Insert) => {
+                if let Err(state) = self.insert_adapted(ctx, state, at) {
+                    self.adapt_pages = Some(*state);
+                }
+            }
+        }
+    }
+
+    /// Inserts the pages of the dialog as one step; gives the dialog back when that fails.
+    pub(super) fn insert_adapted(&mut self, ctx: &egui::Context, state: AdaptPages, at: usize) -> Result<(), Box<AdaptPages>> {
+        if let Some(e) = self.copy_refused(self.current, None) {
+            self.notify_error(ctx, e);
+            return Err(Box::new(state));
+        }
+        let adapt = state.adapt();
+        let mut copied = Copied::default();
+        let result = edit_copy(&mut self.session, "paste_pages", |prj| {
+            copied = transfer::copy_pages_adapted(&state.source, &state.chosen, prj, at, state.transfer_folders(), &adapt)?;
+            Ok(())
+        });
+        let failed = result.is_err();
+        self.pages_added(ctx, result.map(|()| copied), false, state.folders.is_some());
+        if failed { Err(Box::new(state)) } else { Ok(()) }
     }
 
     /// Duplicates the chosen pages after the last of them as one step.

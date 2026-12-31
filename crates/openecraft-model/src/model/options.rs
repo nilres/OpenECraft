@@ -3,7 +3,7 @@
 use super::*;
 
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// The options and the content of switched-off ones that is on no page in effect: the
 /// switched-off items of a page are on it ([`Page::switched_off_items`]).
@@ -18,6 +18,10 @@ pub struct ModelOptions {
     /// holds another state of it (`Parked::page` 0). Kept and reported, never dropped.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub(crate) lost: Vec<Parked>,
+    /// Functions of devices placed on no page yet or taken off theirs ([`Project::unplaced_functions`], roadmap F04.12):
+    /// each a symbol with its data and hidden id. No option holds them.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub(crate) unplaced: Vec<Parked>,
     /// Read from a file that parked the content in its option ([`crate::options::settle`] puts it on its pages).
     #[serde(skip)]
     pub(crate) parked: Parks,
@@ -42,34 +46,37 @@ struct ReadOptions {
     options: Vec<ReadOption>,
     switched_off_pages: Vec<Parked>,
     lost: Vec<Parked>,
+    unplaced: Vec<Parked>,
 }
 
 #[derive(Deserialize)]
 #[serde(default)]
 struct ReadOption {
     name: String,
+    group: String,
     description: String,
     condition: String,
     active: bool,
     members: BTreeSet<u64>,
+    sections: BTreeMap<String, BTreeSet<u64>>,
     parked: Vec<Parked>,
 }
 
 impl Default for ReadOption {
     fn default() -> Self {
-        let ModelOption { name, description, condition, active, members } = ModelOption::default();
-        ReadOption { name, description, condition, active, members, parked: Vec::new() }
+        let ModelOption { name, group, description, condition, active, members, sections } = ModelOption::default();
+        ReadOption { name, group, description, condition, active, members, sections, parked: Vec::new() }
     }
 }
 
 impl From<ReadOptions> for ModelOptions {
     fn from(read: ReadOptions) -> ModelOptions {
-        let mut out = ModelOptions { lost: read.lost, ..Default::default() };
+        let mut out = ModelOptions { lost: read.lost, unplaced: read.unplaced, ..Default::default() };
         let mut held = read.switched_off_pages;
-        for ReadOption { name, description, condition, active, members, parked } in read.options {
+        for ReadOption { name, group, description, condition, active, members, sections, parked } in read.options {
             out.parked.0 |= !parked.is_empty();
             held.extend(parked);
-            out.options.push(ModelOption { name, description, condition, active, members });
+            out.options.push(ModelOption { name, group, description, condition, active, members, sections });
         }
         out.hold(held);
         out
@@ -80,6 +87,9 @@ impl From<ReadOptions> for ModelOptions {
 #[serde(default)]
 pub struct ModelOption {
     pub name: String,
+    /// The group it is a choice of (roadmap F12.6): at most one option of a group is active. Empty: none.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub group: String,
     pub description: String,
     /// Configurator condition (`OPTION=value & …`); empty: switched by hand.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -87,6 +97,9 @@ pub struct ModelOption {
     pub active: bool,
     /// Ids of the pages and page items that belong to the option.
     pub members: BTreeSet<u64>,
+    /// Named parts of the members (roadmap F12.6), each object in one at most; an empty one is not kept.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub sections: BTreeMap<String, BTreeSet<u64>>,
 }
 
 /// Content of an inactive option that is on no page in effect.

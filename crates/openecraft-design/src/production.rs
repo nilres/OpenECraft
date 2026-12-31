@@ -7,13 +7,17 @@ use crate::panel::EnclosureExt;
 use crate::panel::fastening::FasteningExt;
 use crate::geom::{p, P, R};
 use crate::model::{natural_cmp, Project};
+use crate::netlist::{Connection, WireEnds};
 use crate::panel::{doors, DoorLeaf, Enclosure, Face, Fastening, ItemKind, PanelItem, PanelRotation, Sheet};
 use crate::parts::vec3::{add, cross, dot, norm, scale, sub, Tri, V3};
 use crate::parts::{Cutout, Part, PlacedCutout};
-pub use crate::model::panel::{FerruleCode, Termination, WireTermination};
+pub use crate::model::panel::{CutoutForm, CutoutShape, FerruleCode, Termination, WireTermination};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fmt::Write;
+
+pub mod nc_dxf;
+pub use nc_dxf::nc_dxf;
 
 /// Rails: M5 holes 12.5 mm from the ends, at most every 200 mm.
 pub const RAIL_HOLES: (f32, f32, &str) = (12.5, 200.0, "M5");
@@ -253,10 +257,62 @@ pub const STANDOFF_THREAD: &str = "M6";
 
 /// Drilling pattern (and weld studs) of a face; of side 0 of a mounting plane the holes
 /// of both of its sides (its sheet is drilled once), those of its other side mirrored.
+/// Items that are not machined are left out.
 pub fn holes_on(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Hole> {
-    let mut v: Vec<Hole> = e.items.iter().filter(|it| it.face == face).flat_map(|it| item_holes(it, parts)).collect();
+    points_on(e, parts, face, |it| !it.not_machined)
+}
+
+/// The fixing points of all items of a face, also of those whose holes the machine does
+/// not make: they are screwed on all the same.
+pub fn fixing_points(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Hole> {
+    points_on(e, parts, face, |_| true)
+}
+
+/// Why items of a sheet are not drilled as their maker says.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Unsure {
+    /// Without drilling data: their holes are assumed in two corners, their cutout in the
+    /// door by their outline.
+    pub assumed: Vec<u64>,
+    /// Not machined, by their own switch.
+    pub left_out: Vec<u64>,
+}
+
+/// The items of a sheet that are drilled by assumption or not at all.
+pub fn unsure(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Unsure {
+    let s = s.into();
+    let mut out = Unsure::default();
+    let back = back_of(e, s.face).map(|b| b.0);
+    let on_sheet = |it: &&PanelItem| (it.face == s.face && s.holds(e, it.center().x)) || Some(it.face) == back;
+    for it in e.items.iter().filter(on_sheet) {
+        let part = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part);
+        if it.not_machined {
+            if it.kind == ItemKind::Cutout || !item_holes(it, parts).is_empty() || !item_cutouts(part, it).is_empty() {
+                out.left_out.push(it.id);
+            }
+        } else if assumed(it, part) {
+            out.assumed.push(it.id);
+        }
+    }
+    out
+}
+
+/// Whether the holes or the door cutout of an item are assumed: its part says nothing.
+fn assumed(it: &PanelItem, part: Option<&Part>) -> bool {
+    if !matches!(it.kind, ItemKind::Device | ItemKind::Accessory) || part.is_some_and(|p| p.drilling_pattern(&it.pattern).is_some()) {
+        return false;
+    }
+    if it.kind == ItemKind::Device && it.face == Face::Door {
+        return part.is_none_or(|p| p.cutouts(true).is_empty());
+    }
+    let big = it.w > 2.0 * DEVICE_HOLE_INSET && it.h > 2.0 * DEVICE_HOLE_INSET;
+    big && Fastening::resolve(it, part).has_points() && part.and_then(part_holes).is_none()
+}
+
+fn points_on(e: &Enclosure, parts: &[Part], face: Face, of: impl Fn(&PanelItem) -> bool) -> Vec<Hole> {
+    let mut v: Vec<Hole> = e.items.iter().filter(|it| it.face == face && of(it)).flat_map(|it| item_holes(it, parts)).collect();
     if let Some((back, w)) = back_of(e, face) {
-        v.extend(e.items.iter().filter(|it| it.face == back).flat_map(|it| item_holes(it, parts)).map(|h| Hole { pos: p(w - h.pos.x, h.pos.y), ..h }));
+        v.extend(e.items.iter().filter(|it| it.face == back && of(it)).flat_map(|it| item_holes(it, parts)).map(|h| Hole { pos: p(w - h.pos.x, h.pos.y), ..h }));
     }
     v.extend(standoff_holes(e, face));
     v.sort_by(|a, b| a.pos.y.total_cmp(&b.pos.y).then(a.pos.x.total_cmp(&b.pos.x)));
@@ -308,11 +364,15 @@ pub struct Opening {
     pub w: f32,
     pub h: f32,
     pub round: bool,
-    /// Turn of a rectangular opening, degrees counter-clockwise (quarter turns are in
+    /// Rectangle, hexagon or octagon; a slot is a rectangle with half its short side as the radius.
+    pub shape: CutoutShape,
+    /// Turn of an opening that is not round, degrees counter-clockwise (quarter turns are in
     /// `w` and `h`).
     pub angle: f32,
     /// Radius of the corners of a rectangular opening, mm.
     pub radius: f32,
+    /// The corners of a free outline as [`Opening::corners`] gives them.
+    pub points: Vec<[f64; 2]>,
 }
 
 impl Opening {
@@ -329,9 +389,89 @@ impl Opening {
         p(d.x * u.x + d.y * u.y, d.x * v.x + d.y * v.y)
     }
 
+    /// The corners from the middle on, counter-clockwise with y up and before the turn, from the lower left: of a
+    /// rectangle without its radius.
+    pub fn corners(&self) -> Vec<[f64; 2]> {
+        let (x, y) = (f64::from(self.w) / 2.0, f64::from(self.h) / 2.0);
+        match self.shape {
+            CutoutShape::Free => self.points.clone(),
+            CutoutShape::Rect | CutoutShape::Slot => vec![[-x, -y], [x, -y], [x, y], [-x, y]],
+            CutoutShape::Hexagon => vec![[-x / 2.0, -y], [x / 2.0, -y], [x, 0.0], [x / 2.0, y], [-x / 2.0, y], [-x, 0.0]],
+            CutoutShape::Octagon => {
+                // Corners cut at 45 degrees; all sides are as long where it is as wide as high.
+                let c = x.min(y) * (2.0 - std::f64::consts::SQRT_2);
+                vec![[c - x, -y], [x - c, -y], [x, c - y], [x, y - c], [x - c, y], [c - x, y], [-x, y - c], [-x, c - y]]
+            }
+        }
+    }
+
+    /// A rectangle, also a turned one or one with rounded corners.
+    pub fn is_rect(&self) -> bool {
+        !self.round && matches!(self.shape, CutoutShape::Rect | CutoutShape::Slot)
+    }
+
+    /// Seen from behind the sheet, with its middle at `center`.
+    fn mirrored(self, center: P) -> Opening {
+        let points = self.points.iter().rev().map(|[x, y]| [-x, *y]).collect();
+        Opening { center, angle: (360.0 - self.angle).rem_euclid(360.0), points, ..self }
+    }
+
+    /// Its shape, in the current language: a rectangle whose ends are half circles is a slot, one as wide as high round.
+    pub fn shape_title(&self) -> &'static str {
+        let full = self.is_rect() && self.radius > 0.0 && self.radius >= self.w.min(self.h) / 2.0 - 0.01;
+        if self.round || (full && (self.w - self.h).abs() < 0.01) {
+            tr("Round")
+        } else if full {
+            CutoutShape::Slot.title()
+        } else {
+            self.shape.title()
+        }
+    }
+
+    /// Its size as text: `Ø22.5`, `92 x 92`, `45 x 92 R2`, `HEX 30`, `OCT 40`, with its turn (`60 x 20 R10 30°`).
+    pub fn size_text(&self) -> String {
+        let regular = |name: &str| {
+            let (w, h) = self.shape.size(self.h);
+            if (w - self.w).abs() < 0.05 && (h - self.h).abs() < 0.05 { format!("{name} {}", dim(self.h)) } else { format!("{name} {} x {}", dim(self.w), dim(self.h)) }
+        };
+        let size = match self.shape {
+            _ if self.round => return format!("Ø{}", dim(self.w)),
+            CutoutShape::Hexagon => regular("HEX"),
+            CutoutShape::Octagon => regular("OCT"),
+            CutoutShape::Free => format!("OUTLINE {} x {}", dim(self.w), dim(self.h)),
+            _ if self.radius > 0.0 => format!("{} x {} R{}", dim(self.w), dim(self.h), dim(self.radius)),
+            _ => format!("{} x {}", dim(self.w), dim(self.h)),
+        };
+        if self.angle == 0.0 { size } else { format!("{size} {}°", dim(self.angle)) }
+    }
+
     /// The outline, round openings and rounded corners as polygons.
     pub fn outline(&self) -> Vec<P> {
+        if !self.is_rect() && !self.round {
+            let (u, v) = self.axes();
+            return self.corners().into_iter().map(|[x, y]| self.center + p(u.x * x as f32 - v.x * y as f32, u.y * x as f32 - v.y * y as f32)).collect();
+        }
         crate::parts::cutout_outline([self.center.x, self.center.y], [self.w, self.h], self.round, self.angle, self.radius).into_iter().map(|[x, y]| p(x, y)).collect()
+    }
+
+    /// The outline of one with rounded corners: its points clockwise on the face, each with the bulge of the arc to the
+    /// next as DXF counts it with y up (the tangent of a quarter of its angle, negative: clockwise; 0: a straight side).
+    pub fn rounded(&self) -> Vec<(P, f32)> {
+        let r = self.radius.clamp(0.0, self.w.min(self.h) / 2.0);
+        let (u, v) = self.axes();
+        let (x, y) = (self.w / 2.0, self.h / 2.0);
+        let quarter = -(std::f32::consts::FRAC_PI_8).tan();
+        let corners = [([x, y - r], [x - r, y]), ([r - x, y], [-x, y - r]), ([-x, r - y], [r - x, -y]), ([x - r, -y], [x, r - y])];
+        let at = |[x, y]: [f32; 2]| self.center + u * x + v * y;
+        let mut points: Vec<(P, f32)> = corners.into_iter().flat_map(|(from, to)| [(at(from), quarter), (at(to), 0.0)]).collect();
+        // The ends of a slot have no side between their quarters.
+        let next: Vec<P> = (0..points.len()).map(|i| points[(i + 1) % points.len()].0).collect();
+        let mut i = 0;
+        points.retain(|(q, bulge)| {
+            i += 1;
+            *bulge != 0.0 || q.dist(next[i - 1]) > 1e-3
+        });
+        points
     }
 
     /// The rectangle around the outline.
@@ -357,7 +497,14 @@ pub fn place_cutout(it: &PanelItem, part: Option<&Part>, c: &PlacedCutout) -> Op
         PanelRotation::Deg270 => p(oy, -ox),
     };
     let [w, h] = c.size();
-    let mut angle = (c.angle - rotation.degrees() as f32).rem_euclid(360.0);
+    let (w, h, angle) = upright(w, h, c.angle - rotation.degrees() as f32);
+    let round = matches!(c.shape, Cutout::Round { .. });
+    Opening { item: it.id, center: it.center() + offset, w, h, round, shape: CutoutShape::Rect, angle: if round { 0.0 } else { angle }, radius: c.radius, points: Vec::new() }
+}
+
+/// A rectangle turned by quarter turns as one along the axes: width, height and the turn that is left.
+fn upright(w: f32, h: f32, angle: f32) -> (f32, f32, f32) {
+    let mut angle = angle.rem_euclid(360.0);
     let quarters = (angle / 90.0).round();
     let (w, h) = if (angle - quarters * 90.0).abs() < 0.01 {
         angle = 0.0;
@@ -365,8 +512,91 @@ pub fn place_cutout(it: &PanelItem, part: Option<&Part>, c: &PlacedCutout) -> Op
     } else {
         (w, h)
     };
-    let round = matches!(c.shape, Cutout::Round { .. });
-    Opening { item: it.id, center: it.center() + offset, w, h, round, angle: if round { 0.0 } else { angle }, radius: c.radius }
+    (w, h, angle)
+}
+
+/// The opening of a cutout item.
+pub fn item_opening(it: &PanelItem) -> Opening {
+    let form = if it.round { CutoutForm::default() } else { it.cutout };
+    let (w, h, angle) = if form.shape == CutoutShape::Hexagon {
+        // A half turn is the same hexagon, a quarter turn is not.
+        (it.w, it.h, form.angle.rem_euclid(180.0))
+    } else if form.shape == CutoutShape::Free {
+        (it.w, it.h, form.angle.rem_euclid(360.0))
+    } else {
+        upright(it.w, it.h, form.angle)
+    };
+    let (shape, radius) = match form.shape {
+        CutoutShape::Slot => (CutoutShape::Rect, w.min(h) / 2.0),
+        CutoutShape::Rect => (CutoutShape::Rect, form.radius.clamp(0.0, w.min(h) / 2.0)),
+        s => (s, 0.0),
+    };
+    let mut points: Vec<[f64; 2]> = Vec::new();
+    if shape == CutoutShape::Free {
+        points = it.outline.iter().map(|[x, y]| [(f64::from(*x) - 0.5) * f64::from(w), (0.5 - f64::from(*y)) * f64::from(h)]).collect();
+        if signed_area(&points) < 0.0 {
+            points.reverse();
+        }
+    }
+    Opening { item: it.id, center: it.center(), w, h, round: it.round, shape, angle, radius, points }
+}
+
+/// The area of a polygon, positive counter-clockwise with y up.
+fn signed_area(points: &[[f64; 2]]) -> f64 {
+    let next = |i: usize| points[(i + 1) % points.len()];
+    points.iter().enumerate().map(|(i, a)| a[0] * next(i)[1] - next(i)[0] * a[1]).sum::<f64>() / 2.0
+}
+
+/// Most corners of a free outline.
+pub const OUTLINE_CORNERS: usize = 2000;
+
+/// Why an outline cannot be cut: too few or too many corners, no area, or sides that cross or touch each other.
+fn check_outline(it: &PanelItem) -> Result<(), String> {
+    let points = item_opening(it).points;
+    if !(3..=OUTLINE_CORNERS).contains(&points.len()) {
+        return Err(tr_fmt!("An outline has 3 to {} corners, not {}", OUTLINE_CORNERS, points.len()));
+    }
+    if !points.iter().flatten().all(|v| v.is_finite()) || signed_area(&points) < 0.01 {
+        return Err(tr("The outline encloses no area").to_string());
+    }
+    let q: Vec<P> = points.iter().map(|[x, y]| p(*x as f32, *y as f32)).collect();
+    let n = q.len();
+    let side = |i: usize| (q[i], q[(i + 1) % n]);
+    for i in 0..n {
+        for j in i + 1..n {
+            let ((a, b), (c, d)) = (side(i), side(j));
+            let neighbours = j == i + 1 || (i == 0 && j == n - 1);
+            let apart = [(a, c, d), (b, c, d), (c, a, b), (d, a, b)].iter().all(|(q, s, t)| crate::geom::dist_to_segment(*q, *s, *t) > 0.001);
+            if crate::geom::segment_crossing(a, b, c, d).is_some() && !neighbours || !neighbours && !apart {
+                return Err(tr("The sides of the outline cross or touch each other").to_string());
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Why a cutout cannot have its shape.
+pub fn check_cutout(it: &PanelItem) -> Result<(), String> {
+    let CutoutForm { shape, angle, radius } = it.cutout;
+    if it.w <= 0.0 || it.h <= 0.0 {
+        return Err(tr("A cutout needs a width and a height").to_string());
+    }
+    if it.round && !it.cutout.is_upright() {
+        return Err(tr("A round cutout has no turn and no corner radius").to_string());
+    }
+    if !angle.is_finite() || !radius.is_finite() || radius < 0.0 {
+        return Err(tr("The turn or the corner radius is not a number").to_string());
+    }
+    if radius > 0.0 && shape != CutoutShape::Rect {
+        return Err(tr("Only a rectangular cutout has a corner radius").to_string());
+    }
+    if radius > it.w.min(it.h) / 2.0 + 0.001 {
+        return Err(tr_fmt!("The corner radius is at most half the short side: {} mm", dim(it.w.min(it.h) / 2.0)));
+    }
+    if shape == CutoutShape::Free {
+        check_outline(it)?;
+    }
+    Ok(())
 }
 
 /// The cutouts of a device in the door: the part's door cutouts or cutouts; without
@@ -433,16 +663,19 @@ fn front_cutouts(part: &Part) -> Vec<PlacedCutout> {
 /// Openings of a face: cutout items, one per door device on the door, the cutouts of
 /// accessories and devices whose parts have one (`Cutout: 177 x 177`, fans, cable
 /// glands), and in the door those of the devices on the mounting plate behind it whose
-/// parts have a front cutout.
+/// parts have a front cutout. Items that are not machined are left out.
 pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
     let mut v = Vec::new();
     // The sheet of a mounting plane: also what is cut into it from its other side.
     if let Some((back, w)) = back_of(e, face) {
-        v.extend(openings(e, parts, back).into_iter().map(|o| Opening { center: p(w - o.center.x, o.center.y), angle: (360.0 - o.angle).rem_euclid(360.0), ..o }));
+        v.extend(openings(e, parts, back).into_iter().map(|o| {
+            let center = p(w - o.center.x, o.center.y);
+            o.mirrored(center)
+        }));
     }
-    for it in e.items.iter().filter(|i| i.face == face) {
+    for it in e.items.iter().filter(|i| i.face == face && !i.not_machined) {
         if it.kind == ItemKind::Cutout {
-            v.push(Opening { item: it.id, center: it.center(), w: it.w, h: it.h, round: it.round, angle: 0.0, radius: 0.0 });
+            v.push(item_opening(it));
             continue;
         }
         if !matches!(it.kind, ItemKind::Device | ItemKind::Accessory) {
@@ -455,7 +688,7 @@ pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
     // An assembly has no door.
     if face == Face::Door && e.faces().contains(&Face::Door) {
         let (plate, door) = (e.face_offset(Face::Plate), e.face_offset(Face::Door));
-        for it in e.items.iter().filter(|i| i.face == Face::Plate && i.kind == ItemKind::Device) {
+        for it in e.items.iter().filter(|i| i.face == Face::Plate && i.kind == ItemKind::Device && !i.not_machined) {
             let Some(part) = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part) else { continue };
             // Where the device is, seen in the door.
             let front = PanelItem { x: it.x + plate.x - door.x, y: it.y + plate.y - door.y, ..it.clone() };
@@ -506,7 +739,7 @@ pub fn sheet_holes(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec<Ho
 
 /// The openings of a sheet ([`openings`]) in its own coordinates, as [`sheet_holes`]. An
 /// opening reaching over the joint between two leaves: a straight rectangle is cut on
-/// each leaf as far as it reaches onto it; a round or turned one stays on the leaf under
+/// each leaf as far as it reaches onto it; a round or turned one, a slot, a hexagon and an octagon stay on the leaf under
 /// its middle, reaching over its edge ([`over_edge`]).
 pub fn sheet_openings(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec<Opening> {
     let s = s.into();
@@ -520,7 +753,8 @@ pub fn sheet_openings(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec
             continue;
         }
         let within = b.min.x >= a - 0.01 && b.max.x <= z + 0.01;
-        if !within && !o.round && o.angle == 0.0 {
+        let straight = !o.round && o.angle == 0.0 && o.shape == CutoutShape::Rect && o.radius < o.w.min(o.h) / 2.0 - 0.01;
+        if !within && straight {
             let (left, right) = (b.min.x.max(a), b.max.x.min(z));
             o.center.x = (left + right) / 2.0;
             o.w = right - left;
@@ -535,7 +769,7 @@ pub fn sheet_openings(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec
 }
 
 /// True if opening `o` of a sheet `width` mm wide reaches over its left or right edge:
-/// a round or turned cutout over the joint between two leaves of a door.
+/// a cutout that is no straight rectangle over the joint between two leaves of a door.
 pub fn over_edge(o: &Opening, width: f32) -> bool {
     let b = o.bounds();
     b.min.x < -0.01 || b.max.x > width + 0.01
@@ -560,9 +794,7 @@ impl DrillKind {
     pub fn size(&self) -> String {
         match (&self.hole, &self.opening) {
             (Some(h), _) => format!("Ø{}", dim(h.diameter)),
-            (_, Some(o)) if o.round => format!("Ø{}", dim(o.w)),
-            (_, Some(o)) if o.radius > 0.0 => format!("{} x {} R{}", dim(o.w), dim(o.h), dim(o.radius)),
-            (_, Some(o)) => format!("{} x {}", dim(o.w), dim(o.h)),
+            (_, Some(o)) => o.size_text(),
             _ => String::new(),
         }
     }
@@ -648,7 +880,7 @@ pub fn drilling(e: &Enclosure, parts: &[Part]) -> Vec<FaceDrilling> {
         let mut kinds: Vec<DrillKind> = Vec::new();
         let mut features = Vec::new();
         let same_hole = |a: &Hole, b: &Hole| (a.diameter - b.diameter).abs() < 0.01 && a.thread == b.thread && a.thread_size == b.thread_size && a.fastening == b.fastening;
-        let same_opening = |a: &Opening, b: &Opening| a.round == b.round && (a.w - b.w).abs() < 0.01 && (a.h - b.h).abs() < 0.01 && (a.radius - b.radius).abs() < 0.01 && (a.angle - b.angle).abs() < 0.01;
+        let same_opening = |a: &Opening, b: &Opening| (a.round, a.shape, &a.points) == (b.round, b.shape, &b.points) && (a.w - b.w).abs() < 0.01 && (a.h - b.h).abs() < 0.01 && (a.radius - b.radius).abs() < 0.01 && (a.angle - b.angle).abs() < 0.01;
         for h in holes {
             let k = match kinds.iter().position(|k| k.hole.as_ref().is_some_and(|o| same_hole(o, &h))) {
                 Some(k) => k,
@@ -701,86 +933,16 @@ pub fn nc_csv(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
         let _ = writeln!(out, "{};{title};{};{op};{};{};{};{};;;;", e.name, name(h.item), csv_num(h.pos.x), csv_num(fh - h.pos.y), csv_num(h.diameter), thread);
     }
     for o in sheet_openings(e, &prj.parts, sheet) {
-        let (op, dia) = if o.round { ("Cutout round", csv_num(o.w)) } else { ("Cutout rectangular", String::new()) };
+        let (op, dia) = match o.shape {
+            _ if o.round => ("Cutout round", csv_num(o.w)),
+            CutoutShape::Hexagon => ("Cutout hexagonal", String::new()),
+            CutoutShape::Octagon => ("Cutout octagonal", String::new()),
+            CutoutShape::Free => ("Cutout outline", String::new()),
+            _ => ("Cutout rectangular", String::new()),
+        };
         let (angle, radius) = (if o.angle != 0.0 { csv_num(o.angle) } else { String::new() }, if o.radius > 0.0 { csv_num(o.radius) } else { String::new() });
         let _ = writeln!(out, "{};{title};{};{op};{};{};{dia};;{};{};{angle};{radius}", e.name, name(o.item), csv_num(o.center.x), csv_num(fh - o.center.y), csv_num(o.w), csv_num(o.h));
     }
-    out
-}
-
-/// A sheet (face or leaf of the door) as DXF for NC machines: outline, holes on one
-/// layer per diameter (`HOLE_D4.2`), thread marks, weld studs (`STUD_M5`), cutouts;
-/// millimetres, origin bottom left.
-pub fn nc_dxf(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
-    let sheet = sheet.into();
-    let e = &prj.layout.enclosures[enc];
-    let (fw, fh) = sheet.size(e);
-    let all = sheet_holes(e, &prj.parts, sheet);
-    let (studs, hs): (Vec<Hole>, Vec<Hole>) = all.into_iter().partition(|h| h.fastening == Fastening::Stud);
-    let mut diameters: Vec<f32> = Vec::new();
-    for h in &hs {
-        if !diameters.iter().any(|d| (d - h.diameter).abs() < 0.01) {
-            diameters.push(h.diameter);
-        }
-    }
-    let hole_layer = |d: f32| format!("HOLE_D{d:.1}");
-    let stud_layer = |h: &Hole| format!("STUD_{}", h.thread_size);
-    let outline = sheet.key(e).to_uppercase();
-    let outline = outline.as_str();
-    let mut layers: Vec<(String, u8)> = vec![(outline.into(), 7), ("CUTOUT".into(), 1), ("THREAD".into(), 3)];
-    layers.extend(diameters.iter().map(|d| (hole_layer(*d), 5)));
-    for h in &studs {
-        if !layers.iter().any(|l| l.0 == stud_layer(h)) {
-            layers.push((stud_layer(h), 6));
-        }
-    }
-    let mut out = String::new();
-    crate::dxf_header::header(&mut out, &layers);
-    out.push_str("0\nSECTION\n2\nENTITIES\n");
-    let pt = |out: &mut String, code: u16, q: P| {
-        let _ = write!(out, "{}\n{:.3}\n{}\n{:.3}\n{}\n0.0\n", code, q.x, code + 10, fh - q.y, code + 20);
-    };
-    let rect = |out: &mut String, layer: &str, r: R| {
-        let _ = write!(out, "0\nPOLYLINE\n8\n{layer}\n66\n1\n70\n1\n10\n0.0\n20\n0.0\n30\n0.0\n");
-        for q in [r.min, p(r.max.x, r.min.y), r.max, p(r.min.x, r.max.y)] {
-            let _ = write!(out, "0\nVERTEX\n8\n{layer}\n");
-            pt(out, 10, q);
-        }
-        let _ = write!(out, "0\nSEQEND\n8\n{layer}\n");
-    };
-    let circle = |out: &mut String, layer: &str, c: P, r: f32| {
-        let _ = write!(out, "0\nCIRCLE\n8\n{layer}\n");
-        pt(out, 10, c);
-        let _ = write!(out, "40\n{r:.3}\n");
-    };
-    rect(&mut out, outline, R::from_points(p(0.0, 0.0), p(fw, fh)));
-    for h in &hs {
-        circle(&mut out, &hole_layer(h.diameter), h.pos, h.diameter / 2.0);
-        if !h.thread.is_empty() {
-            // Thread marking: the nominal diameter on its own layer.
-            let nominal: f32 = h.thread.trim_start_matches('M').parse().unwrap_or(h.diameter);
-            circle(&mut out, "THREAD", h.pos, nominal / 2.0);
-        }
-    }
-    for h in &studs {
-        circle(&mut out, &stud_layer(h), h.pos, h.diameter / 2.0);
-    }
-    for o in sheet_openings(e, &prj.parts, sheet) {
-        if o.round {
-            circle(&mut out, "CUTOUT", o.center, o.w / 2.0);
-        } else if o.angle == 0.0 && o.radius == 0.0 {
-            let half = p(o.w / 2.0, o.h / 2.0);
-            rect(&mut out, "CUTOUT", R::from_points(o.center - half, o.center + half));
-        } else {
-            let _ = write!(out, "0\nPOLYLINE\n8\nCUTOUT\n66\n1\n70\n1\n10\n0.0\n20\n0.0\n30\n0.0\n");
-            for q in o.outline() {
-                let _ = write!(out, "0\nVERTEX\n8\nCUTOUT\n");
-                pt(&mut out, 10, q);
-            }
-            let _ = write!(out, "0\nSEQEND\n8\nCUTOUT\n");
-        }
-    }
-    out.push_str("0\nENDSEC\n0\nEOF\n");
     out
 }
 
@@ -1120,6 +1282,11 @@ impl EndTreatment {
     /// With the ferrule for an opening `depth` mm deep (0: not known), or the length `chosen`
     /// for this end, shortened where that says so. The wire is stripped as long.
     fn for_opening(self, depth: f32, chosen: Option<&WireTermination>) -> EndTreatment {
+        let fitted = self.sleeve_for(depth, chosen);
+        chosen.filter(|t| t.strip > 0.0).map_or(fitted, |t| EndTreatment { strip: t.strip, ..fitted })
+    }
+
+    fn sleeve_for(self, depth: f32, chosen: Option<&WireTermination>) -> EndTreatment {
         let Some(f) = self.ferrule else { return self };
         let twin = self.kind == Termination::TwinFerrule;
         let (sleeve, cut) = chosen.map_or((0.0, 0.0), |t| (t.sleeve, t.cut));
@@ -1321,7 +1488,7 @@ pub fn set_termination(prj: &mut Project, at: &str, to: &str, kind: Option<Termi
     let (at, to) = (at.trim(), to.trim());
     prj.layout.terminations.retain(|t| !(t.at == at && t.to == to));
     if let Some(kind) = kind {
-        prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve: 0.0, cut: 0.0 });
+        prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve: 0.0, cut: 0.0, strip: 0.0 });
     }
 }
 
@@ -1348,13 +1515,49 @@ pub fn set_sleeve(prj: &mut Project, ends: &Ends, at: &str, to: &str, cross_sect
     let sleeve = if cut > 0.0 { whole } else { sleeve };
     let other = ends.twin(prj, at, to).filter(|_| twin);
     for to in [Some(to.to_string()), other.map(|t| t.with)].into_iter().flatten() {
+        let strip = chosen_for(prj, at, &to).map_or(0.0, |t| t.strip);
         set_termination(prj, at, &to, None);
-        if sleeve > 0.0 || ends.kind(prj, at, &to) != kind {
-            prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve, cut });
+        if sleeve > 0.0 || strip > 0.0 || ends.kind(prj, at, &to) != kind {
+            prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve, cut, strip });
         }
     }
     Ok(())
 }
+
+/// Sets the stripping length of the end `at` of the wire to `to`, for both wires of a twin ferrule: `strip` mm (0: that of
+/// the termination again), in whole millimetres as the wire lists have it. The termination the end has now becomes its own
+/// choice.
+pub fn set_strip(prj: &mut Project, ends: &Ends, at: &str, to: &str, strip: f32) -> Result<(), String> {
+    let strip = strip_length(strip)?;
+    if !ends.wires_at(at).iter().any(|(o, _)| o == to) {
+        return Err(tr_fmt!("No wire from {} to {}", at, to));
+    }
+    let kind = ends.kind(prj, at, to);
+    let other = ends.twin(prj, at, to).filter(|_| kind == Termination::TwinFerrule);
+    for to in [Some(to.to_string()), other.map(|t| t.with)].into_iter().flatten() {
+        let (sleeve, cut) = chosen_for(prj, at, &to).filter(|t| t.kind == kind).map_or((0.0, 0.0), |t| (t.sleeve, t.cut));
+        let wider = chosen_for(prj, at, &to).is_some_and(|t| t.strip > 0.0);
+        match prj.layout.terminations.iter_mut().find(|t| t.at == at && t.to == to.as_str()) {
+            Some(t) => t.strip = strip,
+            None if strip > 0.0 || wider => prj.layout.terminations.push(WireTermination { at: at.into(), to: to.as_str().into(), kind, sleeve, cut, strip }),
+            None => {}
+        }
+    }
+    Ok(())
+}
+
+/// The stripping length `strip` in whole millimetres; 0: none set.
+pub fn strip_length(strip: f32) -> Result<f32, String> {
+    let strip = strip.round();
+    if !strip.is_finite() || (strip != 0.0 && !(SHORTEST_STRIP..=LONGEST_STRIP).contains(&strip)) {
+        return Err(tr_fmt!("A wire end is stripped {} to {} mm", SHORTEST_STRIP, LONGEST_STRIP));
+    }
+    Ok(strip)
+}
+
+/// The bounds of a stripping length set by hand, mm.
+pub const SHORTEST_STRIP: f32 = 2.0;
+pub const LONGEST_STRIP: f32 = 100.0;
 
 /// The least of its metal sleeve a shortened ferrule keeps, mm.
 pub const SHORTEST_SLEEVE: f32 = 3.0;
@@ -1378,9 +1581,16 @@ pub struct Twin {
 pub struct Ends {
     /// Connection point → (far end, cross-section) of each wire ending there.
     at: HashMap<String, Vec<(String, String)>>,
-    /// Depth of the openings of the connection points where known, mm
-    /// ([`crate::panel::opening_depths`]).
-    depths: HashMap<String, f32>,
+    /// The clamps of the connection points where their parts tell something about them ([`crate::panel::clamps`]).
+    clamps: HashMap<String, crate::panel::Clamp>,
+    /// Connection point → (far end, what the class, the potential or the project says) of the wires with such a default.
+    given: HashMap<String, Vec<(String, WireEnds)>>,
+}
+
+/// The termination of a wire end nothing is chosen at: that of the defaults `given`, else a ferrule or the bare conductor as
+/// the layout sets.
+pub fn usual_kind(prj: &Project, given: &WireEnds) -> Termination {
+    given.given.kind.unwrap_or(if prj.layout.ferrules { Termination::Ferrule } else { Termination::Bare })
 }
 
 impl Ends {
@@ -1397,23 +1607,45 @@ impl Ends {
         for v in at.values_mut() {
             v.sort_by(|a, b| natural_cmp(&a.0, &b.0));
         }
-        Ends { at, depths: HashMap::new() }
+        Ends { at, ..Ends::default() }
     }
 
     /// The ends of the connections of a project, cable cores included.
     pub fn new(prj: &Project, conns: &[crate::netlist::Connection]) -> Ends {
         let ends = Ends::of(conns.iter().filter(|c| c.joint.is_empty()).map(|c| (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b), c.cross_section.clone())));
-        ends.with_depths(crate::panel::opening_depths(prj, conns))
+        let given = conns.iter().filter(|c| c.joint.is_empty() && !c.ends.given.is_unset());
+        ends.with_clamps(crate::panel::clamps(prj, conns)).with_given(given.map(|c| (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b), c.ends.clone())))
     }
 
-    /// These ends with the depths of the openings of their connection points ([`crate::panel::opening_depths`]).
-    pub fn with_depths(self, depths: HashMap<String, f32>) -> Ends {
-        Ends { depths, ..self }
+    /// These ends with the clamps of their connection points ([`crate::panel::clamps`]).
+    pub fn with_clamps(self, clamps: HashMap<String, crate::panel::Clamp>) -> Ends {
+        Ends { clamps, ..self }
     }
 
-    /// Depth of the opening of the connection point `at`, mm (0: not known).
+    /// These ends with what the class, the potential or the project says about those of the wires (from, to, defaults).
+    pub fn with_given(mut self, wires: impl IntoIterator<Item = (String, String, WireEnds)>) -> Ends {
+        for (from, to, ends) in wires {
+            self.given.entry(from.clone()).or_default().push((to.clone(), ends.clone()));
+            self.given.entry(to).or_default().push((from, ends));
+        }
+        self
+    }
+
+    /// What the class, the potential or the project says about the end `at` of the wire to `to`.
+    pub fn given(&self, at: &str, to: &str) -> WireEnds {
+        self.given.get(at).and_then(|v| v.iter().find(|(o, _)| o == to)).map(|(_, e)| e.clone()).unwrap_or_default()
+    }
+
+    /// What is known of the clamp of the connection point `at`.
+    pub fn clamp(&self, at: &str) -> crate::panel::Clamp {
+        self.clamps.get(at).copied().unwrap_or_default()
+    }
+
+    /// Depth of the opening of the connection point `at`, mm (0: not known): where its part only tells how far a
+    /// conductor is stripped for it, that goes in.
     pub fn depth(&self, at: &str) -> f32 {
-        self.depths.get(at).copied().unwrap_or(0.0)
+        let clamp = self.clamp(at);
+        if clamp.depth > 0.0 { clamp.depth } else { clamp.strip }
     }
 
     /// The far ends and cross-sections of the wires at the connection point `at`.
@@ -1427,20 +1659,20 @@ impl Ends {
     }
 
     /// Termination of the end `at` of the wire to `to` if it had none chosen for this
-    /// wire: as chosen for the connection point or its device, otherwise a twin ferrule
-    /// where the layout sets them and exactly two wires end at `at` (the other one
-    /// without a choice), otherwise ferrules or the bare conductor as the layout sets.
+    /// wire: as chosen for the connection point or its device, otherwise as its class, its potential
+    /// or the project says, otherwise ferrules or the bare conductor as the layout sets. A ferrule
+    /// is a twin ferrule where the layout sets them and exactly two wires end at `at` (the other
+    /// one with a ferrule and without a choice too).
     pub fn default_kind(&self, prj: &Project, at: &str, to: &str) -> Termination {
         if let Some(kind) = termination_of(prj, at, "") {
             return kind;
         }
         let wires = self.wires_at(at);
-        if !prj.layout.ferrules {
-            Termination::Bare
-        } else if prj.layout.twin_ferrules && wires.len() == 2 && wires.iter().filter(|(o, _)| o != to).all(|(o, _)| termination_of(prj, at, o).is_none()) {
-            Termination::TwinFerrule
-        } else {
-            Termination::Ferrule
+        let usual = |to: &str| usual_kind(prj, &self.given(at, to));
+        let single = |o: &str| termination_of(prj, at, o).is_none() && usual(o) == Termination::Ferrule;
+        match usual(to) {
+            Termination::Ferrule if prj.layout.ferrules && prj.layout.twin_ferrules && wires.len() == 2 && wires.iter().filter(|(o, _)| o != to).all(|(o, _)| single(o)) => Termination::TwinFerrule,
+            kind => kind,
         }
     }
 
@@ -1465,7 +1697,18 @@ impl Ends {
         let kind = self.kind(prj, at, to);
         let twin = if kind == Termination::TwinFerrule { self.twin(prj, at, to) } else { None };
         let code = prj.layout.ferrule_code;
-        let fitted = |e: EndTreatment| e.for_opening(self.depth(at), chosen_for(prj, at, to));
+        let chosen = chosen_for(prj, at, to);
+        // A termination chosen at the end brings its own stripping length.
+        let strip = if chosen.is_none() { self.given(at, to).given.strip } else { 0.0 };
+        let clamp = self.clamp(at).strip;
+        let fitted = |e: EndTreatment| {
+            // A bare conductor is stripped as its clamp wants it, a ferrule or terminal says it itself.
+            if clamp > 0.0 && e.ferrule.is_none() && e.crimp.is_none() {
+                return EndTreatment { strip: clamp, ..e }.for_opening(0.0, chosen);
+            }
+            let e = e.for_opening(self.depth(at), chosen);
+            if strip > 0.0 { EndTreatment { strip, ..e } } else { e }
+        };
         let Some(t) = twin else { return treatment(cross_section, kind, code).map(fitted) };
         let mm2 = |cs: &str| cross_section_mm2(cs).unwrap_or(0.0);
         let larger = if mm2(&t.cross_section) > mm2(cross_section) { t.cross_section.as_str() } else { cross_section };
@@ -1491,6 +1734,48 @@ pub fn choose_termination(prj: &mut Project, ends: &Ends, at: &str, to: &str, ki
         }
     }
     set_termination(prj, at, to, kind);
+}
+
+/// The single wires needed of one part ([`wire_material`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct WireMaterial {
+    /// Metres for a part sold by the metre, else one per connection.
+    pub quantity: f32,
+    /// A part sold by the metre has connections without a length: the quantity is not all of it.
+    pub unknown: bool,
+}
+
+/// The parts of the single wires, as their definition points name them ([`Connection::part`]), by part
+/// number. A connection is as long as its definition point says, else as it is routed in the panel
+/// layout, else its length is not known. The cores of a cable, the wires of a harness with a part of its
+/// own and the jumpers of a strip are material of those.
+pub fn wire_material(prj: &Project, conns: &[Connection], wiring: &[crate::panel::RoutedWire]) -> BTreeMap<String, WireMaterial> {
+    let mut out: BTreeMap<String, WireMaterial> = BTreeMap::new();
+    let wires = |c: &&Connection| {
+        let made = !c.harness.is_empty() && prj.harnesses.iter().any(|h| h.tag == c.harness && !h.part.is_empty());
+        !c.part.is_empty() && c.cable.is_empty() && c.joint.is_empty() && !made
+    };
+    // The routed lengths in mm by their ends, each for one of the parallel wires.
+    let ends = |a: String, b: String| if a <= b { (a, b) } else { (b, a) };
+    let mut routed: HashMap<(String, String), Vec<f32>> = HashMap::new();
+    if conns.iter().any(|c| wires(&c)) {
+        for w in wiring.iter().filter(|w| w.cable.is_empty() && w.length > 0.0) {
+            routed.entry(ends(w.from.clone(), w.to.clone())).or_default().push(w.length);
+        }
+    }
+    for c in conns.iter().filter(wires) {
+        // Taken also where the point gives the length: this wire is that one of the parallel ones.
+        let laid = routed.get_mut(&ends(crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b))).and_then(Vec::pop);
+        let metres = if c.length > 0.0 { Some(c.length) } else { laid.map(|mm| mm / 1000.0) };
+        let metered = crate::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m");
+        let m = out.entry(c.part.clone()).or_default();
+        match metres {
+            _ if !metered => m.quantity += 1.0,
+            Some(l) => m.quantity += l,
+            None => m.unknown = true,
+        }
+    }
+    out
 }
 
 /// Ferrules and terminals needed for the routed wires of the panel: (part, count); a

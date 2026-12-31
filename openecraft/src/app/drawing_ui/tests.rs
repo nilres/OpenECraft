@@ -230,7 +230,7 @@ fn a_structure_box_and_a_junction_are_edited_as_one_step_when_the_gesture_ends()
     assert_eq!(app.session.prj.pages[page].structure_boxes.iter().find(|b| b.id == boxed).unwrap().description, "Box 2");
     assert!(app.session.prj.pages[page].junctions.iter().find(|j| j.id == junction).is_some_and(|j| !j.dot));
     let after = Project::clone(&app.session.prj);
-    app.session.undo();
+    app.undo(1);
     assert_eq!(*app.session.prj, start);
     app.session.redo();
     assert_eq!(*app.session.prj, after);
@@ -292,13 +292,71 @@ fn a_drawing_is_asked_for_its_size_and_placed_at_the_next_click_as_one_step() {
         assert!((line.b.x - line.a.x - 100.0).abs() < 0.01 && line.layer == "PLAN", "{name}: {line:?}");
         assert_eq!(app.session.prj.pages.len(), before.pages.len());
         assert!(app.session.prj.layers.iter().any(|l| l.name == "PLAN"));
-        app.session.undo();
+        app.undo(1);
         assert_eq!(app.session.prj.layers, before.layers, "{name}: undo takes the layer back too");
         assert_eq!(app.session.prj.pages[1].graphics().shapes(), before.pages[1].graphics().shapes());
     }
     let (ctx, mut app) = opened_demo();
     app.file_loaded(&ctx, loaded("plan.dxf", b"no drawing"));
     assert!(app.drawing_insert.is_none());
+}
+
+#[test]
+fn two_selected_devices_exchange_their_tags_as_one_undo_step() {
+    let (ctx, mut app) = opened_demo();
+    let page = app.session.page;
+    let mut seen = std::collections::BTreeSet::new();
+    let two: Vec<(u64, String)> = app.session.prj.pages[page].symbols.iter().filter(|s| !s.tag.is_empty() && app.session.prj.cable(&s.tag).is_none() && seen.insert(s.tag.clone())).map(|s| (s.id, s.tag.clone())).take(3).collect();
+    let select = |app: &mut App, n: usize| app.editor.selection = two[..n].iter().map(|t| t.0).collect();
+    for n in [1, 3] {
+        select(&mut app, n);
+        assert!(!app.cmd_enabled(crate::commands::Cmd::ExchangeDeviceTags), "{n} devices");
+    }
+    select(&mut app, 2);
+    assert!(app.cmd_enabled(crate::commands::Cmd::ExchangeDeviceTags));
+    app.run(&ctx, crate::commands::Cmd::ExchangeDeviceTags);
+    let tag = |app: &App, i: usize| app.session.prj.pages[page].symbols.iter().find(|s| s.id == two[i].0).unwrap().tag.clone();
+    assert_eq!((tag(&app, 0), tag(&app, 1)), (two[1].1.clone(), two[0].1.clone()));
+    app.undo(1);
+    assert_eq!((tag(&app, 0), tag(&app, 1)), (two[0].1.clone(), two[1].1.clone()));
+}
+
+#[test]
+fn a_device_created_without_a_symbol_is_placed_from_the_navigator() {
+    let (ctx, mut app) = opened_demo();
+    app.open_new_device();
+    let new = app.new_device.as_mut().unwrap();
+    let offered = new.spec.first.clone();
+    new.take_part(&app.session.prj, &app.parts_db, "GEN.LMP-GN-24");
+    assert_ne!(new.spec.first, offered, "the letters of the part");
+    new.spec.first = "-P90".into();
+    new.take_part(&app.session.prj, &app.parts_db, "GEN.LMP-GN-24");
+    assert_eq!(new.spec.first, "-P90", "a typed tag stays");
+    assert_eq!(create_devices(&mut app.session, &app.parts_db, &new.spec).unwrap(), ["-P90"]);
+    app.device_action(&ctx, "-P90", DeviceAction::Place);
+    assert!(matches!(app.editor.tool, Tool::Place(_)), "the symbol of its part hangs at the pointer");
+    assert_eq!((app.editor.place_tag.as_deref(), app.editor.place_part.as_deref()), (Some("-P90"), None));
+    app.device_action(&ctx, "-P90", DeviceAction::Delete);
+    assert!(!app.session.prj.devices.contains_key("-P90"));
+    app.undo(1);
+    assert!(app.session.prj.devices.contains_key("-P90"));
+    app.undo(1);
+    assert!(!app.session.prj.devices.contains_key("-P90"));
+}
+
+#[test]
+fn the_open_functions_of_a_device_are_placed_one_click_after_the_other() {
+    let (ctx, mut app) = opened_demo();
+    let open = |app: &App| openecraft_core::unplaced::open_functions(&app.session.prj, Some(&app.parts_db), "-K1");
+    let n = open(&app).len();
+    assert!(n > 1, "the contact block of -K1 has spare contacts");
+    app.device_action(&ctx, "-K1", DeviceAction::PlaceAll);
+    assert!(matches!(app.editor.tool, Tool::Place(_)));
+    assert_eq!((app.editor.place_tag.as_deref(), app.editor.queued()), (Some("-K1"), n - 1));
+    app.editor.set_tool(Tool::Select);
+    assert_eq!(app.editor.queued(), 0, "another tool ends it");
+    app.device_action(&ctx, "-NOT-THERE", DeviceAction::PlaceAll);
+    assert_eq!(app.editor.tool, Tool::Select);
 }
 
 // The dialog that renames a device, and merges it with the device that has the tag already.
@@ -448,4 +506,108 @@ fn a_merge_on_released_pages_asks_for_the_next_revision_first() {
     assert_eq!((placed(&app.session.prj, &old), placed(&app.session.prj, &new)), (0, functions));
     app.session.undo();
     assert_eq!(&*app.session.prj, &before);
+}
+
+#[test]
+fn a_symbol_taken_off_the_page_is_placed_again_from_the_unplaced_pane() {
+    let (ctx, mut app) = opened_demo();
+    let cmd = crate::commands::Cmd::UnplaceFunction;
+    let coil = |app: &App| app.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.tag == "-K1" && s.sym == "coil").map(|s| (i, s.clone())));
+    let (page, was) = coil(&app).unwrap();
+    app.goto_page(page, 0);
+    app.editor.selection.clear();
+    assert!(!app.cmd_enabled(cmd), "nothing is selected");
+    app.editor.selection = [was.id].into();
+    assert!(app.cmd_enabled(cmd));
+    app.run(&ctx, cmd);
+    assert!(coil(&app).is_none() && app.session.prj.unplaced_functions().any(|s| s.id == was.id));
+    let item = openecraft_core::unplaced::stored(&app.session.prj).remove(0);
+    app.editor.place_in_sequence(vec![openecraft_panes::app::unplaced_pane::payload(&item)]);
+    assert!(matches!(app.editor.tool, Tool::Place(_)));
+    app.place_stored(&ctx, crate::editor::PlaceFunction { function: item.id, page, symbol: item.symbol.to_string(), at: was.pos, rot: was.rot, mirror: was.mirror });
+    assert_eq!(coil(&app).unwrap().1, was, "the same function at its place");
+    app.undo(2);
+    assert_eq!(coil(&app).unwrap().1, was);
+    assert_eq!(app.session.prj.unplaced_functions().count(), 0);
+}
+
+/// F04.7: a selection leaves the page in one step; what cannot be kept unplaced stays selected and is named.
+#[test]
+fn the_functions_of_a_selection_leave_the_page_in_one_step() {
+    let (ctx, mut app) = opened_demo();
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (a, b) = (k.sym("coil", 60.0, 60.0, "-K1", ""), k.sym("coil", 100.0, 60.0, "-K2", ""));
+    let t = k.sym("term", 140.0, 60.0, "-X1", "1");
+    app.replace_project(k.prj, None);
+    let cmd = crate::commands::Cmd::UnplaceFunction;
+    app.editor.selection = [t].into();
+    assert!(!app.cmd_enabled(cmd), "a terminal stays with its strip");
+    app.editor.selection = [a, b, t].into();
+    assert!(app.cmd_enabled(cmd));
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    app.run(&ctx, cmd);
+    assert_eq!(app.session.prj.unplaced_functions().map(|s| s.id).collect::<std::collections::BTreeSet<_>>(), [a, b].into());
+    assert_eq!((app.editor.selection.clone(), app.session.history.rev), ([t].into(), rev + 1));
+    assert!(app.messages.last().unwrap().detail.contains("-X1"), "the reason the terminal stays");
+    app.session.undo();
+    assert_eq!(&*app.session.prj, &before);
+    // On a released page nothing leaves.
+    openecraft_core::revision::create(&mut app.session.prj.test_edit(), "A", "2026-10-01", "T. Tester", "First release", true);
+    app.session.commit(true);
+    app.editor.selection = [a, b].into();
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    app.run(&ctx, cmd);
+    assert_eq!((&*app.session.prj, app.session.history.rev), (&before, rev));
+    assert!(before.pages.iter().any(|p| !p.is_editable()), "the page is released");
+}
+
+/// F09.3: the tool takes the free cores of the cable, each click is one step, and it ends after the last core.
+#[test]
+fn cores_are_placed_one_by_one_from_the_cables_pane() {
+    use openecraft_panes::app::cables_pane::CablesOut;
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2", "1.5 mm²", 5.0);
+    for x in [60.0, 80.0] {
+        let (a, b) = (k.sym("term", x, 60.0, "-X1", &x.to_string()), k.sym("term", x, 150.0, "-X2", &x.to_string()));
+        k.wire_at((a, 1), (b, 0));
+    }
+    let (ctx, mut app) = opened_demo();
+    app.replace_project(k.prj, None);
+    let ask = || CablesOut { place_cores: Some("-W1".into()), ..Default::default() };
+    app.cables_asked(&ctx, ask());
+    assert_eq!((&app.editor.tool, app.editor.cores.join(" ").as_str()), (&Tool::CableCores, "1 2"));
+    let click = |core: &str, x: f32| crate::editor::PlaceCore { cable: "-W1".into(), core: core.into(), at: openecraft_core::geom::p(x, 100.0), replace: false };
+    let carried = |app: &App| app.session.prj.cable("-W1").unwrap().core_rows.iter().filter(|r| r.connection.is_some()).count();
+    app.place_core(&ctx, 0, click("1", 200.0));
+    assert_eq!((app.editor.cores.len(), carried(&app)), (2, 0), "no wire there: the core stays at the cursor");
+    app.place_core(&ctx, 0, click("1", 60.0));
+    assert_eq!((app.editor.cores.join(" ").as_str(), carried(&app)), ("2", 1));
+    app.place_core(&ctx, 0, click("2", 80.0));
+    assert_eq!((&app.editor.tool, carried(&app)), (&Tool::Select, 2));
+    app.session.undo();
+    assert_eq!(carried(&app), 1, "one step for each core");
+}
+
+/// A cable part of the insert center: its definition line first, then the cores left one by one.
+#[test]
+fn a_cable_part_starts_with_its_definition_line() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    for x in [60.0, 80.0] {
+        let (a, b) = (k.sym("term", x, 60.0, "-X1", &x.to_string()), k.sym("term", x, 150.0, "-X2", &x.to_string()));
+        k.wire_at((a, 1), (b, 0));
+    }
+    let (ctx, mut app) = opened_demo();
+    app.replace_project(k.prj, None);
+    app.arm_part(&ctx, "GEN.CBL-5G2.5", None);
+    assert_eq!((&app.editor.tool, app.editor.cable_part.as_deref()), (&Tool::CableDef, Some("GEN.CBL-5G2.5")));
+    let p = openecraft_core::geom::p;
+    let line = |a, b| crate::editor::InsertCable { part: "GEN.CBL-5G2.5".into(), points: [a, b] };
+    app.insert_cable(&ctx, 0, line(p(200.0, 100.0), p(210.0, 100.0)));
+    assert!(app.session.prj.cables.is_empty(), "it crosses no wire");
+    app.insert_cable(&ctx, 0, line(p(50.0, 100.0), p(90.0, 100.0)));
+    let tag = app.session.prj.cables[0].tag.clone();
+    assert!(app.session.prj.parts.iter().any(|p| p.number == "GEN.CBL-5G2.5"));
+    assert_eq!((&app.editor.tool, &app.editor.cable_target, app.editor.cores.len()), (&Tool::CableCores, &tag, 3));
+    app.session.undo();
+    assert!(app.session.prj.cables.is_empty() && app.session.prj.pages[0].cable_defs.is_empty(), "one step");
 }

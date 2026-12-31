@@ -74,6 +74,9 @@ pub struct Source {
     pub role: String,
 }
 
+/// The role of a copper bar in its [`Source`].
+pub const COPPER_BAR: &str = "copper bar";
+
 impl Source {
     fn of(object: u64, role: impl Into<String>) -> Source {
         Source { item: None, object, role: role.into() }
@@ -191,7 +194,7 @@ fn enclosure_sources(prj: &Project, e: &Enclosure) -> Vec<(Source, Solid)> {
     let m = &prj.layout.manufacturing;
     for b in m.bars.iter().filter(|b| b.enclosure == e.name && b.place.is_some()) {
         // With a role: `Project::object_ids` leaves the bars out, so an item can have the same id.
-        solid(Source::of(b.id, "copper bar"), &format!("Copper bar {}", b.name), panel::busbars::COPPER, false, panel::copper::mesh(e, b, &m.bar_rules).into_iter().map(|t| t.map(up)).collect(), Vec::new());
+        solid(Source::of(b.id, COPPER_BAR), &format!("Copper bar {}", b.name), panel::busbars::COPPER, false, panel::copper::mesh(e, b, &m.bar_rules).into_iter().map(|t| t.map(up)).collect(), Vec::new());
     }
     // The drives of the machines on the floor (shafts, couplings, belts, gear cases).
     for d in panel::drives(prj, e) {
@@ -208,13 +211,14 @@ pub const CROSSING: [u8; 3] = [64, 132, 214];
 /// The solids of an enclosure as a 3D view shows them: with the crossings at the hinges of its door, which are places
 /// and no parts, so that the exchange files leave them out. They go with the door: like it they are see-through solids,
 /// which a view without doors leaves out.
-fn shown_solids(prj: &Project, e: &Enclosure) -> Vec<Solid> {
+fn shown_sources(prj: &Project, e: &Enclosure) -> Vec<(Source, Solid)> {
     let up = |y: f32| e.height - y;
-    let mut out = enclosure_solids(prj, e);
+    let mut out = enclosure_sources(prj, e);
     out.extend(e.door_crossings.iter().filter_map(|c| {
         let (lo, hi) = panel::crossings::place(e, c)?;
         let triangles = box_triangles([lo[0], up(hi[1]), lo[2]], [hi[0], up(lo[1]), hi[2]]);
-        Some(Solid { name: format!("Door crossing {}", c.name), color: CROSSING, transparent: true, triangles, colors: Vec::new() })
+        let from = Source::of(c.id, "door crossing");
+        Some((from, Solid { name: format!("Door crossing {}", c.name), color: CROSSING, transparent: true, triangles, colors: Vec::new() }))
     }));
     out
 }
@@ -222,9 +226,14 @@ fn shown_solids(prj: &Project, e: &Enclosure) -> Vec<Solid> {
 /// The solids of an enclosure in the coordinates of its 3D view, with its door crossings; with
 /// `lineup` those of the enclosures bayed with it beside it, as they stand in the line-up.
 pub fn lineup_solids(prj: &Project, e: &Enclosure, lineup: bool) -> Vec<Solid> {
+    lineup_sources(prj, e, lineup).into_iter().map(|(_, s)| s).collect()
+}
+
+/// [`lineup_solids`], each with what it shows.
+pub fn lineup_sources(prj: &Project, e: &Enclosure, lineup: bool) -> Vec<(Source, Solid)> {
     let layout = &prj.layout;
     let Some(ei) = layout.enclosures.iter().position(|x| x.id == e.id).filter(|_| lineup) else {
-        return shown_solids(prj, e);
+        return shown_sources(prj, e);
     };
     let pos = panel::positions(layout);
     let base = [pos[ei][0], e.build.plinth, pos[ei][2]];
@@ -232,11 +241,11 @@ pub fn lineup_solids(prj: &Project, e: &Enclosure, lineup: bool) -> Vec<Solid> {
     for i in panel::lineup_of(layout, ei) {
         let x = &layout.enclosures[i];
         let o = [pos[i][0] - base[0], x.build.plinth - base[1], pos[i][2] - base[2]];
-        for mut s in shown_solids(prj, x) {
+        for (from, mut s) in shown_sources(prj, x) {
             for t in &mut s.triangles {
                 *t = t.map(|q| [q[0] + o[0], q[1] + o[1], q[2] + o[2]]);
             }
-            out.push(s);
+            out.push((from, s));
         }
     }
     out
@@ -280,14 +289,25 @@ pub fn scene_items(prj: &Project) -> Vec<(EnclosureScene, Vec<Option<u64>>)> {
 
 /// The scene with, for every solid of an enclosure, what it shows.
 pub fn scene_sources(prj: &Project) -> Vec<(EnclosureScene, Vec<Source>)> {
+    chosen_sources(prj, None).into_iter().map(|(_, es, from)| (es, from)).collect()
+}
+
+/// [`scene_sources`] of the enclosures at the indices `only` (`None`: all), each with its index, in the order of the
+/// project. The chosen ones keep their places to each other, the first from the left at x 0.
+pub fn chosen_sources(prj: &Project, only: Option<&[usize]>) -> Vec<(usize, EnclosureScene, Vec<Source>)> {
     let pos = panel::positions(&prj.layout);
+    let chosen = |i: usize| only.is_none_or(|o| o.contains(&i));
+    let left = pos.iter().enumerate().filter(|(i, _)| chosen(*i)).map(|(_, p)| p[0]).fold(f32::INFINITY, f32::min);
+    let left = if only.is_some() && left.is_finite() { left } else { 0.0 };
     prj.layout
         .enclosures
         .iter()
         .zip(pos)
-        .map(|(e, o)| {
+        .enumerate()
+        .filter(|(i, _)| chosen(*i))
+        .map(|(i, (e, o))| {
             let (from, solids) = enclosure_sources(prj, e).into_iter().unzip();
-            (EnclosureScene { name: e.name.clone(), offset: [o[0], e.build.plinth, o[2]], solids }, from)
+            (i, EnclosureScene { name: e.name.clone(), offset: [o[0] - left, e.build.plinth, o[2]], solids }, from)
         })
         .collect()
 }

@@ -61,18 +61,15 @@ Block ball valves	Lohkopalloventtiilit
 Body	Runko
 Brake motor	Jarrumoottori
 Built into the part	Osaan sisäänrakennettu
-Built-in	Sisäänrakennettu
 Bundled catalogs	Mukana tulevat luettelot
 Bunker	Bunkkeri
 Busbar cover	Kokoojakiskon suojus
-Busbars	Kokoojakiskot
 C horizontal rails	C-profiilikiskot
 CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.	CSV (viennin sarakenimillä), JSON, BMEcat tai EPLAN XML. Saman numeron osat korvataan; niiden tiedostot säilytetään.
 Cable / tubing clamp	Kaapelin- / letkunkiinnitin
 Cable / tubing protection	Kaapelin- / letkunsuoja
 Cable / tubing tie	Kaapeli- / letkuside
 Cable clamp rails	Kaapelinkiinnityskiskot
-Cable ducts	Johtokourut
 Capacitors	Kondensaattorit
 Catalog {} exists already. Change it?	Luettelo {} on jo olemassa. Muutetaanko sitä?
 Catalogs	Luettelot
@@ -297,7 +294,6 @@ Measurement system	Mittausjärjestelmä
 Measuring connection points	Mittausliitännät
 Measuring couplings	Mittausliittimet
 Measuring instruments, test devices	Mittalaitteet, testauslaitteet
-Mechanics	Mekaniikka
 Members	Jäsenet
 Metering hopper	Annostelija
 Miscellaneous	Sekalaiset
@@ -381,7 +377,6 @@ Part (source)	Osa (lähde)
 Part (target)	Osa (kohde)
 Part files (documents, images, models, macros)	Osan tiedostot (asiakirjat, kuvat, mallit, makrot)
 Part {} added	Osa {} lisätty
-Part {} exists already	Osa {} on jo olemassa
 Part {} not found	Nimikettä {} ei löytynyt
 Part {} removed	Osa {} poistettu
 Parts folder (ZIP)	Osakansio (ZIP)

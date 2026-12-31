@@ -24,6 +24,7 @@ pub mod dxf_keys;
 pub mod ema;
 mod front_view;
 pub mod inputs;
+pub mod variants;
 
 /// The kind of library item of symbols.
 const SYMBOL: &str = "symbol";
@@ -1101,7 +1102,7 @@ pub fn problems(u: &UserSymbol) -> Vec<String> {
         if a.pos.x % GRID != 0.0 || a.pos.y % GRID != 0.0 {
             v.push(tr_fmt!("Connection point {} is not on the {} mm grid.", i + 1, GRID));
         }
-        if u.pins[..i].iter().any(|b| b.pos.same(a.pos)) {
+        if u.pins[..i].iter().any(|b| b.pos.same(a.pos) && !variants::apart(a, b)) {
             v.push(tr_fmt!("Connection point {} lies on another one.", i + 1));
         }
     }

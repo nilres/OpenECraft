@@ -741,3 +741,40 @@ fn a_small_text_of_a_drawing_that_is_enlarged_keeps_its_height_to_the_rest() {
     assert!((clip.texts[0].size - 4.0).abs() < 0.01, "{}", clip.texts[0].size);
     assert!(near(clip.shapes[0].b - clip.shapes[0].a, p(200.0, -100.0)), "{:?}", clip.shapes[0]);
 }
+
+/// The flat pattern of a copper bar is read back with its developed length, its holes and its bend lines.
+#[test]
+fn the_flat_pattern_of_a_copper_bar_is_read_back() {
+    use openecraft_core::manufacturing::bars::{BarHole, Bend, CopperBar, CopperBarExt};
+    let mut prj = Project::default();
+    let bend = |angle: f32| Bend { angle, ..Default::default() };
+    let bar = CopperBar {
+        id: 7,
+        enclosure: "+CAB1".into(),
+        name: "L1".into(),
+        width: 40.0,
+        thickness: 5.0,
+        count: 3,
+        segments: vec![100.0, 200.0, 100.0],
+        bends: vec![bend(90.0), bend(-90.0)],
+        holes: vec![BarHole { segment: 0, at: 20.0, diameter: 9.0, across: 10.0, ..Default::default() }, BarHole { segment: 1, at: 100.0, diameter: 11.0, slot: 30.0, ..Default::default() }],
+        ..Default::default()
+    };
+    let flat = bar.flat(&prj.layout.manufacturing.bar_rules);
+    prj.layout.manufacturing.bars.push(bar);
+    let text = openecraft_core::manufacturing::bar_dxf::dxf(&prj, &prj.layout.manufacturing.bars[0]);
+    let (back, _) = import(&text, false);
+    let page = &back.pages[1];
+    let lines: Vec<_> = page.graphics().shapes().iter().filter(|s| s.kind == ShapeKind::Line).collect();
+    let circles: Vec<_> = page.graphics().shapes().iter().filter(|s| s.kind == ShapeKind::Circle).collect();
+    let rings: Vec<_> = page.graphics().shapes().iter().filter(|s| s.kind == ShapeKind::Polygon).collect();
+    assert_eq!((lines.len(), circles.len(), rings.len()), (2, 1, 2), "bend lines, hole, outline and slot");
+    let width = |pts: &[P]| pts.iter().map(|q| q.x).fold(f32::MIN, f32::max) - pts.iter().map(|q| q.x).fold(f32::MAX, f32::min);
+    let mut lengths: Vec<f32> = rings.iter().map(|s| width(&s.pts)).collect();
+    lengths.sort_by(f32::total_cmp);
+    assert!((lengths[0] - 30.0).abs() < 0.1 && (lengths[1] - flat.length).abs() < 0.1, "{lengths:?} {}", flat.length);
+    assert!((lines[0].a.x - lines[1].a.x).abs() - (flat.bends[1].at - flat.bends[0].at).abs() < 0.01);
+    assert!((circles[0].a.dist(circles[0].b) - 4.5).abs() < 0.01);
+    // Number, angle and inner radius stand at the bend line.
+    assert!(text.contains("B1 90%%d R5\n") && text.contains("B2 -90%%d R5\n"), "{text}");
+}

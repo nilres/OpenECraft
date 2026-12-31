@@ -1,0 +1,1 @@
+- **Connection definition points on several wires at once:** drag the tool *Connection definition point* across wires to place a point on each; with several points selected, colour, cross-section, connection class and description are set for all of them, and *Align* and *Distribute* slide them along their wires. Commands `place_definition_points` and `update_definition_points`.

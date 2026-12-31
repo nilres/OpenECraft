@@ -1,9 +1,10 @@
 //! Changing one value of a macro after another, as the fields of a placed macro do: the values that have a
 //! combination, and what a chosen one does to the others.
 
-use super::{fits, MacroClassExt};
+use super::{fits, MacroClassExt, VARIANT};
 use crate::macros::Macro;
 use crate::model::macro_class::{Parameter, Values};
+use crate::model::macros::ValueSet;
 
 /// The values of `p` that a combination of `m` has, whatever the other parameters are; empty: every one of its kind.
 pub fn offered(m: &Macro, p: &Parameter) -> Vec<String> {
@@ -63,6 +64,27 @@ pub fn choose(m: &Macro, given: &Values, name: &str, value: Option<&str>) -> Val
         add(&mut chosen, &row.values, true);
     }
     chosen
+}
+
+/// The values to give `m` with its value set `set` in place of those `given`: a parameter the set leaves open follows
+/// from the others, the drawing and a placeholder the set does not name stay.
+pub fn with_set(m: &Macro, given: &Values, set: &ValueSet) -> Values {
+    let parameters = m.parameter_list();
+    let parameter = |name: &String| parameters.iter().any(|p| p.name == *name);
+    let named = set.values.iter().filter(|(name, value)| !parameter(name) || !value.trim().is_empty());
+    let mut all: Values = given.iter().filter(|(name, _)| *name == VARIANT || !parameter(name)).map(|(n, v)| (n.clone(), v.clone())).collect();
+    all.extend(named.map(|(n, v)| (n.clone(), v.clone())));
+    all
+}
+
+/// The value sets of `m` with the values each gives in place of those `given` ([`with_set`]), and why the macro refuses
+/// them (none: the set fits). The variant asked for of `m` counts.
+pub fn value_sets<'a>(m: &'a Macro, given: &'a Values) -> impl Iterator<Item = (&'a ValueSet, Values, Option<String>)> {
+    m.value_sets.iter().map(|set| {
+        let values = with_set(m, given, set);
+        let refused = m.complete(&values).err();
+        (set, values, refused)
+    })
 }
 
 #[cfg(test)]

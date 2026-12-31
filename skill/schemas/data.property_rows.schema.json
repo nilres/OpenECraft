@@ -6554,7 +6554,9 @@
                     "Sensor",
                     "Actuator",
                     "Multi-level",
-                    "Shield"
+                    "Shield",
+                    "Switching",
+                    "Diode"
                   ]
                 }
               },
@@ -8610,6 +8612,391 @@
           ],
           "description": "The motors behind a protective device run together",
           "title": "project.motors_together"
+        },
+        "0.551": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Source of the star",
+          "title": "function.interruption_star"
+        },
+        "0.552": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Report scheme",
+          "title": "device.report_scheme"
+        },
+        "0.553": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Report scheme",
+          "title": "cable.report_scheme"
+        },
+        "0.556": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "enum": [
+                    "Alternative",
+                    "Only from boxes"
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Search direction of tag adoption",
+          "title": "function.tag_search_direction"
+        },
+        "0.562": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Sheet number supplement",
+          "title": "page.sheet_supplement"
+        },
+        "0.563": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Property that counts pages with the same value",
+          "title": "project.pages_alike_by"
+        },
+        "0.567": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Leave out of addressing",
+          "title": "plc.not_addressed"
+        },
+        "0.569": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "New PLC points and cards take free addresses between the others",
+          "title": "project.plc_reuse_addresses"
+        },
+        "0.570": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "PLC points are placed without an address",
+          "title": "project.plc_manual_addresses"
+        },
+        "0.573": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Numbered with PLC data",
+          "title": "function.plc_numbered"
+        },
+        "0.574": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Number with PLC data beyond this function",
+          "title": "function.plc_numbering_beyond"
+        },
+        "0.575": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Number nothing with the data of this point",
+          "title": "plc.no_numbering"
+        },
+        "0.578": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Manual cross reference",
+          "title": "function.manual_cross_reference"
+        },
+        "0.579": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Marked for deletion",
+          "title": "plc.marked_for_deletion"
+        },
+        "0.580": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Marked for deletion",
+          "title": "device.marked_for_deletion"
+        },
+        "0.587": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Alternative cross-section",
+          "title": "cable.alternative_cross_section"
+        },
+        "0.592": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "real": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "real"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Simultaneity factor",
+          "title": "device.simultaneity_factor"
+        },
+        "0.593": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "group": {
+                  "const": "length"
+                },
+                "quantity": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Extra length of field cables: length in m, shown in m",
+          "title": "device.field_cable_extra_length"
         },
         "0.76": {
           "anyOf": [

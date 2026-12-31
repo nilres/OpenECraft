@@ -10,7 +10,10 @@ use crate::strips::{self, ElementKind};
 use crate::structure::marked_tag;
 use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-pub use crate::model::marking::{Category, Column, Scheme, Settings, WireText};
+pub use crate::model::marking::{Category, Column, Encoding, FileFormat, LabelFile, Scheme, Settings, WireText};
+
+mod label_file;
+pub use label_file::{check, encode, label_file};
 
 /// A label (or several equal ones) to print.
 #[derive(Clone, Debug, PartialEq)]
@@ -24,6 +27,29 @@ pub struct Marker {
     pub enclosure: String,
     /// What the marker belongs to: device tag, terminal strip, connection, cable.
     pub group: String,
+    /// The part of what is marked.
+    pub part: PartData,
+}
+
+/// The data of a part a label can show; only the number when neither the project nor the catalog has the part.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PartData {
+    pub number: String,
+    pub type_number: String,
+    pub order_number: String,
+    pub manufacturer: String,
+    pub description: String,
+}
+
+impl PartData {
+    fn of(prj: &Project, number: &str) -> PartData {
+        if number.is_empty() {
+            return PartData::default();
+        }
+        let part = crate::parts::find_part(prj, None, number);
+        let text = |f: fn(&crate::parts::Part) -> &String| part.as_deref().map(f).cloned().unwrap_or_default();
+        PartData { number: number.into(), type_number: text(|p| &p.type_number), order_number: text(|p| &p.order_number), manufacturer: text(|p| &p.manufacturer), description: text(|p| &p.description) }
+    }
 }
 
 /// Enclosure of a placed device (or of the valve terminal / valve it sits on) and
@@ -37,7 +63,7 @@ fn placement(prj: &Project, tag: &str) -> (String, bool) {
 
 /// All markers of a project in the order they are applied: devices, terminal strips
 /// (strip marker, then the terminals in rail order), wires (two per connection; cable
-/// cores are marked by their cable), cables (two each). `idx` and `conns`: the device index
+/// cores are marked by their cable), cables (two each). The marker of a strip itself has no part. `idx` and `conns`: the device index
 /// and the point-to-point connections of the analysis.
 pub fn markers(prj: &Project, idx: &Index, conns: &[Connection]) -> Vec<Marker> {
     let s = &prj.marking;
@@ -46,22 +72,25 @@ pub fn markers(prj: &Project, idx: &Index, conns: &[Connection]) -> Vec<Marker> 
     // Their terminals are read from the pages once, not for every strip.
     let _kept = strips::keep_strips(prj, &strip_set);
     let mut out = Vec::new();
-    let mut push = |category, material: &str, text: String, count, enclosure: &str, group: &str| {
+    // Many terminals and wires have the same part.
+    let mut known: HashMap<String, PartData> = HashMap::new();
+    let mut push = |category, material: &str, text: String, count, enclosure: &str, group: &str, part: &str| {
         if !text.is_empty() {
-            out.push(Marker { category, material: material.into(), text, count, enclosure: enclosure.into(), group: group.into() });
+            let part = known.entry(part.to_string()).or_insert_with(|| PartData::of(prj, part)).clone();
+            out.push(Marker { category, material: material.into(), text, count, enclosure: enclosure.into(), group: group.into(), part });
         }
     };
     for tag in idx.sorted_tags().into_iter().filter(|t| !strip_set.contains(t.as_str())) {
         let (enclosure, door) = placement(prj, tag);
         let material = if door { &s.door_material } else { &s.device_material };
-        push(Category::Device, material, marked_tag(tag, &enclosure), 1, &enclosure, tag);
+        push(Category::Device, material, marked_tag(tag, &enclosure), 1, &enclosure, tag, crate::parts::main_part(prj, None, tag).unwrap_or_default());
     }
     for strip in &strip_tags {
         let (enclosure, _) = placement(prj, strip);
-        push(Category::Terminal, &s.terminal_material, marked_tag(strip, &enclosure), 1, &enclosure, strip);
+        push(Category::Terminal, &s.terminal_material, marked_tag(strip, &enclosure), 1, &enclosure, strip, "");
         for e in strips::strip_layout(prj, strip) {
             if let ElementKind::Terminal(label) | ElementKind::Spare(label) = e.kind {
-                push(Category::Terminal, &s.terminal_material, label, 1, &enclosure, strip);
+                push(Category::Terminal, &s.terminal_material, label, 1, &enclosure, strip, &e.part);
             }
         }
     }
@@ -70,16 +99,16 @@ pub fn markers(prj: &Project, idx: &Index, conns: &[Connection]) -> Vec<Marker> 
         let tag = &prj.pages[c.a.page].symbols[c.a.sym].tag;
         let (enclosure, _) = placement(prj, tag);
         match s.wire_text {
-            WireText::Number => push(Category::Wire, &s.wire_material, c.number.clone(), 2, &enclosure, &c.number),
+            WireText::Number => push(Category::Wire, &s.wire_material, c.number.clone(), 2, &enclosure, &c.number, &c.part),
             WireText::Destination => {
                 let group = format!("{from} – {to}");
-                push(Category::Wire, &s.wire_material, to.clone(), 1, &enclosure, &group);
-                push(Category::Wire, &s.wire_material, from.clone(), 1, &enclosure, &group);
+                push(Category::Wire, &s.wire_material, to.clone(), 1, &enclosure, &group, &c.part);
+                push(Category::Wire, &s.wire_material, from.clone(), 1, &enclosure, &group, &c.part);
             }
         }
     }
     for c in &prj.cables {
-        push(Category::Cable, &s.cable_material, c.tag.clone(), 2, "", &c.tag);
+        push(Category::Cable, &s.cable_material, c.tag.clone(), 2, "", &c.tag, &c.part);
     }
     out
 }
@@ -154,6 +183,7 @@ pub fn builtin_schemes() -> Vec<Scheme> {
         bom: false,
         one_row_per_label: true,
         categories: Vec::new(),
+        file: Box::default(),
     };
     vec![
         Scheme { name: STANDARD.into(), ..Scheme::default() },
@@ -162,6 +192,8 @@ pub fn builtin_schemes() -> Vec<Scheme> {
         per_label("Brady", vec![Column::Number, Column::Text, Column::Material], ",", true),
         per_label("Murrplastik", vec![Column::Material, Column::Text], ";", true),
         per_label("Partex", vec![Column::Text], "\t", false),
+        Scheme { name: "XML".into(), file: Box::new(LabelFile { format: FileFormat::Xml, ..Default::default() }), ..Scheme::default() },
+        Scheme { name: "Text, 4 x 10".into(), file: Box::new(LabelFile { header: "{project}, {date}\n".into(), label: "{Text}".into(), footer: "{file.page} / {file.pages}\n".into(), across: 4, rows_per_page: 10, ..Default::default() }), ..Scheme::default() },
     ]
 }
 
@@ -208,6 +240,24 @@ fn by_material(markers: &[Marker]) -> Vec<&Marker> {
     sorted
 }
 
+/// The value of a column for a marker counted `count` times in row `n`.
+fn cell(m: &Marker, c: Column, count: u32, n: usize) -> String {
+    match c {
+        Column::Material => m.material.clone(),
+        Column::Category => m.category.code().into(),
+        Column::Text => m.text.clone(),
+        Column::Count => count.to_string(),
+        Column::Enclosure => m.enclosure.clone(),
+        Column::Group => m.group.clone(),
+        Column::Number => n.to_string(),
+        Column::PartNumber => m.part.number.clone(),
+        Column::TypeNumber => m.part.type_number.clone(),
+        Column::OrderNumber => m.part.order_number.clone(),
+        Column::Manufacturer => m.part.manufacturer.clone(),
+        Column::Description => m.part.description.clone(),
+    }
+}
+
 /// The rows of a scheme (with the header row if it has one).
 pub fn rows(markers: &[Marker], scheme: &Scheme) -> Vec<Vec<String>> {
     let mut out = Vec::new();
@@ -219,16 +269,7 @@ pub fn rows(markers: &[Marker], scheme: &Scheme) -> Vec<Vec<String>> {
         let (repeat, count) = if scheme.one_row_per_label { (m.count, 1) } else { (1, m.count) };
         for _ in 0..repeat {
             n += 1;
-            let cell = |c: &Column| match c {
-                Column::Material => m.material.clone(),
-                Column::Category => m.category.code().into(),
-                Column::Text => m.text.clone(),
-                Column::Count => count.to_string(),
-                Column::Enclosure => m.enclosure.clone(),
-                Column::Group => m.group.clone(),
-                Column::Number => n.to_string(),
-            };
-            out.push(scheme.columns.iter().map(cell).collect());
+            out.push(scheme.columns.iter().map(|c| cell(m, *c, count, n)).collect());
         }
     }
     out

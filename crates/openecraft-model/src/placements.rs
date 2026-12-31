@@ -28,6 +28,22 @@ impl SymbolInst {
         self.function != 0
     }
 
+    /// Whether the symbol is a piece of a distributed terminal (roadmap F08.9): a further placement whose connection
+    /// points are wired and joined to those of its terminal. All else counts it as a placement.
+    pub fn is_piece(&self) -> bool {
+        self.piece && self.is_placement()
+    }
+
+    /// Whether nothing on a page is connected to the symbol: a graphic, an overview or a further placement but a piece.
+    pub fn unwired(&self, def: &SymbolDef) -> bool {
+        !self.is_piece() && matches!(self.func(def), Func::Overview | Func::Graphic)
+    }
+
+    /// Whether the potential passes through the symbol ([`Func::is_feedthrough`]), through a piece as through its terminal.
+    pub fn passes_on(&self, def: &SymbolDef) -> bool {
+        self.is_piece() || self.func(def).is_feedthrough()
+    }
+
     /// What the symbol is in the evaluation: the function of its definition, an overview
     /// for a further placement, or an auxiliary function where the symbol of a main function is
     /// not the main function of its device ([`SymbolInst::auxiliary`]).
@@ -37,6 +53,63 @@ impl SymbolInst {
             Func::Main { .. } if self.auxiliary => Func::Auxiliary,
             f => f,
         }
+    }
+
+    /// The conductor of the primary runs through the current transformer in one piece (`function.conductor_passes`,
+    /// roadmap F06.10): P1 and P2 only show where, nothing is connected to them. Asked of the function itself: a further
+    /// placement is not evaluated ([`SymbolInst::func`]).
+    pub fn conductor_passes(&self) -> bool {
+        let transformer = || crate::symbols::iec_kind(crate::symbols::iec_equivalent(&self.sym).unwrap_or(&self.sym)) == Some(openecraft_parts::FnKind::CurrentTransformer);
+        !self.is_placement() && self.values.conductor_passes() == "true" && self.pins.len() > 1 && transformer()
+    }
+
+    /// The bundle of a bundle connection point, "" while it is in none: the scope of its name, which joins it with the point
+    /// of the same number (roadmap F06.10). `None` for another symbol.
+    pub fn bundle(&self) -> Option<&str> {
+        (self.sym == crate::symbols::BUNDLE_POINT).then(|| self.values.connection_scope())
+    }
+
+    /// Puts a bundle connection point in the bundle `name`.
+    pub fn set_bundle(&mut self, name: String) {
+        self.values.insert("function.connection_scope".into(), name);
+    }
+
+    /// Whether [`SymbolInst::passages`] can have pairs, told without the definition of the symbol.
+    pub fn may_let_through(&self) -> bool {
+        self.conductor_passes() || !self.is_placement() && !self.values.continuous_points().is_empty()
+    }
+
+    /// The pairs of connection points a conductor runs through in one piece: P1 and P2 of a current transformer
+    /// ([`SymbolInst::conductor_passes`]) and those of a splice its `function.continuous_points` name by designation. A pair
+    /// with a designation the symbol lacks, and one with a point of a pair before it, is none.
+    pub fn passages(&self, def: &SymbolDef) -> Vec<(usize, usize)> {
+        if self.conductor_passes() && def.pins.len() > 1 {
+            return vec![(0, 1)];
+        }
+        self.continuous_pairs(def).0
+    }
+
+    /// The pairs of `function.continuous_points` no conductor runs through (see [`SymbolInst::passages`]), as they are
+    /// written: all of them where the symbol is no splice.
+    pub fn idle_passages(&self, def: &SymbolDef) -> Vec<&str> {
+        if self.is_placement() { Vec::new() } else { self.continuous_pairs(def).1 }
+    }
+
+    /// The pairs of `function.continuous_points` that hold, and the others as they are written.
+    fn continuous_pairs(&self, def: &SymbolDef) -> (Vec<(usize, usize)>, Vec<&str>) {
+        let named = self.values.continuous_points().split_whitespace();
+        if self.func(def) != Func::Splice {
+            return (Vec::new(), named.collect());
+        }
+        let at = |name: &str| self.pins.iter().take(def.pins.len()).position(|p| p == name);
+        let (mut pairs, mut idle): (Vec<(usize, usize)>, Vec<&str>) = (Vec::new(), Vec::new());
+        for text in named {
+            match text.split_once(':').and_then(|(a, b)| Some((at(a)?, at(b)?))) {
+                Some((a, b)) if a != b && !pairs.iter().any(|(x, y)| [*x, *y].iter().any(|p| [a, b].contains(p))) => pairs.push((a, b)),
+                _ => idle.push(text),
+            }
+        }
+        (pairs, idle)
     }
 }
 
@@ -63,6 +136,18 @@ impl Project {
     /// shows. A link that leads nowhere (see [`Self::function_place`]) gives `s`.
     pub fn function_of<'a>(&'a self, s: &'a SymbolInst) -> &'a SymbolInst {
         self.function_place(s).map_or(s, |(_, f)| f)
+    }
+
+    /// The pieces of the distributed terminals on the analysed pages (page, symbol index), by the id of the terminal
+    /// (roadmap F08.9).
+    pub fn pieces(&self) -> HashMap<u64, Vec<(usize, usize)>> {
+        let mut out: HashMap<u64, Vec<(usize, usize)>> = HashMap::new();
+        for (pi, pg) in self.pages.iter().enumerate().filter(|(_, pg)| pg.symbols.iter().any(SymbolInst::is_piece) && self.analysed(pg)) {
+            for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.is_piece()) {
+                out.entry(s.function).or_default().push((pi, si));
+            }
+        }
+        out
     }
 
     /// The function of a further placement and its page. None for a function itself and for a
@@ -158,7 +243,7 @@ fn linked_mut(prj: &mut Project) -> impl Iterator<Item = &mut SymbolInst> {
         pg.symbols.iter_mut().chain(pg.switched_off.iter_mut().flat_map(|s| s.item.symbols_mut()))
     }
     let held = &mut prj.model_options;
-    let off = held.switched_off_pages.iter_mut().chain(&mut held.lost).flat_map(|p| {
+    let off = held.off_pages_mut().flat_map(|p| {
         let (page, item) = match &mut p.item {
             Item::Page(pg) => (Some(on_page(pg)), None),
             item => (None, Some(item.symbols_mut())),
@@ -311,7 +396,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         }
         let Some(from) = prj.function_place(s).map(|(_, f)| f.clone()) else {
             if let Some(s) = symbol_mut(prj, placement) {
-                s.function = 0;
+                (s.function, s.piece) = (0, false);
             }
             return Ok(());
         };
@@ -321,6 +406,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         if let Some(s) = symbol_mut(prj, placement) {
             take_data(s, &from);
             s.function = 0;
+            s.piece = false;
         }
         return Ok(());
     }
@@ -336,6 +422,26 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         s.function = function;
     }
     Ok(())
+}
+
+/// Makes the terminal symbol `id` a piece of the terminal `function` (roadmap F08.9): it stays wired where it stands and
+/// gives up what it was as a terminal of its own; its further placements and pieces become those of `function`. Its place
+/// among the jumpers and accessories of the strip is up to the caller.
+pub fn into_piece(prj: &mut Project, id: u64, function: u64) {
+    if id == function {
+        return;
+    }
+    prj.property_rows.remove_where(|o| o == id);
+    for s in linked_mut(prj).filter(|s| s.function == id) {
+        s.function = function;
+    }
+    if let Some(s) = symbol_mut(prj, id) {
+        take_data(s, &SymbolInst::default());
+        (s.function, s.piece) = (function, true);
+        (s.block, s.opened, s.sides_swapped, s.area_start) = (0, false, false, false);
+        s.area_part.clear();
+        s.sort_key.clear();
+    }
 }
 
 /// Whether [`link`] makes the symbol `placement` a further placement of `function` (not 0) without a refusal.
@@ -496,6 +602,7 @@ impl Follow {
                 take_data(s, from);
                 s.auxiliary |= led.contains(&s.tag);
                 s.function = 0;
+                s.piece = false;
             } else {
                 s.function = heir;
             }
@@ -549,14 +656,15 @@ pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     for s in page.symbols.iter_mut().filter(|s| s.block != 0) {
         s.block = new(s.block).unwrap_or(s.block);
     }
-    for c in page.conn_defs.iter_mut().filter(|c| c.planned().is_some()) {
-        for end in [&mut c.from, &mut c.to].into_iter().flatten() {
+    for c in page.conn_defs.iter_mut().filter(|c| c.planned().is_some() || !c.order.is_empty()) {
+        for end in [&mut c.from, &mut c.to].into_iter().flatten().chain(&mut c.order) {
             end.0 = new(end.0).unwrap_or(end.0);
         }
     }
     for l in &mut page.moved_lines {
         (l.wire, l.symbol) = (new(l.wire).unwrap_or(l.wire), new(l.symbol).unwrap_or(l.symbol));
     }
+    page.groups = crate::model::page_groups::remapped(&page.groups, |id| Some(new(id).unwrap_or(id)));
 }
 
 /// After symbols got new hidden ids (`new`: the new id of each old one): their placements, the
@@ -580,6 +688,9 @@ pub fn renumbered(prj: &mut Project, new: &BTreeMap<u64, u64>) {
         data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(if taken.contains(&id) { id } else { new.get(&id).copied().unwrap_or(id) }));
         crate::model::jumper_links::dedup(&mut data.links);
     }
+    for data in prj.strips.values_mut().filter(|d| !d.accessories.is_empty()) {
+        data.accessories = crate::model::strip_accessories::remapped(&data.accessories, |id| Some(if taken.contains(&id) { id } else { new.get(&id).copied().unwrap_or(id) }));
+    }
     let tags: HashMap<u64, String> = by_id(prj, &new.values().copied().collect()).into_iter().map(|(id, s)| (id, s.tag.clone())).collect();
     for s in linked_mut(prj).filter(|s| s.is_placement()) {
         if let Some(tag) = tags.get(&s.function).filter(|tag| **tag != s.tag) {
@@ -601,7 +712,7 @@ pub fn detach_lone(symbols: &mut [&mut SymbolInst], from: &Project, row_texts: f
                 s.values.insert_missing(key, text);
             }
         }
-        s.function = 0;
+        (s.function, s.piece) = (0, false);
     }
 }
 

@@ -8,15 +8,20 @@
 //! (`quantity_unit` "m") or else by pieces of the part's width (its length), fractions
 //! included. Every item counts, also those left out of the bill of materials: they weigh
 //! all the same. A part without a weight (0) or not found counts as 0 and is listed, so
-//! is an item without a part and an enclosure whose body has no part. Not counted:
-//! fastening hardware, rail standoffs, busbar holders and the wires and cables inside;
+//! is an item without a part and an enclosure whose body has no part. The copper bars
+//! made for the enclosure count with their volume ([`copper::volume`]); the
+//! routed wires and cables with their length in it (`routing3d::weight::add`). Not counted:
+//! fastening hardware, rail standoffs, busbar holders, tubes and what is not routed;
 //! a device placed in several enclosures counts in full in each.
 
-use super::{components, item_name, part_by_number, Enclosure, ItemKind, PanelItem, Role};
+use super::{components, copper, item_name, part_by_number, Enclosure, ItemKind, PanelItem, Role};
 use crate::model::Project;
 use crate::parts::Part;
 use crate::strips;
 use std::collections::BTreeSet;
+
+/// Density of copper, kg/mm³ (8.93 g/cm³).
+const COPPER: f32 = 8.93e-6;
 
 /// The weight of an enclosure, kg.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -25,6 +30,12 @@ pub struct Weight {
     pub own: f32,
     /// The parts mounted in it.
     pub mounted: f32,
+    /// The copper bars made for it.
+    pub bars: f32,
+    /// The routed wires and cables in it (`routing3d::weight::add`).
+    pub connections: f32,
+    /// Wires and cables in it whose weight is not known: how many, and their length in it in metres.
+    pub unweighed: (usize, f32),
     /// Part numbers without a weight, each once.
     pub without_weight: Vec<String>,
     /// Devices and items without a part, each once (device tag or what the item is).
@@ -33,11 +44,11 @@ pub struct Weight {
 
 impl Weight {
     pub fn total(&self) -> f32 {
-        self.own + self.mounted
+        self.own + self.mounted + self.bars + self.connections
     }
 }
 
-fn once(list: &mut Vec<String>, name: &str) {
+pub(crate) fn once(list: &mut Vec<String>, name: &str) {
     if !list.iter().any(|n| n == name) {
         list.push(name.to_string());
     }
@@ -103,6 +114,12 @@ pub fn enclosure_weight(prj: &Project, e: &Enclosure) -> Weight {
             ItemKind::Rail | ItemKind::Duct | ItemKind::Busbar => item(&mut w, pieces(part_by_number(prj, &it.part).as_deref(), it)),
             ItemKind::Accessory | ItemKind::MountingPlate => item(&mut w, 1.0),
             ItemKind::Cutout => {}
+        }
+    }
+    for b in prj.layout.manufacturing.bars.iter().filter(|b| b.enclosure == e.name) {
+        match copper::volume(b, &prj.layout.manufacturing.bar_rules) * COPPER * b.count.max(1) as f32 {
+            kg if kg > 0.0 => w.bars += kg,
+            _ => once(&mut w.without_weight, &b.name),
         }
     }
     w

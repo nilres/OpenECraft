@@ -1,18 +1,28 @@
 use openecraft_core::panel::*;
 // uses of the module
-use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::geom::{p, P, R};
-use openecraft_core::model::Project;
-use openecraft_core::netlist::Connection;
-use openecraft_core::parts::vec3::{Tri, V3};
-use openecraft_core::parts::Exit;
-use openecraft_core::panel::checks::heights;
-use openecraft_core::panel::fastening::Fastening;
-use openecraft_core::panel::lineup::{bay_right_of, positions};
+use openecraft_core::panel::fastening::FasteningExt;
+
+use openecraft_core::geom::{p, P, R};
+
+use openecraft_core::model::Project;
+
+use openecraft_core::netlist::Connection;
+
+use openecraft_core::parts::vec3::{Tri, V3};
+
+use openecraft_core::parts::Exit;
+
+use openecraft_core::panel::checks::heights;
+
+use openecraft_core::panel::fastening::Fastening;
+
+use openecraft_core::panel::lineup::{bay_right_of, positions};
+
 use openecraft_core::panel::points::device_points;
 use openecraft_core::panel::rooms::{
     new_room, stand_on_floor,
-};
+};
+
 use openecraft_core::model::panel::{DoorHinge, Enclosure, Face, ItemKind, Layout, PanelItem, PanelRotation};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::sample::demo_project;
@@ -1206,10 +1216,10 @@ fn wires_between_levels_of_one_designation_are_not_internal() {
     prj.pages[first.page].symbols.push(openecraft_core::model::SymbolInst { id, ..twin });
     let n = prj.pages[first.page].symbols.len();
     let pin = |sym, pin| openecraft_core::netlist::PinRef { page: first.page, sym, pin };
-    let wire = |b| Connection {
+    let wire = |b| Connection { ends: Default::default(),
         key: openecraft_core::netlist::connection_key(&prj, pin(first.sym, 1), b),
-        net: String::new(), potential: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(),
-        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), joint: "", wires: Default::default(), route_traced: false,
+        net: String::new(), potential: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(), part: String::new(), length: 0.0,
+        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), joint: "", description: String::new(), feedthroughs: Vec::new(), wires: Default::default(), route_traced: false, planned: false,
     };
     let wires = [wire(pin(n - 2, 0)), wire(pin(n - 1, 0))];
     // Placed whole, both ends are on the strip: like any wire between two of its
@@ -1371,8 +1381,8 @@ fn the_items_by_device_find_the_place_of_every_symbol() {
             for s in prj.pages.iter().flat_map(|p| &p.symbols) {
                 let at = items.locate(&prj, s);
                 found += at.is_some() as usize;
-                assert_eq!(at.map(|(ei, i)| (ei, i.id)), locate_symbol(&prj, s).map(|(ei, i)| (ei, i.id)), "{} {}", s.tag, s.label);
                 assert_eq!(index.locate(&prj, s), at, "{} {}", s.tag, s.label);
+                assert_eq!(at.map(|(ei, i)| (ei, i.id)), locate_symbol(&prj, s).map(|(ei, i)| (ei, i.id)), "{} {}", s.tag, s.label);
             }
         }
     }

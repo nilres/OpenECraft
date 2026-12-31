@@ -16,7 +16,7 @@ fn project() -> Project {
     e.items.push(PanelItem { tag: "-K1".into(), mounted_on: 1, ..item(3, ItemKind::Device, 250.0, 180.0, 18.0, 80.0) });
     e.items.push(PanelItem { group: 7, ..item(4, ItemKind::Duct, 50.0, 100.0, 500.0, 60.0) });
     e.items.push(PanelItem { face: Face::Door, ..item(5, ItemKind::Accessory, 10.0, 10.0, 20.0, 20.0) });
-    e.groups.push(ItemGroup { id: 7, name: "Duct frame".into(), source: String::new() });
+    e.groups.push(ItemGroup { id: 7, name: "Duct frame".into(), ..Default::default() });
     prj.layout.enclosures.push(e);
     prj
 }

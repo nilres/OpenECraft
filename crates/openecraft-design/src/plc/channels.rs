@@ -81,13 +81,13 @@ pub fn definitions(prj:&Project,id:u64)->Vec<PlcChannelDef> {
 }
 
 /// Convert configured digital addresses without resetting their assigned offsets.
-pub fn convert_addresses(prj:&mut Project)->usize {
+pub fn convert_addresses(prj:&mut Project,of:&dyn Fn(&str)->bool)->usize {
     let mut updates=Vec::new();
     for (pi,si,index) in crate::model::plc_hw::bindings::placed(prj) {
         let s=&prj.pages[pi].symbols[si];let Some(def)=prj.symbol(&s.sym) else {continue;};let c=&def.plc_channels[index];
-        if c.analog || c.input.is_none() {continue;}
+        if c.analog || c.input.is_none() || !of(&s.tag) {continue;}
         let old=crate::model::plc_hw::bindings::value(prj,s.id,index,"address").unwrap_or_default();
-        let Some(address)=crate::plc_hw::parse_address(&old).filter(|a|Some(a.input)==c.input) else {continue;};
+        let Some(address)=crate::plc_hw::parse_address(&crate::plc_hw::standard(prj,&s.tag,&old)).filter(|a|Some(a.input)==c.input) else {continue;};
         let data=prj.plc_cards.get(&s.tag).cloned().unwrap_or_default();
         let start=if address.input {data.start_byte} else {data.output_byte.unwrap_or(data.start_byte)};
         let channel=if address.slot.is_some() {address.byte*8+address.bit} else {address.byte.saturating_sub(start)*8+address.bit};
@@ -124,30 +124,17 @@ pub(super) fn apply_texts(prj:&mut Project,domain:Option<&str>,texts:&[(String,S
     let mut updates=Vec::new();
     for point in addressed(prj) {
         if domain.is_some_and(|d|crate::plc_hw::card_domain(prj,&point.card)!=d) {continue;}
-        if let Some((_,text))=texts.iter().find(|(a,_)|same_address(a,&point.address)) {
+        if let Some((_,text))=texts.iter().find(|(a,_)|same_address(a,&point.address)||same_address(a,&crate::plc_hw::standard(prj,&point.card,&point.address))) {
             updates.push((point.id,point.index,text.strip_prefix(&format!("{} ",point.card)).unwrap_or(text).to_owned()));
         }
     }
     updates.into_iter().filter(|(id,index,text)|set(prj,*id,*index,"comment",text).unwrap_or(false)).count()
 }
 
-pub(super) fn import_rows(prj:&mut Project,rows:&[(String,String,String)])->usize {
-    let mut updates=Vec::new();
-    for point in addressed(prj) {
-        if let Some((_,name,comment))=rows.iter().find(|(a,_,_)|same_address(a,&point.address)) {
-            updates.push((point.id,point.index,name.clone(),comment.strip_prefix(&format!("{} ",point.card)).unwrap_or(comment).to_owned()));
-        }
-    }
-    updates.into_iter().filter(|(id,index,name,comment)| {
-        let a=set(prj,*id,*index,"symbol",name).unwrap_or(false);
-        let b=set(prj,*id,*index,"comment",comment).unwrap_or(false);a||b
-    }).count()
-}
-
 pub(super) fn readdress(prj:&mut Project,card:&str)->usize {
     let symbols=prj.symbol_table();let mut updates=Vec::new();let mut seen=HashSet::new();
     for page in prj.pages.iter().filter(|p|prj.analysed(p)) {
-        for s in page.symbols.iter().filter(|s|s.tag==card) {
+        for s in page.symbols.iter().filter(|s|s.tag==card&&!super::not_addressed(prj,s)) {
             let Some(def)=symbols.get(&s.sym).filter(|d|!matches!(s.func(d),Func::Overview|Func::Graphic)) else {continue;};
             for (index,c) in def.plc_channels.iter().enumerate().filter(|(_,c)|!c.analog) {
                 if crate::model::plc_hw::bindings::group(s,index).is_some_and(|group|!seen.insert(group)) {continue;}

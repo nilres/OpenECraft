@@ -131,6 +131,22 @@ fn a_new_project_is_marked_and_a_file_without_the_mark_is_not() {
     assert_eq!(Upgrade::parse("shrink"), None);
 }
 
+#[test]
+fn the_heights_of_the_label_schemes_are_upgraded_also_in_the_standards() {
+    use crate::model::panel_labels::{LabelRule, Labelled, PanelLabelScheme};
+    let mut prj = Project::default();
+    prj.info.properties.clear();
+    let rule = LabelRule { size: Some(2.0), min_size: Some(1.0), ..LabelRule::new(Labelled::Duct) };
+    let scheme = PanelLabelScheme { name: "A".into(), rules: vec![rule, LabelRule::new(Labelled::Rail)] };
+    prj.panel_label_schemes.push(scheme.clone());
+    prj.standards.libraries.entry("acme".into()).or_default().panel_label_scheme.push(scheme);
+    upgrade(&mut prj, Upgrade::Scale);
+    for s in [&prj.panel_label_schemes[0], &prj.standards.libraries["acme"].panel_label_scheme[0]] {
+        assert_eq!((s.rules[0].size, s.rules[0].min_size), (Some(2.0 * KEEP_FACTOR), Some(KEEP_FACTOR)));
+        assert_eq!(s.rules[1], LabelRule::new(Labelled::Rail), "nothing set stays so");
+    }
+}
+
 /// The fields of the model named as a size (`size: f32`, `text_size: f32`, …) by file: each is
 /// a text size [`each`] visits or is named here as none. A new one fails here until it is one
 /// of them.
@@ -140,6 +156,7 @@ fn every_size_of_the_model_is_known() {
         ("model.rs", 5),                   // installation plan tag, room, legend: font sizes in pt; PlacedProp, TextItem
         ("model/arrangement.rs", 3),       // ArrangedText, TagText, TextSettings
         ("model/panel.rs", 1),             // ItemLabel
+        ("model/panel_labels.rs", 2),      // LabelRule: the height and the smallest one
         ("model/field.rs", 1),             // FieldText
         ("model/forms.rs", 4),             // Stamp, ReportForm::text_size, FormItem::Text; FormItem::Qr is no text
         ("model/graphics.rs", 1),          // Layer::text_size
@@ -148,6 +165,7 @@ fn every_size_of_the_model_is_known() {
         ("model/wiring.rs", 1),            // WireLabel
         ("props/layout.rs", 1),            // a laid out line, not stored
         ("symbols.rs", 3),                 // PropertyBlock, Prim::Text, Prim::Field
+        ("symlib/ema/texts.rs", 1),        // a text being placed, not stored
         ("text.rs", 1),                    // TextStyle, not stored
     ]
     .into();

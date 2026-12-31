@@ -40,8 +40,8 @@ impl App {
     pub(super) fn selected_connection(&self) -> Option<[String; 2]> {
         let prj = &self.session.prj;
         let page = self.session.page;
-        let wire = self.editor.selection.iter().find(|id| prj.pages.get(page).is_some_and(|p| p.wires.iter().any(|w| w.id == **id)))?;
-        let c = openecraft_core::netlist::ends::of_wire(prj, self.session.analysis.connections.as_slice(), page, *wire)?;
+        let wire = self.selected_object().into_iter().find(|id| prj.pages.get(page).is_some_and(|p| p.wires.iter().any(|w| w.id == *id)))?;
+        let c = openecraft_core::netlist::ends::of_wire(prj, self.session.analysis.connections.as_slice(), page, wire)?;
         Some([openecraft_core::netlist::pin_designation(prj, c.a), openecraft_core::netlist::pin_designation(prj, c.b)])
     }
 
@@ -65,6 +65,13 @@ impl App {
         if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::Cut | Cmd::Copy | Cmd::Paste) {
             return if cmd == Cmd::Paste { self.panel_ui.can_paste() } else { !self.panel_ui.selection.is_empty() };
         }
+        // On a mounting layout page they act on the items of the panel layout picked there.
+        if matches!(cmd, Cmd::Delete | Cmd::Rotate | Cmd::DeleteCompletely | Cmd::ShowInLayout | Cmd::ShowIn3d | Cmd::ShowInSchematic) && self.mounted_picked() {
+            return cmd != Cmd::ShowInSchematic || !self.panel_ui.pick().is_empty();
+        }
+        if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::PasteNewTags | Cmd::PasteKeepTags | Cmd::PasteNumberLater) {
+            return false;
+        }
         if commands::changes_page(cmd) && !self.page_editable() {
             return false;
         }
@@ -80,32 +87,43 @@ impl App {
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
             // In the lighting view Delete takes the furniture or the task area picked.
             Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
-            Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
-            Cmd::Paste => self.editor.clip.is_some(),
+            Cmd::Cut | Cmd::CutSection | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
+            Cmd::Paste | Cmd::PasteNewTags | Cmd::PasteKeepTags | Cmd::PasteNumberLater => self.editor.clip.is_some(),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.selected_wire().is_some() || self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
+            Cmd::GroupItems => self.editor.grouping && self.editor.selection.len() >= 2,
+            Cmd::UngroupItems => self.editor.grouping && self.session.prj.pages.get(page).is_some_and(|p| p.groups.iter().any(|g| self.editor.selection.iter().any(|id| g.contains(*id)))),
             // The views of the page editor, while it is the document worked in.
             Cmd::ViewBack | Cmd::ViewForward => matches!(self.active_doc, Pane::Page | Pane::PageView(_) | Pane::Project(_)) && self.can_step_view(cmd == Cmd::ViewForward),
-            Cmd::PreviousPage => page > 0,
-            Cmd::NextPage => page + 1 < pages,
+            Cmd::PreviousPage => self.page_filter.next(&self.session.prj, page, false).is_some(),
+            Cmd::NextPage => self.page_filter.next(&self.session.prj, page, true).is_some(),
             Cmd::MovePageUp => page > 0 && openecraft_core::sections::of_page(&self.session.prj, page - 1) == openecraft_core::sections::of_page(&self.session.prj, page),
             Cmd::MovePageDown => page + 1 < pages && openecraft_core::sections::of_page(&self.session.prj, page + 1) == openecraft_core::sections::of_page(&self.session.prj, page),
             Cmd::DeletePage => self.session.may_delete_page(page, self.page_kept(page)),
             Cmd::DuplicatePage | Cmd::CopyPages => !self.chosen_pages().is_empty(),
-            Cmd::PastePages => self.page_clip.is_some(),
+            Cmd::PastePages | Cmd::PastePagesAdapted => self.page_clip.is_some(),
             Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy() && self.session_of(crate::projects::MAIN).is_some_and(|s| s.branch_name().is_none()),
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
+            Cmd::SelectSameType => !self.editor.selection.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice => self.selected_tag().is_some_and(|tag| !self.name_outside(&tag)),
+            Cmd::ExchangeDeviceTags => !self.view_only() && self.plugins.command("exchange_device_tags").is_some() && self.two_selected_devices().is_some_and(|(a, b)| !self.name_outside(&a) && !self.name_outside(&b)),
+            Cmd::FunctionTexts => !self.view_only() && self.plugins.command("set_function_texts").is_some() && self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
             Cmd::PartSelection => self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
             Cmd::PlaceInAnotherRepresentation => !self.view_only() && !self.simulation.sim.running() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
+            Cmd::UnplaceFunction => !self.view_only() && self.page_unlocked() && self.plugins.command("unplace_function").is_some() && self.may_unplace_selection(),
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
+            Cmd::NewDevice => !self.view_only() && self.plugins.command("create_devices").is_some(),
+            Cmd::GenerateCables => !self.view_only() && self.plugins.command("generate_lines").is_some(),
+            Cmd::SelectCableParts => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("select_cable_parts").is_some(),
+            Cmd::NumberCables => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("number_cables").is_some(),
             Cmd::NewTerminalStrip => !self.view_only(),
             Cmd::Git | Cmd::GitSetUp | Cmd::GitCommit | Cmd::GitSync | Cmd::GitBranches | Cmd::GitPullRequest | Cmd::GitClone => openecraft_ui::io::has_file_system(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
@@ -113,6 +131,7 @@ impl App {
             Cmd::EditFormat => !self.view_only() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
+            Cmd::GoTo => self.go_to_tag().is_some(),
             Cmd::LightingArrange => self.lighting.can_arrange(),
             Cmd::LightingFurniture | Cmd::LightingTaskArea | Cmd::LightingObserver | Cmd::LightingEscapeRoute => self.lighting.can_furnish(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
@@ -243,6 +262,7 @@ impl App {
         let on = match cmd {
             Cmd::AutoConnect => self.editor.autoconnect,
             Cmd::KeepConnections => self.editor.keep_connections,
+            Cmd::Grouping => self.editor.grouping,
             Cmd::Route => self.editor.autoroute,
             Cmd::SnapEndpoint => self.editor.snap_kinds.has(SnapKind::Endpoint),
             Cmd::SnapMidpoint => self.editor.snap_kinds.has(SnapKind::Midpoint),
@@ -261,9 +281,11 @@ impl App {
             Cmd::ConnectionPoints => self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes,
+            Cmd::MessageTexts => self.editor.show_message_texts,
             Cmd::SwitchedOffOptions => !self.shell.hide_switched_off,
             Cmd::WireColours => self.session.prj.wire_colors,
             Cmd::HighlightDevice => self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             Cmd::WorkspaceSchematic => self.workspace == Workspace::Schematic,
             Cmd::WorkspacePanel => self.workspace == Workspace::Panel,
             Cmd::WorkspaceWiring => self.workspace == Workspace::Wiring,
@@ -297,6 +319,8 @@ impl App {
             Cmd::CornerTool => *tool == Tool::Junction(JunctionKind::Corner),
             Cmd::CrossingTool => *tool == Tool::Junction(JunctionKind::Crossing),
             Cmd::BridgeTool => *tool == Tool::Junction(JunctionKind::Bridge),
+            Cmd::BreakPointTool => *tool == Tool::Junction(JunctionKind::Break),
+            Cmd::DiagonalTool => *tool == Tool::Diagonal,
             Cmd::LineTool => *tool == Tool::Line,
             Cmd::RectTool => *tool == Tool::Rect,
             Cmd::DeviceBoxTool => *tool == Tool::DeviceBox,
@@ -309,6 +333,10 @@ impl App {
             Cmd::SplineTool => *tool == Tool::Spline,
             Cmd::PolylineTool => *tool == Tool::Polyline,
             Cmd::PolygonTool => *tool == Tool::Polygon,
+            Cmd::CutOffTool => *tool == Tool::Trim(Trim::CutOff),
+            Cmd::LengthTool => *tool == Tool::Trim(Trim::Length),
+            Cmd::FilletTool => *tool == Tool::Trim(Trim::Fillet),
+            Cmd::ChamferTool => *tool == Tool::Trim(Trim::Chamfer),
             Cmd::CommentTool => *tool == Tool::Comment,
             Cmd::DimAligned => *tool == Tool::Dimension(DimKind::Aligned),
             Cmd::DimHorizontal => *tool == Tool::Dimension(DimKind::Horizontal),
@@ -325,6 +353,7 @@ impl App {
             Cmd::LayoutRoutingPath => self.panel_ui.tool == crate::panel_ui::Tool::RoutingPath,
             Cmd::LayoutReservation => self.panel_ui.tool == crate::panel_ui::Tool::Reservation,
             Cmd::LayoutRouteByHand => self.panel_ui.tool == crate::panel_ui::Tool::RouteByHand,
+            Cmd::LayoutConstraint => self.panel_ui.tool == crate::panel_ui::Tool::Constraint,
             Cmd::LayoutFollowRoute => self.panel_ui.tool == crate::panel_ui::Tool::FollowRoute,
             Cmd::LayoutSlantRoute => self.panel_ui.slanting(),
             Cmd::LayoutPipeRun => self.panel_ui.tool == crate::panel_ui::Tool::PipeRun,
@@ -359,10 +388,62 @@ impl App {
         Some(on)
     }
 
+    /// The selection, or of a selected group the one object its properties are about ([`crate::editor::Editor::object`]).
+    pub(super) fn selected_object(&self) -> std::collections::BTreeSet<u64> {
+        self.editor.object(&self.session.prj, self.session.page)
+    }
+
     /// The device tag of the selected symbol.
     pub(super) fn selected_tag(&self) -> Option<String> {
         let page = self.session.prj.pages.get(self.session.page)?;
-        page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
+        let object = self.selected_object();
+        page.symbols.iter().find(|s| object.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
+    }
+
+    /// The device whose places *Go to* lists: that of the item picked in the panel layout while it is the document
+    /// worked in, otherwise the one selected on the page.
+    pub(super) fn go_to_tag(&self) -> Option<String> {
+        if self.active_doc != Pane::LayoutView {
+            return self.selected_tag();
+        }
+        let (enclosure, id) = *self.panel_ui.pick().items.first()?;
+        let item = self.session.prj.layout.enclosures.get(enclosure)?.item(id)?;
+        (!item.tag.is_empty()).then(|| item.tag.clone())
+    }
+
+    fn go_to_menu(&mut self, ui: &mut egui::Ui) {
+        use openecraft_panes::app::go_to_ui::{self, Target};
+        let Some(tag) = self.go_to_tag() else {
+            ui.weak(tr("Select a device first"));
+            return;
+        };
+        let here = if self.active_doc == Pane::LayoutView {
+            let three_d = self.panel_ui.view == crate::panel_ui::View::ThreeD;
+            self.panel_ui.pick().items.first().map(|&(enclosure, id)| Target::Layout { enclosure, id, three_d })
+        } else {
+            let (page, object) = (self.session.page, self.selected_object());
+            self.session.prj.pages.get(page).and_then(|p| p.symbols.iter().find(|s| s.tag == tag && object.contains(&s.id))).map(|s| Target::Page { page, id: s.id })
+        };
+        if let Some(target) = go_to_ui::go_to_menu(ui, &self.session.prj, &tag, here) {
+            self.go_to(target);
+        }
+    }
+
+    pub(super) fn go_to(&mut self, target: openecraft_panes::app::go_to_ui::Target) {
+        use openecraft_panes::app::go_to_ui::Target;
+        match target {
+            Target::Page { page, id } => self.goto(page, id),
+            Target::Layout { enclosure, id, three_d } => self.show_layout_item(enclosure, id, three_d),
+        }
+    }
+
+    /// The tags of the devices selected on the page, when they are exactly two.
+    pub(super) fn two_selected_devices(&self) -> Option<(String, String)> {
+        let prj = &self.session.prj;
+        let selected = prj.pages.get(self.session.page)?.symbols.iter().filter(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty() && prj.cable(&s.tag).is_none());
+        let mut tags = selected.map(|s| s.tag.clone()).collect::<std::collections::BTreeSet<_>>().into_iter();
+        let two = (tags.next()?, tags.next()?);
+        tags.next().is_none().then_some(two)
     }
 
     /// Draws a function once more as the canvas asks (Place in another representation), through the command
@@ -382,8 +463,34 @@ impl App {
                 if let Some(n) = v["wires_cut"].as_u64().filter(|n| *n > 0) {
                     self.notify(ctx, tr_fmt!("The new symbol cuts {} wires", n));
                 }
+                self.place_next_piece(ctx, &req);
             }
             Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Keeps the tool after a piece of a terminal while its part has connection points that nothing shows yet, so that each
+    /// further click draws the next piece; Esc ends it.
+    fn place_next_piece(&mut self, ctx: &egui::Context, req: &crate::editor::PlaceFunction) {
+        let prj = &self.session.prj;
+        let piece = prj.pages[req.page].symbols.iter().rev().find(|s| self.editor.selection.contains(&s.id)).filter(|s| s.is_piece());
+        let Some(terminal) = piece.map(|s| s.function) else { return };
+        let left = openecraft_core::strips::distributed::open_points(prj, terminal);
+        let Some(key) = prj.symbol(&req.symbol).map(|d| d.key).filter(|_| !left.is_empty()) else { return };
+        self.set_tool(Tool::Place(key));
+        self.editor.place_function = Some(terminal);
+        self.notify(ctx, tr_fmt!("Click to draw the next piece · connection points not drawn yet: {} · Esc to finish", left.join(", ")));
+    }
+
+    /// Places an unplaced function with its data as the canvas asks, through the command `place_unplaced_function`.
+    pub(super) fn place_stored(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
+        let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
+        let args = json!({ "id": req.function, "page": page, "x": req.at.x, "y": req.at.y, "rotation": u32::from(req.rot) * 90, "mirror": req.mirror, "exact": true });
+        if let Some(id) = self.named_step(ctx, "place_unplaced_function", args).and_then(|v| v["id"].as_u64()) {
+            // The next one of a sequence is at the pointer already.
+            if self.editor.tool == Tool::Select {
+                self.editor.selection = [id].into();
+            }
         }
     }
 
@@ -406,8 +513,8 @@ impl App {
     /// its single-line or multi-line counterpart, otherwise its own (overview pages).
     pub(super) fn another_representation(&self) -> Option<(u64, &'static str)> {
         let page = self.session.prj.pages.get(self.session.page)?;
-        let mut selected = page.symbols.iter().filter(|s| self.editor.selection.contains(&s.id));
-        let s = selected.next().filter(|_| self.editor.selection.len() == 1)?;
+        let object = self.selected_object();
+        let s = page.symbols.iter().find(|s| object.contains(&s.id)).filter(|_| object.len() == 1)?;
         let prj = &self.session.prj;
         // The same rule as the operation: a symbol of a device, not of a cable.
         openecraft_core::placement_ops::drawn(prj, s.id).ok()?;
@@ -416,10 +523,32 @@ impl App {
         Some((s.id, other.and_then(|k| prj.symbol(k)).map_or(own.key, |d| d.key)))
     }
 
+    /// The selection has a function that can be kept unplaced.
+    fn may_unplace_selection(&self) -> bool {
+        let prj = &self.session.prj;
+        let page = prj.pages.get(self.session.page);
+        page.is_some_and(|p| p.symbols.iter().any(|s| self.editor.selection.contains(&s.id) && openecraft_core::placement_ops::may_unplace(prj, s)))
+    }
+
+    /// Takes the functions of the selection off the page in one step. What cannot be kept unplaced stays there and selected.
+    fn unplace_selection(&mut self, ctx: &egui::Context) {
+        let Some(page) = self.session.prj.pages.get(self.session.page) else { return };
+        let ids: Vec<u64> = page.symbols.iter().filter(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.id).collect();
+        let Some(done) = self.named_step(ctx, "unplace_function", json!({ "ids": ids })) else { return };
+        let left = done["left"].as_array().cloned().unwrap_or_default();
+        self.editor.selection = left.iter().filter_map(|l| l["id"].as_u64()).collect();
+        if !left.is_empty() {
+            let taken = done["functions"].as_array().map_or(0, Vec::len);
+            let why: std::collections::BTreeSet<&str> = left.iter().filter_map(|l| l["reason"].as_str()).collect();
+            let text = tr_fmt!("Functions taken off the page: {}, symbols left: {}", taken, left.len());
+            self.post(ctx, Message { text, detail: why.into_iter().collect::<Vec<_>>().join("\n"), level: crate::style::Level::Warning });
+        }
+    }
+
     /// The user symbol of the project the selection is placed with, if any: its
     /// definition is what the symbol editor edits.
     pub(super) fn selected_symbol(&self) -> Option<String> {
-        symlib::selected(&self.session.prj, self.session.page, &self.editor.selection)
+        symlib::selected(&self.session.prj, self.session.page, &self.selected_object())
     }
 
     /// Undoes `k` steps and refreshes the analysis: the panes drawn later in this frame
@@ -436,8 +565,9 @@ impl App {
         self.session.refresh_analysis(&self.plugins);
     }
 
-    /// The reports the report pages among `pages` show.
+    /// The reports the report pages among `pages` show, and those of the tables placed on the pages.
     pub(super) fn reports_on(&self, pages: &[usize]) -> Vec<openecraft_core::model::ReportId> {
+        let placed = pages.iter().filter_map(|&i| self.session.prj.pages.get(i)).flat_map(|p| &p.texts).filter_map(|t| Some(t.table.as_ref()?.report));
         let mut out: Vec<_> = pages
             .iter()
             .filter_map(|&i| self.session.prj.pages.get(i))
@@ -446,6 +576,7 @@ impl App {
                 PageKind::Report(kind) => Some(kind),
                 _ => None,
             })
+            .chain(placed)
             .collect();
         out.sort();
         out.dedup();
@@ -649,7 +780,10 @@ impl App {
             Cmd::Paste if self.active_doc == Pane::LayoutView => self.panel_ui.paste(),
             Cmd::Cut | Cmd::Copy => {
                 let items = self.editor.items(&self.session.prj, page);
-                let clip = if cmd == Cmd::Cut { ops::cut_with_data(&self.session.prj, page, &items) } else { ops::copy_with_data(&self.session.prj, page, &items) };
+                let mut clip = if cmd == Cmd::Cut { ops::cut_with_data(&self.session.prj, page, &items) } else { ops::copy_with_data(&self.session.prj, page, &items) };
+                if !self.editor.grouping {
+                    clip.groups.clear();
+                }
                 let text = clip.to_text();
                 ctx.copy_text(text.clone());
                 self.editor.copied(clip, text, self.session.prj.pages[page].id);
@@ -657,14 +791,34 @@ impl App {
                     self.delete_items(page, &items, "cut");
                 }
             }
-            Cmd::Paste => {
+            Cmd::CutSection => {
+                let items = self.editor.items(&self.session.prj, page);
+                match step(&mut self.session, "cut_section", |prj| Ok(openecraft_core::section_cut::cut(prj, page, &items, ""))) {
+                    Ok((clip, names)) => {
+                        let text = clip.to_text();
+                        ctx.copy_text(text.clone());
+                        self.editor.copied(clip, text, self.session.prj.pages[page].id);
+                        self.editor.selection.clear();
+                        self.notify(ctx, tr_fmt!("Section cut with {} interruption points; paste it on another page", names.len()));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
+            }
+            Cmd::Paste | Cmd::PasteNewTags | Cmd::PasteKeepTags | Cmd::PasteNumberLater => {
                 if let Some(clip) = self.editor.clip.clone() {
                     let text = self.editor.clip_text.clone();
                     let at = self.editor.paste_at(&self.session.prj, page, &clip, &text);
-                    self.editor.selection = self.paste_items(page, &clip, at);
-                    self.editor.set_tool(Tool::Select);
-                    let n = self.editor.selection.len();
-                    self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
+                    let tags = match cmd {
+                        Cmd::PasteNewTags => ops::PasteTags::New.into(),
+                        Cmd::PasteKeepTags => ops::PasteTags::Keep.into(),
+                        Cmd::PasteNumberLater => ops::PasteTags::Later.into(),
+                        _ => self.session.prj.device_tags.paste_rule(),
+                    };
+                    if cmd == Cmd::Paste && ops::asks_for_tags(&self.session.prj, &clip) {
+                        self.numbering_ui.paste = Some(super::numbering_ui::PasteQuestion::new(&self.session.prj, page, super::numbering_ui::Asked::Clip { clip: Box::new(clip), at }));
+                        return;
+                    }
+                    self.paste_clip(ctx, page, &clip, at, tags);
                 }
             }
             Cmd::MultipleCopy => self.arrange_ui.show_copy = true,
@@ -675,7 +829,8 @@ impl App {
             Cmd::MoveBy => self.arrange_ui.show_move = true,
             Cmd::AlignCoreLabels => self.start_core_label_alignment(),
             Cmd::NewSchematicPage => self.add_page(PageKind::Schematic),
-            Cmd::NewSubPage => match step(&mut self.session, "add_subpage", |prj| Ok(ops::add_subpage(prj, page))) {
+            Cmd::NewPageWithProperties => self.new_page = Some(super::new_page_ui::NewPageForm::like(&self.session.prj, page)),
+            Cmd::NewSubPage => match step(&mut self.session, "add_subpage", |prj| openecraft_core::subpages::allowed(prj).map(|()| ops::add_subpage(prj, page))) {
                 Ok(at) => self.goto_page(at, 0),
                 Err(e) => self.notify_error(ctx, e),
             },
@@ -684,11 +839,13 @@ impl App {
                 self.io.open(ctx, Purpose::Document);
             }
             Cmd::NewSection => self.new_section(ctx),
+            Cmd::NewDevice => self.open_new_device(),
             Cmd::NewTerminalStrip => self.eng.new_strip = Some(openecraft_core::ops::next_strip_tag(&self.session.prj)),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::DuplicatePage => self.duplicate_pages(ctx),
             Cmd::CopyPages => self.copy_pages(ctx),
             Cmd::PastePages => self.paste_pages(ctx),
+            Cmd::PastePagesAdapted => self.open_adapt_pages(ctx),
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
                 // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or
@@ -727,6 +884,7 @@ impl App {
                     self.notify_error(ctx, e);
                 }
             }
+            Cmd::Delete | Cmd::Rotate if self.mounted_picked() => self.change_mounted(ctx, cmd == Cmd::Delete),
             Cmd::Delete => {
                 let items = self.editor.items(&self.session.prj, page);
                 self.delete_items(page, &items, "delete");
@@ -781,9 +939,18 @@ impl App {
                 // Also a Find pane hidden to an edge or in a tab behind another.
                 self.show_pane(Pane::Tool(ToolPane::Find));
             }
+            Cmd::NextHit | Cmd::PreviousHit => match self.find_ui.step(cmd == Cmd::NextHit, self.session.prj.pages.len()) {
+                Some((page, id)) => self.goto(page, id),
+                None => self.notify(ctx, tr("No hits: search with Find first")),
+            },
             Cmd::CommandSearch => self.search.open(),
             Cmd::CommandLine => self.search.line_focus = true,
             Cmd::SelectAll if self.editor.text_mode => self.editor.select_all_texts(),
+            Cmd::SelectSameType => {
+                let pg = &self.session.prj.pages[page];
+                let chosen = &self.editor.selection;
+                self.editor.selection = ops::same_type(pg, chosen).into_iter().filter(|id| chosen.contains(id) || graphics::item_layer(pg, *id).is_none_or(|l| !graphics::locked(&self.session.prj, l))).collect();
+            }
             Cmd::SelectAll => {
                 let pg = &self.session.prj.pages[page];
                 self.editor.selection = ops::all_ids(pg).into_iter().filter(|id| graphics::item_layer(pg, *id).is_none_or(|l| !graphics::locked(&self.session.prj, l))).collect();
@@ -804,8 +971,11 @@ impl App {
             Cmd::CornerTool => self.set_tool(Tool::Junction(JunctionKind::Corner)),
             Cmd::CrossingTool => self.set_tool(Tool::Junction(JunctionKind::Crossing)),
             Cmd::BridgeTool => self.set_tool(Tool::Junction(JunctionKind::Bridge)),
+            Cmd::BreakPointTool => self.set_tool(Tool::Junction(JunctionKind::Break)),
+            Cmd::DiagonalTool => self.set_tool(Tool::Diagonal),
             Cmd::InterruptionPoint => self.set_tool(Tool::Place("intr")),
             Cmd::PotentialPoint => self.set_tool(Tool::Place("pot")),
+            Cmd::PotentialDefPoint => self.set_tool(Tool::Place(openecraft_core::symbols::POTENTIAL_POINT)),
             Cmd::DeviceBoxTool => self.set_tool(Tool::DeviceBox),
             Cmd::DeviceBoxOutlineTool => self.set_tool(Tool::DeviceBoxOutline),
             Cmd::DeviceConnectionTool => self.set_tool(Tool::Place(openecraft_core::symbols::DEVICE_POINT)),
@@ -822,6 +992,10 @@ impl App {
             Cmd::SplineTool => self.set_tool(Tool::Spline),
             Cmd::PolylineTool => self.set_tool(Tool::Polyline),
             Cmd::PolygonTool => self.set_tool(Tool::Polygon),
+            Cmd::CutOffTool => self.set_tool(Tool::Trim(Trim::CutOff)),
+            Cmd::LengthTool => self.set_tool(Tool::Trim(Trim::Length)),
+            Cmd::FilletTool => self.set_tool(Tool::Trim(Trim::Fillet)),
+            Cmd::ChamferTool => self.set_tool(Tool::Trim(Trim::Chamfer)),
             Cmd::InsertImage => self.io.open(ctx, Purpose::Image),
             Cmd::InsertDrawing => self.io.open(ctx, Purpose::InsertDrawing),
             Cmd::DimAligned => self.set_tool(Tool::Dimension(DimKind::Aligned)),
@@ -861,6 +1035,8 @@ impl App {
                 }
             }
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
+            Cmd::Grouping => self.editor.grouping = !self.editor.grouping,
+            Cmd::GroupItems | Cmd::UngroupItems => self.group_items(ctx, cmd == Cmd::GroupItems),
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;
                 self.editor.cancel();
@@ -904,6 +1080,19 @@ impl App {
             Cmd::RenameCable => {
                 if let Some(id) = self.selected_cable() { self.open_cable_rename(id); }
             }
+            Cmd::ExchangeDeviceTags => {
+                if let Some((a, b)) = self.two_selected_devices() {
+                    self.exchange_device_tags(ctx, &a, &b);
+                }
+            }
+            Cmd::FunctionTexts => {
+                if let Some(tag) = self.selected_tag() {
+                    self.function_texts = Some(function_texts_ui::Draft::new(&self.session, &tag));
+                }
+            }
+            Cmd::GenerateCables => self.open_cable_generation(),
+            Cmd::SelectCableParts => self.cable_selection.show = true,
+            Cmd::NumberCables => self.cable_numbering.show = true,
             Cmd::RenameDevice => {
                 if let Some(tag) = self.selected_tag() {
                     self.rename_device = Some((tag.clone(), tag));
@@ -912,7 +1101,7 @@ impl App {
             // On a device with a main part the selection replaces it; the dialog can add the part instead. For terminals
             // of a strip it is their part, not that of the whole strip.
             Cmd::PartSelection => {
-                let terminals = openecraft_panes::app::properties_panel::terminal_part::terminals_of(&self.session.prj, self.session.page, &self.editor.selection);
+                let terminals = openecraft_panes::app::properties_panel::terminal_part::terminals_of(&self.session.prj, self.session.page, &self.selected_object());
                 if let Some((strip, ids)) = terminals {
                     let scope = openecraft_panes::app::properties_panel::terminal_part::scope_of(&self.session.prj, &strip, ids);
                     self.parts_ui.terminals_for(&strip, scope);
@@ -935,9 +1124,12 @@ impl App {
                     self.editor.place_function = Some(id);
                 }
             }
+            Cmd::UnplaceFunction => {
+                self.unplace_selection(ctx);
+            }
             Cmd::CopySymbolToProject => self.copy_symbol_to_project(ctx),
             Cmd::ShowInLayout | Cmd::ShowIn3d => {
-                if self.page_pick().is_empty() {
+                if !self.mounted_picked() && self.page_pick().is_empty() {
                     if let Some(tag) = self.selected_tag() {
                         self.focus_device(&tag, cmd == Cmd::ShowIn3d);
                     }
@@ -956,8 +1148,15 @@ impl App {
             Cmd::ZoomIn => self.editor.zoom_center(1.25),
             Cmd::ZoomOut => self.editor.zoom_center(0.8),
             Cmd::ViewBack | Cmd::ViewForward => self.step_view(cmd == Cmd::ViewForward),
-            Cmd::PreviousPage => self.turn_page(page - 1, 0),
-            Cmd::NextPage => self.turn_page(page + 1, 0),
+            Cmd::PreviousPage | Cmd::NextPage => {
+                if let Some(to) = self.page_filter.next(&self.session.prj, page, cmd == Cmd::NextPage) {
+                    self.turn_page(to, 0);
+                }
+            }
+            Cmd::NextMessage | Cmd::PreviousMessage => {
+                self.check_ui.step = Some(cmd == Cmd::NextMessage);
+                self.show_pane(Pane::Navigator(LeftTab::Check));
+            }
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
             Cmd::NextOpenPane | Cmd::PreviousOpenPane => self.cycle_open_panes(cmd == Cmd::NextOpenPane),
             Cmd::NextTab | Cmd::PreviousTab => self.switch_tab(cmd == Cmd::NextTab),
@@ -982,6 +1181,7 @@ impl App {
             Cmd::ConnectionPoints => self.editor.show_pins = !self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks = !self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes = !self.editor.show_macro_boxes,
+            Cmd::MessageTexts => self.editor.show_message_texts = !self.editor.show_message_texts,
             Cmd::SwitchedOffOptions => self.shell.hide_switched_off = !self.shell.hide_switched_off,
             Cmd::WireColours => {
                 let args = json!({ "enabled": !self.session.prj.wire_colors });
@@ -990,6 +1190,7 @@ impl App {
                 }
             }
             Cmd::HighlightDevice => self.shell.highlight_device = !self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.follow_connection(ctx, cmd),
             Cmd::WorkspaceSchematic => self.set_workspace(Workspace::Schematic),
             Cmd::WorkspacePanel => self.set_workspace(Workspace::Panel),
             Cmd::WorkspaceWiring => self.set_workspace(Workspace::Wiring),
@@ -1096,6 +1297,7 @@ impl App {
             Cmd::LayoutRoutingPath => self.panel_ui.choose_tool(crate::panel_ui::Tool::RoutingPath),
             Cmd::LayoutReservation => self.panel_ui.choose_tool(crate::panel_ui::Tool::Reservation),
             Cmd::LayoutRouteByHand => self.panel_ui.choose_tool(crate::panel_ui::Tool::RouteByHand),
+            Cmd::LayoutConstraint => self.panel_ui.choose_tool(crate::panel_ui::Tool::Constraint),
             Cmd::LayoutFollowRoute => self.panel_ui.choose_tool(crate::panel_ui::Tool::FollowRoute),
             Cmd::LayoutSlantRoute => self.panel_ui.slant_route(),
             Cmd::LayoutRouteAutomatically => self.panel_ui.route_automatically(),
@@ -1249,9 +1451,33 @@ impl App {
         self.editor.selection.clear();
     }
 
+    /// Groups the selection as one undo step, or breaks up its outer groups.
+    fn group_items(&mut self, ctx: &egui::Context, join: bool) {
+        use openecraft_core::item_groups;
+        let (page, items) = (self.session.page, self.editor.items(&self.session.prj, self.session.page));
+        let name = if join { "group_items" } else { "ungroup_items" };
+        let done = step(&mut self.session, name, |prj| {
+            let page = &mut prj.pages[page];
+            if join { item_groups::group(page, &items).map(|all| all.len()) } else { item_groups::ungroup(page, &items) }
+        });
+        match done {
+            Ok(n) if join => self.notify(ctx, tr_fmt!("{} objects grouped", n)),
+            Ok(n) => self.notify(ctx, super::counted(n, tr("1 group broken up"), tr_fmt!("{} groups broken up", n))),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Pastes `clip`, selects what came and says how much it was.
+    pub(super) fn paste_clip(&mut self, ctx: &egui::Context, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteRule) {
+        self.editor.selection = self.paste_items(page, clip, at, tags);
+        self.editor.set_tool(Tool::Select);
+        let n = self.editor.selection.len();
+        self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
+    }
+
     /// Pastes `clip` into page `page` as one undo step of typed ops; the ids of the new items.
-    fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P) -> std::collections::BTreeSet<u64> {
-        let Some((ids, ops)) = ops::paste_ops(&self.session.prj, page, clip, at) else { return Default::default() };
+    fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteRule) -> std::collections::BTreeSet<u64> {
+        let Some((ids, ops)) = ops::paste_ops_as(&self.session.prj, page, clip, at, tags) else { return Default::default() };
         // A protected page refuses the paste (shown once): nothing new to select then.
         if let Err(e) = self.session.edit_ops(openecraft_core::engine::Origin::Editor, "paste", ops) {
             self.session.refused.push(e.to_string());
@@ -1338,6 +1564,7 @@ impl App {
                 self.lighting_year_asked(&ctx, ask);
             }
             Cmd::CopyToProject => self.copy_to_project_menu(ui),
+            Cmd::GoTo => self.go_to_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {
                 for (label, kind) in [
@@ -1351,7 +1578,7 @@ impl App {
                         ui.close();
                     }
                 }
-                for c in [Cmd::NewSubPage, Cmd::NewDocumentPage] {
+                for c in [Cmd::NewPageWithProperties, Cmd::NewSubPage, Cmd::NewDocumentPage] {
                     self.cmd_button(ui, c);
                 }
                 ui.menu_button(tr("New page from template"), |ui| {
@@ -1423,6 +1650,19 @@ impl App {
                         ui.close();
                     }
                 }
+            }
+            Cmd::ReportTable => {
+                ui.label(RichText::new(tr("Places the table of a report on the page; it follows the project")).weak());
+                egui::ScrollArea::vertical().max_height(400.0).show(ui, |ui| {
+                    for (report, title) in super::windows::report_list(&self.session, "") {
+                        if ui.button(title).clicked() {
+                            self.set_tool(Tool::Text);
+                            let table = openecraft_core::report_blocks::PlacedReport { report, ..Default::default() };
+                            self.editor.text_proto = Some(TextItem { size: 2.2, table: Some(Box::new(table)), ..Default::default() });
+                            ui.close();
+                        }
+                    }
+                });
             }
             Cmd::Markup => {
                 let tool = self.editor.tool.clone();
@@ -1851,6 +2091,35 @@ impl App {
         }
     }
 
+    /// The first wire of the selection.
+    fn selected_wire(&self) -> Option<u64> {
+        let page = self.session.prj.pages.get(self.session.page)?;
+        let object = self.selected_object();
+        page.wires.iter().map(|w| w.id).find(|id| object.contains(id))
+    }
+
+    /// Follows the connection of the selected wire over the pages, on every page pane, and says
+    /// where it runs; the same command again on it, or without a wire, ends it.
+    fn follow_connection(&mut self, ctx: &egui::Context, cmd: Cmd) {
+        let Some(extent) = tracked_extent(cmd) else { return };
+        let was = self.editor.tracking.as_ref().filter(|t| t.extent == extent).map(|t| t.wire);
+        let wire = self.selected_wire().filter(|w| Some(*w) != was);
+        self.follow_wire(ctx, wire, extent);
+    }
+
+    /// Follows the connection of `wire` as far as `extent` says on every page pane; without a wire ends it.
+    pub(super) fn follow_wire(&mut self, ctx: &egui::Context, wire: Option<u64>, extent: openecraft_core::potentials::Extent) {
+        self.editor.tracking = wire.map(|w| crate::editor::Tracking::new(&self.session.prj, &self.session.analysis, w, extent));
+        if let Some(t) = &self.editor.tracking {
+            let pages: Vec<&str> = t.pages().into_iter().map(|p| self.session.prj.pages[p].name.as_str()).collect();
+            let text = tr_fmt!("Tracked over {} wires on pages {}", t.wires.len(), pages.join(", "));
+            self.notify(ctx, text);
+        }
+        for slot in &mut self.views.slots {
+            slot.editor.tracking.clone_from(&self.editor.tracking);
+        }
+    }
+
     pub(super) fn close_page_tab(&mut self, id: u64) {
         if self.page_tabs.len() < 2 {
             return;
@@ -1865,6 +2134,17 @@ impl App {
                 self.turn_page(i, 0);
             }
         }
+    }
+}
+
+/// How far a tracking command follows a connection.
+fn tracked_extent(cmd: Cmd) -> Option<openecraft_core::potentials::Extent> {
+    use openecraft_core::potentials::Extent;
+    match cmd {
+        Cmd::TrackNet => Some(Extent::Net),
+        Cmd::TrackSignal => Some(Extent::Signal),
+        Cmd::TrackPotential => Some(Extent::Potential),
+        _ => None,
     }
 }
 

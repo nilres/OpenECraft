@@ -4,6 +4,7 @@
 //! the language changed ([`DevicesPane::update`]), so an idle frame evaluates no row; the titles
 //! and places of a device are made only for its lines on screen.
 
+use super::fault_marks::FaultMarks;
 use super::pane_views::{self, PaneViews};
 use super::remote_ui::kept;
 use super::*;
@@ -71,6 +72,8 @@ pub struct DevicesOut {
     pub menu: Option<(String, drawing_ui::DeviceAction)>,
     /// The view to show from now on, by its name.
     pub view: Option<&'static str>,
+    /// The button for new devices without a symbol.
+    pub new_device: bool,
 }
 
 /// The shipped views the toggle of the pane switches between.
@@ -99,7 +102,7 @@ impl DevicesPane {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let def = views.shown(plugins, &session.prj, ReportRoot::Device);
+        let def = views.drawn(plugins, &session.prj, ReportRoot::Device);
         if self.def == def && self.is_current(session, area) {
             return;
         }
@@ -107,7 +110,7 @@ impl DevicesPane {
         self.asked = Some(self.stamp(session, area));
         let work = session.prj.structures.work_area(area).cloned();
         let params = ViewParams { inputs: pane_views::inputs(&self.def, &self.filter), area: work.as_ref(), ..Default::default() };
-        match session.view(plugins, &self.def.name, &params) {
+        match session.view_as(plugins, &self.def, &params) {
             Ok((tree, rows)) => {
                 self.error = rows.error.clone();
                 let tags = rows.rows.iter().map(|r| if let Object::Device(t) = &r.object { t.clone() } else { String::new() }).collect();
@@ -144,15 +147,17 @@ impl DevicesPane {
     }
 
     /// The toolbar and the lines on screen. `placing`: the device being placed, `selected` the one
-    /// selected, scrolled to when `scroll`; `sections`: what working sections keep, asked for the lines on screen.
+    /// selected, scrolled to when `scroll`; `sections`: what working sections keep, asked for the lines on screen;
+    /// `faults`: the errors and warnings of the devices; `can_create`: devices can be made.
     #[allow(clippy::too_many_arguments)]
-    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, idx: &Index, area: &str, placing: Option<&str>, selected: Option<&str>, scroll: bool, sections: &[Arc<ReadOnly>]) -> DevicesOut {
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, idx: &Index, area: &str, placing: Option<&str>, selected: Option<&str>, scroll: bool, sections: &[Arc<ReadOnly>], faults: &FaultMarks, can_create: bool) -> DevicesOut {
         let mut out = DevicesOut::default();
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             openecraft_ui::ui_kit::row_from_right(ui, |ui| {
                 if icons::toggle_button(ui, Icon::Parts, tr("Group the devices by their type (%, the type number of their part)"), self.def.name == BY_TYPE).clicked() {
                     out.view = Some(if self.def.name == BY_TYPE { BY_STRUCTURE } else { BY_TYPE });
                 }
+                out.new_device = ui.add_enabled_ui(can_create, |ui| icons::button(ui, Icon::Plus, tr("New device…"))).inner.clicked();
                 let w = ui.available_width().max(80.0);
                 ui.add_enabled(pane_views::takes_filter(&self.def), egui::TextEdit::singleline(&mut self.filter).hint_text(tr("Filter devices…")).desired_width(w));
             });
@@ -165,7 +170,7 @@ impl DevicesPane {
         if let Some(e) = &self.error {
             ui.label(e.as_str());
         }
-        if idx.devices.is_empty() {
+        if idx.devices.is_empty() && self.kept.as_ref().is_none_or(|k| k.tags.is_empty()) {
             ui.weak(tr("No devices yet. Pick a symbol in the Insert center and click into the page."));
         }
         let Some(kept) = &self.kept else { return out };
@@ -179,7 +184,7 @@ impl DevicesPane {
                 let top = ui.max_rect().top() + (i as f32 - range.start as f32) * step;
                 ui.scroll_to_rect(Rect::from_min_size(egui::pos2(ui.max_rect().left(), top), egui::vec2(ui.max_rect().width(), row_h)), None);
             }
-            let shown = Shown { prj, def: &self.def, idx, tags: &kept.tags, placing, selected, sections };
+            let shown = Shown { prj, def: &self.def, idx, tags: &kept.tags, placing, selected, sections, faults };
             for line in &kept.lines[range] {
                 if let Some(c) = shown.line(ui, row_h, line, &mut out) {
                     changed = Some(c);
@@ -235,6 +240,7 @@ struct Shown<'a> {
     placing: Option<&'a str>,
     selected: Option<&'a str>,
     sections: &'a [Arc<ReadOnly>],
+    faults: &'a FaultMarks,
 }
 
 impl Shown<'_> {
@@ -250,22 +256,45 @@ impl Shown<'_> {
                 let title = openecraft_view::object_title(self.prj, self.def, &Object::Device(tag.clone()), *structured);
                 let is_placing = self.placing == Some(tag.as_str());
                 let title = if is_placing { format!("{title}  ✏") } else { title };
+                // Listed without an entry in the index: a device no symbol stands for.
+                let placed = self.idx.devices.contains_key(tag);
+                let title = if placed { title } else { tr_fmt!("{}  (no symbol)", title) };
                 let why = kept(self.sections, |l| l.device(tag).or_else(|| l.name(tag)).or_else(|| l.symbols(tag)));
                 let title = if why.is_some() { format!("{title}  🔒") } else { title };
                 let mut text = RichText::new(title).monospace().strong();
                 if is_placing {
                     text = text.color(openecraft_shell::style::tones(ui.visuals()).accent_fg);
                 }
+                if !placed && !is_placing {
+                    text = text.weak();
+                }
                 if self.selected == Some(tag.as_str()) {
                     text = text.background_color(ui.visuals().selection.bg_fill);
                 }
-                let (response, changed) = header(ui, rect, *id, *open, false, text.into());
+                let faults = self.faults.device(tag);
+                let text = match faults {
+                    Some(f) => {
+                        let mut job = egui::text::LayoutJob::default();
+                        text.append_to(&mut job, ui.style(), egui::FontSelection::Default, egui::Align::Center);
+                        let (mark, style) = f.mark(egui::TextFormat { font_id: egui::TextStyle::Monospace.resolve(ui.style()), ..Default::default() });
+                        job.append(mark, 8.0, style);
+                        job.into()
+                    }
+                    None => text.into(),
+                };
+                let (response, changed) = header(ui, rect, *id, *open, false, text);
                 // A device with further designations is shown in several groups.
                 let further = structure::further_designations(self.prj, tag);
                 let response = if further.is_empty() { response } else { response.on_hover_text(format!("{tag}\n{}", further.join("\n"))) };
                 let response = if let Some(why) = why { response.on_hover_text(why) } else { response };
+                let response = if let Some(f) = faults { response.on_hover_text(f.text()) } else { response };
                 response.context_menu(|ui| {
-                    if let Some(a) = drawing_ui::device_menu(ui, is_placing, kept(self.sections, |l| l.symbols(tag)), kept(self.sections, |l| l.name(tag))) {
+                    let keeps = drawing_ui::MenuKeeps {
+                        place: kept(self.sections, |l| l.symbols(tag)),
+                        name: kept(self.sections, |l| l.name(tag)),
+                        data: kept(self.sections, |l| l.device(tag)),
+                    };
+                    if let Some(a) = drawing_ui::device_menu(ui, is_placing, placed, &keeps) {
                         out.menu = Some((tag.clone(), a));
                     }
                 });

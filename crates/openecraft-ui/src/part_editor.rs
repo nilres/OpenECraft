@@ -216,11 +216,11 @@ pub fn part_filter(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
     filter_count(ui, f, parts.iter().filter(|p| f.matches(p)).count(), parts.len());
 }
 
-/// [`part_filter`] whose shown parts are counted among `narrow(text)` of the filter text (the
+/// [`part_filter`] whose shown parts are counted among `narrow(text)` of a text of the filter (the
 /// parts of `parts` that may hold it, as a search index tells), which it returns for the tree.
 pub fn part_filter_narrowed<'a>(ui: &mut egui::Ui, id: &str, parts: &[&'a Part], f: &mut PartFilter, narrow: impl FnOnce(&str) -> Vec<&'a Part>) -> Vec<&'a Part> {
     filter_controls(ui, id, parts, f);
-    let candidates = narrow(&f.text);
+    let candidates = narrow(openecraft_parts::search::Query::parse(&f.text).common());
     filter_count(ui, f, candidates.iter().filter(|p| f.matches(p)).count(), parts.len());
     candidates
 }
@@ -236,7 +236,7 @@ fn filter_controls(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
         if reset.clicked() {
             f.reset();
         }
-        ui.add(egui::TextEdit::singleline(&mut f.text).hint_text(tr("Filter (number, type, manufacturer, text …)")).desired_width(f32::INFINITY));
+        ui.add(egui::TextEdit::singleline(&mut f.text).hint_text(tr("Filter (number, type, manufacturer, text …)")).desired_width(f32::INFINITY)).on_hover_text(tr("All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders"));
     });
     egui::CollapsingHeader::new(tr("Filter criteria")).id_salt((id, "criteria")).show(ui, |ui| {
         egui::Grid::new((id, "filter")).num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
@@ -787,7 +787,7 @@ fn accessory_list_tab(ui: &mut egui::Ui, part: &mut Part, known: &KnownParts) {
         }
     });
     if let Some(n) = add {
-        part.components.push(Component { number: n, quantity: 1.0 });
+        part.components.push(Component { number: n, quantity: 1.0, ..Default::default() });
     }
 }
 
@@ -1047,13 +1047,20 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 }
             }
             ui.separator();
-            ui.label(RichText::new(tr("Components (assembly)")).strong()).on_hover_text(tr("Parts this part is assembled from; the bill of materials lists them under it"));
+            ui.label(RichText::new(tr("Components (assembly)")).strong()).on_hover_text(tr("Parts this part is assembled from; the bill of materials lists them under it. With the tag of a device the part is a module: placing it gives the device its part"));
             let mut remove = None;
-            egui::Grid::new("pcomp").num_columns(3).spacing([8.0, 4.0]).show(ui, |ui| {
+            egui::Grid::new("pcomp").num_columns(4).spacing([8.0, 4.0]).show(ui, |ui| {
                 for (i, c) in part.components.iter_mut().enumerate() {
                     let known = all_numbers.contains(&c.number);
                     ui.label(RichText::new(&c.number).monospace().color(if known { ui.visuals().text_color() } else { Color32::from_rgb(220, 60, 60) }));
                     ui.add(egui::DragValue::new(&mut c.quantity).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false).prefix("× "));
+                    let mut typed = c.tag.clone();
+                    let tag = ui.add(crate::ui_kit::text_field(ui, &mut typed, 90.0).min_size(vec2(90.0, 0.0)).hint_text("-K1")).on_hover_text(tr("Device of the module that has the part, with its tag in the macro of the module (-K1); empty: a part of the assembly alone"));
+                    if tag.lost_focus() {
+                        *c = std::mem::take(c).with_tag(module_tag(&typed));
+                    } else if tag.changed() {
+                        *c = std::mem::take(c).with_tag(typed);
+                    }
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
@@ -1066,13 +1073,13 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             let mut add = None;
             egui::ComboBox::from_id_salt("comp").selected_text(tr("➕ Add component")).width(240.0).show_ui(ui, |ui| {
                 for n in all_numbers {
-                    if *n != part.number && !part.components.iter().any(|c| &c.number == n) && ui.selectable_label(false, n).clicked() {
+                    if *n != part.number && !part.components.iter().any(|c| &c.number == n && c.tag.is_empty()) && ui.selectable_label(false, n).clicked() {
                         add = Some(n.clone());
                     }
                 }
             });
             if let Some(n) = add {
-                part.components.push(Component { number: n, quantity: 1.0 });
+                part.components.push(Component { number: n, quantity: 1.0, ..Default::default() });
             }
         }
         PartTab::Connections => connections_tab(ui, part, &mut state.point, state.front_view.as_ref()),
@@ -1080,6 +1087,12 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
         PartTab::Portal => portal_tab(ui, part, all_numbers),
     });
     request
+}
+
+/// The tag of a device within a module as typed, with the dash it starts with.
+fn module_tag(typed: &str) -> String {
+    let own: String = typed.chars().filter(|c| !c.is_whitespace() && !matches!(c, ';' | '|' | ',' | ':' | '@')).collect();
+    if own.trim_matches('-').is_empty() { String::new() } else { format!("-{}", own.trim_start_matches('-')) }
 }
 
 /// What is typed in a [`group_field`] while it has the focus.
@@ -1097,8 +1110,11 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
     ui.weak(tr("Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks."));
     ui.add_space(4.0);
     let (mut remove, mut default) = (None, None);
-    egui::Grid::new("pf").num_columns(6).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
-        for title in [tr("Default"), tr("Function"), tr("Connection designations"), tr("Symbol"), tr("Description")] {
+    egui::Grid::new("pf").num_columns(7).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+        ui.label(RichText::new(tr("Default")).strong());
+        ui.label(RichText::new(tr("Function")).strong());
+        ui.label(RichText::new(tr("Terminal")).strong()).on_hover_text(tr("Designation of the terminal, which the numbering of the strip can give"));
+        for title in [tr("Connection designations"), tr("Symbol"), tr("Description")] {
             ui.label(RichText::new(title).strong());
         }
         ui.label("");
@@ -1112,6 +1128,8 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
                     ui.selectable_value(&mut f.kind, k, tr(k.title()));
                 }
             });
+            let terminal = f.kind == FnKind::Terminal;
+            ui.add_enabled(terminal, crate::ui_kit::text_field(ui, &mut f.designation, 60.0).font(egui::TextStyle::Monospace));
             ui.add(crate::ui_kit::text_field(ui, &mut f.pins, 140.0).font(egui::TextStyle::Monospace));
             symbol_choice(ui, i, f, &part.eplan_variants, &part.symbols, symbols);
             ui.add(crate::ui_kit::text_field(ui, &mut f.description, 160.0));
@@ -1475,7 +1493,7 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
     if own {
         let mut remove = None;
         egui::ScrollArea::horizontal().id_salt("pcp_h").auto_shrink([false, true]).show(ui, |ui| {
-            egui::Grid::new("pcp").num_columns(14).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+            egui::Grid::new("pcp").num_columns(16).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
                 ui.label("");
                 for h in [tr("Designation"), "X", "Y", "Z", tr("Wire leaves")] {
                     ui.label(RichText::new(h).strong());
@@ -1486,6 +1504,8 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
                 ui.label(RichText::new(tr("Max. mm²")).strong()).on_hover_text(tr("Largest conductor the clamp takes (0: not known)"));
                 ui.label(RichText::new(tr("Wires")).strong()).on_hover_text(tr("Most wires the clamp takes (0: not known)"));
                 ui.label(RichText::new(tr("Opening")).strong()).on_hover_text(tr("How deep the opening for the conductor is from the connection point: a longer ferrule looks out of it (0: not known, taken as 8 mm)"));
+                ui.label(RichText::new(tr("Stripping length")).strong()).on_hover_text(tr("How far a conductor is stripped for the clamp (0: not known)"));
+                ui.label(RichText::new(tr("Tightening torque")).strong()).on_hover_text(tr("Least and greatest tightening torque of the screw of the clamp (0: not known)"));
                 ui.label("");
                 ui.end_row();
                 for (i, c) in part.connection_points.iter_mut().enumerate() {
@@ -1507,7 +1527,14 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
                     ui.add(egui::DragValue::new(&mut c.min_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
                     ui.add(egui::DragValue::new(&mut c.max_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
                     ui.add(egui::DragValue::new(&mut c.max_wires).range(0..=99).clamp_existing_to_range(false));
-                    ui.add(egui::DragValue::new(&mut c.depth).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false).max_decimals(1).suffix(" mm"));
+                    for length in [&mut c.depth, &mut c.strip] {
+                        ui.add(egui::DragValue::new(length).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false).max_decimals(1).suffix(" mm"));
+                    }
+                    ui.horizontal(|ui| {
+                        for torque in [&mut c.min_torque, &mut c.max_torque] {
+                            ui.add(egui::DragValue::new(torque).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2).suffix(" Nm"));
+                        }
+                    });
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }

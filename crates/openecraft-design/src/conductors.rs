@@ -96,6 +96,43 @@ impl Size {
     }
 }
 
+/// The usual sizes: metric, then AWG and kcmil.
+pub fn usual_sizes() -> Vec<Size> {
+    let metric = [0.14, 0.25, 0.34, 0.5, 0.75, 1.0, 1.5, 2.5, 4.0, 6.0, 10.0, 16.0, 25.0, 35.0, 50.0, 70.0, 95.0, 120.0, 150.0, 185.0, 240.0, 300.0];
+    let awg = [26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 3, 2, 1, 0, -1, -2, -3];
+    let kcmil = [250, 300, 350, 400, 500, 600, 750, 1000];
+    metric.into_iter().map(Size::Mm2).chain(awg.into_iter().map(Size::Awg)).chain(kcmil.into_iter().map(Size::Kcmil)).collect()
+}
+
+/// The cross-sections to choose from in the project, as they are written at a wire: its own list, else [`usual_sizes`].
+pub fn sizes_of(prj: &Project) -> Vec<String> {
+    if prj.wire_defaults.cross_sections.is_empty() { usual_sizes().into_iter().map(Size::label).collect() } else { prj.wire_defaults.cross_sections.clone() }
+}
+
+/// What a size is in the other measure: the mm² of an AWG or kcmil size (`2.08 mm²`), the AWG size nearest to a metric one
+/// (`14 AWG`); none for a text that is no size.
+pub fn in_other_unit(text: &str) -> Option<String> {
+    let size = Size::parse(text)?;
+    let Size::Mm2(area) = size else { return Some(format!("{} mm²", (size.mm2() * 100.0).round() / 100.0)) };
+    let far = |s: &Size| (s.mm2() / area).ln().abs();
+    usual_sizes().into_iter().filter(|s| !matches!(s, Size::Mm2(_))).min_by(|a, b| far(a).total_cmp(&far(b))).filter(|_| area > 0.0).map(Size::label)
+}
+
+/// Sets the cross-sections to choose from, each a size and once, in the order given; none: the usual ones again.
+pub fn set_sizes(prj: &mut Project, sizes: &[String]) -> Result<(), String> {
+    let mut out: Vec<String> = Vec::new();
+    for s in sizes.iter().map(|s| s.trim()).filter(|s| !s.is_empty()) {
+        // As it is written at a wire: `2,5` is `2.5 mm²`.
+        let size = Size::parse(s).ok_or_else(|| tr_fmt!("Not a cross-section: {} (e.g. 1.5 mm²)", s))?;
+        let text = size.label();
+        if !out.contains(&text) {
+            out.push(text);
+        }
+    }
+    prj.wire_defaults.cross_sections = out;
+    Ok(())
+}
+
 impl<'de> Deserialize<'de> for Size {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Size, D::Error> {
         let text = String::deserialize(d)?;

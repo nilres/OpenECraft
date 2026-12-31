@@ -1,0 +1,1 @@
+- **Page filter:** a working section limits the *Pages* pane to its pages, and *Previous page* and *Next page* turn only to them (choice beside the tools of the pane, `list_pages --working_section`). A filter of pages can ask for the functions placed on them, e.g. `any(page_functions, definition = "Motor 3-phase")` ([#2024](https://github.com/nilres/OpenECraft/issues/2024)).

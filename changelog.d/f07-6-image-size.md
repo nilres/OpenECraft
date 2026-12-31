@@ -1,0 +1,1 @@
+- **Contact image turned and sized:** it can be turned by 90, 180 or 270 degrees with its texts still readable, and a cross or table can have a least width and height, for the project or one device (`set_contact_image` with `rotation`, `table_width`, `table_height`) ([#1909](https://github.com/nilres/OpenECraft/issues/1909)).

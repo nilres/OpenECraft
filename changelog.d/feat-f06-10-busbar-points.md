@@ -1,0 +1,1 @@
+- **Busbars in the schematic:** the symbols `busbar_point` and `busbar_point_2` are connection points of a busbar; all points with its tag, on any page, carry its potential, and every wire at the bar is a connection of its own.

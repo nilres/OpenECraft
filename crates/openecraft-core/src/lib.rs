@@ -7,8 +7,8 @@
 pub use openecraft_base::{
     cancel, charset, child, error_kind, finite, format_lang, formula, fsys, geom, issue, item_number, keywords, parallel, params, phases, qr, raster, sexpr, sort_key, table, text_height, ttf, units, uuid, wallscan, xlsx, xml, zip,
 };
-pub use openecraft_design::{beyond, bill, cabledef, climate, conductors, conndef, device_boxes, dxf_header, electrical, electrofluid, flow, fluid, harness, index, installation, interchange, interruption, knx, letter_codes, lighting, line, loads, macro_boxes, macro_class, macros, manufacturing, netlist, ops, panel, part_macros, placement_ops, placing, plc, plc_hw, plugs, potentials, production, protection, ratings, references, routing, routing3d, rules, shortcircuit, shortest, sizing, strips, structure_boxes, symbol_inputs, wirenum};
-pub use openecraft_model::{allocation, block_format, changes, checks, devdesc, document, draw, engine, frame, functions, graphics, history, id_use, identity, item_schemes, maintenance, model, mounting, names, objectid, options, parts, placements, planning, points, properties, property_gallery, props, representation, schema, sections, settings, settings_scheme, snap_lines, solidcraft, structure, symbols, symlib, text, text_sizes, translation, us, variant_rules, working_copy};
+pub use openecraft_design::{adoption, beyond, bill, cable_ends, cable_numbering, cable_selection, cable_voltage, cabledef, cablegen, climate, conductors, conndef, core_rules, device_boxes, device_merge, device_schemes, drawn_jumpers, dxf_header, electrical, electrofluid, flow, fluid, function_gen, function_texts, harness, index, installation, interchange, interruption, item_groups, knx, letter_codes, lighting, line, loads, macro_boxes, macro_class, macros, manufacturing, member_numbers, member_order, netlist, new_page, ops, page_rename, panel, panel_items, part_macros, placement_ops, placing, plc, plc_hw, plc_numbering, plugs, potentials, production, protection, ratings, references, routing, routing3d, rules, second_cross_section, section_cut, shield_symbol, shortcircuit, shortest, sizing, spare_ends, strip_accessories, strips, structure_boxes, structure_edit, structure_file, symbol_inputs, tag_form, terminal_gen, terminal_join, terminal_optimize, terminal_sides, tracking, trim, wirenum};
+pub use openecraft_model::{allocation, block_format, changes, checks, devdesc, device_kinds, document, draw, engine, frame, functions, graphics, history, id_use, identity, item_schemes, maintenance, model, mounting, names, objectid, options, parts, placements, planning, points, properties, property_gallery, props, representation, schema, sections, settings, settings_scheme, snap_lines, solidcraft, structure, subpages, symbols, symlib, tag_parts, tag_syntax, text, text_sizes, translation, us, variant_rules, working_copy};
 
 pub mod archive;
 pub mod assembly;
@@ -44,6 +44,7 @@ pub mod page_templates;
 pub mod nailboard;
 pub mod page_select;
 pub mod preplanning;
+pub mod panel_labels;
 pub mod pinout;
 pub mod plotstyle;
 pub mod process;

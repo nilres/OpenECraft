@@ -80,13 +80,18 @@ fn end_treatment_of_wire_ends() {
     let mut prj = demo_project();
     prj.layout.ferrules = true;
     let mut h = prj.harnesses[0].clone();
+    let none = openecraft_core::netlist::WireEnds::default();
+    // The defaults of the wire count where the harness and the project choose nothing at the end.
+    let given = openecraft_core::potentials::EndDefault { kind: Some(openecraft_core::production::Termination::Pin), strip: 9.0 };
+    let pin = end_parts(&prj, &h, ("-S1", "13"), "1.5 mm²", &openecraft_core::netlist::WireEnds { given, ..Default::default() });
+    assert!(pin.0 != "GEN.FER-1.5" && pin.2 == 9.0, "{pin:?}");
     // Device ends get ferrules by the cross-section, unless the harness says otherwise.
-    let (terminal, seal, strip) = end_parts(&prj, &h, "-S1", "13", "1.5 mm²");
+    let (terminal, seal, strip) = end_parts(&prj, &h, ("-S1", "13"), "1.5 mm²", &none);
     assert_eq!((terminal.as_str(), seal.as_str(), strip), ("GEN.FER-1.5", "", 8.0));
     h.ends.push(End { device: "-S1".into(), terminal: "RING-M4".into(), ..Default::default() });
     h.ends.push(End { device: "-S1".into(), pin: "14".into(), terminal: "CRIMP".into(), seal: "SEAL".into(), strip: 4.0, ..Default::default() });
-    assert_eq!(end_parts(&prj, &h, "-S1", "13", "1.5 mm²").0, "RING-M4");
-    assert_eq!(end_parts(&prj, &h, "-S1", "14", "1.5 mm²"), ("CRIMP".into(), "SEAL".into(), 4.0));
+    assert_eq!(end_parts(&prj, &h, ("-S1", "13"), "1.5 mm²", &none).0, "RING-M4");
+    assert_eq!(end_parts(&prj, &h, ("-S1", "14"), "1.5 mm²", &none), ("CRIMP".into(), "SEAL".into(), 4.0));
     assert_eq!(end_of(&h, "-S2", "1"), None);
 }
 

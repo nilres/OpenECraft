@@ -31,6 +31,9 @@ pub struct Scheme {
     /// Entry of the contact image of the coils using the scheme.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub contact_image: Option<ArrangedText>,
+    /// Form and options of that contact image; None leaves the symbols theirs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contact_image_style: Option<super::ContactImageStyle>,
     #[serde(skip)]
     pub builtin: bool,
 }

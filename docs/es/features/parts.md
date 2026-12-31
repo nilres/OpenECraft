@@ -135,6 +135,14 @@ rápido.
   contiene a sí mismo a través de sus conjuntos. Los archivos XML de EPLAN y EDZ dan los
   componentes a partir de `<assemblyposition>` y `<moduleposition>` (`count`); la
   exportación XML de EPLAN los escribe como `<assemblyposition>`.
+- **Módulos**: un conjunto cuyos componentes nombran equipos es un módulo. Junto a un componente de la
+  pestaña *Accesorios* está el identificador de su equipo dentro del módulo (`-K1`; CSV `NUM:2@-K1`,
+  comando `set_part_components`). La macro del artículo contiene el equipo del módulo (una caja de
+  dispositivo `-A1`) y los equipos anidados en él (`-A1-K1`). Al colocarlo, cada uno recibe su artículo,
+  también en un módulo dentro del módulo. La lista de materiales cuenta estos artículos una vez, como
+  componentes del módulo. La comprobación `module_devices` nombra un equipo anidado que falta, no
+  tiene artículo o tiene otro; su corrección rápida (comando `distribute_module`) da el suyo a los
+  equipos sin artículo.
 - **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
   *Portal de datos*, `variant_of` en los datos del artículo, con la *ID de variante*
   `variant`). El archivo del artículo base contiene todas sus variantes, cada una con su ID,
@@ -258,6 +266,10 @@ rápido.
   la puerta. *Abertura* es la profundidad a la que entra el conductor: la longitud de las
   punteras la sigue. En la columna CSV están detrás de los límites de los hilos:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  La *Longitud de pelado* es la del conductor para el borne: un extremo desnudo se pela así, y donde
+  no se conoce la abertura una puntera es como mucho igual de larga. El *Par de apriete* mínimo y máximo de su
+  tornillo, en Nm, se muestra en el asistente de cableado. Ambos vienen con los artículos de EPLAN; en la
+  columna CSV están al final: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Gráficos y modelos 3D
 
@@ -321,7 +333,9 @@ una sala.
 ## Artículos en el proyecto
 
 - **Artículos del proyecto**: los artículos se copian al proyecto cuando se asignan;
-  sincronizar proyecto ← base de datos, transferir proyecto → base de datos, quitar los
+  *Extras › Comparar los artículos del proyecto con la base de datos…* lista las diferencias
+  campo por campo y adopta los campos marcados (comandos `list_project_part_differences`,
+  `sync_project_parts`); transferir proyecto → base de datos, quitar los
   artículos del proyecto no usados.
 - Diálogo de **Selección de artículo** con *selección de dispositivo* (solo artículos
   que proporcionan la función principal del dispositivo); varios artículos por
@@ -379,6 +393,39 @@ una sala.
   descatalogados con su sucesor (`part_lifecycle`). El esquema de comprobación dice cuáles se ejecutan y con qué
   nivel, y un mensaje aceptado como comprobado sigue aceptado en la siguiente ejecución. El árbol de artículos del
   proyecto marca los que tienen mensajes abiertos, y un clic en el mensaje del panel Mensajes abre el artículo.
+
+El panel *Lista de materiales* lista cada artículo con su cantidad tal como la cuenta el
+informe, sin agrupar o por fabricante, grupo de productos, estructura o ubicación de los
+dispositivos. Un artículo se abre a sus dispositivos: allí se cambia la cantidad, se reemplaza
+el artículo y un clic en el identificador lleva al dispositivo. Los cables, las envolventes y
+el material de cableado y de marcado se nombran sin cantidad propia que editar. Comando:
+`list_bill_of_materials`.
+
+*Números de posición* en ese panel da a cada artículo un número que se mantiene cuando se añaden
+o quitan artículos: con inicio, paso, orden y una cuenta que se reinicia por fabricante o grupo
+de productos. *Conservar los números asignados* numera solo los artículos sin número; un número
+suelto se cambia en su artículo. El informe muestra los números como posición. Un artículo sin
+número no tiene posición allí, y la comprobación `bill_numbers` lo nombra, igual que un número
+asignado dos veces. Comandos: `number_bill_of_materials`, `set_bill_position`,
+`remove_bill_positions`.
+
+*Artículos sin dispositivo* al final del panel lista lo que el proyecto contiene sin usarlo.
+Arrastrado a una página de esquema, un artículo se convierte allí en un dispositivo. Comandos:
+`list_parts_without_device`, `place_part`.
+
+**Artículos supervisados** (pestaña *Dispositivos*, un panel): los artículos que el proyecto debe usar, introducidos antes
+o durante el dibujo del esquema, cada uno con la cantidad permitida, la parte de la instalación y una descripción. Un
+artículo puede tener varias entradas; sus cantidades se suman. El panel muestra cuántos se usan y cuántos quedan, contados
+como en la lista de materiales, y muestra los artículos usados que no están en la lista. La comprobación
+`monitored_parts` avisa de un artículo usado más veces de lo permitido y señala lo que queda por usar. La lista no cambia
+ni los dispositivos ni la lista de materiales.
+*Colocar dispositivo* en una entrada cuelga el artículo del puntero: el siguiente clic en una página coloca un dispositivo
+con él. Un artículo usado que no está en la lista también se puede arrastrar a una página. *Importar CSV / Excel* lee
+entradas de un archivo CSV o un libro de Excel con las columnas `Part`, `Allowed`, `Section` y `Description`, añadidas a la
+lista o en su lugar; la exportación las escribe con las cantidades usadas y restantes. Una fila que no se puede leer hace
+rechazar el archivo.
+Comandos: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; de la línea de comandos
+`import_monitored_parts`; exportaciones `monitored_parts_csv` y `monitored_parts_xlsx`.
 
 ## Importación y exportación
 

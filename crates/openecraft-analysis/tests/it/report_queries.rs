@@ -669,7 +669,7 @@ fn the_tables_after_a_retag_are_those_of_a_full_build() {
 /// The built-in reports that were the last to read everything, each with an edit
 /// of what it reads that changes its table.
 type LastReport = (ReportKind, fn(&mut Project));
-const LAST_REPORTS: [LastReport; 10] = [
+const LAST_REPORTS: [LastReport; 11] = [
     (ReportKind::HoseList, |prj| prj.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "99 mm".into())),
     (ReportKind::HarnessData, |prj| prj.harnesses.iter_mut().for_each(|h| h.description.push('x'))),
     (ReportKind::FluidNetlist, |prj| prj.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "99 mm".into())),
@@ -677,6 +677,7 @@ const LAST_REPORTS: [LastReport; 10] = [
     (ReportKind::RevisionOverview, |prj| prj.pages[0].description.push_str(" changed")),
     (ReportKind::Climate, |prj| prj.layout.enclosures.iter_mut().for_each(|e| e.name.push('x'))),
     (ReportKind::DrillingPattern, |prj| prj.layout.enclosures.iter_mut().for_each(|e| e.name.push('x'))),
+    (ReportKind::CutoutLegend, |prj| prj.layout.enclosures.iter_mut().for_each(|e| e.name.push('x'))),
     (ReportKind::DuctsRailsTotals, |prj| prj.layout.enclosures.iter_mut().flat_map(|e| e.items.iter_mut()).for_each(|i| i.part.push('9'))),
     (ReportKind::FieldRouting, |prj| prj.cables.iter_mut().for_each(|c| c.tag.push('9'))),
     (ReportKind::DuctFill, |prj| prj.layout.duct_fill_limit += 5.0),
@@ -731,7 +732,7 @@ fn the_harness_data_shows_what_the_harness_sets_and_otherwise_what_the_panel_wir
     let ring = |strip: &str| format!("strip {strip} mm, Ring terminal red / ");
     let end = |terminal: &str, strip: f32| End { device: "-S1".into(), terminal: terminal.into(), strip, ..Default::default() };
     // A termination chosen for this wire alone, and what the harness sets for its device, each value on its own.
-    let chosen = WireTermination { at: at.as_str().into(), to: to.as_str().into(), kind: Termination::Ring, sleeve: 0.0, cut: 0.0 };
+    let chosen = WireTermination { at: at.as_str().into(), to: to.as_str().into(), kind: Termination::Ring, sleeve: 0.0, cut: 0.0, strip: 0.0 };
     prj.layout.terminations.retain(|t| !(t.at == chosen.at && t.to == chosen.to));
     prj.layout.terminations.push(chosen);
     let mut shown = |prj: &Project| {

@@ -67,7 +67,8 @@ fn view(name: &str) -> openecraft_core::forms::ViewDef {
 }
 
 fn env() -> PagesEnv<'static> {
-    PagesEnv { area: None, scroll: false, limits: Default::default(), copy_targets: Vec::new(), can_paste: false, hide_switched_off: false, stamp: 1 }
+    static NONE: std::sync::LazyLock<crate::app::fault_marks::FaultMarks> = std::sync::LazyLock::new(Default::default);
+    PagesEnv { faults: &NONE, area: None, filter: None, scroll: false, limits: Default::default(), copy_targets: Vec::new(), can_paste: false, hide_switched_off: false, stamp: 1 }
 }
 
 #[test]

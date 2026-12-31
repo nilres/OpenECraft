@@ -2,7 +2,7 @@ use super::*;
 use crate::app::properties_panel::{properties_pane, PropertiesOut};
 use crate::app::testkit::{click, click_nth, frame, PropertiesKit};
 use openecraft_core::geom::p;
-use openecraft_core::model::{Junction, ShapeKind, TeeDir, TextItem, Wire};
+use openecraft_core::model::{ConnDef, Junction, ShapeKind, TeeDir, TextItem, Wire};
 use openecraft_core::symbols::Anchor;
 
 const RED: Option<[u8; 3]> = Some([255, 0, 0]);
@@ -200,6 +200,74 @@ fn a_text_is_limited_to_a_language_like_any_other_attribute() {
     let german = PropLanguages::One("de".into());
     visit(&mut object, &On::default(), &mut take_from(&[Attr::Languages(german.clone())]));
     assert!(matches!(&object, Object::Text(t) if t.languages == german));
+}
+
+/// Two points on the wires 910 and 911 (920, 921), one placed for a number (922), a break point (923) and a report table (924).
+fn points(selection: &[u64]) -> PropertiesKit {
+    let mut kit = kit(selection);
+    let at = kit.session.page;
+    let mut prj = kit.session.prj.clone();
+    let point = |id, line, color: &str| ConnDef { id, line, t: 0.5, color: color.into(), wire_type: "H07V-K".into(), length: 1.5, ..Default::default() };
+    let pg = &mut prj.pages[at];
+    pg.conn_defs = vec![point(920, 910, "BK"), point(921, 911, "BU"), ConnDef { hidden: true, ..point(922, 911, "") }];
+    pg.junctions.push(Junction { id: 923, pos: p(150.0, 40.0), kind: JunctionKind::Break, ..Default::default() });
+    pg.texts.push(TextItem { id: 924, pos: p(10.0, 180.0), table: Some(Default::default()), ..Default::default() });
+    let mut points = PropertiesKit::new(prj, at);
+    points.editor.selection = std::mem::take(&mut kit.editor.selection);
+    points
+}
+
+#[test]
+fn definition_points_share_the_values_of_a_wire_and_their_own() {
+    let mut kit = points(&[920, 921]);
+    let ctx = egui::Context::default();
+    let (_, texts) = frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+    for row in ["Colour", "Cross-section", "Wire type", "Connection class", "Part", "Length", "Layer", "Description"] {
+        assert!(texts.iter().any(|(t, _)| t == row), "{row}: {texts:?}");
+    }
+    assert_eq!(texts.iter().filter(|(t, _)| t == "(several)").count(), 1, "only the colour differs: {texts:?}");
+    let objects = objects(page(&kit), &kit.editor.selection).unwrap();
+    let chosen = vec![Attr::CrossSection("2.5".into()), Attr::WirePart("W-1".into()), Attr::WireLength(3.0), Attr::Description("To the pump".into())];
+    let changed = objects.into_iter().map(|a| {
+        let mut b = a.clone();
+        visit(&mut b, &On::default(), &mut take_from(&chosen));
+        (a, b)
+    });
+    let step = Step::Several { page: kit.session.page, routing: false, objects: changed.collect() };
+    kit.state().drawing_steps(vec![step]);
+    let now = page(&kit);
+    let shown: Vec<_> = now.conn_defs.iter().map(|c| (c.color.as_str(), c.cross_section.as_str(), c.part.as_str(), c.length, c.description.as_str())).collect();
+    assert_eq!(shown, [("BK", "2.5", "W-1", 3.0, "To the pump"), ("BU", "2.5", "W-1", 3.0, "To the pump"), ("", "", "", 1.5, "")]);
+    kit.one_step();
+}
+
+#[test]
+fn showing_points_break_points_and_tables_changes_nothing() {
+    for ids in [&[920][..], &[920, 921], &[920, 921, 922], &[923], &[923, 901], &[924], &[924, 908], &[910, 920]] {
+        let mut kit = points(ids);
+        let (before, ctx) = (page(&kit).clone(), egui::Context::default());
+        for _ in 0..3 {
+            frame(&ctx, Vec::new(), &mut |ui| pane(&mut kit, ui));
+        }
+        assert_eq!(*page(&kit), before, "{ids:?}");
+        assert!(!kit.session.has_open_ops(), "{ids:?}");
+    }
+}
+
+#[test]
+fn a_point_placed_for_a_number_is_left_out() {
+    let mut kit = points(&[920, 921, 922]);
+    let (_, texts) = frame(&egui::Context::default(), Vec::new(), &mut |ui| pane(&mut kit, ui));
+    assert!(texts.iter().any(|(t, _)| t == "Wire type"), "{texts:?}");
+    assert_eq!(kinds(&kit.session.prj, page(&kit), &kit.editor.selection)["Connection definition point"], [920, 921]);
+}
+
+#[test]
+fn a_report_table_shares_its_layer_with_texts_and_has_no_letters_to_style() {
+    let mut kit = points(&[908, 924]);
+    let (_, texts) = frame(&egui::Context::default(), Vec::new(), &mut |ui| pane(&mut kit, ui));
+    let has = |row: &str| texts.iter().any(|(t, _)| t == row);
+    assert!(has("Layer") && has("Background") && !has("Bold"), "{texts:?}");
 }
 
 #[test]

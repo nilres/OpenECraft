@@ -19,6 +19,7 @@ use crate::geom::{p, P, R};
 use crate::issue::{Issue, Severity};
 use crate::model::region::{self, Fault, Region};
 use crate::model::{Page, Project, SymbolInst};
+use crate::structure::schemes::Naming;
 use crate::structure::{self, Aspect, Dt, Giver, Here, StructureBox};
 use crate::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -49,6 +50,7 @@ pub fn follow(prj: &mut Project, before: &Project) -> Vec<String> {
         return Vec::new();
     }
     let mut moved: Vec<(&SymbolInst, String, String)> = Vec::new();
+    let kinds = prj.device_kinds();
     for page in &prj.pages {
         let old = match boxed.get(&page.id) {
             Some(old) => *old,
@@ -64,7 +66,7 @@ pub fn follow(prj: &mut Project, before: &Project) -> Vec<String> {
         let was: HashMap<u64, _> = old.symbols.iter().map(|s| (s.id, s)).collect();
         for s in page.symbols.iter().filter(|s| !s.is_placement()) {
             let Some(o) = was.get(&s.id).filter(|o| !s.tag.is_empty() && o.tag == s.tag) else { continue };
-            let to = moved_tag(old, o.pos, page, s.pos, &s.tag);
+            let to = prj.structures.identity(kinds.get(&s.tag), &moved_tag(old, o.pos, page, s.pos, &s.tag));
             if to != s.tag {
                 moved.push((s, s.tag.clone(), to));
             }
@@ -111,6 +113,7 @@ pub fn follow(prj: &mut Project, before: &Project) -> Vec<String> {
 /// regions ([`region_problems`]).
 pub fn problems(prj: &Project) -> Vec<Issue> {
     let mut v = Vec::new();
+    let kinds = prj.device_kinds();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for (a, _) in structure::overlapping(pg) {
             v.push(crate::issue!(Severity::Warning, Some((pi, a)), "Structure boxes on page {} overlap without one lying inside the other: devices in both take the structure of the smaller one", pg.name));
@@ -125,7 +128,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         for s in pg.symbols.iter().filter(|s| !s.tag.is_empty() && !crate::device_boxes::continues_device(prj, pg, s)) {
             let (here, have) = (Here::at(pg, s.pos), Dt::parse(&s.tag));
             // The innermost giver of an aspect the tag has another value for.
-            let giver = Aspect::ALL.into_iter().filter(|a| here.scope.get(*a) != have.get(*a)).find_map(|a| here.giver_of(a)).map(|g| g.0);
+            let giver = Aspect::ALL.into_iter().filter(|a| prj.structures.naming(kinds.get(&s.tag), *a) == Naming::Identifying && here.scope.get(*a) != have.get(*a)).find_map(|a| here.giver_of(a)).map(|g| g.0);
             match giver {
                 Some(Giver::Box(id)) => {
                     let ids = pg.structure_boxes.iter().find(|b| b.id == id).map(StructureBox::identifiers).unwrap_or_default();

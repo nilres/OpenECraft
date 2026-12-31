@@ -42,7 +42,6 @@ Connection designations	Designazioni delle connessioni
 Copy report	Copia la segnalazione
 Copy screenshot	Copia lo screenshot
 Copy symbols into the part	Copia i simboli nell'articolo
-Corner radius	Raggio dell'angolo
 Could not save the screenshot: {}	Impossibile salvare lo screenshot: {}
 Create from the 3D model	Crea dal modello 3D
 Cut-out	Foratura
@@ -76,7 +75,6 @@ Function type {}	Tipo di funzione {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funzioni fornite dall'articolo. Utilizzate per la selezione dei dispositivi, l'immagine contatti (contatti di riserva), la verifica del progetto e l'assegnazione delle designazioni delle connessioni. Le designazioni sono elencate nell'ordine delle connessioni del simbolo, separate da spazi.
 Further prices	Altri prezzi
 Generate from function template	Genera dal modello di funzione
-Group by	Raggruppa per
 Hides this form and takes a screenshot of the window as it is now	Nasconde questo modulo e fa uno screenshot della finestra com'è ora
 Identifying letter of devices using this part (K, Q, S …)	Lettera identificativa dei dispositivi che usano questo articolo (K, Q, S …)
 Import LDT / IES…	Importa LDT / IES…

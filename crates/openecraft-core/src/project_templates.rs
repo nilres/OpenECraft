@@ -133,6 +133,8 @@ fn add(prj: &mut Project, name: &str, description: &str, kind: PageKind, functio
 pub fn builtin(name: &str) -> Option<Project> {
     let i = BUILTIN.iter().position(|(n, _)| named(n, name))?;
     let mut prj = Project::new_default();
+    // A new project, as `Project::new_with_id` starts one.
+    prj.wire_defaults.through_potentials = true;
     match i {
         0 => {}
         1 => {
@@ -163,6 +165,7 @@ pub fn builtin(name: &str) -> Option<Project> {
         4 => prj = starters::star_delta(true),
         _ => prj = starters::reversing(true),
     }
+    prj.wire_settings.cable_ends = crate::model::cable_ends::EndRules::standard();
     prj.template.name = BUILTIN[i].0.into();
     prj.template.description = BUILTIN[i].1.into();
     Some(prj)

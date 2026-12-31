@@ -368,14 +368,17 @@ pub fn verify_sets(prj: &Project, conns: &[Connection], sets: &[RuleSet]) -> Vec
     out
 }
 
+/// The location of the device at `p`: that of its tag, else that of its page; empty without one.
+pub(crate) fn location(prj: &Project, p: crate::netlist::PinRef) -> &str {
+    let page = &prj.pages[p.page];
+    let own = crate::routing3d::location_of(&page.symbols[p.sym].tag);
+    if own.is_empty() { page.location.as_str() } else { own }
+}
+
 /// Where a conductor runs: in a `cable`, `inside` an enclosure (both ends at one location) or
 /// between locations, in a `raceway` or on the machine; `None`: an end has no location.
 fn place(prj: &Project, c: &Connection) -> Option<&'static str> {
-    let location = |p: crate::netlist::PinRef| {
-        let page = &prj.pages[p.page];
-        let own = crate::routing3d::location_of(&page.symbols[p.sym].tag);
-        if own.is_empty() { page.location.as_str() } else { own }
-    };
+    let location = |p| location(prj, p);
     match () {
         _ if !c.cable.is_empty() => Some("cable"),
         _ if location(c.a).is_empty() || location(c.b).is_empty() => None,
@@ -398,7 +401,7 @@ fn electronic(prj: &Project, nl: &Netlist) -> BTreeSet<usize> {
         let only = net.pins.iter().all(|p| {
             let s = symbol(p);
             let Some(def) = prj.symbol(&s.sym) else { return false };
-            if s.func(&def).is_feedthrough() || !s.func(&def).has_tag() || crate::sizing::is_protective(prj, s) {
+            if s.passes_on(&def) || !s.func(&def).has_tag() || crate::sizing::is_protective(prj, s) {
                 return true;
             }
             let signal = matches!(kind(p), Some(K::Sensor | K::SensorNc | K::Transmitter | K::No | K::Nc | K::PushbuttonNo | K::PushbuttonNc | K::SwitchNo | K::SwitchNc));

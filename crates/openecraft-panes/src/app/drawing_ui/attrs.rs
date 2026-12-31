@@ -108,6 +108,13 @@ fn visit_geometry(s: &mut Shape, on: &On<'_>, f: &mut dyn FnMut(&mut Attr)) {
 /// number) is none: it is edited for one object alone.
 pub fn visit(object: &mut Object, on: &On<'_>, f: &mut dyn FnMut(&mut Attr)) {
     match object {
+        // The report, its title and its width are the table's own ([`super::placed_report_properties`]).
+        Object::Text(t) if t.table.is_some() => {
+            t.pos = t.pos + point(Spot::Position, t.pos, on, f);
+            field!(f, TextSize, t.size);
+            field!(f, Background, t.background);
+            field!(f, Layer, t.layer);
+        }
         Object::Text(t) => {
             t.pos = t.pos + point(Spot::Position, t.pos, on, f);
             field!(f, Text, t.text);
@@ -197,11 +204,20 @@ pub fn visit(object: &mut Object, on: &On<'_>, f: &mut dyn FnMut(&mut Attr)) {
             field!(f, WireType, w.wire_type);
             field!(f, Class, w.class);
         }
+        // One for the number only holds no other value.
+        Object::ConnDef(c) if c.number_only => {}
         Object::ConnDef(c) => {
             field!(f, WireColor, c.color);
             field!(f, CrossSection, c.cross_section);
+            field!(f, WireType, c.wire_type);
             field!(f, Class, c.class);
+            field!(f, WirePart, c.part);
+            field!(f, WireLength, c.length);
+            field!(f, LineLayer, c.layer);
+            field!(f, Description, c.description);
         }
+        // A break point has no routing and no dot.
+        Object::Junction(j) if j.is_break() => {}
         Object::Junction(j) => {
             let tee = j.kind == JunctionKind::Tee;
             if tee {
@@ -266,14 +282,14 @@ pub fn kinds(prj: &Project, pg: &Page, selection: &BTreeSet<u64>) -> BTreeMap<St
     };
     pg.symbols.iter().filter(|s| selection.contains(&s.id)).for_each(|s| add(symbol_kind(prj, s), s.id));
     pg.wires.iter().for_each(|w| add(tr("Wire"), w.id));
-    pg.texts.iter().for_each(|t| add(tr("Text"), t.id));
+    pg.texts.iter().for_each(|t| add(if t.table.is_some() { tr("Report table") } else { tr("Text") }, t.id));
     if let Some(g) = pg.graphics_ready() {
         g.shapes().iter().for_each(|s| add(shape_title(s), s.id));
         g.dimensions().iter().for_each(|d| add(tr("Dimension"), d.id));
         g.images().iter().for_each(|i| add(tr("Image"), i.id));
         g.ref_drawings().iter().for_each(|r| add(tr("Reference drawing"), r.id));
     }
-    pg.conn_defs.iter().for_each(|c| add(tr("Connection definition point"), c.id));
+    pg.conn_defs.iter().filter(|c| !c.hidden).for_each(|c| add(tr("Connection definition point"), c.id));
     pg.cable_defs.iter().for_each(|c| add(tr("Cable definition"), c.id));
     pg.junctions.iter().for_each(|j| add(junctions::kind_name(j.kind), j.id));
     pg.structure_boxes.iter().for_each(|b| add(tr("Structure box"), b.id));
@@ -322,10 +338,12 @@ impl PropertiesState<'_> {
         let pg = &self.session.prj.pages[pi];
         let kinds = kinds(&self.session.prj, pg, &self.editor.selection);
         let counts: Vec<(String, usize)> = kinds.iter().map(|(kind, ids)| (kind.clone(), ids.len())).collect();
-        let shown: BTreeSet<u64> = match kind_filter(ui, &self.editor.selection, &counts) {
+        let mut shown: BTreeSet<u64> = match kind_filter(ui, &self.editor.selection, &counts) {
             Some(kind) => kinds[&kind].iter().copied().collect(),
             None => self.editor.selection.clone(),
         };
+        // A point placed for a number is not drawn: it has no fields of its own.
+        shown.retain(|id| !pg.conn_defs.iter().any(|c| c.hidden && c.id == *id));
         if let Some(objects) = objects(pg, &shown) {
             let actions = common_actions(&objects);
             self.object_cards(ui, pi, objects, &[], None);
@@ -461,6 +479,7 @@ impl PropertiesState<'_> {
             color: graphics::color(prj, &layer),
             prj,
             auto: wire.map(|w| potentials::props_of_wire(prj, &an.netlist, &an.open, w)).unwrap_or_default(),
+            data: wire.map(|w| potentials::data_of_wire(prj, &an.netlist, &an.open, w)).unwrap_or_default(),
             held: objects.iter().find_map(|o| if let Object::Symbol(s) = o { function_held(prj, &self.limits, pi, s) } else { None }),
             suggested: Default::default(),
         };

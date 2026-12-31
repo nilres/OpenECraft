@@ -1,0 +1,1 @@
+- **Several functions off the page at once:** *Take off the page* works on all selected symbols in one undo step and keeps their functions with their data in the *Unplaced* pane. What cannot be kept, such as terminals, stays on the page and is named with the reason. For scripts: `ids` of `unplace_function`.

@@ -16,6 +16,8 @@ pub enum PageAction {
     Lock(openecraft_core::collab::Target, bool),
     Table,
     Section(sections_ui::SectionAction),
+    /// Another identifier for the pages below a node of the page tree.
+    Rename(Box<page_rename_ui::Draft>),
     /// A page command on this page (new page after it, delete, renumber).
     Run(usize, crate::commands::Cmd),
     /// Copies the page into another open project.
@@ -35,13 +37,13 @@ impl PageAction {
     }
 }
 
-/// An entry no symbol stands for yet, dragged into the page or (true) clicked; `why` it may be placed nowhere.
-pub fn free_entry(ui: &mut egui::Ui, id: (&str, &str, &str), payload: crate::editor::PlacePayload, text: String, why: Option<&str>) -> bool {
+/// An entry no symbol stands for yet, dragged into the page or clicked; `why` it may be placed nowhere.
+pub fn free_entry(ui: &mut egui::Ui, id: (&str, &str, &str), payload: crate::editor::PlacePayload, text: String, why: Option<&str>) -> Option<egui::Response> {
     if let Some(why) = why {
         ui.weak(format!("🔒 {text}")).on_hover_text(why);
-        return false;
+        return None;
     }
-    drag_source(ui, ui.make_persistent_id(id), payload, |ui| ui.selectable_label(false, RichText::new(text).weak()).on_hover_text(tr("Click, or drag it into the page"))).offered(tr("Place")).clicked()
+    Some(drag_source(ui, ui.make_persistent_id(id), payload, |ui| ui.selectable_label(false, RichText::new(text).weak()).on_hover_text(tr("Click, or drag it into the page"))).offered(tr("Place")))
 }
 
 /// The pages marked in the page list (Ctrl+click, Shift+click), by their places: copied
@@ -168,6 +170,11 @@ impl PageView {
         g.rows.iter().map(|&r| self.pages[r]).chain(g.children.iter().filter_map(|c| self.first(c))).min()
     }
 
+    /// The pages of a group, here and below.
+    fn below(&self, g: &openecraft_view::TreeNode) -> Vec<usize> {
+        g.rows.iter().map(|&r| self.pages[r]).chain(g.children.iter().flat_map(|c| self.below(c))).collect()
+    }
+
     /// Whether the page `page` is in a group, here or below.
     fn holds(&self, g: &openecraft_view::TreeNode, page: usize) -> bool {
         g.rows.iter().any(|&r| self.pages[r] == page) || g.children.iter().any(|c| self.holds(c, page))
@@ -178,10 +185,14 @@ impl PageView {
 pub struct PagesEnv<'a> {
     /// The work area chosen.
     pub area: Option<structure::WorkArea>,
+    /// The ids of the pages the page filter keeps; none: all pages.
+    pub filter: Option<std::sync::Arc<std::collections::BTreeSet<u64>>>,
     /// The page shown is scrolled into view.
     pub scroll: bool,
     /// The locks and the working sections the pages show.
     pub limits: remote_ui::PageLimits<'a>,
+    /// The errors and warnings on the pages.
+    pub faults: &'a super::fault_marks::FaultMarks,
     /// The other open projects a page can be copied into.
     pub copy_targets: Vec<(u32, String)>,
     /// Pages were copied, to be pasted.
@@ -214,7 +225,7 @@ pub(super) struct PageTree<'a> {
 /// The Pages pane: the pages of the view `def`, marked with `marks`, those of switched-off options among them.
 pub fn pages_pane(session: &mut Session, plugins: &Plugins, def: openecraft_core::forms::ViewDef, marks: &mut PageMarks, off: &mut switched_off_ui::PageRows, env: &PagesEnv<'_>, ui: &mut egui::Ui) -> PagesOut {
     let list = PageList::of(&def);
-    let view = page_view(session, plugins, def, env.area.as_ref());
+    let view = page_view(session, plugins, def, env);
     let prj = &session.prj;
     off.follow(prj, prj.generation(), list.by_tree);
     let tree = PageTree { prj, page: session.page, marks, off, env, shown: Default::default() };
@@ -261,13 +272,13 @@ pub fn pages_pane(session: &mut Session, plugins: &Plugins, def: openecraft_core
     out
 }
 
-/// The view `def` of the pages, the page open shown whatever the work area.
-fn page_view(session: &mut Session, plugins: &Plugins, def: openecraft_core::forms::ViewDef, area: Option<&structure::WorkArea>) -> Result<PageView, String> {
+/// The view `def` of the pages, the page open shown whatever the work area and the page filter.
+fn page_view(session: &mut Session, plugins: &Plugins, def: openecraft_core::forms::ViewDef, env: &PagesEnv<'_>) -> Result<PageView, String> {
     let prj = &session.prj;
     let at: std::collections::HashMap<u64, usize> = prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect();
     let current = prj.pages.get(session.page).map(|p| openecraft_core::properties::Object::Page(p.id));
-    let params = openecraft_view::ViewParams { area, current, ..Default::default() };
-    let (tree, rows) = session.view(plugins, &def.name, &params)?;
+    let params = openecraft_view::ViewParams { area: env.area.as_ref(), pages: env.filter.as_deref(), current, ..Default::default() };
+    let (tree, rows) = session.view_as(plugins, &def, &params)?;
     let pages = rows.rows.iter().map(|r| if let openecraft_core::properties::Object::Page(id) = r.object { at[&id] } else { usize::MAX }).collect();
     let error = rows.error.clone();
     Ok(PageView { def, tree, pages, error })
@@ -320,11 +331,22 @@ impl PageTree<'_> {
             }
             _ => {
                 let mut action = PageAction::None;
-                let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true), ("ptree", g.id()), |ui| {
+                let node = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true), ("ptree", g.id()), |ui| {
                     action = self.page_node(ui, view, g, probe);
                 });
                 if let Some(like) = view.first(g) {
-                    probe.group(prj, header.header_response.rect, like, g.id());
+                    probe.group(prj, node.header_response.rect, like, g.id());
+                }
+                let draft = || page_rename_ui::Draft::of_node(prj, g.id(), view.below(g));
+                let mut asked = node.header_response.double_clicked();
+                node.header_response.context_menu(|ui| {
+                    if ui.add_enabled(draft().is_some(), egui::Button::new(tr("Rename…"))).on_hover_text(tr("Gives the pages below this node another identifier")).clicked() {
+                        asked = true;
+                        ui.close();
+                    }
+                });
+                if let Some(draft) = asked.then(draft).flatten() {
+                    action = PageAction::Rename(Box::new(draft));
                 }
                 action
             }
@@ -354,7 +376,12 @@ impl PageTree<'_> {
         };
         text.append(&title, 0.0, style.clone());
         if let Some((mark, color)) = remote_ui::page_lock_mark(&self.env.limits, pg.id) {
-            text.append(&mark, 8.0, egui::TextFormat { color, ..style });
+            text.append(&mark, 8.0, egui::TextFormat { color, ..style.clone() });
+        }
+        let faults = self.env.faults.page(pg.id);
+        if let Some(f) = faults {
+            let (mark, style) = f.mark(style);
+            text.append(mark, 8.0, style);
         }
         let sectioned = !self.prj.sections.is_empty();
         self.shown.borrow_mut().push(i);
@@ -373,6 +400,9 @@ impl PageTree<'_> {
         let mut action = PageAction::None;
         if let Some(why) = r.hovered().then(|| self.env.limits.read_only(pg.id)).flatten() {
             r = r.on_hover_text(why);
+        }
+        if let Some(f) = faults {
+            r = r.on_hover_text(f.text());
         }
         if r.clicked() {
             let m = ui.input(|input| input.modifiers);
@@ -396,10 +426,12 @@ impl PageTree<'_> {
             let copies = openecraft_core::transfer::copies(pg.kind);
             let commands = [
                 (Cmd::NewSchematicPage, true),
+                (Cmd::NewPageWithProperties, true),
                 (Cmd::RenumberPages, true),
                 (Cmd::DuplicatePage, copies),
                 (Cmd::CopyPages, copies),
                 (Cmd::PastePages, self.env.can_paste),
+                (Cmd::PastePagesAdapted, self.env.can_paste),
                 (Cmd::DeletePage, self.prj.pages.len() > 1 && !pg.locked && !self.env.limits.keeps(pg.id)),
             ];
             for (cmd, enabled) in commands {

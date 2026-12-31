@@ -998,6 +998,49 @@ pub fn geometry(text: &str) -> Result<Decoded, String> {
     Ok((geo, d.layers, skipped.into_iter().collect()))
 }
 
+/// The largest closed outline of a drawing as its corners (mm, y up), arcs as points: a closed polyline, a circle or
+/// lines and arcs that meet at their ends.
+pub fn largest_outline(text: &str) -> Result<Vec<P>, String> {
+    const MEET: f32 = 0.01;
+    let mut rings: Vec<Vec<P>> = Vec::new();
+    let mut open: Vec<Vec<P>> = Vec::new();
+    for (_, g) in geometry(text)?.0 {
+        match g.plain() {
+            Geo::Line(a, b, _) => open.push(vec![a, b]),
+            Geo::Poly(pts, true, _) => rings.push(pts),
+            Geo::Poly(pts, false, _) => open.push(pts),
+            Geo::Circle(c, r, _) => rings.push(arc_points(c, r, 0.0, 360.0)),
+            Geo::Arc(c, r, from, sweep, _) => open.push(arc_points(c, r, from, from + sweep)),
+            Geo::Ellipse(c, m, ratio, _) => rings.push(ellipse_points(c, m, ratio, 0.0, std::f32::consts::TAU)),
+            Geo::Styled(..) | Geo::Text { .. } => {}
+        }
+    }
+    // Joins the pieces that meet.
+    while let Some(mut run) = open.pop() {
+        loop {
+            let end = run[run.len() - 1];
+            if run.len() > 2 && end.dist(run[0]) < MEET {
+                rings.push(run);
+                break;
+            }
+            let Some(k) = open.iter().position(|q| q[0].dist(end) < MEET || q[q.len() - 1].dist(end) < MEET) else { break };
+            let mut next = open.swap_remove(k);
+            if next[0].dist(end) >= MEET {
+                next.reverse();
+            }
+            run.extend(next.into_iter().skip(1));
+        }
+    }
+    let area = |r: &[P]| (0..r.len()).map(|i| (r[i], r[(i + 1) % r.len()])).map(|(a, b)| a.x * b.y - b.x * a.y).sum::<f32>().abs();
+    for r in &mut rings {
+        r.dedup_by(|a, b| a.dist(*b) < MEET);
+        while r.len() > 1 && r[0].dist(r[r.len() - 1]) < MEET {
+            r.pop();
+        }
+    }
+    rings.into_iter().filter(|r| r.len() > 2).max_by(|a, b| area(a).total_cmp(&area(b))).ok_or_else(|| tr("The drawing has no closed outline").to_string())
+}
+
 /// A drawing element as a primitive of a symbol: `local` maps drawing millimetres to the
 /// symbol, `scale` sizes the circles and texts; curves become polylines.
 pub fn symbol_prim(g: Geo, local: impl Fn(P) -> P, scale: f32) -> Prim {
@@ -1677,3 +1720,6 @@ fn picture(attribs: &HashMap<String, String>) -> Option<Prim> {
         None => Prim::Image { name, data, corners },
     })
 }
+
+#[cfg(test)]
+mod tests;

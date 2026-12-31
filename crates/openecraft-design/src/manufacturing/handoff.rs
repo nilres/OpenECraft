@@ -25,8 +25,11 @@ pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
         }
         let m = machines::get(prj, mf.machine_of(sheet.face))?;
         let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
-        let content = post::program(&plan, &m);
-        v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: plan.sheet.clone(), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, content });
+        let rework = plan.rework(&m, &mf.strategy.rework_suffix).filter(|_| mf.strategy.rework);
+        for (plan, end) in std::iter::once((plan, "")).chain(rework.map(|r| (r, "_rework"))) {
+            let content = post::program(&plan, &m);
+            v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: format!("{}{end}", plan.sheet), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, content });
+        }
     }
     let has_bars = bars::pieces(prj).iter().any(|p| p.enclosure == e.name);
     if has_bars {
@@ -34,7 +37,7 @@ pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
         let (content, problems) = bars::program(prj, &m, Some(&e.name));
         let operations = content.lines().count().saturating_sub(1);
         let time = operations as f32 * m.hit_time * m.time_factor.max(0.01);
-        let name = format!("{}_bars.{}", super::file_stem(&e.name), m.dialect.extension());
+        let name = format!("{}.{}", super::program_names::name(prj, enc, None, &m), m.dialect.extension());
         v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), operations, time, factor: m.time_factor, problems, content });
     }
     Ok(v)

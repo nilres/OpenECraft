@@ -328,6 +328,24 @@ fn the_system_dictionary_gives_the_numbers_of_a_group_it_has() {
     assert_eq!(missing_words(&prj, "de")[0].places.len(), 2);
 }
 
+#[test]
+fn the_descriptions_of_the_structure_are_translated() {
+    use crate::structure::Aspect;
+    let mut prj = project();
+    prj.structures.define(Aspect::Function, "A1", "Conveyor\nHall 2");
+    prj.structures.define_code("document", "EFS", "Circuit diagram", None);
+    let missing = missing_words(&prj, "de");
+    let at = |text: &str| missing.iter().find(|m| m.text == text).map(|m| (m.places[0].kind, m.places[0].object.clone()));
+    assert_eq!(at("Conveyor"), Some(("structure", "=A1".into())));
+    assert_eq!(at("Circuit diagram"), Some(("structure", "&EFS".into())));
+    set(&mut prj, "Conveyor", "de", "Förderband");
+    set(&mut prj, "Circuit diagram", "de", "Schaltplan");
+    let de = translated(&prj, "de");
+    assert_eq!(de.structures.entry(Aspect::Function, "A1").unwrap().description, "Förderband\nHall 2");
+    assert_eq!(de.structures.code_description("document", "EFS"), "Schaltplan");
+    assert_eq!(prj.structures.entry(Aspect::Function, "A1").unwrap().description, "Conveyor\nHall 2", "the project keeps its language");
+}
+
 fn with_display(display: &[&str]) -> Languages {
     let mut langs = Languages { targets: vec!["de".into(), "fr".into()], display: display.iter().map(|l| l.to_string()).collect(), ..Default::default() };
     langs.set("Pump", "de", "Pumpe");
@@ -458,4 +476,17 @@ fn a_part_text_at_a_symbol_is_the_one_the_part_has_in_each_display_language() {
     assert_eq!([PropLanguages::Source, one("fr"), one("en"), one("de")].map(|l| shown(&de, "part.description", l)), ["Motor", "Moteur", "Drive", "Motor"], "a text limited to a language keeps it");
     prj.languages.display.clear();
     assert_eq!(shown(&prj, "part.description", PropLanguages::Source), "Drive");
+}
+
+#[test]
+fn a_text_in_one_language_leaves_out_what_has_no_translation() {
+    let mut l = Languages { targets: vec!["de".into()], ..Default::default() };
+    l.set("Pump", "de", "Pumpe");
+    l.add_keep("ACME");
+    let de = |text: &str| l.in_language(text, "de");
+    assert_eq!(de("Pump").as_deref(), Some("Pumpe"));
+    assert_eq!(de("Pump\nFan\n24").as_deref(), Some("Pumpe\n24"));
+    assert_eq!(de("ACME").as_deref(), Some("ACME"), "not translated on purpose");
+    assert_eq!(de("Fan"), None);
+    assert_eq!(l.in_language("Fan", "en").as_deref(), Some("Fan"), "the source language");
 }

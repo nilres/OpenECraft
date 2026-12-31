@@ -312,3 +312,15 @@ fn the_values_of_objects_not_shown_any_more_are_dropped() {
     assert!(most <= (2 * KEEP_TURNS + 2) * each, "{most} results held, {each} for a value");
     same_as_full(&mut values, &prj);
 }
+
+#[test]
+fn a_translation_a_format_reads_is_seen_when_it_changes() {
+    let mut prj = project();
+    define(&mut prj, block("user.german", ObjectClass::Device, "translation(user.code, \"de\")", &["library"])).unwrap();
+    let mut values = BlockValues::new();
+    values.sync(&prj);
+    assert_eq!(values.get(&prj, &dev(1), "user.german"), "");
+    prj.languages.set("c1", "de", "Eins");
+    values.sync(&prj);
+    assert_eq!(values.get(&prj, &dev(1), "user.german"), "Eins");
+}

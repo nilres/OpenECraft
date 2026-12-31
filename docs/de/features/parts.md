@@ -127,6 +127,14 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Baugruppen selbst enthält. EPLAN-XML- und EDZ-Dateien liefern die Komponenten aus
   `<assemblyposition>` und `<moduleposition>` (`count`); der EPLAN-XML-Export schreibt sie
   als `<assemblyposition>`.
+- **Module**: Eine Baugruppe, deren Komponenten Betriebsmittel nennen, ist ein Modul. Neben einer
+  Komponente steht auf der Registerkarte *Zubehör* das Kennzeichen ihres Betriebsmittels im Modul
+  (`-K1`; CSV `NUM:2@-K1`, Befehl `set_part_components`). Das Makro des Artikels enthält das
+  Betriebsmittel des Moduls (eine Gerätebox `-A1`) und die darin geschachtelten (`-A1-K1`). Beim
+  Platzieren erhält jedes davon seinen Artikel, auch in einem Modul im Modul. Die Stückliste zählt
+  diese Artikel einmal, als Komponenten des Moduls. Die Prüfung `module_devices` nennt ein
+  geschachteltes Betriebsmittel, das fehlt, keinen oder einen anderen Artikel hat; ihre Schnellkorrektur
+  (Befehl `distribute_module`) gibt den Betriebsmitteln ohne Artikel den ihren.
 - **Varianten**: Ein Artikel kann eine Variante eines anderen sein (*Variante von* auf der
   Registerkarte *Data Portal*, `variant_of` in den Artikeldaten, mit der *Varianten-ID*
   `variant`). Die Datei des Basisartikels enthält alle seine Varianten, jede mit ihrer ID,
@@ -250,6 +258,10 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   *Öffnung* ist, wie tief der Leiter hineingeht: Danach richtet sich die Länge der
   Aderendhülsen. In der CSV-Spalte stehen sie hinter den Grenzen der Drähte:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  Die *Abisolierlänge* ist, wie weit ein Leiter für die Klemmstelle abisoliert wird: Ein blankes Ende
+  wird so abisoliert, und wo die Öffnung nicht bekannt ist, ist eine Aderendhülse höchstens so lang. Das
+  kleinste und größte *Anzugsdrehmoment* der Schraube, in Nm, zeigt der Verdrahtungsassistent. Beide kommen
+  mit den Artikeln von EPLAN; in der CSV-Spalte stehen sie zuletzt: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Grafik und 3D-Modelle
 
@@ -314,9 +326,11 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 
 ## Artikel im Projekt
 
-- **Projektartikel**: Artikel werden beim Zuweisen in das Projekt kopiert; Projekt ←
-  Datenbank synchronisieren, Projekt → Datenbank übernehmen, nicht verwendete
-  Projektartikel entfernen.
+- **Projektartikel**: Artikel werden beim Zuweisen in das Projekt kopiert;
+  *Extras › Projektartikel mit der Datenbank vergleichen…* listet die Unterschiede Feld für
+  Feld und übernimmt die angehakten Felder (Befehle `list_project_part_differences`,
+  `sync_project_parts`); Projekt → Datenbank übernehmen, nicht verwendete Projektartikel
+  entfernen.
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
   Hilfsschalterblock).
@@ -369,6 +383,39 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   ihrem Nachfolger (`part_lifecycle`). Das Prüfschema sagt, welche davon laufen und mit welcher Stufe, und eine als
   geprüft akzeptierte Meldung bleibt beim nächsten Lauf akzeptiert. Der Artikelbaum der Projektartikel markiert die
   Artikel mit offenen Meldungen, und ein Klick auf die Meldung im Bereich Meldungen öffnet den Artikel.
+
+Der Bereich *Stückliste* listet jeden Artikel mit seiner Menge, wie der Report sie zählt,
+nicht gruppiert oder nach Hersteller, Produktgruppe, Struktur oder Ort der Betriebsmittel.
+Ein Artikel öffnet sich zu seinen Betriebsmitteln: Dort wird die Menge geändert, der Artikel
+ersetzt, und ein Klick auf das Kennzeichen geht zum Betriebsmittel. Kabel, Gehäuse,
+Verdrahtungs- und Beschriftungsmaterial sind ohne eigene änderbare Menge genannt. Befehl:
+`list_bill_of_materials`.
+
+*Positionsnummern* in diesem Bereich gibt jedem Artikel eine Nummer, die bleibt, wenn Artikel
+hinzukommen oder wegfallen: mit Start, Schrittweite, Reihenfolge und einer Zählung, die je
+Hersteller oder Produktgruppe neu beginnt. *Vergebene Nummern behalten* nummeriert nur die
+Artikel ohne Nummer, eine einzelne Nummer wird an ihrem Artikel geändert. Der Report zeigt die
+Nummern als Position. Ein Artikel ohne Nummer hat dort keine Position, und die Prüfung
+`bill_numbers` nennt ihn, ebenso eine doppelt vergebene Nummer. Befehle:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Artikel ohne Betriebsmittel* am Ende des Bereichs listet, was das Projekt enthält, ohne es zu
+verwenden. Auf eine Schaltplanseite gezogen wird ein Artikel dort zum Betriebsmittel. Befehle:
+`list_parts_without_device`, `place_part`.
+
+**Überwachte Artikel** (Register *Betriebsmittel*, ein Bereich): die Artikel, die das Projekt verwenden soll, eingetragen
+bevor oder während der Schaltplan entsteht, jeder mit erlaubter Anzahl, Anlagenteil und Beschreibung. Ein Artikel kann
+mehrere Einträge haben; ihre Anzahlen werden addiert. Der Bereich zeigt, wie viele verwendet und wie viele übrig sind,
+gezählt wie in der Stückliste, und listet verwendete Artikel, die nicht auf der Liste stehen. Die Prüfung
+`monitored_parts` warnt bei einem Artikel, der öfter als erlaubt verwendet wird, und weist auf das hin, was noch zu
+verwenden ist. Die Liste ändert weder Betriebsmittel noch Stückliste.
+*Betriebsmittel platzieren* bei einem Eintrag hängt den Artikel an den Mauszeiger: der nächste Klick auf eine Seite
+platziert ein Betriebsmittel mit ihm. Ein verwendeter Artikel, der nicht auf der Liste steht, lässt sich auch auf eine
+Seite ziehen. *CSV / Excel importieren* liest Einträge aus einer CSV-Datei oder einer Excel-Arbeitsmappe mit den Spalten
+`Part`, `Allowed`, `Section` und `Description`, zusätzlich zur Liste oder an ihrer Stelle; der Export schreibt sie mit den
+verwendeten und übrigen Mengen. Eine Zeile, die sich nicht lesen lässt, weist die Datei zurück.
+Befehle: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; der Kommandozeile
+`import_monitored_parts`; Exporte `monitored_parts_csv` und `monitored_parts_xlsx`.
 
 ## Import und Export
 

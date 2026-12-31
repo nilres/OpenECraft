@@ -96,7 +96,7 @@ impl App {
                         egui::ScrollArea::vertical().max_height(400.0).show(ui, |ui| {
                             for i in 0..self.session.prj.pages.len() {
                                 let pg = &self.session.prj.pages[i];
-                                let label = format!("{}  {}", structure::page_full_name(pg), pg.description);
+                                let label = format!("{}  {}", self.session.prj.page_full_name(pg), pg.description);
                                 if ui.selectable_label(i == self.session.page, label).clicked() {
                                     self.goto_page(i, 0);
                                     ui.close();
