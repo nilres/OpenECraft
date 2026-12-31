@@ -19,12 +19,12 @@ fn a_scheme_of_every_kind_is_put_read_and_removed_by_its_fields() {
     for k in KINDS {
         let mut s = new_session();
         let scheme = k.complete(sample(k));
-        let before = k.schemes(&s.prj);
+        let before = k.schemes(s.project().unwrap());
         let (command, args) = k.set(&scheme);
         run(&mut s, command, args).unwrap_or_else(|e| panic!("{}: {e}", k.kind));
         let name = k.name_of(&scheme).to_string();
         let find = |s: &[(Value, Option<String>)]| s.iter().find(|(v, _)| k.name_of(v) == name).cloned();
-        let (read, standard) = find(&k.schemes(&s.prj)).unwrap_or_else(|| panic!("{} {name}", k.kind));
+        let (read, standard) = find(&k.schemes(s.project().unwrap())).unwrap_or_else(|| panic!("{} {name}", k.kind));
         assert_eq!(read, scheme, "{}", k.kind);
         assert_eq!(standard.as_deref(), Some("general"));
         // The same scheme from its file.
@@ -32,7 +32,7 @@ fn a_scheme_of_every_kind_is_put_read_and_removed_by_its_fields() {
         assert_eq!((kind.kind, imported), (k.kind, scheme));
         let (command, args) = k.remove(&name);
         run(&mut s, command, args).unwrap_or_else(|e| panic!("{}: {e}", k.kind));
-        assert_eq!(k.schemes(&s.prj), before, "{}: the shipped schemes again", k.kind);
+        assert_eq!(k.schemes(s.project().unwrap()), before, "{}: the shipped schemes again", k.kind);
     }
     assert!(from_file("{\"scheme_kind\": \"rocket\", \"scheme\": {}}").is_err());
     assert!(from_file("[]").is_err());
@@ -56,7 +56,7 @@ fn the_fields_cover_what_a_scheme_holds() {
         let mut s = new_session();
         let (command, args) = k.set(&k.complete(sample(k)));
         run(&mut s, command, args).unwrap();
-        let mut item = s.prj.general_shelf().item(k.kind, k.name_of(&sample(k))).unwrap().unwrap();
+        let mut item = s.project().unwrap().general_shelf().item(k.kind, k.name_of(&sample(k))).unwrap().unwrap();
         item.as_object_mut().unwrap().remove(k.name.key);
         check(k.kind, k.fields, &item);
     }
