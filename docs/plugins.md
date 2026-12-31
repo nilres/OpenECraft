@@ -1150,7 +1150,7 @@ macro, in one group with the item placed, and list them in `macro_items`; a devi
 moves, on the same face with what is mounted on it.
 
 `list_part_functions` gives the functions of a part of the project: `function` (its number), `kind`, `pins`,
-`description`, `symbol` and `default`. `set_part_function` sets the `symbol` the `function` is placed with (the key of a
+`description`, `symbol`, `default` and `sizes` (of the ports of a fluid part; `set_part_function` sets them too). `set_part_function` sets the `symbol` the `function` is placed with (the key of a
 built-in symbol, of one of the project or of a symbol variant of the part, with as many connection points; empty for
 the built-in one of its kind) and with `default` the function `place_part` places; it answers with the list.
 `open_templates` shows the `symbol` of a template that names one, and `place_open_template` places it.

@@ -3235,3 +3235,8 @@ yellow	sarı
 {}{} has to be reworked: {}	{}{} yeniden işlenmeli: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
+Connection sizes	Bağlantı boyutları
+Hose {}: fitting {} ({}) does not fit port {} ({})	Hortum {}: {} ({}) rakoru {} ({}) bağlantı ağzına uymuyor
+Hose {}: size {} does not fit port {} ({})	Hortum {}: {} boyutu {} ({}) bağlantı ağzına uymuyor
+Hose {}: fitting {} ({}) does not fit its size {}	Hortum {}: {} ({}) rakoru {} boyutuna uymuyor
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Bir akışkan parçasının bağlantı ağızlarının dişleri veya dış çapları, örn. G1/4 veya 8 mm: tüm bağlantı noktaları için bir tane ya da sıralarına göre her biri için bir tane, noktalı virgülle ayrılmış

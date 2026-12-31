@@ -1203,7 +1203,7 @@ colocado, y los listan en `macro_items`; un dispositivo colocado de nuevo solo s
 en la misma cara con lo que está montado en él.
 
 `list_part_functions` da las funciones de un artículo del proyecto: `function` (su número), `kind`, `pins`,
-`description`, `symbol` y `default`. `set_part_function` establece el `symbol` con el que se coloca la `function` (la
+`description`, `symbol`, `default` y `sizes` (de las conexiones de un artículo de fluidos; `set_part_function` también los establece). `set_part_function` establece el `symbol` con el que se coloca la `function` (la
 clave de un símbolo integrado, de uno del proyecto o de una variante de símbolo del artículo, con tantos puntos de
 conexión; vacío para el integrado de su tipo) y con `default` la función que coloca `place_part`; responde con la lista.
 `open_templates` muestra el `symbol` de una plantilla que nombra uno, y `place_open_template` lo coloca.

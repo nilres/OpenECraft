@@ -3226,3 +3226,8 @@ yellow	geel
 {}{} has to be reworked: {}	{}{} moet worden nabewerkt: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
+Connection sizes	Aansluitmaten
+Hose {}: fitting {} ({}) does not fit port {} ({})	Slang {}: fitting {} ({}) past niet op poort {} ({})
+Hose {}: size {} does not fit port {} ({})	Slang {}: maat {} past niet op poort {} ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Slang {}: fitting {} ({}) past niet bij de maat {} ervan
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Schroefdraden of buitendiameters van de poorten van een fluïdumartikel, bijv. G1/4 of 8 mm: één voor alle aansluitpunten, of één voor elk in hun volgorde, gescheiden door puntkomma's

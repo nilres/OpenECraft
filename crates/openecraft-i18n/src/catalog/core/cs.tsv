@@ -3219,3 +3219,8 @@ yellow	žlutá
 {}{} has to be reworked: {}	{}{} je nutné přepracovat: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
+Connection sizes	Velikosti připojení
+Hose {}: fitting {} ({}) does not fit port {} ({})	Hadice {}: šroubení {} ({}) se nehodí k přípoji {} ({})
+Hose {}: size {} does not fit port {} ({})	Hadice {}: velikost {} se nehodí k přípoji {} ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Hadice {}: šroubení {} ({}) se nehodí k její velikosti {}
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Závity nebo vnější průměry přípojů fluidního dílu, např. G1/4 nebo 8 mm: jeden pro všechny přípojné body, nebo pro každý jeden v jejich pořadí, oddělené středníky

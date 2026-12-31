@@ -3214,3 +3214,8 @@ yellow	sárga
 {}{} has to be reworked: {}	{}{} utómunkát igényel: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
+Connection sizes	Csatlakozási méretek
+Hose {}: fitting {} ({}) does not fit port {} ({})	{} tömlő: a(z) {} ({}) csatlakozószerelvény nem illik a(z) {} ({}) csatlakozóhoz
+Hose {}: size {} does not fit port {} ({})	{} tömlő: a(z) {} méret nem illik a(z) {} ({}) csatlakozóhoz
+Hose {}: fitting {} ({}) does not fit its size {}	{} tömlő: a(z) {} ({}) csatlakozószerelvény nem illik a(z) {} méretéhez
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Egy fluidtechnikai cikk csatlakozóinak menetei vagy külső átmérői, pl. G1/4 vagy 8 mm: egy az összes csatlakozási ponthoz, vagy mindegyikhez egy a sorrendjükben, pontosvesszővel elválasztva

@@ -23,6 +23,9 @@ de mangueras*.
   cuenta su camino por las canaletas de la placa de montaje. La
   *Lista de tubos / tuberías* suma piezas, longitudes de corte, curvas y racores por
   tipo, tamaño y artículo.
+- *Tamaños de conexión*: una función de un artículo indica las roscas o los diámetros
+  exteriores de sus conexiones (`G1/4`, `8 mm`), uno para todas o uno para cada una; un racor
+  indica primero el tamaño con el que se enrosca y después el de la manguera.
 - *Grupos de dispositivos de fluidos*: terminales de válvulas, unidades de mantenimiento,
   bloques de distribución y grupos hidráulicos con sus dispositivos en el orden de las
   posiciones y el número de plazas.
@@ -33,7 +36,7 @@ de mangueras*.
   `-MB3`) y copia los textos de función.
 - Comprobaciones: líneas de presión en un retorno / escape, medios o tamaños distintos en
   una manguera o en un dispositivo, mangueras con presión asignada inferior a la presión
-  de servicio o más cortas que su recorrido, electroválvulas sin bobina, bobinas sin
+  de servicio o más cortas que su recorrido, racores que no encajan en su conexión o su manguera, electroválvulas sin bobina, bobinas sin
   válvula, vínculos erróneos o ausentes, grupos llenos o duplicados; los escapes abiertos
   de los dispositivos neumáticos descargan a la atmósfera en lugar de ser puntos de
   conexión abiertos.

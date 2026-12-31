@@ -3215,3 +3215,8 @@ yellow	жёлтый
 {}{} has to be reworked: {}	{}{} требует доработки: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
+Connection sizes	Размеры присоединений
+Hose {}: fitting {} ({}) does not fit port {} ({})	Шланг {}: фитинг {} ({}) не подходит к порту {} ({})
+Hose {}: size {} does not fit port {} ({})	Шланг {}: размер {} не подходит к порту {} ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Шланг {}: фитинг {} ({}) не подходит к его размеру {}
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Резьбы или наружные диаметры портов гидравлического или пневматического изделия, например G1/4 или 8 mm: один для всех точек подключения или по одному для каждой в их порядке, через точку с запятой

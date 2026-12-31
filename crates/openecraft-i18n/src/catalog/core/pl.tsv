@@ -3246,3 +3246,8 @@ yellow	żółty
 {}{} has to be reworked: {}	{}{} wymaga poprawki: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
+Connection sizes	Rozmiary przyłączy
+Hose {}: fitting {} ({}) does not fit port {} ({})	Wąż {}: złączka {} ({}) nie pasuje do przyłącza {} ({})
+Hose {}: size {} does not fit port {} ({})	Wąż {}: rozmiar {} nie pasuje do przyłącza {} ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Wąż {}: złączka {} ({}) nie pasuje do jego rozmiaru {}
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami

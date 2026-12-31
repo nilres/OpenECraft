@@ -3059,3 +3059,8 @@ yellow	黄色
 {}{} has to be reworked: {}	{}{} 需要返工：{}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
+Connection sizes	连接尺寸
+Hose {}: fitting {} ({}) does not fit port {} ({})	软管 {}：接头 {}（{}）与端口 {}（{}）不匹配
+Hose {}: size {} does not fit port {} ({})	软管 {}：尺寸 {} 与端口 {}（{}）不匹配
+Hose {}: fitting {} ({}) does not fit its size {}	软管 {}：接头 {}（{}）与其尺寸 {} 不匹配
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔

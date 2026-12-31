@@ -1293,7 +1293,7 @@ fn a_function_of_a_part_gets_its_symbol_and_the_mark_of_the_default() {
     let prj = step(&p, &prj, "set_part_function", json!({ "part": "T.K", "function": 2, "symbol": "user:own_no" }), true, &[]);
     let prj = step(&p, &prj, "set_part_function", json!({ "part": "T.K", "function": 3, "symbol": "user:own_no", "default": true }), true, &[]);
     let list = |prj: &Project, part: &str| -> Vec<Value> { run(&mut with_project(prj.clone()), "list_part_functions", json!({ "part": part })).unwrap()["functions"].as_array().unwrap().clone() };
-    assert_eq!(list(&prj, "T.K")[2], json!({ "function": 3, "kind": "No", "pins": "23 24", "description": "", "symbol": "user:own_no", "default": true }));
+    assert_eq!(list(&prj, "T.K")[2], json!({ "function": 3, "kind": "No", "pins": "23 24", "description": "", "symbol": "user:own_no", "default": true, "sizes": "" }));
     assert_eq!(list(&prj, "T.K")[0]["default"], false);
 
     // The part is placed with it, its other functions with theirs.
@@ -1306,6 +1306,12 @@ fn a_function_of_a_part_gets_its_symbol_and_the_mark_of_the_default() {
     assert_eq!(open, json!([{ "template": 1, "kind": "Coil", "pins": "A1 A2" }, { "template": 2, "kind": "No", "pins": "13 14", "symbol": "user:own_no" }]));
     let contact = run(&mut s, "place_open_template", json!({ "tag": tag, "template": 2, "page": page, "x": 150, "y": 100 })).unwrap();
     assert_eq!(symbol(&s, &contact["id"]), ("user:own_no".to_string(), "13 14".to_string()));
+
+    // The sizes of the ports, taken away again with an empty text.
+    let sized = step(&p, &prj, "set_part_function", json!({ "part": "T.K", "function": 1, "sizes": " G1/4; G1/8 " }), true, &[]);
+    assert_eq!((&list(&sized, "T.K")[0]["sizes"], &list(&sized, "T.K")[1]["sizes"]), (&json!("G1/4; G1/8"), &json!("")));
+    let plain = step(&p, &sized, "set_part_function", json!({ "part": "T.K", "function": 1, "sizes": "" }), true, &[]);
+    assert_eq!(list(&plain, "T.K"), list(&prj, "T.K"));
 
     // A variant has functions of its own once one is changed; the base keeps its own.
     let own = step(&p, &prj, "set_part_function", json!({ "part": "T.K-V2", "function": 3, "symbol": "", "default": false }), true, &[]);

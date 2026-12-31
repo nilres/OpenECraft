@@ -3225,3 +3225,8 @@ yellow	amarelo
 {}{} has to be reworked: {}	{}{} precisa ser retrabalhado: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
+Connection sizes	Tamanhos de conexão
+Hose {}: fitting {} ({}) does not fit port {} ({})	Mangueira {}: o engate {} ({}) não serve na conexão {} ({})
+Hose {}: size {} does not fit port {} ({})	Mangueira {}: o tamanho {} não serve na conexão {} ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Mangueira {}: o engate {} ({}) não serve no seu tamanho {}
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Roscas ou diâmetros externos das conexões de um item de fluidos, por exemplo G1/4 ou 8 mm: um para todos os pontos de conexão, ou um para cada um na sua ordem, separados por ponto e vírgula

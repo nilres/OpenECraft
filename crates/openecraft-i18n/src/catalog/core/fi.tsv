@@ -5138,3 +5138,8 @@ yellow	keltainen
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
+Connection sizes	Liitäntäkoot
+Hose {}: fitting {} ({}) does not fit port {} ({})	Letku {}: liitin {} ({}) ei sovi porttiin {} ({})
+Hose {}: size {} does not fit port {} ({})	Letku {}: koko {} ei sovi porttiin {} ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Letku {}: liitin {} ({}) ei sovi sen kokoon {}
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Fluidiosan porttien kierteet tai ulkohalkaisijat, esim. G1/4 tai 8 mm: yksi kaikille liitäntäpisteille tai yksi kullekin niiden järjestyksessä, puolipistein erotettuina
