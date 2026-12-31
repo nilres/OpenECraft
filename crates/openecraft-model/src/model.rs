@@ -198,6 +198,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
+/// The enclosures can have dimensions on their faces ([`panel::Enclosure::face_dimensions`]) and the layout units it is shown
+/// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -4188,6 +4190,16 @@ pub struct CableDef {
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+    /// How far the shield is from the middle of the line.
+    #[serde(skip_serializing_if = "stored_default")]
+    pub shield_offset: P,
+    /// How far its texts are from their usual place at the end of the line.
+    #[serde(skip_serializing_if = "stored_default")]
+    pub text_offset: P,
+    /// Keys of the properties of the cable shown at the line, in order; without them its tag,
+    /// type and cores with cross-section ([`CableDef::shown_keys`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shown: Option<Vec<String>>,
 }
 
 device_ref::ref_pairs!(CableDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {
@@ -4268,11 +4280,57 @@ struct PointIds {
 /// How near to a wire a definition point lies on it, in millimetres.
 pub const ON_WIRE: f32 = 0.01;
 
+/// The properties a cable definition line shows as long as none are chosen for it.
+pub const CABLE_DEF_SHOWN: [&str; 3] = ["cable.tag", "cable.type", "cable.size"];
+
 impl CableDef {
     /// Sets the cable tag (see [`Wire::set_cable`]).
     pub fn set_cable(&mut self, tag: impl Into<String>) {
         self.cable = tag.into();
         self.cable_ref = Default::default();
+    }
+
+    /// The keys of the properties shown at the line, in order.
+    pub fn shown_keys(&self) -> Vec<&str> {
+        self.shown.as_ref().map_or_else(|| CABLE_DEF_SHOWN.to_vec(), |keys| keys.iter().map(String::as_str).collect())
+    }
+
+    /// Shows the properties `keys` at the line; the usual ones are kept as no choice.
+    pub fn show(&mut self, keys: Vec<String>) {
+        self.shown = Some(keys).filter(|keys| *keys != CABLE_DEF_SHOWN);
+    }
+
+    /// The middle of the shield drawn at the line.
+    pub fn shield_middle(&self) -> P {
+        (self.a + self.b) * 0.5 + self.shield_offset
+    }
+
+    /// The outline of the shield, an ellipse along the line; empty without one.
+    pub fn shield_outline(&self) -> Vec<P> {
+        let v = self.b - self.a;
+        let len = v.len();
+        if !self.shield || len < 0.1 {
+            return Vec::new();
+        }
+        let (u, c) = (v * (1.0 / len), self.shield_middle());
+        let n = p(-u.y, u.x);
+        (0..48)
+            .map(|i| {
+                let t = (i as f32 / 48.0) * std::f32::consts::TAU;
+                c + u * (t.cos() * len * 0.42) + n * (t.sin() * 1.6)
+            })
+            .collect()
+    }
+
+    /// Moves, turns or mirrors the line by `f`; what was moved by hand turns with it.
+    pub fn map(&mut self, f: impl Fn(P) -> P) {
+        for offset in [&mut self.text_offset, &mut self.shield_offset] {
+            let turned = f(self.a + *offset) - f(self.a);
+            if !turned.same(*offset) {
+                *offset = turned;
+            }
+        }
+        (self.a, self.b) = (f(self.a), f(self.b));
     }
 }
 

@@ -99,6 +99,7 @@ Compressors	Kompresszorok
 Condensate drain	Kondenzlevezető
 Connect to a parts server	Csatlakozás alkatrészszerverhez
 Connection splicer / line connector	Vezetékelosztó / -összekötő
+Connections of the EPLAN macro missing in its symbols: {}	Az EPLAN-makró szimbólumaiból hiányzó csatlakozások: {}
 Contact block	Érintkezőelem
 Contact insert	Érintkezőbetét
 Contactors	Mágneskapcsolók
@@ -527,6 +528,7 @@ Switch NO	Kapcsoló, záróérintkező
 Switching jumper	Kapcsolóhíd
 Switching lock	Kapcsolási retesz
 Swivel drives	Lengőhajtások
+Symbols of the EPLAN macro without connections that are not drawn: {}	Az EPLAN-makró csatlakozás nélküli, meg nem rajzolt szimbólumai: {}
 Symbols the macros only name are taken from the EPLAN master data of the server.	A makrók által csak megnevezett szimbólumokat a szerver EPLAN-törzsadataiból veszi.
 System monitoring	Rendszerfelügyelet
 Temperature sensors	Hőmérséklet-érzékelők
@@ -679,7 +681,6 @@ unchanged if empty	változatlan, ha üres
 unexpected answer: {}	váratlan válasz: {}
 you	Ön
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	Az EPLAN-makró {} csatlakozása hiányzik a szimbólumaiból
 {} files skipped	{} fájl kihagyva
 {} has no checksum in SHA256SUMS	A(z) {} fájlnak nincs ellenőrzőösszege az SHA256SUMS fájlban
 {} imported, {} merged	{} importálva, {} összevonva

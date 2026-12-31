@@ -431,6 +431,7 @@ Copy ({}) of the archive of {}	Копія ({}) архіву від {}
 Copy ({}) of the archive of {}: {}	Копія ({}) архіву від {}: {}
 Core {}	Жила {}
 Core {} occurs more than once on cable {}	Жила {} трапляється в кабелі {} більше одного разу
+Cores and cross-section	Жили та переріз
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Кут на сторінці {} не відповідає своїм проводам: потрібен один провід у кожному з його двох напрямків і жодної точки підключення там
@@ -963,6 +964,8 @@ In engineering	У проєктуванні
 In production	У виробництві
 In the ceiling, along the walls	У стелі, вздовж стін
 In the floor, along the walls	У підлозі, вздовж стін
+Inches, decimal	Дюйми, десяткові
+Inches, fractions	Дюйми, дроби
 Incoming supply	Ввід живлення
 Indicator lamp	Сигнальна лампа
 Indicator lamp HL (GB)	Сигнальна лампа HL (GB)
@@ -1067,6 +1070,7 @@ Kilovolt-ampere	Кіловольт-ампер
 Kilowatt	Кіловат
 Kilowatt-hour	Кіловат-година
 Kitchen	Кухня
+L = {}	L = {}
 LED	Світлодіод
 Labeling scheme (default: the scheme selected in the project)	Схема маркування (за замовчуванням: схема, вибрана в проєкті)
 Labeling scheme {} comes from standard {}, further down the list than {}	Схема маркування {} походить зі стандарту {}, нижче у списку, ніж {}
@@ -1225,6 +1229,7 @@ Meters, current transformers and drives in the main circuit	Вимірюваль
 Metric horsepower	Кінська сила (метрична)
 Milliampere	Міліампер
 Millibar	Мілібар
+Millimetres	Міліметри
 Millisecond	Мілісекунда
 Millivolt	Мілівольт
 Minimum	Мінімум
@@ -2560,6 +2565,7 @@ Twin ferrule {} mm² {}	Подвійний наконечник-гільза {} 
 Twin ferrules	Подвійні наконечники-гільзи
 Two connection points are named {}.	Дві точки підключення називаються {}.
 Two connection symbols on page {} lie on the same point	Два символи з'єднань на сторінці {} лежать в одній точці
+Two devices of this run would get the tag {}	Два пристрої цієї нумерації отримали б позначення {}
 Two pages would get the same name	Дві сторінки отримали б однакове ім'я
 Two points of an escape route lie on each other	Дві точки евакуаційного шляху збігаються
 Two-way switch (installation)	Прохідний вимикач (електроустановка)
@@ -2806,6 +2812,10 @@ starts with	починається з
 suction	всмоктування
 supply	живлення
 terminals {} – {}	клеми {} – {}
+the definition of the library symbol has other connection points	визначення бібліотечного символу має інші точки підключення
+the library symbol is not in the file	бібліотечного символу немає у файлі
+the macro names no library symbol for it	макрос не вказує для нього бібліотечного символу
+this version cannot read the object	ця версія не може прочитати об'єкт
 through cable passages into the neighbouring enclosure	через кабельні проходи в сусідній корпус
 turquoise	бірюзовий
 unlimited	необмежено
@@ -2978,6 +2988,7 @@ yellow	жовтий
 {} {}: bends closer than the bend radius ({} mm)	{} {}: згини менші за радіус згину ({} мм)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: опорні точки не залишають місця для згину з радіусом {} мм. Прокладається без опорних точок; розсуньте їх.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: з’єднано в однолінійній схемі, але не на схемі
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-трекер {}: його ланцюжки відрізняються напругою ({} В і {} В)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-трекер {}: ланцюжки дають {} А, більше за {} А, які він використовує (потужність обмежується)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-трекер {}: ланцюжки досягають струму короткого замикання {} А, більше за допустимі {} А

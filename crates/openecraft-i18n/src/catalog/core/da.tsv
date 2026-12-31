@@ -433,6 +433,7 @@ Copy ({}) of the archive of {}	Kopi ({}) af arkivet fra {}
 Copy ({}) of the archive of {}: {}	Kopi ({}) af arkivet fra {}: {}
 Core {}	Leder {}
 Core {} occurs more than once on cable {}	Leder {} forekommer mere end én gang i kabel {}
+Cores and cross-section	Ledere og tværsnit
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hjørnet på side {} passer ikke til sine ledere: det kræver en leder i hver af dets to retninger og intet tilslutningspunkt der
@@ -965,6 +966,8 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
 In the floor, along the walls	I gulvet, langs væggene
+Inches, decimal	Tommer, decimaler
+Inches, fractions	Tommer, brøker
 Incoming supply	Indgående forsyning
 Indicator lamp	Signallampe
 Indicator lamp HL (GB)	Signallampe HL (GB)
@@ -1069,6 +1072,7 @@ Kilovolt-ampere	Kilovoltampere
 Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatttime
 Kitchen	Køkken
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Mærkningsskema (standard: det skema, der er valgt i projektet)
 Labeling scheme {} comes from standard {}, further down the list than {}	Mærkningsskemaet {} kommer fra standarden {}, længere nede i listen end {}
@@ -1228,6 +1232,7 @@ Meters, current transformers and drives in the main circuit	Målere, strømtrans
 Metric horsepower	Hestekraft (metrisk)
 Milliampere	Milliampere
 Millibar	Millibar
+Millimetres	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
 Minimum	Minimum
@@ -2563,6 +2568,7 @@ Twin ferrule {} mm² {}	Dobbelt terminalrør {} mm² {}
 Twin ferrules	Dobbelte terminalrør
 Two connection points are named {}.	To tilslutningspunkter hedder {}.
 Two connection symbols on page {} lie on the same point	To forbindelsessymboler på side {} ligger i samme punkt
+Two devices of this run would get the tag {}	To enheder i denne nummerering ville få betegnelsen {}
 Two pages would get the same name	To sider ville få samme navn
 Two points of an escape route lie on each other	To punkter på en flugtvej ligger oven på hinanden
 Two-way switch (installation)	Korrespondanceafbryder (installation)
@@ -2809,6 +2815,10 @@ starts with	begynder med
 suction	suge
 supply	forsyning
 terminals {} – {}	klemmer {} – {}
+the definition of the library symbol has other connection points	definitionen af bibliotekssymbolet har andre tilslutningspunkter
+the library symbol is not in the file	bibliotekssymbolet findes ikke i filen
+the macro names no library symbol for it	makroen angiver intet bibliotekssymbol for det
+this version cannot read the object	denne version kan ikke læse objektet
 through cable passages into the neighbouring enclosure	gennem kabelgennemføringer ind i nabokapslingen
 turquoise	turkis
 unlimited	ubegrænset
@@ -2984,6 +2994,7 @@ yellow	gul
 {} {}: bends closer than the bend radius ({} mm)	{} {}: bøjninger tættere end bøjningsradius ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: dens støttepunkter giver ikke plads til at bøje med radius {} mm. Den føres uden sine støttepunkter; flyt dem længere fra hinanden.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: forbundet i enstregsdiagrammet, men ikke i diagrammet
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-tracker {}: dens strenge har forskellig spænding ({} V og {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-tracker {}: strengene leverer {} A, mere end de {} A, den bruger (effekten begrænses)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-tracker {}: strengene når en kortslutningsstrøm på {} A, mere end de {} A, den tåler

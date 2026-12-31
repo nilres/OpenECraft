@@ -67,6 +67,7 @@ CPU	CPU
 Cable	케이블
 Cable clamp rail	케이블 고정 레일
 Cable core	케이블 심선
+Cable definition	케이블 정의
 Cable duct	케이블 덕트
 Cable overview	케이블 개요
 Cable tag	케이블 태그
@@ -166,6 +167,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	DWG 도면
 DXF drawing	DXF 도면
 Dark	어둡게
+Data	데이터
 Data portal	데이터 포털
 Data type	데이터 유형
 Datasheet	데이터시트

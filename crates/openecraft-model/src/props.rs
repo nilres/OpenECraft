@@ -118,6 +118,15 @@ pub fn in_languages(prj: &Project, key: &str, text: String) -> String {
     if properties::valid_key(prj, key).is_some_and(|d| d.is_project_text()) { prj.languages.shown(&text) } else { text }
 }
 
+/// The property `key` of `object` as the pages show it, in the display languages.
+pub fn object_text(prj: &Project, object: &properties::Object, key: &str) -> String {
+    if properties::valid_key(prj, key).is_some_and(|d| d.is_part_text()) {
+        prj.languages.compose(&PropLanguages::Source, &|_| properties::display(prj, object, key))
+    } else {
+        in_languages(prj, key, properties::display(prj, object, key))
+    }
+}
+
 /// [`symbol_property_text`] with its parts and where their links lead.
 pub fn symbol_property_shown(prj: &Project, page_i: usize, symbol: &SymbolInst, key: &str) -> parts::Shown {
     use properties::ObjectClass::{Cable, Page, Project};
@@ -129,11 +138,7 @@ pub fn symbol_property_shown(prj: &Project, page_i: usize, symbol: &SymbolInst, 
         None => Some(properties::Object::Function(symbol.id)),
     };
     let Some(object) = object else { return parts::Shown::default() };
-    let text = if properties::valid_key(prj, key).is_some_and(|d| d.is_part_text()) {
-        prj.languages.compose(&PropLanguages::Source, &|_| properties::display(prj, &object, key))
-    } else {
-        in_languages(prj, key, properties::display(prj, &object, key))
-    };
+    let text = object_text(prj, &object, key);
     let parts = parts::of(prj, &object, key, &text);
     let targets = parts.as_ref().map(|r| parts::targets(prj, r)).unwrap_or_default();
     parts::Shown { text, parts, targets }

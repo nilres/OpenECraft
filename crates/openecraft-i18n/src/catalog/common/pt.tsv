@@ -69,6 +69,7 @@ CPU	CPU
 Cable	Cabo
 Cable clamp rail	Trilho de fixação de cabos
 Cable core	Veia do cabo
+Cable definition	Definição de cabo
 Cable duct	Canaleta
 Cable overview	Visão geral de cabos
 Cable tag	Identificador do cabo
@@ -172,6 +173,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	Desenho DWG
 DXF drawing	Desenho DXF
 Dark	Escuro
+Data	Dados
 Data portal	Portal de dados
 Data type	Tipo de dados
 Datasheet	Folha de dados

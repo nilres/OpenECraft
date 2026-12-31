@@ -318,6 +318,16 @@ impl Project {
         });
     }
 
+    /// Every cable definition line of the project, also on switched-off pages and switched off itself.
+    pub fn each_cable_def_mut(&mut self, f: &mut dyn FnMut(&mut CableDef)) {
+        self.whole_pages_mut_if(|pg| !pg.cable_defs.is_empty()).flat_map(|pg| &mut pg.cable_defs).for_each(&mut *f);
+        self.each_switched_off_mut(&mut |item| {
+            if let Item::CableDef(c) = item {
+                f(c);
+            }
+        });
+    }
+
     /// The project with the content of all options on its pages, to tell what something is still used by.
     /// Lost items are on a page of their own. The project itself when nothing is switched off.
     pub fn whole_project(&self) -> Cow<'_, Project> {

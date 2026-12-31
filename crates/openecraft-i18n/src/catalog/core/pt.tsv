@@ -433,6 +433,7 @@ Copy ({}) of the archive of {}	Cópia ({}) do arquivo de {}
 Copy ({}) of the archive of {}: {}	Cópia ({}) do arquivo de {}: {}
 Core {}	Veia {}
 Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}
+Cores and cross-section	Veias e seção
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	O canto na página {} não corresponde aos seus fios: precisa de um fio em cada uma das suas duas direções e nenhum ponto de conexão ali
@@ -965,6 +966,8 @@ In engineering	Em projeto
 In production	Em produção
 In the ceiling, along the walls	No teto, ao longo das paredes
 In the floor, along the walls	No piso, ao longo das paredes
+Inches, decimal	Polegadas, decimais
+Inches, fractions	Polegadas, frações
 Incoming supply	Alimentação de entrada
 Indicator lamp	Lâmpada de sinalização
 Indicator lamp HL (GB)	Sinaleiro HL (GB)
@@ -1069,6 +1072,7 @@ Kilovolt-ampere	Quilovolt-ampère
 Kilowatt	Quilowatt
 Kilowatt-hour	Quilowatt-hora
 Kitchen	Cozinha
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Esquema de etiquetagem (padrão: o esquema selecionado no projeto)
 Labeling scheme {} comes from standard {}, further down the list than {}	O esquema de etiquetagem {} vem da norma {}, mais abaixo na lista que {}
@@ -1228,6 +1232,7 @@ Meters, current transformers and drives in the main circuit	Medidores, transform
 Metric horsepower	Cavalo-vapor (métrico)
 Milliampere	Miliampère
 Millibar	Milibar
+Millimetres	Milímetros
 Millisecond	Milissegundo
 Millivolt	Milivolt
 Minimum	Mínimo
@@ -2568,6 +2573,7 @@ Twin ferrule {} mm² {}	Terminal tubular duplo {} mm² {}
 Twin ferrules	Terminais tubulares duplos
 Two connection points are named {}.	Dois pontos de conexão se chamam {}.
 Two connection symbols on page {} lie on the same point	Dois símbolos de conexão na página {} estão no mesmo ponto
+Two devices of this run would get the tag {}	Dois dispositivos desta numeração receberiam o identificador {}
 Two pages would get the same name	Duas páginas teriam o mesmo nome
 Two points of an escape route lie on each other	Dois pontos de uma rota de fuga estão um sobre o outro
 Two-way switch (installation)	Interruptor paralelo (instalação)
@@ -2814,6 +2820,10 @@ starts with	começa com
 suction	sucção
 supply	alimentação
 terminals {} – {}	bornes {} – {}
+the definition of the library symbol has other connection points	a definição do símbolo da biblioteca tem outros pontos de conexão
+the library symbol is not in the file	o símbolo da biblioteca não está no arquivo
+the macro names no library symbol for it	a macro não indica um símbolo de biblioteca para ele
+this version cannot read the object	esta versão não consegue ler o objeto
 through cable passages into the neighbouring enclosure	por passagens de cabos para o gabinete vizinho
 turquoise	turquesa
 unlimited	ilimitado
@@ -2989,6 +2999,7 @@ yellow	amarelo
 {} {}: bends closer than the bend radius ({} mm)	{} {}: curvas mais fechadas que o raio de curvatura ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: os seus pontos de passagem não deixam espaço para curvar com o seu raio de {} mm. É roteado sem os seus pontos de passagem; afaste-os mais.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: conectado no diagrama unifilar, mas não no esquema elétrico
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, rastreador MPP {}: as suas strings diferem na tensão ({} V e {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, rastreador MPP {}: as strings fornecem {} A, mais do que os {} A que ele usa (a potência é limitada)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, rastreador MPP {}: as strings atingem uma corrente de curto-circuito de {} A, mais do que os {} A que ele suporta
