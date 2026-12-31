@@ -11,6 +11,7 @@ use openecraft_core::symlib;
 pub(crate) use openecraft_panes::app::commands_ui::*;
 use super::plugins_ui::run_named;
 use serde_json::json;
+use std::sync::Arc;
 
 /// Changes the open project by `f` as one undo step named `command` ([`edit_copy`]) and gives what `f` gave. When `f`
 /// fails nothing changes and no step is made.

@@ -152,13 +152,14 @@ impl App {
                 }
                 let (folder, comment) = (self.vault.folder(), self.vault_ui.comment.clone());
                 let key = format!("vault_upload {folder} {what:?} {name}");
+                let (to, file, said) = (folder.clone(), name.clone(), comment.clone());
                 let upload = move |app: &mut App, ctx: &egui::Context| match app.vault_content(&what) {
                     Ok(data) => {
                         app.vault_ui.saving_rev = app.session.history.rev;
-                        if app.vault_ui.comment == comment {
+                        if app.vault_ui.comment == said {
                             app.vault_ui.comment.clear();
                         }
-                        app.vault.upload(&folder, &name, data, &comment, what == What::Project);
+                        app.vault.upload(&to, &file, data, &said, what == What::Project);
                     }
                     Err(e) => app.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
                 };

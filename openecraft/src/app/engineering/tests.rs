@@ -198,7 +198,9 @@ fn the_plc_overview_gives_back_its_clicks_and_writes_nothing_itself() {
     let mut st = EngineeringUi { card: card.clone(), ..Default::default() };
     let mut clicked = |text: &str| click(&ctx, text, |ui| plc_overview_pane(&mut session, &plugins, &mut st, &[], ui));
     assert_eq!(clicked(tr("Readdress card")).step, Some(Step::Readdress(card)));
-    assert!(clicked(tr("Export symbol table (CSV)…")).csv.is_some_and(|csv| csv.contains("Logical Address")));
+    assert!(clicked(tr("Export symbol table (CSV)…")).csv);
+    let an = openecraft_core::analysis::Analysis::build(&before);
+    assert!(openecraft_core::plc::symbol_table(&before, &an.netlist).contains("Logical Address"));
     assert!(clicked(tr("Import symbol table…")).import);
     assert_eq!(project(&session), before);
 }

@@ -147,6 +147,7 @@ use super::edit_step as step;
 use super::after_files::Need;
 use crate::session::{KeptRead, LastLook};
 use openecraft_core::error_kind::{kind_of, ErrorKind};
+use openecraft_core::analysis::Analysis;
 use openecraft_dxf::dxf_import;
 
 impl App {
@@ -1328,7 +1329,7 @@ impl App {
         if run {
             match self.export_form_args(&e, lang.as_deref(), &texts) {
                 Ok((name, args)) => {
-                    self.start_export(ctx, &e, lang.as_deref(), name, args);
+                    self.start_export(ctx, &e, lang.as_deref(), name, args, None);
                     return;
                 }
                 Err(err) => self.notify_error(ctx, err),
