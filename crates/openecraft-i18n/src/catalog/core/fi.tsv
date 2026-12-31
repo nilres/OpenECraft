@@ -5038,6 +5038,7 @@ yellow	keltainen
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: tämä on päätoiminnon ainoa sijoitus; siirrä rooli komennolla set_main_function tai poista laite komennolla delete_device
 {}: unknown, said by {}	{}: tuntematon, ilmoittaja {}
 {}: value {} of an input of its symbol: {}	{}: sen symbolin syötteen arvo {}: {}
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: jännitehäviö tarkistettu virralla {} A, joka on suurin virta kohteiden {} ja edeltävän suojalaitteen nimellisvirtojen mukaan
 {}: voltage drop not verified, length missing	{}: jännitehäviötä ei ole todennettu, pituus puuttuu
 {}: voltage drop not verified, voltage of the load {} missing	{}: jännitehäviötä ei ole todennettu, kuorman {} jännite puuttuu
 {}: voltage drop not verified, {} may be fed over it, the current is not known	{}: jännitehäviötä ei ole todennettu, kohdetta {} saatetaan syöttää sen kautta, virtaa ei tiedetä

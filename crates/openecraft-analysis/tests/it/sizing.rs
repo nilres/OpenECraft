@@ -439,8 +439,49 @@ fn a_protective_device_beside_the_load_of_a_cable_is_not_left_out() {
     let f3 = k.sym("cb1", 140.0, 100.0, "-F3", "");
     k.part("-F3", FnKind::Breaker1, "1 2", |p| p.current = "16 A".into());
     k.wire((e1, "1"), (f3, "1"));
+    // The most that flows over it is not too much: 1 A and the 16 A of -F3.
     let d = &drops(&k)[0];
-    assert_eq!((d.behind.as_deref(), d.verdict(5.0)), (Some("-F3"), Some(openecraft_core::issue::Verdict::NotVerified)), "{d:?}");
+    assert_eq!((d.current, d.at_most, d.behind.as_deref(), d.verdict(5.0)), (Some(17.0), true, None, Some(openecraft_core::issue::Verdict::Pass)), "{d:?}");
+    // Too much for a longer cable: whether it flows is not known, and only the heater fails nothing.
+    k.prj.cables[0].length = 1000.0;
+    let d = &drops(&k)[0];
+    assert_eq!((d.current, d.at_most, d.behind.as_deref(), d.verdict(5.0)), (Some(1.0), false, Some("-F3"), Some(openecraft_core::issue::Verdict::NotVerified)), "{d:?}");
+    // Nor is it known without the rated current of -F3.
+    k.prj.cables[0].length = 10.0;
+    k.prj.parts.last_mut().unwrap().current.clear();
+    assert_eq!(drops(&k)[0].behind.as_deref(), Some("-F3"));
+}
+
+#[test]
+fn the_protective_device_in_front_limits_what_those_behind_a_cable_draw() {
+    // -F1 (16 A) in front of a cable to two breakers of 16 A: not 32 A.
+    let (mut k, ends) = feeder(&["L1"]);
+    k.prj.cables[0].length = 10.0;
+    for (i, tag) in ["-F8", "-F9"].into_iter().enumerate() {
+        let f = k.sym("cb1", 60.0 + 60.0 * i as f32, 140.0, tag, "");
+        k.part(tag, FnKind::Breaker1, "1 2", |p| p.current = "16 A".into());
+        behind(&mut k, ends[0], f, "1");
+    }
+    let d = &drops_of(&k)[0];
+    assert_eq!((d.current, d.voltage.map(f32::round), d.verdict(5.0)), (Some(16.0), Some(231.0), Some(openecraft_core::issue::Verdict::Pass)), "{d:?}");
+    let said: Vec<String> = openecraft_analysis::checked_analysis(&k.prj).issues.iter().map(|i| i.message()).filter(|m| m.starts_with("-W1: voltage drop")).collect();
+    assert_eq!(said, ["-W1: voltage drop checked with 16.0 A, the most that flows by the rated currents of -F8 and of the protective device in front"]);
+}
+
+#[test]
+fn the_rated_voltage_set_for_a_device_is_that_of_the_load() {
+    // A PV string is at the voltage of its modules together, which no part states.
+    let mut k = Kit::new();
+    let g1 = k.sym("pv", 100.0, 40.0, "-G1", "");
+    let x1 = k.sym("term", 100.0, 120.0, "-X1", "1");
+    k.core((g1, "+"), (x1, ""), "-W1", "1");
+    k.cable("-W1", "1 2", "6 mm²", 30.0);
+    k.part("-G1", FnKind::PvGenerator, "+ -", |p| p.current = "13.9 A".into());
+    let missing = |k: &Kit| drops_of(k)[0].missing().iter().any(|t| t.text().contains("voltage of the load -G1 missing"));
+    assert!(missing(&k));
+    openecraft_core::properties::set(&mut k.prj, &openecraft_core::properties::Object::Device("-G1".into()), "device.rated_voltage", "293").unwrap();
+    let d = &drops_of(&k)[0];
+    assert!(!missing(&k) && d.voltage == Some(293.0) && d.drop.is_some(), "{d:?}");
 }
 
 /// A heater of `current` at 230 V.
@@ -678,7 +719,7 @@ fn every_walk_finds_the_same_behind_devices_fed_at_the_odd_and_at_the_even_side(
         (cables, thin, motors, faults, feeds, issues)
     };
     let odd = seen(false);
-    assert_eq!(odd.0, [("-W1".to_string(), Some(1.0), "-E1".to_string(), Some("-F2".to_string())), ("-W2".to_string(), Some(14.0), "-M1".to_string(), None)]);
+    assert_eq!(odd.0, [("-W1".to_string(), Some(19.0), "-E1, -F2".to_string(), None), ("-W2".to_string(), Some(14.0), "-M1".to_string(), None)]);
     assert_eq!((odd.2.len(), odd.3.len(), odd.4.len()), (1, 2, 2), "{odd:?}");
     assert_eq!(odd, seen(true));
     // The control voltage too.

@@ -30,6 +30,8 @@ pub(super) struct Draw<'a> {
     pub bound: bool,
     /// It may be the source of the cable, not a load.
     pub source: bool,
+    /// A protective device: the current is its rated one, the most the circuits behind it draw (IEC 60364-4-43, 433.1).
+    pub limit: bool,
     /// The cable that ends at it: the cable itself, or one behind a junction box.
     pub by: &'a str,
     /// The cores of the cable that lead to it.
@@ -66,6 +68,8 @@ enum End<'a> {
     /// The current goes on, at the connection points the walk takes next.
     Passed,
     Load(Draw<'a>),
+    /// A protective device with a rated current: what is behind it is not followed ([`Open::Behind`]).
+    Limit(Draw<'a>),
     /// Known to draw nothing over the cable.
     Nothing,
     Open(Open),
@@ -104,6 +108,8 @@ impl Idle {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub(super) struct Found<'a> {
     pub draws: Vec<Draw<'a>>,
+    /// The protective devices among those not judged ([`Open::Behind`]), with what they carry.
+    pub limits: Vec<Draw<'a>>,
     /// The devices that are not judged; without a name those without a designation.
     pub open: BTreeSet<(Open, &'a str)>,
     /// Loads on both sides, and the drawing does not tell which of them the cable feeds.
@@ -147,13 +153,39 @@ impl<'a> Found<'a> {
 
     /// What counts on one core.
     fn counted(&self, core: Core<'a>, value: impl Fn(&Draw<'a>, f32) -> f32) -> Vec<(&Draw<'a>, f32)> {
-        let on = |outlet: bool| self.draws.iter().filter(move |d| d.outlet == outlet && d.cores.contains(&core));
+        let on = |outlet: bool| self.draws.iter().filter(move |d| d.outlet == outlet && !d.limit && d.cores.contains(&core));
         let mut counted: Vec<(&Draw, f32)> = on(false).map(|d| (d, d.current)).collect();
         let fixed: f32 = counted.iter().map(|x| x.1).sum();
         let left = self.ahead.get(&core).map(|rated| (rated - fixed).max(0.0));
         let limited = |d: &Draw| left.map_or(d.current, |left| d.current.min(left));
         counted.extend(on(true).map(|d| (d, limited(d))).filter(|x| x.1 > 0.0).reduce(|a, b| if value(b.0, b.1) > value(a.0, a.1) { b } else { a }));
+        // The protective devices together carry no more than the one in front leaves, those that count most first.
+        let mut limits: Vec<&Draw> = self.draws.iter().filter(|d| d.limit && d.cores.contains(&core)).collect();
+        limits.sort_by(|a, b| value(b, 1.0).total_cmp(&value(a, 1.0)));
+        for d in limits {
+            let used: f32 = counted.iter().map(|x| x.1).sum();
+            let i = self.ahead.get(&core).map_or(d.current, |rated| d.current.min((rated - used).max(0.0)));
+            counted.extend((i > 0.0).then_some((d, i)));
+        }
         counted
+    }
+
+    /// The most that may flow: the loads of both sides (`against`: those of the other one), and every protective device
+    /// behind the cable with its rated current. None where something else behind it is not followed.
+    pub fn at_most(&self, against: &[Draw<'a>]) -> Option<Found<'a>> {
+        let limited = |tag: &str| self.limits.iter().any(|d| d.tag == tag);
+        if self.limits.is_empty() || self.open.iter().any(|o| o.0 == Open::Behind && !limited(o.1)) {
+            return None;
+        }
+        let mut draws = self.draws.clone();
+        add(&mut draws, against.to_vec());
+        // On the conductors of a load without another source it is the voltage of the load.
+        let volts = draws.iter().filter_map(|d| d.voltage).reduce(f32::min);
+        add(&mut draws, self.limits.iter().map(|d| Draw { voltage: d.voltage.or(volts), ..d.clone() }).collect());
+        let open = self.open.iter().filter(|o| o.0 != Open::Behind).copied().collect();
+        // Which device is in front is only taken from the designations where no potential tells it.
+        let ahead = if self.assumed { BTreeMap::new() } else { self.ahead.clone() };
+        Some(Found { draws, open, ahead, assumed: self.assumed, ..Default::default() })
     }
 
     /// The highest value of the draws of one core together.
@@ -206,6 +238,7 @@ impl<'a> Found<'a> {
         add(&mut self.elsewhere, other.elsewhere);
         self.ahead.extend(other.ahead);
         add(&mut self.draws, other.draws);
+        add(&mut self.limits, other.limits);
         add(&mut self.against, other.against);
     }
 }
@@ -820,6 +853,10 @@ impl<'a> Search<'a> {
                     out.open.extend(d.above.map(|why| (why, d.tag)));
                     out.take(self.with_onward(s, p, d, &from));
                 }
+                End::Limit(d) => {
+                    out.open.insert((Open::Behind, d.tag));
+                    add(&mut out.limits, vec![d]);
+                }
                 End::Open(why) => {
                     neutral |= neutral_pin(s, p.pin);
                     out.open.insert((if s.tag.is_empty() { Open::Unrated } else { why }, &s.tag));
@@ -1073,7 +1110,7 @@ impl<'a> Search<'a> {
                 return End::Nothing;
             }
             if protective {
-                return End::Open(Open::Behind);
+                return self.limit(s, p, by, from).map_or(End::Open(Open::Behind), End::Limit);
             }
             next.push(q);
             return End::Passed;
@@ -1182,7 +1219,15 @@ impl<'a> Search<'a> {
     }
 
     fn draw(&self, s: &'a SymbolInst, by: &'a str, from: &Start<'a, '_>, current: f32, bound: bool) -> Draw<'a> {
-        Draw { tag: &s.tag, kind: kind_of(self.prj, s).unwrap_or(FnKind::Generic), motor: None, current, voltage: None, above: None, outlet: false, bound, source: false, by, cores: BTreeSet::from([from.core]) }
+        Draw { tag: &s.tag, kind: kind_of(self.prj, s).unwrap_or(FnKind::Generic), motor: None, current, voltage: None, above: None, outlet: false, bound, source: false, limit: false, by, cores: BTreeSet::from([from.core]) }
+    }
+
+    /// The protective device of the symbol `s` with its rated current and the voltage at the point `p`.
+    fn limit(&self, s: &'a SymbolInst, p: PinRef, by: &'a str, from: &Start<'a, '_>) -> Option<Draw<'a>> {
+        let rated = rated_current(self.prj, &s.tag, Some(s)).filter(|_| !s.tag.is_empty())?;
+        let kind = kind_of(self.prj, s).unwrap_or(FnKind::Generic);
+        let across = self.sources().of_load(s, p.pin, kind, None, false).ok().map(|v| v.at);
+        Some(Draw { limit: true, voltage: across.or_else(|| self.sources().to_return(s.id, p.pin)), ..self.draw(s, by, from, rated, false) })
     }
 
     /// What the device of the symbol `s` draws over the core and the cable `by` the walk is on.
@@ -1226,7 +1271,7 @@ impl<'a> Search<'a> {
         // Of one voltage alone it is not told that it is the input: `24 V DC` with `Input: 100 - 240 V AC` beside it.
         let input_of = |p: &Part| p.tech_value("Input").and_then(Stated::parse).or_else(|| p.voltage.split_once(" / ").and_then(|(input, _)| Stated::parse(input)));
         let of_part = |p: &Part| if supply { input_of(p) } else { Stated::parse(&p.voltage) };
-        let stated = crate::ratings::coil_voltage(prj, &s.tag).filter(|_| coil).and_then(|v| Stated::parse(&v)).or_else(|| chosen.iter().filter(|p| !contacts || of_coil_alone(p)).find_map(|p| of_part(p)));
+        let stated = crate::ratings::coil_voltage(prj, &s.tag).filter(|_| coil).and_then(|v| Stated::parse(&v)).or_else(|| crate::ratings::own_voltage(prj, &s.tag).filter(|_| !contacts && !supply).map(Stated::One)).or_else(|| chosen.iter().filter(|p| !contacts || of_coil_alone(p)).find_map(|p| of_part(p)));
         let volts = self.sources().of_load(s, pin, kind, stated, three);
         // By the power set for the device; of a load that is a resistor or not known more closely also by that of its part.
         let by_power = own.power.is_some() || matches!(kind, FnKind::Heater | FnKind::Generic);

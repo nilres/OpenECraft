@@ -3167,6 +3167,7 @@ yellow	amarelo
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} tem {} mm de espessura, {} aceita no máximo {} mm
 {}: there is no letter-code class {}	{}: não existe a classe de código de letras {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: este é o único posicionamento da função principal; transfira o papel com set_main_function ou exclua o dispositivo com delete_device
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: queda de tensão verificada com {} A, a corrente máxima conforme as correntes nominais de {} e do dispositivo de proteção a montante
 {}: voltage drop {} V ({} %) above {} %	{}: queda de tensão {} V ({} %) acima de {} %
 {}: wire colour {} differs from the potential definition ({})	{}: a cor de fio {} difere da definição do potencial ({})
 {}: wire without core designation	{}: fio sem designação de veia
