@@ -360,7 +360,6 @@ Communication	Comunicazione
 Communication and data	Comunicazione e dati
 Communication module	Modulo di comunicazione
 Compact enclosure (wall-mounted)	Custodia compatta (montaggio a parete)
-Comparison schemes	Schemi di confronto
 Completed	Concluso
 Components must be UL listed or recognized (UL 508A, 29)	I componenti devono essere UL listed o recognized (UL 508A, 29)
 Compressed air	Aria compressa
@@ -700,7 +699,6 @@ Every page but the report pages; the report blocks stay to generate them again	T
 Excel workbook	Cartella di lavoro Excel
 Exhaust {} open to the atmosphere (no silencer)	Scarico {} aperto verso l'atmosfera (senza silenziatore)
 Explosion protection marking	Marcatura Ex
-Export profiles	Profili di esportazione
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Esporta la distinta base con i dati anagrafici degli articoli; importa numeri ERP, prezzi, giacenze e tempi di consegna
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Esporta i dispositivi e i collegamenti punto-punto per la progettazione PCB; importa le assegnazioni degli articoli e le descrizioni dei componenti
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Esporta i dispositivi e i potenziali come netlist KiCad per l'editor PCB; importa codici articolo e descrizioni da una netlist o da una distinta base KiCad (CSV)
@@ -957,7 +955,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Resistenza agli urti (IK)
-Import schemes	Schemi di importazione
 Imported A3 landscape, {} columns	Importato A3 orizzontale, {} colonne
 Imported A3 portrait, {} columns	Importato A3 verticale, {} colonne
 Imported A4 landscape, {} columns	Importato A4 orizzontale, {} colonne
@@ -1441,7 +1438,6 @@ Number of switch positions	Numero di posizioni di commutazione
 Number of symbols	Numero di simboli
 Number of undo steps	Numero di passi di annullamento
 Numbering schemes of the library items	Schemi di numerazione degli elementi di libreria
-Numbering schemes of the revision index	Schemi di numerazione dell'indice di revisione
 Numbers (1, 2, 3)	Numeri (1, 2, 3)
 OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Gli oggetti vengono copiati solo su una pagina di schema, panoramica o grafica; la pagina {} non è nessuna di queste
@@ -2449,7 +2445,6 @@ The revision is not in review	La revisione non è in riesame
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo stile di revisione scelto non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Il locale dell'affiancamento con le sue pompe: motori delle pompe alimentati tramite pressacavi nei tetti degli armadi, una pompa e un serbatoio a pavimento, valvole a sfera e un manometro a parete e le tubazioni DN25 del circuito dell'acqua instradate in 3D lungo un percorso tubazioni a parete.
 The scale must be greater than 0	La scala deve essere maggiore di 0
-The scheme needs a name	Lo schema richiede un nome
 The separator of join stays its first argument	Il separatore di join resta il suo primo argomento
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	La simulazione si è fermata a {} s nel passo {}: il circuito e il programma del PLC hanno troppo da calcolare. Attendere meno tempo o dare al PLC un ciclo più lungo
 The slanted walls of {} rooms: they got corners at right angles	Le pareti oblique di {} locali: hanno ricevuto angoli retti
@@ -3168,6 +3163,7 @@ yellow	giallo
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ha uno spessore di {} mm, {} accetta al massimo {} mm
 {}: there is no letter-code class {}	{}: non esiste la classe di codice letterale {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: questo è l'unico posizionamento della funzione principale; trasferire il ruolo con set_main_function o eliminare il dispositivo con delete_device
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: caduta di tensione verificata con {} A, la corrente massima secondo le correnti nominali di {} e del dispositivo di protezione a monte
 {}: voltage drop {} V ({} %) above {} %	{}: caduta di tensione {} V ({} %) superiore al {} %
 {}: wire colour {} differs from the potential definition ({})	{}: il colore del conduttore {} differisce dalla definizione del potenziale ({})
 {}: wire without core designation	{}: conduttore senza designazione dell'anima

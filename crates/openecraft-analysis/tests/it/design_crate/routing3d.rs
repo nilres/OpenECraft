@@ -922,3 +922,18 @@ fn a_frozen_cable_stays_in_a_duct_closed_later() {
     let thawed = Analysis::build(&prj);
     assert!(duct_contents(&prj, &thawed.routing).iter().all(|c| c.runs.iter().all(|r| r.duct != duct)));
 }
+
+#[test]
+fn wires_without_a_way_do_not_hold_up_the_check() {
+    let mut prj = openecraft_core::sample::example("industrial_main_distribution").unwrap();
+    // Without its busbars the devices are left with wires too stiff to turn from one to the next.
+    let busbars = 909;
+    let enclosure = prj.layout.enclosures.iter_mut().find(|e| e.items.iter().any(|i| i.id == busbars)).unwrap();
+    panel::remove_items(enclosure, &[busbars]);
+    let start = std::time::Instant::now();
+    let an = Analysis::build(&prj);
+    let time = start.elapsed();
+    assert_eq!((an.routing.items.len(), an.routing.items.iter().filter(|i| !i.routed()).count()), (139, 6));
+    let limit = openecraft_base::timing::limit(std::time::Duration::from_secs(60));
+    assert!(time < limit, "{time:?}");
+}

@@ -223,7 +223,7 @@ fn found_problems(prj: &Project) -> Vec<String> {
 
 /// A scheme of `kind` with these segments.
 fn scheme_of(kind: &str, keys: &[&str]) -> ItemScheme {
-    ItemScheme { kind: kind.into(), segments: keys.iter().map(|k| Segment { key: k.to_string(), ..Default::default() }).collect() }
+    ItemScheme { kind: kind.into(), segments: keys.iter().map(|k| Segment { key: k.to_string(), ..Default::default() }).collect(), ..Default::default() }
 }
 
 #[test]
@@ -328,4 +328,64 @@ fn a_derived_definition_leaves_the_number_to_its_base() {
     let mut prj = numbered_project();
     prj.property_db.functions[0].number = "1.10.10.10.2.990".into();
     assert_eq!(functions::derive(&prj, &prj.property_db.functions[0]).number, "");
+}
+
+#[test]
+fn a_move_in_the_tree_changes_one_sort_key_and_no_number() {
+    let mut prj = Project::default();
+    let before = shipped("symbol");
+    let by_number = move_in_tree(&mut prj, "symbol", "1.10", TreePlace::ByNumber).unwrap();
+    assert!(prj.numbering_schemes.is_empty(), "nothing was moved");
+    assert!(by_number.len() > 4 && by_number[0] == "1.10", "{by_number:?}");
+    // The first move gives every entry of the node a key, the next one only the entry moved.
+    let (last, first) = (by_number.last().unwrap().clone(), by_number[0].clone());
+    let order = move_in_tree(&mut prj, "symbol", &last, TreePlace::Before(&first)).unwrap();
+    assert_eq!(order[..2], [last.clone(), first.clone()]);
+    let keys = prj.numbering_schemes[0].order.clone();
+    assert_eq!(keys.len(), by_number.len());
+    let order = move_in_tree(&mut prj, "symbol", &by_number[3], TreePlace::After(&last)).unwrap();
+    assert_eq!(order[..3], [last.clone(), by_number[3].clone(), first.clone()]);
+    let changed: Vec<&String> = prj.numbering_schemes[0].order.iter().filter(|(n, k)| keys[*n] != **k).map(|(n, _)| n).collect();
+    assert_eq!(changed, [&by_number[3]], "nothing else is renumbered");
+    assert_eq!(move_in_tree(&mut prj, "symbol", &last, TreePlace::After(&last)).unwrap(), order, "beside itself it stays");
+    assert_eq!(move_in_tree(&mut prj, "symbol", &last, TreePlace::End).unwrap().last(), Some(&last));
+    // The segments stay the shipped ones, the numbers too.
+    assert!(prj.numbering_schemes[0].segments.is_empty() && !applying(&prj, "symbol").unwrap().segments.is_empty());
+    assert_eq!(shipped("symbol"), before);
+    assert!(problems(&schemes(&prj), &stored(&prj)).is_empty());
+    // Saved and read again it is the same order.
+    let text = serde_json::to_string(&prj.numbering_schemes).unwrap();
+    assert_eq!(serde_json::from_str::<Vec<ItemScheme>>(&text).unwrap(), prj.numbering_schemes);
+    assert_eq!(move_in_tree(&mut prj, "symbol", &last, TreePlace::ByNumber).unwrap(), by_number);
+    assert!(prj.numbering_schemes.is_empty(), "a scheme that says nothing is taken out");
+}
+
+/// The macro tree: categories and macros by the places their names give, also a macro with a number of its own.
+#[test]
+fn macros_and_their_categories_are_moved_by_sort_keys_of_the_library() {
+    let m = |category: &str, name: &str| Macro { name: name.into(), category: category.into(), ..Default::default() };
+    let macros = [m("Motors", "A"), Macro { number: "7.1".into(), ..m("Motors", "B") }, m("Motors", "C"), m("Lights", "L"), m("Lights", "K")];
+    let all: Vec<&Macro> = macros.iter().collect();
+    let mut order = BTreeMap::new();
+    assert_eq!(move_macro_in_tree(&all, &mut order, "Motors.C", TreePlace::Before("Motors.A")).unwrap(), ["Motors.C", "Motors.A", "Motors.B"]);
+    assert_eq!(move_macro_in_tree(&all, &mut order, "Motors", TreePlace::Before("Lights")).unwrap(), ["Motors", "Lights"]);
+    assert_eq!(order.len(), 5);
+    assert!(move_macro_in_tree(&all, &mut order, "Motors.A", TreePlace::After("Lights.L")).is_err(), "it keeps its category");
+    assert_eq!(move_macro_in_tree(&all, &mut order, "Motors.B", TreePlace::ByNumber).unwrap(), ["Motors.A", "Motors.B", "Motors.C"]);
+    assert_eq!(move_macro_in_tree(&all, &mut order, "Lights", TreePlace::ByNumber).unwrap(), ["Lights", "Motors"]);
+    assert!(order.is_empty());
+}
+
+#[test]
+fn an_entry_stays_in_its_node() {
+    let mut prj = Project::default();
+    let coil = crate::item_schemes::symbol_number("coil").unwrap().to_string();
+    let contact = crate::item_schemes::symbol_number("no").unwrap().to_string();
+    assert!(move_in_tree(&mut prj, "symbol", &coil, TreePlace::Before(&contact)).unwrap_err().contains(&contact));
+    assert!(move_in_tree(&mut prj, "symbol", "1.77", TreePlace::End).unwrap_err().contains("1.77"));
+    assert!(move_in_tree(&mut prj, "macro", "1.10", TreePlace::End).is_err());
+    assert!(prj.numbering_schemes.is_empty());
+    let order = move_in_tree(&mut prj, "symbol", &contact, TreePlace::End).unwrap();
+    assert_eq!(order.last(), Some(&contact));
+    assert_eq!(order.iter().filter(|n| **n == contact).count(), 1, "the symbols of the sets share the number");
 }

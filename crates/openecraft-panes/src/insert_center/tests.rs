@@ -145,7 +145,7 @@ fn a_number_is_one_word_of_the_search() {
     assert!(found.contains(&Entry::Symbol("nc".into())) && !found.contains(&Entry::Symbol("no".into())), "{found:?}");
     let mut lib = openecraft_core::macros::MacroLibrary::default();
     lib.macros.push(openecraft_core::macros::Macro { name: "M1".into(), category: "Motors".into(), ..Default::default() });
-    let tree = macro_tree(&all(&lib), &InsertCenter { query: "motors.m1".into(), ..Default::default() });
+    let tree = macro_tree(&all(&lib), &lib.order, &InsertCenter { query: "motors.m1".into(), ..Default::default() });
     assert_eq!(tree.count, 1);
 }
 
@@ -206,8 +206,8 @@ fn single_line_symbols_in_one_node() {
 fn macros_grouped_by_category() {
     use openecraft_core::macros::{Macro, MacroLibrary};
     let m = |name: &str, category: &str| Macro { name: name.into(), category: category.into(), ..Default::default() };
-    let lib = MacroLibrary { macros: vec![m("Fan", "Motors / Star-delta"), m("Pump", "Motors / Star-delta"), m("Feed", "Motors / Direct"), m("Loose", "")] };
-    let root = macro_tree(&all(&lib), &InsertCenter::default());
+    let lib = MacroLibrary { macros: vec![m("Fan", "Motors / Star-delta"), m("Pump", "Motors / Star-delta"), m("Feed", "Motors / Direct"), m("Loose", "")], ..Default::default() };
+    let root = macro_tree(&all(&lib), &lib.order, &InsertCenter::default());
     assert_eq!(root.count, 4);
     assert_eq!(root.items.iter().map(|(_, e)| e.clone()).collect::<Vec<_>>(), [Entry::Macro("Loose".into())]);
     let motors = &root.children[0];
@@ -215,7 +215,7 @@ fn macros_grouped_by_category() {
     let titles: Vec<&str> = motors.children.iter().map(|n| n.title.as_str()).collect();
     assert_eq!(titles, ["Direct", "Star-delta"]);
     assert_eq!(entries(&motors.children[1]), [Entry::Macro("Fan".into()), Entry::Macro("Pump".into())]);
-    let found = macro_tree(&all(&lib), &InsertCenter { query: "pump".into(), ..Default::default() });
+    let found = macro_tree(&all(&lib), &lib.order, &InsertCenter { query: "pump".into(), ..Default::default() });
     assert_eq!(entries(&found), [Entry::Macro("Pump".into())]);
     // One category of one subcategory: one node with both names.
     assert_eq!(found.children[0].title, "Motors / Star-delta");
@@ -226,8 +226,8 @@ fn macros_grouped_by_category() {
 fn flat_macro_categories_with_a_slash_stay_one_node() {
     use openecraft_core::macros::{Macro, MacroLibrary};
     let m = |name: &str, category: &str| Macro { name: name.into(), category: category.into(), ..Default::default() };
-    let lib = MacroLibrary { macros: vec![m("DI 16", "I/O modules"), m("DO 16", "I/O modules"), m("PSU", "AC/DC converters")] };
-    let root = macro_tree(&all(&lib), &InsertCenter::default());
+    let lib = MacroLibrary { macros: vec![m("DI 16", "I/O modules"), m("DO 16", "I/O modules"), m("PSU", "AC/DC converters")], ..Default::default() };
+    let root = macro_tree(&all(&lib), &lib.order, &InsertCenter::default());
     let titles: Vec<&str> = root.children.iter().map(|n| n.title.as_str()).collect();
     assert_eq!(titles, ["AC/DC converters", "I/O modules"]);
     assert_eq!(root.children[1].count, 2);
@@ -237,14 +237,14 @@ fn flat_macro_categories_with_a_slash_stay_one_node() {
 #[test]
 fn a_macro_is_shown_and_found_by_the_number_of_its_own() {
     use openecraft_core::macros::{Macro, MacroLibrary};
-    let mut lib = MacroLibrary { macros: vec![Macro { name: "Pump".into(), category: "Motors".into(), ..Default::default() }] };
+    let mut lib = MacroLibrary { macros: vec![Macro { name: "Pump".into(), category: "Motors".into(), ..Default::default() }], ..Default::default() };
     let mut cache = CatalogCache::default();
     let center = InsertCenter::default();
     let number = |root: &CatalogNode| (root.children[0].title.clone(), root.children[0].items[0].0.as_ref().unwrap().to_string());
-    assert_eq!(number(&cache.macros(&all(&lib), &center)), ("Motors".to_string(), "Motors.Pump".to_string()));
+    assert_eq!(number(&cache.macros(&all(&lib), &lib.order, &center)), ("Motors".to_string(), "Motors.Pump".to_string()));
     lib.macros[0].number = "7.10".into();
-    assert_eq!(number(&cache.macros(&all(&lib), &center)), ("Motors".to_string(), "7.10".to_string()));
-    let search = |query: &str| macro_tree(&all(&lib), &InsertCenter { query: query.into(), ..Default::default() }).count;
+    assert_eq!(number(&cache.macros(&all(&lib), &lib.order, &center)), ("Motors".to_string(), "7.10".to_string()));
+    let search = |query: &str| macro_tree(&all(&lib), &lib.order, &InsertCenter { query: query.into(), ..Default::default() }).count;
     assert_eq!((search("7.10"), search("7.20")), (1, 0));
 }
 
@@ -253,8 +253,8 @@ fn a_macro_is_shown_and_found_by_the_number_of_its_own() {
 fn macros_in_natural_order() {
     use openecraft_core::macros::{Macro, MacroLibrary};
     let m = |name: &str| Macro { name: name.into(), category: "Motors".into(), ..Default::default() };
-    let lib = MacroLibrary { macros: vec![m("Motor 10 kW"), m("Motor 2 kW"), m("Motor 2.2 kW")] };
-    let root = macro_tree(&all(&lib), &InsertCenter::default());
+    let lib = MacroLibrary { macros: vec![m("Motor 10 kW"), m("Motor 2 kW"), m("Motor 2.2 kW")], ..Default::default() };
+    let root = macro_tree(&all(&lib), &lib.order, &InsertCenter::default());
     assert_eq!(entries(&root), [Entry::Macro("Motor 2 kW".into()), Entry::Macro("Motor 2.2 kW".into()), Entry::Macro("Motor 10 kW".into())]);
 }
 
@@ -262,31 +262,35 @@ fn macros_in_natural_order() {
 #[test]
 fn unnamed_macros_stay_listed() {
     use openecraft_core::macros::{Macro, MacroLibrary};
-    let lib = MacroLibrary { macros: vec![Macro { name: "Fan".into(), category: "Motors".into(), ..Default::default() }, Macro { name: " ".into(), category: "EPLAN".into(), ..Default::default() }] };
-    let root = macro_tree(&all(&lib), &InsertCenter::default());
+    let lib = MacroLibrary { macros: vec![Macro { name: "Fan".into(), category: "Motors".into(), ..Default::default() }, Macro { name: " ".into(), category: "EPLAN".into(), ..Default::default() }], ..Default::default() };
+    let root = macro_tree(&all(&lib), &lib.order, &InsertCenter::default());
     assert_eq!(root.count, 2);
     assert!(root.items.iter().any(|(n, e)| n.is_none() && *e == Entry::Macro(" ".into())));
-    let found = macro_tree(&all(&lib), &InsertCenter { query: "Motors.Fan".into(), ..Default::default() });
+    let found = macro_tree(&all(&lib), &lib.order, &InsertCenter { query: "Motors.Fan".into(), ..Default::default() });
     assert_eq!(entries(&found), [Entry::Macro("Fan".into())], "found by its number");
 }
 
 #[test]
 fn macro_tree_is_cached_until_the_library_or_the_search_changes() {
     use openecraft_core::macros::{Macro, MacroLibrary};
-    let mut lib = MacroLibrary { macros: vec![Macro { name: "Fan".into(), category: "Motors".into(), ..Default::default() }] };
+    let mut lib = MacroLibrary { macros: vec![Macro { name: "Fan".into(), category: "Motors".into(), ..Default::default() }], ..Default::default() };
     let mut center = InsertCenter::default();
     let mut cache = CatalogCache::default();
-    let first = cache.macros(&all(&lib), &center);
-    assert!(Arc::ptr_eq(&first, &cache.macros(&all(&lib), &center)), "a frame without changes reuses the tree");
+    let first = cache.macros(&all(&lib), &lib.order, &center);
+    assert!(Arc::ptr_eq(&first, &cache.macros(&all(&lib), &lib.order, &center)), "a frame without changes reuses the tree");
+    lib.order.insert("Motors.Fan".into(), "V".into());
+    let moved = cache.macros(&all(&lib), &lib.order, &center);
+    assert!(!Arc::ptr_eq(&first, &moved), "a new order builds the tree again");
+    lib.order.clear();
     lib.macros[0].category = "Pumps".into();
-    let renamed = cache.macros(&all(&lib), &center);
+    let renamed = cache.macros(&all(&lib), &lib.order, &center);
     assert_eq!(renamed.children[0].title, "Pumps");
     lib.macros[0].value_sets.push(openecraft_core::macros::ValueSet { name: "Small".into(), ..Default::default() });
-    assert_eq!(entries(&cache.macros(&all(&lib), &center)).len(), 2);
+    assert_eq!(entries(&cache.macros(&all(&lib), &lib.order, &center)).len(), 2);
     lib.macros[0].value_sets[0].name = "Large".into();
-    assert!(entries(&cache.macros(&all(&lib), &center)).contains(&Entry::Preset("Fan".into(), "Large".into())));
+    assert!(entries(&cache.macros(&all(&lib), &lib.order, &center)).contains(&Entry::Preset("Fan".into(), "Large".into())));
     center.query = "nothing".into();
-    assert_eq!(cache.macros(&all(&lib), &center).count, 0);
+    assert_eq!(cache.macros(&all(&lib), &lib.order, &center).count, 0);
 }
 
 #[test]
@@ -296,14 +300,14 @@ fn the_presets_of_a_macro_are_listed_below_it() {
         let value_sets = presets.iter().map(|p| ValueSet { name: p.to_string(), ..Default::default() }).collect();
         Macro { name: name.into(), category: category.into(), value_sets, ..Default::default() }
     };
-    let lib = MacroLibrary { macros: vec![m("Socket", "Outlets", &["Triple", " ", "Double"]), m("Switch", "Outlets", &[]), m("Loose", "", &["Red"])] };
+    let lib = MacroLibrary { macros: vec![m("Socket", "Outlets", &["Triple", " ", "Double"]), m("Switch", "Outlets", &[]), m("Loose", "", &["Red"])], ..Default::default() };
     let find = |query: &str| {
-        let root = macro_tree(&all(&lib), &InsertCenter { query: query.into(), ..Default::default() });
+        let root = macro_tree(&all(&lib), &lib.order, &InsertCenter { query: query.into(), ..Default::default() });
         (root.count, entries(&root))
     };
     let (socket, switch) = (Entry::Macro("Socket".into()), Entry::Macro("Switch".into()));
     let preset = |name: &str| Entry::Preset("Socket".into(), name.into());
-    let root = macro_tree(&all(&lib), &InsertCenter::default());
+    let root = macro_tree(&all(&lib), &lib.order, &InsertCenter::default());
     assert_eq!((root.count, entries(&root.children[0])), (3, vec![socket.clone(), preset("Triple"), preset("Double"), switch]), "presets are not counted");
     assert_eq!(root.items.iter().map(|(_, e)| e.clone()).collect::<Vec<_>>(), [Entry::Macro("Loose".into()), Entry::Preset("Loose".into(), "Red".into())]);
     // Found by its preset the macro is there with that one, found by itself with all.
@@ -521,11 +525,11 @@ fn builtin_tree_has_the_paths_of_the_insert_center() {
     let center = InsertCenter::default();
     let heater = Entry::Symbol("heater".into());
     let all = symbol_tree(&Project::default(), &no_parts(), &center);
-    let builtin = builtin_symbol_tree(&center, &[], &Default::default());
+    let builtin = builtin_symbol_tree(&center, &[], &Default::default(), &Default::default());
     assert_eq!(path_of(&builtin, &heater), path_of(&all, &heater));
     assert!(path_of(&builtin, &heater).is_some_and(|p| p.iter().any(|s| s == "1.180.10")));
     let center = InsertCenter { query: "heating".into(), ..Default::default() };
-    let found: Vec<Entry> = builtin_symbol_tree(&center, &[], &Default::default()).iter().flat_map(entries).collect();
+    let found: Vec<Entry> = builtin_symbol_tree(&center, &[], &Default::default(), &Default::default()).iter().flat_map(entries).collect();
     assert!(found.contains(&heater) && found.iter().all(|e| matches!(e, Entry::Symbol(_))));
 }
 
@@ -536,11 +540,11 @@ fn the_copy_of_a_built_in_symbol_is_listed_beside_it() {
     copy.name = "Heater 1 kW".into();
     let key = copy.key.clone();
     prj.symbols.push(copy);
-    let tree = builtin_symbol_tree(&InsertCenter::default(), &prj.symbols, &Default::default());
+    let tree = builtin_symbol_tree(&InsertCenter::default(), &prj.symbols, &Default::default(), &Default::default());
     let heater = Entry::Symbol("heater".into());
     assert_eq!(path_of(&tree, &Entry::Symbol(key.clone())), path_of(&tree, &heater));
     let center = InsertCenter { query: "1 kW".into(), ..Default::default() };
-    let found: Vec<Entry> = builtin_symbol_tree(&center, &prj.symbols, &Default::default()).iter().flat_map(entries).collect();
+    let found: Vec<Entry> = builtin_symbol_tree(&center, &prj.symbols, &Default::default(), &Default::default()).iter().flat_map(entries).collect();
     assert!(found.contains(&Entry::Symbol(key)));
 }
 
@@ -587,4 +591,19 @@ fn the_choice_of_the_sections_is_stored_and_an_older_storage_shows_all() {
     let stored: InsertCenter = serde_json::from_str(&serde_json::to_string(&ic).unwrap()).unwrap();
     assert_eq!((stored.shows("macros"), stored.shows("symbols"), stored.recent_shown()), (false, true, 3));
     assert_eq!(InsertCenter { recent_shown: Some(0), ..Default::default() }.recent_shown(), 1);
+}
+
+#[test]
+fn the_symbol_tree_stands_in_the_order_of_the_project_and_a_move_builds_it_again() {
+    use openecraft_core::item_numbers::{move_in_tree, TreePlace};
+    let (db, center, mut cache) = (no_parts(), InsertCenter::default(), CatalogCache::default());
+    let mut prj = Project::default();
+    let first = cache.get(&prj, &db, &center);
+    let electrical = |nodes: &[CatalogNode]| nodes.iter().find_map(|set| set.children.iter().find(|n| n.prefix == "1").cloned()).unwrap();
+    let prefixes = |n: &CatalogNode| n.children.iter().map(|c| c.prefix.clone()).collect::<Vec<_>>();
+    let before = prefixes(&electrical(&first));
+    move_in_tree(&mut prj, "symbol", &before[2], TreePlace::Before(&before[0])).unwrap();
+    let after = cache.get(&prj, &db, &center);
+    assert_eq!(prefixes(&electrical(&after))[..3], [before[2].clone(), before[0].clone(), before[1].clone()]);
+    assert_eq!(after.iter().map(|n| n.count).sum::<usize>(), first.iter().map(|n| n.count).sum::<usize>());
 }

@@ -7,6 +7,7 @@ use super::*;
 use super::edit_copy;
 use crate::editor::{symbol_icon, PlacePayload};
 use crate::insert_center::{CatalogCache, CatalogNode, Entry, InsertCenter, RECENT, SECTIONS};
+use openecraft_canvas::{dropped, panel_ui::drop_line};
 use openecraft_core::item_number::ItemNumber;
 use openecraft_core::macro_class::MacroClassExt;
 use openecraft_core::macros::{self, Macro, MacroKind, MacroLibrary};
@@ -27,6 +28,67 @@ impl Entry {
     }
 }
 
+/// A part to be placed whose imported symbol lacks poles (`unplaced::lacks_poles`): the user says with which symbol.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PolesQuestion {
+    pub number: String,
+    /// The connection points the imported symbol lacks.
+    pub missing: Vec<String>,
+    /// Where the part was dropped; `None`: it is placed by the next click.
+    pub drop: Option<PolesDrop>,
+}
+
+/// The page (its id) and the place a part was dropped at, and whether it came into the parts database for it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PolesDrop {
+    pub page: u64,
+    pub at: openecraft_core::geom::P,
+    pub imported: bool,
+}
+
+/// The answer to a [`PolesQuestion`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PolesAnswer {
+    BuiltIn,
+    Imported,
+    Cancel,
+}
+
+/// Asks with which symbol the part is placed; the answer.
+pub fn ask_poles(ctx: &egui::Context, q: &PolesQuestion) -> Option<PolesAnswer> {
+    let mut answer = None;
+    egui::Modal::new(egui::Id::unique("part_without_poles")).show(ctx, |ui| {
+        ui.set_width(460.0);
+        ui.label(tr_fmt!("The imported symbol of {} lacks connection points of its poles: {}", q.number, q.missing.join(" ")));
+        ui.add_space(4.0);
+        ui.label(tr("The built-in symbol has all poles; the other connections of the part are placed as symbols of their own. The imported symbol is the drawing of the manufacturer without these poles."));
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            if ui.button(tr("Place the built-in symbol")).clicked() {
+                answer = Some(PolesAnswer::BuiltIn);
+            }
+            if ui.button(tr("Place the imported symbol")).clicked() {
+                answer = Some(PolesAnswer::Imported);
+            }
+            if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                answer = Some(PolesAnswer::Cancel);
+            }
+        });
+    });
+    answer
+}
+
+/// Where an entry of the symbol tree goes (`openecraft_core::item_numbers::TreePlace`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum TreeTo {
+    Before(String),
+    After(String),
+    ByNumber,
+}
+
+/// A node of the symbol or macro tree, or a macro, being dragged: the number it stands for.
+struct DraggedNode(String);
+
 /// What a row of the Insert center asks for.
 pub enum Pick {
     Insert(Entry),
@@ -35,6 +97,10 @@ pub enum Pick {
     MoveFavorite(String, Option<String>),
     /// A symbol of the project library and the one of its library to put it before (`None`: the end).
     MoveSymbol(String, Option<String>),
+    /// An entry of the tree of the shipped symbols by its number, and where among those of its node.
+    MoveInTree(String, TreeTo),
+    /// The same for the macro tree: a category by its path, a macro by the place its category and name give.
+    MoveMacro(String, TreeTo),
     Variant(String, String),
     Unplaced(openecraft_core::unplaced::Unplaced),
 }
@@ -217,19 +283,50 @@ impl Entries<'_> {
 
     /// A node of the symbol or macro tree (its id is its prefix): the nodes below it, then its
     /// entries with their item numbers; `path` holds the titles of the nodes above it.
-    fn catalog_node<'a>(&self, ui: &mut egui::Ui, node: &'a CatalogNode, path: &[&'a str], searching: bool, pick: &mut Option<Pick>) {
+    fn catalog_node<'a>(&self, ui: &mut egui::Ui, siblings: &'a [CatalogNode], index: usize, path: &[&'a str], macros: bool, pick: &mut Option<Pick>) {
+        let searching = !self.center.query.trim().is_empty();
+        let node = &siblings[index];
         let mut path = path.to_vec();
         path.push(&node.title);
-        egui::CollapsingHeader::new(format!("{} ({})", node.title, node.count))
+        let shown = egui::CollapsingHeader::new(format!("{} ({})", node.title, node.count))
             .id_salt(("ic_node", &node.prefix))
             .default_open(node.initially_open)
             .open(searching.then_some(true))
             .show(ui, |ui| {
-                for child in &node.children {
-                    self.catalog_node(ui, child, &path, searching, pick);
+                for child in 0..node.children.len() {
+                    self.catalog_node(ui, &node.children, child, &path, macros, pick);
                 }
                 self.numbered_rows(ui, &node.items, &path, pick);
             });
+        // The nodes of the numbers of the shipped symbols, not a library or a set; the macro categories while all are shown.
+        let movable = |n: &CatalogNode| if macros { !searching } else { n.is_symbol_group() };
+        let moved = |number: String, to: TreeTo| if macros { Pick::MoveMacro(number, to) } else { Pick::MoveInTree(number, to) };
+        if !movable(node) {
+            return;
+        }
+        let r = shown.header_response.interact(egui::Sense::click_and_drag());
+        r.dnd_set_drag_payload(DraggedNode(node.prefix.clone()));
+        let fits = |d: &DraggedNode| d.0 != node.prefix && siblings.iter().any(|n| n.prefix == d.0);
+        if r.dnd_hover_payload::<DraggedNode>().is_some_and(|d| fits(&d)) {
+            let after = drop_line(ui, r.rect);
+            if let Some(d) = dropped::<DraggedNode>(&r) {
+                let onto = node.prefix.clone();
+                *pick = Some(moved(d.0.clone(), if after { TreeTo::After(onto) } else { TreeTo::Before(onto) }));
+            }
+        }
+        let beside = |i: Option<usize>| i.and_then(|i| siblings.get(i)).filter(|n| movable(n)).map(|n| n.prefix.clone());
+        r.context_menu(|ui| self.tree_move_buttons(ui, &node.prefix, beside(index.checked_sub(1)), beside(Some(index + 1)), macros, pick));
+    }
+
+    /// Move up, Move down and Sort by number for the entry `number` of the symbol or macro tree between the entries shown `above` and `below`.
+    fn tree_move_buttons(&self, ui: &mut egui::Ui, number: &str, above: Option<String>, below: Option<String>, macros: bool, pick: &mut Option<Pick>) {
+        let ordered = if macros { !self.macro_lib.order.is_empty() } else { self.prj.library_numbering_scheme("symbol").is_some_and(|s| !s.order.is_empty()) };
+        for (title, to) in [(tr("Move up"), above.map(TreeTo::Before)), (tr("Move down"), below.map(TreeTo::After)), (tr("Sort by number"), ordered.then_some(TreeTo::ByNumber))] {
+            if ui.add_enabled(to.is_some(), egui::Button::new(title)).clicked() {
+                *pick = to.map(|to| if macros { Pick::MoveMacro(number.to_string(), to) } else { Pick::MoveInTree(number.to_string(), to) });
+                ui.close();
+            }
+        }
     }
 
     /// Entries of the tree with their item numbers, dim at the right; the tooltip of a number
@@ -322,6 +419,27 @@ impl Entries<'_> {
                         (lbl.on_hover_text(&full), star)
                     })
                     .inner;
+                if let (Entry::Symbol(onto), Some(_)) = (e, number) {
+                    let moved = |d: &PlacePayload| self.beside(d.symbol, onto, false).is_some() && (0..len).any(|i| entry(i).0.symbol_key(self.prj) == Some(d.symbol));
+                    if lbl.dnd_hover_payload::<PlacePayload>().is_some_and(|d| moved(&d)) {
+                        let after = drop_line(ui, lbl.rect);
+                        if let Some(d) = dropped::<PlacePayload>(&lbl) {
+                            *pick = self.beside(d.symbol, onto, after);
+                        }
+                    }
+                }
+                let macro_place = number.and_then(|_| self.macro_place(e));
+                if let Some(onto) = &macro_place {
+                    let r = lbl.interact(egui::Sense::click_and_drag());
+                    r.dnd_set_drag_payload(DraggedNode(onto.clone()));
+                    let fits = |d: &DraggedNode| d.0 != *onto && (0..len).any(|i| self.macro_place(entry(i).0).is_some_and(|n| n == d.0));
+                    if r.dnd_hover_payload::<DraggedNode>().is_some_and(|d| fits(&d)) {
+                        let after = drop_line(ui, r.rect);
+                        if let Some(d) = dropped::<DraggedNode>(&r) {
+                            *pick = Some(Pick::MoveMacro(d.0.clone(), if after { TreeTo::After(onto.clone()) } else { TreeTo::Before(onto.clone()) }));
+                        }
+                    }
+                }
                 if preview.clicked() || lbl.clicked() {
                     *pick = Some(Pick::Insert(e.clone()));
                 }
@@ -333,17 +451,50 @@ impl Entries<'_> {
                         *pick = Some(Pick::Favorite(e.clone()));
                         ui.close();
                     }
-                    self.symbol_move_buttons(ui, e, len, |i| entry(i).0, pick);
+                    if number.is_some() || matches!(e, Entry::Symbol(k) if k.starts_with(openecraft_core::symlib::PREFIX)) {
+                        self.symbol_move_buttons(ui, e, len, |i| entry(i).0, pick);
+                    }
                 });
             });
         });
     }
 
-    /// Move up and Move down in the context menu of `e`, a symbol of the project library: among the
-    /// `len` entries shown with it, all of its library.
+    /// The move of the shipped symbol `moved` beside `onto`, another one of its node with a number of its own.
+    fn beside(&self, moved: &str, onto: &str, after: bool) -> Option<Pick> {
+        let number = |key| openecraft_core::item_schemes::symbol_number(key).map(ToString::to_string);
+        let (moved, onto) = (number(moved)?, number(onto)?);
+        (moved != onto).then_some(Pick::MoveInTree(moved, if after { TreeTo::After(onto) } else { TreeTo::Before(onto) }))
+    }
+
+    /// The number the macro tree places the macro `e` by; none during a search, which leaves entries of its category out.
+    fn macro_place(&self, e: &Entry) -> Option<String> {
+        let Entry::Macro(name) = e else { return None };
+        let m = macros::find(self.prj, self.macro_lib, name).filter(|_| self.center.query.trim().is_empty())?;
+        openecraft_core::item_numbers::macro_number(&m.category, &m.name).map(|n| n.to_string())
+    }
+
+    /// Move up and Move down in the context menu of `e`, a macro, a symbol of the project library or a shipped one of the tree: among the
+    /// `len` entries shown with it, all of its library or node.
     fn symbol_move_buttons<'a>(&self, ui: &mut egui::Ui, e: &Entry, len: usize, entry: impl Fn(usize) -> &'a Entry, pick: &mut Option<Pick>) {
+        if let Some(own) = self.macro_place(e) {
+            let places: Vec<String> = (0..len).filter_map(|i| self.macro_place(entry(i))).collect();
+            if let Some(at) = places.iter().position(|p| *p == own) {
+                self.tree_move_buttons(ui, &own, at.checked_sub(1).map(|i| places[i].clone()), places.get(at + 1).cloned(), true, pick);
+            }
+        }
         let Entry::Symbol(key) = e else { return };
         if !key.starts_with(openecraft_core::symlib::PREFIX) {
+            let number = |i: usize| match entry(i) {
+                Entry::Symbol(k) => openecraft_core::item_schemes::symbol_number(k).map(ToString::to_string),
+                _ => None,
+            };
+            let mut numbers: Vec<String> = (0..len).filter_map(number).collect();
+            numbers.dedup();
+            let own = openecraft_core::item_schemes::symbol_number(key).map(ToString::to_string);
+            if let Some(at) = own.and_then(|own| numbers.iter().position(|n| *n == own)) {
+                let beside = |i: Option<usize>| i.and_then(|i| numbers.get(i)).cloned();
+                self.tree_move_buttons(ui, &numbers[at], beside(at.checked_sub(1)), beside(Some(at + 1)), false, pick);
+            }
             return;
         }
         let shown: Vec<&str> = (0..len)
@@ -494,20 +645,20 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
             if shows("symbols", groups.len()) {
                 empty = false;
                 egui::CollapsingHeader::new(RichText::new(tr("Symbols")).strong()).id_salt("ic_symbols").default_open(true).open(searching.then_some(true)).show(ui, |ui| {
-                    for node in groups.iter() {
-                        entries.catalog_node(ui, node, &[], searching, &mut pick);
+                    for i in 0..groups.len() {
+                        entries.catalog_node(ui, &groups, i, &[], false, &mut pick);
                     }
                 });
             }
         }
         // Macros of the project and of the macro library by their category paths.
-        let macros = st.catalog.macros(&macros::available(&session.prj, macro_lib), entries.center);
+        let macros = st.catalog.macros(&macros::available(&session.prj, macro_lib), &macro_lib.order, entries.center);
         let count = macros.count;
         if shows("macros", count) {
             empty = false;
             egui::CollapsingHeader::new(RichText::new(tr_fmt!("Macros ({})", count)).strong()).id_salt("ic_macros").open(searching.then_some(count > 0)).show(ui, |ui| {
-                for node in &macros.children {
-                    entries.catalog_node(ui, node, &[], searching, &mut pick);
+                for i in 0..macros.children.len() {
+                    entries.catalog_node(ui, &macros.children, i, &[], true, &mut pick);
                 }
                 entries.numbered_rows(ui, &macros.items, &[], &mut pick);
                 if count == 0 {

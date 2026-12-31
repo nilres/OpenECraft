@@ -260,3 +260,42 @@ fn the_part_editor_offers_the_built_in_symbols_and_those_of_the_project_by_kind(
     let of = |key: &str| offered.iter().find(|s| s.key == key).map(|s| (s.kind, s.points));
     assert_eq!((of("coil"), of("user:coil"), of("user:no")), (Some((FnKind::Coil, 2)), Some((FnKind::Coil, 2)), None));
 }
+
+/// A breaker whose imported symbol draws only its device connection, issue #2767.
+fn breaker_without_poles() -> crate::parts::Part {
+    let variant = serde_json::json!({
+        "function_type": 1, "variant_id": 0, "description": "", "warnings": [],
+        "symbol": { "key": "user:ema:T.Q:1:0", "name": "T.Q", "pins": [{ "label": "CT", "pos": { "x": 0, "y": 0 } }] }
+    });
+    let functions = vec![crate::parts::FunctionTemplate::new(FnKind::Breaker3, "1 3 5 2 4 6"), crate::parts::FunctionTemplate::new(FnKind::Generic, "CT")];
+    crate::parts::Part { number: "T.Q".into(), functions, eplan_variants: vec![variant.into()], ..Default::default() }
+}
+
+#[test]
+fn an_imported_symbol_without_the_poles_of_a_breaker_is_told() {
+    let mut part = breaker_without_poles();
+    let all = ["1", "3", "5", "2", "4", "6"].map(String::from).to_vec();
+    assert_eq!(lacks_poles(&part), Some(LacksPoles { missing: all.clone(), symbol: "cb3", pins: all }));
+    // Points without a designation may be the poles; another variant may draw them.
+    let with = |labels: &[&str]| {
+        let mut v = breaker_without_poles().eplan_variants[0].as_ref().clone();
+        v["symbol"]["pins"] = labels.iter().map(|l| serde_json::json!({ "label": l })).collect();
+        v
+    };
+    let poles = ["1", "2", "3", "4", "5", "6"];
+    part.eplan_variants = vec![with(&["CT", "", "", "", "", "", ""]).into()];
+    assert_eq!(lacks_poles(&part), None);
+    part.eplan_variants = vec![with(&["CT"]).into(), with(&poles).into()];
+    assert_eq!(lacks_poles(&part), None);
+    part.eplan_variants = vec![with(&poles[..4]).into()];
+    assert_eq!(lacks_poles(&part).unwrap().missing, ["5", "6"]);
+    // The coil of a contactor is no symbol without poles, and a chosen symbol is no question.
+    part.functions[0].kind = FnKind::MainContacts3;
+    assert_eq!(lacks_poles(&part), None);
+    let mut part = breaker_without_poles();
+    assert!(part.set_default_eplan_variant("user:ema:T.Q:1:0"));
+    assert_eq!(lacks_poles(&part), None);
+    let mut part = breaker_without_poles();
+    part.set_default_function(Some(0));
+    assert_eq!(lacks_poles(&part), None);
+}

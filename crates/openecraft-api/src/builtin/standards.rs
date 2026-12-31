@@ -149,7 +149,7 @@ fn kind_of(a: &Args, name: &str) -> Result<&'static str, String> {
 
 /// Whether the standard `standard` has the item `key` of `kind`, a symbol also as a shipped drawing.
 fn has(prj: &Project, kind: &str, key: &str, standard: &str) -> bool {
-    prj.shelf(standard).is_some_and(|s| s.has(kind, key)) || (kind == "symbol" && openecraft_core::symbols::drawing(standard, key).is_some())
+    prj.shelf(standard).is_some_and(|s| s.has(kind, key)) || (kind == "symbol" && (openecraft_core::symbols::drawing(standard, key).is_some() || openecraft_core::symlib::held(prj, standard, key).is_some()))
 }
 
 fn standard_of(text: &str) -> Result<String, String> {
@@ -622,6 +622,9 @@ fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(from) => standard_of(from)?,
         None => prj.resolve(kind, key).map(|r| r.standard.to_string()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No standard of the project has {} {}", kind, key)))?,
     };
+    // A symbol found by its item number goes along under its own key.
+    let own = openecraft_core::symlib::held(prj, &from, key).filter(|_| kind == "symbol").map(|u| u.key.clone());
+    let key = own.as_deref().unwrap_or(key);
     let mut item = prj.shelf(&from).map(|s| s.item(kind, key)).transpose()?.flatten().ok_or_else(|| match has(prj, kind, key, &from) {
         true => tr_fmt!("The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}", key, from, key),
         false => tr_fmt!("The standard {} has no {} {}", from, kind, key),

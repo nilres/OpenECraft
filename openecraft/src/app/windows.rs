@@ -63,21 +63,13 @@ impl App {
         if out.blocks {
             self.report_blocks_ui.open = true;
         }
-        if let Some(e) = out.failure {
-            self.notify_error(ctx, tr_fmt!("Export failed: {}", e));
-        }
-        if let Some((name, bytes)) = out.xlsx {
-            self.export_bytes(ctx, name, ("Excel", "xlsx"), &bytes);
-        }
-        if let Some((name, csv)) = out.csv {
-            self.export(ctx, name, ("CSV", "csv"), csv);
-        }
-        if let Some((kind, section, excel)) = out.later {
-            let key = format!("{} {} {section}", if excel { "xlsx" } else { "csv" }, kind.as_str());
+        if let Some((kind, section, excel)) = out.export {
+            let filter = if excel { ("Excel", "xlsx") } else { ("CSV", "csv") };
+            let key = format!("{} {} {section}", filter.1, kind.as_str());
             self.when_analysed(ctx, key, tables_to_export(kind, &section), move |app, ctx| {
-                let mut out = ReportsOut::default();
-                export_report(&mut app.session, &app.plugins, kind, &section, excel, &mut out);
-                app.reports_asked(ctx, out);
+                let title = report_title(&app.session, &app.plugins, kind);
+                let name = format!("{}.{}", title.replace(' ', "_").to_lowercase(), filter.1);
+                app.export_beside(ctx, name, filter, move |prj, an| report_file(prj, an, kind, &section, title, excel));
             });
         }
         if let Some(kind) = out.add_page {
@@ -913,6 +905,7 @@ impl App {
         self.save_macro_dialog(ctx);
         self.new_strip_dialog(ctx);
         self.macro_properties_dialog(ctx);
+        self.poles_dialog(ctx);
         self.save_template_window(ctx);
         self.plugins_windows(ctx);
         self.properties_float_window(ctx);
