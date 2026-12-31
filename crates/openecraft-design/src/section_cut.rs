@@ -6,7 +6,6 @@ use crate::geom::{on_segment_interior, P};
 use crate::model::{Page, Project, SymbolInst, Wire};
 use crate::ops::{self, Clip};
 use crate::symbols::Func;
-use crate::symlib::Symbols;
 use std::collections::{BTreeSet, HashSet};
 
 /// How far the interruption point of the side a connection point stays on is from it, in millimetres: the first with
@@ -67,10 +66,11 @@ fn point(prj: &mut Project, at: P, towards: P, label: &str) -> SymbolInst {
     SymbolInst { id: prj.new_id(), sym: "intr".into(), pos: at, rot, label: label.into(), pins: vec![String::new()], ..Default::default() }
 }
 
-/// Whether a wire from `at` to `far` connects `at` with nothing else of the items `side` of the page.
-fn is_clear(symbols: &Symbols, page: &Page, side: &BTreeSet<u64>, at: P, far: P) -> bool {
-    let meets = |q: P| !q.same(at) && (q.same(far) || on_segment_interior(q, at, far));
-    !ops::selection_points(symbols, page, side).into_iter().any(meets) && !page.wires.iter().any(|w| side.contains(&w.id) && w.contact_inside(far))
+/// Whether a wire from `at` to `far` connects `at` with nothing else of the items `side` of the page, whose connection
+/// points and wire ends are `points`.
+fn is_clear(page: &Page, side: &BTreeSet<u64>, points: &[P], at: P, far: P) -> bool {
+    let meets = |q: &P| !q.same(at) && (q.same(far) || on_segment_interior(*q, at, far));
+    !points.iter().any(meets) && !page.wires.iter().any(|w| side.contains(&w.id) && w.contact_inside(far))
 }
 
 /// Interrupts the connections between the items `sel` of page `page` and the others: the items that
@@ -95,9 +95,9 @@ pub fn interrupt(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, prefix: &s
         let far = {
             let pg = &prj.pages[page];
             let side: BTreeSet<u64> = pg.symbols.iter().map(|s| s.id).chain(pg.wires.iter().map(|w| w.id)).filter(|id| section.contains(id) == b.wire_stays).collect();
-            let symbols = prj.symbol_table();
+            let points = ops::selection_points(&prj.symbol_table(), pg, &side);
             let ends = DISTANCES.map(|d| b.at + b.out * d);
-            ends.into_iter().find(|&far| is_clear(&symbols, pg, &side, b.at, far)).unwrap_or(ends[ends.len() - 1])
+            ends.into_iter().find(|&far| is_clear(pg, &side, &points, b.at, far)).unwrap_or(ends[ends.len() - 1])
         };
         let on_wire = point(prj, b.at, b.out, &name);
         let on_stub = point(prj, far, b.out * -1.0, &name);
