@@ -967,7 +967,7 @@ fn the_label_beside_a_full_rail_stays_on_a_page_of_one_face() {
     let items = vec![item(3, ItemKind::Device, 180.0, 60.0, 100.0, 200.0), item(4, ItemKind::Rail, 210.0, 60.0, 35.0, 200.0)];
     prj.layout.enclosures.push(Enclosure { id: 2, width: 600.0, height: 800.0, items, ..Default::default() });
     let e = &prj.layout.enclosures[0];
-    let (t, label, size) = profile_label_place(e, &e.items[1], 1.0).expect("room beside the rail");
+    let (t, label, size) = profile_label_place(e, &e.items[1], 1.0, Default::default()).expect("room beside the rail");
     let m = e.face_offset(Face::Plate);
     let end = t + m.y + text_width(&label, size) / 2.0;
     assert!(end > 260.0 + m.y + 40.0, "the label reaches further than the margin: {end}");
@@ -975,6 +975,55 @@ fn the_label_beside_a_full_rail_stays_on_a_page_of_one_face() {
     let mut d = Rec::default();
     draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), &crate::frame::PlotFrame::default());
     assert!(d.styled.iter().any(|t| t.1 == label && t.2.angle == 90.0), "{:?}", d.styled);
+}
+
+#[test]
+fn a_mounting_page_shows_the_dimensions_of_the_layout_in_its_units() {
+    use crate::model::panel::DimensionEnd;
+    let mut prj = Project::default();
+    let rail = PanelItem { id: 3, kind: ItemKind::Rail, x: 60.0, y: 200.0, w: 400.0, h: 35.0, d: 7.5, ..Default::default() };
+    prj.layout.enclosures.push(Enclosure { id: 2, name: "+C1".into(), width: 600.0, height: 800.0, depth: 210.0, items: vec![rail], ..Default::default() });
+    let page = |prj: &Project| {
+        let mut d = Rec::default();
+        draw_mounting_page(&mut d, prj, 2, None, &crate::frame::PlotFrame::default());
+        d
+    };
+    let texts = |d: &Rec| d.texts.iter().map(|t| t.1.clone()).collect::<Vec<_>>();
+    let plain = page(&prj);
+    assert!(texts(&plain).iter().any(|t| t.contains("600 x 800 x 210 mm")), "{:?}", texts(&plain));
+
+    let end = |x, y| DimensionEnd { at: p(x, y), on: None };
+    let d = |id, face, a, b, offset| panel::LayoutDimension { id, face, kind: DimKind::Horizontal, a, b, offset };
+    prj.layout.enclosures[0].face_dimensions = vec![d(20, Face::Plate, end(60.0, 200.0), end(137.5, 200.0), 30.0), d(21, Face::Door, end(0.0, 0.0), end(254.0, 0.0), 300.0)];
+    prj.layout.units = LayoutUnits::FractionalInches;
+    let with = page(&prj);
+    let shown = texts(&with);
+    // The door has nothing but its dimension and shows for it; every size is in the units of the layout.
+    for text in ["3 1/16\"", "10\"", "23 5/8\"", "31 1/2\""] {
+        assert!(shown.iter().any(|t| t == text), "{text}: {shown:?}");
+    }
+    assert!(shown.iter().any(|t| t.contains("23 5/8\" x 31 1/2\" x 8 1/4\"")), "{shown:?}");
+    assert!(shown.iter().any(|t| t.contains("L = 15 3/4\"")) && !shown.iter().any(|t| t.contains(" mm")), "{shown:?}");
+    // The dimension far above the door stays on the sheet.
+    let ten = with.texts.iter().find(|t| t.1 == "10\"").unwrap();
+    assert!(crate::frame::PlotFrame::default().area().contains(ten.0), "{:?}", ten.0);
+    // Without dimensions the page is the one it was.
+    prj.layout.enclosures[0].face_dimensions.clear();
+    prj.layout.units = LayoutUnits::Millimetres;
+    assert!(page(&prj).texts == plain.texts);
+}
+
+#[test]
+fn the_text_of_a_mirrored_layout_dimension_stays_beside_its_line() {
+    let dm = Dimension { kind: DimKind::Vertical, a: p(10.0, 10.0), b: p(10.0, 90.0), offset: 20.0, text: "80".into(), ..Default::default() };
+    let anchor = |mirrored| {
+        let mut d = Rec::default();
+        draw_layout_dimension(&mut d, &dm, p(0.0, 0.0), 1.0, LayoutDimensionLook { size: 4.0, mirrored }, Ink::Line);
+        let (at, _, size, anchor) = d.texts[0].clone();
+        assert!(at.x > 30.0 && size == DIMENSION_TEXT * 4.0);
+        anchor
+    };
+    assert_ne!(anchor(false), anchor(true));
 }
 
 #[test]
@@ -3631,4 +3680,43 @@ fn a_contact_with_a_symbol_of_the_project_is_no_reserve_as_well() {
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:contact".into(), func: Func::Aux(ContactKind::No), pins: vec![Default::default(); 2], ..Default::default() });
     prj.pages[0].symbols[1].sym = "user:contact".into();
     assert_eq!(rows(&prj), expected);
+}
+
+#[test]
+fn a_moved_cable_definition_text_is_drawn_where_it_is_picked() {
+    let mut prj = Project::default();
+    prj.cables.push(Cable { id: 10, tag: "-W1".into(), cable_type: "NYM-J".into(), ..Default::default() });
+    let mut cd = CableDef { id: 20, a: p(40., 60.), b: p(80., 60.), cable: "-W1".into(), ..Default::default() };
+    let drawn = |cd: &CableDef| {
+        let mut draw = Rec::default();
+        draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+        (draw.line_positions.clone(), draw.texts.iter().map(|t| t.0).collect::<Vec<_>>(), cable_def_text_bounds(&prj, &prj.pages[0], cd))
+    };
+    let (line, texts, areas) = drawn(&cd);
+    cd.text_offset = p(-10., 12.);
+    let moved = drawn(&cd);
+    assert_eq!(moved.0, line);
+    for (now, was) in moved.1.iter().zip(&texts).chain(moved.2.iter().map(|r| &r.min).zip(areas.iter().map(|r| &r.min))) {
+        assert!((*now - *was).dist(p(-10., 12.)) < 0.001);
+    }
+    assert_eq!(moved.1.len(), 2);
+}
+
+#[test]
+fn a_moved_shield_is_drawn_and_found_at_its_place() {
+    let mut prj = Project::default();
+    prj.pages[0].cable_defs.push(CableDef { id: 20, a: p(40., 60.), b: p(80., 60.), shield: true, shield_offset: p(0., 30.), ..Default::default() });
+    let cd = &prj.pages[0].cable_defs[0];
+    let mut draw = Rec::default();
+    draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+    assert_eq!(draw.line_positions, [(p(40., 60.), p(80., 60.))], "the line stays");
+    let mut area = R::nothing();
+    cd.shield_outline().into_iter().for_each(|q| area.extend(q));
+    assert!(area.center().dist(p(60., 90.)) < 0.01 && (area.width() - 40. * 0.84).abs() < 0.01, "{area:?}");
+    assert!(CableDef { shield: false, ..cd.clone() }.shield_outline().is_empty());
+    let (moved, plain) = (crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0), {
+        prj.pages[0].cable_defs[0].shield_offset = P::default();
+        crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0)
+    });
+    assert_ne!(moved, plain, "the export shows the place too");
 }

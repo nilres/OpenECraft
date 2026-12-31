@@ -711,6 +711,7 @@ Copy ({}) of the archive of {}: {}	Kopie ({}) des Archivs vom {}: {}	Copie ({}) 
 Core {}	Ader {}	Âme {}	Núcleo {}
 Core {} occurs more than once on cable {}	Ader {} kommt am Kabel {} mehr als einmal vor	Le conducteur {} apparaît plus d'une fois sur le câble {}	El conductor {} aparece más de una vez en la manguera {}
 Cores against the cable part	Adern gegen den Kabelartikel	Conducteurs par rapport à l'article de câble	Conductores frente al artículo de cable
+Cores and cross-section	Adern und Querschnitt	Conducteurs et section	Conductores y sección
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Ecke auf Seite {} passt nicht zu ihren Verbindungslinien: sie braucht je eine Linie in ihren beiden Richtungen und keinen Anschlusspunkt dort	Le coin en page {} ne correspond pas à ses fils : il lui faut un fil dans chacune de ses deux directions et aucun point de connexion à cet endroit	La esquina en la página {} no se ajusta a sus cables: necesita un cable en cada una de sus dos direcciones y ningún punto de conexión allí
@@ -1389,6 +1390,8 @@ In production	In Fertigung	En production	En producción
 In the ceiling, along the walls	In der Decke, entlang der Wände	Dans le plafond, le long des murs	En el techo, a lo largo de las paredes
 In the floor, along the walls	Im Fußboden, entlang der Wände	Dans le sol, le long des murs	En el suelo, a lo largo de las paredes
 InA (A)	InA (A)	InA (A)	InA (A)
+Inches, decimal	Zoll, dezimal	Pouces, décimaux	Pulgadas, decimales
+Inches, fractions	Zoll, Brüche	Pouces, fractions	Pulgadas, fracciones
 Incoming	Einspeisung	Arrivée	Entrada
 Incoming supply	Einspeisung	Arrivée	Acometida
 Indicator lamp	Meldeleuchte	Voyant lumineux	Piloto luminoso
@@ -1528,6 +1531,7 @@ Kilovolt-ampere	Kilovoltampere	Kilovoltampère	Kilovoltiamperio
 Kilowatt	Kilowatt	Kilowatt	Kilovatio
 Kilowatt-hour	Kilowattstunde	Kilowattheure	Kilovatio-hora
 Kitchen	Küche	Cuisine	Cocina
+L = {}	L = {}	L = {}	L = {}
 L = {} mm	L = {} mm	L = {} mm	L = {} mm
 LED	LED	LED	LED
 Labeling scheme (default: the scheme selected in the project)	Beschriftungsschema (Standard: das im Projekt gewählte Schema)	Schéma de repérage (par défaut : le schéma choisi dans le projet)	Esquema de marcado (por defecto: el esquema elegido en el proyecto)
@@ -1731,6 +1735,7 @@ Meters, current transformers and drives in the main circuit	Messgeräte, Stromwa
 Metric horsepower	Pferdestärke (metrisch)	Cheval-vapeur (métrique)	Caballo de vapor (métrico)
 Milliampere	Milliampere	Milliampère	Miliamperio
 Millibar	Millibar	Millibar	Milibar
+Millimetres	Millimeter	Millimètres	Milímetros
 Millisecond	Millisekunde	Milliseconde	Milisegundo
 Millivolt	Millivolt	Millivolt	Milivoltio
 Minimum	Minimum	Minimum	Mínimo
@@ -3884,6 +3889,7 @@ Two connection points are named {}.	Zwei Anschlusspunkte heißen {}.	Deux points
 Two connection symbols on page {} lie on the same point	Zwei Verbindungssymbole auf Seite {} liegen auf demselben Punkt	Deux symboles de liaison en page {} se trouvent au même point	Dos símbolos de conexión en la página {} están en el mismo punto
 Two definition points on one connection give it different values, or a point plans a connection that is drawn by now, so its values are not read. Fix: delete one of the points, or give both the same values.	Zwei Definitionspunkte auf einer Verbindung geben ihr verschiedene Werte, oder ein Punkt plant eine Verbindung, die inzwischen gezeichnet ist, sodass seine Werte nicht gelesen werden. Behebung: Einen der Punkte löschen oder beiden dieselben Werte geben.	Deux points de définition d'une même liaison lui donnent des valeurs différentes, ou un point prévoit une liaison désormais dessinée et ses valeurs ne sont pas lues. Correction : supprimer l'un des points, ou leur donner les mêmes valeurs.	Dos puntos de definición de una conexión le dan valores distintos, o un punto planifica una conexión que ya está dibujada y sus valores no se leen. Corrección: borrar uno de los puntos, o dar a ambos los mismos valores.
 Two definitions of one potential can give its wires different values. Fix: delete one of the definitions in the Potentials pane, or give it another name.	Zwei Definitionen eines Potentials können seinen Verbindungen verschiedene Werte geben. Behebung: Eine der Definitionen im Bereich Potentiale löschen oder ihr einen anderen Namen geben.	Deux définitions d'un même potentiel peuvent donner à ses fils des valeurs différentes. Correction : supprimer l'une des définitions dans le volet Potentiels ou lui donner un autre nom.	Dos definiciones de un mismo potencial pueden dar a sus cables valores distintos. Corrección: eliminar una de las definiciones en el panel Potenciales o darle otro nombre.
+Two devices of this run would get the tag {}	Zwei Betriebsmittel dieses Laufs bekämen das Kennzeichen {}	Deux appareils de cette numérotation recevraient le repère {}	Dos dispositivos de esta numeración recibirían el identificador {}
 Two objects of the PLC hardware have the same name, address or slot, which the controller cannot tell apart. Fix: give one of them a free one.	Zwei Objekte der SPS-Hardware haben denselben Namen, dieselbe Adresse oder denselben Steckplatz, was die Steuerung nicht unterscheiden kann. Behebung: Einem davon einen freien Wert geben.	Deux objets du matériel d'automate ont le même nom, la même adresse ou le même emplacement, que l'automate ne peut pas distinguer. Correction : donner à l'un d'eux une valeur libre.	Dos objetos del hardware de PLC tienen el mismo nombre, dirección o ranura, que el controlador no puede distinguir. Corrección: dar a uno de ellos un valor libre.
 Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.	Zwei Seiten haben denselben Namen, daher kann ein Querverweis oder ein Unterbrechungspunkt, der eine Seite nennt, sie nicht unterscheiden. Behebung: Eine der Seiten umbenennen oder neu nummerieren.	Deux pages ont le même nom : un renvoi ou un point d'interruption qui nomme une page ne peut pas les distinguer. Correction : renommer ou renuméroter l'une des pages.	Dos páginas tienen el mismo nombre, así que una referencia cruzada o un punto de interrupción que nombra una página no puede distinguirlas. Corrección: cambiar el nombre o renumerar una de las páginas.
 Two pages would get the same name	Zwei Seiten bekämen denselben Namen	Deux pages auraient le même nom	Dos páginas tendrían el mismo nombre
@@ -4657,6 +4663,7 @@ yellow	gelb	jaune	amarillo
 {} {}: the stretch to its end goes a long way round: on the short one the bend at its control point has no room for the bend radius of {} mm. Move the control point or add one.	{} {}: Das Teilstück bis zum Ende macht einen Umweg: Auf dem kurzen Weg hat der Bogen an seinem Stützpunkt keinen Platz für den Biegeradius von {} mm. Verschieben Sie den Stützpunkt oder fügen Sie einen hinzu.	{} {} : le tronçon jusqu'à la fin fait un détour : sur le chemin court, la courbure à son point de passage n'a pas la place pour le rayon de courbure de {} mm. Déplacez le point de passage ou ajoutez-en un.	{} {}: el tramo hasta el final da un rodeo: en el camino corto, la curva de su punto de paso no tiene sitio para el radio de curvatura de {} mm. Mueva el punto de paso o añada uno.
 {} × RDF {} = {}	{} × RDF {} = {}	{} × RDF {} = {}	{} × RDF {} = {}
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: im Übersichtsschaltplan verbunden, aber nicht im Stromlaufplan	{} – {} : reliés dans le schéma unifilaire mais pas dans le schéma développé	{} – {}: conectados en el esquema unifilar pero no en el esquema desarrollado
+{}, L = {}	{}, L = {}	{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-Tracker {}: seine Strings unterscheiden sich in der Spannung ({} V und {} V)	{}, tracker MPP {} : ses chaînes diffèrent en tension ({} V et {} V)	{}, seguidor MPP {}: sus strings difieren en tensión ({} V y {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-Tracker {}: die Strings liefern {} A, mehr als die {} A, die er nutzt (die Leistung wird begrenzt)	{}, tracker MPP {} : les chaînes fournissent {} A, plus que les {} A qu'il utilise (la puissance est limitée)	{}, seguidor MPP {}: los strings entregan {} A, más que los {} A que usa (la potencia se limita)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-Tracker {}: die Strings erreichen einen Kurzschlussstrom von {} A, mehr als die {} A, die er verträgt	{}, tracker MPP {} : les chaînes atteignent un courant de court-circuit de {} A, plus que les {} A qu'il supporte	{}, seguidor MPP {}: los strings alcanzan una corriente de cortocircuito de {} A, más que los {} A que admite

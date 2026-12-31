@@ -439,6 +439,7 @@ Copy ({}) of the archive of {}	Kopia ({}) archiwum z {}
 Copy ({}) of the archive of {}: {}	Kopia ({}) archiwum z {}: {}
 Core {}	Żyła {}
 Core {} occurs more than once on cable {}	Żyła {} występuje w kablu {} więcej niż raz
+Cores and cross-section	Żyły i przekrój
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Narożnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w każdym ze swoich dwu kierunków i braku punktu przyłączenia w tym miejscu
@@ -974,6 +975,8 @@ In engineering	W opracowaniu
 In production	W produkcji
 In the ceiling, along the walls	W suficie, wzdłuż ścian
 In the floor, along the walls	W podłodze, wzdłuż ścian
+Inches, decimal	Cale, dziesiętnie
+Inches, fractions	Cale, ułamki
 Incoming supply	Zasilanie
 Indicator lamp	Lampka sygnalizacyjna
 Indicator lamp HL (GB)	Lampka sygnalizacyjna HL (GB)
@@ -1078,6 +1081,7 @@ Kilovolt-ampere	Kilowoltoamper
 Kilowatt	Kilowat
 Kilowatt-hour	Kilowatogodzina
 Kitchen	Kuchnia
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Schemat oznaczania (domyślnie: schemat wybrany w projekcie)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schemat oznaczania {} pochodzi z normy {}, niżej na liście niż {}
@@ -1236,6 +1240,7 @@ Meters, current transformers and drives in the main circuit	Mierniki, przekładn
 Metric horsepower	Koń mechaniczny (metryczny)
 Milliampere	Miliamper
 Millibar	Milibar
+Millimetres	Milimetry
 Millisecond	Milisekunda
 Millivolt	Miliwolt
 Minimum	Minimum
@@ -2581,6 +2586,7 @@ Twin ferrule {} mm² {}	Tulejka podwójna {} mm² {}
 Twin ferrules	Tulejki podwójne
 Two connection points are named {}.	Dwa punkty połączenia mają nazwę {}.
 Two connection symbols on page {} lie on the same point	Dwa symbole połączeń na stronie {} leżą w tym samym punkcie
+Two devices of this run would get the tag {}	Dwa urządzenia tej numeracji otrzymałyby oznaczenie {}
 Two pages would get the same name	Dwie strony miałyby tę samą nazwę
 Two points of an escape route lie on each other	Dwa punkty drogi ewakuacyjnej leżą na sobie
 Two-way switch (installation)	Łącznik schodowy (instalacyjny)
@@ -3005,6 +3011,7 @@ yellow	żółty
 {} {}: bends closer than the bend radius ({} mm)	{} {}: zagięcia ciaśniejsze niż promień gięcia ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: punkty pośrednie nie zostawiają miejsca na zgięcie z promieniem {} mm. Jest prowadzony bez punktów pośrednich; rozsuń je bardziej.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: połączone na schemacie jednokreskowym, ale nie na schemacie elektrycznym
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, tracker MPP {}: jego łańcuchy różnią się napięciem ({} V i {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, tracker MPP {}: łańcuchy dają {} A, więcej niż {} A, które wykorzystuje (moc jest ograniczona)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, tracker MPP {}: łańcuchy osiągają prąd zwarcia {} A, więcej niż {} A, które przyjmuje

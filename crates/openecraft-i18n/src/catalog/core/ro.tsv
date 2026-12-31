@@ -432,6 +432,7 @@ Copy ({}) of the archive of {}	Copie ({}) a arhivei din {}
 Copy ({}) of the archive of {}: {}	Copie ({}) a arhivei din {}: {}
 Core {}	Fir {}
 Core {} occurs more than once on cable {}	Firul {} apare de mai multe ori pe cablul {}
+Cores and cross-section	Fire și secțiune
 Cores used	Fire utilizate
 Cores × cross-section	Conductoare × secțiune
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Colțul de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în fiecare dintre cele două direcții și niciun punct de conexiune acolo
@@ -963,6 +964,8 @@ In engineering	În proiectare
 In production	În producție
 In the ceiling, along the walls	În tavan, de-a lungul pereților
 In the floor, along the walls	În pardoseală, de-a lungul pereților
+Inches, decimal	Inci, zecimali
+Inches, fractions	Inci, fracții
 Incoming supply	Alimentare
 Indicator lamp	Lampă de semnalizare
 Indicator lamp HL (GB)	Lampă de semnalizare HL (GB)
@@ -1067,6 +1070,7 @@ Kilovolt-ampere	Kilovoltamper
 Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatt-oră
 Kitchen	Bucătărie
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Schemă de marcare (implicit: schema selectată în proiect)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schema de marcare {} provine din standardul {}, mai jos în listă decât {}
@@ -1225,6 +1229,7 @@ Meters, current transformers and drives in the main circuit	Aparate de măsură,
 Metric horsepower	Cal-putere (metric)
 Milliampere	Miliamper
 Millibar	Milibar
+Millimetres	Milimetri
 Millisecond	Milisecundă
 Millivolt	Milivolt
 Minimum	Minim
@@ -2561,6 +2566,7 @@ Twin ferrule {} mm² {}	Manșon dublu {} mm² {}
 Twin ferrules	Manșoane duble
 Two connection points are named {}.	Două puncte de conexiune se numesc {}.
 Two connection symbols on page {} lie on the same point	Două simboluri de conexiune de pe pagina {} se află în același punct
+Two devices of this run would get the tag {}	Două dispozitive din această numerotare ar primi identificatorul {}
 Two pages would get the same name	Două pagini ar primi același nume
 Two points of an escape route lie on each other	Două puncte ale unei căi de evacuare se suprapun
 Two-way switch (installation)	Comutator cap-scară (instalații)
@@ -2983,6 +2989,7 @@ yellow	galben
 {} {}: bends closer than the bend radius ({} mm)	{} {}: curburi mai strânse decât raza de curbură ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: punctele sale de trecere nu lasă loc pentru curbare cu raza de {} mm. Este pozat fără punctele de trecere; depărtați-le.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: conectat în schema monofilară, dar nu și în schemă
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, urmăritor MPP {}: șirurile sale diferă ca tensiune ({} V și {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, urmăritor MPP {}: șirurile furnizează {} A, mai mult decât cei {} A pe care îi folosește (puterea este limitată)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, urmăritor MPP {}: șirurile ating un curent de scurtcircuit de {} A, mai mult decât cei {} A pe care îi suportă

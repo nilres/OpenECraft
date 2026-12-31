@@ -280,10 +280,10 @@ fn ducts_show_section_and_cut_length_on_the_mounting_page() {
     assert_eq!((mm_text(60.0), mm_text(37.5), mm_text(939.96)), ("60".into(), "37.5".into(), "940".into()));
     let horizontal = PanelItem { kind: ItemKind::Duct, w: 940.0, h: 60.0, d: 100.0, ..Default::default() };
     assert_eq!(horizontal.profile_section(), "60 × 100");
-    assert_eq!(horizontal.profile_label(), "60 × 100 mm, L = 940 mm");
+    assert_eq!(horizontal.profile_label(Default::default()), "60 × 100 mm, L = 940 mm");
     let mut vertical = horizontal.clone();
     vertical.rotate();
-    assert_eq!(vertical.profile_label(), horizontal.profile_label());
+    assert_eq!(vertical.profile_label(Default::default()), horizontal.profile_label(Default::default()));
 
     let prj = demo_project();
     let page = prj.pages.iter().position(|pg| matches!(pg.kind, openecraft_core::model::PageKind::Mounting(_))).unwrap();
@@ -291,11 +291,11 @@ fn ducts_show_section_and_cut_length_on_the_mounting_page() {
     let ducts: Vec<&PanelItem> = prj.layout.enclosures[0].items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).collect();
     assert!(ducts.iter().any(|d| !d.horizontal()) && ducts.iter().any(|d| d.horizontal()));
     for d in ducts {
-        assert!(svg.contains(&d.profile_label()), "{}", d.profile_label());
+        assert!(svg.contains(&d.profile_label(Default::default())), "{}", d.profile_label(Default::default()));
     }
     // Rails show theirs beside the devices on them.
     for r in prj.layout.enclosures[0].items.iter().filter(|i| i.kind == ItemKind::Rail) {
-        assert!(svg.contains(&format!("L = {} mm", mm_text(r.length()))), "{}", r.profile_label());
+        assert!(svg.contains(&format!("L = {} mm", mm_text(r.length()))), "{}", r.profile_label(Default::default()));
     }
 }
 

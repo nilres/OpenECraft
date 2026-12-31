@@ -234,6 +234,30 @@ los muestran.
   `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
+## Cotas y unidades
+
+*Espacio de montaje › Cota* dibuja cotas en la cara mostrada en la vista frontal, en la
+placa de montaje, las puertas, las paredes y los planos de montaje: **Horizontal**,
+**Vertical** o **Alineada**. Haga clic en los dos puntos y luego donde va la línea. Un
+extremo se ajusta a las esquinas, los bordes y el centro de los elementos, a sus taladros y
+puntos de montaje, a la superficie de montaje y a las esquinas del armario, y en otro lugar
+a la cuadrícula. Un extremo en un punto de un elemento o de la superficie de montaje lo
+sigue cuando se mueve o cambia de tamaño; cuando el elemento se elimina, el extremo se queda
+donde estaba.
+
+Un clic selecciona una cota. Arrastre sus extremos o su línea, cambie su dirección y la
+distancia de su línea en las propiedades, o elimínela con *Supr*. Las cotas están también en
+las páginas de distribución de montaje, con todo lo que se exporta o imprime de ellas.
+
+*Unidades del montaje* en las propiedades de un armario o de una sala elige milímetros,
+pulgadas decimales (`23.62 in`) o pulgadas con fracciones hasta 1/16 (`23 5/8"`) para todo
+el montaje: sus cotas, *Medir* en el plano de situación, los tamaños y coordenadas mostrados
+en las vistas 2D y los tamaños de las páginas de distribución de montaje. Los campos para
+introducir tamaños y la vista 3D siguen en mm, la unidad en que se guarda.
+
+Comandos: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
+`list_panel_dimensions` y `set_layout_units`.
+
 ## Comprobaciones de colisión y de límites
 
 Solapamientos, fuera de la placa, demasiado profundo para la envolvente incluida una

@@ -12,6 +12,7 @@ use openecraft_core::geom::{p, P, GRID};
 use openecraft_core::model::*;
 use openecraft_core::ops::{self, PlaceCtx};
 use openecraft_core::panel::{self, PanelItem};
+use openecraft_core::properties::ObjectClass;
 use openecraft_core::parts;
 use openecraft_core::settings;
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
@@ -63,8 +64,8 @@ pub const EPLAN_REFRESH: Param = optional("refresh", Kind::Bool, tr_const!("With
 mod texts;
 use texts::{copy_text_settings, format_text, list_text_fields, move_text, reset_text};
 
-const TEXT_OWNER: Param = param("id", Kind::Int, tr_const!("Id of the symbol or wire the text belongs to"));
-const TEXT_FIELD: Param = param("field", Kind::Str, tr_const!("Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core or cable"));
+const TEXT_OWNER: Param = param("id", Kind::Int, tr_const!("Id of the symbol, wire or cable definition line the text belongs to"));
+const TEXT_FIELD: Param = param("field", Kind::Str, tr_const!("Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition"));
 
 pub struct Drawing;
 
@@ -954,13 +955,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_text_fields",
-        help: tr_const!("Lists the texts of the symbols and wires of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings"),
-        params: &[PAGE, optional("id", Kind::Int, tr_const!("Only the texts of this symbol or wire"))],
+        help: tr_const!("Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings"),
+        params: &[PAGE, optional("id", Kind::Int, tr_const!("Only the texts of this symbol, wire or cable definition line"))],
         run: |c, a| list_text_fields(c.project(), a),
     },
     CtxSpec {
         name: "move_text",
-        help: tr_const!("Moves a text of a symbol or wire by an offset in mm, as dragging it in text mode does"),
+        help: tr_const!("Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does"),
         params: &[PAGE, TEXT_OWNER, TEXT_FIELD, optional("dx", Kind::Num, tr_const!("Offset to the right in mm")), optional("dy", Kind::Num, tr_const!("Offset downwards in mm"))],
         run: |c, a| on_its_page!(c, a, move_text),
     },
@@ -983,7 +984,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "reset_text",
-        help: tr_const!("Takes a text of a symbol or wire back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol"),
+        help: tr_const!("Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol"),
         params: &[PAGE, TEXT_OWNER, optional("field", Kind::Str, tr_const!("Text field as list_text_fields names it; without it the places of the tag, label and cross reference of the symbol"))],
         run: |c, a| on_its_page!(c, a, reset_text),
     },
@@ -1014,6 +1015,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("cable", Kind::Str, tr_const!("Cable tag, e.g. -W1")),
         ],
         run: |c, a| c.edit(|p| add_cable_definition(p, a)),
+    },
+    CtxSpec {
+        name: "update_cable_definition",
+        help: tr_const!("Changes a cable definition line: its ends (the wires it crosses then take free cores as when it is drawn, those it no longer crosses keep theirs) and the properties of the cable shown at it"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Cable definition id")),
+            optional("points", Kind::Points, tr_const!("Start and end point of the line")),
+            optional("shown", Kind::List, tr_const!("Keys of the properties of the cable and its part shown at the line, in order; as a rule cable.tag, cable.type and cable.size, an empty list shows none")),
+            optional("shield", Kind::Bool, tr_const!("Draw the shield of the cable at the line")),
+            optional("shield_dx", Kind::Num, tr_const!("How far right of the middle of the line the shield is drawn, in mm")),
+            optional("shield_dy", Kind::Num, tr_const!("How far below the middle of the line the shield is drawn, in mm")),
+        ],
+        run: |c, a| c.edit(|p| update_cable_definition(p, a)),
     },
     CtxSpec {
         name: "add_connection_definition",
@@ -3537,8 +3552,8 @@ fn align_core_labels(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({"applied":applied, "preview":core_label_json(&preview)}))
 }
 
-fn cable_definition_input(prj: &Project, a: &Args) -> Result<(usize, P, P), String> {
-    let i = page_index(prj, a.req("page"))?;
+/// The ends of a cable definition line on page `i`, which must cross a wire.
+fn cable_line(prj: &Project, i: usize, a: &Args) -> Result<(P, P), String> {
     let pts = raw_points(a, "points");
     let [[x0, y0], [x1, y1]] = pts.as_slice() else {
         return Err(tr("A cable definition needs a start and an end point").to_string());
@@ -3550,6 +3565,12 @@ fn cable_definition_input(prj: &Project, a: &Args) -> Result<(usize, P, P), Stri
     if cabledef::crossed_wires(&prj.pages[i], from, to).is_empty() {
         return Err(tr("The cable definition line crosses no wire").to_string());
     }
+    Ok((from, to))
+}
+
+fn cable_definition_input(prj: &Project, a: &Args) -> Result<(usize, P, P), String> {
+    let i = page_index(prj, a.req("page"))?;
+    let (from, to) = cable_line(prj, i, a)?;
     let cable = a.str("cable").unwrap_or_default();
     if !cable.is_empty() && prj.cable(cable).is_none() {
         if let Some(problem) = openecraft_core::ops::new_cable_problem(prj, cable) {
@@ -3590,6 +3611,37 @@ fn add_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let cores: Vec<Value> = shown.iter().filter(|w| w.0 == i).map(|w| json!({ "wire": w.1, "core": w.2 })).collect();
     let assignment = cabledef::plan(prj, i, def.a, def.b, &def.cable);
     Ok(json!({ "id": id, "cable": def.cable, "cores": cores, "assignment": assignment_json(&assignment) }))
+}
+
+fn update_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    let at = prj.pages[i].cable_defs.iter().position(|c| c.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable definition {}", id)))?;
+    let mut def = prj.pages[i].cable_defs[at].clone();
+    if a.0.contains_key("points") {
+        (def.a, def.b) = cable_line(prj, i, a)?;
+    }
+    if let Some(shown) = a.value("shown").and_then(Value::as_array) {
+        let mut keys = Vec::new();
+        for key in shown {
+            let key = key.as_str().unwrap_or_default();
+            let known = openecraft_core::properties::valid_key(prj, key).is_some_and(|d| matches!(d.class, ObjectClass::Cable | ObjectClass::Part) || d.kinds.contains(&ObjectClass::Cable));
+            if !known {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown property: {}", key)));
+            }
+            keys.push(key.to_string());
+        }
+        def.show(keys);
+    }
+    def.shield = a.value("shield").and_then(Value::as_bool).unwrap_or(def.shield);
+    def.shield_offset = p(num(a, "shield_dx").map_or(def.shield_offset.x, |x| x as f32), num(a, "shield_dy").map_or(def.shield_offset.y, |y| y as f32));
+    let longer = (def.a, def.b) != (prj.pages[i].cable_defs[at].a, prj.pages[i].cable_defs[at].b);
+    prj.pages[i].cable_defs[at] = def.clone();
+    if longer {
+        cabledef::apply(prj, i, id);
+    }
+    let text: Vec<String> = cabledef::label(prj, &prj.pages[i], &def).into_iter().map(|l| l.text).collect();
+    Ok(json!({ "id": id, "cable": def.cable, "points": [xy(def.a), xy(def.b)], "shield": def.shield, "shield_offset": xy(def.shield_offset), "shown": def.shown_keys(), "text": text, "assignment": assignment_json(&cabledef::plan(prj, i, def.a, def.b, &def.cable)) }))
 }
 
 fn add_connection_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {

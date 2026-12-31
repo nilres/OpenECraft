@@ -69,6 +69,7 @@ CPU	CPU
 Cable	Кабель
 Cable clamp rail	Шина кріплення кабелів
 Cable core	Жила кабелю
+Cable definition	Визначення кабелю
 Cable duct	Кабельний канал
 Cable overview	Огляд кабелів
 Cable tag	Позначення кабелю
@@ -172,6 +173,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	Креслення DWG
 DXF drawing	Креслення DXF
 Dark	Темна
+Data	Дані
 Data portal	Портал даних
 Data type	Тип даних
 Datasheet	Технічний паспорт

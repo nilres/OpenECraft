@@ -526,8 +526,7 @@ fn map_items(page: &mut Page, sel: &BTreeSet<u64>, f: impl Fn(P) -> P) {
         c.pos = f(c.pos);
     }
     for c in page.cable_defs.iter_mut().filter(|c| sel.contains(&c.id)) {
-        c.a = f(c.a);
-        c.b = f(c.b);
+        c.map(&f);
     }
     for j in page.junctions.iter_mut().filter(|j| sel.contains(&j.id)) {
         j.pos = f(j.pos);
