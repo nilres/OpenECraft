@@ -64,6 +64,7 @@ impl App {
                     let grid = if self.editor.show_grid { tr_fmt!("Grid {} mm", self.page_grid()) } else { tr("Grid off").to_string() };
                     let r = ui.add(egui::Button::new(grid).frame(false)).on_hover_text(tr("Grid size"));
                     egui::Popup::menu(&r).show(|ui| {
+                    self.session_log.seen();
                         self.cmd_button(ui, Cmd::Grid);
                         self.cmd_menu(ui, Cmd::GridSize);
                     });
@@ -101,6 +102,10 @@ impl App {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 // Messages of the session: the newest for a few seconds, all on click.
                 let r = icons::button(ui, Icon::List, tr("Messages of this session"));
+                let unseen = self.session_log.unseen();
+                if unseen > 0 && openecraft_ui::ui_kit::severity_chip(ui, crate::style::Level::Error, &unseen.to_string(), true).on_hover_text(tr("New errors: open the session log")).clicked() {
+                    self.show_pane(Pane::Tool(ToolPane::SessionLog));
+                }
                 egui::Popup::menu(&r).show(|ui| {
                     egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
                         let normal = ui.visuals().text_color();

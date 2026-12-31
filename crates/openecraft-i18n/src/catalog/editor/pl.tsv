@@ -4167,3 +4167,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
+Session log	Dziennik sesji
+What the program told since it was started: messages, warnings and errors with their time	Co program zgłosił od uruchomienia: komunikaty, ostrzeżenia i błędy z ich czasem
+New errors: open the session log	Nowe błędy: otwórz dziennik sesji
+Warnings and errors	Ostrzeżenia i błędy
+UTC; first at {}	UTC; najpierw o {}

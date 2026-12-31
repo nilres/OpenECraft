@@ -4162,3 +4162,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
+Session log	Sessionslog
+What the program told since it was started: messages, warnings and errors with their time	Hvad programmet har meldt siden start: meddelelser, advarsler og fejl med deres tid
+New errors: open the session log	Nye fejl: åbn sessionsloggen
+Warnings and errors	Advarsler og fejl
+UTC; first at {}	UTC; først kl. {}

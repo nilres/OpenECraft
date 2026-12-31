@@ -6204,3 +6204,8 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Session log	Sitzungsprotokoll	Journal de session	Registro de la sesión
+What the program told since it was started: messages, warnings and errors with their time	Was das Programm seit dem Start gemeldet hat: Meldungen, Warnungen und Fehler mit ihrer Zeit	Ce que le programme a signalé depuis son démarrage : messages, avertissements et erreurs avec leur heure	Lo que el programa ha comunicado desde su inicio: mensajes, advertencias y errores con su hora
+New errors: open the session log	Neue Fehler: Sitzungsprotokoll öffnen	Nouvelles erreurs : ouvrir le journal de session	Errores nuevos: abrir el registro de la sesión
+Warnings and errors	Warnungen und Fehler	Avertissements et erreurs	Advertencias y errores
+UTC; first at {}	UTC; zuerst um {}	UTC ; d'abord à {}	UTC; primero a las {}

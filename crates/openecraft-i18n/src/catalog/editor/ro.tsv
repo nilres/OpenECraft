@@ -4161,3 +4161,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
+Session log	Jurnalul sesiunii
+What the program told since it was started: messages, warnings and errors with their time	Ce a comunicat programul de la pornire: mesaje, avertismente și erori cu ora lor
+New errors: open the session log	Erori noi: deschide jurnalul sesiunii
+Warnings and errors	Avertismente și erori
+UTC; first at {}	UTC; prima dată la {}

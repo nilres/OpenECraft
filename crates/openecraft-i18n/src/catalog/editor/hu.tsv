@@ -4167,3 +4167,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
+Session log	Munkamenetnapló
+What the program told since it was started: messages, warnings and errors with their time	Amit a program az indítása óta jelzett: üzenetek, figyelmeztetések és hibák az idejükkel
+New errors: open the session log	Új hibák: munkamenetnapló megnyitása
+Warnings and errors	Figyelmeztetések és hibák
+UTC; first at {}	UTC; először: {}

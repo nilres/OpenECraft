@@ -4032,3 +4032,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
+Session log	セッションログ
+What the program told since it was started: messages, warnings and errors with their time	起動以降にプログラムが通知した内容: メッセージ、警告、エラーとその時刻
+New errors: open the session log	新しいエラー: セッションログを開く
+Warnings and errors	警告とエラー
+UTC; first at {}	UTC、最初は {}

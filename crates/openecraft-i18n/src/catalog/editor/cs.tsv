@@ -4162,3 +4162,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
+Session log	Protokol relace
+What the program told since it was started: messages, warnings and errors with their time	Co program ohlásil od spuštění: zprávy, varování a chyby s časem
+New errors: open the session log	Nové chyby: otevřít protokol relace
+Warnings and errors	Varování a chyby
+UTC; first at {}	UTC; poprvé v {}

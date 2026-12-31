@@ -4291,3 +4291,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
+Session log	Oturum günlüğü
+What the program told since it was started: messages, warnings and errors with their time	Programın başlatıldığından beri bildirdikleri: zamanlarıyla iletiler, uyarılar ve hatalar
+New errors: open the session log	Yeni hatalar: oturum günlüğünü aç
+Warnings and errors	Uyarılar ve hatalar
+UTC; first at {}	UTC; ilk kez {}

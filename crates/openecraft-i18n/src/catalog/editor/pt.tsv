@@ -4162,3 +4162,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
+Session log	Registro da sessão
+What the program told since it was started: messages, warnings and errors with their time	O que o programa informou desde o início: mensagens, avisos e erros com a hora
+New errors: open the session log	Novos erros: abrir o registro da sessão
+Warnings and errors	Avisos e erros
+UTC; first at {}	UTC; primeiro às {}

@@ -244,6 +244,7 @@ pub enum Cmd {
     CablesPane,
     LayersPane,
     MessagesPane,
+    SessionLog,
     ReviewPane,
     UnplacedPane,
     PlcPane,
@@ -1082,6 +1083,7 @@ pub static ALL: &[Def] = &[
     d(C::Compare, "compare", tr_const!("Compare and checkpoints"), I::Compare)
         .tool(ToolPane::Compare)
         .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),
+    d(C::SessionLog, "session_log", tr_const!("Session log"), I::List).tool(ToolPane::SessionLog).tip(tr_const!("What the program told since it was started: messages, warnings and errors with their time")),
     d(C::ChangeRequests, "change_requests", tr_const!("Change requests"), I::ChangeRequest).tool(ToolPane::ChangeRequests),
     d(C::Branches, "branches", tr_const!("Project branches"), I::Compare)
         .tool(ToolPane::Branches)

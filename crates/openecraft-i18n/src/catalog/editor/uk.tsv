@@ -4161,3 +4161,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Перелік труб / шлангів
 🔎 Data portal	🔎 Портал даних
 🗄 Parts database	🗄 База даних виробів
+Session log	Журнал сеансу
+What the program told since it was started: messages, warnings and errors with their time	Що програма повідомила від запуску: повідомлення, попередження та помилки з їхнім часом
+New errors: open the session log	Нові помилки: відкрити журнал сеансу
+Warnings and errors	Попередження та помилки
+UTC; first at {}	UTC; уперше о {}

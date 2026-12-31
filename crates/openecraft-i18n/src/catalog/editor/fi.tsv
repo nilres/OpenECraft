@@ -6109,3 +6109,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
+Session log	Istuntoloki
+What the program told since it was started: messages, warnings and errors with their time	Mitä ohjelma on ilmoittanut käynnistyksestä lähtien: viestit, varoitukset ja virheet aikoineen
+New errors: open the session log	Uusia virheitä: avaa istuntoloki
+Warnings and errors	Varoitukset ja virheet
+UTC; first at {}	UTC; ensin {}

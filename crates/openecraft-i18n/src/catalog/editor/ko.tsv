@@ -4027,3 +4027,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
+Session log	세션 로그
+What the program told since it was started: messages, warnings and errors with their time	시작한 후 프로그램이 알린 내용: 메시지, 경고, 오류와 그 시간
+New errors: open the session log	새 오류: 세션 로그 열기
+Warnings and errors	경고 및 오류
+UTC; first at {}	UTC, 처음: {}

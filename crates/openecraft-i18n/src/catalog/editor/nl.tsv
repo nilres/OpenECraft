@@ -4162,3 +4162,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
+Session log	Sessielogboek
+What the program told since it was started: messages, warnings and errors with their time	Wat het programma sinds het starten heeft gemeld: meldingen, waarschuwingen en fouten met hun tijd
+New errors: open the session log	Nieuwe fouten: sessielogboek openen
+Warnings and errors	Waarschuwingen en fouten
+UTC; first at {}	UTC; eerst om {}
