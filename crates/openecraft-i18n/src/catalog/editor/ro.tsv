@@ -2759,6 +2759,7 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Tabelul segmentelor
 Segment {}	Segmentul {}
 Segment {} shares its id with another segment and cannot be changed here	Segmentul {} are același ID ca alt segment și nu poate fi modificat aici
+Segments	Segmente
 Segregation	Separare
 Segregation factor	Factor de separare
 Select / move (Esc)	Selectare / mutare (Esc)
@@ -2797,7 +2798,7 @@ Send	Trimite
 Send backward	Trimite mai în spate
 Send back…	Trimite înapoi…
 Send to back	Trimite în spate
-Separator text	Text separator
+Separator	Separator
 Server URL	URL server
 Server address and sign-in	Adresa serverului și autentificare
 Server project properties	Proprietățile proiectului de pe server

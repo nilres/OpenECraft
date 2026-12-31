@@ -809,13 +809,12 @@ Searching…	検索しています…
 Section	セクション
 Segment	区間
 Segment {} already exists	セグメント {} はすでに存在します
-Segments	区間
 Select	選択
 Select a part in the tree or create a new one.	ツリーで部品を選択するか、新しい部品を作成してください。
 Selection list	選択リスト
 Sensor	センサー
 Sensors, switches, pushbuttons	センサー、スイッチ、押しボタン
-Separator	分離器
+Separator text	区切りテキスト
 Server	サーバー
 Service space	サービススペース
 Settings	設定

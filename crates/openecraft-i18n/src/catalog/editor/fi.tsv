@@ -3985,6 +3985,7 @@ Segment ids of a derived topology may change: store the topology before placing 
 Segment table	Segmenttitaulukko
 Segment {}	Segmentti {}
 Segment {} shares its id with another segment and cannot be changed here	Segmentillä {} on sama tunnus kuin toisella segmentillä, eikä sitä voi muuttaa tässä
+Segments	Osuudet
 Segregation	Erottelu
 Segregation factor	Erottelukerroin
 Select / move (Esc)	Valitse / siirrä (Esc)
@@ -4036,7 +4037,7 @@ Send back…	Lähetä takaisin…
 Send to back	Vie taakse
 Sends the commits of this branch to the remote. Commits of others there are never replaced	Lähettää tämän haaran commitit etävarastoon. Muiden siellä olevia committeja ei koskaan korvata
 Sends the {} lines without a translation to {}; what it answers is marked as machine-made	Lähettää {} käännöstä vailla olevaa riviä palveluun {}; sen vastaus merkitään konekäännökseksi
-Separator text	Erotinteksti
+Separator	Erotin
 Server URL	Palvelimen URL
 Server address and sign-in	Palvelimen osoite ja kirjautuminen
 Server project properties	Palvelinprojektin ominaisuudet

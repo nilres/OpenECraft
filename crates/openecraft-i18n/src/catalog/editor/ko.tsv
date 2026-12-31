@@ -2671,6 +2671,7 @@ See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
 Segment {}	세그먼트 {}
 Segment {} shares its id with another segment and cannot be changed here	세그먼트 {}은(는) 다른 세그먼트와 ID가 같아 여기서 변경할 수 없습니다
+Segments	구간
 Segregation	분리
 Segregation factor	분리 계수
 Select / move (Esc)	선택 / 이동(Esc)
@@ -2707,7 +2708,7 @@ Send	보내기
 Send backward	뒤로 보내기
 Send back…	돌려보내기…
 Send to back	뒤로 보내기
-Separator text	구분 텍스트
+Separator	분리기
 Server URL	서버 URL
 Server address and sign-in	서버 주소 및 로그인
 Server project properties	서버 프로젝트 속성

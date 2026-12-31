@@ -2668,6 +2668,7 @@ See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
 Segment {}	规划段 {}
 Segment {} shares its id with another segment and cannot be changed here	规划段 {} 与另一规划段的 ID 相同，无法在此更改
+Segments	布线段
 Segregation	隔离
 Segregation factor	隔离系数
 Select / move (Esc)	选择 / 移动 (Esc)
@@ -2704,7 +2705,7 @@ Send	发送
 Send backward	下移一层
 Send back…	送回…
 Send to back	置于底层
-Separator text	分隔文本
+Separator	分离器
 Server URL	服务器 URL
 Server address and sign-in	服务器地址和登录
 Server project properties	服务器项目属性

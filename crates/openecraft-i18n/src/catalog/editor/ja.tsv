@@ -2674,6 +2674,7 @@ See-through PV modules	PVモジュールを透過表示
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	嵌合面から見た図。色はピンの電線とケーブル心線の色です。
 Segment {}	セグメント {}
 Segment {} shares its id with another segment and cannot be changed here	セグメント {} は別のセグメントと同じ ID を持つため、ここでは変更できません
+Segments	区間
 Segregation	離隔
 Segregation factor	離隔係数
 Select / move (Esc)	選択 / 移動 (Esc)
@@ -2710,7 +2711,7 @@ Send	送信
 Send backward	背面へ移動
 Send back…	送り返す…
 Send to back	最背面へ移動
-Separator text	区切りテキスト
+Separator	分離器
 Server URL	サーバー URL
 Server address and sign-in	サーバーのアドレスとサインイン
 Server project properties	サーバープロジェクトのプロパティ

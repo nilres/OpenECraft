@@ -3157,6 +3157,7 @@ yellow	gul
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} er {} mm tyk, {} kan højst tage {} mm
 {}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dette er den eneste placering af hovedfunktionen; flyt rollen med set_main_function, eller slet enheden med delete_device
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spændingsfald kontrolleret med {} A, den højeste strøm efter mærkestrømmene for {} og beskyttelsesudstyret foran
 {}: voltage drop {} V ({} %) above {} %	{}: Spændingsfald {} V ({} %) over {} %
 {}: wire colour {} differs from the potential definition ({})	{}: Ledningsfarven {} afviger fra potentialedefinitionen ({})
 {}: wire without core designation	{}: ledning uden lederbetegnelse

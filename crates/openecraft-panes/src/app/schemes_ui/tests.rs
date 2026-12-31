@@ -36,6 +36,31 @@ fn a_scheme_is_chosen_changed_applied_and_deleted_in_the_one_editor() {
     assert!(!session.prj.comparison_schemes[0].settings);
 }
 
+/// The form shows the scheme as the project has it, and no other scheme is written over by a name.
+#[test]
+fn the_form_follows_an_undo_and_a_taken_name_is_refused() {
+    let (mut session, plugins, mut st, ctx) = kit();
+    let add = |st: &mut SchemesUi, session: &mut Session, name: &str| {
+        let mut scheme = KINDS[0].new_scheme();
+        scheme["name"] = json!(name);
+        st.draft = Some(Draft { chosen: Value::Null, scheme, of: None });
+        st.apply(session, &plugins);
+    };
+    add(&mut st, &mut session, "A");
+    st.draft.as_mut().unwrap().scheme["settings"] = json!(true);
+    st.apply(&mut session, &plugins);
+    session.undo();
+    frame(&ctx, Vec::new(), &mut |ui| schemes_pane(&mut session, &plugins, &mut st, ui));
+    let draft = st.draft.as_ref().unwrap();
+    assert_eq!((draft.of.as_deref(), &draft.scheme["settings"]), (Some("A"), &json!(false)));
+    let rev = session.history.rev;
+    add(&mut st, &mut session, "A");
+    assert!(matches!(st.said, Some(Err(_))) && session.history.rev == rev);
+    // Under another name it is a scheme of its own.
+    add(&mut st, &mut session, "B");
+    assert_eq!(session.prj.comparison_schemes.len(), 2);
+}
+
 /// Every kind draws its form, also with a row in each list, and a frame alone changes nothing.
 #[test]
 fn every_kind_draws_and_drawing_changes_nothing() {

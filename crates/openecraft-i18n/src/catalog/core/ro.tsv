@@ -3153,6 +3153,7 @@ yellow	galben
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} are grosimea de {} mm, {} acceptă cel mult {} mm
 {}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: aceasta este singura plasare a funcției principale; mutați rolul cu set_main_function sau ștergeți dispozitivul cu delete_device
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: căderea de tensiune verificată cu {} A, curentul maxim conform curenților nominali ai {} și ai dispozitivului de protecție din amonte
 {}: voltage drop {} V ({} %) above {} %	{}: cădere de tensiune {} V ({} %) peste {} %
 {}: wire colour {} differs from the potential definition ({})	{}: culoarea conductorului {} diferă de definiția potențialului ({})
 {}: wire without core designation	{}: conductor fără denumire de fir

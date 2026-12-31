@@ -2759,6 +2759,7 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Tabulka segmentů
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} má stejné ID jako jiný segment a zde jej nelze změnit
+Segments	Úseky
 Segregation	Oddělení
 Segregation factor	Faktor oddělení
 Select / move (Esc)	Vybrat / přesunout (Esc)
@@ -2797,7 +2798,7 @@ Send	Odeslat
 Send backward	Posunout dozadu
 Send back…	Odeslat zpět…
 Send to back	Přesunout dozadu
-Separator text	Oddělovací text
+Separator	Odlučovač
 Server URL	Adresa URL serveru
 Server address and sign-in	Adresa serveru a přihlášení
 Server project properties	Vlastnosti projektu na serveru

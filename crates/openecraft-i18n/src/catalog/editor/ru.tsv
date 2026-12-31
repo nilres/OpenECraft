@@ -2758,6 +2758,7 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Таблица сегментов
 Segment {}	Сегмент {}
 Segment {} shares its id with another segment and cannot be changed here	Сегмент {} имеет тот же ID, что и другой сегмент, и не может быть изменён здесь
+Segments	Участки
 Segregation	Разделение
 Segregation factor	Коэффициент разделения
 Select / move (Esc)	Выбрать / переместить (Esc)
@@ -2796,7 +2797,7 @@ Send	Отправить
 Send backward	Переместить назад
 Send back…	Отправить обратно…
 Send to back	На задний план
-Separator text	Текст-разделитель
+Separator	Сепаратор
 Server URL	URL сервера
 Server address and sign-in	Адрес сервера и вход
 Server project properties	Свойства проекта сервера

@@ -819,13 +819,12 @@ Searching…	Пошук…
 Section	Розділ
 Segment	Ділянка
 Segment {} already exists	Сегмент {} уже існує
-Segments	Ділянки
 Select	Вибрати
 Select a part in the tree or create a new one.	Виберіть виріб у дереві або створіть новий.
 Selection list	Список вибору
 Sensor	Датчик
 Sensors, switches, pushbuttons	Датчики, перемикачі, кнопки
-Separator	Сепаратор
+Separator text	Текст-роздільник
 Server	Сервер
 Service space	Простір для обслуговування
 Settings	Параметри

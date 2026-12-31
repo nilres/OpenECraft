@@ -2763,6 +2763,7 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Szakasztáblázat
 Segment {}	{} szegmens
 Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
+Segments	Szakaszok
 Segregation	Elkülönítés
 Segregation factor	Elkülönítési tényező
 Select / move (Esc)	Kijelölés / mozgatás (Esc)
@@ -2801,7 +2802,7 @@ Send	Küldés
 Send backward	Hátrébb küldés
 Send back…	Visszaküldés…
 Send to back	Háttérbe küldés
-Separator text	Elválasztó szöveg
+Separator	Leválasztó
 Server URL	Szerver URL-címe
 Server address and sign-in	Kiszolgáló címe és bejelentkezés
 Server project properties	A szerverprojekt tulajdonságai

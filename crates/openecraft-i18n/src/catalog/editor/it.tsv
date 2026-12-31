@@ -2759,6 +2759,7 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Tabella dei segmenti
 Segment {}	Segmento {}
 Segment {} shares its id with another segment and cannot be changed here	Il segmento {} ha lo stesso ID di un altro segmento e non può essere modificato qui
+Segments	Tratti
 Segregation	Separazione
 Segregation factor	Fattore di separazione
 Select / move (Esc)	Seleziona / sposta (Esc)
@@ -2797,7 +2798,7 @@ Send	Invia
 Send backward	Porta indietro
 Send back…	Rinvia…
 Send to back	Porta in secondo piano
-Separator text	Testo separatore
+Separator	Separatore
 Server URL	URL del server
 Server address and sign-in	Indirizzo del server e accesso
 Server project properties	Proprietà del progetto del server

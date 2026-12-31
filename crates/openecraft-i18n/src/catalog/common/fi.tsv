@@ -947,14 +947,13 @@ Searching…	Haetaan…
 Section	Osio
 Segment	Osuus
 Segment {} already exists	Segmentti {} on jo olemassa
-Segments	Osuudet
 Select	Valitse
 Select a part in the tree or create a new one.	Valitse osa puusta tai luo uusi.
 Select a placed symbol	Valitse sijoitettu symboli
 Selection list	Valintaluettelo
 Sensor	Anturi
 Sensors, switches, pushbuttons	Anturit, kytkimet, painikkeet
-Separator	Erotin
+Separator text	Erotinteksti
 Series	Sarja
 Server	Palvelin
 Service space	Huoltotila

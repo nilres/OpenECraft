@@ -822,13 +822,12 @@ Searching…	Keresés…
 Section	Szakasz
 Segment	Szakasz
 Segment {} already exists	A(z) {} szegmens már létezik
-Segments	Szakaszok
 Select	Kijelölés
 Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fában, vagy hozzon létre egy újat.
 Selection list	Választéklista
 Sensor	Érzékelő
 Sensors, switches, pushbuttons	Érzékelők, kapcsolók, nyomógombok
-Separator	Leválasztó
+Separator text	Elválasztó szöveg
 Series	Sorozat
 Server	Szerver
 Service space	Szervizterület

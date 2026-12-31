@@ -8,15 +8,10 @@ impl App {
     /// Does what the PLC pane asked.
     pub(super) fn plc_asked(&mut self, ctx: &egui::Context, out: PlcOut) {
         self.tell(ctx, out.told);
-        if let Some((name, filter, text)) = out.export {
-            self.export(ctx, name, filter, text);
-        }
-        if let Some(a) = out.later {
-            let key = if matches!(a, Action::ExportAml) { "plc_aml" } else { "plc_variables" };
-            self.when_analysed(ctx, key, Vec::new(), move |app, ctx| {
-                let mut out = PlcOut::default();
-                plc_action(&mut app.session, &app.plugins, &mut app.plc_ui, a, &mut out);
-                app.plc_asked(ctx, out);
+        if let Some(file) = out.export {
+            self.when_analysed(ctx, format!("{file:?}"), Vec::new(), move |app, ctx| {
+                let (name, filter) = file.name(&app.session.prj.info.name);
+                app.export_beside(ctx, name, filter, move |prj, an| Ok(file.text(prj, an).into_bytes()));
             });
         }
         if let Some(purpose) = out.open {

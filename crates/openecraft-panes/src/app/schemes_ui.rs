@@ -67,13 +67,36 @@ impl SchemesUi {
         ok
     }
 
-    /// Puts the draft into the project; one renamed takes the place of the scheme of its former name.
+    /// The draft follows the scheme it was chosen from: what an undo or another pane changed is shown where nothing was
+    /// edited here, and one that is gone can be applied again.
+    fn follow(&mut self, listed: &[(Value, Option<String>)]) {
+        let kind = self.kind();
+        let Some(draft) = &mut self.draft else { return };
+        let Some(of) = &draft.of else { return };
+        match listed.iter().find(|(s, _)| kind.name_of(s) == of.as_str()) {
+            Some((now, _)) => {
+                if draft.scheme == draft.chosen {
+                    draft.scheme = now.clone();
+                }
+                draft.chosen = now.clone();
+            }
+            None => (draft.of, draft.chosen) = (None, Value::Null),
+        }
+    }
+
+    /// Puts the draft into the project. Under another name it is a scheme of its own, and the one it was chosen from
+    /// stays: what refers to that one goes on finding it. The name of another scheme of the project is refused.
     fn apply(&mut self, session: &mut Session, plugins: &Plugins) {
         let kind = self.kind();
         let Some(draft) = &self.draft else { return };
         let (scheme, name) = (draft.scheme.clone(), kind.name_of(&draft.scheme).trim().to_string());
         if name.is_empty() {
             self.said = Some(Err(tr("The scheme needs a name").to_string()));
+            return;
+        }
+        let taken = kind.has_names() && draft.of.as_deref() != Some(name.as_str());
+        if taken && kind.schemes(&session.prj).iter().any(|(s, standard)| kind.name_of(s) == name && standard.as_deref() == Some(GENERAL)) {
+            self.said = Some(Err(tr_fmt!("{} exists already", name)));
             return;
         }
         if self.run(session, plugins, kind.set(&scheme), tr_fmt!("Scheme {} applied", name)) {
@@ -87,14 +110,15 @@ pub fn schemes_pane(session: &mut Session, plugins: &Plugins, st: &mut SchemesUi
     let mut out = SchemesOut::default();
     let generation = session.prj.generation();
     if st.listed.as_ref().is_none_or(|(of, kind, _)| (*of, *kind) != (generation, st.kind)) {
-        st.listed = Some((generation, st.kind, st.kind().schemes(&session.prj)));
+        let listed = st.kind().schemes(&session.prj);
+        st.follow(&listed);
+        st.listed = Some((generation, st.kind, listed));
     }
     let Some((of, at, listed)) = st.listed.take() else { return out };
     let kind = st.kind();
     let chosen = st.draft.as_ref().and_then(|d| d.of.clone());
     let own = listed.iter().any(|(s, standard)| Some(kind.name_of(s)) == chosen.as_deref() && standard.as_deref() == Some(GENERAL));
-    // A kind whose names are fixed has one scheme of each.
-    let named = !matches!(kind.name.edit, Edit::Choice(_));
+    let named = kind.has_names();
     let (mut apply, mut delete) = (false, None);
     ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
@@ -198,7 +222,7 @@ fn copy_of(kind: &SchemeKind, scheme: &Value) -> Draft {
 
 /// The file `scheme` is exported to: its name and its text.
 fn file_of(kind: &SchemeKind, scheme: &Value) -> (String, String) {
-    (format!("{}.json", kind.name_of(scheme)), kind.to_file(scheme))
+    (openecraft_core::projects::file_name(kind.name_of(scheme), "json"), kind.to_file(scheme))
 }
 
 /// The form of an object: a row for each field.

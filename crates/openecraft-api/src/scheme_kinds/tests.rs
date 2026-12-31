@@ -36,6 +36,10 @@ fn a_scheme_of_every_kind_is_put_read_and_removed_by_its_fields() {
     }
     assert!(from_file("{\"scheme_kind\": \"rocket\", \"scheme\": {}}").is_err());
     assert!(from_file("[]").is_err());
+    // What the form cannot edit is refused, it would not be drawn.
+    for scheme in [json!({ "name": "A", "key": "Tag" }), json!({ "name": "A", "fields": ["part"] }), json!({ "name": 1 })] {
+        assert!(from_file(&json!({ "scheme_kind": "import_scheme", "scheme": scheme }).to_string()).is_err());
+    }
 }
 
 /// The fields of a kind are those of its data: one the type gains is missing here until it has a field.

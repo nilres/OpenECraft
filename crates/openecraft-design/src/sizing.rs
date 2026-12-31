@@ -943,8 +943,10 @@ pub struct CableDrop {
     /// No potential feeds it: the side it is fed at is taken from the designations of what it is connected to.
     pub assumed: bool,
     /// A protective device fed over it, or without a load at its ends a load that may be: what flows there is
-    /// not known, also beside a load that is.
+    /// not known, also beside a load that is. None where the most it carries is not too much ([`Self::at_most`]).
     pub behind: Option<String>,
+    /// The current is the most that may flow: the protective devices fed over it count with their rated currents.
+    pub at_most: bool,
     /// Loads of a stated coil power without the voltage of the coil or its circuit.
     pub no_voltage: Option<String>,
     /// Loads at a higher voltage than their rated one: name, rated and connected voltage, V.
@@ -1174,6 +1176,7 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
                 undirected: false,
                 assumed: found.assumed && !counted.is_empty(),
                 behind: found.named(Open::Behind),
+                at_most: false,
                 no_voltage: found.named(Open::Voltage),
                 above: found.above(),
                 against_supply: found.against_supply(),
@@ -1205,7 +1208,7 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
         // The side it is fed at is only taken from the designations: enough for the loads of the other one too?
         let against = draws::Found { draws: std::mem::take(&mut found.against), ahead: found.ahead.clone(), ..Default::default() };
         let mut undirected = !against.draws.is_empty() && fails(&evaluate(&against).0);
-        let checked = loop {
+        let mut checked = loop {
             let (d, bound) = evaluate(&found);
             let failed = fails(&d);
             if failed && found.undirected {
@@ -1223,6 +1226,14 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
             bound.into_iter().filter(|(tag, _)| !told.contains(tag)).for_each(|(tag, feeds)| _ = if feeds { &mut source } else { &mut unstated }.insert(tag));
             found.draws.retain(|d| !d.bound);
         };
+        // What is behind a protective device is not followed: is the cable enough for all it can carry? After the NFPA
+        // the conductors of its loads are asked for one by one.
+        if let Some(most) = found.at_most(&against.draws).filter(|_| us.is_none() && !fails(&checked)) {
+            let (d, _) = evaluate(&most);
+            if d.drop.is_some() && !fails(&d) {
+                checked = CableDrop { at_most: true, ..d };
+            }
+        }
         // A terminal drawn several times and fed apart: enough for the loads at its other drawings too?
         let mut both = found.draws.clone();
         both.extend(found.elsewhere.iter().filter(|d| !found.draws.iter().any(|x| x.tag == d.tag)).cloned());
@@ -1309,7 +1320,11 @@ pub fn problems(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
     if short.len() > 1 {
         v.push(IssueText::new(tr_const!("Voltage drop not verified for {} cables, length missing: {}"), &[&short.len(), &shortened(&short)]).issue(Severity::Warning, None));
     }
-    for d in cables.iter().filter(|d| d.loads.len() > 1) {
+    for d in cables.iter().filter(|d| d.at_most) {
+        let sum = format!("{:.1}", d.current.unwrap_or(0.0));
+        v.push(IssueText::new(tr_const!("{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front"), &[&d.cable, &sum, &d.load]).issue(Severity::Info, None));
+    }
+    for d in cables.iter().filter(|d| d.loads.len() > 1 && !d.at_most) {
         let sum = format!("{:.1}", d.current.unwrap_or(0.0));
         v.push(IssueText::new(tr_const!("{}: {} A, the loads {} are added, taken as running together; no diversity factor is applied"), &[&d.cable, &sum, &d.load]).issue(Severity::Info, None));
     }

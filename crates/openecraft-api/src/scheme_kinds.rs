@@ -93,7 +93,7 @@ const SEGMENTS: &[Field] = &[
 ];
 const NUMBERED: &[Choice] = &[("symbol", tr_const!("Symbols")), ("function_definition", tr_const!("Function definitions"))];
 const ELEMENTS: &[Field] = &[
-    field("kind", tr_const!("Kind"), "", Edit::Choice(&[("separator", tr_const!("Separator")), ("counter", tr_const!("Counter"))])),
+    field("kind", tr_const!("Kind"), "", Edit::Choice(&[("separator", tr_const!("Separator text")), ("counter", tr_const!("Counter"))])),
     field("text", tr_const!("Text"), tr_const!("Of a separator"), Edit::Text),
     field("characters", tr_const!("Characters"), tr_const!("Of a counter, in their order; empty: numeric"), Edit::Text),
     field("width", tr_const!("Width"), tr_const!("The fewest characters of the counter"), Edit::Count(0)),
@@ -128,7 +128,7 @@ pub const KINDS: &[SchemeKind] = &[
         kind: "numbering_scheme",
         title: tr_const!("Numbering schemes of the library"),
         name: field("kind", tr_const!("Items numbered"), "", Edit::Choice(NUMBERED)),
-        fields: &[field("segments", tr_const!("Segments"), "", Edit::List(SEGMENTS))],
+        fields: &[field("segments", tr_const!("Segments of the number"), "", Edit::List(SEGMENTS))],
         command: Command::Fields("set_numbering_scheme"),
         shipped: || {
             let shipped = Project::default();
@@ -206,6 +206,24 @@ fn filled(fields: &[Field], given: &mut Map<String, Value>) {
     }
 }
 
+/// Every field of `v` holds what its form edits: a file may hold anything.
+fn fits(fields: &[Field], v: &Value) -> bool {
+    let Some(o) = v.as_object() else { return false };
+    fields.iter().all(|f| {
+        let Some(v) = o.get(f.key) else { return true };
+        match f.edit {
+            Edit::Text | Edit::Choice(_) => v.is_string(),
+            Edit::Flag => v.is_boolean(),
+            Edit::Count(_) => v.is_u64(),
+            Edit::Texts => v.as_array().is_some_and(|all| all.iter().all(Value::is_string)),
+            Edit::Map => v.as_object().is_some_and(|all| all.values().all(Value::is_string)),
+            Edit::Group(inner) => fits(inner, v),
+            Edit::Optional(inner) => v.is_null() || fits(inner, v),
+            Edit::List(inner) => v.as_array().is_some_and(|rows| rows.iter().all(|row| fits(inner, row))),
+        }
+    })
+}
+
 /// The kind of [`KINDS`] named as the library kind.
 pub fn kind(kind: &str) -> Option<&'static SchemeKind> {
     KINDS.iter().find(|k| k.kind == kind)
@@ -226,6 +244,11 @@ impl SchemeKind {
             o.entry(self.name.key).or_insert_with(|| initial(self.name.edit));
         }
         scheme
+    }
+
+    /// Whether its schemes are named freely; a kind whose names are fixed has one scheme of each.
+    pub fn has_names(&self) -> bool {
+        !matches!(self.name.edit, Edit::Choice(_))
     }
 
     /// The name of a scheme.
@@ -290,6 +313,9 @@ pub fn from_file(text: &str) -> Result<(&'static SchemeKind, Value), String> {
     let named = v["scheme_kind"].as_str().unwrap_or_default();
     let kind = kind(named).filter(|_| v["scheme"].is_object()).ok_or_else(|| openecraft_i18n::tr("The file holds no scheme").to_string())?;
     let scheme = kind.complete(v["scheme"].take());
+    if !fits(kind.fields, &scheme) || !scheme[kind.name.key].is_string() {
+        return Err(openecraft_i18n::tr("The file holds no scheme").to_string());
+    }
     Ok((kind, scheme))
 }
 

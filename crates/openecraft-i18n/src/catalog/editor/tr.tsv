@@ -2838,6 +2838,7 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Segment tablosu
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	{} segmenti başka bir segmentle aynı kimliğe sahip ve burada değiştirilemez
+Segments	Segmentler
 Segregation	Ayırma
 Segregation factor	Ayırma faktörü
 Select / move (Esc)	Seç / taşı (Esc)
@@ -2876,7 +2877,7 @@ Send	Gönder
 Send backward	Bir arkaya gönder
 Send back…	Geri gönder…
 Send to back	Arkaya gönder
-Separator text	Ayırıcı metin
+Separator	Ayırıcı
 Server URL	Sunucu URL'si
 Server address and sign-in	Sunucu adresi ve oturum açma
 Server project properties	Sunucu projesinin özellikleri

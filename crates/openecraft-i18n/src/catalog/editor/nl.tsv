@@ -2759,6 +2759,7 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Segmenttabel
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} heeft dezelfde id als een ander segment en kan hier niet worden gewijzigd
+Segments	Segmenten
 Segregation	Scheiding
 Segregation factor	Scheidingsfactor
 Select / move (Esc)	Selecteren / verplaatsen (Esc)
@@ -2797,7 +2798,7 @@ Send	Verzenden
 Send backward	Naar achteren
 Send back…	Terugzenden…
 Send to back	Naar achtergrond
-Separator text	Scheidingstekst
+Separator	Afscheider
 Server URL	Server-URL
 Server address and sign-in	Serveradres en aanmelding
 Server project properties	Eigenschappen van het serverproject
