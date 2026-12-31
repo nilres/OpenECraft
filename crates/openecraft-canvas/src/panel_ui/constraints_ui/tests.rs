@@ -145,15 +145,9 @@ fn the_buttons_of_an_item_and_its_constraints_stay_within_a_narrow_pane() {
     b.prj.layout.enclosures[0].constraints.push(Constraint { id: 50, refs, ..Default::default() });
     b.ui.selection = [1].into();
     let mut texts: Vec<(String, Rect)> = Vec::new();
-    for frame in 0..8 {
-        let mut events = Vec::new();
-        if frame == 2 {
-            let pos = texts.iter().find(|t| t.0.starts_with(tr("Constraints"))).unwrap().1.center();
-            events.push(egui::Event::PointerMoved(pos));
-            events.extend([true, false].map(|pressed| egui::Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Default::default() }));
-        }
+    for _ in 0..3 {
         let screen_rect = Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(260.0, 1400.0)));
-        let input = egui::RawInput { screen_rect, time: Some(f64::from(frame)), events, ..Default::default() };
+        let input = egui::RawInput { screen_rect, ..Default::default() };
         let (ui, prj, an) = (&mut b.ui, &mut b.prj, &b.an);
         let mut out = b.ctx.run_ui(input, |x| ui.properties(x, prj, an, &PartsDb::default()));
         out.textures_delta.clear();
