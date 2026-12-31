@@ -149,7 +149,7 @@ fn kind_of(a: &Args, name: &str) -> Result<&'static str, String> {
 
 /// Whether the standard `standard` has the item `key` of `kind`, a symbol also as a shipped drawing.
 fn has(prj: &Project, kind: &str, key: &str, standard: &str) -> bool {
-    prj.shelf(standard).is_some_and(|s| s.has(kind, key)) || (kind == "symbol" && openecraft_core::symbols::drawing(standard, key).is_some())
+    prj.shelf(standard).is_some_and(|s| s.has(kind, key)) || (kind == "symbol" && (openecraft_core::symbols::drawing(standard, key).is_some() || openecraft_core::symlib::holds(prj, standard, key)))
 }
 
 fn standard_of(text: &str) -> Result<String, String> {

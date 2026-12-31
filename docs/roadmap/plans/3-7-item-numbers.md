@@ -102,8 +102,8 @@ tested.
   their numbers (`title_block.1`, `<report kind>.1`) say no more than their names.
 - **Slice 3, part 2:** the device list by product group, once F04.13 (#2309) has built it.
 - **Slice 4** ([#2822](https://github.com/nilres/OpenECraft/issues/2822)), designed in [Order of the tree](#order-of-the-tree):
-  part 1 (built) the order of the symbol tree; part 2 (built) the same for the macro tree; part 3 the item number as the key
-  3.6 resolves by.
+  part 1 (built) the order of the symbol tree; part 2 (built) the same for the macro tree; part 3 (built) the item number as the
+  key 3.6 resolves by, designed in [The number as key](#the-number-as-key).
 - **Slice 5, part 1 (built):** a category page of the website groups its symbols by trade, area and
   category of their numbers, and the page of a symbol names its number. A group has an address
   (`symbols/contacts/#1.10.20`). The addresses of the pages stay.
@@ -149,3 +149,21 @@ step, as every change of the macro library. During a search nothing can be moved
 
 **Not in part 1.** Function definitions are chosen from lists by category, not from this tree, so their scheme has no
 order to show.
+
+## The number as key
+
+The item number of a symbol is the same in every library ([ids and names](../../architecture/ids-and-names.md)), its key is not: a
+company calls its normally open contact as it likes. So a standard's symbol is found by its number too.
+
+- **What is stored stays.** A placed symbol keeps its string key (`no`), pins and lists too. No file changes.
+- **Lookup.** A standard of the list draws the shipped key `no` with its symbol of that key, else with its symbol that has the item
+  number of `no`, else with the shipped drawing of its name. The next standard of the list follows. The symbol is drawn under the key placed, so
+  everything that asks for the key works on.
+- **Kinds.** Of the kinds a standard can hold only symbols keep a number of their own (`item_numbers::STORED`). Function definitions live in
+  General alone. The other kinds are found by their names.
+- **Single-line symbols** share the numbers of the multi-line ones and are a set of their own: they never stand for each other.
+- **General's own symbols** are placed by their keys and take the place of no shipped symbol, as before.
+- **Safety.** The checks that tell and refuse other connection points, another function or other connections compare these symbols as
+  those found by their key.
+- **Left out:** a symbol of one standard in place of a project symbol (`user:…`) of the same number. Two companies may give one number to different
+  symbols of their own, and only the shipped numbers are known to mean the same.
