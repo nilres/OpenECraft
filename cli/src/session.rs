@@ -1791,6 +1791,19 @@ impl Session {
         self.warnings.push(warning);
     }
 
+    /// Reads another project only to read it ([`openecraft_core::projects::peek`]); what became of the changes only the
+    /// journal of a project folder holds is a warning.
+    pub fn read_project(&mut self, path: &Path) -> Result<Project, String> {
+        let read = openecraft_core::projects::peek(path)?;
+        self.warn_of(path, read.notes);
+        Ok(read.project)
+    }
+
+    /// Warnings about the project at `path`.
+    pub fn warn_of(&mut self, path: &Path, notes: Vec<String>) {
+        self.warnings.extend(notes.iter().map(|note| format!("{}: {note}", path.display())));
+    }
+
     /// The warnings of the last tool for its answer: a change of the project that could not be recorded after a file was
     /// written, pages of report blocks that could not follow a command, or what the writer of the revision lines has to
     /// tell (a lock taken over, lines given up).
@@ -2177,19 +2190,6 @@ impl Drop for Session {
     }
 }
 
-/// Reads a project file, the index of a split project or an archive (`true`), only to read
-/// it: a project folder gets no open cache and is not remembered for a save.
-pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    openecraft_core::projects::peek_path(path)
-}
-
-/// [`read_project`] of a project written over next (`vault_open`, `convert_project` in place):
-/// the files of a project folder are remembered for the save that follows, its open cache is
-/// not written ([`openecraft_core::projects::read_path`]).
-pub fn read_project_to_write(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    openecraft_core::projects::read_path(path)
-}
-
 /// The fixups after every change of a tool: devices placed in any way get their hidden id now (project folders), so it
 /// stays the same in every write; library items added, removed or renamed get and keep their ids, as in the editor.
 fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
@@ -2245,18 +2245,12 @@ pub fn not_kept(path: &Path, why: &str) -> String {
 /// project puts the replayed changes into the files ([`drop_replayed`]).
 fn replay_journal(manifest: &Path, prj: &mut Project) -> Option<(Option<Project>, replay::Replayed)> {
     let dir = manifest.parent()?;
-    let mut pending = replay::pending(&openecraft_core::fsys::Native, dir).ok().filter(|p| !p.is_empty() || p.has_live())?;
-    let foreign = changed_elsewhere(manifest);
-    prj.normalize();
-    if foreign {
-        pending.judge(prj, &|before, after, line| gate(&Rights::default(), before, after, line));
-    }
-    let base = prj.clone();
-    let replayed = pending.replay(prj, foreign);
+    let pending = replay::pending(&openecraft_core::fsys::Native, dir).ok().filter(|p| !p.is_empty() || p.has_live())?;
+    let (base, replayed) = openecraft_core::projects::replay_over(manifest, pending, prj);
     if !replayed.report.other.is_empty() {
         log::warn!("the operation journal of {} creates objects under ids the files have for others or elsewhere: {:?}", dir.display(), replayed.report.other);
     }
-    Some((replayed.report.changed().then_some(base), replayed))
+    Some((base, replayed))
 }
 
 /// Why the step of `line`, made again on files another program changed, may not go in for a user with `rights`.
@@ -2359,7 +2353,7 @@ fn until_let_in<T>(client: &local::Client, wait: Duration, ask: impl Fn() -> Res
 
 /// The folder `dir` holds the replayed changes up to `seq`: the number is recorded as folded
 /// and the replayed segments go. Best effort: the lines left are applied already at the next replay.
-fn drop_replayed(dir: &Path, segments: &[String], seq: u64) {
+pub(crate) fn drop_replayed(dir: &Path, segments: &[String], seq: u64) {
     let fs = openecraft_core::fsys::Native;
     let _turn = openecraft_core::store::fold::turn(&fs, dir);
     let Ok(folded) = journal::folded_seq(&fs, dir) else { return };

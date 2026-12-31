@@ -192,7 +192,8 @@ are the one exception: they are named, not numbered (below).
 - **Sort order apart from the number.** Every item and every node of the tree has a sort key (section
   [Manual order](object-model.md#manual-order)). Dragging an item or a whole group to another place in the Insert center or a library
   changes only its sort key, never its number, so a tree that was not planned ahead can still be put in the right
-  order. Without a sort key, items sort by number.
+  order. Without a sort key, items sort by number. Built for the symbol tree of the Insert center: the keys are
+  `ItemScheme::order` of the numbering scheme ([plan](../roadmap/plans/3-7-item-numbers.md#order-of-the-tree)).
 
 **The shipped numbers (roadmap 3.7, first slice).** The numbers of the shipped items are derived and never stored, so
 project files do not change; the schemes are data of `openecraft_model::item_schemes`, the numbers come from

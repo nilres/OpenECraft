@@ -75,7 +75,7 @@ pub struct Txn {
     /// ([`super::Engine::rebase_over`]). Only of an undo or redo step.
     #[serde(skip)]
     pub overwritten: Vec<super::Conflict>,
-    /// The released pages (ids) the step changed when it was made: it may change them again at its undo and redo. Only of
+    /// The released pages (ids) the step changed and left released, or deleted, when it was made: it may change them again at its undo and redo. Only of
     /// the running program: a step read back from a file does not tell whether they were released before or after it.
     #[serde(skip)]
     pub released: Vec<u64>,

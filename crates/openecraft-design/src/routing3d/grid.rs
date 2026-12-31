@@ -41,7 +41,7 @@ use crate::panel::{self, Enclosure, ItemKind, PanelItem, PLATE_Z};
 use crate::parts::vec3::{add, dist, dot, norm, path_length, scale, segment_in_box, sub, V3};
 use std::cell::RefCell;
 use std::cmp::Reverse;
-use std::collections::{BinaryHeap, HashMap};
+use std::collections::{BinaryHeap, HashMap, HashSet};
 
 /// How far (mm) a route may reach into the walls of a cable duct at most.
 pub(super) const INTO_WALL: f32 = 0.3;
@@ -66,6 +66,12 @@ const ROOM_CAP: f32 = 300.0;
 const ROOM_CELLS: f32 = 8.0;
 /// Most cells whose costs to the goal a search keeps for searching again.
 const KEEP_COSTS: usize = 400_000;
+/// States a search goes on from before it first looks whether its goal can still be reached
+/// ([`Space::cut_off`]), again each time they are a quarter more: most find their way within fewer.
+const LONG_SEARCH: usize = 500;
+/// How much less (mm) the costs of a state are than those the search has come to where it is
+/// done with it: more than what rounding makes of them.
+const DONE: f32 = 1.0;
 /// Cells looked at along the way out of an end for the cell the route leaves it in.
 const LEAD_CELLS: usize = 4;
 /// How far a route may lean (aside per length) from the direction it leaves an end in,
@@ -439,7 +445,7 @@ struct Search {
     /// The state each state's way last turned at (where the stretch it lies on begins;
     /// `u32::MAX`: on the way out of the start), kept with `prev`.
     corner: Vec<u32>,
-    /// The states expanded (a bit each), for a search that does not take them up again.
+    /// The states expanded and not reached more cheaply since (a bit each).
     closed: Vec<u64>,
     stamp: Vec<u32>,
     /// Cost from the cell to the goal without turns, final where `settled`.
@@ -462,6 +468,8 @@ struct Search {
     /// Which lane changes (cell, direction come in, direction aside, cells aside) have
     /// room for their S-bend.
     jogs: HashMap<(u32, u8, u8, u8), bool>,
+    /// The states the search went on from.
+    expanded: usize,
     run: u32,
 }
 
@@ -489,6 +497,17 @@ struct OwnWay {
     known: bool,
 }
 
+/// What a search knows of a state ([`Space::cut_off`]).
+#[derive(Clone, Copy, PartialEq)]
+enum Past {
+    /// No way came to it yet.
+    New,
+    /// The search went on from it, and no way comes to it more cheaply.
+    Done,
+    /// The search has yet to go on from it, or may again.
+    Open,
+}
+
 impl Search {
     /// Starts a search over `cells` cells.
     fn start(&mut self, cells: usize) -> u32 {
@@ -510,10 +529,12 @@ impl Search {
                 turn_ok: vec![0; cells],
                 turn_stamp: vec![0; cells],
                 jogs: HashMap::new(),
+                expanded: 0,
                 run: 0,
             };
         }
         self.jogs.clear();
+        self.expanded = 0;
         self.run = self.run.wrapping_add(1);
         if self.run == 0 {
             for v in [&mut self.stamp, &mut self.reached, &mut self.settled, &mut self.run_stamp, &mut self.pass_stamp, &mut self.turn_stamp] {
@@ -1340,7 +1361,10 @@ impl Space {
         if barred {
             return false;
         }
-        let room = match self.point_clear(p, req) {
+        // The room at the point is that of its cell less how far it lies from its centre at
+        // least: where that is enough the solids near it need not be looked at.
+        let enough = req.half <= SOLID_REACH && self.room_for(m, req.ignore) - dist(p, self.centre(m)) >= req.half + 0.1;
+        let room = match if enough { Some(true) } else { self.point_clear(p, req) } {
             Some(ok) => ok,
             None => self.passable(m, req) && self.clear(m, dist(p, self.centre(m)), req),
         };
@@ -2233,10 +2257,8 @@ impl Space {
                 (reach, 0.0)
             }
         };
-        let Search { best, prev, corner, closed, stamp, to_goal, settled, runs, run_stamp, pass, pass_stamp, turn_known, turn_ok, turn_stamp, jogs, .. } = search;
-        if strict {
-            closed.fill(0);
-        }
+        let Search { best, prev, corner, closed, stamp, to_goal, settled, runs, run_stamp, pass, pass_stamp, turn_known, turn_ok, turn_stamp, jogs, expanded, .. } = search;
+        closed[..(self.block.len() * 7).div_ceil(64)].fill(0);
         let mut memo = Memo { pass, pass_stamp, runs, run_stamp, turn_known, turn_ok, turn_stamp, jogs, run };
         let mut heap = BinaryHeap::new();
         let gc = self.coords(goal);
@@ -2266,6 +2288,7 @@ impl Space {
         let jump = straight.max(1);
         let mut found = None;
         let mut own = OwnWay::default();
+        let mut look = LONG_SEARCH;
         while let Some(Reverse(popped)) = heap.pop() {
             let state = popped.1;
             let (idx, dir) = (state / 7, state % 7);
@@ -2279,24 +2302,45 @@ impl Space {
                 found = Some(state);
                 break;
             }
-            if strict {
-                closed[state / 64] |= 1 << (state % 64);
+            // A long search looks back from the goal: where every way to it leads through
+            // states it is done with, there is none.
+            *expanded += 1;
+            if *expanded == look {
+                look += look / 4;
+                let now = f32::from_bits(popped.0);
+                let past = |s: usize| match () {
+                    _ if stamp[s] != run => Past::New,
+                    _ if closed[s / 64] >> (s % 64) & 1 == 1 && best[s] + h(s) < now - DONE => Past::Done,
+                    _ => Past::Open,
+                };
+                if self.cut_off(&mut memo, goal, ends.arrive, straight, req, rules, *expanded, past) {
+                    break;
+                }
             }
+            closed[state / 64] |= 1 << (state % 64);
             // The way to this state is worked out when a way on from it is first checked.
             own.known = false;
+            // The state is not known yet, or only at a higher cost.
+            macro_rules! improves {
+                ($ns:expr, $ng:expr) => {{
+                    let (ns, ng): (usize, f32) = ($ns, $ng);
+                    (stamp[ns] != run || ng < best[ns]) && !(strict && closed[ns / 64] >> (ns % 64) & 1 == 1)
+                }};
+            }
             // A state reached more cheaply than before, from this one: on through the
             // points `$new` (the corners of the way on and where it ends), its last turn
             // at the state `$corner`; not where the way would come back to itself.
             macro_rules! relax {
                 ($ns:expr, $ng:expr, $corner:expr, $new:expr) => {{
                     let (ns, ng): (usize, f32) = ($ns, $ng);
-                    if (stamp[ns] != run || ng < best[ns]) && !(strict && closed[ns / 64] >> (ns % 64) & 1 == 1) {
+                    if improves!(ns, ng) {
                         if !own.known {
                             self.way_to(&mut own, corner, state, ends, a, req);
                         }
                         let done = ns / 7 == goal && (ends.arrive == 6 || ns % 7 == ends.arrive);
                         if !self.meets_own_way(&own, $new, done.then_some((ends, b)), req) {
                             (best[ns], prev[ns], corner[ns], stamp[ns]) = (ng, state as u32, $corner, run);
+                            closed[ns / 64] &= !(1 << (ns % 64));
                             heap.push(key(ng, ns));
                         }
                     }
@@ -2324,13 +2368,13 @@ impl Space {
                 // A turn (none at a start without direction), then straight on for
                 // `jump` cells (or to the goal, heading into its end), where all of them
                 // are open: where its bend has room, otherwise only as the first half of
-                // a lane change, whose S-bend is checked as a whole.
-                let turn_ok = dir == 6 || self.turn_memo(&mut memo, idx, dir, nd, req);
+                // a lane change, whose S-bend is checked as a whole. The room of the bends is
+                // looked at last, only for a state it improves: it takes the most time.
                 // At the goal a turn into the way into the end: the last corner lies where
                 // that way begins, as the first one may where the way out of the start ends.
                 // (The second half of its bend runs along that way, which is open.)
                 if idx == goal && nd == ends.arrive && dir < 6 {
-                    if let Some(through) = self.through(idx, dir, nd, req).filter(|_| turn_ok || self.arc_room(self.centre(idx), unit(dir), unit(nd), req.turn, std::f32::consts::FRAC_PI_4, req)) {
+                    if let Some(through) = self.through(idx, dir, nd, req).filter(|_| self.turn_memo(&mut memo, idx, dir, nd, req) || self.arc_room(self.centre(idx), unit(dir), unit(nd), req.turn, std::f32::consts::FRAC_PI_4, req)) {
                         relax!(goal * 7 + nd, g + req.turn + through, state as u32, &[]);
                     }
                     continue;
@@ -2371,7 +2415,7 @@ impl Space {
                             }
                         }
                     }
-                    if dir < 6 && k < straight && self.jog_memo(&mut memo, idx, dir, nd, k, req) {
+                    if dir < 6 && k < straight {
                         // Fewer cells aside than a run, then back into the direction it
                         // came and a run: a lane change with an S-bend.
                         // The run lands `jump` cells on (unless it ends at the goal
@@ -2381,11 +2425,14 @@ impl Space {
                             continue;
                         }
                         if let Some((fwd, fg)) = self.through(at, nd, dir, req).and_then(|through| self.run_memo(&mut memo, at, dir, jump, goal, ends.arrive, req, rules).map(|(fwd, fg)| (fwd, fg + through))) {
-                            relax!(fwd * 7 + dir, ng + req.turn + fg, state as u32, &[self.centre(at), self.centre(fwd)]);
+                            let (ns, cost) = (fwd * 7 + dir, ng + req.turn + fg);
+                            if improves!(ns, cost) && self.jog_memo(&mut memo, idx, dir, nd, k, req) {
+                                relax!(ns, cost, state as u32, &[self.centre(at), self.centre(fwd)]);
+                            }
                         }
                     }
                 }
-                if at != usize::MAX && turn_ok {
+                if at != usize::MAX && improves!(at * 7 + nd, ng) && (dir == 6 || self.turn_memo(&mut memo, idx, dir, nd, req)) {
                     relax!(at * 7 + nd, ng, state as u32, &[self.centre(at)]);
                 }
             }
@@ -2418,6 +2465,70 @@ impl Space {
         let points = simplify(points);
         let free = all.iter().filter(|&&i| !self.channel(i, req)).count() as f32 * self.cell;
         Some(Way { points, cells: all, free })
+    }
+
+    /// No way of a search leads to its goal any more: going back from the goal, every step of
+    /// [`Space::search`] turned round, only states it is done with (`past`) come before the
+    /// ones no way came to. The costs left of a state never fall by more than a step costs, so
+    /// the search takes no state up again that cost less than the one it has come to. What only
+    /// the way before a state rules out (that it comes back to itself) is not looked at: no way
+    /// is missed. `false` too where more than `most` states would have to be looked at.
+    #[allow(clippy::too_many_arguments)]
+    fn cut_off(&self, memo: &mut Memo, goal: usize, arrive: usize, straight: usize, req: &Request, rules: &RoutingRules, most: usize, past: impl Fn(usize) -> Past) -> bool {
+        let mut open: Vec<usize> = (0..6).filter(|&d| arrive == 6 || d == arrive).map(|d| goal * 7 + d).collect();
+        let mut known: HashSet<usize> = open.iter().copied().collect();
+        if open.iter().any(|&s| past(s) == Past::Open) {
+            return false;
+        }
+        while let Some(state) = open.pop() {
+            let (idx, dir) = (state / 7, state % 7);
+            // The states before this one, but those the search is done with; an open one ends it.
+            let mut before = Vec::new();
+            let mut fresh = |s: usize| past(s) != Past::Done && known.insert(s);
+            // Into the goal round a corner in it.
+            if idx == goal && dir == arrive {
+                let turns = |from: usize, memo: &mut Memo| self.turn_memo(memo, idx, from, dir, req) || self.arc_room(self.centre(idx), unit(from), unit(dir), req.turn, std::f32::consts::FRAC_PI_4, req);
+                before.extend((0..6).filter(|&f| f / 2 != dir / 2 && self.through(idx, f, dir, req).is_some() && turns(f, memo)).map(|f| idx * 7 + f).filter(|&s| fresh(s)));
+            }
+            // The runs that end here: of `straight` cells, into the goal shorter ones too.
+            let mut at = idx;
+            for k in 1..=straight {
+                let Some(from) = self.step(at, dir ^ 1).filter(|&b| self.step_cost(memo, b, at, dir, req, rules).is_some()) else { break };
+                at = from;
+                let on = self.through(at, dir, dir, req).is_some();
+                if k == 1 && on && fresh(at * 7 + dir) {
+                    before.push(at * 7 + dir);
+                }
+                if k == straight || idx == goal {
+                    for aside in (0..6).filter(|&a| a / 2 != dir / 2 && self.through(at, a, dir, req).is_some()) {
+                        // Round a corner where it begins ...
+                        if past(at * 7 + aside) != Past::Done && self.turn_memo(memo, at, aside, dir, req) && fresh(at * 7 + aside) {
+                            before.push(at * 7 + aside);
+                        }
+                        // ... or out of a lane change.
+                        let mut c = at;
+                        for cells in 1..straight + usize::from(idx == goal) {
+                            let Some(b) = self.step(c, aside ^ 1).filter(|&b| self.step_cost(memo, b, c, aside, req, rules).is_some()) else { break };
+                            c = b;
+                            if past(c * 7 + dir) != Past::Done && self.through(c, dir, aside, req).is_some() && self.jog_memo(memo, c, dir, aside, cells, req) && fresh(c * 7 + dir) {
+                                before.push(c * 7 + dir);
+                            }
+                            if self.through(c, aside, aside, req).is_none() {
+                                break;
+                            }
+                        }
+                    }
+                }
+                if !on {
+                    break;
+                }
+            }
+            if known.len() > most || before.iter().any(|&s| past(s) == Past::Open) {
+                return false;
+            }
+            open.append(&mut before);
+        }
+        true
     }
 
     /// [`Space::jog_room`], remembered for the search.

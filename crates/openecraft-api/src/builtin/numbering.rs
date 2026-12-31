@@ -92,7 +92,36 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         ],
         run: |c, a| c.edit(|p| set_stored(p, a)),
     },
+    CtxSpec {
+        name: "move_symbol_tree_entry",
+        help: tr_const!("Moves a shipped symbol or a group of the symbol tree of the Insert center among the entries of its group; only sort keys change, no item number. Answers with the numbers of the group in their order"),
+        params: &[
+            param("number", Kind::Str, tr_const!("The item number of the symbol, or the one the group stands for, e.g. 1.10.20")),
+            optional("before", Kind::Str, tr_const!("Number of the entry to put it before; without before and after: at the end")),
+            optional("after", Kind::Str, tr_const!("Number of the entry to put it after")),
+            optional("reset", Kind::Bool, tr_const!("Sort the entries of the group by their numbers again instead")),
+        ],
+        run: |c, a| c.beside_pages().edit(|p| move_entry(p, a)),
+    },
 ];
+
+fn move_entry(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let order = item_numbers::move_in_tree(prj, "symbol", a.req("number").trim(), tree_place(a)?)?;
+    Ok(json!({ "order": order }))
+}
+
+/// Where the parameters `before`, `after` and `reset` of a command put an entry of a tree.
+pub fn tree_place<'a>(a: &'a Args) -> Result<item_numbers::TreePlace<'a>, String> {
+    use item_numbers::TreePlace;
+    let given = |name| a.str(name).map(str::trim).filter(|n| !n.is_empty());
+    match (given("before"), given("after"), a.flag("reset")) {
+        (None, None, true) => Ok(TreePlace::ByNumber),
+        (None, None, false) => Ok(TreePlace::End),
+        (Some(n), None, false) => Ok(TreePlace::Before(n)),
+        (None, Some(n), false) => Ok(TreePlace::After(n)),
+        _ => Err(tr("Give only one of before, after and reset").to_string()),
+    }
+}
 
 fn stored_kind(kind: &str) -> Result<&'static str, String> {
     item_numbers::STORED.iter().copied().find(|k| *k == kind.trim()).ok_or_else(|| tr_fmt!("Item numbers are kept by symbols and function definitions of the project, not by {}", kind))
@@ -175,16 +204,18 @@ fn set_scheme(prj: &mut Project, a: &Args, offered: &[NumberingScheme]) -> Resul
     prj.refuse_shadowed(KIND, kind)?;
     let at = prj.numbering_schemes.iter().position(|s| s.kind == kind);
     if a.flag("remove") {
-        let i = at.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no numbering scheme of the kind {}", kind)))?;
-        prj.numbering_schemes.remove(i);
-        prj.drop_general_pin(KIND, kind);
+        let i = at.filter(|i| !prj.numbering_schemes[*i].segments.is_empty()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no numbering scheme of the kind {}", kind)))?;
+        // The order of the tree stays.
+        prj.numbering_schemes[i].segments.clear();
+        item_numbers::drop_empty_scheme(prj, kind);
     } else {
         let mut segments: Vec<Segment> = given_segments(a, kind, offered)?;
         for s in &mut segments {
             s.key = s.key.trim().to_string();
             s.name = s.name.trim().to_string();
         }
-        let scheme = ItemScheme { kind: kind.to_string(), segments };
+        let order = at.map(|i| prj.numbering_schemes[i].order.clone()).unwrap_or_default();
+        let scheme = ItemScheme { kind: kind.to_string(), segments, order };
         check(&scheme)?;
         match at {
             Some(i) => prj.numbering_schemes[i] = scheme,

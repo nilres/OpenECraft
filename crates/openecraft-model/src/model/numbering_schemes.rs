@@ -4,7 +4,7 @@
 
 use crate::item_number::ItemNumber;
 use serde::{Deserialize, Serialize};
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 
 /// The library kind.
 pub const KIND: &str = "numbering_scheme";
@@ -18,7 +18,13 @@ pub const POINTS: &str = "points";
 pub struct ItemScheme {
     /// The kind of library item it numbers, which is its key: `symbol`, `function_definition`.
     pub kind: String,
+    /// Empty: those of the shipped scheme, for a scheme that only orders the tree.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub segments: Vec<Segment>,
+    /// The entries of the tree the user moved: the number of an item, or the one a node stands for, and its
+    /// key of `crate::sort_key` among the entries of its node.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub order: BTreeMap<String, String>,
 }
 
 /// A segment of an [`ItemScheme`].
@@ -49,6 +55,11 @@ impl ItemScheme {
     pub fn is_valid(&self) -> bool {
         let mut seen = HashSet::new();
         !self.segments.is_empty() && self.segments.iter().all(|s| !s.key.trim().is_empty() && s.step > 0 && seen.insert(s.key.trim()))
+    }
+
+    /// Whether it says anything about its kind: it can number it, or orders its tree by the shipped segments.
+    pub fn applies(&self) -> bool {
+        self.is_valid() || (self.segments.is_empty() && !self.order.is_empty())
     }
 
     /// Whether a number has the segments of the scheme.

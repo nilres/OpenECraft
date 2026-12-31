@@ -199,7 +199,8 @@ impl History {
         let before = before.iter().any(|pg| pg.locked).then(|| before.clone());
         let done = self.engine.apply_over_in(txn, prj, pages.as_deref())?.is_some();
         if let (true, Some(before)) = (done, before) {
-            let released = crate::model::released::changed_pages(&before, &self.engine.project().pages, |_| true);
+            // Not a page the step unlocked: released again by another program since, it is held by that release.
+            let released = crate::model::released::changed_pages(&before, &self.engine.project().pages, |now| now.is_none_or(|now| now.locked));
             self.engine.note_released(self.client, released.iter().map(|pg| pg.id).collect());
         }
         Ok(self.stepped(done))

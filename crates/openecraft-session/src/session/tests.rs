@@ -8775,6 +8775,27 @@ fn a_redo_does_not_change_a_page_released_elsewhere_since() {
     assert!(s.refused.last().is_some_and(|r| r.contains("released meanwhile")), "{:?}", s.refused);
 }
 
+/// A step that started the next revision of a page is not taken back on it once another program released it again.
+#[test]
+fn an_undo_does_not_change_a_page_unlocked_by_the_step_and_released_again_elsewhere() {
+    let mut prj = demo_project();
+    prj.pages[0].locked = true;
+    let mut s = Session::new(prj, None);
+    s.edit(openecraft_core::engine::Origin::Editor, "start_revision", |p| {
+        p.pages[0].locked = false;
+        p.pages[0].name = "Ours".into();
+    });
+    assert!(!s.prj.pages[0].locked && s.history.next_undo().is_some_and(|t| t.released.is_empty()));
+    s.sync(|p| {
+        let mut p = p.clone();
+        p.pages[0].locked = true;
+        p
+    });
+    s.undo();
+    s.undo_rest();
+    assert!(s.prj.pages[0].locked && s.prj.pages[0].name == "Ours", "{:?}", s.refused);
+}
+
 #[test]
 fn an_own_release_is_undone_before_the_steps_under_it() {
     let mut s = Session::new(demo_project(), None);
@@ -8958,4 +8979,31 @@ fn an_edit_before_the_checks_of_the_open_end_gets_its_own_issues() {
     settle(&mut s, &plugins, &queue);
     assert!(s.issues_current());
     assert_eq!(named(&s), vec!["Edited".to_string()]);
+}
+
+#[test]
+fn the_table_of_a_report_page_turned_to_is_made_beside_the_window() {
+    let (mut s, plugins, queue, calls, ids) = with_two_tables();
+    s.edit(openecraft_core::engine::Origin::default(), "add_page", |p| _ = openecraft_core::ops::add_page(p, PageKind::Report(ids[0]), p.pages.len()));
+    let (report, other) = (s.prj.pages.len() - 1, s.prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap());
+    s.reports.lock().unwrap().wanted.clear();
+    s.page = other;
+    settle(&mut s, &plugins, &queue);
+    rename(&mut s, "Second");
+    settle(&mut s, &plugins, &queue);
+    calls.lock().unwrap().clear();
+    s.page = report;
+    assert_ne!(drawn(&mut s, ids[0]), Some(vec![vec!["Second".to_string()]]), "not made in the frame");
+    drawn(&mut s, ids[0]);
+    s.draw_analysis(true);
+    assert!(s.analysis.awaits(ids[0]), "the page says that it is being generated");
+    s.draw_analysis(false);
+    assert!(calls.lock().unwrap().is_empty());
+    assert_eq!(queue.lock().unwrap().len(), 1, "one job, also when it is drawn again");
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert_eq!(drawn(&mut s, ids[0]).unwrap(), [["Second"]]);
+    let (here, ran) = (std::thread::current().id(), calls.lock().unwrap().clone());
+    assert!(ran.len() == 1 && ran[0].0 != here, "{ran:?}");
+    assert!(!s.reports.lock().unwrap().wanted.contains(&ids[0]), "only while its page is shown");
 }

@@ -33,9 +33,12 @@ pub fn refused(before: &Project, after: &Project, command: &str, unlocked: &[u64
 /// on it.
 // shortcut: other texts of a page that name a value of a device by a placeholder are not looked at; read them too when one is missed.
 fn beside(before: &Project, after: &Project) -> HashSet<u64> {
+    if !before.pages.iter().any(|pg| pg.locked) {
+        return HashSet::new();
+    }
     let rows_same = before.property_rows == after.property_rows;
     let (devices_same, cables_same) = (before.devices == after.devices, before.cables == after.cables);
-    if (rows_same && devices_same && cables_same) || !before.pages.iter().any(|pg| pg.locked) {
+    if rows_same && devices_same && cables_same {
         return HashSet::new();
     }
     let rows = if rows_same { Default::default() } else { before.property_rows.changed_objects(&after.property_rows) };

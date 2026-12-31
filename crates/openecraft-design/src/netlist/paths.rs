@@ -334,6 +334,7 @@ fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment], ro
         for &(a,b) in &site.links {
             if let (Some(a),Some(b))=(nodes.get(&site.key(i,a)),nodes.get(&site.key(i,b))) {
                 edges.push((*a,*b,0,None));
+                uf.union(*a,*b);
             }
         }
     }
@@ -358,12 +359,18 @@ fn trace(prj: &Project, net: &Net, sites: &[Site], attachments:&[Attachment], ro
     // Between the targets of a site without a source and of two sites with a common one there is only a wire where nothing else joins them.
     for [a,b] in handed {collected.add(a,b,true);}
     for group in groups { for pair in group.windows(2) { collected.add(pair[0],pair[1],true); } }
-    let pairs=collected.pairs;
-    let graph=graph_of(uf.parent.len(),&edges);
     let key_of=|pin:PinRef| {
         let s=&prj.pages[pin.page].symbols[pin.sym];
         nodes.get(&Key::Pin(pin.page,s.id,pin.pin)).copied()
     };
+    // The devices the sites of a ring link that are still apart, as in [`super::junctions::trace`] (#2791).
+    let mut last=HashMap::new();
+    for &pin in &physical {
+        let Some(at)=key_of(pin) else {continue;};
+        if let Some(before)=last.insert(uf.find(at),pin) {collected.add(before,pin,true);}
+    }
+    let pairs=collected.pairs;
+    let graph=graph_of(uf.parent.len(),&edges);
     let wire_routes=pairs.iter().map(|pair| {
         match (key_of(pair[0]),key_of(pair[1])) {
             (Some(a),Some(b))=>wire_route(&graph,a,b),

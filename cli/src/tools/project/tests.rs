@@ -56,10 +56,22 @@ fn examples_are_listed_and_opened() {
     let list = run(&mut s, "list_examples", json!({})).unwrap();
     let names: Vec<&str> = list.as_array().unwrap().iter().map(|e| e["name"].as_str().unwrap()).collect();
     assert_eq!(names.first(), Some(&"lamp_circuit"));
-    for name in names {
-        let info = run(&mut s, "new_project", json!({ "example": name, "discard": true })).unwrap();
-        let (errors, warnings) = known_gaps(s.project().unwrap());
-        assert_eq!((&info["errors"], &info["warnings"]), (&json!(errors), &json!(warnings)), "{name}");
+    let dir = temp_dir("project-examples");
+    for name in std::iter::once("demo").chain(names) {
+        let path = dir.join(name).join(format!("{name}.oecproj"));
+        let from = if name == "demo" { json!({ "demo": true, "path": path, "discard": true }) } else { json!({ "example": name, "path": path, "discard": true }) };
+        let info = run(&mut s, "new_project", from).unwrap();
+        // As `skill/scripts/validate-examples.sh` checks it: the project folder opened again. The numbers are what
+        // still fails there, by name in `openecraft-analysis/tests/it/sample.rs`.
+        run(&mut s, "open_project", json!({ "path": path, "discard": true })).unwrap();
+        let out = run(&mut s, "check", json!({})).unwrap();
+        let open = match name {
+            "building_services" => (2, 8),
+            "industrial_main_distribution" => (0, 8),
+            _ => (0, 0),
+        };
+        assert_eq!((&out["errors"], &out["warnings"]), (&json!(open.0), &json!(open.1)), "{name}");
+        assert_eq!((&info["errors"], &info["warnings"]), (&out["errors"], &out["warnings"]), "{name}");
     }
     let err = run(&mut s, "new_project", json!({ "example": "nothing", "discard": true })).unwrap_err();
     assert!(err.contains("list_examples"), "{err}");
