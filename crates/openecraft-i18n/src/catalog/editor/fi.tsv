@@ -614,7 +614,6 @@ Cabinet system	Keskuskaappijärjestelmä
 Cabinets	Keskuskaapit
 Cabinets in the room	Kaapit tilassa
 Cable accessories	Kaapelitarvikkeet
-Cable definition	Kaapelimääritys
 Cable definition on page {}	Kaapelimääritys sivulla {}
 Cable definition: draw a line across the wires that are cores of a cable	Kaapelimääritys: piirrä viiva niiden johtojen poikki, jotka ovat kaapelin johtimia
 Cable end reserve	Kaapelin päävara
@@ -3754,6 +3753,7 @@ Reset base point	Palauta peruspiste
 Reset database	Palauta tietokanta
 Reset pane layout	Palauta paneelien asettelu
 Reset parts database…	Palauta osatietokanta…
+Reset shield position	Palauta suojavaipan sijainti
 Reset text position	Palauta tekstin paikka
 Reset the parts database? Its {} parts are dropped and the example catalog is restored.	Palautetaanko osatietokanta? Sen {} osaa poistetaan ja esimerkkiluettelo palautetaan.
 Reset the ribbon	Palauta valintanauha

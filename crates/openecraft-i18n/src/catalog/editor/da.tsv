@@ -406,7 +406,6 @@ CSV or Excel	CSV eller Excel
 CSV or JSON from another system; known numbers are updated	CSV eller JSON fra et andet system; kendte numre opdateres
 Cabinets in the room	Skabe i rummet
 Cable accessories	Kabeltilbehør
-Cable definition	Kabeldefinition
 Cable definition on page {}	Kabeldefinition på side {}
 Cable definition: draw a line across the wires that are cores of a cable	Kabeldefinition: Tegn en linje hen over de ledninger, der er ledere i et kabel
 Cable end reserve	Reserve pr. kabelende
@@ -2573,6 +2572,7 @@ Reset	Nulstil
 Reset all to the defaults	Nulstil alle til standarderne
 Reset base point	Nulstil basispunkt
 Reset pane layout	Nulstil panelarrangement
+Reset shield position	Nulstil skærmens position
 Reset text position	Nulstil tekstposition
 Reset the ribbon	Nulstil båndet
 Reset to automatic placement	Nulstil til automatisk placering

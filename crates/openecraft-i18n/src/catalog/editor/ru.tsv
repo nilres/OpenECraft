@@ -406,7 +406,6 @@ CSV or Excel	CSV или Excel
 CSV or JSON from another system; known numbers are updated	CSV или JSON из другой системы; известные номера обновляются
 Cabinets in the room	Шкафы в помещении
 Cable accessories	Кабельные принадлежности
-Cable definition	Определение кабеля
 Cable definition on page {}	Определение кабеля на листе {}
 Cable definition: draw a line across the wires that are cores of a cable	Определение кабеля: проведите линию через провода, которые являются жилами кабеля
 Cable end reserve	Запас на конец кабеля
@@ -2572,6 +2571,7 @@ Reset	Сбросить
 Reset all to the defaults	Сбросить все к значениям по умолчанию
 Reset base point	Сбросить базовую точку
 Reset pane layout	Сбросить расположение панелей
+Reset shield position	Сбросить положение экрана
 Reset text position	Сбросить положение текста
 Reset the ribbon	Сбросить ленту
 Reset to automatic placement	Вернуть автоматическое размещение

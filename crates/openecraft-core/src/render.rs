@@ -789,22 +789,9 @@ fn draw_conn_def(d: &mut dyn Draw, page: &Page, cd: &ConnDef, ink: Ink) {
 /// Cable definition line, shield and the cable data at its end.
 fn draw_cable_def(d: &mut dyn Draw, prj: &Project, page: &Page, cd: &CableDef, ink: Ink) {
     d.line(cd.a, cd.b, SYMBOL_W, ink, false);
-    let v = cd.b - cd.a;
-    let len = v.len();
-    if len < 0.1 {
-        return;
-    }
-    let u = v * (1.0 / len);
-    if cd.shield {
-        let c = cd.a + v * 0.5;
-        let n = p(-u.y, u.x);
-        let pts: Vec<P> = (0..48)
-            .map(|i| {
-                let t = (i as f32 / 48.0) * std::f32::consts::TAU;
-                c + u * (t.cos() * len * 0.42) + n * (t.sin() * 1.6)
-            })
-            .collect();
-        d.poly(&pts, true, SYMBOL_W * 0.7, ink, false);
+    let shield = cd.shield_outline();
+    if !shield.is_empty() {
+        d.poly(&shield, true, SYMBOL_W * 0.7, ink, false);
     }
     let text_ink = if ink == Ink::Line { Ink::CrossRef } else { ink };
     for (t, q, size, anchor) in cable_def_texts(prj, page, cd) {
@@ -818,17 +805,28 @@ fn cable_def_texts(prj: &Project, page: &Page, cd: &CableDef) -> Vec<(String, P,
     let u = v * (1.0 / v.len());
     let lines = crate::cabledef::label(prj, page, cd);
     let horizontal = u.x.abs() >= u.y.abs();
-    lines.iter().enumerate().map(|(i, t)| {
-        let size = if i == 0 { TAG_SIZE } else { SMALL_SIZE };
+    lines.iter().enumerate().map(|(i, line)| {
+        let size = if line.tag { TAG_SIZE } else { SMALL_SIZE };
         if horizontal {
             let anchor = if u.x >= 0.0 { Anchor::Left } else { Anchor::Right };
             let q = cd.b + u * 1.2 + p(0.0, i as f32 * 3.0 - (lines.len() as f32 - 1.0) * 1.5);
-            (t.clone(), q, size, anchor)
+            (line.text.clone(), q + cd.text_offset, size, anchor)
         } else {
             let q = cd.b + u * 2.0 + p(0.0, if u.y >= 0.0 { i as f32 * 3.0 + 1.0 } else { -((lines.len() - 1 - i) as f32) * 3.0 - 1.0 });
-            (t.clone(), q, size, Anchor::Center)
+            (line.text.clone(), q + cd.text_offset, size, Anchor::Center)
         }
     }).collect()
+}
+
+/// The texts of a cable definition line as one field: what they say, their area and the baseline of
+/// the first line. None when the line shows no text.
+pub fn cable_def_text_field(prj: &Project, page: &Page, cd: &CableDef) -> Option<(String, R, P)> {
+    let texts = cable_def_texts(prj, page, cd);
+    let (_, at, size, anchor) = texts.first()?;
+    let base = readability::baseline_of(*at, &TextStyle::plain(*size, *anchor, VAnchor::Middle)).0;
+    let mut area = R::nothing();
+    cable_def_text_bounds(prj, page, cd).into_iter().for_each(|r| area.union(r));
+    Some((texts.into_iter().map(|t| t.0).collect::<Vec<_>>().join("\n"), area, base))
 }
 
 /// The same label positions used by the canvas and exports, for picking a cable.

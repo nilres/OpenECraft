@@ -412,7 +412,6 @@ CSV or Excel	CSV veya Excel
 CSV or JSON from another system; known numbers are updated	Başka bir sistemden CSV veya JSON; bilinen numaralar güncellenir
 Cabinets in the room	Odadaki panolar
 Cable accessories	Kablo aksesuarları
-Cable definition	Kablo tanımı
 Cable definition on page {}	{} sayfasında kablo tanımı
 Cable definition: draw a line across the wires that are cores of a cable	Kablo tanımı: bir kablonun damarları olan tellerin üzerinden bir çizgi çizin
 Cable end reserve	Kablo ucu payı
@@ -2592,6 +2591,7 @@ Reset	Sıfırla
 Reset all to the defaults	Tümünü varsayılanlara sıfırla
 Reset base point	Temel noktayı sıfırla
 Reset pane layout	Panel düzenini sıfırla
+Reset shield position	Ekran konumunu sıfırla
 Reset text position	Metin konumunu sıfırla
 Reset the ribbon	Şeridi sıfırla
 Reset to automatic placement	Otomatik yerleşime dön

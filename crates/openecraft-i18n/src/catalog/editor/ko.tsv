@@ -395,7 +395,6 @@ CCF	CCF
 CSV or Excel	CSV 또는 Excel
 CSV or JSON from another system; known numbers are updated	다른 시스템의 CSV 또는 JSON. 알려진 번호는 업데이트됩니다
 Cable accessories	케이블 부속품
-Cable definition	케이블 정의
 Cable definition on page {}	페이지 {}의 케이블 정의
 Cable definition: draw a line across the wires that are cores of a cable	케이블 정의: 케이블의 심선인 전선을 가로질러 선을 그립니다
 Cable end reserve	케이블 끝 여유 길이
@@ -2489,6 +2488,7 @@ Reset	재설정
 Reset all to the defaults	모두 기본값으로 재설정
 Reset base point	기준점 초기화
 Reset pane layout	창 배치 재설정
+Reset shield position	차폐 위치 재설정
 Reset text position	텍스트 위치 초기화
 Reset the ribbon	리본 초기화
 Reset to automatic placement	자동 배치로 되돌리기

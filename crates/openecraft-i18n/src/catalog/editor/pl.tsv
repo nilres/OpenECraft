@@ -406,7 +406,6 @@ CSV or Excel	CSV lub Excel
 CSV or JSON from another system; known numbers are updated	CSV lub JSON z innego systemu; znane numery są aktualizowane
 Cabinets in the room	Szafy w pomieszczeniu
 Cable accessories	Akcesoria kablowe
-Cable definition	Definicja kabla
 Cable definition on page {}	Definicja kabla na stronie {}
 Cable definition: draw a line across the wires that are cores of a cable	Definicja kabla: narysuj linię przez przewody, które są żyłami kabla
 Cable end reserve	Zapas na koniec kabla
@@ -2574,6 +2573,7 @@ Reset	Resetuj
 Reset all to the defaults	Przywróć wszystkie ustawienia domyślne
 Reset base point	Resetuj punkt bazowy
 Reset pane layout	Resetuj układ paneli
+Reset shield position	Przywróć położenie ekranu
 Reset text position	Resetuj położenie tekstu
 Reset the ribbon	Przywróć wstążkę
 Reset to automatic placement	Przywróć automatyczne rozmieszczenie

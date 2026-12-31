@@ -406,7 +406,6 @@ CSV or Excel	CSV або Excel
 CSV or JSON from another system; known numbers are updated	CSV або JSON з іншої системи; відомі номери оновлюються
 Cabinets in the room	Шафи в приміщенні
 Cable accessories	Кабельні аксесуари
-Cable definition	Визначення кабелю
 Cable definition on page {}	Визначення кабелю на сторінці {}
 Cable definition: draw a line across the wires that are cores of a cable	Визначення кабелю: проведіть лінію через проводи, які є жилами кабелю
 Cable end reserve	Запас на кінець кабелю
@@ -2572,6 +2571,7 @@ Reset	Скинути
 Reset all to the defaults	Скинути все до стандартних значень
 Reset base point	Скинути базову точку
 Reset pane layout	Скинути розташування панелей
+Reset shield position	Скинути положення екрана
 Reset text position	Скинути положення тексту
 Reset the ribbon	Скинути стрічку
 Reset to automatic placement	Повернути автоматичне розміщення

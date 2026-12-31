@@ -406,7 +406,6 @@ CSV or Excel	CSV ou Excel
 CSV or JSON from another system; known numbers are updated	CSV ou JSON de outro sistema; os números conhecidos são atualizados
 Cabinets in the room	Armários na sala
 Cable accessories	Acessórios de cabo
-Cable definition	Definição de cabo
 Cable definition on page {}	Definição de cabo na página {}
 Cable definition: draw a line across the wires that are cores of a cable	Definição de cabo: desenhe uma linha atravessando os fios que são veias de um cabo
 Cable end reserve	Reserva por extremidade de cabo
@@ -2573,6 +2572,7 @@ Reset	Redefinir
 Reset all to the defaults	Redefinir tudo para os padrões
 Reset base point	Redefinir ponto base
 Reset pane layout	Redefinir disposição dos painéis
+Reset shield position	Redefinir posição da blindagem
 Reset text position	Redefinir posição do texto
 Reset the ribbon	Redefinir a faixa de opções
 Reset to automatic placement	Voltar ao posicionamento automático

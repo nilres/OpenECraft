@@ -614,7 +614,6 @@ Cabinet system	Schranksystem	Système d'armoire	Sistema de armario
 Cabinets	Schränke	Armoires	Armarios
 Cabinets in the room	Schaltschränke im Raum	Armoires dans la salle	Armarios en la sala
 Cable accessories	Kabelzubehör	Accessoires de câble	Accesorios de cable
-Cable definition	Kabeldefinition	Définition de câble	Definición de manguera
 Cable definition on page {}	Kabeldefinition auf Seite {}	Définition de câble en page {}	Definición de manguera en la página {}
 Cable definition: draw a line across the wires that are cores of a cable	Kabeldefinition: eine Linie über die Verbindungen ziehen, die Adern eines Kabels sind	Définition de câble : tracer une ligne à travers les fils qui sont des conducteurs d'un câble	Definición de manguera: trace una línea a través de los cables que son conductores de una manguera
 Cable end reserve	Reserve je Kabelende	Réserve par extrémité de câble	Reserva por extremo de manguera
@@ -3754,6 +3753,7 @@ Reset base point	Basispunkt zurücksetzen	Réinitialiser le point de base	Restab
 Reset database	Datenbank zurücksetzen	Réinitialiser la base	Restablecer la base
 Reset pane layout	Anordnung der Fenster zurücksetzen	Réinitialiser la disposition des panneaux	Restablecer la disposición de los paneles
 Reset parts database…	Artikeldatenbank zurücksetzen…	Réinitialiser la base d'articles…	Restablecer la base de datos de artículos…
+Reset shield position	Schirmposition zurücksetzen	Réinitialiser la position du blindage	Restablecer la posición de la pantalla
 Reset text position	Textposition zurücksetzen	Réinitialiser la position du texte	Restablecer la posición del texto
 Reset the parts database? Its {} parts are dropped and the example catalog is restored.	Artikeldatenbank zurücksetzen? Ihre {} Artikel werden verworfen und der Beispielkatalog wiederhergestellt.	Réinitialiser la base d'articles ? Ses {} articles sont supprimés et le catalogue d'exemple est restauré.	¿Restablecer la base de datos de artículos? Se descartan sus {} artículos y se restaura el catálogo de ejemplo.
 Reset the ribbon	Menüband zurücksetzen	Réinitialiser le ruban	Restablecer la cinta de opciones

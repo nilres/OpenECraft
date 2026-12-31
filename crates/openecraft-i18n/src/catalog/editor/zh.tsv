@@ -394,7 +394,6 @@ CSV or Excel	CSV 或 Excel
 CSV or JSON from another system; known numbers are updated	来自其他系统的 CSV 或 JSON；已知编号将被更新
 Cabinets in the room	房间内的机柜
 Cable accessories	电缆附件
-Cable definition	电缆定义
 Cable definition on page {}	页 {} 上的电缆定义
 Cable definition: draw a line across the wires that are cores of a cable	电缆定义：画一条线穿过作为电缆芯线的导线
 Cable end reserve	电缆端余量
@@ -2487,6 +2486,7 @@ Reset	重置
 Reset all to the defaults	全部恢复为默认值
 Reset base point	重置基点
 Reset pane layout	重置窗口布局
+Reset shield position	重置屏蔽位置
 Reset text position	重置文本位置
 Reset the ribbon	重置功能区
 Reset to automatic placement	恢复自动放置

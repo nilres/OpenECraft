@@ -439,6 +439,7 @@ Copy ({}) of the archive of {}	Kopia ({}) archiwum z {}
 Copy ({}) of the archive of {}: {}	Kopia ({}) archiwum z {}: {}
 Core {}	Żyła {}
 Core {} occurs more than once on cable {}	Żyła {} występuje w kablu {} więcej niż raz
+Cores and cross-section	Żyły i przekrój
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Narożnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w każdym ze swoich dwu kierunków i braku punktu przyłączenia w tym miejscu
@@ -2832,6 +2833,10 @@ starts with	zaczyna się od
 suction	ssanie
 supply	zasilanie
 terminals {} – {}	zaciski {} – {}
+the definition of the library symbol has other connection points	definicja symbolu z biblioteki ma inne punkty połączeń
+the library symbol is not in the file	symbolu z biblioteki nie ma w pliku
+the macro names no library symbol for it	makro nie podaje dla niego symbolu z biblioteki
+this version cannot read the object	ta wersja nie może odczytać obiektu
 through cable passages into the neighbouring enclosure	przez przepusty kablowe do sąsiedniej obudowy
 turquoise	turkusowy
 unlimited	nieograniczony

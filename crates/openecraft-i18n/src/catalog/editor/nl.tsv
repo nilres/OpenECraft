@@ -406,7 +406,6 @@ CSV or Excel	CSV of Excel
 CSV or JSON from another system; known numbers are updated	CSV of JSON uit een ander systeem; bekende nummers worden bijgewerkt
 Cabinets in the room	Kasten in de ruimte
 Cable accessories	Kabeltoebehoren
-Cable definition	Kabeldefinitie
 Cable definition on page {}	Kabeldefinitie op pagina {}
 Cable definition: draw a line across the wires that are cores of a cable	Kabeldefinitie: trek een lijn over de draden die aders van een kabel zijn
 Cable end reserve	Reserve per kabeleinde
@@ -2573,6 +2572,7 @@ Reset	Herstellen
 Reset all to the defaults	Alles terugzetten naar de standaardwaarden
 Reset base point	Basispunt herstellen
 Reset pane layout	Indeling van de deelvensters herstellen
+Reset shield position	Positie van de afscherming herstellen
 Reset text position	Tekstpositie herstellen
 Reset the ribbon	Het lint herstellen
 Reset to automatic placement	Terug naar automatische plaatsing

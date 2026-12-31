@@ -3722,3 +3722,42 @@ fn a_ladder_is_drawn_at_every_rung_and_its_area_covers_them() {
     let svg = crate::svg::page_svg_with(&prj, &Analysis::build(&prj), 0);
     assert!(["2009", "2010", "2011"].iter().all(|n| svg.contains(n)) && !svg.contains("{rung}"));
 }
+
+#[test]
+fn a_moved_cable_definition_text_is_drawn_where_it_is_picked() {
+    let mut prj = Project::default();
+    prj.cables.push(Cable { id: 10, tag: "-W1".into(), cable_type: "NYM-J".into(), ..Default::default() });
+    let mut cd = CableDef { id: 20, a: p(40., 60.), b: p(80., 60.), cable: "-W1".into(), ..Default::default() };
+    let drawn = |cd: &CableDef| {
+        let mut draw = Rec::default();
+        draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+        (draw.line_positions.clone(), draw.texts.iter().map(|t| t.0).collect::<Vec<_>>(), cable_def_text_bounds(&prj, &prj.pages[0], cd))
+    };
+    let (line, texts, areas) = drawn(&cd);
+    cd.text_offset = p(-10., 12.);
+    let moved = drawn(&cd);
+    assert_eq!(moved.0, line);
+    for (now, was) in moved.1.iter().zip(&texts).chain(moved.2.iter().map(|r| &r.min).zip(areas.iter().map(|r| &r.min))) {
+        assert!((*now - *was).dist(p(-10., 12.)) < 0.001);
+    }
+    assert_eq!(moved.1.len(), 2);
+}
+
+#[test]
+fn a_moved_shield_is_drawn_and_found_at_its_place() {
+    let mut prj = Project::default();
+    prj.pages[0].cable_defs.push(CableDef { id: 20, a: p(40., 60.), b: p(80., 60.), shield: true, shield_offset: p(0., 30.), ..Default::default() });
+    let cd = &prj.pages[0].cable_defs[0];
+    let mut draw = Rec::default();
+    draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+    assert_eq!(draw.line_positions, [(p(40., 60.), p(80., 60.))], "the line stays");
+    let mut area = R::nothing();
+    cd.shield_outline().into_iter().for_each(|q| area.extend(q));
+    assert!(area.center().dist(p(60., 90.)) < 0.01 && (area.width() - 40. * 0.84).abs() < 0.01, "{area:?}");
+    assert!(CableDef { shield: false, ..cd.clone() }.shield_outline().is_empty());
+    let (moved, plain) = (crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0), {
+        prj.pages[0].cable_defs[0].shield_offset = P::default();
+        crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0)
+    });
+    assert_ne!(moved, plain, "the export shows the place too");
+}
