@@ -136,10 +136,9 @@ fn macros_and_categories_are_moved_by_the_menu() {
     for (category, name) in [("Lights", "Lamp"), ("Motors", "Fan"), ("Motors", "Pump")] {
         kit.macros.upsert(Macro { name: name.into(), category: category.into(), ..Default::default() });
     }
-    for header in ["Macros (3)", "Motors (2)"] {
-        click(&ctx, header, egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
-        kit.texts(&ctx);
-    }
+    // The categories are open from the start.
+    click(&ctx, "Macros (3)", egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
+    kit.texts(&ctx);
     for (entry, title, expected) in [("Motors (2)", "Move up", Pick::MoveMacro("Motors".into(), TreeTo::Before("Lights".into()))), ("Fan", "Move down", Pick::MoveMacro("Motors.Fan".into(), TreeTo::After("Motors.Pump".into())))] {
         click_nth(&ctx, entry, 0, egui::PointerButton::Secondary, egui::Modifiers::NONE, &mut |ui| kit.draw(ui));
         let pick = click(&ctx, title, egui::Modifiers::NONE, &mut |ui| kit.draw(ui)).pick;
