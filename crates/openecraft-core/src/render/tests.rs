@@ -3632,3 +3632,23 @@ fn a_contact_with_a_symbol_of_the_project_is_no_reserve_as_well() {
     prj.pages[0].symbols[1].sym = "user:contact".into();
     assert_eq!(rows(&prj), expected);
 }
+
+#[test]
+fn a_moved_cable_definition_text_is_drawn_where_it_is_picked() {
+    let mut prj = Project::default();
+    prj.cables.push(Cable { id: 10, tag: "-W1".into(), cable_type: "NYM-J".into(), ..Default::default() });
+    let mut cd = CableDef { id: 20, a: p(40., 60.), b: p(80., 60.), cable: "-W1".into(), ..Default::default() };
+    let drawn = |cd: &CableDef| {
+        let mut draw = Rec::default();
+        draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+        (draw.line_positions.clone(), draw.texts.iter().map(|t| t.0).collect::<Vec<_>>(), cable_def_text_bounds(&prj, &prj.pages[0], cd))
+    };
+    let (line, texts, areas) = drawn(&cd);
+    cd.text_offset = p(-10., 12.);
+    let moved = drawn(&cd);
+    assert_eq!(moved.0, line);
+    for (now, was) in moved.1.iter().zip(&texts).chain(moved.2.iter().map(|r| &r.min).zip(areas.iter().map(|r| &r.min))) {
+        assert!((*now - *was).dist(p(-10., 12.)) < 0.001);
+    }
+    assert_eq!(moved.1.len(), 2);
+}

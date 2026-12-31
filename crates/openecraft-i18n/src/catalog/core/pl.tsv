@@ -439,6 +439,7 @@ Copy ({}) of the archive of {}	Kopia ({}) archiwum z {}
 Copy ({}) of the archive of {}: {}	Kopia ({}) archiwum z {}: {}
 Core {}	Żyła {}
 Core {} occurs more than once on cable {}	Żyła {} występuje w kablu {} więcej niż raz
+Cores and cross-section	Żyły i przekrój
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Narożnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w każdym ze swoich dwu kierunków i braku punktu przyłączenia w tym miejscu

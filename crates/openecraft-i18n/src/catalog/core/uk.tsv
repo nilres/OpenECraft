@@ -431,6 +431,7 @@ Copy ({}) of the archive of {}	Копія ({}) архіву від {}
 Copy ({}) of the archive of {}: {}	Копія ({}) архіву від {}: {}
 Core {}	Жила {}
 Core {} occurs more than once on cable {}	Жила {} трапляється в кабелі {} більше одного разу
+Cores and cross-section	Жили та переріз
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Кут на сторінці {} не відповідає своїм проводам: потрібен один провід у кожному з його двох напрямків і жодної точки підключення там

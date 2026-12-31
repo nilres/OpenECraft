@@ -5392,3 +5392,39 @@ fn many_copies_of_a_large_selection_show_as_outlines() {
     assert!((40..60).contains(&boxes), "{boxes}");
     assert!((4_000..12_000).contains(&shapes), "two copies with their wires, the rest as outlines: {shapes}");
 }
+
+/// Three wires with a cable definition line (id 30) over the first two, seen and selected.
+fn cable_line() -> (Project, Editor, egui::Context) {
+    let mut prj = Project::default();
+    for (id, x) in [(100, 40.0), (101, 48.0), (102, 56.0)] {
+        prj.pages[0].wires.push(Wire { id, a: p(x, 40.0), b: p(x, 100.0), ..Default::default() });
+    }
+    prj.cables.push(Cable { id: 90, tag: "-W1".into(), cores: "BN BU GNYE".into(), ..Default::default() });
+    prj.fix_next_id();
+    let id = cabledef::add(&mut prj, 0, p(36.0, 72.0), p(52.0, 72.0), "-W1");
+    let mut ed = Editor { selection: BTreeSet::from([id]), ..Default::default() };
+    let ctx = egui::Context::default();
+    ready(&mut ed, &ctx, &mut prj);
+    (prj, ed, ctx)
+}
+
+#[test]
+fn the_text_of_a_cable_definition_line_is_dragged_without_the_line() {
+    let (mut prj, mut ed, ctx) = cable_line();
+    let before = prj.clone();
+    let at = render::cable_def_text_bounds(&prj, &prj.pages[0], &prj.pages[0].cable_defs[0])[0].center();
+    drag(&mut ed, &ctx, &mut prj, 0, at, at + p(20.0, 12.0));
+    let def = prj.pages[0].cable_defs[0].clone();
+    assert!(def.text_offset.dist(p(20.0, 12.0)) < 3.0, "{:?}", def.text_offset);
+    prj.pages[0].cable_defs[0].text_offset = P::default();
+    assert_eq!(prj, before, "nothing else moved");
+}
+
+#[test]
+fn dragging_the_end_of_a_cable_definition_line_assigns_the_wire_it_reaches() {
+    let (mut prj, mut ed, ctx) = cable_line();
+    drag(&mut ed, &ctx, &mut prj, 0, p(52.0, 72.0), p(60.0, 72.0));
+    let def = &prj.pages[0].cable_defs[0];
+    assert_eq!((def.a, def.b), (p(36.0, 72.0), p(60.0, 72.0)));
+    assert_eq!(prj.pages[0].wires.iter().map(|w| w.core.as_str()).collect::<Vec<_>>(), ["BN", "BU", "GNYE"]);
+}

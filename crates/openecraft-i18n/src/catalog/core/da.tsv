@@ -433,6 +433,7 @@ Copy ({}) of the archive of {}	Kopi ({}) af arkivet fra {}
 Copy ({}) of the archive of {}: {}	Kopi ({}) af arkivet fra {}: {}
 Core {}	Leder {}
 Core {} occurs more than once on cable {}	Leder {} forekommer mere end én gang i kabel {}
+Cores and cross-section	Ledere og tværsnit
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hjørnet på side {} passer ikke til sine ledere: det kræver en leder i hver af dets to retninger og intet tilslutningspunkt der

@@ -433,6 +433,7 @@ Copy ({}) of the archive of {}	Cópia ({}) do arquivo de {}
 Copy ({}) of the archive of {}: {}	Cópia ({}) do arquivo de {}: {}
 Core {}	Veia {}
 Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}
+Cores and cross-section	Veias e seção
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	O canto na página {} não corresponde aos seus fios: precisa de um fio em cada uma das suas duas direções e nenhum ponto de conexão ali

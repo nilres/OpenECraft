@@ -2,7 +2,7 @@ use super::*;
 use openecraft_core::geom::p;
 use openecraft_core::graphics::Layer;
 use super::super::properties_panel::PropertiesOut;
-use super::super::testkit::{click, click_nth, frame, PropertiesKit};
+use super::super::testkit::{click, click_icon, click_nth, frame, PropertiesKit};
 
 /// Shows the segment table and the arc angles of `s` in two frames.
 fn shown(s: &mut Shape, origin: openecraft_core::geom::P) {
@@ -267,4 +267,45 @@ fn a_size_changed_in_the_panel_stays_when_the_arrangement_is_placed_again() {
     let mut prj = Project::clone(&kit.session.prj);
     assert_eq!(props::reapply(&mut prj, "Mine"), 1);
     assert_eq!(texts(&prj), [(4.4, true), (5.5, false)]);
+}
+
+/// The definition `id` on the page shown and its cable.
+fn definition(kit: &PropertiesKit, id: u64) -> (CableDef, Cable) {
+    let def = kit.session.prj.pages[kit.session.page].cable_defs.iter().find(|c| c.id == id).unwrap().clone();
+    let cable = kit.session.prj.cable(&def.cable).unwrap().clone();
+    (def, cable)
+}
+
+#[test]
+fn a_cable_definition_takes_the_part_of_its_cable_in_its_properties() {
+    let (mut kit, _, line) = with_definitions();
+    let part = openecraft_core::parts::Part { number: "CABLE.7X1".into(), description: "Cable of the test".into(), manufacturer: "Maker".into(), group: "Cables".into(), ..Default::default() };
+    kit.parts_db = openecraft_core::parts::PartsDb::new(vec![part]);
+    let rev = kit.session.history.rev;
+    let ctx = egui::Context::default();
+    // After "Rename cable…" and "Align core labels…".
+    click_nth(&ctx, "…", 2, egui::PointerButton::Primary, egui::Modifiers::NONE, &mut |ui| graphic(&mut kit, line, ui));
+    let out = click(&ctx, "CABLE.7X1", egui::Modifiers::NONE, &mut |ui| graphic(&mut kit, line, ui));
+    assert!(out.messages.is_empty());
+    assert_eq!(definition(&kit, line).1.part, "CABLE.7X1");
+    assert_eq!(kit.session.history.rev, rev + 1, "one step");
+    let (_, texts) = frame(&ctx, Vec::new(), &mut |ui| graphic(&mut kit, line, ui));
+    assert!(texts.iter().any(|t| t.0 == "Maker") && texts.iter().any(|t| t.0 == "Cable of the test"), "{texts:?}");
+    kit.session.undo();
+    assert_ne!(definition(&kit, line).1.part, "CABLE.7X1");
+}
+
+#[test]
+fn a_cable_definition_chooses_what_it_shows() {
+    let (mut kit, _, line) = with_definitions();
+    let ctx = egui::Context::default();
+    let rev = kit.session.history.rev;
+    click_icon(&ctx, "Remove", &mut |ui| graphic(&mut kit, line, ui));
+    assert_eq!(definition(&kit, line).0.shown_keys(), ["cable.type", "cable.size"]);
+    click_icon(&ctx, "Move down", &mut |ui| graphic(&mut kit, line, ui));
+    assert_eq!(definition(&kit, line).0.shown_keys(), ["cable.size", "cable.type"]);
+    assert_eq!(kit.session.history.rev, rev + 2, "each click is a step");
+    kit.session.undo();
+    kit.session.undo();
+    assert_eq!(definition(&kit, line).0.shown, None);
 }

@@ -431,6 +431,7 @@ Copy ({}) of the archive of {}	Копия ({}) архива от {}
 Copy ({}) of the archive of {}: {}	Копия ({}) архива от {}: {}
 Core {}	Жила {}
 Core {} occurs more than once on cable {}	Жила {} встречается в кабеле {} более одного раза
+Cores and cross-section	Жилы и сечение
 Cores used	Занято жил
 Cores × cross-section	Жилы × сечение
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Угол на странице {} не соответствует своим проводам: нужен один провод в каждом из его двух направлений и никакой точки подключения там

@@ -403,6 +403,7 @@ Copy ({}) of the archive of {}	{1} 的归档的副本（{0}）
 Copy ({}) of the archive of {}: {}	{1} 的归档的副本（{0}）：{2}
 Core {}	芯线 {}
 Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次
+Cores and cross-section	芯线和截面积
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	第 {} 页上的拐角与其连接线不匹配：需要两个方向各一条连接线，且该处不能有连接点

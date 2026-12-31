@@ -145,6 +145,7 @@ Category, e.g. coils, contacts, terminals, plc	Категорія, напр. coi
 Centre from the rear wall in mm	Центр від задньої стінки в мм
 Centre from the top of the enclosure in mm	Центр від верхнього краю корпусу в мм
 Changes a T-junction (direction, variant, representation), a corner (arms), a crossing (line, variant, representation) or a bridge (direction, representation)	Змінює Т-подібний вузол (напрямок, варіант, зображення), кут (плечі), перехрестя (лінія, варіант, зображення) або міст (напрямок, зображення)
+Changes a cable definition line: its ends (the wires it crosses then take free cores as when it is drawn, those it no longer crosses keep theirs) and the properties of the cable shown at it	Змінює лінію визначення кабелю: її кінці (перетнуті проводи отримують вільні жили, як під час креслення, більше не перетнуті зберігають свої) та показані біля неї властивості кабелю
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Змінює клітинку таблиці: позначення пристрою, текст функції, опис, виріб; номер проводу, колір, переріз, кабель, жила; колодка, клема
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Змінює двері чи вікно приміщення: як відчиняється (петлі зліва чи справа, всередину чи назовні, або розсувні), положення вздовж стіни, розмір і підвіконня
 Changes a placed symbol; when it moves, connected wire ends follow	Змінює розміщений символ; коли він переміщується, кінці підключених проводів слідують за ним
@@ -527,6 +528,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Ідентифікатор елемента компонування (з mounting_list)
 Id of the path or reservation	Ідентифікатор траси або резервування
 Id of the region	Id області
+Id of the symbol, wire or cable definition line the text belongs to	Id символу, проводу або лінії визначення кабелю, до якої належить текст
 Id of the text	Ідентифікатор тексту
 Id of the wire	ID проводу
 Identifier or code of the same level to put it before; empty: at the end	Позначення або код того самого рівня, перед яким його поставити; порожньо: у кінець
@@ -593,6 +595,7 @@ Key of the type	Ключ типу
 Key of the type (list_page_types)	Ключ типу (list_page_types)
 Key, e.g. user.coupling_relay	Ключ, напр. user.coupling_relay
 Key, e.g. user.customer_code	Ключ, напр. user.customer_code
+Keys of the properties of the cable and its part shown at the line, in order; as a rule cable.tag, cable.type and cable.size, an empty list shows none	Ключі властивостей кабелю та його виробу, показаних біля лінії, за порядком; зазвичай cable.tag, cable.type і cable.size, порожній список не показує жодної
 Keys of the routes, comma separated (all if missing)	Ключі трас через кому (усі, якщо не вказано)
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	Плата KiCad (вміст файлу .kicad_pcb): її контур визначає розмір виробу
 KiCad netlist of the board: the content of its .net export	Список з’єднань KiCad плати (вміст файлу .net)
@@ -706,6 +709,7 @@ Lists the subprojects taken out of the project, or the project it was taken from
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Перелічує символи, запропоновані для розміщення, з їхніми точками підключення відносно точки вставлення; виведений з ужитку лише тоді, коли запит є його ключем або назвою
 Lists the terminal strips with their number of terminals and length on the rail	Перелічує клемні колодки з кількістю клем і довжиною на рейці
 Lists the terminations chosen for wire ends and the kinds there are	Перелічує вибрані оконцювання кінців проводів і наявні види
+Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Перелічує тексти символів, проводів і ліній визначення кабелю сторінки, як їх показує режим тексту, також порожні: назву поля, його текст, область у мм і налаштування
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Перелічує основні написи (вбудовані та власні проєкту) з їхніми елементами, типовий напис і заповнювачі
 Lists the translation dictionary of the project texts (source line and translations)	Перелічує словник перекладів текстів проєкту (рядок оригіналу та переклади)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Перелічує призначення, які може мати приміщення для розрахунку освітлення, з освітленістю (lx), рівномірністю та межею оцінки засліплення (UGR), які вимагає кожне
@@ -786,6 +790,7 @@ Moves a structure identifier among the identifiers of its level, or a code of a 
 Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Переміщує символ пристрою, також на іншу сторінку: він зберігає свій ідентифікатор, позначення та зв’язки; проводи сторінки, яку він залишає, лишаються на ній. На тій самій сторінці move_items переміщує кілька елементів
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Переміщує символ бібліотеки проєкту перед іншим символом його бібліотеки в центрі вставлення; змінюються лише ключі сортування
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Переміщує клему перед іншою клемою її колодки; у колодці з ярусами на символах переміщується весь блок; нічого не перенумеровується
+Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Зсуває текст символу, проводу або лінії визначення кабелю на зміщення в мм, як під час перетягування в режимі тексту
 Moves an air-termination rod, changes its height, renames or removes it	Переміщує блискавкоприймальний стрижень, змінює його висоту, перейменовує чи видаляє його
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Переміщує корпус або приміщення в порядку дерева корпусів і приміщень: перед іншим або після нього (корпус у ряду — в межах ряду з новим з’єднанням або разом із рядом; приміщення — серед приміщень, на поверх іншого)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Переміщує один кінець проводу: він від'єднується від того, до чого підключений, і підключається до того, чого торкається; провід залишається прямокутним
@@ -903,6 +908,7 @@ No sky is \"{}\": clear, partly_cloudy or overcast	Немає неба з наз
 No source {}	Немає джерела {}
 No standard of the project has {} {}	Жоден стандарт проєкту не має {} {}
 No standard size of {} holds the layout of {}	Жоден стандартний розмір {} не вміщує компонування {}
+No symbol, wire or cable definition line with id {} on this page	На цій сторінці немає символу, проводу або лінії визначення кабелю з id {}
 No text with id {}	Немає тексту з ідентифікатором {}
 No three wires meet at {} / {} mm: give the direction of the stem	У точці {} / {} мм не сходяться три проводи: вкажіть напрямок ніжки
 No transformer: set {} first	Немає трансформатора: спочатку задайте {}
@@ -940,6 +946,7 @@ Numbers the pages with a start value and step; released pages keep their name	Н
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Нумерує клеми колодки 1 … n у порядку колодки; нечислові позначення, як-от PE, зберігаються
 Numbers the wires by the numbering scheme of the project	Нумерує проводи за схемою нумерації проєкту
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=значення, OPTION!=значення, OPTION=a|b, об’єднані через & (порожньо: завжди)
+Object {} has no text field {}	Об'єкт {} не має текстового поля {}
 Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Об’єкти відкритого проєкту повторюють ідентифікатор: спершу виправте їх (Перевірити проєкт, check_project_data з repair)
 Observer: its id as list_lighting shows it	Спостерігач: його id, як його показує list_lighting
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Зміщення позначення кабелю біля проводу від його автоматичного місця, одна точка [dx, dy] у мм (без точки = автоматично)
@@ -969,6 +976,7 @@ Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Лише стор
 Only the pages of this work area (list_structure)	Лише сторінки цієї робочої області (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Лише налаштування цього рівня: default, company, workstation, user або project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Лише символи цього пристрою або визначення кабелю цього кабелю (його позначення)
+Only the texts of this symbol, wire or cable definition line	Лише тексти цього символу, проводу або лінії визначення кабелю
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Лише ці елементи, у вигляді <kind>:<key> через кому (імена, які перелічує відповідь). Елемент із позначкою uncertain надсилається, лише якщо названий тут: історія не показує, що його стан отримано зі стану в головній бібліотеці, який надсилання перезапише для всіх
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property
@@ -1425,6 +1433,7 @@ Take the light distribution away	Вилучити світлорозподіл
 Take the year of weather away	Вилучити рік погоди
 Takes a piece of furniture out of its room	Вилучає меблі з їхнього приміщення
 Takes a task area out of its room	Вилучає зону зорової задачі з її приміщення
+Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Повертає текст символу, проводу або лінії визначення кабелю на автоматичне місце та до автоматичних налаштувань; без поля лише місця позначення, напису або назви, перехресного посилання та текстів графіки символу
 Takes an escape route off its level	Вилучає евакуаційний шлях з його рівня
 Takes an observer out of its room	Вилучає спостерігача з його приміщення
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Переносить корпус, налаштований у конфігураторі виробника корпусів (JSON): система, розмір, компоненти, аксесуари й вирізи
@@ -1441,6 +1450,7 @@ Terminal designation to put it before; without it: at the end	Позначенн
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Позначення клеми або ключ клеми на ярусі, заданому на символі (3@2)
 Terminal designations in strip order, separated by commas	Позначення клем у порядку колодки через кому
 Terminal order, levels, jumpers, spare terminals and accessories	Порядок клем, яруси, перемички, резервні клеми та аксесуари
+Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Текстове поле, як його називає list_text_fields: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable або cable_definition
 Text height in mm (0: fitted to the page)	Висота тексту в мм (0: за розміром сторінки)
 Text height in mm (default 3.5)	Висота тексту в мм (за замовчуванням 3.5)
 Text in id, name or order number	Текст в ідентифікаторі, назві або номері для замовлення
@@ -1651,6 +1661,7 @@ Unknown state: {}	Невідомий стан: {}
 Unknown station kind: {}	Невідомий вид станції: {}
 Unknown table: {}	Невідома таблиця: {}
 Unknown termination: {}	Невідоме оконцювання: {}
+Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Невідоме текстове поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable або cable_definition)
 Unknown value for per: {} (connection or wire)	Невідоме значення per: {} (connection або wire)
 Unknown vertical anchor: {}	Невідома вертикальна прив’язка: {}
 Unknown way of opening: {}	Невідомий спосіб відчинення: {}

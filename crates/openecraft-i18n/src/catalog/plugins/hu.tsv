@@ -145,6 +145,7 @@ Category, e.g. coils, contacts, terminals, plc	Kategória, pl. coils, contacts, 
 Centre from the rear wall in mm	Középpont a hátfaltól mm-ben
 Centre from the top of the enclosure in mm	Középpont a szekrény tetejétől mm-ben
 Changes a T-junction (direction, variant, representation), a corner (arms), a crossing (line, variant, representation) or a bridge (direction, representation)	Megváltoztat egy T-elemet (irány, változat, ábrázolás), egy sarkot (karok), egy kereszteződést (vonal, változat, ábrázolás) vagy egy hidat (irány, ábrázolás)
+Changes a cable definition line: its ends (the wires it crosses then take free cores as when it is drawn, those it no longer crosses keep theirs) and the properties of the cable shown at it	Módosít egy kábeldefiníciós vonalat: a végeit (a keresztezett vezetékek szabad ereket kapnak, mint rajzoláskor, a már nem keresztezettek megtartják a sajátjukat) és a kábel mellette megjelenő tulajdonságait
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Módosítja egy táblázat egy celláját: készülékazonosító, funkciószöveg, leírás, alkatrész; vezetékszám, szín, keresztmetszet, kábel, ér; sorkapocsléc, sorkapocs
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Módosítja egy helyiség ajtaját vagy ablakát: hogyan nyílik (zsanér balra vagy jobbra, befelé vagy kifelé, vagy toló), helyét a fal mentén, méretét és parapetjét
 Changes a placed symbol; when it moves, connected wire ends follow	Módosít egy elhelyezett szimbólumot; ha elmozdul, a csatlakozó vezetékvégek követik
@@ -527,6 +528,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Az elrendezési elem azonosítója (a mounting_list alapján)
 Id of the path or reservation	Az út vagy foglalás azonosítója
 Id of the region	A tartomány azonosítója
+Id of the symbol, wire or cable definition line the text belongs to	Annak a szimbólumnak, vezetéknek vagy kábeldefiníciós vonalnak az azonosítója, amelyhez a szöveg tartozik
 Id of the text	A szöveg azonosítója
 Id of the wire	A vezeték azonosítója
 Identifier or code of the same level to put it before; empty: at the end	Az ugyanazon a szinten lévő azonosító vagy kód, amely elé kerül; üres: a végére
@@ -593,6 +595,7 @@ Key of the type	A típus kulcsa
 Key of the type (list_page_types)	A típus kulcsa (list_page_types)
 Key, e.g. user.coupling_relay	Kulcs, pl. user.coupling_relay
 Key, e.g. user.customer_code	Kulcs, pl. user.customer_code
+Keys of the properties of the cable and its part shown at the line, in order; as a rule cable.tag, cable.type and cable.size, an empty list shows none	A vonalnál megjelenő kábel- és cikktulajdonságok kulcsai sorrendben; rendszerint cable.tag, cable.type és cable.size, üres lista egyet sem mutat
 Keys of the routes, comma separated (all if missing)	A nyomvonalak kulcsai vesszővel elválasztva (ha hiányzik: az összes)
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	KiCad NYÁK (a .kicad_pcb fájl tartalma): a körvonala adja az alkatrész méretét
 KiCad netlist of the board: the content of its .net export	A NYÁK KiCad hálózati listája (a .net fájl tartalma)
@@ -706,6 +709,7 @@ Lists the subprojects taken out of the project, or the project it was taken from
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Felsorolja az elhelyezésre felkínált szimbólumokat a beszúrási ponthoz viszonyított csatlakozási pontjaikkal; a kivontat csak akkor, ha a keresés a kulcsa vagy a neve
 Lists the terminal strips with their number of terminals and length on the rail	Felsorolja a sorkapocsléceket a sorkapcsok számával és a sínen elfoglalt hosszal
 Lists the terminations chosen for wire ends and the kinds there are	Felsorolja a vezetékvégekhez választott lezárásokat és a meglévő fajtákat
+Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Felsorolja egy oldal szimbólumainak, vezetékeinek és kábeldefiníciós vonalainak szövegeit úgy, ahogyan a szöveg mód mutatja, az üreseket is: a mező nevét, szövegét, területét mm-ben és beállításait
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Felsorolja a szövegmezőket (beépített és a projekt saját) elemeikkel, a projekt alapértelmezését és a helyőrzőket
 Lists the translation dictionary of the project texts (source line and translations)	Felsorolja a projektszövegek fordítási szótárát (forrássor és fordítások)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Felsorolja a használatokat, amelyeket egy helyiség a világításszámításhoz kaphat, a megvilágítással (lx), az egyenletességgel és a káprázási érték határával (UGR), amelyet mindegyik kér
@@ -786,6 +790,7 @@ Moves a structure identifier among the identifiers of its level, or a code of a 
 Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Áthelyezi egy készülék szimbólumát, akár másik oldalra is: megtartja azonosítóját, készülékazonosítóját és kapcsolatait; az elhagyott oldal vezetékei ott maradnak. Ugyanazon az oldalon a move_items több elemet helyez át
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	A projektkönyvtár egy szimbólumát a könyvtára egy másik szimbóluma elé helyezi a beszúrási központban; csak a rendezési kulcsok változnak
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Egy sorkapcsot a léce egy másik sorkapcsa elé helyez; olyan lécen, amelynek szimbólumain szintek vannak, az egész blokk mozog; semmit sem számoz újra
+Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Egy szimbólum, vezeték vagy kábeldefiníciós vonal szövegét mm-ben megadott eltolással mozgatja, mint a húzás szöveg módban
 Moves an air-termination rod, changes its height, renames or removes it	Áthelyez egy felfogórudat, módosítja a magasságát, átnevezi vagy eltávolítja
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Áthelyez egy szekrényt vagy helyiséget a szekrények és helyiségek fájának sorrendjében: egy másik elé vagy mögé (a sorolt szekrényt a szekrénysorán belül, újra sorolva, vagy a szekrénysorral együtt; a helyiséget a helyiségek között, a másik szintjére)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Egy vezeték egyik végét mozgatja: leválik arról, amihez csatlakozik, és csatlakozik ahhoz, amibe ütközik; a vezeték derékszögű marad
@@ -903,6 +908,7 @@ No sky is \"{}\": clear, partly_cloudy or overcast	Nincs ilyen ég: \"{}\": clea
 No source {}	Nincs {} forrás
 No standard of the project has {} {}	A projekt egyik szabványában sincs {} {}
 No standard size of {} holds the layout of {}	A(z) {} egyik szabványos mérete sem fogadja be a(z) {} elrendezését
+No symbol, wire or cable definition line with id {} on this page	Ezen az oldalon nincs {} azonosítójú szimbólum, vezeték vagy kábeldefiníciós vonal
 No text with id {}	Nincs {} azonosítójú szöveg
 No three wires meet at {} / {} mm: give the direction of the stem	A(z) {} / {} mm pontban nem találkozik három vezeték: adja meg a szár irányát
 No transformer: set {} first	Nincs transzformátor: előbb állítsa be ezt: {}
@@ -940,6 +946,7 @@ Numbers the pages with a start value and step; released pages keep their name	Sz
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Lécsorrendben 1 … n számozza egy léc sorkapcsait; a nem numerikus megnevezések, például PE, megmaradnak
 Numbers the wires by the numbering scheme of the project	A projekt számozási sémája szerint számozza a vezetékeket
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=érték, OPTION!=érték, OPTION=a|b, & jellel összekapcsolva (üres: mindig)
+Object {} has no text field {}	A(z) {} objektumnak nincs {} szövegmezője
 Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	A megnyitott projekt objektumai ismétlik az azonosítót: előbb javítsa ki őket (Projekt ellenőrzése, check_project_data a repair beállítással)
 Observer: its id as list_lighting shows it	Megfigyelő: azonosítója, ahogy a list_lighting mutatja
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	A vezetéknél megjelenített kábelazonosító eltolása az automatikus helyétől, egy pont [dx, dy] mm-ben (nincs pont = automatikus)
@@ -969,6 +976,7 @@ Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Csak ennek a stru
 Only the pages of this work area (list_structure)	Csak ennek a munkaterületnek az oldalai (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Csak az erről a szintről származó beállítások: default, company, workstation, user vagy project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Csak ennek az eszköznek a szimbólumai vagy ennek a kábelnek a kábeldefiníciói (a jelölése)
+Only the texts of this symbol, wire or cable definition line	Csak ennek a szimbólumnak, vezetéknek vagy kábeldefiníciós vonalnak a szövegei
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Csak ezek az elemek, <kind>:<key> alakban, vesszővel elválasztva (a válaszban felsorolt nevek). Az uncertain jelölésű elem csak akkor kerül elküldésre, ha itt szerepel: az előzmények nem mutatják, hogy az állapota a törzskönyvtárban lévőből készült, amelyet a küldés mindenkinél felülír
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Csak ezek a típusok, vesszővel elválasztva: page, device, function_text, text, wire_number, terminal, cable, part, description, property
@@ -1425,6 +1433,7 @@ Take the light distribution away	A fényeloszlás eltávolítása
 Take the year of weather away	Az időjárási év eltávolítása
 Takes a piece of furniture out of its room	Kiveszi a bútort a helyiségéből
 Takes a task area out of its room	Kiveszi a látási feladat területét a helyiségéből
+Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Egy szimbólum, vezeték vagy kábeldefiníciós vonal szövegét visszaállítja automatikus helyére és beállításaira; mező nélkül csak egy szimbólum jelének, nevének, kereszthivatkozásának és grafikus szövegeinek helyét
 Takes an escape route off its level	Eltávolít egy menekülési útvonalat a szintjéről
 Takes an observer out of its room	Kiveszi a megfigyelőt a helyiségéből
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Átvesz egy szekrénygyártó konfigurátorában konfigurált szekrényt (JSON): rendszer, méret, komponensek, tartozékok és kivágások
@@ -1441,6 +1450,7 @@ Terminal designation to put it before; without it: at the end	Annak a sorkapocsn
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Sorkapocs megnevezése, vagy a szimbólumon megadott szinten lévő sorkapocs kulcsa (3@2)
 Terminal designations in strip order, separated by commas	Sorkapocs-megnevezések lécsorrendben, vesszővel elválasztva
 Terminal order, levels, jumpers, spare terminals and accessories	Sorkapocssorrend, szintek, áthidalások, tartalék sorkapcsok és tartozékok
+Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Szövegmező, ahogyan a list_text_fields megnevezi: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition
 Text height in mm (0: fitted to the page)	Szövegmagasság mm-ben (0: az oldalhoz igazítva)
 Text height in mm (default 3.5)	Szövegmagasság mm-ben (alapértelmezés: 3.5)
 Text in id, name or order number	Szöveg az azonosítóban, a névben vagy a rendelési számban
@@ -1651,6 +1661,7 @@ Unknown state: {}	Ismeretlen állapot: {}
 Unknown station kind: {}	Ismeretlen állomásfajta: {}
 Unknown table: {}	Ismeretlen táblázat: {}
 Unknown termination: {}	Ismeretlen lezárás: {}
+Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ismeretlen szövegmező: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition)
 Unknown value for per: {} (connection or wire)	Ismeretlen per érték: {} (connection vagy wire)
 Unknown vertical anchor: {}	Ismeretlen függőleges horgony: {}
 Unknown way of opening: {}	Ismeretlen nyitási mód: {}

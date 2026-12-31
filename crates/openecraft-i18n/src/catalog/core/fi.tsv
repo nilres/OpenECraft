@@ -711,6 +711,7 @@ Copy ({}) of the archive of {}: {}	Kopio ({}) arkistosta {}: {}
 Core {}	Johdin {}
 Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran
 Cores against the cable part	Johtimet kaapeliosaa vasten
+Cores and cross-section	Johtimet ja poikkipinta
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sivun {} kulma ei sovi johtimiinsa: se tarvitsee yhden johtimen kumpaankin suuntaansa eikä liitäntäpistettä siinä

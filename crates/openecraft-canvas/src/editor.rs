@@ -126,13 +126,13 @@ fn direction(c: P, q: P) -> f32 {
 }
 
 /// Text that can be dragged on its own: the tag block, a placed property, a connection point
-/// designation, the interruption texts or the contact image of a symbol, or a placed label or a
-/// cable core text of a wire ([`text_fields::FieldKey`]).
+/// designation, the interruption texts or the contact image of a symbol, the texts of a cable
+/// definition line, or a placed label or a cable core text of a wire ([`text_fields::FieldKey`]).
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct PropHandle(u64, FieldKey);
 
 impl PropHandle {
-    /// The symbol or wire the text belongs to.
+    /// The symbol, wire or cable definition line the text belongs to.
     fn id(self) -> u64 {
         self.0
     }
@@ -1946,8 +1946,8 @@ impl Editor {
         self.wire_labels.iter().rev().find(|l| graphics::shown(prj, &l.layer, false) && !graphics::locked(prj, &l.layer) && in_corners(&l.corners(), q, tol))
     }
 
-    /// A text of a wire under `q`, or the tag block, a placed property or another text of a
-    /// selected symbol, unless its layer is hidden or locked.
+    /// A text of a wire under `q`, the texts of a selected cable definition line, or the tag block, a
+    /// placed property or another text of a selected symbol, unless its layer is hidden or locked.
     fn prop_hit(&self, prj: &Project, idx: &Index, page_i: usize, q: P) -> Option<PropHandle> {
         let page = &prj.pages[page_i];
         if let Some((id, which, _)) = self.core_label_hits.iter().find(|(_,_,r)| r.expand((2. / self.zoom).max(0.3)).contains(q)) {
@@ -1955,6 +1955,9 @@ impl Editor {
         }
         if let Some(l) = self.wire_label_at(prj, q) {
             return Some(PropHandle(l.wire, FieldKey::Label(l.index)));
+        }
+        if let Some(c) = page.cable_defs.iter().find(|c| self.selection.contains(&c.id) && render::cable_def_text_bounds(prj, page, c).iter().any(|r| r.expand(0.3).contains(q))) {
+            return Some(PropHandle(c.id, FieldKey::CableDef));
         }
         for s in page.symbols.iter().filter(|s| self.selection.contains(&s.id)) {
             let def = prj.symbol(&s.sym);
@@ -2561,7 +2564,7 @@ impl Editor {
                 }
             }
         }
-        // Handles of the movable texts of a single selected symbol or wire.
+        // Handles of the movable texts of a single selected symbol, wire or cable definition line.
         if self.tool == Tool::Select && !self.text_mode && self.selection.len() == 1 && editable {
             let page = &seen.pages[page_i];
             let mut boxes: Vec<R> = Vec::new();
@@ -2584,6 +2587,9 @@ impl Editor {
             if let Some(w) = page.wires.iter().find(|w| self.selection.contains(&w.id)) {
                 boxes.extend(self.core_label_hits.iter().filter(|(id,_,_)| *id == w.id).map(|(_,_,r)| *r));
                 boxes.extend(self.wire_labels.iter().filter(|l| l.wire == w.id && layer_usable(seen, &l.layer)).map(render::PlacedWireLabel::bounds));
+            }
+            if let Some(c) = page.cable_defs.iter().find(|c| self.selection.contains(&c.id)) {
+                boxes.extend(render::cable_def_text_field(seen, page, c).map(|f| f.1));
             }
             for r in boxes {
                 let sr = Rect::from_min_max(self.w2s(rect, r.min), self.w2s(rect, r.max)).expand(1.0);
@@ -4008,6 +4014,11 @@ impl Editor {
                     // Dropped where it was, a text of the graphics is not user defined.
                     self.text_seen.extend(moving.iter().filter(|(h, _)| matches!(h.1, FieldKey::Symbol(_))).map(|(h, _)| h.0));
                     self.reattach_labels(prj, page_i, &moving);
+                }
+                Drag::Grip { grab, last: Some(_) } if prj.pages[page_i].cable_defs.iter().any(|c| c.id == grab.id) => {
+                    if let Some(plan) = grips::finish(prj.write(), page_i, &grab) {
+                        out.message = Some(plan.summary());
+                    }
                 }
                 Drag::Prop { .. } | Drag::FieldTurn { .. } | Drag::FieldWidth { .. } | Drag::Grip { .. } | Drag::Turn { .. } | Drag::Bend { .. } | Drag::Row { .. } | Drag::None => {}
             }

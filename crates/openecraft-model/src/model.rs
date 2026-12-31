@@ -4188,6 +4188,13 @@ pub struct CableDef {
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+    /// How far its texts are from their usual place at the end of the line.
+    #[serde(skip_serializing_if = "stored_default")]
+    pub text_offset: P,
+    /// Keys of the properties of the cable shown at the line, in order; without them its tag,
+    /// type and cores with cross-section ([`CableDef::shown_keys`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shown: Option<Vec<String>>,
 }
 
 device_ref::ref_pairs!(CableDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {
@@ -4268,11 +4275,33 @@ struct PointIds {
 /// How near to a wire a definition point lies on it, in millimetres.
 pub const ON_WIRE: f32 = 0.01;
 
+/// The properties a cable definition line shows as long as none are chosen for it.
+pub const CABLE_DEF_SHOWN: [&str; 3] = ["cable.tag", "cable.type", "cable.size"];
+
 impl CableDef {
     /// Sets the cable tag (see [`Wire::set_cable`]).
     pub fn set_cable(&mut self, tag: impl Into<String>) {
         self.cable = tag.into();
         self.cable_ref = Default::default();
+    }
+
+    /// The keys of the properties shown at the line, in order.
+    pub fn shown_keys(&self) -> Vec<&str> {
+        self.shown.as_ref().map_or_else(|| CABLE_DEF_SHOWN.to_vec(), |keys| keys.iter().map(String::as_str).collect())
+    }
+
+    /// Shows the properties `keys` at the line; the usual ones are kept as no choice.
+    pub fn show(&mut self, keys: Vec<String>) {
+        self.shown = Some(keys).filter(|keys| *keys != CABLE_DEF_SHOWN);
+    }
+
+    /// Moves, turns or mirrors the line by `f`; what was moved by hand turns with it.
+    pub fn map(&mut self, f: impl Fn(P) -> P) {
+        let turned = f(self.a + self.text_offset) - f(self.a);
+        if !turned.same(self.text_offset) {
+            self.text_offset = turned;
+        }
+        (self.a, self.b) = (f(self.a), f(self.b));
     }
 }
 
