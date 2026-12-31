@@ -2196,8 +2196,10 @@ Place in the plant	在工厂中的位置
 Place in the room	房间中的位置
 Place in the site plan	在总平面图中放置
 Place text	放置文本
+Place the built-in symbol	放置内置符号
 Place the georeferenced point everything is measured from	放置用于测量一切的地理参考点
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	在总平面图中放置设施的地理参考点；其坐标在建筑窗格中输入，所有点都从它测量
+Place the imported symbol	放置导入的符号
 Place with the mouse	用鼠标放置
 Placed by hand	手动放置
 Placed by hand; choosing a side places them anew.	已手动放置；选择一侧会重新放置它们。
@@ -3098,6 +3100,7 @@ The hours of use with the blinds as they are set	遮阳帘按设定时的使用�
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	当地一年中日光小时的一半所达到的室外照度；0：未知，房间按其用途要求采光系数
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	开阔阴天天空下的照度，房间据此连同灯具和日光一起显示
 The import scheme comes from the standard {}: give it another name to store it as the project's own	导入方案来自标准 {}：请为其指定其他名称，以便存为项目自己的方案
+The imported symbol of {} lacks connection points of its poles: {}	{} 的导入符号缺少其极的连接点：{}
 The input reads its connection again, the output follows the program	输入重新读取其连接，输出跟随程序
 The installation file {} could not be read and switches nothing	无法读取安装文件 {}，它不会更改任何设置
 The installation file {} has a value of update_check OpenECraft does not know: {}	安装文件 {} 的 update_check 值 OpenECraft 不认识：{}

@@ -3286,8 +3286,10 @@ Place in the plant	Paikka laitoksessa
 Place in the room	Paikka huoneessa
 Place in the site plan	Sijoita asemapiirrokseen
 Place text	Sijoita teksti
+Place the built-in symbol	Sijoita sisäinen symboli
 Place the georeferenced point everything is measured from	Sijoita georeferoitu piste, josta kaikki mitataan
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Sijoita laitoksen georeferoitu piste asemapiirrokseen; sen koordinaatit annetaan Rakennukset-paneelissa, ja jokainen piste mitataan siitä
+Place the imported symbol	Sijoita tuotu symboli
 Place the part	Sijoita osa
 Place with the mouse	Sijoita hiirellä
 Placed by hand	Sijoitettu käsin
@@ -4705,6 +4707,7 @@ The hours of use with the blinds as they are set	Käyttötunnit kaihtimet asetet
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Ulkoinen valaistusvoimakkuus, jonka vuoden päivänvalotuntien puolikas saavuttaa paikalla; 0: ei tiedossa, tilat vaativat käyttötarkoituksensa päivänvalokertoimen
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Avoimen, pilvisen taivaan alla oleva valaistusvoimakkuus, jolla tilat näytetään valaisimineen ja päivänvaloineen yhdessä
 The import scheme comes from the standard {}: give it another name to store it as the project's own	Tuontimalli tulee standardista {}: anna sille toinen nimi tallentaaksesi sen projektin omana
+The imported symbol of {} lacks connection points of its poles: {}	Osan {} tuodusta symbolista puuttuu napojen liitäntäpisteitä: {}
 The input reads its connection again, the output follows the program	Tulo lukee jälleen liitäntäänsä, lähtö seuraa ohjelmaa
 The installation file {} could not be read and switches nothing	Asennustiedostoa {} ei voitu lukea, eikä se muuta mitään
 The installation file {} has a value of update_check OpenECraft does not know: {}	Asennustiedostossa {} on update_check-arvo, jota OpenECraft ei tunne: {}

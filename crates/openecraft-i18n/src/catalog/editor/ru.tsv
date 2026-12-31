@@ -2266,8 +2266,10 @@ Place in the plant	Место на объекте
 Place in the room	Место в помещении
 Place in the site plan	Разместить на генплане
 Place text	Разместить текст
+Place the built-in symbol	Разместить встроенный символ
 Place the georeferenced point everything is measured from	Разместить геопривязанную точку, от которой всё измеряется
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Разместить геопривязанную точку установки на генплане; её координаты вводятся на панели Здания, каждая точка измеряется от неё
+Place the imported symbol	Разместить импортированный символ
 Place with the mouse	Разместить мышью
 Placed by hand	Размещено вручную
 Placed by hand; choosing a side places them anew.	Размещены вручную; выбор стороны размещает их заново.
@@ -3204,6 +3206,7 @@ The hours of use with the blinds as they are set	Часы использован
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Освещённость снаружи, которой достигает половина светлых часов года в этом месте; 0: неизвестна, помещения требуют коэффициент естественной освещённости своего назначения
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Освещённость под открытым пасмурным небом, при которой помещения показаны со светильниками и дневным светом вместе
 The import scheme comes from the standard {}: give it another name to store it as the project's own	Схема импорта взята из стандарта {}: дайте ей другое имя, чтобы сохранить её как собственную схему проекта
+The imported symbol of {} lacks connection points of its poles: {}	У импортированного символа {} нет точек подключения полюсов: {}
 The input reads its connection again, the output follows the program	Вход снова считывает своё подключение, выход управляется программой
 The installation file {} could not be read and switches nothing	Файл установки {} не удалось прочитать, он ничего не переключает
 The installation file {} has a value of update_check OpenECraft does not know: {}	Файл установки {} содержит значение update_check, которого OpenECraft не знает: {}

@@ -236,7 +236,9 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
 - **Variantes de symbole** (onglet *Graphiques*) : les symboles qu'un import EPLAN (EDZ, XML d'articles) a donnés à
   l'article, chacun avec son dessin, sa clé, son type de fonction, son canal API, ses avertissements et ses placements
   non résolus. **Définir par défaut** fait d'une variante la fonction principale, placée quand aucune variante n'est
-  choisie (une macro du fabricant passe avant). **Retirer** en enlève une ; les symboles déjà placés gardent leur
+  choisie (une macro du fabricant passe avant). Sans choix par défaut, quand il manque au symbole importé les pôles d'un
+  disjoncteur, d'un disjoncteur-moteur ou d'un interrupteur principal, l'éditeur demande s'il faut placer le symbole
+  intégré ou le symbole importé. **Retirer** en enlève une ; les symboles déjà placés gardent leur
   dessin. **Modifier le symbole** ouvre le symbole dans l'éditeur de symboles dès que le projet l'a, donc après le
   placement de la variante ; la modification se voit sur chaque placement du projet, l'article lui-même garde le dessin
   importé. Le choix par défaut et les retraits restent quand l'article est importé de nouveau ou mis à jour depuis le

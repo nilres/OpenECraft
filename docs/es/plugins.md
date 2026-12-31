@@ -1222,6 +1222,9 @@ proyecto vaya así al servidor de artículos.
 convierte la `variant` de esa clave en la que `place_part` coloca sin `variant`, `remove_part_variant` la retira; ambos
 responden con la lista. Los datos del artículo guardan estas elecciones en `eplan_choices` (`default`, `removed`), para
 que otra importación no las deshaga. Los tipos de función de las variantes quedan como se importaron.
+Cuando al símbolo importado que coloca `place_part` le faltan polos de un interruptor automático, un guardamotor o un
+interruptor principal, la respuesta los da en `missing_poles`, con una `note` y, en `built_in_symbol`, la clave que como
+`variant` coloca el símbolo integrado; el editor pregunta al usuario.
 
 `place_part` y `assign_part` añaden los accesorios obligatorios de un artículo que el dispositivo no
 tenía, y listan los añadidos en `accessories` y los que aún se pueden elegir en `offered_accessories`

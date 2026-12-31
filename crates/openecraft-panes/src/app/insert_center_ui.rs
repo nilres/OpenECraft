@@ -27,6 +27,56 @@ impl Entry {
     }
 }
 
+/// A part to be placed whose imported symbol lacks poles (`unplaced::lacks_poles`): the user says with which symbol.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PolesQuestion {
+    pub number: String,
+    /// The connection points the imported symbol lacks.
+    pub missing: Vec<String>,
+    /// Where the part was dropped; `None`: it is placed by the next click.
+    pub drop: Option<PolesDrop>,
+}
+
+/// The page (its id) and the place a part was dropped at, and whether it came into the parts database for it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PolesDrop {
+    pub page: u64,
+    pub at: openecraft_core::geom::P,
+    pub imported: bool,
+}
+
+/// The answer to a [`PolesQuestion`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PolesAnswer {
+    BuiltIn,
+    Imported,
+    Cancel,
+}
+
+/// Asks with which symbol the part is placed; the answer.
+pub fn ask_poles(ctx: &egui::Context, q: &PolesQuestion) -> Option<PolesAnswer> {
+    let mut answer = None;
+    egui::Modal::new(egui::Id::unique("part_without_poles")).show(ctx, |ui| {
+        ui.set_width(460.0);
+        ui.label(tr_fmt!("The imported symbol of {} lacks connection points of its poles: {}", q.number, q.missing.join(" ")));
+        ui.add_space(4.0);
+        ui.label(tr("The built-in symbol has all poles; the other connections of the part are placed as symbols of their own. The imported symbol is the drawing of the manufacturer without these poles."));
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            if ui.button(tr("Place the built-in symbol")).clicked() {
+                answer = Some(PolesAnswer::BuiltIn);
+            }
+            if ui.button(tr("Place the imported symbol")).clicked() {
+                answer = Some(PolesAnswer::Imported);
+            }
+            if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                answer = Some(PolesAnswer::Cancel);
+            }
+        });
+    });
+    answer
+}
+
 /// What a row of the Insert center asks for.
 pub enum Pick {
     Insert(Entry),

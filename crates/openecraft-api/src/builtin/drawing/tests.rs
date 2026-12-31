@@ -4035,3 +4035,28 @@ fn a_cable_definition_is_made_longer_and_shows_chosen_properties() {
     assert_eq!(session.project().unwrap(), &before);
     assert!(run(&mut session, "update_cable_definition", json!({"page": "1", "id": id, "shown": []})).unwrap()["text"].as_array().unwrap().is_empty());
 }
+
+/// A breaker whose imported symbol draws only its device connection, issue #2767.
+fn breaker_without_poles() -> parts::Part {
+    let variant = serde_json::json!({
+        "function_type": 1, "variant_id": 0, "description": "", "warnings": [],
+        "symbol": { "key": "user:ema:T.Q:1:0", "name": "T.Q", "pins": [{ "label": "CT", "pos": { "x": 0, "y": 0 } }] }
+    });
+    let functions = vec![parts::FunctionTemplate::new(parts::FnKind::Breaker3, "1 3 5 2 4 6"), parts::FunctionTemplate::new(parts::FnKind::Generic, "CT")];
+    parts::Part { number: "T.Q".into(), functions, eplan_variants: vec![variant.into()], ..Default::default() }
+}
+
+#[test]
+fn place_part_tells_of_missing_poles_and_places_the_built_in_symbol() {
+    let mut s = new_session();
+    s.project_mut().unwrap().parts.push(breaker_without_poles());
+    let imported = run(&mut s, "place_part", json!({ "page": "1", "part": "T.Q", "x": 100, "y": 100 })).unwrap();
+    assert_eq!(imported["symbol"], "user:ema:T.Q:1:0");
+    assert_eq!(imported["missing_poles"], json!(["1", "3", "5", "2", "4", "6"]));
+    assert_eq!(imported["built_in_symbol"], "cb3");
+    assert!(imported["note"].as_str().unwrap().contains("cb3"));
+    let built_in = run(&mut s, "place_part", json!({ "page": "1", "part": "T.Q", "variant": "cb3", "x": 200, "y": 100 })).unwrap();
+    assert_eq!(built_in["symbol"], "cb3");
+    assert_eq!(built_in["pins"].as_array().unwrap().len(), 6);
+    assert!(built_in["note"].is_null() && built_in["missing_poles"].is_null());
+}

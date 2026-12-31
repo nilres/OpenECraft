@@ -1224,7 +1224,10 @@ Vorgabe, außer für einen Artikel, den das Projekt schon mit seinem eigenen Sym
 `set_part_variant_default` macht die `variant` mit diesem Schlüssel zu der, die `place_part` ohne `variant` platziert,
 `remove_part_variant` nimmt sie weg; beide antworten mit der Liste. Die Artikeldaten behalten die Wahl als
 `eplan_choices` (`default`, `removed`), damit ein weiterer Import sie nicht rückgängig macht. Die Funktionstypen der
-Varianten bleiben wie importiert.
+Varianten bleiben wie importiert. Fehlen dem importierten Symbol, das `place_part` platziert, Pole eines
+Leitungsschutzschalters, Motorschutzschalters oder Hauptschalters, nennt die Antwort sie in `missing_poles`, dazu eine
+`note` und in `built_in_symbol` den Schlüssel, der als `variant` das integrierte Symbol platziert; der Editor fragt
+stattdessen den Benutzer.
 
 `place_part` und `assign_part` fügen das erforderliche Zubehör eines Artikels hinzu, den das Gerät
 noch nicht hatte, und geben das hinzugefügte als `accessories` und das noch wählbare als

@@ -2267,8 +2267,10 @@ Place in the plant	Loc în instalație
 Place in the room	Loc în încăpere
 Place in the site plan	Plasați în planul de situație
 Place text	Plasare text
+Place the built-in symbol	Plasează simbolul integrat
 Place the georeferenced point everything is measured from	Plasați punctul georeferențiat de la care se măsoară totul
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Plasați punctul georeferențiat al instalației în planul de situație; coordonatele lui se introduc în panoul Clădiri, fiecare punct se măsoară de la el
+Place the imported symbol	Plasează simbolul importat
 Place with the mouse	Plasare cu mouse-ul
 Placed by hand	Plasat manual
 Placed by hand; choosing a side places them anew.	Plasate manual; alegerea unei laturi le plasează din nou.
@@ -3205,6 +3207,7 @@ The hours of use with the blinds as they are set	Orele de utilizare cu jaluzelel
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Iluminarea exterioară pe care o atinge jumătate din orele de zi ale unui an în acel loc; 0: necunoscută, încăperile cer factorul de lumină naturală al utilizării lor
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Iluminarea sub cerul liber și înnorat la care sunt afișate încăperile cu corpurile lor de iluminat și lumina naturală împreună
 The import scheme comes from the standard {}: give it another name to store it as the project's own	Schema de import provine din standardul {}: dați-i alt nume pentru a o salva ca proprie proiectului
+The imported symbol of {} lacks connection points of its poles: {}	Simbolului importat al {} îi lipsesc puncte de conexiune ale polilor: {}
 The input reads its connection again, the output follows the program	Intrarea își citește din nou conexiunea, ieșirea urmează programul
 The installation file {} could not be read and switches nothing	Fișierul de instalare {} nu a putut fi citit și nu comută nimic
 The installation file {} has a value of update_check OpenECraft does not know: {}	Fișierul de instalare {} are o valoare a update_check pe care OpenECraft nu o cunoaște: {}

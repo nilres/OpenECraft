@@ -1227,6 +1227,9 @@ article du projet aille ainsi sur le serveur d'articles.
 de la `variant` de cette clé celle que `place_part` place sans `variant`, `remove_part_variant` la retire ; les deux
 répondent avec la liste. Les données de l'article gardent ces choix dans `eplan_choices` (`default`, `removed`), afin
 qu'un nouvel import ne les annule pas. Les types de fonction des variantes restent tels qu'importés.
+Quand il manque au symbole importé que `place_part` place des pôles d'un disjoncteur, d'un disjoncteur-moteur ou d'un
+interrupteur principal, la réponse les donne dans `missing_poles`, avec une `note` et, dans `built_in_symbol`, la clé qui
+place le symbole intégré comme `variant` ; l'éditeur demande à l'utilisateur.
 
 `place_part` et `assign_part` ajoutent les accessoires obligatoires d'un article que l'appareil
 n'avait pas, et listent ceux ajoutés dans `accessories` et ceux encore à choisir dans
