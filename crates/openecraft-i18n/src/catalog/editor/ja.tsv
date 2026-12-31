@@ -1432,7 +1432,6 @@ Inverter or charge controller (devices with PV input data)	インバーターま
 Isolines	等値線
 It stands through the working plane: the points in it are no part of the plane	作業面を貫いて立っています: その中の点は作業面の一部ではありません
 It takes the place of the bundled template of this name.	この名前の組み込みテンプレートの代わりになります。
-Item number	項目番号
 Items copied: {}	コピーした要素: {}
 Items copied: {} (devices left out: {}, a device is placed once)	コピーした要素: {} (除外したデバイス: {}、デバイスは一度だけ配置されます)
 Items cut: {}	切り取った要素: {}
@@ -2202,8 +2201,10 @@ Place in the plant	プラント内の位置
 Place in the room	室内の位置
 Place in the site plan	配置図に配置
 Place text	テキストを配置
+Place the built-in symbol	内蔵シンボルを配置
 Place the georeferenced point everything is measured from	すべての測定の基準となるジオリファレンス点を配置します
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	設備のジオリファレンス点を配置図に配置します。座標は建物ペインで入力し、すべての点はそこから測定されます
+Place the imported symbol	インポートしたシンボルを配置
 Place with the mouse	マウスで配置
 Placed by hand	手動で配置
 Placed by hand; choosing a side places them anew.	手動で配置済み。側を選ぶと配置し直します。
@@ -3105,6 +3106,7 @@ The hours of use with the blinds as they are set	設定どおりのブライン�
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	その場所で1年の昼光時間の半分が達する屋外照度。0: 不明、部屋は用途の昼光率を求めます
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	部屋を照明器具と昼光を合わせて表示する、開けた曇天下の照度
 The import scheme comes from the standard {}: give it another name to store it as the project's own	インポートスキームは規格 {} からのものです。プロジェクト自身のものとして保存するには、別の名前を付けてください
+The imported symbol of {} lacks connection points of its poles: {}	{} のインポートしたシンボルに極の接続ポイントがありません: {}
 The input reads its connection again, the output follows the program	入力は再び接続から値を読み取り、出力はプログラムに従います
 The installation file {} could not be read and switches nothing	インストールファイル {} を読み込めないため、何も切り替わりません
 The installation file {} has a value of update_check OpenECraft does not know: {}	インストールファイル {} の update_check に OpenECraft の知らない値があります: {}

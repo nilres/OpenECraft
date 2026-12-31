@@ -2361,7 +2361,9 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         let wires = macro_boxes::connect(prj, i, macro_box, &m, &ids, false);
         return Ok(json!({"part":number,"ids":ids,"macro":m.name,"wires":wires}));
     }
-    let choice = openecraft_core::symlib::ema::part_symbol_for_card(prj, &part, key, tag);
+    let poles = openecraft_core::unplaced::lacks_poles(&part);
+    let built_in = poles.as_ref().filter(|p| key == Some(p.symbol)).map(|p| (p.symbol, p.pins.clone()));
+    let choice = built_in.or(openecraft_core::symlib::ema::part_symbol_for_card(prj, &part, key, tag));
     let (symbol, pins) = match (choice, key) {
         (Some(found), _) => found,
         (None, None) => openecraft_core::unplaced::part_symbol(&part).ok_or_else(|| tr_fmt!("Part {} has no function with a symbol", number))?,
@@ -2384,6 +2386,11 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = sym.id;
     let mut out = symbol_json(prj, &prj.symbol_table(), &sym);
     out["part"] = json!(number);
+    if let Some(p) = poles.filter(|p| key.is_none() && p.symbol != symbol) {
+        out["note"] = json!(tr_fmt!("The imported symbol of {} lacks connection points of its poles: {}. The variant {} places the built-in symbol with all poles.", number, p.missing.join(" "), p.symbol));
+        out["missing_poles"] = json!(p.missing);
+        out["built_in_symbol"] = json!(p.symbol);
+    }
     prj.pages[i].symbols.push(sym);
     let device = prj.pages[i].symbols.last().map(|s| s.tag.clone()).unwrap_or_default();
     let had = super::devices::row_ids(prj, &device);
@@ -2912,7 +2919,7 @@ fn text_json(t: &TextItem) -> Value {
 }
 
 fn add_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     let id = prj.new_id();
     let layer = openecraft_core::graphics::new_item_layer(prj, "", openecraft_core::graphics::GraphicKind::Text);
@@ -2929,7 +2936,7 @@ fn layers_json(prj: &Project) -> Value {
 }
 
 fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let id = a.int("id").unwrap_or_default() as u64;
     let old = prj.pages[i].texts.iter().find(|t| t.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No text with id {}", id)))?.pos;
     let pos = match (num(a, "x"), num(a, "y")) {
@@ -2946,7 +2953,7 @@ fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn set_shape_arrows(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let id = a.int("id").unwrap_or_default() as u64;
     let end = |key: &str| -> Result<Option<LineEnd>, String> {
         let Some(v) = a.str(key) else { return Ok(None) };
@@ -3029,7 +3036,7 @@ fn set_layer_line_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn set_shape_line_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let id = a.int("id").unwrap_or_default() as u64;
     let name = a.str("line_type").map(str::trim);
     if let Some(n) = name.filter(|n| !n.is_empty()) {
@@ -3055,7 +3062,7 @@ fn shape_of<'a>(page: &'a Page, a: &Args) -> Result<&'a Shape, String> {
 }
 
 fn shape_mut<'a>(prj: &'a mut Project, a: &Args) -> Result<&'a mut Shape, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let id = a.int("id").unwrap_or_default() as u64;
     prj.pages[i].graphics_mut().shapes_mut().iter_mut().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No shape with id {}", id))
 }
@@ -3167,7 +3174,7 @@ const SHAPE_KINDS: [(&str, ShapeKind); 9] = [
 ];
 
 fn add_shape(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let name = a.req("kind").trim().to_ascii_lowercase();
     let kind = SHAPE_KINDS.iter().find(|(k, _)| *k == name).map(|(_, kind)| *kind).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shape kind: {} (line, rectangle, circle, ellipse, arc, sector, polyline or polygon)", a.req("kind"))))?;
     let layer = graphics::new_item_layer(prj, "", graphics::GraphicKind::Shape);
@@ -3180,7 +3187,7 @@ fn add_shape(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn update_shape(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let id = a.int("id").unwrap_or_default() as u64;
     let no_shape = || crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No shape with id {}", id));
     let mut s = prj.pages[i].graphics().shapes().iter().find(|s| s.id == id).cloned().ok_or_else(no_shape)?;
@@ -3322,7 +3329,7 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
 }
 
 fn move_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let before = prj.pages[i].clone();
     let sel = openecraft_core::device_boxes::with_points(prj, i, &selection(&prj.pages[i], a)?);
     let d = snapped_move(prj, i, &sel, p(a.num("dx").unwrap_or_default(), a.num("dy").unwrap_or_default()));
@@ -3379,7 +3386,7 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn align_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let how = Align::from_code(a.req("align")).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown alignment: {}", a.req("align"))))?;
     let sel = selection(&prj.pages[i], a)?;
     let n = arrange::align(prj, i, &sel, how);
@@ -3387,7 +3394,7 @@ fn align_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn distribute_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let sel = selection(&prj.pages[i], a)?;
     let n = arrange::distribute(prj, i, &sel, !a.flag("vertical"));
     Ok(json!({ "moved": n }))
@@ -3499,7 +3506,7 @@ fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String
 }
 
 fn copy_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let sel = openecraft_core::device_boxes::with_points(prj, i, &selection(&prj.pages[i], a)?);
     let count = a.int("count").unwrap_or(1);
     if !(1..=100).contains(&count) {
@@ -3516,7 +3523,7 @@ fn copy_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn delete_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let sel = openecraft_core::device_boxes::with_points(prj, i, &selection(&prj.pages[i], a)?);
     ops::delete(&mut prj.pages[i], &sel);
     Ok(json!({ "deleted": sel.len() }))
@@ -3524,7 +3531,7 @@ fn delete_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn restack(prj: &mut Project, a: &Args, to: Order) -> Result<Value, String> {
     let symbols = prj.symbol_table();
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let sel = selection(&prj.pages[i], a)?;
     Ok(json!({ "moved": ops::restack(&symbols, &mut prj.pages[i], &sel, to) }))
 }

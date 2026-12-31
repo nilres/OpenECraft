@@ -1470,7 +1470,6 @@ Inverter or charge controller (devices with PV input data)	Střídač nebo regul
 Isolines	Izolinie
 It stands through the working plane: the points in it are no part of the plane	Prochází pracovní rovinou: body v něm nejsou součástí roviny
 It takes the place of the bundled template of this name.	Nahradí dodávanou šablonu tohoto názvu.
-Item number	Číslo položky
 Items copied: {}	Zkopírované prvky: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Zkopírované prvky: {} (vynechané přístroje: {}, přístroj se umisťuje jen jednou)
 Items cut: {}	Vyjmuté prvky: {}
@@ -2268,8 +2267,10 @@ Place in the plant	Umístění v zařízení
 Place in the room	Místo v místnosti
 Place in the site plan	Umístit v situačním plánu
 Place text	Umístit text
+Place the built-in symbol	Umístit vestavěný symbol
 Place the georeferenced point everything is measured from	Umístit georeferencovaný bod, od kterého se vše měří
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umístěte georeferencovaný bod zařízení do situačního plánu; jeho souřadnice se zadávají v panelu Budovy, každý bod se pak měří od něj
+Place the imported symbol	Umístit importovaný symbol
 Place with the mouse	Umístit myší
 Placed by hand	Umístěno ručně
 Placed by hand; choosing a side places them anew.	Umístěno ručně; volba strany je umístí znovu.
@@ -3206,6 +3207,7 @@ The hours of use with the blinds as they are set	Hodiny využití se stíněním
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Venkovní osvětlenost, kterou dosáhne polovina denních hodin roku na daném místě; 0: neznámá, místnosti požadují činitel denní osvětlenosti svého využití
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Osvětlenost pod otevřenou zataženou oblohou, při které se místnosti zobrazují se svítidly a denním světlem dohromady
 The import scheme comes from the standard {}: give it another name to store it as the project's own	Schéma importu pochází z normy {}: dejte mu jiný název, aby se uložilo jako vlastní schéma projektu
+The imported symbol of {} lacks connection points of its poles: {}	Importovanému symbolu {} chybí přípojné body jeho pólů: {}
 The input reads its connection again, the output follows the program	Vstup opět čte své připojení, výstup se řídí programem
 The installation file {} could not be read and switches nothing	Instalační soubor {} nelze přečíst a nic nepřepíná
 The installation file {} has a value of update_check OpenECraft does not know: {}	Instalační soubor {} má hodnotu update_check, kterou OpenECraft nezná: {}

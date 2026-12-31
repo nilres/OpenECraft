@@ -122,7 +122,46 @@ impl App {
         true
     }
 
+    /// Gets a part ready to be placed by the next click, with its symbol variant `key` or the symbol it is placed
+    /// with by default. A part whose imported symbol lacks poles is asked about first.
     pub(super) fn arm_part(&mut self, ctx: &egui::Context, number: &str, key: Option<&str>) {
+        self.poles_question = if key.is_none() { self.poles_to_ask(number, None) } else { None };
+        if self.poles_question.is_none() {
+            self.arm_part_as(ctx, number, key, false);
+        }
+    }
+
+    /// The question about the part `number` when it is to be placed with an imported symbol that lacks poles.
+    pub(super) fn poles_to_ask(&self, number: &str, drop: Option<PolesDrop>) -> Option<PolesQuestion> {
+        let lacks = parts::lookup(&self.session.prj, Some(&self.parts_db), number).and_then(openecraft_core::unplaced::lacks_poles)?;
+        // The macro of its maker goes before the symbol.
+        if part_macros::schematic(&self.session.prj, &self.parts_db, number).is_some() {
+            return None;
+        }
+        Some(PolesQuestion { number: number.to_string(), missing: lacks.missing, drop })
+    }
+
+    /// Asks with which symbol a part is placed whose imported one lacks poles.
+    pub(super) fn poles_dialog(&mut self, ctx: &egui::Context) {
+        let Some(answer) = self.poles_question.as_ref().and_then(|q| ask_poles(ctx, q)) else { return };
+        self.poles_answered(ctx, answer);
+    }
+
+    /// Places the part asked about, or gets it ready to be placed, with the symbol of the answer.
+    pub(super) fn poles_answered(&mut self, ctx: &egui::Context, answer: PolesAnswer) {
+        let Some(q) = self.poles_question.take() else { return };
+        if answer == PolesAnswer::Cancel {
+            return;
+        }
+        let built_in = answer == PolesAnswer::BuiltIn;
+        let Some(drop) = q.drop else { return self.arm_part_as(ctx, &q.number, None, built_in) };
+        let Some(page_i) = self.session.prj.pages.iter().position(|p| p.id == drop.page) else { return };
+        self.place_dropped_as(ctx, page_i, &q.number, drop.at, drop.imported, built_in);
+    }
+
+    /// [`Self::arm_part`] without a question: `built_in` places the built-in symbol of the poles the imported one lacks.
+    pub(super) fn arm_part_as(&mut self, ctx: &egui::Context, number: &str, key: Option<&str>, built_in: bool) {
+        self.built_in_poles = built_in.then(|| number.to_string());
         let own = if key.is_none() { part_macros::schematic(&self.session.prj, &self.parts_db, number) } else { None };
         if let Some(m) = own {
             let note = openecraft_core::macro_boxes::other_in_standard(&self.session.prj, &m);
@@ -152,6 +191,9 @@ impl App {
             return;
         }
         // Only a definition to put in is a step; the project is not copied for a symbol it has.
+        let poles = if built_in { openecraft_core::unplaced::lacks_poles(&p) } else { None };
+        // Named by its key, the built-in symbol leaves the imported one out of the project.
+        let key = poles.as_ref().map(|p| p.symbol).or(key);
         let choice = match openecraft_core::symlib::ema::part_symbol_ready(&self.session.prj, &p, key) {
             openecraft_core::symlib::ema::Ready::Symbol(choice) => choice,
             openecraft_core::symlib::ema::Ready::NeedsInstall => match self.trial_step(Step::PartSymbol(Box::new(p.clone()), key.map(str::to_owned))) {
@@ -163,6 +205,7 @@ impl App {
                 }
             },
         };
+        let choice = poles.map(|p| (p.symbol, p.pins)).or(choice);
         let Some((sym, pins)) = choice.or_else(|| if key.is_none() { openecraft_core::unplaced::part_symbol(&p) } else { None }) else { return };
         self.set_tool(Tool::Place(sym));
         self.editor.place_tag = None;
@@ -201,7 +244,7 @@ impl App {
             self.symbol_trial = None;
             return;
         }
-        if matches!(self.editor.tool, Tool::Place(_) | Tool::Insert) {
+        if self.poles_question.is_some() || matches!(self.editor.tool, Tool::Place(_) | Tool::Insert) {
             return;
         }
         if let Some((mark, _)) = self.symbol_trial.take() {

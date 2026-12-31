@@ -1471,7 +1471,6 @@ Inverter or charge controller (devices with PV input data)	Falownik lub regulato
 Isolines	Izolinie
 It stands through the working plane: the points in it are no part of the plane	Przechodzi przez płaszczyznę roboczą: punkty w nim nie należą do płaszczyzny
 It takes the place of the bundled template of this name.	Zastępuje on dołączony szablon o tej nazwie.
-Item number	Numer elementu
 Items copied: {}	Skopiowane elementy: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Skopiowane elementy: {} (pominięte urządzenia: {}, urządzenie umieszcza się tylko raz)
 Items cut: {}	Wycięte elementy: {}
@@ -2269,8 +2268,10 @@ Place in the plant	Miejsce w instalacji
 Place in the room	Miejsce w pomieszczeniu
 Place in the site plan	Umieść na planie sytuacyjnym
 Place text	Umieść tekst
+Place the built-in symbol	Umieść wbudowany symbol
 Place the georeferenced point everything is measured from	Umieść punkt georeferencyjny, od którego wszystko jest mierzone
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umieść punkt georeferencyjny instalacji na planie sytuacyjnym; jego współrzędne wpisz w panelu Budynki, każdy punkt jest od niego mierzony
+Place the imported symbol	Umieść zaimportowany symbol
 Place with the mouse	Umieść myszą
 Placed by hand	Umieszczone ręcznie
 Placed by hand; choosing a side places them anew.	Umieszczone ręcznie; wybór strony umieszcza je na nowo.
@@ -3207,6 +3208,7 @@ The hours of use with the blinds as they are set	Godziny użytkowania z osłonam
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Natężenie oświetlenia na zewnątrz, które w tym miejscu osiąga połowa godzin dziennych w roku; 0: nieznane, pomieszczenia wymagają współczynnika światła dziennego dla swojego przeznaczenia
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Natężenie oświetlenia pod otwartym, pochmurnym niebem, przy którym pomieszczenia są pokazywane z ich oprawami i światłem dziennym razem
 The import scheme comes from the standard {}: give it another name to store it as the project's own	Schemat importu pochodzi z normy {}: nadaj mu inną nazwę, aby zapisać go jako własny schemat projektu
+The imported symbol of {} lacks connection points of its poles: {}	Zaimportowanemu symbolowi {} brakuje punktów połączeń jego biegunów: {}
 The input reads its connection again, the output follows the program	Wejście ponownie odczytuje swoje przyłącze, wyjście podąża za programem
 The installation file {} could not be read and switches nothing	Nie można odczytać pliku instalacji {}; niczego nie przełącza
 The installation file {} has a value of update_check OpenECraft does not know: {}	Plik instalacji {} ma wartość update_check, której OpenECraft nie zna: {}

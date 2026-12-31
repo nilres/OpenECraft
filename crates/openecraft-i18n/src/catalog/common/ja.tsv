@@ -349,6 +349,7 @@ Invalid segment name: {}	無効なセグメント名: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
 Item ids (default: the whole page)	アイテム ID (既定: ページ全体)
+Item number	項目番号
 Items	アイテム
 Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
@@ -447,6 +448,7 @@ Mounted	取付済み
 Mounting	取付
 Mounting data	取付データ
 Mounting holes	取付穴
+Mounting layout	取付図
 Mounting layout {}	取付図 {}
 Mounting plate	取付板
 Mounting rail	取付レール

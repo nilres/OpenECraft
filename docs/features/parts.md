@@ -201,7 +201,9 @@ used, so a large database opens quickly.
   `copy_part_symbols`, `use_part_symbols`.
 - **Symbol variants** (tab *Graphics*): the symbols an EPLAN import (EDZ, article XML) put on the part, each with its
   drawing, key, function type, PLC channel, warnings and unresolved placements. **Set as default** makes one the main
-  function, which is placed when no variant is chosen (a macro of the manufacturer goes before it). **Remove** takes
+  function, which is placed when no variant is chosen (a macro of the manufacturer goes before it). When no default
+  is set and the imported symbol lacks the poles of a circuit breaker, motor protection switch or main switch, the
+  editor asks whether to place the built-in symbol or the imported one. **Remove** takes
   one away; symbols already placed keep their drawing. **Edit symbol** opens the symbol in the symbol editor once the
   project has it, that is after the variant was placed; the change shows on every placement in the project, the part
   itself keeps the imported drawing. The default and the removals stay when the part is imported again or updated from

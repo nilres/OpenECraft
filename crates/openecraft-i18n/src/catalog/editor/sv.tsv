@@ -1470,7 +1470,6 @@ Inverter or charge controller (devices with PV input data)	Växelriktare eller l
 Isolines	Isolinjer
 It stands through the working plane: the points in it are no part of the plane	Den står genom arbetsplanet: punkterna i den ingår inte i planet
 It takes the place of the bundled template of this name.	Den ersätter den medföljande mallen med detta namn.
-Item number	Objektnummer
 Items copied: {}	Kopierade element: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopierade element: {} (utelämnade apparater: {}, en apparat placeras bara en gång)
 Items cut: {}	Urklippta element: {}
@@ -2268,8 +2267,10 @@ Place in the plant	Plats i anläggningen
 Place in the room	Plats i rummet
 Place in the site plan	Placera i situationsplanen
 Place text	Placera text
+Place the built-in symbol	Placera den inbyggda symbolen
 Place the georeferenced point everything is measured from	Placera den georefererade punkten som allt mäts från
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placera anläggningens georefererade punkt i situationsplanen; dess koordinater anges i panelen Byggnader, varje punkt mäts sedan från den
+Place the imported symbol	Placera den importerade symbolen
 Place with the mouse	Placera med musen
 Placed by hand	Placerad manuellt
 Placed by hand; choosing a side places them anew.	Placerade manuellt; att välja en sida placerar dem på nytt.
@@ -3206,6 +3207,7 @@ The hours of use with the blinds as they are set	Användningstimmarna med solsky
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Belysningsstyrkan utomhus som hälften av årets dagsljustimmar når på platsen; 0: okänd, rummen kräver dagsljusfaktorn för sin användning
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Belysningsstyrkan under öppen, mulen himmel vid vilken rummen visas med sina armaturer och dagsljuset tillsammans
 The import scheme comes from the standard {}: give it another name to store it as the project's own	Importschemat kommer från standarden {}: ge det ett annat namn för att spara det som projektets eget
+The imported symbol of {} lacks connection points of its poles: {}	Den importerade symbolen för {} saknar anslutningspunkter för sina poler: {}
 The input reads its connection again, the output follows the program	Ingången läser sin anslutning igen, utgången följer programmet
 The installation file {} could not be read and switches nothing	Installationsfilen {} kunde inte läsas och ändrar ingenting
 The installation file {} has a value of update_check OpenECraft does not know: {}	Installationsfilen {} har ett värde för update_check som OpenECraft inte känner till: {}

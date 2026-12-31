@@ -1472,7 +1472,6 @@ Inverter or charge controller (devices with PV input data)	Inverter vagy tölté
 Isolines	Izovonalak
 It stands through the working plane: the points in it are no part of the plane	A munkasíkon áthaladva áll: a benne lévő pontok nem tartoznak a síkhoz
 It takes the place of the bundled template of this name.	Az ilyen nevű mellékelt sablon helyébe lép.
-Item number	Tételszám
 Items copied: {}	Másolt elemek: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Másolt elemek: {} (kihagyott készülékek: {}, egy készüléket csak egyszer lehet elhelyezni)
 Items cut: {}	Kivágott elemek: {}
@@ -2272,8 +2271,10 @@ Place in the plant	Hely a létesítményben
 Place in the room	Hely a helyiségben
 Place in the site plan	Elhelyezés a helyszínrajzon
 Place text	Szöveg elhelyezése
+Place the built-in symbol	Beépített szimbólum elhelyezése
 Place the georeferenced point everything is measured from	A georeferált pont elhelyezése, amelytől minden mérés indul
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	A létesítmény georeferált pontjának elhelyezése a helyszínrajzon; koordinátái az Épületek panelre kerülnek, minden pontot tőle mérnek
+Place the imported symbol	Importált szimbólum elhelyezése
 Place with the mouse	Elhelyezés egérrel
 Placed by hand	Kézzel elhelyezve
 Placed by hand; choosing a side places them anew.	Kézzel elhelyezve; egy oldal választása újra elhelyezi őket.
@@ -3211,6 +3212,7 @@ The hours of use with the blinds as they are set	A használati órák az árnyé
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	A kinti megvilágítás, amelyet egy év nappali óráinak fele elér a helyen; 0: nem ismert, a helyiségek a használatuk nappali fénytényezőjét kérik
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	A megvilágítás nyílt, borult ég alatt, amelynél a helyiségeket a lámpatesteikkel és a nappali fénnyel együtt mutatják
 The import scheme comes from the standard {}: give it another name to store it as the project's own	Az importálási séma a(z) {} szabványból származik: adjon neki másik nevet, hogy a projekt sajátjaként tárolja
+The imported symbol of {} lacks connection points of its poles: {}	A(z) {} importált szimbólumából hiányoznak a pólusok csatlakozási pontjai: {}
 The input reads its connection again, the output follows the program	A bemenet ismét a csatlakozását olvassa, a kimenet a programot követi
 The installation file {} could not be read and switches nothing	A(z) {} telepítési fájl nem olvasható, és semmit sem kapcsol
 The installation file {} has a value of update_check OpenECraft does not know: {}	A(z) {} telepítési fájlban az update_check értéke olyan, amelyet az OpenECraft nem ismer: {}
