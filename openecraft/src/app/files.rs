@@ -1927,11 +1927,7 @@ impl App {
                 Ok(()) => self.notify(ctx, tr("Check scheme taken over")),
                 Err(e) => self.notify_error(ctx, e),
             },
-            Purpose::Scheme => {
-                if let Err(e) = self.schemes_ui.import(&loaded.text()) {
-                    self.notify_error(ctx, tr_fmt!("Import failed: {}", e));
-                }
-            }
+            Purpose::Scheme => self.scheme_loaded(ctx, &loaded.text()),
             Purpose::RuleSets => self.import_rule_sets(ctx, &loaded.text()),
             Purpose::PropertyLibrary => self.import_property_library(ctx, &loaded.text()),
             Purpose::Subproject => self.insert_subproject(ctx, &loaded),
