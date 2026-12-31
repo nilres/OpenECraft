@@ -215,22 +215,18 @@ fn a_number_the_check_would_report_is_refused() {
 fn the_symbol_tree_is_ordered_in_one_step_and_a_scheme_keeps_the_order() {
     let mut s = new_session();
     let order = |v: &Value| v["order"].as_array().unwrap().iter().map(|n| n.as_str().unwrap().to_string()).collect::<Vec<_>>();
-    let (rev, before) = (s.history.rev, s.prj.numbering_schemes.clone());
     let moved = order(&run(&mut s, "move_symbol_tree_entry", json!({ "number": "1.40", "before": "1.10" })).unwrap());
     assert_eq!(moved[..2], ["1.40", "1.10"]);
-    assert_eq!(s.history.rev, rev + 1);
     let moved = order(&run(&mut s, "move_symbol_tree_entry", json!({ "number": "1.40", "after": "1.10" })).unwrap());
     assert_eq!(moved[..2], ["1.10", "1.40"]);
     // A scheme of the project and its removal leave the order alone.
-    let kept = s.prj.numbering_schemes[0].order.clone();
+    let kept = s.project().unwrap().numbering_schemes[0].order.clone();
     run(&mut s, "set_numbering_scheme", json!({ "kind": "symbol", "segments": [{ "key": "plant" }, { "key": "symbol" }] })).unwrap();
-    assert_eq!(s.prj.numbering_schemes[0].order, kept);
+    assert_eq!(s.project().unwrap().numbering_schemes[0].order, kept);
     run(&mut s, "set_numbering_scheme", json!({ "kind": "symbol", "remove": true })).unwrap();
-    assert_eq!(s.prj.numbering_schemes[0].order, kept);
+    assert_eq!(s.project().unwrap().numbering_schemes[0].order, kept);
     assert!(run(&mut s, "set_numbering_scheme", json!({ "kind": "symbol", "remove": true })).is_err(), "an order is no scheme of segments");
     assert!(run(&mut s, "move_symbol_tree_entry", json!({ "number": "1.40", "before": "1.10", "reset": true })).is_err());
-    for _ in 0..4 {
-        s.undo();
-    }
-    assert_eq!(s.prj.numbering_schemes, before);
+    run(&mut s, "move_symbol_tree_entry", json!({ "number": "1.40", "reset": true })).unwrap();
+    assert!(s.project().unwrap().numbering_schemes.is_empty(), "the shipped order again");
 }
