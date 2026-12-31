@@ -977,10 +977,8 @@ pub struct PlcOverviewOut {
     pub notes: Vec<String>,
     /// The click that changes the project, one undo step.
     pub step: Option<Step>,
-    /// The symbol table to save (CSV).
-    pub csv: Option<String>,
-    /// The symbol table waits for the analysis of the project as it is now ([`symbol_table`]).
-    pub csv_later: bool,
+    /// The symbol table is to be saved (CSV).
+    pub csv: bool,
     /// A symbol table is to be opened.
     pub import: bool,
     /// The page and the object to show.
@@ -1140,15 +1138,6 @@ pub fn plc_overview_pane(session: &mut Session, plugins: &Plugins, st: &mut Engi
     if readdress {
         out.step = Some(Step::Readdress(card));
     }
-    if export {
-        out.csv_later = !session.reports_ready(&[]);
-        out.csv = (!out.csv_later).then(|| symbol_table(session, plugins));
-    }
+    out.csv = export;
     out
-}
-
-/// The symbol table (CSV) of the project as it is now.
-pub fn symbol_table(session: &mut Session, plugins: &Plugins) -> String {
-    session.analysis_now(plugins);
-    plc::symbol_table(&session.prj, &session.analysis.netlist)
 }

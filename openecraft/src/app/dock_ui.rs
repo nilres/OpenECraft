@@ -477,13 +477,9 @@ impl App {
                 if let Some(step) = out.step {
                     self.engineering_step(&ctx, step);
                 }
-                if let Some(csv) = out.csv {
-                    self.export(&ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
-                }
-                if out.csv_later {
+                if out.csv {
                     self.when_analysed(&ctx, "plc_symbols", Vec::new(), |app, ctx| {
-                        let csv = super::engineering::symbol_table(&mut app.session, &app.plugins);
-                        app.export(ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
+                        app.export_beside(ctx, "plc_symbols.csv".into(), ("CSV", "csv"), |prj, an| Ok(openecraft_core::plc::symbol_table(prj, &an.netlist).into_bytes()));
                     });
                 }
                 if out.import {

@@ -546,12 +546,28 @@ impl App {
         if sel.is_empty() {
             return;
         }
-        let svg = |i: usize| drawings_read(|| (openecraft_core::svg::page_svg_with(prj, an, i), openecraft_core::frame::of_page(prj, i).size()));
-        let pdf = || drawings_read(|| openecraft_pdf::pdf::document_pages_with(prj, an, &sel, Default::default()).into_bytes());
-        let html = || drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default()));
         let current = sel.iter().position(|&i| Some(i) == page).unwrap_or(0);
         let title = if prj.info.name.is_empty() { "OpenECraft".to_string() } else { prj.info.name.clone() };
-        let job = openecraft_ui::io::PrintJob { title, pages: sel.clone(), current, svg: &svg, pdf: &pdf, html: &html };
+        // The pages are drawn on the thread that prints, from the project and the analysis as they are now.
+        let (from, pages) = (Arc::new((self.session.prj.clone(), an.copy(), openecraft_i18n::lang())), sel.clone());
+        let (svg_from, pdf_from, html_from, pdf_sel) = (from.clone(), from.clone(), from, sel.clone());
+        let job = openecraft_ui::io::PrintJob {
+            title,
+            pages,
+            current,
+            svg: Arc::new(move |i| {
+                let (prj, an, lang) = &*svg_from;
+                openecraft_i18n::with_lang(*lang, || drawings_read(|| (openecraft_core::svg::page_svg_with(prj, an, i), openecraft_core::frame::of_page(prj, i).size())))
+            }),
+            pdf: Arc::new(move |()| {
+                let (prj, an, lang) = &*pdf_from;
+                openecraft_i18n::with_lang(*lang, || drawings_read(|| openecraft_pdf::pdf::document_pages_with(prj, an, &pdf_sel, Default::default()).into_bytes()))
+            }),
+            html: Arc::new(move |()| {
+                let (prj, an, lang) = &*html_from;
+                openecraft_i18n::with_lang(*lang, || drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default())))
+            }),
+        };
         if let Err(e) = self.io.print(ctx, &job) {
             self.notify_error(ctx, tr_fmt!("Printing failed: {}", e));
         }
