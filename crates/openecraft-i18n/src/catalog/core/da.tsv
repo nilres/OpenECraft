@@ -47,6 +47,7 @@ A name expected at the end of the program	Der forventes et navn i slutningen af 
 A name expected instead of {}	Der forventes et navn i stedet for {}
 A page named {} already exists	Der findes allerede en side med navnet {}
 A page needs a name	En side skal have et navn
+A page of the PDF file has no size or is too large	En side i PDF-filen har ingen størrelse eller er for stor
 A pair the current passes through joins connection point {} to itself	Et par, som strømmen løber igennem, forbinder tilslutningspunktet {} med sig selv
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Et planlægningshjælpemiddel, ikke en dokumentation efter en standard: rummets vedligeholdte belysningsstyrke ud fra lysfordelingerne for dets armaturer og det lys, dets flader og møbler reflekterer, uden dagslys

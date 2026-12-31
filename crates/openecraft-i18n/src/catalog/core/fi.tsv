@@ -111,6 +111,7 @@ A numbering scheme of the revision index needs exactly one counter	Revisioindeks
 A page named {} already exists	Sivu nimeltä {} on jo olemassa
 A page named {} already exists: {}	Sivu nimeltä {} on jo olemassa: {}
 A page needs a name	Sivulla on oltava nimi
+A page of the PDF file has no size or is too large	PDF-tiedoston sivulla ei ole kokoa tai se on liian suuri
 A page template needs a name	Sivumallilla on oltava nimi
 A pair the current passes through joins connection point {} to itself	Pari, jonka läpi virta kulkee, yhdistää liitäntäpisteen {} itseensä
 A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space	Paperitilan asettelu sivua kohden (AutoCAD 2004) mallitilassa vierekkäin olevien sivujen sijaan
