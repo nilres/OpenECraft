@@ -3833,8 +3833,8 @@ vertical	vertical
 with bus cables	cu cabluri de magistrală
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y de la punctul de bază · @dx dy sau @lungime<unghi de la ultimul punct · !x y pe pagină (mereu mm, și în unități de grilă; grade în sens antiorar) · Enter în câmpul gol încheie forma
-{rung} in the text is the number of the rung.	{rung} în text este numărul treptei.
 x {}, z {}	x {}, z {}
+{rung} in the text is the number of the rung.	{rung} în text este numărul treptei.
 {}   {} m east, {} m north of the reference point	{}   {} m est, {} m nord de punctul de referință
 {}  (door)	{}  (ușă)
 {}  (free)	{}  (liber)

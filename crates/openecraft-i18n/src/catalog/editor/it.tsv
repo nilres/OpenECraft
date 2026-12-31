@@ -3834,8 +3834,8 @@ vertical	verticale
 with bus cables	con cavi bus
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y dal punto base · @dx dy o @lunghezza<angolo dall'ultimo punto · !x y sulla pagina (sempre mm, anche in unità di griglia; gradi in senso antiorario) · Invio nel campo vuoto termina la forma
-{rung} in the text is the number of the rung.	{rung} nel testo è il numero del piolo.
 x {}, z {}	x {}, z {}
+{rung} in the text is the number of the rung.	{rung} nel testo è il numero del piolo.
 {}   {} m east, {} m north of the reference point	{}   {} m a est, {} m a nord del punto di riferimento
 {}  (door)	{}  (porta)
 {}  (free)	{}  (libero)

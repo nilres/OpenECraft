@@ -3716,8 +3716,8 @@ vertical	垂直
 with bus cables	バスケーブル付き
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	基点からの x y · 前の点からの @dx dy または @長さ<角度 · ページ上の !x y（常に mm、グリッド単位でも同じ。反時計回りの度） · 空の欄で Enter を押すと図形を終了
-{rung} in the text is the number of the rung.	テキスト内の {rung} はラングの番号です。
 x {}, z {}	x {}, z {}
+{rung} in the text is the number of the rung.	テキスト内の {rung} はラングの番号です。
 {}   {} m east, {} m north of the reference point	{}   基準点から東へ {} m、北へ {} m
 {}  (door)	{}  (扉)
 {}  (free)	{}  (空き)

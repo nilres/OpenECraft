@@ -3712,8 +3712,8 @@ vertical	수직
 with bus cables	버스 케이블 포함
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	기준점에서 x y · 마지막 점에서 @dx dy 또는 @길이<각도 · 페이지의 !x y (항상 mm, 그리드 단위에서도; 시계 반대 방향 각도) · 빈 필드에서 Enter 는 도형을 끝냄
-{rung} in the text is the number of the rung.	텍스트의 {rung}은 가로줄의 번호입니다.
 x {}, z {}	x {}, z {}
+{rung} in the text is the number of the rung.	텍스트의 {rung}은 가로줄의 번호입니다.
 {}   {} m east, {} m north of the reference point	{}   기준점에서 동쪽 {} m, 북쪽 {} m
 {}  (door)	{}  (도어)
 {}  (free)	{}  (빈 항목)

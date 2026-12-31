@@ -3709,8 +3709,8 @@ vertical	垂直
 with bus cables	带总线电缆
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	相对基点的 x y · 相对上一点的 @dx dy 或 @长度<角度 · 页面上的 !x y（始终为 mm，栅格单位下也是；逆时针角度） · 在空字段中按 Enter 结束图形
-{rung} in the text is the number of the rung.	文本中的 {rung} 是梯级的编号。
 x {}, z {}	x {}, z {}
+{rung} in the text is the number of the rung.	文本中的 {rung} 是梯级的编号。
 {}   {} m east, {} m north of the reference point	{}   参考点以东 {} m、以北 {} m
 {}  (door)	{}  （柜门）
 {}  (free)	{}  （空闲）
