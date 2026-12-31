@@ -585,7 +585,6 @@ Colour the cable ducts by their fill level	충전율에 따라 케이블 덕트 
 Colour, cross-section and wire type that wires take by class, without joining their nets	네트를 연결하지 않고 전선이 클래스별로 받는 색상, 단면적 및 전선 유형
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	전선에 값이 없을 때의 색상, 단면적 및 전선 유형 (연결 › 연결 클래스 목록)
 Colours	색상
-Column	열
 Column / row strips	열 / 행 눈금
 Column labels	열 레이블
 Column numbering	열 번호 매기기
@@ -1001,7 +1000,6 @@ Electrical calculations	전기 계산
 Electrical devices	전기 장치
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	유체 장치를 작동하거나 감시하는 전기 장치(솔레노이드 코일, 위치 및 압력 스위치). 두 회로도 모두 서로에 대한 상호 참조를 표시합니다.
 Electro-fluid	전기-유체
-Elements	요소
 Ellipse	타원
 Embed as document page	문서 페이지로 포함
 Embeds a file (PDF, Word, Excel, image …) as a page	파일(PDF, Word, Excel, 이미지 …)을 페이지로 포함
@@ -1087,13 +1085,11 @@ Fastening hardware in the bill of materials	자재 명세서의 고정 부품
 Fault	고장
 Favorite	즐겨찾기
 Favorites (JSON)	즐겨찾기 (JSON)
-Field	필드
 Field (name, description, company, creator, date, revision) or project property	필드(name, description, company, creator, date, revision) 또는 프로젝트 속성
 Field length	필드 길이
 Field of luminaires	조명기구 배열
 Field widths and rows of meter and distribution cabinets	계량기함과 분전반의 열 폭과 단 수
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	필드. 부품의 기술 데이터는 tech:<name>, 프로젝트 속성은 prop:<name>
-Fields	열
 Fields / rows	열 / 단
 File format version {}. Files of older versions are converted when they are opened.	파일 형식 버전 {}. 이전 버전의 파일은 열 때 변환됩니다.
 File name	파일 이름
@@ -2135,7 +2131,6 @@ Panes	창
 Paper	용지
 Parallel to	평행한 면
 Parameter	매개 변수
-Parameters	매개 변수
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	매개 변수는 템플릿에서 프로젝트를 시작할 때 입력을 요청하고, 수식은 추가 값을 계산합니다. 둘 다 프로젝트 텍스트의 {NAME}을 채웁니다. 조건(REPORTS=yes)이 있는 페이지는 조건이 맞지 않으면 제외됩니다.
 Parent section	상위 구역
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	자재 명세서용 스페이서 부품 번호. 비어 있으면: 거리와 같은 길이의 카탈로그 스페이서
@@ -2676,7 +2671,6 @@ See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
 Segment {}	세그먼트 {}
 Segment {} shares its id with another segment and cannot be changed here	세그먼트 {}은(는) 다른 세그먼트와 ID가 같아 여기서 변경할 수 없습니다
-Segments	구간
 Segregation	분리
 Segregation factor	분리 계수
 Select / move (Esc)	선택 / 이동(Esc)
@@ -2713,7 +2707,6 @@ Send	보내기
 Send backward	뒤로 보내기
 Send back…	돌려보내기…
 Send to back	뒤로 보내기
-Separator	분리기
 Separator text	구분 텍스트
 Server URL	서버 URL
 Server address and sign-in	서버 주소 및 로그인
@@ -2896,7 +2889,6 @@ Stations and racks	스테이션 및 랙
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	CPU와 버스 커플러용 스테이션, 버스 시스템, 슬롯, 시작 주소, 점 주소, IP 주소 및 라인 토폴로지
 Stations, modules, addresses, subnets and tag comments from a PLC tool	PLC 도구의 스테이션, 모듈, 주소, 서브넷 및 태그 주석
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	스테이션, 랙, 모듈, 버스 시스템, PLC 도구와의 AutomationML 교환
-Step	간격
 Still reported	계속 보고됨
 Stock length	재고 길이
 Stop placing for this device	이 장치의 배치 중지

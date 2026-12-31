@@ -603,7 +603,6 @@ Colour the cable ducts by their fill level	Kábelcsatornák színezése töltöt
 Colour, cross-section and wire type that wires take by class, without joining their nets	Szín, keresztmetszet és vezetéktípus, amelyet a vezetékek osztály szerint vesznek át, hálózataik összekötése nélkül
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Szín, keresztmetszet és vezetéktípus, ahol a vezetéknek nincs saját (Összeköttetések › Összeköttetési osztályok)
 Colours	Színek
-Column	Oszlop
 Column / row strips	Oszlop- / sorsávok
 Column labels	Oszlopfeliratok
 Column numbering	Oszlopszámozás
@@ -1031,7 +1030,6 @@ Electrical calculations	Villamos számítások
 Electrical devices	Villamos készülékek
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Fluidkészüléket működtető vagy felügyelő villamos készülékek (mágnestekercsek, helyzet- és nyomáskapcsolók); mindkét kapcsolási rajz kereszthivatkozásokat mutat a másikra.
 Electro-fluid	Elektro-fluid
-Elements	Elemek
 Ellipse	Ellipszis
 Embed as document page	Beágyazás dokumentumlapként
 Embeds a file (PDF, Word, Excel, image …) as a page	Fájlt (PDF, Word, Excel, kép …) ágyaz be oldalként
@@ -1121,13 +1119,11 @@ Fastening hardware in the bill of materials	Rögzítőelemek az anyagjegyzékben
 Fault	Hiba
 Favorite	Kedvenc
 Favorites (JSON)	Kedvencek (JSON)
-Field	Mező
 Field (name, description, company, creator, date, revision) or project property	Mező (name, description, company, creator, date, revision) vagy projekttulajdonság
 Field length	Mezőhossz
 Field of luminaires	Lámpatestmező
 Field widths and rows of meter and distribution cabinets	Mérő- és elosztószekrények mezőszélességei és sorai
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Mező; tech:<name> az alkatrészek műszaki adataihoz, prop:<name> a projekttulajdonságokhoz
-Fields	Mezők
 Fields / rows	Mezők / sorok
 File format version {}. Files of older versions are converted when they are opened.	Fájlformátum-verzió: {}. A régebbi verziók fájljai megnyitáskor átalakításra kerülnek.
 File name	Fájlnév
@@ -2204,7 +2200,6 @@ Panes	Panelek
 Paper	Papír
 Parallel to	Párhuzamos ezzel
 Parameter	Paraméter
-Parameters	Paraméterek
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	A paramétereket a program akkor kérdezi le, amikor a sablonból projekt indul; a képletek további értékeket számítanak ki. Mindkettő kitölti a {NAME} helyőrzőt a projekt szövegeiben. A feltétellel (REPORTS=yes) rendelkező oldal kimarad, ha a feltétel nem teljesül.
 Parent section	Szülőszakasz
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	A távtartók cikkszáma a darabjegyzékhez; üres: a katalógus távolsággal megegyező hosszú távtartója
@@ -2768,7 +2763,6 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Szakasztáblázat
 Segment {}	{} szegmens
 Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
-Segments	Szakaszok
 Segregation	Elkülönítés
 Segregation factor	Elkülönítési tényező
 Select / move (Esc)	Kijelölés / mozgatás (Esc)
@@ -2807,7 +2801,6 @@ Send	Küldés
 Send backward	Hátrébb küldés
 Send back…	Visszaküldés…
 Send to back	Háttérbe küldés
-Separator	Leválasztó
 Separator text	Elválasztó szöveg
 Server URL	Szerver URL-címe
 Server address and sign-in	Kiszolgáló címe és bejelentkezés
@@ -2997,7 +2990,6 @@ Stations and racks	Állomások és modultartók
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Állomások a CPU-khoz és buszcsatolókhoz, buszrendszerek, slotok, kezdőcímek, pontcímek, IP-címek és vonali topológia
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Állomások, modulok, címek, alhálózatok és változómegjegyzések egy PLC-eszközből
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Állomások, modultartók, modulok, buszrendszerek, AutomationML-csere PLC-eszközökkel
-Step	Lépésköz
 Still reported	Még jelentett
 Stock length	Szálhossz
 Stop placing for this device	Elhelyezés befejezése ennél a készüléknél

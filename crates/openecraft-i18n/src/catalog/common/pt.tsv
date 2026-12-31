@@ -119,10 +119,12 @@ Coding: {}	Codificação: {}
 Coil voltage	Tensão da bobina
 Collision class	Classe de colisão
 Colour	Cor
+Column	Coluna
 Comment	Comentário
 Commercial data	Dados comerciais
 Compacting the database…	Compactando o banco de dados…
 Company	Empresa
+Comparison schemes	Esquemas de comparação
 Component	Componente
 Components (assembly)	Componentes (conjunto)
 Condition	Condição
@@ -236,6 +238,7 @@ Editor	Editor
 Electrical engineering	Engenharia elétrica
 Electrical separation	Separação elétrica
 Electro-fluid cross reference	Referência cruzada eletrofluídica
+Elements	Elementos
 Email	E-mail
 Emergency stop	Parada de emergência
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Vazio: o padrão. Defina outros valores onde a edição da norma pela qual a instalação é verificada for diferente.
@@ -252,6 +255,7 @@ Export	Exportação
 Export as CSV…	Exportar como CSV…
 Export as JSON…	Exportar como JSON…
 Export failed: {}	Falha na exportação: {}
+Export profiles	Perfis de exportação
 External	Externo
 External (top)	Externo (em cima)
 External loop impedance Ze (Ω)	Impedância de laço externa Ze (Ω)
@@ -259,8 +263,10 @@ Face	Face
 Failed	Falhou
 Fastening	Fixação
 Favorites	Favoritos
+Field	Campo
 Field cables	Cabos de campo
 Field wiring	Fiação de campo
+Fields	Colunas
 File	Arquivo
 Files	Arquivos
 Fill level	Grau de ocupação
@@ -328,6 +334,7 @@ Illuminance of the walls	Iluminância das paredes
 Image	Imagem
 Images (PNG, JPEG)	Imagens (PNG, JPEG)
 Import	Importação
+Import schemes	Esquemas de importação
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa uma configuração de hardware de CLP do AutomationML (por exemplo, exportada do TIA Portal): estações, módulos, endereços, sub-redes, conexões de portas e comentários de variáveis
 Inch	Polegada
 Incomplete	Incompleto
@@ -562,6 +569,7 @@ Number	Número
 Number of cables	Número de cabos
 Number of down conductors (0: as many as the class needs for the walls)	Número de descidas (0: tantas quanto a classe exige para as paredes)
 Number the sections 1, 2, 3 … on every level first	Numerar primeiro as seções 1, 2, 3 … em cada nível
+Numbering schemes of the revision index	Esquemas de numeração do índice de revisão
 OK	OK
 Object	Objeto
 Off	Desativado
@@ -622,6 +630,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Páginas: nomes e inte
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Pares de pontos de conexão pelos quais a corrente passa, p. ex. 1:2 3:4 5:6 N:N' (um medidor de energia direto); vazio: nenhum
 Panel layout	Layout do painel
 Parameter {} has the wrong type	O parâmetro {} tem o tipo errado
+Parameters	Parâmetros
 Part	Peça
 Part data	Dados da peça
 Part data is maintained in the parts management	Os dados de peças são mantidos no gerenciamento de peças
@@ -810,11 +819,13 @@ Searching…	Pesquisando…
 Section	Seção
 Segment	Trecho
 Segment {} already exists	O segmento {} já existe
+Segments	Trechos
 Select	Selecionar
 Select a part in the tree or create a new one.	Selecione uma peça na árvore ou crie uma nova.
 Selection list	Lista de seleção
 Sensor	Sensor
 Sensors, switches, pushbuttons	Sensores, chaves, botões
+Separator	Separador
 Server	Servidor
 Service space	Espaço de serviço
 Settings	Configurações
@@ -864,6 +875,7 @@ Started	Iniciado
 State	Estado
 Station	Estação
 Status	Status
+Step	Passo
 Step {} of the batch ({}) failed, the batch was taken back: {}	A etapa {} do lote ({}) falhou, o lote foi desfeito: {}
 Stop	Desligar
 Stored scripts	Scripts armazenados
@@ -937,6 +949,7 @@ The reference drawing {} has no linked file	O desenho de referência {} não tem
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	O ponto de referência do terreno não tem latitude nem longitude: o sol não pode ser posicionado
 The required values are not reached	Os valores exigidos não são atingidos
 The required values are reached	Os valores exigidos são atingidos
+The scheme needs a name	O esquema precisa de um nome
 The sign-in was cancelled	O login foi cancelado
 The symbol is placed in the project	O símbolo está posicionado no projeto
 The template has no parameter {}	O modelo não tem o parâmetro {}

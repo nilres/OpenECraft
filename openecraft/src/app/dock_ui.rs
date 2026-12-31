@@ -602,6 +602,16 @@ impl App {
                 }
             }
             T::LibraryItems => super::library_items_ui::library_items_pane(&self.session, &mut self.library_items, ui),
+            T::Schemes => {
+                let out = super::schemes_ui::schemes_pane(&mut self.session, &self.plugins, &mut self.schemes_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some((name, text)) = out.export {
+                    self.save_bytes(&ctx, name, (tr("Scheme (JSON)"), "json"), text.as_bytes());
+                }
+                if out.import {
+                    self.io.open(&ctx, Purpose::Scheme);
+                }
+            }
             T::Standards => {
                 super::standards_ui::standards_pane(&mut self.session, &self.plugins, &mut self.standards_ui, ui);
                 self.standards_asked(ui.ctx());

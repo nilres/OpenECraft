@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Kabelgoten kleuren volgens hun vullin
 Colour, cross-section and wire type that wires take by class, without joining their nets	Kleur, doorsnede en draadtype die draden per klasse overnemen, zonder hun netten te verbinden
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Kleur, doorsnede en draadtype waar de draad er geen heeft (Verbindingen › Verbindingsklassen)
 Colours	Kleuren
-Column	Kolom
 Column / row strips	Kolom- / rijstroken
 Column labels	Kolomlabels
 Column numbering	Kolomnummering
@@ -1029,7 +1028,6 @@ Electrical calculations	Elektrische berekeningen
 Electrical devices	Elektrische apparaten
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektrische apparaten die een vloeistoftechnisch apparaat bedienen of bewaken (magneetspoelen, positie- en drukschakelaars); beide schema's tonen kruisverwijzingen naar elkaar.
 Electro-fluid	Elektro-fluïdum
-Elements	Elementen
 Ellipse	Ellips
 Embed as document page	Insluiten als documentpagina
 Embeds a file (PDF, Word, Excel, image …) as a page	Sluit een bestand (PDF, Word, Excel, afbeelding …) in als pagina
@@ -1119,13 +1117,11 @@ Fastening hardware in the bill of materials	Bevestigingsmateriaal in de stuklijs
 Fault	Fout
 Favorite	Favoriet
 Favorites (JSON)	Favorieten (JSON)
-Field	Veld
 Field (name, description, company, creator, date, revision) or project property	Veld (name, description, company, creator, date, revision) of projecteigenschap
 Field length	Veldlengte
 Field of luminaires	Armaturenveld
 Field widths and rows of meter and distribution cabinets	Veldbreedtes en rijen van meter- en verdeelkasten
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Veld; tech:<name> voor technische gegevens van artikelen, prop:<name> voor projecteigenschappen
-Fields	Velden
 Fields / rows	Velden / rijen
 File format version {}. Files of older versions are converted when they are opened.	Versie van de bestandsindeling {}. Bestanden van oudere versies worden bij het openen geconverteerd.
 File name	Bestandsnaam
@@ -2200,7 +2196,6 @@ Panes	Panelen
 Paper	Papier
 Parallel to	Evenwijdig aan
 Parameter	Parameter
-Parameters	Parameters
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parameters worden gevraagd wanneer een project vanuit de sjabloon wordt gestart; formules berekenen verdere waarden. Beide vullen {NAME} in de teksten van het project. Een pagina met een voorwaarde (REPORTS=yes) wordt weggelaten als de voorwaarde niet geldt.
 Parent section	Bovenliggende sectie
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Artikelnummer van de afstandsbouten voor de stuklijst; leeg: de afstandsbout uit de catalogus met de lengte van de afstand
@@ -2764,7 +2759,6 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Segmenttabel
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} heeft dezelfde id als een ander segment en kan hier niet worden gewijzigd
-Segments	Segmenten
 Segregation	Scheiding
 Segregation factor	Scheidingsfactor
 Select / move (Esc)	Selecteren / verplaatsen (Esc)
@@ -2803,7 +2797,6 @@ Send	Verzenden
 Send backward	Naar achteren
 Send back…	Terugzenden…
 Send to back	Naar achtergrond
-Separator	Afscheider
 Separator text	Scheidingstekst
 Server URL	Server-URL
 Server address and sign-in	Serveradres en aanmelding
@@ -2993,7 +2986,6 @@ Stations and racks	Stations en racks
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stations voor CPU's en buskoppelaars, bussystemen, slots, startadressen, adressen van de punten, IP-adressen en een lijntopologie
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stations, modules, adressen, subnetten en variabelecommentaren uit een PLC-tool
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stations, racks, modules, bussystemen, AutomationML-uitwisseling met PLC-tools
-Step	Stap
 Still reported	Wordt nog gemeld
 Stock length	Voorraadlengte
 Stop placing for this device	Plaatsen voor dit apparaat beëindigen

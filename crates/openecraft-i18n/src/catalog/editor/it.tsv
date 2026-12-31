@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Colora le canaline in base al livello
 Colour, cross-section and wire type that wires take by class, without joining their nets	Colore, sezione e tipo di conduttore che i conduttori assumono per classe, senza unirne le reti
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Colore, sezione e tipo di conduttore dove il conduttore non ne ha (Collegamenti › Classi di collegamento)
 Colours	Colori
-Column	Colonna
 Column / row strips	Bande colonne / righe
 Column labels	Etichette colonne
 Column numbering	Numerazione delle colonne
@@ -1029,7 +1028,6 @@ Electrical calculations	Calcoli elettrici
 Electrical devices	Dispositivi elettrici
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Dispositivi elettrici che azionano o monitorano un dispositivo fluidico (bobine, interruttori di posizione e pressostati); entrambi gli schemi mostrano riferimenti incrociati reciproci.
 Electro-fluid	Elettro-fluidico
-Elements	Elementi
 Ellipse	Ellisse
 Embed as document page	Incorpora come pagina di documento
 Embeds a file (PDF, Word, Excel, image …) as a page	Incorpora un file (PDF, Word, Excel, immagine …) come pagina
@@ -1119,13 +1117,11 @@ Fastening hardware in the bill of materials	Materiale di fissaggio nella distint
 Fault	Guasto
 Favorite	Preferito
 Favorites (JSON)	Preferiti (JSON)
-Field	Campo
 Field (name, description, company, creator, date, revision) or project property	Campo (name, description, company, creator, date, revision) o proprietà di progetto
 Field length	Lunghezza campo
 Field of luminaires	Campo di apparecchi di illuminazione
 Field widths and rows of meter and distribution cabinets	Colonne e file dei quadri contatori e di distribuzione
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Campo; tech:<name> per i dati tecnici degli articoli, prop:<name> per le proprietà del progetto
-Fields	Colonne
 Fields / rows	Colonne / file
 File format version {}. Files of older versions are converted when they are opened.	Versione del formato di file {}. I file di versioni precedenti vengono convertiti all'apertura.
 File name	Nome file
@@ -2200,7 +2196,6 @@ Panes	Riquadri
 Paper	Carta
 Parallel to	Parallelo a
 Parameter	Parametro
-Parameters	Parametri
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	I parametri vengono richiesti quando si avvia un progetto dal modello; le formule calcolano altri valori. Entrambi compilano {NAME} nei testi del progetto. Una pagina con una condizione (REPORTS=yes) viene esclusa quando la condizione non è soddisfatta.
 Parent section	Sezione superiore
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Codice articolo dei distanziali per la distinta base; vuoto: il distanziale del catalogo lungo quanto la distanza
@@ -2764,7 +2759,6 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Tabella dei segmenti
 Segment {}	Segmento {}
 Segment {} shares its id with another segment and cannot be changed here	Il segmento {} ha lo stesso ID di un altro segmento e non può essere modificato qui
-Segments	Tratti
 Segregation	Separazione
 Segregation factor	Fattore di separazione
 Select / move (Esc)	Seleziona / sposta (Esc)
@@ -2803,7 +2797,6 @@ Send	Invia
 Send backward	Porta indietro
 Send back…	Rinvia…
 Send to back	Porta in secondo piano
-Separator	Separatore
 Separator text	Testo separatore
 Server URL	URL del server
 Server address and sign-in	Indirizzo del server e accesso
@@ -2993,7 +2986,6 @@ Stations and racks	Stazioni e rack
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stazioni per CPU e accoppiatori bus, sistemi bus, slot, indirizzi iniziali, indirizzi dei punti, indirizzi IP e una topologia in linea
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stazioni, moduli, indirizzi, sottoreti e commenti delle variabili da uno strumento PLC
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stazioni, rack, moduli, sistemi bus, scambio AutomationML con strumenti PLC
-Step	Passo
 Still reported	Ancora segnalato
 Stock length	Lunghezza di magazzino
 Stop placing for this device	Termina il posizionamento per questo dispositivo

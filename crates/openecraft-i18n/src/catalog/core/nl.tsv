@@ -359,7 +359,6 @@ Communication	Communicatie
 Communication and data	Communicatie en data
 Communication module	Communicatiemodule
 Compact enclosure (wall-mounted)	Compacte behuizing (wandmontage)
-Comparison schemes	Vergelijkingsschema's
 Completed	Voltooid
 Components must be UL listed or recognized (UL 508A, 29)	Componenten moeten UL-listed of UL-recognized zijn (UL 508A, 29)
 Compressed air	Perslucht
@@ -699,7 +698,6 @@ Every page but the report pages; the report blocks stay to generate them again	A
 Excel workbook	Excel-werkmap
 Exhaust {} open to the atmosphere (no silencer)	Ontluchting {} open naar de atmosfeer (geen geluiddemper)
 Explosion protection marking	Ex-markering
-Export profiles	Exportprofielen
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Exporteert de stuklijst met de artikelstamgegevens; importeert ERP-nummers, prijzen, voorraad en levertijden
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Exporteert de apparaten en punt-tot-puntverbindingen voor printplaatontwerp; importeert artikeltoewijzingen en beschrijvingen van de componenten
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Exporteert de apparaten en potentialen als KiCad-netlijst voor de printplaateditor; importeert artikelnummers en beschrijvingen uit een KiCad-netlijst of -stuklijst (CSV)
@@ -956,7 +954,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Slagvastheid (IK)
-Import schemes	Importschema's
 Imported A3 landscape, {} columns	Geïmporteerd A3 liggend, {} kolommen
 Imported A3 portrait, {} columns	Geïmporteerd A3 staand, {} kolommen
 Imported A4 landscape, {} columns	Geïmporteerd A4 liggend, {} kolommen
@@ -1441,7 +1438,6 @@ Number of switch positions	Aantal schakelstanden
 Number of symbols	Aantal symbolen
 Number of undo steps	Aantal stappen ongedaan maken
 Numbering schemes of the library items	Nummeringsschema's van de bibliotheekitems
-Numbering schemes of the revision index	Nummeringsschema's van de revisie-index
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
@@ -2449,7 +2445,6 @@ The revision is not in review	De revisie is niet in review
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	De gekozen revisiestijl staat in geen enkele norm van het project meer en geldt niet: kies een andere of herstel het bestand
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	De ruimte van de koppeling met de pompen: pompmotoren gevoed via kabelwartels in de daken van de kasten, een pomp en een tank op de vloer, kogelkranen en een manometer aan de wand, en de DN25-leidingen van het watercircuit in 3D gelegd langs een leidingtracé aan de wand.
 The scale must be greater than 0	De schaal moet groter zijn dan 0
-The scheme needs a name	Het schema heeft een naam nodig
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus
 The slanted walls of {} rooms: they got corners at right angles	De schuine wanden van {} ruimtes: ze hebben rechte hoeken gekregen

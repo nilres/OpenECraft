@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Koloruj kanały kablowe według stopn
 Colour, cross-section and wire type that wires take by class, without joining their nets	Kolor, przekrój i typ przewodu, które przewody przejmują według klasy, bez łączenia ich sieci
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Kolor, przekrój i typ przewodu tam, gdzie przewód ich nie ma (Połączenia › Klasy połączeń)
 Colours	Kolory
-Column	Kolumna
 Column / row strips	Paski kolumn / wierszy
 Column labels	Etykiety kolumn
 Column numbering	Numeracja kolumn
@@ -1029,7 +1028,6 @@ Electrical calculations	Obliczenia elektryczne
 Electrical devices	Urządzenia elektryczne
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Urządzenia elektryczne, które uruchamiają lub monitorują urządzenie płynowe (cewki elektromagnetyczne, łączniki pozycyjne i presostaty); oba schematy pokazują wzajemne odsyłacze.
 Electro-fluid	Elektryczno-płynowe
-Elements	Elementy
 Ellipse	Elipsa
 Embed as document page	Osadź jako stronę dokumentu
 Embeds a file (PDF, Word, Excel, image …) as a page	Osadza plik (PDF, Word, Excel, obraz …) jako stronę
@@ -1119,13 +1117,11 @@ Fastening hardware in the bill of materials	Elementy mocujące w zestawieniu mat
 Fault	Usterka
 Favorite	Ulubione
 Favorites (JSON)	Ulubione (JSON)
-Field	Pole
 Field (name, description, company, creator, date, revision) or project property	Pole (name, description, company, creator, date, revision) lub właściwość projektu
 Field length	Długość pola
 Field of luminaires	Pole opraw
 Field widths and rows of meter and distribution cabinets	Szerokości pól i rzędy szaf licznikowych i rozdzielczych
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Pole; tech:<nazwa> dla danych technicznych artykułów, prop:<nazwa> dla właściwości projektu
-Fields	Pola
 Fields / rows	Pola / rzędy
 File format version {}. Files of older versions are converted when they are opened.	Wersja formatu pliku {}. Pliki starszych wersji są konwertowane podczas otwierania.
 File name	Nazwa pliku
@@ -2201,7 +2197,6 @@ Panes	Panele
 Paper	Papier
 Parallel to	Równolegle do
 Parameter	Parametr
-Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	O wartości parametrów program pyta przy rozpoczynaniu projektu z szablonu; formuły obliczają dalsze wartości. Jedne i drugie wypełniają {NAME} w tekstach projektu. Strona z warunkiem (REPORTS=yes) jest pomijana, gdy warunek nie jest spełniony.
 Parent section	Sekcja nadrzędna
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Numer artykułu kołków dystansowych do zestawienia materiałów; puste: kołek dystansowy z katalogu o długości równej odległości
@@ -2765,7 +2760,6 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment table	Tabela segmentów
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} ma ten sam identyfikator co inny segment i nie można go tu zmienić
-Segments	Odcinki
 Segregation	Separacja
 Segregation factor	Współczynnik separacji
 Select / move (Esc)	Zaznacz / przesuń (Esc)
@@ -2804,7 +2798,6 @@ Send	Wyślij
 Send backward	Przesuń do tyłu
 Send back…	Odeślij…
 Send to back	Przesuń na spód
-Separator	Separator
 Separator text	Tekst separatora
 Server URL	Adres URL serwera
 Server address and sign-in	Adres serwera i logowanie
@@ -2994,7 +2987,6 @@ Stations and racks	Stacje i kasety
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stacje dla CPU i sprzęgieł magistrali, systemy magistral, gniazda, adresy początkowe, adresy punktów, adresy IP i topologia liniowa
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stacje, moduły, adresy, podsieci i komentarze zmiennych z narzędzia PLC
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stacje, kasety, moduły, systemy magistral, wymiana AutomationML z narzędziami PLC
-Step	Krok
 Still reported	Nadal zgłaszany
 Stock length	Długość handlowa
 Stop placing for this device	Zakończ umieszczanie dla tego urządzenia
