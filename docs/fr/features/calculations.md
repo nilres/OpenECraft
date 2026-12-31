@@ -11,8 +11,13 @@ haute d'une plage de réglage ; courant admissible selon le tableau 6, méthode 
 les câbles reçoivent leur chute de tension jusqu'aux charges en aval
 (√3 pour trois conducteurs, cuivre à la température de
 service), rapport *Dimensionnement des câbles* ; le contrôle signale les fils et câbles
-trop fins (erreurs) et les chutes de tension supérieures à 5 %. Le courant admissible
-est corrigé selon la température ambiante, le groupement des circuits
+trop fins (erreurs) et les chutes de tension supérieures à 5 %. Un câble qui alimente
+des appareils de protection, par exemple celui d'un tableau divisionnaire, est vérifié
+avec le courant maximal possible : leurs courants assignés, sans dépasser ce que laisse
+passer l'appareil en amont, les appareils tripolaires étant supposés chargés également
+sur leurs phases. Une remarque du contrôle indique ce courant ; si la chute de tension
+était alors trop grande, le câble reste *non vérifié* (pas dans les projets NFPA). Le
+courant admissible est corrigé selon la température ambiante, le groupement des circuits
 (IEC 60364-5-52, B.52.17 ; un nombre entre deux de ceux du tableau prend le facteur
 du plus grand), l'aluminium et l'isolation PR. Un interrupteur-sectionneur
 à fusibles équipé de barrettes de sectionnement (sous-groupe d'articles `Solid link`,

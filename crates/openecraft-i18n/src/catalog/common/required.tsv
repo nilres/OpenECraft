@@ -148,10 +148,12 @@ Coding: {}	Kodierung: {}	Codage : {}	Codificación: {}
 Coil voltage	Spulenspannung	Tension de bobine	Tensión de bobina
 Collision class	Kollisionsklasse	Classe de collision	Clase de colisión
 Colour	Farbe	Couleur	Color
+Column	Spalte	Colonne	Columna
 Comment	Kommentar	Commentaire	Comentario
 Commercial data	Kaufmännische Daten	Données commerciales	Datos comerciales
 Compacting the database…	Datenbank wird komprimiert…	Compactage de la base de données…	Compactando la base de datos…
 Company	Firma	Société	Empresa
+Comparison schemes	Vergleichsschemata	Schémas de comparaison	Esquemas de comparación
 Component	Einzelteil	Pièce détachée	Componente
 Components (assembly)	Komponenten (Baugruppe)	Composants (ensemble)	Componentes (conjunto)
 Condition	Bedingung	Condition	Condición
@@ -277,10 +279,12 @@ Editor	Bearbeiter	Éditeur	Editor
 Electrical engineering	Elektrotechnik	Électrotechnique	Electrotecnia
 Electrical separation	Schutztrennung	Séparation électrique	Separación eléctrica
 Electro-fluid cross reference	Elektro-Fluid-Querverweise	Renvois électro-fluidiques	Referencias cruzadas electro-fluidos
+Elements	Elemente	Éléments	Elementos
 Email	E-Mail	E-mail	Correo electrónico
 Emergency stop	Not-Halt	Arrêt d'urgence	Parada de emergencia
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Leer: die Vorgabe. Andere Werte setzen, wo die Ausgabe der Norm, nach der die Anlage geprüft wird, abweicht.	Vide : la valeur par défaut. Indiquez d'autres valeurs là où l'édition de la norme selon laquelle l'installation est vérifiée diffère.	Vacío: el valor por defecto. Indique otros valores donde difiera la edición de la norma con la que se verifica la instalación.
 Enclosure	Gehäuse	Enveloppe	Envolvente
+Enclosure not found	Gehäuse nicht gefunden	Armoire introuvable	Armario no encontrado
 Enclosures	Gehäuse	Enveloppes	Envolventes
 Endpoint	Endpunkt	Extrémité	Punto final
 Engineering	Engineering	Ingénierie	Ingeniería
@@ -295,6 +299,7 @@ Export	Export	Export	Exportación
 Export as CSV…	Als CSV exportieren…	Exporter en CSV…	Exportar como CSV…
 Export as JSON…	Als JSON exportieren…	Exporter en JSON…	Exportar como JSON…
 Export failed: {}	Export fehlgeschlagen: {}	Échec de l'export : {}	Error al exportar: {}
+Export profiles	Exportprofile	Profils d'exportation	Perfiles de exportación
 Extension	Erweiterung	Extension	Extensión
 External	Extern	Externe	Externo
 External (top)	Extern (oben)	Externe (haut)	Externo (arriba)
@@ -305,8 +310,10 @@ Fan	Lüfter	Ventilateur	Ventilador
 Fastening	Befestigung	Fixation	Fijación
 Favorites	Favoriten	Favoris	Favoritos
 Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered	Durchgangsklemmen: Die Leitungen auf beiden Seiten einer Klemme erhalten beim Nummerieren der Verbindungen dieselbe Leitungsnummer	Bornes de passage : les fils des deux côtés d'une borne reçoivent le même numéro de fil lors de la numérotation des liaisons	Bornes de paso: los hilos a ambos lados de un borne reciben el mismo número de hilo al numerar las conexiones
+Field	Feld	Champ	Campo
 Field cables	Feldkabel	Câbles de terrain	Cables de campo
 Field wiring	Feldverdrahtung	Câblage de terrain	Cableado de campo
+Fields	Felder	Colonnes	Columnas
 File	Datei	Fichier	Archivo
 Files	Dateien	Fichiers	Archivos
 Files are left that are not merged here: resolve them with git first	Es bleiben Dateien, die hier nicht zusammengeführt werden: Lösen Sie sie zuerst mit git	Il reste des fichiers qui ne sont pas fusionnés ici : résolvez-les d'abord avec git	Quedan archivos que no se fusionan aquí: resuélvalos primero con git
@@ -375,6 +382,7 @@ Highest short-circuit current	Größter Kurzschlussstrom	Courant de court-circui
 History	Verlauf	Historique	Historial
 Hose no.	Schlauch-Nr.	N° flexible	N.º manguera
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Wie blass sie gezeichnet wird, Prozent zum Papier hin (0: in ihren eigenen Farben)	Atténuation du dessin, en pour cent vers le papier (0 : dans ses propres couleurs)	Lo atenuado que se dibuja, en porcentaje hacia el papel (0: en sus propios colores)
+ID of the other system	ID des anderen Systems	ID de l'autre système	ID del otro sistema
 IT system	IT-System	Schéma IT	Esquema IT
 Identifier	Kennung	Identifiant	Identificador
 Identifying letter	Kennbuchstabe	Lettre d'identification	Letra identificativa
@@ -384,6 +392,7 @@ Image	Bild	Image	Imagen
 Images	Bilder	Images	Imágenes
 Images (PNG, JPEG)	Bilder (PNG, JPEG)	Images (PNG, JPEG)	Imágenes (PNG, JPEG)
 Import	Import	Import	Importación
+Import schemes	Importschemata	Schémas d'importation	Esquemas de importación
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importiert eine SPS-Hardwarekonfiguration aus AutomationML (z. B. aus dem TIA Portal exportiert): Stationen, Baugruppen, Adressen, Subnetze, Portverbindungen und Variablenkommentare	Importe une configuration matérielle automate depuis AutomationML (p. ex. exportée de TIA Portal) : stations, modules, adresses, sous-réseaux, liaisons de ports et commentaires de variables	Importa una configuración de hardware PLC desde AutomationML (p. ej. exportada de TIA Portal): estaciones, módulos, direcciones, subredes, conexiones de puertos y comentarios de variables
 Inch	Zoll	Pouce	Pulgada
 Incomplete	Unvollständig	Incomplet	Incompleto
@@ -472,6 +481,7 @@ Link	Verknüpfung	Lien	Enlace
 Linked	Verknüpft	Lié	Vinculado
 Links	Links	Liens	Enlaces
 Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Links zu Seiten und Dateien des Herstellers: Produktseite, Handbücher, Zertifikate, 3D-Modelle, EPLAN-Daten (EDZ), Gerätebeschreibungen. Die Dateien bleiben auf der Seite des Herstellers und sind immer aktuell.	Liens vers les pages et fichiers du fabricant : page produit, manuels, certificats, modèles 3D, données EPLAN (EDZ), descriptions d'appareil. Les fichiers restent sur le site du fabricant et sont toujours à jour.	Enlaces a las páginas y archivos del fabricante: página del producto, manuales, certificados, modelos 3D, datos EPLAN (EDZ), descripciones de dispositivos. Los archivos permanecen en el sitio del fabricante y siempre están actualizados.
+List it	Markieren (in der Vorschau auflisten)	Le marquer (lister dans l'aperçu)	Marcarlo (listar en la vista previa)
 Load	Verbraucher	Charge	Carga
 Loaded circuits bunched together	Gehäufte belastete Stromkreise	Circuits chargés groupés	Circuitos cargados agrupados
 Loading…	Wird geladen…	Chargement…	Cargando…
@@ -534,6 +544,7 @@ Mounted	Montiert	Monté	Montado
 Mounting	Montage	Montage	Montaje
 Mounting data	Montagedaten	Données de montage	Datos de montaje
 Mounting holes	Befestigungsbohrungen	Trous de fixation	Agujeros de fijación
+Mounting layout	Montageplan	Implantation	Distribución de montaje
 Mounting layout {}	Montageplan {}	Implantation {}	Distribución de montaje {}
 Mounting plate	Montageplatte	Plaque de montage	Placa de montaje
 Mounting rail	Tragschiene	Rail de montage	Carril de montaje
@@ -663,6 +674,7 @@ Number of cables	Anzahl Kabel	Nombre de câbles	Número de cables
 Number of down conductors (0: as many as the class needs for the walls)	Zahl der Ableitungen (0: so viele, wie die Klasse für die Wände braucht)	Nombre de conducteurs de descente (0 : autant que la classe en exige pour les murs)	Número de bajantes (0: tantas como la clase necesita para los muros)
 Number of slots (0: no limit)	Anzahl der Steckplätze (0: unbegrenzt)	Nombre d'emplacements (0 : sans limite)	Número de ranuras (0: sin límite)
 Number the sections 1, 2, 3 … on every level first	Zuerst die Abschnitte auf jeder Ebene mit 1, 2, 3 … nummerieren	Numéroter d'abord les sections 1, 2, 3 … à chaque niveau	Numerar primero las secciones 1, 2, 3 … en cada nivel
+Numbering schemes of the revision index	Nummerierungsschemata des Revisionsindex	Schémas de numérotation de l'indice de révision	Esquemas de numeración del índice de revisión
 Numbers the slots of the cards of a rack in the order of its table	Nummeriert die Steckplätze der Karten eines Baugruppenträgers in der Reihenfolge seiner Tabelle	Numérote les emplacements des cartes d'un châssis dans l'ordre de son tableau	Numera las ranuras de las tarjetas de un bastidor en el orden de su tabla
 OK	OK	OK	OK
 Object	Objekt	Objet	Objeto
@@ -728,6 +740,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Seiten: Namen und Bere
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Paare von Anschlusspunkten, durch die der Strom fließt, z. B. 1:2 3:4 5:6 N:N' (ein direkter Energiezähler); leer: keine	Paires de points de connexion que le courant traverse, p. ex. 1:2 3:4 5:6 N:N' (un compteur d'énergie direct) ; vide : aucune	Pares de puntos de conexión por los que pasa la corriente, p. ej. 1:2 3:4 5:6 N:N' (un contador de energía directo); vacío: ninguno
 Panel layout	Schaltschrankaufbau	Implantation d'armoire	Diseño del armario
 Parameter {} has the wrong type	Parameter {} hat den falschen Typ	Le paramètre {} a un type incorrect	El parámetro {} tiene un tipo incorrecto
+Parameters	Parameter	Paramètres	Parámetros
 Part	Artikel	Article	Artículo
 Part data	Artikeldaten	Données de l'article	Datos del artículo
 Part data is maintained in the parts management	Artikeldaten werden in der Artikelverwaltung gepflegt	Les données d'article sont gérées dans la gestion des articles	Los datos de artículo se gestionan en la gestión de artículos
@@ -812,6 +825,7 @@ Project name	Projektname	Nom du projet	Nombre del proyecto
 Project properties	Projekteigenschaften	Propriétés du projet	Propiedades del proyecto
 Properties	Eigenschaften	Propriétés	Propiedades
 Property	Eigenschaft	Propriété	Propiedad
+Propose to delete it	Zum Löschen vorschlagen	Proposer de le supprimer	Proponer su eliminación
 Prospective fault current at the origin (kA)	Kurzschlussstrom am Speisepunkt (kA)	Courant de défaut présumé à l'origine (kA)	Corriente de defecto presunta en el origen (kA)
 Protection	Schutz	Protection	Protección
 Protective conductor (Ω)	Schutzleiter (Ω)	Conducteur de protection (Ω)	Conductor de protección (Ω)
@@ -940,6 +954,7 @@ Select a placed symbol	Wählen Sie ein platziertes Symbol	Sélectionnez un symbo
 Selection list	Auswahlliste	Liste de sélection	Lista de selección
 Sensor	Sensor	Capteur	Sensor
 Sensors, switches, pushbuttons	Sensorik, Schalter und Taster	Capteurs, interrupteurs, boutons-poussoirs	Sensores, conmutadores y pulsadores
+Separator text	Trenntext	Texte de séparation	Texto separador
 Series	Baureihe	Série	Serie
 Server	Server	Serveur	Servidor
 Service space	Serviceraum	Espace de service	Espacio de servicio
@@ -953,6 +968,7 @@ Show history	Verlauf anzeigen	Afficher l'historique	Mostrar historial
 Show the logos of the catalogs	Logos der Kataloge anzeigen	Afficher les logos des catalogues	Mostrar los logotipos de los catálogos
 Show the page that was open last in the reopened project	Im wieder geöffneten Projekt die zuletzt gezeigte Seite zeigen	Afficher la page affichée en dernier dans le projet rouvert	Mostrar la página mostrada por última vez en el proyecto reabierto
 Show the row after the column	Zeile nach der Spalte anzeigen	Afficher la ligne après la colonne	Mostrar la fila después de la columna
+Shown instead of the length; empty: the length	Wird statt der Länge gezeigt; leer: die Länge	Affiché à la place de la longueur ; vide : la longueur	Se muestra en lugar de la longitud; vacío: la longitud
 Side	Seite	Côté	Lado
 Sign in	Anmelden	Se connecter	Iniciar sesión
 Sign in with Cloudflare Access	Mit Cloudflare Access anmelden	Se connecter avec Cloudflare Access	Iniciar sesión con Cloudflare Access
@@ -994,6 +1010,7 @@ Starts the next revision when the change would edit released pages: they are unl
 State	Zustand	État	Estado
 Station	Station	Station	Estación
 Status	Status	État	Estado
+Step	Schrittweite	Pas	Paso
 Step {} of the batch ({}) failed, the batch was taken back: {}	Schritt {} des Stapels ({}) ist fehlgeschlagen, der Stapel wurde zurückgenommen: {}	L'étape {} du lot ({}) a échoué, le lot a été annulé : {}	El paso {} del lote ({}) falló, se revirtió el lote: {}
 Stop	Aus	Arrêt	Paro
 Stored scripts	Gespeicherte Skripte	Scripts enregistrés	Scripts guardados
@@ -1047,6 +1064,7 @@ The change could not be made an undo step and was not made	Die Änderung konnte 
 The change gives objects ids that repeat	Die Änderung gibt Objekten Kennungen, die sich wiederholen	La modification donne aux objets des identifiants qui se répètent	El cambio da a los objetos identificadores que se repiten
 The changes are listed as files only: {}	Die Änderungen sind nur als Dateien aufgelistet: {}	Les modifications ne sont listées que comme fichiers : {}	Los cambios se listan solo como archivos: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Die Befehle in ihrer Reihenfolge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Les commandes dans leur ordre : [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Los comandos en su orden: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The door and its devices dashed over the mounting plate	Die Tür und ihre Betriebsmittel gestrichelt über der Montageplatte	La porte et ses appareils en tirets sur la plaque de montage	La puerta y sus aparatos en trazos sobre la placa de montaje
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
 The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur {}	Las primeras {} de {} filas
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
@@ -1085,6 +1103,7 @@ The repository has several remotes: choose one	Das Repository hat mehrere Remote
 The required values are not reached	Die geforderten Werte werden nicht erreicht	Les valeurs requises ne sont pas atteintes	No se alcanzan los valores requeridos
 The required values are reached	Die geforderten Werte werden erreicht	Les valeurs requises sont atteintes	Se alcanzan los valores requeridos
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
+The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un nom	El esquema necesita un nombre
 The selected symbols are drawn with different symbols	Die ausgewählten Symbole sind mit verschiedenen Symbolen gezeichnet	Les symboles sélectionnés sont dessinés avec des symboles différents	Los símbolos seleccionados están dibujados con símbolos distintos
 The sign-in was cancelled	Die Anmeldung wurde abgebrochen	La connexion a été annulée	Se canceló el inicio de sesión
 The source language changed meanwhile	Die Quellsprache wurde inzwischen geändert	La langue source a changé entre-temps	El idioma de origen cambió entretanto
@@ -1093,6 +1112,7 @@ The template has no parameter {}	Die Vorlage hat keinen Parameter {}	Le modèle 
 The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)	Die beiden Seiten haben in diesem Repository keinen gemeinsamen Commit: Holen Sie den ganzen Verlauf, falls es flach ist (git fetch --unshallow)	Les deux côtés n'ont aucun commit commun dans ce dépôt : récupérez tout l'historique s'il est superficiel (git fetch --unshallow)	Los dos lados no tienen ningún commit común en este repositorio: obtenga todo el historial si es superficial (git fetch --unshallow)
 The upstream branch {} is gone	Der Upstream-Branch {} ist nicht mehr da	La branche amont {} n'existe plus	La rama upstream {} ya no existe
 The values of the operation journal could not be taken: {}	Die Werte des Operationsjournals konnten nicht übernommen werden: {}	Les valeurs du journal des transactions n'ont pas pu être reprises : {}	No se pudieron tomar los valores del diario de operaciones: {}
+The width and height of what the view shows dimensioned	Breite und Höhe des gezeigten Teils werden bemaßt	La largeur et la hauteur de ce que montre la vue sont cotées	Se acotan el ancho y el alto de lo que muestra la vista
 There is a connection symbol at this point already	An diesem Punkt gibt es schon ein Verbindungssymbol	Il y a déjà un symbole de liaison à ce point	Ya hay un símbolo de conexión en este punto
 There is no conflict {}	Es gibt keinen Konflikt {}	Il n'y a pas de conflit {}	No hay ningún conflicto {}
 There is no variant {}	Es gibt keine Variante {}	Il n'y a pas de variante {}	No hay ninguna variante {}

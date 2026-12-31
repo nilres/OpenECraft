@@ -296,6 +296,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_macro_number --macros macros.json --name Motor --number 1.10.20`
   gibt einem Makro stattdessen eine eigene Nummer, sofern kein anderes Makro der Datei sie
   hat; eine leere `--number` nimmt sie zurück.
+  `move_macro_tree_entry --macros macros.json --entry Motors.Motor --before Motors.Fan`
+  verschiebt ein Makro oder eine Kategorie unter den Einträgen seiner Kategorie im Makrobaum (`--after`,
+  `--reset`: wieder nach Namen); die Reihenfolge steht in der Datei, und keine Nummer ändert sich.
   Die Nummern der mitgelieferten Elemente werden abgeleitet. Ein Symbol oder
   eine Funktionsdefinition des Projekts hat eine eigene Nummer:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` vergibt sie
@@ -309,6 +312,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`
   legt es fest und nennt die Elemente, deren Nummer nicht mehr passt (`misfits`),
   `--remove` kehrt zum mitgelieferten zurück.
+  `move_symbol_tree_entry --number 1.40 --before 1.10` setzt ein mitgeliefertes Symbol oder eine Gruppe im Symbolbaum
+  des Einfügezentrums an eine andere Stelle ihrer Gruppe (`--after`; `--reset` sortiert die Gruppe wieder nach Nummer);
+  keine Nummer ändert sich.
 - **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und Plotrahmen,
   Schriftfelder, Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale
   Ersetzungstabellen, Beschriftungsschemata, Importschemata, Exportprofile und Nummerierungsschemata werden über ihren Schlüssel
@@ -680,7 +686,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ID mit Schlüssel, Typ, Auswahlwerten und Einheit. `--project` statt `--path` schreibt die
   Schemas eines Projekts, auch mit seinen eigenen Eigenschaftsdefinitionen, in sein
   `.cache/schemas/` und eine `.vscode/settings.json`, die jeder Datei ihr Schema zuordnet,
-  wenn der Ordner keine hat.
+  wenn der Ordner keine hat. `skill` schreibt die Skill-Sammlung für Agenten aus dem
+  Programm in einen Ordner (`--path`), für einen Agenten ohne das Repository: die Schritte,
+  um Projektdateien von Hand zu bearbeiten (`SKILL.md`), eine Kontextdatei mit einem Beispiel
+  und das Schema jeder Art von Datei sowie die Skripte, die ein Projekt prüfen. Führen Sie es
+  nach einem Update des Programms erneut aus: Abweichende Dateien des Skills werden ersetzt,
+  auch Ihre Änderungen darin, und in `replaced` genannt; andere Dateien bleiben, die in den
+  Ordnern des Skills werden in `other` genannt. Ein Ordner, der andere Dateien mit den Namen
+  des Skills hat, wird abgelehnt. `program` in der Antwort ist das Programm, das die Skripte
+  in `OPENECRAFT_CLI` brauchen, wenn `openecraft-cli` nicht im Pfad ist, wie bei einem
+  MCP-Bundle.
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -689,6 +704,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli check_files --path plant
   openecraft-cli file_schemas --path schemas
   openecraft-cli file_schemas --project plant
+  openecraft-cli skill --path .claude/skills/openecraft-project-files
   ```
 
 - **Ein Lauf neben dem Editor.** Hat der Editor einen Projektordner geöffnet, ist er der

@@ -10,7 +10,11 @@ load side through main contacts and overload relays – must carry its rated cur
 table 6, method B2); cables get their voltage drop to the loads behind
 them (√3 for three cores, copper at operating temperature), report
 *Cable sizing*; the check reports too thin wires and cables (errors) and voltage
-drops above 5 %. The capacity is corrected for ambient temperature, bunched
+drops above 5 %. A cable that feeds protective devices, such as the one to a
+sub-distribution, is checked with the most that may flow: their rated currents, no more
+than the device in front lets through, three-pole devices taken as loaded evenly on
+their phases. A note of the check names that current; where the drop would be too much
+at it, the cable stays *not verified* (not in NFPA projects). The capacity is corrected for ambient temperature, bunched
 circuits (IEC 60364-5-52, B.52.17; a number between two of the table takes the factor
 of the larger one), aluminium and XLPE insulation. A fuse switch
 disconnector fitted with solid links (part subgroup `Solid link`, the isolation before

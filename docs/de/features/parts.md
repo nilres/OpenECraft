@@ -226,7 +226,9 @@ wird, so öffnet sich auch eine große Datenbank schnell.
 - **Symbolvarianten** (Registerkarte *Grafik*): die Symbole, die ein EPLAN-Import (EDZ, Artikel-XML) dem Artikel
   gegeben hat, jeweils mit Zeichnung, Schlüssel, Funktionstyp, SPS-Kanal, Warnungen und nicht aufgelösten
   Platzierungen. **Als Vorgabe setzen** macht eine zur Hauptfunktion, die platziert wird, wenn keine Variante gewählt
-  ist (ein Makro des Herstellers geht vor). **Entfernen** nimmt eine weg; bereits platzierte Symbole behalten ihre
+  ist (ein Makro des Herstellers geht vor). Ist keine Vorgabe gesetzt und fehlen dem importierten Symbol die Pole eines
+  Leitungsschutzschalters, Motorschutzschalters oder Hauptschalters, fragt der Editor, ob das integrierte oder das
+  importierte Symbol platziert wird. **Entfernen** nimmt eine weg; bereits platzierte Symbole behalten ihre
   Zeichnung. **Symbol bearbeiten** öffnet das Symbol im Symboleditor, sobald das Projekt es hat, also nachdem die
   Variante platziert wurde; die Änderung zeigt sich an jeder Platzierung im Projekt, der Artikel selbst behält die
   importierte Zeichnung. Vorgabe und Entfernungen bleiben, wenn der Artikel erneut importiert oder vom Artikelserver

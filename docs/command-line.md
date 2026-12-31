@@ -269,6 +269,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_macro_number --macros macros.json --name Motor --number 1.10.20`
   gives a macro a number of its own in place of that one, unless another macro of the file
   has it; an empty `--number` takes it back.
+  `move_macro_tree_entry --macros macros.json --entry Motors.Motor --before Motors.Fan`
+  moves a macro or a category among the entries of its category in the macro tree (`--after`, `--reset`: by
+  name again); the order is kept in the file, and no number changes.
   The numbers of the shipped items are derived. A symbol or
   function definition of the project keeps a number of its own:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` gives it
@@ -281,6 +284,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`
   sets it and names the items whose number no longer fits (`misfits`), `--remove` goes back
   to the shipped one.
+  `move_symbol_tree_entry --number 1.40 --before 1.10` puts a shipped symbol or a group of the symbol tree of the
+  Insert center at another place in its group (`--after`; `--reset` sorts the group by number again); no number changes.
 - **Standards**: a project lists its standards in order, and the plot frames, title blocks,
   report forms, report schemes, report definitions, 3D macros, page templates, the plot style table, global replacement tables, labeling schemes,
   import schemes, export profiles and numbering schemes are looked up by their key in the first
@@ -598,6 +603,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   key, type, choices and unit. `--project` instead of `--path` writes the schemas of a
   project, with its own property definitions too, into its `.cache/schemas/`, and a
   `.vscode/settings.json` that gives each file its schema if the folder has none.
+  `skill` writes the agent skill set out of the program into a folder (`--path`), for an
+  agent without the repository: the steps to edit project files by hand (`SKILL.md`), a
+  context file with an example and the schema of each kind of file, and the scripts that
+  validate a project. Run it again after an update of the program: files of the skill that
+  differ are replaced, your changes in them too, and named in `replaced`; other files stay,
+  and those in the folders of the skill are named in `other`. A folder that has other files
+  with the names of the skill is refused. `program` in the answer is the program the
+  scripts need in `OPENECRAFT_CLI` when `openecraft-cli` is not on the path, as with an MCP
+  bundle.
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -606,6 +620,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli check_files --path plant
   openecraft-cli file_schemas --path schemas
   openecraft-cli file_schemas --project plant
+  openecraft-cli skill --path .claude/skills/openecraft-project-files
   ```
 
 - **A run beside the editor.** When the editor has a project folder open, it is the

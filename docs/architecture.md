@@ -658,7 +658,8 @@ again; the benchmark is
 built without a build ID and gives the cache with `store::layout::with_open_cache`), an edit of a symbol and one of
 the number of a part of a device with the analysis refreshed from the cache, the longest frame while the analysis and
 the checks of an edit run on a worker and while a command waits for four report tables made there (with an edit during
-every second run, which cancels it), each beside the same work in the frame, a page drawn to the `Draw` trait (counting back end),
+every second run, which cancels it), each beside the same work in the frame, the longest frame while a report page is
+turned to for the first time, what a print or an export takes of the frame of its click, a page drawn to the `Draw` trait (counting back end),
 all built-in checks and the device view of roadmap 2.41 on the same project with structure in its tags
 (`sample::structured_bench_project`): opened (index, rows and tree), after the edit of one symbol
 (`Session::view`: the index patched, the rows of the devices of that page evaluated, which it asserts) and on a

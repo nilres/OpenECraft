@@ -430,6 +430,55 @@ fn a_circuit_breaker_of_contacts_without_a_function_is_a_breaker_of_its_poles() 
     assert_eq!(part("1&#10;0&#10;1&#10;2").0, FnKind::Generic);
 }
 
+/// The functions of a part of a product subgroup with these function templates (definition, designations).
+fn functions_of(subgroup: u16, templates: &[(&str, &str)]) -> Vec<(FnKind, String)> {
+    let templates: String = templates
+        .iter()
+        .map(|(definition, pins)| {
+            let d: Vec<&str> = definition.split('/').collect();
+            format!(r#"<functiontemplate connectionDesignation="{}" functiondefcategory="{}" functiondefgroup="{}" functiondefid="{}"/>"#, pins.replace(' ', "&#10;"), d[0], d[1], d[2])
+        })
+        .collect();
+    let xml = format!(r#"<r><part P_ARTICLE_PARTNR="ACME.Q" P_ARTICLE_PRODUCTTOPGROUP="1" P_ARTICLE_PRODUCTSUBGROUP="{subgroup}"><variant P_ARTICLE_VARIANT="1">{templates}</variant></part></r>"#);
+    from_eplan_xml(&xml).unwrap().remove(0).functions.into_iter().map(|f| (f.kind, f.pins)).collect()
+}
+
+/// Issue #2767: the poles of a breaker with device connections were a generic function.
+#[test]
+fn a_breaker_with_further_functions_is_a_breaker_of_its_poles() {
+    let generic = |pins: &str| (FnKind::Generic, pins.to_string());
+    let breaker3 = (FnKind::Breaker3, "1 3 5 2 4 6".to_string());
+    // A moulded case breaker of the subgroup 193, told by its function definition, and one of 194.
+    let templates = [("506/3/1", "1 2 3 4 5 6"), ("1302/1/1", "CT"), ("1302/1/1", "RC")];
+    for subgroup in [193, 194] {
+        assert_eq!(functions_of(subgroup, &templates), [breaker3.clone(), generic("CT"), generic("RC")], "{subgroup}");
+    }
+    // Auxiliary contacts and releases are no poles, also before them and with a function for each pole.
+    let other = "501/4/1";
+    assert_eq!(functions_of(194, &[(other, "13 14"), (other, "1 2 3 4 5 6"), (other, "C1 C2")]), [generic("13 14"), breaker3.clone(), generic("C1 C2")]);
+    assert_eq!(functions_of(194, &[(other, "1 2"), (other, "3 4"), (other, "5 6"), (other, "13 14")]), [breaker3, generic("13 14")]);
+    assert_eq!(functions_of(194, &[(other, "1/L1 2/T1 3/L2 4/T2 5/L3 6/T3 N N'"), (other, "95 96")]), [(FnKind::Breaker4, "1/L1 3/L2 5/L3 N 2/T1 4/T2 6/T3 N'".to_string()), generic("95 96")]);
+    assert_eq!(functions_of(194, &[(other, "L1 T1"), (other, "11 12 14")])[0], (FnKind::Breaker1, "L1 T1".to_string()));
+    // Contacts of an auxiliary block only.
+    assert_eq!(functions_of(194, &[(other, "13 14"), (other, "21 22")]), [generic("13 14"), generic("21 22")]);
+    // A safety switch of another function definition, two sets of poles, a device of another group.
+    assert_eq!(functions_of(193, &[(other, "1 2 3 4 5 6"), (other, "13 14")])[0].0, FnKind::Generic);
+    assert_eq!(functions_of(194, &[(other, "1 2 3 4"), (other, "1 2 3 4")])[0].0, FnKind::Generic);
+    assert_eq!(functions_of(190, &[("506/3/1", "1 2 3 4 5 6")])[0].0, FnKind::Generic);
+}
+
+#[test]
+fn the_main_contacts_of_motor_protection_switches_and_contactors_are_recognised() {
+    let other = "501/4/1";
+    let generic = |pins: &str| (FnKind::Generic, pins.to_string());
+    assert_eq!(functions_of(191, &[(other, "1 2 3 4 5 6"), (other, "13 14")]), [(FnKind::MotorProtection, "1 3 5 2 4 6".to_string()), generic("13 14")]);
+    assert_eq!(functions_of(2, &[(other, "A1 A2"), (other, "1 2 3 4 5 6"), (other, "21 22")]), [generic("A1 A2"), (FnKind::MainContacts3, "1 3 5 2 4 6".to_string()), generic("21 22")]);
+    assert_eq!(functions_of(2, &[(other, "1 2 3 4 5 6 7 8")]), [(FnKind::MainContacts4, "1 3 5 7 2 4 6 8".to_string())]);
+    // The kinds have no form with so many poles, and a sole function may be an auxiliary contact.
+    assert_eq!(functions_of(191, &[(other, "1 2")]), [generic("1 2")]);
+    assert_eq!(functions_of(2, &[(other, "13 14 21 22 31 32")]), [generic("13 14 21 22 31 32")]);
+}
+
 const VARIANTS: &str = r#"<partsmanagement>
  <accessorylist P_PART_ACCESSORYLIST_NAME="ACME.SET" P_ARTICLEACCESSORYLIST_INSERT_COMPLETE="1">
   <accessorylistposition partnr="ACME.CLIP" pos="2"/>

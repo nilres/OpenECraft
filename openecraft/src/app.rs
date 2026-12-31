@@ -70,6 +70,7 @@ mod wires_ui;
 mod compare_ui;
 mod import_preview_ui;
 mod library_items_ui;
+mod schemes_ui;
 mod standards_ui;
 mod replay_ui;
 mod library_sync_ui;
@@ -405,6 +406,7 @@ pub struct App {
     /// The conflicts of the replay of the operation journal (plan 3.26).
     replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
+    schemes_ui: schemes_ui::SchemesUi,
     standards_ui: standards_ui::StandardsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
     /// Those of the other open projects with something to answer, by their numbers.
@@ -468,6 +470,10 @@ pub struct App {
     /// The symbols of a part put into the project to place it, while nothing is placed: the redo steps before them
     /// and the state of the history after them (`App::end_symbol_trial`).
     symbol_trial: Option<(openecraft_core::history::BatchMark, u64)>,
+    /// The question with which symbol a part is placed whose imported one lacks poles.
+    poles_question: Option<self::insert_center_ui::PolesQuestion>,
+    /// The part being placed with the built-in symbol as the answer to it: so are its next devices.
+    built_in_poles: Option<String>,
     /// Favorite and recently used plugin commands.
     plugin_cmds: crate::plugin_commands::PluginCommands,
     help: help_pane::HelpUi,
@@ -885,6 +891,7 @@ impl App {
             replay_ui: Default::default(),
             library_items: Default::default(),
             standards_ui: Default::default(),
+            schemes_ui: Default::default(),
             library_sync: Default::default(),
             library_syncs: Default::default(),
             library_reads: Default::default(),
@@ -920,6 +927,8 @@ impl App {
             insert_center,
             insert_catalog: Default::default(),
             symbol_trial: None,
+            poles_question: None,
+            built_in_poles: None,
             plugin_cmds,
             help: Default::default(),
             dialogs: Default::default(),
@@ -1049,13 +1058,12 @@ impl App {
     /// (`openecraft_core::share::server_project_of`), which [`App::start`] opens, or the
     /// server address of the link that is not one the editor opens
     /// (`openecraft_core::share::server_address`), which is told.
-    pub fn link(mut self, ctx: &egui::Context, link: Option<Result<crate::startup::ServerProject, String>>) -> Self {
+    pub fn link(&mut self, ctx: &egui::Context, link: Option<Result<crate::startup::ServerProject, String>>) {
         match link {
             Some(Ok(project)) => self.link = Some(project),
             Some(Err(server)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", server)),
             None => {}
         }
-        self
     }
 
     /// Opens the wiring assistant instead of the schematic and a project file, e.g. one
@@ -1064,7 +1072,7 @@ impl App {
     /// startup settings: the project of the last session is not opened on the server
     /// first, so that only one project is being opened. `system_title_bar`: the main
     /// window was opened with the frame of the system (`--system-title-bar`).
-    pub fn start(mut self, wiring: bool, system_title_bar: bool, file: Option<String>) -> Self {
+    pub fn start(&mut self, wiring: bool, system_title_bar: bool, file: Option<String>) {
         if wiring {
             self.set_workspace(Workspace::Wiring);
             self.shell.tablet_once = true;
@@ -1077,7 +1085,6 @@ impl App {
         self.open_first(file, discarded);
         self.autosave.started(&self.session);
         self.remote.restore_sign_in();
-        self
     }
 
     /// What the start opens: the file of the command line, the project of a link, else what
@@ -2087,8 +2094,12 @@ impl App {
     fn add_page(&mut self, kind: PageKind) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let mut page = at;
+        let defaults = self.shell.mounting_defaults.clone();
         match edit_copy(&mut self.session, "add_page", |prj| {
             page = ops::add_page(prj, kind, at);
+            if matches!(kind, PageKind::Mounting(_)) {
+                prj.pages[page].mounting_defaults = defaults;
+            }
             Ok(())
         }) {
             Ok(()) => {
@@ -2373,6 +2384,7 @@ impl App {
             (&mut self.replay_ui.open, Pane::Tool(T::ReplayConflicts)),
             (&mut self.library_items.open, Pane::Tool(T::LibraryItems)),
             (&mut self.standards_ui.open, Pane::Tool(T::Standards)),
+            (&mut self.schemes_ui.open, Pane::Tool(T::Schemes)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),

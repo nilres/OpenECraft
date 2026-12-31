@@ -233,7 +233,9 @@ rápido.
 - **Variantes de símbolo** (pestaña *Gráficos*): los símbolos que una importación de EPLAN (EDZ, XML de artículos) dio
   al artículo, cada uno con su dibujo, clave, tipo de función, canal de PLC, avisos y colocaciones sin resolver.
   **Establecer como predeterminada** convierte una en la función principal, que se coloca cuando no se elige ninguna
-  variante (una macro del fabricante va antes). **Quitar** retira una; los símbolos ya colocados conservan su dibujo.
+  variante (una macro del fabricante va antes). Sin una predeterminada, cuando al símbolo importado le faltan los polos
+  de un interruptor automático, un guardamotor o un interruptor principal, el editor pregunta si se coloca el símbolo
+  integrado o el importado. **Quitar** retira una; los símbolos ya colocados conservan su dibujo.
   **Editar símbolo** abre el símbolo en el editor de símbolos en cuanto el proyecto lo tiene, es decir, después de
   colocar la variante; el cambio se ve en cada colocación del proyecto, el propio artículo conserva el dibujo
   importado. La predeterminada y las retiradas se mantienen al importar de nuevo el artículo o al actualizarlo desde el

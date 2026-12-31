@@ -108,6 +108,19 @@ pub static TOOLS: &[Tool] = &[
         run: set_macro_number,
     },
     Tool {
+        name: "move_macro_tree_entry",
+        help: tr_const!("Moves a macro or a category of a macro library file among the entries of its category in the macro tree; only sort keys change, no name or item number. Answers with the entries of the category in their order"),
+        params: &[
+            param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)")),
+            param("entry", Kind::Str, tr_const!("The category path of the entry and, for a macro, its name, joined by dots, e.g. Motors.Star-delta")),
+            optional("before", Kind::Str, tr_const!("The entry to put it before; without before and after: at the end")),
+            optional("after", Kind::Str, tr_const!("The entry to put it after")),
+            optional("reset", Kind::Bool, tr_const!("Sort the entries of the category by name again instead")),
+        ],
+        needs_project: false,
+        run: move_macro_tree_entry,
+    },
+    Tool {
         name: "delete_macro",
         help: tr_const!("Removes a macro, or one of its further variants, from a macro library file"),
         params: &[
@@ -313,6 +326,15 @@ fn set_macro_number(_: &mut Session, a: &Args) -> Result<Value, String> {
     write_library(path, &lib)?;
     let number = lib.get(name).and_then(openecraft_core::item_numbers::number_of_macro).map(|n| n.to_string());
     Ok(json!({ "macro": name, "number": number }))
+}
+
+fn move_macro_tree_entry(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = a.req("macros");
+    let mut lib = read_library(path)?;
+    let to = openecraft_api::builtin::numbering::tree_place(a)?;
+    let order = openecraft_core::item_numbers::move_macro_in_tree(&lib.macros.iter().collect::<Vec<_>>(), &mut lib.order, a.req("entry").trim(), to)?;
+    write_library(path, &lib)?;
+    Ok(json!({ "order": order }))
 }
 
 fn delete_macro(_: &mut Session, a: &Args) -> Result<Value, String> {

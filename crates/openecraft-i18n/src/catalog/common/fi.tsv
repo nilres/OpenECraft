@@ -148,10 +148,12 @@ Coding: {}	Koodaus: {}
 Coil voltage	Kelan jännite
 Collision class	Törmäysluokka
 Colour	Väri
+Column	Sarake
 Comment	Kommentti
 Commercial data	Kaupalliset tiedot
 Compacting the database…	Tiivistetään tietokantaa…
 Company	Yritys
+Comparison schemes	Vertailukaaviot
 Component	Yksittäisosa
 Components (assembly)	Komponentit (kokoonpano)
 Condition	Ehto
@@ -277,6 +279,7 @@ Editor	Muokkaaja
 Electrical engineering	Sähkötekniikka
 Electrical separation	Sähköinen erotus
 Electro-fluid cross reference	Sähkö-fluidi-ristiviittaukset
+Elements	Elementit
 Email	Sähköposti
 Emergency stop	Hätäpysäytys
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Tyhjä: oletus. Anna muut arvot, jos standardin painos, jonka mukaan asennus tarkastetaan, poikkeaa.
@@ -295,6 +298,7 @@ Export	Vienti
 Export as CSV…	Vie CSV-muodossa…
 Export as JSON…	Vie JSON-muodossa…
 Export failed: {}	Vienti epäonnistui: {}
+Export profiles	Vientiprofiilit
 Extension	Laajennus
 External	Ulkoinen
 External (top)	Ulkoinen (ylhäällä)
@@ -305,8 +309,10 @@ Fan	Puhallin
 Fastening	Kiinnitys
 Favorites	Suosikit
 Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered	Läpivientiriviliittimet: riviliittimen molempien puolien johtimet saavat saman johdinnumeron yhteyksiä numeroitaessa
+Field	Kenttä
 Field cables	Kenttäkaapelit
 Field wiring	Kenttäjohdotus
+Fields	Kentät
 File	Tiedosto
 Files	Tiedostot
 Files are left that are not merged here: resolve them with git first	Jäljellä on tiedostoja, joita ei yhdistetä täällä: ratkaise ne ensin gitillä
@@ -375,6 +381,7 @@ Highest short-circuit current	Suurin oikosulkuvirta
 History	Historia
 Hose no.	Letkunro
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Kuinka vaaleana se piirretään, prosentteina kohti paperia (0: omilla väreillään)
+ID of the other system	Toisen järjestelmän tunniste
 IT system	IT-järjestelmä
 Identifier	Tunniste
 Identifying letter	Tunnuskirjain
@@ -384,6 +391,7 @@ Image	Kuva
 Images	Kuvat
 Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Import	Tuonti
+Import schemes	Tuontikaaviot
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Inch	Tuuma
 Incomplete	Keskeneräinen
@@ -472,6 +480,7 @@ Link	Linkki
 Linked	Linkitetty
 Links	Linkit
 Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Linkit valmistajan sivuille ja tiedostoihin: tuotesivu, käyttöohjeet, sertifikaatit, 3D-mallit, EPLAN-tiedot (EDZ), laitekuvaukset. Tiedostot pysyvät valmistajan sivustolla ja ovat aina ajan tasalla.
+List it	Merkitse luetteloon
 Load	Kuorma
 Loaded circuits bunched together	Yhteen niputetut kuormitetut piirit
 Loading…	Ladataan…
@@ -534,6 +543,7 @@ Mounted	Asennettu
 Mounting	Asennus
 Mounting data	Asennustiedot
 Mounting holes	Kiinnitysreiät
+Mounting layout	Asennuskuva
 Mounting layout {}	Asennuskuva {}
 Mounting plate	Asennuslevy
 Mounting rail	Asennuskisko
@@ -663,6 +673,7 @@ Number of cables	Kaapelien määrä
 Number of down conductors (0: as many as the class needs for the walls)	Alastulojohtimien määrä (0: niin monta kuin luokka seinille vaatii)
 Number of slots (0: no limit)	Paikkojen määrä (0: ei rajoitusta)
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla
+Numbering schemes of the revision index	Revisioindeksin numerointikaaviot
 Numbers the slots of the cards of a rack in the order of its table	Numeroi kehikon korttien korttipaikat taulukkonsa järjestyksessä
 OK	OK
 Object	Objekti
@@ -728,6 +739,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sivut: nimet ja alueet
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Liitäntäpisteparit, joiden läpi virta kulkee, esim. 1:2 3:4 5:6 N:N' (suora energiamittari); tyhjä: ei yhtään
 Panel layout	Kaappiasennus
 Parameter {} has the wrong type	Parametrin {} tyyppi on väärä
+Parameters	Parametrit
 Part	Osa
 Part data	Osan tiedot
 Part data is maintained in the parts management	Osien tietoja ylläpidetään osien hallinnassa
@@ -812,6 +824,7 @@ Project name	Projektin nimi
 Project properties	Projektin ominaisuudet
 Properties	Ominaisuudet
 Property	Ominaisuus
+Propose to delete it	Ehdota poistettavaksi
 Prospective fault current at the origin (kA)	Odotettavissa oleva vikavirta liittymiskohdassa (kA)
 Protection	Suojaus
 Protective conductor (Ω)	Suojajohdin (Ω)
@@ -940,6 +953,7 @@ Select a placed symbol	Valitse sijoitettu symboli
 Selection list	Valintaluettelo
 Sensor	Anturi
 Sensors, switches, pushbuttons	Anturit, kytkimet, painikkeet
+Separator text	Erotinteksti
 Series	Sarja
 Server	Palvelin
 Service space	Huoltotila
@@ -994,6 +1008,7 @@ Starts the next revision when the change would edit released pages: they are unl
 State	Tila
 Station	Asema
 Status	Tila
+Step	Askel
 Step {} of the batch ({}) failed, the batch was taken back: {}	Erän vaihe {} ({}) epäonnistui, erä peruttiin: {}
 Stop	Seis
 Stored scripts	Tallennetut skriptit
@@ -1085,6 +1100,7 @@ The repository has several remotes: choose one	Tietovarastolla on useita etätie
 The required values are not reached	Vaadittuja arvoja ei saavuteta
 The required values are reached	Vaaditut arvot saavutetaan
 The ridge (or the slope of a shed roof) runs along z instead of x	Harja (tai pulpettikaton kallistus) kulkee z-akselin suuntaisesti x-akselin sijaan
+The scheme needs a name	Skeema tarvitsee nimen
 The selected symbols are drawn with different symbols	Valitut symbolit on piirretty eri symboleilla
 The sign-in was cancelled	Kirjautuminen peruttiin
 The source language changed meanwhile	Lähdekieli on muuttunut sillä välin
