@@ -886,7 +886,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
         });
         ui.add_space(4.0);
         egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("strip").striped(true).num_columns(9).spacing([10.0, 4.0]).show(ui, |ui| {
+            egui::Grid::new("strip_terminals").striped(true).num_columns(9).spacing([10.0, 4.0]).show(ui, |ui| {
                 for h in ["", tr("Terminal"), tr("Level"), tr("Jumper"), tr("External (top)"), tr("Internal (bottom)"), tr("Potential"), tr("Function text"), tr("Location")] {
                     ui.label(RichText::new(h).strong());
                 }
