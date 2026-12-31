@@ -93,7 +93,7 @@ diferencial que lo protege, el texto de función (*Reserva* cuando no hay nada
 conectado detrás; sin texto, lo que alimenta: `Toma de corriente: -XD1 – -XD5`), las
 salas de su circuito, los cables que salen del cuadro con su tipo y dónde está
 dibujado (un clic en el panel *Informes* lleva allí). En las propiedades del
-dispositivo (pestaña *Dispositivo*), *Resumen de los cuadros de distribución* añade
+dispositivo (pestaña *Datos*), *Resumen de los cuadros de distribución* añade
 con *Mostrar* cualquier otro dispositivo que se maniobra en un cuadro (p. ej. un
 temporizador de escalera) y quita uno con *Ocultar*; con *Automático* decide el
 artículo: sus datos técnicos `Distribution board overview: Show` o `Hide`, si no sus

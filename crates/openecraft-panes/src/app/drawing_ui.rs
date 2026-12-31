@@ -1586,6 +1586,7 @@ impl PropertiesState<'_> {
         let base_pins = symbols.get(&s.sym).map_or(0, |d| d.pins.len());
         // One row per designation place: the poles of a single-line symbol share one.
         let stacks = symbols.get(&s.sym).filter(|_| pins > 1).map_or_else(Vec::new, |d| render::pin_label_stacks(&d, s));
+        let tag_block = symbols.get(&s.sym).is_some_and(|d| d.show_tag);
         let contact_image = symbols.get(&s.sym).is_some_and(|d| render::shows_contact_image(&self.session.prj, &d, s));
         let unused: Vec<String> = props::unused_schemes(&self.session.prj).into_iter().map(|x| x.name.clone()).collect();
         let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.own(&self.session.prj, openecraft_core::references::DISPLAY_PROPERTY).is_some();
@@ -1597,6 +1598,9 @@ impl PropertiesState<'_> {
             let whole_list = super::properties_ui::whole_list_row(ui, &props::lists_at(&self.session.prj, pi, &before));
             let s = &mut drawn;
             ui.horizontal(|ui| {
+                if !tag_block {
+                    return;
+                }
                 if s.tag_offset.is_some() {
                     ui.weak(tr("Tag placed by hand"));
                     if ui.small_button(tr("Reset")).clicked() {
