@@ -118,7 +118,7 @@ fn a_group_of_the_symbol_tree_is_moved_by_the_menu_and_by_a_drag() {
     assert!(matches!(&pick, Some(Pick::MoveInTree(n, TreeTo::After(onto))) if n == "1.10.10" && onto == "1.10.20"), "moved below the next group");
     egui::Popup::close_all(&ctx);
     let at = |p: egui::Pos2| p + egui::vec2(4.0, 2.0);
-    let (from, to) = (at(lower.1), at(upper.1));
+    let (from, to) = (at(lower.1.min), at(upper.1.min));
     let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
     let mut pick = None;
     for events in [vec![egui::Event::PointerMoved(from)], vec![button(from, true)], vec![egui::Event::PointerMoved(from + egui::vec2(0.0, -8.0))], vec![egui::Event::PointerMoved(to)], vec![], vec![button(to, false)]] {

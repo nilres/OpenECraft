@@ -447,7 +447,7 @@ impl Entries<'_> {
     fn beside(&self, moved: &str, onto: &str, after: bool) -> Option<Pick> {
         let number = |key| openecraft_core::item_schemes::symbol_number(key).map(ToString::to_string);
         let (moved, onto) = (number(moved)?, number(onto)?);
-        (moved != onto).then(|| Pick::MoveInTree(moved, if after { TreeTo::After(onto) } else { TreeTo::Before(onto) }))
+        (moved != onto).then_some(Pick::MoveInTree(moved, if after { TreeTo::After(onto) } else { TreeTo::Before(onto) }))
     }
 
     /// Move up and Move down in the context menu of `e`, a symbol of the project library or a shipped one of the tree: among the
