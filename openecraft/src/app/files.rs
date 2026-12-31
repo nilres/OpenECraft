@@ -147,6 +147,7 @@ use super::edit_step as step;
 use super::after_files::Need;
 use crate::session::{KeptRead, LastLook};
 use openecraft_core::error_kind::{kind_of, ErrorKind};
+use openecraft_core::analysis::Analysis;
 use openecraft_dxf::dxf_import;
 
 impl App {
@@ -1328,7 +1329,7 @@ impl App {
         if run {
             match self.export_form_args(&e, lang.as_deref(), &texts) {
                 Ok((name, args)) => {
-                    self.start_export(ctx, &e, lang.as_deref(), name, args);
+                    self.start_export(ctx, &e, lang.as_deref(), name, args, None);
                     return;
                 }
                 Err(err) => self.notify_error(ctx, err),
@@ -1343,7 +1344,31 @@ impl App {
     /// editor goes on); the file is saved once it is ready.
     pub(super) fn run_exporter_with(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) {
         let (name, args) = self.export_args(e, lang, extra, true);
-        self.start_export(ctx, e, lang, name, args);
+        self.start_export(ctx, e, lang, name, args, None);
+    }
+
+    /// Runs an export as [`App::run_exporter_with`] does and uploads the file: `to` is the folder of the vault, the name of
+    /// the file there and the comment.
+    pub(super) fn export_to_vault(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, extra: Map<String, serde_json::Value>, to: (String, String, String)) {
+        let (name, args) = self.export_args(e, None, extra, true);
+        self.start_export(ctx, e, None, name, args, Some(to));
+    }
+
+    /// Makes a file from the project and its analysis as they are now on another thread and saves it once it is ready. For a
+    /// command that waited for the analysis ([`App::when_analysed`]).
+    pub(super) fn export_beside(&mut self, ctx: &egui::Context, name: String, (title, extension): (&str, &str), make: impl FnOnce(&Project, &Analysis) -> Result<Vec<u8>, String> + Send + 'static) {
+        if !self.may_export(ctx) {
+            return;
+        }
+        let (title, extension) = (title.to_string(), extension.to_string());
+        self.job_of_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new() });
+    }
+
+    /// Runs `work` on another thread with the project and its analysis as they are now.
+    pub(super) fn job_of_analysis(&mut self, ctx: &egui::Context, label: String, work: impl FnOnce(&Project, &Analysis) -> Done + Send + 'static) {
+        self.session.analysis_now(&self.plugins);
+        let (prj, an, lang) = (self.session.prj.clone(), self.session.analysis.copy(), openecraft_i18n::lang());
+        self.jobs.push(Job::start(label, ctx, move || openecraft_i18n::with_lang(lang, || work(&prj, &an))));
     }
 
     /// File name and arguments of an export from the texts of its form; a page left
@@ -1361,7 +1386,7 @@ impl App {
         Ok(self.export_args(e, lang, args, false))
     }
 
-    fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>) {
+    fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>, to: Option<(String, String, String)>) {
         if !self.may_export(ctx) {
             return;
         }
@@ -1389,7 +1414,10 @@ impl App {
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
-            Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new() }
+            match to {
+                Some((folder, name, comment)) => Done::Upload { folder, name, comment, out: out.map(|o| o.content.into_bytes()) },
+                None => Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new() },
+            }
         }));
     }
 
@@ -1413,8 +1441,9 @@ impl App {
         }
     }
 
-    /// File name and content of an export, made at once; exporters that take a page get
+    /// For tests: file name and content of an export, made at once; exporters that take a page get
     /// the current one.
+    #[cfg(test)]
     pub(super) fn exporter_output(&mut self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) -> Result<(String, Vec<u8>), String> {
         self.plugins.may_export()?;
         if lang.is_none() {
@@ -1451,7 +1480,22 @@ impl App {
                     self.notify_changed_names(ctx, &changed);
                     self.notify_left_out(ctx, &left_out);
                 }
-                Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
+                Ok(Done::Upload { folder, name, comment, out: Ok(out) }) => {
+                    if self.may_export(ctx) {
+                        if self.vault_ui.comment == comment {
+                            self.vault_ui.comment.clear();
+                        }
+                        self.vault.upload(&folder, &name, out, &comment, false);
+                    }
+                }
+                Ok(Done::ReportsOutput { name, out }) => {
+                    let done = out
+                        .and_then(|(json, n)| self.io.save_to(&name, &json).map(|_| n))
+                        .map(|n| tr_fmt!("{} report pages output to {}", n, io::short_name(&name)))
+                        .map_err(|e| tr_fmt!("Output failed: {}", e));
+                    self.notify_result(ctx, done);
+                }
+                Ok(Done::Export { out: Err(err), .. } | Done::Upload { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => self.model_read(ctx, &name, model),
                 Ok(Done::Parts { list, merge, source, found }) => {
                     self.add_found(ctx, &found);
@@ -1927,6 +1971,7 @@ impl App {
                 Ok(()) => self.notify(ctx, tr("Check scheme taken over")),
                 Err(e) => self.notify_error(ctx, e),
             },
+            Purpose::Scheme => self.scheme_loaded(ctx, &loaded.text()),
             Purpose::RuleSets => self.import_rule_sets(ctx, &loaded.text()),
             Purpose::PropertyLibrary => self.import_property_library(ctx, &loaded.text()),
             Purpose::Subproject => self.insert_subproject(ctx, &loaded),

@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Colorir as canaletas conforme o grau 
 Colour, cross-section and wire type that wires take by class, without joining their nets	Cor, seção transversal e tipo de condutor que os fios recebem por classe, sem unir suas redes
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Cor, seção transversal e tipo de condutor onde o fio não tiver (Conexões › Classes de conexão)
 Colours	Cores
-Column	Coluna
 Column / row strips	Faixas de colunas / linhas
 Column labels	Rótulos de colunas
 Column numbering	Numeração das colunas
@@ -1029,7 +1028,6 @@ Electrical calculations	Cálculos elétricos
 Electrical devices	Dispositivos elétricos
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Dispositivos elétricos que acionam ou monitoram um dispositivo de fluido (bobinas solenoides, chaves de posição e pressostatos); os dois esquemas mostram referências cruzadas entre si.
 Electro-fluid	Eletrofluídica
-Elements	Elementos
 Ellipse	Elipse
 Embed as document page	Incorporar como página de documento
 Embeds a file (PDF, Word, Excel, image …) as a page	Incorpora um arquivo (PDF, Word, Excel, imagem …) como página
@@ -1119,13 +1117,11 @@ Fastening hardware in the bill of materials	Material de fixação na lista de ma
 Fault	Falha
 Favorite	Favorito
 Favorites (JSON)	Favoritos (JSON)
-Field	Campo
 Field (name, description, company, creator, date, revision) or project property	Campo (name, description, company, creator, date, revision) ou propriedade de projeto
 Field length	Comprimento do campo
 Field of luminaires	Campo de luminárias
 Field widths and rows of meter and distribution cabinets	Colunas e fileiras dos quadros de medidores e de distribuição
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Campo; tech:<name> para dados técnicos de peças, prop:<name> para propriedades do projeto
-Fields	Colunas
 Fields / rows	Colunas / fileiras
 File format version {}. Files of older versions are converted when they are opened.	Versão do formato de arquivo {}. Arquivos de versões mais antigas são convertidos ao serem abertos.
 File name	Nome do arquivo
@@ -2200,7 +2196,6 @@ Panes	Painéis
 Paper	Papel
 Parallel to	Paralelo a
 Parameter	Parâmetro
-Parameters	Parâmetros
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Os parâmetros são solicitados quando um projeto é iniciado a partir do modelo; as fórmulas calculam outros valores. Ambos preenchem {NAME} nos textos do projeto. Uma página com uma condição (REPORTS=yes) é omitida quando a condição não é atendida.
 Parent section	Seção superior
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Número de artigo dos espaçadores para a lista de materiais; vazio: o espaçador do catálogo com o comprimento da distância
@@ -2804,7 +2799,6 @@ Send backward	Recuar
 Send back…	Devolver…
 Send to back	Enviar para trás
 Separator	Separador
-Separator text	Texto separador
 Server URL	URL do servidor
 Server address and sign-in	Endereço do servidor e login
 Server project properties	Propriedades do projeto do servidor
@@ -2994,7 +2988,6 @@ Stations and racks	Estações e racks
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Estações para CPUs e acopladores de barramento, sistemas de barramento, slots, endereços iniciais, endereços dos pontos, endereços IP e uma topologia em linha
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Estações, módulos, endereços, sub-redes e comentários de variáveis de uma ferramenta de CLP
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Estações, racks, módulos, sistemas de barramento, troca AutomationML com ferramentas de CLP
-Step	Passo
 Still reported	Ainda é relatada
 Stock length	Comprimento em estoque
 Stop placing for this device	Parar de posicionar para este dispositivo

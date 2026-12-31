@@ -359,7 +359,6 @@ Communication	Kommunikation
 Communication and data	Kommunikation og data
 Communication module	Kommunikationsmodul
 Compact enclosure (wall-mounted)	Kompaktkapsling (vægmonteret)
-Comparison schemes	Sammenligningsskemaer
 Completed	Afsluttet
 Components must be UL listed or recognized (UL 508A, 29)	Komponenter skal være UL listed eller recognized (UL 508A, 29)
 Compressed air	Trykluft
@@ -699,7 +698,6 @@ Every page but the report pages; the report blocks stay to generate them again	A
 Excel workbook	Excel-projektmappe
 Exhaust {} open to the atmosphere (no silencer)	Udluftningen {} er åben mod atmosfæren (ingen lyddæmper)
 Explosion protection marking	Ex-mærkning
-Export profiles	Eksportprofiler
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Eksporterer styklisten med varestamdataene; importerer ERP-numre, priser, lagerbeholdning og leveringstider
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Eksporterer enhederne og punkt-til-punkt-forbindelserne til printkortdesign; importerer artikeltildelinger og beskrivelser af komponenterne
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Eksporterer enhederne og potentialerne som KiCad-netliste til printkorteditoren; importerer artikelnumre og beskrivelser fra en KiCad-netliste eller -stykliste (CSV)
@@ -956,7 +954,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Slagfasthed (IK)
-Import schemes	Importskemaer
 Imported A3 landscape, {} columns	Importeret A3 liggende, {} kolonner
 Imported A3 portrait, {} columns	Importeret A3 stående, {} kolonner
 Imported A4 landscape, {} columns	Importeret A4 liggende, {} kolonner
@@ -1439,7 +1436,6 @@ Number of switch positions	Antal koblingsstillinger
 Number of symbols	Antal symboler
 Number of undo steps	Antal fortryd-trin
 Numbering schemes of the library items	Nummereringsskemaer for bibliotekselementerne
-Numbering schemes of the revision index	Nummereringsskemaer for revisionsindekset
 Numbers (1, 2, 3)	Tal (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekter kopieres kun til en diagram-, oversigts- eller grafikside; side {} er ingen af dem
@@ -2444,7 +2440,6 @@ The revision is not in review	Revisionen er ikke under gennemsyn
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Den valgte revisionsstil findes ikke længere i nogen standard i projektet og gælder ikke: vælg en anden, eller gendan dens fil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med sammenbygningen og dens pumper: pumpemotorer forsynet gennem kabelforskruninger i skabenes tage, en pumpe og en tank på gulvet, kugleventiler og et manometer på væggen og vandkredsløbets DN25-rør ført i 3D langs et rørtracé på væggen.
 The scale must be greater than 0	Målestokken skal være større end 0
-The scheme needs a name	Skemaet skal have et navn
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
 The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
@@ -3162,6 +3157,7 @@ yellow	gul
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} er {} mm tyk, {} kan højst tage {} mm
 {}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dette er den eneste placering af hovedfunktionen; flyt rollen med set_main_function, eller slet enheden med delete_device
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spændingsfald kontrolleret med {} A, den højeste strøm efter mærkestrømmene for {} og beskyttelsesudstyret foran
 {}: voltage drop {} V ({} %) above {} %	{}: Spændingsfald {} V ({} %) over {} %
 {}: wire colour {} differs from the potential definition ({})	{}: Ledningsfarven {} afviger fra potentialedefinitionen ({})
 {}: wire without core designation	{}: ledning uden lederbetegnelse

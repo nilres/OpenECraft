@@ -613,7 +613,6 @@ Communication	Kommunikation	Communication	Comunicación
 Communication and data	Kommunikation und Daten	Communication et données	Comunicación y datos
 Communication module	Kommunikationsbaugruppe	Module de communication	Módulo de comunicación
 Compact enclosure (wall-mounted)	Kompaktgehäuse (Wandmontage)	Coffret compact (montage mural)	Armario compacto (montaje mural)
-Comparison schemes	Vergleichsschemata	Schémas de comparaison	Esquemas de comparación
 Completed	Abgeschlossen	Achevé	Completado
 Component {}: {}	Komponente {}: {}	Composant {} : {}	Componente {}: {}
 Components must be UL listed or recognized (UL 508A, 29)	Komponenten müssen UL-gelistet oder -anerkannt sein (UL 508A, 29)	Les composants doivent être listés ou reconnus UL (UL 508A, 29)	Los componentes deben estar listados o reconocidos por UL (UL 508A, 29)
@@ -1038,7 +1037,6 @@ Excel workbook	Excel-Arbeitsmappe	Classeur Excel	Libro de Excel
 Exhaust {} open to the atmosphere (no silencer)	Entlüftung {} offen zur Atmosphäre (kein Schalldämpfer)	Échappement {} ouvert à l'atmosphère (sans silencieux)	Escape {} abierto a la atmósfera (sin silenciador)
 Expensive formats	Aufwendige Formate	Formats coûteux	Formatos costosos
 Explosion protection marking	Ex-Kennzeichnung	Marquage de protection contre les explosions	Marcado de protección contra explosiones
-Export profiles	Exportprofile	Profils d'exportation	Perfiles de exportación
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Exportiert die Stückliste mit den Artikelstammdaten; importiert ERP-Nummern, Preise, Bestände und Lieferzeiten	Exporte la nomenclature avec les données articles ; importe les numéros ERP, prix, stocks et délais	Exporta la lista de materiales con los datos maestros; importa números ERP, precios, existencias y plazos de entrega
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Exportiert die Betriebsmittel und Punkt-zu-Punkt-Verbindungen für das Leiterplattendesign; importiert Artikelzuordnungen und Bezeichnungen der Bauteile	Exporte les appareils et les liaisons point à point pour la conception de circuits imprimés ; importe les affectations d'articles et les désignations des composants	Exporta los equipos y las conexiones punto a punto para el diseño de PCB; importa asignaciones de artículos y descripciones de los componentes
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Exportiert die Geräte und Potenziale als KiCad-Netzliste für den Platineneditor; importiert Artikelnummern und Beschreibungen aus einer KiCad-Netzliste oder Stückliste (CSV)	Exporte les appareils et les potentiels sous forme de liste d'équipotentielles KiCad pour l'éditeur de circuits imprimés ; importe les références et descriptions depuis une liste d'équipotentielles ou une nomenclature KiCad (CSV)	Exporta los dispositivos y potenciales como lista de redes de KiCad para el editor de placas; importa números de artículo y descripciones desde una lista de redes o una lista de materiales de KiCad (CSV)
@@ -1380,7 +1378,6 @@ Ik max (A)	Ik max (A)	Ik max (A)	Ik máx (A)
 Ik max (kA)	Ik max (kA)	Ik max (kA)	Ik máx (kA)
 Ik1 min (A)	Ik1 min (A)	Ik1 min (A)	Ik1 mín (A)
 Impact protection (IK)	Stoßfestigkeit (IK)	Protection contre les chocs (IK)	Protección contra impactos (IK)
-Import schemes	Importschemata	Schémas d'importation	Esquemas de importación
 Imported A3 landscape, {} columns	Importiert A3 quer, {} Spalten	Importé A3 paysage, {} colonnes	Importado A3 horizontal, {} columnas
 Imported A3 portrait, {} columns	Importiert A3 hoch, {} Spalten	Importé A3 portrait, {} colonnes	Importado A3 vertical, {} columnas
 Imported A4 landscape, {} columns	Importiert A4 quer, {} Spalten	Importé A4 paysage, {} colonnes	Importado A4 horizontal, {} columnas
@@ -2049,7 +2046,6 @@ Number of symbols	Anzahl Symbole	Nombre de symboles	Número de símbolos
 Number of undo steps	Anzahl der Rückgängig-Schritte	Nombre d'étapes d'annulation	Número de pasos de deshacer
 Number replaced in a rescue copy	Zahl in einer Rettungskopie ersetzt	Nombre remplacé dans une copie de secours	Número sustituido en una copia de rescate
 Numbering schemes of the library items	Nummerierungsschemata der Bibliothekselemente	Schémas de numérotation des éléments de bibliothèque	Esquemas de numeración de los elementos de biblioteca
-Numbering schemes of the revision index	Nummerierungsschemata des Revisionsindex	Schémas de numérotation de l'indice de révision	Esquemas de numeración del índice de revisión
 Numbering units	Nummerierungseinheiten	Unités de numérotation	Unidades de numeración
 Numbers (0, 1, 2)	Zahlen (0, 1, 2)	Nombres (0, 1, 2)	Números (0, 1, 2)
 Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
@@ -3672,7 +3668,6 @@ The same function of the device is drawn more than once, so its wires and its pa
 The same wire number stands for different potentials, so someone who measures at one of the wires can be misled. Fix: number the wires again, or change the number typed by hand.	Dieselbe Verbindungsnummer steht für verschiedene Potentiale; wer an einer der Leitungen misst, kann getäuscht werden. Behebung: Die Verbindungen neu nummerieren oder die von Hand eingegebene Nummer ändern.	Le même numéro de fil désigne des potentiels différents ; celui qui mesure sur l'un des fils peut être trompé. Correction : renuméroter les fils ou changer le numéro saisi à la main.	El mismo número de cable designa potenciales distintos; quien mida en uno de los cables puede confundirse. Corrección: volver a numerar los cables o cambiar el número escrito a mano.
 The scale must be greater than 0	Der Maßstab muss größer als 0 sein	L’échelle doit être supérieure à 0	La escala debe ser mayor que 0
 The scale of the floor plan must be greater than 0	Der Maßstab des Grundrisses muss größer als 0 sein	L'échelle du plan doit être supérieure à 0	La escala del plano debe ser mayor que 0
-The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un nom	El esquema necesita un nombre
 The separator of join stays its first argument	Das Trennzeichen von join bleibt sein erstes Argument	Le séparateur de join reste son premier argument	El separador de join sigue siendo su primer argumento
 The separator of {} must be 1 or 2 characters long	Das Trennzeichen von {} muss 1 oder 2 Zeichen lang sein	Le séparateur de {} doit comporter 1 ou 2 caractères	El separador de {} debe tener 1 o 2 caracteres
 The session was not renewed in time	Die Sitzung wurde nicht rechtzeitig erneuert	La session n'a pas été renouvelée à temps	La sesión no se renovó a tiempo
@@ -5040,6 +5035,7 @@ yellow	gelb	jaune	amarillo
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dies ist die einzige Platzierung der Hauptfunktion; die Rolle mit set_main_function verschieben oder das Betriebsmittel mit delete_device löschen	{} : c'est le seul placement de la fonction principale ; déplacez le rôle avec set_main_function ou supprimez l'appareil avec delete_device	{}: esta es la única colocación de la función principal; traslade el rol con set_main_function o elimine el dispositivo con delete_device
 {}: unknown, said by {}	{}: unbekannt, laut {}	{} : inconnue, selon {}	{}: desconocido, según {}
 {}: value {} of an input of its symbol: {}	{}: Wert {} einer Eingabe seines Symbols: {}	{} : valeur {} d'une entrée de son symbole : {}	{}: valor {} de una entrada de su símbolo: {}
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: Spannungsfall mit {} A nachgewiesen, dem höchsten Strom nach den Bemessungsströmen von {} und des Schutzorgans davor	{} : chute de tension vérifiée avec {} A, le courant maximal d'après les courants assignés de {} et de l'appareil de protection en amont	{}: caída de tensión verificada con {} A, la corriente máxima según las corrientes asignadas de {} y del dispositivo de protección anterior
 {}: voltage drop not verified, length missing	{}: Spannungsfall nicht nachgewiesen, Länge fehlt	{} : chute de tension non vérifiée, longueur manquante	{}: caída de tensión no verificada, falta la longitud
 {}: voltage drop not verified, voltage of the load {} missing	{}: Spannungsfall nicht nachgewiesen, Spannung des Verbrauchers {} fehlt	{} : chute de tension non vérifiée, tension de la charge {} manquante	{}: caída de tensión no verificada, falta la tensión de la carga {}
 {}: voltage drop not verified, {} may be fed over it, the current is not known	{}: Spannungsfall nicht nachgewiesen, {} wird womöglich darüber gespeist, der Strom ist nicht bekannt	{} : chute de tension non vérifiée, {} peut être alimenté par lui, le courant n'est pas connu	{}: caída de tensión no verificada, es posible que alimente {}, no se conoce la corriente

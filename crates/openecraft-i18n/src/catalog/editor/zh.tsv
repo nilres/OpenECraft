@@ -584,7 +584,6 @@ Colour the cable ducts by their fill level	按填充率为线槽着色
 Colour, cross-section and wire type that wires take by class, without joining their nets	导线按类别采用的颜色、截面积和导线类型，不会连接它们的网络
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	导线没有设置时的颜色、截面积和导线类型（连接 › 连接类别列表）
 Colours	颜色
-Column	列
 Column / row strips	列 / 行条
 Column labels	列标签
 Column numbering	列编号
@@ -1001,7 +1000,6 @@ Electrical calculations	电气计算
 Electrical devices	电气设备
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	驱动或监视流体设备的电气设备（电磁线圈、位置开关和压力开关）；两种原理图都显示相互之间的交叉引用。
 Electro-fluid	电气-流体
-Elements	元素
 Ellipse	椭圆
 Embed as document page	嵌入为文档页
 Embeds a file (PDF, Word, Excel, image …) as a page	将文件（PDF、Word、Excel、图像 …）作为页嵌入
@@ -1087,13 +1085,11 @@ Fastening hardware in the bill of materials	物料清单中的紧固件
 Fault	故障
 Favorite	收藏
 Favorites (JSON)	收藏 (JSON)
-Field	字段
 Field (name, description, company, creator, date, revision) or project property	字段（name、description、company、creator、date、revision）或项目属性
 Field length	字段长度
 Field of luminaires	灯具阵列
 Field widths and rows of meter and distribution cabinets	电表箱和配电柜的列宽和排数
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	字段；tech:<名称> 表示部件的技术数据，prop:<名称> 表示项目属性
-Fields	列
 Fields / rows	列 / 排
 File format version {}. Files of older versions are converted when they are opened.	文件格式版本 {}。旧版本的文件在打开时会被转换。
 File name	文件名
@@ -2132,7 +2128,6 @@ Panes	窗格
 Paper	纸张
 Parallel to	平行于
 Parameter	参数
-Parameters	参数
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	从模板新建项目时会询问参数；公式计算其他值。两者都会填入项目文本中的 {NAME}。带条件 (REPORTS=yes) 的页在条件不成立时会被省略。
 Parent section	上级分节
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	用于物料清单的支座部件编号；为空：目录中与距离等长的支座
@@ -2711,7 +2706,6 @@ Send backward	下移一层
 Send back…	送回…
 Send to back	置于底层
 Separator	分离器
-Separator text	分隔文本
 Server URL	服务器 URL
 Server address and sign-in	服务器地址和登录
 Server project properties	服务器项目属性
@@ -2894,7 +2888,6 @@ Stations and racks	站和机架
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	CPU 和总线耦合器的站、总线系统、插槽、起始地址、点地址、IP 地址和线形拓扑
 Stations, modules, addresses, subnets and tag comments from a PLC tool	来自 PLC 工具的站、模块、地址、子网和变量注释
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	站、机架、模块、总线系统，与 PLC 工具进行 AutomationML 交换
-Step	步长
 Still reported	仍在报告
 Stock length	库存长度
 Stop placing for this device	停止为此设备放置

@@ -243,11 +243,15 @@ impl MacroLibrary {
         if m.remove_variant(variant) { Ok(()) } else { Err(tr_fmt!("Macro {} has no variant {}", name, variant)) }
     }
 
-    /// Adds the macros of another library (same names are replaced). Returns the count.
+    /// Adds the macros of another library (same names are replaced), with its order of the entries this one has
+    /// not ordered. Returns the count.
     pub fn merge(&mut self, other: MacroLibrary) -> usize {
         let n = other.macros.len();
         for m in other.macros {
             self.upsert(m);
+        }
+        for (entry, key) in other.order {
+            self.order.entry(entry).or_insert(key);
         }
         n
     }

@@ -414,7 +414,7 @@ impl Made {
         if let Some(d) = variants.get(key) {
             return Some(d.clone());
         }
-        let u = self.list.iter().find(|u| u.key == library).or_else(|| found_keys(&self.list).find(|(key, _)| *key == library).map(|(_, u)| u))?;
+        let u = found(&self.list, library)?;
         let drawn = inputs::resolve(u, &inputs::values_of(key)).0;
         let def = Arc::new(SymbolDef { key: intern(key), ..to_def(&drawn) });
         if variants.len() >= MAX_VARIANTS {
@@ -461,8 +461,7 @@ pub fn project_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol>
     }
     let table = prj.symbol_table();
     let (standard, _) = table.standards.as_deref()?.own_standard(key, false)?;
-    let list = &prj.standards.libraries.get(standard)?.symbol;
-    found_keys(list).find(|(k, _)| *k == key).map(|(_, u)| u)
+    held(prj, standard, key)
 }
 
 /// Installs definitions without replacing local revisions; returns a key per input. The manual
@@ -678,9 +677,19 @@ struct Own {
 /// The shipped symbol a symbol of a standard with the item number `u.number` stands for (roadmap 3.7): the number is the
 /// same in every library, whatever the key. The single-line symbols are a set of their own with the same numbers.
 fn shipped_of_number(u: &UserSymbol) -> Option<&'static str> {
+    /// The keys of the multi-line and of the single-line symbols by their numbers.
+    static KEYS: OnceLock<[HashMap<crate::item_number::ItemNumber, &'static str>; 2]> = OnceLock::new();
     let number = crate::item_number::ItemNumber::parse(&u.number).filter(|_| u.key.starts_with(PREFIX))?;
-    let of_set = |d: &SymbolDef| (d.category == Category::SingleLine) == u.single_line && symbols::alias(d.key).is_none();
-    symbols::library().iter().find(|d| of_set(d) && crate::item_schemes::symbol_number(d.key) == Some(&number)).map(|d| d.key)
+    let keys = KEYS.get_or_init(|| {
+        let mut keys = [HashMap::new(), HashMap::new()];
+        for d in symbols::library().iter().filter(|d| symbols::alias(d.key).is_none()) {
+            if let Some(number) = crate::item_schemes::symbol_number(d.key) {
+                keys[usize::from(d.category == Category::SingleLine)].entry(number.clone()).or_insert(d.key);
+            }
+        }
+        keys
+    });
+    keys[usize::from(u.single_line)].get(&number).copied()
 }
 
 /// The symbols of a standard with the keys they are found by: their own, and the shipped one of their item number
@@ -690,9 +699,17 @@ fn found_keys(list: &crate::model::symlib::SymbolList) -> impl Iterator<Item = (
     list.iter().map(|u| (u.key.as_str(), u)).chain(numbered)
 }
 
-/// Whether the project holds a symbol for `standard` that draws the key `key`, by its key or its item number.
-pub fn holds(prj: &Project, standard: &str, key: &str) -> bool {
-    prj.standards.libraries.get(standard).is_some_and(|l| found_keys(&l.symbol).any(|(k, _)| k == key))
+/// The symbol of [`found_keys`] for one key. Asked for every placed symbol, so numbers are compared as texts first.
+fn found<'a>(list: &'a crate::model::symlib::SymbolList, key: &str) -> Option<&'a UserSymbol> {
+    list.iter().find(|u| u.key == key).or_else(|| {
+        let number = crate::item_schemes::symbol_number(key)?.to_string();
+        list.iter().find(|u| u.number.trim() == number && shipped_of_number(u) == Some(key))
+    })
+}
+
+/// The symbol the project holds for `standard` that draws the key `key`, by its key or its item number.
+pub fn held<'a>(prj: &'a Project, standard: &str, key: &str) -> Option<&'a UserSymbol> {
+    found(&prj.standards.libraries.get(standard)?.symbol, key)
 }
 
 impl Own {

@@ -207,6 +207,18 @@ fn library_upsert_and_merge() {
 }
 
 #[test]
+fn an_imported_library_brings_its_order_and_leaves_that_of_this_one() {
+    let order = |all: &[(&str, &str)]| all.iter().map(|(n, k)| (n.to_string(), k.to_string())).collect::<BTreeMap<_, _>>();
+    let file = MacroLibrary { order: order(&[("Motors", "a"), ("Lights", "b")]), ..Default::default() };
+    let mut lib = MacroLibrary::default();
+    lib.merge(file.clone());
+    assert_eq!(lib.order, file.order);
+    lib.order = order(&[("Motors", "c")]);
+    lib.merge(file);
+    assert_eq!(lib.order, order(&[("Motors", "c"), ("Lights", "b")]));
+}
+
+#[test]
 fn library_files_hold_one_or_many_macros() {
     let m = Macro { name: "Motor".into(), ..Default::default() };
     let lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
