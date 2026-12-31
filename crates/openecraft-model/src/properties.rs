@@ -408,7 +408,7 @@ impl PropDef {
             DataType::Quantity if self.unit_group().is_some() => match self.parse_value(value) {
                 PropValue::Quantity { si, group } => {
                     let unit = group.unit(&self.unit).unwrap_or(group.base());
-                    format!("{} {}", value::shown(unit.from_si(si)), unit.display)
+                    unit.written(&value::shown(unit.from_si(si)))
                 }
                 _ => value.into(),
             },

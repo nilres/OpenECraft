@@ -3059,3 +3059,5 @@ yellow	黄色
 {}{} has to be reworked: {}	{}{} 需要返工：{}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
+Thousand circular mils	千圆密耳
+American wire gauge	美国线规 (AWG)
