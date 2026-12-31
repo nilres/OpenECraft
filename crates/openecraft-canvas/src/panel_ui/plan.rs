@@ -297,7 +297,10 @@ impl PanelUi {
             let del = delete && !back;
             if del && self.plan_inner.is_none() {
                 let selected = std::mem::take(&mut self.selection);
-                prj.write().layout.enclosures[ei].items.retain(|i| !(on_floor(i) && selected.contains(&i.id)));
+                let e = &mut prj.write().layout.enclosures[ei];
+                let gone: Vec<u64> = e.items.iter().filter(|i| on_floor(i) && selected.contains(&i.id)).map(|i| i.id).collect();
+                panel::dimensions::release(e, &[], &gone);
+                e.items.retain(|i| !gone.contains(&i.id));
             }
             if let (true, Some(id)) = (del, self.plan_inner.take()) {
                 panel::remove_inner_wall(&mut prj.write().layout.enclosures[ei], id);

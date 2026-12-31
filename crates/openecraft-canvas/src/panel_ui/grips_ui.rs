@@ -110,6 +110,10 @@ impl PanelUi {
             if let GripDrag::Dimension { id, point } = drag {
                 let (id, point) = (*id, *point);
                 self.drag_dimension(prj, ei, id, point, raw);
+                // Let go while it moves: the drag ends in this frame.
+                if !ui.input(|i| i.pointer.button_down(PointerButton::Primary)) {
+                    self.grip_drag = None;
+                }
                 return true;
             }
             let units = prj.layout.units;

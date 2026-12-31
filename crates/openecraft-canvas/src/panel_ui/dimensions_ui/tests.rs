@@ -134,6 +134,20 @@ fn a_dimension_is_selected_moved_and_deleted_and_the_items_stay() {
 }
 
 #[test]
+fn a_dimension_let_go_while_the_pointer_moves_stays_there() {
+    let mut v = View::dimensioned();
+    v.key(Key::Escape);
+    v.click(180.0, 60.0);
+    v.step(vec![Event::PointerMoved(pos2(180.0, 60.0))]);
+    v.button(pos2(180.0, 60.0), PointerButton::Primary, true);
+    v.step(vec![Event::PointerMoved(pos2(180.0, 50.0))]);
+    let up = Event::PointerButton { pos: pos2(180.0, 40.0), button: PointerButton::Primary, pressed: false, modifiers: Default::default() };
+    v.step(vec![Event::PointerMoved(pos2(180.0, 40.0)), up]);
+    v.step(vec![Event::PointerMoved(pos2(180.0, 20.0))]);
+    assert_eq!(v.dimensions()[0].offset, 60.0);
+}
+
+#[test]
 fn a_kept_layout_selects_a_dimension_and_does_not_move_it() {
     let mut v = View::dimensioned();
     v.key(Key::Escape);
