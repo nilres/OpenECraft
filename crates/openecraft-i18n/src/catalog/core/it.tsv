@@ -1286,7 +1286,6 @@ Motors and drives	Motori e azionamenti
 Mounting arrangement	Forma costruttiva
 Mounting clearance	Distanza di montaggio
 Mounting diameter	Diametro di montaggio
-Mounting layout	Layout di montaggio
 Mounting layout pages	Pagine del layout di montaggio
 Mounting marks	Contrassegni di montaggio
 Mounting plane	Piano di montaggio
@@ -3168,6 +3167,7 @@ yellow	giallo
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ha uno spessore di {} mm, {} accetta al massimo {} mm
 {}: there is no letter-code class {}	{}: non esiste la classe di codice letterale {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: questo è l'unico posizionamento della funzione principale; trasferire il ruolo con set_main_function o eliminare il dispositivo con delete_device
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: caduta di tensione verificata con {} A, la corrente massima secondo le correnti nominali di {} e del dispositivo di protezione a monte
 {}: voltage drop {} V ({} %) above {} %	{}: caduta di tensione {} V ({} %) superiore al {} %
 {}: wire colour {} differs from the potential definition ({})	{}: il colore del conduttore {} differisce dalla definizione del potenziale ({})
 {}: wire without core designation	{}: conduttore senza designazione dell'anima

@@ -1805,7 +1805,6 @@ Motors and drives	Motoren und Antriebe	Moteurs et entraînements	Motores y accio
 Mounting arrangement	Bauform	Forme de construction	Forma constructiva
 Mounting clearance	Montageabstand	Distance de montage	Distancia de montaje
 Mounting diameter	Einbaudurchmesser	Diamètre de montage	Diámetro de montaje
-Mounting layout	Montageplan	Implantation	Distribución de montaje
 Mounting layout pages	Montageplan-Seiten	Pages de plan d'implantation	Páginas de plano de montaje
 Mounting marks	Montagemarkierungen	Marques de montage	Marcas de montaje
 Mounting plane	Montageebene	Plan de montage	Plano de montaje
@@ -5039,6 +5038,7 @@ yellow	gelb	jaune	amarillo
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dies ist die einzige Platzierung der Hauptfunktion; die Rolle mit set_main_function verschieben oder das Betriebsmittel mit delete_device löschen	{} : c'est le seul placement de la fonction principale ; déplacez le rôle avec set_main_function ou supprimez l'appareil avec delete_device	{}: esta es la única colocación de la función principal; traslade el rol con set_main_function o elimine el dispositivo con delete_device
 {}: unknown, said by {}	{}: unbekannt, laut {}	{} : inconnue, selon {}	{}: desconocido, según {}
 {}: value {} of an input of its symbol: {}	{}: Wert {} einer Eingabe seines Symbols: {}	{} : valeur {} d'une entrée de son symbole : {}	{}: valor {} de una entrada de su símbolo: {}
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: Spannungsfall mit {} A nachgewiesen, dem höchsten Strom nach den Bemessungsströmen von {} und des Schutzorgans davor	{} : chute de tension vérifiée avec {} A, le courant maximal d'après les courants assignés de {} et de l'appareil de protection en amont	{}: caída de tensión verificada con {} A, la corriente máxima según las corrientes asignadas de {} y del dispositivo de protección anterior
 {}: voltage drop not verified, length missing	{}: Spannungsfall nicht nachgewiesen, Länge fehlt	{} : chute de tension non vérifiée, longueur manquante	{}: caída de tensión no verificada, falta la longitud
 {}: voltage drop not verified, voltage of the load {} missing	{}: Spannungsfall nicht nachgewiesen, Spannung des Verbrauchers {} fehlt	{} : chute de tension non vérifiée, tension de la charge {} manquante	{}: caída de tensión no verificada, falta la tensión de la carga {}
 {}: voltage drop not verified, {} may be fed over it, the current is not known	{}: Spannungsfall nicht nachgewiesen, {} wird womöglich darüber gespeist, der Strom ist nicht bekannt	{} : chute de tension non vérifiée, {} peut être alimenté par lui, le courant n'est pas connu	{}: caída de tensión no verificada, es posible que alimente {}, no se conoce la corriente

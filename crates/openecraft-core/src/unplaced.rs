@@ -51,6 +51,43 @@ pub fn part_symbol(part: &parts::Part) -> Option<(&'static str, Vec<String>)> {
     })
 }
 
+/// The poles an imported symbol leaves out ([`lacks_poles`]) and the built-in symbol that has them.
+#[derive(Clone, Debug, PartialEq)]
+pub struct LacksPoles {
+    /// The connection points of the poles the imported symbol does not have.
+    pub missing: Vec<String>,
+    /// The built-in symbol of the poles and its connection point designations.
+    pub symbol: &'static str,
+    pub pins: Vec<String>,
+}
+
+/// What the symbol variant the part is placed with lacks of the poles of its protective device or main switch:
+/// the macros of some makers draw only the device connections. `None` when nobody has to be asked: the poles are
+/// there or drawn by another variant, their points have no designation, or the part has its symbol chosen.
+pub fn lacks_poles(part: &parts::Part) -> Option<LacksPoles> {
+    use FnKind as K;
+    if part.chosen_function().is_some() || part.chosen_eplan_variant().is_some() || !part.symbol.trim().is_empty() {
+        return None;
+    }
+    let protects = |k: K| matches!(k, K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::ResidualCurrent | K::MotorProtection | K::Disconnector3 | K::Disconnector4);
+    let poles = part.functions.iter().find(|f| protects(f.kind))?;
+    let pins = poles.pin_list();
+    let missing = |variant: &serde_json::Value| -> Vec<String> {
+        let points: Vec<&str> = variant["symbol"]["pins"].as_array().into_iter().flatten().map(|p| p["label"].as_str().unwrap_or_default().trim()).collect();
+        let lacks: Vec<String> = pins.iter().filter(|p| !points.contains(&p.as_str())).cloned().collect();
+        let unnamed = points.iter().filter(|p| p.is_empty()).count();
+        if unnamed >= lacks.len() { Vec::new() } else { lacks }
+    };
+    let lacks = missing(part.default_eplan_variant()?);
+    let drawn = part.eplan_variants.iter().any(|v| v["function_type"].as_u64() == Some(1) && missing(v).is_empty());
+    if lacks.is_empty() || drawn {
+        return None;
+    }
+    let symbol = symbol_with_pins(poles.kind, pins.len())?;
+    let fits = crate::symbols::library().iter().any(|d| d.key == symbol && d.pins.len() == pins.len());
+    fits.then_some(LacksPoles { missing: lacks, symbol, pins })
+}
+
 /// The symbol of an open function template and its connection point designations: the one it names when the
 /// project has it with as many connection points, else the built-in one of its kind.
 pub fn template_symbol(prj: &Project, t: &parts::FunctionTemplate) -> Option<(&'static str, Vec<String>)> {
