@@ -722,7 +722,7 @@ Cut length step	切断長の刻み
 Cut length step cables	ケーブルの切断長の刻み
 Cut length step tubes	チューブの切断長の刻み
 Cut length step wires	電線の切断長の刻み
-Cutout {} × {} mm	切り欠き {} × {} mm
+Cutout {}	切り欠き {}
 Cutting allowance per end	端部ごとの切断余長
 Cycle time	サイクルタイム
 DC leads	直流ケーブル
@@ -845,6 +845,9 @@ Diameter of the rod	突針の直径
 Dictionary for translators: one column per language	翻訳者用の辞書: 言語ごとに 1 列
 Digits	桁数
 Dimension	寸法
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	表示中の面の 2 点間の高さの寸法を記入します: 2 点をクリックし、次に線の位置をクリックします。要素の点に置いた端は要素に追従します
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	表示中の面の 2 点間の直線距離の寸法を記入します: 2 点をクリックし、次に線の位置をクリックします。要素の点に置いた端は要素に追従します
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	表示中の面の 2 点間の幅の寸法を記入します: 2 点をクリックし、次に線の位置をクリックします。要素の点に置いた端は要素に追従します
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	方向付きT分岐：3本の接続線が交わる点で、接続の2本の線がどの機器から出るか、および目標の順序を指定します
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	方向付き交差：そこで交わる2本の接続線を接続します。線の各端はまず直進、次に横方向に配線されます
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	座標北の方向。上から見て設備の後方 (-z) から反時計回り
@@ -859,6 +862,7 @@ Distance	距離
 Distance from devices, rails and busbars	デバイス、レール、ブスバーからの距離
 Distance in mm	距離 (mm)
 Distance of signals and fluids from power	信号と流体の動力からの距離
+Distance of the line	線の距離
 Distance of the opening from the left end of the wall, seen from inside the room	部屋の内側から見た、壁の左端から開口部までの距離
 Distance of the points	点の間隔
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	板と、それが平行になる面との距離: 板のスペーサーの長さ
@@ -1515,6 +1519,7 @@ Length inside an enclosure	エンクロージャー内の長さ
 Length of a shield pigtail where there is no shield clamp	シールドクランプがない場合のシールドピグテールの長さ
 Length of the rod	接地棒の長さ
 Length of wires that are not routed in the panel layout	盤レイアウトで配線ルートが設定されていない電線の長さ
+Length {}	長さ {}
 Length {} mm	長さ {} mm
 Let AI agents use the open project	AI エージェントに開いているプロジェクトの使用を許可
 Let go	解放
@@ -2176,7 +2181,7 @@ Pin-out	ピン配置
 Pinned at the project's revision	プロジェクトのリビジョンに固定
 Pipe run	配管ルート
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	部屋の壁、天井、床に沿った配管ルートで、ホース、チューブ、配管がこれに沿って配線されます: 角をクリックし、ダブルクリックまたは Enter で終了
-Pipe run {} mm – double-click or Enter to finish	配管ルート {} mm – ダブルクリックまたは Enter で終了
+Pipe run {} – double-click or Enter to finish	配管ルート {} – ダブルクリックまたは Enter で終了
 Piston speed: {} m/s	ピストン速度: {} m/s
 Pitch	勾配
 Pitch X / Y	ピッチ X / Y
@@ -2548,7 +2553,7 @@ Route wires in 3D	電線を 3D で配線
 Routed in {}: {} m, {} bends	{} 内の配線ルート: {} m、曲げ {} 箇所
 Routing around symbols	シンボル回避ルート
 Routing path	配線経路
-Routing path {} mm – double-click or Enter to finish	配線経路 {} mm – ダブルクリックまたは Enter で終了
+Routing path {} – double-click or Enter to finish	配線経路 {} – ダブルクリックまたは Enter で終了
 Routing paths	配線経路
 Routing the cables and wires again… the routes shown are from before the last change	ケーブルと電線を再ルーティング中…表示中の経路は最後の変更前のものです
 Row	行
@@ -3384,6 +3389,8 @@ Undo list	元に戻す一覧
 Undo {} steps	{} ステップ元に戻す
 Unexpected answer of the service: {}	サービスからの予期しない回答: {}
 Ungroup	グループ解除
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	2D ビューと取付レイアウトページに表示する寸法と大きさの単位（すべてのキャビネット）。大きさは mm で入力します
+Units of the layout	レイアウトの単位
 Unknown connection	不明な接続
 Unknown harness	不明なハーネス
 Unlock all	すべてロック解除
@@ -3466,6 +3473,7 @@ Wall {}, {}	壁 {}、{}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	壁 {}、{} m: ドラッグで移動、ダブルクリックで表示して取り付け
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	壁 {}、{} m: 壁ビューに表示中の壁 (強調表示)、ドラッグで移動
 Wall {}, {}, to another room	壁 {}、{}、隣の部屋へ
+Wall {}: moved by {}	壁 {}: {} 移動
 Wall-mounted part	壁取付部品
 Walls	壁面
 Walls and ceiling	壁と天井
@@ -3576,7 +3584,7 @@ Write the file for the other system; later imports detect conflicts against this
 Writes the program into the project; a running simulation starts at rest with it	プログラムをプロジェクトに書き込みます。実行中のシミュレーションは、このプログラムで初期状態から再開します
 Writes the saved workspaces to a file for another computer	保存したワークスペースを別のコンピューター用のファイルに書き出します
 Writing…	書き込み中…
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 YYYY-MM-DD	YYYY-MM-DD
 Year	年
 Year of weather of {} read	{} の年間気象を読み込みました
@@ -3699,6 +3707,7 @@ vertical	垂直
 with bus cables	バスケーブル付き
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	基点からの x y · 前の点からの @dx dy または @長さ<角度 · ページ上の !x y（常に mm、グリッド単位でも同じ。反時計回りの度） · 空の欄で Enter を押すと図形を終了
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   基準点から東へ {} m、北へ {} m
 {}  (door)	{}  (扉)
 {}  (free)	{}  (空き)
@@ -3983,6 +3992,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} 個のアドレスを変更しました
 {}: {} changes in the open project (not saved yet)	{}: 開いているプロジェクトで {} 件の変更 (未保存)
 {}: {} changes saved	{}: {} 件の変更を保存しました
+{}: {} east, {} north, {}° from north	{}: 東 {}、北 {}、北から {}°
 {}: {} holes, {} cutouts	{}: 穴 {} 個、切り欠き {} 個
 {}: {} is on	{}: {} がオン
 {}: {} slots, ports {}	{}: スロット {} 個、ポート {}

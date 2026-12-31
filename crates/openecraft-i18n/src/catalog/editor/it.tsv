@@ -741,7 +741,7 @@ Cut length step	Passo della lunghezza di taglio
 Cut length step cables	Passo lunghezza di taglio cavi
 Cut length step tubes	Passo lunghezza di taglio tubi
 Cut length step wires	Passo lunghezza di taglio conduttori
-Cutout {} × {} mm	Apertura {} × {} mm
+Cutout {}	Apertura {}
 Cutting allowance per end	Maggiorazione di taglio per estremità
 Cycle time	Tempo di ciclo
 DC leads	Cavi DC
@@ -870,6 +870,9 @@ Diameter of the rod	Diametro dell'asta
 Dictionary for translators: one column per language	Dizionario per traduttori: una colonna per lingua
 Digits	Cifre
 Dimension	Quota
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Quotare l'altezza tra due punti della faccia mostrata: fare clic su entrambi, poi dove va la linea; un'estremità su un punto di un elemento lo segue
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Quotare la distanza in linea retta tra due punti della faccia mostrata: fare clic su entrambi, poi dove va la linea; un'estremità su un punto di un elemento lo segue
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Quotare la larghezza tra due punti della faccia mostrata: fare clic su entrambi, poi dove va la linea; un'estremità su un punto di un elemento lo segue
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Pezzo a T direzionato: dove si incontrano tre conduttori, indica il dispositivo da cui partono i due fili del collegamento e l'ordine dei loro obiettivi
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Incrocio direzionato: collega i due conduttori che vi si incrociano; ciascuna estremità della sua linea è cablata prima dritta e poi trasversalmente
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Direzione del nord della griglia, in senso antiorario visto dall'alto dal retro dell'impianto (-z)
@@ -884,6 +887,7 @@ Distance	Distanza
 Distance from devices, rails and busbars	Distanza da dispositivi, guide e sbarre
 Distance in mm	Distanza in mm
 Distance of signals and fluids from power	Distanza di segnali e fluidi dalla potenza
+Distance of the line	Distanza della linea
 Distance of the opening from the left end of the wall, seen from inside the room	Distanza dell'apertura dall'estremità sinistra della parete, vista dall'interno del locale
 Distance of the points	Distanza dei punti
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Distanza della lamiera dalla faccia a cui è parallela: la lunghezza dei distanziali di una piastra
@@ -1557,6 +1561,7 @@ Length inside an enclosure	Lunghezza all'interno di un armadio
 Length of a shield pigtail where there is no shield clamp	Lunghezza di un pigtail dello schermo dove non c'è una fascetta di schermatura
 Length of the rod	Lunghezza del picchetto
 Length of wires that are not routed in the panel layout	Lunghezza dei conduttori non instradati nel layout quadro
+Length {}	Lunghezza {}
 Length {} mm	Lunghezza {} mm
 Let AI agents use the open project	Consenti agli agenti IA di usare il progetto aperto
 Let go	Rilascia
@@ -2241,7 +2246,7 @@ Pin-out	Piedinatura
 Pinned at the project's revision	Fissato alla revisione del progetto
 Pipe run	Percorso tubazioni
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Percorso tubazioni su una parete, il soffitto o il pavimento del locale, lungo cui vengono instradati tubi flessibili, tubi e tubazioni: fai clic sugli angoli, doppio clic o Enter per terminare
-Pipe run {} mm – double-click or Enter to finish	Percorso tubazioni {} mm – doppio clic o Enter per terminare
+Pipe run {} – double-click or Enter to finish	Percorso tubazioni {} – doppio clic o Enter per terminare
 Piston speed: {} m/s	Velocità del pistone: {} m/s
 Pitch	Pendenza
 Pitch X / Y	Passo X / Y
@@ -2630,7 +2635,7 @@ Route wires in 3D	Instrada i conduttori in 3D
 Routed in {}: {} m, {} bends	Instradato in {}: {} m, {} curve
 Routing around symbols	Instradamento attorno ai simboli
 Routing path	Percorso di instradamento
-Routing path {} mm – double-click or Enter to finish	Percorso di instradamento {} mm – doppio clic o Enter per terminare
+Routing path {} – double-click or Enter to finish	Percorso di instradamento {} – doppio clic o Enter per terminare
 Routing paths	Percorsi di instradamento
 Routing the cables and wires again… the routes shown are from before the last change	Nuovo instradamento di cavi e conduttori… i percorsi mostrati sono di prima dell'ultima modifica
 Row	Riga
@@ -3493,6 +3498,8 @@ Undo list	Elenco annullamenti
 Undo {} steps	Annulla {} passaggi
 Unexpected answer of the service: {}	Risposta inattesa del servizio: {}
 Ungroup	Separa
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Unità delle quote e delle dimensioni mostrate nelle viste 2D e nelle pagine di layout, per tutti gli armadi; le dimensioni si inseriscono in mm
+Units of the layout	Unità del layout
 Unknown connection	Collegamento sconosciuto
 Unknown harness	Cablaggio sconosciuto
 Unlock all	Sblocca tutto
@@ -3577,6 +3584,7 @@ Wall {}, {}	Parete {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Parete {}, {} m: trascina per spostarla, doppio clic per mostrarla e attrezzarla
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Parete {}, {} m: la parete mostrata nella vista della parete (evidenziata); trascina per spostarla
 Wall {}, {}, to another room	Parete {}, {}, verso un altro locale
+Wall {}: moved by {}	Parete {}: spostata di {}
 Wall-mounted part	Articolo a parete
 Walls	Pareti
 Walls and ceiling	Pareti e soffitto
@@ -3690,7 +3698,7 @@ Writes the saved workspaces to a file for another computer	Scrive le aree di lav
 Writing the cache of the project folder	Scrittura della cache della cartella del progetto
 Writing…	Scrittura…
 X axis	Asse X
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Asse Y
 YYYY-MM-DD	AAAA-MM-GG
 Year	Anno
@@ -3817,6 +3825,7 @@ vertical	verticale
 with bus cables	con cavi bus
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y dal punto base · @dx dy o @lunghezza<angolo dall'ultimo punto · !x y sulla pagina (sempre mm, anche in unità di griglia; gradi in senso antiorario) · Invio nel campo vuoto termina la forma
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m a est, {} m a nord del punto di riferimento
 {}  (door)	{}  (porta)
 {}  (free)	{}  (libero)
@@ -4113,6 +4122,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} indirizzi modificati
 {}: {} changes in the open project (not saved yet)	{}: {} modifiche nel progetto aperto (non ancora salvate)
 {}: {} changes saved	{}: {} modifiche salvate
+{}: {} east, {} north, {}° from north	{}: {} a est, {} a nord, {}° da nord
 {}: {} holes, {} cutouts	{}: {} fori, {} aperture
 {}: {} is on	{}: {} è attivo
 {}: {} slots, ports {}	{}: {} slot, porte {}

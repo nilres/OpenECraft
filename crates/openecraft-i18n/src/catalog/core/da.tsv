@@ -964,6 +964,8 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
 In the floor, along the walls	I gulvet, langs væggene
+Inches, decimal	Tommer, decimaler
+Inches, fractions	Tommer, brøker
 Incoming supply	Indgående forsyning
 Indicator lamp	Signallampe
 Indicator lamp HL (GB)	Signallampe HL (GB)
@@ -1068,6 +1070,7 @@ Kilovolt-ampere	Kilovoltampere
 Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatttime
 Kitchen	Køkken
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Mærkningsskema (standard: det skema, der er valgt i projektet)
 Labeling scheme {} comes from standard {}, further down the list than {}	Mærkningsskemaet {} kommer fra standarden {}, længere nede i listen end {}
@@ -1227,6 +1230,7 @@ Meters, current transformers and drives in the main circuit	Målere, strømtrans
 Metric horsepower	Hestekraft (metrisk)
 Milliampere	Milliampere
 Millibar	Millibar
+Millimetres	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
 Minimum	Minimum
@@ -2984,6 +2988,7 @@ yellow	gul
 {} {}: bends closer than the bend radius ({} mm)	{} {}: bøjninger tættere end bøjningsradius ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: dens støttepunkter giver ikke plads til at bøje med radius {} mm. Den føres uden sine støttepunkter; flyt dem længere fra hinanden.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: forbundet i enstregsdiagrammet, men ikke i diagrammet
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-tracker {}: dens strenge har forskellig spænding ({} V og {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-tracker {}: strengene leverer {} A, mere end de {} A, den bruger (effekten begrænses)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-tracker {}: strengene når en kortslutningsstrøm på {} A, mere end de {} A, den tåler

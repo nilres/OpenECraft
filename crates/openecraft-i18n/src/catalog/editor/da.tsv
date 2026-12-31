@@ -741,7 +741,7 @@ Cut length step	Trin for afkortningslængde
 Cut length step cables	Afkortningstrin kabler
 Cut length step tubes	Afkortningstrin slanger
 Cut length step wires	Afkortningstrin ledninger
-Cutout {} × {} mm	Udskæring {} × {} mm
+Cutout {}	Udskæring {}
 Cutting allowance per end	Skæretillæg pr. ende
 Cycle time	Cyklustid
 DC leads	DC-ledninger
@@ -870,6 +870,9 @@ Diameter of the rod	Stangens diameter
 Dictionary for translators: one column per language	Ordbog til oversættere: én kolonne pr. sprog
 Digits	Cifre
 Dimension	Målsætning
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Målsæt højden mellem to punkter på den viste flade: klik på begge, derefter hvor linjen skal ligge; en ende på et punkt af et element følger det
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Målsæt den lige afstand mellem to punkter på den viste flade: klik på begge, derefter hvor linjen skal ligge; en ende på et punkt af et element følger det
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Målsæt bredden mellem to punkter på den viste flade: klik på begge, derefter hvor linjen skal ligge; en ende på et punkt af et element følger det
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Rettet T-stykke: hvor tre ledere mødes, angiver det den enhed, forbindelsens to ledere udgår fra, og rækkefølgen af deres mål
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Rettet krydsning: forbinder de to ledere, der krydser hinanden der; hver ende af dens linje forbindes først ligeud og derefter på tværs
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Gitternords retning, mod uret set ovenfra fra anlæggets bagside (-z)
@@ -884,6 +887,7 @@ Distance	Afstand
 Distance from devices, rails and busbars	Afstand fra enheder, skinner og samleskinner
 Distance in mm	Afstand i mm
 Distance of signals and fluids from power	Afstand fra signaler og fluider til kraft
+Distance of the line	Linjens afstand
 Distance of the opening from the left end of the wall, seen from inside the room	Åbningens afstand fra væggens venstre ende, set inde fra rummet
 Distance of the points	Afstand mellem punkterne
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Pladens afstand fra den flade, den er parallel med: længden af en plades afstandsbolte
@@ -1557,6 +1561,7 @@ Length inside an enclosure	Længde inde i en kapsling
 Length of a shield pigtail where there is no shield clamp	Længde af en skærmpigtail, hvor der ikke er en skærmklemme
 Length of the rod	Spydets længde
 Length of wires that are not routed in the panel layout	Længde af ledninger, der ikke er trukket i tavlelayoutet
+Length {}	Længde {}
 Length {} mm	Længde {} mm
 Let AI agents use the open project	Lad AI-agenter bruge det åbne projekt
 Let go	Frigiv
@@ -2241,7 +2246,7 @@ Pin-out	Benforbindelse
 Pinned at the project's revision	Fastgjort til projektets revision
 Pipe run	Rørtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rørtracé på en væg, loftet eller gulvet i rummet, langs hvilket slanger, rør og rørledninger føres: klik på hjørnerne, dobbeltklik eller Enter for at afslutte
-Pipe run {} mm – double-click or Enter to finish	Rørtracé {} mm – dobbeltklik eller tryk på Enter for at afslutte
+Pipe run {} – double-click or Enter to finish	Rørtracé {} – dobbeltklik eller tryk på Enter for at afslutte
 Piston speed: {} m/s	Stempelhastighed: {} m/s
 Pitch	Taghældning
 Pitch X / Y	Afstand X / Y
@@ -2630,7 +2635,7 @@ Route wires in 3D	Før ledninger i 3D
 Routed in {}: {} m, {} bends	Ført i {}: {} m, {} bøjninger
 Routing around symbols	Føring uden om symboler
 Routing path	Føringsvej
-Routing path {} mm – double-click or Enter to finish	Føringsvej {} mm – dobbeltklik eller tryk på Enter for at afslutte
+Routing path {} – double-click or Enter to finish	Føringsvej {} – dobbeltklik eller tryk på Enter for at afslutte
 Routing paths	Føringsveje
 Routing the cables and wires again… the routes shown are from before the last change	Kabler og ledninger føres igen… de viste føringer er fra før den seneste ændring
 Row	Række
@@ -3493,6 +3498,8 @@ Undo list	Fortryd-liste
 Undo {} steps	Fortryd {} trin
 Unexpected answer of the service: {}	Uventet svar fra tjenesten: {}
 Ungroup	Opdel gruppe
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Enheder for målsætninger og viste mål i 2D-visningerne og på monteringssider, for alle skabe; mål indtastes i mm
+Units of the layout	Layoutets enheder
 Unknown connection	Ukendt forbindelse
 Unknown harness	Ukendt ledningsnet
 Unlock all	Lås alle op
@@ -3577,6 +3584,7 @@ Wall {}, {}	Væg {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Væg {}, {} m: træk for at flytte, dobbeltklik viser den, så den kan udstyres
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Væg {}, {} m: væggen, der vises i vægvisningen (fremhævet); træk for at flytte den
 Wall {}, {}, to another room	Væg {}, {}, til et andet rum
+Wall {}: moved by {}	Væg {}: flyttet {}
 Wall-mounted part	Vægmonteret artikel
 Walls	Vægge
 Walls and ceiling	Vægge og loft
@@ -3690,7 +3698,7 @@ Writes the saved workspaces to a file for another computer	Skriver de gemte arbe
 Writing the cache of the project folder	Skriver projektmappens cache
 Writing…	Skriver…
 X axis	X-akse
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Y-akse
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 Year	År
@@ -3817,6 +3825,7 @@ vertical	lodret
 with bus cables	med buskabler
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y fra basispunktet · @dx dy eller @længde<vinkel fra det sidste punkt · !x y på siden (altid mm, også i gitterenheder; grader mod uret) · Enter i det tomme felt afslutter formen
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m øst, {} m nord for referencepunktet
 {}  (door)	{}  (dør)
 {}  (free)	{}  (ledig)
@@ -4113,6 +4122,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} adresser ændret
 {}: {} changes in the open project (not saved yet)	{}: {} ændringer i det åbne projekt (endnu ikke gemt)
 {}: {} changes saved	{}: {} ændringer gemt
+{}: {} east, {} north, {}° from north	{}: {} mod øst, {} mod nord, {}° fra nord
 {}: {} holes, {} cutouts	{}: {} huller, {} udskæringer
 {}: {} is on	{}: {} er slået til
 {}: {} slots, ports {}	{}: {} slots, porte {}

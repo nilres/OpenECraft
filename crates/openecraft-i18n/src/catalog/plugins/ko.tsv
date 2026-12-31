@@ -35,6 +35,7 @@ Adds a bent and drilled copper bar (or replaces the one of the same name in the 
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 각 케이블에 크기에 맞는 케이블 글랜드를 추가합니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	오른쪽 인접 외함으로의 케이블 통로를 추가합니다: 양쪽 측벽에 서로 마주 보는 원형 컷아웃. 외함 사이의 전선이 이를 통과합니다
 Adds a configurator rule: insert a macro when the condition holds	컨피규레이터 규칙을 추가합니다: 조건이 충족되면 매크로 삽입
+Adds a dimension between two points on a face of an enclosure; an end on a point of an item follows the item	캐비닛 면의 두 점 사이에 치수를 추가합니다. 요소의 점에 놓인 끝은 요소를 따라갑니다
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	필드 경로 네트워크의 노드(분기점, 관통부, 외함 또는 장치 도달 지점)를 추가합니다
 Adds a page	페이지를 추가합니다
 Adds a planned device to a segment or changes it	세그먼트에 계획된 장치를 추가하거나 변경합니다
@@ -157,6 +158,7 @@ Changes name, description, function, location or parent of a segment	세그먼�
 Changes position, face, fastening or anchors of a panel item	패널 항목의 위치, 면, 고정 방식 또는 앵커를 변경합니다
 Changes project properties	프로젝트 속성을 변경합니다
 Changes the device, connection and terminal tables	장치, 연결 및 단자 테이블을 변경합니다
+Changes the direction, the ends or the place of the line of a dimension of the panel layout	레이아웃 치수의 방향, 끝 또는 선의 위치를 변경합니다
 Changes the level of a kind of message (code as shown by check)	메시지 종류의 수준을 변경합니다(check에 표시되는 코드)
 Changes the name and description of the open project as a template (save_project_template saves it)	열린 프로젝트의 템플릿 이름과 설명을 변경합니다(save_project_template로 저장)
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	장착면의 이름, 위치, 크기, 종류 또는 부품을 변경합니다. 그 위에 장착된 것은 함께 이동합니다
@@ -279,6 +281,7 @@ Deletes a PCT loop of the pre-planning	사전 계획의 PCT 루프를 삭제합�
 Deletes a configurator option	컨피규레이터 옵션을 삭제합니다
 Deletes a configurator rule	컨피규레이터 규칙을 삭제합니다
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	장치를 전체 프로젝트에서 삭제합니다: 모든 페이지의 기능, 패널 레이아웃의 위치, 장치 데이터
+Deletes a dimension of the panel layout	레이아웃의 치수를 삭제합니다
 Deletes a fluid device group	유체 장치 그룹을 삭제합니다
 Deletes a motion of the simulation	시뮬레이션의 모션을 삭제합니다
 Deletes a page template of the project	프로젝트의 페이지 템플릿을 삭제합니다
@@ -319,6 +322,7 @@ Diameter in mm	직경(mm)
 Diameter of a hole at both ends (0: none)	양쪽 끝 구멍의 직경(0: 없음)
 Diameter of the conductors, mm (default 8)	도체 직경, mm (기본값 8)
 Diameter of the rod, mm (default 16)	피뢰침 직경, mm (기본값 16)
+Dimension id	치수 ID
 Direction of the stem: left, right, up or down (default: from the wires there)	줄기의 방향: left, right, up 또는 down (기본: 해당 지점의 연결선에 따라)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	시선 방향(도), 평면도에서 시계 방향: 0은 x축 방향을 봅니다
 Distance between power and signal or fluid in mm	전력과 신호 또는 유체 간의 거리(mm)
@@ -331,6 +335,7 @@ Distance in Y (mm)	Y 거리(mm)
 Distance of devices to cable ducts	장치와 케이블 덕트 간 거리
 Distance of devices to the plate edge	장치와 플레이트 가장자리 간 거리
 Distance of the border from the paper edge in mm	용지 가장자리에서 테두리까지의 거리(mm)
+Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	첫 번째 점에서 선까지의 거리(mm): 양수이면 수평 치수의 위, 수직 치수의 오른쪽
 Distance of the points of the calculation in mm; 0: by the size of the room	계산 점의 간격(mm); 0: 방의 크기에 따름
 Distribute vertically (default horizontally)	세로로 분포(기본값 가로)
 Distributes symbols, texts and graphics evenly between the first and the last one	심볼, 텍스트 및 그래픽을 첫 번째와 마지막 항목 사이에 균등하게 분포합니다
@@ -352,6 +357,7 @@ Draws a wire through two or more points	두 개 이상의 점을 지나는 전�
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	회로도 페이지와 PDF / SVG 내보내기에서 전선을 해당 색상 또는 검정으로 그립니다
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	서로 마주하는 기호의 빈 접속점 사이와 T분기점 및 모서리의 빈 가지까지 연결선을 그립니다
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	케이블의 EMC 클래스(드라이브 출력, 아날로그, 전력, 신호, 차폐) 및 EMC 문제
+Each end of a dimension needs a place (x and y) or an item	치수의 각 끝에는 위치(x와 y) 또는 요소가 필요합니다
 Earth electrode: its name	접지극: 이름
 Earth rod: its length, mm (default 3000)	접지봉: 길이, mm (기본값 3000)
 Earth rod: x of its place in the floor plan of the building, mm	접지봉: 건물 평면도에서 위치의 x, mm
@@ -387,6 +393,7 @@ Exports the project in a format of list_exports; binary formats (dwg, jt) need a
 Fabric: the share of the light it lets through in all, 0 to 1	직물: 전체적으로 통과시키는 빛의 비율, 0~1
 Fabric: the share that is openings, where the light goes straight on, 0 up to the transmittance	직물: 개구부의 비율로, 빛이 그대로 통과하는 부분입니다. 0에서 투과율까지
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	장착면이 평행한 면: plate, left, right, rear, roof 또는 bottom(회전 프레임: plate)
+Face with the points, the mounting plate by default	점이 있는 면, 기본값은 장착판
 Face: plate, door, left, right, rear, roof or bottom	면: plate, door, left, right, rear, roof 또는 bottom
 Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	면: plate, door, left, right, rear, roof 또는 bottom. 양문 도어의 도어에는 door_left와 door_right. 장착면의 판에는 plane1, plane2, ...
 Field plan: nodes, segments, outlines, routes, bonds and accessories	필드 계획: 노드, 구간, 외곽선, 경로, 본딩 및 부속품
@@ -568,6 +575,8 @@ Item id of the symbol of the function or of one of its placements (list_placemen
 Item id of the symbol or the panel item (list_placements)	심볼 또는 패널 레이아웃 항목의 항목 ID(list_placements)
 Item ids	항목 ID
 Item numbers	항목 번호
+Item the first end follows, 0 for the face	첫 번째 끝이 따라가는 요소, 면은 0
+Item the second end follows, 0 for the face	두 번째 끝이 따라가는 요소, 면은 0
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	항목 {}은(는) 패널 레이아웃에 있습니다: set_panel_item 또는 place_panel_device로 변경하십시오
 Items drawn selected, which centre_view shows (in the editor: default the selection)	선택된 상태로 그려지는 항목, centre_view가 표시합니다(편집기에서: 기본값은 선택 항목)
 Items of these kinds belong to the plant or to this project, whatever the standard: a change of the list must not change parts, connections or data	이 종류의 항목은 표준과 관계없이 설비 또는 이 프로젝트에 속합니다. 목록을 변경해도 부품, 연결, 데이터가 변경되어서는 안 됩니다
@@ -653,6 +662,7 @@ Lists the devices of the simulated circuit: what moves them, whether they can be
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	단선도의 장치와 회로도의 전력 장치를 상태(계획됨, 설계됨, 단선도에 없음, 일치하지 않음)와 함께 나열합니다
 Lists the devices with cross references and assigned parts	상호 참조 및 지정된 부품과 함께 장치를 나열합니다
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	장치와 그 문자 코드 클래스(device.letter_class에서 장치에 설정, 심볼에서 또는 부품의 제품 그룹에서)를 나열하고 문자가 프로젝트 체계에 맞는지 표시합니다
+Lists the dimensions on the faces of an enclosure with what they measure	캐비닛 면의 치수와 측정값을 나열합니다
 Lists the enclosures with their system, components (assembly), items per face and assemblies	시스템, 구성 요소(어셈블리), 면별 항목 및 어셈블리와 함께 외함을 나열합니다
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	내보내기(기본 제공 및 플러그인)를 나열합니다: export에 사용할 이름, 제목, 파일 확장명 및 매개 변수
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	유체 장치 그룹(밸브 터미널, 서비스 유닛, 매니폴드)을 자리 순서대로 장치와 함께 나열합니다
@@ -858,6 +868,7 @@ No control point {}	경유점 {} 없음
 No copper bar {}	동바 {}이(가) 없습니다
 No device description {}	장치 설명 {} 없음
 No device group {}	장치 그룹 {} 없음
+No dimension {}	치수 {} 없음
 No earth electrode {} in building {}	건물 {1}에 접지극 {0}이(가) 없습니다
 No enclosure named {}	이름이 {}인 외함 없음
 No entry for {} and {}	{}과(와) {}에 대한 항목이 없습니다
@@ -1043,7 +1054,9 @@ Pin designation	핀 명칭
 Pin designation to put it before; without it: at the end	그 앞에 둘 핀의 명칭, 생략 시: 끝에
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	라이브러리 항목을 프로젝트의 리비전에 고정합니다: 라이브러리 동기화는 이를 고정됨으로 나열하며, 원본이 더 새로워도 고정이 해제될 때까지 교체하거나 제거하지 않습니다
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	라이브러리 항목을 해당 종류 목록의 표준에 고정하여 앞에 무엇이 있든 키가 그곳에서 찾아지게 합니다
+Place of the first end on the face in mm, without item	item 없이 면 위 첫 번째 끝의 위치(mm)
 Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	선에서 기준점의 위치 (레일 시작점에서 mm), 기본값은 기기에 가장 가까운 위치
+Place of the second end on the face in mm, without other	other 없이 면 위 두 번째 끝의 위치(mm)
 Placed by hand: X offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 X 오프셋(mm)
 Placed by hand: Y offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 Y 오프셋(mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	자리 표시자 값 KEY=값; KEY2=값({OPTION} 사용 가능)
@@ -1085,6 +1098,7 @@ Plugin {}: the symbol key '{}' must start with user: and be its own	플러그인
 Plugin {}: unknown event {}	플러그인 {}: 알 수 없는 알림 {}
 Plugin {}: {}	플러그인 {}: {}
 Plugs and their pins	플러그 및 해당 핀
+Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	요소 또는 면의 점: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	항목의 점: origin (장착면에서의 왼쪽 위 모서리, 기본값), 기기의 레일 장착부 또는 레일의 start, center 또는 end, 또는 mount_panel_item과 같은 이름의 후면의 점이나 구멍
 Points in between: [[x, y], …]	중간 점: [[x, y], …]
 Points in mm: [[x, y], …]	점(mm): [[x, y], …]
@@ -1282,6 +1296,7 @@ Sets the stamp drawn across all pages by the state of the revision workflow (e.g
 Sets the standards of the project in their order; General always comes last and may only be named there	프로젝트의 표준을 순서대로 설정합니다. General은 항상 마지막이며 그 자리에만 쓸 수 있습니다
 Sets the title block of all pages that do not choose one, or of the pages of one type	표제란을 선택하지 않은 모든 페이지 또는 한 유형의 페이지 표제란을 설정합니다
 Sets the translation of a line of the project texts (empty removes it)	프로젝트 텍스트 줄의 번역을 설정합니다(비우면 제거)
+Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	레이아웃이 크기와 치수를 표시하는 단위를 설정합니다. 모든 값은 계속 mm로 저장되고 입력됩니다
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	정의된 전위가 없는 네트의 전선 색상과 단면적을 설정합니다(비우면 없음)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	페이지 이름에서 구역과 페이지 번호 사이에 올 문자를 설정합니다(C.1, C1, C-1). 페이지 이름도 함께 변경됩니다
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	조명 계산이 방에 대해 아는 것을 설정합니다: 용도 또는 필요 조도, 작업면, 천장, 벽, 바닥의 반사율, 보수율
@@ -1527,6 +1542,7 @@ The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	모션 시간은 0.01에서 3600 s 사이여야 합니다
 The title block {} is used by the pages {}: after this change no standard of the project would have it	표제란 {}은(는) 페이지 {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어느 표준에도 없게 됩니다
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	모서리의 두 가지, 세로와 가로, 예: down left (기본: 해당 지점의 연결선에 따라, 없으면 down right)
+The two ends of the dimension have no distance in its direction	치수의 두 끝은 치수 방향으로 거리가 없습니다
 The value must be a number	값은 숫자여야 합니다
 The value of the input {} must be a text	입력 {}의 값은 텍스트여야 합니다
 The value of {} must be a text, a number or true/false	{}의 값은 텍스트, 숫자 또는 true/false여야 합니다
@@ -1597,6 +1613,7 @@ Unknown insulation: {}	알 수 없는 절연: {}
 Unknown jump style: {}	알 수 없는 점프 스타일: {}
 Unknown jumper kind: {}	알 수 없는 점퍼 종류: {}
 Unknown jumping wire: {}	알 수 없는 점프 전선: {}
+Unknown kind of dimension: {} (horizontal, vertical or aligned)	알 수 없는 치수 종류: {}(horizontal, vertical 또는 aligned)
 Unknown kind of library item: {} (one of {})	알 수 없는 라이브러리 항목 종류: {} ({} 중 하나)
 Unknown kind of mounting plane: {}	알 수 없는 장착면 종류: {}
 Unknown kind: {}	알 수 없는 종류: {}
@@ -1632,6 +1649,7 @@ Unknown state: {}	알 수 없는 상태: {}
 Unknown station kind: {}	알 수 없는 스테이션 종류: {}
 Unknown table: {}	알 수 없는 표: {}
 Unknown termination: {}	알 수 없는 마감 방식: {}
+Unknown units: {} (mm, in or fraction)	알 수 없는 단위: {}(mm, in 또는 fraction)
 Unknown value for per: {} (connection or wire)	per의 알 수 없는 값: {} (connection 또는 wire)
 Unknown vertical anchor: {}	알 수 없는 세로 앵커: {}
 Unknown way of opening: {}	알 수 없는 열림 방식: {}
@@ -1720,6 +1738,7 @@ foundation, ring or rod	foundation, ring 또는 rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted 또는 middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker 또는 other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (지붕 위 피뢰침 지지대) 또는 concrete_base (평지붕)
+horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical 또는 aligned(점 사이의 직선, 기본값)
 hose, tube or pipe	hose, tube 또는 pipe
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204(기계, 선도체 BK) 또는 iec60445(선도체 BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json(기본값), csv 또는 xlsx(Excel, path 필요)
@@ -1730,6 +1749,7 @@ left, right, above or below in the symbol's own orientation, or auto	심볼 자�
 left, right, above or below on the page, or auto (default)	페이지 기준 left, right, above 또는 below, 또는 auto (기본값)
 limit must be at least 1 and offset at least 0	limit은 1 이상, offset은 0 이상이어야 합니다
 main (default), supplementary or functional	main(기본값), supplementary 또는 functional
+mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in(소수 인치) 또는 fraction(1/16까지의 분수 인치)
 mounted, problem or open	mounted, problem 또는 open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 또는 accessory
 numbers or letters	numbers 또는 letters

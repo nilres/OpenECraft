@@ -720,7 +720,7 @@ Cut length step	절단 길이 단위
 Cut length step cables	케이블 절단 길이 단위
 Cut length step tubes	튜브 절단 길이 단위
 Cut length step wires	전선 절단 길이 단위
-Cutout {} × {} mm	컷아웃 {} × {} mm
+Cutout {}	컷아웃 {}
 Cutting allowance per end	끝당 절단 여유
 Cycle time	사이클 타임
 DC leads	직류 케이블
@@ -844,6 +844,9 @@ Diameter of the rod	피뢰침 직경
 Dictionary for translators: one column per language	번역자용 사전: 언어별 열 하나
 Digits	자릿수
 Dimension	치수
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	표시된 면의 두 점 사이 높이 치수를 기입합니다: 두 점을 클릭한 다음 선의 위치를 클릭합니다. 요소의 점에 놓인 끝은 요소를 따라갑니다
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	표시된 면의 두 점 사이 직선 거리 치수를 기입합니다: 두 점을 클릭한 다음 선의 위치를 클릭합니다. 요소의 점에 놓인 끝은 요소를 따라갑니다
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	표시된 면의 두 점 사이 너비 치수를 기입합니다: 두 점을 클릭한 다음 선의 위치를 클릭합니다. 요소의 점에 놓인 끝은 요소를 따라갑니다
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	방향 T분기점: 세 연결선이 만나는 지점에서 연결의 두 전선이 출발하는 장치와 대상의 순서를 지정합니다
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	방향 교차: 그곳에서 교차하는 두 연결선을 연결합니다. 선의 각 끝은 먼저 직진으로, 다음에 가로로 배선됩니다
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	도북의 방향. 위에서 볼 때 설비 뒤쪽(-z)에서 반시계 방향
@@ -858,6 +861,7 @@ Distance	거리
 Distance from devices, rails and busbars	장치, 레일 및 부스바와의 거리
 Distance in mm	거리(mm)
 Distance of signals and fluids from power	신호 및 유체와 전력 간의 거리
+Distance of the line	선의 거리
 Distance of the opening from the left end of the wall, seen from inside the room	방 안에서 볼 때 벽 왼쪽 끝에서 개구부까지의 거리
 Distance of the points	점 간격
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	판과 그것이 평행한 면 사이의 거리: 판의 스페이서 길이
@@ -1513,6 +1517,7 @@ Length inside an enclosure	외함 내부 길이
 Length of a shield pigtail where there is no shield clamp	차폐 클램프가 없는 곳의 차폐 피그테일 길이
 Length of the rod	접지봉 길이
 Length of wires that are not routed in the panel layout	패널 레이아웃에서 배선 경로가 지정되지 않은 전선의 길이
+Length {}	길이 {}
 Length {} mm	길이 {} mm
 Let AI agents use the open project	AI 에이전트가 열린 프로젝트를 사용하도록 허용
 Let go	해제
@@ -2174,7 +2179,7 @@ Pin-out	핀 배치
 Pinned at the project's revision	프로젝트의 리비전에 고정됨
 Pipe run	배관 경로
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	방의 벽, 천장 또는 바닥에 있는 배관 경로로, 호스, 튜브, 배관이 이를 따라 배선됩니다: 모서리를 클릭하고 두 번 클릭하거나 Enter로 완료
-Pipe run {} mm – double-click or Enter to finish	배관 경로 {} mm – 두 번 클릭하거나 Enter로 완료
+Pipe run {} – double-click or Enter to finish	배관 경로 {} – 두 번 클릭하거나 Enter로 완료
 Piston speed: {} m/s	피스톤 속도: {} m/s
 Pitch	경사
 Pitch X / Y	간격 X / Y
@@ -2545,7 +2550,7 @@ Route wires in 3D	3D로 전선 배선 경로 지정
 Routed in {}: {} m, {} bends	{0}에 배선 경로 지정됨: {1} m, 굽힘 {2}개
 Routing around symbols	심볼 우회 경로 설정
 Routing path	배선 경로
-Routing path {} mm – double-click or Enter to finish	배선 경로 {} mm – 두 번 클릭하거나 Enter로 완료
+Routing path {} – double-click or Enter to finish	배선 경로 {} – 두 번 클릭하거나 Enter로 완료
 Routing paths	배선 경로
 Routing the cables and wires again… the routes shown are from before the last change	케이블과 전선을 다시 배선하는 중… 표시된 경로는 마지막 변경 이전의 것입니다
 Row	행
@@ -3380,6 +3385,8 @@ Undo list	실행 취소 목록
 Undo {} steps	{}단계 실행 취소
 Unexpected answer of the service: {}	서비스의 예기치 않은 응답: {}
 Ungroup	그룹 해제
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	2D 보기와 장착 레이아웃 페이지에 표시되는 치수와 크기의 단위(모든 캐비닛). 크기는 mm로 입력합니다
+Units of the layout	레이아웃 단위
 Unknown connection	알 수 없는 연결
 Unknown harness	알 수 없는 하네스
 Unlock all	모두 잠금 해제
@@ -3462,6 +3469,7 @@ Wall {}, {}	벽 {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	벽 {}, {} m: 드래그하여 이동, 두 번 클릭하면 장착할 수 있도록 표시
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	벽 {}, {} m: 벽 보기에 표시된 벽(강조 표시), 드래그하여 이동
 Wall {}, {}, to another room	벽 {}, {}, 다른 방으로
+Wall {}: moved by {}	벽 {}: {} 이동
 Wall-mounted part	벽 설치 부품
 Walls	벽면
 Walls and ceiling	벽과 천장
@@ -3572,7 +3580,7 @@ Write the file for the other system; later imports detect conflicts against this
 Writes the program into the project; a running simulation starts at rest with it	프로그램을 프로젝트에 씁니다. 실행 중인 시뮬레이션은 이 프로그램으로 초기 상태에서 다시 시작됩니다
 Writes the saved workspaces to a file for another computer	저장된 작업 공간을 다른 컴퓨터용 파일에 씁니다
 Writing…	작성 중…
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 YYYY-MM-DD	YYYY-MM-DD
 Year	연도
 Year of weather of {} read	{}의 기상 연도를 읽었습니다
@@ -3695,6 +3703,7 @@ vertical	수직
 with bus cables	버스 케이블 포함
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	기준점에서 x y · 마지막 점에서 @dx dy 또는 @길이<각도 · 페이지의 !x y (항상 mm, 그리드 단위에서도; 시계 반대 방향 각도) · 빈 필드에서 Enter 는 도형을 끝냄
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   기준점에서 동쪽 {} m, 북쪽 {} m
 {}  (door)	{}  (도어)
 {}  (free)	{}  (빈 항목)
@@ -3978,6 +3987,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: 주소 {}개 변경됨
 {}: {} changes in the open project (not saved yet)	{}: 열린 프로젝트에서 {}개 변경됨(아직 저장 안 됨)
 {}: {} changes saved	{}: {}개 변경 내용 저장됨
+{}: {} east, {} north, {}° from north	{}: 동쪽 {}, 북쪽 {}, 북쪽에서 {}°
 {}: {} holes, {} cutouts	{}: 구멍 {}개, 컷아웃 {}개
 {}: {} is on	{}: {} 켜짐
 {}: {} slots, ports {}	{}: 슬롯 {}개, 포트 {}

@@ -963,6 +963,8 @@ In engineering	În proiectare
 In production	În producție
 In the ceiling, along the walls	În tavan, de-a lungul pereților
 In the floor, along the walls	În pardoseală, de-a lungul pereților
+Inches, decimal	Inci, zecimali
+Inches, fractions	Inci, fracții
 Incoming supply	Alimentare
 Indicator lamp	Lampă de semnalizare
 Indicator lamp HL (GB)	Lampă de semnalizare HL (GB)
@@ -1067,6 +1069,7 @@ Kilovolt-ampere	Kilovoltamper
 Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatt-oră
 Kitchen	Bucătărie
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Schemă de marcare (implicit: schema selectată în proiect)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schema de marcare {} provine din standardul {}, mai jos în listă decât {}
@@ -1225,6 +1228,7 @@ Meters, current transformers and drives in the main circuit	Aparate de măsură,
 Metric horsepower	Cal-putere (metric)
 Milliampere	Miliamper
 Millibar	Milibar
+Millimetres	Milimetri
 Millisecond	Milisecundă
 Millivolt	Milivolt
 Minimum	Minim
@@ -2980,6 +2984,7 @@ yellow	galben
 {} {}: bends closer than the bend radius ({} mm)	{} {}: curburi mai strânse decât raza de curbură ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: punctele sale de trecere nu lasă loc pentru curbare cu raza de {} mm. Este pozat fără punctele de trecere; depărtați-le.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: conectat în schema monofilară, dar nu și în schemă
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, urmăritor MPP {}: șirurile sale diferă ca tensiune ({} V și {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, urmăritor MPP {}: șirurile furnizează {} A, mai mult decât cei {} A pe care îi folosește (puterea este limitată)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, urmăritor MPP {}: șirurile ating un curent de scurtcircuit de {} A, mai mult decât cei {} A pe care îi suportă

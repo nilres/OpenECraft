@@ -1389,6 +1389,8 @@ In production	Tuotannossa
 In the ceiling, along the walls	Katossa, seinien vierellä
 In the floor, along the walls	Lattiassa, seinien vierellä
 InA (A)	InA (A)
+Inches, decimal	Tuumat, desimaalit
+Inches, fractions	Tuumat, murtoluvut
 Incoming	Syöttö
 Incoming supply	Syöttö
 Indicator lamp	Merkkivalo
@@ -1528,6 +1530,7 @@ Kilovolt-ampere	Kilovolttiampeeri
 Kilowatt	Kilowatti
 Kilowatt-hour	Kilowattitunti
 Kitchen	Keittiö
+L = {}	L = {}
 L = {} mm	L = {} mm
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Merkintäskeema (oletus: projektissa valittu skeema)
@@ -1731,6 +1734,7 @@ Meters, current transformers and drives in the main circuit	Mittarit, virtamuunt
 Metric horsepower	Hevosvoima (metrinen)
 Milliampere	Milliampeeri
 Millibar	Millibaari
+Millimetres	Millimetrit
 Millisecond	Millisekunti
 Millivolt	Millivoltti
 Minimum	Minimi
@@ -4654,6 +4658,7 @@ yellow	keltainen
 {} {}: the stretch to its end goes a long way round: on the short one the bend at its control point has no room for the bend radius of {} mm. Move the control point or add one.	{} {}: osuus sen päähän asti kiertää kaukaa: lyhyellä reitillä sen ohjauspisteen taivutuksella ei ole tilaa {} mm:n taivutussäteelle. Siirrä ohjauspistettä tai lisää uusi.
 {} × RDF {} = {}	{} × RDF {} = {}
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: yhdistetty yksinapaisessa kaaviossa mutta ei piirikaaviossa
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-seurain {}: paneeliketjujen jännitteet eroavat ({} V ja {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-seurain {}: paneeliketjut antavat {} A, enemmän kuin sen käyttämät {} A (teho rajoittuu)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-seurain {}: paneeliketjujen oikosulkuvirta on {} A, enemmän kuin sen kestämät {} A

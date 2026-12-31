@@ -967,6 +967,8 @@ In engineering	Projelendiriliyor
 In production	Üretimde
 In the ceiling, along the walls	Tavanda, duvarlar boyunca
 In the floor, along the walls	Zeminde, duvarlar boyunca
+Inches, decimal	İnç, ondalık
+Inches, fractions	İnç, kesirli
 Incoming supply	Besleme girişi
 Indicator lamp	Sinyal lambası
 Indicator lamp HL (GB)	Sinyal lambası HL (GB)
@@ -1071,6 +1073,7 @@ Kilovolt-ampere	Kilovolt-amper
 Kilowatt	Kilovat
 Kilowatt-hour	Kilovatsaat
 Kitchen	Mutfak
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Etiketleme şeması (varsayılan: projede seçili şema)
 Labeling scheme {} comes from standard {}, further down the list than {}	Etiketleme şeması {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
@@ -1229,6 +1232,7 @@ Meters, current transformers and drives in the main circuit	Ana akım devresinde
 Metric horsepower	Beygir gücü (metrik)
 Milliampere	Miliamper
 Millibar	Milibar
+Millimetres	Milimetre
 Millisecond	Milisaniye
 Millivolt	Milivolt
 Minimum	Minimum
@@ -2996,6 +3000,7 @@ yellow	sarı
 {} {}: bends closer than the bend radius ({} mm)	{} {}: bükümler bükme yarıçapından ({} mm) daha dar
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: ara noktaları {} mm yarıçapla bükülmeye yer bırakmıyor. Ara noktaları olmadan döşenir; onları birbirinden uzaklaştırın.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: tek hat şemasında bağlı, ancak şemada bağlı değil
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP izleyici {}: dizilerinin gerilimleri farklı ({} V ve {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP izleyici {}: diziler {} A veriyor, kullandığı {} A'dan fazla (güç sınırlanır)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP izleyici {}: diziler {} A kısa devre akımına ulaşıyor, kaldırabildiği {} A'dan fazla

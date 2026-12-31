@@ -741,7 +741,7 @@ Cut length step	Stapgrootte van de snijlengte
 Cut length step cables	Lengtestap kabels
 Cut length step tubes	Lengtestap slangen
 Cut length step wires	Lengtestap draden
-Cutout {} × {} mm	Uitsparing {} × {} mm
+Cutout {}	Uitsparing {}
 Cutting allowance per end	Snijtoeslag per uiteinde
 Cycle time	Cyclustijd
 DC leads	DC-kabels
@@ -870,6 +870,9 @@ Diameter of the rod	Diameter van de staaf
 Dictionary for translators: one column per language	Woordenboek voor vertalers: één kolom per taal
 Digits	Cijfers
 Dimension	Maatvoering
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	De hoogte tussen twee punten van het getoonde vlak bematen: klik op beide, daarna waar de lijn komt; een uiteinde op een punt van een element volgt het
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	De rechte afstand tussen twee punten van het getoonde vlak bematen: klik op beide, daarna waar de lijn komt; een uiteinde op een punt van een element volgt het
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	De breedte tussen twee punten van het getoonde vlak bematen: klik op beide, daarna waar de lijn komt; een uiteinde op een punt van een element volgt het
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Gericht T-stuk: waar drie draden samenkomen, benoemt het het apparaat waar de twee draden van de verbinding beginnen en de volgorde van hun doelen
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Gerichte kruising: verbindt de twee draden die er kruisen; elk uiteinde van zijn lijn wordt eerst rechtdoor en dan dwars bedraad
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Richting van het roosternoorden, van boven gezien tegen de klok in vanaf de achterkant van de installatie (-z)
@@ -884,6 +887,7 @@ Distance	Afstand
 Distance from devices, rails and busbars	Afstand tot apparaten, rails en stroomrails
 Distance in mm	Afstand in mm
 Distance of signals and fluids from power	Afstand van signalen en fluïda tot vermogen
+Distance of the line	Afstand van de lijn
 Distance of the opening from the left end of the wall, seen from inside the room	Afstand van de opening tot het linkeruiteinde van de wand, gezien vanuit de ruimte
 Distance of the points	Afstand van de punten
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Afstand van de plaat tot het vlak waaraan ze evenwijdig is: de lengte van de afstandsbouten van een plaat
@@ -1557,6 +1561,7 @@ Length inside an enclosure	Lengte in de behuizing
 Length of a shield pigtail where there is no shield clamp	Lengte van een afschermingspigtail waar geen afschermingsklem is
 Length of the rod	Lengte van de pen
 Length of wires that are not routed in the panel layout	Lengte van draden die niet in de kastlay-out zijn gerouteerd
+Length {}	Lengte {}
 Length {} mm	Lengte {} mm
 Let AI agents use the open project	AI-agents het geopende project laten gebruiken
 Let go	Vrijgeven
@@ -2241,7 +2246,7 @@ Pin-out	Pinbezetting
 Pinned at the project's revision	Vastgezet op de revisie van het project
 Pipe run	Leidingtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Leidingtracé op een wand, het plafond of de vloer van de ruimte, waarlangs slangen, buizen en leidingen worden gelegd: klik de hoekpunten, dubbelklik of druk op Enter om te voltooien
-Pipe run {} mm – double-click or Enter to finish	Leidingtracé {} mm – dubbelklik of druk op Enter om te voltooien
+Pipe run {} – double-click or Enter to finish	Leidingtracé {} – dubbelklik of druk op Enter om te voltooien
 Piston speed: {} m/s	Zuigersnelheid: {} m/s
 Pitch	Dakhelling
 Pitch X / Y	Steek X / Y
@@ -2630,7 +2635,7 @@ Route wires in 3D	Draden in 3D routeren
 Routed in {}: {} m, {} bends	Gerouteerd in {}: {} m, {} bochten
 Routing around symbols	Routeren om symbolen heen
 Routing path	Routeringspad
-Routing path {} mm – double-click or Enter to finish	Routeringspad {} mm – dubbelklik of druk op Enter om te voltooien
+Routing path {} – double-click or Enter to finish	Routeringspad {} – dubbelklik of druk op Enter om te voltooien
 Routing paths	Routeringspaden
 Routing the cables and wires again… the routes shown are from before the last change	Kabels en draden worden opnieuw gerouteerd… de getoonde routes zijn van vóór de laatste wijziging
 Row	Rij
@@ -3493,6 +3498,8 @@ Undo list	Ongedaan-maken-lijst
 Undo {} steps	{} stappen ongedaan maken
 Unexpected answer of the service: {}	Onverwacht antwoord van de dienst: {}
 Ungroup	Groepering opheffen
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Eenheden van de maatvoering en van de getoonde maten in de 2D-aanzichten en op montagepagina's, voor alle kasten; maten worden in mm ingevoerd
+Units of the layout	Eenheden van de lay-out
 Unknown connection	Onbekende verbinding
 Unknown harness	Onbekende kabelboom
 Unlock all	Alles ontgrendelen
@@ -3577,6 +3584,7 @@ Wall {}, {}	Wand {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Wand {}, {} m: slepen om te verplaatsen, dubbelklik toont hem om uit te rusten
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Wand {}, {} m: de wand die in het wandaanzicht wordt getoond (gemarkeerd); slepen om te verplaatsen
 Wall {}, {}, to another room	Wand {}, {}, naar een andere ruimte
+Wall {}: moved by {}	Wand {}: {} verplaatst
 Wall-mounted part	Wandmontage-artikel
 Walls	Wanden
 Walls and ceiling	Wanden en plafond
@@ -3690,7 +3698,7 @@ Writes the saved workspaces to a file for another computer	Schrijft de opgeslage
 Writing the cache of the project folder	Cache van de projectmap wordt geschreven
 Writing…	Schrijven…
 X axis	X-as
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Y-as
 YYYY-MM-DD	JJJJ-MM-DD
 Year	Jaar
@@ -3817,6 +3825,7 @@ vertical	verticaal
 with bus cables	met buskabels
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y vanaf het basispunt · @dx dy of @lengte<hoek vanaf het laatste punt · !x y op de pagina (altijd mm, ook in rastereenheden; graden tegen de klok in) · Enter in het lege veld beëindigt de vorm
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m ten oosten, {} m ten noorden van het referentiepunt
 {}  (door)	{}  (deur)
 {}  (free)	{}  (vrij)
@@ -4113,6 +4122,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} adressen gewijzigd
 {}: {} changes in the open project (not saved yet)	{}: {} wijzigingen in het geopende project (nog niet opgeslagen)
 {}: {} changes saved	{}: {} wijzigingen opgeslagen
+{}: {} east, {} north, {}° from north	{}: {} oost, {} noord, {}° vanaf het noorden
 {}: {} holes, {} cutouts	{}: {} boringen, {} uitsparingen
 {}: {} is on	{}: {} is aan
 {}: {} slots, ports {}	{}: {} slots, poorten {}

@@ -741,7 +741,7 @@ Cut length step	Steg för kaplängd
 Cut length step cables	Kaplängdssteg kablar
 Cut length step tubes	Kaplängdssteg slangar
 Cut length step wires	Kaplängdssteg ledningar
-Cutout {} × {} mm	Urtag {} × {} mm
+Cutout {}	Urtag {}
 Cutting allowance per end	Kaptillägg per ände
 Cycle time	Cykeltid
 DC leads	DC-ledare
@@ -870,6 +870,9 @@ Diameter of the rod	Stavens diameter
 Dictionary for translators: one column per language	Ordlista för översättare: en kolumn per språk
 Digits	Siffror
 Dimension	Måttsättning
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt höjden mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt det raka avståndet mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt bredden mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Riktat T-stycke: där tre ledare möts anger det den apparat som förbindelsens två ledare utgår från och ordningen på deras mål
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Riktad korsning: förbinder de två ledare som korsar varandra där; varje ände av dess linje kopplas först rakt fram och sedan tvärs över
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Gridnorrs riktning, moturs sett ovanifrån från anläggningens baksida (-z)
@@ -884,6 +887,7 @@ Distance	Avstånd
 Distance from devices, rails and busbars	Avstånd från apparater, skenor och samlingsskenor
 Distance in mm	Avstånd i mm
 Distance of signals and fluids from power	Avstånd för signaler och fluider från kraft
+Distance of the line	Linjens avstånd
 Distance of the opening from the left end of the wall, seen from inside the room	Öppningens avstånd från väggens vänstra ände, sett inifrån rummet
 Distance of the points	Avstånd mellan punkterna
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Plåtens avstånd från ytan den är parallell med: längden på en plåts distanser
@@ -1557,6 +1561,7 @@ Length inside an enclosure	Längd inne i en kapsling
 Length of a shield pigtail where there is no shield clamp	Längd på en skärm-pigtail där det inte finns någon skärmklämma
 Length of the rod	Spettets längd
 Length of wires that are not routed in the panel layout	Längd på ledningar som inte är dragna i skåplayouten
+Length {}	Längd {}
 Length {} mm	Längd {} mm
 Let AI agents use the open project	Låt AI-agenter använda det öppna projektet
 Let go	Frigör
@@ -2241,7 +2246,7 @@ Pin-out	Stiftbeläggning
 Pinned at the project's revision	Fäst vid projektets revision
 Pipe run	Rörgata
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rörgata på en vägg, i taket eller på golvet i rummet, längs vilken slangar, rör och rörledningar dras: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
-Pipe run {} mm – double-click or Enter to finish	Rörgata {} mm – dubbelklicka eller tryck på Enter för att avsluta
+Pipe run {} – double-click or Enter to finish	Rörgata {} – dubbelklicka eller tryck på Enter för att avsluta
 Piston speed: {} m/s	Kolvhastighet: {} m/s
 Pitch	Taklutning
 Pitch X / Y	Delning X / Y
@@ -2630,7 +2635,7 @@ Route wires in 3D	Dra ledningar i 3D
 Routed in {}: {} m, {} bends	Dragen i {}: {} m, {} böjar
 Routing around symbols	Dragning runt symboler
 Routing path	Dragningsväg
-Routing path {} mm – double-click or Enter to finish	Dragningsväg {} mm – dubbelklicka eller tryck på Enter för att avsluta
+Routing path {} – double-click or Enter to finish	Dragningsväg {} – dubbelklicka eller tryck på Enter för att avsluta
 Routing paths	Dragningsvägar
 Routing the cables and wires again… the routes shown are from before the last change	Kablar och ledningar dras om… de visade dragningarna är från före den senaste ändringen
 Row	Rad
@@ -3493,6 +3498,8 @@ Undo list	Ångralista
 Undo {} steps	Ångra {} steg
 Unexpected answer of the service: {}	Oväntat svar från tjänsten: {}
 Ungroup	Dela upp grupp
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Enheter för måttsättningar och visade mått i 2D-vyerna och på monteringssidor, för alla skåp; mått anges i mm
+Units of the layout	Layoutens enheter
 Unknown connection	Okänd anslutning
 Unknown harness	Okänd kabelstam
 Unlock all	Lås upp alla
@@ -3577,6 +3584,7 @@ Wall {}, {}	Vägg {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Vägg {}, {} m: dra för att flytta, dubbelklick visar den för att utrusta den
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Vägg {}, {} m: väggen som visas i väggvyn (markerad); dra för att flytta den
 Wall {}, {}, to another room	Vägg {}, {}, till ett annat rum
+Wall {}: moved by {}	Vägg {}: flyttad {}
 Wall-mounted part	Väggmonterad artikel
 Walls	Väggar
 Walls and ceiling	Väggar och tak
@@ -3690,7 +3698,7 @@ Writes the saved workspaces to a file for another computer	Skriver de sparade ar
 Writing the cache of the project folder	Skriver projektmappens cache
 Writing…	Skriver…
 X axis	X-axel
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Y-axel
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 Year	År
@@ -3817,6 +3825,7 @@ vertical	vertikal
 with bus cables	med busskablar
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y från baspunkten · @dx dy eller @längd<vinkel från senaste punkten · !x y på sidan (alltid mm, även i rutnätsenheter; grader moturs) · Enter i det tomma fältet avslutar formen
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m öster, {} m norr om referenspunkten
 {}  (door)	{}  (dörr)
 {}  (free)	{}  (ledig)
@@ -4113,6 +4122,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} adresser ändrade
 {}: {} changes in the open project (not saved yet)	{}: {} ändringar i det öppna projektet (inte sparade ännu)
 {}: {} changes saved	{}: {} ändringar sparade
+{}: {} east, {} north, {}° from north	{}: {} österut, {} norrut, {}° från norr
 {}: {} holes, {} cutouts	{}: {} hål, {} urtag
 {}: {} is on	{}: {} är på
 {}: {} slots, ports {}	{}: {} kortplatser, portar {}

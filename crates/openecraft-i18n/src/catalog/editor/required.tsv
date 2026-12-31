@@ -1148,7 +1148,7 @@ Cut length step	Schrittweite der Schnittlänge	Pas de la longueur de coupe	Paso 
 Cut length step cables	Ablängschritt Kabel	Pas de coupe câbles	Paso de corte mangueras
 Cut length step tubes	Ablängschritt Schläuche	Pas de coupe tuyaux	Paso de corte tubos
 Cut length step wires	Ablängschritt Drähte	Pas de coupe fils	Paso de corte cables
-Cutout {} × {} mm	Ausschnitt {} × {} mm	Découpe {} × {} mm	Recorte {} × {} mm
+Cutout {}	Ausschnitt {}	Découpe {}	Recorte {}
 Cuts the model open at a plane: what lies beyond it is left out	Schneidet das Modell an einer Ebene auf: was dahinter liegt, entfällt	Coupe le modèle selon un plan : ce qui est au-delà est omis	Corta el modelo por un plano: lo que queda más allá se omite
 Cutting allowance per end	Schnittzugabe je Ende	Surlongueur de coupe par extrémité	Margen de corte por extremo
 Cycle time	Zykluszeit	Temps de cycle	Tiempo de ciclo
@@ -1333,6 +1333,9 @@ Different conditions	Verschiedene Bedingungen	Conditions différentes	Condicione
 Digest	Digest	Condensat	Resumen
 Digits	Stellen	Chiffres	Dígitos
 Dimension	Bemaßung	Cotation	Cota
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Die Höhe zwischen zwei Punkten der gezeigten Fläche bemaßen: beide anklicken, dann die Lage der Linie; ein Ende auf einem Punkt eines Elements folgt ihm	Coter la hauteur entre deux points de la face affichée : cliquer sur les deux, puis à l'emplacement de la ligne ; une extrémité sur un point d'un élément le suit	Acotar la altura entre dos puntos de la cara mostrada: hacer clic en ambos y luego donde va la línea; un extremo en un punto de un elemento lo sigue
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Den geraden Abstand zwischen zwei Punkten der gezeigten Fläche bemaßen: beide anklicken, dann die Lage der Linie; ein Ende auf einem Punkt eines Elements folgt ihm	Coter la distance directe entre deux points de la face affichée : cliquer sur les deux, puis à l'emplacement de la ligne ; une extrémité sur un point d'un élément le suit	Acotar la distancia recta entre dos puntos de la cara mostrada: hacer clic en ambos y luego donde va la línea; un extremo en un punto de un elemento lo sigue
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Die Breite zwischen zwei Punkten der gezeigten Fläche bemaßen: beide anklicken, dann die Lage der Linie; ein Ende auf einem Punkt eines Elements folgt ihm	Coter la largeur entre deux points de la face affichée : cliquer sur les deux, puis à l'emplacement de la ligne ; une extrémité sur un point d'un élément le suit	Acotar el ancho entre dos puntos de la cara mostrada: hacer clic en ambos y luego donde va la línea; un extremo en un punto de un elemento lo sigue
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Gerichtetes T-Stück: wo drei Verbindungslinien zusammentreffen, benennt es das Gerät, von dem die beiden Drähte der Verbindung ausgehen, und die Reihenfolge ihrer Ziele	Pièce en T dirigée : là où trois fils se rejoignent, elle nomme l'appareil d'où partent les deux fils de la liaison et l'ordre de leurs cibles	Pieza en T dirigida: donde se unen tres cables, indica el dispositivo del que parten los dos hilos de la conexión y el orden de sus destinos
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Gerichtete Kreuzung: verbindet die beiden sich dort kreuzenden Verbindungslinien; jedes Ende ihrer Linie wird zuerst geradeaus und dann quer verdrahtet	Croisement dirigé : relie les deux fils qui s'y croisent ; chaque extrémité de sa ligne est câblée tout droit d'abord, puis en travers	Cruce dirigido: conecta los dos cables que se cruzan allí; cada extremo de su línea se cablea primero en línea recta y después transversalmente
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Richtung von Gitternord, von oben gesehen gegen den Uhrzeigersinn ab der Rückseite der Anlage (-z)	Direction du nord du quadrillage, dans le sens antihoraire vu de dessus depuis l'arrière de l'installation (-z)	Dirección del norte de cuadrícula, en sentido antihorario visto desde arriba desde la parte trasera de la instalación (-z)
@@ -1354,6 +1357,7 @@ Distance	Abstand	Distance	Distancia
 Distance from devices, rails and busbars	Abstand zu Geräten, Schienen und Sammelschienen	Distance aux appareils, rails et jeux de barres	Distancia a aparatos, carriles y barras colectoras
 Distance in mm	Abstand in mm	Distance en mm	Distancia en mm
 Distance of signals and fluids from power	Abstand von Signalen und Fluiden zur Energie	Distance des signaux et fluides à la puissance	Distancia de señales y fluidos a la potencia
+Distance of the line	Abstand der Linie	Distance de la ligne	Distancia de la línea
 Distance of the opening from the left end of the wall, seen from inside the room	Abstand der Öffnung vom linken Ende der Wand, vom Raum aus gesehen	Distance de l'ouverture depuis l'extrémité gauche du mur, vue de l'intérieur de la salle	Distancia de la abertura desde el extremo izquierdo de la pared, vista desde dentro de la sala
 Distance of the points	Abstand der Punkte	Distance entre les points	Distancia entre los puntos
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Abstand des Blechs von der Fläche, zu der es parallel liegt: die Länge der Abstandsbolzen einer Platte	Distance de la tôle à la face à laquelle elle est parallèle : la longueur des entretoises d'une plaque	Distancia de la chapa a la cara a la que es paralela: la longitud de los separadores de una placa
@@ -2307,6 +2311,7 @@ Length of a shield pigtail where there is no shield clamp	Länge eines Schirm-Pi
 Length of the rod	Länge des Erders	Longueur du piquet	Longitud de la pica
 Length of the wall; its end moves, the next wall with it	Länge der Wand; ihr Ende verschiebt sich, die nächste Wand mit	Longueur du mur ; son extrémité se déplace, le mur suivant avec elle	Longitud de la pared; su extremo se mueve y la pared siguiente con él
 Length of wires that are not routed in the panel layout	Länge der Leitungen, die im Schaltschrank-Layout nicht geroutet sind	Longueur des fils non routés dans l'implantation de l'armoire	Longitud de los hilos que no están tendidos en la distribución del armario
+Length {}	Länge {}	Longueur {}	Longitud {}
 Length {} mm	Länge {} mm	Longueur {} mm	Longitud {} mm
 Length; its end moves	Länge; ihr Ende verschiebt sich	Longueur ; son extrémité se déplace	Longitud; su extremo se mueve
 Lengths in inches, the NFPA symbols and the ladder frame of 11 x 17 in whose rungs are numbered after the page (page 20: 2001 to 2060); off: millimetres and IEC	Längen in Zoll, die NFPA-Symbole und der Leiterrahmen von 11 x 17 in, dessen Sprossen nach der Seite nummeriert sind (Seite 20: 2001 bis 2060); aus: Millimeter und IEC	Longueurs en pouces, les symboles NFPA et le cadre en échelle de 11 x 17 in dont les barreaux sont numérotés d'après la page (page 20 : 2001 à 2060) ; désactivé : millimètres et CEI	Longitudes en pulgadas, los símbolos NFPA y el marco de escalera de 11 x 17 in cuyos peldaños se numeran según la página (página 20: 2001 a 2060); desactivado: milímetros e IEC
@@ -3265,7 +3270,7 @@ Pins and sockets	Stifte und Buchsen	Broches et douilles	Pines y hembras
 Pins of the housing	Pins des Gehäuses	Broches du boîtier	Pines de la carcasa
 Pipe run	Rohrtrasse	Chemin de tuyauterie	Recorrido de tuberías
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rohrtrasse an einer Wand, der Decke oder dem Boden des Raums, entlang der Schläuche, Rohre und Rohrleitungen verlegt werden: Eckpunkte anklicken, Doppelklick oder Enter zum Abschließen	Chemin de tuyauterie sur un mur, le plafond ou le sol de la salle, le long duquel sont posés flexibles, tubes et tuyaux : cliquer les coins, double-clic ou Entrée pour terminer	Recorrido de tuberías en una pared, el techo o el suelo de la sala, a lo largo del cual se tienden mangueras, tubos y tuberías: haga clic en las esquinas, doble clic o Intro para terminar
-Pipe run {} mm – double-click or Enter to finish	Rohrtrasse {} mm – Doppelklick oder Enter zum Abschließen	Chemin de tuyauterie {} mm – double-clic ou Entrée pour terminer	Recorrido de tuberías {} mm – doble clic o Intro para terminar
+Pipe run {} – double-click or Enter to finish	Rohrtrasse {} – Doppelklick oder Enter zum Abschließen	Chemin de tuyauterie {} – double-clic ou Entrée pour terminer	Recorrido de tuberías {} – doble clic o Intro para terminar
 Piston speed: {} m/s	Kolbengeschwindigkeit: {} m/s	Vitesse du piston : {} m/s	Velocidad del pistón: {} m/s
 Pitch	Neigung	Pente	Pendiente
 Pitch X / Y	Raster X / Y	Pas X / Y	Paso X / Y
@@ -3834,7 +3839,7 @@ Routes are laid by hand on the mounting plate and in the 3D view	Von Hand verleg
 Routing around symbols	Führung um Symbole herum	Routage autour des symboles	Trazado alrededor de los símbolos
 Routing network	Verlegenetz	Réseau de routage	Red de tendido
 Routing path	Verlegeweg	Chemin de routage	Ruta de tendido
-Routing path {} mm – double-click or Enter to finish	Verlegeweg {} mm – Doppelklick oder Enter zum Abschließen	Chemin de routage {} mm – double-clic ou Entrée pour terminer	Ruta de tendido {} mm – doble clic o Intro para terminar
+Routing path {} – double-click or Enter to finish	Verlegeweg {} – Doppelklick oder Enter zum Abschließen	Chemin de routage {} – double-clic ou Entrée pour terminer	Ruta de tendido {} – doble clic o Intro para terminar
 Routing paths	Verlegewege	Chemins de routage	Rutas de tendido
 Routing rule {}: step {} is skipped	Verlegeregel {}: Schritt {} wird übersprungen	Règle de routage {} : l'étape {} est ignorée	Regla de tendido {}: el paso {} se omite
 Routing the cables and wires again… the routes shown are from before the last change	Kabel und Leitungen werden neu verlegt… die gezeigten Trassen sind von vor der letzten Änderung	Nouveau tracé des câbles et des fils… les tracés affichés datent d'avant la dernière modification	Volviendo a trazar los cables y conductores… las rutas mostradas son de antes del último cambio
@@ -5196,6 +5201,8 @@ Unexpected answer of the service: {}	Unerwartete Antwort des Dienstes: {}	Répon
 Ungroup	Gruppierung aufheben	Dissocier	Desagrupar
 Uninstall	Deinstallieren	Désinstaller	Desinstalar
 Uninstall {} and delete its folder?	{} deinstallieren und den Ordner löschen?	Désinstaller {} et supprimer son dossier ?	¿Desinstalar {} y eliminar su carpeta?
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Einheiten der Bemaßungen und der angezeigten Größen in den 2D-Ansichten und auf Aufbauplanseiten, für alle Gehäuse; Größen werden in mm eingegeben	Unités des cotations et des tailles affichées dans les vues 2D et sur les pages d'implantation, pour toutes les armoires ; les tailles se saisissent en mm	Unidades de las cotas y de los tamaños mostrados en las vistas 2D y en las páginas de montaje, para todos los armarios; los tamaños se introducen en mm
+Units of the layout	Einheiten des Aufbaus	Unités de l'implantation	Unidades del montaje
 Unknown connection	Unbekannte Verbindung	Liaison inconnue	Conexión desconocida
 Unknown harness	Unbekannter Kabelbaum	Faisceau inconnu	Mazo desconocido
 Unlock all	Alle entsperren	Tout déverrouiller	Desbloquear todo
@@ -5309,7 +5316,7 @@ Wall {}, {}	Wand {}, {}	Mur {}, {}	Pared {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Wand {}, {} m: ziehen zum Verschieben, Doppelklick zeigt sie zum Bestücken	Mur {}, {} m : faire glisser pour le déplacer, double-clic pour l'afficher et l'équiper	Pared {}, {} m: arrastre para moverla, doble clic para mostrarla y equiparla
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Wand {}, {} m: die in der Wandansicht gezeigte Wand (hervorgehoben); ziehen zum Verschieben	Mur {}, {} m : le mur affiché dans la vue du mur (en surbrillance) ; faire glisser pour le déplacer	Pared {}, {} m: la pared mostrada en la vista de pared (resaltada); arrastre para moverla
 Wall {}, {}, to another room	Wand {}, {}, zu einem anderen Raum	Mur {}, {}, vers une autre salle	Pared {}, {}, hacia otra sala
-Wall {}: moved by {} mm	Wand {}: um {} mm verschoben	Mur {} : déplacé de {} mm	Pared {}: desplazada {} mm
+Wall {}: moved by {}	Wand {}: um {} verschoben	Mur {} : déplacé de {}	Pared {}: desplazada {}
 Wall-mounted part	Wandmontage-Artikel	Article à montage mural	Artículo de montaje mural
 Walls	Wände	Parois	Paredes
 Walls and ceiling	Wände und Decke	Murs et plafond	Paredes y techo
@@ -5460,7 +5467,7 @@ Writing…	Schreibt…	Rédaction…	Escribiendo…
 Written over: {}	Überschrieben: {}	Écrasé : {}	Sobrescrito: {}
 X axis	X-Achse	Axe X	Eje X
 X from the column of the page path	X aus der Spalte des Seitenpfads	X depuis la colonne du chemin de page	X de la columna de la ruta de página
-X {}  Y {} mm · {}	X {}  Y {} mm · {}	X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}	X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Y-Achse	Axe Y	Eje Y
 Y from the row of the page path	Y aus der Zeile des Seitenpfads	Y depuis la ligne du chemin de page	Y de la fila de la ruta de página
 YYYY-MM-DD	JJJJ-MM-TT	AAAA-MM-JJ	AAAA-MM-DD
@@ -5645,6 +5652,7 @@ with bus cables	mit Buskabeln	avec câbles de bus	con cables de bus
 x y	x y	x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y vom Basispunkt · @dx dy oder @Länge<Winkel vom letzten Punkt · !x y auf der Seite (immer mm, auch in Rastereinheiten; Grad gegen den Uhrzeigersinn) · Enter im leeren Feld beendet die Form	x y depuis le point de base · @dx dy ou @longueur<angle depuis le dernier point · !x y sur la page (toujours en mm, même en unités de grille ; degrés dans le sens antihoraire) · Entrée dans le champ vide termine la forme	x y desde el punto base · @dx dy o @longitud<ángulo desde el último punto · !x y en la página (siempre mm, también en unidades de rejilla; grados en sentido antihorario) · Intro en el campo vacío termina la forma
 x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
+x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m östlich, {} m nördlich des Bezugspunkts	{}   {} m à l'est, {} m au nord du point de référence	{}   {} m al este, {} m al norte del punto de referencia
 {}  (door)	{}  (Tür)	{}  (porte)	{}  (puerta)
 {}  (free)	{}  (frei)	{}  (libre)	{}  (libre)
@@ -6060,6 +6068,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {}: {} changes in the open project (not saved yet)	{}: {} Änderungen im geöffneten Projekt (noch nicht gespeichert)	{} : {} modifications dans le projet ouvert (pas encore enregistrées)	{}: {} cambios en el proyecto abierto (aún sin guardar)
 {}: {} changes saved	{}: {} Änderungen gespeichert	{} : {} modifications enregistrées	{}: {} cambios guardados
 {}: {} circuits behind {} residual current devices	{}: {} Stromkreise hinter {} Fehlerstromschutzschaltern	{} : {} circuits derrière {} interrupteurs différentiels	{}: {} circuitos tras {} interruptores diferenciales
+{}: {} east, {} north, {}° from north	{}: {} östlich, {} nördlich, {}° von Nord	{} : {} à l'est, {} au nord, {}° par rapport au nord	{}: {} al este, {} al norte, {}° desde el norte
 {}: {} fields differ	{}: {} Felder unterscheiden sich	{} : {} champs diffèrent	{}: {} campos difieren
 {}: {} holes, {} cutouts	{}: {} Bohrungen, {} Ausschnitte	{} : {} perçages, {} découpes	{}: {} taladros, {} recortes
 {}: {} is on	{}: {} ist an	{} : {} est actif	{}: {} está activo
