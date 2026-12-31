@@ -76,6 +76,7 @@ impl App {
                     if !to.left_out.is_empty() {
                         log.push(format!("{path}: {}", openecraft_core::store::layout::left_out_text(&to.left_out)));
                     }
+                    log.extend(to.notes.iter().map(|note| format!("{path}: {note}")));
                 }
                 Err(e) => {
                     log.push(format!("{path}: {e}"));
@@ -159,12 +160,12 @@ impl App {
     }
 
     pub(super) fn insert_subproject(&mut self, ctx: &egui::Context, loaded: &io::Loaded) {
-        let result = io::read_project(&loaded.name, &loaded.bytes).and_then(|(sub, _, _)| projects_step(&mut self.session, &self.plugins, Step::Insert(Box::new(sub), fs::today())));
+        let result = io::read_project(&loaded.name, &loaded.bytes).and_then(|(sub, notes)| Ok((projects_step(&mut self.session, &self.plugins, Step::Insert(Box::new(sub), fs::today()))?, notes)));
         match result {
-            Ok(Done::Inserted(r)) => {
+            Ok((Done::Inserted(r), notes)) => {
                 self.editor.selection.clear();
                 let msg = tr_fmt!("Subproject {} inserted: {} pages replaced by {}", r.name, r.pages_removed, r.pages_inserted);
-                self.notify(ctx, msg);
+                self.notify(ctx, std::iter::once(msg).chain(notes).collect::<Vec<_>>().join("\n"));
             }
             Ok(_) => {}
             Err(e) => self.notify_error(ctx, e),

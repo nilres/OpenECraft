@@ -619,7 +619,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   writes nothing. When the editor closes, the run writes the files alone from then on; when
   it opens the folder again, the run joins it. When the editor was ended before it wrote
   its journal into the files (a crash, a lost power), the run first replays what the
-  journal holds. Where the files changed meanwhile (a git pull) and hold another value of a property the
+  journal holds. The commands that read another project folder (`convert_project`, `copy_project`,
+  `insert_subproject`, `copy_pages_from_project`, `new_project --template`) take these changes
+  too and leave that folder as it is; `warning` names how many they took, and what is missing: a
+  part of the journal that cannot be read, changes that no longer fit, or those of a program that
+  still runs. `convert_project` in place writes them into the files; it is refused while a part of
+  the journal cannot be read. Where the files changed meanwhile (a git pull) and hold another value of a property the
   journal changed too, the project keeps the files' value: `open_project` counts these
   conflicts in `replay_conflicts`, the tool `replay_conflicts` lists them per object and
   property with both values, and `take_replayed --take 0,2` takes the journal's values of

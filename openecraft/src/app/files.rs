@@ -1788,6 +1788,16 @@ impl App {
         self.take_loaded(ctx, loaded);
     }
 
+    /// The project of `loaded`, only read beside the open one; tells what became of the changes only the journal of a
+    /// project folder held.
+    fn read_beside(&mut self, ctx: &egui::Context, loaded: &Loaded) -> Result<openecraft_core::model::Project, String> {
+        let (prj, notes) = io::read_project(&loaded.name, &loaded.bytes)?;
+        if !notes.is_empty() {
+            self.notify(ctx, format!("{}: {}", io::short_name(&loaded.name), notes.join("\n")));
+        }
+        Ok(prj)
+    }
+
     fn take_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
@@ -1798,8 +1808,8 @@ impl App {
             }
             Purpose::Rescue => self.read_rescue(ctx, loaded.name.clone(), loaded.bytes, true),
             // Asked for like a template of the library: name, creator, date and parameters.
-            Purpose::ProjectTemplate => match io::read_project(&loaded.name, &loaded.bytes) {
-                Ok((t, _, _)) => self.ask_start(t),
+            Purpose::ProjectTemplate => match self.read_beside(ctx, &loaded) {
+                Ok(t) => self.ask_start(t),
                 Err(e) => self.notify_failure(ctx, tr_fmt!("{} is not an OpenECraft project template.", io::short_name(&loaded.name)), e),
             },
             Purpose::Parts => self.import_parts(ctx, &loaded.name, &loaded.bytes),
@@ -1885,8 +1895,8 @@ impl App {
                 },
                 Err(e) => self.notify_error(ctx, tr_fmt!("Not a page template file: {}", e)),
             },
-            Purpose::Compare => match io::read_project(&loaded.name, &loaded.bytes) {
-                Ok((prj, _, _)) => self.compare_ui.set_file(io::short_name(&loaded.name), prj),
+            Purpose::Compare => match self.read_beside(ctx, &loaded) {
+                Ok(prj) => self.compare_ui.set_file(io::short_name(&loaded.name), prj),
                 Err(e) => self.notify_error(ctx, e),
             },
             Purpose::ChangeRequests => match step(&mut self.session, "import_change_requests", |prj| openecraft_core::review::import_requests(prj, &loaded.text())) {

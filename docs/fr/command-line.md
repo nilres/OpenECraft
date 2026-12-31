@@ -695,7 +695,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Quand l'éditeur se ferme, l'exécution écrit ensuite seule les fichiers ; quand il rouvre
   le dossier, l'exécution le rejoint. Quand l'éditeur s'est arrêté avant d'écrire son
   journal dans les fichiers (un plantage, une coupure de courant), l'exécution rejoue
-  d'abord ce que contient le journal. Quand les fichiers ont changé entre-temps (un git pull) et
+  d'abord ce que contient le journal. Les commandes qui lisent un autre dossier de projet (`convert_project`, `copy_project`,
+  `insert_subproject`, `copy_pages_from_project`, `new_project --template`) prennent aussi ces modifications
+  et laissent ce dossier tel quel ; `warning` indique combien elles en ont pris, et ce qui manque : une
+  partie du journal qui ne peut pas être lue, des modifications qui ne conviennent plus, ou celles d'un programme
+  encore en cours. `convert_project` sur place les écrit dans les fichiers ; elle est refusée tant qu'une partie
+  du journal ne peut pas être lue. Quand les fichiers ont changé entre-temps (un git pull) et
   ont une autre valeur d'une propriété que le journal a aussi changée, le projet garde la
   valeur des fichiers : `open_project` compte ces conflits dans `replay_conflicts`, l'outil
   `replay_conflicts` les liste par objet et propriété avec les deux valeurs, et

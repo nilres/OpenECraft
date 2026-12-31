@@ -702,7 +702,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   der Lauf die Dateien, wie sie sind, und schreibt nichts. Schließt der Editor, schreibt der Lauf die Dateien von da an allein;
   öffnet er den Ordner erneut, tritt der Lauf ihm wieder bei. Wurde der Editor beendet,
   bevor er sein Journal in die Dateien schrieb (ein Absturz, ein Stromausfall), spielt der
-  Lauf zuerst ab, was das Journal enthält. Haben sich die Dateien inzwischen geändert (ein git pull) und halten
+  Lauf zuerst ab, was das Journal enthält. Die Befehle, die einen anderen Projektordner lesen (`convert_project`, `copy_project`,
+  `insert_subproject`, `copy_pages_from_project`, `new_project --template`), übernehmen diese Änderungen
+  auch und lassen jenen Ordner, wie er ist; `warning` nennt, wie viele sie übernahmen, und was fehlt: ein
+  Teil des Journals, der sich nicht lesen lässt, Änderungen, die nicht mehr passen, oder die eines Programms, das
+  noch läuft. `convert_project` an Ort und Stelle schreibt sie in die Dateien; es wird abgelehnt, solange ein Teil
+  des Journals nicht gelesen werden kann. Haben sich die Dateien inzwischen geändert (ein git pull) und halten
   einen anderen Wert einer Eigenschaft, die auch das Journal geändert hat, behält das Projekt
   den Wert der Dateien: `open_project` zählt diese Konflikte in `replay_conflicts`, das
   Werkzeug `replay_conflicts` listet sie je Objekt und Eigenschaft mit beiden Werten, und
