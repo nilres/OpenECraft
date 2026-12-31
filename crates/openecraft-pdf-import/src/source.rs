@@ -1,6 +1,7 @@
 //! Puts together the project a PDF file shows: its drawing, and wires, symbols, designations and
 //! cross-references recognised in it instead of their lines.
 
+use crate::functions::Devices;
 use crate::kinds::{self, Kind};
 use crate::page::{dist, round_to, Document, NoteKind, Page, Point, Segment};
 use crate::plan::{place, plan, point, Place, Plan};
@@ -21,6 +22,7 @@ const END: f64 = 0.15;
 const ON_WIRE: f64 = 0.05;
 /// A title block the pages draw themselves.
 const NO_TITLE_BLOCK: &str = "PDF";
+const DROPPED: &str = "wires drawn only, as their page shows no circuit, by page";
 
 struct Report {
     names: Vec<String>,
@@ -84,15 +86,35 @@ struct Sheet {
 /// A connection by its page, group and index, and the net it is in.
 type Named = ((usize, usize, usize), Option<usize>);
 
+/// A terminal by its page and group, and the net it is in.
+type Numbered = (usize, usize, Option<usize>);
+
 /// Takes names away that would join connections of different nets: a project joins equal names of one device.
 fn clear_conflicts(sheets: &mut [Option<Sheet>], report: &mut Report) {
     let mut by: BTreeMap<(String, String), Vec<(Named, bool)>> = BTreeMap::new();
+    let mut numbers: BTreeMap<(String, String), Vec<Numbered>> = BTreeMap::new();
     for (p, s) in sheets.iter().enumerate().filter_map(|(p, s)| Some((p, s.as_ref()?))) {
         for (g, t) in s.tags.iter().filter(|t| s.plan.symbols[*t.0] && !t.1.tag.is_empty()) {
             let group = &s.drawing.groups[*g];
+            if !t.number.is_empty() {
+                let net = group.pins[0].wire.map(|k| s.drawing.wiring.net_of[k]);
+                numbers.entry((t.tag.clone(), t.number.clone())).or_default().push((p, *g, net));
+            }
             for (i, name) in t.names.iter().enumerate().filter(|n| !n.1.is_empty()) {
                 let net = group.pins[i].wire.map(|k| s.drawing.wiring.net_of[k]);
                 by.entry((t.tag.clone(), name.clone())).or_default().push((((p, *g, i), net), group.mark));
+            }
+        }
+    }
+    for list in numbers.into_values().filter(|l| l.len() > 1) {
+        let first = list[0];
+        if first.2.is_some() && list.iter().all(|n| (n.0, n.2) == (first.0, first.2)) {
+            continue;
+        }
+        report.add(LossKind::Ambiguous, "number of a terminal at several places in different nets, left out", list.len(), first.0);
+        for (p, g, _) in list {
+            if let Some(t) = sheets[p].as_mut().and_then(|s| s.tags.get_mut(&g)) {
+                t.number.clear();
             }
         }
     }
@@ -115,6 +137,7 @@ fn clear_conflicts(sheets: &mut [Option<Sheet>], report: &mut Report) {
 
 #[derive(Default)]
 struct Symbols {
+    devices: Devices,
     definitions: BTreeMap<String, Definition>,
     keys: HashMap<String, String>,
     tags: HashSet<String>,
@@ -124,14 +147,23 @@ impl Symbols {
     /// The key of a definition: symbols that look the same share one.
     fn key(&mut self, d: Definition) -> String {
         let pins: Vec<Place> = d.pins.iter().map(|p| place([p.at.0, p.at.1])).collect();
-        let look = format!("{pins:?} {:?} {}", d.bridges, looks(&d.graphics));
+        let look = format!("{:?} {pins:?} {:?} {}", d.function, d.bridges, looks(&d.graphics));
         if let Some(k) = self.keys.get(&look) {
             return k.clone();
         }
         let key = format!("pdf.symbol_{}", self.keys.len() + 1);
-        self.definitions.insert(key.clone(), Definition { key: key.clone(), name: format!("PDF {}", self.keys.len() + 1), ..d });
+        self.definitions.insert(key.clone(), Definition { key: key.clone(), name: format!("PDF {}{}", kind(d.function), self.keys.len() + 1), ..d });
         self.keys.insert(look, key.clone());
         key
+    }
+}
+
+fn kind(f: Function) -> &'static str {
+    match f {
+        Function::Coil => "coil ",
+        Function::Contact(_) => "contact ",
+        Function::Terminal => "terminal ",
+        _ => "",
     }
 }
 
@@ -168,11 +200,14 @@ fn electrical(number: usize, page: &Page, s: &Sheet, names: &BTreeMap<(usize, us
             Pin { at: ((at.0 - from.0) as f64 / 100.0, (at.1 - from.1) as f64 / 100.0), ..Pin::default() }
         }).collect();
         held.extend(group.pins.iter().map(|p| point(place(p.at))));
-        let bridges = if terminals::is_terminal(page, group, &t.tag) { (1..pins.len()).map(|j| (0, j)).collect() } else { Vec::new() };
+        let terminal = terminals::is_terminal(page, group, &t.tag);
+        let bridges = if terminal { (1..pins.len()).map(|j| (0, j)).collect() } else { Vec::new() };
+        let function = if terminal && !t.tag.is_empty() { Function::Terminal } else { symbols.devices.function(page, group, t) };
+        let contact = matches!(function, Function::Contact(_));
         let label = if t.tag.is_empty() { String::new() } else { t.number.clone() };
         unnumbered += usize::from(t.labelled || !bridges.is_empty() && label.is_empty());
         let paths: Vec<_> = group.paths.iter().map(|k| &page.paths[*k]).collect();
-        let definition = Definition { function: Function::Main, graphics: graphics::symbol(&paths, point(from)), pins, bridges, show_tag: Some(false), shows_label: true, ..Definition::default() };
+        let definition = Definition { function, graphics: graphics::symbol(&paths, point(from)), pins, bridges, show_tag: Some(false), shows_label: true, ..Definition::default() };
         untagged += usize::from(t.tag.is_empty());
         unclear += t.unclear.len();
         second += t.second.len();
@@ -180,7 +215,7 @@ fn electrical(number: usize, page: &Page, s: &Sheet, names: &BTreeMap<(usize, us
             id: format!("pdf-{number}-{g}"),
             definition: symbols.key(definition),
             at: (point(from)[0], point(from)[1]),
-            auxiliary: !t.tag.is_empty() && !symbols.tags.insert(t.tag.clone()),
+            auxiliary: !t.tag.is_empty() && !contact && function != Function::Terminal && !symbols.tags.insert(t.tag.clone()),
             tag: t.tag.clone(),
             label,
             pin_names: t.names.clone(),
@@ -238,6 +273,13 @@ fn findings(number: usize, s: &Sheet, kind: Kind, report: &mut Report) {
     report.add(LossKind::Ambiguous, "page that may be a circuit, its wires are drawn only", usize::from(kind == Kind::Unclear), number);
 }
 
+/// The wires given up on pages without a circuit: one sentence that names each page with their number.
+fn dropped(sheets: &[Option<Sheet>], names: &[String]) -> Option<Loss> {
+    let all: Vec<(&String, usize)> = names.iter().zip(sheets).filter_map(|(n, s)| Some((n, s.as_ref()?.drawing.dropped))).filter(|p| p.1 > 0).collect();
+    let pages: Vec<String> = all.iter().map(|(n, count)| format!("{n} ({count})")).collect();
+    (!all.is_empty()).then(|| Loss { kind: LossKind::GraphicOnly, text: format!("{DROPPED}: {}", pages.join(", ")), count: all.iter().map(|p| p.1).sum(), place: String::new() })
+}
+
 /// The project a PDF file shows. `name`: that of the project.
 pub fn source(doc: &Document, name: &str) -> Source {
     let titles = titles::read(doc);
@@ -245,6 +287,7 @@ pub fn source(doc: &Document, name: &str) -> Source {
     let mut drawings: Vec<Option<Drawing>> = doc.pages.iter().map(|p| (!p.scan).then(|| symbols::recognise(p))).collect();
     let kinds = kinds::decide(doc, &mut drawings);
     let joined = references::join(doc, &drawings, &kinds);
+    let style = tags::style(doc.pages.iter().zip(&kinds).filter(|p| *p.1 == Kind::Circuit).map(|p| p.0));
     let mut sheets: Vec<Option<Sheet>> = drawings.into_iter().zip(&doc.pages).zip(&kinds).map(|((d, page), kind)| {
         let mut drawing = d?;
         if *kind != Kind::Circuit {
@@ -252,7 +295,7 @@ pub fn source(doc: &Document, name: &str) -> Source {
             drawing.interruptions.clear();
         }
         let plan = plan(&mut drawing, *kind == Kind::Circuit);
-        let tags = if *kind == Kind::Circuit { tags::read(page, &drawing) } else { tags::read_marks(page, &drawing) };
+        let tags = if *kind == Kind::Circuit { tags::read(page, &drawing, style) } else { tags::read_marks(page, &drawing) };
         Some(Sheet { drawing, plan, tags })
     }).collect();
     clear_conflicts(&mut sheets, &mut report);
@@ -265,6 +308,11 @@ pub fn source(doc: &Document, name: &str) -> Source {
         }
     }
     let mut symbols = Symbols::default();
+    for (s, (g, t)) in sheets.iter().flatten().flat_map(|s| s.tags.iter().map(move |t| (s, t))) {
+        if s.plan.symbols[*g] {
+            symbols.devices.add(t);
+        }
+    }
     for (k, page) in doc.pages.iter().enumerate() {
         let title = &titles[k];
         let frame = format!("PDF {} × {} mm", round_to(page.width, 1), round_to(page.height, 1));
@@ -333,6 +381,7 @@ pub fn source(doc: &Document, name: &str) -> Source {
         src.losses.push(Loss { kind, text: n.text.clone(), count: n.count, place: n.page.map(|p| report.names[p].clone()).unwrap_or_default() });
     }
     src.losses.extend(report.losses);
+    src.losses.extend(dropped(&sheets, &report.names));
     if !doc.attachments.is_empty() {
         src.losses.push(Loss { kind: LossKind::Missing, text: "attached file".into(), count: doc.attachments.len(), place: String::new() });
     }

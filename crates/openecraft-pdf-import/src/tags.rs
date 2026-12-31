@@ -8,6 +8,7 @@
 
 use crate::page::{dist, holds, within, Page, Point, Rect, Segment, Text};
 use crate::symbols::{Drawing, Group, Pin};
+use crate::terminals;
 use crate::wires::{Dir, Wiring};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
@@ -42,6 +43,10 @@ const COLUMN: f64 = 3.0;
 const LEFT: f64 = 400.0;
 const ABOVE: f64 = 60.0;
 const BELOW: f64 = 30.0;
+/// Different tags without a sign that show it is the way of the plan.
+const UNSIGNED: usize = 3;
+const BARE: usize = 5;
+const BARE_SHARE: usize = 3;
 /// Two tags are equally close.
 const UNCLEAR: f64 = 2.0;
 /// How far a tag reaches into the symbol.
@@ -52,6 +57,10 @@ const PLACE_CORNER: f64 = 5.0;
 /// The text of a group of connections: on the line of the name, and how far before it.
 const GROUP_ROW: f64 = 0.3;
 const GROUP_BEFORE: f64 = 40.0;
+/// The box of a device: its shortest side, how far its tag is from the corner and between two dashes.
+const DEVICE_SIDE: f64 = 8.0;
+const DEVICE_TAG: f64 = 4.0;
+const DASH_GAP: f64 = 1.6;
 /// Ends of the lines of a box meet.
 const BOX_TOUCH: f64 = 0.2;
 /// Shortest edge of a plug box, and how far before each other its edges may end at bevelled corners.
@@ -129,6 +138,8 @@ pub fn plug_boxes(page: &Page, w: &Wiring) -> Vec<PlugBox> {
 pub struct Block {
     pub text: String,
     pub frame: Rect,
+    /// Written without a sign as `XM1`, it tags terminals alone.
+    pub terminal: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -187,10 +198,63 @@ fn whole_tag(s: &str) -> bool {
 
 /// A terminal or a plug: class X of IEC 81346-2.
 pub fn is_connector(tag: &str) -> bool {
-    tag.rsplit_once('-').is_some_and(|(_, s)| {
-        let rest = s.trim_start_matches(|c: char| c.is_ascii_digit());
-        s.len() - rest.len() <= 3 && rest.starts_with('X') && word(s)
-    })
+    let s = tag.rsplit_once('-').map_or(tag, |t| t.1);
+    let rest = s.trim_start_matches(|c: char| c.is_ascii_digit());
+    s.len() - rest.len() <= 3 && rest.starts_with('X') && word(s)
+}
+
+/// A device named without a sign by its sheet: `2Q1`, `2Q1/B` with its row, `7H2/C.1`. `1L1` and `2T1` are
+/// connections.
+fn numbered(s: &str) -> bool {
+    let (head, row) = s.split_once('/').map_or((s, None), |(a, b)| (a, Some(b)));
+    let rest = head.trim_start_matches(|c: char| c.is_ascii_digit());
+    let end = rest.trim_start_matches(|c: char| c.is_ascii_uppercase());
+    let (sheet, class) = (head.len() - rest.len(), &rest[..rest.len() - end.len()]);
+    let digits = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit());
+    let in_row = |r: &str| r.starts_with(|c: char| c.is_ascii_uppercase()) && (r.len() == 1 || r[1..].strip_prefix('.').is_some_and(digits));
+    (1..=3).contains(&sheet) && (1..=3).contains(&class.len()) && digits(end) && row.map_or(!matches!(class, "L" | "T"), in_row)
+}
+
+/// How a plan writes the tags of its devices.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Style {
+    /// `-K1`
+    Signed,
+    /// `2Q1/B`, without a sign and with the number of the sheet.
+    BySheet,
+    /// `Q101` for most devices, with a sign for a few at most.
+    Bare,
+}
+
+/// The style of the pages. Without a sign it takes several tags of one kind, and hardly any other.
+pub fn style<'a>(pages: impl Iterator<Item = &'a Page>) -> Style {
+    let mut found: [BTreeSet<&str>; 3] = Default::default();
+    for page in pages {
+        for t in page.texts.iter().filter(|t| level(t) && t.at[1] < page.height - TITLE_BLOCK) {
+            let s = t.text.trim();
+            let kinds = [whole_tag(s) && !is_connector(s), numbered(s), bare_tag(s) && !is_connector(s)];
+            for k in (0..3).filter(|k| kinds[*k]) {
+                found[k].insert(s);
+            }
+        }
+    }
+    let [signed, by_sheet, bare] = found.map(|f| f.len());
+    if signed == 0 && by_sheet >= UNSIGNED {
+        Style::BySheet
+    } else if bare >= BARE && bare >= BARE_SHARE * signed {
+        Style::Bare
+    } else {
+        Style::Signed
+    }
+}
+
+/// `Q101`, `KM201A`, `X10`, `LSL101`: the letter of a class of devices that hardly a connection begins with, or several.
+fn bare_tag(s: &str) -> bool {
+    let rest = s.trim_start_matches(|c: char| c.is_ascii_uppercase());
+    let end = rest.trim_start_matches(|c: char| c.is_ascii_digit());
+    let letters = s.len() - rest.len();
+    let class = s.starts_with(['B', 'F', 'G', 'H', 'K', 'M', 'P', 'Q', 'S', 'T', 'X']) || letters >= 3;
+    class && (1..=4).contains(&letters) && (1..=4).contains(&(rest.len() - end.len())) && (end.is_empty() || end.len() == 1 && end.as_bytes()[0].is_ascii_uppercase())
 }
 
 /// The name of a connection: `13`, `A1`, `1.2`, `PE`.
@@ -233,11 +297,11 @@ fn squarely(t: &Text) -> bool {
     !(0.5..=89.5).contains(&m)
 }
 
-fn from_frame(p: Point, r: Rect) -> f64 {
+pub fn from_frame(p: Point, r: Rect) -> f64 {
     (r[0] - p[0]).max(0.0).max(p[0] - r[2]).hypot((r[1] - p[1]).max(0.0).max(p[1] - r[3]))
 }
 
-fn between(a: Rect, b: Rect) -> f64 {
+pub fn between(a: Rect, b: Rect) -> f64 {
     (a[0] - b[2]).max(0.0).max(b[0] - a[2]).hypot((a[1] - b[3]).max(0.0).max(b[1] - a[3]))
 }
 
@@ -262,8 +326,12 @@ pub fn sheet_function(page: &Page) -> String {
     of_sheet(page, '=')
 }
 
-/// The tags on a page.
-pub fn blocks(page: &Page) -> Vec<Block> {
+/// The tags on a page. One without a sign gets it where the plan has both.
+pub fn blocks(page: &Page, style: Style) -> Vec<Block> {
+    if style == Style::BySheet {
+        let texts = page.texts.iter().filter(|t| level(t) && t.at[1] < page.height - TITLE_BLOCK).map(|t| (t.text.trim(), t.bounds()));
+        return texts.filter(|(s, _)| numbered(s) || is_connector(s) && s.ends_with(|c: char| c.is_ascii_digit())).map(|(s, frame)| Block { text: s.into(), frame, terminal: !numbered(s) }).collect();
+    }
     let texts: Vec<&Text> = page.texts.iter().filter(|t| level(t) && !t.text.trim().is_empty()).collect();
     let column = |a: &Text, b: &Text| (a.at[0] - b.at[0]).abs() <= COLUMN || a.width > 0.0 && b.width > 0.0 && (a.at[0] + a.width - b.at[0] - b.width).abs() <= COLUMN;
     let mut out = Vec::new();
@@ -289,9 +357,28 @@ pub fn blocks(page: &Page) -> Vec<Block> {
             frame = [frame[0].min(r[0]), frame[1].min(r[1]), frame[2].max(r[2]), frame[3]];
             lowest = o;
         }
-        out.push(Block { text, frame });
+        out.push(Block { text, frame, terminal: false });
+    }
+    if style == Style::Bare {
+        let bare = texts.iter().filter(|t| t.at[1] < page.height - TITLE_BLOCK && bare_tag(t.text.trim()));
+        out.extend(bare.map(|t| Block { text: format!("-{}", t.text.trim()), frame: t.bounds(), terminal: false }));
+        return out;
+    }
+    // `K1` as large as the tags names the device `-K1` of the sheet. Without one it is not clear, and no other tag is
+    // that of the symbol beside it.
+    let sizes: Vec<f64> = texts.iter().filter(|t| whole_tag(t.text.trim())).map(|t| t.size).collect();
+    let coils = ["A1", "A2"].iter().all(|s| texts.iter().any(|t| t.text.trim() == *s));
+    for t in texts.iter().filter(|t| t.at[1] < page.height - TITLE_BLOCK && without_sign(t.text.trim(), coils) && sizes.iter().any(|s| (s - t.size).abs() < 0.1)) {
+        let tag = format!("-{}", t.text.trim());
+        let known = out.iter().any(|b| b.text == tag);
+        out.push(Block { text: if known { tag } else { String::new() }, frame: t.bounds(), terminal: false });
     }
     out
+}
+
+/// `K1`, a letter that stands for devices and hardly for connections; `A2` only where no `A1` and `A2` of coils are.
+fn without_sign(s: &str, coils: bool) -> bool {
+    s.strip_prefix('A').filter(|_| !coils).or_else(|| s.strip_prefix(['B', 'D', 'F', 'G', 'H', 'K', 'M', 'P', 'Q', 'R', 'S', 'T', 'Y'])).is_some_and(|n| (1..=3).contains(&n.len()) && n.bytes().all(|b| b.is_ascii_digit()))
 }
 
 /// The tags of cables: at the end of a single line across conductors that is joined with nothing. They name no
@@ -332,6 +419,50 @@ fn cable_tags(page: &Page, w: &Wiring, blocks: &[Block]) -> BTreeSet<usize> {
         }
         if crosses(a, b, wire) && free(i, a) && free(i, b) {
             out.extend(near);
+        }
+    }
+    out
+}
+
+/// The box of a device, drawn through or dashed, whose tag stands at the upper end of its left side.
+#[derive(Clone, Debug)]
+pub struct DeviceBox {
+    pub tag: Rect,
+    pub frame: Rect,
+}
+
+/// The boxes of devices with no other device in them: what is drawn inside is a part of the device.
+pub fn device_boxes(page: &Page, blocks: &[Block]) -> Vec<DeviceBox> {
+    let devices: Vec<&Block> = blocks.iter().filter(|b| !b.terminal && !is_connector(&b.text)).collect();
+    if devices.is_empty() {
+        return Vec::new();
+    }
+    let sides = edges(page, 0.0, |_, _| false).map(|mut all| {
+        all.sort_by(|a, b| ((a[2] / BOX_TOUCH).round(), a[0]).partial_cmp(&((b[2] / BOX_TOUCH).round(), b[0])).unwrap_or(std::cmp::Ordering::Equal));
+        let mut out: Vec<[f64; 3]> = Vec::new();
+        for l in all {
+            match out.last_mut().filter(|o| (o[2] - l[2]).abs() <= BOX_TOUCH && l[0] - o[1] <= DASH_GAP) {
+                Some(o) => o[1] = o[1].max(l[1]),
+                None => out.push(l),
+            }
+        }
+        out.retain(|l| l[1] - l[0] >= DEVICE_SIDE);
+        out
+    });
+    let [rows, columns] = &sides;
+    let same = |a: f64, b: f64| (a - b).abs() <= DASH_GAP;
+    let mut out = Vec::new();
+    for b in devices.iter().filter(|b| !b.text.is_empty()) {
+        let r = b.frame;
+        let left = columns.iter().filter(|c| (-0.5..=DEVICE_TAG).contains(&(c[2] - r[2])) && c[0] - 0.5 <= r[3] && r[1] - c[0] <= DEVICE_TAG).min_by(|a, b| a[2].total_cmp(&b[2]));
+        let Some(left) = left else { continue };
+        let across = |y: f64| rows.iter().filter(move |l| same(l[2], y) && same(l[0], left[2])).map(|l| l[1]).collect::<Vec<_>>();
+        let (top, bottom) = (across(left[0]), across(left[1]));
+        let right = top.iter().filter(|x| bottom.iter().any(|b| same(**x, *b)) && columns.iter().any(|c| same(c[2], **x) && c[0] <= left[0] + DASH_GAP && c[1] >= left[1] - DASH_GAP));
+        let Some(right) = right.max_by(|a, b| a.total_cmp(b)) else { continue };
+        let frame = [left[2], left[0], *right, left[1]];
+        if !devices.iter().any(|o| holds(frame, middle(o.frame), 0.0)) {
+            out.push(DeviceBox { tag: r, frame });
         }
     }
     out
@@ -393,6 +524,7 @@ fn with_place(tag: &str, place: &str) -> String {
 }
 
 struct Sheet {
+    unsigned: bool,
     blocks: Vec<Block>,
     function: String,
     place: String,
@@ -400,11 +532,17 @@ struct Sheet {
 }
 
 impl Sheet {
+    /// A tag with the place and the function of the sheet.
+    fn whole(&self, tag: &str) -> String {
+        let tag = if tag.contains('+') { tag.to_string() } else { with_place(tag, &self.place) };
+        if tag.starts_with('=') { tag } else { format!("{}{tag}", self.function) }
+    }
+
     /// The tag of a symbol from the nearest block. The place is that of the tag, else that of the box around it, else
     /// that of the sheet.
-    fn tag(&self, g: Rect) -> Option<Tagged> {
+    fn tag(&self, g: Rect, terminal: bool) -> Option<Tagged> {
         let mut best: BTreeMap<Side, (f64, usize)> = BTreeMap::new();
-        for (k, b) in self.blocks.iter().enumerate() {
+        for (k, b) in self.blocks.iter().enumerate().filter(|b| if self.unsigned { b.1.terminal == terminal } else { true }) {
             if let Some((side, d)) = beside(b.frame, g) {
                 let e = best.entry(side).or_insert((d, k));
                 if d < e.0 {
@@ -416,10 +554,16 @@ impl Sheet {
         near.sort_by(|a, b| a.0.total_cmp(&b.0));
         let &(d, k, side) = near.first()?;
         let b = &self.blocks[k];
+        if b.text.is_empty() {
+            return None;
+        }
         if near.get(1).is_some_and(|n| n.0 - d < UNCLEAR && self.blocks[n.1].text != b.text) {
             return None;
         }
         let mut out = Tagged { tag: b.text.clone(), block: Some((b.frame, side)), ..Tagged::default() };
+        if self.unsigned {
+            return Some(out);
+        }
         let c = middle(g);
         let around = self.boxes.iter().filter(|o| o.frame[0] < c[0] && c[0] < o.frame[2] && o.frame[1] < c[1] && c[1] < o.frame[3]);
         let size = |r: Rect| (r[2] - r[0]) * (r[3] - r[1]);
@@ -612,31 +756,39 @@ fn group_text(page: &Page, name: &str, p: Point) -> Option<String> {
 }
 
 /// What the texts say about the symbols with connections, by their index.
-pub fn read(page: &Page, d: &Drawing) -> BTreeMap<usize, Tagged> {
+pub fn read(page: &Page, d: &Drawing, style: Style) -> BTreeMap<usize, Tagged> {
     let groups: Vec<usize> = (0..d.groups.len()).filter(|g| !d.groups[*g].pins.is_empty()).collect();
     let mut out = BTreeMap::new();
     if groups.is_empty() {
         return out;
     }
-    let mut blocks = blocks(page);
+    let mut blocks = blocks(page, style);
     let cables = cable_tags(page, &d.wiring, &blocks);
     let cables: Vec<Block> = cables.into_iter().map(|k| blocks[k].clone()).collect();
     blocks.retain(|b| !cables.contains(b));
     let boxes = place_boxes(page, &blocks);
-    let sheet = Sheet { function: of_sheet(page, '='), place: of_sheet(page, '+'), boxes, blocks };
-    for &g in &groups {
-        if let Some(t) = sheet.tag(d.groups[g].frame) {
+    let sheet = Sheet { unsigned: style == Style::BySheet, function: of_sheet(page, '='), place: of_sheet(page, '+'), boxes, blocks };
+    let bare = if style == Style::Bare { crate::bare::assign(page, d, &groups, &sheet.blocks) } else { BTreeMap::new() };
+    for (g, k) in bare {
+        let b = &sheet.blocks[k];
+        out.insert(g, Tagged { tag: sheet.whole(&b.text), block: Some((b.frame, Side::Left)), ..Tagged::default() });
+    }
+    for &g in groups.iter().filter(|_| style != Style::Bare) {
+        if let Some(t) = sheet.tag(d.groups[g].frame, terminals::is_circle(page, &d.groups[g])) {
             out.insert(g, t);
         }
     }
-    // A tag above a symbol is not that of the one above it too.
-    let above: Vec<Rect> = out.values().filter_map(|t| t.block).filter(|b| b.1 == Side::Above).map(|b| b.0).collect();
-    out.retain(|_, t| !t.block.is_some_and(|b| b.1 == Side::Below && above.contains(&b.0)));
-    for g in hidden(d, &out) {
+    // A tag above a symbol or at its left is not that of the one above it too.
+    let others: Vec<Rect> = out.values().filter_map(|t| t.block).filter(|b| b.1 != Side::Below).map(|b| b.0).collect();
+    out.retain(|_, t| !t.block.is_some_and(|b| b.1 == Side::Below && others.contains(&b.0)));
+    for g in if style == Style::Bare { Vec::new() } else { hidden(d, &out) } {
         out.remove(&g);
     }
+    let all_poles = poles(d, &groups, &out);
+    out.extend(all_poles);
     let plugs = plug_boxes(page, &d.wiring);
-    let in_plug = plug_pins(&sheet, d, &groups, &plugs, &mut out);
+    let mut in_plug = plug_pins(&sheet, d, &groups, &plugs, &mut out);
+    parts_of_boxes(page, &sheet, d, &groups, &mut out, &mut in_plug);
     // The number beside a terminal or a plug is its own.
     let named: Vec<usize> = groups.iter().copied().filter(|g| in_plug.contains_key(g) || size(d.groups[*g].frame) > TERMINAL_SIZE && !out.get(g).is_some_and(|t| is_connector(&t.tag))).collect();
     let mut naming = Naming { page, drawing: d, unclear: Vec::new(), second: Vec::new() };
@@ -667,7 +819,7 @@ pub fn read(page: &Page, d: &Drawing) -> BTreeMap<usize, Tagged> {
         let group = &d.groups[g];
         let at = group.pins[i].at;
         let mut within_plug = plugs.iter().filter(|p| holds(p.frame, at, 0.3) && within(p.frame, group.frame, 1.0));
-        let plug = in_plug.get(&g).cloned().or_else(|| within_plug.next().filter(|_| within_plug.next().is_none()).map(|p| p.plug.clone()));
+        let plug = in_plug.get(&g).filter(|p| !p.is_empty()).cloned().or_else(|| within_plug.next().filter(|_| within_plug.next().is_none()).map(|p| p.plug.clone()));
         if let Some(front) = plug.or_else(|| group_text(page, &name, at)) {
             name = format!("{front}:{name}");
         }
@@ -675,7 +827,36 @@ pub fn read(page: &Page, d: &Drawing) -> BTreeMap<usize, Tagged> {
         t.names.resize(group.pins.len(), String::new());
         t.names[i] = name;
     }
+    for (g, number) in terminal_numbers(page, d, &groups, &out) {
+        if let Some(t) = out.get_mut(&g) {
+            t.number = number;
+        }
+    }
     out
+}
+
+/// The numbers beside terminals: a text and a terminal that are nearest to each other, no connection of a device as
+/// near to the text.
+fn terminal_numbers(page: &Page, d: &Drawing, groups: &[usize], tagged: &BTreeMap<usize, Tagged>) -> Vec<(usize, String)> {
+    let is_terminal = |g: usize| terminals::is_circle(page, &d.groups[g]);
+    let (circles, others): (Vec<usize>, Vec<usize>) = groups.iter().copied().partition(|g| is_terminal(*g));
+    let own: Vec<(usize, Point)> = circles.iter().filter_map(|g| Some((*g, terminals::circle(page, &d.groups[*g])?))).collect();
+    let pins: Vec<Point> = others.iter().flat_map(|g| &d.groups[*g].pins).map(|p| p.at).collect();
+    let texts: Vec<(&str, Rect)> = page.texts.iter().filter(|t| squarely(t) && terminal_number(t.text.trim()) && t.at[1] < page.height - TITLE_BLOCK).map(|t| (t.text.trim(), t.bounds())).collect();
+    let clearly = |mut d: Vec<(f64, usize)>| {
+        d.sort_by(|a, b| a.0.total_cmp(&b.0));
+        d.first().copied().filter(|n| n.0 <= NAME_DISTANCE && d.get(1).is_none_or(|m| m.0 - n.0 > 0.2))
+    };
+    own.iter().filter(|(g, _)| tagged.get(g).is_some_and(|t| is_connector(&t.tag))).filter_map(|(g, at)| {
+        let (_, j) = clearly(texts.iter().enumerate().map(|(j, t)| (from_frame(*at, t.1), j)).collect())?;
+        let (n, k) = clearly(own.iter().map(|(g, p)| (from_frame(*p, texts[j].1), *g)).collect())?;
+        (k == *g && pins.iter().all(|p| from_frame(*p, texts[j].1) > n)).then(|| (*g, texts[j].0.to_string()))
+    }).collect()
+}
+
+/// `7`, `L1`, `PE`
+fn terminal_number(s: &str) -> bool {
+    connection_name(s) && !is_connector(s)
 }
 
 /// Symbols whose tag at the left is not theirs: another device or an upright conductor lies between, or it is far away
@@ -702,6 +883,40 @@ fn hidden(d: &Drawing, tagged: &BTreeMap<usize, Tagged>) -> Vec<usize> {
     out
 }
 
+/// A symbol without a tag that several symbols of one tag rest on, as the release of a motor protection switch below its
+/// poles.
+fn poles(d: &Drawing, groups: &[usize], out: &BTreeMap<usize, Tagged>) -> Vec<(usize, Tagged)> {
+    let free = groups.iter().filter(|g| !out.contains_key(g));
+    free.filter_map(|g| {
+        let r = d.groups[*g].frame;
+        let on: Vec<&Tagged> = out.iter().filter(|(o, _)| between(d.groups[**o].frame, r) <= 0.05).map(|o| o.1).collect();
+        (on.len() >= 2 && on.iter().all(|t| t.tag == on[0].tag)).then(|| (*g, on[0].clone()))
+    }).collect()
+}
+
+/// What is drawn in the box of a device gets its tag. A connector written smaller than that tag is the plug of the
+/// connection beside it, one as large has a tag of its own.
+fn parts_of_boxes(page: &Page, sheet: &Sheet, d: &Drawing, groups: &[usize], out: &mut BTreeMap<usize, Tagged>, in_plug: &mut BTreeMap<usize, String>) {
+    if sheet.unsigned {
+        return;
+    }
+    let high = |r: Rect| r[3] - r[1];
+    for b in device_boxes(page, &sheet.blocks) {
+        let Some(tag) = sheet.tag(b.frame, false).filter(|t| t.block.is_some_and(|o| o.0 == b.tag)) else { continue };
+        for &g in groups.iter().filter(|g| within(d.groups[**g].frame, b.frame, 0.3)) {
+            if in_plug.contains_key(&g) {
+                continue;
+            }
+            let plug = out.get(&g).filter(|t| is_connector(&t.tag)).and_then(|t| Some((t.block?.0, t.tag.rsplit_once('-')?.1.to_string()))).filter(|p| holds(b.frame, middle(p.0), 0.0));
+            if plug.as_ref().is_some_and(|p| high(p.0) > 0.9 * high(b.tag)) {
+                continue;
+            }
+            out.insert(g, tag.clone());
+            in_plug.insert(g, plug.map_or(String::new(), |p| p.1));
+        }
+    }
+}
+
 /// The pins drawn as symbols of their own in the box of a plug get the tag of the device around it. With the tag of
 /// another device nearer to the plug, the device is not clear.
 fn plug_pins(sheet: &Sheet, d: &Drawing, groups: &[usize], plugs: &[PlugBox], out: &mut BTreeMap<usize, Tagged>) -> BTreeMap<usize, String> {
@@ -712,7 +927,7 @@ fn plug_pins(sheet: &Sheet, d: &Drawing, groups: &[usize], plugs: &[PlugBox], ou
         let (Some(plug), None) = (inside.next(), inside.next()) else { continue };
         let mut around: Vec<Rect> = d.groups.iter().enumerate().filter(|(k, o)| *k != g && within(plug.frame, o.frame, 1.0)).map(|o| o.1.frame).collect();
         around.sort_by(|a, b| area(*a).total_cmp(&area(*b)));
-        let device = around.into_iter().find_map(|r| sheet.tag(r).filter(|t| !is_connector(&t.tag)).map(|t| (r, t)));
+        let device = around.into_iter().find_map(|r| sheet.tag(r, false).filter(|t| !is_connector(&t.tag)).map(|t| (r, t)));
         let clear = device.filter(|(r, t)| {
             let own = t.block.map(|b| b.0).unwrap_or_default();
             let near = between(own, plug.frame);
@@ -744,7 +959,7 @@ pub fn read_marks(page: &Page, d: &Drawing) -> BTreeMap<usize, Tagged> {
     if marks.is_empty() {
         return out;
     }
-    let (blocks, function) = (blocks(page), of_sheet(page, '='));
+    let (blocks, function) = (blocks(page, Style::Signed), of_sheet(page, '='));
     for &(g, p) in &marks {
         let above: Vec<&Block> = blocks.iter().filter(|b| b.frame[3] <= p[1]).collect();
         let row = above.iter().map(|b| b.frame[3]).fold(f64::MIN, f64::max);
@@ -781,3 +996,6 @@ pub fn read_marks(page: &Page, d: &Drawing) -> BTreeMap<usize, Tagged> {
 pub fn is_place(s: &str) -> bool {
     signed(s, '+')
 }
+
+#[cfg(test)]
+mod tests;

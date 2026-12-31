@@ -2,6 +2,7 @@
 
 use crate::content::{apply, Matrix, Reader, Shared};
 use crate::font::utf16;
+use crate::notes::Drawn;
 use crate::page::{bounds, round_to, Attachment, Bookmark, Document, Link, Note, NoteKind, Page, Point};
 use openecraft_i18n::tr;
 use openecraft_scan::pdf::{Dict, File, Obj};
@@ -193,6 +194,17 @@ impl Reading<'_> {
         }
     }
 
+    /// The texts AutoCAD notes over letters drawn as lines.
+    fn drawn(&self, n: &Node, base: &Matrix) -> Vec<Drawn> {
+        let Obj::Array(list) = self.file.key(&n.dict, "Annots") else { return Vec::new() };
+        let dicts = list.iter().filter_map(|a| self.file.get(a).dict()).filter(|d| text(self.file.key(d, "T")) == crate::notes::TITLE);
+        dicts.filter_map(|d| {
+            let Obj::Array(r) = self.file.key(d, "Rect") else { return None };
+            let [x0, y0, x1, y1] = r.iter().filter_map(|v| self.file.get(v).num()).collect::<Vec<_>>()[..] else { return None };
+            Some(Drawn { text: text(self.file.key(d, "Contents")), bounds: bounds([apply(base, x0, y0), apply(base, x1, y1)])? })
+        }).collect()
+    }
+
     fn links(&self, n: &Node, base: &Matrix, named: &HashMap<Vec<u8>, Obj>) -> Vec<Link> {
         let Obj::Array(list) = self.file.key(&n.dict, "Annots") else { return Vec::new() };
         let mut out = Vec::new();
@@ -300,7 +312,14 @@ pub fn read(bytes: &[u8]) -> Result<Document, String> {
             }
         }
         let page = Page { width: round_to(*w, 4), height: round_to(*h, 4), label, links: r.links(n, base, &named), ..Page::default() };
-        let (page, notes) = Reader::read(&mut shared, page, &content, &n.resources, *base);
+        let (mut page, notes) = Reader::read(&mut shared, page, &content, &n.resources, *base);
+        crate::notes::letters(&mut page, &r.drawn(n, base));
+        crate::symbols::join_fills(&mut page);
+        crate::strokes::tidy(&mut page);
+        crate::symbols::join_nodes(&mut page);
+        crate::strokes::square_up(&mut page);
+        crate::symbols::join_arrows(&mut page);
+        crate::symbols::join_boxes(&mut page);
         doc.pages.push(page);
         doc.notes.extend(notes.into_iter().map(|n| Note { page: Some(k), ..n }));
     }

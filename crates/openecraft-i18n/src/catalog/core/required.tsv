@@ -2414,6 +2414,7 @@ Pick-up power	Anzugsleistung	Puissance d'appel	Potencia de atracción
 Pick-up time	Anzugszeit	Temps de fermeture	Tiempo de conexión
 Pictures cannot be unpacked	Bilder lassen sich nicht entpacken	Des images ne peuvent pas être décompressées	No se pueden descomprimir imágenes
 Pictures outside the visible area are left out	Bilder außerhalb des sichtbaren Bereichs entfallen	Les images hors de la zone visible sont omises	Las imágenes fuera de la zona visible se omiten
+Pieces of lines in a row may be a dashed conductor; they are not connected	Linienstücke in einer Reihe können eine gestrichelte Leitung sein; sie sind nicht verbunden	Des morceaux de lignes alignés peuvent être un conducteur en tirets ; ils ne sont pas reliés	Varios trozos de línea en fila pueden ser un conductor a trazos; no están conectados
 Pilot lamp PL (JIS)	Meldeleuchte PL (JIS)	Voyant PL (JIS)	Piloto luminoso PL (JIS)
 Pilot light (NFPA)	Meldeleuchte (NFPA)	Voyant (NFPA)	Piloto luminoso (NFPA)
 Pilot line	Steuerleitung	Conduite de pilotage	Línea de pilotaje
@@ -4592,6 +4593,7 @@ not reached	nicht erreicht	non atteint	no alcanzado
 not routed: {}	nicht verlegt: {}	non routé : {}	no tendido: {}
 number of a column that cannot be read, the usual one taken	nicht lesbare Spaltennummer, die übliche genommen	numéro de colonne illisible, le numéro habituel est retenu	número de columna no legible, tomado el habitual
 number of a connection that its conductor has another one for	Verbindungsnummer, zu der ihre Ader eine andere hat	numéro d'une connexion dont le conducteur en a un autre	número de una conexión cuyo conductor tiene otro
+number of a terminal at several places in different nets, left out	Klemmennummer an mehreren Stellen in verschiedenen Netzen, weggelassen	numéro d'une borne à plusieurs endroits dans des réseaux différents, omis	número de un borne en varios lugares de redes distintas, omitido
 number of conductors not stated	Anzahl der Leiter nicht angegeben	nombre de conducteurs non indiqué	número de conductores no indicado
 object behind the end of the file, which was not saved whole	Objekt hinter dem Ende der Datei, die nicht vollständig gespeichert wurde	objet au-delà de la fin du fichier, qui n'a pas été enregistré en entier	objeto tras el final del archivo, que no se guardó completo
 object of a drawing that cannot be shown	Zeichnungsobjekt, das nicht dargestellt werden kann	objet d'un dessin qui ne peut pas être affiché	objeto de un dibujo que no se puede mostrar
@@ -4921,6 +4923,7 @@ wire that goes on on another sheet without a proved other end, not connected	Lei
 wire that goes on on another sheet, drawn only	Leitung, die auf einem anderen Blatt weitergeht, nur gezeichnet	fil se poursuivant sur une autre feuille, seulement dessiné	hilo que sigue en otra hoja, solo dibujado
 wire with several texts that may be its number, left without one	Leitung mit mehreren Texten, die ihre Nummer sein können, ohne Nummer gelassen	fil avec plusieurs textes pouvant être son numéro, laissé sans numéro	hilo con varios textos que pueden ser su número, dejado sin número
 wire {} on page {}	Leitung {} auf Seite {}	fil {} sur la page {}	hilo {} en la página {}
+wires drawn only, as their page shows no circuit, by page	Leitungen, nur gezeichnet, da ihre Seite keinen Stromlaufplan zeigt, je Seite	fils seulement dessinés, car leur page ne montre aucun circuit, par page	hilos solo dibujados, ya que su página no muestra ningún circuito, por página
 wires of several nets drawn as one: their connections are those of the list	Leitungen mehrerer Netze als eine gezeichnet: Ihre Verbindungen sind die der Liste	fils de plusieurs réseaux dessinés comme un seul : leurs connexions sont celles de la liste	hilos de varias redes dibujados como uno: sus conexiones son las de la lista
 working	Arbeit	travail	trabajo
 yellow	gelb	jaune	amarillo

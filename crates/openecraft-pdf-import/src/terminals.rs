@@ -1,13 +1,15 @@
 //! Tells terminals, whose connections are all one potential, and the connections of overviews that show
 //! devices without conductors.
 
-use crate::page::{dist, Page, Point, Segment};
+use crate::page::{dist, union, Page, Point, Segment};
 use crate::symbols::{Group, Pin};
 use crate::tags::is_connector;
 use crate::wires::Union;
 
 /// Largest radius of a terminal, and how exact its parts are.
 const RADIUS: f64 = 1.0;
+/// Half the side of a terminal drawn as a square.
+const SQUARE: f64 = 1.5;
 const EDGE: f64 = 0.1;
 const AXIS: f64 = 0.01;
 const RING: f64 = 0.05;
@@ -20,6 +22,8 @@ const MARK_TOUCH: f64 = 0.15;
 const MARKS: usize = 2;
 
 type Line = (Point, Point);
+/// Its middle and radius.
+type Circle = (Point, f64);
 
 /// A circle made of arcs or curves whose ends are all as far from their middle.
 fn ring(segments: &[Segment]) -> Option<(Point, f64)> {
@@ -27,10 +31,23 @@ fn ring(segments: &[Segment]) -> Option<(Point, f64)> {
         return None;
     }
     let ends: Vec<Point> = segments.iter().filter_map(Segment::ends).flat_map(|(a, b)| [a, b]).collect();
-    let n = ends.len() as f64;
-    let c = [ends.iter().map(|p| p[0]).sum::<f64>() / n, ends.iter().map(|p| p[1]).sum::<f64>() / n];
-    let r = ends.iter().map(|p| dist(*p, c)).sum::<f64>() / n;
+    // The ends may lie on one side of the circle.
+    let b = segments.iter().map(Segment::bounds).reduce(union)?;
+    let c = [(b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0];
+    let r = ends.iter().map(|p| dist(*p, c)).sum::<f64>() / ends.len() as f64;
     (r > 0.0 && ends.iter().all(|p| (dist(*p, c) - r).abs() <= RING)).then_some((c, r))
+}
+
+/// The middle and half the side of a small square; conductors end in the middle of its sides.
+fn square(segments: &[Segment]) -> Option<Circle> {
+    let b = segments.iter().map(Segment::bounds).reduce(union)?;
+    let (w, h) = (b[2] - b[0], b[3] - b[1]);
+    let sides = match segments {
+        [Segment::Rect(..)] => true,
+        [a, .., d] => segments.len() == 4 && segments.iter().all(|s| matches!(s, Segment::Line(a, b) if axis(&(*a, *b)).is_some() && dist(*a, *b) > EDGE)) && a.ends()?.0 == d.ends()?.1,
+        _ => false,
+    };
+    (sides && w > 0.0 && w <= 2.0 * SQUARE && (w - h).abs() <= EDGE).then_some(([(b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0], w / 2.0))
 }
 
 /// The axis along which a line runs: 0 level, 1 upright.
@@ -48,12 +65,33 @@ fn covered(l: &Line, by: &Line) -> bool {
 /// their edges, all of it joined, with the connections at the circles or the lines. With two
 /// connections it may be where a device is connected; then only a tag of a terminal or plug says so.
 pub fn is_terminal(page: &Page, g: &Group, tag: &str) -> bool {
-    if g.pins.len() < 2 || g.pins.len() == 2 && !is_connector(tag) {
-        return false;
-    }
+    let boxed = || g.paths.iter().any(|i| square(&page.paths[*i].segments).is_some());
+    g.pins.len() >= 2 && (is_connector(tag) || g.pins.len() > 2 && !boxed()) && is_circle(page, g)
+}
+
+/// It is drawn as a terminal, which a connection of a device may be too.
+pub fn is_circle(page: &Page, g: &Group) -> bool {
+    circle(page, g).is_some()
+}
+
+/// The middle of the circles of a terminal.
+pub fn circle(page: &Page, g: &Group) -> Option<Point> {
+    let (circles, free) = parts(page, g)?;
+    // At the end of a line or a little before it in its line.
+    let at_line = |p: Point| free.iter().any(|&(e, o)| {
+        let k = usize::from((e[0] - o[0]).abs() <= AXIS);
+        dist(p, e) <= EDGE || (p[1 - k] - e[1 - k]).abs() <= AXIS * 10.0 && (0.0..=BEFORE).contains(&((p[k] - o[k]).abs() - (e[k] - o[k]).abs()))
+    });
+    let n = circles.len() as f64;
+    let middle = [circles.iter().map(|c| c.0[0]).sum::<f64>() / n, circles.iter().map(|c| c.0[1]).sum::<f64>() / n];
+    g.pins.iter().all(|p| circles.iter().any(|(c, r)| (dist(p.at, *c) - r).abs() <= EDGE || dist(p.at, *c) <= MIDDLE) || at_line(p.at)).then_some(middle)
+}
+
+/// The circles of a terminal and its lines, their free ends first.
+fn parts(page: &Page, g: &Group) -> Option<(Vec<Circle>, Vec<Line>)> {
     let (mut circles, mut lines) = (Vec::new(), Vec::new());
     for p in g.paths.iter().map(|i| &page.paths[*i]) {
-        if let Some(r) = ring(&p.segments) {
+        if let Some(r) = ring(&p.segments).or_else(|| square(&p.segments)) {
             circles.push(r);
             continue;
         }
@@ -61,14 +99,17 @@ pub fn is_terminal(page: &Page, g: &Group, tag: &str) -> bool {
             match s {
                 Segment::Circle { c, r } => circles.push((*c, *r)),
                 Segment::Line(a, b) if axis(&(*a, *b)).is_some() => lines.push((*a, *b)),
-                _ => return false,
+                _ => return None,
             }
         }
     }
-    let Some(first) = circles.first().map(|c| c.1).filter(|r| *r <= RADIUS) else { return false };
+    let first = circles.first().map(|c| c.1).filter(|r| *r <= SQUARE)?;
+    if first > RADIUS && g.paths.iter().all(|i| square(&page.paths[*i].segments).is_none()) {
+        return None;
+    }
     let extent = circles.iter().fold((first, first), |e, c| (e.0.min(c.1), e.1.max(c.1)));
     if extent.1 - extent.0 > RING {
-        return false;
+        return None;
     }
     let lines: Vec<Line> = lines.iter().filter(|l| !lines.iter().any(|m| covered(l, m))).copied().collect();
     let edge = |p: Point| circles.iter().position(|(c, r)| (dist(p, *c) - r).abs() <= EDGE);
@@ -79,18 +120,13 @@ pub fn is_terminal(page: &Page, g: &Group, tag: &str) -> bool {
             (Some(i), Some(j)) => same.join(i, j),
             (Some(_), None) => free.push((b, a)),
             (None, Some(_)) => free.push((a, b)),
-            (None, None) => return false,
+            (None, None) => return None,
         }
     }
     if (1..circles.len()).any(|i| same.find(i) != same.find(0)) {
-        return false;
+        return None;
     }
-    // At the end of a line or a little before it in its line.
-    let at_line = |p: Point| free.iter().any(|&(e, o)| {
-        let k = usize::from((e[0] - o[0]).abs() <= AXIS);
-        dist(p, e) <= EDGE || (p[1 - k] - e[1 - k]).abs() <= AXIS * 10.0 && (0.0..=BEFORE).contains(&((p[k] - o[k]).abs() - (e[k] - o[k]).abs()))
-    });
-    g.pins.iter().all(|p| edge(p.at).is_some() || circles.iter().any(|(c, _)| dist(p.at, *c) <= MIDDLE) || at_line(p.at))
+    Some((circles, free))
 }
 
 /// The connections of a sheet without conductors, as overviews of cards show them: each a symbol with

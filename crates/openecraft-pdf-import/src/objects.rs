@@ -13,9 +13,14 @@ enum Place {
     Packed(u32),
 }
 
+/// A reader from a place on; one behind the end of the file reads nothing.
+fn reader(s: &[u8], at: usize) -> Lexer<'_> {
+    Lexer::new(s, at.min(s.len()))
+}
+
 /// `n g obj` at a place: the object's number and where its definition goes on.
 fn head(s: &[u8], at: usize) -> Option<(u32, usize)> {
-    let mut lx = Lexer::new(s, at);
+    let mut lx = reader(s, at);
     lx.skip();
     let n = std::str::from_utf8(lx.word()).ok()?.parse().ok()?;
     lx.skip();
@@ -30,9 +35,9 @@ fn number(d: &Dict, k: &str) -> Option<usize> {
 
 /// One table, or stream of the same meaning, and the dictionary with it.
 fn section(s: &[u8], at: usize, places: &mut HashMap<u32, Place>) -> Option<Dict> {
-    let mut lx = Lexer::new(s, at);
+    let mut lx = reader(s, at);
     lx.skip();
-    if !s[lx.at..].starts_with(b"xref") {
+    if !s.get(lx.at..).is_some_and(|r| r.starts_with(b"xref")) {
         let (n, start) = head(s, at)?;
         let (o, _) = object_after(s, start, &|_| None)?;
         let d = o.dict()?.clone();
@@ -47,9 +52,9 @@ fn section(s: &[u8], at: usize, places: &mut HashMap<u32, Place>) -> Option<Dict
             _ => vec![0, number(&d, "Size")?],
         };
         let value = |b: &[u8]| b.iter().fold(0usize, |v, b| v << 8 | usize::from(*b));
-        let mut rows = data.chunks_exact((a + b + c).max(1));
+        let mut rows = data.chunks_exact(a.saturating_add(b).saturating_add(c).max(1));
         for part in index.chunks_exact(2) {
-            for n in part[0]..part[0] + part[1] {
+            for n in part[0]..part[0].saturating_add(part[1]) {
                 let Some(row) = rows.next() else { break };
                 let place = match if a == 0 { 1 } else { value(&row[..a]) } {
                     0 => Place::Free,
@@ -100,7 +105,7 @@ fn by_table(s: &[u8]) -> Option<(File, Dict)> {
         if at >= s.len() || !seen.insert(at) {
             continue;
         }
-        let d = section(s, at, &mut places).or_else(|| section(s, at + shift, &mut places))?;
+        let d = section(s, at, &mut places).or_else(|| section(s, at.saturating_add(shift), &mut places))?;
         open.extend(number(&d, "Prev"));
         open.extend(number(&d, "XRefStm"));
         trailer.get_or_insert(d);
@@ -109,7 +114,7 @@ fn by_table(s: &[u8]) -> Option<(File, Dict)> {
     if trailer.contains_key("Encrypt") {
         return Some((File::default(), trailer));
     }
-    let start = |n: u32, at: usize| [at, at + shift].into_iter().find_map(|at| head(s, at).filter(|h| h.0 == n)).map(|h| h.1);
+    let start = |n: u32, at: usize| [at, at.saturating_add(shift)].into_iter().find_map(|at| head(s, at).filter(|h| h.0 == n)).map(|h| h.1);
     let length = |n: u32| match places.get(&n) {
         Some(Place::At(at)) => start(n, *at).and_then(|k| Lexer::new(s, k).obj(0)).and_then(|o| o.num()),
         _ => None,
@@ -181,3 +186,6 @@ pub fn read(s: &[u8]) -> Result<(File, Dict), String> {
     }
     Err(tr("The PDF file has no pages").to_string())
 }
+
+#[cfg(test)]
+mod tests;

@@ -1,5 +1,6 @@
 use crate::*;
 use openecraft_core::netlist::Netlist;
+use openecraft_core::symbols::ContactKind;
 use openecraft_import::model::Function;
 
 const MM: f64 = 72.0 / 25.4;
@@ -31,6 +32,81 @@ impl Sheet {
         self.rect((x - 5.0, y - 2.5), (10.0, 5.0)).line((x, y - 5.0), (x, y - 2.5)).line((x, y + 2.5), (x, y + 5.0));
         self.text((x - 14.0, y + 1.0), tag).text((x + 1.0, y - 3.2), names[0]).text((x + 1.0, y + 4.8), names[1])
     }
+}
+
+/// What a printer driver writes: each line a path of its own, conductors right after the symbols they lead to.
+impl Sheet {
+    fn sides(&mut self, a: (f64, f64), size: (f64, f64)) -> &mut Self {
+        let b = (a.0 + size.0, a.1 + size.1);
+        self.line(a, (b.0, a.1)).line((b.0, a.1), b).line(b, (a.0, b.1)).line((a.0, b.1), a)
+    }
+
+    fn circle(&mut self, c: (f64, f64), r: f64, paint: &str) -> &mut Self {
+        let k = 0.5523 * r;
+        let p = |x: f64, y: f64| format!("{:.4} {:.4} ", (c.0 + x) * MM, (HEIGHT - c.1 - y) * MM);
+        self.0 += &format!("{}m ", p(r, 0.0));
+        for [a, b, e] in [[(r, k), (k, r), (0.0, r)], [(-k, r), (-r, k), (-r, 0.0)], [(-r, -k), (-k, -r), (0.0, -r)], [(k, -r), (r, -k), (r, 0.0)]] {
+            self.0 += &format!("{}{}{}c ", p(a.0, a.1), p(b.0, b.1), p(e.0, e.1));
+        }
+        self.0 += paint;
+        self.0.push('\n');
+        self
+    }
+
+    fn dot(&mut self, c: (f64, f64)) -> &mut Self {
+        self.circle(c, 0.7, "f").circle(c, 0.7, "S")
+    }
+
+    /// An arrow to the right at the end of a conductor, with its name and reference.
+    fn goes_on(&mut self, tip: (f64, f64), name: &str, to: &str) -> &mut Self {
+        let left = tip.0 < 100.0;
+        self.line(tip, (tip.0 - 1.6, tip.1 - 0.9)).line(tip, (tip.0 - 1.6, tip.1 + 0.9));
+        self.text((if left { tip.0 + 1.0 } else { tip.0 - 6.0 }, tip.1 - 0.6), name).text((if left { tip.0 - 11.0 } else { tip.0 + 2.0 }, tip.1 + 0.8), to)
+    }
+
+    /// The conductors to a coil at `y` from above and on to the rail below it.
+    fn coil(&mut self, x: f64, y: f64, tag: &str, from: f64) -> &mut Self {
+        self.sides((x - 5.0, y - 2.5), (10.0, 5.0)).line((x, y - 5.0), (x, y - 2.5)).line((x, y + 2.5), (x, y + 5.0));
+        self.line((x, from), (x, y - 5.0)).line((x, y + 5.0), (x, RAIL)).dot((x, RAIL));
+        self.text((x - 18.0, y + 1.0), tag).text((x + 0.5, y - 3.2), "A1").text((x + 0.5, y + 4.8), "A2")
+    }
+
+    /// A number at one place of the title block, the numbers of the columns and the letters of the rows.
+    fn numbered(&mut self, sheet: usize) -> &mut Self {
+        self.text((380.0, 280.0), &sheet.to_string()).text((400.0, 280.0), "3");
+        for k in 0..10 {
+            self.text((20.0 + 42.0 * f64::from(k), 18.0), &k.to_string());
+        }
+        for (k, c) in ('A'..='H').enumerate() {
+            self.text((7.0, 41.0 + 30.0 * k as f64), &c.to_string());
+        }
+        self
+    }
+}
+
+const RAIL: f64 = 160.0;
+
+/// Two sheets joined by three signals. `back`: the sheet to which the second one refers.
+fn printed(back: usize) -> [Sheet; 2] {
+    let (mut a, mut b) = (Sheet::default(), Sheet::default());
+    a.numbered(1);
+    a.sides((79.0, 52.5), (2.0, 5.0)).line((80.0, 50.0), (80.0, 60.0)).line((80.0, 40.0), (80.0, 50.0)).line((80.0, 60.0), (80.0, 83.3)).dot((80.0, 40.0));
+    a.text((66.0, 56.0), "1F1/B").text((80.5, 51.8), "1").text((80.5, 60.5), "2");
+    a.circle((80.0, 85.0), 0.5, "S").line((80.0, 83.3), (80.0, 84.5)).line((80.0, 85.5), (80.0, 86.7));
+    a.text((70.0, 86.0), "XM1").text((81.0, 84.0), "7");
+    a.coil(80.0, 120.0, "1K1/D", 86.7);
+    a.line((140.0, 60.0), (140.0, 61.8)).line((140.0, 65.3), (140.0, 67.1)).line((140.0, 65.3), (137.6, 61.2)).line((140.0, 40.0), (140.0, 60.0)).line((140.0, 67.1), (140.0, 70.0)).dot((140.0, 40.0));
+    a.text((122.0, 65.0), "1S3/B").text((140.5, 60.5), "13").text((140.5, 69.0), "14");
+    a.coil(200.0, 120.0, "1K4/D", 40.0).dot((200.0, 40.0)).coil(240.0, 120.0, "1K5/D", 40.0).dot((240.0, 40.0));
+    a.line((80.0, 40.0), (395.0, 40.0)).line((140.0, 70.0), (395.0, 70.0)).line((80.0, RAIL), (395.0, RAIL));
+    b.numbered(2);
+    b.coil(50.0, 120.0, "2K0/D", 40.0).dot((50.0, 40.0)).coil(80.0, 120.0, "2K1/D", 40.0).coil(140.0, 120.0, "2K3/D", 70.0);
+    b.line((25.0, 40.0), (80.0, 40.0)).line((25.0, 70.0), (140.0, 70.0)).line((25.0, RAIL), (140.0, RAIL));
+    for (y, name, row) in [(40.0, "+24", 'A'), (70.0, "S1", 'B'), (RAIL, "0V", 'E')] {
+        a.goes_on((395.0, y), name, &format!("2.0/{row}"));
+        b.goes_on((25.0, y), name, &format!("{back}.9/{row}"));
+    }
+    [a, b]
 }
 
 /// A PDF file of these pages, with an attached file.
@@ -115,12 +191,49 @@ fn a_printed_circuit_is_one_again() {
     let mut tags: Vec<&str> = page.placements.iter().map(|p| p.tag.as_str()).collect();
     tags.sort();
     assert_eq!(tags, ["-F1", "-F2", "-F3", "-H1", "-K1", "-K2"]);
-    // Six devices of one look have one symbol.
-    assert_eq!(src.definitions.len(), 1);
+    // Six devices of one look have one symbol for each kind.
+    assert_eq!(src.definitions.values().map(|d| d.function).collect::<Vec<_>>(), [Function::Main, Function::Coil]);
     assert_eq!(nets(&src), [vec!["-F1:1", "-F2:1", "-F3:1"], vec!["-F1:2", "-K1:A1"], vec!["-F2:2", "-K2:A1"], vec!["-F3:2", "-H1:A1"], vec!["-H1:A2", "-K1:A2", "-K2:A2"]]);
     // What became a wire or symbol is not drawn a second time.
     assert_eq!(page.shapes.len(), COLUMNS as usize);
     assert!(page.texts.iter().any(|t| t.text == "-F1"));
+}
+
+#[test]
+fn a_contact_belongs_to_the_coil_of_its_tag() {
+    let contact = |tag: &str| {
+        let mut s = circuit();
+        s.line((230.0, 60.0), (230.0, 61.8)).line((230.0, 65.3), (230.0, 67.1)).line((230.0, 65.3), (227.6, 61.2)).line((200.0, 40.0), (230.0, 40.0)).line((230.0, 40.0), (230.0, 60.0)).line((230.0, 67.1), (230.0, 160.0)).line((200.0, 160.0), (230.0, 160.0));
+        s.text((214.0, 65.0), tag).text((230.5, 60.5), "13").text((230.5, 69.0), "14");
+        let src = read(&file(&[s], None), "").unwrap();
+        let p = src.pages[0].placements.iter().find(|p| p.at.0 > 220.0).unwrap();
+        (p.tag.clone(), src.definitions[&p.definition].function)
+    };
+    assert_eq!(contact("-K1"), ("-K1".into(), Function::Contact(ContactKind::No)));
+    assert_eq!(contact("-S1"), ("-S1".into(), Function::Main));
+}
+
+#[test]
+fn what_is_drawn_in_the_box_of_a_device_is_a_part_of_it() {
+    let mut s = circuit();
+    s.sides((220.0, 90.0), (60.0, 30.0)).text((214.0, 93.0), "-T1");
+    for (x, name) in [(235.0, "L1"), (255.0, "N")] {
+        s.line((x, 40.0), (x, 90.0)).line((x, 90.0), (x, 94.3)).circle((x, 95.0), 0.7, "S").text((x + 1.5, 95.8), name);
+    }
+    s.line((200.0, 40.0), (255.0, 40.0));
+    let src = read(&file(&[s], None), "").unwrap();
+    let net = nets(&src).into_iter().find(|n| n.contains(&"-T1:L1".to_string())).unwrap();
+    assert_eq!(net, ["-F1:1", "-F2:1", "-F3:1", "-T1:L1", "-T1:N"]);
+}
+
+#[test]
+fn references_alone_show_a_circuit() {
+    let mut s = sheet(false);
+    s.numbered(1);
+    assert!(read(&file(&[s], None), "").unwrap().pages[0].wires.is_empty());
+    let mut s = sheet(false);
+    s.numbered(1).line((200.0, 40.0), (395.0, 40.0)).line((200.0, 160.0), (395.0, 160.0)).goes_on((395.0, 40.0), "+24", "2.0/A").goes_on((395.0, 160.0), "0V", "2.0/E");
+    assert!(!read(&file(&[s], None), "").unwrap().pages[0].wires.is_empty());
 }
 
 #[test]
@@ -143,6 +256,24 @@ fn a_page_without_a_circuit_is_a_drawing() {
     let page = &src.pages[0];
     assert!(page.wires.is_empty() && page.placements.is_empty(), "{} wires", page.wires.len());
     assert_eq!((page.shapes.len(), page.texts.len()), (11, 8));
+}
+
+#[test]
+fn the_wires_of_pages_without_a_circuit_are_counted_by_page() {
+    // Lines of the width of conductors that meet, but neither cross nor lead to another sheet.
+    let mut s = Sheet::default();
+    s.line((20.0, 20.0), (200.0, 20.0)).line((60.0, 20.0), (60.0, 80.0)).line((120.0, 20.0), (120.0, 80.0));
+    s.rect((55.0, 80.0), (10.0, 5.0)).rect((115.0, 80.0), (10.0, 5.0));
+    let mut other = Sheet::default();
+    other.text((20.0, 20.0), "Contents");
+    let doc = document::read(&file(&[circuit(), s, other], None)).unwrap();
+    let mut drawings: Vec<_> = doc.pages.iter().map(|p| Some(symbols::recognise(p))).collect();
+    let found = drawings[1].as_ref().unwrap().wiring.nets.iter().filter(|n| n.real).map(|n| n.wires.len()).sum::<usize>();
+    assert!(found > 0);
+    assert_eq!(kinds::decide(&doc, &mut drawings)[1], kinds::Kind::Other);
+    let src = source::source(&doc, "");
+    let told: Vec<_> = src.losses.iter().filter(|l| l.text.starts_with("wires drawn only")).map(|l| (l.text.as_str(), l.count)).collect();
+    assert_eq!(told, [(format!("wires drawn only, as their page shows no circuit, by page: 2 ({found})").as_str(), found)]);
 }
 
 #[test]
@@ -176,5 +307,26 @@ fn no_file_makes_it_fail() {
         let _ = read(&changed, "");
     }
     assert_eq!(read(&good, "").unwrap().pages[0].placements.iter().filter(|p| p.definition != "pdf.interruption").count(), 6);
-    assert!(read(&good, "").unwrap().definitions.values().all(|d| d.function == Function::Main));
+    assert!(read(&good, "").unwrap().definitions.values().all(|d| matches!(d.function, Function::Main | Function::Coil)));
+}
+
+#[test]
+fn a_circuit_from_a_printer_is_one_again() {
+    let src = read(&file(&printed(1), None), "").unwrap();
+    let terminal = src.pages[0].placements.iter().find(|p| p.tag == "XM1").unwrap();
+    assert_eq!(terminal.label, "7");
+    let devices: Vec<Vec<String>> = nets(&src).into_iter().map(|n| n.into_iter().filter(|p| p != ":").collect()).collect();
+    // The fuse and the contact do not connect their ends, the terminal does.
+    assert_eq!(devices, [
+        vec!["1F1/B:1", "1K4/D:A1", "1K5/D:A1", "1S3/B:13", "2K0/D:A1", "2K1/D:A1"],
+        vec!["1F1/B:2", "1K1/D:A1", "XM1:", "XM1:"],
+        vec!["1K1/D:A2", "1K4/D:A2", "1K5/D:A2", "2K0/D:A2", "2K1/D:A2", "2K3/D:A2"],
+        vec!["1S3/B:14", "2K3/D:A1"],
+    ]);
+}
+
+#[test]
+fn sheets_are_joined_only_by_references_that_agree() {
+    let named = |back| read(&file(&printed(back), None), "").unwrap().pages.iter().flat_map(|p| &p.placements).filter(|p| p.definition == "pdf.interruption" && !p.label.is_empty()).count();
+    assert_eq!((named(1), named(5)), (6, 0));
 }
