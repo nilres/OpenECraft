@@ -106,11 +106,14 @@ fn two_faces_exchange_what_is_on_them_and_what_does_not_fit_is_listed() {
     prj.layout.enclosures[0].items.push(PanelItem { face: small, anchor: Anchor { x: Align::End(10.0), y: Align::Free }, ..item(14, ItemKind::Accessory, [130.0, 50.0, 60.0, 60.0, 30.0]) });
     let bar = CopperBar { id: 21, enclosure: "+C1".into(), place: Some(BarPlace { at: [100.0, 600.0, 20.0], ..Default::default() }), ..Default::default() };
     prj.layout.manufacturing.bars.push(bar);
+    let dimension = |id, face| crate::panel::LayoutDimension { id, face, kind: crate::model::DimKind::Horizontal, a: Default::default(), b: Default::default(), offset: 10.0 };
+    prj.layout.enclosures[0].face_dimensions = vec![dimension(31, Face::Plate), dimension(32, small), dimension(33, Face::Door)];
     let before = prj.clone();
     let done = exchange(&mut prj, 0, Face::Plate, small, false).unwrap();
     assert_eq!((done.moved.clone(), done.bars.clone()), (vec![11, 12, 14], vec![21]));
     assert_eq!((on(&prj, 11), on(&prj, 12), on(&prj, 13), on(&prj, 14)), (small, small, Face::Door, Face::Plate));
     assert_eq!(prj.layout.manufacturing.bars[0].place.as_ref().unwrap().face, small);
+    assert_eq!(prj.layout.enclosures[0].face_dimensions.iter().map(|d| d.face).collect::<Vec<_>>(), [small, Face::Plate, Face::Door]);
     // The rail still carries its device, and the places are those from before.
     let e = &prj.layout.enclosures[0];
     assert_eq!(mounted_items(e, &[11]), vec![11, 12]);
@@ -124,6 +127,7 @@ fn two_faces_exchange_what_is_on_them_and_what_does_not_fit_is_listed() {
     exchange(&mut prj, 0, small, Face::Plate, false).unwrap();
     assert_eq!(prj.layout.enclosures[0].items.iter().map(|i| (i.id, i.face, i.x, i.y, i.mounted_on)).collect::<Vec<_>>(), before.layout.enclosures[0].items.iter().map(|i| (i.id, i.face, i.x, i.y, i.mounted_on)).collect::<Vec<_>>());
     assert_eq!(prj.layout.manufacturing, before.layout.manufacturing);
+    assert_eq!(prj.layout.enclosures[0].face_dimensions, before.layout.enclosures[0].face_dimensions);
 }
 
 #[test]

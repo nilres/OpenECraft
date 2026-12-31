@@ -982,6 +982,8 @@ In engineering	V projektování
 In production	Ve výrobě
 In the ceiling, along the walls	Ve stropě, podél stěn
 In the floor, along the walls	V podlaze, podél stěn
+Inches, decimal	Palce, desetinné
+Inches, fractions	Palce, zlomky
 Incoming supply	Napájecí přívod
 Indicator lamp	Signálka
 Indicator lamp HL (GB)	Signálka HL (GB)
@@ -1085,6 +1087,7 @@ Kilovolt-ampere	Kilovoltampér
 Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatthodina
 Kitchen	Kuchyně
+L = {}	L = {}
 LED	LED
 Label schemes of the mounting layouts	Schémata popisků montážních plánů
 Labeling file of a scheme (text or XML)	Soubor popisků schématu (text nebo XML)
@@ -1247,6 +1250,7 @@ Meters, current transformers and drives in the main circuit	Měřicí přístroj
 Metric horsepower	Koňská síla (metrická)
 Milliampere	Miliampér
 Millibar	Milibar
+Millimetres	Milimetry
 Millisecond	Milisekunda
 Millivolt	Milivolt
 Minimum	Minimum
@@ -2618,6 +2622,7 @@ Twin ferrules	Dvojité dutinky
 Two columns of the scheme have the heading {}	Dva sloupce schématu mají nadpis {}
 Two connection points are named {}.	Dva přípojné body se jmenují {}.
 Two connection symbols on page {} lie on the same point	Dva symboly spojení na straně {} leží v tomtéž bodě
+Two devices of this run would get the tag {}	Dva přístroje tohoto číslování by dostaly označení {}
 Two pages would get the same name	Dvě stránky by dostaly stejný název
 Two points of an escape route lie on each other	Dva body únikové cesty leží na sobě
 Two-way switch (installation)	Střídavý přepínač (instalace)
@@ -3046,6 +3051,7 @@ yellow	žlutá
 {} {}: bends closer than the bend radius ({} mm)	{} {}: ohyby těsnější než poloměr ohybu ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: průchozí body nenechávají místo pro ohyb s poloměrem {} mm. Vede se bez průchozích bodů; posuňte je dál od sebe.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: propojeno v jednopólovém schématu, ale ne ve schématu zapojení
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP tracker {}: jeho stringy se liší napětím ({} V a {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP tracker {}: stringy dodávají {} A, více než {} A, které využije (výkon je omezen)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP tracker {}: stringy dosahují zkratového proudu {} A, více než {} A, které snese

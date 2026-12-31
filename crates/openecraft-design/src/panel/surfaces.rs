@@ -133,7 +133,7 @@ fn exchangeable(e: &Enclosure, face: Face) -> Result<(), String> {
     Ok(())
 }
 
-/// Exchanges everything on two faces of an enclosure, cutouts and copper bars too; with `one_way`
+/// Exchanges everything on two faces of an enclosure, cutouts, dimensions and copper bars too; with `one_way`
 /// only what is on `a` goes to `b`. All keep their place from the left top corner. Nothing is refused
 /// for want of room: what does not fit is listed.
 pub fn exchange(prj: &mut Project, ei: usize, a: Face, b: Face, one_way: bool) -> Result<Exchanged, String> {
@@ -154,6 +154,9 @@ pub fn exchange(prj: &mut Project, ei: usize, a: Face, b: Face, one_way: bool) -
     let e = &mut prj.layout.enclosures[ei];
     for it in &mut e.items {
         it.face = to(it.face).unwrap_or(it.face);
+    }
+    for d in &mut e.face_dimensions {
+        d.face = to(d.face).unwrap_or(d.face);
     }
     for k in 0..e.items.len() {
         let it = &e.items[k];

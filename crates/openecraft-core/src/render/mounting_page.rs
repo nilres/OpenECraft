@@ -47,8 +47,10 @@ struct Sheet<'a> {
     faces: Vec<Face>,
     /// The part of a face that shows, when the page shows one face alone.
     window: Option<R>,
-    /// Sizes of the faces, mm of the enclosure.
-    sizes: Vec<(f32, f32)>,
+    /// What each view takes, mm of the enclosure from the corner of its face: the dimensions beside it as well.
+    extents: Vec<R>,
+    /// How far the dimensions reach above the faces (negative), mm of the enclosure.
+    above: f32,
     /// Between two faces, mm of the enclosure.
     gap: f32,
     /// The scale: 1 : n.
@@ -80,7 +82,7 @@ fn lay_out<'a>(prj: &'a Project, e: &Enclosure, only: Option<Face>, labels: &str
     // The face the page is set to shows alone.
     let faces: Vec<Face> = match only {
         Some(f) => vec![f],
-        None => std::iter::once(Face::Plate).chain(Face::ALL.into_iter().chain(panel::plane_faces(e)).filter(|f| *f != Face::Plate && e.items.iter().any(|i| i.face == *f))).collect(),
+        None => std::iter::once(Face::Plate).chain(Face::ALL.into_iter().chain(panel::plane_faces(e)).filter(|f| *f != Face::Plate && (e.items.iter().any(|i| i.face == *f) || e.face_dimensions.iter().any(|d| d.face == *f)))).collect(),
     };
     let scheme = label_schemes::SchemeLabels::of(prj, e, &faces, labels);
     let tags = PageTags { scheme: scheme.as_ref(), ..PageTags::page(None) };
@@ -88,12 +90,13 @@ fn lay_out<'a>(prj: &'a Project, e: &Enclosure, only: Option<Face>, labels: &str
     // A face alone shows only the part its items take ([`face_window`]): the rest of a
     // tall door would make its devices and legend plates too small to read.
     let window = only.map(|f| face_window(prj, e, f));
-    let sizes: Vec<(f32, f32)> = match window {
-        Some(w) => vec![(w.width(), w.height())],
-        None => faces.iter().map(|f| e.view_size(*f)).collect(),
+    let extents: Vec<R> = match window {
+        Some(w) => vec![R::from_points(p(0.0, 0.0), p(w.width(), w.height()))],
+        None => faces.iter().map(|f| view_extent(prj, e, *f)).collect(),
     };
-    let total_w = sizes.iter().map(|s| s.0).sum::<f32>() + gap * (faces.len() - 1) as f32;
-    let total_h = sizes.iter().map(|s| s.1).fold(0.0, f32::max);
+    let above = extents.iter().map(|r| r.min.y).fold(0.0, f32::min);
+    let total_w = extents.iter().map(R::width).sum::<f32>() + gap * (faces.len() - 1) as f32;
+    let total_h = extents.iter().map(|r| r.max.y).fold(0.0, f32::max) - above;
     // The tags that do not fit their devices are numbered and listed in a legend at the
     // right; the legend takes room from the views, which can make more tags too wide.
     // Its width does not depend on the cross references, which need the device index.
@@ -116,18 +119,18 @@ fn lay_out<'a>(prj: &'a Project, e: &Enclosure, only: Option<Face>, labels: &str
     let views_x1 = x1 - columns as f32 * column;
     let k = 1.0 / n;
     let origin = p(x0 + ((views_x1 - x0) - total_w * k) / 2.0, y0 + ((y1 - y0) - total_h * k) / 2.0);
-    Sheet { faces, window, sizes, gap, n, numbers, scheme, legend, legend_rows, columns, column, views_x1, origin }
+    Sheet { faces, window, extents, above, gap, n, numbers, scheme, legend, legend_rows, columns, column, views_x1, origin }
 }
 
 impl Sheet<'_> {
-    /// The faces with the place of their top left corner on the page.
-    fn places(&self) -> impl Iterator<Item = (Face, P, (f32, f32))> + '_ {
+    /// The faces with the place of their top left corner on the page and what their views take.
+    fn places(&self) -> impl Iterator<Item = (Face, P, R)> + '_ {
         let k = 1.0 / self.n;
         let mut x = self.origin.x;
-        self.faces.iter().zip(&self.sizes).map(move |(f, size)| {
-            let o = p(x, self.origin.y);
-            x += (size.0 + self.gap) * k;
-            (*f, o, *size)
+        self.faces.iter().zip(&self.extents).map(move |(f, extent)| {
+            let o = p(x - extent.min.x * k, self.origin.y - self.above * k);
+            x += (extent.width() + self.gap) * k;
+            (*f, o, *extent)
         })
     }
 
@@ -208,7 +211,8 @@ pub fn views(prj: &Project, page_i: usize) -> Option<(usize, Vec<FaceView>)> {
     let e = &prj.layout.enclosures[ei];
     let s = lay_out(prj, e, page.mounting_face, &page.label_scheme, &crate::frame::of_page(prj, page_i));
     let k = 1.0 / s.n;
-    let views = s.places().map(|(face, o, (w, h))| {
+    let views = s.places().map(|(face, o, _)| {
+        let (w, h) = s.window.map_or_else(|| e.view_size(face), |r| (r.width(), r.height()));
         let from = s.window.map_or(p(0.0, 0.0), |r| r.min);
         FaceView { face, area: R { min: o, max: o + p(w * k, h * k) }, origin: o + (e.face_offset(face) - from) * k, n: s.n }
     });
@@ -282,13 +286,14 @@ pub(super) fn draw(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize, 
             link_text(d, q, &r.text, size, Anchor::Left, to);
         }
     }
-    for (f, o, (fw, _)) in s.places() {
+    for (f, o, extent) in s.places() {
         if s.faces.len() > 1 || window.is_some() {
             let title = if f == Face::Door { tr("Door (front view)").to_string() } else { e.face_title(f) };
-            d.text(p(o.x + fw * k / 2.0, o.y - 3.0), &title, 3.0, Anchor::Center, VAnchor::Bottom, Ink::Text);
+            d.text(o + p((extent.min.x + extent.max.x) * k / 2.0, extent.min.y * k - 3.0), &title, 3.0, Anchor::Center, VAnchor::Bottom, Ink::Text);
         }
         let Some(r) = window else {
             draw_enclosure_tagged(d, e, f, false, o, k, &BTreeSet::new(), &BTreeSet::new(), prj, &tags);
+            draw_dimensions_of(d, prj, e, f, o, k);
             continue;
         };
         // Only what lies inside the window, which is drawn dashed.
@@ -298,24 +303,29 @@ pub(super) fn draw(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize, 
         draw_enclosure_tagged(&mut inside, e, f, false, shifted, k, &BTreeSet::new(), &BTreeSet::new(), prj, &tags);
         // The plates keep their text height, so at a small scale they may reach over the edge.
         draw_legend_plates(d, prj, e, f, shifted, k);
+        draw_dimensions_of(d, prj, e, f, shifted, k);
         for (a, b) in [(from, p(to.x, from.y)), (p(to.x, from.y), to), (to, p(from.x, to.y)), (p(from.x, to.y), from)] {
             d.line(a, b, 0.25, Ink::Frame, true);
         }
     }
-    // Dimensions
-    let bottom = origin.y + h + 6.0;
+    // The overall dimensions of the first view, outside the dimensions beside it.
+    let beside = s.extents.first().copied().unwrap_or(R::from_points(p(0.0, 0.0), p(0.0, 0.0)));
+    let origin = origin - p(beside.min.x * k, s.above * k);
+    let units = prj.layout.units;
+    let bottom = origin.y + h.max(beside.max.y * k) + 6.0;
     d.line(p(origin.x, bottom), p(origin.x + w, bottom), 0.18, Ink::Frame, false);
     for x in [origin.x, origin.x + w] {
         d.line(p(x, bottom - 2.0), p(x, bottom + 2.0), 0.18, Ink::Frame, false);
     }
-    d.text(p(origin.x + w / 2.0, bottom - 1.5), &format!("{:.0}", window.map_or(e.width, |r| r.width())), 2.5, Anchor::Center, VAnchor::Bottom, Ink::Text);
-    let left = origin.x - 6.0;
+    d.text(p(origin.x + w / 2.0, bottom - 1.5), &units.drawn(window.map_or(e.width, |r| r.width())), 2.5, Anchor::Center, VAnchor::Bottom, Ink::Text);
+    let left = origin.x + beside.min.x * k - 6.0;
     d.line(p(left, origin.y), p(left, origin.y + h), 0.18, Ink::Frame, false);
     for y in [origin.y, origin.y + h] {
         d.line(p(left - 2.0, y), p(left + 2.0, y), 0.18, Ink::Frame, false);
     }
-    d.text(p(left - 1.5, origin.y + h / 2.0), &format!("{:.0}", window.map_or(e.height, |r| r.height())), 2.5, Anchor::Right, VAnchor::Middle, Ink::Text);
-    let caption = format!("{}  {}  -  {:.0} x {:.0} x {:.0} mm  -  {}", e.name, e.part, e.width, e.height, e.depth, tr_fmt!("Scale 1:{}", n));
+    d.text(p(left - 1.5, origin.y + h / 2.0), &units.drawn(window.map_or(e.height, |r| r.height())), 2.5, Anchor::Right, VAnchor::Middle, Ink::Text);
+    let size = units.size(&[e.width, e.height, e.depth]).replace('×', "x");
+    let caption = format!("{}  {}  -  {size}  -  {}", e.name, e.part, tr_fmt!("Scale 1:{}", n));
     d.text(p(x0, frame.area().max.y - 8.0), &caption, 3.0, Anchor::Left, VAnchor::Middle, Ink::Text);
 }
 

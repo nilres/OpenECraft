@@ -982,6 +982,8 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
 In the floor, along the walls	I gulvet, langs væggene
+Inches, decimal	Tommer, decimaler
+Inches, fractions	Tommer, brøker
 Incoming supply	Indgående forsyning
 Indicator lamp	Signallampe
 Indicator lamp HL (GB)	Signallampe HL (GB)
@@ -1085,6 +1087,7 @@ Kilovolt-ampere	Kilovoltampere
 Kilowatt	Kilowatt
 Kilowatt-hour	Kilowatttime
 Kitchen	Køkken
+L = {}	L = {}
 LED	LED
 Label schemes of the mounting layouts	Etiketskemaer for monteringsplaner
 Labeling file of a scheme (text or XML)	Mærkningsfil for et skema (tekst eller XML)
@@ -1248,6 +1251,7 @@ Meters, current transformers and drives in the main circuit	Målere, strømtrans
 Metric horsepower	Hestekraft (metrisk)
 Milliampere	Milliampere
 Millibar	Millibar
+Millimetres	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
 Minimum	Minimum
@@ -2618,6 +2622,7 @@ Twin ferrules	Dobbelte terminalrør
 Two columns of the scheme have the heading {}	To kolonner i skemaet har overskriften {}
 Two connection points are named {}.	To tilslutningspunkter hedder {}.
 Two connection symbols on page {} lie on the same point	To forbindelsessymboler på side {} ligger i samme punkt
+Two devices of this run would get the tag {}	To enheder i denne nummerering ville få betegnelsen {}
 Two pages would get the same name	To sider ville få samme navn
 Two points of an escape route lie on each other	To punkter på en flugtvej ligger oven på hinanden
 Two-way switch (installation)	Korrespondanceafbryder (installation)
@@ -3047,6 +3052,7 @@ yellow	gul
 {} {}: bends closer than the bend radius ({} mm)	{} {}: bøjninger tættere end bøjningsradius ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: dens støttepunkter giver ikke plads til at bøje med radius {} mm. Den føres uden sine støttepunkter; flyt dem længere fra hinanden.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: forbundet i enstregsdiagrammet, men ikke i diagrammet
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-tracker {}: dens strenge har forskellig spænding ({} V og {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-tracker {}: strengene leverer {} A, mere end de {} A, den bruger (effekten begrænses)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-tracker {}: strengene når en kortslutningsstrøm på {} A, mere end de {} A, den tåler

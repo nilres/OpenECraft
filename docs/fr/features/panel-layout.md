@@ -311,6 +311,31 @@ avec un écart ; ce qui est monté dessus reste où il est. *Longueur* donne à 
 commande est `arrange_panel_items` avec les actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`,
 `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (une seule extrémité) et `length`.
 
+## Cotations et unités
+
+*Espace de montage › Cotation* dessine des cotations sur la face affichée dans la vue de face,
+sur la plaque de montage, les portes, les parois et les plans de montage : **Horizontale**,
+**Verticale** ou **Alignée**. Cliquez sur les deux points, puis à l'emplacement de la
+ligne. Une extrémité s'accroche aux coins, aux bords et au milieu des éléments, à leurs
+perçages et points de montage, à la surface de montage et aux coins de l'armoire, ailleurs
+à la grille. Une extrémité sur un point d'un élément ou de la surface de montage le suit
+quand il est déplacé ou change de taille ; quand l'élément est supprimé, l'extrémité reste
+où elle était.
+
+Un clic sélectionne une cotation. Faites glisser ses extrémités ou sa ligne, modifiez sa
+direction et la distance de sa ligne dans les propriétés, ou supprimez-la avec *Suppr*. Les
+cotations figurent aussi sur les pages d'implantation, avec tout ce qui en est exporté ou
+imprimé.
+
+*Unités de l'implantation* dans les propriétés d'une armoire ou d'une pièce choisit les
+millimètres, les pouces décimaux (`23.62 in`) ou les pouces avec fractions jusqu'à 1/16
+(`23 5/8"`) pour toute l'implantation : ses cotations, *Mesurer* dans le plan de masse, les
+tailles et coordonnées affichées dans les vues 2D et les tailles des pages d'implantation.
+Les champs de saisie des tailles et la vue 3D restent en mm, l'unité enregistrée.
+
+Commandes : `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
+`list_panel_dimensions` et `set_layout_units`.
+
 ## Contrôles de collision et de limites
 
 Chevauchements, hors de la plaque, trop profond pour l'armoire compte tenu d'un

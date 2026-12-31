@@ -705,6 +705,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru condu
 Corner {}	Colțul {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
 Correct the element in its field, or switch to the Text tab to drop it.	Corectați elementul în câmpul său sau treceți la fila Text pentru a-l abandona.
+Correct the tags in red to number the devices.	Corectați identificatorii cu roșu pentru a numerota dispozitivele.
 Counted as 0 kg, no part: {}	Socotite 0 kg, fără piesă: {}
 Counted as 0 kg, no weight: {}	Socotite 0 kg, fără greutate: {}
 Counter-clockwise, e.g. 90 for texts running upwards	În sens antiorar, de ex. 90 pentru texte orientate în sus
@@ -749,7 +750,7 @@ Cut length step	Pasul lungimii de tăiere
 Cut length step cables	Pas de lungime de tăiere cabluri
 Cut length step tubes	Pas de lungime de tăiere tuburi
 Cut length step wires	Pas de lungime de tăiere conductoare
-Cutout {} × {} mm	Decupaj {} × {} mm
+Cutout {}	Decupaj {}
 Cutting allowance per end	Adaos de tăiere pe capăt
 Cycle time	Timp de ciclu
 DC leads	Cabluri CC
@@ -880,6 +881,9 @@ Diameter of the rod	Diametrul tijei
 Dictionary for translators: one column per language	Dicționar pentru traducători: o coloană pentru fiecare limbă
 Digits	Cifre
 Dimension	Cotă
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Cotează înălțimea între două puncte ale feței afișate: faceți clic pe ambele, apoi unde vine linia; un capăt pe un punct al unui element îl urmează
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Cotează distanța în linie dreaptă între două puncte ale feței afișate: faceți clic pe ambele, apoi unde vine linia; un capăt pe un punct al unui element îl urmează
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Cotează lățimea între două puncte ale feței afișate: faceți clic pe ambele, apoi unde vine linia; un capăt pe un punct al unui element îl urmează
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Piesă T direcționată: unde se întâlnesc trei fire, indică aparatul de la care pornesc cele două fire ale conexiunii și ordinea țintelor lor
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Încrucișare direcționată: leagă cele două fire care se încrucișează acolo; fiecare capăt al liniei sale este cablat întâi drept înainte, apoi transversal
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Direcția nordului rețelei, în sens antiorar văzut de sus, de la spatele instalației (-z)
@@ -887,6 +891,7 @@ Direction of view	Direcția privirii
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Direcția spre care sunt orientate modulele, în sens antiorar văzut de sus (0: spre față)
 Dirt on the glass	Murdărirea sticlei
 Discard draft	Renunțare la ciornă
+Discard the corrected tags	Renunțare la identificatorii corectați
 Disconnection of distribution circuits	Deconectarea circuitelor de distribuție
 Disconnection of final circuits	Deconectarea circuitelor finale
 Distance	Distanță
@@ -895,6 +900,7 @@ Distance from the edge	Distanța de la margine
 Distance from the last page before the block; 1: the next number	Distanța față de ultima pagină dinaintea blocului; 1: numărul următor
 Distance in mm	Distanța în mm
 Distance of signals and fluids from power	Distanța semnalelor și fluidelor față de circuitele de putere
+Distance of the line	Distanța liniei
 Distance of the opening from the left end of the wall, seen from inside the room	Distanța deschiderii față de capătul stâng al peretelui, văzută din interiorul încăperii
 Distance of the points	Distanța dintre puncte
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Distanța tablei față de fața cu care este paralelă: lungimea distanțierelor unei plăci
@@ -1058,6 +1064,7 @@ End point	Punct de sfârșit
 Enter a user name: other users see it on your locks.	Introduceți un nume de utilizator: ceilalți utilizatori îl văd la blocările dvs.
 Enter coordinates	Introduceți coordonate
 Enter coordinates…	Introduceți coordonate…
+Enter the structure whose devices are to be numbered.	Introduceți structura ale cărei dispozitive trebuie numerotate.
 Entry	Intrare
 Equal centre distances horizontally	Distanțe egale între centre pe orizontală
 Equal centre distances vertically	Distanțe egale între centre pe verticală
@@ -1589,6 +1596,7 @@ Length inside an enclosure	Lungime în interiorul unei carcase
 Length of a shield pigtail where there is no shield clamp	Lungimea unui pigtail de ecran acolo unde nu există clemă de ecran
 Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
+Length {}	Lungime {}
 Length {} mm	Lungime {} mm
 Let AI agents use the open project	Permite agenților IA să folosească proiectul deschis
 Let go	Eliberare
@@ -2058,6 +2066,7 @@ On startup	La pornire
 On the centre line, straight from the luminaires that shine in emergency operation	Pe axă, direct de la corpurile de iluminat care luminează în funcționare de siguranță
 On the roof, joined to the air-termination conductors; move it to its place	Pe acoperiș, legată de conductoarele de captare; mutați-o la locul ei
 One category a line, shown first in this order	O categorie pe linie, afișate primele în această ordine
+One counter for different identifying letters (-K1, -KT2, -KA3)	Un singur contor pentru litere de identificare diferite (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Un format pe linie: obiectele egale în toate împart un rând
 One leaf	Un canat
 One level down	Un nivel mai jos
@@ -2075,7 +2084,10 @@ Only of this page	Numai de pe această pagină
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
 Only parts whose function template provides the device's main function	Doar articolele al căror șablon de funcție oferă funcția principală a dispozitivului
 Only rows that pass all filters are shown	Se afișează doar rândurile care trec de toate filtrele
+Only tags with a question mark (pasted to number later)	Numai identificatori cu semn de întrebare (lipiți pentru numerotare ulterioară)
+Only the devices of a structure	Numai dispozitivele unei structuri
 Only the largest body	Doar cel mai mare corp
+Only the selected devices ({})	Numai dispozitivele selectate ({})
 Only when filled	Doar dacă este completat
 Only while the messages are of an earlier state and the project as it is now is analysed	Doar cât timp mesajele sunt dintr-o stare anterioară și proiectul așa cum este acum este analizat
 Only within the structure	Numai în cadrul structurii
@@ -2288,7 +2300,7 @@ Pin-out	Configurația pinilor
 Pinned at the project's revision	Fixat la revizia proiectului
 Pipe run	Traseu de conducte
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Traseu de conducte pe un perete, tavan sau pardoseala încăperii, de-a lungul căruia se pozează furtunuri, tuburi și conducte: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
-Pipe run {} mm – double-click or Enter to finish	Traseu de conducte {} mm – dublu clic sau Enter pentru a termina
+Pipe run {} – double-click or Enter to finish	Traseu de conducte {} – dublu clic sau Enter pentru a termina
 Piston speed: {} m/s	Viteza pistonului: {} m/s
 Pitch	Pantă
 Pitch X / Y	Pas X / Y
@@ -2684,7 +2696,7 @@ Route wires in 3D	Pozare conductoare în 3D
 Routed in {}: {} m, {} bends	Pozat în {}: {} m, {} curburi
 Routing around symbols	Ocolirea simbolurilor
 Routing path	Cale de pozare
-Routing path {} mm – double-click or Enter to finish	Cale de pozare {} mm – dublu clic sau Enter pentru a termina
+Routing path {} – double-click or Enter to finish	Cale de pozare {} – dublu clic sau Enter pentru a termina
 Routing paths	Căi de pozare
 Routing the cables and wires again… the routes shown are from before the last change	Cablurile și conductoarele sunt retrasate… traseele afișate sunt de dinainte de ultima modificare
 Row	Rând
@@ -2832,6 +2844,7 @@ Select device	Selectare dispozitiv
 Select none	Deselectare totală
 Select objects on the page first	Selectați întâi obiecte pe pagină
 Select on this page	Selectare pe această pagină
+Select the devices to number on the page.	Selectați pe pagină dispozitivele de numerotat.
 Select wire	Selectează firul
 Select wires on this page	Selectare conductoare pe această pagină
 Selection ({})	Selecție ({})
@@ -3555,6 +3568,8 @@ Undo list	Listă de anulare
 Undo {} steps	Anulare pași: {}
 Unexpected answer of the service: {}	Răspuns neașteptat al serviciului: {}
 Ungroup	Anulare grupare
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Unitățile cotelor și ale dimensiunilor afișate în vederile 2D și pe paginile de amplasare, pentru toate dulapurile; dimensiunile se introduc în mm
+Units of the layout	Unitățile amplasării
 Unknown connection	Conexiune necunoscută
 Unknown harness	Cablaj necunoscut
 Unlock all	Deblocare toate
@@ -3636,6 +3651,7 @@ Wall {}, {}	Perete {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Peretele {}, {} m: trageți pentru a-l muta, dublu clic îl afișează pentru echipare
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Peretele {}, {} m: peretele afișat în vederea peretelui (evidențiat); trageți pentru a-l muta
 Wall {}, {}, to another room	Perete {}, {}, spre altă încăpere
+Wall {}: moved by {}	Perete {}: mutat cu {}
 Wall-mounted part	Articol de montat pe perete
 Walls	Pereți
 Walls and ceiling	Pereți și tavan
@@ -3679,6 +3695,7 @@ Whole building	Întreaga clădire
 Whole line-up	Tot rândul
 Whole page	Pagină întreagă
 Whole page: {}	Pagină întreagă: {}
+Whole project	Întregul proiect
 Whole words	Cuvinte întregi
 Width / going	Lățime / treaptă
 Width / height (mm)	Lățime / înălțime (mm)
@@ -3720,6 +3737,7 @@ Wiring space between devices and ducts	Spațiu de cablare între dispozitive și
 With a user account of the server; replaces the access token	Cu un cont de utilizator al serverului; înlocuiește tokenul de acces
 With daylight	Cu lumină naturală
 With everything below it	Cu tot ce se află sub el
+With everything below it: =A1 takes the devices of =A1.P2 too	Cu tot ce se află dedesubt: =A1 include și dispozitivele din =A1.P2
 With its middle where the roof was clicked in the 3D view	Cu mijlocul unde s-a dat clic pe acoperiș în vederea 3D
 With the current pages; the approvals so far become void	Cu paginile curente; avizele de până acum devin nule
 With the enclosure	Cu dulapul
@@ -3750,7 +3768,7 @@ Writes the saved workspaces to a file for another computer	Scrie spațiile de lu
 Writing the cache of the project folder	Se scrie memoria cache a dosarului proiectului
 Writing…	Se scrie…
 X axis	Axa X
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Axa Y
 YYYY-MM-DD	AAAA-LL-ZZ
 Year	An
@@ -3879,6 +3897,7 @@ vertical	vertical
 with bus cables	cu cabluri de magistrală
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y de la punctul de bază · @dx dy sau @lungime<unghi de la ultimul punct · !x y pe pagină (mereu mm, și în unități de grilă; grade în sens antiorar) · Enter în câmpul gol încheie forma
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m est, {} m nord de punctul de referință
 {}  (door)	{}  (ușă)
 {}  (free)	{}  (liber)
@@ -4177,6 +4196,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} adrese modificate
 {}: {} changes in the open project (not saved yet)	{}: {} modificări în proiectul deschis (încă nesalvate)
 {}: {} changes saved	{}: {} modificări salvate
+{}: {} east, {} north, {}° from north	{}: {} est, {} nord, {}° față de nord
 {}: {} holes, {} cutouts	{}: {} găuri, {} decupaje
 {}: {} is on	{}: {} este activ
 {}: {} slots, ports {}	{}: {} sloturi, porturi {}

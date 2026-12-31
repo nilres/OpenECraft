@@ -32,7 +32,7 @@ impl Project {
             ids.push(e.id);
             ids.extend(e.items.iter().map(|i| i.id));
             ids.extend(e.inner_walls.iter().map(|w| w.id).chain(e.paths.iter().map(|p| p.id)).chain(e.door_crossings.iter().map(|c| c.id)));
-            ids.extend(e.planes.iter().map(|p| p.id).chain(e.item_surfaces.iter().map(|s| s.id)).chain(e.constraints.iter().map(|c| c.id)));
+            ids.extend(e.planes.iter().map(|p| p.id).chain(e.item_surfaces.iter().map(|s| s.id)).chain(e.constraints.iter().map(|c| c.id)).chain(e.face_dimensions.iter().map(|d| d.id)));
             ids.extend(e.obstructions.iter().map(|o| o.id).chain(e.task_areas.iter().map(|t| t.id)).chain(e.observers.iter().map(|o| o.id)));
         }
         for b in &self.layout.buildings {

@@ -122,3 +122,20 @@ fn a_side_is_no_sheet_and_not_every_item_has_one() {
         assert!(add_surface(&mut prj, 0, id, Side::Front).is_err(), "{id}");
     }
 }
+
+#[test]
+fn the_dimensions_on_a_side_go_with_it() {
+    for deleted in [false, true] {
+        let mut prj = cabinet();
+        let on = add_surface(&mut prj, 0, 11, Side::ALL[0]).unwrap();
+        let e = &mut prj.layout.enclosures[0];
+        let dimension = |id, face| crate::panel::LayoutDimension { id, face, kind: crate::model::DimKind::Horizontal, a: Default::default(), b: Default::default(), offset: 10.0 };
+        e.face_dimensions = vec![dimension(31, on), dimension(32, Face::Plate)];
+        if deleted {
+            crate::panel::remove_items(e, &[11]);
+        } else {
+            assert!(remove_surface(e, on));
+        }
+        assert_eq!(e.face_dimensions.iter().map(|d| d.id).collect::<Vec<_>>(), [32], "{deleted}");
+    }
+}

@@ -704,6 +704,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для �
 Corner {}	Угол {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
 Correct the element in its field, or switch to the Text tab to drop it.	Исправьте элемент в его поле или перейдите на вкладку «Текст», чтобы отбросить его.
+Correct the tags in red to number the devices.	Исправьте обозначения, выделенные красным, чтобы пронумеровать устройства.
 Counted as 0 kg, no part: {}	Учтены как 0 кг, без изделия: {}
 Counted as 0 kg, no weight: {}	Учтены как 0 кг, без массы: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Против часовой стрелки, например 90 для текстов, идущих вверх
@@ -748,7 +749,7 @@ Cut length step	Шаг длины отрезка
 Cut length step cables	Шаг длины отрезка кабелей
 Cut length step tubes	Шаг длины отрезка трубок
 Cut length step wires	Шаг длины отрезка проводов
-Cutout {} × {} mm	Вырез {} × {} мм
+Cutout {}	Вырез {}
 Cutting allowance per end	Припуск на резку на каждый конец
 Cycle time	Время цикла
 DC leads	Кабели DC
@@ -879,6 +880,9 @@ Diameter of the rod	Диаметр стержня
 Dictionary for translators: one column per language	Словарь для переводчиков: один столбец на язык
 Digits	Разряды
 Dimension	Размер
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Указать высоту между двумя точками показанной поверхности: щёлкните обе, затем место линии; конец на точке элемента следует за ним
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Указать расстояние по прямой между двумя точками показанной поверхности: щёлкните обе, затем место линии; конец на точке элемента следует за ним
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Указать ширину между двумя точками показанной поверхности: щёлкните обе, затем место линии; конец на точке элемента следует за ним
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Направленный Т-образный узел: где сходятся три провода, задаёт устройство, от которого идут два провода соединения, и порядок их целей
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Направленное пересечение: соединяет два пересекающихся там провода; каждый конец его линии соединяется сначала прямо, затем поперёк
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Направление севера сетки, против часовой стрелки при виде сверху от задней стороны установки (-z)
@@ -886,6 +890,7 @@ Direction of view	Направление взгляда
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Направление, в которое обращены модули, против часовой стрелки при виде сверху (0: вперёд)
 Dirt on the glass	Загрязнение стекла
 Discard draft	Отменить черновик
+Discard the corrected tags	Отменить исправленные обозначения
 Disconnection of distribution circuits	Отключение распределительных цепей
 Disconnection of final circuits	Отключение конечных цепей
 Distance	Расстояние
@@ -894,6 +899,7 @@ Distance from the edge	Расстояние от края
 Distance from the last page before the block; 1: the next number	Расстояние от последней страницы перед блоком; 1: следующий номер
 Distance in mm	Расстояние в мм
 Distance of signals and fluids from power	Расстояние сигнальных линий и гидропневматики от силовых
+Distance of the line	Расстояние до линии
 Distance of the opening from the left end of the wall, seen from inside the room	Расстояние проёма от левого конца стены, если смотреть изнутри помещения
 Distance of the points	Расстояние между точками
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Расстояние от листа до поверхности, которой он параллелен: длина стоек панели
@@ -1057,6 +1063,7 @@ End point	Конечная точка
 Enter a user name: other users see it on your locks.	Введите имя пользователя: другие пользователи видят его на ваших блокировках.
 Enter coordinates	Ввести координаты
 Enter coordinates…	Ввести координаты…
+Enter the structure whose devices are to be numbered.	Введите структуру, устройства которой нужно пронумеровать.
 Entry	Запись
 Equal centre distances horizontally	Равные расстояния между центрами по горизонтали
 Equal centre distances vertically	Равные расстояния между центрами по вертикали
@@ -1588,6 +1595,7 @@ Length inside an enclosure	Длина внутри корпуса
 Length of a shield pigtail where there is no shield clamp	Длина косички экрана там, где нет экранного зажима
 Length of the rod	Длина заземлителя
 Length of wires that are not routed in the panel layout	Длина проводов, не проложенных в компоновке шкафа
+Length {}	Длина {}
 Length {} mm	Длина {} мм
 Let AI agents use the open project	Разрешить ИИ-агентам использовать открытый проект
 Let go	Освободить
@@ -2057,6 +2065,7 @@ On startup	При запуске
 On the centre line, straight from the luminaires that shine in emergency operation	На осевой линии, прямо от светильников, горящих в аварийном режиме
 On the roof, joined to the air-termination conductors; move it to its place	На крыше, соединён с молниеприёмными проводниками; переместите его на место
 One category a line, shown first in this order	Одна категория на строку, показываются первыми в этом порядке
+One counter for different identifying letters (-K1, -KT2, -KA3)	Один счётчик для разных буквенных кодов (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Один формат на строку: объекты, равные во всех, делят строку
 One leaf	Одна створка
 One level down	На уровень ниже
@@ -2074,7 +2083,10 @@ Only of this page	Только с этой страницы
 Only on pages of these types (none ticked: on all)	Только на листах этих типов (ничего не отмечено: на всех)
 Only parts whose function template provides the device's main function	Только изделия, шаблон функций которых предоставляет главную функцию устройства
 Only rows that pass all filters are shown	Показываются только строки, удовлетворяющие всем фильтрам
+Only tags with a question mark (pasted to number later)	Только обозначения с вопросительным знаком (вставлены для последующей нумерации)
+Only the devices of a structure	Только устройства одной структуры
 Only the largest body	Только самое большое тело
+Only the selected devices ({})	Только выбранные устройства ({})
 Only when filled	Только если заполнено
 Only while the messages are of an earlier state and the project as it is now is analysed	Только пока сообщения относятся к прежнему состоянию, а проект в нынешнем виде проанализирован
 Only within the structure	Только в пределах структуры
@@ -2287,7 +2299,7 @@ Pin-out	Распиновка
 Pinned at the project's revision	Закреплено на ревизии проекта
 Pipe run	Трасса трубопровода
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Трасса трубопровода на стене, потолке или полу помещения, вдоль которой прокладываются шланги, трубки и трубы: щёлкните углы, двойной щелчок или Enter – завершить
-Pipe run {} mm – double-click or Enter to finish	Трасса трубопровода {} мм – двойной щелчок или Enter – завершить
+Pipe run {} – double-click or Enter to finish	Трасса трубопровода {} – двойной щелчок или Enter – завершить
 Piston speed: {} m/s	Скорость поршня: {} m/s
 Pitch	Уклон
 Pitch X / Y	Шаг X / Y
@@ -2683,7 +2695,7 @@ Route wires in 3D	Прокладывать провода в 3D
 Routed in {}: {} m, {} bends	Проложено в {}: {} м, изгибов – {}
 Routing around symbols	Обход символов
 Routing path	Путь прокладки
-Routing path {} mm – double-click or Enter to finish	Путь прокладки {} мм – двойной щелчок или Enter – завершить
+Routing path {} – double-click or Enter to finish	Путь прокладки {} – двойной щелчок или Enter – завершить
 Routing paths	Пути прокладки
 Routing the cables and wires again… the routes shown are from before the last change	Кабели и провода прокладываются заново… показаны трассы до последнего изменения
 Row	Строка
@@ -2831,6 +2843,7 @@ Select device	Выбрать устройство
 Select none	Снять выделение
 Select objects on the page first	Сначала выделите объекты на листе
 Select on this page	Выделить на этом листе
+Select the devices to number on the page.	Выберите на листе устройства для нумерации.
 Select wire	Выбрать провод
 Select wires on this page	Выделить провода на этом листе
 Selection ({})	Выделение ({})
@@ -3555,6 +3568,8 @@ Undo list	Список отмены
 Undo {} steps	Отменить шагов: {}
 Unexpected answer of the service: {}	Неожиданный ответ службы: {}
 Ungroup	Разгруппировать
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Единицы размеров, показанных в 2D-видах и на страницах компоновки, для всех шкафов; значения вводятся в мм
+Units of the layout	Единицы компоновки
 Unknown connection	Неизвестное соединение
 Unknown harness	Неизвестный жгут
 Unlock all	Разблокировать все
@@ -3636,6 +3651,7 @@ Wall {}, {}	Стена {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Стена {}, {} м: перетащите, чтобы переместить, двойной щелчок покажет её для оснащения
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Стена {}, {} м: стена, показанная в виде стены (выделена); перетащите, чтобы переместить
 Wall {}, {}, to another room	Стена {}, {}, к другому помещению
+Wall {}: moved by {}	Стена {}: сдвинута на {}
 Wall-mounted part	Настенное изделие
 Walls	Стенки
 Walls and ceiling	Стены и потолок
@@ -3679,6 +3695,7 @@ Whole building	Всё здание
 Whole line-up	Весь ряд
 Whole page	Весь лист
 Whole page: {}	Весь лист: {}
+Whole project	Весь проект
 Whole words	Слова целиком
 Width / going	Ширина / проступь
 Width / height (mm)	Ширина / высота (мм)
@@ -3720,6 +3737,7 @@ Wiring space between devices and ducts	Пространство для монт�
 With a user account of the server; replaces the access token	С учётной записью пользователя сервера; заменяет маркер доступа
 With daylight	С дневным светом
 With everything below it	Со всем, что находится под ним
+With everything below it: =A1 takes the devices of =A1.P2 too	Со всем, что ниже: =A1 включает и устройства =A1.P2
 With its middle where the roof was clicked in the 3D view	Серединой там, где в 3D-виде щёлкнули по крыше
 With the current pages; the approvals so far become void	С текущими листами; полученные утверждения аннулируются
 With the enclosure	С корпусом
@@ -3750,7 +3768,7 @@ Writes the saved workspaces to a file for another computer	Записывает 
 Writing the cache of the project folder	Запись кэша папки проекта
 Writing…	Пишет…
 X axis	Ось X
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Ось Y
 YYYY-MM-DD	ГГГГ-ММ-ДД
 Year	Год
@@ -3879,6 +3897,7 @@ vertical	вертикально
 with bus cables	с шинными кабелями
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y от базовой точки · @dx dy или @длина<угол от последней точки · !x y на странице (всегда мм, также в единицах сетки; градусы против часовой стрелки) · Enter в пустом поле завершает фигуру
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} м к востоку, {} м к северу от опорной точки
 {}  (door)	{}  (дверь)
 {}  (free)	{}  (свободно)
@@ -4177,6 +4196,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: изменено адресов: {}
 {}: {} changes in the open project (not saved yet)	{}: изменений в открытом проекте: {} (ещё не сохранены)
 {}: {} changes saved	{}: сохранено изменений: {}
+{}: {} east, {} north, {}° from north	{}: {} на восток, {} на север, {}° от севера
 {}: {} holes, {} cutouts	{}: отверстий – {}, вырезов – {}
 {}: {} is on	{}: включено {}
 {}: {} slots, ports {}	{}: слотов – {}, порты {}

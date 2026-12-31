@@ -259,6 +259,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// project has schemes of the numbering with PLC data ([`plc_hw::numbering`], F10.11) and a format of its own for the wire numbers at PLC points
 /// ([`WireNumbering::plc_format`]), which they would drop too.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
+/// The enclosures can have dimensions on their faces ([`panel::Enclosure::face_dimensions`]) and the layout units it is shown
+/// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), which the
 /// builds before cannot read, and exceptions, names of its programs, the strategy a next tool, holding tabs and their rework, a cutout a shape
 /// ([`panel::CutoutForm`]), which they would drop on a save.

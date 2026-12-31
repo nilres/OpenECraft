@@ -19,12 +19,19 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 mod constraints;
+mod dimensions;
 mod groups;
 mod items;
 mod surfaces;
 
 const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them");
 const AXIS: &str = tr_const!("Direction in the enclosure: x (to the right), y (down) or z (towards the door)");
+const DIMENSION: &str = tr_const!("Dimension id");
+const DIMENSION_KIND: &str = tr_const!("horizontal, vertical or aligned (straight between the points, default)");
+const DIMENSION_POINT: &str = tr_const!("Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …");
+const DIMENSION_OFFSET: &str = tr_const!("Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive");
+const FIRST_END: &str = tr_const!("Place of the first end on the face in mm, without item");
+const SECOND_END: &str = tr_const!("Place of the second end on the face in mm, without other");
 const CONSTRAINT: &str = tr_const!("Constraint id (list_constraints)");
 
 pub struct Panel;
@@ -544,6 +551,62 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Deletes a constraint; the items stay as they are"),
         params: &[param("enclosure", Kind::Str, ENCLOSURE), param("id", Kind::Int, CONSTRAINT)],
         run: constraints::delete,
+    },
+    CtxSpec {
+        name: "list_panel_dimensions",
+        help: tr_const!("Lists the dimensions on the faces of an enclosure with what they measure"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE)],
+        run: |c, a| dimensions::list(c.project(), a),
+    },
+    CtxSpec {
+        name: "add_panel_dimension",
+        help: tr_const!("Adds a dimension between two points on a face of an enclosure; an end on a point of an item follows the item"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            optional("face", Kind::Str, tr_const!("Face with the points, the mounting plate by default")),
+            optional("kind", Kind::Str, DIMENSION_KIND),
+            optional("x1", Kind::Num, FIRST_END),
+            optional("y1", Kind::Num, FIRST_END),
+            optional("item", Kind::Int, tr_const!("Item the first end follows, 0 for the face")),
+            optional("point", Kind::Str, DIMENSION_POINT),
+            optional("x2", Kind::Num, SECOND_END),
+            optional("y2", Kind::Num, SECOND_END),
+            optional("other", Kind::Int, tr_const!("Item the second end follows, 0 for the face")),
+            optional("other_point", Kind::Str, DIMENSION_POINT),
+            optional("offset", Kind::Num, DIMENSION_OFFSET),
+        ],
+        run: dimensions::add,
+    },
+    CtxSpec {
+        name: "edit_panel_dimension",
+        help: tr_const!("Changes the direction, the ends or the place of the line of a dimension of the panel layout"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("id", Kind::Int, DIMENSION),
+            optional("kind", Kind::Str, DIMENSION_KIND),
+            optional("x1", Kind::Num, FIRST_END),
+            optional("y1", Kind::Num, FIRST_END),
+            optional("item", Kind::Int, tr_const!("Item the first end follows, 0 for the face")),
+            optional("point", Kind::Str, DIMENSION_POINT),
+            optional("x2", Kind::Num, SECOND_END),
+            optional("y2", Kind::Num, SECOND_END),
+            optional("other", Kind::Int, tr_const!("Item the second end follows, 0 for the face")),
+            optional("other_point", Kind::Str, DIMENSION_POINT),
+            optional("offset", Kind::Num, DIMENSION_OFFSET),
+        ],
+        run: dimensions::edit,
+    },
+    CtxSpec {
+        name: "delete_panel_dimension",
+        help: tr_const!("Deletes a dimension of the panel layout"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("id", Kind::Int, DIMENSION)],
+        run: dimensions::delete,
+    },
+    CtxSpec {
+        name: "set_layout_units",
+        help: tr_const!("Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm"),
+        params: &[param("units", Kind::Str, tr_const!("mm, in (decimal inches) or fraction (inches with fractions to 1/16)"))],
+        run: dimensions::set_units,
     },
     CtxSpec {
         name: "move_panel_items",
@@ -1405,6 +1468,7 @@ fn delete_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if bool_arg(a, "with_mounted") == Some(true) {
             ids = panel::mounted_items(e, &ids);
         }
+        panel::dimensions::release(e, &prj.parts, &ids);
         Ok(json!({ "deleted": panel::remove_items(e, &ids) }))
     })
 }
@@ -1560,6 +1624,7 @@ fn place_cabinet_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let moved=old.is_some();
         if let Some((oe,was))=old {
             let was_id=was.id;
+            if oe!=ei {panel::dimensions::release(&mut prj.layout.enclosures[oe],&prj.parts,&[was_id]);}
             prj.layout.enclosures[oe].items.retain(|i|i.id!=was.id);
             if oe==ei {
                 let e=&mut prj.layout.enclosures[ei];

@@ -980,6 +980,8 @@ In engineering	У проєктуванні
 In production	У виробництві
 In the ceiling, along the walls	У стелі, вздовж стін
 In the floor, along the walls	У підлозі, вздовж стін
+Inches, decimal	Дюйми, десяткові
+Inches, fractions	Дюйми, дроби
 Incoming supply	Ввід живлення
 Indicator lamp	Сигнальна лампа
 Indicator lamp HL (GB)	Сигнальна лампа HL (GB)
@@ -1083,6 +1085,7 @@ Kilovolt-ampere	Кіловольт-ампер
 Kilowatt	Кіловат
 Kilowatt-hour	Кіловат-година
 Kitchen	Кухня
+L = {}	L = {}
 LED	Світлодіод
 Label schemes of the mounting layouts	Схеми написів монтажних планів
 Labeling file of a scheme (text or XML)	Файл маркування схеми (текст або XML)
@@ -1244,6 +1247,7 @@ Meters, current transformers and drives in the main circuit	Вимірюваль
 Metric horsepower	Кінська сила (метрична)
 Milliampere	Міліампер
 Millibar	Мілібар
+Millimetres	Міліметри
 Millisecond	Мілісекунда
 Millivolt	Мілівольт
 Minimum	Мінімум
@@ -2614,6 +2618,7 @@ Twin ferrules	Подвійні наконечники-гільзи
 Two columns of the scheme have the heading {}	Два стовпці схеми мають заголовок {}
 Two connection points are named {}.	Дві точки підключення називаються {}.
 Two connection symbols on page {} lie on the same point	Два символи з'єднань на сторінці {} лежать в одній точці
+Two devices of this run would get the tag {}	Два пристрої цієї нумерації отримали б позначення {}
 Two pages would get the same name	Дві сторінки отримали б однакове ім'я
 Two points of an escape route lie on each other	Дві точки евакуаційного шляху збігаються
 Two-way switch (installation)	Прохідний вимикач (електроустановка)
@@ -3040,6 +3045,7 @@ yellow	жовтий
 {} {}: bends closer than the bend radius ({} mm)	{} {}: згини менші за радіус згину ({} мм)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: опорні точки не залишають місця для згину з радіусом {} мм. Прокладається без опорних точок; розсуньте їх.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: з’єднано в однолінійній схемі, але не на схемі
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-трекер {}: його ланцюжки відрізняються напругою ({} В і {} В)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-трекер {}: ланцюжки дають {} А, більше за {} А, які він використовує (потужність обмежується)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-трекер {}: ланцюжки досягають струму короткого замикання {} А, більше за допустимі {} А

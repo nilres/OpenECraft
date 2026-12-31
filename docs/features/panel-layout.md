@@ -272,6 +272,29 @@ gap; what is mounted on them stays where it is. *Length* gives all of them one l
 `arrange_panel_items` with the actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`,
 `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (one end only) and `length`.
 
+## Dimensions and units
+
+*Layout space › Dimension* draws dimensions on the face shown in the front view, on the
+mounting plate, the doors, the walls and the mounting planes: **Horizontal**,
+**Vertical** or **Aligned**. Click the two points, then the place of the line. An end
+snaps to the corners, edges and middle of the items, their drill holes and mounting
+points, the mounting area and the corners of the enclosure, elsewhere to the grid. An
+end on a point of an item or of the mounting area follows it when it moves or changes
+its size; when the item is deleted, the end stays where it was.
+
+A click selects a dimension. Drag its ends or its line, change its direction and the
+distance of its line in the properties, or delete it with *Del*. The dimensions are on
+the mounting layout pages too, with everything exported or printed from them.
+
+*Units of the layout* in the properties of an enclosure or a room sets millimetres,
+decimal inches (`23.62 in`) or inches with fractions to 1/16 (`23 5/8"`) for the
+whole layout: its dimensions, *Measure* in the site plan, the sizes and coordinates
+shown in the 2D views and the sizes on mounting layout pages. Fields to enter a size
+and the 3D view stay in mm, which is also what is stored.
+
+Commands: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
+`list_panel_dimensions` and `set_layout_units`.
+
 ## Collision and boundary checks
 
 Overlaps, outside the plate, too deep for the enclosure including a door clearance,

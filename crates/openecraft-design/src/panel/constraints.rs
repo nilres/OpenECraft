@@ -7,6 +7,7 @@ use super::{device_rotation, face_point, pairs, Enclosure, PanelItem};
 use crate::issue::{Issue, Severity};
 use crate::model::panel::{Axis, Constraint, ConstraintKind, ConstraintRef};
 use crate::model::Project;
+use crate::parts::Part;
 use openecraft_i18n::{tr, tr_fmt};
 
 /// Key of the point every item has: its left top corner on its mounting surface.
@@ -34,25 +35,30 @@ impl Evaluation {
 /// mounting points ([`pairs`]). The nine points of a surface and the drill holes are those on
 /// the item's back.
 pub fn point(prj: &Project, e: &Enclosure, item: &PanelItem, key: &str) -> Option<[f32; 3]> {
-    Some(face_point(e, item.face, point_on_face(prj, item, key)?))
+    Some(face_point(e, item.face, point_on(&prj.parts, item, key)?))
 }
 
 /// [`point`] on the face of the item: x to the right, y down, z away from it.
 pub fn point_on_face(prj: &Project, item: &PanelItem, key: &str) -> Option<[f32; 3]> {
+    point_on(&prj.parts, item, key)
+}
+
+/// [`point_on_face`] with the parts of the project alone.
+pub(super) fn point_on(parts: &[Part], item: &PanelItem, key: &str) -> Option<[f32; 3]> {
     match key {
         ORIGIN => Some([item.x, item.y, item.z]),
-        _ => points_of(prj, item).find(|m| m.key == key).map(|m| m.at),
+        _ => points_of(parts, item).find(|m| m.key == key).map(|m| m.at),
     }
 }
 
-fn points_of(prj: &Project, item: &PanelItem) -> impl Iterator<Item = pairs::MountPoint> {
-    pairs::handles(item, item.rail_vertical, &prj.parts).into_iter().chain(pairs::receivers(item, &prj.parts)).filter(|m| m.to.is_none())
+fn points_of(parts: &[Part], item: &PanelItem) -> impl Iterator<Item = pairs::MountPoint> {
+    pairs::handles(item, item.rail_vertical, parts).into_iter().chain(pairs::receivers(item, parts)).filter(|m| m.to.is_none())
 }
 
 /// The points of an item to choose from: their keys and places on its face, of several at one place the first.
 pub fn choices(prj: &Project, item: &PanelItem) -> Vec<(String, [f32; 3])> {
     let mut out: Vec<(String, [f32; 3])> = Vec::new();
-    for m in points_of(prj, item) {
+    for m in points_of(&prj.parts, item) {
         let at = |o: &[f32; 3]| o.iter().zip(&m.at).all(|(a, b)| (a - b).abs() < TOLERANCE);
         if !out.iter().any(|(key, place)| *key == m.key || at(place)) {
             out.push((m.key.into_owned(), m.at));
@@ -174,9 +180,10 @@ pub fn evaluate(prj: &Project, e: &Enclosure, c: &Constraint) -> Option<Evaluati
     }
 }
 
-/// The constraints of an item `old` that was replaced by `new` (a device placed anew).
+/// The constraints and dimensions of an item `old` that was replaced by `new` (a device placed anew).
 pub fn replace_item(e: &mut Enclosure, old: u64, new: u64) {
-    e.constraints.iter_mut().flat_map(|c| &mut c.refs).filter(|r| r.item == old).for_each(|r| r.item = new);
+    let ends = e.face_dimensions.iter_mut().flat_map(|d| [&mut d.a, &mut d.b]).filter_map(|end| end.on.as_mut());
+    e.constraints.iter_mut().flat_map(|c| &mut c.refs).chain(ends).filter(|r| r.item == old).for_each(|r| r.item = new);
 }
 
 /// A warning for each driving constraint that does not hold or names an item that is gone.

@@ -738,6 +738,18 @@ valeur du reste), le nombre de chiffres du compteur et le pas, et les types de p
 qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices`,
 `renumber_pages`, `set_wire_numbering`.
 
+La numérotation des appareils prend tous les appareils, ceux de la page courante, ceux sélectionnés sur la
+page ou ceux d'une structure avec tout ce qui est en dessous (`=A1` prend aussi les appareils de
+`=A1.P2`). *Seulement les repères avec un point d'interrogation* numérote les appareils à numéroter plus
+tard (`-K1?`) et laisse tous les autres. *Un seul compteur pour différentes lettres d'identification*
+compte ensemble les appareils d'une structure : `-K1`, `-K1?`, `-KT1` et `-KA1` deviennent `-K1`, `-K2`,
+`-KT3` et `-KA4` ; sans cette option, chaque lettre compte à part. Un repère de la liste peut être corrigé
+avant la numérotation ; les autres appareils sont comptés comme sans lui, et *Abandonner les repères
+corrigés* reprend les numéros. Un repère qu'un autre appareil aurait aussi, ou qui ne peut pas en être un,
+est en rouge avec la raison, et rien n'est numéroté tant qu'il en reste un. `renumber_devices` accepte
+`devices`, `structure`, `only_open`, `group` et `tags` ; avec `dry_run`, il liste les nouveaux repères et
+les conflits.
+
 La numérotation des pages peut ne prendre que les pages choisies dans le navigateur. *Garder les écarts entre les numéros* les déplace telles quelles : les pages 1, 2, 3 et 8 à partir de 2 deviennent 2, 3, 4 et 9, et le pas ne compte pas. *Garder le texte autour des numéros* change `E12b` en `E5b` et laisse son nom à une page sans numéro ; sinon le texte disparaît. Les sous-pages restent avec la page précédente, sont comptées à partir de 1 pour chaque page ou deviennent des pages. Un nom de la liste peut être corrigé avant la numérotation ; les pages suivantes sont comptées comme sans lui, et *Abandonner les noms corrigés* reprend les numéros. `renumber_pages` prend `keep_interval`, `keep_text`, `count_subpages`, `names` et `subpages` ; avec `dry_run`, elle liste seulement les nouveaux noms et les conflits.
 
 La numérotation des pages liste les anciens et les nouveaux noms ; un nom qu'une autre page de la même désignation a alors aussi, par exemple une page validée ou non choisie, est en rouge, et la numérotation est refusée tant qu'il en reste.

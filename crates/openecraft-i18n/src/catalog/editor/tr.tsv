@@ -714,6 +714,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3
 Corner {}	Köşe {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Köşe: dik açılı iki tel; otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır
 Correct the element in its field, or switch to the Text tab to drop it.	Öğeyi alanında düzeltin veya atmak için Metin sekmesine geçin.
+Correct the tags in red to number the devices.	Cihazları numaralandırmak için kırmızı etiketleri düzeltin.
 Counted as 0 kg, no part: {}	0 kg sayıldı, parçası yok: {}
 Counted as 0 kg, no weight: {}	0 kg sayıldı, ağırlığı yok: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Saat yönünün tersine, ör. yukarı doğru giden metinler için 90
@@ -758,7 +759,7 @@ Cut length step	Kesim uzunluğu adımı
 Cut length step cables	Kesim uzunluğu adımı kablolar
 Cut length step tubes	Kesim uzunluğu adımı tüpler
 Cut length step wires	Kesim uzunluğu adımı teller
-Cutout {} × {} mm	Kesim {} × {} mm
+Cutout {}	Kesim {}
 Cutting allowance per end	Uç başına kesme payı
 Cycle time	Çevrim süresi
 DC leads	DC kabloları
@@ -889,6 +890,9 @@ Diameter of the rod	Çubuğun çapı
 Dictionary for translators: one column per language	Çevirmenler için sözlük: dil başına bir sütun
 Digits	Basamak
 Dimension	Ölçü
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Gösterilen yüzeyin iki noktası arasındaki yüksekliği ölçülendirir: ikisine, sonra çizginin yerine tıklayın; bir öğenin noktasındaki uç onu izler
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Gösterilen yüzeyin iki noktası arasındaki düz uzaklığı ölçülendirir: ikisine, sonra çizginin yerine tıklayın; bir öğenin noktasındaki uç onu izler
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Gösterilen yüzeyin iki noktası arasındaki genişliği ölçülendirir: ikisine, sonra çizginin yerine tıklayın; bir öğenin noktasındaki uç onu izler
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Yönlü T parçası: üç telin birleştiği yerde bağlantının iki telinin çıktığı cihazı ve hedeflerinin sırasını belirler
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Yönlü kesişme: orada kesişen iki teli bağlar; çizgisinin her ucu önce düz, sonra enine bağlanır
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Grid kuzeyinin yönü, üstten bakıldığında tesisin arkasından (-z) saat yönünün tersine
@@ -896,6 +900,7 @@ Direction of view	Bakış yönü
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Modüllerin baktığı yön, yukarıdan bakıldığında saat yönünün tersine (0: öne doğru)
 Dirt on the glass	Camdaki kir
 Discard draft	Taslağı at
+Discard the corrected tags	Düzeltilen etiketleri at
 Disconnection of distribution circuits	Dağıtım devrelerinin açması
 Disconnection of final circuits	Son devrelerin açması
 Distance	Mesafe
@@ -904,6 +909,7 @@ Distance from the edge	Kenardan uzaklık
 Distance from the last page before the block; 1: the next number	Bloktan önceki son sayfaya uzaklık; 1: sonraki numara
 Distance in mm	Mesafe (mm)
 Distance of signals and fluids from power	Sinyallerin ve akışkanların güç hatlarına olan mesafesi
+Distance of the line	Çizginin uzaklığı
 Distance of the opening from the left end of the wall, seen from inside the room	Açıklığın, odanın içinden bakıldığında duvarın sol ucuna uzaklığı
 Distance of the points	Noktaların aralığı
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Sacın paralel olduğu yüzeye uzaklığı: bir plakanın mesafe parçalarının uzunluğu
@@ -1069,6 +1075,7 @@ End point	Bitiş noktası
 Enter a user name: other users see it on your locks.	Bir kullanıcı adı girin: diğer kullanıcılar bunu kilitlerinizde görür.
 Enter coordinates	Koordinat gir
 Enter coordinates…	Koordinat gir…
+Enter the structure whose devices are to be numbered.	Cihazları numaralandırılacak yapıyı girin.
 Entry	Giriş
 Equal centre distances horizontally	Yatayda eşit merkez aralığı
 Equal centre distances vertically	Dikeyde eşit merkez aralığı
@@ -1604,6 +1611,7 @@ Length inside an enclosure	Pano içi uzunluk
 Length of a shield pigtail where there is no shield clamp	Ekran kelepçesi olmayan yerlerde ekran pigtail uzunluğu
 Length of the rod	Kazığın uzunluğu
 Length of wires that are not routed in the panel layout	Pano yerleşiminde yönlendirilmemiş tellerin uzunluğu
+Length {}	Uzunluk {}
 Length {} mm	Uzunluk {} mm
 Let AI agents use the open project	Yapay zeka ajanlarının açık projeyi kullanmasına izin ver
 Let go	Serbest bırak
@@ -2073,6 +2081,7 @@ On startup	Başlangıçta
 On the centre line, straight from the luminaires that shine in emergency operation	Orta çizgide, doğrudan acil durum işletiminde yanan armatürlerden
 On the roof, joined to the air-termination conductors; move it to its place	Çatıda, yakalama iletkenlerine bağlı; yerine taşıyın
 One category a line, shown first in this order	Satır başına bir kategori, bu sırayla önce gösterilir
+One counter for different identifying letters (-K1, -KT2, -KA3)	Farklı tanıtıcı harfler için tek sayaç (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Satır başına bir format: hepsinde eşit olan nesneler bir satırı paylaşır
 One leaf	Tek kanat
 One level down	Bir seviye aşağı
@@ -2090,7 +2099,10 @@ Only of this page	Yalnızca bu sayfadan
 Only on pages of these types (none ticked: on all)	Yalnızca bu türdeki sayfalarda (hiçbiri işaretli değil: tümünde)
 Only parts whose function template provides the device's main function	Yalnızca fonksiyon şablonu cihazın ana fonksiyonunu sağlayan parçalar
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
+Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
+Only the devices of a structure	Yalnızca bir yapının cihazları
 Only the largest body	Yalnızca en büyük gövde
+Only the selected devices ({})	Yalnızca seçili cihazlar ({})
 Only when filled	Yalnızca doluysa
 Only while the messages are of an earlier state and the project as it is now is analysed	Yalnızca mesajlar önceki bir duruma aitken ve projenin şimdiki hali analiz edilmişken
 Only within the structure	Yalnızca yapı içinde
@@ -2304,7 +2316,7 @@ Pin-out	Pin dizilimi
 Pinned at the project's revision	Projenin revizyonuna sabitlendi
 Pipe run	Boru güzergâhı
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Odanın duvarında, tavanında veya zemininde, hortumların, boruların ve boru hatlarının boyunca döşendiği boru güzergâhı: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
-Pipe run {} mm – double-click or Enter to finish	Boru güzergâhı {} mm – bitirmek için çift tıklayın veya Enter'a basın
+Pipe run {} – double-click or Enter to finish	Boru güzergâhı {} – bitirmek için çift tıklayın veya Enter'a basın
 Piston speed: {} m/s	Piston hızı: {} m/s
 Pitch	Eğim
 Pitch X / Y	Aralık X / Y
@@ -2703,7 +2715,7 @@ Route wires in 3D	Telleri 3D olarak yönlendir
 Routed in {}: {} m, {} bends	{} içinde yönlendirildi: {} m, {} büküm
 Routing around symbols	Sembollerin etrafından yönlendirme
 Routing path	Yönlendirme yolu
-Routing path {} mm – double-click or Enter to finish	Yönlendirme yolu {} mm – bitirmek için çift tıklayın veya Enter'a basın
+Routing path {} – double-click or Enter to finish	Yönlendirme yolu {} – bitirmek için çift tıklayın veya Enter'a basın
 Routing paths	Yönlendirme yolları
 Routing the cables and wires again… the routes shown are from before the last change	Kablolar ve teller yeniden güzergahlanıyor… gösterilen güzergahlar son değişiklikten öncesine ait
 Row	Satır
@@ -2853,6 +2865,7 @@ Select device	Cihaz seç
 Select none	Hiçbirini seçme
 Select objects on the page first	Önce sayfada nesneleri seçin
 Select on this page	Bu sayfada seç
+Select the devices to number on the page.	Numaralandırılacak cihazları sayfada seçin.
 Select wire	Teli seç
 Select wires on this page	Bu sayfadaki telleri seç
 Selection ({})	Seçim ({})
@@ -3586,6 +3599,8 @@ Undo list	Geri alma listesi
 Undo {} steps	{} adımı geri al
 Unexpected answer of the service: {}	Hizmetten beklenmeyen yanıt: {}
 Ungroup	Gruplamayı kaldır
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	2B görünümlerde ve montaj yerleşimi sayfalarında gösterilen ölçülerin birimleri, tüm panolar için; ölçüler mm olarak girilir
+Units of the layout	Yerleşimin birimleri
 Unknown connection	Bilinmeyen bağlantı
 Unknown harness	Bilinmeyen kablo demeti
 Unlock all	Tümünün kilidini aç
@@ -3668,6 +3683,7 @@ Wall {}, {}	Duvar {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Duvar {}, {} m: taşımak için sürükleyin, donatmak için çift tıklayarak gösterin
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Duvar {}, {} m: duvar görünümünde gösterilen duvar (vurgulu); taşımak için sürükleyin
 Wall {}, {}, to another room	Duvar {}, {}, başka bir odaya
+Wall {}: moved by {}	Duvar {}: {} taşındı
 Wall-mounted part	Duvara monte parça
 Walls	Duvarlar
 Walls and ceiling	Duvarlar ve tavan
@@ -3711,6 +3727,7 @@ Whole building	Tüm bina
 Whole line-up	Tüm sıra
 Whole page	Sayfanın tamamı
 Whole page: {}	Sayfanın tamamı: {}
+Whole project	Tüm proje
 Whole words	Tam sözcükler
 Width / going	Genişlik / basamak
 Width / height (mm)	Genişlik / yükseklik (mm)
@@ -3752,6 +3769,7 @@ Wiring space between devices and ducts	Cihazlar ve kanallar arasındaki kablolam
 With a user account of the server; replaces the access token	Sunucunun bir kullanıcı hesabıyla; erişim belirtecinin yerini alır
 With daylight	Gün ışığıyla
 With everything below it	Altındaki her şeyle birlikte
+With everything below it: =A1 takes the devices of =A1.P2 too	Altındaki her şeyle birlikte: =A1, =A1.P2 cihazlarını da alır
 With its middle where the roof was clicked in the 3D view	Ortası 3B görünümde çatıya tıklanan yerde
 With the current pages; the approvals so far become void	Geçerli sayfalarla; şimdiye kadarki onaylar geçersiz olur
 With the enclosure	Pano ile
@@ -3783,7 +3801,7 @@ Writes the saved workspaces to a file for another computer	Kaydedilen çalışma
 Writing the cache of the project folder	Proje klasörünün önbelleği yazılıyor
 Writing…	Yazıyor…
 X axis	X ekseni
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Y ekseni
 YYYY-MM-DD	YYYY-AA-GG
 Year	Yıl
@@ -3914,6 +3932,7 @@ vertical	dikey
 with bus cables	bus kablolarıyla
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	temel noktadan x y · son noktadan @dx dy veya @uzunluk<açı · sayfada !x y (her zaman mm, ızgara biriminde de; saat yönünün tersine derece) · Boş alanda Enter şekli bitirir
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   referans noktasının {} m doğusu, {} m kuzeyi
 {}  (door)	{}  (kapı)
 {}  (free)	{}  (boş)
@@ -4212,6 +4231,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} adres değiştirildi
 {}: {} changes in the open project (not saved yet)	{}: açık projede {} değişiklik (henüz kaydedilmedi)
 {}: {} changes saved	{}: {} değişiklik kaydedildi
+{}: {} east, {} north, {}° from north	{}: {} doğu, {} kuzey, kuzeyden {}°
 {}: {} holes, {} cutouts	{}: {} delik, {} kesim
 {}: {} is on	{}: {} açık
 {}: {} slots, ports {}	{}: {} slot, portlar {}

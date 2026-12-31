@@ -149,7 +149,7 @@ fn auto_label(prj: &Project, e: &Enclosure, it: &PanelItem, face: Face, inside: 
         _ if it.kind.is_profile() && !(it.kind == ItemKind::Duct && face == Face::Door && !inside) => {
             let along = if it.horizontal() { 0.0 } else { 90.0 };
             let rule = tags.rule(it.kind);
-            let texts = scheme_text(tags, it).map_or_else(|| profile_texts(it), |t| vec![t]);
+            let texts = scheme_text(tags, it).map_or_else(|| profile_texts(it, prj.layout.units), |t| vec![t]);
             if let Some(r) = rule {
                 let wanted = height(rule, (it.w.min(it.h) * 0.5).min(30.0) * k, 0.0);
                 let turned = angle(rule, along, widest(&texts[0], wanted), it.w * k);

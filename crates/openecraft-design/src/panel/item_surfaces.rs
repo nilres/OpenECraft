@@ -163,6 +163,7 @@ pub fn remove_surface(e: &mut Enclosure, face: Face) -> bool {
     e.item_surfaces.retain(|s| s.id != id);
     let gone: Vec<u64> = e.items.iter().filter(|i| i.face == face).map(|i| i.id).collect();
     super::remove_items(e, &gone);
+    e.face_dimensions.retain(|d| d.face != face);
     true
 }
 
@@ -171,6 +172,7 @@ pub(super) fn drop_orphans(e: &mut Enclosure) {
     while let Some(face) = e.item_surfaces.iter().find(|s| e.item(s.item).is_none()).map(|s| Face::Plane(s.id, 0)) {
         e.item_surfaces.retain(|s| Face::Plane(s.id, 0) != face);
         e.items.retain(|i| i.face != face);
+        e.face_dimensions.retain(|d| d.face != face);
     }
 }
 

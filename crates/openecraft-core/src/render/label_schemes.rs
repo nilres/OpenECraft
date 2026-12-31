@@ -67,7 +67,7 @@ impl Derived for Items<'_> {
         let mm = |x: f32| Value::Num((f64::from(x) * 10.0).round() / 10.0);
         let profile = it.kind.is_profile();
         Some(match name {
-            "label" if profile => text(it.profile_label()),
+            "label" if profile => text(it.profile_label(self.prj.layout.units)),
             "label" if it.kind == ItemKind::Accessory => text(item_labels::accessory_text(it)),
             "label" | "short_tag" => text(PageTags::page(None).text(self.prj, self.e, it)),
             "kind" => Value::Text(Labelled::of(it.kind)?.key().into()),

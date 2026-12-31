@@ -437,6 +437,7 @@ Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
 Italic	Kursivointi
 Item ids (default: the whole page)	Kohteiden tunnisteet (oletus: koko sivu)
+Item {} has no point {}	Elementillä {} ei ole pistettä {}
 Items	Kohteet
 Its MPP tracker (input), from 1	Sen MPP-seurain (tulo), alkaen 1
 Job	Työ

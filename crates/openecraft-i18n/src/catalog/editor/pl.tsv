@@ -705,6 +705,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeci
 Corner {}	Narożnik {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Narożnik: dwa przewody pod kątem prostym; przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone
 Correct the element in its field, or switch to the Text tab to drop it.	Popraw element w jego polu lub przejdź na kartę Tekst, aby go odrzucić.
+Correct the tags in red to number the devices.	Popraw oznaczenia na czerwono, aby ponumerować urządzenia.
 Counted as 0 kg, no part: {}	Liczone jako 0 kg, bez części: {}
 Counted as 0 kg, no weight: {}	Liczone jako 0 kg, bez masy: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Przeciwnie do ruchu wskazówek zegara, np. 90 dla tekstów biegnących w górę
@@ -749,7 +750,7 @@ Cut length step	Krok długości cięcia
 Cut length step cables	Krok długości cięcia kabli
 Cut length step tubes	Krok długości cięcia węży
 Cut length step wires	Krok długości cięcia przewodów
-Cutout {} × {} mm	Wycięcie {} × {} mm
+Cutout {}	Wycięcie {}
 Cutting allowance per end	Naddatek cięcia na koniec
 Cycle time	Czas cyklu
 DC leads	Przewody DC
@@ -880,6 +881,9 @@ Diameter of the rod	Średnica iglicy
 Dictionary for translators: one column per language	Słownik dla tłumaczy: jedna kolumna na język
 Digits	Cyfry
 Dimension	Wymiar
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Wymiaruj wysokość między dwoma punktami pokazanej powierzchni: kliknij oba, potem miejsce linii; koniec na punkcie elementu podąża za nim
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Wymiaruj odległość w linii prostej między dwoma punktami pokazanej powierzchni: kliknij oba, potem miejsce linii; koniec na punkcie elementu podąża za nim
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Wymiaruj szerokość między dwoma punktami pokazanej powierzchni: kliknij oba, potem miejsce linii; koniec na punkcie elementu podąża za nim
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Trójnik kierunkowy: tam, gdzie spotykają się trzy przewody, wskazuje urządzenie, od którego wychodzą dwa przewody połączenia, i kolejność ich celów
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Skrzyżowanie kierunkowe: łączy dwa krzyżujące się tam przewody; każdy koniec jego linii jest łączony najpierw na wprost, a potem poprzecznie
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Kierunek północy siatki, przeciwnie do ruchu wskazówek zegara patrząc z góry od tyłu instalacji (-z)
@@ -887,6 +891,7 @@ Direction of view	Kierunek patrzenia
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Kierunek, w którym zwrócone są moduły, przeciwnie do ruchu wskazówek zegara patrząc z góry (0: do przodu)
 Dirt on the glass	Zabrudzenie szyby
 Discard draft	Odrzuć wersję roboczą
+Discard the corrected tags	Odrzuć poprawione oznaczenia
 Disconnection of distribution circuits	Wyłączenie obwodów rozdzielczych
 Disconnection of final circuits	Wyłączenie obwodów odbiorczych
 Distance	Odległość
@@ -895,6 +900,7 @@ Distance from the edge	Odległość od krawędzi
 Distance from the last page before the block; 1: the next number	Odstęp od ostatniej strony przed blokiem; 1: następny numer
 Distance in mm	Odległość w mm
 Distance of signals and fluids from power	Odległość sygnałów i płynów od obwodów mocy
+Distance of the line	Odległość linii
 Distance of the opening from the left end of the wall, seen from inside the room	Odległość otworu od lewego końca ściany, patrząc z wnętrza pomieszczenia
 Distance of the points	Odstęp między punktami
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Odległość blachy od powierzchni, do której jest równoległa: długość kołków dystansowych płyty
@@ -1058,6 +1064,7 @@ End point	Punkt końcowy
 Enter a user name: other users see it on your locks.	Wprowadź nazwę użytkownika: inni użytkownicy widzą ją przy Twoich blokadach.
 Enter coordinates	Wprowadź współrzędne
 Enter coordinates…	Wprowadź współrzędne…
+Enter the structure whose devices are to be numbered.	Podaj strukturę, której urządzenia mają zostać ponumerowane.
 Entry	Wpis
 Equal centre distances horizontally	Równe odległości środków w poziomie
 Equal centre distances vertically	Równe odległości środków w pionie
@@ -1590,6 +1597,7 @@ Length inside an enclosure	Długość wewnątrz obudowy
 Length of a shield pigtail where there is no shield clamp	Długość pigtailu ekranu tam, gdzie nie ma zacisku ekranu
 Length of the rod	Długość uziomu
 Length of wires that are not routed in the panel layout	Długość przewodów, które nie są poprowadzone w zabudowie szafy
+Length {}	Długość {}
 Length {} mm	Długość {} mm
 Let AI agents use the open project	Pozwól agentom AI korzystać z otwartego projektu
 Let go	Zwolnij
@@ -2059,6 +2067,7 @@ On startup	Przy uruchomieniu
 On the centre line, straight from the luminaires that shine in emergency operation	Na osi, bezpośrednio od opraw świecących podczas pracy awaryjnej
 On the roof, joined to the air-termination conductors; move it to its place	Na dachu, połączona ze zwodami; przesuń ją na jej miejsce
 One category a line, shown first in this order	Jedna kategoria w wierszu, pokazywane najpierw w tej kolejności
+One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden licznik dla różnych liter kodu (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Jeden format na wiersz: obiekty równe we wszystkich dzielą wiersz
 One leaf	Jedno skrzydło
 One level down	Poziom niżej
@@ -2076,7 +2085,10 @@ Only of this page	Tylko z tej strony
 Only on pages of these types (none ticked: on all)	Tylko na stronach tych typów (żaden nie zaznaczony: na wszystkich)
 Only parts whose function template provides the device's main function	Tylko artykuły, których szablon funkcji zapewnia funkcję główną urządzenia
 Only rows that pass all filters are shown	Wyświetlane są tylko wiersze spełniające wszystkie filtry
+Only tags with a question mark (pasted to number later)	Tylko oznaczenia ze znakiem zapytania (wklejone do późniejszej numeracji)
+Only the devices of a structure	Tylko urządzenia struktury
 Only the largest body	Tylko największa bryła
+Only the selected devices ({})	Tylko wybrane urządzenia ({})
 Only when filled	Tylko gdy wypełnione
 Only while the messages are of an earlier state and the project as it is now is analysed	Tylko dopóki komunikaty pochodzą z wcześniejszego stanu, a projekt w obecnej postaci jest przeanalizowany
 Only within the structure	Tylko w obrębie struktury
@@ -2289,7 +2301,7 @@ Pin-out	Rozkład pinów
 Pinned at the project's revision	Przypięty do rewizji projektu
 Pipe run	Trasa rurociągu
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Trasa rurociągu na ścianie, suficie lub podłodze pomieszczenia, wzdłuż której prowadzi się węże, rurki i rury: kliknij narożniki, dwukrotne kliknięcie lub Enter kończy
-Pipe run {} mm – double-click or Enter to finish	Trasa rurociągu {} mm – dwukrotne kliknięcie lub Enter kończy
+Pipe run {} – double-click or Enter to finish	Trasa rurociągu {} – dwukrotne kliknięcie lub Enter kończy
 Piston speed: {} m/s	Prędkość tłoka: {} m/s
 Pitch	Nachylenie
 Pitch X / Y	Rozstaw X / Y
@@ -2685,7 +2697,7 @@ Route wires in 3D	Prowadź przewody w 3D
 Routed in {}: {} m, {} bends	Poprowadzony w {}: {} m, zagięcia: {}
 Routing around symbols	Prowadzenie wokół symboli
 Routing path	Ścieżka prowadzenia
-Routing path {} mm – double-click or Enter to finish	Ścieżka prowadzenia {} mm – dwukrotne kliknięcie lub Enter kończy
+Routing path {} – double-click or Enter to finish	Ścieżka prowadzenia {} – dwukrotne kliknięcie lub Enter kończy
 Routing paths	Ścieżki prowadzenia
 Routing the cables and wires again… the routes shown are from before the last change	Ponowne prowadzenie kabli i przewodów… pokazane trasy są sprzed ostatniej zmiany
 Row	Wiersz
@@ -2833,6 +2845,7 @@ Select device	Wybierz urządzenie
 Select none	Nie zaznaczaj niczego
 Select objects on the page first	Najpierw zaznacz obiekty na stronie
 Select on this page	Zaznacz na tej stronie
+Select the devices to number on the page.	Wybierz na stronie urządzenia do ponumerowania.
 Select wire	Wybierz przewód
 Select wires on this page	Zaznacz przewody na tej stronie
 Selection ({})	Zaznaczenie ({})
@@ -3558,6 +3571,8 @@ Undo list	Lista cofania
 Undo {} steps	Cofnij kroki: {}
 Unexpected answer of the service: {}	Nieoczekiwana odpowiedź usługi: {}
 Ungroup	Rozgrupuj
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Jednostki wymiarów i rozmiarów pokazywanych w widokach 2D i na stronach zabudowy, dla wszystkich szaf; rozmiary podaje się w mm
+Units of the layout	Jednostki układu
 Unknown connection	Nieznane połączenie
 Unknown harness	Nieznana wiązka
 Unlock all	Odblokuj wszystko
@@ -3639,6 +3654,7 @@ Wall {}, {}	Ściana {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Ściana {}, {} m: przeciągnij, aby przesunąć, dwuklik pokazuje ją do wyposażenia
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Ściana {}, {} m: ściana pokazana w widoku ściany (wyróżniona); przeciągnij, aby przesunąć
 Wall {}, {}, to another room	Ściana {}, {}, do innego pomieszczenia
+Wall {}: moved by {}	Ściana {}: przesunięta o {}
 Wall-mounted part	Artykuł naścienny
 Walls	Ściany
 Walls and ceiling	Ściany i sufit
@@ -3682,6 +3698,7 @@ Whole building	Cały budynek
 Whole line-up	Cały szereg
 Whole page	Cała strona
 Whole page: {}	Cała strona: {}
+Whole project	Cały projekt
 Whole words	Całe wyrazy
 Width / going	Szerokość / stopień
 Width / height (mm)	Szerokość / wysokość (mm)
@@ -3723,6 +3740,7 @@ Wiring space between devices and ducts	Przestrzeń na okablowanie między urząd
 With a user account of the server; replaces the access token	Z kontem użytkownika serwera; zastępuje token dostępu
 With daylight	Ze światłem dziennym
 With everything below it	Wraz z całą zawartością poniżej
+With everything below it: =A1 takes the devices of =A1.P2 too	Ze wszystkim poniżej: =A1 obejmuje też urządzenia =A1.P2
 With its middle where the roof was clicked in the 3D view	Ze środkiem w miejscu kliknięcia dachu w widoku 3D
 With the current pages; the approvals so far become void	Z bieżącymi stronami; dotychczasowe zatwierdzenia tracą ważność
 With the enclosure	Z szafą
@@ -3753,7 +3771,7 @@ Writes the saved workspaces to a file for another computer	Zapisuje zapisane obs
 Writing the cache of the project folder	Zapisywanie pamięci podręcznej folderu projektu
 Writing…	Pisanie…
 X axis	Oś X
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Oś Y
 YYYY-MM-DD	RRRR-MM-DD
 Year	Rok
@@ -3882,6 +3900,7 @@ vertical	pionowo
 with bus cables	z kablami magistrali
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y od punktu bazowego · @dx dy lub @długość<kąt od ostatniego punktu · !x y na stronie (zawsze mm, także w jednostkach siatki; stopnie przeciwnie do ruchu wskazówek zegara) · Enter w pustym polu kończy kształt
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m na wschód, {} m na północ od punktu odniesienia
 {}  (door)	{}  (drzwi)
 {}  (free)	{}  (wolna)
@@ -4183,6 +4202,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: zmienione adresy: {}
 {}: {} changes in the open project (not saved yet)	{}: {} zmian w otwartym projekcie (jeszcze niezapisanych)
 {}: {} changes saved	{}: zapisano zmiany: {}
+{}: {} east, {} north, {}° from north	{}: {} na wschód, {} na północ, {}° od północy
 {}: {} holes, {} cutouts	{}: otwory: {}, wycięcia: {}
 {}: {} is on	{}: włączone {}
 {}: {} slots, ports {}	{}: gniazda: {}, porty {}

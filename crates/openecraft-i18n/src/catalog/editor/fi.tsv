@@ -1093,6 +1093,7 @@ Corner {}	Kulma {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
 Corners	Kulmat
 Correct the element in its field, or switch to the Text tab to drop it.	Korjaa elementti sen kentässä tai hylkää se siirtymällä Teksti-välilehdelle.
+Correct the tags in red to number the devices.	Korjaa punaiset tunnukset, jotta laitteet voidaan numeroida.
 Could not acquire all locks. The cable was not renamed.	Kaikkia lukituksia ei saatu. Kaapelia ei nimetty uudelleen.
 Could not prepare the recovery data.	Palautustietoja ei voitu valmistella.
 Could not save the sign-in preference on this device.	Kirjautumisasetusta ei voitu tallentaa tälle laitteelle.
@@ -1156,7 +1157,7 @@ Cut length step	Katkaisupituuden askel
 Cut length step cables	Katkaisupituuden askel kaapelit
 Cut length step tubes	Katkaisupituuden askel putket
 Cut length step wires	Katkaisupituuden askel johdot
-Cutout {} × {} mm	Aukko {} × {} mm
+Cutout {}	Aukko {}
 Cuts the model open at a plane: what lies beyond it is left out	Leikkaa mallin auki tasossa: sen taakse jäävä osa jätetään pois
 Cutting allowance per end	Katkaisuvara päätä kohden
 Cycle time	Kiertoaika
@@ -1343,6 +1344,9 @@ Different conditions	Eri ehdot
 Digest	Tiiviste
 Digits	Numeroita
 Dimension	Mitoitus
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Mitoita korkeus näytetyn pinnan kahden pisteen välillä: napsauta molempia ja sitten viivan paikkaa; kohteen pisteessä oleva pää seuraa kohdetta
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Mitoita suora etäisyys näytetyn pinnan kahden pisteen välillä: napsauta molempia ja sitten viivan paikkaa; kohteen pisteessä oleva pää seuraa kohdetta
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Mitoita leveys näytetyn pinnan kahden pisteen välillä: napsauta molempia ja sitten viivan paikkaa; kohteen pisteessä oleva pää seuraa kohdetta
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Suunnattu T-haara: kohdassa, jossa kolme johdinta kohtaa, se määrää laitteen, josta liitoksen kaksi johdinta lähtevät, ja kohteiden järjestyksen
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Suunnattu risteys: yhdistää siinä risteävät kaksi johdinta; linjan kumpikin pää johdotetaan ensin suoraan ja sitten poikittain
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Karttapohjoisen suunta vastapäivään ylhäältä katsottuna laitoksen takaosasta (-z)
@@ -1353,6 +1357,7 @@ Disabled	Pois käytöstä
 Discard draft	Hylkää luonnos
 Discard the branch {} with its changes? This cannot be undone.	Hylätäänkö haara {} muutoksineen? Tätä ei voi kumota.
 Discard the changes made since text mode began	Hylkää tekstitilan alkamisen jälkeen tehdyt muutokset
+Discard the corrected tags	Hylkää korjatut tunnukset
 Disconnection of distribution circuits	Jakelupiirien poiskytkentä
 Disconnection of final circuits	Ryhmäjohtojen poiskytkentä
 Dismiss the suggestion	Hylkää ehdotus
@@ -1365,6 +1370,7 @@ Distance from the edge	Etäisyys reunasta
 Distance from the last page before the block; 1: the next number	Etäisyys lohkoa edeltävästä sivusta; 1: seuraava numero
 Distance in mm	Etäisyys (mm)
 Distance of signals and fluids from power	Signaalien ja fluidien etäisyys teholinjoista
+Distance of the line	Viivan etäisyys
 Distance of the opening from the left end of the wall, seen from inside the room	Aukon etäisyys seinän vasemmasta päästä tilan sisältä katsottuna
 Distance of the points	Pisteiden väli
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Levyn etäisyys pinnasta, jonka kanssa se on yhdensuuntainen: levyn välitappien pituus
@@ -1586,6 +1592,7 @@ Enter a user name and a valid HTTP or HTTPS server address to remember this sign
 Enter a user name: other users see it on your locks.	Kirjoita käyttäjänimi: muut käyttäjät näkevät sen lukituksissasi.
 Enter coordinates	Syötä koordinaatit
 Enter coordinates…	Syötä koordinaatit…
+Enter the structure whose devices are to be numbered.	Anna rakenne, jonka laitteet numeroidaan.
 Entries of a list	Luettelon tietueet
 Entry	Merkintä
 Equal centre distances horizontally	Yhtä suuret keskipistevälit vaakasuunnassa
@@ -2339,6 +2346,7 @@ Length of a shield pigtail where there is no shield clamp	Suojavaipan punoksen p
 Length of the rod	Sauvan pituus
 Length of the wall; its end moves, the next wall with it	Seinän pituus; sen pää siirtyy ja seuraava seinä mukana
 Length of wires that are not routed in the panel layout	Niiden johtojen pituus, joita ei ole reititetty kaappiasennuksessa
+Length {}	Pituus {}
 Length {} mm	Pituus {} mm
 Length; its end moves	Pituus; sen pää siirtyy
 Lengths in inches, the NFPA symbols and the ladder frame of 11 x 17 in whose rungs are numbered after the page (page 20: 2001 to 2060); off: millimetres and IEC	Pituudet tuumina, NFPA-symbolit ja 11 x 17 in tikapuukehys, jonka askelmat numeroidaan sivun mukaan (sivu 20: 2001–2060); pois: millimetrit ja IEC
@@ -3001,6 +3009,7 @@ On the centre line, straight from the luminaires that shine in emergency operati
 On the roof, joined to the air-termination conductors; move it to its place	Katolla, yhdistetty sieppausjohtimiin; siirrä se paikalleen
 One KBL file (VDA 4964) per harness	Yksi KBL-tiedosto (VDA 4964) johtosarjaa kohden
 One category a line, shown first in this order	Yksi luokka riviä kohti, näytetään ensin tässä järjestyksessä
+One counter for different identifying letters (-K1, -KT2, -KA3)	Yksi laskuri eri tunnuskirjaimille (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Yksi muoto riviä kohti: kohteet, jotka ovat kaikissa samat, jakavat rivin
 One leaf	Yksi lehti
 One level down	Taso alemmas
@@ -3022,8 +3031,11 @@ Only on pages of these types (none ticked: on all)	Vain näiden tyyppien sivuill
 Only parts whose function template provides the device's main function	Vain osat, joiden toimintomalli tarjoaa laitteen päätoiminnon
 Only rows that pass all filters are shown	Vain rivit, jotka läpäisevät kaikki suodattimet, näytetään
 Only suggest changes of safety checks and rule sets	Vain ehdota muutoksia turvallisuustarkistuksiin ja sääntöjoukkoihin
+Only tags with a question mark (pasted to number later)	Vain kysymysmerkilliset tunnukset (liitetty myöhemmin numeroitaviksi)
+Only the devices of a structure	Vain yhden rakenteen laitteet
 Only the devices wired directly (with cable and core)	Vain suoraan johdotetut laitteet (kaapelilla ja johtimella)
 Only the largest body	Vain suurin kappale
+Only the selected devices ({})	Vain valitut laitteet ({})
 Only when filled	Vain kun täytetty
 Only while the messages are of an earlier state and the project as it is now is analysed	Vain kun ilmoitukset ovat aiemmasta tilasta ja projekti nykyisessä muodossaan on analysoitu
 Only with {} connection points	Vain {} liitäntäpisteellä
@@ -3312,7 +3324,7 @@ Pins and sockets	Nastat ja holkit
 Pins of the housing	Kotelon nastat
 Pipe run	Putkireitti
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Putkireitti huoneen seinällä, katossa tai lattialla, jota pitkin letkut, putket ja putkistot reititetään: napsauta kulmat, lopeta kaksoisnapsautuksella tai Enterillä
-Pipe run {} mm – double-click or Enter to finish	Putkireitti {} mm – lopeta kaksoisnapsautuksella tai Enterillä
+Pipe run {} – double-click or Enter to finish	Putkireitti {} – lopeta kaksoisnapsautuksella tai Enterillä
 Piston speed: {} m/s	Männän nopeus: {} m/s
 Pitch	Kattokaltevuus
 Pitch X / Y	Jako X / Y
@@ -3888,7 +3900,7 @@ Routes are laid by hand on the mounting plate and in the 3D view	Käsin reititys
 Routing around symbols	Reititys symbolien ympäri
 Routing network	Reititysverkko
 Routing path	Reitityspolku
-Routing path {} mm – double-click or Enter to finish	Reitityspolku {} mm – lopeta kaksoisnapsautuksella tai Enterillä
+Routing path {} – double-click or Enter to finish	Reitityspolku {} – lopeta kaksoisnapsautuksella tai Enterillä
 Routing paths	Reitityspolut
 Routing rule {}: step {} is skipped	Reitityssääntö {}: vaihe {} ohitetaan
 Routing the cables and wires again… the routes shown are from before the last change	Kaapeleita ja johtimia reititetään uudelleen… näytetyt reitit ovat ennen viimeistä muutosta
@@ -4072,6 +4084,7 @@ Select none	Poista valinnat
 Select objects on the page first	Valitse ensin kohteita sivulta
 Select on this page	Valitse tällä sivulla
 Select one object on the page	Valitse yksi objekti sivulta
+Select the devices to number on the page.	Valitse sivulta numeroitavat laitteet.
 Select the next one to follow	Valitse seuraava seurattava
 Select the one to follow	Valitse seurattava
 Select wire	Valitse johdin
@@ -5258,6 +5271,8 @@ Unexpected answer of the service: {}	Palvelun odottamaton vastaus: {}
 Ungroup	Pura ryhmittely
 Uninstall	Poista asennus
 Uninstall {} and delete its folder?	Poistetaanko kohteen {} asennus ja sen kansio?
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Mitoitusten ja näytettävien mittojen yksiköt 2D-näkymissä ja asettelusivuilla, kaikille koteloille; mitat syötetään millimetreinä
+Units of the layout	Asettelun yksiköt
 Unknown connection	Tuntematon liitäntä
 Unknown harness	Tuntematon johtosarja
 Unlock all	Avaa kaikkien lukitus
@@ -5367,7 +5382,7 @@ Wall {}, {}	Seinä {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Seinä {}, {} m: siirrä vetämällä, kaksoisnapsautus näyttää sen varustettavaksi
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Seinä {}, {} m: seinänäkymässä näkyvä seinä (korostettu); siirrä vetämällä
 Wall {}, {}, to another room	Seinä {}, {}, toiseen tilaan
-Wall {}: moved by {} mm	Seinä {}: siirretty {} mm
+Wall {}: moved by {}	Seinä {}: siirretty {}
 Wall-mounted part	Seinäasennettava osa
 Walls	Seinät
 Walls and ceiling	Seinät ja katto
@@ -5476,6 +5491,7 @@ With a short-circuit protective device at or upstream of the incoming terminals;
 With a user account of the server; replaces the access token	Palvelimen käyttäjätilillä; korvaa käyttöoikeustokenin
 With daylight	Päivänvalon kanssa
 With everything below it	Kaikkine alla olevineen
+With everything below it: =A1 takes the devices of =A1.P2 too	Kaikki sen alla olevat mukaan lukien: =A1 ottaa myös rakenteen =A1.P2 laitteet
 With its middle where the roof was clicked in the 3D view	Keskikohta siinä, missä kattoa napsautettiin 3D-näkymässä
 With the current pages; the approvals so far become void	Nykyisillä sivuilla; tähänastiset hyväksynnät mitätöityvät
 With the enclosure	Kotelon kanssa
@@ -5520,7 +5536,7 @@ Writing…	Kirjoittaa…
 Written over: {}	Korvattu: {}
 X axis	X-akseli
 X from the column of the page path	X sivupolun sarakkeesta
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Y-akseli
 Y from the row of the page path	Y sivupolun riviltä
 YYYY-MM-DD	VVVV-KK-PP
@@ -5707,6 +5723,7 @@ with bus cables	väyläkaapeleineen
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y peruspisteestä · @dx dy tai @pituus<kulma viimeisestä pisteestä · !x y sivulla (aina mm, myös ruudukon yksiköissä; astetta vastapäivään) · Enter tyhjässä kentässä päättää muodon
 x {} mm, z {} mm	x {} mm, z {} mm
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m itään, {} m pohjoiseen vertailupisteestä
 {}  (door)	{}  (ovi)
 {}  (free)	{}  (vapaa)
@@ -6124,6 +6141,7 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {}: {} changes in the open project (not saved yet)	{}: {} muutosta avoimessa projektissa (ei vielä tallennettu)
 {}: {} changes saved	{}: {} muutosta tallennettu
 {}: {} circuits behind {} residual current devices	{}: {} virtapiiriä {} vikavirtasuojan takana
+{}: {} east, {} north, {}° from north	{}: {} itään, {} pohjoiseen, {}° pohjoisesta
 {}: {} fields differ	{}: {} kenttää poikkeaa
 {}: {} holes, {} cutouts	{}: {} reikää, {} aukkoa
 {}: {} is on	{}: {} on päällä
