@@ -924,6 +924,8 @@ In engineering	設計中
 In production	製造中
 In the ceiling, along the walls	天井内、壁沿い
 In the floor, along the walls	床内、壁沿い
+Inches, decimal	インチ、小数
+Inches, fractions	インチ、分数
 Incoming supply	受電
 Indicator lamp	表示灯
 Indicator lamp HL (GB)	表示灯 HL (GB)
@@ -1016,6 +1018,7 @@ Kilovolt-ampere	キロボルトアンペア
 Kilowatt	キロワット
 Kilowatt-hour	キロワット時
 Kitchen	キッチン
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	ラベリングスキーム (既定: プロジェクトで選択されているスキーム)
 Labeling scheme {} comes from standard {}, further down the list than {}	ラベリングスキーム {} は規格 {} からのもので、リストで {} より下にあります
@@ -1172,6 +1175,7 @@ Meter	メーター
 Meters, current transformers and drives in the main circuit	主回路の計測器、変流器、ドライブ
 Milliampere	ミリアンペア
 Millibar	ミリバール
+Millimetres	ミリメートル
 Millisecond	ミリ秒
 Millivolt	ミリボルト
 Minimum	最小
@@ -2457,6 +2461,7 @@ Twin ferrule {} mm² {}	ツインフェルール {} mm² {}
 Twin ferrules	ツインフェルール
 Two connection points are named {}.	2 つの接続ポイントの名前が {} です。
 Two connection symbols on page {} lie on the same point	ページ {} の2つの接続シンボルが同じ点にあります
+Two devices of this run would get the tag {}	この番号付けでは 2 つのデバイスがタグ {} になります
 Two pages would get the same name	2 つのページが同じ名前になります
 Two points of an escape route lie on each other	避難経路の2点が重なっています
 Two-way switch (installation)	3 路スイッチ (屋内配線)
@@ -2861,6 +2866,7 @@ yellow	黄
 {} {}: bends closer than the bend radius ({} mm)	{} {}: 曲げが曲げ半径 ({} mm) より小さくなっています
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: 経由点の間に半径 {} mm で曲がる余地がありません。経由点なしで配線されます。経由点をもっと離してください。
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: 単線結線図では接続されていますが、回路図では接続されていません
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}、MPPトラッカー {}：ストリングの電圧が異なります（{} V と {} V）
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}、MPPトラッカー {}：ストリングは {} A を供給し、使用できる {} A を超えています（出力が制限されます）
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}、MPPトラッカー {}：ストリングの短絡電流は {} A に達し、許容値 {} A を超えています

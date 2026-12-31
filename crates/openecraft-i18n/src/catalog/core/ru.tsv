@@ -963,6 +963,8 @@ In engineering	В проектировании
 In production	В производстве
 In the ceiling, along the walls	В потолке, вдоль стен
 In the floor, along the walls	В полу, вдоль стен
+Inches, decimal	Дюймы, десятичные
+Inches, fractions	Дюймы, дроби
 Incoming supply	Ввод питания
 Indicator lamp	Сигнальная лампа
 Indicator lamp HL (GB)	Сигнальная лампа HL (GB)
@@ -1067,6 +1069,7 @@ Kilovolt-ampere	Киловольт-ампер
 Kilowatt	Киловатт
 Kilowatt-hour	Киловатт-час
 Kitchen	Кухня
+L = {}	L = {}
 LED	Светодиод
 Labeling scheme (default: the scheme selected in the project)	Схема маркировки (по умолчанию: схема, выбранная в проекте)
 Labeling scheme {} comes from standard {}, further down the list than {}	Схема маркировки {} взята из стандарта {}, ниже по списку, чем {}
@@ -1225,6 +1228,7 @@ Meters, current transformers and drives in the main circuit	Измеритель
 Metric horsepower	Лошадиная сила (метрическая)
 Milliampere	Миллиампер
 Millibar	Миллибар
+Millimetres	Миллиметры
 Millisecond	Миллисекунда
 Millivolt	Милливольт
 Minimum	Минимум
@@ -2561,6 +2565,7 @@ Twin ferrule {} mm² {}	Двойной наконечник-гильза {} мм
 Twin ferrules	Двойные наконечники-гильзы
 Two connection points are named {}.	Две точки подключения называются {}.
 Two connection symbols on page {} lie on the same point	Два символа соединений на странице {} лежат в одной точке
+Two devices of this run would get the tag {}	Два устройства этой нумерации получили бы обозначение {}
 Two pages would get the same name	Два листа получили бы одно и то же имя
 Two points of an escape route lie on each other	Две точки эвакуационного пути лежат друг на друге
 Two-way switch (installation)	Проходной выключатель (электроустановочный)
@@ -2979,6 +2984,7 @@ yellow	жёлтый
 {} {}: bends closer than the bend radius ({} mm)	{} {}: изгибы меньше радиуса изгиба ({} мм)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: опорные точки не оставляют места для изгиба с радиусом {} мм. Прокладывается без опорных точек; раздвиньте их.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: соединены на однолинейной схеме, но не на схеме
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-трекер {}: его цепочки различаются по напряжению ({} В и {} В)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-трекер {}: цепочки дают {} А, больше {} А, которые он использует (мощность ограничивается)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-трекер {}: цепочки достигают тока короткого замыкания {} А, больше допустимых {} А

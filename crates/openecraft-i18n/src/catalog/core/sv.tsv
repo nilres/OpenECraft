@@ -965,6 +965,8 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I taket, längs väggarna
 In the floor, along the walls	I golvet, längs väggarna
+Inches, decimal	Tum, decimala
+Inches, fractions	Tum, bråk
 Incoming supply	Inkommande matning
 Indicator lamp	Signallampa
 Indicator lamp HL (GB)	Signallampa HL (GB)
@@ -1069,6 +1071,7 @@ Kilovolt-ampere	Kilovoltampere
 Kilowatt	Kilowatt
 Kilowatt-hour	Kilowattimme
 Kitchen	Kök
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Märkningsschema (standard: det schema som valts i projektet)
 Labeling scheme {} comes from standard {}, further down the list than {}	Märkningsschemat {} kommer från standarden {}, längre ner i listan än {}
@@ -1228,6 +1231,7 @@ Meters, current transformers and drives in the main circuit	Mätinstrument, str�
 Metric horsepower	Hästkraft (metrisk)
 Milliampere	Milliampere
 Millibar	Millibar
+Millimetres	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
 Minimum	Minimum
@@ -2564,6 +2568,7 @@ Twin ferrule {} mm² {}	Dubbel ändhylsa {} mm² {}
 Twin ferrules	Dubbla ändhylsor
 Two connection points are named {}.	Två anslutningspunkter heter {}.
 Two connection symbols on page {} lie on the same point	Två förbindelsesymboler på sida {} ligger i samma punkt
+Two devices of this run would get the tag {}	Två apparater i den här numreringen skulle få beteckningen {}
 Two pages would get the same name	Två sidor skulle få samma namn
 Two points of an escape route lie on each other	Två punkter på en utrymningsväg ligger på varandra
 Two-way switch (installation)	Trappströmställare (installation)
@@ -2985,6 +2990,7 @@ yellow	gul
 {} {}: bends closer than the bend radius ({} mm)	{} {}: böjar snävare än böjradien ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: dess stödpunkter lämnar ingen plats att böja med radien {} mm. Den dras utan sina stödpunkter; flytta isär dem.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: förbundna i enlinjeschemat men inte i kretsschemat
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-spårare {}: dess strängar skiljer sig i spänning ({} V och {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-spårare {}: strängarna levererar {} A, mer än de {} A den använder (effekten begränsas)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-spårare {}: strängarna når en kortslutningsström på {} A, mer än de {} A den tål

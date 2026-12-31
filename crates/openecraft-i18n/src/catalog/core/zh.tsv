@@ -919,6 +919,8 @@ In engineering	设计中
 In production	生产中
 In the ceiling, along the walls	顶棚内，沿墙
 In the floor, along the walls	地面内，沿墙
+Inches, decimal	英寸，小数
+Inches, fractions	英寸，分数
 Incoming supply	进线电源
 Indicator lamp	指示灯
 Indicator lamp HL (GB)	指示灯 HL (GB)
@@ -999,6 +1001,7 @@ Key switch NO	钥匙开关 常开触点
 Key switch NO, latching	钥匙开关，常开，自锁
 Keywords	关键字
 Kitchen	厨房
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	标记方案（默认：项目中所选的方案）
 Labeling scheme {} comes from standard {}, further down the list than {}	标记方案 {} 来自标准 {}，在列表中位于 {} 之后
@@ -1150,6 +1153,7 @@ Meter	电表
 Meters, current transformers and drives in the main circuit	主电路中的测量仪表、电流互感器和驱动器
 Metric horsepower	公制马力
 Milliampere	毫安
+Millimetres	毫米
 Millisecond	毫秒
 Millivolt	毫伏
 Minimum	最小值
@@ -2430,6 +2434,7 @@ Twin ferrule {} mm² {}	双线管型端子 {} mm² {}
 Twin ferrules	双线管型端子
 Two connection points are named {}.	有两个连接点名为 {}。
 Two connection symbols on page {} lie on the same point	第 {} 页上有两个连接符号位于同一点
+Two devices of this run would get the tag {}	此次编号中有两个设备会得到标识符 {}
 Two pages would get the same name	两页将得到相同的名称
 Two points of an escape route lie on each other	疏散路线的两个点重合
 Two-way switch (installation)	双控开关（建筑安装）
@@ -2832,6 +2837,7 @@ yellow	黄色
 {} {}: bends closer than the bend radius ({} mm)	{} {}：弯曲小于弯曲半径（{} mm）
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}：其控制点没有留出以 {} mm 半径弯曲的空间。将不经过其控制点布线；请增大它们的间距。
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}：在单线图中已连接，但在原理图中未连接
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}，MPP 跟踪器 {}：其组串电压不同（{} V 和 {} V）
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}，MPP 跟踪器 {}：组串输出 {} A，超过其可用的 {} A（功率受限）
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}，MPP 跟踪器 {}：组串短路电流达 {} A，超过其允许的 {} A
