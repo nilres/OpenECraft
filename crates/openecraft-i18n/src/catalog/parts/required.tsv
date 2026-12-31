@@ -101,6 +101,7 @@ Compressors	Kompressoren	Compresseurs	Compresores
 Condensate drain	Kondensatableiter	Purgeur vapeur	Purgador de agua de vapor
 Connect to a parts server	Mit einem Artikelserver verbinden	Se connecter à un serveur d'articles	Conectar con un servidor de artículos
 Connection splicer / line connector	Leitungsverteiler / -verbinder	Répartiteurs / Connecteurs de conduits	Distribuidor / conector de líneas
+Connections of the EPLAN macro missing in its symbols: {}	Anschlüsse des EPLAN-Makros, die in seinen Symbolen fehlen: {}	Connexions de la macro EPLAN absentes de ses symboles : {}	Conexiones de la macro EPLAN que faltan en sus símbolos: {}
 Contact block	Kontaktelement	Bloc de contacts	Bloque de contactos
 Contact insert	Kontakteinsatz	Insert de contacts	Inserto de contactos
 Contactors	Schütze	Contacteurs	Contactores
@@ -559,6 +560,7 @@ Switching jumper	Schaltbrücke	Pont de commutation	Puente de conmutación
 Switching lock	Schaltsperre	Blocage commutation	Bloqueo de interruptor
 Swivel drives	Schwenkantriebe	Entraînements pivotants	Accionamientos giratorios
 Symbol library exports of EPLAN (.esl, Master data > Symbols > Export). The imports take the symbols their macros only name from the libraries switched on; an uploaded library comes before one of the server's folder with the same name.	Exporte von EPLAN-Symbolbibliotheken (.esl, Stammdaten > Symbole > Exportieren). Die Importe nehmen die Symbole, die ihre Makros nur nennen, aus den eingeschalteten Bibliotheken; eine hochgeladene Bibliothek kommt vor einer gleichnamigen aus dem Ordner des Servers.	Exports de bibliothèques de symboles EPLAN (.esl, Données de base > Symboles > Exporter). Les imports prennent les symboles que leurs macros ne font que nommer dans les bibliothèques activées ; une bibliothèque téléversée passe avant celle du même nom du dossier du serveur.	Exportaciones de bibliotecas de símbolos de EPLAN (.esl, Datos maestros > Símbolos > Exportar). Las importaciones toman los símbolos que sus macros solo nombran de las bibliotecas activadas; una biblioteca subida va antes que la del mismo nombre de la carpeta del servidor.
+Symbols of the EPLAN macro without connections that are not drawn: {}	Symbole des EPLAN-Makros ohne Anschlüsse, die nicht gezeichnet werden: {}	Symboles de la macro EPLAN sans connexions qui ne sont pas dessinés : {}	Símbolos de la macro EPLAN sin conexiones que no se dibujan: {}
 Symbols the macros only name are taken from the EPLAN master data of the server.	Symbole, die die Makros nur nennen, werden aus den EPLAN-Stammdaten des Servers genommen.	Les symboles que les macros ne font que nommer sont pris dans les données de base EPLAN du serveur.	Los símbolos que las macros solo nombran se toman de los datos maestros de EPLAN del servidor.
 System monitoring	Systemüberwachung	Surveillance du système	Supervisión del sistema
 Temperature sensors	Temperatursensoren	Capteurs de température	Sensores de temperatura
@@ -733,7 +735,6 @@ unchanged if empty	unverändert, wenn leer	inchangé si vide	sin cambios si est�
 unexpected answer: {}	unerwartete Antwort: {}	réponse inattendue : {}	respuesta inesperada: {}
 you	Sie	vous	usted
 {} ({}, {})	{} ({}, {})	{} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	{} Anschlüsse des EPLAN-Makros fehlen in seinen Symbolen	{} connexions de la macro EPLAN manquent dans ses symboles	Faltan {} conexiones de la macro EPLAN en sus símbolos
 {} files skipped	{} Dateien übersprungen	{} fichiers ignorés	{} archivos omitidos
 {} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
 {} imported, {} merged	{} importiert, {} zusammengeführt	{} importés, {} fusionnés	{} importados, {} fusionados

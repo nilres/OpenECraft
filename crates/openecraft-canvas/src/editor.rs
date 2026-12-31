@@ -126,13 +126,13 @@ fn direction(c: P, q: P) -> f32 {
 }
 
 /// Text that can be dragged on its own: the tag block, a placed property, a connection point
-/// designation, the interruption texts or the contact image of a symbol, or a placed label or a
-/// cable core text of a wire ([`text_fields::FieldKey`]).
+/// designation, the interruption texts or the contact image of a symbol, the texts of a cable
+/// definition line, or a placed label or a cable core text of a wire ([`text_fields::FieldKey`]).
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct PropHandle(u64, FieldKey);
 
 impl PropHandle {
-    /// The symbol or wire the text belongs to.
+    /// The symbol, wire or cable definition line the text belongs to.
     fn id(self) -> u64 {
         self.0
     }
@@ -1630,7 +1630,7 @@ impl Editor {
     /// The grips of the single selected item that can be dragged: none for several
     /// selected items or on a page that cannot be changed.
     fn selected_grips(&self, prj: &Project, page_i: usize) -> (u64, Vec<(Grip, P)>) {
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
         match (self.tool == Tool::Select && editable && self.selection.len() == 1).then(|| *self.selection.iter().next().unwrap()) {
             Some(id) => (id, grips::grips(prj, page_i, id)),
             None => (0, Vec::new()),
@@ -1647,7 +1647,7 @@ impl Editor {
     /// The turning handle of the single selected item that can be turned (screen): the
     /// point it grows from on the item, the handle, and the middle it turns about.
     fn turn_handle(&self, prj: &Project, page_i: usize, rect: Rect) -> Option<(Pos2, Pos2, P)> {
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
         if self.tool != Tool::Select || !editable || self.selection.len() != 1 {
             return None;
         }
@@ -1890,7 +1890,7 @@ impl Editor {
                 return Some(w.id);
             }
         }
-        if let Some(c) = near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]).find(|c| dist_to_segment(q, c.a, c.b) <= tol) {
+        if let Some(c) = near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]).find(|c| dist_to_segment(q, c.a, c.b) <= tol || device_boxes::outline_hit(&c.shield_outline(), q, tol)) {
             return Some(c.id);
         }
         if let Some((_, id)) = graphic {
@@ -1946,8 +1946,8 @@ impl Editor {
         self.wire_labels.iter().rev().find(|l| graphics::shown(prj, &l.layer, false) && !graphics::locked(prj, &l.layer) && in_corners(&l.corners(), q, tol))
     }
 
-    /// A text of a wire under `q`, or the tag block, a placed property or another text of a
-    /// selected symbol, unless its layer is hidden or locked.
+    /// A text of a wire under `q`, the texts of a selected cable definition line, or the tag block, a
+    /// placed property or another text of a selected symbol, unless its layer is hidden or locked.
     fn prop_hit(&self, prj: &Project, idx: &Index, page_i: usize, q: P) -> Option<PropHandle> {
         let page = &prj.pages[page_i];
         if let Some((id, which, _)) = self.core_label_hits.iter().find(|(_,_,r)| r.expand((2. / self.zoom).max(0.3)).contains(q)) {
@@ -1955,6 +1955,9 @@ impl Editor {
         }
         if let Some(l) = self.wire_label_at(prj, q) {
             return Some(PropHandle(l.wire, FieldKey::Label(l.index)));
+        }
+        if let Some(c) = page.cable_defs.iter().find(|c| self.selection.contains(&c.id) && render::cable_def_text_bounds(prj, page, c).iter().any(|r| r.expand(0.3).contains(q))) {
+            return Some(PropHandle(c.id, FieldKey::CableDef));
         }
         for s in page.symbols.iter().filter(|s| self.selection.contains(&s.id)) {
             let def = prj.symbol(&s.sym);
@@ -2129,7 +2132,7 @@ impl Editor {
         let pointer_tools = !navigating || !matches!(self.drag, Drag::None);
 
         let locked = prj.pages[page_i].locked;
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
         if !editable && matches!(self.drag, Drag::Row { .. }) {
             self.drag = Drag::None;
         }
@@ -2561,7 +2564,7 @@ impl Editor {
                 }
             }
         }
-        // Handles of the movable texts of a single selected symbol or wire.
+        // Handles of the movable texts of a single selected symbol, wire or cable definition line.
         if self.tool == Tool::Select && !self.text_mode && self.selection.len() == 1 && editable {
             let page = &seen.pages[page_i];
             let mut boxes: Vec<R> = Vec::new();
@@ -2584,6 +2587,9 @@ impl Editor {
             if let Some(w) = page.wires.iter().find(|w| self.selection.contains(&w.id)) {
                 boxes.extend(self.core_label_hits.iter().filter(|(id,_,_)| *id == w.id).map(|(_,_,r)| *r));
                 boxes.extend(self.wire_labels.iter().filter(|l| l.wire == w.id && layer_usable(seen, &l.layer)).map(render::PlacedWireLabel::bounds));
+            }
+            if let Some(c) = page.cable_defs.iter().find(|c| self.selection.contains(&c.id)) {
+                boxes.extend(render::cable_def_text_field(seen, page, c).map(|f| f.1));
             }
             for r in boxes {
                 let sr = Rect::from_min_max(self.w2s(rect, r.min), self.w2s(rect, r.max)).expand(1.0);
@@ -2623,12 +2629,15 @@ impl Editor {
             painter.rect_stroke(sr, 0., Stroke::new(1., if label.conflict { pal.error } else { pal.ghost }), egui::StrokeKind::Outside);
         }
         if !editable {
+            let cover = prj.built_in_cover_hint(&prj.pages[page_i]).filter(|_| !self.read_only);
             let msg = if locked {
                 tr("Released page – unlock it in Project data › Revisions to change it")
             } else if self.read_only && !self.read_only_reason.is_empty() {
                 self.read_only_reason.as_str()
             } else if matches!(prj.pages[page_i].kind, PageKind::InstallationPlan(_)) && !self.read_only {
                 tr("Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties")
+            } else if let Some(hint) = &cover {
+                hint
             } else {
                 tr("Generated page – edit via page properties")
             };
@@ -2643,8 +2652,8 @@ impl Editor {
         // Status line
         self.status = match world {
             Some(w) => {
-                let mut s = match self.frame.rung(&prj.pages[page_i].name, w) {
-                    Some(rung) => tr_fmt!("Rung {}", rung),
+                let mut s = match openecraft_core::frame::rung_at(prj, &self.frame, page_i, &prj.pages[page_i].name, w) {
+                    Some((rung, _)) => tr_fmt!("Rung {}", rung),
                     None => tr_fmt!("Column {}  Row {}", self.frame.column_label(self.frame.column_index(w), openecraft_core::frame::column_offset(prj, page_i, self.frame.column_numbering)), self.frame.row_of(w)),
                 };
                 if let Some(id) = pointer_hit {
@@ -2944,7 +2953,7 @@ impl Editor {
     }
 
     fn keyboard(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, page_i: usize, out: &mut CanvasOutput) {
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
         // The arrow keys step by the increment (the grid size unless one is chosen).
         let g = self.coords.increment(self.grid);
         let sc = &self.shortcuts;
@@ -3134,7 +3143,7 @@ impl Editor {
         }
         self.key_cursor.at = Some((page, at));
         if enter {
-            let editable = prj.pages[page_i].is_editable() && !self.read_only;
+            let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
             let ends = editable && !self.coords.picking_base && matches!(self.tool, Tool::Wire | Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region | Tool::DeviceBoxOutline);
             if ends && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
                 self.finish_shape(prj, page_i, out);
@@ -4008,6 +4017,11 @@ impl Editor {
                     // Dropped where it was, a text of the graphics is not user defined.
                     self.text_seen.extend(moving.iter().filter(|(h, _)| matches!(h.1, FieldKey::Symbol(_))).map(|(h, _)| h.0));
                     self.reattach_labels(prj, page_i, &moving);
+                }
+                Drag::Grip { grab, last: Some(_) } if prj.pages[page_i].cable_defs.iter().any(|c| c.id == grab.id) => {
+                    if let Some(plan) = grips::finish(prj.write(), page_i, &grab) {
+                        out.message = Some(plan.summary());
+                    }
                 }
                 Drag::Prop { .. } | Drag::FieldTurn { .. } | Drag::FieldWidth { .. } | Drag::Grip { .. } | Drag::Turn { .. } | Drag::Bend { .. } | Drag::Row { .. } | Drag::None => {}
             }

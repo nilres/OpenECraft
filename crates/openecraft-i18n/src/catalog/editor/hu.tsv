@@ -197,6 +197,7 @@ Adds the workspaces of a file exported on this or another computer; a name in us
 Adds up the prices per currency in the total row below the last row of the report	Pénznemenként összeadja az árakat az összesítő sorban a jelentés utolsó sora alatt
 Adds user defined properties, function definitions and schemes of a property library file	Egy tulajdonságkönyvtár-fájl felhasználói tulajdonságait, funkciódefinícióit és sémáit adja hozzá
 Affected pages ({})	Érintett oldalak ({})
+After the page (page 20: 2001)	Az oldal után (20. oldal: 2001)
 Agent	Ügynök
 Agents set up with the old token lose access	A régi tokennel beállított ügynökök elveszítik a hozzáférést
 Agents that start a program (Claude Desktop)	Programot indító ügynökök (Claude Desktop)
@@ -406,7 +407,6 @@ CSV or Excel	CSV vagy Excel
 CSV or JSON from another system; known numbers are updated	CSV vagy JSON egy másik rendszerből; az ismert számok frissülnek
 Cabinets in the room	Szekrények a helyiségben
 Cable accessories	Kábeltartozékok
-Cable definition	Kábeldefiníció
 Cable definition on page {}	Kábeldefiníció a(z) {}. oldalon
 Cable definition: draw a line across the wires that are cores of a cable	Kábeldefiníció: húzzon egy vonalat egy kábel ereit alkotó vezetékeken keresztül
 Cable end reserve	Kábelvégtartalék
@@ -452,6 +452,7 @@ Changes of agents run without asking	Az ügynökök módosításainak végrehajt
 Changes since revision {}	Változások a(z) {} revízió óta
 Changes the page order; the name stays	Megváltoztatja az oldalak sorrendjét; a név marad
 Changes the tag of all functions of this device	Módosítja a készülék összes funkciójának azonosítóját
+Channels	Csatornák
 Chat with an AI model of your choice that reads the project and changes it with your approval	Csevegés egy választott MI-modellel, amely olvassa a projektet, és az Ön jóváhagyásával módosítja
 Chats	Csevegések
 Check ({} errors)	Ellenőrzés ({} hiba)
@@ -698,6 +699,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	1, 2, 3 … erek a kereszteze
 Corner {}	{}. sarok
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Sarok: két vezeték derékszögben; bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Correct the element in its field, or switch to the Text tab to drop it.	Javítsa az elemet a mezőjében, vagy váltson a Szöveg lapra az elvetéséhez.
+Correct the tags in red to number the devices.	Javítsa ki a piros azonosítókat a készülékek számozásához.
 Counted as 0 kg, no part: {}	0 kg-mal számolva, alkatrész nélkül: {}
 Counted as 0 kg, no weight: {}	0 kg-mal számolva, tömeg nélkül: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Az óramutató járásával ellentétesen, pl. 90 a felfelé futó szövegekhez
@@ -740,7 +742,7 @@ Cut length step	Vágási hossz lépésköze
 Cut length step cables	Vágási hossz lépésköze, kábelek
 Cut length step tubes	Vágási hossz lépésköze, csövek
 Cut length step wires	Vágási hossz lépésköze, vezetékek
-Cutout {} × {} mm	Kivágás {} × {} mm
+Cutout {}	Kivágás {}
 Cutting allowance per end	Vágási ráhagyás végenként
 Cycle time	Ciklusidő
 DC leads	DC vezetékek
@@ -869,6 +871,9 @@ Diameter of the rod	A rúd átmérője
 Dictionary for translators: one column per language	Szótár fordítóknak: nyelvenként egy oszlop
 Digits	Számjegyek
 Dimension	Méretezés
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	A magasság méretezése a megjelenített felület két pontja között: kattintson mindkettőre, majd a vonal helyére; az elem pontján lévő vég követi az elemet
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Az egyenes távolság méretezése a megjelenített felület két pontja között: kattintson mindkettőre, majd a vonal helyére; az elem pontján lévő vég követi az elemet
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	A szélesség méretezése a megjelenített felület két pontja között: kattintson mindkettőre, majd a vonal helyére; az elem pontján lévő vég követi az elemet
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Irányított T-elem: ahol három vezeték találkozik, megadja, melyik készülékből indul a kapcsolat két vezetéke, és a céljaik sorrendjét
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Irányított kereszteződés: összeköti az ott keresztező két vezetéket; vonalának mindkét vége először egyenesen, majd keresztben vezetékeződik
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	A hálózati észak iránya, felülről nézve az óramutatóval ellentétesen a létesítmény hátuljától (-z)
@@ -876,12 +881,15 @@ Direction of view	Látásirány
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Az irány, amerre a modulok néznek, felülről nézve az óramutató járásával ellentétesen (0: előre)
 Dirt on the glass	Az üveg szennyezettsége
 Discard draft	Piszkozat elvetése
+Discard the corrected tags	A javított azonosítók elvetése
 Disconnection of distribution circuits	Elosztó áramkörök lekapcsolása
 Disconnection of final circuits	Végáramkörök lekapcsolása
 Distance	Távolság
+Distance between rungs (mm)	Létrafokok távolsága (mm)
 Distance from devices, rails and busbars	Távolság a készülékektől, sínektől és gyűjtősínektől
 Distance in mm	Távolság mm-ben
 Distance of signals and fluids from power	A jelek és fluidok távolsága az erősáramtól
+Distance of the line	A vonal távolsága
 Distance of the opening from the left end of the wall, seen from inside the room	A nyílás távolsága a fal bal végétől, a helyiség belsejéből nézve
 Distance of the points	A pontok távolsága
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	A lemez távolsága attól a felülettől, amellyel párhuzamos: egy lap távtartóinak hossza
@@ -1046,6 +1054,7 @@ End point	Végpont
 Enter a user name: other users see it on your locks.	Adjon meg egy felhasználónevet: a többi felhasználó ezt látja az Ön zárolásain.
 Enter coordinates	Koordináták megadása
 Enter coordinates…	Koordináták megadása…
+Enter the structure whose devices are to be numbered.	Adja meg a struktúrát, amelynek készülékeit számozni kell.
 Entry	Bejegyzés
 Equal centre distances horizontally	Egyenlő középtávolságok vízszintesen
 Equal centre distances vertically	Egyenlő középtávolságok függőlegesen
@@ -1147,6 +1156,7 @@ Finish or cancel the drawing, then back to selecting	A rajzolás befejezése vag
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	A projektszerverről megnyitott projekt befejezett módosításai maguktól mentődnek oda; a folyamatban lévő bevitel a befejezése után mentődik. A zárolások megmaradnak. A Mentés (Ctrl+S) továbbra is azonnal ment.
 First of the list	A lista első eleme
 First row	Első sor
+First rung	Első létrafok
 First value	Első érték
 Fit all plastic covers	Az összes műanyag burkolat felhelyezése
 Fit into the drawing area	Igazítás a rajzterülethez
@@ -1296,6 +1306,7 @@ Height above sea level	Tengerszint feletti magasság
 Height above the floor	Padló feletti magasság
 Height above the plate	Magasság a lap fölött
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Alsó élének magassága a padló felett: egy polc a falon, egy függő szekrény
+Height of the column strip	Az oszlopsáv magassága
 Height of the eyes	A szemek magassága
 Height of the lower edge of the modules above the ground	A modulok alsó élének magassága a talaj felett
 Height of the plinth, 0 without plinth	A lábazat magassága, 0 lábazat nélkül
@@ -1516,6 +1527,7 @@ LM Studio (on this computer)	LM Studio (ezen a számítógépen)
 Label (grey)	Felirat (szürke)
 Label field	Feliratmező
 Labeling scheme	Feliratozási séma
+Ladder rungs	Létrafokok
 Landscape	Fekvő
 Large dot	Nagy pont
 Large points	Nagy pontok
@@ -1555,6 +1567,7 @@ Length inside an enclosure	Hossz a szekrényen belül
 Length of a shield pigtail where there is no shield clamp	Az árnyékolás-pigtail hossza ott, ahol nincs árnyékolásbilincs
 Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
+Length {}	Hossz: {}
 Length {} mm	Hossz: {} mm
 Let AI agents use the open project	MI-ügynökök használhatják a megnyitott projektet
 Let go	Felszabadítás
@@ -1986,6 +1999,7 @@ Number cores	Erek számozása
 Number devices	Készülékek számozása
 Number of points	Pontok száma
 Number of recently used entries	Legutóbb használt bejegyzések száma
+Number of rungs	Létrafokok száma
 Number prefix	Számelőtag
 Number wires	Vezetékek számozása
 Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
@@ -2010,6 +2024,7 @@ On startup	Indításkor
 On the centre line, straight from the luminaires that shine in emergency operation	A középvonalon, közvetlenül a biztonsági üzemben világító lámpatestekből
 On the roof, joined to the air-termination conductors; move it to its place	A tetőn, a felfogó vezetőkhöz kötve; helyezze a helyére
 One category a line, shown first in this order	Soronként egy kategória, elsőként ebben a sorrendben
+One counter for different identifying letters (-K1, -KT2, -KA3)	Egy számláló a különböző kódbetűkhöz (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Soronként egy formátum: az összesben egyenlő objektumok egy sort osztanak meg
 One leaf	Egy szárny
 One level down	Egy szinttel lejjebb
@@ -2025,7 +2040,10 @@ Only of the same function category	Csak ugyanabból a funkciókategóriából
 Only on pages of these types (none ticked: on all)	Csak ilyen típusú oldalakon (nincs bejelölve: mindegyiken)
 Only parts whose function template provides the device's main function	Csak olyan alkatrészek, amelyek funkciósablonja biztosítja a készülék főfunkcióját
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
+Only tags with a question mark (pasted to number later)	Csak a kérdőjeles azonosítók (későbbi számozásra beillesztve)
+Only the devices of a structure	Csak egy struktúra készülékei
 Only the largest body	Csak a legnagyobb test
+Only the selected devices ({})	Csak a kijelölt készülékek ({})
 Only when filled	Csak ha ki van töltve
 Only while the messages are of an earlier state and the project as it is now is analysed	Csak amíg az üzenetek egy korábbi állapotból valók, és a projekt jelenlegi állapota elemezve van
 Only within the structure	Csak a struktúrán belül
@@ -2236,7 +2254,7 @@ Pin-out	Lábkiosztás
 Pinned at the project's revision	A projekt revíziójához rögzítve
 Pipe run	Csővezeték-nyomvonal
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Csővezeték-nyomvonal a helyiség falán, mennyezetén vagy padlóján, amely mentén a tömlők, csövek és csővezetékek haladnak: kattintson a sarkokra, a befejezéshez kattintson duplán vagy nyomja meg az Enter billentyűt
-Pipe run {} mm – double-click or Enter to finish	Csővezeték-nyomvonal {} mm – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
+Pipe run {} – double-click or Enter to finish	Csővezeték-nyomvonal {} – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
 Piston speed: {} m/s	Dugattyúsebesség: {} m/s
 Pitch	Hajlásszög
 Pitch X / Y	Osztás X / Y
@@ -2556,6 +2574,7 @@ Reset	Alaphelyzet
 Reset all to the defaults	Az összes visszaállítása alapértelmezésre
 Reset base point	Bázispont visszaállítása
 Reset pane layout	A panelek elrendezésének visszaállítása
+Reset shield position	Árnyékolás helyének visszaállítása
 Reset text position	Szövegpozíció visszaállítása
 Reset the ribbon	A menüszalag visszaállítása
 Reset to automatic placement	Automatikus elhelyezés visszaállítása
@@ -2625,7 +2644,7 @@ Route wires in 3D	Vezetékek nyomvonalvezetése 3D-ben
 Routed in {}: {} m, {} bends	Fektetve itt: {}: {} m, {} hajlítás
 Routing around symbols	Szimbólumok kikerülése
 Routing path	Fektetési út
-Routing path {} mm – double-click or Enter to finish	Fektetési út {} mm – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
+Routing path {} – double-click or Enter to finish	Fektetési út {} – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
 Routing paths	Fektetési utak
 Routing the cables and wires again… the routes shown are from before the last change	A kábelek és vezetékek újravezetése folyamatban… a látható nyomvonalak az utolsó módosítás előttiek
 Row	Sor
@@ -2648,6 +2667,7 @@ Run the simulation first	Előbb indítsa el a szimulációt
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Indítsa el a szimulációt, hogy működtethesse az oldalon lévő nyomógombokat és kapcsolókat, és lássa, mely vezetékek vannak feszültség alatt.
 Run the simulation to record its timing diagram.	Indítsa el a szimulációt az idődiagram rögzítéséhez.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Indítsa el a szimulációt a PLC bemeneteinek, kimeneteinek és változóinak megfigyeléséhez és kézi beállításához.
+Rung numbers of a ladder diagram at any place of a page: cross references name the symbols to the right of a number by it	Egy létradiagram létrafokszámai az oldal bármely helyén: a kereszthivatkozások a számtól jobbra lévő szimbólumokat ezzel nevezik meg
 Runs through {} points	{} ponton halad át
 SVG drawing	SVG-rajz
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Az ISO 13849-1 biztonsági funkciói: minden alrendszer (bemenet, logika, kimenet) egy csatorna készülékeivel, a kategóriájával, diagnosztikai lefedettségével és évenkénti kapcsolási számával. A készülékek az alkatrészeik PL / PFHd, MTTFd vagy B10d értékével számítanak.
@@ -2773,6 +2793,7 @@ Select device	Készülék kiválasztása
 Select none	Kijelölés megszüntetése
 Select objects on the page first	Először jelöljön ki objektumokat az oldalon
 Select on this page	Kijelölés ezen az oldalon
+Select the devices to number on the page.	Jelölje ki az oldalon a számozandó készülékeket.
 Select wire	Vezeték kiválasztása
 Select wires on this page	Vezetékek kijelölése ezen az oldalon
 Selection ({})	Kijelölés ({})
@@ -3487,6 +3508,8 @@ Undo list	Visszavonási lista
 Undo {} steps	Visszavonandó lépések: {}
 Unexpected answer of the service: {}	A szolgáltatás váratlan válasza: {}
 Ungroup	Csoportosítás megszüntetése
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	A méretezések és a megjelenített méretek mértékegysége a 2D-s nézetekben és a szerelési oldalakon, minden szekrényhez; a méreteket mm-ben kell megadni
+Units of the layout	Az elrendezés mértékegységei
 Unknown connection	Ismeretlen kapcsolat
 Unknown harness	Ismeretlen kábelköteg
 Unlock all	Összes zárolásának feloldása
@@ -3570,6 +3593,7 @@ Wall {}, {}	Fal {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	{}. fal, {} m: húzással mozgatható, dupla kattintással megjelenik a felszereléshez
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	{}. fal, {} m: a falnézetben látható fal (kiemelve); húzással mozgatható
 Wall {}, {}, to another room	Fal {}, {}, másik helyiségbe
+Wall {}: moved by {}	{}. fal: {} eltolva
 Wall-mounted part	Falra szerelhető cikk
 Walls	Falak
 Walls and ceiling	Falak és mennyezet
@@ -3613,12 +3637,14 @@ Whole building	Egész épület
 Whole line-up	Teljes sor
 Whole page	Teljes oldal
 Whole page: {}	Teljes oldal: {}
+Whole project	Teljes projekt
 Whole words	Csak teljes szavak
 Width / going	Szélesség / fellépő
 Width / height (mm)	Szélesség / magasság (mm)
 Width factor	Szélességi tényező
 Width of the left leaf; the right one takes the rest of the front	A bal szárny szélessége; a jobb a homlokoldal többi részét foglalja el
 Width of the letters to their usual width (0.8: narrow lettering)	A betűk szélessége a szokásos szélességükhöz képest (0,8: keskeny írás)
+Width of the row strip	A sorsáv szélessége
 Width × depth	Szélesség × mélység
 Width × height	Szélesség × magasság
 Width × height (mm)	Szélesség × magasság (mm)
@@ -3654,6 +3680,7 @@ Wiring space between devices and ducts	Huzalozási hely a készülékek és a cs
 With a user account of the server; replaces the access token	A szerver felhasználói fiókjával; felváltja a hozzáférési tokent
 With daylight	Nappali fénnyel
 With everything below it	Mindazzal együtt, ami alatta van
+With everything below it: =A1 takes the devices of =A1.P2 too	Mindennel, ami alatta van: az =A1 az =A1.P2 készülékeit is tartalmazza
 With its middle where the roof was clicked in the 3D view	A közepével ott, ahol a 3D nézetben a tetőre kattintottak
 With the current pages; the approvals so far become void	Az aktuális oldalakkal; az eddigi jóváhagyások érvényüket vesztik
 With values only	Csak értékkel rendelkezők
@@ -3681,7 +3708,7 @@ Writes the saved workspaces to a file for another computer	A mentett munkaterül
 Writing the cache of the project folder	A projektmappa gyorsítótárának írása
 Writing…	Írás…
 X axis	X tengely
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Y tengely
 YYYY-MM-DD	ÉÉÉÉ-HH-NN
 Year	Év
@@ -3808,6 +3835,8 @@ vertical	függőleges
 with bus cables	buszkábelekkel
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y a bázisponttól · @dx dy vagy @hossz<szög az utolsó ponttól · !x y a lapon (mindig mm, rácsegységben is; fok az óramutatóval ellentétesen) · Enter az üres mezőben befejezi az alakzatot
+x {}, z {}	x {}, z {}
+{rung} in the text is the number of the rung.	A szövegben {rung} a létrafok száma.
 {}   {} m east, {} m north of the reference point	{}   {} m-re keletre, {} m-re északra a referenciaponttól
 {}  (door)	{}  (ajtó)
 {}  (free)	{}  (szabad)
@@ -4105,6 +4134,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} cím módosítva
 {}: {} changes in the open project (not saved yet)	{}: {} módosítás a megnyitott projektben (még nincs mentve)
 {}: {} changes saved	{}: {} módosítás mentve
+{}: {} east, {} north, {}° from north	{}: {} kelet, {} észak, {}° északtól
 {}: {} holes, {} cutouts	{}: {} furat, {} kivágás
 {}: {} is on	{}: {} bekapcsolva
 {}: {} slots, ports {}	{}: {} slot, portok: {}

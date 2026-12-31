@@ -69,6 +69,7 @@ CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kotevní lišta kabelů
 Cable core	Žíla kabelu
+Cable definition	Definice kabelu
 Cable duct	Kabelový kanál
 Cable overview	Přehled kabelů
 Cable tag	Označení kabelu
@@ -173,6 +174,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	Výkres DWG
 DXF drawing	Výkres DXF
 Dark	Tmavý
+Data	Data
 Data portal	Datový portál
 Data type	Datový typ
 Datasheet	Katalogový list
@@ -229,6 +231,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Číslo ERP
 Earth electrode resistance RA (Ω)	Odpor uzemnění RA (Ω)
 Edit	Úpravy
+Edit cover sheet layout	Upravit rozvržení titulního listu
 Editor	Editor
 Electrical engineering	Elektrotechnika
 Electrical separation	Elektrické oddělení
@@ -276,6 +279,7 @@ Fluid device	Tekutinový přístroj
 Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
 Format	Formát
+Forms and frames	Formuláře a rámečky
 Frame	Rámeček
 Frequency	Kmitočet
 Frequency converter	Frekvenční měnič

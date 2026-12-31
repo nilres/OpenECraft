@@ -67,6 +67,7 @@ CPU	CPU
 Cable	케이블
 Cable clamp rail	케이블 고정 레일
 Cable core	케이블 심선
+Cable definition	케이블 정의
 Cable duct	케이블 덕트
 Cable overview	케이블 개요
 Cable tag	케이블 태그
@@ -167,6 +168,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	DWG 도면
 DXF drawing	DXF 도면
 Dark	어둡게
+Data	데이터
 Data portal	데이터 포털
 Data type	데이터 유형
 Datasheet	데이터시트
@@ -222,6 +224,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP 번호
 Earth electrode resistance RA (Ω)	접지 전극 저항 RA (Ω)
 Edit	편집
+Edit cover sheet layout	표지 레이아웃 편집
 Editor	편집자
 Electrical engineering	전기 공학
 Electrical separation	전기적 분리
@@ -269,6 +272,7 @@ Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
 Format	형식
+Forms and frames	양식 및 프레임
 Frame	프레임
 Frequency	주파수
 Frequency converter	주파수 변환기

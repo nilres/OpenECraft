@@ -69,6 +69,7 @@ CPU	CPU
 Cable	Кабель
 Cable clamp rail	Шина кріплення кабелів
 Cable core	Жила кабелю
+Cable definition	Визначення кабелю
 Cable duct	Кабельний канал
 Cable overview	Огляд кабелів
 Cable tag	Позначення кабелю
@@ -173,6 +174,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	Креслення DWG
 DXF drawing	Креслення DXF
 Dark	Темна
+Data	Дані
 Data portal	Портал даних
 Data type	Тип даних
 Datasheet	Технічний паспорт
@@ -229,6 +231,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Номер ERP
 Earth electrode resistance RA (Ω)	Опір заземлювача RA (Ом)
 Edit	Редагувати
+Edit cover sheet layout	Редагувати макет титульного аркуша
 Editor	Редактор
 Electrical engineering	Електротехніка
 Electrical separation	Електричне розділення
@@ -276,6 +279,7 @@ Fluid device	Гідропневматичний пристрій
 Fluid device groups	Групи гідропневматичних пристроїв
 Fluid netlist	Список гідропневматичних мереж
 Format	Формат
+Forms and frames	Форми та рамки
 Frame	Рамка
 Frequency	Частота
 Frequency converter	Перетворювач частоти

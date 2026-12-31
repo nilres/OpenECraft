@@ -93,6 +93,7 @@ Cabinet	Schrank	Armoire	Armario
 Cable	Kabel	Câble	Cable
 Cable clamp rail	Kabelabfangschiene	Rail de fixation des câbles	Riel de sujeción de cables
 Cable core	Kabelader	Conducteur du câble	Conductor del cable
+Cable definition	Kabeldefinition	Définition de câble	Definición de manguera
 Cable duct	Kabelkanal	Goulotte	Canaleta
 Cable overview	Kabelübersicht	Vue d'ensemble des câbles	Resumen de cables
 Cable tag	Kabel-BMK	Repère du câble	Identificador del cable
@@ -204,6 +205,7 @@ DCavg (%)	DCavg (%)	DCavg (%)	DCavg (%)
 DWG drawing	DWG-Zeichnung	Dessin DWG	Dibujo DWG
 DXF drawing	DXF-Zeichnung	Dessin DXF	Dibujo DXF
 Dark	Dunkel	Sombre	Oscuro
+Data	Daten	Données	Datos
 Data portal	Data Portal	Portail de données	Portal de datos
 Data type	Datentyp	Type de données	Tipo de datos
 Datasheet	Datenblatt	Fiche technique	Hoja de datos
@@ -269,6 +271,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-Nummer	Numéro ERP	Número ERP
 Earth electrode resistance RA (Ω)	Erdungswiderstand RA (Ω)	Résistance de la prise de terre RA (Ω)	Resistencia del electrodo de tierra RA (Ω)
 Edit	Bearbeiten	Édition	Edición
+Edit cover sheet layout	Layout des Deckblatts bearbeiten	Modifier la mise en page de la page de garde	Editar el diseño de la portada
 Edit symbol	Symbol bearbeiten	Modifier le symbole	Editar símbolo
 Editor	Bearbeiter	Éditeur	Editor
 Electrical engineering	Elektrotechnik	Électrotechnique	Electrotecnia
@@ -324,6 +327,7 @@ Fluid device	Fluidgerät	Appareil fluidique	Dispositivo de fluidos
 Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos de dispositivos de fluidos
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
 Format	Format	Format	Formato
+Forms and frames	Formulare und Rahmen	Formulaires et cadres	Formularios y marcos
 Frame	Rahmen	Cadre	Marco
 Frequency	Frequenz	Fréquence	Frecuencia
 Frequency converter	Frequenzumrichter	Variateur de fréquence	Variador de frecuencia

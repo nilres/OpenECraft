@@ -69,6 +69,7 @@ CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kabelaflastningsskinne
 Cable core	Kabelleder
+Cable definition	Kabeldefinition
 Cable duct	Kabelkanal
 Cable overview	Kabeloversigt
 Cable tag	Kabelmærkning
@@ -173,6 +174,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	DWG-tegning
 DXF drawing	DXF-tegning
 Dark	Mørk
+Data	Data
 Data portal	Dataportal
 Data type	Datatype
 Datasheet	Datablad
@@ -229,6 +231,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-nummer
 Earth electrode resistance RA (Ω)	Jordelektrodemodstand RA (Ω)
 Edit	Rediger
+Edit cover sheet layout	Rediger forsidens layout
 Editor	Redaktør
 Electrical engineering	Elektroteknik
 Electrical separation	Elektrisk adskillelse
@@ -276,6 +279,7 @@ Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
 Format	Format
+Forms and frames	Formularer og rammer
 Frame	Ramme
 Frequency	Frekvens
 Frequency converter	Frekvensomformer

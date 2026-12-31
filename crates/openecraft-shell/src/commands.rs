@@ -94,6 +94,7 @@ pub enum Cmd {
     // Insert
     SpecialText,
     PathFunctionText,
+    LadderRungs,
     WireTool,
     TextTool,
     ConnDefTool,
@@ -387,6 +388,9 @@ pub enum Cmd {
     LayoutPlotBoundary,
     LayoutReferencePoint,
     LayoutMeasure,
+    LayoutDimHorizontal,
+    LayoutDimVertical,
+    LayoutDimAligned,
     LayoutMoveBuildings,
     LayoutEarthing,
     LayoutZones,
@@ -527,6 +531,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::JoinCollinear
             | Cmd::SpecialText
             | Cmd::PathFunctionText
+            | Cmd::LadderRungs
             | Cmd::WireTool
             | Cmd::TextTool
             | Cmd::TextMode
@@ -767,6 +772,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn")),
     d(C::PathFunctionText, "path_function_text", tr_const!("Path function text"), I::PathText)
         .tip(tr_const!("Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)")),
+    d(C::LadderRungs, "ladder_rungs", tr_const!("Ladder rungs"), I::LadderRungs)
+        .tip(tr_const!("Rung numbers of a ladder diagram at any place of a page: cross references name the symbols to the right of a number by it")),
     d(C::WireTool, "wire_tool", tr_const!("Wire"), I::Wire).keys("W").tip(tr_const!("Draw connections")),
     d(C::TextTool, "text_tool", tr_const!("Text"), I::Text).keys("T").tip(tr_const!("Place text")),
     d(C::ConnDefTool, "connection_definition", tr_const!("Connection definition point"), I::ConnDef)
@@ -1225,6 +1232,15 @@ pub static ALL: &[Def] = &[
     d(C::LayoutMeasure, "layout_measure", tr_const!("Measure"), I::Dimension)
         .toggle()
         .tip(tr_const!("Measure in the site plan: click two points for the distance, how far east and north and the direction from north")),
+    d(C::LayoutDimHorizontal, "layout_dimension_horizontal", tr_const!("Horizontal"), I::Dimension)
+        .toggle()
+        .tip(tr_const!("Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it")),
+    d(C::LayoutDimVertical, "layout_dimension_vertical", tr_const!("Vertical"), I::Dimension)
+        .toggle()
+        .tip(tr_const!("Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it")),
+    d(C::LayoutDimAligned, "layout_dimension_aligned", tr_const!("Aligned"), I::Dimension)
+        .toggle()
+        .tip(tr_const!("Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it")),
     d(C::LayoutMoveBuildings, "layout_move_buildings", tr_const!("Move buildings"), I::Move)
         .toggle()
         .tip(tr_const!("Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it")),
@@ -1437,6 +1453,9 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutRoomPenetration
             | C::LayoutRoomEntry
             | C::LayoutPipeRun
+            | C::LayoutDimHorizontal
+            | C::LayoutDimVertical
+            | C::LayoutDimAligned
             | C::LayoutFront
             | C::LayoutDoor
             | C::LayoutDoorInside

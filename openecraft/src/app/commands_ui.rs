@@ -45,12 +45,16 @@ impl App {
         Some([openecraft_core::netlist::pin_designation(prj, c.a), openecraft_core::netlist::pin_designation(prj, c.b)])
     }
 
-    /// The right the user lacks for a command on the open project (roadmap 4.11), as text, or why working sections keep the
-    /// panel layout it changes.
+    /// The right the user lacks for a command on the open project (roadmap 4.11), as text, why working sections keep the
+    /// panel layout it changes, or what makes the cover sheet it would change editable.
     pub(super) fn cmd_refusal(&self, cmd: Cmd) -> Option<String> {
         let layout = matches!(self.active_doc, Pane::LayoutView | Pane::LightingView);
         let missing = missing_right(cmd, layout, self.plugins.rights()).map(openecraft_core::collab::needs);
-        missing.or_else(|| changes_layout(cmd, layout).then(|| self.layout_outside()).flatten())
+        let cover = || {
+            let page = self.session.prj.pages.get(self.session.page).filter(|_| commands::changes_page(cmd) && !layout && !self.closed)?;
+            self.session.prj.built_in_cover_hint(page)
+        };
+        missing.or_else(|| changes_layout(cmd, layout).then(|| self.layout_outside()).flatten()).or_else(cover)
     }
 
     /// Whether a command can run now.
@@ -328,6 +332,9 @@ impl App {
             Cmd::LayoutFollowRoute => self.panel_ui.tool == crate::panel_ui::Tool::FollowRoute,
             Cmd::LayoutSlantRoute => self.panel_ui.slanting(),
             Cmd::LayoutPipeRun => self.panel_ui.tool == crate::panel_ui::Tool::PipeRun,
+            Cmd::LayoutDimHorizontal => self.panel_ui.tool == crate::panel_ui::Tool::Dimension(DimKind::Horizontal),
+            Cmd::LayoutDimVertical => self.panel_ui.tool == crate::panel_ui::Tool::Dimension(DimKind::Vertical),
+            Cmd::LayoutDimAligned => self.panel_ui.tool == crate::panel_ui::Tool::Dimension(DimKind::Aligned),
             Cmd::LayoutFront => self.panel_ui.view == View::Front && self.panel_ui.face == openecraft_core::panel::Face::Plate,
             Cmd::LayoutDoor => self.panel_ui.view == View::Front && self.panel_ui.face == openecraft_core::panel::Face::Door && !self.panel_ui.door_inside,
             Cmd::LayoutDoorInside => self.panel_ui.view == View::Front && self.panel_ui.face == openecraft_core::panel::Face::Door && self.panel_ui.door_inside,
@@ -791,6 +798,10 @@ impl App {
                 self.set_tool(Tool::Text);
                 self.editor.text_proto = Some(TextItem { text: "Function text".into(), path_function: true, ..Default::default() });
             }
+            Cmd::LadderRungs => {
+                self.set_tool(Tool::Text);
+                self.editor.text_proto = Some(TextItem { text: openecraft_core::text::RUNG.into(), rungs: Some(Default::default()), ..Default::default() });
+            }
             Cmd::WireTool => self.set_tool(Tool::Wire),
             Cmd::TextTool => self.set_tool(Tool::Text),
             Cmd::ConnDefTool => self.set_tool(Tool::ConnDef),
@@ -1097,6 +1108,9 @@ impl App {
             Cmd::LayoutSlantRoute => self.panel_ui.slant_route(),
             Cmd::LayoutRouteAutomatically => self.panel_ui.route_automatically(),
             Cmd::LayoutPipeRun => self.panel_ui.choose_tool(crate::panel_ui::Tool::PipeRun),
+            Cmd::LayoutDimHorizontal => self.panel_ui.choose_tool(crate::panel_ui::Tool::Dimension(DimKind::Horizontal)),
+            Cmd::LayoutDimVertical => self.panel_ui.choose_tool(crate::panel_ui::Tool::Dimension(DimKind::Vertical)),
+            Cmd::LayoutDimAligned => self.panel_ui.choose_tool(crate::panel_ui::Tool::Dimension(DimKind::Aligned)),
             Cmd::LayoutFront => self.panel_ui.front_face(openecraft_core::panel::Face::Plate, false),
             Cmd::LayoutDoor => self.panel_ui.front_face(openecraft_core::panel::Face::Door, false),
             Cmd::LayoutDoorInside => self.panel_ui.front_face(openecraft_core::panel::Face::Door, true),

@@ -1140,6 +1140,8 @@ Use `add_enclosure` / `set_enclosure` con `assembly:true`, `place_mounting_plate
 
 `add_constraint` indica cómo están situados entre sí puntos de dos elementos de un armario: `coincide`, `align`, `distance`, `offset`, `angle`, o `fix` para un elemento que se queda donde está. Un `point` es `origin` (la esquina superior izquierda en la superficie de montaje), `start`, `center` o `end` de un carril o de un clip de carril, o uno de los nueve puntos o un taladro del dorso del elemento; un `axis` es una dirección en el armario. Sin `value` se toma el valor actual. `list_constraints` da el valor medido y el estado `state` (`satisfied`, `broken`). Ningún elemento sigue una restricción: la comprobación `layout_constraints` avisa de una que no se cumple, salvo que `driving` sea false, y de una cuyo elemento se eliminó. `edit_constraint` y `delete_constraint` la cambian y la eliminan.
 
+`add_panel_dimension` dibuja una cota (`kind`: `horizontal`, `vertical` o `aligned`) en una cara (`face`) de un armario. Cada extremo es un lugar en mm (`x1`, `y1` y `x2`, `y2`) o un punto de un elemento (`item`, `point` y `other`, `other_point`; el elemento 0 es la cara), al que entonces sigue. `offset` es la distancia de la línea al primer punto. `list_panel_dimensions` da la `length` en mm y el `text` en las unidades del montaje, que elige `set_layout_units`: `mm`, `in` o `fraction`. Todos los demás comandos siguen en mm.
+
 Un elemento de un dispositivo en el diseño del armario aparece dos veces en `list_placements` (hoja de ruta 2.26), como `panel_2d` y como `layout_3d`, ambos con el mismo `id`: es un solo elemento, y un cambio se ve en los dos. La fila `layout_3d` tiene además su posición `pose` en el armario, su tamaño `size` a lo largo de sus propios ejes, `support` con el `id` del carril, la placa o el dispositivo sobre el que está montado y su posición respecto a él, y `room` con el nombre `name` de la sala donde está el armario y su posición en ella; si no, `support` y `room` son `null`. Una posición es un lugar `at` en mm y un giro `rotation` como cuaternión `[x, y, z, w]`, en las coordenadas de la vista 3D: x hacia la derecha, y hacia arriba desde el fondo del armario, z hacia el frente. Los ejes propios parten de la esquina trasera inferior izquierda; en un carril, x va a lo largo de él. Un cliente que cuenta elementos cuenta cada `id` una vez.
 
 La característica `individual_panel_terminals` añade `PanelItem.terminal`: una designación no vacía liga una huella y su propio artículo a un borne de una regleta. Vacío conserva la disposición de la regleta completa. Los puntos físicos, las mallas, el cableado virtual y los extremos de cable 3D resuelven cada borne por separado; las colocaciones repetidas ambiguas no seleccionan un elemento arbitrario. Los artículos seleccionados específicos de cada función dirigen también la disposición de las regletas de bornes. `place_panel_device` crea un dispositivo o un borne con dimensiones explícitas; `set_panel_item` puede editar su designación de borne. `place_panel_device` rechaza un dispositivo entero o un borne ya colocados; las huellas con `single_part` o sin identificador pueden repetirse. `get_panel_points` expone los puntos físicos generados o exactos mediante la API compartida.
@@ -1715,6 +1717,8 @@ Los anfitriones que anuncian `form_customization` aceptan estos campos adicional
   `right_strip` y `bottom_strip` repiten los rótulos de filas a la derecha del área de
   dibujo y los rótulos de columnas debajo de ella (ausentes: false). `set_frame` no guarda
   `margin_y` con null o el valor de `margin`, y `list_frames` da null para un marco sin él.
+  `strip` es la altura de la banda de columnas y `row_strip` la anchura de la banda de filas en
+  mm (ausente: `strip`, que es entonces el tamaño de ambas), guardada y listada igual.
 - `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
   es un texto dibujado sobre cada página según el estado del flujo de revisión; los
   marcadores de posición `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` y
@@ -1726,7 +1730,7 @@ Los anfitriones que anuncian `form_customization` aceptan estos campos adicional
   congeladas los mantienen en `totals`, `shade_rows` y `align` de su tabla.
 
 Comandos: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
-(`title_block`, `title_height`, `margin_y`, `right_strip`, `bottom_strip`); `set_title_block` admite los nuevos campos de elemento. La biblioteca de
+(`title_block`, `title_height`, `margin_y`, `strip`, `row_strip`, `right_strip`, `bottom_strip`); `set_title_block` admite los nuevos campos de elemento. La biblioteca de
 formularios (el archivo y la biblioteca `forms` del servidor de artículos, `GET` /
 `PUT /api/v1/libraries/forms`) lleva también `frames`; la línea de comandos la carga y la
 publica con `parts_company_forms` (con `publish`).

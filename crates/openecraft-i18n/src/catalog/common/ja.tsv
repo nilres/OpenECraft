@@ -67,6 +67,7 @@ CPU	CPU
 Cable	ケーブル
 Cable clamp rail	ケーブルクランプレール
 Cable core	ケーブル心線
+Cable definition	ケーブル定義
 Cable duct	配線ダクト
 Cable overview	ケーブル概要
 Cable tag	ケーブルタグ
@@ -168,6 +169,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	DWG 図面
 DXF drawing	DXF 図面
 Dark	ダーク
+Data	データ
 Data portal	データポータル
 Data type	データ型
 Datasheet	データシート
@@ -223,6 +225,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP 番号
 Earth electrode resistance RA (Ω)	接地極抵抗 RA (Ω)
 Edit	編集
+Edit cover sheet layout	表紙のレイアウトを編集
 Editor	編集者
 Electrical engineering	電気工学
 Electrical separation	電気的分離
@@ -270,6 +273,7 @@ Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
 Format	書式
+Forms and frames	フォームと図枠
 Frame	枠
 Frequency	周波数
 Frequency converter	インバーター

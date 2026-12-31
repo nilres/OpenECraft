@@ -1093,6 +1093,8 @@ Use `add_enclosure` / `set_enclosure` with `assembly:true`, `place_mounting_plat
 
 `add_constraint` states how points of two items of an enclosure lie to each other: `coincide`, `align`, `distance`, `offset`, `angle`, or `fix` for one item that stays where it is. A `point` is `origin` (the left top corner on the mounting surface), `start`, `center` or `end` of a rail or a rail clip, or one of the nine points or a drill hole of the item's back; an `axis` is a direction in the enclosure. Without a `value` the present one is taken. `list_constraints` gives what is measured now and the `state` (`satisfied`, `broken`). No item follows a constraint: the check `layout_constraints` warns of a broken one unless `driving` is false, and of one whose item was deleted. `edit_constraint` and `delete_constraint` change and remove it.
 
+`add_panel_dimension` draws a dimension (`kind`: `horizontal`, `vertical` or `aligned`) on a `face` of an enclosure. Each end is a place in mm (`x1`, `y1` and `x2`, `y2`) or a point of an item (`item`, `point` and `other`, `other_point`; item 0 is the face), which it then follows. `offset` is the distance of the line from the first point. `list_panel_dimensions` gives the `length` in mm and the `text` in the units of the layout, which `set_layout_units` sets: `mm`, `in` or `fraction`. All other commands stay in mm.
+
 A panel item of a device comes twice in `list_placements` (roadmap 2.26), as `panel_2d` and as `layout_3d`, both with the same `id`: it is one item, and an edit of it shows in both. The row `layout_3d` also has its `pose` in the enclosure, its `size` along its own axes, `support` with the `id` of the rail, plate or device it is mounted on and its pose against that, and `room` with the `name` of the room the enclosure stands in and its pose there; `support` and `room` are `null` without one. A pose is a place `at` in mm and a `rotation` as a quaternion `[x, y, z, w]`, in the coordinates of the 3D view: x to the right, y up from the bottom of the enclosure, z to the front. The item's own axes start at its left bottom rear corner; a rail has x along it. A client that counts items counts each `id` once.
 
 The `individual_panel_terminals` feature adds `PanelItem.terminal`: a nonempty designation binds a footprint and its own part to one terminal of a strip. Empty retains whole-strip layout. Physical points, meshes, virtual wiring and 3D cable endpoints resolve each terminal separately; ambiguous repeated placements do not select an arbitrary item. Function-specific selected parts also drive terminal strip layout. `place_panel_device` creates an explicitly dimensioned device or terminal; `set_panel_item` can edit its terminal designation. `place_panel_device` refuses a whole device or a terminal that is already placed; footprints with `single_part` or without a tag may repeat. `get_panel_points` exposes generated or exact physical points through the shared API.
@@ -1603,7 +1605,9 @@ Hosts advertising `form_customization` accept these further fields of
   paper edges (left out: `margin`, then the distance on all sides); `right_strip` and
   `bottom_strip` repeat the row labels right of the drawing area and the column labels
   below it (left out: false). `set_frame` stores no `margin_y` for null or the value of
-  `margin`, and `list_frames` gives null for a frame without one.
+  `margin`, and `list_frames` gives null for a frame without one. `strip` is the height of
+  the column strip and `row_strip` the width of the row strip in mm (left out: `strip`, then
+  the size of both), stored and listed the same way.
 - `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
   is a text drawn across every page by the state of the revision workflow; placeholders
   `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` and
@@ -1615,7 +1619,7 @@ Hosts advertising `form_customization` accept these further fields of
   `totals`, `shade_rows` and `align` of their table.
 
 Commands: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
-(`title_block`, `title_height`, `margin_y`, `right_strip`, `bottom_strip`, `ladder`, `first_rung`,
+(`title_block`, `title_height`, `margin_y`, `strip`, `row_strip`, `right_strip`, `bottom_strip`, `ladder`, `first_rung`,
 `rungs_after_page`: the rows of a ladder frame are numbered rungs, one ladder per column, after NFPA 79;
 `list_frames` gives `ladder` as null or `{first_rung, rungs_after_page}`); `set_title_block` takes the new element fields. The form library
 (file and the parts server library `forms`, `GET` / `PUT /api/v1/libraries/forms`)

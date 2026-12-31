@@ -69,6 +69,7 @@ CPU	CPU
 Cable	Cavo
 Cable clamp rail	Barra fermacavi
 Cable core	Anima del cavo
+Cable definition	Definizione cavo
 Cable duct	Canalina
 Cable overview	Panoramica cavi
 Cable tag	Sigla cavo
@@ -173,6 +174,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	Disegno DWG
 DXF drawing	Disegno DXF
 Dark	Scuro
+Data	Dati
 Data portal	Data Portal
 Data type	Tipo di dati
 Datasheet	Scheda tecnica
@@ -229,6 +231,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Numero ERP
 Earth electrode resistance RA (Ω)	Resistenza del dispersore RA (Ω)
 Edit	Modifica
+Edit cover sheet layout	Modifica layout della copertina
 Editor	Editor
 Electrical engineering	Elettrotecnica
 Electrical separation	Separazione elettrica
@@ -276,6 +279,7 @@ Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
 Format	Formato
+Forms and frames	Moduli e cornici
 Frame	Cornice
 Frequency	Frequenza
 Frequency converter	Convertitore di frequenza

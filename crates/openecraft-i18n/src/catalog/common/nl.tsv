@@ -69,6 +69,7 @@ CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kabelopvangrail
 Cable core	Kabelader
+Cable definition	Kabeldefinitie
 Cable duct	Kabelgoot
 Cable overview	Kabeloverzicht
 Cable tag	Kabelaanduiding
@@ -173,6 +174,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	DWG-tekening
 DXF drawing	DXF-tekening
 Dark	Donker
+Data	Gegevens
 Data portal	Dataportaal
 Data type	Gegevenstype
 Datasheet	Gegevensblad
@@ -229,6 +231,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-nummer
 Earth electrode resistance RA (Ω)	Aardingsweerstand RA (Ω)
 Edit	Bewerken
+Edit cover sheet layout	Indeling van voorblad bewerken
 Editor	Bewerker
 Electrical engineering	Elektrotechniek
 Electrical separation	Elektrische scheiding
@@ -276,6 +279,7 @@ Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
 Format	Indeling
+Forms and frames	Formulieren en kaders
 Frame	Kader
 Frequency	Frequentie
 Frequency converter	Frequentieomvormer

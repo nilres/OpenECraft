@@ -281,7 +281,7 @@ funciones principales de su dispositivo, y una función principal solo su primer
 de dispositivo, en lugar de la lista. Una función colocada fuera del marco de plano se
 nombra solo por su página (`/3`); las referencias en ella siguen mostrando página y
 columna de las funciones de dentro. *Referencias cruzadas* en *Colocación de
-propiedades* de una función y en la pestaña *Dispositivo* de un dispositivo ajusta las
+propiedades* de una función y en la pestaña *Datos* de un dispositivo ajusta las
 referencias: *Automático* como se dibujaba, *Nunca* ninguna, *Siempre* también las que
 ya muestra una función del mismo dispositivo justo al lado; una función sin valor
 propio toma el de su dispositivo (las propiedades `function.xref_display` y

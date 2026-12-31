@@ -241,6 +241,31 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 
+## Bemaßungen und Einheiten
+
+*Layoutbereich › Bemaßung* zeichnet Bemaßungen auf die in der Frontansicht gezeigte
+Fläche, auf die Montageplatte, die Türen, die Wände und die Montageebenen: **Horizontal**,
+**Vertikal** oder **Ausgerichtet**. Klicken Sie die beiden Punkte an, dann die Lage der
+Linie. Ein Ende rastet an den Ecken, Kanten und der Mitte der Elemente ein, an ihren
+Bohrungen und Montagepunkten, an der Montagefläche und den Ecken des Gehäuses, sonst am
+Raster. Ein Ende auf einem Punkt eines Elements oder der Montagefläche folgt ihm, wenn es
+verschoben wird oder seine Größe ändert; wird das Element gelöscht, bleibt das Ende, wo es
+war.
+
+Ein Klick wählt eine Bemaßung aus. Ziehen Sie ihre Enden oder ihre Linie, ändern Sie ihre
+Richtung und den Abstand ihrer Linie in den Eigenschaften, oder löschen Sie sie mit *Entf*.
+Die Bemaßungen stehen auch auf den Montageplanseiten, mit allem, was daraus exportiert
+oder gedruckt wird.
+
+*Einheiten des Aufbaus* in den Eigenschaften eines Gehäuses oder Raums legt Millimeter,
+Dezimalzoll (`23.62 in`) oder Zoll mit Brüchen bis 1/16 (`23 5/8"`) für den ganzen Aufbau
+fest: für seine Bemaßungen, *Messen* im Lageplan, die in den 2D-Ansichten gezeigten Größen
+und Koordinaten und die Größen auf Montageplanseiten. Eingabefelder für Größen und die
+3D-Ansicht bleiben in mm; so wird auch gespeichert.
+
+Befehle: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
+`list_panel_dimensions` und `set_layout_units`.
+
 ## Kollisions- und Grenzprüfungen
 
 Überlappungen, außerhalb der Platte, zu tief für das Gehäuse einschließlich eines

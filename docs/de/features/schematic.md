@@ -280,7 +280,7 @@ von mehreren Hauptfunktionen seines Geräts nennen und eine Hauptfunktion nur ih
 erste Gerätebox, statt der Liste. Eine Funktion außerhalb des Plotrahmens wird nur mit
 ihrer Seite genannt (`/3`); die Querverweise an ihr zeigen weiter Seite und Spalte der
 Funktionen innerhalb. *Querverweise* in der *Eigenschaftsplatzierung* einer Funktion
-und im Reiter *Betriebsmittel* eines Geräts schaltet die Querverweise: *Automatisch*
+und im Reiter *Daten* eines Geräts schaltet die Querverweise: *Automatisch*
 wie bisher gezeichnet, *Nie* keine, *Immer* auch die, die eine Funktion desselben
 Geräts direkt daneben schon zeigt; eine Funktion ohne eigenen Wert übernimmt den ihres
 Geräts (die Eigenschaften `function.xref_display` und

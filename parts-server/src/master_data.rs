@@ -205,8 +205,9 @@ pub fn file_name(name: &str) -> Result<String, String> {
     if name.len() <= ext.len() || !name.to_ascii_lowercase().ends_with(&ext) || name.starts_with('.') {
         return Err("only EPLAN symbol library exports (.esl) can be uploaded".into());
     }
-    if name.chars().any(|c| c.is_control() || c == LIST_SEPARATOR) {
-        return Err("the file name contains control characters or a semicolon".into());
+    // On Windows `C:a.esl` would leave the folder of the libraries and `a:b.esl` name a stream of the file `a`.
+    if name.chars().any(|c| c.is_control() || c == LIST_SEPARATOR || "<>:\"|?*".contains(c)) {
+        return Err("the file name contains control characters or one of ; < > : \" | ? *".into());
     }
     Ok(name.to_string())
 }

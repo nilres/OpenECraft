@@ -76,6 +76,8 @@ fn only_esl_files_are_taken_by_their_name() {
     assert!(file_name(".esl").is_err());
     assert!(file_name("a;b.esl").is_err(), "the importer is given a list separated by semicolons");
     assert!(file_name("a\nb.esl").is_err(), "no forged lines in the log");
+    assert!(file_name("C:a.esl").is_err(), "a drive would leave the folder of the libraries");
+    assert!(file_name("a:b.esl").is_err(), "a stream of another file");
 }
 
 #[test]

@@ -711,6 +711,7 @@ Copy ({}) of the archive of {}: {}	Kopio ({}) arkistosta {}: {}
 Core {}	Johdin {}
 Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran
 Cores against the cable part	Johtimet kaapeliosaa vasten
+Cores and cross-section	Johtimet ja poikkipinta
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sivun {} kulma ei sovi johtimiinsa: se tarvitsee yhden johtimen kumpaankin suuntaansa eikä liitäntäpistettä siinä
@@ -727,6 +728,7 @@ Coupling	Kytkentä
 Cover	Kansilehti
 Cover and front matter	Kansilehti ja alkusivut
 Cover sheet layout	Kansilehden asettelu
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	Kansilehti {} piirtää sisäänrakennetun asettelun – {} ({} › {}, komento edit_cover_layout) asettaa sen sivulle muokattavina teksteinä ja laatikkona
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kansilehti, sisällysluettelo, piirikaaviosivut toiminnolla ja sijainnilla, laiteluettelo, osaluettelo, riviliitin- ja kaapelikaaviot
 Create projects	Luo projekteja
 Creation date	Luontipäivä
@@ -1389,6 +1391,8 @@ In production	Tuotannossa
 In the ceiling, along the walls	Katossa, seinien vierellä
 In the floor, along the walls	Lattiassa, seinien vierellä
 InA (A)	InA (A)
+Inches, decimal	Tuumat, desimaalit
+Inches, fractions	Tuumat, murtoluvut
 Incoming	Syöttö
 Incoming supply	Syöttö
 Indicator lamp	Merkkivalo
@@ -1528,6 +1532,7 @@ Kilovolt-ampere	Kilovolttiampeeri
 Kilowatt	Kilowatti
 Kilowatt-hour	Kilowattitunti
 Kitchen	Keittiö
+L = {}	L = {}
 L = {} mm	L = {} mm
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Merkintäskeema (oletus: projektissa valittu skeema)
@@ -1731,6 +1736,7 @@ Meters, current transformers and drives in the main circuit	Mittarit, virtamuunt
 Metric horsepower	Hevosvoima (metrinen)
 Milliampere	Milliampeeri
 Millibar	Millibaari
+Millimetres	Millimetrit
 Millisecond	Millisekunti
 Millivolt	Millivoltti
 Minimum	Minimi
@@ -3884,6 +3890,7 @@ Two connection points are named {}.	Kahden liitäntäpisteen nimi on {}.
 Two connection symbols on page {} lie on the same point	Sivun {} kaksi liitossymbolia ovat samassa pisteessä
 Two definition points on one connection give it different values, or a point plans a connection that is drawn by now, so its values are not read. Fix: delete one of the points, or give both the same values.	Kaksi määrityspistettä samassa yhteydessä antaa sille eri arvot, tai piste suunnittelee yhteyden, joka on jo piirretty, joten sen arvoja ei lueta. Korjaus: poista toinen pisteistä tai anna molemmille samat arvot.
 Two definitions of one potential can give its wires different values. Fix: delete one of the definitions in the Potentials pane, or give it another name.	Kaksi saman potentiaalin määritystä voi antaa sen johdoille eri arvot. Korjaus: poista toinen määrityksistä Potentiaalit-paneelissa tai anna sille toinen nimi.
+Two devices of this run would get the tag {}	Kaksi tämän numeroinnin laitetta saisi tunnuksen {}
 Two objects of the PLC hardware have the same name, address or slot, which the controller cannot tell apart. Fix: give one of them a free one.	Kahdella PLC-laitteiston objektilla on sama nimi, osoite tai korttipaikka, eikä ohjain pysty erottamaan niitä toisistaan. Korjaus: anna toiselle vapaa arvo.
 Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.	Kahdella sivulla on sama nimi, joten sivun nimeävä ristiviittaus tai katkospiste ei pysty erottamaan niitä toisistaan. Korjaus: nimeä tai numeroi toinen sivuista uudelleen.
 Two pages would get the same name	Kaksi sivua saisi saman nimen
@@ -4252,6 +4259,7 @@ temperature rating of the terminals missing (Electrical calculations, installati
 terminals not stated, by the size (NFPA 70, 110.14(C))	liittimiä ei ilmoitettu, johdinkoon mukaan (NFPA 70, 110.14(C))
 terminals {} – {}	riviliittimet {} – {}
 the catalog cannot be read: {}	luetteloa ei voi lukea: {}
+the definition of the library symbol has other connection points	kirjastosymbolin määrityksessä on muut liitäntäpisteet
 the file belongs to no part (a part file of the same name, or the folder of its files)	tiedosto ei kuulu millekään osalle (samannimiselle osatiedostolle tai sen tiedostojen kansiolle)
 the file cannot be read: {}	tiedostoa ei voi lukea: {}
 the file holds a part but has the name of the 3D model of the part beside it	tiedosto sisältää osan, mutta sen nimi on vieressä olevan osan 3D-mallin nimi
@@ -4265,6 +4273,8 @@ the file of the part would have the name of a 3D model: {}	osan tiedostolla olis
 the file {} of the operation journal cannot be read: {}	toimintolokin tiedostoa {} ei voi lukea: {}
 the file {} of the part '{}' is not in its folder {} of the parts folder	osan '{1}' tiedosto {0} ei ole omassa kansiossaan {2} osakansiossa
 the insulation is not suitable for the ambient temperature	eristys ei sovellu ympäristön lämpötilaan
+the library symbol is not in the file	kirjastosymboli ei ole tiedostossa
+the macro names no library symbol for it	makro ei nimeä sille kirjastosymbolia
 the part '{}' cannot be written	osaa '{}' ei voi kirjoittaa
 the part file names a file of the folder: the files of a part are found by its folder	osatiedosto mainitsee kansion tiedoston: osan tiedostot löytyvät sen kansion perusteella
 the parts '{}' and '{}' would have the same file {}	osilla '{}' ja '{}' olisi sama tiedosto {}
@@ -4274,6 +4284,7 @@ the picture or the 3D model is in the part file: it belongs in a file beside it	
 the sizing table has no value for this size, material, installation or temperature	mitoitustaulukossa ei ole arvoa tälle koolle, materiaalille, asennustavalle tai lämpötilalle
 the sizing tables the project names are not in this version	projektin nimeämiä mitoitustaulukoita ei ole tässä versiossa
 the variant {} of the file cannot be read: {}	tiedoston varianttia {} ei voi lukea: {}
+this version cannot read the object	tämä versio ei pysty lukemaan objektia
 through cable passages into the neighbouring enclosure	kaapelin läpivientiaukkojen kautta viereiseen koteloon
 turquoise	turkoosi
 unknown row {}	tuntematon rivi {}
@@ -4653,6 +4664,7 @@ yellow	keltainen
 {} {}: the stretch to its end goes a long way round: on the short one the bend at its control point has no room for the bend radius of {} mm. Move the control point or add one.	{} {}: osuus sen päähän asti kiertää kaukaa: lyhyellä reitillä sen ohjauspisteen taivutuksella ei ole tilaa {} mm:n taivutussäteelle. Siirrä ohjauspistettä tai lisää uusi.
 {} × RDF {} = {}	{} × RDF {} = {}
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: yhdistetty yksinapaisessa kaaviossa mutta ei piirikaaviossa
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-seurain {}: paneeliketjujen jännitteet eroavat ({} V ja {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-seurain {}: paneeliketjut antavat {} A, enemmän kuin sen käyttämät {} A (teho rajoittuu)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-seurain {}: paneeliketjujen oikosulkuvirta on {} A, enemmän kuin sen kestämät {} A

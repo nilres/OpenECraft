@@ -69,6 +69,7 @@ CPU	CPU
 Cable	Kabel
 Cable clamp rail	Szyna mocująca kable
 Cable core	Żyła kabla
+Cable definition	Definicja kabla
 Cable duct	Kanał kablowy
 Cable overview	Przegląd kabli
 Cable tag	Oznaczenie kabla
@@ -174,6 +175,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	Rysunek DWG
 DXF drawing	Rysunek DXF
 Dark	Ciemny
+Data	Dane
 Data portal	Portal danych
 Data type	Typ danych
 Datasheet	Karta katalogowa
@@ -232,6 +234,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Numer ERP
 Earth electrode resistance RA (Ω)	Rezystancja uziemienia RA (Ω)
 Edit	Edycja
+Edit cover sheet layout	Edytuj układ strony tytułowej
 Editor	Redaktor
 Electrical engineering	Elektrotechnika
 Electrical separation	Separacja elektryczna
@@ -280,6 +283,7 @@ Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
 Format	Format
+Forms and frames	Formularze i ramki
 Frame	Ramka
 Frequency	Częstotliwość
 Frequency converter	Przemiennik częstotliwości

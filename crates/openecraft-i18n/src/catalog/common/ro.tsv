@@ -69,6 +69,7 @@ CPU	CPU
 Cable	Cablu
 Cable clamp rail	Șină de fixare a cablurilor
 Cable core	Fir de cablu
+Cable definition	Definire cablu
 Cable duct	Canal de cablu
 Cable overview	Prezentare cabluri
 Cable tag	Identificator cablu
@@ -173,6 +174,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	Desen DWG
 DXF drawing	Desen DXF
 Dark	Întunecat
+Data	Date
 Data portal	Portal de date
 Data type	Tip de date
 Datasheet	Fișă tehnică
@@ -229,6 +231,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Număr ERP
 Earth electrode resistance RA (Ω)	Rezistența prizei de pământ RA (Ω)
 Edit	Editare
+Edit cover sheet layout	Editați aspectul paginii de copertă
 Editor	Editor
 Electrical engineering	Electrotehnică
 Electrical separation	Separare electrică
@@ -276,6 +279,7 @@ Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
 Format	Format
+Forms and frames	Formulare și chenare
 Frame	Cadru
 Frequency	Frecvență
 Frequency converter	Convertizor de frecvență
