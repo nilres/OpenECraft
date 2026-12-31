@@ -487,6 +487,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	高度，单位 mm
 Height in mm; the image keeps its aspect ratio inside	高度（毫米）；图像在其中保持原比例
 Height in mm; the logo keeps its aspect ratio inside	高度（毫米）；标志在其中保持原比例
 Height of its lower edge above the floor in mm (0: it stands on the floor)	其下缘距地面的高度，单位 mm（0：立于地面）
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	列条的高度 (mm，2 到 20)；未给出 row_strip 时也是行条的宽度
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	眼睛距地面的高度，单位 mm：坐姿 1200（默认），站姿 1700
 Height of the rod above the covering, mm (default 1500)	接闪杆高出屋面的高度，mm（默认 1500）
 Height of the test joints above the ground, mm (default 1000)	测试接头距地面的高度，mm（默认 1000）
@@ -1668,6 +1669,7 @@ Width in mm	宽度 (mm)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	字母宽度与常规宽度之比，0.1 … 10（0.8：紧凑字体；默认 1）
 Width of the path in mm (default 50)	路径宽度 (mm)（默认 50）
 Width of the route in mm, 500 to 2000 (default 1000)	路线宽度，单位 mm，500 到 2000（默认 1000）
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	行条的宽度 (mm，2 到 20)；null 或等于 strip：与列条相同
 Width, depth and height of a room are at least {} mm	房间的宽度、深度和高度至少为 {} mm
 Width, height and depth of an enclosure are at least {} mm	机柜的宽度、高度和深度至少为 {} mm
 Window: its id as list_lighting shows it	窗：其 id，如 list_lighting 所示

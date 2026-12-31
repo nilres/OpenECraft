@@ -487,6 +487,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	台座を除く高
 Height in mm; the image keeps its aspect ratio inside	高さ（mm）。画像はその中で縦横比を保ちます
 Height in mm; the logo keeps its aspect ratio inside	高さ（mm）。ロゴはその中で縦横比を保ちます
 Height of its lower edge above the floor in mm (0: it stands on the floor)	下端の床からの高さ(mm)(0: 床に立つ)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	列の区域帯の高さ (mm、2 ～ 20)。row_strip がなければ行の区域帯の幅にもなります
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	目の床からの高さ(mm): 座位 1200(初期値)、立位 1700
 Height of the rod above the covering, mm (default 1500)	屋根葺き材からの突針の高さ、mm (既定 1500)
 Height of the test joints above the ground, mm (default 1000)	試験用接続端子の地表からの高さ、mm (既定 1000)
@@ -1668,6 +1669,7 @@ Width in mm	幅 (mm)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	通常の幅に対する文字の幅、0.1 … 10（0.8：細い文字。既定 1）
 Width of the path in mm (default 50)	経路の幅 (mm、既定値 50)
 Width of the route in mm, 500 to 2000 (default 1000)	経路の幅(mm)、500～2000(初期値 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	行の区域帯の幅 (mm、2 ～ 20)。null または strip と同じ値: 列の区域帯と同じ
 Width, depth and height of a room are at least {} mm	部屋の幅、奥行き、高さは {} mm 以上です
 Width, height and depth of an enclosure are at least {} mm	エンクロージャーの幅、高さ、奥行きは {} mm 以上です
 Window: its id as list_lighting shows it	窓: list_lighting が示す ID

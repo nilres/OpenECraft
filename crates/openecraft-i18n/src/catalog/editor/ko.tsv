@@ -1260,6 +1260,7 @@ Height above sea level	해발 고도
 Height above the floor	바닥으로부터의 높이
 Height above the plate	플레이트 위 높이
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	아래쪽 가장자리의 바닥에서의 높이: 벽의 선반, 매달린 캐비닛
+Height of the column strip	열 눈금의 높이
 Height of the eyes	눈의 높이
 Height of the lower edge of the modules above the ground	지면에서 모듈 아래쪽 가장자리까지의 높이
 Height of the plinth, 0 without plinth	받침대 높이, 0이면 받침대 없음
@@ -3502,6 +3503,7 @@ Width / height (mm)	너비 / 높이(mm)
 Width factor	폭 계수
 Width of the left leaf; the right one takes the rest of the front	왼쪽 날개의 폭. 오른쪽 날개가 전면의 나머지를 차지합니다
 Width of the letters to their usual width (0.8: narrow lettering)	평소 폭에 대한 글자의 폭(0.8: 좁은 글자)
+Width of the row strip	행 눈금의 너비
 Width × depth	너비 × 깊이
 Width × height	너비 × 높이
 Width × height (mm)	폭 × 높이(mm)

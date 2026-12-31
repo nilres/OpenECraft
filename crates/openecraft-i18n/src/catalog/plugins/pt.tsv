@@ -493,6 +493,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Altura em mm sem b
 Height in mm; the image keeps its aspect ratio inside	Altura em mm; a imagem mantém sua proporção dentro dela
 Height in mm; the logo keeps its aspect ratio inside	Altura em mm; o logotipo mantém sua proporção dentro dela
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Altura de sua borda inferior acima do piso em mm (0: ela fica sobre o piso)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Altura da faixa de colunas em mm (2 a 20), também a largura da faixa de linhas se row_strip não for indicado
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Altura dos olhos acima do piso em mm: 1200 sentado (o padrão), 1700 em pé
 Height of the rod above the covering, mm (default 1500)	Altura da haste acima da cobertura, mm (padrão 1500)
 Height of the test joints above the ground, mm (default 1000)	Altura das conexões de medição acima do solo, mm (padrão 1000)
@@ -1694,6 +1695,7 @@ Width in mm	Largura em mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Largura das letras em relação à sua largura habitual, 0,1 … 10 (0,8: letras estreitas; padrão 1)
 Width of the path in mm (default 50)	Largura do caminho em mm (padrão 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Largura da rota em mm, 500 a 2000 (padrão 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Largura da faixa de linhas em mm (2 a 20); null ou igual a strip: como a faixa de colunas
 Width, depth and height of a room are at least {} mm	Largura, profundidade e altura de uma sala são de pelo menos {} mm
 Width, height and depth of an enclosure are at least {} mm	Largura, altura e profundidade de um gabinete são de pelo menos {} mm
 Window: its id as list_lighting shows it	Janela: seu id como list_lighting o mostra

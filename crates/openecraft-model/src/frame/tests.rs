@@ -121,6 +121,28 @@ fn strips_on_all_sides_and_margins_of_their_own() {
 }
 
 #[test]
+fn the_row_strip_has_a_width_of_its_own() {
+    let one = PlotFrame { right_strip: true, bottom_strip: true, ..Default::default() };
+    let mut f = one.clone();
+    f.set_row_strip(Some(12.0));
+    let (a, b) = (f.area(), one.area());
+    assert_eq!((a.min, a.max), (p(22.0, b.min.y), p(398.0, b.max.y)));
+    assert_eq!(f.column_width(), 37.6);
+    let back: PlotFrame = serde_json::from_str(&serde_json::to_string(&f).unwrap()).unwrap();
+    assert_eq!(back, f);
+    // The column strip alone; without strips neither is kept free.
+    f.strip = 8.0;
+    assert_eq!((f.area().min, f.area().max.y), (p(22.0, 18.0), b.max.y - 3.0));
+    assert_eq!(PlotFrame { strips: false, ..f.clone() }.area().min, p(10.0, 10.0));
+    // Back to the size of the column strip: one size again, and nothing of it in the file.
+    f.set_row_strip(Some(8.0));
+    assert_eq!(f.row_strip, None);
+    assert!(!serde_json::to_string(&f).unwrap().contains("row_strip"));
+    let odd = PlotFrame { row_strip: Some(f32::NAN), ..Default::default() };
+    assert!(odd.same(&odd.clone()) && !odd.same(&PlotFrame::default()));
+}
+
+#[test]
 fn top_and_bottom_follow_the_margin_again_when_set_back_to_it() {
     let mut f = PlotFrame::default();
     f.set_margin_y(Some(10.5));

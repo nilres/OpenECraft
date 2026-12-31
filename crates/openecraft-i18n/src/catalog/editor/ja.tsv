@@ -1262,6 +1262,7 @@ Height above sea level	標高
 Height above the floor	床面からの高さ
 Height above the plate	板からの高さ
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	下端の床からの高さ: 壁の棚、吊り戸棚
+Height of the column strip	列の区域帯の高さ
 Height of the eyes	目の高さ
 Height of the lower edge of the modules above the ground	地面からのモジュール下端の高さ
 Height of the plinth, 0 without plinth	台座の高さ (0 は台座なし)
@@ -3506,6 +3507,7 @@ Width / height (mm)	幅 / 高さ (mm)
 Width factor	幅係数
 Width of the left leaf; the right one takes the rest of the front	左扉の幅。右扉が前面の残りを占めます
 Width of the letters to their usual width (0.8: narrow lettering)	通常の幅に対する文字の幅（0.8：細い文字）
+Width of the row strip	行の区域帯の幅
 Width × depth	幅 × 奥行
 Width × height	幅 × 高さ
 Width × height (mm)	幅 × 高さ (mm)

@@ -493,6 +493,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Altezza in mm senz
 Height in mm; the image keeps its aspect ratio inside	Altezza in mm; l'immagine vi mantiene le proporzioni
 Height in mm; the logo keeps its aspect ratio inside	Altezza in mm; il logo vi mantiene le proporzioni
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Altezza del suo bordo inferiore dal pavimento in mm (0: poggia sul pavimento)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Altezza della banda delle colonne in mm (da 2 a 20), anche la larghezza della banda delle righe se row_strip non è indicato
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Altezza degli occhi dal pavimento in mm: 1200 seduti (predefinito), 1700 in piedi
 Height of the rod above the covering, mm (default 1500)	Altezza dell'asta sopra la copertura, mm (predefinita 1500)
 Height of the test joints above the ground, mm (default 1000)	Altezza dei giunti di misura dal terreno, mm (predefinita 1000)
@@ -1694,6 +1695,7 @@ Width in mm	Larghezza in mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Larghezza delle lettere rispetto alla loro larghezza abituale, 0,1 … 10 (0,8: scrittura stretta; predefinito 1)
 Width of the path in mm (default 50)	Larghezza del percorso in mm (predefinito 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Larghezza del percorso in mm, da 500 a 2000 (predefinito 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Larghezza della banda delle righe in mm (da 2 a 20); null o uguale a strip: come la banda delle colonne
 Width, depth and height of a room are at least {} mm	Larghezza, profondità e altezza di un locale sono di almeno {} mm
 Width, height and depth of an enclosure are at least {} mm	Larghezza, altezza e profondità di un armadio sono di almeno {} mm
 Window: its id as list_lighting shows it	Finestra: il suo id come lo mostra list_lighting

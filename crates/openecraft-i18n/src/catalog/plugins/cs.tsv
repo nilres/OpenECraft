@@ -493,6 +493,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Výška v mm bez s
 Height in mm; the image keeps its aspect ratio inside	Výška v mm; obrázek si v ní zachová poměr stran
 Height in mm; the logo keeps its aspect ratio inside	Výška v mm; logo si v ní zachová poměr stran
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Výška jeho dolní hrany nad podlahou v mm (0: stojí na podlaze)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Výška pruhu sloupců v mm (2 až 20), také šířka pruhu řádků, není-li zadáno row_strip
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Výška očí nad podlahou v mm: 1200 vsedě (výchozí), 1700 vestoje
 Height of the rod above the covering, mm (default 1500)	Výška tyče nad krytinou, mm (výchozí 1500)
 Height of the test joints above the ground, mm (default 1000)	Výška zkušebních svorek nad terénem, mm (výchozí 1000)
@@ -1694,6 +1695,7 @@ Width in mm	Šířka v mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Šířka písmen vůči jejich obvyklé šířce, 0,1 … 10 (0,8: úzké písmo; výchozí 1)
 Width of the path in mm (default 50)	Šířka trasy v mm (výchozí 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Šířka cesty v mm, 500 až 2000 (výchozí 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Šířka pruhu řádků v mm (2 až 20); null nebo rovno strip: jako pruh sloupců
 Width, depth and height of a room are at least {} mm	Šířka, hloubka a výška místnosti jsou alespoň {} mm
 Width, height and depth of an enclosure are at least {} mm	Šířka, výška a hloubka skříně jsou alespoň {} mm
 Window: its id as list_lighting shows it	Okno: jeho id, jak ho zobrazuje list_lighting

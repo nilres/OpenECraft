@@ -493,6 +493,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Höjd i mm utan so
 Height in mm; the image keeps its aspect ratio inside	Höjd i mm; bilden behåller sitt bildförhållande inuti
 Height in mm; the logo keeps its aspect ratio inside	Höjd i mm; logotypen behåller sitt bildförhållande inuti
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Höjd på dess underkant över golvet i mm (0: den står på golvet)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Höjd på kolumnlisten i mm (2 till 20), även bredden på radlisten om row_strip inte anges
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Ögonhöjd över golvet i mm: 1200 sittande (standard), 1700 stående
 Height of the rod above the covering, mm (default 1500)	Stavens höjd över taktäckningen, mm (standard 1500)
 Height of the test joints above the ground, mm (default 1000)	Provklämmornas höjd över mark, mm (standard 1000)
@@ -1694,6 +1695,7 @@ Width in mm	Bredd i mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Bokstävernas bredd i förhållande till deras vanliga bredd, 0,1 … 10 (0,8: smal text; standard 1)
 Width of the path in mm (default 50)	Vägens bredd i mm (standard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Vägens bredd i mm, 500 till 2000 (standard 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Bredd på radlisten i mm (2 till 20); null eller lika med strip: som kolumnlisten
 Width, depth and height of a room are at least {} mm	Bredd, djup och höjd för ett rum är minst {} mm
 Width, height and depth of an enclosure are at least {} mm	Bredd, höjd och djup för en kapsling är minst {} mm
 Window: its id as list_lighting shows it	Fönster: dess id som list_lighting visar det

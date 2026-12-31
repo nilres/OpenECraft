@@ -124,6 +124,7 @@ impl Default for PlotFrame {
             margin: 10.0,
             margin_y: None,
             strip: 5.0,
+            row_strip: None,
             columns: 10,
             rows: 6,
             column_areas: Vec::new(),
@@ -150,8 +151,8 @@ impl PlotFrame {
     /// frame equal to itself).
     pub fn same(&self, other: &PlotFrame) -> bool {
         let areas = |f: &PlotFrame| f.column_areas.iter().chain(&f.row_areas).flatten().map(|v| v.to_bits()).collect::<Vec<_>>();
-        let bits = |f: &PlotFrame| (f.custom.map(f32::to_bits), f.margin.to_bits(), f.margin_y.map(f32::to_bits), f.strip.to_bits(), f.title_height.to_bits(), areas(f));
-        let bare = |f: &PlotFrame| PlotFrame { custom: [0.0; 2], margin: 0.0, margin_y: None, strip: 0.0, title_height: 0.0, column_areas: Vec::new(), row_areas: Vec::new(), ..f.clone() };
+        let bits = |f: &PlotFrame| (f.custom.map(f32::to_bits), f.margin.to_bits(), f.margin_y.map(f32::to_bits), f.strip.to_bits(), f.row_strip.map(f32::to_bits), f.title_height.to_bits(), areas(f));
+        let bare = |f: &PlotFrame| PlotFrame { custom: [0.0; 2], margin: 0.0, margin_y: None, strip: 0.0, row_strip: None, title_height: 0.0, column_areas: Vec::new(), row_areas: Vec::new(), ..f.clone() };
         self == other || (bits(self) == bits(other) && bare(self) == bare(other))
     }
 
@@ -186,8 +187,15 @@ impl PlotFrame {
         R { min: p(mx, my), max: p(w - mx, h - my) }
     }
 
-    fn strip_w(&self) -> f32 {
-        if self.strips { self.strip.max(0.0) } else { 0.0 }
+    /// Sets the width of the row strip; none or the value of `strip`: both strips have
+    /// one size again.
+    pub fn set_row_strip(&mut self, width: Option<f32>) {
+        self.row_strip = width.filter(|&w| w != self.strip);
+    }
+
+    /// Width of the row strip and height of the column strip.
+    fn strip_sizes(&self) -> (f32, f32) {
+        if self.strips { (self.row_strip.unwrap_or(self.strip).max(0.0), self.strip.max(0.0)) } else { (0.0, 0.0) }
     }
 
     /// Scale of the title block forms (they are drawn for a 400 mm wide border).
@@ -210,9 +218,9 @@ impl PlotFrame {
     /// Drawing area: inside the strips, above the title block.
     pub fn area(&self) -> R {
         let b = self.border();
-        let s = self.strip_w();
-        let (right, bottom) = (if self.right_strip { s } else { 0.0 }, if self.bottom_strip { s } else { 0.0 });
-        R { min: p(b.min.x + s, b.min.y + s), max: p(b.max.x - right, self.title_origin().y - bottom) }
+        let (w, h) = self.strip_sizes();
+        let (right, bottom) = (if self.right_strip { w } else { 0.0 }, if self.bottom_strip { h } else { 0.0 });
+        R { min: p(b.min.x + w, b.min.y + h), max: p(b.max.x - right, self.title_origin().y - bottom) }
     }
 
     pub fn column_width(&self) -> f32 {

@@ -1942,6 +1942,7 @@ Height above sea level	Höhe über dem Meeresspiegel	Altitude	Altura sobre el ni
 Height above the floor	Höhe über dem Boden	Hauteur au-dessus du sol	Altura sobre el suelo
 Height above the plate	Höhe über der Platte	Hauteur au-dessus de la plaque	Altura sobre la placa
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Höhe seiner Unterkante über dem Boden: ein Regal an einer Wand, ein Hängeschrank	Hauteur de son bord inférieur au-dessus du sol : une étagère murale, une armoire suspendue	Altura de su borde inferior sobre el suelo: una estantería en una pared, un armario colgado
+Height of the column strip	Höhe der Spaltenleiste	Hauteur de la bande de colonnes	Altura de la banda de columnas
 Height of the eyes	Augenhöhe	Hauteur des yeux	Altura de los ojos
 Height of the lower edge of the modules above the ground	Höhe der Unterkante der Module über dem Boden	Hauteur du bord inférieur des modules au-dessus du sol	Altura del borde inferior de los módulos sobre el terreno
 Height of the plinth, 0 without plinth	Höhe des Sockels, 0 ohne Sockel	Hauteur du socle, 0 sans socle	Altura del zócalo, 0 sin zócalo
@@ -5366,6 +5367,7 @@ Width along the eaves and length up the slope	Breite entlang der Traufe und Län
 Width factor	Breitenfaktor	Facteur de largeur	Factor de anchura
 Width of the left leaf; the right one takes the rest of the front	Breite des linken Flügels; der rechte nimmt den Rest der Front ein	Largeur du vantail gauche ; le droit occupe le reste de la façade	Ancho de la hoja izquierda; la derecha ocupa el resto del frente
 Width of the letters to their usual width (0.8: narrow lettering)	Breite der Buchstaben zu ihrer üblichen Breite (0,8: schmale Schrift)	Largeur des lettres par rapport à leur largeur habituelle (0,8 : écriture étroite)	Anchura de las letras respecto a su anchura habitual (0,8: letra estrecha)
+Width of the row strip	Breite der Zeilenleiste	Largeur de la bande de lignes	Anchura de la banda de filas
 Width × depth	Breite × Tiefe	Largeur × profondeur	Ancho × profundidad
 Width × height	Breite × Höhe	Largeur × hauteur	Ancho × alto
 Width × height (mm)	Breite × Höhe (mm)	Largeur × hauteur (mm)	Ancho × alto (mm)

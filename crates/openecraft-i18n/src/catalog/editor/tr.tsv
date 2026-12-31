@@ -1308,6 +1308,7 @@ Height above sea level	Deniz seviyesinden yükseklik
 Height above the floor	Zeminden yükseklik
 Height above the plate	Plaka üzerindeki yükseklik
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Alt kenarının tabandan yüksekliği: duvardaki bir raf, asılı bir dolap
+Height of the column strip	Sütun şeridinin yüksekliği
 Height of the eyes	Göz yüksekliği
 Height of the lower edge of the modules above the ground	Modüllerin alt kenarının zeminden yüksekliği
 Height of the plinth, 0 without plinth	Kaidenin yüksekliği, kaide yoksa 0
@@ -3650,6 +3651,7 @@ Width / height (mm)	Genişlik / yükseklik (mm)
 Width factor	Genişlik faktörü
 Width of the left leaf; the right one takes the rest of the front	Sol kanadın genişliği; sağ kanat önün geri kalanını kaplar
 Width of the letters to their usual width (0.8: narrow lettering)	Harflerin olağan genişliklerine göre genişliği (0,8: dar yazı)
+Width of the row strip	Satır şeridinin genişliği
 Width × depth	Genişlik × derinlik
 Width × height	Genişlik × yükseklik
 Width × height (mm)	Genişlik × yükseklik (mm)

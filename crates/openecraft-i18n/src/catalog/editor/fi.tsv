@@ -1942,6 +1942,7 @@ Height above sea level	Korkeus merenpinnasta
 Height above the floor	Korkeus lattiasta
 Height above the plate	Korkeus levyn yläpuolella
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Sen alareunan korkeus lattiasta: hylly seinällä, roikkuva kaappi
+Height of the column strip	Sarakenauhan korkeus
 Height of the eyes	Silmien korkeus
 Height of the lower edge of the modules above the ground	Moduulien alareunan korkeus maasta
 Height of the plinth, 0 without plinth	Sokkelin korkeus, 0 ilman sokkelia
@@ -5366,6 +5367,7 @@ Width along the eaves and length up the slope	Leveys räystään suuntaisesti ja
 Width factor	Leveyskerroin
 Width of the left leaf; the right one takes the rest of the front	Vasemman lehden leveys; oikea vie loput etupuolesta
 Width of the letters to their usual width (0.8: narrow lettering)	Kirjainten leveys suhteessa niiden tavalliseen leveyteen (0,8: kapea teksti)
+Width of the row strip	Rivinauhan leveys
 Width × depth	Leveys × syvyys
 Width × height	Leveys × korkeus
 Width × height (mm)	Leveys × korkeus (mm)

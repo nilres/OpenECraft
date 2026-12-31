@@ -22,8 +22,11 @@ pub struct PlotFrame {
     /// Distance of the border from the top and bottom paper edges; none: `margin`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub margin_y: Option<f32>,
-    /// Width of the column and row strips.
+    /// Height of the column strip, and width of the row strip without `row_strip`.
     pub strip: f32,
+    /// Width of the row strip; none: `strip`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub row_strip: Option<f32>,
     pub columns: usize,
     pub rows: usize,
     /// Path areas of the columns, `[left edge, width]` in paper mm, for a frame whose

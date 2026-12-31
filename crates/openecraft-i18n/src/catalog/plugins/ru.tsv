@@ -492,6 +492,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Высота в м
 Height in mm; the image keeps its aspect ratio inside	Высота в мм; изображение сохраняет внутри свои пропорции
 Height in mm; the logo keeps its aspect ratio inside	Высота в мм; логотип сохраняет внутри свои пропорции
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Высота его нижнего края над полом в mm (0: стоит на полу)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Высота полосы столбцов в мм (от 2 до 20), также ширина полосы строк, если row_strip не задан
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Высота глаз над полом в mm: 1200 сидя (по умолчанию), 1700 стоя
 Height of the rod above the covering, mm (default 1500)	Высота стержня над кровлей, мм (по умолчанию 1500)
 Height of the test joints above the ground, mm (default 1000)	Высота контрольных соединений над землёй, мм (по умолчанию 1000)
@@ -1693,6 +1694,7 @@ Width in mm	Ширина в мм
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Ширина букв относительно их обычной ширины, 0,1 … 10 (0,8: узкий шрифт; по умолчанию 1)
 Width of the path in mm (default 50)	Ширина пути в мм (по умолчанию 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Ширина пути в mm, от 500 до 2000 (по умолчанию 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Ширина полосы строк в мм (от 2 до 20); null или равно strip: как полоса столбцов
 Width, depth and height of a room are at least {} mm	Ширина, глубина и высота помещения — не менее {} мм
 Width, height and depth of an enclosure are at least {} mm	Ширина, высота и глубина корпуса — не менее {} мм
 Window: its id as list_lighting shows it	Окно: его id, как его показывает list_lighting

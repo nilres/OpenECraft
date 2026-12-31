@@ -1295,6 +1295,7 @@ Height above sea level	Altitude
 Height above the floor	Altura acima do piso
 Height above the plate	Altura acima da placa
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Altura de sua borda inferior acima do piso: uma prateleira em uma parede, um armário suspenso
+Height of the column strip	Altura da faixa de colunas
 Height of the eyes	Altura dos olhos
 Height of the lower edge of the modules above the ground	Altura da borda inferior dos módulos acima do solo
 Height of the plinth, 0 without plinth	Altura da base, 0 sem base
@@ -3618,6 +3619,7 @@ Width / height (mm)	Largura / altura (mm)
 Width factor	Fator de largura
 Width of the left leaf; the right one takes the rest of the front	Largura da folha esquerda; a direita ocupa o resto da frente
 Width of the letters to their usual width (0.8: narrow lettering)	Largura das letras em relação à sua largura habitual (0,8: letras estreitas)
+Width of the row strip	Largura da faixa de linhas
 Width × depth	Largura × profundidade
 Width × height	Largura × altura
 Width × height (mm)	Largura × altura (mm)

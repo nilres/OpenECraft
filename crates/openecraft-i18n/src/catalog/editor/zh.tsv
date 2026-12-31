@@ -1259,6 +1259,7 @@ Height above sea level	海拔高度
 Height above the floor	离地高度
 Height above the plate	板以上高度
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	其下缘距地面的高度：墙上的搁板、悬挂的柜子
+Height of the column strip	列条的高度
 Height of the eyes	眼睛高度
 Height of the lower edge of the modules above the ground	组件下边缘距地面的高度
 Height of the plinth, 0 without plinth	底座高度，0 表示无底座
@@ -3499,6 +3500,7 @@ Width / height (mm)	宽度 / 高度 (mm)
 Width factor	宽度系数
 Width of the left leaf; the right one takes the rest of the front	左门扇的宽度；右门扇占据正面其余部分
 Width of the letters to their usual width (0.8: narrow lettering)	字母宽度与常规宽度之比（0.8：紧凑字体）
+Width of the row strip	行条的宽度
 Width × depth	宽度 × 深度
 Width × height	宽 × 高
 Width × height (mm)	宽 × 高 (mm)

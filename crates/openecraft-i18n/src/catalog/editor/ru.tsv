@@ -1294,6 +1294,7 @@ Height above sea level	Высота над уровнем моря
 Height above the floor	Высота над полом
 Height above the plate	Высота над панелью
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Высота его нижнего края над полом: полка на стене, подвесной шкаф
+Height of the column strip	Высота полосы столбцов
 Height of the eyes	Высота глаз
 Height of the lower edge of the modules above the ground	Высота нижнего края модулей над землёй
 Height of the plinth, 0 without plinth	Высота цоколя, 0 – без цоколя
@@ -3617,6 +3618,7 @@ Width / height (mm)	Ширина / высота (мм)
 Width factor	Коэффициент ширины
 Width of the left leaf; the right one takes the rest of the front	Ширина левой створки; правая занимает остаток фасада
 Width of the letters to their usual width (0.8: narrow lettering)	Ширина букв относительно их обычной ширины (0,8: узкий шрифт)
+Width of the row strip	Ширина полосы строк
 Width × depth	Ширина × глубина
 Width × height	Ширина × высота
 Width × height (mm)	Ширина × высота (мм)

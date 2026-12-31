@@ -1295,6 +1295,7 @@ Height above sea level	Höjd över havet
 Height above the floor	Höjd över golvet
 Height above the plate	Höjd över plåten
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Höjd på dess underkant över golvet: en hylla på en vägg, ett hängskåp
+Height of the column strip	Höjd på kolumnlisten
 Height of the eyes	Ögonhöjd
 Height of the lower edge of the modules above the ground	Höjd för modulernas nederkant över marken
 Height of the plinth, 0 without plinth	Sockelns höjd, 0 utan sockel
@@ -3618,6 +3619,7 @@ Width / height (mm)	Bredd / höjd (mm)
 Width factor	Breddfaktor
 Width of the left leaf; the right one takes the rest of the front	Bredd på vänster blad; det högra tar resten av fronten
 Width of the letters to their usual width (0.8: narrow lettering)	Bokstävernas bredd i förhållande till deras vanliga bredd (0,8: smal text)
+Width of the row strip	Bredd på radlisten
 Width × depth	Bredd × djup
 Width × height	Bredd × höjd
 Width × height (mm)	Bredd × höjd (mm)

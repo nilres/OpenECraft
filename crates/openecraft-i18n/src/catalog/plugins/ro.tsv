@@ -492,6 +492,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Înălțime în mm
 Height in mm; the image keeps its aspect ratio inside	Înălțime în mm; imaginea își păstrează proporțiile în interior
 Height in mm; the logo keeps its aspect ratio inside	Înălțime în mm; sigla își păstrează proporțiile în interior
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Înălțimea muchiei sale inferioare deasupra podelei în mm (0: stă pe podea)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Înălțimea benzii de coloane în mm (2 până la 20), și lățimea benzii de rânduri dacă row_strip nu este dat
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Înălțimea ochilor deasupra podelei în mm: 1200 așezat (implicit), 1700 în picioare
 Height of the rod above the covering, mm (default 1500)	Înălțimea tijei deasupra învelitorii, mm (implicit 1500)
 Height of the test joints above the ground, mm (default 1000)	Înălțimea pieselor de separație deasupra terenului, mm (implicit 1000)
@@ -1693,6 +1694,7 @@ Width in mm	Lățime în mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Lățimea literelor față de lățimea lor obișnuită, 0,1 … 10 (0,8: scris îngust; implicit 1)
 Width of the path in mm (default 50)	Lățimea căii în mm (implicit 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Lățimea căii în mm, de la 500 la 2000 (implicit 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Lățimea benzii de rânduri în mm (2 până la 20); null sau egală cu strip: ca banda de coloane
 Width, depth and height of a room are at least {} mm	Lățimea, adâncimea și înălțimea unei încăperi sunt de cel puțin {} mm
 Width, height and depth of an enclosure are at least {} mm	Lățimea, înălțimea și adâncimea unei carcase sunt de cel puțin {} mm
 Window: its id as list_lighting shows it	Fereastră: id-ul ei așa cum îl arată list_lighting

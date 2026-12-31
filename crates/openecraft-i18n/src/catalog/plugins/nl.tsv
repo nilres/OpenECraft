@@ -493,6 +493,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Hoogte in mm zonde
 Height in mm; the image keeps its aspect ratio inside	Hoogte in mm; de afbeelding behoudt daarbinnen haar beeldverhouding
 Height in mm; the logo keeps its aspect ratio inside	Hoogte in mm; het logo behoudt daarbinnen zijn beeldverhouding
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Hoogte van zijn onderkant boven de vloer in mm (0: het staat op de vloer)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Hoogte van de kolomstrook in mm (2 tot 20), ook de breedte van de rijstrook als row_strip niet is opgegeven
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Hoogte van de ogen boven de vloer in mm: 1200 zittend (standaard), 1700 staand
 Height of the rod above the covering, mm (default 1500)	Hoogte van de staaf boven de dakbedekking, mm (standaard 1500)
 Height of the test joints above the ground, mm (default 1000)	Hoogte van de meetverbindingen boven maaiveld, mm (standaard 1000)
@@ -1694,6 +1695,7 @@ Width in mm	Breedte in mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Breedte van de letters ten opzichte van hun gewone breedte, 0,1 … 10 (0,8: smalle letters; standaard 1)
 Width of the path in mm (default 50)	Breedte van het pad in mm (standaard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Breedte van de route in mm, 500 tot 2000 (standaard 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Breedte van de rijstrook in mm (2 tot 20); null of gelijk aan strip: als de kolomstrook
 Width, depth and height of a room are at least {} mm	Breedte, diepte en hoogte van een ruimte zijn minstens {} mm
 Width, height and depth of an enclosure are at least {} mm	Breedte, hoogte en diepte van een behuizing zijn minstens {} mm
 Window: its id as list_lighting shows it	Raam: zijn id zoals list_lighting het toont

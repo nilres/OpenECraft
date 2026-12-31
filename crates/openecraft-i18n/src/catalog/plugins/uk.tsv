@@ -492,6 +492,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Висота в м
 Height in mm; the image keeps its aspect ratio inside	Висота в мм; зображення зберігає всередині свої пропорції
 Height in mm; the logo keeps its aspect ratio inside	Висота в мм; логотип зберігає всередині свої пропорції
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Висота його нижнього краю над підлогою в mm (0: стоїть на підлозі)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Висота смуги стовпців у мм (від 2 до 20), також ширина смуги рядків, якщо row_strip не задано
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Висота очей над підлогою в mm: 1200 сидячи (типово), 1700 стоячи
 Height of the rod above the covering, mm (default 1500)	Висота стрижня над покрівлею, мм (типово 1500)
 Height of the test joints above the ground, mm (default 1000)	Висота контрольних з'єднань над землею, мм (типово 1000)
@@ -1693,6 +1694,7 @@ Width in mm	Ширина в мм
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Ширина літер відносно їхньої звичайної ширини, 0,1 … 10 (0,8: вузький шрифт; за замовчуванням 1)
 Width of the path in mm (default 50)	Ширина траси в мм (за замовчуванням 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Ширина шляху в mm, від 500 до 2000 (типово 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Ширина смуги рядків у мм (від 2 до 20); null або дорівнює strip: як смуга стовпців
 Width, depth and height of a room are at least {} mm	Ширина, глибина та висота приміщення — щонайменше {} мм
 Width, height and depth of an enclosure are at least {} mm	Ширина, висота та глибина корпусу — щонайменше {} мм
 Window: its id as list_lighting shows it	Вікно: його id, як його показує list_lighting

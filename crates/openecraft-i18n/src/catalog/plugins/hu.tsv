@@ -492,6 +492,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Magasság mm-ben l
 Height in mm; the image keeps its aspect ratio inside	Magasság mm-ben; a kép megtartja benne a méretarányát
 Height in mm; the logo keeps its aspect ratio inside	Magasság mm-ben; a logó megtartja benne a méretarányát
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Alsó élének magassága a padló felett mm-ben (0: a padlón áll)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Az oszlopsáv magassága mm-ben (2–20), a sorsáv szélessége is, ha nincs megadva row_strip
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	A szemek magassága a padló felett mm-ben: 1200 ülve (alapérték), 1700 állva
 Height of the rod above the covering, mm (default 1500)	A rúd magassága a tetőfedés felett, mm (alapértelmezés 1500)
 Height of the test joints above the ground, mm (default 1000)	A mérési csatlakozók magassága a terep felett, mm (alapértelmezés 1000)
@@ -1693,6 +1694,7 @@ Width in mm	Szélesség mm-ben
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	A betűk szélessége a szokásos szélességükhöz képest, 0,1 … 10 (0,8: keskeny írás; alapértelmezett 1)
 Width of the path in mm (default 50)	Az út szélessége mm-ben (alapértelmezés: 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Az útvonal szélessége mm-ben, 500–2000 (alapérték 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	A sorsáv szélessége mm-ben (2–20); null vagy strip értékével egyenlő: mint az oszlopsáv
 Width, depth and height of a room are at least {} mm	A helyiség szélessége, mélysége és magassága legalább {} mm
 Width, height and depth of an enclosure are at least {} mm	A szekrény szélessége, magassága és mélysége legalább {} mm
 Window: its id as list_lighting shows it	Ablak: azonosítója, ahogy a list_lighting mutatja

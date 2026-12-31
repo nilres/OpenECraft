@@ -506,6 +506,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Kaide hariç mm ci
 Height in mm; the image keeps its aspect ratio inside	mm cinsinden yükseklik; görüntü içinde en boy oranını korur
 Height in mm; the logo keeps its aspect ratio inside	mm cinsinden yükseklik; logo içinde en boy oranını korur
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Alt kenarının tabandan mm cinsinden yüksekliği (0: tabanda durur)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	mm cinsinden sütun şeridinin yüksekliği (2 ile 20 arası), row_strip verilmezse satır şeridinin genişliği de
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Gözlerin tabandan mm cinsinden yüksekliği: oturarak 1200 (varsayılan), ayakta 1700
 Height of the rod above the covering, mm (default 1500)	Çubuğun çatı kaplamasının üstündeki yüksekliği, mm (varsayılan 1500)
 Height of the test joints above the ground, mm (default 1000)	Ölçü klemenslerinin zeminden yüksekliği, mm (varsayılan 1000)
@@ -1725,6 +1726,7 @@ Width in mm	mm cinsinden genişlik
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Harflerin olağan genişliklerine göre genişliği, 0,1 … 10 (0,8: dar yazı; varsayılan 1)
 Width of the path in mm (default 50)	mm cinsinden yolun genişliği (varsayılan 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Yolun mm cinsinden genişliği, 500 ila 2000 (varsayılan 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	mm cinsinden satır şeridinin genişliği (2 ile 20 arası); null veya strip ile eşit: sütun şeridi gibi
 Width, depth and height of a room are at least {} mm	Bir odanın genişliği, derinliği ve yüksekliği en az {} mm'dir
 Width, height and depth of an enclosure are at least {} mm	Bir panonun genişliği, yüksekliği ve derinliği en az {} mm'dir
 Window: its id as list_lighting shows it	Pencere: list_lighting'in gösterdiği şekliyle kimliği

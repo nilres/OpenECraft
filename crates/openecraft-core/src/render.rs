@@ -2505,6 +2505,7 @@ pub fn draw_bare_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
     if f.strips && crate::frame::has_strips(page.kind) && a.min.x > b.min.x {
         // Column strip
         let size = ((a.min.y - b.min.y) * 0.5).min(2.5);
+        let row_size = if f.row_strip.is_some() { ((a.min.x - b.min.x) * 0.5).min(2.5) } else { size };
         // Lower end of the side strips: the drawing area, or the column strip below it.
         let (bottom, right) = (f.bottom_strip.then(|| f.title_origin().y), f.right_strip.then_some(b.max.x));
         let low = bottom.unwrap_or(a.max.y);
@@ -2539,15 +2540,15 @@ pub fn draw_bare_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
                 }
             }
             let label = f.rung_label(&page.name, 0, r).unwrap_or_else(|| f.row_labels.label(r));
-            d.text(p((b.min.x + a.min.x) / 2.0, y + rh / 2.0), &label, size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
+            d.text(p((b.min.x + a.min.x) / 2.0, y + rh / 2.0), &label, row_size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
             if let Some(x) = right {
                 let last = f.rung_label(&page.name, f.column_count() - 1, r).unwrap_or(label);
-                d.text(p((a.max.x + x) / 2.0, y + rh / 2.0), &last, size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
+                d.text(p((a.max.x + x) / 2.0, y + rh / 2.0), &last, row_size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
             }
             // The rungs of the further ladders at their left edge.
             for c in 1..f.column_count() {
                 if let Some(rung) = f.rung_label(&page.name, c, r) {
-                    d.text(p(f.column_span(c).0 + 1.0, y + rh / 2.0), &rung, size, Anchor::Left, VAnchor::Middle, Ink::FrameText);
+                    d.text(p(f.column_span(c).0 + 1.0, y + rh / 2.0), &rung, row_size, Anchor::Left, VAnchor::Middle, Ink::FrameText);
                 }
             }
         }

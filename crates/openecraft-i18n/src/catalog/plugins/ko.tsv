@@ -487,6 +487,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	받침대를 제�
 Height in mm; the image keeps its aspect ratio inside	높이(mm). 이미지는 그 안에서 가로세로 비율을 유지합니다
 Height in mm; the logo keeps its aspect ratio inside	높이(mm). 로고는 그 안에서 가로세로 비율을 유지합니다
 Height of its lower edge above the floor in mm (0: it stands on the floor)	아래쪽 가장자리의 바닥에서의 높이(mm) (0: 바닥에 놓임)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	열 눈금의 높이(mm, 2 ~ 20), row_strip이 없으면 행 눈금의 너비도 됩니다
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	바닥에서 눈까지의 높이(mm): 앉은 자세 1200(기본값), 선 자세 1700
 Height of the rod above the covering, mm (default 1500)	지붕재 위 피뢰침 높이, mm (기본값 1500)
 Height of the test joints above the ground, mm (default 1000)	시험 단자의 지면 위 높이, mm (기본값 1000)
@@ -1668,6 +1669,7 @@ Width in mm	너비(mm)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	평소 폭에 대한 글자의 폭, 0.1 … 10(0.8: 좁은 글자, 기본값 1)
 Width of the path in mm (default 50)	경로 너비(mm, 기본값 50)
 Width of the route in mm, 500 to 2000 (default 1000)	경로 너비(mm), 500~2000 (기본값 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	행 눈금의 너비(mm, 2 ~ 20), null 또는 strip과 같으면 열 눈금과 같음
 Width, depth and height of a room are at least {} mm	방의 너비, 깊이, 높이는 최소 {} mm입니다
 Width, height and depth of an enclosure are at least {} mm	외함의 너비, 높이, 깊이는 최소 {} mm입니다
 Window: its id as list_lighting shows it	창문: list_lighting이 표시하는 ID

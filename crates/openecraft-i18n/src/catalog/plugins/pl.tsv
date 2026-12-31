@@ -493,6 +493,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	Wysokość w mm be
 Height in mm; the image keeps its aspect ratio inside	Wysokość w mm; obraz zachowuje w niej swoje proporcje
 Height in mm; the logo keeps its aspect ratio inside	Wysokość w mm; logo zachowuje w niej swoje proporcje
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Wysokość jego dolnej krawędzi nad podłogą w mm (0: stoi na podłodze)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Wysokość paska kolumn w mm (od 2 do 20), także szerokość paska wierszy, jeśli nie podano row_strip
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Wysokość oczu nad podłogą w mm: 1200 na siedząco (domyślnie), 1700 na stojąco
 Height of the rod above the covering, mm (default 1500)	Wysokość iglicy nad pokryciem, mm (domyślnie 1500)
 Height of the test joints above the ground, mm (default 1000)	Wysokość złączy kontrolnych nad terenem, mm (domyślnie 1000)
@@ -1697,6 +1698,7 @@ Width in mm	Szerokość w mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Szerokość liter względem ich zwykłej szerokości, 0,1 … 10 (0,8: wąskie pismo; domyślnie 1)
 Width of the path in mm (default 50)	Szerokość ścieżki w mm (domyślnie 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Szerokość drogi w mm, od 500 do 2000 (domyślnie 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Szerokość paska wierszy w mm (od 2 do 20); null lub równa strip: jak pasek kolumn
 Width, depth and height of a room are at least {} mm	Szerokość, głębokość i wysokość pomieszczenia wynoszą co najmniej {} mm
 Width, height and depth of an enclosure are at least {} mm	Szerokość, wysokość i głębokość obudowy wynoszą co najmniej {} mm
 Window: its id as list_lighting shows it	Okno: jego id tak, jak pokazuje je list_lighting

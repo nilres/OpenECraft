@@ -2150,6 +2150,24 @@ fn frame_strips_can_repeat_on_the_right_and_at_the_bottom() {
 }
 
 #[test]
+fn a_wide_row_strip_leaves_the_column_strip_as_it_is() {
+    let project = Project::default();
+    let one = crate::frame::PlotFrame { strip: 4.0, right_strip: true, ..Default::default() };
+    let own = crate::frame::PlotFrame { row_strip: Some(12.0), ..one.clone() };
+    let drawn = |f: &crate::frame::PlotFrame, text: &str| {
+        let mut d = Rec::default();
+        draw_plot_frame(&mut d, &project, 0, f);
+        d.texts.into_iter().filter(|t| t.1 == text).map(|t| (t.0, t.2)).collect::<Vec<_>>()
+    };
+    assert_eq!(drawn(&one, "B").iter().map(|t| t.0.x).collect::<Vec<_>>(), [12.0, 408.0]);
+    assert_eq!(drawn(&own, "B").iter().map(|t| t.0.x).collect::<Vec<_>>(), [16.0, 404.0]);
+    // Each strip has the letters its own size has room for.
+    assert_eq!((drawn(&one, "B")[0].1, drawn(&own, "B")[0].1), (2.0, 2.5));
+    let (one, own) = (drawn(&one, "3")[0], drawn(&own, "3")[0]);
+    assert_eq!((one.0.y, one.1), (own.0.y, own.1));
+}
+
+#[test]
 fn report_cells_wrap_at_words() {
     assert_eq!(wrap_cell("Socket outlet: -XD1, -XD2", 14, 3), ["Socket outlet:", "-XD1, -XD2"]);
     assert_eq!(wrap_cell("short", 14, 3), ["short"]);
