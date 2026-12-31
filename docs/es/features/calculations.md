@@ -11,7 +11,13 @@ superior de un rango de ajuste; intensidad admisible según la tabla 6, método 
 cables reciben su caída de tensión hasta las cargas aguas
 abajo (√3 para tres conductores, cobre a temperatura de servicio), informe
 *Dimensionado de cables*; la comprobación notifica los hilos y cables demasiado delgados
-(errores) y las caídas de tensión superiores al 5 %. La intensidad admisible se corrige
+(errores) y las caídas de tensión superiores al 5 %. Un cable que alimenta
+dispositivos de protección, por ejemplo el de un cuadro secundario, se comprueba con la
+corriente máxima posible: sus corrientes asignadas, sin superar lo que deja pasar el
+dispositivo anterior, con los dispositivos tripolares supuestos cargados por igual en
+sus fases. Una nota de la comprobación indica esa corriente; si la caída de tensión fuera
+entonces excesiva, el cable queda *no verificado* (no en proyectos NFPA). La intensidad
+admisible se corrige
 según la temperatura ambiente, la agrupación de circuitos (IEC 60364-5-52, B.52.17; un
 número entre dos de la tabla toma el factor del mayor), el aluminio y el aislamiento de XLPE. Un interruptor-seccionador con fusibles equipado con
 cuchillas seccionadoras (subgrupo de artículos `Solid link`, el seccionamiento antes y

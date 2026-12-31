@@ -10,7 +10,12 @@ ihren Bemessungsstrom führen können (Artikel `Current`, der obere Wert eines
 Einstellbereichs; Strombelastbarkeit nach Tabelle 6, Verlegeart B2); Kabel erhalten
 ihren Spannungsfall bis zu den Lasten dahinter (√3
 bei drei Adern, Kupfer bei Betriebstemperatur), Auswertung *Kabeldimensionierung*; die
-Prüfung meldet zu dünne Leitungen und Kabel (Fehler) und Spannungsfälle über 5 %. Die
+Prüfung meldet zu dünne Leitungen und Kabel (Fehler) und Spannungsfälle über 5 %. Ein
+Kabel, das Schutzeinrichtungen speist, etwa das zu einer Unterverteilung, wird mit dem
+höchsten möglichen Strom geprüft: ihren Bemessungsströmen, höchstens dem, was die
+Einrichtung davor durchlässt, dreipolige Geräte als gleichmäßig auf den Außenleitern
+belastet angenommen. Ein Hinweis der Prüfung nennt diesen Strom; wäre der Spannungsfall
+damit zu groß, bleibt das Kabel *nicht nachgewiesen* (nicht in NFPA-Projekten). Die
 Belastbarkeit wird für Umgebungstemperatur, Häufung von Stromkreisen
 (IEC 60364-5-52, B.52.17; eine Anzahl zwischen zweien der Tabelle erhält den Faktor
 der größeren), Aluminium und VPE-Isolierung korrigiert. Ein
