@@ -323,7 +323,8 @@ impl Session {
     /// was built. Its table is made beside the window.
     fn table_turned_to(&self) -> Option<ReportId> {
         let id = super::report_on(&self.prj, self.page)?;
-        if self.runner.is_none() || self.analysis.id == 0 || !self.analysis_current() || self.reads_issues(id) || self.making.waits_for(id) {
+        // While a text is typed the project is not the one the analysis was built from: the page is drawn from it here.
+        if self.runner.is_none() || self.analysis.id == 0 || !self.analysis_current() || self.has_open_ops() || self.reads_issues(id) || self.making.waits_for(id) {
             return None;
         }
         // One held since the build, or made for a pane meanwhile.
