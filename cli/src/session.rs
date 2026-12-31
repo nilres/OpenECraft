@@ -454,7 +454,7 @@ impl Session {
             return Err(reason);
         }
         if let Some(h) = &mut self.history {
-            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::placements::refused(h.committed(), &next)).or_else(|| openecraft_core::collab::held::refused(h.committed(), &next, command)) {
+            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::release_guard::refused(h.committed(), &next, command, &[])).or_else(|| openecraft_core::placements::refused(h.committed(), &next)).or_else(|| openecraft_core::collab::held::refused(h.committed(), &next, command)) {
                 return Err(reason);
             }
             if let Some(reason) = openecraft_api::removal::ask(self.plugins.removal_checks(), h.committed(), &next).refused {

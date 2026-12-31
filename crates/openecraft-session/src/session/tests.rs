@@ -8741,6 +8741,23 @@ fn the_step_of_an_agent_on_a_page_released_meanwhile_is_refused_and_named() {
     assert!(notes.iter().any(|n| n.starts_with("rename_page was not made again")), "{notes:?}");
 }
 
+/// #2787: the steps of the editor and of agents leave a released page as it is; the steps before it can still be undone.
+#[test]
+fn a_step_that_changes_a_released_page_is_refused_and_blocks_no_undo() {
+    let mut prj = demo_project();
+    prj.pages[0].locked = true;
+    let mut s = Session::new(prj, None);
+    rename_page(&mut s, 1, "Ours");
+    let before = s.prj.project.clone();
+    let op = TypedOp::set(&s.prj, s.prj.pages[0].id, openecraft_core::engine::PropRef::PageName, openecraft_core::engine::Value::Text("Other".into())).unwrap();
+    let e = s.edit_ops(openecraft_core::engine::Origin::Mcp, "rename_page", vec![Op::Typed(op)]).unwrap_err().to_string();
+    assert!(e.contains(&before.pages[0].name), "{e}");
+    assert!(s.prj.project == before);
+    s.undo();
+    assert_ne!(s.prj.pages[1].name, "Ours");
+    assert!(s.refused.is_empty(), "{:?}", s.refused);
+}
+
 #[test]
 fn a_redo_does_not_change_a_page_released_elsewhere_since() {
     let mut s = Session::new(demo_project(), None);

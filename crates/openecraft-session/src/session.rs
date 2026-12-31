@@ -2814,12 +2814,17 @@ impl Session {
             }
             kept
         };
+        let unlocks = |op: &Op| match op {
+            Op::Typed(TypedOp::SetProp { object, prop: openecraft_core::engine::PropRef::PageLocked, after: openecraft_core::engine::Value::Flag(false), .. }) => Some(*object),
+            _ => None,
+        };
+        let released = || openecraft_core::release_guard::refused(self.history.committed(), &self.prj, command, &self.prj.open.iter().filter_map(unlocks).collect::<Vec<_>>());
         let placed = || touched.then(|| openecraft_core::placements::refused(self.history.committed(), &self.prj)).flatten();
         let held = || openecraft_core::collab::held::refused(self.history.committed(), &self.prj, command);
         let rights = || rights_refuse(&self.rights, self.history.committed(), &self.prj, command);
         // An error an update brings is one of the project already; one of both together is refused by the merge.
         let prevented = || if update { None } else { openecraft_api::prevent::prevented(&self.prevent_checks, self.history.committed(), &self.prj) };
-        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed).or_else(held).or_else(rights).or_else(prevented) {
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(released).or_else(placed).or_else(held).or_else(rights).or_else(prevented) {
             self.drop_open();
             return Err(reason);
         }

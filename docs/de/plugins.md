@@ -736,6 +736,7 @@ Beschreibung des Befehls): Würde die Änderung freigegebene Seiten bearbeiten, 
 für diese Seiten und führt den Befehl noch einmal aus, im selben Undo-Schritt; ohne ihn schlägt der Befehl mit einem Fehler
 fehl, der die Seiten und den Parameter nennt. Ein Befehl weist freigegebene Seiten mit `openecraft_core::model::released::Refusal`
 ab (`refuse()` ist der Fehlertext); ein Plugin in Rust oder ein externes Plugin hat den Parameter nur, wenn es ihn selbst deklariert.
+Der Host weist den Schritt jedes Befehls ab, auch eines Plugins, der eine freigegebene Seite ändert und sie freigegeben lässt.
 
 Prüfläufe mit Umfang (eine Seite, die Auswahl, ein Strukturknoten, ein Gerät, nur die akzeptierten
 Meldungen; Werkzeug `check`) führen eine lokale Prüfung mit einem Einstieg für einige Seiten in einem Aufruf nur auf den Seiten des

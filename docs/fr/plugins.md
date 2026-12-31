@@ -738,6 +738,7 @@ description de la commande) : lorsque la modification changerait des pages libé
 pour ces pages exactement et relance la commande, dans la même étape d'annulation ; sans lui la commande échoue avec une
 erreur qui nomme les pages et le paramètre. Une commande refuse des pages libérées avec `openecraft_core::model::released::Refusal`
 (`refuse()` donne le texte de l'erreur) ; un plugin en Rust ou externe n'a le paramètre que s'il le déclare lui-même.
+L'hôte refuse l'étape de toute commande, aussi celle d'un plugin, qui modifie une page libérée et la laisse libérée.
 
 Les exécutions de contrôle sur une portée (une page, la sélection, un nœud de structure, un appareil, seulement
 les messages acceptés ; outil `check`) n'exécutent un contrôle local doté d'une entrée pour certaines pages que sur les

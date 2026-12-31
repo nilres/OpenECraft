@@ -725,6 +725,7 @@ description of the command): when the change would edit released pages, the host
 those pages and runs the command again, in the same undo step; without it the command fails with an error that names the
 pages and the parameter. A command refuses released pages with `openecraft_core::model::released::Refusal` (its `refuse()`
 is the error text); a plugin in Rust or an external plugin gets the parameter only when it declares it itself.
+The host refuses the step of any command, also of a plugin, that changes a released page and leaves it released.
 
 Scoped check runs (a page, the selection, a structure node, a device, only the accepted
 messages; tool `check`) run a local check with an entry for some pages only on the pages of the

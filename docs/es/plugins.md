@@ -732,6 +732,7 @@ descripción del comando): cuando el cambio editaría páginas liberadas, el hos
 esas páginas y ejecuta el comando otra vez, en el mismo paso de deshacer; sin él el comando falla con un error que nombra
 las páginas y el parámetro. Un comando rechaza páginas liberadas con `openecraft_core::model::released::Refusal`
 (`refuse()` es el texto del error); un plugin en Rust o externo solo tiene el parámetro si lo declara él mismo.
+El host rechaza el paso de cualquier comando, también de un plugin, que cambia una página liberada y la deja liberada.
 
 Las ejecuciones de comprobación con alcance (una página, la selección, un nodo de estructura, un dispositivo,
 solo los mensajes aceptados; herramienta `check`) ejecutan una comprobación local con una entrada para algunas páginas

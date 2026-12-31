@@ -591,6 +591,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // geom: the place a position is shown from (`position_from`, #1813)
     ("properties", &["block_format", "format_lang", "frame", "functions", "geom", "model", "parts", "placements", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "text_height", "units"]),
     ("settings", &["history", "model", "properties", "representation", "text_height"]),
+    // the texts of placed properties a released page shows
+    ("release_guard", &["model", "props"]),
     ("text_sizes", &["forms", "model", "options", "settings", "symbols", "text_height"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     // the variants of a part chosen by a rule read at the device (roadmap 4.4)
@@ -2113,6 +2115,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-model/src/functions.rs", "the symbols of a removed function definition"),
         ("crates/openecraft-model/src/graphics.rs", "layers and line types follow a rename"),
         ("crates/openecraft-model/src/id_use.rs", "ids in use, counted per page"),
+        ("crates/openecraft-model/src/release_guard.rs", "a release covers what is switched off"),
         ("crates/openecraft-model/src/identity.rs", "ids in use"),
         ("crates/openecraft-model/src/maintenance.rs", "what only switched-off content uses is in use"),
         ("crates/openecraft-model/src/model.rs", "the field of a page"),
