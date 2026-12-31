@@ -228,6 +228,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Număr ERP
 Earth electrode resistance RA (Ω)	Rezistența prizei de pământ RA (Ω)
 Edit	Editare
+Edit cover sheet layout	Editați aspectul paginii de copertă
 Editor	Editor
 Electrical engineering	Electrotehnică
 Electrical separation	Separare electrică
@@ -275,6 +276,7 @@ Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
 Format	Format
+Forms and frames	Formulare și chenare
 Frame	Cadru
 Frequency	Frecvență
 Frequency converter	Convertizor de frecvență

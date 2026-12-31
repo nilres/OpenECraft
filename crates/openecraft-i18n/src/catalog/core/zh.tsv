@@ -416,6 +416,7 @@ Counter switch NO	计数开关，常开
 Country of origin	原产国
 Cover	封面
 Cover and front matter	封面和前言
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	封面 {} 显示内置布局 – {}（{} › {}，命令 edit_cover_layout）将其作为可更改的文本和方框放到页上
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	封面、目录、带功能和位置的原理图页、设备列表、物料清单、端子图和电缆图
 Create projects	创建项目
 Creation date	创建日期

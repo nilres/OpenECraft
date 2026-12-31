@@ -1652,8 +1652,8 @@ impl Page {
         crate::properties::own(prj, self.id, &self.values, key)
     }
 
-    /// Its content can be changed: a schematic, overview or graphics page that is
-    /// not released. Report, cover and mounting pages are generated.
+    /// A schematic, overview or graphics page that is not released. A cover sheet with a layout of
+    /// its own can be changed too, which only the project tells: ask [`Project::page_editable`].
     pub fn is_editable(&self) -> bool {
         self.kind.is_drawing() && !self.locked
     }
@@ -1690,9 +1690,9 @@ impl Page {
 
     /// The grid size the page keeps, as shown and snapped to; none when the user's applies. A size
     /// that is none of [`Page::GRIDS`] (set in memory, NaN) or on a page that is no drawing gives
-    /// none; files are read and written through `grid_size` and `no_grid_size`.
+    /// none (a cover sheet can have a layout of its own); files are read and written through `grid_size` and `no_grid_size`.
     pub fn own_grid(&self) -> Option<f32> {
-        Some(self.grid).filter(|g| self.kind.is_drawing() && Page::GRIDS.contains(g))
+        Some(self.grid).filter(|g| (self.kind.is_drawing() || self.kind == PageKind::Cover) && Page::GRIDS.contains(g))
     }
 
     /// Sets the type of the page; one that is no drawing keeps no grid size, which nothing could

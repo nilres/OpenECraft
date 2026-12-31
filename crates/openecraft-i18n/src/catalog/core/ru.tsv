@@ -444,6 +444,7 @@ Counter switch NO	Выключатель счётчика, замыкающий 
 Country of origin	Страна происхождения
 Cover	Титульный лист
 Cover and front matter	Титульный лист и вводная часть
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	Титульный лист {} показывает встроенный макет – {} ({} › {}, команда edit_cover_layout) помещает его на лист как тексты и рамку для изменения
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульный лист, содержание, листы схем с функциональным назначением и местом установки, список устройств, спецификация, схемы клемм и кабелей
 Create projects	Создание проектов
 Creation date	Дата создания

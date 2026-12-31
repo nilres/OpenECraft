@@ -228,6 +228,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Номер ERP
 Earth electrode resistance RA (Ω)	Опір заземлювача RA (Ом)
 Edit	Редагувати
+Edit cover sheet layout	Редагувати макет титульного аркуша
 Editor	Редактор
 Electrical engineering	Електротехніка
 Electrical separation	Електричне розділення
@@ -275,6 +276,7 @@ Fluid device	Гідропневматичний пристрій
 Fluid device groups	Групи гідропневматичних пристроїв
 Fluid netlist	Список гідропневматичних мереж
 Format	Формат
+Forms and frames	Форми та рамки
 Frame	Рамка
 Frequency	Частота
 Frequency converter	Перетворювач частоти

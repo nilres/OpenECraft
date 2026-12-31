@@ -292,7 +292,7 @@ pub fn reset_places(prj: &mut Project, page_i: usize, owners: &BTreeSet<u64>) ->
 /// them anyway: the index of the page, the symbol and what stays, for each that has some to drop.
 fn without_given(prj: &Project, owners: &BTreeSet<u64>) -> Vec<(usize, u64, UserDefined)> {
     let mut out = Vec::new();
-    for (page_i, page) in prj.pages.iter().enumerate().filter(|(_, pg)| pg.is_editable()) {
+    for (page_i, page) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.page_editable(pg)) {
         for s in page.symbols.iter().filter(|s| owners.contains(&s.id) && !s.user_defined.is_empty()) {
             let Some(def) = prj.symbol(&s.sym) else { continue };
             let mut kept = s.user_defined.clone();

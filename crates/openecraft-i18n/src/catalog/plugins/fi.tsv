@@ -2876,7 +2876,6 @@ The numbering scheme of the revision index {} is the one the project uses: after
 The open project holds no working section named {} for a branch; on a branch, switch back to the project first	Avoimessa projektissa ei ole työosiota nimeltä {} haaralle; jos olet haarassa, vaihda ensin takaisin projektiin
 The operation {} changes {}, which it does not declare	Toiminto {} muuttaa kohdetta {}, mitä se ei ilmoita
 The ordered standards of the project that library items are looked up in, first match down to General	Projektin järjestetyt standardit, joista kirjaston kohteita haetaan, ensimmäisestä osumasta Generaliin asti
-The page is released	Sivu on vapautettu
 The pages to copy (names separated by commas)	Kopioitavat sivut (nimet pilkuin erotettuina)
 The pages to move (names separated by commas)	Siirrettävät sivut (nimet pilkuilla erotettuina)
 The part does not work without it: it is added when the part is placed or selected (default: as it is, off for a new one)	Osa ei toimi ilman sitä: se lisätään, kun osa sijoitetaan tai valitaan (oletus: nykyinen tila, uudella pois päältä)

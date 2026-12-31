@@ -267,6 +267,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-Nummer	Numéro ERP	Número ERP
 Earth electrode resistance RA (Ω)	Erdungswiderstand RA (Ω)	Résistance de la prise de terre RA (Ω)	Resistencia del electrodo de tierra RA (Ω)
 Edit	Bearbeiten	Édition	Edición
+Edit cover sheet layout	Layout des Deckblatts bearbeiten	Modifier la mise en page de la page de garde	Editar el diseño de la portada
 Edit symbol	Symbol bearbeiten	Modifier le symbole	Editar símbolo
 Editor	Bearbeiter	Éditeur	Editor
 Electrical engineering	Elektrotechnik	Électrotechnique	Electrotecnia
@@ -322,6 +323,7 @@ Fluid device	Fluidgerät	Appareil fluidique	Dispositivo de fluidos
 Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos de dispositivos de fluidos
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
 Format	Format	Format	Formato
+Forms and frames	Formulare und Rahmen	Formulaires et cadres	Formularios y marcos
 Frame	Rahmen	Cadre	Marco
 Frequency	Frequenz	Fréquence	Frecuencia
 Frequency converter	Frequenzumrichter	Variateur de fréquence	Variador de frecuencia

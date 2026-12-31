@@ -446,6 +446,7 @@ Counter switch NO	Čítací spínač, spínací
 Country of origin	Země původu
 Cover	Titulní list
 Cover and front matter	Titulní list a úvodní část
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	Titulní list {} kreslí vestavěné rozvržení – {} ({} › {}, příkaz edit_cover_layout) je umístí na stránku jako texty a rámeček k úpravám
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Titulní list, obsah, stránky schématu s funkcí a umístěním, seznam přístrojů, kusovník, schémata svorek a kabelů
 Create projects	Vytvářet projekty
 Creation date	Datum vytvoření

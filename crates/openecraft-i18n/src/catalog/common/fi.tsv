@@ -267,6 +267,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-numero
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
 Edit	Muokkaa
+Edit cover sheet layout	Muokkaa kansilehden asettelua
 Edit symbol	Muokkaa symbolia
 Editor	Muokkaaja
 Electrical engineering	Sähkötekniikka
@@ -322,6 +323,7 @@ Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
 Format	Muoto
+Forms and frames	Lomakkeet ja kehykset
 Frame	Kehys
 Frequency	Taajuus
 Frequency converter	Taajuusmuuttaja

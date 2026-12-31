@@ -1522,7 +1522,6 @@ Eaves	Räystäs
 Edge length of the routing grid: smaller is finer and slower	Reititysruudukon sivun pituus: pienempi on tarkempi ja hitaampi
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Reuna, johon ovi on saranoitu, edestä katsottuna: 3D-näkymä avaa oven siitä ja oven johdot kulkevat sen yli
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Reuna, jossa kääntökehyksen saranat ovat, edestä katsottuna: siinä sen johtimet siirtyvät kaappiin
-Edit cover sheet layout	Muokkaa kansilehden asettelua
 Edit date, author and description	Muokkaa päivämäärää, tekijää ja kuvausta
 Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
@@ -1777,7 +1776,6 @@ Format…	Muoto…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Johtosarjan naulalautapiirustus mittakaavassa haarojen pituuksineen ja liittimien nastataulukoineen
 Formboard length	Kaapelointitaulun pituus
 Forms	Lomakkeet
-Forms and frames	Lomakkeet ja kehykset
 Formula	Kaava
 Formulas	Kaavat
 Form…	Lomake…
@@ -2158,7 +2156,6 @@ It goes over to this route here	Se siirtyy tässä tähän reittiin
 It is no longer generated: no run lists, changes or draws it again	Sitä ei enää luoda: mikään ajo ei listaa, muuta tai piirrä sitä uudelleen
 It is the part of the strip now: these terminals without a part of their own take it too: {}	Se on nyt riman osa: myös nämä riviliittimet, joilla ei ole omaa osaa, ottavat sen käyttöön: {}
 It keeps its way as control points of its own	Se säilyttää reittinsä omina ohjauspisteinään
-It leaves the other route here; from there on it runs through control points of its own	Se eroaa tässä toisesta reitistä; siitä eteenpäin se kulkee omien ohjauspisteidensä kautta
 It leaves this route here; the automatic routing lays the way on	Se eroaa tässä tästä reitistä; automaattinen reititys jatkaa siitä eteenpäin
 It only reads the project.	Se vain lukee projektia.
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Se toimii sinun oikeuksillasi ja voi tavoittaa verkon koneita. Käynnistä se vain, jos luotat sen laajennukseen.

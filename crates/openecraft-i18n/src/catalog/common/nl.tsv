@@ -228,6 +228,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-nummer
 Earth electrode resistance RA (Ω)	Aardingsweerstand RA (Ω)
 Edit	Bewerken
+Edit cover sheet layout	Indeling van voorblad bewerken
 Editor	Bewerker
 Electrical engineering	Elektrotechniek
 Electrical separation	Elektrische scheiding
@@ -275,6 +276,7 @@ Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
 Format	Indeling
+Forms and frames	Formulieren en kaders
 Frame	Kader
 Frequency	Frequentie
 Frequency converter	Frequentieomvormer

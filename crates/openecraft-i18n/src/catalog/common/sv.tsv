@@ -228,6 +228,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-nummer
 Earth electrode resistance RA (Ω)	Jordtagsresistans RA (Ω)
 Edit	Redigera
+Edit cover sheet layout	Redigera försättsbladets layout
 Editor	Redigerare
 Electrical engineering	Elektroteknik
 Electrical separation	Elektrisk separation
@@ -275,6 +276,7 @@ Fluid device	Fluidapparat
 Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
 Format	Format
+Forms and frames	Formulär och ramar
 Frame	Ram
 Frequency	Frekvens
 Frequency converter	Frekvensomriktare

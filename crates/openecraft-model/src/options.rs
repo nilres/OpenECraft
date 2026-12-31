@@ -253,6 +253,11 @@ impl Project {
         self.pages.iter_mut().chain(self.model_options.switched_off_pages_mut())
     }
 
+    /// The ids of the pages, those switched off too, whose content can be changed ([`Self::page_editable`]).
+    pub fn editable_pages(&self) -> HashSet<u64> {
+        self.whole_pages().filter(|pg| self.page_editable(pg)).map(|pg| pg.id).collect()
+    }
+
     /// The pages of [`Self::whole_pages_mut`] that `is` picks: the others are not copied where they are shared.
     pub fn whole_pages_mut_if<'a>(&'a mut self, is: impl Fn(&Page) -> bool + Copy + 'a) -> impl Iterator<Item = &'a mut Page> {
         self.pages.iter_mut().filter(move |pg| is(pg)).chain(self.model_options.switched_off_pages_mut().filter(move |pg| is(pg)))
@@ -607,8 +612,8 @@ pub fn restore_lost(prj: &mut Project, page: u64, ids: &[u64]) -> Result<usize, 
         if target.locked {
             return Err(tr_fmt!("Page {} is released: it cannot be changed", target.name));
         }
-        if !target.kind.is_drawing() {
-            return Err(tr_fmt!("Page {} is no schematic, overview or graphics page: it takes no objects", target.name));
+        if !prj.drawn_by_hand(target) {
+            return Err(prj.built_in_cover_hint(target).unwrap_or_else(|| tr_fmt!("Page {} is no schematic, overview or graphics page: it takes no objects", target.name)));
         }
     }
     let (back, stay): (Vec<Parked>, Vec<Parked>) = std::mem::take(&mut prj.model_options.lost).into_iter().partition(chosen);

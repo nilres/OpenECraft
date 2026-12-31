@@ -45,12 +45,16 @@ impl App {
         Some([openecraft_core::netlist::pin_designation(prj, c.a), openecraft_core::netlist::pin_designation(prj, c.b)])
     }
 
-    /// The right the user lacks for a command on the open project (roadmap 4.11), as text, or why working sections keep the
-    /// panel layout it changes.
+    /// The right the user lacks for a command on the open project (roadmap 4.11), as text, why working sections keep the
+    /// panel layout it changes, or what makes the cover sheet it would change editable.
     pub(super) fn cmd_refusal(&self, cmd: Cmd) -> Option<String> {
         let layout = matches!(self.active_doc, Pane::LayoutView | Pane::LightingView);
         let missing = missing_right(cmd, layout, self.plugins.rights()).map(openecraft_core::collab::needs);
-        missing.or_else(|| changes_layout(cmd, layout).then(|| self.layout_outside()).flatten())
+        let cover = || {
+            let page = self.session.prj.pages.get(self.session.page).filter(|_| commands::changes_page(cmd) && !layout && !self.closed)?;
+            self.session.prj.built_in_cover_hint(page)
+        };
+        missing.or_else(|| changes_layout(cmd, layout).then(|| self.layout_outside()).flatten()).or_else(cover)
     }
 
     /// Whether a command can run now.

@@ -230,6 +230,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-szám
 Earth electrode resistance RA (Ω)	Földelési ellenállás RA (Ω)
 Edit	Szerkesztés
+Edit cover sheet layout	Fedlap elrendezésének szerkesztése
 Editor	Szerkesztő
 Electrical engineering	Villamosmérnöki terület
 Electrical separation	Villamos elválasztás
@@ -277,6 +278,7 @@ Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Format	Formátum
+Forms and frames	Űrlapok és keretek
 Frame	Keret
 Frequency	Frekvencia
 Frequency converter	Frekvenciaváltó

@@ -231,6 +231,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Numer ERP
 Earth electrode resistance RA (Ω)	Rezystancja uziemienia RA (Ω)
 Edit	Edycja
+Edit cover sheet layout	Edytuj układ strony tytułowej
 Editor	Redaktor
 Electrical engineering	Elektrotechnika
 Electrical separation	Separacja elektryczna
@@ -279,6 +280,7 @@ Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
 Format	Format
+Forms and frames	Formularze i ramki
 Frame	Ramka
 Frequency	Częstotliwość
 Frequency converter	Przemiennik częstotliwości

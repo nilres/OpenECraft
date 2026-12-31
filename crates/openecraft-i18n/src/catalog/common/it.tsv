@@ -228,6 +228,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Numero ERP
 Earth electrode resistance RA (Ω)	Resistenza del dispersore RA (Ω)
 Edit	Modifica
+Edit cover sheet layout	Modifica layout della copertina
 Editor	Editor
 Electrical engineering	Elettrotecnica
 Electrical separation	Separazione elettrica
@@ -275,6 +276,7 @@ Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
 Format	Formato
+Forms and frames	Moduli e cornici
 Frame	Cornice
 Frequency	Frequenza
 Frequency converter	Convertitore di frequenza

@@ -446,6 +446,7 @@ Counter switch NO	Räknarbrytare, slutande
 Country of origin	Ursprungsland
 Cover	Försättsblad
 Cover and front matter	Försättsblad och inledande sidor
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	Försättsblad {} ritar den inbyggda layouten – {} ({} › {}, kommandot edit_cover_layout) lägger den på sidan som texter och en ruta att ändra
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Försättsblad, innehållsförteckning, schemasidor med funktion och placering, apparatlista, stycklista, plint- och kabelscheman
 Create projects	Skapa projekt
 Creation date	Skapandedatum

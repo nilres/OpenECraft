@@ -2424,7 +2424,7 @@ pub fn enter_automatic_texts(prj: &mut Project, ids: &[u64]) -> Result<Vec<u64>,
     }
     let texts: Vec<(u64, String)> = {
         let _kept = keep_device_symbols(prj);
-        let functions = prj.pages.iter().filter(|pg| pg.is_editable()).flat_map(|pg| pg.symbols.iter()).filter(|s| !s.is_placement() && prj.function_of(s).function_text.trim().is_empty() && (ids.is_empty() || ids.contains(&s.id)));
+        let functions = prj.pages.iter().filter(|pg| prj.page_editable(pg)).flat_map(|pg| pg.symbols.iter()).filter(|s| !s.is_placement() && prj.function_of(s).function_text.trim().is_empty() && (ids.is_empty() || ids.contains(&s.id)));
         functions
             .filter(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag()))
             .filter(|s| automatic_text_error(prj, &Object::Function(s.id)).is_none())

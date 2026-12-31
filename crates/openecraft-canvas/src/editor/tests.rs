@@ -5392,3 +5392,31 @@ fn many_copies_of_a_large_selection_show_as_outlines() {
     assert!((40..60).contains(&boxes), "{boxes}");
     assert!((4_000..12_000).contains(&shapes), "two copies with their wires, the rest as outlines: {shapes}");
 }
+
+/// #2756: on a cover sheet with its own layout the mouse and the keys draw, move and delete; the built-in one stays as it is.
+#[test]
+fn a_cover_sheet_with_its_own_layout_is_drawn_on() {
+    let mut prj = demo_project();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Rect);
+    drag(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0), p(80.0, 60.0));
+    assert!(prj.pages[0].graphics().shapes().is_empty(), "the built-in layout");
+    openecraft_core::cover::edit_layout(&mut prj, 0).unwrap();
+    let frame_box = prj.pages[0].graphics().shapes()[0].id;
+    ed.cancel();
+    ed.set_tool(Tool::Rect);
+    click(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0));
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 60.0));
+    assert_eq!(prj.pages[0].graphics().shapes().len(), 2);
+    ed.cancel();
+    ed.set_tool(Tool::Select);
+    let title = prj.pages[0].texts.iter().find(|t| t.text == "{project}").unwrap().clone();
+    drag(&mut ed, &ctx, &mut prj, 0, title.pos, title.pos + p(0.0, 20.0));
+    let y = prj.pages[0].texts.iter().find(|t| t.id == title.id).unwrap().pos.y;
+    assert!((y - title.pos.y - 20.0).abs() < 4.0, "moved from {} to {y}", title.pos.y);
+    ed.selection = [frame_box].into();
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Delete)]);
+    assert!(prj.pages[0].graphics().shapes().iter().all(|s| s.id != frame_box));
+}

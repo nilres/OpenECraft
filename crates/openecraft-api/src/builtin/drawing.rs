@@ -1601,8 +1601,8 @@ fn place_symbol_at(prj: &mut Project, a: &Args, pos: P) -> Result<Value, String>
 fn placed(prj: &Project, a: &Args) -> Result<(usize, u64), String> {
     let id = placed_id(prj, a)?;
     let (page, ..) = placement_ops::drawn(prj, id)?;
-    if !prj.pages[page].kind.is_drawing() {
-        return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
+    if !prj.drawn_by_hand(&prj.pages[page]) {
+        return Err(generated(prj, page));
     }
     Ok((page, id))
 }
@@ -1845,8 +1845,8 @@ pub(super) fn given_values(a: &Args, param: &str) -> Result<std::collections::BT
 fn set_symbol_inputs(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = placed_id(prj, a)?;
     let page = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.id == id)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
-    if !prj.pages[page].kind.is_drawing() {
-        return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
+    if !prj.drawn_by_hand(&prj.pages[page]) {
+        return Err(generated(prj, page));
     }
     placement_ops::released(prj, [page])?;
     let values: std::collections::BTreeMap<String, Option<String>> = given_values(a, "values")?;
@@ -2084,7 +2084,7 @@ fn set_macro_representation(prj: &Project, a: &Args) -> Result<Value, String> {
     match kind.as_str() {
         macros::MULTI_LINE | macros::SINGLE_LINE => {
             let i = page()?;
-            if !prj.pages[i].kind.is_drawing() {
+            if !prj.drawn_by_hand(&prj.pages[i]) {
                 return Err(tr_fmt!("Page {} is no drawing", prj.pages[i].name));
             }
             let captured = macros::capture(prj, i, (!ids.is_empty()).then_some(&ids), &m.name)?;
@@ -2124,8 +2124,8 @@ fn set_macro_values(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("macro_box").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
     let found = prj.pages.iter().position(|pg| pg.macro_boxes.iter().any(|b| b.id == id));
     let page = found.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
-    if !prj.pages[page].is_editable() {
-        return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
+    if !prj.drawn_by_hand(&prj.pages[page]) {
+        return Err(generated(prj, page));
     }
     placement_ops::released(prj, [page])?;
     let done = macro_boxes::set_values(prj, page, id, &given_values(a, "values")?)?;
@@ -2253,9 +2253,6 @@ fn define_macro(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn define_macro_box(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = editable(prj, a.req("page"))?;
-    if !prj.pages[i].kind.is_drawing() {
-        return Err(tr_fmt!("Page {} is no drawing", prj.pages[i].name));
-    }
     let name = a.req("name").trim();
     if name.is_empty() {
         return Err(tr("The macro needs a name").into());
