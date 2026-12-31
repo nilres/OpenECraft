@@ -283,7 +283,8 @@ impl Entries<'_> {
 
     /// A node of the symbol or macro tree (its id is its prefix): the nodes below it, then its
     /// entries with their item numbers; `path` holds the titles of the nodes above it.
-    fn catalog_node<'a>(&self, ui: &mut egui::Ui, siblings: &'a [CatalogNode], index: usize, path: &[&'a str], searching: bool, macros: bool, pick: &mut Option<Pick>) {
+    fn catalog_node<'a>(&self, ui: &mut egui::Ui, siblings: &'a [CatalogNode], index: usize, path: &[&'a str], macros: bool, pick: &mut Option<Pick>) {
+        let searching = !self.center.query.trim().is_empty();
         let node = &siblings[index];
         let mut path = path.to_vec();
         path.push(&node.title);
@@ -293,7 +294,7 @@ impl Entries<'_> {
             .open(searching.then_some(true))
             .show(ui, |ui| {
                 for child in 0..node.children.len() {
-                    self.catalog_node(ui, &node.children, child, &path, searching, macros, pick);
+                    self.catalog_node(ui, &node.children, child, &path, macros, pick);
                 }
                 self.numbered_rows(ui, &node.items, &path, pick);
             });
@@ -645,7 +646,7 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
                 empty = false;
                 egui::CollapsingHeader::new(RichText::new(tr("Symbols")).strong()).id_salt("ic_symbols").default_open(true).open(searching.then_some(true)).show(ui, |ui| {
                     for i in 0..groups.len() {
-                        entries.catalog_node(ui, &groups, i, &[], searching, false, &mut pick);
+                        entries.catalog_node(ui, &groups, i, &[], false, &mut pick);
                     }
                 });
             }
@@ -657,7 +658,7 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
             empty = false;
             egui::CollapsingHeader::new(RichText::new(tr_fmt!("Macros ({})", count)).strong()).id_salt("ic_macros").open(searching.then_some(count > 0)).show(ui, |ui| {
                 for i in 0..macros.children.len() {
-                    entries.catalog_node(ui, &macros.children, i, &[], searching, true, &mut pick);
+                    entries.catalog_node(ui, &macros.children, i, &[], true, &mut pick);
                 }
                 entries.numbered_rows(ui, &macros.items, &[], &mut pick);
                 if count == 0 {
