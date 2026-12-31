@@ -297,15 +297,19 @@ fn a_cable_definition_takes_the_part_of_its_cable_in_its_properties() {
 
 #[test]
 fn a_cable_definition_chooses_what_it_shows() {
-    let (mut kit, _, line) = with_definitions();
+    let (kit, _, line) = with_definitions();
+    let (mut prj, page) = (Project::clone(&kit.session.prj), kit.session.page);
+    // One property, so that there is one button of each kind.
+    prj.pages[page].cable_defs.iter_mut().find(|c| c.id == line).unwrap().show(vec!["cable.type".into()]);
+    let mut kit = PropertiesKit::new(prj, page);
     let ctx = egui::Context::default();
     let rev = kit.session.history.rev;
     click_icon(&ctx, "Remove", &mut |ui| graphic(&mut kit, line, ui));
-    assert_eq!(definition(&kit, line).0.shown_keys(), ["cable.type", "cable.size"]);
-    click_icon(&ctx, "Move down", &mut |ui| graphic(&mut kit, line, ui));
-    assert_eq!(definition(&kit, line).0.shown_keys(), ["cable.size", "cable.type"]);
+    assert!(definition(&kit, line).0.shown_keys().is_empty());
+    click(&ctx, "Default", egui::Modifiers::NONE, &mut |ui| graphic(&mut kit, line, ui));
+    assert_eq!(definition(&kit, line).0.shown, None);
     assert_eq!(kit.session.history.rev, rev + 2, "each click is a step");
     kit.session.undo();
     kit.session.undo();
-    assert_eq!(definition(&kit, line).0.shown, None);
+    assert_eq!(definition(&kit, line).0.shown_keys(), ["cable.type"]);
 }

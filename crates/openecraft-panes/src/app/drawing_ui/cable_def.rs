@@ -21,7 +21,7 @@ use openecraft_ui::icons::{self, Icon};
 #[derive(Default)]
 struct Asked {
     /// The cable of the definition (a tag).
-    cable: Option<String>,
+    picked: Option<String>,
     number_cores: bool,
     assign: bool,
     part: Option<Box<Part>>,
@@ -68,7 +68,7 @@ impl PropertiesState<'_> {
                 }
             }
         }
-        if let Some(tag) = asked.cable {
+        if let Some(tag) = asked.picked {
             edits.push(Step::PickCable(pi, id, tag));
         }
         if asked.number_cores {
@@ -102,7 +102,7 @@ impl PropertiesState<'_> {
                 egui::ComboBox::from_id_salt("cbdcable").selected_text(def.cable.clone()).show_ui(ui, |ui| {
                     for (tag, _) in cables {
                         if ui.selectable_label(def.cable == *tag, tag).clicked() && def.cable != *tag {
-                            asked.cable = Some(tag.clone());
+                            asked.picked = Some(tag.clone());
                         }
                     }
                 })

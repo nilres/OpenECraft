@@ -270,7 +270,7 @@ fn the_line_shows_the_properties_chosen_for_it_in_their_order() {
     assert_eq!(texts(&prj), ["-W1", "NYM-J", "4x1.5"]);
     let mut part = crate::parts::Part { number: "LAPP.1".into(), manufacturer: "Lapp".into(), ..Default::default() };
     part.description = "Control cable".into();
-    prj.parts.push(part.into());
+    prj.parts.push(part);
     prj.cables[0].part = "LAPP.1".into();
     properties::set(&mut prj, &Object::Cable("-W1".into()), "cable.function_text", "Supply\nPump").unwrap();
     let def = prj.pages[0].cable_defs.iter_mut().find(|d| d.id == id).unwrap();

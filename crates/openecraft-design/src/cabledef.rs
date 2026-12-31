@@ -189,7 +189,7 @@ pub fn label(prj: &Project, page: &Page, def: &CableDef) -> Vec<LabelLine> {
             lines.push(LabelLine { text: prj.structures.notation.show(&crate::structure::relative(page, &def.cable)), tag: true });
             continue;
         }
-        let text = openecraft_model::props::object_text(prj, &cable, key);
+        let text = crate::props::object_text(prj, &cable, key);
         lines.extend(text.lines().filter(|t| !t.trim().is_empty()).map(|t| LabelLine { text: t.to_string(), tag: false }));
     }
     lines
