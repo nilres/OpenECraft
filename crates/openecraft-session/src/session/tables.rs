@@ -141,7 +141,7 @@ pub(super) fn make_tables(analysis: &mut Analysis, prj: &Project, kinds: &[Repor
 
 /// Has `analysis` give `table` without asking the queries, which the tables still being made may hold: the window would
 /// compute it here. Not one that reads more than the project and the settings.
-pub(super) fn hold(analysis: &mut Analysis, id: ReportId, table: Arc<openecraft_core::table::Table>) {
+pub(super) fn hold(analysis: &mut Analysis, id: ReportId, table: std::sync::Arc<openecraft_core::table::Table>) {
     if analysis.reports().iter().any(|r| r.name == id.as_str() && r.stamp.is_none()) {
         analysis.hold_report(id, table, openecraft_core::settings::stamp);
     }
