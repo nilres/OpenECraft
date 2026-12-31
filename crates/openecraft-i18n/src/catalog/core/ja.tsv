@@ -2700,6 +2700,10 @@ starts with	で始まる
 suction	吸込
 supply	供給
 terminals {} – {}	端子 {} – {}
+the definition of the library symbol has other connection points	ライブラリシンボルの定義の接続点が異なります
+the library symbol is not in the file	ライブラリシンボルがファイルにありません
+the macro names no library symbol for it	マクロにライブラリシンボルの指定がありません
+this version cannot read the object	このバージョンではオブジェクトを読み込めません
 through cable passages into the neighbouring enclosure	ケーブル貫通口を通って隣のエンクロージャーへ
 turquoise	ターコイズ
 unlimited	制限なし

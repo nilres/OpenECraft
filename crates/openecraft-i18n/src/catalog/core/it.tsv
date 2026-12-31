@@ -2813,6 +2813,10 @@ starts with	inizia con
 suction	aspirazione
 supply	alimentazione
 terminals {} – {}	morsetti {} – {}
+the definition of the library symbol has other connection points	la definizione del simbolo di libreria ha altri punti di connessione
+the library symbol is not in the file	il simbolo di libreria non è nel file
+the macro names no library symbol for it	la macro non indica alcun simbolo di libreria per questo oggetto
+this version cannot read the object	questa versione non può leggere l'oggetto
 through cable passages into the neighbouring enclosure	attraverso passaggi cavi nell'armadio vicino
 turquoise	turchese
 unlimited	illimitato

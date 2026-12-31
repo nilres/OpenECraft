@@ -2827,6 +2827,10 @@ starts with	zaczyna się od
 suction	ssanie
 supply	zasilanie
 terminals {} – {}	zaciski {} – {}
+the definition of the library symbol has other connection points	definicja symbolu z biblioteki ma inne punkty połączeń
+the library symbol is not in the file	symbolu z biblioteki nie ma w pliku
+the macro names no library symbol for it	makro nie podaje dla niego symbolu z biblioteki
+this version cannot read the object	ta wersja nie może odczytać obiektu
 through cable passages into the neighbouring enclosure	przez przepusty kablowe do sąsiedniej obudowy
 turquoise	turkusowy
 unlimited	nieograniczony

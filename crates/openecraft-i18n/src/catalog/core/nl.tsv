@@ -2814,6 +2814,10 @@ starts with	begint met
 suction	zuig
 supply	voeding
 terminals {} – {}	klemmen {} – {}
+the definition of the library symbol has other connection points	de definitie van het bibliotheeksymbool heeft andere aansluitpunten
+the library symbol is not in the file	het bibliotheeksymbool zit niet in het bestand
+the macro names no library symbol for it	de macro noemt er geen bibliotheeksymbool voor
+this version cannot read the object	deze versie kan het object niet lezen
 through cable passages into the neighbouring enclosure	door kabeldoorvoeren naar de naastgelegen behuizing
 turquoise	turquoise
 unlimited	onbeperkt

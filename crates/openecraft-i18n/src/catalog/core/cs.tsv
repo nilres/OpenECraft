@@ -2808,6 +2808,10 @@ starts with	začíná na
 suction	sací
 supply	napájení
 terminals {} – {}	svorky {} – {}
+the definition of the library symbol has other connection points	definice symbolu z knihovny má jiné přípojné body
+the library symbol is not in the file	symbol z knihovny není v souboru
+the macro names no library symbol for it	makro pro něj neuvádí žádný symbol z knihovny
+this version cannot read the object	tato verze nedokáže objekt přečíst
 through cable passages into the neighbouring enclosure	kabelovými průchodkami do sousední skříně
 turquoise	tyrkysová
 unlimited	neomezeno

@@ -2809,6 +2809,10 @@ starts with	börjar med
 suction	sug
 supply	matning
 terminals {} – {}	plintar {} – {}
+the definition of the library symbol has other connection points	definitionen av bibliotekssymbolen har andra anslutningspunkter
+the library symbol is not in the file	bibliotekssymbolen finns inte i filen
+the macro names no library symbol for it	makrot anger ingen bibliotekssymbol för det
+this version cannot read the object	den här versionen kan inte läsa objektet
 through cable passages into the neighbouring enclosure	genom kabelgenomföringar till grannkapslingen
 turquoise	turkos
 unlimited	obegränsad

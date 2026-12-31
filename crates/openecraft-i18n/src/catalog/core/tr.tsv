@@ -2819,6 +2819,10 @@ starts with	ile başlar
 suction	emme
 supply	besleme
 terminals {} – {}	klemensler {} – {}
+the definition of the library symbol has other connection points	kitaplık sembolünün tanımında başka bağlantı noktaları var
+the library symbol is not in the file	kitaplık sembolü dosyada yok
+the macro names no library symbol for it	makro bunun için bir kitaplık sembolü belirtmiyor
+this version cannot read the object	bu sürüm nesneyi okuyamıyor
 through cable passages into the neighbouring enclosure	kablo geçişleri üzerinden komşu panoya
 turquoise	turkuaz
 unlimited	sınırsız

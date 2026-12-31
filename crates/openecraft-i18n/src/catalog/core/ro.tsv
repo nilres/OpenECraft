@@ -2807,6 +2807,10 @@ starts with	începe cu
 suction	aspirație
 supply	alimentare
 terminals {} – {}	bornele {} – {}
+the definition of the library symbol has other connection points	definiția simbolului din bibliotecă are alte puncte de conexiune
+the library symbol is not in the file	simbolul din bibliotecă nu este în fișier
+the macro names no library symbol for it	macroul nu indică niciun simbol din bibliotecă pentru acesta
+this version cannot read the object	această versiune nu poate citi obiectul
 through cable passages into the neighbouring enclosure	prin treceri de cabluri în carcasa vecină
 turquoise	turcoaz
 unlimited	nelimitat

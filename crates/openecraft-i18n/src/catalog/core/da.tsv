@@ -2808,6 +2808,10 @@ starts with	begynder med
 suction	suge
 supply	forsyning
 terminals {} – {}	klemmer {} – {}
+the definition of the library symbol has other connection points	definitionen af bibliotekssymbolet har andre tilslutningspunkter
+the library symbol is not in the file	bibliotekssymbolet findes ikke i filen
+the macro names no library symbol for it	makroen angiver intet bibliotekssymbol for det
+this version cannot read the object	denne version kan ikke læse objektet
 through cable passages into the neighbouring enclosure	gennem kabelgennemføringer ind i nabokapslingen
 turquoise	turkis
 unlimited	ubegrænset

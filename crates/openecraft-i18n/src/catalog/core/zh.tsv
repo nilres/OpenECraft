@@ -2671,6 +2671,10 @@ starts with	开头为
 suction	吸入
 supply	供给
 terminals {} – {}	端子 {} – {}
+the definition of the library symbol has other connection points	库符号的定义具有不同的连接点
+the library symbol is not in the file	库符号不在文件中
+the macro names no library symbol for it	宏没有为其指定库符号
+this version cannot read the object	此版本无法读取该对象
 through cable passages into the neighbouring enclosure	通过电缆过孔进入相邻机柜
 turquoise	青绿色
 unlimited	不受限

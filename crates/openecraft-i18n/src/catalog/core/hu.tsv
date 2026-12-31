@@ -2805,6 +2805,10 @@ starts with	ezzel kezdődik
 suction	szívó
 supply	táp
 terminals {} – {}	sorkapcsok: {} – {}
+the definition of the library symbol has other connection points	a könyvtári szimbólum definíciójának más csatlakozási pontjai vannak
+the library symbol is not in the file	a könyvtári szimbólum nincs a fájlban
+the macro names no library symbol for it	a makró nem nevez meg hozzá könyvtári szimbólumot
+this version cannot read the object	ez a verzió nem tudja beolvasni az objektumot
 through cable passages into the neighbouring enclosure	kábelátvezetéseken át a szomszédos szekrénybe
 turquoise	türkiz
 unlimited	korlátlan

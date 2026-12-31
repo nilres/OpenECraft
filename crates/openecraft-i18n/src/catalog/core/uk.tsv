@@ -2805,6 +2805,10 @@ starts with	починається з
 suction	всмоктування
 supply	живлення
 terminals {} – {}	клеми {} – {}
+the definition of the library symbol has other connection points	визначення бібліотечного символу має інші точки підключення
+the library symbol is not in the file	бібліотечного символу немає у файлі
+the macro names no library symbol for it	макрос не вказує для нього бібліотечного символу
+this version cannot read the object	ця версія не може прочитати об'єкт
 through cable passages into the neighbouring enclosure	через кабельні проходи в сусідній корпус
 turquoise	бірюзовий
 unlimited	необмежено

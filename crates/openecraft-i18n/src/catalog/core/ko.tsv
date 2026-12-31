@@ -2681,6 +2681,10 @@ starts with	시작 문자
 suction	흡입
 supply	공급
 terminals {} – {}	단자 {} – {}
+the definition of the library symbol has other connection points	라이브러리 심볼의 정의에 다른 연결점이 있음
+the library symbol is not in the file	라이브러리 심볼이 파일에 없음
+the macro names no library symbol for it	매크로에 라이브러리 심볼이 지정되어 있지 않음
+this version cannot read the object	이 버전에서는 개체를 읽을 수 없음
 through cable passages into the neighbouring enclosure	케이블 통로를 통해 인접 외함으로
 turquoise	청록
 unlimited	무제한
