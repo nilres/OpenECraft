@@ -462,7 +462,7 @@ impl Entries<'_> {
     fn beside(&self, moved: &str, onto: &str, after: bool) -> Option<Pick> {
         let number = |key| openecraft_core::item_schemes::symbol_number(key).map(ToString::to_string);
         let (moved, onto) = (number(moved)?, number(onto)?);
-        (moved != onto).then(|| Pick::MoveInTree(moved, if after { TreeTo::After(onto) } else { TreeTo::Before(onto) }))
+        (moved != onto).then_some(Pick::MoveInTree(moved, if after { TreeTo::After(onto) } else { TreeTo::Before(onto) }))
     }
 
     /// The number the macro tree places the macro `e` by; none during a search, which leaves entries of its category out.
