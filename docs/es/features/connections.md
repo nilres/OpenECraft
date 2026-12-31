@@ -341,6 +341,18 @@ contado por cada valor del resto), dígitos y paso del contador, y tipos de pote
 no reciben número (p. ej. PE). Comandos: `renumber_devices`, `renumber_pages`,
 `set_wire_numbering`.
 
+La numeración de dispositivos toma todos los dispositivos, los de la página actual, los seleccionados en la
+página o los de una estructura con todo lo que hay debajo (`=A1` toma también los dispositivos de
+`=A1.P2`). *Solo identificadores con signo de interrogación* numera los dispositivos que se numeran después
+(`-K1?`) y deja todos los demás. *Un solo contador para letras identificativas distintas* cuenta juntos los
+dispositivos de una estructura: `-K1`, `-K1?`, `-KT1` y `-KA1` pasan a ser `-K1`, `-K2`, `-KT3` y `-KA4`;
+sin él, cada letra cuenta por separado. Un identificador de la lista se puede corregir antes de numerar;
+los demás dispositivos se cuentan como sin él, y *Descartar los identificadores corregidos* vuelve a tomar
+los números. Un identificador que otro dispositivo tendría también, o que no puede serlo, aparece en rojo
+con el motivo, y no se numera nada mientras quede alguno. `renumber_devices` admite `devices`,
+`structure`, `only_open`, `group` y `tags`; con `dry_run` lista los identificadores nuevos y los
+conflictos.
+
 **Identificadores de los equipos nuevos**: *Dispositivos › Identificadores de los
 equipos…* define cómo recibe su designación un dispositivo al colocarlo. Por defecto
 recibe sus letras de código y el número siguiente de su estructura (`-K1`, `-K2`). Con

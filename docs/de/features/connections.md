@@ -372,6 +372,18 @@ Wert des Rests), Zählerstellen und Schrittweite sowie Potenzialarten, die keine
 erhalten
 (z. B. PE). Befehle: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
 
+Die Betriebsmittelnummerierung nimmt alle Betriebsmittel, die auf der aktuellen Seite, die auf der Seite
+ausgewählten oder die einer Struktur mit allem darunter (`=A1` nimmt auch die Betriebsmittel von
+`=A1.P2`). *Nur Kennzeichen mit Fragezeichen* nummeriert die Betriebsmittel, die später nummeriert werden
+sollen (`-K1?`), und lässt alle anderen. *Ein Zähler für verschiedene Kennbuchstaben* zählt die
+Betriebsmittel einer Struktur gemeinsam: `-K1`, `-K1?`, `-KT1` und `-KA1` werden zu `-K1`, `-K2`, `-KT3`
+und `-KA4`; ohne ihn zählt jeder Buchstabe für sich. Ein Kennzeichen in der Liste lässt sich berichtigen,
+bevor die Betriebsmittel nummeriert werden; die übrigen Betriebsmittel werden wie ohne es gezählt, und
+*Berichtigte Kennzeichen verwerfen* nimmt wieder die Nummern. Ein Kennzeichen, das dann auch ein anderes
+Betriebsmittel hat oder das keines sein kann, ist rot mit dem Grund, und nichts wird nummeriert, bis
+keines mehr übrig ist. `renumber_devices` nimmt `devices`, `structure`, `only_open`, `group` und `tags`;
+mit `dry_run` listet es die neuen Kennzeichen und die Konflikte auf.
+
 **Kennzeichen neuer Betriebsmittel**: *Betriebsmittel › Betriebsmittelkennzeichen…*
 legt fest, wie ein Betriebsmittel beim Platzieren sein Kennzeichen erhält.
 Standardmäßig erhält es seine Kennbuchstaben und die nächste Nummer seiner Struktur

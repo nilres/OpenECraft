@@ -699,6 +699,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledare 1, 2, 3 … för de ko
 Corner {}	Hörn {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hörn: två ledare i rät vinkel; med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det
 Correct the element in its field, or switch to the Text tab to drop it.	Rätta elementet i dess fält eller byt till fliken Text för att kasta det.
+Correct the tags in red to number the devices.	Rätta de röda beteckningarna för att numrera apparaterna.
 Counted as 0 kg, no part: {}	Räknas som 0 kg, utan del: {}
 Counted as 0 kg, no weight: {}	Räknas som 0 kg, utan vikt: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Moturs, t.ex. 90 för text som löper uppåt
@@ -741,7 +742,7 @@ Cut length step	Steg för kaplängd
 Cut length step cables	Kaplängdssteg kablar
 Cut length step tubes	Kaplängdssteg slangar
 Cut length step wires	Kaplängdssteg ledningar
-Cutout {} × {} mm	Urtag {} × {} mm
+Cutout {}	Urtag {}
 Cutting allowance per end	Kaptillägg per ände
 Cycle time	Cykeltid
 DC leads	DC-ledare
@@ -870,6 +871,9 @@ Diameter of the rod	Stavens diameter
 Dictionary for translators: one column per language	Ordlista för översättare: en kolumn per språk
 Digits	Siffror
 Dimension	Måttsättning
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt höjden mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt det raka avståndet mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt bredden mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Riktat T-stycke: där tre ledare möts anger det den apparat som förbindelsens två ledare utgår från och ordningen på deras mål
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Riktad korsning: förbinder de två ledare som korsar varandra där; varje ände av dess linje kopplas först rakt fram och sedan tvärs över
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Gridnorrs riktning, moturs sett ovanifrån från anläggningens baksida (-z)
@@ -877,12 +881,14 @@ Direction of view	Blickriktning
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Riktning som modulerna vetter mot, moturs sett ovanifrån (0: framåt)
 Dirt on the glass	Smuts på glaset
 Discard draft	Ignorera utkast
+Discard the corrected tags	Ignorera de rättade beteckningarna
 Disconnection of distribution circuits	Frånkoppling av fördelningsledningar
 Disconnection of final circuits	Frånkoppling av gruppledningar
 Distance	Avstånd
 Distance from devices, rails and busbars	Avstånd från apparater, skenor och samlingsskenor
 Distance in mm	Avstånd i mm
 Distance of signals and fluids from power	Avstånd för signaler och fluider från kraft
+Distance of the line	Linjens avstånd
 Distance of the opening from the left end of the wall, seen from inside the room	Öppningens avstånd från väggens vänstra ände, sett inifrån rummet
 Distance of the points	Avstånd mellan punkterna
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Plåtens avstånd från ytan den är parallell med: längden på en plåts distanser
@@ -1046,6 +1052,7 @@ End point	Slutpunkt
 Enter a user name: other users see it on your locks.	Ange ett användarnamn: andra användare ser det på dina lås.
 Enter coordinates	Ange koordinater
 Enter coordinates…	Ange koordinater…
+Enter the structure whose devices are to be numbered.	Ange strukturen vars apparater ska numreras.
 Entry	Post
 Equal centre distances horizontally	Lika centrumavstånd vågrätt
 Equal centre distances vertically	Lika centrumavstånd lodrätt
@@ -1555,6 +1562,7 @@ Length inside an enclosure	Längd inne i en kapsling
 Length of a shield pigtail where there is no shield clamp	Längd på en skärm-pigtail där det inte finns någon skärmklämma
 Length of the rod	Spettets längd
 Length of wires that are not routed in the panel layout	Längd på ledningar som inte är dragna i skåplayouten
+Length {}	Längd {}
 Length {} mm	Längd {} mm
 Let AI agents use the open project	Låt AI-agenter använda det öppna projektet
 Let go	Frigör
@@ -2008,6 +2016,7 @@ On startup	Vid start
 On the centre line, straight from the luminaires that shine in emergency operation	På mittlinjen, direkt från de armaturer som lyser vid nöddrift
 On the roof, joined to the air-termination conductors; move it to its place	På taket, förbunden med uppfångningsledarna; flytta den till sin plats
 One category a line, shown first in this order	En kategori per rad, visas först i denna ordning
+One counter for different identifying letters (-K1, -KT2, -KA3)	En räknare för olika kodbokstäver (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Ett format per rad: objekt som är lika i alla delar en rad
 One leaf	Ett blad
 One level down	En nivå ned
@@ -2023,7 +2032,10 @@ Only of the same function category	Endast av samma funktionskategori
 Only on pages of these types (none ticked: on all)	Endast på sidor av dessa typer (ingen markerad: på alla)
 Only parts whose function template provides the device's main function	Endast artiklar vars funktionsmall tillhandahåller apparatens huvudfunktion
 Only rows that pass all filters are shown	Endast rader som klarar alla filter visas
+Only tags with a question mark (pasted to number later)	Endast beteckningar med frågetecken (inklistrade för senare numrering)
+Only the devices of a structure	Endast apparaterna i en struktur
 Only the largest body	Endast den största kroppen
+Only the selected devices ({})	Endast de valda apparaterna ({})
 Only when filled	Endast om ifylld
 Only while the messages are of an earlier state and the project as it is now is analysed	Endast medan meddelandena hör till ett tidigare tillstånd och projektet som det är nu är analyserat
 Only within the structure	Endast inom strukturen
@@ -2235,7 +2247,7 @@ Pin-out	Stiftbeläggning
 Pinned at the project's revision	Fäst vid projektets revision
 Pipe run	Rörgata
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rörgata på en vägg, i taket eller på golvet i rummet, längs vilken slangar, rör och rörledningar dras: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
-Pipe run {} mm – double-click or Enter to finish	Rörgata {} mm – dubbelklicka eller tryck på Enter för att avsluta
+Pipe run {} – double-click or Enter to finish	Rörgata {} – dubbelklicka eller tryck på Enter för att avsluta
 Piston speed: {} m/s	Kolvhastighet: {} m/s
 Pitch	Taklutning
 Pitch X / Y	Delning X / Y
@@ -2624,7 +2636,7 @@ Route wires in 3D	Dra ledningar i 3D
 Routed in {}: {} m, {} bends	Dragen i {}: {} m, {} böjar
 Routing around symbols	Dragning runt symboler
 Routing path	Dragningsväg
-Routing path {} mm – double-click or Enter to finish	Dragningsväg {} mm – dubbelklicka eller tryck på Enter för att avsluta
+Routing path {} – double-click or Enter to finish	Dragningsväg {} – dubbelklicka eller tryck på Enter för att avsluta
 Routing paths	Dragningsvägar
 Routing the cables and wires again… the routes shown are from before the last change	Kablar och ledningar dras om… de visade dragningarna är från före den senaste ändringen
 Row	Rad
@@ -2772,6 +2784,7 @@ Select device	Välj apparat
 Select none	Markera ingen
 Select objects on the page first	Markera först objekt på sidan
 Select on this page	Markera på den här sidan
+Select the devices to number on the page.	Välj de apparater på sidan som ska numreras.
 Select wire	Välj ledare
 Select wires on this page	Markera ledningar på den här sidan
 Selection ({})	Markering ({})
@@ -3486,6 +3499,8 @@ Undo list	Ångralista
 Undo {} steps	Ångra {} steg
 Unexpected answer of the service: {}	Oväntat svar från tjänsten: {}
 Ungroup	Dela upp grupp
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Enheter för måttsättningar och visade mått i 2D-vyerna och på monteringssidor, för alla skåp; mått anges i mm
+Units of the layout	Layoutens enheter
 Unknown connection	Okänd anslutning
 Unknown harness	Okänd kabelstam
 Unlock all	Lås upp alla
@@ -3570,6 +3585,7 @@ Wall {}, {}	Vägg {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Vägg {}, {} m: dra för att flytta, dubbelklick visar den för att utrusta den
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Vägg {}, {} m: väggen som visas i väggvyn (markerad); dra för att flytta den
 Wall {}, {}, to another room	Vägg {}, {}, till ett annat rum
+Wall {}: moved by {}	Vägg {}: flyttad {}
 Wall-mounted part	Väggmonterad artikel
 Walls	Väggar
 Walls and ceiling	Väggar och tak
@@ -3613,6 +3629,7 @@ Whole building	Hela byggnaden
 Whole line-up	Hela raden
 Whole page	Hel sida
 Whole page: {}	Hel sida: {}
+Whole project	Hela projektet
 Whole words	Hela ord
 Width / going	Bredd / steg
 Width / height (mm)	Bredd / höjd (mm)
@@ -3654,6 +3671,7 @@ Wiring space between devices and ducts	Kopplingsutrymme mellan apparater och kan
 With a user account of the server; replaces the access token	Med ett användarkonto på servern; ersätter åtkomsttoken
 With daylight	Med dagsljus
 With everything below it	Med allt under det
+With everything below it: =A1 takes the devices of =A1.P2 too	Med allt under den: =A1 tar även med apparaterna i =A1.P2
 With its middle where the roof was clicked in the 3D view	Med mitten där taket klickades i 3D-vyn
 With the current pages; the approvals so far become void	Med de aktuella sidorna; de hittillsvarande godkännandena blir ogiltiga
 With values only	Endast med värden
@@ -3681,7 +3699,7 @@ Writes the saved workspaces to a file for another computer	Skriver de sparade ar
 Writing the cache of the project folder	Skriver projektmappens cache
 Writing…	Skriver…
 X axis	X-axel
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Y-axel
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 Year	År
@@ -3808,6 +3826,7 @@ vertical	vertikal
 with bus cables	med busskablar
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y från baspunkten · @dx dy eller @längd<vinkel från senaste punkten · !x y på sidan (alltid mm, även i rutnätsenheter; grader moturs) · Enter i det tomma fältet avslutar formen
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m öster, {} m norr om referenspunkten
 {}  (door)	{}  (dörr)
 {}  (free)	{}  (ledig)
@@ -4104,6 +4123,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: {} adresser ändrade
 {}: {} changes in the open project (not saved yet)	{}: {} ändringar i det öppna projektet (inte sparade ännu)
 {}: {} changes saved	{}: {} ändringar sparade
+{}: {} east, {} north, {}° from north	{}: {} österut, {} norrut, {}° från norr
 {}: {} holes, {} cutouts	{}: {} hål, {} urtag
 {}: {} is on	{}: {} är på
 {}: {} slots, ports {}	{}: {} kortplatser, portar {}

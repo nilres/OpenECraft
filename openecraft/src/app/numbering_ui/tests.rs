@@ -223,3 +223,65 @@ fn examples_of_tag_formats() {
     assert_eq!(tag_example("letter & pad(n, 3)").as_deref(), Ok("-K001"));
     assert!(tag_example("{page}").is_err());
 }
+
+/// #2748: the scope of the window is the one the command gets, and a scope that names no devices numbers none.
+#[test]
+fn the_window_numbers_the_devices_of_its_scope() {
+    let (_, mut app) = opened_demo();
+    let page = app.session.page;
+    let symbol = app.session.prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-Q1").map(|s| (i, s.id)));
+    let (at, id) = symbol.expect("the demo has -Q1");
+    app.numbering_ui.devices.start = 50;
+    let plan = |app: &mut App| {
+        let selected = app.selected_devices();
+        DevicePlan::new(&app.session.prj, &mut app.numbering_ui, app.session.page, &selected)
+    };
+    let all = plan(&mut app).rows.len();
+    app.numbering_ui.scope = DeviceScope::Page;
+    assert!(plan(&mut app).rows.len() < all && app.numbering_ui.devices.pages == [page]);
+    app.numbering_ui.scope = DeviceScope::Selected;
+    assert!(plan(&mut app).refused.is_some() && !plan(&mut app).is_ready(), "nothing is selected");
+    app.session.page = at;
+    app.editor.selection = [id].into();
+    let one = plan(&mut app);
+    assert_eq!((one.rows.len(), one.rows[0].old.as_str(), one.is_ready()), (1, "-Q1", true));
+    let opts = app.numbering_ui.devices.clone();
+    assert_eq!(one_step(&mut app.session, "renumber_devices", |s| number_devices(s, &app.plugins, &opts)), Ok(1));
+    assert!(app.session.prj.all_tags().contains(&"-Q50".to_string()));
+    app.numbering_ui.scope = DeviceScope::Structure;
+    for (text, refused) in [("", true), ("A1", true), ("=NONE", false)] {
+        app.numbering_ui.structure = text.into();
+        let plan = plan(&mut app);
+        assert_eq!((plan.refused.is_some(), plan.is_ready()), (refused, false), "{text}");
+    }
+}
+
+/// #2748: a tag typed in the preview is given by the command; one that is taken or is none is marked and holds it back.
+#[test]
+fn a_tag_corrected_in_the_preview_is_checked_and_given() {
+    let (ctx, mut app) = opened_demo();
+    app.numbering_ui.show_devices = true;
+    app.numbering_ui.devices.start = 50;
+    let plan = |app: &mut App| DevicePlan::new(&app.session.prj, &mut app.numbering_ui, 0, &Default::default());
+    let first = plan(&mut app).rows;
+    let (a, b) = (first[0].old.clone(), first[1].new.clone());
+    for wrong in [b.as_str(), "", "K7"] {
+        app.numbering_ui.devices.tags = [(a.clone(), wrong.to_string())].into();
+        let now = plan(&mut app);
+        assert!(!now.is_ready() && now.problems > 0 && now.rows[0].problem.is_some(), "{wrong}");
+        let opts = app.numbering_ui.devices.clone();
+        refused(&mut app.session, |s| number_devices(s, &app.plugins, &opts));
+        ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), ..Default::default() }, |ui| {
+            app.numbering_windows(&ui.ctx().clone());
+        })
+        .drop_without_applying_deltas();
+        assert_eq!(app.numbering_ui.devices.tags[&a], wrong, "drawing keeps what is typed");
+    }
+    // One typed for a device the scope no longer has is left out.
+    app.numbering_ui.devices.tags = [(a.clone(), " -K777 ".to_string()), ("-NONE1".to_string(), "-K778".to_string())].into();
+    assert!(plan(&mut app).is_ready());
+    let opts = app.numbering_ui.devices.clone();
+    one_step(&mut app.session, "renumber_devices", |s| number_devices(s, &app.plugins, &opts)).unwrap();
+    let tags = app.session.prj.all_tags();
+    assert!(tags.contains(&"-K777".to_string()) && !tags.contains(&"-K778".to_string()) && !tags.contains(&a));
+}

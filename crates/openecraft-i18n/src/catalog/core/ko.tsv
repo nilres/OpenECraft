@@ -921,6 +921,8 @@ In engineering	설계 중
 In production	생산 중
 In the ceiling, along the walls	천장 안, 벽을 따라
 In the floor, along the walls	바닥 안, 벽을 따라
+Inches, decimal	인치, 소수
+Inches, fractions	인치, 분수
 Incoming supply	인입 전원
 Indicator lamp	표시등
 Indicator lamp HL (GB)	표시등 HL(GB)
@@ -1001,6 +1003,7 @@ Key switch NO	키 스위치 a접점
 Key switch NO, latching	키 스위치 a접점, 래칭
 Keywords	키워드
 Kitchen	주방
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	라벨링 스키마(기본값: 프로젝트에서 선택한 스키마)
 Labeling scheme {} comes from standard {}, further down the list than {}	라벨링 스키마 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
@@ -1157,6 +1160,7 @@ Meters, current transformers and drives in the main circuit	주회로의 계측�
 Metric horsepower	미터법 마력
 Milliampere	밀리암페어
 Millibar	밀리바
+Millimetres	밀리미터
 Millisecond	밀리초
 Millivolt	밀리볼트
 Minimum	최소
@@ -2437,6 +2441,7 @@ Twin ferrule {} mm² {}	이중 페룰 {} mm² {}
 Twin ferrules	이중 페룰
 Two connection points are named {}.	두 연결 지점의 이름이 {}입니다.
 Two connection symbols on page {} lie on the same point	페이지 {}의 두 연결 기호가 같은 지점에 있습니다
+Two devices of this run would get the tag {}	이 번호 지정에서 두 장치가 태그 {}을(를) 받게 됩니다
 Two pages would get the same name	두 페이지가 같은 이름을 갖게 됩니다
 Two points of an escape route lie on each other	피난 경로의 두 점이 겹칩니다
 Two-way switch (installation)	3로 스위치(옥내 배선)
@@ -2841,6 +2846,7 @@ yellow	노랑
 {} {}: bends closer than the bend radius ({} mm)	{} {}: 굽힘이 굽힘 반경({} mm)보다 작음
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: 경유점 사이에 반경 {} mm로 굽을 공간이 없음. 경유점 없이 배선됩니다. 경유점 간격을 더 늘리십시오.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: 단선도에서는 연결되어 있지만 회로도에서는 연결되어 있지 않습니다
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP 트래커 {}: 스트링 전압이 다릅니다 ({} V 및 {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP 트래커 {}: 스트링이 {} A를 공급하여 사용 가능한 {} A를 초과합니다 (출력 제한)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP 트래커 {}: 스트링 단락 전류가 {} A로 허용치 {} A를 초과합니다

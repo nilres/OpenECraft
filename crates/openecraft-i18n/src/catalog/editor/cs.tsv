@@ -699,6 +699,7 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	Žíly 1, 2, 3 … pro přek�
 Corner {}	Roh {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Roh: dva vodiče v pravém úhlu; při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům
 Correct the element in its field, or switch to the Text tab to drop it.	Opravte prvek v jeho poli, nebo jej zahoďte přepnutím na kartu Text.
+Correct the tags in red to number the devices.	Opravte červená označení, aby bylo možné přístroje očíslovat.
 Counted as 0 kg, no part: {}	Počítáno jako 0 kg, bez dílu: {}
 Counted as 0 kg, no weight: {}	Počítáno jako 0 kg, bez hmotnosti: {}
 Counter-clockwise, e.g. 90 for texts running upwards	Proti směru hodinových ručiček, např. 90 pro texty směřující nahoru
@@ -741,7 +742,7 @@ Cut length step	Krok délky řezu
 Cut length step cables	Krok délky řezu kabelů
 Cut length step tubes	Krok délky řezu trubek
 Cut length step wires	Krok délky řezu vodičů
-Cutout {} × {} mm	Výřez {} × {} mm
+Cutout {}	Výřez {}
 Cutting allowance per end	Přídavek na řez na každý konec
 Cycle time	Doba cyklu
 DC leads	Vodiče DC
@@ -870,6 +871,9 @@ Diameter of the rod	Průměr tyče
 Dictionary for translators: one column per language	Slovník pro překladatele: jeden sloupec na jazyk
 Digits	Číslice
 Dimension	Kóta
+Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Kótovat výšku mezi dvěma body zobrazené plochy: klikněte na oba, potom na místo čáry; konec na bodu prvku ho následuje
+Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Kótovat přímou vzdálenost mezi dvěma body zobrazené plochy: klikněte na oba, potom na místo čáry; konec na bodu prvku ho následuje
+Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Kótovat šířku mezi dvěma body zobrazené plochy: klikněte na oba, potom na místo čáry; konec na bodu prvku ho následuje
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Směrovaný T-kus: kde se stýkají tři vodiče, určuje přístroj, od něhož vycházejí dva vodiče spojení, a pořadí jejich cílů
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Směrované křížení: spojuje dva vodiče, které se tam kříží; každý konec jeho čáry je zapojen nejprve rovně a pak napříč
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Směr severu sítě, proti směru hodinových ručiček při pohledu shora od zadní strany zařízení (-z)
@@ -877,12 +881,14 @@ Direction of view	Směr pohledu
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Směr, kterým moduly míří, proti směru hodinových ručiček při pohledu shora (0: dopředu)
 Dirt on the glass	Znečištění skla
 Discard draft	Zahodit koncept
+Discard the corrected tags	Zahodit opravená označení
 Disconnection of distribution circuits	Odpojení distribučních obvodů
 Disconnection of final circuits	Odpojení koncových obvodů
 Distance	Vzdálenost
 Distance from devices, rails and busbars	Vzdálenost od přístrojů, lišt a přípojnic
 Distance in mm	Vzdálenost v mm
 Distance of signals and fluids from power	Vzdálenost signálů a tekutin od silových obvodů
+Distance of the line	Vzdálenost čáry
 Distance of the opening from the left end of the wall, seen from inside the room	Vzdálenost otvoru od levého konce stěny při pohledu z místnosti
 Distance of the points	Vzdálenost bodů
 Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Vzdálenost plechu od plochy, se kterou je rovnoběžný: délka distančních sloupků desky
@@ -1046,6 +1052,7 @@ End point	Koncový bod
 Enter a user name: other users see it on your locks.	Zadejte uživatelské jméno: ostatní uživatelé je uvidí u vašich zámků.
 Enter coordinates	Zadat souřadnice
 Enter coordinates…	Zadat souřadnice…
+Enter the structure whose devices are to be numbered.	Zadejte strukturu, jejíž přístroje se mají očíslovat.
 Entry	Položka
 Equal centre distances horizontally	Stejné rozteče středů vodorovně
 Equal centre distances vertically	Stejné rozteče středů svisle
@@ -1555,6 +1562,7 @@ Length inside an enclosure	Délka uvnitř skříně
 Length of a shield pigtail where there is no shield clamp	Délka pigtailu stínění tam, kde není svorka stínění
 Length of the rod	Délka zemniče
 Length of wires that are not routed in the panel layout	Délka vodičů, které nejsou vedeny v rozvržení rozváděče
+Length {}	Délka {}
 Length {} mm	Délka {} mm
 Let AI agents use the open project	Nechat agenty AI používat otevřený projekt
 Let go	Uvolnit
@@ -2008,6 +2016,7 @@ On startup	Při spuštění
 On the centre line, straight from the luminaires that shine in emergency operation	Na ose, přímo ze svítidel svítících v nouzovém provozu
 On the roof, joined to the air-termination conductors; move it to its place	Na střeše, spojená s jímacím vedením; přesuňte ji na její místo
 One category a line, shown first in this order	Jedna kategorie na řádek, zobrazené jako první v tomto pořadí
+One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden čítač pro různá identifikační písmena (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Jeden formát na řádek: objekty shodné ve všech sdílejí řádek
 One leaf	Jedno křídlo
 One level down	O úroveň níž
@@ -2023,7 +2032,10 @@ Only of the same function category	Pouze ze stejné kategorie funkcí
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
 Only parts whose function template provides the device's main function	Jen artikly, jejichž šablona funkce poskytuje hlavní funkci přístroje
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
+Only tags with a question mark (pasted to number later)	Pouze označení s otazníkem (vložená k pozdějšímu očíslování)
+Only the devices of a structure	Pouze přístroje jedné struktury
 Only the largest body	Jen největší těleso
+Only the selected devices ({})	Pouze vybrané přístroje ({})
 Only when filled	Jen když je vyplněno
 Only while the messages are of an earlier state and the project as it is now is analysed	Jen dokud jsou hlášení z dřívějšího stavu a projekt v nynější podobě je analyzován
 Only within the structure	Pouze v rámci struktury
@@ -2235,7 +2247,7 @@ Pin-out	Zapojení pinů
 Pinned at the project's revision	Připnuto k revizi projektu
 Pipe run	Potrubní trasa
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Potrubní trasa na stěně, stropu nebo podlaze místnosti, podél které se vedou hadice, trubky a potrubí: klikněte na rohy, poklikáním nebo Enter ukončíte
-Pipe run {} mm – double-click or Enter to finish	Potrubní trasa {} mm – poklikáním nebo Enter ukončíte
+Pipe run {} – double-click or Enter to finish	Potrubní trasa {} – poklikáním nebo Enter ukončíte
 Piston speed: {} m/s	Rychlost pístu: {} m/s
 Pitch	Sklon
 Pitch X / Y	Rozteč X / Y
@@ -2624,7 +2636,7 @@ Route wires in 3D	Vést vodiče ve 3D
 Routed in {}: {} m, {} bends	Vedeno v {}: {} m, ohyby: {}
 Routing around symbols	Vedení kolem symbolů
 Routing path	Trasa vedení
-Routing path {} mm – double-click or Enter to finish	Trasa vedení {} mm – poklikáním nebo Enter ukončíte
+Routing path {} – double-click or Enter to finish	Trasa vedení {} – poklikáním nebo Enter ukončíte
 Routing paths	Trasy vedení
 Routing the cables and wires again… the routes shown are from before the last change	Kabely a vodiče se znovu trasují… zobrazené trasy jsou z doby před poslední změnou
 Row	Řádek
@@ -2772,6 +2784,7 @@ Select device	Vybrat přístroj
 Select none	Nevybrat nic
 Select objects on the page first	Nejprve vyberte objekty na stránce
 Select on this page	Vybrat na této stránce
+Select the devices to number on the page.	Vyberte na stránce přístroje k očíslování.
 Select wire	Vybrat vodič
 Select wires on this page	Vybrat vodiče na této stránce
 Selection ({})	Výběr ({})
@@ -3486,6 +3499,8 @@ Undo list	Seznam zpět
 Undo {} steps	Vrátit kroky: {}
 Unexpected answer of the service: {}	Neočekávaná odpověď služby: {}
 Ungroup	Zrušit seskupení
+Units of the dimensions and of the sizes shown in the 2D views and on mounting layout pages, for all enclosures; sizes are entered in mm	Jednotky kót a rozměrů zobrazených ve 2D pohledech a na stránkách montážního rozložení, pro všechny skříně; rozměry se zadávají v mm
+Units of the layout	Jednotky rozložení
 Unknown connection	Neznámé spojení
 Unknown harness	Neznámý svazek
 Unlock all	Odemknout vše
@@ -3570,6 +3585,7 @@ Wall {}, {}	Stěna {}, {}
 Wall {}, {} m: drag to move it, a double-click shows it to equip it	Stěna {}, {} m: přetažením ji přesunete, dvojklik ji zobrazí k osazení
 Wall {}, {} m: the wall shown in the wall view (highlighted); drag to move it	Stěna {}, {} m: stěna zobrazená v pohledu na stěnu (zvýrazněná); přetažením ji přesunete
 Wall {}, {}, to another room	Stěna {}, {}, do jiné místnosti
+Wall {}: moved by {}	Stěna {}: posunuta o {}
 Wall-mounted part	Díl na stěnu
 Walls	Stěny
 Walls and ceiling	Stěny a strop
@@ -3613,6 +3629,7 @@ Whole building	Celá budova
 Whole line-up	Celá řada
 Whole page	Celá stránka
 Whole page: {}	Celá stránka: {}
+Whole project	Celý projekt
 Whole words	Celá slova
 Width / going	Šířka / stupeň
 Width / height (mm)	Šířka / výška (mm)
@@ -3654,6 +3671,7 @@ Wiring space between devices and ducts	Prostor pro zapojení mezi přístroji a 
 With a user account of the server; replaces the access token	S uživatelským účtem serveru; nahrazuje přístupový token
 With daylight	S denním světlem
 With everything below it	Se vším, co je pod ním
+With everything below it: =A1 takes the devices of =A1.P2 too	Se vším pod ní: =A1 zahrne i přístroje =A1.P2
 With its middle where the roof was clicked in the 3D view	Se středem tam, kde se ve 3D pohledu kliklo na střechu
 With the current pages; the approvals so far become void	S aktuálními stránkami; dosavadní schválení pozbudou platnosti
 With values only	Pouze s hodnotami
@@ -3681,7 +3699,7 @@ Writes the saved workspaces to a file for another computer	Zapíše uložené pr
 Writing the cache of the project folder	Zápis mezipaměti složky projektu
 Writing…	Píše…
 X axis	Osa X
-X {}  Y {} mm · {}	X {}  Y {} mm · {}
+X {}  Y {} · {}	X {}  Y {} · {}
 Y axis	Osa Y
 YYYY-MM-DD	RRRR-MM-DD
 Year	Rok
@@ -3808,6 +3826,7 @@ vertical	svisle
 with bus cables	se sběrnicovými kabely
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y od základního bodu · @dx dy nebo @délka<úhel od posledního bodu · !x y na stránce (vždy mm, i v jednotkách mřížky; stupně proti směru hodinových ručiček) · Enter v prázdném poli ukončí tvar
+x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m východně, {} m severně od referenčního bodu
 {}  (door)	{}  (dveře)
 {}  (free)	{}  (volná)
@@ -4104,6 +4123,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} addresses changed	{}: změněno adres: {}
 {}: {} changes in the open project (not saved yet)	{}: {} změn v otevřeném projektu (zatím neuloženo)
 {}: {} changes saved	{}: uloženo {} změn
+{}: {} east, {} north, {}° from north	{}: {} na východ, {} na sever, {}° od severu
 {}: {} holes, {} cutouts	{}: otvory: {}, výřezy: {}
 {}: {} is on	{}: zapnuto {}
 {}: {} slots, ports {}	{}: slotů: {}, porty {}
