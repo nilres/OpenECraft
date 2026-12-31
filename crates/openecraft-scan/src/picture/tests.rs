@@ -22,7 +22,8 @@ fn other_files_are_refused() {
 
 /// The start of a GIF file of this size, without its pixels.
 fn gif(w: u16, h: u16) -> Vec<u8> {
-    [b"GIF89a".as_slice(), &w.to_le_bytes(), &h.to_le_bytes(), &[0, 0, 0], b";"].concat()
+    let (w, h) = (w.to_le_bytes(), h.to_le_bytes());
+    [b"GIF89a".as_slice(), &w, &h, &[0, 0, 0], b",", &[0; 4], &w, &h, &[0, 2, 0], b";"].concat()
 }
 
 /// The start of a BMP file of this size (24 bits a pixel), without its pixels.
