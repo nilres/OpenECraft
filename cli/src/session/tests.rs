@@ -654,7 +654,7 @@ fn two_on_one_file(name: &str) -> (PathBuf, Session, Session) {
 #[test]
 fn a_project_file_the_other_of_two_programs_saved_is_not_written_over() {
     let (file, mut one, mut mcp) = two_on_one_file("session-two-files");
-    let name = || crate::session::read_project(&file).unwrap().0.info.name;
+    let name = || openecraft_core::projects::peek_path(&file).unwrap().0.info.name;
     rename_in_run(&mut one, "One").unwrap();
     one.write_back().unwrap();
     rename_in_run(&mut mcp, "Two").unwrap();
@@ -668,7 +668,7 @@ fn a_project_file_the_other_of_two_programs_saved_is_not_written_over() {
     mcp.save(Some(other.to_str().unwrap())).unwrap();
     rename_in_run(&mut mcp, "Three").unwrap();
     assert_eq!(mcp.save(None).unwrap(), other);
-    assert_eq!((name(), crate::session::read_project(&other).unwrap().0.info.name), ("One".into(), "Three".into()));
+    assert_eq!((name(), openecraft_core::projects::peek_path(&other).unwrap().0.info.name), ("One".into(), "Three".into()));
     // The first program knows its own save.
     rename_in_run(&mut one, "One again").unwrap();
     one.write_back().unwrap();
@@ -870,7 +870,7 @@ fn a_project_file_converted_on_disk_is_still_the_other_programs() {
     // The conversion wrote what it read, not what is open here.
     let e = mcp.save(None).unwrap_err();
     assert_eq!(openecraft_api::kind_of(&e).code(), "changed_elsewhere", "{e}");
-    assert_eq!(crate::session::read_project(&file).unwrap().0.info.name, "Theirs");
+    assert_eq!(openecraft_core::projects::peek_path(&file).unwrap().0.info.name, "Theirs");
     // A file that is as this program knows it stays known.
     let (file, _, mut mcp) = two_on_one_file("session-convert-own");
     rename_in_run(&mut mcp, "Ours").unwrap();
@@ -891,7 +891,7 @@ fn a_project_file_converted_to_another_one_is_looked_at_as_before() {
         one.write_back().unwrap();
         let e = mcp.save(None).unwrap_err();
         assert_eq!(openecraft_api::kind_of(&e).code(), "changed_elsewhere", "{to}: {e}");
-        assert_eq!(crate::session::read_project(&file).unwrap().0.info.name, "Theirs");
+        assert_eq!(openecraft_core::projects::peek_path(&file).unwrap().0.info.name, "Theirs");
         // Another project converted over the open file is not what is open.
         std::fs::write(&other, Project::new_default().to_json()).unwrap();
         crate::testing::run(&mut mcp, "convert_project", serde_json::json!({ "path": other.to_str().unwrap(), "output": path })).unwrap();

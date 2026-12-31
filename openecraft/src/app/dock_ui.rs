@@ -477,13 +477,9 @@ impl App {
                 if let Some(step) = out.step {
                     self.engineering_step(&ctx, step);
                 }
-                if let Some(csv) = out.csv {
-                    self.export(&ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
-                }
-                if out.csv_later {
+                if out.csv {
                     self.when_analysed(&ctx, "plc_symbols", Vec::new(), |app, ctx| {
-                        let csv = super::engineering::symbol_table(&mut app.session, &app.plugins);
-                        app.export(ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
+                        app.export_beside(ctx, "plc_symbols.csv".into(), ("CSV", "csv"), |prj, an| Ok(openecraft_core::plc::symbol_table(prj, &an.netlist).into_bytes()));
                     });
                 }
                 if out.import {
@@ -602,6 +598,16 @@ impl App {
                 }
             }
             T::LibraryItems => super::library_items_ui::library_items_pane(&self.session, &mut self.library_items, ui),
+            T::Schemes => {
+                let out = super::schemes_ui::schemes_pane(&mut self.session, &self.plugins, &mut self.schemes_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some((name, text)) = out.export {
+                    self.save_bytes(&ctx, name, (tr("Scheme (JSON)"), "json"), text.as_bytes());
+                }
+                if out.import {
+                    self.io.open(&ctx, Purpose::Scheme);
+                }
+            }
             T::Standards => {
                 super::standards_ui::standards_pane(&mut self.session, &self.plugins, &mut self.standards_ui, ui);
                 self.standards_asked(ui.ctx());
@@ -1055,7 +1061,9 @@ impl App {
         if let (Some(id), Some(part)) = (out.placed, out.placed_part) {
             self.placed(&ctx, page, id, &part);
             if matches!(self.editor.tool, Tool::Place(_)) {
-                self.arm_part(&ctx, &part, None);
+                // The next one with the symbol of this one, without asking again.
+                let built_in = self.built_in_poles.as_ref() == Some(&part);
+                self.arm_part_as(&ctx, &part, None, built_in);
             }
         } else if let Some(id) = out.placed {
             let linked = link_placed_channel(&mut self.session, &self.parts_db, page, id);

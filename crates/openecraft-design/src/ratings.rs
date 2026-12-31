@@ -30,6 +30,11 @@ fn usable(text: &str) -> Option<f32> {
     text.trim().parse::<f32>().ok().filter(|v| v.is_finite() && *v > 0.0)
 }
 
+/// The rated voltage set for the device, V.
+pub(crate) fn own_voltage(prj: &Project, tag: &str) -> Option<f32> {
+    own(prj, tag, "device.rated_voltage")
+}
+
 fn own(prj: &Project, tag: &str, key: &str) -> Option<f32> {
     let object = Object::Device(tag.into());
     // Most devices have none: the levels before and after the part are asked first, the part costs a search.

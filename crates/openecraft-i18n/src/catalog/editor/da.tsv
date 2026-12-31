@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Farv kabelkanalerne efter deres fyldn
 Colour, cross-section and wire type that wires take by class, without joining their nets	Farve, tværsnit og ledningstype, som ledninger overtager efter klasse, uden at deres net forbindes
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Farve, tværsnit og ledningstype, hvor ledningen ikke har nogen (Forbindelser › Forbindelsesklasser)
 Colours	Farver
-Column	Kolonne
 Column / row strips	Kolonne- / rækkelister
 Column labels	Kolonneetiketter
 Column numbering	Kolonnenummerering
@@ -1029,7 +1028,6 @@ Electrical calculations	Elektriske beregninger
 Electrical devices	Elektriske enheder
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektriske enheder, der aktiverer eller overvåger en fluidenhed (magnetspoler, positions- og trykafbrydere); begge diagrammer viser krydsreferencer til hinanden.
 Electro-fluid	Elektro-fluid
-Elements	Elementer
 Ellipse	Ellipse
 Embed as document page	Indlejr som dokumentside
 Embeds a file (PDF, Word, Excel, image …) as a page	Integrerer en fil (PDF, Word, Excel, billede …) som en side
@@ -1119,13 +1117,11 @@ Fastening hardware in the bill of materials	Fastgørelsesmateriel i styklisten
 Fault	Fejl
 Favorite	Favorit
 Favorites (JSON)	Favoritter (JSON)
-Field	Felt
 Field (name, description, company, creator, date, revision) or project property	Felt (name, description, company, creator, date, revision) eller projektegenskab
 Field length	Feltlængde
 Field of luminaires	Armaturfelt
 Field widths and rows of meter and distribution cabinets	Feltbredder og rækker i måler- og fordelingsskabe
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Felt; tech:<navn> for tekniske data for artikler, prop:<navn> for projektegenskaber
-Fields	Felter
 Fields / rows	Felter / rækker
 File format version {}. Files of older versions are converted when they are opened.	Filformatversion {}. Filer fra ældre versioner konverteres, når de åbnes.
 File name	Filnavn
@@ -2200,7 +2196,6 @@ Panes	Paneler
 Paper	Papir
 Parallel to	Parallel med
 Parameter	Parameter
-Parameters	Parametre
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametre efterspørges, når et projekt startes fra skabelonen; formler beregner yderligere værdier. Begge udfylder {NAME} i projektets tekster. En side med en betingelse (REPORTS=yes) udelades, når betingelsen ikke er opfyldt.
 Parent section	Overordnet afsnit
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Varenummer for afstandsboltene til styklisten; tomt: katalogets afstandsbolt i afstandens længde
@@ -2267,8 +2262,10 @@ Place in the plant	Placering i anlægget
 Place in the room	Plads i rummet
 Place in the site plan	Placér i situationsplanen
 Place text	Placer tekst
+Place the built-in symbol	Placer det indbyggede symbol
 Place the georeferenced point everything is measured from	Placér det georefererede punkt, som alt måles fra
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placér anlæggets georefererede punkt i situationsplanen; dets koordinater indtastes i ruden Bygninger, hvert punkt måles derefter fra det
+Place the imported symbol	Placer det importerede symbol
 Place with the mouse	Placér med musen
 Placed by hand	Placeret manuelt
 Placed by hand; choosing a side places them anew.	Placeret manuelt; valg af en side placerer dem igen.
@@ -2802,7 +2799,6 @@ Send backward	Flyt bagud
 Send back…	Send tilbage…
 Send to back	Placer bagerst
 Separator	Separator
-Separator text	Skilletekst
 Server URL	Server-URL
 Server address and sign-in	Serveradresse og login
 Server project properties	Egenskaber for serverprojektet
@@ -2950,6 +2946,7 @@ Some wires have no length: place their devices in the panel layout or set the fi
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	En person på et sted, der ser i én retning: armaturernes blænding vurderes der og ikke længere på antagne siddepladser
 Sort	Sortering
 Sort by designation	Sortér efter betegnelse
+Sort by number	Sortér efter nummer
 Sort order	Sorteringsrækkefølge
 Sort pages by designation	Sortér sider efter betegnelse
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterer siderne inden for deres afsnit efter betegnelse: sidetræets niveauer og dokumenttypernes rækkefølge (strukturstyring)
@@ -2991,7 +2988,6 @@ Stations and racks	Stationer og racks
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stationer for CPU'er og buskoblere, bussystemer, slots, startadresser, punktadresser, IP-adresser og en linjetopologi
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stationer, moduler, adresser, undernet og variabelkommentarer fra et PLC-værktøj
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stationer, racks, moduler, bussystemer, AutomationML-udveksling med PLC-værktøjer
-Step	Trin
 Still reported	Rapporteres stadig
 Stock length	Lagerlængde
 Stop placing for this device	Stop placering for denne enhed
@@ -3205,6 +3201,7 @@ The hours of use with the blinds as they are set	Brugstimerne med solafskærmnin
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Belysningsstyrken udenfor, som halvdelen af et års dagslystimer når på stedet; 0: ikke kendt, rummene kræver dagslysfaktoren for deres anvendelse
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Belysningsstyrken under åben, overskyet himmel, hvormed rummene vises med deres armaturer og dagslyset sammen
 The import scheme comes from the standard {}: give it another name to store it as the project's own	Importskemaet kommer fra standarden {}: giv det et andet navn for at gemme det som projektets eget
+The imported symbol of {} lacks connection points of its poles: {}	Det importerede symbol for {} mangler tilslutningspunkter for sine poler: {}
 The input reads its connection again, the output follows the program	Indgangen læser igen sin tilslutning, udgangen følger programmet
 The installation file {} could not be read and switches nothing	Installationsfilen {} kunne ikke læses og ændrer intet
 The installation file {} has a value of update_check OpenECraft does not know: {}	Installationsfilen {} har en værdi af update_check, som OpenECraft ikke kender: {}

@@ -2034,7 +2034,7 @@ fn insert_found_macro(prj: &mut Project, a: &Args, whole: macros::Macro) -> Resu
             variant = chosen;
         }
     }
-    let m = MacroLibrary { macros: vec![whole] }.pick(None, &variant)?;
+    let m = MacroLibrary { macros: vec![whole], ..Default::default() }.pick(None, &variant)?;
     let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
     let page = match (a.str("page").filter(|s| !s.trim().is_empty()), a.str("segment").filter(|s| !s.trim().is_empty())) {
         (Some(_), Some(_)) | (None, None) => return Err(tr("Give either a page or a segment").into()),
@@ -2361,7 +2361,9 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         let wires = macro_boxes::connect(prj, i, macro_box, &m, &ids, false);
         return Ok(json!({"part":number,"ids":ids,"macro":m.name,"wires":wires}));
     }
-    let choice = openecraft_core::symlib::ema::part_symbol_for_card(prj, &part, key, tag);
+    let poles = openecraft_core::unplaced::lacks_poles(&part);
+    let built_in = poles.as_ref().filter(|p| key == Some(p.symbol)).map(|p| (p.symbol, p.pins.clone()));
+    let choice = built_in.or(openecraft_core::symlib::ema::part_symbol_for_card(prj, &part, key, tag));
     let (symbol, pins) = match (choice, key) {
         (Some(found), _) => found,
         (None, None) => openecraft_core::unplaced::part_symbol(&part).ok_or_else(|| tr_fmt!("Part {} has no function with a symbol", number))?,
@@ -2384,6 +2386,11 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = sym.id;
     let mut out = symbol_json(prj, &prj.symbol_table(), &sym);
     out["part"] = json!(number);
+    if let Some(p) = poles.filter(|p| key.is_none() && p.symbol != symbol) {
+        out["note"] = json!(tr_fmt!("The imported symbol of {} lacks connection points of its poles: {}. The variant {} places the built-in symbol with all poles.", number, p.missing.join(" "), p.symbol));
+        out["missing_poles"] = json!(p.missing);
+        out["built_in_symbol"] = json!(p.symbol);
+    }
     prj.pages[i].symbols.push(sym);
     let device = prj.pages[i].symbols.last().map(|s| s.tag.clone()).unwrap_or_default();
     let had = super::devices::row_ids(prj, &device);

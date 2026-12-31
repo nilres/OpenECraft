@@ -8942,3 +8942,30 @@ fn an_edit_before_the_checks_of_the_open_end_gets_its_own_issues() {
     assert!(s.issues_current());
     assert_eq!(named(&s), vec!["Edited".to_string()]);
 }
+
+#[test]
+fn the_table_of_a_report_page_turned_to_is_made_beside_the_window() {
+    let (mut s, plugins, queue, calls, ids) = with_two_tables();
+    s.edit(openecraft_core::engine::Origin::default(), "add_page", |p| _ = openecraft_core::ops::add_page(p, PageKind::Report(ids[0]), p.pages.len()));
+    let (report, other) = (s.prj.pages.len() - 1, s.prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap());
+    s.reports.lock().unwrap().wanted.clear();
+    s.page = other;
+    settle(&mut s, &plugins, &queue);
+    rename(&mut s, "Second");
+    settle(&mut s, &plugins, &queue);
+    calls.lock().unwrap().clear();
+    s.page = report;
+    assert_ne!(drawn(&mut s, ids[0]), Some(vec![vec!["Second".to_string()]]), "not made in the frame");
+    drawn(&mut s, ids[0]);
+    s.draw_analysis(true);
+    assert!(s.analysis.awaits(ids[0]), "the page says that it is being generated");
+    s.draw_analysis(false);
+    assert!(calls.lock().unwrap().is_empty());
+    assert_eq!(queue.lock().unwrap().len(), 1, "one job, also when it is drawn again");
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert_eq!(drawn(&mut s, ids[0]).unwrap(), [["Second"]]);
+    let (here, ran) = (std::thread::current().id(), calls.lock().unwrap().clone());
+    assert!(ran.len() == 1 && ran[0].0 != here, "{ran:?}");
+    assert!(!s.reports.lock().unwrap().wanted.contains(&ids[0]), "only while its page is shown");
+}

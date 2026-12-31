@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Obarvit kabelové kanály podle zapln
 Colour, cross-section and wire type that wires take by class, without joining their nets	Barva, průřez a typ vodiče, které vodiče převezmou podle třídy, aniž by se spojily jejich sítě
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Barva, průřez a typ vodiče tam, kde vodič žádné nemá (Spojení › Třídy spojení)
 Colours	Barvy
-Column	Sloupec
 Column / row strips	Pruhy sloupců / řádků
 Column labels	Popisky sloupců
 Column numbering	Číslování sloupců
@@ -1029,7 +1028,6 @@ Electrical calculations	Elektrické výpočty
 Electrical devices	Elektrické přístroje
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektrické přístroje, které ovládají nebo sledují tekutinový přístroj (cívky elektromagnetů, polohové a tlakové spínače); obě schémata zobrazují vzájemné křížové odkazy.
 Electro-fluid	Elektro-tekutinové
-Elements	Prvky
 Ellipse	Elipsa
 Embed as document page	Vložit jako stránku dokumentu
 Embeds a file (PDF, Word, Excel, image …) as a page	Vloží soubor (PDF, Word, Excel, obrázek …) jako stránku
@@ -1119,13 +1117,11 @@ Fastening hardware in the bill of materials	Spojovací materiál v kusovníku
 Fault	Porucha
 Favorite	Oblíbené
 Favorites (JSON)	Oblíbené (JSON)
-Field	Pole
 Field (name, description, company, creator, date, revision) or project property	Pole (name, description, company, creator, date, revision) nebo vlastnost projektu
 Field length	Délka pole
 Field of luminaires	Pole svítidel
 Field widths and rows of meter and distribution cabinets	Šířky polí a řady elektroměrových a rozváděčových skříní
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Pole; tech:<název> pro technické údaje artiklů, prop:<název> pro vlastnosti projektu
-Fields	Pole
 Fields / rows	Pole / řady
 File format version {}. Files of older versions are converted when they are opened.	Verze formátu souboru {}. Soubory starších verzí se při otevření převedou.
 File name	Název souboru
@@ -2200,7 +2196,6 @@ Panes	Panely
 Paper	Papír
 Parallel to	Rovnoběžně s
 Parameter	Parametr
-Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametry se zadávají při zakládání projektu ze šablony; vzorce z nich vypočítají další hodnoty. Obojí vyplňuje {NAME} v textech projektu. Stránka s podmínkou (REPORTS=yes) se vynechá, pokud podmínka neplatí.
 Parent section	Nadřazený oddíl
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Číslo artiklu distančních sloupků pro kusovník; prázdné: distanční sloupek z katalogu dlouhý jako vzdálenost
@@ -2267,8 +2262,10 @@ Place in the plant	Umístění v zařízení
 Place in the room	Místo v místnosti
 Place in the site plan	Umístit v situačním plánu
 Place text	Umístit text
+Place the built-in symbol	Umístit vestavěný symbol
 Place the georeferenced point everything is measured from	Umístit georeferencovaný bod, od kterého se vše měří
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umístěte georeferencovaný bod zařízení do situačního plánu; jeho souřadnice se zadávají v panelu Budovy, každý bod se pak měří od něj
+Place the imported symbol	Umístit importovaný symbol
 Place with the mouse	Umístit myší
 Placed by hand	Umístěno ručně
 Placed by hand; choosing a side places them anew.	Umístěno ručně; volba strany je umístí znovu.
@@ -2802,7 +2799,6 @@ Send backward	Posunout dozadu
 Send back…	Odeslat zpět…
 Send to back	Přesunout dozadu
 Separator	Odlučovač
-Separator text	Oddělovací text
 Server URL	Adresa URL serveru
 Server address and sign-in	Adresa serveru a přihlášení
 Server project properties	Vlastnosti projektu na serveru
@@ -2950,6 +2946,7 @@ Some wires have no length: place their devices in the panel layout or set the fi
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Někdo na určitém místě, kdo se dívá jedním směrem: oslnění od svítidel se hodnotí tam, a už ne na předpokládaných místech k sezení
 Sort	Řazení
 Sort by designation	Seřadit podle označení
+Sort by number	Seřadit podle čísla
 Sort order	Řazení
 Sort pages by designation	Seřadit stránky podle označení
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Seřadí stránky v rámci jejich oddílů podle označení: úrovně stromu stránek a pořadí druhů dokumentů (správa struktury)
@@ -2991,7 +2988,6 @@ Stations and racks	Stanice a nosné rámy
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stanice pro CPU a sběrnicové moduly, sběrnicové systémy, sloty, počáteční adresy, adresy bodů, adresy IP a liniová topologie
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stanice, moduly, adresy, podsítě a komentáře proměnných z nástroje PLC
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stanice, nosné rámy, moduly, sběrnicové systémy, výměna AutomationML s nástroji PLC
-Step	Krok
 Still reported	Stále se hlásí
 Stock length	Skladová délka
 Stop placing for this device	Ukončit umísťování pro tento přístroj
@@ -3205,6 +3201,7 @@ The hours of use with the blinds as they are set	Hodiny využití se stíněním
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Venkovní osvětlenost, kterou dosáhne polovina denních hodin roku na daném místě; 0: neznámá, místnosti požadují činitel denní osvětlenosti svého využití
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Osvětlenost pod otevřenou zataženou oblohou, při které se místnosti zobrazují se svítidly a denním světlem dohromady
 The import scheme comes from the standard {}: give it another name to store it as the project's own	Schéma importu pochází z normy {}: dejte mu jiný název, aby se uložilo jako vlastní schéma projektu
+The imported symbol of {} lacks connection points of its poles: {}	Importovanému symbolu {} chybí přípojné body jeho pólů: {}
 The input reads its connection again, the output follows the program	Vstup opět čte své připojení, výstup se řídí programem
 The installation file {} could not be read and switches nothing	Instalační soubor {} nelze přečíst a nic nepřepíná
 The installation file {} has a value of update_check OpenECraft does not know: {}	Instalační soubor {} má hodnotu update_check, kterou OpenECraft nezná: {}

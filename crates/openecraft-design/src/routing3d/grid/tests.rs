@@ -929,3 +929,21 @@ fn a_route_stays_in_the_slot_of_a_control_point() {
     assert!(!s.keeps_to_slots(&next, &was, &[at], 1.0));
     assert!(s.keeps_to_slots(&through(slot + 0.2), &was, &[at], 1.0));
 }
+
+#[test]
+fn a_search_ends_where_its_goal_is_cut_off() {
+    let mut e = single();
+    // A niche with a gap at its side, too narrow for a wide bend into it.
+    for (id, min, max) in [(1, [300.0, 60.0], [440.0, 300.0]), (2, [500.0, 60.0], [600.0, 420.0]), (3, [300.0, 360.0], [500.0, 420.0]), (4, [300.0, 40.0], [500.0, 100.0])] {
+        e.reservations.push(Reservation { id, min: [min[0], min[1], 0.0], max: [max[0], max[1], 250.0], ..Default::default() });
+    }
+    let s = space(&project(e));
+    let (a, b) = ([100.0, 600.0, 100.0], [470.0, 150.0, 100.0]);
+    let route = |turn: f32| s.route(a, b, &Request { at: [a, b], turn, ..req(&[]) }, &RoutingRules::default());
+    let way = route(50.0).expect("a tighter bend finds its way in");
+    assert!((length(&way.points) - 990.85).abs() < 0.1, "{}", length(&way.points));
+    assert!(route(100.0).is_none());
+    // Without looking back from the goal it goes on from more than 10,000 states.
+    let expanded = SEARCH.with_borrow(|s| s.expanded);
+    assert!(expanded < 2_000, "{expanded}");
+}

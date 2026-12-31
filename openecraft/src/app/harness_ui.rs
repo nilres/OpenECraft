@@ -1,4 +1,5 @@
 use super::App;
+use openecraft_i18n::tr_fmt;
 pub(crate) use openecraft_panes::app::harness_ui::*;
 
 impl App {
@@ -6,11 +7,11 @@ impl App {
     pub(super) fn harness_outputs(&mut self, ctx: &egui::Context, out: &mut HarnessOut) {
         let Some(tag) = out.nailboard.take() else { return };
         self.when_analysed(ctx, format!("nailboard {tag}"), Vec::new(), move |app, ctx| {
-            app.session.analysis_now(&app.plugins);
-            if let Some(nb) = openecraft_core::nailboard::layout(&app.session.prj, &app.session.analysis, &tag) {
-                let name = format!("nailboard_{}.svg", nb.tag.trim_start_matches(['-', '=', '+']).replace(['/', '\\', ' '], "_"));
-                app.export(ctx, name, ("SVG", "svg"), openecraft_core::nailboard::svg(&nb));
-            }
+            let name = format!("nailboard_{}.svg", tag.trim_start_matches(['-', '=', '+']).replace(['/', '\\', ' '], "_"));
+            app.export_beside(ctx, name, ("SVG", "svg"), move |prj, an| {
+                let nb = openecraft_core::nailboard::layout(prj, an, &tag).ok_or_else(|| tr_fmt!("Harness {} has no wires", tag))?;
+                Ok(openecraft_core::nailboard::svg(&nb).into_bytes())
+            });
         });
     }
 }
