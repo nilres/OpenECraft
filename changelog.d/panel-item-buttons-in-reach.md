@@ -1,0 +1,1 @@
+- **Layout properties:** in a narrow pane the buttons Rotate and Delete of an item and those of its constraints wrap into the next line instead of running out of the pane.

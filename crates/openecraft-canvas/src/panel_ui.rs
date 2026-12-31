@@ -2276,6 +2276,7 @@ impl PanelUi {
 
     #[allow(clippy::too_many_lines)]
     fn item_properties(&mut self, ui: &mut egui::Ui, prj: &mut Project, ei: usize, an: &Analysis, db: &PartsDb) {
+        let pane = ui.available_width();
         if let Some(wi) = self.wire_index(an) {
             ui_kit::card(ui, |ui| self.wire_properties(ui, prj, an, wi));
             return;
@@ -2636,7 +2637,7 @@ impl PanelUi {
                     }
                 }
             });
-            ui.horizontal(|ui| {
+            ui_kit::within(ui, pane, |ui| ui.horizontal_wrapped(|ui| {
                 if !opening {
                     let label=it.rotation.map(|r|format!("{}°",r.degrees())).unwrap_or_else(||tr("Infer panel rotation from part dimensions").into());
                     egui::ComboBox::from_id_salt("panel_rotation").selected_text(label).show_ui(ui,|ui| {
@@ -2657,7 +2658,7 @@ impl PanelUi {
                 if icons::text_button(ui, Icon::Delete, tr("Delete")).on_hover_text(tr("Del")).clicked() {
                     self.selection.clear();
                 }
-            });
+            }));
             // A new anchor places the item; a moved anchored item keeps its anchor
             // with the new distances.
             if it.anchor != before_item.anchor {
@@ -2692,8 +2693,10 @@ impl PanelUi {
                 self.pair_asked(prj, ei, id, ask);
             }
             if !self.selection.is_empty() {
-                self.constraints_section(ui, prj, ei, Some(id));
-                self.item_surfaces_section(ui, prj, ei, id);
+                ui_kit::within(ui, pane, |ui| {
+                    self.constraints_section(ui, prj, ei, Some(id));
+                    self.item_surfaces_section(ui, prj, ei, id);
+                });
             }
             if let Some(part) = new_part.filter(|_| !self.selection.is_empty()) {
                 parts::ensure_in_project(prj, db, &part);
@@ -2894,7 +2897,7 @@ impl PanelUi {
         self.lineup_section(ui, prj, ei);
         self.routing_section(ui, prj, an, ei);
         self.rules_section(ui, prj, an, ei);
-        self.constraints_section(ui, prj, ei, None);
+        ui_kit::within(ui, pane, |ui| self.constraints_section(ui, prj, ei, None));
         ui.horizontal(|ui| {
             ui.label(tr("Wire reserve per connection"));
             ui.add(egui::DragValue::new(&mut prj.layout.wire_reserve).speed(5.0).range(0.0..=2000.0).clamp_existing_to_range(false).suffix(" mm"));
