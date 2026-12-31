@@ -342,6 +342,7 @@ pub fn trace(prj: &Project, net: &Net, tees: &[(usize, &Junction)]) -> Traced {
         *comp_of.entry(r).or_insert(next)
     };
     let mut pins_of: HashMap<usize, Vec<PinRef>> = HashMap::new();
+    let mut placed: Vec<(PinRef, usize)> = Vec::new();
     for pin in chained_pins(prj, net) {
         let s = &prj.pages[pin.page].symbols[pin.sym];
         let Some(def) = prj.symbol(&s.sym) else { continue };
@@ -349,6 +350,7 @@ pub fn trace(prj: &Project, net: &Net, tees: &[(usize, &Junction)]) -> Traced {
         if let Some(&n) = nodes.get(&Key::Point(pin.page, q.key())) {
             let c = comp(&mut uf, n);
             pins_of.entry(c).or_default().push(pin);
+            placed.push((pin, n));
         }
     }
     let mut port_comp: HashMap<(usize, TeeDir), usize> = HashMap::new();
@@ -404,6 +406,21 @@ pub fn trace(prj: &Project, net: &Net, tees: &[(usize, &Junction)]) -> Traced {
         join(pair);
     }
     out.pairs = found.into_iter().filter(|&(pair, handed)| !handed || join(pair)).map(|(pair, _)| pair).collect();
+    // In a ring of symbols each can wait for the other to hand on a device: the devices the symbols link that are
+    // still apart (#2791) are chained in schematic order.
+    for (k, (_, j)) in tees.iter().enumerate() {
+        for (a, b) in j.links() {
+            if let (Some(&a), Some(&b)) = (nodes.get(&Key::Port(k, a)), nodes.get(&Key::Port(k, b))) {
+                uf.union(a, b);
+            }
+        }
+    }
+    let mut last: HashMap<usize, PinRef> = HashMap::new();
+    for (pin, n) in placed {
+        if let Some(before) = last.insert(uf.find(n), pin) {
+            out.pairs.extend(Some([before, pin]).filter(|&pair| join(pair)));
+        }
+    }
     let devices: HashSet<PinRef> = out.pairs.iter().flatten().copied().collect();
     out.loop_ = out.pairs.len() + 1 > devices.len();
     out

@@ -9,6 +9,10 @@ pub enum Done {
     /// The file name, the file type (title and extension), the content and the links of the
     /// project folder an archive lacks.
     Export { name: String, title: String, extension: String, out: Result<(Vec<u8>, Vec<openecraft_api::Changed>), String>, left_out: Vec<String> },
+    /// The content of an export for the folder `folder` of the vault.
+    Upload { folder: String, name: String, comment: String, out: Result<Vec<u8>, String> },
+    /// The project file `name` with report pages output to it, and how many.
+    ReportsOutput { name: String, out: Result<(String, usize), String> },
     /// A model file read for the part it was chosen for.
     Model { name: String, model: Result<pe::Model, String> },
     /// Parts read from a parts file; `merge`: EPLAN data (EDZ, parts XML, enclosure

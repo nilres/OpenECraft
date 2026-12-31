@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Farv kabelkanalerne efter deres fyldn
 Colour, cross-section and wire type that wires take by class, without joining their nets	Farve, tværsnit og ledningstype, som ledninger overtager efter klasse, uden at deres net forbindes
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Farve, tværsnit og ledningstype, hvor ledningen ikke har nogen (Forbindelser › Forbindelsesklasser)
 Colours	Farver
-Column	Kolonne
 Column / row strips	Kolonne- / rækkelister
 Column labels	Kolonneetiketter
 Column numbering	Kolonnenummerering
@@ -1029,7 +1028,6 @@ Electrical calculations	Elektriske beregninger
 Electrical devices	Elektriske enheder
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektriske enheder, der aktiverer eller overvåger en fluidenhed (magnetspoler, positions- og trykafbrydere); begge diagrammer viser krydsreferencer til hinanden.
 Electro-fluid	Elektro-fluid
-Elements	Elementer
 Ellipse	Ellipse
 Embed as document page	Indlejr som dokumentside
 Embeds a file (PDF, Word, Excel, image …) as a page	Integrerer en fil (PDF, Word, Excel, billede …) som en side
@@ -1119,13 +1117,11 @@ Fastening hardware in the bill of materials	Fastgørelsesmateriel i styklisten
 Fault	Fejl
 Favorite	Favorit
 Favorites (JSON)	Favoritter (JSON)
-Field	Felt
 Field (name, description, company, creator, date, revision) or project property	Felt (name, description, company, creator, date, revision) eller projektegenskab
 Field length	Feltlængde
 Field of luminaires	Armaturfelt
 Field widths and rows of meter and distribution cabinets	Feltbredder og rækker i måler- og fordelingsskabe
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Felt; tech:<navn> for tekniske data for artikler, prop:<navn> for projektegenskaber
-Fields	Felter
 Fields / rows	Felter / rækker
 File format version {}. Files of older versions are converted when they are opened.	Filformatversion {}. Filer fra ældre versioner konverteres, når de åbnes.
 File name	Filnavn
@@ -2200,7 +2196,6 @@ Panes	Paneler
 Paper	Papir
 Parallel to	Parallel med
 Parameter	Parameter
-Parameters	Parametre
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametre efterspørges, når et projekt startes fra skabelonen; formler beregner yderligere værdier. Begge udfylder {NAME} i projektets tekster. En side med en betingelse (REPORTS=yes) udelades, når betingelsen ikke er opfyldt.
 Parent section	Overordnet afsnit
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Varenummer for afstandsboltene til styklisten; tomt: katalogets afstandsbolt i afstandens længde
@@ -2804,7 +2799,6 @@ Send backward	Flyt bagud
 Send back…	Send tilbage…
 Send to back	Placer bagerst
 Separator	Separator
-Separator text	Skilletekst
 Server URL	Server-URL
 Server address and sign-in	Serveradresse og login
 Server project properties	Egenskaber for serverprojektet
@@ -2994,7 +2988,6 @@ Stations and racks	Stationer og racks
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stationer for CPU'er og buskoblere, bussystemer, slots, startadresser, punktadresser, IP-adresser og en linjetopologi
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stationer, moduler, adresser, undernet og variabelkommentarer fra et PLC-værktøj
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stationer, racks, moduler, bussystemer, AutomationML-udveksling med PLC-værktøjer
-Step	Trin
 Still reported	Rapporteres stadig
 Stock length	Lagerlængde
 Stop placing for this device	Stop placering for denne enhed

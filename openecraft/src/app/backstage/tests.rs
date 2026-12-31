@@ -176,7 +176,8 @@ fn an_export_and_a_report_of_the_editor_are_limited_to_a_working_section() {
         assert_eq!(openecraft_core::zip::read_zip(&zip).unwrap().len(), drawn);
     }
     let kind = openecraft_core::model::ReportKind::DeviceList.into();
-    let mut export = |section: &str| openecraft_panes::app::windows::report_to_export(&mut app.session, &app.plugins, kind, section).unwrap().unwrap();
+    app.session.analysis_now(&app.plugins);
+    let export = |section: &str| openecraft_panes::app::windows::report_to_export(&app.session.prj, &app.session.analysis, kind, section).unwrap().unwrap();
     let all = export("").rows.len();
     let own = export("contactor");
     assert!(!own.rows.is_empty() && own.rows.len() < all && own.rows.iter().all(|r| r[0] == "-K1"));
