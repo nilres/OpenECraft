@@ -1055,7 +1055,9 @@ impl App {
         if let (Some(id), Some(part)) = (out.placed, out.placed_part) {
             self.placed(&ctx, page, id, &part);
             if matches!(self.editor.tool, Tool::Place(_)) {
-                self.arm_part(&ctx, &part, None);
+                // The next one with the symbol of this one, without asking again.
+                let built_in = self.built_in_poles.as_ref() == Some(&part);
+                self.arm_part_as(&ctx, &part, None, built_in);
             }
         } else if let Some(id) = out.placed {
             let linked = link_placed_channel(&mut self.session, &self.parts_db, page, id);

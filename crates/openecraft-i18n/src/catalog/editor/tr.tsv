@@ -2337,8 +2337,10 @@ Place in the plant	Tesisteki yer
 Place in the room	Odadaki yer
 Place in the site plan	Vaziyet planına yerleştir
 Place text	Metin yerleştir
+Place the built-in symbol	Yerleşik sembolü yerleştir
 Place the georeferenced point everything is measured from	Her şeyin ölçüldüğü coğrafi referanslı noktayı yerleştirin
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Tesisin coğrafi referanslı noktasını vaziyet planına yerleştirin; koordinatları Binalar paneline girilir, her nokta ondan ölçülür
+Place the imported symbol	İçe aktarılan sembolü yerleştir
 Place with the mouse	Fareyle yerleştir
 Placed by hand	Elle yerleştirildi
 Placed by hand; choosing a side places them anew.	Elle yerleştirildi; bir taraf seçmek onları yeniden yerleştirir.
@@ -3306,6 +3308,7 @@ The hours of use with the blinds as they are set	Güneşliklerin ayarlandığı 
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Bir yılın gün ışığı saatlerinin yarısının yerinde ulaştığı dış aydınlık şiddeti; 0: bilinmiyor, odalar kullanımlarının gün ışığı faktörünü ister
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Odaların armatürleri ve gün ışığıyla birlikte gösterildiği açık, kapalı gökyüzü altındaki aydınlık şiddeti
 The import scheme comes from the standard {}: give it another name to store it as the project's own	İçe aktarma şeması {} standardından geliyor: projenin kendi şeması olarak kaydetmek için ona başka bir ad verin
+The imported symbol of {} lacks connection points of its poles: {}	{} için içe aktarılan sembolde kutupların bağlantı noktaları eksik: {}
 The input reads its connection again, the output follows the program	Giriş yeniden bağlantısını okur, çıkış programı izler
 The installation file {} could not be read and switches nothing	Kurulum dosyası {} okunamadı ve hiçbir şeyi değiştirmiyor
 The installation file {} has a value of update_check OpenECraft does not know: {}	Kurulum dosyası {} OpenECraft'ın tanımadığı bir update_check değeri içeriyor: {}

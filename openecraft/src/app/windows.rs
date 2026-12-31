@@ -913,6 +913,7 @@ impl App {
         self.save_macro_dialog(ctx);
         self.new_strip_dialog(ctx);
         self.macro_properties_dialog(ctx);
+        self.poles_dialog(ctx);
         self.save_template_window(ctx);
         self.plugins_windows(ctx);
         self.properties_float_window(ctx);

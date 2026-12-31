@@ -2267,8 +2267,10 @@ Place in the plant	Posição na instalação
 Place in the room	Local no ambiente
 Place in the site plan	Colocar na planta de situação
 Place text	Posicionar texto
+Place the built-in symbol	Posicionar o símbolo integrado
 Place the georeferenced point everything is measured from	Colocar o ponto georreferenciado a partir do qual tudo é medido
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Colocar o ponto georreferenciado da instalação na planta de situação; suas coordenadas vão para o painel Edifícios e cada ponto é medido a partir dele
+Place the imported symbol	Posicionar o símbolo importado
 Place with the mouse	Posicionar com o mouse
 Placed by hand	Posicionado manualmente
 Placed by hand; choosing a side places them anew.	Posicionados manualmente; escolher um lado os posiciona de novo.
@@ -3205,6 +3207,7 @@ The hours of use with the blinds as they are set	As horas de uso com as persiana
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	A iluminância externa que metade das horas de luz do dia de um ano atinge no local; 0: desconhecida, as salas exigem o fator de luz do dia de seu uso
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	A iluminância sob o céu aberto e nublado na qual as salas são mostradas com suas luminárias e a luz do dia juntas
 The import scheme comes from the standard {}: give it another name to store it as the project's own	O esquema de importação vem da norma {}: dê-lhe outro nome para salvá-lo como próprio do projeto
+The imported symbol of {} lacks connection points of its poles: {}	Faltam ao símbolo importado de {} pontos de conexão dos seus polos: {}
 The input reads its connection again, the output follows the program	A entrada volta a ler sua conexão, a saída segue o programa
 The installation file {} could not be read and switches nothing	O arquivo de instalação {} não pôde ser lido e não altera nada
 The installation file {} has a value of update_check OpenECraft does not know: {}	O arquivo de instalação {} tem um valor de update_check que o OpenECraft não conhece: {}

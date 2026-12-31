@@ -468,6 +468,10 @@ pub struct App {
     /// The symbols of a part put into the project to place it, while nothing is placed: the redo steps before them
     /// and the state of the history after them (`App::end_symbol_trial`).
     symbol_trial: Option<(openecraft_core::history::BatchMark, u64)>,
+    /// The question with which symbol a part is placed whose imported one lacks poles.
+    poles_question: Option<self::insert_center_ui::PolesQuestion>,
+    /// The part being placed with the built-in symbol as the answer to it: so are its next devices.
+    built_in_poles: Option<String>,
     /// Favorite and recently used plugin commands.
     plugin_cmds: crate::plugin_commands::PluginCommands,
     help: help_pane::HelpUi,
@@ -920,6 +924,8 @@ impl App {
             insert_center,
             insert_catalog: Default::default(),
             symbol_trial: None,
+            poles_question: None,
+            built_in_poles: None,
             plugin_cmds,
             help: Default::default(),
             dialogs: Default::default(),
