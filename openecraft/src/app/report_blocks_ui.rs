@@ -102,7 +102,7 @@ impl App {
         let ids: Vec<u64> = pages.iter().filter_map(|&i| self.session.prj.pages.get(i)).map(|p| p.id).collect();
         self.when_analysed(ctx, "", reports, move |app, ctx| {
             let pages: Vec<usize> = ids.iter().filter_map(|id| app.session.prj.pages.iter().position(|p| p.id == *id)).collect();
-            app.from_analysis(ctx, tr_fmt!("Exporting {}", io::short_name(&loaded.name)), move |prj, an| {
+            app.job_of_analysis(ctx, tr_fmt!("Exporting {}", io::short_name(&loaded.name)), move |prj, an| {
                 let out = report_blocks::output_to_file(prj, an, &pages, &loaded.text());
                 Done::ReportsOutput { name: loaded.name, out }
             });

@@ -1361,11 +1361,11 @@ impl App {
             return;
         }
         let (title, extension) = (title.to_string(), extension.to_string());
-        self.from_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new() });
+        self.job_of_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new() });
     }
 
     /// Runs `work` on another thread with the project and its analysis as they are now.
-    pub(super) fn from_analysis(&mut self, ctx: &egui::Context, label: String, work: impl FnOnce(&Project, &Analysis) -> Done + Send + 'static) {
+    pub(super) fn job_of_analysis(&mut self, ctx: &egui::Context, label: String, work: impl FnOnce(&Project, &Analysis) -> Done + Send + 'static) {
         self.session.analysis_now(&self.plugins);
         let (prj, an, lang) = (self.session.prj.clone(), self.session.analysis.copy(), openecraft_i18n::lang());
         self.jobs.push(Job::start(label, ctx, move || openecraft_i18n::with_lang(lang, || work(&prj, &an))));
@@ -1441,8 +1441,9 @@ impl App {
         }
     }
 
-    /// File name and content of an export, made at once; exporters that take a page get
+    /// For tests: file name and content of an export, made at once; exporters that take a page get
     /// the current one.
+    #[cfg(test)]
     pub(super) fn exporter_output(&mut self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) -> Result<(String, Vec<u8>), String> {
         self.plugins.may_export()?;
         if lang.is_none() {
