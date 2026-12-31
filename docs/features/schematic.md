@@ -298,7 +298,7 @@ to each representation type* makes a contact name only the first of several main
 functions of its device, and a main function only its first device box, instead of the
 list. A function placed outside the plot frame is named by its page alone (`/3`); the
 references at it still show page and column of the functions inside. *Cross
-references* in *Property placement* of a function and in the *Device* tab of a device
+references* in *Property placement* of a function and in the *Data* tab of a device
 switches the references: *Automatic* as drawn so far, *Never* none, *Always* also
 those that a function of the same device right beside it shows already; a function
 without a value of its own takes its device's (the properties

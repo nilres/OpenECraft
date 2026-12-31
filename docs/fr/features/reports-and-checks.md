@@ -138,7 +138,7 @@ parafoudre*), les phases, le dispositif différentiel qui le protège, le texte 
 fonction (*Réserve* lorsque rien n'est raccordé en aval ; sans texte, ce qu'il
 alimente : `Prise de courant: -XD1 – -XD5`), les salles de son circuit, les câbles qui
 quittent le tableau avec leur type et l'endroit où il est dessiné (un clic dans le
-volet *Rapports* y mène). Dans les propriétés de l'appareil (onglet *Appareil*), *Vue
+volet *Rapports* y mène). Dans les propriétés de l'appareil (onglet *Données*), *Vue
 d'ensemble des tableaux de distribution* ajoute avec *Afficher* tout autre appareil
 manœuvré dans un tableau (p. ex. une minuterie d'escalier) et en retire un avec
 *Masquer* ; avec *Automatique*, l'article décide : ses données techniques

@@ -141,7 +141,7 @@ Fehlerstrom-Schutzeinrichtung, den Funktionstext (*Reserve*, wenn dahinter nicht
 angeschlossen ist; ohne Funktionstext, was es speist: `Steckdose: -XD1 – -XD5`), die
 Räume seines Stromkreises, die Kabel, die den Verteiler verlassen, mit ihrem Typ und wo
 es gezeichnet ist (ein Klick im Bereich *Berichte* springt dorthin). In den
-Eigenschaften des Betriebsmittels (Reiter *Betriebsmittel*) nimmt *Verteilerübersicht*
+Eigenschaften des Betriebsmittels (Reiter *Daten*) nimmt *Verteilerübersicht*
 mit *Anzeigen* jedes andere im Verteiler bediente Betriebsmittel auf (z. B. einen
 Treppenlichtautomaten) und lässt mit *Ausblenden* eines weg; bei *Automatisch* entscheidet
 der Artikel: seine technischen Daten `Distribution board overview: Show` oder `Hide`,

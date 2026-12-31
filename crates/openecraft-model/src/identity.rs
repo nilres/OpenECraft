@@ -143,13 +143,17 @@ impl Project {
     /// levels of the structure identifiers get theirs too ([`Project::sync_structure_ids`]).
     pub fn sync_device_ids(&mut self) {
         self.sync_structure_ids();
-        let tags: BTreeSet<String> = self.device_tags().into_iter().map(String::from).collect();
-        // The id of a name whose structure row the file lacks stays (`verify` lists it): its values stay with it.
-        self.names.retain(|t, _| tags.contains(t) || !crate::model::names::lost_rows(t).is_empty());
-        for tag in tags {
-            if !self.names.contains_key(&tag) {
-                let id = self.new_id();
-                self.names.insert(tag, id);
+        // Both are in the order of the tags: a project that is current copies none of them.
+        let tags = self.device_tags();
+        if !tags.iter().copied().eq(self.names.keys().map(String::as_str)) {
+            let tags: BTreeSet<String> = tags.into_iter().map(String::from).collect();
+            // The id of a name whose structure row the file lacks stays (`verify` lists it): its values stay with it.
+            self.names.retain(|t, _| tags.contains(t) || !crate::model::names::lost_rows(t).is_empty());
+            for tag in tags {
+                if !self.names.contains_key(&tag) {
+                    let id = self.new_id();
+                    self.names.insert(tag, id);
+                }
             }
         }
         self.adopt_device_ids();
@@ -1145,8 +1149,8 @@ pub(crate) fn page_settled(pg: &crate::model::Page, names: &crate::model::name_t
     };
     let sym = |s: &crate::model::SymbolInst| {
         let cable_symbol = !s.tag.is_empty() && s.is_cable_symbol();
-        let id = if cable_symbol { 0 } else { names.get(s.tag.as_str()).copied().unwrap_or(0) };
-        s.device.0 == id && (id == 0 || names.tag_of(id) == Some(s.tag.as_str())) && cable(if cable_symbol { &s.tag } else { "" }, s.cable_ref)
+        let device = if cable_symbol { s.device.0 == 0 } else { bound(names, &s.tag, s.device) };
+        device && cable(if cable_symbol { &s.tag } else { "" }, s.cable_ref)
     };
     pg.symbols.iter().all(sym)
         && pg.wires.iter().all(|w| cable(&w.cable, w.cable_ref))
@@ -1162,12 +1166,15 @@ pub(crate) fn page_settled(pg: &crate::model::Page, names: &crate::model::name_t
         })
 }
 
+/// Whether `r` is bound as `text` says: to the device whose row has that name, or to none when there is no such device. A row
+/// with the name is the device of the tag ([`crate::model::name_table::NameTable`]), so the tags are searched for the unbound alone.
+fn bound(names: &crate::model::name_table::NameTable, text: &str, r: crate::model::device_ref::DeviceRef) -> bool {
+    if r.0 == 0 { names.get(text).is_none_or(|id| *id == 0) } else { names.tag_of(r.0) == Some(text) }
+}
+
 /// [`page_settled`] for the devices of an enclosure and its items.
 fn enclosure_settled(e: &crate::model::panel::Enclosure, names: &crate::model::name_table::NameTable) -> bool {
-    let device = |text: &str, r: crate::model::device_ref::DeviceRef| {
-        let id = names.get(text).copied().unwrap_or(0);
-        r.0 == id && (id == 0 || names.tag_of(id) == Some(text))
-    };
+    let device = |text: &str, r: crate::model::device_ref::DeviceRef| bound(names, text, r);
     device(&e.device_tag, e.device) && device(&e.owner_device, e.owner) && e.items.iter().all(|i| device(&i.tag, i.device) && device(&i.owner_device, i.owner))
 }
 

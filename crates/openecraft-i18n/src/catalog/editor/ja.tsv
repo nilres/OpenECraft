@@ -449,6 +449,7 @@ Changes of agents run without asking	エージェントの変更を確認なし�
 Changes since revision {}	リビジョン {} 以降の変更
 Changes the page order; the name stays	ページの順序を変更します。名前は変わりません
 Changes the tag of all functions of this device	このデバイスのすべての機能のタグを変更します
+Channels	チャンネル
 Chat with an AI model of your choice that reads the project and changes it with your approval	プロジェクトを読み取り、承認を得て変更する、選択した AI モデルとチャット
 Chats	チャット
 Check ({} errors)	チェック ({} 件のエラー)

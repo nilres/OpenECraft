@@ -121,7 +121,7 @@ the type (`B 16 A`, `40 A RCD 30 mA`, the *Surge protection type*), the phases, 
 residual current device protecting it, the function text (*Spare* when nothing is
 connected behind it; without one what it feeds: `Socket outlet: -XD1 – -XD5`), the rooms
 of its circuit, the cables leaving the board with their type and where it is drawn (a
-click in the *Reports* pane jumps there). In the device properties (tab *Device*)
+click in the *Reports* pane jumps there). In the device properties (tab *Data*)
 *Distribution board overview* shows any other device the user operates in a board
 (e.g. a staircase timer) with *Show* and leaves one out with *Hide*; with *Automatic*
 the part decides: its tech data `Distribution board overview: Show` or `Hide`, else its

@@ -339,7 +339,7 @@ appareil, et une fonction principale que sa première boîte d'appareil, au lieu
 liste. Une fonction placée hors du cadre de plan n'est nommée que par sa page (`/3`) ;
 les renvois qu'elle porte montrent toujours page et colonne des fonctions à
 l'intérieur. *Renvois* dans *Placement des propriétés* d'une fonction et dans l'onglet
-*Appareil* d'un appareil règle les renvois : *Automatique* comme dessiné jusqu'ici,
+*Données* d'un appareil règle les renvois : *Automatique* comme dessiné jusqu'ici,
 *Jamais* aucun, *Toujours* aussi ceux que montre déjà une fonction du même appareil
 juste à côté ; une fonction sans valeur propre prend celle de son appareil (les
 propriétés `function.xref_display` et `device.xref_display`, qui prennent aussi une
