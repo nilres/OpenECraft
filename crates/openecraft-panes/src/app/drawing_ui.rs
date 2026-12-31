@@ -448,7 +448,11 @@ pub fn valign_title(v: VAnchor) -> &'static str {
 /// alignment, wrapping, style, frame, hyperlink, layer and path function text. Gives the
 /// suggestion of the dictionaries chosen under the content, which `t` has taken.
 pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut TextItem) -> Option<translation::Suggestion> {
-    ui.label(RichText::new(if t.path_function { tr("Path function text") } else { tr("Text") }).strong());
+    let title = if t.rungs.is_some() { tr("Ladder rungs") } else if t.path_function { tr("Path function text") } else { tr("Text") };
+    ui.label(RichText::new(title).strong());
+    if let Some(rungs) = &mut t.rungs {
+        rung_rows(ui, rungs);
+    }
     let r = ui.add(egui::TextEdit::multiline(&mut t.text).desired_rows(3));
     let chosen = super::languages_ui::suggestion_popup(&r, prj, &t.text).map(|(text, chosen)| {
         t.text = text;
@@ -483,6 +487,23 @@ pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut Tex
     ui.checkbox(&mut t.path_function, tr("Path function text"))
         .on_hover_text(tr("Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)"));
     chosen
+}
+
+/// The numbers of a placed ladder and the distance between them.
+fn rung_rows(ui: &mut egui::Ui, r: &mut frame::Rungs) {
+    egui::Grid::new("rungs").num_columns(2).show(ui, |ui| {
+        ui.label(tr("First rung"));
+        ui.add(egui::DragValue::new(&mut r.first).range(0..=99_999).clamp_existing_to_range(false));
+        ui.end_row();
+        ui.label(tr("Number of rungs"));
+        ui.add(egui::DragValue::new(&mut r.count).range(1..=frame::Rungs::MOST).clamp_existing_to_range(false));
+        ui.end_row();
+        ui.label(tr("Distance between rungs (mm)"));
+        ui.add(egui::DragValue::new(&mut r.distance).range(1.0..=500.0).clamp_existing_to_range(false).speed(0.5));
+        ui.end_row();
+    });
+    ui.checkbox(&mut r.page_prefix, tr("After the page (page 20: 2001)"));
+    ui.weak(tr("{rung} in the text is the number of the rung."));
 }
 
 /// What the context menu of a device in the navigator asks for.

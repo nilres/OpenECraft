@@ -420,6 +420,7 @@ Counter switch NO	カウンタースイッチ a接点
 Country of origin	原産国
 Cover	表紙
 Cover and front matter	表紙と前付け
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	表紙 {} は組み込みのレイアウトを表示しています – {} ({} › {}、コマンド edit_cover_layout) でテキストと枠としてページに配置し、変更できます
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	表紙、目次、機能と取付場所付きの回路図ページ、デバイスリスト、部品表、端子図、ケーブル図
 Create projects	プロジェクトの作成
 Creation date	作成日

@@ -728,6 +728,7 @@ Coupling	Kupplung	Prolongateur	Acoplador
 Cover	Deckblatt	Page de garde	Portada
 Cover and front matter	Deckblatt und Vorspann	Page de garde et pages liminaires	Portada y páginas preliminares
 Cover sheet layout	Layout des Deckblatts	Mise en page de la page de garde	Diseño de la portada
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	Deckblatt {} zeichnet das eingebaute Layout – {} ({} › {}, Befehl edit_cover_layout) legt es als Texte und Rahmen zum Ändern auf die Seite	La page de garde {} dessine la mise en page intégrée – {} ({} › {}, commande edit_cover_layout) la place sur la page comme textes et cadre à modifier	La portada {} dibuja el diseño integrado – {} ({} › {}, comando edit_cover_layout) lo coloca en la página como textos y un recuadro para cambiar
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Deckblatt, Inhaltsverzeichnis, Schaltplanseiten mit Funktion und Ort, Betriebsmittelliste, Stückliste, Klemmen- und Kabelpläne	Page de garde, sommaire, pages de schéma avec fonction et emplacement, liste des appareils, nomenclature, plans de bornes et de câbles	Portada, índice, páginas de esquema con función y ubicación, lista de dispositivos, lista de materiales, diagramas de bornes y cables
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
 Creation date	Erstellungsdatum	Date de création	Fecha de creación

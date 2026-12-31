@@ -160,6 +160,16 @@ fn a_text_and_a_dimension_are_edited_without_the_window() {
 }
 
 #[test]
+fn the_rungs_of_a_ladder_are_edited_without_the_window() {
+    let mut kit = kit(|pg| pg.texts.push(TextItem { id: 880_001, text: "{rung}".into(), rungs: Some(Default::default()), ..Default::default() }));
+    let ctx = egui::Context::default();
+    click(&ctx, "After the page (page 20: 2001)", egui::Modifiers::NONE, &mut |ui| graphic(&mut kit, 880_001, ui));
+    let rungs = kit.session.prj.pages[1].texts.iter().find(|t| t.id == 880_001).unwrap().rungs;
+    assert_eq!(rungs, Some(frame::Rungs { page_prefix: false, ..Default::default() }));
+    kit.one_step();
+}
+
+#[test]
 fn a_shape_takes_a_line_type_without_the_window() {
     let mut kit = kit(|pg| pg.graphics_mut().shapes_mut().push(Shape { id: 880_003, kind: ShapeKind::Rect, b: p(30.0, 10.0), ..Default::default() }));
     let ctx = egui::Context::default();

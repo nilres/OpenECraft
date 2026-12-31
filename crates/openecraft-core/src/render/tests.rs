@@ -2199,6 +2199,24 @@ fn frame_strips_can_repeat_on_the_right_and_at_the_bottom() {
 }
 
 #[test]
+fn a_wide_row_strip_leaves_the_column_strip_as_it_is() {
+    let project = Project::default();
+    let one = crate::frame::PlotFrame { strip: 4.0, right_strip: true, ..Default::default() };
+    let own = crate::frame::PlotFrame { row_strip: Some(12.0), ..one.clone() };
+    let drawn = |f: &crate::frame::PlotFrame, text: &str| {
+        let mut d = Rec::default();
+        draw_plot_frame(&mut d, &project, 0, f);
+        d.texts.into_iter().filter(|t| t.1 == text).map(|t| (t.0, t.2)).collect::<Vec<_>>()
+    };
+    assert_eq!(drawn(&one, "B").iter().map(|t| t.0.x).collect::<Vec<_>>(), [12.0, 408.0]);
+    assert_eq!(drawn(&own, "B").iter().map(|t| t.0.x).collect::<Vec<_>>(), [16.0, 404.0]);
+    // Each strip has the letters its own size has room for.
+    assert_eq!((drawn(&one, "B")[0].1, drawn(&own, "B")[0].1), (2.0, 2.5));
+    let (one, own) = (drawn(&one, "3")[0], drawn(&own, "3")[0]);
+    assert_eq!((one.0.y, one.1), (own.0.y, own.1));
+}
+
+#[test]
 fn report_cells_wrap_at_words() {
     assert_eq!(wrap_cell("Socket outlet: -XD1, -XD2", 14, 3), ["Socket outlet:", "-XD1, -XD2"]);
     assert_eq!(wrap_cell("short", 14, 3), ["short"]);
@@ -3680,6 +3698,29 @@ fn a_contact_with_a_symbol_of_the_project_is_no_reserve_as_well() {
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:contact".into(), func: Func::Aux(ContactKind::No), pins: vec![Default::default(); 2], ..Default::default() });
     prj.pages[0].symbols[1].sym = "user:contact".into();
     assert_eq!(rows(&prj), expected);
+}
+
+#[test]
+fn a_ladder_is_drawn_at_every_rung_and_its_area_covers_them() {
+    let mut prj = Project::default();
+    prj.pages[0].name = "20".into();
+    let rungs = crate::frame::Rungs { first: 9, count: 3, ..Default::default() };
+    let t = TextItem { id: 7, pos: p(40., 60.), text: text::RUNG.into(), rungs: Some(rungs), ..Default::default() };
+    let drawn = |prj: &Project, t: &TextItem| {
+        let mut d = Rec::default();
+        draw_text_item(&mut d, prj, 0, t, Ink::Text);
+        d.texts.into_iter().map(|t| (t.0, t.1)).collect::<Vec<_>>()
+    };
+    assert_eq!(drawn(&prj, &t), [(p(40., 60.), "2009".to_string()), (p(40., 80.), "2010".to_string()), (p(40., 100.), "2011".to_string())]);
+    let area = text_bounds(&prj, 0, &t);
+    assert!(area.contains(p(41., 60.)) && area.contains(p(41., 100.)) && !area.contains(p(41., 105.)), "{area:?}");
+    // The number in a text, and after one that has no place for it.
+    let shown = |text: &str| drawn(&prj, &TextItem { text: text.into(), ..t.clone() })[0].1.clone();
+    assert_eq!((shown("<{rung}>"), shown("R")), ("<2009>".to_string(), "R2009".to_string()));
+    // Exports draw it as the screen does.
+    prj.pages[0].texts.push(t);
+    let svg = crate::svg::page_svg_with(&prj, &Analysis::build(&prj), 0);
+    assert!(["2009", "2010", "2011"].iter().all(|n| svg.contains(n)) && !svg.contains("{rung}"));
 }
 
 #[test]

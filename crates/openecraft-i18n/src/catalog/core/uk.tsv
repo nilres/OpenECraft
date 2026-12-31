@@ -445,6 +445,7 @@ Counter switch NO	Лічильний вимикач, замикальний
 Country of origin	Країна походження
 Cover	Титульний аркуш
 Cover and front matter	Титульний аркуш і вступна частина
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	Титульний аркуш {} показує вбудований макет – {} ({} › {}, команда edit_cover_layout) розміщує його на сторінці як тексти й рамку для змінення
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульний аркуш, зміст, сторінки схем із функцією та місцем, перелік пристроїв, специфікація, схеми клем і кабелів
 Create projects	Створювати проєкти
 Creation date	Дата створення

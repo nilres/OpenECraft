@@ -435,7 +435,8 @@ pub fn unmark_as_placed(prj: &mut Project, key: &str) {
         let mut of_key = s.props.iter().filter(|pp| pp.key == key);
         of_key.all(|pp| left.iter().position(|e| is_as_placed(e, r, pp)).map(|i| left.swap_remove(i)).is_some()) && left.is_empty()
     };
-    let uses = |pg: &Page| pg.is_editable() && pg.symbols.iter().any(as_placed);
+    let editable = prj.editable_pages();
+    let uses = |pg: &Page| editable.contains(&pg.id) && pg.symbols.iter().any(as_placed);
     for s in prj.whole_pages_mut_if(uses).flat_map(|pg| pg.symbols.iter_mut()) {
         if as_placed(s) {
             s.props.iter_mut().filter(|pp| marked(pp)).for_each(|pp| pp.local = false);
@@ -660,8 +661,9 @@ pub fn reapply(prj: &mut Project, r: &str) -> usize {
     let id = scheme_id(prj, &scheme);
     // By any ID a standard gives the scheme of this name; the reference stays as it is, an old one by name gets the ID.
     let ids: std::collections::HashSet<String> = names_by_id(prj).into_iter().filter(|(_, name)| *name == scheme.name).map(|(id, _)| id).collect();
+    let editable = prj.editable_pages();
     let mut n = 0;
-    for pg in prj.pages.iter_mut().filter(|pg| pg.is_editable()) {
+    for pg in prj.pages.iter_mut().filter(|pg| editable.contains(&pg.id)) {
         for s in pg.symbols.iter_mut().filter(|s| ids.contains(&s.scheme) || refers(&s.scheme, &scheme, &id)) {
             let held = if ids.contains(&s.scheme) { s.scheme.clone() } else { id.clone() };
             place_again(&symbols, s, &scheme, &held);
@@ -682,7 +684,7 @@ pub fn placed_otherwise(prj: &Project) -> std::collections::BTreeMap<String, usi
     }
     let mut schemes = std::collections::HashMap::<&str, Option<&Scheme>>::new();
     let like = |e: &PlacedProp, pp: &PlacedProp| e.key == pp.key && PlacedProp { offset: pp.offset, local: false, ..e.clone() } == *pp;
-    for s in prj.pages.iter().filter(|pg| pg.is_editable()).flat_map(|pg| &pg.symbols).filter(|s| !s.scheme.is_empty()) {
+    for s in prj.pages.iter().filter(|pg| prj.page_editable(pg)).flat_map(|pg| &pg.symbols).filter(|s| !s.scheme.is_empty()) {
         let Some(scheme) = *schemes.entry(&s.scheme).or_insert_with(|| scheme(prj, &s.scheme).filter(|x| !x.builtin)) else { continue };
         if s.props.iter().any(|pp| !pp.local && !scheme.entries.iter().any(|e| like(e, pp))) {
             *out.entry(scheme.name.clone()).or_default() += 1;
@@ -696,8 +698,9 @@ pub fn apply_to(prj: &mut Project, r: &str, ids: &[u64]) -> Result<usize, String
     let symbols = prj.symbol_table();
     let scheme = scheme(prj, r).cloned().ok_or_else(|| tr_fmt!("Unknown scheme: {}", r))?;
     let id = scheme_id(prj, &scheme);
+    let editable = prj.editable_pages();
     let mut n = 0;
-    for pg in prj.pages.iter_mut().filter(|pg| pg.is_editable() && pg.symbols.iter().any(|s| ids.contains(&s.id))) {
+    for pg in prj.pages.iter_mut().filter(|pg| editable.contains(&pg.id) && pg.symbols.iter().any(|s| ids.contains(&s.id))) {
         for s in pg.symbols.iter_mut().filter(|s| ids.contains(&s.id)) {
             apply_scheme(&symbols, s, &scheme, &id);
             n += 1;

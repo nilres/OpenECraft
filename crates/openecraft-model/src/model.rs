@@ -198,6 +198,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
+/// A free text can number the rungs of a ladder ([`TextItem::rungs`], #2766), left out when it does not.
 /// The enclosures can have dimensions on their faces ([`panel::Enclosure::face_dimensions`]) and the layout units it is shown
 /// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
@@ -1654,8 +1655,8 @@ impl Page {
         crate::properties::own(prj, self.id, &self.values, key)
     }
 
-    /// Its content can be changed: a schematic, overview or graphics page that is
-    /// not released. Report, cover and mounting pages are generated.
+    /// A schematic, overview or graphics page that is not released. A cover sheet with a layout of
+    /// its own can be changed too, which only the project tells: ask [`Project::page_editable`].
     pub fn is_editable(&self) -> bool {
         self.kind.is_drawing() && !self.locked
     }
@@ -1692,9 +1693,9 @@ impl Page {
 
     /// The grid size the page keeps, as shown and snapped to; none when the user's applies. A size
     /// that is none of [`Page::GRIDS`] (set in memory, NaN) or on a page that is no drawing gives
-    /// none; files are read and written through `grid_size` and `no_grid_size`.
+    /// none (a cover sheet can have a layout of its own); files are read and written through `grid_size` and `no_grid_size`.
     pub fn own_grid(&self) -> Option<f32> {
-        Some(self.grid).filter(|g| self.kind.is_drawing() && Page::GRIDS.contains(g))
+        Some(self.grid).filter(|g| (self.kind.is_drawing() || self.kind == PageKind::Cover) && Page::GRIDS.contains(g))
     }
 
     /// Sets the type of the page; one that is no drawing keeps no grid size, which nothing could
@@ -3430,6 +3431,10 @@ pub struct TextItem {
     /// Which languages of the project the text shows.
     #[serde(skip_serializing_if = "is_zero")]
     pub languages: PropLanguages,
+    /// The text numbers the rungs of a ladder: it is drawn at each of them, `{rung}` in it is the
+    /// number.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rungs: Option<frame::Rungs>,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -3457,6 +3462,7 @@ impl Default for TextItem {
             link: String::new(),
             path_function: false,
             languages: PropLanguages::Source,
+            rungs: None,
             extra: Default::default(),
         }
     }

@@ -635,6 +635,7 @@ Direction of the stem: left, right, up or down (default: from the wires there)	R
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Katselusuunta asteina, myötäpäivään pohjapiirroksessa: 0 katsoo x:n suuntaan
 Direction the connection leads away: up, right, down or left (default: away from the edge of the box it is on)	Suunta, johon liitäntä lähtee: up, right, down tai left (oletus: poispäin laatikon reunasta, jolla se on)
 Distance between power and signal or fluid in mm	Tehon ja signaalin tai fluidin välinen etäisyys millimetreinä
+Distance between two rungs in mm (1 to 500, default 20)	Kahden askelman väli millimetreinä (1–500, oletus 20)
 Distance from devices, rails and busbars in mm	Etäisyys laitteista, kiskoista ja kokoojakiskoista millimetreinä
 Distance from rail top to device rear in mm	Etäisyys asennuskiskon yläreunasta laitteen takaosaan millimetreinä
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Riviväli tasakatolla tai maa-asennuksessa mm (0: varjoton talvella)
@@ -935,6 +936,7 @@ Height in mm; the image keeps its aspect ratio inside	Korkeus millimetreinä; ku
 Height in mm; the logo keeps its aspect ratio inside	Korkeus millimetreinä; logo säilyttää sen sisällä kuvasuhteensa
 Height of its floor above the ground level of the building in mm	Sen lattian korkeus rakennuksen maanpinnan tasosta millimetreinä
 Height of its lower edge above the floor in mm (0: it stands on the floor)	Sen alareunan korkeus lattiasta mm:nä (0: se seisoo lattialla)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	Sarakenauhan korkeus millimetreinä (2–20), myös rivinauhan leveys, jos row_strip puuttuu
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	Silmien korkeus lattiasta mm:nä: 1200 istuen (oletus), 1700 seisten
 Height of the revision markers in mm (1.5 to 20); 0: the default of 3.8 mm	Revisiomerkkien korkeus millimetreinä (1,5–20); 0: oletus 3,8 mm
 Height of the rod above the covering, mm (default 1500)	Tangon korkeus katteen yläpuolella, mm (oletus 1500)
@@ -1174,6 +1176,7 @@ Known length of the cable in m (taken instead of the 3D route)	Kaapelin tunnettu
 Label shown when the value is asked for	Merkintä, joka näytetään arvoa kysyttäessä
 Label shown with the value	Merkintä, joka näytetään arvon kanssa
 Label: terminal number, PLC address or potential name; for a terminal 3@2 is number 3 on level 2, set on the symbol	Merkintä: riviliitinnumero, PLC-osoite tai potentiaalin nimi; riviliittimelle 3@2 tarkoittaa numeroa 3 tasolla 2 symboliin asetettuna
+Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Tikapuu: montako askelmaa teksti numeroi paikastaan alaspäin (1–999), {rung} tekstissä on numero; ristiviittaukset nimeävät sen oikealla puolella olevat symbolit askelman mukaan; 0: tavallinen teksti
 Landscape (true) or portrait (false)	Vaakasuunta (true) tai pystysuunta (false)
 Language code of description and note (default: the text of every language without its own)	Kuvauksen ja huomautuksen kielikoodi (oletus: teksti jokaiselle kielelle ilman omaa)
 Language of the project texts and reports (a project language, default the source language)	Projektin tekstien ja raporttien kieli (projektin kieli, oletus lähdekieli)
@@ -2899,11 +2902,11 @@ The number of copies must be between 1 and 100	Kopioiden määrän on oltava vä
 The number of cores must be from 1 to 60	Johdinten määrän on oltava 1–60
 The number of points must be between 1 and 200	Pisteiden lukumäärän on oltava välillä 1–200
 The number of the first rung of a page: 0 or 1	Sivun ensimmäisen askelman numero: 0 tai 1
+The number of the first rung of the ladder (default 1)	Tikapuun ensimmäisen askelman numero (oletus 1)
 The numbering scheme of the revision index {} is the one the project uses: after this change no standard of the project would have it	Revisioindeksin numerointimalli {} on projektin käytössä: tämän muutoksen jälkeen sitä ei olisi missään projektin standardissa
 The open project holds no working section named {} for a branch; on a branch, switch back to the project first	Avoimessa projektissa ei ole työosiota nimeltä {} haaralle; jos olet haarassa, vaihda ensin takaisin projektiin
 The operation {} changes {}, which it does not declare	Toiminto {} muuttaa kohdetta {}, mitä se ei ilmoita
 The ordered standards of the project that library items are looked up in, first match down to General	Projektin järjestetyt standardit, joista kirjaston kohteita haetaan, ensimmäisestä osumasta Generaliin asti
-The page is released	Sivu on vapautettu
 The pages to copy (names separated by commas)	Kopioitavat sivut (nimet pilkuin erotettuina)
 The pages to move (names separated by commas)	Siirrettävät sivut (nimet pilkuilla erotettuina)
 The part does not work without it: it is added when the part is placed or selected (default: as it is, off for a new one)	Osa ei toimi ilman sitä: se lisätään, kun osa sijoitetaan tai valitaan (oletus: nykyinen tila, uudella pois päältä)
@@ -3019,6 +3022,7 @@ The stretch to the point runs straight at any angle, not in right angles	Osuus p
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbolia {} käyttävät sivut {}: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symboli {} standardissa {} tulee ohjelman mukana: kopioi se projektiin (copy_symbol_to_project), muuta kopiota ja kopioi se standardiin arvolla as = {}
 The temperatures must rise from t_min over t_mean to t_max	Lämpötilojen on noustava arvosta t_min arvon t_mean kautta arvoon t_max
+The text has no ladder rungs: give rungs	Tekstissä ei ole tikapuun askelmia: anna rungs
 The text height must be at least 0.5 mm	Tekstin korkeuden on oltava vähintään 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Näkymän kuhunkin syötteeseen kirjoitettu teksti syötteen nimen mukaan, esim. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	Liikkeen ajan on oltava välillä 0,01–3600 s
@@ -3301,6 +3305,7 @@ Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; de
 Width of the path in mm (default 50)	Polun leveys millimetreinä (oletus 50)
 Width of the pipe run in mm (default 100)	Putkireitin leveys millimetreinä (oletus 100)
 Width of the route in mm, 500 to 2000 (default 1000)	Reitin leveys mm:nä, 500–2000 (oletus 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Rivinauhan leveys millimetreinä (2–20); null tai sama kuin strip: kuten sarakenauha
 Width of the text box in mm, the text wraps at it (0: as wide as the text)	Tekstikehyksen leveys millimetreinä, teksti rivittyy sen mukaan (0: tekstin levyinen)
 Width, depth and height of a room are at least {} mm	Tilan leveys, syvyys ja korkeus ovat vähintään {} mm
 Width, height and depth of an enclosure are at least {} mm	Kotelon leveys, korkeus ja syvyys ovat vähintään {} mm

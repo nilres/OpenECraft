@@ -1630,7 +1630,7 @@ impl Editor {
     /// The grips of the single selected item that can be dragged: none for several
     /// selected items or on a page that cannot be changed.
     fn selected_grips(&self, prj: &Project, page_i: usize) -> (u64, Vec<(Grip, P)>) {
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
         match (self.tool == Tool::Select && editable && self.selection.len() == 1).then(|| *self.selection.iter().next().unwrap()) {
             Some(id) => (id, grips::grips(prj, page_i, id)),
             None => (0, Vec::new()),
@@ -1647,7 +1647,7 @@ impl Editor {
     /// The turning handle of the single selected item that can be turned (screen): the
     /// point it grows from on the item, the handle, and the middle it turns about.
     fn turn_handle(&self, prj: &Project, page_i: usize, rect: Rect) -> Option<(Pos2, Pos2, P)> {
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
         if self.tool != Tool::Select || !editable || self.selection.len() != 1 {
             return None;
         }
@@ -2132,7 +2132,7 @@ impl Editor {
         let pointer_tools = !navigating || !matches!(self.drag, Drag::None);
 
         let locked = prj.pages[page_i].locked;
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
         if !editable && matches!(self.drag, Drag::Row { .. }) {
             self.drag = Drag::None;
         }
@@ -2629,12 +2629,15 @@ impl Editor {
             painter.rect_stroke(sr, 0., Stroke::new(1., if label.conflict { pal.error } else { pal.ghost }), egui::StrokeKind::Outside);
         }
         if !editable {
+            let cover = prj.built_in_cover_hint(&prj.pages[page_i]).filter(|_| !self.read_only);
             let msg = if locked {
                 tr("Released page – unlock it in Project data › Revisions to change it")
             } else if self.read_only && !self.read_only_reason.is_empty() {
                 self.read_only_reason.as_str()
             } else if matches!(prj.pages[page_i].kind, PageKind::InstallationPlan(_)) && !self.read_only {
                 tr("Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties")
+            } else if let Some(hint) = &cover {
+                hint
             } else {
                 tr("Generated page – edit via page properties")
             };
@@ -2649,8 +2652,8 @@ impl Editor {
         // Status line
         self.status = match world {
             Some(w) => {
-                let mut s = match self.frame.rung(&prj.pages[page_i].name, w) {
-                    Some(rung) => tr_fmt!("Rung {}", rung),
+                let mut s = match openecraft_core::frame::rung_at(prj, &self.frame, page_i, &prj.pages[page_i].name, w) {
+                    Some((rung, _)) => tr_fmt!("Rung {}", rung),
                     None => tr_fmt!("Column {}  Row {}", self.frame.column_label(self.frame.column_index(w), openecraft_core::frame::column_offset(prj, page_i, self.frame.column_numbering)), self.frame.row_of(w)),
                 };
                 if let Some(id) = pointer_hit {
@@ -2950,7 +2953,7 @@ impl Editor {
     }
 
     fn keyboard(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, page_i: usize, out: &mut CanvasOutput) {
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
         // The arrow keys step by the increment (the grid size unless one is chosen).
         let g = self.coords.increment(self.grid);
         let sc = &self.shortcuts;
@@ -3140,7 +3143,7 @@ impl Editor {
         }
         self.key_cursor.at = Some((page, at));
         if enter {
-            let editable = prj.pages[page_i].is_editable() && !self.read_only;
+            let editable = prj.page_editable(&prj.pages[page_i]) && !self.read_only;
             let ends = editable && !self.coords.picking_base && matches!(self.tool, Tool::Wire | Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region | Tool::DeviceBoxOutline);
             if ends && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
                 self.finish_shape(prj, page_i, out);

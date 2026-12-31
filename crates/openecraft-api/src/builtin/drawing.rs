@@ -538,6 +538,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("link", Kind::Str, tr_const!("Hyperlink (URL)")),
             optional("path_function", Kind::Bool, tr_const!("Path function text: function text of the functions in its column that have none")),
             optional("languages", Kind::Str, crate::builtin::languages::TEXT_LANGUAGES),
+            optional("rungs", Kind::Int, tr_const!("Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text")),
+            optional("rung_distance", Kind::Num, tr_const!("Distance between two rungs in mm (1 to 500, default 20)")),
+            optional("first_rung", Kind::Int, tr_const!("The number of the first rung of the ladder (default 1)")),
+            optional("rungs_after_page", Kind::Bool, tr_const!("The rung numbers start with the page name (page 20: 2001)")),
         ],
         run: |c, a| c.edit(|p| add_text(p, a)),
     },
@@ -564,6 +568,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("link", Kind::Str, tr_const!("Hyperlink (URL)")),
             optional("path_function", Kind::Bool, tr_const!("Path function text: function text of the functions in its column that have none")),
             optional("languages", Kind::Str, crate::builtin::languages::TEXT_LANGUAGES),
+            optional("rungs", Kind::Int, tr_const!("Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text")),
+            optional("rung_distance", Kind::Num, tr_const!("Distance between two rungs in mm (1 to 500, default 20)")),
+            optional("first_rung", Kind::Int, tr_const!("The number of the first rung of the ladder (default 1)")),
+            optional("rungs_after_page", Kind::Bool, tr_const!("The rung numbers start with the page name (page 20: 2001)")),
         ],
         run: |c, a| c.edit(|p| update_text(p, a)),
     },
@@ -1616,8 +1624,8 @@ fn place_symbol_at(prj: &mut Project, a: &Args, pos: P) -> Result<Value, String>
 fn placed(prj: &Project, a: &Args) -> Result<(usize, u64), String> {
     let id = placed_id(prj, a)?;
     let (page, ..) = placement_ops::drawn(prj, id)?;
-    if !prj.pages[page].kind.is_drawing() {
-        return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
+    if !prj.drawn_by_hand(&prj.pages[page]) {
+        return Err(generated(prj, page));
     }
     Ok((page, id))
 }
@@ -1860,8 +1868,8 @@ pub(super) fn given_values(a: &Args, param: &str) -> Result<std::collections::BT
 fn set_symbol_inputs(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = placed_id(prj, a)?;
     let page = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.id == id)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
-    if !prj.pages[page].kind.is_drawing() {
-        return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
+    if !prj.drawn_by_hand(&prj.pages[page]) {
+        return Err(generated(prj, page));
     }
     placement_ops::released(prj, [page])?;
     let values: std::collections::BTreeMap<String, Option<String>> = given_values(a, "values")?;
@@ -2099,7 +2107,7 @@ fn set_macro_representation(prj: &Project, a: &Args) -> Result<Value, String> {
     match kind.as_str() {
         macros::MULTI_LINE | macros::SINGLE_LINE => {
             let i = page()?;
-            if !prj.pages[i].kind.is_drawing() {
+            if !prj.drawn_by_hand(&prj.pages[i]) {
                 return Err(tr_fmt!("Page {} is no drawing", prj.pages[i].name));
             }
             let captured = macros::capture(prj, i, (!ids.is_empty()).then_some(&ids), &m.name)?;
@@ -2139,8 +2147,8 @@ fn set_macro_values(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("macro_box").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
     let found = prj.pages.iter().position(|pg| pg.macro_boxes.iter().any(|b| b.id == id));
     let page = found.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
-    if !prj.pages[page].is_editable() {
-        return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
+    if !prj.drawn_by_hand(&prj.pages[page]) {
+        return Err(generated(prj, page));
     }
     placement_ops::released(prj, [page])?;
     let done = macro_boxes::set_values(prj, page, id, &given_values(a, "values")?)?;
@@ -2268,9 +2276,6 @@ fn define_macro(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn define_macro_box(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = editable(prj, a.req("page"))?;
-    if !prj.pages[i].kind.is_drawing() {
-        return Err(tr_fmt!("Page {} is no drawing", prj.pages[i].name));
-    }
     let name = a.req("name").trim();
     if name.is_empty() {
         return Err(tr("The macro needs a name").into());
@@ -2861,6 +2866,25 @@ fn text_style_args(t: &mut TextItem, a: &Args) -> Result<(), String> {
             l => l,
         };
     }
+    rung_args(t, a)
+}
+
+/// Takes the parameters of a ladder of `add_text` / `update_text` that are given.
+fn rung_args(t: &mut TextItem, a: &Args) -> Result<(), String> {
+    match int_in(a, "rungs", 0, frame::Rungs::MOST.into())? {
+        Some(0) => t.rungs = None,
+        Some(count) => t.rungs = Some(frame::Rungs { count: count as u32, ..t.rungs.unwrap_or_default() }),
+        None => {}
+    }
+    let (distance, first) = (num_in(a, "rung_distance", 1.0, 500.0)?, int_in(a, "first_rung", 0, 99_999)?);
+    let after = a.value("rungs_after_page").and_then(Value::as_bool);
+    if distance.is_none() && first.is_none() && after.is_none() {
+        return Ok(());
+    }
+    let r = t.rungs.as_mut().ok_or_else(|| tr("The text has no ladder rungs: give rungs").to_string())?;
+    r.distance = distance.unwrap_or(r.distance);
+    r.first = first.map_or(r.first, |n| n as u32);
+    r.page_prefix = after.unwrap_or(r.page_prefix);
     Ok(())
 }
 
@@ -2882,7 +2906,8 @@ fn text_json(t: &TextItem) -> Value {
     json!({
         "id": t.id, "x": t.pos.x, "y": t.pos.y, "text": t.text, "size": t.size, "angle": t.angle, "align": align, "valign": valign,
         "width": t.width, "width_factor": t.factor(), "bold": t.bold, "italic": t.italic, "underline": t.underline, "frame": t.frame, "background": t.background,
-        "link": t.link, "path_function": t.path_function, "languages": crate::builtin::languages::text_languages_name(&t.languages)
+        "link": t.link, "path_function": t.path_function, "languages": crate::builtin::languages::text_languages_name(&t.languages),
+        "rungs": t.rungs.map(|r| json!({ "count": r.count(), "distance": r.distance, "first_rung": r.first, "rungs_after_page": r.page_prefix }))
     })
 }
 

@@ -92,6 +92,7 @@ Centre point	Merkez
 Centred	Ortalanmış
 Certificates	Sertifikalar
 Change	Değişiklik
+Changed	Değiştirildi
 Changing the data or the results afterwards takes the signature away.	Verileri veya sonuçları sonradan değiştirmek imzayı kaldırır.
 Channel	Kanal
 Characteristic	Karakteristik
@@ -230,6 +231,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP numarası
 Earth electrode resistance RA (Ω)	Topraklama elektrodu direnci RA (Ω)
 Edit	Düzen
+Edit cover sheet layout	Kapak sayfası düzenini düzenle
 Editor	Düzenleyici
 Electrical engineering	Elektrik mühendisliği
 Electrical separation	Elektriksel ayırma
@@ -277,6 +279,7 @@ Fluid device	Akışkan cihazı
 Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
 Format	Format
+Forms and frames	Formlar ve çerçeveler
 Frame	Çerçeve
 Frequency	Frekans
 Frequency converter	Frekans konvertörü
@@ -575,6 +578,7 @@ Operating pressure	Çalışma basıncı
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
 Orientation	Yön
+Origin	Köken
 Other	Diğer
 Other aspect	Diğer yön
 Outer diameter	Dış çap
@@ -995,6 +999,7 @@ Update	Güncelle
 Upload	Karşıya yükle
 Uploading {}…	{} karşıya yükleniyor…
 Use	Kullanım
+Used	Kullanılan
 User	Kullanıcı
 User name	Kullanıcı adı
 Users	Kullanıcılar

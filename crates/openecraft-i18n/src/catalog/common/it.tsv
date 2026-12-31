@@ -92,6 +92,7 @@ Centre point	Centro
 Centred	Centrato
 Certificates	Certificati
 Change	Modifica
+Changed	Modificato
 Changing the data or the results afterwards takes the signature away.	Modificare in seguito i dati o i risultati toglie la firma.
 Channel	Canale
 Characteristic	Caratteristica
@@ -230,6 +231,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Numero ERP
 Earth electrode resistance RA (Ω)	Resistenza del dispersore RA (Ω)
 Edit	Modifica
+Edit cover sheet layout	Modifica layout della copertina
 Editor	Editor
 Electrical engineering	Elettrotecnica
 Electrical separation	Separazione elettrica
@@ -277,6 +279,7 @@ Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
 Format	Formato
+Forms and frames	Moduli e cornici
 Frame	Cornice
 Frequency	Frequenza
 Frequency converter	Convertitore di frequenza
@@ -575,6 +578,7 @@ Operating pressure	Pressione di esercizio
 Option {}: {} is not one of its choices	Opzione {}: {} non è una delle sue scelte
 Order number	Codice d'ordine
 Orientation	Orientamento
+Origin	Origine
 Other	Altro
 Other aspect	Altro aspetto
 Outer diameter	Diametro esterno
@@ -995,6 +999,7 @@ Update	Aggiorna
 Upload	Carica
 Uploading {}…	Caricamento di {}…
 Use	Uso
+Used	Utilizzato
 User	Utente
 User name	Nome utente
 Users	Utenti
