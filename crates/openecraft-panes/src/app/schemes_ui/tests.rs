@@ -10,7 +10,7 @@ fn kit() -> (Session, Plugins, SchemesUi, egui::Context) {
 #[test]
 fn a_scheme_is_chosen_changed_applied_and_deleted_in_the_one_editor() {
     let (mut session, plugins, mut st, ctx) = kit();
-    let mut draw = |st: &mut SchemesUi, session: &mut Session, click_on: Option<&str>| match click_on {
+    let draw = |st: &mut SchemesUi, session: &mut Session, click_on: Option<&str>| match click_on {
         Some(text) => click(&ctx, text, egui::Modifiers::NONE, &mut |ui| schemes_pane(session, &plugins, st, ui)),
         None => frame(&ctx, Vec::new(), &mut |ui| schemes_pane(session, &plugins, st, ui)).0,
     };
