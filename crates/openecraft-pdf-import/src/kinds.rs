@@ -5,7 +5,8 @@
 //! on others, and a section of the bookmarks holds sheets of one kind. Lines at the same place on half of the pages belong to the form.
 
 use crate::page::{Document, Page};
-use crate::symbols::Drawing;
+use crate::symbols::{Drawing, Group};
+use crate::terminals::is_circle;
 use crate::wires::{Doubt, NodeKind, Wiring};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
@@ -19,6 +20,8 @@ const TABLES: usize = 20;
 /// voltages for each page. A page with fewer texts than this has its letters drawn as lines and says nothing about it.
 const NAMES: usize = 3;
 const TEXTS: usize = 10;
+/// Names may be drawn as lines: then several coils or terminals on pages of the section do as well.
+const DEVICES: usize = 2;
 /// Pages of a section with crossings: their least number and share.
 const SECTION: usize = 2;
 const SECTION_SHARE: f64 = 0.15;
@@ -27,6 +30,8 @@ const FORM_SHARE: f64 = 0.5;
 const FORM_LEAST: usize = 5;
 const SAME_SHEET: f64 = 5.0;
 const DEPTH: usize = 8;
+/// The connections of a terminal within a conductor are in one line.
+const IN_LINE: f64 = 0.1;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
@@ -126,6 +131,8 @@ struct Signs {
     references: usize,
     /// The names of devices and voltages; none when there are too few texts to tell.
     names: Option<usize>,
+    /// Coils by the names of their connections, and terminals within a conductor.
+    devices: usize,
 }
 
 /// `-K1`, `Q101`, `24VDC`.
@@ -137,6 +144,12 @@ fn is_name(s: &str) -> bool {
     device || unit.len() < s.len() && matches!(unit.trim_start(), "V" | "VAC" | "VDC" | "V AC" | "V DC")
 }
 
+fn devices(page: &Page, d: &Drawing) -> usize {
+    let count = |name: &str| page.texts.iter().filter(|t| t.text.trim() == name).count();
+    let within = |g: &&Group| matches!(&g.pins[..], [a, b] if a.wire.is_some() && b.wire.is_some() && (0..2).any(|k| (a.at[k] - b.at[k]).abs() < IN_LINE));
+    count("A1").min(count("A2")) + d.groups.iter().filter(within).filter(|g| is_circle(page, g)).count()
+}
+
 impl Signs {
     fn of(page: &Page, d: &Drawing, form: &HashSet<usize>) -> Signs {
         let w = &d.wiring;
@@ -144,6 +157,7 @@ impl Signs {
         let names: HashSet<&str> = page.texts.iter().map(|t| t.text.trim()).filter(|t| is_name(t)).collect();
         Signs {
             names: (page.texts.len() >= TEXTS).then_some(names.len()),
+            devices: devices(page, d),
             wires: (0..w.nets.len()).filter(|n| real(*n)).map(|n| w.nets[n].wires.len()).sum(),
             crossings: w.crossings.iter().filter(|c| c.1.iter().all(|k| real(w.net_of[*k]))).count(),
             dots: w.nodes.iter().filter(|n| n.kind == NodeKind::Dot).count(),
@@ -157,8 +171,11 @@ impl Signs {
     }
 }
 
-/// Pages of a section name devices, as far as they have texts.
+/// Pages of a section name devices, as far as they have texts, or show them.
 fn named(all: &[Signs]) -> bool {
+    if all.iter().filter(|s| s.wires > 0 && s.devices >= DEVICES).count() >= SECTION {
+        return true;
+    }
     let names: Vec<usize> = all.iter().filter(|s| s.wires > 0).filter_map(|s| s.names).collect();
     names.iter().sum::<usize>() >= NAMES * names.len()
 }

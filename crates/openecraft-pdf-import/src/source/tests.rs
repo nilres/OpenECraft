@@ -258,6 +258,18 @@ fn crossing_lines_without_names_of_devices_are_no_circuit() {
 }
 
 #[test]
+fn coils_show_a_circuit_whose_names_are_drawn_as_lines() {
+    let nameless = |keep: bool| {
+        let tags = [("(-F1)", "(12)"), ("(-F2)", "(13)"), ("(-F3)", "(14)"), ("(-K1)", "(21)"), ("(-K2)", "(22)"), ("(-H1)", "(35.5)"), ("(A1)", "(7)"), ("(A2)", "(8)")];
+        Sheet(tags[..if keep { 6 } else { 8 }].iter().fold(circuit().0, |s, (from, to)| s.replace(from, to)))
+    };
+    let wired = |sheets: &[Sheet]| read(&file(sheets, None), "").unwrap().pages.iter().filter(|p| !p.wires.is_empty()).count();
+    assert_eq!(wired(&[nameless(true), nameless(true), nameless(false)]), 3);
+    // One sheet alone may have such texts by chance.
+    assert_eq!(wired(&[nameless(true), nameless(false), nameless(false)]), 0);
+}
+
+#[test]
 fn a_page_without_a_circuit_is_a_drawing() {
     let mut s = Sheet::default();
     for k in 0..8 {
