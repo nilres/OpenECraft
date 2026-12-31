@@ -2177,6 +2177,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Structuuraanduiding {} is niet gedefinieerd in het structuurbeheer
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Structuuraanduiding {} mag geen spaties en geen van de tekens = + - & # / : bevatten
 Structure identifier {} must not contain the reserved character {}	Structuuraanduiding {} mag het gereserveerde teken {} niet bevatten
+Structure identifier {} must not have an empty level	Structuuraanduiding {} mag geen leeg niveau hebben
 Structure identifiers	Structuuraanduidingen
 Structure overview	Structuuroverzicht
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop

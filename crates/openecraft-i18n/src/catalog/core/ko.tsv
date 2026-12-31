@@ -2080,6 +2080,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	구조 식별자 {}이(가) 구조 관리에 정의되어 있지 않습니다
 Structure identifier {} must not contain blanks or the signs = + - & # / :	구조 식별자 {}에는 공백이나 기호 = + - & # / :를 사용할 수 없습니다
 Structure identifier {} must not contain the reserved character {}	구조 식별자 {}에는 예약 문자 {}를 사용할 수 없습니다
+Structure identifier {} must not have an empty level	구조 식별자 {}에는 빈 레벨을 사용할 수 없습니다
 Structure identifiers	구조 식별자
 Structure overview	구조 개요
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009년판 하위 클래스: -KF1 릴레이, -QA1 접촉기, -SF1 푸시 버튼

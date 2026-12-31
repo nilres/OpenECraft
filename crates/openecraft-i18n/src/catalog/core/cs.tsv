@@ -2174,6 +2174,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Identifikátor struktury {} není definován ve správě struktury
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identifikátor struktury {} nesmí obsahovat mezery ani znaky = + - & # / :
 Structure identifier {} must not contain the reserved character {}	Identifikátor struktury {} nesmí obsahovat vyhrazený znak {}
+Structure identifier {} must not have an empty level	Identifikátor struktury {} nesmí mít prázdnou úroveň
 Structure identifiers	Identifikátory struktury
 Structure overview	Přehled struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podtřídy vydání z roku 2009: -KF1 relé, -QA1 stykač, -SF1 tlačítko

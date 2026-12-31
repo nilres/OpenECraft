@@ -2175,6 +2175,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Strukturbeteckningen {} är inte definierad i strukturhanteringen
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbeteckningen {} får inte innehålla blanksteg eller tecknen = + - & # / :
 Structure identifier {} must not contain the reserved character {}	Strukturbeteckningen {} får inte innehålla det reserverade tecknet {}
+Structure identifier {} must not have an empty level	Strukturbeteckningen {} får inte ha en tom nivå
 Structure identifiers	Strukturbeteckningar
 Structure overview	Strukturöversikt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i utgåvan från 2009: -KF1 relä, -QA1 kontaktor, -SF1 tryckknapp
