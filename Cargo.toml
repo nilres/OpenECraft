@@ -59,6 +59,12 @@ opt-level = "s"
 lto = "fat"
 codegen-units = 1
 
+# The debug builds for the browser (`trunk serve`, `data-cargo-profile-dev`): without optimisation the editor has
+# more functions than the 1,000,000 a WebAssembly module may have for wasm-bindgen.
+[profile.web-dev]
+inherits = "dev"
+opt-level = 1
+
 # Tests and debug programs keep line tables (file and line in backtraces) but no full
 # debug info: with incremental builds, a rebuild of the test binaries after an edit of
 # openecraft-core took 32 s instead of 193 s, and target/ 14 GB instead of 22 GB

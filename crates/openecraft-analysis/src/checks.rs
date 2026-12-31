@@ -886,6 +886,8 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             v.push(openecraft_core::issue!(Severity::Error, target(), "Short circuit between potentials {}", potentials));
         } else if let Some((a, b)) = openecraft_core::potentials::doubtful_between(prj, net) {
             v.push(openecraft_core::issue!(Severity::Warning, target(), "The potentials {} and {} are joined: check that this is intended", a, b));
+        } else if let Some((minus, pe)) = openecraft_core::potentials::grounded_minus(prj, net) {
+            v.push(openecraft_core::issue!(Severity::Info, target(), "{} is joined with {}: the supply is grounded", minus, pe));
         }
     }
     v.sort_by_key(|i| i.severity);
@@ -1890,6 +1892,8 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
     use openecraft_core::production::cross_section_mm2;
     /// The point, the symbol showing it and the cross-sections of its wires.
     type Clamp = (openecraft_parts::ConnectionPoint, (usize, u64), Vec<String>);
+    let tags = openecraft_core::strips::strip_tags(prj);
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     let mut points: BTreeMap<String, Clamp> = BTreeMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
         for end in [c.a, c.b].map(|end| at_terminal(prj, end)) {
@@ -1929,6 +1933,8 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
 /// T at the terminal where the wires are joined elsewhere). Two wires sharing a twin
 /// ferrule are fine.
 fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Connection], ends: &openecraft_core::production::Ends) -> Vec<Issue> {
+    let tags = openecraft_core::strips::strip_tags(prj);
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     // The far ends of the wires at each clamp.
     let mut wires: BTreeMap<(usize, usize, usize), Vec<String>> = BTreeMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {

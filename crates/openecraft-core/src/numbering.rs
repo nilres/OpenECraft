@@ -1,6 +1,6 @@
 //! Offline numbering of device tags and pages (in the spirit of EPLAN's "Number
 //! devices" and "Renumber pages"). Device tags are numbered per structure and
-//! identifying letter in schematic order (page, column, top to bottom) after a
+//! identifying letter in schematic order (page, column by column or row by row) after a
 //! format such as `letter & n` (`-K1`), `letter & page & column` (`-K34`) or the
 //! NFPA style `page & column & letter` (`-34CR`); the device keeps its structure, and
 //! everything that refers to its tag follows (see [`ops::rename_device`]). Pages are
@@ -60,11 +60,13 @@ pub struct DeviceNumbering {
     /// The devices numbered with PLC data keep their tags.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub keep_plc: bool,
+    /// Counts row by row (left to right, then down) instead of column by column.
+    pub by_rows: bool,
 }
 
 impl Default for DeviceNumbering {
     fn default() -> Self {
-        DeviceNumbering { format: DEVICE_FORMATS[0].0.into(), start: 1, step: 1, pages: Vec::new(), letters: Vec::new(), skip_terminals: true, only_open: false, untagged: false, keep_plc: false }
+        DeviceNumbering { format: DEVICE_FORMATS[0].0.into(), start: 1, step: 1, pages: Vec::new(), letters: Vec::new(), skip_terminals: true, only_open: false, untagged: false, keep_plc: false, by_rows: false }
     }
 }
 
@@ -73,18 +75,22 @@ pub use crate::structure::letters_of;
 
 /// Where a device is numbered from: its first main function, otherwise its first
 /// other function (terminal, PLC point …), otherwise its first auxiliary function.
-fn anchor(prj: &Project, idx: &Index, tag: &str) -> Option<Loc> {
+fn anchor(prj: &Project, idx: &Index, tag: &str, by_rows: bool) -> Option<Loc> {
     let d = idx.devices.get(tag)?;
-    let first = |v: &[Loc]| v.iter().min_by_key(|l| key(prj, l.page, l.pos)).copied();
+    let first = |v: &[Loc]| v.iter().min_by_key(|l| key(prj, l.page, l.pos, by_rows)).copied();
     first(&d.mains).or_else(|| first(&d.others)).or_else(|| first(&d.auxs))
 }
 
-/// Schematic order: page, column, top to bottom, left to right.
+/// Schematic order: page, column, top to bottom, left to right; by rows: page, row, left to right, top to bottom.
 type Order = (usize, usize, i64, i64);
 
-fn key(prj: &Project, page: usize, pos: P) -> Order {
+fn key(prj: &Project, page: usize, pos: P, by_rows: bool) -> Order {
     let frame = crate::frame::of_page(prj, page);
-    (page, frame.column_index(pos), (pos.y * 10.0) as i64, (pos.x * 10.0) as i64)
+    let (x, y) = ((pos.x * 10.0) as i64, (pos.y * 10.0) as i64);
+    if by_rows {
+        return (page, frame.row_index(pos), x, y);
+    }
+    (page, frame.column_index(pos), y, x)
 }
 
 /// Where a device to number stands, and the id and letters of its main function when it has no tag.
@@ -134,7 +140,7 @@ fn plan(prj: &Project, opts: &DeviceNumbering) -> Vec<Planned> {
     let mut keep: HashSet<String> = HashSet::new();
     for tag in idx.devices.keys() {
         let dt = Dt::parse(tag);
-        let covered = anchor(prj, &idx, tag).filter(|l| {
+        let covered = anchor(prj, &idx, tag, opts.by_rows).filter(|l| {
             letters_of(&dt.name).is_some_and(|l| opts.letters.is_empty() || opts.letters.iter().any(|x| x.eq_ignore_ascii_case(&l)))
                 && (opts.pages.is_empty() || opts.pages.contains(&l.page))
                 && !locked.contains(tag.as_str())
@@ -143,7 +149,7 @@ fn plan(prj: &Project, opts: &DeviceNumbering) -> Vec<Planned> {
                 && !(opts.skip_terminals && !opts.only_open && terminal(tag))
         });
         match covered {
-            Some(l) => todo.push((key(prj, l.page, l.pos), tag.clone(), Place { page: l.page, pos: l.pos, untagged: None })),
+            Some(l) => todo.push((key(prj, l.page, l.pos, opts.by_rows), tag.clone(), Place { page: l.page, pos: l.pos, untagged: None })),
             None => {
                 keep.insert(tag.clone());
             }
@@ -161,7 +167,7 @@ fn plan(prj: &Project, opts: &DeviceNumbering) -> Vec<Planned> {
         let Some(s) = prj.pages[page].symbols.iter().find(|s| s.id == id) else { continue };
         let letter = letter_of(prj, s);
         if opts.letters.is_empty() || opts.letters.iter().any(|x| x.eq_ignore_ascii_case(&letter)) {
-            todo.push((key(prj, page, s.pos), String::new(), Place { page, pos: s.pos, untagged: Some((id, letter)) }));
+            todo.push((key(prj, page, s.pos, opts.by_rows), String::new(), Place { page, pos: s.pos, untagged: Some((id, letter)) }));
         }
     }
     todo.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));

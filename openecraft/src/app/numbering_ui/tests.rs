@@ -44,6 +44,21 @@ fn numbering_the_devices_is_one_step_of_the_command() {
 }
 
 #[test]
+fn the_window_and_the_command_number_by_rows_alike() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let opts = DeviceNumbering { by_rows: true, ..devices() };
+    let prj = openecraft_core::sample::demo_project();
+    let plan = openecraft_core::numbering::plan_devices(&prj, &opts);
+    assert_ne!(plan, openecraft_core::numbering::plan_devices(&prj, &devices()));
+    let mut by_core = prj.clone();
+    openecraft_core::numbering::renumber_devices(&mut by_core, &opts);
+    let mut session = Session::new(prj, None);
+    assert_eq!(number_devices(&mut session, &plugins, &opts), Ok(plan.len()));
+    let tags = |prj: &Project| prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.tag.clone())).collect::<Vec<_>>();
+    assert_eq!(tags(&session.prj), tags(&by_core));
+}
+
+#[test]
 fn a_value_still_being_typed_becomes_a_step_before_the_numbering() {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut session = Session::new(openecraft_core::sample::demo_project(), None);

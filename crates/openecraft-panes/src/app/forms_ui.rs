@@ -397,12 +397,13 @@ pub fn filter_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str],
     let mut remove = None;
     for (i, f) in form.filters.iter_mut().enumerate() {
         let menu = row_menu::begin(ui, ("filter", row_menu::content(f)));
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             let mut active = !f.inactive;
             let mut changed = ui.checkbox(&mut active, "").on_hover_text(tr("Active: a filter that is not active stays in the form and keeps every row")).changed();
             f.inactive = !active;
             changed |= column_combo(ui, ("rffcol", i), &mut f.column, headers, titles);
             changed |= ui.checkbox(&mut f.negated, tr("Negated")).on_hover_text(tr("Keeps the rows that do not match the filter")).changed();
+            openecraft_ui::ui_kit::wrap_before(ui, 150.0);
             egui::ComboBox::from_id_salt(("rffop", i)).selected_text(f.op.title()).width(120.0).show_ui(ui, |ui| {
                 for op in forms::FilterOp::ALL {
                     changed |= ui.selectable_value(&mut f.op, op, op.title()).changed();
@@ -1633,6 +1634,7 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
                 edit.and(sort_editor(ui, &mut form, &all_headers, &all_titles));
                 ui.add_space(8.0);
                 edit.and(headings_editor(ui, &mut form, &all_headers, &all_titles));
+                ui.add_space(8.0);
                 edit.and(new_page_editor(ui, &mut form, &all_headers, &all_titles));
             });
         });

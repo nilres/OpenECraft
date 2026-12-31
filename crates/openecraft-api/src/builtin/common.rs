@@ -2,13 +2,13 @@
 //! name, JSON of pages and symbols, reports by name.
 
 use crate::params::{optional, param, Args, Kind, Param};
-use crate::Plugins;
+use crate::{Ctx, Plugins};
 use openecraft_core::geom::P;
 use openecraft_core::model::*;
 use openecraft_core::structure;
 use openecraft_core::symlib::Symbols;
 use openecraft_i18n::{tr_const, tr_fmt};
-use serde_json::{json, Value};
+use serde_json::{json, Map, Value};
 
 pub const PAGE: Param = param("page", Kind::Str, tr_const!("Page name as shown by list_pages"));
 pub const SECTION: Param = param("section", Kind::Str, tr_const!("Section number as shown by list_sections, e.g. 2.3"));
@@ -110,6 +110,20 @@ pub fn words(text: &str) -> Vec<&str> {
     text.split(|c: char| c == ',' || c == ';' || c.is_whitespace()).filter(|w| !w.is_empty()).collect()
 }
 
+/// The settings of the object `v` inside the parameter `name`: one that is not among `known` or has another type is refused,
+/// as it would count as not given.
+pub fn settings_in<'a>(v: &'a Value, name: &str, known: &[(&str, Kind)]) -> Result<&'a Map<String, Value>, String> {
+    let wrong = |name: &str| tr_fmt!("Parameter {} has the wrong type", name);
+    let given = v.as_object().ok_or_else(|| wrong(name))?;
+    for (key, value) in given {
+        let (_, kind) = known.iter().find(|k| k.0 == key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", key)))?;
+        if !value.is_null() && !kind.fits(value) {
+            return Err(wrong(key));
+        }
+    }
+    Ok(given)
+}
+
 /// A wire colour of IEC 60757 or of the project (`BK`, `LBU`, also two colours such as
 /// `GNYE` or `WH/BU`); empty stays empty (the default).
 pub fn wire_color(prj: &Project, v: &str) -> Result<String, String> {
@@ -161,6 +175,17 @@ pub fn editable(prj: &Project, name: &str) -> Result<usize, String> {
         return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", name)));
     }
     Ok(i)
+}
+
+/// [`Ctx::edit`] for a command that goes through the whole project: one that would change released pages is refused with
+/// those, so that `start_revision` can start the next revision for them.
+pub fn edit_unreleased<R>(ctx: &mut Ctx, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<R, String> {
+    let released: Vec<_> = ctx.project().pages.as_arcs().iter().filter(|pg| pg.locked).cloned().collect();
+    ctx.edit(|prj| {
+        let out = f(prj)?;
+        let changed: Vec<u64> = prj.pages.as_arcs().iter().filter(|pg| released.iter().any(|old| old.id == pg.id && !std::sync::Arc::ptr_eq(old, pg) && old != *pg)).map(|pg| pg.id).collect();
+        if changed.is_empty() { Ok(out) } else { Err(openecraft_core::model::released::Refusal::of(prj, changed).refuse()) }
+    })
 }
 
 /// A colour written `#RRGGBB` (the `#` may be left out).

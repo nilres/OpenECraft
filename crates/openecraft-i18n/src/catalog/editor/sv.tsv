@@ -1269,6 +1269,7 @@ Generic	Generisk
 German zones (DIN 18015-3)	Tyska zoner (DIN 18015-3)
 Getting started	Kom igång
 Give new ID	Ge nytt ID
+Give these pages the next free numbers	Ge dessa sidor nästa lediga nummer
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Ger apparaterna vars bokstäver inte passar koden för sin klass (alla deras funktioner); en beteckning som är upptagen får nästa nummer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Ger projektmappen ett nytt projekt-ID, t.ex. en mapp som kopierats för hand och ska bli ett eget projekt
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Ger fönstren i det valda rummet ett vanligt solskydd, drar ner eller upp deras solskydd eller tar bort dem; dagsljuset vid en tidpunkt beräknas med dem
@@ -1443,7 +1444,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	I projektet
 In the structure of the current page	I den aktuella sidans struktur
 Include manually set numbers	Inkludera manuellt angivna nummer
-Incoming point	Inkommande punkt
 Increment	Steglängd
 Index	Index
 Indices	Index
@@ -1780,11 +1780,13 @@ Move right in the 3D view (held)	Flytta åt höger i 3D-vyn (håll ned)
 Move selection by	Flytta markeringen med
 Move selection by…	Flytta markeringen med…
 Move the devices of this page into the new structure	Flytta sidans apparater till den nya strukturen
+Move the devices on these pages into the new structure	Flytta apparaterna på dessa sidor till den nya strukturen
 Move the selection or the keyboard cursor down by one increment	Flytta markeringen eller tangentbordsmarkören ett steg nedåt
 Move the selection or the keyboard cursor left by one increment	Flytta markeringen eller tangentbordsmarkören ett steg åt vänster
 Move the selection or the keyboard cursor right by one increment	Flytta markeringen eller tangentbordsmarkören ett steg åt höger
 Move the selection or the keyboard cursor up by one increment	Flytta markeringen eller tangentbordsmarkören ett steg uppåt
 Move to section	Flytta till avsnitt
+Move to structure	Flytta till struktur
 Move to window	Flytta till fönster
 Move up	Flytta uppåt
 Move up in the 3D view (held)	Flytta uppåt i 3D-vyn (håll ned)
@@ -1794,6 +1796,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Går tillbaka
 Moves forward	Går framåt
 Moves to the top level as page {}	Flyttas till översta nivån som sida {}
+Moves to {}	Flyttas till {}
 Moves to {} as page {}	Flyttas till {} som sida {}
 Moving	Flytta
 Multi-line	Flerpolig
@@ -1894,6 +1897,7 @@ New, empty placement scheme	Nytt, tomt placeringsschema
 Newer in the project	Nyare i projektet
 Newer in the target	Nyare i målet
 Newer version: {}	Nyare version: {}
+New…	Ny…
 Next free contact numbers on this device	Nästa lediga kontaktnummer på den här apparaten
 Next free name	Nästa lediga namn
 Next handle of the layout item being moved or placed	Nästa greppunkt för layoutelementet som flyttas eller placeras
@@ -2079,6 +2083,7 @@ Open a specific project	Öppna ett visst projekt
 Open and save shared projects, lock pages	Öppna och spara delade projekt, lås sidor
 Open archive…	Öppna arkiv…
 Open arrow	Öppen pil
+Open as copy	Öppna som kopia
 Open as project	Öppna som projekt
 Open cable ducts	Öppna kabelkanaler
 Open demo project	Öppna demoprojekt
@@ -2126,6 +2131,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} hoppas över
 OpenECraft {} is up to date	OpenECraft {} är aktuell
 Opened {}	{} öppnad
+Opened {} as a copy: Save asks where to put the project	{} öppnad som kopia: Spara frågar var projektet ska läggas
 Opened {} from Vault (version {})	{} öppnad från Vault (version {})
 Opened {} from the project server	{} öppnad från projektservern
 Opening angle of the door in the 3D view	Dörrens öppningsvinkel i 3D-vyn
@@ -3160,7 +3166,6 @@ Test connection	Testa anslutning
 Test joints	Provklämmor
 Text contrast	Textkontrast
 Text height	Texthöjd
-Text of a line	Text för en rad
 Text of the heading or of the sums	Text för rubriken eller summorna
 Text offset	Textförskjutning
 Text size	Textstorlek
@@ -3751,6 +3756,7 @@ Y axis	Y-axel
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 Year	År
 Year of weather of {} read	Väderåret för {} läst
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Du kan öppna det som kopia: originalet förblir oförändrat, och Spara frågar var projektet ska läggas.
 You may only view this project.	Du får endast visa det här projektet.
 You may only view {}: nothing can be copied into it.	Du får endast visa {}: inget kan kopieras dit.
 You may review this project: comments, markup and approvals, no other changes.	Du får granska det här projektet: kommentarer, markeringar och godkännanden, inga andra ändringar.
@@ -3939,6 +3945,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} kablar
 {} cables, {} %	{} kablar, {} %
 {} cannot be repaired from its backup.	{} kan inte repareras från sin säkerhetskopia.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan inte konverteras på plats, eftersom originalet inte kan behållas bredvid: {}.
 {} catalog parts added	{} katalogartiklar tillagda
 {} cells changed	{} celler ändrade
 {} cells changed, new: {}	{} celler ändrade, nya: {}
@@ -3972,6 +3979,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} apparater tillagda
 {} devices do not fit	{} apparater passar inte
 {} devices get a new tag	{} apparater får en ny beteckning
+{} devices keep their structure, as their new tags are used already: {}	{} apparater behåller sin struktur, eftersom deras nya beteckningar redan används: {}
 {} devices placed, {} wires routed ({} m)	{} apparater placerade, {} ledningar dragna ({} m)
 {} devices renamed	{} apparater har bytt namn
 {} differences to {}	{} skillnader mot {}
@@ -4019,6 +4027,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} finns inte i skivavbilden
 {} is not in the parts database yet: import it, then drag it here	{} finns inte i artikeldatabasen än: importera den och dra den sedan hit
 {} is not made for wall mounting: place it on a mounting rail	{} är inte avsedd för väggmontage: placera den på en skena
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} skrivs inte över, eftersom originalet inte kan behållas bredvid: {}. Spara projektet på en annan plats med Spara som
 {} is set off by hand; the next click lets it go	{} är manuellt satt till av; nästa klick frigör den
 {} is set on by hand; the next click lets it go	{} är manuellt satt till på; nästa klick frigör den
 {} items	{} objekt
@@ -4085,6 +4094,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} sidor, användare: {}
 {} pages; their names start with {}	{} sidor; deras namn börjar med {}
 {} parts added to the database	{} artiklar tillagda i databasen
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} artiklar flyttades inte oförändrade till artikelmappen. Deras ursprungliga data finns i {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} artiklar i databasen uppdaterade – synkronisera projektartiklarna i artikelhanteringen
 {} parts of the network	{} delnät
 {} parts were not imported completely	{} artiklar importerades inte fullständigt
@@ -4128,7 +4138,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	{} varningar
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} har under tiden ändrats på projektservern. Dina inmatningar behålls; skapa kopian igen för att kopiera det nu sparade läget.
 {} was imported into the parts database; its page no longer exists	{} importerades till artikeldatabasen; dess sida finns inte längre
-{} was not opened: the original could not be kept.	{} öppnades inte: originalet kunde inte sparas.
 {} was repaired. The files as they were: {}	{} har reparerats. Filerna som de var: {}
 {} was taken there and is now {}.	{} var redan upptaget där och är nu {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} skrevs utan det som ett annat program ändrade, och projektet stannar där det var: {}

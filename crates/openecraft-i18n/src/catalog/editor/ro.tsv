@@ -1269,6 +1269,7 @@ Generic	Generic
 German zones (DIN 18015-3)	Zone germane (DIN 18015-3)
 Getting started	Primii pași
 Give new ID	Dă ID nou
+Give these pages the next free numbers	Dă acestor pagini următoarele numere libere
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Atribuie dispozitivelor ale căror litere nu corespund codul clasei lor (tuturor funcțiilor lor); un identificator deja folosit primește următorul număr
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Dă dosarului de proiect un ID de proiect nou, de ex. unui dosar copiat manual care urmează să fie un proiect separat
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Atribuie ferestrelor încăperii alese o jaluzea uzuală, le coboară sau le ridică jaluzelele ori le elimină; lumina naturală la un moment dat se calculează cu ele
@@ -1443,7 +1444,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	În proiect
 In the structure of the current page	În structura paginii curente
 Include manually set numbers	Includere numere setate manual
-Incoming point	Punct de intrare
 Increment	Increment
 Index	Index
 Indices	Indici
@@ -1780,11 +1780,13 @@ Move right in the 3D view (held)	Deplasare la dreapta în vederea 3D (ținut ap�
 Move selection by	Mutare selecție cu
 Move selection by…	Mutare selecție cu…
 Move the devices of this page into the new structure	Mutarea dispozitivelor acestei pagini în noua structură
+Move the devices on these pages into the new structure	Mută aparatele de pe aceste pagini în noua structură
 Move the selection or the keyboard cursor down by one increment	Mutați selecția sau cursorul de tastatură cu un increment în jos
 Move the selection or the keyboard cursor left by one increment	Mutați selecția sau cursorul de tastatură cu un increment la stânga
 Move the selection or the keyboard cursor right by one increment	Mutați selecția sau cursorul de tastatură cu un increment la dreapta
 Move the selection or the keyboard cursor up by one increment	Mutați selecția sau cursorul de tastatură cu un increment în sus
 Move to section	Mută în secțiune
+Move to structure	Mută în structură
 Move to window	Mută în fereastra
 Move up	Mută în sus
 Move up in the 3D view (held)	Deplasare în sus în vederea 3D (ținut apăsat)
@@ -1794,6 +1796,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Se mișcă înapoi
 Moves forward	Se mișcă înainte
 Moves to the top level as page {}	Trece la nivelul superior ca pagina {}
+Moves to {}	Trece în {}
 Moves to {} as page {}	Trece în {} ca pagina {}
 Moving	Mutare
 Multi-line	Multifilar
@@ -1894,6 +1897,7 @@ New, empty placement scheme	Schemă de plasare nouă, goală
 Newer in the project	Mai nou în proiect
 Newer in the target	Mai nou în destinație
 Newer version: {}	Versiune mai nouă: {}
+New…	Nou…
 Next free contact numbers on this device	Următoarele numere de contact libere ale acestui dispozitiv
 Next free name	Următorul nume liber
 Next handle of the layout item being moved or placed	Următorul punct de prindere al elementului de amplasare mutat sau plasat
@@ -2079,6 +2083,7 @@ Open a specific project	Deschide un anumit proiect
 Open and save shared projects, lock pages	Deschiderea și salvarea proiectelor partajate, blocarea paginilor
 Open archive…	Deschidere arhivă…
 Open arrow	Săgeată deschisă
+Open as copy	Deschide ca o copie
 Open as project	Deschidere ca proiect
 Open cable ducts	Deschide canalele de cabluri
 Open demo project	Deschidere proiect demonstrativ
@@ -2126,6 +2131,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {}
 OpenECraft {} is skipped	OpenECraft {} este omis
 OpenECraft {} is up to date	OpenECraft {} este actualizat
 Opened {}	S-a deschis {}
+Opened {} as a copy: Save asks where to put the project	{} deschis ca o copie: Salvare întreabă unde să fie pus proiectul
 Opened {} from Vault (version {})	{} a fost deschis din Vault (versiunea {})
 Opened {} from the project server	S-a deschis {} de pe serverul de proiecte
 Opening angle of the door in the 3D view	Unghiul de deschidere a ușii în vizualizarea 3D
@@ -3160,7 +3166,6 @@ Test connection	Testare conexiune
 Test joints	Piese de separație
 Text contrast	Contrastul textului
 Text height	Înălțimea textului
-Text of a line	Textul unui rând
 Text of the heading or of the sums	Textul titlului sau al sumelor
 Text offset	Decalaj text
 Text size	Dimensiune text
@@ -3750,6 +3755,7 @@ Y axis	Axa Y
 YYYY-MM-DD	AAAA-LL-ZZ
 Year	An
 Year of weather of {} read	Anul meteorologic al lui {} citit
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Îl puteți deschide ca o copie: originalul rămâne neschimbat, iar Salvare întreabă unde să fie pus proiectul.
 You may only view this project.	Puteți doar vizualiza acest proiect.
 You may only view {}: nothing can be copied into it.	Puteți doar vizualiza {}: nu se poate copia nimic în el.
 You may review this project: comments, markup and approvals, no other changes.	Puteți examina acest proiect: comentarii, adnotări și avize, fără alte modificări.
@@ -3938,6 +3944,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} cabluri
 {} cables, {} %	{} cabluri, {} %
 {} cannot be repaired from its backup.	{} nu poate fi reparat din copia de rezervă.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nu poate fi convertit pe loc, deoarece originalul nu poate fi păstrat alături: {}.
 {} catalog parts added	S-au adăugat {} articole de catalog
 {} cells changed	{} celule modificate
 {} cells changed, new: {}	{} celule modificate, noi: {}
@@ -3971,6 +3978,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} dispozitive adăugate
 {} devices do not fit	{} dispozitive nu corespund
 {} devices get a new tag	{} dispozitive primesc un identificator nou
+{} devices keep their structure, as their new tags are used already: {}	{} aparate își păstrează structura, deoarece noile lor etichete sunt deja folosite: {}
 {} devices placed, {} wires routed ({} m)	{} dispozitive plasate, {} conductoare pozate ({} m)
 {} devices renamed	{} dispozitive redenumite
 {} differences to {}	{} diferențe față de {}
@@ -4018,6 +4026,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	{} nu este în imaginea de disc
 {} is not in the parts database yet: import it, then drag it here	{} nu este încă în baza de date a pieselor: importați-l, apoi trageți-l aici
 {} is not made for wall mounting: place it on a mounting rail	{} nu este destinat montajului pe perete: așezați-l pe o șină
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} nu este suprascris, deoarece originalul nu poate fi păstrat alături: {}. Salvați proiectul în alt loc cu Salvare ca
 {} is set off by hand; the next click lets it go	{} este dezactivat manual; următorul clic îl eliberează
 {} is set on by hand; the next click lets it go	{} este activat manual; următorul clic îl eliberează
 {} items	{} elemente
@@ -4084,6 +4093,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} pagini, utilizatori: {}
 {} pages; their names start with {}	{} pagini; numele lor încep cu {}
 {} parts added to the database	S-au adăugat {} articole în baza de date
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} articole nu au fost mutate neschimbate în dosarul de articole. Datele lor originale sunt în {}.
 {} parts of the database updated – synchronize the project parts in parts management	{} articole din baza de date actualizate – sincronizați articolele proiectului în administrarea articolelor
 {} parts of the network	{} părți ale rețelei
 {} parts were not imported completely	{} articole nu au fost importate complet
@@ -4127,7 +4137,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	Avertismente: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Între timp, {} a fost modificat pe serverul de proiecte. Ce ați introdus se păstrează; creați din nou copia pentru a copia starea salvată curentă.
 {} was imported into the parts database; its page no longer exists	{} a fost importat în baza de date de articole; pagina sa nu mai există
-{} was not opened: the original could not be kept.	{} nu a fost deschis: originalul nu a putut fi păstrat.
 {} was repaired. The files as they were: {}	{} a fost reparat. Fișierele așa cum erau: {}
 {} was taken there and is now {}.	{} era deja folosit acolo și acum este {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} a fost scris fără modificările altui program, iar proiectul rămâne unde era: {}

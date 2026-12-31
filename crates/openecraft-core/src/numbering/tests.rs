@@ -59,6 +59,27 @@ fn devices_are_numbered_in_schematic_order_per_structure() {
     assert_eq!(renumber_devices(&mut prj, &all), [("-X4".to_string(), "-X1".to_string())]);
 }
 
+/// #2668: the gaps close in the order the sheet is read, also where a row does not stand exactly on one line.
+#[test]
+fn devices_are_numbered_row_by_row() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "Second", PageKind::Schematic));
+    let frame = crate::frame::of_page(&prj, 0);
+    let (min, w, h) = (frame.area().min, frame.column_width(), frame.row_height());
+    for (tag, page, column, row, off) in [("-F9", 1, 0., 0., 0.), ("-F7", 0, 1., 2., 0.), ("-F5", 0, 3., 0., 0.), ("-F3", 0, 1., 0., 4.), ("-F1", 0, 3., 2., -4.)] {
+        let (id, pos) = (prj.new_id(), p(min.x + w * (column + 0.5), min.y + h * (row + 0.5) + off));
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "coil".into(), pos, tag: tag.into(), ..Default::default() });
+    }
+    let order = |by_rows: bool| {
+        let mut v = plan_devices(&prj, &DeviceNumbering { by_rows, start: 11, ..Default::default() });
+        v.sort_by(|a, b| a.1.cmp(&b.1));
+        v.into_iter().map(|(old, _)| old).collect::<Vec<_>>()
+    };
+    assert_eq!(order(true), ["-F3", "-F5", "-F7", "-F1", "-F9"]);
+    assert_eq!(order(false), ["-F3", "-F7", "-F5", "-F1", "-F9"]);
+}
+
 #[test]
 fn formats_scope_letters_and_released_pages() {
     let mut prj = project();

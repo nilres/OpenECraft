@@ -2592,6 +2592,13 @@ impl Session {
         }
     }
 
+    /// Has a command that only reads the project take the weights of the analysis while the result lives, so that the
+    /// window does not wait for another routing; none while the analysis is not of the project as it is.
+    pub fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        let current = self.analysis_current() && self.prj.open.is_empty() && self.analysis.id != 0;
+        current.then(|| openecraft_core::analysis::given::give_weights(self.analysis.weights.clone()))
+    }
+
     /// Runs a command of `plugins` as one transaction (see `Plugins::run_txn`): when it fails
     /// the project is as it was; the fixups of structure boxes and cable glands are part of
     /// its undo step. An edit still open or written but not committed is committed first, as a step of its own, so that
@@ -2603,7 +2610,10 @@ impl Session {
         self.history.set_known(self.prj.open.is_empty());
         self.prj.changed();
         let before = self.history.state();
+        // A command that changes the project changes its weights.
+        let given = if command.effect == openecraft_api::Effect::Read { self.give_weights() } else { None };
         let ran = plugins.run_txn(command, &mut self.history, &mut self.prj.project, origin, true, args);
+        drop(given);
         self.history.set_known(false);
         let (value, kept) = ran?;
         // A stored script is a batch of its commands.
@@ -2801,6 +2811,11 @@ impl Session {
             openecraft_core::model::jumper_links::follow(prj, committed, pages);
             // New cables leaving an enclosure get their cable glands.
             let glands = openecraft_core::routing3d::glands::follow(prj, committed, pages);
+            // The routes laid by hand stay where they lie. (Where the layout may be closed to the user, only with a change of it.)
+            let free = self.rights.project.is_none() && prj.branch_limit().is_none() && prj.held_sections().next().is_none();
+            if free || self.prj.open.iter().any(|op| matches!(op, Op::Typed(TypedOp::SetField { after, .. }) if after.name() == "layout")) {
+                openecraft_core::routing3d::manual::remember_new(prj, &self.analysis.routing);
+            }
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
             if !glands.added.is_empty() {
                 (used, self.id_use) = (None, None);

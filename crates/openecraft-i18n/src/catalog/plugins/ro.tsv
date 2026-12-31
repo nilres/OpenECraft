@@ -530,6 +530,7 @@ Ids of interruption points	ID-urile punctelor de întrerupere
 Ids of page items	ID-uri ale elementelor de pagină
 Ids of symbols and connection symbols (default: all symbols of the page)	Id-urile simbolurilor și ale simbolurilor de conexiune (implicit: toate simbolurile paginii)
 Ids of the kept content (default: all of it)	Id-urile conținutului păstrat (implicit: tot)
+Ids of the pages to move, instead of or beside their names	ID-urile paginilor de mutat, în locul numelor sau pe lângă ele
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Iluminarea pe planul util pe care trebuie să o atingă câmpul, în lx; fără: ce cere încăperea
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Iluminarea exterioară pe care o atinge jumătate din orele de zi ale unui an, în lx; 0: necunoscută
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Iluminarea sub cerul liber și înnorat în lx, peste 0 (implicit 10000)
@@ -783,6 +784,7 @@ Moves an air-termination rod, changes its height, renames or removes it	Mută o 
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Mută o carcasă sau o încăpere în ordinea arborelui de carcase și încăperi: înainte sau după alta (o carcasă alăturată în rândul ei, alăturată din nou, sau cu rândul ei; o încăpere printre încăperi, pe nivelul celeilalte)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Mută un capăt al unui conductor: acesta părăsește ceea ce era conectat și se conectează la ceea ce întâlnește; conductorul rămâne ortogonal
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Mută sau rotește un observator al unei încăperi sau îi schimbă numele ori înălțimea ochilor
+Moves pages to another structure, e.g. another function or location, in one step	Mută pagini în altă structură, de ex. altă funcție sau locație, într-un singur pas
 Moves symbols, wires and texts; connected wire ends follow	Mută simboluri, conductoare și texte; capetele conductoarelor conectate le urmează
 Moves the page before this page of its section (or of the section given)	Mută pagina înaintea acestei pagini din secțiunea ei (sau din secțiunea dată)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Mută secțiunea înaintea acestei secțiuni a părintelui ei (sau a părintelui dat); își păstrează numărul, cu excepția cazului în care acesta este ocupat acolo (renumerotare cu renumber_pages sections)
@@ -838,6 +840,7 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Navigatoare și liste de obiecte ca definiții
 New corners of the outline in mm	Colțurile noi ale conturului în mm
 New device tag	Identificator de dispozitiv nou
+New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Noul identificator al paginilor la acest aspect al structurii; gol: niciunul; omis: rămâne
 New name (the wires of the class keep it)	Nume nou (conductoarele clasei o păstrează)
 New name of the title block	Numele nou al cartușului
 New page name	Nume de pagină nou
@@ -1002,6 +1005,7 @@ Page template (list_page_templates) instead of kind	Șablon de pagină (list_pag
 Page to move it to (default: its page)	Pagina pe care se mută (implicit: pagina sa)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} nu poate primi tipul de pagină {}: nu se bazează pe tipul felului ei ({})
 Page {} holds functions, which a graphic page type does not take: {}	Pagina {} conține funcții, pe care un tip de pagină grafic nu le acceptă: {}
+Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Paginile al căror număr este folosit în noua structură primesc acolo următorul liber; fără aceasta mutarea este refuzată (implicit false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Paginile cu sufix (3.a) rămân subpagini ale paginii anterioare (implicit true)
 Panel layout checks	Verificări ale amplasării în tablou
 Panel manufacturing	Fabricarea tablourilor
@@ -1107,7 +1111,6 @@ Programs	Programe
 Progress (%)	Progres (%)
 Project checks	Verificări de proiect
 Project exports	Exporturi de proiect
-Project imports	Importuri de proiecte
 Project languages, dictionary and translations	Limbile proiectului, dicționar și traduceri
 Project reports	Rapoarte de proiect
 Project statistics	Statistici proiect
@@ -1458,6 +1461,7 @@ The definition as JSON with its name (snake_case) and title: root (device, page,
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definiția ca JSON cu numele (snake_case) și titlul ei: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load sau assembly), filter, each, sorts (format, descending) și columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (un pas din list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definiția ca JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load sau assembly), filter, each, sorts (format, descending) și columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Dispozitivele nu încap pe șina {}
+The devices on the pages get the new structure too (default true)	Și aparatele de pe pagini primesc noua structură (implicit true)
 The drawing as DXF text	Desenul ca text DXF
 The end: from or to	Capătul: from sau to
 The feedback (CSV with header or JSON)	Confirmarea (CSV cu antet sau JSON)
@@ -1485,6 +1489,7 @@ The number of copies must be between 1 and 100	Numărul de copii trebuie să fie
 The number of cores must be from 1 to 60	Numărul de fire trebuie să fie între 1 și 60
 The ordered standards of the project that library items are looked up in, first match down to General	Standardele ordonate ale proiectului în care sunt căutate elementele de bibliotecă, de la prima potrivire până la General
 The page is released	Pagina este aprobată
+The pages to move (names separated by commas)	Paginile de mutat (nume separate prin virgule)
 The plinth height must not be negative	Înălțimea soclului nu trebuie să fie negativă
 The plot frame {} is in use	Chenarul {} este în uz
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Chenarul {} este folosit de paginile {}: după această modificare niciun standard al proiectului nu l-ar avea

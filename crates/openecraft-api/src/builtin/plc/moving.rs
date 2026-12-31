@@ -29,7 +29,7 @@ pub(super) fn run(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if a.flag("dry_run") {
         return run(&mut ctx.project().clone());
     }
-    ctx.edit(run)
+    crate::builtin::common::edit_unreleased(ctx, run)
 }
 
 fn answer(prj: &Project, moved: &[Moved]) -> Value {

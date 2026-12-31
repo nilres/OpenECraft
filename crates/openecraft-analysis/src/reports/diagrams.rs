@@ -208,10 +208,13 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
         at.entry(c.b).or_default().push((c.a, c));
     }
     let listed = |strip: &String| prj.strip_listed(strip, openecraft_core::model::StripReport::TerminalDiagram);
-    for strip in openecraft_core::strips::strip_tags(prj).into_iter().filter(listed) {
-        for r in openecraft_core::strips::rows_showing(prj, &strip, nl, open, &shown) {
+    let strips: Vec<String> = openecraft_core::strips::strip_tags(prj).into_iter().filter(listed).collect();
+    let _kept = openecraft_core::strips::keep_strips(prj, &strips.iter().map(String::as_str).collect());
+    let mut targets = openecraft_core::strips::NetTargets::showing(prj, open, &shown);
+    for strip in &strips {
+        for r in openecraft_core::strips::rows_of(strip, nl, &mut targets) {
             let mut row = vec![String::new(); t.headers.len()];
-            row[0].clone_from(&strip);
+            row[0].clone_from(strip);
             row[1].clone_from(&r.label);
             row[2] = if r.level > 1 { r.level.to_string() } else { String::new() };
             row[3] = if r.jumper > 0 { r.jumper.to_string() } else { String::new() };

@@ -144,7 +144,7 @@ pub fn cable_end_rules(ui: &mut egui::Ui, rules: &mut EndRules) {
         for (i, r) in rules.0.iter_mut().enumerate() {
             ui.label(end_by_title(r.by));
             if r.by == EndBy::Letters {
-                ui.add(egui::TextEdit::singleline(&mut r.letters).id_salt(("cable_end_letters", i)).desired_width(50.0)).on_hover_text(tr("Identifying letters separated by blanks, e.g. X M"));
+                ui.add(egui::TextEdit::singleline(&mut r.letters).id_salt(("cable_end_letters", i)).desired_width(50.0).min_size(egui::vec2(50.0, 0.0))).on_hover_text(tr("Identifying letters separated by blanks, e.g. X M"));
             } else {
                 ui.label("");
             }
@@ -213,14 +213,14 @@ pub fn wiring_rules(ui: &mut egui::Ui, rules: &mut WiringRules) {
                     }
                 });
                 let names = tr("Names separated by commas, * stands for any characters; empty: all");
-                ui.add(egui::TextEdit::singleline(&mut r.potential).id_salt(("wiring_rule_potential", i)).desired_width(80.0)).on_hover_text(names);
+                ui.add(egui::TextEdit::singleline(&mut r.potential).id_salt(("wiring_rule_potential", i)).desired_width(80.0).min_size(egui::vec2(80.0, 0.0))).on_hover_text(names);
                 egui::ComboBox::from_id_salt(("wiring_rule_shape", i)).selected_text(shape_title(r.shape)).show_ui(ui, |ui| {
                     for s in Shape::ALL {
                         ui.selectable_value(&mut r.shape, s, shape_title(s));
                     }
                 });
                 let first = tr("Tag of the device that comes first, e.g. -X1 or -XPE*; empty: the one with the shortest wires");
-                ui.add_enabled(r.shape != Shape::Drawn, egui::TextEdit::singleline(&mut r.first).id_salt(("wiring_rule_first", i)).desired_width(80.0)).on_hover_text(first);
+                ui.add_enabled(r.shape != Shape::Drawn, egui::TextEdit::singleline(&mut r.first).id_salt(("wiring_rule_first", i)).desired_width(80.0).min_size(egui::vec2(80.0, 0.0))).on_hover_text(first);
                 ui.add_enabled(r.shape == Shape::Chain, egui::Checkbox::without_text(&mut r.by_enclosure)).on_hover_text(tr("The devices of an enclosure one after the other, so that few wires leave it"));
                 ui.horizontal(|ui| {
                     if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {

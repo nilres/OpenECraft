@@ -40,5 +40,8 @@ fn the_rows_of_a_report_are_labels() {
     assert_eq!(label_file(&prj, &an, &s, None).unwrap().lines().collect::<Vec<_>>(), rows.iter().map(|r| format!("{}: {}", r[0], r[3])).collect::<Vec<_>>());
     // Without a text of its own: the columns of the scheme.
     s.file.label.clear();
-    assert_eq!(label_file(&prj, &an, &s, None).unwrap().lines().next().unwrap(), format!("{};{}", rows[0][0], rows[0][2]));
+    let file = label_file(&prj, &an, &s, None).unwrap();
+    assert_eq!(file.lines().take(2).collect::<Vec<_>>(), [format!("{};{}", table.headers[0], table.headers[2]), format!("{};{}", rows[0][0], rows[0][2])]);
+    s.header = false;
+    assert_eq!(label_file(&prj, &an, &s, None).unwrap(), file.split_once('\n').unwrap().1);
 }

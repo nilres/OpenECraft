@@ -173,7 +173,7 @@ fn choices(ui: &mut egui::Ui, session: &Session, plan: &[Choice]) {
             openecraft_ui::ui_kit::table_header(ui, &[tr("Cable"), tr("Cores needed"), tr("Part"), tr("Not verified")]);
             for c in plan {
                 ui.monospace(&c.tag);
-                let used = c.need.cores + c.need.protective;
+                let used = c.need.used();
                 ui.label(if c.need.spares > 0 { format!("{used} + {}", c.need.spares) } else { used.to_string() });
                 match &c.found {
                     Some(f) => {

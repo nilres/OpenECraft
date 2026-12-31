@@ -539,7 +539,13 @@ cuivre gardent leurs propres calques.
 Chaque liaison du schéma entre appareils placés est routée depuis son point de
 connexion (appareils tournés, blocs auxiliaires, borne par borne) vers la goulotte à
 laquelle la borne fait face, puis à travers le réseau de goulottes (plus court
-chemin) → liste de fils avec longueurs, fils affichés en 2D / 3D.
+chemin) → liste de fils avec longueurs, fils affichés en 2D / 3D. Un fil entre deux
+points de connexion d'un même appareil placé d'un seul bloc (un pontage sur un relais, un
+pont filaire sur un bornier) n'entre pas dans les goulottes : sa longueur est celle du chemin
+d'un point à l'autre sur l'appareil, plus la réserve de fil. Une règle de routage propre à ce
+fil peut toujours le mener par une goulotte. Avec *Poser les pontages dans les goulottes* dans
+les règles de routage (`jumpers_in_ducts` de `routing_rules`, désactivé dans un nouveau
+projet), tous ces fils passent par les goulottes comme les autres.
 
 **Taux de remplissage des goulottes** : sections des fils routés (avec isolant), des
 câbles et des tubes rapportées à la section intérieure de la goulotte (entre ses
@@ -1941,7 +1947,11 @@ leur rayon de courbure ne le permet.
 
 Un câble entre deux armoires qui ne se trouvent dans aucune salle commune est routé
 dans chacune d'elles jusqu'à l'une de ses entrées de câbles (une note indique que le
-chemin entre elles ne fait pas partie de l'implantation) ; chaque câble prend sa
+chemin entre elles ne fait pas partie de l'implantation). Il est *en partie routé* : la
+longueur de la partie connue figure dans son état, et aucune liste ne la donne comme
+longueur du câble (`list_routing` et `show_route` : `length_mm` est null, `part_length_mm`
+la contient), jusqu'à ce que les deux soient dans une même salle. Il en va de même pour les
+tuyaux. Chaque câble prend sa
 propre entrée lorsqu'il y en a assez qui lui conviennent. Les câbles passant par une
 même bride d'entrée de câbles traversent sa membrane (donnée d'article `Cutout`) côte
 à côte, chacun à sa propre place, espacés de l'épaisseur du câble plus un
@@ -2137,6 +2147,11 @@ où l'autre parcours en passe le plus près, même quand il est posé autrement.
 passage placés avant et après sont les siens. Un point placé sur le tronçon à côté de
 l'autre parcours met fin au suivi : il garde son chemin sous forme de points de passage. Un
 fil ou un câble vers la porte peut en suivre un autre sur la porte, dans l'armoire ou les deux.
+
+Les parcours posés à la main restent où ils sont : quand l'un d'eux est posé autrement, reçoit
+d'autres points de passage ou revient au routage automatique, les autres gardent leur chemin et
+celui qui a changé s'en écarte. Quand un appareil est déplacé, seules les extrémités des fils qui
+y arrivent suivent. Le fichier du projet conserve ces chemins.
 
 Commandes : `add_control_point` et `move_control_point` acceptent `face` (et `z`, de
 combien le point en est écarté) ou `duct` et `side`, `add_control_point` aussi `before` et `slant` ;

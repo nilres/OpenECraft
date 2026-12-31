@@ -1,0 +1,1 @@
+- **Report forms in a narrow window:** the row of a filter goes on in the next line instead of widening the pane.

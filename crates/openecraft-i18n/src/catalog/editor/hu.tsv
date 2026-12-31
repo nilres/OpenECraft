@@ -1272,6 +1272,7 @@ Generic	Általános
 German zones (DIN 18015-3)	Német zónák (DIN 18015-3)
 Getting started	Első lépések
 Give new ID	Új azonosító kiosztása
+Give these pages the next free numbers	Az oldalak a következő szabad számokat kapják
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	A nem illeszkedő betűjelű készülékeknek az osztályuk kódját adja (minden funkciójukra); a foglalt azonosító a következő számot kapja
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Új projektazonosítót ad a projektmappának, pl. egy kézzel másolt mappának, amelyből önálló projekt lesz
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	A kiválasztott helyiség ablakainak gyakori árnyékolót ad, leengedi vagy felhúzza az árnyékolóikat, vagy eltávolítja őket; a nappali fényt egy időpontban velük számítja
@@ -1446,7 +1447,6 @@ In the page editor, the symbol editor, the floor plan and the field view; never 
 In the project	A projektben
 In the structure of the current page	Az aktuális oldal struktúrájában
 Include manually set numbers	Kézzel megadott számok bevonása
-Incoming point	Bejövő pont
 Increment	Lépésköz
 Index	Index
 Indices	Indexek
@@ -1783,11 +1783,13 @@ Move right in the 3D view (held)	Jobbra a 3D nézetben (nyomva tartva)
 Move selection by	Kijelölés mozgatása ennyivel
 Move selection by…	Kijelölés mozgatása…
 Move the devices of this page into the new structure	Az oldal készülékeinek áthelyezése az új struktúrába
+Move the devices on these pages into the new structure	Az oldalakon lévő készülékek áthelyezése az új struktúrába
 Move the selection or the keyboard cursor down by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel lefelé
 Move the selection or the keyboard cursor left by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel balra
 Move the selection or the keyboard cursor right by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel jobbra
 Move the selection or the keyboard cursor up by one increment	Kijelölés vagy billentyűzetkurzor mozgatása egy lépésközzel felfelé
 Move to section	Áthelyezés szakaszba
+Move to structure	Áthelyezés struktúrába
 Move to window	Áthelyezés ablakba
 Move up	Mozgatás felfelé
 Move up in the 3D view (held)	Fel a 3D nézetben (nyomva tartva)
@@ -1797,6 +1799,7 @@ Moved symbols pull their wires along and moved wires stay on the connection poin
 Moves back	Visszafelé mozog
 Moves forward	Előre mozog
 Moves to the top level as page {}	A legfelső szintre kerül {} oldalként
+Moves to {}	Ide kerül: {}
 Moves to {} as page {}	{} szakaszba kerül {} oldalként
 Moving	Áthelyezés
 Multi-line	Többvonalas
@@ -1897,6 +1900,7 @@ New, empty placement scheme	Új, üres elhelyezési séma
 Newer in the project	Újabb a projektben
 Newer in the target	Újabb a célban
 Newer version: {}	Újabb verzió: {}
+New…	Új…
 Next free contact numbers on this device	A készülék következő szabad érintkezőszámai
 Next free name	Következő szabad név
 Next handle of the layout item being moved or placed	A mozgatott vagy elhelyezett elrendezési elem következő fogópontja
@@ -2084,6 +2088,7 @@ Open a specific project	Adott projekt megnyitása
 Open and save shared projects, lock pages	Megosztott projektek megnyitása és mentése, oldalak zárolása
 Open archive…	Archívum megnyitása…
 Open arrow	Nyitott nyíl
+Open as copy	Megnyitás másolatként
 Open as project	Megnyitás projektként
 Open cable ducts	Kábelcsatornák megnyitása
 Open demo project	Bemutatóprojekt megnyitása
@@ -2131,6 +2136,7 @@ OpenECraft {} is not installed when you close OpenECraft this time	Az OpenECraft
 OpenECraft {} is skipped	Az OpenECraft {} kihagyva
 OpenECraft {} is up to date	Az OpenECraft {} naprakész
 Opened {}	{} megnyitva
+Opened {} as a copy: Save asks where to put the project	{} megnyitva másolatként: a Mentés megkérdezi, hová kerüljön a projekt
 Opened {} from Vault (version {})	{} megnyitva a Vaultból ({} verzió)
 Opened {} from the project server	{} megnyitva a projektszerverről
 Opening angle of the door in the 3D view	Az ajtó nyitási szöge a 3D nézetben
@@ -3165,7 +3171,6 @@ Test connection	Kapcsolat tesztelése
 Test joints	Mérési csatlakozók
 Text contrast	Szövegkontraszt
 Text height	Szövegmagasság
-Text of a line	Egy sor szövege
 Text of the heading or of the sums	A fejléc vagy az összegek szövege
 Text offset	Szöveg eltolása
 Text size	Szövegméret
@@ -3756,6 +3761,7 @@ Y axis	Y tengely
 YYYY-MM-DD	ÉÉÉÉ-HH-NN
 Year	Év
 Year of weather of {} read	{} időjárási éve beolvasva
+You can open it as a copy: the original stays as it is, and Save asks where to put the project.	Megnyithatja másolatként: az eredeti változatlan marad, a Mentés pedig megkérdezi, hová kerüljön a projekt.
 You may only view this project.	Ezt a projektet csak megtekintheti.
 You may only view {}: nothing can be copied into it.	A(z) {} projektet csak megtekintheti: semmi sem másolható bele.
 You may review this project: comments, markup and approvals, no other changes.	Ezt a projektet véleményezheti: megjegyzések, korrektúrák és jóváhagyások, más módosítás nem.
@@ -3917,7 +3923,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (uncertain)	{} (bizonytalan)
 {} ({} open)	{} ({} nyitott)
 {} / {} mm  (column {})	{} / {} mm  ({}. oszlop)
-{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.	{} EPLAN-szimbólumdefiníció beolvasva, {} nincs a fájlban. Importáld újra az alkatrészeket, hogy használják őket.
 {} Vault items found for the project parts	{} Vault-elem található a projektalkatrészekhez
 {} Vault items found: review the changes in the integration window	{} Vault-elem található: tekintse át a változásokat az integrációs ablakban
 {} added	{} hozzáadva
@@ -3945,6 +3950,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cables	{} kábel
 {} cables, {} %	{} kábel, {} %
 {} cannot be repaired from its backup.	{} nem javítható a biztonsági mentéséből.
+{} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nem alakítható át a helyén, mert az eredetije nem tartható meg mellette: {}.
 {} catalog parts added	{} katalógusalkatrész hozzáadva
 {} cells changed	{} cella módosítva
 {} cells changed, new: {}	{} cella módosítva, új: {}
@@ -3978,6 +3984,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} devices added	{} készülék hozzáadva
 {} devices do not fit	{} készülék nem illeszkedik
 {} devices get a new tag	{} készülék kap új azonosítót
+{} devices keep their structure, as their new tags are used already: {}	{} készülék megtartja a struktúráját, mert az új jelölésük már használatban van: {}
 {} devices placed, {} wires routed ({} m)	{} készülék elhelyezve, {} vezeték fektetve ({} m)
 {} devices renamed	{} készülék átnevezve
 {} differences to {}	{0} különbség ehhez képest: {1}
@@ -4025,6 +4032,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the disk image	A(z) {} nincs a lemezképben
 {} is not in the parts database yet: import it, then drag it here	{} még nincs az alkatrész-adatbázisban: importálja, majd húzza ide
 {} is not made for wall mounting: place it on a mounting rail	{} nem falra szerelésre készült: helyezze szerelősínre
+{} is not written over, as its original cannot be kept beside it: {}. Save the project to another place with Save as	{} nem íródik felül, mert az eredetije nem tartható meg mellette: {}. Mentse a projektet máshová a Mentés másként paranccsal
 {} is set off by hand; the next click lets it go	A(z) {} kézzel ki van kapcsolva; a következő kattintás felszabadítja
 {} is set on by hand; the next click lets it go	A(z) {} kézzel be van kapcsolva; a következő kattintás felszabadítja
 {} items	{} elem
@@ -4091,6 +4099,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages, users: {}	{} oldal, felhasználók: {}
 {} pages; their names start with {}	{} oldal; nevük ezzel kezdődik: {}
 {} parts added to the database	{} alkatrész hozzáadva az adatbázishoz
+{} parts did not move into the parts folder as they were. Their original data is in {}.	{} alkatrész nem változatlanul került az alkatrészmappába. Az eredeti adataik helye: {}.
 {} parts of the database updated – synchronize the project parts in parts management	Az adatbázis {} alkatrésze frissítve – szinkronizálja a projektalkatrészeket az alkatrészkezelésben
 {} parts of the network	{} részhálózat
 {} parts were not imported completely	{} alkatrész nem lett teljesen importálva
@@ -4135,7 +4144,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} warnings	Figyelmeztetések: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} időközben módosult a projektszerveren. A beírt adatok megmaradnak; hozza létre újra a másolatot a jelenleg mentett állapot másolásához.
 {} was imported into the parts database; its page no longer exists	{} bekerült az alkatrész-adatbázisba; az oldala már nem létezik
-{} was not opened: the original could not be kept.	{} nem nyílt meg: az eredetit nem sikerült megőrizni.
 {} was repaired. The files as they were: {}	{} kijavítva. Az eredeti fájlok: {}
 {} was taken there and is now {}.	{} ott már foglalt volt, most {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} egy másik program módosításai nélkül lett kiírva, és a projekt a helyén marad: {}

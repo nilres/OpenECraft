@@ -98,3 +98,22 @@ fn only_the_border_of_the_section_is_interrupted() {
         assert!(along < 0.0, "the arrow of {} points away from its wire", s.label);
     }
 }
+
+/// The short wire of an interruption point reached the far connection point of the contact beside it and bridged the contact.
+#[test]
+fn contacts_close_together_are_not_bridged() {
+    let mut prj = Project::default();
+    wire(&mut prj, p(60.0, 40.0), p(60.0, 76.0));
+    sym(&mut prj, "coil", 60.0, 36.0, "-K1");
+    let section = BTreeSet::from([sym(&mut prj, "no", 60.0, 80.0, "-S1"), sym(&mut prj, "no", 60.0, 92.0, "-S2")]);
+    wire(&mut prj, p(60.0, 84.0), p(60.0, 88.0));
+    wire(&mut prj, p(60.0, 96.0), p(60.0, 116.0));
+    sym(&mut prj, "coil", 60.0, 120.0, "-K2");
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Schematic));
+    let before = joined(&prj);
+    assert_eq!(before.len(), 3, "{before:?}");
+    let (clip, _) = cut(&mut prj, 0, &section, "");
+    ops::paste(&mut prj, 1, &clip, p(40.0, 40.0));
+    assert_eq!(joined(&prj), before);
+}

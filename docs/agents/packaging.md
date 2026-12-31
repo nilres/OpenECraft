@@ -60,7 +60,8 @@ the installers, the Docker images, CI and releases.
 - Web: `cd openecraft && trunk serve` (dev server on http://127.0.0.1:8080), `cd openecraft && trunk build --release`
   (a release build of a page – editor, parts manager, website – uses the cargo profile
   `web`, optimised for size: `data-cargo-profile-release` in its `index.html`; the
-  desktop builds keep `release`, optimised for speed)
+  desktop builds keep `release`, optimised for speed; a debug build of a page uses `web-dev`, as without
+  optimisation the editor has more functions than wasm-bindgen reads)
 - Website: `cd website && trunk serve --release` (http://127.0.0.1:8084), `cd website && trunk build --release`
   (`docs/website.md`); `cargo run -p openecraft-website` shows its demos in a window
 - Windows installer: `powershell -ExecutionPolicy Bypass -File installer/windows/build.ps1`

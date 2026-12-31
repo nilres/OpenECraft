@@ -389,6 +389,8 @@ avec `file`) : un en-tête, une étiquette et un pied avec des paramètres pour 
 repères ou les lignes d'un rapport quelconque, filtrées et triées par un schéma de rapport
 (`{Device tag}`, `{Function text}` …) ; elles se suivent l'une sous l'autre ou côte à côte,
 en pages limitées en lignes, chacune aussi souvent que voulu (`repeat` de l'export a la
-priorité). Le fichier est en texte ou en XML, en UTF-8, UTF-16 ou Windows-1252 ; un
-caractère absent du jeu arrête l'export et est nommé. La langue est celle de l'export
-(`language`). Les schémas intégrés *XML* et *Text, 4 x 10* sont des exemples à copier.
+priorité). Sans texte d'étiquette, un fichier texte a les colonnes du schéma et, sans
+en-tête, sa première ligne porte les noms des colonnes si le schéma le demande. Le fichier
+est en texte ou en XML, en UTF-8, UTF-16 ou Windows-1252 ; un caractère absent du jeu arrête
+l'export et est nommé. La langue est celle de l'export (`language`). Les schémas intégrés
+*XML* et *Text, 4 x 10* sont des exemples à copier.

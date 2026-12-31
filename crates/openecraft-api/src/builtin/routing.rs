@@ -4,7 +4,7 @@
 //! installation zones).
 
 use openecraft_core::panel::{self, Enclosure, EnclosureExt, Face};
-use crate::builtin::common::{editable, enclosure_index, num_in, NO_MAX, PAGE};
+use crate::builtin::common::{editable, enclosure_index, num_in, settings_in, NO_MAX, PAGE};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
@@ -96,6 +96,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("wires_3d", Kind::Bool, tr_const!("Route the wires in 3D as well (otherwise through the cable ducts)")),
             optional("fill_from_floor", Kind::Bool, tr_const!("Fill the cable ducts from their floor up (otherwise the wires lie as high as they come through the walls)")),
             optional("hinge_loop", Kind::Bool, tr_const!("Work out the loop of the wires round the hinge of a door (otherwise it counts as 150 mm; wires led by hand always have it)")),
+            optional("jumpers_in_ducts", Kind::Bool, tr_const!("Lay the wires between two connection points of one device through the cable ducts (otherwise from point to point at the device)")),
             optional("grid", Kind::Num, tr_const!("Edge length of the routing grid in mm")),
             optional("point_grid", Kind::Num, tr_const!("Grid in mm the control points of all routes snap to in the views; 0: none")),
             optional("clearance", Kind::Num, tr_const!("Distance from devices, rails and busbars in mm")),
@@ -737,7 +738,7 @@ fn rules_json(r: &routing3d::RoutingRules) -> Value {
 fn routing_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let r = &mut prj.layout.routing;
-        for (name, field) in [("wires_3d", &mut r.wires_3d), ("fill_from_floor", &mut r.fill_from_floor), ("hinge_loop", &mut r.hinge_loop)] {
+        for (name, field) in [("wires_3d", &mut r.wires_3d), ("fill_from_floor", &mut r.fill_from_floor), ("hinge_loop", &mut r.hinge_loop), ("jumpers_in_ducts", &mut r.jumpers_in_ducts)] {
             if let Some(v) = a.value(name).and_then(Value::as_bool) {
                 *field = v;
             }
@@ -989,8 +990,9 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
                 "from": i.ends[0].tag,
                 "to": i.ends[1].tag,
                 "enclosures": i.enclosures.iter().map(|&k| name(k)).collect::<Vec<_>>(),
-                "length_mm": i.length.round(),
-                "cut_mm": i.cut,
+                "length_mm": (!i.partial).then(|| i.length.round()),
+                "cut_mm": (!i.partial).then_some(i.cut),
+                "part_length_mm": i.partial.then(|| i.length.round()),
                 "free_air_mm": i.free.round(),
                 "bends": i.bends,
                 "diameter_mm": (i.diameter * 10.0).round() / 10.0,
@@ -1242,6 +1244,11 @@ fn move_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn remove_route_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let at = rule_index(prj, a)?;
+        // (The other routes laid by hand stay where they lie.)
+        if prj.layout.route_rules[at].lays() {
+            let an = Analysis::build(prj);
+            routing3d::manual::remember(prj, &an.routing);
+        }
         let rule = prj.layout.route_rules.remove(at);
         Ok(json!({ "removed": rule.id }))
     })
@@ -1446,7 +1453,8 @@ fn route_json(prj: &Project, an: &Analysis, key: &str) -> Value {
         "from": it.ends[0].tag,
         "to": it.ends[1].tag,
         "status": it.status_text(),
-        "length_mm": it.length.round(),
+        "length_mm": (!it.partial).then(|| it.length.round()),
+        "part_length_mm": it.partial.then(|| it.length.round()),
         "bends": it.bends,
         "diameter_mm": rounded(it.diameter),
         "bend_radius_mm": rounded(it.bend_radius),
@@ -1749,6 +1757,7 @@ fn move_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             Some(point) => routing3d::manual::put(prj, &an.routing, key, index, point)?,
             None => {
                 let at = control_at(prj, a)?;
+                routing3d::manual::remember(prj, &an.routing);
                 routing3d::move_control(prj, key, index, at)?;
             }
         }
@@ -1874,7 +1883,8 @@ fn strip_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn remove_control_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    relay(ctx, a, |prj, _, key| {
+    relay(ctx, a, |prj, an, key| {
+        routing3d::manual::remember(prj, &an.routing);
         let n = routing3d::remove_control(prj, key, control_index(a)?)?;
         Ok(json!({ "removed": n }))
     })
@@ -2531,7 +2541,7 @@ fn select_line(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         Some(numbers) => numbers.split_whitespace().map(|n| cable_part_named(prj, n).map(|p| CableChoice { part: p.number, ..Default::default() })).collect::<Result<_, _>>()?,
         None => set.list.clone(),
     };
-    let found = cable_selection::find(prj, &need, &list).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need.cores + need.protective + need.spares))?;
+    let found = cable_selection::find(prj, &need, &list).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need.used() + need.spares))?;
     let out = choice_json(&tag, &need, Some(&found));
     if a.flag("dry_run") {
         return Ok(out);
@@ -2616,6 +2626,9 @@ fn selection_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let mut set: CableSelection = ctx.project().wire_settings.cables.clone();
     if let Some(list) = a.value("list").and_then(Value::as_array) {
         set.list = list.iter().map(|v| {
+            if !v.is_string() {
+                settings_in(v, "list", &[("part", Kind::Str), ("max_voltage", Kind::Num)])?;
+            }
             let part = v.as_str().or_else(|| v["part"].as_str()).unwrap_or_default().trim().to_string();
             cable_part_named(ctx.project(), &part)?;
             let max_voltage = v["max_voltage"].as_f64().unwrap_or_default() as f32;
@@ -2653,6 +2666,7 @@ fn cable_end_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let mut rules = if a.flag("default") { EndRules::standard() } else { now.clone() };
     if let Some(list) = a.value("rules").and_then(Value::as_array) {
         rules.0 = list.iter().map(|v| {
+            settings_in(v, "rules", &[("by", Kind::Str), ("letters", Kind::Str), ("end", Kind::Str)])?;
             let text = |k: &str| v[k].as_str().unwrap_or_default().trim().to_string();
             let unknown = |e: String| crate::coded(crate::ErrorKind::NotFound, e);
             let by = EndBy::from_key(&text("by")).ok_or_else(|| unknown(tr_fmt!("Unknown rule for the ends of a cable: {}", text("by"))))?;
@@ -2720,7 +2734,7 @@ fn cable_length_unit(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 /// The needs of a cable and the part found for it, or why there is none.
 fn choice_json(tag: &str, need: &cable_selection::Need, found: Option<&cable_selection::Found>) -> Value {
-    let mut out = json!({ "cable": tag, "cores_needed": need.cores + need.protective + need.spares, "protective": need.protective, "voltage": need.voltage });
+    let mut out = json!({ "cable": tag, "cores_needed": need.used() + need.spares, "protective": need.protective, "voltage": need.voltage });
     match found {
         Some(f) => {
             out["part"] = f.part.number.clone().into();
@@ -2806,6 +2820,7 @@ fn wiring_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let mut rules = now.clone();
     if let Some(list) = a.value("rules").and_then(Value::as_array) {
         rules.0 = list.iter().map(|v| {
+            settings_in(v, "rules", &[("kind", Kind::Str), ("potential", Kind::Str), ("shape", Kind::Str), ("first", Kind::Str), ("by_enclosure", Kind::Bool)])?;
             let text = |k: &str| v[k].as_str().unwrap_or_default().trim().to_string();
             let kind = Some(text("kind")).filter(|k| !k.is_empty()).map(|k| kind_of(&k)).transpose()?;
             let shape = match text("shape") {

@@ -11,6 +11,7 @@
 //!   database has them, and those the pages use are written.
 
 use crate::fields::{Field, Property, Value};
+use crate::files::{large, MAX_UNPACKED};
 use crate::schema::FIRST_FIELD;
 use crate::{Database, Files, ObjectId, Record};
 use openecraft_i18n::tr;
@@ -45,6 +46,11 @@ struct Tree {
 impl Tree {
     fn add(&mut self, records: Vec<Record>) {
         for r in records {
+            // A number stands for one object. Written as often as a damaged file has it, one inside the other, a few records
+            // would fill the memory.
+            if self.records.contains_key(&r.id) {
+                continue;
+            }
             if let Some(owner) = reference(&r.fields, 401) {
                 self.inside.entry(owner).or_default().push(r.id);
             }
@@ -130,6 +136,10 @@ pub fn export(files: &Files) -> Result<String, String> {
             }
             tree.write_inside(out, page.id, 0);
         });
+        // Pages can show the same large picture.
+        if out.len() as u64 > MAX_UNPACKED {
+            return Err(large(MAX_UNPACKED));
+        }
     }
     let used = used(&tree);
     for (i, library) in settings.libraries.iter().enumerate() {

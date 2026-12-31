@@ -864,10 +864,11 @@ fn base_modules_respect_their_rules() {
 /// other (`crate::name`). They draw and write what core holds, so they sit above it: core
 /// never refers back.
 const FORMATS_RULES: &[(&str, &[&str])] = &[
+    ("eplan_symbols", &["charset"]),
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
     ("exporters", &["analysis", "charset", "collected_files", "crate::export3d", "crate::page_files", "crate::page_image", "dxf", "exporters", "ext", "frame", "model", "page_select", "params", "ref_drawing", "render", "svg"]),
     ("ifc_properties", &["analysis", "params", "tables"]),
-    ("importers", &["crate::ifc_properties", "exporters"]),
+    ("importers", &["crate::eplan_symbols", "crate::ifc_properties", "exporters"]),
     ("page_files", &["collected_files", "forms", "model", "page_tree", "projects", "structure", "zip"]),
     ("page_image", &["analysis", "crate::page_files", "model", "plotstyle", "svg"]),
     ("simulation", &["analysis", "model", "simulation"]),

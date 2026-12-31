@@ -259,12 +259,13 @@ pub fn title_block_choice(ui: &mut egui::Ui, prj: &Project, names: &[String], ti
 }
 
 /// The choice of a plot frame, empty: the project's.
-pub fn frame_choice(ui: &mut egui::Ui, prj: &Project, names: &[String], frame: &mut String) {
+pub fn frame_choice(ui: &mut egui::Ui, prj: &Project, frame: &mut String) {
     let shown = if frame.is_empty() { tr("(project default)").to_string() } else { openecraft_core::frame::display_name(frame) };
     egui::ComboBox::from_id_salt("pgframe").selected_text(shown).show_ui(ui, |ui| {
         ui.selectable_value(frame, String::new(), tr("(project default)"));
-        for n in names {
-            ui.selectable_value(frame, n.clone(), openecraft_canvas::with_standard(prj, "plot_frame", n, openecraft_core::frame::display_name(n)));
+        let label = |n: &str| openecraft_canvas::with_standard(prj, "plot_frame", n, openecraft_core::frame::display_name(n));
+        if let Some(n) = super::pages_ui::frame_choices(ui, prj, frame, label) {
+            *frame = n;
         }
     });
 }
@@ -1222,7 +1223,6 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
     session.draw_analysis(false);
     if pi < session.prj.pages.len() {
         let tb_names = openecraft_core::forms::names(&session.prj);
-        let frame_names = openecraft_core::frame::names(&session.prj);
         let page_aspects = session.prj.structures.page_aspects();
         let structures = session.prj.structures.clone();
         let reports = report_list(session, "");
@@ -1278,7 +1278,7 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                     ui.end_row();
                     ui.label(tr("Plot frame"));
                     let mut frame = pg.frame.clone();
-                    frame_choice(ui, prj, &frame_names, &mut frame);
+                    frame_choice(ui, prj, &mut frame);
                     if frame != pg.frame {
                         steps.push(PageStep::Frame(frame));
                     }

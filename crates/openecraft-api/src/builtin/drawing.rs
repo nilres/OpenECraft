@@ -4224,7 +4224,7 @@ fn move_circuit_section(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let at = on_page(prj, to, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     let (clip, names) = openecraft_core::section_cut::cut(prj, i, &sel, a.str("prefix").unwrap_or_default().trim());
-    let ids = openecraft_core::ops::paste(prj, to, &clip, at);
+    let ids = ops::paste_as(prj, to, &clip, at, ops::PasteTags::Keep).items;
     if !inside_page(prj, to) {
         return Err(tr("The section does not fit on the page there").to_string());
     }

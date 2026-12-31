@@ -978,7 +978,7 @@ fn routing_table(prj: &Project, r: &openecraft_core::routing3d::Routing) -> Tabl
     ]);
     for (i, it) in r.items.iter().enumerate() {
         let names: Vec<&str> = it.enclosures.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.as_str()).collect();
-        let routed = it.routed();
+        let routed = it.whole();
         let mm = |v: f32| if routed { format!("{v:.0}") } else { "–".into() };
         let cells = vec![
             it.kind.title().into(),
@@ -2621,4 +2621,18 @@ fn the_terminal_strips_go_through_the_pages_as_often_for_many_strips_as_for_few(
     let ((few, small), (many, large)) = (walks(12), walks(48));
     assert!(many > 2 * few, "{few} and {many} strips");
     assert_eq!((small, large), (2, 2));
+}
+
+/// The connections of the terminals went through all pages for the type of every terminal.
+#[test]
+fn the_connections_of_terminals_go_through_the_pages_as_often_for_many_as_for_few() {
+    let walks = |pages: usize| {
+        let prj = openecraft_core::sample::scale_project(pages);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let conns = openecraft_core::netlist::connections(&prj, &nl, &open);
+        let before = openecraft_core::strips::walks();
+        assert!(!points::terminals(&prj, &conns, &nl).rows.is_empty());
+        openecraft_core::strips::walks() - before
+    };
+    assert_eq!((walks(12), walks(48)), (2, 2));
 }

@@ -91,6 +91,9 @@ fn a_part_is_given_to_several_tags_or_to_none() {
     assert!(prj.devices.contains_key("+CAB1-K1") && prj.devices.contains_key("+CAB1-K2"));
     assert_eq!(set_part(&mut prj, &[device("+CAB1-K1")], Part::Letters, "K"), Ok(0));
     assert_eq!(set_part(&mut prj, &[device("+CAB1-K1")], Part::Identifier(Aspect::Location), "+CAB1"), Ok(0), "with its sign too");
+    // The same object twice is one change.
+    assert_eq!(set_part(&mut prj, &[device("-Q1"), device("-Q1")], Part::Counter, "12"), Ok(1));
+    assert!(prj.devices.contains_key("-Q12"));
     // Two that would be one, one that is there already, a counter that is none, and an object without a tag.
     let refused = |prj: &crate::model::Project, objects: &[Object], part: Part, value: &str| set_part(&mut prj.clone(), objects, part, value).is_err();
     assert!(refused(&prj, &[device("+CAB1-K1"), device("+CAB1-K2")], Part::Counter, "5"));

@@ -573,6 +573,8 @@ primera copia, con una vista previa de todas las copias hasta entonces); los ext
 los símbolos, textos, imágenes y formas seleccionados sobre o debajo de los demás de su
 tipo (comandos `bring_to_front`, `send_to_back`); *Traer adelante* y *Enviar atrás* solo pasan el siguiente que se
 solapa con ellos (`bring_forward`, `send_backward`). El menú contextual de la página tiene los cuatro en *Orden*.
+*Propiedades…* (F2) en el mismo menú abre las propiedades de lo seleccionado, y *Capa* muestra las capas con una marca en la
+actual y pone todos los textos, formas, cotas e imágenes seleccionados en la que se pulsa, en un solo paso de deshacer.
 
 **Grupos** (*Inicio › Agrupar objetos*, *Desagrupar*): un clic en uno de los objetos agrupados de una página los
 selecciona todos, y se mueven, copian y borran juntos. Los grupos se anidan, y *Desagrupar* deshace solo el exterior. Las

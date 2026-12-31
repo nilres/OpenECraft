@@ -60,3 +60,15 @@ fn damaged_records_neither_hang_nor_come_half() {
     let cut = Row::new(17, 1, field(4999, &[1]));
     assert!(export(&files(database("", 300, &[("Page", vec![page()]), ("Function", vec![cut])]))).is_err());
 }
+
+/// Records that stand twice in a damaged file, each inside the one before, are written once: else each level doubles the text.
+#[test]
+fn a_record_that_stands_twice_is_written_once() {
+    let page = Row::new(4, 9, [field(1101, &text("1")), properties(11, &[(11011, "x")])].concat());
+    let rows = (0..40u32).flat_map(|n| {
+        let owner = if n == 0 { object(4, 9) } else { object(17, n) };
+        [(); 2].map(|()| Row::new(17, n + 1, field(401, &owner)))
+    });
+    let text = exported(database("", 900, &[("Page", vec![page]), ("Function", rows.collect())]));
+    assert_eq!(text.matches("<O17 ").count(), 40);
+}

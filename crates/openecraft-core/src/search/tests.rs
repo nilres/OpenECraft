@@ -220,6 +220,20 @@ fn a_regular_expression_finds_and_replaces_with_its_groups_on_the_pages_given() 
     assert!(replace(&mut prj, &bad, "x").is_err());
 }
 
+/// The structure is typed as the project shows it, with its own signs; the usual ones are read too.
+#[test]
+fn the_structure_is_read_with_the_signs_of_the_project() {
+    let mut prj = structured();
+    let found = |prj: &Project, structure: &str| find(prj, &Query { kinds: vec![Kind::Device], structure: structure.into(), ..Query::new("M1") }).map(|hits| hits.into_iter().map(|h| h.text).collect::<Vec<_>>());
+    let below = found(&prj, "=A1.B2+L2").unwrap();
+    assert!(!below.is_empty());
+    prj.structures.notation.set(crate::structure::Aspect::Location, Some("@"), None);
+    prj.structures.notation.set(crate::structure::Aspect::Function, None, Some("="));
+    for structure in ["=A1=B2@L2", "@L2", "+L2"] {
+        assert_eq!(found(&prj, structure), Ok(below.clone()), "{structure}");
+    }
+}
+
 #[test]
 fn replacing_keeps_to_the_structure() {
     let mut prj = structured();

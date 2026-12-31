@@ -97,3 +97,13 @@ fn no_changed_byte_makes_the_reader_panic() {
 fn a_backup_without_a_database_is_refused() {
     assert!(Files::from_backup(&backup(&[("readme.txt".into(), b"x".to_vec())])).is_err());
 }
+
+/// Every single list is small enough; together they are not.
+#[test]
+fn the_lists_of_a_database_have_a_limit_together() {
+    let files = files(database("", 300, &[("Page", rows())]));
+    let open = || Database::open(&files, "").unwrap();
+    assert!(open().records("Page").is_ok());
+    let why = open().limited(4050).records("Page").unwrap_err();
+    assert!(why.contains("MB"), "{why}");
+}

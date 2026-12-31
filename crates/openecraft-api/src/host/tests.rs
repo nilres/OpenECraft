@@ -697,6 +697,37 @@ mod released_pages {
     }
 
     #[test]
+    fn terminals_and_addresses_of_released_pages_change_only_in_the_next_revision() {
+        let p = Plugins::new(Vec::<String>::new());
+        let mut prj = demo_project();
+        for (name, a) in [("set_station", json!({ "name": "PLC1" })), ("set_plc_card", json!({ "card": "-A1", "station": "PLC1" }))] {
+            p.run(p.command(name).unwrap(), &mut prj, &args(a)).unwrap();
+        }
+        revision::create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+        let id = openecraft_core::strips::terminals(&prj, "-X1")[0].id;
+        let before = prj.clone();
+        for (name, a) in [
+            ("number_terminals", json!({ "strip": "-X1", "start": 50 })),
+            ("swap_terminal_sides", json!({ "strip": "-X1", "ids": [id] })),
+            ("address_station", json!({ "station": "PLC1", "input_start": 42 })),
+        ] {
+            let mut h = History::new(&prj);
+            let run = |prj: &mut Project, h: &mut History, start: bool| {
+                let mut a = args(a.clone());
+                a.insert("start_revision".into(), json!(start));
+                p.run_txn(p.command(name).unwrap(), h, prj, EngineOrigin::Mcp, true, &a).map(|_| ())
+            };
+            let e = run(&mut prj, &mut h, false).expect_err(name);
+            assert!(e.contains("start_revision") && crate::kind_of(&e) == crate::ErrorKind::Locked, "{name}: {e}");
+            assert!(prj == before && h.undo_steps() == 0, "{name}");
+            run(&mut prj, &mut h, true).unwrap_or_else(|e| panic!("{name}: {e}"));
+            assert!(prj != before && prj.pages.iter().any(|pg| !pg.locked), "{name}");
+            h.undo(&mut prj);
+            assert!(prj == before, "{name}");
+        }
+    }
+
+    #[test]
     fn a_page_locked_without_a_revision_gets_its_snapshot_first() {
         let (p, mut prj, tag, on) = released();
         prj.revisions.clear();

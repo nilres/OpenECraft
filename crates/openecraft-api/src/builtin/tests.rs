@@ -1126,3 +1126,35 @@ fn a_repair_that_is_the_users_choice_is_no_quick_fix() {
     prj.devices.entry("-ZZ-K2".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "zz.k1".into(), id, ..Default::default() });
     assert_eq!(fixes(&prj, "part_number_case"), [false]);
 }
+
+/// A misspelt or mistyped setting inside an object or a list is refused: it would count as not given, and a rule for one kind
+/// of net would become one for every net.
+#[test]
+fn settings_inside_a_parameter_are_checked() {
+    let p = Plugins::new(Vec::<String>::new());
+    let before = demo_project();
+    let mut prj = before.clone();
+    let page = prj.page_full_name(&prj.pages[2]);
+    let cable = "GEN.CBL-5G2.5";
+    for (name, args) in [
+        ("wiring_rules", serde_json::json!({ "rules": [null] })),
+        ("wiring_rules", serde_json::json!({ "rules": ["star"] })),
+        ("wiring_rules", serde_json::json!({ "rules": [{ "kinds": "pe", "shape": "star" }] })),
+        ("wiring_rules", serde_json::json!({ "rules": [{ "kind": 5 }] })),
+        ("cable_selection", serde_json::json!({ "list": [{ "part": cable, "max_voltage": "300" }] })),
+        ("cable_selection", serde_json::json!({ "list": [{ "part": cable, "voltage": 300 }] })),
+        ("cable_end_rules", serde_json::json!({ "rules": [{ "by": "tag", "end": "source", "letter": "M" }] })),
+        ("duplicate_pages", serde_json::json!({ "pages": page, "adapt": [{ "page": page, "name": 5 }] })),
+        ("duplicate_pages", serde_json::json!({ "pages": page, "adapt": [{ "page": page, "title": "Copy" }] })),
+        ("duplicate_pages", serde_json::json!({ "pages": page, "number": { "start": "20" } })),
+        ("set_cross_references", serde_json::json!({ "prefixes": { "schematic": 5 } })),
+        ("set_panel_label_scheme", serde_json::json!({ "name": "S", "rules": [{ "item": "device", "hide": true }] })),
+        ("set_part_components", serde_json::json!({ "part": "GEN.SV-24DC", "components": [{ "part": "GEN.CB-1NC", "count": 3 }] })),
+    ] {
+        let why = p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap()).expect_err(&format!("{name} {args}"));
+        assert!(!why.trim().is_empty() && prj == before, "{name} {args}");
+    }
+    // Null counts as not given.
+    let rule = serde_json::json!({ "rules": [{ "kind": "pe", "shape": "star", "first": null }] });
+    p.run(p.command("wiring_rules").unwrap(), &mut prj, rule.as_object().unwrap()).unwrap();
+}

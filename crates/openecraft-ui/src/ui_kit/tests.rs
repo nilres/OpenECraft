@@ -268,3 +268,62 @@ fn a_line_type_button_shows_the_types_and_takes_one() {
     assert!(lines > 10 && changed, "{lines} {changed}");
     assert_eq!(chosen, 1);
 }
+
+#[test]
+fn a_menu_goes_to_the_next_line_of_a_wrapped_row_instead_of_being_squeezed() {
+    let ctx = egui::Context::default();
+    for enabled in [true, false] {
+        let mut rects = Vec::new();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            rects.clear();
+            ui.set_max_width(200.0);
+            ui.horizontal_wrapped(|ui| {
+                rects.push(ui.add_sized([185.0, 20.0], egui::Button::new("first")).rect);
+                rects.push(menu_button_if(ui, enabled, "Sort by this", |_| {}).rect);
+            });
+        })
+        .textures_delta
+        .clear();
+        assert!(rects[1].top() >= rects[0].bottom() && rects[1].left() <= rects[0].left() + 1.0, "{enabled}: {rects:?}");
+        assert!(rects[1].width() > 2.0 * rects[1].height(), "one line of text: {rects:?}");
+    }
+}
+
+#[test]
+fn a_combo_box_begins_a_line_where_it_does_not_fit() {
+    let ctx = egui::Context::default();
+    let mut rects = Vec::new();
+    ctx.run_ui(egui::RawInput::default(), |ui| {
+        rects.clear();
+        ui.set_max_width(300.0);
+        ui.horizontal_wrapped(|ui| {
+            for _ in 0..3 {
+                wrap_before(ui, 120.0);
+                rects.push(ui.add_enabled_ui(true, |ui| egui::ComboBox::from_id_salt(rects.len()).selected_text("No check scheme").show_ui(ui, |_| {})).inner.response.rect);
+            }
+        });
+    })
+    .textures_delta
+    .clear();
+    assert!(rects[0].top() == rects[1].top() && rects[2].top() >= rects[0].bottom() && rects[2].left() == rects[0].left(), "{rects:?}");
+}
+
+#[test]
+fn a_text_field_keeps_its_width_in_a_column_of_a_grid() {
+    let ctx = egui::Context::default();
+    let mut text = String::new();
+    let mut width = 0.0;
+    for _ in 0..3 {
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            egui::Grid::new("fields").num_columns(3).show(ui, |ui| {
+                ui.label("Terminals");
+                width = ui.add(text_field(ui, &mut text, 200.0)).rect.width();
+                ui.label("I10.4");
+                ui.end_row();
+            });
+        })
+        .textures_delta
+        .clear();
+    }
+    assert!(width >= 200.0, "{width}");
+}

@@ -21,15 +21,12 @@ pub const AUTOMATIC_NAMES: Param = optional("automatic_names", Kind::Bool, tr_co
 pub const NUMBER: Param = optional("number", Kind::Object, tr_const!("Numbers the copies: {start, step, per_structure, subpages, count_subpages, keep_interval, keep_text} as in renumber_pages, without a start from the next free number; names given in adapt stay"));
 
 /// What `number` takes.
-const NUMBER_KEYS: [&str; 7] = ["start", "step", "per_structure", "subpages", "count_subpages", "keep_interval", "keep_text"];
+const NUMBER_KEYS: [(&str, Kind); 7] = [("start", Kind::Int), ("step", Kind::Int), ("per_structure", Kind::Bool), ("subpages", Kind::Bool), ("count_subpages", Kind::Bool), ("keep_interval", Kind::Bool), ("keep_text", Kind::Bool)];
 
 /// Gives the copies the names of the numbering `number`, where none is given; `at` is their place in `to`.
 pub fn number(adapt: &mut Adapt, from: &Project, chosen: &[usize], to: &Project, at: usize, a: &Args) -> Result<(), String> {
     let Some(value) = a.value("number").filter(|v| !v.is_null()) else { return Ok(()) };
-    let fields = value.as_object().ok_or_else(|| tr_fmt!("{} must be an object", "number"))?;
-    if let Some(key) = fields.keys().find(|k| !NUMBER_KEYS.contains(&k.as_str())) {
-        return Err(tr_fmt!("Unknown setting: {}", key));
-    }
+    let fields = settings_in(value, "number", &NUMBER_KEYS)?;
     let opts = numbering_of(&Args(fields), adapt.next_number(from, chosen, to, at))?;
     let names = numbering::page_names(&adapt.copies_alone(from, chosen, to, at), &opts);
     for (page, name) in adapt.pages.iter_mut().zip(names).filter(|(p, _)| p.name.as_deref().is_none_or(|n| n.trim().is_empty())) {
@@ -68,8 +65,10 @@ pub fn adapt_of(from: &Project, chosen: &[usize], a: &Args, start: Adapt) -> Res
     for (n, &i) in chosen.iter().enumerate() {
         change(&mut adapt.pages[n], &from.pages[i], a)?;
     }
+    let known: Vec<(&str, Kind)> = ["page", "name", "description"].into_iter().chain(Aspect::ALL.iter().map(|asp| asp.key())).chain(PAGE_ASPECTS.iter().map(|k| k.key)).map(|key| (key, Kind::Str)).collect();
     for row in a.value("adapt").and_then(Value::as_array).into_iter().flatten() {
         let fields = row.as_object().ok_or_else(|| tr_fmt!("{} must be a list of objects", "adapt"))?;
+        settings_in(row, "adapt", &known)?;
         let row = Args(fields);
         let named = row.str("page").map(str::trim).unwrap_or_default();
         let i = structure::find_page(from, named)?.filter(|i| chosen.contains(i));

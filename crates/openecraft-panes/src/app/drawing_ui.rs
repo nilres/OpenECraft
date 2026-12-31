@@ -27,8 +27,10 @@ use openecraft_ui::row_menu::{self, Offered};
 use super::attrs::{Attr, PlaceRows};
 use super::xref_ui::interruption_title;
 use egui::RichText;
+use std::collections::BTreeSet;
 
 mod attrs;
+pub use attrs::layer_step;
 pub mod steps;
 use steps::{drawing_step, same, Done, Step};
 
@@ -210,6 +212,34 @@ pub fn layer_combo(ui: &mut egui::Ui, id_source: &str, layer: &mut String, names
             ui.selectable_value(layer, n.clone(), n);
         }
     });
+}
+
+/// The layers of the items of `selection` that are on one ("" is the default layer).
+pub fn selected_layers(page: &Page, selection: &BTreeSet<u64>) -> BTreeSet<String> {
+    selection.iter().filter_map(|id| graphics::item_layer(page, *id)).map(String::from).collect()
+}
+
+/// The entries of a menu with the layers of the project; gives the one clicked. The layer of the selected items has a
+/// check mark, unless they are on several (`current`).
+pub fn layer_choices(ui: &mut egui::Ui, prj: &Project, current: &BTreeSet<String>) -> Option<String> {
+    let mut chosen = None;
+    egui::ScrollArea::vertical().max_height(400.0).show(ui, |ui| {
+        let names = graphics::layer_names(prj).into_iter().filter(|n| !n.is_empty());
+        for name in std::iter::once(String::new()).chain(names) {
+            let on = current.len() == 1 && current.contains(&name);
+            let title = if name.is_empty() { tr("(default)") } else { &name };
+            let entry = egui::Button::selectable(on, (icons::room(ui), title));
+            let r = ui.add_enabled(on || crate::editor::layer_usable(prj, &name), entry).on_disabled_hover_text(tr("A hidden or locked layer cannot take new items"));
+            if on {
+                icons::before_text(ui, &r, Icon::Check, true);
+            }
+            if r.clicked() {
+                chosen = Some(name);
+                ui.close();
+            }
+        }
+    });
+    chosen
 }
 
 /// The name of a point of the segment table of `s`.
