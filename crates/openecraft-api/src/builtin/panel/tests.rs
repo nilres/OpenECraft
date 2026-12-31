@@ -580,8 +580,8 @@ fn the_panel_commands_make_typed_steps_that_undo() {
         ("list_mounting_planes", json!({})),
         ("list_mounting_points", json!({ "enclosure": "+CAB1" })),
         ("list_constraints", json!({ "enclosure": "+CAB1" })),
-        ("list_panel_label_schemes", json!({})),
         ("list_panel_dimensions", json!({ "enclosure": "+CAB1" })),
+        ("list_panel_label_schemes", json!({})),
     ];
     c.reads(CTX_COMMANDS, &reads);
     c.covers(CTX_COMMANDS);
