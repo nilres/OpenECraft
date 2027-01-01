@@ -1644,6 +1644,16 @@ fn paste_shield(prj: &Project, clip: &Clip, clip_tag: &str, s: &mut SymbolInst) 
 
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
+    paste_with(prj, page_i, clip, at, false)
+}
+
+/// Pastes items moved from another page of the project, as [`paste`] but with their tags, terminal numbers and PLC
+/// addresses kept: the functions of a device that stays elsewhere go on belonging to it.
+pub fn paste_moved(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u64> {
+    paste_with(prj, page_i, clip, at, true).items
+}
+
+fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool) -> Pasted {
     let clip = &*with_main_functions(prj, clip);
     // An older clip or macro holds the order of its strips and plugs by designation, or the older keys of imported symbols.
     let upgraded;
@@ -1697,7 +1707,7 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     let continuing: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.box_role.is_device() && !copied.contains(s.tag.as_str())).map(|s| target.complete(&source.relative(&s.tag))).collect();
     let own_function = |s: &&SymbolInst| !s.is_shield_point() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection));
     let placed_tag = |s: &SymbolInst| target.complete(&source.relative(&s.tag));
-    let numbered: BTreeSet<String> = clip.symbols.iter().filter(own_function).map(placed_tag).filter(|t| existing.contains(t) && !continuing.contains(t)).collect();
+    let numbered: BTreeSet<String> = clip.symbols.iter().filter(own_function).map(placed_tag).filter(|t| !moved && existing.contains(t) && !continuing.contains(t)).collect();
     let devices: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.tag.is_empty() && !s.is_shield_point()).map(placed_tag).filter(|t| !continuing.contains(t)).collect();
     renumber_nested(prj, &devices, |t| numbered.contains(t), &existing, &mut reserved, &mut rename);
     // The new ids by the ids of the clip (those of a clip from elsewhere may repeat).
@@ -1746,7 +1756,7 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
         if s.is_shield_point() { paste_shield(prj, clip, &clip_tag, &mut s); }
         if let Some(def) = prj.symbol(&s.sym) {
             match s.func(&def) {
-                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
+                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !moved && !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
                     if let Some(n) = rename.get(&s.tag) {
                         s.set_tag(n.clone());
                     } else {
@@ -1759,10 +1769,10 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
                         s.set_tag(n);
                     }
                 }
-                Func::Terminal if s.label.chars().all(|c| c.is_ascii_digit()) => {
+                Func::Terminal if !moved && s.label.chars().all(|c| c.is_ascii_digit()) => {
                     s.label = terminal_numbers.number(prj, &s);
                 }
-                Func::Plug(kind) => {
+                Func::Plug(kind) if !moved => {
                     // A plug is one device: a plug the target has already gets a new tag.
                     if placed.contains(&s.tag) && !joins.contains(&s.tag) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
                         let n = new_tag(prj, &s.tag, def.letter, &mut reserved);
@@ -1775,7 +1785,7 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
                     }
                 }
                 // Points on a card the target has already take its next free addresses.
-                Func::Plc if existing.contains(&s.tag) && def.plc_channel.is_none() && def.plc_channels.is_empty()
+                Func::Plc if !moved && existing.contains(&s.tag) && def.plc_channel.is_none() && def.plc_channels.is_empty()
                     && (crate::plc_hw::parse_address(&s.label).is_some() || plc_hw::parse_word_address(&s.label).is_some()) => {
                     s.label = next_plc_address(prj, &def, &s.tag);
                 }

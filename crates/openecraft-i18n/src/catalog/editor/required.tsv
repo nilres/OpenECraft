@@ -1189,9 +1189,11 @@ Cut length step cables	Ablängschritt Kabel	Pas de coupe câbles	Paso de corte m
 Cut length step tubes	Ablängschritt Schläuche	Pas de coupe tuyaux	Paso de corte tubos
 Cut length step wires	Ablängschritt Drähte	Pas de coupe fils	Paso de corte cables
 Cut level	Waagerechter Schnitt	Coupe horizontale	Corte horizontal
+Cut section	Ausschnitt trennen	Couper la section	Cortar sección
 Cut the 3D view open at a plane: what lies beyond it is left out	Die 3D-Ansicht an einer Ebene aufschneiden: Was dahinter liegt, wird weggelassen	Ouvrir la vue 3D selon un plan : ce qui se trouve au-delà est omis	Abrir la vista 3D por un plano: se omite lo que queda más allá
 Cutout {}	Ausschnitt {}	Découpe {}	Recorte {}
 Cuts the model open at a plane: what lies beyond it is left out	Schneidet das Modell an einer Ebene auf: was dahinter liegt, entfällt	Coupe le modèle selon un plan : ce qui est au-delà est omis	Corta el modelo por un plano: lo que queda más allá se omite
+Cuts the selection out with its connections kept: each wire cut gets an interruption point of the same new number here and in the section, ready to paste on another page	Schneidet die Auswahl aus und behält ihre Verbindungen: jede getrennte Leitung erhält hier und im Ausschnitt einen Unterbrechungspunkt mit derselben neuen Nummer, bereit zum Einfügen auf einer anderen Seite	Coupe la sélection en gardant ses liaisons : chaque fil coupé reçoit un point d'interruption du même nouveau numéro ici et dans la section, prête à coller sur une autre page	Corta la selección conservando sus conexiones: cada hilo cortado recibe un punto de interrupción con el mismo número nuevo aquí y en la sección, lista para pegar en otra página
 Cutting allowance per end	Schnittzugabe je Ende	Surlongueur de coupe par extrémité	Margen de corte por extremo
 Cycle time	Zykluszeit	Temps de cycle	Tiempo de ciclo
 DC leads	DC-Leitungen	Câbles DC	Cables CC
@@ -4120,6 +4122,7 @@ Second page below	Zweite Seite unten	Deuxième page en dessous	Segunda página d
 Second page in new window	Zweite Seite in neuem Programmfenster	Deuxième page dans une nouvelle fenêtre	Segunda página en una ventana nueva
 Second page on the right	Zweite Seite rechts	Deuxième page à droite	Segunda página a la derecha
 Seconds from a change to its automatic save (10 to 600)	Sekunden von einer Änderung bis zu ihrer automatischen Speicherung (10 bis 600)	Secondes entre une modification et son enregistrement automatique (10 à 600)	Segundos desde un cambio hasta su guardado automático (de 10 a 600)
+Section cut with {} interruption points; paste it on another page	Ausschnitt mit {} Unterbrechungspunkten getrennt; auf einer anderen Seite einfügen	Section coupée avec {} points d'interruption ; collez-la sur une autre page	Sección cortada con {} puntos de interrupción; péguela en otra página
 Section in 3D	Schnitt in 3D	Coupe en 3D	Corte en 3D
 Section of its first page	Abschnitt seiner ersten Seite	Section de sa première page	Sección de su primera página
 Section properties	Abschnittseigenschaften	Propriétés de la section	Propiedades de la sección

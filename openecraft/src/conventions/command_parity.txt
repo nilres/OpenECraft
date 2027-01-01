@@ -56,6 +56,7 @@ copy_title_block	command	set_title_block
 copy_user_symbol	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.rs
 create_revision	gap	revision workflow: without approvers revision::create releases at once, so a command may only make a draft	crates/openecraft-panes/src/app/revisions_ui.rs
 cut	gap	delete_items on a page, delete_panel_items in the panel layout; not certain for every kind of item, as delete	openecraft/src/app/commands_ui.rs
+cut_section	command	move_circuit_section
 decide_revision	person	approving or rejecting a revision; its preparation is a gap (submit_revision)	crates/openecraft-panes/src/app/revisions_ui.rs
 default_title_block	command	set_default_title_block
 delete	gap	delete_items: not certain for every kind of item (dimensions, definition points, regions)	openecraft/src/app/commands_ui.rs

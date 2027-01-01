@@ -52,6 +52,7 @@ pub enum Cmd {
     Quit,
     // Home
     Cut,
+    CutSection,
     Copy,
     Paste,
     MultipleCopy,
@@ -530,6 +531,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
     matches!(
         cmd,
         Cmd::Cut
+            | Cmd::CutSection
             | Cmd::Paste
             | Cmd::ReplaceSymbol
             | Cmd::CopySymbolToProject
@@ -780,6 +782,8 @@ pub static ALL: &[Def] = &[
     d(C::Quit, "quit", tr_const!("Quit"), I::Quit),
     // ---------------------------------------------------------------- home
     d(C::Cut, "cut", tr_const!("Cut"), I::Cut),
+    d(C::CutSection, "cut_section", tr_const!("Cut section"), I::Interruption)
+        .tip(tr_const!("Cuts the selection out with its connections kept: each wire cut gets an interruption point of the same new number here and in the section, ready to paste on another page")),
     d(C::Copy, "copy", tr_const!("Copy"), I::Copy),
     d(C::Paste, "paste", tr_const!("Paste"), I::Paste).tip(tr_const!("Copy / cut / paste (devices get new tags)")),
     d(C::MultipleCopy, "multiple_copy", tr_const!("Multiple copy…"), I::MultiCopy),

@@ -335,6 +335,13 @@ mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen,
 `autoconnect`
 nimmt auch die IDs von Verbindungssymbolen.
 
+## Einen Ausschnitt trennen
+
+*Start › Ausschnitt trennen* schneidet die Auswahl aus und behält ihre Verbindungen: Jede Leitung, die den Ausschnitt verlässt, endet an einem
+Unterbrechungspunkt mit der nächsten freien Nummer, und der Ausschnitt nimmt einen Punkt derselben Nummer an einer kurzen Leitung mit. Auf einer
+anderen Seite eingefügt ist er verbunden wie zuvor, und jeder Punkt verweist auf sein Gegenstück. Der Befehl `move_circuit_section` erledigt beides in
+einem Schritt, mit einem `prefix` für die Nummern.
+
 ## Quelle und Ziel
 
 Jede Verbindung läuft von einer Quelle zu einem Ziel: das *Von* und *Nach* der
