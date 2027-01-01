@@ -47,6 +47,7 @@ A name expected at the end of the program	У кінці програми очі�
 A name expected instead of {}	Замість {} очікується ім’я
 A page named {} already exists	Сторінка з назвою {} вже існує
 A page needs a name	Сторінці потрібна назва
+A page of the PDF file has no size or is too large	Сторінка файлу PDF не має розміру або завелика
 A pair the current passes through joins connection point {} to itself	Пара, через яку проходить струм, з'єднує точку підключення {} саму з собою
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Допоміжний засіб проєктування, а не підтвердження за нормою: підтримувана освітленість приміщення за світлорозподілами його світильників і світлом, яке відбивають його поверхні та меблі, без денного світла
@@ -357,7 +358,6 @@ Communication	Зв’язок
 Communication and data	Зв’язок і дані
 Communication module	Комунікаційний модуль
 Compact enclosure (wall-mounted)	Компактний корпус (настінний)
-Comparison schemes	Схеми порівняння
 Completed	Завершено
 Components must be UL listed or recognized (UL 508A, 29)	Компоненти мають бути UL listed або recognized (UL 508A, 29)
 Compressed air	Стиснене повітря
@@ -697,7 +697,6 @@ Every page but the report pages; the report blocks stay to generate them again	�
 Excel workbook	Книга Excel
 Exhaust {} open to the atmosphere (no silencer)	Випуск {} відкритий в атмосферу (без глушника)
 Explosion protection marking	Маркування вибухозахисту
-Export profiles	Профілі експорту
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Експортує специфікацію з даними довідника номенклатури; імпортує номери ERP, ціни, запаси й терміни поставки
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Експортує пристрої та з’єднання «точка-точка» для проєктування друкованих плат; імпортує призначення виробів і описи компонентів
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Експортує пристрої та потенціали як список з’єднань KiCad для редактора друкованих плат; імпортує номери виробів і описи зі списку з’єднань або специфікації KiCad (CSV)
@@ -954,7 +953,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Ударостійкість (IK)
-Import schemes	Схеми імпорту
 Imported A3 landscape, {} columns	Імпортовано A3 альбомна, стовпців: {}
 Imported A3 portrait, {} columns	Імпортовано A3 книжкова, стовпців: {}
 Imported A4 landscape, {} columns	Імпортовано A4 альбомна, стовпців: {}
@@ -1436,7 +1434,6 @@ Number of switch positions	Кількість положень перемика�
 Number of symbols	Кількість символів
 Number of undo steps	Кількість кроків скасування
 Numbering schemes of the library items	Схеми нумерації елементів бібліотеки
-Numbering schemes of the revision index	Схеми нумерації індексу ревізії
 Numbers (1, 2, 3)	Цифри (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
@@ -2171,6 +2168,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Структурне позначення {} не визначено в керуванні структурою
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Структурне позначення {} не повинно містити пробілів і знаків = + - & # / :
 Structure identifier {} must not contain the reserved character {}	Структурне позначення {} не повинно містити зарезервований знак {}
+Structure identifier {} must not have an empty level	Структурне позначення {} не повинно мати порожнього рівня
 Structure identifiers	Структурні позначення
 Structure overview	Огляд структури
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Підкласи редакції 2009 року: -KF1 реле, -QA1 контактор, -SF1 кнопка
@@ -2440,7 +2438,6 @@ The revision is not in review	Ревізія не на рецензуванні
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Вибраного стилю ревізій більше немає в жодному стандарті проєкту, і він не діє: виберіть інший або відновіть його файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
 The scale must be greater than 0	Масштаб має бути більшим за 0
-The scheme needs a name	Схемі потрібна назва
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляція зупинилася на {} с у кроці {}: схемі та програмі ПЛК потрібно забагато обчислень. Задайте менше очікування або довший цикл ПЛК
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути

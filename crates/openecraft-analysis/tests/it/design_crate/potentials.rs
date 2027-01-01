@@ -394,6 +394,30 @@ fn a_potential_of_its_own_wins_and_equally_near_ones_cancel() {
 }
 
 #[test]
+fn an_interruption_point_with_a_number_changes_no_colour_before_or_after_it() {
+    // Issue #2816: L1, breaker -Q1, residual current device -D1, then the interruption point `1` to the next page.
+    let circuit = |interrupted: bool| {
+        let mut prj = Project::new_default();
+        sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+        let feed = wire(&mut prj, 100.0, 100.0, 100.0, 116.0);
+        sym(&mut prj, "cb1", 100.0, 120.0, "-Q1", "");
+        let between = wire(&mut prj, 100.0, 124.0, 100.0, 136.0);
+        sym(&mut prj, "cb1", 100.0, 140.0, "-D1", "");
+        let after = wire(&mut prj, 100.0, 144.0, 100.0, 160.0);
+        let mut wires = vec![feed, between, after];
+        if interrupted {
+            sym(&mut prj, "intr", 100.0, 160.0, "", "1");
+            sym(&mut prj, "intr", 200.0, 100.0, "", "1");
+            wires.push(wire(&mut prj, 200.0, 100.0, 200.0, 116.0));
+        }
+        wires.into_iter().map(|w| { let p = props(&prj, w); (p.potential, p.color, p.cross_section) }).collect::<Vec<_>>()
+    };
+    let l1 = ("L1".to_string(), "BK".to_string(), "2.5 mm²".to_string());
+    assert_eq!(circuit(false), vec![l1.clone(); 3]);
+    assert_eq!(circuit(true), vec![l1; 4]);
+}
+
+#[test]
 fn the_potential_continues_past_interruption_points_with_other_names() {
     // -F3 feeds the next page through the interruption point 3L1, and a second breaker there.
     let feed = |label: &str| {

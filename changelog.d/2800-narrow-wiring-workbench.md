@@ -1,0 +1,1 @@
+- **Narrow workbenches (#2800):** the details of a wire or a device in the wiring and the mounting workbench go on in the next row where the window is narrow, so that the *Wired* button and the 3D view keep their place.

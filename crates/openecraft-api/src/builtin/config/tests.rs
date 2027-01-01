@@ -16,7 +16,7 @@ fn the_configurator_commands_make_typed_steps_that_undo() {
 #[test]
 fn made_by_names_the_rule_of_pages_items_and_devices() {
     let (p, mut prj) = crate::builtin::step_testing::setup();
-    let lib = openecraft_core::macros::MacroLibrary { macros: vec![openecraft_core::macros::from_page(&prj.pages[1], "Motor")] };
+    let lib = openecraft_core::macros::MacroLibrary { macros: vec![openecraft_core::macros::from_page(&prj.pages[1], "Motor")], ..Default::default() };
     let by_hand = prj.pages[1].symbols.iter().find(|s| !s.tag.is_empty()).unwrap().clone();
     let run = |prj: &mut Project, name: &str, args: Value| p.run(p.command(name).unwrap(), prj, args.as_object().unwrap());
     let rules = run(&mut prj, "add_rule", json!({ "macro": "Motor", "values": "NAME=Pump" })).unwrap();

@@ -37,6 +37,24 @@ fn letters_of_device_names() {
     assert_eq!(letters_of("-KF3").as_deref(), Some("KF"));
     assert_eq!(letters_of("-1CR2").as_deref(), Some("CR"));
     assert_eq!(letters_of("-12"), None);
+    // Page first on a page with a sub-page (#2808).
+    assert_eq!(letters_of("-2.12F").as_deref(), Some("F"));
+    assert_eq!(letters_of("-2.1.12CR3").as_deref(), Some("CR"));
+    assert_eq!(letters_of("-2.12"), None);
+    assert_eq!(letters_of("-.F1"), None);
+}
+
+#[test]
+fn a_second_run_numbers_tags_that_begin_with_a_sub_page() {
+    // Issue #2808: `-2.13K` had no letters for the next run, which left it as it was.
+    let mut prj = project();
+    prj.pages[0].name = "2.1".into();
+    let by_page = DeviceNumbering { format: "page & column & letter".into(), ..Default::default() };
+    renumber_devices(&mut prj, &by_page);
+    assert!(tags(&prj).iter().any(|t| t.starts_with("-2.1") && t.ends_with('K')), "{:?}", tags(&prj));
+    assert_eq!(renumber_devices(&mut prj, &by_page), []);
+    renumber_devices(&mut prj, &DeviceNumbering::default());
+    assert_eq!(tags(&prj), ["-K1", "-K2", "-K3", "-X4", "=A2-K1"]);
 }
 
 #[test]
@@ -130,6 +148,26 @@ fn pages_are_renumbered_with_subpages_and_structures() {
     prj.pages[0].locked = true;
     let plan = plan_pages(&prj, &PageNumbering { pages: vec![0, 1], ..Default::default() });
     assert_eq!(plan, [(1, "2".to_string())], "released pages keep their name");
+}
+
+#[test]
+fn sub_pages_stay_below_a_released_page() {
+    // Issue #2802: page 2 is released and keeps its name, so 2.a must not become 51.a.
+    let named = |names: &[&str], locked: usize, start: u32| {
+        let mut prj = Project { pages: Vec::new().into(), ..Default::default() };
+        for name in names {
+            let id = prj.new_id();
+            prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+        }
+        prj.pages[locked].locked = true;
+        renumber_pages(&mut prj, &PageNumbering { start, ..Default::default() });
+        prj.pages.iter().map(|p| p.name.clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(named(&["1", "2", "2.a", "2.b", "3", "3.a"], 1, 50), ["50", "2", "2.a", "2.b", "52", "52.a"]);
+    // A released sub-page keeps its name; the others follow their page.
+    assert_eq!(named(&["1", "1.a", "1.b"], 1, 50), ["50", "1.a", "50.b"]);
+    // The run starts at a released sub-page.
+    assert_eq!(named(&["7.a", "7.b", "8"], 0, 50), ["7.a", "7.b", "51"]);
 }
 
 #[test]
