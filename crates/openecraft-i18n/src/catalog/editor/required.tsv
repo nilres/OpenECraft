@@ -1729,9 +1729,11 @@ Everything solid	Alles undurchsichtig	Tout opaque	Todo opaco
 Example projects	Beispielprojekte	Projets d'exemple	Proyectos de ejemplo
 Example: {}	Beispiel: {}	Exemple : {}	Ejemplo: {}
 Exceptions	Ausnahmen	Exceptions	Excepciones
+Exchange device tags	Betriebsmittelkennzeichen tauschen	Échanger les repères d'appareils	Intercambiar identificadores de dispositivos
 Exchange log	Austauschprotokoll	Journal des échanges	Registro de intercambios
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Artikel mit einer globalen Artikeldatenbank (openecraft-parts-server) austauschen oder das EPLAN Data Portal lesen	Échanger des articles avec une base d'articles globale (openecraft-parts-server) ou lire l'EPLAN Data Portal	Intercambiar artículos con una base de datos global (openecraft-parts-server) o leer el EPLAN Data Portal
 Exchange source and target	Quelle und Ziel vertauschen	Permuter source et cible	Intercambiar origen y destino
+Exchange tags	Kennzeichen tauschen	Échanger les repères	Intercambiar identificadores
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Austausch mit ERP, PDM, PLM, ECAD, MCAD, Einkauf und Drahtkonfektionierautomaten	Échange avec ERP, PDM, PLM, ECAD, CAO mécanique, achats et machines de câblage	Intercambio con ERP, PDM, PLM, ECAD, MCAD, compras y máquinas de cableado
 Explain the selected items and how they are connected.	Erkläre die ausgewählten Objekte und wie sie verbunden sind.	Explique les éléments sélectionnés et comment ils sont connectés.	Explica los elementos seleccionados y cómo están conectados.
 Explain this message of the project check and how to fix it: {}	Erkläre diese Meldung der Projektprüfung und wie sie sich beheben lässt: {}	Explique ce message du contrôle du projet et comment le corriger : {}	Explica este mensaje de la comprobación del proyecto y cómo corregirlo: {}
@@ -5556,6 +5558,7 @@ Turns in reverse	Dreht im Linkslauf	Tourne en marche arrière	Gira en marcha inv
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Dreht die Verbindung der gewählten Leitung um: ihre Quelle wird zum Ziel; die Abschlüsse bleiben an ihren Anschlüssen	Inverse la liaison du fil sélectionné : sa source devient la cible ; les terminaisons restent à leurs points de connexion	Invierte la conexión del hilo seleccionado: su origen pasa a ser el destino; las terminaciones se quedan en sus puntos de conexión
 Tutorial: {}	Tutorial: {}	Tutoriel : {}	Tutorial: {}
 Twin ferrules where two wires share a connection point	Zwillingsaderendhülsen, wo zwei Leitungen einen Anschlusspunkt teilen	Embouts doubles là où deux fils partagent un point de connexion	Punteras dobles donde dos cables comparten un punto de conexión
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Zwei auf der Seite gewählte Betriebsmittel tauschen ihre Kennzeichen; jedes behält seine Funktionen, Artikel, Daten und Verbindungen	Deux appareils sélectionnés sur la page échangent leurs repères ; chacun garde ses fonctions, articles, données et liaisons	Dos dispositivos seleccionados en la página intercambian sus identificadores; cada uno conserva sus funciones, artículos, datos y conexiones
 Two fingers	Zwei Finger	Deux doigts	Dos dedos
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Zwei Flügel, jeder an seiner äußeren Kante angeschlagen; Betriebsmittel auf der Tür gehen mit dem Flügel unter ihrer Mitte	Deux vantaux, chacun articulé sur son bord extérieur ; les appareils sur la porte suivent le vantail sous leur milieu	Dos hojas, cada una con bisagra en su borde exterior; los dispositivos de la puerta van con la hoja bajo su centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Hier müssen zwei Verbindungslinien im rechten Winkel zusammentreffen. Bei eingeschaltetem Auto-Connect werden Anschlusspunkte, die ihren Armen gegenüberliegen, mit ihr verdrahtet.	Deux fils doivent se rejoindre ici à angle droit. Avec l'auto-connexion activée, les points de connexion face à ses bras y sont reliés.	Aquí deben unirse dos cables en ángulo recto. Con la autoconexión activada, los puntos de conexión enfrentados a sus brazos se cablean a ella.
@@ -6142,6 +6145,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} air-termination rods	{} Fangstangen	{} tiges captrices	{} puntas captadoras
 {} already exists on the project server.	{} gibt es auf dem Projektserver schon.	{} existe déjà sur le serveur de projets.	{} ya existe en el servidor de proyectos.
 {} and the shipped symbols	{} und die mitgelieferten Symbole	{} et les symboles fournis	{} y los símbolos suministrados
+{} and {} exchanged their tags	{} und {} haben ihre Kennzeichen getauscht	{} et {} ont échangé leurs repères	{} y {} han intercambiado sus identificadores
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} sind keine Projektdateien: Ziehen Sie eine Projektdatei (.oec, .oecz) hierher, um sie zu öffnen; einen Ordner öffnet Datei › Öffnen	{} ne sont pas des fichiers de projet : déposez un fichier de projet (.oec, .oecz) pour en ouvrir un ; un dossier s'ouvre avec Fichier › Ouvrir	{} no son archivos de proyecto: suelte un archivo de proyecto (.oec, .oecz) para abrir uno; una carpeta se abre con Archivo › Abrir
 {} are not projects: drop a project file or folder to open one	{} sind keine Projekte: Ziehen Sie eine Projektdatei oder einen Projektordner hierher, um das Projekt zu öffnen	{} ne sont pas des projets : déposez un fichier ou un dossier de projet pour en ouvrir un	{} no son proyectos: suelte un archivo o una carpeta de proyecto para abrir uno
 {} at {}, {}	{} um {}, {}	{} à {}, {}	{} a las {}, {}
@@ -6240,6 +6244,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} von {} bis {} Uhr: {} lx	{} de {} h à {} h : {} lx	{} de {} a {} h: {} lx
 {} function texts copied	{} Funktionstexte kopiert	{} textes de fonction copiés	{} textos de función copiados
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} erzeugte Seiten im Projekt (eine, deren Regel jetzt etwas anderes ergibt, wird mit den Änderungen darauf ersetzt)	{} pages générées dans le projet (une page dont la règle donne maintenant autre chose est remplacée, avec ses modifications)	{} páginas generadas en el proyecto (una cuya regla da ahora otro resultado se reemplaza, con sus cambios)
+{} gets the tag {}, and the other way round	{} erhält das Kennzeichen {} und umgekehrt	{} reçoit le repère {}, et inversement	{} recibe el identificador {}, y viceversa
 {} grants on the project	{} Zuweisungen für das Projekt	{} attributions sur le projet	{} asignaciones en el proyecto
 {} h	{} h	{} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h Sonnenschein, {} kWh/m² im Jahr am Boden	{} h d'ensoleillement, {} kWh/m² par an au sol	{} h de sol, {} kWh/m² al año en el suelo

@@ -440,6 +440,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Kaçış yolu: cal
 Every macro box of the project	Projenin tüm makro kutuları
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bir bağlantının kaynağını ve hedefini tek adımda değiştirir; her ucun sonlandırmaları ve diğer verileri bağlantı noktasında kalır
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Bir yerleştirmenin sembolünü aynı sayıda bağlantı noktası olan bir sembolle değiştirir; veriler ve teller korunur. update_symbol farklı sayıda bağlantı noktası olan bir sembolü de kabul eder
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	İki cihazın etiketlerini tek adımda değiş tokuş eder: her biri fonksiyonlarını, parçalarını, verilerini, yerlerini ve bağlantılarını korur
 Explain a page	Sayfayı açıkla
 Explains the circuits and devices of a page	Bir sayfanın devrelerini ve cihazlarını açıklar
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Projeyi list_exports formatlarından birinde dışa aktarır; ikili formatlar (dwg, jt) için çıktı dosyası gerekir
@@ -1594,6 +1595,7 @@ T-connections: dot, large_dot or none	T bağlantıları: dot, large_dot veya non
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T parçası: gövdenin yönü; köprü: bağlantının geldiği taraf (left, right, up veya down)
 Tag new devices by the format (default off: letter & n)	Yeni cihazları biçime göre etiketle (varsayılan kapalı: letter & n)
 Tag of the enclosure the view shows (default: that of the page); a page can show several	Görünüşün gösterdiği panonun etiketi (varsayılan: sayfanınki); bir sayfa birden çok pano gösterebilir
+Tag of the other device	Diğer cihazın etiketi
 Tag of the terminal strip, e.g. -X1	Klemens şeridinin etiketi, ör. -X1
 Tags of the devices that move it back	Onu geri hareket ettiren cihazların etiketleri
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Açık oldukları veya çalıştıkları sürece onu ileri hareket ettiren cihazların etiketleri, boşlukla ayrılmış; geri yönde dönen bir motor onu geri hareket ettirir

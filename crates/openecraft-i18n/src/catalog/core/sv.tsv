@@ -2982,6 +2982,7 @@ yellow	gul
 {} cannot be sent: another item of the master library has its file {}	{} kan inte skickas: ett annat objekt i huvudbiblioteket har dess fil {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} kan inte skickas: ett annat objekt i huvudbiblioteket har denna nyckel (skicka även det objektet, eller byt namn på detta)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} kan inte skickas: projektet har det inte i en egen fil (dess nyckel eller filnamn är inte unikt)
+{} cannot exchange its tag with itself	{} kan inte byta beteckning med sig själv
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} ändringar i operationsjournalen står i konflikt med ändringar som gjorts i filerna under tiden: filerna behåller sina värden
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen på filerna som ett annat program har ändrat sedan dess
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} ändringar av hela fält i operationsjournalen kan inte tillämpas igen: journalen innehåller inte deras värden
@@ -3023,6 +3024,7 @@ yellow	gul
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is a cable or a harness and cannot be merged with a device	{} är en kabel eller ett kablage och kan inte slås ihop med en apparat
+{} is a cable or a harness and cannot exchange its tag with a device	{} är en kabel eller en kabelstam och kan inte byta beteckning med en apparat
 {} is a colour code of IEC 60757	{} är en färgkod enligt IEC 60757
 {} is a further placement of a function with another device tag	{} är en ytterligare placering av en funktion med en annan apparatbeteckning
 {} is a further placement of a placement, not of a function	{} är en ytterligare placering av en placering, inte av en funktion

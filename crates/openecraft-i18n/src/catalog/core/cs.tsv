@@ -2979,6 +2979,7 @@ yellow	žlutá
 {} cannot be sent: another item of the master library has its file {}	{} nelze odeslat: jiná položka hlavní knihovny má její soubor {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} nelze odeslat: jiná položka hlavní knihovny má tento klíč (odešlete i tu položku, nebo tuto přejmenujte)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} nelze odeslat: projekt ji nemá ve vlastním souboru (její klíč nebo název souboru není jedinečný)
+{} cannot exchange its tag with itself	{} si nemůže vyměnit označení samo se sebou
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Změny deníku operací v rozporu se změnami provedenými mezitím v souborech: {}; soubory si ponechávají své hodnoty
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity na soubory, které mezitím změnil jiný program: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Změny celých polí v deníku operací nelze znovu použít, deník neobsahuje jejich hodnoty: {}
@@ -3020,6 +3021,7 @@ yellow	žlutá
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
 {} is a cable or a harness and cannot be merged with a device	{} je kabel nebo kabelový svazek a nelze ho sloučit s přístrojem
+{} is a cable or a harness and cannot exchange its tag with a device	{} je kabel nebo kabelový svazek a nemůže si vyměnit označení s přístrojem
 {} is a colour code of IEC 60757	{} je barevný kód podle IEC 60757
 {} is a further placement of a function with another device tag	{} je další umístění funkce s jiným označením přístroje
 {} is a further placement of a placement, not of a function	{} je další umístění jiného umístění, ne funkce

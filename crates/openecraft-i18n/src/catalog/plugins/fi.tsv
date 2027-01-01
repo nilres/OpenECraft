@@ -763,6 +763,7 @@ Every group (board, strip …) on pages of its own	Jokainen ryhmä (jakokeskus, 
 Every macro box of the project	Kaikki projektin makrolaatikot
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Vaihtaa liitännän lähteen ja kohteen yhdessä vaiheessa; kunkin pään päätteet ja muut tiedot jäävät sen liitäntäpisteeseen
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vaihtaa sijoituksen symbolin toiseen, jossa on sama määrä liitäntäpisteitä; tiedot ja johdot säilyvät. update_symbol hyväksyy myös symbolin, jossa niitä on eri määrä
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Vaihtaa kahden laitteen tunnukset keskenään yhdessä vaiheessa: kumpikin säilyttää toimintonsa, osansa, tietonsa, paikkansa ja yhteytensä
 Explain a page	Selitä sivu
 Explains the circuits and devices of a page	Selittää sivun virtapiirit ja laitteet
 Export name as shown by list_exports (default: the export of the profile)	Viennin nimi komennon list_exports mukaisesti (oletus: profiilin vienti)
@@ -2795,6 +2796,7 @@ TT system: earth resistance RA of the exposed parts in Ω (0: not given)	TT-jär
 Tag new devices by the format (default off: letter & n)	Tunnista uudet laitteet muodon mukaan (oletuksena pois: letter & n)
 Tag of the container in the segment the object goes into	Segmentissä olevan säilön tunnus, johon objekti sijoitetaan
 Tag of the counterpart plug, e.g. -X11	Vastaliittimen laitetunnus, esim. -X11
+Tag of the other device	Toisen laitteen tunnus
 Tag of the planning object (empty: the segment)	Suunnitteluobjektin tunnus (tyhjä: segmentti)
 Tag of the terminal strip, e.g. -X1	Riviliitinriman tunnus, esim. -X1
 Tags of the devices that move it back	Sitä takaisin liikuttavien laitteiden tunnukset

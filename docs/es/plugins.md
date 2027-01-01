@@ -1640,6 +1640,10 @@ regleteros, conectores, tarjetas PLC o cabezas de estación PLC, ni dos equipos 
 resultados en el informe de inspección y ensayo. Sin `merge` se rechaza un identificador
 existente.
 
+`exchange_device_tags` intercambia los identificadores de dos dispositivos (`tag`, `other`) en un paso: cada uno
+conserva su id, funciones, artículos, datos, lugares y conexiones. Se rechazan los cables y mazos, y los
+dispositivos con funciones en páginas liberadas.
+
 `delete_device` acepta el identificador `tag` de un dispositivo y lo elimina de todo el
 proyecto: sus funciones en todas las páginas, sus posiciones en la disposición del armario
 y sus datos de dispositivo. Las páginas que no se pueden editar conservan sus funciones

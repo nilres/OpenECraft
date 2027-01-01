@@ -1165,9 +1165,11 @@ Everything solid	Her şey opak
 Example projects	Örnek projeler
 Example: {}	Örnek: {}
 Exceptions	İstisnalar
+Exchange device tags	Cihaz etiketlerini değiş tokuş et
 Exchange log	Değişim günlüğü
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Parçaları global bir parça veritabanıyla (openecraft-parts-server) değiş tokuş edin veya EPLAN Data Portal'ı okuyun
 Exchange source and target	Kaynak ve hedefi değiştir
+Exchange tags	Etiketleri değiş tokuş et
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP, PDM, PLM, ECAD, MCAD, satın alma ve kablo işleme makineleriyle veri değişimi
 Explain the selected items and how they are connected.	Seçili öğeleri ve nasıl bağlandıklarını açıkla.
 Explain this message of the project check and how to fix it: {}	Proje kontrolünün bu mesajını ve nasıl düzeltileceğini açıkla: {}
@@ -3779,6 +3781,7 @@ Turns forward	İleri yönde dönüyor
 Turns in reverse	Geri yönde dönüyor
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Seçili kablonun bağlantısını ters çevirir: kaynağı hedef olur; sonlandırmalar bağlantı noktalarında kalır
 Twin ferrules where two wires share a connection point	İki telin bir bağlantı noktasını paylaştığı yerlerde ikiz yüksükler
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Sayfada seçili iki cihaz birbirinin etiketini alır; her biri fonksiyonlarını, parçalarını, verilerini ve bağlantılarını korur
 Two fingers	İki parmak
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	İki kanat, her biri dış kenarından menteşeli; kapıdaki cihazlar ortalarının altındaki kanatla birlikte hareket eder
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Burada iki tel dik açıyla birleşmeli. Otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır.
@@ -4199,6 +4202,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} paratoner çubuğu
 {} already exists on the project server.	{} proje sunucusunda zaten var.
 {} and the shipped symbols	{} ve birlikte gelen semboller
+{} and {} exchanged their tags	{} ve {} etiketlerini değiş tokuş etti
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} proje dosyası değil: açmak için bir proje dosyası (.oec, .oecz) bırakın; bir klasör Dosya › Aç ile açılır
 {} are not projects: drop a project file or folder to open one	{} proje değil: açmak için bir proje dosyası veya klasörü bırakın
 {} at {}, {}	{} saat {}, {}
@@ -4273,6 +4277,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} {} ile {} arası: {} lx
 {} function texts copied	{} fonksiyon metni kopyalandı
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	Projede {} oluşturulmuş sayfa (kuralı artık başka bir sonuç veren sayfa, üzerindeki değişikliklerle birlikte değiştirilir)
+{} gets the tag {}, and the other way round	{}, {} etiketini alır ve tersi
 {} grants on the project	Projede {} yetki ataması
 {} h	{} sa
 {} h of sunshine, {} kWh/m² a year on the ground	{} sa güneşlenme, zeminde yılda {} kWh/m²

@@ -2976,6 +2976,7 @@ yellow	sárga
 {} cannot be sent: another item of the master library has its file {}	{} nem küldhető el: a törzskönyvtár egy másik eleméé a fájlja: {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} nem küldhető el: a törzskönyvtár egy másik elemének ez a kulcsa (küldje el azt az elemet is, vagy nevezze át ezt)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} nem küldhető el: a projekt nem saját fájlban tartja (a kulcsa vagy a fájlneve nem egyedi)
+{} cannot exchange its tag with itself	{} nem cserélhet azonosítót önmagával
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	A műveletnapló {} módosítása ütközik a fájlokon időközben végzett módosításokkal: a fájlok megtartják értékeiket
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva azokra a fájlokra, amelyeket egy másik program időközben módosított
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	A műveletnapló egész mezőkre vonatkozó {} módosítása nem alkalmazható újra: a napló nem tartalmazza az értékeiket
@@ -3016,6 +3017,7 @@ yellow	sárga
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
 {} is a cable or a harness and cannot be merged with a device	{} kábel vagy kábelköteg, ezért nem vonható össze készülékkel
+{} is a cable or a harness and cannot exchange its tag with a device	{} kábel vagy kábelköteg, és nem cserélhet azonosítót készülékkel
 {} is a colour code of IEC 60757	A(z) {} az IEC 60757 színkódja
 {} is a further placement of a function with another device tag	{} egy másik készülékazonosítójú funkció további elhelyezése
 {} is a further placement of a placement, not of a function	{} egy elhelyezés további elhelyezése, nem egy funkcióé

@@ -2978,6 +2978,7 @@ yellow	galben
 {} cannot be sent: another item of the master library has its file {}	{} nu poate fi trimis: alt element al bibliotecii principale are fișierul său {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} nu poate fi trimis: alt element al bibliotecii principale are această cheie (trimiteți și acel element sau redenumiți-l pe acesta)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} nu poate fi trimis: proiectul nu îl păstrează într-un fișier propriu (cheia sau numele fișierului nu este unic)
+{} cannot exchange its tag with itself	{} nu își poate schimba identificatorul cu el însuși
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} modificări din jurnalul operațiilor sunt în conflict cu modificări făcute între timp în fișiere: fișierele își păstrează valorile
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou peste fișierele pe care un alt program le-a modificat între timp
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} modificări ale unor câmpuri întregi din jurnalul operațiilor nu pot fi aplicate din nou: jurnalul nu conține valorile lor
@@ -3018,6 +3019,7 @@ yellow	galben
 {} is a built-in scheme	{} este o schemă integrată
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
 {} is a cable or a harness and cannot be merged with a device	{} este un cablu sau un cablaj și nu poate fi unit cu un dispozitiv
+{} is a cable or a harness and cannot exchange its tag with a device	{} este un cablu sau un cablaj și nu își poate schimba identificatorul cu un dispozitiv
 {} is a colour code of IEC 60757	{} este un cod de culoare IEC 60757
 {} is a further placement of a function with another device tag	{} este o plasare suplimentară a unei funcții cu alt identificator de dispozitiv
 {} is a further placement of a placement, not of a function	{} este o plasare suplimentară a unei plasări, nu a unei funcții

@@ -2841,6 +2841,7 @@ yellow	黄色
 {} cannot be sent: another item of the master library has its file {}	无法发送 {}：主库的另一个条目占用了其文件 {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	无法发送 {}：主库的另一个条目具有此键（请同时发送该条目，或重命名此条目）
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	无法发送 {}：项目没有将其保存在单独的文件中（其键或文件名重复）
+{} cannot exchange its tag with itself	{} 不能与自身交换标识符
 {} differences taken over	已采用 {} 处差异
 {} does not take these values	{} 不接受这些值
 {} does not take {} and {}	{} 不接受 {} 和 {}
@@ -2875,6 +2876,7 @@ yellow	黄色
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
 {} is a cable or a harness and cannot be merged with a device	{} 是电缆或线束，不能与设备合并
+{} is a cable or a harness and cannot exchange its tag with a device	{} 是电缆或线束，不能与设备交换标识符
 {} is a colour code of IEC 60757	{} 是 IEC 60757 的颜色代码
 {} is a further placement of a function with another device tag	{} 是具有其他设备标识的功能的附加放置
 {} is a further placement of a placement, not of a function	{} 是放置的附加放置, 而不是功能的附加放置

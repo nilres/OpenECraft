@@ -1120,9 +1120,11 @@ Everything solid	Tutto opaco
 Example projects	Progetti di esempio
 Example: {}	Esempio: {}
 Exceptions	Eccezioni
+Exchange device tags	Scambia sigle dispositivi
 Exchange log	Registro di scambio
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Scambia articoli con un database articoli globale (openecraft-parts-server) o leggi l'EPLAN Data Portal
 Exchange source and target	Scambia fonte e destinazione
+Exchange tags	Scambia sigle
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Scambio con ERP, PDM, PLM, ECAD, MCAD, acquisti e macchine per la lavorazione dei conduttori
 Explain the selected items and how they are connected.	Spiega gli elementi selezionati e come sono collegati.
 Explain this message of the project check and how to fix it: {}	Spiega questo messaggio della verifica del progetto e come risolverlo: {}
@@ -3658,6 +3660,7 @@ Turns forward	Ruota in marcia avanti
 Turns in reverse	Ruota in marcia indietro
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Inverte la connessione del filo selezionato: la fonte diventa la destinazione; le terminazioni restano ai loro punti di connessione
 Twin ferrules where two wires share a connection point	Puntalini doppi dove due conduttori condividono un punto di connessione
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Due dispositivi selezionati sulla pagina si scambiano le sigle; ognuno mantiene funzioni, articoli, dati e collegamenti
 Two fingers	Due dita
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Due ante, ciascuna incernierata sul suo bordo esterno; i dispositivi sulla porta seguono l'anta sotto il loro centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Qui devono incontrarsi due conduttori ad angolo retto. Con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati.
@@ -4065,6 +4068,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} aste di captazione
 {} already exists on the project server.	{} esiste già sul server di progetto.
 {} and the shipped symbols	{} e i simboli forniti
+{} and {} exchanged their tags	{} e {} si sono scambiati le sigle
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} non sono file di progetto: rilasciare un file di progetto (.oec, .oecz) per aprirlo; una cartella si apre con File › Apri
 {} are not projects: drop a project file or folder to open one	{} non sono progetti: rilasciare un file o una cartella di progetto per aprirlo
 {} at {}, {}	{} alle {}, {}
@@ -4138,6 +4142,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} dalle {} alle {}: {} lx
 {} function texts copied	{} testi di funzione copiati
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} pagine generate nel progetto (una pagina la cui regola ora dà un altro risultato viene sostituita, con le modifiche su di essa)
+{} gets the tag {}, and the other way round	{} riceve la sigla {} e viceversa
 {} grants on the project	{} assegnazioni sul progetto
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h di insolazione, {} kWh/m² all'anno al suolo

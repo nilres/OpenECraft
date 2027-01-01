@@ -1120,9 +1120,11 @@ Everything solid	Allt ogenomskinligt
 Example projects	Exempelprojekt
 Example: {}	Exempel: {}
 Exceptions	Undantag
+Exchange device tags	Byt apparatbeteckningar
 Exchange log	Utbyteslogg
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Utbyt artiklar med en global artikeldatabas (openecraft-parts-server) eller läs EPLAN Data Portal
 Exchange source and target	Byt källa och mål
+Exchange tags	Byt beteckningar
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Utbyte med ERP, PDM, PLM, ECAD, MCAD, inköp och kabelbearbetningsmaskiner
 Explain the selected items and how they are connected.	Förklara de markerade objekten och hur de är anslutna.
 Explain this message of the project check and how to fix it: {}	Förklara det här meddelandet från projektkontrollen och hur det åtgärdas: {}
@@ -3658,6 +3660,7 @@ Turns forward	Roterar framåt
 Turns in reverse	Roterar bakåt
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Vänder förbindelsen för den valda ledaren: dess källa blir målet; avslutningarna stannar vid sina anslutningspunkter
 Twin ferrules where two wires share a connection point	Dubbla ändhylsor där två ledare delar en anslutningspunkt
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Två apparater som är markerade på sidan tar varandras beteckning; var och en behåller sina funktioner, artiklar, data och förbindningar
 Two fingers	Två fingrar
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Två blad, vart och ett med gångjärn i sin ytterkant; utrustning på dörren följer bladet under dess mitt
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Här måste två ledare mötas i rät vinkel. Med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det.
@@ -4065,6 +4068,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} spetsledare
 {} already exists on the project server.	{} finns redan på projektservern.
 {} and the shipped symbols	{} och de medföljande symbolerna
+{} and {} exchanged their tags	{} och {} har bytt beteckningar
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} är inte projektfiler: släpp en projektfil (.oec, .oecz) för att öppna den; en mapp öppnas med Arkiv › Öppna
 {} are not projects: drop a project file or folder to open one	{} är inte projekt: släpp en projektfil eller projektmapp för att öppna den
 {} at {}, {}	{} kl. {}, {}
@@ -4138,6 +4142,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} från kl. {} till {}: {} lx
 {} function texts copied	{} funktionstexter kopierade
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} genererade sidor i projektet (en sida vars regel nu ger något annat ersätts, med ändringarna på den)
+{} gets the tag {}, and the other way round	{} får beteckningen {}, och tvärtom
 {} grants on the project	{} tilldelningar för projektet
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h solsken, {} kWh/m² per år på marken

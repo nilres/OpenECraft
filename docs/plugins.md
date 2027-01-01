@@ -1537,6 +1537,10 @@ main functions are left to the checks. Two terminal strips, plugs, PLC cards or 
 stations are not merged, nor two devices that both have results in the inspection and test
 report. Without `merge` a tag that exists is refused.
 
+`exchange_device_tags` exchanges the tags of two devices (`tag`, `other`) in one step: each keeps its id,
+functions, parts, data, places and connections. Cables and harnesses, and devices with functions on released
+pages, are refused.
+
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages
 that cannot be edited keep their functions (`kept`). Delete completely in the editor
