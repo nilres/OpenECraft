@@ -499,6 +499,7 @@ No connection point {}	Ingen anslutningspunkt {}
 No connection {}	Ingen förbindelse {}
 No core {} on cable {}	Ingen ledare {} i kabeln {}
 No device {}	Ingen apparat {}
+No enclosure named {}	Ingen kapsling med namnet {}
 No enclosure {}	Ingen kapsling {}
 No escape route {}	Ingen utrymningsväg {}
 No fixing {}	Ingen fästning {}
@@ -791,6 +792,7 @@ Revision {}	Revision {}
 Rework	Omarbetning
 Right	Höger
 Right side	Höger sida
+Rights	Behörigheter
 Role	Roll
 Roles	Roller
 Roof	Tak

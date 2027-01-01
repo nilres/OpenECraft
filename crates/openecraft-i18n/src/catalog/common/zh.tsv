@@ -490,6 +490,7 @@ No connection point {}	没有连接点 {}
 No connection {}	没有连接 {}
 No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No device {}	没有设备 {}
+No enclosure named {}	没有名为 {} 的机柜
 No enclosure {}	没有机柜 {}
 No escape route {}	没有疏散路线 {}
 No fixing {}	没有固定件 {}
@@ -780,6 +781,7 @@ Revision {}	修订 {}
 Rework	返工
 Right	右
 Right side	右侧
+Rights	权限
 Role	角色
 Roles	角色
 Roof	顶板

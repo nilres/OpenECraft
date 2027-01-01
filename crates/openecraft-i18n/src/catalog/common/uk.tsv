@@ -499,6 +499,7 @@ No connection point {}	Немає точки підключення {}
 No connection {}	Немає з’єднання {}
 No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
+No enclosure named {}	Немає корпусу з назвою {}
 No enclosure {}	Немає корпусу {}
 No escape route {}	Немає евакуаційного шляху {}
 No fixing {}	Немає кріплення {}
@@ -791,6 +792,7 @@ Revision {}	Ревізія {}
 Rework	Доопрацювання
 Right	Праворуч
 Right side	Права сторона
+Rights	Права
 Role	Роль
 Roles	Ролі
 Roof	Дах

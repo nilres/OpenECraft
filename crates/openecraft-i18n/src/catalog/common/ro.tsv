@@ -499,6 +499,7 @@ No connection point {}	Niciun punct de conectare {}
 No connection {}	Nicio conexiune {}
 No core {} on cable {}	Niciun fir {} pe cablul {}
 No device {}	Niciun dispozitiv {}
+No enclosure named {}	Nicio carcasă cu numele {}
 No enclosure {}	Nicio carcasă {}
 No escape route {}	Nicio cale de evacuare {}
 No fixing {}	Nicio fixare {}
@@ -791,6 +792,7 @@ Revision {}	Revizia {}
 Rework	Remaniere
 Right	Dreapta
 Right side	Partea dreaptă
+Rights	Drepturi
 Role	Rol
 Roles	Roluri
 Roof	Plafon
