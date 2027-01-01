@@ -1897,6 +1897,7 @@ impl App {
             Purpose::ImportInto => self.import_into_loaded(ctx, &loaded),
             Purpose::MissingWords => self.missing_words_loaded(ctx, &loaded),
             Purpose::Drawing => self.import_drawing(ctx, &loaded),
+            Purpose::CutoutOutline(id) => self.cutout_outline(ctx, id, &loaded.bytes),
             Purpose::RefDrawing(target) => self.ref_drawing_file(ctx, target, &loaded),
             Purpose::KicadBoard => self.import_kicad_board(ctx, &loaded),
             Purpose::FloorPlan(level) => {

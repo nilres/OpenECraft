@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Tak�
 Altitude of the site in m	Nadmořská výška místa v m
 Ambient temperature of the conductors in °C	Okolní teplota vodičů v °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Objekt bez vlastní hodnoty převezme hodnotu nejvnitřnější oblasti, která jej obsahuje a hodnotu má
+An outline is the shape and the size of the cutout	Obrys je tvar i velikost výřezu
 An outline needs {} points at least	Obrys potřebuje alespoň {} bodů
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ukotvení podél osy: free, start:<mm>, center:<mm>, end:<mm> nebo stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Úhel ve stupních, proti směru hodinových ručiček
@@ -227,6 +228,7 @@ Core designation to put it before; without it: at the end	Označení žíly, př
 Corner points in metres	Rohové body v metrech
 Corner points on the mounting plate in mm	Rohové body na montážní desce v mm
 Corner radius of a rectangular cutout in mm	Poloměr rohu obdélníkového výřezu v mm
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Rohy volného výřezu v mm od libovolného bodu, x doprava a y dolů, např. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Rohy obrysu v mm, alespoň 3, např. 0,0 100,0 100,80
 Correction of the time estimate	Korekce odhadu času
 Cost of free air against ducts and routing paths	Cena volného vedení oproti kanálům a trasám vedení
@@ -477,6 +479,7 @@ Give a macro or the name of one the project has	Zadejte makro nebo název makra 
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
 Give either view or definition	Zadejte buď view, nebo definition
 Give only one of {}	Zadejte jen jedno z {}
+Give the corners of the outline or a drawing, not both	Zadejte rohy obrysu, nebo výkres, ne obojí
 Give the latitude and the longitude together	Zadejte zeměpisnou šířku a délku společně
 Give the latitude and the longitude: the reference point of the plot has none	Zadejte zeměpisnou šířku a délku: vztažný bod pozemku je nemá
 Give the month and the day together	Zadejte měsíc a den společně
@@ -1347,7 +1350,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Nastaví, zda kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně (výchozí zapnuto)
 Settings levels	Úrovně nastavení
 Settings of the project resolved through the program default, company, workstation, user and project levels	Nastavení projektu určená úrovněmi výchozí hodnota programu, firma, pracovní stanice, uživatel a projekt
-Shape of a cutout: rect, round, slot, hexagon or octagon	Tvar výřezu: rect, round, slot, hexagon nebo octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Tvar výřezu: rect, round, slot, hexagon nebo octagon (volný pomocí outline nebo dxf)
 Share of the capacity kept free in percent	Podíl kapacity ponechaný volný v procentech
 Share of the opening that frame and bars take, 0 to less than 1	Podíl otvoru, který zabírají rám a příčky, 0 až méně než 1
 Share of the wire's length from its start, 0 to 1	Podíl délky vodiče od začátku, 0 až 1
@@ -1495,6 +1498,7 @@ Text height in mm (default 3.5)	Výška textu v mm (výchozí 3.5)
 Text in id, name or order number	Text v ID, názvu nebo objednacím čísle
 Text in the key or name	Text v klíči nebo názvu
 Text in the line or a translation	Text v řádku nebo v překladu
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Text výkresu DXF, jehož největší uzavřený obrys je výřez (čáry, oblouky, křivky a kružnice, v jednotce výkresu)
 Text of the file	Text souboru
 Text to find; empty: fill	Hledaný text; prázdné: vyplnit
 Text when everything is released, e.g. AS BUILT	Text, když je vše uvolněno, např. SKUTEČNÉ PROVEDENÍ
@@ -1779,6 +1783,7 @@ X of the point in mm from the left of the enclosure	X bodu v mm od levé strany 
 X position in mm	Poloha X v mm
 Y of the point in mm from the top of the enclosure	Y bodu v mm od horní strany skříně
 Y position in mm (downwards)	Poloha Y v mm (směrem dolů)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}“ není roh: dvě čísla s čárkou, např. 60,40
 along needs the side auto	along vyžaduje stranu auto
 any, wires, cables or tubes	any, wires, cables nebo tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) nebo document (&)

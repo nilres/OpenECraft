@@ -87,6 +87,9 @@ impl App {
                 }
             }
         }
+        if let Some(id) = self.panel_ui.outline_file.take() {
+            self.io.open(ctx, crate::io::Purpose::CutoutOutline(id));
+        }
         if std::mem::take(&mut self.panel_ui.open_parts) {
             self.run(ctx, crate::commands::Cmd::PartsManagement);
         }
@@ -97,6 +100,15 @@ impl App {
             self.add_page(PageKind::Mounting(id));
             self.set_workspace(Workspace::Schematic);
         }
+    }
+
+    /// Gives the cutout `id` the outline of a drawing.
+    pub(super) fn cutout_outline(&mut self, ctx: &egui::Context, id: u64, bytes: &[u8]) {
+        let Some(name) = self.session.prj.layout.enclosures.iter().find(|e| e.item(id).is_some()).map(|e| e.name.clone()) else { return };
+        let done = openecraft_dwg::dwg::drawing_dxf(bytes).and_then(|dxf| {
+            openecraft_panes::app::plugins_ui::run_named(&mut self.session, &self.plugins, "set_panel_item", serde_json::json!({ "enclosure": name, "id": id, "dxf": dxf }))
+        });
+        self.notify(ctx, done.map_or_else(|e| e, |_| tr("The cutout has the outline of the drawing").to_string()));
     }
 }
 

@@ -83,6 +83,7 @@ Also what inactive project options switch off; these hits name their option	無�
 Altitude of the site in m	設置場所の標高 (m)
 Ambient temperature of the conductors in °C	導体の周囲温度 (°C)
 An object without a value of its own takes the value of the innermost region that contains it and has one	自身の値を持たないオブジェクトは、それを含み値を持つ最も内側の領域の値を受け取ります
+An outline is the shape and the size of the cutout	輪郭は切り欠きの形状と寸法です
 An outline needs {} points at least	輪郭には {} 点以上が必要です
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	軸方向のアンカー: free、start:<mm>、center:<mm>、end:<mm>、または stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度）、反時計回り
@@ -223,6 +224,7 @@ Core designation to put it before; without it: at the end	その前に置く心�
 Corner points in metres	頂点 (m)
 Corner points on the mounting plate in mm	取付板上のコーナー点 (mm)
 Corner radius of a rectangular cutout in mm	四角形の切り欠きの角の半径 (mm)
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	自由な切り欠きの角 (mm)。任意の点から x は右、y は下。例: 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	輪郭の角 (mm)、少なくとも 3 つ。例: 0,0 100,0 100,80
 Correction of the time estimate	時間見積もりの補正
 Cost of free air against ducts and routing paths	ダクトと配線経路に対する空中のコスト
@@ -472,6 +474,7 @@ Give a macro or the name of one the project has	マクロ、またはプロジ�
 Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
 Give either view or definition	view または definition のどちらか一方を指定してください
 Give only one of {}	{} のうち 1 つだけを指定してください
+Give the corners of the outline or a drawing, not both	輪郭の角または図面のどちらか一方を指定してください
 Give the latitude and the longitude together	緯度と経度を一緒に指定してください
 Give the latitude and the longitude: the reference point of the plot has none	緯度と経度を指定してください: 敷地の基準点にはありません
 Give the month and the day together	月と日を一緒に指定してください
@@ -1327,7 +1330,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	盤から出て空いているグランドが見つからないケーブルが、そのサイズのグランドを得るかどうかを設定します：室内の機器には天井面、フィールドまたは壁掛けの盤には底面（既定でオン）
 Settings levels	設定レベル
 Settings of the project resolved through the program default, company, workstation, user and project levels	プログラムの既定値、会社、ワークステーション、ユーザー、プロジェクトの各レベルで決まるプロジェクトの設定
-Shape of a cutout: rect, round, slot, hexagon or octagon	切り欠きの形状: rect、round、slot、hexagon、octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	切り欠きの形状: rect、round、slot、hexagon、octagon (自由な形状は outline または dxf)
 Share of the capacity kept free in percent	空けておく容量の割合 (%)
 Share of the opening that frame and bars take, 0 to less than 1	枠と桟が占める開口部の割合、0以上1未満
 Share of the wire's length from its start, 0 to 1	始点からの電線の長さの割合、0 から 1
@@ -1475,6 +1478,7 @@ Text height in mm (default 3.5)	テキストの高さ (mm、既定値 3.5)
 Text in id, name or order number	ID、名前、または注文番号内のテキスト
 Text in the key or name	キーまたは名前内のテキスト
 Text in the line or a translation	行または翻訳内のテキスト
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	最大の閉じた輪郭が切り欠きになる DXF 図面のテキスト (線、円弧、ポリライン、円、図面の単位)
 Text of the file	ファイルのテキスト
 Text to find; empty: fill	検索するテキスト。空: 入力
 Text when everything is released, e.g. AS BUILT	すべてリリースされたときの文字（例: 完成）
@@ -1753,6 +1757,7 @@ X of the point in mm from the left of the enclosure	エンクロージャー左�
 X position in mm	X 位置 (mm)
 Y of the point in mm from the top of the enclosure	エンクロージャー上端からの点の Y (mm)
 Y position in mm (downwards)	Y 位置 (mm、下向き)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	「{}」は角ではありません: コンマで区切った 2 つの数値、例: 60,40
 along needs the side auto	along には側 auto が必要です
 any, wires, cables or tubes	any、wires、cables、または tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==)、function (=)、installation (++)、location (+)、other (#)、product (-)、または document (&)

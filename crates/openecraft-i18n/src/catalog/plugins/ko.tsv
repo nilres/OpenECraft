@@ -83,6 +83,7 @@ Also what inactive project options switch off; these hits name their option	비�
 Altitude of the site in m	설치 장소의 고도(m)
 Ambient temperature of the conductors in °C	도체의 주위 온도(°C)
 An object without a value of its own takes the value of the innermost region that contains it and has one	자체 값이 없는 개체는 그것을 포함하고 값이 있는 가장 안쪽 영역의 값을 받습니다
+An outline is the shape and the size of the cutout	외곽선은 컷아웃의 모양이자 크기입니다
 An outline needs {} points at least	외곽선에는 최소 {}개의 점이 필요합니다
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	축 방향 앵커: free, start:<mm>, center:<mm>, end:<mm> 또는 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	각도(도), 시계 반대 방향
@@ -223,6 +224,7 @@ Core designation to put it before; without it: at the end	그 앞에 둘 심선�
 Corner points in metres	꼭짓점(m)
 Corner points on the mounting plate in mm	장착 플레이트 위의 꺾임점(mm)
 Corner radius of a rectangular cutout in mm	사각형 컷아웃의 모서리 반경(mm)
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	임의의 점에서 본 자유 컷아웃의 모서리(mm), x는 오른쪽, y는 아래쪽, 예: 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	윤곽의 꼭짓점(mm), 최소 3개. 예: 0,0 100,0 100,80
 Correction of the time estimate	시간 추정 보정
 Cost of free air against ducts and routing paths	덕트 및 배선 경로 대비 자유 공간의 비용
@@ -472,6 +474,7 @@ Give a macro or the name of one the project has	매크로 또는 프로젝트에
 Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
 Give either view or definition	view 또는 definition 중 하나만 지정하십시오
 Give only one of {}	{} 중 하나만 지정하십시오
+Give the corners of the outline or a drawing, not both	외곽선의 모서리 또는 도면 중 하나만 지정하십시오
 Give the latitude and the longitude together	위도와 경도를 함께 지정하세요
 Give the latitude and the longitude: the reference point of the plot has none	위도와 경도를 지정하세요: 부지의 기준점에 없습니다
 Give the month and the day together	월과 일을 함께 지정하세요
@@ -1327,7 +1330,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	외함을 나가면서 빈 글랜드를 찾지 못한 케이블이 크기에 맞는 글랜드를 받을지 설정합니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면(기본값: 켜짐)
 Settings levels	설정 수준
 Settings of the project resolved through the program default, company, workstation, user and project levels	프로그램 기본값, 회사, 워크스테이션, 사용자, 프로젝트 수준을 거쳐 정해지는 프로젝트 설정
-Shape of a cutout: rect, round, slot, hexagon or octagon	컷아웃의 모양: rect, round, slot, hexagon 또는 octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	컷아웃의 모양: rect, round, slot, hexagon 또는 octagon (자유 모양은 outline 또는 dxf)
 Share of the capacity kept free in percent	비워 두는 용량 비율(%)
 Share of the opening that frame and bars take, 0 to less than 1	프레임과 창살이 차지하는 개구부의 비율, 0 이상 1 미만
 Share of the wire's length from its start, 0 to 1	시작점부터의 전선 길이 비율, 0에서 1
@@ -1475,6 +1478,7 @@ Text height in mm (default 3.5)	텍스트 높이(mm, 기본값 3.5)
 Text in id, name or order number	ID, 이름 또는 주문 번호의 텍스트
 Text in the key or name	키 또는 이름의 텍스트
 Text in the line or a translation	줄 또는 번역의 텍스트
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	가장 큰 닫힌 외곽선이 컷아웃인 DXF 도면의 텍스트(선, 호, 폴리라인, 원, 도면 단위)
 Text of the file	파일의 텍스트
 Text to find; empty: fill	찾을 텍스트(비우면 채우기)
 Text when everything is released, e.g. AS BUILT	모두 릴리스된 경우의 텍스트(예: 준공)
@@ -1753,6 +1757,7 @@ X of the point in mm from the left of the enclosure	외함 왼쪽부터 점의 X
 X position in mm	X 위치(mm)
 Y of the point in mm from the top of the enclosure	외함 위쪽부터 점의 Y(mm)
 Y position in mm (downwards)	Y 위치(mm, 아래쪽 방향)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\"은(는) 모서리가 아닙니다: 쉼표로 구분한 두 숫자, 예: 60,40
 along needs the side auto	along에는 측면 auto가 필요합니다
 any, wires, cables or tubes	any, wires, cables 또는 tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment(==), function(=), installation(++), location(+), other(#), product(-) 또는 document(&)

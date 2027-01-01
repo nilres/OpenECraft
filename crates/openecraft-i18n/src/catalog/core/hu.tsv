@@ -133,6 +133,7 @@ An escape route has at least two points	A menekülési útvonalnak legalább ké
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	A menekülési útvonal {}–{} mm széles; a szélesebb nyílt terület vagy több útvonal
 An observer has to stand in the floor plan of {}	A megfigyelőnek a(z) {} alaprajzán kell állnia
 An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
+An outline has 3 to {} corners, not {}	Egy körvonalnak 3–{} sarka van, nem {}
 Analog input module	Analóg bemeneti modul
 Analog output module	Analóg kimeneti modul
 Analysis	Analízis
@@ -787,6 +788,7 @@ Foundation earth electrode	Alapföldelő
 Frame size	Építési méret
 Free	Szabad
 Free air (mm)	Szabad vezetés (mm)
+Free outline	Szabad körvonal
 Free run	Szabad fektetés
 FreeCAD panel layout (macro, .FCStd)	FreeCAD szekrényelrendezés (makró, .FCStd)
 Freestanding on posts	Szabadföldi, oszlopokon
@@ -2328,6 +2330,7 @@ The drawing has more than one symbol (block OEC_SYMBOL)	A rajzban egynél több 
 The drawing has more than {} MB	A rajz nagyobb, mint {} MB
 The drawing has more than {} objects	A rajzban több mint {} objektum van
 The drawing has more than {} points	A rajz több mint {} pontot tartalmaz
+The drawing has no closed outline	A rajzon nincs zárt körvonal
 The drawing of page {} cannot be read: {}	A(z) {} oldal rajza nem olvasható: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} lap rajza nagyobb az oldal rajzterületénél: az illesztés opció lekicsinyíti
 The drawing refers to the block {}, which it does not define	A rajz a(z) {} blokkra hivatkozik, amelyet nem definiál
@@ -2399,6 +2402,7 @@ The operation journal cannot be written ({}): {}	A műveletnapló nem írható (
 The operation journal stopped: its lines are not written	A műveletnapló leállt: a sorai nem íródnak ki
 The option needs a name	Az opcióhoz név szükséges
 The outer walls of a room are 0 to 2000 mm thick	A helyiség külső falai 0–2000 mm vastagok
+The outline encloses no area	A körvonal nem zár körül területet
 The outline of region {} on page {} crosses itself	A(z) {} tartomány körvonala a(z) {} oldalon önmagát metszi
 The outline of the region crosses itself	A tartomány körvonala önmagát metszi
 The outline of the region encloses no area	A tartomány körvonala nem zár be területet
@@ -2455,6 +2459,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
+The sides of the outline cross or touch each other	A körvonal oldalai keresztezik vagy érintik egymást
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A szimuláció {} s-nál megállt a(z) {} lépésben: az áramkörnek és a PLC-programnak túl sok a számítanivalója. Várjon rövidebb ideig, vagy adjon a PLC-nek hosszabb ciklust
 The slanted walls of {} rooms: they got corners at right angles	{} helyiség ferde falai: derékszögű sarkokat kaptak
 The subproject needs a name	Az alprojekthez név szükséges
@@ -3208,6 +3213,7 @@ yellow	sárga
 {}: {} is too large (at most {})	{}: a(z) {} túl nagy (legfeljebb {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} {} … {} mm-rel van a padló felett, megengedett {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg ezen: {} meghaladja a(z) {} kg-os teherbírást
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} legfeljebb {} mm-t hagy a körvonalból egy sarokban vagy szűk helyen, kézzel kell befejezni
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} {} A²s-t enged át {} kA-nél, a(z) {} gyűjtősínrendszer {} A²s-t bír ki
 {}: {} lies in a restricted placing area of the {}	{}: {} elhelyezésre tiltott területen van ezen: {}
 {}: {} lx, {}	{}: {} lx, {}

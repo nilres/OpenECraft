@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Tamb
 Altitude of the site in m	Altitude do local em m
 Ambient temperature of the conductors in °C	Temperatura ambiente dos condutores em °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Um objeto sem valor próprio recebe o valor da região mais interna que o contém e tem um
+An outline is the shape and the size of the cutout	Um contorno é a forma e o tamanho do recorte
 An outline needs {} points at least	Um contorno precisa de pelo menos {} pontos
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancoragem ao longo do eixo: free, start:<mm>, center:<mm>, end:<mm> ou stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Ângulo em graus, sentido anti-horário
@@ -227,6 +228,7 @@ Core designation to put it before; without it: at the end	Designação da veia a
 Corner points in metres	Pontos de canto em metros
 Corner points on the mounting plate in mm	Pontos de canto na placa de montagem em mm
 Corner radius of a rectangular cutout in mm	Raio do canto de um recorte retangular em mm
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Vértices de um recorte livre em mm a partir de um ponto qualquer, x para a direita e y para baixo, p. ex. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Cantos do contorno em mm, pelo menos 3, p. ex. 0,0 100,0 100,80
 Correction of the time estimate	Correção da estimativa de tempo
 Cost of free air against ducts and routing paths	Custo do ar livre em relação às canaletas e caminhos de roteamento
@@ -477,6 +479,7 @@ Give a macro or the name of one the project has	Indique uma macro ou o nome de u
 Give either a page or a building and a level	Informe uma página ou um edifício e um nível
 Give either view or definition	Informe view ou definition, não ambos
 Give only one of {}	Informe somente um de {}
+Give the corners of the outline or a drawing, not both	Informe os vértices do contorno ou um desenho, não ambos
 Give the latitude and the longitude together	Informe a latitude e a longitude juntas
 Give the latitude and the longitude: the reference point of the plot has none	Informe a latitude e a longitude: o ponto de referência do terreno não tem nenhuma
 Give the month and the day together	Informe o mês e o dia juntos
@@ -1347,7 +1350,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Define se um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede (ligado por padrão)
 Settings levels	Níveis de configuração
 Settings of the project resolved through the program default, company, workstation, user and project levels	Configurações do projeto resolvidas pelos níveis padrão do programa, empresa, estação de trabalho, usuário e projeto
-Shape of a cutout: rect, round, slot, hexagon or octagon	Forma de um recorte: rect, round, slot, hexagon ou octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Forma de um recorte: rect, round, slot, hexagon ou octagon (uma livre com outline ou dxf)
 Share of the capacity kept free in percent	Parcela da capacidade mantida livre em porcentagem
 Share of the opening that frame and bars take, 0 to less than 1	Parcela da abertura que caixilho e barras ocupam, 0 a menos de 1
 Share of the wire's length from its start, 0 to 1	Fração do comprimento do fio a partir do início, de 0 a 1
@@ -1495,6 +1498,7 @@ Text height in mm (default 3.5)	Altura do texto em mm (padrão 3.5)
 Text in id, name or order number	Texto no ID, nome ou número de pedido
 Text in the key or name	Texto na chave ou no nome
 Text in the line or a translation	Texto na linha ou em uma tradução
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Texto de um desenho DXF cujo maior contorno fechado é o recorte (linhas, arcos, polilinhas e círculos, na unidade do desenho)
 Text of the file	Texto do arquivo
 Text to find; empty: fill	Texto a localizar; vazio: preencher
 Text when everything is released, e.g. AS BUILT	Texto quando tudo está liberado, p. ex. CONFORME CONSTRUÍDO
@@ -1779,6 +1783,7 @@ X of the point in mm from the left of the enclosure	X do ponto em mm a partir da
 X position in mm	Posição X em mm
 Y of the point in mm from the top of the enclosure	Y do ponto em mm a partir do topo do gabinete
 Y position in mm (downwards)	Posição Y em mm (para baixo)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" não é um vértice: dois números com uma vírgula, p. ex. 60,40
 along needs the side auto	along exige o lado auto
 any, wires, cables or tubes	any, wires, cables ou tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) ou document (&)

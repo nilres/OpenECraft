@@ -407,6 +407,12 @@ layout page, the drilling pattern, the NC data and the programs show the shape; 
 shows the width and height only. The commands are `place_cutout` (by its middle) and
 `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
 
+*From a drawing…* takes the largest closed outline of a DXF or DWG drawing as the shape: a
+closed polyline, a circle, or lines and arcs that meet. The commands take it as `dxf`, or the
+corners as `outline` (`0,0; 60,0; 60,40; 20,40`, y down). The outline is milled with the
+thickest tool that gets along all of it. Where every tool leaves something in a sharp corner or
+a narrow place, the plan says how much; a cutout no tool gets round is left to the hand.
+
 Turned cutouts and those with rounded corners are milled along their contour, with the
 thickest tool that gets into the corners; a punching machine nibbles them with a round
 punch, or takes the rectangular punch of the size. Where every tool is too thick for the

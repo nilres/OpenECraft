@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Ogs�
 Altitude of the site in m	Opstillingsstedets højde i m
 Ambient temperature of the conductors in °C	Ledernes omgivelsestemperatur i °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Et objekt uden egen værdi får værdien fra det inderste område, der indeholder det og har en
+An outline is the shape and the size of the cutout	Et omrids er udskæringens form og størrelse
 An outline needs {} points at least	Et omrids skal have mindst {} punkter
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Anker langs aksen: free, start:<mm>, center:<mm>, end:<mm> eller stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Vinkel i grader, mod uret
@@ -227,6 +228,7 @@ Core designation to put it before; without it: at the end	Betegnelse på lederen
 Corner points in metres	Hjørnepunkter i meter
 Corner points on the mounting plate in mm	Hjørnepunkter på monteringspladen i mm
 Corner radius of a rectangular cutout in mm	Hjørneradius på en rektangulær udskæring i mm
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Hjørner i en fri udskæring i mm fra et vilkårligt punkt, x mod højre og y nedad, f.eks. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Omridsets hjørner i mm, mindst 3, f.eks. 0,0 100,0 100,80
 Correction of the time estimate	Korrektion af tidsestimatet
 Cost of free air against ducts and routing paths	Omkostning for fri luft i forhold til kanaler og føringsveje
@@ -477,6 +479,7 @@ Give a macro or the name of one the project has	Angiv en makro eller navnet på 
 Give either a page or a building and a level	Angiv enten en side eller en bygning og en etage
 Give either view or definition	Angiv enten view eller definition
 Give only one of {}	Angiv kun én af {}
+Give the corners of the outline or a drawing, not both	Angiv omridsets hjørner eller en tegning, ikke begge
 Give the latitude and the longitude together	Angiv breddegrad og længdegrad sammen
 Give the latitude and the longitude: the reference point of the plot has none	Angiv breddegrad og længdegrad: grundens referencepunkt har ingen
 Give the month and the day together	Angiv måned og dag sammen
@@ -1347,7 +1350,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Angiver, om et kabel, der forlader et skab og ikke finder nogen ledig forskruning, får en i sin størrelse: i taget for en enhed i rummet, i bunden for feltet eller et skab, der hænger på væggen (slået til som standard)
 Settings levels	Indstillingsniveauer
 Settings of the project resolved through the program default, company, workstation, user and project levels	Projektets indstillinger, bestemt via niveauerne programmets standard, firma, arbejdsstation, bruger og projekt
-Shape of a cutout: rect, round, slot, hexagon or octagon	Form på en udskæring: rect, round, slot, hexagon eller octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Form på en udskæring: rect, round, slot, hexagon eller octagon (en fri med outline eller dxf)
 Share of the capacity kept free in percent	Andel af kapaciteten, der holdes fri, i procent
 Share of the opening that frame and bars take, 0 to less than 1	Andel af åbningen, som ramme og sprosser optager, 0 til mindre end 1
 Share of the wire's length from its start, 0 to 1	Andel af ledningens længde fra starten, 0 til 1
@@ -1495,6 +1498,7 @@ Text height in mm (default 3.5)	Teksthøjde i mm (standard 3.5)
 Text in id, name or order number	Tekst i id, navn eller bestillingsnummer
 Text in the key or name	Tekst i nøglen eller navnet
 Text in the line or a translation	Tekst i linjen eller en oversættelse
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Tekst i en DXF-tegning, hvis største lukkede omrids er udskæringen (linjer, buer, polylinjer og cirkler, i tegningens enhed)
 Text of the file	Filens tekst
 Text to find; empty: fill	Tekst, der skal søges efter; tom: udfyld
 Text when everything is released, e.g. AS BUILT	Tekst, når alt er frigivet, f.eks. SOM BYGGET
@@ -1779,6 +1783,7 @@ X of the point in mm from the left of the enclosure	Punktets X i mm fra kapsling
 X position in mm	X-position i mm
 Y of the point in mm from the top of the enclosure	Punktets Y i mm fra kapslingens top
 Y position in mm (downwards)	Y-position i mm (nedad)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" er ikke et hjørne: to tal med komma, f.eks. 60,40
 along needs the side auto	along kræver siden auto
 any, wires, cables or tubes	any, wires, cables eller tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) eller document (&)

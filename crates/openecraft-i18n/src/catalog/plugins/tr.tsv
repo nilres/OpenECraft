@@ -91,6 +91,7 @@ Also what inactive project options switch off; these hits name their option	Etki
 Altitude of the site in m	m cinsinden kurulum yeri rakımı
 Ambient temperature of the conductors in °C	°C cinsinden iletkenlerin ortam sıcaklığı
 An object without a value of its own takes the value of the innermost region that contains it and has one	Kendi değeri olmayan bir nesne, onu içeren ve bir değeri olan en içteki bölgenin değerini alır
+An outline is the shape and the size of the cutout	Dış hat, kesimin şekli ve ölçüsüdür
 An outline needs {} points at least	Bir dış hat için en az {} nokta gerekli
 An overall dimension measures the whole view: it has no points and no direction	Genel ölçü görünümün tamamını ölçer: noktası ve yönü yoktur
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Eksen boyunca ankraj: free, start:<mm>, center:<mm>, end:<mm> veya stretch:<mm>,<mm>
@@ -241,6 +242,7 @@ Core designation to put it before; without it: at the end	Önüne konacağı dam
 Corner points in metres	Metre cinsinden köşe noktaları
 Corner points on the mounting plate in mm	mm cinsinden montaj plakası üzerindeki köşe noktaları
 Corner radius of a rectangular cutout in mm	Dikdörtgen kesimin mm cinsinden köşe yarıçapı
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Serbest kesimin herhangi bir noktadan mm cinsinden köşeleri, x sağa ve y aşağı, ör. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Dış hattın köşeleri mm cinsinden, en az 3, ör. 0,0 100,0 100,80
 Correction of the time estimate	Süre tahmini düzeltmesi
 Cost of free air against ducts and routing paths	Kanallara ve yönlendirme yollarına göre serbest havanın maliyeti
@@ -502,6 +504,7 @@ Give a tag or untagged, not both	tag veya untagged verin, ikisini birden değil
 Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir seviye verin
 Give either view or definition	view veya definition parametrelerinden yalnızca birini verin
 Give only one of {}	{} içinden yalnızca birini verin
+Give the corners of the outline or a drawing, not both	Dış hattın köşelerini veya bir çizim verin, ikisini birden değil
 Give the latitude and the longitude together	Enlemi ve boylamı birlikte verin
 Give the latitude and the longitude: the reference point of the plot has none	Enlemi ve boylamı verin: arsanın referans noktasında yok
 Give the month and the day together	Ayı ve günü birlikte verin
@@ -1416,7 +1419,7 @@ Sets what the views of a mounting layout page and their dimensions take without 
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Bir panodan çıkan ve boş rakor bulamayan kablonun kendi boyutunda bir rakor alıp almayacağını ayarlar: odadaki bir cihaz için tavana, saha veya duvara asılı bir pano için tabana (varsayılan olarak açık)
 Settings levels	Ayar düzeyleri
 Settings of the project resolved through the program default, company, workstation, user and project levels	Program varsayılanı, şirket, iş istasyonu, kullanıcı ve proje düzeyleri üzerinden belirlenen proje ayarları
-Shape of a cutout: rect, round, slot, hexagon or octagon	Kesimin şekli: rect, round, slot, hexagon veya octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Kesimin şekli: rect, round, slot, hexagon veya octagon (serbest olan outline veya dxf ile)
 Share of the capacity kept free in percent	Yüzde olarak boş tutulan kapasite oranı
 Share of the opening that frame and bars take, 0 to less than 1	Çerçevenin ve kayıtların açıklıktan aldığı pay, 0 ila 1'den az
 Share of the wire's length from its start, 0 to 1	Başlangıçtan itibaren tel uzunluğunun payı, 0 ile 1 arası
@@ -1570,6 +1573,7 @@ Text height of the name above the view in mm on the page (0: made to fit the vie
 Text in id, name or order number	Kimlik, ad veya sipariş numarasındaki metin
 Text in the key or name	Anahtar veya addaki metin
 Text in the line or a translation	Satırdaki veya bir çevirideki metin
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	En büyük kapalı dış hattı kesim olan DXF çiziminin metni (çizgiler, yaylar, çoklu çizgiler ve daireler, çizimin biriminde)
 Text of the file	Dosyanın metni
 Text to find; empty: fill	Aranacak metin; boş: doldur
 Text when everything is released, e.g. AS BUILT	Her şey yayımlandığında metin, ör. YAPILDIĞI GİBİ
@@ -1865,6 +1869,7 @@ X of the point in mm from the left of the enclosure	Noktanın panonun solundan m
 X position in mm	mm cinsinden X konumu
 Y of the point in mm from the top of the enclosure	Noktanın panonun üstünden mm cinsinden Y değeri
 Y position in mm (downwards)	mm cinsinden Y konumu (aşağı doğru)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" bir köşe değil: virgülle iki sayı, ör. 60,40
 along needs the side auto	along, auto tarafını gerektirir
 any, wires, cables or tubes	any, wires, cables veya tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) veya document (&)

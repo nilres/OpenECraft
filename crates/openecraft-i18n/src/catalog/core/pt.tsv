@@ -133,6 +133,7 @@ An escape route has at least two points	Uma rota de fuga tem pelo menos dois pon
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Uma rota de fuga tem de {} a {} mm de largura; uma mais larga é uma área aberta ou várias rotas
 An observer has to stand in the floor plan of {}	Um observador precisa estar na planta baixa de {}
 An option cannot hide all pages	Uma opção não pode ocultar todas as páginas
+An outline has 3 to {} corners, not {}	Um contorno tem de 3 a {} vértices, não {}
 Analog input module	Módulo de entrada analógica
 Analog output module	Módulo de saída analógica
 Analysis	Análise
@@ -789,6 +790,7 @@ Foundation earth electrode	Eletrodo de fundação
 Frame size	Tamanho construtivo
 Free	Livre
 Free air (mm)	Ao ar livre (mm)
+Free outline	Contorno livre
 Free run	Instalação livre
 FreeCAD panel layout (macro, .FCStd)	Layout do painel para FreeCAD (macro, .FCStd)
 Freestanding on posts	No solo sobre estacas
@@ -2336,6 +2338,7 @@ The drawing has more than one symbol (block OEC_SYMBOL)	O desenho tem mais de um
 The drawing has more than {} MB	O desenho tem mais de {} MB
 The drawing has more than {} objects	O desenho tem mais de {} objetos
 The drawing has more than {} points	O desenho tem mais de {} pontos
+The drawing has no closed outline	O desenho não tem contorno fechado
 The drawing of page {} cannot be read: {}	Não é possível ler o desenho da página {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	O desenho de {} folhas é maior que a área de desenho da página: a opção de ajuste o reduz
 The drawing refers to the block {}, which it does not define	O desenho se refere ao bloco {}, que não define
@@ -2407,6 +2410,7 @@ The operation journal cannot be written ({}): {}	Não é possível gravar o diá
 The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome
 The outer walls of a room are 0 to 2000 mm thick	As paredes externas de uma sala têm de 0 a 2000 mm de espessura
+The outline encloses no area	O contorno não envolve nenhuma área
 The outline of region {} on page {} crosses itself	O contorno da região {} na página {} cruza a si mesmo
 The outline of the region crosses itself	O contorno da região cruza a si mesmo
 The outline of the region encloses no area	O contorno da região não envolve nenhuma área
@@ -2463,6 +2467,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A sala da fileira com suas bombas: motores de bomba alimentados por prensa-cabos nos tetos dos gabinetes, uma bomba e um tanque apoiados no piso, válvulas de esfera e um manômetro na parede e a tubulação DN25 do circuito de água roteada em 3D ao longo de um percurso de tubulação na parede.
 The scale must be greater than 0	A escala deve ser maior que 0
 The separator of join stays its first argument	O separador de join continua sendo seu primeiro argumento
+The sides of the outline cross or touch each other	Os lados do contorno se cruzam ou se tocam
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A simulação parou em {} s no passo {}: o circuito e o programa do CLP têm coisas demais para calcular. Espere menos tempo ou dê ao CLP um ciclo mais longo
 The slanted walls of {} rooms: they got corners at right angles	As paredes oblíquas de {} salas: receberam cantos em ângulo reto
 The subproject needs a name	O subprojeto precisa de um nome
@@ -3219,6 +3224,7 @@ yellow	amarelo
 {}: {} is too large (at most {})	{}: {} é grande demais (no máximo {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} está a {} … {} mm acima do piso, permitido {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg em {} excedem sua carga de {} kg
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} deixa até {} mm do contorno em um canto ou lugar estreito, a terminar à mão
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} deixa passar {} A²s a {} kA, o sistema de barramento {} suporta {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} está em uma área restrita para posicionamento em {}
 {}: {} lx, {}	{}: {} lx, {}

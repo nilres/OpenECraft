@@ -133,6 +133,7 @@ An escape route has at least two points	En utrymningsväg har minst två punkter
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	En utrymningsväg är {} till {} mm bred; en bredare är en öppen yta eller flera vägar
 An observer has to stand in the floor plan of {}	En observatör måste stå i planritningen för {}
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
+An outline has 3 to {} corners, not {}	En kontur har 3 till {} hörn, inte {}
 Analog input module	Analog ingångsmodul
 Analog output module	Analog utgångsmodul
 Analysis	Analys
@@ -789,6 +790,7 @@ Foundation earth electrode	Grundjordtag
 Frame size	Byggstorlek
 Free	Fri
 Free air (mm)	Fri förläggning (mm)
+Free outline	Fri kontur
 Free run	Fri förläggning
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-skåplayout (makro, .FCStd)
 Freestanding on posts	Markmonterat på stolpar
@@ -2332,6 +2334,7 @@ The drawing has more than one symbol (block OEC_SYMBOL)	Ritningen har mer än en
 The drawing has more than {} MB	Ritningen är större än {} MB
 The drawing has more than {} objects	Ritningen har fler än {} objekt
 The drawing has more than {} points	Ritningen har fler än {} punkter
+The drawing has no closed outline	Ritningen har ingen sluten kontur
 The drawing of page {} cannot be read: {}	Ritningen på sidan {} kan inte läsas: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Ritningen på {} blad är större än sidans ritområde: alternativet för anpassning förminskar den
 The drawing refers to the block {}, which it does not define	Ritningen hänvisar till blocket {}, som den inte definierar
@@ -2403,6 +2406,7 @@ The operation journal cannot be written ({}): {}	Operationsjournalen kan inte sk
 The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
 The outer walls of a room are 0 to 2000 mm thick	Ett rums ytterväggar är 0 till 2000 mm tjocka
+The outline encloses no area	Konturen omsluter ingen yta
 The outline of region {} on page {} crosses itself	Konturen av området {} på sidan {} korsar sig själv
 The outline of the region crosses itself	Områdets kontur korsar sig själv
 The outline of the region encloses no area	Områdets kontur omsluter ingen yta
@@ -2459,6 +2463,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med skåpraden och dess pumpar: pumpmotorer matade genom kabelförskruvningar i skåpens tak, en pump och en tank på golvet, kulventiler och en manometer på väggen och vattenkretsens DN25-rör dragna i 3D längs en rörgata på väggen.
 The scale must be greater than 0	Skalan måste vara större än 0
 The separator of join stays its first argument	Avgränsaren för join förblir dess första argument
+The sides of the outline cross or touch each other	Konturens sidor korsar eller rör varandra
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stannade vid {} s i steget {}: kretsen och PLC-programmet har för mycket att beräkna. Vänta kortare tid eller ge PLC:n en längre cykel
 The slanted walls of {} rooms: they got corners at right angles	De sneda väggarna i {} rum: de har fått räta hörn
 The subproject needs a name	Delprojektet behöver ett namn
@@ -3215,6 +3220,7 @@ yellow	gul
 {}: {} is too large (at most {})	{}: {} är för stort (högst {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} ligger {} … {} mm över golvet, tillåtet {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg på {} överskrider dess bärförmåga på {} kg
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} lämnar upp till {} mm av konturen i ett hörn eller på ett trångt ställe, färdigställs för hand
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} släpper igenom {} A²s vid {} kA, samlingsskensystemet {} tål {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} ligger i ett område på {} där inget får placeras
 {}: {} lx, {}	{}: {} lx, {}

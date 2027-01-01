@@ -460,6 +460,13 @@ une ronde une *Rotation* autour de son milieu ; un hexagone et un octogone prenn
 montrent la forme ; la vue 3D ne montre que la largeur et la hauteur. Les commandes sont
 `place_cutout` (par son milieu) et `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
 
+*Depuis un dessin…* prend le plus grand contour fermé d'un dessin DXF ou DWG comme forme : une
+polyligne fermée, un cercle ou des lignes et des arcs qui se rejoignent. Les commandes le
+prennent par `dxf`, ou les sommets par `outline` (`0,0; 60,0; 60,40; 20,40`, y vers le bas). Le
+contour est fraisé avec l'outil le plus épais qui le suit en entier. Là où chaque outil laisse
+quelque chose dans un angle aigu ou un endroit étroit, le plan dit combien ; une découpe dont
+aucun outil ne fait le tour est laissée au travail manuel.
+
 Les découpes tournées et celles aux angles arrondis sont fraisées le long de leur contour,
 avec l'outil le plus épais qui entre dans les angles ; une poinçonneuse les grignote avec un
 poinçon rond ou prend le poinçon rectangulaire de la taille. Si chaque outil est trop épais
