@@ -75,6 +75,10 @@ cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
 
+El campo de filtro del navegador de cables conserva los cables cuyo identificador, tipo, artículo o
+descripción contiene el texto. *Elegir vista* en el menú del panel (`⋯`) ofrece *Cables por estructura*,
+*Cables por tipo* y *Cables por artículo*; `run_view` muestra las mismas vistas, con el texto como entrada `text`.
+
 ## Definiciones de conexión y de cable
 
 Los textos de los conductores de cable se mantienen automáticamente separados de la

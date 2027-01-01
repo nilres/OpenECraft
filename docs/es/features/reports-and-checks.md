@@ -286,9 +286,9 @@ definición – los dispositivos (seguirán otros tipos de objetos) que un filtr
 por la estructura (`structure`), con un dispositivo también bajo sus otras designaciones, por el tipo (`type`) o por
 el valor de un formato como `{"format": "device.location"}`. Sin niveles, la vista es una lista. `leaf` da el título
 de un objeto, `sorts` el orden y `columns` otros textos, todos como formatos; cada una de las `inputs` es un texto
-que conserva los objetos que lo contienen. Hay trece vistas integradas, `devices_by_structure`, `devices_by_type`,
-`pages`, `pages_by_structure`, `connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis), `cables`,
-`messages` (los mensajes de la comprobación, raíz `issue`), `comments` (los comentarios de la revisión, raíz
+que conserva los objetos que lo contienen. Hay dieciséis vistas integradas, `devices_by_structure`, `devices_by_type`,
+`pages`, `pages_by_structure`, `connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis), `cables`, `cables_by_structure`,
+`cables_by_type`, `cables_by_part`, `messages` (los mensajes de la comprobación, raíz `issue`), `comments` (los comentarios de la revisión, raíz
 `comment`), `plc` (los canales de las tarjetas PLC, colocados y libres, raíz `plc_point`), `terminal_strips` (bornes
 y bornes de reserva, raíz `strip_terminal`), `plugs` (pines y pines sin usar, raíz `plug_contact`), `plug_sides` (los lados de los pines, raíz `plug_side`) y `unplaced` (lo que aún no tiene símbolo,
 raíz `unplaced`), y

@@ -70,6 +70,10 @@ places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
 
+The filter box of the cable navigator keeps the cables whose tag, type, part or description contains
+the text. *Choose view* in the pane menu (`⋯`) offers *Cables by structure*, *Cables by type* and *Cables by part*;
+the same views run with `run_view`, with the text as its input `text`.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.
